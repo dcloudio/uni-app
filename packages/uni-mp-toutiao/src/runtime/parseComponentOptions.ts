@@ -10,8 +10,9 @@ import { findVmByVueId } from '@dcloudio/uni-mp-core'
 
 import type { ParseComponentOptions } from 'packages/uni-mp-core/src/runtime/component'
 import { ON_READY } from '@dcloudio/uni-shared'
-
 import { instances } from './componentLifetimes'
+import { handleRef } from './refs'
+
 export { initLifetimes, instances } from './componentLifetimes'
 
 export const mocks = [
@@ -135,4 +136,7 @@ export function parse(
   { handleLink }: Partial<ParseComponentOptions>
 ) {
   componentOptions.methods!.__l = handleLink!
+  if (__X__) {
+    componentOptions.methods!.__r = handleRef
+  }
 }
