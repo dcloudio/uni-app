@@ -29007,6 +29007,7 @@ const SSR_RENDER_SLOT = Symbol(`ssrRenderSlot`);
 const SSR_RENDER_SLOT_INNER = Symbol(`ssrRenderSlotInner`);
 const SSR_RENDER_CLASS = Symbol(`ssrRenderClass`);
 const SSR_RENDER_STYLE = Symbol(`ssrRenderStyle`);
+const SSR_RENDER_TEXT_ATTRS = Symbol("ssrRenderTextAttrs");
 const SSR_RENDER_ATTRS = Symbol(`ssrRenderAttrs`);
 const SSR_RENDER_ATTR = Symbol(`ssrRenderAttr`);
 const SSR_RENDER_DYNAMIC_ATTR = Symbol(`ssrRenderDynamicAttr`);
@@ -29028,6 +29029,7 @@ const ssrHelpers = {
 	[SSR_RENDER_SLOT_INNER]: `ssrRenderSlotInner`,
 	[SSR_RENDER_CLASS]: `ssrRenderClass`,
 	[SSR_RENDER_STYLE]: `ssrRenderStyle`,
+	[SSR_RENDER_TEXT_ATTRS]: `ssrRenderTextAttrs`,
 	[SSR_RENDER_ATTRS]: `ssrRenderAttrs`,
 	[SSR_RENDER_ATTR]: `ssrRenderAttr`,
 	[SSR_RENDER_DYNAMIC_ATTR]: `ssrRenderDynamicAttr`,
@@ -29245,6 +29247,9 @@ const ssrTransformStyle = (node, context) => {
 const ssrTransformElement = (node, context) => {
 	if (node.type !== 1 || node.tagType !== 0) return;
 	return function ssrPostTransformElement() {
+		const linesBinding = node.__uniMaxLines;
+		const lines = linesBinding === null || linesBinding === void 0 ? void 0 : linesBinding.exp;
+		if (linesBinding) node.props.splice(node.props.indexOf(linesBinding), 1);
 		const openTag = [`<${node.tag}`];
 		const needTagForRuntime = node.tag === "textarea" || node.tag.indexOf("-") > 0;
 		const hasDynamicVBind = hasDynamicKeyVBind(node);
@@ -29265,7 +29270,7 @@ const ssrTransformElement = (node, context) => {
 			const { props, directives } = buildProps$1(node, context, node.props, false, false, true);
 			if (props || directives.length) {
 				const mergedProps = buildSSRProps(props, directives, context);
-				const propsExp = createCallExpression(context.helper(SSR_RENDER_ATTRS), [mergedProps]);
+				const propsExp = createCallExpression(context.helper(lines ? SSR_RENDER_TEXT_ATTRS : SSR_RENDER_ATTRS), [mergedProps]);
 				if (node.tag === "textarea") {
 					const existingText = node.children[0];
 					if (!hasContentOverrideDirective(node) && (!existingText || existingText.type !== 5)) {
@@ -29286,6 +29291,11 @@ const ssrTransformElement = (node, context) => {
 						rawChildrenMap.set(node, createConditionalExpression(createSimpleExpression(`"textContent" in ${tempId}`, false), createCallExpression(context.helper(SSR_INTERPOLATE), [createSimpleExpression(`${tempId}.textContent`, false)]), createSimpleExpression(`${tempId}.innerHTML ?? ''`, false), false));
 					}
 				}
+				if (lines) propsExp.arguments.push(createCompoundExpression([
+					"(",
+					lines,
+					")"
+				]));
 				if (needTagForRuntime) propsExp.arguments.push(`"${node.tag}"`);
 				if (guardSlotAttrs) slotAttrsExp = propsExp;
 				else openTag.push(propsExp);
@@ -29297,6 +29307,7 @@ const ssrTransformElement = (node, context) => {
 		let dynamicStyleBinding = void 0;
 		let staticStyleBinding = void 0;
 		let staticStyleIndex = -1;
+		const textStyles = lines && !needMergeProps ? [] : void 0;
 		for (let i = 0; i < node.props.length; i++) {
 			const prop = node.props[i];
 			if (node.tag === "input" && isTrueFalseValue(prop)) continue;
@@ -29322,6 +29333,10 @@ const ssrTransformElement = (node, context) => {
 								if (attrName === "key" || attrName === "ref") continue;
 								if (attrName === "class") openTag.push(` class="`, dynamicClassBinding = createCallExpression(context.helper(SSR_RENDER_CLASS), [value]), `"`);
 								else if (attrName === "style") {
+									if (textStyles) {
+										textStyles.push(value);
+										continue;
+									}
 									if (dynamicStyleBinding) mergeCall(dynamicStyleBinding, value);
 									else {
 										dynamicStyleBinding = createCallExpression(context.helper(SSR_RENDER_STYLE), [staticStyleBinding ? createArrayExpression([staticStyleBinding, value]) : value]);
@@ -29354,6 +29369,11 @@ const ssrTransformElement = (node, context) => {
 				else if (!needMergeProps) {
 					if (name === "key" || name === "ref") continue;
 					if (name === "class" && prop.value) staticClassBinding = JSON.stringify(prop.value.content);
+					if (name === "style" && textStyles) {
+						var _prop$value;
+						textStyles.push(JSON.stringify(((_prop$value = prop.value) === null || _prop$value === void 0 ? void 0 : _prop$value.content) || ""));
+						continue;
+					}
 					if (name === "style" && prop.value) {
 						const style = parseStringStyle(prop.value.content);
 						if (dynamicStyleBinding) mergeCall(dynamicStyleBinding, JSON.stringify(style));
@@ -29369,6 +29389,18 @@ const ssrTransformElement = (node, context) => {
 					openTag.push(` ${name}` + (prop.value ? `="${escapeHtml(prop.value.content)}"` : ``));
 				}
 			}
+		}
+		if (textStyles && lines) {
+			const style = textStyles.length > 1 ? createArrayExpression(textStyles) : textStyles[0] || "null";
+			openTag.push(createCallExpression(context.helper(SSR_RENDER_TEXT_ATTRS), [
+				"null",
+				createCompoundExpression([
+					"(",
+					lines,
+					")"
+				]),
+				style
+			]));
 		}
 		if (dynamicClassBinding && staticClassBinding) {
 			mergeCall(dynamicClassBinding, staticClassBinding);
@@ -30026,21 +30058,75 @@ function transformView(node) {
 }
 //#endregion
 //#region packages/compiler-vapor-web/src/transforms/transformText.ts
-const unsupportedProps = /* @__PURE__ */ new Set([
-	"space",
-	"decode",
-	"max-lines"
-]);
+init_objectSpread2();
+const unsupportedProps = /* @__PURE__ */ new Set(["space", "decode"]);
+const maxLinesAttr = "uni-text-max-lines";
+const maxLinesVar = "--uni-text-max-lines";
+function transformMaxLines(node, prop) {
+	var _prop$value;
+	const exp = prop.type === 7 ? prop.exp : void 0;
+	const literal = prop.type === 6 ? Number((_prop$value = prop.value) === null || _prop$value === void 0 ? void 0 : _prop$value.content) : (exp === null || exp === void 0 ? void 0 : exp.type) === 4 && exp.ast && exp.ast.type === "NumericLiteral" ? exp.ast.value : void 0;
+	if (literal !== void 0) {
+		if (!Number.isInteger(literal) || literal <= 0) return;
+		if (node.props.some((p) => p.type === 7 && p.name === "bind" && (!p.arg || p.arg.type !== 4 || !p.arg.isStatic || p.arg.content === "style"))) return {
+			type: 7,
+			name: "bind",
+			arg: void 0,
+			modifiers: [],
+			exp: createSimpleExpression(String(literal), false, prop.loc),
+			loc: prop.loc
+		};
+		const attr = {
+			type: 6,
+			name: maxLinesAttr,
+			nameLoc: prop.loc,
+			loc: prop.loc,
+			value: void 0
+		};
+		node.props.unshift(attr);
+		const style = node.props.find((p) => p.type === 6 && p.name === "style");
+		const declaration = `${maxLinesVar}:${literal}`;
+		if (style) {
+			if (style.value) style.value.content = declaration + ";" + style.value.content;
+			else style.value = {
+				type: 2,
+				content: declaration,
+				loc: style.loc
+			};
+		} else node.props.unshift(_objectSpread2(_objectSpread2({}, attr), {}, {
+			name: "style",
+			value: {
+				type: 2,
+				content: declaration,
+				loc: prop.loc
+			}
+		}));
+	} else if (prop.type === 7) {
+		if (!exp) {
+			const shorthand = createSimpleExpression("maxLines", false, prop.arg.loc);
+			shorthand.ast = null;
+			prop.exp = shorthand;
+		}
+		return prop;
+	}
+}
 function transformText(node) {
 	if (node.type !== 1 || node.tag !== "text" || node.ns !== 0) return;
 	node.tag = "span";
 	node.tagType = 0;
 	node.__uniText = true;
 	for (const child of node.children) if (child.type === 2) child.content = normalizeUniText(child.content);
+	let maxLines;
 	node.props = node.props.filter((prop) => {
 		var _prop$arg;
-		if (prop.type === 6) return !unsupportedProps.has(prop.name);
-		return !(prop.name === "bind" && ((_prop$arg = prop.arg) === null || _prop$arg === void 0 ? void 0 : _prop$arg.type) === 4 && prop.arg.isStatic && unsupportedProps.has(prop.arg.content));
+		const name = prop.type === 6 ? prop.name : prop.name === "bind" && ((_prop$arg = prop.arg) === null || _prop$arg === void 0 ? void 0 : _prop$arg.type) === 4 && prop.arg.isStatic ? prop.arg.content : void 0;
+		if (name === "max-lines") {
+			var _prop$exp;
+			if (prop.type === 7 && ((_prop$exp = prop.exp) === null || _prop$exp === void 0 ? void 0 : _prop$exp.type) === 4 && !prop.exp.content.trim()) return true;
+			maxLines = prop;
+			return false;
+		}
+		return !name || !unsupportedProps.has(name);
 	});
 	if (!node.props.some((prop) => prop.type === 6 && prop.name === "uni-text")) node.props.unshift({
 		__uniTemplate: true,
@@ -30051,15 +30137,43 @@ function transformText(node) {
 		loc: node.loc
 	});
 	for (const child of node.children) if (child.type === 1 && child.tag === "slot") child.__uniTextSlot = true;
+	return maxLines && transformMaxLines(node, maxLines);
 }
 const isUniTextElement = (node) => node.type === 1 && node.tag === "span" && node.props.some((prop) => prop.type === 6 && prop.name === "uni-text");
+const transformSSRText = (node) => {
+	const binding = transformText(node);
+	if (binding && node.type === 1) {
+		binding.arg = createSimpleExpression("__uniTextMaxLines", true);
+		node.props.push(binding);
+		node.__uniMaxLines = binding;
+	}
+};
 function createTextTransform() {
 	const textElements = /* @__PURE__ */ new Set();
 	return {
-		transformElementProps(props, node, context) {
-			if (node.type === 1 && isUniTextElement(node)) textElements.add(context.reference());
+		transform(node) {
+			const binding = transformText(node);
+			if (binding) node.__uniMaxLines = binding;
+		},
+		transformElementProps(_props, node, context, getEffectOrder) {
+			if (!isUniTextElement(node)) return;
+			const element = context.reference();
+			textElements.add(element);
+			const dir = node.__uniMaxLines;
+			if (dir) context.registerEffect(dir.arg ? [dir.exp] : [], {
+				type: 14,
+				element,
+				name: "uniTextMaxLines",
+				dir,
+				builtin: true
+			}, getEffectOrder);
 		},
 		genOperation(operation, context) {
+			if (operation.type === 14 && operation.name === "uniTextMaxLines" && operation.builtin) return [NEWLINE, ...genCall(context.helper("setTextMaxLines"), `n${operation.element}`, [
+				"(",
+				genExpression(operation.dir.exp, context),
+				")"
+			])];
 			if (operation.type !== 6 || !textElements.has(operation.element)) return;
 			const value = operation.values.flatMap((expression, index) => {
 				let result = genExpression(expression, context);
@@ -30686,7 +30800,7 @@ function createUniAppXWebTransform(options = {}) {
 			transformListView(node);
 			transformWaterflow(node);
 			transformView(node);
-			transformText(node);
+			transformSSRText(node, context);
 			transformSSRImage(node, context);
 			transformStaticStyle(node);
 			return transformSSRHover(node, context);
@@ -30707,7 +30821,7 @@ function createUniAppXWebTransform(options = {}) {
 			const exitRecycle = recycle.transform(node, context);
 			const exitComponentId = componentId.transform(node, context);
 			transformView(node);
-			transformText(node);
+			text.transform(node);
 			transformImage(node);
 			transformStaticStyle(node);
 			return [exitRecycle, exitComponentId].flat().filter((exit) => !!exit);

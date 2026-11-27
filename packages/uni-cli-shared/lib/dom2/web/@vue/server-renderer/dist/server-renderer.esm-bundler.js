@@ -8,6 +8,17 @@ import { EMPTY_OBJ, NOOP, escapeHtml, escapeHtmlComment, hasOwn, includeBooleanA
 import { normalizeRpx } from "@dcloudio/uni-shared";
 //#region packages/server-renderer/src/helpers/ssrRenderAttrs.ts
 const shouldIgnoreProp = /*@__PURE__*/ makeMap(`,key,ref,innerHTML,textContent,ref_key,ref_for`);
+function ssrRenderTextAttrs(props, lines, style) {
+	let attrs = "";
+	if (props) {
+		const { style: ownStyle, ...rest } = props;
+		style = ownStyle;
+		attrs = ssrRenderAttrs(rest);
+	}
+	const css = ssrRenderStyle(style);
+	if (typeof lines === "number" && Number.isInteger(lines) && lines > 0) return attrs + ` uni-text-max-lines style="--uni-text-max-lines:${lines};${css}"`;
+	return style == null ? attrs : attrs + ` style="${css}"`;
+}
 function ssrRenderAttrs(props, tag) {
 	let ret = "";
 	for (let key in props) {
@@ -490,7 +501,12 @@ function renderElementVNode(push, vnode, parentComponent, slotScopeId, renderChi
 	const tag = vnode.type;
 	let { props, children, shapeFlag, scopeId } = vnode;
 	let openTag = `<${tag}`;
-	if (props) openTag += ssrRenderAttrs(props, tag);
+	if (props) {
+		if (tag === "span" && "__uniTextMaxLines" in props && "uni-text" in props) {
+			const { __uniTextMaxLines, ...attrs } = props;
+			openTag += ssrRenderTextAttrs(attrs, __uniTextMaxLines);
+		} else openTag += ssrRenderAttrs(props, tag);
+	}
 	const renderedScopeIds = [];
 	const appendScopeId = (id) => {
 		if (id && (!props || !hasOwn(props, id)) && !renderedScopeIds.includes(id)) {
@@ -755,4 +771,4 @@ function pipeToWebWritable(input, context = {}, writable) {
 //#region packages/server-renderer/src/index.ts
 initDirectivesForSSR();
 //#endregion
-export { pipeToNodeWritable, pipeToWebWritable, renderToNodeStream, renderToSimpleStream, renderToStream, renderToString, renderToWebStream, ssrGetDirectiveProps, ssrGetDynamicModelProps, ssrIncludeBooleanAttr, ssrInterpolate, ssrLooseContain, ssrLooseEqual, ssrRenderAttr, ssrRenderAttrs, ssrRenderClass, ssrRenderComponent, ssrRenderDynamicAttr, renderDynamicComponent as ssrRenderDynamicComponent, ssrRenderDynamicModel, ssrRenderList, ssrRenderSlot, ssrRenderSlotInner, ssrRenderStyle, ssrRenderSuspense, ssrRenderTeleport, renderVNode as ssrRenderVNode };
+export { pipeToNodeWritable, pipeToWebWritable, renderToNodeStream, renderToSimpleStream, renderToStream, renderToString, renderToWebStream, ssrGetDirectiveProps, ssrGetDynamicModelProps, ssrIncludeBooleanAttr, ssrInterpolate, ssrLooseContain, ssrLooseEqual, ssrRenderAttr, ssrRenderAttrs, ssrRenderClass, ssrRenderComponent, ssrRenderDynamicAttr, renderDynamicComponent as ssrRenderDynamicComponent, ssrRenderDynamicModel, ssrRenderList, ssrRenderSlot, ssrRenderSlotInner, ssrRenderStyle, ssrRenderSuspense, ssrRenderTeleport, ssrRenderTextAttrs, renderVNode as ssrRenderVNode };

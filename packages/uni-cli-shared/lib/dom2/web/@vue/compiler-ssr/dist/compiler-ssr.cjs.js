@@ -18,6 +18,7 @@ const SSR_RENDER_SLOT = Symbol(`ssrRenderSlot`);
 const SSR_RENDER_SLOT_INNER = Symbol(`ssrRenderSlotInner`);
 const SSR_RENDER_CLASS = Symbol(`ssrRenderClass`);
 const SSR_RENDER_STYLE = Symbol(`ssrRenderStyle`);
+const SSR_RENDER_TEXT_ATTRS = Symbol("ssrRenderTextAttrs");
 const SSR_RENDER_ATTRS = Symbol(`ssrRenderAttrs`);
 const SSR_RENDER_ATTR = Symbol(`ssrRenderAttr`);
 const SSR_RENDER_DYNAMIC_ATTR = Symbol(`ssrRenderDynamicAttr`);
@@ -39,6 +40,7 @@ const ssrHelpers = {
 	[SSR_RENDER_SLOT_INNER]: `ssrRenderSlotInner`,
 	[SSR_RENDER_CLASS]: `ssrRenderClass`,
 	[SSR_RENDER_STYLE]: `ssrRenderStyle`,
+	[SSR_RENDER_TEXT_ATTRS]: `ssrRenderTextAttrs`,
 	[SSR_RENDER_ATTRS]: `ssrRenderAttrs`,
 	[SSR_RENDER_ATTR]: `ssrRenderAttr`,
 	[SSR_RENDER_DYNAMIC_ATTR]: `ssrRenderDynamicAttr`,
@@ -256,6 +258,9 @@ const ssrTransformStyle = (node, context) => {
 const ssrTransformElement = (node, context) => {
 	if (node.type !== 1 || node.tagType !== 0) return;
 	return function ssrPostTransformElement() {
+		const linesBinding = node.__uniMaxLines;
+		const lines = linesBinding === null || linesBinding === void 0 ? void 0 : linesBinding.exp;
+		if (linesBinding) node.props.splice(node.props.indexOf(linesBinding), 1);
 		const openTag = [`<${node.tag}`];
 		const needTagForRuntime = node.tag === "textarea" || node.tag.indexOf("-") > 0;
 		const hasDynamicVBind = (0, _vue_compiler_dom.hasDynamicKeyVBind)(node);
@@ -276,7 +281,7 @@ const ssrTransformElement = (node, context) => {
 			const { props, directives } = (0, _vue_compiler_dom.buildProps)(node, context, node.props, false, false, true);
 			if (props || directives.length) {
 				const mergedProps = buildSSRProps(props, directives, context);
-				const propsExp = (0, _vue_compiler_dom.createCallExpression)(context.helper(SSR_RENDER_ATTRS), [mergedProps]);
+				const propsExp = (0, _vue_compiler_dom.createCallExpression)(context.helper(lines ? SSR_RENDER_TEXT_ATTRS : SSR_RENDER_ATTRS), [mergedProps]);
 				if (node.tag === "textarea") {
 					const existingText = node.children[0];
 					if (!hasContentOverrideDirective(node) && (!existingText || existingText.type !== 5)) {
@@ -298,6 +303,11 @@ const ssrTransformElement = (node, context) => {
 						rawChildrenMap.set(node, (0, _vue_compiler_dom.createConditionalExpression)((0, _vue_compiler_dom.createSimpleExpression)(`"textContent" in ${tempId}`, false), (0, _vue_compiler_dom.createCallExpression)(context.helper(SSR_INTERPOLATE), [(0, _vue_compiler_dom.createSimpleExpression)(`${tempId}.textContent`, false)]), (0, _vue_compiler_dom.createSimpleExpression)(`${tempId}.innerHTML ?? ''`, false), false));
 					}
 				}
+				if (lines) propsExp.arguments.push((0, _vue_compiler_dom.createCompoundExpression)([
+					"(",
+					lines,
+					")"
+				]));
 				if (needTagForRuntime) propsExp.arguments.push(`"${node.tag}"`);
 				if (guardSlotAttrs) slotAttrsExp = propsExp;
 				else openTag.push(propsExp);
@@ -309,6 +319,7 @@ const ssrTransformElement = (node, context) => {
 		let dynamicStyleBinding = void 0;
 		let staticStyleBinding = void 0;
 		let staticStyleIndex = -1;
+		const textStyles = lines && !needMergeProps ? [] : void 0;
 		for (let i = 0; i < node.props.length; i++) {
 			const prop = node.props[i];
 			if (node.tag === "input" && isTrueFalseValue(prop)) continue;
@@ -334,6 +345,10 @@ const ssrTransformElement = (node, context) => {
 								if (attrName === "key" || attrName === "ref") continue;
 								if (attrName === "class") openTag.push(` class="`, dynamicClassBinding = (0, _vue_compiler_dom.createCallExpression)(context.helper(SSR_RENDER_CLASS), [value]), `"`);
 								else if (attrName === "style") {
+									if (textStyles) {
+										textStyles.push(value);
+										continue;
+									}
 									if (dynamicStyleBinding) mergeCall(dynamicStyleBinding, value);
 									else {
 										dynamicStyleBinding = (0, _vue_compiler_dom.createCallExpression)(context.helper(SSR_RENDER_STYLE), [staticStyleBinding ? (0, _vue_compiler_dom.createArrayExpression)([staticStyleBinding, value]) : value]);
@@ -366,6 +381,11 @@ const ssrTransformElement = (node, context) => {
 				else if (!needMergeProps) {
 					if (name === "key" || name === "ref") continue;
 					if (name === "class" && prop.value) staticClassBinding = JSON.stringify(prop.value.content);
+					if (name === "style" && textStyles) {
+						var _prop$value;
+						textStyles.push(JSON.stringify(((_prop$value = prop.value) === null || _prop$value === void 0 ? void 0 : _prop$value.content) || ""));
+						continue;
+					}
 					if (name === "style" && prop.value) {
 						const style = (0, _vue_shared.parseStringStyle)(prop.value.content);
 						if (dynamicStyleBinding) mergeCall(dynamicStyleBinding, JSON.stringify(style));
@@ -381,6 +401,18 @@ const ssrTransformElement = (node, context) => {
 					openTag.push(` ${name}` + (prop.value ? `="${(0, _vue_shared.escapeHtml)(prop.value.content)}"` : ``));
 				}
 			}
+		}
+		if (textStyles && lines) {
+			const style = textStyles.length > 1 ? (0, _vue_compiler_dom.createArrayExpression)(textStyles) : textStyles[0] || "null";
+			openTag.push((0, _vue_compiler_dom.createCallExpression)(context.helper(SSR_RENDER_TEXT_ATTRS), [
+				"null",
+				(0, _vue_compiler_dom.createCompoundExpression)([
+					"(",
+					lines,
+					")"
+				]),
+				style
+			]));
 		}
 		if (dynamicClassBinding && staticClassBinding) {
 			mergeCall(dynamicClassBinding, staticClassBinding);

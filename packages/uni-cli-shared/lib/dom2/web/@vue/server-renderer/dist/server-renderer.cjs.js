@@ -45,6 +45,17 @@ let _dcloudio_uni_shared = require("@dcloudio/uni-shared");
 let _vue_compiler_ssr = require("@vue/compiler-ssr");
 //#region packages/server-renderer/src/helpers/ssrRenderAttrs.ts
 const shouldIgnoreProp = /*@__PURE__*/ (0, _vue_shared.makeMap)(`,key,ref,innerHTML,textContent,ref_key,ref_for`);
+function ssrRenderTextAttrs(props, lines, style) {
+	let attrs = "";
+	if (props) {
+		const { style: ownStyle, ...rest } = props;
+		style = ownStyle;
+		attrs = ssrRenderAttrs(rest);
+	}
+	const css = ssrRenderStyle(style);
+	if (typeof lines === "number" && Number.isInteger(lines) && lines > 0) return attrs + ` uni-text-max-lines style="--uni-text-max-lines:${lines};${css}"`;
+	return style == null ? attrs : attrs + ` style="${css}"`;
+}
 function ssrRenderAttrs(props, tag) {
 	let ret = "";
 	for (let key in props) {
@@ -298,6 +309,7 @@ var internal_exports = /* @__PURE__ */ __exportAll({
 	ssrRenderStyle: () => ssrRenderStyle,
 	ssrRenderSuspense: () => ssrRenderSuspense,
 	ssrRenderTeleport: () => ssrRenderTeleport,
+	ssrRenderTextAttrs: () => ssrRenderTextAttrs,
 	ssrRenderVNode: () => renderVNode
 });
 //#endregion
@@ -582,7 +594,12 @@ function renderElementVNode(push, vnode, parentComponent, slotScopeId, renderChi
 	const tag = vnode.type;
 	let { props, children, shapeFlag, scopeId } = vnode;
 	let openTag = `<${tag}`;
-	if (props) openTag += ssrRenderAttrs(props, tag);
+	if (props) {
+		if (tag === "span" && "__uniTextMaxLines" in props && "uni-text" in props) {
+			const { __uniTextMaxLines, ...attrs } = props;
+			openTag += ssrRenderTextAttrs(attrs, __uniTextMaxLines);
+		} else openTag += ssrRenderAttrs(props, tag);
+	}
 	const renderedScopeIds = [];
 	const appendScopeId = (id) => {
 		if (id && (!props || !(0, _vue_shared.hasOwn)(props, id)) && !renderedScopeIds.includes(id)) {
@@ -875,4 +892,5 @@ exports.ssrRenderSlotInner = ssrRenderSlotInner;
 exports.ssrRenderStyle = ssrRenderStyle;
 exports.ssrRenderSuspense = ssrRenderSuspense;
 exports.ssrRenderTeleport = ssrRenderTeleport;
+exports.ssrRenderTextAttrs = ssrRenderTextAttrs;
 exports.ssrRenderVNode = renderVNode;

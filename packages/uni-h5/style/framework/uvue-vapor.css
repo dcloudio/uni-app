@@ -388,6 +388,12 @@ span:where([uni-text]) > span:where([uni-text]) {
   display: inline;
 }
 
+span:where([uni-text-max-lines]) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--uni-text-max-lines);
+}
+
 span:where([uni-text][selectable]) {
   cursor: auto;
   user-select: text;

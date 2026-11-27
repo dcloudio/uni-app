@@ -4831,6 +4831,7 @@ function deactivate(vnode, container, { m: move }, parentComponent, parentSuspen
 		instance.isDeactivated = true;
 	}, void 0, parentSuspense);
 	devtoolsComponentAdded(instance);
+	instance.__keepAliveStorageContainer = container;
 }
 //#endregion
 //#region packages/runtime-core/src/apiLifecycle.ts
@@ -13038,6 +13039,37 @@ function checkHydrationStyleMismatch(el, value, normalizedValue, isIncremental) 
 		});
 	} else styleHasMismatch(el, value, normalizedValue, isIncremental);
 }
+const textLinesVar = "--uni-text-max-lines";
+function setTextMaxLines(el, value) {
+	const lines = typeof value === "number" && Number.isInteger(value) && value > 0 ? value : 0;
+	const prev = el.$textMaxLines;
+	if (prev === lines) return;
+	if (!lines) {
+		if (prev || isHydrating$1) {
+			el.removeAttribute("uni-text-max-lines");
+			el.style.removeProperty(textLinesVar);
+		}
+		if (prev) el.$textMaxLines = 0;
+		return;
+	}
+	if (prev === void 0) {
+		const style = el.style;
+		let cssVars = style[CSS_VAR_TEXT] || "";
+		Object.defineProperty(style, CSS_VAR_TEXT, {
+			configurable: true,
+			get() {
+				const lines = el.$textMaxLines;
+				return lines ? cssVars + "--uni-text-max-lines:" + lines + ";" : cssVars;
+			},
+			set(value) {
+				cssVars = value;
+			}
+		});
+	}
+	el.$textMaxLines = lines;
+	if (!prev) el.setAttribute("uni-text-max-lines", "");
+	el.style.setProperty(textLinesVar, String(lines));
+}
 function setStyle(el, value) {
 	if (isHydrating$1 && /* @__PURE__ */ isReactive(value)) for (const key in value) value[key];
 	if (el.$root) setStyleIncremental(el, value);
@@ -13254,6 +13286,7 @@ function adoptRoot(el, attrs) {
 		if (style !== null) {
 			const sty = meta.sty = (0, _vue_shared.parseStringStyle)(style);
 			if (hydrated && hydrated.style) for (const key in hydrated.style) delete sty[key.startsWith("--") ? key : (0, _vue_shared.hyphenate)(key)];
+			if (el.$textMaxLines !== void 0) delete sty[textLinesVar];
 			if (vShowOriginalDisplay in el) {
 				const display = el[vShowOriginalDisplay];
 				if (display) sty.display = display;
@@ -13302,6 +13335,7 @@ function styleHasMismatch(el, value, normalizedValue, isIncremental, instance = 
 	const actualStyleMap = toStyleMap(actual || "");
 	const expected = (0, _dcloudio_uni_shared.normalizeRpx)((0, _vue_shared.isString)(value) ? value : (0, _vue_shared.stringifyStyle)(normalizedValue));
 	const expectedStyleMap = toStyleMap(expected);
+	if (el.$textMaxLines) expectedStyleMap.set(textLinesVar, String(el.$textMaxLines));
 	if (el[vShowHidden]) expectedStyleMap.set("display", "none");
 	if (isVaporComponent(instance)) resolveCssVars$1(instance, el, expectedStyleMap);
 	let hasMismatch = false;
@@ -17377,6 +17411,7 @@ const VaporKeepAlive = /*@__PURE__*/ withKeepAliveEnabled$1(/* @__PURE__ */ defi
 		cache: Object
 	},
 	setup(props, { slots, expose }) {
+		expose({ getStorageContainer: () => storageContainer });
 		if (!slots.default) return;
 		const keepAliveInstance = currentInstance;
 		const cache = /* @__PURE__ */ new Map();
@@ -23837,6 +23872,7 @@ function setImageDynamicEvents(el, events) {
 //#endregion
 exports.BaseTransition = BaseTransition;
 exports.BaseTransitionPropsValidators = BaseTransitionPropsValidators;
+exports.CSS_VAR_TEXT = CSS_VAR_TEXT;
 exports.Comment = Comment$1;
 exports.DeprecationTypes = DeprecationTypes;
 exports.DynamicFragment = DynamicFragment;
@@ -24273,6 +24309,7 @@ exports.setStaticTemplateRef = setStaticTemplateRef;
 exports.setStyle = setStyle;
 exports.setTemplateRefBinding = setTemplateRefBinding;
 exports.setText = setText;
+exports.setTextMaxLines = setTextMaxLines;
 exports.setTransitionHooks = setTransitionHooks;
 exports.setUniPageHooksInitializer = setUniPageHooksInitializer;
 exports.setValue = setValue;

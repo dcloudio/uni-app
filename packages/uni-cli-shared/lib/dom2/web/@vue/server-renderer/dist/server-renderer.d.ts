@@ -46,6 +46,7 @@ export declare function ssrRenderComponent(comp: Component | string, props?: Pro
 export declare function ssrRenderTeleport(parentPush: PushFn, contentRenderFn: (push: PushFn) => void, target: string, disabled: boolean, parentComponent: ComponentInternalInstance): void;
 //#endregion
 //#region temp/packages/server-renderer/src/helpers/ssrRenderAttrs.d.ts
+export declare function ssrRenderTextAttrs(props: Record<string, unknown> | null, lines: unknown, style?: unknown): string;
 export declare function ssrRenderAttrs(props: Record<string, unknown>, tag?: string): string;
 export declare function ssrRenderDynamicAttr(key: string, value: unknown, tag?: string): string;
 export declare function ssrRenderAttr(key: string, value: unknown): string;

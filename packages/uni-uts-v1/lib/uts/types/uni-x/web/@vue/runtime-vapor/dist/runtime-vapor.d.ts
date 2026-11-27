@@ -708,6 +708,7 @@ export declare function createInvoker(handler: MaybeEventHandlerValue, native?: 
 //#endregion
 //#region temp/packages/runtime-vapor/src/dom/prop.d.ts
 type TargetElement = Element & {
+  $textMaxLines?: number;
   $root?: boolean | RootMeta;
   $html?: string;
   $cls?: string;
@@ -728,6 +729,7 @@ export declare function setAttr(el: any, key: string, value: any, isSVG?: boolea
 export declare function setDOMProp(el: any, key: string, value: any, forceHydrate?: boolean, attrName?: string): void;
 export declare function setClass(el: TargetElement, value: any, isSVG?: boolean, isNormalized?: boolean): void;
 export declare function setClassName(el: TargetElement, flags: number, cls: string | string[], prefix?: string, suffix?: string): void;
+export declare function setTextMaxLines(el: HTMLElement & TargetElement, value: unknown): void;
 export declare function setStyle(el: TargetElement, value: any): void;
 export declare function setValue(el: TargetElement, value: any, forceHydrate?: boolean): void;
 /**
