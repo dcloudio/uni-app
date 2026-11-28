@@ -572,22 +572,27 @@
 	.uni-easyinput {
 		width: 100%;
 		min-width: 0;
-		min-height: 36px;
+		min-height: 32px;
 		flex: 1;
 		flex-direction: row;
 		align-items: center;
 		box-sizing: border-box;
-		background-color: var(--list-background-color, #ffffff);
+		/* #ifdef uniVersion >=5.41 */
+		background-color: var(--uni-field-fill, #ffffff);
+		/* #endif */
+		/* #ifdef uniVersion <5.41 */
+		border-color: var(--input-border-color, #dcdfe6);
+		/* #endif */
 		border-width: 1px;
 		border-style: solid;
-		border-color: var(--input-border-color, #dcdfe6);
+		border-color: var(--uni-border);
 		border-radius: 5px;
 		transition-property: border-color;
 		transition-duration: 0.2s;
 	}
 
 	.uni-easyinput--focused {
-		border-color: #496bec;
+		border-color: var(--uni-system-blue,#496bec);
 	}
 
 	.uni-easyinput--disabled {
@@ -603,18 +608,25 @@
 		flex: 1;
 		min-width: 0;
 		width: auto;
+		/* #ifdef uniVersion <5.41 */
 		color: var(--text-color, #333333);
-		background-color: transparent;
+		/* #endif */
+		/* background-color: transparent; */
 		font-size: 14px;
 		box-sizing: border-box;
 	}
 
 	.uni-easyinput__field--disabled {
+		/* #ifdef uniVersion <5.41 */
 		color: var(--active-color, #d5d5d5);
+		/* #endif */
+		/* #ifdef uniVersion >=5.41 */
+		color: var(--uni-disabled-text);
+		/* #endif */
 	}
 
 	.uni-easyinput__input {
-		height: 34px;
+		height: 32px;
 		padding: 0 10px;
 	}
 
@@ -628,8 +640,12 @@
 
 	.uni-easyinput__icon {
 		padding: 6px 5px;
+		/* #ifdef uniVersion <5.41 */
 		color: var(--arrow-color, #c0c4cc);
-		background-color: transparent;
+		/* #endif */
+		/* #ifdef uniVersion >=5.41 */
+		color: var(--uni-secondary-text);
+		/* #endif */
 		font-size: 22px;
 	}
 
@@ -649,12 +665,12 @@
 	}
 
 	.uni-easyinput__icon:focus-visible {
-		outline: 2px solid #496bec;
+		outline: 2px solid var(--uni-system-blue,#496bec);
 		outline-offset: 1px;
 	}
 	/* #endif */
 
 	.uni-easyinput__icon--focused {
-		color: #496bec;
+		color: var(--uni-system-blue,#496bec);
 	}
 </style>

@@ -120,24 +120,24 @@
 
 	</form>
 
-	<uni-forms-item label="number-box">
+	<uni-forms-item label="number-box" label-position="top">
 		<uni-number-box v-model="data.numberBox" :disabled="isDisabled" />
 	</uni-forms-item>
-	<uni-forms-item label="combobox">
+	<uni-forms-item label="combobox" label-position="top">
 		<uni-combobox v-model="data.combobox" :options="comboboxOptions" placeholder="请选择选项"
 			:disabled="isDisabled" />
 	</uni-forms-item>
-	<uni-forms-item label="easyinput">
+	<uni-forms-item label="easyinput" label-position="top">
 		<uni-easyinput v-model="data.easyInput" placeholder="请输入内容" :disabled="isDisabled" />
 	</uni-forms-item>
-	<uni-forms-item label="data-checkbox">
+	<uni-forms-item label="data-checkbox" label-position="top">
 		<uni-data-checkbox v-model="data.dataCheckbox" :localdata="dataCheckboxOptions" :disabled="isDisabled" />
 	</uni-forms-item>
-	<uni-forms-item label="data-picker">
+	<uni-forms-item label="data-picker" label-position="top">
 		<uni-data-picker v-model="data.dataPicker" :localdata="dataPickerOptions" placeholder="请选择班级"
 			:readonly="isDisabled" />
 	</uni-forms-item>
-	<uni-forms-item label="calendar-picker">
+	<uni-forms-item label="calendar-picker" label-position="top">
 		<uni-calendar-picker v-model="data.calendarPicker" placeholder="请选择日期" :disabled="isDisabled" />
 	</uni-forms-item>
 

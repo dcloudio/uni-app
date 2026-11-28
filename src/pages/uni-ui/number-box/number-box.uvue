@@ -1,22 +1,28 @@
 <template>
 	<text class="uni-h4">基础用法：</text>
 	<uni-number-box v-model="data.value1" @change="onChange" />
-	<text class="hint">当前值：{{ data.value1 }}</text>
+	<text class="uni-log">当前值：{{ data.value1 }}</text>
 
 	<text class="uni-h4">设置范围 (min=5, max=20)：</text>
 	<uni-number-box v-model="data.value2" :min="5" :max="20" />
-	<text class="hint">当前值：{{ data.value2 }}</text>
+	<text class="uni-log">当前值：{{ data.value2 }}</text>
 
 	<text class="uni-h4">步长为5 (step=5)：</text>
 	<uni-number-box v-model="data.value3" :step="5" />
-	<text class="hint">当前值：{{ data.value3 }}</text>
+	<text class="uni-log">当前值：{{ data.value3 }}</text>
 
 	<text class="uni-h4">小数步长 (step=0.1)：</text>
 	<uni-number-box v-model="data.value4" :step="0.1" :min="0" :max="10" />
-	<text class="hint">当前值：{{ data.value4 }}</text>
+	<text class="uni-log">当前值：{{ data.value4 }}</text>
 
 	<text class="uni-h4">禁用状态 (disabled)：</text>
 	<uni-number-box :value="5" :disabled="true" />
+
+	<text class="uni-h4">大号样式（高度32px）：</text>
+	<uni-number-box :value="5" btn-class="uni-number-box-big-btn" input-class="uni-number-box-big-input"/>
+
+	<text class="uni-h4">plain样式（有边框、按钮背景透明、输入框用弱背景区隔，不做两侧分割线）：</text>
+	<uni-number-box :value="5" class="uni-number-box-plain" btn-class="uni-number-box-plain-btn"/>
 
 	<text class="uni-h4">自定义按钮样式 (btn-class)：</text>
 	<uni-number-box v-model="data.value5" btn-class="custom-btn" />
@@ -29,7 +35,7 @@
 
 	<text class="uni-h4">聚焦 / 失焦事件 (focus / blur)：</text>
 	<uni-number-box v-model="data.value8" @focus="onFocus" @blur="onBlur" />
-	<text class="hint">最近一次事件：{{ data.eventLog }}</text>
+	<text class="uni-log">最近一次事件：{{ data.eventLog }}</text>
 </template>
 
 <script setup lang="ts">
@@ -75,15 +81,20 @@ defineExpose({
 </script>
 
 <style>
-page {
-	padding: 15px;
+.uni-number-box-big-btn{
+	height: 32px;
+	width: 32px;
 }
-
-.hint {
-	color: var(--text-color, #333333);
-	opacity: 0.6;
-	margin-top: 5px;
-	margin-bottom: 10px;
+.uni-number-box-big-input{
+	height: 32px;
+}
+.uni-number-box-plain{
+	border: 1px solid var(--uni-separator);
+	border-radius: 5px;
+	width: fit-content;
+}
+.uni-number-box-plain-btn{
+	background-color: transparent;
 }
 
 .custom-btn {
