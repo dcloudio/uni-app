@@ -817,3 +817,30 @@ export const initI18nChooseLocationMsgsOnce = /*#__PURE__*/ once(() => {
     )
   }
 })
+export const initI18nNavigationBarMsgsOnce = /*#__PURE__*/ once(() => {
+  const name = 'uni.navigationBar.'
+  const keys = ['back']
+  if (__UNI_FEATURE_I18N_EN__) {
+    useI18n().add(LOCALE_EN, normalizeMessages(name, keys, ['Back']), false)
+  }
+  if (__UNI_FEATURE_I18N_ES__) {
+    useI18n().add(LOCALE_ES, normalizeMessages(name, keys, ['Volver']), false)
+  }
+  if (__UNI_FEATURE_I18N_FR__) {
+    useI18n().add(LOCALE_FR, normalizeMessages(name, keys, ['Retour']), false)
+  }
+  if (__UNI_FEATURE_I18N_ZH_HANS__) {
+    useI18n().add(
+      LOCALE_ZH_HANS,
+      normalizeMessages(name, keys, ['返回']),
+      false
+    )
+  }
+  if (__UNI_FEATURE_I18N_ZH_HANT__) {
+    useI18n().add(
+      LOCALE_ZH_HANT,
+      normalizeMessages(name, keys, ['返回']),
+      false
+    )
+  }
+})
