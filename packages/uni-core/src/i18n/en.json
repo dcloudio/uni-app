@@ -34,5 +34,6 @@
   "uni.button.feedback.title": "feedback",
   "uni.button.feedback.send": "send",
   "uni.chooseLocation.search": "Find Place",
-  "uni.chooseLocation.cancel": "Cancel"
+  "uni.chooseLocation.cancel": "Cancel",
+  "uni.navigationBar.back": "Back"
 }

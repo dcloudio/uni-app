@@ -34,5 +34,6 @@
   "uni.button.feedback.title": "問題反饋",
   "uni.button.feedback.send": "發送",
   "uni.chooseLocation.search": "搜索地點",
-  "uni.chooseLocation.cancel": "取消"
+  "uni.chooseLocation.cancel": "取消",
+  "uni.navigationBar.back": "返回"
 }

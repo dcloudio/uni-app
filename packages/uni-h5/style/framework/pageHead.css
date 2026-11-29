@@ -82,6 +82,13 @@ uni-page-head {
   font-size: 0px;
 }
 
+.uni-page-head-btn--back {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
 /* .uni-page-head-btn svg {
 } */
 

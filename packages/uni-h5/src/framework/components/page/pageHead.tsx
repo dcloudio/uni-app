@@ -7,8 +7,10 @@ import {
   ICON_PATH_CLOSE,
   ICON_PATH_SEARCH,
   createSvgIconVNode,
+  initI18nNavigationBarMsgsOnce,
   invokeHook,
   updateStyle,
+  useI18n,
 } from '@dcloudio/uni-core'
 import {
   ON_NAVIGATION_BAR_BUTTON_TAP,
@@ -42,6 +44,8 @@ const ICON_PATHS = {
 export default /*#__PURE__*/ defineSystemComponent({
   name: 'PageHead',
   setup() {
+    initI18nNavigationBarMsgsOnce()
+    const { t } = useI18n()
     const headRef = ref(null)
     const pageMeta = usePageMeta()
     const navigationBar = useTheme(pageMeta.navigationBar, () => {
@@ -66,7 +70,11 @@ export default /*#__PURE__*/ defineSystemComponent({
     return () => {
       // 单页面无需back按钮
       const backButtonTsx = __UNI_FEATURE_PAGES__
-        ? createBackButtonTsx(navigationBar, pageMeta.isQuit)
+        ? createBackButtonTsx(
+            navigationBar,
+            t('uni.navigationBar.back'),
+            pageMeta.isQuit
+          )
         : null
       const leftButtonsTsx = __UNI_FEATURE_NAVIGATIONBAR_BUTTONS__
         ? createButtonsTsx(buttons.left)
@@ -102,11 +110,17 @@ export default /*#__PURE__*/ defineSystemComponent({
 
 function createBackButtonTsx(
   navigationBar: UniApp.PageNavigationBar,
+  label: string,
   isQuit?: Boolean
 ) {
   if (!isQuit) {
     return (
-      <div class="uni-page-head-btn" onClick={onPageHeadBackButton}>
+      <button
+        type="button"
+        class="uni-page-head-btn uni-page-head-btn--back"
+        aria-label={label}
+        onClick={onPageHeadBackButton}
+      >
         {createSvgIconVNode(
           ICON_PATH_BACK,
           navigationBar.type === 'transparent'
@@ -114,7 +128,7 @@ function createBackButtonTsx(
             : navigationBar.titleColor!,
           26
         )}
-      </div>
+      </button>
     )
   }
 }
