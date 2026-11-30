@@ -481,6 +481,7 @@ initValue()
 <style>
 .uni-numbox {
 	flex-direction: row;
+	align-self: flex-start;
 	/* #ifdef WEB */
 	user-select: none;
 	/* #endif */

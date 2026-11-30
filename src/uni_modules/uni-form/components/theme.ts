@@ -8,18 +8,21 @@ import { onBeforeUnmount, ref } from 'vue'
 /**
  * 组件默认值令牌：开发者未显式设置时使用。
  * input、textarea 默认背景透明；文字色由原生绘制，主题默认色需下发到原生控件。
- * 明亮主题不覆盖文字色，空字符串表示恢复原生默认值。
+ * 明亮主题下启用的控件使用空字符串恢复原生默认值。
  */
 export type FormThemeTokens = {
-	inputText : string
+	inputText : string,
+	inputDisabledText : string
 }
 
 export const FORM_THEME_LIGHT : FormThemeTokens = {
-	inputText: ''
+	inputText: '',
+	inputDisabledText: 'rgba(60, 60, 67, 0.3)'
 }
 
 export const FORM_THEME_DARK : FormThemeTokens = {
-	inputText: '#d1d1d1'
+	inputText: '#d1d1d1',
+	inputDisabledText: 'rgba(255, 255, 255, 0.40)'
 }
 
 export function resolveFormTokens(isDark : boolean) : FormThemeTokens {

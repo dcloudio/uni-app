@@ -1,4 +1,5 @@
 package uts.sdk.modules.DCloudUniGetBackgroundAudioManager;
+import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -7,6 +8,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.ServiceInfo
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
@@ -319,6 +321,18 @@ class AudioService : Service() {
 		}
 	}
 
+	private fun startForegroundCompat(notification: Notification) {
+		try {
+			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+				startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
+			} else {
+				startForeground(NOTIFICATION_ID, notification)
+			}
+		} catch (e: Exception) {
+			Log.e(tag, "startForeground failed", e)
+		}
+	}
+
 	private fun initNotification() {
 		Log.d(tag, "initNotification")
 		mNotificationBuilder =
@@ -344,7 +358,7 @@ class AudioService : Service() {
 					}
 					mNotificationBuilder?.setLargeIcon(resource)
 					val updatedNotification = mNotificationBuilder!!.build()
-					startForeground(NOTIFICATION_ID, updatedNotification)
+					startForegroundCompat(updatedNotification)
 					mNotificationManager?.notify(NOTIFICATION_ID, updatedNotification)
 				}
 			},
@@ -357,7 +371,7 @@ class AudioService : Service() {
 		setMediaStyle(mNotificationBuilder!!)
 		var notification = mNotificationBuilder!!.build()
 		// Ensure startForeground is called before notify if it's the first time or if service needs to be foregrounded.
-		startForeground(NOTIFICATION_ID, notification)
+		startForegroundCompat(notification)
 		mNotificationManager!!.notify(NOTIFICATION_ID, notification)
 		Log.d(tag, "initNotification end")
 	}

@@ -1,3 +1,6 @@
+## 1.0.4 (2026-11-30)
+- `readonly` 属性改为 `disabled`，不兼容旧属性；禁用时触发区不可交互、不再打开弹层，已选文字置灰
+- 移除 `inputclick` 事件
 ## 1.0.3 (2026-11-11)
 - `uni-data-picker-view` 列表容器 external class 由 `list-view-class` 重命名为 `list-class`，不兼容旧名称
 ## 1.0.2 (2026-11-09)

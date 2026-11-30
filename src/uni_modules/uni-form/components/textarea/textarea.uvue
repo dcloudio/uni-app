@@ -113,7 +113,7 @@
 		],
 		filterProperties: true
 	})
-	// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
+	// #ifdef APP-ANDROID || APP-IOS
 	const valueColor = useEditorColor(style)
 	// #endif
 
@@ -448,6 +448,14 @@
 		holdKeyboard: false,
 	});
 
+	// #ifdef APP-HARMONY
+	const propDisabled = computed(() => props.disabled === true || props.disabled === 'true')
+	const valueColor = useEditorColor(style, () => propDisabled.value)
+
+	function syncHarmonyTextareaAppearance() {
+		textareaView?.updateAppearance(propDisabled.value, valueColor.value)
+	}
+	// #endif
 
 	// #ifdef APP-ANDROID
 	function isAndroidTextareaAutoHeight(): boolean {
@@ -726,6 +734,9 @@
 	const instance = getCurrentInstance()
 	function onNativeViewReady() {
 		if (!textareaView) return
+		// #ifdef APP-HARMONY
+		syncHarmonyTextareaAppearance()
+		// #endif
 		// #ifdef APP-ANDROID
 		textareaView.beginUpdateBatch()
 		textareaView.updateAutoHeight(props.autoHeight)
@@ -738,9 +749,11 @@
 				case 'value':
 					textareaView.updateValue(textareaValue.value)
 					break
+				// #ifndef APP-HARMONY
 				case 'disabled':
 					textareaView.updateDisabled(props.disabled)
 					break
+				// #endif
 				case 'selection-start':
 				case 'selectionStart':
 					textareaView.updateSelectionStart(props.selectionStart)
@@ -798,8 +811,10 @@
 					break
 			}
 		}
-		// #ifdef APP-IOS || APP-HARMONY
+		// #ifdef APP-IOS
 		textareaView.updateColor(valueColor.value)
+		// #endif
+		// #ifdef APP-IOS || APP-HARMONY
 		textareaView.updateCursorColor(caretColor.value)
 		textareaView.updateSelectionColor(selectionColor.value)
 		// #endif
@@ -863,9 +878,11 @@
 
 	function onViewInit(e : UniNativeViewInitEvent) {
 		// #ifdef APP-HARMONY
-		// 首帧即传入 auto-height 相关初始值，避免原生 textarea 先按默认高度渲染。
+		// 首帧传入禁用状态、文字颜色及 auto-height 所需的初始值。
 		textareaView = new NativeTextareaView(e.detail.element, {
 			autoHeight: props.autoHeight,
+			disabled: propDisabled.value,
+			color: valueColor.value,
 			value: textareaValue.value,
 			fontSize: rpx2px(style.get('font-size')),
 			lineHeight: rpx2px(style.get('line-height')),
@@ -1071,10 +1088,13 @@
 		watch(() => style.get('font-size'), (value : string) => {
 			textareaView?.updateFontSize(rpx2px(value))
 		})
-		// #ifdef APP-IOS || APP-HARMONY
+		// #ifdef APP-IOS
 		watch(() => valueColor.value, (value : string) => {
 			textareaView?.updateColor(value)
 		})
+		// #endif
+		// #ifdef APP-HARMONY
+		watch([propDisabled, valueColor], syncHarmonyTextareaAppearance)
 		// #endif
 		watch(() => style.get('line-height'), (value : string) => {
 			textareaView?.updateLineHeight(rpx2px(value))
@@ -1121,9 +1141,11 @@
 		})
 		// #endif
 
+		// #ifndef APP-HARMONY
 		watch(() => props.disabled, (newValue : boolean) => {
 			textareaView?.updateDisabled(newValue)
 		})
+		// #endif
 		watch(() => props.maxlength, (newValue : number | string) => {
 			const oldValue = textareaValue.value
 			textareaValue.value = normalizeByMaxLength(textareaValue.value)
@@ -1146,6 +1168,9 @@
 		// #endif
 
 		watch(() => props.focus, (newValue : boolean) => {
+			// #ifdef APP-HARMONY
+			syncHarmonyTextareaAppearance()
+			// #endif
 			textareaView?.updateFocus(newValue)
 		})
 

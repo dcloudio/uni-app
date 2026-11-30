@@ -7,15 +7,15 @@ export interface Uni {
      *  "app": {
      *    "android": {
      *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "unixVer": "5.41"
      *    },
      *    "ios": {
      *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "unixVer": "5.41"
      *    },
      *    "harmony": {
      *      "uniVer": "4.23",
-     *      "unixVer": "x"
+     *      "unixVer": "5.41"
      *    }
      *  },
      *  "mp": {
@@ -62,9 +62,9 @@ export interface CreateIntersectionObserverOptions {
      * 所有阈值
      * @uniPlatform {
      *   "app": {
-     *     "android": { "uniVer": "√", "unixVer": "x" },
-     *     "ios": { "uniVer": "√", "unixVer": "x" },
-     *     "harmony": { "uniVer": "4.23", "unixVer": "x" }
+     *     "android": { "uniVer": "√", "unixVer": "5.41" },
+     *     "ios": { "uniVer": "√", "unixVer": "5.41" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "5.41" }
      *   },
      *   "mp": {
      *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
@@ -78,9 +78,9 @@ export interface CreateIntersectionObserverOptions {
      * 初始的相交比例
      * @uniPlatform {
      *   "app": {
-     *     "android": { "uniVer": "√", "unixVer": "x" },
-     *     "ios": { "uniVer": "√", "unixVer": "x" },
-     *     "harmony": { "uniVer": "4.23", "unixVer": "x" }
+     *     "android": { "uniVer": "√", "unixVer": "5.41" },
+     *     "ios": { "uniVer": "√", "unixVer": "5.41" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "5.41" }
      *   },
      *   "mp": {
      *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
@@ -94,9 +94,9 @@ export interface CreateIntersectionObserverOptions {
      * 是否同时观测多个参照节点（而非一个）
      * @uniPlatform {
      *   "app": {
-     *     "android": { "uniVer": "√", "unixVer": "x" },
-     *     "ios": { "uniVer": "√", "unixVer": "x" },
-     *     "harmony": { "uniVer": "4.23", "unixVer": "x" }
+     *     "android": { "uniVer": "√", "unixVer": "5.41" },
+     *     "ios": { "uniVer": "√", "unixVer": "5.41" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "5.41" }
      *   },
      *   "mp": {
      *     "weixin": { "uniVer": "√", "unixVer": "4.41" },

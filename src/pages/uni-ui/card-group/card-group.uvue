@@ -15,12 +15,12 @@
 		</uni-forms-item>
 		<uni-forms-item label="出生日期" label-class="label-class" class="forms-item forms-item-split">
 			<view style="flex: 1;flex-direction: row;justify-content: flex-end;">
-				<uni-calendar-picker placeholder="选择日期"  field-class="bare"></uni-calendar-picker>
+				<uni-calendar-picker placeholder="选择日期"  field-class="uni-bare"></uni-calendar-picker>
 			</view>
 		</uni-forms-item>
 		<uni-forms-item label="籍贯" label-class="label-class" class="forms-item">
 			<view style="flex: 1;flex-direction: row;justify-content: flex-end;">
-				<uni-data-picker input-class="bare" placeholder="选择城市" popup-title="请选择城市" tab-placeholder="请选择" :preload="true"
+				<uni-data-picker input-class="uni-bare" placeholder="选择城市" popup-title="请选择城市" tab-placeholder="请选择" :preload="true"
     :step-searh="true" self-field="code" parent-field="parent_code" collection="opendb-city-china" orderby="value asc"
     :page-size="50" field="code as value, name as text, eq(type, 2) as isleaf" :limitlevel="10" v-model="address">
 				</uni-data-picker>
@@ -30,10 +30,10 @@
 
 	<view class="uni-card">
 		<uni-forms-item label="easyinput" label-class="label-class" class="forms-item forms-item-split" >
-			<uni-easyinput placeholder="带清楚按钮" class="bare" input-class="text-right" placeholder-class="text-right" clearable></uni-easyinput>
+			<uni-easyinput placeholder="带清楚按钮" class="uni-bare" input-class="text-right" placeholder-class="text-right" clearable></uni-easyinput>
 		</uni-forms-item>
 		<uni-forms-item label="combobox" label-class="label-class" class="forms-item forms-item-split" >
-			<uni-combobox placeholder="仅选择，不可输入" 	field-class="bare" placeholder-class="text-right" value-class="text-right" :options="refOptions"></uni-combobox>
+			<uni-combobox placeholder="仅选择，不可输入" 	field-class="uni-bare" placeholder-class="text-right" value-class="text-right" :options="refOptions"></uni-combobox>
 		</uni-forms-item>
 		<uni-forms-item class="forms-item" >
 			<view class="uni-row row" style="height: 32px;">
@@ -112,10 +112,6 @@
 	}
 	.forms-item-split{
 		border-bottom: 0.5px solid var(--uni-separator);
-	}
-	.bare{
-		background-color: transparent;
-		border: none;
 	}
 	.text-right{
 		text-align: right;

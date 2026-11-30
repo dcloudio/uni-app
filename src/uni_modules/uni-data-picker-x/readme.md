@@ -144,16 +144,15 @@
 </uni-data-picker>
 ```
 
-### 只读模式
+### 禁用
 
-只读状态下不会打开选择弹窗，点击输入框会触发 `inputclick`：
+禁用状态下触发区不可交互，点击不会打开选择弹窗，已选文字会置灰：
 
 ```html
 <uni-data-picker
-  :readonly="true"
+  disabled
   :localdata="classDataTree"
   v-model="classValue"
-  @inputclick="onInputClick"
 />
 ```
 
@@ -227,7 +226,7 @@
 
 - `localdata` 优先级高于 `collection`，同时传入时使用本地数据。
 - 单列模式在选中节点后触发 `change`；多列树形模式在选中叶子节点（或没有子节点的节点）后触发 `change`，点击非叶子节点时只触发 `nodeclick`。
-- `readonly` 只控制是否打开弹窗，不会禁用组件本身；只读时点击输入框会触发 `inputclick`。
+- `disabled` 会完全禁用触发区，点击不会打开弹窗，也不会触发任何事件。
 - 云端数据依赖 uniCloud 服务空间，未关联服务空间时查询会失败，错误信息会通过默认插槽的 `error` 参数或组件的 `error-class` 区域展示。
 - 组件已内置基础暗黑模式样式（`prefers-color-scheme: dark`）。如需更精细的暗色主题，可通过外部 `class` 与 externalClass 组合覆盖颜色。
 - 以下参数已预留，当前版本暂未参与内部逻辑：`page-data`、`multiple`、`manual`、`load-time`、`preload`、`step-searh`、`page-indistinct`。

@@ -9,6 +9,7 @@
 #include <arkui/node_attributes/text_common.h>
 #include <arkui/node_attributes/text_input.h>
 #include <algorithm>
+#include <any>
 #include <array>
 #include <cctype>
 #include <cmath>
@@ -23,6 +24,39 @@ namespace uniappx::form {
 namespace {
 
 constexpr float kDefaultInputHeight = 24.0f;
+
+class NativeInputEvent final : public NativeViewEvent {
+public:
+  NativeInputEvent(const char *type, const char *value, UniAttributeMap attributes)
+      : NativeViewEvent(type), value_(value ? value : "") {
+    auto &event_attributes = detail().detail();
+    event_attributes = std::move(attributes);
+    if (value) {
+      // Use the Harmony bridge's C-string conversion across shared libraries.
+      event_attributes.emplace("value", value_.c_str());
+    }
+  }
+
+  NativeInputEvent(const NativeInputEvent &other)
+      : NativeViewEvent(other), value_(other.value_) {
+    auto &attributes = detail().detail();
+    const auto value = attributes.find("value");
+    if (value == attributes.end()) return;
+
+    // The copied pointer must refer to the clone's text so it can outlive the original.
+    const auto *text = std::any_cast<const char *>(&value->second);
+    if (text && *text == other.value_.c_str()) {
+      value->second = value_.c_str();
+    }
+  }
+
+  std::unique_ptr<Event> clone() const override {
+    return std::make_unique<NativeInputEvent>(*this);
+  }
+
+private:
+  const std::string value_;
+};
 
 std::string trim(const std::string &value) {
   size_t start = 0;
@@ -372,6 +406,9 @@ NativeInputView::~NativeInputView() {
   UniAppX_ArkUIModuleInterface->unregisterNodeEvent(input_node_, NODE_TEXT_INPUT_ON_SUBMIT);
   UniAppX_ArkUIModuleInterface->unregisterNodeEvent(
       input_node_, NODE_TEXT_INPUT_ON_TEXT_SELECTION_CHANGE);
+  if (!enabled_) {
+    UniAppX_ArkUIModuleInterface->unregisterNodeEvent(input_node_, NODE_ON_ACCESSIBILITY_ACTIONS);
+  }
   UniAppX_ArkUIModuleInterface->removeNodeEventReceiver(input_node_, onInputEvent);
   // Once bound, the native-view host owns the ArkUI subtree lifecycle. During
   // page close the host and the component are torn down concurrently; removing
@@ -492,7 +529,7 @@ void NativeInputView::applyConfiguration(const std::string &configuration) {
     return;
   }
 
-  if (enabled_ != next.enabled) setEnabled(next.enabled);
+  setEnabled(next.enabled);
   if (max_length_ != next.max_length) setMaxLength(next.max_length);
 
   if (!stringEquals(type_, next.type) || password_ != next.password) {
@@ -615,6 +652,8 @@ void NativeInputView::ensureInputNode() {
   if (!input_node_) {
     return;
   }
+  // Load the initial value before the text change listener can observe it.
+  setStringAttribute(NODE_TEXT_INPUT_TEXT, value_);
   UniAppX_ArkUIModuleInterface->addNodeEventReceiver(input_node_, onInputEvent);
   uses_preview_change_event_ =
       UniAppX_ArkUIModuleInterface->registerNodeEvent(
@@ -643,8 +682,9 @@ void NativeInputView::ensureInputNode() {
   setBoolAttribute(NODE_TEXT_INPUT_SHOW_UNDERLINE, false);
   setFourFloatAttribute(NODE_PADDING, 0.0f, 0.0f, 0.0f, 0.0f);
   setFourFloatAttribute(NODE_BORDER_RADIUS, 0.0f, 0.0f, 0.0f, 0.0f);
-  setStringAttribute(NODE_TEXT_INPUT_TEXT, value_);
-  setBoolAttribute(NODE_ENABLED, enabled_);
+  if (!enabled_) {
+    updateInteraction();
+  }
   if (max_length_ >= 0) {
     setIntAttribute(NODE_TEXT_INPUT_MAX_LENGTH, max_length_);
   }
@@ -695,7 +735,8 @@ void NativeInputView::ensureInputNode() {
   native_view_element_->bindHarmonyNativeNode(input_node_);
   // Attribute updates can arrive before setElement() creates the ArkUI node.
   // Replay the requested focus after all input state has been restored.
-  setBoolAttribute(NODE_FOCUS_STATUS, is_focused_ || auto_focus_);
+  is_focused_ = enabled_ && is_focused_;
+  setBoolAttribute(NODE_FOCUS_STATUS, is_focused_ || (enabled_ && auto_focus_));
 }
 
 void NativeInputView::onInputEvent(ArkUI_NodeEvent *event) {
@@ -707,16 +748,15 @@ void NativeInputView::onInputEvent(ArkUI_NodeEvent *event) {
   const auto type = OH_ArkUI_NodeEvent_GetEventType(event);
   if (type == NODE_TEXT_INPUT_ON_CHANGE_WITH_PREVIEW_TEXT) {
     auto *change_event = OH_ArkUI_NodeEvent_GetTextChangeEvent(event);
-    const char *value = change_event && change_event->pStr
-        ? change_event->pStr
-        : "";
-    const bool composing = change_event && change_event->pExtendStr
-        && change_event->pExtendStr[0] != '\0';
+    if (!change_event || !change_event->pStr) return;
+    const char *value = change_event->pStr;
+    const bool composing = change_event->pExtendStr && change_event->pExtendStr[0] != '\0';
     self->value_ = value;
     self->dispatchInputEvent("input", value, self->getCursor(), composing);
   } else if (type == NODE_TEXT_INPUT_ON_CHANGE) {
     auto *change_event = OH_ArkUI_NodeEvent_GetStringAsyncEvent(event);
-    const char *value = change_event && change_event->pStr ? change_event->pStr : "";
+    if (!change_event || !change_event->pStr) return;
+    const char *value = change_event->pStr;
     self->value_ = value;
     self->dispatchInputEvent("input", value, self->getCursor());
   } else if (type == NODE_ON_FOCUS) {
@@ -750,9 +790,6 @@ void NativeInputView::dispatchInputEvent(const char *type, const char *value,
   }
 
   UniAttributeMap detail;
-  if (value) {
-    detail.emplace("value", std::string(value));
-  }
   if (std::string_view(type) == "focus") {
     detail.emplace("height", 0);
   }
@@ -762,8 +799,8 @@ void NativeInputView::dispatchInputEvent(const char *type, const char *value,
   if (std::string_view(type) == "input") {
     detail.emplace("composing", composing);
   }
-  element_->GetNativeView()->DispatchEvent(std::make_shared<NativeViewEvent>(
-      type, NativeViewEventDetail(std::move(detail))));
+  element_->GetNativeView()->DispatchEvent(std::make_shared<NativeInputEvent>(
+      type, value, std::move(detail)));
 }
 
 void NativeInputView::setStringAttribute(ArkUI_NodeAttributeType type,
@@ -844,9 +881,36 @@ void NativeInputView::setValue(const std::string &value) {
 }
 
 void NativeInputView::setEnabled(bool enabled) {
+  if (enabled_ == enabled) return;
   enabled_ = enabled;
+  updateInteraction();
   ensureInputNode();
-  setBoolAttribute(NODE_ENABLED, enabled_);
+}
+
+void NativeInputView::updateInteraction() {
+  if (!input_node_) return;
+  // ArkUI attenuates the text color when NODE_ENABLED is false.
+  setBoolAttribute(NODE_FOCUSABLE, enabled_);
+  setIntAttribute(NODE_HIT_TEST_BEHAVIOR,
+                  enabled_ ? ARKUI_HIT_TEST_MODE_DEFAULT : ARKUI_HIT_TEST_MODE_NONE);
+  if (enabled_) {
+    resetAttribute(NODE_ACCESSIBILITY_ACTIONS);
+    UniAppX_ArkUIModuleInterface->unregisterNodeEvent(input_node_, NODE_ON_ACCESSIBILITY_ACTIONS);
+    resetAttribute(NODE_ACCESSIBILITY_STATE);
+    return;
+  }
+  // Route clipboard actions to our receiver, which intentionally ignores them.
+  ArkUI_NumberValue actions = {.u32 = ARKUI_ACCESSIBILITY_ACTION_CUT |
+      ARKUI_ACCESSIBILITY_ACTION_COPY | ARKUI_ACCESSIBILITY_ACTION_PASTE};
+  ArkUI_AttributeItem action_item = {&actions, 1};
+  UniAppX_ArkUIModuleInterface->registerNodeEvent(input_node_, NODE_ON_ACCESSIBILITY_ACTIONS, 0, this);
+  UniAppX_ArkUIModuleInterface->setAttribute(input_node_, NODE_ACCESSIBILITY_ACTIONS, &action_item);
+  if (auto *state = OH_ArkUI_AccessibilityState_Create()) {
+    OH_ArkUI_AccessibilityState_SetDisabled(state, 1);
+    ArkUI_AttributeItem item = {.object = state};
+    UniAppX_ArkUIModuleInterface->setAttribute(input_node_, NODE_ACCESSIBILITY_STATE, &item);
+    OH_ArkUI_AccessibilityState_Dispose(state);
+  }
 }
 
 void NativeInputView::setMaxLength(int max_length) {
@@ -912,7 +976,7 @@ void NativeInputView::setPassword(bool password) {
 void NativeInputView::updateAutoFocus(bool auto_focus) {
   auto_focus_ = auto_focus;
   ensureInputNode();
-  if (auto_focus_) {
+  if (enabled_ && auto_focus_) {
     setBoolAttribute(NODE_FOCUS_STATUS, true);
   }
 }
@@ -1092,6 +1156,7 @@ void NativeInputView::handlePageTouchEndFocus(int touch_end_version) {
 }
 
 void NativeInputView::updateFocus(bool focus) {
+  if (focus && !enabled_) return;
   ensureInputNode();
   is_focused_ = focus;
   setBoolAttribute(NODE_FOCUS_STATUS, focus);

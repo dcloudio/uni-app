@@ -1,25 +1,25 @@
 <template>
 	<view style="position: relative;">
 		<!-- 触发区，默认插槽可替换 -->
-		<view class="cp-trigger" :class="props.disabled ? 'cp-trigger--disabled' : ''" :style="webAnchorStyle" ref="anchorRef" @click="onTriggerClick"
+		<view class="cp-trigger" :class="props.disabled ? 'uni-field-disabled' : ''" :style="webAnchorStyle" ref="anchorRef" @click="onTriggerClick"
 			<!-- #ifdef WEB -->
 			:tabindex="props.disabled ? '-1' : '0'"
 			@keydown="onTriggerKeydown"
 			<!-- #endif -->
 		>
 			<slot :start="committedStart" :end="committedEnd" :text="displayText">
-				<view class="uni-field-default" :class="[props.fieldClass, props.disabled ? 'cp-trigger-disabled' : '']">
+				<view class="uni-field-default" :class="props.fieldClass">
 					<view v-if="hasBothRangeValues" class="cp-result-range" flatten>
-						<text flatten class="cp-result-range-text"
-							:class="[props.resultTextClass, props.disabled ? 'cp-trigger-value-disabled' : 'cp-trigger-value']">{{ committedStart }}</text>
+						<text flatten class="uni-value-default"
+							:class="[props.resultTextClass, props.disabled ? 'uni-value-disabled' : '']">{{ committedStart }}</text>
 						<text flatten class="cp-range-separator"
-							:class="[props.rangeSeparatorClass, props.disabled ? 'cp-trigger-value-disabled' : 'cp-trigger-value']">{{ rangeSeparatorText }}</text>
-						<text flatten class="cp-result-range-text"
-							:class="[props.resultTextClass, props.disabled ? 'cp-trigger-value-disabled' : 'cp-trigger-value']">{{ committedEnd }}</text>
+							:class="[props.rangeSeparatorClass, props.disabled ? 'uni-value-disabled' : '']">{{ rangeSeparatorText }}</text>
+						<text flatten class="uni-value-default"
+							:class="[props.resultTextClass, props.disabled ? 'uni-value-disabled' : '']">{{ committedEnd }}</text>
 					</view>
-					<text v-else flatten class="uni-result-text"
-						:class="[props.resultTextClass, hasDisplayValue ? (props.disabled ? 'cp-trigger-value-disabled' : 'cp-trigger-value') : 'cp-trigger-placeholder', hasDisplayValue ? '' : props.placeholderClass]">{{ displayText }}</text>
-					<text class="uni-down-arrow-iconfont" :class="props.arrowClass">{{'\uE601'}}</text>
+					<text v-else flatten class="uni-value-default"
+						:class="[props.resultTextClass, hasDisplayValue ? (props.disabled ? 'uni-value-disabled' : '') : 'uni-palceholder', hasDisplayValue ? '' : props.placeholderClass]">{{ displayText }}</text>
+					<text class="uni-down-arrow-iconfont" :class="props.arrowClass" flatten>{{'\uE601'}}</text>
 					<!-- <view class="uni-arrow-wrap" flatten>
 						<view class="uni-arrow" flatten></view>
 					</view> -->
@@ -54,8 +54,13 @@
 						<text flatten class="cp-cancel-text">{{ cancelText }}</text>
 					</template>
 					<template v-else>
+						<!-- #ifdef uniVersion >= 5.36  -->
+						<text flatten class="uni-close">{{`\uE650`}}</text>
+						<!-- #endif -->
+						<!-- #ifdef uniVersion < 5.36  -->
 						<view class="cp-close-line" flatten></view>
 						<view class="cp-close-line cp-close-line-rotate" flatten></view>
+						<!-- #endif -->
 					</template>
 				</view>
 				<view class="cp-title-wrap" :class="props.confirm ? 'cp-title-wrap-confirm' : ''">
@@ -1110,20 +1115,20 @@ const pickerLocaleMessages = computed<PickerLocaleMessages>(() : PickerLocaleMes
 	}
 	if (key == 'fr') {
 		return {
-			confirm: 'Confirmer',
+			confirm: 'OK',
 			cancel: 'Annuler',
 			separator: ' à '
 		}
 	}
 	if (key == 'la') {
 		return {
-			confirm: 'Confirma',
+			confirm: 'Placet',
 			cancel: 'Annulla',
 			separator: ' ad '
 		}
 	}
 	return {
-		confirm: 'Confirm',
+		confirm: 'OK',
 		cancel: 'Cancel',
 		separator: ' to '
 	}
@@ -2200,32 +2205,41 @@ defineExpose({
 		transform: rotate(-90deg);
 		font-weight: bold;
 		font-size: 18px;
+		color: var(--uni-text)
 	}
 	.cp-trigger {
 		position: relative;
 	}
 
 	.uni-field-default {
+		position: relative;
 		flex-direction: row;
 		align-items: center;
-		padding: 8px 10px;
-		background-color: #ffffff;
-		border-width: 1px;
-		border-style: solid;
-		border-color: #dcdfe6;
-		border-radius: 5px;
+		min-height: 32px;
+		padding: 0px var(--uni-field-padding-left, 8px);
+		border-radius: var(--uni-field-border-radius, 5px);
+		border: 1px solid var(--uni-border,#e5e5e5);
+		background-color: var(--uni-field-fill);
+		/* #ifdef WEB */
+		transition-property: border-color;
+		transition-duration: 0.2s;
+		/* #endif */
 	}
-
-	.cp-trigger-disabled {
-		background-color: rgba(0, 0, 0, 0.04);
-	}
-
-	.uni-result-text {
+	.uni-value-default {
 		flex: 1;
 		font-size: 14px;
-		/* #ifdef uniVersion <5.41 */
-		color: #333333;
-		/* #endif */
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.uni-palceholder {
+		color:var(--uni-placeholder-text)
+	}
+	.uni-value-disabled {
+		color: var(--uni-disabled-text,rgba(60, 60, 67, 0.3));
+	}
+	.uni-close{
+		font-family: uni-icon;
+		font-size: 20px;
 	}
 
 	/* 范围模式下分开渲染首尾日期与分隔文字，便于分别定制样式 */
@@ -2236,50 +2250,12 @@ defineExpose({
 		overflow: hidden;
 	}
 
-	.cp-result-range-text {
-		font-size: 14px;
-	}
-
-	.cp-trigger-value {
-		color: #333333;
-	}
-
-	.cp-trigger-value-disabled {
-		color: rgba(60, 60, 67, 0.3);
-	}
-
-	.cp-trigger-placeholder {
-		color: rgba(60, 60, 67, 0.30);
-	}
-
 	.cp-range-separator {
 		flex-shrink: 0;
 		margin-left: 4px;
 		margin-right: 4px;
 		font-size: 14px;
-		/* #ifdef uniVersion <5.41 */
-		color: #333333;
-		/* #endif */
 	}
-
-	/* .uni-arrow-wrap {
-		padding: 0 12px;
-		margin-left: auto;
-		justify-content: center;
-		transform: rotate(-45deg);
-		transform-origin: center;
-	}
-
-	.uni-arrow {
-		width: 8px;
-		height: 8px;
-		border-left-width: 2px;
-		border-left-style: solid;
-		border-left-color: #999999;
-		border-bottom-width: 2px;
-		border-bottom-style: solid;
-		border-bottom-color: #999999;
-	} */
 
 	.cp-mask {
 		position: fixed;
@@ -2349,6 +2325,7 @@ defineExpose({
 		z-index: 2;
 	}
 
+	/* #ifdef uniVersion < 5.36 */
 	.cp-close-line {
 		width: 16px;
 		height: 2px;
@@ -2361,6 +2338,7 @@ defineExpose({
 		position: absolute;
 		transform: rotate(-45deg);
 	}
+	/* #endif */
 
 	/* 确认模式：左上角关闭按钮变为取消文字 */
 	.cp-close-cancel {
@@ -2371,7 +2349,6 @@ defineExpose({
 
 	.cp-cancel-text {
 		font-size: 15px;
-		color: #2979ff;
 	}
 
 	/* 确认模式：右上角确定按钮 */
@@ -2390,8 +2367,7 @@ defineExpose({
 
 	.cp-confirm-text {
 		font-size: 15px;
-		font-weight: 500;
-		color: #2979ff;
+		color: var(--uni-system-blue); /* TODO 为何不生效*/
 	}
 
 	.cp-title-wrap {
@@ -2410,7 +2386,6 @@ defineExpose({
 		font-size: 15px;
 		font-weight: 500;
 		text-align: center;
-		color: #333333;
 	}
 
 	.cp-title-wrap-confirm {
@@ -2445,7 +2420,6 @@ defineExpose({
 		text-align: center;
 	}
 
-
 	.cp-cal {
 		width: 100%;
 	}
@@ -2462,17 +2436,13 @@ defineExpose({
 		outline: none;
 	}
 
-	.cp-trigger--disabled {
-		cursor: not-allowed;
+	.uni-field-disabled {
+		pointer-events: none;
 	}
 
-	.cp-trigger:not(.cp-trigger--disabled):focus .uni-field-default {
-		border-color: #2979ff;
-		box-shadow: 0 0 0 3px rgba(41, 121, 255, 0.24);
-	}
-
-	.cp-mask {
-		cursor: pointer;
+	.cp-trigger:not(.uni-field-disabled):focus .uni-field-default {
+		border-color: var(--uni-system-blue);
+		/* box-shadow: 0 0 0 3px rgba(41, 121, 255, 0.24); */
 	}
 
 	.cp-close {
@@ -2480,9 +2450,9 @@ defineExpose({
 		outline: none;
 	}
 
-	.cp-close:focus .cp-close-line {
-		background-color: #2979ff;
-	}
+	/* .cp-close:focus .cp-close-line {
+		background-color: var(--uni-system-blue);
+	} */
 
 	.cp-close-cancel:focus .cp-cancel-text {
 		opacity: 0.7;
@@ -2503,6 +2473,7 @@ defineExpose({
 	@media all and (min-width: 700px) {
 		.cp-popup {
 			border-radius: 12px;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 			transition-duration: 0ms;
 		}
 
@@ -2531,6 +2502,7 @@ defineExpose({
 	}
 
 	@media (prefers-color-scheme: dark) {
+		/* #ifdef uniVersion <5.41 */
 		.uni-field-default {
 			background-color: #2c2c2c;
 			border-color: rgba(255, 255, 255, 0.18);
@@ -2544,9 +2516,9 @@ defineExpose({
 			color: #ffffff;
 		}
 
-		.cp-trigger-disabled {
+		/* .cp-trigger-disabled {
 			background-color: rgba(255, 255, 255, 0.04);
-		}
+		} */
 
 		.cp-trigger-value-disabled {
 			color: rgba(255, 255, 255, 0.40);
@@ -2556,6 +2528,18 @@ defineExpose({
 			color: rgba(255, 255, 255, 0.35);
 		}
 
+		.cp-close-line {
+			background-color: #cccccc;
+		}
+
+		.cp-cancel-text {
+			color: #64b5f6;
+		}
+
+		.cp-confirm-text {
+			color: #64b5f6;
+		}
+		/* #endif */
 		/* .uni-arrow {
 			border-left-color: #ffffff;
 			border-bottom-color: #ffffff;
@@ -2578,17 +2562,7 @@ defineExpose({
 			color: #ffffff;
 		}
 
-		.cp-close-line {
-			background-color: #cccccc;
-		}
 
-		.cp-cancel-text {
-			color: #64b5f6;
-		}
-
-		.cp-confirm-text {
-			color: #64b5f6;
-		}
 
 		.cp-footer {
 			background-color: #2c2c2c;
@@ -2611,6 +2585,10 @@ defineExpose({
 		.cp-header,
 		.cp-footer {
 			background-color: #3b3b3b;
+		}
+
+		.cp-popup {
+			box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
 		}
 	}
 	/* #endif */

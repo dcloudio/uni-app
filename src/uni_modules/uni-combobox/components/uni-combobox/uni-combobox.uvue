@@ -5,13 +5,14 @@
 		style="position: relative;"
 		:class="[
 			fieldClass,
-			disabled ? 'uni-field-default--disabled' : '',
+			disabled ? 'uni-field-disabled' : '',
 			bare ? 'uni-combobox__field--bare' : ''
 		]"
 		@click.stop="onFieldClick"
 		<!-- #ifdef WEB -->
 		:style="webAnchorStyle"
 		:tabindex="disabled ? '-1' : '0'"
+		:aria-disabled="disabled"
 		@keydown="onInputKeydown"
 		<!-- #endif -->
 		<!-- #ifdef MP-ALIPAY -->
@@ -29,19 +30,23 @@
 		</view>
 		<text
 			v-else
-			class="uni-field-result"
+			class="uni-value-default"
 			:class="[
 				valueClass,
-				currentValue == '' ? 'uni-field-result--placeholder' : '',
-				disabled ? 'uni-field-result--disabled' : '',
+				currentValue == '' ? 'uni-placeholder' : '',
+				disabled ? 'uni-value-disabled' : '',
 				currentValue == '' ? placeholderClass : ''
 			]"
 			flatten
 		>{{ displayText }}</text>
-		<view class="uni-combobox__arrow-wrap" @click.stop="toggleOptions">
-			<view class="uni-combobox__arrow" :class="[arrowClass, opened ? 'uni-combobox__arrow--open' : '']" flatten></view>
+		<view class="uni-downarrow-wrap" @click.stop="toggleOptions"
+		<!-- #ifndef WEB -->
+		:aria-disabled="disabled"
+		<!-- #endif -->
+		>
+			<view class="uni-down-arrow" :class="[arrowClass,disabled ? 'uni-field-arrow-disabled' : '',]"></view>
 		</view>
-		<view v-if="disabled" class="uni-combobox__disabled-mask"></view>
+		<!-- <view v-if="disabled" class="uni-combobox__disabled-mask"></view> -->
 	</view>
 	<!-- #ifdef WEB || (APP-ANDROID && !VUE3-VAPOR) -->
 	<teleport v-if="opened && popupReady" to="body">
@@ -1288,25 +1293,12 @@ onBackPress(() : boolean => {
 .uni-field-default {
 	position: relative;
 	flex-direction: row;
-	width: 100%;
-	padding: 8px 12px;
-	border: 1px solid #e5e5e5;
-	border-radius: 5px;
-	background-color: #FFFFFF;
 	align-items: center;
-}
-
-.uni-field-default--disabled {
-	background-color: rgba(0, 0, 0, 0.04);
-}
-
-.uni-combobox__disabled-mask {
-	position: absolute;
-	left: 0;
-	top: 0;
-	right: 0;
-	bottom: 0;
-	z-index: 1;
+	min-height: 32px;
+	padding-left: var(--uni-field-padding-left, 8px);
+	border-radius: var(--uni-field-border-radius, 5px);
+	border: 1px solid var(--uni-border,#e5e5e5);
+	background-color: var(--uni-field-fill);
 }
 
 .uni-combobox__input-slot {
@@ -1315,33 +1307,37 @@ onBackPress(() : boolean => {
 	align-items: center;
 }
 
-.uni-field-result {
+.uni-value-default {
 	flex: 1;
 	font-size: 14px;
-	color: #1f2937;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
 
-.uni-field-result--disabled {
-	color: rgba(60, 60, 67, 0.3);
+.uni-value-disabled {
+	color: var(--uni-disabled-text,rgba(60, 60, 67, 0.3));
+}
+/* 还是用字体图标更干净 */
+.uni-field-arrow-disabled {
+	border-bottom-color: var(--uni-disabled-text,rgba(60, 60, 67, 0.3)) !important;
+	border-right-color: var(--uni-disabled-text,rgba(60, 60, 67, 0.3)) !important;
 }
 
-.uni-field-result--placeholder {
-	color: rgba(60, 60, 67, 0.30);
+.uni-placeholder {
+	color: var(--uni-placeholder-text, rgba(60, 60, 67, 0.30));
 }
-.uni-combobox__arrow-wrap {
-	width: 28px;
-	padding: 2px 0;
+.uni-downarrow-wrap {
+	width: 30px;
+	height: 30px;
 	align-items: center;
 	justify-content: center;
 }
 
-.uni-combobox__arrow {
-	width: 6px;
-	height: 6px;
-	border-right: 1px solid rgb(0, 0, 0);
-	border-bottom: 1px solid rgb(0, 0, 0);
+.uni-down-arrow {
+	width: 8px;
+	height: 8px;
+	border-right: 2px solid var(--uni-text);
+	border-bottom: 2px solid var(--uni-text);
 	transform: rotate(45deg);
 	transition-property: transform;
 	transition-duration: 150ms;
@@ -1349,7 +1345,7 @@ onBackPress(() : boolean => {
 
 /* #ifdef MP */
 /* 触发器在遮罩上方，点击另一个组合框时直接切换。 */
-.uni-field-default:not(.uni-field-default--disabled) {
+.uni-field-default:not(.uni-field-disabled) {
 	z-index: 99;
 }
 
@@ -1419,7 +1415,7 @@ onBackPress(() : boolean => {
 	height: 36px;
 	line-height: 36px;
 	font-size: 14px;
-	color: #71717a;
+	/* color: #71717a; */
 	text-align: center;
 }
 
@@ -1436,30 +1432,24 @@ onBackPress(() : boolean => {
 .uni-field-default {
 	outline: none;
 	cursor: pointer;
-	transition-property: border-color, box-shadow;
-	transition-duration: 150ms;
+	transition-property: border-color;
+	transition-duration: 200ms;
 }
 
-.uni-field-default--disabled {
-	cursor: not-allowed;
+.uni-field-disabled {
+	pointer-events: none;
 }
 
 .uni-field-default:not(:where(.uni-combobox__field--bare)):focus,
 .uni-field-default:not(:where(.uni-combobox__field--bare)):focus-within {
-	border-color: #496bec;
+	border-color: var(--uni-system-blue,#496bec);
 }
 
-.uni-field-default--disabled:not(:where(.uni-combobox__field--bare)):focus,
-.uni-field-default--disabled:not(:where(.uni-combobox__field--bare)):focus-within {
-	border-color: #e5e5e5;
-	box-shadow: none;
-}
-
-.uni-combobox__arrow-wrap {
+.uni-downarrow-wrap {
 	cursor: pointer;
 }
-
-.uni-combobox__disabled-mask {
+/* disbled属性为true时,cursor变成not-allowed。但因为前面pointer-events: none了，导致这里光标不会变 */
+.uni-downarrow-wrap[aria-disabled='true'] {
 	cursor: not-allowed;
 }
 
@@ -1473,24 +1463,25 @@ onBackPress(() : boolean => {
 /* #endif */
 
 @media (prefers-color-scheme: dark) {
+	/* #ifdef uniVersion <5.41 */
 	.uni-field-default {
 		background-color: #2C2C2C;
 		border-color: #373737;
 	}
 
-	.uni-field-default--disabled {
+	.uni-field-disabled {
 		background-color: rgba(255, 255, 255, 0.04);
 	}
 
-	.uni-field-result {
+	.uni-value-default {
 		color: #ffffff;
 	}
 
-	.uni-field-result--disabled {
+	.uni-value-disabled {
 		color: rgba(255, 255, 255, 0.40);
 	}
 
-	.uni-field-result--placeholder {
+	.uni-placeholder {
 		color: rgba(255, 255, 255, 0.35);
 	}
 
@@ -1507,7 +1498,7 @@ onBackPress(() : boolean => {
 		color: #a1a1aa;
 	}
 
-	.uni-combobox__arrow {
+	.uni-down-arrow {
 		border-right-color: rgba(255, 255, 255, 0.80);
 		border-bottom-color: rgba(255, 255, 255, 0.80);
 	}
@@ -1522,18 +1513,18 @@ onBackPress(() : boolean => {
 	.uni-combobox-pop__item--highlight {
 		background-color: rgba(255, 255, 255, 0.06);
 	}
-
+	/* #endif */
 	/* #ifdef WEB */
 	.uni-field-default:not(:where(.uni-combobox__field--bare)):focus,
 	.uni-field-default:not(:where(.uni-combobox__field--bare)):focus-within {
-		border-color: #496bec
+		border-color: var(--uni-system-blue,#496bec);
 	}
 
-	.uni-field-default--disabled:not(:where(.uni-combobox__field--bare)):focus,
-	.uni-field-default--disabled:not(:where(.uni-combobox__field--bare)):focus-within {
+	/* .uni-field-disabled:not(:where(.uni-combobox__field--bare)):focus,
+	.uni-field-disabled:not(:where(.uni-combobox__field--bare)):focus-within {
 		border-color: #373737;
 		box-shadow: none;
-	}
+	} */
 
 	.uni-combobox-pop__item:hover {
 		background-color: rgba(255, 255, 255, 0.06);

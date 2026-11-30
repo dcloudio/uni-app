@@ -436,6 +436,14 @@
       border-color: #007aff;
     }
   }
+
+  @media (hover: hover) and (prefers-color-scheme: dark) {
+    .uni-radio-view:not(.uni-radio-disabled):not(.uni-radio-active):hover,
+    .uni-radio:hover > .uni-radio-view:not(.uni-radio-disabled):not(.uni-radio-active),
+    .uni-radio-view.uni-radio-hover:not(.uni-radio-disabled):not(.uni-radio-active) {
+      border-color: #409cff;
+    }
+  }
   /* #endif */
 
   .uni-radio-disabled {
@@ -462,8 +470,8 @@
     }
 
     .uni-radio-active {
-      background-color: #007AFF;
-      border-color: #007AFF;
+      background-color: #409cff;
+      border-color: #409cff;
       color: #ffffff;
     }
   }

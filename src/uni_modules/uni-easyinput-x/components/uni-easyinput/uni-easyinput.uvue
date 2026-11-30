@@ -1,8 +1,8 @@
 <template>
 	<view
-		class="uni-easyinput"
+		class="uni-field-default"
 		:class="[
-			isFocused ? 'uni-easyinput--focused' : '',
+			isFocused ? 'uni-field-focus' : '',
 			disabled ? 'uni-easyinput--disabled' : '',
 			type == 'textarea' ? 'uni-easyinput--textarea' : ''
 		]"
@@ -12,7 +12,7 @@
 		<textarea
 			v-if="type == 'textarea'"
 			class="uni-easyinput__field uni-easyinput__textarea"
-			:class="[inputClass ?? '', disabled ? 'uni-easyinput__field--disabled' : '']"
+			:class="[inputClass ?? '', disabled ? 'uni-value-disabled' : '']"
 			:name="nameValue"
 			:value="currentValue"
 			:placeholder="placeholderValue"
@@ -32,8 +32,8 @@
 		></textarea>
 		<input
 			v-else
-			class="uni-easyinput__field uni-easyinput__input"
-			:class="[inputClass ?? '', disabled ? 'uni-easyinput__field--disabled' : '']"
+			class="uni-easyinput__field"
+			:class="[inputClass ?? '', disabled ? 'uni-value-disabled' : '']"
 			:name="nameValue"
 			:value="currentValue"
 			:type="inputType"
@@ -569,34 +569,18 @@
 </script>
 
 <style>
-	.uni-easyinput {
-		width: 100%;
-		min-width: 0;
-		min-height: 32px;
-		flex: 1;
+	.uni-field-default {
 		flex-direction: row;
 		align-items: center;
-		box-sizing: border-box;
-		/* #ifdef uniVersion >=5.41 */
-		background-color: var(--uni-field-fill, #ffffff);
-		/* #endif */
-		/* #ifdef uniVersion <5.41 */
-		border-color: var(--input-border-color, #dcdfe6);
-		/* #endif */
-		border-width: 1px;
-		border-style: solid;
-		border-color: var(--uni-border);
-		border-radius: 5px;
+		min-height: 32px;
+		padding-left: var(--uni-field-padding-left, 8px);
+		border-radius: var(--uni-field-border-radius, 5px);
+		border: 1px solid var(--uni-border,#e5e5e5);
+		background-color: var(--uni-field-fill);
+		/* #ifdef WEB */
 		transition-property: border-color;
 		transition-duration: 0.2s;
-	}
-
-	.uni-easyinput--focused {
-		border-color: var(--uni-system-blue,#496bec);
-	}
-
-	.uni-easyinput--disabled {
-		background-color: var(--active-background-color, #f7f6f6);
+		/* #endif */
 	}
 
 	.uni-easyinput--textarea {
@@ -604,19 +588,12 @@
 	}
 
 	.uni-easyinput__field {
-		position: relative;
-		flex: 1;
-		min-width: 0;
-		width: auto;
-		/* #ifdef uniVersion <5.41 */
-		color: var(--text-color, #333333);
-		/* #endif */
-		/* background-color: transparent; */
 		font-size: 14px;
-		box-sizing: border-box;
+		flex: 1;
+		height: 32px; /* TODO 其实不应该设这个值,但是目前安卓平台有bug,值小了,字的高度会往上偏 */
 	}
 
-	.uni-easyinput__field--disabled {
+	.uni-value-disabled {
 		/* #ifdef uniVersion <5.41 */
 		color: var(--active-color, #d5d5d5);
 		/* #endif */
@@ -625,28 +602,27 @@
 		/* #endif */
 	}
 
-	.uni-easyinput__input {
-		height: 32px;
-		padding: 0 10px;
-	}
-
 	.uni-easyinput__textarea {
 		height: 80px;
 		min-height: 80px;
 		margin: 6px 0;
-		padding: 0 10px;
-		line-height: 21px;
+		/* padding: 0 8px; */
+		/* line-height: 21px; */
 	}
 
 	.uni-easyinput__icon {
-		padding: 6px 5px;
+		padding: 5px;
+		/* height: 22px; */
+		/* #ifdef !APP */
+		align-content: center;
+		/* #endif */
 		/* #ifdef uniVersion <5.41 */
 		color: var(--arrow-color, #c0c4cc);
 		/* #endif */
 		/* #ifdef uniVersion >=5.41 */
 		color: var(--uni-secondary-text);
 		/* #endif */
-		font-size: 22px;
+		font-size: 20px;
 	}
 
 	/* #ifdef MP-WEIXIN */
@@ -659,17 +635,18 @@
 	/* #endif */
 
 	/* #ifdef WEB */
+	.uni-field-focus {
+		border-color: var(--uni-system-blue,#496bec);
+	}
 	.uni-easyinput__icon {
 		cursor: pointer;
 		outline: none;
 	}
-
 	.uni-easyinput__icon:focus-visible {
 		outline: 2px solid var(--uni-system-blue,#496bec);
 		outline-offset: 1px;
 	}
 	/* #endif */
-
 	.uni-easyinput__icon--focused {
 		color: var(--uni-system-blue,#496bec);
 	}

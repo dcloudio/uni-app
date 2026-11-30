@@ -91,12 +91,6 @@ defineExpose({
 .uni-number-box-plain{
 	border: 1px solid var(--uni-separator);
 	border-radius: 5px;
-	/* #ifndef APP */
-	width: fit-content;
-	/* #endif */
-	/* #ifdef APP */
-	width: 98px; /* 目前App暂不支持fit-content。如果externalClass修改了组件内的样式，导致width变宽，需同步调整这里的宽度数值*/
-	/* #endif */
 }
 .uni-number-box-plain-btn{
 	background-color: transparent;

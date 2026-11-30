@@ -2,29 +2,35 @@
   <view class="uni-data-tree">
     <view
       class="uni-data-tree-input"
+      :class="props.disabled ? 'uni-field-disabled' : ''"
       ref="anchorRef"
       :style="anchorStyle"
       @click="handleInput"
       <!-- #ifdef WEB -->
-      :tabindex="readonly ? '-1' : '0'"
+      :tabindex="props.disabled ? '-1' : '0'"
       @keydown="onInputKeydown"
       <!-- #endif -->
     >
       <slot :data="dataPicker.selectedPaths" :error="dataPicker.error">
-        <view class="input-value" :class="inputClass">
+        <view class="uni-field-default" :class="inputClass">
           <text flatten v-if="dataPicker.error!=null" class="error-text" :class="errorClass">{{dataPicker.error!.errMsg}}</text>
           <scroll-view v-if="dataPicker.selectedPaths.length" class="selected-path" direction="horizontal"
             :show-scrollbar="false">
             <view class="selected-list" flatten>
               <template v-for="(item, index) in dataPicker.selectedPaths" :key="index">
-                <text flatten class="text-color">{{item[dataPicker.mappingTextName]}}</text>
-                <text flatten v-if="index<dataPicker.selectedPaths.length-1" class="input-split-line">{{split}}</text>
+                <text flatten class="uni-value-default" :class="props.disabled ? 'uni-value-disabled' : ''">{{item[dataPicker.mappingTextName]}}</text>
+                <text flatten v-if="index<dataPicker.selectedPaths.length-1" class="input-split-line" :class="props.disabled ? 'uni-value-disabled' : ''">{{split}}</text>
               </template>
             </view>
           </scroll-view>
-          <text flatten v-else-if="dataPicker.error==null&&!dataPicker.loading" class="placeholder">{{placeholder}}</text>
-          <view v-if="!readonly" class="arrow-area">
+          <text flatten v-else-if="dataPicker.error==null&&!dataPicker.loading" class="uni-palceholder">{{placeholder}}</text>
+          <view class="arrow-area">
+            <!-- #ifdef uniVersion >=5.36 -->
+						<text flatten class="uni-down-arrow-iconfont" :class="props.arrowClass">{{`\uE601`}}</text>
+            <!-- #endif -->
+						<!-- #ifdef uniVersion <5.36 -->
             <view class="input-arrow" flatten></view>
+            <!-- #endif -->
           </view>
         </view>
       </slot>
@@ -47,6 +53,7 @@
       :class="[popupClass, active ? 'uni-data-tree-dialog-active' : '', dragTransitionOff ? 'uni-data-tree-dialog-drag' : '']"
       :style="dialogStyle" v-if="isOpened"
       <!-- #ifdef WEB -->
+      tabindex="-1"
       @keydown="onDialogKeydown"
       <!-- #endif -->
     >
@@ -102,7 +109,7 @@
    * @property {String} mask-class 遮罩层自定义样式类名
    * @property {String} cover-class 遮罩层自定义样式类名（已废弃，请使用 mask-class）
    * @property {Array} localdata 本地数据，参考
-   * @property {Boolean} readonly = [true|false] 是否仅读
+   * @property {Boolean} disabled = [true|false] 是否禁用
    * @property {Boolean} preload = [true|false] 是否预加载数据
    * @value true 开启预加载数据，点击弹出窗口后显示已加载数据
    * @value false 关闭预加载数据，点击弹出窗口后开始加载数据
@@ -131,10 +138,10 @@
       default: ''
     },
     /**
-     * @description 是否只读，只读时点击输入框仅触发 inputclick
+     * @description 是否禁用，禁用时点击输入框不打开弹层
      * @default false
      */
-    readonly: {
+    disabled: {
       type: Boolean,
       default: false
     },
@@ -144,7 +151,7 @@
      */
     split: {
       type: String,
-      default: '/'
+      default: '-'
     },
     /**
      * @description 已选文字是否省略
@@ -155,13 +162,21 @@
       default: true
     },
     /**
-     * @description 输入框容器的 external class
+     * @description value值的 external class
      * @default ""
      */
     inputClass: {
       type: String,
       default: ''
     },
+		/**
+		 * @description 右侧向下箭头的 external class
+		 * @default ""
+		 */
+		arrowClass: {
+		  type: String,
+		  default: ''
+		},
     /**
      * @description 错误提示文字的 external class
      * @default ""
@@ -205,7 +220,7 @@
     }
   })
   defineOptions({
-    externalClasses: ['input-class', 'error-class', 'popup-class', 'mask-class', 'cover-class']
+    externalClasses: ['input-class','arrow-class', 'error-class', 'popup-class', 'mask-class', 'cover-class']
   })
 
   const dataPicker = useDataPicker(props)
@@ -242,12 +257,7 @@
      * @description 选中值变化时更新绑定值
      * @param {String} value 最后一级节点的值
      */
-    'update:modelValue': [value: any],
-    /**
-     * @description 只读模式下点击输入框时触发
-     * @param {Object} event 事件对象
-     */
-    inputclick: [event: any]
+    'update:modelValue': [value: any]
   }>()
 
   const isOpened = ref(false)
@@ -399,12 +409,23 @@
     }
   }
 
+  // 弹层打开后自动聚焦，确保键盘（Esc/Tab）操作落在弹层内
+  function focusDialog() {
+    // #ifdef WEB
+    const element = dialogRef.value
+    if (element != null) {
+      ;(element as HTMLElement).focus({ preventScroll: true })
+    }
+    // #endif
+  }
+
   // 宽屏下拉浮层：直接显示，无过渡动画
   function openPopupNow() {
     buildDialogStyle()
     isOpened.value = true
     nextTick(() => {
       openPickerView()
+      focusDialog()
       active.value = true
       // #ifdef WEB
       startResizeWatch()
@@ -630,6 +651,7 @@
     isOpened.value = true
     nextTick(() => {
       openPickerView()
+      focusDialog()
       animating = true
       // 等首帧渲染完成后再切换 active，触发 CSS 过渡
       setTimeout(() => {
@@ -792,8 +814,7 @@
   }
 
   function handleInput() {
-    if (props.readonly) {
-      emit('inputclick')
+    if (props.disabled) {
       return
     }
     // 宽屏下拉浮层：再次点击触发区收起
