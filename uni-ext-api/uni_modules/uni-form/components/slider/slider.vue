@@ -13,9 +13,9 @@
     >
       <!-- 背景轨道 -->
       <view flatten ref="backgroundRef" class="slider-track-bg" :class="props.trackClass">
-        <!-- 填充条(左边线) -->
+        <!-- 禁用色作为默认样式，外部 class 后置以保证自定义样式可覆盖 -->
         <view flatten ref="fillRef" class="slider-track-fill"
-          :class="props.trackActiveClass" :style="{ transform: `scaleX(${trackActiveScaleX})` }">
+          :class="[props.disabled ? 'slider-track-fill-disabled' : '', props.trackActiveClass]" :style="{ transform: `scaleX(${trackActiveScaleX})` }">
         </view>
       </view>
 
@@ -346,16 +346,16 @@
     value: 0,
     disabled: false,
     showValue: false,
-    activeBackgroundColor: '#007aff',
-    backgroundColor: '#e9e9e9',
+    activeBackgroundColor: '',
+    backgroundColor: '',
     blockSize: 28,
-    foreColor: '#ffffff',
+    foreColor: '',
     trackClass: '',
     trackActiveClass: '',
     thumbClass: '',
     // 已废弃
-    activeColor: '#007aff',
-    blockColor: '#ffffff',
+    activeColor: '',
+    blockColor: '',
   })
 
   // Refs
@@ -1099,6 +1099,10 @@
     /* #endif */
   }
 
+  .slider-track-fill-disabled {
+    background-color: #ccc;
+  }
+
   /* #ifdef WEB */
   .slider-handle-wrapper {
     pointer-events: none;
@@ -1114,7 +1118,7 @@
 
   @media (prefers-color-scheme: dark) {
     .slider-track-bg {
-      background-color: #393939;
+      background-color: #343434;
     }
   }
 </style>

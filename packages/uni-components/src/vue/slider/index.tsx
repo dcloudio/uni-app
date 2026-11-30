@@ -148,7 +148,12 @@ export default /*#__PURE__*/ defineBuiltInComponent({
 
       return (
         <uni-slider ref={sliderRef} onClick={withWebEvent(_onClick)}>
-          <div class="uni-slider-wrapper">
+          <div
+            class={[
+              'uni-slider-wrapper',
+              { 'uni-slider-disabled': props.disabled },
+            ]}
+          >
             <div class="uni-slider-tap-area">
               <div style={setBgColor()} class="uni-slider-handle-wrapper">
                 <div
@@ -188,29 +193,15 @@ function useSliderState(props: SliderProps, sliderValue: Ref<number>) {
   const _getValueWidth = () => {
     return getValueWidth(sliderValue.value, props.min, props.max)
   }
-  const _getBgColor = () => {
-    const backgroundColor = props.backgroundColor
-    const color = props.color
-    if (backgroundColor && backgroundColor !== '#e9e9e9') {
-      return backgroundColor
-    }
-    if (color && color !== '#007aff') return color
-    return backgroundColor || color
-  }
-  const _getActiveColor = () => {
-    const activeColor = props.activeColor
-    const selectedColor = props.selectedColor
-    if (activeColor && activeColor !== '#007aff') return activeColor
-    if (selectedColor && selectedColor !== '#e9e9e9') {
-      return selectedColor
-    }
-    return activeColor || selectedColor
-  }
   return {
-    setBgColor: () => createBackgroundColorStyle(_getBgColor()),
+    setBgColor: () =>
+      createBackgroundColorStyle(props.backgroundColor || props.color),
     setBlockBg: () => ({ left: _getValueWidth() }),
     setActiveColor: () =>
-      withBackgroundColor({ width: _getValueWidth() }, _getActiveColor()),
+      withBackgroundColor(
+        { width: _getValueWidth() },
+        props.activeColor || props.selectedColor
+      ),
     setBlockStyle: () =>
       withBackgroundColor(
         {

@@ -176,7 +176,12 @@ export default /*#__PURE__*/ defineBuiltInComponent({
 
       return (
         <uni-slider ref={sliderRef}>
-          <div class="uni-slider-wrapper">
+          <div
+            class={[
+              'uni-slider-wrapper',
+              { 'uni-slider-disabled': props.disabled },
+            ]}
+          >
             <div class="uni-slider-input">
               <div style={setTrackBgColor()} class="uni-slider-track">
                 <div style={setActiveColor()} class="uni-slider-track-value" />
@@ -191,6 +196,7 @@ export default /*#__PURE__*/ defineBuiltInComponent({
                 max={props.max}
                 step={props.step}
                 value={props.value}
+                disabled={!!props.disabled}
                 onInput={withWebEvent(_onInput)}
                 onChange={withWebEvent(_onChange)}
               ></input>
@@ -209,24 +215,6 @@ export default /*#__PURE__*/ defineBuiltInComponent({
 })
 
 function useSliderState(props: SliderProps) {
-  const _getBgColor = () => {
-    const backgroundColor = props.backgroundColor
-    const color = props.color
-    if (backgroundColor && backgroundColor !== '#e9e9e9') {
-      return backgroundColor
-    }
-    if (color && color !== '#007aff') return color
-    return backgroundColor || color
-  }
-  const _getActiveColor = () => {
-    const activeColor = props.activeBackgroundColor || props.activeColor
-    const selectedColor = props.selectedColor
-    if (activeColor && activeColor !== '#007aff') return activeColor
-    if (selectedColor && selectedColor !== '#e9e9e9') {
-      return selectedColor
-    }
-    return activeColor || selectedColor
-  }
   const _getBlockColor = () => {
     return props.foreColor || props.blockColor
   }
@@ -239,8 +227,12 @@ function useSliderState(props: SliderProps) {
   }
 
   return {
-    setTrackBgColor: () => createBackgroundColorStyle(_getBgColor()),
-    setActiveColor: () => createBackgroundColorStyle(_getActiveColor()),
+    setTrackBgColor: () =>
+      createBackgroundColorStyle(props.backgroundColor || props.color),
+    setActiveColor: () =>
+      createBackgroundColorStyle(
+        props.activeBackgroundColor || props.activeColor || props.selectedColor
+      ),
     thumbTrackStyle: () => ({
       marginRight: _getBlockSizeString(),
     }),

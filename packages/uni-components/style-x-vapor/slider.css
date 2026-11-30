@@ -50,6 +50,10 @@ slider {
   pointer-events: auto;
 }
 
+.slider-track-fill-disabled {
+  background-color: #ccc;
+}
+
 .slider-handle-wrapper {
   pointer-events: none;
 }
@@ -61,6 +65,6 @@ slider {
 
 @media (prefers-color-scheme: dark) {
   .slider-track-bg {
-    background-color: #393939;
+    background-color: #343434;
   }
 }
