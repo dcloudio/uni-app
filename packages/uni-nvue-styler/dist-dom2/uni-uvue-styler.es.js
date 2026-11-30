@@ -1229,6 +1229,8 @@ function getDeclTransforms(options, dom2) {
     if (dom2) {
         styleMap.animation = createTransformAnimation(options);
         styleMap.gap = transformGap;
+        styleMap['grid-row-gap'] = styleMap.gridRowGap = ({ value, important, raws, source, }) => [createDecl('row-gap', value, important, raws, source)];
+        styleMap['grid-column-gap'] = styleMap.gridColumnGap = ({ value, important, raws, source, }) => [createDecl('column-gap', value, important, raws, source)];
     }
     {
         styleMap.flex = createTransformFlex(dom2);

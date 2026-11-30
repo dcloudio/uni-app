@@ -861,3 +861,40 @@ test.each(['app-android', 'app-ios', 'app-harmony'])(
     }
   }
 )
+
+describe('DOM2 Grid track sizing', () => {
+  const options = {
+    type: 'uvue',
+    dom2: true,
+    platform: 'app-android',
+  } as const
+
+  test.each([
+    ['grid-template-columns', 'gridTemplateColumns'],
+    ['grid-template-rows', 'gridTemplateRows'],
+    ['grid-auto-columns', 'gridAutoColumns'],
+    ['grid-auto-rows', 'gridAutoRows'],
+  ])('validates fit-content on %s', async (property, normalized) => {
+    const valid = 'repeat(2, 50px fit-content(calc(50% - 10px)))'
+    const result = await parse(`.grid { ${property}: ${valid} }`, options)
+    expect(result.messages).toHaveLength(0)
+    expect(JSON.parse(result.code)).toEqual({
+      grid: { '': { [normalized]: valid } },
+    })
+
+    for (const invalid of [
+      '50px fit-content',
+      'fit-content()',
+      'fit-content(2fr)',
+      'repeat(2, fit-content)',
+      'repeat(10000, 1px) auto',
+    ]) {
+      const result = await parse(
+        `.grid { ${property}: ${invalid}; width: 10px }`,
+        options
+      )
+      expect(result.messages).toHaveLength(1)
+      expect(JSON.parse(result.code)).toEqual({ grid: { '': { width: 10 } } })
+    }
+  })
+})

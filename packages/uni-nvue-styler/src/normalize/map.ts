@@ -31,6 +31,13 @@ import { animationNormalizeFactoryMap } from './animation'
 import { normalizeBackdropFilter } from './backdropFilter'
 import { createNormalizeDom2Calc } from './calc'
 import { normalizeGap } from './gap'
+import {
+  normalizeGridFlow,
+  normalizeGridLine,
+  normalizeGridOrder,
+  normalizeGridPlacement,
+  normalizeGridTracks,
+} from './grid'
 import { createNormalizeCornerRadius } from './borderRadius'
 
 // transition-property 不读 css.json
@@ -204,6 +211,23 @@ const uvueNormalizeMap: Record<string, Normalize> = {
 const dom2NormalizeMap: Record<string, Normalize> = {
   rowGap: normalizeGap,
   columnGap: normalizeGap,
+}
+
+if (__NODE_JS__) {
+  Object.assign(dom2NormalizeMap, {
+    gridTemplateColumns: normalizeGridTracks,
+    gridTemplateRows: normalizeGridTracks,
+    gridAutoColumns: normalizeGridTracks,
+    gridAutoRows: normalizeGridTracks,
+    gridColumnStart: normalizeGridLine,
+    gridColumnEnd: normalizeGridLine,
+    gridRowStart: normalizeGridLine,
+    gridRowEnd: normalizeGridLine,
+    gridColumn: normalizeGridPlacement,
+    gridRow: normalizeGridPlacement,
+    gridAutoFlow: normalizeGridFlow,
+    order: normalizeGridOrder,
+  })
 }
 
 const cornerRadiusProperties = new Set([
