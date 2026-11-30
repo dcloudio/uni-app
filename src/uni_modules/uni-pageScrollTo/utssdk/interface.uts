@@ -252,8 +252,8 @@ export type PageScrollToOptions = {
      *    },
      *  },
      *  "web": {
-     *      "uniVer": "√",
-     *      "unixVer": "4.0"
+     *      "uniVer": "x",
+     *      "unixVer": "x"
      *  }
      * }
      */

@@ -3979,8 +3979,9 @@ export type ChooseFileTempFile = {
 					"unixVer": "4.61"
 				},
 				"harmony": {
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "4.31",
+					"unixVer": "4.61",
+					"unixVaporVer": "5.0"
 				}
 		  },
 		  "web": {
@@ -4044,8 +4045,9 @@ export type ChooseFileTempFile = {
 					"unixVer": "4.61"
 				},
 				"harmony": {
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "4.31",
+					"unixVer": "4.61",
+					"unixVaporVer": "5.0"
 				}
 		  },
 		  "web": {
@@ -4109,8 +4111,9 @@ export type ChooseFileTempFile = {
 					"unixVer": "4.61"
 				},
 				"harmony": {
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "4.31",
+					"unixVer": "4.61",
+					"unixVaporVer": "5.0"
 				}
 		  },
 		  "web": {

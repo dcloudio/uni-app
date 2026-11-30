@@ -22,6 +22,7 @@ export type ScanCodeCompleteCallback = (res: any) => void
 
 export type ScanCodeSupportedTypes =
 	/**
+	 * 一维码
 	 * @uniPlatform
 	  {
 	    "app": {
@@ -93,6 +94,7 @@ export type ScanCodeSupportedTypes =
 	 */
 	'barCode' |
 	/**
+	 * 二维码
 	 * @uniPlatform
 	  {
 	    "app": {
@@ -164,6 +166,7 @@ export type ScanCodeSupportedTypes =
 	 */
 	'qrCode' |
 	/**
+	 * Data Matrix 码
 	 * @uniPlatform
 	  {
 	    "app": {
@@ -235,6 +238,7 @@ export type ScanCodeSupportedTypes =
 	 */
 	'datamatrix' |
 	/**
+	 * PDF417 条码
 	 * @uniPlatform
 	  {
 	    "app": {
