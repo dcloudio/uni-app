@@ -103,7 +103,11 @@ export {
   CompileVaporAppOptions,
 } from './uvue/index'
 
-export { parseInjectModules, parseExtApiProviders } from './utils'
+export {
+  parseInjectModules,
+  parseExtApiProviders,
+  parseNonTreeShakingModules,
+} from './utils'
 
 export * from './sourceMap'
 

@@ -1185,6 +1185,16 @@ export function parseExtApiModules() {
   return normalizeExtApiModules(readExtApiModulesJson())
 }
 
+/**
+ * 不支持摇树的模块（treeShaking 为 false）
+ */
+export function parseNonTreeShakingModules() {
+  const modules = readExtApiModulesJson()
+  return Object.keys(modules).filter(
+    (name) => modules[name]?.treeShaking === false
+  )
+}
+
 export function parseExtApiProviders() {
   const modules = readExtApiModulesJson()
   const providers: {
