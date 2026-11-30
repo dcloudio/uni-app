@@ -2207,7 +2207,7 @@ export default {
 
 
 ##### 兼容性 <Help />
-<CompatibilityTable mode="table" table='{"headers":[{"title":"Web(VDOM)","group":"Web","subtitle":"VDOM"},{"title":"Web(Vapor)","group":"Web","subtitle":"Vapor"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=teleport&amp;sector=miniprogram"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=teleport&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all"},{"title":"Android(VDOM)","group":"Android","subtitle":"VDOM"},{"title":"Android(Vapor)","group":"Android","subtitle":"Vapor"},{"title":"iOS(VDOM)","group":"iOS","subtitle":"VDOM"},{"title":"iOS(Vapor)","group":"iOS","subtitle":"Vapor"},{"title":"HarmonyOS(VDOM)","group":"HarmonyOS","subtitle":"VDOM"},{"title":"HarmonyOS(Vapor)","group":"HarmonyOS","subtitle":"Vapor"}],"rows":[["4.0","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.14","5.31","4.0","5.25","4.11","5.25","4.61","5.25"]],"status":"PARTIALLY_SUPPORTED"}' />
+Web: 4.0; 微信小程序: 5.14; 支付宝小程序: 5.31; Android(VDOM): 4.0; Android(Vapor): 5.25; iOS(VDOM): 4.11; iOS(Vapor): 5.25; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): 5.25
 
 
 ##### 属性 
