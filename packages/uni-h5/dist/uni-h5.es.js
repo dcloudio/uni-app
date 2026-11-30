@@ -15671,7 +15671,9 @@ const index$k = /* @__PURE__ */ defineBuiltInComponent({
         "ref": sliderRef,
         "onClick": withWebEvent(_onClick)
       }, [createVNode("div", {
-        "class": "uni-slider-wrapper"
+        "class": ["uni-slider-wrapper", {
+          "uni-slider-disabled": props2.disabled
+        }]
       }, [createVNode("div", {
         "class": "uni-slider-tap-area"
       }, [createVNode("div", {
@@ -15690,7 +15692,7 @@ const index$k = /* @__PURE__ */ defineBuiltInComponent({
       }, null, 4)], 4)]), withDirectives(createVNode("span", {
         "ref": sliderValueRef,
         "class": "uni-slider-value"
-      }, [sliderValue.value], 512), [[vShow, props2.showValue]])])], 8, ["onClick"]);
+      }, [sliderValue.value], 512), [[vShow, props2.showValue]])], 2)], 8, ["onClick"]);
     };
   }
 });
@@ -15703,34 +15705,14 @@ function useSliderState(props2, sliderValue) {
   const _getValueWidth = () => {
     return getValueWidth(sliderValue.value, props2.min, props2.max);
   };
-  const _getBgColor = () => {
-    const backgroundColor = props2.backgroundColor;
-    const color = props2.color;
-    if (backgroundColor && backgroundColor !== "#e9e9e9") {
-      return backgroundColor;
-    }
-    if (color && color !== "#007aff")
-      return color;
-    return backgroundColor || color;
-  };
-  const _getActiveColor = () => {
-    const activeColor = props2.activeColor;
-    const selectedColor = props2.selectedColor;
-    if (activeColor && activeColor !== "#007aff")
-      return activeColor;
-    if (selectedColor && selectedColor !== "#e9e9e9") {
-      return selectedColor;
-    }
-    return activeColor || selectedColor;
-  };
   return {
-    setBgColor: () => createBackgroundColorStyle(_getBgColor()),
+    setBgColor: () => createBackgroundColorStyle(props2.backgroundColor || props2.color),
     setBlockBg: () => ({
       left: _getValueWidth()
     }),
     setActiveColor: () => withBackgroundColor({
       width: _getValueWidth()
-    }, _getActiveColor()),
+    }, props2.activeColor || props2.selectedColor),
     setBlockStyle: () => withBackgroundColor({
       width: props2.blockSize + "px",
       height: props2.blockSize + "px",

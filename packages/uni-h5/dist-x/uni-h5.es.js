@@ -18265,7 +18265,9 @@ const indexX$2 = /* @__PURE__ */ defineBuiltInComponent({
       return createVNode("uni-slider", {
         "ref": sliderRef
       }, [createVNode("div", {
-        "class": "uni-slider-wrapper"
+        "class": ["uni-slider-wrapper", {
+          "uni-slider-disabled": props2.disabled
+        }]
       }, [createVNode("div", {
         "class": "uni-slider-input"
       }, [createVNode("div", {
@@ -18287,37 +18289,18 @@ const indexX$2 = /* @__PURE__ */ defineBuiltInComponent({
         "max": props2.max,
         "step": props2.step,
         "value": props2.value,
+        "disabled": !!props2.disabled,
         "onInput": withWebEvent(_onInput),
         "onChange": withWebEvent(_onChange)
-      }, null, 40, ["min", "max", "step", "value", "onInput", "onChange"])]), withDirectives(createVNode("span", {
+      }, null, 40, ["min", "max", "step", "value", "disabled", "onInput", "onChange"])]), withDirectives(createVNode("span", {
         "ref": sliderValueRef,
         "style": setValueStyle(),
         "class": "uni-slider-value"
-      }, null, 4), [[vShow, props2.showValue]])])], 512);
+      }, null, 4), [[vShow, props2.showValue]])], 2)], 512);
     };
   }
 });
 function useSliderState(props2) {
-  const _getBgColor = () => {
-    const backgroundColor = props2.backgroundColor;
-    const color = props2.color;
-    if (backgroundColor && backgroundColor !== "#e9e9e9") {
-      return backgroundColor;
-    }
-    if (color && color !== "#007aff")
-      return color;
-    return backgroundColor || color;
-  };
-  const _getActiveColor = () => {
-    const activeColor = props2.activeBackgroundColor || props2.activeColor;
-    const selectedColor = props2.selectedColor;
-    if (activeColor && activeColor !== "#007aff")
-      return activeColor;
-    if (selectedColor && selectedColor !== "#e9e9e9") {
-      return selectedColor;
-    }
-    return activeColor || selectedColor;
-  };
   const _getBlockColor = () => {
     return props2.foreColor || props2.blockColor;
   };
@@ -18326,8 +18309,8 @@ function useSliderState(props2) {
     return blockSize + "px";
   };
   return {
-    setTrackBgColor: () => createBackgroundColorStyle(_getBgColor()),
-    setActiveColor: () => createBackgroundColorStyle(_getActiveColor()),
+    setTrackBgColor: () => createBackgroundColorStyle(props2.backgroundColor || props2.color),
+    setActiveColor: () => createBackgroundColorStyle(props2.activeBackgroundColor || props2.activeColor || props2.selectedColor),
     thumbTrackStyle: () => ({
       marginRight: _getBlockSizeString()
     }),

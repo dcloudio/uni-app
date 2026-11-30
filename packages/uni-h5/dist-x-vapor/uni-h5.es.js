@@ -20420,12 +20420,12 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
     value: { default: 0, type: Number },
     disabled: { type: Boolean, default: false },
     showValue: { type: Boolean, default: false },
-    activeColor: { default: "#007aff", type: null },
-    activeBackgroundColor: { default: "#007aff", type: null },
-    backgroundColor: { default: "#e9e9e9", type: null },
+    activeColor: { default: "", type: null },
+    activeBackgroundColor: { default: "", type: null },
+    backgroundColor: { default: "", type: null },
     blockSize: { default: 28, type: [Number, null] },
-    blockColor: { default: "#ffffff", type: null },
-    foreColor: { default: "#ffffff", type: null },
+    blockColor: { default: "", type: null },
+    foreColor: { default: "", type: null },
     trackClass: { default: "", type: null },
     trackActiveClass: { default: "", type: null },
     thumbClass: { default: "", type: null }
@@ -20911,7 +20911,7 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
       const _thumbTranslateX = unref(thumbTranslateX);
       const _props_disabled = _props.disabled;
       setClass(n2, ["slider-track-bg", _props.trackClass]);
-      setClass(n1, ["slider-track-fill", _props.trackActiveClass]);
+      setClass(n1, ["slider-track-fill", [_props_disabled ? "slider-track-fill-disabled" : "", _props.trackActiveClass]]);
       setStyle(n1, { transform: `scaleX(${unref(trackActiveScaleX)})` });
       setStyle(n4, ["overflow: visible; align-self: flex-start;z-index: 2;", { width: "100%", transform: `translateX(${_thumbTranslateX}%)` }]);
       setProp(n3, "tabindex", _props_disabled ? -1 : 0);
