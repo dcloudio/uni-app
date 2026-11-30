@@ -10,6 +10,7 @@ import {
   prepareProxyCodeAndFillOptions,
 } from '../src/code'
 import { ERR_MSG_PLACEHOLDER } from '../src/utils'
+import { collectBridgeTypes } from '../src/bridgeV3Types'
 
 const inputDir = resolve(__dirname, 'examples/uts')
 const pluginDir = resolve(__dirname, 'examples/uts/utssdk/test-uts')
@@ -350,7 +351,7 @@ function defineGenProxyCodeV2Tests() {
 }
 
 describe('genProxyCodeV3', () => {
-  test('首次调用安装整个模块，返回值和回调参数共用原型', async () => {
+  test('首次调用安装模块，构造、返回和回调直接使用原生对象', async () => {
     const method = (name: string, id: number, type: UTSBridgeMethod['type']) =>
       createBridgeMethod(name, { method_id: id, type })
     const bridge = createUTSBridge({
@@ -390,30 +391,17 @@ describe('genProxyCodeV3', () => {
         pluginRelativeDir: 'uni_modules/test',
       })
     )
-    const load = jest.fn((key, prototypes) => {
-      expect(key).toBe('_test')
-      const task = Object.create(prototypes.Task)
-      const result = Object.create(prototypes.Result)
-      let status = 100
-      return {
-        1: (cb: (value: unknown) => void) => {
-          cb(result)
-          return task
-        },
-        2: (error: unknown, cb: Function) => cb(task, error),
-        3: () => task,
-        4: (receiver: unknown) => receiver === task,
-        5: () => true,
-        8: () => {
-          throw Error('duplicate getter')
-        },
-        9: (_receiver: unknown, value: Function) => value(),
-        6: (receiver: unknown) => (receiver === result ? status : -1),
-        7: (_receiver: unknown, value: number) => {
-          status = value
-        },
-      }
-    })
+    const task = { abort: jest.fn(() => true) }
+    const result = { status: 100 }
+    const load = jest.fn(() => ({
+      1: (cb: (value: typeof result) => void) => {
+        cb(result)
+        return task
+      },
+      2: (error: unknown, cb: Function) => cb(task, error),
+      3: () => task,
+      5: () => true,
+    }))
     const registerUTSPlugin = jest.fn()
     new Function('uni', 'globalThis', code)(
       { registerUTSPlugin },
@@ -423,19 +411,18 @@ describe('genProxyCodeV3', () => {
     expect(path).toBe('uni_modules/test')
     expect(api.READY).toBe(1)
     expect(load).not.toHaveBeenCalled()
-    const request = api.request((result: { status: number }) => {
-      expect(result.status).toBe(100)
-      result.status = 200
-      expect(result.status).toBe(200)
+    const request = api.request((received: typeof result) => {
+      expect(received).toBe(result)
+      received.status = 200
     })
-    const abort = request.abort
-    expect(abort()).toBe(true)
-    expect(request.abort).toBe(abort)
-    const set = jest.fn()
-    request.abort = set
-    expect(set).toHaveBeenCalledWith()
-    expect(request.abort).toBe(abort)
-    expect(request).toBeInstanceOf(api.Task)
+    expect(result.status).toBe(200)
+    expect(request).toBe(task)
+    expect(request.abort()).toBe(true)
+    expect(Object.getOwnPropertyNames(api.Task.prototype)).toEqual([
+      'constructor',
+    ])
+    expect(request).not.toBeInstanceOf(api.Task)
+    expect(load).toHaveBeenCalledWith('_test')
     expect(new api.Task()).toBe(request)
     expect(api.Task.active).toBe(true)
     await expect(api.fetch(null)).resolves.toBe(request)
@@ -444,7 +431,7 @@ describe('genProxyCodeV3', () => {
     expect(code).toContain('initRequest(')
   })
 
-  test('跨多层本地 UTS 基类继承方法、属性和 instanceof', async () => {
+  test('多层基类成员进入原生描述，返回对象保留自身属性', async () => {
     const method = (name: string, id: number, type: UTSBridgeMethod['type']) =>
       createBridgeMethod(name, { method_id: id, type })
     const bridge = createUTSBridge({
@@ -487,27 +474,22 @@ describe('genProxyCodeV3', () => {
         pluginRelativeDir: 'uni_modules/example',
       })
     )
+    const members = collectBridgeTypes(bridge).get('Child')!
+    expect(members.get('label')?.method?.method_id).toBe(2)
+    expect(members.get('read')?.method?.method_id).toBe(5)
+    expect(members.get('value')?.getter?.method_id).toBe(6)
+    expect(members.get('value')?.setter?.method_id).toBe(7)
     const registerUTSPlugin = jest.fn()
-    const load = jest.fn((_key, prototypes) => {
-      const child = Object.create(prototypes.Child)
-      const base = Object.create(prototypes.Base)
-      let value = 'base'
-      return {
-        0: (cb: Function) => {
-          cb(child)
-          return child
-        },
-        1: () => child,
-        2: () => 'child',
-        3: () => base,
-        4: () => 'base',
-        5: (receiver: unknown) => receiver === child,
-        6: () => value,
-        7: (_receiver: unknown, input: string) => {
-          value = input
-        },
-      }
-    })
+    const child = { value: 'base' }
+    const base = {}
+    const load = jest.fn(() => ({
+      0: (cb: Function) => {
+        cb(child)
+        return child
+      },
+      1: () => child,
+      3: () => base,
+    }))
     new Function('uni', 'globalThis', code)(
       { registerUTSPlugin },
       { __utsRequireModule: load }
@@ -515,20 +497,89 @@ describe('genProxyCodeV3', () => {
     const api = registerUTSPlugin.mock.calls[0][1]
     expect(load).not.toHaveBeenCalled()
     expect(api.Middle).toBeUndefined()
-    const child = api.create((obj: any) => {
-      const read = obj.read
-      expect(read()).toBe(true)
-      expect(obj.value).toBe('base')
+    const received = api.create((obj: typeof child) => {
+      expect(obj).toBe(child)
       obj.value = 'changed'
     })
-    expect(child.value).toBe('changed')
-    expect(child.label()).toBe('child')
-    expect(new api.Child()).toBe(child)
-    expect(child).toBeInstanceOf(api.Child)
-    expect(child).toBeInstanceOf(api.Base)
-    expect(new api.Base()).not.toBeInstanceOf(api.Child)
-    expect(new api.Base().label()).toBe('base')
+    expect(received).toBe(child)
+    expect(new api.Child()).toBe(received)
+    expect(new api.Base()).toBe(base)
+    expect(received.value).toBe('changed')
+    expect(received).not.toBeInstanceOf(api.Base)
+    expect(Object.getOwnPropertyNames(api.Child.prototype)).toEqual([
+      'constructor',
+    ])
     expect(load).toHaveBeenCalledTimes(1)
+  })
+
+  test('插件 Element 由宿主构造，保持 instanceof，并按节点标识调用 Kotlin', async () => {
+    const method = (name: string, id: number, type: UTSBridgeMethod['type']) =>
+      createBridgeMethod(name, { method_id: id, type })
+    const element = {
+      name: 'UniCameraElement',
+      constructor: method('UniCameraElement', 0, 'constructor'),
+      methods: [
+        method('getZoom', 1, 'method'),
+        method('zoom', 2, 'getter'),
+        method('zoom', 3, 'setter'),
+        method('hasAttribute', 4, 'method'),
+        method('nodeId', 5, 'getter'),
+      ],
+      static_methods: [],
+    }
+    const code = await genProxyCodeV3(
+      createUTSBridge({
+        uts_bridge_name: '_camera',
+        classes: [element, { ...element, name: 'UniOtherElement' }],
+      }),
+      pluginElementProxyDir,
+      createGenProxyCodeOptions({
+        format: FORMATS.CJS,
+        pluginRelativeDir: 'uni_modules/camera',
+      })
+    )
+    class View {
+      constructor(public nodeId: number) {}
+      hasAttribute(name: string) {
+        return name === 'id'
+      }
+    }
+    const registerUTSPlugin = jest.fn()
+    const receiver = { __type__: 'UniElement', pageId: 'p', nodeId: 7 }
+    let zoom = 2
+    const load = jest.fn(() => ({
+      1(this: unknown) {
+        expect(this).toEqual(receiver)
+        return zoom
+      },
+      2(this: unknown) {
+        expect(this).toEqual(receiver)
+        return zoom
+      },
+      3(this: unknown, n: number) {
+        expect(this).toEqual(receiver)
+        zoom = n
+      },
+    }))
+    new Function('uni', 'globalThis', 'UniViewElementImpl', code)(
+      { registerUTSPlugin },
+      { __utsRequireModule: load },
+      View
+    )
+    const api = registerUTSPlugin.mock.calls[0][1]
+    const camera = new api.UniCameraElement(7, { pageId: 'p' }, 'camera')
+    expect(camera).toBeInstanceOf(api.UniCameraElement)
+    expect(camera).toBeInstanceOf(View)
+    expect(camera).not.toBeInstanceOf(api.UniOtherElement)
+    expect(camera.hasAttribute('id')).toBe(true)
+    expect(camera.nodeId).toBe(7)
+    expect(load).not.toHaveBeenCalled()
+    const getZoom = camera.getZoom
+    expect(getZoom()).toBe(2)
+    camera.zoom = 4
+    expect(camera.zoom).toBe(4)
+    expect(camera.getZoom).toBe(getZoom)
+    expect(load.mock.calls).toEqual([['_camera']])
   })
 
   test('报告循环继承和缺失基类的元数据路径', async () => {

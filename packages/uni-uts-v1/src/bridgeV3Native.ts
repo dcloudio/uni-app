@@ -1,4 +1,5 @@
 import type { UTSBridge } from '@dcloudio/uts'
+import { collectBridgeTypes, isAndroidElementClass } from './bridgeV3Types'
 
 type Method = NonNullable<UTSBridge['native']>['methods'][number]
 type WireType = Method['result']
@@ -37,7 +38,7 @@ function overload(method: Method, argc: number, recordId?: number) {
   const shape = layouts(method)
   const name = `m${method.method_id}_${argc}`
   const wires: string[] = []
-  const length = argc + Number(method.receiver) + Number(method.completion)
+  const length = argc + Number(method.completion)
   const lines: string[] = []
   function read(wire: Scalar, value: string) {
     lines.push(
@@ -49,9 +50,9 @@ function overload(method: Method, argc: number, recordId?: number) {
     )
     wires.push(descriptor[wire])
   }
-  if (method.receiver) read('object', 'info.Arg(0)')
+  if (method.receiver) read('object', 'info.This()')
   method.params.slice(0, argc).forEach((param, i) => {
-    const arg = `info.Arg(${i + Number(method.receiver)})`
+    const arg = `info.Arg(${i})`
     if (typeof param === 'string') return read(param, arg)
     lines.push(
       `      fast::Object input${i};`,
@@ -157,6 +158,44 @@ export function genBridgeV3Cpp(
     )
   }
   const prefix = kotlinPackage.replace(/\./g, '/') + '/'
+  const types = collectBridgeTypes(bridge)
+  const elements = new Set(
+    bridge.classes
+      .filter((type) => isAndroidElementClass(type.name))
+      .map((type) => type.name)
+  )
+  const members: string[] = []
+  const descriptors: string[] = []
+  for (const [name, type] of types) {
+    if (elements.has(name)) continue
+    const table = `members${descriptors.length}`
+    if (type.size) {
+      const entries = Array.from(
+        type.values(),
+        ({ name, method, getter, setter }) =>
+          `  {${JSON.stringify(name)}, ${method?.method_id ?? -1}, ${
+            getter?.method_id ?? -1
+          }, ${setter?.method_id ?? -1}, ${
+            (method ?? getter)?.async ?? false
+          }},`
+      )
+      members.push(
+        `static constexpr InstanceMember ${table}[] = {\n${entries.join(
+          '\n'
+        )}\n};`
+      )
+    }
+    descriptors.push(
+      `  {${JSON.stringify(prefix + name)}, ${
+        type.size ? table + ', std::size(' + table + ')' : 'nullptr, 0'
+      }},`
+    )
+  }
+  if (descriptors.length) {
+    members.push(
+      `static constexpr InstanceType types[] = {\n${descriptors.join('\n')}\n};`
+    )
+  }
   const records: ResultRecord[] = []
   const accessors = native.methods.map((method) => {
     let recordId: number | undefined
@@ -263,11 +302,13 @@ ${records
 }`
     : ''
   return `#include "uniappx/uts/bridge_v3_fast.h"
+#include <iterator>
 #include <mutex>
 
 namespace {
 using namespace uniappx::uts::v3;
 ${cache}
+${members.join('\n')}
 
 ${records.map(resultReader).join('\n\n')}
 ${accessors.map((a) => a.body).join('\n\n')}
@@ -287,14 +328,7 @@ ${
   if (auto s = napi_create_object(env, &sample); s != napi_ok) return s;
   if (auto s = napi_get_prototype(env, sample, &prototype); s != napi_ok) return s;\n`
       : ''
-  }${[...bridge.classes, ...bridge.interfaces]
-    .map(
-      ({ name }) =>
-        `  if (auto s = RegisterType(env, exports, ${JSON.stringify(
-          prefix + name
-        )}, ${JSON.stringify(name)}); s != napi_ok) return s;\n`
-    )
-    .join('')}${accessors
+  }${accessors
     .map(
       ({ id, keys }) => `  {
 ${keys.length ? '    auto layouts = std::make_unique<Layouts>();\n' : ''}${keys
@@ -314,7 +348,11 @@ ${keys.length ? '    auto layouts = std::make_unique<Layouts>();\n' : ''}${keys
       }); s != napi_ok) return s;
   }\n`
     )
-    .join('')}  return napi_ok;
+    .join('')}  return ${
+    descriptors.length
+      ? 'DefineInstanceTypes(env, exports, types, std::size(types))'
+      : 'napi_ok'
+  };
 }
 
 [[maybe_unused]] const bool registered = RegisterModule(${JSON.stringify(

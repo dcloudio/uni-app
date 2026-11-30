@@ -189,6 +189,14 @@ describe('uni_modules native module proxy', () => {
       uts_bridge: {
         ...bridge,
         uts_bridge_name: '_test-uts',
+        interfaces: [
+          {
+            name: 'Result',
+            methods: [
+              { name: 'value', method_id: 18, type: 'getter', async: false },
+            ],
+          },
+        ],
         native: {
           version: 3,
           methods: [
@@ -199,6 +207,14 @@ describe('uni_modules native module proxy', () => {
               receiver: false,
               completion: false,
               result: 'string',
+            },
+            {
+              method_id: 18,
+              required: 0,
+              params: [],
+              receiver: true,
+              completion: false,
+              result: 'double',
             },
           ],
         },
@@ -236,10 +252,16 @@ describe('uni_modules native module proxy', () => {
       nativeEntry,
       expect.objectContaining({ utsBridge: 'v3' })
     )
-    expect(
-      fs.readFileSync(join(cppDir, 'UniUTSBridgeV3.cpp'), 'utf8')
-    ).toContain('"_test-uts"')
-    expect(fs.existsSync(join(cppDir, 'UniUTSBridgeV3.pro'))).toBe(true)
+    const cpp = fs.readFileSync(join(cppDir, 'UniUTSBridgeV3.cpp'), 'utf8')
+    expect(cpp).toContain('"_test-uts"')
+    expect(cpp).toContain('{"value", -1, 18, -1, false}')
+    expect(cpp).toContain('info.This()')
+    expect(cpp).toContain(
+      'DefineInstanceTypes(env, exports, types, std::size(types))'
+    )
+    expect(cpp).not.toContain('RegisterType(')
+    const rules = fs.readFileSync(join(cppDir, 'UniUTSBridgeV3.pro'), 'utf8')
+    expect(rules).toMatch(/-keep (?:interface|class) [\w.]+\.Result\b/)
     bundle.mockResolvedValue({ uts_bridge: bridge })
     await expect(runKotlinProd(nativeEntry, options)).rejects.toThrow(/V3/)
     expect(fs.existsSync(join(cppDir, 'UniUTSBridgeV3.cpp'))).toBe(true)

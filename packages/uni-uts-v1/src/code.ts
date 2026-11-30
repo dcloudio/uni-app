@@ -42,6 +42,12 @@ import {
   relative,
 } from './utils'
 import { normalizePath } from './shared'
+import {
+  type BridgeMember,
+  collectBridgeTypes,
+  groupBridgeMembers,
+  isAndroidElementClass,
+} from './bridgeV3Types'
 import { parseUTSSyntaxError } from './stacktrace'
 import type { SyncUniModulesFilePreprocessor } from './uni_modules'
 import type { UTSBridge, UTSBridgeMethod } from '@dcloudio/uts'
@@ -135,7 +141,7 @@ function isUTSElementProxyClass(cls: string) {
   return (
     process.env.UNI_APP_X_DOM2 === 'true' &&
     process.env.UNI_UTS_PLATFORM === 'app-android' &&
-    /^Uni.*Element(?:Impl)?$/.test(cls)
+    isAndroidElementClass(cls)
   )
 }
 
@@ -376,7 +382,7 @@ export async function genProxyCodeV3(
   module: string,
   options: GenProxyCodeOptions
 ) {
-  const { classes, interfaces, functions, variables = [] } = bridge
+  const { classes, functions, variables = [] } = bridge
   const interceptor = await parseInterceptor(options.platform, module, options)
   const exports = [...classes, ...functions, ...variables]
   let prefix = '$uts'
@@ -388,211 +394,138 @@ export async function genProxyCodeV3(
   }
 
   const load = prefix + 'Load'
-  const prototypes = prefix + 'Prototypes'
   const bindings = prefix + 'Bindings'
-  const elementRef = prefix + 'Element'
-  const bind = prefix + 'Bind'
-  const key = JSON.stringify(bridge.uts_bridge_name)
+  const types = collectBridgeTypes(bridge)
   const lines: string[] = []
   const isCJS = options.format === FORMATS.CJS
   if (isCJS) lines.push('const exports = { __esModule: true }')
-  if (classes.length || interfaces.length || functions.length) {
+  if (classes.length || functions.length) {
     lines.push(
       `let ${bindings}`,
-      `const ${prototypes} = Object.create(null)`,
-      `const ${load} = () => ${bindings} || (${bindings} = globalThis.__utsRequireModule(${key}, ${prototypes}))`
+      `const ${load} = () => ${bindings} || (${bindings} = globalThis.__utsRequireModule(${JSON.stringify(
+        bridge.uts_bridge_name
+      )}))`
     )
   }
 
-  function invoke(method: UTSBridgeMethod, args: string[]) {
-    const call = `${load}()[${method.method_id}]`
+  function invoke(method: UTSBridgeMethod, args: string[], receiver?: string) {
+    let call = `${load}()[${method.method_id}]`
+    if (receiver) {
+      call += '.call'
+      args = [receiver, ...args]
+    }
     if (!method.async) return `${call}(${args.join(', ')})`
-    // 原生 Promise 结算后通过最后一个回调参数传回结果或异常。
     return `new Promise((resolve, reject) => ${call}(${[
       ...args,
       '(value, error) => error == null ? resolve(value) : reject(error)',
     ].join(', ')}))`
   }
 
-  function member(method: UTSBridgeMethod, element = false) {
-    const isStatic = method.type.startsWith('static')
-    const getter = method.type === 'getter' || method.type === 'staticGetter'
-    const setter = method.type === 'setter' || method.type === 'staticSetter'
-    const args: string[] = []
-    if (!isStatic)
-      args.push(element ? `${elementRef}.get(this) || this` : 'this')
-    if (!getter) args.push(setter ? 'value' : '...args')
-    const name = JSON.stringify(method.name)
-    const priority =
-      element &&
-      !isStatic &&
-      !getter &&
-      !setter &&
-      ['hasAttribute', 'getAttribute', 'getAnyAttribute'].includes(method.name)
-        ? `if (typeof super[${name}] === "function") return super[${name}](...args); `
-        : ''
-    return `${isStatic ? 'static ' : ''}${
-      getter ? 'get ' : setter ? 'set ' : ''
-    }[${name}](${
-      getter ? '' : setter ? 'value' : '...args'
-    }) { ${priority}return ${invoke(method, args)} }`
-  }
-
-  function isMethod(m: UTSBridgeMethod) {
-    return m.type === 'method' || m.type === 'staticMethod'
-  }
-  // 函数属性同时有 method/getter/setter。读取时应得到可调用方法，赋值时走 setter。
-  function members(
-    methods: UTSBridgeMethod[],
-    target: string,
-    element = false
-  ) {
-    const callable = methods.filter(isMethod)
-    const names = new Set(callable.map((m) => m.name))
-    const declarations = methods
-      .filter((m) => isMethod(m) || !names.has(m.name))
-      .map((m) => member(m, element))
-    const bindings: string[] = []
-    for (const m of callable) {
-      const setter = methods.find(
-        (s) =>
-          s.name === m.name &&
-          (s.type === 'setter' || s.type === 'staticSetter')
-      )
-      if (m.type === 'staticMethod' && !setter) continue
-      const args = [target, JSON.stringify(m.name)]
+  function elementConstructor(members: Iterable<BridgeMember>, id: string) {
+    const gets: string[] = []
+    const sets: string[] = []
+    for (const { name, method, getter, setter } of members) {
+      const key = JSON.stringify(name)
+      if (method) {
+        gets.push(
+          `case ${key}: return methods[key] || (methods[key] = (...args) => ${invoke(
+            method,
+            ['...args'],
+            'element'
+          )})`
+        )
+      } else if (getter) {
+        gets.push(`case ${key}: return ${invoke(getter, [], 'element')}`)
+      }
       if (setter) {
-        const receiver =
-          m.type === 'staticMethod'
-            ? []
-            : [element ? `${elementRef}.get(this) || this` : 'this']
-        args.push(
-          `function(value) { ${invoke(setter, [...receiver, 'value'])} }`
+        sets.push(
+          `case ${key}: ${invoke(setter, ['value'], 'element')}; return true`
         )
       }
-      bindings.push(`${bind}(${args.join(', ')})`)
     }
-    return { declarations, bindings }
+    // super 在代理构造前完成，宿主初始化的自有字段和原型都保留。
+    return `static [Symbol.hasInstance](value) { return !!value && value.__element_class_id__ === ${id} }
+constructor(nodeId, page, tagName) {
+  super(nodeId, page, tagName)
+  const element = { __type__: 'UniElement', pageId: page.pageId, nodeId }
+  const methods = Object.create(null)
+  return new Proxy(this, {
+    get(target, key, receiver) {
+      if (key === '__v_skip') return true
+      if (key === '__element_class_id__') return ${id}
+      if (typeof key !== 'string' || Object.prototype.hasOwnProperty.call(target, key)) return Reflect.get(target, key, receiver)
+      if ((key === 'hasAttribute' || key === 'getAttribute' || key === 'getAnyAttribute') && key in target) return target[key].bind(target)
+      switch (key) {
+        ${gets.join('\n        ')}
+        default: return Reflect.get(target, key, receiver)
+      }
+    },
+    set(target, key, value) {
+      switch (key) {
+        ${sets.join('\n        ')}
+        default: return Reflect.set(target, key, value)
+      }
+    }
+  })
+}`
   }
 
-  const bindHelper = `function ${bind}(proto, name, set) {
-  const method = proto[name]
-  Object.defineProperty(proto, name, { configurable: true, set, get() {
-    if (this === proto) return method
-    const bound = method.bind(this)
-    Object.defineProperty(this, name, set
-      ? { configurable: true, get() { return bound }, set }
-      : { configurable: true, writable: true, value: bound })
-    return bound
-  } })
-}`
-  let needsBind = false
-  if (classes.some((c) => isUTSElementProxyClass(c.name))) {
-    lines.push(`const ${elementRef} = new WeakMap()`)
-  }
   const exportLines: string[] = []
-  function isBridgeClass(
-    type: UTSBridge['interfaces'][number]
-  ): type is UTSBridge['classes'][number] {
-    return 'static_methods' in type
-  }
-  const parents = new Map(classes.map((type) => [type.name, type.base_class]))
-  const descendants = new Map<string, string[]>()
-  for (const type of classes) {
-    if (!type.base_class) continue
-    const ancestors = new Set([type.name])
-    for (
-      let base: string | undefined = type.base_class;
-      base;
-      base = parents.get(base)
-    ) {
-      if (ancestors.has(base) || !parents.has(base)) {
-        const reason = ancestors.has(base) ? 'cyclic' : 'unknown base'
-        throw new Error(
-          `Invalid UTS class hierarchy in ${
-            bridge.uts_bridge_name
-          } (${reason}): ${[...ancestors, base].join(' -> ')}`
-        )
-      }
-      ancestors.add(base)
-      const names = descendants.get(base)
-      if (names) names.push(type.name)
-      else descendants.set(base, [type.name])
-    }
-  }
-  for (const [i, type] of [...interfaces, ...classes].entries()) {
+  for (const [i, type] of classes.entries()) {
+    if (type.prototype_only) continue
     const cls = `${prefix}Class${i}`
-    const name = JSON.stringify(type.name)
-    const isClass = isBridgeClass(type)
-    const element = isClass && isUTSElementProxyClass(type.name)
+    const element = isAndroidElementClass(type.name)
+    const id = cls + 'Id'
+    if (element)
+      lines.push(`const ${id} = Symbol(${JSON.stringify(type.name)})`)
     lines.push(
       `const ${cls} = class${element ? ' extends UniViewElementImpl' : ''} {`
     )
-    const instanceMembers = members(type.methods, cls + '.prototype', element)
-    const staticMembers = isClass
-      ? members(type.static_methods, cls)
-      : undefined
-    if (isClass) {
-      const classId = (name: string) =>
-        JSON.stringify(bridge.uts_bridge_name + '#' + name)
-      const subclasses = descendants.get(type.name)
-      const checkInstance = subclasses
-        ? `const id = instance && instance.__classId; return ${[
-            type.name,
-            ...subclasses,
-          ]
-            .map((name) => `id === ${classId(name)}`)
-            .join(' || ')}`
-        : `return !!instance && instance.__classId === ${classId(type.name)}`
+    if (element) {
+      lines.push(elementConstructor(types.get(type.name)!.values(), id))
+    } else if (hasOwn(type, 'constructor')) {
       lines.push(
-        `get __classId() { return ${classId(type.name)} }`,
-        `static [Symbol.hasInstance](instance) { ${checkInstance} }`,
-        element
-          ? `constructor(nodeId, page, tagName) { super(nodeId, page, tagName); ${elementRef}.set(this, { __type__: 'UniElement', pageId: page.pageId, nodeId }) }`
-          : hasOwn(type, 'constructor')
-          ? `constructor(...args) { return ${invoke(type.constructor, [
-              '...args',
-            ])} }`
-          : `constructor() { throw new TypeError(${JSON.stringify(
-              type.name + ' has no public constructor'
-            )}) }`,
-        ...staticMembers!.declarations
+        `constructor(...args) { return ${invoke(type.constructor, [
+          '...args',
+        ])} }`
       )
-      if (!type.prototype_only) {
-        exportLines.push(
-          `${genExportModifier(
-            options.format,
-            type.name,
-            type.is_default
-          )}${cls}`
+    } else {
+      lines.push(
+        `constructor() { throw new TypeError(${JSON.stringify(
+          type.name + ' has no public constructor'
+        )}) }`
+      )
+    }
+    const setters: string[] = []
+    for (const { name, method, getter, setter } of groupBridgeMembers(
+      type.static_methods
+    ).values()) {
+      const key = JSON.stringify(name)
+      if (method) {
+        lines.push(
+          `static [${key}](...args) { return ${invoke(method, ['...args'])} }`
         )
+        if (setter) {
+          setters.push(`{ const fn = ${cls}[${key}]
+Object.defineProperty(${cls}, ${key}, { configurable: true, get() { return fn }, set(value) { ${invoke(
+            setter,
+            ['value']
+          )} } }) }`)
+        }
+      } else {
+        if (getter)
+          lines.push(`static get [${key}]() { return ${invoke(getter, [])} }`)
+        if (setter)
+          lines.push(
+            `static set [${key}](value) { ${invoke(setter, ['value'])} }`
+          )
       }
     }
-    lines.push(
-      'get __v_skip() { return true }',
-      ...instanceMembers.declarations,
-      '}',
-      `${prototypes}[${name}] = ${cls}.prototype`
+    lines.push('}', ...setters)
+    exportLines.push(
+      `${genExportModifier(options.format, type.name, type.is_default)}${cls}`
     )
-    const boundMethods = [
-      ...instanceMembers.bindings,
-      ...(staticMembers?.bindings || []),
-    ]
-    if (boundMethods.length) {
-      needsBind = true
-      lines.push(...boundMethods)
-    }
   }
-  for (const type of classes) {
-    if (type.base_class) {
-      lines.push(
-        `Object.setPrototypeOf(${prototypes}[${JSON.stringify(
-          type.name
-        )}], ${prototypes}[${JSON.stringify(type.base_class)}])`
-      )
-    }
-  }
-  if (needsBind) lines.unshift(bindHelper)
   if (
     functions.some(
       (f) =>
