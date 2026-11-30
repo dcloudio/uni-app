@@ -58,10 +58,33 @@ export function getFilterFiles(
 }
 
 export function getTemplateFiles(
-  template: UniMiniProgramPluginOptions['template']
+  template: UniMiniProgramPluginOptions['template'],
+  subpackageTemplates?: Map<string, string>
 ) {
-  const files = findMiniProgramTemplateFiles(template.filter?.generate)
-  const normalizedFiles = isUniAppX() ? normalizeTemplateFiles(files) : files
+  const isX = isUniAppX()
+  if (isX && subpackageTemplates) {
+    const pending = findMiniProgramTemplateFiles()
+    for (const [filename, source] of subpackageTemplates) {
+      if (!findMiniProgramComponentPackageRoot(filename, false)) {
+        // 组件提升到主包时，Rollup 可能复用其 transform；优先使用本轮的新模板。
+        if (!(filename in pending)) addMiniProgramTemplateFile(filename, source)
+        subpackageTemplates.delete(filename)
+      }
+    }
+    for (const filename in pending) {
+      if (
+        filename.startsWith('uni_modules/') &&
+        findMiniProgramComponentPackageRoot(filename, false)
+      ) {
+        subpackageTemplates.set(filename, pending[filename])
+      }
+    }
+  }
+  const files = findMiniProgramTemplateFiles(
+    template.filter?.generate,
+    isX ? (filename) => normalizeTemplateFilenames(filename)[0] : undefined
+  )
+  const normalizedFiles = isX ? normalizeTemplateFiles(files) : files
   clearMiniProgramTemplateFiles()
   return normalizedFiles
 }
@@ -71,13 +94,7 @@ export const emitFile: (emittedFile: EmittedFile) => string = (emittedFile) => {
     const filename = emittedFile.fileName!
     addMiniProgramTemplateFile(
       removeExt(
-        normalizeMiniProgramComponentFilename(
-          filename,
-          process.env.UNI_INPUT_DIR,
-          isUniAppX()
-            ? findMiniProgramComponentPackageRoot(filename)
-            : undefined
-        )
+        normalizeMiniProgramFilename(filename, process.env.UNI_INPUT_DIR)
       ),
       emittedFile.source!.toString()
     )

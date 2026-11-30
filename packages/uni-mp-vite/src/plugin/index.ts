@@ -128,6 +128,7 @@ export function uniMiniProgramPlugin(
   } = options
   const normalizedCopyOptions = normalizeCopyOptions(copyOptions, options)
 
+  const subpackageTemplates = new Map<string, string>()
   let resetCssEmitted = false
 
   let autoImportFilterEmitted = false
@@ -253,7 +254,10 @@ export function uniMiniProgramPlugin(
           })
         })
       }
-      const templateFiles = getTemplateFiles(template)
+      const templateFiles = getTemplateFiles(
+        template,
+        this.meta?.watchMode ? subpackageTemplates : undefined
+      )
       Object.keys(templateFiles).forEach((filename) => {
         this.emitFile({
           type: 'asset',
