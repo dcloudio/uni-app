@@ -7,6 +7,9 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-calendar-
 
 > issues: https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-calendar-picker
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-calendar-picker/components/uni-calendar-picker
+
 :::
 
 点击触发区弹出日历弹层，支持单日选择与首尾日期范围选择；手机端（含宽屏与 Pad）统一为底部弹层，Web 宽屏（宽度不小于 700px）为锚定触发区的弹层，支持返回键与下拉关闭

@@ -7,6 +7,9 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-calendar-
 
 > issues: https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-calendar-view
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-calendar-view/components/uni-calendar-view
+
 :::
 
 内嵌在页面中的日历，支持月份切换、日期选择、日期范围限制、节假日高亮、日期上下方自定义文字和国际化
