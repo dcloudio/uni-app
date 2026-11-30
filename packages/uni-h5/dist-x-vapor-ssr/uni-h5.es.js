@@ -9896,7 +9896,6 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
     __expose({ renderRange, updateList, updateListIds, updateRenderInfo });
     return (_ctx, _push, _parent, _attrs) => {
       const _component_scroll_view = __syscom_0;
-      _push(`<!--{-->`);
       _push(ssrRenderComponent(_component_scroll_view, mergeProps({
         ref_key: "scrollElement",
         ref: scrollElement,
@@ -9951,7 +9950,6 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
         }),
         _: 3
       }, _parent));
-      _push(`<!--}-->`);
     };
   }
 });
@@ -10443,7 +10441,7 @@ const _sfc_main$e = /* @__PURE__ */ defineComponent$2({
       clearTransitionTimer();
     });
     return (_ctx, _push, _parent, _attrs) => {
-      _push(`<!--{-->`);
+      _push(`<!--[$-->`);
       if (__props.overlay && unref(showPageContainer)) {
         _push(`<div uni-view class="uni-page-container-overlay" style="${ssrRenderStyle([unref(overlayStyleMap), __props.overlayStyle])}"></div>`);
       } else {
@@ -10456,7 +10454,7 @@ const _sfc_main$e = /* @__PURE__ */ defineComponent$2({
       } else {
         _push(`<!---->`);
       }
-      _push(`<!--}-->`);
+      _push(`<!--]-->`);
     };
   }
 });
@@ -14413,7 +14411,6 @@ const _sfc_main = /* @__PURE__ */ defineComponent$2({
     __expose({ renderRange, updateList, updateListIds, updateRenderInfo });
     return (_ctx, _push, _parent, _attrs) => {
       const _component_scroll_view = __syscom_0;
-      _push(`<!--{-->`);
       _push(ssrRenderComponent(_component_scroll_view, mergeProps({
         ref_key: "scrollElement",
         ref: scrollElement,
@@ -14455,7 +14452,6 @@ const _sfc_main = /* @__PURE__ */ defineComponent$2({
         }),
         _: 3
       }, _parent));
-      _push(`<!--}-->`);
     };
   }
 });
