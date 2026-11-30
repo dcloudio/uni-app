@@ -206,13 +206,13 @@
      * @uniPlatform {
        "app": {
          "ios": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          },
          "android": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          },
          "harmony": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          }
        }
      }
@@ -223,13 +223,13 @@
      * @uniPlatform {
        "app": {
          "ios": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          },
          "android": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          },
          "harmony": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          }
        }
      }
@@ -240,13 +240,13 @@
      * @uniPlatform {
        "app": {
          "ios": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          },
          "android": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          },
          "harmony": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          }
        }
      }
@@ -262,13 +262,13 @@
      * @uniPlatform {
        "app": {
          "ios": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          },
          "android": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          },
          "harmony": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          }
        }
      }
@@ -348,7 +348,7 @@
     showValue: false,
     activeBackgroundColor: '',
     backgroundColor: '',
-    blockSize: 28,
+    blockSize: null,
     foreColor: '',
     trackClass: '',
     trackActiveClass: '',

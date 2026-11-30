@@ -1,5 +1,5 @@
 /**
-  * @vue/compiler-vapor v3.6.0-rc.16
+  * @vue/compiler-vapor v3.6.0-rc.17
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -193,7 +193,7 @@ const TEXT_NODE_PLACEHOLDER = "__vapor_dom2_text_node_placeholder__";
 //#region packages/compiler-vapor/src/utils.ts
 const findProp$1 = _vue_compiler_dom.findProp;
 /** find directive */
-const findDir$5 = _vue_compiler_dom.findDir;
+const findDir$6 = _vue_compiler_dom.findDir;
 function propToExpression(prop) {
 	return prop.type === 6 ? prop.value ? (0, _vue_compiler_dom.createSimpleExpression)(prop.value.content, true, prop.value.loc) : EMPTY_EXPRESSION : prop.exp;
 }
@@ -288,7 +288,7 @@ function getBlockShape(block) {
 	const { node } = block;
 	if (node.type !== 1) return 1;
 	const child = node.children.length === 1 ? node.children[0] : void 0;
-	return child && child.type === 1 && !findDir$5(child, "if") ? 1 : 2;
+	return child && child.type === 1 && !findDir$6(child, "if") ? 1 : 2;
 }
 /** the number of `v-if` / `v-else-if` nodes in the chain starting at `head` */
 function getIfChainLength(head) {
@@ -360,6 +360,7 @@ var TransformContext = class TransformContext {
 			this.isLastEffectiveChild = isLastEffectiveChild;
 			this.isOnRightmostPath = parent.isOnRightmostPath && isLastEffectiveChild;
 			this.isSingleRoot = parent.isSingleRootChild(childInfo);
+			this.hasCommentSibling = this.isSingleRoot && (parent.hasCommentSibling || parent.node.type === 0 && hasCommentRootChild(parent.node.children));
 			this.isSlotRoot = parent.isSlotRootChild(childInfo);
 		} else {
 			this.root = this;
@@ -380,6 +381,7 @@ var TransformContext = class TransformContext {
 			this.isLastEffectiveChild = true;
 			this.isOnRightmostPath = true;
 			this.isSingleRoot = false;
+			this.hasCommentSibling = false;
 			this.isSlotRoot = false;
 		}
 		this.template = "";
@@ -622,6 +624,9 @@ function hasSingleRootChild(children) {
 		} else if (!hasEncounteredIf || !isElseChild(child)) isSingleIfBlock = false;
 	}
 	return nonCommentChildren === 1 || isSingleIfBlock;
+}
+function hasCommentRootChild(children) {
+	return children[0].type === 3 || children[children.length - 1].type === 3;
 }
 function isComponentChild(child) {
 	return child.type === 1 && child.tagType === 1;
@@ -2560,7 +2565,7 @@ function genCreateComponent(operation, context) {
 			", "
 		], ...slotDeclarations) : [],
 		`const n${operation.id} = `,
-		genCall(isRuntimeDynamicComponent ? helper("createDynamicComponent") : operation.useCreateElement ? helper("createPlainElement") : useAssetComponentHelper ? helper("createAssetComponent") : operation.asset ? helper("createComponentWithFallback") : helper("createComponent"), tag, rawProps, rawSlots, isRuntimeDynamicComponent ? dynamicComponentFlags : root && (root === true ? "true" : genFlags(root, ["SLOT"])), isRuntimeDynamicComponent ? operation.key && [
+		genCall(isRuntimeDynamicComponent ? helper("createDynamicComponent") : operation.useCreateElement ? helper("createPlainElement") : useAssetComponentHelper ? helper("createAssetComponent") : operation.asset ? helper("createComponentWithFallback") : helper("createComponent"), tag, rawProps, rawSlots, isRuntimeDynamicComponent ? dynamicComponentFlags : root && (root === true ? "true" : genFlags(root, [root === 2 ? "SLOT" : "WITH_COMMENTS"])), isRuntimeDynamicComponent ? operation.key && [
 			"() => (",
 			genExpression(operation.key, context),
 			")"
@@ -2569,7 +2574,7 @@ function genCreateComponent(operation, context) {
 	function genTag() {
 		if (operation.useCreateElement) return JSON.stringify(operation.tag);
 		else if (operation.dynamic) {
-			if (operation.dynamic.isStatic) return genCall(helper("resolveDynamicComponent"), genExpression(operation.dynamic, context));
+			if (operation.dynamic.isStatic) return genCall(helper("resolveOwnerComponent"), genExpression(operation.dynamic, context));
 			else return [
 				"() => (",
 				genExpression(operation.dynamic, context),
@@ -2598,6 +2603,9 @@ function genDynamicComponentFlags(root, once, slotRoot, nsOrExtra, ns) {
 	if (root === true) {
 		flags |= 1;
 		names.push("SINGLE_ROOT");
+	} else if (root === 3) {
+		flags |= 64;
+		names.push("SINGLE_ROOT_WITH_COMMENTS");
 	} else if (root) {
 		flags |= 32;
 		names.push("SLOT_SINGLE_ROOT");
@@ -3901,7 +3909,7 @@ const transformVBind = (dir, node, context) => {
 //#region packages/compiler-vapor/src/transforms/transformKey.ts
 const dynamicComponentKeys = /* @__PURE__ */ new WeakMap();
 const transformKey = (node, context) => {
-	if (node.type !== 1 || context.inVOnce || findDir$5(node, "for") || node.tagType === 3 && findDir$5(node, /^(if|else-if|else|slot)$/, true)) return;
+	if (node.type !== 1 || context.inVOnce || findDir$6(node, "for") || node.tagType === 3 && findDir$6(node, /^(if|else-if|else|slot)$/, true)) return;
 	if (isComponentTag(node.tag) && findProp$1(node, "is", true, true)) {
 		const prop = findProp$1(node, "key", false, true);
 		if (prop) dynamicComponentKeys.set(node, prop.type === 6 ? (0, _vue_compiler_dom.createSimpleExpression)(prop.value ? prop.value.content : "", true) : prop.exp || normalizeBindShorthand(prop.arg, context));
@@ -4059,7 +4067,7 @@ const transformElement = (node, context) => {
 		const staticKey = dynamicComponentKeys.has(node) ? void 0 : resolveStaticKey(node, context, isComponent);
 		const propsResult = buildProps(node, context, isComponent, isDynamicComponent, getEffectOrder);
 		const singleRoot = context.isSingleRoot;
-		if (isComponent) transformComponentElement(node, propsResult, staticKey, singleRoot || context.isSlotRoot && !useCreateElement && 2, context, isDynamicComponent, useCreateElement);
+		if (isComponent) transformComponentElement(node, propsResult, staticKey, context.hasCommentSibling ? 3 : singleRoot || context.isSlotRoot && !useCreateElement && 2, context, isDynamicComponent, useCreateElement);
 		else transformNativeElement(node, propsResult, staticKey, singleRoot, context, getEffectOrder, context.root === context.effectiveParent || canOmitEndTag(node, context), getOperationIndex);
 		if (parentSlots) context.slots = parentSlots;
 	};
@@ -4230,9 +4238,9 @@ function resolveSlotScopeReference(name, context) {
 		while (parent) {
 			const { node } = parent;
 			if (node.type === 1) {
-				const slot = findDir$5(node, "slot");
+				const slot = findDir$6(node, "slot");
 				if (slot && hasScopeBinding(reference, slot.exp)) return reference;
-				const vFor = findDir$5(node, "for");
+				const vFor = findDir$6(node, "for");
 				const aliases = vFor && vFor.forParseResult;
 				if (aliases && [
 					aliases.value,
@@ -4637,7 +4645,7 @@ function buildProps(node, context, isComponent, isDynamicComponent, getEffectOrd
 	const dynamicArgs = [];
 	const dynamicExpr = [];
 	let results = [];
-	const deferListeners = !isComponent && !!findDir$5(node, "model") && props.some((prop) => prop.type === 7 && prop.name === "on" && !prop.arg) && mergesListeners(node, context) && props.every((prop) => {
+	const deferListeners = !isComponent && !!findDir$6(node, "model") && props.some((prop) => prop.type === 7 && prop.name === "on" && !prop.arg) && mergesListeners(node, context) && props.every((prop) => {
 		if (prop.type !== 7 || prop.name !== "bind") return true;
 		if (prop.arg) return prop.arg.type === 4 && prop.arg.isStatic;
 		if (!prop.exp) return false;
@@ -5809,7 +5817,7 @@ function processFor(node, dir, context) {
 	const keyProp = findProp$1(node, "key", false, true);
 	const keyProperty = keyProp && (keyProp.type === 6 ? keyProp.value && propToExpression(keyProp) : keyProp.exp || normalizeBindShorthand(keyProp.arg, context));
 	const isComponent = node.tagType === 1 || isTemplateWithSingleComponent(node);
-	const wrappedRows = node.tagType === 3 && !isInTransition(context) && (node.children.length !== 1 || node.children[0].type !== 1 || !!findDir$5(node.children[0], ROW_FRAGMENT_DIR_RE));
+	const wrappedRows = node.tagType === 3 && !isInTransition(context) && (node.children.length !== 1 || node.children[0].type !== 1 || !!findDir$6(node.children[0], ROW_FRAGMENT_DIR_RE));
 	context.node = node = wrapTemplate(node, ["for", "key"]);
 	context.dynamic.flags |= 6;
 	const id = context.reference();
@@ -5923,7 +5931,7 @@ function createFallback(node, context) {
 //#region packages/compiler-vapor/src/transforms/vSlot.ts
 const transformVSlot = (node, context) => {
 	if (node.type !== 1) return;
-	const dir = findDir$5(node, "slot", true);
+	const dir = findDir$6(node, "slot", true);
 	const { tagType, children } = node;
 	const { parent } = context;
 	const isComponent = tagType === 1;
@@ -5976,9 +5984,9 @@ function transformTemplateSlot(node, dir, context) {
 	const resolvedArg = dir.arg && resolveExpression(dir.arg);
 	let arg = resolvedArg;
 	if (!arg) arg = (0, _vue_compiler_dom.createSimpleExpression)("default", true);
-	const vFor = findDir$5(node, "for");
-	const vIf = findDir$5(node, "if");
-	const vElse = findDir$5(node, /^else(-if)?$/, true);
+	const vFor = findDir$6(node, "for");
+	const vIf = findDir$6(node, "if");
+	const vElse = findDir$6(node, /^else(-if)?$/, true);
 	const { slots } = context;
 	const [block, onExit] = createSlotBlock(node, dir, context);
 	if (!vFor && !vIf && !vElse) {
@@ -6074,11 +6082,11 @@ function hasMultipleChildren(node) {
 	const children = node.children = node.children.filter((c) => c.type !== 3 && !(c.type === 2 && !c.content.trim()));
 	const first = children[0];
 	if (children.length === 1 && first.type === 1) {
-		if (findDir$5(first, "for")) return true;
+		if (findDir$6(first, "for")) return true;
 		if ((0, _vue_compiler_dom.isTemplateNode)(first)) return hasMultipleChildren(first);
 	}
-	const hasElse = (node) => findDir$5(node, "else-if") || findDir$5(node, "else", true);
-	if (children.length > 0 && children.every((c, index) => c.type === 1 && (!(0, _vue_compiler_dom.isTemplateNode)(c) || !hasMultipleChildren(c)) && !findDir$5(c, "for") && (index === 0 ? findDir$5(c, "if") : hasElse(c)))) return false;
+	const hasElse = (node) => findDir$6(node, "else-if") || findDir$6(node, "else", true);
+	if (children.length > 0 && children.every((c, index) => c.type === 1 && (!(0, _vue_compiler_dom.isTemplateNode)(c) || !hasMultipleChildren(c)) && !findDir$6(c, "for") && (index === 0 ? findDir$6(c, "if") : hasElse(c)))) return false;
 	return children.length !== 1;
 }
 //#endregion
@@ -6087,6 +6095,23 @@ const transformVMemo = (node, context) => {
 	if (node.type !== 1) return;
 	const memo = (0, _vue_compiler_dom.findDir)(node, "memo", true);
 	if (memo) context.options.onWarn(createVaporCompilerError(102, memo.loc));
+};
+//#endregion
+//#region packages/compiler-vapor/src/transforms/ignoreSideEffectTags.ts
+const ignoreSideEffectTags = (node, context) => {
+	if (node.type !== 0 && node.type !== 1) return;
+	const { children } = node;
+	for (let i = 0; i < children.length; i++) {
+		const child = children[i];
+		if (child.type === 1 && child.tagType === 0 && (child.tag === "script" || child.tag === "style") && !(0, _vue_compiler_dom.findDir)(child, /^(?:if|else-if|else|for)$/, true)) {
+			context.options.onError((0, _vue_compiler_dom.createDOMCompilerError)(64, child.loc));
+			children.splice(i, 1);
+			const prev = children[i - 1];
+			const next = children[i];
+			if (prev && next && prev.type === 2 && next.type === 2) children.splice(i - 1, 2, (0, _vue_shared.extend)({}, prev, { content: prev.content + next.content }));
+			i--;
+		}
+	}
 };
 //#endregion
 //#region packages/compiler-vapor/src/compile.ts
@@ -6112,6 +6137,7 @@ function getBaseTransformPreset() {
 		transformVOnce,
 		transformVIf,
 		transformVFor,
+		ignoreSideEffectTags,
 		transformKey,
 		transformVMemo,
 		transformSlotOutlet,

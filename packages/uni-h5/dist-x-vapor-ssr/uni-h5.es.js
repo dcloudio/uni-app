@@ -5032,7 +5032,6 @@ const PageComponent = /* @__PURE__ */ defineSystemComponent({
         }
       }
     }
-    currentInstance.__pageBodyId = pageMeta.id;
     const renderPageBody = usePageBody(pageMeta, () => (openBlock(), createBlock(PageComponent2, mergeProps(pageProps, { ref: "page" }), null, 16)), {
       attrs,
       style: pageStyle,
@@ -12494,7 +12493,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent$2({
     activeColor: { default: "", type: null },
     activeBackgroundColor: { default: "", type: null },
     backgroundColor: { default: "", type: null },
-    blockSize: { default: 28, type: [Number, null] },
+    blockSize: { default: null, type: [Number, null] },
     blockColor: { default: "", type: null },
     foreColor: { default: "", type: null },
     trackClass: { default: "", type: null },
@@ -14461,16 +14460,13 @@ _sfc_main.setup = (props2, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("../../uni-ext-api/uni_modules/uni-waterflow/components/waterflow/waterflow.vue");
   return _sfc_setup ? _sfc_setup(props2, ctx) : void 0;
 };
-const _hoisted_1$2 = { class: "uni-video-icon uni-video-toast-icon" };
-const _hoisted_2 = { class: "uni-video-cover" };
-const _hoisted_3 = { class: "uni-video-bar uni-video-bar-full" };
-const _hoisted_4 = { class: "uni-video-controls" };
-const _hoisted_5 = { class: "uni-video-current-time" };
-const _hoisted_6 = { class: "uni-video-duration" };
-const _hoisted_7 = { class: "uni-video-loading" };
-const _hoisted_8 = { class: "uni-video-toast-title" };
-const _hoisted_9 = { class: "uni-video-toast-title-current-time" };
-const _hoisted_10 = { class: "uni-video-slots" };
+const _hoisted_1$2 = { class: "uni-video-cover" };
+const _hoisted_2 = { class: "uni-video-cover-play-button uni-video-icon" };
+const _hoisted_3 = { class: "uni-video-icon uni-video-toast-icon" };
+const _hoisted_4 = { class: "uni-video-current-time" };
+const _hoisted_5 = { class: "uni-video-duration" };
+const _hoisted_6 = { class: "uni-video-toast-title-current-time" };
+const _hoisted_7 = { class: "uni-video-slots" };
 const __moduleId = "packages/uni-h5/src/view/components/video/useVideo.tsx";
 function formatTime(val) {
   val = val > 0 && val < Infinity ? val : 0;
@@ -14874,18 +14870,10 @@ function useControls(props2, videoState, containerRef, gesture, seek, seeking) {
     controlsVisible
   });
   function clickProgress(event) {
-    const $progress = progressRef.value;
-    let element = event.target;
-    let x = event.offsetX;
-    while (element && element !== $progress) {
-      x += element.offsetLeft;
-      element = element.parentNode;
-    }
-    const w = $progress.offsetWidth;
-    let progress = 0;
-    if (x >= 0 && x <= w) {
-      progress = x / w;
-      seek(videoState.currentDuration * progress);
+    const rect = progressRef.value.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    if (rect.width > 0 && x >= 0 && x <= rect.width) {
+      seek(videoState.currentDuration * x / rect.width);
     }
   }
   function toggleControls() {
@@ -15000,7 +14988,7 @@ function useControls(props2, videoState, containerRef, gesture, seek, seeking) {
       }
     }
     function start(toucher, fromVideo = false) {
-      const rect = (fromVideo ? container : ball.parentElement).getBoundingClientRect();
+      const rect = (fromVideo ? container : progress).getBoundingClientRect();
       trackWidth = rect.width;
       if (!trackWidth)
         return false;
@@ -15373,7 +15361,7 @@ function useVideoComponent(props2, { emit: emit2, attrs, slots }) {
     },
     render: () => {
       return (() => {
-        const _cache = createVNodeCache("f414baeb");
+        const _cache = createVNodeCache("30ba2fb0");
         return openBlock(), createBlock("div", {
           ref: containerRef,
           class: {
@@ -15397,44 +15385,38 @@ function useVideoComponent(props2, { emit: emit2, attrs, slots }) {
             "webkit-playsinline": true,
             playsinline: true
           }), null, 16),
-          withDirectives(createVNode("div", _hoisted_3, [
-            createVNode("div", _hoisted_4, [
-              withDirectives(createVNode("div", { class: {
-                "uni-video-icon": true,
-                "uni-video-control-button": true,
-                "uni-video-control-button-play": !videoState.playing,
-                "uni-video-control-button-pause": videoState.playing
-              } }, null, 512), [[vShow, props2.showPlayBtn]]),
-              withDirectives(createVNode("div", _hoisted_5, [normalizeVNode(() => formatTime(videoState.currentTime))], 512), [[vShow, props2.showProgress]]),
-              withDirectives(createVNode("div", {
-                ref: progressRef,
-                class: "uni-video-progress-container"
-              }, [createVNode("div", { class: {
+          withDirectives(createVNode("div", { class: {
+            "uni-video-bar": true,
+            "uni-video-bar-full": true,
+            "uni-video-bar-no-progress": !props2.showProgress
+          } }, [
+            withDirectives(createVNode("div", { class: {
+              "uni-video-icon": true,
+              "uni-video-control-button": true,
+              "uni-video-control-button-play": !videoState.playing,
+              "uni-video-control-button-pause": videoState.playing
+            } }, null, 512), [[vShow, props2.showPlayBtn]]),
+            withDirectives(createVNode("div", _hoisted_4, [normalizeVNode(() => formatTime(videoState.currentTime))], 512), [[vShow, props2.showProgress]]),
+            withDirectives(createVNode("div", {
+              ref: progressRef,
+              class: {
                 "uni-video-progress": true,
                 "uni-video-progress-progressing": progressing.value
-              } }, [
-                createVNode("div", {
-                  style: {
-                    width: videoState.buffered - videoState.progress + "%",
-                    left: videoState.progress + "%"
-                  },
-                  class: "uni-video-progress-buffered"
-                }),
-                createVNode("div", {
-                  style: { width: videoState.progress + "%" },
-                  class: "uni-video-progress-played"
-                }),
-                createVNode("div", {
-                  ref: ballRef,
-                  style: { left: videoState.progress + "%" },
-                  class: {
-                    "uni-video-ball": true,
-                    "uni-video-ball-progressing": progressing.value
-                  }
-                }, [_cache[0] || (_cache[0] = createVNode("div", { class: "uni-video-inner" }, null, -1))], 512)
-              ])], 512), [[vShow, props2.showProgress]]),
-              withDirectives(createVNode("div", _hoisted_6, [normalizeVNode(() => formatTime(videoState.currentDuration))], 512), [[vShow, props2.showProgress]])
-            ]),
+              },
+              style: {
+                // 伪元素绘制播放和缓冲进度，圆点保留独立的拖动区域。
+                "--uni-video-progress": videoState.progress + "%",
+                "--uni-video-buffered": videoState.buffered + "%"
+              }
+            }, [createVNode("div", {
+              ref: ballRef,
+              style: { left: videoState.progress + "%" },
+              class: {
+                "uni-video-ball": true,
+                "uni-video-ball-progressing": progressing.value
+              }
+            }, null, 512)], 512), [[vShow, props2.showProgress]]),
+            withDirectives(createVNode("div", _hoisted_5, [normalizeVNode(() => formatTime(videoState.currentDuration))], 512), [[vShow, props2.showProgress]]),
             withDirectives(createVNode("div", { class: {
               "uni-video-icon": true,
               "uni-video-danmu-button": true,
@@ -15451,33 +15433,27 @@ function useVideoComponent(props2, { emit: emit2, attrs, slots }) {
             style: "z-index: 0;",
             class: "uni-video-danmu"
           }, null, 512), [[vShow, videoState.start && danmuState.enable]]),
-          normalizeVNode(() => controlsState.centerPlayBtnShow && (() => {
-            const _cache2 = createVNodeCache("30ba2fb0");
-            return openBlock(), createBlock("div", _hoisted_2, [_cache2[0] || (_cache2[0] = createVNode("div", { class: "uni-video-cover-play-button uni-video-icon" }, null, -1))]);
-          })()),
-          createVNode("div", _hoisted_7, [gestureState.gestureType === "volume" ? (openBlock(), createBlock("div", {
+          normalizeVNode(() => controlsState.centerPlayBtnShow && (openBlock(), createBlock("div", _hoisted_1$2))),
+          normalizeVNode(() => controlsState.centerPlayBtnShow && (openBlock(), createBlock("div", _hoisted_2))),
+          gestureState.gestureType === "volume" ? (openBlock(), createBlock("div", {
             key: 0,
             class: {
               "uni-video-toast-container": true,
               "uni-video-toast-container-thin": gestureState.toastThin
-            },
-            style: { marginTop: `5px` }
-          }, [!gestureState.toastThin && gestureState.volumeNew > 0 && gestureState.gestureType === "volume" ? (openBlock(), createBlock("text", {
-            key: 0,
-            class: "uni-video-icon uni-video-toast-icon"
-          }, "")) : (openBlock(), createBlock(Fragment, { key: 1 }, [normalizeVNode(() => !gestureState.toastThin && (openBlock(), createBlock("text", _hoisted_1$2, "")))], 64)), createVNode("div", {
+            }
+          }, [normalizeVNode(() => !gestureState.toastThin && (openBlock(), createBlock("span", _hoisted_3, [gestureState.volumeNew > 0 ? normalizeVNode(() => "") : normalizeVNode(() => "")]))), createVNode("div", {
             class: "uni-video-toast-draw",
             style: { width: `${gestureState.volumeNew * 100}%` }
-          })])) : normalizeVNode(() => null)]),
+          })])) : normalizeVNode(() => null),
           createVNode("div", { class: {
             "uni-video-toast": true,
             "uni-video-toast-progress": progressing.value
-          } }, [createVNode("div", _hoisted_8, [
-            createVNode("span", _hoisted_9, [normalizeVNode(() => formatTime(gestureState.currentTimeNew))]),
-            _cache[1] || (_cache[1] = normalizeVNode(" / ", -1)),
+          } }, [
+            createVNode("span", _hoisted_6, [normalizeVNode(() => formatTime(gestureState.currentTimeNew))]),
+            _cache[0] || (_cache[0] = normalizeVNode(" / ", -1)),
             normalizeVNode(() => formatTime(videoState.currentDuration))
-          ])]),
-          createVNode("div", _hoisted_10, [normalizeVNode(() => slots.default && slots.default())])
+          ]),
+          createVNode("div", _hoisted_7, [normalizeVNode(() => slots.default && slots.default())])
         ], 512);
       })();
     }

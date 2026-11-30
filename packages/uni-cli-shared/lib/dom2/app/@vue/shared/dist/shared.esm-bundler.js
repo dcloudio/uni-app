@@ -1,5 +1,5 @@
 /**
-  * @vue/shared v3.6.0-rc.16
+  * @vue/shared v3.6.0-rc.17
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -815,14 +815,19 @@ function isVaporBranchStart(data) {
 }
 /**
 * The data of a comment opening a range only a vapor server render emits:
-* `<!--{-->` around the render of a component, or a v-if branch's.
+* `<!--[$-->` around the roots of a component, or a v-if branch's. Like
+* every range, `<!--]-->` closes it.
 */
 function isVaporRangeStart(data) {
-	return data === "{" || isVaporBranchStart(data);
+	return data === "[$" || isVaporBranchStart(data);
 }
-/** The data of the comment closing the range `open` opens. */
-function rangeCloseOf(open) {
-	return open === "(" ? ")" : open === "{" ? "}" : "]";
+/**
+* The data of a comment opening a range a hydration steps over as one, up to
+* its `<!--]-->`: a fragment, a slot fallback (`[!`) or what only a vapor
+* server render opens.
+*/
+function isHydrationRangeStart(data) {
+	return data === "[" || data === "[!" || isVaporRangeStart(data);
 }
 function slotNotifiesBoundary(flags) {
 	return isForwardedSlot(flags) && !(flags & 2);
@@ -850,7 +855,9 @@ const VaporDynamicComponentFlags = {
 	"NS_MATHML": 16,
 	"16": "NS_MATHML",
 	"SLOT_SINGLE_ROOT": 32,
-	"32": "SLOT_SINGLE_ROOT"
+	"32": "SLOT_SINGLE_ROOT",
+	"SINGLE_ROOT_WITH_COMMENTS": 64,
+	"64": "SINGLE_ROOT_WITH_COMMENTS"
 };
 /**
 * `isSingleRoot` of a component creation call for the single root of a slot
@@ -859,7 +866,9 @@ const VaporDynamicComponentFlags = {
 */
 const VaporSingleRoot = {
 	"SLOT": 2,
-	"2": "SLOT"
+	"2": "SLOT",
+	"WITH_COMMENTS": 3,
+	"3": "WITH_COMMENTS"
 };
 //#endregion
-export { EMPTY_ARR, EMPTY_OBJ, NO, NOOP, Namespaces, PatchFlagNames, PatchFlags, ShapeFlags, SlotFlags, TemplateFlags, VaporBlockShape, VaporDynamicComponentFlags, VaporIfFlags, VaporSingleRoot, VaporSlotFlags, VaporSlotStability, VaporVForFlags, YES, camelize, canSetValueDirectly, capitalize, cssVarNameEscapeSymbolsRE, def, escapeHtml, escapeHtmlComment, extend, genCacheKey, genPropsAccessExp, generateCodeFrame, getEscapedCssVarName, getGlobalThis, getModifierPropName, getSequence, hasChanged, hasOwn, hyphenate, includeBooleanAttr, invokeArrayFns, isAlwaysCloseTag, isArray, isBooleanAttr, isBuiltInDirective, isBuiltInTag, isDate, isFormattingTag, isForwardedSlot, isFunction, isGloballyAllowed, isGloballyWhitelisted, isHTMLTag, isIntegerKey, isKnownHtmlAttr, isKnownMathMLAttr, isKnownSvgAttr, isMap, isMathMLTag, isModelListener, isNativeOn, isObject, isOn, isPlainObject, isPromise, isRegExp, isRenderableAttrValue, isReservedProp, isSSRSafeAttrName, isSVGTag, isSet, isSpecialBooleanAttr, isString, isSymbol, isVaporBranchStart, isVaporRangeStart, isVoidTag, looseEqual, looseIndexOf, looseToNumber, makeMap, normalizeClass, normalizeCssVarValue, normalizeProps, normalizeStyle, objectToString, parseStringStyle, parseStylePriority, propsToAttrMap, rangeCloseOf, remove, shouldSetAsAttr, slotFlagsText, slotNotifiesBoundary, stringifyStyle, toDisplayString, toHandlerKey, toNumber, toRawType, toTypeString };
+export { EMPTY_ARR, EMPTY_OBJ, NO, NOOP, Namespaces, PatchFlagNames, PatchFlags, ShapeFlags, SlotFlags, TemplateFlags, VaporBlockShape, VaporDynamicComponentFlags, VaporIfFlags, VaporSingleRoot, VaporSlotFlags, VaporSlotStability, VaporVForFlags, YES, camelize, canSetValueDirectly, capitalize, cssVarNameEscapeSymbolsRE, def, escapeHtml, escapeHtmlComment, extend, genCacheKey, genPropsAccessExp, generateCodeFrame, getEscapedCssVarName, getGlobalThis, getModifierPropName, getSequence, hasChanged, hasOwn, hyphenate, includeBooleanAttr, invokeArrayFns, isAlwaysCloseTag, isArray, isBooleanAttr, isBuiltInDirective, isBuiltInTag, isDate, isFormattingTag, isForwardedSlot, isFunction, isGloballyAllowed, isGloballyWhitelisted, isHTMLTag, isHydrationRangeStart, isIntegerKey, isKnownHtmlAttr, isKnownMathMLAttr, isKnownSvgAttr, isMap, isMathMLTag, isModelListener, isNativeOn, isObject, isOn, isPlainObject, isPromise, isRegExp, isRenderableAttrValue, isReservedProp, isSSRSafeAttrName, isSVGTag, isSet, isSpecialBooleanAttr, isString, isSymbol, isVaporBranchStart, isVaporRangeStart, isVoidTag, looseEqual, looseIndexOf, looseToNumber, makeMap, normalizeClass, normalizeCssVarValue, normalizeProps, normalizeStyle, objectToString, parseStringStyle, parseStylePriority, propsToAttrMap, remove, shouldSetAsAttr, slotFlagsText, slotNotifiesBoundary, stringifyStyle, toDisplayString, toHandlerKey, toNumber, toRawType, toTypeString };

@@ -418,6 +418,14 @@
       border-color: #007aff;
     }
   }
+
+  @media (hover: hover) and (prefers-color-scheme: dark) {
+    .uni-checkbox-view:not(.uni-checkbox-disabled):not(.uni-checkbox-active):hover,
+    .uni-checkbox:hover > .uni-checkbox-view:not(.uni-checkbox-disabled):not(.uni-checkbox-active),
+    .uni-checkbox-view.uni-checkbox-hover:not(.uni-checkbox-disabled):not(.uni-checkbox-active) {
+      border-color: #409cff;
+    }
+  }
   /* #endif */
 
   .uni-checkbox-disabled {
@@ -427,6 +435,10 @@
   }
 
   @media (prefers-color-scheme: dark) {
+    .uni-checkbox-icon {
+      color: #409cff;
+    }
+
     .uni-checkbox-view,
     .uni-checkbox-disabled {
       background-color: #2c2c2c;

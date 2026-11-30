@@ -207,6 +207,90 @@ for (const platform of platforms) {
   })
 }
 
+for (const component of ['input', 'textarea']) {
+  test(`${component}/APP-HARMONY: disabled text follows theme and explicit color changes`, () => {
+    const editor = createEditorModule({ appTheme: 'auto', osTheme: 'light' }, 'APP-HARMONY')
+    const filename = path.join(components, component, `${component}.uvue`)
+    const script = fs.readFileSync(filename, 'utf8').match(/<script setup[^>]*>([\s\S]*?)<\/script>/)[1]
+    const source = ts.createSourceFile(filename, preprocess(script, 'APP-HARMONY'), ts.ScriptTarget.Latest, true)
+    assert.equal(source.parseDiagnostics.length, 0)
+    const bindings = source.statements.filter(statement => ts.isVariableStatement(statement)
+      && statement.declarationList.declarations.some(declaration =>
+        ['propDisabled', 'valueColor'].includes(declaration.name.getText(source))))
+    const props = { disabled: 'true' }
+    const style = new Map()
+    const color = vm.runInNewContext(transpile([
+      ...bindings.map(statement => statement.getText(source)),
+      'valueColor',
+    ].join('\n')), {
+      computed: getter => ({ get value() { return getter() } }),
+      props,
+      style,
+      useEditorColor: editor.useEditorColor,
+    }, { filename })
+
+    assert.equal(color.value, 'rgba(60, 60, 67, 0.3)')
+    editor.setOsTheme('dark')
+    assert.equal(color.value, 'rgba(255, 255, 255, 0.40)')
+    style.set('color', '#e91e63')
+    assert.equal(color.value, '#e91e63')
+    style.delete('color')
+    assert.equal(color.value, 'rgba(255, 255, 255, 0.40)')
+    props.disabled = 'false'
+    assert.equal(color.value, '#d1d1d1')
+    editor.setAppTheme('light')
+    assert.equal(color.value, '')
+    props.disabled = true
+    assert.equal(color.value, 'rgba(60, 60, 67, 0.3)')
+    props.disabled = false
+    assert.equal(color.value, '')
+    editor.unmount[0]()
+  })
+}
+
+test('APP-HARMONY input ignores malformed changes and forwards valid edits without focus', () => {
+  const filename = path.join(components, 'input/input.uvue')
+  const script = fs.readFileSync(filename, 'utf8').match(/<script setup[^>]*>([\s\S]*?)<\/script>/)[1]
+  const source = ts.createSourceFile(filename, preprocess(script, 'APP-HARMONY'), ts.ScriptTarget.Latest, true)
+  const handler = source.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === 'onInput')
+  assert.ok(handler)
+  const inputValue = { value: '一二' }
+  const isFocusing = { value: false }
+  const isComposing = { value: false }
+  const updates = []
+  const events = []
+  const onInput = vm.runInNewContext(transpile(`${handler.getText(source)}\nonInput`), {
+    inputValue,
+    isFocusing,
+    isComposing,
+    inputElement: { updateValue() {} },
+    emitModelValueOnInput(value) { updates.push(value) },
+    emit(name, event) { events.push([name, event.detail.value]) },
+  }, { filename })
+
+  onInput({})
+  onInput({ detail: { value: null } })
+  onInput({ detail: { value: '一二' } })
+  assert.equal(inputValue.value, '一二')
+  assert.deepEqual(updates, [])
+
+  onInput({ detail: { value: '自动填充' } })
+  assert.equal(inputValue.value, '自动填充')
+
+  isFocusing.value = true
+  onInput({ detail: { value: null } })
+  onInput({ detail: { value: '预览', composing: true } })
+  assert.equal(inputValue.value, '自动填充')
+  assert.equal(isComposing.value, true)
+  onInput({ detail: { value: '一二三', composing: false } })
+  isFocusing.value = false
+  onInput({ detail: { value: '' } })
+  assert.equal(inputValue.value, '')
+  assert.equal(isComposing.value, false)
+  assert.deepEqual(updates, ['自动填充', '一二三', ''])
+  assert.deepEqual(events, [['input', '自动填充'], ['input', '一二三'], ['input', '']])
+})
+
 test('non-App editors leave the text color unset without calling native theme APIs', () => {
   const editor = createEditorModule({ appTheme: 'dark', osTheme: 'dark' }, 'WEB')
   const style = new Map()
@@ -233,7 +317,8 @@ function nativeMethod(source, viewName, methodName) {
   assert.ok(classStart >= 0, `${viewName} was not found`)
   const classSource = source.slice(classStart).match(/^class [^\r\n]*\{[\s\S]*?^\}/m)?.[0]
   assert.ok(classSource, `${viewName} class body was not found`)
-  const method = classSource.match(new RegExp(`^\\t${methodName}\\([^\\r\\n]*\\)\\s*\\{[\\s\\S]*?^\\t\\}`, 'm'))?.[0]
+  const signature = `^\\t(?:protected )?${methodName}\\([^\\r\\n]*\\)(?:\\s*:\\s*[^\\r\\n{]+)?`
+  const method = classSource.match(new RegExp(`${signature}\\s*\\{[\\s\\S]*?^\\t\\}`, 'm'))?.[0]
   assert.ok(method, `${viewName}.${methodName} was not found`)
   return method
 }
@@ -325,6 +410,48 @@ function createHarmonyCaretEditor(viewName) {
   return { view, parsed, updates }
 }
 
+test('APP-HARMONY textarea sends one native update for each appearance change', () => {
+  const filename = path.join(__dirname, '../utssdk/app-harmony/index.uts')
+  const source = fs.readFileSync(filename, 'utf8')
+  const helpers = source.match(/^function (?:isEmptyStyleValue|translateColor)\([^\n]*\{[\s\S]*?^\}/gm) ?? []
+  assert.equal(helpers.length, 2)
+  const methods = [
+    nativeMethod(source, 'NativeInputFileView', 'setDisabled'),
+    nativeMethod(source, 'NativeInputFileView', 'setColor'),
+    nativeMethod(source, 'NativeTextareaView', 'updateAppearance'),
+    nativeMethod(source, 'NativeTextareaView', 'updateParams'),
+  ]
+  const script = [...helpers, 'class View {', ...methods, '}', 'View'].join('\n')
+  const View = vm.runInNewContext(transpile(script), {}, { filename })
+  const view = new View()
+  view.params = { enabled: true }
+  view._params = { ...view.params }
+  view.needFocusWhenMounted = true
+  view.focusRequestPending = true
+  view.isNativeFocused = true
+  const updates = []
+  view.harmonyBuilderNode = { update(params) { updates.push({ ...params }) } }
+
+  const disabledLight = 'rgba(60, 60, 67, 0.3)'
+  const disabledDark = 'rgba(255, 255, 255, 0.40)'
+  view.updateAppearance(true, disabledLight)
+  view.updateAppearance(true, disabledLight)
+  assert.equal(view.needFocusWhenMounted, false)
+  assert.equal(view.focusRequestPending, false)
+  assert.equal(view.isNativeFocused, true)
+  view.updateAppearance(true, disabledDark)
+  view.updateAppearance(false, '')
+  view.updateAppearance(false, '#0099ccff')
+  view.updateAppearance(true, '#0099ccff')
+  assert.deepEqual(updates, [
+    { enabled: false, color: disabledLight },
+    { enabled: false, color: disabledDark },
+    { enabled: true, color: undefined },
+    { enabled: true, color: '#ff0099cc' },
+    { enabled: false, color: '#ff0099cc' },
+  ])
+})
+
 for (const viewName of ['NativeInputView', 'NativeTextareaView']) {
   test(`APP-HARMONY/${viewName}: an unset caret color forwards the native default`, () => {
     const editor = createHarmonyCaretEditor(viewName)
@@ -364,18 +491,23 @@ for (const [component, builderName, viewName] of [
   ['input', 'InputBuilder', 'NativeInputView'],
   ['textarea', 'TextareaBuilder', 'NativeTextareaView'],
 ]) {
-  test(`APP-HARMONY ${component} builder forwards an explicit caret style reset to ArkUI`, () => {
+  const testedOptions = component === 'textarea' ? 'caret reset and disabled interaction' : 'caret reset'
+  test(`APP-HARMONY ${component} builder applies ${testedOptions}`, () => {
     const filename = path.join(__dirname, '../utssdk/app-harmony', `${component}.ets`)
     const source = fs.readFileSync(filename, 'utf8')
     const builder = source.match(new RegExp(`^export function ${builderName}\\([^\\r\\n]*\\)\\s*\\{[\\s\\S]*?^\\}`, 'm'))?.[0]
     assert.ok(builder, `${builderName} was not found`)
     const styles = []
     const directColors = []
+    const interaction = new Map()
+    const editHandlers = new Map()
     const modifiers = new Proxy({}, {
       get(_, name) {
         return value => {
           if (name === 'caretStyle') styles.push(value)
           if (name === 'caretColor') directColors.push(value)
+          if (['enabled', 'focusable', 'hitTestBehavior'].includes(name)) interaction.set(name, value)
+          if (['copyOption', 'onPaste'].includes(name)) editHandlers.set(name, value)
           return modifiers
         }
       },
@@ -385,6 +517,8 @@ for (const [component, builderName, viewName] of [
       TextInput: () => modifiers,
       Color: { Transparent: 'transparent' },
       BarState: { Off: 'off', Auto: 'auto' },
+      HitTestMode: { Default: 'default', None: 'none' },
+      CopyOptions: { LocalDevice: 'local', None: 'none' },
       TextareaDirectionModifier: class {},
       TextInputDirectionModifier: class {},
     }, { filename })
@@ -402,6 +536,26 @@ for (const [component, builderName, viewName] of [
     assert.equal(styles[0].color, 'native:#e91e63')
     assert.ok(Object.hasOwn(styles[1], 'color'))
     assert.equal(styles[1].color, undefined)
+    if (component === 'textarea') {
+      // Applying ArkUI's disabled state would dim the text a second time.
+      let blockedPastes = 0
+      const pasteEvent = { preventDefault() { blockedPastes++ } }
+      render({ enabled: false })
+      assert.deepEqual(Object.fromEntries(interaction), {
+        focusable: false, hitTestBehavior: 'none',
+      })
+      assert.equal(editHandlers.get('copyOption'), 'none')
+      editHandlers.get('onPaste')('text', pasteEvent)
+      editHandlers.get('onPaste')('text', {})
+      assert.equal(blockedPastes, 1)
+      render({ enabled: true })
+      assert.deepEqual(Object.fromEntries(interaction), {
+        focusable: true, hitTestBehavior: 'default',
+      })
+      assert.equal(editHandlers.get('copyOption'), 'local')
+      editHandlers.get('onPaste')('text', pasteEvent)
+      assert.equal(blockedPastes, 1)
+    }
   })
 }
 

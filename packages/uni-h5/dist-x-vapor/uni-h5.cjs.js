@@ -5188,7 +5188,6 @@ const PageComponent = /* @__PURE__ */ defineSystemComponent({
         }
       }
     }
-    currentInstance.__pageBodyId = pageMeta.id;
     const renderPageBody = usePageBody(pageMeta, () => (() => {
       const _setTemplateRef = Vue.createTemplateRefSetter();
       const _n0 = createComponent(PageComponent2, { $: [() => pageProps] }, null, true);
@@ -11338,7 +11337,7 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
     activeColor: { default: "", type: null },
     activeBackgroundColor: { default: "", type: null },
     backgroundColor: { default: "", type: null },
-    blockSize: { default: 28, type: [Number, null] },
+    blockSize: { default: null, type: [Number, null] },
     blockColor: { default: "", type: null },
     foreColor: { default: "", type: null },
     trackClass: { default: "", type: null },
@@ -13002,11 +13001,11 @@ const _sfc_main = /* @__PURE__ */ Vue.defineVaporComponent({
     return n7;
   }
 });
-const _t0$5 = Vue.template('<text class="uni-video-icon uni-video-toast-icon">', false, 1);
-const _t1$1 = Vue.template("<div><!><div class=uni-video-toast-draw></div>");
-const _t2 = Vue.template('<div><video></video><div class="uni-video-bar uni-video-bar-full"><div class=uni-video-controls><div></div><div class=uni-video-current-time> </div><div class=uni-video-progress-container><div><div class=uni-video-progress-buffered></div><div class=uni-video-progress-played></div><div><div class=uni-video-inner></div></div></div></div><div class=uni-video-duration> </div></div><div></div><div></div></div><div style="z-index: 0;" class=uni-video-danmu></div> <div class=uni-video-loading></div><div><div class=uni-video-toast-title><span class=uni-video-toast-title-current-time> </span> </div></div><div class=uni-video-slots> ', 1);
-const _t3 = Vue.template('<div class=uni-video-cover><div class="uni-video-cover-play-button uni-video-icon"></div>', 1);
-const _t4 = Vue.template('<text class="uni-video-icon uni-video-toast-icon">', 1, 1);
+const _t0$5 = Vue.template("<div> <div class=uni-video-toast-draw></div>");
+const _t1$1 = Vue.template('<div><video></video><div><div></div><div class=uni-video-current-time> </div><div><div></div></div><div class=uni-video-duration> </div><div></div><div></div></div><div style="z-index: 0;" class=uni-video-danmu></div> <!><div><span class=uni-video-toast-title-current-time> </span> </div><div class=uni-video-slots> ', 1);
+const _t2 = Vue.template("<div class=uni-video-cover>", 1);
+const _t3 = Vue.template('<div class="uni-video-cover-play-button uni-video-icon">', 1);
+const _t4 = Vue.template('<span class="uni-video-icon uni-video-toast-icon">', 1);
 function formatTime(val) {
   val = val > 0 && val < Infinity ? val : 0;
   const h = Math.floor(val / 3600);
@@ -13407,18 +13406,10 @@ function useControls(props2, videoState, containerRef, gesture, seek, seeking) {
     controlsVisible
   });
   function clickProgress(event) {
-    const $progress = progressRef.value;
-    let element = event.target;
-    let x = event.offsetX;
-    while (element && element !== $progress) {
-      x += element.offsetLeft;
-      element = element.parentNode;
-    }
-    const w = $progress.offsetWidth;
-    let progress = 0;
-    if (x >= 0 && x <= w) {
-      progress = x / w;
-      seek(videoState.currentDuration * progress);
+    const rect = progressRef.value.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    if (rect.width > 0 && x >= 0 && x <= rect.width) {
+      seek(videoState.currentDuration * x / rect.width);
     }
   }
   function toggleControls() {
@@ -13686,27 +13677,23 @@ function useVideoComponent(props2, { emit: emit2, attrs: attrs2, slots }) {
     render: () => {
       return (() => {
         const _setTemplateRef = Vue.createTemplateRefSetter();
-        const _n0 = _t2();
+        const _n0 = _t1$1();
         const _n1 = Vue.child(_n0);
         const _n2 = Vue.next(_n1);
-        let _p0 = Vue.child(_n2);
-        const _n3 = Vue.child(_p0);
+        const _n3 = Vue.child(_n2);
         const _n4 = Vue.next(_n3);
         const _n5 = Vue.next(_n4);
-        const _n9 = Vue.child(_n5);
-        const _n6 = Vue.child(_n9);
-        const _n7 = Vue.next(_n6);
+        const _n6 = Vue.child(_n5);
+        const _n7 = Vue.next(_n5);
         const _n8 = Vue.next(_n7);
-        const _n10 = Vue.next(_n5);
-        const _n11 = Vue.next(_p0);
-        const _n12 = Vue.next(_n11);
-        const _n13 = Vue.next(_n2);
-        const _n14 = Vue.next(_n13, true);
-        const _n27 = Vue.next(_n14);
-        const _n30 = Vue.next(_n27);
-        const _n28 = Vue.child(Vue.child(_n30));
-        const _n29 = Vue.next(_n28, true);
-        const _n31 = Vue.next(_n30);
+        const _n9 = Vue.next(_n8);
+        const _n10 = Vue.next(_n2);
+        const _n11 = Vue.next(_n10, true);
+        const _n23 = Vue.next(_n11);
+        const _n21 = Vue.next(_n23);
+        const _n19 = Vue.child(_n21);
+        const _n20 = Vue.next(_n19, true);
+        const _n22 = Vue.next(_n21);
         Vue.on(_n0, "touchstart", onTouchstart);
         Vue.on(_n0, "touchend", onTouchend);
         Vue.on(_n0, "touchcancel", onTouchend);
@@ -13744,22 +13731,24 @@ function useVideoComponent(props2, { emit: emit2, attrs: attrs2, slots }) {
         setNodes(_x4, () => formatTime(videoState.currentTime));
         Vue.on(_n5, "click", Vue.withModifiers(clickProgress, ["stop"]));
         Vue.applyVShow(_n5, () => props2.showProgress);
-        Vue.on(_n8, "click", Vue.withModifiers(() => {
+        Vue.on(_n6, "click", Vue.withModifiers(() => {
         }, ["stop"]));
-        Vue.applyVShow(_n10, () => props2.showProgress);
-        const _x10 = Vue.txt(_n10);
-        setNodes(_x10, () => formatTime(videoState.currentDuration));
-        Vue.applyVShow(_n11, () => props2.danmuBtn);
-        Vue.on(_n11, "click", Vue.withModifiers(toggleDanmu, ["stop"]));
-        Vue.applyVShow(_n12, () => props2.showFullscreenBtn);
-        Vue.on(_n12, "click", Vue.withModifiers(() => toggleFullscreen(!fullscreenState.fullscreen), ["stop"]));
-        Vue.applyVShow(_n13, () => videoState.start && danmuState.enable);
-        setNodes(_n14, () => controlsState.centerPlayBtnShow && (() => {
-          const _n02 = _t3();
-          const _n16 = Vue.child(_n02);
+        Vue.applyVShow(_n7, () => props2.showProgress);
+        const _x7 = Vue.txt(_n7);
+        setNodes(_x7, () => formatTime(videoState.currentDuration));
+        Vue.applyVShow(_n8, () => props2.danmuBtn);
+        Vue.on(_n8, "click", Vue.withModifiers(toggleDanmu, ["stop"]));
+        Vue.applyVShow(_n9, () => props2.showFullscreenBtn);
+        Vue.on(_n9, "click", Vue.withModifiers(() => toggleFullscreen(!fullscreenState.fullscreen), ["stop"]));
+        Vue.applyVShow(_n10, () => videoState.start && danmuState.enable);
+        setNodes(_n11, () => controlsState.centerPlayBtnShow && (() => {
+          const _n02 = _t2();
           Vue.on(_n02, "click", Vue.withModifiers(() => {
           }, ["stop"]));
-          Vue.on(_n16, "click", Vue.withModifiers(play, ["stop"]));
+          return _n02;
+        })(), () => controlsState.centerPlayBtnShow && (() => {
+          const _n02 = _t3();
+          Vue.on(_n02, "click", Vue.withModifiers(play, ["stop"]));
           return _n02;
         })());
         Vue.renderEffect(() => {
@@ -13784,65 +13773,72 @@ function useVideoComponent(props2, { emit: emit2, attrs: attrs2, slots }) {
             }
           ]);
           _setTemplateRef(_n1, videoRef);
+          Vue.setClassName(_n2, 1 | 2 | (!props2.showProgress ? 4 : 0), [
+            " uni-video-bar",
+            " uni-video-bar-full",
+            " uni-video-bar-no-progress"
+          ]);
           Vue.setClassName(_n3, 1 | 2 | (!videoState.playing ? 4 : 0) | (videoState.playing ? 8 : 0), [
             " uni-video-icon",
             " uni-video-control-button",
             " uni-video-control-button-play",
             " uni-video-control-button-pause"
           ]);
-          Vue.setClassName(_n9, 1 | (progressing.value ? 2 : 0), [" uni-video-progress", " uni-video-progress-progressing"]);
-          Vue.setStyle(_n6, {
-            width: videoState.buffered - videoState.progress + "%",
-            left: videoState.progress + "%"
+          Vue.setClassName(_n5, 1 | (progressing.value ? 2 : 0), [" uni-video-progress", " uni-video-progress-progressing"]);
+          Vue.setStyle(_n5, {
+            // 伪元素绘制播放和缓冲进度，圆点保留独立的拖动区域。
+            "--uni-video-progress": videoState.progress + "%",
+            "--uni-video-buffered": videoState.buffered + "%"
           });
-          Vue.setStyle(_n7, { width: videoState.progress + "%" });
-          Vue.setStyle(_n8, { left: videoState.progress + "%" });
-          Vue.setClassName(_n8, 1 | (progressing.value ? 2 : 0), [" uni-video-ball", " uni-video-ball-progressing"]);
-          _setTemplateRef(_n8, ballRef);
+          Vue.setStyle(_n6, { left: videoState.progress + "%" });
+          Vue.setClassName(_n6, 1 | (progressing.value ? 2 : 0), [" uni-video-ball", " uni-video-ball-progressing"]);
+          _setTemplateRef(_n6, ballRef);
           _setTemplateRef(_n5, progressRef);
-          Vue.setClassName(_n11, 1 | 2 | (danmuState.enable ? 4 : 0), [
+          Vue.setClassName(_n8, 1 | 2 | (danmuState.enable ? 4 : 0), [
             " uni-video-icon",
             " uni-video-danmu-button",
             " uni-video-danmu-button-active"
           ]);
-          Vue.setClassName(_n12, 1 | 2 | (fullscreenState.fullscreen ? 4 : 0), [
+          Vue.setClassName(_n9, 1 | 2 | (fullscreenState.fullscreen ? 4 : 0), [
             " uni-video-icon",
             " uni-video-fullscreen",
             " uni-video-type-fullscreen"
           ]);
-          _setTemplateRef(_n13, danmuRef);
+          _setTemplateRef(_n10, danmuRef);
         });
-        Vue.setInsertionState(_n27);
+        Vue.setInsertionState(_n0, _n23);
         Vue.createIf(() => gestureState.gestureType === "volume", () => {
-          const _n24 = _t1$1();
-          const _n23 = Vue.child(_n24);
-          const _n22 = Vue.next(_n23);
-          Vue.renderEffect(() => Vue.setClassName(_n24, 1 | (gestureState.toastThin ? 2 : 0), [" uni-video-toast-container", " uni-video-toast-container-thin"]));
-          Vue.setInsertionState(_n24, _n23);
-          Vue.createIf(() => !gestureState.toastThin && gestureState.volumeNew > 0 && gestureState.gestureType === "volume", () => {
-            const _n19 = _t0$5();
-            return _n19;
-          }, () => {
-            const _n21 = createNodes(() => !gestureState.toastThin && (() => {
-              const _n02 = _t4();
-              return _n02;
-            })());
-            return _n21;
-          }, 265);
-          Vue.setStyle(_n24, { marginTop: `5px` });
-          Vue.renderEffect(() => Vue.setStyle(_n22, { width: `${gestureState.volumeNew * 100}%` }));
-          return _n24;
+          const _n16 = _t0$5();
+          const _n14 = Vue.child(_n16, true);
+          const _n15 = Vue.next(_n14);
+          setNodes(_n14, () => !gestureState.toastThin && (() => {
+            const _n52 = _t4();
+            Vue.setInsertionState(_n52);
+            Vue.createIf(() => gestureState.volumeNew > 0, () => {
+              const _n24 = createNodes("");
+              return _n24;
+            }, () => {
+              const _n42 = createNodes("");
+              return _n42;
+            }, 266);
+            return _n52;
+          })());
+          Vue.renderEffect(() => {
+            Vue.setClassName(_n16, 1 | (gestureState.toastThin ? 2 : 0), [" uni-video-toast-container", " uni-video-toast-container-thin"]);
+            Vue.setStyle(_n15, { width: `${gestureState.volumeNew * 100}%` });
+          });
+          return _n16;
         }, () => {
-          const _n26 = createNodes(null);
-          return _n26;
-        }, 521);
-        const _x28 = Vue.txt(_n28);
-        setNodes(_x28, () => formatTime(gestureState.currentTimeNew));
-        setNodes(_n29, " / ", () => formatTime(videoState.currentDuration));
-        const _x31 = Vue.txt(_n31);
-        setNodes(_x31, () => slots.default && slots.default());
+          const _n18 = createNodes(null);
+          return _n18;
+        }, 265);
+        const _x19 = Vue.txt(_n19);
+        setNodes(_x19, () => formatTime(gestureState.currentTimeNew));
+        setNodes(_n20, " / ", () => formatTime(videoState.currentDuration));
+        const _x22 = Vue.txt(_n22);
+        setNodes(_x22, () => slots.default && slots.default());
         Vue.renderEffect(() => {
-          Vue.setClassName(_n30, 1 | (progressing.value ? 2 : 0), [" uni-video-toast", " uni-video-toast-progress"]);
+          Vue.setClassName(_n21, 1 | (progressing.value ? 2 : 0), [" uni-video-toast", " uni-video-toast-progress"]);
           _setTemplateRef(_n0, containerRef);
         });
         return _n0;

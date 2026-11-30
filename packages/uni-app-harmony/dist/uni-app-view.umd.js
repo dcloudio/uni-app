@@ -21335,7 +21335,9 @@
           "ref": sliderRef,
           "onClick": withWebEvent(_onClick)
         }, [createVNode("div", {
-          "class": "uni-slider-wrapper"
+          "class": ["uni-slider-wrapper", {
+            "uni-slider-disabled": props2.disabled
+          }]
         }, [createVNode("div", {
           "class": "uni-slider-tap-area"
         }, [createVNode("div", {
@@ -21354,7 +21356,7 @@
         }, null, 4)], 4)]), withDirectives(createVNode("span", {
           "ref": sliderValueRef,
           "class": "uni-slider-value"
-        }, [sliderValue.value], 512), [[vShow, props2.showValue]])])], 8, ["onClick"]);
+        }, [sliderValue.value], 512), [[vShow, props2.showValue]])], 2)], 8, ["onClick"]);
       };
     }
   });
@@ -21367,34 +21369,14 @@
     var _getValueWidth = () => {
       return getValueWidth(sliderValue.value, props2.min, props2.max);
     };
-    var _getBgColor = () => {
-      var backgroundColor = props2.backgroundColor;
-      var color = props2.color;
-      if (backgroundColor && backgroundColor !== "#e9e9e9") {
-        return backgroundColor;
-      }
-      if (color && color !== "#007aff")
-        return color;
-      return backgroundColor || color;
-    };
-    var _getActiveColor = () => {
-      var activeColor = props2.activeColor;
-      var selectedColor = props2.selectedColor;
-      if (activeColor && activeColor !== "#007aff")
-        return activeColor;
-      if (selectedColor && selectedColor !== "#e9e9e9") {
-        return selectedColor;
-      }
-      return activeColor || selectedColor;
-    };
     return {
-      setBgColor: () => createBackgroundColorStyle(_getBgColor()),
+      setBgColor: () => createBackgroundColorStyle(props2.backgroundColor || props2.color),
       setBlockBg: () => ({
         left: _getValueWidth()
       }),
       setActiveColor: () => withBackgroundColor({
         width: _getValueWidth()
-      }, _getActiveColor()),
+      }, props2.activeColor || props2.selectedColor),
       setBlockStyle: () => withBackgroundColor({
         width: props2.blockSize + "px",
         height: props2.blockSize + "px",
@@ -23816,18 +23798,10 @@
       controlsVisible
     });
     function clickProgress(event) {
-      var $progress = progressRef.value;
-      var element = event.target;
-      var x = event.offsetX;
-      while (element && element !== $progress) {
-        x += element.offsetLeft;
-        element = element.parentNode;
-      }
-      var w = $progress.offsetWidth;
-      var progress = 0;
-      if (x >= 0 && x <= w) {
-        progress = x / w;
-        seek(videoState.currentDuration * progress);
+      var rect = progressRef.value.getBoundingClientRect();
+      var x = event.clientX - rect.left;
+      if (rect.width > 0 && x >= 0 && x <= rect.width) {
+        seek(videoState.currentDuration * x / rect.width);
       }
     }
     function toggleControls() {
@@ -23944,7 +23918,7 @@
       }
       function start(toucher) {
         var fromVideo = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : false;
-        var rect = (fromVideo ? container : ball.parentElement).getBoundingClientRect();
+        var rect = (fromVideo ? container : progress).getBoundingClientRect();
         trackWidth = rect.width;
         if (!trackWidth)
           return false;
@@ -24411,11 +24385,13 @@
           "onWebkitendfullscreen": () => emitFullscreenChange(false),
           "onX5videoexitfullscreen": () => emitFullscreenChange(false)
         }), null, 16, ["muted", "loop", "src", "poster", "autoplay", "webkit-playsinline", "playsinline", "onDurationchange", "onLoadedmetadata", "onProgress", "onWaiting", "onError", "onPlay", "onPause", "onEnded", "onTimeupdate", "onWebkitbeginfullscreen", "onX5videoenterfullscreen", "onWebkitendfullscreen", "onX5videoexitfullscreen"]), withDirectives(createVNode("div", {
-          "class": "uni-video-bar uni-video-bar-full",
+          "class": {
+            "uni-video-bar": true,
+            "uni-video-bar-full": true,
+            "uni-video-bar-no-progress": !props2.showProgress
+          },
           "onClick": withModifiers(() => {
           }, ["stop"])
-        }, [createVNode("div", {
-          "class": "uni-video-controls"
         }, [withDirectives(createVNode("div", {
           "class": {
             "uni-video-icon": true,
@@ -24428,25 +24404,17 @@
           "class": "uni-video-current-time"
         }, [formatTime(videoState.currentTime)], 512), [[vShow, props2.showProgress]]), withDirectives(createVNode("div", {
           "ref": progressRef,
-          "class": "uni-video-progress-container",
-          "onClick": withModifiers(clickProgress, ["stop"])
-        }, [createVNode("div", {
           "class": {
             "uni-video-progress": true,
             "uni-video-progress-progressing": progressing.value
-          }
+          },
+          "style": {
+            // 伪元素绘制播放和缓冲进度，圆点保留独立的拖动区域。
+            "--uni-video-progress": videoState.progress + "%",
+            "--uni-video-buffered": videoState.buffered + "%"
+          },
+          "onClick": withModifiers(clickProgress, ["stop"])
         }, [createVNode("div", {
-          "style": {
-            width: videoState.buffered - videoState.progress + "%",
-            left: videoState.progress + "%"
-          },
-          "class": "uni-video-progress-buffered"
-        }, null, 4), createVNode("div", {
-          "style": {
-            width: videoState.progress + "%"
-          },
-          "class": "uni-video-progress-played"
-        }, null, 4), createVNode("div", {
           "ref": ballRef,
           "style": {
             left: videoState.progress + "%"
@@ -24457,11 +24425,9 @@
             "uni-video-ball": true,
             "uni-video-ball-progressing": progressing.value
           }
-        }, [createVNode("div", {
-          "class": "uni-video-inner"
-        }, null)], 14, ["onClick"])], 2)], 8, ["onClick"]), [[vShow, props2.showProgress]]), withDirectives(createVNode("div", {
+        }, null, 14, ["onClick"])], 14, ["onClick"]), [[vShow, props2.showProgress]]), withDirectives(createVNode("div", {
           "class": "uni-video-duration"
-        }, [formatTime(videoState.currentDuration)], 512), [[vShow, props2.showProgress]])]), withDirectives(createVNode("div", {
+        }, [formatTime(videoState.currentDuration)], 512), [[vShow, props2.showProgress]]), withDirectives(createVNode("div", {
           "class": {
             "uni-video-icon": true,
             "uni-video-danmu-button": true,
@@ -24475,7 +24441,7 @@
             "uni-video-type-fullscreen": fullscreenState.fullscreen
           },
           "onClick": withModifiers(() => toggleFullscreen(!fullscreenState.fullscreen), ["stop"])
-        }, null, 10, ["onClick"]), [[vShow, props2.showFullscreenBtn]])], 8, ["onClick"]), [[vShow, controlsState.controlsShow]]), withDirectives(createVNode("div", {
+        }, null, 10, ["onClick"]), [[vShow, props2.showFullscreenBtn]])], 10, ["onClick"]), [[vShow, controlsState.controlsShow]]), withDirectives(createVNode("div", {
           "ref": danmuRef,
           "style": "z-index: 0;",
           "class": "uni-video-danmu"
@@ -24483,38 +24449,29 @@
           "class": "uni-video-cover",
           "onClick": withModifiers(() => {
           }, ["stop"])
-        }, [createVNode("div", {
+        }, null, 8, ["onClick"]), controlsState.centerPlayBtnShow && createVNode("div", {
           "class": "uni-video-cover-play-button uni-video-icon",
           "onClick": withModifiers(play, ["stop"])
-        }, null, 8, ["onClick"])], 8, ["onClick"]), createVNode("div", {
-          "class": "uni-video-loading"
-        }, [gestureState.gestureType === "volume" ? createVNode("div", {
+        }, null, 8, ["onClick"]), gestureState.gestureType === "volume" ? createVNode("div", {
           "class": {
             "uni-video-toast-container": true,
             "uni-video-toast-container-thin": gestureState.toastThin
-          },
-          "style": {
-            marginTop: "5px"
           }
-        }, [!gestureState.toastThin && gestureState.volumeNew > 0 && gestureState.gestureType === "volume" ? createVNode("text", {
+        }, [!gestureState.toastThin && createVNode("span", {
           "class": "uni-video-icon uni-video-toast-icon"
-        }, [""]) : !gestureState.toastThin && createVNode("text", {
-          "class": "uni-video-icon uni-video-toast-icon"
-        }, [""]), createVNode("div", {
+        }, [gestureState.volumeNew > 0 ? "" : ""]), createVNode("div", {
           "class": "uni-video-toast-draw",
           "style": {
             width: "".concat(gestureState.volumeNew * 100, "%")
           }
-        }, null)], 2) : null]), createVNode("div", {
+        }, null)], 2) : null, createVNode("div", {
           "class": {
             "uni-video-toast": true,
             "uni-video-toast-progress": progressing.value
           }
-        }, [createVNode("div", {
-          "class": "uni-video-toast-title"
         }, [createVNode("span", {
           "class": "uni-video-toast-title-current-time"
-        }, [formatTime(gestureState.currentTimeNew)]), " / ", formatTime(videoState.currentDuration)])], 2), createVNode("div", {
+        }, [formatTime(gestureState.currentTimeNew)]), " / ", formatTime(videoState.currentDuration)], 2), createVNode("div", {
           "class": "uni-video-slots"
         }, [slots.default && slots.default()])], 42, ["onTouchstart", "onTouchend", "onTouchcancel", "onTouchmove", "onFullscreenchange", "onWebkitfullscreenchange"]);
       }
