@@ -363,19 +363,69 @@ describe('Web Vapor Video 原生宿主', () => {
   }
 
   function mockProgress(element: HTMLElement, video: HTMLVideoElement) {
-    const progress = element.querySelector(
-      '.uni-video-progress-container'
-    ) as HTMLElement
+    const progress = element.querySelector('.uni-video-progress') as HTMLElement
     const ball = element.querySelector('.uni-video-ball') as HTMLElement
     // JSDOM 没有布局与媒体元数据，手动提供尺寸和时长。
-    Object.defineProperty(progress, 'offsetWidth', { value: 224 })
     const measure = jest
-      .spyOn(ball.parentElement!, 'getBoundingClientRect')
+      .spyOn(progress, 'getBoundingClientRect')
       .mockReturnValue({ left: 50, width: 200 } as DOMRect)
     Object.defineProperty(video, 'duration', { configurable: true, value: 100 })
     video.dispatchEvent(new dom.window.Event('durationchange'))
     return { progress, ball, measure }
   }
+
+  test('保留根节点和全屏容器，内置结构最深不超过五层', async () => {
+    const { element, container, video } = mount({ vslideGesture: () => true })
+    mockProgress(element, video)
+    jest
+      .spyOn(container, 'getBoundingClientRect')
+      .mockReturnValue({ width: 400 } as DOMRect)
+    await vue.nextTick()
+    expect(container.parentElement).toBe(element)
+    expect(video.parentElement).toBe(container)
+    expect(
+      element.querySelector('.uni-video-cover-play-button').parentElement
+    ).toBe(container)
+    video.dispatchEvent(mouse('mousedown', 100, { clientY: 100 }))
+    window.dispatchEvent(mouse('mousemove', 100, { clientY: 50 }))
+    await vue.nextTick()
+    expect(
+      element.querySelector('.uni-video-toast-container').parentElement
+    ).toBe(container)
+    for (const node of Array.from(
+      element.querySelectorAll('*')
+    ) as HTMLElement[]) {
+      let depth = 1
+      for (
+        let parent: HTMLElement | null = node;
+        parent !== element;
+        parent = parent!.parentElement
+      ) {
+        depth++
+      }
+      expect(depth).toBeLessThanOrEqual(5)
+    }
+  })
+
+  test('轨道点击按实际坐标计算进度，边界和零宽度不会错误跳转', async () => {
+    const { element, video } = mount()
+    const { progress, measure } = mockProgress(element, video)
+    await vue.nextTick()
+    const setTime = jest.spyOn(video, 'currentTime', 'set')
+    for (const [x, expected] of [
+      [50, 0],
+      [150, 50],
+      [250, 100],
+    ]) {
+      progress.dispatchEvent(mouse('click', x))
+      expect(video.currentTime).toBe(expected)
+    }
+    progress.dispatchEvent(mouse('click', 49))
+    progress.dispatchEvent(mouse('click', 251))
+    measure.mockReturnValue({ width: 0 } as DOMRect)
+    progress.dispatchEvent(mouse('click', 50))
+    expect(setTime).toHaveBeenCalledTimes(3)
+  })
 
   async function checkMouseSeeking(
     element: HTMLElement,
@@ -523,6 +573,9 @@ describe('Web Vapor Video 原生宿主', () => {
       window.dispatchEvent(mouse('mousemove', 100, { clientY: 50 }))
       await vue.nextTick()
       expect(video.volume).toBe(0.75)
+      const icon = element.querySelector('.uni-video-toast-icon') as HTMLElement
+      expect(icon.namespaceURI).toBe('http://www.w3.org/1999/xhtml')
+      expect(icon.textContent).toBe('\uea30')
       expect(element.querySelector('.uni-video-toast-draw').style.width).toBe(
         '75%'
       )
@@ -534,6 +587,9 @@ describe('Web Vapor Video 原生宿主', () => {
       window.dispatchEvent(mouse('mousemove', 100, { clientY: 300 }))
       await vue.nextTick()
       expect(video.volume).toBe(0)
+      expect(element.querySelector('.uni-video-toast-icon').textContent).toBe(
+        '\uea31'
+      )
       window.dispatchEvent(mouse('mouseup', 100, { clientY: 200, buttons: 0 }))
       await vue.nextTick()
       expect(video.volume).toBe(0)
@@ -640,7 +696,6 @@ describe('Web Vapor Video 原生宿主', () => {
     expect(video.currentTime).toBe(0)
     window.dispatchEvent(mouse('mouseup', 180, { buttons: 0 }))
     const click = mouse('click', 180)
-    Object.defineProperty(click, 'offsetX', { value: 130 })
     progress.dispatchEvent(click)
     expect(video.currentTime).toBe(65)
     expect(setTime).toHaveBeenCalledTimes(1)
@@ -649,7 +704,6 @@ describe('Web Vapor Video 原生宿主', () => {
     progress.dispatchEvent(mouse('mousedown', 100))
     window.dispatchEvent(mouse('mouseup', 100, { buttons: 0 }))
     const nextClick = mouse('click', 100)
-    Object.defineProperty(nextClick, 'offsetX', { value: 56 })
     progress.dispatchEvent(nextClick)
     expect(video.currentTime).toBe(25)
     expect(setTime).toHaveBeenCalledTimes(2)
@@ -858,6 +912,8 @@ describe('Web Vapor Video 原生宿主', () => {
     mockProgress(element, video)
     await vue.nextTick()
     const button = element.querySelector('.uni-video-cover-play-button')!
+    element.querySelector('.uni-video-cover').dispatchEvent(mouse('click', 50))
+    expect(play).not.toHaveBeenCalled()
     button.dispatchEvent(mouse('mousedown', 100))
     window.dispatchEvent(mouse('mousemove', 200))
     window.dispatchEvent(mouse('mouseup', 200, { buttons: 0 }))
@@ -938,8 +994,7 @@ describe('Web Vapor Video 原生宿主', () => {
     }
     expect(video.currentTime).toBe(50)
     expect(measure).toHaveBeenCalledTimes(1)
-    const click = new dom.window.MouseEvent('click', { bubbles: true })
-    Object.defineProperty(click, 'offsetX', { value: 56 })
+    const click = mouse('click', 100)
     progress.dispatchEvent(click)
     expect(video.currentTime).toBe(25)
   })
@@ -1038,8 +1093,21 @@ describe('Web Vapor Video 原生宿主', () => {
       '00:30'
     )
     expect(
-      element.querySelector('.uni-video-progress-played').style.width
+      element
+        .querySelector('.uni-video-progress')
+        .style.getPropertyValue('--uni-video-progress')
     ).toBe('25%')
+    Object.defineProperty(video, 'buffered', {
+      configurable: true,
+      value: { length: 1, end: () => 90 },
+    })
+    video.dispatchEvent(new dom.window.Event('progress'))
+    await vue.nextTick()
+    expect(
+      element
+        .querySelector('.uni-video-progress')
+        .style.getPropertyValue('--uni-video-buffered')
+    ).toBe('75%')
     Object.assign(state, {
       src: '/second.mp4',
       poster: '/second.png',
@@ -1230,9 +1298,9 @@ describe('Web Vapor Video 原生宿主', () => {
     await vue.nextTick()
     expect(video.getAttribute('src')).toBe('/updated.mp4')
     expect(element.getAttribute('src')).toBe('/updated.mp4')
-    expect(
-      element.querySelector('.uni-video-progress-container').style.display
-    ).toBe('none')
+    expect(element.querySelector('.uni-video-progress').style.display).toBe(
+      'none'
+    )
     expect(element.querySelector('video')).toBe(video)
     element.seek(4)
     expect(video.currentTime).toBe(4)
