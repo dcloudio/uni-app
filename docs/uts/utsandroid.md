@@ -1601,6 +1601,32 @@ Android UTS 插件: 4.18
 
 
 
+### destroyInstance(obj)
+
+释放导出到 JavaScript 的原生实例对象在桥接层中的引用。<br/><br/>     调用此方法前，应先执行对象自身的资源清理逻辑。
+
+**参数**
+| 名称 | 类型 | 必填 | 描述 |
+| :- | :- | :- | :- |
+| obj | any | 是 | 要释放的原生实例对象 | 
+
+
+**返回值**
+| 类型 |
+| :- |
+| void | 
+
+
+**兼容性 <Help />**
+
+**uni-app x 兼容性 <Help />**
+Android: x; Android UTS 插件: 5.25
+
+
+**uni-app 兼容性 <Help />**
+Android UTS 插件: x
+
+
 
 
 ### 参见
