@@ -67,7 +67,15 @@ function isTrack(value: string): boolean {
     : isBreadth(value, true)
 }
 
-export const normalizeGridTracks: Normalize = (value) => {
+export const normalizeGridTracks: Normalize = (value) =>
+  normalizeTracks(value, true)
+export const normalizeGridAutoTracks: Normalize = (value) =>
+  normalizeTracks(value, false)
+
+function normalizeTracks(
+  value: string | number,
+  allowRepeat: boolean
+): ReturnType<Normalize> {
   const text = String(value).trim()
   if (text === 'initial' || text === 'unset') return { value: text }
 
@@ -81,6 +89,7 @@ export const normalizeGridTracks: Normalize = (value) => {
     if (repeat === undefined) {
       return ++count <= maxTracks && isTrack(track)
     }
+    if (!allowRepeat) return false
     const args = splitArguments(repeat)
     if (args.length !== 2 || !/^\+?\d+$/.test(args[0])) return false
     const repetitions = Number(args[0])

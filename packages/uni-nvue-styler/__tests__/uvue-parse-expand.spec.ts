@@ -875,7 +875,9 @@ describe('DOM2 Grid track sizing', () => {
     ['grid-auto-columns', 'gridAutoColumns'],
     ['grid-auto-rows', 'gridAutoRows'],
   ])('validates fit-content on %s', async (property, normalized) => {
-    const valid = 'repeat(2, 50px fit-content(calc(50% - 10px)))'
+    const explicit = property.startsWith('grid-template-')
+    const tracks = '50px fit-content(calc(50% - 10px))'
+    const valid = explicit ? `repeat(2, ${tracks})` : tracks
     const result = await parse(`.grid { ${property}: ${valid} }`, options)
     expect(result.messages).toHaveLength(0)
     expect(JSON.parse(result.code)).toEqual({
@@ -888,6 +890,7 @@ describe('DOM2 Grid track sizing', () => {
       'fit-content(2fr)',
       'repeat(2, fit-content)',
       'repeat(10000, 1px) auto',
+      ...(explicit ? [] : ['repeat(2, 50px)']),
     ]) {
       const result = await parse(
         `.grid { ${property}: ${invalid}; width: 10px }`,

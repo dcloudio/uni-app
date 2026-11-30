@@ -32,6 +32,7 @@ import { normalizeBackdropFilter } from './backdropFilter'
 import { createNormalizeDom2Calc } from './calc'
 import { normalizeGap } from './gap'
 import {
+  normalizeGridAutoTracks,
   normalizeGridFlow,
   normalizeGridLine,
   normalizeGridOrder,
@@ -217,8 +218,8 @@ if (__NODE_JS__) {
   Object.assign(dom2NormalizeMap, {
     gridTemplateColumns: normalizeGridTracks,
     gridTemplateRows: normalizeGridTracks,
-    gridAutoColumns: normalizeGridTracks,
-    gridAutoRows: normalizeGridTracks,
+    gridAutoColumns: normalizeGridAutoTracks,
+    gridAutoRows: normalizeGridAutoTracks,
     gridColumnStart: normalizeGridLine,
     gridColumnEnd: normalizeGridLine,
     gridRowStart: normalizeGridLine,
