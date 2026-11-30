@@ -97,7 +97,7 @@ function generatePagesJsonCode(
   return `
 import { ${vueImports} } from 'vue'
 import { ${pageComponentImport}, useI18n, setupWindow, setupPage } from '@dcloudio/uni-h5'
-import { appId, appName, appVersion, appVersionCode, debug, networkTimeout, router, async, sdkConfigs, qqMapKey, googleMapKey, aMapKey, bMapKey, aMapSecurityJsCode, aMapServiceHost, ${vueType}, locale, fallbackLocale, darkmode, themeConfig } from './${MANIFEST_JSON_JS}'
+import { appId, appName, appVersion, appVersionCode, debug, networkTimeout, router, async, sdkConfigs, qqMapKey, googleMapKey, aMapKey, bMapKey, bMapVersion, aMapSecurityJsCode, aMapServiceHost, ${vueType}, locale, fallbackLocale, darkmode, themeConfig } from './${MANIFEST_JSON_JS}'
 const locales = import.meta.glob('./locale/*.json', { eager: true })
 ${importLayoutComponentsCode}
 const extend = Object.assign
@@ -401,6 +401,7 @@ function generateConfig(
   sdkConfigs,
   qqMapKey,
   bMapKey,
+  bMapVersion,
   googleMapKey,
   aMapKey,
   aMapSecurityJsCode,

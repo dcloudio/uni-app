@@ -57,7 +57,54 @@ export function createCallout(maps: QQMaps | GoogleMaps | AMap.NameSpace) {
     this.Text.setMap(option.map)
   }
 
-  function createBMapText(this: Callout) {}
+  function createBMapText(this: Callout) {
+    const option = this.option
+    const div = this.div!
+    this.removeBMapText()
+    // inline-block 上 marginTop 不生效，改用 offsetY 抬到图标上方
+    div.style.marginTop = '0'
+    const offsetY = -((option.top || 0) + 5)
+    const BMap = maps as any
+    // JSAPI 3.0 没有 CustomOverlay，改用自定义 Overlay
+    this.BText = BMap.CustomOverlay
+      ? new BMap.CustomOverlay(() => div, {
+          point: option.position,
+          anchors: [0.5, 1],
+          fixBottom: true,
+          offsetY,
+        })
+      : createBMapOverlay(BMap, div, option.position, offsetY)
+    option.map.addOverlay(this.BText)
+  }
+
+  // 底边中点对齐到 point，提供与 CustomOverlay 相同的 setPoint
+  function createBMapOverlay(
+    BMap: any,
+    div: HTMLDivElement,
+    point: any,
+    offsetY: number
+  ) {
+    const wrapper = document.createElement('div')
+    wrapper.style.position = 'absolute'
+    wrapper.appendChild(div)
+    const overlay = new BMap.Overlay()
+    let map: any
+    overlay.initialize = function (_map: any) {
+      map = _map
+      map.getPanes().floatPane.appendChild(wrapper)
+      return wrapper
+    }
+    overlay.draw = function () {
+      const pixel = map.pointToOverlayPixel(point)
+      wrapper.style.left = pixel.x - wrapper.offsetWidth / 2 + 'px'
+      wrapper.style.top = pixel.y - wrapper.offsetHeight + offsetY + 'px'
+    }
+    overlay.setPoint = function (newPoint: any) {
+      point = newPoint
+      map && overlay.draw()
+    }
+    return overlay
+  }
 
   function removeAMapText(this: Callout) {
     if (this.Text) {
@@ -66,8 +113,9 @@ export function createCallout(maps: QQMaps | GoogleMaps | AMap.NameSpace) {
   }
 
   function removeBMapText(this: Callout) {
-    if (this.Text) {
-      this.option.map.remove(this.Text)
+    if (this.BText) {
+      this.option.map.removeOverlay(this.BText)
+      delete this.BText
     }
   }
 
@@ -81,6 +129,7 @@ export function createCallout(maps: QQMaps | GoogleMaps | AMap.NameSpace) {
     triangle?: HTMLDivElement
     callback?: Function
     Text?: AMap.Text
+    BText?: any
     setMap
     getMap
     getPanes
@@ -118,10 +167,6 @@ export function createCallout(maps: QQMaps | GoogleMaps | AMap.NameSpace) {
         if (this.visible) {
           this.createAMapText()
         }
-      } else if (getIsBMap()) {
-        if (this.visible) {
-          this.createBMapText()
-        }
       } else {
         const map = option.map
         this.position = option.position
@@ -141,7 +186,16 @@ export function createCallout(maps: QQMaps | GoogleMaps | AMap.NameSpace) {
         )
         this.setStyle(option)
         div.appendChild(triangle)
-        if (map) {
+        if (getIsBMap()) {
+          // 百度由 CustomOverlay 负责定位，显隐通过增删覆盖物控制
+          // inline-block 让首次 draw 时就能量到真实宽度，否则首次显示不居中
+          divStyle.position = 'relative'
+          divStyle.transform = ''
+          divStyle.display = 'inline-block'
+          if (this.visible) {
+            this.createBMapText()
+          }
+        } else if (map) {
           this.setMap(map)
         }
       }
@@ -168,6 +222,8 @@ export function createCallout(maps: QQMaps | GoogleMaps | AMap.NameSpace) {
           this.createAMapText()
         }
       } else if (getIsBMap()) {
+        this.position = option.position
+        this.setStyle(option)
         if (this.visible) {
           this.createBMapText()
         }
