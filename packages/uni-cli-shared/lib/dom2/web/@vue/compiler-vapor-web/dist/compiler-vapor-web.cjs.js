@@ -1,5 +1,5 @@
 /**
-  * @dcloudio/compiler-vapor-web v3.6.0-rc.16
+  * @dcloudio/compiler-vapor-web v3.6.0-rc.17
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/

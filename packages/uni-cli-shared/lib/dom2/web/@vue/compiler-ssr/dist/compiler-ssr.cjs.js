@@ -1,5 +1,5 @@
 /**
-  * @vue/compiler-ssr v3.6.0-rc.16
+  * @vue/compiler-ssr v3.6.0-rc.17
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -539,11 +539,12 @@ function ssrTransformTransition(node, context) {
 }
 function ssrProcessTransition(node, context) {
 	node.children = node.children.filter((c) => c.type !== 3);
+	const disableNestedFragments = !context.options.vapor;
 	if (wipMap$1.get(node)) {
 		context.pushStringPart(`<template>`);
-		processChildren(node, context, false, true);
+		processChildren(node, context, false, disableNestedFragments);
 		context.pushStringPart(`</template>`);
-	} else processChildren(node, context, false, true);
+	} else processChildren(node, context, false, disableNestedFragments);
 }
 //#endregion
 //#region packages/compiler-ssr/src/transforms/ssrTransformComponent.ts
@@ -625,16 +626,6 @@ const ssrTransformComponent = (node, context) => {
 		]);
 	};
 };
-/**
-* Whether the server render of `node` begins with markup of its own: a
-* Teleport opens with its markers, a TransitionGroup with its tag or range,
-* a Suspense in a vapor component with its slot's range, an appearing
-* Transition with its `<template>`.
-*/
-function beginsWithOwnMarkup(node) {
-	const component = componentTypeMap.get(node);
-	return component === _vue_compiler_dom.TELEPORT || component === _vue_compiler_dom.TRANSITION_GROUP || component === _vue_compiler_dom.SUSPENSE || component === _vue_compiler_dom.TRANSITION && !!(0, _vue_compiler_dom.findProp)(node, "appear", false, true);
-}
 function ssrProcessComponent(node, context, parent) {
 	const component = componentTypeMap.get(node);
 	if (!node.ssrCodegenNode) {
@@ -795,10 +786,10 @@ function ssrCodegenTransform(ast, options) {
 		});
 	}
 	const isFragment = ast.children.length > 1 && ast.children.some((c) => !(0, _vue_compiler_dom.isText)(c));
-	const vaporRange = !!options.vapor && (isFragment || opensRange(ast.children[0]));
-	if (vaporRange) context.pushStringPart(`<!--{-->`);
+	const vaporRange = !!options.vapor && isFragment;
+	if (vaporRange) context.pushStringPart(`<!--[$-->`);
 	processChildren(ast, context, isFragment && !options.vapor);
-	if (vaporRange) context.pushStringPart(`<!--}-->`);
+	if (vaporRange) context.pushStringPart(`<!--]-->`);
 	ast.codegenNode = (0, _vue_compiler_dom.createBlockStatement)(context.body);
 	ast.ssrHelpers = Array.from(/* @__PURE__ */ new Set([...Array.from(ast.helpers).filter((h) => h in ssrHelpers), ...context.helpers]));
 	ast.helpers = new Set(Array.from(ast.helpers).filter((h) => !(h in ssrHelpers)));
@@ -836,16 +827,6 @@ function createSSRTransformContext(root, options, helpers = /* @__PURE__ */ new 
 			body.push(statement);
 		}
 	};
-}
-/** Whether the server render of `node` may begin with a component's range. */
-function opensRange(node) {
-	if (!node) return false;
-	if (node.type === 1) return node.tagType === 1 && !beginsWithOwnMarkup(node);
-	if (node.type === 9) {
-		const [branch] = node.branches;
-		return node.branches.length === 1 && isBareBranch(branch) && opensRange(branch.children[0]);
-	}
-	return false;
 }
 function createChildContext(parent, withSlotScopeId = parent.withSlotScopeId) {
 	return createSSRTransformContext(parent.root, parent.options, parent.helpers, withSlotScopeId);

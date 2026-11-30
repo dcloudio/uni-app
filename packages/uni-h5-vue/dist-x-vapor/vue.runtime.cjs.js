@@ -1,5 +1,5 @@
 /**
-  * vue v3.6.0-rc.16
+  * vue v3.6.0-rc.17
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -1498,7 +1498,7 @@ var ReactiveEffect = class {
 		this.subs = void 0;
 		this.subsTail = void 0;
 		this.flags = 18;
-		this.cleanups = [];
+		this.cleanups = void 0;
 		this.cleanupsLength = 0;
 		if (fn !== void 0) this.fn = fn;
 		if (activeEffectScope) link(this, activeEffectScope);
@@ -1611,7 +1611,8 @@ function resetTracking() {
 function cleanup(sub) {
 	const l = sub.cleanupsLength;
 	if (l) {
-		for (let i = 0; i < l; i++) sub.cleanups[i]();
+		const cleanups = sub.cleanups;
+		for (let i = 0; i < l; i++) cleanups[i]();
 		sub.cleanupsLength = 0;
 	}
 }
@@ -1628,7 +1629,7 @@ function cleanup(sub) {
 * an active effect.
 */
 function onEffectCleanup(fn, failSilently = false) {
-	if (activeSub instanceof ReactiveEffect) activeSub.cleanups[activeSub.cleanupsLength++] = () => cleanupEffect(fn);
+	if (activeSub instanceof ReactiveEffect) (activeSub.cleanups || (activeSub.cleanups = []))[activeSub.cleanupsLength++] = () => cleanupEffect(fn);
 	else if (!failSilently) warn$2("onEffectCleanup() was called when there was no active effect to associate with.");
 }
 function cleanupEffect(fn) {
@@ -1649,7 +1650,7 @@ var EffectScope = class {
 		this.subs = void 0;
 		this.subsTail = void 0;
 		this.flags = 0;
-		this.cleanups = [];
+		this.cleanups = void 0;
 		this.cleanupsLength = 0;
 		if (!detached && activeEffectScope) link(this, activeEffectScope);
 	}
@@ -1693,6 +1694,7 @@ var EffectScope = class {
 		if (!this.active) return;
 		this.flags = 1024;
 		this.reset();
+		this.cleanups = void 0;
 		const sub = this.subs;
 		if (sub !== void 0) unlink(sub);
 	}
@@ -1749,7 +1751,7 @@ function setCurrentScope(scope) {
 */
 function onScopeDispose(fn, failSilently = false) {
 	if (activeEffectScope !== void 0) {
-		if (activeEffectScope.active) activeEffectScope.cleanups[activeEffectScope.cleanupsLength++] = fn;
+		if (activeEffectScope.active) (activeEffectScope.cleanups || (activeEffectScope.cleanups = []))[activeEffectScope.cleanupsLength++] = fn;
 		else fn();
 	} else if (!failSilently) warn$2("onScopeDispose() is called when there is no active effect scope to be associated with.");
 }
@@ -1799,6 +1801,7 @@ var ComputedRefImpl = class {
 		this.deps = void 0;
 		this.depsTail = void 0;
 		this.flags = 17;
+		this.scope = activeEffectScope;
 		this.__v_isRef = true;
 		this["__v_isReadonly"] = !setter;
 	}
@@ -1811,7 +1814,7 @@ var ComputedRefImpl = class {
 					if (subs !== void 0) shallowPropagate(subs);
 				}
 			} else if (flags & 32) this.flags = flags & -33;
-		} catch (err) {
+		} finally {
 			if (activeSub !== void 0) {
 				onTrack(activeSub, {
 					target: this,
@@ -1819,25 +1822,17 @@ var ComputedRefImpl = class {
 					key: "value"
 				});
 				link(this, activeSub);
-			} else if (activeEffectScope !== void 0) link(this, activeEffectScope);
-			throw err;
-		}
-		if (activeSub !== void 0) {
-			onTrack(activeSub, {
-				target: this,
-				type: "get",
-				key: "value"
-			});
-			link(this, activeSub);
-		} else if (activeEffectScope !== void 0) {
-			if (activeEffectScope.active) link(this, activeEffectScope);
-			else if (this.subs === void 0) {
-				let dep = this.deps;
-				if (dep !== void 0) {
-					do
-						dep = unlink(dep, this);
-					while (dep !== void 0);
-					this.flags |= 16;
+			} else if (activeEffectScope !== void 0 || this.subs === void 0 && this.scope !== void 0) {
+				const scope = activeEffectScope || this.scope;
+				if (scope.active) link(this, scope);
+				else if (this.subs === void 0) {
+					let dep = this.deps;
+					if (dep !== void 0) {
+						do
+							dep = unlink(dep, this);
+						while (dep !== void 0);
+						this.flags |= 16;
+					}
 				}
 			}
 		}
@@ -1881,7 +1876,6 @@ function computed$1(getterOrOptions, debugOptions, isSSR = false) {
 		cRef.onTrack = debugOptions.onTrack;
 		cRef.onTrigger = debugOptions.onTrigger;
 	}
-	if (isSSR && activeEffectScope !== void 0) link(cRef, activeEffectScope);
 	return cRef;
 }
 //#endregion
@@ -1923,7 +1917,7 @@ function onWatcherCleanup(cleanupFn, failSilently = false, owner = activeWatcher
 		const { call } = owner.options;
 		const cleanup = call ? () => call(cleanupFn, 4) : cleanupFn;
 		if (owner.cb) (owner.cbCleanups || (owner.cbCleanups = [])).push(cleanup);
-		else owner.cleanups[owner.cleanupsLength++] = cleanup;
+		else (owner.cleanups || (owner.cleanups = []))[owner.cleanupsLength++] = cleanup;
 	} else if (!failSilently) warn$2("onWatcherCleanup() was called when there was no active watcher to associate with.");
 }
 var WatcherEffect = class extends ReactiveEffect {
@@ -2354,30 +2348,35 @@ function nextTick(fn) {
 	const p = currentFlushPromise || resolvedPromise;
 	return fn ? p.then(this ? fn.bind(this) : fn) : p;
 }
-function findInsertionIndex(order, queue, start, end) {
+function findInsertionIndex(order, subOrder, queue, start, end) {
 	while (start < end) {
 		const middle = start + end >>> 1;
-		if (queue[middle].order <= order) start = middle + 1;
+		if (sortsAtOrAfter(order, subOrder, queue[middle])) start = middle + 1;
 		else end = middle;
 	}
 	return start;
 }
+function sortsAtOrAfter(order, subOrder, job) {
+	const jobOrder = job.order;
+	return order > jobOrder || order === jobOrder && subOrder >= (job.subOrder || 0);
+}
 /**
 * @internal for runtime-vapor only
 */
-function queueJob(job, id, isPre = false, order = 0) {
-	if (queueJobWorker(job, id === void 0 ? isPre ? -2 : Infinity : isPre ? id * 2 : order ? id * 2 + 1 + order / (order + 1) : id * 2 + 1, jobs, jobsLength, flushIndex)) {
+function queueJob(job, id, isPre = false, subOrder = 0) {
+	if (queueJobWorker(job, id === void 0 ? isPre ? -2 : Infinity : isPre ? id * 2 : id * 2 + 1, jobs, jobsLength, flushIndex, subOrder)) {
 		jobsLength++;
 		queueFlush();
 	}
 }
-function queueJobWorker(job, order, queue, length, flushIndex) {
+function queueJobWorker(job, order, queue, length, flushIndex, subOrder = 0) {
 	const flags = job.flags;
 	if (!(flags & 1)) {
 		job.flags = flags | 1;
 		job.order = order;
-		if (flushIndex === length || order >= queue[length - 1].order) queue[length] = job;
-		else queue.splice(findInsertionIndex(order, queue, flushIndex, length), 0, job);
+		if (subOrder) job.subOrder = subOrder;
+		if (flushIndex === length || sortsAtOrAfter(order, subOrder, queue[length - 1])) queue[length] = job;
+		else queue.splice(findInsertionIndex(order, subOrder, queue, flushIndex, length), 0, job);
 		return true;
 	}
 	return false;
@@ -2959,7 +2958,15 @@ function inject(key, defaultValue, treatDefaultAsFactory = false) {
 * user. One example is `useRoute()` in `vue-router`.
 */
 function hasInjectionContext() {
-	return !!(getCurrentGenericInstance() || currentApp);
+	return !!(currentApp || getCurrentGenericInstance());
+}
+/**
+* Returns the current app within a context, scope or `app.runWithContext()`.
+* Returns null or undefined if called anywhere else.
+*/
+function getCurrentApp() {
+	var _getCurrentGenericIns;
+	return currentApp !== null && currentApp !== void 0 ? currentApp : (_getCurrentGenericIns = getCurrentGenericInstance()) === null || _getCurrentGenericIns === void 0 ? void 0 : _getCurrentGenericIns.appContext.app;
 }
 //#endregion
 //#region packages/runtime-core/src/helpers/useSsrContext.ts
@@ -2999,6 +3006,13 @@ var RenderWatcherEffect = class extends WatcherEffect {
 		}
 		job.i = instance;
 		this.job = job;
+		if (instance && getCurrentScope() !== instance.scope) instance.scope.run(() => {
+			(this.ownerScope = new EffectScope()).run(() => onScopeDispose(() => Promise.resolve().then(() => job.i = null)));
+		});
+	}
+	stop() {
+		super.stop();
+		if (this.ownerScope) this.ownerScope.stop();
 	}
 	notify() {
 		if (!(this.flags & 256)) {
@@ -3034,7 +3048,7 @@ function doWatch(source, cb, options = _vue_shared.EMPTY_OBJ) {
 		}
 	}
 	const instance = currentInstance;
-	baseWatchOptions.call = (fn, type, args) => callWithAsyncErrorHandling(fn, instance, type, args);
+	baseWatchOptions.call = (fn, type, args) => callWithAsyncErrorHandling(fn, effect.job.i, type, args);
 	const effect = new RenderWatcherEffect(instance, source, cb, baseWatchOptions, flush);
 	if (cb) effect.run(true);
 	else if (flush === "post") queuePostRenderEffect(effect.job, void 0, instance && instance.suspense);
@@ -3688,7 +3702,7 @@ function defineComponent(options, extraOptions) {
 //#endregion
 //#region packages/runtime-core/src/helpers/useId.ts
 function useId() {
-	const i = getCurrentGenericInstance();
+	const i = currentInstance ? currentInstance.vapor && currentRenderingInstance || currentInstance.slotOwner || currentInstance : currentRenderingInstance;
 	if (i) return (i.appContext.config.idPrefix || "v") + "-" + i.ids[0] + i.ids[1]++;
 	else warn$1("useId() is called when there is no active component instance to be associated with.");
 	return "";
@@ -3848,6 +3862,11 @@ function setIsHydratingEnabled(value) {
 * vaporInteropImpl's hydrate/hydrateSlot can be tree-shaken.
 */
 let isHydrating = false;
+/**
+* Whether a renderer that can hydrate was created: only such a renderer
+* hydrates a component whose vnode already has an el, instead of mounting it.
+*/
+let hasHydrationRenderer = false;
 let hasLoggedMismatchError = false;
 const logMismatchError = () => {
 	if (hasLoggedMismatchError) return;
@@ -3873,9 +3892,27 @@ const getContainerType = (container) => {
 	if (isMathMLContainer(container)) return "mathml";
 };
 const isComment$1 = (node) => node.nodeType === 8;
-/** The data of a comment opening a range a hydration steps over as one. */
-const isRangeStart$1 = (data) => data === "[" || data === "(" || (0, _vue_shared.isVaporRangeStart)(data);
+const isFragmentOpen = (data) => data === "[" || data === "[!" || isVaporInteropEnabled && (0, _vue_shared.isVaporRangeStart)(data);
+/**
+* Collects the root elements a component rendered on the server, given the
+* node its hydration starts at: that node, or the elements in the range it
+* opens.
+*/
+function collectHydrationElements(node, roots) {
+	let depth = 0;
+	while (node) {
+		if (node.nodeType === 1) roots.push(node);
+		else if (isComment$1(node)) {
+			const data = node.data;
+			if ((0, _vue_shared.isHydrationRangeStart)(data)) depth++;
+			else if (data === "]") depth--;
+		}
+		if (depth < 1) break;
+		node = node.nextSibling;
+	}
+}
 function createHydrationFunctions(rendererInternals) {
+	hasHydrationRenderer = true;
 	const { mt: mountComponent, p: patch, o: { patchProp, createText, nextSibling, parentNode, remove, insert, createComment } } = rendererInternals;
 	const hydrate = (vnode, container) => {
 		if (!isHydratingEnabled) return;
@@ -3894,7 +3931,7 @@ function createHydrationFunctions(rendererInternals) {
 	};
 	const hydrateNode = (node, vnode, parentComponent, parentSuspense, slotScopeIds, optimized = false) => {
 		optimized = optimized || !!vnode.dynamicChildren;
-		const isFragmentStart = isComment$1(node) && (node.data === "[" || node.data === "(" || isVaporInteropEnabled && (0, _vue_shared.isVaporRangeStart)(node.data));
+		const isFragmentStart = isComment$1(node) && isFragmentOpen(node.data);
 		const onMismatch = () => handleMismatch(node, vnode, parentComponent, parentSuspense, slotScopeIds, isFragmentStart);
 		const { type, ref, shapeFlag, patchFlag } = vnode;
 		let domType = node.nodeType;
@@ -4082,18 +4119,17 @@ function createHydrationFunctions(rendererInternals) {
 		if (fragmentSlotScopeIds) slotScopeIds = slotScopeIds ? slotScopeIds.concat(fragmentSlotScopeIds) : fragmentSlotScopeIds;
 		const container = parentNode(node);
 		const first = nextSibling(node);
-		const next = isVaporInteropEnabled && vnode.vo && node.data === "(" ? getVaporInterface(parentComponent, vnode).hydrateSlotOutlet(vnode, node, parentComponent, parentSuspense, slotScopeIds) : hydrateChildren(first, vnode, container, parentComponent, parentSuspense, slotScopeIds, optimized);
-		const close = isVaporInteropEnabled ? (0, _vue_shared.rangeCloseOf)(node.data) : node.data === "(" ? ")" : "]";
-		if (next && isComment$1(next) && next.data === close) return nextSibling(vnode.anchor = next);
+		const next = isVaporInteropEnabled && vnode.vo && node.data === "[!" ? getVaporInterface(parentComponent, vnode).hydrateSlotOutlet(vnode, node, parentComponent, parentSuspense, slotScopeIds) : hydrateChildren(first, vnode, container, parentComponent, parentSuspense, slotScopeIds, optimized);
+		if (next && isComment$1(next) && next.data === "]") return nextSibling(vnode.anchor = next);
 		else {
 			logMismatchError();
-			insert(vnode.anchor = createComment(close), container, next);
+			insert(vnode.anchor = createComment("]"), container, next);
 			return next;
 		}
 	};
 	const handleMismatch = (node, vnode, parentComponent, parentSuspense, slotScopeIds, isFragment) => {
 		if (!isNodeMismatchAllowed(node, vnode)) {
-			warn$1(`Hydration node mismatch:\n- rendered on server:`, node, node.nodeType === 3 ? `(text)` : isComment$1(node) && isRangeStart$1(node.data) ? `(start of fragment)` : ``, `\n- expected on client:`, vnode.type);
+			warn$1(`Hydration node mismatch:\n- rendered on server:`, node, node.nodeType === 3 ? `(text)` : isComment$1(node) && (0, _vue_shared.isHydrationRangeStart)(node.data) ? `(start of fragment)` : ``, `\n- expected on client:`, vnode.type);
 			logMismatchError();
 		}
 		vnode.el = null;
@@ -4115,13 +4151,14 @@ function createHydrationFunctions(rendererInternals) {
 		}
 		return next;
 	};
-	const locateClosingAnchor = (node, open = node && isComment$1(node) && (node.data === "(" || isVaporInteropEnabled && node.data === "{") ? node.data : "[", close = isVaporInteropEnabled ? (0, _vue_shared.rangeCloseOf)(open) : open === "(" ? ")" : "]") => {
+	const locateClosingAnchor = (node, open, close = "]") => {
 		let match = 0;
 		while (node) {
 			node = nextSibling(node);
 			if (node && isComment$1(node)) {
-				if (node.data === open || isVaporInteropEnabled && open === "[" && (0, _vue_shared.isVaporBranchStart)(node.data)) match++;
-				if (node.data === close) {
+				const data = node.data;
+				if (open ? data === open : isFragmentOpen(data)) match++;
+				if (data === close) {
 					if (match === 0) return nextSibling(node);
 					else match--;
 				}
@@ -4391,18 +4428,16 @@ const hydrateOnInteraction = (interactions = []) => (hydrate, forEach) => {
 	return teardown;
 };
 function forEachElement(node, cb) {
-	if (isComment$1(node) && isRangeStart$1(node.data)) {
-		const open = node.data;
-		const close = (0, _vue_shared.rangeCloseOf)(open);
+	if (isComment$1(node) && (0, _vue_shared.isHydrationRangeStart)(node.data)) {
 		let depth = 1;
 		let next = node.nextSibling;
 		while (next) {
 			if (next.nodeType === 1) {
 				if (cb(next) === false) break;
 			} else if (isComment$1(next)) {
-				if (next.data === close) {
+				if (next.data === "]") {
 					if (--depth === 0) break;
-				} else if (close === "]" ? next.data === "[" || (0, _vue_shared.isVaporBranchStart)(next.data) : next.data === open) depth++;
+				} else if ((0, _vue_shared.isHydrationRangeStart)(next.data)) depth++;
 			}
 			next = next.nextSibling;
 		}
@@ -4831,7 +4866,6 @@ function deactivate(vnode, container, { m: move }, parentComponent, parentSuspen
 		instance.isDeactivated = true;
 	}, void 0, parentSuspense);
 	devtoolsComponentAdded(instance);
-	instance.__keepAliveStorageContainer = container;
 }
 //#endregion
 //#region packages/runtime-core/src/apiLifecycle.ts
@@ -4890,8 +4924,8 @@ const NULL_DYNAMIC_COMPONENT = Symbol.for("v-ndc");
 /**
 * @private
 */
-function resolveDynamicComponent(component) {
-	if ((0, _vue_shared.isString)(component)) return resolveAsset("components", component, false) || component;
+function resolveDynamicComponent(component, instance) {
+	if ((0, _vue_shared.isString)(component)) return resolveAsset("components", component, false, false, instance) || component;
 	else return component || NULL_DYNAMIC_COMPONENT;
 }
 /**
@@ -4900,8 +4934,7 @@ function resolveDynamicComponent(component) {
 function resolveDirective(name) {
 	return resolveAsset(DIRECTIVES, name);
 }
-function resolveAsset(type, name, warnMissing = true, maybeSelfReference = false) {
-	const instance = currentRenderingInstance || currentInstance;
+function resolveAsset(type, name, warnMissing = true, maybeSelfReference = false, instance = currentRenderingInstance || currentInstance) {
 	if (instance) {
 		const Component = instance.type;
 		if (type === "components") {
@@ -8082,6 +8115,11 @@ function closeBlock() {
 	currentBlock = blockStack[blockStack.length - 1] || null;
 }
 let isBlockTreeEnabled = 1;
+function setBlockTrackingState(value) {
+	const prev = isBlockTreeEnabled;
+	isBlockTreeEnabled = value;
+	return prev;
+}
 /**
 * Block tracking sometimes needs to be disabled, for example during the
 * creation of a tree that needs to be cached by v-once. The compiler generates
@@ -8495,35 +8533,6 @@ const restoreCurrentInstance = (prev) => {
 	setCurrentScope(prev[1]);
 	simpleSetCurrentInstance(prev[0]);
 };
-const internalOptions = [
-	"ce",
-	"type",
-	"uid"
-];
-/**
-* @internal
-*/
-const useInstanceOption = (key, silent = false) => {
-	const instance = getCurrentGenericInstance();
-	if (!instance) {
-		if (!silent) warn$1(`useInstanceOption called without an active component instance.`);
-		return {
-			hasInstance: false,
-			value: void 0
-		};
-	}
-	if (!internalOptions.includes(key)) {
-		warn$1(`useInstanceOption only accepts  ${internalOptions.map((k) => `'${k}'`).join(", ")} as key, got '${key}'.`);
-		return {
-			hasInstance: true,
-			value: void 0
-		};
-	}
-	return {
-		hasInstance: true,
-		value: instance[key]
-	};
-};
 //#endregion
 //#region packages/runtime-core/src/component.ts
 const emptyAppContext = /*@__PURE__*/ createAppContext();
@@ -8849,6 +8858,69 @@ const computed = (getterOrOptions, debugOptions) => {
 	return /* @__PURE__ */ computed$1(getterOrOptions, debugOptions, isInSSRComponentSetup);
 };
 //#endregion
+//#region packages/runtime-core/src/helpers/useInstanceInfo.ts
+function isHydrating$2(i) {
+	return i.hydrating ? i.hydrating() : hasHydrationRenderer && !i.isMounted && !!i.vnode.el;
+}
+function collectRoots(i, roots) {
+	if (!i.isMounted && !isHydrating$2(i)) return;
+	if (i.rootEls) return i.rootEls(roots);
+	if (i.isMounted) collectElements(i.subTree, roots);
+	else if (hasHydrationRenderer) collectHydrationElements(i.vnode.el, roots);
+}
+function collectElements(vnode, roots) {
+	const { shapeFlag, type, children } = vnode;
+	if (shapeFlag & 6) {
+		if (vnode.component) collectRoots(vnode.component, roots);
+	} else if (shapeFlag & 128) {
+		const suspense = vnode.suspense;
+		const branch = suspense.activeBranch || (suspense.isHydrating ? suspense.pendingBranch : null);
+		if (branch) collectElements(branch, roots);
+	} else if (type === Fragment) {
+		if ((0, _vue_shared.isArray)(children)) for (const child of children) collectElements(child, roots);
+	} else if (type === Static || isVaporInteropEnabled && type === VaporSlot) {
+		let node = vnode.el;
+		while (node) {
+			if (node.nodeType === 1) roots.push(node);
+			if (node === vnode.anchor) break;
+			node = node.nextSibling;
+		}
+	} else if (shapeFlag & 1) roots.push(vnode.el);
+}
+/**
+* Read-only data about the current component, vdom or vapor. Returns `null`
+* when there is no current instance.
+*/
+function useInstanceInfo() {
+	const i = getCurrentGenericInstance();
+	if (!i) return null;
+	return {
+		get uid() {
+			return i.uid;
+		},
+		get type() {
+			return i.type;
+		},
+		get ce() {
+			return i.ce || null;
+		},
+		get el() {
+			const els = [];
+			collectRoots(i, els);
+			return els.length > 1 ? els : els[0] || null;
+		},
+		get isVapor() {
+			return !!(i.vapor || i.type.__vapor);
+		},
+		get isHydrating() {
+			return isHydrating$2(i);
+		},
+		get rawPropKeys() {
+			return (i.rawKeys ? i.rawKeys() : Object.keys(i.vnode.props || _vue_shared.EMPTY_OBJ)).filter((key) => !(0, _vue_shared.isReservedProp)(key));
+		}
+	};
+}
+//#endregion
 //#region packages/runtime-core/src/h.ts
 function h(type, propsOrChildren, children) {
 	try {
@@ -9051,7 +9123,7 @@ function isMemoSame(cached, memo) {
 }
 //#endregion
 //#region packages/runtime-core/src/index.ts
-const version = "3.6.0-rc.16";
+const version = "3.6.0-rc.17";
 const warn = warn$1;
 /**
 * Runtime error messages. Only exposed in dev or esm builds.
@@ -9079,6 +9151,7 @@ const ssrUtils = {
 	rawVaporSlotKey,
 	invokeSlotFallback,
 	filterSingleRoot,
+	setBlockTrackingState,
 	setDeferElementSlots
 };
 /**
@@ -10087,10 +10160,10 @@ var VueElement = class extends VueElementBase {
 	}
 };
 function useHost(caller) {
-	const { hasInstance, value } = useInstanceOption("ce", true);
-	const el = value;
+	const instance = useInstanceInfo();
+	const el = instance && instance.ce;
 	if (el) return el;
-	else if (!hasInstance) warn(`${caller || "useHost"} called without an active component instance.`);
+	else if (!instance) warn(`${caller || "useHost"} called without an active component instance.`);
 	else warn(`${caller || "useHost"} can only be used in components defined via defineCustomElement.`);
 	return null;
 }
@@ -10106,12 +10179,12 @@ function useShadowRoot() {
 //#region packages/runtime-dom/src/helpers/useCssModule.ts
 function useCssModule(name = "$style") {
 	{
-		const { hasInstance, value: type } = useInstanceOption("type", true);
-		if (!hasInstance) {
+		const instance = useInstanceInfo();
+		if (!instance) {
 			warn(`useCssModule must be called inside setup()`);
 			return _vue_shared.EMPTY_OBJ;
 		}
-		const modules = type.__cssModules;
+		const modules = instance.type.__cssModules;
 		if (!modules) {
 			warn(`Current instance does not have CSS modules injected.`);
 			return _vue_shared.EMPTY_OBJ;
@@ -11068,6 +11141,7 @@ function performHydration(fn, setup, cleanup) {
 		locateHydrationNode = locateHydrationNodeImpl;
 		parseAdoptTarget = parseAdoptTargetImpl;
 		Comment.prototype.$fe = void 0;
+		Comment.prototype.$cc = void 0;
 		Node.prototype.$llc = void 0;
 		Node.prototype.$lli = void 0;
 		Node.prototype.$vha = 0;
@@ -11106,10 +11180,12 @@ function withHydration(container, fn) {
 function hydrateNode(node, fn, boundary) {
 	const boundaryFlags = boundary ? boundary.$vha : void 0;
 	const setup = () => {
+		blockDepth++;
 		if (boundary) claimAnchor(boundary);
 		setCurrentHydrationNode(node);
 	};
 	const cleanup = () => {
+		blockDepth--;
 		if (boundary) boundary.$vha = boundaryFlags;
 	};
 	return performHydration(fn, setup, cleanup);
@@ -11117,16 +11193,14 @@ function hydrateNode(node, fn, boundary) {
 let adoptTemplate;
 let locateHydrationNode;
 let parseAdoptTarget;
-const isRangeStart = (node) => {
-	if (node.nodeType !== 8) return false;
-	const data = node.data;
-	return data === "[" || data === "(" || (0, _vue_shared.isVaporRangeStart)(data);
-};
-const isRangeEnd = (node) => {
-	if (node.nodeType !== 8) return false;
-	const data = node.data;
-	return data === "]" || data === ")" || data === "}";
-};
+const isRangeStart = (node) => node.nodeType === 8 && (0, _vue_shared.isHydrationRangeStart)(node.data);
+const isRangeEnd = (node) => isComment(node, "]");
+/** The close of a vapor component's range, once paired with its open. */
+const isComponentClose = (node) => !!node.$cc;
+function pairRange(open, close) {
+	open.$fe = close;
+	if (open.data === "[$") close.$cc = 1;
+}
 const isComment = (node, data) => node.nodeType === 8 && node.data === data;
 /** An SSR marker bounding a unit: a fragment, a slot fallback or a teleport. */
 const isBoundaryMarker = (node) => isRangeStart(node) || isRangeEnd(node) || isComment(node, "teleport start") || isComment(node, "teleport end");
@@ -11140,7 +11214,7 @@ function createFragmentClaim() {
 */
 function claimFragmentStart(claim) {
 	const node = currentHydrationNode;
-	if (node && (isComment(node, "[") || isComment(node, "("))) {
+	if (node && (isComment(node, "[") || isComment(node, "[!"))) {
 		claim.start = node;
 		setCurrentHydrationNode(node.nextSibling);
 	}
@@ -11156,6 +11230,60 @@ function exitComponentRange(range) {
 	currentComponentRange = range.prev;
 }
 /**
+* Whether a component created now is the single root of the component
+* around it: what the compiler says, or under a wrapper what the wrapper is.
+*/
+function isSingleRootHere(single) {
+	const range = currentComponentRange;
+	return range && range.single !== void 0 ? range.single : single;
+}
+/**
+* A vdom component or vnode renders in place of a single root: vdom reads a
+* range itself, from its open. The component that claimed the range is left
+* with it as its one unit, and a vapor component at the root of the vdom
+* content claims it as any other does. So does a deferred render, which
+* goes back into the range after the pass that claimed it.
+*/
+function releaseSharedRange() {
+	const range = locateSharedRange();
+	const node = currentHydrationNode;
+	const open = range && node && node.previousSibling;
+	if (open && isComment(open, "[$") && open.$fe === range.close) {
+		range.close = null;
+		range.unit = open;
+		setCurrentHydrationNode(open);
+	}
+}
+/**
+* The range a single root renders in: the one the component around it
+* claimed. The server opens a range for several roots only, so a chain of
+* single roots has the one of the roots at its end, and the component that
+* entered at it holds it for the chain. Null when that component has none.
+*/
+function locateSharedRange() {
+	for (let range = currentComponentRange; range; range = range.prev) {
+		if (range.close) return range;
+		if (range.unit) break;
+	}
+	return null;
+}
+/** Wrappers such as KeepAlive have no close of their own. */
+function isCurrentComponentClose(node) {
+	for (let range = currentComponentRange; range; range = range.prev) if (range.close) return range.close === node;
+	return false;
+}
+/**
+* Collects the root elements the server rendered for a component whose block
+* fn is running.
+*/
+function collectHydratingRoots(instance, roots) {
+	let range = currentComponentRange;
+	while (range) {
+		if (range.instance === instance) return collectHydrationElements(range.cursor.start, roots);
+		range = range.prev;
+	}
+}
+/**
 * A root of the component being hydrated reads the cursor. Past the one unit
 * the server rendered for the component, the client renders more roots than
 * the server did, and the cursor is on a node that is not the component's,
@@ -11168,13 +11296,13 @@ function locateComponentRoot() {
 		const unit = range.unit;
 		const parent = unit.parentNode;
 		if (!isRecreatedNode(unit)) warnHydrationNodeMismatch(unit, `more root nodes`);
-		const open = /* @__PURE__ */ createComment("{");
-		const close = claimAnchor(/* @__PURE__ */ createComment("}"));
+		const open = /* @__PURE__ */ createComment("[$");
+		const close = claimAnchor(/* @__PURE__ */ createComment("]"));
 		markRecreatedNode(open);
 		markRecreatedNode(close);
 		parent.insertBefore(close, nextLogicalSibling(unit));
 		parent.insertBefore(open, unit);
-		open.$fe = close;
+		pairRange(open, close);
 		updateLastLocatedLogicalChild(parent, unit, open);
 		replaceComponentUnit(unit, open, range.prev);
 		range.unit = null;
@@ -11249,13 +11377,20 @@ function adoptTemplateImpl(node, template, ns, nested = false, target = parseAdo
 	setElementOwner(node);
 	return node;
 }
-function nextLogicalSibling(node) {
+/**
+* The last node of the server unit `node` opens: a range, a teleport or the
+* node by itself.
+*/
+function locateUnitEnd(node) {
 	if (node.nodeType === 8) {
 		const data = node.data;
-		if (data === "[" || data === "(" || (0, _vue_shared.isVaporRangeStart)(data)) node = locateEndAnchor(node, data);
-		else if (data === "teleport start") node = locateEndAnchor(node, data, "teleport end");
+		if ((0, _vue_shared.isHydrationRangeStart)(data)) return locateEndAnchor(node);
+		else if (data === "teleport start") return locateEndAnchor(node, data, "teleport end");
 	}
-	return skipUntrackedAnchors(node.nextSibling);
+	return node;
+}
+function nextLogicalSibling(node) {
+	return skipUntrackedAnchors(locateUnitEnd(node).nextSibling);
 }
 /** Advance past anchors that occupy no SSR logical position. */
 function skipUntrackedAnchors(node) {
@@ -11288,17 +11423,16 @@ function locateHydrationNodeImpl(claim, isBlankText) {
 function locateFragmentEnd(node) {
 	return node && isRangeStart(node) ? locateEndAnchor(node) : null;
 }
-function locateEndAnchor(node, open = node.data, close = (0, _vue_shared.rangeCloseOf)(open)) {
+function locateEndAnchor(node, open, close = "]") {
 	if (node.$fe) return node.$fe;
 	const stack = [node];
 	while ((node = /* @__PURE__ */ _next(node)) && stack.length > 0) if (node.nodeType === 8) {
 		const data = node.data;
-		if (data === open || close === "]" && (data === "[" || (0, _vue_shared.isVaporBranchStart)(data))) {
+		if (open ? data === open : (0, _vue_shared.isHydrationRangeStart)(data)) {
 			if (node.$fe) node = node.$fe;
 			else stack.push(node);
 		} else if (data === close) {
-			const matchingOpen = stack.pop();
-			matchingOpen.$fe = node;
+			pairRange(stack.pop(), node);
 			if (stack.length === 0) return node;
 		}
 	}
@@ -11311,7 +11445,7 @@ function locateEndAnchor(node, open = node.data, close = (0, _vue_shared.rangeCl
 function locateClaimedEnd(start) {
 	if (start.$fe) return start.$fe;
 	const node = currentHydrationNode;
-	if (node && isComment(node, (0, _vue_shared.rangeCloseOf)(start.data)) && !isClaimedAnchor(node)) return start.$fe = node;
+	if (node && isRangeEnd(node) && !isClaimedAnchor(node)) return start.$fe = node;
 	return locateEndAnchor(start);
 }
 /**
@@ -11480,7 +11614,8 @@ function removeFragmentNodes(node, end) {
 function removeHydrationNode(node, close = null) {
 	const parent = /* @__PURE__ */ parentNode(node);
 	if (!parent) return null;
-	const end = isRangeStart(node) ? locateEndAnchor(node) : isComment(node, "teleport start") ? locateEndAnchor(node, "teleport start", "teleport end") : null;
+	const last = locateUnitEnd(node);
+	const end = last !== node ? last : null;
 	const next = /* @__PURE__ */ _next(end || node);
 	if (end) {
 		removeFragmentNodes(node, end);
@@ -12961,6 +13096,9 @@ function setClass(el, value, isSVG = false, isNormalized = false) {
 			} else if (isTransitionEnabled) {
 				el.$cls = value;
 				patchClass(el, value, isSVG);
+			} else if (value === void 0) {
+				el.$cls = value;
+				el.removeAttribute("class");
 			} else if (isSVG) el.setAttribute("class", el.$cls = value);
 			else el.className = el.$cls = value;
 		}
@@ -12999,12 +13137,13 @@ function setClassIncremental(el, value, isNormalized = false) {
 			el.$hoverUpdateClass();
 			return;
 		}
-		const nextList = value.split(/\s+/);
+		const nextList = value ? value.split(/\s+/) : _vue_shared.EMPTY_ARR;
 		if (value) el.classList.add(...nextList);
 		if (prev) {
 			let kept;
 			for (const cls of prev.split(/\s+/)) if (!nextList.includes(cls) && !(kept || (kept = keptClasses(el))).includes(cls)) el.classList.remove(cls);
 		}
+		if (value === void 0 && !el.classList.length && el.$clsi$ === void 0) el.removeAttribute("class");
 	}
 }
 function keptClasses(el) {
@@ -13225,7 +13364,8 @@ function doPatchDynamicProps(el, props, isSVG, staticKeys) {
 	const nextProps = Object.create(null);
 	if (prevProps) {
 		for (const key in prevProps) if (!(key in props)) {
-			setDynamicProp(el, key, null, isSVG, false, true);
+			if (key === "class" && !isApplyingFallthroughProps) setClass(el, void 0, isSVG, true);
+			else setDynamicProp(el, key, null, isSVG, false, true);
 			if ((key === "value" || key === ".value") && el.tagName === "SELECT" && !shouldSkipFallthroughKey(el, "value")) el.$valueBound = false;
 		}
 	}
@@ -13246,8 +13386,12 @@ function doPatchDynamicProps(el, props, isSVG, staticKeys) {
 */
 function setDynamicProp(el, key, value, isSVG = false, forceHydrate = false, removed = false) {
 	const rawKey = key;
-	if (key === "class") setClass(el, value, isSVG);
-	else if (key === "style") setStyle(el, value);
+	if (key === "class") {
+		const isSet = (0, _vue_shared.hasOwn)(el, el.$root ? "$clsi" : "$cls");
+		const cls = (0, _vue_shared.normalizeClass)(value);
+		setClass(el, cls, isSVG, true);
+		if (!cls && !isApplyingFallthroughProps && (value === "" || isSet) && (!isHydrating$1 || isRecreatedNode(el)) && !el.hasAttribute("class")) el.setAttribute("class", "");
+	} else if (key === "style") setStyle(el, value);
 	else if ((0, _vue_shared.isOn)(key)) setListener(el, key, value);
 	else if (key[0] === "." ? (key = key.slice(1), forceHydrate = true) : key[0] === "^" ? (key = key.slice(1), false) : shouldSetAsProp(el, key, value, isSVG)) {
 		if (key === "innerHTML") setHtml(el, value, forceHydrate);
@@ -13802,7 +13946,7 @@ function planFromBlockBoundary(frag, parentNode, nextNode, close) {
 		parent: close.parentNode,
 		next: close
 	};
-	if (nextNode && isComment(nextNode, "}") && isFragmentBlock(frag.nodes)) return {
+	if (nextNode && isComponentClose(nextNode) && isFragmentBlock(frag.nodes) && !isCurrentComponentClose(nextNode)) return {
 		kind: "reuse",
 		node: nextNode
 	};
@@ -13887,7 +14031,7 @@ function hydrateSlotContent(frag, render, key) {
 /**
 * The hydrating half of `SlotFragment.updateSlot`. The range the server left
 * says what it rendered, so nothing is tried and taken back:
-* - `<!--(-->`: the fallback, with none of the content's output;
+* - `<!--[!-->`: the fallback, with none of the content's output;
 * - `<!--[--><!--]-->`: nothing;
 * - anything else: the content.
 */
@@ -13901,7 +14045,7 @@ function hydrateSlotFragmentContent(frag, render, key) {
 			recheckSlotResolution(frag);
 		});
 		advanceHydrationNode(close);
-	} else if (open && isComment(open, "(")) {
+	} else if (open && isComment(open, "[!")) {
 		const close = frag.anchor = claimAnchor(locateEndAnchor(open));
 		hydrateSlotFallbackRange({
 			first: open.nextSibling,
@@ -14038,7 +14182,14 @@ function getRawSlotsOwner(slots) {
 function withSlotOwner(slots, fn) {
 	const owner = slots[slotOwnerKey];
 	if (owner === void 0) return fn();
-	return withRenderContext(deriveSlotOwner(currentRenderContext, owner), fn);
+	const outlet = currentInstance;
+	const prev = outlet && outlet.slotOwner;
+	if (outlet) outlet.slotOwner = owner;
+	try {
+		return withRenderContext(deriveSlotOwner(currentRenderContext, owner), fn);
+	} finally {
+		if (outlet) outlet.slotOwner = prev;
+	}
 }
 function getOwnedSlot(slots, key, slot) {
 	if (slots[slotOwnerKey] === void 0) return slot;
@@ -14869,6 +15020,7 @@ function move(block, parent, anchor = null, moveType = 1, parentComponent, paren
 		} else parent.insertBefore(block, anchor);
 	} else if (isVaporComponent(block)) {
 		if (block.isMounted) move(block.block, parent, anchor, moveType, parentComponent, parentSuspense);
+		else if (block.asyncDepRegistered && moveType !== 0) insert(block.pendingBlock || block.block, parent, anchor);
 		else if (!isTransitionEnabled || block.asyncDepRegistered) mountComponent(block, parent, anchor);
 	} else if ((0, _vue_shared.isArray)(block)) for (const b of block) move(b, parent, anchor, moveType, parentComponent, parentSuspense);
 	else {
@@ -15004,7 +15156,7 @@ function findBlockBoundary(block) {
 		nextNode: null
 	};
 	let { parentNode, nextSibling: nextNode } = lastChild;
-	if (nextNode && isRangeEnd(nextNode) && nextNode.data !== "}" && isFragmentBlock(boundaryBlock) && !isRangeEnd(lastChild) && !(lastChild.nodeType === 3 && !lastChild.data)) nextNode = nextNode.nextSibling;
+	if (nextNode && isRangeEnd(nextNode) && !isComponentClose(nextNode) && isFragmentBlock(boundaryBlock) && !isRangeEnd(lastChild) && !isComment(lastChild, "teleport end") && !(lastChild.nodeType === 3 && !lastChild.data)) nextNode = nextNode.nextSibling;
 	return {
 		parentNode,
 		nextNode
@@ -15157,7 +15309,7 @@ function resolveFallthroughOwner(isSingleRoot, insertionParent) {
 		if (owner && owner.instance === currentInstance) return owner;
 	}
 	const instance = currentInstance;
-	if (isVaporComponent(instance) && (isSingleRoot === true || isTransitionEnabled && isTransitionChildRoot(insertionParent) || isKeepAliveEnabled$1 && isSingleRoot === 2 && isKeepAlive(instance) && currentRenderContext.slotOwner === getRawSlotsOwner(instance.rawSlots)) && instance.type.inheritAttrs !== false && instance.hasFallthrough) return instance;
+	if (isVaporComponent(instance) && (isSingleRoot === true || isSingleRoot === 3 || isTransitionEnabled && isTransitionChildRoot(insertionParent) || isKeepAliveEnabled$1 && isSingleRoot === 2 && isKeepAlive(instance) && currentRenderContext.slotOwner === getRawSlotsOwner(instance.rawSlots)) && instance.type.inheritAttrs !== false && instance.hasFallthrough) return instance;
 }
 function createComponent(component, rawProps, rawSlots, isSingleRoot, once, appContext = currentInstance && currentInstance.appContext || emptyContext, managedMount = false, ce) {
 	if (/* @__PURE__ */ isProxy(component)) {
@@ -15170,8 +15322,12 @@ function createComponent(component, rawProps, rawSlots, isSingleRoot, once, appC
 	const _insertionAnchor = insertionAnchor;
 	let hydration = null;
 	let pendingAsyncHydration = false;
-	if (isHydrating$1) hydration = enterComponentHydration(!(isInteropEnabled && useVdomInterop(component, appContext)) && !wrapsComponent(component));
-	else resetInsertionState();
+	if (isHydrating$1) {
+		const wraps = wrapsComponent(component);
+		const vdom = isInteropEnabled && useVdomInterop(component, appContext);
+		hydration = enterComponentHydration(!wraps && !vdom, isSingleRoot === true, wraps);
+		if (vdom && hydration.shared) releaseSharedRange();
+	} else resetInsertionState();
 	const prevCtx = currentRenderContext;
 	try {
 		if (isSuspenseEnabled$1 && !prevCtx.suspense && currentInstance && currentInstance.suspense) setRenderContext(deriveSuspense(prevCtx, currentInstance.suspense));
@@ -15234,6 +15390,7 @@ function createComponent(component, rawProps, rawSlots, isSingleRoot, once, appC
 		}
 		let inputScope;
 		if (keepAliveCtx && !once && !managedMount) inputScope = new EffectScope(true);
+		if (currentInstance) ensureSetupBoundary(currentInstance);
 		if (isInteropEnabled && useVdomInterop(component, appContext)) {
 			const frag = appContext.vdom.mount(component, currentInstance, rawProps, normalizeRawSlots(rawSlots), once, inputScope);
 			if (key !== void 0) {
@@ -15247,6 +15404,7 @@ function createComponent(component, rawProps, rawSlots, isSingleRoot, once, appC
 			return frag;
 		}
 		const instance = new VaporComponentInstance(component, rawProps, rawSlots, appContext, ce);
+		if (hydration) hydration.instance = instance;
 		if (key !== void 0) instance.$key = key;
 		if (inputScope) {
 			instance.inputScope = inputScope;
@@ -15278,6 +15436,7 @@ function createComponent(component, rawProps, rawSlots, isSingleRoot, once, appC
 				throw error;
 			}
 			if (isHydrating$1 && isAsyncComponentEnabled && isAsyncWrapper(instance) && component.__asyncHydrate) {
+				if (hydration.shared) releaseSharedRange();
 				const setup = () => setupComponent(instance, component);
 				component.__asyncHydrate(currentHydrationNode, instance, wasInOnce ? () => withOnce(setup, false) : setup);
 			} else {
@@ -15286,6 +15445,10 @@ function createComponent(component, rawProps, rawSlots, isSingleRoot, once, appC
 				if (isHydrating$1 && isSuspenseEnabled$1 && instance.suspense && instance.asyncDep) {
 					const pendingBlock = [];
 					let node = hydration.cursor.start;
+					if (hydration.shared) {
+						releaseSharedRange();
+						node = currentHydrationNode;
+					}
 					const hydrationNext = nextLogicalSibling(node);
 					do {
 						pendingBlock.push(node);
@@ -15310,20 +15473,23 @@ function createComponent(component, rawProps, rawSlots, isSingleRoot, once, appC
 	}
 }
 /**
-* Open a component's SSR range: claim the `{` under the cursor, if `claims`,
-* and its close. A vapor component's server render begins with a node of
-* its own or with a range of its own, so a range at the cursor is the
-* component's, and any other node starts the one unit of a render without
-* a range. Shared by creation and by the deferred render of an async setup,
-* which re-enters the range once setup has settled.
+* Open a component's SSR range. The server renders several roots in a range,
+* `<!--[$-->`, and a sole root as it is, so the single root of a component
+* (`single`: the only node its template renders) renders where that
+* component does: in the range it claimed, or as the same unit. Any other
+* component, if it `claims`, takes a range under the cursor with its close,
+* or else the node there as the one unit of its render.
 */
-function enterComponentHydration(claims) {
+function enterComponentHydration(claims, single, wraps) {
 	const cursor = enterHydrationCursor();
 	const start = cursor.start;
 	let close = null;
 	let unit = null;
-	if (claims && start) {
-		if (isComment(start, "{")) {
+	single = isSingleRootHere(single);
+	const shared = single && !!locateSharedRange();
+	if (shared) cursor.start = start.previousSibling;
+	if (claims && !shared && start) {
+		if (isComment(start, "[$")) {
 			setCurrentHydrationNode(start.nextSibling);
 			if (close = locateEndAnchor(start)) claimAnchor(close);
 		} else if (!isClaimedAnchor(start) && !isRangeEnd(start)) unit = start;
@@ -15332,8 +15498,11 @@ function enterComponentHydration(claims) {
 		cursor,
 		close,
 		unit,
+		single: wraps ? single : void 0,
 		depth: 0,
-		prev: null
+		prev: null,
+		shared,
+		instance: null
 	};
 	enterComponentRange(hydration);
 	return hydration;
@@ -15361,11 +15530,10 @@ function exitComponentHydration(hydration, finalizeBoundary) {
 function setupComponent(instance, component) {
 	const prevInstance = setCurrentInstance(instance);
 	const prevSub = setActiveSub();
-	const prevRendering = setCurrentRenderingInstance(null);
 	const setupFn = (0, _vue_shared.isFunction)(component) ? component : component.setup;
 	const setupResult = setupFn ? (isHydrating$1 ? hydrateBlockWithErrorHandling(setupFn, instance, 0, [instance.props, instance]) : callWithErrorHandlingOnce(setupFn, instance, 0, [instance.props, instance])) || _vue_shared.EMPTY_OBJ : component.__cssModules || _vue_shared.EMPTY_OBJ;
 	const isAsyncSetup = (0, _vue_shared.isPromise)(setupResult);
-	if ((isAsyncSetup || instance.sp) && !(isAsyncComponentEnabled && isAsyncWrapper(instance))) markAsyncBoundary(instance);
+	if (isAsyncSetup || instance.sp) markSetupBoundary(instance);
 	if (isAsyncSetup) {
 		instance.asyncDep = setupResult;
 		if (!instance.suspense) {
@@ -15374,9 +15542,23 @@ function setupComponent(instance, component) {
 			warn(`Component <${name}>: setup function returned a promise, but no <Suspense> boundary was found in the parent component tree. A component with async setup() must be nested in a <Suspense> in order to be rendered.`);
 		}
 	} else handleSetupResult(setupResult, component, instance);
-	setCurrentRenderingInstance(prevRendering);
 	setActiveSub(prevSub);
 	restoreCurrentInstance(prevInstance);
+}
+function markSetupBoundary(instance) {
+	if (!instance.setupBoundaryMarked && !(isAsyncComponentEnabled && isAsyncWrapper(instance))) {
+		markAsyncBoundary(instance);
+		instance.setupBoundaryMarked = true;
+	}
+}
+/**
+* On the server, a component with `onServerPrefetch` is the `useId` boundary
+* of its children after its setup. An inline template creates the children
+* inside setup, so the boundary is marked before the first of them, vapor or
+* vdom, takes the `useId` state of its parent.
+*/
+function ensureSetupBoundary(parent) {
+	if (parent.sp && isVaporComponent(parent)) markSetupBoundary(parent);
 }
 let isApplyingFallthroughProps = false;
 function shouldUseFunctionalFallthrough(component) {
@@ -15404,7 +15586,7 @@ function resolveFallthroughAttrs(instance, forProps = false) {
 function applyFallthroughProps(el, attrs) {
 	isApplyingFallthroughProps = true;
 	try {
-		patchDynamicProps(el, attrs);
+		patchDynamicProps(el, attrs, el.namespaceURI === svgNS);
 	} finally {
 		isApplyingFallthroughProps = false;
 	}
@@ -15447,17 +15629,12 @@ function runDevRender(instance) {
 * dev only
 */
 function devRender(instance) {
-	const prev = setCurrentRenderingInstance(instance);
-	try {
-		instance.block = (instance.type.render ? callRender(instance.type.render, instance, instance.setupState) : callWithErrorHandlingOnce((0, _vue_shared.isFunction)(instance.type) ? instance.type : instance.type.setup, instance, 0, [instance.props, {
-			slots: instance.slots,
-			attrs: instance.attrs,
-			emit: instance.emit,
-			expose: instance.expose
-		}])) || [];
-	} finally {
-		setCurrentRenderingInstance(prev);
-	}
+	instance.block = (instance.type.render ? callRender(instance.type.render, instance, instance.setupState) : callWithErrorHandlingOnce((0, _vue_shared.isFunction)(instance.type) ? instance.type : instance.type.setup, instance, 0, [instance.props, {
+		slots: instance.slots,
+		attrs: instance.attrs,
+		emit: instance.emit,
+		expose: instance.expose
+	}])) || [];
 }
 const emptyContext = {
 	app: null,
@@ -15555,9 +15732,22 @@ var VaporComponentInstance = class {
 		const vnode = isInteropEnabled && this.interopVNode;
 		return Object.keys(vnode ? vnode.props || _vue_shared.EMPTY_OBJ : this.rawValues);
 	}
+	rootEls(roots) {
+		if (this.block) collectRootElements(this.block, roots);
+		else if (isHydrating$1) collectHydratingRoots(this, roots);
+	}
+	hydrating() {
+		return isHydrating$1 && !this.isMounted;
+	}
 };
 function isVaporComponent(value) {
 	return value instanceof VaporComponentInstance;
+}
+function collectRootElements(block, roots) {
+	if (block instanceof Element) roots.push(block);
+	else if (isVaporComponent(block)) collectRootElements(block.block, roots);
+	else if ((0, _vue_shared.isArray)(block)) for (let i = 0; i < block.length; i++) collectRootElements(block[i], roots);
+	else if (isFragment(block) && !(isTeleportEnabled && isTeleportFragment(block))) collectRootElements(block.nodes, roots);
 }
 /**
 * Resolve an asset component by name before passing it to the fallback helper;
@@ -15607,7 +15797,7 @@ function createPlainElement(comp, rawProps, rawSlots, isSingleRoot, once, ns) {
 		resetInsertionState();
 		el = /* @__PURE__ */ createElement(comp, ns);
 	}
-	el.$root = isSingleRoot === true;
+	el.$root = isSingleRoot === true || isSingleRoot === 3;
 	if ((isKeepAliveEnabled$1 || isTransitionEnabled) && rawProps) {
 		const key = resolveSource(rawProps.key);
 		if (key !== void 0) el.$key = key;
@@ -15678,7 +15868,10 @@ function mountComponent(instance, parent, anchor) {
 		if (instance.asyncDepRegistered) {
 			if (instance.pendingBlock) insert(instance.pendingBlock, parent, anchor);
 			else if (instance.block) insert(instance.block, parent, anchor);
-			if (isKeepAliveEnabled$1 && instance.shapeFlag & 512) instance.isDeactivated = false;
+			if (isKeepAliveEnabled$1 && instance.shapeFlag & 512) {
+				instance.isDeactivated = false;
+				if (instance.inputScope) instance.inputScope.resume();
+			}
 			return;
 		}
 		const suspense = instance.suspense;
@@ -15713,7 +15906,8 @@ function mountComponent(instance, parent, anchor) {
 					mountComponent(instance, parentNode, nextNode);
 				};
 				if (hydrating) hydrateNode(getBlockFirstNode(pendingBlock), () => {
-					const hydration = enterComponentHydration(true);
+					const hydration = enterComponentHydration(true, false, false);
+					hydration.instance = instance;
 					try {
 						withDeferredHydrationBoundary(renderAndMount);
 					} finally {
@@ -16049,7 +16243,7 @@ function settleDeferredRootUpdates(state, currentJob) {
 	state.pendingRoot = void 0;
 	for (let i = 0; i < owners.length; i++) if (owners[i].deferredRootUpdates === state) owners[i].deferredRootUpdates = void 0;
 	if (currentJob && !effects.includes(currentJob)) effects.push(currentJob);
-	if (effects.length > 1) effects.sort((a, b) => a.order - b.order);
+	if (effects.length > 1) effects.sort((a, b) => a.order - b.order || (a.subOrder || 0) - (b.subOrder || 0));
 	for (let i = 0; i < effects.length; i++) {
 		const job = effects[i];
 		callWithErrorHandling(job, job.i, job.i ? 15 : 14);
@@ -16220,18 +16414,12 @@ function defineVaporAsyncComponent(source) {
 		__asyncLoader: load,
 		__asyncHydrate(el, instance, hydrate) {
 			if (!isHydrating$1) return;
-			const endAnchor = isRangeStart(el) ? locateEndAnchor(el) : null;
-			let nodes;
-			if (endAnchor) {
-				const end = /* @__PURE__ */ _next(endAnchor);
+			const last = locateUnitEnd(el);
+			let nodes = el;
+			if (el !== last) {
 				const range = nodes = [el];
-				let cur = el;
-				while (true) {
-					let n = /* @__PURE__ */ _next(cur);
-					if (n && n !== end) range.push(cur = n);
-					else break;
-				}
-			} else nodes = el;
+				for (let node = el; node !== last;) range.push(node = node.nextSibling);
+			}
 			const prev = setCurrentInstance(instance);
 			let frag;
 			try {
@@ -16242,12 +16430,14 @@ function defineVaporAsyncComponent(source) {
 				restoreCurrentInstance(prev);
 			}
 			instance.isMounted = true;
-			setCurrentHydrationNode(nextLogicalSibling(el));
+			setCurrentHydrationNode(last.nextSibling);
 			const keepAliveCtx = isKeepAliveEnabled$1 && frag.keepAliveCtx;
 			performAsyncHydrate(el, instance, () => hydrateNode(el, () => withDeferredHydrationBoundary(hydrate), isInteropEnabled ? getInteropHydrationBoundary(instance, el.parentNode) : null), getResolvedComp, keepAliveCtx ? () => load().then((comp) => {
 				if (!instance.isUnmounted) keepAliveCtx.cacheBlock(instance);
 				return comp;
-			}) : load, hydrateStrategy, false);
+			}) : load, hydrateStrategy && ((hydrate) => hydrateStrategy(hydrate, (cb) => {
+				for (let node = el; node; node = node === last ? null : node.nextSibling) if (node.nodeType === 1 && cb(node) === false) break;
+			})), false);
 		},
 		get __asyncResolved() {
 			return getResolvedComp();
@@ -17411,7 +17601,6 @@ const VaporKeepAlive = /*@__PURE__*/ withKeepAliveEnabled$1(/* @__PURE__ */ defi
 		cache: Object
 	},
 	setup(props, { slots, expose }) {
-		expose({ getStorageContainer: () => storageContainer });
 		if (!slots.default) return;
 		const keepAliveInstance = currentInstance;
 		const cache = /* @__PURE__ */ new Map();
@@ -18097,7 +18286,7 @@ const vaporInteropImpl = {
 		move(vnode.anchor, container, anchor, moveType, void 0, parentSuspense);
 	},
 	hydrate(vnode, node, container, anchor, parentComponent, parentSuspense) {
-		if (!isHydrating$1 && !isHydrating && !isHydratingEnabled) return node;
+		if (!isHydrating$1 && !isHydratingEnabled$1 && !isHydrating && !isHydratingEnabled) return node;
 		hydrateNode(node, () => {
 			this.mount(vnode, container, anchor, parentComponent, parentSuspense);
 		});
@@ -18110,8 +18299,8 @@ const vaporInteropImpl = {
 		return anchor;
 	},
 	hydrateSlot(vnode, node, parentComponent, parentSuspense, slotScopeIds) {
-		if (!isHydrating$1 && !isHydrating && !isHydratingEnabled) return node;
-		const isFallbackRange = isComment(node, "(");
+		if (!isHydrating$1 && !isHydratingEnabled$1 && !isHydrating && !isHydratingEnabled) return node;
+		const isFallbackRange = isComment(node, "[!");
 		const close = isFallbackRange ? locateEndAnchor(node) : isRangeEnd(node) ? node : isRangeStart(node) && node.nextSibling && isRangeEnd(node.nextSibling) ? node.nextSibling : null;
 		if (close) {
 			const ownsRange = close !== node;
@@ -18125,6 +18314,8 @@ const vaporInteropImpl = {
 		const container = /* @__PURE__ */ parentNode(node);
 		let createdAnchor = false;
 		let resumeNode = null;
+		const start = isRangeStart(node) ? null : claimUntrackedAnchor(/* @__PURE__ */ createTextNode());
+		if (start) container.insertBefore(start, node);
 		hydrateNode(node, () => {
 			if (isTransitionEnabled$1 && vnode.transition) ensureTransitionHooksRegistered();
 			const performAppear = isTransitionEnabled && vnode.transition ? hydrateTransitionImpl(parentSuspense) : void 0;
@@ -18137,20 +18328,18 @@ const vaporInteropImpl = {
 			if (!fragmentAnchor && !wrapped) {
 				createdAnchor = true;
 				resumeNode = anchor && /* @__PURE__ */ parentNode(anchor) === container ? anchor : null;
-				anchor = /* @__PURE__ */ createTextNode();
+				anchor = claimUntrackedAnchor(/* @__PURE__ */ createTextNode());
 				container.insertBefore(anchor, resumeNode);
 			}
-			if (wrapped) {
-				vnode.el = node;
-				vnode.anchor = anchor;
-			} else vnode.anchor = vnode.el = anchor;
+			vnode.el = wrapped ? node : start || anchor;
+			vnode.anchor = anchor;
 			if (!vnode.anchor) throw new Error(`Failed to locate slot anchor. this is likely a Vue internal bug.`);
 		});
 		if (createdAnchor) return resumeNode;
 		return isRangeStart(node) ? vnode.anchor.nextSibling : vnode.anchor;
 	},
 	hydrateSlotOutlet(outlet, open, parentComponent, parentSuspense, slotScopeIds) {
-		if (!isHydrating$1 && !isHydrating && !isHydratingEnabled) return open.nextSibling;
+		if (!isHydrating$1 && !isHydratingEnabled$1 && !isHydrating && !isHydratingEnabled) return open.nextSibling;
 		return hydrateOutletFallback(outlet.children, open.nextSibling, locateEndAnchor(open), 0, parentComponent, parentSuspense, slotScopeIds);
 	},
 	attachSlotOutlet,
@@ -18514,6 +18703,7 @@ function createVNodeFragment(vnode) {
 * the vnode live here so the dynamic component only sees a block.
 */
 function mountDynamicVNode(internals, vnode, parentComponent, isSingleRoot, rawProps, once) {
+	if (parentComponent) ensureSetupBoundary(parentComponent);
 	const keepAliveCtx = isKeepAliveEnabled$1 && parentComponent && isKeepAlive(parentComponent) ? parentComponent.ctx : null;
 	if (keepAliveCtx && !keepAliveCtx.inUncachedBranch) {
 		const cached = keepAliveCtx.getCachedComponent(vnode.type, vnode.key);
@@ -18541,15 +18731,11 @@ function mountDynamicVNode(internals, vnode, parentComponent, isSingleRoot, rawP
 	}
 	const frag = mountVNode(internals, vnode, parentComponent, getExtraProps, once && !owner);
 	if (isHydrating$1) {
-		locateHydrationNode(shouldConsumeFragmentStart(vnode) ? createFragmentClaim() : void 0);
+		if (isSingleRootHere(isSingleRoot === true)) releaseSharedRange();
+		locateHydrationNode();
 		frag.hydrate();
 	}
 	return frag;
-}
-function shouldConsumeFragmentStart(vnode) {
-	if (vnode.type === Fragment) return false;
-	if (vnode.shapeFlag & 6) return !!vnode.type.__vapor;
-	return true;
 }
 /**
 * Mount VNode in vapor
@@ -19007,6 +19193,7 @@ function renderVDOMSlot(internals, slotsRef, name, props, parentComponent, optio
 	const forwarded = (0, _vue_shared.isForwardedSlot)(flags);
 	let suspense = currentRenderContext.suspense || parentComponent.suspense;
 	const mountParent = currentInstance || parentComponent;
+	ensureSetupBoundary(mountParent);
 	const flattened = isTransitionEnabled && isTransitionChildRoot(insertionParent);
 	const frag = createInteropFragment(EMPTY_BLOCK, null, flattened ? 4224 : 128, insertionParent);
 	const attrsOwner = flattened ? resolveFallthroughOwner(void 0, insertionParent) : void 0;
@@ -19142,7 +19329,7 @@ function renderVDOMSlot(internals, slotsRef, name, props, parentComponent, optio
 			runWithoutHydration(() => place(open.parentNode, open, void 0));
 			return;
 		}
-		if (open && isComment(open, "(")) {
+		if (open && isComment(open, "[!")) {
 			const close = frag.anchor = claimAnchor(locateEndAnchor(open));
 			hydrateSlotFallbackRange({
 				first: open.nextSibling,
@@ -19574,6 +19761,11 @@ function hydrateVNode(vnode, parentComponent, slotScopeIds = null, parentSuspens
 	simpleSetCurrentInstance(null);
 	const nextNode = vdomHydrateNode(node, vnode, parentComponent, parentSuspense, slotScopeIds, false);
 	simpleSetCurrentInstance(prev);
+	const el = vnode.el;
+	if (el && el !== node && /* @__PURE__ */ parentNode(node) !== parent) {
+		updateLastLocatedLogicalChild(parent, node, nextNode ? nextNode.previousSibling : parent.lastChild);
+		replaceComponentUnit(node, el);
+	}
 	if (nextNode) setCurrentHydrationNode(nextNode);
 	else advanceHydrationNode(parent);
 }
@@ -22271,7 +22463,7 @@ function setBlockKey(block, key) {
 //#endregion
 //#region packages/runtime-vapor/src/apiCreateDynamicComponent.ts
 function createDynamicComponent(getter, rawProps, rawSlots, flags = 0, key) {
-	const isSingleRoot = flags & 1 ? true : isInteropEnabled && flags & 32 ? 2 : false;
+	const isSingleRoot = flags & 1 ? true : flags & 64 ? 3 : isInteropEnabled && flags & 32 ? 2 : false;
 	const once = !!(flags & 2);
 	const slotRoot = !!(flags & 4);
 	const ns = flags & 8 ? 1 : flags & 16 ? 2 : void 0;
@@ -22348,7 +22540,7 @@ function getAppContext() {
 }
 function resolveValue(value, appContext, scopeOwner) {
 	if (isBlock(value) || isInteropEnabled && appContext.vdom && isVNode(value)) return value;
-	const resolved = withScopeOwner(scopeOwner, () => resolveDynamicComponent(value));
+	const resolved = resolveDynamicComponent(value, scopeOwner);
 	const type = typeof resolved;
 	if (!resolved || type !== "string" && type !== "object" && type !== "function" && type !== "symbol") {
 		warn(`Invalid dynamic component type: ${String(resolved)} (${type})`);
@@ -22356,13 +22548,12 @@ function resolveValue(value, appContext, scopeOwner) {
 	}
 	return resolved;
 }
-function withScopeOwner(owner, fn) {
-	const prev = setCurrentRenderingInstance(owner);
-	try {
-		return fn();
-	} finally {
-		setCurrentRenderingInstance(prev);
-	}
+/**
+* Resolve the name of a static `<component is="name">`. Slot content runs in
+* the component that renders it, so the name is resolved in the slot owner.
+*/
+function resolveOwnerComponent(name) {
+	return resolveDynamicComponent(name, getScopeOwner());
 }
 //#endregion
 //#region packages/runtime-vapor/src/directives/vShow.ts
@@ -22869,13 +23060,16 @@ function duration(value, fallback) {
 }
 function updateClass(state) {
 	const el = state.el;
-	let value = el.$root ? el.$clsi === void 0 ? state.base : el.$clsi : (0, _vue_shared.hasOwn)(el, "$cls") ? el.$cls || "" : state.base;
+	const hasBinding = (0, _vue_shared.hasOwn)(el, el.$root ? "$clsi" : "$cls");
+	const ownClass = el.$root ? el.$clsi : el.$cls;
+	let value = hasBinding ? ownClass || "" : state.base;
 	if (el.$root && el.$clsi$) value += " " + el.$clsi$;
 	if (el.$hoverCls) value += " " + el.$hoverCls;
 	const transition = el[vtcKey];
 	if (transition) for (const cls of transition) value += " " + cls;
 	value = value.trim();
-	if (el.className !== value) el.className = value;
+	if (!value && hasBinding && ownClass === void 0 && (!el.$root || el.$clsi$ === void 0)) el.removeAttribute("class");
+	else if (el.className !== value) el.className = value;
 	if (!el.$hoverCls && (!transition || !transition.size)) el.$hoverUpdateClass = void 0;
 }
 function clearTimer(state) {
@@ -23939,6 +24133,7 @@ exports.claimAnchor = claimAnchor;
 exports.claimFragmentStart = claimFragmentStart;
 exports.cloneVNode = cloneVNode;
 exports.collectDeferredEnters = collectDeferredEnters;
+exports.collectHydrationElements = collectHydrationElements;
 exports.compatUtils = compatUtils;
 exports.compile = compile;
 exports.computed = computed;
@@ -24043,6 +24238,7 @@ exports.getBlockFirstNode = getBlockFirstNode;
 exports.getComponentName = getComponentName;
 exports.getComponentPublicInstance = getComponentPublicInstance;
 exports.getContainerType = getContainerType;
+exports.getCurrentApp = getCurrentApp;
 exports.getCurrentInstance = getCurrentInstance;
 exports.getCurrentScope = getCurrentScope;
 exports.getCurrentWatcher = getCurrentWatcher;
@@ -24272,6 +24468,7 @@ exports.resolveDynamicComponent = resolveDynamicComponent;
 exports.resolveExternalClass = resolveExternalClass;
 exports.resolveFilter = resolveFilter;
 exports.resolveFragmentAnchor = resolveFragmentAnchor;
+exports.resolveOwnerComponent = resolveOwnerComponent;
 exports.resolvePropValue = resolvePropValue;
 exports.resolveTeleportTarget = resolveTarget;
 exports.resolveTransitionChild = resolveTransitionChild;
@@ -24358,7 +24555,7 @@ exports.useCssModule = useCssModule;
 exports.useCssVars = useCssVars;
 exports.useHost = useHost;
 exports.useId = useId;
-exports.useInstanceOption = useInstanceOption;
+exports.useInstanceInfo = useInstanceInfo;
 exports.useModel = useModel;
 exports.useRecycleState = useRecycleState;
 exports.useSSRContext = useSSRContext;

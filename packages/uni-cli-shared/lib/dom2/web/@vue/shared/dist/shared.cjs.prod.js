@@ -1,5 +1,5 @@
 /**
-  * @vue/shared v3.6.0-rc.16
+  * @vue/shared v3.6.0-rc.17
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -797,14 +797,19 @@ function isVaporBranchStart(data) {
 }
 /**
 * The data of a comment opening a range only a vapor server render emits:
-* `<!--{-->` around the render of a component, or a v-if branch's.
+* `<!--[$-->` around the roots of a component, or a v-if branch's. Like
+* every range, `<!--]-->` closes it.
 */
 function isVaporRangeStart(data) {
-	return data === "{" || isVaporBranchStart(data);
+	return data === "[$" || isVaporBranchStart(data);
 }
-/** The data of the comment closing the range `open` opens. */
-function rangeCloseOf(open) {
-	return open === "(" ? ")" : open === "{" ? "}" : "]";
+/**
+* The data of a comment opening a range a hydration steps over as one, up to
+* its `<!--]-->`: a fragment, a slot fallback (`[!`) or what only a vapor
+* server render opens.
+*/
+function isHydrationRangeStart(data) {
+	return data === "[" || data === "[!" || isVaporRangeStart(data);
 }
 function slotNotifiesBoundary(flags) {
 	return isForwardedSlot(flags) && !(flags & 2);
@@ -828,7 +833,9 @@ const VaporDynamicComponentFlags = {
 	"NS_MATHML": 16,
 	"16": "NS_MATHML",
 	"SLOT_SINGLE_ROOT": 32,
-	"32": "SLOT_SINGLE_ROOT"
+	"32": "SLOT_SINGLE_ROOT",
+	"SINGLE_ROOT_WITH_COMMENTS": 64,
+	"64": "SINGLE_ROOT_WITH_COMMENTS"
 };
 /**
 * `isSingleRoot` of a component creation call for the single root of a slot
@@ -837,7 +844,9 @@ const VaporDynamicComponentFlags = {
 */
 const VaporSingleRoot = {
 	"SLOT": 2,
-	"2": "SLOT"
+	"2": "SLOT",
+	"WITH_COMMENTS": 3,
+	"3": "WITH_COMMENTS"
 };
 //#endregion
 exports.EMPTY_ARR = EMPTY_ARR;
@@ -891,6 +900,7 @@ exports.isFunction = isFunction;
 exports.isGloballyAllowed = isGloballyAllowed;
 exports.isGloballyWhitelisted = isGloballyWhitelisted;
 exports.isHTMLTag = isHTMLTag;
+exports.isHydrationRangeStart = isHydrationRangeStart;
 exports.isIntegerKey = isIntegerKey;
 exports.isKnownHtmlAttr = isKnownHtmlAttr;
 exports.isKnownMathMLAttr = isKnownMathMLAttr;
@@ -927,7 +937,6 @@ exports.normalizeUniText = normalizeUniText;
 exports.objectToString = objectToString;
 exports.parseStringStyle = parseStringStyle;
 exports.propsToAttrMap = propsToAttrMap;
-exports.rangeCloseOf = rangeCloseOf;
 exports.remove = remove;
 exports.shouldSetAsAttr = shouldSetAsAttr;
 exports.slotFlagsText = slotFlagsText;

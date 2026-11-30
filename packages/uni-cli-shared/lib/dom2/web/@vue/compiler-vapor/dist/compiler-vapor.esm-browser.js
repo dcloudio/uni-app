@@ -1,5 +1,5 @@
 /**
-  * @vue/compiler-vapor v3.6.0-rc.16
+  * @vue/compiler-vapor v3.6.0-rc.17
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -19639,6 +19639,7 @@ var TransformContext = class TransformContext {
 			this.isLastEffectiveChild = isLastEffectiveChild;
 			this.isOnRightmostPath = parent.isOnRightmostPath && isLastEffectiveChild;
 			this.isSingleRoot = parent.isSingleRootChild(childInfo);
+			this.hasCommentSibling = this.isSingleRoot && (parent.hasCommentSibling || parent.node.type === 0 && hasCommentRootChild(parent.node.children));
 			this.isSlotRoot = parent.isSlotRootChild(childInfo);
 		} else {
 			this.root = this;
@@ -19659,6 +19660,7 @@ var TransformContext = class TransformContext {
 			this.isLastEffectiveChild = true;
 			this.isOnRightmostPath = true;
 			this.isSingleRoot = false;
+			this.hasCommentSibling = false;
 			this.isSlotRoot = false;
 		}
 		this.template = "";
@@ -19891,6 +19893,9 @@ function hasSingleRootChild(children) {
 		} else if (!hasEncounteredIf || !isElseChild(child)) isSingleIfBlock = false;
 	}
 	return nonCommentChildren === 1 || isSingleIfBlock;
+}
+function hasCommentRootChild(children) {
+	return children[0].type === 3 || children[children.length - 1].type === 3;
 }
 function isComponentChild(child) {
 	return child.type === 1 && child.tagType === 1;
@@ -21798,7 +21803,7 @@ function genCreateComponent(operation, context) {
 			", "
 		], ...slotDeclarations) : [],
 		`const n${operation.id} = `,
-		genCall(isRuntimeDynamicComponent ? helper("createDynamicComponent") : operation.useCreateElement ? helper("createPlainElement") : useAssetComponentHelper ? helper("createAssetComponent") : operation.asset ? helper("createComponentWithFallback") : helper("createComponent"), tag, rawProps, rawSlots, isRuntimeDynamicComponent ? dynamicComponentFlags : root && (root === true ? "true" : genFlags(root, ["SLOT"])), isRuntimeDynamicComponent ? operation.key && [
+		genCall(isRuntimeDynamicComponent ? helper("createDynamicComponent") : operation.useCreateElement ? helper("createPlainElement") : useAssetComponentHelper ? helper("createAssetComponent") : operation.asset ? helper("createComponentWithFallback") : helper("createComponent"), tag, rawProps, rawSlots, isRuntimeDynamicComponent ? dynamicComponentFlags : root && (root === true ? "true" : genFlags(root, [root === 2 ? "SLOT" : "WITH_COMMENTS"])), isRuntimeDynamicComponent ? operation.key && [
 			"() => (",
 			genExpression(operation.key, context),
 			")"
@@ -21807,7 +21812,7 @@ function genCreateComponent(operation, context) {
 	function genTag() {
 		if (operation.useCreateElement) return JSON.stringify(operation.tag);
 		else if (operation.dynamic) {
-			if (operation.dynamic.isStatic) return genCall(helper("resolveDynamicComponent"), genExpression(operation.dynamic, context));
+			if (operation.dynamic.isStatic) return genCall(helper("resolveOwnerComponent"), genExpression(operation.dynamic, context));
 			else return [
 				"() => (",
 				genExpression(operation.dynamic, context),
@@ -21834,6 +21839,9 @@ function genDynamicComponentFlags(root, once, slotRoot, ns) {
 	if (root === true) {
 		flags |= 1;
 		names.push("SINGLE_ROOT");
+	} else if (root === 3) {
+		flags |= 64;
+		names.push("SINGLE_ROOT_WITH_COMMENTS");
 	} else if (root) {
 		flags |= 32;
 		names.push("SLOT_SINGLE_ROOT");
@@ -23234,7 +23242,7 @@ const transformElement = (node, context) => {
 		const staticKey = dynamicComponentKeys.has(node) ? void 0 : resolveStaticKey(node, context, isComponent);
 		const propsResult = buildProps(node, context, isComponent, isDynamicComponent, getEffectOrder);
 		const singleRoot = context.isSingleRoot;
-		if (isComponent) transformComponentElement(node, propsResult, staticKey, singleRoot || context.isSlotRoot && !useCreateElement && 2, context, isDynamicComponent, useCreateElement);
+		if (isComponent) transformComponentElement(node, propsResult, staticKey, context.hasCommentSibling ? 3 : singleRoot || context.isSlotRoot && !useCreateElement && 2, context, isDynamicComponent, useCreateElement);
 		else {
 			var _context$options$tran, _context$options;
 			(_context$options$tran = (_context$options = context.options).transformElementProps) === null || _context$options$tran === void 0 || _context$options$tran.call(_context$options, propsResult, node, context, getEffectOrder);
@@ -25109,6 +25117,23 @@ const transformVMemo = (node, context) => {
 	if (memo) context.options.onWarn(createVaporCompilerError(101, memo.loc));
 };
 //#endregion
+//#region packages/compiler-vapor/src/transforms/ignoreSideEffectTags.ts
+const ignoreSideEffectTags = (node, context) => {
+	if (node.type !== 0 && node.type !== 1) return;
+	const { children } = node;
+	for (let i = 0; i < children.length; i++) {
+		const child = children[i];
+		if (child.type === 1 && child.tagType === 0 && (child.tag === "script" || child.tag === "style") && !findDir$1(child, /^(?:if|else-if|else|for)$/, true)) {
+			context.options.onError(createDOMCompilerError(64, child.loc));
+			children.splice(i, 1);
+			const prev = children[i - 1];
+			const next = children[i];
+			if (prev && next && prev.type === 2 && next.type === 2) children.splice(i - 1, 2, extend({}, prev, { content: prev.content + next.content }));
+			i--;
+		}
+	}
+};
+//#endregion
 //#region packages/compiler-vapor/src/compile.ts
 function compile(source, options = {}) {
 	const resolvedOptions = extend({}, options);
@@ -25132,6 +25157,7 @@ function getBaseTransformPreset() {
 		transformVOnce,
 		transformVIf,
 		transformVFor,
+		ignoreSideEffectTags,
 		transformKey,
 		transformVMemo,
 		transformSlotOutlet,
