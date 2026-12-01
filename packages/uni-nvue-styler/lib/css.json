@@ -3345,6 +3345,7 @@
       },
       "unixTags": [
         "view",
+        "text",
         "scroll-view",
         "list-view",
         "list-item",
