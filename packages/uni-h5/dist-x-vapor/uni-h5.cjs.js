@@ -11332,6 +11332,7 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
     max: { default: 100, type: Number },
     step: { default: 1, type: Number },
     value: { default: 0, type: Number },
+    modelValue: { default: null, type: [Number, null] },
     disabled: { type: Boolean, default: false },
     showValue: { type: Boolean, default: false },
     activeColor: { default: "", type: null },
@@ -11344,7 +11345,7 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
     trackActiveClass: { default: "", type: null },
     thumbClass: { default: "", type: null }
   },
-  emits: ["change", "changing"],
+  emits: ["update:modelValue", "update:value", "change", "changing"],
   setup(__props, { expose: __expose, emit: __emit }) {
     const emit2 = __emit;
     const attrs2 = Vue.useAttrs();
@@ -11383,9 +11384,11 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
         }
       }
     });
-    props2.value;
-    const currentValue = Vue.ref(props2.value);
+    const propValue = Vue.computed(() => props2.modelValue ?? props2.value);
+    const initialValue = propValue.value;
+    const currentValue = Vue.ref(initialValue);
     const isDragging = Vue.ref(false);
+    let hasPendingValue = false;
     let trackTravelWidth = 0;
     let trackLeft = 0;
     let rafId = 0;
@@ -11483,6 +11486,19 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
       const fillScale = Math.max(0, Math.min(1, percentage));
       applyVisualPosition(percentage, fillScale);
     }
+    function emitModelValue(value) {
+      emit2("update:modelValue", value);
+      emit2("update:value", value);
+    }
+    function updateModelValue(newValue) {
+      const previousValue = currentValue.value;
+      renderVisuals(newValue);
+      const value = currentValue.value;
+      if (value != previousValue) {
+        emitModelValue(value);
+      }
+      return value;
+    }
     function cacheTrackGeometry(clientX, clientY) {
       trackTravelWidth = 0;
       trackLeft = 0;
@@ -11533,6 +11549,7 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
         resetInteractionState();
         return;
       }
+      const previousValue = currentValue.value;
       if (_activeStatus != -1) {
         const element = thumbRef.value;
         if (element != null && element.ownerDocument.activeElement === pointerStartFocus)
@@ -11544,6 +11561,8 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
       const value = currentValue.value;
       const changed = lastValue !== value;
       resetInteractionState();
+      if (previousValue != value)
+        emitModelValue(value);
       if (changed)
         emit2("change", new UniSliderChangeEvent(value));
     }
@@ -11582,8 +11601,8 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
           const newValue = calculateValue(pointerClientX);
           if (newValue === currentValue.value)
             return;
-          renderVisuals(newValue);
-          emit2("changing", new UniSliderChangeEvent(currentValue.value));
+          const value = updateModelValue(newValue);
+          emit2("changing", new UniSliderChangeEvent(value));
         });
         rafId = frameId;
       }
@@ -11699,10 +11718,24 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
       newValue = Math.max(min, Math.min(newValue, effectiveMax.value));
       if (newValue === currentValue.value)
         return;
-      renderVisuals(newValue);
-      emit2("change", new UniSliderChangeEvent(currentValue.value));
+      const value = updateModelValue(newValue);
+      emit2("change", new UniSliderChangeEvent(value));
     }
     renderVisuals(currentValue.value);
+    Vue.watch(propValue, (newValue) => {
+      if (isDragging.value) {
+        hasPendingValue = true;
+        return;
+      }
+      hasPendingValue = false;
+      renderVisuals(newValue);
+    });
+    Vue.watch(isDragging, (dragging) => {
+      if (!dragging && hasPendingValue) {
+        hasPendingValue = false;
+        renderVisuals(propValue.value);
+      }
+    });
     __expose({
       renderVisuals,
       getCurrentValue: () => currentValue.value

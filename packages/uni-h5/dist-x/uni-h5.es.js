@@ -18143,6 +18143,9 @@ const props$e = {
     type: [Number, String],
     default: 0
   },
+  modelValue: {
+    type: [Number, String]
+  },
   step: {
     type: [Number, String],
     default: 1
@@ -18187,7 +18190,7 @@ const props$e = {
   }
 };
 const getValuePercentage = (value, min, max) => {
-  return 100 * (value - min) / (max - min) + "%";
+  return max > min ? 100 * (value - min) / (max - min) + "%" : "0%";
 };
 class UniSliderElement extends UniElement2 {
   constructor() {
@@ -18206,7 +18209,7 @@ class UniSliderElement extends UniElement2 {
   }
   set value(value) {
     this.htmlSlider.value = value.toString();
-    this.updateValue(value);
+    this.updateValue(this.value);
   }
   reset() {
     this.value = this._initialValue;
@@ -18228,7 +18231,7 @@ class UniSliderElement extends UniElement2 {
 const indexX$2 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Slider",
   props: props$e,
-  emits: ["changing", "change"],
+  emits: ["changing", "change", "update:modelValue", "update:value"],
   rootElement: {
     name: "uni-slider",
     class: UniSliderElement
@@ -18239,18 +18242,29 @@ const indexX$2 = /* @__PURE__ */ defineBuiltInComponent({
     const sliderRef = ref(null);
     const sliderValueRef = ref(null);
     let uniSliderElement;
-    watch(() => props2.value, (val) => {
-      uniSliderElement.value = Number(val);
+    const propValue = computed(() => props2.modelValue ?? props2.value);
+    let lastValue = Number(propValue.value);
+    watch(propValue, (val) => {
+      lastValue = Number(val);
+      if (uniSliderElement)
+        uniSliderElement.value = lastValue;
     });
     const trigger = useCustomEvent(sliderRef, emit2);
+    const updateModelValue = (value) => {
+      if (value === lastValue)
+        return;
+      lastValue = value;
+      emit2("update:modelValue", value);
+      emit2("update:value", value);
+    };
     const state2 = useSliderState(props2);
     const {
       _onInput,
       _onChange
-    } = useSliderLoader(props2, sliderRef, trigger);
+    } = useSliderLoader(props2, sliderRef, trigger, updateModelValue);
     onMounted(() => {
       uniSliderElement = sliderRef.value;
-      uniSliderElement._initialValue = props2.value;
+      uniSliderElement._initialValue = Number(propValue.value);
       uniSliderElement.init();
       uniSliderElement.attachVmProps(props2);
     });
@@ -18288,7 +18302,7 @@ const indexX$2 = /* @__PURE__ */ defineBuiltInComponent({
         "min": props2.min,
         "max": props2.max,
         "step": props2.step,
-        "value": props2.value,
+        "value": propValue.value,
         "disabled": !!props2.disabled,
         "onInput": withWebEvent(_onInput),
         "onChange": withWebEvent(_onChange)
@@ -18323,13 +18337,14 @@ function useSliderState(props2) {
     } : void 0
   };
 }
-function useSliderLoader(props2, sliderRef, trigger) {
+function useSliderLoader(props2, sliderRef, trigger, updateModelValue) {
   const _onInput = (event) => {
     if (props2.disabled) {
       return;
     }
     const valueNumber = Number(event.target.value);
     sliderRef.value.updateValue(valueNumber);
+    updateModelValue(valueNumber);
     trigger("changing", event, {
       value: valueNumber
     });
@@ -18340,6 +18355,7 @@ function useSliderLoader(props2, sliderRef, trigger) {
     }
     const valueNumber = Number(event.target.value);
     sliderRef.value.updateValue(valueNumber);
+    updateModelValue(valueNumber);
     trigger("change", event, {
       value: valueNumber
     });
@@ -18349,6 +18365,7 @@ function useSliderLoader(props2, sliderRef, trigger) {
     const field = {
       reset: () => {
         sliderRef.value.reset();
+        updateModelValue(sliderRef.value.value);
       },
       submit: () => {
         const data = ["", null];

@@ -8128,6 +8128,9 @@ const props$c = {
     type: [Number, String],
     default: 0
   },
+  modelValue: {
+    type: [Number, String]
+  },
   step: {
     type: [Number, String],
     default: 1
@@ -8174,22 +8177,30 @@ const props$c = {
 const indexX$2 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Slider",
   props: props$c,
-  emits: ["changing", "change"],
+  emits: ["changing", "change", "update:modelValue", "update:value"],
   setup(props2, {
     emit: emit2
   }) {
     const sliderRef = vue.ref(null);
     const sliderValueRef = vue.ref(null);
-    let uniSliderElement;
-    vue.watch(() => props2.value, (val) => {
-      uniSliderElement.value = Number(val);
+    const propValue = vue.computed(() => props2.modelValue ?? props2.value);
+    let lastValue = Number(propValue.value);
+    vue.watch(propValue, (val) => {
+      lastValue = Number(val);
     });
     const trigger = useCustomEvent(sliderRef, emit2);
+    const updateModelValue = (value) => {
+      if (value === lastValue)
+        return;
+      lastValue = value;
+      emit2("update:modelValue", value);
+      emit2("update:value", value);
+    };
     const state = useSliderState(props2);
     const {
       _onInput,
       _onChange
-    } = useSliderLoader(props2, sliderRef, trigger);
+    } = useSliderLoader(props2, sliderRef, trigger, updateModelValue);
     return () => {
       const {
         setTrackBgColor,
@@ -8224,7 +8235,7 @@ const indexX$2 = /* @__PURE__ */ defineBuiltInComponent({
         "min": props2.min,
         "max": props2.max,
         "step": props2.step,
-        "value": props2.value,
+        "value": propValue.value,
         "disabled": !!props2.disabled,
         "onInput": withWebEvent(_onInput),
         "onChange": withWebEvent(_onChange)
@@ -8259,13 +8270,14 @@ function useSliderState(props2) {
     } : void 0
   };
 }
-function useSliderLoader(props2, sliderRef, trigger) {
+function useSliderLoader(props2, sliderRef, trigger, updateModelValue) {
   const _onInput = (event) => {
     if (props2.disabled) {
       return;
     }
     const valueNumber = Number(event.target.value);
     sliderRef.value.updateValue(valueNumber);
+    updateModelValue(valueNumber);
     trigger("changing", event, {
       value: valueNumber
     });
@@ -8276,6 +8288,7 @@ function useSliderLoader(props2, sliderRef, trigger) {
     }
     const valueNumber = Number(event.target.value);
     sliderRef.value.updateValue(valueNumber);
+    updateModelValue(valueNumber);
     trigger("change", event, {
       value: valueNumber
     });
@@ -8285,6 +8298,7 @@ function useSliderLoader(props2, sliderRef, trigger) {
     const field = {
       reset: () => {
         sliderRef.value.reset();
+        updateModelValue(sliderRef.value.value);
       },
       submit: () => {
         const data = ["", null];

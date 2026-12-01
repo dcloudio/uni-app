@@ -15599,6 +15599,9 @@ const props$j = {
     type: [Number, String],
     default: 0
   },
+  modelValue: {
+    type: [Number, String]
+  },
   step: {
     type: [Number, String],
     default: 1
@@ -15634,29 +15637,34 @@ const props$j = {
 const index$k = /* @__PURE__ */ defineBuiltInComponent({
   name: "Slider",
   props: props$j,
-  emits: ["changing", "change"],
+  emits: ["changing", "change", "update:modelValue", "update:value"],
   setup(props2, {
     emit: emit2
   }) {
     const sliderRef = ref(null);
     const sliderValueRef = ref(null);
     const sliderHandleRef = ref(null);
-    const sliderValue = ref(Number(props2.value));
+    const propValue = computed(() => props2.modelValue ?? props2.value);
+    const sliderValue = ref(Number(propValue.value));
     if (sliderValue.value < Number(props2.min)) {
       sliderValue.value = Number(props2.min);
     }
     if (sliderValue.value > Number(props2.max)) {
       sliderValue.value = Number(props2.max);
     }
-    watch(() => props2.value, (val) => {
-      sliderValue.value = Number(val);
+    watch(propValue, (val) => {
+      sliderValue.value = Math.max(Number(props2.min), Math.min(Number(props2.max), Number(val)));
     });
     const trigger = useCustomEvent(sliderRef, emit2);
+    const updateModelValue = (value) => {
+      emit2("update:modelValue", value);
+      emit2("update:value", value);
+    };
     const state2 = useSliderState(props2, sliderValue);
     const {
       _onClick,
       _onTrack
-    } = useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger);
+    } = useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger, updateModelValue);
     onMounted(() => {
       useTouchtrack(sliderHandleRef.value, _onTrack);
     });
@@ -15699,7 +15707,7 @@ const index$k = /* @__PURE__ */ defineBuiltInComponent({
 const getValueWidth = (value, min, max) => {
   max = Number(max);
   min = Number(min);
-  return 100 * (value - min) / (max - min) + "%";
+  return max > min ? 100 * (value - min) / (max - min) + "%" : "0%";
 };
 function useSliderState(props2, sliderValue) {
   const _getValueWidth = () => {
@@ -15722,7 +15730,7 @@ function useSliderState(props2, sliderValue) {
     }, props2.blockColor)
   };
 }
-function useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger) {
+function useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger, updateModelValue) {
   const truthStep = computed(() => {
     const step = Number(props2.step);
     if (isNaN(step)) {
@@ -15743,6 +15751,7 @@ function useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger
     return Math.round((value - min) / step) * step + min;
   };
   const _onUserChangedValue = (e2) => {
+    const previousValue = sliderValue.value;
     const max = Number(props2.max);
     const min = Number(props2.min);
     const sliderRightBox = sliderValueRef.value;
@@ -15755,6 +15764,9 @@ function useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger
     const proportion = (e2.x - boxLeft) / offsetWidth;
     const stepDecimal = (truthStep.value + "").split(".")[1];
     sliderValue.value = parseFloat(_filterValue(min, truthStep.value, lerp(min, max, proportion)).toFixed(stepDecimal ? stepDecimal.length : 0));
+    if (sliderValue.value !== previousValue) {
+      updateModelValue(sliderValue.value);
+    }
   };
   const _onTrack = (e2) => {
     if (!props2.disabled) {
@@ -15770,7 +15782,13 @@ function useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger
   const uniForm = inject(uniFormKey, false);
   if (!!uniForm) {
     const field = {
-      reset: () => sliderValue.value = Number(props2.min),
+      reset: () => {
+        const value = Number(props2.min);
+        if (sliderValue.value !== value) {
+          sliderValue.value = value;
+          updateModelValue(value);
+        }
+      },
       submit: () => {
         const data = ["", null];
         if (props2.name !== "") {
