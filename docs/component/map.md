@@ -23,7 +23,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4
 |高德		|√	|√		  |√	  |插件 1.5.0+（仅 Vapor）|
 |Google	|√	|x			|x		|x			|
 
-App标准基座里地图是腾讯地图，如需高德地图版本，请在插件市场单独安装，需要自定义基座运行：[官方高德地图插件](https://ext.dcloud.net.cn/plugin?id=25947)。该插件基于独立的 `<amap>` 组件实现。Android平台自`1.4.0`起，本节列出的属性、事件和上下文 API 与内置 map 组件的功能对齐；iOS平台自`1.3.0`起功能对齐；Harmony 平台自`1.5.0`起支持，仅限 Vapor（bytecode）模式。详见[高德地图插件功能差异](#amap)。
+App标准基座里地图是腾讯地图，如需高德地图版本，请在插件市场单独安装，需要自定义基座运行：[官方高德地图插件](https://ext.dcloud.net.cn/plugin?id=25947)。高德地图使用 `<amap>` 组件，内置腾讯地图使用`<map>` 组件。Android平台自`1.4.0`起，本节列出的属性、事件和上下文 API 与内置 map 组件的功能对齐；iOS平台自`1.3.0`起功能对齐；Harmony 平台自`1.5.0`起支持，仅限 Vapor（bytecode）模式。详见[高德地图插件功能差异](#amap)。
 
 除了内置支持的图商，还可以在插件市场寻找更多地图解决方案：
 1. [插件市场的三方地图插件](https://ext.dcloud.net.cn/search?q=%E5%9C%B0%E5%9B%BE&orderBy=Relevance&uni-appx=1)
@@ -1058,7 +1058,7 @@ app平台目前还没有可视化界面，采用摇树机制，即调用地图�
 
 ### 高德地图@amap
 
-App平台的高德地图由插件市场 [官方高德地图插件 uni-map-amap](https://ext.dcloud.net.cn/plugin?id=25947) 提供，基于独立的 `<amap>` 组件实现，需要自定义基座运行，支持 Android、iOS 平台，自插件 `1.5.0` 起支持 Harmony（仅 Vapor）。
+App平台的高德地图由插件市场 [官方高德地图插件 uni-map-amap](https://ext.dcloud.net.cn/plugin?id=25947) 提供，使用 `<amap>` 组件，内置腾讯地图使用`<map>` 组件，需要自定义基座运行，支持 Android、iOS 平台，自插件 `1.5.0` 起支持 Harmony（仅 Vapor）。
 
 Harmony 平台要求 HBuilderX 5.34 及以上、HarmonyOS API 20 及以上，仅支持 Vapor（bytecode）模式。
 
