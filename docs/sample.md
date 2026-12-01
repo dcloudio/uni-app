@@ -247,7 +247,6 @@ uni-app x 的组件和API，大多是uvue、uts开发的。和开发者做的uts
 - 好多星：[iOS](https://apps.apple.com/cn/app/%E5%A5%BD%E5%A4%9A%E6%98%9F/id6835492802?uo=4)
 - WEBGOAT：[iOS](https://apps.apple.com/cn/app/webgoat/id6828775445?uo=4)
 - 寻景地图：[iOS](https://apps.apple.com/cn/app/%E5%AF%BB%E6%99%AF%E5%9C%B0%E5%9B%BE/id6836574028?uo=4)
-- 染发膏秤 Hair Color Scale：[iOS](https://apps.apple.com/cn/app/%E6%9F%93%E5%8F%91%E8%86%8F%E7%A7%A4-hair-color-scale/id1566895618?uo=4)
 - 智云平台：[iOS](https://apps.apple.com/us/app/%E6%99%BA%E6%8E%A7%E5%B9%B3%E5%8F%B0-%E4%BC%97%E6%99%BA%E7%A7%91%E6%8A%80/id6838189947?uo=4)、[鸿蒙](https://appgallery.huawei.com/app/detail?id=com.smartgen.zypt)
 
 
