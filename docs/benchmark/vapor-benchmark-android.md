@@ -207,8 +207,16 @@ adb shell cmd package compile -m speed -f io.dcloud.test4050
 
 `uni-app x 蒸汽模式`，可以在HBuilderX 5.23以上版本编译运行（注意选用release方式运行，或者发行为正式包安装）。
 
-也可以直接安装`hello uni-app x`示例应用：
-![](https://web-ext-storage.dcloud.net.cn/uni-app-x/hello-uniappx-qrcode.png)
+你也可以不编译uni-app x，直接下载[hello uni-app x示例](https://hellouniappx.dcloud.net.cn)体验：
+<div>
+	<a
+		href="https://hellouniappx.dcloud.net.cn" target="_blank"
+		style="display: flex; align-items: center;flex-direction: column;margin: 0 5px 20px;width:160px;"
+	>
+		<img src="https://web-ext-storage.dcloud.net.cn/uni-app-x/hello-uniappx-qrcode.png" width="160" loading="lazy" />
+		<b>hello uni-app x</b>
+	</a>
+</div>
 
 安装 `hello uni-app x` 后，点击右下角模板 -> 顶部有 view和text性能测试。
 
