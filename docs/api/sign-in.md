@@ -144,7 +144,7 @@ uni-app x从4.25起，开放了provider自接入机制，让三方SDK可以以[p
 export interface UniOAuthWeixinProvider extends UniOAuthProvider{}
 ```
 
-第二步，在app-android或者app-ios的index.uts中实现接口，代码如下
+第二步，在app-android、app-ios 或者 app-harmony 的index.uts中实现接口，代码如下
 
 ```ts
 import { UniOAuthProvider } from '../interface.uts'
