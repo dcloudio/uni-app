@@ -486,7 +486,9 @@ function createResolveVendorChunkFn(inputDir: string) {
         const matchSubPackages = new Set(
           subPackages.filter((subPackagePath) =>
             moduleInfo.importers.some((importer) =>
-              importer.startsWith(inputDir + '/' + subPackagePath)
+              normalizePath(importer).startsWith(
+                inputDir + '/' + subPackagePath
+              )
             )
           )
         )
