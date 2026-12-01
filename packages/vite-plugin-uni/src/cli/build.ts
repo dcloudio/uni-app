@@ -16,6 +16,19 @@ export async function buildByVite(inlineConfig: InlineConfig) {
   return import('vite').then(({ build }) => build(inlineConfig))
 }
 
+function onBuildEvent(
+  watcher: RollupWatcher,
+  callback: (event: RollupWatcherEvent) => void
+) {
+  watcher.on('event', async (event) => {
+    // 每一路构建都先收尾，不能依赖 Vue/nvue 聚合后是否转发完成通知。
+    if (event.code === 'BUNDLE_END' || event.code === 'ERROR') {
+      await event.result?.close()
+    }
+    return callback(event)
+  })
+}
+
 export async function build(
   options: CliOptions,
   callback?: (event: RollupWatcherEvent) => void,
@@ -36,7 +49,7 @@ export async function build(
   }
   const watcher = await buildByVite(addConfigFile(config))
   if (callback && typeof watcher === 'object' && 'on' in watcher) {
-    watcher.on('event', callback)
+    onBuildEvent(watcher, callback)
   }
 }
 
@@ -204,8 +217,10 @@ class AppWatcher {
     this._callback = callback
   }
   setFirstWatcher(firstWatcher: RollupWatcher) {
-    firstWatcher.on('event', (event) => {
+    onBuildEvent(firstWatcher, (event) => {
       if (event.code === 'BUNDLE_START') {
+        // 任一路重新构建后，必须等待该路再次成功，才能通知项目完成。
+        this._firstEnd = false
         this._bundleFirstStart(event)
       } else if (event.code === 'BUNDLE_END') {
         this._bundleFirstEnd(event)
@@ -215,8 +230,9 @@ class AppWatcher {
     })
   }
   setSecondWatcher(secondWatcher: RollupWatcher) {
-    secondWatcher.on('event', (event) => {
+    onBuildEvent(secondWatcher, (event) => {
       if (event.code === 'BUNDLE_START') {
+        this._secondEnd = false
         this._bundleSecondStart(event)
       } else if (event.code === 'BUNDLE_END') {
         this._bundleSecondEnd(event)

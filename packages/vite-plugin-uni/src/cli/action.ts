@@ -7,6 +7,7 @@ import {
   APP_CONFIG_SERVICE,
   APP_SERVICE_FILENAME,
   M,
+  hasUTSPluginCompileErrors,
   isInHBuilderX,
   isNormalCompileTarget,
   isUniAppXAndroid,
@@ -15,6 +16,7 @@ import {
   isUniAppXVapor,
   output,
   runByHBuilderX,
+  setUTSPluginErrorHandler,
 } from '@dcloudio/uni-cli-shared'
 import type { CliOptions } from '.'
 import { build, buildSSR } from './build'
@@ -46,6 +48,7 @@ export async function runDev(options: CliOptions & ServerOptions) {
   if (process.env.UNI_MINIMIZE === 'true') {
     ;(options as BuildOptions).minify = true
   }
+  setUTSPluginErrorHandler()
   initEnv('dev', options)
   if (isUniAppXAndroidNative()) {
     return runUVueAndroidDev(options)
@@ -63,6 +66,17 @@ export async function runDev(options: CliOptions & ServerOptions) {
       initEasycom()
       let isFirstStart = true
       let isFirstEnd = true
+      if (
+        isNormalCompileTarget() &&
+        (process.env.UNI_UTS_PLATFORM === 'app-android' ||
+          process.env.UNI_UTS_PLATFORM === 'app-ios') &&
+        !(isUniAppXAndroid() && !isUniAppXVapor())
+      ) {
+        setUTSPluginErrorHandler((error) => {
+          // 首次项目编译成功前统一汇总，之后的热更新失败直接中断。
+          if (!isFirstEnd) throw error
+        })
+      }
       let showCompileProgress = false
       let needsFullSyncAfterError = false
       const isVaporApp =
@@ -96,7 +110,6 @@ export async function runDev(options: CliOptions & ServerOptions) {
           }
           output('log', M['dev.watching.start'])
         } else if (event.code === 'BUNDLE_END') {
-          event.result.close()
           const recoveringFromError = needsFullSyncAfterError
           needsFullSyncAfterError = false
           const cppChanged =
@@ -125,7 +138,15 @@ export async function runDev(options: CliOptions & ServerOptions) {
               }
             }
             isFirstEnd = false
-            output('log', M['dev.watching.end'])
+            output(
+              'log',
+              hasUTSPluginCompileErrors()
+                ? M['dev.watching.end'].replace(
+                    'Build complete.',
+                    'Build complete. UTS plugin compilation completed with errors.'
+                  )
+                : M['dev.watching.end']
+            )
             showRunPrompt(options.platform as PLATFORM)
             printStartupDuration(createLogger(options.logLevel), false)
             if (process.env.UNI_UTS_ERRORS) {
@@ -297,6 +318,7 @@ export async function runDev(options: CliOptions & ServerOptions) {
 }
 
 export async function runBuild(options: CliOptions & BuildOptions) {
+  setUTSPluginErrorHandler()
   initEnv('build', options)
   if (isUniAppXAndroidNative()) {
     return runUVueAndroidBuild(options)

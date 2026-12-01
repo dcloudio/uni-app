@@ -775,14 +775,19 @@ export async function compile(
               console.error(`error: ` + res.msg)
             }
           }
+          if (res.type === 'kotlin' && res.code && res.msg) {
+            console.error(res.msg)
+          }
+          if (useProxyCodeV2 && res.uts_bridge) {
+            code =
+              (await genProxyCodeV2(
+                res.uts_bridge,
+                pluginDir,
+                proxyCodeOptions
+              )) ?? ''
+          }
           if (isSuccess) {
             if (useProxyCodeV2 && res.uts_bridge) {
-              code =
-                (await genProxyCodeV2(
-                  res.uts_bridge,
-                  pluginDir,
-                  proxyCodeOptions
-                )) ?? ''
               saveCachedUtssdkJs(pluginRelativeDir, cacheDir, utsPlatform, code)
             }
             // 生成缓存文件
