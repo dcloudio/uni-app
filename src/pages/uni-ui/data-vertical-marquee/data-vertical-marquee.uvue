@@ -87,7 +87,7 @@
 			ref="cloudMarquee"
 			collection="opendb-notice"
 			field="data as text, _id as value"
-			where=""
+			where="is_del == false"
 			orderby="update_time desc"
 			:page-size="20"
 			:interval="3000"

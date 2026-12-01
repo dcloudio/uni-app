@@ -8,7 +8,7 @@ describe('interceptor', () => {
   let page
   beforeEach(async () => {
     page = await program.reLaunch(PAGE_PATH)
-    await page.waitFor('view')
+    await page.waitFor('text')
   })
 
   if (!isMP) {
@@ -66,7 +66,7 @@ describe('interceptor', () => {
 
   it('addInterceptor navigateTo api', async () => {
     page = await program.reLaunch(PAGE_PATH)
-    await page.waitFor('view')
+    await page.waitFor('text')
     await page.callMethod('addInterceptor')
     await page.callMethod('navigateTo')
     await page.waitFor(500)
@@ -78,7 +78,7 @@ describe('interceptor', () => {
 
   it('removeInterceptor', async () => {
     page = await program.reLaunch(PAGE_PATH)
-    await page.waitFor('view')
+    await page.waitFor('text')
     await page.callMethod('addInterceptor')
     await page.callMethod('removeInterceptor')
     await page.callMethod('navigateTo')

@@ -14,13 +14,14 @@
 			"description": "ID，系统自动生成"
 		},
 		"data": {
-			"bsonType": "string",
-			"description": "内容数据",
-			"label": "内容数据",
-			"maxLength": 32,
-			"errorMessage": {
-				"maxLength": "{label}不能大于{maxLength}个字符"
-			}
+		  "bsonType": "string",
+		  "description": "内容数据",
+		  "label": "内容数据"
+		},
+		"is_del": {
+		  "bsonType": "bool",
+		  "description": "是否删除，false 表示公告有效，true 表示公告已删除",
+		  "defaultValue": false
 		},
 		"view_count": {
 			"bsonType": "int",

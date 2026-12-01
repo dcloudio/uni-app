@@ -79,8 +79,9 @@ Android、iOS 和 Harmony 使用不同类型的 Key，需要分别在高德开�
 
 ## 与内置 map 组件的功能差异
 
-内置 map 组件由腾讯地图提供，在 App 平台 Android / iOS / Harmony 能力对齐。本插件基于高德地图实现，支持 Android、iOS 和 Harmony（仅 Vapor），差异如下。
+内置 map 组件基于腾讯地图实现，使用 map 标签名称，在 App 平台 Android / iOS / Harmony 能力对齐。本插件基于高德地图实现，使用 amap 标签名称，支持 Android、iOS 和 Harmony（仅 Vapor）。 差异如下。
 
+ 
 ### 属性差异
 
 | 属性               | 腾讯地图 | 本插件高德 Android | 本插件高德 iOS | 本插件高德 Harmony |
@@ -165,7 +166,7 @@ Android、iOS 和 Harmony 使用不同类型的 Key，需要分别在高德开�
 无实际动画时可能立即返回；取消或失败的回调行为沿用各端现有实现。`moveToLocation`、`includePoints` 的成功回调也不保证相机动画已经完成；需要稳定视野时，等待本次 `regionchange` 的 `end` 并留出绘制时间。目标与当前相机状态相同时，SDK 可能不产生新的视野变化事件。
 
 ## 注意事项
-
+- 内置map组件基于腾讯地图实现，使用 map 标签名称爬；该插件基于高德地图实现，使用 amap 标签名称。
 - API Key 配置错误或与应用包名、Bundle Identifier 不匹配时，地图可能无法通过鉴权。
 - 上架应用前，请根据实际业务完善隐私政策和权限用途说明。
 - Android、iOS 与 Harmony 的 API Key 不能混用。

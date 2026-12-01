@@ -345,7 +345,7 @@ function onKeydown(event : KeyboardEvent) : void {
   width: 0px; /* full时高亮星的初始宽度 */
 }
 .active-color {
-  color: #ffca3e; /* 点亮颜色 */
+  color: var(--uni-system-yellow,#ffca3e); /* 点亮颜色 */
 }
 /* #ifdef WEB */
 .rate-interactive {

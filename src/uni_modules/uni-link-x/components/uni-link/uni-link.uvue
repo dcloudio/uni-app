@@ -290,6 +290,10 @@
 </script>
 
 <style>
+	.uni-link__anchor {
+	  align-self: flex-start;
+		padding: 1px;
+	}
   /* #ifdef WEB */
   .uni-link__anchor {
     cursor: pointer;
@@ -297,8 +301,10 @@
   }
 
   .uni-link__anchor:focus {
-    outline: 1px solid #007aff;
-    outline-offset: 2px;
+    /* 使用负 outline-offset 将焦点环画在盒子内部：
+       外层 view 默认 overflow: hidden，盒外描边会被整圈裁剪导致看不到焦点框 */
+    outline: 1px solid var(--uni-primary-color, #496bec);
+    outline-offset: -1px;
   }
   /* #endif */
 </style>

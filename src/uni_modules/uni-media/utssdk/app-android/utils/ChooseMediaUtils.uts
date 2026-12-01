@@ -11,6 +11,7 @@ import {
 import { getMediaInfo, getOrientation, getVideoMetadata } from "./MediaUtils.uts"
 import { uniChooseImage, uniChooseVideo } from "./ChooseImageUtils.uts"
 import { getUniActivity } from "io.dcloud.uts.android";
+import Activity from 'android.app.Activity';
 import Intent from 'android.content.Intent';
 import File from 'java.io.File';
 import MediaStore from 'android.provider.MediaStore';
@@ -128,7 +129,7 @@ function openCameraForImage(option : ChooseImageOptions, compressed : boolean) {
 		takeCameraFunction = (requestCode : Int, resultCode : Int, data ?: Intent) => {
 			if (cameraCode == requestCode) {
 				UTSAndroid.offAppActivityResult(takeCameraFunction!)
-				if (resultCode == -1) {
+				if (resultCode == Activity.RESULT_OK) {
 					if (picFile.exists()) {
 						// 图片裁切， 宽高都存在，且都大于0
 						if (option.crop != null && option.crop!.height != null && option.crop!.width != null && option.crop!.height! > 0 && option.crop!.width > 0) {
@@ -169,7 +170,8 @@ function openCameraForImage(option : ChooseImageOptions, compressed : boolean) {
 						option.complete?.(error)
 					}
 				} else {
-					let error = new MediaErrorImpl(1101008, UniError_ChooseImage);
+					const errorCode = resultCode == Activity.RESULT_CANCELED ? 1101001 : 1101008;
+					let error = new MediaErrorImpl(errorCode, UniError_ChooseImage);
 					option.fail?.(error)
 					option.complete?.(error)
 				}
@@ -313,7 +315,7 @@ function openCameraForVideo(option : ChooseVideoOptions, compressed : boolean) {
 		takeVideoFunction = (requestCode : Int, resultCode : Int, data ?: Intent) => {
 			if (cameraCode == requestCode) {
 				UTSAndroid.offAppActivityResult(takeVideoFunction!)
-				if (resultCode == -1) {
+				if (resultCode == Activity.RESULT_OK) {
 					if (picFile.exists()) {
 						if (compressed) {
 							let outPath = (mediaCachePath + System.currentTimeMillis() + ".mp4")
@@ -340,7 +342,8 @@ function openCameraForVideo(option : ChooseVideoOptions, compressed : boolean) {
 						option.complete?.(error)
 					}
 				} else {
-					let error = new MediaErrorImpl(1101008, UniError_ChooseVideo);
+					const errorCode = resultCode == Activity.RESULT_CANCELED ? 1101001 : 1101008;
+					let error = new MediaErrorImpl(errorCode, UniError_ChooseVideo);
 					option.fail?.(error)
 					option.complete?.(error)
 				}

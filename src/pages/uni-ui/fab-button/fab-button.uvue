@@ -3,176 +3,179 @@
 	<uni-fab-button></uni-fab-button>
 	<text class="uni-h4">自定义fab样式</text>
 	<uni-fab-button class="custom-class"></uni-fab-button>
-	<text class="uni-h4">自定义plus样式</text>
+	<!-- <text class="uni-h4">自定义plus样式</text>
 	<uni-fab-button plus-class="custom-plus-class"></uni-fab-button>
 	<text class="uni-h4">自定义fab和plus样式，变成一个16px的纯+</text>
-	<uni-fab-button class="transparent" plus-class="black-plus"></uni-fab-button>
-	<text class="uni-h4">可移动uni-fab-button</text>
-	<view class="move-fab-placeholder">
-		<view id="move-fab" class="move-fab" @touchstart="onTouchStart" @touchmove="onTouchMove" @touchend="updateMoveData" @touchcancel="updateMoveData">
-			<uni-fab-button></uni-fab-button>
-		</view>
+	<uni-fab-button class="transparent" plus-class="black-plus"></uni-fab-button> -->
+	<text class="uni-h4">右下角uni-fab-button是否可移动</text>
+	<view class="uni-row">
+		<switch :checked="data.moveable" @change="changeMoveable"></switch>
 	</view>
+	<text style="padding-top: 400px;">占位以触发页面滚动</text>
 	<view
-		class="right-bottom"
-		:class="rightBottomFabPressed ? 'fab-pressed' : ''"
-		@touchstart="rightBottomFabPressed = true"
-		@touchend="rightBottomFabPressed = false"
-		@touchcancel="rightBottomFabPressed = false">
-		<uni-fab-button @click="handleClick"></uni-fab-button>
+		id="move-fab"
+		class="move-fab"
+		<!-- #ifdef WEB -->
+		@pointerdown="onPointerDown"
+		<!-- #endif -->
+		<!-- #ifndef WEB -->
+		@touchstart="onTouchStart"
+		@touchmove="onTouchMove"
+		@touchend="onTouchEnd"
+		@touchcancel="onTouchEnd"
+		<!-- #endif -->
+	>
+		<!-- Transform位置的时候容易和组件内置的hover-class中Transform缩放产生冲突，所以外面挂了一层父容器专门处理位移 -->
+		<uni-fab-button id="floating-button" @click="handleClick"></uni-fab-button>
 	</view>
 </template>
 
 <script setup lang="ts">
-	type Data = {
-		dx : number
-		dy : number
-		left : number
-		top : number
+	const data = reactive({ moveable: false, clickCount: 0 })
+	let changeMoveable = () => {
+		data.moveable = !data.moveable
+	}
+	let dragging = false
+	let dragElement : UniElement | null = null
+	let startX = 0
+	let startY = 0
+	let moveX = 0
+	let moveY = 0
+
+	function beginDrag(element : UniElement, clientX : number, clientY : number) {
+		dragElement = element
+		startX = clientX
+		startY = clientY
+		dragging = true
 	}
 
-	const data = reactive<Data>({
-		dx: 0,
-		dy: 0,
-		left: 15,
-		top: 47
-	})
-	let sx = 0
-	let sy = 0
-	let mx = 0
-	let my = 0
-	let baseLeft = 15
-	let baseTop = 47
-	const rightBottomFabPressed = ref(false)
+	function moveFabBy(delta : { x : number, y : number }) {
+		if (!data.moveable) return
+		const element = dragElement ?? uni.getElementById('move-fab')
+		if (element == null) return
+		moveX += delta.x
+		moveY += delta.y
+		element.style.setProperty('transform', 'translate(' + moveX + 'px, ' + moveY + 'px)')
+	}
+
+	function moveTo(clientX : number, clientY : number) {
+		moveFabBy({ x: clientX - startX, y: clientY - startY })
+		startX = clientX
+		startY = clientY
+	}
+
+	function endDrag() {
+		dragging = false
+		dragElement = null
+	}
+
+	// #ifdef WEB
+	function onPointerDown(event : PointerEvent) {
+		if (data.moveable != true) {
+			return
+		}
+		if (event.isPrimary != true || event.button != 0) {
+			return
+		}
+		event.preventDefault()
+		event.stopPropagation()
+		beginDrag(event.currentTarget as UniElement, event.clientX, event.clientY)
+		document.addEventListener('pointermove', onPointerMove)
+		document.addEventListener('pointerup', onPointerUp)
+		document.addEventListener('pointercancel', onPointerUp)
+	}
+
+	function onPointerMove(event : PointerEvent) {
+		if (dragging != true || !event.isPrimary || event.buttons != 1) {
+			return
+		}
+		const container = dragElement as HTMLElement
+		if (!container.hasPointerCapture(event.pointerId)) {
+			if (Math.hypot(event.clientX - startX, event.clientY - startY) < 5) {
+				return
+			}
+			// 拖动后让外层接收松手事件，避免触发按钮点击。
+			container.setPointerCapture(event.pointerId)
+		}
+		event.preventDefault()
+		moveTo(event.clientX, event.clientY)
+	}
+
+	function onPointerUp(_event : PointerEvent) {
+		if (data.moveable != true) {
+			return
+		}
+		document.removeEventListener('pointermove', onPointerMove)
+		document.removeEventListener('pointerup', onPointerUp)
+		document.removeEventListener('pointercancel', onPointerUp)
+		endDrag()
+	}
+	// #endif
+
+	// #ifndef WEB
+	function onTouchStart(event : UniTouchEvent) {
+		if (data.moveable != true) {
+			return
+		}
+		const touch = event.touches[0]
+		beginDrag(event.currentTarget as UniElement, touch.clientX, touch.clientY)
+	}
+
+	function onTouchMove(event : UniTouchEvent) {
+		if (dragging != true) {
+			return
+		}
+		event.preventDefault()
+		const touch = event.touches[0]
+		moveTo(touch.clientX, touch.clientY)
+	}
+
+	function onTouchEnd(_event : UniTouchEvent) {
+		if (data.moveable != true) {
+			return
+		}
+		endDrag()
+	}
+	// #endif
 
 	function handleClick() {
+		data.clickCount++
 		uni.showToast({
 			title: '点击了右下角的fab',
 			icon: 'none'
 		})
 	}
-
-	function updateMoveData() {
-		data.left = baseLeft + mx
-		data.top = baseTop + my
-		data.dx = mx
-		data.dy = my
-	}
-
-	function updateMovePos(element : UniElement) {
-		element.style.setProperty('position', 'fixed')
-		element.style.setProperty('left', baseLeft + 'px')
-		element.style.setProperty('top', baseTop + 'px')
-		element.style.setProperty('transform', 'translate(' + mx + 'px,' + my + 'px)')
-	}
-
-	function onTouchStart(e : UniTouchEvent) {
-		sx = e.touches[0].clientX
-		sy = e.touches[0].clientY
-		updateMovePos(e.currentTarget as UniElement)
-	}
-
-	function onTouchMove(e : UniTouchEvent) {
-		mx = e.touches[0].clientX - sx + mx
-		my = e.touches[0].clientY - sy + my
-		sx = e.touches[0].clientX
-		sy = e.touches[0].clientY
-		updateMovePos(e.currentTarget as UniElement)
-	}
-
-	onReady(() => {
-		uni.createSelectorQuery()
-			.select('.move-fab-placeholder')
-			.boundingClientRect((rect) => {
-				if (rect != null) {
-					const nodeInfo = rect as NodeInfo
-					baseLeft = nodeInfo.left != null ? nodeInfo.left : baseLeft
-					baseTop = nodeInfo.top != null ? nodeInfo.top : baseTop
-					data.left = baseLeft
-					data.top = baseTop
-				}
-			})
-			.exec()
-	})
-
-	defineExpose({
-		data
-	})
+	defineExpose({ data, changeMoveable, moveFabBy })
 </script>
 
 <style>
-	page {
-		padding: 15px 15px 0px 15px;
-		--text-color: #333333;
-	}
-
-	@media (prefers-color-scheme: dark) {
-		page {
-			--text-color: #ffffff;
-		}
-	}
-
-	.uni-h4 {
-		color: var(--text-color, #333333);
-	}
-
 	.custom-class {
 		background-color: green;
-		width: 20px;
-		height: 20px;
+		width: 32px;
+		height: 32px;
+		font-size: 16px;
+		line-height: 32px;
 	}
-
-	.custom-plus-class {
-		background-color: brown;
-		width: 80%;
-		height: 5px;
-		border-radius: 0px;
+	/* #ifdef WEB */
+	.custom-class:hover {
+		background-color: oklch(from green calc(l + 0.05) c h);
 	}
+	/* #endif */
 
-	.transparent {
-		width: 16px;
-		height: 16px;
-		background-color: transparent;
-		box-shadow: none;
-	}
-
-	.black-plus {
-		background-color: black;
-		width: 100%;
-		height: 2px;
-		border-radius: 0px;
-	}
-
-	.move-fab-placeholder {
-		width: 56px;
-		height: 56px;
-	}
-
+	/* 可拖动按钮：始终悬浮，不占文档流；拖动只在此基础上叠加 transform 位移 */
 	.move-fab {
-		width: 56px;
-		height: 56px;
-		align-items: center;
-		justify-content: center;
-	}
-
-	.right-bottom {
 		position: fixed;
-		right: 38px;
-		bottom: 38px;
-		width: 56px;
-		height: 56px;
+		right: 32px;
+		bottom: 48px;
 		align-items: center;
 		justify-content: center;
-		opacity: 1;
-		transform: scale(1);
-		transform-origin: center center;
-		transition-property: transform, opacity;
-		transition-duration: 140ms;
-		transition-timing-function: cubic-bezier(0.2, 0, 0.2, 1);
+		/* 浮在页面其它内容之上，避免被后绘制的兄弟节点挡住导致再次按不到 */
+		z-index: 10;
+		/* #ifdef WEB */
+		touch-action: none;
+		cursor: grab;
+		user-select: none;
+		/* #endif */
 	}
 
-	.fab-pressed {
-		opacity: 0.9;
-		transform: scale(0.95);
-	}
 </style>

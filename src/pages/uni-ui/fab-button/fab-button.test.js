@@ -5,105 +5,44 @@ describe('fab-button', () => {
 
 	beforeEach(async () => {
 		page = await program.reLaunch(PAGE_PATH)
-		await page.waitFor('view')
+		await page.waitFor('#move-fab')
 	})
 
 	it('fab-button snapshot', async () => {
-		const image = await program.screenshot({
-			fullPage: true,
-		})
+		const image = await program.screenshot({ fullPage: true })
 		expect(image).toSaveImageSnapshot()
 	})
 
-	it('fab-button movable example swipe', async () => {
-		await page.waitFor(500)
+	it('moves only when enabled and accepts clicks before and after moving', async () => {
+		const fab = await page.$('#move-fab')
+		const component = await page.$('#floating-button')
+		const button = component.tagName === 'component' ? await component.$('.fab') : component
+		const delta = { x: -80, y: -60 }
 
-		const startLeft = await page.data('data.left')
-		const startTop = await page.data('data.top')
-		const startX = startLeft + 22
-		const startY = startTop + 22
-		const endX = startX + 80
-		const endY = startY + 60
-		const el = await page.$('#move-fab')
-		await el.touchstart({
-			touches: [
-				{
-					identifier: 1,
-					pageX: startX,
-					pageY: startY,
-					clientX: startX,
-					clientY: startY,
-					screenX: startX,
-					screenY: startY,
-				},
-			],
-			changedTouches: [
-				{
-					identifier: 1,
-					pageX: startX,
-					pageY: startY,
-					clientX: startX,
-					clientY: startY,
-					screenX: startX,
-					screenY: startY,
-				},
-			],
-		})
-		await page.waitFor(100)
-		await el.touchmove({
-			touches: [
-				{
-					identifier: 1,
-					pageX: endX,
-					pageY: endY,
-					clientX: endX,
-					clientY: endY,
-					screenX: endX,
-					screenY: endY,
-				},
-			],
-			changedTouches: [
-				{
-					identifier: 1,
-					pageX: endX,
-					pageY: endY,
-					clientX: endX,
-					clientY: endY,
-					screenX: endX,
-					screenY: endY,
-				},
-			],
-		})
-		await page.waitFor(100)
-		await el.touchend({
-			touches: [
-				{
-					identifier: 1,
-					pageX: endX,
-					pageY: endY,
-					clientX: endX,
-					clientY: endY,
-					screenX: endX,
-					screenY: endY,
-				},
-			],
-			changedTouches: [
-				{
-					identifier: 1,
-					pageX: endX,
-					pageY: endY,
-					clientX: endX,
-					clientY: endY,
-					screenX: endX,
-					screenY: endY,
-				},
-			],
-		})
+		expect(await page.data('data.moveable')).toBe(false)
+		await button.tap()
+		await page.waitFor(async () => (await page.data('data.clickCount')) === 1)
 
-		await page.waitFor(100)
-		const endLeft = await page.data('data.left')
-		const endTop = await page.data('data.top')
-		expect(Math.abs(endLeft - (startLeft + 80))).toBeLessThanOrEqual(2)
-		expect(Math.abs(endTop - (startTop + 60))).toBeLessThanOrEqual(2)
+		async function checkMove(enabled) {
+			const before = await fab.offset()
+			await page.callMethod('moveFabBy', delta)
+			await page.waitFor(async () => {
+				const after = await fab.offset()
+				return Math.abs(after.left - before.left - (enabled ? delta.x : 0)) <= 2 &&
+					Math.abs(after.top - before.top - (enabled ? delta.y : 0)) <= 2
+			})
+			expect(await page.data('data.clickCount')).toBe(1)
+		}
+
+		await checkMove(false)
+		await page.callMethod('changeMoveable')
+		await page.waitFor(async () => (await page.data('data.moveable')) === true)
+		await checkMove(true)
+		await page.callMethod('changeMoveable')
+		await page.waitFor(async () => (await page.data('data.moveable')) === false)
+		await checkMove(false)
+
+		await button.tap()
+		await page.waitFor(async () => (await page.data('data.clickCount')) === 2)
 	})
 })

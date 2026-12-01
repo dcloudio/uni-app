@@ -636,18 +636,18 @@
 
 	/* #ifdef WEB */
 	.uni-field-focus {
-		border-color: var(--uni-system-blue,#496bec);
+		border-color: var(--uni-primary-color,#496bec);
 	}
 	.uni-easyinput__icon {
 		cursor: pointer;
 		outline: none;
 	}
 	.uni-easyinput__icon:focus-visible {
-		outline: 2px solid var(--uni-system-blue,#496bec);
+		outline: 2px solid var(--uni-primary-color,#496bec);
 		outline-offset: 1px;
 	}
 	/* #endif */
 	.uni-easyinput__icon--focused {
-		color: var(--uni-system-blue,#496bec);
+		color: var(--uni-primary-color,#496bec);
 	}
 </style>

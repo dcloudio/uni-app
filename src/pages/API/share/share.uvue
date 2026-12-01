@@ -51,7 +51,7 @@
     </view>
 
     <view class="uni-padding-wrap uni-common-mt">
-      <button type="primary" @click="share">分享</button>
+      <button type="primary" :disabled="sharePending" @click="share">分享</button>
     </view>
 </template>
 
@@ -80,6 +80,26 @@
   const title = ref('share')
   const shareContent = ref('uni-app x 可以分享内容到微信了！')
   const imageURL = ref<string | null>(null)
+  const sharePending = ref(false)
+  let shareSequence = 0
+  let loadingRequestId : number | null = null
+  let shareLoadingPage : any | null = null
+
+  function hideShareLoading(requestId : number) {
+    if (loadingRequestId != requestId) return
+    const loadingPage = shareLoadingPage
+    loadingRequestId = null
+    shareLoadingPage = null
+    sharePending.value = false
+    if (loadingPage != null) {
+      uni.hideLoading({ loadingPage })
+    }
+  }
+
+  onShow(() => {
+    // 微信未返回业务回调时，页面重新显示也需要主动恢复交互状态。
+    if (loadingRequestId != null) hideShareLoading(loadingRequestId!)
+  })
 
   function chooseImage() {
     uni.chooseImage({
@@ -98,6 +118,7 @@
   }
 
   function share() {
+    if (sharePending.value) return
     if (type.value == 5) {
       if (scene.value != 'WXSceneSession') {
         uni.showToast({ title: '小程序仅支持聊天分享', icon: 'none' })
@@ -108,10 +129,14 @@
         return
       }
     }
-    uni.showLoading({
-      title: "正在分享......"
+    shareSequence = shareSequence + 1
+    const requestId = shareSequence
+    loadingRequestId = requestId
+    sharePending.value = true
+    shareLoadingPage = uni.showLoading({
+      title: '正在分享...'
     })
-    console.log('scene.value: ', scene.value);
+    console.log('[SHARE] call, requestId:', requestId, 'scene:', scene.value, 'type:', type.value)
     uni.share({
       provider: 'weixin',
       title: '微信分享',
@@ -128,16 +153,20 @@
         webUrl: miniProgramWebURL.value.trim()
       } : null,
       success(res) {
-        uni.hideLoading()
-        uni.showToast({
-          title: '分享成功'
-        })
+        console.log('[SHARE] success, requestId:', requestId)
+        if (requestId != shareSequence) return
+        hideShareLoading(requestId)
+        uni.showToast({ title: '分享成功' })
       },
       fail(e) {
-        uni.hideLoading()
-        uni.showToast({
-          title: e.errMsg
-        })
+        console.log('[SHARE] fail, requestId:', requestId, 'errCode:', e.errCode, 'errMsg:', e.errMsg)
+        if (requestId != shareSequence) return
+        hideShareLoading(requestId)
+        uni.showToast({ title: e.errMsg, icon: 'none' })
+      },
+      complete() {
+        console.log('[SHARE] complete, requestId:', requestId)
+        hideShareLoading(requestId)
       }
     })
   }

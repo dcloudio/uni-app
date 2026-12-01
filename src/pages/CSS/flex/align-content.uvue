@@ -158,6 +158,28 @@
       </view>
 
       <view class="uni-common-mt">
+        <text class="uni-title-text">text 组件</text>
+
+        <text class="uni-subtitle-text">align-content: flex-start</text>
+        <view class="demo-box">
+          <text class="text-box align-content-flex-start">普通文本</text>
+          <text class="text-box align-content-flex-start" flatten>拍平文本</text>
+        </view>
+
+        <text class="uni-subtitle-text">align-content: center</text>
+        <view class="demo-box">
+          <text class="text-box align-content-center">普通文本</text>
+          <text class="text-box align-content-center" flatten>拍平文本</text>
+        </view>
+
+        <text class="uni-subtitle-text">align-content: flex-end</text>
+        <view class="demo-box">
+          <text class="text-box align-content-flex-end">普通文本</text>
+          <text class="text-box align-content-flex-end" flatten>拍平文本</text>
+        </view>
+      </view>
+
+      <view class="uni-common-mt">
         <text class="uni-title-text">setProperty 设置与 getPropertyValue 获取</text>
       </view>
 
@@ -297,6 +319,26 @@
   .common-box{
     flex-direction: row;
     justify-content: space-around;
+  }
+
+  .text-box {
+    flex: 1;
+    height: 64px;
+    margin: 0 10px;
+    background-color: var(--list-background-color, #ffffff);
+    text-align: center;
+  }
+
+  .align-content-flex-start {
+    align-content: flex-start;
+  }
+
+  .align-content-center {
+    align-content: center;
+  }
+
+  .align-content-flex-end {
+    align-content: flex-end;
   }
 
   .test-box {

@@ -34,19 +34,14 @@
           </view>
         </view>
       </slot>
-      <view v-if="dataPicker.loading && !isOpened" class="selected-loading">
+      <view v-if="dataPicker.loading && !isOpened" class="uni-field-loading">
         <slot name="picker-loading" :loading="dataPicker.loading">
           <loading></loading>
         </slot>
       </view>
     </view>
     <!-- 弹层挂到页面根节点，避免祖先 overflow/transform/层叠上下文裁剪或破坏 fixed 与锚点定位 -->
-    <!-- #ifdef WEB -->
-    <teleport v-if="isOpened" to="body">
-    <!-- #endif -->
-    <!-- #ifndef WEB -->
     <teleport v-if="isOpened" to="page">
-    <!-- #endif -->
     <!-- 宽屏为下拉浮层，不铺设全屏遮罩，避免拦截页面滚动；改由外部点击监听关闭 -->
     <view ref="coverRef" class="uni-data-tree-mask" :class="[maskClassValue, active ? 'uni-data-tree-mask-active' : '']" v-if="isOpened && !isWide" @click="handleClose"></view>
     <view ref="dialogRef" class="uni-data-tree-dialog"

@@ -1,4 +1,17 @@
 <template>
+	<!-- #ifdef uniVersion>=5.36 -->
+	<text class="uni-fab-text fab" hover-class="uni-fab-button-press" hover-stay-time="100"
+	<!-- #ifdef MP -->
+	@click="handleClick"
+	<!-- #endif -->
+	<!-- #ifdef WEB -->
+	:tabindex="'0'"
+	@keydown="onKeydown"
+	<!-- #endif -->
+	>{{`\uE650`}}</text>
+	<!-- #endif -->
+
+	<!-- #ifdef uniVersion<5.36 -->
 	<view
 		style="align-items: center; justify-content: center;"
 		class="fab"
@@ -18,6 +31,7 @@
 		<view flatten class="plus" :class="plusClass" style="position: absolute;transform: rotate(90deg);"></view>
 		<!-- #endif -->
 	</view>
+	<!-- #endif -->
 </template>
 <script lang="ts" setup>
   /**
@@ -36,6 +50,7 @@
    *   "web": {"unixVer": "5.07"}
    * }
    */
+	// #ifdef uniVersion<5.36
 	defineOptions({
 		externalClasses: ['plus-class']
 	})
@@ -58,28 +73,14 @@
 		 */
 		plusClass: { type: String, default: "" }
 	})
-	const emit = defineEmits<{
-		/**
-		 * @description 点击事件，参数为事件对象，类型为 UniPointerEvent
-		 * @uniPlatform {
-		 *   "app": {
-		 *     "android": {"unixVaporVer": "5.21"},
-		 *     "ios": {"unixVaporVer": "5.11"},
-		 *     "harmony": {"unixVaporVer": "5.07"}
-		 *   },
-		 *   "mp": {
-		 *     "weixin": {"unixVer": "5.07"},
-		 *     "alipay": {"unixVer": "5.31"}
-		 *   },
-		 *   "web": {"unixVer": "5.07"}
-		 * }
-		 */
-		click: [event: UniPointerEvent]
-	}>()
+	// #endif
 
-	const handleClick = (event: UniPointerEvent) => {
+	// #ifdef MP
+	const emit = defineEmits<{ click: [event: UniPointerEvent] }>()
+	function handleClick(event : UniPointerEvent) {
 		emit('click', event)
 	}
+	// #endif
 
 	// #ifdef WEB
 	const onKeydown = (event : KeyboardEvent) : void => {
@@ -93,22 +94,38 @@
 	// #endif
 </script>
 <style>
+	.uni-fab-text {
+		font-family: uni-icon;
+		font-size: 22px;
+		font-weight: 900;
+		transform: rotate(45deg);
+		/* rotate: 45deg; */
+		color: #fff;
+		/* #ifdef APP */
+		line-height: 44px;
+		/* #endif */
+		align-content: center;
+		text-align: center;
+	}
 	.fab {
-		position: relative;
 		width: 44px;
 		height: 44px;
-		background-color: #007AFF;
+		background-color: var(--uni-primary-color,#007AFF);
 		border-radius: 50%;
 		box-shadow: 0 1px 5px 2px rgba(0, 0, 0, .3);
+		margin: 6px;
 		/* #ifdef WEB */
 		cursor: pointer;
 		outline: none;
 		/* #endif */
 	}
+	.uni-fab-button-press{
+		transform: rotate(45deg) scale(0.98);
+	}
 
 	/* #ifdef WEB */
 	.fab:hover {
-		background-color: #1a85ff;
+		background-color: oklch(from var(--uni-primary-color) calc(l + 0.05) c h);
 	}
 
 	.fab:focus-visible {
@@ -117,6 +134,7 @@
 	}
 	/* #endif */
 
+	/* #ifdef uniVersion<5.36 */
 	.plus {
 		background-color: white;
 		border-radius: 2px; 	/* 给加号边缘一点圆角 */
@@ -165,5 +183,6 @@
 		transform: rotate(90deg);
 		pointer-events: none;
 	}
+	/* #endif */
 	/* #endif */
 </style>

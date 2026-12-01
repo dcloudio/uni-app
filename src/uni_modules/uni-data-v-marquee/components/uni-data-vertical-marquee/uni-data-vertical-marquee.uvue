@@ -350,9 +350,9 @@ function runFallbackQuery() : void {
   let db: any = hasJQL
     ? uniCloud.databaseForJQL().collection(props.collection)
     : uniCloud.database().collection(props.collection)
-  if (props.field !== '') db = db.field(props.field)
   const whereValue: any = props.where
   if (whereValue !== '' && whereValue != null) db = db.where(whereValue)
+  if (props.field !== '') db = db.field(props.field)
   if (props.orderby !== '') db = db.orderBy(props.orderby)
   db.limit(props.pageSize).get().then((res : any) => {
     fallbackDatacom.loading = false

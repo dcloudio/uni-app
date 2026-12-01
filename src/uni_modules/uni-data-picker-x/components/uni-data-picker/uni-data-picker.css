@@ -4,6 +4,7 @@
 
 .uni-data-tree-input {
   position: relative;
+  min-width: 60px;
 }
 
 .uni-down-arrow-iconfont{
@@ -41,7 +42,7 @@
 	color: var(--uni-disabled-text,rgba(60, 60, 67, 0.3));
 }
 
-.selected-loading {
+.uni-field-loading {
   display: flex;
   justify-content: center;
   position: absolute;
@@ -49,6 +50,7 @@
   top: 0;
   right: 0;
   bottom: 0;
+  padding-left: 4px;
 }
 
 .error-text {
@@ -85,11 +87,14 @@
 	font-size: 14px;
 }
 
+.arrow-area {
+  margin-left: auto;
+}
+
 /* #ifdef uniVersion<5.36 */
 .arrow-area {
   position: relative;
   padding: 0 12px;
-  margin-left: auto;
   justify-content: center;
   transform: rotate(-45deg);
   transform-origin: center;
@@ -216,7 +221,7 @@
 }
 
 .uni-data-tree-input:not(.uni-field-disabled):focus .uni-field-default {
-  border-color: var(--uni-system-blue);
+  border-color: var(--uni-primary-color);
   /* box-shadow: 0 0 0 3px rgba(41, 121, 255, 0.24); */
 }
 
@@ -272,8 +277,8 @@
 }
 /* #endif */
 
+/* #ifdef uniVersion <5.41 */
 @media (prefers-color-scheme: dark) {
-  /* #ifdef uniVersion <5.41 */
   .input-value {
     background-color: #2c2c2c;
     border-color: rgba(255, 255, 255, 0.18);
@@ -312,9 +317,11 @@
   .dialog-close-plus {
     background-color: #cccccc;
   }
-  /* #endif */
+}
+/* #endif */
 
-  /* #ifdef WEB */
+/* #ifdef WEB */
+@media (prefers-color-scheme: dark) {
   .uni-data-tree-input:focus .input-value {
     border-color: #91caff;
   }
@@ -322,8 +329,8 @@
   .dialog-close:focus .dialog-close-plus {
     background-color: #91caff;
   }
-  /* #endif */
 }
+/* #endif */
 
 /* #ifdef WEB */
 /* Web 宽屏下拉浮层的暗黑配色 */

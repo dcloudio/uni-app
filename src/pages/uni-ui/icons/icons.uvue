@@ -10,10 +10,8 @@
 	</view>
 
 	<view v-for="(group, groupIndex) in iconGroups" :key="group.title" class="icon-section">
-		<view class="section-header">
-			<text class="uni-h4">{{ group.title }}</text>
-			<text class="section-description">{{ group.description }}</text>
-		</view>
+		<text class="uni-h4">{{ group.title }}</text>
+		<text class="uni-info">{{ group.description }}</text>
 		<view class="icon-content">
 			<view
 				v-for="(item, index) in group.icons"
@@ -74,17 +72,6 @@
 
 	const activeIndex = ref(-1)
 	const checked = ref(false)
-	const isDarkMode = computed(() : boolean => state.isDarkMode)
-
-	const syncNavigationBar = () : void => {
-		// #ifdef APP
-		const dark = isDarkMode.value
-		uni.setNavigationBarColor({
-			frontColor: dark ? '#ffffff' : '#000000',
-			backgroundColor: dark ? '#1a1a1a' : '#efeff4'
-		})
-		// #endif
-	}
 
 	const change = (event : UniSwitchChangeEvent) => {
 		checked.value = event.detail.value
@@ -120,9 +107,6 @@
 	}
 	// #endif
 
-	watch(isDarkMode, syncNavigationBar, { immediate: true })
-	onShow(syncNavigationBar)
-
 	defineExpose({
 		activeIndex,
 		checked
@@ -130,17 +114,10 @@
 </script>
 
 <style>
-	page {
-		--list-background-color: #ffffff;
-		--text-color: #333333;
-		padding: 12px 16px 24px;
-		box-sizing: border-box;
-	}
 
 	.intro-text {
 		font-size: 14px;
 		line-height: 22px;
-		color: var(--text-color, #333333);
 	}
 
 	.display-toolbar {
@@ -152,7 +129,7 @@
 
 	.display-toolbar-title {
 		font-size: 14px;
-		color: var(--text-color, #333333);
+		color: var(--uni-secondary-text, #333333);
 	}
 
 	.display-mode {
@@ -163,8 +140,7 @@
 	.display-mode-text {
 		margin-right: 8px;
 		font-size: 13px;
-		color: var(--text-color, #333333);
-		opacity: 0.65;
+		color: var(--uni-secondary-text, #333333);
 	}
 
 	.display-mode-switch {
@@ -175,18 +151,6 @@
 		margin-top: 24px;
 	}
 
-	.section-header {
-		align-items: flex-start;
-	}
-
-	.section-description {
-		margin-top: 4px;
-		font-size: 13px;
-		line-height: 19px;
-		color: var(--text-color, #333333);
-		opacity: 0.65;
-	}
-
 	.icon-content {
 		margin-top: 8px;
 		flex-direction: row;
@@ -195,7 +159,7 @@
 	}
 
 	.icon-item {
-		width: 25%;
+		width: 100px;
 		padding: 12px 4px 10px;
 		box-sizing: border-box;
 		flex-direction: column;
@@ -217,13 +181,6 @@
 		word-break: break-all;
 	}
 
-	@media (min-width: 768px) {
-		page {
-			max-width: 920px;
-			margin-left: auto;
-			margin-right: auto;
-		}
-	}
 	/* #endif */
 
 	.icon-label {
@@ -232,7 +189,7 @@
 		font-size: 12px;
 		line-height: 16px;
 		text-align: center;
-		color: var(--text-color, #333333);
+		/* color: var(--text-color, #333333); */
 		opacity: 0.65;
 	}
 
@@ -248,9 +205,9 @@
 		text-align: center;
 		align-self: center;
 		flex-shrink: 0;
-		color: var(--text-color, #333333);
+		/* color: var(--text-color, #333333); */
 		font-size: 30px;
-		opacity: 0.65;
+		/* opacity: 0.65; */
 	}
 
 	.icon-glyph-active {
@@ -258,10 +215,4 @@
 		opacity: 1;
 	}
 
-	@media (prefers-color-scheme: dark) {
-		page {
-			--list-background-color: #2d2d2d;
-			--text-color: #ffffff;
-		}
-	}
 </style>

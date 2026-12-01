@@ -1,6 +1,10 @@
 <script setup lang="ts">
   type DataType = {
     sliderValue: number;
+    sliderModelValue: number;
+    sliderModelChangeValue: number;
+    sliderModelChangeCount: number;
+    sliderModelChangeSource: string;
     sliderBlockSize: number;
     sliderBackgroundColor: string;
     sliderActiveColor: string;
@@ -21,6 +25,10 @@
   // 使用reactive避免ref数据在自动化测试中无法访问
   const data = reactive({
     sliderValue: 50,
+    sliderModelValue: 50,
+    sliderModelChangeValue: -1,
+    sliderModelChangeCount: 0,
+    sliderModelChangeSource: '',
     sliderBlockSize: 20,
     sliderBackgroundColor: "#000000",
     sliderActiveColor: "#FFCC33",
@@ -41,6 +49,12 @@
 
   const sliderChange = (e: UniSliderChangeEvent) => {
     console.log("value 发生变化：" + e.detail.value);
+  }
+
+  const sliderModelChange = (e: UniSliderChangeEvent, id: string) => {
+    data.sliderModelChangeValue = e.detail.value;
+    data.sliderModelChangeCount++;
+    data.sliderModelChangeSource = id;
   }
 
   const slider_click = () => {
@@ -125,8 +139,44 @@
     data.valueColor = value;
   }
 
+  // #ifdef WEB
+  function getSliderModelTapPointForTest({ id, value }: { id: string; value: number }) {
+    const slider = document.getElementById(id)
+    if (slider == null) throw new Error('未找到 slider：' + id)
+    slider.scrollIntoView({ block: 'center', behavior: 'instant' })
+    const rect = slider.getBoundingClientRect()
+    return {
+      x: Math.round(rect.left + rect.width * value / 100),
+      y: Math.round(rect.top + rect.height / 2)
+    }
+  }
+  // #endif
+
+  // #ifdef APP
+  const sliderModelScrollTarget = ref('')
+
+  async function scrollToSliderModelForTest(id: string) {
+    sliderModelScrollTarget.value = ''
+    await nextTick()
+    sliderModelScrollTarget.value = id
+  }
+
+  function getSliderModelRectForTest(id: string) {
+    const rect = uni.getElementById(id)?.getBoundingClientRect()
+    if (rect == null) return null
+    return { left: rect.left, top: rect.top, width: rect.width, height: rect.height }
+  }
+  // #endif
+
   defineExpose({
-    data
+    data,
+    // #ifdef WEB
+    getSliderModelTapPointForTest,
+    // #endif
+    // #ifdef APP
+    scrollToSliderModelForTest,
+    getSliderModelRectForTest,
+    // #endif
   })
 </script>
 
@@ -140,7 +190,11 @@
       @changing="slider_changing" style="width: 90%;margin-left: 10px;"></slider>
   </view>
 
-  <scroll-view style="flex: 1">
+  <scroll-view style="flex: 1"
+    <!-- #ifdef APP -->
+    :scroll-into-view="sliderModelScrollTarget"
+    <!-- #endif -->
+  >
     <view class="content">
       <page-head title="组件属性"></page-head>
       <boolean-data :value="false" title="是否显示当前 value" @change="change_show_value_boolean"></boolean-data>
@@ -204,6 +258,22 @@
       <view>
         <slider :show-value="true" backgroundColor="rgba(32,32,32,0.5)" valueColor="#555" track-class="dark-track" thumb-class="dark-thumb"/>
       </view>
+
+      <!-- #ifndef MP -->
+      <view>
+        <page-head title="双向绑定"></page-head>
+        <view class="uni-title">v-model</view>
+        <slider id="slider-v-model" v-model="data.sliderModelValue" :show-value="true" @change="sliderModelChange($event, 'slider-v-model')" />
+        <view class="uni-title">v-model:value</view>
+        <slider id="slider-v-model-value" v-model:value="data.sliderModelValue" :show-value="true" @change="sliderModelChange($event, 'slider-v-model-value')" />
+        <text>当前绑定值：<text id="slider-model-value">{{ data.sliderModelValue }}</text></text>
+        <view class="uni-row uni-common-mt uni-common-mb">
+          <button size="mini" @click="data.sliderModelValue = 0">设为 0</button>
+          <button size="mini" @click="data.sliderModelValue = 50">设为 50</button>
+          <button size="mini" @click="data.sliderModelValue = 100">设为 100</button>
+        </view>
+      </view>
+      <!-- #endif -->
 
       <!-- #ifndef MP-ALIPAY -->
         <navigator class="uni-common-mb" url="/pages/template/slider-100/slider-100">
