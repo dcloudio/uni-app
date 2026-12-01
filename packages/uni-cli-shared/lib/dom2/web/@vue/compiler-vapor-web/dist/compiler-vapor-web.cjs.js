@@ -829,7 +829,8 @@ function compile(source, options = {}) {
 	var _options$bindingMetad, _options$isUniPage, _options$expressionPl;
 	const resolvedOptions = {
 		...options,
-		...resolveParserOptions(options)
+		...resolveParserOptions(options),
+		uniTextSlots: true
 	};
 	const isolation = (_options$bindingMetad = options.bindingMetadata) === null || _options$bindingMetad === void 0 ? void 0 : _options$bindingMetad.__uniStyleIsolation;
 	if (isolation === null) throw new SyntaxError("Web Vapor 的 styleIsolation 必须在编译期确定，请使用字符串字面量，例如 styleIsolation: 'isolated'。");
@@ -867,6 +868,7 @@ function compileSSR(source, options = {}) {
 	const { ssrPreTagTransforms = [], nodeTransforms = [], ...compilerOptions } = options;
 	return (0, _vue_compiler_ssr.compile)(ast, {
 		...compilerOptions,
+		uniTextSlots: true,
 		nodeTransforms: nodeTransforms.filter((transform) => !ssrPreTagTransforms.includes(transform)),
 		preNodeTransforms: [web.transform, ...ssrPreTagTransforms]
 	});

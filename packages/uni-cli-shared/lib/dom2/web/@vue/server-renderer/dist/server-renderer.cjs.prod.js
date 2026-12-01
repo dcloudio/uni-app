@@ -138,7 +138,7 @@ function ssrRenderSlotInner(slots, slotName, slotProps, fallbackRenderFn, push, 
 		if (compiledSlot._c) compiledSlot._d = false;
 		let ret;
 		try {
-			ret = slotFn(slotProps || {}, bufferedPush, parentComponent, slotScopeId ? " " + slotScopeId : "", slotAttrs);
+			ret = slotFn(slotProps || {}, bufferedPush, parentComponent, slotScopeId ? " " + slotScopeId : "", slotAttrs, textMode);
 		} finally {
 			if (compiledSlot._c) compiledSlot._d = prev;
 		}
@@ -150,7 +150,6 @@ function ssrRenderSlotInner(slots, slotName, slotProps, fallbackRenderFn, push, 
 				vnodes = void 0;
 			}
 		}
-		if (textMode && canNormalizeTextSlotBuffer(slotBuffer)) for (let i = 0; i < slotBuffer.length; i++) slotBuffer[i] = (0, _vue_shared.normalizeUniText)(slotBuffer[i]);
 		bare = prevBare;
 		if (vnodes !== void 0) {
 			if (!transition) push(!vnodes && fallbackRenderFn ? `<!--[!-->` : `<!--[-->`);
@@ -193,9 +192,6 @@ function ssrRenderSlotInner(slots, slotName, slotProps, fallbackRenderFn, push, 
 		else if (transition) push(`<!---->`);
 	}
 	if (!transition) push(`<!--]-->`);
-}
-function canNormalizeTextSlotBuffer(buffer) {
-	return buffer.length > 0 && buffer.every((item) => typeof item === "string" && !/<\/?[A-Za-z][^>]*>/.test(item));
 }
 function opensRange(buffer) {
 	for (let i = 0; i < buffer.length; i++) {
@@ -477,8 +473,8 @@ function renderComponentVNode(vnode, parentComponent = null, slotScopeId) {
 		for (const name in slots) {
 			const slot = slots[name];
 			if ((0, _vue_shared.isFunction)(slot) && !slot[rawVaporSlotKey]) {
-				const wrapped = (props, push, parent, scopeId) => {
-					if (push) return slot(props, push, parent, scopeId);
+				const wrapped = (props, push, parent, scopeId, slotAttrs, textMode) => {
+					if (push) return slot(props, push, parent, scopeId, slotAttrs, textMode);
 					const vnode = (0, _vue_runtime_dom.renderSlot)({ [name]: slot }, name, props);
 					if (vnode.type === _vue_runtime_dom.Fragment) return vnode.children;
 					const vs = vnode.vs;

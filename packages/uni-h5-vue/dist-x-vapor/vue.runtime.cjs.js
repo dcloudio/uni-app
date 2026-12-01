@@ -14305,10 +14305,6 @@ function createSlot(name = "default", rawProps, fallback, flags = 0) {
 	const slotScopeIds = scopeId ? outerSlotScopeIds ? [...outerSlotScopeIds, `${scopeId}-s`] : [`${scopeId}-s`] : outerSlotScopeIds;
 	const once = !!(flags & 2);
 	const textMode = !!(flags & 256);
-	if (textMode && fallback) {
-		const originalFallback = fallback;
-		fallback = (...args) => normalizeUniTextBlock(originalFallback(...args));
-	}
 	const slotProps = rawProps ? new Proxy(once ? snapshotRawProps(rawProps) : rawProps, slotPropsProxyHandlers) : _vue_shared.EMPTY_OBJ;
 	let fragment;
 	let isCustomElementSlot = false;
@@ -14377,10 +14373,7 @@ function createSlot(name = "default", rawProps, fallback, flags = 0) {
 		const getBoundSlot = (slot) => {
 			if (slot !== cachedSlot) {
 				cachedSlot = slot;
-				if (textMode) cachedBoundSlot = () => renderWithSlotScopeIds(slotScopeIds, () => {
-					return normalizeUniTextBlock(once ? withOnce(() => slot(slotProps)) : slot(slotProps));
-				});
-				else cachedBoundSlot = () => renderWithSlotScopeIds(slotScopeIds, () => once ? withOnce(() => slot(slotProps)) : slot(slotProps));
+				cachedBoundSlot = () => renderWithSlotScopeIds(slotScopeIds, () => once ? withOnce(() => slot(slotProps, textMode)) : slot(slotProps, textMode));
 			}
 			return cachedBoundSlot;
 		};
@@ -21472,6 +21465,26 @@ function template(html, flags = 0, ns) {
 	};
 }
 //#endregion
+//#region packages/runtime-vapor/src/dom/slotText.ts
+/*@__NO_SIDE_EFFECTS__*/
+function slotTextTemplate(raw, flags = 0, ns) {
+	const ordinary = /* @__PURE__ */ template(raw, flags, ns);
+	let text;
+	return (textMode) => {
+		if (!textMode) return ordinary();
+		if (!text) {
+			const value = (0, _vue_shared.normalizeUniText)(raw);
+			text = /* @__PURE__ */ template(value, value ? flags : flags & -3, ns);
+		}
+		const node = text();
+		node.$uniText = true;
+		return node;
+	};
+}
+function setSlotText(node, value) {
+	setText(node, node.$uniText ? (0, _vue_shared.normalizeUniText)(value) : value);
+}
+//#endregion
 //#region packages/runtime-vapor/src/apiCreateIf.ts
 let nextChainPosition = 0;
 function createIf(condition, b1, b2, flags = 1) {
@@ -24502,6 +24515,7 @@ exports.setNativeEventNormalizer = setNativeEventNormalizer;
 exports.setProp = setProp;
 exports.setRealPathResolver = setRealPathResolver;
 exports.setRef = setRef;
+exports.setSlotText = setSlotText;
 exports.setStaticTemplateRef = setStaticTemplateRef;
 exports.setStyle = setStyle;
 exports.setTemplateRefBinding = setTemplateRefBinding;
@@ -24525,6 +24539,7 @@ Object.defineProperty(exports, "simpleSetCurrentInstance", {
 		return simpleSetCurrentInstance;
 	}
 });
+exports.slotTextTemplate = slotTextTemplate;
 exports.ssrContextKey = ssrContextKey;
 exports.ssrUtils = ssrUtils;
 exports.startMeasure = startMeasure;

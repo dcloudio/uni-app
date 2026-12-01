@@ -592,9 +592,18 @@ const ssrTransformComponent = (node, context) => {
 				`_scopeId`
 			];
 			if (rawOptionsMap.get(context.root).vapor) params.push(`_slotAttrs`);
+			let uniTextMode;
+			if (rawOptionsMap.get(context.root).uniTextSlots && needsUniTextMode(children)) {
+				uniTextMode = "_uniTextMode";
+				let suffix = 0;
+				while (uniTextMode in context.identifiers || uniTextMode in context.bindingMetadata || context.root.loc.source.includes(uniTextMode)) uniTextMode = `_uniTextMode${++suffix}`;
+				if (params.length === 4) params.push("_slotAttrs");
+				params.push(uniTextMode);
+			}
 			const fn = (0, _vue_compiler_dom.createFunctionExpression)(params, void 0, true, true, loc);
 			wipEntries.push({
 				type: WIP_SLOT,
+				uniTextMode,
 				fn,
 				children,
 				vnodeBranch: vnodeBranches[wipEntries.length]
@@ -641,7 +650,7 @@ function ssrProcessComponent(node, context, parent) {
 		const wipEntries = wipMap.get(node) || [];
 		for (let i = 0; i < wipEntries.length; i++) {
 			const { fn, vnodeBranch } = wipEntries[i];
-			fn.body = (0, _vue_compiler_dom.createIfStatement)((0, _vue_compiler_dom.createSimpleExpression)(`_push`, false), processChildrenAsStatement(wipEntries[i], context, false, true), vnodeBranch);
+			fn.body = (0, _vue_compiler_dom.createIfStatement)((0, _vue_compiler_dom.createSimpleExpression)(`_push`, false), processChildrenAsStatement(wipEntries[i], context, false, true, wipEntries[i].uniTextMode || null), vnodeBranch);
 		}
 		if (context.withSlotScopeId) node.ssrCodegenNode.arguments.push(`_scopeId`);
 		if (typeof component === "string") context.pushStatement((0, _vue_compiler_dom.createCallExpression)(`_push`, [node.ssrCodegenNode]));
@@ -723,6 +732,16 @@ function clone(v) {
 		return res;
 	} else return v;
 }
+function needsUniTextMode(children) {
+	return children.some((node) => {
+		if (node.type === 5) return true;
+		if (node.type === 2) return (0, _vue_shared.normalizeUniText)(node.content) !== node.content;
+		if (node.type === 9) return node.branches.some((branch) => needsUniTextMode(branch.children));
+		if (node.type === 11) return needsUniTextMode(node.children);
+		if (node.type === 1) return node.tagType === 2 || node.tagType === 3 && needsUniTextMode(node.children);
+		return false;
+	});
+}
 //#endregion
 //#region packages/compiler-ssr/src/transforms/ssrTransformSlotOutlet.ts
 const ssrTransformSlotOutlet = (node, context) => {
@@ -758,14 +777,20 @@ const ssrTransformSlotOutlet = (node, context) => {
 };
 function ssrProcessSlotOutlet(node, context) {
 	const renderCall = node.ssrCodegenNode;
+	const mode = node.__uniTextSlot ? "true" : context.uniTextMode;
 	if (node.children.length) {
 		const fallbackRenderFn = (0, _vue_compiler_dom.createFunctionExpression)([]);
-		fallbackRenderFn.body = processChildrenAsStatement(node, context);
+		fallbackRenderFn.body = processChildrenAsStatement(node, context, false, context.withSlotScopeId, mode || null);
 		renderCall.arguments[3] = fallbackRenderFn;
 	}
 	if (context.withSlotScopeId) {
 		const slotScopeId = renderCall.arguments[6];
-		renderCall.arguments[6] = slotScopeId ? `${slotScopeId} + _scopeId` : `_scopeId`;
+		renderCall.arguments[6] = slotScopeId && slotScopeId !== "null" ? `${slotScopeId} + _scopeId` : `_scopeId`;
+	}
+	if (mode) {
+		const index = renderCall.callee === SSR_RENDER_SLOT_INNER ? 9 : 7;
+		while (renderCall.arguments.length <= index) renderCall.arguments.push("null");
+		renderCall.arguments[index] = (0, _vue_compiler_dom.createSimpleExpression)(mode, false);
 	}
 	context.pushStatement(node.ssrCodegenNode);
 }
@@ -829,22 +854,49 @@ function createSSRTransformContext(root, options, helpers = /* @__PURE__ */ new 
 	};
 }
 function createChildContext(parent, withSlotScopeId = parent.withSlotScopeId) {
-	return createSSRTransformContext(parent.root, parent.options, parent.helpers, withSlotScopeId);
+	const child = createSSRTransformContext(parent.root, parent.options, parent.helpers, withSlotScopeId);
+	child.uniTextMode = parent.uniTextMode;
+	return child;
 }
 function processChildren(parent, context, asFragment = false, disableNestedFragments = false, disableComment = false) {
 	if (asFragment) context.pushStringPart(`<!--[-->`);
 	const { children } = parent;
 	for (let i = 0; i < children.length; i++) {
 		const child = children[i];
+		if (context.uniTextMode && (child.type === 2 || child.type === 5)) {
+			const parts = [];
+			let cursor = i;
+			for (; cursor < children.length; cursor++) {
+				const item = children[cursor];
+				if (item.type !== 2 && item.type !== 5) break;
+				if (parts.length) parts.push(" + ");
+				if (item.type === 2) parts.push(JSON.stringify(item.content));
+				else {
+					context.root.helpers.add(_vue_compiler_dom.TO_DISPLAY_STRING);
+					parts.push((0, _vue_compiler_dom.createCompoundExpression)([
+						_vue_compiler_dom.TO_DISPLAY_STRING,
+						"(",
+						item.content,
+						")"
+					]));
+				}
+			}
+			context.pushStringPart((0, _vue_compiler_dom.createCallExpression)(context.helper(SSR_INTERPOLATE), [(0, _vue_compiler_dom.createCompoundExpression)(parts), (0, _vue_compiler_dom.createSimpleExpression)(context.uniTextMode, false)]));
+			i = cursor - 1;
+			continue;
+		}
 		switch (child.type) {
 			case 1:
 				switch (child.tagType) {
 					case 0:
-						ssrProcessElement(child, context);
+					case 1: {
+						const previousMode = context.uniTextMode;
+						context.uniTextMode = void 0;
+						if (child.tagType === 0) ssrProcessElement(child, context);
+						else ssrProcessComponent(child, context, parent);
+						context.uniTextMode = previousMode;
 						break;
-					case 1:
-						ssrProcessComponent(child, context, parent);
-						break;
+					}
 					case 2:
 						ssrProcessSlotOutlet(child, context);
 						break;
@@ -881,8 +933,9 @@ function processChildren(parent, context, asFragment = false, disableNestedFragm
 	}
 	if (asFragment) context.pushStringPart(`<!--]-->`);
 }
-function processChildrenAsStatement(parent, parentContext, asFragment = false, withSlotScopeId = parentContext.withSlotScopeId) {
+function processChildrenAsStatement(parent, parentContext, asFragment = false, withSlotScopeId = parentContext.withSlotScopeId, uniTextMode = parentContext.uniTextMode) {
 	const childContext = createChildContext(parentContext, withSlotScopeId);
+	childContext.uniTextMode = uniTextMode || void 0;
 	processChildren(parent, childContext, asFragment);
 	return (0, _vue_compiler_dom.createBlockStatement)(childContext.body);
 }

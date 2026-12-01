@@ -28006,6 +28006,14 @@ declare function template(html: string, flags?: number, ns?: Namespace): () => N
   $root?: RootMeta;
 };
 //#endregion
+//#region packages/runtime-vapor/src/dom/slotText.d.ts
+type SlotText = Text & {
+  $uniText?: boolean;
+  $txt?: string;
+};
+declare function slotTextTemplate(raw: string, flags?: number, ns?: Namespace): (textMode: boolean) => Node;
+declare function setSlotText(node: SlotText, value: string): void;
+//#endregion
 //#region packages/runtime-vapor/src/dom/node.d.ts
 declare function createTextNode(value?: string): Text;
 declare function createComment(data: string): Comment;
@@ -28214,7 +28222,7 @@ type ExternalClassElement = Element & {
 };
 declare function resolveExternalClass(el: ExternalClassElement, value: string): string;
 declare namespace index_d_exports {
-  export { Block$1 as Block, CommentAnchor, DefineVaporComponent, DefineVaporSetupFnComponent, DynamicFragment, ForBlock, ForFragment, FragmentClaim, FunctionalVaporComponent, HydrationCursor, VaporComponent, VaporComponentInstance, VaporComponentOptions, VaporDirective, VaporElement, VaporElementConstructor, VaporFragment, VaporKeepAlive, VaporKeepAliveCache, VaporKeepAliveContext, VaporPublicProps, VaporRenderResult, VaporSlot, VaporTeleport, VaporTransition, VaporTransitionGroup, VaporTransitionHooks, advanceHydrationNode, applyCheckboxModel, applyDynamicModel, applyRadioModel, applySelectModel, applyTextModel, applyTransitionHooks, applyVShow, child, claimAnchor, claimFragmentStart, createAssetComponent, createComment, createComponent, createComponentWithFallback, createDynamicComponent, createFor, createForSlots, createFragmentClaim, createIf, createIfChain, createInvoker, createItemRef, createKeyedFragment, createPlainElement, createSelector, createSlot, createTemplateRefSetter, createTextNode, createVaporApp, createVaporSSRApp, currentHydrationNode, currentRenderContext, defineVaporAsyncComponent, defineVaporComponent, defineVaporCustomElement, defineVaporSSRCustomElement, delegate, delegateEvents, enterHydrationBoundary, enterHydrationCursor, extend, findBlockBoundary, finishBlockCreation, getBlockFirstNode, getDefaultValue, getRestElement, hydrateBlock, insert$1 as insert, insertFragment, insertMissingRange, insertNode, insertionAnchor, insertionIndex, insertionParent, isComment, isFragment, isTransitionEnabled, isValidSlot, isVaporComponent, isHydrating as isVaporHydrating, locateClaimedEnd, move$1 as move, nestedContentContext, next, nextLogicalSibling, nthChild, on, onBinding, remove, removeNode, renderEffect, resetInsertionState, resolveExternalClass, resolveFragmentAnchor, resolveOwnerComponent, setAttr, setBlockKey, setClass, setClassName, setCurrentHydrationNode, setDOMProp, setDynamicEvents, setDynamicProps, setElementText, setHtml, setInsertionState, setLastLocatedLogicalChild, setListener, setNativeEventNormalizer, setProp, setStaticTemplateRef, setStyle, setTemplateRefBinding, setText, setTextMaxLines, setValue, syncSelectValue, template, trimHydrationBoundary, txt, useVaporCssVars, vaporInteropPlugin, withOnce, withRenderContext, withVaporDirectives, withVaporKeys, withVaporModifiers };
+  export { Block$1 as Block, CommentAnchor, DefineVaporComponent, DefineVaporSetupFnComponent, DynamicFragment, ForBlock, ForFragment, FragmentClaim, FunctionalVaporComponent, HydrationCursor, VaporComponent, VaporComponentInstance, VaporComponentOptions, VaporDirective, VaporElement, VaporElementConstructor, VaporFragment, VaporKeepAlive, VaporKeepAliveCache, VaporKeepAliveContext, VaporPublicProps, VaporRenderResult, VaporSlot, VaporTeleport, VaporTransition, VaporTransitionGroup, VaporTransitionHooks, advanceHydrationNode, applyCheckboxModel, applyDynamicModel, applyRadioModel, applySelectModel, applyTextModel, applyTransitionHooks, applyVShow, child, claimAnchor, claimFragmentStart, createAssetComponent, createComment, createComponent, createComponentWithFallback, createDynamicComponent, createFor, createForSlots, createFragmentClaim, createIf, createIfChain, createInvoker, createItemRef, createKeyedFragment, createPlainElement, createSelector, createSlot, createTemplateRefSetter, createTextNode, createVaporApp, createVaporSSRApp, currentHydrationNode, currentRenderContext, defineVaporAsyncComponent, defineVaporComponent, defineVaporCustomElement, defineVaporSSRCustomElement, delegate, delegateEvents, enterHydrationBoundary, enterHydrationCursor, extend, findBlockBoundary, finishBlockCreation, getBlockFirstNode, getDefaultValue, getRestElement, hydrateBlock, insert$1 as insert, insertFragment, insertMissingRange, insertNode, insertionAnchor, insertionIndex, insertionParent, isComment, isFragment, isTransitionEnabled, isValidSlot, isVaporComponent, isHydrating as isVaporHydrating, locateClaimedEnd, move$1 as move, nestedContentContext, next, nextLogicalSibling, nthChild, on, onBinding, remove, removeNode, renderEffect, resetInsertionState, resolveExternalClass, resolveFragmentAnchor, resolveOwnerComponent, setAttr, setBlockKey, setClass, setClassName, setCurrentHydrationNode, setDOMProp, setDynamicEvents, setDynamicProps, setElementText, setHtml, setInsertionState, setLastLocatedLogicalChild, setListener, setNativeEventNormalizer, setProp, setSlotText, setStaticTemplateRef, setStyle, setTemplateRefBinding, setText, setTextMaxLines, setValue, slotTextTemplate, syncSelectValue, template, trimHydrationBoundary, txt, useVaporCssVars, vaporInteropPlugin, withOnce, withRenderContext, withVaporDirectives, withVaporKeys, withVaporModifiers };
 }
 //#endregion
 //#region temp/packages/compiler-vapor/src/ir/component.d.ts
@@ -28343,6 +28351,7 @@ export interface ReservedNames {
   ids: Map<string, Set<number>>;
 }
 export interface IRTemplate {
+  slotText?: boolean;
   content: string;
   ns: Namespace;
   root: boolean;
@@ -28351,7 +28360,7 @@ export interface IRTemplate {
 export declare class TemplateRegistry {
   entries: IRTemplate[];
   private indexes;
-  intern(content: string, ns: Namespace, root: boolean, isStatic: boolean): number;
+  intern(content: string, ns: Namespace, root: boolean, isStatic: boolean, slotText?: boolean): number;
   keys(): string[];
 }
 export interface IfIRNode extends BaseIRNode, EffectBoundary, InsertionState {
@@ -30475,6 +30484,7 @@ interface DirectiveTransformResult$1 {
 }
 export type StructuralDirectiveTransform = (node: ElementNode, dir: VaporDirectiveNode, context: TransformContext<ElementNode>) => void | (() => void);
 type TransformOptions$2 = HackOptions<TransformOptions> & {
+  uniTextSlots?: boolean;
   transformElementProps?: ElementPropsTransform;
   extraScopeId?: string;
 };
@@ -30532,6 +30542,7 @@ export declare class TransformContext<T extends AllNode = AllNode> {
     root?: boolean;
     static?: boolean;
   }): number;
+  private isUniTextSlot;
   registerTemplate(): number;
   registerEffect(expressions: SimpleExpressionNode[], operation: OperationNode | OperationNode[], getOrder?: () => number, preserveOrder?: boolean): boolean;
   registerOperation(...node: OperationNode[]): void;
@@ -30568,6 +30579,7 @@ export declare function codeFragmentToString(code: CodeFragment[], context: Code
 //#region temp/packages/compiler-vapor/src/generate.d.ts
 export type CodegenOptions = Omit<CodegenOptions$1, "optimizeImports"> & {
   templateFlags?: number;
+  uniTextSlots?: boolean;
   genEventHandler?: (operation: SetEventIRNode, context: CodegenContext, handler: CodeFragment[]) => CodeFragment[] | undefined;
   genOperation?: (operation: OperationNode, context: CodegenContext) => CodeFragment[] | undefined;
 };
@@ -30580,6 +30592,10 @@ export declare class CodegenContext {
   hoistedHandlers: Map<IRProp | SetEventIRNode, string>;
   needsTemplateRefSetter: boolean;
   inSlotBlock: boolean;
+  uniTextScope?: {
+    mode?: string;
+  };
+  getUniTextMode(id: number): string | undefined;
   helper: (name: CoreHelper | VaporHelper) => string;
   delegates: Set<string>;
   dynamicPropNames: Map<string, string>;
@@ -30620,7 +30636,7 @@ export declare function wrapTemplate(node: ElementNode, dirs: string[]): Templat
 //#endregion
 //#region temp/packages/compiler-vapor/src/compile.d.ts
 export declare function compile(source: string | RootNode, options?: CompilerOptions): VaporCodegenResult;
-export type CompilerOptions = HackOptions<CompilerOptions$1> & Pick<TransformOptions$2, "transformElementProps">;
+export type CompilerOptions = HackOptions<CompilerOptions$1> & Pick<TransformOptions$2, "transformElementProps" | "uniTextSlots">;
 export type TransformPreset = [NodeTransform[], Record<string, DirectiveTransform>];
 export declare function getBaseTransformPreset(): TransformPreset;
 //#endregion
@@ -30812,6 +30828,7 @@ interface ReservedNames$1 {
   ids: Map<string, Set<number>>;
 }
 interface IRTemplate$1 {
+  slotText?: boolean;
   content: string;
   ns: Namespace;
   root: boolean;
@@ -30820,7 +30837,7 @@ interface IRTemplate$1 {
 declare class TemplateRegistry$1 {
   entries: IRTemplate$1[];
   private indexes;
-  intern(content: string, ns: Namespace, root: boolean, isStatic: boolean): number;
+  intern(content: string, ns: Namespace, root: boolean, isStatic: boolean, slotText?: boolean): number;
   keys(): string[];
 }
 interface IfIRNode$1 extends BaseIRNode$1, EffectBoundary$1, InsertionState$1 {
@@ -31054,6 +31071,7 @@ interface DirectiveTransformResult {
   modelModifiers?: string[];
 }
 type TransformOptions$1 = HackOptions$1<TransformOptions> & {
+  uniTextSlots?: boolean;
   transformElementProps?: ElementPropsTransform$1;
   extraScopeId?: string;
 };
@@ -31111,6 +31129,7 @@ declare class TransformContext$1<T extends AllNode = AllNode> {
     root?: boolean;
     static?: boolean;
   }): number;
+  private isUniTextSlot;
   registerTemplate(): number;
   registerEffect(expressions: SimpleExpressionNode[], operation: OperationNode$1 | OperationNode$1[], getOrder?: () => number, preserveOrder?: boolean): boolean;
   registerOperation(...node: OperationNode$1[]): void;

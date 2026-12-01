@@ -79,8 +79,8 @@ var TemplateRegistry = class {
 		this.entries = [];
 		this.indexes = /* @__PURE__ */ new Map();
 	}
-	intern(content, ns, root, isStatic) {
-		const key = `${ns}:${root ? 1 : 0}${isStatic ? 1 : 0}${content}`;
+	intern(content, ns, root, isStatic, slotText = false) {
+		const key = `${ns}:${root ? 1 : 0}${isStatic ? 1 : 0}${slotText ? 1 : 0}${content}`;
 		const existing = this.indexes.get(key);
 		if (existing !== void 0) return existing;
 		const index = this.entries.length;
@@ -88,7 +88,8 @@ var TemplateRegistry = class {
 			content,
 			ns,
 			root,
-			static: isStatic
+			static: isStatic,
+			slotText
 		});
 		this.indexes.set(key, index);
 		return index;
@@ -462,7 +463,17 @@ var TransformContext = class TransformContext {
 		return this.node.type === 1 && this.node.tagType === 0 && !(this.options.isCustomElement(this.node.tag) || this.node.tag === "template");
 	}
 	pushTemplate(content, { root = false, static: isStatic = false } = {}) {
-		return this.ir.template.intern(content, this.getTemplateNamespace(), root, isStatic);
+		return this.ir.template.intern(content, this.getTemplateNamespace(), root, isStatic, this.options.uniTextSlots && (this.node.type === 2 || this.node.type === 5) && this.isUniTextSlot() && (!isStatic || (0, _vue_shared.normalizeUniText)(content) !== content));
+	}
+	isUniTextSlot() {
+		let parent = this.parent;
+		while (parent && parent.node.type === 1) {
+			const node = parent.node;
+			if (node.tagType === 1 || node.__uniTextSlot) return true;
+			if (node.tagType !== 3) return false;
+			parent = parent.parent;
+		}
+		return false;
 	}
 	registerTemplate() {
 		if (!this.template) return -1;
@@ -630,6 +641,7 @@ const defaultOptions = {
 	isCustomElement: _vue_shared.NOOP,
 	expressionPlugins: [],
 	scopeId: null,
+	uniTextSlots: false,
 	extraScopeId: "",
 	slotted: true,
 	ssr: false,
@@ -2437,7 +2449,8 @@ function genSetText(oper, context) {
 	const { helper } = context;
 	const { element, values, generated } = oper;
 	const texts = combineValues(values, context);
-	return [NEWLINE, genCall(helper("setText"), `${generated ? "x" : "n"}${element}`, texts)];
+	const setter = !generated && context.getUniTextMode(element) ? "setSlotText" : "setText";
+	return [NEWLINE, genCall(helper(setter), `${generated ? "x" : "n"}${element}`, texts)];
 }
 function combineValues(values, context) {
 	return values.flatMap((value, i) => {
@@ -2925,7 +2938,19 @@ function genSlotBlockWithProps(oper, context, emitNonStableFlag = true) {
 	if (propsName) idMap[propsName] = null;
 	const exitSlotBlock = context.enterSlotBlock();
 	const hasStableRoot = markSlotRootOperations(oper, context);
-	let blockFn = context.withId(() => genBlock(oper, context, propsName ? [propsName] : []), idMap);
+	let blockFn = context.withId(() => {
+		const previous = context.uniTextScope;
+		const scope = context.options.uniTextSlots ? {} : void 0;
+		context.uniTextScope = scope;
+		const args = propsName ? [propsName] : [];
+		const result = genBlock(oper, context, args);
+		if (scope && scope.mode) {
+			if (!propsName) args.push(context.getUniqueLocalName("_slotProps"));
+			args.push(", ", scope.mode);
+		}
+		context.uniTextScope = previous;
+		return result;
+	}, idMap);
 	if (emitNonStableFlag && !hasStableRoot) blockFn = genCall(context.helper("extend"), blockFn, [`{ _: ${genFlags(1, ["NON_STABLE"])} }`]);
 	exitSlotBlock();
 	exitScope && exitScope();
@@ -2937,19 +2962,23 @@ function genSlotOutlet(oper, context) {
 	const { helper } = context;
 	const { id, name, fallback, flags } = oper;
 	const [frag, push] = buildCodeFragment();
+	const mode = flags & 256 ? "true" : context.getUniTextMode(id);
 	let fallbackArg;
 	if (fallback) {
 		if (context.inSlotBlock) markSlotRootOperations(fallback, context);
+		const previous = context.uniTextScope;
+		context.uniTextScope = mode ? { mode } : void 0;
 		fallbackArg = genBlock(fallback, context);
+		context.uniTextScope = previous;
 	}
 	const createSlot = helper("createSlot");
 	const rawPropsArg = genSlotProps(oper.props, context);
-	const nameArg = name.isStatic && name.content === "default" && !rawPropsArg && !fallbackArg && !flags ? void 0 : name.isStatic ? genExpression(name, context) : [
+	const nameArg = name.isStatic && name.content === "default" && !rawPropsArg && !fallbackArg && !flags && !mode ? void 0 : name.isStatic ? genExpression(name, context) : [
 		"() => (",
 		genExpression(name, context),
 		")"
 	];
-	push(NEWLINE, `const n${id} = `, genCall(createSlot, nameArg, rawPropsArg, fallbackArg, genSlotFlags(flags)));
+	push(NEWLINE, `const n${id} = `, genCall(createSlot, nameArg, rawPropsArg, fallbackArg, mode && mode !== "true" ? `(${flags} | (${mode} ? 256 : 0))` : genSlotFlags(flags)));
 	return frag;
 }
 function genSlotProps(props, context) {
@@ -3074,8 +3103,14 @@ function genOperations(opers, context) {
 }
 function genOperationWithInsertionState(oper, context) {
 	const [frag, push] = buildCodeFragment();
-	if (isBlockOperation(oper) && oper.parent !== void 0) push(genInsertionState(oper, context));
-	push(genOperation(oper, context));
+	const blockOperation = isBlockOperation(oper);
+	if (blockOperation && oper.parent !== void 0) push(genInsertionState(oper, context));
+	const previous = context.uniTextScope;
+	if (previous && blockOperation && !context.block.returns.includes(oper.id)) {
+		context.uniTextScope = void 0;
+		push(genOperation(oper, context));
+		context.uniTextScope = previous;
+	} else push(genOperation(oper, context));
 	return frag;
 }
 function genOperation(oper, context) {
@@ -3204,12 +3239,12 @@ function genInsertionState(operation, context) {
 //#region packages/compiler-vapor/src/generators/template.ts
 function genTemplates(templates, context) {
 	const result = [];
-	templates.forEach(({ content, ns, root, static: isStatic }, i) => {
+	templates.forEach(({ content, ns, root, static: isStatic, slotText }, i) => {
 		let args = JSON.stringify(content).replace(IMPORT_EXPR_RE, `" + $1 + "`);
 		const flags = (root ? 1 : 0) | (isStatic ? 2 : 0) | context.options.templateFlags;
 		if (flags || ns) args += `, ${flags}`;
 		if (ns) args += `, ${ns}`;
-		result.push(`const ${context.tName(i)} = ${context.helper("template")}(${args})\n`);
+		result.push(`const ${context.tName(i)} = ${context.helper(slotText && context.options.uniTextSlots ? "slotTextTemplate" : "template")}(${args})\n`);
 	});
 	return result.join("");
 }
@@ -3218,7 +3253,8 @@ function genSelf(dynamic, context, flushBeforeDynamic) {
 	const { id, template, operation, hasDynamicChild } = dynamic;
 	if (id !== void 0 && template !== void 0) {
 		if (operation && operation.type === 11 && operation.appendIndex !== void 0) push(genInsertionState(operation, context));
-		push(NEWLINE, `const n${id} = ${context.tName(template)}()`);
+		const mode = context.ir.template.entries[template].slotText ? context.getUniTextMode(id) : void 0;
+		push(NEWLINE, `const n${id} = `, genCall(context.tName(template), mode));
 	}
 	if (operation) push(genOperationWithInsertionState(operation, context));
 	if (hasDynamicChild) push(genChildren(dynamic, context, push, `n${id}`, flushBeforeDynamic));
@@ -3492,6 +3528,10 @@ const helperNameAliases = {
 	withVaporModifiers: "withModifiers"
 };
 var CodegenContext = class {
+	getUniTextMode(id) {
+		const scope = this.uniTextScope;
+		if (scope && this.block.returns.includes(id)) return scope.mode || (scope.mode = this.getUniqueLocalName("_uniTextMode"));
+	}
 	withExpressionReplacements(map, fn) {
 		if (map.size === 0) return fn();
 		this.expressionReplacements.unshift(map);
@@ -3618,6 +3658,7 @@ var CodegenContext = class {
 			inSSR: false,
 			inline: false,
 			bindingMetadata: {},
+			uniTextSlots: false,
 			templateFlags: 0,
 			expressionPlugins: []
 		};
