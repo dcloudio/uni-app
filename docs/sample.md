@@ -45,9 +45,11 @@ uni-app x 的组件和API，大多是uvue、uts开发的。和开发者做的uts
 	* 从uni-app vdom 迁移到 蒸汽模式。开发者感受：开发体验更好了。
 - 机车圈：[Andoird](https://sj.qq.com/appdetail/com.hzmodi.motocircle)、[iOS](https://apps.apple.com/cn/app/%E6%9C%BA%E8%BD%A6%E5%9C%88-%E4%B8%93%E4%B8%9A%E6%91%A9%E6%89%98%E8%BD%A6%E4%BF%9D%E5%85%BB%E6%9C%8D%E5%8A%A1/id1569815582?uo=4)、微信小程序搜索"机车圈"
 - 安医达：[Android](https://appgallery.huawei.com/app/C114809501)、[iOS](https://apps.apple.com/cn/app/%E5%AE%89%E5%8C%BB%E8%BE%BE/id6749573798)、微信小程序搜索"安医达"
+- 豆豆饭：[Android](https://appgallery.huawei.com/app/C105052523)、[iOS](https://apps.apple.com/cn/app/%E8%B1%86%E8%B1%86%E9%A5%AD/id1597389584?uo=4)
 - U易：[Android](https://sj.qq.com/appdetail/com.zdtc.ue.school)、[iOS](https://apps.apple.com/cn/app/u%E6%98%93-%E7%94%A8%E7%A7%91%E6%8A%80%E5%88%9B%E9%80%A0%E6%99%BA%E6%85%A7%E6%A0%A1%E5%9B%AD%E6%9C%8D%E5%8A%A1%E5%B9%B3%E5%8F%B0/id1267759713)
 - 万象八字：[Android](https://appgallery.huawei.com/app/C115905187)、[iOS](https://apps.apple.com/cn/app/%E4%B8%87%E8%B1%A1%E5%85%AB%E5%AD%97/id6746738853)
 - 四大认证备考神器：[Andoird](https://sj.qq.com/appdetail/uni.UNIB5F0C16)、[iOS](https://apps.apple.com/cn/app/%E5%9B%9B%E5%A4%A7%E8%AE%A4%E8%AF%81%E5%A4%87%E8%80%83%E7%A5%9E%E5%99%A8/id6455939352)、[鸿蒙](https://appgallery.huawei.com/app/detail?id=uni.beikaoshenqi.huawei)、微信小程序搜索"四大认证备考神器"
+- HOBBY STOCKS：[Android](https://appgallery.huawei.com/app/C104833681)、[iOS](https://apps.apple.com/cn/app/hobby-stocks/id1590112419?uo=4)
 - pushplus：[Android](https://sj.qq.com/appdetail/com.perk.pushplus.app)、[iOS](https://apps.apple.com/cn/app/pushplus/id6755597125)、[鸿蒙](https://appgallery.huawei.com/app/detail?id=com.perk.pushplus.app.hw)
 ### 其他
 - 黔警通：[Android](https://sj.qq.com/appdetail/com.qxnga.qjt)、[鸿蒙](https://appgallery.huawei.com/app/detail?id=hmos.com.qxnga.qjt)
@@ -215,6 +217,38 @@ uni-app x 的组件和API，大多是uvue、uts开发的。和开发者做的uts
 - 玖赐BP：[iOS](https://apps.apple.com/cn/app/%E7%8E%96%E8%B5%90bp/id6759762508?uo=4)
 - 大锋影韵播放器：[iOS](https://apps.apple.com/cn/app/%E5%A4%A7%E9%94%8B%E5%BD%B1%E9%9F%B5%E6%92%AD%E6%94%BE%E5%99%A8/id6815702514?uo=4)
 - 萌宠金库 - 365攒钱打卡：[iOS](https://apps.apple.com/cn/app/%E8%90%8C%E5%AE%A0%E9%87%91%E5%BA%93-365%E6%94%92%E9%92%B1%E6%89%93%E5%8D%A1/id6828485383?uo=4)
+- 华瑞信息通：[Android](https://appgallery.huawei.com/app/C100339357)、[鸿蒙](https://appgallery.huawei.com/app/detail?id=hm.ccf.rtx)
+- 沃个手：[Android](https://sj.qq.com/appdetail/uni.UNI8A5820A)、[iOS](https://apps.apple.com/cn/app/%E6%B2%83%E4%B8%AA%E6%89%8B-%E5%86%9C%E4%BA%A7%E5%93%81%E5%9C%A8%E7%BA%BF%E6%89%B9%E5%8F%91%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0/id6740850536?uo=4)
+- 护考帮题库：[Android](https://appgallery.huawei.com/app/C117788151)、[iOS](https://apps.apple.com/cn/app/%E6%8A%A4%E8%80%83%E5%B8%AE%E9%A2%98%E5%BA%93-%E6%8A%A4%E8%80%83%E5%88%B7%E9%A2%98%E6%8A%A4%E8%80%83%E5%AE%9D%E5%85%B8%E4%B8%BB%E7%AE%A1%E6%8A%A4%E5%B8%88%E6%8A%A4%E7%90%86%E8%80%83%E7%BC%96%E6%8A%A4%E8%B5%84%E8%80%83%E8%AF%95%E9%A2%98%E5%BA%93/id6791549168?uo=4)
+- 互督：[Android](https://appgallery.huawei.com/app/C117997607)、[iOS](https://apps.apple.com/cn/app/%E4%BA%92%E7%9D%A3/id6776465500?uo=4)
+- 全犀生态电商：[Android](https://appgallery.huawei.com/app/C119729325)
+- 假发到家：[Android](https://appgallery.huawei.com/app/C119708383)
+- 华里发票归纳箱：[Android](https://appgallery.huawei.com/app/C119686081)
+- 蓝珊瑚创新体：[Android](https://appgallery.huawei.com/app/C119572497)、[iOS](https://apps.apple.com/cn/app/%E8%93%9D%E7%8F%8A%E7%91%9A%E5%88%9B%E6%96%B0%E4%BD%93/id6814358006?uo=4)
+- 独家御膳房：[Android](https://sj.qq.com/appdetail/com.xiaolikj.kitchen)
+- 可鸣：[Android](https://sj.qq.com/appdetail/top.opnb.km)
+- 大张：[iOS](https://apps.apple.com/cn/app/%E5%A4%A7%E5%BC%A0/id6502283357?uo=4)、[鸿蒙](https://appgallery.huawei.com/app/detail?id=elan.mobile.dazhang)
+- ontter：[Android](https://appgallery.huawei.com/app/C116027695)、[iOS](https://apps.apple.com/cn/app/ontter/id6748977745?uo=4)
+- 博科超市：[Android](https://appgallery.huawei.com/app/C116306803)、[iOS](https://apps.apple.com/us/app/%E5%8D%9A%E7%A7%91%E8%B6%85%E5%B8%82/id6755709207?uo=4)、[鸿蒙](https://appgallery.huawei.com/app/detail?id=cn.zxhsc.app.hm)
+- EchoTools：[iOS](https://apps.apple.com/cn/app/echotools/id6761205695?uo=4)
+- 智惠启：[iOS](https://apps.apple.com/cn/app/%E6%99%BA%E6%83%A0%E5%90%AF/id6749747625?uo=4)、[鸿蒙](https://appgallery.huawei.com/app/detail?id=harmony_uni.31983D5.dzing)
+- 自开票：[Android](https://appgallery.huawei.com/app/C108293603)、[iOS](https://apps.apple.com/cn/app/%E8%87%AA%E5%BC%80%E7%A5%A8/id6475652434?uo=4)
+- 惠买房：[Android](https://app.mi.com/details?id=com.fycs.huimaifang)、[iOS](https://apps.apple.com/cn/app/%E6%83%A0%E4%B9%B0%E6%88%BFpro/id6831971299?uo=4)
+- 怡宁网院平台药师：[iOS](https://apps.apple.com/cn/app/%E6%80%A1%E5%AE%81%E7%BD%91%E9%99%A2%E5%B9%B3%E5%8F%B0%E8%8D%AF%E5%B8%88/id1661769396?uo=4)
+- 厨房记事本：[iOS](https://apps.apple.com/cn/app/%E5%8E%A8%E6%88%BF%E8%AE%B0%E4%BA%8B%E6%9C%AC/id6827195212?uo=4)
+- 曼尔菲菲：[Android](https://app.mi.com/details?id=com.lv.manerfeifei)、[iOS](https://apps.apple.com/cn/app/%E6%9B%BC%E5%B0%94%E8%8F%B2%E8%8F%B2/id6828299707?uo=4)
+- 恒久密托：[iOS](https://apps.apple.com/cn/app/%E6%81%92%E4%B9%85%E5%AF%86%E6%89%98/id6832475290?uo=4)
+- 超跑代驾：[iOS](https://apps.apple.com/cn/app/%E8%B6%85%E8%B7%91%E4%BB%A3%E9%A9%BE/id6664060538?uo=4)
+- 左岸绿化管理：[iOS](https://apps.apple.com/cn/app/%E5%B7%A6%E5%B2%B8%E7%BB%BF%E5%8C%96%E7%AE%A1%E7%90%86/id6830065133?uo=4)
+- XNH企服系统：[iOS](https://apps.apple.com/cn/app/xnh%E4%BC%81%E6%9C%8D%E7%B3%BB%E7%BB%9F/id6831519505?uo=4)
+- 小采记-采买记账订单管理：[iOS](https://apps.apple.com/cn/app/%E5%B0%8F%E9%87%87%E8%AE%B0-%E9%87%87%E4%B9%B0%E8%AE%B0%E8%B4%A6%E8%AE%A2%E5%8D%95%E7%AE%A1%E7%90%86/id6784653765?uo=4)
+- 弧淘：[iOS](https://apps.apple.com/cn/app/%E5%BC%A7%E6%B7%98/id6762242380?uo=4)
+- 享必达：[iOS](https://apps.apple.com/cn/app/%E4%BA%AB%E5%BF%85%E8%BE%BE/id6834286267?uo=4)
+- 好多星：[iOS](https://apps.apple.com/cn/app/%E5%A5%BD%E5%A4%9A%E6%98%9F/id6835492802?uo=4)
+- WEBGOAT：[iOS](https://apps.apple.com/cn/app/webgoat/id6828775445?uo=4)
+- 寻景地图：[iOS](https://apps.apple.com/cn/app/%E5%AF%BB%E6%99%AF%E5%9C%B0%E5%9B%BE/id6836574028?uo=4)
+- 染发膏秤 Hair Color Scale：[iOS](https://apps.apple.com/cn/app/%E6%9F%93%E5%8F%91%E8%86%8F%E7%A7%A4-hair-color-scale/id1566895618?uo=4)
+- 智云平台：[iOS](https://apps.apple.com/us/app/%E6%99%BA%E6%8E%A7%E5%B9%B3%E5%8F%B0-%E4%BC%97%E6%99%BA%E7%A7%91%E6%8A%80/id6838189947?uo=4)、[鸿蒙](https://appgallery.huawei.com/app/detail?id=com.smartgen.zypt)
 
 
 
