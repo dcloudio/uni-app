@@ -174,6 +174,10 @@ declare class VaporSharedDataComponentInstance<SharedData extends string = strin
   rawSlots: RawSlots;
   props: Record<string, any>;
   attrs: Record<string, any>;
+  filteredRootStyles?: {
+    properties: readonly string[];
+    values: Map<string, string | null>;
+  }[];
   propsDefaults: Record<string, any> | null;
   slots: StaticSlots;
   scopeId?: string | null;

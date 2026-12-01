@@ -8888,14 +8888,8 @@ const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
     Vue.watch(() => props2.initialScrollBottom, queueLayout);
     __expose({ renderRange, updateList, updateListIds, updateRenderInfo });
     const n9 = Vue.withComponentId("34459316", () => Vue.createComponent(__syscom_0, { onScroll: () => onScroll }, {
-      "refresher": Vue.extend(() => {
-        const n7 = Vue.createSlot(
-          "refresher",
-          null,
-          null,
-          4
-          /* FORWARDED */
-        );
+      "refresher": Vue.extend((_slotProps, _uniTextMode) => {
+        const n7 = Vue.createSlot("refresher", null, null, 4 | (_uniTextMode ? 256 : 0));
         return n7;
       }, {
         _: 1
@@ -13001,27 +12995,21 @@ const _sfc_main = /* @__PURE__ */ Vue.defineVaporComponent({
       onScroll: () => onScroll,
       onScrollend: () => onScrollEnd
     }, {
-      "refresher": Vue.extend(() => {
-        const n4 = Vue.createSlot(
-          "refresher",
-          null,
-          null,
-          4
-          /* FORWARDED */
-        );
+      "refresher": Vue.extend((_slotProps, _uniTextMode) => {
+        const n4 = Vue.createSlot("refresher", null, null, 4 | (_uniTextMode ? 256 : 0));
         return n4;
       }, {
         _: 1
         /* NON_STABLE */
       }),
-      "default": () => {
+      "default": (_slotProps1, _uniTextMode1) => {
         const n3 = t0();
         const n2 = Vue.child(n3);
         const n1 = Vue.next(n2);
         Vue.setInsertionState(n3, n2);
         Vue.createSlot();
         Vue.setStaticTemplateRef(n1, placeholderElement, null, "placeholderElement");
-        const n6 = Vue.createSlot("load-more");
+        const n6 = Vue.createSlot("load-more", null, null, 0 | (_uniTextMode1 ? 256 : 0));
         return [n3, n6];
       }
     }, true));

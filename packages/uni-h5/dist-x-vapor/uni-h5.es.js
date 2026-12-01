@@ -17603,14 +17603,8 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
     });
     __expose({ renderRange, updateList, updateListIds, updateRenderInfo });
     const n9 = withComponentId("34459316", () => createComponent$1(__syscom_1, { onScroll: () => onScroll }, {
-      "refresher": extend$1(() => {
-        const n7 = createSlot(
-          "refresher",
-          null,
-          null,
-          4
-          /* FORWARDED */
-        );
+      "refresher": extend$1((_slotProps, _uniTextMode) => {
+        const n7 = createSlot("refresher", null, null, 4 | (_uniTextMode ? 256 : 0));
         return n7;
       }, {
         _: 1
@@ -22847,27 +22841,21 @@ const _sfc_main$8 = /* @__PURE__ */ defineVaporComponent({
       onScroll: () => onScroll,
       onScrollend: () => onScrollEnd
     }, {
-      "refresher": extend$1(() => {
-        const n4 = createSlot(
-          "refresher",
-          null,
-          null,
-          4
-          /* FORWARDED */
-        );
+      "refresher": extend$1((_slotProps, _uniTextMode) => {
+        const n4 = createSlot("refresher", null, null, 4 | (_uniTextMode ? 256 : 0));
         return n4;
       }, {
         _: 1
         /* NON_STABLE */
       }),
-      "default": () => {
+      "default": (_slotProps1, _uniTextMode1) => {
         const n3 = t0$8();
         const n2 = child(n3);
         const n1 = next(n2);
         setInsertionState(n3, n2);
         createSlot();
         setStaticTemplateRef(n1, placeholderElement, null, "placeholderElement");
-        const n6 = createSlot("load-more");
+        const n6 = createSlot("load-more", null, null, 0 | (_uniTextMode1 ? 256 : 0));
         return [n3, n6];
       }
     }, true));

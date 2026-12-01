@@ -9900,9 +9900,9 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
         ref: scrollElement,
         onScroll
       }, _attrs), {
-        refresher: withCtx((_, _push2, _parent2, _scopeId, _slotAttrs) => {
+        refresher: withCtx((_, _push2, _parent2, _scopeId, _slotAttrs, _uniTextMode) => {
           if (_push2) {
-            ssrRenderSlot(_ctx.$slots, "refresher", {}, null, _push2, _parent2, _scopeId);
+            ssrRenderSlot(_ctx.$slots, "refresher", {}, null, _push2, _parent2, _scopeId, _uniTextMode);
           } else {
             return [
               renderSlot(_ctx.$slots, "refresher")
@@ -14441,21 +14441,21 @@ const _sfc_main = /* @__PURE__ */ defineComponent$2({
         onScroll,
         onScrollend: onScrollEnd
       }, _attrs), {
-        refresher: withCtx((_, _push2, _parent2, _scopeId, _slotAttrs) => {
+        refresher: withCtx((_, _push2, _parent2, _scopeId, _slotAttrs, _uniTextMode) => {
           if (_push2) {
-            ssrRenderSlot(_ctx.$slots, "refresher", {}, null, _push2, _parent2, _scopeId);
+            ssrRenderSlot(_ctx.$slots, "refresher", {}, null, _push2, _parent2, _scopeId, _uniTextMode);
           } else {
             return [
               renderSlot(_ctx.$slots, "refresher")
             ];
           }
         }),
-        default: withCtx((_, _push2, _parent2, _scopeId, _slotAttrs) => {
+        default: withCtx((_, _push2, _parent2, _scopeId, _slotAttrs, _uniTextMode) => {
           if (_push2) {
             _push2(`<div uni-view style="position:relative;overflow-anchor:none;"${_scopeId}>`);
             ssrRenderSlot(_ctx.$slots, "default", {}, null, _push2, _parent2, _scopeId);
             _push2(`<div uni-view style="width:1px;flex-shrink:0;"${_scopeId}></div></div>`);
-            ssrRenderSlot(_ctx.$slots, "load-more", {}, null, _push2, _parent2, _scopeId);
+            ssrRenderSlot(_ctx.$slots, "load-more", {}, null, _push2, _parent2, _scopeId, _uniTextMode);
           } else {
             return [
               createVNode("div", {
