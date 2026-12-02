@@ -100,7 +100,7 @@ uni-app x 官方自 5.0 起将 `inputmode` 标为废弃，推荐使用 `type`。
 
 对应 `placeholderClass`，类型为 `String`，Input 默认值为 `input-placeholder`。组件保留传入的属性原值，把空格分隔的类名各自映射为根节点上的内部占位类。例如 `hint` 生成 `uni-input-ph-hint`。动态更新只切换类。来自父组件的外部类作用域前缀只在生成内部类时处理，`getAttribute('placeholder-class')` 仍读组件接收到的原值。 [默认值](./packages/uni-components/src/vue/input/useInput.ts#L21) · [类名映射](./packages/uni-components/src/helpers/useInputStyles.ts#L17) · [属性读取](./packages/uni-h5-vue/dist-x-vapor/vue.runtime.cjs.js#L23093)
 
-Web Vapor 的 PostCSS 在保留业务原规则的同时，将符合条件的类规则生成为 `::placeholder` 规则。例如 `.hint { color: red }` 会额外生成 `.uni-input-ph-hint:where([uni-input])::placeholder` 对应的颜色规则。普通类、scoped 类和常规后代选择器可以参与转换。原生 CSS 嵌套按父选择器展开占位规则，并保留嵌套条件与声明顺序。对不支持 `:is()` 的旧内核，回退会展开简单父选择器列表。对于 `#email .hint` 或 `.field[data-state="invalid"] .hint`，转换同时保留真实祖先匹配，并允许这些条件匹配到 Input 根节点。运行时可在已编译的占位类之间切换。生成的占位类规则只在旧浏览器回退中保留 Autoprefixer 生成的占位伪元素前缀。转换跳过 H5 框架内置样式，也不会自动迁移依赖旧占位节点父子关系、末端复杂伪类或未经该编译流程的样式。 [转换调用](./packages/uni-cli-shared/src/postcss/plugins/uniapp.ts#L219) · [选择器生成](./packages/uni-cli-shared/src/postcss/plugins/vaporInputStyles.ts#L236) · [声明筛选](./packages/uni-cli-shared/src/postcss/plugins/vaporInputStyles.ts#L389) · [规则来源](./packages/uni-cli-shared/src/postcss/plugins/vaporInputStyles.ts#L337)
+Web Vapor 从相关模板属性收集 Input 使用的占位类，包括字面量、对象字面量 `v-bind`、可解析的脚本常量和动态分支。对静态定位到的组件，确认占位属性能沿透传链到达内部 Input 后，才收集调用处的类名。框架默认类 `input-placeholder` 始终是候选，供框架和项目创建的 Input 使用。PostCSS 复用已有的选择器遍历定位这些类的规则，保留业务原规则。例如 `placeholder-class="hint"` 会让 `.hint { color: red }` 额外生成 `.uni-input-ph-hint:where([uni-input])::placeholder { color: red }`。scoped 标记、常规祖先条件、原生 CSS 嵌套和媒体查询会保留。运行时可以在已编译的占位类之间切换。对构建时无法取得的动态类名，可以用绑定到 Input 的普通 `class` 搭配显式 `::placeholder` 选择器，或使用 `placeholder-style`。 [类名收集](./packages/uni-h5-vite/src/plugin/inputPlaceholderClasses.ts) · [选择器转换](./packages/uni-cli-shared/src/postcss/plugins/vaporInputStyles.ts)
 
 ## `placeholder-style`
 
@@ -110,7 +110,7 @@ Web Vapor 的 PostCSS 在保留业务原规则的同时，将符合条件的类�
 
 服务端按请求收集占位样式，将去重后的规则写入首屏 `head`。最小对照用例中，客户端重新创建输入框后复用了同键的 `<style>`。运行时创建样式时会使用页面已有的 Vite CSP nonce。SSR 响应只替换原模板中的标记，已插入的样式文本按原样保留。 [SSR 样式输出](./packages/uni-h5-vite/lib/ssr/entry-server.js#L89) · [客户端样式复用](./packages/uni-components/src/helpers/inputStyleSheet.ts#L13) · [模板替换](./packages/vite-plugin-uni/src/cli/server.ts#L63)
 
-普通内联占位声明输出在占位类样式层之外，内联 `!important` 声明输出在优先声明的专用层里。浏览器不支持 CSS 层叠层时，默认样式、占位类样式和内联占位样式通过 `@supports not (color: revert-layer)` 下的层外规则生效。生成的规则目标是原生占位伪元素，输入值文字的样式继续由根节点的 CSS 决定。 [规则序列化](./packages/uni-shared/src/dom2/inputStyle.ts#L62) · [层叠层顺序](./packages/uni-h5/style/framework/uvue-vapor.css#L7) · [默认样式回退](./packages/uni-h5/style/vapor/input.css#L94) · [占位类回退](./packages/uni-cli-shared/src/postcss/plugins/vaporInputStyles.ts#L329)
+在支持 CSS 层叠层的浏览器中，同一 CSS 属性先比较 `!important`。声明的重要性相同，再依次优先使用 `placeholder-style`、`placeholder-class`、项目 CSS 直接写的 `::placeholder` 和框架默认样式。层序适用于经 Web Vapor 编译的项目样式。旧浏览器通过 `@supports not (color: revert-layer)` 使用层外回退，选择器权重和源码顺序仍参与比较。 [层叠层顺序](./packages/uni-h5/style/framework/uvue-vapor.css#L7) · [直接占位规则分层](./packages/uni-cli-shared/src/postcss/plugins/vaporDirectPlaceholder.ts) · [属性样式序列化](./packages/uni-shared/src/dom2/inputStyle.ts)
 
 ## `confirm-type`
 

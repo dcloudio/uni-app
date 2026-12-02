@@ -1,6 +1,10 @@
 import fs from 'fs'
 import path from 'path'
 import postcss from 'postcss'
+import {
+  INPUT_PLACEHOLDER_DEFAULT_LAYER,
+  INPUT_PLACEHOLDER_LAYER_ORDER,
+} from '@dcloudio/uni-shared'
 
 const styles = path.resolve(__dirname, '../../uni-h5/style')
 const read = (file: string) => fs.readFileSync(path.join(styles, file), 'utf8')
@@ -240,7 +244,7 @@ describe('Web Vapor 独立组件样式', () => {
     }
     expect(
       getThemeColors(
-        layers['uni-input-defaults'],
+        layers[INPUT_PLACEHOLDER_DEFAULT_LAYER],
         'input:where([uni-input])::placeholder'
       )
     ).toEqual(colors)
@@ -257,6 +261,16 @@ describe('Web Vapor 独立组件样式', () => {
       light: 'rgba(60, 60, 67, 0.3)',
       dark: 'rgba(255, 255, 255, 0.4)',
     })
+  })
+
+  test('原生 Input 的框架层顺序与占位样式生成器一致', () => {
+    const css = postcss.parse(read('framework/uvue-vapor.css'))
+    const order = css.nodes.find(
+      (node): node is postcss.AtRule =>
+        node.type === 'atrule' && node.name === 'layer'
+    )
+
+    expect(order?.params).toBe(INPUT_PLACEHOLDER_LAYER_ORDER)
   })
 
   test('块级宽度补偿只作用于有标记的 Input，旧版横向 flex 仍可收缩', () => {

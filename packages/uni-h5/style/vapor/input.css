@@ -75,18 +75,16 @@ input:where([uni-input][uni-input-fill-width]) {
 }
 
 /* 默认占位样式位于框架预先声明的层中。 */
-@layer uni-input-placeholder-class {
-  @layer uni-input-defaults {
-    input:where([uni-input])::placeholder {
-      color: rgba(60, 60, 67, 0.3);
-      opacity: 1;
-      font: inherit;
-    }
+@layer uni-input-placeholder-defaults {
+  input:where([uni-input])::placeholder {
+    color: rgba(60, 60, 67, 0.3);
+    opacity: 1;
+    font: inherit;
+  }
 
-    @media (prefers-color-scheme: dark) {
-      input:where([uni-input])::placeholder {
-        color: rgba(255, 255, 255, 0.35);
-      }
+  @media (prefers-color-scheme: dark) {
+    input:where([uni-input])::placeholder {
+      color: rgba(255, 255, 255, 0.35);
     }
   }
 }

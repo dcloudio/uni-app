@@ -19,7 +19,9 @@ import {
   runByHBuilderX,
   withSourcemap,
 } from '@dcloudio/uni-cli-shared'
+import type { InputPlaceholderClassNames } from '@dcloudio/uni-shared'
 import { createDefine } from '../utils'
+import type { createInputPlaceholderClasses } from './inputPlaceholderClasses'
 import { esbuildPrePlugin } from './esbuild/esbuildPrePlugin'
 import {
   external,
@@ -45,6 +47,10 @@ type ManifestServerOptions = ServerOptions & {
 
 export function createConfig(options: {
   resolvedConfig: ResolvedConfig | null
+  getInputPlaceholderClasses?: () => InputPlaceholderClassNames
+  getInputPlaceholderStyleRecorder?: ReturnType<
+    typeof createInputPlaceholderClasses
+  >['getStyleRecorder']
 }): Plugin['config'] {
   return function config(config, env) {
     const inputDir = process.env.UNI_INPUT_DIR
@@ -131,7 +137,12 @@ export function createConfig(options: {
       css: {
         postcss: {
           plugins: initPostcssPlugin({
-            uniApp: parseRpx2UnitOnce(inputDir, process.env.UNI_PLATFORM),
+            uniApp: {
+              ...parseRpx2UnitOnce(inputDir, process.env.UNI_PLATFORM),
+              getInputPlaceholderClasses: options.getInputPlaceholderClasses,
+              getInputPlaceholderStyleRecorder:
+                options.getInputPlaceholderStyleRecorder,
+            },
           }),
         },
       },

@@ -4,10 +4,29 @@ import { normalizeRpx } from '../rpx'
 export const INPUT_PLACEHOLDER_CLASS_PREFIX = 'uni-input-ph-'
 export const INPUT_PLACEHOLDER_STYLE_CLASS_PREFIX = 'uni-input-style-'
 export const INPUT_PLACEHOLDER_STYLE_ATTRIBUTE = 'data-uni-input-styles'
+export const INPUT_PLACEHOLDER_DEFAULT_LAYER = 'uni-input-placeholder-defaults'
+export const INPUT_PLACEHOLDER_DIRECT_LAYER = 'uni-input-placeholder-direct'
 export const INPUT_PLACEHOLDER_CLASS_LAYER = 'uni-input-placeholder-class'
+export const INPUT_PLACEHOLDER_DIRECT_IMPORTANT_LAYER =
+  'uni-input-placeholder-direct-important'
+export const INPUT_PLACEHOLDER_CLASS_IMPORTANT_LAYER =
+  'uni-input-placeholder-class-important'
 export const INPUT_PLACEHOLDER_IMPORTANT_LAYER =
   'uni-input-placeholder-inline-important'
+// CSS 层对重要声明按相反的顺序比较优先级。
+export const INPUT_PLACEHOLDER_LAYER_ORDER = [
+  INPUT_PLACEHOLDER_IMPORTANT_LAYER,
+  INPUT_PLACEHOLDER_CLASS_IMPORTANT_LAYER,
+  INPUT_PLACEHOLDER_DIRECT_IMPORTANT_LAYER,
+  INPUT_PLACEHOLDER_DEFAULT_LAYER,
+  INPUT_PLACEHOLDER_DIRECT_LAYER,
+  INPUT_PLACEHOLDER_CLASS_LAYER,
+].join(', ')
 export const INPUT_PLACEHOLDER_LEGACY_CONDITION = 'not (color: revert-layer)'
+export type InputPlaceholderClassNames = Pick<
+  ReadonlySet<string>,
+  'has' | 'size'
+>
 export const UNI_SSR_INPUT_STYLES = '__uniInputStyles'
 const customPropertyRE =
   /^--(?:[\w-]|[^\x00-\x7f]|\\(?:[\da-fA-F]{1,6}(?:\r\n|[ \t\r\n\f])?|[^\r\n\f]))+$/

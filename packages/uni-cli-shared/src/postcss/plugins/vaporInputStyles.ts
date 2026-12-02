@@ -1,4 +1,3 @@
-import path from 'node:path'
 import postcss, {
   type AtRule,
   type Container,
@@ -8,10 +7,13 @@ import postcss, {
 } from 'postcss'
 import selectorParser from 'postcss-selector-parser'
 import {
+  INPUT_PLACEHOLDER_CLASS_IMPORTANT_LAYER,
   INPUT_PLACEHOLDER_CLASS_LAYER,
   INPUT_PLACEHOLDER_CLASS_PREFIX,
   INPUT_PLACEHOLDER_IMPORTANT_LAYER,
+  INPUT_PLACEHOLDER_LAYER_ORDER,
   INPUT_PLACEHOLDER_LEGACY_CONDITION,
+  type InputPlaceholderClassNames,
   isInputPlaceholderStyleProperty,
 } from '@dcloudio/uni-shared'
 
@@ -19,15 +21,15 @@ const inputGuard = selectorParser().astSync(':where([uni-input])').first!.first!
 const legacyInputGuard = selectorParser().astSync('[uni-input]').first!.first!
 const neverMatches = selectorParser().astSync(':not(*)').first!.first!
 const rootStatePseudos = new Set([':hover', ':active', ':focus-within'])
-const layerOrder = `${INPUT_PLACEHOLDER_IMPORTANT_LAYER}, ${INPUT_PLACEHOLDER_CLASS_LAYER}`
 const inputLayers = new Set([
+  INPUT_PLACEHOLDER_CLASS_IMPORTANT_LAYER,
   INPUT_PLACEHOLDER_CLASS_LAYER,
   INPUT_PLACEHOLDER_IMPORTANT_LAYER,
-  layerOrder,
+  INPUT_PLACEHOLDER_LAYER_ORDER,
 ])
-const generatedModernLayers = new WeakSet<AtRule['raws']>()
+const generatedModernLayers = new WeakMap<Root['raws'], Set<AtRule>>()
 const legacyPlaceholderRE =
-  /(?:::{0,1}-(?:moz|ms-input)|::-webkit-input)-placeholder\s*$/
+  /(?:::{0,1}-(?:moz|ms-input)|::-webkit-input)-placeholder(?:\s*\))?\s*$/
 
 function resolveNestedSelector(selector: string, parent: string) {
   const parents = selectorParser().astSync(parent).nodes
@@ -97,8 +99,38 @@ function lastCombinator(nodes: selectorParser.Node[]) {
   return index
 }
 
-function mapTargetClasses(nodes: selectorParser.Node[], nested: boolean) {
+function hasTargetClass(
+  nodes: selectorParser.Node[],
+  nested: boolean,
+  classes: InputPlaceholderClassNames
+): boolean {
+  return nodes.some(
+    (node) =>
+      (node.type === 'class' && classes.has(node.value)) ||
+      (nested &&
+        node.type === 'pseudo' &&
+        node.value.toLowerCase() === ':is' &&
+        node.nodes.some((item) =>
+          hasTargetClass(
+            item.nodes.slice(lastCombinator(item.nodes) + 1),
+            nested,
+            classes
+          )
+        ))
+  )
+}
+
+function mapTargetClasses(
+  nodes: selectorParser.Node[],
+  nested: boolean,
+  classes: InputPlaceholderClassNames,
+  requireTarget: boolean
+) {
   let found = false
+  const nestedTargets = requireTarget
+    ? nodes.filter((node) => hasTargetClass([node], nested, classes))
+    : []
+  if (requireTarget && !nestedTargets.length) return false
   for (const node of nodes) {
     if (node.type === 'class') {
       node.value = INPUT_PLACEHOLDER_CLASS_PREFIX + node.value
@@ -114,7 +146,14 @@ function mapTargetClasses(nodes: selectorParser.Node[], nested: boolean) {
       for (const item of node.nodes) {
         if (!item.nodes.length) continue
         const start = lastCombinator(item.nodes)
-        if (mapTargetClasses(item.nodes.slice(start + 1), nested)) {
+        if (
+          mapTargetClasses(
+            item.nodes.slice(start + 1),
+            nested,
+            classes,
+            nestedTargets.length === 1 && nestedTargets[0] === node
+          )
+        ) {
           matches = true
         } else {
           // 未匹配的分支仍贡献父级列表的权重。
@@ -236,7 +275,8 @@ function expandLegacySelectorGroups(selector: selectorParser.Selector) {
 function placeholderSelector(
   result: selectorParser.Root,
   legacy: boolean,
-  nested: boolean
+  nested: boolean,
+  classes: InputPlaceholderClassNames
 ) {
   const collapsed: selectorParser.Selector[] = []
   result.each((item) => {
@@ -245,7 +285,7 @@ function placeholderSelector(
     // 旧占位节点的直接父级和同级节点已经移除，保留原规则供其他元素使用。
     if (
       (start >= 0 && nodes[start].toString().trim()) ||
-      !mapTargetClasses(nodes.slice(start + 1), nested)
+      !mapTargetClasses(nodes.slice(start + 1), nested, classes, true)
     ) {
       item.remove()
       return
@@ -274,10 +314,38 @@ function copyAtRule({ name, params, raws, source }: AtRule) {
 }
 
 // 支持层叠层的浏览器已支持标准 ::placeholder，旧语法由独立的回退层生成。
+export function markModernPlaceholderLayer(node: AtRule) {
+  const key = node.root().raws
+  let layers = generatedModernLayers.get(key)
+  if (!layers) generatedModernLayers.set(key, (layers = new Set()))
+  layers.add(node)
+}
+
+export function ensureInputPlaceholderLayerOrder(root: Root) {
+  // @import 与 @namespace 之间插入层声明会使后续 @namespace 失效。
+  const firstStyle = root.nodes.find(
+    (node) =>
+      node.type !== 'comment' &&
+      !(
+        node.type === 'atrule' &&
+        /^(?:charset|import|namespace)$/i.test(node.name)
+      )
+  )!
+  if (
+    firstStyle.type !== 'atrule' ||
+    firstStyle.name !== 'layer' ||
+    firstStyle.params !== INPUT_PLACEHOLDER_LAYER_ORDER ||
+    firstStyle.nodes
+  ) {
+    root.insertBefore(
+      firstStyle,
+      postcss.atRule({ name: 'layer', params: INPUT_PLACEHOLDER_LAYER_ORDER })
+    )
+  }
+}
+
 export function removeRedundantPlaceholderPrefixes(root: Root) {
-  for (const node of root.nodes) {
-    if (node.type !== 'atrule' || !generatedModernLayers.has(node.raws))
-      continue
+  for (const node of generatedModernLayers.get(root.raws) || []) {
     node.walkRules(legacyPlaceholderRE, (rule) => {
       if (
         rule.selectors.every((selector) => legacyPlaceholderRE.test(selector))
@@ -288,9 +356,11 @@ export function removeRedundantPlaceholderPrefixes(root: Root) {
   }
 }
 
-interface PlaceholderTargets {
-  modern: Container
-  legacy?: Container
+type PlaceholderTier = 'normal' | 'important' | 'legacy'
+
+interface PlaceholderTarget {
+  tier: PlaceholderTier
+  node: Container
 }
 
 interface PlaceholderRule {
@@ -301,98 +371,100 @@ interface PlaceholderRule {
   legacy?: string
 }
 
-export function transformVaporInputStyles(root: Root, h5StyleDir?: string) {
-  // 保留业务规则的位置和层叠顺序；再次处理时只替换本转换生成的规则。
-  root.nodes.slice().forEach((node) => {
-    if (
-      node.type !== 'atrule' ||
-      !(
-        (node.name === 'layer' &&
-          node.params === INPUT_PLACEHOLDER_CLASS_LAYER) ||
-        (node.name === 'supports' &&
-          node.params === INPUT_PLACEHOLDER_LEGACY_CONDITION)
-      )
-    )
-      return
-    node.walkRules((rule) => {
-      if (rule.selector.includes(INPUT_PLACEHOLDER_CLASS_PREFIX)) {
-        node.remove()
-        return false
-      }
-    })
-  })
-  const mapped = postcss.atRule({
-    name: 'layer',
-    params: INPUT_PLACEHOLDER_CLASS_LAYER,
-    raws: { before: '\n', between: ' ', after: '\n' },
-  })
-  const legacy = postcss.atRule({
-    name: 'supports',
-    params: INPUT_PLACEHOLDER_LEGACY_CONDITION,
-    raws: { before: '\n', between: ' ', after: '\n' },
-  })
-  let hasMapping = false
-  const frameworkFiles = new Map<string, boolean>()
-
-  function isFrameworkStyle(rule: Rule) {
-    // @import 展开后的规则各自保留来源，混入的业务 CSS 仍可定义动态占位类。
-    const file = rule.source?.input.file
-    if (!file || !h5StyleDir) return false
-    const cached = frameworkFiles.get(file)
-    if (cached !== undefined) return cached
-    const relative = path.relative(h5StyleDir, file)
-    const framework =
-      !path.isAbsolute(relative) &&
-      relative !== '..' &&
-      !relative.startsWith(`..${path.sep}`)
-    frameworkFiles.set(file, framework)
-    return framework
+export function transformVaporInputStyles(
+  root: Root,
+  classes: InputPlaceholderClassNames,
+  candidates: ReadonlySet<AtRule | Rule>,
+  isFrameworkStyle: (rule: Rule) => boolean,
+  generatedClassContainers?: ReadonlySet<AtRule>
+) {
+  if (!candidates.size) {
+    generatedClassContainers?.forEach((node) => node.remove())
+    return
   }
+
+  // 候选节点按源码顺序收集。只访问这些节点及其祖先。
+  const paths = new Map<Container, Set<AtRule | Rule>>()
+  for (let child of candidates) {
+    while (child.parent) {
+      const parent = child.parent
+      let children = paths.get(parent)
+      if (!children) paths.set(parent, (children = new Set()))
+      if (children.has(child)) break
+      children.add(child)
+      if (parent.type === 'root') break
+      child = parent
+    }
+  }
+  const outputs = (
+    [
+      ['normal', INPUT_PLACEHOLDER_CLASS_LAYER],
+      ['important', INPUT_PLACEHOLDER_CLASS_IMPORTANT_LAYER],
+      ['legacy', INPUT_PLACEHOLDER_LEGACY_CONDITION],
+    ] as const
+  ).map(([tier, params]) => ({
+    tier,
+    node: postcss.atRule({
+      name: tier === 'legacy' ? 'supports' : 'layer',
+      params,
+      raws: { before: '\n', between: ' ', after: '\n' },
+    }),
+  }))
+  const emittedRules = { normal: 0, important: 0, legacy: 0 }
 
   function emitDeclarations(
     context: PlaceholderRule,
     declarations: [Declaration, string][],
-    targets: PlaceholderTargets
+    targets: PlaceholderTarget[]
   ) {
-    if (context.modern === undefined) {
-      context.modern = placeholderSelector(
-        selectorParser().astSync(context.selector),
-        false,
-        context.nested
-      )
-    }
+    context.modern ??= placeholderSelector(
+      selectorParser().astSync(context.selector),
+      false,
+      context.nested,
+      classes
+    )
     if (!context.modern) return
-    if (targets.legacy && context.legacy === undefined) {
-      context.legacy = placeholderSelector(
-        selectorParser().astSync(context.selector),
-        true,
-        context.nested
+    const { rule } = context
+    for (const { tier, node } of targets) {
+      const legacy = tier === 'legacy'
+      const items = legacy
+        ? declarations
+        : declarations.filter(
+            ([decl]) => !!decl.important === (tier === 'important')
+          )
+      if (!items.length) continue
+      const selector = legacy
+        ? (context.legacy ??= placeholderSelector(
+            selectorParser().astSync(context.selector),
+            true,
+            context.nested,
+            classes
+          ))
+        : context.modern
+      if (!selector) continue
+      node.append(
+        postcss
+          .rule({
+            selector,
+            raws: { ...rule.raws, before: '\n' },
+            source: rule.source,
+          })
+          .append(
+            items.map(([declaration, prop]) => declaration.clone({ prop }))
+          )
       )
+      emittedRules[tier]++
     }
-    const { rule, modern, legacy } = context
-    const mappedRule = postcss
-      .rule({
-        selector: modern,
-        raws: { ...rule.raws, before: '\n' },
-        source: rule.source,
-      })
-      .append(
-        declarations.map(([declaration, prop]) => declaration.clone({ prop }))
-      )
-    targets.modern.append(mappedRule)
-    if (targets.legacy && legacy) {
-      targets.legacy.append(mappedRule.clone({ selector: legacy }))
-    }
-    hasMapping = true
   }
 
   function visit(
     source: Container,
-    targets: PlaceholderTargets,
+    targets: PlaceholderTarget[],
     context?: PlaceholderRule
   ) {
     let declarations: [Declaration, string][] = []
-    const canMatchClass = context?.selector.includes('.')
+    const canMatchClass = !!context && candidates.has(context.rule)
+    const children = paths.get(source)
     // 声明可以与子规则交错，按出现顺序输出每批同一选择器的声明。
     function flush() {
       if (!context || !declarations.length) return
@@ -400,14 +472,18 @@ export function transformVaporInputStyles(root: Root, h5StyleDir?: string) {
       declarations = []
     }
 
-    for (const node of source.nodes || []) {
+    for (const node of (canMatchClass ? source.nodes : children) || []) {
       if (node.type === 'decl' && canMatchClass) {
         const prop = node.prop.startsWith('--')
           ? node.prop
           : node.prop.toLowerCase()
         if (isInputPlaceholderStyleProperty(prop))
           declarations.push([node, prop])
-      } else if (node.type === 'rule' && !isFrameworkStyle(node)) {
+      } else if (
+        node.type === 'rule' &&
+        children?.has(node) &&
+        !isFrameworkStyle(node)
+      ) {
         flush()
         visit(node, targets, {
           rule: node,
@@ -417,51 +493,58 @@ export function transformVaporInputStyles(root: Root, h5StyleDir?: string) {
             : node.selector,
         })
       } else if (node.type === 'atrule') {
-        const layer = node.name === 'layer'
+        const layer = node.name.toLowerCase() === 'layer'
         if (
           (layer && inputLayers.has(node.params)) ||
           /(?:^|-)keyframes$/i.test(node.name)
         )
           continue
         flush()
-        const modern = copyAtRule(node)
-        const legacy = targets.legacy && !layer ? copyAtRule(node) : undefined
-        if (node.nodes) visit(node, { modern, legacy }, context)
-        if (modern.nodes?.length || (layer && !node.nodes)) {
-          modern.raws.before = '\n'
-          targets.modern.append(modern)
-        }
-        if (legacy?.nodes?.length) {
-          legacy.raws.before = '\n'
-          targets.legacy?.append(legacy)
+        const nestedTargets = targets
+          .filter(({ tier }) => !layer || tier !== 'legacy')
+          .map(({ tier, node: parent }) => ({
+            tier,
+            node: copyAtRule(node),
+            parent,
+            rulesBeforeLayer: emittedRules[tier],
+          }))
+        if (node.nodes) visit(node, nestedTargets, context)
+        for (const {
+          tier,
+          node: copy,
+          parent,
+          rulesBeforeLayer,
+        } of nestedTargets) {
+          // 匿名层有独立身份。只在其中有占位规则时按原位置创建它。
+          if (layer && !node.params && emittedRules[tier] === rulesBeforeLayer)
+            continue
+          // 没有占位规则时，只保留首次出现的层序声明。
+          if (copy.nodes?.length || (layer && candidates.has(node))) {
+            if (layer && node.nodes && !copy.nodes) copy.nodes = []
+            if (layer && !node.nodes) parent.raws.semicolon = true
+            copy.raws.before = '\n'
+            parent.append(copy)
+          }
         }
       }
     }
     flush()
   }
-  visit(root, { modern: mapped, legacy })
-  if (!hasMapping) return
-  if (
-    !root.nodes.some(
-      (node) =>
-        node.type === 'atrule' &&
-        node.name === 'layer' &&
-        node.params === layerOrder &&
-        !node.nodes
-    )
-  ) {
-    // 保持 @charset 和 @import 的位置，避免改变业务样式的加载规则。
-    const firstStyle = root.nodes.find(
-      (node) =>
-        node.type !== 'comment' &&
-        !(node.type === 'atrule' && ['charset', 'import'].includes(node.name))
-    )!
-    root.insertBefore(
-      firstStyle,
-      postcss.atRule({ name: 'layer', params: layerOrder })
-    )
+  visit(root, outputs)
+  const previous = new Set(generatedClassContainers)
+  const generated = outputs.filter(({ node }) => node.nodes?.length)
+  if (generated.length) {
+    ensureInputPlaceholderLayerOrder(root)
+    for (const { tier, node } of generated) {
+      const original = [...previous].find((rule) => rule.params === node.params)
+      if (original) {
+        original.replaceWith(node)
+        previous.delete(original)
+      } else {
+        root.append(node)
+      }
+      if (tier !== 'legacy') markModernPlaceholderLayer(node)
+    }
   }
-  generatedModernLayers.add(mapped.raws)
-  root.append(mapped)
-  if (legacy.nodes?.length) root.append(legacy)
+  for (const node of previous) node.remove()
 }
