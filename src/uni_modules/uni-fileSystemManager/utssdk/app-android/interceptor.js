@@ -1,4 +1,4 @@
-function restoreStatsMethods(stats) {
+function restoreStatsMethods (stats) {
     stats.isFile = function () {
         return this.mIsFile
     }
@@ -7,7 +7,7 @@ function restoreStatsMethods(stats) {
     }
 }
 
-function wrapStatsCallback(callback) {
+function wrapStatsCallback (callback) {
     return function (result) {
         if (result != null && result.stats != null) {
             if (Array.isArray(result.stats)) {
@@ -22,7 +22,7 @@ function wrapStatsCallback(callback) {
     }
 }
 
-function wrapStatMethod(originalMethod) {
+function wrapStatMethod (originalMethod) {
     return function (options) {
         if (options == null) {
             return originalMethod.call(this, options)
@@ -38,11 +38,18 @@ function wrapStatMethod(originalMethod) {
     }
 }
 
-export function initGetFileSystemManager(originalGetFileSystemManager) {
+export function initGetFileSystemManager (originalGetFileSystemManager) {
     return function (...args) {
         const fileSystemManager = originalGetFileSystemManager.apply(this, args)
         fileSystemManager.stat = wrapStatMethod(fileSystemManager.stat)
         fileSystemManager.fstat = wrapStatMethod(fileSystemManager.fstat)
+        // TODO v2通道上暂时如此处理返回interface数组的场景，v3通道会处理此问题，届时此拦截器可全部删除
+        const oldStatSync = fileSystemManager.statSync
+        fileSystemManager.statSync = function (...args) {
+            const stats = oldStatSync(...args)
+            stats.map(fileStats => restoreStatsMethods(fileStats))
+            return stats
+        }
         return fileSystemManager
     }
 }

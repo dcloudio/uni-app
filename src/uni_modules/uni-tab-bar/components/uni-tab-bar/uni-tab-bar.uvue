@@ -1,13 +1,23 @@
 <template>
-	<view class="uni-tab-list-root" :class="tabBarRootClass">
+	<view ref="tabListRoot" class="uni-tab-list-root" :class="tabBarRootClass" :style="sideStyle">
+		<!-- #ifdef APP-IOS -->
+		<glass-effect-view v-if="sideLayout != null" class="uni-tab-side-glass" glass-style="regular" />
+		<glass-effect-view v-if="sideLayout != null && glassIndex >= 0 && glassIndex < sideRows.length"
+			class="uni-tab-side-selection" :class="{ 'uni-tab-side-selection-dragging': dragOffset != null }"
+			:style="selectionStyle" glass-style="clear" />
+		<!-- #endif -->
 		<slot></slot>
 	</view>
 </template>
 
 <script setup lang="ts">
+import { resolveTabSide, tabItemHeight, tabSideVerticalPadding } from './tab-layout'
+import type { TabWindow, TabSide, TabRect } from './tab-layout'
+
   /**
    * 底部选项卡栏
    * @description 底部选项卡栏组件
+   * @property {String} placement auto 根据窗口自动布局，bottom 固定底部
    * @uniPlatform {
    *   "app": {
    *     "android": {"unixVaporVer": "5.21"},
@@ -21,13 +31,40 @@
    *   "web": {"unixVer": "5.07"}
    * }
    */
+const props = defineProps({
+	placement: { type: String as PropType<'auto' | 'bottom'>, default: 'auto' }
+})
+const tabRoot = inject<Ref<UniElement | null>>('uniTabRoot', ref(null))
+const reserveSide = inject<(edge: 'left' | 'right', width: number) => void>('uniTabReserveSide', () => {})
+const activeIndex = inject<Ref<number>>('uniTabBarCurrentIndex', ref(0))
+const tabListRoot = ref<UniElement | null>(null)
+const sideLayout = shallowRef<TabSide | null>(null)
+const sideRows = shallowRef<number[]>([])
+const pressedIndex = ref(-1)
+const dragOffset = ref<number | null>(null)
+const sideExpanded = computed(() => pressedIndex.value >= 0)
+const glassIndex = computed(() => sideExpanded.value ? pressedIndex.value : sideRows.value.indexOf(activeIndex.value))
+const sideStyle = computed(() => {
+	const side = sideLayout.value
+	if (side == null) return ''
+	const expanded = sideExpanded.value
+	const width = expanded ? side.expandedWidth : side.width
+	const shift = expanded ? side.expandedLeft - side.left : 0
+	return 'left:' + side.left + 'px;top:' + side.top + 'px;width:' + width + 'px;height:' + side.height + 'px;transform:translateX(' + shift + 'px);'
+})
+const selectionStyle = computed(() => {
+	const offset = dragOffset.value ?? glassIndex.value * tabItemHeight
+	return 'transform:translateY(' + offset + 'px);'
+})
 const tabContentHeightFull = inject<Ref<boolean>>('uniTabContentHeightFull', ref(false))
 const changeTab = inject<(index: number) => void>('uniTabBarChangeTab', (index: number) => {})
 
 const itemCount = ref<number>(0)
-const hasMidButtonItem = ref<boolean>(false)
+const midButtonCount = ref(0)
+const hasMidButtonItem = computed(() => midButtonCount.value > 0)
 
 const tabBarRootClass = computed(() : string => {
+	if (sideLayout.value != null) return 'uni-tab-list-root-side'
 	return tabContentHeightFull.value ? 'uni-tab-list-root-full' : 'uni-tab-list-root-normal'
 })
 
@@ -43,7 +80,7 @@ function registerItem() : number {
 
 
 function registerMidButton(width : number, height : number) : void {
-	hasMidButtonItem.value = true
+	midButtonCount.value++
 	if (width <= 0) {
 		console.warn('uni-tab-midbutton: width 必须大于 0')
 	}
@@ -70,9 +107,225 @@ watch(() : boolean => hasMidButtonItem.value, () => {
 	syncOccupiedHeight()
 })
 
+provide('uniTabListSideLayout', computed(() => sideLayout.value != null))
+provide('uniTabListSideExpanded', sideExpanded)
 provide('uniTabListRegisterItem', registerItem)
 provide('uniTabListRegisterMidButton', registerMidButton)
+provide('uniTabListUnregisterMidButton', () => { midButtonCount.value = Math.max(0, midButtonCount.value - 1) })
 provide('uniTabListChangeTab', changeTab)
+
+// #ifdef APP-IOS
+let mounted = false
+let updatePending = false
+let isDuo: boolean | null = null
+let layoutKey = ''
+const pressDelay = 180
+const pressCancelDistance = 10
+const dragStartDistance = 8
+type SidePress = {
+	id: number
+	x: number
+	y: number
+	top: number
+	expandedLeft: number
+	expandedRight: number
+	rows: number[]
+}
+const sideItemIndices = new Map<UniElement, number>()
+let pressTimer: number | null = null
+let pressTouch: SidePress | null = null
+let ignoreClickUntil = 0
+let removeSideListeners: (() => void) | null = null
+
+function finishPress(): void {
+	if (pressTimer != null) {
+		clearTimeout(pressTimer)
+		pressTimer = null
+	}
+	pressTouch = null
+	if (pressedIndex.value >= 0) {
+		ignoreClickUntil = Date.now() + 300
+		pressedIndex.value = -1
+		dragOffset.value = null
+	}
+}
+
+function refreshSideRows(): number[] {
+	const rows: number[] = []
+	for (const element of tabListRoot.value?.querySelectorAll('.uni-tab-list-item-root') ?? []) {
+		const index = sideItemIndices.get(element)
+		if (index != null) rows.push(index)
+	}
+	const current = sideRows.value
+	if (rows.length != current.length || rows.some((index, row) => index != current[row])) {
+		finishPress()
+		sideRows.value = rows
+	}
+	return sideRows.value
+}
+
+function registerSideItem(index: number, element: UniElement): () => void {
+	if (isDuo == false) return () => {}
+	sideItemIndices.set(element, index)
+	updateSideLayout()
+	return () => {
+		if (sideItemIndices.delete(element)) {
+			finishPress()
+			updateSideLayout()
+		}
+	}
+}
+
+function beginPress(event: TouchEvent): void {
+	finishPress()
+	const root = tabRoot.value
+	const side = sideLayout.value
+	if (root == null || side == null || event.touches.length != 1) return
+
+	const touch = event.touches[0]
+	// 侧栏的横向位置可能还在过渡，手势坐标以容器和展开后的布局为准。
+	const frame = root.getBoundingClientRect()
+	const top = frame.top + side.top + tabSideVerticalPadding
+	const index = Math.floor((touch.clientY - top) / tabItemHeight)
+	const rows = refreshSideRows()
+	ignoreClickUntil = 0
+	if (!Number.isInteger(index) || index < 0 || index >= rows.length) return
+
+	const expandedLeft = frame.left + side.expandedLeft
+	pressTouch = { id: touch.identifier, x: touch.clientX, y: touch.clientY, top,
+		expandedLeft, expandedRight: expandedLeft + side.expandedWidth, rows }
+	pressTimer = setTimeout(() => {
+		pressTimer = null
+		pressedIndex.value = index
+	}, pressDelay)
+}
+
+function sideIndexAt(x: number, y: number, start: SidePress, tolerance: number): number {
+	const index = Math.floor((y - start.top) / tabItemHeight)
+	return x >= start.expandedLeft - tolerance && x < start.expandedRight + tolerance &&
+		index >= 0 && index < start.rows.length ? index : -1
+}
+
+function movePress(event: TouchEvent): void {
+	const start = pressTouch
+	if (start == null) return
+	const touch = event.touches[0]
+	if (event.touches.length != 1 || touch.identifier != start.id) {
+		finishPress()
+		return
+	}
+
+	const dy = touch.clientY - start.y
+	if (!sideExpanded.value) {
+		const dx = touch.clientX - start.x
+		if (dx * dx + dy * dy > pressCancelDistance * pressCancelDistance) finishPress()
+		return
+	}
+
+	if (dragOffset.value == null && Math.abs(dy) < dragStartDistance) return
+	if (sideIndexAt(touch.clientX, touch.clientY, start, pressCancelDistance) < 0) return
+
+	// 保留按住时手指在选中框内的位置，拖动开始时选中框不会突然跳到手指中心。
+	const offset = pressedIndex.value * tabItemHeight + dy
+	dragOffset.value = Math.max(0, Math.min((start.rows.length - 1) * tabItemHeight, offset))
+}
+
+function endPress(event: TouchEvent): void {
+	const start = pressTouch
+	if (start == null || event.touches.some(touch => touch.identifier == start.id)) return
+
+	const touch = event.changedTouches.find(touch => touch.identifier == start.id)
+	const row = dragOffset.value != null && touch != null && refreshSideRows() == start.rows
+		? sideIndexAt(touch.clientX, touch.clientY, start, 0) : -1
+	finishPress()
+	if (row >= 0) changeTab(start.rows[row])
+}
+
+function syncPressListeners(): void {
+	const element = sideLayout.value != null ? tabListRoot.value : null
+	if (element == null) {
+		removeSideListeners?.()
+		removeSideListeners = null
+		return
+	}
+	if (removeSideListeners != null) return
+
+	const start = element.addEventListener('touchstart', (event: UniEvent) => beginPress(event as TouchEvent))
+	const move = element.addEventListener('touchmove', (event: UniEvent) => movePress(event as TouchEvent))
+	const end = element.addEventListener('touchend', (event: UniEvent) => endPress(event as TouchEvent))
+	const cancel = element.addEventListener('touchcancel', finishPress)
+	removeSideListeners = () => {
+		element.removeEventListener('touchstart', start)
+		element.removeEventListener('touchmove', move)
+		element.removeEventListener('touchend', end)
+		element.removeEventListener('touchcancel', cancel)
+	}
+}
+
+provide('uniTabListRegisterSideItem', registerSideItem)
+provide('uniTabListIgnoreSideClick', () => sideExpanded.value || Date.now() < ignoreClickUntil)
+
+function updateSideLayout(): void {
+	if (!mounted || updatePending || isDuo == false) return
+	updatePending = true
+	nextTick(() => {
+		updatePending = false
+		if (!mounted) return
+		let layout: TabSide | null = null
+		if (props.placement == 'auto' && !hasMidButtonItem.value && tabRoot.value != null) {
+			try {
+				if (isDuo == null) {
+					const model = uni.getDeviceInfo({ filter: ['model'] }).model
+					isDuo = model == 'iPhone Duo'
+					if (!isDuo) sideItemIndices.clear()
+				}
+				if (isDuo) {
+					const root = tabRoot.value!
+					let pageRoot = root
+					while (pageRoot.parentElement != null) pageRoot = pageRoot.parentElement!
+					const navigation: TabRect[] = []
+					for (const selector of ['.uni-nav-adaptive-left', '.uni-nav-adaptive-right']) {
+						for (const control of pageRoot.querySelectorAll(selector)) {
+							const frame = control.getBoundingClientRect()
+							if (frame.width > 0 && frame.height > 0) navigation.push(frame)
+						}
+					}
+					const info = uni.getWindowInfo() as unknown as TabWindow
+					layout = resolveTabSide(info, root.getBoundingClientRect(), refreshSideRows().length, navigation)
+				}
+			} catch (_) {
+				// 过渡中的窗口快照暂不可用时，保留最后一次有效布局。
+				return
+			}
+		}
+		const key = JSON.stringify(layout)
+		if (key != layoutKey) {
+			finishPress()
+			layoutKey = key
+			sideLayout.value = layout
+		}
+		reserveSide(layout?.edge ?? 'right', layout?.occupied ?? 0)
+	})
+}
+
+onMounted(() => { mounted = true; updateSideLayout() })
+onReady(updateSideLayout)
+onShow(updateSideLayout)
+onHide(finishPress)
+onResize(() => {
+	finishPress()
+	updateSideLayout()
+})
+watch(() => [props.placement, hasMidButtonItem.value, tabContentHeightFull.value], updateSideLayout)
+watch(() => [sideLayout.value, tabListRoot.value], syncPressListeners, { flush: 'post' })
+onBeforeUnmount(() => {
+	mounted = false
+	finishPress()
+	removeSideListeners?.()
+	removeSideListeners = null
+})
+onUnmounted(() => reserveSide('right', 0))
+// #endif
 </script>
 
 <style>
@@ -115,4 +368,43 @@ provide('uniTabListChangeTab', changeTab)
 		z-index: 10;
 		background-color: #ffffff;
 	}
+
+	/* #ifdef APP-IOS */
+	.uni-tab-list-root-side {
+		position: absolute;
+		flex-direction: column;
+		align-items: stretch;
+		box-sizing: border-box;
+		padding: 4px 3px;
+		border-top-width: 0;
+		transition-property: width, transform;
+		transition-duration: 190ms;
+		transition-timing-function: ease-out;
+		z-index: 10;
+	}
+	.uni-tab-side-glass, .uni-tab-side-selection {
+		position: absolute;
+		pointer-events: none;
+	}
+	.uni-tab-side-glass {
+		top: 0;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		border-radius: 25px;
+	}
+	.uni-tab-side-selection {
+		top: 4px;
+		left: 3px;
+		right: 3px;
+		height: 50px;
+		border-radius: 22px;
+		transition-property: transform;
+		transition-duration: 150ms;
+		transition-timing-function: ease-out;
+	}
+	.uni-tab-side-selection-dragging {
+		transition-duration: 0ms;
+	}
+	/* #endif */
 </style>

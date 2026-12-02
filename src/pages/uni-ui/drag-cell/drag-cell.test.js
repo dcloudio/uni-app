@@ -33,6 +33,16 @@ describe('drag-cell', () => {
     expect(await page.data('data.handleList')).toEqual(['卡1', '卡2'])
   })
 
+  it('drag-cell tag click passes item and index', async () => {
+    expect(await page.data('data.clickedTag')).toBe('')
+    expect(await page.data('data.clickedTagIndex')).toBe(-1)
+    const tags = await page.$$('.tag-item')
+    expect(tags.length).toBeGreaterThanOrEqual(4)
+    await tags[1].tap()
+    expect(await page.data('data.clickedTag')).toBe('标签2')
+    expect(await page.data('data.clickedTagIndex')).toBe(1)
+  })
+
   it('drag-cell snapshot', async () => {
     const image = await program.screenshot({
       fullPage: true

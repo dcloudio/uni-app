@@ -979,6 +979,21 @@ export type CutoutRect = {
    */
   bottom: number
 };
+
+/** 窗口区域矩形，坐标和尺寸单位为逻辑 px。 */
+export type UniRect = {
+  left: number,
+  top: number,
+  width: number,
+  height: number
+};
+
+/** 系统在当前窗口内保留的分区或遮挡区域。 */
+export type UniReservedRegion = {
+  type: 'division' | 'occlusion',
+  rect: UniRect
+};
+
 // #endif
 export type GetSystemInfoResult = {
   /**
@@ -4712,6 +4727,54 @@ export type GetWindowInfoResult = {
    * }
    */
   // #ifdef UNI-APP-X
-  cutoutArea: Array<CutoutRect> | null
+  cutoutArea: Array<CutoutRect> | null,
+  /**
+   * 当前窗口内需要避让或用于分区的系统保留区域。
+   *
+   * @uniPlatform
+   * {
+   *   "app": {
+   *     "android": {
+   *       "uniVer": "x",
+   *       "unixVer": "x"
+   *     },
+   *     "ios": {
+   *       "uniVer": "x",
+   *       "unixVer": "x",
+   *       "unixVaporVer": "5.35"
+   *     },
+   *     "harmony": {
+   *       "uniVer": "x",
+   *       "unixVer": "x",
+   *       "unixVaporVer": "x"
+   *     }
+   *   }
+   * }
+   */
+  reservedRegions: Array<UniReservedRegion>,
+  /**
+   * 当前屏幕四个圆角的几何信息，系统无法提供时为 null。
+   *
+   * @uniPlatform
+   * {
+   *   "app": {
+   *     "android": {
+   *       "uniVer": "x",
+   *       "unixVer": "x"
+   *     },
+   *     "ios": {
+   *       "uniVer": "x",
+   *       "unixVer": "x",
+   *       "unixVaporVer": "5.35"
+   *     },
+   *     "harmony": {
+   *       "uniVer": "x",
+   *       "unixVer": "x",
+   *       "unixVaporVer": "x"
+   *     }
+   *   }
+   * }
+   */
+  screenCornerMetrics: UTSJSONObject | null
   // #endif
 };

@@ -113,7 +113,7 @@
 		],
 		filterProperties: true
 	})
-	// #ifdef APP-ANDROID || APP-IOS
+	// #ifdef APP-ANDROID
 	const valueColor = useEditorColor(style)
 	// #endif
 
@@ -448,10 +448,12 @@
 		holdKeyboard: false,
 	});
 
-	// #ifdef APP-HARMONY
+	// #ifdef APP-IOS || APP-HARMONY
 	const propDisabled = computed(() => props.disabled === true || props.disabled === 'true')
 	const valueColor = useEditorColor(style, () => propDisabled.value)
+	// #endif
 
+	// #ifdef APP-HARMONY
 	function syncHarmonyTextareaAppearance() {
 		textareaView?.updateAppearance(propDisabled.value, valueColor.value)
 	}

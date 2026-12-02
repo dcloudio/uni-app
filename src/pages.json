@@ -3247,6 +3247,26 @@
 					}
 				},
 				{
+					"path": "nav-bar/nav-bar-adaptive",
+					"style": {
+						"navigationBarTitleText": "窗口自适应导航栏",
+						"navigationStyle": "custom",
+						"pageOrientation": "auto",
+						"iosDisableVerticalBar": false,
+						"disableScroll": true
+					}
+				},
+				{
+					"path": "nav-bar/nav-bar-adaptive-detail",
+					"style": {
+						"navigationBarTitleText": "二级自适应导航栏",
+						"navigationStyle": "custom",
+						"pageOrientation": "auto",
+						"iosDisableVerticalBar": false,
+						"disableScroll": true
+					}
+				},
+				{
 					"path": "nav-bar/nav-bar",
 					"style": {
 						"navigationBarTitleText": "uni-nav-bar",
@@ -3261,6 +3281,16 @@
 						// #ifdef MP-ALIPAY
 						,"allowsBounceVertical": "NO"
 						// #endif
+					}
+				},
+				{
+					"path": "tab-bar/tab-bar-adaptive",
+					"style": {
+						"navigationBarTitleText": "TabBar 窗口自适应",
+						"navigationStyle": "custom",
+						"pageOrientation": "auto",
+						"iosDisableVerticalBar": false,
+						"disableScroll": true
 					}
 				},
 				{
@@ -3476,7 +3506,7 @@
 				// #ifdef APP || WEB
 				{
 					"path": "backdrop-filter/backdrop-filter",
-					"group": "2,20",
+					"group": "2,21",
 					"style": {
 						"navigationBarTitleText": "backdrop-filter",
 						"disableScroll": true
@@ -3485,7 +3515,7 @@
 				// #endif
 				{
 					"path": "background/background-color",
-					"group": "2,9,1",
+					"group": "2,10,1",
 					"style": {
 						"navigationBarTitleText": "background-color"
 					}
@@ -3498,98 +3528,98 @@
 				},
 				{
 					"path": "background/background-image",
-					"group": "2,9,2",
+					"group": "2,10,2",
 					"style": {
 						"navigationBarTitleText": "background-image"
 					}
 				},
 				{
 					"path": "border/border-bottom",
-					"group": "2,14,22",
+					"group": "2,15,22",
 					"style": {
 						"navigationBarTitleText": "border-bottom"
 					}
 				},
 				{
 					"path": "border/border-color",
-					"group": "2,14,11",
+					"group": "2,15,11",
 					"style": {
 						"navigationBarTitleText": "border-color"
 					}
 				},
 				{
 					"path": "border/border-left",
-					"group": "2,14,23",
+					"group": "2,15,23",
 					"style": {
 						"navigationBarTitleText": "border-left"
 					}
 				},
 				{
 					"path": "border/border-radius",
-					"group": "2,14,16",
+					"group": "2,15,16",
 					"style": {
 						"navigationBarTitleText": "border-radius"
 					}
 				},
 				{
 					"path": "border/border-right",
-					"group": "2,14,24",
+					"group": "2,15,24",
 					"style": {
 						"navigationBarTitleText": "border-right"
 					}
 				},
 				{
 					"path": "border/border-style",
-					"group": "2,14,1",
+					"group": "2,15,1",
 					"style": {
 						"navigationBarTitleText": "border-style"
 					}
 				},
 				{
 					"path": "border/border-top",
-					"group": "2,14,21",
+					"group": "2,15,21",
 					"style": {
 						"navigationBarTitleText": "border-top"
 					}
 				},
 				{
 					"path": "border/border-width",
-					"group": "2,14,6",
+					"group": "2,15,6",
 					"style": {
 						"navigationBarTitleText": "border-width"
 					}
 				},
 				{
 					"path": "border/border",
-					"group": "2,14,0",
+					"group": "2,15,0",
 					"style": {
 						"navigationBarTitleText": "border"
 					}
 				},
 				{
 					"path": "border/complex-border/complex-border",
-					"group": "2,14",
+					"group": "2,15",
 					"style": {
 						"navigationBarTitleText": "border属性组合示例"
 					}
 				},
 				{
 					"path": "border/dynamic-border",
-					"group": "2,14",
+					"group": "2,15",
 					"style": {
 						"navigationBarTitleText": "border动态修改"
 					}
 				},
 				{
 					"path": "border/border-update",
-					"group": "2,14",
+					"group": "2,15",
 					"style": {
 						"navigationBarTitleText": "border更新样式"
 					}
 				},
 				{
 					"path": "box-shadow/box-shadow",
-					"group": "2,16",
+					"group": "2,17",
 					"style": {
 						"navigationBarTitleText": "box-shadow"
 					}
@@ -3618,15 +3648,15 @@
 				// #ifdef  VUE3-VAPOR
 				{
 					"path": "grid/grid",
-					"group": "2,26",
+					"group": "2,9",
 					"style": {
-						"navigationBarTitleText": "Display",
+						"navigationBarTitleText": "display",
 						"disableScroll": true
 					}
 				},
 				{
 					"path": "grid/tracks",
-					"group": "2,26",
+					"group": "2,9",
 					"style": {
 						"navigationBarTitleText": "显式与隐式轨道",
 						"disableScroll": true
@@ -3634,7 +3664,7 @@
 				},
 				{
 					"path": "grid/flow",
-					"group": "2,26",
+					"group": "2,9",
 					"style": {
 						"navigationBarTitleText": "自动放置与排序",
 						"disableScroll": true
@@ -3642,7 +3672,7 @@
 				},
 				{
 					"path": "grid/placement",
-					"group": "2,26",
+					"group": "2,9",
 					"style": {
 						"navigationBarTitleText": "定位与跨轨道",
 						"disableScroll": true
@@ -3650,7 +3680,7 @@
 				},
 				{
 					"path": "grid/gap",
-					"group": "2,26",
+					"group": "2,9",
 					"style": {
 						"navigationBarTitleText": "行列间距",
 						"disableScroll": true
@@ -3658,9 +3688,17 @@
 				},
 				{
 					"path": "grid/alignment",
-					"group": "2,26",
+					"group": "2,9",
 					"style": {
 						"navigationBarTitleText": "对齐",
+						"disableScroll": true
+					}
+				},
+				{
+					"path": "grid/nesting",
+					"group": "2,9",
+					"style": {
+						"navigationBarTitleText": "嵌套布局",
 						"disableScroll": true
 					}
 				},
@@ -3779,35 +3817,35 @@
 				},
 				{
 					"path": "layout/position",
-					"group": "2,10,0",
+					"group": "2,11,0",
 					"style": {
 						"navigationBarTitleText": "position"
 					}
 				},
 				{
 					"path": "layout/top",
-					"group": "2,10,1",
+					"group": "2,11,1",
 					"style": {
 						"navigationBarTitleText": "top"
 					}
 				},
 				{
 					"path": "layout/bottom",
-					"group": "2,10,2",
+					"group": "2,11,2",
 					"style": {
 						"navigationBarTitleText": "bottom"
 					}
 				},
 				{
 					"path": "layout/left",
-					"group": "2,10,3",
+					"group": "2,11,3",
 					"style": {
 						"navigationBarTitleText": "left"
 					}
 				},
 				{
 					"path": "layout/right",
-					"group": "2,10,4",
+					"group": "2,11,4",
 					"style": {
 						"navigationBarTitleText": "right"
 					}
@@ -3821,7 +3859,7 @@
 				},
 				{
 					"path": "layout/z-index",
-					"group": "2,11",
+					"group": "2,12",
 					"style": {
 						"navigationBarTitleText": "z-index"
 					}
@@ -3835,7 +3873,7 @@
 				},
 				{
 					"path": "layout/opacity",
-					"group": "2,13",
+					"group": "2,14",
 					"style": {
 						"navigationBarTitleText": "opacity"
 					}
@@ -3884,7 +3922,7 @@
 				},
 				{
 					"path": "overflow/overflow",
-					"group": "2,12",
+					"group": "2,13",
 					"style": {
 						"navigationBarTitleText": "overflow"
 					}
@@ -3926,56 +3964,56 @@
 				},
 				{
 					"path": "text/color",
-					"group": "2,15,0",
+					"group": "2,16,0",
 					"style": {
 						"navigationBarTitleText": "color"
 					}
 				},
 				{
 					"path": "text/font-family",
-					"group": "2,15,3",
+					"group": "2,16,3",
 					"style": {
 						"navigationBarTitleText": "font-family"
 					}
 				},
 				{
 					"path": "text/font-size",
-					"group": "2,15,2",
+					"group": "2,16,2",
 					"style": {
 						"navigationBarTitleText": "font-size"
 					}
 				},
 				{
 					"path": "text/font-style",
-					"group": "2,15,4",
+					"group": "2,16,4",
 					"style": {
 						"navigationBarTitleText": "font-style"
 					}
 				},
 				{
 					"path": "text/font-weight",
-					"group": "2,15,5",
+					"group": "2,16,5",
 					"style": {
 						"navigationBarTitleText": "font-weight"
 					}
 				},
 				{
 					"path": "text/letter-spacing",
-					"group": "2,15,16",
+					"group": "2,16,16",
 					"style": {
 						"navigationBarTitleText": "letter-spacing"
 					}
 				},
 				{
 					"path": "text/white-space",
-					"group": "2,15,17",
+					"group": "2,16,17",
 					"style": {
 						"navigationBarTitleText": "white-space"
 					}
 				},
 				{
 					"path": "text/word-break",
-					"group": "2,15,18",
+					"group": "2,16,18",
 					"style": {
 						"navigationBarTitleText": "word-break"
 					}
@@ -3988,35 +4026,35 @@
 				},
 				{
 					"path": "text/line-height",
-					"group": "2,15,14",
+					"group": "2,16,14",
 					"style": {
 						"navigationBarTitleText": "line-height"
 					}
 				},
 				{
 					"path": "text/text-align",
-					"group": "2,15,11",
+					"group": "2,16,11",
 					"style": {
 						"navigationBarTitleText": "text-align"
 					}
 				},
 				{
 					"path": "text/text-overflow",
-					"group": "2,15,12",
+					"group": "2,16,12",
 					"style": {
 						"navigationBarTitleText": "text-overflow"
 					}
 				},
 				{
 					"path": "text/text-decoration-line",
-					"group": "2,15,7",
+					"group": "2,16,7",
 					"style": {
 						"navigationBarTitleText": "text-decoration-line"
 					}
 				},
 				{
 					"path": "text/text-shadow",
-					"group": "2,15,13",
+					"group": "2,16,13",
 					"style": {
 						"navigationBarTitleText": "text-shadow"
 					}
@@ -4024,7 +4062,7 @@
 				// #ifdef APP || WEB || MP-WEIXIN
 				{
 					"path": "text/direction",
-					"group": "2,15,1",
+					"group": "2,16,1",
 					"style": {
 						"navigationBarTitleText": "direction"
 					}
@@ -4032,7 +4070,7 @@
 				// #endif
 				{
 					"path": "transition/transition",
-					"group": "2,17,0",
+					"group": "2,18,0",
 					"style": {
 						"navigationBarTitleText": "transition"
 					}
@@ -4040,7 +4078,7 @@
 				// #ifdef APP || WEB
 				{
 					"path": "animation/animation",
-					"group": "2,21",
+					"group": "2,22",
 					"style": {
 						"navigationBarTitleText": "animation"
 					}
@@ -4048,21 +4086,21 @@
 				// #endif
 				{
 					"path": "transition/transition-duration",
-					"group": "2,17,2",
+					"group": "2,18,2",
 					"style": {
 						"navigationBarTitleText": "transition-duration"
 					}
 				},
 				{
 					"path": "transition/transition-timing-function",
-					"group": "2,17,3",
+					"group": "2,18,3",
 					"style": {
 						"navigationBarTitleText": "transition-timing-function"
 					}
 				},
 				{
 					"path": "transition/transition-delay",
-					"group": "2,17,4",
+					"group": "2,18,4",
 					"style": {
 						"navigationBarTitleText": "transition-delay"
 					}
@@ -4075,35 +4113,35 @@
 				},
 				{
 					"path": "pointer-events/pointer-events",
-					"group": "2,19",
+					"group": "2,20",
 					"style": {
 						"navigationBarTitleText": "pointer-events"
 					}
 				},
 				{
 					"path": "transform/translate",
-					"group": "2,18",
+					"group": "2,19",
 					"style": {
 						"navigationBarTitleText": "translate"
 					}
 				},
 				{
 					"path": "transform/scale",
-					"group": "2,18",
+					"group": "2,19",
 					"style": {
 						"navigationBarTitleText": "scale"
 					}
 				},
 				{
 					"path": "transform/rotate",
-					"group": "2,18",
+					"group": "2,19",
 					"style": {
 						"navigationBarTitleText": "rotate"
 					}
 				},
 				{
 					"path": "variable/variable",
-					"group": "2,22",
+					"group": "2,23",
 					"style": {
 						"navigationBarTitleText": "预置css变量",
 						"pageOrientation": "auto"
@@ -4111,7 +4149,7 @@
 				},
 				{
 					"path": "overflow/overflow-visible-event",
-					"group": "2,12",
+					"group": "2,13",
 					"style": {
 						"navigationBarTitleText": "overflow-visible-event"
 					}
@@ -4124,7 +4162,7 @@
 				},
 				{
 					"path": "variable/custom_variable",
-					"group": "2,22",
+					"group": "2,23",
 					"style": {
 						"navigationBarTitleText": "自定义css变量",
 						"pageOrientation": "auto"
@@ -4132,7 +4170,7 @@
 				},
 				{
 					"path": "function/function",
-					"group": "2,22",
+					"group": "2,23",
 					"style": {
 						"navigationBarTitleText": "env 函数",
 						"pageOrientation": "auto"
@@ -4140,21 +4178,21 @@
 				},
 				{
 					"path": "function/rgb",
-					"group": "2,22",
+					"group": "2,23",
 					"style": {
 						"navigationBarTitleText": "rgb 函数"
 					}
 				},
 				{
 					"path": "function/rgba",
-					"group": "2,22",
+					"group": "2,23",
 					"style": {
 						"navigationBarTitleText": "rgba 函数"
 					}
 				},
 				{
 					"path": "function/url",
-					"group": "2,22",
+					"group": "2,23",
 					"style": {
 						"navigationBarTitleText": "url 函数"
 					}
@@ -4162,7 +4200,7 @@
 				// #ifdef APP || WEB
 				{
 					"path": "function/calc",
-					"group": "2,22",
+					"group": "2,23",
 					"style": {
 						"navigationBarTitleText": "calc 函数"
 					}
@@ -4170,28 +4208,28 @@
 				// #endif
 				{
 					"path": "style-isolation/style-isolation",
-					"group": "2,23",
+					"group": "2,24",
 					"style": {
 						"navigationBarTitleText": "style-isolation"
 					}
 				},
 				{
 					"path": "style-isolation/style-isolation-media",
-					"group": "2,23",
+					"group": "2,24",
 					"style": {
 						"navigationBarTitleText": "style-isolation 媒体查询"
 					}
 				},
 				{
 					"path": "specificity/specificity",
-					"group": "2,23",
+					"group": "2,24",
 					"style": {
 						"navigationBarTitleText": "specificity | 优先级"
 					}
 				},
 				{
 					"path": "selector/selector",
-					"group": "2,24",
+					"group": "2,25",
 					"style": {
 						"navigationBarTitleText": "selector | 选择器",
 						"backgroundColorContent": "#ffffff"
@@ -4200,7 +4238,7 @@
 				// #ifdef APP || WEB || MP
 				,{
 					"path": "prefers-color-scheme/prefers-color-scheme",
-					"group": "2,25",
+					"group": "2,26",
 					"style": {
 						"navigationBarTitleText": "深浅色主题"
 					}
@@ -4209,7 +4247,7 @@
 				// #ifdef APP || WEB || MP
 				,{
 					"path": "media-query/media-query",
-					"group": "2,25",
+					"group": "2,26",
 					"style": {
 						"navigationBarTitleText": "视口尺寸与方向",
 						"pageOrientation": "auto"
@@ -4219,7 +4257,7 @@
 				// #ifdef APP || WEB || MP-WEIXIN
 				,{
 					"path": "media-query/pointer-hover",
-					"group": "2,25",
+					"group": "2,26",
 					"style": {
 						"navigationBarTitleText": "指针与悬停"
 					}
@@ -4228,7 +4266,7 @@
 				// #ifdef APP || WEB || MP
 				,{
 					"path": "media-query/component-only",
-					"group": "2,25",
+					"group": "2,26",
 					"style": {
 						"navigationBarTitleText": "仅组件包含媒体查询",
 						"pageOrientation": "auto"
@@ -4238,7 +4276,7 @@
 				// #ifdef WEB
 				,{
 					"path": "page-body-scope/page-body-scope",
-					"group": "2,24",
+					"group": "2,25",
 					"style": {
 						"navigationBarTitleText": "page-body-scope | 页面 body scopeId"
 					}
@@ -5374,6 +5412,10 @@
 					]
 				},
 				{
+					"id": "css.properties.grid",
+					"name": "grid"
+				},
+				{
 					"id": "css.properties.background",
 					"name": "background",
 					"children": [
@@ -5619,10 +5661,6 @@
 				{
 					"id": "css.media-query",
 					"name": "@media | 媒体查询"
-				},
-				{
-					"id": "css.properties.grid",
-					"name": "Grid"
 				}
 			]
 		}

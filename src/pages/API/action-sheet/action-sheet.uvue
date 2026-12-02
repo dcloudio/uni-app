@@ -28,6 +28,12 @@
           type="default" @tap="showActionSheetAndShowAgainInCallback" id="btn-action-sheet-show">showActionSheet 并在回调中再次 showActionSheet</button>
       </view>
     </view>
+    <view class="uni-padding-wrap uni-common-mt">
+      <text>通过 alertText 设置提示文案；popover 仅 Web 端支持，请在大屏窗口下查看弹出位置。</text>
+      <view class="uni-btn-v">
+        <button id="btn-action-sheet-alert-popover" type="default" @tap="showActionSheetWithAlertTextAndPopover">测试 alertText 和 popover</button>
+      </view>
+    </view>
 </template>
 <script setup lang="ts">
   import { state, setLifeCycleNum } from '@/store/index.ts'
@@ -205,6 +211,34 @@
           })
       }
     })
+  }
+
+  const showActionSheetWithAlertTextAndPopover = () => {
+    const options: ShowActionSheetOptions = {
+      alertText: '这是 alertText 提示文案，请选择操作',
+      itemList: ['选项一', '选项二', '选项三'],
+      success: (res) => {
+        uni.showToast({
+          title: '点击了第' + res.tapIndex + '个选项',
+          icon: 'none'
+        })
+      },
+      fail: (error) => {
+        console.log('showActionSheetWithAlertTextAndPopover fail', error)
+      }
+    }
+    // #ifdef WEB
+    const rect = uni.getElementById('btn-action-sheet-alert-popover')?.getBoundingClientRect()
+    if (rect != null) {
+      options.popover = {
+        top: rect.top,
+        left: rect.left,
+        width: rect.width,
+        height: rect.height
+      }
+    }
+    // #endif
+    uni.showActionSheet(options)
   }
 
   const getLifeCycleNum = () => {

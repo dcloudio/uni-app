@@ -1,6 +1,6 @@
 <template>
-	<view class="uni-tab-bar-root"> <!-- 如果 tab 是一个非全屏的组件，需要套一层。如果是全屏场景，这一层可以省略 -->
-		<slot></slot>
+	<view ref="tabRoot" class="uni-tab-bar-root" :style="sideContentStyle"> <!-- 如果 tab 是一个非全屏的组件，需要套一层。如果是全屏场景，这一层可以省略 -->
+		<slot :sideInsetLeft="sideInsetLeft" :sideInsetRight="sideInsetRight"></slot>
 	</view>
 </template>
 
@@ -54,12 +54,15 @@ type Props = {
 	 *   "web": {"unixVer": "5.07"}
 	 * }
 	 */
-	tabContentHeightFull?: boolean
+	tabContentHeightFull?: boolean,
+	/** @description 由插槽内的滚动内容使用侧边避让距离，让滚动视口保持全宽 */
+	insetScrollContent?: boolean
 }
 
 // 定义组件属性
 const props = withDefaults(defineProps<Props>(), {
-	tabContentHeightFull: false
+	tabContentHeightFull: false,
+	insetScrollContent: false
 })
 
 // 定义事件
@@ -120,6 +123,23 @@ function registerContent() : number {
 }
 
 // 通过 provide 向子组件提供数据和方法
+const tabRoot = ref<UniElement | null>(null)
+const sideEdge = ref<'left' | 'right'>('right')
+const sideWidth = ref(0)
+const sideInsetLeft = computed(() => !tabContentHeightFull.value && sideEdge.value == 'left' ? sideWidth.value : 0)
+const sideInsetRight = computed(() => !tabContentHeightFull.value && sideEdge.value == 'right' ? sideWidth.value : 0)
+const sideContentStyle = computed(() => {
+	if (props.insetScrollContent || tabContentHeightFull.value || sideWidth.value <= 0) return ''
+	return 'box-sizing:border-box;padding-' + sideEdge.value + ':' + sideWidth.value + 'px;'
+})
+
+function reserveTabSide(edge: 'left' | 'right', width: number): void {
+	sideEdge.value = edge
+	sideWidth.value = width
+}
+
+provide('uniTabRoot', tabRoot)
+provide('uniTabReserveSide', reserveTabSide)
 provide('uniTabBarCurrentIndex', currentIndex)
 provide('uniTabBarChangeTab', changeTab)
 provide('uniTabBarRegisterContent', registerContent)

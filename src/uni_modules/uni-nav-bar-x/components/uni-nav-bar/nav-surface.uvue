@@ -1,0 +1,29 @@
+<template>
+  <!-- #ifdef APP-IOS -->
+  <glass-effect-view class="nav-surface" glass-style="regular" :interactive="interactive"
+    :style="interactive ? 'overflow:visible;' : ''">
+    <slot></slot>
+  </glass-effect-view>
+  <!-- #endif -->
+  <!-- #ifndef APP-IOS -->
+  <view class="nav-surface"><slot></slot></view>
+  <!-- #endif -->
+</template>
+
+<script setup lang="ts">
+  /** @description 导航栏内部材质容器；非 iOS 使用普通容器。 */
+  defineProps({
+    /** @description 是否启用玻璃材质的按压交互。 */
+    interactive: { type: Boolean, default: false }
+  })
+</script>
+
+<style>
+  .nav-surface {
+    min-height: 44px;
+    border-radius: 22px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+  }
+</style>

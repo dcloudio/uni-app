@@ -1034,7 +1034,7 @@ export interface InnerAudioContext {
      */
     volume: number;
     /**
-     * 播放的倍率。可取值： 0.5/0.8/1.0/1.25/1.5/2.0，默认值为1.0。（仅 App 支持）
+     * 播放的倍率。可取值： 0.5/0.8/1.0/1.25/1.5/2.0，默认值为1.0。
      * @defaultValue 1.0
      * @uniPlatform
      {

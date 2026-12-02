@@ -67,9 +67,12 @@ const props = withDefaults(defineProps<Props>(), {
 const registerMidButton = inject<(width : number, height : number) => void>('uniTabListRegisterMidButton', (width : number, height : number) => {})
 
 
+const unregisterMidButton = inject<() => void>('uniTabListUnregisterMidButton', () => {})
+
 onMounted(() => {
 	registerMidButton(props.width, props.height)
 })
+onUnmounted(unregisterMidButton)
 </script>
 
 <style>

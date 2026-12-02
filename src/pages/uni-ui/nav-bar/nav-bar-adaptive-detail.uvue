@@ -1,0 +1,121 @@
+<template>
+  <uni-nav-bar title="二级自适应导航栏" style="z-index: 10;" right-class="adaptive-actions"
+    :class="{ 'opaque-navbar': !contentInsets.adaptive }">
+    <template #right="{ direction }">
+      <view style="align-items: center;" :style="{ flexDirection: direction }">
+        <view class="action" @click="recordAction('刷新')"
+          <!-- #ifdef WEB -->
+          tabindex="0" @keydown="onActionKeydown($event, '刷新')"
+          <!-- #endif -->
+        ><text class="action-text" flatten>↻</text></view>
+        <view class="action" @click="recordAction('添加')"
+          <!-- #ifdef WEB -->
+          tabindex="0" @keydown="onActionKeydown($event, '添加')"
+          <!-- #endif -->
+        ><text class="action-text" flatten>＋</text></view>
+      </view>
+    </template>
+  </uni-nav-bar>
+  <scroll-view class="detail-scroll" style="position: absolute;left: 0;right: 0;top: 0;bottom: 0;z-index: 0;"
+    :style="{ paddingLeft: contentInsets.left + 'px', paddingRight: contentInsets.right + 'px', paddingTop: contentInsets.top }">
+    <text class="uni-h4">二级页面跳转与返回</text>
+    <text class="description">本页使用独立的 uni-nav-bar 实例。观察页面打开动画、返回动画，以及前后两个页面的导航栏是否重叠或残留。</text>
+    <text class="description">可在本页折叠、展开或旋转设备后再返回，检查上一级页面是否恢复正确的导航布局。</text>
+    <text class="description">滚动正文，观察导航栏标题和按钮是否始终可见。</text>
+    <text class="description">本页已显示 {{ showCount }} 次；onResize {{ resizeCount }} 次。</text>
+    <text class="description">{{ result }}</text>
+    <button @click="goBack">返回上一级自适应页面</button>
+    <text class="uni-h4">当前窗口</text>
+    <text class="snapshot">{{ snapshot }}</text>
+    <view v-for="item in 8" :key="item" class="scroll-row">
+      <text class="uni-h4" flatten>二级页面内容 {{ item }}</text>
+      <button @click="recordAction('正文按钮 ' + item)">点击验证正文交互</button>
+    </view>
+  </scroll-view>
+</template>
+
+<script setup lang="ts">
+  import type { NavWindow } from '@/uni_modules/uni-nav-bar-x/components/uni-nav-bar/nav-layout'
+  import { resolveNavLayout } from '@/uni_modules/uni-nav-bar-x/components/uni-nav-bar/nav-layout'
+
+  const windowInfo = shallowRef<NavWindow | null>(null)
+  const showCount = ref(0)
+  const resizeCount = ref(0)
+  const result = ref('尚未点击本页操作按钮')
+  const snapshot = ref('')
+  let clicks = 0
+  let ready = false
+  let isIOSPhone = false
+  // #ifdef APP-IOS
+  isIOSPhone = uni.getDeviceInfo({ filter: ['deviceType'] }).deviceType == 'phone'
+  // #endif
+  const defaultContentTop = 'calc(var(--status-bar-height, 0px) + 44px)'
+
+  const contentInsets = computed(() => {
+    const info = windowInfo.value
+    if (info == null) return { left: 16, right: 16, top: defaultContentTop, adaptive: false }
+    const left = (info.safeAreaInsets?.left ?? 0) + 16
+    const right = (info.safeAreaInsets?.right ?? 0) + 16
+    const layout = resolveNavLayout(info, isIOSPhone, 44, 88)
+    if ((layout.placement == 'top' && !layout.sharedTopRow) ||
+        (layout.placement != 'top' && layout.railBottom - layout.railTop < 144)) {
+      const topLayout = layout.hasDuoLayout ? resolveNavLayout(info, false, 44, 88) : null
+      return { left, right, top: topLayout == null ? defaultContentTop : (topLayout.headerTop + 44) + 'px', adaptive: false }
+    }
+    return {
+      left: layout.placement == 'left' ? Math.max(left, layout.railLeft + layout.railWidth + 16) : left,
+      right: layout.placement == 'right' ? Math.max(right, info.windowWidth - layout.railLeft + 16) : right,
+      top: (layout.sharedTopRow ? layout.minHeaderHeight : Math.max(layout.headerTop + 60, layout.minHeaderHeight)) + 'px',
+      adaptive: true
+    }
+  })
+
+  function readWindow() {
+    const info = uni.getWindowInfo() as unknown as NavWindow
+    windowInfo.value = info
+    snapshot.value = JSON.stringify({ windowWidth: info.windowWidth, windowHeight: info.windowHeight,
+      safeAreaInsets: info.safeAreaInsets, reservedRegions: info.reservedRegions ?? [] })
+  }
+  function recordAction(name: string) {
+    clicks++
+    result.value = name + '：第 ' + clicks + ' 次点击'
+    if (name == '刷新') readWindow()
+  }
+  function goBack() {
+    uni.navigateBack({})
+  }
+  onReady(() => {
+    ready = true
+    readWindow()
+  })
+  onShow(() => { showCount.value++; if (ready) readWindow() })
+  onResize(() => { resizeCount.value++; if (ready) readWindow() })
+  // #ifdef WEB
+  function onActionKeydown(event: KeyboardEvent, name: string) {
+    if (event.key == 'Enter' || event.key == ' ') {
+      event.preventDefault()
+      recordAction(name)
+    }
+  }
+  // #endif
+</script>
+
+<style>
+  page { height: 100%; padding: 0; }
+  .opaque-navbar { background-color: #efeff4; }
+  .adaptive-actions { width: auto; }
+  .detail-scroll { padding-bottom: calc(var(--uni-safe-area-inset-bottom, 0px) + 16px); background-color: #e7effb; }
+  .action { width: 44px; height: 44px; align-items: center; justify-content: center; }
+  .action-text { font-size: 24px; }
+  .description { margin-bottom: 12px; line-height: 22px; }
+  .snapshot { font-size: 12px; line-height: 18px; margin-bottom: 16px; }
+  .scroll-row { min-height: 160px; justify-content: center; padding-bottom: 16px; }
+  @media (prefers-color-scheme: dark) {
+    .opaque-navbar { background-color: #1a1a1a; }
+    .detail-scroll { background-color: #172537; }
+  }
+  /* #ifdef WEB */
+  .action { cursor: pointer; }
+  .action:focus-visible { outline: 2px solid #007aff; outline-offset: 2px; }
+  /* #endif */
+</style>

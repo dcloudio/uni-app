@@ -1,0 +1,49 @@
+/** Hinge state. (铰链状态。) */
+export type UniHingeStatus =
+  | 'unknown'
+  | 'closed'
+  | 'partially-open'
+  | 'fully-open'
+
+/** Receives the current state, or null when unavailable. (接收状态值，无可用铰链信息时为 null。) */
+export type OnHingeChangeCallback = (status: UniHingeStatus | null) => void
+
+export type GetHingeStatus = () => UniHingeStatus | null
+export type OnHingeChange = (callback: OnHingeChangeCallback) => number
+export type OffHingeChange = (id?: number | null) => void
+
+export interface Uni {
+  /**
+   * Gets the current window's hinge state. (同步获取当前窗口的铰链状态。)
+   * @return {UniHingeStatus | null} 普通设备、系统不支持或窗口未提供铰链信息时返回 null。
+   * @uniPlatform {
+   *   "app": {
+   *     "ios": { "uniVer": "x", "unixVer": "x", "unixVaporVer": "5.35" }
+   *   }
+   * }
+   */
+  getHingeStatus(): UniHingeStatus | null
+
+  /**
+   * Subscribes to hinge state changes. (监听铰链状态变化。)
+   * @param {OnHingeChangeCallback} callback 状态变化回调。
+   * @return {number} 用于注销的监听编号；Runtime 尚未就绪时返回 0。
+   * @uniPlatform {
+   *   "app": {
+   *     "ios": { "uniVer": "x", "unixVer": "x", "unixVaporVer": "5.35" }
+   *   }
+   * }
+   */
+  onHingeChange(callback: OnHingeChangeCallback): number
+
+  /**
+   * Removes hinge subscriptions. (注销铰链状态监听。)
+   * @param {number | null} id 指定监听编号；省略或为 null 时注销全部监听。
+   * @uniPlatform {
+   *   "app": {
+   *     "ios": { "uniVer": "x", "unixVer": "x", "unixVaporVer": "5.35" }
+   *   }
+   * }
+   */
+  offHingeChange(id?: number | null): void
+}

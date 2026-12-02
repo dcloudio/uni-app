@@ -158,14 +158,20 @@
     }
 
     const onChunkReceivedCallback1 = (response : RequestTaskOnChunkReceivedListenerResult) => {
-      const chunkText : string = new TextDecoder().decode(response.data)
-      console.log("-------onChunkReceived监听1------", chunkText)
-      res.value += `onChunkReceived监听1：\n ${chunkText}`
+      // harmony jsvm 暂不支持 TextDecoder，需要做判空处理
+      if(typeof TextDecoder !== 'undefined'){
+        const chunkText : string = new TextDecoder().decode(response.data)
+        console.log("-------onChunkReceived监听1------", chunkText)
+        res.value += `onChunkReceived监听1：\n ${chunkText}`
+      }
     }
     const onChunkReceivedCallback2 = (response : RequestTaskOnChunkReceivedListenerResult) => {
-      const chunkText : string = new TextDecoder().decode(response.data)
-      console.log("-------onChunkReceived监听2------", chunkText)
-      res.value += `onChunkReceived监听2：\n ${chunkText}`
+      // harmony jsvm 暂不支持 TextDecoder，需要做判空处理
+      if(typeof TextDecoder !== 'undefined'){
+        const chunkText : string = new TextDecoder().decode(response.data)
+        console.log("-------onChunkReceived监听2------", chunkText)
+        res.value += `onChunkReceived监听2：\n ${chunkText}`
+      }
     }
 
     if (onHeadersReceivedObseves.value.includes(2)) {

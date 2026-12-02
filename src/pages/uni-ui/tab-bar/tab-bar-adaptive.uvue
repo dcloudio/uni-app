@@ -1,0 +1,73 @@
+<template>
+	<view class="adaptive-page">
+		<uni-nav-bar title="TabBar 窗口自适应">
+			<template #right="{ direction }">
+				<view class="nav-action" :style="{ flexDirection: direction }" @click="placement = placement == 'auto' ? 'bottom' : 'auto'">
+					<text>⇄</text>
+				</view>
+			</template>
+		</uni-nav-bar>
+		<uni-tab style="flex: 1" :active-index="activeIndex" :tab-content-height-full="overlay" :inset-scroll-content="true" @change="activeIndex = $event">
+			<template #default="{ sideInsetLeft, sideInsetRight }">
+				<uni-tab-content v-for="tab in tabs" :key="tab.title">
+					<scroll-view class="tab-demo-scroll">
+						<view class="tab-demo-content" :style="{ paddingLeft: (12 + sideInsetLeft) + 'px', paddingRight: (12 + sideInsetRight) + 'px' }">
+							<text class="demo-heading">{{ tab.title }}</text>
+							<button @click="placement = placement == 'auto' ? 'bottom' : 'auto'">{{ placement == 'auto' ? '固定底栏' : '恢复自适应' }}</button>
+							<button v-if="tabs.length == 4" @click="showMidButton = !showMidButton">{{ showMidButton ? '移除中间按钮' : '添加中间按钮' }}</button>
+							<button @click="overlay = !overlay">{{ overlay ? '给 TabBar 留出内容空间' : '内容延伸到玻璃背后' }}</button>
+							<button v-if="tabs.length == 4 && !showMidButton" @click="removeLastTab">移除「模板」标签</button>
+							<text v-for="row in 28" :key="row" class="demo-row">{{ tab.title }} · {{ row }}</text>
+						</view>
+					</scroll-view>
+				</uni-tab-content>
+				<uni-tab-bar :placement="placement">
+					<template v-for="(tab, index) in tabs" :key="tab.title">
+						<uni-tab-midbutton v-if="showMidButton && index == 2" :width="50" :height="50">
+							<view class="nav-action" @click="uni.showToast({ title: '中间按钮', icon: 'none' })"><text>＋</text></view>
+						</uni-tab-midbutton>
+						<uni-tab-item :badge-text="index == 1 ? '2' : null">
+							<template #icon>
+								<image :src="activeIndex == index ? tab.activeIcon : tab.icon" class="tab-demo-icon"></image>
+							</template>
+							<template #default>
+								<text class="tab-demo-label" :class="{ 'tab-demo-active': activeIndex == index }">{{ tab.title }}</text>
+							</template>
+						</uni-tab-item>
+					</template>
+				</uni-tab-bar>
+			</template>
+		</uni-tab>
+	</view>
+</template>
+
+<script setup lang="ts">
+const activeIndex = ref(0)
+const placement = ref<'auto' | 'bottom'>('auto')
+const overlay = ref(false)
+const showMidButton = ref(false)
+const tabs = ref([
+	{ title: '组件', icon: '/static/component.png', activeIcon: '/static/componentHL.png' },
+	{ title: 'API', icon: '/static/api.png', activeIcon: '/static/apiHL.png' },
+	{ title: 'CSS', icon: '/static/css.png', activeIcon: '/static/cssHL.png' },
+	{ title: '模板', icon: '/static/template.png', activeIcon: '/static/templateHL.png' }
+])
+
+function removeLastTab(): void {
+	if (activeIndex.value == tabs.value.length - 1) activeIndex.value = 0
+	tabs.value.pop()
+}
+</script>
+
+<style>
+page { height: 100%; padding: 0; }
+.adaptive-page { flex: 1; }
+.nav-action { width: 44px; height: 44px; justify-content: center; align-items: center; }
+.tab-demo-scroll { flex: 1; }
+.tab-demo-content { padding: 12px; }
+.demo-heading { font-size: 19px; font-weight: 600; margin-bottom: 12px; }
+.demo-row { padding: 12px; }
+.tab-demo-icon { width: 24px; height: 24px; }
+.tab-demo-label { font-size: 10px; color: rgb(122, 126, 131); }
+.tab-demo-active { color: #007aff; }
+</style>

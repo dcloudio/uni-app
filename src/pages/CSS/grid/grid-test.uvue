@@ -1,43 +1,59 @@
 <template>
   <view class="grid-test">
-    <view v-if="caseNames.length > 1" id="grid-case-picker" class="case-picker" @tap="data.showCases = !data.showCases">
-      <text class="case-label">测试项 · {{ caseNames[data.caseIndex] }} {{ data.showCases ? '▴' : '▾' }}</text>
-    </view>
-    <view v-if="data.showCases" class="options">
-      <button v-for="(name, index) in caseNames" :key="name" :id="'grid-case-' + index"
-        size="mini" class="option" @tap="selectCase(index)">{{ name }}</button>
-    </view>
-    <text class="note">{{ current.note }}</text>
-
+		<view v-if="caseNames.length > 1" id="grid-case-picker" class="case-picker">
+		  <text class="case-label">测试项 · {{ caseNames[data.caseIndex] }}</text>
+		</view>
     <view id="grid-preview" class="preview">
       <view v-for="(label, index) in labels" :key="label" :id="'grid-cell-' + (index + 1)"
         class="grid-cell" :class="'grid-cell-' + (index + 1)">
         <text class="cell-label">{{ label }}</text>
       </view>
     </view>
-
-    <view class="results">
-      <text class="result">设置值：{{ data.requested }}</text>
-      <text v-for="line in data.readback" :key="line" class="result">{{ line }}</text>
-      <text v-if="data.status != ''" class="result">{{ data.status }}</text>
-    </view>
-
-    <text v-if="current.values.length > 0" class="case-label">预设值</text>
-    <view v-if="current.values.length > 0" class="options">
-      <button v-for="(value, index) in current.values" :key="value" :id="'grid-value-' + index"
-        size="mini" class="option" @tap="applyValue(value)">{{ value == '' ? '清空声明' : value }}</button>
-    </view>
-    <view class="input-row">
-      <input class="custom-input" :value="data.input" :maxlength="-1" confirm-type="go"
-        placeholder="自定义值" @input="updateInput" @confirm="confirmInput" />
-      <button size="mini" class="action" @tap="applyValue(data.input)">应用</button>
-      <button size="mini" class="action" @tap="applyValue('')">清空</button>
-    </view>
-    <view v-if="invalidValues.length > 0">
-      <text class="case-label">拒绝用例 · 检查样式与布局是否保持原值</text>
-      <view class="options">
-        <button v-for="(value, index) in invalidValues" :key="value" :id="'grid-invalid-' + index"
-          size="mini" class="option" @tap="applyValue(value, true)">{{ value }}</button>
+    <slot />
+    <view class="grid-controls">
+      <text class="case-label">测试属性</text>
+      <radio-group class="case-options" @change="changeCase">
+        <label v-for="(name, index) in caseNames" :key="index" :id="'grid-case-' + index"
+          :for="'grid-case-radio-' + index" class="case-option">
+          <radio :id="'grid-case-radio-' + index" class="case-radio"
+            :value="index.toString()" :checked="data.caseIndex == index" />
+          <text class="case-option-text">{{ name }}</text>
+        </label>
+      </radio-group>
+			<text v-if="current.values.length > 0" class="case-label">预设值</text>
+			<radio-group v-if="current.values.length > 0" :key="'preset-' + data.caseIndex"
+			  class="case-options" @change="changePreset">
+			  <label v-for="(value, index) in current.values" :key="index" :id="'grid-value-' + index"
+			    :for="'grid-value-radio-' + index" class="case-option">
+			    <radio :id="'grid-value-radio-' + index" class="case-radio"
+			      :value="index.toString()" :checked="data.presetIndex == index" />
+			    <text class="case-option-text">{{ value == '' ? '清空声明' : value }}</text>
+			  </label>
+			</radio-group>
+			
+			<text class="note">{{ current.note }}</text>
+      <view class="results">
+        <text class="result">设置值：{{ data.requested }}</text>
+        <text v-for="line in data.readback" :key="line" class="result">{{ line }}</text>
+        <text v-if="data.status != ''" class="result">{{ data.status }}</text>
+      </view>
+      
+      <view class="input-row">
+        <input class="custom-input" :value="data.input" :maxlength="-1" confirm-type="go"
+          placeholder="自定义值" @input="updateInput" @confirm="confirmInput" />
+        <button size="mini" class="action" @tap="applyValue(data.input)">应用</button>
+        <button size="mini" class="action" @tap="applyValue('')">清空</button>
+      </view>
+      <view v-if="invalidValues.length > 0">
+        <text class="case-label">拒绝用例 · 检查样式与布局是否保持原值</text>
+        <radio-group :key="'invalid-' + data.caseIndex" class="case-options" @change="changeInvalid">
+          <label v-for="(value, index) in invalidValues" :key="index" :id="'grid-invalid-' + index"
+            :for="'grid-invalid-radio-' + index" class="case-option">
+            <radio :id="'grid-invalid-radio-' + index" class="case-radio"
+              :value="index.toString()" :checked="data.invalidIndex == index" />
+            <text class="case-option-text">{{ value }}</text>
+          </label>
+        </radio-group>
       </view>
     </view>
   </view>
@@ -50,6 +66,8 @@
   const labels = ['A', 'B', 'C', 'D', 'E', 'F']
   const data = reactive({
     caseIndex: 0,
+    presetIndex: -1,
+    invalidIndex: -1,
     showCases: false,
     input: '',
     requested: '',
@@ -115,6 +133,12 @@
     }
     const id = ++revision
 
+    if (invalid) {
+      data.invalidIndex = (test.invalid ?? []).indexOf(value)
+    } else {
+      data.presetIndex = test.values.indexOf(value)
+      data.invalidIndex = -1
+    }
     data.input = value
     data.requested = test.property + ' = ' + (value == '' ? '（清空）' : value)
     data.status = invalid ? '正在校验…' : '正在应用样式…'
@@ -160,6 +184,8 @@
     const id = ++revision
     const previous = activeCase
     data.caseIndex = index
+    data.presetIndex = -1
+    data.invalidIndex = -1
     const test = current.value
     data.readback = []
     data.requested = ''
@@ -168,16 +194,6 @@
     if (id != revision) return
     if (previous != null) clearCase(previous)
 
-    writeStyles([
-      { property: 'display', value: 'grid' },
-      { property: 'flex-direction', value: 'row' },
-      { property: 'grid-template-columns', value: '54px 72px 84px' },
-      { property: 'grid-template-rows', value: '34px 44px 54px' },
-      { property: 'grid-auto-rows', value: '24px' },
-      { property: 'grid-auto-columns', value: '28px' },
-      { property: 'align-content', value: 'start' },
-      { property: 'gap', value: '4px' }
-    ])
     activeCase = test
     writeStyles(test.setup)
     if (test.values.length > 0) {
@@ -201,6 +217,23 @@
     setupCase(index)
   }
 
+  function changeCase(event: UniRadioGroupChangeEvent) {
+    const index = parseInt(event.detail.value)
+    if (index >= 0 && index < props.cases.length) selectCase(index)
+  }
+
+  function changePreset(event: UniRadioGroupChangeEvent) {
+    const index = parseInt(event.detail.value)
+    const values = current.value.values
+    if (index >= 0 && index < values.length) applyValue(values[index])
+  }
+
+  function changeInvalid(event: UniRadioGroupChangeEvent) {
+    const index = parseInt(event.detail.value)
+    const values = invalidValues.value
+    if (index >= 0 && index < values.length) applyValue(values[index], true)
+  }
+
   function updateInput(event: UniInputEvent) {
     data.input = event.detail.value
   }
@@ -215,7 +248,7 @@
 </script>
 
 <style>
-  .grid-test {
+  .grid-controls {
     padding: 12px;
   }
 
@@ -230,6 +263,28 @@
     font-weight: bold;
   }
 
+  .case-options {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+
+  .case-option {
+    flex-direction: row;
+    align-items: center;
+    max-width: 100%;
+    margin: 6px 12px 6px 0;
+  }
+
+  .case-radio {
+    flex-shrink: 0;
+    margin-right: 6px;
+  }
+
+  .case-option-text {
+    flex-shrink: 1;
+  }
+
   .note {
     color: #43566d;
     font-size: 13px;
@@ -237,9 +292,16 @@
   }
 
   .preview {
+    display: grid;
+    flex-direction: row;
+    grid-template-columns: 54px 72px 84px;
+    grid-template-rows: 34px 44px 54px;
+    grid-auto-rows: 24px;
+    grid-auto-columns: 28px;
+    align-content: start;
+    gap: 4px;
     width: 100%;
     height: 208px;
-    margin-top: 10px;
     background-color: #e4e9f0;
   }
 
@@ -289,16 +351,6 @@
     color: #182b42;
     font-size: 13px;
     margin-top: 2px;
-  }
-
-  .options {
-    flex-direction: row;
-    flex-wrap: wrap;
-    margin-top: 4px;
-  }
-
-  .option {
-    margin: 2px 4px 2px 0;
   }
 
   .input-row {

@@ -121,4 +121,8 @@
 		align-items: center;
 		gap: 8px;
 	}
+	.uni-bare{
+		background-color: transparent;
+		border: none;
+	}
 </style>

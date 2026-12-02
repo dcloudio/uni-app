@@ -1,0 +1,20 @@
+import {
+  UniHingeStatus,
+  OnHingeChangeCallback,
+  GetHingeStatus,
+  OnHingeChange
+} from '../interface.uts'
+
+export const getHingeStatus: GetHingeStatus = function(): UniHingeStatus | null {
+  return UTSiOS.getHingeStatus() as UniHingeStatus | null
+}
+
+export const onHingeChange: OnHingeChange = function(callback: OnHingeChangeCallback): number {
+  return UTSiOS.onHingeChange((status: string | null): void => {
+    callback(status as UniHingeStatus | null)
+  })
+}
+
+export function offHingeChange(id: number | null = null): void {
+  UTSiOS.offHingeChange(id)
+}

@@ -1,0 +1,169 @@
+<template>
+  <uni-nav-bar style="z-index: 10;" right-class="adaptive-actions"
+    :class="{ 'opaque-navbar': !contentInsets.adaptive }"
+    :title="longTitle ? '很长的自定义导航栏标题：观察标题是否保持在可用区域内' : '窗口自适应导航栏'"
+    :placement="forceTop ? 'top' : 'auto'" :hide-default-back="hideBack">
+    <template #right="{ direction }">
+      <view style="display: flex;align-items: center;" :style="{ flexDirection: direction }">
+        <view class="action" @click="countAction('更多')"
+          <!-- #ifdef WEB -->
+          tabindex="0" @keydown="onActionKeydown($event, '更多')"
+          <!-- #endif -->
+        ><text class="action-text" flatten>⋯</text></view>
+        <view v-if="twoActions" class="action" @click="countAction('添加')"
+          <!-- #ifdef WEB -->
+          tabindex="0" @keydown="onActionKeydown($event, '添加')"
+          <!-- #endif -->
+        ><text class="action-text" flatten>＋</text></view>
+      </view>
+    </template>
+  </uni-nav-bar>
+  <scroll-view class="test-scroll" style="position: absolute;left: 0;right: 0;top: 0;bottom: 0;z-index: 0;"
+    :style="{ paddingLeft: contentLeft + 'px', paddingRight: contentRight + 'px', paddingTop: contentTop }">
+    <text class="uni-h4">布局与交互</text>
+    <text class="description">折叠、展开、旋转或切换前后台，观察顶部标题和侧边按钮。普通设备和不支持区域数据的平台应保持顶部导航。</text>
+    <text class="description">按钮之间的空白应可滑动下方内容；返回箭头应正常返回。右侧两个操作会随布局横排或竖排。</text>
+    <text class="result">{{ result }}</text>
+    <button @click="openDetail">打开二级自适应导航栏页面</button>
+    <text class="description">当前页已显示 {{ showCount }} 次。进入二级页面后，使用导航返回按钮或正文返回按钮，检查本页导航栏及滚动位置是否正常。</text>
+    <view class="setting"><text>强制顶部布局</text><switch :checked="forceTop" @change="forceTop = $event.detail.value" /></view>
+    <view class="setting"><text>两个操作按钮</text><switch :checked="twoActions" @change="twoActions = $event.detail.value" /></view>
+    <view class="setting"><text>长标题</text><switch :checked="longTitle" @change="longTitle = $event.detail.value" /></view>
+    <view class="setting"><text>隐藏默认返回按钮</text><switch :checked="hideBack" @change="hideBack = $event.detail.value" /></view>
+    <view class="setting"><text>标记系统保留区域</text><switch :checked="showRegions" @change="showRegions = $event.detail.value" /></view>
+    <button @click="readWindow()">重新读取窗口信息</button>
+    <text class="uni-h4">窗口数据</text>
+    <text class="description">窗口 {{ windowWidth }} × {{ windowHeight }}；保留区域 {{ regions.length }} 个；onResize {{ resizeCount }} 次。</text>
+    <text class="description">若已展开但没有保留区域，请核对当前 Runtime 与 getWindowInfo 插件是否已恢复字段透传。</text>
+    <text class="snapshot">{{ snapshot }}</text>
+    <text class="uni-h4">滚动时的导航栏效果</text>
+    <view v-for="item in 8" :key="item" class="scroll-row" :style="{ backgroundColor: item % 2 == 0 ? '#b2dbc4' : '#dbe9fc' }">
+      <text class="row-text" flatten>滚动内容 {{ item }}</text>
+      <button @click="countAction('正文按钮 ' + item)">点击验证正文交互</button>
+    </view>
+  </scroll-view>
+  <template v-if="showRegions">
+    <view v-for="(region, index) in regions" :key="index" class="region-marker" style="position: fixed;pointer-events: none;"
+      :style="{ left: region.rect.left + 'px', top: (region.rect.top - contentOffsetY) + 'px', width: region.rect.width + 'px', height: region.rect.height + 'px' }">
+      <text class="marker-label" flatten>{{ region.type }}</text>
+    </view>
+  </template>
+</template>
+
+<script setup lang="ts">
+  import type { NavWindow, NavRegion } from '@/uni_modules/uni-nav-bar-x/components/uni-nav-bar/nav-layout'
+  import { resolveNavLayout } from '@/uni_modules/uni-nav-bar-x/components/uni-nav-bar/nav-layout'
+  const forceTop = ref(false)
+  const twoActions = ref(true)
+  const longTitle = ref(false)
+  const hideBack = ref(false)
+  const showRegions = ref(false)
+  const result = ref('尚未点击操作按钮')
+  const regions = ref<NavRegion[]>([])
+  const snapshot = ref('')
+  const windowWidth = ref(0)
+  const windowHeight = ref(0)
+  const resizeCount = ref(0)
+  const showCount = ref(0)
+  const windowInfo = shallowRef<NavWindow | null>(null)
+  const defaultContentTop = 'calc(var(--status-bar-height, 0px) + 44px)'
+  const contentInsets = computed(() => {
+    const info = windowInfo.value
+    if (info == null) return { left: 16, right: 16, top: defaultContentTop, adaptive: false }
+    const left = (info.safeAreaInsets?.left ?? 0) + 16
+    const right = (info.safeAreaInsets?.right ?? 0) + 16
+    const backWidth = hideBack.value ? 0 : 44
+    const actionsWidth = twoActions.value ? 88 : 44
+    const layout = resolveNavLayout(info, isIOSPhone, backWidth, actionsWidth)
+    const controlsHeight = (hideBack.value ? 0 : 56) + (twoActions.value ? 88 : 44)
+    if (forceTop.value || (layout.placement == 'top' && !layout.sharedTopRow) ||
+        (layout.placement != 'top' && controlsHeight > layout.railBottom - layout.railTop)) {
+      const topLayout = layout.hasDuoLayout ? resolveNavLayout(info, false, backWidth, actionsWidth) : null
+      return { left, right, top: topLayout == null ? defaultContentTop : (topLayout.headerTop + 44) + 'px', adaptive: false }
+    }
+    return {
+      left: layout.placement == 'left' ? Math.max(left, layout.railLeft + layout.railWidth + 16) : left,
+      right: layout.placement == 'right' ? Math.max(right, info.windowWidth - layout.railLeft + 16) : right,
+      top: (layout.sharedTopRow ? layout.minHeaderHeight : Math.max(layout.headerTop + 60, layout.minHeaderHeight)) + 'px',
+      adaptive: true
+    }
+  })
+  const contentLeft = computed(() => contentInsets.value.left)
+  const contentRight = computed(() => contentInsets.value.right)
+  const contentTop = computed(() => contentInsets.value.top)
+  const contentOffsetY = ref(0)
+  let clicks = 0
+  let ready = false
+  let isIOSPhone = false
+  // #ifdef APP-IOS
+  isIOSPhone = uni.getDeviceInfo({ filter: ['deviceType'] }).deviceType == 'phone'
+  // #endif
+
+  function readWindow() {
+    const info = uni.getWindowInfo() as unknown as NavWindow
+    windowInfo.value = info
+    windowWidth.value = info.windowWidth
+    windowHeight.value = info.windowHeight
+    regions.value = Array.isArray(info.reservedRegions) ? info.reservedRegions : []
+    contentOffsetY.value = info.windowTop ?? 0
+    const data = { windowWidth: info.windowWidth, windowHeight: info.windowHeight,
+      windowTop: info.windowTop, statusBarHeight: info.statusBarHeight, safeAreaInsets: info.safeAreaInsets,
+      reservedRegions: regions.value, screenCornerMetrics: info.screenCornerMetrics ?? null }
+    snapshot.value = JSON.stringify(data)
+  }
+  function countAction(name: string) {
+    clicks++
+    result.value = name + '：第 ' + clicks + ' 次点击'
+  }
+  function openDetail() {
+    uni.navigateTo({
+      url: '/pages/uni-ui/nav-bar/nav-bar-adaptive-detail',
+      fail: (error) => { result.value = '页面跳转失败：' + error.errMsg }
+    })
+  }
+  onReady(() => {
+    ready = true
+    readWindow()
+  })
+  onShow(() => { showCount.value++; if (ready) readWindow() })
+  onResize(() => { resizeCount.value++; if (ready) readWindow() })
+  // #ifdef WEB
+  function onActionKeydown(event: KeyboardEvent, name: string) {
+    if (event.key == 'Enter' || event.key == ' ') {
+      event.preventDefault()
+      countAction(name)
+    }
+  }
+  // #endif
+</script>
+
+<style>
+  page { height: 100%; padding: 0; }
+  .opaque-navbar { background-color: #efeff4; }
+  .adaptive-actions { width: auto; }
+  .test-scroll {
+    flex: 1;
+    padding-bottom: calc(var(--uni-safe-area-inset-bottom, 0px) + 16px);
+    background-color: #e7f3d4;
+  }
+  .action { width: 44px; height: 44px; align-items: center; justify-content: center; }
+  .action-text { font-size: 24px; }
+  .description { margin-bottom: 12px; line-height: 22px; }
+  .result { margin-bottom: 12px; }
+  .setting { flex-direction: row; align-items: center; justify-content: space-between; min-height: 52px; }
+  .snapshot { font-size: 12px; line-height: 18px; margin-bottom: 16px; }
+  .scroll-row { min-height: 160px; justify-content: center; padding: 12px; }
+  .row-text { color: #163e2a; margin-bottom: 12px; }
+  .region-marker { border: 1px solid #ff5500; z-index: 30; }
+  .marker-label { font-size: 10px; color: #b83300; }
+  @media (prefers-color-scheme: dark) {
+    .opaque-navbar { background-color: #1a1a1a; }
+    .test-scroll { background-color: #15291b; }
+    .row-text { color: #163e2a; }
+    .marker-label { color: #ffb08a; }
+  }
+  /* #ifdef WEB */
+  .action { cursor: pointer; }
+  .action:focus-visible { outline: 2px solid #007aff; outline-offset: 2px; }
+  /* #endif */
+</style>

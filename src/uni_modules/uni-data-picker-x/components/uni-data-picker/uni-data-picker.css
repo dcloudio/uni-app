@@ -122,7 +122,7 @@
   bottom: 0;
   background-color: rgba(0, 0, 0, 0.30);
   flex-direction: column;
-  z-index: 100;
+  z-index: 199;
   opacity: 0;
   transition-property: opacity;
   transition-duration: 250ms;
@@ -139,10 +139,10 @@
   right: 0;
   bottom: 0;
   height: 85%;
-  background-color: #ffffff;
-  border-top-left-radius: 16px;
-  border-top-right-radius: 16px;
-  z-index: 500;
+  background-color: var(--uni-sheet-bg, #ffffff);
+  border-top-left-radius: var(--uni-sheet-border-radius, 16px);
+  border-top-right-radius: var(--uni-sheet-border-radius, 16px);
+  z-index: 200;
   overflow: hidden;
   transform: translateY(100%);
   transition-property: transform;
@@ -168,7 +168,7 @@
 .dialog-caption {
   position: relative;
   flex-direction: row;
-  background-color: #ffffff;
+  /* background-color: #ffffff; */
   border-bottom-width: 1px;
   border-bottom-style: solid;
   border-bottom-color: #e5e5e5;
@@ -250,11 +250,8 @@
     max-height: 50vh;
     border-width: 1px;
     border-style: solid;
-    border-color: #e5e5e5;
-    border-top-left-radius: 6px;
-    border-top-right-radius: 6px;
-    border-bottom-left-radius: 6px;
-    border-bottom-right-radius: 6px;
+    border-color: var(--uni-border);
+    border-radius: var(--uni-dropdown-border-radius,6px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     box-sizing: border-box;
     /* 宽屏下不使用滑入/滑出动画，直接显示 */
@@ -336,8 +333,8 @@
 /* Web 宽屏下拉浮层的暗黑配色 */
 @media all and (min-width: 700px) and (prefers-color-scheme: dark) {
   .uni-data-tree-dialog {
-    background-color: #2b2b2b;
-    border-color: #373737;
+    background-color: var(--uni-dropdown-bg);
+    border: 1px solid var(--uni-border,#e5e5e5);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
   }
 }

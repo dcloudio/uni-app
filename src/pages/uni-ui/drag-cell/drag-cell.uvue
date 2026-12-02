@@ -136,6 +136,8 @@
 
 	type Data = {
 		tagList: string[],
+		clickedTag: string,
+		clickedTagIndex: number,
 		gridList3: UTSJSONObject[],
 		gridList4: UTSJSONObject[],
 		deleteList: string[],
@@ -148,6 +150,8 @@
 
 	const data = reactive<Data>({
 		tagList: ['标签1', '标签2', '标签3', '标签4'],
+		clickedTag: '',
+		clickedTagIndex: -1,
 		gridList3: [
 			{ name: '宫格1' },
 			{ name: '宫格2' },
@@ -182,6 +186,8 @@
 	})
 
 	const clickItem = (item : string, index : number) => {
+		data.clickedTag = item
+		data.clickedTagIndex = index
 		uni.showToast({
 			title: '点击了第 ' + (index + 1) + ' 项：' + item,
 			icon: 'none'

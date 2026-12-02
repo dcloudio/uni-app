@@ -273,7 +273,9 @@
 
   const proxy = getCurrentInstance()?.proxy
 
-  const isChecked = ref(props.checked)
+  const group = inject<CheckboxGroupContext | null>(CHECKBOX_GROUP_KEY, null)
+  const localChecked = ref(props.checked)
+  const isChecked = computed(() => group?.modelChecked(toStringOrEmpty(props.value)) ?? localChecked.value)
 
   const activeStyle = computed(() => {
     if (isChecked.value && !props.disabled && props.color) {
@@ -285,7 +287,6 @@
   // TODO 需编译器修复
   const fontUnicode = '\ueA08'
 
-  const group = inject<CheckboxGroupContext | null>(CHECKBOX_GROUP_KEY, null)
   const labelCtx = inject<LabelContext | null>(LABEL_KEY, null)
   let unregisterLabelTarget: (() => void) | null = null
 
@@ -293,14 +294,14 @@
     if (isChecked.value == checked) {
       return
     }
-    isChecked.value = checked
+    localChecked.value = checked
     if (syncGroup && group != null) {
       group.toggle(toStringOrEmpty(props.value), checked, false)
     }
   }
 
   watch(() => props.checked, (value : boolean) => {
-    setChecked(value, true)
+    if (group?.modelChecked(toStringOrEmpty(props.value)) === undefined) setChecked(value, true)
   })
 
   onMounted(() => {
@@ -310,9 +311,11 @@
       const current = group.isChecked(value)
       // if group has no opinion yet, fall back to prop
       const initial = current ? true : props.checked
-      isChecked.value = initial
-      group.register(value, isChecked.value, (checked: boolean) => {
-        setChecked(checked, false)
+      localChecked.value = initial
+      const setLocalChecked = (checked: boolean) => { localChecked.value = checked }
+      group.register(value, initial, setLocalChecked)
+      watch(() => props.value, (next, previous) => {
+        group.register(toStringOrEmpty(next), localChecked.value, setLocalChecked, toStringOrEmpty(previous))
       })
     }
     // Register with enclosing label if any
@@ -363,9 +366,10 @@
     if (props.disabled) {
       return
     }
-    isChecked.value = !isChecked.value
+    const checked = !isChecked.value
+    localChecked.value = checked
     if (group != null) {
-      group.toggle(toStringOrEmpty(props.value), isChecked.value, true)
+      group.toggle(toStringOrEmpty(props.value), checked, true)
     }
   }
 

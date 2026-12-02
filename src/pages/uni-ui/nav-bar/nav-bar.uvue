@@ -1,29 +1,30 @@
 <template>
 	<uni-nav-bar></uni-nav-bar>
 	<scroll-view class="page" style="padding-bottom: var(--uni-safe-area-inset-bottom);">
+		<navigator url="/pages/uni-ui/nav-bar/nav-bar-adaptive"><button>窗口自适应与玻璃导航栏</button></navigator>
 		<!-- 正常使用场景应把uni-nav-bar放在template的根节点，本示例为了演示多种导航栏效果把导航栏组件放到了scroll-view里了 -->
-		<uni-nav-bar navigationBarTextStyle="black" title="黑色标题"></uni-nav-bar>
-		<uni-nav-bar navigationBarTextStyle="white" title="青色背景白色标题" style="background-color: cyan;"></uni-nav-bar>
-		<uni-nav-bar title="下边带灰线" style="border-bottom: 0.5px #ccc solid;"></uni-nav-bar>
-		<uni-nav-bar hideDefaultBack title="隐藏左侧返回箭头"></uni-nav-bar>
-		<uni-nav-bar title="标题居左" mid-class="left-title"></uni-nav-bar>
-		<uni-nav-bar title="右边有按钮">
+		<uni-nav-bar placement="top" navigationBarTextStyle="black" title="黑色标题"></uni-nav-bar>
+		<uni-nav-bar placement="top" navigationBarTextStyle="white" title="青色背景白色标题" style="background-color: cyan;"></uni-nav-bar>
+		<uni-nav-bar placement="top" title="下边带灰线" style="border-bottom: 0.5px #ccc solid;"></uni-nav-bar>
+		<uni-nav-bar placement="top" hideDefaultBack title="隐藏左侧返回箭头"></uni-nav-bar>
+		<uni-nav-bar placement="top" title="标题居左" mid-class="left-title"></uni-nav-bar>
+		<uni-nav-bar placement="top" title="右边有按钮">
 			<template #right>
 				<text class="txt-button" @click="clickButton">⋯</text>
 			</template>
 		</uni-nav-bar>
-		<uni-nav-bar title="右边有2个按钮" right-class="two-buttons">
+		<uni-nav-bar placement="top" title="右边有2个按钮" right-class="two-buttons">
 			<template #right>
 				<text class="txt-button" @click="clickButton">+</text>
 				<text class="txt-button" @click="clickButton">⋯</text>
 			</template>
 		</uni-nav-bar>
-		<uni-nav-bar title="左边有按钮">
+		<uni-nav-bar placement="top" title="左边有按钮">
 			<template #left>
 				<text class="txt-button" @click="clickButton">+</text>
 			</template>
 		</uni-nav-bar>
-		<uni-nav-bar title="左右各1个按钮">
+		<uni-nav-bar placement="top" title="左右各1个按钮">
 			<template #left>
 				<text class="txt-button" @click="clickButton">+</text>
 			</template>
@@ -31,13 +32,13 @@
 				<text class="txt-button" @click="clickButton">⋯</text>
 			</template>
 		</uni-nav-bar>
-		<uni-nav-bar>
+		<uni-nav-bar placement="top">
 			<template #mid>
 				<text class="uni-theme-text">插槽右箭头可以点</text>
 				<text style="padding: 3px;font-size: 10px;" class="uni-theme-text clickable" @click="clickButton">▼</text>
 			</template>
 		</uni-nav-bar>
-		<uni-nav-bar>
+		<uni-nav-bar placement="top">
 			<template #left>
 				<text class="txt-button" @click="clickButton">+</text>
 			</template>

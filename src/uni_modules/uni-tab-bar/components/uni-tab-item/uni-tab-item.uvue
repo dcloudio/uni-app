@@ -1,13 +1,27 @@
 <template>
 	<view
-		class="uni-tab-list-item-root"
+		class="uni-tab-list-item-root" :class="{ 'uni-tab-list-item-side': sideLayout }"
 		@click.stop="handleClick"
+		<!-- #ifdef APP-IOS -->
+		ref="itemRoot"
+		<!-- #endif -->
 		<!-- #ifdef WEB -->
 		:tabindex="'0'"
 		@keydown="onKeydown"
 		<!-- #endif -->
 	>
-		<slot></slot>
+		<template v-if="sideLayout && slots['icon'] != null">
+			<view class="uni-tab-side-icon" :class="{ 'uni-tab-side-icon-expanded': sideExpanded }">
+				<slot name="icon"></slot>
+			</view>
+			<view v-if="slots['default'] != null" class="uni-tab-side-label" :class="{ 'uni-tab-side-label-expanded': sideExpanded }">
+				<slot></slot>
+			</view>
+		</template>
+		<template v-else>
+			<slot name="icon"></slot>
+			<slot></slot>
+		</template>
 		<text v-if="props.badgeText != null && props.badgeText != '0' && props.badgeText != ''" class="uni-tab-list-item-badge-position uni-tab-list-item-badge-text" :class="props.badgeClass" flatten>{{ props.badgeText }}</text>
 		<view v-else-if="props.badgeText != null && props.badgeText != '0'" class="uni-tab-list-item-badge-position uni-tab-list-item-badge-dot" :class="props.badgeClass" flatten></view>
 	</view>
@@ -76,6 +90,16 @@ const props = withDefaults(defineProps<Props>(), {
 	badgeClass: ''
 })
 
+const slots = useSlots()
+const sideLayout = inject<Readonly<Ref<boolean>>>('uniTabListSideLayout', ref(false))
+const sideExpanded = inject<Readonly<Ref<boolean>>>('uniTabListSideExpanded', ref(false))
+// #ifdef APP-IOS
+const ignoreSideClick = inject<() => boolean>('uniTabListIgnoreSideClick', () => false)
+const itemRoot = shallowRef<UniElement | null>(null)
+const registerSideItem = inject<(index: number, element: UniElement) => () => void>(
+	'uniTabListRegisterSideItem', () => () => {})
+let unregisterSideItem: (() => void) | null = null
+// #endif
 const registerItem = inject<() => number>('uniTabListRegisterItem', () => 0)
 const changeTab = inject<(index: number) => void>('uniTabListChangeTab', (index: number) => {})
 const itemIndex = ref<number>(-1)
@@ -83,9 +107,20 @@ const itemIndex = ref<number>(-1)
 
 onMounted(() => {
 	itemIndex.value = registerItem()
+	// #ifdef APP-IOS
+	const element = itemRoot.value
+	if (element != null) unregisterSideItem = registerSideItem(itemIndex.value, element)
+	// #endif
 })
 
+// #ifdef APP-IOS
+onBeforeUnmount(() => unregisterSideItem?.())
+// #endif
+
 function handleClick() : void {
+	// #ifdef APP-IOS
+	if (sideLayout.value && ignoreSideClick()) return
+	// #endif
 	if (itemIndex.value >= 0) {
 		changeTab(itemIndex.value)
 	}
@@ -116,6 +151,42 @@ function onKeydown(event : KeyboardEvent) : void {
 	/* #ifdef WEB */
 	cursor: pointer;
 	/* #endif */
+}
+
+.uni-tab-list-item-side {
+	flex: 0 0 auto;
+	height: 50px;
+	width: 100%;
+	z-index: 1;
+}
+
+.uni-tab-side-icon {
+	transition-property: transform;
+	transition-duration: 190ms;
+	transition-timing-function: ease-out;
+}
+
+.uni-tab-side-icon-expanded {
+	transform: translateY(-6px);
+}
+
+.uni-tab-side-label {
+	position: absolute;
+	left: 2px;
+	right: 2px;
+	top: 30px;
+	bottom: 2px;
+	align-items: center;
+	overflow: hidden;
+	pointer-events: none;
+	opacity: 0;
+	transition-property: opacity;
+	transition-duration: 140ms;
+	transition-timing-function: ease-out;
+}
+
+.uni-tab-side-label-expanded {
+	opacity: 1;
 }
 
 .uni-tab-list-item-badge-position {

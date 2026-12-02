@@ -50,7 +50,12 @@ function parseDeviceType(deviceType: string): 'phone' | 'pad' | 'tv' | 'watch' |
 export const getWindowInfo: GetWindowInfo = defineSyncApi<GetWindowInfoResult>(
     API_GET_WINDOW_INFO,
     (): GetWindowInfoResult => {
-        return internalGetWindowInfo() as GetWindowInfoResult
+        const result = internalGetWindowInfo() as GetWindowInfoResult
+        // #ifdef UNI-APP-X
+        result.reservedRegions = []
+        result.screenCornerMetrics = null
+        // #endif
+        return result
     }
 ) as GetWindowInfo
 

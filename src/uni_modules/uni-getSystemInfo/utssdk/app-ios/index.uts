@@ -1,5 +1,9 @@
 import { GetSystemInfoOptions, GetSystemInfo, GetSystemInfoResult, SafeArea, SafeAreaInsets, GetSystemInfoSync, GetWindowInfo, GetWindowInfoResult } from "../interface.uts";
 import { UTSiOS } from "DCloudUTSFoundation";
+// #ifdef VUE3-VAPOR
+import { CutoutRect, UniRect, UniReservedRegion } from "../interface.uts";
+import { NSNull } from 'Foundation';
+// #endif
 import { UIDevice, UIInterfaceOrientation } from 'UIKit';
 export const getSystemInfo : GetSystemInfo = function (options : GetSystemInfoOptions) {
 	const result = getSystemInfoSync();
@@ -92,6 +96,97 @@ function getOrientation() : string {
 	return "portrait"
 }
 
+// #ifdef VUE3-VAPOR
+function getWindowInfoNumber(map: Map<string, any> | null, key: string, fallback: number = 0): number {
+	return (map?.get(key) as number | null) ?? fallback
+}
+
+function getReservedRegions(window: Map<string, any>): Array<UniReservedRegion> {
+	const result: Array<UniReservedRegion> = []
+	const valuesValue = window.get("reservedRegions")
+	if (valuesValue == null || UTSiOS.instanceof(valuesValue, NSNull.self)) return result
+	const values = valuesValue as Array<Map<string, any>>
+	values.forEach((value: Map<string, any>) => {
+		const type = value.get("type") as string | null
+		const rectValue = value.get("rect") as Map<string, any> | null
+		if ((type != "division" && type != "occlusion") || rectValue == null) return
+		const rect: UniRect = {
+			left: getWindowInfoNumber(rectValue!, "left"),
+			top: getWindowInfoNumber(rectValue!, "top"),
+			width: getWindowInfoNumber(rectValue!, "width"),
+			height: getWindowInfoNumber(rectValue!, "height")
+		}
+		const region: UniReservedRegion = {
+			type: type! as 'division' | 'occlusion',
+			rect: rect
+		}
+		result.push(region)
+	})
+	return result
+}
+
+function getCutoutArea(window: Map<string, any>): Array<CutoutRect> {
+	const result: Array<CutoutRect> = []
+	const values = window.get("cutoutArea") as Array<Map<string, any>> | null
+	values?.forEach((value: Map<string, any>) => {
+		const rect: CutoutRect = {
+			left: getWindowInfoNumber(value, "left"),
+			top: getWindowInfoNumber(value, "top"),
+			right: getWindowInfoNumber(value, "right"),
+			bottom: getWindowInfoNumber(value, "bottom")
+		}
+		result.push(rect)
+	})
+	return result
+}
+
+function getScreenCornerMetrics(window: Map<string, any>): UTSJSONObject | null {
+	const metrics = window.get("screenCornerMetrics")
+	if (metrics == null || UTSiOS.instanceof(metrics, NSNull.self)) {
+		return null
+	}
+	return new UTSJSONObject(metrics as Map<string, any>)
+}
+
+function getWindowInfoResult(): GetWindowInfoResult {
+	// 尺寸、安全区和折叠区域必须来自同一个 Runtime 窗口快照。
+	const window = UTSiOS.getWindowInfo()
+	const insets = window.get("safeAreaInsets") as Map<string, any> | null
+	const area = window.get("safeArea") as Map<string, any> | null
+	const safeAreaInsets: SafeAreaInsets = {
+		left: getWindowInfoNumber(insets, "left"),
+		top: getWindowInfoNumber(insets, "top"),
+		right: getWindowInfoNumber(insets, "right"),
+		bottom: getWindowInfoNumber(insets, "bottom")
+	}
+	const safeArea: SafeArea = {
+		left: getWindowInfoNumber(area, "left"),
+		top: getWindowInfoNumber(area, "top"),
+		right: getWindowInfoNumber(area, "right"),
+		bottom: getWindowInfoNumber(area, "bottom"),
+		width: getWindowInfoNumber(area, "width"),
+		height: getWindowInfoNumber(area, "height")
+	}
+	return {
+		pixelRatio: getWindowInfoNumber(window, "pixelRatio", 1),
+		screenWidth: getWindowInfoNumber(window, "screenWidth"),
+		screenHeight: getWindowInfoNumber(window, "screenHeight"),
+		windowWidth: getWindowInfoNumber(window, "windowWidth"),
+		windowHeight: getWindowInfoNumber(window, "windowHeight"),
+		statusBarHeight: getWindowInfoNumber(window, "statusBarHeight"),
+		windowTop: getWindowInfoNumber(window, "windowTop"),
+		windowBottom: getWindowInfoNumber(window, "windowBottom"),
+		safeArea: safeArea,
+		safeAreaInsets: safeAreaInsets,
+		screenTop: getWindowInfoNumber(window, "screenTop"),
+		cutoutArea: getCutoutArea(window),
+		reservedRegions: getReservedRegions(window),
+		screenCornerMetrics: getScreenCornerMetrics(window)
+	}
+}
+// #endif
+
+// #ifndef VUE3-VAPOR
 function getWindowInfoResult() : GetWindowInfoResult {
 	const keyWindow = UTSiOS.getKeyWindow()
 	let insets : Map<string, any> = UTSiOS.getSafeAreaInsets()
@@ -154,11 +249,17 @@ function getWindowInfoResult() : GetWindowInfoResult {
 		windowBottom: windowBottom,
 		safeArea: safeArea,
 		safeAreaInsets: safeAreaInsets,
-		screenTop: screenTop
+		screenTop: screenTop,
+		// #ifdef UNI-APP-X
+		cutoutArea: null,
+		reservedRegions: [],
+		screenCornerMetrics: null
+		// #endif
 	};
 	
 	return result;
 }
+// #endif
 
 export const getWindowInfo: GetWindowInfo = function(): GetWindowInfoResult {
 	

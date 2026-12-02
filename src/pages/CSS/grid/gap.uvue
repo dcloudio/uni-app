@@ -19,7 +19,7 @@
     {
       property: 'gap',
       note: '单值作用于两轴，双值按行、列顺序写入。' + observeGap,
-      values: ['8px', '6px 12px', '20rpx 4%', 'calc(2% + 4px) 8px', '0', '0 12px'],
+      values: ['8px', '6px 12px', '20rpx 4%', 'calc(2% + 4px) 8px', '0', '0 12px', 'calc(2% + 4px) 20rpx'],
       read: readGap, invalid: ['normal', '-8px', '4px 8px 12px']
     },
     { property: 'row-gap', note: sideNote, values: sideValues, read: readGap, invalid: sideInvalid },

@@ -6,7 +6,7 @@ describe('uni-push', () => {
   let page;
   beforeAll(async () => {
     page = await program.reLaunch('/pages/API/uni-push/uni-push')
-    await page.waitFor('view');
+    await page.waitFor('button');
     await page.callMethod('updateAutoTest', true)
     await page.data('autoTest')
   });

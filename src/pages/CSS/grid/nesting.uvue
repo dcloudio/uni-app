@@ -1,0 +1,440 @@
+<template>
+  <scroll-view class="nesting-page" direction="vertical">
+    <view class="nesting-sample">
+      <view class="nesting-description">
+        <text class="nesting-heading">1. grid 套 flex · 弹性比例</text>
+        <text class="nesting-note">A 占外层第一列，A1、A2 在 A 内按 1:2 分配剩余宽度。</text>
+      </view>
+      <view id="nesting-preview-0" class="nesting-preview">
+        <view id="nesting-outer-0" class="nesting-outer grid-outer">
+          <view id="nesting-inner-0" class="nesting-inner flex-inner ratio-inner">
+            <view id="nesting-item-0-1" class="nesting-item ratio-item"><text class="nesting-label">A1</text></view>
+            <view id="nesting-item-0-2" class="nesting-item ratio-second"><text class="nesting-label">A2</text></view>
+          </view>
+          <view id="nesting-b-0" class="nesting-sibling nesting-b"><text class="nesting-label">B</text></view>
+          <view id="nesting-c-0" class="nesting-sibling nesting-c"><text class="nesting-label">C</text></view>
+        </view>
+      </view>
+    </view>
+    <view class="nesting-sample">
+      <view class="nesting-description">
+        <text class="nesting-heading">2. grid 套 flex · 竖排对齐</text>
+        <text class="nesting-note">A 内部竖排并靠右下对齐，对齐边界为 A 所在的网格区域。</text>
+      </view>
+      <view id="nesting-preview-1" class="nesting-preview">
+        <view id="nesting-outer-1" class="nesting-outer grid-outer">
+          <view id="nesting-inner-1" class="nesting-inner flex-inner aligned-inner">
+            <view id="nesting-item-1-1" class="nesting-item fixed-flex-item"><text class="nesting-label">A1</text></view>
+            <view id="nesting-item-1-2" class="nesting-item fixed-flex-item"><text class="nesting-label">A2</text></view>
+          </view>
+          <view id="nesting-b-1" class="nesting-sibling nesting-b"><text class="nesting-label">B</text></view>
+          <view id="nesting-c-1" class="nesting-sibling nesting-c"><text class="nesting-label">C</text></view>
+        </view>
+      </view>
+    </view>
+    <view class="nesting-sample">
+      <view class="nesting-description">
+        <text class="nesting-heading">3. grid 套 flex · 换行边界</text>
+        <text class="nesting-note">三个 60px 子项在 A 的 144px 宽度内换行，外层自动行高随内容增长。</text>
+      </view>
+      <view id="nesting-preview-2" class="nesting-preview">
+        <view id="nesting-outer-2" class="nesting-outer grid-outer auto-grid">
+          <view id="nesting-inner-2" class="nesting-inner flex-inner wrap-inner">
+            <view id="nesting-item-2-1" class="nesting-item wrap-item"><text class="nesting-label">A1</text></view>
+            <view id="nesting-item-2-2" class="nesting-item wrap-item"><text class="nesting-label">A2</text></view>
+            <view id="nesting-item-2-3" class="nesting-item wrap-item"><text class="nesting-label">A3</text></view>
+          </view>
+          <view id="nesting-b-2" class="nesting-sibling nesting-b"><text class="nesting-label">B</text></view>
+          <view id="nesting-c-2" class="nesting-sibling nesting-c"><text class="nesting-label">C</text></view>
+        </view>
+      </view>
+    </view>
+    <view class="nesting-sample">
+      <view class="nesting-description">
+        <text class="nesting-heading">4. grid 套 flex · 内容撑高</text>
+        <text class="nesting-note">A 内部四个子项竖排，撑开外层首行，C 排在第二行。</text>
+      </view>
+      <view id="nesting-preview-3" class="nesting-preview">
+        <view id="nesting-outer-3" class="nesting-outer grid-outer auto-grid">
+          <view id="nesting-inner-3" class="nesting-inner flex-inner tall-inner">
+            <view id="nesting-item-3-1" class="nesting-item fixed-flex-item"><text class="nesting-label">A1</text></view>
+            <view id="nesting-item-3-2" class="nesting-item fixed-flex-item"><text class="nesting-label">A2</text></view>
+            <view id="nesting-item-3-3" class="nesting-item fixed-flex-item"><text class="nesting-label">A3</text></view>
+            <view id="nesting-item-3-4" class="nesting-item fixed-flex-item"><text class="nesting-label">A4</text></view>
+          </view>
+          <view id="nesting-b-3" class="nesting-sibling nesting-b"><text class="nesting-label">B</text></view>
+          <view id="nesting-c-3" class="nesting-sibling nesting-c"><text class="nesting-label">C</text></view>
+        </view>
+      </view>
+    </view>
+    <view class="nesting-sample">
+      <view class="nesting-description">
+        <text class="nesting-heading">5. grid 套 grid · 独立轨道</text>
+        <text class="nesting-note">外层两列，A 内层三列；外层 gap 为 12px，内层 gap 为 6px。</text>
+      </view>
+      <view id="nesting-preview-4" class="nesting-preview">
+        <view id="nesting-outer-4" class="nesting-outer grid-outer">
+          <view id="nesting-inner-4" class="nesting-inner grid-inner three-columns">
+            <view id="nesting-item-4-1" class="nesting-item"><text class="nesting-label">A1</text></view>
+            <view id="nesting-item-4-2" class="nesting-item"><text class="nesting-label">A2</text></view>
+            <view id="nesting-item-4-3" class="nesting-item"><text class="nesting-label">A3</text></view>
+            <view id="nesting-item-4-4" class="nesting-item"><text class="nesting-label">A4</text></view>
+            <view id="nesting-item-4-5" class="nesting-item"><text class="nesting-label">A5</text></view>
+            <view id="nesting-item-4-6" class="nesting-item"><text class="nesting-label">A6</text></view>
+          </view>
+          <view id="nesting-b-4" class="nesting-sibling nesting-b"><text class="nesting-label">B</text></view>
+          <view id="nesting-c-4" class="nesting-sibling nesting-c"><text class="nesting-label">C</text></view>
+        </view>
+      </view>
+    </view>
+    <view class="nesting-sample">
+      <view class="nesting-description">
+        <text class="nesting-heading">6. grid 套 grid · 容器跨列</text>
+        <text class="nesting-note">A 在外层跨两列，内部两列按跨列后的可用宽度分配，B、C 顺序排到下一行。</text>
+      </view>
+      <view id="nesting-preview-5" class="nesting-preview">
+        <view id="nesting-outer-5" class="nesting-outer grid-outer span-outer">
+          <view id="nesting-inner-5" class="nesting-inner grid-inner two-columns span-inner">
+            <view id="nesting-item-5-1" class="nesting-item"><text class="nesting-label">A1</text></view>
+            <view id="nesting-item-5-2" class="nesting-item"><text class="nesting-label">A2</text></view>
+            <view id="nesting-item-5-3" class="nesting-item"><text class="nesting-label">A3</text></view>
+            <view id="nesting-item-5-4" class="nesting-item"><text class="nesting-label">A4</text></view>
+          </view>
+          <view id="nesting-b-5" class="nesting-sibling nesting-b"><text class="nesting-label">B</text></view>
+          <view id="nesting-c-5" class="nesting-sibling nesting-c"><text class="nesting-label">C</text></view>
+        </view>
+      </view>
+    </view>
+    <view class="nesting-sample">
+      <view class="nesting-description">
+        <text class="nesting-heading">7. grid 套 grid · 子项跨轨道</text>
+        <text class="nesting-note">A1 仅在内层跨两行两列，A 的外层区域以及 B、C 的放置不受影响。</text>
+      </view>
+      <view id="nesting-preview-6" class="nesting-preview">
+        <view id="nesting-outer-6" class="nesting-outer grid-outer placement-outer">
+          <view id="nesting-inner-6" class="nesting-inner grid-inner placement-inner">
+            <view id="nesting-item-6-1" class="nesting-item spanning-item"><text class="nesting-label">A1</text></view>
+            <view id="nesting-item-6-2" class="nesting-item"><text class="nesting-label">A2</text></view>
+            <view id="nesting-item-6-3" class="nesting-item"><text class="nesting-label">A3</text></view>
+            <view id="nesting-item-6-4" class="nesting-item"><text class="nesting-label">A4</text></view>
+          </view>
+          <view id="nesting-b-6" class="nesting-sibling nesting-b"><text class="nesting-label">B</text></view>
+          <view id="nesting-c-6" class="nesting-sibling nesting-c"><text class="nesting-label">C</text></view>
+        </view>
+      </view>
+    </view>
+    <view class="nesting-sample">
+      <view class="nesting-description">
+        <text class="nesting-heading">8. grid 套 grid · 隐式行撑高</text>
+        <text class="nesting-note">A 使用 24px 隐式行，六个子项生成三行并撑开外层首行。</text>
+      </view>
+      <view id="nesting-preview-7" class="nesting-preview">
+        <view id="nesting-outer-7" class="nesting-outer grid-outer auto-grid">
+          <view id="nesting-inner-7" class="nesting-inner grid-inner two-columns">
+            <view id="nesting-item-7-1" class="nesting-item"><text class="nesting-label">A1</text></view>
+            <view id="nesting-item-7-2" class="nesting-item"><text class="nesting-label">A2</text></view>
+            <view id="nesting-item-7-3" class="nesting-item"><text class="nesting-label">A3</text></view>
+            <view id="nesting-item-7-4" class="nesting-item"><text class="nesting-label">A4</text></view>
+            <view id="nesting-item-7-5" class="nesting-item"><text class="nesting-label">A5</text></view>
+            <view id="nesting-item-7-6" class="nesting-item"><text class="nesting-label">A6</text></view>
+          </view>
+          <view id="nesting-b-7" class="nesting-sibling nesting-b"><text class="nesting-label">B</text></view>
+          <view id="nesting-c-7" class="nesting-sibling nesting-c"><text class="nesting-label">C</text></view>
+        </view>
+      </view>
+    </view>
+    <view class="nesting-sample">
+      <view class="nesting-description">
+        <text class="nesting-heading">9. flex 套 grid · 剩余宽度</text>
+        <text class="nesting-note">外层横排，B、C 各宽 40px，A 使用 flex:1，内部两列分配剩余宽度。</text>
+      </view>
+      <view id="nesting-preview-8" class="nesting-preview">
+        <view id="nesting-outer-8" class="nesting-outer flex-outer row-outer">
+          <view id="nesting-inner-8" class="nesting-inner grid-inner two-columns remaining-width">
+            <view id="nesting-item-8-1" class="nesting-item"><text class="nesting-label">A1</text></view>
+            <view id="nesting-item-8-2" class="nesting-item"><text class="nesting-label">A2</text></view>
+            <view id="nesting-item-8-3" class="nesting-item"><text class="nesting-label">A3</text></view>
+            <view id="nesting-item-8-4" class="nesting-item"><text class="nesting-label">A4</text></view>
+          </view>
+          <view id="nesting-b-8" class="nesting-sibling nesting-b flex-sibling"><text class="nesting-label">B</text></view>
+          <view id="nesting-c-8" class="nesting-sibling nesting-c flex-sibling"><text class="nesting-label">C</text></view>
+        </view>
+      </view>
+    </view>
+    <view class="nesting-sample">
+      <view class="nesting-description">
+        <text class="nesting-heading">10. flex 套 grid · 宽度收缩</text>
+        <text class="nesting-note">外层宽 240px；A 使用 flex:1 1 220px 和 min-width:0，收缩后重新计算内部列宽。</text>
+      </view>
+      <view id="nesting-preview-9" class="nesting-preview">
+        <view id="nesting-outer-9" class="nesting-outer flex-outer row-outer narrow-outer">
+          <view id="nesting-inner-9" class="nesting-inner grid-inner two-columns shrink-inner">
+            <view id="nesting-item-9-1" class="nesting-item"><text class="nesting-label">A1</text></view>
+            <view id="nesting-item-9-2" class="nesting-item"><text class="nesting-label">A2</text></view>
+            <view id="nesting-item-9-3" class="nesting-item"><text class="nesting-label">A3</text></view>
+            <view id="nesting-item-9-4" class="nesting-item"><text class="nesting-label">A4</text></view>
+          </view>
+          <view id="nesting-b-9" class="nesting-sibling nesting-b flex-sibling"><text class="nesting-label">B</text></view>
+          <view id="nesting-c-9" class="nesting-sibling nesting-c flex-sibling"><text class="nesting-label">C</text></view>
+        </view>
+      </view>
+    </view>
+    <view class="nesting-sample">
+      <view class="nesting-description">
+        <text class="nesting-heading">11. flex 套 grid · 剩余高度</text>
+        <text class="nesting-note">外层竖排且高 204px；A 分配 B、C 和 gap 之外的剩余高度，内部两行比例为 1:2。</text>
+      </view>
+      <view id="nesting-preview-10" class="nesting-preview">
+        <view id="nesting-outer-10" class="nesting-outer flex-outer column-outer fixed-height">
+          <view id="nesting-inner-10" class="nesting-inner grid-inner remaining-height">
+            <view id="nesting-item-10-1" class="nesting-item"><text class="nesting-label">A1</text></view>
+            <view id="nesting-item-10-2" class="nesting-item"><text class="nesting-label">A2</text></view>
+            <view id="nesting-item-10-3" class="nesting-item"><text class="nesting-label">A3</text></view>
+            <view id="nesting-item-10-4" class="nesting-item"><text class="nesting-label">A4</text></view>
+          </view>
+          <view id="nesting-b-10" class="nesting-sibling nesting-b flex-sibling"><text class="nesting-label">B</text></view>
+          <view id="nesting-c-10" class="nesting-sibling nesting-c flex-sibling"><text class="nesting-label">C</text></view>
+        </view>
+      </view>
+    </view>
+    <view class="nesting-sample">
+      <view class="nesting-description">
+        <text class="nesting-heading">12. flex 套 grid · 自动高度</text>
+        <text class="nesting-note">外层高度由内容决定；A 的三行网格撑高自身，B、C 依次排列在 A 下方。</text>
+      </view>
+      <view id="nesting-preview-11" class="nesting-preview">
+        <view id="nesting-outer-11" class="nesting-outer flex-outer column-outer">
+          <view id="nesting-inner-11" class="nesting-inner grid-inner two-columns auto-height">
+            <view id="nesting-item-11-1" class="nesting-item"><text class="nesting-label">A1</text></view>
+            <view id="nesting-item-11-2" class="nesting-item"><text class="nesting-label">A2</text></view>
+            <view id="nesting-item-11-3" class="nesting-item"><text class="nesting-label">A3</text></view>
+            <view id="nesting-item-11-4" class="nesting-item"><text class="nesting-label">A4</text></view>
+            <view id="nesting-item-11-5" class="nesting-item"><text class="nesting-label">A5</text></view>
+            <view id="nesting-item-11-6" class="nesting-item"><text class="nesting-label">A6</text></view>
+          </view>
+          <view id="nesting-b-11" class="nesting-sibling nesting-b flex-sibling"><text class="nesting-label">B</text></view>
+          <view id="nesting-c-11" class="nesting-sibling nesting-c flex-sibling"><text class="nesting-label">C</text></view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</template>
+
+<style>
+  .nesting-page {
+    flex: 1;
+  }
+
+  .nesting-intro,
+  .nesting-description {
+    padding: 12px;
+  }
+
+  .nesting-title {
+    color: #193756;
+    font-size: 19px;
+    font-weight: bold;
+  }
+
+  .nesting-heading {
+    color: #193756;
+    font-size: 15px;
+    font-weight: bold;
+  }
+
+  .nesting-note {
+    color: #43566d;
+    font-size: 13px;
+    margin-top: 6px;
+  }
+
+  .nesting-sample {
+    margin-bottom: 12px;
+  }
+
+  .nesting-preview {
+    width: 100%;
+    height: 224px;
+    background-color: #e4e9f0;
+  }
+
+  .nesting-outer {
+    width: 300px;
+    flex-shrink: 0;
+    gap: 12px;
+    background-color: #bac5d3;
+  }
+
+  .nesting-inner {
+    min-width: 0;
+    min-height: 0;
+    gap: 6px;
+    background-color: #7dbdb2;
+  }
+
+  .nesting-item {
+    min-width: 0;
+    min-height: 0;
+    justify-content: center;
+    align-items: center;
+    background-color: #406dae;
+  }
+
+  .nesting-sibling {
+    min-width: 0;
+    height: 32px;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .nesting-b {
+    background-color: #6b5196;
+  }
+
+  .nesting-c {
+    background-color: #9a513a;
+  }
+
+  .nesting-label {
+    color: #ffffff;
+    font-size: 12px;
+  }
+
+  .grid-outer {
+    display: grid;
+    grid-template-columns: 144px 144px;
+    grid-template-rows: 84px 32px;
+  }
+
+  .auto-grid {
+    grid-template-rows: auto 32px;
+  }
+
+  .flex-inner {
+    display: flex;
+  }
+
+  .ratio-inner {
+    flex-direction: row;
+  }
+
+  .ratio-item {
+    flex: 1;
+    height: 24px;
+  }
+
+  .ratio-second {
+    flex: 2;
+		height: 24px;
+  }
+
+  .aligned-inner {
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+  }
+
+  .fixed-flex-item {
+    width: 32px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .wrap-inner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+  }
+
+  .wrap-item {
+    width: 60px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .tall-inner {
+    flex-direction: column;
+  }
+
+  .grid-inner {
+    display: grid;
+    align-content: start;
+    grid-auto-rows: 24px;
+  }
+
+  .three-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .two-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .span-outer {
+    grid-auto-rows: 32px;
+  }
+
+  .span-inner {
+    grid-column: 1 / span 2;
+  }
+
+  .placement-outer {
+    grid-template-rows: 114px 32px;
+  }
+
+  .placement-inner {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, 34px);
+  }
+
+  .spanning-item {
+    grid-column: 1 / span 2;
+    grid-row: 1 / span 2;
+  }
+
+  .flex-outer {
+    display: flex;
+  }
+
+  .flex-sibling {
+    width: 40px;
+  }
+
+  .row-outer {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .remaining-width {
+    flex: 1;
+    height: 84px;
+  }
+
+  .narrow-outer {
+    width: 240px;
+  }
+
+  .shrink-inner {
+    flex: 1 1 220px;
+    height: 84px;
+  }
+
+  .column-outer {
+    flex-direction: column;
+  }
+
+  .fixed-height {
+    height: 204px;
+  }
+
+  .remaining-height {
+    flex: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 1fr 2fr;
+  }
+
+  .auto-height {
+    flex-shrink: 0;
+  }
+</style>

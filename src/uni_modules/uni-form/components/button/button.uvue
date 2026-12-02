@@ -662,6 +662,15 @@
     overflow: hidden;
   }
 
+  /* #ifdef WEB */
+  .uni-button:not(:where(.uni-button-view-plain)) {
+    border-style: none;
+    border-width: 0;
+    box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.2),
+      var(--uni-button-hover-shadow, 0 0 transparent);
+  }
+  /* #endif */
+
   .uni-button-text {
     text-align: center;
     padding: 0 14px;
@@ -1010,7 +1019,7 @@
       .uni-button-view_plain_primary_hover,
       .uni-button-view_plain_warn_hover
     )) {
-      box-shadow: var(--uni-button-mouse-shadow);
+      --uni-button-hover-shadow: var(--uni-button-mouse-shadow);
       --uni-button-plain-hover-color: var(--uni-button-mouse-plain-color);
     }
   }

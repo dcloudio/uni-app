@@ -68,6 +68,33 @@
 
 各个 `uni-tab-content` 的子组件在显示和隐藏时没有生命周期。如需监听显示/隐藏，需要通过 provide/inject 方式从外层传入响应式变量 `activeIndex`，然后在子组件中 watch 这个 `activeIndex`。
 
+## iPhone Duo 自适应
+
+各平台可以共用同一套 `uni-tab`、`uni-tab-content` 和 `uni-tab-bar` 用法。仅 App iOS 的 iPhone Duo 会进入侧栏适配，并需要配套 Runtime 和窗口信息插件提供系统保留区域。使用默认的 `placement="auto"` 时，组件随窗口变化更新布局。系统栏位于侧边且空间足够时，选项卡在同侧靠下竖排。
+
+系统栏在顶部、使用 `uni-tab-midbutton`、设置 `placement="bottom"` 或侧边空间不足时，使用常规底栏。普通 iPhone、Android、Harmony 和 Web 沿用原有底栏布局和样式。
+
+将图标放进 `uni-tab-item` 的 `#icon` 插槽，文字放进默认插槽。Duo 侧栏显示图标和角标，切回底栏后同时显示图标和文字。只提供默认插槽的选项卡继续显示其自定义内容。
+
+长按侧栏选项卡时，侧栏展开并淡入文字。按住后上下滑动可移动选中框，在目标选项卡上松手即切换。原地松手或在侧栏外松手时，侧栏收起并保留当前选项卡。短按也可以直接切换。
+
+### 页面配置和正文避让
+
+页面级 `uni-tab` 应横向铺满窗口并延伸到窗口底部，正文边距放到内容容器里。Duo 的系统栏默认横向显示。希望系统根据当前窗口选择顶部或侧边布局时，在 `pages.json` 的页面 `style` 中配置以下内容。页面同时使用自定义导航栏时，可加上 `navigationStyle: "custom"`。
+
+```json
+{
+  "disableScroll": true,
+  "iosDisableVerticalBar": false
+}
+```
+
+组件默认会为展开后的侧栏留出正文空间。开启 `tab-content-height-full` 后，正文可延伸到玻璃后方。折叠、展开和旋转时，组件保留当前选中的选项卡及内容状态。
+
+需要让 `scroll-view` 铺满横向视口时，可给 `uni-tab` 开启 `inset-scroll-content`，从默认插槽接收 `sideInsetLeft` 和 `sideInsetRight`（单位 px），再将避让距离设到滚动视图内的正文容器上。
+
+[窗口自适应 TabBar 示例](../../pages/uni-ui/tab-bar/tab-bar-adaptive.uvue)展示了图标与文字插槽、侧栏拖动选择、正文避让，以及固定底栏和中间按钮的回退行为。
+
 ## 注意事项
 
 1. `uni-tab` 所在的页面不应该滚动，应该在 `pages.json` 中配置页面 style 为 `disableScroll:true`。

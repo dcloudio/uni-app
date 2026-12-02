@@ -360,7 +360,9 @@ export const getWindowInfo: GetWindowInfo = function(): GetWindowInfoResult {
 		safeAreaInsets: safeAreaInsets,
 		screenTop: screenTop,
 		// #ifdef UNI-APP-X
-		cutoutArea: cutoutArea
+		cutoutArea: cutoutArea,
+		reservedRegions: [],
+		screenCornerMetrics: null
 		// #endif
 	} as GetWindowInfoResult;
 	return result;

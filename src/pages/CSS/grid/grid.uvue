@@ -1,12 +1,11 @@
 <template>
   <scroll-view class="page" direction="vertical">
-    <view>
+    <GridTest :cases="cases">
       <view class="overview">
         <text class="title">CSS Grid</text>
         <text class="intro">查看样式读回与网格预览，验证 Grid 布局。</text>
       </view>
-      <GridTest :cases="cases" />
-    </view>
+    </GridTest>
   </scroll-view>
 </template>
 
