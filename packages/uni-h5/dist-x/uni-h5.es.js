@@ -3059,7 +3059,7 @@ const index$p = /* @__PURE__ */ defineBuiltInComponent({
           "uni-checkbox-input-disabled": props2.disabled
         }],
         "style": checkboxStyle.value
-      }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.disabled ? "currentColor" : props2.foreColor || props2.iconColor || props2.color, 22) : ""], 6), slots.default && slots.default()], 4)], 16, ["id", "onClick"]);
+      }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.disabled ? "" : props2.foreColor || props2.iconColor || props2.color, 22) : ""], 6), slots.default && slots.default()], 4)], 16, ["id", "onClick"]);
     };
   }
 });
@@ -16826,7 +16826,7 @@ const indexX$3 = /* @__PURE__ */ defineBuiltInComponent({
       const hoverStyle = hoverBorderColor ? {
         "--HOVER-BD-COLOR": hoverBorderColor
       } : void 0;
-      const iconColor = props2.foreColor || props2.iconColor || "currentColor";
+      const iconColor = props2.foreColor || props2.iconColor;
       return createVNode("uni-radio", mergeProps(booleanAttrs, {
         "onClick": _onClick,
         "ref": rootRef,
@@ -16839,7 +16839,7 @@ const indexX$3 = /* @__PURE__ */ defineBuiltInComponent({
           "uni-radio-input-disabled": props2.disabled
         }],
         "style": radioStyle
-      }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.disabled ? "currentColor" : iconColor, 18) : ""], 6), slots.default && slots.default()], 16, ["onClick", "id"]);
+      }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.disabled ? "" : iconColor, 18) : ""], 6), slots.default && slots.default()], 16, ["onClick", "id"]);
     };
   }
 });
@@ -19322,7 +19322,7 @@ const indexX$1 = /* @__PURE__ */ defineBuiltInComponent({
         "style": thumbStyle
       }, null, 6)], 6), [[vShow, type === "switch"]]), withDirectives(createVNode("div", {
         "class": "uni-checkbox-input"
-      }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.foreColor || props2.color || "currentColor", 22) : ""], 512), [[vShow, type === "checkbox"]])])], 16, ["id", "onClick"]);
+      }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.foreColor || props2.color, 22) : ""], 512), [[vShow, type === "checkbox"]])])], 16, ["id", "onClick"]);
     };
   }
 });
