@@ -16,6 +16,8 @@
 
   interface RadioGroupContext {
     selectedValue : Ref<string | null>
+    queueOptionChecked : (value : string, checked : boolean) => void
+    renameOption : (previous : string, next : string) => void
     change : (val : string) => void
     setSelectedValue : (val : string | null, notify? : boolean) => void
   }
@@ -38,7 +40,7 @@
   }>()
 
   interface RadioGroupProps {
-    /** 双向绑定值，设置时优先于 value */
+    /** 绑定值优先于子项的 checked。null 清空选中，undefined 使用组内状态。 */
     modelValue?: string | null;
     /**
      * 表单的控件名称，作为键值对的一部分与表单(form组件)一同提交
@@ -76,17 +78,39 @@
   const selectedValue = computed(() => props.modelValue === undefined ? localValue.value : props.modelValue)
   const initialValue = ref<string | null>(null)
 
+  watch(() => props.modelValue, (next, previous) => {
+    if (next === undefined && previous !== undefined) localValue.value = previous
+  })
+
+  // Apply renames first so checked updates refer to the new option values.
+  const renamedOptions = reactive(new Map<string, string>())
+  const pendingChecked = reactive(new Map<string, boolean>())
+  watch(() => renamedOptions.size + pendingChecked.size, () => {
+    if (props.modelValue === undefined) {
+      if (localValue.value !== null) localValue.value = renamedOptions.get(localValue.value) ?? localValue.value
+      if (initialValue.value !== null) initialValue.value = renamedOptions.get(initialValue.value) ?? initialValue.value
+      pendingChecked.forEach((checked, value) => {
+        if (checked) localValue.value = value
+        else if (localValue.value === value) localValue.value = null
+      })
+    }
+    renamedOptions.clear()
+    pendingChecked.clear()
+  }, { flush: 'post' })
+
   function setSelectedValue(val : string | null, notify = false) {
-    if (selectedValue.value == val || (!notify && props.modelValue !== undefined)) {
+    if (selectedValue.value === val) {
       return
     }
-    localValue.value = val
+    if (props.modelValue === undefined) localValue.value = val
     if (notify) emit('update:modelValue', val)
   }
 
-  function change(val : string) {
+  async function change(val : string | null) {
+    const controlled = props.modelValue !== undefined
     setSelectedValue(val, true)
-    emit('change', new UniRadioGroupChangeEvent(val))
+    if (controlled) await nextTick()
+    emit('change', new UniRadioGroupChangeEvent(toStringOrEmpty(val)))
   }
 
   // #ifdef WEB
@@ -121,6 +145,12 @@
 
   const ctx : RadioGroupContext = {
     selectedValue: selectedValue,
+    renameOption: (previous, next) => {
+      if (props.modelValue === undefined) renamedOptions.set(previous, next)
+    },
+    queueOptionChecked: (value, checked) => {
+      if (props.modelValue === undefined) pendingChecked.set(value, checked)
+    },
     change: change,
     setSelectedValue: setSelectedValue
   }
@@ -136,10 +166,7 @@
       formCtx.registerField({
         name: props.name,
         getValue: () => toStringOrEmpty(selectedValue.value),
-        reset: () => {
-          setSelectedValue(initialValue.value, true)
-          emit('change', new UniRadioGroupChangeEvent(toStringOrEmpty(initialValue.value)))
-        }
+        reset: () => { change(initialValue.value) }
       })
     }
   })

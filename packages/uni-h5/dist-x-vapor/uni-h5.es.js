@@ -16718,6 +16718,13 @@ const _sfc_main$v = /* @__PURE__ */ defineVaporComponent({
         return orderA - orderB;
       });
     };
+    watch(() => props2.modelValue, (next2, previous) => {
+      if (next2 !== void 0 || previous === void 0)
+        return;
+      const retained = new Set(previous.filter((value) => childSetters.has(value)));
+      selectedValues.value = Array.from(retained);
+      childSetters.forEach((setChecked, value) => setChecked(retained.has(value)));
+    });
     const ctx = {
       modelChecked: (value) => {
         var _a;
@@ -16729,11 +16736,20 @@ const _sfc_main$v = /* @__PURE__ */ defineVaporComponent({
           ctx.unregister(previous);
         childSetters.set(value, setChecked);
         elementOrderMap.set(value, order ?? elementOrderCounter++);
-        if (props2.modelValue !== void 0)
-          return;
-        updateSelection(value, checked);
-        if (initialSelected.value.indexOf(value) == -1 && checked) {
-          initialSelected.value.push(value);
+        const initial = initialSelected.value;
+        if (props2.modelValue === void 0) {
+          updateSelection(value, checked);
+          if (previous === void 0 && checked && !initial.includes(value))
+            initial.push(value);
+        }
+        if (previous !== void 0 && previous !== value) {
+          const index2 = initial.indexOf(previous);
+          if (index2 < 0)
+            return;
+          if (initial.includes(value))
+            initial.splice(index2, 1);
+          else
+            initial[index2] = value;
         }
       },
       unregister: (value) => {
@@ -20171,8 +20187,11 @@ const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
       watch(() => groupCtx.selectedValue.value == toStringOrEmpty(props2.value), (checked) => {
         setChecked(checked, false);
       }, { immediate: true });
-      watch(() => props2.checked, (value) => {
-        setChecked(value, true);
+      watch(() => props2.value, (next2, previous) => {
+        groupCtx.renameOption(toStringOrEmpty(previous), toStringOrEmpty(next2));
+      });
+      watch(() => props2.checked, (checked) => {
+        groupCtx.queueOptionChecked(toStringOrEmpty(props2.value), checked);
       });
     } else {
       watch(() => props2.checked, (value) => {
@@ -20346,17 +20365,43 @@ const _sfc_main$f = /* @__PURE__ */ defineVaporComponent({
     const localValue = ref(null);
     const selectedValue = computed(() => props2.modelValue === void 0 ? localValue.value : props2.modelValue);
     const initialValue = ref(null);
+    watch(() => props2.modelValue, (next2, previous) => {
+      if (next2 === void 0 && previous !== void 0)
+        localValue.value = previous;
+    });
+    const renamedOptions = reactive(/* @__PURE__ */ new Map());
+    const pendingChecked = reactive(/* @__PURE__ */ new Map());
+    watch(() => renamedOptions.size + pendingChecked.size, () => {
+      if (props2.modelValue === void 0) {
+        if (localValue.value !== null)
+          localValue.value = renamedOptions.get(localValue.value) ?? localValue.value;
+        if (initialValue.value !== null)
+          initialValue.value = renamedOptions.get(initialValue.value) ?? initialValue.value;
+        pendingChecked.forEach((checked, value) => {
+          if (checked)
+            localValue.value = value;
+          else if (localValue.value === value)
+            localValue.value = null;
+        });
+      }
+      renamedOptions.clear();
+      pendingChecked.clear();
+    }, { flush: "post" });
     function setSelectedValue(val, notify = false) {
-      if (selectedValue.value == val || !notify && props2.modelValue !== void 0) {
+      if (selectedValue.value === val) {
         return;
       }
-      localValue.value = val;
+      if (props2.modelValue === void 0)
+        localValue.value = val;
       if (notify)
         emit2("update:modelValue", val);
     }
-    function change(val) {
+    async function change(val) {
+      const controlled = props2.modelValue !== void 0;
       setSelectedValue(val, true);
-      emit2("change", new UniRadioGroupChangeEvent(val));
+      if (controlled)
+        await nextTick();
+      emit2("change", new UniRadioGroupChangeEvent(toStringOrEmpty(val)));
     }
     function handleKeydown(event) {
       const direction2 = event.key === "ArrowUp" || event.key === "ArrowLeft" ? -1 : event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : 0;
@@ -20384,6 +20429,14 @@ const _sfc_main$f = /* @__PURE__ */ defineVaporComponent({
     }
     const ctx = {
       selectedValue,
+      renameOption: (previous, next2) => {
+        if (props2.modelValue === void 0)
+          renamedOptions.set(previous, next2);
+      },
+      queueOptionChecked: (value, checked) => {
+        if (props2.modelValue === void 0)
+          pendingChecked.set(value, checked);
+      },
       change,
       setSelectedValue
     };
@@ -20396,8 +20449,7 @@ const _sfc_main$f = /* @__PURE__ */ defineVaporComponent({
           name: props2.name,
           getValue: () => toStringOrEmpty(selectedValue.value),
           reset: () => {
-            setSelectedValue(initialValue.value, true);
-            emit2("change", new UniRadioGroupChangeEvent(toStringOrEmpty(initialValue.value)));
+            change(initialValue.value);
           }
         });
       }

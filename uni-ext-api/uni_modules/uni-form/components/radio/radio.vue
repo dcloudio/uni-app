@@ -67,6 +67,8 @@
 
   interface InjectedRadioGroupContext {
     selectedValue: Ref<string | null>
+    queueOptionChecked: (value: string, checked: boolean) => void
+    renameOption: (previous: string, next: string) => void
     change: (val: string) => void
     setSelectedValue: (val: string | null, notify?: boolean) => void
   }
@@ -316,9 +318,12 @@
       setChecked(checked, false)
     }, { immediate: true })
 
-    // Also watch props.checked to support dynamic updates
-    watch(() => props.checked, (value : boolean) => {
-      setChecked(value, true)
+    watch(() => props.value, (next, previous) => {
+      groupCtx.renameOption(toStringOrEmpty(previous), toStringOrEmpty(next))
+    })
+
+    watch(() => props.checked, (checked : boolean) => {
+      groupCtx.queueOptionChecked(toStringOrEmpty(props.value), checked)
     })
   } else {
     watch(() => props.checked, (value : boolean) => {

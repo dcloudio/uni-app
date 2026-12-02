@@ -100,6 +100,13 @@
     });
   }
 
+  watch(() => props.modelValue, (next, previous) => {
+    if (next !== undefined || previous === undefined) return
+    const retained = new Set(previous.filter(value => childSetters.has(value)))
+    selectedValues.value = Array.from(retained)
+    childSetters.forEach((setChecked, value) => setChecked(retained.has(value)))
+  })
+
   const ctx : CheckboxGroupContext = {
     modelChecked: (value) => props.modelValue?.includes(value),
     register: (value, checked, setChecked, previous) => {
@@ -107,11 +114,16 @@
       if (previous !== undefined) ctx.unregister(previous)
       childSetters.set(value, setChecked)
       elementOrderMap.set(value, order ?? elementOrderCounter++)
-      if (props.modelValue !== undefined) return
-      updateSelection(value, checked)
-      // record initial snapshot on first register per value
-      if (initialSelected.value.indexOf(value) == -1 && checked) {
-        initialSelected.value.push(value)
+      const initial = initialSelected.value
+      if (props.modelValue === undefined) {
+        updateSelection(value, checked)
+        if (previous === undefined && checked && !initial.includes(value)) initial.push(value)
+      }
+      if (previous !== undefined && previous !== value) {
+        const index = initial.indexOf(previous)
+        if (index < 0) return
+        if (initial.includes(value)) initial.splice(index, 1)
+        else initial[index] = value
       }
     },
     unregister: (value : string) => {
