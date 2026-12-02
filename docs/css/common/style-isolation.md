@@ -71,6 +71,41 @@ VDOM 模式，考虑到向下兼容问题，目前没有废弃老版样式隔离
 	* 如果组件是单根节点，组件父层使用时给组件上设置class和style，会作用到组件的根节点。
 	* 如果组件是多根节点，父层使用时设置的class和style如何分配，需要组件内部写代码分配这些样式传递给哪些元素。
 
+### 用全局类覆盖组件根节点的样式 @class-order
+
+例如，`App.uvue` 定义了全局样式 `.red { color: red; }`。页面使用这个全局类给组件设置文字颜色：
+
+```vue
+<my-title class="red" />
+```
+
+`my-title` 组件只有一个根节点，组件自己的 `.blue` 为它设置了默认颜色：
+
+```vue
+<template>
+  <text class="blue">标题</text>
+</template>
+
+<style>
+.blue {
+  color: blue;
+}
+</style>
+```
+
+页面传入的 `red` 会传递到组件根节点，与根节点自带的 `blue` 同时作用于标题。两条规则都使用普通的 `color` 声明时，各端的表现如下。
+
+- **App** 先合并根节点自带的 `blue`，再合并页面传入的 `red`，因此标题显示红色。
+- **Web、小程序** 根据编译后的样式表决定颜色。如果组件的 `.blue` 选择器权重更高，或权重相同且规则排在后面，标题就显示蓝色。[各平台的单 class 覆盖顺序](../README.md#single-class-order)
+
+**如果希望传入 `red` 时各端都显示红色，推荐在 `App.uvue` 中只给需要覆盖的属性加上 `!important`。**
+
+```css
+.red {
+  color: red !important;
+}
+```
+
 ### 自定义方式
 #### isolated配置是否隔离
 虽然有默认策略，但页面和组件，均支持通过配置样式隔离策略，单独声明自己是否允许被外部影响。
@@ -206,7 +241,7 @@ defineOptions中配置externalClasses，从HBuilderX5.0起支持。
 
 **注意事项：**
 
-- 由于全局样式是最低优先级，如果传递给组件externalClasses的class是在全局App.uvue中定义的，且期望覆盖组件内部自身class的部分样式，需要给指定的css属性增加`!important;`。
+- 通过 `externalClasses` 传入全局 class 时，覆盖组件内部样式的写法见[用全局样式覆盖页面或组件样式](#class-order)。
 - 为兼容小程序平台的组件规范，`externalClasses` 必须在组件定义阶段以静态字面量方式声明，且其内容需要在编译时可确定；不支持通过变量、表达式计算、函数返回值等方式动态生成。
 
 ##### externalClasses 属性值的兼容性说明 @external-classes-compatibility
