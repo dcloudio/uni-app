@@ -481,41 +481,39 @@ UniLocationSystemProvider(系统定位)继承自[UniProvider](./provider.md#unip
 
 UniLocationTencentProvider(腾讯定位)继承自[UniProvider](./provider.md#uniprovider)
 
+UniLocationAmapProvider(高德定位)继承自[UniProvider](./provider.md#uniprovider) <Badge text="HBuilderX 5.41+" />
+
 ## 自定义定位provider接入到uni API @customprovider
 
-背景：目前uni-app x引擎已经内置了系统定位、腾讯定位。但还有高德定位等其他定位SDK。
+背景：uni-app x 引擎已内置系统定位、腾讯定位，并从 HBuilderX 5.41+ 起支持高德定位。开发者也可以接入其他三方定位 SDK，并通过 `uni.getLocation` 统一调用。
 
-以往这些SDK可以通过独立插件的方式集成到uni-app x中，但需要提供单独的API给开发者使用，无法使用uni.getLocation。
+以往接入其他定位 SDK 通常需要通过独立插件提供专用 API。uni-app x 开放 provider 自接入机制后，开发者可以编写 UTS 插件，将三方 SDK 注册为定位 provider，并对接 `uni.getLocation` 的标准参数、返回值和错误码。Android、iOS 和 HarmonyOS 均支持定位 provider；HarmonyOS 使用此机制时需采用 uni-app x 蒸汽模式。
 
-uni-app x从4.25起，开放了App平台的provider自接入机制，让三方SDK可以以[provider](./provider.md)方式被开发者集成。
+以下以 `custom-location` 为例，说明如何接入其他三方定位 SDK：
 
-开发一个UTS插件，对接uni规范化的API、错误信息描述等实现自己的定位插件，这样插件使用者就可以通过uni的标准API使用三方SDK。
-
-举个例子，用户想使用uni.getLocation()的方式调用高德定位，但是内置定位api不支持，
-
-那只需要按照下面四个步骤实现即可:
-
-第一步，新建一个UTS插件，在interface.uts 中定义接口，继承 UniLocationProvider，代码如下
+第一步：新建 UTS 插件，在 `interface.uts` 中定义接口，继承 `UniLocationProvider`：
 
 ```ts
-export interface UniLocationAMapProvider extends UniLocationProvider{}
+export interface UniLocationCustomProvider extends UniLocationProvider {
+}
 ```
 
-第二步，在app-android或者app-ios的index.uts中实现接口，代码如下
+第二步：在对应平台的 `app-android`、`app-ios` 或 `app-harmony` 目录下创建 `index.uts` 并实现接口：
 
 ```ts
-import { UniLocationAMapProvider } from '../interface';
+import { UniLocationCustomProvider } from '../interface.uts'
 
-export class UniLocationAMapProviderImpl implements UniLocationAMapProvider{
+export class UniLocationCustomProviderImpl implements UniLocationCustomProvider {
 
-	override id : String = 'amap' //id必须有插件作者前缀，避免冲突，避免不同插件作者的插件id重名
+	// custom 仅为示例，实际使用时应替换为插件作者标识，避免与其他 provider 冲突
+	override id : String = 'custom-location'
 
-	override description : String = "高德地图"
+	override description : String = '自定义定位'
 
 	override isAppExist : boolean | null = null
 
 	override getLocation(options : GetLocationOptions) {
-		//todo 具体逻辑，接收uni规范的入参，进行业务处理，返回uni规范的返回值。如遇到错误，按uni的规范返回错误码
+		// 接入三方 SDK，按 uni.getLocation 规范处理参数、返回值和错误码
 	}
 
 	constructor() {
@@ -524,28 +522,29 @@ export class UniLocationAMapProviderImpl implements UniLocationAMapProvider{
 }
 ```
 
-第三步，在manifest.json中配置
+第三步：在 `manifest.json` 中注册 provider：
 
-```ts
+```json
+{
   "app": {
     "distribute": {
-      /* android打包配置 */
       "modules": {
-        "uni-location":{
-          "amap":{}
+        "uni-location": {
+          "custom-location": {}
         }
       }
     }
   }
+}
 ```
 
-第四步，打包自定义基座然后运行
+第四步：打包自定义基座并运行。
 
-通过以上步骤就可以实现自定义定位provider接入到uni API。
+完成以上步骤后，即可通过 `uni.getLocation` 调用自定义定位 provider。
 
-由于uni-app x自带的腾讯定位，也是基于provider注册机制开发的，可参考[腾讯定位插件的实现源码](https://gitcode.com/dcloud/uni-api/tree/alpha/uni_modules/uni-location-tencent)
+uni-app x 内置的腾讯定位同样基于 provider 注册机制实现，可参考[腾讯定位插件源码](https://gitcode.com/dcloud/uni-api/tree/alpha/uni_modules/uni-location-tencent)。
 
-App平台，腾讯定位SDK，除了本API封装的功能，还有一些其他功能。如开发者需要调用这些SDK的其他API，可以使用uts直接调用，同样参考上述源码。
+App 平台的三方定位 SDK 可能还提供本 API 未封装的其他能力。如需调用这些能力，可以通过 UTS 直接调用 SDK，并参考上述插件源码的接入方式。
 
 ## 历史变更
 - Web平台本API调用了腾讯地图的免费gcj02坐标转换接口，该接口从2024年7月18日起被腾讯下线，导致老版本中本API无法使用。请立即升级到 `uni-app 4.24版`。
