@@ -182,23 +182,7 @@ app中，设置样式只有内联样式即style属性和class属性这两种方�
 
 - 内联样式(即style属性)优先级高于class选择器
 
-- 单class选择器以组件class属性中的书写顺序确定优先级，后边的优先级高（与web有差异，web是按class定义顺序确定优先级）
-
-	```vue
-	<template>
-		<!--如果希望a的优先级高于b,为了各端一致，需要确保在<style>中a的定义顺序在b的后边，且组件class属性中也保证a在b的后边-->
-			<text class="b a">hello world</text>
-	</template>
-	<style>
-			.b {
-					color: blue
-			}
-
-			.a {
-					color: red
-			}
-	</style>
-	```
+- 单 class 选择器的覆盖顺序在 App 与 Web、小程序之间存在差异。[详见单 class 的书写顺序与定义顺序](#single-class-order)。
 
 - class复合选择器之间的优先级遵循web规范，但需要规范写法
 
@@ -227,6 +211,19 @@ app中，设置样式只有内联样式即style属性和class属性这两种方�
 在app中，`!important`仅支持在class选择器（可以覆盖内联style中的样式）中书写，style内联属性不支持。
 
 除了`!important`外，后设的样式总是覆盖先设的样式。如果通过响应式变量绑定或DOM API操作时，要注意这一点。
+
+### 单 class 的书写顺序与定义顺序 @single-class-order
+
+**推荐将基础类写在前、覆盖类写在后，并让元素上的类名顺序与样式表中的定义顺序保持一致。** 当两个普通单 class 规则设置同一属性、其他层叠条件相同时，App 按元素上的类名顺序覆盖，Web 和小程序按最终样式表中的规则顺序覆盖。
+
+例如，要让文字在各端都显示蓝色，元素写成 `class="red blue"`，在同一个 `<style>` 中先定义 `.red { color: red; }`，再定义 `.blue { color: blue; }`。
+
+| 元素 | App 文字颜色 | Web、小程序文字颜色 |
+| --- | --- | --- |
+| `<text class="red blue">` | 蓝色 | 蓝色 |
+| `<text class="blue red">` | 红色 | 蓝色 |
+
+跨文件时，还要确认两条规则都能匹配目标元素，并检查编译后的选择器权重和最终样式表顺序。[全局类与组件类的覆盖示例](./common/style-isolation.md#class-order)
 
 ## 样式作用范围 @scoped
 
