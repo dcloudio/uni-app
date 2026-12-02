@@ -37,6 +37,11 @@ var index = () => {
         uniCliShared.defineUniMainJsPlugin((opts) => {
             let hasRuntimeSocket = uniCliShared.isEnableConsole();
             const isX = process.env.UNI_APP_X === 'true';
+            const isVapor = process.env.UNI_APP_X_VAPOR === 'true';
+            const isHarmonyJsvm = (isVapor &&
+                process.env.UNI_PLATFORM === 'app-harmony' &&
+                process.env.UNI_APP_X_HARMONY_SCRIPT_ENGINE === 'jsvm') ||
+                (!isX && process.env.UNI_PLATFORM === 'app-harmony');
             const useUniAppXAndroidNative = uniCliShared.isUniAppXAndroidNative();
             // 基座类型为custom时，不启用运行时socket
             // 需要判断自定义基座是否包含socket模块，有的话才可以启用
@@ -46,18 +51,18 @@ var index = () => {
                 }
             }
             let uniConsolePath = uniCliShared.resolveBuiltIn(path__default.default.posix.join('@dcloudio/uni-console', `dist/${(process.env.UNI_PLATFORM || '').startsWith('mp-') ? 'mp' : 'index'}.esm.js`));
-            if (isX) {
+            if (isHarmonyJsvm) {
+                if (process.env.UNI_PLATFORM === 'app-harmony') {
+                    uniConsolePath = uniCliShared.resolveBuiltIn(path__default.default.posix.join('@dcloudio/uni-console', 'dist/harmony.jsvm.esm.js'));
+                }
+            }
+            else if (isX) {
                 if (useUniAppXAndroidNative) {
                     uniConsolePath = uniCliShared.resolveBuiltIn(path__default.default.posix.join('@dcloudio/uni-console', 'src/runtime/app/index.ts'));
                 }
                 else if (process.env.UNI_UTS_PLATFORM === 'app-ios' ||
                     process.env.UNI_UTS_PLATFORM === 'app-android') {
                     uniConsolePath = uniCliShared.resolveBuiltIn(path__default.default.posix.join('@dcloudio/uni-console', 'dist/app.esm.js'));
-                }
-            }
-            else {
-                if (process.env.UNI_PLATFORM === 'app-harmony') {
-                    uniConsolePath = uniCliShared.resolveBuiltIn(path__default.default.posix.join('@dcloudio/uni-console', 'dist/harmony.jsvm.esm.js'));
                 }
             }
             return {
