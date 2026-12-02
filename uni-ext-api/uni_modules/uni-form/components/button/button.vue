@@ -664,6 +664,7 @@
 
   /* #ifdef WEB */
   .uni-button:not(:where(.uni-button-view-plain)) {
+    border-style: none;
     border-width: 0;
     box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.2),
       var(--uni-button-hover-shadow, 0 0 transparent);

@@ -68,7 +68,7 @@
   interface InjectedRadioGroupContext {
     selectedValue: Ref<string | null>
     change: (val: string) => void
-    setSelectedValue: (val: string | null) => void
+    setSelectedValue: (val: string | null, notify?: boolean) => void
   }
 
   interface RadioProps {
@@ -297,13 +297,13 @@
   // TODO 需编译器修复
   const fontUnicode = '\ueA08'
 
-  const setChecked = (checked : boolean, syncGroup : boolean) => {
+  const setChecked = (checked : boolean, syncGroup : boolean, notify = false) => {
     if (syncGroup && groupCtx != null) {
       const value = toStringOrEmpty(props.value)
       if (checked) {
-        groupCtx.setSelectedValue(value)
+        groupCtx.setSelectedValue(value, notify)
       } else if (groupCtx.selectedValue.value == value) {
-        groupCtx.setSelectedValue(null)
+        groupCtx.setSelectedValue(null, notify)
       }
       return
     }
@@ -312,8 +312,8 @@
 
   // Sync checked state: if in group, derive from group's selectedValue; else use own checked prop
   if (groupCtx != null) {
-    watch(() => groupCtx!.selectedValue.value, (val) => {
-      setChecked(val == toStringOrEmpty(props.value), false)
+    watch(() => groupCtx!.selectedValue.value == toStringOrEmpty(props.value), (checked) => {
+      setChecked(checked, false)
     }, { immediate: true })
 
     // Also watch props.checked to support dynamic updates
@@ -392,7 +392,7 @@
       return isChecked.value
     },
     setRadioChecked : (checked : boolean) => {
-      setChecked(checked, true)
+      setChecked(checked, true, true)
     }
   })
 </script>

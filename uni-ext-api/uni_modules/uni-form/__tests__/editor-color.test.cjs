@@ -207,12 +207,17 @@ for (const platform of platforms) {
   })
 }
 
-for (const component of ['input', 'textarea']) {
-  test(`${component}/APP-HARMONY: disabled text follows theme and explicit color changes`, () => {
-    const editor = createEditorModule({ appTheme: 'auto', osTheme: 'light' }, 'APP-HARMONY')
+for (const [component, platform] of [
+  ['input', 'APP-HARMONY'],
+  ['textarea', 'APP-HARMONY'],
+  ['input', 'APP-IOS'],
+  ['textarea', 'APP-IOS'],
+]) {
+  test(`${component}/${platform}: disabled text follows theme and explicit color changes`, () => {
+    const editor = createEditorModule({ appTheme: 'auto', osTheme: 'light' }, platform)
     const filename = path.join(components, component, `${component}.uvue`)
     const script = fs.readFileSync(filename, 'utf8').match(/<script setup[^>]*>([\s\S]*?)<\/script>/)[1]
-    const source = ts.createSourceFile(filename, preprocess(script, 'APP-HARMONY'), ts.ScriptTarget.Latest, true)
+    const source = ts.createSourceFile(filename, preprocess(script, platform), ts.ScriptTarget.Latest, true)
     assert.equal(source.parseDiagnostics.length, 0)
     const bindings = source.statements.filter(statement => ts.isVariableStatement(statement)
       && statement.declarationList.declarations.some(declaration =>

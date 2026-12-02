@@ -7854,34 +7854,37 @@ const _sfc_main$o = /* @__PURE__ */ Vue.defineVaporComponent({
     const isStringSlot = ((_a = slots["default"]) == null ? void 0 : _a["returnType"]) == "string";
     const hasDefaultSlot = slots["default"] != null;
     (_b = Vue.getCurrentInstance()) == null ? void 0 : _b.proxy;
-    const isChecked = Vue.ref(props2.checked);
+    const group = Vue.inject(CHECKBOX_GROUP_KEY, null);
+    const localChecked = Vue.ref(props2.checked);
+    const isChecked = Vue.computed(() => (group == null ? void 0 : group.modelChecked(toStringOrEmpty(props2.value))) ?? localChecked.value);
     const activeStyle = Vue.computed(() => {
       if (isChecked.value && !props2.disabled && props2.color) {
         return { color: props2.color };
       }
       return {};
     });
-    const group = Vue.inject(CHECKBOX_GROUP_KEY, null);
     Vue.inject(LABEL_KEY, null);
     const setChecked = (checked, syncGroup) => {
       if (isChecked.value == checked) {
         return;
       }
-      isChecked.value = checked;
+      localChecked.value = checked;
       if (group != null) {
         group.toggle(toStringOrEmpty(props2.value), checked, false);
       }
     };
     Vue.watch(() => props2.checked, (value) => {
-      setChecked(value);
+      if ((group == null ? void 0 : group.modelChecked(toStringOrEmpty(props2.value))) === void 0)
+        setChecked(value);
     });
     const handleTap = () => {
       if (props2.disabled) {
         return;
       }
-      isChecked.value = !isChecked.value;
+      const checked = !isChecked.value;
+      localChecked.value = checked;
       if (group != null) {
-        group.toggle(toStringOrEmpty(props2.value), isChecked.value, true);
+        group.toggle(toStringOrEmpty(props2.value), checked, true);
       }
     };
     __expose({
@@ -7994,9 +7997,10 @@ const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
   },
   __name: "checkbox-group",
   props: {
+    modelValue: { type: Array },
     name: { default: "", type: String }
   },
-  emits: ["change"],
+  emits: ["update:modelValue", "change"],
   setup(__props, { emit: __emit }) {
     const props2 = __props;
     class UniCheckboxGroupChangeEvent extends UniCustomEvent$1 {
@@ -8008,6 +8012,7 @@ const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
     }
     const emit2 = __emit;
     const selectedValues = Vue.ref([]);
+    const values = Vue.computed(() => props2.modelValue ?? selectedValues.value);
     const initialSelected = Vue.ref([]);
     const childSetters = /* @__PURE__ */ new Map();
     let elementOrderCounter = 0;
@@ -8030,18 +8035,26 @@ const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
         ensureExcluded(value);
       }
     };
-    const dispatchEvent = () => {
-      const sortedValues = selectedValues.value.slice().sort((a, b) => {
-        const orderA = elementOrderMap.get(a) ?? 0;
-        const orderB = elementOrderMap.get(b) ?? 0;
+    const sortedValues = () => {
+      return selectedValues.value.slice().sort((a, b) => {
+        const orderA = elementOrderMap.get(a) ?? elementOrderCounter;
+        const orderB = elementOrderMap.get(b) ?? elementOrderCounter;
         return orderA - orderB;
       });
-      emit2("change", new UniCheckboxGroupChangeEvent(sortedValues));
     };
     const ctx = {
-      register: (value, checked, setChecked) => {
+      modelChecked: (value) => {
+        var _a;
+        return (_a = props2.modelValue) == null ? void 0 : _a.includes(value);
+      },
+      register: (value, checked, setChecked, previous) => {
+        const order = previous === void 0 ? void 0 : elementOrderMap.get(previous);
+        if (previous !== void 0)
+          ctx.unregister(previous);
         childSetters.set(value, setChecked);
-        elementOrderMap.set(value, elementOrderCounter++);
+        elementOrderMap.set(value, order ?? elementOrderCounter++);
+        if (props2.modelValue !== void 0)
+          return;
         updateSelection(value, checked);
         if (initialSelected.value.indexOf(value) == -1 && checked) {
           initialSelected.value.push(value);
@@ -8053,9 +8066,16 @@ const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
         elementOrderMap.delete(value);
       },
       toggle: (value, checked, emitChange) => {
+        const changed = values.value.includes(value) !== checked;
+        if (props2.modelValue !== void 0)
+          selectedValues.value = props2.modelValue.slice();
         updateSelection(value, checked);
-        if (emitChange) {
-          dispatchEvent();
+        if (emitChange || props2.modelValue !== void 0) {
+          const next = sortedValues();
+          if (changed)
+            emit2("update:modelValue", next);
+          if (emitChange)
+            emit2("change", new UniCheckboxGroupChangeEvent(next));
         }
       },
       isChecked: (value) => {
@@ -11068,21 +11088,21 @@ const _sfc_main$8 = /* @__PURE__ */ Vue.defineVaporComponent({
     });
     const groupCtx = Vue.inject(RADIO_GROUP_KEY, null);
     Vue.inject(LABEL_KEY, null);
-    const setChecked = (checked, syncGroup) => {
+    const setChecked = (checked, syncGroup, notify = false) => {
       if (syncGroup && groupCtx != null) {
         const value = toStringOrEmpty(props2.value);
         if (checked) {
-          groupCtx.setSelectedValue(value);
+          groupCtx.setSelectedValue(value, notify);
         } else if (groupCtx.selectedValue.value == value) {
-          groupCtx.setSelectedValue(null);
+          groupCtx.setSelectedValue(null, notify);
         }
         return;
       }
       isChecked.value = checked;
     };
     if (groupCtx != null) {
-      Vue.watch(() => groupCtx.selectedValue.value, (val) => {
-        setChecked(val == toStringOrEmpty(props2.value), false);
+      Vue.watch(() => groupCtx.selectedValue.value == toStringOrEmpty(props2.value), (checked) => {
+        setChecked(checked, false);
       }, { immediate: true });
       Vue.watch(() => props2.checked, (value) => {
         setChecked(value, true);
@@ -11107,7 +11127,7 @@ const _sfc_main$8 = /* @__PURE__ */ Vue.defineVaporComponent({
         return isChecked.value;
       },
       setRadioChecked: (checked) => {
-        setChecked(checked, true);
+        setChecked(checked, true, true);
       }
     });
     const n0 = Vue.createIf(
@@ -11212,9 +11232,10 @@ const _sfc_main$7 = /* @__PURE__ */ Vue.defineVaporComponent({
   },
   __name: "radio-group",
   props: {
+    modelValue: { type: [String, null] },
     name: { default: "", type: String }
   },
-  emits: ["change"],
+  emits: ["update:modelValue", "change"],
   setup(__props, { emit: __emit }) {
     class UniRadioGroupChangeEvent extends UniCustomEvent$1 {
       constructor(value) {
@@ -11224,16 +11245,20 @@ const _sfc_main$7 = /* @__PURE__ */ Vue.defineVaporComponent({
       }
     }
     const emit2 = __emit;
-    const selectedValue = Vue.ref(null);
+    const props2 = __props;
+    const localValue = Vue.ref(null);
+    const selectedValue = Vue.computed(() => props2.modelValue === void 0 ? localValue.value : props2.modelValue);
     Vue.ref(null);
-    function setSelectedValue(val) {
-      if (selectedValue.value == val) {
+    function setSelectedValue(val, notify = false) {
+      if (selectedValue.value == val || !notify && props2.modelValue !== void 0) {
         return;
       }
-      selectedValue.value = val;
+      localValue.value = val;
+      if (notify)
+        emit2("update:modelValue", val);
     }
     function change(val) {
-      setSelectedValue(val);
+      setSelectedValue(val, true);
       emit2("change", new UniRadioGroupChangeEvent(val));
     }
     function handleKeydown(event) {

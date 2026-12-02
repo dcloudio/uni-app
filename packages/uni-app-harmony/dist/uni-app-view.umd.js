@@ -14610,7 +14610,7 @@
             "uni-checkbox-input-disabled": props2.disabled
           }],
           "style": checkboxStyle.value
-        }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.disabled ? "currentColor" : props2.foreColor || props2.iconColor || props2.color, 22) : ""], 6), slots.default && slots.default()], 4)], 16, ["id", "onClick"]);
+        }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.disabled ? "" : props2.foreColor || props2.iconColor || props2.color, 22) : ""], 6), slots.default && slots.default()], 4)], 16, ["id", "onClick"]);
       };
     }
   });
@@ -19834,7 +19834,7 @@
         var hoverStyle = hoverBorderColor ? {
           "--HOVER-BD-COLOR": hoverBorderColor
         } : void 0;
-        var iconColor = props2.iconColor || "currentColor";
+        var iconColor = props2.iconColor;
         return createVNode("uni-radio", mergeProps(booleanAttrs, {
           "id": props2.id,
           "onClick": _onClick,
@@ -19848,7 +19848,7 @@
             "uni-radio-input-disabled": props2.disabled
           }],
           "style": radioStyle
-        }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.disabled ? "currentColor" : iconColor, 18) : ""], 6), slots.default && slots.default()], 4)], 16, ["id", "onClick"]);
+        }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.disabled ? "" : iconColor, 18) : ""], 6), slots.default && slots.default()], 4)], 16, ["id", "onClick"]);
       };
     }
   });

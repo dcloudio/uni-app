@@ -17,7 +17,7 @@
   interface RadioGroupContext {
     selectedValue : Ref<string | null>
     change : (val : string) => void
-    setSelectedValue : (val : string | null) => void
+    setSelectedValue : (val : string | null, notify? : boolean) => void
   }
 
   type UniRadioGroupChangeEventDetail = {
@@ -33,10 +33,13 @@
   }
 
   const emit = defineEmits<{
+    'update:modelValue': [value: string | null]
     change: [event: UniRadioGroupChangeEvent]
   }>()
 
   interface RadioGroupProps {
+    /** 双向绑定值，设置时优先于 value */
+    modelValue?: string | null;
     /**
      * 表单的控件名称，作为键值对的一部分与表单(form组件)一同提交
      * @uniPlatform {
@@ -69,18 +72,20 @@
   })
 
   // Internal selected value ref
-  const selectedValue = ref<string | null>(null)
+  const localValue = ref<string | null>(null)
+  const selectedValue = computed(() => props.modelValue === undefined ? localValue.value : props.modelValue)
   const initialValue = ref<string | null>(null)
 
-  function setSelectedValue(val : string | null) {
-    if (selectedValue.value == val) {
+  function setSelectedValue(val : string | null, notify = false) {
+    if (selectedValue.value == val || (!notify && props.modelValue !== undefined)) {
       return
     }
-    selectedValue.value = val
+    localValue.value = val
+    if (notify) emit('update:modelValue', val)
   }
 
   function change(val : string) {
-    setSelectedValue(val)
+    setSelectedValue(val, true)
     emit('change', new UniRadioGroupChangeEvent(val))
   }
 
@@ -132,7 +137,7 @@
         name: props.name,
         getValue: () => toStringOrEmpty(selectedValue.value),
         reset: () => {
-          selectedValue.value = initialValue.value
+          setSelectedValue(initialValue.value, true)
           emit('change', new UniRadioGroupChangeEvent(toStringOrEmpty(initialValue.value)))
         }
       })

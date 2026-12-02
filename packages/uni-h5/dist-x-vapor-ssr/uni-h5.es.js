@@ -8487,6 +8487,9 @@ function buildPointerEvent(event) {
 function dispatchLabelClick(element, event) {
   element.dispatchEvent(buildPointerEvent(event));
 }
+function sameArrayValues(a, b) {
+  return a.length === b.length && a.every((value, index2) => value === b[index2]);
+}
 function toStringOrEmpty(val) {
   if (val == null) {
     return "";
@@ -8821,36 +8824,42 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent$2({
     const isStringSlot = ((_a = slots["default"]) == null ? void 0 : _a["returnType"]) == "string";
     const hasDefaultSlot = slots["default"] != null;
     const proxy = (_b = getCurrentInstance()) == null ? void 0 : _b.proxy;
-    const isChecked = ref(props2.checked);
+    const group = inject(CHECKBOX_GROUP_KEY, null);
+    const localChecked = ref(props2.checked);
+    const isChecked = computed(() => (group == null ? void 0 : group.modelChecked(toStringOrEmpty(props2.value))) ?? localChecked.value);
     const activeStyle = computed(() => {
       if (isChecked.value && !props2.disabled && props2.color) {
         return { color: props2.color };
       }
       return {};
     });
-    const group = inject(CHECKBOX_GROUP_KEY, null);
     const labelCtx = inject(LABEL_KEY, null);
     let unregisterLabelTarget = null;
     const setChecked = (checked, syncGroup) => {
       if (isChecked.value == checked) {
         return;
       }
-      isChecked.value = checked;
-      if (syncGroup && group != null) {
+      localChecked.value = checked;
+      if (group != null) {
         group.toggle(toStringOrEmpty(props2.value), checked, false);
       }
     };
     watch(() => props2.checked, (value) => {
-      setChecked(value, true);
+      if ((group == null ? void 0 : group.modelChecked(toStringOrEmpty(props2.value))) === void 0)
+        setChecked(value);
     });
     onMounted(() => {
       if (group != null) {
         const value = toStringOrEmpty(props2.value);
         const current = group.isChecked(value);
         const initial = current ? true : props2.checked;
-        isChecked.value = initial;
-        group.register(value, isChecked.value, (checked) => {
-          setChecked(checked, false);
+        localChecked.value = initial;
+        const setLocalChecked = (checked) => {
+          localChecked.value = checked;
+        };
+        group.register(value, initial, setLocalChecked);
+        watch(() => props2.value, (next, previous) => {
+          group.register(toStringOrEmpty(next), localChecked.value, setLocalChecked, toStringOrEmpty(previous));
         });
       }
       const target = {
@@ -8885,7 +8894,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent$2({
         return isChecked.value;
       },
       setCheckboxChecked: (checked) => {
-        setChecked(checked, true);
+        setChecked(checked);
       }
     });
     return (_ctx, _push, _parent, _attrs) => {
@@ -8955,9 +8964,10 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent$2({
   __name: "checkbox-group",
   __ssrInlineRender: true,
   props: {
+    modelValue: { type: Array },
     name: { default: "", type: String }
   },
-  emits: ["change"],
+  emits: ["update:modelValue", "change"],
   __vapor: true,
   setup(__props, { emit: __emit }) {
     const props2 = __props;
@@ -8970,6 +8980,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent$2({
     }
     const emit2 = __emit;
     const selectedValues = ref([]);
+    const values = computed(() => props2.modelValue ?? selectedValues.value);
     const initialSelected = ref([]);
     const childSetters = /* @__PURE__ */ new Map();
     let elementOrderCounter = 0;
@@ -8992,18 +9003,26 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent$2({
         ensureExcluded(value);
       }
     };
-    const dispatchEvent = () => {
-      const sortedValues = selectedValues.value.slice().sort((a, b) => {
-        const orderA = elementOrderMap.get(a) ?? 0;
-        const orderB = elementOrderMap.get(b) ?? 0;
+    const sortedValues = () => {
+      return selectedValues.value.slice().sort((a, b) => {
+        const orderA = elementOrderMap.get(a) ?? elementOrderCounter;
+        const orderB = elementOrderMap.get(b) ?? elementOrderCounter;
         return orderA - orderB;
       });
-      emit2("change", new UniCheckboxGroupChangeEvent(sortedValues));
     };
     const ctx = {
-      register: (value, checked, setChecked) => {
+      modelChecked: (value) => {
+        var _a;
+        return (_a = props2.modelValue) == null ? void 0 : _a.includes(value);
+      },
+      register: (value, checked, setChecked, previous) => {
+        const order = previous === void 0 ? void 0 : elementOrderMap.get(previous);
+        if (previous !== void 0)
+          ctx.unregister(previous);
         childSetters.set(value, setChecked);
-        elementOrderMap.set(value, elementOrderCounter++);
+        elementOrderMap.set(value, order ?? elementOrderCounter++);
+        if (props2.modelValue !== void 0)
+          return;
         updateSelection(value, checked);
         if (initialSelected.value.indexOf(value) == -1 && checked) {
           initialSelected.value.push(value);
@@ -9015,9 +9034,16 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent$2({
         elementOrderMap.delete(value);
       },
       toggle: (value, checked, emitChange) => {
+        const changed = values.value.includes(value) !== checked;
+        if (props2.modelValue !== void 0)
+          selectedValues.value = props2.modelValue.slice();
         updateSelection(value, checked);
-        if (emitChange) {
-          dispatchEvent();
+        if (emitChange || props2.modelValue !== void 0) {
+          const next = sortedValues();
+          if (changed)
+            emit2("update:modelValue", next);
+          if (emitChange)
+            emit2("change", new UniCheckboxGroupChangeEvent(next));
         }
       },
       isChecked: (value) => {
@@ -9029,17 +9055,20 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent$2({
     const formCtx = inject(FORM_KEY, null);
     onMounted(() => {
       if (formCtx && props2.name) {
-        initialSelected.value = selectedValues.value.slice();
+        initialSelected.value = values.value.slice();
         formCtx.registerField({
           name: props2.name,
-          getValue: () => selectedValues.value.slice(),
+          getValue: () => values.value.slice(),
           reset: () => {
+            const changed = !sameArrayValues(values.value, initialSelected.value);
             const initial = new Set(initialSelected.value);
             selectedValues.value = initialSelected.value.slice();
             childSetters.forEach((setChecked, val) => {
               setChecked(initial.has(val));
             });
-            dispatchEvent();
+            if (changed)
+              emit2("update:modelValue", initialSelected.value.slice());
+            emit2("change", new UniCheckboxGroupChangeEvent(sortedValues()));
           }
         });
       }
@@ -12246,21 +12275,21 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent$2({
     const groupCtx = inject(RADIO_GROUP_KEY, null);
     const labelCtx = inject(LABEL_KEY, null);
     let unregisterLabelTarget = null;
-    const setChecked = (checked, syncGroup) => {
+    const setChecked = (checked, syncGroup, notify = false) => {
       if (syncGroup && groupCtx != null) {
         const value = toStringOrEmpty(props2.value);
         if (checked) {
-          groupCtx.setSelectedValue(value);
+          groupCtx.setSelectedValue(value, notify);
         } else if (groupCtx.selectedValue.value == value) {
-          groupCtx.setSelectedValue(null);
+          groupCtx.setSelectedValue(null, notify);
         }
         return;
       }
       isChecked.value = checked;
     };
     if (groupCtx != null) {
-      watch(() => groupCtx.selectedValue.value, (val) => {
-        setChecked(val == toStringOrEmpty(props2.value), false);
+      watch(() => groupCtx.selectedValue.value == toStringOrEmpty(props2.value), (checked) => {
+        setChecked(checked, false);
       }, { immediate: true });
       watch(() => props2.checked, (value) => {
         setChecked(value, true);
@@ -12305,7 +12334,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent$2({
         return isChecked.value;
       },
       setRadioChecked: (checked) => {
-        setChecked(checked, true);
+        setChecked(checked, true, true);
       }
     });
     return (_ctx, _push, _parent, _attrs) => {
@@ -12375,9 +12404,10 @@ const _sfc_main$7 = /* @__PURE__ */ defineComponent$2({
   __name: "radio-group",
   __ssrInlineRender: true,
   props: {
+    modelValue: { type: [String, null] },
     name: { default: "", type: String }
   },
-  emits: ["change"],
+  emits: ["update:modelValue", "change"],
   __vapor: true,
   setup(__props, { emit: __emit }) {
     class UniRadioGroupChangeEvent extends UniCustomEvent$1 {
@@ -12389,16 +12419,19 @@ const _sfc_main$7 = /* @__PURE__ */ defineComponent$2({
     }
     const emit2 = __emit;
     const props2 = __props;
-    const selectedValue = ref(null);
+    const localValue = ref(null);
+    const selectedValue = computed(() => props2.modelValue === void 0 ? localValue.value : props2.modelValue);
     const initialValue = ref(null);
-    function setSelectedValue(val) {
-      if (selectedValue.value == val) {
+    function setSelectedValue(val, notify = false) {
+      if (selectedValue.value == val || !notify && props2.modelValue !== void 0) {
         return;
       }
-      selectedValue.value = val;
+      localValue.value = val;
+      if (notify)
+        emit2("update:modelValue", val);
     }
     function change(val) {
-      setSelectedValue(val);
+      setSelectedValue(val, true);
       emit2("change", new UniRadioGroupChangeEvent(val));
     }
     const ctx = {
@@ -12415,7 +12448,7 @@ const _sfc_main$7 = /* @__PURE__ */ defineComponent$2({
           name: props2.name,
           getValue: () => toStringOrEmpty(selectedValue.value),
           reset: () => {
-            selectedValue.value = initialValue.value;
+            setSelectedValue(initialValue.value, true);
             emit2("change", new UniRadioGroupChangeEvent(toStringOrEmpty(initialValue.value)));
           }
         });
