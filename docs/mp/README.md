@@ -115,6 +115,24 @@ vue 组件的方法调用不受影响，ref 取到组件后，可以直接调用
 
 当内置组件同时声明了 `class`、`style` 或 `@click` 时，透传内容会与本地声明合并，并按照模板中的声明顺序生效。
 
+### 监听自定义组件的点击事件@component-click
+
+父组件写 `<MyButton @click="onClick" />` 时，可能想监听用户对组件的原生点击，也可能想监听 `MyButton` 主动触发的同名事件。Vue 3 移除了 `.native` 修饰符，编译器仅凭自定义组件上的 `@click` 无法区分这两种意图，因此会保留事件名 `click`。如果子组件既没有触发 `click`，也没有将监听器透传给内置组件，点击内部按钮时，父组件的 `onClick` 就不会执行。
+
+如果要监听小程序的原生点击，可以使用 `@tap`。如果要让父组件通过 `@click` 接收组件事件，则可以像下面的 `MyButton.uvue` 一样，用 `defineEmits` 声明 `click`，并在按钮收到 `tap` 时调用 `emit('click')`。
+
+```vue
+<script setup lang="uts">
+const emit = defineEmits(['click'])
+</script>
+
+<template>
+  <button @tap="emit('click')">确定</button>
+</template>
+```
+
+父组件使用 `<MyButton @click="onClick" />` 监听子组件触发的 `click` 事件。
+
 ### refs@refs
 
 非 uni-app x 项目使用 refs 取内置组件引用时会获取到 undefined，而 uni-app x 项目会获取到对应的 UniElement。
