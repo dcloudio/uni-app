@@ -165,7 +165,7 @@ uni-combobox 组合框组件。
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | string\[\] | "() : string\[] => \[] as string\[]" | Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS(VDOM): x; iOS(Vapor): 5.31; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.31 | 候选字符串数组 |
+| options | string\[\] | \[\] | Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS(VDOM): x; iOS(Vapor): 5.31; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.31 | 候选字符串数组 |
 | model-value | string | "" | Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS(VDOM): x; iOS(Vapor): 5.31; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.31 | 当前值，支持 v-model 双向绑定 |
 | placeholder | string | "" | Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS(VDOM): x; iOS(Vapor): 5.31; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.31 | 占位文字 |
 | disabled | boolean | false | Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS(VDOM): x; iOS(Vapor): 5.31; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.31 | 是否禁用 |

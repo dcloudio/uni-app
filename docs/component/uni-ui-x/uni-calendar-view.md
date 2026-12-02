@@ -361,10 +361,10 @@ Web: 5.26; 微信小程序: 5.26; 支付宝小程序: 5.31; Android(Vapor): 5.26
 | date | string | "" | Web: 5.26; 微信小程序: 5.26; 支付宝小程序: 5.31; Android(Vapor): 5.26; iOS(Vapor): 5.26; HarmonyOS(Vapor): 5.26 | 初始显示的月份，格式 YYYY-MM 或 YYYY-MM-DD；为空时依次取 modelValue 所在月份、当前月份 |
 | min-date | string | "" | Web: 5.26; 微信小程序: 5.26; 支付宝小程序: 5.31; Android(Vapor): 5.26; iOS(Vapor): 5.26; HarmonyOS(Vapor): 5.26 | 可选的最小日期，格式 YYYY-MM-DD，早于该日期的日期不可点击 |
 | max-date | string | "" | Web: 5.26; 微信小程序: 5.26; 支付宝小程序: 5.31; Android(Vapor): 5.26; iOS(Vapor): 5.26; HarmonyOS(Vapor): 5.26 | 可选的最大日期，格式 YYYY-MM-DD，晚于该日期的日期不可点击 |
-| holidays | string\[\] | "() : string\[] => \[] as string\[]" | Web: 5.26; 微信小程序: 5.26; 支付宝小程序: 5.31; Android(Vapor): 5.26; iOS(Vapor): 5.26; HarmonyOS(Vapor): 5.26 | 节假日日期列表，格式 YYYY-MM-DD，命中的日期会高亮显示 |
+| holidays | string\[\] | \[\] | Web: 5.26; 微信小程序: 5.26; 支付宝小程序: 5.31; Android(Vapor): 5.26; iOS(Vapor): 5.26; HarmonyOS(Vapor): 5.26 | 节假日日期列表，格式 YYYY-MM-DD，命中的日期会高亮显示 |
 | locale | string | "" | Web: 5.26; 微信小程序: 5.26; 支付宝小程序: 5.31; Android(Vapor): 5.26; iOS(Vapor): 5.26; HarmonyOS(Vapor): 5.26 | 语言标识，如 zh-Hans、zh-Hant、en、fr、ja 等；为空时跟随系统语言 |
 | week-start | number | -1 | Web: 5.26; 微信小程序: 5.26; 支付宝小程序: 5.31; Android(Vapor): 5.26; iOS(Vapor): 5.26; HarmonyOS(Vapor): 5.26 | 一周的起始日，0 为周日、1 为周一，以此类推；-1 表示按语言自动适配 |
-| day-extras | CalendarDayExtra\[\] | "() : CalendarDayExtra\[] => \[] as CalendarDayExtra\[]" | Web: 5.26; 微信小程序: 5.26; 支付宝小程序: 5.31; Android(Vapor): 5.26; iOS(Vapor): 5.26; HarmonyOS(Vapor): 5.26 | 日期附加文字列表，用于在日期数字上方、下方显示自定义文字，如农历、节日、入住/离店等；组件内部按日期建立一次索引，切换月份时不会重复构建；数据量很大时建议只传当前显示月份前后各一个月的数据，并整体替换数组以触发刷新 |
+| day-extras | CalendarDayExtra\[\] | \[\] | Web: 5.26; 微信小程序: 5.26; 支付宝小程序: 5.31; Android(Vapor): 5.26; iOS(Vapor): 5.26; HarmonyOS(Vapor): 5.26 | 日期附加文字列表，用于在日期数字上方、下方显示自定义文字，如农历、节日、入住/离店等；组件内部按日期建立一次索引，切换月份时不会重复构建；数据量很大时建议只传当前显示月份前后各一个月的数据，并整体替换数组以触发刷新 |
 | year-month-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.26; 微信小程序: 5.26; 支付宝小程序: 5.31; Android(Vapor): 5.26; iOS(Vapor): 5.26; HarmonyOS(Vapor): 5.26 | 年月标题的自定义样式类 |
 | year-month-arrow-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.26; 微信小程序: 5.26; 支付宝小程序: 5.31; Android(Vapor): 5.26; iOS(Vapor): 5.26; HarmonyOS(Vapor): 5.26 | 年月标题左右箭头的自定义样式类 |
 | week-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.26; 微信小程序: 5.26; 支付宝小程序: 5.31; Android(Vapor): 5.26; iOS(Vapor): 5.26; HarmonyOS(Vapor): 5.26 | 星期标题行容器的自定义样式类 |

@@ -248,8 +248,8 @@ Web: 5.35; 微信小程序: 5.35; 支付宝小程序: 5.35; Android(Vapor): 5.35
 | week-start | number | -1 | Web: 5.35; 微信小程序: 5.35; 支付宝小程序: 5.35; Android(Vapor): 5.35; iOS(Vapor): 5.35; HarmonyOS(Vapor): 5.35 | 一周起始日，透传给日历视图；-1 表示按语言自动适配 |
 | min-date | string | "" | Web: 5.35; 微信小程序: 5.35; 支付宝小程序: 5.35; Android(Vapor): 5.35; iOS(Vapor): 5.35; HarmonyOS(Vapor): 5.35 | 可选的最小日期，格式 YYYY-MM-DD，透传给日历视图 |
 | max-date | string | "" | Web: 5.35; 微信小程序: 5.35; 支付宝小程序: 5.35; Android(Vapor): 5.35; iOS(Vapor): 5.35; HarmonyOS(Vapor): 5.35 | 可选的最大日期，格式 YYYY-MM-DD，透传给日历视图 |
-| holidays | string\[\] | "() : string\[] => \[] as string\[]" | Web: 5.35; 微信小程序: 5.35; 支付宝小程序: 5.35; Android(Vapor): 5.35; iOS(Vapor): 5.35; HarmonyOS(Vapor): 5.35 | 节假日日期列表，格式 YYYY-MM-DD，透传给日历视图 |
-| day-extras | CalendarDayExtra\[\] | "() : CalendarDayExtra\[] => \[] as CalendarDayExtra\[]" | Web: 5.35; 微信小程序: 5.35; 支付宝小程序: 5.35; Android(Vapor): 5.35; iOS(Vapor): 5.35; HarmonyOS(Vapor): 5.35 | 日期附加文字列表，透传给日历视图 |
+| holidays | string\[\] | \[\] | Web: 5.35; 微信小程序: 5.35; 支付宝小程序: 5.35; Android(Vapor): 5.35; iOS(Vapor): 5.35; HarmonyOS(Vapor): 5.35 | 节假日日期列表，格式 YYYY-MM-DD，透传给日历视图 |
+| day-extras | CalendarDayExtra\[\] | \[\] | Web: 5.35; 微信小程序: 5.35; 支付宝小程序: 5.35; Android(Vapor): 5.35; iOS(Vapor): 5.35; HarmonyOS(Vapor): 5.35 | 日期附加文字列表，透传给日历视图 |
 | range-start-label | string | "" | Web: 5.35; 微信小程序: 5.35; 支付宝小程序: 5.35; Android(Vapor): 5.35; iOS(Vapor): 5.35; HarmonyOS(Vapor): 5.35 | 范围开始日期上方的标签文字，透传给日历视图 |
 | range-end-label | string | "" | Web: 5.35; 微信小程序: 5.35; 支付宝小程序: 5.35; Android(Vapor): 5.35; iOS(Vapor): 5.35; HarmonyOS(Vapor): 5.35 | 范围结束日期上方的标签文字，透传给日历视图 |
 | confirm | boolean | false | Web: 5.35; 微信小程序: 5.35; 支付宝小程序: 5.35; Android(Vapor): 5.35; iOS(Vapor): 5.35; HarmonyOS(Vapor): 5.35 | 是否开启确认模式：弹层底部显示已选日期预览（范围模式分别显示开始与结束日期），左上角变为取消、右上角为确定；点击确定才提交选择并关闭弹层，点取消、遮罩、返回键等关闭方式不会提交选择 |
