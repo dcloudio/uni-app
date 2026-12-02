@@ -23341,6 +23341,9 @@ function setHover(el, hoverClass, stopPropagation = false, startTime = 50, stayT
 	if (isArray(hoverClass)) hoverClass = normalizeClass$1(hoverClass);
 	const cls = typeof hoverClass === "string" && hoverClass !== "none" ? resolveExternalClass(el, hoverClass.trim()) : "";
 	if (!state && !cls) return;
+	const start = duration(startTime, 50);
+	const stay = duration(stayTime, 400);
+	const stop = includeBooleanAttr(stopPropagation);
 	if (!state) {
 		const controller = getController(el.ownerDocument.defaultView ? el.ownerDocument : document);
 		if (!controller) return;
@@ -23349,9 +23352,9 @@ function setHover(el, hoverClass, stopPropagation = false, startTime = 50, stayT
 			controller,
 			cls,
 			base: baseClass === void 0 ? el.getAttribute("class") || "" : baseClass,
-			stop: false,
-			start: 50,
-			stay: 400,
+			stop,
+			start,
+			stay,
 			down: false
 		};
 		states.set(el, state);
@@ -23379,10 +23382,8 @@ function setHover(el, hoverClass, stopPropagation = false, startTime = 50, stayT
 				controllers.delete(controller.doc);
 			}
 		});
+		return;
 	}
-	const start = duration(startTime, 50);
-	const stay = duration(stayTime, 400);
-	const stop = includeBooleanAttr(stopPropagation);
 	if (state.cls !== cls || state.start !== start || state.stay !== stay || state.stop !== stop) {
 		cancel(state);
 		state.cls = cls;
