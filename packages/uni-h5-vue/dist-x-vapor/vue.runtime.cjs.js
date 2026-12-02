@@ -23010,7 +23010,6 @@ function query(instance, selector, results) {
 //#region packages/runtime-vapor-web/src/hover.ts
 const states = /* @__PURE__ */ new WeakMap();
 const controllers = /* @__PURE__ */ new WeakMap();
-const owners = /* @__PURE__ */ new WeakMap();
 function setHover(el, hoverClass, stopPropagation = false, startTime = 50, stayTime = 400, baseClass) {
 	let state = states.get(el);
 	if (state && state.cls === hoverClass && hoverClass !== "none" && state.stop === stopPropagation && state.start === startTime && state.stay === stayTime) return;
@@ -23035,24 +23034,10 @@ function setHover(el, hoverClass, stopPropagation = false, startTime = 50, stayT
 		};
 		states.set(el, state);
 		controller.users++;
-		const instance = currentInstance;
-		let owned;
-		if (instance) {
-			owned = owners.get(instance);
-			if (!owned) {
-				owners.set(instance, owned = /* @__PURE__ */ new Set());
-				const ownerStates = owned;
-				onDeactivated(() => {
-					for (const state of ownerStates) cancel(state);
-				});
-			}
-			owned.add(state);
-		}
 		const current = state;
 		onScopeDispose(() => {
 			cancel(current);
 			states.delete(el);
-			if (owned) owned.delete(current);
 			if (--controller.users === 0) {
 				controller.dispose();
 				controllers.delete(controller.doc);
@@ -23111,7 +23096,6 @@ function begin(state) {
 	state.controller.active.add(state);
 	state.timer = state.controller.win.setTimeout(() => {
 		state.timer = void 0;
-		if (!state.el.isConnected) return cancel(state);
 		state.el.$hoverCls = state.cls;
 		state.el.$hoverUpdateClass = state.updateClass || (state.updateClass = () => updateClass(state));
 		state.el.$hoverUpdateClass();
