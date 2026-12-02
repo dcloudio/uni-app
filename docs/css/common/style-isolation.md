@@ -241,7 +241,7 @@ defineOptions中配置externalClasses，从HBuilderX5.0起支持。
 
 **注意事项：**
 
-- 通过 `externalClasses` 传入全局 class 时，覆盖组件内部样式的写法见[用全局样式覆盖页面或组件样式](#class-order)。
+- 通过 `externalClasses` 传入全局 class 时，可在 `App.uvue` 中定义 `.red-thumb-class`，再像上例一样通过 `thumb-class="red-thumb-class"` 传入。若要在各端都覆盖圆球的默认背景色，可将全局样式写为 `.red-thumb-class { background-color: red !important; }`。
 - 为兼容小程序平台的组件规范，`externalClasses` 必须在组件定义阶段以静态字面量方式声明，且其内容需要在编译时可确定；不支持通过变量、表达式计算、函数返回值等方式动态生成。
 
 ##### externalClasses 属性值的兼容性说明 @external-classes-compatibility
