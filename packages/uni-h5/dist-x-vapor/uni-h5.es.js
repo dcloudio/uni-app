@@ -12357,6 +12357,19 @@ function useBackgroundColorContent(pageMeta, pageBody) {
   watchEffect(update);
   onActivated(update);
 }
+function clearImageError(event) {
+  const image2 = event.target;
+  if (image2.localName === "img" && image2.hasAttribute("uni-image-error")) {
+    image2.removeAttribute("uni-image-error");
+  }
+}
+function onImageError(event) {
+  const image2 = event.target;
+  if (image2.localName === "img" && image2.hasAttribute("uni-image") && !image2.hasAttribute("uni-image-error") && (image2.getAttribute("src") || image2.currentSrc || image2.srcset)) {
+    image2.setAttribute("uni-image-error", "");
+    this.addEventListener("load", clearImageError, true);
+  }
+}
 function usePageBody(meta, renderPage, options = {}) {
   const pageMeta = __UNI_FEATURE_PULL_DOWN_REFRESH__ ? meta : null;
   const refreshRef = ref(null);
@@ -12364,6 +12377,7 @@ function usePageBody(meta, renderPage, options = {}) {
   useBackgroundColorContent(meta, bodyRef);
   function setBodyRef(element) {
     var _a;
+    element == null ? void 0 : element.addEventListener("error", onImageError, true);
     bodyRef.value = element;
     (_a = options.onElement) == null ? void 0 : _a.call(options, element);
   }

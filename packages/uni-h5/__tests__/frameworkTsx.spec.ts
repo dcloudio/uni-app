@@ -625,6 +625,83 @@ describe('框架 TSX 动态行为', () => {
     }
   })
 
+  test('Web Vapor 缓存的页面捕获内置图片错误并在重试成功时恢复', async () => {
+    const usePageBody = load('page/pageBody', true, {
+      '@dcloudio/uni-components': { ResizeSensor: stub(true, 'resize-stub') },
+      './page-refresh/component.vue': stub(true, 'refresh-stub'),
+      './page-refresh': { usePageRefresh: () => null },
+      '../../../helpers/safeArea': {},
+      '../../../helpers/useBackgroundColorContent': {
+        useBackgroundColorContent: () => {},
+      },
+    })
+    const route = vue.ref('a')
+    const Page = vue.defineVaporComponent({
+      setup() {
+        const image = document.createElement('img')
+        image.setAttribute('uni-image', '')
+        return usePageBody({ route: route.value }, () => image)()
+      },
+    })
+    const host = mount(
+      vue.defineVaporComponent({
+        setup: () =>
+          vue.createComponent(
+            vue.VaporKeepAlive,
+            { matchBy: () => 'key' },
+            {
+              default: () =>
+                vue.createDynamicComponent(
+                  () => vue.createComponent(Page),
+                  null,
+                  null,
+                  5,
+                  () => route.value
+                ),
+            }
+          ),
+      }),
+      true
+    )
+    await vue.nextTick()
+    const image = host.querySelector('img')!
+    const nativeImage = document.createElement('img')
+    nativeImage.src = '/missing.png'
+    image.after(nativeImage)
+    const pageBody = image.closest('uni-page-body')!
+    const listen = jest.spyOn(pageBody, 'addEventListener')
+    for (const src of [null, '']) {
+      if (src !== null) image.setAttribute('src', src)
+      image.dispatchEvent(new dom.window.Event('error'))
+      expect(image.hasAttribute('uni-image-error')).toBe(false)
+    }
+    expect(listen).not.toHaveBeenCalled()
+    image.src = '/missing.png'
+    const onLoad = jest.fn((event: Event) => {
+      expect(image.hasAttribute('uni-image-error')).toBe(false)
+      event.stopImmediatePropagation()
+    })
+    image.addEventListener('load', onLoad, true)
+    const onError = jest.fn()
+    image.addEventListener('error', onError)
+    route.value = 'b'
+    await vue.nextTick()
+    expect(image.isConnected).toBe(false)
+    nativeImage.dispatchEvent(new dom.window.Event('error'))
+    expect(nativeImage.hasAttribute('uni-image-error')).toBe(false)
+    image.dispatchEvent(new dom.window.Event('error'))
+    image.dispatchEvent(new dom.window.Event('error'))
+    expect(onError).toHaveBeenCalledTimes(2)
+    expect(image.hasAttribute('uni-image-error')).toBe(true)
+    route.value = 'a'
+    await vue.nextTick()
+    expect(host.querySelector('img')).toBe(image)
+    image.src = '/valid.png'
+    image.dispatchEvent(new dom.window.Event('load'))
+    expect(onLoad).toHaveBeenCalledTimes(1)
+    expect(image.hasAttribute('uni-image-error')).toBe(false)
+  })
+
   test.each([undefined, 'custom', 'default'])(
     '普通和系统弹页不显示导航栏，普通页面保留导航栏（navigationStyle=%s）',
     async (navigationStyle) => {
