@@ -1,3 +1,5 @@
+> HBuilder5.41及以上版本app-android/app-ios/app-harmony平台uni-app x项目内置高德（后台）持续定位及监听功能，HBuilder5.41以下版本需下载插件：[uni-location-amap](https://ext.dcloud.net.cn/plugin?name=uni-location-amap)
+
 ::: sourceCode
 ## uni.onLocationChange(listener) @onlocationchange
 
