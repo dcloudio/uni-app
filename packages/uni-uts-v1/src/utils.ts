@@ -1423,13 +1423,31 @@ export function isNormalCompileTarget() {
 }
 
 export function needsUTSPluginSourceMapForPackaging() {
-  const { NODE_ENV, UNI_APP_PACK_TYPE, UNI_APP_PRODUCTION_TYPE } = process.env
+  const {
+    NODE_ENV,
+    UNI_APP_PACK_TYPE,
+    UNI_APP_PRODUCTION_TYPE,
+    UNI_APP_X,
+    UNI_PLATFORM,
+  } = process.env
+  if (
+    NODE_ENV !== 'production' ||
+    !isNormalCompileTarget() ||
+    UNI_APP_PRODUCTION_TYPE === 'WGT'
+  ) {
+    return false
+  }
+  // HBuilderX 的普通 uni-app 打包入口可能不传 UNI_APP_PACK_TYPE。
+  if (
+    UNI_APP_X !== 'true' &&
+    (UNI_PLATFORM === 'app' || UNI_PLATFORM === 'app-plus') &&
+    runByHBuilderX()
+  ) {
+    return true
+  }
   return (
-    NODE_ENV === 'production' &&
-    isNormalCompileTarget() &&
-    (UNI_APP_PACK_TYPE === 'debug' || UNI_APP_PACK_TYPE === 'release') &&
-    UNI_APP_PRODUCTION_TYPE !== 'WGT' &&
-    UNI_APP_PRODUCTION_TYPE !== 'LOCAL_PACKAGING'
+    UNI_APP_PRODUCTION_TYPE !== 'LOCAL_PACKAGING' &&
+    (UNI_APP_PACK_TYPE === 'debug' || UNI_APP_PACK_TYPE === 'release')
   )
 }
 
