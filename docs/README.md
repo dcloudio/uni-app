@@ -61,6 +61,8 @@ uni-app x 的长列表，帧率也是原生长列表的2~4倍。[详见](./app-v
 
 uni-app x 未对测试例做定向优化，也未故意让原生对比写法劣化。所有测试方法和源码都已在报告中公开。
 
+除了测试例，在实际的复杂项目中，如AI对话应用，基于蒸汽模式的 uni-ai x 的渲染帧率也超过了原生开发的ChatGPT、Gemini等App数倍。详见：[uni-ai x 和ChatGPT、Gemini、豆包、DeepSeek的横评测试报告](https://doc.dcloud.net.cn/uniCloud/uni-ai-x-report.html)
+
 ## VDOM模式和蒸汽模式
 
 uni-app x 的第一代是VDOM模式，该模式的编程语言是uts，一种可以编译为kotlin、swift、ets、js的跨平台强类型语言。
@@ -268,6 +270,7 @@ uni-app x 引擎仅在引擎崩溃时有数据收集以用于产品改进，且�
 
 uni-app x 在2026年会陆续完成
 - web平台蒸汽模式
+- 鸿蒙热更新
 - 抖音小程序
 
 其他计划，将根据社区的反馈意见来排优先级。
@@ -277,7 +280,8 @@ uni-app x 在2026年会陆续完成
 
 ## 案例
 
-uni-app x 蒸汽模式，已有一批应用商店下载量千万级、百万级应用。[详见](./sample.md)
+众多应用商店下载量千万级、百万级应用，都已经升级到uni-app x 蒸汽模式了。
+有从 uni-app 升级的，有从 uni-app x 的vdom升级的，有从flutter迁移的。[详见蒸汽模式案例](./sample.md)
 
 ## 质量
 
