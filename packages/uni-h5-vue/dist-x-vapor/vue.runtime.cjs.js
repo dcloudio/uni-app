@@ -23137,12 +23137,12 @@ function getController(doc) {
 	controllers.set(doc, controller);
 	const current = controller;
 	const listeners = [];
-	function listen(target, name, fn) {
+	function listen(target, name, fn, capture = true) {
 		target.addEventListener(name, fn, {
-			capture: true,
+			capture,
 			passive: true
 		});
-		listeners.push(() => target.removeEventListener(name, fn, true));
+		listeners.push(() => target.removeEventListener(name, fn, capture));
 	}
 	function start(event, pointer) {
 		if (current.pointer !== void 0) return;
@@ -23196,7 +23196,7 @@ function getController(doc) {
 		listen(win, "mouseup", () => end(-1));
 	}
 	listen(doc, "scroll", cancelCurrent);
-	listen(win, "blur", cancelCurrent);
+	listen(win, "blur", cancelCurrent, false);
 	listen(doc, "visibilitychange", () => {
 		if (doc.hidden) cancelCurrent();
 	});
