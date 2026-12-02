@@ -1,6 +1,6 @@
 > uni-app x 项目的蓝牙能力支持以下平台：
 *  app-android、app-ios 平台：HBuilderX 5.36 及以上版本已内置支持；低于 HBuilderX 5.36 的版本，请安装 [uni-bluetooth](https://ext.dcloud.net.cn/plugin?id=30539)插件;
-* app-harmony 平台：当前请 [uni-bluetooth](https://ext.dcloud.net.cn/plugin?id=30539)插件 1.1.0 及以上版本使用。
+* app-harmony 平台：请安装 [uni-bluetooth](https://ext.dcloud.net.cn/plugin?id=30539)插件 1.1.0 及以上版本使用。
 * [uni-bluetooth](https://ext.dcloud.net.cn/plugin?id=30539)插件提供与内置蓝牙能力一致的 API。项目如需兼容不同 HBuilderX 版本，或需要支持 HarmonyOS，建议安装并使用 uni-bluetooth 1.1.0 及以上版本。
 
 ## 模块介绍
@@ -12,7 +12,7 @@
 - **蓝牙-通用**：初始化/关闭适配器、监听适配器状态、扫描与发现设备、获取设备列表；
 - **[蓝牙-低功耗中心设备](./bluetooth-le-central.md)**：连接设备、发现服务与特征值、读写特征值、订阅通知、MTU 等。
 
-当前支持微信小程序（uni-app x 4.41 起）,支付宝小程序（uni-app x 5.31 起）,安卓和iOS （uni-app x 5.36 起），Harmony平台暂不支持。各接口的具体支持范围及最低支持版本以兼容性表为准。
+当前支持微信小程序（uni-app x 4.41 起）,支付宝小程序（uni-app x 5.31 起）,安卓和iOS （uni-app x 5.36 起），Harmony平台请安装 [uni-bluetooth](https://ext.dcloud.net.cn/plugin?id=30539)插件 1.1.0 及以上版本使用。各接口的具体支持范围及最低支持版本以兼容性表为准。
 
 
 ## 使用流程

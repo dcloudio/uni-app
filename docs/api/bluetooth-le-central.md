@@ -1,6 +1,6 @@
 > uni-app x 项目的蓝牙能力支持以下平台：
 *  app-android、app-ios 平台：HBuilderX 5.36 及以上版本已内置支持；低于 HBuilderX 5.36 的版本，请安装 [uni-bluetooth](https://ext.dcloud.net.cn/plugin?id=30539)插件;
-* app-harmony 平台：当前请 [uni-bluetooth](https://ext.dcloud.net.cn/plugin?id=30539)插件 1.1.0 及以上版本使用。
+* app-harmony 平台：请安装 [uni-bluetooth](https://ext.dcloud.net.cn/plugin?id=30539)插件 1.1.0 及以上版本使用。
 * [uni-bluetooth](https://ext.dcloud.net.cn/plugin?id=30539)插件提供与内置蓝牙能力一致的 API。项目如需兼容不同 HBuilderX 版本，或需要支持 HarmonyOS，建议安装并使用 uni-bluetooth 1.1.0 及以上版本。
 
 ## 模块介绍
