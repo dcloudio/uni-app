@@ -137,16 +137,16 @@ Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android(Vapor): 5.21
 | limit | string \| number | 9 | 最大选择个数 |
 | mode | string | "grid" | 选择图片后的文件列表样式，grid 宫格显示，list 列表显示 |
 | file-mediatype | string | "image" | 选择文件类型，image 只选图片，video 只选视频，all 选择任意文件，mix 同时选择图片和视频（仅 App） |
-| file-extname | string \| string\[\] | "() : string\[] => \[] as string\[]" | 选择文件后缀，支持数组或逗号分隔字符串 |
+| file-extname | string \| string\[\] | \[\] | 选择文件后缀，支持数组或逗号分隔字符串 |
 | title | string | "" | 组件标题，右侧显示上传计数 |
 | provider | string | "" | 上传服务商 |
 | dir | string | "" | 上传到云存储的目录 |
-| source-type | string\[\] | "() : string\[] => \['album'] as string\[]" | 选择来源，album 从相册选择，camera 使用相机 |
-| size-type | string\[\] | "() : string\[] => \['original', 'compressed'] as string\[]" | 是否压缩所选文件，original 原图 compressed 压缩图 |
+| source-type | string\[\] | \["album"\] | 选择来源，album 从相册选择，camera 使用相机 |
+| size-type | string\[\] | \["original","compressed"\] | 是否压缩所选文件，original 原图 compressed 压缩图 |
 | album-mode | string | "system" | 相册选择模式，custom 自定义选择器 system 系统相册 |
 | camera | string | "back" | 摄像头，front 前置 back 后置 |
 | max-duration | number | 10 | 拍摄视频最长时长，单位秒 |
-| media-type | string\[\] | "() : string\[] => \['image', 'video'] as string\[]" | chooseMedia 的媒体类型，image 图片 video 视频 mix 混合 |
+| media-type | string\[\] | \["image","video"\] | chooseMedia 的媒体类型，image 图片 video 视频 mix 混合 |
 | compressed | boolean | false | 是否压缩所选视频 |
 | page-orientation | string | "" | 屏幕方向，仅 Android 生效，auto 自动 portrait 竖屏 landscape 横屏 |
 | image-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 图片宫格单元格的自定义样式类 |
