@@ -81,7 +81,6 @@ unicode直显方式的性能优于伪元素方式，尤其是text组件设置fla
 
 ### 内置字体图标 uni-icon @uniicon
 > App 平台：HBuilderX 4.33+
->
 > Web、小程序：HBuilderX 5.36
 
 内置组件和API用到了一些字体，同时共享出来给开发者，也可以使用这些内置字体。
@@ -100,7 +99,7 @@ unicode直显方式的性能优于伪元素方式，尤其是text组件设置fla
 </script>
 ```
 
-Web 和 小程序平台，内置字体为 woff2 base64 格式，不会产生网络请求。\
+Web 和 小程序平台，内置字体为 woff2 base64 格式，体积非常小，不会产生网络请求。\
 App平台为ttf格式，App包内置字体不涉及网络传输，使用ttf有更好的跨平台兼容性以及避免woff2的解压耗时。
 
 内置 `uni-icon` 图标及其平台支持如下：
@@ -128,9 +127,13 @@ App平台为ttf格式，App包内置字体不涉及网络传输，使用ttf有�
   </div>
 </div>
 
-- 注意：
-内置图标中，forward、back、down、circle，这4个图标已经不再推荐使用。后续会移除。
-因为这4个图标可以通过view的边框配合transform旋转实现，view方案性能更高且全平台支持。
+注意：App内置图标中，如下图标已不再推荐使用，后续会移除
+- forward、down，改用`back`图标旋转即可
+- circle，改用view圆角即可
+- success，改用设置border-radius和背景色的`success_no_circle`
+- success circle，改用设置border-radius和边框色的`success_no_circle`
+- cancel circle，改用设置border-radius和边框色的`close`
+- clear，改用设置border-radius和背景色的`close`
 
 ### Tips
 - `字体路径`支持**网络**和**本地**，本地字体请注意放在项目或uni_modules的static目录下。
@@ -220,8 +223,14 @@ export default {
 }
 .iconSample .iconContainer {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  /* grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); */
+	grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 14px;
+}
+@media (max-width: 600px) {
+  .iconSample .iconContainer {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 .iconSample .iconItem {
   min-height: 152px;
