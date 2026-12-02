@@ -27402,7 +27402,7 @@ function initHistory() {
 }
 const index = {
   install(app) {
-    setRealPathResolver(getRealPath);
+    setRealPathResolver((src) => src && getRealPath(src));
     setNativeEventNormalizer(normalizeVaporNativeEvent);
     document.documentElement.style.colorScheme = __uniConfig.darkmode ? "light dark" : "light";
     initApp(app);

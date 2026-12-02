@@ -409,6 +409,13 @@ img:where([uni-image]) {
   object-position: center;
 }
 
+/* 没有图片来源时仅显示宿主背景，保留 srcset 和 picture 的原生选图行为。 */
+img:where([uni-image]):where(:not([src]), [src='']):not(
+    :where(picture > img, [srcset]:not([srcset='']))
+  ) {
+  content: linear-gradient(transparent, transparent);
+}
+
 /* 基础节点的 hidden 优先于业务 display 样式。 */
 div:where([uni-view][hidden]),
 canvas:where([uni-canvas][hidden]),
