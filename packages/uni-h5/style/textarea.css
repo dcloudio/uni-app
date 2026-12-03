@@ -1,20 +1,17 @@
-uni-textarea,
-div:where([uni-textarea]) {
-  background-color: #ffffff;
-}
-
 .uni-textarea-placeholder {
-  color: #757575;
+  color: rgba(60, 60, 67, 0.3);
 }
 
 @media (prefers-color-scheme: dark) {
   uni-textarea {
     color: #ffffff;
-    background-color: #3b3b3b;
   }
 
   div:where([uni-textarea]) {
     color: #ffffff;
-    background-color: #3b3b3b;
+  }
+
+  .uni-textarea-placeholder {
+    color: rgba(255, 255, 255, 0.35);
   }
 }

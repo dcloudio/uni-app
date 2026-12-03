@@ -16,7 +16,8 @@ import { initRouter } from './router'
 export default {
   install(app: App) {
     //#if _X_VAPOR_ && !_NODE_JS_
-    setRealPathResolver(getRealPath)
+    // 保留 image 的空 src，避免发行时将其解析为当前页面目录。
+    setRealPathResolver((src: string) => src && getRealPath(src))
     setNativeEventNormalizer(normalizeVaporNativeEvent)
     //#endif
 

@@ -540,7 +540,7 @@ export type ShowActionSheetOptions = {
    */
   title?: string | null,
   /**
-   * 警示文案（仅微信小程序真机有效）
+   * 警示文案
    * @uniPlatform {
    *  "app": {
    *    "android": {

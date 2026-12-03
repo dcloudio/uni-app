@@ -82,6 +82,10 @@ export function dispatchLabelClick(element: UniElement, event: UniPointerEvent) 
   // #endif
 }
 
+export function sameArrayValues<T>(a: T[], b: T[]): boolean {
+  return a.length === b.length && a.every((value, index) => value === b[index])
+}
+
 export function toStringOrEmpty(val : unknown) : string {
   if (val == null) {
     return ''

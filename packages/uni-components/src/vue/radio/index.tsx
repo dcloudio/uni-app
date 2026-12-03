@@ -169,7 +169,7 @@ export default /*#__PURE__*/ defineBuiltInComponent({
       const hoverStyle = hoverBorderColor
         ? { '--HOVER-BD-COLOR': hoverBorderColor }
         : undefined
-      const iconColor = props.iconColor || 'currentColor'
+      const iconColor = props.iconColor
 
       return (
         <uni-radio
@@ -190,7 +190,7 @@ export default /*#__PURE__*/ defineBuiltInComponent({
             >
               {realCheckValue
                 ? createSuccessNoCircleIconVNode(
-                    props.disabled ? 'currentColor' : iconColor,
+                    props.disabled ? '' : iconColor,
                     18
                   )
                 : ''}

@@ -84,6 +84,13 @@ describe('Web 框架组件入口', () => {
       expect(initServicePlugin).toHaveBeenCalledWith(app)
       expect(initViewPlugin).toHaveBeenCalledTimes(vapor ? 0 : 1)
       if (vapor && !node) {
+        const resolveImageSrc = imports.vue.setRealPathResolver.mock.calls[0][0]
+        expect(resolveImageSrc('')).toBe('')
+        expect(imports['../../platform'].getRealPath).not.toHaveBeenCalled()
+        resolveImageSrc('/static/logo.png')
+        expect(imports['../../platform'].getRealPath).toHaveBeenCalledWith(
+          '/static/logo.png'
+        )
         expect(setNativeEventNormalizer).toHaveBeenCalledWith(
           normalizeVaporNativeEvent
         )

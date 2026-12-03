@@ -3,7 +3,7 @@
   height: 32px;
   border-radius: 16px;
   padding: 2px 0;
-  background-color: #e9e9ea;
+  background-color: #e9e9e9;
 }
 
 .uni-switch.transition-enabled {
@@ -17,17 +17,17 @@
   }
 
   :where(.uni-switch:not(.uni-switch-disabled):hover) {
-    box-shadow: inset 0 0 0 32px rgba(0, 0, 0, 0.08);
+    box-shadow: inset 0 0 0 999px rgba(0, 0, 0, 0.08);
   }
 
   :where(.uni-switch.uni-switch-active:not(.uni-switch-disabled):hover) {
-    box-shadow: inset 0 0 0 32px rgba(255, 255, 255, 0.2);
+    box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.2);
   }
 }
 
 @media (hover: hover) and (prefers-color-scheme: dark) {
   :where(.uni-switch:not(.uni-switch-active):not(.uni-switch-disabled):hover) {
-    box-shadow: inset 0 0 0 32px rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.12);
   }
 }
 
@@ -59,10 +59,10 @@
 
 @media (prefers-color-scheme: dark) {
   .uni-switch {
-    background-color: #3b3b3f;
+    background-color: #343434;
   }
 
   .uni-switch-active {
-    background-color: #007aff;
+    background-color: #409cff;
   }
 }

@@ -9,6 +9,7 @@ import {
   restoreDex,
 } from '../src/manifest'
 import {
+  copyPlatformNativeLanguageFiles,
   getKotlinCompilerServer,
   getSwiftCompilerServer,
   getUTSCompiler,
@@ -19,6 +20,9 @@ jest.mock('../src/utils', () => ({
   getKotlinCompilerServer: jest.fn(),
   getSwiftCompilerServer: jest.fn(),
   getUTSCompiler: jest.fn(),
+  copyPlatformNativeLanguageFiles: jest.fn(
+    jest.requireActual('../src/utils').copyPlatformNativeLanguageFiles
+  ),
 }))
 jest.mock('../src/manifest', () => {
   const manifest = jest.requireActual('../src/manifest')
@@ -123,6 +127,202 @@ describe('UTS 插件编译提示', () => {
     await expect(compile(pluginDir)).rejects.toThrow('UTS syntax error')
     expect(log.mock.calls).toEqual([[start]])
   })
+
+  test.each([
+    [true, '返回失败'],
+    [true, '抛出异常'],
+    [false, '返回失败'],
+    [false, '抛出异常'],
+  ])(
+    'Android JS 模式原生失败保留代理和旧缓存，x VDOM 仍抛错（uni-app x=%s，%s）',
+    async (isX, failureType) => {
+      process.env.UNI_UTS_PLATFORM = 'app-android'
+      process.env.UNI_APP_X = isX ? 'true' : 'false'
+      process.env.UNI_APP_X_DOM2 = isX ? 'true' : undefined
+      process.env.HX_IS_CLEAN_CACHE = 'true'
+      process.env.HX_DEPENDENCIES_DIR = resolve(outputDir, 'cache')
+      const cachedPluginDir = resolve(
+        process.env.HX_DEPENDENCIES_DIR,
+        'app-android/uts/uni_modules/test-uts'
+      )
+      fs.outputFileSync(resolve(cachedPluginDir, 'utssdk.js'), 'cloud proxy')
+      fs.outputFileSync(resolve(cachedPluginDir, 'classes.dex'), 'cloud dex')
+      fs.outputFileSync(resolve(cachedPluginDir, 'manifest.json'), '{}')
+      bundle.mockImplementation(async () => {
+        fs.outputFileSync(
+          resolve(
+            outputDir,
+            'uni_modules/test-uts/utssdk/app-android/index.kt'
+          ),
+          ''
+        )
+        return {
+          uts_bridge: {
+            uts_bridge_name: 'TestBridge',
+            functions: [
+              { name: 'test', method_id: 17, type: 'function', async: false },
+            ],
+            classes: [],
+            interfaces: [],
+          },
+        }
+      })
+      jest.mocked(getKotlinCompilerServer).mockReturnValue({
+        getKotlincHome: () => outputDir,
+        getDefaultJar: () => [],
+        compile: async () => {
+          if (failureType === '抛出异常') throw new Error('native error')
+          return { code: 1, msg: 'native error' }
+        },
+        compileCpp: jest.fn(),
+      })
+      const options = { isX: !!isX, isPlugin: true, isSingleThread: true }
+
+      const result = await compile(pluginDir, {
+        ...options,
+      })
+      expect(result?.errMsg).toBe(failure + '，无法使用')
+      expect(result?.code).not.toBe('')
+      if (isX) {
+        expect(result?.code).toContain('export const test =')
+        expect(result?.code).toContain('methodId: 17')
+      }
+      expect(log).not.toHaveBeenCalledWith(complete)
+      expect(genManifestFile).not.toHaveBeenCalled()
+      expect(
+        fs.readFileSync(resolve(cachedPluginDir, 'utssdk.js'), 'utf8')
+      ).toBe('cloud proxy')
+      expect(
+        fs.readFileSync(resolve(cachedPluginDir, 'classes.dex'), 'utf8')
+      ).toBe('cloud dex')
+      expect(
+        fs.readFileSync(resolve(cachedPluginDir, 'manifest.json'), 'utf8')
+      ).toBe('{}')
+
+      delete process.env.UNI_APP_X_DOM2
+      process.env.UNI_APP_X = 'true'
+      await expect(
+        compile(pluginDir, { ...options, isX: true })
+      ).rejects.toThrow('native error')
+    }
+  )
+
+  test.each([
+    ['app-ios', true, false],
+    ['app-ios', true, true],
+    ['app-android', true, false],
+    ['app-android', true, true],
+    ['app-ios', false, false],
+    ['app-android', false, false],
+  ] as const)(
+    '%s 缺少运行扩展时必须抛错（uni-app x=%s，蒸汽=%s）',
+    async (platform, isX, vapor) => {
+      if (platform === 'app-ios' && process.platform === 'win32') return
+      process.env.UNI_UTS_PLATFORM = platform
+      process.env.UNI_APP_X = isX ? 'true' : 'false'
+      process.env.UNI_APP_X_DOM2 = vapor ? 'true' : undefined
+      jest.mocked(getSwiftCompilerServer).mockReturnValue(undefined)
+      jest.mocked(getKotlinCompilerServer).mockReturnValue(undefined)
+      bundle.mockImplementation(async () => {
+        fs.outputFileSync(
+          resolve(
+            outputDir,
+            'uni_modules/test-uts/utssdk/app-android/index.kt'
+          ),
+          ''
+        )
+        return {}
+      })
+      await expect(
+        compile(pluginDir, { isX, isPlugin: true, isSingleThread: true })
+      ).rejects.toThrow(
+        platform === 'app-ios'
+          ? '项目使用了uts插件，正在安装 uts iOS 运行扩展...'
+          : '项目使用了uts插件，正在安装 uts Android 运行扩展...'
+      )
+      expect(compileFramework).not.toHaveBeenCalled()
+      expect(log).not.toHaveBeenCalledWith(complete)
+    }
+  )
+
+  test.each([true, false])(
+    'iOS 原生文件同步异常直接抛出（uni-app x=%s）',
+    async (isX) => {
+      if (process.platform === 'win32') return
+      bundle.mockImplementation(async () => writeSwiftFile())
+      const syncError = new Error('EACCES: cannot copy Native.swift')
+      jest
+        .mocked(copyPlatformNativeLanguageFiles)
+        .mockImplementationOnce(() => {
+          throw syncError
+        })
+      await expect(
+        compile(pluginDir, {
+          isX,
+          isPlugin: true,
+          isSingleThread: true,
+        })
+      ).rejects.toBe(syncError)
+      expect(compileFramework).not.toHaveBeenCalled()
+    }
+  )
+
+  test.each([
+    ['app-android', false],
+    ['app-ios', false],
+    ['app-android', true],
+    ['app-ios', true],
+  ] as const)('%s 转译异常直接抛出（uni-app x=%s）', async (platform, isX) => {
+    if (platform === 'app-ios' && process.platform === 'win32') return
+    process.env.UNI_UTS_PLATFORM = platform
+    process.env.UNI_APP_X = isX ? 'true' : 'false'
+    process.env.UNI_APP_X_DOM2 = isX ? 'true' : undefined
+    const syntaxError = new Error('UTS syntax error')
+    bundle.mockRejectedValueOnce(syntaxError)
+    await expect(
+      compile(pluginDir, { isX, isPlugin: true, isSingleThread: true })
+    ).rejects.toBe(syntaxError)
+    expect(compileFramework).not.toHaveBeenCalled()
+  })
+
+  test.each([
+    [true, true],
+    [true, false],
+    [false, false],
+  ])(
+    'iOS 原生异常统一返回失败结果和监听依赖（uni-app x=%s，蒸汽=%s）',
+    async (isX, vapor) => {
+      if (process.platform === 'win32') return
+      process.env.UNI_APP_X = isX ? 'true' : 'false'
+      if (vapor) {
+        process.env.UNI_APP_X_DOM2 = 'true'
+      } else {
+        delete process.env.UNI_APP_X_DOM2
+      }
+      const projectDir = resolve(outputDir, 'project')
+      const testPlugin = resolve(projectDir, 'uni_modules/test-uts')
+      fs.copySync(pluginDir, testPlugin)
+      const nativeFile = resolve(testPlugin, 'utssdk/app-ios/Native.swift')
+      fs.writeFileSync(nativeFile, 'class Native {}')
+      process.env.UNI_INPUT_DIR = projectDir
+      bundle.mockImplementation(async () => writeSwiftFile())
+      compileFramework.mockRejectedValue(new Error('Swift native error'))
+      const result = await compile(testPlugin, {
+        isX,
+        isPlugin: true,
+        isSingleThread: true,
+      })
+      expect(result).toMatchObject({
+        errMsg: failure + '，无法使用',
+      })
+      expect(result?.deps).toContain(nativeFile)
+      expect(genManifestFile).not.toHaveBeenCalled()
+
+      await expect(
+        compile(testPlugin, { isX, isPlugin: true, isSingleThread: true })
+      ).resolves.toMatchObject({ errMsg: failure + '，无法使用' })
+    }
+  )
 
   test.each([
     ['直接输出', false, false, false],

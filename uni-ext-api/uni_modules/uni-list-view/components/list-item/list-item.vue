@@ -82,7 +82,13 @@ defineExpose({
     const item : ItemInstance = {
         size: -1,
         updateItemOffset(offset) {
-            if (element.value) element.value.style.translate = `0 ${offset}px`
+            const style = element.value?.style
+            if (!style) return
+            if (typeof style.translate === 'string') {
+                style.translate = `0 ${offset}px`
+            } else {
+                style.transform = `translateY(${offset}px)`
+            }
         },
     }
     const recycleHooks = new Map<string, (() => void)[]>([

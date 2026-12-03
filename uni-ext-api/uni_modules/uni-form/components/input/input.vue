@@ -161,16 +161,6 @@
 		],
 		filterProperties: true
 	})
-	// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
-	const valueColor = useEditorColor(style)
-	// #endif
-
-	// #ifdef APP-ANDROID
-	watch(valueColor, (value : string) => {
-		inputView?.updateColor(value)
-	})
-	// #endif
-
 	const rpx2px = (value: string | null): string => {
 		if (value == null) {
 			return ''
@@ -199,13 +189,6 @@
 			}
 		}
 
-		let styleLineHeight = style.get('line-height') as string
-		if (styleLineHeight) {
-			styleLineHeight = rpx2px(styleLineHeight)
-			if (styleLineHeight.endsWith('px')) {
-				res = Math.max(res, parseInt(styleLineHeight))
-			}
-		}
 		return res
 	})
 	const placeholderStyle = computed(() => {
@@ -230,7 +213,6 @@
 			styleText += `direction:${styleDirection};`
 		}
 		appendStyle('text-align', getStyleValue('text-align'))
-		appendStyle('line-height', rpx2px(getStyleValue('line-height')))
 		appendStyle('letter-spacing', rpx2px(getStyleValue('letter-spacing')))
 		appendStyle('font-weight', getStyleValue('font-weight'))
 		appendStyle('font-style', getStyleValue('font-style'))
@@ -502,6 +484,17 @@
 		holdKeyboard: false,
 	});
 
+	// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
+	const propDisabled = computed(() => props.disabled === true || props.disabled === 'true')
+	const valueColor = useEditorColor(style, () => propDisabled.value)
+	// #endif
+
+	// #ifdef APP-ANDROID
+	watch(valueColor, (value : string) => {
+		inputView?.updateColor(value)
+	})
+	// #endif
+
 	// #ifdef APP-IOS || APP-HARMONY
 	const caretColor = computed(() => {
 		return resolveEditorCaretColor(style.get('caret-color'), props.cursorColor)
@@ -639,7 +632,7 @@
 	const harmonyInputConfiguration = computed(() : string => {
 		const fields : string[] = [
 			'1',
-			props.disabled === true || props.disabled === 'true' ? '0' : '1',
+			propDisabled.value ? '0' : '1',
 			getMaxLength(props.maxlength).toString(),
 			props.type,
 			props.password === true || props.password === 'true' ? '1' : '0',
@@ -987,8 +980,7 @@
 	}
 
 	function beginHarmonyFocusAttempt() {
-		const harmonyDisabled = props.disabled === true || props.disabled === 'true'
-		if (harmonyDisabled) return
+		if (propDisabled.value) return
 		ensureHarmonyKeyboardHeightListener()
 		beginHarmonyInputKeyboardAvoid(harmonyPositionOwner)
 		clearHarmonyFocusAttemptTimer()
@@ -1086,10 +1078,11 @@
 	}
 
 	function onInput(e : UniInputEvent) {
+		const newValue = e.detail?.value
+		if (typeof newValue != 'string') return
 		const detail = e.detail as unknown as HarmonyInputEventDetail
 		isComposing.value = detail.composing == true
 		if (isComposing.value) return
-		const newValue = e.detail.value
 		if (newValue !== inputValue.value) {
 			inputValue.value = newValue;
 			inputElement?.updateValue(newValue);

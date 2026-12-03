@@ -190,6 +190,8 @@ interface ScrollAdjustRecord {
 
 export interface NativeTextareaInitOptions {
 	autoHeight: boolean | string,
+	disabled?: boolean,
+	color?: string,
 	value: string,
 	fontSize?: string,
 	lineHeight?: string,
@@ -439,8 +441,18 @@ class NativeInputFileView {
 	}
 
 	updateDisabled(value: boolean) {
-		this.params.enabled = !value
-		this.updateParams()
+		if (this.setDisabled(value)) this.updateParams()
+	}
+
+	protected setDisabled(value: boolean): boolean {
+		const enabled = !value
+		if (this.params.enabled === enabled) return false
+		this.params.enabled = enabled
+		if (value) {
+			this.needFocusWhenMounted = false
+			this.focusRequestPending = false
+		}
+		return true
 	}
 
 	updateCursorSpacing(value: number) {
@@ -665,19 +677,14 @@ class NativeInputFileView {
 	}
 
 	updateColor(value?: string) {
-		if (isEmptyStyleValue(value)) {
-			if (this.params.color != null) {
-				this.params.color = undefined
-				this.updateParams()
-			}
-			return
-		}
+		if (this.setColor(value)) this.updateParams()
+	}
 
-		const _value = translateColor(value!)
-		if (this.params.color != _value) {
-			this.params.color = _value
-			this.updateParams()
-		}
+	protected setColor(value?: string): boolean {
+		const color = isEmptyStyleValue(value) ? undefined : translateColor(value!)
+		if (this.params.color == color) return false
+		this.params.color = color
+		return true
 	}
 
 	handleBlur() {
@@ -1044,7 +1051,6 @@ export class NativeInputView extends NativeInputFileView {
 	}
 
 	private propsType: string = 'text'
-	private lineHeight: number | null = null
 	private fontSize: number | null = null
 	private defaultInputHeight = 24
 	private isPassword = false
@@ -1181,7 +1187,7 @@ export class NativeInputView extends NativeInputFileView {
 	}
 
 	private updateTextInputHeight() {
-		const newHeight = `${Math.max(this.defaultInputHeight, this.fontSize ?? 0, this.lineHeight ?? 0)}vp`
+		const newHeight = `${Math.max(this.defaultInputHeight, this.fontSize ?? 0)}vp`
 		if (this._params.height != newHeight) {
 			this._params.height = newHeight
 			this.updateParams()
@@ -1211,32 +1217,9 @@ export class NativeInputView extends NativeInputFileView {
 		}
 		this.updateTextInputHeight()
 	}
-	updateLineHeight(value?: string) {
-		if (isEmptyStyleValue(value)) {
-			if (this.lineHeight == null) return
 
-			this.lineHeight = null
-			this.updateTextInputHeight()
-			return
-		}
-
-		let newLineHeight: number | null = null
-		if (value!.endsWith('px')) {
-			newLineHeight = parseInt(value!)
-		} else if (!isNaN(Number(value)) || value!.endsWith('em')) {
-			newLineHeight = parseFloat(value!) * (this.fontSize == null ? this.defaultFontSize : this.fontSize)
-		}
-		if (newLineHeight == null) {
-			if (this.lineHeight != null) {
-				this.lineHeight = null
-				this.updateTextInputHeight()
-			}
-			return
-		}
-		if (newLineHeight != null && this.lineHeight != newLineHeight) {
-			this.lineHeight = newLineHeight
-			this.updateTextInputHeight()
-		}
+	updateLineHeight(_value?: string) {
+		// 单行 input 不应用 line-height。
 	}
 
 	// @ts-expect-error
@@ -1289,6 +1272,7 @@ export class NativeTextareaView extends NativeInputFileView {
 		this._params.value = value
 		this.autoHeight = autoHeight
 		this._params.autoHeight = autoHeight
+		this.updateAppearance(options?.disabled ?? false, options?.color)
 		if (autoHeight) {
 			// 构造阶段只能做首帧估算，真实文本高度需等 onAppear 后再测量。
 			this.initEstimatedHeightLimits(options)
@@ -1299,6 +1283,12 @@ export class NativeTextareaView extends NativeInputFileView {
 		}
 		this.bindView()
 		this.initCalcTextAreaMinHeight()
+	}
+
+	updateAppearance(disabled: boolean, color?: string) {
+		const disabledChanged = this.setDisabled(disabled)
+		const colorChanged = this.setColor(color)
+		if (disabledChanged || colorChanged) this.updateParams()
 	}
 
 	// @ts-expect-error
@@ -1700,9 +1690,11 @@ export class NativeTextareaView extends NativeInputFileView {
 
 	// @ts-expect-error
 	triggerFocus() {
+		if (this.params.enabled === false) return
 		super.triggerFocus()
 		// 需要在聚焦完成后再设置 selection
 		this.updateSelectionTimer = setTimeout(() => {
+			if (this.params.enabled === false) return
 			if (this.selection.end !== -1 && this.selection.end >= this.selection.start) {
 				this.controller.setTextSelection(this.selection.start, this.selection.end)
 				this.cursor = this.selection.end

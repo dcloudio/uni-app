@@ -180,7 +180,7 @@ export default /*#__PURE__*/ defineBuiltInComponent({
             <div v-show={type === 'checkbox'} class="uni-checkbox-input">
               {realCheckValue
                 ? createSuccessNoCircleIconVNode(
-                    props.foreColor || props.color || 'currentColor',
+                    props.foreColor || props.color,
                     22
                   )
                 : ''}

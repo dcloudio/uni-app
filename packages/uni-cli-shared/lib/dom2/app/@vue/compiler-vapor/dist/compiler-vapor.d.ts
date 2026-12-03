@@ -23383,6 +23383,7 @@ interface KeyContext {
 type Anchor = Node & {
   $vha?: number;
   $fe?: Anchor;
+  $cc?: 1;
 };
 type CommentAnchor = Comment & Anchor;
 /** A block's claim on the `<!--[-->` opening its SSR range. */
@@ -23877,6 +23878,7 @@ declare class VaporComponentInstance<Props extends Record<string, any> = {}, Emi
   refs: TypeRefs;
   provides: Record<string, any>;
   ids: [string, number, number];
+  setupBoundaryMarked?: boolean;
   suspense: SuspenseBoundary | null;
   suspenseId: number;
   asyncDep: Promise<any> | null;
@@ -23931,6 +23933,8 @@ declare class VaporComponentInstance<Props extends Record<string, any> = {}, Emi
   constructor(comp: VaporComponent, rawProps?: RawProps | null, rawSlots?: LooseRawSlots | null, appContext?: GenericAppContext, ce?: (instance: VaporComponentInstance) => void);
   rawKeys(): string[];
   $waitNativeRender(fn: () => void): void;
+  rootEls(roots: Element[]): void;
+  hydrating(): boolean;
 }
 declare function isVaporComponent(value: unknown): value is VaporComponentInstance;
 /**
@@ -24209,6 +24213,11 @@ declare function setBlockKey(block: Exclude<Block, Block[]> & {
 //#endregion
 //#region packages/runtime-vapor/src/apiCreateDynamicComponent.d.ts
 declare function createDynamicComponent(getter: () => any, rawProps?: RawProps | null, rawSlots?: LooseRawSlots | null, flags?: number, key?: () => any): Block;
+/**
+ * Resolve the name of a static `<component is="name">`. Slot content runs in
+ * the component that renders it, so the name is resolved in the slot owner.
+ */
+declare function resolveOwnerComponent(name: string): VaporComponent | string;
 //#endregion
 //#region packages/runtime-vapor/src/directives/vShow.d.ts
 /**
@@ -24232,7 +24241,7 @@ declare const applyDynamicModel: VaporModelDirective;
 //#region packages/runtime-vapor/src/components/TransitionGroup.d.ts
 declare const VaporTransitionGroup: DefineVaporComponent<{}, string, TransitionGroupProps>;
 declare namespace index_d_exports {
-  export { Block, DefineVaporComponent, DefineVaporSetupFnComponent, DynamicFragment, FunctionalVaporComponent, VaporComponent, VaporComponentInstance, VaporComponentOptions, VaporDirective, VaporElement, VaporElementConstructor, VaporFragment, VaporKeepAlive, VaporKeepAliveContext, VaporPublicProps, VaporRenderResult, VaporSlot, VaporTeleport, VaporTransition, VaporTransitionGroup, VaporTransitionHooks, applyCheckboxModel, applyDynamicModel, applyRadioModel, applySelectModel, applyTextModel, applyVShow, child, createAssetComponent, createComponent, createComponentWithFallback, createDynamicComponent, createFor, createForSlots, createIf, createIfChain, createInvoker, createKeyedFragment, createPlainElement, createSelector, createSlot, createTemplateRefSetter, createTextNode, createVaporApp, createVaporSSRApp, defineVaporAsyncComponent, defineVaporComponent, defineVaporCustomElement, defineVaporSSRCustomElement, delegate, delegateEvents, extend, getDefaultValue, getRestElement, insert, isFragment, isVaporComponent, next, nthChild, on, onBinding, remove, renderEffect, setAttr, setBlockKey, setClass, setClassName, setDOMProp, setDynamicEvents, setDynamicProps, setElementText, setHtml, setInsertionState, setListener, setProp, setStaticTemplateRef, setStyle, setTemplateRefBinding, setText, setValue, syncSelectValue, template, txt, unmountComponent, useVaporCssVars, vaporInteropPlugin, withOnce, withVaporCtx, withVaporDirectives, withVaporKeys, withVaporModifiers };
+  export { Block, DefineVaporComponent, DefineVaporSetupFnComponent, DynamicFragment, FunctionalVaporComponent, VaporComponent, VaporComponentInstance, VaporComponentOptions, VaporDirective, VaporElement, VaporElementConstructor, VaporFragment, VaporKeepAlive, VaporKeepAliveContext, VaporPublicProps, VaporRenderResult, VaporSlot, VaporTeleport, VaporTransition, VaporTransitionGroup, VaporTransitionHooks, applyCheckboxModel, applyDynamicModel, applyRadioModel, applySelectModel, applyTextModel, applyVShow, child, createAssetComponent, createComponent, createComponentWithFallback, createDynamicComponent, createFor, createForSlots, createIf, createIfChain, createInvoker, createKeyedFragment, createPlainElement, createSelector, createSlot, createTemplateRefSetter, createTextNode, createVaporApp, createVaporSSRApp, defineVaporAsyncComponent, defineVaporComponent, defineVaporCustomElement, defineVaporSSRCustomElement, delegate, delegateEvents, extend, getDefaultValue, getRestElement, insert, isFragment, isVaporComponent, next, nthChild, on, onBinding, remove, renderEffect, resolveOwnerComponent, setAttr, setBlockKey, setClass, setClassName, setDOMProp, setDynamicEvents, setDynamicProps, setElementText, setHtml, setInsertionState, setListener, setProp, setStaticTemplateRef, setStyle, setTemplateRefBinding, setText, setValue, syncSelectValue, template, txt, unmountComponent, useVaporCssVars, vaporInteropPlugin, withOnce, withVaporCtx, withVaporDirectives, withVaporKeys, withVaporModifiers };
 }
 //#endregion
 //#region temp/packages/compiler-vapor/src/ir/component.d.ts
@@ -24688,6 +24697,7 @@ export declare class TransformContext<T extends AllNode = AllNode> {
   isLastEffectiveChild: boolean;
   isOnRightmostPath: boolean;
   isSingleRoot: boolean;
+  hasCommentSibling: boolean;
   isSlotRoot: boolean;
   templateCloseTags: Set<string> | undefined;
   templateCloseBlocks: boolean;

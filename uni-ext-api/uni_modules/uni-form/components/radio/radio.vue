@@ -67,8 +67,10 @@
 
   interface InjectedRadioGroupContext {
     selectedValue: Ref<string | null>
+    queueOptionChecked: (value: string, checked: boolean) => void
+    renameOption: (previous: string, next: string) => void
     change: (val: string) => void
-    setSelectedValue: (val: string | null) => void
+    setSelectedValue: (val: string | null, notify?: boolean) => void
   }
 
   interface RadioProps {
@@ -77,13 +79,13 @@
      * @uniPlatform {
        "app": {
          "ios": {
-           "unixVaporVer": "5.34"
+           "unixVaporVer": "5.41"
          },
          "android": {
-           "unixVaporVer": "5.34"
+           "unixVaporVer": "5.41"
          },
          "harmony": {
-           "unixVaporVer": "5.34"
+           "unixVaporVer": "5.41"
          }
        }
      }
@@ -297,13 +299,13 @@
   // TODO 需编译器修复
   const fontUnicode = '\ueA08'
 
-  const setChecked = (checked : boolean, syncGroup : boolean) => {
+  const setChecked = (checked : boolean, syncGroup : boolean, notify = false) => {
     if (syncGroup && groupCtx != null) {
       const value = toStringOrEmpty(props.value)
       if (checked) {
-        groupCtx.setSelectedValue(value)
+        groupCtx.setSelectedValue(value, notify)
       } else if (groupCtx.selectedValue.value == value) {
-        groupCtx.setSelectedValue(null)
+        groupCtx.setSelectedValue(null, notify)
       }
       return
     }
@@ -312,13 +314,16 @@
 
   // Sync checked state: if in group, derive from group's selectedValue; else use own checked prop
   if (groupCtx != null) {
-    watch(() => groupCtx!.selectedValue.value, (val) => {
-      setChecked(val == toStringOrEmpty(props.value), false)
+    watch(() => groupCtx!.selectedValue.value == toStringOrEmpty(props.value), (checked) => {
+      setChecked(checked, false)
     }, { immediate: true })
 
-    // Also watch props.checked to support dynamic updates
-    watch(() => props.checked, (value : boolean) => {
-      setChecked(value, true)
+    watch(() => props.value, (next, previous) => {
+      groupCtx.renameOption(toStringOrEmpty(previous), toStringOrEmpty(next))
+    })
+
+    watch(() => props.checked, (checked : boolean) => {
+      groupCtx.queueOptionChecked(toStringOrEmpty(props.value), checked)
     })
   } else {
     watch(() => props.checked, (value : boolean) => {
@@ -392,7 +397,7 @@
       return isChecked.value
     },
     setRadioChecked : (checked : boolean) => {
-      setChecked(checked, true)
+      setChecked(checked, true, true)
     }
   })
 </script>
@@ -436,6 +441,14 @@
       border-color: #007aff;
     }
   }
+
+  @media (hover: hover) and (prefers-color-scheme: dark) {
+    .uni-radio-view:not(.uni-radio-disabled):not(.uni-radio-active):hover,
+    .uni-radio:hover > .uni-radio-view:not(.uni-radio-disabled):not(.uni-radio-active),
+    .uni-radio-view.uni-radio-hover:not(.uni-radio-disabled):not(.uni-radio-active) {
+      border-color: #409cff;
+    }
+  }
   /* #endif */
 
   .uni-radio-disabled {
@@ -462,8 +475,8 @@
     }
 
     .uni-radio-active {
-      background-color: #007AFF;
-      border-color: #007AFF;
+      background-color: #409cff;
+      border-color: #409cff;
       color: #ffffff;
     }
   }

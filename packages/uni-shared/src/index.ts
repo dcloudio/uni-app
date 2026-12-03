@@ -1,5 +1,12 @@
 export * from './vue'
 export * from './log'
+export {
+  formatConsoleArgs,
+  formatConsoleError,
+  formatHarmonyConsoleArgs,
+  formatConsoleLog,
+  getConsoleError,
+} from './console'
 export * from './dom'
 export * from './rpx'
 export * from './url'
@@ -14,6 +21,7 @@ export * from './constants'
 export * from './EventChannel'
 export * from './lifecycle'
 export * from './onCreateVueApp'
+export * from './uniApp'
 export { default as Emitter } from './TinyEmitter'
 export * from './theme'
 

@@ -1,5 +1,5 @@
 /**
-  * @vue/compiler-sfc v3.6.0-rc.16
+  * @vue/compiler-sfc v3.6.0-rc.17
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -22610,7 +22610,7 @@ function evaluateConstant(exp) {
 }
 //#endregion
 //#region packages/compiler-dom/src/transforms/ignoreSideEffectTags.ts
-const ignoreSideEffectTags = (node, context) => {
+const ignoreSideEffectTags$1 = (node, context) => {
 	if (node.type === 1 && node.tagType === 0 && (node.tag === "script" || node.tag === "style")) {
 		context.onError(createDOMCompilerError(64, node.loc));
 		context.removeNode();
@@ -23013,7 +23013,7 @@ const DOMDirectiveTransforms = {
 function compile$2(src, options = {}) {
 	return baseCompile(src, extend({}, parserOptions, options, {
 		nodeTransforms: [
-			ignoreSideEffectTags,
+			ignoreSideEffectTags$1,
 			...DOMNodeTransforms,
 			...options.nodeTransforms || []
 		],
@@ -23053,8 +23053,8 @@ var TemplateRegistry = class {
 		this.entries = [];
 		this.indexes = /* @__PURE__ */ new Map();
 	}
-	intern(content, ns, root, isStatic) {
-		const key = `${ns}:${root ? 1 : 0}${isStatic ? 1 : 0}${content}`;
+	intern(content, ns, root, isStatic, slotText = false) {
+		const key = `${ns}:${root ? 1 : 0}${isStatic ? 1 : 0}${slotText ? 1 : 0}${content}`;
 		const existing = this.indexes.get(key);
 		if (existing !== void 0) return existing;
 		const index = this.entries.length;
@@ -23062,7 +23062,8 @@ var TemplateRegistry = class {
 			content,
 			ns,
 			root,
-			static: isStatic
+			static: isStatic,
+			slotText
 		});
 		this.indexes.set(key, index);
 		return index;
@@ -23298,6 +23299,7 @@ var TransformContext = class TransformContext {
 			this.isLastEffectiveChild = isLastEffectiveChild;
 			this.isOnRightmostPath = parent.isOnRightmostPath && isLastEffectiveChild;
 			this.isSingleRoot = parent.isSingleRootChild(childInfo);
+			this.hasCommentSibling = this.isSingleRoot && (parent.hasCommentSibling || parent.node.type === 0 && hasCommentRootChild(parent.node.children));
 			this.isSlotRoot = parent.isSlotRootChild(childInfo);
 		} else {
 			this.root = this;
@@ -23318,6 +23320,7 @@ var TransformContext = class TransformContext {
 			this.isLastEffectiveChild = true;
 			this.isOnRightmostPath = true;
 			this.isSingleRoot = false;
+			this.hasCommentSibling = false;
 			this.isSlotRoot = false;
 		}
 		this.template = "";
@@ -23409,7 +23412,17 @@ var TransformContext = class TransformContext {
 		return this.node.type === 1 && this.node.tagType === 0 && !(this.options.isCustomElement(this.node.tag) || this.node.tag === "template");
 	}
 	pushTemplate(content, { root = false, static: isStatic = false } = {}) {
-		return this.ir.template.intern(content, this.getTemplateNamespace(), root, isStatic);
+		return this.ir.template.intern(content, this.getTemplateNamespace(), root, isStatic, this.options.uniTextSlots && (this.node.type === 2 || this.node.type === 5) && this.isUniTextSlot() && (!isStatic || normalizeUniText(content) !== content));
+	}
+	isUniTextSlot() {
+		let parent = this.parent;
+		while (parent && parent.node.type === 1) {
+			const node = parent.node;
+			if (node.tagType === 1 || node.__uniTextSlot) return true;
+			if (node.tagType !== 3) return false;
+			parent = parent.parent;
+		}
+		return false;
 	}
 	registerTemplate() {
 		if (!this.template) return -1;
@@ -23551,6 +23564,9 @@ function hasSingleRootChild(children) {
 	}
 	return nonCommentChildren === 1 || isSingleIfBlock;
 }
+function hasCommentRootChild(children) {
+	return children[0].type === 3 || children[children.length - 1].type === 3;
+}
 function isComponentChild(child) {
 	return child.type === 1 && child.tagType === 1;
 }
@@ -23573,6 +23589,7 @@ const defaultOptions = {
 	isCustomElement: NOOP,
 	expressionPlugins: [],
 	scopeId: null,
+	uniTextSlots: false,
 	extraScopeId: "",
 	slotted: true,
 	ssr: false,
@@ -25375,7 +25392,8 @@ function genSetText(oper, context) {
 	const { helper } = context;
 	const { element, values, generated } = oper;
 	const texts = combineValues(values, context);
-	return [NEWLINE, genCall(helper("setText"), `${generated ? "x" : "n"}${element}`, texts)];
+	const setter = !generated && context.getUniTextMode(element) ? "setSlotText" : "setText";
+	return [NEWLINE, genCall(helper(setter), `${generated ? "x" : "n"}${element}`, texts)];
 }
 function combineValues(values, context) {
 	return values.flatMap((value, i) => {
@@ -25457,7 +25475,7 @@ function genCreateComponent(operation, context) {
 			", "
 		], ...slotDeclarations) : [],
 		`const n${operation.id} = `,
-		genCall(isRuntimeDynamicComponent ? helper("createDynamicComponent") : operation.useCreateElement ? helper("createPlainElement") : useAssetComponentHelper ? helper("createAssetComponent") : operation.asset ? helper("createComponentWithFallback") : helper("createComponent"), tag, rawProps, rawSlots, isRuntimeDynamicComponent ? dynamicComponentFlags : root && (root === true ? "true" : genFlags(root, ["SLOT"])), isRuntimeDynamicComponent ? operation.key && [
+		genCall(isRuntimeDynamicComponent ? helper("createDynamicComponent") : operation.useCreateElement ? helper("createPlainElement") : useAssetComponentHelper ? helper("createAssetComponent") : operation.asset ? helper("createComponentWithFallback") : helper("createComponent"), tag, rawProps, rawSlots, isRuntimeDynamicComponent ? dynamicComponentFlags : root && (root === true ? "true" : genFlags(root, [root === 2 ? "SLOT" : "WITH_COMMENTS"])), isRuntimeDynamicComponent ? operation.key && [
 			"() => (",
 			genExpression(operation.key, context),
 			")"
@@ -25466,7 +25484,7 @@ function genCreateComponent(operation, context) {
 	function genTag() {
 		if (operation.useCreateElement) return JSON.stringify(operation.tag);
 		else if (operation.dynamic) {
-			if (operation.dynamic.isStatic) return genCall(helper("resolveDynamicComponent"), genExpression(operation.dynamic, context));
+			if (operation.dynamic.isStatic) return genCall(helper("resolveOwnerComponent"), genExpression(operation.dynamic, context));
 			else return [
 				"() => (",
 				genExpression(operation.dynamic, context),
@@ -25493,6 +25511,9 @@ function genDynamicComponentFlags(root, once, slotRoot, ns) {
 	if (root === true) {
 		flags |= 1;
 		names.push("SINGLE_ROOT");
+	} else if (root === 3) {
+		flags |= 64;
+		names.push("SINGLE_ROOT_WITH_COMMENTS");
 	} else if (root) {
 		flags |= 32;
 		names.push("SLOT_SINGLE_ROOT");
@@ -25860,7 +25881,19 @@ function genSlotBlockWithProps(oper, context, emitNonStableFlag = true) {
 	if (propsName) idMap[propsName] = null;
 	const exitSlotBlock = context.enterSlotBlock();
 	const hasStableRoot = markSlotRootOperations(oper, context);
-	let blockFn = context.withId(() => genBlock(oper, context, propsName ? [propsName] : []), idMap);
+	let blockFn = context.withId(() => {
+		const previous = context.uniTextScope;
+		const scope = context.options.uniTextSlots ? {} : void 0;
+		context.uniTextScope = scope;
+		const args = propsName ? [propsName] : [];
+		const result = genBlock(oper, context, args);
+		if (scope && scope.mode) {
+			if (!propsName) args.push(context.getUniqueLocalName("_slotProps"));
+			args.push(", ", scope.mode);
+		}
+		context.uniTextScope = previous;
+		return result;
+	}, idMap);
 	if (emitNonStableFlag && !hasStableRoot) blockFn = genCall(context.helper("extend"), blockFn, [`{ _: ${genFlags(1, ["NON_STABLE"])} }`]);
 	exitSlotBlock();
 	exitScope && exitScope();
@@ -25872,19 +25905,23 @@ function genSlotOutlet(oper, context) {
 	const { helper } = context;
 	const { id, name, fallback, flags } = oper;
 	const [frag, push] = buildCodeFragment();
+	const mode = flags & 256 ? "true" : context.getUniTextMode(id);
 	let fallbackArg;
 	if (fallback) {
 		if (context.inSlotBlock) markSlotRootOperations(fallback, context);
+		const previous = context.uniTextScope;
+		context.uniTextScope = mode ? { mode } : void 0;
 		fallbackArg = genBlock(fallback, context);
+		context.uniTextScope = previous;
 	}
 	const createSlot = helper("createSlot");
 	const rawPropsArg = genSlotProps(oper.props, context);
-	const nameArg = name.isStatic && name.content === "default" && !rawPropsArg && !fallbackArg && !flags ? void 0 : name.isStatic ? genExpression(name, context) : [
+	const nameArg = name.isStatic && name.content === "default" && !rawPropsArg && !fallbackArg && !flags && !mode ? void 0 : name.isStatic ? genExpression(name, context) : [
 		"() => (",
 		genExpression(name, context),
 		")"
 	];
-	push(NEWLINE, `const n${id} = `, genCall(createSlot, nameArg, rawPropsArg, fallbackArg, genSlotFlags(flags)));
+	push(NEWLINE, `const n${id} = `, genCall(createSlot, nameArg, rawPropsArg, fallbackArg, mode && mode !== "true" ? `(${flags} | (${mode} ? 256 : 0))` : genSlotFlags(flags)));
 	return frag;
 }
 function genSlotProps(props, context) {
@@ -26009,8 +26046,14 @@ function genOperations(opers, context) {
 }
 function genOperationWithInsertionState(oper, context) {
 	const [frag, push] = buildCodeFragment();
-	if (isBlockOperation(oper) && oper.parent !== void 0) push(genInsertionState(oper, context));
-	push(genOperation(oper, context));
+	const blockOperation = isBlockOperation(oper);
+	if (blockOperation && oper.parent !== void 0) push(genInsertionState(oper, context));
+	const previous = context.uniTextScope;
+	if (previous && blockOperation && !context.block.returns.includes(oper.id)) {
+		context.uniTextScope = void 0;
+		push(genOperation(oper, context));
+		context.uniTextScope = previous;
+	} else push(genOperation(oper, context));
 	return frag;
 }
 function genOperation(oper, context) {
@@ -26139,12 +26182,12 @@ function genInsertionState(operation, context) {
 //#region packages/compiler-vapor/src/generators/template.ts
 function genTemplates(templates, context) {
 	const result = [];
-	templates.forEach(({ content, ns, root, static: isStatic }, i) => {
+	templates.forEach(({ content, ns, root, static: isStatic, slotText }, i) => {
 		let args = JSON.stringify(content).replace(IMPORT_EXPR_RE, `" + $1 + "`);
 		const flags = (root ? 1 : 0) | (isStatic ? 2 : 0) | context.options.templateFlags;
 		if (flags || ns) args += `, ${flags}`;
 		if (ns) args += `, ${ns}`;
-		result.push(`const ${context.tName(i)} = ${context.helper("template")}(${args})\n`);
+		result.push(`const ${context.tName(i)} = ${context.helper(slotText && context.options.uniTextSlots ? "slotTextTemplate" : "template")}(${args})\n`);
 	});
 	return result.join("");
 }
@@ -26153,7 +26196,8 @@ function genSelf(dynamic, context, flushBeforeDynamic) {
 	const { id, template, operation, hasDynamicChild } = dynamic;
 	if (id !== void 0 && template !== void 0) {
 		if (operation && operation.type === 11 && operation.appendIndex !== void 0) push(genInsertionState(operation, context));
-		push(NEWLINE, `const n${id} = ${context.tName(template)}()`);
+		const mode = context.ir.template.entries[template].slotText ? context.getUniTextMode(id) : void 0;
+		push(NEWLINE, `const n${id} = `, genCall(context.tName(template), mode));
 	}
 	if (operation) push(genOperationWithInsertionState(operation, context));
 	if (hasDynamicChild) push(genChildren(dynamic, context, push, `n${id}`, flushBeforeDynamic));
@@ -26427,6 +26471,10 @@ const helperNameAliases = {
 	withVaporModifiers: "withModifiers"
 };
 var CodegenContext = class {
+	getUniTextMode(id) {
+		const scope = this.uniTextScope;
+		if (scope && this.block.returns.includes(id)) return scope.mode || (scope.mode = this.getUniqueLocalName("_uniTextMode"));
+	}
 	withExpressionReplacements(map, fn) {
 		if (map.size === 0) return fn();
 		this.expressionReplacements.unshift(map);
@@ -26553,6 +26601,7 @@ var CodegenContext = class {
 			inSSR: false,
 			inline: false,
 			bindingMetadata: {},
+			uniTextSlots: false,
 			templateFlags: 0,
 			expressionPlugins: []
 		};
@@ -27105,7 +27154,7 @@ const transformElement = (node, context) => {
 		const staticKey = dynamicComponentKeys.has(node) ? void 0 : resolveStaticKey(node, context, isComponent);
 		const propsResult = buildProps(node, context, isComponent, isDynamicComponent, getEffectOrder);
 		const singleRoot = context.isSingleRoot;
-		if (isComponent) transformComponentElement(node, propsResult, staticKey, singleRoot || context.isSlotRoot && !useCreateElement && 2, context, isDynamicComponent, useCreateElement);
+		if (isComponent) transformComponentElement(node, propsResult, staticKey, context.hasCommentSibling ? 3 : singleRoot || context.isSlotRoot && !useCreateElement && 2, context, isDynamicComponent, useCreateElement);
 		else {
 			var _context$options$tran, _context$options;
 			(_context$options$tran = (_context$options = context.options).transformElementProps) === null || _context$options$tran === void 0 || _context$options$tran.call(_context$options, propsResult, node, context, getEffectOrder);
@@ -28973,12 +29022,30 @@ const transformVMemo = (node, context) => {
 	if (memo) context.options.onWarn(createVaporCompilerError(101, memo.loc));
 };
 //#endregion
+//#region packages/compiler-vapor/src/transforms/ignoreSideEffectTags.ts
+const ignoreSideEffectTags = (node, context) => {
+	if (node.type !== 0 && node.type !== 1) return;
+	const { children } = node;
+	for (let i = 0; i < children.length; i++) {
+		const child = children[i];
+		if (child.type === 1 && child.tagType === 0 && (child.tag === "script" || child.tag === "style") && !findDir$1(child, /^(?:if|else-if|else|for)$/, true)) {
+			context.options.onError(createDOMCompilerError(64, child.loc));
+			children.splice(i, 1);
+			const prev = children[i - 1];
+			const next = children[i];
+			if (prev && next && prev.type === 2 && next.type === 2) children.splice(i - 1, 2, extend({}, prev, { content: prev.content + next.content }));
+			i--;
+		}
+	}
+};
+//#endregion
 //#region packages/compiler-vapor/src/compile.ts
 function getBaseTransformPreset() {
 	return [[
 		transformVOnce,
 		transformVIf,
 		transformVFor,
+		ignoreSideEffectTags,
 		transformKey,
 		transformVMemo,
 		transformSlotOutlet,
@@ -29007,6 +29074,7 @@ const SSR_RENDER_SLOT = Symbol(`ssrRenderSlot`);
 const SSR_RENDER_SLOT_INNER = Symbol(`ssrRenderSlotInner`);
 const SSR_RENDER_CLASS = Symbol(`ssrRenderClass`);
 const SSR_RENDER_STYLE = Symbol(`ssrRenderStyle`);
+const SSR_RENDER_TEXT_ATTRS = Symbol("ssrRenderTextAttrs");
 const SSR_RENDER_ATTRS = Symbol(`ssrRenderAttrs`);
 const SSR_RENDER_ATTR = Symbol(`ssrRenderAttr`);
 const SSR_RENDER_DYNAMIC_ATTR = Symbol(`ssrRenderDynamicAttr`);
@@ -29028,6 +29096,7 @@ const ssrHelpers = {
 	[SSR_RENDER_SLOT_INNER]: `ssrRenderSlotInner`,
 	[SSR_RENDER_CLASS]: `ssrRenderClass`,
 	[SSR_RENDER_STYLE]: `ssrRenderStyle`,
+	[SSR_RENDER_TEXT_ATTRS]: `ssrRenderTextAttrs`,
 	[SSR_RENDER_ATTRS]: `ssrRenderAttrs`,
 	[SSR_RENDER_ATTR]: `ssrRenderAttr`,
 	[SSR_RENDER_DYNAMIC_ATTR]: `ssrRenderDynamicAttr`,
@@ -29245,6 +29314,9 @@ const ssrTransformStyle = (node, context) => {
 const ssrTransformElement = (node, context) => {
 	if (node.type !== 1 || node.tagType !== 0) return;
 	return function ssrPostTransformElement() {
+		const linesBinding = node.__uniMaxLines;
+		const lines = linesBinding === null || linesBinding === void 0 ? void 0 : linesBinding.exp;
+		if (linesBinding) node.props.splice(node.props.indexOf(linesBinding), 1);
 		const openTag = [`<${node.tag}`];
 		const needTagForRuntime = node.tag === "textarea" || node.tag.indexOf("-") > 0;
 		const hasDynamicVBind = hasDynamicKeyVBind(node);
@@ -29265,7 +29337,7 @@ const ssrTransformElement = (node, context) => {
 			const { props, directives } = buildProps$1(node, context, node.props, false, false, true);
 			if (props || directives.length) {
 				const mergedProps = buildSSRProps(props, directives, context);
-				const propsExp = createCallExpression(context.helper(SSR_RENDER_ATTRS), [mergedProps]);
+				const propsExp = createCallExpression(context.helper(lines ? SSR_RENDER_TEXT_ATTRS : SSR_RENDER_ATTRS), [mergedProps]);
 				if (node.tag === "textarea") {
 					const existingText = node.children[0];
 					if (!hasContentOverrideDirective(node) && (!existingText || existingText.type !== 5)) {
@@ -29286,6 +29358,11 @@ const ssrTransformElement = (node, context) => {
 						rawChildrenMap.set(node, createConditionalExpression(createSimpleExpression(`"textContent" in ${tempId}`, false), createCallExpression(context.helper(SSR_INTERPOLATE), [createSimpleExpression(`${tempId}.textContent`, false)]), createSimpleExpression(`${tempId}.innerHTML ?? ''`, false), false));
 					}
 				}
+				if (lines) propsExp.arguments.push(createCompoundExpression([
+					"(",
+					lines,
+					")"
+				]));
 				if (needTagForRuntime) propsExp.arguments.push(`"${node.tag}"`);
 				if (guardSlotAttrs) slotAttrsExp = propsExp;
 				else openTag.push(propsExp);
@@ -29297,6 +29374,7 @@ const ssrTransformElement = (node, context) => {
 		let dynamicStyleBinding = void 0;
 		let staticStyleBinding = void 0;
 		let staticStyleIndex = -1;
+		const textStyles = lines && !needMergeProps ? [] : void 0;
 		for (let i = 0; i < node.props.length; i++) {
 			const prop = node.props[i];
 			if (node.tag === "input" && isTrueFalseValue(prop)) continue;
@@ -29322,6 +29400,10 @@ const ssrTransformElement = (node, context) => {
 								if (attrName === "key" || attrName === "ref") continue;
 								if (attrName === "class") openTag.push(` class="`, dynamicClassBinding = createCallExpression(context.helper(SSR_RENDER_CLASS), [value]), `"`);
 								else if (attrName === "style") {
+									if (textStyles) {
+										textStyles.push(value);
+										continue;
+									}
 									if (dynamicStyleBinding) mergeCall(dynamicStyleBinding, value);
 									else {
 										dynamicStyleBinding = createCallExpression(context.helper(SSR_RENDER_STYLE), [staticStyleBinding ? createArrayExpression([staticStyleBinding, value]) : value]);
@@ -29354,6 +29436,11 @@ const ssrTransformElement = (node, context) => {
 				else if (!needMergeProps) {
 					if (name === "key" || name === "ref") continue;
 					if (name === "class" && prop.value) staticClassBinding = JSON.stringify(prop.value.content);
+					if (name === "style" && textStyles) {
+						var _prop$value;
+						textStyles.push(JSON.stringify(((_prop$value = prop.value) === null || _prop$value === void 0 ? void 0 : _prop$value.content) || ""));
+						continue;
+					}
 					if (name === "style" && prop.value) {
 						const style = parseStringStyle(prop.value.content);
 						if (dynamicStyleBinding) mergeCall(dynamicStyleBinding, JSON.stringify(style));
@@ -29369,6 +29456,18 @@ const ssrTransformElement = (node, context) => {
 					openTag.push(` ${name}` + (prop.value ? `="${escapeHtml(prop.value.content)}"` : ``));
 				}
 			}
+		}
+		if (textStyles && lines) {
+			const style = textStyles.length > 1 ? createArrayExpression(textStyles) : textStyles[0] || "null";
+			openTag.push(createCallExpression(context.helper(SSR_RENDER_TEXT_ATTRS), [
+				"null",
+				createCompoundExpression([
+					"(",
+					lines,
+					")"
+				]),
+				style
+			]));
 		}
 		if (dynamicClassBinding && staticClassBinding) {
 			mergeCall(dynamicClassBinding, staticClassBinding);
@@ -29494,11 +29593,12 @@ function ssrTransformTransition(node, context) {
 }
 function ssrProcessTransition(node, context) {
 	node.children = node.children.filter((c) => c.type !== 3);
+	const disableNestedFragments = !context.options.vapor;
 	if (wipMap$1.get(node)) {
 		context.pushStringPart(`<template>`);
-		processChildren(node, context, false, true);
+		processChildren(node, context, false, disableNestedFragments);
 		context.pushStringPart(`</template>`);
-	} else processChildren(node, context, false, true);
+	} else processChildren(node, context, false, disableNestedFragments);
 }
 //#endregion
 //#region packages/compiler-ssr/src/transforms/ssrTransformComponent.ts
@@ -29547,9 +29647,18 @@ const ssrTransformComponent = (node, context) => {
 				`_scopeId`
 			];
 			if (rawOptionsMap.get(context.root).vapor) params.push(`_slotAttrs`);
+			let uniTextMode;
+			if (rawOptionsMap.get(context.root).uniTextSlots && needsUniTextMode(children)) {
+				uniTextMode = "_uniTextMode";
+				let suffix = 0;
+				while (uniTextMode in context.identifiers || uniTextMode in context.bindingMetadata || context.root.loc.source.includes(uniTextMode)) uniTextMode = `_uniTextMode${++suffix}`;
+				if (params.length === 4) params.push("_slotAttrs");
+				params.push(uniTextMode);
+			}
 			const fn = createFunctionExpression(params, void 0, true, true, loc);
 			wipEntries.push({
 				type: WIP_SLOT,
+				uniTextMode,
 				fn,
 				children,
 				vnodeBranch: vnodeBranches[wipEntries.length]
@@ -29581,16 +29690,6 @@ const ssrTransformComponent = (node, context) => {
 		]);
 	};
 };
-/**
-* Whether the server render of `node` begins with markup of its own: a
-* Teleport opens with its markers, a TransitionGroup with its tag or range,
-* a Suspense in a vapor component with its slot's range, an appearing
-* Transition with its `<template>`.
-*/
-function beginsWithOwnMarkup(node) {
-	const component = componentTypeMap.get(node);
-	return component === TELEPORT || component === TRANSITION_GROUP || component === SUSPENSE || component === TRANSITION && !!findProp$1(node, "appear", false, true);
-}
 function ssrProcessComponent(node, context, parent) {
 	const component = componentTypeMap.get(node);
 	if (!node.ssrCodegenNode) {
@@ -29606,7 +29705,7 @@ function ssrProcessComponent(node, context, parent) {
 		const wipEntries = wipMap.get(node) || [];
 		for (let i = 0; i < wipEntries.length; i++) {
 			const { fn, vnodeBranch } = wipEntries[i];
-			fn.body = createIfStatement(createSimpleExpression(`_push`, false), processChildrenAsStatement(wipEntries[i], context, false, true), vnodeBranch);
+			fn.body = createIfStatement(createSimpleExpression(`_push`, false), processChildrenAsStatement(wipEntries[i], context, false, true, wipEntries[i].uniTextMode || null), vnodeBranch);
 		}
 		if (context.withSlotScopeId) node.ssrCodegenNode.arguments.push(`_scopeId`);
 		if (typeof component === "string") context.pushStatement(createCallExpression(`_push`, [node.ssrCodegenNode]));
@@ -29681,6 +29780,16 @@ function clone(v) {
 		return res;
 	} else return v;
 }
+function needsUniTextMode(children) {
+	return children.some((node) => {
+		if (node.type === 5) return true;
+		if (node.type === 2) return normalizeUniText(node.content) !== node.content;
+		if (node.type === 9) return node.branches.some((branch) => needsUniTextMode(branch.children));
+		if (node.type === 11) return needsUniTextMode(node.children);
+		if (node.type === 1) return node.tagType === 2 || node.tagType === 3 && needsUniTextMode(node.children);
+		return false;
+	});
+}
 //#endregion
 //#region packages/compiler-ssr/src/transforms/ssrTransformSlotOutlet.ts
 const ssrTransformSlotOutlet = (node, context) => {
@@ -29716,14 +29825,20 @@ const ssrTransformSlotOutlet = (node, context) => {
 };
 function ssrProcessSlotOutlet(node, context) {
 	const renderCall = node.ssrCodegenNode;
+	const mode = node.__uniTextSlot ? "true" : context.uniTextMode;
 	if (node.children.length) {
 		const fallbackRenderFn = createFunctionExpression([]);
-		fallbackRenderFn.body = processChildrenAsStatement(node, context);
+		fallbackRenderFn.body = processChildrenAsStatement(node, context, false, context.withSlotScopeId, mode || null);
 		renderCall.arguments[3] = fallbackRenderFn;
 	}
 	if (context.withSlotScopeId) {
 		const slotScopeId = renderCall.arguments[6];
-		renderCall.arguments[6] = slotScopeId ? `${slotScopeId} + _scopeId` : `_scopeId`;
+		renderCall.arguments[6] = slotScopeId && slotScopeId !== "null" ? `${slotScopeId} + _scopeId` : `_scopeId`;
+	}
+	if (mode) {
+		const index = renderCall.callee === SSR_RENDER_SLOT_INNER ? 9 : 7;
+		while (renderCall.arguments.length <= index) renderCall.arguments.push("null");
+		renderCall.arguments[index] = createSimpleExpression(mode, false);
 	}
 	context.pushStatement(node.ssrCodegenNode);
 }
@@ -29744,10 +29859,10 @@ function ssrCodegenTransform(ast, options) {
 		});
 	}
 	const isFragment = ast.children.length > 1 && ast.children.some((c) => !isText$1(c));
-	const vaporRange = !!options.vapor && (isFragment || opensRange(ast.children[0]));
-	if (vaporRange) context.pushStringPart(`<!--{-->`);
+	const vaporRange = !!options.vapor && isFragment;
+	if (vaporRange) context.pushStringPart(`<!--[$-->`);
 	processChildren(ast, context, isFragment && !options.vapor);
-	if (vaporRange) context.pushStringPart(`<!--}-->`);
+	if (vaporRange) context.pushStringPart(`<!--]-->`);
 	ast.codegenNode = createBlockStatement(context.body);
 	ast.ssrHelpers = Array.from(/* @__PURE__ */ new Set([...Array.from(ast.helpers).filter((h) => h in ssrHelpers), ...context.helpers]));
 	ast.helpers = new Set(Array.from(ast.helpers).filter((h) => !(h in ssrHelpers)));
@@ -29786,33 +29901,50 @@ function createSSRTransformContext(root, options, helpers = /* @__PURE__ */ new 
 		}
 	};
 }
-/** Whether the server render of `node` may begin with a component's range. */
-function opensRange(node) {
-	if (!node) return false;
-	if (node.type === 1) return node.tagType === 1 && !beginsWithOwnMarkup(node);
-	if (node.type === 9) {
-		const [branch] = node.branches;
-		return node.branches.length === 1 && isBareBranch(branch) && opensRange(branch.children[0]);
-	}
-	return false;
-}
 function createChildContext(parent, withSlotScopeId = parent.withSlotScopeId) {
-	return createSSRTransformContext(parent.root, parent.options, parent.helpers, withSlotScopeId);
+	const child = createSSRTransformContext(parent.root, parent.options, parent.helpers, withSlotScopeId);
+	child.uniTextMode = parent.uniTextMode;
+	return child;
 }
 function processChildren(parent, context, asFragment = false, disableNestedFragments = false, disableComment = false) {
 	if (asFragment) context.pushStringPart(`<!--[-->`);
 	const { children } = parent;
 	for (let i = 0; i < children.length; i++) {
 		const child = children[i];
+		if (context.uniTextMode && (child.type === 2 || child.type === 5)) {
+			const parts = [];
+			let cursor = i;
+			for (; cursor < children.length; cursor++) {
+				const item = children[cursor];
+				if (item.type !== 2 && item.type !== 5) break;
+				if (parts.length) parts.push(" + ");
+				if (item.type === 2) parts.push(JSON.stringify(item.content));
+				else {
+					context.root.helpers.add(TO_DISPLAY_STRING);
+					parts.push(createCompoundExpression([
+						TO_DISPLAY_STRING,
+						"(",
+						item.content,
+						")"
+					]));
+				}
+			}
+			context.pushStringPart(createCallExpression(context.helper(SSR_INTERPOLATE), [createCompoundExpression(parts), createSimpleExpression(context.uniTextMode, false)]));
+			i = cursor - 1;
+			continue;
+		}
 		switch (child.type) {
 			case 1:
 				switch (child.tagType) {
 					case 0:
-						ssrProcessElement(child, context);
+					case 1: {
+						const previousMode = context.uniTextMode;
+						context.uniTextMode = void 0;
+						if (child.tagType === 0) ssrProcessElement(child, context);
+						else ssrProcessComponent(child, context, parent);
+						context.uniTextMode = previousMode;
 						break;
-					case 1:
-						ssrProcessComponent(child, context, parent);
-						break;
+					}
 					case 2:
 						ssrProcessSlotOutlet(child, context);
 						break;
@@ -29849,8 +29981,9 @@ function processChildren(parent, context, asFragment = false, disableNestedFragm
 	}
 	if (asFragment) context.pushStringPart(`<!--]-->`);
 }
-function processChildrenAsStatement(parent, parentContext, asFragment = false, withSlotScopeId = parentContext.withSlotScopeId) {
+function processChildrenAsStatement(parent, parentContext, asFragment = false, withSlotScopeId = parentContext.withSlotScopeId, uniTextMode = parentContext.uniTextMode) {
 	const childContext = createChildContext(parentContext, withSlotScopeId);
+	childContext.uniTextMode = uniTextMode || void 0;
 	processChildren(parent, childContext, asFragment);
 	return createBlockStatement(childContext.body);
 }
@@ -30026,21 +30159,75 @@ function transformView(node) {
 }
 //#endregion
 //#region packages/compiler-vapor-web/src/transforms/transformText.ts
-const unsupportedProps = /* @__PURE__ */ new Set([
-	"space",
-	"decode",
-	"max-lines"
-]);
+init_objectSpread2();
+const unsupportedProps = /* @__PURE__ */ new Set(["space", "decode"]);
+const maxLinesAttr = "uni-text-max-lines";
+const maxLinesVar = "--uni-text-max-lines";
+function transformMaxLines(node, prop) {
+	var _prop$value;
+	const exp = prop.type === 7 ? prop.exp : void 0;
+	const literal = prop.type === 6 ? Number((_prop$value = prop.value) === null || _prop$value === void 0 ? void 0 : _prop$value.content) : (exp === null || exp === void 0 ? void 0 : exp.type) === 4 && exp.ast && exp.ast.type === "NumericLiteral" ? exp.ast.value : void 0;
+	if (literal !== void 0) {
+		if (!Number.isInteger(literal) || literal <= 0) return;
+		if (node.props.some((p) => p.type === 7 && p.name === "bind" && (!p.arg || p.arg.type !== 4 || !p.arg.isStatic || p.arg.content === "style"))) return {
+			type: 7,
+			name: "bind",
+			arg: void 0,
+			modifiers: [],
+			exp: createSimpleExpression(String(literal), false, prop.loc),
+			loc: prop.loc
+		};
+		const attr = {
+			type: 6,
+			name: maxLinesAttr,
+			nameLoc: prop.loc,
+			loc: prop.loc,
+			value: void 0
+		};
+		node.props.unshift(attr);
+		const style = node.props.find((p) => p.type === 6 && p.name === "style");
+		const declaration = `${maxLinesVar}:${literal}`;
+		if (style) {
+			if (style.value) style.value.content = declaration + ";" + style.value.content;
+			else style.value = {
+				type: 2,
+				content: declaration,
+				loc: style.loc
+			};
+		} else node.props.unshift(_objectSpread2(_objectSpread2({}, attr), {}, {
+			name: "style",
+			value: {
+				type: 2,
+				content: declaration,
+				loc: prop.loc
+			}
+		}));
+	} else if (prop.type === 7) {
+		if (!exp) {
+			const shorthand = createSimpleExpression("maxLines", false, prop.arg.loc);
+			shorthand.ast = null;
+			prop.exp = shorthand;
+		}
+		return prop;
+	}
+}
 function transformText(node) {
 	if (node.type !== 1 || node.tag !== "text" || node.ns !== 0) return;
 	node.tag = "span";
 	node.tagType = 0;
 	node.__uniText = true;
 	for (const child of node.children) if (child.type === 2) child.content = normalizeUniText(child.content);
+	let maxLines;
 	node.props = node.props.filter((prop) => {
 		var _prop$arg;
-		if (prop.type === 6) return !unsupportedProps.has(prop.name);
-		return !(prop.name === "bind" && ((_prop$arg = prop.arg) === null || _prop$arg === void 0 ? void 0 : _prop$arg.type) === 4 && prop.arg.isStatic && unsupportedProps.has(prop.arg.content));
+		const name = prop.type === 6 ? prop.name : prop.name === "bind" && ((_prop$arg = prop.arg) === null || _prop$arg === void 0 ? void 0 : _prop$arg.type) === 4 && prop.arg.isStatic ? prop.arg.content : void 0;
+		if (name === "max-lines") {
+			var _prop$exp;
+			if (prop.type === 7 && ((_prop$exp = prop.exp) === null || _prop$exp === void 0 ? void 0 : _prop$exp.type) === 4 && !prop.exp.content.trim()) return true;
+			maxLines = prop;
+			return false;
+		}
+		return !name || !unsupportedProps.has(name);
 	});
 	if (!node.props.some((prop) => prop.type === 6 && prop.name === "uni-text")) node.props.unshift({
 		__uniTemplate: true,
@@ -30051,15 +30238,43 @@ function transformText(node) {
 		loc: node.loc
 	});
 	for (const child of node.children) if (child.type === 1 && child.tag === "slot") child.__uniTextSlot = true;
+	return maxLines && transformMaxLines(node, maxLines);
 }
 const isUniTextElement = (node) => node.type === 1 && node.tag === "span" && node.props.some((prop) => prop.type === 6 && prop.name === "uni-text");
+const transformSSRText = (node) => {
+	const binding = transformText(node);
+	if (binding && node.type === 1) {
+		binding.arg = createSimpleExpression("__uniTextMaxLines", true);
+		node.props.push(binding);
+		node.__uniMaxLines = binding;
+	}
+};
 function createTextTransform() {
 	const textElements = /* @__PURE__ */ new Set();
 	return {
-		transformElementProps(props, node, context) {
-			if (node.type === 1 && isUniTextElement(node)) textElements.add(context.reference());
+		transform(node) {
+			const binding = transformText(node);
+			if (binding) node.__uniMaxLines = binding;
+		},
+		transformElementProps(_props, node, context, getEffectOrder) {
+			if (!isUniTextElement(node)) return;
+			const element = context.reference();
+			textElements.add(element);
+			const dir = node.__uniMaxLines;
+			if (dir) context.registerEffect(dir.arg ? [dir.exp] : [], {
+				type: 14,
+				element,
+				name: "uniTextMaxLines",
+				dir,
+				builtin: true
+			}, getEffectOrder);
 		},
 		genOperation(operation, context) {
+			if (operation.type === 14 && operation.name === "uniTextMaxLines" && operation.builtin) return [NEWLINE, ...genCall(context.helper("setTextMaxLines"), `n${operation.element}`, [
+				"(",
+				genExpression(operation.dir.exp, context),
+				")"
+			])];
 			if (operation.type !== 6 || !textElements.has(operation.element)) return;
 			const value = operation.values.flatMap((expression, index) => {
 				let result = genExpression(expression, context);
@@ -30686,7 +30901,7 @@ function createUniAppXWebTransform(options = {}) {
 			transformListView(node);
 			transformWaterflow(node);
 			transformView(node);
-			transformText(node);
+			transformSSRText(node, context);
 			transformSSRImage(node, context);
 			transformStaticStyle(node);
 			return transformSSRHover(node, context);
@@ -30707,7 +30922,7 @@ function createUniAppXWebTransform(options = {}) {
 			const exitRecycle = recycle.transform(node, context);
 			const exitComponentId = componentId.transform(node, context);
 			transformView(node);
-			transformText(node);
+			text.transform(node);
 			transformImage(node);
 			transformStaticStyle(node);
 			return [exitRecycle, exitComponentId].flat().filter((exit) => !!exit);
@@ -30764,7 +30979,7 @@ init_objectWithoutProperties();
 const _excluded = ["ssrPreTagTransforms", "nodeTransforms"];
 function compile(source, options = {}) {
 	var _options$bindingMetad, _options$isUniPage, _options$expressionPl;
-	const resolvedOptions = _objectSpread2(_objectSpread2({}, options), resolveParserOptions(options));
+	const resolvedOptions = _objectSpread2(_objectSpread2(_objectSpread2({}, options), resolveParserOptions(options)), {}, { uniTextSlots: true });
 	const isolation = (_options$bindingMetad = options.bindingMetadata) === null || _options$bindingMetad === void 0 ? void 0 : _options$bindingMetad.__uniStyleIsolation;
 	if (isolation === null) throw new SyntaxError("Web Vapor 的 styleIsolation 必须在编译期确定，请使用字符串字面量，例如 styleIsolation: 'isolated'。");
 	const isPage = (_options$isUniPage = options.isUniPage) === null || _options$isUniPage === void 0 ? void 0 : _options$isUniPage.call(options, options.filename || "");
@@ -30794,6 +31009,7 @@ function compileSSR(source, options = {}) {
 	const web = createUniAppXWebTransform({ ssr: true });
 	const { ssrPreTagTransforms = [], nodeTransforms = [] } = options;
 	return compile$1(ast, _objectSpread2(_objectSpread2({}, _objectWithoutProperties(options, _excluded)), {}, {
+		uniTextSlots: true,
 		nodeTransforms: nodeTransforms.filter((transform) => !ssrPreTagTransforms.includes(transform)),
 		preNodeTransforms: [web.transform, ...ssrPreTagTransforms]
 	}));
@@ -45814,7 +46030,7 @@ function mergeSourceMaps(scriptMap, templateMap, templateLineOffset) {
 //#endregion
 //#region packages/compiler-sfc/src/index.ts
 init_objectSpread2();
-const version = "3.6.0-rc.16";
+const version = "3.6.0-rc.17";
 const parseCache = parseCache$1;
 const errorMessages = _objectSpread2(_objectSpread2({}, errorMessages$1), DOMErrorMessages);
 const walk = walk$2;

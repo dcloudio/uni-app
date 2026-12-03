@@ -5,6 +5,28 @@ import { usePageRefresh } from './page-refresh'
 import { getSafeAreaInsets } from '../../../helpers/safeArea'
 import { useBackgroundColorContent } from '../../../helpers/useBackgroundColorContent'
 
+function clearImageError(event: Event) {
+  const image = event.target as HTMLImageElement
+  if (image.localName === 'img' && image.hasAttribute('uni-image-error')) {
+    image.removeAttribute('uni-image-error')
+  }
+}
+
+function onImageError(this: HTMLElement, event: Event) {
+  const image = event.target as HTMLImageElement
+  if (
+    image.localName === 'img' &&
+    image.hasAttribute('uni-image') &&
+    !image.hasAttribute('uni-image-error') &&
+    (image.getAttribute('src') || image.currentSrc || image.srcset)
+  ) {
+    image.setAttribute('uni-image-error', '')
+    // 首次坏图后才监听 load，在图片自身的业务监听之前恢复显示。
+    // TODO: 图片失败后若被 Teleport 移出当前正文，重试成功的 load 不会经过这里，错误标记可能保留。
+    this.addEventListener('load', clearImageError, true)
+  }
+}
+
 // 页面内部直接组合正文，避免仅为传递页面内容而创建组件和通用插槽。
 // pageMeta 由 Page 显式传入：合并后不能再通过 inject 读取当前实例自己提供的值。
 export default function usePageBody(
@@ -22,6 +44,8 @@ export default function usePageBody(
   useBackgroundColorContent(meta, bodyRef)
 
   function setBodyRef(element: HTMLElement | null) {
+    // error 不冒泡，绑定在正文上才能在页面移入 KeepAlive 缓存后继续捕获。
+    if (!__NODE_JS__) element?.addEventListener('error', onImageError, true)
     bodyRef.value = element
     options.onElement?.(element)
   }

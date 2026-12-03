@@ -1,4 +1,4 @@
-import { isHTMLTag, isSVGTag, isVoidTag, hyphenate, camelize, normalizeStyle as normalizeStyle$1, isString, parseStringStyle, isArray, normalizeClass as normalizeClass$1, isFunction, extend, isPlainObject as isPlainObject$1, capitalize, makeMap } from '@vue/shared';
+import { isHTMLTag, isSVGTag, isVoidTag, hyphenate, camelize, normalizeStyle as normalizeStyle$1, isString, parseStringStyle, isArray, normalizeClass as normalizeClass$1, isFunction, extend, isPlainObject as isPlainObject$1, capitalize, hasOwn, makeMap } from '@vue/shared';
 
 const BUILT_IN_TAG_NAMES = [
     'ad',
@@ -1196,12 +1196,12 @@ class UniError extends Error {
 class UTSValueIterable {
 }
 
-function isComponentInternalInstance(vm) {
+function isComponentInternalInstance$1(vm) {
     return !!vm.appContext;
 }
 function resolveComponentInstance(instance) {
     return (instance &&
-        (isComponentInternalInstance(instance) ? instance.proxy : instance));
+        (isComponentInternalInstance$1(instance) ? instance.proxy : instance));
 }
 function resolveOwnerVm(vm) {
     if (!vm) {
@@ -1331,6 +1331,390 @@ function formatLog(module, ...args) {
     return `[${now}][${diff}ms][${module}]：${args
         .map((arg) => JSON.stringify(arg))
         .join(' ')}`;
+}
+
+const EXCEPTION_BEGIN_MARK = '---BEGIN:EXCEPTION---';
+const EXCEPTION_END_MARK = '---END:EXCEPTION---';
+function getConsoleError(type, args) {
+    if (type !== 'error' || args.length !== 1) {
+        return;
+    }
+    const arg = args[0];
+    if (typeof arg === 'string' && arg.startsWith(EXCEPTION_BEGIN_MARK)) {
+        return arg.slice(EXCEPTION_BEGIN_MARK.length, -EXCEPTION_END_MARK.length);
+    }
+    if (arg instanceof Error) {
+        return arg;
+    }
+}
+function formatConsoleError(error) {
+    if (error instanceof Error && error.stack) {
+        if (error.message && !error.stack.includes(error.message)) {
+            return error.message + '\n' + error.stack;
+        }
+        return error.stack;
+    }
+    if (typeof error === 'object' && error !== null) {
+        try {
+            return String(JSON.stringify(error));
+        }
+        catch (serializationError) {
+            return String(serializationError);
+        }
+    }
+    return String(error);
+}
+function formatConsoleLog(type, args) {
+    // 沿用原生日志协议；正文中的 __LOG、---END:CONSOLE---、---COMMA---
+    // 可能与接收端标记处理冲突，此类特殊输入暂不增加转义规则。
+    try {
+        const error = getConsoleError(type, args);
+        if (error !== undefined) {
+            return (EXCEPTION_BEGIN_MARK + formatConsoleError(error) + EXCEPTION_END_MARK);
+        }
+        return ('---BEGIN:CONSOLE---' +
+            JSON.stringify(formatConsoleArgs(args)) +
+            '---END:CONSOLE---');
+    }
+    catch (_a) {
+        return '---BEGIN:CONSOLE---[]---END:CONSOLE---';
+    }
+}
+const FORMATTING_OBJECT = -1;
+function formatConsoleArgs(args) {
+    return formatArgs(args, false);
+}
+function formatHarmonyConsoleArgs(args) {
+    return formatArgs(args, true);
+}
+function formatArgs(args, isHarmony) {
+    // 仅限制递归深度并处理循环/重复引用，保留属性、集合和字符串内容。
+    // 大日志仍有同步格式化和传输开销，出现实际问题后再评估限额。
+    const context = { isHarmony };
+    return args.map((arg) => formatArg(arg, 0, context));
+}
+function formatArg(arg, depth, context) {
+    if (depth >= 7) {
+        return {
+            type: 'object',
+            value: '[Maximum depth reached]',
+        };
+    }
+    const type = typeof arg;
+    switch (type) {
+        case 'string':
+            return formatString(arg);
+        case 'number':
+            return formatNumber(arg);
+        case 'boolean':
+            return formatBoolean(arg);
+        case 'object':
+            return arg === null
+                ? { type: 'null' }
+                : formatObject(arg, depth, context);
+        case 'undefined':
+            return formatUndefined();
+        case 'function':
+            return formatFunction(arg);
+        case 'symbol':
+            if (context.isHarmony) {
+                return formatUnknown('symbol', arg);
+            }
+            else {
+                return formatSymbol(arg);
+            }
+        case 'bigint':
+            return formatBigInt(arg);
+    }
+}
+function formatFunction(value) {
+    return {
+        type: 'function',
+        value: `function ${value.name}() {}`,
+    };
+}
+function formatUndefined() {
+    return {
+        type: 'undefined',
+    };
+}
+function formatBoolean(value) {
+    return {
+        type: 'boolean',
+        value: String(value),
+    };
+}
+function formatNumber(value) {
+    return {
+        type: 'number',
+        value: String(value),
+    };
+}
+function formatBigInt(value) {
+    return {
+        type: 'bigint',
+        value: String(value),
+    };
+}
+function formatString(value) {
+    return {
+        type: 'string',
+        value,
+    };
+}
+function formatSymbol(value) {
+    return {
+        type: 'symbol',
+        value: value.description,
+    };
+}
+function formatUnknown(type, value) {
+    return {
+        type,
+        value: String(value),
+    };
+}
+function formatObject(value, depth, context) {
+    if (!context.references) {
+        context.references = { depths: new Map(), changes: [] };
+    }
+    const { depths, changes } = context.references;
+    const previousDepth = depths.get(value);
+    if (previousDepth === FORMATTING_OBJECT) {
+        return { type: 'object', value: '[Circular]' };
+    }
+    // 较浅的位置能展示更多属性，例如同一对象随后作为独立参数输出。
+    if (previousDepth !== undefined && previousDepth <= depth) {
+        return { type: 'object', value: '[Reference]' };
+    }
+    const checkpoint = changes.length;
+    let expandedDepth = previousDepth;
+    depths.set(value, FORMATTING_OBJECT);
+    try {
+        const result = formatObjectValue(value, depth, context);
+        if (result.subType === undefined ||
+            result.subType === 'array' ||
+            result.subType === 'map' ||
+            result.subType === 'set') {
+            expandedDepth = depth;
+            if (depth > 0) {
+                changes.push([value, previousDepth]);
+            }
+        }
+        return result;
+    }
+    catch (_a) {
+        // 原生指针等对象可能无法读取；丢弃子树时同步撤销其引用记录。
+        while (changes.length > checkpoint) {
+            const [object, previousDepth] = changes.pop();
+            if (previousDepth === undefined) {
+                depths.delete(object);
+            }
+            else {
+                depths.set(object, previousDepth);
+            }
+        }
+        return { type: 'object', value: { properties: [] } };
+    }
+    finally {
+        if (expandedDepth === undefined) {
+            depths.delete(value);
+        }
+        else {
+            depths.set(value, expandedDepth);
+        }
+        // 顶层参数已完成，后续参数回退时不再需要这些历史记录。
+        if (depth === 0) {
+            changes.length = 0;
+        }
+    }
+}
+function formatObjectValue(value, depth, context) {
+    if (!context.isHarmony) {
+        if (isComponentPublicInstance(value)) {
+            return formatComponentPublicInstance(value, depth, context);
+        }
+        if (isComponentInternalInstance(value)) {
+            return formatComponentInternalInstance(value, depth, context);
+        }
+        if (isUniElement(value)) {
+            return formatUniElement(value, depth, context);
+        }
+        if (isCSSStyleDeclaration(value)) {
+            return formatCSSStyleDeclaration(value, depth, context);
+        }
+    }
+    if (Array.isArray(value)) {
+        return {
+            type: 'object',
+            subType: 'array',
+            value: {
+                properties: value.map((v, i) => formatArrayElement(v, i, depth + 1, context)),
+            },
+        };
+    }
+    // Map/Set 统一用 entries 传输，按普通对象渲染的接收端会展示 entries 树。
+    if (value instanceof Set) {
+        return {
+            type: 'object',
+            subType: 'set',
+            className: 'Set',
+            description: `Set(${value.size})`,
+            value: {
+                entries: Array.from(value).map((v) => formatSetEntry(v, depth + 1, context)),
+            },
+        };
+    }
+    if (value instanceof Map) {
+        return {
+            type: 'object',
+            subType: 'map',
+            className: 'Map',
+            description: `Map(${value.size})`,
+            value: {
+                entries: Array.from(value.entries()).map((v) => formatMapEntry(v, depth + 1, context)),
+            },
+        };
+    }
+    if (value instanceof Promise) {
+        return {
+            type: 'object',
+            subType: 'promise',
+            value: {
+                properties: [],
+            },
+        };
+    }
+    if (value instanceof RegExp) {
+        return {
+            type: 'object',
+            subType: 'regexp',
+            value: String(value),
+            className: 'Regexp',
+        };
+    }
+    if (value instanceof Date) {
+        return {
+            type: 'object',
+            subType: 'date',
+            value: String(value),
+            className: 'Date',
+        };
+    }
+    if (value instanceof Error) {
+        return {
+            type: 'object',
+            subType: 'error',
+            value: value.message || String(value),
+            className: value.name || 'Error',
+        };
+    }
+    let className = undefined;
+    if (!context.isHarmony) {
+        const constructor = value.constructor;
+        if (constructor) {
+            // @ts-expect-error
+            if (constructor.get$UTSMetadata$) {
+                // @ts-expect-error
+                className = constructor.get$UTSMetadata$().name;
+            }
+        }
+    }
+    let entries = Object.entries(value);
+    if (isHarmonyBuilderParams(value)) {
+        entries = entries.filter(([key]) => key !== 'modifier' && key !== 'nodeContent');
+    }
+    return {
+        type: 'object',
+        className,
+        value: {
+            properties: entries.map((entry) => formatObjectProperty(entry[0], entry[1], depth + 1, context)),
+        },
+    };
+}
+function isHarmonyBuilderParams(value) {
+    return value.modifier && value.modifier._attribute && value.nodeContent;
+}
+function isComponentPublicInstance(value) {
+    return value.$ && isComponentInternalInstance(value.$);
+}
+function isComponentInternalInstance(value) {
+    return value.type && value.uid != null && value.appContext;
+}
+function formatComponentPublicInstance(value, depth, context) {
+    return {
+        type: 'object',
+        className: 'ComponentPublicInstance',
+        value: {
+            properties: Object.entries(value.$.type).map(([name, value]) => formatObjectProperty(name, value, depth + 1, context)),
+        },
+    };
+}
+function formatComponentInternalInstance(value, depth, context) {
+    return {
+        type: 'object',
+        className: 'ComponentInternalInstance',
+        value: {
+            properties: Object.entries(value.type).map(([name, value]) => formatObjectProperty(name, value, depth + 1, context)),
+        },
+    };
+}
+function isUniElement(value) {
+    return value.style && value.tagName != null && value.nodeName != null;
+}
+function formatUniElement(value, depth, context) {
+    return {
+        type: 'object',
+        // 非 x 没有 UniElement 的概念
+        // className: 'UniElement',
+        value: {
+            properties: Object.entries(value)
+                .filter(([name]) => [
+                'id',
+                'tagName',
+                'nodeName',
+                'dataset',
+                'offsetTop',
+                'offsetLeft',
+                'style',
+            ].includes(name))
+                .map(([name, value]) => formatObjectProperty(name, value, depth + 1, context)),
+        },
+    };
+}
+function isCSSStyleDeclaration(value) {
+    return (typeof value.getPropertyValue === 'function' &&
+        typeof value.setProperty === 'function' &&
+        value.$styles);
+}
+function formatCSSStyleDeclaration(style, depth, context) {
+    return {
+        type: 'object',
+        value: {
+            properties: Object.entries(style.$styles).map(([name, value]) => formatObjectProperty(name, value, depth + 1, context)),
+        },
+    };
+}
+function formatObjectProperty(name, value, depth, context) {
+    const result = formatArg(value, depth, context);
+    result.name = name;
+    return result;
+}
+function formatArrayElement(value, index, depth, context) {
+    const result = formatArg(value, depth, context);
+    result.name = `${index}`;
+    return result;
+}
+function formatSetEntry(value, depth, context) {
+    return {
+        value: formatArg(value, depth, context),
+    };
+}
+function formatMapEntry(value, depth, context) {
+    return {
+        key: formatArg(value[0], depth, context),
+        value: formatArg(value[1], depth, context),
+    };
 }
 
 function cache(fn) {
@@ -2608,6 +2992,39 @@ const invokeCreateErrorHandler = once((app, createErrorHandler) => {
     return createErrorHandler(app);
 });
 
+function hasExposedProperty(vm, key) {
+    var _a;
+    const exposed = (_a = vm.$) === null || _a === void 0 ? void 0 : _a.exposed;
+    return exposed != null && hasOwn(exposed, key);
+}
+function createUniAppMethodWarningProxy(app) {
+    return new Proxy(app, {
+        get(target, key, receiver) {
+            const value = Reflect.get(target, key, receiver);
+            if (value !== undefined ||
+                typeof key !== 'string' ||
+                Reflect.has(target, key)) {
+                return value;
+            }
+            let method;
+            try {
+                const vm = target.vm;
+                if (vm && (Reflect.has(vm, key) || hasExposedProperty(vm, key))) {
+                    method = Reflect.get(vm, key);
+                }
+            }
+            catch (_a) {
+                // 探测 VM 属性时发生的异常不应影响原本的 UniApp 属性访问。
+                return value;
+            }
+            if (typeof method === 'function') {
+                console.warn(`不应直接通过 UniApp 调用方法“${key}”，请改用“getApp().vm?.${key}()”。`);
+            }
+            return value;
+        },
+    });
+}
+
 // 构造函数及原型作为整体初始化，未使用 Emitter 时可完整移除。
 const E = /*#__PURE__*/ (() => {
     const E = function () {
@@ -2751,6 +3168,8 @@ const UVUE_VAPOR_APP_EASYCOMS = [
     'loading',
     'map',
     'match-media',
+    'movable-area',
+    'movable-view',
     'navigator',
     'page-container',
     'progress',
@@ -2963,4 +3382,4 @@ const GLOBALS_ALLOWED = 'Infinity,undefined,NaN,isFinite,isNaN,parseFloat,parseI
     'uni';
 const isGloballyAllowed = /*#__PURE__*/ makeMap(GLOBALS_ALLOWED);
 
-export { ACTION_TYPE_ADD_EVENT, ACTION_TYPE_ADD_WXS_EVENT, ACTION_TYPE_CREATE, ACTION_TYPE_EVENT, ACTION_TYPE_INSERT, ACTION_TYPE_PAGE_CREATE, ACTION_TYPE_PAGE_CREATED, ACTION_TYPE_PAGE_SCROLL, ACTION_TYPE_REMOVE, ACTION_TYPE_REMOVE_ATTRIBUTE, ACTION_TYPE_REMOVE_EVENT, ACTION_TYPE_SET_ATTRIBUTE, ACTION_TYPE_SET_TEXT, ATTR_CHANGE_PREFIX, ATTR_CLASS, ATTR_INNER_HTML, ATTR_STYLE, ATTR_TEXT_CONTENT, ATTR_V_OWNER_ID, ATTR_V_RENDERJS, ATTR_V_SHOW, BACKGROUND_COLOR, BUILT_IN_TAGS, BUILT_IN_TAG_NAMES, COMPONENT_NAME_PREFIX, COMPONENT_PREFIX, COMPONENT_SELECTOR_PREFIX, DATA_RE, E$1 as Emitter, EventChannel, EventModifierFlags, H5_BUILT_IN_TAGS, H5_BUILT_IN_TAG_NAMES, I18N_JSON_DELIMITERS, JSON_PROTOCOL, LINEFEED, MINI_PROGRAM_PAGE_RUNTIME_HOOKS, NAVBAR_HEIGHT, NODE_TYPE_COMMENT, NODE_TYPE_ELEMENT, NODE_TYPE_PAGE, NODE_TYPE_TEXT, NVUE_BUILT_IN_TAGS, NVUE_U_BUILT_IN_TAGS, OFF_HOST_THEME_CHANGE, OFF_THEME_CHANGE, ON_ADD_TO_FAVORITES, ON_APP_ENTER_BACKGROUND, ON_APP_ENTER_FOREGROUND, ON_BACK_PRESS, ON_COPY_URL, ON_ERROR, ON_EXIT, ON_HIDE, ON_HOST_THEME_CHANGE, ON_INIT, ON_KEYBOARD_HEIGHT_CHANGE, ON_LAST_PAGE_BACK_PRESS, ON_LAUNCH, ON_LIVE_MOUNT, ON_LOAD, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_CHANGE, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_PAGE_NOT_FOUND, ON_PAGE_SCROLL, ON_PULL_DOWN_REFRESH, ON_REACH_BOTTOM, ON_REACH_BOTTOM_DISTANCE, ON_READY, ON_RESIZE, ON_SAVE_EXIT_STATE, ON_SHARE_APP_MESSAGE, ON_SHARE_CHAT, ON_SHARE_TIMELINE, ON_SHOW, ON_TAB_ITEM_TAP, ON_THEME_CHANGE, ON_TITLE_CLICK, ON_UNHANDLE_REJECTION, ON_UNLOAD, ON_UPLOAD_DOUYIN_VIDEO, ON_WEB_INVOKE_APP_SERVICE, ON_WXS_INVOKE_CALL_METHOD, PLUS_RE, PRIMARY_COLOR, RENDERJS_MODULES, RESPONSIVE_MIN_WIDTH, SCHEME_RE, SELECTED_COLOR, SLOT_DEFAULT_NAME, TABBAR_HEIGHT, TAGS, UNI_AD_PLUGINS, UNI_SAFE_AREA_INSET_BOTTOM, UNI_SSR, UNI_SSR_DATA, UNI_SSR_GLOBAL_DATA, UNI_SSR_STORE, UNI_SSR_TITLE, UNI_STATUS_BAR_HEIGHT, UNI_STORAGE_LOCALE, UNI_UI_CONFLICT_TAGS, UTS, UTSJSONObject, UTSValueIterable, UVUE_BUILT_IN_TAGS, UVUE_HARMONY_BUILT_IN_TAGS, UVUE_IOS_BUILT_IN_TAGS, UVUE_MP_BUILT_IN_TAGS, UVUE_WEB_BUILT_IN_CUSTOM_ELEMENTS, UVUE_WEB_BUILT_IN_TAGS, UniBaseNode, UniCommentNode, UniDOMStringMap, UniElement, UniError, UniEvent, UniInputElement, UniLifecycleHooks, UniNode, UniTextAreaElement, UniTextNode, VIRTUAL_HOST_CLASS, VIRTUAL_HOST_HIDDEN, VIRTUAL_HOST_ID, VIRTUAL_HOST_STYLE, WEB_INVOKE_APPSERVICE, WXS_MODULES, WXS_PROTOCOL, addFont, addLeadingSlash, batchGetPartClass, borderStyles, cache, cacheStringFunction, callOptions, createIsCustomElement, createRpx2Unit, createUniDOMStringMap, createUniEvent, customizeEvent, debounce, decode, decodedQuery, defaultMiniProgramRpx2Unit, defaultNVueRpx2Unit, defaultRpx2Unit, dynamicSlotName, forcePatchProp, formatDateTime, formatLog, getCustomDataset, getEnvLocale, getGlobal, getLen, getPartClass, getUniElementPage, getValueByDataPath, hasWebVaporComponentStyle, initCustomDatasetOnce, initVaporDataset, invokeArrayFns, invokeArrayFnsWithResults, invokeCreateErrorHandler, invokeCreateVueAppHook, isAppHarmonyUVueNativeTag, isAppIOSUVueNativeTag, isAppNVueNativeTag, isAppNativeTag, isAppUVueBuiltInEasyComponent, isAppUVueNativeTag, isAppVoidTag, isBuiltInComponent, isComponentInternalInstance, isComponentTag, isDom2AppNativeTag, isDom2AppUserVueComponentTag, isDom2AppVueComponentTag, isDom2VueComponentTag, isDom2WebVueComponentTag, isGloballyAllowed, isH5CustomElement, isH5NativeTag, isIntegerKey, isMPBuiltInComponent, isMiniProgramNativeTag, isMiniProgramUVueNativeTag, isRootHook, isRootImmediateHook, isUniLifecycleHook, isUniXElement, isWebBuiltInComponent, normalizeClass, normalizeDataset, normalizeDatasetAttrName, normalizeDatasetKey, normalizeEventType, normalizeProps, normalizeRpx, normalizeStyle, normalizeStyles, normalizeTabBarStyles, normalizeTarget, normalizeTitleColor, normalizeVaporProps, normalizeVaporStyle, onCreateVueApp, once, parseEventName, parseNVueDataset, parseQuery, parseUrl, passive, plusReady, removeLeadingSlash, resolveComponentInstance, resolveOwnerEl, resolveOwnerVm, sanitise, scrollTo, setUniElementPage, sortObject, stringifyQuery, updateElementStyle };
+export { ACTION_TYPE_ADD_EVENT, ACTION_TYPE_ADD_WXS_EVENT, ACTION_TYPE_CREATE, ACTION_TYPE_EVENT, ACTION_TYPE_INSERT, ACTION_TYPE_PAGE_CREATE, ACTION_TYPE_PAGE_CREATED, ACTION_TYPE_PAGE_SCROLL, ACTION_TYPE_REMOVE, ACTION_TYPE_REMOVE_ATTRIBUTE, ACTION_TYPE_REMOVE_EVENT, ACTION_TYPE_SET_ATTRIBUTE, ACTION_TYPE_SET_TEXT, ATTR_CHANGE_PREFIX, ATTR_CLASS, ATTR_INNER_HTML, ATTR_STYLE, ATTR_TEXT_CONTENT, ATTR_V_OWNER_ID, ATTR_V_RENDERJS, ATTR_V_SHOW, BACKGROUND_COLOR, BUILT_IN_TAGS, BUILT_IN_TAG_NAMES, COMPONENT_NAME_PREFIX, COMPONENT_PREFIX, COMPONENT_SELECTOR_PREFIX, DATA_RE, E$1 as Emitter, EventChannel, EventModifierFlags, H5_BUILT_IN_TAGS, H5_BUILT_IN_TAG_NAMES, I18N_JSON_DELIMITERS, JSON_PROTOCOL, LINEFEED, MINI_PROGRAM_PAGE_RUNTIME_HOOKS, NAVBAR_HEIGHT, NODE_TYPE_COMMENT, NODE_TYPE_ELEMENT, NODE_TYPE_PAGE, NODE_TYPE_TEXT, NVUE_BUILT_IN_TAGS, NVUE_U_BUILT_IN_TAGS, OFF_HOST_THEME_CHANGE, OFF_THEME_CHANGE, ON_ADD_TO_FAVORITES, ON_APP_ENTER_BACKGROUND, ON_APP_ENTER_FOREGROUND, ON_BACK_PRESS, ON_COPY_URL, ON_ERROR, ON_EXIT, ON_HIDE, ON_HOST_THEME_CHANGE, ON_INIT, ON_KEYBOARD_HEIGHT_CHANGE, ON_LAST_PAGE_BACK_PRESS, ON_LAUNCH, ON_LIVE_MOUNT, ON_LOAD, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_CHANGE, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_PAGE_NOT_FOUND, ON_PAGE_SCROLL, ON_PULL_DOWN_REFRESH, ON_REACH_BOTTOM, ON_REACH_BOTTOM_DISTANCE, ON_READY, ON_RESIZE, ON_SAVE_EXIT_STATE, ON_SHARE_APP_MESSAGE, ON_SHARE_CHAT, ON_SHARE_TIMELINE, ON_SHOW, ON_TAB_ITEM_TAP, ON_THEME_CHANGE, ON_TITLE_CLICK, ON_UNHANDLE_REJECTION, ON_UNLOAD, ON_UPLOAD_DOUYIN_VIDEO, ON_WEB_INVOKE_APP_SERVICE, ON_WXS_INVOKE_CALL_METHOD, PLUS_RE, PRIMARY_COLOR, RENDERJS_MODULES, RESPONSIVE_MIN_WIDTH, SCHEME_RE, SELECTED_COLOR, SLOT_DEFAULT_NAME, TABBAR_HEIGHT, TAGS, UNI_AD_PLUGINS, UNI_SAFE_AREA_INSET_BOTTOM, UNI_SSR, UNI_SSR_DATA, UNI_SSR_GLOBAL_DATA, UNI_SSR_STORE, UNI_SSR_TITLE, UNI_STATUS_BAR_HEIGHT, UNI_STORAGE_LOCALE, UNI_UI_CONFLICT_TAGS, UTS, UTSJSONObject, UTSValueIterable, UVUE_BUILT_IN_TAGS, UVUE_HARMONY_BUILT_IN_TAGS, UVUE_IOS_BUILT_IN_TAGS, UVUE_MP_BUILT_IN_TAGS, UVUE_WEB_BUILT_IN_CUSTOM_ELEMENTS, UVUE_WEB_BUILT_IN_TAGS, UniBaseNode, UniCommentNode, UniDOMStringMap, UniElement, UniError, UniEvent, UniInputElement, UniLifecycleHooks, UniNode, UniTextAreaElement, UniTextNode, VIRTUAL_HOST_CLASS, VIRTUAL_HOST_HIDDEN, VIRTUAL_HOST_ID, VIRTUAL_HOST_STYLE, WEB_INVOKE_APPSERVICE, WXS_MODULES, WXS_PROTOCOL, addFont, addLeadingSlash, batchGetPartClass, borderStyles, cache, cacheStringFunction, callOptions, createIsCustomElement, createRpx2Unit, createUniAppMethodWarningProxy, createUniDOMStringMap, createUniEvent, customizeEvent, debounce, decode, decodedQuery, defaultMiniProgramRpx2Unit, defaultNVueRpx2Unit, defaultRpx2Unit, dynamicSlotName, forcePatchProp, formatConsoleArgs, formatConsoleError, formatConsoleLog, formatDateTime, formatHarmonyConsoleArgs, formatLog, getConsoleError, getCustomDataset, getEnvLocale, getGlobal, getLen, getPartClass, getUniElementPage, getValueByDataPath, hasWebVaporComponentStyle, initCustomDatasetOnce, initVaporDataset, invokeArrayFns, invokeArrayFnsWithResults, invokeCreateErrorHandler, invokeCreateVueAppHook, isAppHarmonyUVueNativeTag, isAppIOSUVueNativeTag, isAppNVueNativeTag, isAppNativeTag, isAppUVueBuiltInEasyComponent, isAppUVueNativeTag, isAppVoidTag, isBuiltInComponent, isComponentInternalInstance$1 as isComponentInternalInstance, isComponentTag, isDom2AppNativeTag, isDom2AppUserVueComponentTag, isDom2AppVueComponentTag, isDom2VueComponentTag, isDom2WebVueComponentTag, isGloballyAllowed, isH5CustomElement, isH5NativeTag, isIntegerKey, isMPBuiltInComponent, isMiniProgramNativeTag, isMiniProgramUVueNativeTag, isRootHook, isRootImmediateHook, isUniLifecycleHook, isUniXElement, isWebBuiltInComponent, normalizeClass, normalizeDataset, normalizeDatasetAttrName, normalizeDatasetKey, normalizeEventType, normalizeProps, normalizeRpx, normalizeStyle, normalizeStyles, normalizeTabBarStyles, normalizeTarget, normalizeTitleColor, normalizeVaporProps, normalizeVaporStyle, onCreateVueApp, once, parseEventName, parseNVueDataset, parseQuery, parseUrl, passive, plusReady, removeLeadingSlash, resolveComponentInstance, resolveOwnerEl, resolveOwnerVm, sanitise, scrollTo, setUniElementPage, sortObject, stringifyQuery, updateElementStyle };

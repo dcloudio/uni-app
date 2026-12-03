@@ -4,9 +4,9 @@ var __publicField = (obj, key, value) => {
   __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
   return value;
 };
-import { getGlobal, UTS as UTS$1, UTSJSONObject, UTSValueIterable, UniError as UniError$1, once, UNI_STORAGE_LOCALE, I18N_JSON_DELIMITERS, Emitter, resolveComponentInstance, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, removeLeadingSlash, ON_SHOW, ON_HIDE, passive, initCustomDatasetOnce, resolveOwnerVm, resolveOwnerEl, ON_WXS_INVOKE_CALL_METHOD, ON_RESIZE, ON_APP_ENTER_FOREGROUND, ON_APP_ENTER_BACKGROUND, ON_PAGE_SCROLL, ON_REACH_BOTTOM, EventChannel, createRpx2Unit, defaultRpx2Unit, getUniElementPage, createUniDOMStringMap, parseQuery, NAVBAR_HEIGHT, ON_ERROR, callOptions, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, getLen, getCustomDataset, parseUrl, decodedQuery, stringifyQuery as stringifyQuery$1, ON_THEME_CHANGE, ON_REACH_BOTTOM_DISTANCE, normalizeTitleColor, setUniElementPage, ON_UNLOAD, SCHEME_RE, DATA_RE, debounce, WEB_INVOKE_APPSERVICE, ON_WEB_INVOKE_APP_SERVICE, ON_NAVIGATION_BAR_CHANGE, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_PULL_DOWN_REFRESH, LINEFEED, PRIMARY_COLOR, ON_LOAD, ON_READY, isUniLifecycleHook, UniLifecycleHooks, invokeCreateErrorHandler, invokeCreateVueAppHook, ON_HOST_THEME_CHANGE, OFF_HOST_THEME_CHANGE, OFF_THEME_CHANGE, updateElementStyle, addFont, scrollTo, formatDateTime, onCreateVueApp, RESPONSIVE_MIN_WIDTH } from "@dcloudio/uni-shared";
+import { getGlobal, UTS as UTS$1, UTSJSONObject, UTSValueIterable, UniError as UniError$1, once, UNI_STORAGE_LOCALE, I18N_JSON_DELIMITERS, Emitter, resolveComponentInstance, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, removeLeadingSlash, ON_SHOW, ON_HIDE, passive, initCustomDatasetOnce, resolveOwnerVm, resolveOwnerEl, ON_WXS_INVOKE_CALL_METHOD, ON_RESIZE, ON_APP_ENTER_FOREGROUND, ON_APP_ENTER_BACKGROUND, ON_PAGE_SCROLL, ON_REACH_BOTTOM, EventChannel, createRpx2Unit, defaultRpx2Unit, getUniElementPage, createUniDOMStringMap, parseQuery, NAVBAR_HEIGHT, ON_ERROR, callOptions, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, getLen, getCustomDataset, parseUrl, decodedQuery, stringifyQuery as stringifyQuery$1, ON_THEME_CHANGE, ON_REACH_BOTTOM_DISTANCE, normalizeTitleColor, setUniElementPage, ON_UNLOAD, SCHEME_RE, DATA_RE, createUniAppMethodWarningProxy, debounce, WEB_INVOKE_APPSERVICE, ON_WEB_INVOKE_APP_SERVICE, ON_NAVIGATION_BAR_CHANGE, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_PULL_DOWN_REFRESH, LINEFEED, PRIMARY_COLOR, ON_LOAD, ON_READY, isUniLifecycleHook, UniLifecycleHooks, invokeCreateErrorHandler, invokeCreateVueAppHook, ON_HOST_THEME_CHANGE, OFF_HOST_THEME_CHANGE, OFF_THEME_CHANGE, updateElementStyle, addFont, scrollTo, formatDateTime, onCreateVueApp, RESPONSIVE_MIN_WIDTH } from "@dcloudio/uni-shared";
 import { UTS as UTS2, UTSJSONObject as UTSJSONObject2, UTSValueIterable as UTSValueIterable2, UniError as UniError2, onCreateVueApp as onCreateVueApp2 } from "@dcloudio/uni-shared";
-import { withModifiers, createVNode, getCurrentInstance, warn, unref, ref, openBlock, createElementBlock, defineComponent, onMounted, provide, computed, watch, onUnmounted, inject, onBeforeUnmount, mergeProps, reactive, injectHook, isReactive, markRaw, watchEffect, nextTick, createElementVNode, toDisplayString, onBeforeMount, onServerPrefetch, onBeforeActivate, onBeforeDeactivate, createBlock, onActivated, normalizeStyle, Fragment, renderSlot, withCtx, renderList, withDirectives, vShow, shallowRef, isVNode, Comment, createTextVNode, h, normalizeClass, isInSSRComponentSetup, createCommentVNode, logError, createApp, Transition, effectScope, KeepAlive, resolveDynamicComponent } from "vue";
+import { withModifiers, createVNode, getCurrentInstance, ref, openBlock, createElementBlock, defineComponent, onMounted, provide, computed, watch, onUnmounted, inject, onBeforeUnmount, mergeProps, reactive, injectHook, isReactive, markRaw, watchEffect, nextTick, createElementVNode, toDisplayString, unref, onBeforeMount, onBeforeActivate, onBeforeDeactivate, createBlock, onActivated, normalizeStyle, Fragment, renderSlot, withCtx, renderList, withDirectives, vShow, shallowRef, isVNode, Comment, createTextVNode, h, normalizeClass, isInSSRComponentSetup, createCommentVNode, logError, createApp, Transition, effectScope, KeepAlive, resolveDynamicComponent } from "vue";
 import { isArray, isString, extend, remove, stringifyStyle, parseStringStyle, isPlainObject, isFunction, capitalize, camelize, hasOwn, isObject, toRawType, makeMap as makeMap$1, isPromise, invokeArrayFns as invokeArrayFns$1, hyphenate } from "@vue/shared";
 import { useRoute, isNavigationFailure, useRouter, createRouter, createWebHistory, createWebHashHistory, RouterView } from "vue-router";
 import { initVueI18n, isI18nStr, LOCALE_EN, LOCALE_ES, LOCALE_FR, LOCALE_ZH_HANS, LOCALE_ZH_HANT } from "@dcloudio/uni-i18n";
@@ -100,55 +100,6 @@ function normalizeMessages(module, keys, values) {
     return res;
   }, {});
 }
-const initI18nAppVmMsgsOnce = /* @__PURE__ */ once(() => {
-  const name = "uni.appVm.";
-  const keys = ["methodWarning"];
-  if (__UNI_FEATURE_I18N_EN__) {
-    useI18n().add(
-      LOCALE_EN,
-      normalizeMessages(name, keys, [
-        'Method "{methodName}" should not be called directly on UniApp. Use "{methodCall}" instead.'
-      ]),
-      false
-    );
-  }
-  if (__UNI_FEATURE_I18N_ES__) {
-    useI18n().add(
-      LOCALE_ES,
-      normalizeMessages(name, keys, [
-        'El método "{methodName}" no debe llamarse directamente en UniApp. Use "{methodCall}" en su lugar.'
-      ]),
-      false
-    );
-  }
-  if (__UNI_FEATURE_I18N_FR__) {
-    useI18n().add(
-      LOCALE_FR,
-      normalizeMessages(name, keys, [
-        'La méthode "{methodName}" ne doit pas être appelée directement sur UniApp. Utilisez "{methodCall}" à la place.'
-      ]),
-      false
-    );
-  }
-  if (__UNI_FEATURE_I18N_ZH_HANS__) {
-    useI18n().add(
-      LOCALE_ZH_HANS,
-      normalizeMessages(name, keys, [
-        "不应直接通过 UniApp 调用方法“{methodName}”，请改用“{methodCall}”。"
-      ]),
-      false
-    );
-  }
-  if (__UNI_FEATURE_I18N_ZH_HANT__) {
-    useI18n().add(
-      LOCALE_ZH_HANT,
-      normalizeMessages(name, keys, [
-        "不應直接透過 UniApp 呼叫方法「{methodName}」，請改用「{methodCall}」。"
-      ]),
-      false
-    );
-  }
-});
 const initI18nAsyncMsgsOnce = /* @__PURE__ */ once(() => {
   const name = "uni.async.";
   const keys = ["error"];
@@ -1364,148 +1315,6 @@ function isNormalDialogPageInstance(vm) {
 function isSystemDialogPageInstance(vm) {
   return vm.attrs["data-type"] === SYSTEM_DIALOG_TAG;
 }
-function warnUniAppVmMethod(methodName) {
-  initI18nAppVmMsgsOnce();
-  const methodCall = `getApp().vm?.${methodName}()`;
-  warn(
-    useI18n().t("uni.appVm.methodWarning", {
-      methodName,
-      methodCall
-    })
-  );
-}
-function createInitUniAppVmMethodWarnings() {
-  const VM_METHOD_WARNING_GETTER = Symbol.for(
-    "uni-app.vm-method-warning-getter"
-  );
-  const UNI_APP_METHODS = /* @__PURE__ */ new Set([
-    "$vm",
-    "globalData",
-    "getAndroidApplication",
-    "getHarmonyAbility",
-    "restart",
-    "vm"
-  ]);
-  function getMethodSources(vm) {
-    var _a;
-    const instance2 = vm.$;
-    if (instance2.exposed) {
-      return [instance2.exposed];
-    }
-    return [
-      instance2.ctx,
-      ((_a = instance2.setupState) == null ? void 0 : _a.__isScriptSetup) ? void 0 : instance2.setupState
-    ];
-  }
-  function getVmMethodNames(vm) {
-    const methodNames = /* @__PURE__ */ new Set();
-    getMethodSources(vm).forEach((source) => {
-      if (!source) {
-        return;
-      }
-      Object.getOwnPropertyNames(source).forEach((name) => {
-        const descriptor = Object.getOwnPropertyDescriptor(source, name);
-        if (typeof unref(descriptor == null ? void 0 : descriptor.value) === "function") {
-          methodNames.add(name);
-        }
-      });
-    });
-    return methodNames;
-  }
-  function createWarningGetter(methodName, getter) {
-    const warningGetter = function() {
-      warnUniAppVmMethod(methodName);
-      return Reflect.apply(getter, this, []);
-    };
-    Object.defineProperty(warningGetter, VM_METHOD_WARNING_GETTER, {
-      value: { methodName }
-    });
-    return warningGetter;
-  }
-  function findPropertyDescriptor(target, methodName) {
-    try {
-      let owner = target;
-      while (owner) {
-        const descriptor = Object.getOwnPropertyDescriptor(owner, methodName);
-        if (descriptor) {
-          return { descriptor, own: owner === target };
-        }
-        owner = Object.getPrototypeOf(owner);
-      }
-    } catch {
-      return;
-    }
-  }
-  function defineProperty(target, methodName, descriptor) {
-    try {
-      Object.defineProperty(target, methodName, descriptor);
-    } catch {
-    }
-  }
-  function wrapAccessor(uniApp, methodName, descriptor, own) {
-    var _a;
-    const getter = descriptor.get;
-    if (!getter || ((_a = getter[VM_METHOD_WARNING_GETTER]) == null ? void 0 : _a.methodName) === methodName || own && !descriptor.configurable) {
-      return;
-    }
-    defineProperty(uniApp, methodName, {
-      configurable: own ? descriptor.configurable : true,
-      enumerable: descriptor.enumerable,
-      get: createWarningGetter(methodName, getter),
-      set: descriptor.set
-    });
-  }
-  function wrapDataProperty(uniApp, methodName, value, descriptor, own = false) {
-    if (own && !(descriptor == null ? void 0 : descriptor.configurable)) {
-      return;
-    }
-    let currentValue = value;
-    defineProperty(uniApp, methodName, {
-      configurable: own ? descriptor == null ? void 0 : descriptor.configurable : true,
-      enumerable: (descriptor == null ? void 0 : descriptor.enumerable) ?? false,
-      get: createWarningGetter(methodName, () => currentValue),
-      set: (descriptor == null ? void 0 : descriptor.writable) === false ? void 0 : (value2) => {
-        currentValue = value2;
-      }
-    });
-  }
-  function wrapUniAppMethod(uniApp, methodName, wrapMissingProperty = false) {
-    if (UNI_APP_METHODS.has(methodName)) {
-      return;
-    }
-    const property = findPropertyDescriptor(uniApp, methodName);
-    if (property) {
-      const { descriptor, own } = property;
-      if (descriptor.get) {
-        wrapAccessor(uniApp, methodName, descriptor, own);
-      } else if (typeof descriptor.value === "function") {
-        wrapDataProperty(uniApp, methodName, descriptor.value, descriptor, own);
-      }
-      return;
-    }
-    let method;
-    try {
-      method = uniApp[methodName];
-    } catch {
-      return;
-    }
-    if (typeof method === "function" || wrapMissingProperty) {
-      wrapDataProperty(uniApp, methodName, method);
-    }
-  }
-  return function initUniAppVmMethodWarnings2(uniApp) {
-    if (!uniApp.vm) {
-      return /* @__PURE__ */ new Set();
-    }
-    const methodNames = getVmMethodNames(uniApp.vm);
-    UNI_APP_METHODS.forEach((methodName) => methodNames.delete(methodName));
-    methodNames.forEach((methodName) => {
-      wrapUniAppMethod(uniApp, methodName, false);
-    });
-    return methodNames;
-  };
-}
-const initUniAppVmMethodWarnings = process.env.NODE_ENV !== "production" ? createInitUniAppVmMethodWarnings() : () => /* @__PURE__ */ new Set();
 const LONGPRESS_TIMEOUT = 350;
 const LONGPRESS_THRESHOLD = 10;
 const passiveOptions$4 = /* @__PURE__ */ passive(true);
@@ -3059,7 +2868,7 @@ const index$p = /* @__PURE__ */ defineBuiltInComponent({
           "uni-checkbox-input-disabled": props2.disabled
         }],
         "style": checkboxStyle.value
-      }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.disabled ? "currentColor" : props2.foreColor || props2.iconColor || props2.color, 22) : ""], 6), slots.default && slots.default()], 4)], 16, ["id", "onClick"]);
+      }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.disabled ? "" : props2.foreColor || props2.iconColor || props2.color, 22) : ""], 6), slots.default && slots.default()], 4)], 16, ["id", "onClick"]);
     };
   }
 });
@@ -9971,7 +9780,6 @@ const _sfc_main$a = /* @__PURE__ */ defineComponent({
 });
 let appVm;
 let $uniApp;
-let uniAppVmMethodNames = /* @__PURE__ */ new Set();
 {
   class UniAppImpl {
     get vm() {
@@ -9991,15 +9799,7 @@ let uniAppVmMethodNames = /* @__PURE__ */ new Set();
     }
   }
   const uniApp = new UniAppImpl();
-  $uniApp = process.env.NODE_ENV !== "production" ? new Proxy(uniApp, {
-    get(target, key, receiver) {
-      const value = Reflect.get(target, key, receiver);
-      if (typeof key === "string" && value === void 0 && uniAppVmMethodNames.has(key)) {
-        warnUniAppVmMethod(key);
-      }
-      return value;
-    }
-  }) : uniApp;
+  $uniApp = process.env.NODE_ENV !== "production" ? createUniAppMethodWarningProxy(uniApp) : uniApp;
 }
 function getApp$1() {
   {
@@ -10008,13 +9808,6 @@ function getApp$1() {
 }
 function initApp$1(vm) {
   appVm = vm;
-  if (process.env.NODE_ENV !== "production") {
-    const initVmMethodWarnings = () => {
-      uniAppVmMethodNames = initUniAppVmMethodWarnings($uniApp);
-    };
-    onBeforeMount(initVmMethodWarnings);
-    onServerPrefetch(initVmMethodWarnings);
-  }
   Object.defineProperty(appVm.$.ctx, "$children", {
     get() {
       return getCurrentBasePages().map((page) => page.$vm);
@@ -16826,7 +16619,7 @@ const indexX$3 = /* @__PURE__ */ defineBuiltInComponent({
       const hoverStyle = hoverBorderColor ? {
         "--HOVER-BD-COLOR": hoverBorderColor
       } : void 0;
-      const iconColor = props2.foreColor || props2.iconColor || "currentColor";
+      const iconColor = props2.foreColor || props2.iconColor;
       return createVNode("uni-radio", mergeProps(booleanAttrs, {
         "onClick": _onClick,
         "ref": rootRef,
@@ -16839,7 +16632,7 @@ const indexX$3 = /* @__PURE__ */ defineBuiltInComponent({
           "uni-radio-input-disabled": props2.disabled
         }],
         "style": radioStyle
-      }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.disabled ? "currentColor" : iconColor, 18) : ""], 6), slots.default && slots.default()], 16, ["onClick", "id"]);
+      }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.disabled ? "" : iconColor, 18) : ""], 6), slots.default && slots.default()], 16, ["onClick", "id"]);
     };
   }
 });
@@ -18143,6 +17936,9 @@ const props$e = {
     type: [Number, String],
     default: 0
   },
+  modelValue: {
+    type: [Number, String]
+  },
   step: {
     type: [Number, String],
     default: 1
@@ -18187,7 +17983,7 @@ const props$e = {
   }
 };
 const getValuePercentage = (value, min, max) => {
-  return 100 * (value - min) / (max - min) + "%";
+  return max > min ? 100 * (value - min) / (max - min) + "%" : "0%";
 };
 class UniSliderElement extends UniElement2 {
   constructor() {
@@ -18206,7 +18002,7 @@ class UniSliderElement extends UniElement2 {
   }
   set value(value) {
     this.htmlSlider.value = value.toString();
-    this.updateValue(value);
+    this.updateValue(this.value);
   }
   reset() {
     this.value = this._initialValue;
@@ -18228,7 +18024,7 @@ class UniSliderElement extends UniElement2 {
 const indexX$2 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Slider",
   props: props$e,
-  emits: ["changing", "change"],
+  emits: ["changing", "change", "update:modelValue", "update:value"],
   rootElement: {
     name: "uni-slider",
     class: UniSliderElement
@@ -18239,18 +18035,29 @@ const indexX$2 = /* @__PURE__ */ defineBuiltInComponent({
     const sliderRef = ref(null);
     const sliderValueRef = ref(null);
     let uniSliderElement;
-    watch(() => props2.value, (val) => {
-      uniSliderElement.value = Number(val);
+    const propValue = computed(() => props2.modelValue ?? props2.value);
+    let lastValue = Number(propValue.value);
+    watch(propValue, (val) => {
+      lastValue = Number(val);
+      if (uniSliderElement)
+        uniSliderElement.value = lastValue;
     });
     const trigger = useCustomEvent(sliderRef, emit2);
+    const updateModelValue = (value) => {
+      if (value === lastValue)
+        return;
+      lastValue = value;
+      emit2("update:modelValue", value);
+      emit2("update:value", value);
+    };
     const state2 = useSliderState(props2);
     const {
       _onInput,
       _onChange
-    } = useSliderLoader(props2, sliderRef, trigger);
+    } = useSliderLoader(props2, sliderRef, trigger, updateModelValue);
     onMounted(() => {
       uniSliderElement = sliderRef.value;
-      uniSliderElement._initialValue = props2.value;
+      uniSliderElement._initialValue = Number(propValue.value);
       uniSliderElement.init();
       uniSliderElement.attachVmProps(props2);
     });
@@ -18265,7 +18072,9 @@ const indexX$2 = /* @__PURE__ */ defineBuiltInComponent({
       return createVNode("uni-slider", {
         "ref": sliderRef
       }, [createVNode("div", {
-        "class": "uni-slider-wrapper"
+        "class": ["uni-slider-wrapper", {
+          "uni-slider-disabled": props2.disabled
+        }]
       }, [createVNode("div", {
         "class": "uni-slider-input"
       }, [createVNode("div", {
@@ -18286,38 +18095,19 @@ const indexX$2 = /* @__PURE__ */ defineBuiltInComponent({
         "min": props2.min,
         "max": props2.max,
         "step": props2.step,
-        "value": props2.value,
+        "value": propValue.value,
+        "disabled": !!props2.disabled,
         "onInput": withWebEvent(_onInput),
         "onChange": withWebEvent(_onChange)
-      }, null, 40, ["min", "max", "step", "value", "onInput", "onChange"])]), withDirectives(createVNode("span", {
+      }, null, 40, ["min", "max", "step", "value", "disabled", "onInput", "onChange"])]), withDirectives(createVNode("span", {
         "ref": sliderValueRef,
         "style": setValueStyle(),
         "class": "uni-slider-value"
-      }, null, 4), [[vShow, props2.showValue]])])], 512);
+      }, null, 4), [[vShow, props2.showValue]])], 2)], 512);
     };
   }
 });
 function useSliderState(props2) {
-  const _getBgColor = () => {
-    const backgroundColor = props2.backgroundColor;
-    const color = props2.color;
-    if (backgroundColor && backgroundColor !== "#e9e9e9") {
-      return backgroundColor;
-    }
-    if (color && color !== "#007aff")
-      return color;
-    return backgroundColor || color;
-  };
-  const _getActiveColor = () => {
-    const activeColor = props2.activeBackgroundColor || props2.activeColor;
-    const selectedColor = props2.selectedColor;
-    if (activeColor && activeColor !== "#007aff")
-      return activeColor;
-    if (selectedColor && selectedColor !== "#e9e9e9") {
-      return selectedColor;
-    }
-    return activeColor || selectedColor;
-  };
   const _getBlockColor = () => {
     return props2.foreColor || props2.blockColor;
   };
@@ -18326,8 +18116,8 @@ function useSliderState(props2) {
     return blockSize + "px";
   };
   return {
-    setTrackBgColor: () => createBackgroundColorStyle(_getBgColor()),
-    setActiveColor: () => createBackgroundColorStyle(_getActiveColor()),
+    setTrackBgColor: () => createBackgroundColorStyle(props2.backgroundColor || props2.color),
+    setActiveColor: () => createBackgroundColorStyle(props2.activeBackgroundColor || props2.activeColor || props2.selectedColor),
     thumbTrackStyle: () => ({
       marginRight: _getBlockSizeString()
     }),
@@ -18340,13 +18130,14 @@ function useSliderState(props2) {
     } : void 0
   };
 }
-function useSliderLoader(props2, sliderRef, trigger) {
+function useSliderLoader(props2, sliderRef, trigger, updateModelValue) {
   const _onInput = (event) => {
     if (props2.disabled) {
       return;
     }
     const valueNumber = Number(event.target.value);
     sliderRef.value.updateValue(valueNumber);
+    updateModelValue(valueNumber);
     trigger("changing", event, {
       value: valueNumber
     });
@@ -18357,6 +18148,7 @@ function useSliderLoader(props2, sliderRef, trigger) {
     }
     const valueNumber = Number(event.target.value);
     sliderRef.value.updateValue(valueNumber);
+    updateModelValue(valueNumber);
     trigger("change", event, {
       value: valueNumber
     });
@@ -18366,6 +18158,7 @@ function useSliderLoader(props2, sliderRef, trigger) {
     const field = {
       reset: () => {
         sliderRef.value.reset();
+        updateModelValue(sliderRef.value.value);
       },
       submit: () => {
         const data = ["", null];
@@ -19322,7 +19115,7 @@ const indexX$1 = /* @__PURE__ */ defineBuiltInComponent({
         "style": thumbStyle
       }, null, 6)], 6), [[vShow, type === "switch"]]), withDirectives(createVNode("div", {
         "class": "uni-checkbox-input"
-      }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.foreColor || props2.color || "currentColor", 22) : ""], 512), [[vShow, type === "checkbox"]])])], 16, ["id", "onClick"]);
+      }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.foreColor || props2.color, 22) : ""], 512), [[vShow, type === "checkbox"]])])], 16, ["id", "onClick"]);
     };
   }
 });
@@ -21690,18 +21483,10 @@ function useControls(props2, videoState, containerRef, gesture, seek, seeking) {
     controlsVisible
   });
   function clickProgress(event) {
-    const $progress = progressRef.value;
-    let element = event.target;
-    let x = event.offsetX;
-    while (element && element !== $progress) {
-      x += element.offsetLeft;
-      element = element.parentNode;
-    }
-    const w = $progress.offsetWidth;
-    let progress = 0;
-    if (x >= 0 && x <= w) {
-      progress = x / w;
-      seek(videoState.currentDuration * progress);
+    const rect = progressRef.value.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    if (rect.width > 0 && x >= 0 && x <= rect.width) {
+      seek(videoState.currentDuration * x / rect.width);
     }
   }
   function toggleControls() {
@@ -21816,7 +21601,7 @@ function useControls(props2, videoState, containerRef, gesture, seek, seeking) {
       }
     }
     function start(toucher, fromVideo = false) {
-      const rect = (fromVideo ? container : ball.parentElement).getBoundingClientRect();
+      const rect = (fromVideo ? container : progress).getBoundingClientRect();
       trackWidth = rect.width;
       if (!trackWidth)
         return false;
@@ -22282,11 +22067,13 @@ function useVideoComponent(props2, {
         "onWebkitendfullscreen": () => emitFullscreenChange(false),
         "onX5videoexitfullscreen": () => emitFullscreenChange(false)
       }), null, 16, ["muted", "loop", "src", "poster", "autoplay", "webkit-playsinline", "playsinline", "onDurationchange", "onLoadedmetadata", "onProgress", "onWaiting", "onError", "onPlay", "onPause", "onEnded", "onTimeupdate", "onWebkitbeginfullscreen", "onX5videoenterfullscreen", "onWebkitendfullscreen", "onX5videoexitfullscreen"]), withDirectives(createVNode("div", {
-        "class": "uni-video-bar uni-video-bar-full",
+        "class": {
+          "uni-video-bar": true,
+          "uni-video-bar-full": true,
+          "uni-video-bar-no-progress": !props2.showProgress
+        },
         "onClick": withModifiers(() => {
         }, ["stop"])
-      }, [createVNode("div", {
-        "class": "uni-video-controls"
       }, [withDirectives(createVNode("div", {
         "class": {
           "uni-video-icon": true,
@@ -22299,25 +22086,17 @@ function useVideoComponent(props2, {
         "class": "uni-video-current-time"
       }, [formatTime(videoState.currentTime)], 512), [[vShow, props2.showProgress]]), withDirectives(createVNode("div", {
         "ref": progressRef,
-        "class": "uni-video-progress-container",
-        "onClick": withModifiers(clickProgress, ["stop"])
-      }, [createVNode("div", {
         "class": {
           "uni-video-progress": true,
           "uni-video-progress-progressing": progressing.value
-        }
+        },
+        "style": {
+          // 伪元素绘制播放和缓冲进度，圆点保留独立的拖动区域。
+          "--uni-video-progress": videoState.progress + "%",
+          "--uni-video-buffered": videoState.buffered + "%"
+        },
+        "onClick": withModifiers(clickProgress, ["stop"])
       }, [createVNode("div", {
-        "style": {
-          width: videoState.buffered - videoState.progress + "%",
-          left: videoState.progress + "%"
-        },
-        "class": "uni-video-progress-buffered"
-      }, null, 4), createVNode("div", {
-        "style": {
-          width: videoState.progress + "%"
-        },
-        "class": "uni-video-progress-played"
-      }, null, 4), createVNode("div", {
         "ref": ballRef,
         "style": {
           left: videoState.progress + "%"
@@ -22328,11 +22107,9 @@ function useVideoComponent(props2, {
           "uni-video-ball": true,
           "uni-video-ball-progressing": progressing.value
         }
-      }, [createVNode("div", {
-        "class": "uni-video-inner"
-      }, null)], 14, ["onClick"])], 2)], 8, ["onClick"]), [[vShow, props2.showProgress]]), withDirectives(createVNode("div", {
+      }, null, 14, ["onClick"])], 14, ["onClick"]), [[vShow, props2.showProgress]]), withDirectives(createVNode("div", {
         "class": "uni-video-duration"
-      }, [formatTime(videoState.currentDuration)], 512), [[vShow, props2.showProgress]])]), withDirectives(createVNode("div", {
+      }, [formatTime(videoState.currentDuration)], 512), [[vShow, props2.showProgress]]), withDirectives(createVNode("div", {
         "class": {
           "uni-video-icon": true,
           "uni-video-danmu-button": true,
@@ -22346,7 +22123,7 @@ function useVideoComponent(props2, {
           "uni-video-type-fullscreen": fullscreenState.fullscreen
         },
         "onClick": withModifiers(() => toggleFullscreen(!fullscreenState.fullscreen), ["stop"])
-      }, null, 10, ["onClick"]), [[vShow, props2.showFullscreenBtn]])], 8, ["onClick"]), [[vShow, controlsState.controlsShow]]), withDirectives(createVNode("div", {
+      }, null, 10, ["onClick"]), [[vShow, props2.showFullscreenBtn]])], 10, ["onClick"]), [[vShow, controlsState.controlsShow]]), withDirectives(createVNode("div", {
         "ref": danmuRef,
         "style": "z-index: 0;",
         "class": "uni-video-danmu"
@@ -22354,38 +22131,29 @@ function useVideoComponent(props2, {
         "class": "uni-video-cover",
         "onClick": withModifiers(() => {
         }, ["stop"])
-      }, [createVNode("div", {
+      }, null, 8, ["onClick"]), controlsState.centerPlayBtnShow && createVNode("div", {
         "class": "uni-video-cover-play-button uni-video-icon",
         "onClick": withModifiers(play, ["stop"])
-      }, null, 8, ["onClick"])], 8, ["onClick"]), createVNode("div", {
-        "class": "uni-video-loading"
-      }, [gestureState.gestureType === "volume" ? createVNode("div", {
+      }, null, 8, ["onClick"]), gestureState.gestureType === "volume" ? createVNode("div", {
         "class": {
           "uni-video-toast-container": true,
           "uni-video-toast-container-thin": gestureState.toastThin
-        },
-        "style": {
-          marginTop: `5px`
         }
-      }, [!gestureState.toastThin && gestureState.volumeNew > 0 && gestureState.gestureType === "volume" ? createVNode("text", {
+      }, [!gestureState.toastThin && createVNode("span", {
         "class": "uni-video-icon uni-video-toast-icon"
-      }, [""]) : !gestureState.toastThin && createVNode("text", {
-        "class": "uni-video-icon uni-video-toast-icon"
-      }, [""]), createVNode("div", {
+      }, [gestureState.volumeNew > 0 ? "" : ""]), createVNode("div", {
         "class": "uni-video-toast-draw",
         "style": {
           width: `${gestureState.volumeNew * 100}%`
         }
-      }, null)], 2) : null]), createVNode("div", {
+      }, null)], 2) : null, createVNode("div", {
         "class": {
           "uni-video-toast": true,
           "uni-video-toast-progress": progressing.value
         }
-      }, [createVNode("div", {
-        "class": "uni-video-toast-title"
       }, [createVNode("span", {
         "class": "uni-video-toast-title-current-time"
-      }, [formatTime(gestureState.currentTimeNew)]), " / ", formatTime(videoState.currentDuration)])], 2), createVNode("div", {
+      }, [formatTime(gestureState.currentTimeNew)]), " / ", formatTime(videoState.currentDuration)], 2), createVNode("div", {
         "class": "uni-video-slots"
       }, [slots.default && slots.default()])], 42, ["onTouchstart", "onTouchend", "onTouchcancel", "onTouchmove", "onFullscreenchange", "onWebkitfullscreenchange"]);
     }

@@ -251,18 +251,24 @@ export async function runSwiftDev(
       }
     )
 
-    const { code, msg } = await compilerServer.compile({
-      projectPath,
-      isCli,
-      type: is_uni_modules ? 1 : 2,
-      pluginName: id,
-      utsPath: resolveCompilerUTSPath(inputDir, is_uni_modules),
-      swiftPath: resolveCompilerSwiftPath(outputDir, is_uni_modules),
-    })
+    // 原生编译抛错时也保留混编文件依赖，修正后可触发热更新。
     result.deps = [...(result.deps || []), ...srcFiles]
-    result.code = code
-    result.msg = msg
-    result.changed = [swiftFile]
+    try {
+      const { code, msg } = await compilerServer.compile({
+        projectPath,
+        isCli,
+        type: is_uni_modules ? 1 : 2,
+        pluginName: id,
+        utsPath: resolveCompilerUTSPath(inputDir, is_uni_modules),
+        swiftPath: resolveCompilerSwiftPath(outputDir, is_uni_modules),
+      })
+      result.code = code
+      result.msg = msg
+      result.changed = [swiftFile]
+    } catch (error) {
+      result.code = 1
+      result.msg = error instanceof Error ? error.message : String(error)
+    }
   }
   return result
 }

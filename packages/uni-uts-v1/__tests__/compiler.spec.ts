@@ -65,11 +65,34 @@ describe('compiler', () => {
 
 describe('云打包 UTS 插件 sourcemap', () => {
   test.each([
-    ['app-android', 'kotlin', 'kt', 'release', createUniXKotlinCompiler],
-    ['app-ios', 'swift', 'swift', 'debug', createUniXSwiftCompiler],
+    [
+      'uni-app',
+      'app-android',
+      'kotlin',
+      'kt',
+      undefined,
+      createUniXKotlinCompiler,
+    ],
+    [
+      'uni-app x',
+      'app-android',
+      'kotlin',
+      'kt',
+      'release',
+      createUniXKotlinCompiler,
+    ],
+    [
+      'uni-app x',
+      'app-ios',
+      'swift',
+      'swift',
+      'debug',
+      createUniXSwiftCompiler,
+    ],
   ] as const)(
-    '%s 关闭发行映射时仍能还原源码',
-    async (platform, target, ext, packType, createCompiler) => {
+    '%s %s 关闭发行映射时仍能还原源码',
+    async (projectType, platform, target, ext, packType, createCompiler) => {
+      const isX = projectType === 'uni-app x'
       const originalEnv = process.env
       const root = fs.mkdtempSync(resolve(tmpdir(), 'uts [云打包]-'))
       const inputDir = resolve(root, 'src')
@@ -84,9 +107,8 @@ describe('云打包 UTS 插件 sourcemap', () => {
       process.env = {
         ...originalEnv,
         NODE_ENV: 'production',
-        UNI_APP_PACK_TYPE: packType,
         UNI_APP_SOURCEMAP: 'false',
-        UNI_APP_X: 'true',
+        UNI_APP_X: isX ? 'true' : 'false',
         UNI_APP_X_TSC: 'true',
         UNI_APP_X_TSC_DIR: resolve(root, '.tsc'),
         UNI_APP_X_TSC_CACHE_DIR: resolve(root, 'cache'),
@@ -95,6 +117,13 @@ describe('云打包 UTS 插件 sourcemap', () => {
         UNI_OUTPUT_DIR: outputDir,
         UNI_PLATFORM: 'app',
         UNI_UTS_PLATFORM: platform,
+      }
+      if (packType) {
+        process.env.UNI_APP_PACK_TYPE = packType
+      } else {
+        delete process.env.UNI_APP_PACK_TYPE
+        process.env.RUN_BY_HBUILDERX = 'true'
+        process.env.UNI_HBUILDERX_PLUGINS = root
       }
       delete process.env.UNI_APP_PRODUCTION_TYPE
       delete process.env.UNI_COMPILE_TARGET
@@ -112,7 +141,7 @@ describe('云打包 UTS 插件 sourcemap', () => {
           preprocessor: async (content) => content,
         })
         const result = await compile(pluginDir, {
-          isX: true,
+          isX,
           isPlugin: true,
           isSingleThread: true,
           sourceMap: false,

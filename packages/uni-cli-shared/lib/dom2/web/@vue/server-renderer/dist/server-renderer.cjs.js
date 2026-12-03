@@ -1,5 +1,5 @@
 /**
-  * @vue/server-renderer v3.6.0-rc.16
+  * @vue/server-renderer v3.6.0-rc.17
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -45,6 +45,17 @@ let _dcloudio_uni_shared = require("@dcloudio/uni-shared");
 let _vue_compiler_ssr = require("@vue/compiler-ssr");
 //#region packages/server-renderer/src/helpers/ssrRenderAttrs.ts
 const shouldIgnoreProp = /*@__PURE__*/ (0, _vue_shared.makeMap)(`,key,ref,innerHTML,textContent,ref_key,ref_for`);
+function ssrRenderTextAttrs(props, lines, style) {
+	let attrs = "";
+	if (props) {
+		const { style: ownStyle, ...rest } = props;
+		style = ownStyle;
+		attrs = ssrRenderAttrs(rest);
+	}
+	const css = ssrRenderStyle(style);
+	if (typeof lines === "number" && Number.isInteger(lines) && lines > 0) return attrs + ` uni-text-max-lines style="--uni-text-max-lines:${lines};${css}"`;
+	return style == null ? attrs : attrs + ` style="${css}"`;
+}
 function ssrRenderAttrs(props, tag) {
 	let ret = "";
 	for (let key in props) {
@@ -95,20 +106,42 @@ function ssrResetCssVars(raw) {
 //#region packages/server-renderer/src/helpers/ssrRenderSlot.ts
 const { ensureValidVNode, rawVaporSlotKey: rawVaporSlotKey$1 } = _vue_runtime_dom.ssrUtils;
 let vaporSlots = 0;
+let bare = null;
 function ssrRenderSlot(slots, slotName, slotProps, fallbackRenderFn, push, parentComponent, slotScopeId, textMode = false) {
 	ssrRenderSlotInner(slots, slotName, slotProps, fallbackRenderFn, push, parentComponent, slotScopeId, void 0, void 0, textMode);
 }
 function ssrRenderSlotInner(slots, slotName, slotProps, fallbackRenderFn, push, parentComponent, slotScopeId, transition, slotAttrs, textMode = false) {
 	const slotFn = slots[slotName];
-	let fallback = false;
 	if (slotFn) {
-		if (slotFn[rawVaporSlotKey$1]) vaporSlots++;
+		let bareSlot = false;
+		let firstIn = null;
+		if (slotFn[rawVaporSlotKey$1]) {
+			vaporSlots++;
+			if (bare && bare.push === push && !bare.buffer.length) firstIn = bare;
+			bareSlot = !!transition || !!firstIn;
+			transition = false;
+		}
 		const before = vaporSlots;
 		const slotBuffer = [];
 		const bufferedPush = (item) => {
 			slotBuffer.push(item);
 		};
-		const ret = slotFn(slotProps || {}, bufferedPush, parentComponent, slotScopeId ? " " + slotScopeId : "", slotAttrs);
+		const prevBare = bare;
+		const outlet = bare = transition ? {
+			push: bufferedPush,
+			buffer: slotBuffer,
+			vapor: false,
+			fallback: !!fallbackRenderFn
+		} : null;
+		const compiledSlot = slotFn;
+		const prev = compiledSlot._d;
+		if (compiledSlot._c) compiledSlot._d = false;
+		let ret;
+		try {
+			ret = slotFn(slotProps || {}, bufferedPush, parentComponent, slotScopeId ? " " + slotScopeId : "", slotAttrs, textMode);
+		} finally {
+			if (compiledSlot._c) compiledSlot._d = prev;
+		}
 		let vnodes;
 		if ((0, _vue_shared.isArray)(ret)) {
 			vnodes = ensureValidVNode(ret);
@@ -117,12 +150,9 @@ function ssrRenderSlotInner(slots, slotName, slotProps, fallbackRenderFn, push, 
 				vnodes = void 0;
 			}
 		}
-		if (textMode && canNormalizeTextSlotBuffer(slotBuffer)) for (let i = 0; i < slotBuffer.length; i++) slotBuffer[i] = (0, _vue_shared.normalizeUniText)(slotBuffer[i]);
+		bare = prevBare;
 		if (vnodes !== void 0) {
-			if (!transition) {
-				fallback = !vnodes && !!fallbackRenderFn;
-				push(fallback ? `<!--(-->` : `<!--[-->`);
-			}
+			if (!transition) push(!vnodes && fallbackRenderFn ? `<!--[!-->` : `<!--[-->`);
 			if (vnodes) renderVNodeChildren(push, vnodes, parentComponent, slotScopeId);
 			else if (fallbackRenderFn) fallbackRenderFn();
 			else if (transition) push(`<!---->`);
@@ -134,18 +164,20 @@ function ssrRenderSlotInner(slots, slotName, slotProps, fallbackRenderFn, push, 
 				isEmptySlot = false;
 				break;
 			}
-			if (!transition) {
-				fallback = isEmptySlot && !!fallbackRenderFn;
-				push(fallback ? `<!--(-->` : `<!--[-->`);
+			if (bareSlot && (!isEmptySlot || !fallbackRenderFn && !(firstIn && firstIn.fallback)) && opensRange(slotBuffer) === false) {
+				for (let i = 0; i < slotBuffer.length; i++) push(slotBuffer[i]);
+				return;
 			}
+			if (firstIn) firstIn.vapor = true;
+			if (!transition) push(isEmptySlot && fallbackRenderFn ? `<!--[!-->` : `<!--[-->`);
 			if (isEmptySlot) {
 				if (fallbackRenderFn) fallbackRenderFn();
 			} else {
 				let start = 0;
 				let end = slotBuffer.length;
-				if (transition) {
+				if (transition && !outlet.vapor) {
 					const first = slotBuffer[0];
-					if ((first === "<!--[-->" || first === "<!--(-->") && slotBuffer[end - 1] === (first === "<!--(-->" ? "<!--)-->" : "<!--]-->")) {
+					if ((first === "<!--[-->" || first === "<!--[!-->") && slotBuffer[end - 1] === "<!--]-->" && spansBuffer(slotBuffer)) {
 						start++;
 						end--;
 					}
@@ -155,24 +187,50 @@ function ssrRenderSlotInner(slots, slotName, slotProps, fallbackRenderFn, push, 
 			}
 		}
 	} else {
-		if (!transition) {
-			fallback = !!fallbackRenderFn;
-			push(fallback ? `<!--(-->` : `<!--[-->`);
-		}
+		if (!transition) push(fallbackRenderFn ? `<!--[!-->` : `<!--[-->`);
 		if (fallbackRenderFn) fallbackRenderFn();
 		else if (transition) push(`<!---->`);
 	}
-	if (!transition) push(fallback ? `<!--)-->` : `<!--]-->`);
+	if (!transition) push(`<!--]-->`);
 }
-function canNormalizeTextSlotBuffer(buffer) {
-	return buffer.length > 0 && buffer.every((item) => typeof item === "string" && !/<\/?[A-Za-z][^>]*>/.test(item));
+function opensRange(buffer) {
+	for (let i = 0; i < buffer.length; i++) {
+		const item = buffer[i];
+		if ((0, _vue_shared.isArray)(item)) {
+			const opens = opensRange(item);
+			if (opens !== void 0) return opens;
+		} else if (typeof item !== "string") return true;
+		else if (item) {
+			const match = leadingCommentRE.exec(item);
+			return !!match && (0, _vue_shared.isHydrationRangeStart)(match[1]);
+		}
+	}
 }
+const leadingCommentRE = /^<!--([^]*?)-->/;
 const commentTestRE = /^<!--[\s\S]*-->$/;
 const commentRE = /<!--[^]*?-->/gm;
 function isComment(item) {
 	if (typeof item !== "string" || !commentTestRE.test(item)) return false;
 	if (item.length <= 8) return true;
+	if (item.includes("<!--teleport start")) return false;
 	return !item.replace(commentRE, "").trim();
+}
+function spansBuffer(buffer) {
+	let depth = 0;
+	const last = buffer.length - 1;
+	for (let i = 0; i < last; i++) {
+		const item = buffer[i];
+		if (typeof item === "string") {
+			let match;
+			commentRE.lastIndex = 0;
+			while (match = commentRE.exec(item)) {
+				const data = match[0].slice(4, -3);
+				if ((0, _vue_shared.isHydrationRangeStart)(data)) depth++;
+				else if (data === "]" && !--depth) return false;
+			}
+		}
+	}
+	return true;
 }
 //#endregion
 //#region packages/server-renderer/src/helpers/ssrRenderComponent.ts
@@ -298,6 +356,7 @@ var internal_exports = /* @__PURE__ */ __exportAll({
 	ssrRenderStyle: () => ssrRenderStyle,
 	ssrRenderSuspense: () => ssrRenderSuspense,
 	ssrRenderTeleport: () => ssrRenderTeleport,
+	ssrRenderTextAttrs: () => ssrRenderTextAttrs,
 	ssrRenderVNode: () => renderVNode
 });
 //#endregion
@@ -338,7 +397,7 @@ function ssrCompile(template, instance) {
 }
 //#endregion
 //#region packages/server-renderer/src/render.ts
-const { createComponentInstance, setCurrentRenderingInstance, setupComponent, renderComponentRoot, isVNode: isVNode$2, normalizeVNode, pushWarningContext, popWarningContext, VaporSlot, rawVaporSlotKey, invokeSlotFallback, filterSingleRoot, setDeferElementSlots } = _vue_runtime_dom.ssrUtils;
+const { createComponentInstance, setCurrentRenderingInstance, setupComponent, renderComponentRoot, isVNode: isVNode$2, normalizeVNode, pushWarningContext, popWarningContext, VaporSlot, rawVaporSlotKey, invokeSlotFallback, filterSingleRoot, setBlockTrackingState, setDeferElementSlots } = _vue_runtime_dom.ssrUtils;
 function renderRoot(instance) {
 	const prev = setDeferElementSlots(true);
 	try {
@@ -421,8 +480,8 @@ function renderComponentVNode(vnode, parentComponent = null, slotScopeId) {
 		for (const name in slots) {
 			const slot = slots[name];
 			if ((0, _vue_shared.isFunction)(slot) && !slot[rawVaporSlotKey]) {
-				const wrapped = (props, push, parent, scopeId) => {
-					if (push) return slot(props, push, parent, scopeId);
+				const wrapped = (props, push, parent, scopeId, slotAttrs, textMode) => {
+					if (push) return slot(props, push, parent, scopeId, slotAttrs, textMode);
 					const vnode = (0, _vue_runtime_dom.renderSlot)({ [name]: slot }, name, props);
 					if (vnode.type === _vue_runtime_dom.Fragment) return vnode.children;
 					const vs = vnode.vs;
@@ -466,8 +525,18 @@ function renderComponentVNode(vnode, parentComponent = null, slotScopeId) {
 }
 function renderComponentSubTree(instance, slotScopeId) {
 	pushWarningContext(instance.vnode);
-	const comp = instance.type;
 	const { getBuffer, push } = createBuffer();
+	const prev = setBlockTrackingState(1);
+	try {
+		renderComponentContent(instance, push, slotScopeId);
+	} finally {
+		setBlockTrackingState(prev);
+		popWarningContext();
+	}
+	return getBuffer();
+}
+function renderComponentContent(instance, push, slotScopeId) {
+	const comp = instance.type;
 	if ((0, _vue_shared.isFunction)(comp)) {
 		let root = renderRoot(instance);
 		if (!comp.props) {
@@ -514,8 +583,6 @@ function renderComponentSubTree(instance, slotScopeId) {
 			push(`<!---->`);
 		}
 	}
-	popWarningContext();
-	return getBuffer();
 }
 function renderVNode(push, vnode, parentComponent, slotScopeId) {
 	const { type, shapeFlag, children, dirs, props } = vnode;
@@ -537,10 +604,9 @@ function renderVNode(push, vnode, parentComponent, slotScopeId) {
 				renderVaporOutlet(push, (_, push) => renderVNodeChildren(push, children, parentComponent, slotScopeId), null, outlet, parentComponent, slotScopeId);
 				break;
 			}
-			const isFallback = shapeFlag & 1024;
-			push(isFallback ? `<!--(-->` : `<!--[-->`);
+			push(shapeFlag & 1024 ? `<!--[!-->` : `<!--[-->`);
 			renderVNodeChildren(push, children, parentComponent, slotScopeId);
-			push(isFallback ? `<!--)-->` : `<!--]-->`);
+			push(`<!--]-->`);
 			break;
 		}
 		case VaporSlot: {
@@ -582,7 +648,12 @@ function renderElementVNode(push, vnode, parentComponent, slotScopeId, renderChi
 	const tag = vnode.type;
 	let { props, children, shapeFlag, scopeId } = vnode;
 	let openTag = `<${tag}`;
-	if (props) openTag += ssrRenderAttrs(props, tag);
+	if (props) {
+		if (tag === "span" && "__uniTextMaxLines" in props && "uni-text" in props) {
+			const { __uniTextMaxLines, ...attrs } = props;
+			openTag += ssrRenderTextAttrs(attrs, __uniTextMaxLines);
+		} else openTag += ssrRenderAttrs(props, tag);
+	}
 	const renderedScopeIds = [];
 	const appendScopeId = (id) => {
 		if (id && (!props || !(0, _vue_shared.hasOwn)(props, id)) && !renderedScopeIds.includes(id)) {
@@ -627,12 +698,17 @@ function renderElementVNode(push, vnode, parentComponent, slotScopeId, renderChi
 	}
 }
 function renderElementSlot(push, slot, parentComponent, slotScopeId) {
+	const prev = slot._d;
+	slot._d = false;
 	let ret;
 	try {
 		ret = slot(void 0, push, parentComponent, slotScopeId ? " " + slotScopeId.trim() : "");
 	} catch (err) {
+		slot._d = prev;
 		(0, _vue_runtime_dom.handleError)(err, parentComponent, 1);
+		return;
 	}
+	slot._d = prev;
 	if ((0, _vue_shared.isArray)(ret)) renderVNodeChildren(push, ret, parentComponent, slotScopeId);
 	else if (ret != null) renderVNode(push, normalizeVNode(ret), parentComponent, slotScopeId);
 }
@@ -875,4 +951,5 @@ exports.ssrRenderSlotInner = ssrRenderSlotInner;
 exports.ssrRenderStyle = ssrRenderStyle;
 exports.ssrRenderSuspense = ssrRenderSuspense;
 exports.ssrRenderTeleport = ssrRenderTeleport;
+exports.ssrRenderTextAttrs = ssrRenderTextAttrs;
 exports.ssrRenderVNode = renderVNode;

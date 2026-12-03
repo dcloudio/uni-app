@@ -18,7 +18,8 @@ export type LabelContext = {
 }
 
 export type CheckboxGroupContext = {
-  register: (value: string, checked: boolean, setChecked: (checked: boolean) => void) => void
+  modelChecked: (value: string) => boolean | undefined
+  register: (value: string, checked: boolean, setChecked: (checked: boolean) => void, previous?: string) => void
   unregister: (value: string) => void
   toggle: (value: string, checked: boolean, emitChange: boolean) => void
   isChecked: (value: string) => boolean

@@ -118,6 +118,7 @@ export async function compileEncrypt(
   }
   const cacheDir = process.env.HX_DEPENDENCIES_DIR!
   const pluginId = path.basename(pluginDir)
+  let errMsg = ''
   if (!isNative) {
     if (process.env.UNI_APP_PRODUCTION_TYPE === 'WGT') {
       // 读取缓存目录的 js code
@@ -138,7 +139,8 @@ export async function compileEncrypt(
         code = fs.readFileSync(tempIndexJsPath, 'utf-8') + code
         fs.unlinkSync(tempIndexJsPath)
       } else {
-        console.error(`uts插件[${pluginId}]编译失败`)
+        errMsg = `uts插件[${pluginId}]编译失败`
+        console.error(errMsg)
       }
     } else {
       // 读取缓存目录的 js code
@@ -150,18 +152,20 @@ export async function compileEncrypt(
       if (fs.existsSync(indexJsPath)) {
         code = fs.readFileSync(indexJsPath, 'utf-8') + code
       } else {
-        console.error(`uts插件[${pluginId}]不存在，请重新打包自定义基座`)
+        errMsg = `uts插件[${pluginId}]不存在，请重新打包自定义基座`
+        console.error(errMsg)
       }
     }
   } else {
     const jarPath = resolveJarCacheFilename(cacheDir, pluginRelativeDir)
     if (!fs.existsSync(jarPath)) {
-      console.error(`uts插件[${pluginId}]不存在，请重新打包自定义基座`)
+      errMsg = `uts插件[${pluginId}]不存在，请重新打包自定义基座`
+      console.error(errMsg)
     }
   }
   return {
     dir: outputPluginDir,
-    errMsg: '',
+    errMsg,
     code,
     deps: [] as string[],
     encrypt: true,
@@ -268,6 +272,7 @@ async function compileEncryptByUniHelpers(pluginDir: string) {
     }
   }
   // development
+  let compileError = ''
   if (resolveHBuilderXPluginPath('uni_helpers')) {
     const { DUM } = requireUniHelpers()
 
@@ -330,7 +335,13 @@ async function compileEncryptByUniHelpers(pluginDir: string) {
         }
         return hbuilderKotlinCompileErrorFormatter(m)
       })
-    )
+    ).catch((error) => {
+      if (process.env.UNI_APP_X_DOM2 !== 'true') throw error
+      return {
+        code: 1,
+        msg: error instanceof Error ? error.message : String(error),
+      }
+    })
     // 等待 stderrListener 执行完毕
     if (waiting.done) {
       await waiting.done
@@ -345,8 +356,9 @@ async function compileEncryptByUniHelpers(pluginDir: string) {
       if (fs.existsSync(dexFile)) {
         restoreDex(pluginRelativeDir, cacheDir, outputDir, true)
       }
-    } else if (msg) {
-      console.error(msg)
+    } else {
+      compileError = msg || 'kotlin编译失败'
+      console.error(compileError)
     }
 
     const assets = path.resolve(cachePluginDir, 'assets')
@@ -357,7 +369,7 @@ async function compileEncryptByUniHelpers(pluginDir: string) {
 
   return {
     dir: outputPluginDir,
-    errMsg: '',
+    errMsg: compileError,
     code: 'export default {}',
     deps: [] as string[],
     encrypt: true,

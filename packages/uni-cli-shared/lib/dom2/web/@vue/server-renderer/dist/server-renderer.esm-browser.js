@@ -1,5 +1,5 @@
 /**
-  * @vue/server-renderer v3.6.0-rc.16
+  * @vue/server-renderer v3.6.0-rc.17
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -462,6 +462,37 @@ function normalizeCssVarValue(value) {
 	if (typeof value === "string") return value === "" ? " " : value;
 	if (typeof value !== "number" || !Number.isFinite(value)) console.warn("[Vue warn] Invalid value used for CSS binding. Expected a string or a finite number but received:", value);
 	return String(value);
+}
+//#endregion
+//#region packages/shared/src/vaporFlags.ts
+/**
+* The data of the comment a vapor server render opens the branch of a `v-if`
+* chain with, `<!--[1-->`: the digits are the branch's position in the chain,
+* and `<!--]-->` closes it like a fragment.
+*/
+function isVaporBranchStart(data) {
+	if (data.length < 2 || data.charCodeAt(0) !== 91) return false;
+	for (let i = 1; i < data.length; i++) {
+		const c = data.charCodeAt(i);
+		if (c < 48 || c > 57) return false;
+	}
+	return true;
+}
+/**
+* The data of a comment opening a range only a vapor server render emits:
+* `<!--[$-->` around the roots of a component, or a v-if branch's. Like
+* every range, `<!--]-->` closes it.
+*/
+function isVaporRangeStart(data) {
+	return data === "[$" || isVaporBranchStart(data);
+}
+/**
+* The data of a comment opening a range a hydration steps over as one, up to
+* its `<!--]-->`: a fragment, a slot fallback (`[!`) or what only a vapor
+* server render opens.
+*/
+function isHydrationRangeStart(data) {
+	return data === "[" || data === "[!" || isVaporRangeStart(data);
 }
 //#endregion
 //#region packages/reactivity/src/warning.ts
@@ -1686,7 +1717,7 @@ var ReactiveEffect = class {
 		this.subs = void 0;
 		this.subsTail = void 0;
 		this.flags = 18;
-		this.cleanups = [];
+		this.cleanups = void 0;
 		this.cleanupsLength = 0;
 		if (fn !== void 0) this.fn = fn;
 		if (activeEffectScope) link(this, activeEffectScope);
@@ -1747,7 +1778,8 @@ setupOnTrigger(ReactiveEffect);
 function cleanup(sub) {
 	const l = sub.cleanupsLength;
 	if (l) {
-		for (let i = 0; i < l; i++) sub.cleanups[i]();
+		const cleanups = sub.cleanups;
+		for (let i = 0; i < l; i++) cleanups[i]();
 		sub.cleanupsLength = 0;
 	}
 }
@@ -1761,7 +1793,7 @@ var EffectScope = class {
 		this.subs = void 0;
 		this.subsTail = void 0;
 		this.flags = 0;
-		this.cleanups = [];
+		this.cleanups = void 0;
 		this.cleanupsLength = 0;
 		if (!detached && activeEffectScope) link(this, activeEffectScope);
 	}
@@ -1805,6 +1837,7 @@ var EffectScope = class {
 		if (!this.active) return;
 		this.flags = 1024;
 		this.reset();
+		this.cleanups = void 0;
 		const sub = this.subs;
 		if (sub !== void 0) unlink(sub);
 	}
@@ -1825,12 +1858,33 @@ var EffectScope = class {
 		cleanup(this);
 	}
 };
+/**
+* Returns the current active effect scope if there is one.
+*
+* @see {@link https://vuejs.org/api/reactivity-advanced.html#getcurrentscope}
+*/
+function getCurrentScope() {
+	return activeEffectScope;
+}
 function setCurrentScope(scope) {
 	try {
 		return activeEffectScope;
 	} finally {
 		activeEffectScope = scope;
 	}
+}
+/**
+* Registers a dispose callback on the current active effect scope. The
+* callback will be invoked when the associated effect scope is stopped.
+*
+* @param fn - The callback function to attach to the scope's cleanup.
+* @see {@link https://vuejs.org/api/reactivity-advanced.html#onscopedispose}
+*/
+function onScopeDispose(fn, failSilently = false) {
+	if (activeEffectScope !== void 0) {
+		if (activeEffectScope.active) (activeEffectScope.cleanups || (activeEffectScope.cleanups = []))[activeEffectScope.cleanupsLength++] = fn;
+		else fn();
+	} else if (!failSilently) warn$2("onScopeDispose() is called when there is no active effect scope to be associated with.");
 }
 //#endregion
 //#region packages/reactivity/src/computed.ts
@@ -1878,6 +1932,7 @@ var ComputedRefImpl = class {
 		this.deps = void 0;
 		this.depsTail = void 0;
 		this.flags = 17;
+		this.scope = activeEffectScope;
 		this.__v_isRef = true;
 		this["__v_isReadonly"] = !setter;
 	}
@@ -1890,7 +1945,7 @@ var ComputedRefImpl = class {
 					if (subs !== void 0) shallowPropagate(subs);
 				}
 			} else if (flags & 32) this.flags = flags & -33;
-		} catch (err) {
+		} finally {
 			if (activeSub !== void 0) {
 				onTrack(activeSub, {
 					target: this,
@@ -1898,25 +1953,17 @@ var ComputedRefImpl = class {
 					key: "value"
 				});
 				link(this, activeSub);
-			} else if (activeEffectScope !== void 0) link(this, activeEffectScope);
-			throw err;
-		}
-		if (activeSub !== void 0) {
-			onTrack(activeSub, {
-				target: this,
-				type: "get",
-				key: "value"
-			});
-			link(this, activeSub);
-		} else if (activeEffectScope !== void 0) {
-			if (activeEffectScope.active) link(this, activeEffectScope);
-			else if (this.subs === void 0) {
-				let dep = this.deps;
-				if (dep !== void 0) {
-					do
-						dep = unlink(dep, this);
-					while (dep !== void 0);
-					this.flags |= 16;
+			} else if (activeEffectScope !== void 0 || this.subs === void 0 && this.scope !== void 0) {
+				const scope = activeEffectScope || this.scope;
+				if (scope.active) link(this, scope);
+				else if (this.subs === void 0) {
+					let dep = this.deps;
+					if (dep !== void 0) {
+						do
+							dep = unlink(dep, this);
+						while (dep !== void 0);
+						this.flags |= 16;
+					}
 				}
 			}
 		}
@@ -1960,7 +2007,6 @@ function computed$1(getterOrOptions, debugOptions, isSSR = false) {
 		cRef.onTrack = debugOptions.onTrack;
 		cRef.onTrigger = debugOptions.onTrigger;
 	}
-	if (isSSR && activeEffectScope !== void 0) link(cRef, activeEffectScope);
 	return cRef;
 }
 //#endregion
@@ -1983,7 +2029,7 @@ function onWatcherCleanup(cleanupFn, failSilently = false, owner = activeWatcher
 		const { call } = owner.options;
 		const cleanup = call ? () => call(cleanupFn, 4) : cleanupFn;
 		if (owner.cb) (owner.cbCleanups || (owner.cbCleanups = [])).push(cleanup);
-		else owner.cleanups[owner.cleanupsLength++] = cleanup;
+		else (owner.cleanups || (owner.cleanups = []))[owner.cleanupsLength++] = cleanup;
 	} else if (!failSilently) warn$2("onWatcherCleanup() was called when there was no active watcher to associate with.");
 }
 var WatcherEffect = class extends ReactiveEffect {
@@ -2337,30 +2383,35 @@ function nextTick(fn) {
 	const p = currentFlushPromise || resolvedPromise;
 	return fn ? p.then(this ? fn.bind(this) : fn) : p;
 }
-function findInsertionIndex(order, queue, start, end) {
+function findInsertionIndex(order, subOrder, queue, start, end) {
 	while (start < end) {
 		const middle = start + end >>> 1;
-		if (queue[middle].order <= order) start = middle + 1;
+		if (sortsAtOrAfter(order, subOrder, queue[middle])) start = middle + 1;
 		else end = middle;
 	}
 	return start;
 }
+function sortsAtOrAfter(order, subOrder, job) {
+	const jobOrder = job.order;
+	return order > jobOrder || order === jobOrder && subOrder >= (job.subOrder || 0);
+}
 /**
 * @internal for runtime-vapor only
 */
-function queueJob(job, id, isPre = false, order = 0) {
-	if (queueJobWorker(job, id === void 0 ? isPre ? -2 : Infinity : isPre ? id * 2 : order ? id * 2 + 1 + order / (order + 1) : id * 2 + 1, jobs, jobsLength, flushIndex)) {
+function queueJob(job, id, isPre = false, subOrder = 0) {
+	if (queueJobWorker(job, id === void 0 ? isPre ? -2 : Infinity : isPre ? id * 2 : id * 2 + 1, jobs, jobsLength, flushIndex, subOrder)) {
 		jobsLength++;
 		queueFlush();
 	}
 }
-function queueJobWorker(job, order, queue, length, flushIndex) {
+function queueJobWorker(job, order, queue, length, flushIndex, subOrder = 0) {
 	const flags = job.flags;
 	if (!(flags & 1)) {
 		job.flags = flags | 1;
 		job.order = order;
-		if (flushIndex === length || order >= queue[length - 1].order) queue[length] = job;
-		else queue.splice(findInsertionIndex(order, queue, flushIndex, length), 0, job);
+		if (subOrder) job.subOrder = subOrder;
+		if (flushIndex === length || sortsAtOrAfter(order, subOrder, queue[length - 1])) queue[length] = job;
+		else queue.splice(findInsertionIndex(order, subOrder, queue, flushIndex, length), 0, job);
 		return true;
 	}
 	return false;
@@ -2915,6 +2966,13 @@ var RenderWatcherEffect = class extends WatcherEffect {
 		}
 		job.i = instance;
 		this.job = job;
+		if (instance && getCurrentScope() !== instance.scope) instance.scope.run(() => {
+			(this.ownerScope = new EffectScope()).run(() => onScopeDispose(() => Promise.resolve().then(() => job.i = null)));
+		});
+	}
+	stop() {
+		super.stop();
+		if (this.ownerScope) this.ownerScope.stop();
 	}
 	notify() {
 		if (!(this.flags & 256)) {
@@ -2950,7 +3008,7 @@ function doWatch(source, cb, options = EMPTY_OBJ) {
 		}
 	}
 	const instance = currentInstance;
-	baseWatchOptions.call = (fn, type, args) => callWithAsyncErrorHandling(fn, instance, type, args);
+	baseWatchOptions.call = (fn, type, args) => callWithAsyncErrorHandling(fn, effect.job.i, type, args);
 	const effect = new RenderWatcherEffect(instance, source, cb, baseWatchOptions, flush);
 	if (cb) effect.run(true);
 	else if (flush === "post") queuePostRenderEffect(effect.job, void 0, instance && instance.suspense);
@@ -5757,6 +5815,11 @@ function closeBlock() {
 	currentBlock = blockStack[blockStack.length - 1] || null;
 }
 let isBlockTreeEnabled = 1;
+function setBlockTrackingState$1(value) {
+	const prev = isBlockTreeEnabled;
+	isBlockTreeEnabled = value;
+	return prev;
+}
 /**
 * Block tracking sometimes needs to be disabled, for example during the
 * creation of a tree that needs to be cached by v-once. The compiler generates
@@ -6431,7 +6494,7 @@ const computed = (getterOrOptions, debugOptions) => {
 };
 //#endregion
 //#region packages/runtime-core/src/index.ts
-const version = "3.6.0-rc.16";
+const version = "3.6.0-rc.17";
 const warn = warn$1;
 /**
 * SSR utils for \@vue/server-renderer. Only exposed in ssr-possible builds.
@@ -6452,6 +6515,7 @@ const ssrUtils = {
 	rawVaporSlotKey: rawVaporSlotKey$2,
 	invokeSlotFallback: invokeSlotFallback$1,
 	filterSingleRoot: filterSingleRoot$1,
+	setBlockTrackingState: setBlockTrackingState$1,
 	setDeferElementSlots: setDeferElementSlots$1
 };
 //#endregion
@@ -7165,6 +7229,17 @@ const initDirectivesForSSR = () => {
 //#endregion
 //#region packages/server-renderer/src/helpers/ssrRenderAttrs.ts
 const shouldIgnoreProp = /*@__PURE__*/ makeMap(`,key,ref,innerHTML,textContent,ref_key,ref_for`);
+function ssrRenderTextAttrs(props, lines, style) {
+	let attrs = "";
+	if (props) {
+		const { style: ownStyle, ...rest } = props;
+		style = ownStyle;
+		attrs = ssrRenderAttrs(rest);
+	}
+	const css = ssrRenderStyle(style);
+	if (typeof lines === "number" && Number.isInteger(lines) && lines > 0) return attrs + ` uni-text-max-lines style="--uni-text-max-lines:${lines};${css}"`;
+	return style == null ? attrs : attrs + ` style="${css}"`;
+}
 function ssrRenderAttrs(props, tag) {
 	let ret = "";
 	for (let key in props) {
@@ -7214,20 +7289,42 @@ function ssrResetCssVars(raw) {
 //#region packages/server-renderer/src/helpers/ssrRenderSlot.ts
 const { ensureValidVNode, rawVaporSlotKey: rawVaporSlotKey$1 } = ssrUtils;
 let vaporSlots = 0;
+let bare = null;
 function ssrRenderSlot(slots, slotName, slotProps, fallbackRenderFn, push, parentComponent, slotScopeId, textMode = false) {
 	ssrRenderSlotInner(slots, slotName, slotProps, fallbackRenderFn, push, parentComponent, slotScopeId, void 0, void 0, textMode);
 }
 function ssrRenderSlotInner(slots, slotName, slotProps, fallbackRenderFn, push, parentComponent, slotScopeId, transition, slotAttrs, textMode = false) {
 	const slotFn = slots[slotName];
-	let fallback = false;
 	if (slotFn) {
-		if (slotFn[rawVaporSlotKey$1]) vaporSlots++;
+		let bareSlot = false;
+		let firstIn = null;
+		if (slotFn[rawVaporSlotKey$1]) {
+			vaporSlots++;
+			if (bare && bare.push === push && !bare.buffer.length) firstIn = bare;
+			bareSlot = !!transition || !!firstIn;
+			transition = false;
+		}
 		const before = vaporSlots;
 		const slotBuffer = [];
 		const bufferedPush = (item) => {
 			slotBuffer.push(item);
 		};
-		const ret = slotFn(slotProps || {}, bufferedPush, parentComponent, slotScopeId ? " " + slotScopeId : "", slotAttrs);
+		const prevBare = bare;
+		const outlet = bare = transition ? {
+			push: bufferedPush,
+			buffer: slotBuffer,
+			vapor: false,
+			fallback: !!fallbackRenderFn
+		} : null;
+		const compiledSlot = slotFn;
+		const prev = compiledSlot._d;
+		if (compiledSlot._c) compiledSlot._d = false;
+		let ret;
+		try {
+			ret = slotFn(slotProps || {}, bufferedPush, parentComponent, slotScopeId ? " " + slotScopeId : "", slotAttrs, textMode);
+		} finally {
+			if (compiledSlot._c) compiledSlot._d = prev;
+		}
 		let vnodes;
 		if (isArray(ret)) {
 			vnodes = ensureValidVNode(ret);
@@ -7236,12 +7333,9 @@ function ssrRenderSlotInner(slots, slotName, slotProps, fallbackRenderFn, push, 
 				vnodes = void 0;
 			}
 		}
-		if (textMode && canNormalizeTextSlotBuffer(slotBuffer)) for (let i = 0; i < slotBuffer.length; i++) slotBuffer[i] = normalizeUniText(slotBuffer[i]);
+		bare = prevBare;
 		if (vnodes !== void 0) {
-			if (!transition) {
-				fallback = !vnodes && !!fallbackRenderFn;
-				push(fallback ? `<!--(-->` : `<!--[-->`);
-			}
+			if (!transition) push(!vnodes && fallbackRenderFn ? `<!--[!-->` : `<!--[-->`);
 			if (vnodes) renderVNodeChildren(push, vnodes, parentComponent, slotScopeId);
 			else if (fallbackRenderFn) fallbackRenderFn();
 			else if (transition) push(`<!---->`);
@@ -7253,18 +7347,20 @@ function ssrRenderSlotInner(slots, slotName, slotProps, fallbackRenderFn, push, 
 				isEmptySlot = false;
 				break;
 			}
-			if (!transition) {
-				fallback = isEmptySlot && !!fallbackRenderFn;
-				push(fallback ? `<!--(-->` : `<!--[-->`);
+			if (bareSlot && (!isEmptySlot || !fallbackRenderFn && !(firstIn && firstIn.fallback)) && opensRange(slotBuffer) === false) {
+				for (let i = 0; i < slotBuffer.length; i++) push(slotBuffer[i]);
+				return;
 			}
+			if (firstIn) firstIn.vapor = true;
+			if (!transition) push(isEmptySlot && fallbackRenderFn ? `<!--[!-->` : `<!--[-->`);
 			if (isEmptySlot) {
 				if (fallbackRenderFn) fallbackRenderFn();
 			} else {
 				let start = 0;
 				let end = slotBuffer.length;
-				if (transition) {
+				if (transition && !outlet.vapor) {
 					const first = slotBuffer[0];
-					if ((first === "<!--[-->" || first === "<!--(-->") && slotBuffer[end - 1] === (first === "<!--(-->" ? "<!--)-->" : "<!--]-->")) {
+					if ((first === "<!--[-->" || first === "<!--[!-->") && slotBuffer[end - 1] === "<!--]-->" && spansBuffer(slotBuffer)) {
 						start++;
 						end--;
 					}
@@ -7274,24 +7370,50 @@ function ssrRenderSlotInner(slots, slotName, slotProps, fallbackRenderFn, push, 
 			}
 		}
 	} else {
-		if (!transition) {
-			fallback = !!fallbackRenderFn;
-			push(fallback ? `<!--(-->` : `<!--[-->`);
-		}
+		if (!transition) push(fallbackRenderFn ? `<!--[!-->` : `<!--[-->`);
 		if (fallbackRenderFn) fallbackRenderFn();
 		else if (transition) push(`<!---->`);
 	}
-	if (!transition) push(fallback ? `<!--)-->` : `<!--]-->`);
+	if (!transition) push(`<!--]-->`);
 }
-function canNormalizeTextSlotBuffer(buffer) {
-	return buffer.length > 0 && buffer.every((item) => typeof item === "string" && !/<\/?[A-Za-z][^>]*>/.test(item));
+function opensRange(buffer) {
+	for (let i = 0; i < buffer.length; i++) {
+		const item = buffer[i];
+		if (isArray(item)) {
+			const opens = opensRange(item);
+			if (opens !== void 0) return opens;
+		} else if (typeof item !== "string") return true;
+		else if (item) {
+			const match = leadingCommentRE.exec(item);
+			return !!match && isHydrationRangeStart(match[1]);
+		}
+	}
 }
+const leadingCommentRE = /^<!--([^]*?)-->/;
 const commentTestRE = /^<!--[\s\S]*-->$/;
 const commentRE = /<!--[^]*?-->/gm;
 function isComment(item) {
 	if (typeof item !== "string" || !commentTestRE.test(item)) return false;
 	if (item.length <= 8) return true;
+	if (item.includes("<!--teleport start")) return false;
 	return !item.replace(commentRE, "").trim();
+}
+function spansBuffer(buffer) {
+	let depth = 0;
+	const last = buffer.length - 1;
+	for (let i = 0; i < last; i++) {
+		const item = buffer[i];
+		if (typeof item === "string") {
+			let match;
+			commentRE.lastIndex = 0;
+			while (match = commentRE.exec(item)) {
+				const data = match[0].slice(4, -3);
+				if (isHydrationRangeStart(data)) depth++;
+				else if (data === "]" && !--depth) return false;
+			}
+		}
+	}
+	return true;
 }
 //#endregion
 //#region packages/server-renderer/src/helpers/ssrRenderComponent.ts
@@ -7402,7 +7524,7 @@ function ssrCompile(template, instance) {
 }
 //#endregion
 //#region packages/server-renderer/src/render.ts
-const { createComponentInstance, setCurrentRenderingInstance, setupComponent, renderComponentRoot, isVNode: isVNode$2, normalizeVNode, pushWarningContext, popWarningContext, VaporSlot, rawVaporSlotKey, invokeSlotFallback, filterSingleRoot, setDeferElementSlots } = ssrUtils;
+const { createComponentInstance, setCurrentRenderingInstance, setupComponent, renderComponentRoot, isVNode: isVNode$2, normalizeVNode, pushWarningContext, popWarningContext, VaporSlot, rawVaporSlotKey, invokeSlotFallback, filterSingleRoot, setBlockTrackingState, setDeferElementSlots } = ssrUtils;
 function renderRoot(instance) {
 	const prev = setDeferElementSlots(true);
 	try {
@@ -7485,8 +7607,8 @@ function renderComponentVNode(vnode, parentComponent = null, slotScopeId) {
 		for (const name in slots) {
 			const slot = slots[name];
 			if (isFunction(slot) && !slot[rawVaporSlotKey]) {
-				const wrapped = (props, push, parent, scopeId) => {
-					if (push) return slot(props, push, parent, scopeId);
+				const wrapped = (props, push, parent, scopeId, slotAttrs, textMode) => {
+					if (push) return slot(props, push, parent, scopeId, slotAttrs, textMode);
 					const vnode = renderSlot({ [name]: slot }, name, props);
 					if (vnode.type === Fragment) return vnode.children;
 					const vs = vnode.vs;
@@ -7530,8 +7652,18 @@ function renderComponentVNode(vnode, parentComponent = null, slotScopeId) {
 }
 function renderComponentSubTree(instance, slotScopeId) {
 	pushWarningContext(instance.vnode);
-	const comp = instance.type;
 	const { getBuffer, push } = createBuffer();
+	const prev = setBlockTrackingState(1);
+	try {
+		renderComponentContent(instance, push, slotScopeId);
+	} finally {
+		setBlockTrackingState(prev);
+		popWarningContext();
+	}
+	return getBuffer();
+}
+function renderComponentContent(instance, push, slotScopeId) {
+	const comp = instance.type;
 	if (isFunction(comp)) {
 		let root = renderRoot(instance);
 		if (!comp.props) {
@@ -7578,8 +7710,6 @@ function renderComponentSubTree(instance, slotScopeId) {
 			push(`<!---->`);
 		}
 	}
-	popWarningContext();
-	return getBuffer();
 }
 function renderVNode(push, vnode, parentComponent, slotScopeId) {
 	const { type, shapeFlag, children, dirs, props } = vnode;
@@ -7601,10 +7731,9 @@ function renderVNode(push, vnode, parentComponent, slotScopeId) {
 				renderVaporOutlet(push, (_, push) => renderVNodeChildren(push, children, parentComponent, slotScopeId), null, outlet, parentComponent, slotScopeId);
 				break;
 			}
-			const isFallback = shapeFlag & 1024;
-			push(isFallback ? `<!--(-->` : `<!--[-->`);
+			push(shapeFlag & 1024 ? `<!--[!-->` : `<!--[-->`);
 			renderVNodeChildren(push, children, parentComponent, slotScopeId);
-			push(isFallback ? `<!--)-->` : `<!--]-->`);
+			push(`<!--]-->`);
 			break;
 		}
 		case VaporSlot: {
@@ -7646,7 +7775,12 @@ function renderElementVNode(push, vnode, parentComponent, slotScopeId, renderChi
 	const tag = vnode.type;
 	let { props, children, shapeFlag, scopeId } = vnode;
 	let openTag = `<${tag}`;
-	if (props) openTag += ssrRenderAttrs(props, tag);
+	if (props) {
+		if (tag === "span" && "__uniTextMaxLines" in props && "uni-text" in props) {
+			const { __uniTextMaxLines, ...attrs } = props;
+			openTag += ssrRenderTextAttrs(attrs, __uniTextMaxLines);
+		} else openTag += ssrRenderAttrs(props, tag);
+	}
 	const renderedScopeIds = [];
 	const appendScopeId = (id) => {
 		if (id && (!props || !hasOwn(props, id)) && !renderedScopeIds.includes(id)) {
@@ -7691,12 +7825,17 @@ function renderElementVNode(push, vnode, parentComponent, slotScopeId, renderChi
 	}
 }
 function renderElementSlot(push, slot, parentComponent, slotScopeId) {
+	const prev = slot._d;
+	slot._d = false;
 	let ret;
 	try {
 		ret = slot(void 0, push, parentComponent, slotScopeId ? " " + slotScopeId.trim() : "");
 	} catch (err) {
+		slot._d = prev;
 		handleError(err, parentComponent, 1);
+		return;
 	}
+	slot._d = prev;
 	if (isArray(ret)) renderVNodeChildren(push, ret, parentComponent, slotScopeId);
 	else if (ret != null) renderVNode(push, normalizeVNode(ret), parentComponent, slotScopeId);
 }
@@ -7911,4 +8050,4 @@ function pipeToWebWritable(input, context = {}, writable) {
 //#region packages/server-renderer/src/index.ts
 initDirectivesForSSR();
 //#endregion
-export { pipeToNodeWritable, pipeToWebWritable, renderToNodeStream, renderToSimpleStream, renderToStream, renderToString, renderToWebStream, ssrGetDirectiveProps, ssrGetDynamicModelProps, includeBooleanAttr as ssrIncludeBooleanAttr, ssrInterpolate, ssrLooseContain, ssrLooseEqual, ssrRenderAttr, ssrRenderAttrs, ssrRenderClass, ssrRenderComponent, ssrRenderDynamicAttr, renderDynamicComponent as ssrRenderDynamicComponent, ssrRenderDynamicModel, ssrRenderList, ssrRenderSlot, ssrRenderSlotInner, ssrRenderStyle, ssrRenderSuspense, ssrRenderTeleport, renderVNode as ssrRenderVNode };
+export { pipeToNodeWritable, pipeToWebWritable, renderToNodeStream, renderToSimpleStream, renderToStream, renderToString, renderToWebStream, ssrGetDirectiveProps, ssrGetDynamicModelProps, includeBooleanAttr as ssrIncludeBooleanAttr, ssrInterpolate, ssrLooseContain, ssrLooseEqual, ssrRenderAttr, ssrRenderAttrs, ssrRenderClass, ssrRenderComponent, ssrRenderDynamicAttr, renderDynamicComponent as ssrRenderDynamicComponent, ssrRenderDynamicModel, ssrRenderList, ssrRenderSlot, ssrRenderSlotInner, ssrRenderStyle, ssrRenderSuspense, ssrRenderTeleport, ssrRenderTextAttrs, renderVNode as ssrRenderVNode };

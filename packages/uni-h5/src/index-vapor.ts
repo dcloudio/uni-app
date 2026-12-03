@@ -15,6 +15,9 @@ export type {
 } from '../../uni-components/src/vue/scroll-view/ScrollViewContext'
 export { UniCustomEvent } from '../../uni-components/src/helpers/UniCustomEvent'
 
+//#if !_NODE_JS_
+export { usePageTeleportTarget } from './helpers/pageBody'
+//#endif
 export { useI18n } from '@dcloudio/uni-core'
 export { default as plugin } from './framework/plugin'
 export * from './framework/setup'

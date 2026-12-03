@@ -1,5 +1,5 @@
 /**
-  * @vue/compiler-sfc v3.6.0-rc.16
+  * @vue/compiler-sfc v3.6.0-rc.17
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -22785,7 +22785,7 @@ function evaluateConstant(exp) {
 }
 //#endregion
 //#region packages/compiler-dom/src/transforms/ignoreSideEffectTags.ts
-const ignoreSideEffectTags = (node, context) => {
+const ignoreSideEffectTags$1 = (node, context) => {
 	if (node.type === 1 && node.tagType === 0 && (node.tag === "script" || node.tag === "style")) {
 		context.onError(createDOMCompilerError(64, node.loc));
 		context.removeNode();
@@ -23188,7 +23188,7 @@ const DOMDirectiveTransforms = {
 function compile$2(src, options = {}) {
 	return baseCompile(src, extend({}, parserOptions, options, {
 		nodeTransforms: [
-			ignoreSideEffectTags,
+			ignoreSideEffectTags$1,
 			...DOMNodeTransforms,
 			...options.nodeTransforms || []
 		],
@@ -25834,6 +25834,7 @@ var TransformContext = class TransformContext {
 			this.isLastEffectiveChild = isLastEffectiveChild;
 			this.isOnRightmostPath = parent.isOnRightmostPath && isLastEffectiveChild;
 			this.isSingleRoot = parent.isSingleRootChild(childInfo);
+			this.hasCommentSibling = this.isSingleRoot && (parent.hasCommentSibling || parent.node.type === 0 && hasCommentRootChild(parent.node.children));
 			this.isSlotRoot = parent.isSlotRootChild(childInfo);
 		} else {
 			this.root = this;
@@ -25854,6 +25855,7 @@ var TransformContext = class TransformContext {
 			this.isLastEffectiveChild = true;
 			this.isOnRightmostPath = true;
 			this.isSingleRoot = false;
+			this.hasCommentSibling = false;
 			this.isSlotRoot = false;
 		}
 		this.template = "";
@@ -26095,6 +26097,9 @@ function hasSingleRootChild(children) {
 		} else if (!hasEncounteredIf || !isElseChild(child)) isSingleIfBlock = false;
 	}
 	return nonCommentChildren === 1 || isSingleIfBlock;
+}
+function hasCommentRootChild(children) {
+	return children[0].type === 3 || children[children.length - 1].type === 3;
 }
 function isComponentChild(child) {
 	return child.type === 1 && child.tagType === 1;
@@ -28028,7 +28033,7 @@ function genCreateComponent(operation, context) {
 			", "
 		], ...slotDeclarations) : [],
 		`const n${operation.id} = `,
-		genCall(isRuntimeDynamicComponent ? helper("createDynamicComponent") : operation.useCreateElement ? helper("createPlainElement") : useAssetComponentHelper ? helper("createAssetComponent") : operation.asset ? helper("createComponentWithFallback") : helper("createComponent"), tag, rawProps, rawSlots, isRuntimeDynamicComponent ? dynamicComponentFlags : root && (root === true ? "true" : genFlags(root, ["SLOT"])), isRuntimeDynamicComponent ? operation.key && [
+		genCall(isRuntimeDynamicComponent ? helper("createDynamicComponent") : operation.useCreateElement ? helper("createPlainElement") : useAssetComponentHelper ? helper("createAssetComponent") : operation.asset ? helper("createComponentWithFallback") : helper("createComponent"), tag, rawProps, rawSlots, isRuntimeDynamicComponent ? dynamicComponentFlags : root && (root === true ? "true" : genFlags(root, [root === 2 ? "SLOT" : "WITH_COMMENTS"])), isRuntimeDynamicComponent ? operation.key && [
 			"() => (",
 			genExpression(operation.key, context),
 			")"
@@ -28037,7 +28042,7 @@ function genCreateComponent(operation, context) {
 	function genTag() {
 		if (operation.useCreateElement) return JSON.stringify(operation.tag);
 		else if (operation.dynamic) {
-			if (operation.dynamic.isStatic) return genCall(helper("resolveDynamicComponent"), genExpression(operation.dynamic, context));
+			if (operation.dynamic.isStatic) return genCall(helper("resolveOwnerComponent"), genExpression(operation.dynamic, context));
 			else return [
 				"() => (",
 				genExpression(operation.dynamic, context),
@@ -28066,6 +28071,9 @@ function genDynamicComponentFlags(root, once, slotRoot, nsOrExtra, ns) {
 	if (root === true) {
 		flags |= 1;
 		names.push("SINGLE_ROOT");
+	} else if (root === 3) {
+		flags |= 64;
+		names.push("SINGLE_ROOT_WITH_COMMENTS");
 	} else if (root) {
 		flags |= 32;
 		names.push("SLOT_SINGLE_ROOT");
@@ -29528,7 +29536,7 @@ const transformElement = (node, context) => {
 		const staticKey = dynamicComponentKeys.has(node) ? void 0 : resolveStaticKey(node, context, isComponent);
 		const propsResult = buildProps(node, context, isComponent, isDynamicComponent, getEffectOrder);
 		const singleRoot = context.isSingleRoot;
-		if (isComponent) transformComponentElement(node, propsResult, staticKey, singleRoot || context.isSlotRoot && !useCreateElement && 2, context, isDynamicComponent, useCreateElement);
+		if (isComponent) transformComponentElement(node, propsResult, staticKey, context.hasCommentSibling ? 3 : singleRoot || context.isSlotRoot && !useCreateElement && 2, context, isDynamicComponent, useCreateElement);
 		else transformNativeElement(node, propsResult, staticKey, singleRoot, context, getEffectOrder, context.root === context.effectiveParent || canOmitEndTag(node, context), getOperationIndex);
 		if (parentSlots) context.slots = parentSlots;
 	};
@@ -31557,6 +31565,23 @@ const transformVMemo = (node, context) => {
 	if (memo) context.options.onWarn(createVaporCompilerError(102, memo.loc));
 };
 //#endregion
+//#region packages/compiler-vapor/src/transforms/ignoreSideEffectTags.ts
+const ignoreSideEffectTags = (node, context) => {
+	if (node.type !== 0 && node.type !== 1) return;
+	const { children } = node;
+	for (let i = 0; i < children.length; i++) {
+		const child = children[i];
+		if (child.type === 1 && child.tagType === 0 && (child.tag === "script" || child.tag === "style") && !findDir$1(child, /^(?:if|else-if|else|for)$/, true)) {
+			context.options.onError(createDOMCompilerError(64, child.loc));
+			children.splice(i, 1);
+			const prev = children[i - 1];
+			const next = children[i];
+			if (prev && next && prev.type === 2 && next.type === 2) children.splice(i - 1, 2, extend({}, prev, { content: prev.content + next.content }));
+			i--;
+		}
+	}
+};
+//#endregion
 //#region packages/compiler-vapor/src/compile.ts
 function compile$1(source, options = {}) {
 	const resolvedOptions = extend({}, options);
@@ -31580,6 +31605,7 @@ function getBaseTransformPreset() {
 		transformVOnce,
 		transformVIf,
 		transformVFor,
+		ignoreSideEffectTags,
 		transformKey,
 		transformVMemo,
 		transformSlotOutlet,
@@ -32185,11 +32211,12 @@ function ssrTransformTransition(node, context) {
 }
 function ssrProcessTransition(node, context) {
 	node.children = node.children.filter((c) => c.type !== 3);
+	const disableNestedFragments = !context.options.vapor;
 	if (wipMap$1.get(node)) {
 		context.pushStringPart(`<template>`);
-		processChildren(node, context, false, true);
+		processChildren(node, context, false, disableNestedFragments);
 		context.pushStringPart(`</template>`);
-	} else processChildren(node, context, false, true);
+	} else processChildren(node, context, false, disableNestedFragments);
 }
 //#endregion
 //#region packages/compiler-ssr/src/transforms/ssrTransformComponent.ts
@@ -32272,16 +32299,6 @@ const ssrTransformComponent = (node, context) => {
 		]);
 	};
 };
-/**
-* Whether the server render of `node` begins with markup of its own: a
-* Teleport opens with its markers, a TransitionGroup with its tag or range,
-* a Suspense in a vapor component with its slot's range, an appearing
-* Transition with its `<template>`.
-*/
-function beginsWithOwnMarkup(node) {
-	const component = componentTypeMap.get(node);
-	return component === TELEPORT || component === TRANSITION_GROUP || component === SUSPENSE || component === TRANSITION && !!findProp$1(node, "appear", false, true);
-}
 function ssrProcessComponent(node, context, parent) {
 	const component = componentTypeMap.get(node);
 	if (!node.ssrCodegenNode) {
@@ -32427,10 +32444,10 @@ function ssrCodegenTransform(ast, options) {
 		});
 	}
 	const isFragment = ast.children.length > 1 && ast.children.some((c) => !isText$1(c));
-	const vaporRange = !!options.vapor && (isFragment || opensRange(ast.children[0]));
-	if (vaporRange) context.pushStringPart(`<!--{-->`);
+	const vaporRange = !!options.vapor && isFragment;
+	if (vaporRange) context.pushStringPart(`<!--[$-->`);
 	processChildren(ast, context, isFragment && !options.vapor);
-	if (vaporRange) context.pushStringPart(`<!--}-->`);
+	if (vaporRange) context.pushStringPart(`<!--]-->`);
 	ast.codegenNode = createBlockStatement(context.body);
 	ast.ssrHelpers = Array.from(/* @__PURE__ */ new Set([...Array.from(ast.helpers).filter((h) => h in ssrHelpers), ...context.helpers]));
 	ast.helpers = new Set(Array.from(ast.helpers).filter((h) => !(h in ssrHelpers)));
@@ -32468,16 +32485,6 @@ function createSSRTransformContext(root, options, helpers = /* @__PURE__ */ new 
 			body.push(statement);
 		}
 	};
-}
-/** Whether the server render of `node` may begin with a component's range. */
-function opensRange(node) {
-	if (!node) return false;
-	if (node.type === 1) return node.tagType === 1 && !beginsWithOwnMarkup(node);
-	if (node.type === 9) {
-		const [branch] = node.branches;
-		return node.branches.length === 1 && isBareBranch(branch) && opensRange(branch.children[0]);
-	}
-	return false;
 }
 function createChildContext(parent, withSlotScopeId = parent.withSlotScopeId) {
 	return createSSRTransformContext(parent.root, parent.options, parent.helpers, withSlotScopeId);
@@ -45850,7 +45857,7 @@ function mergeSourceMaps(scriptMap, templateMap, templateLineOffset) {
 //#endregion
 //#region packages/compiler-sfc/src/index.ts
 init_objectSpread2();
-const version = "3.6.0-rc.16";
+const version = "3.6.0-rc.17";
 const parseCache = parseCache$1;
 const errorMessages = _objectSpread2(_objectSpread2({}, errorMessages$1), DOMErrorMessages);
 const walk = walk$2;

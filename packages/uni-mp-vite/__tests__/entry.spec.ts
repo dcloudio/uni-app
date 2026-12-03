@@ -318,18 +318,24 @@ describe('entry virtual paths', () => {
     })
   })
 
-  test('preserves dots in package scoped uni_modules template filenames', async () => {
+  test('promotes a dotted uni_modules template without recompiling the component', async () => {
     await withEntryProject((inputDir) => {
       const component = normalizePath(
         path.join(inputDir, 'uni_modules/foo/components/foo.generated.uvue')
       )
+      const cache = new Map<string, string>()
       resetMiniProgramJsonFiles()
       emitFile({ type: 'asset', fileName: component, source: '<view />' })
       addMiniProgramComponentPackageRoot(component, 'pages-a')
 
-      expect(getTemplateFiles({} as any)).toEqual({
+      expect(getTemplateFiles({} as any, cache)).toEqual({
         'pages-a/uni_modules/foo/components/foo.generated': '<view />',
       })
+      addMiniProgramComponentPackageRoot(component)
+      expect(getTemplateFiles({} as any, cache)).toEqual({
+        'uni_modules/foo/components/foo.generated': '<view />',
+      })
+      expect(getTemplateFiles({} as any, cache)).toEqual({})
     })
   })
 

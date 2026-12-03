@@ -202,7 +202,7 @@ export default /*#__PURE__*/ defineBuiltInComponent({
               {realCheckValue
                 ? createSuccessNoCircleIconVNode(
                     props.disabled
-                      ? 'currentColor'
+                      ? ''
                       : props.foreColor || props.iconColor || props.color,
                     22
                   )

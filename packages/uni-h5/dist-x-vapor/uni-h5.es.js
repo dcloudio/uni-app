@@ -1,7 +1,7 @@
-import { getGlobal, UTS as UTS$1, UTSJSONObject, UTSValueIterable, UniError as UniError$1, getUniElementPage, initVaporDataset, once, UNI_STORAGE_LOCALE, I18N_JSON_DELIMITERS, Emitter, passive, resolveComponentInstance, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, removeLeadingSlash, ON_SHOW, ON_HIDE, ON_RESIZE, ON_APP_ENTER_FOREGROUND, ON_APP_ENTER_BACKGROUND, ON_PAGE_SCROLL, ON_REACH_BOTTOM, EventChannel, LINEFEED, parseQuery, NAVBAR_HEIGHT, ON_ERROR, callOptions, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, getLen, getCustomDataset, createUniDOMStringMap, parseUrl, decodedQuery, stringifyQuery as stringifyQuery$1, ON_THEME_CHANGE, ON_REACH_BOTTOM_DISTANCE, normalizeTitleColor, setUniElementPage, ON_UNLOAD, SCHEME_RE, DATA_RE, addFont, ON_NAVIGATION_BAR_CHANGE, RESPONSIVE_MIN_WIDTH, debounce, WEB_INVOKE_APPSERVICE, ON_WEB_INVOKE_APP_SERVICE, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_PULL_DOWN_REFRESH, PRIMARY_COLOR, ON_LOAD, ON_READY, isUniLifecycleHook, invokeCreateErrorHandler, invokeCreateVueAppHook, ON_HOST_THEME_CHANGE, OFF_HOST_THEME_CHANGE, OFF_THEME_CHANGE, updateElementStyle, onCreateVueApp } from "@dcloudio/uni-shared";
+import { getGlobal, UTS as UTS$1, UTSJSONObject, UTSValueIterable, UniError as UniError$1, getUniElementPage, initVaporDataset, once, UNI_STORAGE_LOCALE, I18N_JSON_DELIMITERS, Emitter, passive, resolveComponentInstance, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, removeLeadingSlash, ON_SHOW, ON_HIDE, ON_RESIZE, ON_APP_ENTER_FOREGROUND, ON_APP_ENTER_BACKGROUND, ON_PAGE_SCROLL, ON_REACH_BOTTOM, EventChannel, LINEFEED, parseQuery, NAVBAR_HEIGHT, ON_ERROR, callOptions, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, getLen, getCustomDataset, createUniDOMStringMap, parseUrl, decodedQuery, stringifyQuery as stringifyQuery$1, ON_THEME_CHANGE, ON_REACH_BOTTOM_DISTANCE, normalizeTitleColor, setUniElementPage, ON_UNLOAD, SCHEME_RE, DATA_RE, addFont, ON_NAVIGATION_BAR_CHANGE, RESPONSIVE_MIN_WIDTH, createUniAppMethodWarningProxy, debounce, WEB_INVOKE_APPSERVICE, ON_WEB_INVOKE_APP_SERVICE, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_PULL_DOWN_REFRESH, PRIMARY_COLOR, ON_LOAD, ON_READY, isUniLifecycleHook, invokeCreateErrorHandler, invokeCreateVueAppHook, ON_HOST_THEME_CHANGE, OFF_HOST_THEME_CHANGE, OFF_THEME_CHANGE, updateElementStyle, onCreateVueApp } from "@dcloudio/uni-shared";
 import { UTS as UTS2, UTSJSONObject as UTSJSONObject2, UTSValueIterable as UTSValueIterable2, UniError as UniError2, onCreateVueApp as onCreateVueApp2 } from "@dcloudio/uni-shared";
 import * as Vue from "vue";
-import { defineVaporComponent, createPlainElement, initUniElement, template, withModifiers, setAttr, getCurrentInstance, warn, unref, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, Fragment, EffectScope, createTemplateRefSetter, child, applyVShow, txt, renderEffect, setDynamicProps, setInsertionState, createIf, on as on$1, setBlockKey, setValue as setValue$1, setProp, setStyle, onActivated, next, setClassName, shallowRef, watchEffect, provide, injectHook, isReactive, onBeforeDeactivate, markRaw, onScopeDispose, querySelectorInComponent, querySelectorAllInComponent, createFor, setClass, extend as extend$1, VaporKeepAlive, createDynamicComponent, setText, toDisplayString, onServerPrefetch, initUniPageHooks, onBeforeActivate, createComponent as createComponent$1, setHtml, onUnmounted, toRaw, createKeyedFragment, createTextNode, remove as remove$1, effectScope, insert, syncSelectValue, onDeactivated, initUniElementType, setHover, withComponentId, createComponentWithFallback, createSlot, setStaticTemplateRef, useAttrs as useAttrs$1, useSlots, normalizeUniText, getBlockFirstNode, isInSSRComponentSetup, queuePostFlushCb, logError, setUniPageHooksInitializer, setRealPathResolver, setNativeEventNormalizer, createVaporApp, VaporTransition, nthChild, withImageEventDetail, setImageMode, setImageSrc } from "vue";
+import { defineVaporComponent, createPlainElement, initUniElement, template, withModifiers, setAttr, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, Fragment, EffectScope, createTemplateRefSetter, child, applyVShow, txt, renderEffect, setDynamicProps, setInsertionState, createIf, on as on$1, setBlockKey, setValue as setValue$1, setProp, setStyle, onActivated, next, setClassName, shallowRef, watchEffect, provide, injectHook, isReactive, onBeforeDeactivate, markRaw, onScopeDispose, querySelectorInComponent, querySelectorAllInComponent, createFor, setClass, extend as extend$1, VaporKeepAlive, unref, createDynamicComponent, setText, toDisplayString, initUniPageHooks, onBeforeActivate, createComponent as createComponent$1, setHtml, onUnmounted, toRaw, createKeyedFragment, createTextNode, remove as remove$1, effectScope, insert, syncSelectValue, onDeactivated, initUniElementType, setHover, withComponentId, createComponentWithFallback, createSlot, setStaticTemplateRef, useAttrs as useAttrs$1, useSlots, normalizeUniText, getBlockFirstNode, isInSSRComponentSetup, queuePostFlushCb, logError, setUniPageHooksInitializer, setRealPathResolver, setNativeEventNormalizer, createVaporApp, VaporTransition, nthChild, setTextMaxLines, withImageEventDetail, setImageMode, setImageSrc } from "vue";
 import { capitalize, camelize, isArray, isString, extend, remove, isPlainObject, isFunction, hyphenate, hasOwn, isObject, toRawType, makeMap as makeMap$1, isPromise, invokeArrayFns as invokeArrayFns$1, EMPTY_OBJ, Namespaces } from "@vue/shared";
 import { useRoute, isNavigationFailure, VaporRouterView, useRouter, createRouter, createWebHistory, createWebHashHistory } from "vue-router";
 import { initVueI18n, isI18nStr, LOCALE_EN, LOCALE_ES, LOCALE_FR, LOCALE_ZH_HANS, LOCALE_ZH_HANT } from "@dcloudio/uni-i18n";
@@ -350,55 +350,6 @@ function normalizeMessages(module, keys, values) {
     return res;
   }, {});
 }
-const initI18nAppVmMsgsOnce = /* @__PURE__ */ once(() => {
-  const name = "uni.appVm.";
-  const keys = ["methodWarning"];
-  if (__UNI_FEATURE_I18N_EN__) {
-    useI18n().add(
-      LOCALE_EN,
-      normalizeMessages(name, keys, [
-        'Method "{methodName}" should not be called directly on UniApp. Use "{methodCall}" instead.'
-      ]),
-      false
-    );
-  }
-  if (__UNI_FEATURE_I18N_ES__) {
-    useI18n().add(
-      LOCALE_ES,
-      normalizeMessages(name, keys, [
-        'El método "{methodName}" no debe llamarse directamente en UniApp. Use "{methodCall}" en su lugar.'
-      ]),
-      false
-    );
-  }
-  if (__UNI_FEATURE_I18N_FR__) {
-    useI18n().add(
-      LOCALE_FR,
-      normalizeMessages(name, keys, [
-        'La méthode "{methodName}" ne doit pas être appelée directement sur UniApp. Utilisez "{methodCall}" à la place.'
-      ]),
-      false
-    );
-  }
-  if (__UNI_FEATURE_I18N_ZH_HANS__) {
-    useI18n().add(
-      LOCALE_ZH_HANS,
-      normalizeMessages(name, keys, [
-        "不应直接通过 UniApp 调用方法“{methodName}”，请改用“{methodCall}”。"
-      ]),
-      false
-    );
-  }
-  if (__UNI_FEATURE_I18N_ZH_HANT__) {
-    useI18n().add(
-      LOCALE_ZH_HANT,
-      normalizeMessages(name, keys, [
-        "不應直接透過 UniApp 呼叫方法「{methodName}」，請改用「{methodCall}」。"
-      ]),
-      false
-    );
-  }
-});
 const initI18nAsyncMsgsOnce = /* @__PURE__ */ once(() => {
   const name = "uni.async.";
   const keys = ["error"];
@@ -1647,148 +1598,6 @@ function isNormalDialogPageInstance(vm) {
 function isSystemDialogPageInstance(vm) {
   return vm.attrs["data-type"] === SYSTEM_DIALOG_TAG;
 }
-function warnUniAppVmMethod(methodName) {
-  initI18nAppVmMsgsOnce();
-  const methodCall = `getApp().vm?.${methodName}()`;
-  warn(
-    useI18n().t("uni.appVm.methodWarning", {
-      methodName,
-      methodCall
-    })
-  );
-}
-function createInitUniAppVmMethodWarnings() {
-  const VM_METHOD_WARNING_GETTER = Symbol.for(
-    "uni-app.vm-method-warning-getter"
-  );
-  const UNI_APP_METHODS = /* @__PURE__ */ new Set([
-    "$vm",
-    "globalData",
-    "getAndroidApplication",
-    "getHarmonyAbility",
-    "restart",
-    "vm"
-  ]);
-  function getMethodSources(vm) {
-    var _a;
-    const instance = vm.$;
-    if (instance.exposed) {
-      return [instance.exposed];
-    }
-    return [
-      instance.ctx,
-      ((_a = instance.setupState) == null ? void 0 : _a.__isScriptSetup) ? void 0 : instance.setupState
-    ];
-  }
-  function getVmMethodNames(vm) {
-    const methodNames = /* @__PURE__ */ new Set();
-    getMethodSources(vm).forEach((source) => {
-      if (!source) {
-        return;
-      }
-      Object.getOwnPropertyNames(source).forEach((name) => {
-        const descriptor = Object.getOwnPropertyDescriptor(source, name);
-        if (typeof unref(descriptor == null ? void 0 : descriptor.value) === "function") {
-          methodNames.add(name);
-        }
-      });
-    });
-    return methodNames;
-  }
-  function createWarningGetter(methodName, getter) {
-    const warningGetter = function() {
-      warnUniAppVmMethod(methodName);
-      return Reflect.apply(getter, this, []);
-    };
-    Object.defineProperty(warningGetter, VM_METHOD_WARNING_GETTER, {
-      value: { methodName }
-    });
-    return warningGetter;
-  }
-  function findPropertyDescriptor(target, methodName) {
-    try {
-      let owner = target;
-      while (owner) {
-        const descriptor = Object.getOwnPropertyDescriptor(owner, methodName);
-        if (descriptor) {
-          return { descriptor, own: owner === target };
-        }
-        owner = Object.getPrototypeOf(owner);
-      }
-    } catch {
-      return;
-    }
-  }
-  function defineProperty(target, methodName, descriptor) {
-    try {
-      Object.defineProperty(target, methodName, descriptor);
-    } catch {
-    }
-  }
-  function wrapAccessor(uniApp, methodName, descriptor, own) {
-    var _a;
-    const getter = descriptor.get;
-    if (!getter || ((_a = getter[VM_METHOD_WARNING_GETTER]) == null ? void 0 : _a.methodName) === methodName || own && !descriptor.configurable) {
-      return;
-    }
-    defineProperty(uniApp, methodName, {
-      configurable: own ? descriptor.configurable : true,
-      enumerable: descriptor.enumerable,
-      get: createWarningGetter(methodName, getter),
-      set: descriptor.set
-    });
-  }
-  function wrapDataProperty(uniApp, methodName, value, descriptor, own = false) {
-    if (own && !(descriptor == null ? void 0 : descriptor.configurable)) {
-      return;
-    }
-    let currentValue = value;
-    defineProperty(uniApp, methodName, {
-      configurable: own ? descriptor == null ? void 0 : descriptor.configurable : true,
-      enumerable: (descriptor == null ? void 0 : descriptor.enumerable) ?? false,
-      get: createWarningGetter(methodName, () => currentValue),
-      set: (descriptor == null ? void 0 : descriptor.writable) === false ? void 0 : (value2) => {
-        currentValue = value2;
-      }
-    });
-  }
-  function wrapUniAppMethod(uniApp, methodName, wrapMissingProperty = false) {
-    if (UNI_APP_METHODS.has(methodName)) {
-      return;
-    }
-    const property = findPropertyDescriptor(uniApp, methodName);
-    if (property) {
-      const { descriptor, own } = property;
-      if (descriptor.get) {
-        wrapAccessor(uniApp, methodName, descriptor, own);
-      } else if (typeof descriptor.value === "function") {
-        wrapDataProperty(uniApp, methodName, descriptor.value, descriptor, own);
-      }
-      return;
-    }
-    let method;
-    try {
-      method = uniApp[methodName];
-    } catch {
-      return;
-    }
-    if (typeof method === "function" || wrapMissingProperty) {
-      wrapDataProperty(uniApp, methodName, method);
-    }
-  }
-  return function initUniAppVmMethodWarnings2(uniApp) {
-    if (!uniApp.vm) {
-      return /* @__PURE__ */ new Set();
-    }
-    const methodNames = getVmMethodNames(uniApp.vm);
-    UNI_APP_METHODS.forEach((methodName) => methodNames.delete(methodName));
-    methodNames.forEach((methodName) => {
-      wrapUniAppMethod(uniApp, methodName, false);
-    });
-    return methodNames;
-  };
-}
-const initUniAppVmMethodWarnings = process.env.NODE_ENV !== "production" ? createInitUniAppVmMethodWarnings() : () => /* @__PURE__ */ new Set();
 function findUniTarget(target) {
   while (target && !isBuiltInElement(target)) {
     target = target.parentElement;
@@ -9162,6 +8971,13 @@ function getPageBody(instance) {
   var _a;
   return (_a = getPageInstanceByChild(instance)) == null ? void 0 : _a.__pageBodyEl;
 }
+function usePageTeleportTarget() {
+  const pageBody = getPageBody(getCurrentInstance());
+  if (pageBody)
+    return pageBody;
+  const id2 = useCurrentPageId();
+  return id2 == null ? null : `uni-page-body[data-page-id="${id2}"]`;
+}
 function usePageBodyScrollPosition(instance) {
   let position;
   onBeforeDeactivate(() => {
@@ -11146,7 +10962,6 @@ const _sfc_main$z = /* @__PURE__ */ defineVaporComponent({
 });
 let appVm;
 let $uniApp;
-let uniAppVmMethodNames = /* @__PURE__ */ new Set();
 {
   class UniAppImpl {
     get vm() {
@@ -11166,15 +10981,7 @@ let uniAppVmMethodNames = /* @__PURE__ */ new Set();
     }
   }
   const uniApp = new UniAppImpl();
-  $uniApp = process.env.NODE_ENV !== "production" ? new Proxy(uniApp, {
-    get(target, key, receiver) {
-      const value = Reflect.get(target, key, receiver);
-      if (typeof key === "string" && value === void 0 && uniAppVmMethodNames.has(key)) {
-        warnUniAppVmMethod(key);
-      }
-      return value;
-    }
-  }) : uniApp;
+  $uniApp = process.env.NODE_ENV !== "production" ? createUniAppMethodWarningProxy(uniApp) : uniApp;
 }
 function getApp$1() {
   {
@@ -11183,13 +10990,6 @@ function getApp$1() {
 }
 function initApp$1(vm) {
   appVm = vm;
-  if (process.env.NODE_ENV !== "production") {
-    const initVmMethodWarnings = () => {
-      uniAppVmMethodNames = initUniAppVmMethodWarnings($uniApp);
-    };
-    onBeforeMount(initVmMethodWarnings);
-    onServerPrefetch(initVmMethodWarnings);
-  }
   Object.defineProperty(appVm.$.ctx, "$children", {
     get() {
       return getCurrentBasePages().map((page) => page.$vm);
@@ -12350,6 +12150,19 @@ function useBackgroundColorContent(pageMeta, pageBody) {
   watchEffect(update);
   onActivated(update);
 }
+function clearImageError(event) {
+  const image2 = event.target;
+  if (image2.localName === "img" && image2.hasAttribute("uni-image-error")) {
+    image2.removeAttribute("uni-image-error");
+  }
+}
+function onImageError(event) {
+  const image2 = event.target;
+  if (image2.localName === "img" && image2.hasAttribute("uni-image") && !image2.hasAttribute("uni-image-error") && (image2.getAttribute("src") || image2.currentSrc || image2.srcset)) {
+    image2.setAttribute("uni-image-error", "");
+    this.addEventListener("load", clearImageError, true);
+  }
+}
 function usePageBody(meta, renderPage, options = {}) {
   const pageMeta = __UNI_FEATURE_PULL_DOWN_REFRESH__ ? meta : null;
   const refreshRef = ref(null);
@@ -12357,6 +12170,7 @@ function usePageBody(meta, renderPage, options = {}) {
   useBackgroundColorContent(meta, bodyRef);
   function setBodyRef(element) {
     var _a;
+    element == null ? void 0 : element.addEventListener("error", onImageError, true);
     bodyRef.value = element;
     (_a = options.onElement) == null ? void 0 : _a.call(options, element);
   }
@@ -12486,7 +12300,6 @@ const PageComponent = /* @__PURE__ */ defineSystemComponent({
         }
       }
     }
-    currentInstance.__pageBodyId = pageMeta.id;
     const renderPageBody = usePageBody(pageMeta, () => (() => {
       const _setTemplateRef = createTemplateRefSetter();
       const _n0 = createComponent(PageComponent2, { $: [() => pageProps] }, null, true);
@@ -16008,6 +15821,9 @@ function buildPointerEvent(event) {
 function dispatchLabelClick(element, event) {
   element.dispatchEvent(buildPointerEvent(event));
 }
+function sameArrayValues(a, b) {
+  return a.length === b.length && a.every((value, index2) => value === b[index2]);
+}
 function toStringOrEmpty(val) {
   if (val == null) {
     return "";
@@ -16465,36 +16281,42 @@ const _sfc_main$w = /* @__PURE__ */ defineVaporComponent({
     const isStringSlot = ((_a = slots["default"]) == null ? void 0 : _a["returnType"]) == "string";
     const hasDefaultSlot = slots["default"] != null;
     const proxy = (_b = getCurrentInstance()) == null ? void 0 : _b.proxy;
-    const isChecked = ref(props2.checked);
+    const group = inject(CHECKBOX_GROUP_KEY, null);
+    const localChecked = ref(props2.checked);
+    const isChecked = computed(() => (group == null ? void 0 : group.modelChecked(toStringOrEmpty(props2.value))) ?? localChecked.value);
     const activeStyle = computed(() => {
       if (isChecked.value && !props2.disabled && props2.color) {
         return { color: props2.color };
       }
       return {};
     });
-    const group = inject(CHECKBOX_GROUP_KEY, null);
     const labelCtx = inject(LABEL_KEY, null);
     let unregisterLabelTarget = null;
     const setChecked = (checked, syncGroup) => {
       if (isChecked.value == checked) {
         return;
       }
-      isChecked.value = checked;
-      if (syncGroup && group != null) {
+      localChecked.value = checked;
+      if (group != null) {
         group.toggle(toStringOrEmpty(props2.value), checked, false);
       }
     };
     watch(() => props2.checked, (value) => {
-      setChecked(value, true);
+      if ((group == null ? void 0 : group.modelChecked(toStringOrEmpty(props2.value))) === void 0)
+        setChecked(value);
     });
     onMounted(() => {
       if (group != null) {
         const value = toStringOrEmpty(props2.value);
         const current = group.isChecked(value);
         const initial = current ? true : props2.checked;
-        isChecked.value = initial;
-        group.register(value, isChecked.value, (checked) => {
-          setChecked(checked, false);
+        localChecked.value = initial;
+        const setLocalChecked = (checked) => {
+          localChecked.value = checked;
+        };
+        group.register(value, initial, setLocalChecked);
+        watch(() => props2.value, (next2, previous) => {
+          group.register(toStringOrEmpty(next2), localChecked.value, setLocalChecked, toStringOrEmpty(previous));
         });
       }
       const target = {
@@ -16528,9 +16350,10 @@ const _sfc_main$w = /* @__PURE__ */ defineVaporComponent({
       if (props2.disabled) {
         return;
       }
-      isChecked.value = !isChecked.value;
+      const checked = !isChecked.value;
+      localChecked.value = checked;
       if (group != null) {
-        group.toggle(toStringOrEmpty(props2.value), isChecked.value, true);
+        group.toggle(toStringOrEmpty(props2.value), checked, true);
       }
     };
     __expose({
@@ -16538,7 +16361,7 @@ const _sfc_main$w = /* @__PURE__ */ defineVaporComponent({
         return isChecked.value;
       },
       setCheckboxChecked: (checked) => {
-        setChecked(checked, true);
+        setChecked(checked);
       }
     });
     const n0 = createIf(
@@ -16643,9 +16466,10 @@ const _sfc_main$v = /* @__PURE__ */ defineVaporComponent({
   },
   __name: "checkbox-group",
   props: {
+    modelValue: { type: Array },
     name: { default: "", type: String }
   },
-  emits: ["change"],
+  emits: ["update:modelValue", "change"],
   setup(__props, { emit: __emit }) {
     const props2 = __props;
     class UniCheckboxGroupChangeEvent extends UniCustomEvent$1 {
@@ -16657,6 +16481,7 @@ const _sfc_main$v = /* @__PURE__ */ defineVaporComponent({
     }
     const emit2 = __emit;
     const selectedValues = ref([]);
+    const values = computed(() => props2.modelValue ?? selectedValues.value);
     const initialSelected = ref([]);
     const childSetters = /* @__PURE__ */ new Map();
     let elementOrderCounter = 0;
@@ -16679,21 +16504,45 @@ const _sfc_main$v = /* @__PURE__ */ defineVaporComponent({
         ensureExcluded(value);
       }
     };
-    const dispatchEvent = () => {
-      const sortedValues = selectedValues.value.slice().sort((a, b) => {
-        const orderA = elementOrderMap.get(a) ?? 0;
-        const orderB = elementOrderMap.get(b) ?? 0;
+    const sortedValues = () => {
+      return selectedValues.value.slice().sort((a, b) => {
+        const orderA = elementOrderMap.get(a) ?? elementOrderCounter;
+        const orderB = elementOrderMap.get(b) ?? elementOrderCounter;
         return orderA - orderB;
       });
-      emit2("change", new UniCheckboxGroupChangeEvent(sortedValues));
     };
+    watch(() => props2.modelValue, (next2, previous) => {
+      if (next2 !== void 0 || previous === void 0)
+        return;
+      const retained = new Set(previous.filter((value) => childSetters.has(value)));
+      selectedValues.value = Array.from(retained);
+      childSetters.forEach((setChecked, value) => setChecked(retained.has(value)));
+    });
     const ctx = {
-      register: (value, checked, setChecked) => {
+      modelChecked: (value) => {
+        var _a;
+        return (_a = props2.modelValue) == null ? void 0 : _a.includes(value);
+      },
+      register: (value, checked, setChecked, previous) => {
+        const order = previous === void 0 ? void 0 : elementOrderMap.get(previous);
+        if (previous !== void 0)
+          ctx.unregister(previous);
         childSetters.set(value, setChecked);
-        elementOrderMap.set(value, elementOrderCounter++);
-        updateSelection(value, checked);
-        if (initialSelected.value.indexOf(value) == -1 && checked) {
-          initialSelected.value.push(value);
+        elementOrderMap.set(value, order ?? elementOrderCounter++);
+        const initial = initialSelected.value;
+        if (props2.modelValue === void 0) {
+          updateSelection(value, checked);
+          if (previous === void 0 && checked && !initial.includes(value))
+            initial.push(value);
+        }
+        if (previous !== void 0 && previous !== value) {
+          const index2 = initial.indexOf(previous);
+          if (index2 < 0)
+            return;
+          if (initial.includes(value))
+            initial.splice(index2, 1);
+          else
+            initial[index2] = value;
         }
       },
       unregister: (value) => {
@@ -16702,9 +16551,16 @@ const _sfc_main$v = /* @__PURE__ */ defineVaporComponent({
         elementOrderMap.delete(value);
       },
       toggle: (value, checked, emitChange) => {
+        const changed = values.value.includes(value) !== checked;
+        if (props2.modelValue !== void 0)
+          selectedValues.value = props2.modelValue.slice();
         updateSelection(value, checked);
-        if (emitChange) {
-          dispatchEvent();
+        if (emitChange || props2.modelValue !== void 0) {
+          const next2 = sortedValues();
+          if (changed)
+            emit2("update:modelValue", next2);
+          if (emitChange)
+            emit2("change", new UniCheckboxGroupChangeEvent(next2));
         }
       },
       isChecked: (value) => {
@@ -16716,17 +16572,20 @@ const _sfc_main$v = /* @__PURE__ */ defineVaporComponent({
     const formCtx = inject(FORM_KEY, null);
     onMounted(() => {
       if (formCtx && props2.name) {
-        initialSelected.value = selectedValues.value.slice();
+        initialSelected.value = values.value.slice();
         formCtx.registerField({
           name: props2.name,
-          getValue: () => selectedValues.value.slice(),
+          getValue: () => values.value.slice(),
           reset: () => {
+            const changed = !sameArrayValues(values.value, initialSelected.value);
             const initial = new Set(initialSelected.value);
             selectedValues.value = initialSelected.value.slice();
             childSetters.forEach((setChecked, val) => {
               setChecked(initial.has(val));
             });
-            dispatchEvent();
+            if (changed)
+              emit2("update:modelValue", initialSelected.value.slice());
+            emit2("change", new UniCheckboxGroupChangeEvent(sortedValues()));
           }
         });
       }
@@ -17597,14 +17456,8 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
     });
     __expose({ renderRange, updateList, updateListIds, updateRenderInfo });
     const n9 = withComponentId("34459316", () => createComponent$1(__syscom_1, { onScroll: () => onScroll }, {
-      "refresher": extend$1(() => {
-        const n7 = createSlot(
-          "refresher",
-          null,
-          null,
-          4
-          /* FORWARDED */
-        );
+      "refresher": extend$1((_slotProps, _uniTextMode) => {
+        const n7 = createSlot("refresher", null, null, 4 | (_uniTextMode ? 256 : 0));
         return n7;
       }, {
         _: 1
@@ -19929,14 +19782,11 @@ const _sfc_main$h = /* @__PURE__ */ defineVaporComponent({
   emits: ["activeend"],
   setup(__props, { emit: __emit }) {
     const props2 = __props;
-    class UniCustomEvent3 {
-      constructor(type, detail) {
-        this.detail = detail;
-      }
-    }
-    class UniProgressActiveendEvent extends UniCustomEvent3 {
+    class UniProgressActiveendEvent extends UniCustomEvent$1 {
       constructor(type, curPercent) {
-        super(type, { curPercent });
+        super(type, {
+          detail: { curPercent }
+        });
       }
     }
     const emit2 = __emit;
@@ -20114,24 +19964,27 @@ const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
     const groupCtx = inject(RADIO_GROUP_KEY, null);
     const labelCtx = inject(LABEL_KEY, null);
     let unregisterLabelTarget = null;
-    const setChecked = (checked, syncGroup) => {
+    const setChecked = (checked, syncGroup, notify = false) => {
       if (syncGroup && groupCtx != null) {
         const value = toStringOrEmpty(props2.value);
         if (checked) {
-          groupCtx.setSelectedValue(value);
+          groupCtx.setSelectedValue(value, notify);
         } else if (groupCtx.selectedValue.value == value) {
-          groupCtx.setSelectedValue(null);
+          groupCtx.setSelectedValue(null, notify);
         }
         return;
       }
       isChecked.value = checked;
     };
     if (groupCtx != null) {
-      watch(() => groupCtx.selectedValue.value, (val) => {
-        setChecked(val == toStringOrEmpty(props2.value), false);
+      watch(() => groupCtx.selectedValue.value == toStringOrEmpty(props2.value), (checked) => {
+        setChecked(checked, false);
       }, { immediate: true });
-      watch(() => props2.checked, (value) => {
-        setChecked(value, true);
+      watch(() => props2.value, (next2, previous) => {
+        groupCtx.renameOption(toStringOrEmpty(previous), toStringOrEmpty(next2));
+      });
+      watch(() => props2.checked, (checked) => {
+        groupCtx.queueOptionChecked(toStringOrEmpty(props2.value), checked);
       });
     } else {
       watch(() => props2.checked, (value) => {
@@ -20183,7 +20036,7 @@ const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
         return isChecked.value;
       },
       setRadioChecked: (checked) => {
-        setChecked(checked, true);
+        setChecked(checked, true, true);
       }
     });
     const n0 = createIf(
@@ -20288,9 +20141,10 @@ const _sfc_main$f = /* @__PURE__ */ defineVaporComponent({
   },
   __name: "radio-group",
   props: {
+    modelValue: { type: [String, null] },
     name: { default: "", type: String }
   },
-  emits: ["change"],
+  emits: ["update:modelValue", "change"],
   setup(__props, { emit: __emit }) {
     class UniRadioGroupChangeEvent extends UniCustomEvent$1 {
       constructor(value) {
@@ -20301,17 +20155,46 @@ const _sfc_main$f = /* @__PURE__ */ defineVaporComponent({
     }
     const emit2 = __emit;
     const props2 = __props;
-    const selectedValue = ref(null);
+    const localValue = ref(null);
+    const selectedValue = computed(() => props2.modelValue === void 0 ? localValue.value : props2.modelValue);
     const initialValue = ref(null);
-    function setSelectedValue(val) {
-      if (selectedValue.value == val) {
+    watch(() => props2.modelValue, (next2, previous) => {
+      if (next2 === void 0 && previous !== void 0)
+        localValue.value = previous;
+    });
+    const renamedOptions = reactive(/* @__PURE__ */ new Map());
+    const pendingChecked = reactive(/* @__PURE__ */ new Map());
+    watch(() => renamedOptions.size + pendingChecked.size, () => {
+      if (props2.modelValue === void 0) {
+        if (localValue.value !== null)
+          localValue.value = renamedOptions.get(localValue.value) ?? localValue.value;
+        if (initialValue.value !== null)
+          initialValue.value = renamedOptions.get(initialValue.value) ?? initialValue.value;
+        pendingChecked.forEach((checked, value) => {
+          if (checked)
+            localValue.value = value;
+          else if (localValue.value === value)
+            localValue.value = null;
+        });
+      }
+      renamedOptions.clear();
+      pendingChecked.clear();
+    }, { flush: "post" });
+    function setSelectedValue(val, notify = false) {
+      if (selectedValue.value === val) {
         return;
       }
-      selectedValue.value = val;
+      if (props2.modelValue === void 0)
+        localValue.value = val;
+      if (notify)
+        emit2("update:modelValue", val);
     }
-    function change(val) {
-      setSelectedValue(val);
-      emit2("change", new UniRadioGroupChangeEvent(val));
+    async function change(val) {
+      const controlled = props2.modelValue !== void 0;
+      setSelectedValue(val, true);
+      if (controlled)
+        await nextTick();
+      emit2("change", new UniRadioGroupChangeEvent(toStringOrEmpty(val)));
     }
     function handleKeydown(event) {
       const direction2 = event.key === "ArrowUp" || event.key === "ArrowLeft" ? -1 : event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : 0;
@@ -20339,6 +20222,14 @@ const _sfc_main$f = /* @__PURE__ */ defineVaporComponent({
     }
     const ctx = {
       selectedValue,
+      renameOption: (previous, next2) => {
+        if (props2.modelValue === void 0)
+          renamedOptions.set(previous, next2);
+      },
+      queueOptionChecked: (value, checked) => {
+        if (props2.modelValue === void 0)
+          pendingChecked.set(value, checked);
+      },
       change,
       setSelectedValue
     };
@@ -20351,8 +20242,7 @@ const _sfc_main$f = /* @__PURE__ */ defineVaporComponent({
           name: props2.name,
           getValue: () => toStringOrEmpty(selectedValue.value),
           reset: () => {
-            selectedValue.value = initialValue.value;
-            emit2("change", new UniRadioGroupChangeEvent(toStringOrEmpty(initialValue.value)));
+            change(initialValue.value);
           }
         });
       }
@@ -20421,19 +20311,20 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
     max: { default: 100, type: Number },
     step: { default: 1, type: Number },
     value: { default: 0, type: Number },
+    modelValue: { default: null, type: [Number, null] },
     disabled: { type: Boolean, default: false },
     showValue: { type: Boolean, default: false },
-    activeColor: { default: "#007aff", type: null },
-    activeBackgroundColor: { default: "#007aff", type: null },
-    backgroundColor: { default: "#e9e9e9", type: null },
-    blockSize: { default: 28, type: [Number, null] },
-    blockColor: { default: "#ffffff", type: null },
-    foreColor: { default: "#ffffff", type: null },
+    activeColor: { default: "", type: null },
+    activeBackgroundColor: { default: "", type: null },
+    backgroundColor: { default: "", type: null },
+    blockSize: { default: null, type: [Number, null] },
+    blockColor: { default: "", type: null },
+    foreColor: { default: "", type: null },
     trackClass: { default: "", type: null },
     trackActiveClass: { default: "", type: null },
     thumbClass: { default: "", type: null }
   },
-  emits: ["change", "changing"],
+  emits: ["update:modelValue", "update:value", "change", "changing"],
   setup(__props, { expose: __expose, emit: __emit }) {
     const emit2 = __emit;
     const attrs2 = useAttrs$1();
@@ -20473,9 +20364,11 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
         }
       }
     });
-    const initialValue = props2.value;
-    const currentValue = ref(props2.value);
+    const propValue = computed(() => props2.modelValue ?? props2.value);
+    const initialValue = propValue.value;
+    const currentValue = ref(initialValue);
     const isDragging = ref(false);
+    let hasPendingValue = false;
     let trackTravelWidth = 0;
     let trackLeft = 0;
     let rafId = 0;
@@ -20573,6 +20466,19 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
       const fillScale = Math.max(0, Math.min(1, percentage));
       applyVisualPosition(percentage, fillScale);
     }
+    function emitModelValue(value) {
+      emit2("update:modelValue", value);
+      emit2("update:value", value);
+    }
+    function updateModelValue(newValue) {
+      const previousValue = currentValue.value;
+      renderVisuals(newValue);
+      const value = currentValue.value;
+      if (value != previousValue) {
+        emitModelValue(value);
+      }
+      return value;
+    }
     function cacheTrackGeometry(clientX, clientY) {
       trackTravelWidth = 0;
       trackLeft = 0;
@@ -20623,6 +20529,7 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
         resetInteractionState();
         return;
       }
+      const previousValue = currentValue.value;
       if (_activeStatus != -1) {
         const element = thumbRef.value;
         if (element != null && element.ownerDocument.activeElement === pointerStartFocus)
@@ -20634,6 +20541,8 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
       const value = currentValue.value;
       const changed = lastValue !== value;
       resetInteractionState();
+      if (previousValue != value)
+        emitModelValue(value);
       if (changed)
         emit2("change", new UniSliderChangeEvent(value));
     }
@@ -20672,8 +20581,8 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
           const newValue = calculateValue(pointerClientX);
           if (newValue === currentValue.value)
             return;
-          renderVisuals(newValue);
-          emit2("changing", new UniSliderChangeEvent(currentValue.value));
+          const value = updateModelValue(newValue);
+          emit2("changing", new UniSliderChangeEvent(value));
         });
         rafId = frameId;
       }
@@ -20789,8 +20698,8 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
       newValue = Math.max(min, Math.min(newValue, effectiveMax.value));
       if (newValue === currentValue.value)
         return;
-      renderVisuals(newValue);
-      emit2("change", new UniSliderChangeEvent(currentValue.value));
+      const value = updateModelValue(newValue);
+      emit2("change", new UniSliderChangeEvent(value));
     }
     function handleResize() {
       trackTravelWidth = 0;
@@ -20798,15 +20707,22 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
       renderVisuals(currentValue.value);
     }
     renderVisuals(currentValue.value);
+    watch(propValue, (newValue) => {
+      if (isDragging.value) {
+        hasPendingValue = true;
+        return;
+      }
+      hasPendingValue = false;
+      renderVisuals(newValue);
+    });
+    watch(isDragging, (dragging) => {
+      if (!dragging && hasPendingValue) {
+        hasPendingValue = false;
+        renderVisuals(propValue.value);
+      }
+    });
     onMounted(() => {
       nextTick(() => {
-        watch(() => {
-          return props2.value;
-        }, (newValue) => {
-          if (isDragging.value)
-            return;
-          renderVisuals(newValue);
-        });
         watch([
           () => props2.min,
           () => props2.max
@@ -20836,8 +20752,7 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
           name: props2.name,
           getValue: () => currentValue.value,
           reset: () => {
-            currentValue.value = initialValue;
-            renderVisuals(initialValue);
+            updateModelValue(initialValue);
           }
         });
       }
@@ -20914,7 +20829,7 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
       const _thumbTranslateX = unref(thumbTranslateX);
       const _props_disabled = _props.disabled;
       setClass(n2, ["slider-track-bg", _props.trackClass]);
-      setClass(n1, ["slider-track-fill", _props.trackActiveClass]);
+      setClass(n1, ["slider-track-fill", [_props_disabled ? "slider-track-fill-disabled" : "", _props.trackActiveClass]]);
       setStyle(n1, { transform: `scaleX(${unref(trackActiveScaleX)})` });
       setStyle(n4, ["overflow: visible; align-self: flex-start;z-index: 2;", { width: "100%", transform: `translateX(${_thumbTranslateX}%)` }]);
       setProp(n3, "tabindex", _props_disabled ? -1 : 0);
@@ -22819,27 +22734,21 @@ const _sfc_main$8 = /* @__PURE__ */ defineVaporComponent({
       onScroll: () => onScroll,
       onScrollend: () => onScrollEnd
     }, {
-      "refresher": extend$1(() => {
-        const n4 = createSlot(
-          "refresher",
-          null,
-          null,
-          4
-          /* FORWARDED */
-        );
+      "refresher": extend$1((_slotProps, _uniTextMode) => {
+        const n4 = createSlot("refresher", null, null, 4 | (_uniTextMode ? 256 : 0));
         return n4;
       }, {
         _: 1
         /* NON_STABLE */
       }),
-      "default": () => {
+      "default": (_slotProps1, _uniTextMode1) => {
         const n3 = t0$8();
         const n2 = child(n3);
         const n1 = next(n2);
         setInsertionState(n3, n2);
         createSlot();
         setStaticTemplateRef(n1, placeholderElement, null, "placeholderElement");
-        const n6 = createSlot("load-more");
+        const n6 = createSlot("load-more", null, null, 0 | (_uniTextMode1 ? 256 : 0));
         return [n3, n6];
       }
     }, true));
@@ -22852,11 +22761,11 @@ const _sfc_main$8 = /* @__PURE__ */ defineVaporComponent({
     return n7;
   }
 });
-const _t0$7 = template('<text class="uni-video-icon uni-video-toast-icon">', false, 1);
-const _t1$3 = template("<div><!><div class=uni-video-toast-draw></div>");
-const _t2$1 = template('<div><video></video><div class="uni-video-bar uni-video-bar-full"><div class=uni-video-controls><div></div><div class=uni-video-current-time> </div><div class=uni-video-progress-container><div><div class=uni-video-progress-buffered></div><div class=uni-video-progress-played></div><div><div class=uni-video-inner></div></div></div></div><div class=uni-video-duration> </div></div><div></div><div></div></div><div style="z-index: 0;" class=uni-video-danmu></div> <div class=uni-video-loading></div><div><div class=uni-video-toast-title><span class=uni-video-toast-title-current-time> </span> </div></div><div class=uni-video-slots> ', 1);
-const _t3$1 = template('<div class=uni-video-cover><div class="uni-video-cover-play-button uni-video-icon"></div>', 1);
-const _t4$1 = template('<text class="uni-video-icon uni-video-toast-icon">', 1, 1);
+const _t0$7 = template("<div> <div class=uni-video-toast-draw></div>");
+const _t1$3 = template('<div><video></video><div><div></div><div class=uni-video-current-time> </div><div><div></div></div><div class=uni-video-duration> </div><div></div><div></div></div><div style="z-index: 0;" class=uni-video-danmu></div> <!><div><span class=uni-video-toast-title-current-time> </span> </div><div class=uni-video-slots> ', 1);
+const _t2$1 = template("<div class=uni-video-cover>", 1);
+const _t3$1 = template('<div class="uni-video-cover-play-button uni-video-icon">', 1);
+const _t4$1 = template('<span class="uni-video-icon uni-video-toast-icon">', 1);
 function formatTime(val) {
   val = val > 0 && val < Infinity ? val : 0;
   const h = Math.floor(val / 3600);
@@ -23259,18 +23168,10 @@ function useControls(props2, videoState, containerRef, gesture, seek, seeking) {
     controlsVisible
   });
   function clickProgress(event) {
-    const $progress = progressRef.value;
-    let element = event.target;
-    let x = event.offsetX;
-    while (element && element !== $progress) {
-      x += element.offsetLeft;
-      element = element.parentNode;
-    }
-    const w = $progress.offsetWidth;
-    let progress = 0;
-    if (x >= 0 && x <= w) {
-      progress = x / w;
-      seek(videoState.currentDuration * progress);
+    const rect = progressRef.value.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    if (rect.width > 0 && x >= 0 && x <= rect.width) {
+      seek(videoState.currentDuration * x / rect.width);
     }
   }
   function toggleControls() {
@@ -23385,7 +23286,7 @@ function useControls(props2, videoState, containerRef, gesture, seek, seeking) {
       }
     }
     function start(toucher, fromVideo = false) {
-      const rect = (fromVideo ? container : ball.parentElement).getBoundingClientRect();
+      const rect = (fromVideo ? container : progress).getBoundingClientRect();
       trackWidth = rect.width;
       if (!trackWidth)
         return false;
@@ -23759,27 +23660,23 @@ function useVideoComponent(props2, { emit: emit2, attrs: attrs2, slots }) {
     render: () => {
       return (() => {
         const _setTemplateRef = createTemplateRefSetter();
-        const _n0 = _t2$1();
+        const _n0 = _t1$3();
         const _n1 = child(_n0);
         const _n2 = next(_n1);
-        let _p0 = child(_n2);
-        const _n3 = child(_p0);
+        const _n3 = child(_n2);
         const _n4 = next(_n3);
         const _n5 = next(_n4);
-        const _n9 = child(_n5);
-        const _n6 = child(_n9);
-        const _n7 = next(_n6);
+        const _n6 = child(_n5);
+        const _n7 = next(_n5);
         const _n8 = next(_n7);
-        const _n10 = next(_n5);
-        const _n11 = next(_p0);
-        const _n12 = next(_n11);
-        const _n13 = next(_n2);
-        const _n14 = next(_n13, true);
-        const _n27 = next(_n14);
-        const _n30 = next(_n27);
-        const _n28 = child(child(_n30));
-        const _n29 = next(_n28, true);
-        const _n31 = next(_n30);
+        const _n9 = next(_n8);
+        const _n10 = next(_n2);
+        const _n11 = next(_n10, true);
+        const _n23 = next(_n11);
+        const _n21 = next(_n23);
+        const _n19 = child(_n21);
+        const _n20 = next(_n19, true);
+        const _n22 = next(_n21);
         on$1(_n0, "touchstart", onTouchstart);
         on$1(_n0, "touchend", onTouchend);
         on$1(_n0, "touchcancel", onTouchend);
@@ -23817,22 +23714,24 @@ function useVideoComponent(props2, { emit: emit2, attrs: attrs2, slots }) {
         setNodes(_x4, () => formatTime(videoState.currentTime));
         on$1(_n5, "click", withModifiers(clickProgress, ["stop"]));
         applyVShow(_n5, () => props2.showProgress);
-        on$1(_n8, "click", withModifiers(() => {
+        on$1(_n6, "click", withModifiers(() => {
         }, ["stop"]));
-        applyVShow(_n10, () => props2.showProgress);
-        const _x10 = txt(_n10);
-        setNodes(_x10, () => formatTime(videoState.currentDuration));
-        applyVShow(_n11, () => props2.danmuBtn);
-        on$1(_n11, "click", withModifiers(toggleDanmu, ["stop"]));
-        applyVShow(_n12, () => props2.showFullscreenBtn);
-        on$1(_n12, "click", withModifiers(() => toggleFullscreen(!fullscreenState.fullscreen), ["stop"]));
-        applyVShow(_n13, () => videoState.start && danmuState.enable);
-        setNodes(_n14, () => controlsState.centerPlayBtnShow && (() => {
-          const _n02 = _t3$1();
-          const _n16 = child(_n02);
+        applyVShow(_n7, () => props2.showProgress);
+        const _x7 = txt(_n7);
+        setNodes(_x7, () => formatTime(videoState.currentDuration));
+        applyVShow(_n8, () => props2.danmuBtn);
+        on$1(_n8, "click", withModifiers(toggleDanmu, ["stop"]));
+        applyVShow(_n9, () => props2.showFullscreenBtn);
+        on$1(_n9, "click", withModifiers(() => toggleFullscreen(!fullscreenState.fullscreen), ["stop"]));
+        applyVShow(_n10, () => videoState.start && danmuState.enable);
+        setNodes(_n11, () => controlsState.centerPlayBtnShow && (() => {
+          const _n02 = _t2$1();
           on$1(_n02, "click", withModifiers(() => {
           }, ["stop"]));
-          on$1(_n16, "click", withModifiers(play, ["stop"]));
+          return _n02;
+        })(), () => controlsState.centerPlayBtnShow && (() => {
+          const _n02 = _t3$1();
+          on$1(_n02, "click", withModifiers(play, ["stop"]));
           return _n02;
         })());
         renderEffect(() => {
@@ -23857,65 +23756,72 @@ function useVideoComponent(props2, { emit: emit2, attrs: attrs2, slots }) {
             }
           ]);
           _setTemplateRef(_n1, videoRef);
+          setClassName(_n2, 1 | 2 | (!props2.showProgress ? 4 : 0), [
+            " uni-video-bar",
+            " uni-video-bar-full",
+            " uni-video-bar-no-progress"
+          ]);
           setClassName(_n3, 1 | 2 | (!videoState.playing ? 4 : 0) | (videoState.playing ? 8 : 0), [
             " uni-video-icon",
             " uni-video-control-button",
             " uni-video-control-button-play",
             " uni-video-control-button-pause"
           ]);
-          setClassName(_n9, 1 | (progressing.value ? 2 : 0), [" uni-video-progress", " uni-video-progress-progressing"]);
-          setStyle(_n6, {
-            width: videoState.buffered - videoState.progress + "%",
-            left: videoState.progress + "%"
+          setClassName(_n5, 1 | (progressing.value ? 2 : 0), [" uni-video-progress", " uni-video-progress-progressing"]);
+          setStyle(_n5, {
+            // 伪元素绘制播放和缓冲进度，圆点保留独立的拖动区域。
+            "--uni-video-progress": videoState.progress + "%",
+            "--uni-video-buffered": videoState.buffered + "%"
           });
-          setStyle(_n7, { width: videoState.progress + "%" });
-          setStyle(_n8, { left: videoState.progress + "%" });
-          setClassName(_n8, 1 | (progressing.value ? 2 : 0), [" uni-video-ball", " uni-video-ball-progressing"]);
-          _setTemplateRef(_n8, ballRef);
+          setStyle(_n6, { left: videoState.progress + "%" });
+          setClassName(_n6, 1 | (progressing.value ? 2 : 0), [" uni-video-ball", " uni-video-ball-progressing"]);
+          _setTemplateRef(_n6, ballRef);
           _setTemplateRef(_n5, progressRef);
-          setClassName(_n11, 1 | 2 | (danmuState.enable ? 4 : 0), [
+          setClassName(_n8, 1 | 2 | (danmuState.enable ? 4 : 0), [
             " uni-video-icon",
             " uni-video-danmu-button",
             " uni-video-danmu-button-active"
           ]);
-          setClassName(_n12, 1 | 2 | (fullscreenState.fullscreen ? 4 : 0), [
+          setClassName(_n9, 1 | 2 | (fullscreenState.fullscreen ? 4 : 0), [
             " uni-video-icon",
             " uni-video-fullscreen",
             " uni-video-type-fullscreen"
           ]);
-          _setTemplateRef(_n13, danmuRef);
+          _setTemplateRef(_n10, danmuRef);
         });
-        setInsertionState(_n27);
+        setInsertionState(_n0, _n23);
         createIf(() => gestureState.gestureType === "volume", () => {
-          const _n24 = _t1$3();
-          const _n23 = child(_n24);
-          const _n22 = next(_n23);
-          renderEffect(() => setClassName(_n24, 1 | (gestureState.toastThin ? 2 : 0), [" uni-video-toast-container", " uni-video-toast-container-thin"]));
-          setInsertionState(_n24, _n23);
-          createIf(() => !gestureState.toastThin && gestureState.volumeNew > 0 && gestureState.gestureType === "volume", () => {
-            const _n19 = _t0$7();
-            return _n19;
-          }, () => {
-            const _n21 = createNodes(() => !gestureState.toastThin && (() => {
-              const _n02 = _t4$1();
-              return _n02;
-            })());
-            return _n21;
-          }, 265);
-          setStyle(_n24, { marginTop: `5px` });
-          renderEffect(() => setStyle(_n22, { width: `${gestureState.volumeNew * 100}%` }));
-          return _n24;
+          const _n16 = _t0$7();
+          const _n14 = child(_n16, true);
+          const _n15 = next(_n14);
+          setNodes(_n14, () => !gestureState.toastThin && (() => {
+            const _n52 = _t4$1();
+            setInsertionState(_n52);
+            createIf(() => gestureState.volumeNew > 0, () => {
+              const _n24 = createNodes("");
+              return _n24;
+            }, () => {
+              const _n42 = createNodes("");
+              return _n42;
+            }, 266);
+            return _n52;
+          })());
+          renderEffect(() => {
+            setClassName(_n16, 1 | (gestureState.toastThin ? 2 : 0), [" uni-video-toast-container", " uni-video-toast-container-thin"]);
+            setStyle(_n15, { width: `${gestureState.volumeNew * 100}%` });
+          });
+          return _n16;
         }, () => {
-          const _n26 = createNodes(null);
-          return _n26;
-        }, 521);
-        const _x28 = txt(_n28);
-        setNodes(_x28, () => formatTime(gestureState.currentTimeNew));
-        setNodes(_n29, " / ", () => formatTime(videoState.currentDuration));
-        const _x31 = txt(_n31);
-        setNodes(_x31, () => slots.default && slots.default());
+          const _n18 = createNodes(null);
+          return _n18;
+        }, 265);
+        const _x19 = txt(_n19);
+        setNodes(_x19, () => formatTime(gestureState.currentTimeNew));
+        setNodes(_n20, " / ", () => formatTime(videoState.currentDuration));
+        const _x22 = txt(_n22);
+        setNodes(_x22, () => slots.default && slots.default());
         renderEffect(() => {
-          setClassName(_n30, 1 | (progressing.value ? 2 : 0), [" uni-video-toast", " uni-video-toast-progress"]);
+          setClassName(_n21, 1 | (progressing.value ? 2 : 0), [" uni-video-toast", " uni-video-toast-progress"]);
           _setTemplateRef(_n0, containerRef);
         });
         return _n0;
@@ -27389,7 +27295,7 @@ function initHistory() {
 }
 const index = {
   install(app) {
-    setRealPathResolver(getRealPath);
+    setRealPathResolver((src) => src && getRealPath(src));
     setNativeEventNormalizer(normalizeVaporNativeEvent);
     document.documentElement.style.colorScheme = __uniConfig.darkmode ? "light dark" : "light";
     initApp(app);
@@ -31997,7 +31903,7 @@ const chooseLocation = /* @__PURE__ */ defineAsyncApi(
     );
   }
 );
-const t0$5 = template("<span uni-text data-v-212d40c7 class=uni-modal-dialog__title> ");
+const t0$5 = template("<span uni-text data-v-212d40c7 style=--uni-text-max-lines:2 uni-text-max-lines class=uni-modal-dialog__title> ");
 const t1$3 = template("<span uni-text data-v-212d40c7 class=uni-modal-dialog__message> ");
 const t2$2 = template('<div uni-view data-v-212d40c7 class="uni-modal-dialog__action uni-modal-dialog__action--cancel"><span uni-text data-v-212d40c7 class=uni-modal-dialog__action-text> ');
 const t3 = template("<div uni-view data-v-212d40c7 class=uni-modal-dialog__split>", 2);
@@ -32293,6 +32199,7 @@ const _sfc_main$5 = /* @__PURE__ */ defineVaporComponent({
       const n14 = t2$2();
       const n13 = child(n14);
       const x13 = txt(n13);
+      setTextMaxLines(n13, 1);
       on$1(n14, "click", handleCancel);
       setHover(n14, "uni-modal-dialog__action--hover", false, 50, 400, "uni-modal-dialog__action uni-modal-dialog__action--cancel");
       renderEffect(() => {
@@ -32313,6 +32220,7 @@ const _sfc_main$5 = /* @__PURE__ */ defineVaporComponent({
       /* TRUE_SINGLE_ROOT, TRUE_NO_SCOPE */
     );
     const x18 = txt(n18);
+    setTextMaxLines(n18, 1);
     on$1(n19, "click", handleSure);
     setHover(n19, "uni-modal-dialog__action--hover", false, 50, 400, "uni-modal-dialog__action uni-modal-dialog__action--confirm");
     renderEffect(() => {
@@ -32478,7 +32386,7 @@ const showModal = /* @__PURE__ */ defineAsyncApi(
     );
   }
 );
-const t0$4 = template("<span uni-text data-v-212d40c7 class=uni-loading-dialog__title> ");
+const t0$4 = template("<span uni-text data-v-212d40c7 style=--uni-text-max-lines:1 uni-text-max-lines class=uni-loading-dialog__title> ");
 const t1$2 = template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7>", 1);
 const _sfc_main$4 = /* @__PURE__ */ defineVaporComponent({
   __name: "showLoading",
@@ -35067,6 +34975,7 @@ export {
   uploadFile,
   upx2px,
   useI18n,
+  usePageTeleportTarget,
   useTabBar,
   vibrateLong,
   vibrateShort

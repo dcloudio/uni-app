@@ -242,12 +242,12 @@
   var redefine$2 = _redefineExports;
   var ctx = _ctx;
   var PROTOTYPE$1 = "prototype";
-  var $export$5 = function(type, name, source) {
-    var IS_FORCED = type & $export$5.F;
-    var IS_GLOBAL = type & $export$5.G;
-    var IS_STATIC = type & $export$5.S;
-    var IS_PROTO = type & $export$5.P;
-    var IS_BIND = type & $export$5.B;
+  var $export$6 = function(type, name, source) {
+    var IS_FORCED = type & $export$6.F;
+    var IS_GLOBAL = type & $export$6.G;
+    var IS_STATIC = type & $export$6.S;
+    var IS_PROTO = type & $export$6.P;
+    var IS_BIND = type & $export$6.B;
     var target = IS_GLOBAL ? global$2 : IS_STATIC ? global$2[name] || (global$2[name] = {}) : (global$2[name] || {})[PROTOTYPE$1];
     var exports = IS_GLOBAL ? core$1 : core$1[name] || (core$1[name] = {});
     var expProto = exports[PROTOTYPE$1] || (exports[PROTOTYPE$1] = {});
@@ -259,7 +259,7 @@
       out2 = (own ? target : source)[key2];
       exp = IS_BIND && own ? ctx(out2, global$2) : IS_PROTO && typeof out2 == "function" ? ctx(Function.call, out2) : out2;
       if (target)
-        redefine$2(target, key2, out2, type & $export$5.U);
+        redefine$2(target, key2, out2, type & $export$6.U);
       if (exports[key2] != out2)
         hide$2(exports, key2, exp);
       if (IS_PROTO && expProto[key2] != out2)
@@ -267,15 +267,15 @@
     }
   };
   global$2.core = core$1;
-  $export$5.F = 1;
-  $export$5.G = 2;
-  $export$5.S = 4;
-  $export$5.P = 8;
-  $export$5.B = 16;
-  $export$5.W = 32;
-  $export$5.U = 64;
-  $export$5.R = 128;
-  var _export = $export$5;
+  $export$6.F = 1;
+  $export$6.G = 2;
+  $export$6.S = 4;
+  $export$6.P = 8;
+  $export$6.B = 16;
+  $export$6.W = 32;
+  $export$6.U = 64;
+  $export$6.R = 128;
+  var _export = $export$6;
   var ceil = Math.ceil;
   var floor = Math.floor;
   var _toInteger = function(it) {
@@ -450,7 +450,7 @@
     }
     return O instanceof Object ? ObjectProto : null;
   };
-  var $export$4 = _export;
+  var $export$5 = _export;
   var redefine$1 = _redefineExports;
   var hide$1 = _hide;
   var Iterators$2 = _iterators;
@@ -490,7 +490,7 @@
     var proto2 = Base.prototype;
     var $native = proto2[ITERATOR$1] || proto2[FF_ITERATOR] || DEFAULT && proto2[DEFAULT];
     var $default = $native || getMethod(DEFAULT);
-    var $entries = DEFAULT ? !DEF_VALUES ? $default : getMethod("entries") : void 0;
+    var $entries2 = DEFAULT ? !DEF_VALUES ? $default : getMethod("entries") : void 0;
     var $anyNative = NAME2 == "Array" ? proto2.entries || $native : $native;
     var methods, key2, IteratorPrototype2;
     if ($anyNative) {
@@ -516,7 +516,7 @@
       methods = {
         values: DEF_VALUES ? $default : getMethod(VALUES),
         keys: IS_SET ? $default : getMethod(KEYS),
-        entries: $entries
+        entries: $entries2
       };
       if (FORCED)
         for (key2 in methods) {
@@ -524,7 +524,7 @@
             redefine$1(proto2, key2, methods[key2]);
         }
       else
-        $export$4($export$4.P + $export$4.F * (BUGGY || VALUES_BUG), NAME2, methods);
+        $export$5($export$5.P + $export$5.F * (BUGGY || VALUES_BUG), NAME2, methods);
     }
     return methods;
   };
@@ -777,6 +777,36 @@
   function includeBooleanAttr(value) {
     return !!value || value === "";
   }
+  var _objectPie = {};
+  _objectPie.f = {}.propertyIsEnumerable;
+  var DESCRIPTORS = _descriptors;
+  var getKeys = _objectKeys;
+  var toIObject$2 = _toIobject;
+  var isEnum = _objectPie.f;
+  var _objectToArray = function(isEntries) {
+    return function(it) {
+      var O = toIObject$2(it);
+      var keys = getKeys(O);
+      var length = keys.length;
+      var i2 = 0;
+      var result = [];
+      var key2;
+      while (length > i2) {
+        key2 = keys[i2++];
+        if (!DESCRIPTORS || isEnum.call(O, key2)) {
+          result.push(isEntries ? [key2, O[key2]] : O[key2]);
+        }
+      }
+      return result;
+    };
+  };
+  var $export$4 = _export;
+  var $entries = _objectToArray(true);
+  $export$4($export$4.S, "Object", {
+    entries: function entries2(it) {
+      return $entries(it);
+    }
+  });
   var LINEFEED = "\n";
   var PRIMARY_COLOR = "#007aff";
   var SCHEME_RE = /^([a-z-]+:)?\/\//i;
@@ -1055,11 +1085,11 @@
   var ACTION_TYPE_ADD_WXS_EVENT = 12;
   var ACTION_TYPE_PAGE_SCROLL = 15;
   var ACTION_TYPE_EVENT = 20;
-  function debounce(fn, delay, _ref2) {
+  function debounce(fn, delay, _ref8) {
     var {
       clearTimeout: clearTimeout2,
       setTimeout: setTimeout2
-    } = _ref2;
+    } = _ref8;
     var timeout;
     var newFn = function() {
       clearTimeout2(timeout);
@@ -11890,29 +11920,6 @@
     }
     return number < 0 ? -result : result;
   });
-  var _objectPie = {};
-  _objectPie.f = {}.propertyIsEnumerable;
-  var DESCRIPTORS = _descriptors;
-  var getKeys = _objectKeys;
-  var toIObject$2 = _toIobject;
-  var isEnum = _objectPie.f;
-  var _objectToArray = function(isEntries) {
-    return function(it) {
-      var O = toIObject$2(it);
-      var keys = getKeys(O);
-      var length = keys.length;
-      var i2 = 0;
-      var result = [];
-      var key2;
-      while (length > i2) {
-        key2 = keys[i2++];
-        if (!DESCRIPTORS || isEnum.call(O, key2)) {
-          result.push(isEntries ? [key2, O[key2]] : O[key2]);
-        }
-      }
-      return result;
-    };
-  };
   var $export$2 = _export;
   var $values = _objectToArray(false);
   $export$2($export$2.S, "Object", {
@@ -14610,7 +14617,7 @@
             "uni-checkbox-input-disabled": props2.disabled
           }],
           "style": checkboxStyle.value
-        }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.disabled ? "currentColor" : props2.foreColor || props2.iconColor || props2.color, 22) : ""], 6), slots.default && slots.default()], 4)], 16, ["id", "onClick"]);
+        }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.disabled ? "" : props2.foreColor || props2.iconColor || props2.color, 22) : ""], 6), slots.default && slots.default()], 4)], 16, ["id", "onClick"]);
       };
     }
   });
@@ -19834,7 +19841,7 @@
         var hoverStyle = hoverBorderColor ? {
           "--HOVER-BD-COLOR": hoverBorderColor
         } : void 0;
-        var iconColor = props2.iconColor || "currentColor";
+        var iconColor = props2.iconColor;
         return createVNode("uni-radio", mergeProps(booleanAttrs, {
           "id": props2.id,
           "onClick": _onClick,
@@ -19848,7 +19855,7 @@
             "uni-radio-input-disabled": props2.disabled
           }],
           "style": radioStyle
-        }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.disabled ? "currentColor" : iconColor, 18) : ""], 6), slots.default && slots.default()], 4)], 16, ["id", "onClick"]);
+        }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.disabled ? "" : iconColor, 18) : ""], 6), slots.default && slots.default()], 4)], 16, ["id", "onClick"]);
       };
     }
   });
@@ -21262,6 +21269,9 @@
       type: [Number, String],
       default: 0
     },
+    modelValue: {
+      type: [Number, String]
+    },
     step: {
       type: [Number, String],
       default: 1
@@ -21297,7 +21307,7 @@
   const Slider = /* @__PURE__ */ defineBuiltInComponent({
     name: "Slider",
     props: props$h,
-    emits: ["changing", "change"],
+    emits: ["changing", "change", "update:modelValue", "update:value"],
     setup(props2, _ref) {
       var {
         emit: emit2
@@ -21305,22 +21315,30 @@
       var sliderRef = ref(null);
       var sliderValueRef = ref(null);
       var sliderHandleRef = ref(null);
-      var sliderValue = ref(Number(props2.value));
+      var propValue = computed(() => {
+        var _props$modelValue;
+        return (_props$modelValue = props2.modelValue) !== null && _props$modelValue !== void 0 ? _props$modelValue : props2.value;
+      });
+      var sliderValue = ref(Number(propValue.value));
       if (sliderValue.value < Number(props2.min)) {
         sliderValue.value = Number(props2.min);
       }
       if (sliderValue.value > Number(props2.max)) {
         sliderValue.value = Number(props2.max);
       }
-      watch(() => props2.value, (val) => {
-        sliderValue.value = Number(val);
+      watch(propValue, (val) => {
+        sliderValue.value = Math.max(Number(props2.min), Math.min(Number(props2.max), Number(val)));
       });
       var trigger2 = useCustomEvent(sliderRef, emit2);
+      var updateModelValue = (value) => {
+        emit2("update:modelValue", value);
+        emit2("update:value", value);
+      };
       var state = useSliderState(props2, sliderValue);
       var {
         _onClick,
         _onTrack
-      } = useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger2);
+      } = useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger2, updateModelValue);
       onMounted(() => {
         useTouchtrack(sliderHandleRef.value, _onTrack);
       });
@@ -21335,7 +21353,9 @@
           "ref": sliderRef,
           "onClick": withWebEvent(_onClick)
         }, [createVNode("div", {
-          "class": "uni-slider-wrapper"
+          "class": ["uni-slider-wrapper", {
+            "uni-slider-disabled": props2.disabled
+          }]
         }, [createVNode("div", {
           "class": "uni-slider-tap-area"
         }, [createVNode("div", {
@@ -21354,47 +21374,27 @@
         }, null, 4)], 4)]), withDirectives(createVNode("span", {
           "ref": sliderValueRef,
           "class": "uni-slider-value"
-        }, [sliderValue.value], 512), [[vShow, props2.showValue]])])], 8, ["onClick"]);
+        }, [sliderValue.value], 512), [[vShow, props2.showValue]])], 2)], 8, ["onClick"]);
       };
     }
   });
   var getValueWidth = (value, min2, max2) => {
     max2 = Number(max2);
     min2 = Number(min2);
-    return 100 * (value - min2) / (max2 - min2) + "%";
+    return max2 > min2 ? 100 * (value - min2) / (max2 - min2) + "%" : "0%";
   };
   function useSliderState(props2, sliderValue) {
     var _getValueWidth = () => {
       return getValueWidth(sliderValue.value, props2.min, props2.max);
     };
-    var _getBgColor = () => {
-      var backgroundColor = props2.backgroundColor;
-      var color = props2.color;
-      if (backgroundColor && backgroundColor !== "#e9e9e9") {
-        return backgroundColor;
-      }
-      if (color && color !== "#007aff")
-        return color;
-      return backgroundColor || color;
-    };
-    var _getActiveColor = () => {
-      var activeColor = props2.activeColor;
-      var selectedColor = props2.selectedColor;
-      if (activeColor && activeColor !== "#007aff")
-        return activeColor;
-      if (selectedColor && selectedColor !== "#e9e9e9") {
-        return selectedColor;
-      }
-      return activeColor || selectedColor;
-    };
     return {
-      setBgColor: () => createBackgroundColorStyle(_getBgColor()),
+      setBgColor: () => createBackgroundColorStyle(props2.backgroundColor || props2.color),
       setBlockBg: () => ({
         left: _getValueWidth()
       }),
       setActiveColor: () => withBackgroundColor({
         width: _getValueWidth()
-      }, _getActiveColor()),
+      }, props2.activeColor || props2.selectedColor),
       setBlockStyle: () => withBackgroundColor({
         width: props2.blockSize + "px",
         height: props2.blockSize + "px",
@@ -21404,7 +21404,7 @@
       }, props2.blockColor)
     };
   }
-  function useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger2) {
+  function useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger2, updateModelValue) {
     var truthStep = computed(() => {
       var step2 = Number(props2.step);
       if (isNaN(step2)) {
@@ -21425,6 +21425,7 @@
       return Math.round((value - min2) / step2) * step2 + min2;
     };
     var _onUserChangedValue = (e2) => {
+      var previousValue = sliderValue.value;
       var max2 = Number(props2.max);
       var min2 = Number(props2.min);
       var sliderRightBox = sliderValueRef.value;
@@ -21437,6 +21438,9 @@
       var proportion = (e2.x - boxLeft) / offsetWidth;
       var stepDecimal = (truthStep.value + "").split(".")[1];
       sliderValue.value = parseFloat(_filterValue(min2, truthStep.value, lerp(min2, max2, proportion)).toFixed(stepDecimal ? stepDecimal.length : 0));
+      if (sliderValue.value !== previousValue) {
+        updateModelValue(sliderValue.value);
+      }
     };
     var _onTrack = (e2) => {
       if (!props2.disabled) {
@@ -21452,7 +21456,13 @@
     var uniForm = inject(uniFormKey, false);
     if (!!uniForm) {
       var field = {
-        reset: () => sliderValue.value = Number(props2.min),
+        reset: () => {
+          var value = Number(props2.min);
+          if (sliderValue.value !== value) {
+            sliderValue.value = value;
+            updateModelValue(value);
+          }
+        },
         submit: () => {
           var data = ["", null];
           if (props2.name !== "") {
@@ -23816,18 +23826,10 @@
       controlsVisible
     });
     function clickProgress(event) {
-      var $progress = progressRef.value;
-      var element = event.target;
-      var x = event.offsetX;
-      while (element && element !== $progress) {
-        x += element.offsetLeft;
-        element = element.parentNode;
-      }
-      var w = $progress.offsetWidth;
-      var progress = 0;
-      if (x >= 0 && x <= w) {
-        progress = x / w;
-        seek(videoState.currentDuration * progress);
+      var rect = progressRef.value.getBoundingClientRect();
+      var x = event.clientX - rect.left;
+      if (rect.width > 0 && x >= 0 && x <= rect.width) {
+        seek(videoState.currentDuration * x / rect.width);
       }
     }
     function toggleControls() {
@@ -23944,7 +23946,7 @@
       }
       function start(toucher) {
         var fromVideo = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : false;
-        var rect = (fromVideo ? container : ball.parentElement).getBoundingClientRect();
+        var rect = (fromVideo ? container : progress).getBoundingClientRect();
         trackWidth = rect.width;
         if (!trackWidth)
           return false;
@@ -24411,11 +24413,13 @@
           "onWebkitendfullscreen": () => emitFullscreenChange(false),
           "onX5videoexitfullscreen": () => emitFullscreenChange(false)
         }), null, 16, ["muted", "loop", "src", "poster", "autoplay", "webkit-playsinline", "playsinline", "onDurationchange", "onLoadedmetadata", "onProgress", "onWaiting", "onError", "onPlay", "onPause", "onEnded", "onTimeupdate", "onWebkitbeginfullscreen", "onX5videoenterfullscreen", "onWebkitendfullscreen", "onX5videoexitfullscreen"]), withDirectives(createVNode("div", {
-          "class": "uni-video-bar uni-video-bar-full",
+          "class": {
+            "uni-video-bar": true,
+            "uni-video-bar-full": true,
+            "uni-video-bar-no-progress": !props2.showProgress
+          },
           "onClick": withModifiers(() => {
           }, ["stop"])
-        }, [createVNode("div", {
-          "class": "uni-video-controls"
         }, [withDirectives(createVNode("div", {
           "class": {
             "uni-video-icon": true,
@@ -24428,25 +24432,17 @@
           "class": "uni-video-current-time"
         }, [formatTime(videoState.currentTime)], 512), [[vShow, props2.showProgress]]), withDirectives(createVNode("div", {
           "ref": progressRef,
-          "class": "uni-video-progress-container",
-          "onClick": withModifiers(clickProgress, ["stop"])
-        }, [createVNode("div", {
           "class": {
             "uni-video-progress": true,
             "uni-video-progress-progressing": progressing.value
-          }
+          },
+          "style": {
+            // 伪元素绘制播放和缓冲进度，圆点保留独立的拖动区域。
+            "--uni-video-progress": videoState.progress + "%",
+            "--uni-video-buffered": videoState.buffered + "%"
+          },
+          "onClick": withModifiers(clickProgress, ["stop"])
         }, [createVNode("div", {
-          "style": {
-            width: videoState.buffered - videoState.progress + "%",
-            left: videoState.progress + "%"
-          },
-          "class": "uni-video-progress-buffered"
-        }, null, 4), createVNode("div", {
-          "style": {
-            width: videoState.progress + "%"
-          },
-          "class": "uni-video-progress-played"
-        }, null, 4), createVNode("div", {
           "ref": ballRef,
           "style": {
             left: videoState.progress + "%"
@@ -24457,11 +24453,9 @@
             "uni-video-ball": true,
             "uni-video-ball-progressing": progressing.value
           }
-        }, [createVNode("div", {
-          "class": "uni-video-inner"
-        }, null)], 14, ["onClick"])], 2)], 8, ["onClick"]), [[vShow, props2.showProgress]]), withDirectives(createVNode("div", {
+        }, null, 14, ["onClick"])], 14, ["onClick"]), [[vShow, props2.showProgress]]), withDirectives(createVNode("div", {
           "class": "uni-video-duration"
-        }, [formatTime(videoState.currentDuration)], 512), [[vShow, props2.showProgress]])]), withDirectives(createVNode("div", {
+        }, [formatTime(videoState.currentDuration)], 512), [[vShow, props2.showProgress]]), withDirectives(createVNode("div", {
           "class": {
             "uni-video-icon": true,
             "uni-video-danmu-button": true,
@@ -24475,7 +24469,7 @@
             "uni-video-type-fullscreen": fullscreenState.fullscreen
           },
           "onClick": withModifiers(() => toggleFullscreen(!fullscreenState.fullscreen), ["stop"])
-        }, null, 10, ["onClick"]), [[vShow, props2.showFullscreenBtn]])], 8, ["onClick"]), [[vShow, controlsState.controlsShow]]), withDirectives(createVNode("div", {
+        }, null, 10, ["onClick"]), [[vShow, props2.showFullscreenBtn]])], 10, ["onClick"]), [[vShow, controlsState.controlsShow]]), withDirectives(createVNode("div", {
           "ref": danmuRef,
           "style": "z-index: 0;",
           "class": "uni-video-danmu"
@@ -24483,38 +24477,29 @@
           "class": "uni-video-cover",
           "onClick": withModifiers(() => {
           }, ["stop"])
-        }, [createVNode("div", {
+        }, null, 8, ["onClick"]), controlsState.centerPlayBtnShow && createVNode("div", {
           "class": "uni-video-cover-play-button uni-video-icon",
           "onClick": withModifiers(play, ["stop"])
-        }, null, 8, ["onClick"])], 8, ["onClick"]), createVNode("div", {
-          "class": "uni-video-loading"
-        }, [gestureState.gestureType === "volume" ? createVNode("div", {
+        }, null, 8, ["onClick"]), gestureState.gestureType === "volume" ? createVNode("div", {
           "class": {
             "uni-video-toast-container": true,
             "uni-video-toast-container-thin": gestureState.toastThin
-          },
-          "style": {
-            marginTop: "5px"
           }
-        }, [!gestureState.toastThin && gestureState.volumeNew > 0 && gestureState.gestureType === "volume" ? createVNode("text", {
+        }, [!gestureState.toastThin && createVNode("span", {
           "class": "uni-video-icon uni-video-toast-icon"
-        }, [""]) : !gestureState.toastThin && createVNode("text", {
-          "class": "uni-video-icon uni-video-toast-icon"
-        }, [""]), createVNode("div", {
+        }, [gestureState.volumeNew > 0 ? "" : ""]), createVNode("div", {
           "class": "uni-video-toast-draw",
           "style": {
             width: "".concat(gestureState.volumeNew * 100, "%")
           }
-        }, null)], 2) : null]), createVNode("div", {
+        }, null)], 2) : null, createVNode("div", {
           "class": {
             "uni-video-toast": true,
             "uni-video-toast-progress": progressing.value
           }
-        }, [createVNode("div", {
-          "class": "uni-video-toast-title"
         }, [createVNode("span", {
           "class": "uni-video-toast-title-current-time"
-        }, [formatTime(gestureState.currentTimeNew)]), " / ", formatTime(videoState.currentDuration)])], 2), createVNode("div", {
+        }, [formatTime(gestureState.currentTimeNew)]), " / ", formatTime(videoState.currentDuration)], 2), createVNode("div", {
           "class": "uni-video-slots"
         }, [slots.default && slots.default()])], 42, ["onTouchstart", "onTouchend", "onTouchcancel", "onTouchmove", "onFullscreenchange", "onWebkitfullscreenchange"]);
       }

@@ -1,5 +1,5 @@
 /**
-  * @vue/compiler-ssr v3.6.0-rc.16
+  * @vue/compiler-ssr v3.6.0-rc.17
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -18,6 +18,7 @@ const SSR_RENDER_SLOT = Symbol(`ssrRenderSlot`);
 const SSR_RENDER_SLOT_INNER = Symbol(`ssrRenderSlotInner`);
 const SSR_RENDER_CLASS = Symbol(`ssrRenderClass`);
 const SSR_RENDER_STYLE = Symbol(`ssrRenderStyle`);
+const SSR_RENDER_TEXT_ATTRS = Symbol("ssrRenderTextAttrs");
 const SSR_RENDER_ATTRS = Symbol(`ssrRenderAttrs`);
 const SSR_RENDER_ATTR = Symbol(`ssrRenderAttr`);
 const SSR_RENDER_DYNAMIC_ATTR = Symbol(`ssrRenderDynamicAttr`);
@@ -39,6 +40,7 @@ const ssrHelpers = {
 	[SSR_RENDER_SLOT_INNER]: `ssrRenderSlotInner`,
 	[SSR_RENDER_CLASS]: `ssrRenderClass`,
 	[SSR_RENDER_STYLE]: `ssrRenderStyle`,
+	[SSR_RENDER_TEXT_ATTRS]: `ssrRenderTextAttrs`,
 	[SSR_RENDER_ATTRS]: `ssrRenderAttrs`,
 	[SSR_RENDER_ATTR]: `ssrRenderAttr`,
 	[SSR_RENDER_DYNAMIC_ATTR]: `ssrRenderDynamicAttr`,
@@ -256,6 +258,9 @@ const ssrTransformStyle = (node, context) => {
 const ssrTransformElement = (node, context) => {
 	if (node.type !== 1 || node.tagType !== 0) return;
 	return function ssrPostTransformElement() {
+		const linesBinding = node.__uniMaxLines;
+		const lines = linesBinding === null || linesBinding === void 0 ? void 0 : linesBinding.exp;
+		if (linesBinding) node.props.splice(node.props.indexOf(linesBinding), 1);
 		const openTag = [`<${node.tag}`];
 		const needTagForRuntime = node.tag === "textarea" || node.tag.indexOf("-") > 0;
 		const hasDynamicVBind = (0, _vue_compiler_dom.hasDynamicKeyVBind)(node);
@@ -276,7 +281,7 @@ const ssrTransformElement = (node, context) => {
 			const { props, directives } = (0, _vue_compiler_dom.buildProps)(node, context, node.props, false, false, true);
 			if (props || directives.length) {
 				const mergedProps = buildSSRProps(props, directives, context);
-				const propsExp = (0, _vue_compiler_dom.createCallExpression)(context.helper(SSR_RENDER_ATTRS), [mergedProps]);
+				const propsExp = (0, _vue_compiler_dom.createCallExpression)(context.helper(lines ? SSR_RENDER_TEXT_ATTRS : SSR_RENDER_ATTRS), [mergedProps]);
 				if (node.tag === "textarea") {
 					const existingText = node.children[0];
 					if (!hasContentOverrideDirective(node) && (!existingText || existingText.type !== 5)) {
@@ -298,6 +303,11 @@ const ssrTransformElement = (node, context) => {
 						rawChildrenMap.set(node, (0, _vue_compiler_dom.createConditionalExpression)((0, _vue_compiler_dom.createSimpleExpression)(`"textContent" in ${tempId}`, false), (0, _vue_compiler_dom.createCallExpression)(context.helper(SSR_INTERPOLATE), [(0, _vue_compiler_dom.createSimpleExpression)(`${tempId}.textContent`, false)]), (0, _vue_compiler_dom.createSimpleExpression)(`${tempId}.innerHTML ?? ''`, false), false));
 					}
 				}
+				if (lines) propsExp.arguments.push((0, _vue_compiler_dom.createCompoundExpression)([
+					"(",
+					lines,
+					")"
+				]));
 				if (needTagForRuntime) propsExp.arguments.push(`"${node.tag}"`);
 				if (guardSlotAttrs) slotAttrsExp = propsExp;
 				else openTag.push(propsExp);
@@ -309,6 +319,7 @@ const ssrTransformElement = (node, context) => {
 		let dynamicStyleBinding = void 0;
 		let staticStyleBinding = void 0;
 		let staticStyleIndex = -1;
+		const textStyles = lines && !needMergeProps ? [] : void 0;
 		for (let i = 0; i < node.props.length; i++) {
 			const prop = node.props[i];
 			if (node.tag === "input" && isTrueFalseValue(prop)) continue;
@@ -334,6 +345,10 @@ const ssrTransformElement = (node, context) => {
 								if (attrName === "key" || attrName === "ref") continue;
 								if (attrName === "class") openTag.push(` class="`, dynamicClassBinding = (0, _vue_compiler_dom.createCallExpression)(context.helper(SSR_RENDER_CLASS), [value]), `"`);
 								else if (attrName === "style") {
+									if (textStyles) {
+										textStyles.push(value);
+										continue;
+									}
 									if (dynamicStyleBinding) mergeCall(dynamicStyleBinding, value);
 									else {
 										dynamicStyleBinding = (0, _vue_compiler_dom.createCallExpression)(context.helper(SSR_RENDER_STYLE), [staticStyleBinding ? (0, _vue_compiler_dom.createArrayExpression)([staticStyleBinding, value]) : value]);
@@ -366,6 +381,11 @@ const ssrTransformElement = (node, context) => {
 				else if (!needMergeProps) {
 					if (name === "key" || name === "ref") continue;
 					if (name === "class" && prop.value) staticClassBinding = JSON.stringify(prop.value.content);
+					if (name === "style" && textStyles) {
+						var _prop$value;
+						textStyles.push(JSON.stringify(((_prop$value = prop.value) === null || _prop$value === void 0 ? void 0 : _prop$value.content) || ""));
+						continue;
+					}
 					if (name === "style" && prop.value) {
 						const style = (0, _vue_shared.parseStringStyle)(prop.value.content);
 						if (dynamicStyleBinding) mergeCall(dynamicStyleBinding, JSON.stringify(style));
@@ -381,6 +401,18 @@ const ssrTransformElement = (node, context) => {
 					openTag.push(` ${name}` + (prop.value ? `="${(0, _vue_shared.escapeHtml)(prop.value.content)}"` : ``));
 				}
 			}
+		}
+		if (textStyles && lines) {
+			const style = textStyles.length > 1 ? (0, _vue_compiler_dom.createArrayExpression)(textStyles) : textStyles[0] || "null";
+			openTag.push((0, _vue_compiler_dom.createCallExpression)(context.helper(SSR_RENDER_TEXT_ATTRS), [
+				"null",
+				(0, _vue_compiler_dom.createCompoundExpression)([
+					"(",
+					lines,
+					")"
+				]),
+				style
+			]));
 		}
 		if (dynamicClassBinding && staticClassBinding) {
 			mergeCall(dynamicClassBinding, staticClassBinding);
@@ -507,11 +539,12 @@ function ssrTransformTransition(node, context) {
 }
 function ssrProcessTransition(node, context) {
 	node.children = node.children.filter((c) => c.type !== 3);
+	const disableNestedFragments = !context.options.vapor;
 	if (wipMap$1.get(node)) {
 		context.pushStringPart(`<template>`);
-		processChildren(node, context, false, true);
+		processChildren(node, context, false, disableNestedFragments);
 		context.pushStringPart(`</template>`);
-	} else processChildren(node, context, false, true);
+	} else processChildren(node, context, false, disableNestedFragments);
 }
 //#endregion
 //#region packages/compiler-ssr/src/transforms/ssrTransformComponent.ts
@@ -559,9 +592,18 @@ const ssrTransformComponent = (node, context) => {
 				`_scopeId`
 			];
 			if (rawOptionsMap.get(context.root).vapor) params.push(`_slotAttrs`);
+			let uniTextMode;
+			if (rawOptionsMap.get(context.root).uniTextSlots && needsUniTextMode(children)) {
+				uniTextMode = "_uniTextMode";
+				let suffix = 0;
+				while (uniTextMode in context.identifiers || uniTextMode in context.bindingMetadata || context.root.loc.source.includes(uniTextMode)) uniTextMode = `_uniTextMode${++suffix}`;
+				if (params.length === 4) params.push("_slotAttrs");
+				params.push(uniTextMode);
+			}
 			const fn = (0, _vue_compiler_dom.createFunctionExpression)(params, void 0, true, true, loc);
 			wipEntries.push({
 				type: WIP_SLOT,
+				uniTextMode,
 				fn,
 				children,
 				vnodeBranch: vnodeBranches[wipEntries.length]
@@ -593,16 +635,6 @@ const ssrTransformComponent = (node, context) => {
 		]);
 	};
 };
-/**
-* Whether the server render of `node` begins with markup of its own: a
-* Teleport opens with its markers, a TransitionGroup with its tag or range,
-* a Suspense in a vapor component with its slot's range, an appearing
-* Transition with its `<template>`.
-*/
-function beginsWithOwnMarkup(node) {
-	const component = componentTypeMap.get(node);
-	return component === _vue_compiler_dom.TELEPORT || component === _vue_compiler_dom.TRANSITION_GROUP || component === _vue_compiler_dom.SUSPENSE || component === _vue_compiler_dom.TRANSITION && !!(0, _vue_compiler_dom.findProp)(node, "appear", false, true);
-}
 function ssrProcessComponent(node, context, parent) {
 	const component = componentTypeMap.get(node);
 	if (!node.ssrCodegenNode) {
@@ -618,7 +650,7 @@ function ssrProcessComponent(node, context, parent) {
 		const wipEntries = wipMap.get(node) || [];
 		for (let i = 0; i < wipEntries.length; i++) {
 			const { fn, vnodeBranch } = wipEntries[i];
-			fn.body = (0, _vue_compiler_dom.createIfStatement)((0, _vue_compiler_dom.createSimpleExpression)(`_push`, false), processChildrenAsStatement(wipEntries[i], context, false, true), vnodeBranch);
+			fn.body = (0, _vue_compiler_dom.createIfStatement)((0, _vue_compiler_dom.createSimpleExpression)(`_push`, false), processChildrenAsStatement(wipEntries[i], context, false, true, wipEntries[i].uniTextMode || null), vnodeBranch);
 		}
 		if (context.withSlotScopeId) node.ssrCodegenNode.arguments.push(`_scopeId`);
 		if (typeof component === "string") context.pushStatement((0, _vue_compiler_dom.createCallExpression)(`_push`, [node.ssrCodegenNode]));
@@ -700,6 +732,16 @@ function clone(v) {
 		return res;
 	} else return v;
 }
+function needsUniTextMode(children) {
+	return children.some((node) => {
+		if (node.type === 5) return true;
+		if (node.type === 2) return (0, _vue_shared.normalizeUniText)(node.content) !== node.content;
+		if (node.type === 9) return node.branches.some((branch) => needsUniTextMode(branch.children));
+		if (node.type === 11) return needsUniTextMode(node.children);
+		if (node.type === 1) return node.tagType === 2 || node.tagType === 3 && needsUniTextMode(node.children);
+		return false;
+	});
+}
 //#endregion
 //#region packages/compiler-ssr/src/transforms/ssrTransformSlotOutlet.ts
 const ssrTransformSlotOutlet = (node, context) => {
@@ -735,14 +777,20 @@ const ssrTransformSlotOutlet = (node, context) => {
 };
 function ssrProcessSlotOutlet(node, context) {
 	const renderCall = node.ssrCodegenNode;
+	const mode = node.__uniTextSlot ? "true" : context.uniTextMode;
 	if (node.children.length) {
 		const fallbackRenderFn = (0, _vue_compiler_dom.createFunctionExpression)([]);
-		fallbackRenderFn.body = processChildrenAsStatement(node, context);
+		fallbackRenderFn.body = processChildrenAsStatement(node, context, false, context.withSlotScopeId, mode || null);
 		renderCall.arguments[3] = fallbackRenderFn;
 	}
 	if (context.withSlotScopeId) {
 		const slotScopeId = renderCall.arguments[6];
-		renderCall.arguments[6] = slotScopeId ? `${slotScopeId} + _scopeId` : `_scopeId`;
+		renderCall.arguments[6] = slotScopeId && slotScopeId !== "null" ? `${slotScopeId} + _scopeId` : `_scopeId`;
+	}
+	if (mode) {
+		const index = renderCall.callee === SSR_RENDER_SLOT_INNER ? 9 : 7;
+		while (renderCall.arguments.length <= index) renderCall.arguments.push("null");
+		renderCall.arguments[index] = (0, _vue_compiler_dom.createSimpleExpression)(mode, false);
 	}
 	context.pushStatement(node.ssrCodegenNode);
 }
@@ -763,10 +811,10 @@ function ssrCodegenTransform(ast, options) {
 		});
 	}
 	const isFragment = ast.children.length > 1 && ast.children.some((c) => !(0, _vue_compiler_dom.isText)(c));
-	const vaporRange = !!options.vapor && (isFragment || opensRange(ast.children[0]));
-	if (vaporRange) context.pushStringPart(`<!--{-->`);
+	const vaporRange = !!options.vapor && isFragment;
+	if (vaporRange) context.pushStringPart(`<!--[$-->`);
 	processChildren(ast, context, isFragment && !options.vapor);
-	if (vaporRange) context.pushStringPart(`<!--}-->`);
+	if (vaporRange) context.pushStringPart(`<!--]-->`);
 	ast.codegenNode = (0, _vue_compiler_dom.createBlockStatement)(context.body);
 	ast.ssrHelpers = Array.from(/* @__PURE__ */ new Set([...Array.from(ast.helpers).filter((h) => h in ssrHelpers), ...context.helpers]));
 	ast.helpers = new Set(Array.from(ast.helpers).filter((h) => !(h in ssrHelpers)));
@@ -805,33 +853,50 @@ function createSSRTransformContext(root, options, helpers = /* @__PURE__ */ new 
 		}
 	};
 }
-/** Whether the server render of `node` may begin with a component's range. */
-function opensRange(node) {
-	if (!node) return false;
-	if (node.type === 1) return node.tagType === 1 && !beginsWithOwnMarkup(node);
-	if (node.type === 9) {
-		const [branch] = node.branches;
-		return node.branches.length === 1 && isBareBranch(branch) && opensRange(branch.children[0]);
-	}
-	return false;
-}
 function createChildContext(parent, withSlotScopeId = parent.withSlotScopeId) {
-	return createSSRTransformContext(parent.root, parent.options, parent.helpers, withSlotScopeId);
+	const child = createSSRTransformContext(parent.root, parent.options, parent.helpers, withSlotScopeId);
+	child.uniTextMode = parent.uniTextMode;
+	return child;
 }
 function processChildren(parent, context, asFragment = false, disableNestedFragments = false, disableComment = false) {
 	if (asFragment) context.pushStringPart(`<!--[-->`);
 	const { children } = parent;
 	for (let i = 0; i < children.length; i++) {
 		const child = children[i];
+		if (context.uniTextMode && (child.type === 2 || child.type === 5)) {
+			const parts = [];
+			let cursor = i;
+			for (; cursor < children.length; cursor++) {
+				const item = children[cursor];
+				if (item.type !== 2 && item.type !== 5) break;
+				if (parts.length) parts.push(" + ");
+				if (item.type === 2) parts.push(JSON.stringify(item.content));
+				else {
+					context.root.helpers.add(_vue_compiler_dom.TO_DISPLAY_STRING);
+					parts.push((0, _vue_compiler_dom.createCompoundExpression)([
+						_vue_compiler_dom.TO_DISPLAY_STRING,
+						"(",
+						item.content,
+						")"
+					]));
+				}
+			}
+			context.pushStringPart((0, _vue_compiler_dom.createCallExpression)(context.helper(SSR_INTERPOLATE), [(0, _vue_compiler_dom.createCompoundExpression)(parts), (0, _vue_compiler_dom.createSimpleExpression)(context.uniTextMode, false)]));
+			i = cursor - 1;
+			continue;
+		}
 		switch (child.type) {
 			case 1:
 				switch (child.tagType) {
 					case 0:
-						ssrProcessElement(child, context);
+					case 1: {
+						const previousMode = context.uniTextMode;
+						context.uniTextMode = void 0;
+						if (child.tagType === 0) ssrProcessElement(child, context);
+						else ssrProcessComponent(child, context, parent);
+						context.uniTextMode = previousMode;
 						break;
-					case 1:
-						ssrProcessComponent(child, context, parent);
-						break;
+					}
 					case 2:
 						ssrProcessSlotOutlet(child, context);
 						break;
@@ -868,8 +933,9 @@ function processChildren(parent, context, asFragment = false, disableNestedFragm
 	}
 	if (asFragment) context.pushStringPart(`<!--]-->`);
 }
-function processChildrenAsStatement(parent, parentContext, asFragment = false, withSlotScopeId = parentContext.withSlotScopeId) {
+function processChildrenAsStatement(parent, parentContext, asFragment = false, withSlotScopeId = parentContext.withSlotScopeId, uniTextMode = parentContext.uniTextMode) {
 	const childContext = createChildContext(parentContext, withSlotScopeId);
+	childContext.uniTextMode = uniTextMode || void 0;
 	processChildren(parent, childContext, asFragment);
 	return (0, _vue_compiler_dom.createBlockStatement)(childContext.body);
 }

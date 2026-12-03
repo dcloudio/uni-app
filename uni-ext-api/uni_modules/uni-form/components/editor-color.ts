@@ -1,19 +1,20 @@
 import { computed } from 'vue'
 import { resolveFormTokens, useFormThemeIsDark } from './theme.ts'
 
-// Native editors do not inherit their wrapper's CSS text color. Apply the dark
-// theme fallback; an empty light theme value restores the native default.
-export function resolveEditorColor(color: unknown, isDark: boolean): string {
-  return typeof color === 'string' && color.length > 0
-    ? color
-    : resolveFormTokens(isDark).inputText
+// Native editors need their resolved CSS or theme text color forwarded explicitly.
+export function resolveEditorColor(color: unknown, isDark: boolean, disabled = false): string {
+  if (typeof color === 'string' && color.length > 0) {
+    return color
+  }
+  const tokens = resolveFormTokens(isDark)
+  return disabled ? tokens.inputDisabledText : tokens.inputText
 }
 
 export function resolveEditorCaretColor(color: unknown, cursorColor: string): string {
   return cursorColor || (typeof color === 'string' ? color : '')
 }
 
-export function useEditorColor(style: Map<string, any | null>) {
+export function useEditorColor(style: Map<string, any | null>, isDisabled?: () => boolean) {
   const dark = useFormThemeIsDark()
-  return computed(() => resolveEditorColor(style.get('color'), dark.value))
+  return computed(() => resolveEditorColor(style.get('color'), dark.value, isDisabled?.() ?? false))
 }

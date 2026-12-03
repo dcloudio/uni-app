@@ -541,18 +541,10 @@ function useControls(
     controlsVisible,
   })
   function clickProgress(event: Event) {
-    const $progress = progressRef.value as HTMLElement
-    let element = event.target as HTMLElement
-    let x = (event as MouseEvent).offsetX
-    while (element && element !== $progress) {
-      x += element.offsetLeft
-      element = element.parentNode as HTMLElement
-    }
-    const w = $progress.offsetWidth
-    let progress = 0
-    if (x >= 0 && x <= w) {
-      progress = x / w
-      seek(videoState.currentDuration * progress)
+    const rect = progressRef.value!.getBoundingClientRect()
+    const x = (event as MouseEvent).clientX - rect.left
+    if (rect.width > 0 && x >= 0 && x <= rect.width) {
+      seek((videoState.currentDuration * x) / rect.width)
     }
   }
   function toggleControls() {
@@ -683,9 +675,7 @@ function useControls(
       fromVideo = false
     ) {
       // 每次拖动只读取一次区域尺寸，避免移动时反复触发布局计算。
-      const rect = (
-        fromVideo ? container : ball.parentElement!
-      ).getBoundingClientRect()
+      const rect = (fromVideo ? container : progress).getBoundingClientRect()
       trackWidth = rect.width
       if (!trackWidth) return false
       trackLeft = rect.left
@@ -1246,62 +1236,52 @@ export function useVideoComponent(
           />
           <div
             v-show={controlsState.controlsShow}
-            class="uni-video-bar uni-video-bar-full"
+            class={{
+              'uni-video-bar': true,
+              'uni-video-bar-full': true,
+              'uni-video-bar-no-progress': !props.showProgress,
+            }}
             onClick={withModifiers(() => {}, ['stop'])}
           >
-            <div class="uni-video-controls">
+            <div
+              v-show={props.showPlayBtn}
+              class={{
+                'uni-video-icon': true,
+                'uni-video-control-button': true,
+                'uni-video-control-button-play': !videoState.playing,
+                'uni-video-control-button-pause': videoState.playing,
+              }}
+              onClick={withModifiers(toggle, ['stop'])}
+            />
+            <div class="uni-video-current-time" v-show={props.showProgress}>
+              {formatTime(videoState.currentTime)}
+            </div>
+            <div
+              ref={progressRef}
+              class={{
+                'uni-video-progress': true,
+                'uni-video-progress-progressing': progressing.value,
+              }}
+              style={{
+                // 伪元素绘制播放和缓冲进度，圆点保留独立的拖动区域。
+                '--uni-video-progress': videoState.progress + '%',
+                '--uni-video-buffered': videoState.buffered + '%',
+              }}
+              onClick={withModifiers(clickProgress, ['stop'])}
+              v-show={props.showProgress}
+            >
               <div
-                v-show={props.showPlayBtn}
+                ref={ballRef}
+                style={{ left: videoState.progress + '%' }}
+                onClick={withModifiers(() => {}, ['stop'])}
                 class={{
-                  'uni-video-icon': true,
-                  'uni-video-control-button': true,
-                  'uni-video-control-button-play': !videoState.playing,
-                  'uni-video-control-button-pause': videoState.playing,
+                  'uni-video-ball': true,
+                  'uni-video-ball-progressing': progressing.value,
                 }}
-                onClick={withModifiers(toggle, ['stop'])}
               />
-              <div class="uni-video-current-time" v-show={props.showProgress}>
-                {formatTime(videoState.currentTime)}
-              </div>
-              <div
-                ref={progressRef}
-                class="uni-video-progress-container"
-                onClick={withModifiers(clickProgress, ['stop'])}
-                v-show={props.showProgress}
-              >
-                <div
-                  class={{
-                    'uni-video-progress': true,
-                    'uni-video-progress-progressing': progressing.value,
-                  }}
-                >
-                  <div
-                    style={{
-                      width: videoState.buffered - videoState.progress + '%',
-                      left: videoState.progress + '%',
-                    }}
-                    class="uni-video-progress-buffered"
-                  />
-                  <div
-                    style={{ width: videoState.progress + '%' }}
-                    class="uni-video-progress-played"
-                  />
-                  <div
-                    ref={ballRef}
-                    style={{ left: videoState.progress + '%' }}
-                    onClick={withModifiers(() => {}, ['stop'])}
-                    class={{
-                      'uni-video-ball': true,
-                      'uni-video-ball-progressing': progressing.value,
-                    }}
-                  >
-                    <div class="uni-video-inner" />
-                  </div>
-                </div>
-              </div>
-              <div class="uni-video-duration" v-show={props.showProgress}>
-                {formatTime(videoState.currentDuration)}
-              </div>
+            </div>
+            <div class="uni-video-duration" v-show={props.showProgress}>
+              {formatTime(videoState.currentDuration)}
             </div>
             <div
               v-show={props.danmuBtn}
@@ -1311,9 +1291,7 @@ export function useVideoComponent(
                 'uni-video-danmu-button-active': danmuState.enable,
               }}
               onClick={withModifiers(toggleDanmu, ['stop'])}
-            >
-              {/* {t('uni.video.danmu')} */}
-            </div>
+            />
             <div
               v-show={props.showFullscreenBtn}
               class={{
@@ -1325,7 +1303,7 @@ export function useVideoComponent(
                 () => toggleFullscreen(!fullscreenState.fullscreen),
                 ['stop']
               )}
-            ></div>
+            />
           </div>
           <div
             v-show={videoState.start && danmuState.enable}
@@ -1337,60 +1315,45 @@ export function useVideoComponent(
             <div
               class="uni-video-cover"
               onClick={withModifiers(() => {}, ['stop'])}
-            >
-              <div
-                class="uni-video-cover-play-button uni-video-icon"
-                onClick={withModifiers(play, ['stop'])}
-              />
-              {/* <p class="uni-video-cover-duration">
-                  {formatTime(Number(props.duration) || videoState.duration)}
-                </p> */}
-            </div>
+            />
           )}
-          <div class="uni-video-loading">
-            {gestureState.gestureType === 'volume' ? (
+          {controlsState.centerPlayBtnShow && (
+            <div
+              class="uni-video-cover-play-button uni-video-icon"
+              onClick={withModifiers(play, ['stop'])}
+            />
+          )}
+          {gestureState.gestureType === 'volume' ? (
+            <div
+              class={{
+                'uni-video-toast-container': true,
+                'uni-video-toast-container-thin': gestureState.toastThin,
+              }}
+            >
+              {!gestureState.toastThin && (
+                <span class="uni-video-icon uni-video-toast-icon">
+                  {gestureState.volumeNew > 0 ? '\uea30' : '\uea31'}
+                </span>
+              )}
               <div
-                class={{
-                  'uni-video-toast-container': true,
-                  'uni-video-toast-container-thin': gestureState.toastThin,
+                class="uni-video-toast-draw"
+                style={{
+                  width: `${gestureState.volumeNew * 100}%`,
                 }}
-                style={{ marginTop: `5px` }}
-              >
-                {!gestureState.toastThin &&
-                gestureState.volumeNew > 0 &&
-                gestureState.gestureType === 'volume' ? (
-                  <text class="uni-video-icon uni-video-toast-icon">
-                    {'\uea30'}
-                  </text>
-                ) : (
-                  !gestureState.toastThin && (
-                    <text class="uni-video-icon uni-video-toast-icon">
-                      {'\uea31'}
-                    </text>
-                  )
-                )}
-                <div
-                  class="uni-video-toast-draw"
-                  style={{
-                    width: `${gestureState.volumeNew * 100}%`,
-                  }}
-                ></div>
-              </div>
-            ) : null}
-          </div>
+              />
+            </div>
+          ) : null}
           <div
             class={{
               'uni-video-toast': true,
               'uni-video-toast-progress': progressing.value,
             }}
           >
-            <div class="uni-video-toast-title">
-              <span class="uni-video-toast-title-current-time">
-                {formatTime(gestureState.currentTimeNew)}
-              </span>
-              {' / '}
-              {formatTime(videoState.currentDuration)}
-            </div>
+            <span class="uni-video-toast-title-current-time">
+              {formatTime(gestureState.currentTimeNew)}
+            </span>
+            {' / '}
+            {formatTime(videoState.currentDuration)}
           </div>
           <div class="uni-video-slots">{slots.default && slots.default()}</div>
         </div>

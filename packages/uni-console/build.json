@@ -24,7 +24,8 @@
       "process.env.UNI_CONSOLE_WEBVIEW": false,
       "_APP_ANDROID_": "false",
       "__PLATFORM__": "'other'",
-      "__HARMONY_JSVM__": "false"
+      "__HARMONY_JSVM__": "false",
+      "__HARMONY_VAPOR_JSVM__": "false"
     },
     "compilerOptions": {
       "target": "es6",
@@ -41,7 +42,8 @@
       "process.env.UNI_CONSOLE_WEBVIEW": false,
       "_APP_ANDROID_": "false",
       "__PLATFORM__": "'other'",
-      "__HARMONY_JSVM__": "false"
+      "__HARMONY_JSVM__": "false",
+      "__HARMONY_VAPOR_JSVM__": "false"
     },
     "compilerOptions": {
       "target": "es6",
@@ -58,7 +60,8 @@
       "process.env.UNI_CONSOLE_WEBVIEW": false,
       "_APP_ANDROID_": "false",
       "__PLATFORM__": "'mp'",
-      "__HARMONY_JSVM__": "false"
+      "__HARMONY_JSVM__": "false",
+      "__HARMONY_VAPOR_JSVM__": "false"
     },
     "compilerOptions": {
       "target": "es6",
@@ -69,6 +72,14 @@
     "input": {
       "src/runtime/webview/index.ts": "dist/__uniwebview.dev.js"
     },
+    "alias": {
+      "entries": [
+        {
+          "find": "@dcloudio/uni-shared",
+          "replacement": "packages/uni-shared/src/console.ts"
+        }
+      ]
+    },
     "output": {
       "format": "iife"
     },
@@ -76,7 +87,8 @@
       "__HARMONY__": "false",
       "process.env.UNI_CONSOLE_KEEP_ORIGINAL": true,
       "process.env.UNI_CONSOLE_WEBVIEW": true,
-      "__HARMONY_JSVM__": "false"
+      "__HARMONY_JSVM__": "false",
+      "__HARMONY_VAPOR_JSVM__": "false"
     },
     "compilerOptions": {
       "target": "es5",
@@ -87,6 +99,14 @@
     "input": {
       "src/runtime/webview/index.ts": "dist/__uniwebview.js"
     },
+    "alias": {
+      "entries": [
+        {
+          "find": "@dcloudio/uni-shared",
+          "replacement": "packages/uni-shared/src/console.ts"
+        }
+      ]
+    },
     "output": {
       "format": "iife",
       "compact": true
@@ -95,7 +115,8 @@
       "__HARMONY__": "false",
       "process.env.UNI_CONSOLE_KEEP_ORIGINAL": true,
       "process.env.UNI_CONSOLE_WEBVIEW": true,
-      "__HARMONY_JSVM__": "false"
+      "__HARMONY_JSVM__": "false",
+      "__HARMONY_VAPOR_JSVM__": "false"
     },
     "compilerOptions": {
       "target": "es5",
@@ -110,7 +131,8 @@
       "__HARMONY__": "false",
       "__DEV__": "process.env.UNI_DEBUG",
       "process.env.UNI_CONSOLE_WEBVIEW": false,
-      "__HARMONY_JSVM__": "false"
+      "__HARMONY_JSVM__": "false",
+      "__HARMONY_VAPOR_JSVM__": "false"
     },
     "compilerOptions": {
       "target": "es6",
@@ -140,7 +162,26 @@
       "process.env.UNI_CONSOLE_WEBVIEW": false,
       "_APP_ANDROID_": "false",
       "__PLATFORM__": "'other'",
-      "__HARMONY_JSVM__": "true"
+      "__HARMONY_JSVM__": "true",
+      "__HARMONY_VAPOR_JSVM__": "false"
+    },
+    "compilerOptions": {
+      "target": "es6",
+      "declaration": false
+    }
+  },
+  {
+    "input": {
+      "src/runtime/index.ts": "dist/harmony.vapor.jsvm.esm.js"
+    },
+    "replacements": {
+      "__HARMONY__": "false",
+      "__DEV__": "process.env.UNI_DEBUG",
+      "process.env.UNI_CONSOLE_WEBVIEW": false,
+      "_APP_ANDROID_": "false",
+      "__PLATFORM__": "'other'",
+      "__HARMONY_JSVM__": "false",
+      "__HARMONY_VAPOR_JSVM__": "true"
     },
     "compilerOptions": {
       "target": "es6",

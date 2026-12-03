@@ -734,8 +734,17 @@ test.each([true, false])('swiper 的事件 JSON 兼容 Web Vapor=%s', (vapor) =>
       target: ts.ScriptTarget.ES2020,
     },
   })
+  class UniCustomEvent<T = any> extends CustomEvent<T> {
+    toJSON() {
+      return { type: this.type, detail: this.detail }
+    }
+  }
+
   const exports: Record<string, new (...args: any[]) => Event> = {}
-  new Function('exports', outputText)(exports)
+  new Function('exports', 'UniCustomEvent', outputText)(
+    exports,
+    UniCustomEvent
+  )
   const events = [
     [
       new exports.UniSwiperTransitionEvent(12, 0),
@@ -754,7 +763,7 @@ test.each([true, false])('swiper 的事件 JSON 兼容 Web Vapor=%s', (vapor) =>
     ],
   ]
   for (const [event, type, detail] of events) {
-    expect(event instanceof CustomEvent).toBe(vapor)
+    expect(event instanceof CustomEvent).toBe(true)
     expect(JSON.parse(JSON.stringify(event))).toEqual({ type, detail })
   }
 })

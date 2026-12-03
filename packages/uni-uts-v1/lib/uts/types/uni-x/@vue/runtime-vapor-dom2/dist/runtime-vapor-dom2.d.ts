@@ -1,6 +1,6 @@
 import { AppContext, ComponentInternalOptions, ComponentPropsOptions, ComponentPublicInstance, CreateAppFunction, EffectScope, EmitFn, EmitsOptions, GenericAppContext, GenericComponentInstance, LifecycleHook, NormalizedPropsOptions, ObjectEmitsOptions, SuspenseBoundary, defineComponent, defineComponent as defineVaporSharedDataComponent, ref, shallowRef } from "@vue/runtime-core";
 import { VaporSlotStability, extend, hyphenate } from "@vue/shared";
-import { EffectScope as EffectScope$1, Reactive, Ref, ShallowRef } from "@vue/reactivity";
+import { Dep, EffectScope as EffectScope$1, Reactive, Ref, ShallowRef } from "@vue/reactivity";
 import "@vue/compiler-dom";
 import "@vue/compiler-vapor";
 import "@vue/compiler-sfc";
@@ -68,12 +68,6 @@ export declare const sharedDataSlotRoot: {
   readonly __slotRoot: true;
 };
 //#endregion
-//#region temp/packages/runtime-vapor-dom2/src/componentProps.d.ts
-type RawProps = Record<string, unknown> & {
-  $?: DynamicPropsSource[];
-};
-type DynamicPropsSource = (() => Record<string, unknown> | null | undefined) | Record<string, unknown>;
-//#endregion
 //#region temp/packages/runtime-vapor-dom2/src/componentSlots.d.ts
 type RawSlots = Record<string, VaporSlot> & {
   $?: DynamicSlotSource[];
@@ -94,12 +88,31 @@ type DynamicSlot = {
 };
 type DynamicSlotFn = () => DynamicSlot | DynamicSlot[];
 export type DynamicSlotSource = StaticSlots | DynamicSlotFn;
+declare class SlotSourceCell extends Dep {
+  source: DynamicSlotFn;
+  committed: ReturnType<DynamicSlotFn> | undefined;
+  next: ReturnType<DynamicSlotFn> | undefined;
+  constructor(source: DynamicSlotFn);
+  get value(): ReturnType<DynamicSlotFn> | undefined;
+}
 export declare function withSharedDataVaporCtx(fn: (...args: any[]) => any, type?: "string"): BlockFn;
 export declare function mergeSharedDataSlotProps(...sources: (Record<string, any> | null | undefined)[]): Record<string, any>;
 export declare function guardSharedDataSlotProps(props: Record<string, any> | null | undefined);
 export declare function normalizeSharedDataSlotProps(result: Record<string, any> | null): Record<string, any> | null;
 export declare function createSharedDataSlot(name?: string | (() => string), rawProps?: LooseRawProps | null, setSharedDataSlotProps?: ((data: UniSharedData) => void) | null, fallback?: VaporSlot | null, flags?: number): DynamicFragment;
 export declare function createSharedDataScopedSlot<S extends UniSharedData>(sharedDataVFor: UniSharedDataVFor<S>, fn: VaporScopedSlot<S>): VaporScopedSlot<S>;
+//#endregion
+//#region temp/packages/runtime-vapor-dom2/src/componentProps.d.ts
+declare const fallthroughOnlyKey: unique symbol;
+type RawProps = Record<string, unknown> & {
+  $?: DynamicPropsSource[];
+  [fallthroughOnlyKey]?: boolean;
+};
+type DynamicPropsSource = (() => Record<string, unknown> | null | undefined) | Record<string, unknown>;
+interface PropsProxyTarget {
+  i: VaporSharedDataComponentInstance;
+}
+type PropsProxyHandlers = [props: ProxyHandler<PropsProxyTarget> | null, attrs: ProxyHandler<PropsProxyTarget>, readAttrs: (instance: VaporSharedDataComponentInstance) => Record<string, any>];
 //#endregion
 //#region temp/packages/runtime-vapor-dom2/src/component.d.ts
 export type VaporSharedDataComponent = ObjectVaporSharedDataComponent & {
@@ -134,7 +147,7 @@ interface SharedInternalOptions {
   /**
    * Cached normalized props proxy handlers.
    */
-  __propsHandlers?: [ProxyHandler<any> | null, ProxyHandler<any>];
+  __propsHandlers?: PropsProxyHandlers;
   /**
    * Cached normalized emits options.
    */
@@ -170,10 +183,19 @@ declare class VaporSharedDataComponentInstance<SharedData extends string = strin
   appContext: GenericAppContext;
   block: Block;
   scope: EffectScope;
+  propsValues: Record<string, any>;
+  rawValues: Record<string, any>;
+  propsDeps: Map<string | symbol, Dep> | undefined;
+  slotSources?: SlotSourceCell[];
+  hasDynamicProps: boolean;
   rawProps: RawProps;
   rawSlots: RawSlots;
   props: Record<string, any>;
   attrs: Record<string, any>;
+  filteredRootStyles?: {
+    properties: readonly string[];
+    values: Map<string, string | null>;
+  }[];
   propsDefaults: Record<string, any> | null;
   slots: StaticSlots;
   scopeId?: string | null;
@@ -192,7 +214,6 @@ declare class VaporSharedDataComponentInstance<SharedData extends string = strin
   pendingMountNativeRender: (() => void) | null;
   hasFallthrough: boolean;
   shapeFlag?: number;
-  oncePropsCache?: Record<string | symbol, any>;
   isOnce: boolean;
   isMounted: boolean;
   isUnmounted: boolean;
@@ -339,6 +360,7 @@ export declare function resolveBuiltInComponent(name: string): VaporSharedDataCo
 //#endregion
 //#region temp/packages/runtime-vapor-dom2/src/apiCreateDynamicComponent.d.ts
 export declare function createSharedDataDynamicComponent(getter: () => any, setter: (ins: VaporSharedDataComponentInstance | null, isEmpty: boolean) => any, rawCid?: string, rawProps?: RawProps | null, rawSlots?: RawSlots | null, flags?: number): Block;
+export declare function resolveSharedDataOwnerComponent(name: string);
 //#endregion
 //#region temp/packages/runtime-vapor-dom2/src/apiCreateFragment.d.ts
 /**
@@ -577,11 +599,13 @@ export declare class ElementRecycleContext {}
 export declare function createElementRecycleContext(): ElementRecycleContext;
 export declare function createElementForSlots<Source extends UniSharedData>(rawSource: UniSharedDataVFor<Source>, getSlot: (shareDataVForItem: Source, key: KeyOf<Source>, index?: number) => DynamicSlot): DynamicSlot[];
 declare global {
+  type UniElementSlotHandler = VaporSlotHandler;
   type UniElementDynamicSlot = DynamicSlot;
   type UniElementForSlots = Array<UniElementDynamicSlot>;
   type UniElementDynamicSlotVector = Array<UniElementDynamicSlot>;
 }
-export declare function createElementDynamicSlot(name: string, fn: VaporSlot): DynamicSlot;
+export declare function createElementForSlots<Source extends UniSharedData>(rawSource: () => UniSharedData, getSlot: (item: ItemOf<Source>, key: KeyOf<Source>, index: number, previous: DynamicSlot | null) => DynamicSlot): () => DynamicSlot[];
+export declare function createElementDynamicSlot(name: string, fn: VaporSlot | VaporSlotHandler, previous?: DynamicSlot | null): DynamicSlot;
 export declare function createElementForSlots<Source extends UniSharedData>(rawSource: UniSharedDataVFor<Source>, getSlot: (item: ItemOf<Source>, key: KeyOf<Source>, index: number) => UniElementDynamicSlot): UniElementDynamicSlotVector;
 export declare function createElementIf(page: UniPage, condition: () => any, b1: BlockFn, b2?: BlockFn | null, flags?: number): Block;
 export declare function createElementIfChain(page: UniPage, select: () => number, blocks: BlockFn[], branchFlags: number[] | null, flags: number): Block;
@@ -620,6 +644,7 @@ export declare function createElementDynamicSlotVector(slots: any | null): any |
 export declare function createElementKeyedFragment(page: UniPage, key: () => string, render: BlockFn, slotRoot?: boolean): Block;
 export declare function createElementScopedSlot<S extends UniSharedData>(sharedDataVFor: UniSharedDataVFor<S>, fn: VaporSlot): VaporSlot;
 export declare function createElementSlotHandler(fn: VaporSlot, nonStable: boolean): VaporSlotHandler;
+export declare function createElementSlotCache(initialize: () => VaporSlotHandler): () => VaporSlotHandler;
 //#endregion
 //#region temp/packages/runtime-vapor-dom2/src/types/nativeView.d.ts
 export declare function getCurrentNativeViewVaporComponentInstance(): VaporSharedDataComponentInstance | null;
@@ -662,16 +687,19 @@ export declare function withNativeViewVaporCtx<T>(fn: (slotProps: UniSharedData 
 export declare function createNativeViewSlot(page: UniPage, name: string | (() => string), getSlotProps?: (() => UniSharedData | null) | null, fallback?: VaporSlot | null, flags?: number): Block;
 export declare function createNativeViewForSlots<Source extends UniSharedData>(rawSource: UniSharedDataVFor<Source>, getSlot: (shareDataVForItem: Source, key: KeyOf<Source>, index?: number) => DynamicSlot): DynamicSlot[];
 declare global {
+  type UniNativeViewSlotHandler = VaporSlotHandler;
   type UniNativeViewDynamicSlot = DynamicSlot;
   type UniNativeViewForSlots = Array<UniNativeViewDynamicSlot>;
   type UniNativeViewDynamicSlotVector = Array<UniNativeViewDynamicSlot>;
 }
-export declare function createNativeViewDynamicSlot(name: string, fn: VaporSlot): DynamicSlot;
+export declare function createNativeViewForSlots<Source extends UniSharedData>(rawSource: () => UniSharedData, getSlot: (item: ItemOf<Source>, key: KeyOf<Source>, index: number, previous: DynamicSlot | null) => DynamicSlot): () => DynamicSlot[];
+export declare function createNativeViewDynamicSlot(name: string, fn: VaporSlot | VaporSlotHandler, previous?: DynamicSlot | null): DynamicSlot;
 export declare function createNativeViewForSlots<Source extends UniSharedData>(rawSource: UniSharedDataVFor<Source>, getSlot: (item: ItemOf<Source>, key: KeyOf<Source>, index: number) => UniNativeViewDynamicSlot): UniNativeViewDynamicSlotVector;
 export declare function createNativeViewDynamicSlotVector(slots: any | null): any | null;
 export declare function createNativeViewKeyedFragment(page: UniPage, key: () => string, render: BlockFn, slotRoot?: boolean): Block;
 export declare function createNativeViewScopedSlot<S extends UniSharedData>(sharedDataVForGetter: () => UniSharedDataVFor<S>, fn: VaporSlot): VaporSlot;
 export declare function createNativeViewSlotHandler(fn: VaporSlot, nonStable: boolean): VaporSlotHandler;
+export declare function createNativeViewSlotCache(initialize: () => VaporSlotHandler): () => VaporSlotHandler;
 //#endregion
 //#region temp/packages/runtime-vapor-dom2/src/types/index.d.ts
 export declare function runOnMainQueue(fn: () => void): void;

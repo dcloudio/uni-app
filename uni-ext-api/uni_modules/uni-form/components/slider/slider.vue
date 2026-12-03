@@ -13,9 +13,9 @@
     >
       <!-- 背景轨道 -->
       <view flatten ref="backgroundRef" class="slider-track-bg" :class="props.trackClass">
-        <!-- 填充条(左边线) -->
+        <!-- 禁用色作为默认样式，外部 class 后置以保证自定义样式可覆盖 -->
         <view flatten ref="fillRef" class="slider-track-fill"
-          :class="props.trackActiveClass" :style="{ transform: `scaleX(${trackActiveScaleX})` }">
+          :class="[props.disabled ? 'slider-track-fill-disabled' : '', props.trackActiveClass]" :style="{ transform: `scaleX(${trackActiveScaleX})` }">
         </view>
       </view>
 
@@ -57,6 +57,8 @@
   })
   // Emits 定义
   const emit = defineEmits<{
+    'update:modelValue' : [value: number]
+    'update:value' : [value: number]
     'change' : [event: UniSliderChangeEvent]
     'changing' : [event: UniSliderChangeEvent]
   }>()
@@ -158,6 +160,8 @@
      }
      */
     value ?: number
+    /** 双向绑定值，设置时优先于 value */
+    modelValue ?: number | null
     /**
      * 是否禁用
      * @uniPlatform {
@@ -196,7 +200,7 @@
      }
      */
     showValue ?: boolean
-    /** 
+    /**
      * 滑块左侧已选择部分的线条颜色
      * @defaultValue #007aff
      */
@@ -206,13 +210,13 @@
      * @uniPlatform {
        "app": {
          "ios": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          },
          "android": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          },
          "harmony": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          }
        }
      }
@@ -223,13 +227,13 @@
      * @uniPlatform {
        "app": {
          "ios": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          },
          "android": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          },
          "harmony": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          }
        }
      }
@@ -240,19 +244,19 @@
      * @uniPlatform {
        "app": {
          "ios": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          },
          "android": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          },
          "harmony": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          }
        }
      }
     */
     blockSize ?: number | null
-    /** 
+    /**
      * 滑块的颜色 (使用foreColor替代)
      * @defaultValue #ffffff
      */
@@ -262,13 +266,13 @@
      * @uniPlatform {
        "app": {
          "ios": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          },
          "android": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          },
          "harmony": {
-           "unixVaporVer": "5.33"
+           "unixVaporVer": "5.41"
          }
        }
      }
@@ -344,18 +348,19 @@
     max: 100,
     step: 1,
     value: 0,
+    modelValue: null,
     disabled: false,
     showValue: false,
-    activeBackgroundColor: '#007aff',
-    backgroundColor: '#e9e9e9',
-    blockSize: 28,
-    foreColor: '#ffffff',
+    activeBackgroundColor: '',
+    backgroundColor: '',
+    blockSize: null,
+    foreColor: '',
     trackClass: '',
     trackActiveClass: '',
     thumbClass: '',
     // 已废弃
-    activeColor: '#007aff',
-    blockColor: '#ffffff',
+    activeColor: '',
+    blockColor: '',
   })
 
   // Refs
@@ -395,9 +400,11 @@
   })
 
   // 状态
-  const initialValue = props.value
-  const currentValue = ref(props.value)
+  const propValue = computed(() : number => props.modelValue ?? props.value)
+  const initialValue = propValue.value
+  const currentValue = ref(initialValue)
   const isDragging = ref(false)
+  let hasPendingValue = false
   // 轨道尺寸缓存
   let trackTravelWidth = 0
   let trackLeft = 0
@@ -567,6 +574,22 @@
 
   }
 
+  function emitModelValue(value : number) {
+    emit('update:modelValue', value)
+    emit('update:value', value)
+  }
+
+  // 只在交互和表单重置时同步双向绑定，属性回传、布局更新不派发更新事件。
+  function updateModelValue(newValue : number) : number {
+    const previousValue = currentValue.value
+    renderVisuals(newValue)
+    const value = currentValue.value
+    if (value != previousValue) {
+      emitModelValue(value)
+    }
+    return value
+  }
+
   function cacheTrackGeometry(clientX : number, clientY : number) {
     trackTravelWidth = 0
     trackLeft = 0
@@ -640,6 +663,7 @@
 
   // 触摸结束
   function handleTouchEnd(e : UniTouchEvent) {
+    const previousValue = currentValue.value
     const hasSliderInteraction = isTouchActive && _activeStatus != -1
     if (!props.disabled && hasSliderInteraction && e.changedTouches.length > 0) {
       const newValue = calculateValue(e.changedTouches[0].clientX)
@@ -649,6 +673,7 @@
     const value = currentValue.value
     const changed = !props.disabled && hasSliderInteraction && lastValue !== value
     resetInteractionState()
+    if (previousValue != value) emitModelValue(value)
     if (changed) emit('change', new UniSliderChangeEvent(value))
   }
 
@@ -703,8 +728,8 @@
           ticking = false
           return
         }
-        renderVisuals(newValue)
-        emit('changing', new UniSliderChangeEvent(currentValue.value))
+        const value = updateModelValue(newValue)
+        emit('changing', new UniSliderChangeEvent(value))
         ticking = false
       })
       ticking = true
@@ -729,7 +754,8 @@
       resetInteractionState()
       return
     }
-    // 松开可能早于待执行的 rAF，先应用最终位置再派发 change。
+    const previousValue = currentValue.value
+    // 松开可能早于待执行的 rAF，先应用最终位置，清理交互后再同步模型和 change。
     if (_activeStatus != -1) {
       const element = thumbRef.value as HTMLElement | null
       // 手势期间焦点已转给其他控件时，不在松开时将焦点抢回。
@@ -741,6 +767,7 @@
     const changed = lastValue !== value
     // 先结束本轮交互，避免 change 回调内开始的新交互被旧清理覆盖。
     resetInteractionState()
+    if (previousValue != value) emitModelValue(value)
     if (changed) emit('change', new UniSliderChangeEvent(value))
   }
 
@@ -779,8 +806,8 @@
         if (activePointerId != pointerId || props.disabled) return
         const newValue = calculateValue(pointerClientX)
         if (newValue === currentValue.value) return
-        renderVisuals(newValue)
-        emit('changing', new UniSliderChangeEvent(currentValue.value))
+        const value = updateModelValue(newValue)
+        emit('changing', new UniSliderChangeEvent(value))
       })
       rafId = frameId
     }
@@ -920,8 +947,8 @@
     newValue = parseFloat(newValue.toFixed(precision))
     newValue = Math.max(min, Math.min(newValue, effectiveMax.value))
     if (newValue === currentValue.value) return
-    renderVisuals(newValue)
-    emit('change', new UniSliderChangeEvent(currentValue.value))
+    const value = updateModelValue(newValue)
+    emit('change', new UniSliderChangeEvent(value))
   }
   // #endif
 
@@ -937,15 +964,26 @@
   // 初始化渲染
   renderVisuals(currentValue.value)
 
+  watch(propValue, (newValue : number) => {
+    // 拖动期间暂缓属性回传，结束后应用父组件的最新修正值。
+    if (isDragging.value) {
+      hasPendingValue = true
+      return
+    }
+    hasPendingValue = false
+    renderVisuals(newValue)
+  })
+
+  watch(isDragging, (dragging : boolean) => {
+    if (!dragging && hasPendingValue) {
+      hasPendingValue = false
+      renderVisuals(propValue.value)
+    }
+  })
+
   onMounted(() => {
     nextTick(() => {
       // 监听 props 变化
-      watch(() : number => { return props.value }, (newValue : number) => {
-        // 拖动期间以组件内部值为准，避免父组件回传旧值导致滑块回跳。
-        if (isDragging.value) return
-        renderVisuals(newValue)
-      })
-
       watch([
         () : number => props.min,
         () : number => props.max
@@ -979,8 +1017,7 @@
         name: props.name,
         getValue: () => currentValue.value,
         reset: () => {
-          currentValue.value = initialValue
-          renderVisuals(initialValue)
+          updateModelValue(initialValue)
         }
       })
     }
@@ -1047,6 +1084,7 @@
   {
     width: 100%;
     flex-direction: row;
+    padding: 4px;
     overflow: visible;
   }
 
@@ -1098,6 +1136,10 @@
     /* #endif */
   }
 
+  .slider-track-fill-disabled {
+    background-color: #ccc;
+  }
+
   /* #ifdef WEB */
   .slider-handle-wrapper {
     pointer-events: none;
@@ -1106,14 +1148,14 @@
 
   /* #ifdef WEB */
   .slider-handle:focus-visible {
-    outline: 2px solid #007aff;
-    outline-offset: 2px;
+    outline: 1px solid #007aff;
+    outline-offset: 1px;
   }
   /* #endif */
 
   @media (prefers-color-scheme: dark) {
     .slider-track-bg {
-      background-color: #393939;
+      background-color: #343434;
     }
   }
 </style>

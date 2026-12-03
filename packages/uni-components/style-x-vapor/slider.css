@@ -1,6 +1,7 @@
 slider {
   width: 100%;
   flex-direction: row;
+  padding: 4px;
   overflow: visible;
 }
 
@@ -49,17 +50,21 @@ slider {
   pointer-events: auto;
 }
 
+.slider-track-fill-disabled {
+  background-color: #ccc;
+}
+
 .slider-handle-wrapper {
   pointer-events: none;
 }
 
 .slider-handle:focus-visible {
-  outline: 2px solid #007aff;
-  outline-offset: 2px;
+  outline: 1px solid #007aff;
+  outline-offset: 1px;
 }
 
 @media (prefers-color-scheme: dark) {
   .slider-track-bg {
-    background-color: #393939;
+    background-color: #343434;
   }
 }

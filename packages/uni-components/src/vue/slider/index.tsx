@@ -32,6 +32,9 @@ const props = {
     type: [Number, String],
     default: 0,
   },
+  modelValue: {
+    type: [Number, String],
+  },
   step: {
     type: [Number, String],
     default: 1,
@@ -72,7 +75,7 @@ class UniSliderElement extends UniElement {}
 export default /*#__PURE__*/ defineBuiltInComponent({
   name: 'Slider',
   props,
-  emits: ['changing', 'change'],
+  emits: ['changing', 'change', 'update:modelValue', 'update:value'],
   //#if _X_ && !_NODE_JS_
   rootElement: {
     name: 'uni-slider',
@@ -83,21 +86,26 @@ export default /*#__PURE__*/ defineBuiltInComponent({
     const sliderRef: HTMLRef = ref(null)
     const sliderValueRef: HTMLRef = ref(null)
     const sliderHandleRef: HTMLRef = ref(null)
-    const sliderValue = ref(Number(props.value))
+    const propValue = computed(() => props.modelValue ?? props.value)
+    const sliderValue = ref(Number(propValue.value))
     if (sliderValue.value < Number(props.min)) {
       sliderValue.value = Number(props.min)
     }
     if (sliderValue.value > Number(props.max)) {
       sliderValue.value = Number(props.max)
     }
-    watch(
-      () => props.value,
-      (val) => {
-        sliderValue.value = Number(val)
-      }
-    )
+    watch(propValue, (val) => {
+      sliderValue.value = Math.max(
+        Number(props.min),
+        Math.min(Number(props.max), Number(val))
+      )
+    })
 
     const trigger = useCustomEvent<EmitEvent<typeof emit>>(sliderRef, emit)
+    const updateModelValue = (value: number) => {
+      emit('update:modelValue', value)
+      emit('update:value', value)
+    }
 
     const state = useSliderState(props, sliderValue)
     const { _onClick, _onTrack } = useSliderLoader(
@@ -105,7 +113,8 @@ export default /*#__PURE__*/ defineBuiltInComponent({
       sliderValue,
       sliderRef,
       sliderValueRef,
-      trigger
+      trigger,
+      updateModelValue
     )
 
     onMounted(() => {
@@ -148,7 +157,12 @@ export default /*#__PURE__*/ defineBuiltInComponent({
 
       return (
         <uni-slider ref={sliderRef} onClick={withWebEvent(_onClick)}>
-          <div class="uni-slider-wrapper">
+          <div
+            class={[
+              'uni-slider-wrapper',
+              { 'uni-slider-disabled': props.disabled },
+            ]}
+          >
             <div class="uni-slider-tap-area">
               <div style={setBgColor()} class="uni-slider-handle-wrapper">
                 <div
@@ -181,36 +195,22 @@ const getValueWidth = (
 ) => {
   max = Number(max)
   min = Number(min)
-  return (100 * (value - min)) / (max - min) + '%'
+  return max > min ? (100 * (value - min)) / (max - min) + '%' : '0%'
 }
 
 function useSliderState(props: SliderProps, sliderValue: Ref<number>) {
   const _getValueWidth = () => {
     return getValueWidth(sliderValue.value, props.min, props.max)
   }
-  const _getBgColor = () => {
-    const backgroundColor = props.backgroundColor
-    const color = props.color
-    if (backgroundColor && backgroundColor !== '#e9e9e9') {
-      return backgroundColor
-    }
-    if (color && color !== '#007aff') return color
-    return backgroundColor || color
-  }
-  const _getActiveColor = () => {
-    const activeColor = props.activeColor
-    const selectedColor = props.selectedColor
-    if (activeColor && activeColor !== '#007aff') return activeColor
-    if (selectedColor && selectedColor !== '#e9e9e9') {
-      return selectedColor
-    }
-    return activeColor || selectedColor
-  }
   return {
-    setBgColor: () => createBackgroundColorStyle(_getBgColor()),
+    setBgColor: () =>
+      createBackgroundColorStyle(props.backgroundColor || props.color),
     setBlockBg: () => ({ left: _getValueWidth() }),
     setActiveColor: () =>
-      withBackgroundColor({ width: _getValueWidth() }, _getActiveColor()),
+      withBackgroundColor(
+        { width: _getValueWidth() },
+        props.activeColor || props.selectedColor
+      ),
     setBlockStyle: () =>
       withBackgroundColor(
         {
@@ -230,7 +230,8 @@ function useSliderLoader(
   sliderValue: Ref<number>,
   sliderRef: HTMLRef,
   sliderValueRef: HTMLRef,
-  trigger: CustomEventTrigger
+  trigger: CustomEventTrigger,
+  updateModelValue: (value: number) => void
 ) {
   const truthStep = computed(() => {
     const step = Number(props.step)
@@ -255,6 +256,7 @@ function useSliderLoader(
   }
 
   const _onUserChangedValue = (e: MouseEvent) => {
+    const previousValue = sliderValue.value
     const max = Number(props.max)
     const min = Number(props.min)
     const sliderRightBox = sliderValueRef.value!
@@ -272,6 +274,9 @@ function useSliderLoader(
         stepDecimal ? stepDecimal.length : 0
       )
     )
+    if (sliderValue.value !== previousValue) {
+      updateModelValue(sliderValue.value)
+    }
   }
 
   const _onTrack = (e: TouchtrackEvent) => {
@@ -294,7 +299,13 @@ function useSliderLoader(
   const uniForm = inject<UniFormCtx>(uniFormKey, false as unknown as UniFormCtx)
   if (!!uniForm) {
     const field = {
-      reset: () => (sliderValue.value = Number(props.min)),
+      reset: () => {
+        const value = Number(props.min)
+        if (sliderValue.value !== value) {
+          sliderValue.value = value
+          updateModelValue(value)
+        }
+      },
       submit: () => {
         const data: [string, any] = ['', null]
         if (props.name !== '') {

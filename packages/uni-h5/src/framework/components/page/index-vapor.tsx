@@ -114,7 +114,6 @@ export default /*#__PURE__*/ defineSystemComponent({
       }
     }
 
-    ;(currentInstance as any).__pageBodyId = pageMeta.id
     const renderPageBody = usePageBody(
       pageMeta,
       () => <PageComponent {...pageProps} ref={'page'}></PageComponent>,

@@ -350,6 +350,9 @@ uni-app uni-top-window .uni-top-window {
 /*
  * Web Vapor 使用原生 div、span、img、canvas、iframe 承载组件。
  * 复合组件使用 view/text/image 作为根节点时，也复用对应基础规则。
+ * :where() 让组件标记属性保持零权重，业务 class 可以覆盖基础样式。
+ * Web Vapor 基础样式要求浏览器原生支持 :where()，对应的最低版本为
+ * Chrome 88、Safari 14、Firefox 78、Edge 88、Safari on iOS 14。
  */
 
 div:where([uni-view]),
@@ -388,6 +391,12 @@ span:where([uni-text]) > span:where([uni-text]) {
   display: inline;
 }
 
+span:where([uni-text-max-lines]) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--uni-text-max-lines);
+}
+
 span:where([uni-text][selectable]) {
   cursor: auto;
   user-select: text;
@@ -401,6 +410,14 @@ img:where([uni-image]) {
   user-select: none;
   object-fit: fill;
   object-position: center;
+}
+
+/* 空图或加载失败时仅显示宿主背景，保留 srcset 和 picture 的原生选图行为。 */
+img:where([uni-image][uni-image-error]),
+img:where([uni-image]):where(:not([src]), [src='']):not(
+    :where(picture > img, [srcset]:not([srcset='']))
+  ) {
+  content: linear-gradient(transparent, transparent);
 }
 
 /* 基础节点的 hidden 优先于业务 display 样式。 */

@@ -1,4 +1,4 @@
-import { type Ref, onMounted, onUnmounted, watchEffect, ref } from 'vue'
+import { type Ref, onMounted, onUnmounted, ref, watchEffect } from 'vue'
 
 // #ifdef WEB
 export type _Element = HTMLElement

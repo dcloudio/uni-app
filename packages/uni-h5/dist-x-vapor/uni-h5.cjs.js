@@ -265,55 +265,6 @@ function normalizeMessages(module2, keys, values) {
     return res;
   }, {});
 }
-const initI18nAppVmMsgsOnce = /* @__PURE__ */ uniShared.once(() => {
-  const name = "uni.appVm.";
-  const keys = ["methodWarning"];
-  if (__UNI_FEATURE_I18N_EN__) {
-    useI18n().add(
-      uniI18n.LOCALE_EN,
-      normalizeMessages(name, keys, [
-        'Method "{methodName}" should not be called directly on UniApp. Use "{methodCall}" instead.'
-      ]),
-      false
-    );
-  }
-  if (__UNI_FEATURE_I18N_ES__) {
-    useI18n().add(
-      uniI18n.LOCALE_ES,
-      normalizeMessages(name, keys, [
-        'El método "{methodName}" no debe llamarse directamente en UniApp. Use "{methodCall}" en su lugar.'
-      ]),
-      false
-    );
-  }
-  if (__UNI_FEATURE_I18N_FR__) {
-    useI18n().add(
-      uniI18n.LOCALE_FR,
-      normalizeMessages(name, keys, [
-        'La méthode "{methodName}" ne doit pas être appelée directement sur UniApp. Utilisez "{methodCall}" à la place.'
-      ]),
-      false
-    );
-  }
-  if (__UNI_FEATURE_I18N_ZH_HANS__) {
-    useI18n().add(
-      uniI18n.LOCALE_ZH_HANS,
-      normalizeMessages(name, keys, [
-        "不应直接通过 UniApp 调用方法“{methodName}”，请改用“{methodCall}”。"
-      ]),
-      false
-    );
-  }
-  if (__UNI_FEATURE_I18N_ZH_HANT__) {
-    useI18n().add(
-      uniI18n.LOCALE_ZH_HANT,
-      normalizeMessages(name, keys, [
-        "不應直接透過 UniApp 呼叫方法「{methodName}」，請改用「{methodCall}」。"
-      ]),
-      false
-    );
-  }
-});
 const initI18nAsyncMsgsOnce = /* @__PURE__ */ uniShared.once(() => {
   const name = "uni.async.";
   const keys = ["error"];
@@ -901,148 +852,6 @@ function isNormalDialogPageInstance(vm) {
 function isSystemDialogPageInstance(vm) {
   return vm.attrs["data-type"] === SYSTEM_DIALOG_TAG;
 }
-function warnUniAppVmMethod(methodName) {
-  initI18nAppVmMsgsOnce();
-  const methodCall = `getApp().vm?.${methodName}()`;
-  Vue.warn(
-    useI18n().t("uni.appVm.methodWarning", {
-      methodName,
-      methodCall
-    })
-  );
-}
-function createInitUniAppVmMethodWarnings() {
-  const VM_METHOD_WARNING_GETTER = Symbol.for(
-    "uni-app.vm-method-warning-getter"
-  );
-  const UNI_APP_METHODS = /* @__PURE__ */ new Set([
-    "$vm",
-    "globalData",
-    "getAndroidApplication",
-    "getHarmonyAbility",
-    "restart",
-    "vm"
-  ]);
-  function getMethodSources(vm) {
-    var _a;
-    const instance = vm.$;
-    if (instance.exposed) {
-      return [instance.exposed];
-    }
-    return [
-      instance.ctx,
-      ((_a = instance.setupState) == null ? void 0 : _a.__isScriptSetup) ? void 0 : instance.setupState
-    ];
-  }
-  function getVmMethodNames(vm) {
-    const methodNames = /* @__PURE__ */ new Set();
-    getMethodSources(vm).forEach((source) => {
-      if (!source) {
-        return;
-      }
-      Object.getOwnPropertyNames(source).forEach((name) => {
-        const descriptor = Object.getOwnPropertyDescriptor(source, name);
-        if (typeof Vue.unref(descriptor == null ? void 0 : descriptor.value) === "function") {
-          methodNames.add(name);
-        }
-      });
-    });
-    return methodNames;
-  }
-  function createWarningGetter(methodName, getter) {
-    const warningGetter = function() {
-      warnUniAppVmMethod(methodName);
-      return Reflect.apply(getter, this, []);
-    };
-    Object.defineProperty(warningGetter, VM_METHOD_WARNING_GETTER, {
-      value: { methodName }
-    });
-    return warningGetter;
-  }
-  function findPropertyDescriptor(target, methodName) {
-    try {
-      let owner = target;
-      while (owner) {
-        const descriptor = Object.getOwnPropertyDescriptor(owner, methodName);
-        if (descriptor) {
-          return { descriptor, own: owner === target };
-        }
-        owner = Object.getPrototypeOf(owner);
-      }
-    } catch {
-      return;
-    }
-  }
-  function defineProperty(target, methodName, descriptor) {
-    try {
-      Object.defineProperty(target, methodName, descriptor);
-    } catch {
-    }
-  }
-  function wrapAccessor(uniApp, methodName, descriptor, own) {
-    var _a;
-    const getter = descriptor.get;
-    if (!getter || ((_a = getter[VM_METHOD_WARNING_GETTER]) == null ? void 0 : _a.methodName) === methodName || own && !descriptor.configurable) {
-      return;
-    }
-    defineProperty(uniApp, methodName, {
-      configurable: own ? descriptor.configurable : true,
-      enumerable: descriptor.enumerable,
-      get: createWarningGetter(methodName, getter),
-      set: descriptor.set
-    });
-  }
-  function wrapDataProperty(uniApp, methodName, value, descriptor, own = false) {
-    if (own && !(descriptor == null ? void 0 : descriptor.configurable)) {
-      return;
-    }
-    let currentValue = value;
-    defineProperty(uniApp, methodName, {
-      configurable: own ? descriptor == null ? void 0 : descriptor.configurable : true,
-      enumerable: (descriptor == null ? void 0 : descriptor.enumerable) ?? false,
-      get: createWarningGetter(methodName, () => currentValue),
-      set: (descriptor == null ? void 0 : descriptor.writable) === false ? void 0 : (value2) => {
-        currentValue = value2;
-      }
-    });
-  }
-  function wrapUniAppMethod(uniApp, methodName, wrapMissingProperty = false) {
-    if (UNI_APP_METHODS.has(methodName)) {
-      return;
-    }
-    const property = findPropertyDescriptor(uniApp, methodName);
-    if (property) {
-      const { descriptor, own } = property;
-      if (descriptor.get) {
-        wrapAccessor(uniApp, methodName, descriptor, own);
-      } else if (typeof descriptor.value === "function") {
-        wrapDataProperty(uniApp, methodName, descriptor.value, descriptor, own);
-      }
-      return;
-    }
-    let method;
-    try {
-      method = uniApp[methodName];
-    } catch {
-      return;
-    }
-    if (typeof method === "function" || wrapMissingProperty) {
-      wrapDataProperty(uniApp, methodName, method);
-    }
-  }
-  return function initUniAppVmMethodWarnings2(uniApp) {
-    if (!uniApp.vm) {
-      return /* @__PURE__ */ new Set();
-    }
-    const methodNames = getVmMethodNames(uniApp.vm);
-    UNI_APP_METHODS.forEach((methodName) => methodNames.delete(methodName));
-    methodNames.forEach((methodName) => {
-      wrapUniAppMethod(uniApp, methodName, false);
-    });
-    return methodNames;
-  };
-}
-const initUniAppVmMethodWarnings = process.env.NODE_ENV !== "production" ? createInitUniAppVmMethodWarnings() : () => /* @__PURE__ */ new Set();
 const invokeOnCallback = (name, res) => UniServiceJSBridge.emit("api." + name, res);
 let invokeViewMethodId = 1;
 function publishViewMethodName(pageId) {
@@ -4384,7 +4193,6 @@ const _sfc_main$r = /* @__PURE__ */ Vue.defineVaporComponent({
 });
 let appVm;
 let $uniApp;
-let uniAppVmMethodNames = /* @__PURE__ */ new Set();
 {
   class UniAppImpl {
     get vm() {
@@ -4404,15 +4212,7 @@ let uniAppVmMethodNames = /* @__PURE__ */ new Set();
     }
   }
   const uniApp = new UniAppImpl();
-  $uniApp = process.env.NODE_ENV !== "production" ? new Proxy(uniApp, {
-    get(target, key, receiver) {
-      const value = Reflect.get(target, key, receiver);
-      if (typeof key === "string" && value === void 0 && uniAppVmMethodNames.has(key)) {
-        warnUniAppVmMethod(key);
-      }
-      return value;
-    }
-  }) : uniApp;
+  $uniApp = process.env.NODE_ENV !== "production" ? uniShared.createUniAppMethodWarningProxy(uniApp) : uniApp;
 }
 function getApp$1() {
   {
@@ -4421,12 +4221,6 @@ function getApp$1() {
 }
 function initApp$1(vm) {
   appVm = vm;
-  if (process.env.NODE_ENV !== "production") {
-    const initVmMethodWarnings = () => {
-      uniAppVmMethodNames = initUniAppVmMethodWarnings($uniApp);
-    };
-    Vue.onServerPrefetch(initVmMethodWarnings);
-  }
   Object.defineProperty(appVm.$.ctx, "$children", {
     get() {
       return getCurrentBasePages().map((page) => page.$vm);
@@ -5188,7 +4982,6 @@ const PageComponent = /* @__PURE__ */ defineSystemComponent({
         }
       }
     }
-    currentInstance.__pageBodyId = pageMeta.id;
     const renderPageBody = usePageBody(pageMeta, () => (() => {
       const _setTemplateRef = Vue.createTemplateRefSetter();
       const _n0 = createComponent(PageComponent2, { $: [() => pageProps] }, null, true);
@@ -7855,34 +7648,37 @@ const _sfc_main$o = /* @__PURE__ */ Vue.defineVaporComponent({
     const isStringSlot = ((_a = slots["default"]) == null ? void 0 : _a["returnType"]) == "string";
     const hasDefaultSlot = slots["default"] != null;
     (_b = Vue.getCurrentInstance()) == null ? void 0 : _b.proxy;
-    const isChecked = Vue.ref(props2.checked);
+    const group = Vue.inject(CHECKBOX_GROUP_KEY, null);
+    const localChecked = Vue.ref(props2.checked);
+    const isChecked = Vue.computed(() => (group == null ? void 0 : group.modelChecked(toStringOrEmpty(props2.value))) ?? localChecked.value);
     const activeStyle = Vue.computed(() => {
       if (isChecked.value && !props2.disabled && props2.color) {
         return { color: props2.color };
       }
       return {};
     });
-    const group = Vue.inject(CHECKBOX_GROUP_KEY, null);
     Vue.inject(LABEL_KEY, null);
     const setChecked = (checked, syncGroup) => {
       if (isChecked.value == checked) {
         return;
       }
-      isChecked.value = checked;
+      localChecked.value = checked;
       if (group != null) {
         group.toggle(toStringOrEmpty(props2.value), checked, false);
       }
     };
     Vue.watch(() => props2.checked, (value) => {
-      setChecked(value);
+      if ((group == null ? void 0 : group.modelChecked(toStringOrEmpty(props2.value))) === void 0)
+        setChecked(value);
     });
     const handleTap = () => {
       if (props2.disabled) {
         return;
       }
-      isChecked.value = !isChecked.value;
+      const checked = !isChecked.value;
+      localChecked.value = checked;
       if (group != null) {
-        group.toggle(toStringOrEmpty(props2.value), isChecked.value, true);
+        group.toggle(toStringOrEmpty(props2.value), checked, true);
       }
     };
     __expose({
@@ -7995,9 +7791,10 @@ const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
   },
   __name: "checkbox-group",
   props: {
+    modelValue: { type: Array },
     name: { default: "", type: String }
   },
-  emits: ["change"],
+  emits: ["update:modelValue", "change"],
   setup(__props, { emit: __emit }) {
     const props2 = __props;
     class UniCheckboxGroupChangeEvent extends UniCustomEvent$1 {
@@ -8009,6 +7806,7 @@ const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
     }
     const emit2 = __emit;
     const selectedValues = Vue.ref([]);
+    const values = Vue.computed(() => props2.modelValue ?? selectedValues.value);
     const initialSelected = Vue.ref([]);
     const childSetters = /* @__PURE__ */ new Map();
     let elementOrderCounter = 0;
@@ -8031,21 +7829,45 @@ const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
         ensureExcluded(value);
       }
     };
-    const dispatchEvent = () => {
-      const sortedValues = selectedValues.value.slice().sort((a, b) => {
-        const orderA = elementOrderMap.get(a) ?? 0;
-        const orderB = elementOrderMap.get(b) ?? 0;
+    const sortedValues = () => {
+      return selectedValues.value.slice().sort((a, b) => {
+        const orderA = elementOrderMap.get(a) ?? elementOrderCounter;
+        const orderB = elementOrderMap.get(b) ?? elementOrderCounter;
         return orderA - orderB;
       });
-      emit2("change", new UniCheckboxGroupChangeEvent(sortedValues));
     };
+    Vue.watch(() => props2.modelValue, (next, previous) => {
+      if (next !== void 0 || previous === void 0)
+        return;
+      const retained = new Set(previous.filter((value) => childSetters.has(value)));
+      selectedValues.value = Array.from(retained);
+      childSetters.forEach((setChecked, value) => setChecked(retained.has(value)));
+    });
     const ctx = {
-      register: (value, checked, setChecked) => {
+      modelChecked: (value) => {
+        var _a;
+        return (_a = props2.modelValue) == null ? void 0 : _a.includes(value);
+      },
+      register: (value, checked, setChecked, previous) => {
+        const order = previous === void 0 ? void 0 : elementOrderMap.get(previous);
+        if (previous !== void 0)
+          ctx.unregister(previous);
         childSetters.set(value, setChecked);
-        elementOrderMap.set(value, elementOrderCounter++);
-        updateSelection(value, checked);
-        if (initialSelected.value.indexOf(value) == -1 && checked) {
-          initialSelected.value.push(value);
+        elementOrderMap.set(value, order ?? elementOrderCounter++);
+        const initial = initialSelected.value;
+        if (props2.modelValue === void 0) {
+          updateSelection(value, checked);
+          if (previous === void 0 && checked && !initial.includes(value))
+            initial.push(value);
+        }
+        if (previous !== void 0 && previous !== value) {
+          const index2 = initial.indexOf(previous);
+          if (index2 < 0)
+            return;
+          if (initial.includes(value))
+            initial.splice(index2, 1);
+          else
+            initial[index2] = value;
         }
       },
       unregister: (value) => {
@@ -8054,9 +7876,16 @@ const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
         elementOrderMap.delete(value);
       },
       toggle: (value, checked, emitChange) => {
+        const changed = values.value.includes(value) !== checked;
+        if (props2.modelValue !== void 0)
+          selectedValues.value = props2.modelValue.slice();
         updateSelection(value, checked);
-        if (emitChange) {
-          dispatchEvent();
+        if (emitChange || props2.modelValue !== void 0) {
+          const next = sortedValues();
+          if (changed)
+            emit2("update:modelValue", next);
+          if (emitChange)
+            emit2("change", new UniCheckboxGroupChangeEvent(next));
         }
       },
       isChecked: (value) => {
@@ -8889,14 +8718,8 @@ const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
     Vue.watch(() => props2.initialScrollBottom, queueLayout);
     __expose({ renderRange, updateList, updateListIds, updateRenderInfo });
     const n9 = Vue.withComponentId("34459316", () => Vue.createComponent(__syscom_0, { onScroll: () => onScroll }, {
-      "refresher": Vue.extend(() => {
-        const n7 = Vue.createSlot(
-          "refresher",
-          null,
-          null,
-          4
-          /* FORWARDED */
-        );
+      "refresher": Vue.extend((_slotProps, _uniTextMode) => {
+        const n7 = Vue.createSlot("refresher", null, null, 4 | (_uniTextMode ? 256 : 0));
         return n7;
       }, {
         _: 1
@@ -10901,14 +10724,11 @@ const _sfc_main$9 = /* @__PURE__ */ Vue.defineVaporComponent({
   emits: ["activeend"],
   setup(__props, { emit: __emit }) {
     const props2 = __props;
-    class UniCustomEvent3 {
-      constructor(type, detail) {
-        this.detail = detail;
-      }
-    }
-    class UniProgressActiveendEvent extends UniCustomEvent3 {
+    class UniProgressActiveendEvent extends UniCustomEvent$1 {
       constructor(type, curPercent) {
-        super(type, { curPercent });
+        super(type, {
+          detail: { curPercent }
+        });
       }
     }
     const emit2 = __emit;
@@ -11078,24 +10898,27 @@ const _sfc_main$8 = /* @__PURE__ */ Vue.defineVaporComponent({
     });
     const groupCtx = Vue.inject(RADIO_GROUP_KEY, null);
     Vue.inject(LABEL_KEY, null);
-    const setChecked = (checked, syncGroup) => {
+    const setChecked = (checked, syncGroup, notify = false) => {
       if (syncGroup && groupCtx != null) {
         const value = toStringOrEmpty(props2.value);
         if (checked) {
-          groupCtx.setSelectedValue(value);
+          groupCtx.setSelectedValue(value, notify);
         } else if (groupCtx.selectedValue.value == value) {
-          groupCtx.setSelectedValue(null);
+          groupCtx.setSelectedValue(null, notify);
         }
         return;
       }
       isChecked.value = checked;
     };
     if (groupCtx != null) {
-      Vue.watch(() => groupCtx.selectedValue.value, (val) => {
-        setChecked(val == toStringOrEmpty(props2.value), false);
+      Vue.watch(() => groupCtx.selectedValue.value == toStringOrEmpty(props2.value), (checked) => {
+        setChecked(checked, false);
       }, { immediate: true });
-      Vue.watch(() => props2.checked, (value) => {
-        setChecked(value, true);
+      Vue.watch(() => props2.value, (next, previous) => {
+        groupCtx.renameOption(toStringOrEmpty(previous), toStringOrEmpty(next));
+      });
+      Vue.watch(() => props2.checked, (checked) => {
+        groupCtx.queueOptionChecked(toStringOrEmpty(props2.value), checked);
       });
     } else {
       Vue.watch(() => props2.checked, (value) => {
@@ -11117,7 +10940,7 @@ const _sfc_main$8 = /* @__PURE__ */ Vue.defineVaporComponent({
         return isChecked.value;
       },
       setRadioChecked: (checked) => {
-        setChecked(checked, true);
+        setChecked(checked, true, true);
       }
     });
     const n0 = Vue.createIf(
@@ -11222,9 +11045,10 @@ const _sfc_main$7 = /* @__PURE__ */ Vue.defineVaporComponent({
   },
   __name: "radio-group",
   props: {
+    modelValue: { type: [String, null] },
     name: { default: "", type: String }
   },
-  emits: ["change"],
+  emits: ["update:modelValue", "change"],
   setup(__props, { emit: __emit }) {
     class UniRadioGroupChangeEvent extends UniCustomEvent$1 {
       constructor(value) {
@@ -11234,17 +11058,47 @@ const _sfc_main$7 = /* @__PURE__ */ Vue.defineVaporComponent({
       }
     }
     const emit2 = __emit;
-    const selectedValue = Vue.ref(null);
-    Vue.ref(null);
-    function setSelectedValue(val) {
-      if (selectedValue.value == val) {
+    const props2 = __props;
+    const localValue = Vue.ref(null);
+    const selectedValue = Vue.computed(() => props2.modelValue === void 0 ? localValue.value : props2.modelValue);
+    const initialValue = Vue.ref(null);
+    Vue.watch(() => props2.modelValue, (next, previous) => {
+      if (next === void 0 && previous !== void 0)
+        localValue.value = previous;
+    });
+    const renamedOptions = Vue.reactive(/* @__PURE__ */ new Map());
+    const pendingChecked = Vue.reactive(/* @__PURE__ */ new Map());
+    Vue.watch(() => renamedOptions.size + pendingChecked.size, () => {
+      if (props2.modelValue === void 0) {
+        if (localValue.value !== null)
+          localValue.value = renamedOptions.get(localValue.value) ?? localValue.value;
+        if (initialValue.value !== null)
+          initialValue.value = renamedOptions.get(initialValue.value) ?? initialValue.value;
+        pendingChecked.forEach((checked, value) => {
+          if (checked)
+            localValue.value = value;
+          else if (localValue.value === value)
+            localValue.value = null;
+        });
+      }
+      renamedOptions.clear();
+      pendingChecked.clear();
+    }, { flush: "post" });
+    function setSelectedValue(val, notify = false) {
+      if (selectedValue.value === val) {
         return;
       }
-      selectedValue.value = val;
+      if (props2.modelValue === void 0)
+        localValue.value = val;
+      if (notify)
+        emit2("update:modelValue", val);
     }
-    function change(val) {
-      setSelectedValue(val);
-      emit2("change", new UniRadioGroupChangeEvent(val));
+    async function change(val) {
+      const controlled = props2.modelValue !== void 0;
+      setSelectedValue(val, true);
+      if (controlled)
+        await Vue.nextTick();
+      emit2("change", new UniRadioGroupChangeEvent(toStringOrEmpty(val)));
     }
     function handleKeydown(event) {
       const direction = event.key === "ArrowUp" || event.key === "ArrowLeft" ? -1 : event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : 0;
@@ -11272,6 +11126,14 @@ const _sfc_main$7 = /* @__PURE__ */ Vue.defineVaporComponent({
     }
     const ctx = {
       selectedValue,
+      renameOption: (previous, next) => {
+        if (props2.modelValue === void 0)
+          renamedOptions.set(previous, next);
+      },
+      queueOptionChecked: (value, checked) => {
+        if (props2.modelValue === void 0)
+          pendingChecked.set(value, checked);
+      },
       change,
       setSelectedValue
     };
@@ -11336,19 +11198,20 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
     max: { default: 100, type: Number },
     step: { default: 1, type: Number },
     value: { default: 0, type: Number },
+    modelValue: { default: null, type: [Number, null] },
     disabled: { type: Boolean, default: false },
     showValue: { type: Boolean, default: false },
-    activeColor: { default: "#007aff", type: null },
-    activeBackgroundColor: { default: "#007aff", type: null },
-    backgroundColor: { default: "#e9e9e9", type: null },
-    blockSize: { default: 28, type: [Number, null] },
-    blockColor: { default: "#ffffff", type: null },
-    foreColor: { default: "#ffffff", type: null },
+    activeColor: { default: "", type: null },
+    activeBackgroundColor: { default: "", type: null },
+    backgroundColor: { default: "", type: null },
+    blockSize: { default: null, type: [Number, null] },
+    blockColor: { default: "", type: null },
+    foreColor: { default: "", type: null },
     trackClass: { default: "", type: null },
     trackActiveClass: { default: "", type: null },
     thumbClass: { default: "", type: null }
   },
-  emits: ["change", "changing"],
+  emits: ["update:modelValue", "update:value", "change", "changing"],
   setup(__props, { expose: __expose, emit: __emit }) {
     const emit2 = __emit;
     const attrs2 = Vue.useAttrs();
@@ -11387,9 +11250,11 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
         }
       }
     });
-    props2.value;
-    const currentValue = Vue.ref(props2.value);
+    const propValue = Vue.computed(() => props2.modelValue ?? props2.value);
+    const initialValue = propValue.value;
+    const currentValue = Vue.ref(initialValue);
     const isDragging = Vue.ref(false);
+    let hasPendingValue = false;
     let trackTravelWidth = 0;
     let trackLeft = 0;
     let rafId = 0;
@@ -11487,6 +11352,19 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
       const fillScale = Math.max(0, Math.min(1, percentage));
       applyVisualPosition(percentage, fillScale);
     }
+    function emitModelValue(value) {
+      emit2("update:modelValue", value);
+      emit2("update:value", value);
+    }
+    function updateModelValue(newValue) {
+      const previousValue = currentValue.value;
+      renderVisuals(newValue);
+      const value = currentValue.value;
+      if (value != previousValue) {
+        emitModelValue(value);
+      }
+      return value;
+    }
     function cacheTrackGeometry(clientX, clientY) {
       trackTravelWidth = 0;
       trackLeft = 0;
@@ -11537,6 +11415,7 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
         resetInteractionState();
         return;
       }
+      const previousValue = currentValue.value;
       if (_activeStatus != -1) {
         const element = thumbRef.value;
         if (element != null && element.ownerDocument.activeElement === pointerStartFocus)
@@ -11548,6 +11427,8 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
       const value = currentValue.value;
       const changed = lastValue !== value;
       resetInteractionState();
+      if (previousValue != value)
+        emitModelValue(value);
       if (changed)
         emit2("change", new UniSliderChangeEvent(value));
     }
@@ -11586,8 +11467,8 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
           const newValue = calculateValue(pointerClientX);
           if (newValue === currentValue.value)
             return;
-          renderVisuals(newValue);
-          emit2("changing", new UniSliderChangeEvent(currentValue.value));
+          const value = updateModelValue(newValue);
+          emit2("changing", new UniSliderChangeEvent(value));
         });
         rafId = frameId;
       }
@@ -11703,10 +11584,24 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
       newValue = Math.max(min, Math.min(newValue, effectiveMax.value));
       if (newValue === currentValue.value)
         return;
-      renderVisuals(newValue);
-      emit2("change", new UniSliderChangeEvent(currentValue.value));
+      const value = updateModelValue(newValue);
+      emit2("change", new UniSliderChangeEvent(value));
     }
     renderVisuals(currentValue.value);
+    Vue.watch(propValue, (newValue) => {
+      if (isDragging.value) {
+        hasPendingValue = true;
+        return;
+      }
+      hasPendingValue = false;
+      renderVisuals(newValue);
+    });
+    Vue.watch(isDragging, (dragging) => {
+      if (!dragging && hasPendingValue) {
+        hasPendingValue = false;
+        renderVisuals(propValue.value);
+      }
+    });
     __expose({
       renderVisuals,
       getCurrentValue: () => currentValue.value
@@ -11741,7 +11636,7 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
       const _thumbTranslateX = Vue.unref(thumbTranslateX);
       const _props_disabled = _props.disabled;
       Vue.setClass(n2, ["slider-track-bg", _props.trackClass]);
-      Vue.setClass(n1, ["slider-track-fill", _props.trackActiveClass]);
+      Vue.setClass(n1, ["slider-track-fill", [_props_disabled ? "slider-track-fill-disabled" : "", _props.trackActiveClass]]);
       Vue.setStyle(n1, { transform: `scaleX(${Vue.unref(trackActiveScaleX)})` });
       Vue.setStyle(n4, ["overflow: visible; align-self: flex-start;z-index: 2;", { width: "100%", transform: `translateX(${_thumbTranslateX}%)` }]);
       Vue.setProp(n3, "tabindex", _props_disabled ? -1 : 0);
@@ -12972,27 +12867,21 @@ const _sfc_main = /* @__PURE__ */ Vue.defineVaporComponent({
       onScroll: () => onScroll,
       onScrollend: () => onScrollEnd
     }, {
-      "refresher": Vue.extend(() => {
-        const n4 = Vue.createSlot(
-          "refresher",
-          null,
-          null,
-          4
-          /* FORWARDED */
-        );
+      "refresher": Vue.extend((_slotProps, _uniTextMode) => {
+        const n4 = Vue.createSlot("refresher", null, null, 4 | (_uniTextMode ? 256 : 0));
         return n4;
       }, {
         _: 1
         /* NON_STABLE */
       }),
-      "default": () => {
+      "default": (_slotProps1, _uniTextMode1) => {
         const n3 = t0();
         const n2 = Vue.child(n3);
         const n1 = Vue.next(n2);
         Vue.setInsertionState(n3, n2);
         Vue.createSlot();
         Vue.setStaticTemplateRef(n1, placeholderElement, null, "placeholderElement");
-        const n6 = Vue.createSlot("load-more");
+        const n6 = Vue.createSlot("load-more", null, null, 0 | (_uniTextMode1 ? 256 : 0));
         return [n3, n6];
       }
     }, true));
@@ -13005,11 +12894,11 @@ const _sfc_main = /* @__PURE__ */ Vue.defineVaporComponent({
     return n7;
   }
 });
-const _t0$5 = Vue.template('<text class="uni-video-icon uni-video-toast-icon">', false, 1);
-const _t1$1 = Vue.template("<div><!><div class=uni-video-toast-draw></div>");
-const _t2 = Vue.template('<div><video></video><div class="uni-video-bar uni-video-bar-full"><div class=uni-video-controls><div></div><div class=uni-video-current-time> </div><div class=uni-video-progress-container><div><div class=uni-video-progress-buffered></div><div class=uni-video-progress-played></div><div><div class=uni-video-inner></div></div></div></div><div class=uni-video-duration> </div></div><div></div><div></div></div><div style="z-index: 0;" class=uni-video-danmu></div> <div class=uni-video-loading></div><div><div class=uni-video-toast-title><span class=uni-video-toast-title-current-time> </span> </div></div><div class=uni-video-slots> ', 1);
-const _t3 = Vue.template('<div class=uni-video-cover><div class="uni-video-cover-play-button uni-video-icon"></div>', 1);
-const _t4 = Vue.template('<text class="uni-video-icon uni-video-toast-icon">', 1, 1);
+const _t0$5 = Vue.template("<div> <div class=uni-video-toast-draw></div>");
+const _t1$1 = Vue.template('<div><video></video><div><div></div><div class=uni-video-current-time> </div><div><div></div></div><div class=uni-video-duration> </div><div></div><div></div></div><div style="z-index: 0;" class=uni-video-danmu></div> <!><div><span class=uni-video-toast-title-current-time> </span> </div><div class=uni-video-slots> ', 1);
+const _t2 = Vue.template("<div class=uni-video-cover>", 1);
+const _t3 = Vue.template('<div class="uni-video-cover-play-button uni-video-icon">', 1);
+const _t4 = Vue.template('<span class="uni-video-icon uni-video-toast-icon">', 1);
 function formatTime(val) {
   val = val > 0 && val < Infinity ? val : 0;
   const h = Math.floor(val / 3600);
@@ -13410,18 +13299,10 @@ function useControls(props2, videoState, containerRef, gesture, seek, seeking) {
     controlsVisible
   });
   function clickProgress(event) {
-    const $progress = progressRef.value;
-    let element = event.target;
-    let x = event.offsetX;
-    while (element && element !== $progress) {
-      x += element.offsetLeft;
-      element = element.parentNode;
-    }
-    const w = $progress.offsetWidth;
-    let progress = 0;
-    if (x >= 0 && x <= w) {
-      progress = x / w;
-      seek(videoState.currentDuration * progress);
+    const rect = progressRef.value.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    if (rect.width > 0 && x >= 0 && x <= rect.width) {
+      seek(videoState.currentDuration * x / rect.width);
     }
   }
   function toggleControls() {
@@ -13689,27 +13570,23 @@ function useVideoComponent(props2, { emit: emit2, attrs: attrs2, slots }) {
     render: () => {
       return (() => {
         const _setTemplateRef = Vue.createTemplateRefSetter();
-        const _n0 = _t2();
+        const _n0 = _t1$1();
         const _n1 = Vue.child(_n0);
         const _n2 = Vue.next(_n1);
-        let _p0 = Vue.child(_n2);
-        const _n3 = Vue.child(_p0);
+        const _n3 = Vue.child(_n2);
         const _n4 = Vue.next(_n3);
         const _n5 = Vue.next(_n4);
-        const _n9 = Vue.child(_n5);
-        const _n6 = Vue.child(_n9);
-        const _n7 = Vue.next(_n6);
+        const _n6 = Vue.child(_n5);
+        const _n7 = Vue.next(_n5);
         const _n8 = Vue.next(_n7);
-        const _n10 = Vue.next(_n5);
-        const _n11 = Vue.next(_p0);
-        const _n12 = Vue.next(_n11);
-        const _n13 = Vue.next(_n2);
-        const _n14 = Vue.next(_n13, true);
-        const _n27 = Vue.next(_n14);
-        const _n30 = Vue.next(_n27);
-        const _n28 = Vue.child(Vue.child(_n30));
-        const _n29 = Vue.next(_n28, true);
-        const _n31 = Vue.next(_n30);
+        const _n9 = Vue.next(_n8);
+        const _n10 = Vue.next(_n2);
+        const _n11 = Vue.next(_n10, true);
+        const _n23 = Vue.next(_n11);
+        const _n21 = Vue.next(_n23);
+        const _n19 = Vue.child(_n21);
+        const _n20 = Vue.next(_n19, true);
+        const _n22 = Vue.next(_n21);
         Vue.on(_n0, "touchstart", onTouchstart);
         Vue.on(_n0, "touchend", onTouchend);
         Vue.on(_n0, "touchcancel", onTouchend);
@@ -13747,22 +13624,24 @@ function useVideoComponent(props2, { emit: emit2, attrs: attrs2, slots }) {
         setNodes(_x4, () => formatTime(videoState.currentTime));
         Vue.on(_n5, "click", Vue.withModifiers(clickProgress, ["stop"]));
         Vue.applyVShow(_n5, () => props2.showProgress);
-        Vue.on(_n8, "click", Vue.withModifiers(() => {
+        Vue.on(_n6, "click", Vue.withModifiers(() => {
         }, ["stop"]));
-        Vue.applyVShow(_n10, () => props2.showProgress);
-        const _x10 = Vue.txt(_n10);
-        setNodes(_x10, () => formatTime(videoState.currentDuration));
-        Vue.applyVShow(_n11, () => props2.danmuBtn);
-        Vue.on(_n11, "click", Vue.withModifiers(toggleDanmu, ["stop"]));
-        Vue.applyVShow(_n12, () => props2.showFullscreenBtn);
-        Vue.on(_n12, "click", Vue.withModifiers(() => toggleFullscreen(!fullscreenState.fullscreen), ["stop"]));
-        Vue.applyVShow(_n13, () => videoState.start && danmuState.enable);
-        setNodes(_n14, () => controlsState.centerPlayBtnShow && (() => {
-          const _n02 = _t3();
-          const _n16 = Vue.child(_n02);
+        Vue.applyVShow(_n7, () => props2.showProgress);
+        const _x7 = Vue.txt(_n7);
+        setNodes(_x7, () => formatTime(videoState.currentDuration));
+        Vue.applyVShow(_n8, () => props2.danmuBtn);
+        Vue.on(_n8, "click", Vue.withModifiers(toggleDanmu, ["stop"]));
+        Vue.applyVShow(_n9, () => props2.showFullscreenBtn);
+        Vue.on(_n9, "click", Vue.withModifiers(() => toggleFullscreen(!fullscreenState.fullscreen), ["stop"]));
+        Vue.applyVShow(_n10, () => videoState.start && danmuState.enable);
+        setNodes(_n11, () => controlsState.centerPlayBtnShow && (() => {
+          const _n02 = _t2();
           Vue.on(_n02, "click", Vue.withModifiers(() => {
           }, ["stop"]));
-          Vue.on(_n16, "click", Vue.withModifiers(play, ["stop"]));
+          return _n02;
+        })(), () => controlsState.centerPlayBtnShow && (() => {
+          const _n02 = _t3();
+          Vue.on(_n02, "click", Vue.withModifiers(play, ["stop"]));
           return _n02;
         })());
         Vue.renderEffect(() => {
@@ -13787,65 +13666,72 @@ function useVideoComponent(props2, { emit: emit2, attrs: attrs2, slots }) {
             }
           ]);
           _setTemplateRef(_n1, videoRef);
+          Vue.setClassName(_n2, 1 | 2 | (!props2.showProgress ? 4 : 0), [
+            " uni-video-bar",
+            " uni-video-bar-full",
+            " uni-video-bar-no-progress"
+          ]);
           Vue.setClassName(_n3, 1 | 2 | (!videoState.playing ? 4 : 0) | (videoState.playing ? 8 : 0), [
             " uni-video-icon",
             " uni-video-control-button",
             " uni-video-control-button-play",
             " uni-video-control-button-pause"
           ]);
-          Vue.setClassName(_n9, 1 | (progressing.value ? 2 : 0), [" uni-video-progress", " uni-video-progress-progressing"]);
-          Vue.setStyle(_n6, {
-            width: videoState.buffered - videoState.progress + "%",
-            left: videoState.progress + "%"
+          Vue.setClassName(_n5, 1 | (progressing.value ? 2 : 0), [" uni-video-progress", " uni-video-progress-progressing"]);
+          Vue.setStyle(_n5, {
+            // 伪元素绘制播放和缓冲进度，圆点保留独立的拖动区域。
+            "--uni-video-progress": videoState.progress + "%",
+            "--uni-video-buffered": videoState.buffered + "%"
           });
-          Vue.setStyle(_n7, { width: videoState.progress + "%" });
-          Vue.setStyle(_n8, { left: videoState.progress + "%" });
-          Vue.setClassName(_n8, 1 | (progressing.value ? 2 : 0), [" uni-video-ball", " uni-video-ball-progressing"]);
-          _setTemplateRef(_n8, ballRef);
+          Vue.setStyle(_n6, { left: videoState.progress + "%" });
+          Vue.setClassName(_n6, 1 | (progressing.value ? 2 : 0), [" uni-video-ball", " uni-video-ball-progressing"]);
+          _setTemplateRef(_n6, ballRef);
           _setTemplateRef(_n5, progressRef);
-          Vue.setClassName(_n11, 1 | 2 | (danmuState.enable ? 4 : 0), [
+          Vue.setClassName(_n8, 1 | 2 | (danmuState.enable ? 4 : 0), [
             " uni-video-icon",
             " uni-video-danmu-button",
             " uni-video-danmu-button-active"
           ]);
-          Vue.setClassName(_n12, 1 | 2 | (fullscreenState.fullscreen ? 4 : 0), [
+          Vue.setClassName(_n9, 1 | 2 | (fullscreenState.fullscreen ? 4 : 0), [
             " uni-video-icon",
             " uni-video-fullscreen",
             " uni-video-type-fullscreen"
           ]);
-          _setTemplateRef(_n13, danmuRef);
+          _setTemplateRef(_n10, danmuRef);
         });
-        Vue.setInsertionState(_n27);
+        Vue.setInsertionState(_n0, _n23);
         Vue.createIf(() => gestureState.gestureType === "volume", () => {
-          const _n24 = _t1$1();
-          const _n23 = Vue.child(_n24);
-          const _n22 = Vue.next(_n23);
-          Vue.renderEffect(() => Vue.setClassName(_n24, 1 | (gestureState.toastThin ? 2 : 0), [" uni-video-toast-container", " uni-video-toast-container-thin"]));
-          Vue.setInsertionState(_n24, _n23);
-          Vue.createIf(() => !gestureState.toastThin && gestureState.volumeNew > 0 && gestureState.gestureType === "volume", () => {
-            const _n19 = _t0$5();
-            return _n19;
-          }, () => {
-            const _n21 = createNodes(() => !gestureState.toastThin && (() => {
-              const _n02 = _t4();
-              return _n02;
-            })());
-            return _n21;
-          }, 265);
-          Vue.setStyle(_n24, { marginTop: `5px` });
-          Vue.renderEffect(() => Vue.setStyle(_n22, { width: `${gestureState.volumeNew * 100}%` }));
-          return _n24;
+          const _n16 = _t0$5();
+          const _n14 = Vue.child(_n16, true);
+          const _n15 = Vue.next(_n14);
+          setNodes(_n14, () => !gestureState.toastThin && (() => {
+            const _n52 = _t4();
+            Vue.setInsertionState(_n52);
+            Vue.createIf(() => gestureState.volumeNew > 0, () => {
+              const _n24 = createNodes("");
+              return _n24;
+            }, () => {
+              const _n42 = createNodes("");
+              return _n42;
+            }, 266);
+            return _n52;
+          })());
+          Vue.renderEffect(() => {
+            Vue.setClassName(_n16, 1 | (gestureState.toastThin ? 2 : 0), [" uni-video-toast-container", " uni-video-toast-container-thin"]);
+            Vue.setStyle(_n15, { width: `${gestureState.volumeNew * 100}%` });
+          });
+          return _n16;
         }, () => {
-          const _n26 = createNodes(null);
-          return _n26;
-        }, 521);
-        const _x28 = Vue.txt(_n28);
-        setNodes(_x28, () => formatTime(gestureState.currentTimeNew));
-        setNodes(_n29, " / ", () => formatTime(videoState.currentDuration));
-        const _x31 = Vue.txt(_n31);
-        setNodes(_x31, () => slots.default && slots.default());
+          const _n18 = createNodes(null);
+          return _n18;
+        }, 265);
+        const _x19 = Vue.txt(_n19);
+        setNodes(_x19, () => formatTime(gestureState.currentTimeNew));
+        setNodes(_n20, " / ", () => formatTime(videoState.currentDuration));
+        const _x22 = Vue.txt(_n22);
+        setNodes(_x22, () => slots.default && slots.default());
         Vue.renderEffect(() => {
-          Vue.setClassName(_n30, 1 | (progressing.value ? 2 : 0), [" uni-video-toast", " uni-video-toast-progress"]);
+          Vue.setClassName(_n21, 1 | (progressing.value ? 2 : 0), [" uni-video-toast", " uni-video-toast-progress"]);
           _setTemplateRef(_n0, containerRef);
         });
         return _n0;

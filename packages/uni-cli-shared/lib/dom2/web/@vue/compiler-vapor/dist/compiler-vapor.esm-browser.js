@@ -1,5 +1,5 @@
 /**
-  * @vue/compiler-vapor v3.6.0-rc.16
+  * @vue/compiler-vapor v3.6.0-rc.17
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -250,6 +250,19 @@ function escapeHtml(string) {
 		html += escaped;
 	}
 	return lastIndex !== index ? html + str.slice(lastIndex, index) : html;
+}
+//#endregion
+//#region packages/shared/src/text.ts
+function normalizeUniText(value) {
+	if (value.indexOf("\\") === -1) return value;
+	let result = "";
+	let escaped = false;
+	for (const char of value) if (escaped) {
+		result += char === "n" ? "\n" : char === "\\" ? "\\" : "\\" + char;
+		escaped = false;
+	} else if (char === "\\") escaped = true;
+	else result += char;
+	return result;
 }
 //#endregion
 //#region packages/compiler-core/src/runtimeHelpers.ts
@@ -19308,8 +19321,8 @@ var TemplateRegistry = class {
 		this.entries = [];
 		this.indexes = /* @__PURE__ */ new Map();
 	}
-	intern(content, ns, root, isStatic) {
-		const key = `${ns}:${root ? 1 : 0}${isStatic ? 1 : 0}${content}`;
+	intern(content, ns, root, isStatic, slotText = false) {
+		const key = `${ns}:${root ? 1 : 0}${isStatic ? 1 : 0}${slotText ? 1 : 0}${content}`;
 		const existing = this.indexes.get(key);
 		if (existing !== void 0) return existing;
 		const index = this.entries.length;
@@ -19317,7 +19330,8 @@ var TemplateRegistry = class {
 			content,
 			ns,
 			root,
-			static: isStatic
+			static: isStatic,
+			slotText
 		});
 		this.indexes.set(key, index);
 		return index;
@@ -19639,6 +19653,7 @@ var TransformContext = class TransformContext {
 			this.isLastEffectiveChild = isLastEffectiveChild;
 			this.isOnRightmostPath = parent.isOnRightmostPath && isLastEffectiveChild;
 			this.isSingleRoot = parent.isSingleRootChild(childInfo);
+			this.hasCommentSibling = this.isSingleRoot && (parent.hasCommentSibling || parent.node.type === 0 && hasCommentRootChild(parent.node.children));
 			this.isSlotRoot = parent.isSlotRootChild(childInfo);
 		} else {
 			this.root = this;
@@ -19659,6 +19674,7 @@ var TransformContext = class TransformContext {
 			this.isLastEffectiveChild = true;
 			this.isOnRightmostPath = true;
 			this.isSingleRoot = false;
+			this.hasCommentSibling = false;
 			this.isSlotRoot = false;
 		}
 		this.template = "";
@@ -19750,7 +19766,17 @@ var TransformContext = class TransformContext {
 		return this.node.type === 1 && this.node.tagType === 0 && !(this.options.isCustomElement(this.node.tag) || this.node.tag === "template");
 	}
 	pushTemplate(content, { root = false, static: isStatic = false } = {}) {
-		return this.ir.template.intern(content, this.getTemplateNamespace(), root, isStatic);
+		return this.ir.template.intern(content, this.getTemplateNamespace(), root, isStatic, this.options.uniTextSlots && (this.node.type === 2 || this.node.type === 5) && this.isUniTextSlot() && (!isStatic || normalizeUniText(content) !== content));
+	}
+	isUniTextSlot() {
+		let parent = this.parent;
+		while (parent && parent.node.type === 1) {
+			const node = parent.node;
+			if (node.tagType === 1 || node.__uniTextSlot) return true;
+			if (node.tagType !== 3) return false;
+			parent = parent.parent;
+		}
+		return false;
 	}
 	registerTemplate() {
 		if (!this.template) return -1;
@@ -19892,6 +19918,9 @@ function hasSingleRootChild(children) {
 	}
 	return nonCommentChildren === 1 || isSingleIfBlock;
 }
+function hasCommentRootChild(children) {
+	return children[0].type === 3 || children[children.length - 1].type === 3;
+}
 function isComponentChild(child) {
 	return child.type === 1 && child.tagType === 1;
 }
@@ -19914,6 +19943,7 @@ const defaultOptions = {
 	isCustomElement: NOOP,
 	expressionPlugins: [],
 	scopeId: null,
+	uniTextSlots: false,
 	extraScopeId: "",
 	slotted: true,
 	ssr: false,
@@ -21716,7 +21746,8 @@ function genSetText(oper, context) {
 	const { helper } = context;
 	const { element, values, generated } = oper;
 	const texts = combineValues(values, context);
-	return [NEWLINE, genCall(helper("setText"), `${generated ? "x" : "n"}${element}`, texts)];
+	const setter = !generated && context.getUniTextMode(element) ? "setSlotText" : "setText";
+	return [NEWLINE, genCall(helper(setter), `${generated ? "x" : "n"}${element}`, texts)];
 }
 function combineValues(values, context) {
 	return values.flatMap((value, i) => {
@@ -21798,7 +21829,7 @@ function genCreateComponent(operation, context) {
 			", "
 		], ...slotDeclarations) : [],
 		`const n${operation.id} = `,
-		genCall(isRuntimeDynamicComponent ? helper("createDynamicComponent") : operation.useCreateElement ? helper("createPlainElement") : useAssetComponentHelper ? helper("createAssetComponent") : operation.asset ? helper("createComponentWithFallback") : helper("createComponent"), tag, rawProps, rawSlots, isRuntimeDynamicComponent ? dynamicComponentFlags : root && (root === true ? "true" : genFlags(root, ["SLOT"])), isRuntimeDynamicComponent ? operation.key && [
+		genCall(isRuntimeDynamicComponent ? helper("createDynamicComponent") : operation.useCreateElement ? helper("createPlainElement") : useAssetComponentHelper ? helper("createAssetComponent") : operation.asset ? helper("createComponentWithFallback") : helper("createComponent"), tag, rawProps, rawSlots, isRuntimeDynamicComponent ? dynamicComponentFlags : root && (root === true ? "true" : genFlags(root, [root === 2 ? "SLOT" : "WITH_COMMENTS"])), isRuntimeDynamicComponent ? operation.key && [
 			"() => (",
 			genExpression(operation.key, context),
 			")"
@@ -21807,7 +21838,7 @@ function genCreateComponent(operation, context) {
 	function genTag() {
 		if (operation.useCreateElement) return JSON.stringify(operation.tag);
 		else if (operation.dynamic) {
-			if (operation.dynamic.isStatic) return genCall(helper("resolveDynamicComponent"), genExpression(operation.dynamic, context));
+			if (operation.dynamic.isStatic) return genCall(helper("resolveOwnerComponent"), genExpression(operation.dynamic, context));
 			else return [
 				"() => (",
 				genExpression(operation.dynamic, context),
@@ -21834,6 +21865,9 @@ function genDynamicComponentFlags(root, once, slotRoot, ns) {
 	if (root === true) {
 		flags |= 1;
 		names.push("SINGLE_ROOT");
+	} else if (root === 3) {
+		flags |= 64;
+		names.push("SINGLE_ROOT_WITH_COMMENTS");
 	} else if (root) {
 		flags |= 32;
 		names.push("SLOT_SINGLE_ROOT");
@@ -22201,7 +22235,19 @@ function genSlotBlockWithProps(oper, context, emitNonStableFlag = true) {
 	if (propsName) idMap[propsName] = null;
 	const exitSlotBlock = context.enterSlotBlock();
 	const hasStableRoot = markSlotRootOperations(oper, context);
-	let blockFn = context.withId(() => genBlock(oper, context, propsName ? [propsName] : []), idMap);
+	let blockFn = context.withId(() => {
+		const previous = context.uniTextScope;
+		const scope = context.options.uniTextSlots ? {} : void 0;
+		context.uniTextScope = scope;
+		const args = propsName ? [propsName] : [];
+		const result = genBlock(oper, context, args);
+		if (scope && scope.mode) {
+			if (!propsName) args.push(context.getUniqueLocalName("_slotProps"));
+			args.push(", ", scope.mode);
+		}
+		context.uniTextScope = previous;
+		return result;
+	}, idMap);
 	if (emitNonStableFlag && !hasStableRoot) blockFn = genCall(context.helper("extend"), blockFn, [`{ _: ${genFlags(1, ["NON_STABLE"])} }`]);
 	exitSlotBlock();
 	exitScope && exitScope();
@@ -22213,19 +22259,23 @@ function genSlotOutlet(oper, context) {
 	const { helper } = context;
 	const { id, name, fallback, flags } = oper;
 	const [frag, push] = buildCodeFragment();
+	const mode = flags & 256 ? "true" : context.getUniTextMode(id);
 	let fallbackArg;
 	if (fallback) {
 		if (context.inSlotBlock) markSlotRootOperations(fallback, context);
+		const previous = context.uniTextScope;
+		context.uniTextScope = mode ? { mode } : void 0;
 		fallbackArg = genBlock(fallback, context);
+		context.uniTextScope = previous;
 	}
 	const createSlot = helper("createSlot");
 	const rawPropsArg = genSlotProps(oper.props, context);
-	const nameArg = name.isStatic && name.content === "default" && !rawPropsArg && !fallbackArg && !flags ? void 0 : name.isStatic ? genExpression(name, context) : [
+	const nameArg = name.isStatic && name.content === "default" && !rawPropsArg && !fallbackArg && !flags && !mode ? void 0 : name.isStatic ? genExpression(name, context) : [
 		"() => (",
 		genExpression(name, context),
 		")"
 	];
-	push(NEWLINE, `const n${id} = `, genCall(createSlot, nameArg, rawPropsArg, fallbackArg, genSlotFlags(flags)));
+	push(NEWLINE, `const n${id} = `, genCall(createSlot, nameArg, rawPropsArg, fallbackArg, mode && mode !== "true" ? `(${flags} | (${mode} ? 256 : 0))` : genSlotFlags(flags)));
 	return frag;
 }
 function genSlotProps(props, context) {
@@ -22350,8 +22400,14 @@ function genOperations(opers, context) {
 }
 function genOperationWithInsertionState(oper, context) {
 	const [frag, push] = buildCodeFragment();
-	if (isBlockOperation(oper) && oper.parent !== void 0) push(genInsertionState(oper, context));
-	push(genOperation(oper, context));
+	const blockOperation = isBlockOperation(oper);
+	if (blockOperation && oper.parent !== void 0) push(genInsertionState(oper, context));
+	const previous = context.uniTextScope;
+	if (previous && blockOperation && !context.block.returns.includes(oper.id)) {
+		context.uniTextScope = void 0;
+		push(genOperation(oper, context));
+		context.uniTextScope = previous;
+	} else push(genOperation(oper, context));
 	return frag;
 }
 function genOperation(oper, context) {
@@ -22480,12 +22536,12 @@ function genInsertionState(operation, context) {
 //#region packages/compiler-vapor/src/generators/template.ts
 function genTemplates(templates, context) {
 	const result = [];
-	templates.forEach(({ content, ns, root, static: isStatic }, i) => {
+	templates.forEach(({ content, ns, root, static: isStatic, slotText }, i) => {
 		let args = JSON.stringify(content).replace(IMPORT_EXPR_RE, `" + $1 + "`);
 		const flags = (root ? 1 : 0) | (isStatic ? 2 : 0) | context.options.templateFlags;
 		if (flags || ns) args += `, ${flags}`;
 		if (ns) args += `, ${ns}`;
-		result.push(`const ${context.tName(i)} = ${context.helper("template")}(${args})\n`);
+		result.push(`const ${context.tName(i)} = ${context.helper(slotText && context.options.uniTextSlots ? "slotTextTemplate" : "template")}(${args})\n`);
 	});
 	return result.join("");
 }
@@ -22494,7 +22550,8 @@ function genSelf(dynamic, context, flushBeforeDynamic) {
 	const { id, template, operation, hasDynamicChild } = dynamic;
 	if (id !== void 0 && template !== void 0) {
 		if (operation && operation.type === 11 && operation.appendIndex !== void 0) push(genInsertionState(operation, context));
-		push(NEWLINE, `const n${id} = ${context.tName(template)}()`);
+		const mode = context.ir.template.entries[template].slotText ? context.getUniTextMode(id) : void 0;
+		push(NEWLINE, `const n${id} = `, genCall(context.tName(template), mode));
 	}
 	if (operation) push(genOperationWithInsertionState(operation, context));
 	if (hasDynamicChild) push(genChildren(dynamic, context, push, `n${id}`, flushBeforeDynamic));
@@ -22768,6 +22825,10 @@ const helperNameAliases = {
 	withVaporModifiers: "withModifiers"
 };
 var CodegenContext = class {
+	getUniTextMode(id) {
+		const scope = this.uniTextScope;
+		if (scope && this.block.returns.includes(id)) return scope.mode || (scope.mode = this.getUniqueLocalName("_uniTextMode"));
+	}
 	withExpressionReplacements(map, fn) {
 		if (map.size === 0) return fn();
 		this.expressionReplacements.unshift(map);
@@ -22894,6 +22955,7 @@ var CodegenContext = class {
 			inSSR: false,
 			inline: false,
 			bindingMetadata: {},
+			uniTextSlots: false,
 			templateFlags: 0,
 			expressionPlugins: []
 		};
@@ -23234,7 +23296,7 @@ const transformElement = (node, context) => {
 		const staticKey = dynamicComponentKeys.has(node) ? void 0 : resolveStaticKey(node, context, isComponent);
 		const propsResult = buildProps(node, context, isComponent, isDynamicComponent, getEffectOrder);
 		const singleRoot = context.isSingleRoot;
-		if (isComponent) transformComponentElement(node, propsResult, staticKey, singleRoot || context.isSlotRoot && !useCreateElement && 2, context, isDynamicComponent, useCreateElement);
+		if (isComponent) transformComponentElement(node, propsResult, staticKey, context.hasCommentSibling ? 3 : singleRoot || context.isSlotRoot && !useCreateElement && 2, context, isDynamicComponent, useCreateElement);
 		else {
 			var _context$options$tran, _context$options;
 			(_context$options$tran = (_context$options = context.options).transformElementProps) === null || _context$options$tran === void 0 || _context$options$tran.call(_context$options, propsResult, node, context, getEffectOrder);
@@ -25109,6 +25171,23 @@ const transformVMemo = (node, context) => {
 	if (memo) context.options.onWarn(createVaporCompilerError(101, memo.loc));
 };
 //#endregion
+//#region packages/compiler-vapor/src/transforms/ignoreSideEffectTags.ts
+const ignoreSideEffectTags = (node, context) => {
+	if (node.type !== 0 && node.type !== 1) return;
+	const { children } = node;
+	for (let i = 0; i < children.length; i++) {
+		const child = children[i];
+		if (child.type === 1 && child.tagType === 0 && (child.tag === "script" || child.tag === "style") && !findDir$1(child, /^(?:if|else-if|else|for)$/, true)) {
+			context.options.onError(createDOMCompilerError(64, child.loc));
+			children.splice(i, 1);
+			const prev = children[i - 1];
+			const next = children[i];
+			if (prev && next && prev.type === 2 && next.type === 2) children.splice(i - 1, 2, extend({}, prev, { content: prev.content + next.content }));
+			i--;
+		}
+	}
+};
+//#endregion
 //#region packages/compiler-vapor/src/compile.ts
 function compile(source, options = {}) {
 	const resolvedOptions = extend({}, options);
@@ -25132,6 +25211,7 @@ function getBaseTransformPreset() {
 		transformVOnce,
 		transformVIf,
 		transformVFor,
+		ignoreSideEffectTags,
 		transformKey,
 		transformVMemo,
 		transformSlotOutlet,

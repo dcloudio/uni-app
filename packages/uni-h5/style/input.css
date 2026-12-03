@@ -1,20 +1,17 @@
-uni-input,
-div:where([uni-input]) {
-  background-color: #ffffff;
-}
-
 .uni-input-placeholder {
-  color: #757575;
+  color: rgba(60, 60, 67, 0.3);
 }
 
 @media (prefers-color-scheme: dark) {
   uni-input {
     color: #ffffff;
-    background-color: #3b3b3b;
   }
 
   div:where([uni-input]) {
     color: #ffffff;
-    background-color: #3b3b3b;
+  }
+
+  .uni-input-placeholder {
+    color: rgba(255, 255, 255, 0.35);
   }
 }

@@ -1,3 +1,4 @@
+import { getConsoleError } from '@dcloudio/uni-shared'
 import { sendErrorMessages } from '../error'
 import type { SendFn } from '../utils'
 import { type Message, formatMessage } from './format'
@@ -8,9 +9,6 @@ let sendConsole: SendFn = null
 const messageQueue: Message[] = []
 
 const messageExtra: Record<string, any> = {}
-
-const EXCEPTION_BEGIN_MARK = '---BEGIN:EXCEPTION---'
-const EXCEPTION_END_MARK = '---END:EXCEPTION---'
 
 function sendConsoleMessages(messages: Message[]) {
   if (sendConsole == null) {
@@ -54,6 +52,18 @@ export function rewriteConsole() {
       ])
     }
   }
+  if (__HARMONY_VAPOR_JSVM__) {
+    if (
+      typeof UTSProxyObject === 'object' &&
+      UTSProxyObject !== null &&
+      typeof UTSProxyObject.invokeSync === 'function'
+    ) {
+      UTSProxyObject.invokeSync('__UniConsole', 'setSendConsoleMessages', [
+        [sendConsoleMessages],
+        [],
+      ])
+    }
+  }
   function wrapConsole(type: MessageType) {
     return function (...args: any[]) {
       if (process.env.UNI_CONSOLE_KEEP_ORIGINAL) {
@@ -70,17 +80,10 @@ export function rewriteConsole() {
         }
         originalConsole[type](...originalArgs)
       }
-      if (type === 'error' && args.length === 1) {
-        const arg = args[0]
-        if (typeof arg === 'string' && arg.startsWith(EXCEPTION_BEGIN_MARK)) {
-          const startIndex = EXCEPTION_BEGIN_MARK.length
-          const endIndex = arg.length - EXCEPTION_END_MARK.length
-          sendErrorMessages([arg.slice(startIndex, endIndex)])
-          return
-        } else if (arg instanceof Error) {
-          sendErrorMessages([arg])
-          return
-        }
+      const error = getConsoleError(type, args)
+      if (error !== undefined) {
+        sendErrorMessages([error])
+        return
       }
       sendConsoleMessages([formatMessage(type, args)])
     }
@@ -123,6 +126,15 @@ export function rewriteConsole() {
         typeof UTSProxyObject.invokeSync === 'function'
       ) {
         UTSProxyObject.invokeSync('__UniConsole', 'restoreConsole', [])
+      }
+    }
+    if (__HARMONY_VAPOR_JSVM__) {
+      if (
+        typeof UTSProxyObject === 'object' &&
+        UTSProxyObject !== null &&
+        typeof UTSProxyObject.invokeSync === 'function'
+      ) {
+        UTSProxyObject.invokeSync('__UniConsole', 'restoreConsole', [[], []])
       }
     }
   }
