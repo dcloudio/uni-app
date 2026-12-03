@@ -577,11 +577,12 @@ describe('Web Vapor 真实运行时节点', () => {
       expect(element.hidden).toBe(true)
       expect(window.getComputedStyle(element).display).toBe('none')
       // JSDOM 的内联样式优先级计算不完整，直接验证匹配的基础规则带有 !important。
+      // 先按 display 声明筛选，避免 matches 解析无关的图片选择器。
       const hiddenRule = Array.from(style.sheet!.cssRules).find(
         (rule): rule is CSSStyleRule =>
           'selectorText' in rule &&
-          element.matches((rule as CSSStyleRule).selectorText) &&
-          (rule as CSSStyleRule).style.getPropertyValue('display') === 'none'
+          (rule as CSSStyleRule).style.getPropertyValue('display') === 'none' &&
+          element.matches((rule as CSSStyleRule).selectorText)
       )!
       expect(hiddenRule).toBeDefined()
       expect(hiddenRule.style.getPropertyPriority('display')).toBe('important')
