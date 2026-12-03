@@ -1,6 +1,6 @@
 import path from 'path'
 import debug from 'debug'
-import type { HmrContext, ModuleGraph, ModuleNode, Plugin } from 'vite'
+import type { ModuleGraph, Plugin } from 'vite'
 import { extend } from '@vue/shared'
 import {
   MANIFEST_JSON_JS,
@@ -27,13 +27,8 @@ async function invalidate(file: string, moduleGraph: ModuleGraph) {
   }
 }
 let invalidateFiles: string[]
-export function createHandleHotUpdate(
-  handleInputPlaceholderUpdate?: (
-    context: HmrContext
-  ) => Promise<ModuleNode[] | undefined>
-): Plugin['handleHotUpdate'] {
-  async function handler(context: HmrContext) {
-    const { file, server } = context
+export function createHandleHotUpdate(): Plugin['handleHotUpdate'] {
+  return async function ({ file, server }) {
     const inputDir = process.env.UNI_INPUT_DIR
     const platform = process.env.UNI_PLATFORM
     if (!invalidateFiles) {
@@ -52,7 +47,7 @@ export function createHandleHotUpdate(
     const isPagesJson = file.endsWith('pages.json')
     const isManifestJson = file.endsWith('manifest.json')
     if (!isPagesJson && !isManifestJson) {
-      return handleInputPlaceholderUpdate?.(context)
+      return
     }
     debugHmr(file)
     const pagesJson = parsePagesJson(inputDir, platform)
@@ -102,7 +97,6 @@ export function createHandleHotUpdate(
     })
     return []
   }
-  return handleInputPlaceholderUpdate ? { order: 'post', handler } : handler
 }
 
 function equal(obj1: Record<string, any>, obj2: Record<string, any>) {

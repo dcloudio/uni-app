@@ -2,13 +2,13 @@ import {
   getRouterOptions,
   parseManifestJsonOnce,
 } from '@dcloudio/uni-cli-shared'
-import type { ViteDevServer } from 'vite'
+import type { Plugin } from 'vite'
 import { uniTimestampMiddleware } from './middlewares/timestamp'
 import { initSSR } from './ssr'
 import { initStatic } from './static'
 
-export function createConfigureServer() {
-  return function (server: ViteDevServer) {
+export function createConfigureServer(): Plugin['configureServer'] {
+  return function (server) {
     initSSR(server)
 
     const routerOptions = getRouterOptions(

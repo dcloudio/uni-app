@@ -4,8 +4,11 @@
  * VDOM 继续使用 uvue.css，组件样式路径保持原样。
  */
 
-/* 在按需组件和业务样式加载前固定占位样式的层顺序。 */
-@layer uni-input-placeholder-inline-important, uni-input-placeholder-class-important, uni-input-placeholder-direct-important, uni-input-placeholder-defaults, uni-input-placeholder-direct, uni-input-placeholder-class;
+/* 在按需组件和业务样式加载前固定默认层顺序。 */
+@layer uni-input-placeholder-inline-important, uni-input-placeholder-class;
+@layer uni-input-placeholder-class {
+  @layer uni-input-defaults;
+}
 
 html,
 body {
