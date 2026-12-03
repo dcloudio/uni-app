@@ -40,6 +40,8 @@ export function formatConsoleLog(
   type: string,
   args: readonly unknown[]
 ): string {
+  // 沿用原生日志协议；正文中的 __LOG、---END:CONSOLE---、---COMMA---
+  // 可能与接收端标记处理冲突，此类特殊输入暂不增加转义规则。
   try {
     const error = getConsoleError(type, args)
     if (error !== undefined) {
@@ -117,6 +119,8 @@ export function formatHarmonyConsoleArgs(args: readonly unknown[]) {
 }
 
 function formatArgs(args: readonly unknown[], isHarmony: boolean) {
+  // 仅限制递归深度并处理循环/重复引用，保留属性、集合和字符串内容。
+  // 大日志仍有同步格式化和传输开销，出现实际问题后再评估限额。
   const context: FormatContext = { isHarmony }
   return args.map((arg) => formatArg(arg, 0, context))
 }
@@ -309,6 +313,7 @@ function formatObjectValue(
       },
     } as ArrayResult
   }
+  // Map/Set 统一用 entries 传输，按普通对象渲染的接收端会展示 entries 树。
   if (value instanceof Set) {
     return {
       type: 'object',
