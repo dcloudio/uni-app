@@ -84,7 +84,7 @@ uni-push是DCloud与合作伙伴个推共同推出的统一推送服务。用于
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| requestPermission | boolean | 否 | false | Web: x; 支付宝小程序: x; Android: 5.25; iOS: x; HarmonyOS: x | 是否申请通知权限 | 
+| requestPermission | boolean | 否 | false | Web: x; 支付宝小程序: x; Android: 5.25; iOS: x; HarmonyOS: 5.31 | 是否申请通知权限 | 
 
 ### OnPushMessageCallbackResult 的属性值 @onpushmessagecallbackresult-values 
 
@@ -214,9 +214,9 @@ uni-push是DCloud与合作伙伴个推共同推出的统一推送服务。用于
 
 ### GeneralCallbackResult @generalcallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errMsg | string | 是 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
 
 
 ::: sourceCode
@@ -814,9 +814,9 @@ Web: x; Android: 3.98; iOS: x
 
 ### GeneralCallbackResult @generalcallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errMsg | string | 是 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
 
 
 

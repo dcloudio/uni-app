@@ -1,5 +1,5 @@
 ::: sourceCode
-## uni.createIntersectionObserver(component, options?) @createintersectionobserver
+## uni.createIntersectionObserver(component?, options?) @createintersectionobserver
 
 > issues: https://issues.dcloud.net.cn/?mid=api.ui.createIntersectionObserver
 
@@ -12,24 +12,24 @@
 
 
 ### createIntersectionObserver 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"Web"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/wxml/IntersectionObserver.html"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=createIntersectionObserver&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all"},{"title":"Android"},{"title":"iOS"},{"title":"HarmonyOS"}],"rows":[["4.0","4.41","5.31","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"status":"PARTIALLY_SUPPORTED"}' />
+Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41
 
 
 ### 参数 
 
-| 名称 | 类型 | 必填 | 兼容性 |
-| :- | :- | :- |  :-: |
-| component | any | 是 | Android: x; iOS: x; HarmonyOS: x |
-| options | **CreateIntersectionObserverOptions** | 否 | Android: x; iOS: x; HarmonyOS: x |
+| 名称 | 类型 | 必填 |
+| :- | :- | :- |
+| component | any | 否 |
+| options | **CreateIntersectionObserverOptions** | 否 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| thresholds | Array&lt;any&gt; | 否 | Android: x; iOS: x; HarmonyOS: x | 所有阈值 |
-| initialRatio | number | 否 | Android: x; iOS: x; HarmonyOS: x | 初始的相交比例 |
-| observeAll | boolean | 否 | Android: x; iOS: x; HarmonyOS: x | 是否同时观测多个参照节点（而非一个） |
-| nativeMode | boolean | 否 | 微信小程序: 4.41; Android: x; iOS: x; HarmonyOS: x | 需要基础库： `3.5.7`<br/><br/>是否使用原生观察器模式。<br/> | 
+| thresholds | Array&lt;any&gt; | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41 | 所有阈值 |
+| initialRatio | number | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41 | 初始的相交比例 |
+| observeAll | boolean | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41 | 是否同时观测多个参照节点（而非一个） |
+| nativeMode | boolean | 否 | 微信小程序: 4.41 | 需要基础库： `3.5.7`<br/><br/>是否使用原生观察器模式。<br/> | 
 
 
 ### 返回值 
@@ -43,15 +43,13 @@
 #### relativeTo(selector: string, margins?: any): IntersectionObserver; @relativeto
 relativeTo
 使用选择器指定一个节点，作为参照区域之一
-##### relativeTo 兼容性 <Help /> 
-Android: x; iOS: x; HarmonyOS: x
 
 ##### 参数 
 
-| 名称 | 类型 | 必填 | 兼容性 |
-| :- | :- | :- |  :-: |
-| selector | string | 是 | Android: x; iOS: x; HarmonyOS: x |
-| margins | any | 否 | Android: x; iOS: x; HarmonyOS: x | 
+| 名称 | 类型 | 必填 |
+| :- | :- | :- |
+| selector | string | 是 |
+| margins | any | 否 | 
 
 
 ##### 返回值 
@@ -64,14 +62,12 @@ Android: x; iOS: x; HarmonyOS: x
 #### relativeToViewport(margins?: any): IntersectionObserver; @relativetoviewport
 relativeToViewport
 指定页面显示区域作为参照区域之一
-##### relativeToViewport 兼容性 <Help /> 
-Android: x; iOS: x; HarmonyOS: x
 
 ##### 参数 
 
-| 名称 | 类型 | 必填 | 兼容性 |
-| :- | :- | :- |  :-: |
-| margins | any | 否 | Android: x; iOS: x; HarmonyOS: x | 
+| 名称 | 类型 | 必填 |
+| :- | :- | :- |
+| margins | any | 否 | 
 
 
 ##### 返回值 
@@ -84,51 +80,63 @@ Android: x; iOS: x; HarmonyOS: x
 #### observe(targetSelector: string, callback: ObserveCallback): void; @observe
 observe
 指定目标节点并开始监听相交状态变化情况
-##### observe 兼容性 <Help /> 
-Android: x; iOS: x; HarmonyOS: x
 
 ##### 参数 
 
-| 名称 | 类型 | 必填 | 兼容性 |
-| :- | :- | :- |  :-: |
-| targetSelector | string | 是 | Android: x; iOS: x; HarmonyOS: x |
-| callback | (result: [ObserveResult](#observeresult-values)) => void | 是 | Android: x; iOS: x; HarmonyOS: x | 
+| 名称 | 类型 | 必填 |
+| :- | :- | :- |
+| targetSelector | string | 是 |
+| callback | (result: [ObserveResult](#observeresult-values)) => void | 是 | 
 
 ##### ObserveResult 的属性值 @observeresult-values 
 
-| 名称 | 类型 | 必备 | 兼容性 | 描述 |
-| :- | :- | :- |  :-: | :- |
-| intersectionRatio | number | 是 | Android: x; iOS: x; HarmonyOS: x | 相交比例 |
-| intersectionRect | any | 是 | Android: x; iOS: x; HarmonyOS: x | 相交区域的边界 |
-| boundingClientRect | **ObserveNodeRect** | 是 | Android: x; iOS: x; HarmonyOS: x | 目标节点布局区域的边界 |
-| relativeRect | **ObserveNodeRect** | 是 | Android: x; iOS: x; HarmonyOS: x | 参照区域的边界 |
-| time | number | 是 | Android: x; iOS: x; HarmonyOS: x | 相交检测时的时间戳 |
+| 名称 | 类型 | 必备 | 描述 |
+| :- | :- | :- | :- |
+| id | string | 是 | 节点 ID，没有设置时为空字符串 |
+| intersectionRatio | number | 是 | 相交比例 |
+| intersectionRect | **ObserveNodeRect** | 是 | 相交区域的边界。 |
+| boundingClientRect | **ObserveNodeRect** | 是 | 相交区域的边界。 |
+| relativeRect | **ObserveNodeRect** | 是 | 相交区域的边界。 |
+| time | number | 是 | 相交检测时的时间戳 |
+
+#### intersectionRect 的属性描述
+
+| 名称 | 类型 | 必备 |
+| :- | :- | :- |
+| left | number | 是 |
+| right | number | 是 |
+| top | number | 是 |
+| bottom | number | 是 |
+| width | number | 是 |
+| height | number | 是 |
 
 #### boundingClientRect 的属性描述
 
-| 名称 | 类型 | 必备 | 兼容性 | 描述 |
-| :- | :- | :- |  :-: | :- |
-| left | number | 是 | Android: x; iOS: x; HarmonyOS: x | left |
-| right | number | 是 | Android: x; iOS: x; HarmonyOS: x | right |
-| top | number | 是 | Android: x; iOS: x; HarmonyOS: x | top |
-| bottom | number | 是 | Android: x; iOS: x; HarmonyOS: x | bottom |
+| 名称 | 类型 | 必备 |
+| :- | :- | :- |
+| left | number | 是 |
+| right | number | 是 |
+| top | number | 是 |
+| bottom | number | 是 |
+| width | number | 是 |
+| height | number | 是 |
 
 #### relativeRect 的属性描述
 
-| 名称 | 类型 | 必备 | 兼容性 | 描述 |
-| :- | :- | :- |  :-: | :- |
-| left | number | 是 | Android: x; iOS: x; HarmonyOS: x | left |
-| right | number | 是 | Android: x; iOS: x; HarmonyOS: x | right |
-| top | number | 是 | Android: x; iOS: x; HarmonyOS: x | top |
-| bottom | number | 是 | Android: x; iOS: x; HarmonyOS: x | bottom |
+| 名称 | 类型 | 必备 |
+| :- | :- | :- |
+| left | number | 是 |
+| right | number | 是 |
+| top | number | 是 |
+| bottom | number | 是 |
+| width | number | 是 |
+| height | number | 是 |
 
 
 
 #### disconnect(): void; @disconnect
 disconnect
 停止监听
-##### disconnect 兼容性 <Help /> 
-Android: x; iOS: x; HarmonyOS: x
 
 
 
@@ -237,7 +245,7 @@ Android: x; iOS: x; HarmonyOS: x
 
 ### GeneralCallbackResult @generalcallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errMsg | string | 是 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
 

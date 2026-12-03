@@ -31,7 +31,7 @@ let wv = uni.getElementById("wv1") as UniWebViewElement
 ```
 
 ### createWebViewContext 兼容性 <Help /> 
-Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.08
+支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.08
 
 
 ### 参数 
@@ -131,12 +131,12 @@ Android: 4.71; iOS: 4.71; HarmonyOS: 4.71
 
 #### options 的属性描述
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| data | string | 是 | 要加载的内容，编码后的字符串 |
-| baseURL | string | 否 | 页面的基础URL |
-| mimeType | string | 否 | 加载的页面内容类型，默认值为"text/html" |
-| encoding | string | 否 | 页面内容的编码类型，默认值为"utf-8" | 
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| data | string | 是 | Android: 4.71; iOS: 4.71; HarmonyOS: 4.71 | 要加载的内容，编码后的字符串 |
+| baseURL | string | 否 | Android: 4.71; iOS: 4.71; HarmonyOS: 4.71 | 页面的基础URL |
+| mimeType | string | 否 | Android: 4.71; iOS: 4.71; HarmonyOS: 4.71 | 加载的页面内容类型，默认值为"text/html" |
+| encoding | string | 否 | Android: 4.71; iOS: 4.71; HarmonyOS: 4.71 | 页面内容的编码类型，默认值为"utf-8" | 
 
 
  
@@ -271,10 +271,10 @@ Web: x; Android: 4.71; iOS: 4.71; HarmonyOS: 4.71
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| data | string | 是 | Web: x | 要加载的内容，编码后的字符串 |
-| baseURL | string | 否 | Web: x | 页面的基础URL |
-| mimeType | string | 否 | Web: x | 加载的页面内容类型，默认值为"text/html" |
-| encoding | string | 否 | Web: x | 页面内容的编码类型，默认值为"utf-8" | 
+| data | string | 是 | Web: x; Android: 4.71; iOS: 4.71; HarmonyOS: 4.71 | 要加载的内容，编码后的字符串 |
+| baseURL | string | 否 | Web: x; Android: 4.71; iOS: 4.71; HarmonyOS: 4.71 | 页面的基础URL |
+| mimeType | string | 否 | Web: x; Android: 4.71; iOS: 4.71; HarmonyOS: 4.71 | 加载的页面内容类型，默认值为"text/html" |
+| encoding | string | 否 | Web: x; Android: 4.71; iOS: 4.71; HarmonyOS: 4.71 | 页面内容的编码类型，默认值为"utf-8" | 
 
 
  
@@ -289,9 +289,9 @@ Web: x; Android: 4.71; iOS: 4.71; HarmonyOS: 4.71
 
 ### GeneralCallbackResult @generalcallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errMsg | string | 是 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
 
 
 示例代码另见[web-view组件](../component/web-view.md)

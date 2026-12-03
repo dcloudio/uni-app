@@ -38,6 +38,10 @@ align-content: normal | <baseline-position> | <content-distribution> | <overflow
 | space-between | Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 所有行在容器中平均分布，相邻两行间距相等。容器的交叉轴起点边和终点边分别与第一行和最后一行的边对齐。 |
 | space-around | Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 所有行在容器中平均分布，相邻两行间距相等。容器的交叉轴起点边和终点边分别与第一行和最后一行的距离是相邻两行间距的一半。 |
 | stretch | Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 拉伸所有行来填满剩余空间，剩余空间平均地分配给每一行。 |
+| start | Web: 4.0; Android(VDOM): x; Android(Vapor): 5.41; iOS(VDOM): x; iOS(Vapor): 5.41; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.41 | 在 Grid 中沿对齐轴的起始侧对齐。 |
+| end | Web: 4.0; Android(VDOM): x; Android(Vapor): 5.41; iOS(VDOM): x; iOS(Vapor): 5.41; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.41 | 在 Grid 中沿对齐轴的结束侧对齐。 |
+| space-evenly | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 所有行沿垂直轴均匀分布在对齐容器内。每对相邻的项之间的间距，主开始边和第一项，以及主结束边和最后一项，都是完全相同的。 |
+| baseline | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | Specifies participation in first- or last-baseline alignment: aligns the alignment baseline of the box’s first or last baseline set with the corresponding baseline in the shared first or last baseline set of all the boxes in its baseline-sharing group. |
 
 
 ### 默认值 @default-value 
@@ -51,6 +55,7 @@ align-content: normal | <baseline-position> | <content-distribution> | <overflow
 
 ### 适用组件 @unix-tags 
  - [view](/component/view.md)
+- [text](/component/text.md)
 - [scroll-view](/component/scroll-view.md)
 - [list-view](/component/list-view.md)
 - [list-item](/component/list-item.md)

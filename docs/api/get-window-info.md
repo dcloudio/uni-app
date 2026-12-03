@@ -40,6 +40,8 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.
 | safeAreaInsets | **SafeAreaInsets** | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 安全区域插入位置（与屏幕边界的距离）信息<br/> |
 | screenTop | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 窗口上边缘的 y 值，单位为px<br/> |
 | cutoutArea | Array&lt;**CutoutRect**&gt; | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; Android 系统版本: 9.0; Android: 4.31; iOS: x; HarmonyOS: x | 挖孔、刘海区域在屏幕中的位置信息<br/> |
+| reservedRegions | Array&lt;**UniReservedRegion**&gt; | 是 | Android: x; iOS(VDOM): x; iOS(Vapor): 5.35; HarmonyOS: x | 当前窗口内需要避让或用于分区的系统保留区域。<br/> |
+| screenCornerMetrics | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 否 | Android: x; iOS(VDOM): x; iOS(Vapor): 5.35; HarmonyOS: x | 当前屏幕四个圆角的几何信息，系统无法提供时为 null。<br/> | 
 
 ##### safeArea 的属性描述
 
@@ -68,7 +70,30 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.
 | left | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android 系统版本: 9.0; Android: 4.31; iOS: x; HarmonyOS: x | 挖孔、刘海区域左上角横坐标，单位为px<br/> |
 | right | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android 系统版本: 9.0; Android: 4.31; iOS: x; HarmonyOS: x | 挖孔、刘海区域右下角横坐标，单位为px<br/> |
 | top | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android 系统版本: 9.0; Android: 4.31; iOS: x; HarmonyOS: x | 挖孔、刘海区域左上角纵坐标，单位为px<br/> |
-| bottom | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android 系统版本: 9.0; Android: 4.31; iOS: x; HarmonyOS: x | 挖孔、刘海区域右下角纵坐标，单位为px<br/> | 
+| bottom | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android 系统版本: 9.0; Android: 4.31; iOS: x; HarmonyOS: x | 挖孔、刘海区域右下角纵坐标，单位为px<br/> |
+
+##### reservedRegions 的属性描述
+
+| 名称 | 类型 | 必备 | 描述 |
+| :- | :- | :- | :- |
+| type | string | 是 |  |
+| rect | **UniRect** | 是 | 窗口区域矩形，坐标和尺寸单位为逻辑 px。 |
+
+###### type 的属性描述
+
+| 合法值 |
+| :- |
+| "division" |
+| "occlusion" |
+
+###### rect 的属性描述
+
+| 名称 | 类型 | 必备 |
+| :- | :- | :- |
+| left | number | 是 |
+| top | number | 是 |
+| width | number | 是 |
+| height | number | 是 |
 
 
 `uni.getWindowInfo`是全局API，沿袭自小程序。但小程序并未考虑丰富的场景，其实手机屏幕尺寸、应用所占区域尺寸、页面所占区域尺寸是3个概念。
@@ -233,7 +258,7 @@ app-ios平台safeArea与iOS原生的安全区域概念相同，top与bottom分�
 
 ### GeneralCallbackResult @generalcallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errMsg | string | 是 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
 

@@ -12,14 +12,13 @@
 
 创建 camera 上下文 CameraContext 对象。
 
-
 通过本API，可操作摄像头组件进行拍照、录像。
 
 参考文档：
 - [camera组件文档](../component/camera.md)
 
 ### createCameraContext 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"Android"},{"title":"iOS"},{"title":"HarmonyOS"}],"rows":[["4.61","4.61","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"status":"PARTIALLY_SUPPORTED"}' />
+<CompatibilityTable mode="table" table='{"headers":[{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/media/camera/CameraContext.html"},{"title":"Android"},{"title":"iOS"},{"title":"HarmonyOS"}],"rows":[["4.41","4.61","4.61","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 
@@ -212,7 +211,7 @@ Android: 4.61; iOS: 4.61; HarmonyOS: x
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | HarmonyOS: x |  |
+| errCode | number | 是 | Android: 4.61; iOS: 4.61; HarmonyOS: x |  |
 | errSubject | string | 是 | HarmonyOS: x | 统一错误主题（模块）名称 |
 | data | any | 否 | HarmonyOS: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -278,7 +277,7 @@ Android: 4.61; iOS: 4.61; HarmonyOS: x
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | HarmonyOS: x |  |
+| errCode | number | 是 | Android: 4.61; iOS: 4.61; HarmonyOS: x |  |
 | errSubject | string | 是 | HarmonyOS: x | 统一错误主题（模块）名称 |
 | data | any | 否 | HarmonyOS: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -334,7 +333,7 @@ Android: 4.61; iOS: 4.61; HarmonyOS: x
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | HarmonyOS: x |  |
+| errCode | number | 是 | Android: 4.61; iOS: 4.61; HarmonyOS: x |  |
 | errSubject | string | 是 | HarmonyOS: x | 统一错误主题（模块）名称 |
 | data | any | 否 | HarmonyOS: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -371,7 +370,7 @@ Android: 4.61; iOS: 4.61; HarmonyOS: x
 
 ### GeneralCallbackResult @generalcallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errMsg | string | 是 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
 

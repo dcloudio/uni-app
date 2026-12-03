@@ -39,11 +39,11 @@ Web: 4.25; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.25; iOS: 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| id | [string.IDString](/uts/data-type.md#ide-string) | 是 | Web: 4.25; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.25; iOS: 4.25 | canvas 元素的 id 属性 |
-| component | [ComponentPublicInstance](/vue/options-api.md#component-instance) | 否 | Web: 4.25; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.25; iOS: 4.25 | 组件或页面实例，限定在什么范围内查找id |
-| success | (context: [CanvasContext](#canvascontext-values)) => void | 否 | Web: 4.25; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.25; iOS: 4.25 | 接口调用成功的回调函数 |
-| fail | (error: [UniError](/err-spec.md#unierror)) => void | 否 | Web: 4.25; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.25; iOS: 4.25 | 接口调用失败的回调函数 |
-| complete | () => void | 否 | Web: 4.25; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.25; iOS: 4.25 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
+| id | [string.IDString](/uts/data-type.md#ide-string) | 是 | Web: 4.25; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61 | canvas 元素的 id 属性 |
+| component | [ComponentPublicInstance](/vue/options-api.md#component-instance) | 否 | Web: 4.25; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61 | 组件或页面实例，限定在什么范围内查找id |
+| success | (context: [CanvasContext](#canvascontext-values)) => void | 否 | Web: 4.25; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61 | 接口调用成功的回调函数 |
+| fail | (error: [UniError](/err-spec.md#unierror)) => void | 否 | Web: 4.25; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61 | 接口调用失败的回调函数 |
+| complete | () => void | 否 | Web: 4.25; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
 
 #### CanvasContext 的方法 @canvascontext-values 
 
@@ -172,9 +172,9 @@ Web: 4.25; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.25; iOS: 
 
 ### GeneralCallbackResult @generalcallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errMsg | string | 是 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
 
 
 

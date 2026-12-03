@@ -52,7 +52,7 @@ uni.requestMerchantTransfer 是​商家转账到用户零钱的API，适用于�
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | Web: x |
+| errMsg | string | 是 | Web: x; 微信小程序: 4.61; 支付宝小程序: x; Android: 4.61; iOS: 4.61; HarmonyOS: 5.22 |
 
 
 
@@ -327,7 +327,7 @@ uni.requestMerchantTransfer 是​商家转账到用户零钱的API，适用于�
 
 ### GeneralCallbackResult @generalcallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errMsg | string | 是 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
 

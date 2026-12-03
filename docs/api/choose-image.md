@@ -18,72 +18,72 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.
 
 ### 参数 
 
-| 名称 | 类型 | 必填 |
-| :- | :- | :- |
-| options | **ChooseImageOptions** | 是 |
+| 名称 | 类型 | 必填 | 兼容性 |
+| :- | :- | :- |  :-: |
+| options | **ChooseImageOptions** | 是 | 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| pageOrientation | string | 否 |  | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.33; iOS: 4.33; HarmonyOS: x | 屏幕方向。默认为pages.json中的pageOrientation。 |
-| albumMode | string | 否 | "custom" | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.33; iOS: x; HarmonyOS: x | 图片选择模式 |
-| count | number | 否 | 9 | 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11 | 最多可以选择的图片张数，app端不限制，微信小程序最多可支持20个。 |
+| pageOrientation | string | 否 |  | Android: 4.33; iOS: 4.33; HarmonyOS: x | 屏幕方向。默认为pages.json中的pageOrientation。 |
+| albumMode | string | 否 | "custom" | Android: 4.33; iOS: x; HarmonyOS: x | 图片选择模式 |
+| count | number | 否 | 9 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 最多可以选择的图片张数，app端不限制，微信小程序最多可支持20个。 |
 | sizeType | Array&lt;string&gt; | 否 | \['original','compressed'\] | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | original 原图，compressed 压缩图，默认二者都有 |
-| sourceType | Array&lt;string&gt; | 否 | \['album','camera'\] | 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11 | album 从相册选图，camera 使用相机，默认二者都有 |
+| sourceType | Array&lt;string&gt; | 否 | \['album','camera'\] | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | album 从相册选图，camera 使用相机，默认二者都有 |
 | extension | Array&lt;string&gt; | 否 |  | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 根据文件拓展名过滤，每一项都不能是空字符串。默认不过滤。仅H5支持 |
-| crop | **ChooseImageCropOptions** | 否 |  | Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: x | 图像裁剪参数，设置后 sizeType 失效。 |
-| success | (callback: [ChooseImageSuccess](#chooseimagesuccess-values)) => void | 否 |  | 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11 | 成功则返回图片的本地文件路径列表 tempFilePaths |
-| fail | (callback: [ChooseImageFail](#chooseimagefail-values)) => void | 否 |  | 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11 | 接口调用失败的回调函数 |
-| complete | (callback: any) => void | 否 |  | 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
+| crop | **ChooseImageCropOptions** | 否 |  | Android: 3.9; iOS: 4.11; HarmonyOS: x | 图像裁剪参数，设置后 sizeType 失效。 |
+| success | (callback: [ChooseImageSuccess](#chooseimagesuccess-values)) => void | 否 |  | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 成功则返回图片的本地文件路径列表 tempFilePaths |
+| fail | (callback: [ChooseImageFail](#chooseimagefail-values)) => void | 否 |  | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 接口调用失败的回调函数 |
+| complete | (callback: any) => void | 否 |  | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
 
 ##### pageOrientation 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| "auto" | Android: 4.33; iOS: 4.33 | 自动 |
-| "portrait" | Android: 4.33; iOS: 4.33 | 竖屏显示 |
-| "landscape" | Android: 4.33; iOS: 4.33 | 横屏显示 |
+| "auto" | Android: 4.33; iOS: 4.33; HarmonyOS: x | 自动 |
+| "portrait" | Android: 4.33; iOS: 4.33; HarmonyOS: x | 竖屏显示 |
+| "landscape" | Android: 4.33; iOS: 4.33; HarmonyOS: x | 横屏显示 |
 
 ##### albumMode 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| "custom" | Android: 4.33; iOS: x | 自定义媒体选择器 |
-| "system" | Android: 4.33; iOS: x | 系统媒体选择器 |
+| "custom" | Android: 4.33; iOS: x; HarmonyOS: x | 自定义媒体选择器 |
+| "system" | Android: 4.33; iOS: x; HarmonyOS: x | 系统媒体选择器 |
 
 ##### crop 的属性描述
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| width | number | 是 |  | Android: 3.9; iOS: 4.11 | 裁剪的宽度，单位为px，用于计算裁剪宽高比。 |
-| height | number | 是 |  | Android: 3.9; iOS: 4.11 | 裁剪的高度，单位为px，用于计算裁剪宽高比。 |
-| quality | number | 否 | 80 | Android: 3.9; iOS: 4.11 | 取值范围为1-100，数值越小，质量越低（仅对jpg格式有效）。默认值为80。 |
-| resize | boolean | 否 |  | Android: 3.9; iOS: 4.11 | 是否将width和height作为裁剪保存图片真实的像素值。默认值为true。注：设置为false时在裁剪编辑界面显示图片的像素值，设置为true时不显示。 |
+| width | number | 是 |  | Android: 3.9; iOS: 4.11; HarmonyOS: x | 裁剪的宽度，单位为px，用于计算裁剪宽高比。 |
+| height | number | 是 |  | Android: 3.9; iOS: 4.11; HarmonyOS: x | 裁剪的高度，单位为px，用于计算裁剪宽高比。 |
+| quality | number | 否 | 80 | Android: 3.9; iOS: 4.11; HarmonyOS: x | 取值范围为1-100，数值越小，质量越低（仅对jpg格式有效）。默认值为80。 |
+| resize | boolean | 否 |  | Android: 3.9; iOS: 4.11; HarmonyOS: x | 是否将width和height作为裁剪保存图片真实的像素值。默认值为true。注：设置为false时在裁剪编辑界面显示图片的像素值，设置为true时不显示。 |
 
 #### ChooseImageSuccess 的属性值 @chooseimagesuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errSubject | string | 是 | Android: 3.9; iOS: 4.11 | 调用API的名称 |
-| errMsg | string | 是 | Android: 3.9; iOS: 4.11 | 描述信息 |
-| tempFilePaths | Array&lt;string&gt; | 是 | 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11 | 图片的本地文件路径列表 |
-| tempFiles | Array&lt;**ChooseImageTempFile**&gt; | 是 | 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11 | 图片的本地文件列表 |
+| errSubject | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 调用API的名称 |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 描述信息 |
+| tempFilePaths | Array&lt;string&gt; | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 图片的本地文件路径列表 |
+| tempFiles | Array&lt;**ChooseImageTempFile**&gt; | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 图片的本地文件列表 |
 
 #### tempFiles 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| path | string | 是 | Android: 3.9; iOS: 4.11 | 本地文件路径 |
-| size | number | 是 | Android: 3.9; iOS: 4.11 | 本地文件大小，单位：B |
-| name | string | 否 | Android: x; iOS: x | 包含扩展名的文件名称，仅H5支持 |
-| type | string | 否 | Android: x; iOS: x | 文件类型，仅H5支持 |
+| path | string | 是 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 本地文件路径 |
+| size | number | 是 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 本地文件大小，单位：B |
+| name | string | 否 | Android: x; iOS: x; HarmonyOS: 4.61 | 包含扩展名的文件名称，仅H5支持 |
+| type | string | 否 | Android: x; iOS: x; HarmonyOS: 4.61 | 文件类型，仅H5支持 |
 
 #### ChooseImageFail 的属性值 @chooseimagefail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Android: 3.9; iOS: 4.11 | 错误码 |
+| errCode | number | 是 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 |   | 统一错误主题（模块）名称 |
 | data | any | 否 |   | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -91,18 +91,18 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.
 
 #### errCode 的属性描述
 
-| 合法值 | 描述 |
-| :- | :- |
-| 1101001 | 用户取消 |
-| 1101002 | urls至少包含一张图片地址 |
-| 1101003 | 文件不存在 |
-| 1101004 | 图片加载失败 |
-| 1101005 | 未获取权限 |
-| 1101006 | 图片或视频保存失败 |
-| 1101007 | 图片裁剪失败 |
-| 1101008 | 拍照或录像失败 |
-| 1101009 | 图片压缩失败 |
-| 1101010 | 其他错误 |
+| 合法值 | 兼容性 | 描述 |
+| :- |  :-: | :- |
+| 1101001 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 用户取消 |
+| 1101002 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | urls至少包含一张图片地址 |
+| 1101003 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 文件不存在 |
+| 1101004 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 图片加载失败 |
+| 1101005 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 未获取权限 |
+| 1101006 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 图片或视频保存失败 |
+| 1101007 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 图片裁剪失败 |
+| 1101008 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 拍照或录像失败 |
+| 1101009 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 图片压缩失败 |
+| 1101010 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 其他错误 |
 
 
 
@@ -490,9 +490,9 @@ const previewImage = (index: number) => {
 
 ### GeneralCallbackResult @generalcallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errMsg | string | 是 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
 
 
 ## 相册选择的2种方式

@@ -38,6 +38,9 @@ justify-content: normal | <content-distribution> | <overflow-position>? [ <conte
 | space-between | Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 在主轴上均匀分配元素，相邻元素间距离相同。第一个元素与主轴首对齐，最后一个元素与主轴尾对齐 |
 | space-around | Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 元素沿着主轴均匀分布在容器中，相邻元素间距离相同。主轴起始位置到第一个元素的间距，主轴结束位置到最后一个元素的间距，是相邻元素之间距离的一半 |
 | space-evenly | Web: 4.0; Android: 4.61; iOS: 4.61; HarmonyOS: 4.61 | 元素都沿着主轴均匀分布在指定的对齐容器中。相邻元素之间的间距，主轴起始位置到第一个元素的间距，主轴结束位置到最后一个元素的间距，都完全一样 |
+| start | Web: 4.0; Android(VDOM): x; Android(Vapor): 5.41; iOS(VDOM): x; iOS(Vapor): 5.41; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.41 | 在 Grid 中沿对齐轴的起始侧对齐。 |
+| end | Web: 4.0; Android(VDOM): x; Android(Vapor): 5.41; iOS(VDOM): x; iOS(Vapor): 5.41; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.41 | 在 Grid 中沿对齐轴的结束侧对齐。 |
+| stretch | Web: 4.0; Android(VDOM): x; Android(Vapor): 5.41; iOS(VDOM): x; iOS(Vapor): 5.41; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.41 | 在 Grid 中拉伸可拉伸的自动尺寸列轨道，填充行内轴上的剩余空间。 |
 
 
 ### 默认值 @default-value 

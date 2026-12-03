@@ -30,16 +30,16 @@
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| filePath | string | 是 |  | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | apk文件地址（仅支持本地文件路径） |
-| success | (res: [InstallApkSuccess](#installapksuccess-values)) => void | 否 | null | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 接口调用成功的回调函数 |
-| fail | (err: [InstallApkFail](#installapkfail-values)) => void | 否 | null | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 接口调用失败的回调函数 |
-| complete | (res: any) => void | 否 | null | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 接口调用结束的回调函数（调用成功、失败都会执行） | 
+| filePath | string | 是 |  | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.94; iOS: x; HarmonyOS: x | apk文件地址（仅支持本地文件路径） |
+| success | (res: [InstallApkSuccess](#installapksuccess-values)) => void | 否 | null | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.94; iOS: x; HarmonyOS: x | 接口调用成功的回调函数 |
+| fail | (err: [InstallApkFail](#installapkfail-values)) => void | 否 | null | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.94; iOS: x; HarmonyOS: x | 接口调用失败的回调函数 |
+| complete | (res: any) => void | 否 | null | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.94; iOS: x; HarmonyOS: x | 接口调用结束的回调函数（调用成功、失败都会执行） | 
 
 #### InstallApkSuccess 的属性值 @installapksuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 安装成功消息 |
+| errMsg | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.94; iOS: x; HarmonyOS: x | 安装成功消息 |
 
 #### InstallApkFail 的属性值 @installapkfail-values 
 
@@ -103,7 +103,7 @@
 
 ### GeneralCallbackResult @generalcallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errMsg | string | 是 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
 

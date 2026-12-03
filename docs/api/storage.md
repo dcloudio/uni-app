@@ -45,13 +45,13 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 
 
 #### options 的属性描述
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| key | string | 是 | 本地存储中的指定的 key |
-| data | any | 是 | 需要存储的内容，只支持能通过 JSON.stringify 序列化的对象 |
-| success | (res: SetStorageSuccess) => void | 否 | uni.setStorage成功回调函数定义 |
-| fail | (res: [UniError](/err-spec.md#unierror)) => void | 否 | uni.setStorage失败回调函数定义 |
-| complete | (res: any) => void | 否 | uni.setStorage完成回调函数定义 | 
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| key | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 本地存储中的指定的 key |
+| data | any | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 需要存储的内容，只支持能通过 JSON.stringify 序列化的对象 |
+| success | (res: SetStorageSuccess) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | uni.setStorage成功回调函数定义 |
+| fail | (res: [UniError](/err-spec.md#unierror)) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | uni.setStorage失败回调函数定义 |
+| complete | (res: any) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | uni.setStorage完成回调函数定义 | 
 
 
 
@@ -122,18 +122,18 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 
 
 #### options 的属性描述
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| key | string | 是 | 本地存储中的指定的 key |
-| success | (res: [GetStorageSuccess](#getstoragesuccess-values)) => void | 否 | uni.getStorage成功回调函数定义 |
-| fail | (res: [UniError](/err-spec.md#unierror)) => void | 否 | uni.getStorage失败回调函数定义 |
-| complete | (res: any) => void | 否 | uni.getStorage完成回调函数定义 | 
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| key | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 本地存储中的指定的 key |
+| success | (res: [GetStorageSuccess](#getstoragesuccess-values)) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | uni.getStorage成功回调函数定义 |
+| fail | (res: [UniError](/err-spec.md#unierror)) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | uni.getStorage失败回调函数定义 |
+| complete | (res: any) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | uni.getStorage完成回调函数定义 | 
 
 #### GetStorageSuccess 的属性值 @getstoragesuccess-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| data | any | 否 | key 对应的内容 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| data | any | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | key 对应的内容 |
 
 
 
@@ -231,19 +231,19 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 
 
 #### options 的属性描述
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| success | (res: [GetStorageInfoSuccess](#getstorageinfosuccess-values)) => void | 否 | uni.getStorageInfo成功回调函数定义 |
-| fail | (res: [UniError](/err-spec.md#unierror)) => void | 否 | uni.getStorageInfo失败回调函数定义 |
-| complete | (res: any) => void | 否 | uni.getStorageInfo完成回调函数定义 | 
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| success | (res: [GetStorageInfoSuccess](#getstorageinfosuccess-values)) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | uni.getStorageInfo成功回调函数定义 |
+| fail | (res: [UniError](/err-spec.md#unierror)) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | uni.getStorageInfo失败回调函数定义 |
+| complete | (res: any) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | uni.getStorageInfo完成回调函数定义 | 
 
 #### GetStorageInfoSuccess 的属性值 @getstorageinfosuccess-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| keys | Array&lt;string&gt; | 是 | 当前 storage 中所有的 key |
-| currentSize | number | 是 | 当前占用的空间大小, 单位：kb |
-| limitSize | number | 是 | 限制的空间大小, 单位：kb |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| keys | Array&lt;string&gt; | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 当前 storage 中所有的 key |
+| currentSize | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 当前占用的空间大小, 单位：kb |
+| limitSize | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 限制的空间大小, 单位：kb |
 
 
 
@@ -282,11 +282,11 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 
 
 #### GetStorageInfoSuccess 的属性描述
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| keys | Array&lt;string&gt; | 是 | 当前 storage 中所有的 key |
-| currentSize | number | 是 | 当前占用的空间大小, 单位：kb |
-| limitSize | number | 是 | 限制的空间大小, 单位：kb | 
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| keys | Array&lt;string&gt; | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 当前 storage 中所有的 key |
+| currentSize | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 当前占用的空间大小, 单位：kb |
+| limitSize | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 限制的空间大小, 单位：kb | 
 
 
 <!-- UTSAPIJSON.getStorageInfoSync.example -->
@@ -321,12 +321,12 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 
 
 #### options 的属性描述
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| key | string | 是 | 本地存储中的指定的 key |
-| success | (res: RemoveStorageSuccess) => void | 否 | uni.removeStorage成功回调函数定义 |
-| fail | (res: [UniError](/err-spec.md#unierror)) => void | 否 | uni.removeStorage失败回调函数定义 |
-| complete | (res: any) => void | 否 | uni.removeStorage完成回调函数定义 | 
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| key | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 本地存储中的指定的 key |
+| success | (res: RemoveStorageSuccess) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | uni.removeStorage成功回调函数定义 |
+| fail | (res: [UniError](/err-spec.md#unierror)) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | uni.removeStorage失败回调函数定义 |
+| complete | (res: any) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | uni.removeStorage完成回调函数定义 | 
 
 
 
@@ -396,11 +396,11 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 
 
 #### option 的属性描述
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| success | (res: ClearStorageSuccess) => void | 否 | uni.clearStorage 成功回调函数定义 |
-| fail | (res: [UniError](/err-spec.md#unierror)) => void | 否 | uni.clearStorage 失败回调函数定义 |
-| complete | (res: any) => void | 否 | uni.clearStorage 完成回调函数定义 | 
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| success | (res: ClearStorageSuccess) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | uni.clearStorage 成功回调函数定义 |
+| fail | (res: [UniError](/err-spec.md#unierror)) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | uni.clearStorage 失败回调函数定义 |
+| complete | (res: any) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | uni.clearStorage 完成回调函数定义 | 
 
 
 
@@ -988,9 +988,9 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 
 
 ### GeneralCallbackResult @generalcallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errMsg | string | 是 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
 
 
 

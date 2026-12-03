@@ -24,9 +24,9 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4
 
 #### options 的属性描述
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| filter | Array&lt;string&gt; | 是 | 过滤字段的字符串数组，假如要获取指定字段，传入此数组。 | 
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| filter | Array&lt;string&gt; | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 过滤字段的字符串数组，假如要获取指定字段，传入此数组。 | 
 
 
 ### 返回值 
@@ -65,7 +65,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4
 | bundleId | string | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 4.11; HarmonyOS: x | iOS的Bundle ID<br/> |
 | signature | string | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.97; iOS: 4.11; HarmonyOS: x | Android: 应用签名证书的SHA1值（全部为小写，中间不包含“:”）。<br/>iOS: 应用签名证书中绑定的Bundle ID（AppleID）的md5值（全部为小写）。<br/> |
 | PCKernelVersion | string | 否 | 微信小程序: 4.41 | PC 内核版本号，仅在 PC 端存在该值<br/> |
-| SDKVersion | string | 否 | 微信小程序: 4.41; 支付宝小程序: 5.25 | 客户端基础库版本<br/> |
+| SDKVersion | string | 否 | 微信小程序: 4.41; 支付宝小程序: 5.31 | 客户端基础库版本<br/> |
 | enableDebug | boolean | 否 | 微信小程序: 4.41 | 是否已打开调试。可通过右上角菜单或  打开调试。<br/> |
 | fontSizeScaleFactor | number | 否 | 微信小程序: 4.41 | 微信字体大小缩放比例<br/> |
 | fontSizeSetting | number | 否 | 微信小程序: 4.41 | 需要基础库： `2.23.4`<br/><br/>微信字体大小，单位px<br/> |
@@ -227,7 +227,7 @@ appTheme返回值为`auto`，代表跟随系统。此时需通过[getSystemInfo]
 
 ### GeneralCallbackResult @generalcallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errMsg | string | 是 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
 

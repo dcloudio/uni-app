@@ -8,7 +8,7 @@
 
 :::
 
-安装wgt包   
+安装wgt包，HBuilderX 5.41 版本上新增支持 wgt 的差量更新功能
 
 wgt，是 uni-app x 蒸汽模式的前端资源包。包括uvue、脚本、静态资源。不包括原生插件。
 
@@ -41,17 +41,17 @@ uni-app 的 wgt 是zip格式。uni-app x 的 wgt 是压缩率和解压速度更�
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| filePath | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 应用资源文件（wgt）路径 |
-| ignoreVersion | boolean | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 忽略 WGT version.name 校验，默认值为 false。<br/>compilerRuleVersion 仍会校验。 |
-| success | (result: InstallWgtSuccess) => void | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 应用资源文件安装成功回调 |
-| fail | (result: [InstallWgtFail](#installwgtfail-values)) => void | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 应用资源文件安装失败回调 |
-| complete | (result: any) => void | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 应用资源文件安装完成回调 | 
+| filePath | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android(VDOM): x; Android(Vapor): 5.31; iOS(VDOM): x; iOS(Vapor): 5.31; HarmonyOS: x | 应用资源文件（wgt）路径 |
+| ignoreVersion | boolean | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; Android(VDOM): x; Android(Vapor): 5.31; iOS(VDOM): x; iOS(Vapor): 5.31; HarmonyOS: x | 忽略 WGT version.name 高低校验，默认值为 false。<br/>为 false 时，完整包必须高于当前版本，差量包必须等于或高于当前版本。<br/>compilerRuleVersion 与差量 WGT 的 baseVersion 仍会校验。 |
+| success | (result: InstallWgtSuccess) => void | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; Android(VDOM): x; Android(Vapor): 5.31; iOS(VDOM): x; iOS(Vapor): 5.31; HarmonyOS: x | 应用资源文件安装成功回调 |
+| fail | (result: [InstallWgtFail](#installwgtfail-values)) => void | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; Android(VDOM): x; Android(Vapor): 5.31; iOS(VDOM): x; iOS(Vapor): 5.31; HarmonyOS: x | 应用资源文件安装失败回调 |
+| complete | (result: any) => void | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; Android(VDOM): x; Android(Vapor): 5.31; iOS(VDOM): x; iOS(Vapor): 5.31; HarmonyOS: x | 应用资源文件安装完成回调 | 
 
 #### InstallWgtFail 的属性值 @installwgtfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 安装应用错误码 |
+| errCode | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android(VDOM): x; Android(Vapor): 5.31; iOS(VDOM): x; iOS(Vapor): 5.31; HarmonyOS: x | 安装应用错误码 |
 | errSubject | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -71,7 +71,7 @@ uni-app 的 wgt 是zip格式。uni-app x 的 wgt 是压缩率和解压速度更�
 | 103608 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | manifest 文件缺失。 |
 | 103609 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT 必需启动资源缺失。 |
 | 103610 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | manifest 字段不合法。 |
-| 103611 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT 版本低于或等于 Runtime 版本。 |
+| 103611 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 完整 WGT 版本低于或等于 Runtime 版本，或差量 WGT 目标版本低于当前版本。 |
 | 103612 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 内部错误。 |
 | 103613 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | manifest JSON 解析失败。 |
 | 103614 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT manifest appId 与 Runtime appId 不一致。 |
@@ -79,6 +79,11 @@ uni-app 的 wgt 是zip格式。uni-app x 的 wgt 是压缩率和解压速度更�
 | 103617 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | manifest 缺少 uni-app-x.minRuntimeVersion。 |
 | 103618 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | manifest 缺少 uni-app-x.compilerRuleVersion。 |
 | 103619 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT 与 Runtime 的 compilerRuleVersion 不一致。 |
+| 103620 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | app-wgtu 缺少 baseVersion。 |
+| 103621 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | app-wgtu 字段不合法。 |
+| 103622 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 差量升级基准版本与当前 WGT 版本不一致。 |
+| 103623 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 差量升级时 copy 当前 WGT 资源失败。 |
+| 103624 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 差量 WGT 资源合并失败。 |
 | 1030601 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | filePath 参数为空或对应文件不存在。 |
 
 
@@ -188,7 +193,7 @@ wgt热更新，只能更新前端资源，不能热更新原生底座的原生�
 
 ### GeneralCallbackResult @generalcallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errMsg | string | 是 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
 

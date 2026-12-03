@@ -276,7 +276,10 @@ app平台由于暂不支持伪元素，字体图标需使用unicode直显方式�
 | flex-direction | column | column | row |
 | flex-shrink | 0 | 0 | 1 |
 | font-size | 16px | 16px | medium |
+| grid-template-columns |  | none | none |
+| grid-template-rows |  | none | none |
 | justify-content | flex-start | flex-start | normal |
+| justify-items | stretch | legacy | legacy |
 | letter-spacing | 0 | 0 | normal |
 | min-height | 0px | 0px | auto |
 | min-width | 0px | 0px | auto |
@@ -344,6 +347,7 @@ app平台由于暂不支持伪元素，字体图标需使用unicode直显方式�
 | [box-sizing](box-sizing.md) |
 | [caret-color](caret-color.md) |
 | [color](color.md) |
+| [column-gap](column-gap.md) |
 | [direction](direction.md) |
 | [display](display.md) |
 | [flex](flex.md) |
@@ -357,8 +361,24 @@ app平台由于暂不支持伪元素，字体图标需使用unicode直显方式�
 | [font-size](font-size.md) |
 | [font-style](font-style.md) |
 | [font-weight](font-weight.md) |
+| [gap](gap.md) |
+| [grid-auto-columns](grid-auto-columns.md) |
+| [grid-auto-flow](grid-auto-flow.md) |
+| [grid-auto-rows](grid-auto-rows.md) |
+| [grid-column](grid-column.md) |
+| [grid-column-end](grid-column-end.md) |
+| [grid-column-gap](grid-column-gap.md) |
+| [grid-column-start](grid-column-start.md) |
+| [grid-row](grid-row.md) |
+| [grid-row-end](grid-row-end.md) |
+| [grid-row-gap](grid-row-gap.md) |
+| [grid-row-start](grid-row-start.md) |
+| [grid-template-columns](grid-template-columns.md) |
+| [grid-template-rows](grid-template-rows.md) |
 | [height](height.md) |
 | [justify-content](justify-content.md) |
+| [justify-items](justify-items.md) |
+| [justify-self](justify-self.md) |
 | [left](left.md) |
 | [letter-spacing](letter-spacing.md) |
 | [line-height](line-height.md) |
@@ -373,6 +393,7 @@ app平台由于暂不支持伪元素，字体图标需使用unicode直显方式�
 | [min-height](min-height.md) |
 | [min-width](min-width.md) |
 | [opacity](opacity.md) |
+| [order](order.md) |
 | [overflow](overflow.md) |
 | [padding](padding.md) |
 | [padding-bottom](padding-bottom.md) |
@@ -382,6 +403,7 @@ app平台由于暂不支持伪元素，字体图标需使用unicode直显方式�
 | [pointer-events](pointer-events.md) |
 | [position](position.md) |
 | [right](right.md) |
+| [row-gap](row-gap.md) |
 | [text-align](text-align.md) |
 | [text-decoration](text-decoration.md) |
 | [text-decoration-color](text-decoration-color.md) |
@@ -427,7 +449,23 @@ app平台由于暂不支持伪元素，字体图标需使用unicode直显方式�
 | [background-clip](background-clip.md) | Android(Vapor): x; iOS(Vapor): x; HarmonyOS(Vapor): x |
 | [background-image](background-image.md) | Android(Vapor): x; iOS(Vapor): x; HarmonyOS(Vapor): x |
 | [caret-color](caret-color.md) |   |
+| [grid-auto-columns](grid-auto-columns.md) |   |
+| [grid-auto-flow](grid-auto-flow.md) |   |
+| [grid-auto-rows](grid-auto-rows.md) |   |
+| [grid-column](grid-column.md) |   |
+| [grid-column-end](grid-column-end.md) |   |
+| [grid-column-gap](grid-column-gap.md) |   |
+| [grid-column-start](grid-column-start.md) |   |
+| [grid-row](grid-row.md) |   |
+| [grid-row-end](grid-row-end.md) |   |
+| [grid-row-gap](grid-row-gap.md) |   |
+| [grid-row-start](grid-row-start.md) |   |
+| [grid-template-columns](grid-template-columns.md) |   |
+| [grid-template-rows](grid-template-rows.md) |   |
+| [justify-items](justify-items.md) |   |
+| [justify-self](justify-self.md) |   |
 | [lines](lines.md) | Android(Vapor): x; iOS(Vapor): x; HarmonyOS(Vapor): x |
+| [order](order.md) |   |
 | [overflow](overflow.md) | Android(Vapor): x; iOS(Vapor): 5.11; HarmonyOS(Vapor): 5.0 |
 | [pointer-events](pointer-events.md) | Android(Vapor): x; iOS(Vapor): x; HarmonyOS(Vapor): x |
 | [text-decoration](text-decoration.md) | Android(Vapor): x; iOS(Vapor): x; HarmonyOS(Vapor): x |

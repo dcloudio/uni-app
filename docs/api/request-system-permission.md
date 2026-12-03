@@ -24,24 +24,24 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| permissions | Array&lt;string&gt; | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x | 申请的系统权限列表 |
-| success | (result: [RequestSystemPermissionSuccess](#requestsystempermissionsuccess-values)) => void | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x | 申请系统权限成功回调 |
-| fail | (result: [RequestSystemPermissionFail](#requestsystempermissionfail-values)) => void | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x |  |
-| complete | (result: any) => void | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x |  | 
+| permissions | Array&lt;string&gt; | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.25; iOS: x; HarmonyOS: 5.25 | 申请的系统权限列表 |
+| success | (result: [RequestSystemPermissionSuccess](#requestsystempermissionsuccess-values)) => void | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.25; iOS: x; HarmonyOS: 5.25 | 申请系统权限成功回调 |
+| fail | (result: [RequestSystemPermissionFail](#requestsystempermissionfail-values)) => void | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.25; iOS: x; HarmonyOS: 5.25 | 申请系统权限失败回调 |
+| complete | (result: any) => void | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.25; iOS: x; HarmonyOS: 5.25 | 申请系统权限完成回调 | 
 
 #### RequestSystemPermissionSuccess 的属性值 @requestsystempermissionsuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| grantedList | Array&lt;string&gt; | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x | 已授权权限列表，仅包含当前系统支持的权限 |
-| deniedList | Array&lt;string&gt; | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x | 已拒绝权限列表 |
-| doNotAskAgainList | Array&lt;string&gt; | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x | 不在询问权限列表 |
+| grantedList | Array&lt;string&gt; | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.25; iOS: x; HarmonyOS: 5.25 | 已授权权限列表，仅包含当前系统支持的权限 |
+| deniedList | Array&lt;string&gt; | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.25; iOS: x; HarmonyOS: 5.25 | 已拒绝权限列表 |
+| doNotAskAgainList | Array&lt;string&gt; | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.25; iOS: x; HarmonyOS: 5.25 | 不在询问权限列表 |
 
 #### RequestSystemPermissionFail 的属性值 @requestsystempermissionfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x | 错误码 |
+| errCode | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.25; iOS: x; HarmonyOS: 5.25 | 错误码 |
 | errSubject | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -478,6 +478,6 @@
 
 ### GeneralCallbackResult @generalcallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errMsg | string | 是 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |

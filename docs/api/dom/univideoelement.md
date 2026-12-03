@@ -141,7 +141,7 @@ Web: 4.0; 微信小程序: x; 支付宝小程序: x
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| direction | number | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9.0; iOS: 4.11 | direction |
+| direction | number | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | direction |
 
 ##### direction 的属性描述
 

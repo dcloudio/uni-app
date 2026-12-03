@@ -16,29 +16,29 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4
 
 ### 参数 
 
-| 名称 | 类型 | 必填 |
-| :- | :- | :- |
-| options | **GetVideoInfoOptions** | 是 |
+| 名称 | 类型 | 必填 | 兼容性 |
+| :- | :- | :- |  :-: |
+| options | **GetVideoInfoOptions** | 是 | 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| src | [string.VideoURIString](/uts/data-type.md#ide-string) | 是 | 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25 | 视频文件路径，可以是临时文件路径也可以是永久文件路径 |
-| success | (callback: [GetVideoInfoSuccess](#getvideoinfosuccess-values)) => void | 否 | 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25 | 接口调用成功的回调函数 |
-| fail | (callback: [GetVideoInfoFail](#getvideoinfofail-values)) => void | 否 | 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25 | 接口调用失败的回调函数 |
-| complete | (callback: any) => void | 否 | 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
+| src | [string.VideoURIString](/uts/data-type.md#ide-string) | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 视频文件路径，可以是临时文件路径也可以是永久文件路径 |
+| success | (callback: [GetVideoInfoSuccess](#getvideoinfosuccess-values)) => void | 否 | Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 接口调用成功的回调函数 |
+| fail | (callback: [GetVideoInfoFail](#getvideoinfofail-values)) => void | 否 | Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 接口调用失败的回调函数 |
+| complete | (callback: any) => void | 否 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
 
 #### GetVideoInfoSuccess 的属性值 @getvideoinfosuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| orientation | string | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 画面方向 |
+| orientation | string | 否 | Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 |  |
 | type | string | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 视频格式 |
-| duration | number | 是 | 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25 | 视频长度 |
-| size | number | 是 | 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25 | 视频大小，单位 kB |
-| height | number | 是 | 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25 | 视频的长，单位 px |
-| width | number | 是 | 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25 | 视频的宽，单位 px |
+| duration | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 视频长度 |
+| size | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 视频大小，单位 kB |
+| height | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 视频的长，单位 px |
+| width | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 视频的宽，单位 px |
 | fps | number | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: x | 视频帧率 |
 | bitrate | number | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: x | 视频码率，单位 kbps |
 | thumbTempFilePath | string | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.61; iOS: 4.61; HarmonyOS: x | 视频缩略图临时文件路径 |
@@ -48,20 +48,20 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| "up" | Android: 4.18; iOS: 4.25 | 默认方向 |
-| "down" | Android: 4.18; iOS: 4.25 | 旋转 180 度 |
-| "left" | Android: 4.18; iOS: 4.25 | 逆时针旋转 90 度 |
-| "right" | Android: 4.18; iOS: 4.25 | 顺时针旋转 90 度 |
-| "up-mirrored" | Android: 4.18; iOS: 4.25 | 默认方向并水平翻转 |
-| "down-mirrored" | Android: 4.18; iOS: 4.25 | 旋转 180 度并水平翻转 |
-| "left-mirrored" | Android: 4.18; iOS: 4.25 | 逆时针旋转 90 度并水平翻转 |
-| "right-mirrored" | Android: 4.18; iOS: 4.25 | 顺时针旋转 90 度并水平翻转 |
+| "up" | Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 默认方向 |
+| "down" | Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 旋转 180 度 |
+| "left" | Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 逆时针旋转 90 度 |
+| "right" | Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 顺时针旋转 90 度 |
+| "up-mirrored" | Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 默认方向并水平翻转 |
+| "down-mirrored" | Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 旋转 180 度并水平翻转 |
+| "left-mirrored" | Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 逆时针旋转 90 度并水平翻转 |
+| "right-mirrored" | Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 顺时针旋转 90 度并水平翻转 |
 
 #### GetVideoInfoFail 的属性值 @getvideoinfofail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Android: 3.9; iOS: 4.11 | 错误码 |
+| errCode | number | 是 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 |   | 统一错误主题（模块）名称 |
 | data | any | 否 |   | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -69,18 +69,18 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4
 
 #### errCode 的属性描述
 
-| 合法值 | 描述 |
-| :- | :- |
-| 1101001 | 用户取消 |
-| 1101002 | urls至少包含一张图片地址 |
-| 1101003 | 文件不存在 |
-| 1101004 | 图片加载失败 |
-| 1101005 | 未获取权限 |
-| 1101006 | 图片或视频保存失败 |
-| 1101007 | 图片裁剪失败 |
-| 1101008 | 拍照或录像失败 |
-| 1101009 | 图片压缩失败 |
-| 1101010 | 其他错误 |
+| 合法值 | 兼容性 | 描述 |
+| :- |  :-: | :- |
+| 1101001 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 用户取消 |
+| 1101002 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | urls至少包含一张图片地址 |
+| 1101003 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 文件不存在 |
+| 1101004 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 图片加载失败 |
+| 1101005 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 未获取权限 |
+| 1101006 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 图片或视频保存失败 |
+| 1101007 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 图片裁剪失败 |
+| 1101008 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 拍照或录像失败 |
+| 1101009 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 图片压缩失败 |
+| 1101010 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 其他错误 |
 
 
 
@@ -249,9 +249,9 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4
 
 ### GeneralCallbackResult @generalcallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errMsg | string | 是 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
 
 
 

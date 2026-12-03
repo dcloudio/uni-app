@@ -58,12 +58,12 @@ Web: 4.84; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| certifyId | string | 是 |  | Web: x | certifyId 调用实人认证的id |
+| certifyId | string | 是 |  | Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | certifyId 调用实人认证的id |
 | progressBarColor | string | 否 |  | Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: x | 活体检测页面的进度条颜色。<br/> |
 | screenOrientation | string | 否 | "port" | Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: x | 认证时屏幕方向 |
-| success | (res: [StartFacialRecognitionVerifySuccess](#startfacialrecognitionverifysuccess-values)) => void | 否 |  | Web: x | 成功回调 |
-| fail | (res: [IFacialRecognitionVerifyError](#ifacialrecognitionverifyerror-values)) => void | 否 |  | Web: x | 失败回调 |
-| complete | (res: any) => void | 否 |  | Web: x | 完成回调 | 
+| success | (res: [StartFacialRecognitionVerifySuccess](#startfacialrecognitionverifysuccess-values)) => void | 否 |  | Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 成功回调 |
+| fail | (res: [IFacialRecognitionVerifyError](#ifacialrecognitionverifyerror-values)) => void | 否 |  | Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 失败回调 |
+| complete | (res: any) => void | 否 |  | Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 完成回调 | 
 
 ##### screenOrientation 的属性描述
 
@@ -76,16 +76,16 @@ Web: 4.84; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x | 错误码 |
-| errSubject | string | 是 | Web: x | 调用API的名称 |
-| errMsg | string | 是 | Web: x | 错误的详细信息 |
-| cause | [SourceError](/err-spec.md#sourceerror) | 否 |   | 错误来源 |
+| errCode | number | 是 | Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errSubject | string | 是 | Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 调用API的名称 |
+| errMsg | string | 是 | Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 错误的详细信息 |
+| cause | [SourceError](/err-spec.md#sourceerror) | 否 | Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 错误来源 |
 
 #### IFacialRecognitionVerifyError 的属性值 @ifacialrecognitionverifyerror-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x | 错误码 |
+| errCode | number | 是 | Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -206,9 +206,9 @@ Web: 4.84; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
 
 ### GeneralCallbackResult @generalcallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errMsg | string | 是 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
 
 
 ## Tips

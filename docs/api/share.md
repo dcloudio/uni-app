@@ -38,12 +38,12 @@
 | imageUrl | string | 否 |  | Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 图片地址 |
 | mediaUrl | string | 否 |  | Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 音视频地址 |
 | miniProgram | **ShareMiniProgramShareOptions** | 否 |  | Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 分享小程序 |
-| openCustomerServiceChat | boolean | 否 | false | Web: x; Android: x; iOS: x; HarmonyOS 系统版本: 5.0.0 (12); HarmonyOS: 5.0 | 是否启用拉起客服功能，为 true 时除 `corpid`、`customerUrl` 外其他参数无效 |
-| corpid | string | 否 |  | Web: x; Android: x; iOS: x; HarmonyOS 系统版本: 5.0.0 (12); HarmonyOS: 5.0 | 客服ID，`openCustomerServiceChat` 为 true 时必填<br/> |
-| customerUrl | string | 否 |  | Web: x; Android: x; iOS: x; HarmonyOS 系统版本: 5.0.0 (12); HarmonyOS: 5.0 | 客服的页面路径，`openCustomerServiceChat` 为 true 时必填<br/> |
-| success | (result: ShareSuccess) => void | 否 |  | Web: x | 接口调用成功的回调函数 |
-| fail | (result: [ShareFail](#sharefail-values)) => void | 否 |  | Web: x | 接口调用失败的回调函数 |
-| complete | (result: any) => void | 否 |  | Web: x | 接口调用结束的回调函数（调用成功、失败都会执行） | 
+| openCustomerServiceChat | boolean | 否 | false | Web: x; Android: x; iOS: x; HarmonyOS: 5.0 | 是否启用拉起客服功能，为 true 时除 `corpid`、`customerUrl` 外其他参数无效 |
+| corpid | string | 否 |  | Web: x; Android: x; iOS: x; HarmonyOS: 5.0 | 客服ID，`openCustomerServiceChat` 为 true 时必填<br/> |
+| customerUrl | string | 否 |  | Web: x; Android: x; iOS: x; HarmonyOS: 5.0 | 客服的页面路径，`openCustomerServiceChat` 为 true 时必填<br/> |
+| success | (result: ShareSuccess) => void | 否 |  | Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 接口调用成功的回调函数 |
+| fail | (result: [ShareFail](#sharefail-values)) => void | 否 |  | Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 接口调用失败的回调函数 |
+| complete | (result: any) => void | 否 |  | Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
 
 ##### type 的属性描述
 
@@ -85,7 +85,7 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x | 错误码 |
+| errCode | number | 是 | Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -292,9 +292,9 @@ UniShareWeixinProvider(微信分享)继承自 [UniProvider](./provider.md#unipro
 
 ### GeneralCallbackResult @generalcallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errMsg | string | 是 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
 
 ## 自定义分享provider接入到uni API @customprovider
 

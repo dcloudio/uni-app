@@ -38,6 +38,8 @@ align-self: auto | normal | stretch | <baseline-position> | <overflow-position>?
 | flex-end | Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 元素在交叉轴上对齐结尾位置。 |
 | stretch | Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 如果元素未设置高度或设为auto，将占满整个容器的高度。 |
 | baseline | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 所有元素向基线对齐。交叉轴起点到元素基线距离最大的元素将会于交叉轴起点对齐以确定基线。 |
+| start | Web: 4.0; Android(VDOM): x; Android(Vapor): 5.41; iOS(VDOM): x; iOS(Vapor): 5.41; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.41 | 在 Grid 中沿对齐轴的起始侧对齐。 |
+| end | Web: 4.0; Android(VDOM): x; Android(Vapor): 5.41; iOS(VDOM): x; iOS(Vapor): 5.41; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.41 | 在 Grid 中沿对齐轴的结束侧对齐。 |
 
 
 ### 默认值 @default-value 
