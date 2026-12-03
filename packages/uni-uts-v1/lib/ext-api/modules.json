@@ -1627,6 +1627,15 @@
     "customElements": [],
     "treeShaking": false
   },
+  "uni-movable": {
+    "components": [],
+    "easycom": [
+      "movable-area",
+      "movable-view"
+    ],
+    "customElements": [],
+    "treeShaking": true
+  },
   "uni-network": {
     "uni": {
       "request": {
