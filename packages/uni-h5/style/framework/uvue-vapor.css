@@ -350,6 +350,9 @@ uni-app uni-top-window .uni-top-window {
 /*
  * Web Vapor 使用原生 div、span、img、canvas、iframe 承载组件。
  * 复合组件使用 view/text/image 作为根节点时，也复用对应基础规则。
+ * :where() 让组件标记属性保持零权重，业务 class 可以覆盖基础样式。
+ * Web Vapor 基础样式要求浏览器原生支持 :where()，对应的最低版本为
+ * Chrome 88、Safari 14、Firefox 78、Edge 88、Safari on iOS 14。
  */
 
 div:where([uni-view]),
