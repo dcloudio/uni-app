@@ -624,10 +624,32 @@ function applyAndroidCursorDrawable(editText: EditText, cursorDrawable: Gradient
 				}
 			}
 		} catch (ignored: Exception) {
-			// Keep highlight color even when the private cursor field is unavailable.
+			// Keep the default cursor when the private cursor field is unavailable.
 		}
 	}
-	editText.setHighlightColor(color)
+}
+
+function applyAndroidSelectionHandleColor(editText: EditText, color: Int) {
+	if (Build.VERSION.SDK_INT < 29) return
+	try {
+		const centerHandle = editText.getTextSelectHandle()
+		if (centerHandle != null) {
+			centerHandle.mutate().setTint(color)
+			editText.setTextSelectHandle(centerHandle)
+		}
+		const leftHandle = editText.getTextSelectHandleLeft()
+		if (leftHandle != null) {
+			leftHandle.mutate().setTint(color)
+			editText.setTextSelectHandleLeft(leftHandle)
+		}
+		const rightHandle = editText.getTextSelectHandleRight()
+		if (rightHandle != null) {
+			rightHandle.mutate().setTint(color)
+			editText.setTextSelectHandleRight(rightHandle)
+		}
+	} catch (e: Exception) {
+		// Keep the system handle when the platform does not expose a tintable drawable.
+	}
 }
 
 
@@ -1515,6 +1537,7 @@ export class NativeInputView implements UniAndroidKeyboardClient {
 	private defaultCursorColor: string = '#3393E2'
 	/** 光标颜色 */
 	private cursorColorValue: string = ''
+	private defaultSelectionColor: Int = 0
 	/** 光标 drawable */
 	private cursorDrawable: GradientDrawable | null = null
 	/** 页面偏移辅助 */
@@ -1732,6 +1755,7 @@ export class NativeInputView implements UniAndroidKeyboardClient {
 		if (activity == null) return
 
 		this.editText = new EditText(activity)
+		this.defaultSelectionColor = this.editText!.getHighlightColor()
 		this.editText!.setBackgroundColor(Color.TRANSPARENT)
 		this.cursorDrawable = createAndroidCursorDrawable(this.editText!, Color.parseColor(this.defaultCursorColor))
 		applyAndroidCursorDrawable(this.editText!, this.cursorDrawable!, Color.parseColor(this.defaultCursorColor))
@@ -2373,6 +2397,17 @@ export class NativeInputView implements UniAndroidKeyboardClient {
 		this.applyCursorColorIfNeeded()
 	}
 
+	updateSelectionHandleColor(value: string) {
+		if (this.editText == null) return
+		const color = parseAndroidColorValue(value)
+		if (color != null) {
+			applyAndroidSelectionHandleColor(this.editText!, color)
+		}
+	}
+
+	updateSelectionColor(value: string) {
+		this.editText?.setHighlightColor(parseAndroidColorValue(value) ?? this.defaultSelectionColor)
+	}
 
 	/**
 	 * 更新是否自动获取焦点
@@ -3041,6 +3076,7 @@ export class NativeTextareaView implements UniAndroidKeyboardClient {
 	private directionValue: string = 'ltr'
 	private defaultCursorColor: string = '#3393E2'
 	private cursorColorValue: string = ''
+	private defaultSelectionColor: Int = 0
 	private cursorDrawable: GradientDrawable | null = null
 	private adjustPositionHelper: UniAndroidAdjustPositionHelper | null = null
 	private keyboardManager: UniAndroidKeyboardManager | null = null
@@ -3186,6 +3222,7 @@ export class NativeTextareaView implements UniAndroidKeyboardClient {
 		if (activity == null) return
 
 		this.editText = new UniAndroidTextareaEditText(activity)
+		this.defaultSelectionColor = this.editText!.getHighlightColor()
 		this.editText!.setBackgroundColor(Color.TRANSPARENT)
 		this.cursorDrawable = createAndroidCursorDrawable(this.editText!, Color.parseColor(this.defaultCursorColor))
 		applyAndroidCursorDrawable(this.editText!, this.cursorDrawable!, Color.parseColor(this.defaultCursorColor))
@@ -3553,6 +3590,17 @@ export class NativeTextareaView implements UniAndroidKeyboardClient {
 		this.applyCursorColorIfNeeded()
 	}
 
+	updateSelectionHandleColor(value: string) {
+		if (this.editText == null) return
+		const color = parseAndroidColorValue(value)
+		if (color != null) {
+			applyAndroidSelectionHandleColor(this.editText!, color)
+		}
+	}
+
+	updateSelectionColor(value: string) {
+		this.editText?.setHighlightColor(parseAndroidColorValue(value) ?? this.defaultSelectionColor)
+	}
 
 	updateAutoFocus(value: any) {
 		if (toBoolean(value) && this.editText != null) {

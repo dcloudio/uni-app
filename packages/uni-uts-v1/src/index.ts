@@ -1,5 +1,5 @@
 import { extend, isArray } from '@vue/shared'
-import { extname, join, relative, resolve } from 'path'
+import { extname, isAbsolute, join, relative, resolve } from 'path'
 
 import { resolveAndroidDepFiles } from './kotlin'
 import { resolveIOSDepFiles } from './swift'
@@ -18,6 +18,7 @@ import {
   ERR_MSG_PLACEHOLDER,
   genConfigJson,
   hasUTSBridgeCode,
+  needsUTSPluginSourceMapForPackaging,
   requireUTSPluginCode,
   resolveAndroidComponents,
   resolveConfigProvider,
@@ -27,7 +28,7 @@ import {
 } from './utils'
 import { parseUTSSwiftPluginStacktrace } from './stacktrace'
 import { resolveUTSPluginSourceMapFile } from './sourceMap'
-import { isWindows, normalizePath } from './shared'
+import { isWindows, logUTSPluginCompile, normalizePath } from './shared'
 import {
   generateCodeFrameWithKotlinStacktrace,
   generateCodeFrameWithSwiftStacktrace,
@@ -57,11 +58,14 @@ import {
   resolveOutputPluginDir,
   resolveUVueOutputPluginDir,
 } from './uni_modules'
-import { existsSync, readdirSync, rmSync } from 'fs-extra'
+import { copySync, existsSync, readdirSync, rmSync } from 'fs-extra'
 import { restoreDebuggerFiles } from './manifest/dex'
 import { compileArkTS } from './arkts'
 import type { UniXCompilerOptions } from '../lib/uni-x/dist/compiler'
-import { restoreConfigJson } from './manifest/config'
+import {
+  resolveConfigJsonCacheFile,
+  restoreConfigJson,
+} from './manifest/config'
 import { readCachedUtssdkJs, saveCachedUtssdkJs } from './manifest/utssdkJs'
 
 export { syncUTSFiles } from './uni_modules'
@@ -99,7 +103,11 @@ export {
   CompileVaporAppOptions,
 } from './uvue/index'
 
-export { parseInjectModules, parseExtApiProviders } from './utils'
+export {
+  parseInjectModules,
+  parseExtApiProviders,
+  parseNonTreeShakingModules,
+} from './utils'
 
 export * from './sourceMap'
 
@@ -123,6 +131,18 @@ function parseErrMsg(code: string, errMsg: string) {
 
 function compileErrMsg(id: string) {
   return `uts插件[${id}]编译失败，无法使用`
+}
+
+function addUTSChangedFiles(changed: string[]) {
+  const files: string[] = []
+  if (process.env.UNI_APP_UTS_CHANGED_FILES) {
+    try {
+      files.push(...JSON.parse(process.env.UNI_APP_UTS_CHANGED_FILES))
+    } catch {}
+  }
+  process.env.UNI_APP_UTS_CHANGED_FILES = JSON.stringify([
+    ...new Set(files.concat(changed)),
+  ])
 }
 
 function warn(msg: string) {
@@ -168,6 +188,9 @@ export interface UTSPluginCompilerOptions {
   isX: boolean
   isPlugin: boolean
   isSingleThread: boolean
+  /** module 构建的真实原生入口，与 Vite 的 JS 代理入口分别解析。 */
+  module?: { nativeEntry: string }
+  proxyCodeFormat?: 'es' | 'cjs'
   isExtApi?: boolean
   extApis?: Record<string, [string, string]>
   transform?: UTSOutputOptions['transform']
@@ -222,26 +245,40 @@ export async function compile(
   const outputDir = process.env.UNI_OUTPUT_DIR
   const utsPlatform = process.env.UNI_UTS_PLATFORM
 
+  const uvueInputDir =
+    isCompileUniModules && process.env.UNI_APP_X_UVUE_DIR
+      ? uvueOutDir(utsPlatform === 'app-ios' ? 'app-ios' : 'app-android')
+      : ''
+  const uvueRelativeDir = uvueInputDir && relative(uvueInputDir, pluginDir)
+  const isUVueInput =
+    !!uvueRelativeDir &&
+    !isAbsolute(uvueRelativeDir) &&
+    !normalizePath(uvueRelativeDir).startsWith('../') &&
+    uvueRelativeDir !== '..'
   const pluginRelativeDir = relative(
-    isCompileUniModules ? uvueOutDir('app-android') : inputDir,
+    isUVueInput ? uvueInputDir : inputDir,
     pluginDir
   )
   const outputPluginDir = normalizePath(join(outputDir, pluginRelativeDir))
 
-  const indexModuleFilename = isModule(pluginDir)
+  const indexModuleFilename = compilerOptions.module
+    ? normalizePath(compilerOptions.module.nativeEntry)
+    : isModule(pluginDir)
     ? normalizePath(join(pluginDir, 'index.module.uts'))
     : ''
 
-  if (indexModuleFilename) {
+  if (indexModuleFilename && !compilerOptions.module) {
     isPlugin = false
   }
 
-  const androidComponents = indexModuleFilename
-    ? {}
-    : resolveAndroidComponents(pluginDir, pkg.is_uni_modules)
-  const iosComponents = indexModuleFilename
-    ? {}
-    : resolveIOSComponents(pluginDir, pkg.is_uni_modules)
+  const androidComponents =
+    indexModuleFilename && !isPlugin
+      ? {}
+      : resolveAndroidComponents(pluginDir, pkg.is_uni_modules)
+  const iosComponents =
+    indexModuleFilename && !isPlugin
+      ? {}
+      : resolveIOSComponents(pluginDir, pkg.is_uni_modules)
 
   const customElements = resolveCustomElements(pluginDir)
 
@@ -268,7 +305,10 @@ export async function compile(
       iosComponents,
       customElements,
       format:
-        process.env.UNI_UTS_JS_CODE_FORMAT === 'cjs' ? FORMATS.CJS : FORMATS.ES,
+        (compilerOptions.proxyCodeFormat ||
+          process.env.UNI_UTS_JS_CODE_FORMAT) === 'cjs'
+          ? FORMATS.CJS
+          : FORMATS.ES,
       pluginRelativeDir,
       moduleName,
       moduleType: process.env.UNI_UTS_MODULE_TYPE || '',
@@ -292,13 +332,22 @@ export async function compile(
     pluginDir,
     proxyCodeOptions
   )
+  const needProxyCode = !isCompileUniModules || !!compilerOptions.module
   let code =
-    isCompileUniModules || useProxyCodeV2
+    !needProxyCode || useProxyCodeV2
       ? ''
       : await genProxyCode(pluginDir, decls, proxyCodeOptions)
 
   let errMsg = ''
   if (process.env.NODE_ENV !== 'development' || isCompileUniModules) {
+    // 云打包日志在本地还原，原生插件需要保留映射。
+    const emitPluginSourceMap =
+      !!sourceMap || (isPlugin && needsUTSPluginSourceMapForPackaging())
+    // 正式发行、本地打包资源和 WGT 不更新基座调试缓存清单。
+    const shouldGenManifest =
+      process.env.UNI_APP_PACK_TYPE !== 'release' &&
+      process.env.UNI_APP_PRODUCTION_TYPE !== 'LOCAL_PACKAGING' &&
+      process.env.UNI_APP_PRODUCTION_TYPE !== 'WGT'
     // WGT 的 Android 蒸汽模式仍需转译 UTS，以获取生成代理代码所需的桥接信息。
     // 其他 WGT 模式及已前置编译的 ext-api 无需再次编译。
     if (
@@ -331,7 +380,15 @@ export async function compile(
       }
       return result
     }
-    // 生产模式 支持同时生成 android 和 ios 的 uts 插件
+    // 同时编译 Android 和 iOS 时，每个插件只输出一次进度。
+    const { id: pluginId } = pkg
+    let started = false
+    function logCompileStart() {
+      if (!started) {
+        logUTSPluginCompile(pluginId, 'start')
+        started = true
+      }
+    }
     if (
       utsPlatform === 'app-android' ||
       utsPlatform === 'app' ||
@@ -363,15 +420,17 @@ export async function compile(
             'kotlin',
             compilerOptions
           ),
-          sourceMap: !!sourceMap,
+          sourceMap: emitPluginSourceMap,
           hookClass: proxyCodeOptions.androidHookClass || '',
           uniModules: uni_modules || [],
-          outFilename: indexModuleFilename
-            ? normalizePath(
-                join(pluginRelativeDir, 'utssdk', 'app-android', 'index.kt')
-              )
-            : '',
+          outFilename:
+            indexModuleFilename && !isPlugin
+              ? normalizePath(
+                  join(pluginRelativeDir, 'utssdk', 'app-android', 'index.kt')
+                )
+              : '',
           noEmit: isWgtProxyCode,
+          onCompileStart: logCompileStart,
         })
         if (result) {
           if (!isWgtProxyCode && result.inject_apis) {
@@ -380,11 +439,10 @@ export async function compile(
           if (!isWgtProxyCode && result.scoped_slots) {
             scoped_slots.push(...result.scoped_slots)
           }
-          const custom_elements = result.custom_elements || {}
-          Object.keys(custom_elements).forEach((key) => {
-            custom_elements[key] = custom_elements[key]
-          })
-          if (useProxyCodeV2 && hasUTSBridgeCode(result.uts_bridge)) {
+          if (!isWgtProxyCode) {
+            Object.assign(custom_elements, result.custom_elements)
+          }
+          if (needProxyCode && useProxyCodeV2 && result.uts_bridge) {
             code =
               (await genProxyCodeV2(
                 result.uts_bridge,
@@ -409,14 +467,16 @@ export async function compile(
             cacheDir,
             pkg.is_uni_modules
           )
-          genManifestFile('app-android', {
-            pluginDir,
-            env,
-            cacheDir,
-            pluginRelativeDir,
-            is_uni_modules: pkg.is_uni_modules,
-            deps: result?.deps,
-          })
+          if (shouldGenManifest) {
+            genManifestFile('app-android', {
+              pluginDir,
+              env,
+              cacheDir,
+              pluginRelativeDir,
+              is_uni_modules: pkg.is_uni_modules,
+              deps: result?.deps,
+            })
+          }
         }
       }
     }
@@ -444,15 +504,17 @@ export async function compile(
           isX,
           isSingleThread,
           isPlugin: true, // iOS 目前仅有 plugin 模式
+          isModule: !!indexModuleFilename,
           isExtApi,
           extApis,
           transform: await initCompilerOptionsTransform(
             'swift',
             compilerOptions
           ),
-          sourceMap: !!sourceMap,
+          sourceMap: emitPluginSourceMap,
           hookClass: proxyCodeOptions.iOSHookClass || '',
           uniModules: uni_modules || [],
+          onCompileStart: logCompileStart,
         })
         if (result) {
           if (result.inject_apis) {
@@ -470,16 +532,21 @@ export async function compile(
             cacheDir,
             pkg.is_uni_modules
           )
-          genManifestFile('app-ios', {
-            pluginDir,
-            env,
-            cacheDir,
-            pluginRelativeDir,
-            is_uni_modules: pkg.is_uni_modules,
-            deps: result?.deps,
-          })
+          if (shouldGenManifest) {
+            genManifestFile('app-ios', {
+              pluginDir,
+              env,
+              cacheDir,
+              pluginRelativeDir,
+              is_uni_modules: pkg.is_uni_modules,
+              deps: result?.deps,
+            })
+          }
         }
       }
+    }
+    if (started) {
+      logUTSPluginCompile(pluginId, 'complete')
     }
   } else {
     const compilerType = utsPlatform === 'app-android' ? 'kotlin' : 'swift'
@@ -507,7 +574,12 @@ export async function compile(
     if (utsPlatform === 'app-android' || utsPlatform === 'app-ios') {
       const components =
         utsPlatform === 'app-android' ? androidComponents : iosComponents
+      const isAndroidVapor =
+        isX &&
+        utsPlatform === 'app-android' &&
+        process.env.UNI_APP_X_DOM2 === 'true'
       let tips = ''
+      const forceCompile = process.env.HX_IS_CLEAN_CACHE === 'true'
       // dev 模式
       if (cacheDir) {
         // 检查缓存
@@ -532,6 +604,7 @@ export async function compile(
         // console.log('uts插件[' + pkg.id + ']end', Date.now())
         // console.log('uts插件[' + pkg.id + ']缓存检查耗时：', Date.now() - start)
         if (!res.expired) {
+          let dexFile: string | undefined
           if (utsPlatform === 'app-android') {
             // debugger 专用
             restoreDebuggerFiles(
@@ -542,7 +615,7 @@ export async function compile(
               inputDir,
               rewriteConsoleExpr
             )
-            restoreDex(
+            dexFile = restoreDex(
               pluginRelativeDir,
               cacheDir,
               outputDir,
@@ -560,7 +633,19 @@ export async function compile(
           )
 
           // 缓存有效时不重新升成，直接从缓存恢复
-          restoreConfigJson(utsPlatform, pluginRelativeDir, outputDir, cacheDir)
+          const configFile = restoreConfigJson(
+            utsPlatform,
+            pluginRelativeDir,
+            outputDir,
+            cacheDir
+          )
+          if (isAndroidVapor && (dexFile || configFile)) {
+            addUTSChangedFiles(
+              [dexFile, configFile].flatMap((file) =>
+                file ? [normalizePath(relative(outputDir, file))] : []
+              )
+            )
+          }
 
           if (useProxyCodeV2) {
             code = readCachedUtssdkJs(pluginRelativeDir, cacheDir, utsPlatform)
@@ -618,7 +703,7 @@ export async function compile(
             pkg.is_uni_modules,
             inputDir,
             outputDir,
-            cacheDir,
+            '', // 配置先写入输出目录，编译成功后再更新缓存。
             resolveConfigProvider(utsPlatform, pkg.id, transform)
           )
         }
@@ -640,11 +725,13 @@ export async function compile(
           ),
           sourceMap: !!sourceMap,
           uniModules: uni_modules || [],
+          onCompileStart: () => logUTSPluginCompile(pkg.id, 'start'),
         })
+        let androidConfigFile: string | undefined
         // 安卓平台config.json可以在dex之后生成
         if (utsPlatform === 'app-android') {
           // 处理 config.json
-          genConfigJson(
+          androidConfigFile = genConfigJson(
             utsPlatform,
             isX,
             proxyCodeOptions.androidHookClass || '',
@@ -654,13 +741,16 @@ export async function compile(
             pkg.is_uni_modules,
             inputDir,
             outputDir,
-            cacheDir,
+            '', // 配置先写入输出目录，编译成功后再更新缓存。
             resolveConfigProvider(utsPlatform, pkg.id, transform),
             !!(res && hasUTSBridgeCode(res.uts_bridge))
           )
         }
         if (res) {
-          if (res.code) {
+          // Kotlin 仅在生成 dex 后记录产物，Swift 还需确认 framework 编译成功。
+          const isSuccess =
+            !!res.changed?.length && (res.type === 'kotlin' || res.code === 0)
+          if (res.code || (res.type === 'swift' && !isSuccess)) {
             //重要：该日志会被HBuilderX使用，用于识别uts插件编译是否失败，如果调整文案，需要通知HBuilderX。
             console.error(`uts插件[${pkg.id}]编译失败`)
           }
@@ -668,45 +758,57 @@ export async function compile(
             // 添加其他文件的依赖
             deps.push(...res.deps)
           }
-          let isSuccess = false
-          if (res.type === 'swift') {
-            if (res.code) {
-              errMsg = compileErrMsg(pkg.id)
-              try {
-                const stacktrace = await parseUTSSwiftPluginStacktrace({
-                  stacktrace: res.msg,
-                  sourceMapFile: resolveUTSPluginSourceMapFile(
-                    'swift',
-                    filename,
-                    inputDir,
-                    outputDir
-                  ),
-                  sourceRoot: inputDir,
-                })
-                console.log(stacktrace)
-              } catch (e) {
-                console.error(`error: ` + res.msg)
-              }
-            } else {
-              isSuccess = true
-            }
-          } else if (res.type === 'kotlin') {
-            if (res.changed.length) {
-              isSuccess = true
+          if (res.type === 'swift' && res.code) {
+            try {
+              const stacktrace = await parseUTSSwiftPluginStacktrace({
+                stacktrace: res.msg,
+                sourceMapFile: resolveUTSPluginSourceMapFile(
+                  'swift',
+                  filename,
+                  inputDir,
+                  outputDir
+                ),
+                sourceRoot: inputDir,
+              })
+              console.log(stacktrace)
+            } catch (e) {
+              console.error(`error: ` + res.msg)
             }
           }
+          if (res.type === 'kotlin' && res.code && res.msg) {
+            console.error(res.msg)
+          }
+          if (useProxyCodeV2 && res.uts_bridge) {
+            code =
+              (await genProxyCodeV2(
+                res.uts_bridge,
+                pluginDir,
+                proxyCodeOptions
+              )) ?? ''
+          }
           if (isSuccess) {
-            if (useProxyCodeV2 && hasUTSBridgeCode(res.uts_bridge)) {
-              code =
-                (await genProxyCodeV2(
-                  res.uts_bridge,
-                  pluginDir,
-                  proxyCodeOptions
-                )) ?? ''
+            if (useProxyCodeV2 && res.uts_bridge) {
               saveCachedUtssdkJs(pluginRelativeDir, cacheDir, utsPlatform, code)
             }
             // 生成缓存文件
             if (cacheDir) {
+              // 配置与成功产物一起更新，编译失败时保留原有缓存配置。
+              const configJsonFile = join(
+                outputPluginDir,
+                pkg.is_uni_modules ? 'utssdk' : '',
+                utsPlatform,
+                'config.json'
+              )
+              if (existsSync(configJsonFile)) {
+                copySync(
+                  configJsonFile,
+                  resolveConfigJsonCacheFile(
+                    pluginRelativeDir,
+                    cacheDir,
+                    utsPlatform
+                  )
+                )
+              }
               // 存储 sourcemap
               storeSourceMap(
                 utsPlatform,
@@ -732,27 +834,26 @@ export async function compile(
               warn(versionTips)
             }
           } else {
-            // 如果编译失败，应该清空已有缓存
-            if (cacheDir) {
+            errMsg = compileErrMsg(pkg.id)
+            // 强制编译可能因本地环境不完整而失败，此时保留云端下发的缓存。
+            // 后续热更新或取消清理后，仍按源码及依赖校验缓存是否可用。
+            if (cacheDir && !forceCompile) {
               clearManifestFiles(utsPlatform, pluginRelativeDir, cacheDir)
             }
           }
-          const files: string[] = []
-          if (process.env.UNI_APP_UTS_CHANGED_FILES) {
-            try {
-              files.push(...JSON.parse(process.env.UNI_APP_UTS_CHANGED_FILES))
-            } catch (e) {}
-          }
-          if (res.changed && res.changed.length) {
-            files.push(...res.changed)
-          } else {
-            if (res.type === 'kotlin') {
-              errMsg = compileErrMsg(pkg.id)
+          if (res.type === 'kotlin' && isSuccess) {
+            const files = res.changed
+            if (isAndroidVapor && androidConfigFile) {
+              files.push(normalizePath(relative(outputDir, androidConfigFile)))
             }
+            addUTSChangedFiles(files)
+          } else if (!isSuccess) {
+            // 原生编译失败时沿用空列表通知。
+            addUTSChangedFiles([])
           }
-          process.env.UNI_APP_UTS_CHANGED_FILES = JSON.stringify([
-            ...new Set(files),
-          ])
+          if (isSuccess) {
+            logUTSPluginCompile(pkg.id, 'complete')
+          }
         } else {
           errMsg = compileErrMsg(pkg.id)
         }

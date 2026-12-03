@@ -1,4 +1,4 @@
-import { normalizeStyles as normalizeStyles$1, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, ON_HIDE, ON_SHOW, parseQuery, UTSJSONObject, EventChannel, once, parseUrl, Emitter, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, ON_ERROR, removeLeadingSlash, getLen, decodedQuery, stringifyQuery, ON_TAB_ITEM_TAP, ON_UNLOAD, ON_READY, ON_PAGE_SCROLL, ON_PULL_DOWN_REFRESH, ON_REACH_BOTTOM, ON_RESIZE, ON_LAUNCH, ON_EXIT, ON_LAST_PAGE_BACK_PRESS, createUniDOMStringMap } from "@dcloudio/uni-shared";
+import { normalizeStyles as normalizeStyles$1, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, ON_HIDE, ON_SHOW, parseQuery, EventChannel, once, parseUrl, Emitter, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, ON_ERROR, removeLeadingSlash, getLen, decodedQuery, stringifyQuery, ON_TAB_ITEM_TAP, ON_UNLOAD, ON_READY, ON_PAGE_SCROLL, ON_PULL_DOWN_REFRESH, ON_REACH_BOTTOM, ON_RESIZE, ON_LAUNCH, ON_EXIT, ON_LAST_PAGE_BACK_PRESS, createUniDOMStringMap } from "@dcloudio/uni-shared";
 import { extend, isString, isPlainObject, isFunction, isArray, isPromise, hasOwn, remove, invokeArrayFns as invokeArrayFns$1, capitalize, toTypeString, toRawType } from "@vue/shared";
 import { createMountPage, unmountPage, ref, getCurrentGenericInstance, injectHook, markRaw, defineComponent, getCurrentInstance, onMounted, camelize, createVNode, renderSlot } from "vue";
 function get$pageByPage(page) {
@@ -799,7 +799,7 @@ function initLaunchOptions(_ref2) {
     appLink
   });
   {
-    launchOptions$1.query = new UTSJSONObject(launchOptions$1.query);
+    launchOptions$1.query = new globalThis.UTSJSONObject(launchOptions$1.query);
   }
   extend(enterOptions$1, launchOptions$1);
   return enterOptions$1;
@@ -965,7 +965,7 @@ function setupXPage(instance, pageInstance, pageVm, pageId, pagePath) {
   Object.defineProperty(uniPage, "options", {
     get: function() {
       if (!scriptLang || scriptLang === "uts") {
-        return new UTSJSONObject(pageVm.$basePage.options);
+        return new globalThis.UTSJSONObject(pageVm.$basePage.options);
       }
       return pageVm.$basePage.options;
     }
@@ -1340,7 +1340,7 @@ class EventBus {
     this.$emitter.emit(name, ...args);
   }
 }
-var eventBus = new EventBus();
+var eventBus = /* @__PURE__ */ new EventBus();
 var $on = /* @__PURE__ */ defineSyncApi(API_ON, (name, callback) => {
   var id2 = eventBus.on(name, callback);
   {
@@ -1404,71 +1404,71 @@ var eventTransport = /* @__PURE__ */ new Emitter();
 var activeBeforeAppRouteContext;
 var MAX_APP_ROUTE_REWRITE_COUNT = 100;
 var APP_ROUTE_ERROR_CODE = 4;
+var onAppRoute = /* @__PURE__ */ defineOnApi(API_ON_APP_ROUTE, () => {
+}, {
+  eventTransport
+});
+var offAppRoute = /* @__PURE__ */ defineOffApi(API_OFF_APP_ROUTE, () => {
+}, {
+  allowClearAll: true,
+  eventTransport
+});
+var onBeforeAppRoute = /* @__PURE__ */ defineOnApi(API_ON_BEFORE_APP_ROUTE, () => {
+}, {
+  eventTransport
+});
+var offBeforeAppRoute = /* @__PURE__ */ defineOffApi(API_OFF_BEFORE_APP_ROUTE, () => {
+}, {
+  allowClearAll: true,
+  eventTransport
+});
+var rewriteRoute = /* @__PURE__ */ defineAsyncApi(API_REWRITE_ROUTE, (_ref, _ref2) => {
+  var {
+    url,
+    preserveQuery
+  } = _ref;
+  var {
+    resolve,
+    reject
+  } = _ref2;
+  var rejectRewriteRoute = (errMsg) => reject(errMsg, {
+    errCode: APP_ROUTE_ERROR_CODE
+  });
+  var context = activeBeforeAppRouteContext;
+  if (!context) {
+    rejectRewriteRoute("rewriteRoute is only allowed in a onBeforeAppRoute callback");
+    return;
+  }
+  if (context.event.openType === "navigateBack") {
+    rejectRewriteRoute('a "navigateBack" event is not allowed to be rewritten');
+    return;
+  }
+  if (context.rewrite) {
+    rejectRewriteRoute('rewriteRoute can only be called once in a route event, this page has been rewritten to "'.concat(context.rewrite.path, '"'));
+    return;
+  }
+  if ((context.rewriteCount || 0) >= MAX_APP_ROUTE_REWRITE_COUNT) {
+    rejectRewriteRoute("rewriteRoute exceeded the maximum rewrite count of ".concat(MAX_APP_ROUTE_REWRITE_COUNT));
+    return;
+  }
+  if (!context.normalizeRewriteRoute) {
+    rejectRewriteRoute("not supported");
+    return;
+  }
+  var rewrite = context.normalizeRewriteRoute({
+    url,
+    preserveQuery
+  }, context.event);
+  if (typeof rewrite === "string") {
+    rejectRewriteRoute(rewrite);
+    return;
+  }
+  context.rewrite = rewrite;
+  resolve();
+});
 function createAppRouteRuntime() {
   var options = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
   var routeEventId = 0;
-  var onAppRoute2 = /* @__PURE__ */ defineOnApi(API_ON_APP_ROUTE, () => {
-  }, {
-    eventTransport
-  });
-  var offAppRoute2 = /* @__PURE__ */ defineOffApi(API_OFF_APP_ROUTE, () => {
-  }, {
-    allowClearAll: true,
-    eventTransport
-  });
-  var onBeforeAppRoute2 = /* @__PURE__ */ defineOnApi(API_ON_BEFORE_APP_ROUTE, () => {
-  }, {
-    eventTransport
-  });
-  var offBeforeAppRoute2 = /* @__PURE__ */ defineOffApi(API_OFF_BEFORE_APP_ROUTE, () => {
-  }, {
-    allowClearAll: true,
-    eventTransport
-  });
-  var rewriteRoute2 = /* @__PURE__ */ defineAsyncApi(API_REWRITE_ROUTE, (_ref, _ref2) => {
-    var {
-      url,
-      preserveQuery
-    } = _ref;
-    var {
-      resolve,
-      reject
-    } = _ref2;
-    var rejectRewriteRoute = (errMsg) => reject(errMsg, {
-      errCode: APP_ROUTE_ERROR_CODE
-    });
-    var context = activeBeforeAppRouteContext;
-    if (!context) {
-      rejectRewriteRoute("rewriteRoute is only allowed in a onBeforeAppRoute callback");
-      return;
-    }
-    if (context.event.openType === "navigateBack") {
-      rejectRewriteRoute('a "navigateBack" event is not allowed to be rewritten');
-      return;
-    }
-    if (context.rewrite) {
-      rejectRewriteRoute('rewriteRoute can only be called once in a route event, this page has been rewritten to "'.concat(context.rewrite.path, '"'));
-      return;
-    }
-    if ((context.rewriteCount || 0) >= MAX_APP_ROUTE_REWRITE_COUNT) {
-      rejectRewriteRoute("rewriteRoute exceeded the maximum rewrite count of ".concat(MAX_APP_ROUTE_REWRITE_COUNT));
-      return;
-    }
-    if (!context.normalizeRewriteRoute) {
-      rejectRewriteRoute("not supported");
-      return;
-    }
-    var rewrite = context.normalizeRewriteRoute({
-      url,
-      preserveQuery
-    }, context.event);
-    if (typeof rewrite === "string") {
-      rejectRewriteRoute(rewrite);
-      return;
-    }
-    context.rewrite = rewrite;
-    resolve();
-  });
   function createAppRouteContext2(event) {
     var _event$timeStamp, _event$routeEventId;
     var timeStamp = (_event$timeStamp = event.timeStamp) !== null && _event$timeStamp !== void 0 ? _event$timeStamp : Date.now();
@@ -1521,11 +1521,6 @@ function createAppRouteRuntime() {
     }
   }
   return {
-    onAppRoute: onAppRoute2,
-    offAppRoute: offAppRoute2,
-    onBeforeAppRoute: onBeforeAppRoute2,
-    offBeforeAppRoute: offBeforeAppRoute2,
-    rewriteRoute: rewriteRoute2,
     createAppRouteContext: createAppRouteContext2,
     dispatchBeforeAppRoute: dispatchBeforeAppRoute2,
     dispatchAppRoute: dispatchAppRoute2
@@ -1920,11 +1915,6 @@ function normalizeRewriteRoute(_ref, event) {
 var appRouteRuntime = createAppRouteRuntime({
   normalizeRewriteRoute
 });
-var onAppRoute = appRouteRuntime.onAppRoute;
-var offAppRoute = appRouteRuntime.offAppRoute;
-var onBeforeAppRoute = appRouteRuntime.onBeforeAppRoute;
-var offBeforeAppRoute = appRouteRuntime.offBeforeAppRoute;
-var rewriteRoute = appRouteRuntime.rewriteRoute;
 function createAppRouteContext(path, query, openType) {
   var notFound = arguments.length > 3 && arguments[3] !== void 0 ? arguments[3] : false;
   return appRouteRuntime.createAppRouteContext({
@@ -2242,7 +2232,7 @@ var onThemeChange = function(themeMode) {
       var routeOptions = initRouteOptions(basePage.path, "");
       routeOptions.meta.isQuit = basePage.meta.isQuit;
       var style = parsePageStyle(routeOptions);
-      page.$page.setPageStyle(new UTSJSONObject(style));
+      page.$page.setPageStyle(new globalThis.UTSJSONObject(style));
     });
   };
   handlePage();
@@ -3902,7 +3892,9 @@ var setTabBarStyle = /* @__PURE__ */ defineAsyncApi(API_SET_TAB_BAR_STYLE, (opti
     }
     style.set("midButton", midButton);
   }
-  fixBorderStyle(style);
+  if (options.borderStyle != null || options.borderColor != null) {
+    fixBorderStyle(style);
+  }
   tabBar.setTabBarStyle(style);
   resolve();
 }, SetTabBarStyleProtocol, SetTabBarStyleOptions);
@@ -3998,13 +3990,6 @@ var setNavigationBarTitle = /* @__PURE__ */ defineAsyncApi(API_SET_NAVIGATION_BA
   var appPage = page.$nativePage;
   appPage.updateStyle(/* @__PURE__ */ new Map([["navigationBarTitleText", options.title]]));
   resolve();
-});
-var getElementById = /* @__PURE__ */ defineSyncApi("getElementById", (id2) => {
-  var page = getCurrentPage();
-  if (page == null) {
-    return null;
-  }
-  return page.getElementById(id2);
 });
 function isVueComponent(comp) {
   var has$instance = typeof comp.$ === "object";
@@ -4265,6 +4250,13 @@ var createSelectorQuery = function() {
   var instance = getCurrentPage().vm;
   return new SelectorQueryImpl(instance);
 };
+var getElementById = /* @__PURE__ */ defineSyncApi("getElementById", (id2) => {
+  var page = getCurrentPage();
+  if (page == null) {
+    return null;
+  }
+  return page.getElementById(id2);
+});
 class CanvasContextImpl {
   constructor(element) {
     this._element = element;

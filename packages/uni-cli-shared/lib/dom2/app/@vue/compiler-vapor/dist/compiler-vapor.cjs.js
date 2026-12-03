@@ -1,5 +1,5 @@
 /**
-  * @vue/compiler-vapor v3.6.0-rc.14
+  * @vue/compiler-vapor v3.6.0-rc.17
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -173,7 +173,7 @@ function wrapTemplate(node, dirs) {
 	const reserved = [];
 	const pass = [];
 	node.props.forEach((prop) => {
-		if (prop.type === 7 && (dirs.includes(prop.name) || prop.name === "bind" && prop.arg && prop.arg.type === 4 && prop.arg.content === "key" && dirs.includes("key"))) {
+		if (prop.type === 7 && (dirs.includes(prop.name) || prop.name === "bind" && (0, _vue_compiler_dom.isStaticArgOf)(prop.arg, "key") && dirs.includes("key"))) {
 			reserved.push(prop);
 			if (prop.name === "bind" && node.tagType === 2) pass.push(prop);
 		} else pass.push(prop);
@@ -193,7 +193,7 @@ const TEXT_NODE_PLACEHOLDER = "__vapor_dom2_text_node_placeholder__";
 //#region packages/compiler-vapor/src/utils.ts
 const findProp$1 = _vue_compiler_dom.findProp;
 /** find directive */
-const findDir$5 = _vue_compiler_dom.findDir;
+const findDir$6 = _vue_compiler_dom.findDir;
 function propToExpression(prop) {
 	return prop.type === 6 ? prop.value ? (0, _vue_compiler_dom.createSimpleExpression)(prop.value.content, true, prop.value.loc) : EMPTY_EXPRESSION : prop.exp;
 }
@@ -220,10 +220,13 @@ function resolveExpression(exp, isComponent) {
 }
 function parseStaticAttrBooleanExpression(exp) {
 	try {
-		const result = exp.isStatic ? exp.content : new Function(`return ${exp.content}`)();
+		const result = exp.isStatic ? exp.content : evaluateExpression(exp.content);
 		return (0, _vue_shared.includeBooleanAttr)(result);
 	} catch (e) {}
 	return null;
+}
+function evaluateExpression(expression) {
+	return new Function(`return (${expression})`)();
 }
 function getLiteralExpressionValue(exp, excludeNumber) {
 	if (exp.ast) {
@@ -285,7 +288,7 @@ function getBlockShape(block) {
 	const { node } = block;
 	if (node.type !== 1) return 1;
 	const child = node.children.length === 1 ? node.children[0] : void 0;
-	return child && child.type === 1 && !findDir$5(child, "if") ? 1 : 2;
+	return child && child.type === 1 && !findDir$6(child, "if") ? 1 : 2;
 }
 /** the number of `v-if` / `v-else-if` nodes in the chain starting at `head` */
 function getIfChainLength(head) {
@@ -357,6 +360,7 @@ var TransformContext = class TransformContext {
 			this.isLastEffectiveChild = isLastEffectiveChild;
 			this.isOnRightmostPath = parent.isOnRightmostPath && isLastEffectiveChild;
 			this.isSingleRoot = parent.isSingleRootChild(childInfo);
+			this.hasCommentSibling = this.isSingleRoot && (parent.hasCommentSibling || parent.node.type === 0 && hasCommentRootChild(parent.node.children));
 			this.isSlotRoot = parent.isSlotRootChild(childInfo);
 		} else {
 			this.root = this;
@@ -377,6 +381,7 @@ var TransformContext = class TransformContext {
 			this.isLastEffectiveChild = true;
 			this.isOnRightmostPath = true;
 			this.isSingleRoot = false;
+			this.hasCommentSibling = false;
 			this.isSlotRoot = false;
 		}
 		this.template = "";
@@ -619,6 +624,9 @@ function hasSingleRootChild(children) {
 		} else if (!hasEncounteredIf || !isElseChild(child)) isSingleIfBlock = false;
 	}
 	return nonCommentChildren === 1 || isSingleIfBlock;
+}
+function hasCommentRootChild(children) {
+	return children[0].type === 3 || children[children.length - 1].type === 3;
 }
 function isComponentChild(child) {
 	return child.type === 1 && child.tagType === 1;
@@ -961,15 +969,24 @@ function genExpression(node, context, assignment, asParams = false) {
 	const target = assignment ? (0, _vue_compiler_dom.unwrapTSNode)(ast) : void 0;
 	const isMemberTarget = (target === null || target === void 0 ? void 0 : target.type) === "MemberExpression" || (target === null || target === void 0 ? void 0 : target.type) === "OptionalMemberExpression";
 	const ids = [];
+	let localParams;
 	const parentStackMap = /* @__PURE__ */ new Map();
 	const parentStack = [];
-	(0, _vue_compiler_dom.walkIdentifiers)(ast, (id, _, __, isReference, isLocal) => {
+	const knownIds = Object.create(null);
+	let localsMap;
+	(0, _vue_compiler_dom.walkIdentifiers)(ast, (id, parent, __, isReference, isLocal) => {
 		if (isLocal) {
 			if (!id.typeAnnotation && !id.optional) return;
+			(localParams || (localParams = /* @__PURE__ */ new Set())).add(id);
 		} else if (!isReference) return;
 		ids.push(id);
 		parentStackMap.set(id, parentStack.slice());
-	}, asParams, parentStack);
+		if (inline && parent && parent.type === "AssignmentExpression" && parent.left === id) {
+			const locals = {};
+			for (const name in knownIds) locals[name] = null;
+			(localsMap || (localsMap = /* @__PURE__ */ new Map())).set(id, locals);
+		}
+	}, asParams, parentStack, knownIds);
 	if (ids.length) {
 		const [frag, push] = buildCodeFragment();
 		let lastEnd = 0;
@@ -988,11 +1005,17 @@ function genExpression(node, context, assignment, asParams = false) {
 			if (start < lastEnd) return;
 			const leadingText = content.slice(lastEnd, start);
 			if (leadingText.length) push([leadingText, -3]);
-			push(genIdentifier(asParams ? id.name : source, context, {
+			const idLoc = {
 				start: (0, _vue_compiler_dom.advancePositionWithClone)(node.loc.start, source, start),
 				end: (0, _vue_compiler_dom.advancePositionWithClone)(node.loc.start, source, end),
 				source
-			}, isMemberTarget ? void 0 : assignment, id, parent, parentStack, node));
+			};
+			if (localParams === null || localParams === void 0 ? void 0 : localParams.has(id)) push([
+				id.name,
+				-2,
+				idLoc
+			]);
+			else push(genIdentifier(asParams ? id.name : source, context, idLoc, isMemberTarget ? void 0 : assignment, id, parent, parentStack, node, localsMap && localsMap.get(id)));
 			lastEnd = end;
 		});
 		if (lastEnd < content.length) push([content.slice(lastEnd), -3]);
@@ -1010,7 +1033,7 @@ function genExpression(node, context, assignment, asParams = false) {
 		loc
 	]];
 }
-function genIdentifier(raw, context, loc, assignment, id, parent, parentStack, sourceNode) {
+function genIdentifier(raw, context, loc, assignment, id, parent, parentStack, sourceNode, locals) {
 	const { options, helper, identifiers } = context;
 	const { inline, bindingMetadata } = options;
 	let name = raw;
@@ -1062,7 +1085,7 @@ function genIdentifier(raw, context, loc, assignment, id, parent, parentStack, s
 				return [
 					prefix,
 					`${helper("isRef")}(${raw}) ? ${raw}.value ${operator} `,
-					genExpression(rightExp, context),
+					context.withId(() => genExpression(rightExp, context), locals),
 					` : `,
 					[
 						raw,
@@ -1820,7 +1843,7 @@ function genAliasParams(value, key, index, context) {
 		", "
 	], value ? genExpression(value, context, void 0, true) : key || index ? "_" : void 0, key ? genExpression(key, context, void 0, true) : index ? "__" : void 0, index && genExpression(index, context, void 0, true));
 }
-function parseValueDestructure(value, context) {
+function parseValueDestructure(value, context, inlineDefaults = false) {
 	const map = /* @__PURE__ */ new Map();
 	if (value) {
 		const rawValue = value.content;
@@ -1861,8 +1884,12 @@ function parseValueDestructure(value, context) {
 						}
 						if (child.type === "AssignmentPattern" && (parent.type === "ObjectProperty" || parent.type === "ArrayPattern" || parent.type === "ArrowFunctionExpression")) {
 							isDynamic = true;
-							const helper = isDom2 ? context.helper("getSharedDataDefaultValue") : context.helper("getDefaultValue");
 							const rawDefault = rawValue.slice(child.right.start - 1, child.right.end - 1);
+							if (inlineDefaults) {
+								steps.push({ defaultValue: rawDefault });
+								continue;
+							}
+							const helper = isDom2 ? context.helper("getSharedDataDefaultValue") : context.helper("getDefaultValue");
 							steps.push({
 								helper,
 								args: isDom2 ? rawDefault : `() => (${rawDefault})`
@@ -1885,6 +1912,7 @@ function buildDestructureIdMap(idToPathMap, baseAccessor, plugins) {
 		let path = baseAccessor;
 		if (pathInfo) {
 			for (const step of pathInfo.steps) if (typeof step === "string") path += step;
+			else if ("defaultValue" in step) path = `((getDefault, value = getDefault()) => value)(() => (${step.defaultValue}), ${path})`;
 			else {
 				idMap[step.helper] = null;
 				path = `${step.helper}(${path}, ${step.args})`;
@@ -2516,7 +2544,8 @@ function genCreateComponent(operation, context) {
 	const slotDeclarations = [];
 	const rawSlots = genRawSlots(slots, context, slotDeclarations);
 	const [ids, handlers] = processInlineHandlers(props, context);
-	const rawProps = context.withId(() => genRawProps(props, context, true), ids);
+	const modelHandlers = [];
+	const rawProps = context.withId(() => genRawProps(props, context, true, modelHandlers), ids);
 	const inlineHandlers = handlers.reduce((acc, { name, value }) => {
 		const handler = genEventHandler(context, [value]);
 		return [
@@ -2529,13 +2558,14 @@ function genCreateComponent(operation, context) {
 	return [
 		NEWLINE,
 		inlineHandlers,
+		modelHandlers,
 		slotDeclarations.length ? genMulti([
 			"let ",
 			NEWLINE,
 			", "
 		], ...slotDeclarations) : [],
 		`const n${operation.id} = `,
-		genCall(isRuntimeDynamicComponent ? helper("createDynamicComponent") : operation.useCreateElement ? helper("createPlainElement") : useAssetComponentHelper ? helper("createAssetComponent") : operation.asset ? helper("createComponentWithFallback") : helper("createComponent"), tag, rawProps, rawSlots, isRuntimeDynamicComponent ? dynamicComponentFlags : root && (root === true ? "true" : genFlags(root, ["SLOT"])), isRuntimeDynamicComponent ? operation.key && [
+		genCall(isRuntimeDynamicComponent ? helper("createDynamicComponent") : operation.useCreateElement ? helper("createPlainElement") : useAssetComponentHelper ? helper("createAssetComponent") : operation.asset ? helper("createComponentWithFallback") : helper("createComponent"), tag, rawProps, rawSlots, isRuntimeDynamicComponent ? dynamicComponentFlags : root && (root === true ? "true" : genFlags(root, [root === 2 ? "SLOT" : "WITH_COMMENTS"])), isRuntimeDynamicComponent ? operation.key && [
 			"() => (",
 			genExpression(operation.key, context),
 			")"
@@ -2544,7 +2574,7 @@ function genCreateComponent(operation, context) {
 	function genTag() {
 		if (operation.useCreateElement) return JSON.stringify(operation.tag);
 		else if (operation.dynamic) {
-			if (operation.dynamic.isStatic) return genCall(helper("resolveDynamicComponent"), genExpression(operation.dynamic, context));
+			if (operation.dynamic.isStatic) return genCall(helper("resolveOwnerComponent"), genExpression(operation.dynamic, context));
 			else return [
 				"() => (",
 				genExpression(operation.dynamic, context),
@@ -2573,6 +2603,9 @@ function genDynamicComponentFlags(root, once, slotRoot, nsOrExtra, ns) {
 	if (root === true) {
 		flags |= 1;
 		names.push("SINGLE_ROOT");
+	} else if (root === 3) {
+		flags |= 64;
+		names.push("SINGLE_ROOT_WITH_COMMENTS");
 	} else if (root) {
 		flags |= 32;
 		names.push("SLOT_SINGLE_ROOT");
@@ -2620,14 +2653,14 @@ function processInlineHandlers(props, context) {
 	}
 	return [ids, handlers];
 }
-function genRawProps(props, context, directStaticLiteralProps = false) {
+function genRawProps(props, context, directStaticLiteralProps = false, modelHandlers) {
 	const staticProps = props[0];
 	if ((0, _vue_shared.isArray)(staticProps)) {
 		if (!staticProps.length && props.length === 1) return;
-		return genStaticProps(staticProps, context, genDynamicProps(props.slice(1), context, directStaticLiteralProps), directStaticLiteralProps);
-	} else if (props.length) return genStaticProps([], context, genDynamicProps(props, context, directStaticLiteralProps), directStaticLiteralProps);
+		return genStaticProps(staticProps, context, genDynamicProps(props.slice(1), context, directStaticLiteralProps, modelHandlers), directStaticLiteralProps, modelHandlers);
+	} else if (props.length) return genStaticProps([], context, genDynamicProps(props, context, directStaticLiteralProps, modelHandlers), directStaticLiteralProps);
 }
-function genStaticProps(props, context, dynamicProps, directStaticLiteralProps = false) {
+function genStaticProps(props, context, dynamicProps, directStaticLiteralProps = false, modelHandlers) {
 	const args = [];
 	const handlerGroups = createHandlerGroups(args, "() => ", DELIMITERS_ARRAY_NEWLINE);
 	for (const prop of props) {
@@ -2658,9 +2691,16 @@ function genStaticProps(props, context, dynamicProps, directStaticLiteralProps =
 		args.push(genProp(prop, context, true, true, directStaticLiteralProps && isDirectStaticLiteralProp(prop, context)));
 		if (prop.model) {
 			if (prop.key.isStatic) {
-				const keyName = `onUpdate:${(0, _vue_shared.camelize)(prop.key.content)}`;
+				const name = (0, _vue_shared.camelize)(prop.key.content);
+				const keyName = `onUpdate:${name}`;
 				const keyFrag = [JSON.stringify(keyName)];
-				handlerGroups.add(keyName, keyFrag, genModelHandler(prop.values[0], context));
+				let handler = genModelHandler(prop.values[0], context);
+				if (modelHandlers) {
+					const handlerName = getUniqueHandlerName(context, `_on_update_${name}`);
+					modelHandlers.push(`const ${handlerName} = `, handler, NEWLINE);
+					handler = [handlerName];
+				}
+				handlerGroups.add(keyName, keyFrag, handler);
 			} else {
 				const keyFrag = [
 					"[\"onUpdate:\" + ",
@@ -2689,13 +2729,13 @@ function genStaticProps(props, context, dynamicProps, directStaticLiteralProps =
 	if (dynamicProps) args.push([`$: `, dynamicProps]);
 	return genMulti(args.length > 1 ? DELIMITERS_OBJECT_NEWLINE : DELIMITERS_OBJECT, ...args);
 }
-function genDynamicProps(props, context, directStaticLiteralProps = false) {
+function genDynamicProps(props, context, directStaticLiteralProps = false, modelHandlers) {
 	const { helper } = context;
 	const frags = [];
 	for (const p of props) {
 		let expr;
 		if ((0, _vue_shared.isArray)(p)) {
-			if (p.length) frags.push(genStaticProps(p, context, void 0, directStaticLiteralProps));
+			if (p.length) frags.push(genStaticProps(p, context, void 0, directStaticLiteralProps, modelHandlers));
 			continue;
 		} else if (p.kind === 1) {
 			if (p.model) {
@@ -3405,39 +3445,33 @@ function genBlockContent(block, context, root, genEffectsExtraFrag, skippedEffec
 	}
 }
 function markSlotRootOperations(block, context) {
-	return markSlotRootOperationsImpl(block, context, true);
-}
-function markSlotRootOperationsForDom2(block, context) {
-	markSlotRootOperationsImpl(block, context, false);
-}
-function markSlotRootOperationsImpl(block, context, respectStableRoot) {
 	const roots = getReturnedDynamics(block);
-	if (respectStableRoot && hasStableSlotRoots(roots, context)) return true;
+	if (hasStableSlotRoots(roots, context)) return true;
 	for (let i = 0; i < roots.length; i++) {
 		const child = roots[i];
 		const operation = child && child.operation;
 		if (!operation) continue;
-		if (operation.type === 15) markSlotRootIf(operation, context, respectStableRoot);
-		else if (operation.type === 16) markSlotRootFor(operation, context, respectStableRoot);
+		if (operation.type === 15) markSlotRootIf(operation, context);
+		else if (operation.type === 16) markSlotRootFor(operation, context);
 		else if (operation.type === 17) {
 			operation.slotRoot = true;
-			markSlotRootOperationsImpl(operation.block, context, respectStableRoot);
+			markSlotRootOperations(operation.block, context);
 		} else if (operation.type === 12) markSlotRootComponent(operation);
 		else if (operation.type === 13) operation.flags |= 4;
 	}
 	return false;
 }
-function markSlotRootIf(operation, context, respectStableRoot) {
+function markSlotRootIf(operation, context) {
 	if (!operation.once) operation.slotRoot = true;
-	markSlotRootOperationsImpl(operation.positive, context, respectStableRoot);
+	markSlotRootOperations(operation.positive, context);
 	const negative = operation.negative;
 	if (!negative) return;
-	if (negative.type === 15) markSlotRootIf(negative, context, respectStableRoot);
-	else markSlotRootOperationsImpl(negative, context, respectStableRoot);
+	if (negative.type === 15) markSlotRootIf(negative, context);
+	else markSlotRootOperations(negative, context);
 }
-function markSlotRootFor(operation, context, respectStableRoot) {
+function markSlotRootFor(operation, context) {
 	if (!operation.once) operation.slotRoot = true;
-	markSlotRootOperationsImpl(operation.render, context, respectStableRoot);
+	markSlotRootOperations(operation.render, context);
 }
 function markSlotRootComponent(operation) {
 	if (!operation.once && operation.dynamic && !operation.dynamic.isStatic) operation.slotRoot = true;
@@ -3855,14 +3889,14 @@ const transformVBind = (dir, node, context) => {
 		exp = (0, _vue_compiler_dom.createSimpleExpression)("", true, loc);
 	}
 	if (node.tagType !== 2) arg = resolveExpression(arg);
-	const excludeNumber = node.tagType === 1 || node.tagType === 2 || !!context.options.isCustomElement(node.tag) || modifiersString.includes("prop") || !arg.isStatic || (0, _vue_shared.isSpecialBooleanAttr)(arg.content) || isCheckboxValueProp(node, arg.content) || !!context.options.platform && arg.isStatic && arg.content.length > 5 && arg.content.startsWith("data-") || !modifiersString.includes("attr") && (isFoldableBooleanAttr(arg.content) || isModelValueProp(node, arg.content));
-	exp = resolveExpression(exp, excludeNumber);
-	if (arg.isStatic && isReservedProp(arg.content) && !(arg.content === "key" && node.tagType === 2)) return;
 	let camel = false;
 	if (modifiersString.includes("camel")) {
 		if (arg.isStatic) arg = (0, _vue_shared.extend)({}, arg, { content: (0, _vue_shared.camelize)(arg.content) });
 		else camel = true;
 	}
+	const excludeNumber = node.tagType === 1 || node.tagType === 2 || !!context.options.isCustomElement(node.tag) || modifiersString.includes("prop") || !arg.isStatic || (0, _vue_shared.isSpecialBooleanAttr)(arg.content) || isCheckboxValueProp(node, arg.content) || !!context.options.platform && arg.isStatic && arg.content.length > 5 && arg.content.startsWith("data-") || !modifiersString.includes("attr") && (isFoldableBooleanAttr(arg.content) || isModelValueProp(node, arg.content) || isRuntimeOnlyProp(node, arg.content));
+	exp = resolveExpression(exp, excludeNumber);
+	if (arg.isStatic && isReservedProp(arg.content) && !(arg.content === "key" && node.tagType === 2)) return;
 	return {
 		key: arg,
 		value: exp,
@@ -3875,7 +3909,7 @@ const transformVBind = (dir, node, context) => {
 //#region packages/compiler-vapor/src/transforms/transformKey.ts
 const dynamicComponentKeys = /* @__PURE__ */ new WeakMap();
 const transformKey = (node, context) => {
-	if (node.type !== 1 || context.inVOnce || findDir$5(node, "for") || node.tagType === 3 && findDir$5(node, /^(if|else-if|else|slot)$/, true)) return;
+	if (node.type !== 1 || context.inVOnce || findDir$6(node, "for") || node.tagType === 3 && findDir$6(node, /^(if|else-if|else|slot)$/, true)) return;
 	if (isComponentTag(node.tag) && findProp$1(node, "is", true, true)) {
 		const prop = findProp$1(node, "key", false, true);
 		if (prop) dynamicComponentKeys.set(node, prop.type === 6 ? (0, _vue_compiler_dom.createSimpleExpression)(prop.value ? prop.value.content : "", true) : prop.exp || normalizeBindShorthand(prop.arg, context));
@@ -3982,9 +4016,11 @@ function isCheckboxValueProp(node, key) {
 *   only takes effect as a dom property - which is where vdom sends it too,
 *   see `shouldSetAsProp`
 * - `true-value` / `false-value`, see `isCheckboxValueProp`
+* - camelCase dom properties like `defaultValue`, which the parser would
+*   lowercase into a dead attribute outside svg (but not `tabIndex`)
 */
 function isRuntimeOnlyProp(node, key) {
-	return key === "innerHTML" || key === "textContent" || key === "value" && (node.tag === "textarea" || node.tag === "select") || isCheckboxValueProp(node, key);
+	return key === "innerHTML" || key === "textContent" || key === "value" && (node.tag === "textarea" || node.tag === "select") || isCheckboxValueProp(node, key) || node.ns !== 1 && /^[a-z]+[A-Z]/.test(key) && !(0, _vue_shared.isKnownHtmlAttr)(key.toLowerCase());
 }
 /**
 * Props `v-model` reads back off the element as raw values (`_value`,
@@ -3994,8 +4030,8 @@ function isRuntimeOnlyProp(node, key) {
 *
 * Deliberately wider than `isRuntimeOnlyProp`: a literal `<input value="1">`
 * belongs in the template string, only the type of a *bound* number has to
-* survive. So this one is consulted by `v-bind`, that one by
-* `transformNativeElement`.
+* survive. So `v-bind` consults both, `transformNativeElement` only that
+* one.
 */
 function isModelValueProp(node, key) {
 	const { tag } = node;
@@ -4031,7 +4067,7 @@ const transformElement = (node, context) => {
 		const staticKey = dynamicComponentKeys.has(node) ? void 0 : resolveStaticKey(node, context, isComponent);
 		const propsResult = buildProps(node, context, isComponent, isDynamicComponent, getEffectOrder);
 		const singleRoot = context.isSingleRoot;
-		if (isComponent) transformComponentElement(node, propsResult, staticKey, singleRoot || context.isSlotRoot && !useCreateElement && 2, context, isDynamicComponent, useCreateElement);
+		if (isComponent) transformComponentElement(node, propsResult, staticKey, context.hasCommentSibling ? 3 : singleRoot || context.isSlotRoot && !useCreateElement && 2, context, isDynamicComponent, useCreateElement);
 		else transformNativeElement(node, propsResult, staticKey, singleRoot, context, getEffectOrder, context.root === context.effectiveParent || canOmitEndTag(node, context), getOperationIndex);
 		if (parentSlots) context.slots = parentSlots;
 	};
@@ -4091,6 +4127,18 @@ function transformComponentElement(node, propsResult, staticKey, root, context, 
 			if (builtInTag) {
 				tag = builtInTag;
 				asset = false;
+			}
+			if (builtInTag === "VaporKeepAlive") {
+				const slots = context.slots.find((slots) => slots.slotType === 0);
+				const block = slots && slots.slots.default;
+				if (block && block.returns.length > 1) {
+					const { children } = node;
+					context.options.onError((0, _vue_compiler_dom.createCompilerError)(47, {
+						start: children[0].loc.start,
+						end: children[children.length - 1].loc.end,
+						source: ""
+					}));
+				}
 			}
 			let slotScopeNamespace;
 			const dotIndex = tag.indexOf(".");
@@ -4190,9 +4238,9 @@ function resolveSlotScopeReference(name, context) {
 		while (parent) {
 			const { node } = parent;
 			if (node.type === 1) {
-				const slot = findDir$5(node, "slot");
+				const slot = findDir$6(node, "slot");
 				if (slot && hasScopeBinding(reference, slot.exp)) return reference;
-				const vFor = findDir$5(node, "for");
+				const vFor = findDir$6(node, "for");
 				const aliases = vFor && vFor.forParseResult;
 				if (aliases && [
 					aliases.value,
@@ -4597,7 +4645,7 @@ function buildProps(node, context, isComponent, isDynamicComponent, getEffectOrd
 	const dynamicArgs = [];
 	const dynamicExpr = [];
 	let results = [];
-	const deferListeners = !isComponent && !!findDir$5(node, "model") && props.some((prop) => prop.type === 7 && prop.name === "on" && !prop.arg) && mergesListeners(node, context) && props.every((prop) => {
+	const deferListeners = !isComponent && !!findDir$6(node, "model") && props.some((prop) => prop.type === 7 && prop.name === "on" && !prop.arg) && mergesListeners(node, context) && props.every((prop) => {
 		if (prop.type !== 7 || prop.name !== "bind") return true;
 		if (prop.arg) return prop.arg.type === 4 && prop.arg.isStatic;
 		if (!prop.exp) return false;
@@ -5613,7 +5661,6 @@ function processIf(node, dir, context) {
 		dir.exp = (0, _vue_compiler_dom.createSimpleExpression)(`true`, false, loc);
 	}
 	context.dynamic.flags |= 2;
-	const forceMultiRoot = shouldForceMultiRoot(context);
 	const allowNoScope = context.block === context.root.block;
 	if (dir.name === "if") {
 		const id = context.reference();
@@ -5626,7 +5673,7 @@ function processIf(node, dir, context) {
 				node,
 				id,
 				...context.effectBoundary(),
-				blockShape: encodeIfBlockShape(branch, forceMultiRoot, void 0, allowNoScope),
+				blockShape: encodeIfBlockShape(branch, void 0, allowNoScope),
 				condition: dir.exp,
 				positive: branch,
 				index: context.root.nextIfIndex(),
@@ -5674,8 +5721,8 @@ function processIf(node, dir, context) {
 		lastIfNode.negative = negative;
 		return () => {
 			onExit();
-			if (negative.type === 15) negative.blockShape = encodeIfBlockShape(negative.positive, forceMultiRoot, void 0, allowNoScope);
-			lastIfNode.blockShape = encodeIfBlockShape(lastIfNode.positive, forceMultiRoot, negative, allowNoScope, context.options.platform ? forceMultiRoot ? 2 : 1 : 3);
+			if (negative.type === 15) negative.blockShape = encodeIfBlockShape(negative.positive, void 0, allowNoScope);
+			lastIfNode.blockShape = encodeIfBlockShape(lastIfNode.positive, negative, allowNoScope, context.options.platform ? 1 : 3);
 		};
 	}
 }
@@ -5690,8 +5737,7 @@ function createIfBranch(node, context) {
 	context.reference();
 	return [branch, exitBlock];
 }
-function encodeIfBlockShape(positive, forceMultiRoot = false, negative, allowNoScope = true, elseIfShape = 3) {
-	if (forceMultiRoot) return 2 | (negative && negative.type === 15 ? elseIfShape : 2) << 2;
+function encodeIfBlockShape(positive, negative, allowNoScope = true, elseIfShape = 3) {
 	const positiveNoScope = allowNoScope && canSkipIfBranchScope(positive);
 	const negativeNoScope = allowNoScope && negative && negative.type !== 15 && canSkipIfBranchScope(negative);
 	return getBlockShape(positive) | getNegativeIfBranchShape(negative, elseIfShape) << 2 | (positiveNoScope ? 32 : 0) | (negativeNoScope ? 64 : 0);
@@ -5721,10 +5767,6 @@ function isStaticTemplateNode(node) {
 	if (node.type !== 1 || node.tagType !== 0) return false;
 	for (const prop of node.props) if (prop.type === 7 || prop.name === "ref") return false;
 	return node.children.every((child) => isStaticTemplateNode(child));
-}
-function shouldForceMultiRoot(context) {
-	const parent = context.parent && context.parent.node;
-	return !!parent && parent.type === 1 && parent.tagType === 3 && parent.props.some((prop) => prop.type === 7 && prop.name === "for");
 }
 function checkSameKey(node, context) {
 	const key = findProp$1(node, "key");
@@ -5775,7 +5817,7 @@ function processFor(node, dir, context) {
 	const keyProp = findProp$1(node, "key", false, true);
 	const keyProperty = keyProp && (keyProp.type === 6 ? keyProp.value && propToExpression(keyProp) : keyProp.exp || normalizeBindShorthand(keyProp.arg, context));
 	const isComponent = node.tagType === 1 || isTemplateWithSingleComponent(node);
-	const wrappedRows = node.tagType === 3 && !isInTransition(context) && (node.children.length !== 1 || node.children[0].type !== 1 || !!findDir$5(node.children[0], ROW_FRAGMENT_DIR_RE));
+	const wrappedRows = node.tagType === 3 && !isInTransition(context) && (node.children.length !== 1 || node.children[0].type !== 1 || !!findDir$6(node.children[0], ROW_FRAGMENT_DIR_RE));
 	context.node = node = wrapTemplate(node, ["for", "key"]);
 	context.dynamic.flags |= 6;
 	const id = context.reference();
@@ -5855,7 +5897,7 @@ const transformSlotOutlet = (node, context) => {
 	return () => {
 		exitBlock && exitBlock();
 		let flags = 0;
-		if (context.options.scopeId && !context.options.slotted) flags |= 1;
+		if (context.options.scopeId && context.options.slotted === false) flags |= 1;
 		if (context.inVOnce) flags |= 2;
 		context.dynamic.operation = {
 			type: 13,
@@ -5889,7 +5931,7 @@ function createFallback(node, context) {
 //#region packages/compiler-vapor/src/transforms/vSlot.ts
 const transformVSlot = (node, context) => {
 	if (node.type !== 1) return;
-	const dir = findDir$5(node, "slot", true);
+	const dir = findDir$6(node, "slot", true);
 	const { tagType, children } = node;
 	const { parent } = context;
 	const isComponent = tagType === 1;
@@ -5942,9 +5984,9 @@ function transformTemplateSlot(node, dir, context) {
 	const resolvedArg = dir.arg && resolveExpression(dir.arg);
 	let arg = resolvedArg;
 	if (!arg) arg = (0, _vue_compiler_dom.createSimpleExpression)("default", true);
-	const vFor = findDir$5(node, "for");
-	const vIf = findDir$5(node, "if");
-	const vElse = findDir$5(node, /^else(-if)?$/, true);
+	const vFor = findDir$6(node, "for");
+	const vIf = findDir$6(node, "if");
+	const vElse = findDir$6(node, /^else(-if)?$/, true);
 	const { slots } = context;
 	const [block, onExit] = createSlotBlock(node, dir, context);
 	if (!vFor && !vIf && !vElse) {
@@ -6027,7 +6069,7 @@ function createSlotBlock(slotNode, dir, context) {
 }
 function isNonWhitespaceContent(node) {
 	if (node.type !== 2) return true;
-	return !!node.content.trim();
+	return !(0, _vue_compiler_dom.isAllWhitespace)(node.content);
 }
 //#endregion
 //#region packages/compiler-vapor/src/transforms/transformTransition.ts
@@ -6040,11 +6082,11 @@ function hasMultipleChildren(node) {
 	const children = node.children = node.children.filter((c) => c.type !== 3 && !(c.type === 2 && !c.content.trim()));
 	const first = children[0];
 	if (children.length === 1 && first.type === 1) {
-		if (findDir$5(first, "for")) return true;
+		if (findDir$6(first, "for")) return true;
 		if ((0, _vue_compiler_dom.isTemplateNode)(first)) return hasMultipleChildren(first);
 	}
-	const hasElse = (node) => findDir$5(node, "else-if") || findDir$5(node, "else", true);
-	if (children.length > 0 && children.every((c, index) => c.type === 1 && (!(0, _vue_compiler_dom.isTemplateNode)(c) || !hasMultipleChildren(c)) && !findDir$5(c, "for") && (index === 0 ? findDir$5(c, "if") : hasElse(c)))) return false;
+	const hasElse = (node) => findDir$6(node, "else-if") || findDir$6(node, "else", true);
+	if (children.length > 0 && children.every((c, index) => c.type === 1 && (!(0, _vue_compiler_dom.isTemplateNode)(c) || !hasMultipleChildren(c)) && !findDir$6(c, "for") && (index === 0 ? findDir$6(c, "if") : hasElse(c)))) return false;
 	return children.length !== 1;
 }
 //#endregion
@@ -6053,6 +6095,23 @@ const transformVMemo = (node, context) => {
 	if (node.type !== 1) return;
 	const memo = (0, _vue_compiler_dom.findDir)(node, "memo", true);
 	if (memo) context.options.onWarn(createVaporCompilerError(102, memo.loc));
+};
+//#endregion
+//#region packages/compiler-vapor/src/transforms/ignoreSideEffectTags.ts
+const ignoreSideEffectTags = (node, context) => {
+	if (node.type !== 0 && node.type !== 1) return;
+	const { children } = node;
+	for (let i = 0; i < children.length; i++) {
+		const child = children[i];
+		if (child.type === 1 && child.tagType === 0 && (child.tag === "script" || child.tag === "style") && !(0, _vue_compiler_dom.findDir)(child, /^(?:if|else-if|else|for)$/, true)) {
+			context.options.onError((0, _vue_compiler_dom.createDOMCompilerError)(64, child.loc));
+			children.splice(i, 1);
+			const prev = children[i - 1];
+			const next = children[i];
+			if (prev && next && prev.type === 2 && next.type === 2) children.splice(i - 1, 2, (0, _vue_shared.extend)({}, prev, { content: prev.content + next.content }));
+			i--;
+		}
+	}
 };
 //#endregion
 //#region packages/compiler-vapor/src/compile.ts
@@ -6078,6 +6137,7 @@ function getBaseTransformPreset() {
 		transformVOnce,
 		transformVIf,
 		transformVFor,
+		ignoreSideEffectTags,
 		transformKey,
 		transformVMemo,
 		transformSlotOutlet,
@@ -6129,6 +6189,7 @@ exports.compile = compile;
 exports.createHandlerGroups = createHandlerGroups;
 exports.createStructuralDirectiveTransform = createStructuralDirectiveTransform;
 exports.createVaporCompilerError = createVaporCompilerError;
+exports.evaluateExpression = evaluateExpression;
 exports.genCall = genCall;
 exports.genDirectiveModifiers = genDirectiveModifiers;
 exports.genDynamicComponentFlags = genDynamicComponentFlags;
@@ -6156,7 +6217,6 @@ exports.isTransitionTag = isTransitionTag;
 exports.isVModelListener = isVModelListener;
 exports.isVModelOperation = isVModelOperation;
 exports.markSlotRootOperations = markSlotRootOperations;
-exports.markSlotRootOperationsForDom2 = markSlotRootOperationsForDom2;
 exports.matchKeyOnlyBindingPattern = matchKeyOnlyBindingPattern;
 exports.matchSelectorPattern = matchSelectorPattern;
 exports.needsVaporCtx = needsVaporCtx;

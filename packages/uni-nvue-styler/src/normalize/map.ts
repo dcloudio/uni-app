@@ -16,7 +16,7 @@ import {
   normalizePercent,
 } from './length'
 import { normalizeNumber } from './number'
-import { normalizeString } from './string'
+import { normalizeFontFamily } from './fontFamily'
 import { normalizeShorthandLength } from './shorthandLength'
 import { normalizeTransform } from './transform'
 import { normalizeInterval, normalizeTransitionDelay } from './interval'
@@ -31,6 +31,14 @@ import { animationNormalizeFactoryMap } from './animation'
 import { normalizeBackdropFilter } from './backdropFilter'
 import { createNormalizeDom2Calc } from './calc'
 import { normalizeGap } from './gap'
+import {
+  normalizeGridAutoTracks,
+  normalizeGridFlow,
+  normalizeGridLine,
+  normalizeGridOrder,
+  normalizeGridPlacement,
+  normalizeGridTracks,
+} from './grid'
 import { createNormalizeCornerRadius } from './borderRadius'
 
 // transition-property 不读 css.json
@@ -191,7 +199,7 @@ const NVUE_PROP_NAME_GROUPS: Record<string, Record<string, Normalize>> = {
 const uvueNormalizeMap: Record<string, Normalize> = {
   backdropFilter: normalizeBackdropFilter,
   transform: normalizeTransform,
-  fontFamily: normalizeString,
+  fontFamily: normalizeFontFamily,
   textDecoration: normalizeDefault,
   boxShadow: normalizeDefault,
   textShadow: normalizeDefault,
@@ -204,6 +212,23 @@ const uvueNormalizeMap: Record<string, Normalize> = {
 const dom2NormalizeMap: Record<string, Normalize> = {
   rowGap: normalizeGap,
   columnGap: normalizeGap,
+}
+
+if (__NODE_JS__) {
+  Object.assign(dom2NormalizeMap, {
+    gridTemplateColumns: normalizeGridTracks,
+    gridTemplateRows: normalizeGridTracks,
+    gridAutoColumns: normalizeGridAutoTracks,
+    gridAutoRows: normalizeGridAutoTracks,
+    gridColumnStart: normalizeGridLine,
+    gridColumnEnd: normalizeGridLine,
+    gridRowStart: normalizeGridLine,
+    gridRowEnd: normalizeGridLine,
+    gridColumn: normalizeGridPlacement,
+    gridRow: normalizeGridPlacement,
+    gridAutoFlow: normalizeGridFlow,
+    order: normalizeGridOrder,
+  })
 }
 
 const cornerRadiusProperties = new Set([
@@ -331,7 +356,12 @@ function getNormalizes(property: Property, options: NormalizeOptions) {
   })
   // enum
   if (property?.values?.length) {
-    normalizes.push(createEnumNormalizeWithPlatform(property.values))
+    normalizes.push(
+      createEnumNormalizeWithPlatform(
+        property.values,
+        options.dom2 && restrictions.includes(Restriction.COLOR)
+      )
+    )
   }
   return normalizes
 }

@@ -132,6 +132,7 @@ export async function runKotlinProd(
     sourceMap,
     uniModules,
     noEmit,
+    onCompileStart,
   }: RunProdOptions
 ) {
   // 文件有可能是 app-ios 里边的，因为编译到 android 时，为了保证不报错，可能会去读取 ios 下的 uts
@@ -141,7 +142,10 @@ export async function runKotlinProd(
   const inputDir = process.env.UNI_INPUT_DIR
   const outputDir = process.env.UNI_OUTPUT_DIR
   const result = await compile(filename, {
-    inputDir: isModule ? uvueOutDir('app-android') : inputDir,
+    inputDir:
+      isModule && (!isPlugin || process.env.UNI_APP_X_TSC === 'true')
+        ? uvueOutDir('app-android')
+        : inputDir,
     outputDir,
     noEmit,
     sourceMap: !!sourceMap,
@@ -156,6 +160,7 @@ export async function runKotlinProd(
     transform,
     uniModules,
     outFilename,
+    onCompileStart,
   })
   if (!result) {
     return
@@ -190,8 +195,8 @@ export async function runKotlinProd(
       addPluginInjectApis(result.inject_apis)
     }
   }
-  // module 模式，不需要处理资源
-  if (!isModule) {
+  // 前端组件 module 的资源由 Vite 处理，utssdk module 仍需生成原生插件资源。
+  if (!isModule || isPlugin) {
     genUTSPlatformResource(filename, {
       isX,
       pluginId: uniModuleId,
@@ -258,6 +263,7 @@ export async function runKotlinDev(
     sourceMap,
     uniModules,
     rewriteConsoleExpr,
+    onCompileStart,
   }: RunDevOptions
 ): Promise<RunKotlinDevResult | undefined> {
   // 文件有可能是 app-ios 里边的，因为编译到 android 时，为了保证不报错，可能会去读取 ios 下的 uts
@@ -279,6 +285,7 @@ export async function runKotlinDev(
     extApis,
     transform,
     uniModules,
+    onCompileStart,
   })) as RunKotlinDevResult
   if (!result) {
     return
@@ -373,7 +380,14 @@ export async function runKotlinDev(
         waiting,
         hbuilderKotlinCompileErrorFormatter
       )
-    )
+    ).catch((error) => {
+      if (isX && process.env.UNI_APP_X_DOM2 !== 'true') throw error
+      // 保留转译得到的桥接信息，由上层根据构建阶段处理原生编译失败。
+      return {
+        code: 1,
+        msg: error instanceof Error ? error.message : String(error),
+      }
+    })
 
     result.code = code
     result.msg = msg
@@ -389,23 +403,17 @@ export async function runKotlinDev(
         // 短期内先不删除，方便排查问题
         // fs.unlinkSync(kotlinFile)
       } catch (e) {}
-      const dexFile = resolveDexFile(jarFile)
-      if (fs.existsSync(dexFile)) {
-        const newDexFile = restoreDex(
-          pluginRelativeDir,
-          cacheDir,
-          outputDir,
-          is_uni_modules
-        )
-        if (newDexFile && cacheDir) {
+      const dexFile = cacheDir
+        ? restoreDex(pluginRelativeDir, cacheDir, outputDir, is_uni_modules)
+        : resolveDexFile(jarFile)
+      if (dexFile && fs.existsSync(dexFile)) {
+        if (cacheDir) {
           // 缓存index.kt文件
           storeIndexKt(kotlinFile, pluginRelativeDir, cacheDir)
         }
-        result.changed = [
-          normalizePath(path.relative(outputDir, newDexFile || dexFile)),
-        ]
+        result.changed = [normalizePath(path.relative(outputDir, dexFile))]
       }
-    } else {
+    } else if (isX && process.env.UNI_APP_X_DOM2 !== 'true') {
       throw new Error(msg || 'kotlin编译失败')
     }
   }
@@ -593,6 +601,7 @@ export async function compile(
     uniModules,
     outFilename,
     noEmit,
+    onCompileStart,
   }: ToKotlinOptions
 ) {
   const isDom2 = process.env.UNI_APP_X_DOM2 === 'true'
@@ -633,8 +642,8 @@ export async function compile(
   const componentsCode = genComponentsCode(filename, components, isX)
   const { package: pluginPackage, id: pluginId } = parseKotlinPackage(filename)
   const input: UTSInputOptions = {
-    root: resolveBundleInputRoot('app-android', inputDir),
-    filename: resolveBundleInputFileName('app-android', filename),
+    root: resolveBundleInputRoot('app-android', inputDir, isModule),
+    filename: resolveBundleInputFileName('app-android', filename, isModule),
     pluginId: isPlugin ? pluginId : '',
     paths: {
       vue: 'io.dcloud.uniapp.vue',
@@ -701,7 +710,7 @@ export async function compile(
       },
     },
   }
-  // console.log('bundle options', options)
+  onCompileStart?.()
   const result = await bundle(UTSTarget.KOTLIN, options)
   sourceMap &&
     !noEmit &&

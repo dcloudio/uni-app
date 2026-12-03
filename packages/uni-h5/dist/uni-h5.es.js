@@ -1,6 +1,6 @@
 import { withModifiers, createVNode, getCurrentInstance, ref, openBlock, createElementBlock, defineComponent, provide, computed, watch, onUnmounted, inject, onBeforeUnmount, mergeProps, reactive, injectHook, isReactive, nextTick, onActivated, onMounted, onBeforeMount, withDirectives, vShow, shallowRef, watchEffect, isVNode, Fragment, markRaw, Comment, createTextVNode, h, renderSlot, logError, createElementVNode, toDisplayString, unref, onBeforeActivate, onBeforeDeactivate, createBlock, onDeactivated, createApp, Transition, effectScope, renderList, withCtx, KeepAlive, resolveDynamicComponent, normalizeStyle } from "vue";
 import { isArray, isString, extend, remove, stringifyStyle, parseStringStyle, isPlainObject, isFunction, capitalize, camelize, hasOwn, isObject, toRawType, makeMap as makeMap$1, isPromise, hyphenate, invokeArrayFns as invokeArrayFns$1 } from "@vue/shared";
-import { once, UNI_STORAGE_LOCALE, I18N_JSON_DELIMITERS, Emitter, resolveComponentInstance, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, removeLeadingSlash, passive, initCustomDatasetOnce, resolveOwnerVm, resolveOwnerEl, ON_WXS_INVOKE_CALL_METHOD, normalizeTarget, ON_RESIZE, ON_APP_ENTER_FOREGROUND, ON_APP_ENTER_BACKGROUND, ON_SHOW, ON_HIDE, ON_PAGE_SCROLL, ON_REACH_BOTTOM, EventChannel, createRpx2Unit, defaultRpx2Unit, parseQuery, NAVBAR_HEIGHT, ON_ERROR, callOptions, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, PRIMARY_COLOR, getLen, getCustomDataset, parseUrl, ON_THEME_CHANGE, ON_UNLOAD, ON_REACH_BOTTOM_DISTANCE, SCHEME_RE, DATA_RE, LINEFEED, debounce, isUniLifecycleHook, UTSJSONObject, decodedQuery, ON_LOAD, UniLifecycleHooks, invokeCreateErrorHandler, invokeCreateVueAppHook, WEB_INVOKE_APPSERVICE, ON_WEB_INVOKE_APP_SERVICE, updateElementStyle, OFF_THEME_CHANGE, addFont, ON_NAVIGATION_BAR_CHANGE, scrollTo, onCreateVueApp, formatDateTime, RESPONSIVE_MIN_WIDTH, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_PULL_DOWN_REFRESH } from "@dcloudio/uni-shared";
+import { once, UNI_STORAGE_LOCALE, I18N_JSON_DELIMITERS, Emitter, resolveComponentInstance, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, removeLeadingSlash, passive, initCustomDatasetOnce, resolveOwnerVm, resolveOwnerEl, ON_WXS_INVOKE_CALL_METHOD, normalizeTarget, ON_RESIZE, ON_APP_ENTER_FOREGROUND, ON_APP_ENTER_BACKGROUND, ON_SHOW, ON_HIDE, ON_PAGE_SCROLL, ON_REACH_BOTTOM, EventChannel, createRpx2Unit, defaultRpx2Unit, parseQuery, NAVBAR_HEIGHT, ON_ERROR, callOptions, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, PRIMARY_COLOR, getLen, getCustomDataset, parseUrl, ON_THEME_CHANGE, ON_UNLOAD, ON_REACH_BOTTOM_DISTANCE, SCHEME_RE, DATA_RE, LINEFEED, debounce, isUniLifecycleHook, decodedQuery, UTSJSONObject, ON_LOAD, UniLifecycleHooks, invokeCreateErrorHandler, invokeCreateVueAppHook, WEB_INVOKE_APPSERVICE, ON_WEB_INVOKE_APP_SERVICE, updateElementStyle, OFF_THEME_CHANGE, addFont, ON_NAVIGATION_BAR_CHANGE, scrollTo, onCreateVueApp, formatDateTime, RESPONSIVE_MIN_WIDTH, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_PULL_DOWN_REFRESH } from "@dcloudio/uni-shared";
 import { onCreateVueApp as onCreateVueApp2 } from "@dcloudio/uni-shared";
 import { useRoute, isNavigationFailure, createRouter, createWebHistory, createWebHashHistory, useRouter, RouterView } from "vue-router";
 import { initVueI18n, isI18nStr, LOCALE_EN, LOCALE_ES, LOCALE_FR, LOCALE_ZH_HANS, LOCALE_ZH_HANT } from "@dcloudio/uni-i18n";
@@ -1132,19 +1132,31 @@ let lastScrollHeight = 0;
 function createScrollListener({
   onPageScroll,
   onReachBottom,
-  onReachBottomDistance
+  onReachBottomDistance,
+  scrollElement
 }) {
   let ticking = false;
   let hasReachBottom = false;
   let reachBottomLocking = true;
+  let elementLastScrollHeight = 0;
+  let elementTestReachBottomTimer;
+  let unlockTimer;
+  let frame;
+  let disposed = false;
   const isReachBottom = () => {
-    const { scrollHeight } = document.documentElement;
-    const windowHeight = window.innerHeight;
-    const scrollY = window.scrollY;
+    const { scrollHeight } = scrollElement || document.documentElement;
+    const windowHeight = scrollElement ? scrollElement.clientHeight : window.innerHeight;
+    const scrollY = scrollElement ? scrollElement.scrollTop : window.scrollY;
     const isBottom = scrollY > 0 && scrollHeight > windowHeight && scrollY + windowHeight + onReachBottomDistance >= scrollHeight;
-    const heightChanged = Math.abs(scrollHeight - lastScrollHeight) > onReachBottomDistance;
+    const heightChanged = Math.abs(
+      scrollHeight - (scrollElement ? elementLastScrollHeight : lastScrollHeight)
+    ) > onReachBottomDistance;
     if (isBottom && (!hasReachBottom || heightChanged)) {
-      lastScrollHeight = scrollHeight;
+      if (scrollElement) {
+        elementLastScrollHeight = scrollHeight;
+      } else {
+        lastScrollHeight = scrollHeight;
+      }
       hasReachBottom = true;
       return true;
     }
@@ -1154,12 +1166,15 @@ function createScrollListener({
     return false;
   };
   const trigger = () => {
-    onPageScroll && onPageScroll(window.pageYOffset);
+    if (disposed) {
+      return;
+    }
+    onPageScroll && onPageScroll(scrollElement ? scrollElement.scrollTop : window.pageYOffset);
     function testReachBottom() {
       if (isReachBottom()) {
         onReachBottom && onReachBottom();
         reachBottomLocking = false;
-        setTimeout(function() {
+        unlockTimer = setTimeout(function() {
           reachBottomLocking = true;
         }, 350);
         return true;
@@ -1169,18 +1184,35 @@ function createScrollListener({
       if (testReachBottom())
         ;
       else {
-        testReachBottomTimer = setTimeout(testReachBottom, 300);
+        if (scrollElement) {
+          elementTestReachBottomTimer = setTimeout(testReachBottom, 300);
+        } else {
+          testReachBottomTimer = setTimeout(testReachBottom, 300);
+        }
       }
     }
     ticking = false;
   };
-  return function onScroll() {
-    clearTimeout(testReachBottomTimer);
+  function onScroll() {
+    clearTimeout(
+      scrollElement ? elementTestReachBottomTimer : testReachBottomTimer
+    );
     if (!ticking) {
-      requestAnimationFrame(trigger);
+      frame = requestAnimationFrame(trigger);
     }
     ticking = true;
+  }
+  onScroll.dispose = () => {
+    disposed = true;
+    if (frame !== void 0) {
+      cancelAnimationFrame(frame);
+    }
+    clearTimeout(unlockTimer);
+    clearTimeout(
+      scrollElement ? elementTestReachBottomTimer : testReachBottomTimer
+    );
   };
+  return onScroll;
 }
 function normalizeRoute(toRoute) {
   if (toRoute.indexOf("/") === 0 || toRoute.indexOf("uni:") === 0) {
@@ -3413,7 +3445,7 @@ class EventBus {
     this.$emitter.emit(name, ...args);
   }
 }
-const eventBus = new EventBus();
+const eventBus = /* @__PURE__ */ new EventBus();
 const $on = /* @__PURE__ */ defineSyncApi(
   API_ON,
   (name, callback) => {
@@ -5008,11 +5040,12 @@ class SelectorQuery {
     return this._nodesRef;
   }
   in(component) {
+    var _a;
     this._component = resolveComponentInstance(component);
-    if (this._component && this._component.$root) {
-      const root = resolveComponentInstance(this._component.$root);
-      if (root) {
-        this._page = root;
+    if (this._component) {
+      const page = (_a = this._component.$.$pageInstance) == null ? void 0 : _a.proxy;
+      if (page) {
+        this._page = page;
       }
     }
     return this;
@@ -6987,7 +7020,7 @@ function requestComponentObserver($el, options, callback) {
     }
   } else {
     intersectionObserver.USE_MUTATION_OBSERVER = false;
-    const el = $el.matches(options.selector) ? $el : $el.querySelector(options.selector);
+    const el = "matches" in $el && $el.matches(options.selector) ? $el : $el.querySelector(options.selector);
     if (!el) {
       console.warn(
         `Node ${options.selector} is not found. Intersection observer will not trigger.`
@@ -6998,116 +7031,6 @@ function requestComponentObserver($el, options, callback) {
   }
   return intersectionObserver;
 }
-function removeNonTabBarPages(targetPageId) {
-  const curTabBarPageVm = getCurrentPageVm();
-  if (!curTabBarPageVm) {
-    return;
-  }
-  const pagesMap = getCurrentPagesMap();
-  const keys = pagesMap.keys();
-  for (const routeKey of keys) {
-    const page = pagesMap.get(routeKey);
-    if (!page.$.__isTabBar) {
-      removePage(routeKey);
-    } else {
-      page.$.__isActive = targetPageId !== void 0 && getPage$BasePage(page).id === targetPageId;
-    }
-  }
-  if (curTabBarPageVm.$.__isTabBar && (targetPageId === void 0 || getPage$BasePage(curTabBarPageVm).id !== targetPageId)) {
-    curTabBarPageVm.$.__isVisible = false;
-    invokeHook(curTabBarPageVm, ON_HIDE);
-  }
-}
-function isSamePage(url, $page) {
-  return url === $page.fullPath || url === "/" && $page.meta.isEntry;
-}
-function getTabBarPageId(url) {
-  const pages = getCurrentPagesMap().values();
-  for (const page of pages) {
-    const $page = getPage$BasePage(page);
-    if (isSamePage(url, $page)) {
-      page.$.__isActive = true;
-      return $page.id;
-    }
-  }
-}
-const switchTab = /* @__PURE__ */ defineAsyncApi(
-  API_SWITCH_TAB,
-  // @ts-expect-error
-  ({ url, tabBarText, isAutomatedTesting }, { resolve, reject }) => {
-    if (!entryPageState.handledBeforeEntryPageRoutes) {
-      switchTabPagesBeforeEntryPages.push({
-        args: { type: API_SWITCH_TAB, url, tabBarText, isAutomatedTesting },
-        resolve,
-        reject
-      });
-      return;
-    }
-    {
-      removeNonTabBarPages();
-    }
-    return navigate(
-      { type: API_SWITCH_TAB, url, tabBarText, isAutomatedTesting },
-      getTabBarPageId(url)
-    ).then(resolve).catch(reject);
-  },
-  SwitchTabProtocol,
-  SwitchTabOptions
-);
-function removeLastPage() {
-  const page = getCurrentPage();
-  if (!page) {
-    return;
-  }
-  const $page = getPage$BasePage(page);
-  removePage(normalizeRouteKey($page.path, $page.id));
-}
-const redirectTo = /* @__PURE__ */ defineAsyncApi(
-  API_REDIRECT_TO,
-  // @ts-expect-error
-  ({ url, isAutomatedTesting }, { resolve, reject }) => {
-    if (!entryPageState.handledBeforeEntryPageRoutes) {
-      redirectToPagesBeforeEntryPages.push({
-        args: { type: API_REDIRECT_TO, url, isAutomatedTesting },
-        resolve,
-        reject
-      });
-      return;
-    }
-    {
-      removeLastPage();
-    }
-    return navigate({ type: API_REDIRECT_TO, url, isAutomatedTesting }).then(resolve).catch(reject);
-  },
-  RedirectToProtocol,
-  RedirectToOptions
-);
-function removeAllPages() {
-  const keys = getCurrentPagesMap().keys();
-  for (const routeKey of keys) {
-    removePage(routeKey);
-  }
-}
-const reLaunch = /* @__PURE__ */ defineAsyncApi(
-  API_RE_LAUNCH,
-  // @ts-expect-error
-  ({ url, isAutomatedTesting }, { resolve, reject }) => {
-    if (!entryPageState.handledBeforeEntryPageRoutes) {
-      reLaunchPagesBeforeEntryPages.push({
-        args: { type: API_RE_LAUNCH, url, isAutomatedTesting },
-        resolve,
-        reject
-      });
-      return;
-    }
-    {
-      removeAllPages();
-    }
-    return navigate({ type: API_RE_LAUNCH, url, isAutomatedTesting }).then(resolve).catch(reject);
-  },
-  ReLaunchProtocol,
-  ReLaunchOptions
-);
 function navigate({ type, url, tabBarText, events, isAutomatedTesting }, __id__) {
   if (process.env.NODE_ENV !== "production" && !__UNI_FEATURE_PAGES__) {
     console.warn(
@@ -7163,38 +7086,16 @@ function handleBeforeEntryPageRoutes() {
     return;
   }
   entryPageState.handledBeforeEntryPageRoutes = true;
-  const navigateToPages = [...navigateToPagesBeforeEntryPages];
-  navigateToPagesBeforeEntryPages.length = 0;
-  navigateToPages.forEach(
-    ({ args, resolve, reject }) => (
-      // @ts-expect-error
-      navigate(args).then(resolve).catch(reject)
-    )
-  );
-  const switchTabPages = [...switchTabPagesBeforeEntryPages];
-  switchTabPagesBeforeEntryPages.length = 0;
-  switchTabPages.forEach(({ args, resolve, reject }) => {
-    {
-      removeNonTabBarPages();
-    }
-    navigate(args, getTabBarPageId(args.url)).then(resolve).catch(reject);
-  });
-  const redirectToPages = [...redirectToPagesBeforeEntryPages];
-  redirectToPagesBeforeEntryPages.length = 0;
-  redirectToPages.forEach(({ args, resolve, reject }) => {
-    {
-      removeLastPage();
-    }
-    navigate(args).then(resolve).catch(reject);
-  });
-  const reLaunchPages = [...reLaunchPagesBeforeEntryPages];
-  reLaunchPagesBeforeEntryPages.length = 0;
-  reLaunchPages.forEach(({ args, resolve, reject }) => {
-    {
-      removeAllPages();
-    }
-    navigate(args).then(resolve).catch(reject);
-  });
+  for (const queue2 of [
+    navigateToPagesBeforeEntryPages,
+    switchTabPagesBeforeEntryPages,
+    redirectToPagesBeforeEntryPages,
+    reLaunchPagesBeforeEntryPages
+  ]) {
+    const pending = [...queue2];
+    queue2.length = 0;
+    pending.forEach((execute) => execute());
+  }
 }
 const ua = navigator.userAgent;
 const isAndroid = /* @__PURE__ */ /android/i.test(ua);
@@ -7769,10 +7670,14 @@ function updateCurPageAttrs(pageMeta) {
 }
 function onPageShow(instance2, pageMeta) {
   updateCurPageBodyScopeId(instance2);
-  updateBodyScopeId(instance2);
+  {
+    updateBodyScopeId(instance2);
+  }
   updateCurPageAttrs(pageMeta);
   {
     updateCurPageCssVar(pageMeta);
+  }
+  {
     initPageScrollListener(instance2, pageMeta);
   }
 }
@@ -7930,7 +7835,7 @@ function operateMap(id2, pageId, type, data, operateMapCallback2) {
 function createDatasetSnapshot(dataset) {
   return dataset;
 }
-function getRootInfo(fields2) {
+function getRootInfo(fields2, page) {
   const info = {};
   if (fields2.id) {
     info.id = "";
@@ -9042,6 +8947,9 @@ function useProvideCheckGroup(props2, trigger) {
   }
   return getFieldsValue;
 }
+function createSuccessNoCircleIconVNode(color, size) {
+  return createSvgIconVNode(ICON_PATH_SUCCESS_NO_CIRCLE, color, size);
+}
 const props$s = {
   checked: {
     type: [Boolean, String],
@@ -9168,7 +9076,7 @@ const index$t = /* @__PURE__ */ defineBuiltInComponent({
           "uni-checkbox-input-disabled": props2.disabled
         }],
         "style": checkboxStyle.value
-      }, [realCheckValue ? createSvgIconVNode(ICON_PATH_SUCCESS_NO_CIRCLE, props2.disabled ? "currentColor" : props2.foreColor || props2.iconColor || props2.color, 22) : ""], 6), slots.default && slots.default()], 4)], 16, ["id", "onClick"]);
+      }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.disabled ? "" : props2.foreColor || props2.iconColor || props2.color, 22) : ""], 6), slots.default && slots.default()], 4)], 16, ["id", "onClick"]);
     };
   }
 });
@@ -10294,7 +10202,9 @@ const iconProps = {
   }
 };
 function useIcon(props2) {
-  return computed(() => ICONS[props2.type]);
+  return computed(
+    () => ICONS[props2.type]
+  );
 }
 const index$r = /* @__PURE__ */ defineBuiltInComponent({
   name: "Icon",
@@ -10303,9 +10213,17 @@ const index$r = /* @__PURE__ */ defineBuiltInComponent({
     const rootRef = ref(null);
     const path = useIcon(props2);
     return () => {
+      const icon = path.value;
+      const size = rpx2px(props2.size);
       return createVNode("uni-icon", {
         "ref": rootRef
-      }, [path.value && path.value.d && createSvgIconVNode(path.value.d, props2.color || path.value.c, rpx2px(props2.size))], 512);
+      }, [(icon == null ? void 0 : icon.f) ? createVNode("i", {
+        "class": "uni-icon-font",
+        "style": {
+          color: props2.color || icon.c,
+          fontSize: size + "px"
+        }
+      }, [icon.f], 4) : (icon == null ? void 0 : icon.d) ? createSvgIconVNode(icon.d, props2.color || icon.c, size) : null], 512);
     };
   }
 });
@@ -10521,88 +10439,6 @@ function useImageSize(rootRef, props2, state2) {
     fixSize,
     resetSize
   };
-}
-const selectionProperty = "--uni-selection-background-color";
-const selectionAttribute = "data-uni-selection";
-const probeBackgroundProperty = "--uni-selection-probe-background-color";
-const fieldSelectionProps = {
-  selectionClass: {
-    type: String,
-    default: ""
-  }
-};
-const fieldSelectionProbeStyle = "display: none !important;";
-function clearSelection(field) {
-  field.style.removeProperty(selectionProperty);
-  field.removeAttribute(selectionAttribute);
-}
-function resolveSelectionColor(probe) {
-  const color = getComputedStyle(probe).backgroundColor;
-  if (color === "transparent" || color.replace(/\s/g, "") === "rgba(0,0,0,0)") {
-    probe.style.setProperty(probeBackgroundProperty, "#000000");
-    try {
-      return getComputedStyle(probe).backgroundColor === color ? color : "";
-    } finally {
-      probe.style.removeProperty(probeBackgroundProperty);
-    }
-  }
-  return color;
-}
-function updateSelection(field, color) {
-  if (!color) {
-    clearSelection(field);
-    return;
-  }
-  if (field.style.getPropertyValue(selectionProperty) !== color) {
-    field.style.setProperty(selectionProperty, color);
-  }
-  if (!field.hasAttribute(selectionAttribute)) {
-    field.setAttribute(selectionAttribute, "");
-  }
-}
-function observeSelection(probe, field) {
-  let refreshFrame = null;
-  function refreshSelection() {
-    refreshFrame = null;
-    if (!field.isConnected || field.ownerDocument.activeElement !== field) {
-      return;
-    }
-    updateSelection(field, resolveSelectionColor(probe));
-    refreshFrame = requestAnimationFrame(refreshSelection);
-  }
-  function startRefresh() {
-    if (refreshFrame === null) {
-      refreshSelection();
-    }
-  }
-  function stopRefresh() {
-    if (refreshFrame !== null) {
-      cancelAnimationFrame(refreshFrame);
-      refreshFrame = null;
-    }
-  }
-  field.addEventListener("focus", startRefresh);
-  field.addEventListener("blur", stopRefresh);
-  startRefresh();
-  return () => {
-    field.removeEventListener("focus", startRefresh);
-    field.removeEventListener("blur", stopRefresh);
-    stopRefresh();
-    clearSelection(field);
-  };
-}
-function useFieldSelection(props2, fieldRef) {
-  const selectionRef = ref(null);
-  watch(
-    [() => props2.selectionClass, fieldRef, selectionRef],
-    ([className, field, probe], _, onCleanup) => {
-      if (className && field && probe) {
-        onCleanup(observeSelection(probe, field));
-      }
-    },
-    { immediate: true, flush: "post" }
-  );
-  return selectionRef;
 }
 function throttle(fn, wait) {
   let last = 0;
@@ -11167,22 +11003,16 @@ function resolveDigitDecimalPoint(event, cache, state2, input, resetCache) {
     }
   }
 }
-const webSelectionProps$1 = fieldSelectionProps;
-const props$o = /* @__PURE__ */ extend(
-  {},
-  props$p,
-  {
-    placeholderClass: {
-      type: String,
-      default: "input-placeholder"
-    },
-    textContentType: {
-      type: String,
-      default: ""
-    }
+const props$o = /* @__PURE__ */ extend({}, props$p, {
+  placeholderClass: {
+    type: String,
+    default: "input-placeholder"
   },
-  webSelectionProps$1
-);
+  textContentType: {
+    type: String,
+    default: ""
+  }
+});
 function isPaste(event) {
   return event.inputType === "insertFromPaste";
 }
@@ -11318,7 +11148,6 @@ function useInput(props2, { emit: emit2, expose }) {
       }
     }
   });
-  const selectionRef = useFieldSelection(props2, fieldRef);
   watch(
     () => state2.value,
     (value) => {
@@ -11378,7 +11207,6 @@ function useInput(props2, { emit: emit2, expose }) {
     fieldRef,
     state: state2,
     scopedAttrsState,
-    selectionRef,
     fixDisabledColor,
     type,
     autocomplete,
@@ -11399,7 +11227,6 @@ const Input = /* @__PURE__ */ defineBuiltInComponent({
       fieldRef,
       state: state2,
       scopedAttrsState,
-      selectionRef,
       fixDisabledColor,
       type,
       autocomplete,
@@ -11419,13 +11246,13 @@ const Input = /* @__PURE__ */ defineBuiltInComponent({
         "type": type.value,
         "maxlength": state2.maxlength,
         "step": step.value,
-        "class": props2.selectionClass ? "uni-input-input uni-field-selection" : "uni-input-input",
+        "class": "uni-input-input",
         "style": props2.cursorColor ? {
           caretColor: props2.cursorColor
         } : {},
         "inputmode": inputmode.value,
         "onFocus": (event) => event.target.blur()
-      }, null, 46, ["value", "readonly", "type", "maxlength", "step", "inputmode", "onFocus"]) : createVNode("input", {
+      }, null, 44, ["value", "readonly", "type", "maxlength", "step", "inputmode", "onFocus"]) : createVNode("input", {
         "key": "input",
         "ref": fieldRef,
         "value": state2.value,
@@ -11436,25 +11263,19 @@ const Input = /* @__PURE__ */ defineBuiltInComponent({
         "step": step.value,
         "enterkeyhint": props2.confirmType,
         "pattern": props2.type === "number" ? "[0-9]*" : void 0,
-        "class": props2.selectionClass ? "uni-input-input uni-field-selection" : "uni-input-input",
+        "class": "uni-input-input",
         "style": props2.cursorColor ? {
           caretColor: props2.cursorColor
         } : {},
         "autocomplete": autocomplete.value,
         "onKeyup": onKeyUpEnter,
         "inputmode": inputmode.value
-      }, null, 46, ["value", "onInput", "disabled", "type", "maxlength", "step", "enterkeyhint", "pattern", "autocomplete", "onKeyup", "inputmode"]);
+      }, null, 44, ["value", "onInput", "disabled", "type", "maxlength", "step", "enterkeyhint", "pattern", "autocomplete", "onKeyup", "inputmode"]);
       return createVNode("uni-input", {
         "ref": rootRef
       }, [createVNode("div", {
         "class": "uni-input-wrapper"
-      }, [props2.selectionClass && createVNode("div", mergeProps({
-        "ref": selectionRef
-      }, scopedAttrsState.attrs, {
-        "class": ["uni-field-selection-probe", props2.selectionClass],
-        "aria-hidden": "true",
-        "style": fieldSelectionProbeStyle
-      }), null, 16), withDirectives(createVNode("div", mergeProps(scopedAttrsState.attrs, {
+      }, [withDirectives(createVNode("div", mergeProps(scopedAttrsState.attrs, {
         "style": props2.placeholderStyle,
         "class": ["uni-input-placeholder", props2.placeholderClass]
       }), [props2.placeholder], 16), [[vShow, !(state2.value.length || cache.value === "-" || cache.value.includes("."))]]), props2.confirmType === "search" ? createVNode("form", {
@@ -14544,7 +14365,7 @@ const index$m = /* @__PURE__ */ defineBuiltInComponent({
       const hoverStyle = hoverBorderColor ? {
         "--HOVER-BD-COLOR": hoverBorderColor
       } : void 0;
-      const iconColor = props2.iconColor || "currentColor";
+      const iconColor = props2.iconColor;
       return createVNode("uni-radio", mergeProps(booleanAttrs, {
         "id": props2.id,
         "onClick": _onClick,
@@ -14558,7 +14379,7 @@ const index$m = /* @__PURE__ */ defineBuiltInComponent({
           "uni-radio-input-disabled": props2.disabled
         }],
         "style": radioStyle
-      }, [realCheckValue ? createSvgIconVNode(ICON_PATH_SUCCESS_NO_CIRCLE, props2.disabled ? "currentColor" : iconColor, 18) : ""], 6), slots.default && slots.default()], 4)], 16, ["id", "onClick"]);
+      }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.disabled ? "" : iconColor, 18) : ""], 6), slots.default && slots.default()], 4)], 16, ["id", "onClick"]);
     };
   }
 });
@@ -14907,12 +14728,20 @@ const index$l = /* @__PURE__ */ defineBuiltInComponent({
     return result;
   }
 });
+var RefreshStateEnum = /* @__PURE__ */ ((RefreshStateEnum2) => {
+  RefreshStateEnum2["Idle"] = "";
+  RefreshStateEnum2["Pulling"] = "pulling";
+  RefreshStateEnum2["Refresh"] = "refresh";
+  RefreshStateEnum2["Restore"] = "restore";
+  RefreshStateEnum2["Abort"] = "abort";
+  return RefreshStateEnum2;
+})(RefreshStateEnum || {});
 const Refresher = /* @__PURE__ */ defineBuiltInComponent({
   name: "Refresher",
   props: {
     refreshState: {
       type: String,
-      default: ""
+      default: RefreshStateEnum.Idle
     },
     refresherHeight: {
       type: Number,
@@ -14943,16 +14772,16 @@ const Refresher = /* @__PURE__ */ defineBuiltInComponent({
         backgroundColor: props2.refresherBackground
       };
       switch (props2.refreshState) {
-        case "pulling":
+        case RefreshStateEnum.Pulling:
           style.height = props2.refresherHeight + "px";
           break;
-        case "refreshing":
+        case RefreshStateEnum.Refresh:
           style.height = props2.refresherThreshold + "px";
           style.transition = "height 0.3s";
           break;
-        case "":
-        case "refresherabort":
-        case "restore":
+        case RefreshStateEnum.Idle:
+        case RefreshStateEnum.Abort:
+        case RefreshStateEnum.Restore:
           style.height = "0px";
           style.transition = "height 0.3s";
           break;
@@ -14982,7 +14811,7 @@ const Refresher = /* @__PURE__ */ defineBuiltInComponent({
         "class": "uni-scroll-view-refresh"
       }, [createVNode("div", {
         "class": "uni-scroll-view-refresh-inner"
-      }, [props2.refreshState == "pulling" ? createVNode("svg", {
+      }, [props2.refreshState === RefreshStateEnum.Pulling ? createVNode("svg", {
         "key": "refresh__icon",
         "style": {
           transform: "rotate(" + refreshRotate.value + "deg)"
@@ -14997,7 +14826,7 @@ const Refresher = /* @__PURE__ */ defineBuiltInComponent({
       }, null), createVNode("path", {
         "d": "M0 0h24v24H0z",
         "fill": "none"
-      }, null)], 4) : null, props2.refreshState == "refreshing" ? createVNode("svg", {
+      }, null)], 4) : null, props2.refreshState === RefreshStateEnum.Refresh ? createVNode("svg", {
         "key": "refresh__spinner",
         "class": "uni-scroll-view-refresh__spinner",
         "width": "24",
@@ -15078,7 +14907,238 @@ function onScrollend(element, listener2) {
     waitingForTouchEnd = false;
   };
 }
+const REFRESHER_RESTORE_DURATION = 300;
 const passiveOptions = /* @__PURE__ */ passive(true);
+const chromeVersion = navigator.userAgent.match(/Chrome\/(\d+)/);
+const canPullAfterScroll = !chromeVersion || Number(chromeVersion[1]) >= 150;
+function useRefresher({
+  props: props2,
+  state: state2,
+  scrollElement,
+  isVertical,
+  trigger,
+  emit: emit2,
+  onNativeTouchMove
+}) {
+  let touch = null;
+  let refreshResetTimer;
+  function clearRefreshResetTimer() {
+    clearTimeout(refreshResetTimer);
+    refreshResetTimer = void 0;
+  }
+  function setRefreshState(nextState, event = {}, dy = touch ? touch.y - touch.startY : 0) {
+    if (state2.refreshState === nextState)
+      return;
+    clearRefreshResetTimer();
+    state2.refreshState = nextState;
+    switch (nextState) {
+      case RefreshStateEnum.Idle:
+        state2.refresherHeight = 0;
+        if (touch) {
+          touch.pullStartY = scrollElement.value.scrollTop <= 0 ? touch.y : null;
+        }
+        break;
+      case RefreshStateEnum.Refresh:
+        state2.refresherHeight = props2.refresherThreshold;
+        trigger("refresherrefresh", event, { dy });
+        emit2("update:refresherTriggered", true);
+        break;
+      case RefreshStateEnum.Restore:
+      case RefreshStateEnum.Abort:
+        state2.refresherHeight = 0;
+        refreshResetTimer = setTimeout(() => {
+          setRefreshState(RefreshStateEnum.Idle);
+        }, REFRESHER_RESTORE_DURATION);
+        if (nextState === RefreshStateEnum.Restore) {
+          emit2("update:refresherTriggered", false);
+          trigger("refresherrestore", event, { dy: props2.refresherThreshold });
+        } else {
+          trigger("refresherabort", event, { dy });
+        }
+        break;
+    }
+  }
+  function updatePulling(event, dy) {
+    const gesture = touch;
+    if (gesture.pullStartY === null)
+      return;
+    state2.refresherHeight = Math.max(0, gesture.y - gesture.pullStartY);
+    if (state2.refresherHeight > 0) {
+      trigger("refresherpulling", event, { deltaY: dy, dy });
+    }
+  }
+  function handleBrowserPulling(event, dy, stepY) {
+    const gesture = touch;
+    if (!canPullAfterScroll || !gesture.canPull || !props2.refresherEnabled || !isVertical.value || state2.refreshState !== RefreshStateEnum.Idle && state2.refreshState !== RefreshStateEnum.Pulling) {
+      return;
+    }
+    if (scrollElement.value.scrollTop > 0) {
+      gesture.pullStartY = null;
+      if (state2.refreshState === RefreshStateEnum.Pulling) {
+        state2.refresherHeight = 0;
+      }
+      return;
+    }
+    if (gesture.pullStartY === null) {
+      gesture.pullStartY = gesture.y;
+      return;
+    }
+    if (state2.refreshState === RefreshStateEnum.Idle) {
+      if (stepY <= 0 || gesture.y <= gesture.pullStartY) {
+        gesture.pullStartY = gesture.y;
+        return;
+      }
+      setRefreshState(RefreshStateEnum.Pulling, event, dy);
+    }
+    updatePulling(event, dy);
+  }
+  function handleRefresherTouchMove(event, dx, dy, stepY) {
+    const gesture = touch;
+    if (gesture.handledBy === "undecided") {
+      if (dx === 0 && dy === 0)
+        return false;
+      if (Math.abs(dx) > Math.abs(dy) || scrollElement.value.scrollTop > 0 || gesture.pullStartY === null || state2.refreshState === RefreshStateEnum.Idle && dy < 0) {
+        if (Math.abs(dx) > Math.abs(dy))
+          gesture.canPull = false;
+        gesture.handledBy = "browser";
+      } else {
+        gesture.handledBy = "refresher";
+      }
+    }
+    if (gesture.handledBy === "browser") {
+      handleBrowserPulling(event, dy, stepY);
+      return false;
+    }
+    if (state2.refreshState === RefreshStateEnum.Refresh && dy < 0) {
+      gesture.handledBy = "browser";
+      setRefreshState(RefreshStateEnum.Restore, event, dy);
+      return false;
+    }
+    if (event.cancelable === false) {
+      gesture.handledBy = "browser";
+      if (state2.refreshState === RefreshStateEnum.Pulling) {
+        setRefreshState(RefreshStateEnum.Abort, event, dy);
+      }
+      return false;
+    }
+    event.preventDefault();
+    if (state2.refreshState === RefreshStateEnum.Idle) {
+      if (gesture.pullStartY === null || gesture.y <= gesture.pullStartY) {
+        gesture.pullStartY = gesture.y;
+      } else {
+        setRefreshState(RefreshStateEnum.Pulling, event, dy);
+      }
+    }
+    if (state2.refreshState === RefreshStateEnum.Pulling) {
+      updatePulling(event, dy);
+    }
+    return true;
+  }
+  function finishTouch(event, cancelled) {
+    if (!touch)
+      return;
+    const gesture = touch;
+    const point = Array.from(event.changedTouches).find(
+      (point2) => point2.identifier === gesture.identifier
+    );
+    if (!point && !cancelled)
+      return;
+    touch = null;
+    if (state2.refreshState === RefreshStateEnum.Pulling) {
+      setRefreshState(
+        !cancelled && state2.refresherHeight >= props2.refresherThreshold ? RefreshStateEnum.Refresh : RefreshStateEnum.Abort,
+        event,
+        (point ? point.pageY : gesture.y) - gesture.startY
+      );
+    }
+  }
+  function handleTouchStart(event) {
+    if (touch)
+      finishTouch(event, true);
+    if (event.touches.length !== 1)
+      return;
+    const point = event.touches[0];
+    const canPull = !!(props2.refresherEnabled && isVertical.value);
+    touch = {
+      identifier: point.identifier,
+      startX: point.pageX,
+      startY: point.pageY,
+      y: point.pageY,
+      pullStartY: scrollElement.value.scrollTop <= 0 ? point.pageY : null,
+      canPull,
+      handledBy: canPull ? "undecided" : "browser"
+    };
+  }
+  function handleTouchMove(event) {
+    if (!touch)
+      return;
+    if (event.touches.length !== 1 || event.touches[0].identifier !== touch.identifier) {
+      finishTouch(event, true);
+      return;
+    }
+    const point = event.touches[0];
+    const dx = point.pageX - touch.startX;
+    const dy = point.pageY - touch.startY;
+    const stepY = point.pageY - touch.y;
+    touch.y = point.pageY;
+    if (!handleRefresherTouchMove(event, dx, dy, stepY)) {
+      onNativeTouchMove(event, dx, dy);
+    }
+  }
+  function handleTouchEnd(event) {
+    finishTouch(event, false);
+  }
+  function handleTouchCancel(event) {
+    finishTouch(event, true);
+  }
+  let removeListeners;
+  onMounted(() => {
+    const element = scrollElement.value;
+    element.addEventListener("touchstart", handleTouchStart, passiveOptions);
+    element.addEventListener("touchmove", handleTouchMove, passive(false));
+    element.addEventListener("touchend", handleTouchEnd, passiveOptions);
+    element.addEventListener("touchcancel", handleTouchCancel, passiveOptions);
+    removeListeners = () => {
+      element.removeEventListener("touchstart", handleTouchStart);
+      element.removeEventListener("touchmove", handleTouchMove);
+      element.removeEventListener("touchend", handleTouchEnd);
+      element.removeEventListener("touchcancel", handleTouchCancel);
+    };
+  });
+  onBeforeUnmount(() => {
+    clearRefreshResetTimer();
+    touch = null;
+    removeListeners == null ? void 0 : removeListeners();
+  });
+  watch(
+    () => props2.refresherTriggered,
+    (val) => {
+      if (!props2.refresherEnabled)
+        return;
+      if (val === true) {
+        setRefreshState(RefreshStateEnum.Refresh);
+      } else if (val === false) {
+        if (state2.refreshState === RefreshStateEnum.Refresh) {
+          setRefreshState(RefreshStateEnum.Restore);
+        } else if (state2.refreshState === RefreshStateEnum.Pulling) {
+          setRefreshState(RefreshStateEnum.Abort);
+        }
+      }
+    }
+  );
+  watch(
+    () => props2.refresherEnabled,
+    (enabled2) => {
+      if (!enabled2) {
+        setRefreshState(RefreshStateEnum.Idle);
+        if (touch) {
+          touch.handledBy = "browser";
+          touch.canPull = false;
+        }
+      }
+    }
+  );
+}
 const props$k = {
   direction: {
     type: [String],
@@ -15221,7 +15281,7 @@ function useScrollViewState(props2) {
     lastScrollToUpperTime: 0,
     lastScrollToLowerTime: 0,
     refresherHeight: 0,
-    refreshState: ""
+    refreshState: RefreshStateEnum.Idle
   });
   return {
     state: state2,
@@ -15230,9 +15290,6 @@ function useScrollViewState(props2) {
   };
 }
 function useScrollViewLoader(props2, state2, scrollTopNumber, scrollLeftNumber, trigger, rootRef, main, content, emit2) {
-  let beforeRefreshing = false;
-  let toUpperNumber = 0;
-  let triggerAbort = false;
   let __transitionEnd = () => {
   };
   const realScrollX = computed(() => {
@@ -15240,6 +15297,26 @@ function useScrollViewLoader(props2, state2, scrollTopNumber, scrollLeftNumber, 
   });
   const realScrollY = computed(() => {
     return props2.scrollY;
+  });
+  useRefresher({
+    props: props2,
+    state: state2,
+    scrollElement: main,
+    isVertical: realScrollY,
+    trigger,
+    emit: emit2,
+    onNativeTouchMove(event, dx, dy) {
+      const horizontal = Math.abs(dx) > Math.abs(dy);
+      if (horizontal ? !realScrollX.value : !realScrollY.value)
+        return;
+      const element = main.value;
+      const position = horizontal ? element.scrollLeft : element.scrollTop;
+      const max = horizontal ? element.scrollWidth - element.offsetWidth : element.scrollHeight - element.offsetHeight;
+      const delta = horizontal ? dx : dy;
+      if (delta > 0 && position > 0 || delta < 0 && position < max) {
+        event.stopPropagation();
+      }
+    }
   });
   const upperThresholdNumber = computed(() => {
     let val = Number(props2.upperThreshold);
@@ -15401,52 +15478,6 @@ function useScrollViewLoader(props2, state2, scrollTopNumber, scrollLeftNumber, 
     content.value.removeEventListener("transitionend", __transitionEnd);
     content.value.removeEventListener("webkitTransitionEnd", __transitionEnd);
   }
-  function _setRefreshState(_state) {
-    if (!props2.refresherEnabled)
-      return;
-    switch (_state) {
-      case "refreshing":
-        state2.refresherHeight = props2.refresherThreshold;
-        if (!beforeRefreshing) {
-          beforeRefreshing = true;
-          trigger("refresherpulling", {}, {
-            deltaY: state2.refresherHeight,
-            dy: state2.refresherHeight
-          });
-          trigger("refresherrefresh", {}, {
-            dy: touchEnd.y - touchStart.y
-          });
-          emit2("update:refresherTriggered", true);
-        }
-        break;
-      case "restore":
-      case "refresherabort":
-        beforeRefreshing = false;
-        state2.refresherHeight = toUpperNumber = 0;
-        if (_state === "restore") {
-          triggerAbort = false;
-          trigger("refresherrestore", {}, {
-            dy: touchEnd.y - touchStart.y
-          });
-        }
-        if (_state === "refresherabort" && triggerAbort) {
-          triggerAbort = false;
-          trigger("refresherabort", {}, {
-            dy: touchEnd.y - touchStart.y
-          });
-        }
-        break;
-    }
-    state2.refreshState = _state;
-  }
-  let touchStart = {
-    x: 0,
-    y: 0
-  };
-  let touchEnd = {
-    x: 0,
-    y: props2.refresherThreshold
-  };
   onMounted(() => {
     nextTick(() => {
       _scrollTopChanged(scrollTopNumber.value);
@@ -15458,109 +15489,10 @@ function useScrollViewLoader(props2, state2, scrollTopNumber, scrollLeftNumber, 
       event.stopPropagation();
       _handleScroll(event);
     };
-    let needStop = null;
-    let __handleTouchMove = function(event) {
-      if (touchStart === null)
-        return;
-      let x = event.touches[0].pageX;
-      let y = event.touches[0].pageY;
-      let _main = main.value;
-      if (Math.abs(x - touchStart.x) > Math.abs(y - touchStart.y)) {
-        if (realScrollX.value) {
-          if (_main.scrollLeft === 0 && x > touchStart.x) {
-            needStop = false;
-            return;
-          } else if (_main.scrollWidth === _main.offsetWidth + _main.scrollLeft && x < touchStart.x) {
-            needStop = false;
-            return;
-          }
-          needStop = true;
-        } else {
-          needStop = false;
-        }
-      } else {
-        if (realScrollY.value) {
-          if (_main.scrollTop === 0 && y > touchStart.y) {
-            needStop = false;
-            if (props2.refresherEnabled && event.cancelable !== false)
-              event.preventDefault();
-          } else if (_main.scrollHeight === _main.offsetHeight + _main.scrollTop && y < touchStart.y) {
-            needStop = false;
-            return;
-          } else {
-            needStop = true;
-          }
-        } else {
-          needStop = false;
-        }
-      }
-      if (needStop) {
-        event.stopPropagation();
-      }
-      if (_main.scrollTop === 0 && event.touches.length === 1) {
-        _setRefreshState("pulling");
-      }
-      if (props2.refresherEnabled && state2.refreshState === "pulling") {
-        const dy = y - touchStart.y;
-        if (toUpperNumber === 0) {
-          toUpperNumber = y;
-        }
-        if (!beforeRefreshing) {
-          state2.refresherHeight = y - toUpperNumber;
-          if (state2.refresherHeight > 0) {
-            triggerAbort = true;
-            trigger("refresherpulling", event, {
-              deltaY: dy,
-              dy
-            });
-          }
-        } else {
-          state2.refresherHeight = dy + props2.refresherThreshold;
-          triggerAbort = false;
-        }
-      }
-    };
-    let __handleTouchStart = function(event) {
-      if (event.touches.length === 1) {
-        touchStart = {
-          x: event.touches[0].pageX,
-          y: event.touches[0].pageY
-        };
-      }
-    };
-    let __handleTouchEnd = function(event) {
-      touchEnd = {
-        x: event.changedTouches[0].pageX,
-        y: event.changedTouches[0].pageY
-      };
-      if (state2.refresherHeight >= props2.refresherThreshold) {
-        _setRefreshState("refreshing");
-      } else {
-        _setRefreshState("refresherabort");
-      }
-      touchStart = {
-        x: 0,
-        y: 0
-      };
-      touchEnd = {
-        x: 0,
-        y: props2.refresherThreshold
-      };
-    };
-    main.value.addEventListener(
-      "touchstart",
-      __handleTouchStart,
-      passiveOptions
-    );
-    main.value.addEventListener("touchmove", __handleTouchMove, passive(false));
     main.value.addEventListener("scroll", __handleScroll, passive(false));
-    main.value.addEventListener("touchend", __handleTouchEnd, passiveOptions);
     const removeScrollendListener = onScrollend(main.value, _handleScrollEnd);
     onBeforeUnmount(() => {
-      main.value.removeEventListener("touchstart", __handleTouchStart);
-      main.value.removeEventListener("touchmove", __handleTouchMove);
       main.value.removeEventListener("scroll", __handleScroll);
-      main.value.removeEventListener("touchend", __handleTouchEnd);
       removeScrollendListener();
     });
   });
@@ -15578,16 +15510,6 @@ function useScrollViewLoader(props2, state2, scrollTopNumber, scrollLeftNumber, 
     () => props2.scrollIntoView,
     (val) => {
       _scrollIntoViewChanged(val);
-    }
-  );
-  watch(
-    () => props2.refresherTriggered,
-    (val) => {
-      if (val === true) {
-        _setRefreshState("refreshing");
-      } else if (val === false) {
-        _setRefreshState("restore");
-      }
     }
   );
   return {
@@ -15677,6 +15599,9 @@ const props$j = {
     type: [Number, String],
     default: 0
   },
+  modelValue: {
+    type: [Number, String]
+  },
   step: {
     type: [Number, String],
     default: 1
@@ -15712,29 +15637,34 @@ const props$j = {
 const index$k = /* @__PURE__ */ defineBuiltInComponent({
   name: "Slider",
   props: props$j,
-  emits: ["changing", "change"],
+  emits: ["changing", "change", "update:modelValue", "update:value"],
   setup(props2, {
     emit: emit2
   }) {
     const sliderRef = ref(null);
     const sliderValueRef = ref(null);
     const sliderHandleRef = ref(null);
-    const sliderValue = ref(Number(props2.value));
+    const propValue = computed(() => props2.modelValue ?? props2.value);
+    const sliderValue = ref(Number(propValue.value));
     if (sliderValue.value < Number(props2.min)) {
       sliderValue.value = Number(props2.min);
     }
     if (sliderValue.value > Number(props2.max)) {
       sliderValue.value = Number(props2.max);
     }
-    watch(() => props2.value, (val) => {
-      sliderValue.value = Number(val);
+    watch(propValue, (val) => {
+      sliderValue.value = Math.max(Number(props2.min), Math.min(Number(props2.max), Number(val)));
     });
     const trigger = useCustomEvent(sliderRef, emit2);
+    const updateModelValue = (value) => {
+      emit2("update:modelValue", value);
+      emit2("update:value", value);
+    };
     const state2 = useSliderState(props2, sliderValue);
     const {
       _onClick,
       _onTrack
-    } = useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger);
+    } = useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger, updateModelValue);
     onMounted(() => {
       useTouchtrack(sliderHandleRef.value, _onTrack);
     });
@@ -15749,7 +15679,9 @@ const index$k = /* @__PURE__ */ defineBuiltInComponent({
         "ref": sliderRef,
         "onClick": withWebEvent(_onClick)
       }, [createVNode("div", {
-        "class": "uni-slider-wrapper"
+        "class": ["uni-slider-wrapper", {
+          "uni-slider-disabled": props2.disabled
+        }]
       }, [createVNode("div", {
         "class": "uni-slider-tap-area"
       }, [createVNode("div", {
@@ -15768,47 +15700,27 @@ const index$k = /* @__PURE__ */ defineBuiltInComponent({
       }, null, 4)], 4)]), withDirectives(createVNode("span", {
         "ref": sliderValueRef,
         "class": "uni-slider-value"
-      }, [sliderValue.value], 512), [[vShow, props2.showValue]])])], 8, ["onClick"]);
+      }, [sliderValue.value], 512), [[vShow, props2.showValue]])], 2)], 8, ["onClick"]);
     };
   }
 });
 const getValueWidth = (value, min, max) => {
   max = Number(max);
   min = Number(min);
-  return 100 * (value - min) / (max - min) + "%";
+  return max > min ? 100 * (value - min) / (max - min) + "%" : "0%";
 };
 function useSliderState(props2, sliderValue) {
   const _getValueWidth = () => {
     return getValueWidth(sliderValue.value, props2.min, props2.max);
   };
-  const _getBgColor = () => {
-    const backgroundColor = props2.backgroundColor;
-    const color = props2.color;
-    if (backgroundColor && backgroundColor !== "#e9e9e9") {
-      return backgroundColor;
-    }
-    if (color && color !== "#007aff")
-      return color;
-    return backgroundColor || color;
-  };
-  const _getActiveColor = () => {
-    const activeColor = props2.activeColor;
-    const selectedColor = props2.selectedColor;
-    if (activeColor && activeColor !== "#007aff")
-      return activeColor;
-    if (selectedColor && selectedColor !== "#e9e9e9") {
-      return selectedColor;
-    }
-    return activeColor || selectedColor;
-  };
   return {
-    setBgColor: () => createBackgroundColorStyle(_getBgColor()),
+    setBgColor: () => createBackgroundColorStyle(props2.backgroundColor || props2.color),
     setBlockBg: () => ({
       left: _getValueWidth()
     }),
     setActiveColor: () => withBackgroundColor({
       width: _getValueWidth()
-    }, _getActiveColor()),
+    }, props2.activeColor || props2.selectedColor),
     setBlockStyle: () => withBackgroundColor({
       width: props2.blockSize + "px",
       height: props2.blockSize + "px",
@@ -15818,7 +15730,7 @@ function useSliderState(props2, sliderValue) {
     }, props2.blockColor)
   };
 }
-function useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger) {
+function useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger, updateModelValue) {
   const truthStep = computed(() => {
     const step = Number(props2.step);
     if (isNaN(step)) {
@@ -15839,6 +15751,7 @@ function useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger
     return Math.round((value - min) / step) * step + min;
   };
   const _onUserChangedValue = (e2) => {
+    const previousValue = sliderValue.value;
     const max = Number(props2.max);
     const min = Number(props2.min);
     const sliderRightBox = sliderValueRef.value;
@@ -15851,6 +15764,9 @@ function useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger
     const proportion = (e2.x - boxLeft) / offsetWidth;
     const stepDecimal = (truthStep.value + "").split(".")[1];
     sliderValue.value = parseFloat(_filterValue(min, truthStep.value, lerp(min, max, proportion)).toFixed(stepDecimal ? stepDecimal.length : 0));
+    if (sliderValue.value !== previousValue) {
+      updateModelValue(sliderValue.value);
+    }
   };
   const _onTrack = (e2) => {
     if (!props2.disabled) {
@@ -15866,7 +15782,13 @@ function useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger
   const uniForm = inject(uniFormKey, false);
   if (!!uniForm) {
     const field = {
-      reset: () => sliderValue.value = Number(props2.min),
+      reset: () => {
+        const value = Number(props2.min);
+        if (sliderValue.value !== value) {
+          sliderValue.value = value;
+          updateModelValue(value);
+        }
+      },
       submit: () => {
         const data = ["", null];
         if (props2.name !== "") {
@@ -16755,7 +16677,7 @@ const index$j = /* @__PURE__ */ defineBuiltInComponent({
         "style": switchInputStyle
       }, null, 6), [[vShow, type === "switch"]]), withDirectives(createVNode("div", {
         "class": "uni-checkbox-input"
-      }, [realCheckValue ? createSvgIconVNode(ICON_PATH_SUCCESS_NO_CIRCLE, props2.color, 22) : ""], 512), [[vShow, type === "checkbox"]])])], 16, ["id", "onClick"]);
+      }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.color, 22) : ""], 512), [[vShow, type === "checkbox"]])])], 16, ["id", "onClick"]);
     };
   }
 });
@@ -16876,29 +16798,23 @@ const index$i = /* @__PURE__ */ defineBuiltInComponent({
     };
   }
 });
-const webSelectionProps = fieldSelectionProps;
-const props$f = /* @__PURE__ */ extend(
-  {},
-  props$p,
-  {
-    placeholderClass: {
-      type: String,
-      default: "input-placeholder"
-    },
-    autoHeight: {
-      type: [Boolean, String],
-      default: false
-    },
-    confirmType: {
-      type: String,
-      default: "return",
-      validator(val) {
-        return ConfirmTypes.concat("return").includes(val);
-      }
-    }
+const props$f = /* @__PURE__ */ extend({}, props$p, {
+  placeholderClass: {
+    type: String,
+    default: "input-placeholder"
   },
-  webSelectionProps
-);
+  autoHeight: {
+    type: [Boolean, String],
+    default: false
+  },
+  confirmType: {
+    type: String,
+    default: "return",
+    validator(val) {
+      return ConfirmTypes.concat("return").includes(val);
+    }
+  }
+});
 let fixMargin = false;
 const ConfirmTypes = ["done", "go", "next", "search", "send"];
 function setFixMargin() {
@@ -16910,7 +16826,6 @@ function useTextarea(props2, { emit: emit2, expose }) {
   const rootRef = ref(null);
   const wrapperRef = ref(null);
   const { fieldRef, state: state2, scopedAttrsState, fixDisabledColor, trigger } = useField(props2, rootRef, emit2);
-  const selectionRef = useFieldSelection(props2, fieldRef);
   const valueCompute = computed(() => state2.value.split(LINEFEED));
   const isDone = computed(() => ConfirmTypes.includes(props2.confirmType));
   const heightRef = ref(0);
@@ -16980,7 +16895,6 @@ function useTextarea(props2, { emit: emit2, expose }) {
     fieldRef,
     state: state2,
     scopedAttrsState,
-    selectionRef,
     fixDisabledColor,
     valueCompute,
     lineRef,
@@ -17001,7 +16915,6 @@ const index$h = /* @__PURE__ */ defineBuiltInComponent({
       fieldRef,
       state: state2,
       scopedAttrsState,
-      selectionRef,
       fixDisabledColor,
       valueCompute,
       lineRef,
@@ -17020,7 +16933,6 @@ const index$h = /* @__PURE__ */ defineBuiltInComponent({
         "maxlength": state2.maxlength,
         "class": {
           "uni-textarea-textarea": true,
-          "uni-field-selection": !!props2.selectionClass,
           "uni-textarea-textarea-fix-margin": fixMargin
         },
         "style": {
@@ -17041,7 +16953,6 @@ const index$h = /* @__PURE__ */ defineBuiltInComponent({
         "inputmode": props2.inputmode,
         "class": {
           "uni-textarea-textarea": true,
-          "uni-field-selection": !!props2.selectionClass,
           "uni-textarea-textarea-fix-margin": fixMargin
         },
         "style": {
@@ -17061,13 +16972,7 @@ const index$h = /* @__PURE__ */ defineBuiltInComponent({
       }, [createVNode("div", {
         "ref": wrapperRef,
         "class": "uni-textarea-wrapper"
-      }, [props2.selectionClass && createVNode("div", mergeProps({
-        "ref": selectionRef
-      }, scopedAttrsState.attrs, {
-        "class": ["uni-field-selection-probe", props2.selectionClass],
-        "aria-hidden": "true",
-        "style": fieldSelectionProbeStyle
-      }), null, 16), withDirectives(createVNode("div", mergeProps(scopedAttrsState.attrs, {
+      }, [withDirectives(createVNode("div", mergeProps(scopedAttrsState.attrs, {
         "style": props2.placeholderStyle,
         "class": ["uni-textarea-placeholder", props2.placeholderClass]
       }), [props2.placeholder], 16), [[vShow, !state2.value.length]]), createVNode("div", {
@@ -17440,7 +17345,7 @@ const index$e = {
     initApp$1(app);
     initViewPlugin(app);
     initServicePlugin(app);
-    if (!app.config.warnHandler) {
+    if ((process.env.NODE_ENV !== "production" || true) && !app.config.warnHandler) {
       app.config.warnHandler = warnHandler;
     }
     if (__UNI_FEATURE_PAGES__) {
@@ -17599,6 +17504,7 @@ function setupPage(comp, path) {
       }
       instance2.onReachBottom = reactive([]);
       instance2.onPageScroll = reactive([]);
+      const scrollWatchOptions = { once: true };
       watch(
         [instance2.onReachBottom, instance2.onPageScroll],
         () => {
@@ -17607,7 +17513,7 @@ function setupPage(comp, path) {
             initPageScrollListener(instance2, pageMeta);
           }
         },
-        { once: true }
+        scrollWatchOptions
       );
       onBeforeMount(() => {
         onPageShow(instance2, pageMeta);
@@ -17712,7 +17618,7 @@ function setupApp(comp) {
   });
 }
 function onResize() {
-  const { windowWidth, windowHeight, screenWidth, screenHeight } = uni.getSystemInfoSync();
+  const { windowWidth, windowHeight, screenWidth, screenHeight } = uni.getWindowInfo();
   const landscape = Math.abs(Number(window.orientation)) === 90;
   const deviceOrientation = landscape ? "landscape" : "portrait";
   UniServiceJSBridge.emit(ON_RESIZE, {
@@ -17874,9 +17780,7 @@ function useGesture(props2, videoState, videoRef, fullscreenState) {
         state2.gestureType = "stop";
         return;
       }
-      changeToastThin();
-      state2.gestureType = "volume";
-      state2.volumeOld = video.volume;
+      startVolume();
       if (!fullscreenState.fullscreen) {
         stop();
       }
@@ -17891,9 +17795,16 @@ function useGesture(props2, videoState, videoRef, fullscreenState) {
       event.preventDefault();
     }
     if (state2.gestureType === "progress" && state2.currentTimeOld !== state2.currentTimeNew) {
-      video.currentTime = state2.currentTimeNew;
+      if (event.type === "touchcancel") {
+        state2.currentTimeNew = state2.currentTimeOld;
+      } else {
+        video.currentTime = state2.currentTimeNew;
+      }
     }
-    state2.gestureType = "none";
+    if (state2.gestureType === "volume")
+      endVolume();
+    else
+      state2.gestureType = "none";
   }
   function changeProgress(x) {
     const duration = videoState.currentDuration;
@@ -17922,8 +17833,26 @@ function useGesture(props2, videoState, videoRef, fullscreenState) {
       state2.volumeNew = value;
     }
   }
+  function startVolume() {
+    changeToastThin();
+    state2.gestureType = "volume";
+    state2.volumeOld = videoRef.value.volume;
+    state2.volumeNew = state2.volumeOld;
+  }
+  function endVolume() {
+    state2.gestureType = "none";
+    if (changeToastThinTimer != null)
+      clearTimeout(changeToastThinTimer);
+    changeToastThinTimer = null;
+    clearChangeShowToast();
+    state2.toastThin = false;
+  }
+  onBeforeUnmount(endVolume);
   return {
     state: state2,
+    startVolume,
+    changeVolume,
+    endVolume,
     onTouchstart,
     onTouchmove,
     onTouchend
@@ -18141,7 +18070,7 @@ function useVideo(props2, attrs2, trigger) {
     onTimeUpdate
   };
 }
-function useControls(props2, videoState, seek, seeking) {
+function useControls(props2, videoState, containerRef, gesture, seek, seeking) {
   const progressRef = ref(null);
   const ballRef = ref(null);
   const centerPlayBtnShow = computed(() => props2.showCenterPlayBtn && !videoState.start);
@@ -18156,18 +18085,10 @@ function useControls(props2, videoState, seek, seeking) {
     controlsVisible
   });
   function clickProgress(event) {
-    const $progress = progressRef.value;
-    let element = event.target;
-    let x = event.offsetX;
-    while (element && element !== $progress) {
-      x += element.offsetLeft;
-      element = element.parentNode;
-    }
-    const w = $progress.offsetWidth;
-    let progress = 0;
-    if (x >= 0 && x <= w) {
-      progress = x / w;
-      seek(videoState.currentDuration * progress);
+    const rect = progressRef.value.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    if (rect.width > 0 && x >= 0 && x <= rect.width) {
+      seek(videoState.currentDuration * x / rect.width);
     }
   }
   function toggleControls() {
@@ -18185,10 +18106,12 @@ function useControls(props2, videoState, seek, seeking) {
       hideTiming = null;
     }
   }
+  let removeProgressListeners;
   onBeforeUnmount(() => {
     if (hideTiming) {
       clearTimeout(hideTiming);
     }
+    removeProgressListeners == null ? void 0 : removeProgressListeners();
   });
   watch(() => state2.controlsShow && videoState.playing && !state2.controlsTouching, (val) => {
     if (val) {
@@ -18203,54 +18126,185 @@ function useControls(props2, videoState, seek, seeking) {
     let originY;
     let moveOnce = true;
     let originProgress;
+    let trackWidth;
+    let trackLeft;
+    let mouseDragging = false;
+    let draggingTrack = false;
+    let draggingVideo = false;
+    let draggingVolume = false;
+    let suppressClick = false;
     const ball = ballRef.value;
-    function touchmove2(event) {
-      const toucher = event.targetTouches[0];
+    const progress = progressRef.value;
+    const container = containerRef.value;
+    function updateDrag(event) {
+      const toucher = event.type === "touchmove" ? event.targetTouches[0] : event;
       const pageX = toucher.pageX;
       const pageY = toucher.pageY;
-      if (moveOnce && Math.abs(pageX - originX) < Math.abs(pageY - originY)) {
-        touchend(event);
+      if (pageX === originX && pageY === originY && moveOnce)
+        return;
+      if ((event.type === "touchmove" || mouseDragging && draggingVideo) && moveOnce && Math.abs(pageX - originX) < Math.abs(pageY - originY)) {
+        if (mouseDragging && (props2.pageGesture || props2.vslideGesture)) {
+          gesture.startVolume();
+          draggingVolume = true;
+          moveOnce = false;
+        } else {
+          if (mouseDragging)
+            mousecancel();
+          else
+            endDrag(event);
+          return;
+        }
+      }
+      if (draggingVolume) {
+        gesture.changeVolume(pageY - originY);
+        event.preventDefault();
+        event.stopPropagation();
         return;
       }
-      moveOnce = false;
-      const progressEl = progressRef.value;
-      const w = progressEl.offsetWidth;
-      let progress = originProgress + (pageX - originX) / w * 100;
-      if (progress < 0) {
-        progress = 0;
-      } else if (progress > 100) {
-        progress = 100;
+      if (mouseDragging && draggingVideo && !props2.enableProgressGesture) {
+        mousecancel();
+        return;
       }
-      videoState.progress = progress;
-      seeking == null ? void 0 : seeking(videoState.currentDuration * progress / 100);
+      if (moveOnce && pageX === originX)
+        return;
+      if (mouseDragging && moveOnce)
+        state2.controlsVisible = true;
+      moveOnce = false;
+      let progress2 = mouseDragging && draggingTrack ? (toucher.clientX - trackLeft) / trackWidth * 100 : originProgress + (pageX - originX) / trackWidth * 100;
+      if (progress2 < 0) {
+        progress2 = 0;
+      } else if (progress2 > 100) {
+        progress2 = 100;
+      }
+      if (!state2.seeking || progress2 !== videoState.progress) {
+        videoState.progress = progress2;
+        seeking == null ? void 0 : seeking(videoState.currentDuration * progress2 / 100);
+      }
       state2.seeking = true;
       event.preventDefault();
       event.stopPropagation();
     }
-    function touchend(event) {
+    function endDrag(event) {
+      if (mouseDragging)
+        return;
       state2.controlsTouching = false;
       if (state2.touching) {
-        ball.removeEventListener("touchmove", touchmove2, passiveOptions2);
-        if (!moveOnce) {
+        ball.removeEventListener("touchmove", updateDrag, passiveOptions2);
+        if (state2.seeking) {
           event.preventDefault();
           event.stopPropagation();
-          seek(videoState.currentDuration * videoState.progress / 100);
+          if (event.type === "touchcancel")
+            resetProgress();
+          else
+            seek(videoState.currentDuration * videoState.progress / 100);
         }
+        state2.seeking = false;
         state2.touching = false;
       }
     }
-    ball.addEventListener("touchstart", (event) => {
+    function start(toucher, fromVideo = false) {
+      const rect = (fromVideo ? container : progress).getBoundingClientRect();
+      trackWidth = rect.width;
+      if (!trackWidth)
+        return false;
+      trackLeft = rect.left;
+      suppressClick = false;
       state2.controlsTouching = true;
-      const toucher = event.targetTouches[0];
       originX = toucher.pageX;
       originY = toucher.pageY;
       originProgress = videoState.progress;
       moveOnce = true;
+      state2.seeking = false;
       state2.touching = true;
-      ball.addEventListener("touchmove", touchmove2, passiveOptions2);
-    });
-    ball.addEventListener("touchend", touchend);
-    ball.addEventListener("touchcancel", touchend);
+      return true;
+    }
+    function touchstart2(event) {
+      if (state2.touching || !start(event.targetTouches[0]))
+        return;
+      ball.addEventListener("touchmove", updateDrag, passiveOptions2);
+    }
+    function releaseMouse() {
+      if (draggingVolume) {
+        gesture.endVolume();
+        draggingVolume = false;
+      }
+      mouseDragging = false;
+      window.removeEventListener("mousemove", mousemove, true);
+      window.removeEventListener("mouseup", mouseend, true);
+      window.removeEventListener("blur", mousecancel);
+    }
+    function mousestart(event) {
+      if (event.button !== 0 || state2.touching)
+        return;
+      suppressClick = false;
+      const target = event.target;
+      const fromVideo = !progress.contains(target);
+      if (fromVideo && (!props2.enableProgressGesture && !props2.pageGesture && !props2.vslideGesture || target.closest(".uni-video-bar, .uni-video-cover-play-button, .uni-video-slots")))
+        return;
+      if (!start(event, fromVideo))
+        return;
+      draggingTrack = !fromVideo && !ball.contains(target);
+      draggingVideo = fromVideo;
+      event.preventDefault();
+      event.stopPropagation();
+      mouseDragging = true;
+      window.addEventListener("mousemove", mousemove, {
+        capture: true,
+        passive: false
+      });
+      window.addEventListener("mouseup", mouseend, true);
+      window.addEventListener("blur", mousecancel);
+    }
+    function mousemove(event) {
+      if (!(event.buttons & 1)) {
+        mouseend(event);
+        return;
+      }
+      updateDrag(event);
+    }
+    function mouseend(event) {
+      if (event.type === "mouseup" && event.button !== 0)
+        return;
+      if (!moveOnce || event.pageX !== originX || event.pageY !== originY)
+        updateDrag(event);
+      suppressClick = !moveOnce;
+      releaseMouse();
+      endDrag(event);
+    }
+    function mousecancel() {
+      suppressClick = !moveOnce;
+      releaseMouse();
+      state2.controlsTouching = state2.touching = false;
+      resetProgress();
+    }
+    function resetProgress() {
+      if (state2.seeking) {
+        videoState.progress = originProgress;
+        seeking == null ? void 0 : seeking(videoState.currentDuration * originProgress / 100);
+        state2.seeking = false;
+      }
+    }
+    function click(event) {
+      if (!suppressClick)
+        return;
+      suppressClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    container.addEventListener("mousedown", mousestart);
+    container.addEventListener("click", click, true);
+    ball.addEventListener("touchstart", touchstart2);
+    ball.addEventListener("touchend", endDrag);
+    ball.addEventListener("touchcancel", endDrag);
+    removeProgressListeners = () => {
+      releaseMouse();
+      container.removeEventListener("mousedown", mousestart);
+      container.removeEventListener("click", click, true);
+      ball.removeEventListener("touchstart", touchstart2);
+      ball.removeEventListener("touchmove", updateDrag);
+      ball.removeEventListener("touchend", endDrag);
+      ball.removeEventListener("touchcancel", endDrag);
+    };
   });
   return {
     state: state2,
@@ -18372,7 +18426,7 @@ function useContext(play, pause, stop, seek, sendDanmu, playbackRate, requestFul
   }, id2, true);
 }
 function useProgressing(videoState, gestureState, controlsState, autoHideEnd, autoHideStart) {
-  const progressing = computed(() => gestureState.gestureType === "progress" || controlsState.touching);
+  const progressing = computed(() => gestureState.gestureType === "progress" || controlsState.touching && controlsState.seeking);
   watch(progressing, (val) => {
     videoState.pauseUpdatingCurrentTime = val;
     controlsState.controlsTouching = val;
@@ -18535,12 +18589,13 @@ function useVideoComponent(props2, {
     requestFullScreen,
     exitFullScreen
   } = useFullscreen(trigger, containerRef, videoRef, userActionState, rootRef);
+  const gesture = useGesture(props2, videoState, videoRef, fullscreenState);
   const {
     state: gestureState,
     onTouchstart,
     onTouchend,
     onTouchmove
-  } = useGesture(props2, videoState, videoRef, fullscreenState);
+  } = gesture;
   const {
     state: controlsState,
     progressRef,
@@ -18549,7 +18604,7 @@ function useVideoComponent(props2, {
     toggleControls,
     autoHideEnd,
     autoHideStart
-  } = useControls(props2, videoState, seek, (currentTimeNew) => {
+  } = useControls(props2, videoState, containerRef, gesture, seek, (currentTimeNew) => {
     gestureState.currentTimeNew = currentTimeNew;
   });
   useContext(play, pause, stop, seek, sendDanmu, playbackRate, requestFullScreen, exitFullScreen);
@@ -18570,9 +18625,13 @@ function useVideoComponent(props2, {
     render: () => {
       return createVNode("div", {
         "ref": containerRef,
-        "class": "uni-video-container",
+        "class": {
+          "uni-video-container": true,
+          "uni-video-container-seekable": props2.enableProgressGesture || props2.pageGesture || props2.vslideGesture
+        },
         "onTouchstart": onTouchstart,
         "onTouchend": onTouchend,
+        "onTouchcancel": onTouchend,
         "onTouchmove": onTouchmove,
         "onFullscreenchange": withModifiers(onFullscreenChange, ["stop"]),
         "onWebkitfullscreenchange": withModifiers(($event) => onFullscreenChange($event, true), ["stop"])
@@ -18610,11 +18669,13 @@ function useVideoComponent(props2, {
         "onWebkitendfullscreen": () => emitFullscreenChange(false),
         "onX5videoexitfullscreen": () => emitFullscreenChange(false)
       }), null, 16, ["muted", "loop", "src", "poster", "autoplay", "webkit-playsinline", "playsinline", "onDurationchange", "onLoadedmetadata", "onProgress", "onWaiting", "onError", "onPlay", "onPause", "onEnded", "onTimeupdate", "onWebkitbeginfullscreen", "onX5videoenterfullscreen", "onWebkitendfullscreen", "onX5videoexitfullscreen"]), withDirectives(createVNode("div", {
-        "class": "uni-video-bar uni-video-bar-full",
+        "class": {
+          "uni-video-bar": true,
+          "uni-video-bar-full": true,
+          "uni-video-bar-no-progress": !props2.showProgress
+        },
         "onClick": withModifiers(() => {
         }, ["stop"])
-      }, [createVNode("div", {
-        "class": "uni-video-controls"
       }, [withDirectives(createVNode("div", {
         "class": {
           "uni-video-icon": true,
@@ -18627,38 +18688,30 @@ function useVideoComponent(props2, {
         "class": "uni-video-current-time"
       }, [formatTime(videoState.currentTime)], 512), [[vShow, props2.showProgress]]), withDirectives(createVNode("div", {
         "ref": progressRef,
-        "class": "uni-video-progress-container",
-        "onClick": withModifiers(clickProgress, ["stop"])
-      }, [createVNode("div", {
         "class": {
           "uni-video-progress": true,
           "uni-video-progress-progressing": progressing.value
-        }
+        },
+        "style": {
+          // 伪元素绘制播放和缓冲进度，圆点保留独立的拖动区域。
+          "--uni-video-progress": videoState.progress + "%",
+          "--uni-video-buffered": videoState.buffered + "%"
+        },
+        "onClick": withModifiers(clickProgress, ["stop"])
       }, [createVNode("div", {
-        "style": {
-          width: videoState.buffered - videoState.progress + "%",
-          left: videoState.progress + "%"
-        },
-        "class": "uni-video-progress-buffered"
-      }, null, 4), createVNode("div", {
-        "style": {
-          width: videoState.progress + "%"
-        },
-        "class": "uni-video-progress-played"
-      }, null, 4), createVNode("div", {
         "ref": ballRef,
         "style": {
           left: videoState.progress + "%"
         },
+        "onClick": withModifiers(() => {
+        }, ["stop"]),
         "class": {
           "uni-video-ball": true,
           "uni-video-ball-progressing": progressing.value
         }
-      }, [createVNode("div", {
-        "class": "uni-video-inner"
-      }, null)], 6)], 2)], 8, ["onClick"]), [[vShow, props2.showProgress]]), withDirectives(createVNode("div", {
+      }, null, 14, ["onClick"])], 14, ["onClick"]), [[vShow, props2.showProgress]]), withDirectives(createVNode("div", {
         "class": "uni-video-duration"
-      }, [formatTime(videoState.currentDuration)], 512), [[vShow, props2.showProgress]])]), withDirectives(createVNode("div", {
+      }, [formatTime(videoState.currentDuration)], 512), [[vShow, props2.showProgress]]), withDirectives(createVNode("div", {
         "class": {
           "uni-video-icon": true,
           "uni-video-danmu-button": true,
@@ -18672,7 +18725,7 @@ function useVideoComponent(props2, {
           "uni-video-type-fullscreen": fullscreenState.fullscreen
         },
         "onClick": withModifiers(() => toggleFullscreen(!fullscreenState.fullscreen), ["stop"])
-      }, null, 10, ["onClick"]), [[vShow, props2.showFullscreenBtn]])], 8, ["onClick"]), [[vShow, controlsState.controlsShow]]), withDirectives(createVNode("div", {
+      }, null, 10, ["onClick"]), [[vShow, props2.showFullscreenBtn]])], 10, ["onClick"]), [[vShow, controlsState.controlsShow]]), withDirectives(createVNode("div", {
         "ref": danmuRef,
         "style": "z-index: 0;",
         "class": "uni-video-danmu"
@@ -18680,40 +18733,31 @@ function useVideoComponent(props2, {
         "class": "uni-video-cover",
         "onClick": withModifiers(() => {
         }, ["stop"])
-      }, [createVNode("div", {
+      }, null, 8, ["onClick"]), controlsState.centerPlayBtnShow && createVNode("div", {
         "class": "uni-video-cover-play-button uni-video-icon",
         "onClick": withModifiers(play, ["stop"])
-      }, null, 8, ["onClick"])], 8, ["onClick"]), createVNode("div", {
-        "class": "uni-video-loading"
-      }, [gestureState.gestureType === "volume" ? createVNode("div", {
+      }, null, 8, ["onClick"]), gestureState.gestureType === "volume" ? createVNode("div", {
         "class": {
           "uni-video-toast-container": true,
           "uni-video-toast-container-thin": gestureState.toastThin
-        },
-        "style": {
-          marginTop: `5px`
         }
-      }, [!gestureState.toastThin && gestureState.volumeNew > 0 && gestureState.gestureType === "volume" ? createVNode("text", {
+      }, [!gestureState.toastThin && createVNode("span", {
         "class": "uni-video-icon uni-video-toast-icon"
-      }, [""]) : !gestureState.toastThin && createVNode("text", {
-        "class": "uni-video-icon uni-video-toast-icon"
-      }, [""]), createVNode("div", {
+      }, [gestureState.volumeNew > 0 ? "" : ""]), createVNode("div", {
         "class": "uni-video-toast-draw",
         "style": {
           width: `${gestureState.volumeNew * 100}%`
         }
-      }, null)], 2) : null]), createVNode("div", {
+      }, null)], 2) : null, createVNode("div", {
         "class": {
           "uni-video-toast": true,
           "uni-video-toast-progress": progressing.value
         }
-      }, [createVNode("div", {
-        "class": "uni-video-toast-title"
       }, [createVNode("span", {
         "class": "uni-video-toast-title-current-time"
-      }, [formatTime(gestureState.currentTimeNew)]), " / ", formatTime(videoState.currentDuration)])], 2), createVNode("div", {
+      }, [formatTime(gestureState.currentTimeNew)]), " / ", formatTime(videoState.currentDuration)], 2), createVNode("div", {
         "class": "uni-video-slots"
-      }, [slots.default && slots.default()])], 40, ["onTouchstart", "onTouchend", "onTouchmove", "onFullscreenchange", "onWebkitfullscreenchange"]);
+      }, [slots.default && slots.default()])], 42, ["onTouchstart", "onTouchend", "onTouchcancel", "onTouchmove", "onFullscreenchange", "onWebkitfullscreenchange"]);
     }
   };
 }
@@ -23002,13 +23046,13 @@ const navigateBack = /* @__PURE__ */ defineAsyncApi(
 );
 const navigateTo = /* @__PURE__ */ defineAsyncApi(
   API_NAVIGATE_TO,
-  // @ts-expect-error
-  ({ url, events, isAutomatedTesting }, { resolve, reject }) => {
+  function navigateTo2(args, callbacks2) {
+    const { url, events, isAutomatedTesting } = args;
+    const { resolve, reject } = callbacks2;
     if (!entryPageState.handledBeforeEntryPageRoutes) {
-      navigateToPagesBeforeEntryPages.push({
-        args: { type: API_NAVIGATE_TO, url, events, isAutomatedTesting },
-        resolve,
-        reject
+      const options = { url, events, isAutomatedTesting };
+      navigateToPagesBeforeEntryPages.push(() => {
+        navigateTo2(options, callbacks2);
       });
       return;
     }
@@ -23016,6 +23060,116 @@ const navigateTo = /* @__PURE__ */ defineAsyncApi(
   },
   NavigateToProtocol,
   NavigateToOptions
+);
+function removeLastPage() {
+  const page = getCurrentPage();
+  if (!page) {
+    return;
+  }
+  const $page = getPage$BasePage(page);
+  removePage(normalizeRouteKey($page.path, $page.id));
+}
+const redirectTo = /* @__PURE__ */ defineAsyncApi(
+  API_REDIRECT_TO,
+  function redirectTo2(args, callbacks2) {
+    const { url, isAutomatedTesting } = args;
+    const { resolve, reject } = callbacks2;
+    if (!entryPageState.handledBeforeEntryPageRoutes) {
+      const options = { url, isAutomatedTesting };
+      redirectToPagesBeforeEntryPages.push(() => {
+        redirectTo2(options, callbacks2);
+      });
+      return;
+    }
+    {
+      removeLastPage();
+    }
+    return navigate({ type: API_REDIRECT_TO, url, isAutomatedTesting }).then(resolve).catch(reject);
+  },
+  RedirectToProtocol,
+  RedirectToOptions
+);
+function removeAllPages() {
+  const keys = getCurrentPagesMap().keys();
+  for (const routeKey of keys) {
+    removePage(routeKey);
+  }
+}
+const reLaunch = /* @__PURE__ */ defineAsyncApi(
+  API_RE_LAUNCH,
+  function reLaunch2(args, callbacks2) {
+    const { url, isAutomatedTesting } = args;
+    const { resolve, reject } = callbacks2;
+    if (!entryPageState.handledBeforeEntryPageRoutes) {
+      const options = { url, isAutomatedTesting };
+      reLaunchPagesBeforeEntryPages.push(() => {
+        reLaunch2(options, callbacks2);
+      });
+      return;
+    }
+    {
+      removeAllPages();
+    }
+    return navigate({ type: API_RE_LAUNCH, url, isAutomatedTesting }).then(resolve).catch(reject);
+  },
+  ReLaunchProtocol,
+  ReLaunchOptions
+);
+function removeNonTabBarPages(targetPageId) {
+  const curTabBarPageVm = getCurrentPageVm();
+  if (!curTabBarPageVm) {
+    return;
+  }
+  const pagesMap = getCurrentPagesMap();
+  const keys = pagesMap.keys();
+  for (const routeKey of keys) {
+    const page = pagesMap.get(routeKey);
+    if (!page.$.__isTabBar) {
+      removePage(routeKey);
+    } else {
+      page.$.__isActive = targetPageId !== void 0 && getPage$BasePage(page).id === targetPageId;
+    }
+  }
+  if (curTabBarPageVm.$.__isTabBar && (targetPageId === void 0 || getPage$BasePage(curTabBarPageVm).id !== targetPageId)) {
+    curTabBarPageVm.$.__isVisible = false;
+    invokeHook(curTabBarPageVm, ON_HIDE);
+  }
+}
+function isSamePage(url, $page) {
+  return url === $page.fullPath || url === "/" && $page.meta.isEntry;
+}
+function getTabBarPageId(url) {
+  const pages = getCurrentPagesMap().values();
+  for (const page of pages) {
+    const $page = getPage$BasePage(page);
+    if (isSamePage(url, $page)) {
+      page.$.__isActive = true;
+      return $page.id;
+    }
+  }
+}
+const switchTab = /* @__PURE__ */ defineAsyncApi(
+  API_SWITCH_TAB,
+  function switchTab2(args, callbacks2) {
+    const { url, tabBarText, isAutomatedTesting } = args;
+    const { resolve, reject } = callbacks2;
+    if (!entryPageState.handledBeforeEntryPageRoutes) {
+      const options = { url, tabBarText, isAutomatedTesting };
+      switchTabPagesBeforeEntryPages.push(() => {
+        switchTab2(options, callbacks2);
+      });
+      return;
+    }
+    {
+      removeNonTabBarPages();
+    }
+    return navigate(
+      { type: API_SWITCH_TAB, url, tabBarText, isAutomatedTesting },
+      getTabBarPageId(url)
+    ).then(resolve).catch(reject);
+  },
+  SwitchTabProtocol,
+  SwitchTabOptions
 );
 const preloadPage = /* @__PURE__ */ defineAsyncApi(
   API_PRELOAD_PAGE,
@@ -23220,16 +23374,17 @@ const showModal = /* @__PURE__ */ defineAsyncApi(
   ShowModalOptions
 );
 const ToastIconClassName$1 = "uni-toast__icon";
+function createToastIconVNode(icon) {
+  return createVNode(createSvgIconVNode(icon === "success" ? ICON_PATH_SUCCESS_NO_CIRCLE : ICON_PATH_WARN, "#fff", 36), {
+    class: ToastIconClassName$1
+  });
+}
 function createToastIcon$1(icon) {
   switch (icon) {
     case "success":
-      return createVNode(createSvgIconVNode(ICON_PATH_SUCCESS_NO_CIRCLE, "#fff", 36), {
-        class: ToastIconClassName$1
-      });
+      return createToastIconVNode(icon);
     case "error":
-      return createVNode(createSvgIconVNode(ICON_PATH_WARN, "#fff", 36), {
-        class: ToastIconClassName$1
-      });
+      return createToastIconVNode(icon);
     case "loading":
       return createVNode("i", {
         "class": [ToastIconClassName$1, "uni-loading"]
@@ -23342,6 +23497,13 @@ function createToast(controller, args, type, pageId) {
   controller.token++;
   if (!controller.state) {
     controller.state = reactive(extend({}, args, { visible: false }));
+    if (controller === pageToast) {
+      onPageUnload((pageId2) => {
+        if (pageToast.pageId === pageId2 && pageToast.type === "onShowToast") {
+          hidePopup("onHideToast", pageToast);
+        }
+      });
+    }
     nextTick(() => {
       watchVisible(controller);
       if (controller === pageToast) {
@@ -23445,11 +23607,6 @@ function hidePopup(type, controller) {
     }
   }, 10);
 }
-onPageUnload((pageId) => {
-  if (pageToast.pageId === pageId && pageToast.type === "onShowToast") {
-    hidePopup("onHideToast", pageToast);
-  }
-});
 const POPUP_EDGE = 6;
 function usePopupStyle(props2, triangleColor = "#fcfcfd") {
   const popupWidth = ref(0);
@@ -23929,8 +24086,9 @@ const setNavigationBarColor = /* @__PURE__ */ defineAsyncApi(
 const showNavigationBarLoading = /* @__PURE__ */ defineAsyncApi(
   API_SHOW_NAVIGATION_BAR_LOADING,
   (args, { resolve, reject }) => {
+    const pageMeta = getCurrentPageMeta();
     setNavigationBar(
-      getCurrentPageMeta(),
+      pageMeta,
       API_SHOW_NAVIGATION_BAR_LOADING,
       args || {},
       resolve,
@@ -23965,7 +24123,7 @@ const setNavigationBarTitle = /* @__PURE__ */ defineAsyncApi(
 );
 const pageScrollTo = /* @__PURE__ */ defineAsyncApi(
   API_PAGE_SCROLL_TO,
-  ({ scrollTop, selector, duration }, { resolve }) => {
+  ({ scrollTop, selector, duration, offsetTop }, { resolve }) => {
     scrollTo(selector || scrollTop || 0, duration, true);
     resolve();
   },
@@ -27079,7 +27237,8 @@ function useTabBarStyle(tabBar) {
       };
     }
     return {
-      backgroundColor: BORDER_COLORS[borderStyle2] || BORDER_COLORS["black"]
+      // 主题解析后的 rgba 可直接使用，未解析的变量仍按原有规则回退。
+      backgroundColor: BORDER_COLORS[borderStyle2] || (isString(borderStyle2) && borderStyle2.startsWith("rgba(") ? borderStyle2 : BORDER_COLORS["black"])
     };
   });
   const placeholderStyle = computed(() => {
@@ -27714,14 +27873,23 @@ function usePageHeadTransparent(headRef, {
 const ICON_PATHS = {
   none: "",
   forward: "M11 7.844q-0.25-0.219-0.25-0.578t0.25-0.578q0.219-0.25 0.563-0.25t0.563 0.25l9.656 9.125q0.125 0.125 0.188 0.297t0.063 0.328q0 0.188-0.063 0.359t-0.188 0.297l-9.656 9.125q-0.219 0.25-0.563 0.25t-0.563-0.25q-0.25-0.219-0.25-0.578t0.25-0.609l9.063-8.594-9.063-8.594z",
+  // @ts-expect-error
+  search: ICON_PATH_SEARCH,
+  // @ts-expect-error
   back: ICON_PATH_BACK,
+  // @ts-expect-error
   select: ICON_PATH_BACK,
   share: "M26.563 24.844q0 0.125-0.109 0.234t-0.234 0.109h-17.938q-0.125 0-0.219-0.109t-0.094-0.234v-13.25q0-0.156 0.094-0.25t0.219-0.094h5.5v-1.531h-6q-0.531 0-0.906 0.391t-0.375 0.922v14.375q0 0.531 0.375 0.922t0.906 0.391h18.969q0.531 0 0.891-0.391t0.359-0.953v-5.156h-1.438v4.625zM29.813 10.969l-5.125-5.375-1.031 1.094 3.438 3.594-3.719 0.031q-2.313 0.188-4.344 1.125t-3.578 2.422-2.5 3.453-1.109 4.188l-0.031 0.25h1.469v-0.219q0.156-1.875 1-3.594t2.25-3.063 3.234-2.125 3.828-0.906l0.188-0.031 3.313-0.031-3.438 3.625 1.031 1.063 5.125-5.375-0.031-0.063 0.031-0.063z",
   favorite: "M27.594 13.375q-0.063-0.188-0.219-0.313t-0.344-0.156l-7.094-0.969-3.219-6.406q-0.094-0.188-0.25-0.281t-0.375-0.094q-0.188 0-0.344 0.094t-0.25 0.281l-3.125 6.438-7.094 1.094q-0.188 0.031-0.344 0.156t-0.219 0.313q-0.031 0.188 0.016 0.375t0.172 0.313l5.156 4.969-1.156 7.063q-0.031 0.188 0.047 0.375t0.234 0.313q0.094 0.063 0.188 0.094t0.219 0.031q0.063 0 0.141-0.031t0.172-0.063l6.313-3.375 6.375 3.313q0.063 0.031 0.141 0.047t0.172 0.016q0.188 0 0.344-0.094t0.25-0.281q0.063-0.094 0.078-0.234t-0.016-0.234q0-0.031 0-0.063l-1.25-6.938 5.094-5.031q0.156-0.156 0.203-0.344t-0.016-0.375zM11.469 19.063q0.031-0.188-0.016-0.344t-0.172-0.281l-4.406-4.25 6.063-0.906q0.156-0.031 0.297-0.125t0.203-0.25l2.688-5.531 2.75 5.5q0.063 0.156 0.203 0.25t0.297 0.125l6.094 0.844-4.375 4.281q-0.125 0.125-0.172 0.297t-0.016 0.328l1.063 6.031-5.438-2.813q-0.156-0.094-0.328-0.078t-0.297 0.078l-5.438 2.875 1-6.031z",
   home: "M23.719 16.5q-0.313 0-0.531 0.219t-0.219 0.5v7.063q0 0.219-0.172 0.391t-0.391 0.172h-12.344q-0.25 0-0.422-0.172t-0.172-0.391v-7.063q0-0.281-0.219-0.5t-0.531-0.219q-0.281 0-0.516 0.219t-0.234 0.5v7.063q0.031 0.844 0.625 1.453t1.438 0.609h12.375q0.844 0 1.453-0.609t0.609-1.453v-7.063q0-0.125-0.063-0.266t-0.156-0.234q-0.094-0.125-0.234-0.172t-0.297-0.047zM26.5 14.875l-8.813-8.813q-0.313-0.313-0.688-0.453t-0.781-0.141-0.781 0.141-0.656 0.422l-8.813 8.844q-0.188 0.219-0.188 0.516t0.219 0.484q0.094 0.125 0.234 0.172t0.297 0.047q0.125 0 0.25-0.047t0.25-0.141l8.781-8.781q0.156-0.156 0.406-0.156t0.406 0.156l8.813 8.781q0.219 0.188 0.516 0.188t0.516-0.219q0.188-0.188 0.203-0.484t-0.172-0.516z",
   menu: "M8.938 18.313q0.875 0 1.484-0.609t0.609-1.453-0.609-1.453-1.484-0.609q-0.844 0-1.453 0.609t-0.609 1.453 0.609 1.453 1.453 0.609zM16.188 18.313q0.875 0 1.484-0.609t0.609-1.453-0.609-1.453-1.484-0.609q-0.844 0-1.453 0.609t-0.609 1.453 0.609 1.453 1.453 0.609zM23.469 18.313q0.844 0 1.453-0.609t0.609-1.453-0.609-1.453-1.453-0.609q-0.875 0-1.484 0.609t-0.609 1.453 0.609 1.453 1.484 0.609z",
+  // @ts-expect-error
   close: ICON_PATH_CLOSE
 };
+function createPageHeadIconTsx(type, color, size) {
+  const path = ICON_PATHS[type];
+  return path ? createSvgIconVNode(path, color, size, type === "back" || type === "select") : null;
+}
 const PageHead = /* @__PURE__ */ defineSystemComponent({
   name: "PageHead",
   setup() {
@@ -27741,7 +27909,7 @@ const PageHead = /* @__PURE__ */ defineSystemComponent({
     __UNI_FEATURE_NAVIGATIONBAR_TRANSPARENT__ && navigationBar.type === "transparent" && usePageHeadTransparent(headRef, pageMeta);
     return () => {
       const backButtonTsx = __UNI_FEATURE_PAGES__ ? createBackButtonTsx(navigationBar, pageMeta.isQuit) : null;
-      const leftButtonsTsx = __UNI_FEATURE_NAVIGATIONBAR_BUTTONS__ ? createButtonsTsx(buttons.left, true) : [];
+      const leftButtonsTsx = __UNI_FEATURE_NAVIGATIONBAR_BUTTONS__ ? createButtonsTsx(buttons.left) : [];
       const rightButtonsTsx = __UNI_FEATURE_NAVIGATIONBAR_BUTTONS__ ? createButtonsTsx(buttons.right) : [];
       const type = navigationBar.type || "default";
       const placeholderTsx = type !== "transparent" && type !== "float" && createVNode("div", {
@@ -27782,13 +27950,14 @@ function createBackButtonTsx(navigationBar, isQuit) {
     }, null, 8, ["d", "stroke"])])], 8, ["onClick"]);
   }
 }
-function createButtonsTsx(btns, left = false) {
+function createButtonsTsx(btns) {
   return btns.map(({
     onClick,
     btnClass,
     btnStyle,
     btnText,
     btnIconPath,
+    btnIconType,
     badgeText,
     iconStyle,
     btnSelect
@@ -27799,22 +27968,12 @@ function createButtonsTsx(btns, left = false) {
       "style": btnStyle,
       "onClick": onClick,
       "badge-text": badgeText
-    }, [btnIconPath ? createSvgIconVNode(btnIconPath, iconStyle.color, iconStyle.fontSize) : btnSelect ? createVNode("span", {
+    }, [btnIconPath ? createSvgIconVNode(btnIconPath, iconStyle.color, iconStyle.fontSize) : btnIconType && false ? createPageHeadIconTsx(btnIconType, iconStyle.color || "currentColor", iconStyle.fontSize || 27) : btnSelect ? createVNode("span", {
       "style": iconStyle
     }, [createVNode("i", {
       "class": "uni-btn-icon",
       "innerHTML": btnText
-    }, null, 8, ["innerHTML"]), left ? createVNode("svg", {
-      "width": "14",
-      "height": "14",
-      "viewBox": "0 0 32 32"
-    }, [createVNode("path", {
-      "d": ICON_PATHS.select,
-      "fill": "none",
-      "stroke": "#000",
-      "stroke-width": "2",
-      "stroke-linecap": "round"
-    }, null, 8, ["d"])]) : createSvgIconVNode(ICON_PATHS.select, "#000", 14)], 4) : createVNode("i", {
+    }, null, 8, ["innerHTML"]), createPageHeadIconTsx("select", "currentColor", 14)], 4) : createVNode("i", {
       "class": "uni-btn-icon",
       "style": iconStyle,
       "innerHTML": btnText
@@ -27888,7 +28047,7 @@ function createPageHeadSearchInputTsx(navigationBar, {
     "class": placeholderClass
   }, [createVNode("div", {
     "class": "uni-page-head-search-icon"
-  }, [createSvgIconVNode(ICON_PATH_SEARCH, placeholderColor, 20)]), (text2 == null ? void 0 : text2.value) || (composing == null ? void 0 : composing.value) ? "" : placeholder], 6), disabled ? createVNode(Input, {
+  }, [createPageHeadIconTsx("search", placeholderColor, 20)]), (text2 == null ? void 0 : text2.value) || (composing == null ? void 0 : composing.value) ? "" : placeholder], 6), disabled ? createVNode(Input, {
     "key": "disabled",
     "disabled": true,
     "style": {
@@ -28020,6 +28179,7 @@ function usePageHeadButton(pageId, index2, btn, isTransparent) {
     },
     btnText: "",
     btnIconPath: ICON_PATHS[btn.type],
+    btnIconType: btn.type,
     badgeText: btn.badgeText,
     iconStyle,
     onClick() {
@@ -28164,8 +28324,7 @@ const REACHED = "reached";
 const ABORTING = "aborting";
 const REFRESHING = "refreshing";
 const RESTORING = "restoring";
-function usePageRefresh(refreshRef) {
-  const pageMeta = usePageMeta();
+function usePageRefresh(refreshRef, pageMeta = usePageMeta()) {
   const { id: id2, pullToRefresh } = pageMeta;
   const { range, height } = pullToRefresh;
   let refreshContainerElem;
@@ -28278,7 +28437,8 @@ function usePageRefresh(refreshRef) {
       return;
     }
     let { deltaY } = ev;
-    if ((document.documentElement.scrollTop || document.body.scrollTop) !== 0) {
+    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+    if (scrollTop !== 0) {
       touchId = null;
       return;
     }

@@ -2,6 +2,7 @@ export * from './vue/index-x-vapor'
 
 export { useOn, useSubscribe } from './helpers/useSubscribe'
 export { useContextInfo, getContextInfo } from './helpers/useContextInfo'
+export { getScrollViewContext } from './vue/scroll-view/ScrollViewContext'
 export {
   withWebEvent,
   useCustomEvent,
@@ -32,3 +33,4 @@ export type { DecodeOptions } from './helpers/text'
 export { useRebuild } from './helpers/useRebuild'
 export { default as animation } from './helpers/animation'
 export { UniElement } from './helpers/UniElement'
+export { UniCustomEvent } from './helpers/UniCustomEvent'

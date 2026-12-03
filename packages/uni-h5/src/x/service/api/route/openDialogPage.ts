@@ -20,9 +20,10 @@ import {
 import { closePreSystemDialogPage } from './utils'
 import type { UTSJSONObject } from '@dcloudio/uni-shared'
 import { markRaw } from 'vue'
+
 //#if _X_VAPOR_
-import UniPickerPage from '@/uni_modules/uni-form/pages/picker/picker.vue'
-import { registerSystemRoute } from '../../../framework/route'
+import { dialogPageRenderer } from '../../../../framework/components/page/dialogPageRenderer-vapor'
+import { renderDialogPages } from '../../../../framework/components/page/dialogPages-vapor'
 //#endif
 
 export const openDialogPage = (
@@ -35,12 +36,6 @@ export const openDialogPage = (
 
   let { path, query } = parseUrl(options.url)
   path = normalizeRoute(path)
-  //#if _X_VAPOR_
-  // Picker 没有独立 API 包装，在首次打开弹层时注册共用页面，不向 App 组件注入 Web 框架依赖。
-  if (path === 'uni:picker') {
-    registerSystemRoute(path, UniPickerPage)
-  }
-  //#endif
   const normalizeUrl = createNormalizeUrl('navigateTo')
   const errMsg = normalizeUrl(options.url, {})
   if (errMsg) {
@@ -70,6 +65,11 @@ export const openDialogPage = (
       return null
     }
   }
+  //#if _X_VAPOR_
+  // 校验成功后启用，再写入页面或首页暂存队列；重复赋同一函数不会再次通知。
+  // 不能在模块顶层注册，否则未使用的 API 也会保留 dialogPage 渲染依赖。
+  dialogPageRenderer.value = renderDialogPages
+  //#endif
   if (!isSystemDialogPage(dialogPage)) {
     if (!currentPages.length) {
       homeDialogPages.push(dialogPage)

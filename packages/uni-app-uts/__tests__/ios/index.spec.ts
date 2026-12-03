@@ -35,7 +35,10 @@ jest.mock('@dcloudio/uni-cli-shared', () => {
     uniEasycomPlugin: plugin('easycom'),
     uniEncryptUniModulesAssetsPlugin: plugin('encrypt-assets'),
     uniEncryptUniModulesPlugin: plugin('encrypt'),
-    uniHBuilderXConsolePlugin: plugin('console'),
+    uniHBuilderXConsolePlugin: (method: string) => ({
+      name: 'console',
+      method,
+    }),
     uniSharedDataPlugin: plugin('shared-data'),
     uniStatsPlugin: plugin('stats'),
     uniUasmPlugin: plugin('uasm'),
@@ -130,6 +133,16 @@ describe('ios plugin init', () => {
     process.env.UNI_UTS_TARGET_LANGUAGE = 'javascript'
     return require('../../src/plugins/ios/index').init()
   }
+
+  test.each([
+    ['development', true, 'uni.__f__'],
+    ['production', true, 'uni.__f__'],
+    ['development', false, 'uni.__log__'],
+  ] as const)('%s / DOM2=%s 生成 %s 日志入口', (env, dom2, method) => {
+    process.env.NODE_ENV = env
+    const plugins = initPlugins(false, dom2)
+    expect(plugins).toContainEqual({ name: 'console', method })
+  })
 
   test('normal compile target includes stats plugin', () => {
     Reflect.deleteProperty(process.env, 'UNI_COMPILE_TARGET')

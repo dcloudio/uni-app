@@ -97,7 +97,17 @@ export function uniAppManifestPlugin(
       const hasAppDefaultAppTheme = validateThemeValue(
         manifestJson.app?.defaultAppTheme
       )
-
+      // 鸿蒙蒸汽模式允许覆盖manifest.json内的runtime值
+      if (process.env.UNI_APP_X_VAPOR === 'true' && isXHarmony) {
+        if (!manifest['app-harmony']) {
+          manifest['app-harmony'] = {}
+        }
+        if (!manifest['app-harmony'].distribute) {
+          manifest['app-harmony'].distribute = {}
+        }
+        manifest['app-harmony'].distribute.runtime =
+          process.env.UNI_APP_X_HARMONY_SCRIPT_ENGINE
+      }
       if (hasAppDefaultAppTheme) {
         const selectedTheme = manifestJson.app.defaultAppTheme
         outputManifestJson.app = outputManifestJson.app || {}
@@ -126,6 +136,7 @@ export function uniAppManifestPlugin(
           parseInjectModules,
           getPluginInjectApis,
           getPluginInjectComponents,
+          parseNonTreeShakingModules,
         } = resolveUTSCompiler()
         const extApiComponents = getExtApiComponents()
         // uts 插件里使用的 ext api 和组件
@@ -150,12 +161,23 @@ export function uniAppManifestPlugin(
               updateManifestModules(platform, manifest, modules)
               // 仅发行模式才会走摇树逻辑，蒸汽模式安卓、iOS平台需要打印摇树结果
               if (process.env.UNI_APP_X_VAPOR === 'true') {
-                console.log(
-                  M['vapor.tree.shaking.applied'].replace(
-                    '{modules}',
-                    modules.join(',')
-                  )
+                // treeShaking 为 false 的模块始终会被编译，不在摇树结果中提示
+                const nonTreeShakingModules = new Set(
+                  typeof parseNonTreeShakingModules === 'function'
+                    ? parseNonTreeShakingModules()
+                    : []
                 )
+                const treeShakingModules = modules.filter(
+                  (name) => !nonTreeShakingModules.has(name)
+                )
+                if (treeShakingModules.length) {
+                  console.log(
+                    M['vapor.tree.shaking.applied'].replace(
+                      '{modules}',
+                      treeShakingModules.join(',')
+                    )
+                  )
+                }
               }
             }
           }

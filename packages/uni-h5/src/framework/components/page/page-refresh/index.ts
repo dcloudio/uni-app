@@ -32,8 +32,7 @@ const ABORTING = 'aborting'
 const REFRESHING = 'refreshing'
 const RESTORING = 'restoring'
 
-export function usePageRefresh(refreshRef: Ref) {
-  const pageMeta = usePageMeta()
+export function usePageRefresh(refreshRef: Ref, pageMeta = usePageMeta()) {
   const { id, pullToRefresh } = pageMeta
   const { range, height } = pullToRefresh!
   let refreshContainerElem: HTMLDivElement
@@ -177,7 +176,11 @@ export function usePageRefresh(refreshRef: Ref) {
       return
     }
     let { deltaY } = ev as any
-    if ((document.documentElement.scrollTop || document.body.scrollTop) !== 0) {
+    const scrollTop =
+      __X__ && __VAPOR__
+        ? (ev.currentTarget as HTMLElement).scrollTop
+        : document.documentElement.scrollTop || document.body.scrollTop
+    if (scrollTop !== 0) {
       touchId = null
       return
     }

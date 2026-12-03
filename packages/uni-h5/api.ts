@@ -28,6 +28,7 @@ const BLACKLIST = [
   'cssEnv',
   'cssVar',
   'useI18n',
+  'usePageTeleportTarget',
   'MatchMedia',
   // TODO 整理tags后调整此处
   'Loading',

@@ -167,7 +167,37 @@ async function build (target) {
         cwd: pkgDir,
       }
     )
-    await sleep(500)
+    global.gc && global.gc()
+    if (target === 'size-check') {
+      const vaporOutDir = path.resolve(pkgDir, 'dist-vapor')
+      await fs.remove(vaporOutDir)
+      // 独立进程走 Web Vapor 项目发行链，避免与 VDOM 共用环境和模块别名。
+      await execa(
+        process.execPath,
+        [
+          path.resolve(rootDir, 'packages/vite-plugin-uni/bin/uni.js'),
+          'build',
+          '--platform', 'h5',
+          '--config', path.resolve(pkgDir, 'vite.vapor.config.ts'),
+        ],
+        {
+          stdio: 'inherit',
+          env: Object.assign({}, process.env, env, {
+            UNI_APP_X_VAPOR: 'true',
+            UNI_INPUT_DIR: path.resolve(pkgDir, 'vapor'),
+            VITE_ROOT_DIR: path.resolve(pkgDir, 'vapor'),
+            UNI_OUTPUT_DIR: vaporOutDir,
+          }),
+          cwd: pkgDir,
+        }
+      )
+      // 防止 CLI 提前退出却返回成功，导致体积报告漏掉 Vapor 或使用上次产物。
+      for (const filename of ['size-check.es.js', 'style.css']) {
+        if (!(await fs.stat(path.join(vaporOutDir, filename))).size) {
+          throw new Error(`Web Vapor 体积基准产物为空：${filename}`)
+        }
+      }
+    }
     if (target === 'uni-h5') {
       await execa(
         'vite',
@@ -178,7 +208,7 @@ async function build (target) {
           cwd: pkgDir,
         }
       )
-      await sleep(500)
+      global.gc && global.gc()
       // uni-h5(uni-app x)
       await execa(
         'vite',
@@ -193,7 +223,7 @@ async function build (target) {
           cwd: pkgDir,
         }
       )
-      await sleep(500)
+      global.gc && global.gc()
       await execa(
         'vite',
         ['build', '--config', path.resolve(pkgDir, 'vite.config.ts')],
@@ -207,58 +237,55 @@ async function build (target) {
           cwd: pkgDir,
         }
       )
-      await sleep(500)
-      // // uni-h5(uni-app x vapor)
-      // await execa(
-      //   'vite',
-      //   ['build', '--config', path.resolve(pkgDir, 'vite.config.ts')],
-      //   {
-      //     stdio: 'inherit',
-      //     env: Object.assign({}, process.env, env, {
-      //       FORMAT: 'es',
-      //       UNI_APP_X: 'true',
-      //       UNI_APP_X_VAPOR: 'true',
-      //       UNI_APP_X_VAPOR_BUILD: 'true',
-      //       UNI_PLATFORM: 'h5',
-      //     }),
-      //     cwd: pkgDir,
-      //   }
-      // )
-      // await sleep(500)
-      // await execa(
-      //   'vite',
-      //   ['build', '--config', path.resolve(pkgDir, 'vite.config.ts')],
-      //   {
-      //     stdio: 'inherit',
-      //     env: Object.assign({}, process.env, env, {
-      //       FORMAT: 'cjs',
-      //       UNI_APP_X: 'true',
-      //       UNI_APP_X_VAPOR: 'true',
-      //       UNI_APP_X_VAPOR_BUILD: 'true',
-      //       UNI_PLATFORM: 'h5',
-      //     }),
-      //     cwd: pkgDir,
-      //   }
-      // )
-      // await sleep(500)
-      // // 构建 uni-app x Web Vapor 服务端框架产物
-      // await execa(
-      //   'vite',
-      //   ['build', '--config', path.resolve(pkgDir, 'vite.config.ts')],
-      //   {
-      //     stdio: 'inherit',
-      //     env: Object.assign({}, process.env, env, {
-      //       FORMAT: 'es',
-      //       UNI_APP_X: 'true',
-      //       UNI_APP_X_VAPOR: 'true',
-      //       UNI_APP_X_VAPOR_BUILD: 'true',
-      //       UNI_APP_X_VAPOR_SSR_BUILD: 'true',
-      //       UNI_PLATFORM: 'h5',
-      //     }),
-      //     cwd: pkgDir,
-      //   }
-      // )
-      // await sleep(500)
+      global.gc && global.gc()
+      // uni-h5(uni-app x vapor)
+      await execa(
+        'vite',
+        ['build', '--config', path.resolve(pkgDir, 'vite.config.ts')],
+        {
+          stdio: 'inherit',
+          env: Object.assign({}, process.env, env, {
+            FORMAT: 'es',
+            UNI_APP_X: 'true',
+            UNI_APP_X_VAPOR: 'true',
+            UNI_PLATFORM: 'h5',
+          }),
+          cwd: pkgDir,
+        }
+      )
+      global.gc && global.gc()
+      await execa(
+        'vite',
+        ['build', '--config', path.resolve(pkgDir, 'vite.config.ts')],
+        {
+          stdio: 'inherit',
+          env: Object.assign({}, process.env, env, {
+            FORMAT: 'cjs',
+            UNI_APP_X: 'true',
+            UNI_APP_X_VAPOR: 'true',
+            UNI_PLATFORM: 'h5',
+          }),
+          cwd: pkgDir,
+        }
+      )
+      global.gc && global.gc()
+      // 构建 uni-app x Web Vapor 服务端框架产物
+      await execa(
+        'vite',
+        ['build', '--config', path.resolve(pkgDir, 'vite.config.ts')],
+        {
+          stdio: 'inherit',
+          env: Object.assign({}, process.env, env, {
+            FORMAT: 'es',
+            UNI_APP_X: 'true',
+            UNI_APP_X_VAPOR: 'true',
+            UNI_APP_X_VAPOR_SSR_BUILD: 'true',
+            UNI_PLATFORM: 'h5',
+          }),
+          cwd: pkgDir,
+        }
+      )
+      global.gc && global.gc()
     }
     if (target === 'uni-app-plus') {
       await execa(
@@ -306,7 +333,7 @@ async function build (target) {
           cwd: pkgDir,
         }
       )
-      await sleep(500)
+      global.gc && global.gc()
     }
   }
   if (hasTscBundler) {
@@ -327,7 +354,7 @@ async function build (target) {
     await execa('tsc', args, {
       stdio: 'inherit',
     })
-    await sleep(500)
+    global.gc && global.gc()
   }
   if (hasArkTSBundler) {
     let shouldBuildArkTS = true
@@ -365,7 +392,7 @@ async function build (target) {
       ],
       { stdio: 'inherit' }
     )
-    await sleep(500)
+    global.gc && global.gc()
 
     if (types && target !== 'uni-uts-vite') {
       await extract(target)
@@ -484,12 +511,4 @@ async function buildArkTS (target, buildJson) {
   if (target !== 'uni-app-harmony') {
     return
   }
-}
-
-let startTime = Date.now()
-async function sleep (ms) {
-  global.gc && global.gc()
-  console.log('gc sleep', (Date.now() - startTime) / 1000, 's')
-  startTime = Date.now()
-  return new Promise((resolve) => setTimeout(resolve, ms))
 }

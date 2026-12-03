@@ -1,3 +1,4 @@
+import fs from 'fs'
 import path from 'path'
 import ts from 'typescript'
 import jscc from 'rollup-plugin-jscc'
@@ -15,11 +16,34 @@ const file = path.join(
   'packages/uni-h5/src/service/api/ui/requestComponentInfo.ts'
 )
 
+function evaluate(source: string, imports: Record<string, any>) {
+  const output = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      target: ts.ScriptTarget.ES2020,
+    },
+  }).outputText
+  const module = { exports: {} as any }
+  new Function('require', 'module', 'exports', output)(
+    (id: string) => {
+      if (!(id in imports)) throw new Error('缺少测试依赖：' + id)
+      return imports[id]
+    },
+    module,
+    module.exports
+  )
+  return module.exports
+}
+
 describe('SelectorQuery 模式兼容', () => {
   let dom: any
   let vue: any
   let query: Function
   let legacyQuery: Function
+  let scrollContexts: any
+  let currentPage: any
+  let createSelectorQuery: Function
+  let loadSelectorQuery: (platform: string, request?: Function) => Function
   const apps: any[] = []
   const globals = new Map<string, any>()
 
@@ -51,6 +75,16 @@ describe('SelectorQuery 模式兼容', () => {
     vue = jest.requireActual(
       path.join(root, 'packages/uni-h5-vue/dist-x-vapor/vue.runtime.cjs.js')
     )
+    scrollContexts = evaluate(
+      fs.readFileSync(
+        path.join(
+          root,
+          'packages/uni-components/src/vue/scroll-view/ScrollViewContext.ts'
+        ),
+        'utf8'
+      ),
+      {}
+    )
     async function load(vapor: boolean) {
       const plugin = jscc({
         values: { _X_: 1, _X_VAPOR_: +vapor, _NODE_JS_: 0 },
@@ -75,7 +109,16 @@ describe('SelectorQuery 模式兼容', () => {
         '@dcloudio/uni-core': {
           getWindowOffset: () => ({ top: 5, topWindowHeight: 10 }),
         },
-        '@dcloudio/uni-components': { getContextInfo: () => undefined },
+        '@dcloudio/uni-components': {
+          getContextInfo: () => undefined,
+          getScrollViewContext: scrollContexts.getScrollViewContext,
+        },
+        '../../../helpers/pageBody': {
+          getPageBody: (instance: any) => instance.__pageBodyEl,
+        },
+        '../../../helpers/pageSelector': jest.requireActual(
+          '../src/helpers/pageSelector'
+        ),
       }
       new Function('require', 'module', 'exports', output)(
         (id: string) => imports[id],
@@ -86,10 +129,56 @@ describe('SelectorQuery 模式兼容', () => {
     }
     query = await load(true)
     legacyQuery = await load(false)
+    const Context = class {}
+
+    // 连通公共 API 与 H5 查询实现，覆盖 in() 在请求发出前改变页面归属的行为。
+    const selectorQueryCode = ts.transpileModule(
+      fs.readFileSync(
+        path.join(
+          root,
+          'packages/uni-api/src/service/ui/createSelectorQuery.ts'
+        ),
+        'utf8'
+      ),
+      { compilerOptions: { module: ts.ModuleKind.CommonJS } }
+    ).outputText
+    loadSelectorQuery = (platform, request = query) => {
+      const exports = {} as any
+      const imports: Record<string, any> = {
+        '@vue/shared': {
+          isArray: Array.isArray,
+          isFunction: (v: any) => typeof v === 'function',
+        },
+        '@dcloudio/uni-shared': jest.requireActual('@dcloudio/uni-shared'),
+        '@dcloudio/uni-core': {
+          getCurrentPageVm: () => currentPage,
+          getPageIdByVm: () => 1,
+        },
+        '@dcloudio/uni-platform': { requestComponentInfo: request },
+        '../../helpers/api': {
+          defineSyncApi: (_name: string, fn: Function) => fn,
+        },
+        '../context/canvas': { CanvasContext: Context },
+        '../context/editor': { EditorContext: Context },
+        '../context/createMapContext': { MapContext: Context },
+        '../context/createVideoContext': { VideoContext: Context },
+      }
+      new Function('require', 'exports', '__PLATFORM__', selectorQueryCode)(
+        (id: string) => {
+          if (!(id in imports)) throw new Error('缺少测试依赖：' + id)
+          return imports[id]
+        },
+        exports,
+        platform
+      )
+      return exports.createSelectorQuery
+    }
+    createSelectorQuery = loadSelectorQuery('h5')
   })
   afterEach(() => {
     apps.forEach((app) => app.unmount())
     apps.length = 0
+    currentPage = undefined
     document.body.innerHTML = ''
   })
   afterAll(() => {
@@ -110,6 +199,191 @@ describe('SelectorQuery 模式兼容', () => {
     apps.push(app)
     return { vm: app._instance.proxy, nodes: nodes as HTMLElement[] }
   }
+
+  function mountQueryPage(
+    app: ReturnType<typeof mount>,
+    id: string,
+    scrollTop: number
+  ) {
+    const page = mount(`<section><i id="${id}" class="hit"></i></section>`)
+    const body = document.createElement('uni-page-body')
+    body.append(...page.nodes)
+    app.nodes[0].appendChild(body)
+    const dimensions = {
+      clientWidth: 320,
+      clientHeight: 400,
+      scrollLeft: 2,
+      scrollTop,
+      scrollWidth: 600,
+      scrollHeight: 1500,
+    }
+    for (const [name, value] of Object.entries(dimensions)) {
+      Object.defineProperty(body, name, { value })
+    }
+    page.vm.$.__pageBodyEl = body
+    page.vm.$.$pageInstance = page.vm.$
+    page.vm.$.root = app.vm.$
+    return { ...page, body }
+  }
+
+  test.each(['page', 'child', 'internal-page', 'internal-child'])(
+    'in(%s) 的视口读取正文滚动区域，普通节点查询保留组件作用域',
+    (scope) => {
+      const app = mount('<main></main>')
+      const page = mountQueryPage(app, 'page-hit', 120)
+      const child = mount('<b id="child-hit" class="hit"></b>')
+      page.nodes[0].append(...child.nodes)
+      child.vm.$.$pageInstance = page.vm.$
+      child.vm.$.root = app.vm.$
+      currentPage = page.vm
+      const owner = scope.includes('child') ? child : page
+      const component = scope.startsWith('internal-') ? owner.vm.$ : owner.vm
+      const selector = createSelectorQuery().in(component)
+      selector.selectViewport().fields({ size: true, scrollOffset: true })
+      selector.selectAll('.hit').fields({ id: true })
+      const callback = jest.fn()
+      selector.exec(callback)
+      expect(callback).toHaveBeenCalledWith([
+        {
+          width: 320,
+          height: 400,
+          scrollLeft: 2,
+          scrollTop: 120,
+          scrollWidth: 600,
+          scrollHeight: 1500,
+        },
+        scope.includes('child')
+          ? [{ id: 'child-hit' }]
+          : [{ id: 'page-hit' }, { id: 'child-hit' }],
+      ])
+    }
+  )
+
+  test.each(['cached-page', 'dialog'])(
+    '当前页面变化后 in(%s) 仍查询所属页，未绑定组件的请求不会扩大到 App',
+    (kind) => {
+      const app = mount('<main></main>')
+      currentPage = mountQueryPage(app, 'current-hit', 10).vm
+      const target = mountQueryPage(app, 'target-hit', 500)
+      if (kind === 'dialog') target.body.dataset.type = 'dialog'
+      const selector = createSelectorQuery()
+      selector.selectAll('.hit').fields({ id: true })
+      selector.in(target.vm).selectViewport().scrollOffset()
+      selector.select('page').fields({ node: true })
+      selector.in().selectAll('.hit').fields({ id: true })
+      const callback = jest.fn()
+      selector.exec(callback)
+      expect(callback).toHaveBeenCalledWith([
+        [{ id: 'target-hit' }],
+        {
+          id: '',
+          dataset: expect.any(Map),
+          scrollLeft: 2,
+          scrollTop: 500,
+          scrollWidth: 600,
+          scrollHeight: 1500,
+        },
+        { node: target.body },
+        [{ id: 'target-hit' }],
+      ])
+    }
+  )
+
+  test('非 H5 平台保留通过 $root 绑定请求页面的行为', () => {
+    const app = mount('<main></main>')
+    const page = mountQueryPage(app, 'page-hit', 120)
+    currentPage = page.vm
+    const request = jest.fn((_page, _reqs, callback) => callback([]))
+    loadSelectorQuery('app', request)()
+      .in(page.vm.$)
+      .selectViewport()
+      .scrollOffset()
+      .exec()
+    expect(request).toHaveBeenCalledWith(
+      app.vm,
+      expect.any(Array),
+      expect.any(Function)
+    )
+  })
+
+  test('page 查询包含本页正文和 Teleport 后代，弹页与子组件范围独立', () => {
+    function page(name: string) {
+      const result = mount('<section><i class="target"></i></section>')
+      const body = document.createElement('uni-page-body')
+      body.id = name
+      result.nodes[0].parentNode!.insertBefore(body, result.nodes[0])
+      body.append(...result.nodes)
+      const teleported = document.createElement('b')
+      teleported.className = 'target teleported'
+      body.appendChild(teleported)
+      result.vm.$.__pageBodyEl = body
+      result.vm.$.$pageInstance = result.vm.$
+      return { ...result, body, teleported }
+    }
+    const parent = page('parent')
+    const dialog = page('dialog')
+    const child = mount('<div class="target child"></div>')
+    parent.body.append(...child.nodes)
+    child.vm.$.$pageInstance = parent.vm.$
+    const callback = jest.fn()
+    query(
+      parent.vm,
+      [
+        { selector: 'page', single: true, fields: { node: true } },
+        { selector: 'page', single: false, fields: { node: true } },
+        { selector: 'page .target', single: false, fields: { node: true } },
+        { selector: 'page .teleported', single: true, fields: { node: true } },
+        { selector: '.teleported', single: true, fields: { node: true } },
+        {
+          component: parent.vm,
+          selector: 'page',
+          single: true,
+          fields: { node: true },
+        },
+        {
+          component: child.vm,
+          selector: 'page',
+          single: true,
+          fields: { node: true },
+        },
+        {
+          component: child.vm,
+          selector: 'page .target',
+          single: false,
+          fields: { node: true },
+        },
+      ],
+      callback
+    )
+    expect(callback).toHaveBeenCalledWith([
+      { node: parent.body },
+      [{ node: parent.body }],
+      [
+        { node: parent.nodes[0].firstElementChild },
+        { node: parent.teleported },
+        { node: child.nodes[0] },
+      ],
+      { node: parent.teleported },
+      null,
+      { node: parent.body },
+      null,
+      [{ node: child.nodes[0] }],
+    ])
+    callback.mockClear()
+    query(
+      dialog.vm,
+      [{ selector: 'page .teleported', single: true, fields: { node: true } }],
+      callback
+    )
+    expect(callback).toHaveBeenCalledWith([{ node: dialog.teleported }])
+    callback.mockClear()
+    legacyQuery(
+      { $el: parent.body },
+      [{ selector: 'page', single: true, fields: { node: true } }],
+      callback
+    )
+    expect(callback).toHaveBeenCalledWith([null])
+  })
 
   test('多根节点、查询作用域、空结果与队列位置保持一致', () => {
     const page = mount('<div class="hit" id="page" />')
@@ -243,6 +517,189 @@ describe('SelectorQuery 模式兼容', () => {
     dataset.clear()
     expect(snapshot.size).toBe(3)
   })
+
+  test('node 首次请求才创建 Context，fields 与后续查询复用实例，滚动字段仍取自宿主', () => {
+    const { vm, nodes } = mount(
+      '<div id="scroll" uni-scroll-view></div><canvas id="canvas"></canvas>' +
+        '<div id="plain"></div><div id="unregistered" uni-scroll-view></div>'
+    )
+    const host = nodes[0]
+    const nativeScrollTo = host.scrollTo
+    Object.defineProperties(host, {
+      scrollLeft: { value: 12 },
+      scrollTop: { value: 34 },
+      scrollWidth: { value: 400 },
+      scrollHeight: { value: 800 },
+    })
+    const controller = {
+      scrollEnabled: true,
+      showScrollbar: true,
+      pagingEnabled: false,
+      scrollTo: jest.fn(),
+      scrollIntoView: jest.fn(),
+    }
+    const defineProperty = jest.spyOn(Object, 'defineProperty')
+    const createdContexts = () =>
+      defineProperty.mock.calls.filter(
+        ([target, name]) =>
+          target instanceof scrollContexts.ScrollViewContext &&
+          name === '__v_skip'
+      )
+    const unregister = scrollContexts.registerScrollViewContext(
+      host,
+      controller
+    )
+    try {
+      expect(createdContexts()).toHaveLength(0)
+      const offset = jest.fn()
+      createSelectorQuery(vm)
+        .select('#scroll')
+        .fields({ scrollOffset: true }, offset)
+        .exec()
+      expect(offset).toHaveBeenCalledWith({
+        scrollLeft: 12,
+        scrollTop: 34,
+        scrollWidth: 400,
+        scrollHeight: 800,
+      })
+      expect(createdContexts()).toHaveLength(0)
+      const node = jest.fn()
+      const fields = jest.fn()
+      const all = jest.fn()
+      const result = jest.fn()
+      const selector = createSelectorQuery(vm)
+      selector.select('#scroll').node(node)
+      selector
+        .select('#scroll')
+        .fields({ node: true, scrollOffset: true }, fields)
+      selector.selectAll('div').node(all)
+      expect(createdContexts()).toHaveLength(0)
+      selector.exec(result)
+      const context = node.mock.calls[0][0].node
+      expect(context).toBeInstanceOf(scrollContexts.ScrollViewContext)
+      expect(createdContexts()).toHaveLength(1)
+      expect(scrollContexts.getScrollViewContext(host)).toBe(context)
+      expect(node).toHaveBeenCalledWith({ node: context })
+      expect(fields).toHaveBeenCalledWith({
+        node: context,
+        scrollLeft: 12,
+        scrollTop: 34,
+        scrollWidth: 400,
+        scrollHeight: 800,
+      })
+      expect(all).toHaveBeenCalledWith([
+        { node: context },
+        { node: nodes[2] },
+        { node: nodes[3] },
+      ])
+      expect(result.mock.calls[0][0][0].node).toBe(context)
+      expect(result.mock.calls[0][0][1].node).toBe(context)
+      expect(context).not.toBe(host)
+      expect(host.scrollTo).toBe(nativeScrollTo)
+      context.scrollTo({ top: 80, animated: true })
+      expect(controller.scrollTo).toHaveBeenCalledWith({
+        top: 80,
+        animated: true,
+      })
+      const canvas = jest.fn()
+      createSelectorQuery(vm).select('#canvas').node(canvas).exec()
+      expect(canvas).toHaveBeenCalledWith({ node: nodes[1] })
+      expect(scrollContexts.getScrollViewContext(nodes[2])).toBeUndefined()
+      expect(scrollContexts.getScrollViewContext(nodes[3])).toBeUndefined()
+      expect(createdContexts()).toHaveLength(1)
+    } finally {
+      unregister()
+      defineProperty.mockRestore()
+    }
+    const after = jest.fn()
+    createSelectorQuery(vm).select('#scroll').node(after).exec()
+    expect(after).toHaveBeenCalledWith({ node: host })
+  })
+
+  test('未获取 Context 就注销，不会在注册、注销或后续查询时创建实例', () => {
+    const host = document.createElement('div')
+    const defineProperty = jest.spyOn(Object, 'defineProperty')
+    const controller = {
+      scrollEnabled: true,
+      showScrollbar: true,
+      pagingEnabled: false,
+      scrollTo: jest.fn(),
+      scrollIntoView: jest.fn(),
+    }
+    const unregister = scrollContexts.registerScrollViewContext(
+      host,
+      controller
+    )
+    try {
+      unregister()
+      expect(scrollContexts.getScrollViewContext(host)).toBeUndefined()
+      expect(
+        defineProperty.mock.calls.filter(
+          ([target, name]) =>
+            target instanceof scrollContexts.ScrollViewContext &&
+            name === '__v_skip'
+        )
+      ).toHaveLength(0)
+    } finally {
+      unregister()
+      defineProperty.mockRestore()
+    }
+  })
+
+  test.each([false, true])(
+    '重新注册令旧 Context 失效，旧注销不删除新实例，同一 controller=%s',
+    (reuseController) => {
+      const host = document.createElement('div')
+      const controller = {
+        scrollEnabled: true,
+        showScrollbar: true,
+        pagingEnabled: false,
+        scrollTo: jest.fn(),
+        scrollIntoView: jest.fn(),
+      }
+      const replacement = reuseController
+        ? controller
+        : { ...controller, scrollTo: jest.fn(), scrollIntoView: jest.fn() }
+      const unregister = scrollContexts.registerScrollViewContext(
+        host,
+        controller
+      )
+      const previous = scrollContexts.getScrollViewContext(host)
+      const unregisterReplacement = scrollContexts.registerScrollViewContext(
+        host,
+        replacement
+      )
+      try {
+        previous.scrollEnabled = false
+        previous.showScrollbar = false
+        previous.pagingEnabled = true
+        previous.scrollTo({ top: 80 })
+        previous.scrollIntoView('.target')
+        expect(controller.scrollEnabled).toBe(true)
+        expect(controller.showScrollbar).toBe(true)
+        expect(controller.pagingEnabled).toBe(false)
+        expect(controller.scrollTo).not.toHaveBeenCalled()
+        expect(controller.scrollIntoView).not.toHaveBeenCalled()
+
+        const current = scrollContexts.getScrollViewContext(host)
+        expect(current).not.toBe(previous)
+        unregister()
+        expect(scrollContexts.getScrollViewContext(host)).toBe(current)
+        current.scrollTo({ top: 120 })
+        expect(replacement.scrollTo).toHaveBeenCalledWith({ top: 120 })
+
+        unregisterReplacement()
+        expect(scrollContexts.getScrollViewContext(host)).toBeUndefined()
+        current.scrollTo({ top: 160 })
+        current.scrollIntoView('.target')
+        expect(replacement.scrollTo).toHaveBeenCalledTimes(1)
+        expect(replacement.scrollIntoView).not.toHaveBeenCalled()
+      } finally {
+        unregister()
+        unregisterReplacement()
+      }
+    }
+  )
 
   test('旧模式保持外壳查找内部节点的行为', () => {
     const host = document.createElement('div')

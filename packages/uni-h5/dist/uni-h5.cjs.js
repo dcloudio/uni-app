@@ -264,9 +264,9 @@ const INVOKE_SERVICE_API = "invokeServiceApi";
 let invokeServiceMethodId = 1;
 const invokeServiceMethod = (name, args, callback) => {
   const { subscribe, publishHandler } = UniViewJSBridge;
-  const id2 = callback ? invokeServiceMethodId++ : 0;
-  callback && subscribe(INVOKE_SERVICE_API + "." + id2, callback, true);
-  publishHandler(INVOKE_SERVICE_API, { id: id2, name, args });
+  const id = callback ? invokeServiceMethodId++ : 0;
+  callback && subscribe(INVOKE_SERVICE_API + "." + id, callback, true);
+  publishHandler(INVOKE_SERVICE_API, { id, name, args });
 };
 const viewMethods = /* @__PURE__ */ Object.create(null);
 function normalizeViewMethodName(pageId, name) {
@@ -401,9 +401,9 @@ const PAGE_META_KEYS = ["navigationBar", "pullToRefresh"];
 function initGlobalStyle() {
   return JSON.parse(JSON.stringify(__uniConfig.globalStyle || {}));
 }
-function initRouteMeta(pageMeta, id2) {
+function initRouteMeta(pageMeta, id) {
   const globalStyle = initGlobalStyle();
-  const res = shared.extend({ id: id2 }, globalStyle, pageMeta);
+  const res = shared.extend({ id }, globalStyle, pageMeta);
   PAGE_META_KEYS.forEach((name) => {
     res[name] = shared.extend({}, globalStyle[name], pageMeta[name]);
   });
@@ -424,14 +424,14 @@ function normalizePullToRefreshRpx(pullToRefresh) {
   return pullToRefresh;
 }
 function initPageInternalInstance(openType, url, pageQuery, meta, eventChannel, themeMode) {
-  const { id: id2, route } = meta;
+  const { id, route } = meta;
   const titleColor = uniShared.normalizeStyles(
     meta.navigationBar,
     __uniConfig.themeConfig,
     themeMode
   ).titleColor;
   return {
-    id: id2,
+    id,
     path: uniShared.addLeadingSlash(route),
     route,
     fullPath: url,
@@ -553,16 +553,16 @@ function publishViewMethodName(pageId) {
 }
 const invokeViewMethod = (name, args, pageId, callback) => {
   const { subscribe, publishHandler } = UniServiceJSBridge;
-  const id2 = callback ? invokeViewMethodId++ : 0;
-  callback && subscribe(INVOKE_VIEW_API + "." + id2, callback, true);
-  publishHandler(publishViewMethodName(pageId), { id: id2, name, args }, pageId);
+  const id = callback ? invokeViewMethodId++ : 0;
+  callback && subscribe(INVOKE_VIEW_API + "." + id, callback, true);
+  publishHandler(publishViewMethodName(pageId), { id, name, args }, pageId);
 };
 const invokeViewMethodKeepAlive = (name, args, callback, pageId) => {
   const { subscribe, unsubscribe, publishHandler } = UniServiceJSBridge;
-  const id2 = invokeViewMethodId++;
-  const subscribeName = INVOKE_VIEW_API + "." + id2;
+  const id = invokeViewMethodId++;
+  const subscribeName = INVOKE_VIEW_API + "." + id;
   subscribe(subscribeName, callback);
-  publishHandler(publishViewMethodName(pageId), { id: id2, name, args }, pageId);
+  publishHandler(publishViewMethodName(pageId), { id, name, args }, pageId);
   return () => {
     unsubscribe(subscribeName);
   };
@@ -1086,8 +1086,8 @@ const pageMetaKey = PolySymbol(process.env.NODE_ENV !== "production" ? "UniPageM
 function usePageMeta() {
   return vue.inject(pageMetaKey);
 }
-function providePageMeta(id2) {
-  const pageMeta = initPageMeta(id2);
+function providePageMeta(id) {
+  const pageMeta = initPageMeta(id);
   vue.provide(pageMetaKey, pageMeta);
   return pageMeta;
 }
@@ -1113,7 +1113,7 @@ function usePageRoute() {
     matched: [{ path }]
   };
 }
-function initPageMeta(id2) {
+function initPageMeta(id) {
   if (__UNI_FEATURE_PAGES__) {
     return vue.reactive(
       normalizePageMeta(
@@ -1121,7 +1121,7 @@ function initPageMeta(id2) {
           JSON.stringify(
             initRouteMeta(
               vueRouter.useRoute().meta,
-              id2
+              id
             )
           )
         )
@@ -1130,7 +1130,7 @@ function initPageMeta(id2) {
   }
   return vue.reactive(
     normalizePageMeta(
-      JSON.parse(JSON.stringify(initRouteMeta(__uniRoutes[0].meta, id2)))
+      JSON.parse(JSON.stringify(initRouteMeta(__uniRoutes[0].meta, id)))
     )
   );
 }
@@ -1334,20 +1334,20 @@ function tryCatch(fn) {
 }
 let invokeCallbackId = 1;
 const invokeCallbacks = {};
-function addInvokeCallback(id2, name, callback, keepAlive = false) {
-  invokeCallbacks[id2] = {
+function addInvokeCallback(id, name, callback, keepAlive = false) {
+  invokeCallbacks[id] = {
     name,
     keepAlive,
     callback
   };
-  return id2;
+  return id;
 }
-function invokeCallback(id2, res, extras) {
-  if (typeof id2 === "number") {
-    const opts = invokeCallbacks[id2];
+function invokeCallback(id, res, extras) {
+  if (typeof id === "number") {
+    const opts = invokeCallbacks[id];
     if (opts) {
       if (!opts.keepAlive) {
-        delete invokeCallbacks[id2];
+        delete invokeCallbacks[id];
       }
       return opts.callback(res, extras);
     }
@@ -1567,13 +1567,13 @@ function formatApiArgs(args, options) {
     }
   }
 }
-function invokeSuccess(id2, name, res) {
+function invokeSuccess(id, name, res) {
   const result = {
     errMsg: name + ":ok"
   };
-  return invokeCallback(id2, shared.extend(res || {}, result));
+  return invokeCallback(id, shared.extend(res || {}, result));
 }
-function invokeFail(id2, name, errMsg, errRes = {}) {
+function invokeFail(id, name, errMsg, errRes = {}) {
   const errMsgPrefix = name + ":fail";
   let apiErrMsg = "";
   if (!errMsg) {
@@ -1587,7 +1587,7 @@ function invokeFail(id2, name, errMsg, errRes = {}) {
     delete errRes.errCode;
   }
   let res = shared.extend({ errMsg: apiErrMsg }, errRes);
-  return invokeCallback(id2, res);
+  return invokeCallback(id, res);
 }
 function beforeInvokeApi(name, args, protocol, options) {
   if (process.env.NODE_ENV !== "production") {
@@ -1618,14 +1618,14 @@ function parseErrMsg(errMsg) {
 }
 function wrapperTaskApi(name, fn, protocol, options) {
   return (args) => {
-    const id2 = createAsyncApiCallback(name, args, options);
+    const id = createAsyncApiCallback(name, args, options);
     const errMsg = beforeInvokeApi(name, [args], protocol, options);
     if (errMsg) {
-      return invokeFail(id2, name, errMsg);
+      return invokeFail(id, name, errMsg);
     }
     return fn(args, {
-      resolve: (res) => invokeSuccess(id2, name, res),
-      reject: (errMsg2, errRes) => invokeFail(id2, name, parseErrMsg(errMsg2), errRes)
+      resolve: (res) => invokeSuccess(id, name, res),
+      reject: (errMsg2, errRes) => invokeFail(id, name, parseErrMsg(errMsg2), errRes)
     });
   };
 }
@@ -1805,140 +1805,21 @@ const SetNavigationBarTitleProtocol = {
 };
 const API_SHOW_NAVIGATION_BAR_LOADING = "showNavigationBarLoading";
 const API_HIDE_NAVIGATION_BAR_LOADING = "hideNavigationBarLoading";
-function removeNonTabBarPages(targetPageId) {
-  const curTabBarPageVm = getCurrentPageVm();
-  if (!curTabBarPageVm) {
-    return;
-  }
-  const pagesMap = getCurrentPagesMap();
-  const keys = pagesMap.keys();
-  for (const routeKey of keys) {
-    const page = pagesMap.get(routeKey);
-    if (!page.$.__isTabBar) {
-      removePage(routeKey);
-    } else {
-      page.$.__isActive = targetPageId !== void 0;
-    }
-  }
-  if (curTabBarPageVm.$.__isTabBar && targetPageId === void 0) {
-    curTabBarPageVm.$.__isVisible = false;
-    invokeHook(curTabBarPageVm, uniShared.ON_HIDE);
-  }
-}
-function isSamePage(url, $page) {
-  return url === $page.fullPath || url === "/" && $page.meta.isEntry;
-}
-function getTabBarPageId(url) {
-  const pages = getCurrentPagesMap().values();
-  for (const page of pages) {
-    const $page = getPage$BasePage(page);
-    if (isSamePage(url, $page)) {
-      page.$.__isActive = true;
-      return $page.id;
-    }
-  }
-}
-function removeLastPage() {
-  const page = getCurrentPage();
-  if (!page) {
-    return;
-  }
-  const $page = getPage$BasePage(page);
-  removePage(normalizeRouteKey($page.path, $page.id));
-}
-function removeAllPages() {
-  const keys = getCurrentPagesMap().keys();
-  for (const routeKey of keys) {
-    removePage(routeKey);
-  }
-}
-function navigate({ type, url, tabBarText, events, isAutomatedTesting }, __id__) {
-  if (process.env.NODE_ENV !== "production" && !__UNI_FEATURE_PAGES__) {
-    console.warn(
-      "当前项目为单页面工程，不能执行页面跳转api。如果需进行页面跳转， 需要在pages.json文件的pages字段中配置多个页面，然后重新运行。"
-    );
-  }
-  let router;
-  router = getApp().$router;
-  return new Promise((resolve, reject) => {
-    let routeUrl = url;
-    const { path, query } = uniShared.parseUrl(routeUrl);
-    const tabBarPageId = __id__;
-    const state = createPageState(type, tabBarPageId);
-    router[type === "navigateTo" ? "push" : "replace"]({
-      path,
-      query,
-      state,
-      force: true
-    }).then((failure) => {
-      if (vueRouter.isNavigationFailure(failure)) {
-        return reject(failure.message);
-      }
-      if (type === "switchTab") {
-        const finalTabBarText = routeUrl === url ? tabBarText : router.resolve({ path, query }).meta.tabBarText;
-        router.currentRoute.value.meta.tabBarText = finalTabBarText;
-      }
-      if (type === "navigateTo") {
-        const meta = router.currentRoute.value.meta;
-        if (!meta.eventChannel) {
-          meta.eventChannel = new uniShared.EventChannel(state.__id__, events);
-        } else if (events) {
-          Object.keys(events).forEach((eventName) => {
-            meta.eventChannel._addListener(
-              eventName,
-              "on",
-              events[eventName]
-            );
-          });
-          meta.eventChannel._clearCache();
-        }
-        return isAutomatedTesting ? resolve({
-          __id__: state.__id__
-        }) : resolve({
-          eventChannel: meta.eventChannel
-        });
-      }
-      return isAutomatedTesting ? resolve({ __id__: state.__id__ }) : resolve();
-    });
-  });
-}
 function handleBeforeEntryPageRoutes() {
   if (entryPageState.handledBeforeEntryPageRoutes) {
     return;
   }
   entryPageState.handledBeforeEntryPageRoutes = true;
-  const navigateToPages = [...navigateToPagesBeforeEntryPages];
-  navigateToPagesBeforeEntryPages.length = 0;
-  navigateToPages.forEach(
-    ({ args, resolve, reject }) => (
-      // @ts-expect-error
-      navigate(args).then(resolve).catch(reject)
-    )
-  );
-  const switchTabPages = [...switchTabPagesBeforeEntryPages];
-  switchTabPagesBeforeEntryPages.length = 0;
-  switchTabPages.forEach(({ args, resolve, reject }) => {
-    {
-      removeNonTabBarPages();
-    }
-    navigate(args, getTabBarPageId(args.url)).then(resolve).catch(reject);
-  });
-  const redirectToPages = [...redirectToPagesBeforeEntryPages];
-  redirectToPagesBeforeEntryPages.length = 0;
-  redirectToPages.forEach(({ args, resolve, reject }) => {
-    {
-      removeLastPage();
-    }
-    navigate(args).then(resolve).catch(reject);
-  });
-  const reLaunchPages = [...reLaunchPagesBeforeEntryPages];
-  reLaunchPagesBeforeEntryPages.length = 0;
-  reLaunchPages.forEach(({ args, resolve, reject }) => {
-    {
-      removeAllPages();
-    }
-    navigate(args).then(resolve).catch(reject);
-  });
+  for (const queue2 of [
+    navigateToPagesBeforeEntryPages,
+    switchTabPagesBeforeEntryPages,
+    redirectToPagesBeforeEntryPages,
+    reLaunchPagesBeforeEntryPages
+  ]) {
+    const pending = [...queue2];
+    queue2.length = 0;
+    pending.forEach((execute) => execute());
+  }
 }
 function getTheme() {
   if (__uniConfig.darkmode == null || __uniConfig.darkmode === false)
@@ -2037,10 +1918,6 @@ function pruneCurrentPages() {
     }
   });
 }
-function getCurrentPagesMap() {
-  return currentPagesMap;
-}
-const pageUnloadCallbacks = /* @__PURE__ */ new Set();
 function getCurrentPages$1() {
   const curPages = getCurrentBasePages();
   return curPages;
@@ -2058,32 +1935,6 @@ function getCurrentBasePages() {
     }
   }
   return curPages;
-}
-function removeRouteCache(routeKey) {
-  const cacheEntry = pageCacheMap.get(routeKey);
-  if (cacheEntry) {
-    pageCacheMap.delete(routeKey);
-    routeCache.pruneCacheEntry(cacheEntry);
-  }
-}
-function removePage(routeKey, removeRouteCaches = true) {
-  const pageVm = currentPagesMap.get(routeKey);
-  if (!pageVm) {
-    return;
-  }
-  const pageId = getPage$BasePage(pageVm).id;
-  pageVm.$.__isUnload = true;
-  invokeHook(pageVm, uniShared.ON_UNLOAD);
-  pageUnloadCallbacks.forEach((callback) => callback(pageId));
-  currentPagesMap.delete(routeKey);
-  removeRouteCaches && removeRouteCache(routeKey);
-}
-let id = /* @__PURE__ */ getStateId();
-function createPageState(type, __id__) {
-  return {
-    __id__: __id__ || ++id,
-    __type__: type
-  };
 }
 function initPublicPage(route) {
   const meta = usePageMeta();
@@ -2918,6 +2769,9 @@ function useProvideCheckGroup(props2, trigger) {
   }
   return getFieldsValue;
 }
+function createSuccessNoCircleIconVNode(color, size) {
+  return createSvgIconVNode(ICON_PATH_SUCCESS_NO_CIRCLE, color, size);
+}
 const props$l = {
   checked: {
     type: [Boolean, String],
@@ -3038,7 +2892,7 @@ const index$x = /* @__PURE__ */ defineBuiltInComponent({
           "uni-checkbox-input-disabled": props2.disabled
         }],
         "style": checkboxStyle.value
-      }, [realCheckValue ? createSvgIconVNode(ICON_PATH_SUCCESS_NO_CIRCLE, props2.disabled ? "currentColor" : props2.foreColor || props2.iconColor || props2.color, 22) : ""], 6), slots.default && slots.default()], 4)], 16, ["id", "onClick"]);
+      }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.disabled ? "" : props2.foreColor || props2.iconColor || props2.color, 22) : ""], 6), slots.default && slots.default()], 4)], 16, ["id", "onClick"]);
     };
   }
 });
@@ -3398,7 +3252,9 @@ const iconProps = {
   }
 };
 function useIcon(props2) {
-  return vue.computed(() => ICONS[props2.type]);
+  return vue.computed(
+    () => ICONS[props2.type]
+  );
 }
 const index$v = /* @__PURE__ */ defineBuiltInComponent({
   name: "Icon",
@@ -3407,9 +3263,17 @@ const index$v = /* @__PURE__ */ defineBuiltInComponent({
     const rootRef = vue.ref(null);
     const path = useIcon(props2);
     return () => {
+      const icon = path.value;
+      const size = rpx2px(props2.size);
       return vue.createVNode("uni-icon", {
         "ref": rootRef
-      }, [path.value && path.value.d && createSvgIconVNode(path.value.d, props2.color || path.value.c, rpx2px(props2.size))], 512);
+      }, [(icon == null ? void 0 : icon.f) ? vue.createVNode("i", {
+        "class": "uni-icon-font",
+        "style": {
+          color: props2.color || icon.c,
+          fontSize: size + "px"
+        }
+      }, [icon.f], 4) : (icon == null ? void 0 : icon.d) ? createSvgIconVNode(icon.d, props2.color || icon.c, size) : null], 512);
     };
   }
 });
@@ -3614,88 +3478,6 @@ function useImageSize(rootRef, props2, state) {
     fixSize,
     resetSize
   };
-}
-const selectionProperty = "--uni-selection-background-color";
-const selectionAttribute = "data-uni-selection";
-const probeBackgroundProperty = "--uni-selection-probe-background-color";
-const fieldSelectionProps = {
-  selectionClass: {
-    type: String,
-    default: ""
-  }
-};
-const fieldSelectionProbeStyle = "display: none !important;";
-function clearSelection(field) {
-  field.style.removeProperty(selectionProperty);
-  field.removeAttribute(selectionAttribute);
-}
-function resolveSelectionColor(probe) {
-  const color = getComputedStyle(probe).backgroundColor;
-  if (color === "transparent" || color.replace(/\s/g, "") === "rgba(0,0,0,0)") {
-    probe.style.setProperty(probeBackgroundProperty, "#000000");
-    try {
-      return getComputedStyle(probe).backgroundColor === color ? color : "";
-    } finally {
-      probe.style.removeProperty(probeBackgroundProperty);
-    }
-  }
-  return color;
-}
-function updateSelection(field, color) {
-  if (!color) {
-    clearSelection(field);
-    return;
-  }
-  if (field.style.getPropertyValue(selectionProperty) !== color) {
-    field.style.setProperty(selectionProperty, color);
-  }
-  if (!field.hasAttribute(selectionAttribute)) {
-    field.setAttribute(selectionAttribute, "");
-  }
-}
-function observeSelection(probe, field) {
-  let refreshFrame = null;
-  function refreshSelection() {
-    refreshFrame = null;
-    if (!field.isConnected || field.ownerDocument.activeElement !== field) {
-      return;
-    }
-    updateSelection(field, resolveSelectionColor(probe));
-    refreshFrame = requestAnimationFrame(refreshSelection);
-  }
-  function startRefresh() {
-    if (refreshFrame === null) {
-      refreshSelection();
-    }
-  }
-  function stopRefresh() {
-    if (refreshFrame !== null) {
-      cancelAnimationFrame(refreshFrame);
-      refreshFrame = null;
-    }
-  }
-  field.addEventListener("focus", startRefresh);
-  field.addEventListener("blur", stopRefresh);
-  startRefresh();
-  return () => {
-    field.removeEventListener("focus", startRefresh);
-    field.removeEventListener("blur", stopRefresh);
-    stopRefresh();
-    clearSelection(field);
-  };
-}
-function useFieldSelection(props2, fieldRef) {
-  const selectionRef = vue.ref(null);
-  vue.watch(
-    [() => props2.selectionClass, fieldRef, selectionRef],
-    ([className, field, probe], _, onCleanup) => {
-      if (className && field && probe) {
-        onCleanup(observeSelection(probe, field));
-      }
-    },
-    { immediate: true, flush: "post" }
-  );
-  return selectionRef;
 }
 function throttle(fn, wait) {
   let last = 0;
@@ -4180,22 +3962,16 @@ function resolveDigitDecimalPoint(event, cache, state, input, resetCache) {
     }
   }
 }
-const webSelectionProps$1 = fieldSelectionProps;
-const props$h = /* @__PURE__ */ shared.extend(
-  {},
-  props$i,
-  {
-    placeholderClass: {
-      type: String,
-      default: "input-placeholder"
-    },
-    textContentType: {
-      type: String,
-      default: ""
-    }
+const props$h = /* @__PURE__ */ shared.extend({}, props$i, {
+  placeholderClass: {
+    type: String,
+    default: "input-placeholder"
   },
-  webSelectionProps$1
-);
+  textContentType: {
+    type: String,
+    default: ""
+  }
+});
 function isPaste(event) {
   return event.inputType === "insertFromPaste";
 }
@@ -4331,7 +4107,6 @@ function useInput(props2, { emit: emit2, expose }) {
       }
     }
   });
-  const selectionRef = useFieldSelection(props2, fieldRef);
   vue.watch(
     () => state.value,
     (value) => {
@@ -4391,7 +4166,6 @@ function useInput(props2, { emit: emit2, expose }) {
     fieldRef,
     state,
     scopedAttrsState,
-    selectionRef,
     fixDisabledColor,
     type,
     autocomplete,
@@ -4412,7 +4186,6 @@ const Input = /* @__PURE__ */ defineBuiltInComponent({
       fieldRef,
       state,
       scopedAttrsState,
-      selectionRef,
       fixDisabledColor,
       type,
       autocomplete,
@@ -4432,13 +4205,13 @@ const Input = /* @__PURE__ */ defineBuiltInComponent({
         "type": type.value,
         "maxlength": state.maxlength,
         "step": step.value,
-        "class": props2.selectionClass ? "uni-input-input uni-field-selection" : "uni-input-input",
+        "class": "uni-input-input",
         "style": props2.cursorColor ? {
           caretColor: props2.cursorColor
         } : {},
         "inputmode": inputmode.value,
         "onFocus": (event) => event.target.blur()
-      }, null, 46, ["value", "readonly", "type", "maxlength", "step", "inputmode", "onFocus"]) : vue.createVNode("input", {
+      }, null, 44, ["value", "readonly", "type", "maxlength", "step", "inputmode", "onFocus"]) : vue.createVNode("input", {
         "key": "input",
         "ref": fieldRef,
         "value": state.value,
@@ -4449,25 +4222,19 @@ const Input = /* @__PURE__ */ defineBuiltInComponent({
         "step": step.value,
         "enterkeyhint": props2.confirmType,
         "pattern": props2.type === "number" ? "[0-9]*" : void 0,
-        "class": props2.selectionClass ? "uni-input-input uni-field-selection" : "uni-input-input",
+        "class": "uni-input-input",
         "style": props2.cursorColor ? {
           caretColor: props2.cursorColor
         } : {},
         "autocomplete": autocomplete.value,
         "onKeyup": onKeyUpEnter,
         "inputmode": inputmode.value
-      }, null, 46, ["value", "onInput", "disabled", "type", "maxlength", "step", "enterkeyhint", "pattern", "autocomplete", "onKeyup", "inputmode"]);
+      }, null, 44, ["value", "onInput", "disabled", "type", "maxlength", "step", "enterkeyhint", "pattern", "autocomplete", "onKeyup", "inputmode"]);
       return vue.createVNode("uni-input", {
         "ref": rootRef
       }, [vue.createVNode("div", {
         "class": "uni-input-wrapper"
-      }, [props2.selectionClass && vue.createVNode("div", vue.mergeProps({
-        "ref": selectionRef
-      }, scopedAttrsState.attrs, {
-        "class": ["uni-field-selection-probe", props2.selectionClass],
-        "aria-hidden": "true",
-        "style": fieldSelectionProbeStyle
-      }), null, 16), vue.withDirectives(vue.createVNode("div", vue.mergeProps(scopedAttrsState.attrs, {
+      }, [vue.withDirectives(vue.createVNode("div", vue.mergeProps(scopedAttrsState.attrs, {
         "style": props2.placeholderStyle,
         "class": ["uni-input-placeholder", props2.placeholderClass]
       }), [props2.placeholder], 16), [[vue.vShow, !(state.value.length || cache.value === "-" || cache.value.includes("."))]]), props2.confirmType === "search" ? vue.createVNode("form", {
@@ -6430,7 +6197,7 @@ const index$o = /* @__PURE__ */ defineBuiltInComponent({
       const hoverStyle = hoverBorderColor ? {
         "--HOVER-BD-COLOR": hoverBorderColor
       } : void 0;
-      const iconColor = props2.iconColor || "currentColor";
+      const iconColor = props2.iconColor;
       return vue.createVNode("uni-radio", vue.mergeProps(booleanAttrs, {
         "id": props2.id,
         "onClick": _onClick,
@@ -6444,7 +6211,7 @@ const index$o = /* @__PURE__ */ defineBuiltInComponent({
           "uni-radio-input-disabled": props2.disabled
         }],
         "style": radioStyle
-      }, [realCheckValue ? createSvgIconVNode(ICON_PATH_SUCCESS_NO_CIRCLE, props2.disabled ? "currentColor" : iconColor, 18) : ""], 6), slots.default && slots.default()], 4)], 16, ["id", "onClick"]);
+      }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.disabled ? "" : iconColor, 18) : ""], 6), slots.default && slots.default()], 4)], 16, ["id", "onClick"]);
     };
   }
 });
@@ -6789,12 +6556,20 @@ const index$n = /* @__PURE__ */ defineBuiltInComponent({
     return result;
   }
 });
+var RefreshStateEnum = /* @__PURE__ */ ((RefreshStateEnum2) => {
+  RefreshStateEnum2["Idle"] = "";
+  RefreshStateEnum2["Pulling"] = "pulling";
+  RefreshStateEnum2["Refresh"] = "refresh";
+  RefreshStateEnum2["Restore"] = "restore";
+  RefreshStateEnum2["Abort"] = "abort";
+  return RefreshStateEnum2;
+})(RefreshStateEnum || {});
 const Refresher = /* @__PURE__ */ defineBuiltInComponent({
   name: "Refresher",
   props: {
     refreshState: {
       type: String,
-      default: ""
+      default: RefreshStateEnum.Idle
     },
     refresherHeight: {
       type: Number,
@@ -6825,16 +6600,16 @@ const Refresher = /* @__PURE__ */ defineBuiltInComponent({
         backgroundColor: props2.refresherBackground
       };
       switch (props2.refreshState) {
-        case "pulling":
+        case RefreshStateEnum.Pulling:
           style.height = props2.refresherHeight + "px";
           break;
-        case "refreshing":
+        case RefreshStateEnum.Refresh:
           style.height = props2.refresherThreshold + "px";
           style.transition = "height 0.3s";
           break;
-        case "":
-        case "refresherabort":
-        case "restore":
+        case RefreshStateEnum.Idle:
+        case RefreshStateEnum.Abort:
+        case RefreshStateEnum.Restore:
           style.height = "0px";
           style.transition = "height 0.3s";
           break;
@@ -6864,7 +6639,7 @@ const Refresher = /* @__PURE__ */ defineBuiltInComponent({
         "class": "uni-scroll-view-refresh"
       }, [vue.createVNode("div", {
         "class": "uni-scroll-view-refresh-inner"
-      }, [props2.refreshState == "pulling" ? vue.createVNode("svg", {
+      }, [props2.refreshState === RefreshStateEnum.Pulling ? vue.createVNode("svg", {
         "key": "refresh__icon",
         "style": {
           transform: "rotate(" + refreshRotate.value + "deg)"
@@ -6879,7 +6654,7 @@ const Refresher = /* @__PURE__ */ defineBuiltInComponent({
       }, null), vue.createVNode("path", {
         "d": "M0 0h24v24H0z",
         "fill": "none"
-      }, null)], 4) : null, props2.refreshState == "refreshing" ? vue.createVNode("svg", {
+      }, null)], 4) : null, props2.refreshState === RefreshStateEnum.Refresh ? vue.createVNode("svg", {
         "key": "refresh__spinner",
         "class": "uni-scroll-view-refresh__spinner",
         "width": "24",
@@ -6901,6 +6676,75 @@ const Refresher = /* @__PURE__ */ defineBuiltInComponent({
     };
   }
 });
+const REFRESHER_RESTORE_DURATION = 300;
+function useRefresher({
+  props: props2,
+  state,
+  scrollElement,
+  isVertical,
+  trigger,
+  emit: emit2,
+  onNativeTouchMove
+}) {
+  let refreshResetTimer;
+  function clearRefreshResetTimer() {
+    clearTimeout(refreshResetTimer);
+    refreshResetTimer = void 0;
+  }
+  function setRefreshState(nextState, event = {}, dy = 0) {
+    if (state.refreshState === nextState)
+      return;
+    clearRefreshResetTimer();
+    state.refreshState = nextState;
+    switch (nextState) {
+      case RefreshStateEnum.Idle:
+        state.refresherHeight = 0;
+        break;
+      case RefreshStateEnum.Refresh:
+        state.refresherHeight = props2.refresherThreshold;
+        trigger("refresherrefresh", event, { dy });
+        emit2("update:refresherTriggered", true);
+        break;
+      case RefreshStateEnum.Restore:
+      case RefreshStateEnum.Abort:
+        state.refresherHeight = 0;
+        refreshResetTimer = setTimeout(() => {
+          setRefreshState(RefreshStateEnum.Idle);
+        }, REFRESHER_RESTORE_DURATION);
+        if (nextState === RefreshStateEnum.Restore) {
+          emit2("update:refresherTriggered", false);
+          trigger("refresherrestore", event, { dy: props2.refresherThreshold });
+        } else {
+          trigger("refresherabort", event, { dy });
+        }
+        break;
+    }
+  }
+  vue.watch(
+    () => props2.refresherTriggered,
+    (val) => {
+      if (!props2.refresherEnabled)
+        return;
+      if (val === true) {
+        setRefreshState(RefreshStateEnum.Refresh);
+      } else if (val === false) {
+        if (state.refreshState === RefreshStateEnum.Refresh) {
+          setRefreshState(RefreshStateEnum.Restore);
+        } else if (state.refreshState === RefreshStateEnum.Pulling) {
+          setRefreshState(RefreshStateEnum.Abort);
+        }
+      }
+    }
+  );
+  vue.watch(
+    () => props2.refresherEnabled,
+    (enabled) => {
+      if (!enabled) {
+        setRefreshState(RefreshStateEnum.Idle);
+      }
+    }
+  );
+}
 const props$d = {
   direction: {
     type: [String],
@@ -7043,7 +6887,7 @@ function useScrollViewState(props2) {
     lastScrollToUpperTime: 0,
     lastScrollToLowerTime: 0,
     refresherHeight: 0,
-    refreshState: ""
+    refreshState: RefreshStateEnum.Idle
   });
   return {
     state,
@@ -7052,8 +6896,6 @@ function useScrollViewState(props2) {
   };
 }
 function useScrollViewLoader(props2, state, scrollTopNumber, scrollLeftNumber, trigger, rootRef, main, content, emit2) {
-  let beforeRefreshing = false;
-  let triggerAbort = false;
   let __transitionEnd = () => {
   };
   const realScrollX = vue.computed(() => {
@@ -7061,6 +6903,26 @@ function useScrollViewLoader(props2, state, scrollTopNumber, scrollLeftNumber, t
   });
   const realScrollY = vue.computed(() => {
     return props2.scrollY;
+  });
+  useRefresher({
+    props: props2,
+    state,
+    scrollElement: main,
+    isVertical: realScrollY,
+    trigger,
+    emit: emit2,
+    onNativeTouchMove(event, dx, dy) {
+      const horizontal = Math.abs(dx) > Math.abs(dy);
+      if (horizontal ? !realScrollX.value : !realScrollY.value)
+        return;
+      const element = main.value;
+      const position = horizontal ? element.scrollLeft : element.scrollTop;
+      const max = horizontal ? element.scrollWidth - element.offsetWidth : element.scrollHeight - element.offsetHeight;
+      const delta = horizontal ? dx : dy;
+      if (delta > 0 && position > 0 || delta < 0 && position < max) {
+        event.stopPropagation();
+      }
+    }
   });
   vue.computed(() => {
     let val = Number(props2.upperThreshold);
@@ -7170,52 +7032,6 @@ function useScrollViewLoader(props2, state, scrollTopNumber, scrollLeftNumber, t
     content.value.removeEventListener("transitionend", __transitionEnd);
     content.value.removeEventListener("webkitTransitionEnd", __transitionEnd);
   }
-  function _setRefreshState(_state) {
-    if (!props2.refresherEnabled)
-      return;
-    switch (_state) {
-      case "refreshing":
-        state.refresherHeight = props2.refresherThreshold;
-        if (!beforeRefreshing) {
-          beforeRefreshing = true;
-          trigger("refresherpulling", {}, {
-            deltaY: state.refresherHeight,
-            dy: state.refresherHeight
-          });
-          trigger("refresherrefresh", {}, {
-            dy: touchEnd.y - touchStart.y
-          });
-          emit2("update:refresherTriggered", true);
-        }
-        break;
-      case "restore":
-      case "refresherabort":
-        beforeRefreshing = false;
-        state.refresherHeight = 0;
-        if (_state === "restore") {
-          triggerAbort = false;
-          trigger("refresherrestore", {}, {
-            dy: touchEnd.y - touchStart.y
-          });
-        }
-        if (_state === "refresherabort" && triggerAbort) {
-          triggerAbort = false;
-          trigger("refresherabort", {}, {
-            dy: touchEnd.y - touchStart.y
-          });
-        }
-        break;
-    }
-    state.refreshState = _state;
-  }
-  let touchStart = {
-    x: 0,
-    y: 0
-  };
-  let touchEnd = {
-    x: 0,
-    y: props2.refresherThreshold
-  };
   vue.watch(scrollTopNumber, (val) => {
     _scrollTopChanged(val);
   });
@@ -7226,16 +7042,6 @@ function useScrollViewLoader(props2, state, scrollTopNumber, scrollLeftNumber, t
     () => props2.scrollIntoView,
     (val) => {
       _scrollIntoViewChanged(val);
-    }
-  );
-  vue.watch(
-    () => props2.refresherTriggered,
-    (val) => {
-      if (val === true) {
-        _setRefreshState("refreshing");
-      } else if (val === false) {
-        _setRefreshState("restore");
-      }
     }
   );
   return {
@@ -7325,6 +7131,9 @@ const props$c = {
     type: [Number, String],
     default: 0
   },
+  modelValue: {
+    type: [Number, String]
+  },
   step: {
     type: [Number, String],
     default: 1
@@ -7360,29 +7169,34 @@ const props$c = {
 const index$l = /* @__PURE__ */ defineBuiltInComponent({
   name: "Slider",
   props: props$c,
-  emits: ["changing", "change"],
+  emits: ["changing", "change", "update:modelValue", "update:value"],
   setup(props2, {
     emit: emit2
   }) {
     const sliderRef = vue.ref(null);
     const sliderValueRef = vue.ref(null);
     const sliderHandleRef = vue.ref(null);
-    const sliderValue = vue.ref(Number(props2.value));
+    const propValue = vue.computed(() => props2.modelValue ?? props2.value);
+    const sliderValue = vue.ref(Number(propValue.value));
     if (sliderValue.value < Number(props2.min)) {
       sliderValue.value = Number(props2.min);
     }
     if (sliderValue.value > Number(props2.max)) {
       sliderValue.value = Number(props2.max);
     }
-    vue.watch(() => props2.value, (val) => {
-      sliderValue.value = Number(val);
+    vue.watch(propValue, (val) => {
+      sliderValue.value = Math.max(Number(props2.min), Math.min(Number(props2.max), Number(val)));
     });
     const trigger = useCustomEvent(sliderRef, emit2);
+    const updateModelValue = (value) => {
+      emit2("update:modelValue", value);
+      emit2("update:value", value);
+    };
     const state = useSliderState(props2, sliderValue);
     const {
       _onClick,
       _onTrack
-    } = useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger);
+    } = useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger, updateModelValue);
     return () => {
       const {
         setBgColor,
@@ -7394,7 +7208,9 @@ const index$l = /* @__PURE__ */ defineBuiltInComponent({
         "ref": sliderRef,
         "onClick": withWebEvent(_onClick)
       }, [vue.createVNode("div", {
-        "class": "uni-slider-wrapper"
+        "class": ["uni-slider-wrapper", {
+          "uni-slider-disabled": props2.disabled
+        }]
       }, [vue.createVNode("div", {
         "class": "uni-slider-tap-area"
       }, [vue.createVNode("div", {
@@ -7413,47 +7229,27 @@ const index$l = /* @__PURE__ */ defineBuiltInComponent({
       }, null, 4)], 4)]), vue.withDirectives(vue.createVNode("span", {
         "ref": sliderValueRef,
         "class": "uni-slider-value"
-      }, [sliderValue.value], 512), [[vue.vShow, props2.showValue]])])], 8, ["onClick"]);
+      }, [sliderValue.value], 512), [[vue.vShow, props2.showValue]])], 2)], 8, ["onClick"]);
     };
   }
 });
 const getValueWidth = (value, min, max) => {
   max = Number(max);
   min = Number(min);
-  return 100 * (value - min) / (max - min) + "%";
+  return max > min ? 100 * (value - min) / (max - min) + "%" : "0%";
 };
 function useSliderState(props2, sliderValue) {
   const _getValueWidth = () => {
     return getValueWidth(sliderValue.value, props2.min, props2.max);
   };
-  const _getBgColor = () => {
-    const backgroundColor = props2.backgroundColor;
-    const color = props2.color;
-    if (backgroundColor && backgroundColor !== "#e9e9e9") {
-      return backgroundColor;
-    }
-    if (color && color !== "#007aff")
-      return color;
-    return backgroundColor || color;
-  };
-  const _getActiveColor = () => {
-    const activeColor = props2.activeColor;
-    const selectedColor = props2.selectedColor;
-    if (activeColor && activeColor !== "#007aff")
-      return activeColor;
-    if (selectedColor && selectedColor !== "#e9e9e9") {
-      return selectedColor;
-    }
-    return activeColor || selectedColor;
-  };
   return {
-    setBgColor: () => createBackgroundColorStyle(_getBgColor()),
+    setBgColor: () => createBackgroundColorStyle(props2.backgroundColor || props2.color),
     setBlockBg: () => ({
       left: _getValueWidth()
     }),
     setActiveColor: () => withBackgroundColor({
       width: _getValueWidth()
-    }, _getActiveColor()),
+    }, props2.activeColor || props2.selectedColor),
     setBlockStyle: () => withBackgroundColor({
       width: props2.blockSize + "px",
       height: props2.blockSize + "px",
@@ -7463,7 +7259,7 @@ function useSliderState(props2, sliderValue) {
     }, props2.blockColor)
   };
 }
-function useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger) {
+function useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger, updateModelValue) {
   const truthStep = vue.computed(() => {
     const step = Number(props2.step);
     if (isNaN(step)) {
@@ -7484,6 +7280,7 @@ function useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger
     return Math.round((value - min) / step) * step + min;
   };
   const _onUserChangedValue = (e2) => {
+    const previousValue = sliderValue.value;
     const max = Number(props2.max);
     const min = Number(props2.min);
     const sliderRightBox = sliderValueRef.value;
@@ -7496,6 +7293,9 @@ function useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger
     const proportion = (e2.x - boxLeft) / offsetWidth;
     const stepDecimal = (truthStep.value + "").split(".")[1];
     sliderValue.value = parseFloat(_filterValue(min, truthStep.value, lerp(min, max, proportion)).toFixed(stepDecimal ? stepDecimal.length : 0));
+    if (sliderValue.value !== previousValue) {
+      updateModelValue(sliderValue.value);
+    }
   };
   const _onTrack = (e2) => {
     if (!props2.disabled) {
@@ -7511,7 +7311,13 @@ function useSliderLoader(props2, sliderValue, sliderRef, sliderValueRef, trigger
   const uniForm = vue.inject(uniFormKey, false);
   if (!!uniForm) {
     const field = {
-      reset: () => sliderValue.value = Number(props2.min),
+      reset: () => {
+        const value = Number(props2.min);
+        if (sliderValue.value !== value) {
+          sliderValue.value = value;
+          updateModelValue(value);
+        }
+      },
       submit: () => {
         const data = ["", null];
         if (props2.name !== "") {
@@ -8252,7 +8058,7 @@ const index$i = /* @__PURE__ */ defineBuiltInComponent({
         "style": switchInputStyle
       }, null, 6), [[vue.vShow, type === "switch"]]), vue.withDirectives(vue.createVNode("div", {
         "class": "uni-checkbox-input"
-      }, [realCheckValue ? createSvgIconVNode(ICON_PATH_SUCCESS_NO_CIRCLE, props2.color, 22) : ""], 512), [[vue.vShow, type === "checkbox"]])])], 16, ["id", "onClick"]);
+      }, [realCheckValue ? createSuccessNoCircleIconVNode(props2.color, 22) : ""], 512), [[vue.vShow, type === "checkbox"]])])], 16, ["id", "onClick"]);
     };
   }
 });
@@ -8370,29 +8176,23 @@ const index$h = /* @__PURE__ */ defineBuiltInComponent({
     };
   }
 });
-const webSelectionProps = fieldSelectionProps;
-const props$8 = /* @__PURE__ */ shared.extend(
-  {},
-  props$i,
-  {
-    placeholderClass: {
-      type: String,
-      default: "input-placeholder"
-    },
-    autoHeight: {
-      type: [Boolean, String],
-      default: false
-    },
-    confirmType: {
-      type: String,
-      default: "return",
-      validator(val) {
-        return ConfirmTypes.concat("return").includes(val);
-      }
-    }
+const props$8 = /* @__PURE__ */ shared.extend({}, props$i, {
+  placeholderClass: {
+    type: String,
+    default: "input-placeholder"
   },
-  webSelectionProps
-);
+  autoHeight: {
+    type: [Boolean, String],
+    default: false
+  },
+  confirmType: {
+    type: String,
+    default: "return",
+    validator(val) {
+      return ConfirmTypes.concat("return").includes(val);
+    }
+  }
+});
 let fixMargin = false;
 const ConfirmTypes = ["done", "go", "next", "search", "send"];
 const emits = ["confirm", "change", "linechange", ...emit];
@@ -8400,7 +8200,6 @@ function useTextarea(props2, { emit: emit2, expose }) {
   const rootRef = vue.ref(null);
   const wrapperRef = vue.ref(null);
   const { fieldRef, state, scopedAttrsState, fixDisabledColor, trigger } = useField(props2, rootRef, emit2);
-  const selectionRef = useFieldSelection(props2, fieldRef);
   const valueCompute = vue.computed(() => state.value.split(uniShared.LINEFEED));
   const isDone = vue.computed(() => ConfirmTypes.includes(props2.confirmType));
   const heightRef = vue.ref(0);
@@ -8467,7 +8266,6 @@ function useTextarea(props2, { emit: emit2, expose }) {
     fieldRef,
     state,
     scopedAttrsState,
-    selectionRef,
     fixDisabledColor,
     valueCompute,
     lineRef,
@@ -8488,7 +8286,6 @@ const index$g = /* @__PURE__ */ defineBuiltInComponent({
       fieldRef,
       state,
       scopedAttrsState,
-      selectionRef,
       fixDisabledColor,
       valueCompute,
       lineRef,
@@ -8507,7 +8304,6 @@ const index$g = /* @__PURE__ */ defineBuiltInComponent({
         "maxlength": state.maxlength,
         "class": {
           "uni-textarea-textarea": true,
-          "uni-field-selection": !!props2.selectionClass,
           "uni-textarea-textarea-fix-margin": fixMargin
         },
         "style": {
@@ -8528,7 +8324,6 @@ const index$g = /* @__PURE__ */ defineBuiltInComponent({
         "inputmode": props2.inputmode,
         "class": {
           "uni-textarea-textarea": true,
-          "uni-field-selection": !!props2.selectionClass,
           "uni-textarea-textarea-fix-margin": fixMargin
         },
         "style": {
@@ -8548,13 +8343,7 @@ const index$g = /* @__PURE__ */ defineBuiltInComponent({
       }, [vue.createVNode("div", {
         "ref": wrapperRef,
         "class": "uni-textarea-wrapper"
-      }, [props2.selectionClass && vue.createVNode("div", vue.mergeProps({
-        "ref": selectionRef
-      }, scopedAttrsState.attrs, {
-        "class": ["uni-field-selection-probe", props2.selectionClass],
-        "aria-hidden": "true",
-        "style": fieldSelectionProbeStyle
-      }), null, 16), vue.withDirectives(vue.createVNode("div", vue.mergeProps(scopedAttrsState.attrs, {
+      }, [vue.withDirectives(vue.createVNode("div", vue.mergeProps(scopedAttrsState.attrs, {
         "style": props2.placeholderStyle,
         "class": ["uni-textarea-placeholder", props2.placeholderClass]
       }), [props2.placeholder], 16), [[vue.vShow, !state.value.length]]), vue.createVNode("div", {
@@ -8612,8 +8401,8 @@ function useContextInfo(_id) {
   const instance = vue.getCurrentInstance();
   const vm = instance.proxy;
   const type = vm.$options.name.toLowerCase();
-  const id2 = _id || vm.id || `context${index$e++}`;
-  return `${type}.${id2}`;
+  const id = _id || vm.id || `context${index$e++}`;
+  return `${type}.${id}`;
 }
 function injectLifecycleHook(name, hook, publicThis, instance) {
   if (shared.isFunction(hook)) {
@@ -8808,12 +8597,12 @@ function initRouter(app) {
   app.use(router);
 }
 let positionStore = /* @__PURE__ */ Object.create(null);
-function getTabBarScrollPosition(id2) {
-  return positionStore[id2];
+function getTabBarScrollPosition(id) {
+  return positionStore[id];
 }
-function saveTabBarScrollPosition(id2) {
+function saveTabBarScrollPosition(id) {
   if (typeof window !== "undefined") {
-    positionStore[id2] = {
+    positionStore[id] = {
       left: window.pageXOffset,
       top: window.pageYOffset
     };
@@ -8855,7 +8644,7 @@ function initHistory() {
 const index$d = {
   install(app) {
     initApp$1(app);
-    if (!app.config.warnHandler) {
+    if ((process.env.NODE_ENV !== "production" || true) && !app.config.warnHandler) {
       app.config.warnHandler = warnHandler;
     }
     if (__UNI_FEATURE_PAGES__) {
@@ -8966,13 +8755,13 @@ function setupComponent(comp, options) {
   }
   return wrapperComponentSetup(comp, options);
 }
-function setupWindow(comp, id2) {
+function setupWindow(comp, id) {
   return setupComponent(comp, {
     type: "window",
     init: (vm) => {
       {
         vm.$page = {
-          id: id2
+          id
         };
       }
     },
@@ -9132,9 +8921,7 @@ function useGesture(props2, videoState, videoRef, fullscreenState) {
         state.gestureType = "stop";
         return;
       }
-      changeToastThin();
-      state.gestureType = "volume";
-      state.volumeOld = video.volume;
+      startVolume();
       if (!fullscreenState.fullscreen) {
         stop();
       }
@@ -9149,9 +8936,16 @@ function useGesture(props2, videoState, videoRef, fullscreenState) {
       event.preventDefault();
     }
     if (state.gestureType === "progress" && state.currentTimeOld !== state.currentTimeNew) {
-      video.currentTime = state.currentTimeNew;
+      if (event.type === "touchcancel") {
+        state.currentTimeNew = state.currentTimeOld;
+      } else {
+        video.currentTime = state.currentTimeNew;
+      }
     }
-    state.gestureType = "none";
+    if (state.gestureType === "volume")
+      endVolume();
+    else
+      state.gestureType = "none";
   }
   function changeProgress(x) {
     const duration = videoState.currentDuration;
@@ -9180,8 +8974,25 @@ function useGesture(props2, videoState, videoRef, fullscreenState) {
       state.volumeNew = value;
     }
   }
+  function startVolume() {
+    changeToastThin();
+    state.gestureType = "volume";
+    state.volumeOld = videoRef.value.volume;
+    state.volumeNew = state.volumeOld;
+  }
+  function endVolume() {
+    state.gestureType = "none";
+    if (changeToastThinTimer != null)
+      clearTimeout(changeToastThinTimer);
+    changeToastThinTimer = null;
+    clearChangeShowToast();
+    state.toastThin = false;
+  }
   return {
     state,
+    startVolume,
+    changeVolume,
+    endVolume,
     onTouchstart,
     onTouchmove,
     onTouchend
@@ -9398,7 +9209,7 @@ function useVideo(props2, attrs, trigger) {
     onTimeUpdate
   };
 }
-function useControls(props2, videoState, seek, seeking) {
+function useControls(props2, videoState, containerRef, gesture, seek, seeking) {
   const progressRef = vue.ref(null);
   const ballRef = vue.ref(null);
   const centerPlayBtnShow = vue.computed(() => props2.showCenterPlayBtn && !videoState.start);
@@ -9413,18 +9224,10 @@ function useControls(props2, videoState, seek, seeking) {
     controlsVisible
   });
   function clickProgress(event) {
-    const $progress = progressRef.value;
-    let element = event.target;
-    let x = event.offsetX;
-    while (element && element !== $progress) {
-      x += element.offsetLeft;
-      element = element.parentNode;
-    }
-    const w = $progress.offsetWidth;
-    let progress = 0;
-    if (x >= 0 && x <= w) {
-      progress = x / w;
-      seek(videoState.currentDuration * progress);
+    const rect = progressRef.value.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    if (rect.width > 0 && x >= 0 && x <= rect.width) {
+      seek(videoState.currentDuration * x / rect.width);
     }
   }
   function toggleControls() {
@@ -9543,7 +9346,7 @@ function useContext(play, pause, stop, seek, sendDanmu, playbackRate, requestFul
   useSubscribe();
 }
 function useProgressing(videoState, gestureState, controlsState, autoHideEnd, autoHideStart) {
-  const progressing = vue.computed(() => gestureState.gestureType === "progress" || controlsState.touching);
+  const progressing = vue.computed(() => gestureState.gestureType === "progress" || controlsState.touching && controlsState.seeking);
   vue.watch(progressing, (val) => {
     videoState.pauseUpdatingCurrentTime = val;
     controlsState.controlsTouching = val;
@@ -9706,12 +9509,13 @@ function useVideoComponent(props2, {
     requestFullScreen,
     exitFullScreen
   } = useFullscreen(trigger, containerRef, videoRef, userActionState, rootRef);
+  const gesture = useGesture(props2, videoState, videoRef, fullscreenState);
   const {
     state: gestureState,
     onTouchstart,
     onTouchend,
     onTouchmove
-  } = useGesture(props2, videoState, videoRef, fullscreenState);
+  } = gesture;
   const {
     state: controlsState,
     progressRef,
@@ -9720,7 +9524,7 @@ function useVideoComponent(props2, {
     toggleControls,
     autoHideEnd,
     autoHideStart
-  } = useControls(props2, videoState, seek);
+  } = useControls(props2, videoState, containerRef, gesture, seek);
   useContext();
   const progressing = useProgressing(videoState, gestureState, controlsState);
   return {
@@ -9739,9 +9543,13 @@ function useVideoComponent(props2, {
     render: () => {
       return vue.createVNode("div", {
         "ref": containerRef,
-        "class": "uni-video-container",
+        "class": {
+          "uni-video-container": true,
+          "uni-video-container-seekable": props2.enableProgressGesture || props2.pageGesture || props2.vslideGesture
+        },
         "onTouchstart": onTouchstart,
         "onTouchend": onTouchend,
+        "onTouchcancel": onTouchend,
         "onTouchmove": onTouchmove,
         "onFullscreenchange": vue.withModifiers(onFullscreenChange, ["stop"]),
         "onWebkitfullscreenchange": vue.withModifiers(($event) => onFullscreenChange($event, true), ["stop"])
@@ -9779,11 +9587,13 @@ function useVideoComponent(props2, {
         "onWebkitendfullscreen": () => emitFullscreenChange(false),
         "onX5videoexitfullscreen": () => emitFullscreenChange(false)
       }), null, 16, ["muted", "loop", "src", "poster", "autoplay", "webkit-playsinline", "playsinline", "onDurationchange", "onLoadedmetadata", "onProgress", "onWaiting", "onError", "onPlay", "onPause", "onEnded", "onTimeupdate", "onWebkitbeginfullscreen", "onX5videoenterfullscreen", "onWebkitendfullscreen", "onX5videoexitfullscreen"]), vue.withDirectives(vue.createVNode("div", {
-        "class": "uni-video-bar uni-video-bar-full",
+        "class": {
+          "uni-video-bar": true,
+          "uni-video-bar-full": true,
+          "uni-video-bar-no-progress": !props2.showProgress
+        },
         "onClick": vue.withModifiers(() => {
         }, ["stop"])
-      }, [vue.createVNode("div", {
-        "class": "uni-video-controls"
       }, [vue.withDirectives(vue.createVNode("div", {
         "class": {
           "uni-video-icon": true,
@@ -9796,38 +9606,30 @@ function useVideoComponent(props2, {
         "class": "uni-video-current-time"
       }, [formatTime(videoState.currentTime)], 512), [[vue.vShow, props2.showProgress]]), vue.withDirectives(vue.createVNode("div", {
         "ref": progressRef,
-        "class": "uni-video-progress-container",
-        "onClick": vue.withModifiers(clickProgress, ["stop"])
-      }, [vue.createVNode("div", {
         "class": {
           "uni-video-progress": true,
           "uni-video-progress-progressing": progressing.value
-        }
+        },
+        "style": {
+          // 伪元素绘制播放和缓冲进度，圆点保留独立的拖动区域。
+          "--uni-video-progress": videoState.progress + "%",
+          "--uni-video-buffered": videoState.buffered + "%"
+        },
+        "onClick": vue.withModifiers(clickProgress, ["stop"])
       }, [vue.createVNode("div", {
-        "style": {
-          width: videoState.buffered - videoState.progress + "%",
-          left: videoState.progress + "%"
-        },
-        "class": "uni-video-progress-buffered"
-      }, null, 4), vue.createVNode("div", {
-        "style": {
-          width: videoState.progress + "%"
-        },
-        "class": "uni-video-progress-played"
-      }, null, 4), vue.createVNode("div", {
         "ref": ballRef,
         "style": {
           left: videoState.progress + "%"
         },
+        "onClick": vue.withModifiers(() => {
+        }, ["stop"]),
         "class": {
           "uni-video-ball": true,
           "uni-video-ball-progressing": progressing.value
         }
-      }, [vue.createVNode("div", {
-        "class": "uni-video-inner"
-      }, null)], 6)], 2)], 8, ["onClick"]), [[vue.vShow, props2.showProgress]]), vue.withDirectives(vue.createVNode("div", {
+      }, null, 14, ["onClick"])], 14, ["onClick"]), [[vue.vShow, props2.showProgress]]), vue.withDirectives(vue.createVNode("div", {
         "class": "uni-video-duration"
-      }, [formatTime(videoState.currentDuration)], 512), [[vue.vShow, props2.showProgress]])]), vue.withDirectives(vue.createVNode("div", {
+      }, [formatTime(videoState.currentDuration)], 512), [[vue.vShow, props2.showProgress]]), vue.withDirectives(vue.createVNode("div", {
         "class": {
           "uni-video-icon": true,
           "uni-video-danmu-button": true,
@@ -9841,7 +9643,7 @@ function useVideoComponent(props2, {
           "uni-video-type-fullscreen": fullscreenState.fullscreen
         },
         "onClick": vue.withModifiers(() => toggleFullscreen(!fullscreenState.fullscreen), ["stop"])
-      }, null, 10, ["onClick"]), [[vue.vShow, props2.showFullscreenBtn]])], 8, ["onClick"]), [[vue.vShow, controlsState.controlsShow]]), vue.withDirectives(vue.createVNode("div", {
+      }, null, 10, ["onClick"]), [[vue.vShow, props2.showFullscreenBtn]])], 10, ["onClick"]), [[vue.vShow, controlsState.controlsShow]]), vue.withDirectives(vue.createVNode("div", {
         "ref": danmuRef,
         "style": "z-index: 0;",
         "class": "uni-video-danmu"
@@ -9849,40 +9651,31 @@ function useVideoComponent(props2, {
         "class": "uni-video-cover",
         "onClick": vue.withModifiers(() => {
         }, ["stop"])
-      }, [vue.createVNode("div", {
+      }, null, 8, ["onClick"]), controlsState.centerPlayBtnShow && vue.createVNode("div", {
         "class": "uni-video-cover-play-button uni-video-icon",
         "onClick": vue.withModifiers(play, ["stop"])
-      }, null, 8, ["onClick"])], 8, ["onClick"]), vue.createVNode("div", {
-        "class": "uni-video-loading"
-      }, [gestureState.gestureType === "volume" ? vue.createVNode("div", {
+      }, null, 8, ["onClick"]), gestureState.gestureType === "volume" ? vue.createVNode("div", {
         "class": {
           "uni-video-toast-container": true,
           "uni-video-toast-container-thin": gestureState.toastThin
-        },
-        "style": {
-          marginTop: `5px`
         }
-      }, [!gestureState.toastThin && gestureState.volumeNew > 0 && gestureState.gestureType === "volume" ? vue.createVNode("text", {
+      }, [!gestureState.toastThin && vue.createVNode("span", {
         "class": "uni-video-icon uni-video-toast-icon"
-      }, [""]) : !gestureState.toastThin && vue.createVNode("text", {
-        "class": "uni-video-icon uni-video-toast-icon"
-      }, [""]), vue.createVNode("div", {
+      }, [gestureState.volumeNew > 0 ? "" : ""]), vue.createVNode("div", {
         "class": "uni-video-toast-draw",
         "style": {
           width: `${gestureState.volumeNew * 100}%`
         }
-      }, null)], 2) : null]), vue.createVNode("div", {
+      }, null)], 2) : null, vue.createVNode("div", {
         "class": {
           "uni-video-toast": true,
           "uni-video-toast-progress": progressing.value
         }
-      }, [vue.createVNode("div", {
-        "class": "uni-video-toast-title"
       }, [vue.createVNode("span", {
         "class": "uni-video-toast-title-current-time"
-      }, [formatTime(gestureState.currentTimeNew)]), " / ", formatTime(videoState.currentDuration)])], 2), vue.createVNode("div", {
+      }, [formatTime(gestureState.currentTimeNew)]), " / ", formatTime(videoState.currentDuration)], 2), vue.createVNode("div", {
         "class": "uni-video-slots"
-      }, [slots.default && slots.default()])], 40, ["onTouchstart", "onTouchend", "onTouchmove", "onFullscreenchange", "onWebkitfullscreenchange"]);
+      }, [slots.default && slots.default()])], 42, ["onTouchstart", "onTouchend", "onTouchcancel", "onTouchmove", "onFullscreenchange", "onWebkitfullscreenchange"]);
     }
   };
 }
@@ -10084,8 +9877,8 @@ const props$6 = {
     default: ""
   }
 };
-function useMarkerLabelStyle(id2) {
-  const className = "uni-map-marker-label-" + id2;
+function useMarkerLabelStyle(id) {
+  const className = "uni-map-marker-label-" + id;
   const styleEl = document.createElement("style");
   styleEl.id = className;
   document.head.appendChild(styleEl);
@@ -10107,9 +9900,9 @@ const MapMarker = /* @__PURE__ */ defineSystemComponent({
   name: "MapMarker",
   props: props$6,
   setup(props2) {
-    const id2 = String(!isNaN(Number(props2.id)) ? props2.id : "");
+    const id = String(!isNaN(Number(props2.id)) ? props2.id : "");
     const onMapReady = vue.inject("onMapReady");
-    const updateMarkerLabelStyle = useMarkerLabelStyle(id2);
+    const updateMarkerLabelStyle = useMarkerLabelStyle(id);
     let marker;
     function removeMarkerCallout(callout) {
       if (getIsAMap()) {
@@ -10272,9 +10065,9 @@ const MapMarker = /* @__PURE__ */ defineSystemComponent({
             } else {
               if (getIsAMap()) {
                 const callback = () => {
-                  if (id2 !== "") {
+                  if (id !== "") {
                     trigger("callouttap", {}, {
-                      markerId: Number(id2)
+                      markerId: Number(id)
                     });
                   }
                 };
@@ -10282,9 +10075,9 @@ const MapMarker = /* @__PURE__ */ defineSystemComponent({
               } else {
                 callout = marker.callout = new maps.Callout(calloutStyle);
                 callout.div.onclick = function($event) {
-                  if (id2 !== "") {
+                  if (id !== "") {
                     trigger("callouttap", $event, {
-                      markerId: Number(id2)
+                      markerId: Number(id)
                     });
                   }
                   $event.stopPropagation();
@@ -10346,9 +10139,9 @@ const MapMarker = /* @__PURE__ */ defineSystemComponent({
                 }
               }
             }
-            if (id2) {
+            if (id) {
               trigger("markertap", {}, {
-                markerId: Number(id2),
+                markerId: Number(id),
                 latitude: props3.latitude,
                 longitude: props3.longitude
               });
@@ -10359,11 +10152,11 @@ const MapMarker = /* @__PURE__ */ defineSystemComponent({
       addMarker(props2);
       vue.watch(props2, updateMarker);
     });
-    if (id2) {
+    if (id) {
       const addMapChidlContext = vue.inject("addMapChidlContext");
       vue.inject("removeMapChidlContext");
       const context = {
-        id: id2,
+        id,
         translate(data) {
           onMapReady((map, maps, trigger) => {
             const destination = data.destination;
@@ -11095,7 +10888,7 @@ function useMap(props2, rootRef, emit2) {
     }
   }
   try {
-    const id2 = useContextInfo();
+    const id = useContextInfo();
     useSubscribe(
       (type, data = {}) => {
         switch (type) {
@@ -11185,7 +10978,7 @@ function useMap(props2, rootRef, emit2) {
             break;
         }
       },
-      id2,
+      id,
       true
     );
   } catch (error) {
@@ -12514,14 +12307,14 @@ class AdRender {
     }
     const script = providerConfig.script || providerConfig.s;
     this._currentChannel = providerId;
-    const id2 = this._randomId();
-    this._createView(id2);
+    const id = this._randomId();
+    this._createView(id);
     if (providerId === AD_PROVIDER.GDT) {
       window.TencentGDT = window.TencentGDT || [];
       AdScript.instance.load(
         { provider: providerId, script },
         () => {
-          this._renderGdt(id2, data);
+          this._renderGdt(id, data);
         },
         (err) => {
           this._trigger("error", {}, err);
@@ -12534,7 +12327,7 @@ class AdRender {
       AdScript.instance.load(
         { provider: providerId, script },
         () => {
-          this._renderTuiaMaterial(id2, data);
+          this._renderTuiaMaterial(id, data);
         },
         (err) => {
           this._trigger("error", {}, err);
@@ -12545,18 +12338,18 @@ class AdRender {
     }
     this._renderNext();
   }
-  _createView(id2) {
+  _createView(id) {
     if (!this._rootRef.value) {
       return null;
     }
     var adView = document.createElement("div");
-    adView.setAttribute("id", id2);
-    adView.setAttribute("class", id2);
+    adView.setAttribute("id", id);
+    adView.setAttribute("class", id);
     this._rootRef.value.innerHTML = "";
     this._rootRef.value.append(adView);
     return adView;
   }
-  _renderGdt(id2, data) {
+  _renderGdt(id, data) {
     window.TencentGDT.push({
       placement_id: data.a3,
       app_id: data.a2,
@@ -12564,7 +12357,7 @@ class AdRender {
       count: 1,
       onComplete: (res) => {
         if (res && res.constructor === Array && res.length > 0) {
-          window.TencentGDT.NATIVE.renderAd(res[0], id2);
+          window.TencentGDT.NATIVE.renderAd(res[0], id);
           this._trigger("load", {}, {});
         } else {
           this._trigger(
@@ -12578,8 +12371,8 @@ class AdRender {
     });
     this._startCheckTimer();
   }
-  _renderTuiaMaterial(id2, data) {
-    const adView = document.getElementById(id2);
+  _renderTuiaMaterial(id, data) {
+    const adView = document.getElementById(id);
     if (!adView) {
       this._trigger("error", {}, { errMsg: "Invalid ad container" });
       this._renderNext();
@@ -13100,9 +12893,9 @@ class RequestTask {
       return;
     }
     if (typeof callback === "function") {
-      this._requestOnHeadersReceiveCallbacks.forEach((cb, id2) => {
+      this._requestOnHeadersReceiveCallbacks.forEach((cb, id) => {
         if (cb === callback) {
-          this._requestOnHeadersReceiveCallbacks.delete(id2);
+          this._requestOnHeadersReceiveCallbacks.delete(id);
           this._emitter.off("headersReceived", callback);
         }
       });
@@ -13130,9 +12923,9 @@ class RequestTask {
       return;
     }
     if (typeof callback === "function") {
-      this._requestOnChunkReceiveCallbacks.forEach((cb, id2) => {
+      this._requestOnChunkReceiveCallbacks.forEach((cb, id) => {
         if (cb === callback) {
-          this._requestOnChunkReceiveCallbacks.delete(id2);
+          this._requestOnChunkReceiveCallbacks.delete(id);
           this._emitter.off("chunkReceived", callback);
         }
       });
@@ -13624,7 +13417,8 @@ function useTabBarStyle(tabBar) {
       };
     }
     return {
-      backgroundColor: BORDER_COLORS[borderStyle2] || BORDER_COLORS["black"]
+      // 主题解析后的 rgba 可直接使用，未解析的变量仍按原有规则回退。
+      backgroundColor: BORDER_COLORS[borderStyle2] || (shared.isString(borderStyle2) && borderStyle2.startsWith("rgba(") ? borderStyle2 : BORDER_COLORS["black"])
     };
   });
   const placeholderStyle = vue.computed(() => {
@@ -14164,7 +13958,7 @@ function usePageHeadTransparentBackgroundColor(backgroundColor) {
   return `rgba(${r},${g2},${b},0)`;
 }
 function usePageHeadTransparent(headRef, {
-  id: id2,
+  id,
   navigationBar: { titleColor, coverage, backgroundColor }
 }) {
   vue.computed(() => hexToRgba(backgroundColor));
@@ -14172,14 +13966,23 @@ function usePageHeadTransparent(headRef, {
 const ICON_PATHS = {
   none: "",
   forward: "M11 7.844q-0.25-0.219-0.25-0.578t0.25-0.578q0.219-0.25 0.563-0.25t0.563 0.25l9.656 9.125q0.125 0.125 0.188 0.297t0.063 0.328q0 0.188-0.063 0.359t-0.188 0.297l-9.656 9.125q-0.219 0.25-0.563 0.25t-0.563-0.25q-0.25-0.219-0.25-0.578t0.25-0.609l9.063-8.594-9.063-8.594z",
+  // @ts-expect-error
+  search: ICON_PATH_SEARCH,
+  // @ts-expect-error
   back: ICON_PATH_BACK,
+  // @ts-expect-error
   select: ICON_PATH_BACK,
   share: "M26.563 24.844q0 0.125-0.109 0.234t-0.234 0.109h-17.938q-0.125 0-0.219-0.109t-0.094-0.234v-13.25q0-0.156 0.094-0.25t0.219-0.094h5.5v-1.531h-6q-0.531 0-0.906 0.391t-0.375 0.922v14.375q0 0.531 0.375 0.922t0.906 0.391h18.969q0.531 0 0.891-0.391t0.359-0.953v-5.156h-1.438v4.625zM29.813 10.969l-5.125-5.375-1.031 1.094 3.438 3.594-3.719 0.031q-2.313 0.188-4.344 1.125t-3.578 2.422-2.5 3.453-1.109 4.188l-0.031 0.25h1.469v-0.219q0.156-1.875 1-3.594t2.25-3.063 3.234-2.125 3.828-0.906l0.188-0.031 3.313-0.031-3.438 3.625 1.031 1.063 5.125-5.375-0.031-0.063 0.031-0.063z",
   favorite: "M27.594 13.375q-0.063-0.188-0.219-0.313t-0.344-0.156l-7.094-0.969-3.219-6.406q-0.094-0.188-0.25-0.281t-0.375-0.094q-0.188 0-0.344 0.094t-0.25 0.281l-3.125 6.438-7.094 1.094q-0.188 0.031-0.344 0.156t-0.219 0.313q-0.031 0.188 0.016 0.375t0.172 0.313l5.156 4.969-1.156 7.063q-0.031 0.188 0.047 0.375t0.234 0.313q0.094 0.063 0.188 0.094t0.219 0.031q0.063 0 0.141-0.031t0.172-0.063l6.313-3.375 6.375 3.313q0.063 0.031 0.141 0.047t0.172 0.016q0.188 0 0.344-0.094t0.25-0.281q0.063-0.094 0.078-0.234t-0.016-0.234q0-0.031 0-0.063l-1.25-6.938 5.094-5.031q0.156-0.156 0.203-0.344t-0.016-0.375zM11.469 19.063q0.031-0.188-0.016-0.344t-0.172-0.281l-4.406-4.25 6.063-0.906q0.156-0.031 0.297-0.125t0.203-0.25l2.688-5.531 2.75 5.5q0.063 0.156 0.203 0.25t0.297 0.125l6.094 0.844-4.375 4.281q-0.125 0.125-0.172 0.297t-0.016 0.328l1.063 6.031-5.438-2.813q-0.156-0.094-0.328-0.078t-0.297 0.078l-5.438 2.875 1-6.031z",
   home: "M23.719 16.5q-0.313 0-0.531 0.219t-0.219 0.5v7.063q0 0.219-0.172 0.391t-0.391 0.172h-12.344q-0.25 0-0.422-0.172t-0.172-0.391v-7.063q0-0.281-0.219-0.5t-0.531-0.219q-0.281 0-0.516 0.219t-0.234 0.5v7.063q0.031 0.844 0.625 1.453t1.438 0.609h12.375q0.844 0 1.453-0.609t0.609-1.453v-7.063q0-0.125-0.063-0.266t-0.156-0.234q-0.094-0.125-0.234-0.172t-0.297-0.047zM26.5 14.875l-8.813-8.813q-0.313-0.313-0.688-0.453t-0.781-0.141-0.781 0.141-0.656 0.422l-8.813 8.844q-0.188 0.219-0.188 0.516t0.219 0.484q0.094 0.125 0.234 0.172t0.297 0.047q0.125 0 0.25-0.047t0.25-0.141l8.781-8.781q0.156-0.156 0.406-0.156t0.406 0.156l8.813 8.781q0.219 0.188 0.516 0.188t0.516-0.219q0.188-0.188 0.203-0.484t-0.172-0.516z",
   menu: "M8.938 18.313q0.875 0 1.484-0.609t0.609-1.453-0.609-1.453-1.484-0.609q-0.844 0-1.453 0.609t-0.609 1.453 0.609 1.453 1.453 0.609zM16.188 18.313q0.875 0 1.484-0.609t0.609-1.453-0.609-1.453-1.484-0.609q-0.844 0-1.453 0.609t-0.609 1.453 0.609 1.453 1.453 0.609zM23.469 18.313q0.844 0 1.453-0.609t0.609-1.453-0.609-1.453-1.453-0.609q-0.875 0-1.484 0.609t-0.609 1.453 0.609 1.453 1.484 0.609z",
+  // @ts-expect-error
   close: ICON_PATH_CLOSE
 };
+function createPageHeadIconTsx(type, color, size) {
+  const path = ICON_PATHS[type];
+  return path ? createSvgIconVNode(path, color, size, type === "back" || type === "select") : null;
+}
 const PageHead = /* @__PURE__ */ defineSystemComponent({
   name: "PageHead",
   setup() {
@@ -14199,7 +14002,7 @@ const PageHead = /* @__PURE__ */ defineSystemComponent({
     __UNI_FEATURE_NAVIGATIONBAR_TRANSPARENT__ && navigationBar.type === "transparent" && usePageHeadTransparent(headRef, pageMeta);
     return () => {
       const backButtonTsx = __UNI_FEATURE_PAGES__ ? createBackButtonTsx(navigationBar, pageMeta.isQuit) : null;
-      const leftButtonsTsx = __UNI_FEATURE_NAVIGATIONBAR_BUTTONS__ ? createButtonsTsx(buttons.left, true) : [];
+      const leftButtonsTsx = __UNI_FEATURE_NAVIGATIONBAR_BUTTONS__ ? createButtonsTsx(buttons.left) : [];
       const rightButtonsTsx = __UNI_FEATURE_NAVIGATIONBAR_BUTTONS__ ? createButtonsTsx(buttons.right) : [];
       const type = navigationBar.type || "default";
       const placeholderTsx = type !== "transparent" && type !== "float" && vue.createVNode("div", {
@@ -14240,13 +14043,14 @@ function createBackButtonTsx(navigationBar, isQuit) {
     }, null, 8, ["d", "stroke"])])], 8, ["onClick"]);
   }
 }
-function createButtonsTsx(btns, left = false) {
+function createButtonsTsx(btns) {
   return btns.map(({
     onClick,
     btnClass,
     btnStyle,
     btnText,
     btnIconPath,
+    btnIconType,
     badgeText,
     iconStyle,
     btnSelect
@@ -14257,22 +14061,12 @@ function createButtonsTsx(btns, left = false) {
       "style": btnStyle,
       "onClick": onClick,
       "badge-text": badgeText
-    }, [btnIconPath ? createSvgIconVNode(btnIconPath, iconStyle.color, iconStyle.fontSize) : btnSelect ? vue.createVNode("span", {
+    }, [btnIconPath ? createSvgIconVNode(btnIconPath, iconStyle.color, iconStyle.fontSize) : btnIconType && false ? createPageHeadIconTsx(btnIconType, iconStyle.color || "currentColor", iconStyle.fontSize || 27) : btnSelect ? vue.createVNode("span", {
       "style": iconStyle
     }, [vue.createVNode("i", {
       "class": "uni-btn-icon",
       "innerHTML": btnText
-    }, null, 8, ["innerHTML"]), left ? vue.createVNode("svg", {
-      "width": "14",
-      "height": "14",
-      "viewBox": "0 0 32 32"
-    }, [vue.createVNode("path", {
-      "d": ICON_PATHS.select,
-      "fill": "none",
-      "stroke": "#000",
-      "stroke-width": "2",
-      "stroke-linecap": "round"
-    }, null, 8, ["d"])]) : createSvgIconVNode(ICON_PATHS.select, "#000", 14)], 4) : vue.createVNode("i", {
+    }, null, 8, ["innerHTML"]), createPageHeadIconTsx("select", "currentColor", 14)], 4) : vue.createVNode("i", {
       "class": "uni-btn-icon",
       "style": iconStyle,
       "innerHTML": btnText
@@ -14346,7 +14140,7 @@ function createPageHeadSearchInputTsx(navigationBar, {
     "class": placeholderClass
   }, [vue.createVNode("div", {
     "class": "uni-page-head-search-icon"
-  }, [createSvgIconVNode(ICON_PATH_SEARCH, placeholderColor, 20)]), (text == null ? void 0 : text.value) || (composing == null ? void 0 : composing.value) ? "" : placeholder], 6), disabled ? vue.createVNode(Input, {
+  }, [createPageHeadIconTsx("search", placeholderColor, 20)]), (text == null ? void 0 : text.value) || (composing == null ? void 0 : composing.value) ? "" : placeholder], 6), disabled ? vue.createVNode(Input, {
     "key": "disabled",
     "disabled": true,
     "style": {
@@ -14418,7 +14212,7 @@ function usePageHead(navigationBar) {
   };
 }
 function usePageHeadButtons({
-  id: id2,
+  id,
   navigationBar
 }) {
   const left = [];
@@ -14442,7 +14236,7 @@ function usePageHeadButtons({
         }
         btn.fontFamily = fontFamily;
       }
-      const pageHeadBtn = usePageHeadButton(id2, index2, btn, isTransparent);
+      const pageHeadBtn = usePageHeadButton(id, index2, btn, isTransparent);
       if (btn.float === "left") {
         left.push(pageHeadBtn);
       } else {
@@ -14477,6 +14271,7 @@ function usePageHeadButton(pageId, index2, btn, isTransparent) {
     },
     btnText: "",
     btnIconPath: ICON_PATHS[btn.type],
+    btnIconType: btn.type,
     badgeText: btn.badgeText,
     iconStyle,
     onClick() {
@@ -14496,7 +14291,7 @@ function usePageHeadButton(pageId, index2, btn, isTransparent) {
   });
 }
 function usePageHeadSearchInput({
-  id: id2,
+  id,
   navigationBar: {
     searchInput
   }
@@ -14509,7 +14304,7 @@ function usePageHeadSearchInput({
   } = searchInput;
   if (disabled) {
     const onClick = () => {
-      invokeHook(id2, uniShared.ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED);
+      invokeHook(id, uniShared.ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED);
     };
     return {
       focus,
@@ -14520,24 +14315,24 @@ function usePageHeadSearchInput({
   }
   const onFocus = () => {
     focus.value = true;
-    invokeHook(id2, uniShared.ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, {
+    invokeHook(id, uniShared.ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, {
       focus: true
     });
   };
   const onBlur = () => {
     focus.value = false;
-    invokeHook(id2, uniShared.ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, {
+    invokeHook(id, uniShared.ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, {
       focus: false
     });
   };
   const onInput = (evt) => {
     text.value = evt.detail.value;
-    invokeHook(id2, uniShared.ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, {
+    invokeHook(id, uniShared.ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, {
       text: text.value
     });
   };
   const onConfirm = (evt) => {
-    invokeHook(id2, uniShared.ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, {
+    invokeHook(id, uniShared.ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, {
       text: text.value
     });
   };

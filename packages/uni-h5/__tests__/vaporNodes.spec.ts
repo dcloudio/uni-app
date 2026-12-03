@@ -63,10 +63,6 @@ describe('Web Vapor 手写节点', () => {
     ['packages/uni-h5/src/service/api/ui/popup/utils.ts', 'createBlock'],
     ['packages/uni-core/src/helpers/icon-vdom.ts', 'createVNode'],
     [
-      'packages/uni-h5/src/service/api/ui/popup/toast-vdom.tsx',
-      'createSvgIconVNode',
-    ],
-    [
       'packages/uni-components/src/helpers/component-vdom.ts',
       'createElementBlock',
     ],
@@ -392,11 +388,16 @@ describe('Web Vapor 真实运行时节点', () => {
       'customElements',
       '__X__',
       '__NODE_JS__',
+      '__PLATFORM__',
     ]) {
       previousGlobals.set(name, (global as any)[name])
       ;(global as any)[name] = dom.window[name]
     }
-    Object.assign(global, { __X__: true, __NODE_JS__: false })
+    Object.assign(global, {
+      __X__: true,
+      __NODE_JS__: false,
+      __PLATFORM__: 'h5',
+    })
     vue = jest.requireActual(
       path.join(root, 'packages/uni-h5-vue/dist-x-vapor/vue.runtime.cjs.js')
     )
@@ -576,11 +577,12 @@ describe('Web Vapor 真实运行时节点', () => {
       expect(element.hidden).toBe(true)
       expect(window.getComputedStyle(element).display).toBe('none')
       // JSDOM 的内联样式优先级计算不完整，直接验证匹配的基础规则带有 !important。
+      // 先按 display 声明筛选，避免 matches 解析无关的图片选择器。
       const hiddenRule = Array.from(style.sheet!.cssRules).find(
         (rule): rule is CSSStyleRule =>
           'selectorText' in rule &&
-          element.matches((rule as CSSStyleRule).selectorText) &&
-          (rule as CSSStyleRule).style.getPropertyValue('display') === 'none'
+          (rule as CSSStyleRule).style.getPropertyValue('display') === 'none' &&
+          element.matches((rule as CSSStyleRule).selectorText)
       )!
       expect(hiddenRule).toBeDefined()
       expect(hiddenRule.style.getPropertyPriority('display')).toBe('important')

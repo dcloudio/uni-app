@@ -47,7 +47,7 @@ export function init() {
     ...(isNormalCompileTarget()
       ? [uniWorkersPlugin(), uniDecryptUniModulesPlugin()]
       : []),
-    uniHBuilderXConsolePlugin('uni.__log__'),
+    uniHBuilderXConsolePlugin(isDom2 ? 'uni.__f__' : 'uni.__log__'),
     uniUTSAppUniModulesPlugin({
       x: true,
       isSingleThread: process.env.UNI_APP_X_SINGLE_THREAD !== 'false',

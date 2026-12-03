@@ -7,10 +7,7 @@ import { UniElement } from '../../helpers/UniElement'
 import { type UniRadioGroupCtx, uniRadioGroupKey } from '../radio-group'
 import { type UniFormCtx, uniFormKey } from '../form'
 import { type UniLabelCtx, uniLabelKey } from '../label'
-import {
-  ICON_PATH_SUCCESS_NO_CIRCLE,
-  createSvgIconVNode,
-} from '@dcloudio/uni-core'
+import { createSuccessNoCircleIconVNode } from '../icon/createIcon'
 
 const props = {
   checked: {
@@ -172,7 +169,7 @@ export default /*#__PURE__*/ defineBuiltInComponent({
       const hoverStyle = hoverBorderColor
         ? { '--HOVER-BD-COLOR': hoverBorderColor }
         : undefined
-      const iconColor = props.iconColor || 'currentColor'
+      const iconColor = props.iconColor
 
       return (
         <uni-radio
@@ -192,9 +189,8 @@ export default /*#__PURE__*/ defineBuiltInComponent({
               style={radioStyle}
             >
               {realCheckValue
-                ? createSvgIconVNode(
-                    ICON_PATH_SUCCESS_NO_CIRCLE,
-                    props.disabled ? 'currentColor' : iconColor,
+                ? createSuccessNoCircleIconVNode(
+                    props.disabled ? '' : iconColor,
                     18
                   )
                 : ''}

@@ -28,6 +28,10 @@ uni-video[hidden] {
   z-index: 999;
 }
 
+.uni-video-container-seekable {
+  cursor: pointer;
+}
+
 .uni-video-video {
   width: 100%;
   height: 100%;
@@ -40,15 +44,12 @@ uni-video[hidden] {
   left: 0;
   bottom: 0;
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
   background-color: rgba(1, 1, 1, 0.5);
   z-index: 1;
 }
 
 .uni-video-slots {
+  cursor: auto;
   position: absolute;
   left: 0;
   top: 0;
@@ -59,6 +60,11 @@ uni-video[hidden] {
 }
 
 .uni-video-cover-play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
   width: 75px;
   height: 75px;
   line-height: 75px;
@@ -71,13 +77,6 @@ uni-video[hidden] {
   content: '\ea24';
 }
 
-.uni-video-cover-duration {
-  color: #fff;
-  font-size: 16px;
-  line-height: 1;
-  margin-top: 10px;
-}
-
 .uni-video-bar {
   height: 44px;
   /* background-color: rgba(0, 0, 0, 0.5); */
@@ -87,10 +86,8 @@ uni-video[hidden] {
   bottom: 0;
   right: 0;
   display: flex;
-  display: flex;
   align-items: center;
-  align-items: center;
-  padding: 0 16px;
+  padding: 0 16px 0 24.5px;
   z-index: 0;
   /* 解决全屏后被 video 遮挡的问题 */
   transform: translate3d(0, 0, 0);
@@ -104,11 +101,24 @@ uni-video[hidden] {
   padding-bottom: 8px;
 }
 
-.uni-video-controls {
-  display: flex;
-  flex-grow: 1;
-  margin: 0 8.5px;
-  align-items: center;
+.uni-video-bar > * {
+  flex-shrink: 0;
+}
+
+/* 隐藏进度条时保留弹性空间，右侧按钮仍靠右排列。 */
+.uni-video-bar-no-progress::before {
+  content: '';
+  flex: 1;
+  order: 1;
+}
+
+.uni-video-danmu-button,
+.uni-video-fullscreen {
+  order: 2;
+}
+
+.uni-video-duration {
+  margin-right: 8.5px;
 }
 
 .uni-video-control-button {
@@ -147,46 +157,41 @@ uni-video[hidden] {
   color: rgba(255, 255, 255, 0.5);
 }
 
-.uni-video-progress-container {
-  flex-grow: 2;
-  position: relative;
-}
-
 .uni-video-progress {
-  /* NOTE uni-video-progress-progressing height */
-  height: 4px;
-  margin: 21px 12px;
-  border-radius: 20px;
+  /* 轨道的命中区域与控制栏等高，细线由伪元素绘制。 */
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0 12px;
   position: relative;
   cursor: pointer;
-  display: flex;
-  align-items: center;
 }
 
-.uni-video-progress.uni-video-progress-progressing {
-  height: 8px;
-}
-
-.uni-video-progress .uni-video-progress-played {
-  background-color: #fff;
-  border-top-left-radius: 20px;
-  border-bottom-left-radius: 20px;
-}
-
-.uni-video-progress-played,
-.uni-video-progress-buffered {
+.uni-video-progress::before,
+.uni-video-progress::after {
+  content: '';
   position: absolute;
   left: 0;
-  top: 0;
-  width: 0;
-  height: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 4px;
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.uni-video-progress::before {
+  width: var(--uni-video-buffered, 0%);
   background-color: rgba(255, 255, 255, 0.3);
 }
 
-.uni-video-progress-buffered {
-  border-top-right-radius: 20px;
-  border-bottom-right-radius: 20px;
-  /* transition: width 0.1s; */
+.uni-video-progress::after {
+  width: var(--uni-video-progress, 0%);
+  background-color: #fff;
+}
+
+.uni-video-progress-progressing::before,
+.uni-video-progress-progressing::after {
+  height: 8px;
 }
 
 .uni-video-ball {
@@ -195,9 +200,11 @@ uni-video[hidden] {
   height: 8px;
   padding: 14px;
   position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
   box-sizing: content-box;
   left: 0%;
-  margin-left: -16px;
 }
 
 .uni-video-ball.uni-video-ball-progressing {
@@ -205,7 +212,9 @@ uni-video[hidden] {
   height: 16px;
 }
 
-.uni-video-inner {
+.uni-video-ball::after {
+  content: '';
+  display: block;
   width: 100%;
   height: 100%;
   background-color: #ffffff;
@@ -312,17 +321,12 @@ uni-video[hidden] {
   text-align: center;
 }
 
-.uni-video-loading {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  pointer-events: none;
-}
-
 .uni-video-toast-container {
-  position: relative;
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -334,7 +338,6 @@ uni-video[hidden] {
   min-height: 6px;
   background-color: rgba(0, 0, 0, 0.4);
   box-shadow: 0px 0px 2px #ccc;
-  margin: 5px auto 0;
   border-radius: 30px;
   overflow: hidden;
   transition-property: height;
@@ -353,6 +356,7 @@ uni-video[hidden] {
 
 .uni-video-toast-icon {
   font-size: 20px;
+  line-height: 1;
   position: absolute;
   left: 10px;
   color: #222;

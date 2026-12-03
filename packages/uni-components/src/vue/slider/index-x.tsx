@@ -1,4 +1,4 @@
-import { inject, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, inject, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { ExtractPropTypes, Ref } from 'vue'
 import { defineBuiltInComponent } from '../../helpers/component'
 import { UniElement } from '../../helpers/UniElement'
@@ -30,6 +30,9 @@ const props = {
   value: {
     type: [Number, String],
     default: 0,
+  },
+  modelValue: {
+    type: [Number, String],
   },
   step: {
     type: [Number, String],
@@ -79,7 +82,7 @@ type SliderProps = ExtractPropTypes<typeof props>
 type HTMLRef = Ref<HTMLElement | null>
 
 const getValuePercentage = (value: number, min: number, max: number) => {
-  return (100 * (value - min)) / (max - min) + '%'
+  return max > min ? (100 * (value - min)) / (max - min) + '%' : '0%'
 }
 
 export class UniSliderElement extends UniElement {
@@ -109,7 +112,7 @@ export class UniSliderElement extends UniElement {
   }
   set value(value: number) {
     this.htmlSlider!.value = value.toString()
-    this.updateValue(value)
+    this.updateValue(this.value)
   }
 
   reset() {
@@ -134,7 +137,7 @@ export class UniSliderElement extends UniElement {
 export default /*#__PURE__*/ defineBuiltInComponent({
   name: 'Slider',
   props,
-  emits: ['changing', 'change'],
+  emits: ['changing', 'change', 'update:modelValue', 'update:value'],
   //#if _X_ && !_NODE_JS_
   rootElement: {
     name: 'uni-slider',
@@ -145,22 +148,34 @@ export default /*#__PURE__*/ defineBuiltInComponent({
     const sliderRef: HTMLRef = ref(null)
     const sliderValueRef: HTMLRef = ref(null)
     let uniSliderElement: UniSliderElement | undefined
+    const propValue = computed(() => props.modelValue ?? props.value)
+    // input 后通常还会触发 change，同一个数值只同步一次模型。
+    let lastValue = Number(propValue.value)
 
-    watch(
-      () => props.value,
-      (val) => {
-        uniSliderElement!.value = Number(val)
-      }
-    )
+    watch(propValue, (val) => {
+      lastValue = Number(val)
+      if (uniSliderElement) uniSliderElement.value = lastValue
+    })
 
     const trigger = useCustomEvent<EmitEvent<typeof emit>>(sliderRef, emit)
+    const updateModelValue = (value: number) => {
+      if (value === lastValue) return
+      lastValue = value
+      emit('update:modelValue', value)
+      emit('update:value', value)
+    }
 
     const state = useSliderState(props)
-    const { _onInput, _onChange } = useSliderLoader(props, sliderRef, trigger)
+    const { _onInput, _onChange } = useSliderLoader(
+      props,
+      sliderRef,
+      trigger,
+      updateModelValue
+    )
 
     onMounted(() => {
       uniSliderElement = sliderRef.value as UniSliderElement
-      uniSliderElement._initialValue = props.value as number
+      uniSliderElement._initialValue = Number(propValue.value)
       uniSliderElement.init()
       uniSliderElement.attachVmProps(props)
     })
@@ -176,7 +191,12 @@ export default /*#__PURE__*/ defineBuiltInComponent({
 
       return (
         <uni-slider ref={sliderRef}>
-          <div class="uni-slider-wrapper">
+          <div
+            class={[
+              'uni-slider-wrapper',
+              { 'uni-slider-disabled': props.disabled },
+            ]}
+          >
             <div class="uni-slider-input">
               <div style={setTrackBgColor()} class="uni-slider-track">
                 <div style={setActiveColor()} class="uni-slider-track-value" />
@@ -190,7 +210,8 @@ export default /*#__PURE__*/ defineBuiltInComponent({
                 min={props.min}
                 max={props.max}
                 step={props.step}
-                value={props.value}
+                value={propValue.value}
+                disabled={!!props.disabled}
                 onInput={withWebEvent(_onInput)}
                 onChange={withWebEvent(_onChange)}
               ></input>
@@ -209,24 +230,6 @@ export default /*#__PURE__*/ defineBuiltInComponent({
 })
 
 function useSliderState(props: SliderProps) {
-  const _getBgColor = () => {
-    const backgroundColor = props.backgroundColor
-    const color = props.color
-    if (backgroundColor && backgroundColor !== '#e9e9e9') {
-      return backgroundColor
-    }
-    if (color && color !== '#007aff') return color
-    return backgroundColor || color
-  }
-  const _getActiveColor = () => {
-    const activeColor = props.activeBackgroundColor || props.activeColor
-    const selectedColor = props.selectedColor
-    if (activeColor && activeColor !== '#007aff') return activeColor
-    if (selectedColor && selectedColor !== '#e9e9e9') {
-      return selectedColor
-    }
-    return activeColor || selectedColor
-  }
   const _getBlockColor = () => {
     return props.foreColor || props.blockColor
   }
@@ -239,8 +242,12 @@ function useSliderState(props: SliderProps) {
   }
 
   return {
-    setTrackBgColor: () => createBackgroundColorStyle(_getBgColor()),
-    setActiveColor: () => createBackgroundColorStyle(_getActiveColor()),
+    setTrackBgColor: () =>
+      createBackgroundColorStyle(props.backgroundColor || props.color),
+    setActiveColor: () =>
+      createBackgroundColorStyle(
+        props.activeBackgroundColor || props.activeColor || props.selectedColor
+      ),
     thumbTrackStyle: () => ({
       marginRight: _getBlockSizeString(),
     }),
@@ -260,7 +267,8 @@ function useSliderState(props: SliderProps) {
 function useSliderLoader(
   props: SliderProps,
   sliderRef: HTMLRef,
-  trigger: CustomEventTrigger
+  trigger: CustomEventTrigger,
+  updateModelValue: (value: number) => void
 ) {
   const _onInput = (event: Event) => {
     if (props.disabled) {
@@ -268,6 +276,7 @@ function useSliderLoader(
     }
     const valueNumber = Number((event.target as HTMLInputElement).value)
     ;(sliderRef.value as UniSliderElement).updateValue(valueNumber)
+    updateModelValue(valueNumber)
     trigger('changing', event, {
       value: valueNumber,
     })
@@ -279,6 +288,7 @@ function useSliderLoader(
     }
     const valueNumber = Number((event.target as HTMLInputElement).value)
     ;(sliderRef.value as UniSliderElement).updateValue(valueNumber)
+    updateModelValue(valueNumber)
     trigger('change', event, {
       value: valueNumber,
     })
@@ -289,6 +299,7 @@ function useSliderLoader(
     const field = {
       reset: () => {
         ;(sliderRef.value as UniSliderElement).reset()
+        updateModelValue((sliderRef.value as UniSliderElement).value)
       },
       submit: () => {
         const data: [string, any] = ['', null]

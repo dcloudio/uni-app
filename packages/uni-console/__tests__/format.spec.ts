@@ -1,5 +1,14 @@
 import type { ComponentInternalInstance, ComponentPublicInstance } from 'vue'
-import { formatArg, formatMessage } from '../src/runtime/console/format'
+import {
+  formatConsoleArgs,
+  formatConsoleError,
+  formatConsoleLog,
+  formatHarmonyConsoleArgs,
+  getConsoleError,
+} from '@dcloudio/uni-shared'
+import { formatMessage } from '../src/runtime/console/format'
+
+const formatArg = (value: unknown) => formatConsoleArgs([value])[0]
 
 describe('uni-console', () => {
   test('formatMessage warning', () => {
@@ -7,6 +16,28 @@ describe('uni-console', () => {
       type: 'warning',
       args: [{ type: 'string', value: 'warning message' }],
     })
+  })
+
+  test('只有单个异常参数走异常输出', () => {
+    const error = new Error('异常')
+    expect(getConsoleError('error', [error])).toBe(error)
+    expect(
+      getConsoleError('error', ['---BEGIN:EXCEPTION---堆栈---END:EXCEPTION---'])
+    ).toBe('堆栈')
+    expect(getConsoleError('error', [error, 'at App.uvue:8'])).toBeUndefined()
+    expect(getConsoleError('warn', [error])).toBeUndefined()
+  })
+
+  test('堆栈缺少异常消息时补上消息', () => {
+    const error = new Error('异常')
+    error.stack = 'at App.uvue:8'
+    expect(formatConsoleError(error)).toBe('异常\nat App.uvue:8')
+  })
+
+  test('格式化原生 console 帧', () => {
+    expect(formatConsoleLog('log', ['页面日志', 2])).toBe(
+      '---BEGIN:CONSOLE---[{"type":"string","value":"页面日志"},{"type":"number","value":"2"}]---END:CONSOLE---'
+    )
   })
 
   test('formatArg undefined', () => {
@@ -47,6 +78,30 @@ describe('uni-console', () => {
       value: '1',
     })
   })
+  test('保留 Harmony 嵌套参数的 Symbol 格式', () => {
+    expect(formatHarmonyConsoleArgs([[Symbol('value')]])).toEqual([
+      {
+        type: 'object',
+        subType: 'array',
+        value: {
+          properties: [{ name: '0', type: 'symbol', value: 'Symbol(value)' }],
+        },
+      },
+    ])
+  })
+
+  test.each([formatConsoleArgs, formatHarmonyConsoleArgs])(
+    '保留较大集合和后续参数',
+    (formatArgs) => {
+      const values = Array.from({ length: 2001 }, (_, index) => index)
+      const [array, object] = formatArgs([values, { finished: true }])
+
+      expect(array.value.properties).toHaveLength(2001)
+      expect(object.value.properties).toEqual([
+        { name: 'finished', type: 'boolean', value: 'true' },
+      ])
+    }
+  )
   test('formatArg bigint', () => {
     expect(formatArg(BigInt(1))).toEqual({
       type: 'bigint',

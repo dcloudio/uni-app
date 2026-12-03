@@ -56,6 +56,10 @@ export interface MiniProgramCompilerOptions {
      */
     $slots?: boolean
     /**
+     * 按来源插槽是否存在生成转发槽名
+     */
+    checkForwardedSlots?: boolean
+    /**
      * 是否支持后备内容
      */
     fallbackContent?: boolean
@@ -132,7 +136,10 @@ function relativeFilterFilename(
   )
 }
 
-export function findMiniProgramTemplateFiles(genFilter?: GenFilterFn) {
+export function findMiniProgramTemplateFiles(
+  genFilter?: GenFilterFn,
+  filterOwner?: (filename: string) => string
+) {
   const files: Record<string, string> = Object.create(null)
   templateFilesCache.forEach((code, filename) => {
     if (!genFilter) {
@@ -140,10 +147,11 @@ export function findMiniProgramTemplateFiles(genFilter?: GenFilterFn) {
     } else {
       const filters = getMiniProgramTemplateFilters(filename)
       if (filters && filters.length) {
+        const owner = filterOwner?.(filename) ?? filename
         files[filename] =
           filters
             .map((filter) =>
-              genFilter(filter, relativeFilterFilename(filename, filter))
+              genFilter(filter, relativeFilterFilename(owner, filter))
             )
             .join(LINEFEED) +
           LINEFEED +

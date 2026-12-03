@@ -40,7 +40,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-actionSheet": {
     "uni": {
@@ -65,7 +66,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-ad-dom2": {
     "uni": {
@@ -92,7 +94,8 @@
     "easycom": [
       "ad"
     ],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-arrayBufferToBase64": {
     "uni": {
@@ -111,7 +114,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-authentication": {
     "uni": {
@@ -145,12 +149,14 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-barcode-scanning": {
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-base64ToArrayBuffer": {
     "uni": {
@@ -169,7 +175,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-bluetooth": {
     "uni": {
@@ -179,7 +186,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "closeBluetoothAdapter": {
@@ -188,7 +195,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "onBluetoothAdapterStateChange": {
@@ -197,7 +204,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "offBluetoothAdapterStateChange": {
@@ -206,7 +213,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "startBluetoothDevicesDiscovery": {
@@ -215,7 +222,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "stopBluetoothDevicesDiscovery": {
@@ -224,7 +231,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "onBluetoothDeviceFound": {
@@ -233,7 +240,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "offBluetoothDeviceFound": {
@@ -242,7 +249,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "getBluetoothDevices": {
@@ -251,7 +258,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "getBluetoothAdapterState": {
@@ -260,7 +267,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "getConnectedBluetoothDevices": {
@@ -269,7 +276,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "writeBLECharacteristicValue": {
@@ -278,7 +285,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "setBLEMTU": {
@@ -287,7 +294,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "readBLECharacteristicValue": {
@@ -296,7 +303,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "onBLEMTUChange": {
@@ -305,7 +312,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "onBLEConnectionStateChange": {
@@ -314,7 +321,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "onBLECharacteristicValueChange": {
@@ -323,7 +330,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "offBLEMTUChange": {
@@ -332,7 +339,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "offBLEConnectionStateChange": {
@@ -341,7 +348,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "offBLECharacteristicValueChange": {
@@ -350,7 +357,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "notifyBLECharacteristicValueChange": {
@@ -359,7 +366,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "getBLEMTU": {
@@ -368,7 +375,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "getBLEDeviceServices": {
@@ -377,7 +384,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "getBLEDeviceRSSI": {
@@ -386,7 +393,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "getBLEDeviceCharacteristics": {
@@ -395,7 +402,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "createBLEConnection": {
@@ -404,7 +411,7 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       },
       "closeBLEConnection": {
@@ -413,13 +420,14 @@
           "js": false,
           "kotlin": true,
           "swift": true,
-          "arkts": false
+          "arkts": true
         }
       }
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-calendar": {
     "uni": {
@@ -444,7 +452,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-camera": {
     "uni": {
@@ -462,7 +471,8 @@
     "easycom": [
       "camera"
     ],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-canvas-dom2": {
     "uni": {
@@ -481,7 +491,8 @@
     "easycom": [
       "canvas"
     ],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-chooseLocation": {
     "uni": {
@@ -497,7 +508,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-chooseMedia": {
     "uni": {
@@ -513,7 +525,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-clipboard": {
     "uni": {
@@ -538,7 +551,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-compass": {
     "uni": {
@@ -593,7 +607,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-convert2AbsFullPath": {
     "uni": {
@@ -620,7 +635,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-crash": {
     "uni": {
@@ -681,7 +697,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-createInnerAudioContext": {
     "uni": {
@@ -706,7 +723,25 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
+  },
+  "uni-createIntersectionObserver": {
+    "uni": {
+      "createIntersectionObserver": {
+        "name": "createIntersectionObserver",
+        "app": {
+          "js": false,
+          "kotlin": "dom2",
+          "swift": false,
+          "arkts": false
+        }
+      }
+    },
+    "components": [],
+    "easycom": [],
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-createRequestPermissionListener": {
     "uni": {
@@ -721,7 +756,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-dialogPage": {
     "uni": {
@@ -748,14 +784,16 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-editor": {
     "components": [],
     "easycom": [
       "editor"
     ],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-event": {
     "uni": {
@@ -802,7 +840,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-exit": {
     "uni": {
@@ -818,7 +857,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-facialVerify": {
     "uni": {
@@ -843,7 +883,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-fileSystemManager": {
     "uni": {
@@ -859,7 +900,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-form": {
     "components": [],
@@ -879,7 +921,8 @@
       "switch",
       "textarea"
     ],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-getAccessibilityInfo": {
     "uni": {
@@ -894,7 +937,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-getAppAuthorizeSetting": {
     "uni": {
@@ -910,7 +954,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-getAppBaseInfo": {
     "uni": {
@@ -925,7 +970,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-getBackgroundAudioManager": {
     "uni": {
@@ -941,7 +987,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-getDeviceInfo": {
     "uni": {
@@ -966,7 +1013,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-getElementById": {
     "uni": {
@@ -986,7 +1034,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-getNetworkType": {
     "uni": {
@@ -1020,7 +1069,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-getProvider": {
     "uni": {
@@ -1045,7 +1095,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-getSystemInfo": {
     "uni": {
@@ -1076,7 +1127,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-getSystemSetting": {
     "uni": {
@@ -1092,7 +1144,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-gyroscope": {
     "uni": {
@@ -1147,7 +1200,46 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
+  },
+  "uni-hinge": {
+    "uni": {
+      "getHingeStatus": {
+        "name": "getHingeStatus",
+        "app": {
+          "js": false,
+          "x-js": false,
+          "kotlin": false,
+          "swift": "dom2",
+          "arkts": false
+        }
+      },
+      "onHingeChange": {
+        "name": "onHingeChange",
+        "app": {
+          "js": false,
+          "x-js": false,
+          "kotlin": false,
+          "swift": "dom2",
+          "arkts": false
+        }
+      },
+      "offHingeChange": {
+        "name": "offHingeChange",
+        "app": {
+          "js": false,
+          "x-js": false,
+          "kotlin": false,
+          "swift": "dom2",
+          "arkts": false
+        }
+      }
+    },
+    "components": [],
+    "easycom": [],
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-install-wgt": {
     "uni": {
@@ -1162,7 +1254,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-installApk": {
     "uni": {
@@ -1177,7 +1270,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-keyboard": {
     "uni": {
@@ -1207,11 +1301,30 @@
           "swift": true,
           "arkts": true
         }
+      },
+      "onKeyboardAnimationChange": {
+        "name": "onKeyboardAnimationChange",
+        "app": {
+          "js": false,
+          "kotlin": true,
+          "swift": true,
+          "arkts": true
+        }
+      },
+      "offKeyboardAnimationChange": {
+        "name": "offKeyboardAnimationChange",
+        "app": {
+          "js": false,
+          "kotlin": true,
+          "swift": true,
+          "arkts": true
+        }
       }
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-list-view": {
     "components": [],
@@ -1221,7 +1334,8 @@
       "sticky-header",
       "sticky-section"
     ],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-live-player": {
     "uni": {
@@ -1239,7 +1353,8 @@
     "easycom": [
       "live-player"
     ],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-live-pusher": {
     "uni": {
@@ -1257,14 +1372,16 @@
     "easycom": [
       "live-pusher"
     ],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-loading": {
     "components": [],
     "easycom": [
       "loading"
     ],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-location": {
     "uni": {
@@ -1346,7 +1463,19 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
+  },
+  "uni-location-amap": {
+    "provider": {
+      "service": "location",
+      "name": "amap",
+      "servicePlugin": "uni-location"
+    },
+    "components": [],
+    "easycom": [],
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-location-system": {
     "provider": {
@@ -1356,7 +1485,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-location-tencent": {
     "provider": {
@@ -1366,7 +1496,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-makePhoneCall": {
     "uni": {
@@ -1382,7 +1513,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-map-tencent": {
     "uni": {
@@ -1403,14 +1535,16 @@
     "easycom": [
       "map"
     ],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-match-media": {
     "components": [],
     "easycom": [
       "match-media"
     ],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-media": {
     "uni": {
@@ -1509,14 +1643,15 @@
         "app": {
           "js": false,
           "kotlin": true,
-          "swift": false,
+          "swift": true,
           "arkts": true
         }
       }
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-memory": {
     "uni": {
@@ -1541,7 +1676,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-modal": {
     "uni": {
@@ -1566,14 +1702,25 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
+  },
+  "uni-movable": {
+    "components": [],
+    "easycom": [
+      "movable-area",
+      "movable-view"
+    ],
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-navigator": {
     "components": [],
     "easycom": [
       "navigator"
     ],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-network": {
     "uni": {
@@ -1616,7 +1763,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-oauth": {
     "uni": {
@@ -1650,7 +1798,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-oauth-apple": {
     "provider": {
@@ -1665,7 +1814,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-oauth-weixin": {
     "provider": {
@@ -1680,7 +1830,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-openAppAuthorizeSetting": {
     "uni": {
@@ -1695,7 +1846,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-openDocument": {
     "uni": {
@@ -1711,7 +1863,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-openLocation": {
     "uni": {
@@ -1727,14 +1880,16 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-page-container": {
     "components": [],
     "easycom": [
       "page-container"
     ],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-payment": {
     "uni": {
@@ -1753,7 +1908,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-payment-alipay": {
     "provider": {
@@ -1762,7 +1918,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-payment-wxpay": {
     "provider": {
@@ -1771,7 +1928,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-phoneContact": {
     "uni": {
@@ -1796,7 +1954,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-previewImage": {
     "uni": {
@@ -1819,7 +1978,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-privacy": {
     "uni": {
@@ -1886,14 +2046,16 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-progress": {
     "components": [],
     "easycom": [
       "progress"
     ],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-prompt": {
     "uni": {
@@ -1954,7 +2116,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-pullDownRefresh": {
     "uni": {
@@ -1985,7 +2148,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-push": {
     "uni": {
@@ -2055,52 +2219,62 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-push-fcm": {
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-push-gp": {
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-push-hms": {
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-push-honor": {
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-push-mainland": {
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-push-meizu": {
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-push-oppo": {
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-push-vivo": {
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-push-xiaomi": {
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-recorder": {
     "uni": {
@@ -2116,7 +2290,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-requestMerchantTransfer": {
     "uni": {
@@ -2135,7 +2310,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-requestSystemPermission": {
     "uni": {
@@ -2151,14 +2327,16 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-rich-text": {
     "components": [],
     "easycom": [
       "rich-text"
     ],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-rpx2px": {
     "uni": {
@@ -2174,7 +2352,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-scanCode": {
     "uni": {
@@ -2190,7 +2369,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-screenBrightness": {
     "uni": {
@@ -2224,7 +2404,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-secure-network": {
     "uni": {
@@ -2240,7 +2421,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-share": {
     "uni": {
@@ -2265,7 +2447,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-share-weixin": {
     "provider": {
@@ -2280,7 +2463,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-shareWithSystem": {
     "uni": {
@@ -2296,7 +2480,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-showLoading": {
     "uni": {
@@ -2327,7 +2512,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-sse": {
     "uni": {
@@ -2343,7 +2529,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-storage": {
     "uni": {
@@ -2440,7 +2627,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-swiper": {
     "components": [],
@@ -2448,7 +2636,8 @@
       "swiper",
       "swiper-item"
     ],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-theme": {
     "uni": {
@@ -2536,7 +2725,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-uasm": {
     "uni": {
@@ -2563,7 +2753,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": false
   },
   "uni-verify": {
     "uni": {
@@ -2588,7 +2779,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-vibrate": {
     "uni": {
@@ -2613,7 +2805,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-video": {
     "uni": {
@@ -2630,7 +2823,8 @@
     "easycom": [
       "video"
     ],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-virtualPayment": {
     "uni": {
@@ -2653,7 +2847,8 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-waterflow": {
     "components": [],
@@ -2661,7 +2856,8 @@
       "flow-item",
       "waterflow"
     ],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-web-view": {
     "uni": {
@@ -2688,7 +2884,8 @@
     "easycom": [
       "web-view"
     ],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-websocket": {
     "uni": {
@@ -2758,12 +2955,14 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-weixin-common": {
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   },
   "uni-zstd-decompress": {
     "uni": {
@@ -2778,6 +2977,7 @@
     },
     "components": [],
     "easycom": [],
-    "customElements": []
+    "customElements": [],
+    "treeShaking": true
   }
 }

@@ -25,8 +25,12 @@ export declare function setViewDynamicProps(el: HTMLElement, args: any[], static
 export declare function initUniDataset(el: HTMLElement, data: Readonly<Record<string, string>>): void;
 //#endregion
 //#region temp/packages/runtime-vapor-web/src/element.d.ts
+type ElementRoot = Element & {
+  vm?: Record<string, any> | null;
+  __uniProps?: Record<string, any>;
+};
 export declare function initUniElementType<T extends Function>(Type: T, name: string): T;
-export declare function initUniElement(root: Element, tagName: PropertyDescriptor): void;
+export declare function initUniElement(root: ElementRoot, tagName: PropertyDescriptor): void;
 //#endregion
 //#region temp/packages/runtime-vapor-web/src/apiCreateRecycleFor.d.ts
 type Source = any[] | Record<any, any> | number | string | Set<any> | Map<any, any>;

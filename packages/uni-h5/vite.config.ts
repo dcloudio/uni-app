@@ -151,6 +151,9 @@ autoImportOptions.imports = autoImportOptions.imports!.filter(
   (item: any) => item.from !== '@dcloudio/uni-cloud'
 )
 autoImportOptions.include = ['**/uni-ext-api/uni_modules/**']
+// 内置 UTS 代码静态引用全局 UniError 的同一实现，避免裁剪后残留全局读取。
+// 复用后置自动导入：TypeScript 去掉 implements 后才能正确识别这类继承声明。
+autoImportOptions.imports!.push({ '@dcloudio/uni-shared': ['UniError'] })
 const extApiPlugin = isX ? uniExtApi() : undefined
 if (isX_VAPOR && extApiPlugin) {
   // Web Vapor 内置组件的元素基类必须优先从 uni-components 导入，避免 CJS 框架构建自引用 uni-h5。
@@ -169,29 +172,29 @@ const vaporComponents = isX_VAPOR
   : undefined
 const excludedVaporComponents = vaporComponents
   ? [
-      ...[...resolveWebVaporComponents(vaporComponentsDir, true).keys()].filter(
-        // 这三个组件暂由旧 TSX 编译为 Vapor，新 UVue 版本仍保持排除。
-        (name) =>
-          !vaporComponents.has(name) &&
-          !['button', 'input', 'textarea'].includes(name)
-      ),
-      // TODO 仅框架构建排除尚未适配的 list-view 系列，项目内 easycom 开发不受影响。
-      'list-view',
-      'list-item',
-      'sticky-section',
-      'sticky-header',
-    ]
+    ...[...resolveWebVaporComponents(vaporComponentsDir, true).keys()].filter(
+      // 这三个组件暂由旧 TSX 编译为 Vapor，新 UVue 版本仍保持排除。
+      (name) =>
+        !vaporComponents.has(name) &&
+        !['button', 'input', 'textarea'].includes(name)
+    ),
+    // TODO 仅框架构建排除尚未适配的 list-view 系列，项目内 easycom 开发不受影响。
+    'list-view',
+    'list-item',
+    'sticky-section',
+    'sticky-header',
+  ]
   : undefined
 
 export default defineConfig(async () => {
   // Vue JSX Vapor 插件为 ESM，仅在 Web Vapor 构建中动态加载；普通 H5 继续使用 VDOM JSX 插件。
   const jsxPlugin = isX_VAPOR
     ? (await import('vue-jsx/vite')).default({
-        vapor: true,
-        ...(isX_VAPOR_SSR_BUILD
-          ? { root: path.resolve(__dirname, '../..') }
-          : {}),
-      })
+      vapor: true,
+      ...(isX_VAPOR_SSR_BUILD
+        ? { root: path.resolve(__dirname, '../..') }
+        : {}),
+    })
     : vueJsx({ optimize: true, isCustomElement: realIsH5CustomElement })
 
   return {
@@ -242,60 +245,60 @@ export default defineConfig(async () => {
     plugins: [
       ...(isX
         ? [
-            uniUVueTypeScriptPlugin(),
-            prePlugin,
-            ...(isX_VAPOR
-              ? [
-                  webVaporComponentStylesPlugin(vaporComponentsDir),
-                  ...(!isX_VAPOR_SSR_BUILD ? [uniWebVaporElementPlugin()] : []),
-                ]
-              : []),
-            AutoImport(autoImportOptions),
-            extApiPlugin!,
-            uts2ts({ target: 'uni-h5', platform: 'web' }),
-          ]
+          uniUVueTypeScriptPlugin(),
+          prePlugin,
+          ...(isX_VAPOR
+            ? [
+              webVaporComponentStylesPlugin(vaporComponentsDir),
+              ...(!isX_VAPOR_SSR_BUILD ? [uniWebVaporElementPlugin()] : []),
+            ]
+            : []),
+          AutoImport(autoImportOptions),
+          extApiPlugin!,
+          uts2ts({ target: 'uni-h5', platform: 'web' }),
+        ]
         : []),
       vue({
         customElement: isX,
         ...(isX_VAPOR
           ? {
-              compiler: require('vue/compiler-sfc'),
-              features: { vapor: true },
-              script: {
-                extraOptions: ({ filename }: { filename: string }) => ({
-                  componentType: isVaporSystemPage(filename)
-                    ? 'page'
-                    : 'component',
-                }),
-              } as any,
-            }
+            compiler: require('vue/compiler-sfc'),
+            features: { vapor: true },
+            script: {
+              extraOptions: ({ filename }: { filename: string }) => ({
+                componentType: isVaporSystemPage(filename)
+                  ? 'page'
+                  : 'component',
+              }),
+            } as any,
+          }
           : {}),
         template: {
           ...(isX_VAPOR && !isX_VAPOR_SSR_BUILD
             ? {
-                compiler: createFrameworkTemplateCompiler(
-                  require('@dcloudio/compiler-vapor-web'),
-                  path.resolve(__dirname, '../..')
-                ),
-              }
+              compiler: createFrameworkTemplateCompiler(
+                require('@dcloudio/compiler-vapor-web'),
+                path.resolve(__dirname, '../..')
+              ),
+            }
             : {}),
           compilerOptions: {
             isNativeTag: realIsH5NativeTag,
             isCustomElement: realIsH5CustomElement,
             ...(isX_VAPOR
               ? {
-                  // 系统页面默认接收 App 样式。
-                  // 直接识别已同步副本，不依赖构建机是否配置了外部源码目录。
-                  isUniPage: isVaporSystemPage,
-                  // 框架构建不经过项目配置，需要自行识别内置组件。
-                  isEasyComponent: (tag: string) => {
-                    const name = tag.startsWith('v-uni-') ? tag.slice(6) : tag
-                    return (
-                      !excludedVaporComponents?.includes(name) &&
-                      isDom2WebVueComponentTag(name)
-                    )
-                  },
-                }
+                // 系统页面默认接收 App 样式。
+                // 直接识别已同步副本，不依赖构建机是否配置了外部源码目录。
+                isUniPage: isVaporSystemPage,
+                // 框架构建不经过项目配置，需要自行识别内置组件。
+                isEasyComponent: (tag: string) => {
+                  const name = tag.startsWith('v-uni-') ? tag.slice(6) : tag
+                  return (
+                    !excludedVaporComponents?.includes(name) &&
+                    isDom2WebVueComponentTag(name)
+                  )
+                },
+              }
               : {}),
           },
         },
@@ -304,18 +307,18 @@ export default defineConfig(async () => {
       // 需要支持uni-chooseLocation等内置页面编译
       ...(isX
         ? [
-            uniEasycomPlugin({
-              exclude: UNI_EASYCOM_EXCLUDE,
-              // 框架中的 lang="uts" 已在前面转为 ts，再由 plugin-vue 编译模板。
-              // 此处显式传入框架模式，不依赖用户项目初始化的 Vapor 环境变量。
-              vapor: isX_VAPOR,
-              ...(isX_VAPOR
-                ? {
-                    excludeBuiltInComponents: excludedVaporComponents,
-                  }
-                : {}),
-            }),
-          ]
+          uniEasycomPlugin({
+            exclude: UNI_EASYCOM_EXCLUDE,
+            // 框架中的 lang="uts" 已在前面转为 ts，再由 plugin-vue 编译模板。
+            // 此处显式传入框架模式，不依赖用户项目初始化的 Vapor 环境变量。
+            vapor: isX_VAPOR,
+            ...(isX_VAPOR
+              ? {
+                excludeBuiltInComponents: excludedVaporComponents,
+              }
+              : {}),
+          }),
+        ]
         : []),
       ...(isX ? [replacePagePaths(systemPagePaths)] : []),
       ...(isX_VAPOR && !isX_VAPOR_SSR_BUILD ? [checkWebVaporVNodes()] : []),
@@ -335,12 +338,12 @@ export default defineConfig(async () => {
       lib: isX_VAPOR_SSR_BUILD
         ? undefined
         : {
-            entry: path.resolve(
-              __dirname,
-              isX_VAPOR ? 'src/index-vapor.ts' : 'src/index.ts'
-            ),
-            formats: [FORMAT],
-          },
+          entry: path.resolve(
+            __dirname,
+            isX_VAPOR ? 'src/index-vapor.ts' : 'src/index.ts'
+          ),
+          formats: [FORMAT],
+        },
       assetsDir: '.',
       rollupOptions: {
         output: {
@@ -348,10 +351,10 @@ export default defineConfig(async () => {
           dir: isX_VAPOR_SSR_BUILD
             ? 'dist-x-vapor-ssr'
             : isX_VAPOR
-            ? 'dist-x-vapor'
-            : isX
-            ? 'dist-x'
-            : 'dist',
+              ? 'dist-x-vapor'
+              : isX
+                ? 'dist-x'
+                : 'dist',
           freeze: false, // uni 对象需要可被修改
           entryFileNames: 'uni-h5.' + FORMAT + '.js',
         },
@@ -419,6 +422,7 @@ function uniExtApi() {
           'UniTextElementImpl',
           'UniViewElementImpl',
           'UniViewElement',
+          'UniCustomEvent',
         ],
         '@dcloudio/uni-app': ['onResize'],
       },

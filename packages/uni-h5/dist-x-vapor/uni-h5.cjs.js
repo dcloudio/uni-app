@@ -44,125 +44,10 @@ function createUnsupportedRender$1(name) {
   element.textContent = name + " is unsupported";
   return element;
 }
-function converPx(value) {
-  if (/^-?\d+[ur]px$/i.test(value)) {
-    return value.replace(/(^-?\d+)[ur]px$/i, (text, num) => {
-      return `${uni.upx2px(parseFloat(num))}px`;
-    });
-  } else if (/^-?[\d\.]+$/.test(value)) {
-    return `${value}px`;
-  }
-  return value || "";
-}
-function converType(type) {
-  return type.replace(/[A-Z]/g, (text) => {
-    return `-${text.toLowerCase()}`;
-  }).replace("webkit", "-webkit");
-}
-function getStyle(action) {
-  const animateTypes1 = [
-    "matrix",
-    "matrix3d",
-    "scale",
-    "scale3d",
-    "rotate3d",
-    "skew",
-    "translate",
-    "translate3d"
-  ];
-  const animateTypes2 = [
-    "scaleX",
-    "scaleY",
-    "scaleZ",
-    "rotate",
-    "rotateX",
-    "rotateY",
-    "rotateZ",
-    "skewX",
-    "skewY",
-    "translateX",
-    "translateY",
-    "translateZ"
-  ];
-  const animateTypes3 = ["opacity", "background-color"];
-  const animateTypes4 = ["width", "height", "left", "right", "top", "bottom"];
-  const animates = action.animates;
-  const option = action.option;
-  const transition = option.transition;
-  const style = {};
-  const transform = [];
-  animates.forEach((animate) => {
-    let type = animate.type;
-    let args = [...animate.args];
-    if (animateTypes1.concat(animateTypes2).includes(type)) {
-      if (type.startsWith("rotate") || type.startsWith("skew")) {
-        args = args.map((value) => parseFloat(value) + "deg");
-      } else if (type.startsWith("translate")) {
-        args = args.map(converPx);
-      }
-      if (animateTypes2.indexOf(type) >= 0) {
-        args.length = 1;
-      }
-      transform.push(`${type}(${args.join(",")})`);
-    } else if (animateTypes3.concat(animateTypes4).includes(args[0])) {
-      type = args[0];
-      const value = args[1];
-      style[type] = animateTypes4.includes(type) ? converPx(value) : value;
-    }
-  });
-  style.transform = style.webkitTransform = transform.join(" ");
-  style.transition = style.webkitTransition = Object.keys(style).map(
-    (type) => `${converType(type)} ${transition.duration}ms ${transition.timingFunction} ${transition.delay}ms`
-  ).join(",");
-  style.transformOrigin = style.webkitTransformOrigin = option.transformOrigin;
-  return style;
-}
-function startAnimation(context) {
-  const animation2 = context.animation;
-  if (!animation2 || !animation2.actions || !animation2.actions.length) {
-    return;
-  }
-  let index2 = 0;
-  const actions = animation2.actions;
-  const length = animation2.actions.length;
-  function animate() {
-    const action = actions[index2];
-    const transition = action.option.transition;
-    const style = getStyle(action);
-    Object.keys(style).forEach((key) => {
-      context.$el.style[key] = style[key];
-    });
-    index2 += 1;
-    if (index2 < length) {
-      setTimeout(animate, transition.duration + transition.delay);
-    }
-  }
-  setTimeout(() => {
-    animate();
-  }, 0);
-}
-const animation = {
-  props: ["animation"],
-  watch: {
-    animation: {
-      deep: true,
-      handler() {
-        startAnimation(this);
-      }
-    }
-  },
-  mounted() {
-    startAnimation(this);
-  }
-};
 const defineRuntimeComponent = defineComponent;
 const createUnsupportedRender = createUnsupportedRender$1;
 const defineBuiltInComponent = (options) => {
   options.__reserved = true;
-  const { props: props2, mixins } = options;
-  if (!props2 || !props2.animation) {
-    (mixins || (options.mixins = [])).push(animation);
-  }
   return defineSystemComponent(options);
 };
 const defineSystemComponent = (options) => {
@@ -211,21 +96,22 @@ let UniElement$1 = class UniElement extends Object {
   }
 };
 const UniElement2 = UniElement$1;
-const _UniCanvasElement = class _UniCanvasElement extends UniElement2 {
+class UniCanvasElement extends UniElement2 {
   static [Symbol.hasInstance](value) {
     const el = value;
-    return this === _UniCanvasElement && (el == null ? void 0 : el.nodeType) === 1 && el.localName === "canvas" && el.hasAttribute("uni-canvas") || Function.prototype[Symbol.hasInstance].call(this, value);
+    return this === UniCanvasElement && (el == null ? void 0 : el.nodeType) === 1 && el.localName === "canvas" && el.hasAttribute("uni-canvas") || Function.prototype[Symbol.hasInstance].call(this, value);
   }
-};
-_UniCanvasElement.__uniElement = {};
-let UniCanvasElement = _UniCanvasElement;
+  static get __uniElement() {
+    return {};
+  }
+}
 const canvasProps = {
   disableScroll: {
     type: [Boolean, String],
     default: false
   }
 };
-const _t0$e = Vue.template("<canvas uni-canvas class=uni-canvas-canvas>", 3);
+const _t0$h = Vue.template("<canvas uni-canvas class=uni-canvas-canvas>", 3);
 const indexVapor$a = /* @__PURE__ */ defineBuiltInComponent({
   name: "Canvas",
   props: canvasProps,
@@ -235,94 +121,12 @@ const indexVapor$a = /* @__PURE__ */ defineBuiltInComponent({
   },
   setup() {
     const root = (() => {
-      const _n0 = _t0$e();
+      const _n0 = _t0$h();
       return _n0;
     })();
     return root;
   }
 });
-const selectionProperty = "--uni-selection-background-color";
-const selectionAttribute = "data-uni-selection";
-const probeBackgroundProperty = "--uni-selection-probe-background-color";
-const fieldSelectionProps = {
-  selectionClass: {
-    type: String,
-    default: ""
-  }
-};
-const fieldSelectionProbeStyle = "display: none !important;";
-function clearSelection(field) {
-  field.style.removeProperty(selectionProperty);
-  field.removeAttribute(selectionAttribute);
-}
-function resolveSelectionColor(probe) {
-  const color = getComputedStyle(probe).backgroundColor;
-  if (color === "transparent" || color.replace(/\s/g, "") === "rgba(0,0,0,0)") {
-    probe.style.setProperty(probeBackgroundProperty, "#000000");
-    try {
-      return getComputedStyle(probe).backgroundColor === color ? color : "";
-    } finally {
-      probe.style.removeProperty(probeBackgroundProperty);
-    }
-  }
-  return color;
-}
-function updateSelection(field, color) {
-  if (!color) {
-    clearSelection(field);
-    return;
-  }
-  if (field.style.getPropertyValue(selectionProperty) !== color) {
-    field.style.setProperty(selectionProperty, color);
-  }
-  if (!field.hasAttribute(selectionAttribute)) {
-    field.setAttribute(selectionAttribute, "");
-  }
-}
-function observeSelection(probe, field) {
-  let refreshFrame = null;
-  function refreshSelection() {
-    refreshFrame = null;
-    if (!field.isConnected || field.ownerDocument.activeElement !== field) {
-      return;
-    }
-    updateSelection(field, resolveSelectionColor(probe));
-    refreshFrame = requestAnimationFrame(refreshSelection);
-  }
-  function startRefresh() {
-    if (refreshFrame === null) {
-      refreshSelection();
-    }
-  }
-  function stopRefresh() {
-    if (refreshFrame !== null) {
-      cancelAnimationFrame(refreshFrame);
-      refreshFrame = null;
-    }
-  }
-  field.addEventListener("focus", startRefresh);
-  field.addEventListener("blur", stopRefresh);
-  startRefresh();
-  return () => {
-    field.removeEventListener("focus", startRefresh);
-    field.removeEventListener("blur", stopRefresh);
-    stopRefresh();
-    clearSelection(field);
-  };
-}
-function useFieldSelection(props2, fieldRef) {
-  const selectionRef = Vue.ref(null);
-  Vue.watch(
-    [() => props2.selectionClass, fieldRef, selectionRef],
-    ([className, field, probe], _, onCleanup) => {
-      if (className && field && probe) {
-        onCleanup(observeSelection(probe, field));
-      }
-    },
-    { immediate: true, flush: "post" }
-  );
-  return selectionRef;
-}
 const nativeHasInstance = Function.prototype[Symbol.hasInstance];
 function isUniNativeElement(value, tag, marker) {
   const el = value;
@@ -349,9 +153,9 @@ class UniImageElement extends NativeUniElement {
     return this === UniImageElement && isUniNativeElement(value, "img", "uni-image") || nativeHasInstance.call(this, value);
   }
 }
-const _UniInputElement = class _UniInputElement extends UniViewElement {
+class UniInputElement extends UniViewElement {
   static [Symbol.hasInstance](value) {
-    return this === _UniInputElement && value instanceof UniViewElement && value.hasAttribute("uni-input") || Function.prototype[Symbol.hasInstance].call(this, value);
+    return this === UniInputElement && value instanceof UniViewElement && value.hasAttribute("uni-input") || Function.prototype[Symbol.hasInstance].call(this, value);
   }
   focus(options) {
     var _a;
@@ -363,15 +167,17 @@ const _UniInputElement = class _UniInputElement extends UniViewElement {
   set value(value) {
     this.querySelector("input").value = value;
   }
-};
-_UniInputElement.__uniElement = {};
-let UniInputElement = _UniInputElement;
-const descriptors$1 = {
-  uniTagName: { value: "INPUT" },
+  static get __uniElement() {
+    return {};
+  }
+}
+const uniTagName$a = { value: "INPUT" };
+const descriptors$1 = /* @__PURE__ */ (() => ({
   focus: Object.getOwnPropertyDescriptor(UniInputElement.prototype, "focus"),
   value: Object.getOwnPropertyDescriptor(UniInputElement.prototype, "value")
-};
+}))();
 function initInputElement(root) {
+  Vue.initUniElement(root, uniTagName$a);
   Object.defineProperties(root, descriptors$1);
 }
 const isEnableLocale = /* @__PURE__ */ uniShared.once(
@@ -643,9 +449,9 @@ const INVOKE_SERVICE_API = "invokeServiceApi";
 let invokeServiceMethodId = 1;
 const invokeServiceMethod = (name, args, callback) => {
   const { subscribe, publishHandler } = UniViewJSBridge;
-  const id2 = callback ? invokeServiceMethodId++ : 0;
-  callback && subscribe(INVOKE_SERVICE_API + "." + id2, callback, true);
-  publishHandler(INVOKE_SERVICE_API, { id: id2, name, args });
+  const id = callback ? invokeServiceMethodId++ : 0;
+  callback && subscribe(INVOKE_SERVICE_API + "." + id, callback, true);
+  publishHandler(INVOKE_SERVICE_API, { id, name, args });
 };
 const viewMethods = /* @__PURE__ */ Object.create(null);
 function normalizeViewMethodName(pageId, name) {
@@ -862,6 +668,36 @@ function updateCssVar(cssVars) {
 function updatePageCssVar(cssVars) {
   return updateCssVar(cssVars);
 }
+const sheetsMap = /* @__PURE__ */ new Map();
+function updateStyle(id, content) {
+  let style = sheetsMap.get(id);
+  if (style && !(style instanceof HTMLStyleElement)) {
+    removeStyle(id);
+    style = void 0;
+  }
+  if (!style) {
+    style = document.createElement("style");
+    style.setAttribute("type", "text/css");
+    style.innerHTML = content;
+    document.head.appendChild(style);
+  } else {
+    style.innerHTML = content;
+  }
+  sheetsMap.set(id, style);
+}
+function removeStyle(id) {
+  let style = sheetsMap.get(id);
+  if (style) {
+    if (style instanceof CSSStyleSheet) {
+      document.adoptedStyleSheets = document.adoptedStyleSheets.filter(
+        (s) => s !== style
+      );
+    } else {
+      document.head.removeChild(style);
+    }
+    sheetsMap.delete(id);
+  }
+}
 function PolySymbol(name) {
   return Symbol(process.env.NODE_ENV !== "production" ? "[uni-app]: " + name : name);
 }
@@ -902,14 +738,15 @@ const createSvgIconVNode = createSvgIcon;
 const ICON_PATH_CANCEL = "M20.928 10.176l-4.928 4.928-4.928-4.928-0.896 0.896 4.928 4.928-4.928 4.928 0.896 0.896 4.928-4.928 4.928 4.928 0.896-0.896-4.928-4.928 4.928-4.928-0.896-0.896zM16 2.080q-3.776 0-7.040 1.888-3.136 1.856-4.992 4.992-1.888 3.264-1.888 7.040t1.888 7.040q1.856 3.136 4.992 4.992 3.264 1.888 7.040 1.888t7.040-1.888q3.136-1.856 4.992-4.992 1.888-3.264 1.888-7.040t-1.888-7.040q-1.856-3.136-4.992-4.992-3.264-1.888-7.040-1.888zM16 28.64q-3.424 0-6.4-1.728-2.848-1.664-4.512-4.512-1.728-2.976-1.728-6.4t1.728-6.4q1.664-2.848 4.512-4.512 2.976-1.728 6.4-1.728t6.4 1.728q2.848 1.664 4.512 4.512 1.728 2.976 1.728 6.4t-1.728 6.4q-1.664 2.848-4.512 4.512-2.976 1.728-6.4 1.728z";
 const ICON_PATH_CLEAR = "M16 0q-4.352 0-8.064 2.176-3.616 2.144-5.76 5.76-2.176 3.712-2.176 8.064t2.176 8.064q2.144 3.616 5.76 5.76 3.712 2.176 8.064 2.176t8.064-2.176q3.616-2.144 5.76-5.76 2.176-3.712 2.176-8.064t-2.176-8.064q-2.144-3.616-5.76-5.76-3.712-2.176-8.064-2.176zM22.688 21.408q0.32 0.32 0.304 0.752t-0.336 0.736-0.752 0.304-0.752-0.32l-5.184-5.376-5.376 5.184q-0.32 0.32-0.752 0.304t-0.736-0.336-0.304-0.752 0.32-0.752l5.376-5.184-5.184-5.376q-0.32-0.32-0.304-0.752t0.336-0.752 0.752-0.304 0.752 0.336l5.184 5.376 5.376-5.184q0.32-0.32 0.752-0.304t0.752 0.336 0.304 0.752-0.336 0.752l-5.376 5.184 5.184 5.376z";
 const ICON_PATH_DOWNLOAD = "M15.808 1.696q-3.776 0-7.072 1.984-3.2 1.888-5.088 5.152-1.952 3.392-1.952 7.36 0 3.776 1.952 7.072 1.888 3.2 5.088 5.088 3.296 1.952 7.072 1.952 3.968 0 7.36-1.952 3.264-1.888 5.152-5.088 1.984-3.296 1.984-7.072 0-4-1.984-7.36-1.888-3.264-5.152-5.152-3.36-1.984-7.36-1.984zM20.864 18.592l-3.776 4.928q-0.448 0.576-1.088 0.576t-1.088-0.576l-3.776-4.928q-0.448-0.576-0.24-0.992t0.944-0.416h2.976v-8.928q0-0.256 0.176-0.432t0.4-0.176h1.216q0.224 0 0.4 0.176t0.176 0.432v8.928h2.976q0.736 0 0.944 0.416t-0.24 0.992z";
-const ICON_PATH_INFO = "M15.808 0.128q-4.224 0-7.872 2.176-3.552 2.112-5.632 5.728-2.176 3.776-2.176 8.16 0 4.224 2.176 7.872 2.080 3.552 5.632 5.632 3.648 2.176 7.872 2.176 4.384 0 8.16-2.176 3.616-2.080 5.728-5.632 2.176-3.648 2.176-7.872 0-4.416-2.176-8.16-2.112-3.616-5.728-5.728-3.744-2.176-8.16-2.176zM16.864 23.776q0 0.064-0.064 0.064h-1.568q-0.096 0-0.096-0.064l-0.256-11.328q0-0.064 0.064-0.064h2.112q0.096 0 0.064 0.064l-0.256 11.328zM16 10.88q-0.576 0-0.976-0.4t-0.4-0.96 0.4-0.96 0.976-0.4 0.976 0.4 0.4 0.96-0.4 0.96-0.976 0.4z";
-const ICON_PATH_SEARCH = "M20.928 22.688q-1.696 1.376-3.744 2.112-2.112 0.768-4.384 0.768-3.488 0-6.464-1.728-2.88-1.696-4.576-4.608-1.76-2.976-1.76-6.464t1.76-6.464q1.696-2.88 4.576-4.576 2.976-1.76 6.464-1.76t6.464 1.76q2.912 1.696 4.608 4.576 1.728 2.976 1.728 6.464 0 2.272-0.768 4.384-0.736 2.048-2.112 3.744l9.312 9.28-1.824 1.824-9.28-9.312zM12.8 23.008q2.784 0 5.184-1.376 2.304-1.376 3.68-3.68 1.376-2.4 1.376-5.184t-1.376-5.152q-1.376-2.336-3.68-3.68-2.4-1.408-5.184-1.408t-5.152 1.408q-2.336 1.344-3.68 3.68-1.408 2.368-1.408 5.152t1.408 5.184q1.344 2.304 3.68 3.68 2.368 1.376 5.152 1.376zM12.8 23.008v0z";
-const ICON_PATH_SUCCESS_NO_CIRCLE = "M1.952 18.080q-0.32-0.352-0.416-0.88t0.128-0.976l0.16-0.352q0.224-0.416 0.64-0.528t0.8 0.176l6.496 4.704q0.384 0.288 0.912 0.272t0.88-0.336l17.312-14.272q0.352-0.288 0.848-0.256t0.848 0.352l-0.416-0.416q0.32 0.352 0.32 0.816t-0.32 0.816l-18.656 18.912q-0.32 0.352-0.8 0.352t-0.8-0.32l-7.936-8.064z";
 const ICON_PATH_SUCCESS = "M15.808 0.16q-4.224 0-7.872 2.176-3.552 2.112-5.632 5.728-2.144 3.744-2.144 8.128 0 4.192 2.144 7.872 2.112 3.52 5.632 5.632 3.68 2.144 7.872 2.144 4.384 0 8.128-2.144 3.616-2.080 5.728-5.632 2.176-3.648 2.176-7.872 0-4.384-2.176-8.128-2.112-3.616-5.728-5.728-3.744-2.176-8.128-2.176zM24.832 11.328l-11.264 11.104q-0.032 0.032-0.112 0.032t-0.112-0.032l-5.216-5.376q-0.096-0.128 0-0.288l0.704-0.96q0.032-0.064 0.112-0.064t0.112 0.032l4.256 3.264q0.064 0.032 0.144 0.032t0.112-0.032l10.336-8.608q0.064-0.064 0.144-0.064t0.112 0.064l0.672 0.672q0.128 0.128 0 0.224z";
 const ICON_PATH_WAITING = "M15.84 0.096q-4.224 0-7.872 2.176-3.552 2.112-5.632 5.728-2.144 3.744-2.144 8.128 0 4.192 2.144 7.872 2.112 3.52 5.632 5.632 3.68 2.144 7.872 2.144 4.384 0 8.128-2.144 3.616-2.080 5.728-5.632 2.176-3.648 2.176-7.872 0-4.384-2.176-8.128-2.112-3.616-5.728-5.728-3.744-2.176-8.128-2.176zM23.008 21.92l-0.512 0.896q-0.096 0.128-0.224 0.064l-8-3.808q-0.096-0.064-0.16-0.128-0.128-0.096-0.128-0.288l0.512-12.096q0-0.064 0.048-0.112t0.112-0.048h1.376q0.064 0 0.112 0.048t0.048 0.112l0.448 10.848 6.304 4.256q0.064 0.064 0.080 0.128t-0.016 0.128z";
-const ICON_PATH_WARN = "M15.808 0.16q-4.224 0-7.872 2.176-3.552 2.112-5.632 5.728-2.144 3.744-2.144 8.128 0 4.192 2.144 7.872 2.112 3.52 5.632 5.632 3.68 2.144 7.872 2.144 4.384 0 8.128-2.144 3.616-2.080 5.728-5.632 2.176-3.648 2.176-7.872 0-4.384-2.176-8.128-2.112-3.616-5.728-5.728-3.744-2.176-8.128-2.176zM15.136 8.672h1.728q0.128 0 0.224 0.096t0.096 0.256l-0.384 10.24q0 0.064-0.048 0.112t-0.112 0.048h-1.248q-0.096 0-0.144-0.048t-0.048-0.112l-0.384-10.24q0-0.16 0.096-0.256t0.224-0.096zM16 23.328q-0.48 0-0.832-0.352t-0.352-0.848 0.352-0.848 0.832-0.352 0.832 0.352 0.352 0.848-0.352 0.848-0.832 0.352z";
 const ICON_PATH_BACK = "M20 25L11 16L20 7";
-const ICON_PATH_CLOSE = "M17.25 16.156l7.375-7.313q0.281-0.281 0.281-0.641t-0.281-0.641q-0.25-0.25-0.625-0.25t-0.625 0.25l-7.375 7.344-7.313-7.344q-0.25-0.25-0.625-0.25t-0.625 0.25q-0.281 0.25-0.281 0.625t0.281 0.625l7.313 7.344-7.375 7.344q-0.281 0.25-0.281 0.625t0.281 0.625q0.125 0.125 0.281 0.188t0.344 0.063q0.156 0 0.328-0.063t0.297-0.188l7.375-7.344 7.375 7.406q0.125 0.156 0.297 0.219t0.328 0.063q0.188 0 0.344-0.078t0.281-0.203q0.281-0.25 0.281-0.609t-0.281-0.641l-7.375-7.406z";
+const ICON_FONT_BACK = "";
+const ICON_FONT_CLOSE = "";
+const ICON_FONT_INFO = "";
+const ICON_FONT_SUCCESS_NO_CIRCLE = "";
+const ICON_FONT_WARN = "";
+const ICON_FONT_SEARCH = "";
 function useCurrentPageId() {
   {
     const { $pageInstance } = Vue.getCurrentInstance();
@@ -948,9 +785,9 @@ const PAGE_META_KEYS = ["navigationBar", "pullToRefresh"];
 function initGlobalStyle() {
   return JSON.parse(JSON.stringify(__uniConfig.globalStyle || {}));
 }
-function initRouteMeta(pageMeta, id2) {
+function initRouteMeta(pageMeta, id) {
   const globalStyle = initGlobalStyle();
-  const res = shared.extend({ id: id2 }, globalStyle, pageMeta);
+  const res = shared.extend({ id }, globalStyle, pageMeta);
   PAGE_META_KEYS.forEach((name) => {
     res[name] = shared.extend({}, globalStyle[name], pageMeta[name]);
   });
@@ -971,14 +808,14 @@ function normalizePullToRefreshRpx(pullToRefresh) {
   return pullToRefresh;
 }
 function initPageInternalInstance(openType, url, pageQuery, meta, eventChannel, themeMode) {
-  const { id: id2, route } = meta;
+  const { id, route } = meta;
   const titleColor = uniShared.normalizeStyles(
     meta.navigationBar,
     __uniConfig.themeConfig,
     themeMode
   ).titleColor;
   return {
-    id: id2,
+    id,
     path: uniShared.addLeadingSlash(route),
     route,
     fullPath: url,
@@ -1016,17 +853,6 @@ function invokeHook(vm, name, args) {
     return hooks && uniShared.invokeArrayFnsWithResults(hooks, args).some((ret) => ret === true);
   }
   return hooks && uniShared.invokeArrayFns(hooks, args);
-}
-function normalizeRoute(toRoute) {
-  if (toRoute.indexOf("/") === 0 || toRoute.indexOf("uni:") === 0) {
-    return toRoute;
-  }
-  let fromRoute = "";
-  const pages = getCurrentPages();
-  if (pages.length) {
-    fromRoute = get$pageByPage(pages[pages.length - 1]).route;
-  }
-  return getRealRoute(fromRoute, toRoute);
 }
 function getRealRoute(fromRoute, toRoute) {
   if (toRoute.indexOf("/") === 0) {
@@ -1224,16 +1050,16 @@ function publishViewMethodName(pageId) {
 }
 const invokeViewMethod = (name, args, pageId, callback) => {
   const { subscribe, publishHandler } = UniServiceJSBridge;
-  const id2 = callback ? invokeViewMethodId++ : 0;
-  callback && subscribe(INVOKE_VIEW_API + "." + id2, callback, true);
-  publishHandler(publishViewMethodName(pageId), { id: id2, name, args }, pageId);
+  const id = callback ? invokeViewMethodId++ : 0;
+  callback && subscribe(INVOKE_VIEW_API + "." + id, callback, true);
+  publishHandler(publishViewMethodName(pageId), { id, name, args }, pageId);
 };
 const invokeViewMethodKeepAlive = (name, args, callback, pageId) => {
   const { subscribe, unsubscribe, publishHandler } = UniServiceJSBridge;
-  const id2 = invokeViewMethodId++;
-  const subscribeName = INVOKE_VIEW_API + "." + id2;
+  const id = invokeViewMethodId++;
+  const subscribeName = INVOKE_VIEW_API + "." + id;
   subscribe(subscribeName, callback);
-  publishHandler(publishViewMethodName(pageId), { id: id2, name, args }, pageId);
+  publishHandler(publishViewMethodName(pageId), { id, name, args }, pageId);
   return () => {
     unsubscribe(subscribeName);
   };
@@ -1253,6 +1079,18 @@ function initAppVm(appVm2) {
   appVm2.$vm = appVm2;
   appVm2.$mpType = "app";
   const locale = Vue.ref(useI18n().getLocale());
+  Object.defineProperty(appVm2, "$watchLocale", {
+    configurable: true,
+    value(callback) {
+      const scope = appVm2.$.scope;
+      return scope.run(
+        () => (
+          // 先更新翻译器语言，再让读取 $locale 的组件刷新，避免显示上一种语言。
+          Vue.watch(locale, callback, { flush: "sync" })
+        )
+      );
+    }
+  });
   Object.defineProperty(appVm2, "$locale", {
     get() {
       return locale.value;
@@ -1803,22 +1641,16 @@ function useField(props2, rootRef, emit2, beforeInput) {
 }
 uniShared.once(() => {
 });
-const webSelectionProps$1 = fieldSelectionProps;
-const props$8 = /* @__PURE__ */ shared.extend(
-  {},
-  props$9,
-  {
-    placeholderClass: {
-      type: String,
-      default: "input-placeholder"
-    },
-    textContentType: {
-      type: String,
-      default: ""
-    }
+const props$8 = /* @__PURE__ */ shared.extend({}, props$9, {
+  placeholderClass: {
+    type: String,
+    default: "input-placeholder"
   },
-  webSelectionProps$1
-);
+  textContentType: {
+    type: String,
+    default: ""
+  }
+});
 function isPaste(event) {
   return event.inputType === "insertFromPaste";
 }
@@ -1914,7 +1746,6 @@ function useInput(props2, { emit: emit2, expose }) {
       return;
     }
   });
-  const selectionRef = useFieldSelection(props2, fieldRef);
   Vue.watch(
     () => state.value,
     (value) => {
@@ -1974,7 +1805,6 @@ function useInput(props2, { emit: emit2, expose }) {
     fieldRef,
     state,
     scopedAttrsState,
-    selectionRef,
     fixDisabledColor,
     type,
     autocomplete,
@@ -2112,11 +1942,10 @@ function setNodes(anchor, ...values) {
 function createNodes(...values) {
   return resolveValues(values);
 }
-const _t0$d = Vue.template("<input tabindex=-1>");
-const _t1$3 = Vue.template("<input>");
-const _t2$2 = Vue.template("<form action novalidate class=uni-input-form> ");
-const _t3$2 = Vue.template("<div uni-input uni-view><div class=uni-input-wrapper> <div> </div>", 1);
-const _t4$2 = Vue.template("<div>", 1);
+const _t0$g = Vue.template("<input tabindex=-1 class=uni-input-input>");
+const _t1$7 = Vue.template("<input class=uni-input-input>");
+const _t2$5 = Vue.template("<form action novalidate class=uni-input-form> ");
+const _t3$5 = Vue.template("<div uni-input uni-view><div class=uni-input-wrapper><div> </div>", 1);
 const Input = /* @__PURE__ */ defineBuiltInComponent({
   name: "Input",
   props: props$8,
@@ -2126,11 +1955,11 @@ const Input = /* @__PURE__ */ defineBuiltInComponent({
     class: UniInputElement
   },
   setup(props2, context) {
-    const { rootRef, fieldRef, state, scopedAttrsState, selectionRef, fixDisabledColor, type, autocomplete, inputmode, cache, step, onKeyUpEnter, onInput } = useInput(props2, context);
+    const { rootRef, fieldRef, state, scopedAttrsState, fixDisabledColor, type, autocomplete, inputmode, cache, step, onKeyUpEnter, onInput } = useInput(props2, context);
     const renderInput = () => (() => {
       const _setTemplateRef = Vue.createTemplateRefSetter();
       const _n0 = Vue.createIf(() => props2.disabled && fixDisabledColor, () => {
-        const _n2 = _t0$d();
+        const _n2 = _t0$g();
         Vue.setBlockKey(_n2, "disabled-input");
         Vue.on(
           _n2,
@@ -2144,14 +1973,13 @@ const Input = /* @__PURE__ */ defineBuiltInComponent({
           Vue.setProp(_n2, "type", type.value);
           Vue.setProp(_n2, "maxlength", state.maxlength);
           Vue.setProp(_n2, "step", step.value);
-          Vue.setClass(_n2, props2.selectionClass ? "uni-input-input uni-field-selection" : "uni-input-input");
           Vue.setStyle(_n2, props2.cursorColor ? { caretColor: props2.cursorColor } : {});
           Vue.setProp(_n2, "inputmode", inputmode.value);
           _setTemplateRef(_n2, fieldRef);
         });
         return _n2;
       }, () => {
-        const _n4 = _t1$3();
+        const _n4 = _t1$7();
         Vue.setBlockKey(_n4, "input");
         Vue.on(_n4, "input", Vue.withModifiers(onInput, ["stop"]));
         Vue.on(_n4, "keyup", onKeyUpEnter);
@@ -2163,7 +1991,6 @@ const Input = /* @__PURE__ */ defineBuiltInComponent({
           Vue.setProp(_n4, "step", step.value);
           Vue.setProp(_n4, "enterkeyhint", props2.confirmType);
           Vue.setProp(_n4, "pattern", props2.type === "number" ? "[0-9]*" : void 0);
-          Vue.setClass(_n4, props2.selectionClass ? "uni-input-input uni-field-selection" : "uni-input-input");
           Vue.setStyle(_n4, props2.cursorColor ? { caretColor: props2.cursorColor } : {});
           Vue.setProp(_n4, "autocomplete", autocomplete.value);
           Vue.setProp(_n4, "inputmode", inputmode.value);
@@ -2175,43 +2002,32 @@ const Input = /* @__PURE__ */ defineBuiltInComponent({
     })();
     const root = (() => {
       const _setTemplateRef = Vue.createTemplateRefSetter();
-      const _n8 = _t3$2();
-      const _n7 = Vue.child(_n8);
-      const _n0 = Vue.child(_n7, true);
-      const _n1 = Vue.next(_n0);
-      setNodes(_n0, () => props2.selectionClass && (() => {
-        const _setTemplateRef2 = Vue.createTemplateRefSetter();
-        const _n02 = _t4$2();
-        Vue.renderEffect(() => {
-          Vue.setDynamicProps(_n02, [scopedAttrsState.attrs, {
-            class: ["uni-field-selection-probe", props2.selectionClass],
-            "aria-hidden": "true",
-            style: fieldSelectionProbeStyle
-          }]);
-          _setTemplateRef2(_n02, selectionRef);
-        });
-        return _n02;
-      })());
-      Vue.applyVShow(_n1, () => !(state.value.length || cache.value === "-" || cache.value.includes(".")));
-      const _x1 = Vue.txt(_n1);
-      setNodes(_x1, () => props2.placeholder);
-      Vue.renderEffect(() => Vue.setDynamicProps(_n1, [scopedAttrsState.attrs, {
-        style: props2.placeholderStyle,
-        class: ["uni-input-placeholder", props2.placeholderClass]
-      }]));
-      Vue.setInsertionState(_n7, 2);
+      const _n7 = _t3$5();
+      const _n6 = Vue.child(_n7);
+      const _n0 = Vue.child(_n6);
+      Vue.applyVShow(_n0, () => !(state.value.length || cache.value === "-" || cache.value.includes(".")));
+      const _x0 = Vue.txt(_n0);
+      setNodes(_x0, () => props2.placeholder);
+      Vue.renderEffect(() => {
+        Vue.setAttr(_n7, "uni-disabled", props2.disabled ? "" : void 0);
+        Vue.setDynamicProps(_n0, [scopedAttrsState.attrs, {
+          style: props2.placeholderStyle,
+          class: ["uni-input-placeholder", props2.placeholderClass]
+        }]);
+      });
+      Vue.setInsertionState(_n6, 1);
       Vue.createIf(() => props2.confirmType === "search", () => {
-        const _n4 = _t2$2();
-        Vue.on(_n4, "submit", (event) => event.preventDefault());
-        const _x4 = Vue.txt(_n4);
-        setNodes(_x4, () => renderInput());
-        return _n4;
+        const _n3 = _t2$5();
+        Vue.on(_n3, "submit", (event) => event.preventDefault());
+        const _x3 = Vue.txt(_n3);
+        setNodes(_x3, () => renderInput());
+        return _n3;
       }, () => {
-        const _n6 = createNodes(() => renderInput());
-        return _n6;
+        const _n5 = createNodes(() => renderInput());
+        return _n5;
       }, 265);
-      Vue.renderEffect(() => _setTemplateRef(_n8, rootRef));
-      return _n8;
+      Vue.renderEffect(() => _setTemplateRef(_n7, rootRef));
+      return _n7;
     })();
     initInputElement(root);
     return root;
@@ -2254,7 +2070,7 @@ function useResizeSensorReset(rootRef) {
     lastElementChild.scrollTop = 1e5;
   };
 }
-const _t0$c = Vue.template("<div uni-resize-sensor><div><div></div></div><div><div>", 1);
+const _t0$f = Vue.template("<div uni-resize-sensor><div><div></div></div><div><div>", 1);
 const ResizeSensor = /* @__PURE__ */ defineBuiltInComponent({
   name: "ResizeSensor",
   props: resizeSensorProps,
@@ -2263,7 +2079,7 @@ const ResizeSensor = /* @__PURE__ */ defineBuiltInComponent({
     const { rootRef, update } = useResizeSensor(props2, emit2);
     const root = (() => {
       const _setTemplateRef = Vue.createTemplateRefSetter();
-      const _n2 = _t0$c();
+      const _n2 = _t0$f();
       const _n0 = Vue.child(_n2);
       const _n1 = Vue.next(_n0);
       Vue.on(_n0, "scroll", update);
@@ -2274,64 +2090,59 @@ const ResizeSensor = /* @__PURE__ */ defineBuiltInComponent({
     return root;
   }
 });
-const _UniTextareaElement = class _UniTextareaElement extends UniViewElement {
+class UniTextareaElement extends UniViewElement {
   static [Symbol.hasInstance](value) {
-    return this === _UniTextareaElement && value instanceof UniViewElement && value.hasAttribute("uni-textarea") || Function.prototype[Symbol.hasInstance].call(this, value);
+    return this === UniTextareaElement && value instanceof UniViewElement && value.hasAttribute("uni-textarea") || Function.prototype[Symbol.hasInstance].call(this, value);
   }
   focus(options) {
     var _a;
     (_a = this.querySelector("textarea")) == null ? void 0 : _a.focus(options);
   }
-};
-_UniTextareaElement.__uniElement = {};
-let UniTextareaElement = _UniTextareaElement;
-const descriptors = {
-  uniTagName: { value: "TEXTAREA" },
+  static get __uniElement() {
+    return {};
+  }
+}
+const uniTagName$9 = { value: "TEXTAREA" };
+const descriptors = /* @__PURE__ */ (() => ({
   focus: Object.getOwnPropertyDescriptor(
     UniTextareaElement.prototype,
     "focus"
   )
-};
+}))();
 function setValue(value) {
   this.querySelector("textarea").value = value;
 }
 function initTextareaElement(root, state) {
+  Vue.initUniElement(root, uniTagName$9);
   Object.defineProperties(root, descriptors);
   Object.defineProperty(root, "value", {
     get: () => state.value,
     set: setValue
   });
 }
-const webSelectionProps = fieldSelectionProps;
-const props$7 = /* @__PURE__ */ shared.extend(
-  {},
-  props$9,
-  {
-    placeholderClass: {
-      type: String,
-      default: "input-placeholder"
-    },
-    autoHeight: {
-      type: [Boolean, String],
-      default: false
-    },
-    confirmType: {
-      type: String,
-      default: "return",
-      validator(val) {
-        return ConfirmTypes.concat("return").includes(val);
-      }
-    }
+const props$7 = /* @__PURE__ */ shared.extend({}, props$9, {
+  placeholderClass: {
+    type: String,
+    default: "input-placeholder"
   },
-  webSelectionProps
-);
+  autoHeight: {
+    type: [Boolean, String],
+    default: false
+  },
+  confirmType: {
+    type: String,
+    default: "return",
+    validator(val) {
+      return ConfirmTypes.concat("return").includes(val);
+    }
+  }
+});
 const ConfirmTypes = ["done", "go", "next", "search", "send"];
 const emits$1 = ["confirm", "change", "linechange", ...emit];
 function useTextarea(props2, { emit: emit2, expose }) {
   const rootRef = Vue.ref(null);
   const wrapperRef = Vue.ref(null);
   const { fieldRef, state, scopedAttrsState, fixDisabledColor, trigger } = useField(props2, rootRef, emit2);
-  const selectionRef = useFieldSelection(props2, fieldRef);
   const valueCompute = Vue.computed(() => state.value.split(uniShared.LINEFEED));
   const isDone = Vue.computed(() => ConfirmTypes.includes(props2.confirmType));
   const heightRef = Vue.ref(0);
@@ -2414,7 +2225,6 @@ function useTextarea(props2, { emit: emit2, expose }) {
     fieldRef,
     state,
     scopedAttrsState,
-    selectionRef,
     fixDisabledColor,
     valueCompute,
     lineRef,
@@ -2424,11 +2234,11 @@ function useTextarea(props2, { emit: emit2, expose }) {
     onKeyUpEnter
   };
 }
-const _t0$b = Vue.template("<textarea tabindex=-1>");
-const _t1$2 = Vue.template("<textarea>");
-const _t2$1 = Vue.template("<form action class=uni-input-form> ");
-const _t3$1 = Vue.template("<div uni-textarea uni-view><div class=uni-textarea-wrapper> <div> </div><div class=uni-textarea-line> </div><div> </div>", 1);
-const _t4$1 = Vue.template("<div>", 1);
+const _t0$e = Vue.template("<textarea tabindex=-1>");
+const _t1$6 = Vue.template("<textarea>");
+const _t2$4 = Vue.template("<form action class=uni-input-form> ");
+const _t3$4 = Vue.template("<div uni-textarea uni-view><div class=uni-textarea-wrapper><div> </div><div class=uni-textarea-line> </div><div> </div>", 1);
+const _t4$4 = Vue.template("<div>", 1);
 const indexVapor$9 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Textarea",
   props: props$7,
@@ -2438,11 +2248,11 @@ const indexVapor$9 = /* @__PURE__ */ defineBuiltInComponent({
     class: UniTextareaElement
   },
   setup(props2, context) {
-    const { rootRef, wrapperRef, fieldRef, state, scopedAttrsState, selectionRef, fixDisabledColor, valueCompute, lineRef, onResize: onResize2, onChange: onChange2, onKeyDownEnter, onKeyUpEnter } = useTextarea(props2, context);
+    const { rootRef, wrapperRef, fieldRef, state, scopedAttrsState, fixDisabledColor, valueCompute, lineRef, onResize: onResize2, onChange: onChange2, onKeyDownEnter, onKeyUpEnter } = useTextarea(props2, context);
     const renderTextarea = () => (() => {
       const _setTemplateRef = Vue.createTemplateRefSetter();
       const _n0 = Vue.createIf(() => props2.disabled && fixDisabledColor, () => {
-        const _n2 = _t0$b();
+        const _n2 = _t0$e();
         Vue.setBlockKey(_n2, "disabled-textarea");
         Vue.on(
           _n2,
@@ -2454,11 +2264,7 @@ const indexVapor$9 = /* @__PURE__ */ defineBuiltInComponent({
           Vue.setValue(_n2, state.value);
           Vue.setProp(_n2, "readonly", !!props2.disabled);
           Vue.setProp(_n2, "maxlength", state.maxlength);
-          Vue.setClassName(_n2, 1 | (!!props2.selectionClass ? 2 : 0) | 0, [
-            " uni-textarea-textarea",
-            " uni-field-selection",
-            " uni-textarea-textarea-fix-margin"
-          ]);
+          Vue.setClassName(_n2, 1 | 0, [" uni-textarea-textarea", " uni-textarea-textarea-fix-margin"]);
           Vue.setStyle(_n2, {
             overflowY: props2.autoHeight ? "hidden" : "auto",
             /* eslint-disable no-restricted-syntax */
@@ -2468,7 +2274,7 @@ const indexVapor$9 = /* @__PURE__ */ defineBuiltInComponent({
         });
         return _n2;
       }, () => {
-        const _n4 = _t1$2();
+        const _n4 = _t1$6();
         Vue.setBlockKey(_n4, "textarea");
         Vue.on(_n4, "keydown", onKeyDownEnter);
         Vue.on(_n4, "keyup", onKeyUpEnter);
@@ -2479,11 +2285,7 @@ const indexVapor$9 = /* @__PURE__ */ defineBuiltInComponent({
           Vue.setProp(_n4, "maxlength", state.maxlength);
           Vue.setProp(_n4, "enterkeyhint", props2.confirmType);
           Vue.setProp(_n4, "inputmode", props2.inputmode);
-          Vue.setClassName(_n4, 1 | (!!props2.selectionClass ? 2 : 0) | 0, [
-            " uni-textarea-textarea",
-            " uni-field-selection",
-            " uni-textarea-textarea-fix-margin"
-          ]);
+          Vue.setClassName(_n4, 1 | 0, [" uni-textarea-textarea", " uni-textarea-textarea-fix-margin"]);
           Vue.setStyle(_n4, {
             overflowY: props2.autoHeight ? "hidden" : "auto",
             /* eslint-disable no-restricted-syntax */
@@ -2497,31 +2299,17 @@ const indexVapor$9 = /* @__PURE__ */ defineBuiltInComponent({
     })();
     const root = (() => {
       const _setTemplateRef = Vue.createTemplateRefSetter();
-      const _n12 = _t3$1();
-      const _n11 = Vue.child(_n12);
-      const _n0 = Vue.child(_n11, true);
+      const _n11 = _t3$4();
+      const _n10 = Vue.child(_n11);
+      const _n0 = Vue.child(_n10);
       const _n1 = Vue.next(_n0);
-      const _n2 = Vue.next(_n1);
-      const _n5 = Vue.next(_n2);
-      const _n3 = Vue.child(_n5, true);
-      setNodes(_n0, () => props2.selectionClass && (() => {
-        const _setTemplateRef2 = Vue.createTemplateRefSetter();
-        const _n02 = _t4$1();
-        Vue.renderEffect(() => {
-          Vue.setDynamicProps(_n02, [scopedAttrsState.attrs, {
-            class: ["uni-field-selection-probe", props2.selectionClass],
-            "aria-hidden": "true",
-            style: fieldSelectionProbeStyle
-          }]);
-          _setTemplateRef2(_n02, selectionRef);
-        });
-        return _n02;
-      })());
-      Vue.applyVShow(_n1, () => !state.value.length);
-      const _x1 = Vue.txt(_n1);
-      setNodes(_x1, () => props2.placeholder);
-      setNodes(_n3, () => valueCompute.value.map((item) => (() => {
-        const _n52 = _t4$1();
+      const _n4 = Vue.next(_n1);
+      const _n2 = Vue.child(_n4, true);
+      Vue.applyVShow(_n0, () => !state.value.length);
+      const _x0 = Vue.txt(_n0);
+      setNodes(_x0, () => props2.placeholder);
+      setNodes(_n2, () => valueCompute.value.map((item) => (() => {
+        const _n52 = _t4$4();
         Vue.setInsertionState(_n52);
         Vue.createIf(() => item.trim(), () => {
           const _n22 = createNodes(() => item);
@@ -2533,35 +2321,36 @@ const indexVapor$9 = /* @__PURE__ */ defineBuiltInComponent({
         return _n52;
       })()));
       Vue.renderEffect(() => {
-        Vue.setAttr(_n12, "auto-height", props2.autoHeight);
-        Vue.setDynamicProps(_n1, [scopedAttrsState.attrs, {
+        Vue.setAttr(_n11, "uni-disabled", props2.disabled ? "" : void 0);
+        Vue.setAttr(_n11, "auto-height", props2.autoHeight);
+        Vue.setDynamicProps(_n0, [scopedAttrsState.attrs, {
           style: props2.placeholderStyle,
           class: ["uni-textarea-placeholder", props2.placeholderClass]
         }]);
-        _setTemplateRef(_n2, lineRef);
-        Vue.setClassName(_n5, 1 | (props2.autoHeight ? 2 : 0), [" uni-textarea-compute", " uni-textarea-compute-auto-height"]);
+        _setTemplateRef(_n1, lineRef);
+        Vue.setClassName(_n4, 1 | (props2.autoHeight ? 2 : 0), [" uni-textarea-compute", " uni-textarea-compute-auto-height"]);
       });
-      Vue.setInsertionState(_n5, 1);
+      Vue.setInsertionState(_n4, 1);
       createComponent(ResizeSensor, {
         initial: true,
         onResize: () => onResize2
       });
-      Vue.setInsertionState(_n11, 4);
+      Vue.setInsertionState(_n10, 3);
       Vue.createIf(() => props2.confirmType === "search", () => {
-        const _n8 = _t2$1();
-        Vue.on(_n8, "submit", (event) => event.preventDefault());
-        const _x8 = Vue.txt(_n8);
-        setNodes(_x8, () => renderTextarea());
-        return _n8;
+        const _n7 = _t2$4();
+        Vue.on(_n7, "submit", (event) => event.preventDefault());
+        const _x7 = Vue.txt(_n7);
+        setNodes(_x7, () => renderTextarea());
+        return _n7;
       }, () => {
-        const _n10 = createNodes(() => renderTextarea());
-        return _n10;
+        const _n9 = createNodes(() => renderTextarea());
+        return _n9;
       }, 265);
       Vue.renderEffect(() => {
-        _setTemplateRef(_n11, wrapperRef);
-        _setTemplateRef(_n12, rootRef);
+        _setTemplateRef(_n10, wrapperRef);
+        _setTemplateRef(_n11, rootRef);
       });
-      return _n12;
+      return _n11;
     })();
     initTextareaElement(root, state);
     return root;
@@ -2578,8 +2367,8 @@ function useContextInfo(_id) {
   const instance = Vue.getCurrentInstance();
   const vm = instance.proxy;
   const type = vm.$options.name.toLowerCase();
-  const id2 = vm.id || `context${index$6++}`;
-  return `${type}.${id2}`;
+  const id = vm.id || `context${index$6++}`;
+  return `${type}.${id}`;
 }
 function entries(obj) {
   return Object.keys(obj).map((key) => [key, obj[key]]);
@@ -2621,12 +2410,14 @@ const useAttrs = (params = {}) => {
   });
   return { $attrs: attrs2, $listeners: listeners, $excludeAttrs: excludeAttrs };
 };
+let UniCustomEvent$1 = class UniCustomEvent extends CustomEvent {
+};
 const pageMetaKey = PolySymbol(process.env.NODE_ENV !== "production" ? "UniPageMeta" : "upm");
 function usePageMeta() {
   return Vue.inject(pageMetaKey);
 }
-function providePageMeta(id2) {
-  const pageMeta = initPageMeta(id2);
+function providePageMeta(id) {
+  const pageMeta = initPageMeta(id);
   Vue.provide(pageMetaKey, pageMeta);
   return pageMeta;
 }
@@ -2652,7 +2443,7 @@ function usePageRoute() {
     matched: [{ path }]
   };
 }
-function initPageMeta(id2) {
+function initPageMeta(id) {
   if (__UNI_FEATURE_PAGES__) {
     return Vue.reactive(
       normalizePageMeta(
@@ -2660,7 +2451,7 @@ function initPageMeta(id2) {
           JSON.stringify(
             initRouteMeta(
               vueRouter.useRoute().meta,
-              id2
+              id
             )
           )
         )
@@ -2669,7 +2460,7 @@ function initPageMeta(id2) {
   }
   return Vue.reactive(
     normalizePageMeta(
-      JSON.parse(JSON.stringify(initRouteMeta(__uniRoutes[0].meta, id2)))
+      JSON.parse(JSON.stringify(initRouteMeta(__uniRoutes[0].meta, id)))
     )
   );
 }
@@ -2713,13 +2504,6 @@ function getStateId() {
   {
     return 1;
   }
-}
-let router;
-function setRouterInstance(value) {
-  router = value;
-}
-function getRouterInstance() {
-  return router;
 }
 const HTTP_METHODS = [
   "GET",
@@ -2815,9 +2599,9 @@ function assertType(value, type) {
   let valid;
   const expectedType = getType(type);
   if (isSimpleType(expectedType)) {
-    const t12 = typeof value;
-    valid = t12 === expectedType.toLowerCase();
-    if (!valid && t12 === "object") {
+    const t4 = typeof value;
+    valid = t4 === expectedType.toLowerCase();
+    if (!valid && t4 === "object") {
       valid = value instanceof type;
     }
   } else if (expectedType === "Object") {
@@ -2880,68 +2664,25 @@ function tryCatch(fn) {
 }
 let invokeCallbackId = 1;
 const invokeCallbacks = {};
-function addInvokeCallback(id2, name, callback, keepAlive = false) {
-  invokeCallbacks[id2] = {
+function addInvokeCallback(id, name, callback, keepAlive = false) {
+  invokeCallbacks[id] = {
     name,
     keepAlive,
     callback
   };
-  return id2;
+  return id;
 }
-function invokeCallback(id2, res, extras) {
-  if (typeof id2 === "number") {
-    const opts = invokeCallbacks[id2];
+function invokeCallback(id, res, extras) {
+  if (typeof id === "number") {
+    const opts = invokeCallbacks[id];
     if (opts) {
       if (!opts.keepAlive) {
-        delete invokeCallbacks[id2];
+        delete invokeCallbacks[id];
       }
       return opts.callback(res, extras);
     }
   }
   return res;
-}
-function findInvokeCallbackByName(name) {
-  for (const key in invokeCallbacks) {
-    if (invokeCallbacks[key].name === name) {
-      return true;
-    }
-  }
-  return false;
-}
-function removeKeepAliveApiCallback(name, callback) {
-  for (const key in invokeCallbacks) {
-    const item = invokeCallbacks[key];
-    if (item.callback === callback && item.name === name) {
-      delete invokeCallbacks[key];
-    }
-  }
-}
-function removeAllKeepAliveApiCallbacks(name) {
-  for (const key in invokeCallbacks) {
-    if (invokeCallbacks[key].name === name) {
-      delete invokeCallbacks[key];
-    }
-  }
-}
-function offKeepAliveApiCallback(name, eventTransport2) {
-  const eventName = eventTransport2 ? name : "api." + name;
-  const transport = eventTransport2 || UniServiceJSBridge;
-  transport.off(eventName);
-}
-function onKeepAliveApiCallback(name, eventTransport2) {
-  const eventName = eventTransport2 ? name : "api." + name;
-  const transport = eventTransport2 || UniServiceJSBridge;
-  transport.on(eventName, (res) => {
-    for (const key in invokeCallbacks) {
-      const opts = invokeCallbacks[key];
-      if (opts.name === name) {
-        opts.callback(res);
-      }
-    }
-  });
-}
-function createKeepAliveApiCallback(name, callback) {
-  return addInvokeCallback(invokeCallbackId++, name, callback, true);
 }
 const API_SUCCESS = "success";
 const API_FAIL = "fail";
@@ -3156,16 +2897,16 @@ function formatApiArgs(args, options) {
     }
   }
 }
-function invokeSuccess(id2, name, res) {
+function invokeSuccess(id, name, res) {
   const result = {
     errMsg: name + ":ok"
   };
   {
     result.errSubject = name;
   }
-  return invokeCallback(id2, shared.extend(res || {}, result));
+  return invokeCallback(id, shared.extend(res || {}, result));
 }
-function invokeFail(id2, name, errMsg, errRes = {}) {
+function invokeFail(id, name, errMsg, errRes = {}) {
   const errMsgPrefix = name + ":fail";
   let apiErrMsg = "";
   if (!errMsg) {
@@ -3185,7 +2926,7 @@ function invokeFail(id2, name, errMsg, errRes = {}) {
       res = new UniError(apiErrMsg, errOptions);
     }
   }
-  return invokeCallback(id2, res);
+  return invokeCallback(id, res);
 }
 function beforeInvokeApi(name, args, protocol, options) {
   if (process.env.NODE_ENV !== "production") {
@@ -3202,56 +2943,6 @@ function beforeInvokeApi(name, args, protocol, options) {
     return errMsg;
   }
 }
-function checkCallback(callback) {
-  if (!shared.isFunction(callback)) {
-    throw new Error(
-      'Invalid args: type check failed for args "callback". Expected Function'
-    );
-  }
-}
-function wrapperOnApi(name, fn, options) {
-  return (callback) => {
-    checkCallback(callback);
-    const errMsg = beforeInvokeApi(name, [callback], void 0, options);
-    if (errMsg) {
-      throw new Error(errMsg);
-    }
-    const isFirstInvokeOnApi = !findInvokeCallbackByName(name);
-    createKeepAliveApiCallback(name, callback);
-    if (isFirstInvokeOnApi) {
-      onKeepAliveApiCallback(name, options == null ? void 0 : options.eventTransport);
-      fn();
-    }
-  };
-}
-function wrapperOffApi(name, fn, options) {
-  return (callback) => {
-    const clearAll = (options == null ? void 0 : options.allowClearAll) === true && callback == null;
-    if (!clearAll) {
-      checkCallback(callback);
-    }
-    const errMsg = beforeInvokeApi(
-      name,
-      clearAll ? [] : [callback],
-      void 0,
-      options
-    );
-    if (errMsg) {
-      throw new Error(errMsg);
-    }
-    const onApiName = name.replace("off", "on");
-    if (clearAll) {
-      removeAllKeepAliveApiCallbacks(onApiName);
-    } else {
-      removeKeepAliveApiCallback(onApiName, callback);
-    }
-    const hasInvokeOnApi = findInvokeCallbackByName(onApiName);
-    if (!hasInvokeOnApi) {
-      offKeepAliveApiCallback(onApiName, options == null ? void 0 : options.eventTransport);
-      fn();
-    }
-  };
-}
 function parseErrMsg(errMsg) {
   if (!errMsg || shared.isString(errMsg)) {
     return errMsg;
@@ -3263,14 +2954,14 @@ function parseErrMsg(errMsg) {
 }
 function wrapperTaskApi(name, fn, protocol, options) {
   return (args) => {
-    const id2 = createAsyncApiCallback(name, args, options);
+    const id = createAsyncApiCallback(name, args, options);
     const errMsg = beforeInvokeApi(name, [args], protocol, options);
     if (errMsg) {
-      return invokeFail(id2, name, errMsg);
+      return invokeFail(id, name, errMsg);
     }
     return fn(args, {
-      resolve: (res) => invokeSuccess(id2, name, res),
-      reject: (errMsg2, errRes) => invokeFail(id2, name, parseErrMsg(errMsg2), errRes)
+      resolve: (res) => invokeSuccess(id, name, res),
+      reject: (errMsg2, errRes) => invokeFail(id, name, parseErrMsg(errMsg2), errRes)
     });
   };
 }
@@ -3285,12 +2976,6 @@ function wrapperSyncApi(name, fn, protocol, options) {
 }
 function wrapperAsyncApi(name, fn, protocol, options) {
   return wrapperTaskApi(name, fn, protocol, options);
-}
-function defineOnApi(name, fn, options) {
-  return wrapperOnApi(name, fn, options);
-}
-function defineOffApi(name, fn, options) {
-  return wrapperOffApi(name, fn, options);
 }
 function defineTaskApi(name, fn, protocol, options) {
   return promisify(
@@ -3324,154 +3009,6 @@ const getLocale = /* @__PURE__ */ defineSyncApi(
     return useI18n().getLocale();
   }
 );
-const API_ON_APP_ROUTE = "onAppRoute";
-const API_OFF_APP_ROUTE = "offAppRoute";
-const API_ON_BEFORE_APP_ROUTE = "onBeforeAppRoute";
-const API_OFF_BEFORE_APP_ROUTE = "offBeforeAppRoute";
-const API_REWRITE_ROUTE = "rewriteRoute";
-const eventTransport = /* @__PURE__ */ new uniShared.Emitter();
-let activeBeforeAppRouteContext;
-const MAX_APP_ROUTE_REWRITE_COUNT = 100;
-const APP_ROUTE_ERROR_CODE = 4;
-function createAppRouteRuntime(options = {}) {
-  let routeEventId = 0;
-  const onAppRoute = /* @__PURE__ */ defineOnApi(API_ON_APP_ROUTE, () => {
-  }, {
-    eventTransport
-  });
-  const offAppRoute = /* @__PURE__ */ defineOffApi(API_OFF_APP_ROUTE, () => {
-  }, {
-    allowClearAll: true,
-    eventTransport
-  });
-  const onBeforeAppRoute = /* @__PURE__ */ defineOnApi(
-    API_ON_BEFORE_APP_ROUTE,
-    () => {
-    },
-    { eventTransport }
-  );
-  const offBeforeAppRoute = /* @__PURE__ */ defineOffApi(
-    API_OFF_BEFORE_APP_ROUTE,
-    () => {
-    },
-    {
-      allowClearAll: true,
-      eventTransport
-    }
-  );
-  const rewriteRoute = /* @__PURE__ */ defineAsyncApi(
-    API_REWRITE_ROUTE,
-    ({ url, preserveQuery }, { resolve, reject }) => {
-      const rejectRewriteRoute = (errMsg) => reject(errMsg, { errCode: APP_ROUTE_ERROR_CODE });
-      const context = activeBeforeAppRouteContext;
-      if (!context) {
-        rejectRewriteRoute(
-          "rewriteRoute is only allowed in a onBeforeAppRoute callback"
-        );
-        return;
-      }
-      if (context.event.openType === "navigateBack") {
-        rejectRewriteRoute(
-          'a "navigateBack" event is not allowed to be rewritten'
-        );
-        return;
-      }
-      if (context.rewrite) {
-        rejectRewriteRoute(
-          `rewriteRoute can only be called once in a route event, this page has been rewritten to "${context.rewrite.path}"`
-        );
-        return;
-      }
-      if ((context.rewriteCount || 0) >= MAX_APP_ROUTE_REWRITE_COUNT) {
-        rejectRewriteRoute(
-          `rewriteRoute exceeded the maximum rewrite count of ${MAX_APP_ROUTE_REWRITE_COUNT}`
-        );
-        return;
-      }
-      if (!context.normalizeRewriteRoute) {
-        rejectRewriteRoute("not supported");
-        return;
-      }
-      const rewrite = context.normalizeRewriteRoute(
-        { url, preserveQuery },
-        context.event
-      );
-      if (typeof rewrite === "string") {
-        rejectRewriteRoute(rewrite);
-        return;
-      }
-      context.rewrite = rewrite;
-      resolve();
-    },
-    {
-      url: {
-        type: String,
-        required: true
-      },
-      preserveQuery: Boolean
-    }
-  );
-  function createAppRouteContext2(event) {
-    const timeStamp = event.timeStamp ?? Date.now();
-    return {
-      event: {
-        path: event.path,
-        query: Object.assign({}, event.query),
-        openType: event.openType,
-        notFound: event.notFound,
-        timeStamp,
-        routeEventId: event.routeEventId ?? `${timeStamp}-${++routeEventId}`
-      },
-      normalizeRewriteRoute: options.normalizeRewriteRoute
-    };
-  }
-  function dispatchBeforeAppRoute(context) {
-    const event = context.event;
-    const beforeEvent = {
-      path: event.path,
-      query: Object.assign({}, event.query),
-      openType: event.openType,
-      notFound: event.notFound,
-      routeEventId: event.routeEventId
-    };
-    const previousContext = activeBeforeAppRouteContext;
-    activeBeforeAppRouteContext = context;
-    try {
-      eventTransport.emit(API_ON_BEFORE_APP_ROUTE, beforeEvent);
-    } catch (error) {
-      console.error(error);
-    } finally {
-      activeBeforeAppRouteContext = previousContext;
-    }
-    return context.rewrite;
-  }
-  function dispatchAppRoute(context) {
-    const event = context.event;
-    try {
-      const routeEvent = {
-        path: event.path,
-        query: Object.assign({}, event.query),
-        openType: event.openType,
-        notFound: event.notFound,
-        timeStamp: event.timeStamp,
-        routeEventId: event.routeEventId
-      };
-      eventTransport.emit(API_ON_APP_ROUTE, routeEvent);
-    } catch (error) {
-      console.error(error);
-    }
-  }
-  return {
-    onAppRoute,
-    offAppRoute,
-    onBeforeAppRoute,
-    offBeforeAppRoute,
-    rewriteRoute,
-    createAppRouteContext: createAppRouteContext2,
-    dispatchBeforeAppRoute,
-    dispatchAppRoute
-  };
-}
 const API_GET_STORAGE = "getStorage";
 const GetStorageProtocol = {
   key: {
@@ -3594,93 +3131,6 @@ const RequestOptions = {
     }
   }
 };
-function encodeQueryString(url) {
-  if (!shared.isString(url)) {
-    return url;
-  }
-  const index2 = url.indexOf("?");
-  if (index2 === -1) {
-    return url;
-  }
-  const query = url.slice(index2 + 1).trim().replace(/^(\?|#|&)/, "");
-  if (!query) {
-    return url;
-  }
-  url = url.slice(0, index2);
-  const params = [];
-  query.split("&").forEach((param) => {
-    const parts = param.replace(/\+/g, " ").split("=");
-    const key = parts.shift();
-    const val = parts.length > 0 ? parts.join("=") : "";
-    params.push(key + "=" + encodeURIComponent(val));
-  });
-  return params.length ? url + "?" + params.join("&") : url;
-}
-const API_NAVIGATE_TO = "navigateTo";
-const API_REDIRECT_TO = "redirectTo";
-const API_SWITCH_TAB = "switchTab";
-const API_PRELOAD_PAGE = "preloadPage";
-const API_UN_PRELOAD_PAGE = "unPreloadPage";
-let navigatorLock;
-let navigatorLockId = 0;
-function beforeRoute() {
-  navigatorLock = "";
-  navigatorLockId++;
-}
-function createNormalizeUrl(type, options = {}) {
-  return function normalizeUrl(url, params) {
-    var _a;
-    if (!url) {
-      return `Missing required args: "url"`;
-    }
-    url = normalizeRoute(url);
-    const pagePath = url.split("?")[0];
-    const routeOptions = getRouteOptions(pagePath, true);
-    if (!routeOptions) {
-      return "page `" + url + "` is not found";
-    }
-    if (type === API_NAVIGATE_TO || type === API_REDIRECT_TO) {
-      if (routeOptions.meta.isTabBar) {
-        return `can not ${type} a tabbar page`;
-      }
-    } else if (type === API_SWITCH_TAB) {
-      if (!routeOptions.meta.isTabBar) {
-        return "can not switch to no-tabBar page";
-      }
-    }
-    if ((type === API_SWITCH_TAB || type === API_PRELOAD_PAGE) && routeOptions.meta.isTabBar && params.openType !== "appLaunch") {
-      url = pagePath;
-    }
-    if (routeOptions.meta.isEntry) {
-      url = url.replace(routeOptions.alias, "/");
-    }
-    params.url = encodeQueryString(url);
-    if (type === API_UN_PRELOAD_PAGE) {
-      return;
-    } else if (type === API_PRELOAD_PAGE) {
-      if (routeOptions.meta.isTabBar) {
-        const pages = getCurrentPages();
-        const tabBarPagePath = routeOptions.path.slice(1);
-        if (pages.find((page) => page.route === tabBarPagePath)) {
-          return "tabBar page `" + tabBarPagePath + "` already exists";
-        }
-      }
-      return;
-    }
-    if (!options.skipNavigatorLock && navigatorLock === url && params.openType !== "appLaunch") {
-      return `${navigatorLock} locked`;
-    }
-    if (!options.skipNavigatorLock && __uniConfig.ready) {
-      navigatorLock = url;
-      const lockId = ++navigatorLockId;
-      (_a = options.onNavigatorLock) == null ? void 0 : _a.call(options, () => {
-        if (lockId === navigatorLockId) {
-          beforeRoute();
-        }
-      });
-    }
-  };
-}
 const API_SET_NAVIGATION_BAR_COLOR = "setNavigationBarColor";
 const API_SET_NAVIGATION_BAR_TITLE = "setNavigationBarTitle";
 const SetNavigationBarTitleProtocol = {
@@ -3691,197 +3141,21 @@ const SetNavigationBarTitleProtocol = {
 };
 const API_SHOW_NAVIGATION_BAR_LOADING = "showNavigationBarLoading";
 const API_HIDE_NAVIGATION_BAR_LOADING = "hideNavigationBarLoading";
-function normalizeAppRoutePath(path) {
-  const route = getRouteOptions(path, true);
-  const pagePath = route == null ? void 0 : route.meta.route;
-  return typeof pagePath === "string" ? pagePath : uniShared.removeLeadingSlash((route == null ? void 0 : route.path) || path);
-}
-function normalizeRewriteRoute({ url, preserveQuery }, event) {
-  if (preserveQuery) {
-    url = uniShared.parseUrl(url).path + uniShared.stringifyQuery(event.query);
-  }
-  const params = { url, openType: event.openType };
-  const errMsg = createNormalizeUrl(event.openType, {
-    skipNavigatorLock: true
-  })(url, params);
-  if (errMsg) {
-    return errMsg;
-  }
-  const { path, query } = uniShared.parseUrl(params.url);
-  return {
-    url: params.url,
-    path: normalizeAppRoutePath(path),
-    query: uniShared.decodedQuery(query),
-    notFound: false
-  };
-}
-const appRouteRuntime = createAppRouteRuntime({ normalizeRewriteRoute });
-const pendingProgrammaticRoutes = [];
-new Promise((resolve) => {
-});
-function createAppRouteContext(path, query, openType, notFound = false) {
-  return appRouteRuntime.createAppRouteContext({
-    path: normalizeAppRoutePath(path),
-    query: uniShared.decodedQuery(query),
-    openType,
-    notFound
-  });
-}
-function resolveAppRoute(url, openType, notFound = false) {
-  let routeUrl = url;
-  let routeNotFound = notFound;
-  let rewriteCount = 0;
-  while (true) {
-    const { path, query } = uniShared.parseUrl(routeUrl);
-    const context = createAppRouteContext(path, query, openType, routeNotFound);
-    context.rewriteCount = rewriteCount;
-    const rewrite = appRouteRuntime.dispatchBeforeAppRoute(context);
-    if (!rewrite) {
-      return { url: routeUrl, context };
-    }
-    routeUrl = rewrite.url;
-    routeNotFound = rewrite.notFound;
-    rewriteCount++;
-  }
-}
-function createWebAppRouteTransaction(finalFullPath, openType, context) {
-  return {
-    finalFullPath,
-    openType,
-    context
-  };
-}
-function queueWebAppRouteTransaction(transaction) {
-  pendingProgrammaticRoutes.push(transaction);
-}
-function discardWebAppRouteTransaction(transaction) {
-  transaction.cancelled = true;
-  const index2 = pendingProgrammaticRoutes.indexOf(transaction);
-  if (index2 !== -1) {
-    pendingProgrammaticRoutes.splice(index2, 1);
-  }
-}
-function isCurrentTabBarPage(url) {
-  const pages = getCurrentBasePages();
-  const currentPage = pages[pages.length - 1];
-  if (!(currentPage == null ? void 0 : currentPage.$.__isTabBar)) {
-    return false;
-  }
-  const path = uniShared.parseUrl(url).path;
-  const $page = getPage$BasePage(currentPage);
-  return path === $page.path || path === "/" && $page.meta.isEntry;
-}
-function findTabBarPageId(url) {
-  const path = uniShared.parseUrl(url).path;
-  const pages = getCurrentPagesMap().values();
-  for (const page of pages) {
-    const $page = getPage$BasePage(page);
-    if (path === $page.path || path === "/" && $page.meta.isEntry) {
-      return $page.id;
-    }
-  }
-}
-function navigate({ type, url, tabBarText, events, isAutomatedTesting }, __id__) {
-  if (process.env.NODE_ENV !== "production" && !__UNI_FEATURE_PAGES__) {
-    console.warn(
-      "当前项目为单页面工程，不能执行页面跳转api。如果需进行页面跳转， 需要在pages.json文件的pages字段中配置多个页面，然后重新运行。"
-    );
-  }
-  let router2;
-  router2 = getRouterInstance();
-  return new Promise((resolve, reject) => {
-    let routeUrl = url;
-    let transaction;
-    {
-      const shouldDispatchAppRoute = type !== "switchTab" || !isCurrentTabBarPage(url);
-      const appRoute = shouldDispatchAppRoute ? resolveAppRoute(url, type) : void 0;
-      routeUrl = (appRoute == null ? void 0 : appRoute.url) || url;
-      const { path: path2, query: query2 } = uniShared.parseUrl(routeUrl);
-      transaction = createWebAppRouteTransaction(
-        router2.resolve({ path: path2, query: query2 }).fullPath,
-        type,
-        appRoute == null ? void 0 : appRoute.context
-      );
-    }
-    const { path, query } = uniShared.parseUrl(routeUrl);
-    const tabBarPageId = type === "switchTab" ? findTabBarPageId(routeUrl) : __id__;
-    const state = createPageState(type, tabBarPageId);
-    if (transaction) {
-      transaction.pageId = state.__id__;
-      queueWebAppRouteTransaction(transaction);
-    }
-    const navigation = router2[type === "navigateTo" ? "push" : "replace"]({
-      path,
-      query,
-      state,
-      force: true
-    }).then((failure) => {
-      if (vueRouter.isNavigationFailure(failure)) {
-        transaction && discardWebAppRouteTransaction(transaction);
-        return reject(failure.message);
-      }
-      if (type === "switchTab") {
-        const finalTabBarText = routeUrl === url ? tabBarText : router2.resolve({ path, query }).meta.tabBarText;
-        router2.currentRoute.value.meta.tabBarText = finalTabBarText;
-      }
-      if (type === "navigateTo") {
-        const meta = router2.currentRoute.value.meta;
-        if (!meta.eventChannel) {
-          meta.eventChannel = new uniShared.EventChannel(state.__id__, events);
-        } else if (events) {
-          Object.keys(events).forEach((eventName) => {
-            meta.eventChannel._addListener(
-              eventName,
-              "on",
-              events[eventName]
-            );
-          });
-          meta.eventChannel._clearCache();
-        }
-        return isAutomatedTesting ? resolve({
-          __id__: state.__id__
-        }) : resolve({
-          eventChannel: meta.eventChannel
-        });
-      }
-      return isAutomatedTesting ? resolve({ __id__: state.__id__ }) : resolve();
-    });
-    {
-      navigation.catch((error) => {
-        transaction && discardWebAppRouteTransaction(transaction);
-        reject(error instanceof Error ? error.message : error);
-      });
-    }
-  });
-}
 function handleBeforeEntryPageRoutes() {
   if (entryPageState.handledBeforeEntryPageRoutes) {
     return;
   }
   entryPageState.handledBeforeEntryPageRoutes = true;
-  const navigateToPages = [...navigateToPagesBeforeEntryPages];
-  navigateToPagesBeforeEntryPages.length = 0;
-  navigateToPages.forEach(
-    ({ args, resolve, reject }) => (
-      // @ts-expect-error
-      navigate(args).then(resolve).catch(reject)
-    )
-  );
-  const switchTabPages = [...switchTabPagesBeforeEntryPages];
-  switchTabPagesBeforeEntryPages.length = 0;
-  switchTabPages.forEach(({ args, resolve, reject }) => {
-    navigate(args, void 0).then(resolve).catch(reject);
-  });
-  const redirectToPages = [...redirectToPagesBeforeEntryPages];
-  redirectToPagesBeforeEntryPages.length = 0;
-  redirectToPages.forEach(({ args, resolve, reject }) => {
-    navigate(args).then(resolve).catch(reject);
-  });
-  const reLaunchPages = [...reLaunchPagesBeforeEntryPages];
-  reLaunchPagesBeforeEntryPages.length = 0;
-  reLaunchPages.forEach(({ args, resolve, reject }) => {
-    navigate(args).then(resolve).catch(reject);
-  });
+  for (const queue2 of [
+    navigateToPagesBeforeEntryPages,
+    switchTabPagesBeforeEntryPages,
+    redirectToPagesBeforeEntryPages,
+    reLaunchPagesBeforeEntryPages
+  ]) {
+    const pending = [...queue2];
+    queue2.length = 0;
+    pending.forEach((execute) => execute());
+  }
 }
 function getTheme() {
   if (__uniConfig.darkmode == null || __uniConfig.darkmode === false)
@@ -3968,6 +3242,10 @@ function getPageElement(page) {
     throw new Error("Not support get page element in non-browser environment");
   }
 }
+function getPageBodyElement(page) {
+  const pageElement = getPageElement();
+  return pageElement;
+}
 class UniPageImpl {
   constructor({
     route,
@@ -3987,13 +3265,12 @@ class UniPageImpl {
     return this.pageBody.width;
   }
   get height() {
-    const pageEle = getPageElement();
-    const pageHead = pageEle.querySelector("uni-page-head");
+    var _a, _b, _c;
+    const pageHead = (_c = (_b = (_a = this.vm) == null ? void 0 : _a.$pageLayoutInstance) == null ? void 0 : _b.refs.pageHead) == null ? void 0 : _c.$el;
     return this.pageBody.height + (pageHead ? pageHead.clientHeight : 0);
   }
   get pageBody() {
-    const pageEle = getPageElement();
-    const pageBody = pageEle.querySelector("uni-page-wrapper");
+    const pageBody = getPageBodyElement();
     const pageWrapperInfo = getPageWrapperInfo(pageBody);
     return {
       top: pageWrapperInfo.top,
@@ -4005,8 +3282,7 @@ class UniPageImpl {
     };
   }
   get safeAreaInsets() {
-    const pageEle = getPageElement();
-    const pageBody = pageEle.querySelector("uni-page-wrapper");
+    const pageBody = getPageBodyElement();
     return getSafeAreaInsets(pageBody);
   }
   getPageStyle() {
@@ -4069,7 +3345,7 @@ class UniPageImpl {
   $setPageStyle(style) {
     this.setPageStyle(style);
   }
-  getElementById(id2) {
+  getElementById(id) {
     {
       return null;
     }
@@ -4151,7 +3427,7 @@ class UniNormalPageImpl extends UniPageImpl {
   }
 }
 function initXPage(vm, route, page) {
-  var _a, _b, _c;
+  var _a, _b;
   initPageVm(vm, page);
   if (!("$pageLayoutInstance" in vm)) {
     Object.defineProperty(vm, "$pageLayoutInstance", {
@@ -4208,7 +3484,6 @@ function initXPage(vm, route, page) {
     pageInstance.$dialogPage.$vm = vm;
     vm.$basePage.fullPath = vm.$basePage.path;
   }
-  (_c = pageInstance.proxy) == null ? void 0 : _c.$el;
 }
 const SEP = "$$";
 const currentPagesMap = /* @__PURE__ */ new Map();
@@ -4229,9 +3504,6 @@ function pruneCurrentPages() {
     }
   });
 }
-function getCurrentPagesMap() {
-  return currentPagesMap;
-}
 function getCurrentPages$1() {
   const curPages = getCurrentBasePages();
   {
@@ -4251,13 +3523,6 @@ function getCurrentBasePages() {
     }
   }
   return curPages;
-}
-let id = /* @__PURE__ */ getStateId();
-function createPageState(type, __id__) {
-  return {
-    __id__: __id__ || ++id,
-    __type__: type
-  };
 }
 let dialogPageId = Number.MIN_SAFE_INTEGER;
 function createDialogPageId() {
@@ -4388,181 +3653,41 @@ function getRealPath(filePath) {
   }
   return filePath;
 }
-const t0$w = Vue.template("<img>");
-const t1$d = Vue.template("<div class=uni-tabbar__mid>");
-const t2$4 = Vue.template("<div class=uni-tabbar__iconfont> ");
-const t3$4 = Vue.template("<div>");
-const t4$2 = Vue.template("<div class=uni-tabbar__label> ");
-const t5$2 = Vue.template("<div> ");
-const t6$1 = Vue.template("<div class=uni-tabbar__item><!><div class=uni-tabbar__bd></div>");
-const t7$1 = Vue.template("<uni-tabbar><div class=uni-tabbar><div class=uni-tabbar-border></div></div><div class=uni-placeholder>", 1);
+const _t0$d = Vue.template("<div class=uni-tabbar><div class=uni-tabbar-border></div> </div>");
+const _t1$5 = Vue.template("<div class=uni-placeholder>");
+const _t2$3 = Vue.template("<div class=uni-tabbar__iconfont> ");
+const _t3$3 = Vue.template("<div>");
+const _t4$3 = Vue.template("<img>");
+const _t5$1 = Vue.template("<div class=uni-tabbar__label> ");
+const _t6$1 = Vue.template("<div> ");
+const _t7$1 = Vue.template("<div class=uni-tabbar__item> <div class=uni-tabbar__bd>", 1);
+const _t8$1 = Vue.template("<div class=uni-tabbar__mid>", 1);
+const _middleButton = {
+  width: "50px",
+  height: "50px",
+  iconWidth: "24px"
+};
 const DEFAULT_BG_COLOR = "#f7f7fa";
 const BLUR_EFFECT_COLOR_DARK = "rgb(0, 0, 0, 0.8)";
 const BLUR_EFFECT_COLOR_LIGHT = "rgb(250, 250, 250, 0.8)";
-const _sfc_main$w = /* @__PURE__ */ Vue.defineVaporComponent({
-  ...{
-    name: "TabBar",
-    __reserved: true,
-    compatConfig: { MODE: 3 }
-  },
-  __name: "tabBar",
-  setup(__props) {
-    const hasMidButton = __UNI_FEATURE_TABBAR_MIDBUTTON__;
-    const _middleButton = {
-      width: "50px",
-      height: "50px",
-      iconWidth: "24px"
-    };
+const BLUR_EFFECT_COLORS = {
+  dark: BLUR_EFFECT_COLOR_DARK,
+  light: BLUR_EFFECT_COLOR_LIGHT,
+  extralight: BLUR_EFFECT_COLOR_LIGHT
+};
+const BORDER_COLORS = {
+  white: "rgba(255, 255, 255, 0.33)",
+  black: "rgba(0, 0, 0, 0.33)"
+};
+const TabBar = /* @__PURE__ */ defineSystemComponent({
+  name: "TabBar",
+  setup() {
     const visibleList = Vue.ref([]);
     const tabBar = useTabBar();
     useVisibleList(tabBar, visibleList);
     useTabBarCssVar(tabBar);
     const onSwitchTab = useSwitchTab(vueRouter.useRoute(), tabBar, visibleList);
     const { style, borderStyle, placeholderStyle } = useTabBarStyle(tabBar);
-    function useTabBarCssVar(tabBar2) {
-      Vue.watch(
-        () => tabBar2.shown,
-        (value) => {
-          updatePageCssVar({
-            "--window-bottom": normalizeWindowBottom(
-              value ? parseInt(tabBar2.height) : 0
-            )
-          });
-        }
-      );
-    }
-    function useVisibleList(tabBar2, visibleList2) {
-      const internalMidButton = Vue.ref(
-        shared.extend({ type: "midButton" }, tabBar2.midButton)
-      );
-      function setVisibleList() {
-        let tempList = [];
-        tempList = tabBar2.list.filter((item) => item.visible !== false);
-        if (hasMidButton && tabBar2.midButton) {
-          internalMidButton.value = shared.extend(
-            {},
-            _middleButton,
-            internalMidButton.value,
-            tabBar2.midButton
-          );
-          tempList = tempList.filter((item) => !isMidButton(item));
-          if (tempList.length % 2 === 0) {
-            tempList.splice(
-              Math.floor(tempList.length / 2),
-              0,
-              internalMidButton.value
-            );
-          }
-        }
-        visibleList2.value = tempList;
-      }
-      Vue.watchEffect(setVisibleList);
-    }
-    function useSwitchTab(route, tabBar2, visibleList2) {
-      Vue.watchEffect(() => {
-        const meta = route.meta;
-        if (meta.isTabBar) {
-          const pagePath = meta.route;
-          const index2 = visibleList2.value.findIndex(
-            (item) => item.pagePath === pagePath
-          );
-          tabBar2.selectedIndex = index2;
-        }
-      });
-      return (tabBarItem, index2) => {
-        const { type } = tabBarItem;
-        if (hasMidButton && type === "midButton") {
-          return UniServiceJSBridge.invokeOnCallback(
-            API_ON_TAB_BAR_MID_BUTTON_TAP
-          );
-        }
-        const { pagePath, text } = tabBarItem;
-        let url = uniShared.addLeadingSlash(pagePath);
-        if (url === __uniRoutes[0].alias) {
-          url = "/";
-        }
-        if (route.path !== url) {
-          uni.switchTab({ from: "tabBar", url, tabBarText: text });
-        } else {
-          invokeHook("onTabItemTap", {
-            index: index2,
-            text,
-            pagePath
-          });
-        }
-      };
-    }
-    const BLUR_EFFECT_COLORS = {
-      dark: BLUR_EFFECT_COLOR_DARK,
-      light: BLUR_EFFECT_COLOR_LIGHT,
-      extralight: BLUR_EFFECT_COLOR_LIGHT
-    };
-    const BORDER_COLORS = {
-      white: "rgba(255, 255, 255, 0.33)",
-      black: "rgba(0, 0, 0, 0.33)"
-    };
-    function useTabBarStyle(tabBar2) {
-      const style2 = Vue.computed(() => {
-        let backgroundColor = tabBar2.backgroundColor;
-        const blurEffect = tabBar2.blurEffect;
-        if (!backgroundColor) {
-          if (blurEffect && blurEffect !== "none") {
-            backgroundColor = BLUR_EFFECT_COLORS[blurEffect];
-          }
-        }
-        return {
-          backgroundColor: backgroundColor || DEFAULT_BG_COLOR,
-          backdropFilter: blurEffect !== "none" ? "blur(10px)" : blurEffect
-        };
-      });
-      const borderStyle2 = Vue.computed(() => {
-        const { borderStyle: borderStyle3, borderColor } = tabBar2;
-        if (borderColor && shared.isString(borderColor)) {
-          return {
-            backgroundColor: borderColor
-          };
-        }
-        return {
-          backgroundColor: BORDER_COLORS[borderStyle3] || BORDER_COLORS["black"]
-        };
-      });
-      const placeholderStyle2 = Vue.computed(() => {
-        return {
-          height: tabBar2.height
-        };
-      });
-      return {
-        style: style2,
-        borderStyle: borderStyle2,
-        placeholderStyle: placeholderStyle2
-      };
-    }
-    function isMidButton(item) {
-      return item.type === "midButton";
-    }
-    function isRenderedMidButton(item) {
-      return hasMidButton && isMidButton(item);
-    }
-    function getMidButton(item) {
-      return item;
-    }
-    function getItemStyle(item) {
-      if (!isRenderedMidButton(item)) {
-        return;
-      }
-      return {
-        flex: "0 0 " + item.width,
-        position: "relative"
-      };
-    }
-    function getMidButtonStyle(item) {
-      const { width, height, backgroundImage } = getMidButton(item);
-      return {
-        width,
-        height,
-        backgroundImage: backgroundImage ? "url('" + getRealPath(backgroundImage) + "')" : "none"
-      };
-    }
     function isSelected(index2) {
       return tabBar.selectedIndex === index2;
     }
@@ -4584,11 +3709,11 @@ const _sfc_main$w = /* @__PURE__ */ Vue.defineVaporComponent({
       }
       return isSelected(index2) ? item.iconfont.selectedColor || item.iconfont.color : item.iconfont.color;
     }
-    function getIconClass(item) {
-      return "uni-tabbar__icon" + (item.text ? " uni-tabbar__icon__diff" : "");
-    }
     function getIconStyle() {
-      return { width: tabBar.iconWidth, height: tabBar.iconWidth };
+      return {
+        width: tabBar.iconWidth,
+        height: tabBar.iconWidth
+      };
     }
     function getIconfontStyle(item, index2) {
       var _a;
@@ -4605,623 +3730,625 @@ const _sfc_main$w = /* @__PURE__ */ Vue.defineVaporComponent({
         marginTop: !item.iconPath ? "inherit" : tabBar.spacing
       };
     }
-    const n31 = t7$1();
-    const n29 = Vue.child(n31);
-    const n0 = Vue.child(n29);
-    const n30 = Vue.next(n29);
-    Vue.renderEffect(() => {
-      Vue.setClass(n31, "uni-tabbar-" + Vue.unref(tabBar).position);
-      Vue.setStyle(n29, Vue.unref(style));
-      Vue.setStyle(n0, Vue.unref(borderStyle));
-    });
-    Vue.setInsertionState(n29, 1);
-    Vue.createFor(
-      () => visibleList.value,
-      (_for_item0, _for_key0) => {
-        const n28 = t6$1();
-        const n27 = Vue.child(n28);
-        const n26 = Vue.next(n27);
-        Vue.renderEffect(() => Vue.setStyle(n28, getItemStyle(_for_item0.value)));
-        Vue.setInsertionState(n28, n27);
-        Vue.createIf(() => isRenderedMidButton(_for_item0.value), () => {
-          const n8 = t1$d();
-          Vue.renderEffect(() => Vue.setStyle(n8, getMidButtonStyle(_for_item0.value)));
-          Vue.setInsertionState(n8);
-          Vue.createIf(() => getIconPath(_for_item0.value, _for_key0.value), () => {
-            const n7 = t0$w();
-            Vue.renderEffect(() => {
-              Vue.setStyle(n7, {
-                width: getMidButton(_for_item0.value).iconWidth,
-                height: getMidButton(_for_item0.value).iconWidth
-              });
-              Vue.setProp(n7, "src", Vue.unref(getRealPath)(getIconPath(_for_item0.value, _for_key0.value)));
+    return () => (() => {
+      const _n4 = Vue.createPlainElement("uni-tabbar", { class: () => "uni-tabbar-" + tabBar.position }, () => {
+        const _n2 = _t0$d();
+        const _n0 = Vue.child(_n2);
+        const _n1 = Vue.next(_n0, true);
+        const _n3 = _t1$5();
+        setNodes(_n1, () => Vue.createFor(() => visibleList.value, (item, index2) => (() => {
+          const _n02 = _t7$1();
+          const _n12 = Vue.child(_n02, true);
+          const _n29 = Vue.next(_n12);
+          Vue.on(_n02, "click", ($event) => onSwitchTab(item.value, index2.value));
+          setNodes(_n12, () => __UNI_FEATURE_TABBAR_MIDBUTTON__ && (() => {
+            const _n03 = Vue.createIf(() => isMidButton(item.value), () => {
+              const _n7 = _t8$1();
+              Vue.renderEffect(() => Vue.setStyle(_n7, getMidButtonStyle(item.value)));
+              Vue.setInsertionState(_n7);
+              Vue.createIf(() => getIconPath(item.value, index2.value), () => {
+                const _n42 = _t4$3();
+                Vue.renderEffect(() => {
+                  Vue.setStyle(_n42, {
+                    width: getMidButton(item.value).iconWidth,
+                    height: getMidButton(item.value).iconWidth
+                  });
+                  Vue.setProp(_n42, "src", getRealPath(getIconPath(item.value, index2.value)));
+                });
+                return _n42;
+              }, () => {
+                const _n6 = createNodes(null);
+                return _n6;
+              }, 265);
+              return _n7;
             });
-            return n7;
-          });
-          return n8;
-        });
-        Vue.renderEffect(() => Vue.setStyle(n26, { height: Vue.unref(tabBar).height }));
-        Vue.setInsertionState(n26);
-        Vue.createIf(
-          () => getIconfontText(_for_item0.value, _for_key0.value),
-          () => {
-            const n14 = t3$4();
-            Vue.renderEffect(() => {
-              Vue.setClass(n14, getIconClass(_for_item0.value));
-              Vue.setStyle(n14, getIconStyle());
-            });
-            Vue.setInsertionState(n14);
-            Vue.createIf(() => _for_item0.value.type !== "midButton", () => {
-              const n13 = t2$4();
-              const x13 = Vue.txt(n13);
-              Vue.renderEffect(() => {
-                const _item = _for_item0.value;
-                const _index = _for_key0.value;
-                Vue.setStyle(n13, getIconfontStyle(_item, _index));
-                Vue.setText(x13, Vue.toDisplayString(getIconfontText(_item, _index)));
-              });
-              return n13;
-            });
-            return n14;
-          },
-          () => Vue.createIf(() => getIconPath(_for_item0.value, _for_key0.value), () => {
-            const n19 = t3$4();
-            Vue.renderEffect(() => {
-              Vue.setClass(n19, getIconClass(_for_item0.value));
-              Vue.setStyle(n19, getIconStyle());
-            });
-            Vue.setInsertionState(n19);
-            Vue.createIf(() => _for_item0.value.type !== "midButton", () => {
-              const n18 = t0$w();
-              Vue.renderEffect(() => Vue.setProp(n18, "src", Vue.unref(getRealPath)(getIconPath(_for_item0.value, _for_key0.value))));
-              return n18;
-            });
-            return n19;
-          }),
-          1037
-          /* TRUE_SINGLE_ROOT, FALSE_ELSE_IF, KEYED_INDEX_3 */
-        );
-        Vue.setInsertionState(n26, 1);
-        Vue.createIf(() => _for_item0.value.text, () => {
-          const n22 = t4$2();
-          const x22 = Vue.txt(n22);
+            return _n03;
+          })());
           Vue.renderEffect(() => {
-            const _item = _for_item0.value;
-            Vue.setStyle(n22, getLabelStyle(_item, _for_key0.value));
-            Vue.setText(x22, Vue.toDisplayString(_item.text));
+            Vue.setStyle(_n02, getItemStyle(item.value));
+            Vue.setStyle(_n29, { height: tabBar.height });
           });
-          return n22;
+          Vue.setInsertionState(_n29);
+          Vue.createIf(() => getIconfontText(item.value, index2.value), () => {
+            const _n9 = _t3$3();
+            Vue.renderEffect(() => {
+              Vue.setClass(_n9, getIconClass(item.value));
+              Vue.setStyle(_n9, getIconStyle());
+            });
+            Vue.setInsertionState(_n9);
+            Vue.createIf(() => item.value.type !== "midButton", () => {
+              const _n6 = _t2$3();
+              const _x6 = Vue.txt(_n6);
+              setNodes(_x6, () => getIconfontText(item.value, index2.value));
+              Vue.renderEffect(() => Vue.setStyle(_n6, getIconfontStyle(item.value, index2.value)));
+              return _n6;
+            }, () => {
+              const _n8 = createNodes(null);
+              return _n8;
+            }, 265);
+            return _n9;
+          }, () => Vue.createIf(() => getIconPath(item.value, index2.value), () => {
+            const _n16 = _t3$3();
+            Vue.renderEffect(() => {
+              Vue.setClass(_n16, getIconClass(item.value));
+              Vue.setStyle(_n16, getIconStyle());
+            });
+            Vue.setInsertionState(_n16);
+            Vue.createIf(() => item.value.type !== "midButton", () => {
+              const _n13 = _t4$3();
+              Vue.renderEffect(() => Vue.setProp(_n13, "src", getRealPath(getIconPath(item.value, index2.value))));
+              return _n13;
+            }, () => {
+              const _n15 = createNodes(null);
+              return _n15;
+            }, 777);
+            return _n16;
+          }, () => {
+            const _n18 = createNodes(null);
+            return _n18;
+          }, 1025), 517);
+          Vue.setInsertionState(_n29, 1);
+          Vue.createIf(() => item.value.text, () => {
+            const _n21 = _t5$1();
+            const _x21 = Vue.txt(_n21);
+            setNodes(_x21, () => item.value.text);
+            Vue.renderEffect(() => Vue.setStyle(_n21, getLabelStyle(item.value, index2.value)));
+            return _n21;
+          }, () => {
+            const _n23 = createNodes(null);
+            return _n23;
+          }, 1289);
+          Vue.setInsertionState(_n29, 2);
+          Vue.createIf(() => item.value.redDot, () => {
+            const _n26 = _t6$1();
+            const _x26 = Vue.txt(_n26);
+            setNodes(_x26, () => item.value.badge);
+            Vue.renderEffect(() => Vue.setClass(_n26, ["uni-tabbar__reddot", item.value.badge ? "uni-tabbar__badge" : ""]));
+            return _n26;
+          }, () => {
+            const _n28 = createNodes(null);
+            return _n28;
+          }, 1545);
+          return _n02;
+        })(), (item, index2) => isRenderedMidButton(item) ? "midButton" : index2, 8));
+        Vue.renderEffect(() => {
+          Vue.setStyle(_n2, style.value);
+          Vue.setStyle(_n0, borderStyle.value);
+          Vue.setStyle(_n3, placeholderStyle.value);
         });
-        Vue.setInsertionState(n26, 2);
-        Vue.createIf(() => _for_item0.value.redDot, () => {
-          const n25 = t5$2();
-          const x25 = Vue.txt(n25);
-          Vue.renderEffect(() => {
-            const _item_badge = _for_item0.value.badge;
-            Vue.setClass(n25, [
-              "uni-tabbar__reddot",
-              _item_badge ? "uni-tabbar__badge" : ""
-            ]);
-            Vue.setText(x25, Vue.toDisplayString(_item_badge));
-          });
-          return n25;
-        });
-        Vue.on(n28, "click", () => Vue.unref(onSwitchTab)(_for_item0.value, _for_key0.value));
-        return n28;
-      },
-      (item, index2) => isRenderedMidButton(item) ? "midButton" : index2,
-      8
-      /* IS_SINGLE_NODE */
-    );
-    Vue.renderEffect(() => Vue.setStyle(n30, Vue.unref(placeholderStyle)));
-    return n31;
+        return [_n2, _n3];
+      }, true);
+      return _n4;
+    })();
   }
 });
-const t0$v = Vue.template("<uni-top-window><div class=uni-top-window></div><div class=uni-top-window--placeholder>");
-const t1$c = Vue.template("<div class=uni-mask>");
-const t2$3 = Vue.template("<uni-left-window><!><div class=uni-left-window>");
-const t3$3 = Vue.template("<uni-right-window><!><div class=uni-right-window>");
-const t4$1 = Vue.template("<uni-layout><!><uni-content><uni-main></uni-main>");
-const t5$1 = Vue.template("<uni-app>", 1);
-const _sfc_main$v = /* @__PURE__ */ Vue.defineVaporComponent({
-  ...{
-    name: "Layout",
-    __reserved: true,
-    compatConfig: { MODE: 3 }
-  },
-  __name: "index-vapor",
-  setup(__props) {
-    const hasPages = __UNI_FEATURE_PAGES__;
-    const hasResponsive = __UNI_FEATURE_RESPONSIVE__;
-    const hasTopWindow = __UNI_FEATURE_TOPWINDOW__;
-    const hasLeftWindow = __UNI_FEATURE_LEFTWINDOW__;
-    const hasRightWindow = __UNI_FEATURE_RIGHTWINDOW__;
-    const hasTabBar = __UNI_FEATURE_TABBAR__;
+function useTabBarCssVar(tabBar) {
+  Vue.watch(() => tabBar.shown, (value) => {
+    updatePageCssVar({ "--window-bottom": normalizeWindowBottom(value ? parseInt(tabBar.height) : 0) });
+  });
+}
+function useVisibleList(tabBar, visibleList) {
+  const internalMidButton = __UNI_FEATURE_TABBAR_MIDBUTTON__ ? Vue.ref(shared.extend({ type: "midButton" }, tabBar.midButton)) : void 0;
+  function setVisibleList() {
+    let tempList = [];
+    tempList = tabBar.list.filter((item) => item.visible !== false);
+    if (__UNI_FEATURE_TABBAR_MIDBUTTON__ && tabBar.midButton) {
+      internalMidButton.value = shared.extend({}, _middleButton, internalMidButton.value, tabBar.midButton);
+      tempList = tempList.filter((item) => !isMidButton(item));
+      if (tempList.length % 2 === 0) {
+        tempList.splice(Math.floor(tempList.length / 2), 0, internalMidButton.value);
+      }
+    }
+    visibleList.value = tempList;
+  }
+  Vue.watchEffect(setVisibleList);
+}
+function useSwitchTab(route, tabBar, visibleList) {
+  Vue.watchEffect(() => {
+    const meta = route.meta;
+    if (meta.isTabBar) {
+      const pagePath = meta.route;
+      const index2 = visibleList.value.findIndex((item) => item.pagePath === pagePath);
+      tabBar.selectedIndex = index2;
+    }
+  });
+  return (tabBarItem, index2) => {
+    const { type } = tabBarItem;
+    if (__UNI_FEATURE_TABBAR_MIDBUTTON__ && type === "midButton") {
+      return UniServiceJSBridge.invokeOnCallback(API_ON_TAB_BAR_MID_BUTTON_TAP);
+    }
+    const { pagePath, text } = tabBarItem;
+    let url = uniShared.addLeadingSlash(pagePath);
+    if (url === __uniRoutes[0].alias) {
+      url = "/";
+    }
+    if (route.path !== url) {
+      uni.switchTab({
+        from: "tabBar",
+        url,
+        tabBarText: text
+      });
+    } else {
+      invokeHook("onTabItemTap", {
+        index: index2,
+        text,
+        pagePath
+      });
+    }
+  };
+}
+function useTabBarStyle(tabBar) {
+  const style = Vue.computed(() => {
+    let backgroundColor = tabBar.backgroundColor;
+    const blurEffect = tabBar.blurEffect;
+    if (!backgroundColor) {
+      if (blurEffect && blurEffect !== "none") {
+        backgroundColor = BLUR_EFFECT_COLORS[blurEffect];
+      }
+    }
+    return {
+      backgroundColor: backgroundColor || DEFAULT_BG_COLOR,
+      backdropFilter: blurEffect !== "none" ? "blur(10px)" : blurEffect
+    };
+  });
+  const borderStyle = Vue.computed(() => {
+    const { borderStyle: borderStyle2, borderColor } = tabBar;
+    if (borderColor && shared.isString(borderColor)) {
+      return { backgroundColor: borderColor };
+    }
+    return {
+      // 主题解析后的 rgba 可直接使用，未解析的变量仍按原有规则回退。
+      backgroundColor: BORDER_COLORS[borderStyle2] || (shared.isString(borderStyle2) && borderStyle2.startsWith("rgba(") ? borderStyle2 : BORDER_COLORS["black"])
+    };
+  });
+  const placeholderStyle = Vue.computed(() => {
+    return { height: tabBar.height };
+  });
+  return {
+    style,
+    borderStyle,
+    placeholderStyle
+  };
+}
+function isMidButton(item) {
+  return item.type === "midButton";
+}
+function isRenderedMidButton(item) {
+  return __UNI_FEATURE_TABBAR_MIDBUTTON__ && isMidButton(item);
+}
+function getMidButton(item) {
+  return item;
+}
+function getItemStyle(item) {
+  if (!isRenderedMidButton(item)) {
+    return;
+  }
+  return {
+    flex: "0 0 " + item.width,
+    position: "relative"
+  };
+}
+function getMidButtonStyle(item) {
+  const { width, height, backgroundImage } = getMidButton(item);
+  return {
+    width,
+    height,
+    backgroundImage: backgroundImage ? "url('" + getRealPath(backgroundImage) + "')" : "none"
+  };
+}
+function getIconClass(item) {
+  return "uni-tabbar__icon" + (item.text ? " uni-tabbar__icon__diff" : "");
+}
+const _t0$c = Vue.template("<div class=uni-top-window></div>");
+const _t1$4 = Vue.template("<div class=uni-top-window--placeholder>");
+const _t2$2 = Vue.template("<div class=uni-mask>");
+const _t3$2 = Vue.template("<div class=uni-left-window>");
+const _t4$2 = Vue.template("<div class=uni-right-window>");
+const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
+  name: "Layout",
+  setup() {
     const rootRef = Vue.ref(null);
-    const firstPageComponent = !hasPages && __uniRoutes[0].component;
-    const keepAliveRoute = hasPages ? useKeepAliveRoute() : void 0;
+    const FirstPageComponent = !__UNI_FEATURE_PAGES__ && __uniRoutes[0].component;
+    const keepAliveRoute = __UNI_FEATURE_PAGES__ ? useKeepAliveRoute() : void 0;
     const routeKey = keepAliveRoute == null ? void 0 : keepAliveRoute.routeKey;
     const isTabBar = keepAliveRoute == null ? void 0 : keepAliveRoute.isTabBar;
     const routeCache2 = keepAliveRoute == null ? void 0 : keepAliveRoute.routeCache;
-    const route = hasPages ? vueRouter.useRoute() : void 0;
+    const route = __UNI_FEATURE_PAGES__ ? vueRouter.useRoute() : void 0;
     const { layoutState, windowState } = useState();
     useMaxWidth(layoutState, rootRef);
-    const topWindow = hasTopWindow && useTopWindow(layoutState);
-    const leftWindow = hasLeftWindow && useLeftWindow(layoutState);
-    const rightWindow = hasRightWindow && useRightWindow(layoutState);
+    const topWindow = __UNI_FEATURE_TOPWINDOW__ && useTopWindow(layoutState);
+    const leftWindow = __UNI_FEATURE_LEFTWINDOW__ && useLeftWindow(layoutState);
+    const rightWindow = __UNI_FEATURE_RIGHTWINDOW__ && useRightWindow(layoutState);
     const TopWindow = topWindow && topWindow.component;
     const LeftWindow = leftWindow && leftWindow.component;
     const RightWindow = rightWindow && rightWindow.component;
     const topWindowRef = topWindow && topWindow.windowRef;
     const leftWindowRef = leftWindow && leftWindow.windowRef;
     const rightWindowRef = rightWindow && rightWindow.windowRef;
-    const showTabBar = hasTabBar && useShowTabBar();
+    const showTabBar = __UNI_FEATURE_TABBAR__ && useShowTabBar();
     const clazz = useAppClass(showTabBar);
-    function useAppClass(showTabBar2) {
-      const showMaxWidth = Vue.ref(false);
-      return Vue.computed(() => {
-        return {
-          "uni-app--showtabbar": showTabBar2 && showTabBar2.value,
-          "uni-app--maxwidth": showMaxWidth.value
-        };
-      });
+    function renderPage() {
+      if (__UNI_FEATURE_PAGES__) {
+        return (() => {
+          const _n0 = Vue.createIf(() => route == null ? void 0 : route.meta.route, () => {
+            const _n2 = createComponent(vueRouter.VaporRouterView, { type: () => Vue.unref(isTabBar) ? "tabBar" : "" }, (slotProps) => (() => {
+              const _n02 = createComponent(Vue.VaporKeepAlive, {
+                "match-by": "key",
+                cache: () => Vue.unref(routeCache2)
+              }, () => Vue.createDynamicComponent(() => slotProps.Component, null, null, 5, () => Vue.unref(routeKey)), true);
+              return _n02;
+            })(), true);
+            return _n2;
+          });
+          return _n0;
+        })();
+      }
+      return (() => {
+        const _n0 = createComponent(FirstPageComponent, null, null, true);
+        return _n0;
+      })();
     }
-    function initMediaQuery(minWidth, callback) {
-      {
-        return false;
+    function renderTabBar() {
+      if (__UNI_FEATURE_TABBAR__) {
+        return (() => {
+          const _n0 = createComponent(TabBar, null, null, true);
+          Vue.applyVShow(_n0, () => Vue.unref(showTabBar));
+          return _n0;
+        })();
       }
     }
-    function useMaxWidth(layoutState2, rootRef2) {
-      const route2 = usePageRoute();
-      function checkMaxWidth() {
-        const windowWidth = document.body.clientWidth;
-        const pages = getCurrentBasePages();
-        let meta = {};
-        if (pages.length > 0) {
-          const curPage = pages[pages.length - 1];
-          meta = getPage$BasePage(curPage).meta;
-        } else {
-          const routeOptions = getRouteOptions(route2.path, true);
-          if (routeOptions) {
-            meta = routeOptions.meta;
-          }
-        }
-        const maxWidth = parseInt(
-          String(
-            (shared.hasOwn(meta, "maxWidth") ? meta.maxWidth : __uniConfig.globalStyle.maxWidth) || Number.MAX_SAFE_INTEGER
-          )
-        );
-        let showMaxWidth = false;
-        if (windowWidth > maxWidth) {
-          showMaxWidth = true;
-        } else {
-          showMaxWidth = false;
-        }
-        if (showMaxWidth && maxWidth) {
-          layoutState2.marginWidth = (windowWidth - maxWidth) / 2;
-          Vue.nextTick(() => {
-            const rootEl = rootRef2.value;
-            if (rootEl) {
-              rootEl.setAttribute(
-                "style",
-                "max-width:" + maxWidth + "px;margin:0 auto;"
-              );
-            }
+    function renderLayout() {
+      if (__UNI_FEATURE_RESPONSIVE__) {
+        return (() => {
+          const _n0 = createNodes(() => __UNI_FEATURE_TOPWINDOW__ && TopWindow && (() => {
+            const _setTemplateRef = Vue.createTemplateRefSetter();
+            const _n02 = Vue.createPlainElement("uni-top-window", null, () => {
+              const _n2 = _t0$c();
+              Vue.renderEffect(() => Vue.setStyle(_n2, layoutState.topWindowStyle));
+              Vue.setInsertionState(_n2);
+              const _n1 = createComponent(TopWindow, {
+                "navigation-bar-title-text": () => layoutState.navigationBarTitleText,
+                $: [() => windowState.value]
+              });
+              const _n3 = _t1$4();
+              Vue.renderEffect(() => {
+                _setTemplateRef(_n1, topWindowRef);
+                Vue.setStyle(_n3, { height: layoutState.topWindowHeight + "px" });
+              });
+              return [_n2, _n3];
+            }, true);
+            Vue.applyVShow(_n02, () => layoutState.showTopWindow || layoutState.apiShowTopWindow);
+            return _n02;
+          })());
+          const _n6 = Vue.createPlainElement("uni-content", null, () => {
+            const _n3 = Vue.createPlainElement("uni-main", null, Vue.extend(() => {
+              const _n1 = createNodes(() => renderPage(), () => renderTabBar());
+              return _n1;
+            }, { _: 1 }));
+            const _n4 = createNodes(() => __UNI_FEATURE_LEFTWINDOW__ && LeftWindow && (() => {
+              const _setTemplateRef = Vue.createTemplateRefSetter();
+              const _n02 = Vue.createPlainElement("uni-left-window", {
+                "data-show": () => layoutState.apiShowLeftWindow || void 0,
+                style: () => layoutState.leftWindowStyle
+              }, () => {
+                const _n1 = Vue.createIf(() => layoutState.apiShowLeftWindow, () => {
+                  const _n32 = _t2$2();
+                  Vue.on(_n32, "click", () => layoutState.apiShowLeftWindow = false);
+                  return _n32;
+                }, () => {
+                  const _n5 = createNodes(null);
+                  return _n5;
+                }, 265);
+                const _n7 = _t3$2();
+                Vue.setInsertionState(_n7);
+                const _n62 = createComponent(LeftWindow, { $: [() => windowState.value] });
+                Vue.renderEffect(() => _setTemplateRef(_n62, leftWindowRef));
+                return [_n1, _n7];
+              }, true);
+              Vue.applyVShow(_n02, () => layoutState.showLeftWindow || layoutState.apiShowLeftWindow);
+              return _n02;
+            })(), () => __UNI_FEATURE_RIGHTWINDOW__ && RightWindow && (() => {
+              const _setTemplateRef = Vue.createTemplateRefSetter();
+              const _n02 = Vue.createPlainElement("uni-right-window", {
+                "data-show": () => layoutState.apiShowRightWindow || void 0,
+                style: () => layoutState.rightWindowStyle
+              }, () => {
+                const _n1 = Vue.createIf(() => layoutState.apiShowRightWindow, () => {
+                  const _n32 = _t2$2();
+                  Vue.on(_n32, "click", () => layoutState.apiShowRightWindow = false);
+                  return _n32;
+                }, () => {
+                  const _n5 = createNodes(null);
+                  return _n5;
+                }, 265);
+                const _n7 = _t4$2();
+                Vue.setInsertionState(_n7);
+                const _n62 = createComponent(RightWindow, { $: [() => windowState.value] });
+                Vue.renderEffect(() => _setTemplateRef(_n62, rightWindowRef));
+                return [_n1, _n7];
+              }, true);
+              Vue.applyVShow(_n02, () => layoutState.showRightWindow || layoutState.apiShowRightWindow);
+              return _n02;
+            })());
+            return [_n3, _n4];
           });
-        } else {
-          layoutState2.marginWidth = 0;
-          Vue.nextTick(() => {
-            const rootEl = rootRef2.value;
-            if (rootEl) {
-              rootEl.removeAttribute("style");
-            }
-          });
-        }
+          return [_n0, _n6];
+        })();
       }
-      Vue.watch([() => route2.path], checkMaxWidth);
+      return (() => {
+        const _n0 = createNodes(() => renderPage(), () => renderTabBar());
+        return _n0;
+      })();
     }
-    function useState() {
-      const route2 = usePageRoute();
-      if (!hasResponsive) {
-        const layoutState3 = Vue.reactive({
-          marginWidth: 0,
-          leftWindowWidth: 0,
-          rightWindowWidth: 0
-        });
-        Vue.watch(
-          () => layoutState3.marginWidth,
-          (value) => updateCssVar({ "--window-margin": value + "px" })
-        );
-        Vue.watch(
-          () => layoutState3.leftWindowWidth + layoutState3.marginWidth,
-          (value) => {
-            updateCssVar({ "--window-left": value + "px" });
-          }
-        );
-        Vue.watch(
-          () => layoutState3.rightWindowWidth + layoutState3.marginWidth,
-          (value) => {
-            updateCssVar({ "--window-right": value + "px" });
-          }
-        );
-        return {
-          layoutState: layoutState3,
-          windowState: Vue.computed(() => ({}))
-        };
-      }
-      const topWindowMediaQuery = Vue.ref(false);
-      const leftWindowMediaQuery = Vue.ref(false);
-      const rightWindowMediaQuery = Vue.ref(false);
-      const showTopWindow = Vue.computed(
-        () => hasTopWindow && route2.meta.topWindow !== false && topWindowMediaQuery.value
-      );
-      const showLeftWindow = Vue.computed(
-        () => hasLeftWindow && route2.meta.leftWindow !== false && leftWindowMediaQuery.value
-      );
-      const showRightWindow = Vue.computed(
-        () => hasRightWindow && route2.meta.rightWindow !== false && rightWindowMediaQuery.value
-      );
-      const layoutState2 = Vue.reactive({
-        topWindowMediaQuery,
-        showTopWindow,
-        apiShowTopWindow: false,
-        leftWindowMediaQuery,
-        showLeftWindow,
-        apiShowLeftWindow: false,
-        rightWindowMediaQuery,
-        showRightWindow,
-        apiShowRightWindow: false,
-        topWindowHeight: 0,
-        marginWidth: 0,
-        leftWindowWidth: 0,
-        rightWindowWidth: 0,
-        navigationBarTitleText: "",
-        topWindowStyle: {},
-        leftWindowStyle: {},
-        rightWindowStyle: {}
-      });
-      const props2 = [
-        "topWindow",
-        "leftWindow",
-        "rightWindow"
-      ];
-      props2.forEach((prop) => {
-        var _a;
-        const matchMedia = (_a = __uniConfig[prop]) == null ? void 0 : _a.matchMedia;
-        if (matchMedia && shared.hasOwn(matchMedia, "minWidth")) {
-          matchMedia.minWidth;
-        }
-        const matches = initMediaQuery();
-        layoutState2[`${prop}MediaQuery`] = matches;
-      });
-      Vue.watch(
-        () => layoutState2.topWindowHeight,
-        (value) => updateCssVar({ "--top-window-height": value + "px" })
-      );
-      Vue.watch(
-        () => layoutState2.marginWidth,
-        (value) => updateCssVar({ "--window-margin": value + "px" })
-      );
-      Vue.watch(
-        () => layoutState2.leftWindowWidth + layoutState2.marginWidth,
-        (value) => {
-          updateCssVar({ "--window-left": value + "px" });
-        }
-      );
-      Vue.watch(
-        () => layoutState2.rightWindowWidth + layoutState2.marginWidth,
-        (value) => {
-          updateCssVar({ "--window-right": value + "px" });
-        }
-      );
-      UniServiceJSBridge.on(uniShared.ON_NAVIGATION_BAR_CHANGE, (navigationBar) => {
-        layoutState2.navigationBarTitleText = navigationBar.titleText;
-      });
-      const windowState2 = Vue.computed(() => ({
-        matchTopWindow: layoutState2.topWindowMediaQuery,
-        showTopWindow: layoutState2.showTopWindow || layoutState2.apiShowTopWindow,
-        matchLeftWindow: layoutState2.leftWindowMediaQuery,
-        showLeftWindow: layoutState2.showLeftWindow || layoutState2.apiShowLeftWindow,
-        matchRightWindow: layoutState2.rightWindowMediaQuery,
-        showRightWindow: layoutState2.showRightWindow || layoutState2.apiShowRightWindow
-      }));
-      return {
-        layoutState: layoutState2,
-        windowState: windowState2
-      };
-    }
-    function useShowTabBar() {
-      const route2 = usePageRoute();
-      const tabBar = useTabBar();
-      const showTabBar2 = Vue.computed(() => route2.meta.isTabBar && tabBar.shown);
-      return showTabBar2;
-    }
-    function useTopWindow(layoutState2) {
-      const { component, style } = __uniConfig.topWindow;
-      const windowRef = Vue.ref(null);
-      function updateWindow() {
-        const instance = windowRef.value;
-        if (!instance) {
-          return;
-        }
-        const el = instance.$el;
-        if (!el) {
-          return;
-        }
-        const uniTopWindowStyleEl = el.parentElement;
-        if (!uniTopWindowStyleEl) {
-          return;
-        }
-        const height = uniTopWindowStyleEl.getBoundingClientRect().height;
-        layoutState2.topWindowHeight = height;
-      }
-      Vue.watch(
-        () => windowRef.value,
-        () => {
-          updateWindow();
-        }
-      );
-      Vue.watch(
-        () => layoutState2.showTopWindow || layoutState2.apiShowTopWindow,
-        () => Vue.nextTick(updateWindow)
-      );
-      Vue.watch(
-        () => layoutState2.topWindowStyle,
-        () => Vue.nextTick(updateWindow)
-      );
-      layoutState2.topWindowStyle = style;
-      return {
-        component,
-        windowRef
-      };
-    }
-    function useLeftWindow(layoutState2) {
-      const { component, style } = __uniConfig.leftWindow;
-      const windowRef = Vue.ref(null);
-      function updateWindow() {
-        const instance = windowRef.value;
-        if (!instance) {
-          return;
-        }
-        const el = instance.$el;
-        if (!el) {
-          return;
-        }
-        const uniLeftWindowStyleEl = el.parentElement && el.parentElement.parentElement;
-        if (!uniLeftWindowStyleEl) {
-          return;
-        }
-        const width = uniLeftWindowStyleEl.getBoundingClientRect().width;
-        layoutState2.leftWindowWidth = width;
-      }
-      Vue.watch(
-        () => windowRef.value,
-        () => {
-          updateWindow();
-        }
-      );
-      Vue.watch(
-        () => layoutState2.showLeftWindow || layoutState2.apiShowLeftWindow,
-        () => Vue.nextTick(updateWindow)
-      );
-      Vue.watch(
-        () => layoutState2.leftWindowStyle,
-        () => Vue.nextTick(updateWindow)
-      );
-      layoutState2.leftWindowStyle = style;
-      return {
-        component,
-        windowRef
-      };
-    }
-    function useRightWindow(layoutState2) {
-      const { component, style } = __uniConfig.rightWindow;
-      const windowRef = Vue.ref(null);
-      function updateWindow() {
-        const instance = windowRef.value;
-        if (!instance) {
-          return;
-        }
-        const el = instance.$el;
-        if (!el) {
-          return;
-        }
-        const uniRightWindowStyleEl = el.parentElement && el.parentElement.parentElement;
-        if (!uniRightWindowStyleEl) {
-          return;
-        }
-        const width = uniRightWindowStyleEl.getBoundingClientRect().width;
-        layoutState2.rightWindowWidth = width;
-      }
-      Vue.watch(
-        () => windowRef.value,
-        () => {
-          updateWindow();
-        }
-      );
-      Vue.watch(
-        () => layoutState2.showRightWindow || layoutState2.apiShowRightWindow,
-        () => Vue.nextTick(updateWindow)
-      );
-      Vue.watch(
-        () => layoutState2.rightWindowStyle,
-        () => Vue.nextTick(updateWindow)
-      );
-      layoutState2.rightWindowStyle = style;
-      return {
-        component,
-        windowRef
-      };
-    }
-    const n49 = t5$1();
-    Vue.renderEffect(() => Vue.setClass(n49, Vue.unref(clazz)));
-    Vue.setInsertionState(n49);
-    Vue.createIf(
-      () => Vue.unref(hasResponsive),
-      () => {
-        const n36 = t4$1();
-        const n35 = Vue.child(n36);
-        const n34 = Vue.next(n35);
-        const n15 = Vue.child(n34);
-        Vue.renderEffect(() => {
-          const _layoutState = Vue.unref(layoutState);
-          Vue.setClassName(n36, (Vue.unref(hasTopWindow) && _layoutState.showTopWindow ? 1 : 0) | (Vue.unref(hasLeftWindow) && _layoutState.showLeftWindow ? 2 : 0) | (Vue.unref(hasRightWindow) && _layoutState.showRightWindow ? 4 : 0), [" uni-app--showtopwindow", " uni-app--showleftwindow", " uni-app--showrightwindow"]);
-        });
-        Vue.setInsertionState(n36, n35);
-        Vue.createIf(() => Vue.unref(hasTopWindow) && Vue.unref(TopWindow), () => {
-          const n7 = t0$v();
-          const n5 = Vue.child(n7);
-          const n6 = Vue.next(n5);
-          Vue.renderEffect(() => Vue.setStyle(n5, Vue.unref(layoutState).topWindowStyle));
-          Vue.setInsertionState(n5);
-          const n4 = Vue.withComponentId("7b5159a7", () => Vue.createDynamicComponent(() => Vue.unref(TopWindow), {
-            "navigation-bar-title-text": () => Vue.unref(layoutState).navigationBarTitleText,
-            $: [
-              () => Vue.unref(windowState)
-            ]
-          }));
-          Vue.setStaticTemplateRef(n4, topWindowRef, null, "topWindowRef");
-          Vue.applyVShow(n7, () => Vue.unref(layoutState).showTopWindow || Vue.unref(layoutState).apiShowTopWindow);
-          Vue.renderEffect(() => Vue.setStyle(n6, { height: Vue.unref(layoutState).topWindowHeight + "px" }));
-          return n7;
-        });
-        Vue.setInsertionState(n15);
-        Vue.createIf(
-          () => {
-            var _a;
-            return Vue.unref(hasPages) && ((_a = Vue.unref(route)) == null ? void 0 : _a.meta.route);
-          },
-          () => {
-            const n12 = Vue.withComponentId("2251cd94", () => Vue.createComponent(Vue.unref(vueRouter.VaporRouterView), { type: () => Vue.unref(isTabBar) ? "tabBar" : "" }, (_slotProps0) => {
-              const n11 = Vue.withComponentId("2251bf54", () => Vue.createComponent(
-                Vue.VaporKeepAlive,
-                {
-                  "match-by": "key",
-                  cache: () => Vue.unref(routeCache2)
-                },
-                Vue.extend(() => {
-                  const n10 = Vue.withComponentId("2251bdde", () => Vue.createDynamicComponent(() => _slotProps0.Component, null, null, 5, () => Vue.unref(routeKey)));
-                  return n10;
-                }, {
-                  _: 1
-                  /* NON_STABLE */
-                }),
-                2
-                /* SLOT */
-              ));
-              return n11;
-            }));
-            return n12;
-          },
-          () => Vue.createIf(() => !Vue.unref(hasPages), () => {
-            const n14 = Vue.withComponentId("2251b652", () => Vue.createDynamicComponent(() => Vue.unref(firstPageComponent)));
-            return n14;
-          }),
-          525
-          /* TRUE_SINGLE_ROOT, FALSE_ELSE_IF, KEYED_INDEX_1 */
-        );
-        Vue.setInsertionState(n34, 1);
-        Vue.createIf(() => Vue.unref(hasLeftWindow) && Vue.unref(LeftWindow), () => {
-          const n24 = t2$3();
-          const n23 = Vue.child(n24);
-          const n22 = Vue.next(n23);
-          Vue.renderEffect(() => {
-            const _layoutState = Vue.unref(layoutState);
-            Vue.setAttr(n24, "data-show", _layoutState.apiShowLeftWindow || void 0);
-            Vue.setStyle(n24, _layoutState.leftWindowStyle);
-          });
-          Vue.setInsertionState(n24, n23);
-          Vue.createIf(() => Vue.unref(layoutState).apiShowLeftWindow, () => {
-            const n20 = t1$c();
-            Vue.on(n20, "click", () => Vue.unref(layoutState).apiShowLeftWindow = false);
-            return n20;
-          });
-          Vue.setInsertionState(n22);
-          const n21 = Vue.withComponentId("2250de56", () => Vue.createDynamicComponent(() => Vue.unref(LeftWindow), { $: [
-            () => Vue.unref(windowState)
-          ] }));
-          Vue.setStaticTemplateRef(n21, leftWindowRef, null, "leftWindowRef");
-          Vue.applyVShow(n24, () => Vue.unref(layoutState).showLeftWindow || Vue.unref(layoutState).apiShowLeftWindow);
-          return n24;
-        });
-        Vue.setInsertionState(n34, 2);
-        Vue.createIf(() => Vue.unref(hasRightWindow) && Vue.unref(RightWindow), () => {
-          const n33 = t3$3();
-          const n32 = Vue.child(n33);
-          const n31 = Vue.next(n32);
-          Vue.renderEffect(() => {
-            const _layoutState = Vue.unref(layoutState);
-            Vue.setAttr(n33, "data-show", _layoutState.apiShowRightWindow || void 0);
-            Vue.setStyle(n33, _layoutState.rightWindowStyle);
-          });
-          Vue.setInsertionState(n33, n32);
-          Vue.createIf(() => Vue.unref(layoutState).apiShowRightWindow, () => {
-            const n29 = t1$c();
-            Vue.on(n29, "click", () => Vue.unref(layoutState).apiShowRightWindow = false);
-            return n29;
-          });
-          Vue.setInsertionState(n31);
-          const n30 = Vue.withComponentId("22500414", () => Vue.createDynamicComponent(() => Vue.unref(RightWindow), { $: [
-            () => Vue.unref(windowState)
-          ] }));
-          Vue.setStaticTemplateRef(n30, rightWindowRef, null, "rightWindowRef");
-          Vue.applyVShow(n33, () => Vue.unref(layoutState).showRightWindow || Vue.unref(layoutState).apiShowRightWindow);
-          return n33;
-        });
-        return n36;
-      },
-      () => {
-        const n38 = Vue.createIf(
-          () => {
-            var _a;
-            return Vue.unref(hasPages) && ((_a = Vue.unref(route)) == null ? void 0 : _a.meta.route);
-          },
-          () => {
-            const n42 = Vue.withComponentId("224ff418", () => Vue.createComponent(Vue.unref(vueRouter.VaporRouterView), { type: () => Vue.unref(isTabBar) ? "tabBar" : "" }, (_slotProps0) => {
-              const n41 = Vue.withComponentId("224fe654", () => Vue.createComponent(
-                Vue.VaporKeepAlive,
-                {
-                  "match-by": "key",
-                  cache: () => Vue.unref(routeCache2)
-                },
-                Vue.extend(() => {
-                  const n40 = Vue.withComponentId("224fe510", () => Vue.createDynamicComponent(() => _slotProps0.Component, null, null, 5, () => Vue.unref(routeKey)));
-                  return n40;
-                }, {
-                  _: 1
-                  /* NON_STABLE */
-                }),
-                2
-                /* SLOT */
-              ));
-              return n41;
-            }));
-            return n42;
-          },
-          () => Vue.createIf(() => !Vue.unref(hasPages), () => {
-            const n44 = Vue.withComponentId("224fdd9c", () => Vue.createDynamicComponent(() => Vue.unref(firstPageComponent)));
-            return n44;
-          }),
-          2317
-          /* TRUE_SINGLE_ROOT, FALSE_ELSE_IF, KEYED_INDEX_8 */
-        );
-        return n38;
-      },
-      2057
-      /* TRUE_SINGLE_ROOT, FALSE_MULTI_ROOT, KEYED_INDEX_7 */
-    );
-    Vue.setInsertionState(n49, 1);
-    Vue.createIf(() => Vue.unref(hasTabBar), () => {
-      const n48 = Vue.withComponentId("224fd694", () => Vue.createComponent(_sfc_main$w));
-      Vue.applyVShow(n48, () => Vue.unref(showTabBar));
-      return n48;
-    });
-    Vue.setStaticTemplateRef(n49, rootRef, null, "rootRef");
-    return n49;
+    return () => (() => {
+      const _setTemplateRef = Vue.createTemplateRefSetter();
+      const _n1 = Vue.createPlainElement("uni-app", { class: () => clazz.value }, Vue.extend(() => {
+        const _n0 = createNodes(() => renderLayout());
+        return _n0;
+      }, { _: 1 }), true);
+      Vue.renderEffect(() => _setTemplateRef(_n1, rootRef));
+      return _n1;
+    })();
   }
 });
-const t0$u = Vue.template("<div class=uni-async-loading><i class=uni-loading>", 3);
-const _sfc_main$u = /* @__PURE__ */ Vue.defineVaporComponent({
+function useAppClass(showTabBar) {
+  const showMaxWidth = Vue.ref(false);
+  return Vue.computed(() => {
+    return {
+      "uni-app--showtabbar": showTabBar && showTabBar.value,
+      "uni-app--tabbar-top": __UNI_FEATURE_TABBAR__ && useTabBar().position === "top",
+      "uni-app--maxwidth": showMaxWidth.value
+    };
+  });
+}
+function initMediaQuery(minWidth, callback) {
+  {
+    return false;
+  }
+}
+function useMaxWidth(layoutState, rootRef) {
+  const route = usePageRoute();
+  function checkMaxWidth() {
+    const windowWidth = document.body.clientWidth;
+    const pages = getCurrentBasePages();
+    let meta = {};
+    if (pages.length > 0) {
+      const curPage = pages[pages.length - 1];
+      meta = getPage$BasePage(curPage).meta;
+    } else {
+      const routeOptions = getRouteOptions(route.path, true);
+      if (routeOptions) {
+        meta = routeOptions.meta;
+      }
+    }
+    const maxWidth = parseInt(String((shared.hasOwn(meta, "maxWidth") ? meta.maxWidth : __uniConfig.globalStyle.maxWidth) || Number.MAX_SAFE_INTEGER));
+    let showMaxWidth = false;
+    if (windowWidth > maxWidth) {
+      showMaxWidth = true;
+    } else {
+      showMaxWidth = false;
+    }
+    if (showMaxWidth && maxWidth) {
+      layoutState.marginWidth = (windowWidth - maxWidth) / 2;
+      Vue.nextTick(() => {
+        const rootEl = rootRef.value;
+        if (rootEl) {
+          rootEl.setAttribute("style", "max-width:" + maxWidth + "px;margin:0 auto;");
+        }
+      });
+    } else {
+      layoutState.marginWidth = 0;
+      Vue.nextTick(() => {
+        const rootEl = rootRef.value;
+        if (rootEl) {
+          rootEl.removeAttribute("style");
+        }
+      });
+    }
+  }
+  Vue.watch([() => route.path], checkMaxWidth);
+}
+function useState() {
+  const route = usePageRoute();
+  if (!__UNI_FEATURE_RESPONSIVE__) {
+    const layoutState2 = Vue.reactive({
+      marginWidth: 0,
+      leftWindowWidth: 0,
+      rightWindowWidth: 0
+    });
+    Vue.watch(() => layoutState2.marginWidth, (value) => updateCssVar({ "--window-margin": value + "px" }));
+    Vue.watch(() => layoutState2.leftWindowWidth + layoutState2.marginWidth, (value) => {
+      updateCssVar({ "--window-left": value + "px" });
+    });
+    Vue.watch(() => layoutState2.rightWindowWidth + layoutState2.marginWidth, (value) => {
+      updateCssVar({ "--window-right": value + "px" });
+    });
+    return {
+      layoutState: layoutState2,
+      windowState: Vue.computed(() => ({}))
+    };
+  }
+  const topWindowMediaQuery = Vue.ref(false);
+  const leftWindowMediaQuery = Vue.ref(false);
+  const rightWindowMediaQuery = Vue.ref(false);
+  const showTopWindow = Vue.computed(() => __UNI_FEATURE_TOPWINDOW__ && route.meta.topWindow !== false && topWindowMediaQuery.value);
+  const showLeftWindow = Vue.computed(() => __UNI_FEATURE_LEFTWINDOW__ && route.meta.leftWindow !== false && leftWindowMediaQuery.value);
+  const showRightWindow = Vue.computed(() => __UNI_FEATURE_RIGHTWINDOW__ && route.meta.rightWindow !== false && rightWindowMediaQuery.value);
+  const layoutState = Vue.reactive({
+    topWindowMediaQuery,
+    showTopWindow,
+    apiShowTopWindow: false,
+    leftWindowMediaQuery,
+    showLeftWindow,
+    apiShowLeftWindow: false,
+    rightWindowMediaQuery,
+    showRightWindow,
+    apiShowRightWindow: false,
+    topWindowHeight: 0,
+    marginWidth: 0,
+    leftWindowWidth: 0,
+    rightWindowWidth: 0,
+    navigationBarTitleText: "",
+    topWindowStyle: {},
+    leftWindowStyle: {},
+    rightWindowStyle: {}
+  });
+  const props2 = [
+    "topWindow",
+    "leftWindow",
+    "rightWindow"
+  ];
+  props2.forEach((prop) => {
+    var _a;
+    const matchMedia = (_a = __uniConfig[prop]) == null ? void 0 : _a.matchMedia;
+    if (matchMedia && shared.hasOwn(matchMedia, "minWidth")) {
+      matchMedia.minWidth;
+    }
+    const matches = initMediaQuery();
+    layoutState[`${prop}MediaQuery`] = matches;
+  });
+  Vue.watch(() => layoutState.topWindowHeight, (value) => updateCssVar({ "--top-window-height": value + "px" }));
+  Vue.watch(() => layoutState.marginWidth, (value) => updateCssVar({ "--window-margin": value + "px" }));
+  Vue.watch(() => (layoutState.showLeftWindow && !layoutState.apiShowLeftWindow ? layoutState.leftWindowWidth : 0) + layoutState.marginWidth, (value) => {
+    updateCssVar({ "--window-left": value + "px" });
+  });
+  Vue.watch(() => (layoutState.showRightWindow && !layoutState.apiShowRightWindow ? layoutState.rightWindowWidth : 0) + layoutState.marginWidth, (value) => {
+    updateCssVar({ "--window-right": value + "px" });
+  });
+  UniServiceJSBridge.on(uniShared.ON_NAVIGATION_BAR_CHANGE, (navigationBar) => {
+    layoutState.navigationBarTitleText = navigationBar.titleText;
+  });
+  const windowState = Vue.computed(() => ({
+    matchTopWindow: layoutState.topWindowMediaQuery,
+    showTopWindow: layoutState.showTopWindow || layoutState.apiShowTopWindow,
+    matchLeftWindow: layoutState.leftWindowMediaQuery,
+    showLeftWindow: layoutState.showLeftWindow || layoutState.apiShowLeftWindow,
+    matchRightWindow: layoutState.rightWindowMediaQuery,
+    showRightWindow: layoutState.showRightWindow || layoutState.apiShowRightWindow
+  }));
+  return {
+    layoutState,
+    windowState
+  };
+}
+function useShowTabBar() {
+  const route = usePageRoute();
+  const tabBar = useTabBar();
+  const showTabBar = Vue.computed(() => route.meta.isTabBar && tabBar.shown);
+  return showTabBar;
+}
+function useTopWindow(layoutState) {
+  const { component, style } = __uniConfig.topWindow;
+  const windowRef = Vue.ref(null);
+  function updateWindow() {
+    const instance = windowRef.value;
+    if (!instance) {
+      return;
+    }
+    const el = instance.$el;
+    if (!el) {
+      return;
+    }
+    const uniTopWindowStyleEl = el.parentElement;
+    if (!uniTopWindowStyleEl) {
+      return;
+    }
+    const height = uniTopWindowStyleEl.getBoundingClientRect().height;
+    layoutState.topWindowHeight = height;
+  }
+  Vue.watch(() => windowRef.value, () => {
+    updateWindow();
+  });
+  Vue.watch(() => layoutState.showTopWindow || layoutState.apiShowTopWindow, () => Vue.nextTick(updateWindow));
+  Vue.watch(() => layoutState.topWindowStyle, () => Vue.nextTick(updateWindow));
+  layoutState.topWindowStyle = style;
+  return {
+    component,
+    windowRef
+  };
+}
+function useLeftWindow(layoutState) {
+  const { component, style } = __uniConfig.leftWindow;
+  const windowRef = Vue.ref(null);
+  function updateWindow() {
+    const instance = windowRef.value;
+    if (!instance) {
+      return;
+    }
+    const el = instance.$el;
+    if (!el) {
+      return;
+    }
+    const uniLeftWindowStyleEl = el.parentElement && el.parentElement.parentElement;
+    if (!uniLeftWindowStyleEl) {
+      return;
+    }
+    const width = uniLeftWindowStyleEl.getBoundingClientRect().width;
+    layoutState.leftWindowWidth = width;
+  }
+  Vue.watch(() => windowRef.value, () => {
+    updateWindow();
+  });
+  Vue.watch(() => layoutState.showLeftWindow || layoutState.apiShowLeftWindow, () => Vue.nextTick(updateWindow));
+  Vue.watch(() => layoutState.leftWindowStyle, () => Vue.nextTick(updateWindow));
+  layoutState.leftWindowStyle = style;
+  return {
+    component,
+    windowRef
+  };
+}
+function useRightWindow(layoutState) {
+  const { component, style } = __uniConfig.rightWindow;
+  const windowRef = Vue.ref(null);
+  function updateWindow() {
+    const instance = windowRef.value;
+    if (!instance) {
+      return;
+    }
+    const el = instance.$el;
+    if (!el) {
+      return;
+    }
+    const uniRightWindowStyleEl = el.parentElement && el.parentElement.parentElement;
+    if (!uniRightWindowStyleEl) {
+      return;
+    }
+    const width = uniRightWindowStyleEl.getBoundingClientRect().width;
+    layoutState.rightWindowWidth = width;
+  }
+  Vue.watch(() => windowRef.value, () => {
+    updateWindow();
+  });
+  Vue.watch(() => layoutState.showRightWindow || layoutState.apiShowRightWindow, () => Vue.nextTick(updateWindow));
+  Vue.watch(() => layoutState.rightWindowStyle, () => Vue.nextTick(updateWindow));
+  layoutState.rightWindowStyle = style;
+  return {
+    component,
+    windowRef
+  };
+}
+const t0$s = Vue.template("<div class=uni-async-loading><i class=uni-loading>", 3);
+const _sfc_main$s = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "AsyncLoading",
     __reserved: true,
@@ -5229,12 +4356,12 @@ const _sfc_main$u = /* @__PURE__ */ Vue.defineVaporComponent({
   },
   __name: "asyncLoading",
   setup(__props) {
-    const n0 = t0$u();
+    const n0 = t0$s();
     return n0;
   }
 });
-const t0$t = Vue.template("<div class=uni-async-error> ", 1);
-const _sfc_main$t = /* @__PURE__ */ Vue.defineVaporComponent({
+const t0$r = Vue.template("<div class=uni-async-error> ", 1);
+const _sfc_main$r = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "AsyncError",
     __reserved: true,
@@ -5244,14 +4371,14 @@ const _sfc_main$t = /* @__PURE__ */ Vue.defineVaporComponent({
   props: ["error"],
   setup(__props) {
     initI18nAsyncMsgsOnce();
-    const { t: t12 } = useI18n();
+    const { t: t4 } = useI18n();
     function reload() {
       window.location.reload();
     }
-    const n0 = t0$t();
+    const n0 = t0$r();
     const x0 = Vue.txt(n0);
     Vue.on(n0, "click", reload);
-    Vue.renderEffect(() => Vue.setText(x0, Vue.toDisplayString(Vue.unref(t12)("uni.async.error"))));
+    Vue.renderEffect(() => Vue.setText(x0, Vue.toDisplayString(Vue.unref(t4)("uni.async.error"))));
     return n0;
   }
 });
@@ -5306,11 +4433,11 @@ function initApp$1(vm) {
     }
   });
   const app = appVm.$.appContext.app;
-  if (!app.component(_sfc_main$u.name)) {
-    app.component(_sfc_main$u.name, _sfc_main$u);
+  if (!app.component(_sfc_main$s.name)) {
+    app.component(_sfc_main$s.name, _sfc_main$s);
   }
-  if (!app.component(_sfc_main$t.name)) {
-    app.component(_sfc_main$t.name, _sfc_main$t);
+  if (!app.component(_sfc_main$r.name)) {
+    app.component(_sfc_main$r.name, _sfc_main$r);
   }
   initAppVm(appVm);
   defineGlobalData(appVm);
@@ -5343,13 +4470,13 @@ function setupComponent(comp, options) {
   }
   return wrapperComponentSetup(comp, options);
 }
-function setupWindow(comp, id2) {
+function setupWindow(comp, id) {
   return setupComponent(comp, {
     type: "window",
     init: (vm) => {
       {
         vm.$basePage = {
-          id: id2
+          id
         };
       }
     },
@@ -5414,7 +4541,7 @@ function setupApp(comp) {
       comp2.mpType = "app";
       const { setup } = comp2;
       const render = () => {
-        return Vue.createComponent(_sfc_main$v, null, null, true);
+        return Vue.createComponent(LayoutComponent, null, null, true);
       };
       comp2.setup = (props2, ctx) => {
         const res = setup && setup(props2, ctx);
@@ -5442,69 +4569,7 @@ function useDocumentTitle(pageMeta) {
   }
   Vue.watchEffect(update);
 }
-function updateBackgroundColorContent(backgroundColorContent) {
-  {
-    return;
-  }
-}
-function useBackgroundColorContent(pageMeta) {
-  function update() {
-    if (pageMeta.backgroundColorContent) {
-      updateBackgroundColorContent(
-        parseTheme({ backgroundColorContent: pageMeta.backgroundColorContent }).backgroundColorContent
-      );
-    }
-  }
-  onThemeChange(update);
-  Vue.watchEffect(update);
-}
-const _UniLoadingElement = class _UniLoadingElement extends UniViewElement {
-};
-_UniLoadingElement.__uniElement = {};
-let UniLoadingElement = _UniLoadingElement;
-function useLoadingStyle(targetElement, bold) {
-  const loadingSize = Vue.ref("16px");
-  const loadingBorderWidth = Vue.ref("1px");
-  Vue.ref("8px");
-  return {
-    width: loadingSize,
-    height: loadingSize,
-    borderWidth: loadingBorderWidth
-    // borderRadius: loadingBorderRadius,
-  };
-}
-const t0$s = Vue.template('<div uni-loading uni-view data-v-212d40c7 class="default __uni_loading_container__" style="display: flex;"><div uni-view data-v-212d40c7>', 257);
-const _uniLoadingElement = { value: "LOADING" };
-const _sfc_main$s = /* @__PURE__ */ Vue.defineVaporComponent({
-  ...{
-    name: "loading",
-    styleIsolation: "app-and-page",
-    // @ts-ignore
-    rootElement: {
-      class: /* @__PURE__ */ Vue.initUniElementType(UniLoadingElement, "loading")
-    }
-  },
-  __name: "loading",
-  props: {
-    paused: { type: Boolean, default: false },
-    bold: { type: Boolean, default: false },
-    iosSpinner: { type: Boolean, default: false }
-  },
-  setup(__props) {
-    const props2 = __props;
-    const LoadingRef = Vue.ref(null);
-    const loadingStyle = Vue.reactive(useLoadingStyle(LoadingRef, Vue.computed(() => props2.bold)));
-    const n0 = t0$s();
-    const n1 = Vue.child(n0);
-    Vue.initUniElement(n0, _uniLoadingElement);
-    Vue.setStaticTemplateRef(n0, LoadingRef, null, "LoadingRef");
-    Vue.renderEffect(() => {
-      Vue.setClassName(n1, props2.paused ? 1 : 0, " __uni-loading__paused", "__uni-loading__ __loading-4-3__");
-      Vue.setStyle(n1, loadingStyle);
-    });
-    return n0;
-  }
-});
+const dialogPageRenderer = /* @__PURE__ */ Vue.shallowRef();
 function hexToRgba(hex) {
   if (!hex) {
     return {
@@ -5544,46 +4609,56 @@ function usePageHeadTransparentBackgroundColor(backgroundColor) {
   return `rgba(${r},${g2},${b},0)`;
 }
 function usePageHeadTransparent(headRef, {
-  id: id2,
+  id,
   navigationBar: { titleColor, coverage, backgroundColor }
 }) {
   Vue.computed(() => hexToRgba(backgroundColor));
 }
-const t0$r = Vue.template('<div class=uni-page-head-btn><svg width=26 height=26 viewBox="0 0 32 32"><path fill=none stroke-width=2 stroke-linecap=round>');
-const t1$b = Vue.template('<svg viewBox="0 0 32 32"><path>', 0, 1);
-const t2$2 = Vue.template('<span><i class=uni-btn-icon></i><svg width=14 height=14 viewBox="0 0 32 32"><path fill=none stroke=#000 stroke-width=2 stroke-linecap=round>');
-const t3$2 = Vue.template("<i class=uni-btn-icon></i>");
-const t4 = Vue.template("<div>");
-const t5 = Vue.template("<i class=uni-loading></i>", 2);
-const t6 = Vue.template("<img class=uni-page-head__title_image>");
-const t7 = Vue.template(" ");
-const t8 = Vue.template("<div class=uni-page-head-bd><div class=uni-page-head__title></div>");
-const t9 = Vue.template('<div class=uni-page-head-search><div><div class=uni-page-head-search-icon><svg width=20 height=20 viewBox="0 0 32 32"><path></div></div>');
-const t10 = Vue.template('<span><i class=uni-btn-icon></i><svg width=14 height=14 viewBox="0 0 32 32"><path fill=#000>');
-const t11 = Vue.template("<uni-page-head><div><div class=uni-page-head-hd></div><!><div class=uni-page-head-ft></div></div>", 1);
-const _sfc_main$r = /* @__PURE__ */ Vue.defineVaporComponent({
-  ...{
-    name: "PageHead",
-    __reserved: true,
-    compatConfig: { MODE: 3 }
-  },
-  __name: "pageHead",
-  setup(__props) {
-    const hasPages = __UNI_FEATURE_PAGES__;
-    const hasButtons = __UNI_FEATURE_NAVIGATIONBAR_BUTTONS__;
-    const hasSearchInput = __UNI_FEATURE_NAVIGATIONBAR_SEARCHINPUT__;
-    const isXVapor = true;
-    const ICON_PATHS = {
-      none: "",
-      forward: "M11 7.844q-0.25-0.219-0.25-0.578t0.25-0.578q0.219-0.25 0.563-0.25t0.563 0.25l9.656 9.125q0.125 0.125 0.188 0.297t0.063 0.328q0 0.188-0.063 0.359t-0.188 0.297l-9.656 9.125q-0.219 0.25-0.563 0.25t-0.563-0.25q-0.25-0.219-0.25-0.578t0.25-0.609l9.063-8.594-9.063-8.594z",
-      back: ICON_PATH_BACK,
-      select: ICON_PATH_BACK,
-      share: "M26.563 24.844q0 0.125-0.109 0.234t-0.234 0.109h-17.938q-0.125 0-0.219-0.109t-0.094-0.234v-13.25q0-0.156 0.094-0.25t0.219-0.094h5.5v-1.531h-6q-0.531 0-0.906 0.391t-0.375 0.922v14.375q0 0.531 0.375 0.922t0.906 0.391h18.969q0.531 0 0.891-0.391t0.359-0.953v-5.156h-1.438v4.625zM29.813 10.969l-5.125-5.375-1.031 1.094 3.438 3.594-3.719 0.031q-2.313 0.188-4.344 1.125t-3.578 2.422-2.5 3.453-1.109 4.188l-0.031 0.25h1.469v-0.219q0.156-1.875 1-3.594t2.25-3.063 3.234-2.125 3.828-0.906l0.188-0.031 3.313-0.031-3.438 3.625 1.031 1.063 5.125-5.375-0.031-0.063 0.031-0.063z",
-      favorite: "M27.594 13.375q-0.063-0.188-0.219-0.313t-0.344-0.156l-7.094-0.969-3.219-6.406q-0.094-0.188-0.25-0.281t-0.375-0.094q-0.188 0-0.344 0.094t-0.25 0.281l-3.125 6.438-7.094 1.094q-0.188 0.031-0.344 0.156t-0.219 0.313q-0.031 0.188 0.016 0.375t0.172 0.313l5.156 4.969-1.156 7.063q-0.031 0.188 0.047 0.375t0.234 0.313q0.094 0.063 0.188 0.094t0.219 0.031q0.063 0 0.141-0.031t0.172-0.063l6.313-3.375 6.375 3.313q0.063 0.031 0.141 0.047t0.172 0.016q0.188 0 0.344-0.094t0.25-0.281q0.063-0.094 0.078-0.234t-0.016-0.234q0-0.031 0-0.063l-1.25-6.938 5.094-5.031q0.156-0.156 0.203-0.344t-0.016-0.375zM11.469 19.063q0.031-0.188-0.016-0.344t-0.172-0.281l-4.406-4.25 6.063-0.906q0.156-0.031 0.297-0.125t0.203-0.25l2.688-5.531 2.75 5.5q0.063 0.156 0.203 0.25t0.297 0.125l6.094 0.844-4.375 4.281q-0.125 0.125-0.172 0.297t-0.016 0.328l1.063 6.031-5.438-2.813q-0.156-0.094-0.328-0.078t-0.297 0.078l-5.438 2.875 1-6.031z",
-      home: "M23.719 16.5q-0.313 0-0.531 0.219t-0.219 0.5v7.063q0 0.219-0.172 0.391t-0.391 0.172h-12.344q-0.25 0-0.422-0.172t-0.172-0.391v-7.063q0-0.281-0.219-0.5t-0.531-0.219q-0.281 0-0.516 0.219t-0.234 0.5v7.063q0.031 0.844 0.625 1.453t1.438 0.609h12.375q0.844 0 1.453-0.609t0.609-1.453v-7.063q0-0.125-0.063-0.266t-0.156-0.234q-0.094-0.125-0.234-0.172t-0.297-0.047zM26.5 14.875l-8.813-8.813q-0.313-0.313-0.688-0.453t-0.781-0.141-0.781 0.141-0.656 0.422l-8.813 8.844q-0.188 0.219-0.188 0.516t0.219 0.484q0.094 0.125 0.234 0.172t0.297 0.047q0.125 0 0.25-0.047t0.25-0.141l8.781-8.781q0.156-0.156 0.406-0.156t0.406 0.156l8.813 8.781q0.219 0.188 0.516 0.188t0.516-0.219q0.188-0.188 0.203-0.484t-0.172-0.516z",
-      menu: "M8.938 18.313q0.875 0 1.484-0.609t0.609-1.453-0.609-1.453-1.484-0.609q-0.844 0-1.453 0.609t-0.609 1.453 0.609 1.453 1.453 0.609zM16.188 18.313q0.875 0 1.484-0.609t0.609-1.453-0.609-1.453-1.484-0.609q-0.844 0-1.453 0.609t-0.609 1.453 0.609 1.453 1.453 0.609zM23.469 18.313q0.844 0 1.453-0.609t0.609-1.453-0.609-1.453-1.453-0.609q-0.875 0-1.484 0.609t-0.609 1.453 0.609 1.453 1.484 0.609z",
-      close: ICON_PATH_CLOSE
-    };
+let NavigationBarLoading;
+const _t0$b = Vue.template("<i class=uni-icon-font> ", 1);
+const _t1$3 = Vue.template("<img class=uni-page-head__title_image>");
+const _t2$1 = Vue.template("<div class=uni-page-head-bd><div class=uni-page-head__title>", 1);
+const _t3$1 = Vue.template("<div class=uni-page-head-search><div><div class=uni-page-head-search-icon> </div> </div>", 1);
+const _t4$1 = Vue.template("<div><div class=uni-page-head-hd> </div> <div class=uni-page-head-ft> </div></div>");
+const _t5 = Vue.template('<div class=uni-page-head-btn><svg width=26 height=26 viewBox="0 0 32 32"><path fill=none stroke-width=2 stroke-linecap=round>', 1);
+const _t6 = Vue.template('<svg viewBox="0 0 32 32"><path>', false, 1);
+const _t7 = Vue.template("<span><i class=uni-btn-icon></i> ");
+const _t8 = Vue.template("<i class=uni-btn-icon>");
+const _t9 = Vue.template("<div>", 1);
+const ICON_PATHS = {
+  none: "",
+  forward: "M11 7.844q-0.25-0.219-0.25-0.578t0.25-0.578q0.219-0.25 0.563-0.25t0.563 0.25l9.656 9.125q0.125 0.125 0.188 0.297t0.063 0.328q0 0.188-0.063 0.359t-0.188 0.297l-9.656 9.125q-0.219 0.25-0.563 0.25t-0.563-0.25q-0.25-0.219-0.25-0.578t0.25-0.609l9.063-8.594-9.063-8.594z",
+  back: "",
+  select: "",
+  search: "",
+  share: "M26.563 24.844q0 0.125-0.109 0.234t-0.234 0.109h-17.938q-0.125 0-0.219-0.109t-0.094-0.234v-13.25q0-0.156 0.094-0.25t0.219-0.094h5.5v-1.531h-6q-0.531 0-0.906 0.391t-0.375 0.922v14.375q0 0.531 0.375 0.922t0.906 0.391h18.969q0.531 0 0.891-0.391t0.359-0.953v-5.156h-1.438v4.625zM29.813 10.969l-5.125-5.375-1.031 1.094 3.438 3.594-3.719 0.031q-2.313 0.188-4.344 1.125t-3.578 2.422-2.5 3.453-1.109 4.188l-0.031 0.25h1.469v-0.219q0.156-1.875 1-3.594t2.25-3.063 3.234-2.125 3.828-0.906l0.188-0.031 3.313-0.031-3.438 3.625 1.031 1.063 5.125-5.375-0.031-0.063 0.031-0.063z",
+  favorite: "M27.594 13.375q-0.063-0.188-0.219-0.313t-0.344-0.156l-7.094-0.969-3.219-6.406q-0.094-0.188-0.25-0.281t-0.375-0.094q-0.188 0-0.344 0.094t-0.25 0.281l-3.125 6.438-7.094 1.094q-0.188 0.031-0.344 0.156t-0.219 0.313q-0.031 0.188 0.016 0.375t0.172 0.313l5.156 4.969-1.156 7.063q-0.031 0.188 0.047 0.375t0.234 0.313q0.094 0.063 0.188 0.094t0.219 0.031q0.063 0 0.141-0.031t0.172-0.063l6.313-3.375 6.375 3.313q0.063 0.031 0.141 0.047t0.172 0.016q0.188 0 0.344-0.094t0.25-0.281q0.063-0.094 0.078-0.234t-0.016-0.234q0-0.031 0-0.063l-1.25-6.938 5.094-5.031q0.156-0.156 0.203-0.344t-0.016-0.375zM11.469 19.063q0.031-0.188-0.016-0.344t-0.172-0.281l-4.406-4.25 6.063-0.906q0.156-0.031 0.297-0.125t0.203-0.25l2.688-5.531 2.75 5.5q0.063 0.156 0.203 0.25t0.297 0.125l6.094 0.844-4.375 4.281q-0.125 0.125-0.172 0.297t-0.016 0.328l1.063 6.031-5.438-2.813q-0.156-0.094-0.328-0.078t-0.297 0.078l-5.438 2.875 1-6.031z",
+  home: "M23.719 16.5q-0.313 0-0.531 0.219t-0.219 0.5v7.063q0 0.219-0.172 0.391t-0.391 0.172h-12.344q-0.25 0-0.422-0.172t-0.172-0.391v-7.063q0-0.281-0.219-0.5t-0.531-0.219q-0.281 0-0.516 0.219t-0.234 0.5v7.063q0.031 0.844 0.625 1.453t1.438 0.609h12.375q0.844 0 1.453-0.609t0.609-1.453v-7.063q0-0.125-0.063-0.266t-0.156-0.234q-0.094-0.125-0.234-0.172t-0.297-0.047zM26.5 14.875l-8.813-8.813q-0.313-0.313-0.688-0.453t-0.781-0.141-0.781 0.141-0.656 0.422l-8.813 8.844q-0.188 0.219-0.188 0.516t0.219 0.484q0.094 0.125 0.234 0.172t0.297 0.047q0.125 0 0.25-0.047t0.25-0.141l8.781-8.781q0.156-0.156 0.406-0.156t0.406 0.156l8.813 8.781q0.219 0.188 0.516 0.188t0.516-0.219q0.188-0.188 0.203-0.484t-0.172-0.516z",
+  menu: "M8.938 18.313q0.875 0 1.484-0.609t0.609-1.453-0.609-1.453-1.484-0.609q-0.844 0-1.453 0.609t-0.609 1.453 0.609 1.453 1.453 0.609zM16.188 18.313q0.875 0 1.484-0.609t0.609-1.453-0.609-1.453-1.484-0.609q-0.844 0-1.453 0.609t-0.609 1.453 0.609 1.453 1.453 0.609zM23.469 18.313q0.844 0 1.453-0.609t0.609-1.453-0.609-1.453-1.453-0.609q-0.875 0-1.484 0.609t-0.609 1.453 0.609 1.453 1.484 0.609z",
+  close: ""
+};
+const ICON_FONTS = {
+  back: ICON_FONT_BACK,
+  select: ICON_FONT_BACK,
+  close: ICON_FONT_CLOSE,
+  search: ICON_FONT_SEARCH
+};
+function createPageHeadIconTsx(type, color, size) {
+  const font = ICON_FONTS[type];
+  return font ? (() => {
+    const _n0 = _t0$b();
+    const _x0 = Vue.txt(_n0);
+    setNodes(_x0, () => font);
+    Vue.renderEffect(() => Vue.setStyle(_n0, {
+      color,
+      fontSize: typeof size === "number" ? size + "px" : size
+    }));
+    return _n0;
+  })() : null;
+}
+const PageHead = /* @__PURE__ */ defineSystemComponent({
+  name: "PageHead",
+  setup() {
     const headRef = Vue.ref(null);
     const pageMeta = usePageMeta();
     const navigationBar = useTheme(pageMeta.navigationBar, () => {
@@ -5592,8 +4667,8 @@ const _sfc_main$r = /* @__PURE__ */ Vue.defineVaporComponent({
       navigationBar.titleColor = _navigationBar.titleColor;
     });
     const { clazz, style } = usePageHead(navigationBar);
-    const buttons = hasButtons && usePageHeadButtons(pageMeta);
-    const searchInput = hasSearchInput && navigationBar.searchInput && usePageHeadSearchInput(pageMeta);
+    const buttons = __UNI_FEATURE_NAVIGATIONBAR_BUTTONS__ && usePageHeadButtons(pageMeta);
+    const searchInput = __UNI_FEATURE_NAVIGATIONBAR_SEARCHINPUT__ && navigationBar.searchInput && usePageHeadSearchInput(pageMeta);
     const searchFocus = searchInput && searchInput.focus;
     const searchText = searchInput && searchInput.text;
     const searchComposing = searchInput && searchInput.composing;
@@ -5603,450 +4678,358 @@ const _sfc_main$r = /* @__PURE__ */ Vue.defineVaporComponent({
     const searchOnInput = searchInput && searchInput.onInput;
     const searchOnConfirm = searchInput && searchInput.onConfirm;
     __UNI_FEATURE_NAVIGATIONBAR_TRANSPARENT__ && navigationBar.type === "transparent" && usePageHeadTransparent(headRef, pageMeta);
-    function getSvgSize(size) {
-      return size == null ? 27 : size;
+    function renderTitle() {
+      return (() => {
+        const _n8 = _t2$1();
+        const _n7 = Vue.child(_n8);
+        Vue.renderEffect(() => Vue.setStyle(_n7, {
+          fontSize: navigationBar.titleSize,
+          opacity: navigationBar.type === "transparent" ? 0 : 1
+        }));
+        Vue.setInsertionState(_n7);
+        Vue.createIf(() => navigationBar.loading, () => {
+          const _n2 = createComponent(NavigationBarLoading, { style: "display: inline-block; width: 20px; height: 20px; margin-top: 7px;" });
+          return _n2;
+        }, () => Vue.createIf(() => navigationBar.titleImage, () => {
+          const _n4 = _t1$3();
+          Vue.renderEffect(() => Vue.setProp(_n4, "src", navigationBar.titleImage));
+          return _n4;
+        }, () => {
+          const _n6 = createNodes(() => navigationBar.titleText);
+          return _n6;
+        }, 513), 261);
+        return _n8;
+      })();
     }
-    function getSvgColor(color) {
-      return color == null ? "#000" : color;
-    }
-    function onPageHeadBackButton() {
-      if (getCurrentPages().length === 1) {
-        uni.reLaunch({
-          url: "/"
-        });
-      } else {
-        uni.navigateBack({
-          from: "backbutton",
-          success() {
-          }
-          // 传入空方法，避免返回Promise，因为onBackPress可能导致fail
-        });
-      }
-    }
-    function usePageHead(navigationBar2) {
-      const clazz2 = Vue.computed(() => {
-        const { type, titlePenetrate, shadowColorType } = navigationBar2;
-        const clazz3 = {
-          "uni-page-head": true,
-          "uni-page-head-transparent": type === "transparent",
-          "uni-page-head-titlePenetrate": titlePenetrate === "YES",
-          "uni-page-head-shadow": !!shadowColorType
-        };
-        if (shadowColorType) {
-          clazz3[`uni-page-head-shadow-${shadowColorType}`] = true;
-        }
-        return clazz3;
-      });
-      const style2 = Vue.computed(() => {
-        const backgroundColor = __UNI_FEATURE_NAVIGATIONBAR_TRANSPARENT__ && navigationBar2.type === "transparent" ? usePageHeadTransparentBackgroundColor(navigationBar2.backgroundColor) : navigationBar2.backgroundColor;
-        return {
-          backgroundColor,
-          color: navigationBar2.titleColor,
-          transitionDuration: navigationBar2.duration,
-          transitionTimingFunction: navigationBar2.timingFunc
-        };
-      });
-      return { clazz: clazz2, style: style2 };
-    }
-    function usePageHeadButtons({ id: id2, navigationBar: navigationBar2 }) {
-      const left = [];
-      const right = [];
-      const { buttons: buttons2 } = navigationBar2;
-      if (shared.isArray(buttons2)) {
-        const { type } = navigationBar2;
-        const isTransparent = type === "transparent";
-        const fonts = /* @__PURE__ */ Object.create(null);
-        buttons2.forEach((btn, index2) => {
-          if (btn.fontSrc && !btn.fontFamily) {
-            const fontSrc = getRealPath(btn.fontSrc);
-            let fontFamily = fonts[fontSrc];
-            if (!fontFamily) {
-              fontFamily = `font${Date.now()}`;
-              fonts[fontSrc] = fontFamily;
-            }
-            btn.fontFamily = fontFamily;
-          }
-          const pageHeadBtn = usePageHeadButton(id2, index2, btn, isTransparent);
-          if (btn.float === "left") {
-            left.push(pageHeadBtn);
-          } else {
-            right.push(pageHeadBtn);
-          }
-        });
-      }
-      return { left, right };
-    }
-    function usePageHeadButton(pageId, index2, btn, isTransparent) {
-      const iconStyle = {
-        color: btn.color,
-        fontSize: btn.fontSize,
-        fontWeight: btn.fontWeight
-      };
-      if (btn.fontFamily) {
-        iconStyle.fontFamily = btn.fontFamily;
-      }
-      return new Proxy(
-        {
-          btnClass: {
-            "uni-page-head-btn": true,
-            "uni-page-head-btn-red-dot": !!(btn.redDot || btn.badgeText),
-            "uni-page-head-btn-select": !!btn.select
-          },
-          btnStyle: {
-            backgroundColor: isTransparent ? btn.background : "transparent",
-            width: btn.width
-          },
-          btnText: "",
-          btnIconPath: ICON_PATHS[btn.type],
-          badgeText: btn.badgeText,
-          iconStyle,
-          onClick() {
-            invokeHook(pageId, uniShared.ON_NAVIGATION_BAR_BUTTON_TAP, shared.extend({ index: index2 }, btn));
-          },
-          btnSelect: btn.select
-        },
-        {
-          get(target, key, receiver) {
-            if (["btnText"].includes(key)) {
-              return btn.fontSrc && btn.fontFamily ? btn.text.replace("\\u", "&#x") : btn.text;
-            } else {
-              return Reflect.get(target, key, receiver);
-            }
-          }
-        }
-      );
-    }
-    function usePageHeadSearchInput({
-      id: id2,
-      navigationBar: { searchInput: searchInput2 }
-    }) {
-      const focus = Vue.ref(false);
-      const text = Vue.ref("");
-      const composing = Vue.ref(false);
-      const { disabled } = searchInput2;
-      if (disabled) {
-        const onClick = () => {
-          invokeHook(id2, uniShared.ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED);
-        };
-        return { focus, text, composing, onClick };
-      }
-      const onFocus = () => {
-        focus.value = true;
-        invokeHook(id2, uniShared.ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, {
-          focus: true
-        });
-      };
-      const onBlur = () => {
-        focus.value = false;
-        invokeHook(id2, uniShared.ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, {
-          focus: false
-        });
-      };
-      const onInput = (evt) => {
-        text.value = evt.detail.value;
-        invokeHook(id2, uniShared.ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, {
-          text: text.value
-        });
-      };
-      const onConfirm = (evt) => {
-        invokeHook(id2, uniShared.ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, {
-          text: text.value
-        });
-      };
-      return { focus, text, composing, onFocus, onBlur, onInput, onConfirm };
-    }
-    const n66 = t11();
-    const n62 = Vue.child(n66);
-    const n19 = Vue.child(n62);
-    const n61 = Vue.next(n19);
-    const n60 = Vue.next(n61);
-    Vue.renderEffect(() => {
-      Vue.setAttr(n66, "uni-page-head-type", Vue.unref(navigationBar).type || "default");
-      Vue.setClass(n62, Vue.unref(clazz));
-      Vue.setStyle(n62, Vue.unref(style));
-    });
-    Vue.setInsertionState(n19);
-    Vue.createIf(() => Vue.unref(hasPages) && !Vue.unref(pageMeta).isQuit, () => {
-      const n3 = t0$r();
-      const n2 = Vue.child(Vue.child(n3));
-      Vue.on(n3, "click", onPageHeadBackButton);
-      Vue.renderEffect(() => {
-        const _navigationBar = Vue.unref(navigationBar);
-        Vue.setAttr(n2, "d", Vue.unref(ICON_PATH_BACK), true);
-        Vue.setAttr(
-          n2,
-          "stroke",
-          _navigationBar.type === "transparent" ? "#fff" : _navigationBar.titleColor,
-          true
-        );
-      });
-      return n3;
-    });
-    Vue.setInsertionState(n19, 1);
-    Vue.createIf(() => Vue.unref(hasButtons) && Vue.unref(buttons), () => {
-      const n6 = Vue.createFor(
-        () => Vue.unref(buttons).left,
-        (_for_item0, _for_key0) => {
-          const n18 = t4();
+    function renderTitleOrSearch() {
+      if (__UNI_FEATURE_NAVIGATIONBAR_SEARCHINPUT__) {
+        return navigationBar.searchInput ? (() => {
+          const _n8 = _t3$1();
+          const _n2 = Vue.child(_n8);
+          const _n0 = Vue.child(_n2);
+          const _n1 = Vue.next(_n0, true);
+          const _x0 = Vue.txt(_n0);
+          setNodes(_x0, () => createPageHeadIconTsx("search", navigationBar.searchInput.placeholderColor, 20));
+          setNodes(_n1, () => !(Vue.unref(searchText) || Vue.unref(searchComposing)) && (() => {
+            const _n02 = createNodes(() => navigationBar.searchInput.placeholder);
+            return _n02;
+          })());
           Vue.renderEffect(() => {
-            const _button = _for_item0.value;
-            Vue.setClass(n18, _button.btnClass);
-            Vue.setStyle(n18, _button.btnStyle);
-            Vue.setAttr(n18, "badge-text", _button.badgeText);
+            Vue.setStyle(_n8, {
+              borderRadius: navigationBar.searchInput.borderRadius,
+              backgroundColor: navigationBar.searchInput.backgroundColor
+            });
+            Vue.setStyle(_n2, { color: navigationBar.searchInput.placeholderColor });
+            Vue.setClass(_n2, ["uni-page-head-search-placeholder", `uni-page-head-search-placeholder-${Vue.unref(searchFocus) || Vue.unref(searchText) ? "left" : navigationBar.searchInput.align}`]);
           });
-          Vue.setInsertionState(n18);
-          Vue.createIf(
-            () => _for_item0.value.btnIconPath,
-            () => {
-              const n11 = t1$b();
-              const n10 = Vue.child(n11);
-              Vue.renderEffect(() => {
-                const _button = _for_item0.value;
-                const _button_iconStyle = _button.iconStyle;
-                const _getSvgSize_button_iconStyle_fontSize = getSvgSize(_button_iconStyle.fontSize);
-                Vue.setAttr(n11, "width", _getSvgSize_button_iconStyle_fontSize, true);
-                Vue.setAttr(n11, "height", _getSvgSize_button_iconStyle_fontSize, true);
-                Vue.setAttr(n10, "d", _button.btnIconPath, true);
-                Vue.setAttr(n10, "fill", getSvgColor(_button_iconStyle.color), true);
-              });
-              return n11;
-            },
-            () => Vue.createIf(
-              () => _for_item0.value.btnSelect,
-              () => {
-                const n15 = t2$2();
-                const n13 = Vue.child(n15);
-                const n14 = Vue.child(Vue.next(n13));
-                Vue.renderEffect(() => {
-                  const _button = _for_item0.value;
-                  Vue.setStyle(n15, _button.iconStyle);
-                  Vue.setHtml(n13, _button.btnText);
-                  Vue.setAttr(n14, "d", ICON_PATHS.select, true);
-                });
-                return n15;
-              },
-              () => {
-                const n17 = t3$2();
-                Vue.renderEffect(() => {
-                  const _button = _for_item0.value;
-                  Vue.setStyle(n17, _button.iconStyle);
-                  Vue.setHtml(n17, _button.btnText);
-                });
-                return n17;
-              },
-              773
-              /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_2 */
-            ),
-            525
-            /* TRUE_SINGLE_ROOT, FALSE_ELSE_IF, KEYED_INDEX_1 */
-          );
-          Vue.on(n18, "click", (e2) => _for_item0.value.onClick(e2));
-          return n18;
-        },
-        (button, index2) => index2,
-        8
-        /* IS_SINGLE_NODE */
-      );
-      return n6;
-    });
-    Vue.setInsertionState(n62, n61);
-    Vue.createIf(
-      () => !Vue.unref(hasSearchInput) || !Vue.unref(navigationBar).searchInput,
-      () => {
-        const n32 = t8();
-        const n31 = Vue.child(n32);
-        Vue.renderEffect(() => {
-          const _navigationBar = Vue.unref(navigationBar);
-          Vue.setStyle(n31, {
-            fontSize: _navigationBar.titleSize,
-            opacity: _navigationBar.type === "transparent" ? 0 : 1
-          });
-        });
-        Vue.setInsertionState(n31);
-        Vue.createIf(
-          () => !Vue.unref(isXVapor) && Vue.unref(navigationBar).loading,
-          () => {
-            const n24 = t5();
-            return n24;
-          },
-          () => Vue.createIf(
-            () => Vue.unref(isXVapor) && Vue.unref(navigationBar).loading,
-            () => {
-              const n26 = Vue.withComponentId("96682308", () => Vue.createComponent(Vue.unref(_sfc_main$s), { style: { "display": "inline-block", "width": "20px", "height": "20px", "margin-top": "7px" } }));
-              return n26;
-            },
-            () => Vue.createIf(
-              () => Vue.unref(navigationBar).titleImage,
-              () => {
-                const n28 = t6();
-                Vue.renderEffect(() => Vue.setProp(n28, "src", Vue.unref(navigationBar).titleImage));
-                return n28;
-              },
-              () => {
-                const n30 = t7();
-                Vue.renderEffect(() => Vue.setText(n30, Vue.toDisplayString(Vue.unref(navigationBar).titleText)));
-                return n30;
-              },
-              1801
-              /* TRUE_SINGLE_ROOT, FALSE_MULTI_ROOT, KEYED_INDEX_6 */
-            ),
-            1549
-            /* TRUE_SINGLE_ROOT, FALSE_ELSE_IF, KEYED_INDEX_5 */
-          ),
-          1293
-          /* TRUE_SINGLE_ROOT, FALSE_ELSE_IF, KEYED_INDEX_4 */
-        );
-        return n32;
-      },
-      () => {
-        const n44 = t9();
-        const n38 = Vue.child(n44);
-        const n34 = Vue.child(Vue.child(Vue.child(n38)));
-        Vue.renderEffect(() => {
-          const _navigationBar = Vue.unref(navigationBar);
-          const _navigationBar_searchInput = _navigationBar.searchInput;
-          Vue.setStyle(n44, {
-            borderRadius: _navigationBar_searchInput.borderRadius,
-            backgroundColor: _navigationBar_searchInput.backgroundColor
-          });
-          Vue.setStyle(n38, { color: _navigationBar_searchInput.placeholderColor });
-          Vue.setClass(n38, [
-            "uni-page-head-search-placeholder",
-            `uni-page-head-search-placeholder-${Vue.unref(searchFocus) || Vue.unref(searchText) ? "left" : _navigationBar_searchInput.align}`
-          ]);
-          Vue.setAttr(n34, "d", Vue.unref(ICON_PATH_SEARCH), true);
-          Vue.setAttr(n34, "fill", _navigationBar_searchInput.placeholderColor, true);
-        });
-        Vue.setInsertionState(n38, 1);
-        Vue.createIf(
-          () => !(Vue.unref(searchText) || Vue.unref(searchComposing)),
-          () => {
-            const n37 = t7();
-            Vue.renderEffect(() => Vue.setText(n37, Vue.toDisplayString(Vue.unref(navigationBar).searchInput.placeholder)));
-            return n37;
-          },
-          null,
-          2
-          /* TRUE_MULTI_ROOT */
-        );
-        Vue.setInsertionState(n44, 1);
-        Vue.createIf(
-          () => Vue.unref(navigationBar).searchInput.disabled,
-          () => {
-            const _on_click = ($event) => Vue.unref(searchOnClick) && Vue.unref(searchOnClick)($event);
-            const n41 = Vue.withComponentId("96671b3c", () => Vue.createComponent(Vue.unref(Input), {
+          Vue.setInsertionState(_n8, 1);
+          Vue.createIf(() => navigationBar.searchInput.disabled, () => {
+            const _n5 = createComponent(Input, {
               disabled: true,
-              style: () => ({ color: Vue.unref(navigationBar).searchInput.color }),
-              "placeholder-style": () => "color: " + Vue.unref(navigationBar).searchInput.placeholderColor,
+              style: () => ({ color: navigationBar.searchInput.color }),
+              "placeholder-style": () => "color: " + navigationBar.searchInput.placeholderColor,
               class: "uni-page-head-search-input",
               "confirm-type": "search",
-              onClick: () => _on_click
-            }));
-            return n41;
-          },
-          () => {
-            const _on_focus = ($event) => Vue.unref(searchOnFocus) && Vue.unref(searchOnFocus)($event);
-            const _on_blur = ($event) => Vue.unref(searchOnBlur) && Vue.unref(searchOnBlur)($event);
-            const _on_input = ($event) => Vue.unref(searchOnInput) && Vue.unref(searchOnInput)($event);
-            const _on_confirm = ($event) => Vue.unref(searchOnConfirm) && Vue.unref(searchOnConfirm)($event);
-            const n43 = Vue.withComponentId("96665f1e", () => Vue.createComponent(Vue.unref(Input), {
-              focus: () => Vue.unref(navigationBar).searchInput.autoFocus,
-              style: () => ({ color: Vue.unref(navigationBar).searchInput.color }),
-              "placeholder-style": () => "color: " + Vue.unref(navigationBar).searchInput.placeholderColor,
+              onClick: () => searchOnClick
+            });
+            return _n5;
+          }, () => {
+            const _n7 = createComponent(Input, {
+              focus: () => navigationBar.searchInput.autoFocus,
+              style: () => ({ color: navigationBar.searchInput.color }),
+              "placeholder-style": () => "color: " + navigationBar.searchInput.placeholderColor,
               class: "uni-page-head-search-input",
               "confirm-type": "search",
-              onFocus: () => _on_focus,
-              onBlur: () => _on_blur,
-              onInput: () => _on_input,
-              onConfirm: () => _on_confirm
-            }));
-            return n43;
-          },
-          2565
-          /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_9 */
-        );
-        return n44;
-      },
-      2053
-      /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_7 */
-    );
-    Vue.setInsertionState(n60);
-    Vue.createIf(() => Vue.unref(hasButtons) && Vue.unref(buttons), () => {
-      const n47 = Vue.createFor(
-        () => Vue.unref(buttons).right,
-        (_for_item0, _for_key0) => {
-          const n59 = t4();
+              onConfirm: () => searchOnConfirm,
+              onInput: () => searchOnInput,
+              onBlur: () => searchOnBlur,
+              onFocus: () => searchOnFocus
+            });
+            return _n7;
+          }, 261);
+          return _n8;
+        })() : renderTitle();
+      }
+      return renderTitle();
+    }
+    return () => (() => {
+      const _setTemplateRef = Vue.createTemplateRefSetter();
+      const _n5 = Vue.createPlainElement("uni-page-head", { "uni-page-head-type": () => navigationBar.type || "default" }, () => {
+        const _n3 = _t4$1();
+        const _n0 = Vue.child(_n3);
+        const _n1 = Vue.next(_n0, true);
+        const _n2 = Vue.next(_n1);
+        const _x0 = Vue.txt(_n0);
+        setNodes(_x0, () => __UNI_FEATURE_PAGES__ && !pageMeta.isQuit && (() => {
+          const _n02 = _t5();
+          const _n12 = Vue.child(Vue.child(_n02));
+          Vue.on(_n02, "click", onPageHeadBackButton);
           Vue.renderEffect(() => {
-            const _button = _for_item0.value;
-            Vue.setClass(n59, _button.btnClass);
-            Vue.setStyle(n59, _button.btnStyle);
-            Vue.setAttr(n59, "badge-text", _button.badgeText);
+            Vue.setAttr(_n12, "d", ICON_PATH_BACK, true);
+            Vue.setAttr(_n12, "stroke", navigationBar.type === "transparent" ? "#fff" : navigationBar.titleColor, true);
           });
-          Vue.setInsertionState(n59);
-          Vue.createIf(
-            () => _for_item0.value.btnIconPath,
-            () => {
-              const n52 = t1$b();
-              const n51 = Vue.child(n52);
+          return _n02;
+        })(), () => __UNI_FEATURE_NAVIGATIONBAR_BUTTONS__ && buttons && (() => {
+          const _n02 = createNodes(() => Vue.createFor(() => buttons.left, (button) => (() => {
+            const _n03 = _t9();
+            Vue.on(_n03, "click", button.value.onClick);
+            Vue.renderEffect(() => {
+              Vue.setClass(_n03, button.value.btnClass);
+              Vue.setStyle(_n03, button.value.btnStyle);
+              Vue.setAttr(_n03, "badge-text", button.value.badgeText);
+            });
+            Vue.setInsertionState(_n03);
+            Vue.createIf(() => button.value.btnIconPath, () => {
+              const _n42 = _t6();
+              const _n32 = Vue.child(_n42);
               Vue.renderEffect(() => {
-                const _button = _for_item0.value;
-                const _button_iconStyle = _button.iconStyle;
-                const _getSvgSize_button_iconStyle_fontSize = getSvgSize(_button_iconStyle.fontSize);
-                Vue.setAttr(n52, "width", _getSvgSize_button_iconStyle_fontSize, true);
-                Vue.setAttr(n52, "height", _getSvgSize_button_iconStyle_fontSize, true);
-                Vue.setAttr(n51, "d", _button.btnIconPath, true);
-                Vue.setAttr(n51, "fill", getSvgColor(_button_iconStyle.color), true);
+                Vue.setAttr(_n42, "width", getSvgSize(button.value.iconStyle.fontSize), true);
+                Vue.setAttr(_n42, "height", getSvgSize(button.value.iconStyle.fontSize), true);
+                Vue.setAttr(_n32, "d", button.value.btnIconPath, true);
+                Vue.setAttr(_n32, "fill", getSvgColor(button.value.iconStyle.color), true);
               });
-              return n52;
-            },
-            () => Vue.createIf(
-              () => _for_item0.value.btnSelect,
-              () => {
-                const n56 = t10();
-                const n54 = Vue.child(n56);
-                const n55 = Vue.child(Vue.next(n54));
-                Vue.renderEffect(() => {
-                  const _button = _for_item0.value;
-                  Vue.setStyle(n56, _button.iconStyle);
-                  Vue.setHtml(n54, _button.btnText);
-                  Vue.setAttr(n55, "d", ICON_PATHS.select, true);
-                });
-                return n56;
-              },
-              () => {
-                const n58 = t3$2();
-                Vue.renderEffect(() => {
-                  const _button = _for_item0.value;
-                  Vue.setStyle(n58, _button.iconStyle);
-                  Vue.setHtml(n58, _button.btnText);
-                });
-                return n58;
-              },
-              3077
-              /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_11 */
-            ),
-            2829
-            /* TRUE_SINGLE_ROOT, FALSE_ELSE_IF, KEYED_INDEX_10 */
-          );
-          Vue.on(n59, "click", (e2) => _for_item0.value.onClick(e2));
-          return n59;
-        },
-        (button, index2) => index2,
-        8
-        /* IS_SINGLE_NODE */
-      );
-      return n47;
-    });
-    Vue.setStaticTemplateRef(n62, headRef, null, "headRef");
-    Vue.setInsertionState(n66, 1);
-    Vue.createIf(() => Vue.unref(navigationBar).type !== "transparent" && Vue.unref(navigationBar).type !== "float", () => {
-      const n65 = t4();
-      Vue.renderEffect(() => Vue.setClassName(n65, 1 | (Vue.unref(navigationBar).titlePenetrate ? 2 : 0), [" uni-placeholder", " uni-placeholder-titlePenetrate"]));
-      return n65;
-    });
-    return n66;
+              return _n42;
+            }, () => Vue.createIf(() => button.value.btnIconType && ICON_FONTS[button.value.btnIconType], () => {
+              const _n6 = createNodes(() => createPageHeadIconTsx(button.value.btnIconType, button.value.iconStyle.color || "currentColor", button.value.iconStyle.fontSize || 27));
+              return _n6;
+            }, () => Vue.createIf(() => button.value.btnSelect, () => {
+              const _n10 = _t7();
+              const _n8 = Vue.child(_n10);
+              const _n9 = Vue.next(_n8, true);
+              setNodes(_n9, () => createPageHeadIconTsx("select", "currentColor", 14));
+              Vue.renderEffect(() => {
+                Vue.setStyle(_n10, button.value.iconStyle);
+                Vue.setHtml(_n8, button.value.btnText);
+              });
+              return _n10;
+            }, () => {
+              const _n122 = _t8();
+              Vue.renderEffect(() => {
+                Vue.setStyle(_n122, button.value.iconStyle);
+                Vue.setHtml(_n122, button.value.btnText);
+              });
+              return _n122;
+            }, 769), 514), 261);
+            return _n03;
+          })(), (button, index2) => index2, 8));
+          return _n02;
+        })());
+        setNodes(_n1, () => renderTitleOrSearch());
+        const _x2 = Vue.txt(_n2);
+        setNodes(_x2, () => __UNI_FEATURE_NAVIGATIONBAR_BUTTONS__ && buttons && (() => {
+          const _n02 = createNodes(() => Vue.createFor(() => buttons.right, (button) => (() => {
+            const _n03 = _t9();
+            Vue.on(_n03, "click", button.value.onClick);
+            Vue.renderEffect(() => {
+              Vue.setClass(_n03, button.value.btnClass);
+              Vue.setStyle(_n03, button.value.btnStyle);
+              Vue.setAttr(_n03, "badge-text", button.value.badgeText);
+            });
+            Vue.setInsertionState(_n03);
+            Vue.createIf(() => button.value.btnIconPath, () => {
+              const _n42 = _t6();
+              const _n32 = Vue.child(_n42);
+              Vue.renderEffect(() => {
+                Vue.setAttr(_n42, "width", getSvgSize(button.value.iconStyle.fontSize), true);
+                Vue.setAttr(_n42, "height", getSvgSize(button.value.iconStyle.fontSize), true);
+                Vue.setAttr(_n32, "d", button.value.btnIconPath, true);
+                Vue.setAttr(_n32, "fill", getSvgColor(button.value.iconStyle.color), true);
+              });
+              return _n42;
+            }, () => Vue.createIf(() => button.value.btnIconType && ICON_FONTS[button.value.btnIconType], () => {
+              const _n6 = createNodes(() => createPageHeadIconTsx(button.value.btnIconType, button.value.iconStyle.color || "currentColor", button.value.iconStyle.fontSize || 27));
+              return _n6;
+            }, () => Vue.createIf(() => button.value.btnSelect, () => {
+              const _n10 = _t7();
+              const _n8 = Vue.child(_n10);
+              const _n9 = Vue.next(_n8, true);
+              setNodes(_n9, () => createPageHeadIconTsx("select", "currentColor", 14));
+              Vue.renderEffect(() => {
+                Vue.setStyle(_n10, button.value.iconStyle);
+                Vue.setHtml(_n8, button.value.btnText);
+              });
+              return _n10;
+            }, () => {
+              const _n122 = _t8();
+              Vue.renderEffect(() => {
+                Vue.setStyle(_n122, button.value.iconStyle);
+                Vue.setHtml(_n122, button.value.btnText);
+              });
+              return _n122;
+            }, 769), 514), 261);
+            return _n03;
+          })(), (button, index2) => index2, 8));
+          return _n02;
+        })());
+        const _n4 = createNodes(() => navigationBar.type !== "transparent" && navigationBar.type !== "float" && (() => {
+          const _n02 = _t9();
+          Vue.renderEffect(() => Vue.setClassName(_n02, 1 | (navigationBar.titlePenetrate ? 2 : 0), [" uni-placeholder", " uni-placeholder-titlePenetrate"]));
+          return _n02;
+        })());
+        Vue.renderEffect(() => {
+          Vue.setClass(_n3, clazz.value);
+          Vue.setStyle(_n3, style.value);
+          _setTemplateRef(_n3, headRef);
+        });
+        return [_n3, _n4];
+      }, true);
+      return _n5;
+    })();
   }
 });
+function getSvgSize(size) {
+  return size == null ? 27 : size;
+}
+function getSvgColor(color) {
+  return color == null ? "#000" : color;
+}
+function onPageHeadBackButton() {
+  if (getCurrentPages().length === 1) {
+    uni.reLaunch({ url: "/" });
+  } else {
+    uni.navigateBack({
+      from: "backbutton",
+      success() {
+      }
+    });
+  }
+}
+function usePageHead(navigationBar) {
+  const clazz = Vue.computed(() => {
+    const { type, titlePenetrate, shadowColorType } = navigationBar;
+    const clazz2 = {
+      "uni-page-head": true,
+      "uni-page-head-transparent": type === "transparent",
+      "uni-page-head-titlePenetrate": titlePenetrate === "YES",
+      "uni-page-head-shadow": !!shadowColorType
+    };
+    if (shadowColorType) {
+      clazz2[`uni-page-head-shadow-${shadowColorType}`] = true;
+    }
+    return clazz2;
+  });
+  const style = Vue.computed(() => {
+    const backgroundColor = __UNI_FEATURE_NAVIGATIONBAR_TRANSPARENT__ && navigationBar.type === "transparent" ? usePageHeadTransparentBackgroundColor(navigationBar.backgroundColor) : navigationBar.backgroundColor;
+    return {
+      backgroundColor,
+      color: navigationBar.titleColor,
+      transitionDuration: navigationBar.duration,
+      transitionTimingFunction: navigationBar.timingFunc
+    };
+  });
+  return {
+    clazz,
+    style
+  };
+}
+function usePageHeadButtons({ id, navigationBar }) {
+  const left = [];
+  const right = [];
+  const { buttons } = navigationBar;
+  if (shared.isArray(buttons)) {
+    const { type } = navigationBar;
+    const isTransparent = type === "transparent";
+    const fonts = /* @__PURE__ */ Object.create(null);
+    buttons.forEach((btn, index2) => {
+      if (btn.fontSrc && !btn.fontFamily) {
+        const fontSrc = getRealPath(btn.fontSrc);
+        let fontFamily = fonts[fontSrc];
+        if (!fontFamily) {
+          fontFamily = `font${Date.now()}`;
+          fonts[fontSrc] = fontFamily;
+        }
+        btn.fontFamily = fontFamily;
+      }
+      const pageHeadBtn = usePageHeadButton(id, index2, btn, isTransparent);
+      if (btn.float === "left") {
+        left.push(pageHeadBtn);
+      } else {
+        right.push(pageHeadBtn);
+      }
+    });
+  }
+  return {
+    left,
+    right
+  };
+}
+function usePageHeadButton(pageId, index2, btn, isTransparent) {
+  const iconStyle = {
+    color: btn.color,
+    fontSize: btn.fontSize,
+    fontWeight: btn.fontWeight
+  };
+  if (btn.fontFamily) {
+    iconStyle.fontFamily = btn.fontFamily;
+  }
+  return new Proxy({
+    btnClass: {
+      "uni-page-head-btn": true,
+      "uni-page-head-btn-red-dot": !!(btn.redDot || btn.badgeText),
+      "uni-page-head-btn-select": !!btn.select
+    },
+    btnStyle: {
+      backgroundColor: isTransparent ? btn.background : "transparent",
+      width: btn.width
+    },
+    btnText: "",
+    btnIconPath: ICON_PATHS[btn.type],
+    btnIconType: btn.type,
+    badgeText: btn.badgeText,
+    iconStyle,
+    onClick() {
+      invokeHook(pageId, uniShared.ON_NAVIGATION_BAR_BUTTON_TAP, shared.extend({ index: index2 }, btn));
+    },
+    btnSelect: btn.select
+  }, { get(target, key, receiver) {
+    if (["btnText"].includes(key)) {
+      return btn.fontSrc && btn.fontFamily ? btn.text.replace("\\u", "&#x") : btn.text;
+    } else {
+      return Reflect.get(target, key, receiver);
+    }
+  } });
+}
+function usePageHeadSearchInput({ id, navigationBar: { searchInput } }) {
+  const focus = Vue.ref(false);
+  const text = Vue.ref("");
+  const composing = Vue.ref(false);
+  const { disabled } = searchInput;
+  if (disabled) {
+    const onClick = () => {
+      invokeHook(id, uniShared.ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED);
+    };
+    return {
+      focus,
+      text,
+      composing,
+      onClick
+    };
+  }
+  const onFocus = () => {
+    focus.value = true;
+    invokeHook(id, uniShared.ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, { focus: true });
+  };
+  const onBlur = () => {
+    focus.value = false;
+    invokeHook(id, uniShared.ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, { focus: false });
+  };
+  const onInput = (evt) => {
+    text.value = evt.detail.value;
+    invokeHook(id, uniShared.ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, { text: text.value });
+  };
+  const onConfirm = (evt) => {
+    invokeHook(id, uniShared.ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, { text: text.value });
+  };
+  return {
+    focus,
+    text,
+    composing,
+    onFocus,
+    onBlur,
+    onInput,
+    onConfirm
+  };
+}
 const t0$q = Vue.template('<uni-page-refresh><div class=uni-page-refresh><div class=uni-page-refresh-inner><svg class=uni-page-refresh__icon width=24 height=24 viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"></path><path d="M0 0h24v24H0z" fill=none></svg><svg class=uni-page-refresh__spinner width=24 height=24 viewBox="25 25 50 50"><circle class=uni-page-refresh__path cx=50 cy=50 r=20 fill=none stroke-width=4 stroke-miterlimit=10>', 1);
 const _sfc_main$q = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{ name: "PageRefresh" },
@@ -6068,88 +5051,104 @@ const _sfc_main$q = /* @__PURE__ */ Vue.defineVaporComponent({
     return n3;
   }
 });
-const t0$p = Vue.template("<uni-page-wrapper><uni-page-body>");
-const _sfc_main$p = /* @__PURE__ */ Vue.defineVaporComponent({
-  ...{
-    name: "PageBody",
-    __reserved: true,
-    compatConfig: { MODE: 3 }
-  },
-  __name: "pageBody",
-  __multiRoot: true,
-  setup(__props) {
-    const isX = true;
-    const hasPullDownRefresh = __UNI_FEATURE_PULL_DOWN_REFRESH__;
-    const pageMeta = hasPullDownRefresh ? usePageMeta() : null;
-    const refreshRef = Vue.ref(null);
-    const wrapperRef = Vue.ref(null);
-    const _pageRefresh = null;
-    const pageRefresh = Vue.ref(null);
-    Vue.watch(
-      () => pageMeta == null ? void 0 : pageMeta.enablePullDownRefresh,
-      () => {
-        pageRefresh.value = (pageMeta == null ? void 0 : pageMeta.enablePullDownRefresh) ? _pageRefresh : null;
-      },
-      {
-        immediate: true
-      }
-    );
-    function resize() {
-      {
-        return;
-      }
+function useBackgroundColorContent(pageMeta, pageBody) {
+  function update() {
+    {
+      return;
     }
-    const n0 = Vue.createIf(() => Vue.unref(hasPullDownRefresh) && !!Vue.unref(pageMeta) && (Vue.unref(isX) || !!Vue.unref(pageMeta).enablePullDownRefresh), () => {
-      const n2 = Vue.withComponentId("2d14e6de", () => Vue.createComponent(_sfc_main$q));
-      Vue.setStaticTemplateRef(n2, refreshRef, null, "refreshRef");
-      return n2;
-    });
-    const n8 = t0$p();
-    const n4 = Vue.child(n8);
-    Vue.renderEffect(() => Vue.setDynamicProps(n8, [pageRefresh.value]));
-    Vue.setInsertionState(n4);
-    Vue.createSlot();
-    Vue.setInsertionState(n8, 1);
-    Vue.createIf(() => Vue.unref(isX), () => {
-      const n7 = Vue.withComponentId("3b76aa59", () => Vue.createComponent(Vue.unref(ResizeSensor), { onResize: () => resize }));
-      return n7;
-    });
-    Vue.setStaticTemplateRef(n8, wrapperRef, null, "wrapperRef");
-    return [n0, n8];
   }
-});
-const t0$o = Vue.template("<uni-page>", 1);
-const _sfc_main$o = /* @__PURE__ */ Vue.defineVaporComponent({
-  ...{
-    name: "Page",
-    __reserved: true,
-    compatConfig: { MODE: 3 }
-  },
-  __name: "index-vapor",
-  setup(__props) {
+  onThemeChange(update);
+  Vue.watchEffect(update);
+}
+function usePageBody(meta, renderPage, options = {}) {
+  const pageMeta = __UNI_FEATURE_PULL_DOWN_REFRESH__ ? meta : null;
+  const refreshRef = Vue.ref(null);
+  const bodyRef = Vue.ref(null);
+  useBackgroundColorContent();
+  function setBodyRef(element) {
     var _a;
-    const hasNavigationBar = __UNI_FEATURE_NAVIGATIONBAR__;
+    bodyRef.value = element;
+    (_a = options.onElement) == null ? void 0 : _a.call(options, element);
+  }
+  const _pageRefresh = null;
+  const pageRefresh = Vue.ref(null);
+  Vue.watch(() => pageMeta == null ? void 0 : pageMeta.enablePullDownRefresh, () => {
+    pageRefresh.value = (pageMeta == null ? void 0 : pageMeta.enablePullDownRefresh) ? _pageRefresh : null;
+  }, { immediate: true });
+  function resize() {
+    {
+      return;
+    }
+  }
+  return () => (() => {
+    const _setTemplateRef = Vue.createTemplateRefSetter();
+    const _n0 = createNodes(() => __UNI_FEATURE_PULL_DOWN_REFRESH__ && !!pageMeta && true && (() => {
+      const _setTemplateRef2 = Vue.createTemplateRefSetter();
+      const _n02 = createComponent(_sfc_main$q, {
+        "data-type": () => {
+          var _a;
+          return (_a = options.attrs) == null ? void 0 : _a["data-type"];
+        },
+        style: () => {
+          var _a;
+          return ((_a = options.attrs) == null ? void 0 : _a["data-type"]) ? options.attrs.style : void 0;
+        }
+      }, null, true);
+      Vue.renderEffect(() => _setTemplateRef2(_n02, refreshRef));
+      return _n02;
+    })());
+    const _n3 = Vue.createPlainElement("uni-page-body", { $: [
+      () => options.attrs,
+      {
+        "data-page": () => meta.route,
+        "data-page-id": () => meta.id,
+        style: () => {
+          var _a;
+          return [
+            (_a = options.attrs) == null ? void 0 : _a.style,
+            options.style,
+            { overflowY: meta.disableScroll ? "hidden" : void 0 }
+          ];
+        }
+      },
+      () => pageRefresh.value
+    ] }, Vue.extend(() => {
+      const _n1 = createNodes(() => renderPage(), () => (() => {
+        const _n02 = createComponent(ResizeSensor, { onResize: () => resize }, null, true);
+        return _n02;
+      })());
+      return _n1;
+    }, { _: 1 }));
+    Vue.renderEffect(() => _setTemplateRef(_n3, setBodyRef));
+    return [_n0, _n3];
+  })();
+}
+const PageComponent = /* @__PURE__ */ defineSystemComponent({
+  name: "Page",
+  inheritAttrs: false,
+  setup() {
+    var _a;
     const pageStyle = {};
     let pageMeta = providePageMeta(getStateId());
     const navigationBar = pageMeta.navigationBar;
     const currentInstance = Vue.getCurrentInstance();
+    const pageBody = Vue.shallowRef(null);
+    Object.defineProperty(currentInstance, "__pageBodyEl", {
+      configurable: true,
+      get: () => pageBody.value
+    });
     const attrs2 = currentInstance.attrs;
     const routeComponent = currentInstance.type;
-    const pageComponent = routeComponent.__uniPageComponent;
+    const PageComponent2 = routeComponent.__uniPageComponent;
     const pageProps = usePageRoute().query;
     useDocumentTitle(pageMeta);
     currentInstance.$dialogPages = Vue.ref([]);
     currentInstance.$systemDialogPages = Vue.ref([]);
     if (isDialogPageInstance(currentInstance)) {
       pageMeta.route = attrs2.route;
-      const routePageMeta = (_a = __uniRoutes.find(
-        (route) => route.path === pageMeta.route.split("?")[0]
-      )) == null ? void 0 : _a.meta;
+      const routePageMeta = (_a = __uniRoutes.find((route) => route.path === pageMeta.route.split("?")[0])) == null ? void 0 : _a.meta;
       if (routePageMeta) {
-        routePageMeta.navigationBar = Object.assign(
-          navigationBar,
-          routePageMeta.navigationBar
-        );
+        routePageMeta.navigationBar = Object.assign(navigationBar, routePageMeta.navigationBar);
         pageMeta = Object.assign(pageMeta, routePageMeta);
       }
       pageMeta.id = createDialogPageId();
@@ -6168,40 +5167,8 @@ const _sfc_main$o = /* @__PURE__ */ Vue.defineVaporComponent({
         assignDialogPage(currentInstance, parentInstance, currentInstance);
       }
     } else {
-      useBackgroundColorContent(pageMeta);
       Vue.provide("parentInstance", currentInstance);
     }
-    function getDialogPages() {
-      const pages = [
-        ...currentInstance.$dialogPages.value.map((page) => ({
-          page,
-          type: DIALOG_TAG
-        })),
-        ...currentInstance.$systemDialogPages.value.map((page) => ({
-          page,
-          type: SYSTEM_DIALOG_TAG
-        }))
-      ];
-      pages.sort((a, b) => {
-        var _a2, _b, _c, _d;
-        const aId = ((_b = (_a2 = a.page.vm) == null ? void 0 : _a2.$basePage) == null ? void 0 : _b.id) || Number.MAX_SAFE_INTEGER;
-        const bId = ((_d = (_c = b.page.vm) == null ? void 0 : _c.$basePage) == null ? void 0 : _d.id) || Number.MAX_SAFE_INTEGER;
-        return aId - bId;
-      });
-      return pages.map(({ page, type }) => ({
-        component: page.$component,
-        type,
-        route: `${page.route}${uniShared.stringifyQuery(page.options)}`
-      }));
-    }
-    const dialogPageStyle = {
-      position: "fixed",
-      zIndex: 999,
-      top: 0,
-      right: 0,
-      bottom: 0,
-      left: 0
-    };
     function assignDialogPage(ctx, parentInstance, currentInstance2) {
       let parentDialogPages = [];
       if (isNormalDialogPageInstance(ctx)) {
@@ -6221,54 +5188,67 @@ const _sfc_main$o = /* @__PURE__ */ Vue.defineVaporComponent({
         }
       }
     }
-    const n8 = t0$o();
-    Vue.renderEffect(() => {
-      Vue.setAttr(n8, "data-page", Vue.unref(pageMeta).route);
-      Vue.setStyle(n8, pageStyle);
+    const renderPageBody = usePageBody(pageMeta, () => (() => {
+      const _setTemplateRef = Vue.createTemplateRefSetter();
+      const _n0 = createComponent(PageComponent2, { $: [() => pageProps] }, null, true);
+      _setTemplateRef(_n0, "page");
+      return _n0;
+    })(), {
+      attrs: attrs2,
+      style: pageStyle,
+      onElement(element) {
+        pageBody.value = element;
+      }
     });
-    Vue.setInsertionState(n8);
-    Vue.createIf(() => Vue.unref(hasNavigationBar) && Vue.unref(navigationBar).style !== "custom", () => {
-      const n2 = Vue.withComponentId("6ae207a0", () => Vue.createComponent(_sfc_main$r));
-      return n2;
-    });
-    Vue.setInsertionState(n8, 1);
-    Vue.withComponentId("f15f11c4", () => Vue.createComponent(_sfc_main$p, null, Vue.extend(() => {
-      const n3 = Vue.withComponentId("f15f1178", () => Vue.createDynamicComponent(
-        () => Vue.unref(pageComponent),
-        { $: [
-          () => Vue.unref(pageProps)
-        ] },
-        null,
-        36
-        /* SLOT_SINGLE_ROOT, SLOT_ROOT */
-      ));
-      Vue.setStaticTemplateRef(n3, "page");
-      return n3;
-    }, {
-      _: 1
-      /* NON_STABLE */
-    })));
-    Vue.setInsertionState(n8, 2);
-    Vue.createFor(
-      () => getDialogPages(),
-      (_for_item0) => {
-        const n7 = Vue.withComponentId("f15f0a40-" + _for_item0.value.route, () => Vue.createDynamicComponent(() => _for_item0.value.component, {
-          style: () => dialogPageStyle,
-          "data-type": () => _for_item0.value.type,
-          route: () => _for_item0.value.route
-        }));
-        return n7;
-      },
-      (dialogPage) => dialogPage.route,
-      18
-      /* IS_COMPONENT, IS_FRAGMENT */
-    );
-    return n8;
+    return () => (() => {
+      const _n0 = createNodes(() => __UNI_FEATURE_NAVIGATIONBAR__ && (() => {
+        const _setTemplateRef = Vue.createTemplateRefSetter();
+        const _n02 = Vue.createIf(() => !isDialogPageInstance(currentInstance) && navigationBar.style !== "custom", () => {
+          const _n2 = createComponent(PageHead, null, null, true);
+          _setTemplateRef(_n2, "pageHead");
+          return _n2;
+        });
+        return _n02;
+      })(), () => renderPageBody(), () => {
+        var _a2;
+        return (_a2 = dialogPageRenderer.value) == null ? void 0 : _a2.call(dialogPageRenderer, currentInstance);
+      });
+      return _n0;
+    })();
   }
 });
 function createVaporPageRouteComponent(pageComponent) {
-  return Object.assign({}, _sfc_main$o, {
+  return Object.assign({}, PageComponent, {
     __uniPageComponent: pageComponent
+  });
+}
+const systemRoutes = [];
+function registerSystemRoute(route, page, meta = {}) {
+  if (systemRoutes.includes(route)) {
+    return;
+  }
+  systemRoutes.push(route);
+  if (shared.isArray(page.styles) && page.styles.length > 0) {
+    page.styles.forEach((style, index2) => {
+      updateStyle(`${route}-style-${index2}`, style);
+    });
+  }
+  const __uniPage = setupPage(page);
+  let routeComponent;
+  routeComponent = createVaporPageRouteComponent(__uniPage);
+  routeComponent.mpType = "page";
+  __uniRoutes.push({
+    path: route,
+    component: routeComponent,
+    meta: shared.extend(
+      {
+        isQuit: false,
+        isEntry: false,
+        navigationBar: {},
+        route
+      },
+      meta
+    )
   });
 }
 var startTag = /^<([-A-Za-z0-9_]+)((?:\s+[a-zA-Z_:][-a-zA-Z0-9_:.]*(?:\s*=\s*(?:(?:"[^"]*")|(?:'[^']*')|[^>\s]+))?)*)\s*(\/?)>/;
@@ -6503,7 +5483,7 @@ const indexVapor$8 = /* @__PURE__ */ defineBuiltInComponent({
       });
       return _n0;
     })();
-    Object.defineProperty(root, "uniTagName", uniTagName$8);
+    Vue.initUniElement(root, uniTagName$8);
     return root;
   }
 });
@@ -6517,15 +5497,15 @@ const ICONS = {
     c: uniShared.PRIMARY_COLOR
   },
   success_no_circle: {
-    d: ICON_PATH_SUCCESS_NO_CIRCLE,
+    f: ICON_FONT_SUCCESS_NO_CIRCLE,
     c: uniShared.PRIMARY_COLOR
   },
   info: {
-    d: ICON_PATH_INFO,
+    f: ICON_FONT_INFO,
     c: INFO_COLOR
   },
   warn: {
-    d: ICON_PATH_WARN,
+    f: ICON_FONT_WARN,
     c: WARN_COLOR
   },
   waiting: {
@@ -6541,7 +5521,7 @@ const ICONS = {
     c: uniShared.PRIMARY_COLOR
   },
   search: {
-    d: ICON_PATH_SEARCH,
+    f: ICON_FONT_SEARCH,
     c: GREY_COLOR
   },
   clear: {
@@ -6565,9 +5545,12 @@ const iconProps = {
   }
 };
 function useIcon(props2) {
-  return Vue.computed(() => ICONS[props2.type]);
+  return Vue.computed(
+    () => ICONS[props2.type]
+  );
 }
-const _t0$9 = Vue.template("<div uni-icon uni-view> ", 1);
+const _t0$9 = Vue.template("<i class=uni-icon-font> ");
+const _t1$2 = Vue.template("<div uni-icon uni-view>", 1);
 class UniIconElement extends UniViewElement {
   static [Symbol.hasInstance](value) {
     return this === UniIconElement && value instanceof UniViewElement && value.hasAttribute("uni-icon") || Function.prototype[Symbol.hasInstance].call(this, value);
@@ -6584,12 +5567,33 @@ const indexVapor$7 = /* @__PURE__ */ defineBuiltInComponent({
   setup(props2) {
     const path = useIcon(props2);
     const root = (() => {
-      const _n0 = _t0$9();
-      const _x0 = Vue.txt(_n0);
-      setNodes(_x0, () => path.value && path.value.d && createSvgIconVNode(path.value.d, props2.color || path.value.c, rpx2px(props2.size)));
-      return _n0;
+      const _n7 = _t1$2();
+      Vue.setInsertionState(_n7);
+      Vue.createIf(() => {
+        var _a;
+        return (_a = path.value) == null ? void 0 : _a.f;
+      }, () => {
+        const _n2 = _t0$9();
+        const _x2 = Vue.txt(_n2);
+        setNodes(_x2, () => path.value.f);
+        Vue.renderEffect(() => Vue.setStyle(_n2, {
+          color: props2.color || path.value.c,
+          fontSize: rpx2px(props2.size) + "px"
+        }));
+        return _n2;
+      }, () => Vue.createIf(() => {
+        var _a;
+        return (_a = path.value) == null ? void 0 : _a.d;
+      }, () => {
+        const _n4 = createNodes(() => createSvgIconVNode(path.value.d, props2.color || path.value.c, rpx2px(props2.size)));
+        return _n4;
+      }, () => {
+        const _n6 = createNodes(null);
+        return _n6;
+      }, 514), 261);
+      return _n7;
     })();
-    Object.defineProperty(root, "uniTagName", uniTagName$7);
+    Vue.initUniElement(root, uniTagName$7);
     return root;
   }
 });
@@ -6688,8 +5692,8 @@ function useMovableAreaState(props2, rootRef) {
     }
     return get(target);
   }
-  const _onTouchstart = withWebEvent((t12) => {
-    let i = t12.touches;
+  const _onTouchstart = withWebEvent((t4) => {
+    let i = t4.touches;
     if (i) {
       if (i.length > 1) {
         let r = {
@@ -6707,11 +5711,11 @@ function useMovableAreaState(props2, rootRef) {
       }
     }
   });
-  const _onTouchmove = withWebEvent((t12) => {
-    let n = t12.touches;
+  const _onTouchmove = withWebEvent((t4) => {
+    let n = t4.touches;
     if (n) {
       if (n.length > 1) {
-        t12.preventDefault();
+        t4.preventDefault();
         let i = {
           x: n[1].pageX - n[0].pageX,
           y: n[1].pageY - n[0].pageY
@@ -6726,8 +5730,8 @@ function useMovableAreaState(props2, rootRef) {
     }
   });
   const _onTouchend = withWebEvent((e2) => {
-    let t12 = e2.touches;
-    if (!(t12 && t12.length)) {
+    let t4 = e2.touches;
+    if (!(t4 && t4.length)) {
       if (e2.changedTouches) {
         gapV.x = 0;
         gapV.y = 0;
@@ -6816,19 +5820,19 @@ const indexVapor$6 = /* @__PURE__ */ defineBuiltInComponent({
       Vue.renderEffect(() => _setTemplateRef(_n3, rootRef));
       return _n3;
     })();
-    Object.defineProperty(root, "uniTagName", uniTagName$6);
+    Vue.initUniElement(root, uniTagName$6);
     return root;
   }
 });
-function e(e2, t12, n) {
-  return e2 > t12 - n && e2 < t12 + n;
+function e(e2, t4, n) {
+  return e2 > t4 - n && e2 < t4 + n;
 }
-function t(t12, n) {
-  return e(t12, 0, n);
+function t(t4, n) {
+  return e(t4, 0, n);
 }
-function Friction(e2, t12) {
+function Friction(e2, t4) {
   this._m = e2;
-  this._f = 1e3 * t12;
+  this._f = 1e3 * t4;
   this._startTime = 0;
   this._v = 0;
 }
@@ -6846,16 +5850,16 @@ Friction.prototype.setS = function(x, y) {
   this._x_s = x;
   this._y_s = y;
 };
-Friction.prototype.s = function(t12) {
-  if (void 0 === t12) {
-    t12 = ((/* @__PURE__ */ new Date()).getTime() - this._startTime) / 1e3;
+Friction.prototype.s = function(t4) {
+  if (void 0 === t4) {
+    t4 = ((/* @__PURE__ */ new Date()).getTime() - this._startTime) / 1e3;
   }
-  if (t12 > this._t) {
-    t12 = this._t;
-    this._lastDt = t12;
+  if (t4 > this._t) {
+    t4 = this._t;
+    this._lastDt = t4;
   }
-  let x = this._x_v * t12 + 0.5 * this._x_a * Math.pow(t12, 2) + this._x_s;
-  let y = this._y_v * t12 + 0.5 * this._y_a * Math.pow(t12, 2) + this._y_s;
+  let x = this._x_v * t4 + 0.5 * this._x_a * Math.pow(t4, 2) + this._x_s;
+  let y = this._y_v * t4 + 0.5 * this._y_a * Math.pow(t4, 2) + this._y_s;
   if (this._x_a > 0 && x < this._endPositionX || this._x_a < 0 && x > this._endPositionX) {
     x = this._endPositionX;
   }
@@ -6867,16 +5871,16 @@ Friction.prototype.s = function(t12) {
     y
   };
 };
-Friction.prototype.ds = function(t12) {
-  if (void 0 === t12) {
-    t12 = ((/* @__PURE__ */ new Date()).getTime() - this._startTime) / 1e3;
+Friction.prototype.ds = function(t4) {
+  if (void 0 === t4) {
+    t4 = ((/* @__PURE__ */ new Date()).getTime() - this._startTime) / 1e3;
   }
-  if (t12 > this._t) {
-    t12 = this._t;
+  if (t4 > this._t) {
+    t4 = this._t;
   }
   return {
-    dx: this._x_v + this._x_a * t12,
-    dy: this._y_v + this._y_a * t12
+    dx: this._x_v + this._x_a * t4,
+    dy: this._y_v + this._y_a * t4
   };
 };
 Friction.prototype.delta = function() {
@@ -6889,9 +5893,9 @@ Friction.prototype.dt = function() {
   return -this._x_v / this._x_a;
 };
 Friction.prototype.done = function() {
-  const t12 = e(this.s().x, this._endPositionX) || e(this.s().y, this._endPositionY) || this._lastDt === this._t;
+  const t4 = e(this.s().x, this._endPositionX) || e(this.s().y, this._endPositionY) || this._lastDt === this._t;
   this._lastDt = null;
-  return t12;
+  return t4;
 };
 Friction.prototype.setEnd = function(x, y) {
   this._endPositionX = x;
@@ -6909,7 +5913,7 @@ function Spring(m, k, c) {
   this._endPosition = 0;
   this._startTime = 0;
 }
-Spring.prototype._solve = function(e2, t12) {
+Spring.prototype._solve = function(e2, t4) {
   const n = this._c;
   const i = this._m;
   const r = this._k;
@@ -6917,70 +5921,70 @@ Spring.prototype._solve = function(e2, t12) {
   if (o === 0) {
     const a = -n / (2 * i);
     const s = e2;
-    const l = t12 / (a * e2);
+    const l = t4 / (a * e2);
     return {
       x: function(e3) {
         return (s + l * e3) * Math.pow(Math.E, a * e3);
       },
       dx: function(e3) {
-        const t13 = Math.pow(Math.E, a * e3);
-        return a * (s + l * e3) * t13 + l * t13;
+        const t5 = Math.pow(Math.E, a * e3);
+        return a * (s + l * e3) * t5 + l * t5;
       }
     };
   }
   if (o > 0) {
     const c = (-n - Math.sqrt(o)) / (2 * i);
     const u = (-n + Math.sqrt(o)) / (2 * i);
-    const d = (t12 - c * e2) / (u - c);
+    const d = (t4 - c * e2) / (u - c);
     const h = e2 - d;
     return {
       x: function(e3) {
-        let t13;
+        let t5;
         let n2;
         if (e3 === this._t) {
-          t13 = this._powER1T;
+          t5 = this._powER1T;
           n2 = this._powER2T;
         }
         this._t = e3;
-        if (!t13) {
-          t13 = this._powER1T = Math.pow(Math.E, c * e3);
+        if (!t5) {
+          t5 = this._powER1T = Math.pow(Math.E, c * e3);
         }
         if (!n2) {
           n2 = this._powER2T = Math.pow(Math.E, u * e3);
         }
-        return h * t13 + d * n2;
+        return h * t5 + d * n2;
       },
       dx: function(e3) {
-        let t13;
+        let t5;
         let n2;
         if (e3 === this._t) {
-          t13 = this._powER1T;
+          t5 = this._powER1T;
           n2 = this._powER2T;
         }
         this._t = e3;
-        if (!t13) {
-          t13 = this._powER1T = Math.pow(Math.E, c * e3);
+        if (!t5) {
+          t5 = this._powER1T = Math.pow(Math.E, c * e3);
         }
         if (!n2) {
           n2 = this._powER2T = Math.pow(Math.E, u * e3);
         }
-        return h * c * t13 + d * u * n2;
+        return h * c * t5 + d * u * n2;
       }
     };
   }
   const p2 = Math.sqrt(4 * i * r - n * n) / (2 * i);
   const f2 = -n / 2 * i;
   const v2 = e2;
-  const g2 = (t12 - f2 * e2) / p2;
+  const g2 = (t4 - f2 * e2) / p2;
   return {
     x: function(e3) {
       return Math.pow(Math.E, f2 * e3) * (v2 * Math.cos(p2 * e3) + g2 * Math.sin(p2 * e3));
     },
     dx: function(e3) {
-      const t13 = Math.pow(Math.E, f2 * e3);
+      const t5 = Math.pow(Math.E, f2 * e3);
       const n2 = Math.cos(p2 * e3);
       const i2 = Math.sin(p2 * e3);
-      return t13 * (g2 * p2 * n2 - v2 * p2 * i2) + f2 * t13 * (g2 * i2 + v2 * n2);
+      return t5 * (g2 * p2 * n2 - v2 * p2 * i2) + f2 * t5 * (g2 * i2 + v2 * n2);
     }
   };
 };
@@ -7041,9 +6045,9 @@ Spring.prototype.done = function(n) {
   }
   return e(this.x(), this._endPosition, 0.1) && t(this.dx(), 0.1);
 };
-Spring.prototype.reconfigure = function(m, t12, c) {
+Spring.prototype.reconfigure = function(m, t4, c) {
   this._m = m;
-  this._k = t12;
+  this._k = t4;
   this._c = c;
   if (!this.done()) {
     this._solution = this._solve(this.x() - this._endPosition, this.dx());
@@ -7057,11 +6061,11 @@ Spring.prototype.damping = function() {
   return this._c;
 };
 Spring.prototype.configuration = function() {
-  function e2(e3, t13) {
-    e3.reconfigure(1, t13, e3.damping());
+  function e2(e3, t5) {
+    e3.reconfigure(1, t5, e3.damping());
   }
-  function t12(e3, t13) {
-    e3.reconfigure(1, e3.springConstant(), t13);
+  function t4(e3, t5) {
+    e3.reconfigure(1, e3.springConstant(), t5);
   }
   return [
     {
@@ -7074,22 +6078,22 @@ Spring.prototype.configuration = function() {
     {
       label: "Damping",
       read: this.damping.bind(this),
-      write: t12.bind(this, this),
+      write: t4.bind(this, this),
       min: 1,
       max: 500
     }
   ];
 };
-function STD(e2, t12, n) {
-  this._springX = new Spring(e2, t12, n);
-  this._springY = new Spring(e2, t12, n);
-  this._springScale = new Spring(e2, t12, n);
+function STD(e2, t4, n) {
+  this._springX = new Spring(e2, t4, n);
+  this._springY = new Spring(e2, t4, n);
+  this._springScale = new Spring(e2, t4, n);
   this._startTime = 0;
 }
-STD.prototype.setEnd = function(e2, t12, n, i) {
+STD.prototype.setEnd = function(e2, t4, n, i) {
   const r = (/* @__PURE__ */ new Date()).getTime();
   this._springX.setEnd(e2, i, r);
-  this._springY.setEnd(t12, i, r);
+  this._springY.setEnd(t4, i, r);
   this._springScale.setEnd(n, i, r);
   this._startTime = r;
 };
@@ -7105,10 +6109,10 @@ STD.prototype.done = function() {
   const e2 = (/* @__PURE__ */ new Date()).getTime();
   return this._springX.done(e2) && this._springY.done(e2) && this._springScale.done(e2);
 };
-STD.prototype.reconfigure = function(e2, t12, n) {
-  this._springX.reconfigure(e2, t12, n);
-  this._springY.reconfigure(e2, t12, n);
-  this._springScale.reconfigure(e2, t12, n);
+STD.prototype.reconfigure = function(e2, t4, n) {
+  this._springX.reconfigure(e2, t4, n);
+  this._springY.reconfigure(e2, t4, n);
+  this._springScale.reconfigure(e2, t4, n);
 };
 const movableViewProps = {
   direction: {
@@ -7203,19 +6207,19 @@ function useMovableView(props2, emit2) {
   const { setParent } = useMovableViewState(props2, trigger, rootRef);
   return { rootRef, setParent };
 }
-function p(t12, n) {
-  if (t12 === n) {
+function p(t4, n) {
+  if (t4 === n) {
     return 0;
   }
-  let i = t12.offsetLeft;
-  return t12.offsetParent ? i += p(t12.offsetParent, n) : 0;
+  let i = t4.offsetLeft;
+  return t4.offsetParent ? i += p(t4.offsetParent, n) : 0;
 }
-function f(t12, n) {
-  if (t12 === n) {
+function f(t4, n) {
+  if (t4 === n) {
     return 0;
   }
-  let i = t12.offsetTop;
-  return t12.offsetParent ? i += f(t12.offsetParent, n) : 0;
+  let i = t4.offsetTop;
+  return t4.offsetParent ? i += f(t4.offsetParent, n) : 0;
 }
 function g(friction, execute, endCallback) {
   let record = {
@@ -7804,7 +6808,7 @@ const indexVapor$5 = /* @__PURE__ */ defineBuiltInComponent({
       Vue.renderEffect(() => _setTemplateRef(_n3, rootRef));
       return _n3;
     })();
-    Object.defineProperty(root, "uniTagName", uniTagName$5);
+    Vue.initUniElement(root, uniTagName$5);
     return root;
   }
 });
@@ -8199,17 +7203,18 @@ const indexVapor$4 = /* @__PURE__ */ defineBuiltInComponent({
       trigger("itemclick", e2, detail);
     }
     const result = renderRichText(props2, rootRef, triggerItemClick);
-    Object.defineProperty(result, "uniTagName", uniTagName$4);
+    Vue.initUniElement(result, uniTagName$4);
     return result;
   }
 });
-const _UniScrollViewElement = class _UniScrollViewElement extends UniViewElement {
+class UniScrollViewElement extends UniViewElement {
   static [Symbol.hasInstance](value) {
-    return this === _UniScrollViewElement && value instanceof UniViewElement && value.hasAttribute("uni-scroll-view") || Function.prototype[Symbol.hasInstance].call(this, value);
+    return this === UniScrollViewElement && value instanceof UniViewElement && value.hasAttribute("uni-scroll-view") || Function.prototype[Symbol.hasInstance].call(this, value);
   }
-};
-_UniScrollViewElement.__uniElement = {};
-let UniScrollViewElement = _UniScrollViewElement;
+  static get __uniElement() {
+    return {};
+  }
+}
 const props$5 = {
   direction: { type: String, default: "vertical" },
   showScrollbar: { type: [Boolean, String], default: true },
@@ -8223,6 +7228,13 @@ const props$5 = {
 const emits = ["scroll", "scrollend", "scrolltoupper", "scrolltolower"];
 function useScrollView(props2, { emit: emit2, expose }) {
   const rootRef = Vue.ref(null);
+  const controller = Vue.reactive({
+    scrollEnabled: true,
+    showScrollbar: props2.showScrollbar !== false,
+    pagingEnabled: false,
+    scrollTo: contextScrollTo,
+    scrollIntoView: scrollIntoViewSelector
+  });
   const scrollX = Vue.computed(
     () => props2.direction === "horizontal" || props2.direction === "all"
   );
@@ -8230,30 +7242,57 @@ function useScrollView(props2, { emit: emit2, expose }) {
     () => props2.direction === "vertical" || props2.direction === "all"
   );
   const rootStyle = Vue.computed(
-    () => `overflow-x:${scrollX.value ? "auto" : "hidden"};overflow-y:${scrollY.value ? "auto" : "hidden"};`
+    () => `overflow-x:${controller.scrollEnabled && scrollX.value ? "auto" : "hidden"};overflow-y:${controller.scrollEnabled && scrollY.value ? "auto" : "hidden"};scroll-behavior:${props2.scrollWithAnimation ? "smooth" : "auto"};`
   );
   const scrollBarClassName = Vue.computed(
-    () => props2.showScrollbar === false ? "uni-scroll-view-scrollbar-hidden" : ""
+    () => controller.showScrollbar ? "" : "uni-scroll-view-scrollbar-hidden"
   );
-  function scrollTo(options) {
-    var _a;
-    (_a = rootRef.value) == null ? void 0 : _a.scrollTo(
-      Object.assign(options, {
-        behavior: props2.scrollWithAnimation ? "smooth" : "instant"
-      })
-    );
+  let initialPositionPending = true;
+  let pagingInputTimer;
+  function clearPagingInput() {
+    if (pagingInputTimer !== void 0)
+      clearTimeout(pagingInputTimer);
+    pagingInputTimer = void 0;
   }
-  function scrollIntoView(id2) {
+  function resetPaging() {
+    clearPagingInput();
+  }
+  function initialPosition() {
+    const position = {};
+    if (scrollX.value)
+      position.left = Number(props2.scrollLeft) || 0;
+    if (scrollY.value)
+      position.top = Number(props2.scrollTop) || 0;
+    return position;
+  }
+  function cacheScrollPosition(root) {
+    root.scrollTop;
+    root.scrollLeft;
+  }
+  function scrollTo(options) {
     const root = rootRef.value;
-    if (!root || !id2)
+    if (!root)
       return;
-    if (!/^[_a-zA-Z][-_a-zA-Z0-9:]*$/.test(id2)) {
-      console.error(`id error: scroll-into-view=${id2}`);
+    resetPaging();
+    root.scrollTo(options);
+    cacheScrollPosition(root);
+  }
+  function contextScrollTo(options) {
+    const position = {
+      behavior: options.animated ? "smooth" : "instant"
+    };
+    if (scrollX.value && Number.isFinite(options.left))
+      position.left = options.left;
+    if (scrollY.value && Number.isFinite(options.top))
+      position.top = options.top;
+    if (position.left === void 0 && position.top === void 0)
       return;
-    }
-    const element = root.querySelector(`[id="${id2}"]`);
-    if (!element)
-      return;
+    const target = initialPositionPending ? Object.assign(initialPosition(), position) : position;
+    initialPositionPending = false;
+    scrollTo(target);
+  }
+  function scrollToElement(element) {
+    const root = rootRef.value;
     const rootRect = root.getBoundingClientRect();
     const rect = element.getBoundingClientRect();
     const options = {};
@@ -8265,6 +7304,34 @@ function useScrollView(props2, { emit: emit2, expose }) {
     }
     if (options.left !== void 0 || options.top !== void 0)
       scrollTo(options);
+  }
+  function scrollIntoViewSelector(selector) {
+    const root = rootRef.value;
+    if (!root || !selector)
+      return;
+    let element;
+    try {
+      element = root.querySelector(selector);
+    } catch {
+      return;
+    }
+    if (element) {
+      initialPositionPending = false;
+      scrollToElement(element);
+    }
+  }
+  function scrollIntoView(id) {
+    const root = rootRef.value;
+    if (!root || !id)
+      return;
+    if (!/^[_a-zA-Z][-_a-zA-Z0-9:]*$/.test(id)) {
+      console.error(`id error: scroll-into-view=${id}`);
+      return;
+    }
+    const element = root.querySelector(`[id="${id}"]`);
+    if (!element)
+      return;
+    scrollToElement(element);
   }
   Vue.watch(
     () => [props2.scrollTop, props2.scrollLeft],
@@ -8280,6 +7347,19 @@ function useScrollView(props2, { emit: emit2, expose }) {
     { flush: "post" }
   );
   Vue.watch(() => props2.scrollIntoView, scrollIntoView, { flush: "post" });
+  Vue.watch(
+    () => props2.showScrollbar,
+    (value) => {
+      controller.showScrollbar = value !== false;
+    }
+  );
+  Vue.watch(
+    () => [controller.scrollEnabled, controller.pagingEnabled, props2.direction],
+    () => {
+      resetPaging();
+    },
+    { flush: "sync" }
+  );
   expose({ $getMain: () => rootRef.value });
   return { rootRef, rootStyle, scrollBarClassName };
 }
@@ -8316,13 +7396,16 @@ const RADIO_GROUP_KEY = "UNI_RADIO_GROUP_CTX";
 const CHECKBOX_GROUP_KEY = "UNI_CHECKBOX_GROUP_CTX";
 const PICKER_VIEW_KEY = "UNI_PICKER_VIEW_CTX";
 const labelTargets = /* @__PURE__ */ new Map();
-function findLabelTarget(id2) {
-  if (id2.length === 0)
+function findLabelTarget(id) {
+  if (id.length === 0)
     return null;
-  const targets = labelTargets.get(id2);
+  const targets = labelTargets.get(id);
   if (targets == null || targets.length === 0)
     return null;
   return targets[targets.length - 1];
+}
+function sameArrayValues(a, b) {
+  return a.length === b.length && a.every((value, index2) => value === b[index2]);
 }
 function toStringOrEmpty(val) {
   if (val == null) {
@@ -8341,6 +7424,25 @@ function classes(...classList) {
     }
     return className ?? "";
   });
+}
+const labelTargetListeners = /* @__PURE__ */ new Set();
+function subscribeLabelTargets(listener) {
+  labelTargetListeners.add(listener);
+  return () => {
+    labelTargetListeners.delete(listener);
+  };
+}
+function createLabelHoverState() {
+  const sources = /* @__PURE__ */ new Set();
+  const isLabelHovered = Vue.ref(false);
+  function setLabelHovered(source, hovered) {
+    if (hovered)
+      sources.add(source);
+    else
+      sources.delete(source);
+    isLabelHovered.value = sources.size > 0;
+  }
+  return { isLabelHovered, setLabelHovered };
 }
 function createSpaceKeyHandlers(isDisabled) {
   let spacePressed = false;
@@ -8373,7 +7475,7 @@ function createSpaceKeyHandlers(isDisabled) {
   }
   return { handleKeydown, handleKeyup, handleBlur };
 }
-const _UniButtonElement = class _UniButtonElement extends UniTextElement {
+class UniButtonElement extends UniTextElement {
   constructor() {
     super(...arguments);
     this.tagName = "BUTTON";
@@ -8387,16 +7489,17 @@ const _UniButtonElement = class _UniButtonElement extends UniTextElement {
     }
     return super.value ?? this._value;
   }
-};
-_UniButtonElement.__uniElement = { vm: true, init() {
-  Object.defineProperty(this, "_value", { value: "", writable: true, enumerable: true, configurable: true });
-} };
-let UniButtonElement = _UniButtonElement;
-const t0$n = Vue.template('<div uni-button uni-view style="display: flex;justify-content: center;flex-direction: row;align-items: center" role=button><!><span uni-text>', 1);
-const t1$a = Vue.template("<span uni-button uni-text role=button>", 1);
+  static get __uniElement() {
+    return { vm: true, init() {
+      Object.defineProperty(this, "_value", { value: "", writable: true, enumerable: true, configurable: true });
+    } };
+  }
+}
+const t0$p = Vue.template('<div uni-button uni-view style="display: flex;justify-content: center;flex-direction: row;align-items: center" role=button><!><span uni-text>', 1);
+const t1$b = Vue.template("<span uni-button uni-text role=button>", 1);
 const _uniButtonElement = { value: "BUTTON" };
 const DEFAULT_BUTTON_HOVER_CLASS_NAME = "button-hover";
-const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
+const _sfc_main$p = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "button",
     // @ts-ignore
@@ -8426,14 +7529,24 @@ const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
   setup(__props, { expose: __expose, emit: __emit }) {
     const emit2 = __emit;
     const props2 = __props;
-    const { handleKeydown: handleSpaceKeydown, handleKeyup, handleBlur } = createSpaceKeyHandlers(() => props2.disabled);
+    const mouseHoverEnabled = Vue.computed(() => {
+      const hoverClass = props2.hoverClass == null ? DEFAULT_BUTTON_HOVER_CLASS_NAME : `${props2.hoverClass}`.replace(/^\^+/, "");
+      return !props2.disabled && !props2.loading && hoverClass === DEFAULT_BUTTON_HOVER_CLASS_NAME;
+    });
+    const spaceKeys = createSpaceKeyHandlers(() => props2.disabled);
+    const pressedKeys = Vue.reactive(/* @__PURE__ */ new Set());
+    const keyboardHoverClass = Vue.computed(
+      () => pressedKeys.size > 0 && !props2.disabled && hoverClasses.value !== "none" ? hoverClasses.value : ""
+    );
     function handleKeydown(event) {
       var _a;
-      if (event.key !== "Enter") {
-        handleSpaceKeydown(event);
+      const key = event.key;
+      if (key !== "Enter" && key !== " " || event.target !== event.currentTarget || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey)
         return;
-      }
-      if (event.target !== event.currentTarget || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) {
+      if (!props2.disabled && !event.repeat)
+        pressedKeys.add(key);
+      if (key === " ") {
+        spaceKeys.handleKeydown(event);
         return;
       }
       event.preventDefault();
@@ -8441,6 +7554,33 @@ const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
         (_a = event.currentTarget) == null ? void 0 : _a.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
       }
     }
+    function handleKeyup(event) {
+      if (event.target === event.currentTarget)
+        pressedKeys.delete(event.key);
+      spaceKeys.handleKeyup(event);
+    }
+    function handleBlur() {
+      spaceKeys.handleBlur();
+      pressedKeys.clear();
+    }
+    Vue.watch(() => pressedKeys.size > 0, (pressed, _, onCleanup) => {
+      if (!pressed)
+        return;
+      const onVisibilityChange = () => {
+        if (document.visibilityState === "hidden")
+          handleBlur();
+      };
+      window.addEventListener("blur", handleBlur);
+      document.addEventListener("visibilitychange", onVisibilityChange);
+      onCleanup(() => {
+        window.removeEventListener("blur", handleBlur);
+        document.removeEventListener("visibilitychange", onVisibilityChange);
+      });
+    }, { flush: "sync" });
+    Vue.watch(() => props2.disabled, (disabled) => {
+      if (disabled)
+        handleBlur();
+    });
     const loadingRootRef = Vue.ref(null);
     Vue.watch(() => props2.loading && !props2.disabled, (_loading, wasLoading) => {
       const element = wasLoading ? loadingRootRef.value : textRef.value;
@@ -8513,7 +7653,7 @@ const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
       }
       return classes2.join(" ");
     });
-    const checkFormAndSubmitOrReset = () => {
+    const checkFormAndSubmitOrReset = (event) => {
       if (props2.formType != "submit" && props2.formType != "reset") {
         return;
       }
@@ -8521,9 +7661,9 @@ const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
         return;
       }
       if (props2.formType == "submit") {
-        formCtx.submit();
+        formCtx.submit(event);
       } else if (props2.formType == "reset") {
-        formCtx.reset();
+        formCtx.reset(event);
       }
     };
     const handleTap = (event) => {
@@ -8531,7 +7671,7 @@ const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
         return;
       }
       emit2("click", event);
-      checkFormAndSubmitOrReset();
+      checkFormAndSubmitOrReset(event);
     };
     __expose({
       getValue() {
@@ -8544,11 +7684,11 @@ const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
         return props2.loading && !props2.disabled;
       }
     });
-    const _component_loading = _sfc_main$s;
+    const _component_loading = _sfc_main$h;
     const n0 = Vue.createIf(
       () => __props.loading && !__props.disabled,
       () => {
-        const n2 = t0$n();
+        const n2 = t0$p();
         const n6 = Vue.child(n2);
         const n5 = Vue.next(n6);
         Vue.initUniElement(n2, _uniButtonElement);
@@ -8572,13 +7712,15 @@ const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
             [_plain && __props.loading, "uni-button-text-plain"],
             [_plain, "uni-button-view-plain"],
             [_size == "mini", "uni-button-text-size-mini"],
-            [_size == "default", "uni-button-text-size-default"]
+            [_size == "default", "uni-button-text-size-default"],
+            Vue.unref(keyboardHoverClass)
           )]);
           Vue.setProp(n2, "tabindex", _disabled ? -1 : 0);
           Vue.setAttr(n2, "aria-disabled", _disabled);
+          Vue.setAttr(n2, "data-mouse-hover", Vue.unref(mouseHoverEnabled));
         });
         Vue.setInsertionState(n2, n6);
-        Vue.withComponentId("0ed9fc4b", () => Vue.createComponentWithFallback(_component_loading, { class: () => ["uni-button-loading-icon", Vue.unref(classes)(
+        Vue.withComponentId("0ed9fd0d", () => Vue.createComponentWithFallback(_component_loading, { class: () => ["uni-button-loading-icon", Vue.unref(classes)(
           [Vue.unref(buttonType) == "default", "uni-loading-default"],
           [__props.plain && Vue.unref(buttonType) == "primary", "uni-loading-plain-primary"],
           [__props.plain && Vue.unref(buttonType) == "warn", "uni-loading-plain-warn"],
@@ -8598,14 +7740,14 @@ const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
         );
         Vue.setStaticTemplateRef(n5, textRef, null, "textRef");
         Vue.on(n2, "keydown", handleKeydown);
-        Vue.on(n2, "keyup", (e2) => Vue.unref(handleKeyup)(e2));
-        Vue.on(n2, "blur", (e2) => Vue.unref(handleBlur)(e2));
+        Vue.on(n2, "keyup", handleKeyup);
+        Vue.on(n2, "blur", handleBlur);
         Vue.on(n2, "click", handleTap);
         Vue.setStaticTemplateRef(n2, loadingRootRef, null, "loadingRootRef");
         return n2;
       },
       () => {
-        const n8 = t1$a();
+        const n8 = t1$b();
         Vue.initUniElement(n8, _uniButtonElement);
         Vue.renderEffect(() => {
           const _disabled = __props.disabled;
@@ -8627,10 +7769,12 @@ const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
             [_plain && __props.loading, "uni-button-text-plain"],
             [_plain, "uni-button-view-plain"],
             [_size == "mini", "uni-button-text-size-mini"],
-            [_size == "default", "uni-button-text-size-default"]
+            [_size == "default", "uni-button-text-size-default"],
+            Vue.unref(keyboardHoverClass)
           )]);
           Vue.setProp(n8, "tabindex", _disabled ? -1 : 0);
           Vue.setAttr(n8, "aria-disabled", _disabled);
+          Vue.setAttr(n8, "data-mouse-hover", Vue.unref(mouseHoverEnabled));
         });
         Vue.setInsertionState(n8);
         Vue.createSlot(
@@ -8641,8 +7785,8 @@ const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
           /* TEXT_MODE */
         );
         Vue.on(n8, "keydown", handleKeydown);
-        Vue.on(n8, "keyup", (e2) => Vue.unref(handleKeyup)(e2));
-        Vue.on(n8, "blur", (e2) => Vue.unref(handleBlur)(e2));
+        Vue.on(n8, "keyup", handleKeyup);
+        Vue.on(n8, "blur", handleBlur);
         Vue.on(n8, "click", handleTap);
         Vue.setStaticTemplateRef(n8, textRef, null, "textRef");
         return n8;
@@ -8653,7 +7797,7 @@ const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
     return n0;
   }
 });
-const _UniCheckboxElement = class _UniCheckboxElement extends UniViewElement {
+class UniCheckboxElement extends UniViewElement {
   constructor() {
     super(...arguments);
     this.tagName = "CHECKBOX";
@@ -8672,18 +7816,18 @@ const _UniCheckboxElement = class _UniCheckboxElement extends UniViewElement {
     this._checked = val;
     (_a = this.vm) == null ? void 0 : _a.setCheckboxChecked(val);
   }
-};
-_UniCheckboxElement.__uniElement = { vm: true, init() {
-  Object.defineProperty(this, "_checked", { value: false, writable: true, enumerable: true, configurable: true });
-} };
-let UniCheckboxElement = _UniCheckboxElement;
-const t0$m = Vue.template('<svg class=uni-checkbox-svg viewBox="0 0 32 32"><path fill=currentColor>', 0, 1);
-const t1$9 = Vue.template("<div uni-checkbox uni-view role=checkbox>", 1);
-const t2$1 = Vue.template("<span uni-text>");
-const t3$1 = Vue.template("<div uni-checkbox uni-view class=uni-checkbox role=checkbox><div uni-view></div>", 1);
+  static get __uniElement() {
+    return { vm: true, init() {
+      Object.defineProperty(this, "_checked", { value: false, writable: true, enumerable: true, configurable: true });
+    } };
+  }
+}
+const t0$o = Vue.template("<span uni-checkbox uni-text role=checkbox> ", 1);
+const t1$a = Vue.template("<span uni-text>");
+const t2$2 = Vue.template("<div uni-checkbox uni-view class=uni-checkbox role=checkbox><span uni-text> </span>", 1);
 const _uniCheckboxElement = { value: "CHECKBOX" };
-const iconPath$1 = "M1.952 18.080q-0.32-0.352-0.416-0.88t0.128-0.976l0.16-0.352q0.224-0.416 0.64-0.528t0.8 0.176l6.496 4.704q0.384 0.288 0.912 0.272t0.88-0.336l17.312-14.272q0.352-0.288 0.848-0.256t0.848 0.352l-0.416-0.416q0.32 0.352 0.32 0.816t-0.32 0.816l-18.656 18.912q-0.32 0.352-0.8 0.352t-0.8-0.32l-7.936-8.064z";
-const _sfc_main$m = /* @__PURE__ */ Vue.defineVaporComponent({
+const fontUnicode$1 = "";
+const _sfc_main$o = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "checkbox",
     // @ts-ignore
@@ -8706,40 +7850,44 @@ const _sfc_main$m = /* @__PURE__ */ Vue.defineVaporComponent({
     var _a, _b;
     const props2 = __props;
     const { handleKeydown, handleKeyup, handleBlur } = createSpaceKeyHandlers(() => props2.disabled);
+    const { isLabelHovered, setLabelHovered } = createLabelHoverState();
     const attrs2 = Vue.useAttrs();
     attrs2.id;
     const slots = Vue.useSlots();
     const isStringSlot = ((_a = slots["default"]) == null ? void 0 : _a["returnType"]) == "string";
     const hasDefaultSlot = slots["default"] != null;
     (_b = Vue.getCurrentInstance()) == null ? void 0 : _b.proxy;
-    const isChecked = Vue.ref(props2.checked);
+    const group = Vue.inject(CHECKBOX_GROUP_KEY, null);
+    const localChecked = Vue.ref(props2.checked);
+    const isChecked = Vue.computed(() => (group == null ? void 0 : group.modelChecked(toStringOrEmpty(props2.value))) ?? localChecked.value);
     const activeStyle = Vue.computed(() => {
       if (isChecked.value && !props2.disabled && props2.color) {
         return { color: props2.color };
       }
       return {};
     });
-    const group = Vue.inject(CHECKBOX_GROUP_KEY, null);
     Vue.inject(LABEL_KEY, null);
     const setChecked = (checked, syncGroup) => {
       if (isChecked.value == checked) {
         return;
       }
-      isChecked.value = checked;
+      localChecked.value = checked;
       if (group != null) {
         group.toggle(toStringOrEmpty(props2.value), checked, false);
       }
     };
     Vue.watch(() => props2.checked, (value) => {
-      setChecked(value);
+      if ((group == null ? void 0 : group.modelChecked(toStringOrEmpty(props2.value))) === void 0)
+        setChecked(value);
     });
     const handleTap = () => {
       if (props2.disabled) {
         return;
       }
-      isChecked.value = !isChecked.value;
+      const checked = !isChecked.value;
+      localChecked.value = checked;
       if (group != null) {
-        group.toggle(toStringOrEmpty(props2.value), isChecked.value, true);
+        group.toggle(toStringOrEmpty(props2.value), checked, true);
       }
     };
     __expose({
@@ -8753,13 +7901,20 @@ const _sfc_main$m = /* @__PURE__ */ Vue.defineVaporComponent({
     const n0 = Vue.createIf(
       () => !hasDefaultSlot,
       () => {
-        const n2 = t1$9();
+        const n2 = t0$o();
+        const x2 = Vue.txt(n2);
         Vue.initUniElement(n2, _uniCheckboxElement);
+        Vue.on(n2, "keydown", (e2) => Vue.unref(handleKeydown)(e2));
+        Vue.on(n2, "keyup", (e2) => Vue.unref(handleKeyup)(e2));
+        Vue.on(n2, "blur", (e2) => Vue.unref(handleBlur)(e2));
+        Vue.on(n2, "click", Vue.withModifiers(handleTap, ["stop"]));
         Vue.renderEffect(() => {
-          const _disabled = __props.disabled;
           const _isChecked = Vue.unref(isChecked);
+          const _disabled = __props.disabled;
           Vue.setClass(n2, ["uni-checkbox-view uni-checkbox-icon", Vue.unref(classes)(
+            [_isChecked, "uni-checkbox-active"],
             [_disabled, "uni-checkbox-disabled"],
+            [Vue.unref(isLabelHovered), "uni-checkbox-hover"],
             [!_disabled && _isChecked, __props.checkboxActiveClass],
             [!_disabled && !_isChecked, __props.checkboxClass],
             [!_disabled, __props.iconClass]
@@ -8768,51 +7923,38 @@ const _sfc_main$m = /* @__PURE__ */ Vue.defineVaporComponent({
           Vue.setProp(n2, "tabindex", _disabled ? -1 : 0);
           Vue.setAttr(n2, "aria-checked", _isChecked);
           Vue.setAttr(n2, "aria-disabled", _disabled);
+          Vue.setText(x2, Vue.normalizeUniText(Vue.toDisplayString(_isChecked ? fontUnicode$1 : "")));
         });
-        Vue.setInsertionState(n2);
-        Vue.createIf(() => Vue.unref(isChecked), () => {
-          const n6 = t0$m();
-          const n5 = Vue.child(n6);
-          Vue.setAttr(n5, "d", iconPath$1, true);
-          return n6;
-        });
-        Vue.on(n2, "keydown", (e2) => Vue.unref(handleKeydown)(e2));
-        Vue.on(n2, "keyup", (e2) => Vue.unref(handleKeyup)(e2));
-        Vue.on(n2, "blur", (e2) => Vue.unref(handleBlur)(e2));
-        Vue.on(n2, "click", Vue.withModifiers(handleTap, ["stop"]));
         return n2;
       },
       () => {
-        const n8 = t3$1();
-        const n13 = Vue.child(n8);
-        Vue.initUniElement(n8, _uniCheckboxElement);
+        const n4 = t2$2();
+        const n5 = Vue.child(n4);
+        Vue.initUniElement(n4, _uniCheckboxElement);
+        const x5 = Vue.txt(n5);
         Vue.renderEffect(() => {
           const _disabled = __props.disabled;
           const _isChecked = Vue.unref(isChecked);
-          Vue.setProp(n8, "tabindex", _disabled ? -1 : 0);
-          Vue.setAttr(n8, "aria-checked", _isChecked);
-          Vue.setAttr(n8, "aria-disabled", _disabled);
-          Vue.setClass(n13, ["uni-checkbox-view uni-checkbox-icon", Vue.unref(classes)(
+          Vue.setProp(n4, "tabindex", _disabled ? -1 : 0);
+          Vue.setAttr(n4, "aria-checked", _isChecked);
+          Vue.setAttr(n4, "aria-disabled", _disabled);
+          Vue.setClass(n5, ["uni-checkbox-view uni-checkbox-icon", Vue.unref(classes)(
+            [_isChecked, "uni-checkbox-active"],
             [_disabled, "uni-checkbox-disabled"],
+            [Vue.unref(isLabelHovered), "uni-checkbox-hover"],
             [!_disabled && _isChecked, __props.checkboxActiveClass],
             [!_disabled && !_isChecked, __props.checkboxClass],
             [!_disabled, __props.iconClass]
           )]);
-          Vue.setStyle(n13, Vue.unref(activeStyle));
+          Vue.setStyle(n5, Vue.unref(activeStyle));
+          Vue.setText(x5, Vue.normalizeUniText(Vue.toDisplayString(_isChecked ? fontUnicode$1 : "")));
         });
-        Vue.setInsertionState(n13);
-        Vue.createIf(() => Vue.unref(isChecked), () => {
-          const n12 = t0$m();
-          const n11 = Vue.child(n12);
-          Vue.setAttr(n11, "d", iconPath$1, true);
-          return n12;
-        });
-        Vue.setInsertionState(n8, 1);
+        Vue.setInsertionState(n4, 1);
         Vue.createIf(
           () => isStringSlot,
           () => {
-            const n17 = t2$1();
-            Vue.setInsertionState(n17);
+            const n9 = t1$a();
+            Vue.setInsertionState(n9);
             Vue.createSlot(
               "default",
               null,
@@ -8820,34 +7962,35 @@ const _sfc_main$m = /* @__PURE__ */ Vue.defineVaporComponent({
               256
               /* TEXT_MODE */
             );
-            return n17;
+            return n9;
           },
           () => {
-            const n19 = Vue.createSlot();
-            return n19;
+            const n11 = Vue.createSlot();
+            return n11;
           },
-          1029
-          /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_3 */
+          517
+          /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_1 */
         );
-        Vue.on(n8, "keydown", (e2) => Vue.unref(handleKeydown)(e2));
-        Vue.on(n8, "keyup", (e2) => Vue.unref(handleKeyup)(e2));
-        Vue.on(n8, "blur", (e2) => Vue.unref(handleBlur)(e2));
-        Vue.on(n8, "click", Vue.withModifiers(handleTap, ["stop"]));
-        return n8;
+        Vue.on(n4, "keydown", (e2) => Vue.unref(handleKeydown)(e2));
+        Vue.on(n4, "keyup", (e2) => Vue.unref(handleKeyup)(e2));
+        Vue.on(n4, "blur", (e2) => Vue.unref(handleBlur)(e2));
+        Vue.on(n4, "click", Vue.withModifiers(handleTap, ["stop"]));
+        return n4;
       },
-      517
-      /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_1 */
+      261
+      /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_0 */
     );
     return n0;
   }
 });
-const _UniCheckboxGroupElement = class _UniCheckboxGroupElement extends UniViewElement {
-};
-_UniCheckboxGroupElement.__uniElement = {};
-let UniCheckboxGroupElement = _UniCheckboxGroupElement;
-const t0$l = Vue.template("<div uni-checkbox-group uni-view>", 1);
+class UniCheckboxGroupElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+const t0$n = Vue.template("<div uni-checkbox-group uni-view>", 1);
 const _uniCheckboxGroupElement = { value: "CHECKBOX-GROUP" };
-const _sfc_main$l = /* @__PURE__ */ Vue.defineVaporComponent({
+const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "checkbox-group",
     // @ts-ignore
@@ -8857,23 +8000,22 @@ const _sfc_main$l = /* @__PURE__ */ Vue.defineVaporComponent({
   },
   __name: "checkbox-group",
   props: {
+    modelValue: { type: Array },
     name: { default: "", type: String }
   },
-  emits: ["change"],
+  emits: ["update:modelValue", "change"],
   setup(__props, { emit: __emit }) {
     const props2 = __props;
-    class UniCustomEvent3 {
-      constructor(type, detail) {
-        this.detail = detail;
-      }
-    }
-    class UniCheckboxGroupChangeEvent extends UniCustomEvent3 {
+    class UniCheckboxGroupChangeEvent extends UniCustomEvent$1 {
       constructor(value) {
-        super("change", { value });
+        super("change", {
+          detail: { value }
+        });
       }
     }
     const emit2 = __emit;
     const selectedValues = Vue.ref([]);
+    const values = Vue.computed(() => props2.modelValue ?? selectedValues.value);
     const initialSelected = Vue.ref([]);
     const childSetters = /* @__PURE__ */ new Map();
     let elementOrderCounter = 0;
@@ -8889,28 +8031,52 @@ const _sfc_main$l = /* @__PURE__ */ Vue.defineVaporComponent({
         selectedValues.value.splice(i, 1);
       }
     };
-    const updateSelection2 = (value, checked) => {
+    const updateSelection = (value, checked) => {
       if (checked) {
         ensureIncluded(value);
       } else {
         ensureExcluded(value);
       }
     };
-    const dispatchEvent = () => {
-      const sortedValues = selectedValues.value.slice().sort((a, b) => {
-        const orderA = elementOrderMap.get(a) ?? 0;
-        const orderB = elementOrderMap.get(b) ?? 0;
+    const sortedValues = () => {
+      return selectedValues.value.slice().sort((a, b) => {
+        const orderA = elementOrderMap.get(a) ?? elementOrderCounter;
+        const orderB = elementOrderMap.get(b) ?? elementOrderCounter;
         return orderA - orderB;
       });
-      emit2("change", new UniCheckboxGroupChangeEvent(sortedValues));
     };
+    Vue.watch(() => props2.modelValue, (next, previous) => {
+      if (next !== void 0 || previous === void 0)
+        return;
+      const retained = new Set(previous.filter((value) => childSetters.has(value)));
+      selectedValues.value = Array.from(retained);
+      childSetters.forEach((setChecked, value) => setChecked(retained.has(value)));
+    });
     const ctx = {
-      register: (value, checked, setChecked) => {
+      modelChecked: (value) => {
+        var _a;
+        return (_a = props2.modelValue) == null ? void 0 : _a.includes(value);
+      },
+      register: (value, checked, setChecked, previous) => {
+        const order = previous === void 0 ? void 0 : elementOrderMap.get(previous);
+        if (previous !== void 0)
+          ctx.unregister(previous);
         childSetters.set(value, setChecked);
-        elementOrderMap.set(value, elementOrderCounter++);
-        updateSelection2(value, checked);
-        if (initialSelected.value.indexOf(value) == -1 && checked) {
-          initialSelected.value.push(value);
+        elementOrderMap.set(value, order ?? elementOrderCounter++);
+        const initial = initialSelected.value;
+        if (props2.modelValue === void 0) {
+          updateSelection(value, checked);
+          if (previous === void 0 && checked && !initial.includes(value))
+            initial.push(value);
+        }
+        if (previous !== void 0 && previous !== value) {
+          const index2 = initial.indexOf(previous);
+          if (index2 < 0)
+            return;
+          if (initial.includes(value))
+            initial.splice(index2, 1);
+          else
+            initial[index2] = value;
         }
       },
       unregister: (value) => {
@@ -8919,9 +8085,16 @@ const _sfc_main$l = /* @__PURE__ */ Vue.defineVaporComponent({
         elementOrderMap.delete(value);
       },
       toggle: (value, checked, emitChange) => {
-        updateSelection2(value, checked);
-        if (emitChange) {
-          dispatchEvent();
+        const changed = values.value.includes(value) !== checked;
+        if (props2.modelValue !== void 0)
+          selectedValues.value = props2.modelValue.slice();
+        updateSelection(value, checked);
+        if (emitChange || props2.modelValue !== void 0) {
+          const next = sortedValues();
+          if (changed)
+            emit2("update:modelValue", next);
+          if (emitChange)
+            emit2("change", new UniCheckboxGroupChangeEvent(next));
         }
       },
       isChecked: (value) => {
@@ -8931,24 +8104,26 @@ const _sfc_main$l = /* @__PURE__ */ Vue.defineVaporComponent({
     };
     Vue.provide(CHECKBOX_GROUP_KEY, ctx);
     Vue.inject(FORM_KEY, null);
-    const n0 = t0$l();
+    const n0 = t0$n();
     Vue.initUniElement(n0, _uniCheckboxGroupElement);
     Vue.setInsertionState(n0);
     Vue.createSlot();
     return n0;
   }
 });
-const _UniFlowItemElement = class _UniFlowItemElement extends UniViewElement {
-};
-_UniFlowItemElement.__uniElement = {};
-let UniFlowItemElement = _UniFlowItemElement;
-const _UniWaterflowElement = class _UniWaterflowElement extends UniScrollViewElement {
-};
-_UniWaterflowElement.__uniElement = {};
-let UniWaterflowElement = _UniWaterflowElement;
-const t0$k = Vue.template('<div uni-flow-item uni-view class=uni-flow-item style="position: absolute; top: 0; left: 0; width: 0px">', 1);
+class UniFlowItemElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+class UniWaterflowElement extends UniScrollViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+const t0$m = Vue.template('<div uni-flow-item uni-view class=uni-flow-item style="position: absolute; top: 0; left: 0; width: 0px">', 1);
 const _uniFlowItemElement = { value: "FLOW-ITEM" };
-const _sfc_main$k = /* @__PURE__ */ Vue.defineVaporComponent({
+const _sfc_main$m = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "flow-item",
     rootElement: {
@@ -8970,8 +8145,15 @@ const _sfc_main$k = /* @__PURE__ */ Vue.defineVaporComponent({
     const item = {
       size: -1,
       updateItemOffset(x, y) {
-        if (element.value)
-          element.value.style.translate = `${x}px ${y}px`;
+        var _a;
+        const style = (_a = element.value) == null ? void 0 : _a.style;
+        if (!style)
+          return;
+        if (typeof style.translate === "string") {
+          style.translate = `${x}px ${y}px`;
+        } else {
+          style.transform = `translate(${x}px, ${y}px)`;
+        }
       },
       updateItemCrossAxisSize(width) {
         if (element.value)
@@ -9028,7 +8210,7 @@ const _sfc_main$k = /* @__PURE__ */ Vue.defineVaporComponent({
       { flush: "post" }
     );
     __expose({ recycleHooks });
-    const n0 = t0$k();
+    const n0 = t0$m();
     Vue.initUniElement(n0, _uniFlowItemElement);
     Vue.setInsertionState(n0);
     Vue.createSlot();
@@ -9036,13 +8218,14 @@ const _sfc_main$k = /* @__PURE__ */ Vue.defineVaporComponent({
     return n0;
   }
 });
-const _UniFormElement = class _UniFormElement extends UniViewElement {
-};
-_UniFormElement.__uniElement = {};
-let UniFormElement = _UniFormElement;
-const t0$j = Vue.template("<div uni-form uni-view class=uni-form>", 1);
+class UniFormElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+const t0$l = Vue.template("<div uni-form uni-view class=uni-form>", 1);
 const _uniFormElement = { value: "FORM" };
-const _sfc_main$j = /* @__PURE__ */ Vue.defineVaporComponent({
+const _sfc_main$l = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "form",
     // @ts-ignore
@@ -9057,19 +8240,18 @@ const _sfc_main$j = /* @__PURE__ */ Vue.defineVaporComponent({
   emits: ["submit", "reset"],
   setup(__props, { expose: __expose, emit: __emit }) {
     const props2 = __props;
-    class UniCustomEvent3 {
-      constructor(type, detail) {
-        this.detail = detail;
-      }
-    }
-    class UniFormSubmitEvent extends UniCustomEvent3 {
+    class UniFormSubmitEvent extends UniCustomEvent$1 {
       constructor(value) {
-        super("submit", { value });
+        super("submit", {
+          detail: { value }
+        });
       }
     }
-    class UniFormResetEvent extends UniCustomEvent3 {
+    class UniFormResetEvent extends UniCustomEvent$1 {
       constructor() {
-        super("reset", {});
+        super("reset", {
+          detail: {}
+        });
       }
     }
     const emit2 = __emit;
@@ -9086,7 +8268,7 @@ const _sfc_main$j = /* @__PURE__ */ Vue.defineVaporComponent({
       }
       fields.delete(name);
     }
-    function submit() {
+    function submit(event) {
       if (props2.disabled) {
         return;
       }
@@ -9096,7 +8278,7 @@ const _sfc_main$j = /* @__PURE__ */ Vue.defineVaporComponent({
       });
       emit2("submit", new UniFormSubmitEvent(data));
     }
-    function reset() {
+    function reset(event) {
       if (props2.disabled) {
         return;
       }
@@ -9108,20 +8290,21 @@ const _sfc_main$j = /* @__PURE__ */ Vue.defineVaporComponent({
     const ctx = { registerField, unregisterField, submit, reset };
     Vue.provide(FORM_KEY, ctx);
     __expose({ submit, reset });
-    const n0 = t0$j();
+    const n0 = t0$l();
     Vue.initUniElement(n0, _uniFormElement);
     Vue.setInsertionState(n0);
     Vue.createSlot();
     return n0;
   }
 });
-const _UniLabelElement = class _UniLabelElement extends UniViewElement {
-};
-_UniLabelElement.__uniElement = {};
-let UniLabelElement = _UniLabelElement;
-const t0$i = Vue.template("<div uni-label uni-view class=uni-label>", 1);
+class UniLabelElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+const t0$k = Vue.template("<div uni-label uni-view class=uni-label>", 1);
 const _uniLabelElement = { value: "LABEL" };
-const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
+const _sfc_main$k = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "label",
     // @ts-ignore
@@ -9139,21 +8322,26 @@ const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
     const { handleKeydown, handleKeyup, handleBlur } = createSpaceKeyHandlers(() => props2.disabled);
     const children = [];
     function register(child) {
-      if (child.id && child.id.length > 0) {
-        const idx = children.findIndex((c) => c.id === child.id);
-        if (idx !== -1) {
-          children[idx] = child;
-          return;
-        }
-      }
-      children.push(child);
+      const index2 = child.id ? children.findIndex((c) => c.id === child.id) : -1;
+      if (index2 !== -1)
+        children[index2] = child;
+      else
+        children.push(child);
+      syncLabelHover();
+      return () => {
+        const index22 = children.indexOf(child);
+        if (index22 !== -1)
+          children.splice(index22, 1);
+        syncLabelHover();
+      };
     }
-    function unregister(id2) {
-      if (!id2)
+    function unregister(id) {
+      if (!id)
         return;
-      const idx = children.findIndex((c) => c.id === id2);
+      const idx = children.findIndex((c) => c.id === id);
       if (idx !== -1) {
         children.splice(idx, 1);
+        syncLabelHover();
       }
     }
     const ctx = { register, unregister };
@@ -9171,6 +8359,28 @@ const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
         return null;
       return children[0];
     }
+    const hoverSource = {};
+    let mouseInside = false;
+    let hoverTarget = null;
+    function syncLabelHover() {
+      var _a, _b;
+      const next = mouseInside && !props2.disabled ? findTarget() : null;
+      if (next === hoverTarget)
+        return;
+      (_a = hoverTarget == null ? void 0 : hoverTarget.setLabelHovered) == null ? void 0 : _a.call(hoverTarget, hoverSource, false);
+      hoverTarget = next;
+      (_b = hoverTarget == null ? void 0 : hoverTarget.setLabelHovered) == null ? void 0 : _b.call(hoverTarget, hoverSource, true);
+    }
+    function handleMouseenter() {
+      mouseInside = true;
+      syncLabelHover();
+    }
+    function handleMouseleave() {
+      mouseInside = false;
+      syncLabelHover();
+    }
+    Vue.watch(() => [props2.for, props2.disabled], syncLabelHover);
+    subscribeLabelTargets(syncLabelHover);
     const handleTap = (event) => {
       var _a;
       const eventTarget = event.target;
@@ -9194,7 +8404,7 @@ const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
         return;
       target.activate(event);
     };
-    const n0 = t0$i();
+    const n0 = t0$k();
     Vue.initUniElement(n0, _uniLabelElement);
     Vue.renderEffect(() => {
       const _disabled = __props.disabled;
@@ -9206,29 +8416,35 @@ const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
     Vue.on(n0, "keydown", (e2) => Vue.unref(handleKeydown)(e2));
     Vue.on(n0, "keyup", (e2) => Vue.unref(handleKeyup)(e2));
     Vue.on(n0, "blur", (e2) => Vue.unref(handleBlur)(e2));
+    Vue.on(n0, "mouseenter", handleMouseenter);
+    Vue.on(n0, "mouseleave", handleMouseleave);
     Vue.on(n0, "click", handleTap);
     return n0;
   }
 });
-const _UniListItemElement = class _UniListItemElement extends UniViewElement {
-};
-_UniListItemElement.__uniElement = {};
-let UniListItemElement = _UniListItemElement;
-const _UniStickySectionElement = class _UniStickySectionElement extends UniViewElement {
-};
-_UniStickySectionElement.__uniElement = {};
-let UniStickySectionElement = _UniStickySectionElement;
-const _UniStickyHeaderElement = class _UniStickyHeaderElement extends UniViewElement {
-};
-_UniStickyHeaderElement.__uniElement = {};
-let UniStickyHeaderElement = _UniStickyHeaderElement;
-const _UniListViewElement = class _UniListViewElement extends UniScrollViewElement {
-};
-_UniListViewElement.__uniElement = {};
-let UniListViewElement = _UniListViewElement;
-const t0$h = Vue.template('<div uni-list-item uni-view class=uni-list-item style="position: absolute; top: 0; left: 0; width: 100%">', 1);
+class UniListItemElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+class UniStickySectionElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+class UniStickyHeaderElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+class UniListViewElement extends UniScrollViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+const t0$j = Vue.template('<div uni-list-item uni-view class=uni-list-item style="position: absolute; top: 0; left: 0; width: 100%">', 1);
 const _uniListItemElement = { value: "LIST-ITEM" };
-const _sfc_main$h = /* @__PURE__ */ Vue.defineVaporComponent({
+const _sfc_main$j = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "list-item",
     rootElement: {
@@ -9250,8 +8466,15 @@ const _sfc_main$h = /* @__PURE__ */ Vue.defineVaporComponent({
     const item = {
       size: -1,
       updateItemOffset(offset) {
-        if (element.value)
-          element.value.style.translate = `0 ${offset}px`;
+        var _a;
+        const style = (_a = element.value) == null ? void 0 : _a.style;
+        if (!style)
+          return;
+        if (typeof style.translate === "string") {
+          style.translate = `0 ${offset}px`;
+        } else {
+          style.transform = `translateY(${offset}px)`;
+        }
       }
     };
     const recycleHooks = /* @__PURE__ */ new Map([
@@ -9300,7 +8523,7 @@ const _sfc_main$h = /* @__PURE__ */ Vue.defineVaporComponent({
       { flush: "post" }
     );
     __expose({ recycleHooks });
-    const n0 = t0$h();
+    const n0 = t0$j();
     Vue.initUniElement(n0, _uniListItemElement);
     Vue.setInsertionState(n0);
     Vue.createSlot();
@@ -9313,7 +8536,7 @@ class RecycleListItemDataStore {
     this.list = [];
     this.keyItemMap = /* @__PURE__ */ new Map();
     this.itemInstanceMap = /* @__PURE__ */ new Map();
-    this.defaultItemSize = 150;
+    this.defaultItemSize = 100;
   }
   realItemSize(item) {
     return item.size < 0 ? this.defaultItemSize : item.size;
@@ -9352,19 +8575,24 @@ class RecycleListItemDataStore {
         instance.updateItemOffset(item.offset + baseOffset);
     });
   }
-  getRenderRange(min, max) {
+  firstItemIndexAt(offset, includeEnd) {
     let low = 0;
     let high = this.list.length;
     while (low < high) {
       const mid = low + high >>> 1;
       const item = this.list[mid];
-      if (item.offset + this.realItemSize(item) < min)
+      const end = item.offset + this.realItemSize(item);
+      if (includeEnd ? end < offset : end <= offset)
         low = mid + 1;
       else
         high = mid;
     }
-    const start = low;
-    high = this.list.length;
+    return low;
+  }
+  getRenderRange(min, max) {
+    const start = this.firstItemIndexAt(min, true);
+    let low = start;
+    let high = this.list.length;
     while (low < high) {
       const mid = low + high >>> 1;
       if (this.list[mid].offset <= max)
@@ -9375,10 +8603,22 @@ class RecycleListItemDataStore {
     return [start, low - start];
   }
 }
-const t0$g = Vue.template("<div uni-view></div>");
-const t1$8 = Vue.template('<div uni-view style="position: relative; overflow: visible; overflow-anchor: none"><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
+function getObservedBorderBoxHeight(entry) {
+  var _a, _b;
+  const blockSize = (_b = (_a = entry.borderBoxSize) == null ? void 0 : _a[0]) == null ? void 0 : _b.blockSize;
+  if (blockSize !== void 0)
+    return blockSize;
+  const { height } = entry.contentRect;
+  if (height === 0 && entry.target.getClientRects().length === 0)
+    return 0;
+  const style = getComputedStyle(entry.target);
+  return height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
+}
+const t0$i = Vue.template("<div uni-view></div>");
+const t1$9 = Vue.template('<div uni-view style="position: relative; overflow: visible; overflow-anchor: none"><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
 const _uniListViewElement = { value: "LIST-VIEW" };
-const _sfc_main$g = /* @__PURE__ */ Vue.defineVaporComponent({
+const cachedSizeMultiplier = 4;
+const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "list-view",
     rootElement: {
@@ -9393,7 +8633,6 @@ const _sfc_main$g = /* @__PURE__ */ Vue.defineVaporComponent({
   },
   setup(__props, { expose: __expose }) {
     const props2 = __props;
-    Vue.useAttrs();
     const scrollElement = Vue.ref(null);
     const headerElement = Vue.ref(null);
     const bodyElement = Vue.ref(null);
@@ -9411,8 +8650,8 @@ const _sfc_main$g = /* @__PURE__ */ Vue.defineVaporComponent({
     let fastScrollOffset = 0;
     let lastScrollTimestamp = 0;
     let lastScrollOffset = 0;
-    let cachedSizeStart = 200;
-    let cachedSizeEnd = 200;
+    let maxItemSize = store.defaultItemSize;
+    let cachedSize = maxItemSize * cachedSizeMultiplier;
     let scrolling = false;
     let scrollEndTimer;
     let queued = false;
@@ -9425,8 +8664,7 @@ const _sfc_main$g = /* @__PURE__ */ Vue.defineVaporComponent({
     let pendingScrollId = props2.scrollIntoView;
     let targetOffset = -1;
     let itemSizeChangedCompensation = 0;
-    let sizeChangeAnchorKey;
-    let sizeChangeAnchorOffset = 0;
+    let sizeChangeAnchor;
     Vue.provide("__uni_recycle_view_instance", Vue.getCurrentInstance());
     Vue.provide("__uni_recycle_state_map", /* @__PURE__ */ new Map());
     Vue.provide("__uni_recycle_list", {
@@ -9443,12 +8681,13 @@ const _sfc_main$g = /* @__PURE__ */ Vue.defineVaporComponent({
       if (listIds.length !== keys.length)
         return;
       idKeyMap.clear();
-      listIds.forEach((id2, index2) => {
-        if (id2 && keys[index2])
-          idKeyMap.set(id2, keys[index2]);
+      listIds.forEach((id, index2) => {
+        if (id && keys[index2])
+          idKeyMap.set(id, keys[index2]);
       });
     }
     function updateList(newList) {
+      resetItemSizeChangeCompensation();
       if (listDataStatus === 0 && newList.length)
         listDataStatus = 1;
       else if (listDataStatus === 1)
@@ -9476,18 +8715,32 @@ const _sfc_main$g = /* @__PURE__ */ Vue.defineVaporComponent({
       const item = store.keyItemMap.get(key);
       if (!item || item.size === height)
         return;
+      if (height > maxItemSize) {
+        maxItemSize = height;
+        cachedSize = maxItemSize * cachedSizeMultiplier;
+      }
       item.size = height;
       store.rebuildItemOffsetsFrom(item.index + 1);
-      if (scrolling && !scrollTarget && sizeChangeAnchorKey) {
-        const anchor = store.keyItemMap.get(sizeChangeAnchorKey);
+      if (sizeChangeAnchor && !scrollTarget && (scrolling || shouldAnchorToBottom())) {
+        const anchor = store.keyItemMap.get(sizeChangeAnchor.key);
         if (anchor)
-          itemSizeChangedCompensation = anchor.offset - sizeChangeAnchorOffset;
+          itemSizeChangedCompensation = anchor.offset - sizeChangeAnchor.offset;
       }
       queueLayout();
     }
     function syncDefaultItemSize(height) {
       if (height > 0)
         sectionMap.forEach((section) => section.applyDefaultItemSize(height));
+    }
+    function shouldAnchorToBottom() {
+      return props2.initialScrollBottom && maintainInitialScrollBottom && listDataStatus === 1 && !sectionMap.size && !scrolling;
+    }
+    function resetItemSizeChangeCompensation() {
+      sizeChangeAnchor = void 0;
+      itemSizeChangedCompensation = 0;
+      if (scrollElement.value)
+        realScrollOffset = scrollOffset = Math.max(0, scrollElement.value.scrollTop);
+      fastScrollOffset = 0;
     }
     function queueLayout() {
       if (queued || destroyed)
@@ -9533,15 +8786,17 @@ const _sfc_main$g = /* @__PURE__ */ Vue.defineVaporComponent({
         }
       }
       if (scrollTarget) {
+        resetItemSizeChangeCompensation();
         pendingScrollId = "";
         maintainInitialScrollBottom = false;
-        cachedSizeStart = 0;
         targetOffset = -1;
       }
     }
-    function scrollToOffset(offset) {
+    function scrollToOffset(offset, followScrollBehavior = false) {
       const element = scrollElement.value;
-      element.scrollTo(0, offset);
+      element.scrollTo(
+        followScrollBehavior ? { top: offset } : { top: offset, behavior: "instant" }
+      );
       realScrollOffset = element.scrollTop;
       scrollOffset = realScrollOffset;
       fastScrollOffset = 0;
@@ -9549,39 +8804,51 @@ const _sfc_main$g = /* @__PURE__ */ Vue.defineVaporComponent({
     function updateRenderList() {
       const element = scrollElement.value;
       const sections = linkSection();
-      if (placeholderElement.value)
-        placeholderElement.value.style.height = `${sections.length ? 0 : store.contentSize}px`;
       resolveScrollTarget(sections);
+      const anchorToBottom = shouldAnchorToBottom();
+      let compensatedScrollTop;
+      if (anchorToBottom && headerSize + store.contentSize > size) {
+        const last = store.list[store.list.length - 1];
+        if ((sizeChangeAnchor == null ? void 0 : sizeChangeAnchor.key) !== last.key) {
+          sizeChangeAnchor = { key: last.key, offset: last.offset - itemSizeChangedCompensation };
+        }
+      } else if (!scrolling && sizeChangeAnchor) {
+        if (itemSizeChangedCompensation !== 0)
+          compensatedScrollTop = Math.max(0, realScrollOffset + itemSizeChangedCompensation);
+        sizeChangeAnchor = void 0;
+        itemSizeChangedCompensation = 0;
+      }
+      const placeholderSize = sections.length ? 0 : store.contentSize - itemSizeChangedCompensation;
+      if (placeholderElement.value)
+        placeholderElement.value.style.height = `${placeholderSize}px`;
+      store.updateItemOffset(fastScrollOffset - itemSizeChangedCompensation);
       if (scrollTarget) {
         const { key, section } = scrollTarget;
         const item = store.keyItemMap.get(key);
         const offset = section ? section.offsetTop + (key ? section.getItemOffset(key) : 0) : item ? item.offset : -1;
         if (offset >= 0 && targetOffset !== offset + headerSize) {
           targetOffset = offset + headerSize;
-          scrollToOffset(
-            targetOffset
-          );
+          scrollToOffset(targetOffset, true);
         }
-      } else if (!sections.length && !scrolling) {
-        if (props2.initialScrollBottom && maintainInitialScrollBottom && listDataStatus === 1) {
-          scrollToOffset(
-            Math.max(element.scrollHeight, headerSize + store.contentSize) - size
-          );
-        } else if (props2.scrollAnchoring && anchorKey) {
-          const anchor = store.keyItemMap.get(anchorKey);
-          if (anchor) {
-            scrollToOffset(realScrollOffset + anchor.offset - anchorOffset);
-            anchorOffset = anchor.offset;
-          } else
-            anchorKey = void 0;
-        }
+      } else if (anchorToBottom) {
+        scrollToOffset(Math.max(0, element.scrollHeight - element.clientHeight));
+      } else if (compensatedScrollTop !== void 0) {
+        scrollToOffset(compensatedScrollTop);
+      } else if (!sections.length && !scrolling && props2.scrollAnchoring && anchorKey) {
+        const anchor = store.keyItemMap.get(anchorKey);
+        if (anchor) {
+          const delta = anchor.offset - anchorOffset;
+          if (delta !== 0)
+            scrollToOffset(realScrollOffset + delta);
+          anchorOffset = anchor.offset;
+        } else
+          anchorKey = void 0;
       }
       const min = Math.max(
         0,
-        scrollOffset - headerSize - cachedSizeStart + itemSizeChangedCompensation + 0.2
+        scrollOffset - headerSize - cachedSize + itemSizeChangedCompensation + 0.2
       );
-      const max = scrollOffset - headerSize + size + cachedSizeEnd + itemSizeChangedCompensation - 0.2;
-      store.updateItemOffset(fastScrollOffset - itemSizeChangedCompensation);
+      const max = scrollOffset - headerSize + size + cachedSize + itemSizeChangedCompensation - 0.2;
       updateRenderInfo(...store.getRenderRange(min, max));
       for (const section of sections) {
         section.onScrollContextUpdate({
@@ -9598,45 +8865,42 @@ const _sfc_main$g = /* @__PURE__ */ Vue.defineVaporComponent({
       anchorKey = void 0;
       if (!props2.scrollAnchoring || realScrollOffset <= 0 || sectionMap.size)
         return;
-      const offset = realScrollOffset - headerSize;
-      const [index2] = store.getRenderRange(offset, offset);
-      const item = store.list[index2];
+      const offset = realScrollOffset - headerSize + itemSizeChangedCompensation;
+      const item = store.list[store.firstItemIndexAt(offset, true)];
       if (item) {
         anchorKey = item.key;
-        anchorOffset = item.offset;
+        anchorOffset = item.offset - itemSizeChangedCompensation;
       }
     }
-    function onScroll(e2) {
+    function onScroll() {
       const element = scrollElement.value;
-      const offset = Math.max(0, e2.detail.scrollTop);
+      let offset = Math.max(0, element.scrollTop);
       if (offset < element.scrollHeight - size - 0.2 && Math.abs(offset - realScrollOffset) > 0.2)
         maintainInitialScrollBottom = false;
       if (!scrolling) {
         scrolling = true;
         anchorKey = void 0;
-        const item = store.list[renderRange.value[0] + renderRange.value[1] - 1];
-        sizeChangeAnchorKey = item && item.key;
-        sizeChangeAnchorOffset = item ? item.offset : 0;
+        if (!sizeChangeAnchor && itemSizeChangedCompensation === 0) {
+          const start = Math.max(0, offset - headerSize - fastScrollOffset);
+          const item = store.list[store.firstItemIndexAt(start, false)];
+          if (item)
+            sizeChangeAnchor = { key: item.key, offset: item.offset };
+        }
       }
-      if (offset === 0 || offset >= store.contentSize - size)
-        itemSizeChangedCompensation = 0;
-      if (offset + itemSizeChangedCompensation < 0) {
-        itemSizeChangedCompensation = 0;
+      if (offset > 0 && offset + itemSizeChangedCompensation < 0) {
         scrollToOffset(0);
-        return;
+        offset = 0;
+      }
+      if (offset === 0) {
+        sizeChangeAnchor = void 0;
+        itemSizeChangedCompensation = 0;
       }
       const timestamp = Date.now();
       const elapsed = timestamp - lastScrollTimestamp;
       const delta = offset - lastScrollOffset;
       realScrollOffset = offset;
-      cachedSizeStart = scrollTarget ? 0 : 200;
-      cachedSizeEnd = 200;
       const fast = sectionMap.size === 0 && !scrollTarget && lastScrollTimestamp > 0 && elapsed > 0 && Math.abs(delta / elapsed) > 15 && offset > 1 && offset < element.scrollHeight - size - 1;
       if (fast) {
-        if (delta > 0)
-          cachedSizeStart = 0;
-        else
-          cachedSizeEnd = 0;
         scrollOffset += Math.sign(delta) * Math.min(Math.abs(delta), 120);
         fastScrollOffset = offset - scrollOffset;
       } else {
@@ -9654,33 +8918,32 @@ const _sfc_main$g = /* @__PURE__ */ Vue.defineVaporComponent({
       if (!scrolling)
         return;
       scrolling = false;
-      if (itemSizeChangedCompensation)
-        scrollToOffset(realScrollOffset + itemSizeChangedCompensation);
-      itemSizeChangedCompensation = 0;
-      sizeChangeAnchorKey = void 0;
       scrollOffset = realScrollOffset;
       fastScrollOffset = 0;
       lastScrollTimestamp = 0;
       updateRenderList();
       scrollTarget = void 0;
-      cachedSizeStart = 200;
-      cachedSizeEnd = 200;
       updateScrollAnchorItem();
     }
     new ResizeObserver((entries2) => {
       for (const entry of entries2) {
-        if (entry.target === scrollElement.value)
-          size = entry.contentRect.height;
-        else if (entry.target === headerElement.value)
-          headerSize = entry.borderBoxSize[0].blockSize;
+        if (entry.target === scrollElement.value) {
+          const height = entry.target.clientHeight;
+          if (size > 0 && height !== size) {
+            maintainInitialScrollBottom = false;
+            resetItemSizeChangeCompensation();
+          }
+          size = height;
+        } else if (entry.target === headerElement.value)
+          headerSize = getObservedBorderBoxHeight(entry);
       }
       queueLayout();
     });
     new MutationObserver(queueLayout);
     Vue.watch(
       () => props2.scrollIntoView,
-      (id2) => {
-        pendingScrollId = id2;
+      (id) => {
+        pendingScrollId = id;
         scrollTarget = void 0;
         queueLayout();
       }
@@ -9689,30 +8952,24 @@ const _sfc_main$g = /* @__PURE__ */ Vue.defineVaporComponent({
     Vue.watch(() => props2.initialScrollBottom, queueLayout);
     __expose({ renderRange, updateList, updateListIds, updateRenderInfo });
     const n9 = Vue.withComponentId("34459316", () => Vue.createComponent(__syscom_0, { onScroll: () => onScroll }, {
-      "refresher": Vue.extend(() => {
-        const n7 = Vue.createSlot(
-          "refresher",
-          null,
-          null,
-          4
-          /* FORWARDED */
-        );
+      "refresher": Vue.extend((_slotProps, _uniTextMode) => {
+        const n7 = Vue.createSlot("refresher", null, null, 4 | (_uniTextMode ? 256 : 0));
         return n7;
       }, {
         _: 1
         /* NON_STABLE */
       }),
       "default": () => {
-        const n1 = t0$g();
+        const n1 = t0$i();
         Vue.setInsertionState(n1);
         Vue.createSlot("header");
-        const n4 = t1$8();
+        const n4 = t1$9();
         const n2 = Vue.child(n4);
         Vue.setStaticTemplateRef(n1, headerElement, null, "headerElement");
         Vue.setStaticTemplateRef(n2, placeholderElement, null, "placeholderElement");
         Vue.setInsertionState(n4, 1);
         Vue.createSlot();
-        const n6 = t0$g();
+        const n6 = t0$i();
         Vue.setStaticTemplateRef(n4, bodyElement, null, "bodyElement");
         Vue.setInsertionState(n6);
         Vue.createSlot("footer");
@@ -9728,23 +8985,87 @@ const _sfc_main$g = /* @__PURE__ */ Vue.defineVaporComponent({
     return n9;
   }
 });
-const _UniMatchMediaElement = class _UniMatchMediaElement extends UniViewElement {
-};
-_UniMatchMediaElement.__uniElement = {};
-let UniMatchMediaElement = _UniMatchMediaElement;
+class UniLoadingElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+function useLoadingStyle(targetElement, bold) {
+  const loadingSize = Vue.ref("16px");
+  const loadingBorderWidth = Vue.ref("1px");
+  Vue.ref("8px");
+  return {
+    width: loadingSize,
+    height: loadingSize,
+    borderWidth: loadingBorderWidth
+    // borderRadius: loadingBorderRadius,
+  };
+}
+const t0$h = Vue.template('<div uni-loading uni-view data-v-212d40c7 class="default __uni_loading_container__" style="display: flex;"><div uni-view data-v-212d40c7>', 257);
+const _uniLoadingElement = { value: "LOADING" };
+const _sfc_main$h = /* @__PURE__ */ Vue.defineVaporComponent({
+  ...{
+    name: "loading",
+    styleIsolation: "app-and-page",
+    // @ts-ignore
+    rootElement: {
+      class: /* @__PURE__ */ Vue.initUniElementType(UniLoadingElement, "loading")
+    }
+  },
+  __name: "loading",
+  props: {
+    paused: { type: Boolean, default: false },
+    bold: { type: Boolean, default: false },
+    iosSpinner: { type: Boolean, default: false }
+  },
+  setup(__props) {
+    const props2 = __props;
+    const LoadingRef = Vue.ref(null);
+    const loadingStyle = Vue.reactive(useLoadingStyle(LoadingRef, Vue.computed(() => props2.bold)));
+    const n0 = t0$h();
+    const n1 = Vue.child(n0);
+    Vue.initUniElement(n0, _uniLoadingElement);
+    Vue.setStaticTemplateRef(n0, LoadingRef, null, "LoadingRef");
+    Vue.renderEffect(() => {
+      Vue.setClassName(n1, props2.paused ? 1 : 0, " __uni-loading__paused", "__uni-loading__ __loading-4-3__");
+      Vue.setStyle(n1, loadingStyle);
+    });
+    return n0;
+  }
+});
+class UniMatchMediaElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
 const createLifeCycleHook = (lifecycle, flag = 0) => (hook, target = Vue.getCurrentInstance()) => {
   if (Vue.isInSSRComponentSetup)
     return;
   Vue.injectHook(lifecycle, hook, target);
 };
+const onLoad = /* @__PURE__ */ createLifeCycleHook(
+  uniShared.ON_LOAD,
+  2
+  /* HookFlags.PAGE */
+);
+const onReady = /* @__PURE__ */ createLifeCycleHook(
+  uniShared.ON_READY,
+  2
+  /* HookFlags.PAGE */
+);
+const onUnload = /* @__PURE__ */ createLifeCycleHook(
+  uniShared.ON_UNLOAD,
+  2
+  /* HookFlags.PAGE */
+);
 const onResize = /* @__PURE__ */ createLifeCycleHook(
   uniShared.ON_RESIZE,
   2
   /* HookFlags.PAGE */
 );
-const t0$f = Vue.template("<div uni-match-media uni-view>", 1);
+const t0$g = Vue.template("<div uni-match-media uni-view>", 1);
 const _uniMatchMediaElement = { value: "MATCH-MEDIA" };
-const _sfc_main$f = /* @__PURE__ */ Vue.defineVaporComponent({
+const _sfc_main$g = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "match-media",
     // @ts-ignore
@@ -9823,7 +9144,7 @@ const _sfc_main$f = /* @__PURE__ */ Vue.defineVaporComponent({
         }
       });
     }
-    const n0 = t0$f();
+    const n0 = t0$g();
     Vue.initUniElement(n0, _uniMatchMediaElement);
     Vue.setInsertionState(n0);
     Vue.createSlot();
@@ -9831,14 +9152,15 @@ const _sfc_main$f = /* @__PURE__ */ Vue.defineVaporComponent({
     return n0;
   }
 });
-const _UniNavigatorElement = class _UniNavigatorElement extends UniViewElement {
-};
-_UniNavigatorElement.__uniElement = {};
-let UniNavigatorElement = _UniNavigatorElement;
-const t0$e = Vue.template("<span uni-navigator uni-text>", 1);
-const t1$7 = Vue.template("<div uni-navigator uni-view>", 1);
+class UniNavigatorElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+const t0$f = Vue.template("<span uni-navigator uni-text>", 1);
+const t1$8 = Vue.template("<div uni-navigator uni-view>", 1);
 const _uniNavigatorElement = { value: "NAVIGATOR" };
-const _sfc_main$e = /* @__PURE__ */ Vue.defineVaporComponent({
+const _sfc_main$f = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "navigator",
     // @ts-ignore
@@ -9908,7 +9230,7 @@ const _sfc_main$e = /* @__PURE__ */ Vue.defineVaporComponent({
     const n0 = Vue.createIf(
       () => isStringSlot,
       () => {
-        const n2 = t0$e();
+        const n2 = t0$f();
         Vue.initUniElement(n2, _uniNavigatorElement);
         Vue.setInsertionState(n2);
         Vue.createSlot(
@@ -9922,7 +9244,7 @@ const _sfc_main$e = /* @__PURE__ */ Vue.defineVaporComponent({
         return n2;
       },
       () => {
-        const n5 = t1$7();
+        const n5 = t1$8();
         Vue.initUniElement(n5, _uniNavigatorElement);
         Vue.setInsertionState(n5);
         Vue.createSlot();
@@ -9937,15 +9259,16 @@ const _sfc_main$e = /* @__PURE__ */ Vue.defineVaporComponent({
 });
 class UniVueElement extends Object {
 }
-const _UniPageContainerElement = class _UniPageContainerElement extends UniVueElement {
-};
-_UniPageContainerElement.__uniElement = {};
-let UniPageContainerElement = _UniPageContainerElement;
-const t0$d = Vue.template("<div uni-view class=uni-page-container-overlay>");
-const t1$6 = Vue.template("<div uni-view>");
+class UniPageContainerElement extends UniVueElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+const t0$e = Vue.template("<div uni-view class=uni-page-container-overlay>");
+const t1$7 = Vue.template("<div uni-view>");
 const MAX_SLIDER_DISTANCE = 100;
 const MIN_SLIDER_VELOCITY = 0.3;
-const _sfc_main$d = /* @__PURE__ */ Vue.defineVaporComponent({
+const _sfc_main$e = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "page-container",
     rootElement: {
@@ -9965,7 +9288,6 @@ const _sfc_main$d = /* @__PURE__ */ Vue.defineVaporComponent({
     closeOnSlideDown: { type: Boolean, default: false }
   },
   emits: ["beforeenter", "enter", "afterenter", "beforeleave", "leave", "afterleave", "clickoverlay"],
-  __multiRoot: true,
   setup(__props, { emit: __emit }) {
     const props2 = __props;
     const emits2 = __emit;
@@ -10247,7 +9569,7 @@ const _sfc_main$d = /* @__PURE__ */ Vue.defineVaporComponent({
       }
     }
     const n0 = Vue.createIf(() => __props.overlay && Vue.unref(showPageContainer), () => {
-      const n2 = t0$d();
+      const n2 = t0$e();
       Vue.on(n2, "click", onClickOverlay);
       Vue.on(n2, "touchmove", Vue.withModifiers(() => {
       }, ["prevent", "stop"]));
@@ -10255,7 +9577,7 @@ const _sfc_main$d = /* @__PURE__ */ Vue.defineVaporComponent({
       return n2;
     });
     const n3 = Vue.createIf(() => Vue.unref(showPageContainer), () => {
-      const n6 = t1$6();
+      const n6 = t1$7();
       Vue.renderEffect(() => {
         Vue.setClass(n6, ["uni-page-container-popup", Vue.unref(popupClasses)]);
         Vue.setStyle(n6, [Vue.unref(innerStyleMap), __props.customStyle]);
@@ -10271,7 +9593,7 @@ const _sfc_main$d = /* @__PURE__ */ Vue.defineVaporComponent({
     return [n0, n3];
   }
 });
-const _UniPickerElement = class _UniPickerElement extends UniViewElement {
+class UniPickerElement extends UniViewElement {
   constructor() {
     super(...arguments);
     this.tagName = "PICKER";
@@ -10287,15 +9609,16 @@ const _UniPickerElement = class _UniPickerElement extends UniViewElement {
     this._value = val;
     (_a = this.vm) == null ? void 0 : _a.setPickerValue(val);
   }
-};
-_UniPickerElement.__uniElement = { vm: true, init() {
-  Object.defineProperty(this, "_value", { value: "", writable: true, enumerable: true, configurable: true });
-} };
-let UniPickerElement = _UniPickerElement;
-const t0$c = Vue.template("<div uni-picker uni-view>", 1);
+  static get __uniElement() {
+    return { vm: true, init() {
+      Object.defineProperty(this, "_value", { value: "", writable: true, enumerable: true, configurable: true });
+    } };
+  }
+}
+const t0$d = Vue.template("<div uni-picker uni-view>", 1);
 const _uniPickerElement = { value: "PICKER" };
 const OPEN_LOCK_DURATION = 300;
-const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
+const _sfc_main$d = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "picker",
     // @ts-ignore
@@ -10377,7 +9700,7 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
         innerValue.value = value;
       }
     });
-    const n0 = t0$c();
+    const n0 = t0$d();
     Vue.initUniElement(n0, _uniPickerElement);
     Vue.setInsertionState(n0);
     Vue.createSlot();
@@ -10385,10 +9708,932 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
     return n0;
   }
 });
-const _UniPickerViewElement = class _UniPickerViewElement extends UniViewElement {
+const POPUP_WIDTH = 300;
+const POPUP_EDGE = 6;
+function getPickerPopupStyle(popover, windowWidth, windowHeight, contentHeight) {
+  const availableWidth = Math.max(0, windowWidth - POPUP_EDGE * 2);
+  const availableHeight = Math.max(0, windowHeight - POPUP_EDGE * 2);
+  const width = Math.min(POPUP_WIDTH, availableWidth);
+  let height = Math.min(Math.max(0, contentHeight), availableHeight);
+  let left = (windowWidth - width) / 2;
+  let top = (windowHeight - height) / 2;
+  if (popover != null) {
+    left = Math.max(POPUP_EDGE, Math.min(windowWidth - width - POPUP_EDGE, popover.left));
+    const spaceAbove = Math.max(0, popover.top - POPUP_EDGE * 2);
+    const spaceBelow = Math.max(0, windowHeight - popover.top - popover.height - POPUP_EDGE * 2);
+    const above = spaceBelow < height && spaceAbove > spaceBelow;
+    height = Math.min(height, above ? spaceAbove : spaceBelow);
+    top = above ? popover.top - height - POPUP_EDGE : popover.top + popover.height + POPUP_EDGE;
+    top = Math.max(POPUP_EDGE, Math.min(windowHeight - height - POPUP_EDGE, top));
+  }
+  return {
+    content: {
+      left: `${left}px`,
+      top: `${top}px`,
+      right: "auto",
+      bottom: "auto",
+      width: `${width}px`,
+      height: `${height}px`
+    }
+  };
+}
+const t0$c = Vue.template("<span uni-text data-v-212d40c7> ");
+const t1$6 = Vue.template("<div uni-view data-v-212d40c7><span uni-text data-v-212d40c7> </span><span uni-text data-v-212d40c7 class=uni-picker__header-btn-ok> </div>");
+const t2$1 = Vue.template("<div uni-view data-v-212d40c7 class=uni-picker__view>");
+const t3 = Vue.template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7></div><div uni-view data-v-212d40c7>", 1);
+const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
+  __name: "picker",
+  setup(__props) {
+    const show = Vue.ref(false);
+    const readyEventName = Vue.ref("");
+    const optionsEventName = Vue.ref("");
+    const cancelEventName = Vue.ref("");
+    const selectorChangeEventName = Vue.ref("");
+    const multiSelectorChangeEventName = Vue.ref("");
+    const timeChangeEventName = Vue.ref("");
+    const columnChangeEventName = Vue.ref("");
+    const mode = Vue.ref("selector");
+    const range = Vue.ref([]);
+    const rangeKey = Vue.ref("");
+    const value = Vue.ref([]);
+    const eventValue = Vue.ref([]);
+    const prevMultiValue = Vue.ref([]);
+    const selected = Vue.reactive({
+      year: (/* @__PURE__ */ new Date()).getFullYear(),
+      month: (/* @__PURE__ */ new Date()).getMonth() + 1,
+      day: (/* @__PURE__ */ new Date()).getDate()
+    });
+    const years = Vue.ref([]);
+    const months = Vue.ref(Array.from({ length: 12 }, (_, i) => i + 1));
+    const days = Vue.ref([]);
+    const hours = Vue.ref([]);
+    const minutes = Vue.ref([]);
+    const fields = Vue.ref("day");
+    const start = Vue.ref([]);
+    const end = Vue.ref([]);
+    const yearRange = Vue.ref([]);
+    const monthRange = Vue.ref([]);
+    const dayRange = Vue.ref([]);
+    const timer = Vue.ref(0);
+    const theme = Vue.ref("light");
+    const maskTopStyle = Vue.ref("background-image: linear-gradient(to bottom, rgba(255,255,255,1), rgba(255, 255, 255, 0));");
+    const maskBottomStyle = Vue.ref("background-image: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255, 255, 255, 1));");
+    const i18nText = {
+      "en": {
+        "cancel": "Cancel",
+        "confirm": "OK",
+        "year": "",
+        "month": "",
+        "day": "",
+        "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"]
+      },
+      "es": {
+        "cancel": "Cancelar",
+        "confirm": "Aceptar",
+        "year": "",
+        "month": "",
+        "day": "",
+        "months": ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
+      },
+      "fr": {
+        "cancel": "Annuler",
+        "confirm": "Valider",
+        "year": "",
+        "month": "",
+        "day": "",
+        "months": ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Aoû", "Sep", "Oct", "Nov", "Déc"]
+      },
+      "zh-Hans": {
+        "cancel": "取消",
+        "confirm": "确定",
+        "year": "年",
+        "month": "月",
+        "day": "日",
+        "months": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+      },
+      "zh-Hant": {
+        "cancel": "取消",
+        "confirm": "確定",
+        "year": "年",
+        "month": "月",
+        "day": "日",
+        "months": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+      }
+    };
+    const language = Vue.ref("zh-Hans");
+    const instance = Vue.getCurrentInstance();
+    const popover = Vue.ref(null);
+    const selectorType = Vue.ref("select");
+    const windowWidth = Vue.ref(0);
+    const windowHeight = Vue.ref(0);
+    const containerRef = Vue.ref(null);
+    const selectRef = Vue.ref(null);
+    let layoutFrame = null;
+    let closing = false;
+    const isDesktop = Vue.computed(() => windowWidth.value >= 500 && windowHeight.value >= 500);
+    const isSelect = Vue.computed(() => isDesktop.value && mode.value == "selector" && selectorType.value == "select");
+    const popupStyle = Vue.computed(() => {
+      if (!isDesktop.value)
+        return { content: {} };
+      const contentHeight = isSelect.value ? Math.min(300, range.value.length * 34 + 12) : 300;
+      return getPickerPopupStyle(popover.value, windowWidth.value, windowHeight.value, contentHeight);
+    });
+    const updateLayout = () => {
+      windowWidth.value = window.innerWidth;
+      windowHeight.value = window.innerHeight;
+      uni.$emit(`${optionsEventName.value}_layout`);
+    };
+    const scheduleLayout = () => {
+      if (layoutFrame != null)
+        return;
+      layoutFrame = window.requestAnimationFrame(() => {
+        layoutFrame = null;
+        updateLayout();
+      });
+    };
+    const handleScroll = (event) => {
+      var _a;
+      if (event.target instanceof Node && ((_a = containerRef.value) == null ? void 0 : _a.contains(event.target)))
+        return;
+      scheduleLayout();
+    };
+    const selectItem = (index2) => {
+      eventValue.value = [index2];
+      confirm();
+    };
+    Vue.watch(isSelect, (select) => {
+      if (!select)
+        value.value = eventValue.value.slice();
+    });
+    Vue.watch(() => [isSelect.value, eventValue.value[0], range.value.length, show.value], () => {
+      if (isSelect.value && show.value) {
+        Vue.nextTick(() => {
+          var _a;
+          return (_a = selectRef.value) == null ? void 0 : _a.scrollTo(0, Math.max(0, eventValue.value[0] ?? 0) * 34);
+        });
+      }
+    });
+    const selectedDate = Vue.computed(() => {
+      const { year, month, day } = selected;
+      switch (fields.value) {
+        case "year":
+          return `${year}`;
+        case "month":
+          return `${year}-${formatSingle(month)}`;
+        case "day":
+          return `${year}-${formatSingle(month)}-${formatSingle(day)}`;
+        default:
+          return `${year}-${formatSingle(month)}-${formatSingle(day)}`;
+      }
+    });
+    const indicatorStyle = Vue.computed(() => {
+      const color = theme.value == "dark" ? "rgba(255,255,255,0.05)" : "#F5F5F5";
+      return `height:50px;background:rgba(255,255,255,0);border-top:1px ${color} solid;border-bottom:1px ${color} solid;`;
+    });
+    const cancelText = Vue.computed(() => {
+      return i18nHandle("cancel", "取消");
+    });
+    const confirmText = Vue.computed(() => {
+      return i18nHandle("confirm", "确定");
+    });
+    const yearText = Vue.computed(() => {
+      return i18nHandle("year", "年");
+    });
+    const monthText = Vue.computed(() => {
+      return i18nHandle("month", "月");
+    });
+    const dayText = Vue.computed(() => {
+      return i18nHandle("day", "日");
+    });
+    const monthsText = Vue.computed(() => {
+      let monthsList = months.value;
+      let i18months = i18nHandle("months", i18nText["zh-Hans"]["months"]);
+      let arr = [];
+      monthsList.forEach((v2) => {
+        let index2 = v2 - 1;
+        arr.push(i18months[index2].toString().padStart(2, "0"));
+      });
+      return arr;
+    });
+    const switchTheme = (themeValue) => {
+      if (themeValue == "light") {
+        maskTopStyle.value = "background-image: linear-gradient(to bottom, rgba(255,255,255,1), rgba(255, 255, 255, 0));";
+        maskBottomStyle.value = "background-image: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255, 255, 255, 1));";
+      } else {
+        maskTopStyle.value = "background-image: linear-gradient(to bottom, rgba(35, 35, 35, 1), rgba(35, 35, 35, 0));";
+        maskBottomStyle.value = "background-image: linear-gradient(to bottom, rgba(35, 35, 35, 0), rgba(35, 35, 35, 1));";
+      }
+    };
+    const confirm = () => {
+      if (closing)
+        return;
+      const val = eventValue.value;
+      const modeValue = mode.value;
+      switch (modeValue) {
+        case "selector":
+          uni.$emit(selectorChangeEventName.value, val[0]);
+          break;
+        case "multiSelector":
+          uni.$emit(multiSelectorChangeEventName.value, val);
+          break;
+        case "time":
+          const h = hours.value[val[0]];
+          const m = minutes.value[val[1]];
+          uni.$emit(timeChangeEventName.value, `${h}:${m}`);
+          break;
+        case "date":
+          uni.$emit(timeChangeEventName.value, selectedDate.value);
+          break;
+      }
+      closeDialog();
+    };
+    const close = () => {
+      if (closing)
+        return;
+      uni.$emit(cancelEventName.value);
+      closeDialog();
+    };
+    const closeDialog = () => {
+      closing = true;
+      show.value = false;
+      clearTimeout(timer.value);
+      timer.value = setTimeout(() => {
+        var _a;
+        const dialogPages = (_a = instance == null ? void 0 : instance.proxy) == null ? void 0 : _a.$page;
+        uni.closeDialogPage({
+          dialogPage: dialogPages
+        });
+      }, 250);
+    };
+    const handleChange = (e2) => {
+      const val = e2.detail.value;
+      if (mode.value == "date") {
+        let yIdx = val[0];
+        let mIdx = val[1] ?? 0;
+        let dIdx = val[2] ?? 0;
+        yIdx = Math.max(yearRange.value[0], Math.min(yearRange.value[1], yIdx));
+        const currentYear = years.value[yIdx];
+        let sy = parseInt(start.value[0]);
+        let sm = parseInt(start.value[1]);
+        let ey = parseInt(end.value[0]);
+        let em = parseInt(end.value[1]);
+        if (currentYear == sy || currentYear == ey) {
+          let newMonths = getMonths(currentYear);
+          if (months.value.length !== newMonths.length) {
+            calculateRanges();
+            const originalMonth = months.value[mIdx];
+            mIdx = newMonths.findIndex((month) => month === originalMonth);
+            mIdx = Math.max(0, mIdx);
+            months.value = newMonths;
+          }
+        } else {
+          if (months.value.length != 12) {
+            const nowMonth = months.value[mIdx];
+            months.value = getMonths(currentYear);
+            calculateRanges();
+            mIdx = nowMonth - 1;
+          }
+        }
+        mIdx = Math.max(0, Math.min(mIdx, months.value.length - 1));
+        const monthsValue = months.value[mIdx];
+        if (currentYear == sy && monthsValue == sm || currentYear == ey && monthsValue == em) {
+          let newDays = getDays(currentYear, monthsValue);
+          if (days.value.length != newDays.length) {
+            calculateRanges();
+            let dayIdx = newDays.length - 1;
+            if (currentYear == sy && monthsValue == sm) {
+              dIdx = Math.max(0, dIdx - dayIdx);
+            }
+            if (currentYear == ey && monthsValue == em) {
+              dIdx = Math.max(0, dayIdx);
+            }
+            days.value = newDays;
+          }
+        } else {
+          const nowDay = days.value[dIdx];
+          days.value = getDays(currentYear, monthsValue);
+          calculateRanges();
+          dIdx = days.value.findIndex((day) => day === nowDay);
+          dIdx = Math.max(0, dIdx);
+        }
+        if (dIdx >= days.value.length) {
+          dIdx = 0;
+        }
+        selected.year = years.value[yIdx];
+        selected.month = months.value[mIdx];
+        selected.day = days.value[dIdx];
+        const indices = fields.value == "year" ? [yIdx] : fields.value == "month" ? [yIdx, mIdx] : [yIdx, mIdx, dIdx];
+        value.value = indices;
+        eventValue.value = indices.slice();
+      } else if (mode.value == "time") {
+        let h_idx = val[0];
+        let m_idx = val[1];
+        let h = parseInt(hours.value[h_idx]);
+        let m = parseInt(minutes.value[m_idx]);
+        let sh = parseInt(start.value[0]);
+        let eh = parseInt(end.value[0]);
+        const adjusted = adjustTime(h, m);
+        h = adjusted.h;
+        m = adjusted.m;
+        const hStr = h.toString().padStart(2, "0");
+        const mStr = m.toString().padStart(2, "0");
+        const newHIdx = hours.value.findIndex((e22) => e22 == hStr);
+        let newMIdx = minutes.value.findIndex((e22) => e22 == mStr);
+        if (h == sh || h == eh) {
+          const newMinutes = getMinutes(h);
+          if (minutes.value.length !== newMinutes.length) {
+            const originalMinute = minutes.value[newMIdx];
+            newMIdx = newMinutes.findIndex((m2) => m2 === originalMinute);
+            newMIdx = Math.max(0, newMIdx);
+            minutes.value = newMinutes;
+          }
+        } else {
+          if (minutes.value.length != 60) {
+            const nowMinutes = minutes.value[newMIdx];
+            minutes.value = getMinutes(h);
+            newMIdx = parseInt(nowMinutes);
+          }
+        }
+        const indices = [newHIdx, newMIdx];
+        value.value = indices;
+        eventValue.value = indices.slice();
+      } else if (mode.value == "multiSelector") {
+        const newValue = val;
+        const oldValue = prevMultiValue.value;
+        newValue.forEach((v2, column) => {
+          if (oldValue[column] !== v2) {
+            uni.$emit(columnChangeEventName.value, column, v2);
+          }
+        });
+        prevMultiValue.value = [...newValue];
+        eventValue.value = [...newValue];
+      } else {
+        eventValue.value = val;
+      }
+    };
+    const calculateRanges = () => {
+      const startYear = parseInt(start.value[0]);
+      const endYear = parseInt(end.value[0]);
+      yearRange.value = [
+        years.value.findIndex((y) => y >= startYear),
+        years.value.findIndex((y) => y >= endYear)
+      ];
+      const startMonth = parseInt(start.value[1]);
+      const endMonth = parseInt(end.value[1]);
+      monthRange.value = [startMonth - 1, endMonth - 1];
+      const startDay = parseInt(start.value[2]);
+      const endDay = parseInt(end.value[2]);
+      dayRange.value = [startDay - 1, endDay - 1];
+    };
+    const getYears = () => {
+      const startYear = parseInt(start.value[0] || "1970");
+      const endYear = parseInt(end.value[0] || "2099");
+      return Array.from({ length: endYear - startYear + 1 }, (_, i) => startYear + i);
+    };
+    const getMonths = (year) => {
+      let startMonth = 1;
+      let endMonth = 12;
+      if (year == parseInt(start.value[0])) {
+        startMonth = parseInt(start.value[1]) ?? 1;
+      }
+      if (year == parseInt(end.value[0])) {
+        endMonth = parseInt(end.value[1]) ?? 12;
+      }
+      return Array.from({ length: endMonth - startMonth + 1 }, (_, i) => startMonth + i);
+    };
+    const getDays = (currentYear, currentMonth) => {
+      let startDay = 1;
+      let endDay = new Date(currentYear, currentMonth, 0).getDate();
+      if (currentYear == parseInt(start.value[0]) && currentMonth == parseInt(start.value[1])) {
+        startDay = parseInt(start.value[2]) || 1;
+      }
+      if (currentYear == parseInt(end.value[0]) && currentMonth == parseInt(end.value[1])) {
+        endDay = Math.min(endDay, parseInt(end.value[2]) || endDay);
+      }
+      return Array.from({ length: endDay - startDay + 1 }, (_, i) => startDay + i);
+    };
+    const updateDateColumns = () => {
+      years.value = getYears();
+      months.value = getMonths(selected.year);
+      days.value = getDays(selected.year, selected.month);
+    };
+    const getHours = () => {
+      const sH = parseInt(start.value[0] || "1");
+      const eH = parseInt(end.value[0] || "12");
+      return Array.from({ length: eH - sH + 1 }, (_, i) => String(sH + i).padStart(2, "0"));
+    };
+    const getMinutes = (hour) => {
+      let startMinute = 0;
+      let endMinute = 59;
+      if (hour == parseInt(start.value[0])) {
+        startMinute = parseInt(start.value[1]) ?? 1;
+      }
+      if (hour == parseInt(end.value[0])) {
+        endMinute = parseInt(end.value[1]) ?? 12;
+      }
+      return Array.from({ length: endMinute - startMinute + 1 }, (_, i) => String(startMinute + i).padStart(2, "0"));
+    };
+    const updateTimeColumns = (hour) => {
+      hours.value = getHours();
+      let minuteHour = hour;
+      if (minuteHour == null || isNaN(minuteHour)) {
+        minuteHour = parseInt(hours.value[0] || "00");
+      }
+      minutes.value = getMinutes(minuteHour);
+    };
+    const adjustTime = (h, m) => {
+      var _a, _b;
+      if (!((_a = start.value) == null ? void 0 : _a.length) || !((_b = end.value) == null ? void 0 : _b.length))
+        return { h, m };
+      const startHour = parseInt(start.value[0]);
+      const startMinute = parseInt(start.value[1]);
+      const endHour = parseInt(end.value[0]);
+      const endMinute = parseInt(end.value[1]);
+      const current = h * 60 + m;
+      const startTotal = startHour * 60 + startMinute;
+      const endTotal = endHour * 60 + endMinute;
+      if (current < startTotal) {
+        return { h: startHour, m: startMinute };
+      } else if (current > endTotal) {
+        return { h: endHour, m: endMinute };
+      } else {
+        if (h == startHour && m < startMinute)
+          return { h, m: startMinute };
+        if (h == endHour && m > endMinute)
+          return { h, m: endMinute };
+        return { h, m };
+      }
+    };
+    const initTimeValue = (timeValue) => {
+      let h = parseInt(timeValue[0]);
+      let m = parseInt(timeValue[1]);
+      const adjusted = adjustTime(h, m);
+      const hStr = adjusted.h.toString().padStart(2, "0");
+      const mStr = adjusted.m.toString().padStart(2, "0");
+      return [
+        hours.value.findIndex((e2) => e2 == hStr),
+        minutes.value.findIndex((e2) => e2 == mStr)
+      ];
+    };
+    const formatSingle = (num) => {
+      return num.toString().padStart(2, "0");
+    };
+    const i18nHandle = (key, defaultVal) => {
+      if (language.value.startsWith("en")) {
+        return i18nText["en"][key];
+      }
+      if (language.value.startsWith("es")) {
+        return i18nText["es"][key];
+      }
+      if (language.value.startsWith("fr")) {
+        return i18nText["fr"][key];
+      }
+      if (language.value.startsWith("zh-Hans")) {
+        return i18nText["zh-Hans"][key];
+      }
+      if (language.value.startsWith("zh-Hant")) {
+        return i18nText["zh-Hant"][key];
+      }
+      return defaultVal;
+    };
+    const initLanguageAndTheme = () => {
+      const appBaseInfo = uni.getAppBaseInfo();
+      language.value = uni.getLocale();
+      theme.value = appBaseInfo.hostTheme == "dark" ? "dark" : "light";
+    };
+    onLoad((options) => {
+      readyEventName.value = options["readyEventName"];
+      optionsEventName.value = options["optionsEventName"];
+      cancelEventName.value = options["cancelEventName"];
+      selectorChangeEventName.value = options["selectorChangeEventName"];
+      multiSelectorChangeEventName.value = options["multiSelectorChangeEventName"];
+      timeChangeEventName.value = options["timeChangeEventName"];
+      columnChangeEventName.value = options["columnChangeEventName"];
+      uni.$on(optionsEventName.value, (data) => {
+        if (data["layoutOnly"] == true) {
+          popover.value = data["popover"];
+          return;
+        }
+        if (data["selectorType"] != null) {
+          selectorType.value = data["selectorType"];
+          popover.value = data["popover"];
+        }
+        if (data["mode"] != null) {
+          mode.value = data["mode"];
+        }
+        if (data["range"] != null) {
+          range.value = data["range"];
+        }
+        if (data["rangeKey"] != null) {
+          rangeKey.value = data["rangeKey"];
+        }
+        if (data["selectorValue"] != null) {
+          value.value = [data["selectorValue"]];
+        }
+        if (data["multiSelectorValue"] != null) {
+          value.value.length = 0;
+          const multiSelectorValue = data["multiSelectorValue"];
+          const len = range.value.length;
+          let arr = Array.from({ length: len }, () => 0);
+          arr.forEach((_, index2) => {
+            let val = multiSelectorValue[index2] ?? 0;
+            value.value.push(val);
+          });
+          prevMultiValue.value = value.value.slice();
+        }
+        if (data["timeValue"] != null) {
+          const timeVal = data["timeValue"];
+          start.value = data["start"];
+          end.value = data["end"];
+          const timeHour = parseInt(timeVal[0]);
+          const timeMinute = parseInt(timeVal[1]);
+          const adjusted = adjustTime(timeHour, timeMinute);
+          updateTimeColumns(adjusted.h);
+          value.value = initTimeValue(timeVal);
+        }
+        if (data["dateValue"] != null) {
+          const dateValue = data["dateValue"];
+          const year = dateValue[0];
+          const month = dateValue[1];
+          const day = dateValue[2];
+          fields.value = data["fields"];
+          start.value = data["start"] ?? ["1970", "01", "01"];
+          end.value = data["end"] ?? ["2099", "12", "31"];
+          selected.year = parseInt(year) ?? (/* @__PURE__ */ new Date()).getFullYear();
+          selected.month = parseInt(month) ?? 1;
+          selected.day = parseInt(day) ?? 1;
+          selected.year = Math.max(
+            parseInt(start.value[0]),
+            Math.min(parseInt(end.value[0]), selected.year)
+          );
+          selected.month = Math.max(1, Math.min(12, selected.month));
+          selected.day = Math.max(1, Math.min(
+            new Date(selected.year, selected.month, 0).getDate(),
+            selected.day
+          ));
+          updateDateColumns();
+          const yIdx = years.value.findIndex((y) => y == selected.year);
+          const mIdx = months.value.findIndex((m) => m == selected.month);
+          const dIdx = days.value.findIndex((d) => d == selected.day);
+          switch (fields.value) {
+            case "year":
+              value.value = [yIdx];
+              break;
+            case "month":
+              value.value = [yIdx, mIdx];
+              break;
+            case "day":
+              value.value = [yIdx, mIdx, dIdx];
+              break;
+          }
+        }
+        eventValue.value = value.value;
+        calculateRanges();
+      });
+      updateLayout();
+      window.addEventListener("resize", scheduleLayout);
+      document.addEventListener("scroll", handleScroll, true);
+      uni.$emit(readyEventName.value);
+      initLanguageAndTheme();
+      switchTheme(theme.value);
+      uni.onHostThemeChange((res) => {
+        theme.value = res.hostTheme == "dark" ? "dark" : "light";
+        switchTheme(theme.value);
+      });
+    });
+    onReady(() => {
+      show.value = true;
+    });
+    onUnload(() => {
+      window.removeEventListener("resize", scheduleLayout);
+      document.removeEventListener("scroll", handleScroll, true);
+      if (layoutFrame != null) {
+        window.cancelAnimationFrame(layoutFrame);
+        layoutFrame = null;
+      }
+      uni.$off(optionsEventName.value, null);
+      if (timer.value) {
+        clearTimeout(timer.value);
+      }
+    });
+    Vue.initUniPageHooks();
+    const _component_scroll_view = __syscom_0;
+    const _component_picker_view_column = _sfc_main$a;
+    const _component_picker_view = _sfc_main$b;
+    const n56 = t3();
+    const n0 = Vue.child(n56);
+    const n55 = Vue.next(n0);
+    Vue.on(n0, "click", close);
+    Vue.renderEffect(() => {
+      const _theme = Vue.unref(theme);
+      const _isDesktop = Vue.unref(isDesktop);
+      const _show = Vue.unref(show);
+      Vue.setClass(n56, ["uni-picker__container", ["uni-picker-theme--" + _theme, { "uni-picker__container--desktop": _isDesktop }]]);
+      Vue.setClassName(n0, _show ? 1 : 0, " picker__ani-show", "uni-picker__mask");
+      Vue.setClass(n55, ["uni-picker__inner-box", [_show ? "picker__ani-box-show" : "", "inner-box--" + _theme, { "uni-picker__inner-box--desktop": _isDesktop }]]);
+      Vue.setStyle(n55, Vue.unref(popupStyle).content);
+    });
+    Vue.setInsertionState(n55);
+    Vue.createIf(
+      () => Vue.unref(isSelect),
+      () => {
+        const n6 = Vue.withComponentId("3e320992", () => Vue.createComponentWithFallback(_component_scroll_view, {
+          class: "uni-picker__select",
+          direction: "vertical",
+          "show-scrollbar": true
+        }, Vue.extend(() => {
+          const n3 = Vue.createFor(
+            () => Vue.unref(range),
+            (_for_item0, _for_key0) => {
+              const n5 = t0$c();
+              const x5 = Vue.txt(n5);
+              Vue.on(n5, "click", () => selectItem(_for_key0.value));
+              Vue.renderEffect(() => {
+                const _rangeKey = Vue.unref(rangeKey);
+                const _item = _for_item0.value;
+                Vue.setClassName(n5, Vue.unref(eventValue)[0] == _for_key0.value ? 1 : 0, " uni-picker__select-item--selected", "uni-picker__select-item");
+                Vue.setText(x5, Vue.normalizeUniText(Vue.toDisplayString(_rangeKey ? _item[_rangeKey] : _item)));
+              });
+              return n5;
+            },
+            (item, selectorIdx) => selectorIdx,
+            40
+            /* IS_SINGLE_NODE, SLOT_ROOT */
+          );
+          return n3;
+        }, {
+          _: 1
+          /* NON_STABLE */
+        })));
+        Vue.setStaticTemplateRef(n6, selectRef, null, "selectRef");
+        return n6;
+      },
+      () => {
+        const n10 = t1$6();
+        const n8 = Vue.child(n10);
+        const n9 = Vue.next(n8);
+        const n54 = t2$1();
+        const x8 = Vue.txt(n8);
+        Vue.on(n8, "click", close);
+        const x9 = Vue.txt(n9);
+        Vue.on(n9, "click", confirm);
+        Vue.on(n10, "click", Vue.withModifiers(() => {
+        }, ["stop"]));
+        Vue.renderEffect(() => {
+          const _theme = Vue.unref(theme);
+          Vue.setClass(n10, ["uni-picker__header-btn", ["header-btn--" + _theme]]);
+          Vue.setClass(n8, ["uni-picker__header-btn-cancel", ["header-btn-cannel--" + _theme]]);
+          Vue.setText(x8, Vue.normalizeUniText(Vue.toDisplayString(Vue.unref(cancelText))));
+          Vue.setText(x9, Vue.normalizeUniText(Vue.toDisplayString(Vue.unref(confirmText))));
+        });
+        Vue.setInsertionState(n54);
+        Vue.withComponentId("3bf70f00", () => Vue.createComponentWithFallback(_component_picker_view, {
+          style: { "flex": "1" },
+          onChange: () => handleChange,
+          "mask-top-style": () => Vue.unref(maskTopStyle),
+          "mask-bottom-style": () => Vue.unref(maskBottomStyle),
+          indicatorStyle: () => Vue.unref(indicatorStyle),
+          value: () => Vue.unref(value)
+        }, Vue.extend(() => {
+          const n11 = Vue.createIf(
+            () => Vue.unref(mode) == "selector",
+            () => {
+              const n16 = Vue.withComponentId("3bf716bc", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.extend(() => {
+                const n13 = Vue.createFor(
+                  () => Vue.unref(range),
+                  (_for_item0, _for_key0) => {
+                    const n15 = t0$c();
+                    const x15 = Vue.txt(n15);
+                    Vue.renderEffect(() => {
+                      const _rangeKey = Vue.unref(rangeKey);
+                      const _item = _for_item0.value;
+                      Vue.setClass(n15, ["uni-picker__view-item", ["view-item--" + Vue.unref(theme)]]);
+                      Vue.setText(x15, Vue.normalizeUniText(Vue.toDisplayString(_rangeKey ? _item[_rangeKey] : _item)));
+                    });
+                    return n15;
+                  },
+                  (item, selectorIdx) => selectorIdx,
+                  40
+                  /* IS_SINGLE_NODE, SLOT_ROOT */
+                );
+                return n13;
+              }, {
+                _: 1
+                /* NON_STABLE */
+              })));
+              return n16;
+            },
+            null,
+            129
+            /* TRUE_SINGLE_ROOT, SLOT_ROOT */
+          );
+          const n17 = Vue.createIf(
+            () => Vue.unref(mode) == "multiSelector",
+            () => {
+              const n19 = Vue.createFor(
+                () => Vue.unref(range),
+                (_for_item0, _for_key0) => {
+                  const n24 = Vue.withComponentId("3bf725c5-" + _for_key0.value, () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.extend(() => {
+                    const n21 = Vue.createFor(
+                      () => _for_item0.value,
+                      (_for_item1, _for_key1) => {
+                        const n23 = t0$c();
+                        const x23 = Vue.txt(n23);
+                        Vue.renderEffect(() => {
+                          const _rangeKey = Vue.unref(rangeKey);
+                          const _column = _for_item1.value;
+                          Vue.setClass(n23, ["uni-picker__view-item", ["view-item--" + Vue.unref(theme)]]);
+                          Vue.setText(x23, Vue.normalizeUniText(Vue.toDisplayString(_rangeKey ? _column[_rangeKey] : _column)));
+                        });
+                        return n23;
+                      },
+                      (column, colIdx) => colIdx,
+                      40
+                      /* IS_SINGLE_NODE, SLOT_ROOT */
+                    );
+                    return n21;
+                  }, {
+                    _: 1
+                    /* NON_STABLE */
+                  })));
+                  return n24;
+                },
+                (item, multiIdx) => multiIdx,
+                34
+                /* IS_COMPONENT, SLOT_ROOT */
+              );
+              return n19;
+            },
+            null,
+            129
+            /* TRUE_SINGLE_ROOT, SLOT_ROOT */
+          );
+          const n25 = Vue.createIf(
+            () => Vue.unref(mode) == "time",
+            () => {
+              const n30 = Vue.withComponentId("3bf782ff", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.extend(() => {
+                const n27 = Vue.createFor(
+                  () => Vue.unref(hours),
+                  (_for_item0, _for_key0) => {
+                    const n29 = t0$c();
+                    const x29 = Vue.txt(n29);
+                    Vue.renderEffect(() => {
+                      Vue.setClass(n29, ["uni-picker__view-item", ["view-item--" + Vue.unref(theme)]]);
+                      Vue.setText(x29, Vue.normalizeUniText(Vue.toDisplayString(_for_item0.value)));
+                    });
+                    return n29;
+                  },
+                  (h, hIdx) => h,
+                  40
+                  /* IS_SINGLE_NODE, SLOT_ROOT */
+                );
+                return n27;
+              }, {
+                _: 1
+                /* NON_STABLE */
+              })));
+              const n34 = Vue.withComponentId("3bf78a48", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.extend(() => {
+                const n31 = Vue.createFor(
+                  () => Vue.unref(minutes),
+                  (_for_item0, _for_key0) => {
+                    const n33 = t0$c();
+                    const x33 = Vue.txt(n33);
+                    Vue.renderEffect(() => {
+                      Vue.setClass(n33, ["uni-picker__view-item", ["view-item--" + Vue.unref(theme)]]);
+                      Vue.setText(x33, Vue.normalizeUniText(Vue.toDisplayString(_for_item0.value)));
+                    });
+                    return n33;
+                  },
+                  (m, mIdx) => m,
+                  40
+                  /* IS_SINGLE_NODE, SLOT_ROOT */
+                );
+                return n31;
+              }, {
+                _: 1
+                /* NON_STABLE */
+              })));
+              return [n30, n34];
+            },
+            null,
+            130
+            /* TRUE_MULTI_ROOT, SLOT_ROOT */
+          );
+          const n35 = Vue.createIf(
+            () => Vue.unref(mode) == "date",
+            () => {
+              const n40 = Vue.withComponentId("3bf7925d", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.extend(() => {
+                const n37 = Vue.createFor(
+                  () => Vue.unref(years),
+                  (_for_item0) => {
+                    const n39 = t0$c();
+                    const x39 = Vue.txt(n39);
+                    Vue.renderEffect(() => {
+                      Vue.setClass(n39, ["uni-picker__view-item", ["view-item--" + Vue.unref(theme)]]);
+                      Vue.setText(x39, Vue.normalizeUniText(Vue.toDisplayString(_for_item0.value) + Vue.toDisplayString(Vue.unref(yearText))));
+                    });
+                    return n39;
+                  },
+                  (year) => year,
+                  40
+                  /* IS_SINGLE_NODE, SLOT_ROOT */
+                );
+                return n37;
+              }, {
+                _: 1
+                /* NON_STABLE */
+              })));
+              const n41 = Vue.createIf(() => Vue.unref(fields) != "year", () => {
+                const n46 = Vue.withComponentId("3bf799c9", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.extend(() => {
+                  const n43 = Vue.createFor(
+                    () => Vue.unref(monthsText),
+                    (_for_item0) => {
+                      const n45 = t0$c();
+                      const x45 = Vue.txt(n45);
+                      Vue.renderEffect(() => {
+                        Vue.setClass(n45, ["uni-picker__view-item", ["view-item--" + Vue.unref(theme)]]);
+                        Vue.setText(x45, Vue.normalizeUniText(Vue.toDisplayString(formatSingle(_for_item0.value)) + Vue.toDisplayString(Vue.unref(monthText))));
+                      });
+                      return n45;
+                    },
+                    (month) => month,
+                    40
+                    /* IS_SINGLE_NODE, SLOT_ROOT */
+                  );
+                  return n43;
+                }, {
+                  _: 1
+                  /* NON_STABLE */
+                })));
+                return n46;
+              });
+              const n47 = Vue.createIf(() => Vue.unref(fields) == "day", () => {
+                const n52 = Vue.withComponentId("3bf7f342", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.extend(() => {
+                  const n49 = Vue.createFor(
+                    () => Vue.unref(days),
+                    (_for_item0) => {
+                      const n51 = t0$c();
+                      const x51 = Vue.txt(n51);
+                      Vue.renderEffect(() => {
+                        Vue.setClass(n51, ["uni-picker__view-item", ["view-item--" + Vue.unref(theme)]]);
+                        Vue.setText(x51, Vue.normalizeUniText(Vue.toDisplayString(formatSingle(_for_item0.value)) + Vue.toDisplayString(Vue.unref(dayText))));
+                      });
+                      return n51;
+                    },
+                    (day) => day,
+                    40
+                    /* IS_SINGLE_NODE, SLOT_ROOT */
+                  );
+                  return n49;
+                }, {
+                  _: 1
+                  /* NON_STABLE */
+                })));
+                return n52;
+              });
+              return [n40, n41, n47];
+            },
+            null,
+            130
+            /* TRUE_MULTI_ROOT, SLOT_ROOT */
+          );
+          return [n11, n17, n25, n35];
+        }, {
+          _: 1
+          /* NON_STABLE */
+        })));
+        return [n10, n54];
+      },
+      265
+      /* TRUE_SINGLE_ROOT, FALSE_MULTI_ROOT, KEYED_INDEX_0 */
+    );
+    Vue.setStaticTemplateRef(n56, containerRef, null, "containerRef");
+    return n56;
+  }
+});
+const _style_0 = "\n.uni-picker__container {\n		flex: 1;\n}\n.uni-picker__mask {\n		flex: 1;\n		background-color: rgba(0, 0, 0, .55);\n		opacity: 0;\n		transition-property: opacity;\n		transition-duration: 0.3s;\n}\n.picker__ani-show {\n		opacity: 1;\n}\n.uni-picker__inner-box {\n		position: absolute;\n		bottom: 0;\n		left: 0;\n		right: 0;\n		height: 300px;\n		transform: translateY(100%);\n		transition-property: transform;\n		transition-duration: 0.2s;\n}\n.picker__ani-box-show {\n		transform: translateY(0%);\n}\n.uni-picker__header-btn {\n		flex-direction: row;\n		justify-content: space-between;\n		border-bottom: 1px #f7f7f7 solid;\n}\n.uni-picker__header-btn-cancel {\n		font-size: 14px;\n		padding: 15px;\n		background-color: transparent;\n}\n.uni-picker__header-btn-ok {\n		font-size: 14px;\n		padding: 15px;\n		color: #007aff;\n}\n.uni-picker__view {\n		position: relative;\n		flex: 1;\n}\n.uni-picker__view-item {\n		width: 100%;\n		text-align: center;\n		height: 50px;\n		line-height: 50px;\n}\n.inner-box--light {\n		background-color: #fff;\n}\n.header-btn-cannel--light {\n		color: #000;\n}\n.inner-box--dark {\n		background-color: #232323;\n}\n.header-btn-cannel--dark {\n		color: rgba(255, 255, 255, .8);\n}\n.view-item--dark {\n		color: rgba(255, 255, 255, .8);\n}\n.header-btn--dark {\n		border-color: rgba(255, 255, 255, .05);\n}\n.uni-picker__mask {\n		/* 建立滚动容器，通过 CSS 阻止遮罩上的滚动传递到背景页面。 */\n		overflow: auto;\n		overscroll-behavior: none;\n		touch-action: none;\n}\n.uni-picker__container--desktop .uni-picker__mask {\n		background-color: transparent;\n}\n.uni-picker__inner-box--desktop {\n		transform: none;\n		opacity: 0;\n		border-radius: 5px;\n		box-shadow: 0 0 20px 5px rgba(0, 0, 0, .3);\n		transition-property: opacity;\n}\n.uni-picker__inner-box--desktop.picker__ani-box-show {\n		transform: none;\n		opacity: 1;\n}\n.uni-picker__inner-box--desktop .uni-picker__header-btn {\n		flex-shrink: 0;\n}\n.uni-picker__inner-box--desktop .uni-picker__view {\n		min-height: 0;\n		overflow: hidden;\n		border-radius: 0 0 5px 5px;\n}\n.uni-picker__select {\n		height: 100%;\n		box-sizing: border-box;\n		padding: 6px 0;\n		border-radius: 5px;\n		overscroll-behavior: contain;\n}\n.uni-picker__select .uni-scroll-view {\n		overscroll-behavior: contain;\n}\n.uni-picker__select-item {\n		flex-shrink: 0;\n		height: 34px;\n		line-height: 34px;\n		padding: 0 10px;\n		text-align: center;\n		color: #555;\n		white-space: nowrap;\n		text-overflow: ellipsis;\n		overflow: hidden;\n		cursor: pointer;\n}\n.uni-picker__select-item:hover {\n		background-color: #f6f6f6;\n}\n.uni-picker-theme--dark .uni-picker__select-item {\n		color: rgba(255, 255, 255, .8);\n}\n.uni-picker-theme--dark .uni-picker__select-item:hover {\n		background-color: rgba(255, 255, 255, .1);\n}\n.uni-picker__select-item.uni-picker__select-item--selected {\n		color: #007aff;\n}\n\n";
+const _export_sfc = (sfc, props2) => {
+  const target = sfc.__vccOpts || sfc;
+  for (const [key, val] of props2) {
+    target[key] = val;
+  }
+  return target;
 };
-_UniPickerViewElement.__uniElement = {};
-let UniPickerViewElement = _UniPickerViewElement;
+const UniPickerPage = /* @__PURE__ */ _export_sfc(_sfc_main$c, [["styles", [_style_0]]]);
+const registerPickerOnce = /* @__PURE__ */ uniShared.once(() => {
+  registerSystemRoute("uni:picker", UniPickerPage);
+});
+const picker = /* @__PURE__ */ shared.extend({}, _sfc_main$d, {
+  setup: (props2, context) => {
+    registerPickerOnce();
+    return _sfc_main$d.setup(props2, context);
+  }
+});
+class UniPickerViewElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
 const t0$b = Vue.template("<div uni-picker-view uni-view class=uni-picker-view>", 1);
 const _uniPickerViewElement = { value: "PICKER-VIEW" };
 const _sfc_main$b = /* @__PURE__ */ Vue.defineVaporComponent({
@@ -10402,6 +10647,7 @@ const _sfc_main$b = /* @__PURE__ */ Vue.defineVaporComponent({
   },
   __name: "picker-view",
   props: {
+    modelValue: { type: Array },
     indicatorStyle: { default: "", type: String },
     indicatorClass: { default: "", type: null },
     maskClass: { default: "", type: null },
@@ -10410,17 +10656,14 @@ const _sfc_main$b = /* @__PURE__ */ Vue.defineVaporComponent({
     name: { default: "", type: String },
     value: { default: () => [], type: Array }
   },
-  emits: ["change"],
+  emits: ["update:modelValue", "update:value", "change"],
   setup(__props, { emit: __emit }) {
     const props2 = __props;
-    class UniCustomEvent3 {
-      constructor(type, detail) {
-        this.detail = detail;
-      }
-    }
-    class UniPickerViewChangeEvent extends UniCustomEvent3 {
+    class UniPickerViewChangeEvent extends UniCustomEvent$1 {
       constructor(value) {
-        super("change", { value });
+        super("change", {
+          detail: { value }
+        });
       }
     }
     const emit2 = __emit;
@@ -10451,14 +10694,23 @@ const _sfc_main$b = /* @__PURE__ */ Vue.defineVaporComponent({
       setTimeout(() => {
         for (let i = 0; i < columns.length; i++) {
           const api2 = columns[i];
-          const index2 = indexes[i];
+          const index2 = innerValue.value[i] ?? 0;
           api2.setScrollTop(index2);
         }
       }, 30);
     }
-    Vue.watch(() => props2.value, (newValue) => {
+    const valueProp = Vue.computed(() => props2.modelValue ?? props2.value);
+    Vue.watch(valueProp, (newValue) => {
       syncFromProp(normalizeValue2(newValue));
     }, { deep: true });
+    Vue.watch(itemHeight, () => {
+      setTimeout(() => {
+        for (let i = 0; i < columns.length; i++) {
+          const api2 = columns[i];
+          api2.setScrollTop(api2.getIndex());
+        }
+      }, 0);
+    }, { flush: "post" });
     function registerColumn(api2) {
       columns.push(api2);
       const idx = columns.length - 1;
@@ -10470,11 +10722,30 @@ const _sfc_main$b = /* @__PURE__ */ Vue.defineVaporComponent({
         columns.splice(i, 1);
       }
     }
-    function onColumnIndexChange(col, index2) {
+    function syncControlledValue() {
+      const value = props2.modelValue;
+      if (value == null)
+        return;
+      const indexes = normalizeValue2(value);
+      if (!sameArrayValues(innerValue.value, indexes))
+        syncFromProp(indexes);
+    }
+    function emitModelValue(indexes) {
+      const controlled = props2.modelValue != null;
+      emit2("update:modelValue", indexes.slice());
+      emit2("update:value", indexes.slice());
+      if (controlled)
+        Vue.nextTick(syncControlledValue);
+    }
+    async function onColumnIndexChange(col, index2) {
       const curr = innerValue.value.slice();
       if (curr[col] !== index2) {
         curr[col] = index2;
         innerValue.value = curr;
+        const controlled = props2.modelValue != null;
+        emitModelValue(curr);
+        if (controlled)
+          await Vue.nextTick();
         emit2("change", new UniPickerViewChangeEvent(curr));
       }
     }
@@ -10499,10 +10770,11 @@ const _sfc_main$b = /* @__PURE__ */ Vue.defineVaporComponent({
     return n0;
   }
 });
-const _UniPickerViewColumnElement = class _UniPickerViewColumnElement extends UniViewElement {
-};
-_UniPickerViewColumnElement.__uniElement = {};
-let UniPickerViewColumnElement = _UniPickerViewColumnElement;
+class UniPickerViewColumnElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
 const t0$a = Vue.template("<div uni-view>");
 const t1$5 = Vue.template("<div uni-picker-view-column uni-view class=picker-view-column tabindex=0><!><div uni-view></div><div uni-view></div><div uni-view>", 1);
 const _uniPickerViewColumnElement = { value: "PICKER-VIEW-COLUMN" };
@@ -10675,10 +10947,11 @@ const _sfc_main$a = /* @__PURE__ */ Vue.defineVaporComponent({
     return n0;
   }
 });
-const _UniProgressElement = class _UniProgressElement extends UniViewElement {
-};
-_UniProgressElement.__uniElement = {};
-let UniProgressElement = _UniProgressElement;
+class UniProgressElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
 const t0$9 = Vue.template("<span uni-text class=uni-progress-value> ");
 const t1$4 = Vue.template("<div uni-progress uni-view class=uni-progress><div uni-view class=uni-progress-background><div uni-view class=uni-progress-fill></div></div>", 1);
 const _uniProgressElement = { value: "PROGRESS" };
@@ -10706,14 +10979,11 @@ const _sfc_main$9 = /* @__PURE__ */ Vue.defineVaporComponent({
   emits: ["activeend"],
   setup(__props, { emit: __emit }) {
     const props2 = __props;
-    class UniCustomEvent3 {
-      constructor(type, detail) {
-        this.detail = detail;
-      }
-    }
-    class UniProgressActiveendEvent extends UniCustomEvent3 {
+    class UniProgressActiveendEvent extends UniCustomEvent$1 {
       constructor(type, curPercent) {
-        super(type, { curPercent });
+        super(type, {
+          detail: { curPercent }
+        });
       }
     }
     const emit2 = __emit;
@@ -10814,7 +11084,7 @@ const _sfc_main$9 = /* @__PURE__ */ Vue.defineVaporComponent({
     return n0;
   }
 });
-const _UniRadioElement = class _UniRadioElement extends UniViewElement {
+class UniRadioElement extends UniViewElement {
   constructor() {
     super(...arguments);
     this.tagName = "RADIO";
@@ -10830,17 +11100,17 @@ const _UniRadioElement = class _UniRadioElement extends UniViewElement {
     this._checked = val;
     (_a = this.vm) == null ? void 0 : _a.setRadioChecked(val);
   }
-};
-_UniRadioElement.__uniElement = { vm: true, init() {
-  Object.defineProperty(this, "_checked", { value: false, writable: true, enumerable: true, configurable: true });
-} };
-let UniRadioElement = _UniRadioElement;
-const t0$8 = Vue.template('<svg class=uni-radio-svg viewBox="0 0 32 32"><path fill=currentColor>', 0, 1);
-const t1$3 = Vue.template("<div uni-radio uni-view role=radio>", 1);
-const t2 = Vue.template("<span uni-text>");
-const t3 = Vue.template("<div uni-radio uni-view class=uni-radio role=radio><div uni-view></div>", 1);
+  static get __uniElement() {
+    return { vm: true, init() {
+      Object.defineProperty(this, "_checked", { value: false, writable: true, enumerable: true, configurable: true });
+    } };
+  }
+}
+const t0$8 = Vue.template("<span uni-radio uni-text role=radio> ", 1);
+const t1$3 = Vue.template("<span uni-text>");
+const t2 = Vue.template("<div uni-radio uni-view class=uni-radio role=radio><span uni-text> </span>", 1);
 const _uniRadioElement = { value: "RADIO" };
-const iconPath = "M1.952 18.080q-0.32-0.352-0.416-0.88t0.128-0.976l0.16-0.352q0.224-0.416 0.64-0.528t0.8 0.176l6.496 4.704q0.384 0.288 0.912 0.272t0.88-0.336l17.312-14.272q0.352-0.288 0.848-0.256t0.848 0.352l-0.416-0.416q0.32 0.352 0.32 0.816t-0.32 0.816l-18.656 18.912q-0.32 0.352-0.8 0.352t-0.8-0.32l-7.936-8.064z";
+const fontUnicode = "";
 const _sfc_main$8 = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "radio",
@@ -10864,6 +11134,7 @@ const _sfc_main$8 = /* @__PURE__ */ Vue.defineVaporComponent({
     var _a, _b;
     const props2 = __props;
     const { handleKeydown, handleKeyup, handleBlur } = createSpaceKeyHandlers(() => props2.disabled);
+    const { isLabelHovered, setLabelHovered } = createLabelHoverState();
     const attrs2 = Vue.useAttrs();
     attrs2.id;
     const slots = Vue.useSlots();
@@ -10882,24 +11153,27 @@ const _sfc_main$8 = /* @__PURE__ */ Vue.defineVaporComponent({
     });
     const groupCtx = Vue.inject(RADIO_GROUP_KEY, null);
     Vue.inject(LABEL_KEY, null);
-    const setChecked = (checked, syncGroup) => {
+    const setChecked = (checked, syncGroup, notify = false) => {
       if (syncGroup && groupCtx != null) {
         const value = toStringOrEmpty(props2.value);
         if (checked) {
-          groupCtx.setSelectedValue(value);
+          groupCtx.setSelectedValue(value, notify);
         } else if (groupCtx.selectedValue.value == value) {
-          groupCtx.setSelectedValue(null);
+          groupCtx.setSelectedValue(null, notify);
         }
         return;
       }
       isChecked.value = checked;
     };
     if (groupCtx != null) {
-      Vue.watch(() => groupCtx.selectedValue.value, (val) => {
-        setChecked(val == toStringOrEmpty(props2.value), false);
+      Vue.watch(() => groupCtx.selectedValue.value == toStringOrEmpty(props2.value), (checked) => {
+        setChecked(checked, false);
       }, { immediate: true });
-      Vue.watch(() => props2.checked, (value) => {
-        setChecked(value, true);
+      Vue.watch(() => props2.value, (next, previous) => {
+        groupCtx.renameOption(toStringOrEmpty(previous), toStringOrEmpty(next));
+      });
+      Vue.watch(() => props2.checked, (checked) => {
+        groupCtx.queueOptionChecked(toStringOrEmpty(props2.value), checked);
       });
     } else {
       Vue.watch(() => props2.checked, (value) => {
@@ -10921,19 +11195,25 @@ const _sfc_main$8 = /* @__PURE__ */ Vue.defineVaporComponent({
         return isChecked.value;
       },
       setRadioChecked: (checked) => {
-        setChecked(checked, true);
+        setChecked(checked, true, true);
       }
     });
     const n0 = Vue.createIf(
       () => !hasDefaultSlot,
       () => {
-        const n2 = t1$3();
+        const n2 = t0$8();
+        const x2 = Vue.txt(n2);
         Vue.initUniElement(n2, _uniRadioElement);
+        Vue.on(n2, "keydown", (e2) => Vue.unref(handleKeydown)(e2));
+        Vue.on(n2, "keyup", (e2) => Vue.unref(handleKeyup)(e2));
+        Vue.on(n2, "blur", (e2) => Vue.unref(handleBlur)(e2));
+        Vue.on(n2, "click", Vue.withModifiers(handleTap, ["stop"]));
         Vue.renderEffect(() => {
           const _disabled = __props.disabled;
           const _isChecked = Vue.unref(isChecked);
           Vue.setClass(n2, ["uni-radio-view uni-radio-icon", Vue.unref(classes)(
             [_disabled, "uni-radio-disabled"],
+            [Vue.unref(isLabelHovered), "uni-radio-hover"],
             [!_disabled && _isChecked, "uni-radio-active"],
             [!_disabled && _isChecked, __props.radioActiveClass],
             [!_disabled && !_isChecked, __props.radioClass],
@@ -10943,52 +11223,38 @@ const _sfc_main$8 = /* @__PURE__ */ Vue.defineVaporComponent({
           Vue.setProp(n2, "tabindex", _disabled ? -1 : 0);
           Vue.setAttr(n2, "aria-checked", _isChecked);
           Vue.setAttr(n2, "aria-disabled", _disabled);
+          Vue.setText(x2, Vue.normalizeUniText(Vue.toDisplayString(_isChecked ? fontUnicode : "")));
         });
-        Vue.setInsertionState(n2);
-        Vue.createIf(() => Vue.unref(isChecked), () => {
-          const n6 = t0$8();
-          const n5 = Vue.child(n6);
-          Vue.setAttr(n5, "d", iconPath, true);
-          return n6;
-        });
-        Vue.on(n2, "keydown", (e2) => Vue.unref(handleKeydown)(e2));
-        Vue.on(n2, "keyup", (e2) => Vue.unref(handleKeyup)(e2));
-        Vue.on(n2, "blur", (e2) => Vue.unref(handleBlur)(e2));
-        Vue.on(n2, "click", Vue.withModifiers(handleTap, ["stop"]));
         return n2;
       },
       () => {
-        const n8 = t3();
-        const n13 = Vue.child(n8);
-        Vue.initUniElement(n8, _uniRadioElement);
+        const n4 = t2();
+        const n5 = Vue.child(n4);
+        Vue.initUniElement(n4, _uniRadioElement);
+        const x5 = Vue.txt(n5);
         Vue.renderEffect(() => {
           const _disabled = __props.disabled;
           const _isChecked = Vue.unref(isChecked);
-          Vue.setProp(n8, "tabindex", _disabled ? -1 : 0);
-          Vue.setAttr(n8, "aria-checked", _isChecked);
-          Vue.setAttr(n8, "aria-disabled", _disabled);
-          Vue.setClass(n13, ["uni-radio-view uni-radio-icon", Vue.unref(classes)(
+          Vue.setProp(n4, "tabindex", _disabled ? -1 : 0);
+          Vue.setAttr(n4, "aria-checked", _isChecked);
+          Vue.setAttr(n4, "aria-disabled", _disabled);
+          Vue.setClass(n5, ["uni-radio-view uni-radio-icon", Vue.unref(classes)(
             [_disabled, "uni-radio-disabled"],
+            [Vue.unref(isLabelHovered), "uni-radio-hover"],
             [!_disabled && _isChecked, "uni-radio-active"],
             [!_disabled && _isChecked, __props.radioActiveClass],
             [!_disabled && !_isChecked, __props.radioClass],
             [!_disabled, __props.iconClass]
           )]);
-          Vue.setStyle(n13, Vue.unref(activeStyle));
+          Vue.setStyle(n5, Vue.unref(activeStyle));
+          Vue.setText(x5, Vue.normalizeUniText(Vue.toDisplayString(_isChecked ? fontUnicode : "")));
         });
-        Vue.setInsertionState(n13);
-        Vue.createIf(() => Vue.unref(isChecked), () => {
-          const n12 = t0$8();
-          const n11 = Vue.child(n12);
-          Vue.setAttr(n11, "d", iconPath, true);
-          return n12;
-        });
-        Vue.setInsertionState(n8, 1);
+        Vue.setInsertionState(n4, 1);
         Vue.createIf(
           () => isStringSlot,
           () => {
-            const n17 = t2();
-            Vue.setInsertionState(n17);
+            const n9 = t1$3();
+            Vue.setInsertionState(n9);
             Vue.createSlot(
               "default",
               null,
@@ -10996,31 +11262,32 @@ const _sfc_main$8 = /* @__PURE__ */ Vue.defineVaporComponent({
               256
               /* TEXT_MODE */
             );
-            return n17;
+            return n9;
           },
           () => {
-            const n19 = Vue.createSlot();
-            return n19;
+            const n11 = Vue.createSlot();
+            return n11;
           },
-          1029
-          /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_3 */
+          517
+          /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_1 */
         );
-        Vue.on(n8, "keydown", (e2) => Vue.unref(handleKeydown)(e2));
-        Vue.on(n8, "keyup", (e2) => Vue.unref(handleKeyup)(e2));
-        Vue.on(n8, "blur", (e2) => Vue.unref(handleBlur)(e2));
-        Vue.on(n8, "click", Vue.withModifiers(handleTap, ["stop"]));
-        return n8;
+        Vue.on(n4, "keydown", (e2) => Vue.unref(handleKeydown)(e2));
+        Vue.on(n4, "keyup", (e2) => Vue.unref(handleKeyup)(e2));
+        Vue.on(n4, "blur", (e2) => Vue.unref(handleBlur)(e2));
+        Vue.on(n4, "click", Vue.withModifiers(handleTap, ["stop"]));
+        return n4;
       },
-      517
-      /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_1 */
+      261
+      /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_0 */
     );
     return n0;
   }
 });
-const _UniRadioGroupElement = class _UniRadioGroupElement extends UniViewElement {
-};
-_UniRadioGroupElement.__uniElement = {};
-let UniRadioGroupElement = _UniRadioGroupElement;
+class UniRadioGroupElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
 const t0$7 = Vue.template("<div uni-radio-group uni-view role=radiogroup>", 1);
 const _uniRadioGroupElement = { value: "RADIO-GROUP" };
 const _sfc_main$7 = /* @__PURE__ */ Vue.defineVaporComponent({
@@ -11033,32 +11300,60 @@ const _sfc_main$7 = /* @__PURE__ */ Vue.defineVaporComponent({
   },
   __name: "radio-group",
   props: {
+    modelValue: { type: [String, null] },
     name: { default: "", type: String }
   },
-  emits: ["change"],
+  emits: ["update:modelValue", "change"],
   setup(__props, { emit: __emit }) {
-    class UniCustomEvent3 {
-      constructor(type, detail) {
-        this.detail = detail;
-      }
-    }
-    class UniRadioGroupChangeEvent extends UniCustomEvent3 {
+    class UniRadioGroupChangeEvent extends UniCustomEvent$1 {
       constructor(value) {
-        super("change", { value });
+        super("change", {
+          detail: { value }
+        });
       }
     }
     const emit2 = __emit;
-    const selectedValue = Vue.ref(null);
-    Vue.ref(null);
-    function setSelectedValue(val) {
-      if (selectedValue.value == val) {
+    const props2 = __props;
+    const localValue = Vue.ref(null);
+    const selectedValue = Vue.computed(() => props2.modelValue === void 0 ? localValue.value : props2.modelValue);
+    const initialValue = Vue.ref(null);
+    Vue.watch(() => props2.modelValue, (next, previous) => {
+      if (next === void 0 && previous !== void 0)
+        localValue.value = previous;
+    });
+    const renamedOptions = Vue.reactive(/* @__PURE__ */ new Map());
+    const pendingChecked = Vue.reactive(/* @__PURE__ */ new Map());
+    Vue.watch(() => renamedOptions.size + pendingChecked.size, () => {
+      if (props2.modelValue === void 0) {
+        if (localValue.value !== null)
+          localValue.value = renamedOptions.get(localValue.value) ?? localValue.value;
+        if (initialValue.value !== null)
+          initialValue.value = renamedOptions.get(initialValue.value) ?? initialValue.value;
+        pendingChecked.forEach((checked, value) => {
+          if (checked)
+            localValue.value = value;
+          else if (localValue.value === value)
+            localValue.value = null;
+        });
+      }
+      renamedOptions.clear();
+      pendingChecked.clear();
+    }, { flush: "post" });
+    function setSelectedValue(val, notify = false) {
+      if (selectedValue.value === val) {
         return;
       }
-      selectedValue.value = val;
+      if (props2.modelValue === void 0)
+        localValue.value = val;
+      if (notify)
+        emit2("update:modelValue", val);
     }
-    function change(val) {
-      setSelectedValue(val);
-      emit2("change", new UniRadioGroupChangeEvent(val));
+    async function change(val) {
+      const controlled = props2.modelValue !== void 0;
+      setSelectedValue(val, true);
+      if (controlled)
+        await Vue.nextTick();
+      emit2("change", new UniRadioGroupChangeEvent(toStringOrEmpty(val)));
     }
     function handleKeydown(event) {
       const direction = event.key === "ArrowUp" || event.key === "ArrowLeft" ? -1 : event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : 0;
@@ -11086,6 +11381,14 @@ const _sfc_main$7 = /* @__PURE__ */ Vue.defineVaporComponent({
     }
     const ctx = {
       selectedValue,
+      renameOption: (previous, next) => {
+        if (props2.modelValue === void 0)
+          renamedOptions.set(previous, next);
+      },
+      queueOptionChecked: (value, checked) => {
+        if (props2.modelValue === void 0)
+          pendingChecked.set(value, checked);
+      },
       change,
       setSelectedValue
     };
@@ -11099,17 +11402,17 @@ const _sfc_main$7 = /* @__PURE__ */ Vue.defineVaporComponent({
     return n0;
   }
 });
-let UniCustomEvent$1 = class UniCustomEvent {
+class UniCustomEvent2 {
   constructor(type, detail) {
     this.detail = detail;
   }
-};
-class UniSliderChangeEvent extends UniCustomEvent$1 {
+}
+class UniSliderChangeEvent extends UniCustomEvent2 {
   constructor(value) {
     super("change", { value });
   }
 }
-const _UniSliderElement = class _UniSliderElement extends UniViewElement {
+class UniSliderElement extends UniViewElement {
   constructor() {
     super(...arguments);
     this.tagName = "SLIDER";
@@ -11126,11 +11429,12 @@ const _UniSliderElement = class _UniSliderElement extends UniViewElement {
     }
     (_a = this.vm) == null ? void 0 : _a.renderVisuals(val);
   }
-};
-_UniSliderElement.__uniElement = { vm: true };
-let UniSliderElement = _UniSliderElement;
+  static get __uniElement() {
+    return { vm: true };
+  }
+}
 const t0$6 = Vue.template('<span uni-text style="width: 35px;color: #888;font-size: 14px;align-self: center;margin-left: 5px;white-space: nowrap;"> ');
-const t1$2 = Vue.template("<div uni-slider uni-view class=container><div uni-view class=slider-track><div uni-view><div uni-view></div></div><div uni-view><div uni-view role=slider aria-orientation=horizontal></div></div></div>", 1);
+const t1$2 = Vue.template("<div uni-slider uni-view class=container><div uni-view class=slider-track><div uni-view><div uni-view></div></div><div uni-view class=slider-handle-wrapper><div uni-view role=slider aria-orientation=horizontal></div></div></div>", 1);
 const _uniSliderElement = { value: "SLIDER" };
 const TOUCH_THRESHOLD = 4;
 const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
@@ -11149,6 +11453,7 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
     max: { default: 100, type: Number },
     step: { default: 1, type: Number },
     value: { default: 0, type: Number },
+    modelValue: { default: null, type: [Number, null] },
     disabled: { type: Boolean, default: false },
     showValue: { type: Boolean, default: false },
     activeColor: { default: "", type: null },
@@ -11161,7 +11466,7 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
     trackActiveClass: { default: "", type: null },
     thumbClass: { default: "", type: null }
   },
-  emits: ["change", "changing"],
+  emits: ["update:modelValue", "update:value", "change", "changing"],
   setup(__props, { expose: __expose, emit: __emit }) {
     const emit2 = __emit;
     const attrs2 = Vue.useAttrs();
@@ -11200,10 +11505,12 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
         }
       }
     });
-    props2.value;
-    const currentValue = Vue.ref(props2.value);
+    const propValue = Vue.computed(() => props2.modelValue ?? props2.value);
+    const initialValue = propValue.value;
+    const currentValue = Vue.ref(initialValue);
     const isDragging = Vue.ref(false);
-    let trackWidth = 0;
+    let hasPendingValue = false;
+    let trackTravelWidth = 0;
     let trackLeft = 0;
     let rafId = 0;
     let ticking = false;
@@ -11224,11 +11531,16 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
     let _activeStatus = 0;
     let touchStartX = 0;
     let touchStartY = 0;
+    let thumbOffsetX = 0;
     let activePointerId = -1;
     let pointerTarget = null;
     let pointerClientX = 0;
     let pointerStartFocus = null;
     function releasePointerCapture() {
+      window.removeEventListener("pointermove", handlePointerMove, true);
+      window.removeEventListener("pointerup", handlePointerUp, true);
+      window.removeEventListener("pointercancel", handlePointerCancel, true);
+      window.removeEventListener("blur", handleWindowBlur);
       const target = pointerTarget;
       const pointerId = activePointerId;
       activePointerId = -1;
@@ -11245,23 +11557,28 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
       }
       ticking = false;
       isDragging.value = false;
+      _activeStatus = 0;
+      trackTravelWidth = 0;
+      thumbOffsetX = 0;
       lastValue = currentValue.value;
       releasePointerCapture();
     }
-    function lerp(start, end, t12) {
-      const clampedT = Math.max(0, Math.min(1, t12));
+    function lerp(start, end, t4) {
+      const clampedT = Math.max(0, Math.min(1, t4));
       return start * (1 - clampedT) + end * clampedT;
     }
     function getDecimalPlaces(num) {
-      if (num == 0)
+      if (!Number.isFinite(num) || num == 0)
         return 0;
-      if (cachedStep !== num || cachedDecimalPlaces == -1) {
-        const str = num.toString();
-        const decimalIndex = str.indexOf(".");
-        if (decimalIndex == -1)
-          cachedDecimalPlaces = 0;
-        cachedDecimalPlaces = str.length - decimalIndex - 1;
+      if (cachedStep == num && cachedDecimalPlaces != -1) {
+        return cachedDecimalPlaces;
       }
+      const parts = num.toString().toLowerCase().split("e");
+      const decimalIndex = parts[0].indexOf(".");
+      const mantissaDecimalPlaces = decimalIndex == -1 ? 0 : parts[0].length - decimalIndex - 1;
+      const exponent = parts.length > 1 ? Number(parts[1]) : 0;
+      cachedStep = num;
+      cachedDecimalPlaces = Math.max(0, mantissaDecimalPlaces - exponent);
       return cachedDecimalPlaces;
     }
     function applyStepPrecision(value) {
@@ -11281,27 +11598,57 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
     }
     function renderVisuals(newValue) {
       const min = Number.isFinite(props2.min) ? props2.min : 0;
-      const max = Number.isFinite(effectiveMax.value) ? effectiveMax.value : min;
-      const clampedValue = Number.isFinite(newValue) ? Math.max(min, Math.min(newValue, max)) : min;
+      const valueMax = Number.isFinite(effectiveMax.value) ? effectiveMax.value : min;
+      const visualMax = Number.isFinite(props2.max) ? props2.max : min;
+      const clampedValue = Number.isFinite(newValue) ? Math.max(min, Math.min(newValue, valueMax)) : min;
       currentValue.value = clampedValue;
-      const range = max - min;
+      const range = visualMax - min;
       const percentage = range > 0 ? (clampedValue - min) / range : 0;
-      const fillScale = percentage - 1e-3;
+      const fillScale = Math.max(0, Math.min(1, percentage));
       applyVisualPosition(percentage, fillScale);
     }
-    function calculateValue(clientX) {
-      if (trackWidth <= 0) {
-        return currentValue.value;
+    function emitModelValue(value) {
+      emit2("update:modelValue", value);
+      emit2("update:value", value);
+    }
+    function updateModelValue(newValue) {
+      const previousValue = currentValue.value;
+      renderVisuals(newValue);
+      const value = currentValue.value;
+      if (value != previousValue) {
+        emitModelValue(value);
       }
-      const containerWidth = trackWidth;
+      return value;
+    }
+    function cacheTrackGeometry(clientX, clientY) {
+      trackTravelWidth = 0;
+      trackLeft = 0;
+      thumbOffsetX = 0;
+      const containerEl = containerRef.value;
+      if (containerEl != null) {
+        const rect = containerEl.getBoundingClientRect();
+        trackTravelWidth = rect.width;
+        trackLeft = rect.left;
+      }
+      const thumbEl = thumbRef.value;
+      if (thumbEl != null) {
+        const rect = thumbEl.getBoundingClientRect();
+        const thumbWidth = rect.width;
+        trackTravelWidth -= thumbWidth;
+        thumbOffsetX = clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom ? clientX - rect.left : thumbWidth / 2;
+      }
+    }
+    function calculateValue(clientX) {
+      if (trackTravelWidth <= 0)
+        return currentValue.value;
       const containerLeft = trackLeft;
       const min = Number.isFinite(props2.min) ? props2.min : 0;
       const max = Number.isFinite(props2.max) ? props2.max : min;
       if (max <= min)
         return min;
-      let currentX = clientX - containerLeft;
-      currentX = Math.max(0, Math.min(currentX, containerWidth));
-      const ratio = currentX / containerWidth;
+      let currentX = clientX - containerLeft - thumbOffsetX;
+      currentX = Math.max(0, Math.min(currentX, trackTravelWidth));
+      const ratio = currentX / trackTravelWidth;
       let newValue = lerp(min, max, ratio);
       newValue = applyStepPrecision(newValue);
       newValue = Math.max(min, Math.min(newValue, effectiveMax.value));
@@ -11323,15 +11670,20 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
         resetInteractionState();
         return;
       }
+      const previousValue = currentValue.value;
       if (_activeStatus != -1) {
         const element = thumbRef.value;
         if (element != null && element.ownerDocument.activeElement === pointerStartFocus)
           focusThumb();
-        renderVisuals(calculateValue(clientX));
+        const newValue = calculateValue(clientX);
+        if (newValue != currentValue.value)
+          renderVisuals(newValue);
       }
       const value = currentValue.value;
       const changed = lastValue !== value;
       resetInteractionState();
+      if (previousValue != value)
+        emitModelValue(value);
       if (changed)
         emit2("change", new UniSliderChangeEvent(value));
     }
@@ -11370,8 +11722,8 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
           const newValue = calculateValue(pointerClientX);
           if (newValue === currentValue.value)
             return;
-          renderVisuals(newValue);
-          emit2("changing", new UniSliderChangeEvent(currentValue.value));
+          const value = updateModelValue(newValue);
+          emit2("changing", new UniSliderChangeEvent(value));
         });
         rafId = frameId;
       }
@@ -11380,41 +11732,66 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
       if (props2.disabled == true || activePointerId != -1 || !e2.isPrimary || e2.button != 0) {
         return;
       }
+      e2.stopPropagation();
       lastValue = currentValue.value;
       isDragging.value = true;
       touchStartX = e2.clientX;
       touchStartY = e2.clientY;
+      pointerClientX = e2.clientX;
       _activeStatus = e2.pointerType == "mouse" ? 1 : 0;
       activePointerId = e2.pointerId;
       const thumbEl = thumbRef.value;
       pointerStartFocus = (thumbEl == null ? void 0 : thumbEl.ownerDocument.activeElement) ?? null;
       pointerTarget = e2.currentTarget;
       pointerTarget.setPointerCapture(e2.pointerId);
-      const containerEl = containerRef.value;
-      if (containerEl != null) {
-        const rect = containerEl.getBoundingClientRect();
-        trackLeft = rect.left;
-        trackWidth = rect.width;
-      }
+      window.addEventListener("blur", handleWindowBlur);
+      cacheTrackGeometry(e2.clientX, e2.clientY);
       if (e2.pointerType == "mouse") {
         e2.preventDefault();
         focusThumb();
-        renderVisuals(calculateValue(e2.clientX));
       }
     }
     function handlePointerUp(e2) {
       if (e2.pointerId != activePointerId || e2.button != 0) {
         return;
       }
+      e2.stopPropagation();
       finishPointerInteraction(e2.clientX);
     }
     function handlePointerCancel(e2) {
-      if (e2.pointerId == activePointerId)
+      if (e2.pointerId == activePointerId) {
+        e2.stopPropagation();
         resetInteractionState();
+      }
+    }
+    function handleLostPointerCapture(e2) {
+      if (e2.pointerId == activePointerId) {
+        e2.stopPropagation();
+        window.addEventListener("pointermove", handlePointerMove, true);
+        window.addEventListener("pointerup", handlePointerUp, true);
+        window.addEventListener("pointercancel", handlePointerCancel, true);
+      }
+    }
+    function handleWebTouchStart(e2) {
+      e2.stopPropagation();
+    }
+    function handleWebTouchMove(e2) {
+      e2.stopPropagation();
+    }
+    function handleWebTouchEnd(e2) {
+      e2.stopPropagation();
+    }
+    function handleWebTouchCancel(e2) {
+      e2.stopPropagation();
     }
     const sliderKeys = ["ArrowLeft", "ArrowDown", "ArrowRight", "ArrowUp", "Home", "End", "PageUp", "PageDown"];
     const pressedSliderKeys = /* @__PURE__ */ new Set();
     function handleThumbBlur() {
+      pressedSliderKeys.clear();
+      if (activePointerId == -1)
+        resetInteractionState();
+    }
+    function handleWindowBlur() {
       pressedSliderKeys.clear();
       resetInteractionState();
     }
@@ -11462,10 +11839,24 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
       newValue = Math.max(min, Math.min(newValue, effectiveMax.value));
       if (newValue === currentValue.value)
         return;
-      renderVisuals(newValue);
-      emit2("change", new UniSliderChangeEvent(currentValue.value));
+      const value = updateModelValue(newValue);
+      emit2("change", new UniSliderChangeEvent(value));
     }
     renderVisuals(currentValue.value);
+    Vue.watch(propValue, (newValue) => {
+      if (isDragging.value) {
+        hasPendingValue = true;
+        return;
+      }
+      hasPendingValue = false;
+      renderVisuals(newValue);
+    });
+    Vue.watch(isDragging, (dragging) => {
+      if (!dragging && hasPendingValue) {
+        hasPendingValue = false;
+        renderVisuals(propValue.value);
+      }
+    });
     __expose({
       renderVisuals,
       getCurrentValue: () => currentValue.value
@@ -11489,14 +11880,18 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
     Vue.on(n5, "pointermove", handlePointerMove);
     Vue.on(n5, "pointerup", handlePointerUp);
     Vue.on(n5, "pointercancel", handlePointerCancel);
-    Vue.on(n5, "lostpointercapture", handlePointerCancel);
+    Vue.on(n5, "lostpointercapture", handleLostPointerCapture);
+    Vue.on(n5, "touchstart", handleWebTouchStart);
+    Vue.on(n5, "touchmove", handleWebTouchMove);
+    Vue.on(n5, "touchend", handleWebTouchEnd);
+    Vue.on(n5, "touchcancel", handleWebTouchCancel);
     Vue.setStaticTemplateRef(n5, containerRef, null, "containerRef");
     Vue.renderEffect(() => {
       const _props = props2;
       const _thumbTranslateX = Vue.unref(thumbTranslateX);
       const _props_disabled = _props.disabled;
       Vue.setClass(n2, ["slider-track-bg", _props.trackClass]);
-      Vue.setClass(n1, ["slider-track-fill", _props.trackActiveClass]);
+      Vue.setClass(n1, ["slider-track-fill", [_props_disabled ? "slider-track-fill-disabled" : "", _props.trackActiveClass]]);
       Vue.setStyle(n1, { transform: `scaleX(${Vue.unref(trackActiveScaleX)})` });
       Vue.setStyle(n4, ["overflow: visible; align-self: flex-start;z-index: 2;", { width: "100%", transform: `translateX(${_thumbTranslateX}%)` }]);
       Vue.setProp(n3, "tabindex", _props_disabled ? -1 : 0);
@@ -11532,7 +11927,7 @@ const _sfc_main$5 = /* @__PURE__ */ Vue.defineVaporComponent({
     const { section, updateHeaderSize } = Vue.inject("__uni_recycle_section");
     new UniResizeObserver((entries2) => {
       if (element.value && element.value.isConnected) {
-        updateHeaderSize(entries2[entries2.length - 1].borderBoxSize[0].blockSize);
+        updateHeaderSize(getObservedBorderBoxHeight(entries2[entries2.length - 1]));
       }
     });
     const n0 = t0$5();
@@ -11575,7 +11970,7 @@ const _sfc_main$4 = /* @__PURE__ */ Vue.defineVaporComponent({
       headerSize: 0,
       placeholderSize: 0,
       offsetTop: 0,
-      resolveKeyById: (id2) => idKeyMap.get(id2),
+      resolveKeyById: (id) => idKeyMap.get(id),
       getItemOffset,
       onScrollContextUpdate,
       applyDefaultItemSize
@@ -11593,9 +11988,9 @@ const _sfc_main$4 = /* @__PURE__ */ Vue.defineVaporComponent({
       if (listIds.length !== keys.length)
         return;
       idKeyMap.clear();
-      listIds.forEach((id2, index2) => {
-        if (id2 && keys[index2])
-          idKeyMap.set(id2, keys[index2]);
+      listIds.forEach((id, index2) => {
+        if (id && keys[index2])
+          idKeyMap.set(id, keys[index2]);
       });
     }
     function updateList(newList) {
@@ -11694,33 +12089,27 @@ const _sfc_main$4 = /* @__PURE__ */ Vue.defineVaporComponent({
     return n0;
   }
 });
-class UniCustomEvent2 {
-  constructor(type, detail) {
-    this.type = type;
-    this.detail = detail;
-  }
-}
-class UniSwiperChangeEvent extends UniCustomEvent2 {
+class UniSwiperChangeEvent extends UniCustomEvent$1 {
   constructor(current, source, currentItemId) {
     const detail = { current, source };
     if (currentItemId != null) {
       detail.currentItemId = currentItemId;
     }
-    super("change", detail);
+    super("change", { detail });
   }
 }
-class UniSwiperTransitionEvent extends UniCustomEvent2 {
+class UniSwiperTransitionEvent extends UniCustomEvent$1 {
   constructor(dx, dy) {
-    super("transition", { dx, dy });
+    super("transition", { detail: { dx, dy } });
   }
 }
-class UniSwiperAnimationFinishEvent extends UniCustomEvent2 {
+class UniSwiperAnimationFinishEvent extends UniCustomEvent$1 {
   constructor(current, source, currentItemId) {
     const detail = { current, source };
     if (currentItemId != null) {
       detail.currentItemId = currentItemId;
     }
-    super("animationfinish", detail);
+    super("animationfinish", { detail });
   }
 }
 function parsePxRpx(margin) {
@@ -11735,10 +12124,11 @@ function parsePxRpx(margin) {
   }
   return 0;
 }
-const _UniSwiperElement = class _UniSwiperElement extends UniViewElement {
-};
-_UniSwiperElement.__uniElement = {};
-let UniSwiperElement = _UniSwiperElement;
+class UniSwiperElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
 const t0$3 = Vue.template("<div uni-view>");
 const t1$1 = Vue.template("<div uni-swiper uni-view class=uni-swiper-wrapper><div uni-view></div><div uni-view>", 1);
 const _uniSwiperElement = { value: "SWIPER" };
@@ -12048,12 +12438,12 @@ const _sfc_main$3 = /* @__PURE__ */ Vue.defineVaporComponent({
       e2.stopPropagation();
       if (!dragging)
         return;
-      const t12 = getActiveTouch(e2);
-      if (t12 == null)
+      const t4 = getActiveTouch(e2);
+      if (t4 == null)
         return;
       touchMoving = true;
-      const dx = t12.pageX - touchStartX;
-      const dy = t12.pageY - touchStartY;
+      const dx = t4.pageX - touchStartX;
+      const dy = t4.pageY - touchStartY;
       const delta = props2.vertical ? dy : dx;
       const currentTranslate = touchStartTranslate + delta;
       const overallDelta = currentTranslate - touchStartTranslate;
@@ -12287,16 +12677,17 @@ const _sfc_main$3 = /* @__PURE__ */ Vue.defineVaporComponent({
     return n0;
   }
 });
-const _UniSwiperItemElement = class _UniSwiperItemElement extends UniViewElement {
+class UniSwiperItemElement extends UniViewElement {
   constructor() {
     super(...arguments);
     this.itemId = null;
   }
-};
-_UniSwiperItemElement.__uniElement = { init() {
-  Object.defineProperty(this, "itemId", { value: null, writable: true, enumerable: true, configurable: true });
-} };
-let UniSwiperItemElement = _UniSwiperItemElement;
+  static get __uniElement() {
+    return { init() {
+      Object.defineProperty(this, "itemId", { value: null, writable: true, enumerable: true, configurable: true });
+    } };
+  }
+}
 const t0$2 = Vue.template("<div uni-view class=uni-swiper-item-content>");
 const t1 = Vue.template('<div uni-swiper-item uni-view class=uni-swiper-item style="position: absolute; visibility: hidden;">', 1);
 const _uniSwiperItemElement = { value: "SWIPER-ITEM" };
@@ -12338,7 +12729,7 @@ const _sfc_main$2 = /* @__PURE__ */ Vue.defineVaporComponent({
     return n0;
   }
 });
-const _UniSwitchElement = class _UniSwitchElement extends UniViewElement {
+class UniSwitchElement extends UniViewElement {
   constructor() {
     super(...arguments);
     this.tagName = "SWITCH";
@@ -12354,11 +12745,12 @@ const _UniSwitchElement = class _UniSwitchElement extends UniViewElement {
     this._checked = val;
     (_a = this.vm) == null ? void 0 : _a.setSwitchChecked(val);
   }
-};
-_UniSwitchElement.__uniElement = { vm: true, init() {
-  Object.defineProperty(this, "_checked", { value: false, writable: true, enumerable: true, configurable: true });
-} };
-let UniSwitchElement = _UniSwitchElement;
+  static get __uniElement() {
+    return { vm: true, init() {
+      Object.defineProperty(this, "_checked", { value: false, writable: true, enumerable: true, configurable: true });
+    } };
+  }
+}
 const t0$1 = Vue.template("<div uni-switch uni-view role=switch><div uni-view>", 1);
 const _uniSwitchElement = { value: "SWITCH" };
 const _sfc_main$1 = /* @__PURE__ */ Vue.defineVaporComponent({
@@ -12372,6 +12764,7 @@ const _sfc_main$1 = /* @__PURE__ */ Vue.defineVaporComponent({
   },
   __name: "switch",
   props: {
+    modelValue: { type: Boolean, default: void 0 },
     color: { default: "", type: String },
     disabled: { type: Boolean, default: false },
     checked: { type: Boolean, default: false },
@@ -12380,7 +12773,7 @@ const _sfc_main$1 = /* @__PURE__ */ Vue.defineVaporComponent({
     thumbActiveClass: { default: "", type: null },
     switchActiveClass: { default: "", type: null }
   },
-  emits: ["change"],
+  emits: ["update:modelValue", "update:checked", "change"],
   setup(__props, { expose: __expose, emit: __emit }) {
     var _a;
     const props2 = __props;
@@ -12388,20 +12781,18 @@ const _sfc_main$1 = /* @__PURE__ */ Vue.defineVaporComponent({
     const attrs2 = Vue.useAttrs();
     attrs2.id;
     (_a = Vue.getCurrentInstance()) == null ? void 0 : _a.proxy;
-    class UniCustomEvent3 {
-      constructor(type, detail) {
-        this.detail = detail;
-      }
-    }
-    class UniSwitchChangeEvent extends UniCustomEvent3 {
+    class UniSwitchChangeEvent extends UniCustomEvent$1 {
       constructor(value) {
-        super("change", { value });
+        super("change", {
+          detail: { value }
+        });
       }
     }
     const emit2 = __emit;
     Vue.inject(FORM_KEY, null);
     Vue.inject(LABEL_KEY, null);
-    const isChecked = Vue.ref(props2.checked);
+    const localChecked = Vue.ref(props2.checked);
+    const isChecked = Vue.computed(() => props2.modelValue ?? localChecked.value);
     const activeStyle = Vue.computed(() => {
       if (isChecked.value && props2.color) {
         return { "background-color": props2.color };
@@ -12411,17 +12802,30 @@ const _sfc_main$1 = /* @__PURE__ */ Vue.defineVaporComponent({
     Vue.ref(false);
     const enableTransition = Vue.ref(false);
     const setChecked = (checked) => {
-      isChecked.value = checked;
+      if (isChecked.value === checked)
+        return;
+      if (props2.modelValue == null)
+        localChecked.value = checked;
+      emit2("update:modelValue", checked);
+      emit2("update:checked", checked);
     };
+    Vue.watch(() => props2.modelValue, (value, previous) => {
+      if (value == null && previous != null)
+        localChecked.value = previous;
+    }, { flush: "sync" });
     Vue.watch(() => props2.checked, (value) => {
-      setChecked(value);
+      localChecked.value = value;
     });
-    const handleTap = () => {
+    const handleTap = async () => {
       if (props2.disabled) {
         return;
       }
-      setChecked(!isChecked.value);
-      emit2("change", new UniSwitchChangeEvent(isChecked.value));
+      const controlled = props2.modelValue != null;
+      const checked = !isChecked.value;
+      setChecked(checked);
+      if (controlled)
+        await Vue.nextTick();
+      emit2("change", new UniSwitchChangeEvent(checked));
     };
     __expose({
       getSwitchChecked: () => {
@@ -12464,6 +12868,7 @@ const _sfc_main$1 = /* @__PURE__ */ Vue.defineVaporComponent({
 });
 const t0 = Vue.template('<div uni-view style="position: relative; overflow-anchor: none"><!><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
 const _uniWaterflowElement = { value: "WATERFLOW" };
+const defaultItemSize = 100;
 const _sfc_main = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "waterflow",
@@ -12504,7 +12909,7 @@ const _sfc_main = /* @__PURE__ */ Vue.defineVaporComponent({
     let layoutCrossAxisCount = 2;
     let placeholderSize = 0;
     let scrollOffset = 0;
-    let cachedSizeStart = 200;
+    let maxItemSize = defaultItemSize;
     let queued = false;
     let destroyed = false;
     let pendingScrollId = props2.scrollIntoView;
@@ -12524,9 +12929,9 @@ const _sfc_main = /* @__PURE__ */ Vue.defineVaporComponent({
       if (listIds.length !== list.length)
         return;
       idKeyMap.clear();
-      listIds.forEach((id2, index2) => {
-        if (id2 && list[index2].key)
-          idKeyMap.set(id2, list[index2].key);
+      listIds.forEach((id, index2) => {
+        if (id && list[index2].key)
+          idKeyMap.set(id, list[index2].key);
       });
     }
     function updateList(keys) {
@@ -12561,7 +12966,7 @@ const _sfc_main = /* @__PURE__ */ Vue.defineVaporComponent({
       }
     }
     function realItemSize(item) {
-      return item.size < 0 ? 150 : item.size;
+      return item.size < 0 ? defaultItemSize : item.size;
     }
     function rebuildItemOffsetsFrom(start) {
       const columns = new Array(layoutCrossAxisCount).fill(0);
@@ -12616,6 +13021,7 @@ const _sfc_main = /* @__PURE__ */ Vue.defineVaporComponent({
       const item = keyItemMap.get(key);
       if (!item || item.size === height)
         return;
+      maxItemSize = Math.max(maxItemSize, height);
       item.size = height;
       rebuildItemOffsetsFrom(item.index);
       queueLayout();
@@ -12644,15 +13050,14 @@ const _sfc_main = /* @__PURE__ */ Vue.defineVaporComponent({
           scrollingToItemKey = key;
           scrollingToItemOffset = -1;
           scrollingToItemTimestamp = Date.now();
-          cachedSizeStart = 0;
         }
       }
       if (scrollingToItemKey !== void 0) {
         const item = keyItemMap.get(scrollingToItemKey);
         if (item && item.offsetY !== scrollingToItemOffset) {
           scrollingToItemOffset = item.offsetY;
-          const animation2 = attrs2["scroll-with-animation"];
-          const animated = (animation2 === "" || animation2 === true || animation2 === "true") && Date.now() - scrollingToItemTimestamp < 300;
+          const animation = attrs2["scroll-with-animation"];
+          const animated = (animation === "" || animation === true || animation === "true") && Date.now() - scrollingToItemTimestamp < 300;
           scrollElement.value.scrollTo({
             top: item.offsetY,
             behavior: animated ? "smooth" : "instant"
@@ -12666,8 +13071,10 @@ const _sfc_main = /* @__PURE__ */ Vue.defineVaporComponent({
         if (item)
           instance.updateItemOffset(item.offsetX, item.offsetY);
       });
+      const cachedSize = maxItemSize * 2;
+      const cachedSizeStart = scrollingToItemKey === void 0 ? cachedSize : 0;
       const min = Math.max(0, scrollOffset - cachedSizeStart + 0.2);
-      const max = scrollOffset + size + 200 - 0.2;
+      const max = scrollOffset + size + cachedSize - 0.2;
       let low = 0;
       let high = list.length;
       while (low < high) {
@@ -12698,7 +13105,6 @@ const _sfc_main = /* @__PURE__ */ Vue.defineVaporComponent({
       clearTimeout(scrollEndTimer);
       updateRenderList();
       scrollingToItemKey = void 0;
-      cachedSizeStart = 200;
     }
     new ResizeObserver((entries2) => {
       const entry = entries2[entries2.length - 1];
@@ -12720,8 +13126,8 @@ const _sfc_main = /* @__PURE__ */ Vue.defineVaporComponent({
     );
     Vue.watch(
       () => props2.scrollIntoView,
-      (id2) => {
-        pendingScrollId = id2;
+      (id) => {
+        pendingScrollId = id;
         scrollingToItemKey = void 0;
         queueLayout();
       }
@@ -12731,27 +13137,21 @@ const _sfc_main = /* @__PURE__ */ Vue.defineVaporComponent({
       onScroll: () => onScroll,
       onScrollend: () => onScrollEnd
     }, {
-      "refresher": Vue.extend(() => {
-        const n4 = Vue.createSlot(
-          "refresher",
-          null,
-          null,
-          4
-          /* FORWARDED */
-        );
+      "refresher": Vue.extend((_slotProps, _uniTextMode) => {
+        const n4 = Vue.createSlot("refresher", null, null, 4 | (_uniTextMode ? 256 : 0));
         return n4;
       }, {
         _: 1
         /* NON_STABLE */
       }),
-      "default": () => {
+      "default": (_slotProps1, _uniTextMode1) => {
         const n3 = t0();
         const n2 = Vue.child(n3);
         const n1 = Vue.next(n2);
         Vue.setInsertionState(n3, n2);
         Vue.createSlot();
         Vue.setStaticTemplateRef(n1, placeholderElement, null, "placeholderElement");
-        const n6 = Vue.createSlot("load-more");
+        const n6 = Vue.createSlot("load-more", null, null, 0 | (_uniTextMode1 ? 256 : 0));
         return [n3, n6];
       }
     }, true));
@@ -12764,11 +13164,11 @@ const _sfc_main = /* @__PURE__ */ Vue.defineVaporComponent({
     return n7;
   }
 });
-const _t0$5 = Vue.template('<text class="uni-video-icon uni-video-toast-icon">', false, 1);
-const _t1$1 = Vue.template("<div><!><div class=uni-video-toast-draw></div>");
-const _t2 = Vue.template('<div class=uni-video-container><video></video><div class="uni-video-bar uni-video-bar-full"><div class=uni-video-controls><div></div><div class=uni-video-current-time> </div><div class=uni-video-progress-container><div><div class=uni-video-progress-buffered></div><div class=uni-video-progress-played></div><div><div class=uni-video-inner></div></div></div></div><div class=uni-video-duration> </div></div><div></div><div></div></div><div style="z-index: 0;" class=uni-video-danmu></div> <div class=uni-video-loading></div><div><div class=uni-video-toast-title><span class=uni-video-toast-title-current-time> </span> </div></div><div class=uni-video-slots> ', 1);
-const _t3 = Vue.template('<div class=uni-video-cover><div class="uni-video-cover-play-button uni-video-icon"></div>', 1);
-const _t4 = Vue.template('<text class="uni-video-icon uni-video-toast-icon">', 1, 1);
+const _t0$5 = Vue.template("<div> <div class=uni-video-toast-draw></div>");
+const _t1$1 = Vue.template('<div><video></video><div><div></div><div class=uni-video-current-time> </div><div><div></div></div><div class=uni-video-duration> </div><div></div><div></div></div><div style="z-index: 0;" class=uni-video-danmu></div> <!><div><span class=uni-video-toast-title-current-time> </span> </div><div class=uni-video-slots> ', 1);
+const _t2 = Vue.template("<div class=uni-video-cover>", 1);
+const _t3 = Vue.template('<div class="uni-video-cover-play-button uni-video-icon">', 1);
+const _t4 = Vue.template('<span class="uni-video-icon uni-video-toast-icon">', 1);
 function formatTime(val) {
   val = val > 0 && val < Infinity ? val : 0;
   const h = Math.floor(val / 3600);
@@ -12872,9 +13272,7 @@ function useGesture(props2, videoState, videoRef, fullscreenState) {
         state.gestureType = "stop";
         return;
       }
-      changeToastThin();
-      state.gestureType = "volume";
-      state.volumeOld = video.volume;
+      startVolume();
       if (!fullscreenState.fullscreen) {
         stop();
       }
@@ -12889,9 +13287,16 @@ function useGesture(props2, videoState, videoRef, fullscreenState) {
       event.preventDefault();
     }
     if (state.gestureType === "progress" && state.currentTimeOld !== state.currentTimeNew) {
-      video.currentTime = state.currentTimeNew;
+      if (event.type === "touchcancel") {
+        state.currentTimeNew = state.currentTimeOld;
+      } else {
+        video.currentTime = state.currentTimeNew;
+      }
     }
-    state.gestureType = "none";
+    if (state.gestureType === "volume")
+      endVolume();
+    else
+      state.gestureType = "none";
   }
   function changeProgress(x) {
     const duration = videoState.currentDuration;
@@ -12920,8 +13325,25 @@ function useGesture(props2, videoState, videoRef, fullscreenState) {
       state.volumeNew = value;
     }
   }
+  function startVolume() {
+    changeToastThin();
+    state.gestureType = "volume";
+    state.volumeOld = videoRef.value.volume;
+    state.volumeNew = state.volumeOld;
+  }
+  function endVolume() {
+    state.gestureType = "none";
+    if (changeToastThinTimer != null)
+      clearTimeout(changeToastThinTimer);
+    changeToastThinTimer = null;
+    clearChangeShowToast();
+    state.toastThin = false;
+  }
   return {
     state,
+    startVolume,
+    changeVolume,
+    endVolume,
     onTouchstart,
     onTouchmove,
     onTouchend
@@ -13132,7 +13554,7 @@ function useVideo(props2, attrs2, trigger) {
     onTimeUpdate
   };
 }
-function useControls(props2, videoState, seek, seeking) {
+function useControls(props2, videoState, containerRef, gesture, seek, seeking) {
   const progressRef = Vue.ref(null);
   const ballRef = Vue.ref(null);
   const centerPlayBtnShow = Vue.computed(() => props2.showCenterPlayBtn && !videoState.start);
@@ -13147,18 +13569,10 @@ function useControls(props2, videoState, seek, seeking) {
     controlsVisible
   });
   function clickProgress(event) {
-    const $progress = progressRef.value;
-    let element = event.target;
-    let x = event.offsetX;
-    while (element && element !== $progress) {
-      x += element.offsetLeft;
-      element = element.parentNode;
-    }
-    const w = $progress.offsetWidth;
-    let progress = 0;
-    if (x >= 0 && x <= w) {
-      progress = x / w;
-      seek(videoState.currentDuration * progress);
+    const rect = progressRef.value.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    if (rect.width > 0 && x >= 0 && x <= rect.width) {
+      seek(videoState.currentDuration * x / rect.width);
     }
   }
   function toggleControls() {
@@ -13275,7 +13689,7 @@ function useContext(play, pause, stop, seek, sendDanmu, playbackRate, requestFul
   useSubscribe();
 }
 function useProgressing(videoState, gestureState, controlsState, autoHideEnd, autoHideStart) {
-  const progressing = Vue.computed(() => gestureState.gestureType === "progress" || controlsState.touching);
+  const progressing = Vue.computed(() => gestureState.gestureType === "progress" || controlsState.touching && controlsState.seeking);
   Vue.watch(progressing, (val) => {
     videoState.pauseUpdatingCurrentTime = val;
     controlsState.controlsTouching = val;
@@ -13405,8 +13819,9 @@ function useVideoComponent(props2, { emit: emit2, attrs: attrs2, slots }) {
   const { videoRef, state: videoState, play, pause, stop, seek, playbackRate, toggle, onDurationChange, onLoadedMetadata, onProgress, onWaiting, onVideoError, onPlay, onPause, onEnded, onTimeUpdate } = useVideo(props2, attrs2, trigger);
   const { state: danmuState, danmuRef, updateDanmu, toggleDanmu, sendDanmu } = useDanmu(props2, videoState);
   const { state: fullscreenState, onFullscreenChange, emitFullscreenChange, toggleFullscreen, requestFullScreen, exitFullScreen } = useFullscreen(trigger, containerRef, videoRef, userActionState, rootRef);
-  const { state: gestureState, onTouchstart, onTouchend, onTouchmove } = useGesture(props2, videoState, videoRef, fullscreenState);
-  const { state: controlsState, progressRef, ballRef, clickProgress, toggleControls, autoHideEnd, autoHideStart } = useControls(props2, videoState, seek);
+  const gesture = useGesture(props2, videoState, videoRef, fullscreenState);
+  const { state: gestureState, onTouchstart, onTouchend, onTouchmove } = gesture;
+  const { state: controlsState, progressRef, ballRef, clickProgress, toggleControls, autoHideEnd, autoHideStart } = useControls(props2, videoState, containerRef, gesture, seek);
   useContext();
   const progressing = useProgressing(videoState, gestureState, controlsState);
   return {
@@ -13425,29 +13840,26 @@ function useVideoComponent(props2, { emit: emit2, attrs: attrs2, slots }) {
     render: () => {
       return (() => {
         const _setTemplateRef = Vue.createTemplateRefSetter();
-        const _n0 = _t2();
+        const _n0 = _t1$1();
         const _n1 = Vue.child(_n0);
         const _n2 = Vue.next(_n1);
-        let _p0 = Vue.child(_n2);
-        const _n3 = Vue.child(_p0);
+        const _n3 = Vue.child(_n2);
         const _n4 = Vue.next(_n3);
         const _n5 = Vue.next(_n4);
-        const _n9 = Vue.child(_n5);
-        const _n6 = Vue.child(_n9);
-        const _n7 = Vue.next(_n6);
+        const _n6 = Vue.child(_n5);
+        const _n7 = Vue.next(_n5);
         const _n8 = Vue.next(_n7);
-        const _n10 = Vue.next(_n5);
-        const _n11 = Vue.next(_p0);
-        const _n12 = Vue.next(_n11);
-        const _n13 = Vue.next(_n2);
-        const _n14 = Vue.next(_n13, true);
-        const _n27 = Vue.next(_n14);
-        const _n30 = Vue.next(_n27);
-        const _n28 = Vue.child(Vue.child(_n30));
-        const _n29 = Vue.next(_n28, true);
-        const _n31 = Vue.next(_n30);
+        const _n9 = Vue.next(_n8);
+        const _n10 = Vue.next(_n2);
+        const _n11 = Vue.next(_n10, true);
+        const _n23 = Vue.next(_n11);
+        const _n21 = Vue.next(_n23);
+        const _n19 = Vue.child(_n21);
+        const _n20 = Vue.next(_n19, true);
+        const _n22 = Vue.next(_n21);
         Vue.on(_n0, "touchstart", onTouchstart);
         Vue.on(_n0, "touchend", onTouchend);
+        Vue.on(_n0, "touchcancel", onTouchend);
         Vue.on(_n0, "touchmove", onTouchmove);
         Vue.on(
           _n0,
@@ -13482,23 +13894,28 @@ function useVideoComponent(props2, { emit: emit2, attrs: attrs2, slots }) {
         setNodes(_x4, () => formatTime(videoState.currentTime));
         Vue.on(_n5, "click", Vue.withModifiers(clickProgress, ["stop"]));
         Vue.applyVShow(_n5, () => props2.showProgress);
-        Vue.applyVShow(_n10, () => props2.showProgress);
-        const _x10 = Vue.txt(_n10);
-        setNodes(_x10, () => formatTime(videoState.currentDuration));
-        Vue.applyVShow(_n11, () => props2.danmuBtn);
-        Vue.on(_n11, "click", Vue.withModifiers(toggleDanmu, ["stop"]));
-        Vue.applyVShow(_n12, () => props2.showFullscreenBtn);
-        Vue.on(_n12, "click", Vue.withModifiers(() => toggleFullscreen(!fullscreenState.fullscreen), ["stop"]));
-        Vue.applyVShow(_n13, () => videoState.start && danmuState.enable);
-        setNodes(_n14, () => controlsState.centerPlayBtnShow && (() => {
-          const _n02 = _t3();
-          const _n16 = Vue.child(_n02);
+        Vue.on(_n6, "click", Vue.withModifiers(() => {
+        }, ["stop"]));
+        Vue.applyVShow(_n7, () => props2.showProgress);
+        const _x7 = Vue.txt(_n7);
+        setNodes(_x7, () => formatTime(videoState.currentDuration));
+        Vue.applyVShow(_n8, () => props2.danmuBtn);
+        Vue.on(_n8, "click", Vue.withModifiers(toggleDanmu, ["stop"]));
+        Vue.applyVShow(_n9, () => props2.showFullscreenBtn);
+        Vue.on(_n9, "click", Vue.withModifiers(() => toggleFullscreen(!fullscreenState.fullscreen), ["stop"]));
+        Vue.applyVShow(_n10, () => videoState.start && danmuState.enable);
+        setNodes(_n11, () => controlsState.centerPlayBtnShow && (() => {
+          const _n02 = _t2();
           Vue.on(_n02, "click", Vue.withModifiers(() => {
           }, ["stop"]));
-          Vue.on(_n16, "click", Vue.withModifiers(play, ["stop"]));
+          return _n02;
+        })(), () => controlsState.centerPlayBtnShow && (() => {
+          const _n02 = _t3();
+          Vue.on(_n02, "click", Vue.withModifiers(play, ["stop"]));
           return _n02;
         })());
         Vue.renderEffect(() => {
+          Vue.setClassName(_n0, 1 | (props2.enableProgressGesture || props2.pageGesture || props2.vslideGesture ? 2 : 0), [" uni-video-container", " uni-video-container-seekable"]);
           Vue.setDynamicProps(_n1, [
             {
               style: { "object-fit": props2.objectFit },
@@ -13519,65 +13936,72 @@ function useVideoComponent(props2, { emit: emit2, attrs: attrs2, slots }) {
             }
           ]);
           _setTemplateRef(_n1, videoRef);
+          Vue.setClassName(_n2, 1 | 2 | (!props2.showProgress ? 4 : 0), [
+            " uni-video-bar",
+            " uni-video-bar-full",
+            " uni-video-bar-no-progress"
+          ]);
           Vue.setClassName(_n3, 1 | 2 | (!videoState.playing ? 4 : 0) | (videoState.playing ? 8 : 0), [
             " uni-video-icon",
             " uni-video-control-button",
             " uni-video-control-button-play",
             " uni-video-control-button-pause"
           ]);
-          Vue.setClassName(_n9, 1 | (progressing.value ? 2 : 0), [" uni-video-progress", " uni-video-progress-progressing"]);
-          Vue.setStyle(_n6, {
-            width: videoState.buffered - videoState.progress + "%",
-            left: videoState.progress + "%"
+          Vue.setClassName(_n5, 1 | (progressing.value ? 2 : 0), [" uni-video-progress", " uni-video-progress-progressing"]);
+          Vue.setStyle(_n5, {
+            // 伪元素绘制播放和缓冲进度，圆点保留独立的拖动区域。
+            "--uni-video-progress": videoState.progress + "%",
+            "--uni-video-buffered": videoState.buffered + "%"
           });
-          Vue.setStyle(_n7, { width: videoState.progress + "%" });
-          Vue.setStyle(_n8, { left: videoState.progress + "%" });
-          Vue.setClassName(_n8, 1 | (progressing.value ? 2 : 0), [" uni-video-ball", " uni-video-ball-progressing"]);
-          _setTemplateRef(_n8, ballRef);
+          Vue.setStyle(_n6, { left: videoState.progress + "%" });
+          Vue.setClassName(_n6, 1 | (progressing.value ? 2 : 0), [" uni-video-ball", " uni-video-ball-progressing"]);
+          _setTemplateRef(_n6, ballRef);
           _setTemplateRef(_n5, progressRef);
-          Vue.setClassName(_n11, 1 | 2 | (danmuState.enable ? 4 : 0), [
+          Vue.setClassName(_n8, 1 | 2 | (danmuState.enable ? 4 : 0), [
             " uni-video-icon",
             " uni-video-danmu-button",
             " uni-video-danmu-button-active"
           ]);
-          Vue.setClassName(_n12, 1 | 2 | (fullscreenState.fullscreen ? 4 : 0), [
+          Vue.setClassName(_n9, 1 | 2 | (fullscreenState.fullscreen ? 4 : 0), [
             " uni-video-icon",
             " uni-video-fullscreen",
             " uni-video-type-fullscreen"
           ]);
-          _setTemplateRef(_n13, danmuRef);
+          _setTemplateRef(_n10, danmuRef);
         });
-        Vue.setInsertionState(_n27);
+        Vue.setInsertionState(_n0, _n23);
         Vue.createIf(() => gestureState.gestureType === "volume", () => {
-          const _n24 = _t1$1();
-          const _n23 = Vue.child(_n24);
-          const _n22 = Vue.next(_n23);
-          Vue.renderEffect(() => Vue.setClassName(_n24, 1 | (gestureState.toastThin ? 2 : 0), [" uni-video-toast-container", " uni-video-toast-container-thin"]));
-          Vue.setInsertionState(_n24, _n23);
-          Vue.createIf(() => !gestureState.toastThin && gestureState.volumeNew > 0 && gestureState.gestureType === "volume", () => {
-            const _n19 = _t0$5();
-            return _n19;
-          }, () => {
-            const _n21 = createNodes(() => !gestureState.toastThin && (() => {
-              const _n02 = _t4();
-              return _n02;
-            })());
-            return _n21;
-          }, 265);
-          Vue.setStyle(_n24, { marginTop: `5px` });
-          Vue.renderEffect(() => Vue.setStyle(_n22, { width: `${gestureState.volumeNew * 100}%` }));
-          return _n24;
+          const _n16 = _t0$5();
+          const _n14 = Vue.child(_n16, true);
+          const _n15 = Vue.next(_n14);
+          setNodes(_n14, () => !gestureState.toastThin && (() => {
+            const _n52 = _t4();
+            Vue.setInsertionState(_n52);
+            Vue.createIf(() => gestureState.volumeNew > 0, () => {
+              const _n24 = createNodes("");
+              return _n24;
+            }, () => {
+              const _n42 = createNodes("");
+              return _n42;
+            }, 266);
+            return _n52;
+          })());
+          Vue.renderEffect(() => {
+            Vue.setClassName(_n16, 1 | (gestureState.toastThin ? 2 : 0), [" uni-video-toast-container", " uni-video-toast-container-thin"]);
+            Vue.setStyle(_n15, { width: `${gestureState.volumeNew * 100}%` });
+          });
+          return _n16;
         }, () => {
-          const _n26 = createNodes(null);
-          return _n26;
-        }, 521);
-        const _x28 = Vue.txt(_n28);
-        setNodes(_x28, () => formatTime(gestureState.currentTimeNew));
-        setNodes(_n29, " / ", () => formatTime(videoState.currentDuration));
-        const _x31 = Vue.txt(_n31);
-        setNodes(_x31, () => slots.default && slots.default());
+          const _n18 = createNodes(null);
+          return _n18;
+        }, 265);
+        const _x19 = Vue.txt(_n19);
+        setNodes(_x19, () => formatTime(gestureState.currentTimeNew));
+        setNodes(_n20, " / ", () => formatTime(videoState.currentDuration));
+        const _x22 = Vue.txt(_n22);
+        setNodes(_x22, () => slots.default && slots.default());
         Vue.renderEffect(() => {
-          Vue.setClassName(_n30, 1 | (progressing.value ? 2 : 0), [" uni-video-toast", " uni-video-toast-progress"]);
+          Vue.setClassName(_n21, 1 | (progressing.value ? 2 : 0), [" uni-video-toast", " uni-video-toast-progress"]);
           _setTemplateRef(_n0, containerRef);
         });
         return _n0;
@@ -13615,7 +14039,7 @@ const indexVapor$3 = /* @__PURE__ */ defineBuiltInComponent({
       return _n0;
     })();
     Object.assign(root, methods);
-    Object.defineProperty(root, "uniTagName", uniTagName$3);
+    Vue.initUniElement(root, uniTagName$3);
     return root;
   }
 });
@@ -13642,7 +14066,7 @@ const onWebInvokeAppService = ({ name, arg }) => {
     }
   }
 };
-const Invoke = /* @__PURE__ */ uniShared.once(
+const initWebViewBridge = /* @__PURE__ */ uniShared.once(
   () => UniServiceJSBridge.on(uniShared.ON_WEB_INVOKE_APP_SERVICE, onWebInvokeAppService)
 );
 const webViewProps = {
@@ -13651,24 +14075,15 @@ const webViewProps = {
     default: ""
   }
 };
-function useWebView(props2, emit2) {
-  Invoke();
-  const rootRef = Vue.ref(null);
-  Vue.ref(null);
-  const { $attrs, $excludeAttrs, $listeners } = useAttrs({
-    excludeListeners: true
-  });
-  return { rootRef, $listeners, $excludeAttrs };
-}
-const _t0$3 = Vue.template("<div>", 1);
-class UniWebViewElement extends UniViewElement {
+const _t0$3 = Vue.template("<iframe uni-web-view uni-view class=uni-webview>", 1);
+class UniWebViewElement extends UniElement2 {
   static [Symbol.hasInstance](value) {
-    return this === UniWebViewElement && value instanceof UniViewElement && value.hasAttribute("uni-web-view") || Function.prototype[Symbol.hasInstance].call(this, value);
+    const el = value;
+    return this === UniWebViewElement && (el == null ? void 0 : el.nodeType) === 1 && el.localName === "iframe" && el.hasAttribute("uni-web-view") || Function.prototype[Symbol.hasInstance].call(this, value);
   }
 }
 const uniTagName$2 = { value: "WEB-VIEW" };
 const indexVapor$2 = /* @__PURE__ */ defineBuiltInComponent({
-  inheritAttrs: false,
   name: "WebView",
   props: webViewProps,
   emits: ["load"],
@@ -13677,25 +14092,23 @@ const indexVapor$2 = /* @__PURE__ */ defineBuiltInComponent({
     class: UniWebViewElement
   },
   setup(props2, { emit: emit2 }) {
-    const { rootRef, $listeners, $excludeAttrs } = useWebView();
+    initWebViewBridge();
+    const rootRef = Vue.ref(null);
+    const trigger = useCustomEvent(rootRef, emit2);
     const root = (() => {
       const _setTemplateRef = Vue.createTemplateRefSetter();
       const _n0 = _t0$3();
+      Vue.on(_n0, "load", (event) => trigger("load", event, {
+        src: props2.src,
+        url: props2.src
+      }));
       Vue.renderEffect(() => {
-        Vue.setDynamicProps(_n0, [
-          {
-            "uni-web-view": "",
-            "uni-view": "",
-            class: "uni-webview"
-          },
-          $listeners.value,
-          $excludeAttrs.value
-        ]);
+        Vue.setProp(_n0, "src", getRealPath(props2.src));
         _setTemplateRef(_n0, rootRef);
       });
       return _n0;
     })();
-    Object.defineProperty(root, "uniTagName", uniTagName$2);
+    Vue.initUniElement(root, uniTagName$2);
     return root;
   }
 });
@@ -13815,8 +14228,8 @@ const props$4 = {
     default: ""
   }
 };
-function useMarkerLabelStyle(id2) {
-  const className = "uni-map-marker-label-" + id2;
+function useMarkerLabelStyle(id) {
+  const className = "uni-map-marker-label-" + id;
   const styleEl = document.createElement("style");
   styleEl.id = className;
   document.head.appendChild(styleEl);
@@ -13838,9 +14251,9 @@ const MapMarker = /* @__PURE__ */ defineSystemComponent({
   name: "MapMarker",
   props: props$4,
   setup(props2) {
-    const id2 = String(!isNaN(Number(props2.id)) ? props2.id : "");
+    const id = String(!isNaN(Number(props2.id)) ? props2.id : "");
     const onMapReady = Vue.inject("onMapReady");
-    const updateMarkerLabelStyle = useMarkerLabelStyle(id2);
+    const updateMarkerLabelStyle = useMarkerLabelStyle(id);
     let marker;
     function removeMarkerCallout(callout) {
       if (getIsAMap()) {
@@ -14003,16 +14416,16 @@ const MapMarker = /* @__PURE__ */ defineSystemComponent({
             } else {
               if (getIsAMap()) {
                 const callback = () => {
-                  if (id2 !== "") {
-                    trigger("callouttap", {}, { markerId: Number(id2) });
+                  if (id !== "") {
+                    trigger("callouttap", {}, { markerId: Number(id) });
                   }
                 };
                 callout = marker.callout = new maps.Callout(calloutStyle, callback);
               } else {
                 callout = marker.callout = new maps.Callout(calloutStyle);
                 callout.div.onclick = function($event) {
-                  if (id2 !== "") {
-                    trigger("callouttap", $event, { markerId: Number(id2) });
+                  if (id !== "") {
+                    trigger("callouttap", $event, { markerId: Number(id) });
                   }
                   $event.stopPropagation();
                   $event.preventDefault();
@@ -14073,9 +14486,9 @@ const MapMarker = /* @__PURE__ */ defineSystemComponent({
                 }
               }
             }
-            if (id2) {
+            if (id) {
               trigger("markertap", {}, {
-                markerId: Number(id2),
+                markerId: Number(id),
                 latitude: props3.latitude,
                 longitude: props3.longitude
               });
@@ -14086,11 +14499,11 @@ const MapMarker = /* @__PURE__ */ defineSystemComponent({
       addMarker(props2);
       Vue.watch(props2, updateMarker);
     });
-    if (id2) {
+    if (id) {
       const addMapChidlContext = Vue.inject("addMapChidlContext");
       Vue.inject("removeMapChidlContext");
       const context = {
-        id: id2,
+        id,
         translate(data) {
           onMapReady((map, maps, trigger) => {
             const destination = data.destination;
@@ -14747,7 +15160,7 @@ function useMap(props2, rootRef, emit2) {
     }
   }
   try {
-    const id2 = useContextInfo();
+    const id = useContextInfo();
     useSubscribe(
       (type, data = {}) => {
         switch (type) {
@@ -14837,7 +15250,7 @@ function useMap(props2, rootRef, emit2) {
             break;
         }
       },
-      id2,
+      id,
       true
     );
   } catch (error) {
@@ -14919,7 +15332,7 @@ const indexVapor$1 = /* @__PURE__ */ defineBuiltInComponent({
       });
       return _n3;
     })();
-    Object.defineProperty(root, "uniTagName", uniTagName$1);
+    Vue.initUniElement(root, uniTagName$1);
     return root;
   }
 });
@@ -15259,14 +15672,14 @@ class AdRender {
     }
     const script = providerConfig.script || providerConfig.s;
     this._currentChannel = providerId;
-    const id2 = this._randomId();
-    this._createView(id2);
+    const id = this._randomId();
+    this._createView(id);
     if (providerId === AD_PROVIDER.GDT) {
       window.TencentGDT = window.TencentGDT || [];
       AdScript.instance.load(
         { provider: providerId, script },
         () => {
-          this._renderGdt(id2, data);
+          this._renderGdt(id, data);
         },
         (err) => {
           this._trigger("error", {}, err);
@@ -15279,7 +15692,7 @@ class AdRender {
       AdScript.instance.load(
         { provider: providerId, script },
         () => {
-          this._renderTuiaMaterial(id2, data);
+          this._renderTuiaMaterial(id, data);
         },
         (err) => {
           this._trigger("error", {}, err);
@@ -15290,18 +15703,18 @@ class AdRender {
     }
     this._renderNext();
   }
-  _createView(id2) {
+  _createView(id) {
     if (!this._rootRef.value) {
       return null;
     }
     var adView = document.createElement("div");
-    adView.setAttribute("id", id2);
-    adView.setAttribute("class", id2);
+    adView.setAttribute("id", id);
+    adView.setAttribute("class", id);
     this._rootRef.value.innerHTML = "";
     this._rootRef.value.append(adView);
     return adView;
   }
-  _renderGdt(id2, data) {
+  _renderGdt(id, data) {
     window.TencentGDT.push({
       placement_id: data.a3,
       app_id: data.a2,
@@ -15309,7 +15722,7 @@ class AdRender {
       count: 1,
       onComplete: (res) => {
         if (res && res.constructor === Array && res.length > 0) {
-          window.TencentGDT.NATIVE.renderAd(res[0], id2);
+          window.TencentGDT.NATIVE.renderAd(res[0], id);
           this._trigger("load", {}, {});
         } else {
           this._trigger(
@@ -15323,8 +15736,8 @@ class AdRender {
     });
     this._startCheckTimer();
   }
-  _renderTuiaMaterial(id2, data) {
-    const adView = document.getElementById(id2);
+  _renderTuiaMaterial(id, data) {
+    const adView = document.getElementById(id);
     if (!adView) {
       this._trigger("error", {}, { errMsg: "Invalid ad container" });
       this._renderNext();
@@ -15627,7 +16040,7 @@ const indexVapor = /* @__PURE__ */ defineBuiltInComponent({
       }, 265);
       return _n6;
     })();
-    Object.defineProperty(root, "uniTagName", uniTagName);
+    Vue.initUniElement(root, uniTagName);
     return root;
   }
 });
@@ -15766,42 +16179,15 @@ function initApp(app) {
   }
 }
 function initRouter(app) {
-  const router2 = vueRouter.createRouter(createRouterOptions());
-  setRouterInstance(router2);
-  router2.beforeEach((to, from) => {
-    if (to && from && to.meta.isTabBar && from.meta.isTabBar) {
-      saveTabBarScrollPosition(from.meta.tabBarIndex);
-    }
+  const router = vueRouter.createRouter(createRouterOptions());
+  router.beforeEach((to, from) => {
   });
-  app.router = router2;
-  app.use(router2);
-}
-let positionStore = /* @__PURE__ */ Object.create(null);
-function getTabBarScrollPosition(id2) {
-  return positionStore[id2];
-}
-function saveTabBarScrollPosition(id2) {
-  if (typeof window !== "undefined") {
-    positionStore[id2] = {
-      left: window.pageXOffset,
-      top: window.pageYOffset
-    };
-  }
+  app.router = router;
+  app.use(router);
 }
 const scrollBehavior = (to, from, savedPosition) => {
-  if (savedPosition) {
-    return savedPosition;
-  } else {
-    if (to && from && to.meta.isTabBar && from.meta.isTabBar) {
-      const position = getTabBarScrollPosition(to.meta.tabBarIndex);
-      if (position) {
-        return position;
-      }
-    }
-    return {
-      left: 0,
-      top: 0
-    };
+  {
+    return false;
   }
 };
 function createRouterOptions() {
@@ -15824,7 +16210,7 @@ function initHistory() {
 const index = {
   install(app) {
     initApp(app);
-    if (!app.config.warnHandler) {
+    if ((process.env.NODE_ENV !== "production" || false) && !app.config.warnHandler) {
       app.config.warnHandler = warnHandler;
     }
     if (__UNI_FEATURE_PAGES__) {
@@ -16109,9 +16495,9 @@ class RequestTask {
       return;
     }
     if (typeof callback === "function") {
-      this._requestOnHeadersReceiveCallbacks.forEach((cb, id2) => {
+      this._requestOnHeadersReceiveCallbacks.forEach((cb, id) => {
         if (cb === callback) {
-          this._requestOnHeadersReceiveCallbacks.delete(id2);
+          this._requestOnHeadersReceiveCallbacks.delete(id);
           this._emitter.off("headersReceived", callback);
         }
       });
@@ -16139,9 +16525,9 @@ class RequestTask {
       return;
     }
     if (typeof callback === "function") {
-      this._requestOnChunkReceiveCallbacks.forEach((cb, id2) => {
+      this._requestOnChunkReceiveCallbacks.forEach((cb, id) => {
         if (cb === callback) {
-          this._requestOnChunkReceiveCallbacks.delete(id2);
+          this._requestOnChunkReceiveCallbacks.delete(id);
           this._emitter.off("chunkReceived", callback);
         }
       });
@@ -16425,8 +16811,8 @@ function setNavigationBar(pageMeta, type, args, resolve, reject) {
   const { navigationBar } = pageMeta;
   switch (type) {
     case API_SET_NAVIGATION_BAR_COLOR:
-      const { frontColor, backgroundColor, animation: animation2 } = args;
-      const { duration, timingFunc } = animation2;
+      const { frontColor, backgroundColor, animation } = args;
+      const { duration, timingFunc } = animation;
       if (frontColor) {
         navigationBar.titleColor = frontColor === "#000000" ? "#000000" : "#ffffff";
       }
@@ -16510,33 +16896,33 @@ Object.defineProperty(exports, "UniError", {
 exports.Ad = indexVapor;
 exports.AdContentPage = index$5;
 exports.AdDraw = index$4;
-exports.AsyncErrorComponent = _sfc_main$t;
-exports.AsyncLoadingComponent = _sfc_main$u;
-exports.Button = _sfc_main$n;
+exports.AsyncErrorComponent = _sfc_main$r;
+exports.AsyncLoadingComponent = _sfc_main$s;
+exports.Button = _sfc_main$p;
 exports.Camera = index$3;
 exports.Canvas = indexVapor$a;
-exports.Checkbox = _sfc_main$m;
-exports.CheckboxGroup = _sfc_main$l;
+exports.Checkbox = _sfc_main$o;
+exports.CheckboxGroup = _sfc_main$n;
 exports.Editor = indexVapor$8;
-exports.FlowItem = _sfc_main$k;
-exports.Form = _sfc_main$j;
+exports.FlowItem = _sfc_main$m;
+exports.Form = _sfc_main$l;
 exports.Icon = indexVapor$7;
 exports.Input = Input;
-exports.Label = _sfc_main$i;
-exports.LayoutComponent = _sfc_main$v;
-exports.ListItem = _sfc_main$h;
-exports.ListView = _sfc_main$g;
+exports.Label = _sfc_main$k;
+exports.LayoutComponent = LayoutComponent;
+exports.ListItem = _sfc_main$j;
+exports.ListView = _sfc_main$i;
 exports.LivePlayer = index$2;
 exports.LivePusher = index$1;
-exports.Loading = _sfc_main$s;
+exports.Loading = _sfc_main$h;
 exports.Map = indexVapor$1;
-exports.MatchMedia = _sfc_main$f;
+exports.MatchMedia = _sfc_main$g;
 exports.MovableArea = indexVapor$6;
 exports.MovableView = indexVapor$5;
-exports.Navigator = _sfc_main$e;
-exports.PageComponent = _sfc_main$o;
-exports.PageContainer = _sfc_main$d;
-exports.Picker = _sfc_main$c;
+exports.Navigator = _sfc_main$f;
+exports.PageComponent = PageComponent;
+exports.PageContainer = _sfc_main$e;
+exports.Picker = picker;
 exports.PickerView = _sfc_main$b;
 exports.PickerViewColumn = _sfc_main$a;
 exports.Progress = _sfc_main$9;
@@ -16560,6 +16946,7 @@ exports.UniCheckboxElement = UniCheckboxElement;
 exports.UniCheckboxElementImpl = UniCheckboxElement;
 exports.UniCheckboxGroupElement = UniCheckboxGroupElement;
 exports.UniCheckboxGroupElementImpl = UniCheckboxGroupElement;
+exports.UniCustomEvent = UniCustomEvent$1;
 exports.UniEditorElement = UniEditorElement;
 exports.UniEditorElementImpl = UniEditorElement;
 exports.UniElement = UniElement2;

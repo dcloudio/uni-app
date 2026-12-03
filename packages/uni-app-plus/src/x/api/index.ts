@@ -28,18 +28,23 @@ export { setNavigationBarColor } from './navigationBar/setNavigationBarColor'
 export { setNavigationBarTitle } from './navigationBar/setNavigationBarTitle'
 
 // dom
-export { getElementById } from './dom/getElementById'
 export { createSelectorQuery } from './dom/createSelectorQuery'
+export { getElementById } from './dom/getElementById'
+// #if !_VAPOR_
 export { createCanvasContextAsync } from './dom/createCanvasContextAsync'
+// #endif
 
 // ui
 export { pageScrollTo } from './ui/pageScrollTo'
 export { loadFontFace } from './ui/loadFontFace'
+// #if !_VAPOR_
 export { startPullDownRefresh } from './ui/startPullDownRefresh'
 export { stopPullDownRefresh } from './ui/stopPullDownRefresh'
+// #endif
 // export * from '@dcloudio/uni-ext-api/uni-actionSheet'
 export * from './route/closeNativeDialogPage'
 // base
+// 蒸汽模式原生层event-bus会转发到js层的event-bus
 export { $emit, $off, $on, $once } from './base/event-bus'
 export { removeInterceptor, addInterceptor } from './base/interceptor'
 export { getLaunchOptionsSync } from './base/getLaunchOptionsSync'
@@ -87,7 +92,9 @@ export {
 } from '../../service/api/plugin/utsVaporAndroid'
 // #endif
 
-// 临时使用 1.0 的日志格式
+// #if !_VAPOR_
+// 非蒸汽模式使用旧日志格式。
 export { __log__ } from '../../service/api/plugin/log'
+// #endif
 // uni-console 的 __f__ 方法
 export { __f__ } from '../../../../uni-api/src/service/base/__f__'

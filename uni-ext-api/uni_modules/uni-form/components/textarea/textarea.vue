@@ -32,12 +32,15 @@
 	<textarea />
 	<!-- #endif -->
 </template>
-<script setup lang="uts">
+<script setup lang="ts">
 	// #ifdef APP-IOS || APP-HARMONY || APP-ANDROID
-	import { useEditorColor } from "../editor-color.uts"
+	import { useEditorColor } from "../editor-color.ts"
 	// #endif
 	// #ifdef APP-IOS || APP-HARMONY
-	import { resolveEditorCaretColor } from "../editor-color.uts"
+	import { resolveEditorCaretColor } from "../editor-color.ts"
+	// #endif
+	// #ifdef APP-ANDROID
+	import { useFormThemeIsDark } from "../theme.ts"
 	// #endif
 	import {
 		NativeTextareaView,
@@ -52,10 +55,10 @@
 		// #endif
 	} from "@/uni_modules/uni-form";
 	// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
-	import { hasRecentEditorTouch, markEditorTouchStart } from "../common.uts"
+	import { hasRecentEditorTouch, markEditorTouchStart } from "../common.ts"
 	// #endif
-	import { LABEL_KEY, dispatchLabelClick, registerLabelTarget } from "../common.uts"
-	import { ActivatableChild, LabelContext } from "../types.uts"
+	import { LABEL_KEY, dispatchLabelClick, registerLabelTarget } from "../common.ts"
+	import { ActivatableChild, LabelContext } from "../types.ts"
 
 	const keyboardHeight = ref(0)
 	const isFocusing = ref(false)
@@ -110,10 +113,6 @@
 		],
 		filterProperties: true
 	})
-	// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
-	const valueColor = useEditorColor(style)
-	// #endif
-
 	const rpx2px = (value : string) : string => {
 		if (value == null) return ''
 		if (value.endsWith('rpx')) {
@@ -200,7 +199,9 @@
 			class: UniTextareaElement
 			// #endif
 		},
-		externalClasses: ['placeholder-class']
+		externalClasses: [
+			'placeholder-class',
+		]
 	})
 
 	interface ModelModifiers {
@@ -443,6 +444,16 @@
 		holdKeyboard: false,
 	});
 
+	// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
+	const propDisabled = computed(() => props.disabled === true || props.disabled === 'true')
+	const valueColor = useEditorColor(style, () => propDisabled.value)
+	// #endif
+
+	// #ifdef APP-HARMONY
+	function syncHarmonyTextareaAppearance() {
+		textareaView?.updateAppearance(propDisabled.value, valueColor.value)
+	}
+	// #endif
 
 	// #ifdef APP-ANDROID
 	function isAndroidTextareaAutoHeight(): boolean {
@@ -504,6 +515,40 @@
 	})
 	// #endif
 
+	// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
+	// #ifdef APP-ANDROID
+	const isDarkTheme = useFormThemeIsDark()
+	// #endif
+	const selectionStyle = useComputedStyle({
+		pseudoElement: '::selection',
+		properties: ['background-color']
+	})
+	const selectionColor = computed(() => {
+		const value = selectionStyle.get('background-color')
+		return typeof value == 'string' ? value : ''
+	})
+	// #ifdef APP-ANDROID
+	const resolvedSelectionColor = computed(() : string => {
+		return selectionColor.value || (isDarkTheme.value ? '#14324e' : '#c9d8ea')
+	})
+	watch(resolvedSelectionColor, (value : string) => {
+		textareaView?.updateSelectionColor(value)
+	})
+	// #else
+	watch(selectionColor, (value: string) => {
+		textareaView?.updateSelectionColor(value)
+	})
+	// #endif
+	// #ifdef APP-ANDROID
+	const selectionHandleColor = computed(() : string => {
+		return isDarkTheme.value ? '#146ee0' : '#156fdf'
+	})
+	watch(selectionHandleColor, (value : string) => {
+		textareaView?.updateSelectionHandleColor(value)
+	})
+	// #endif
+	// #endif
+
 	const emit = defineEmits<{
 		// @internal
 		(e : 'update:value', value : string) : void
@@ -521,6 +566,8 @@
 		textareaView?.updateFontSize(rpx2px(style.get('font-size')))
 		textareaView?.updateColor(valueColor.value)
 		textareaView?.updateCursorColor(resolvedCursorColor.value)
+		textareaView?.updateSelectionColor(resolvedSelectionColor.value)
+		textareaView?.updateSelectionHandleColor(selectionHandleColor.value)
 		textareaView?.updateLineHeight(rpx2px(style.get('line-height')))
 		textareaView?.updateLetterSpacing(rpx2px(style.get('letter-spacing')))
 		textareaView?.updateFontWeight(style.get('font-weight'))
@@ -620,13 +667,13 @@
 	watch(() => props.cursorSpacing, (newValue : number) => {
 		textareaView?.updateCursorSpacing(newValue)
 	})
-	// 光标色：优先 cursor-color 属性；未设置时取 CSS caret-color（支持 css 变量控制），都没有则跟原生默认
+	// 光标色：优先 cursor-color 属性，其次 CSS caret-color，都未设置时使用主题默认色
 	const resolvedCursorColor = computed(() : string => {
 		if (props.cursorColor != '') {
 			return props.cursorColor
 		}
 		const caretColor = style.get('caret-color')
-		return caretColor == null ? '' : caretColor
+		return caretColor || (isDarkTheme.value ? '#0A84FF' : '#007AFF')
 	})
 	watch(resolvedCursorColor, (newValue : string) => {
 		textareaView?.updateCursorColor(newValue)
@@ -685,6 +732,9 @@
 	const instance = getCurrentInstance()
 	function onNativeViewReady() {
 		if (!textareaView) return
+		// #ifdef APP-HARMONY
+		syncHarmonyTextareaAppearance()
+		// #endif
 		// #ifdef APP-ANDROID
 		textareaView.beginUpdateBatch()
 		textareaView.updateAutoHeight(props.autoHeight)
@@ -697,9 +747,11 @@
 				case 'value':
 					textareaView.updateValue(textareaValue.value)
 					break
+				// #ifndef APP-HARMONY
 				case 'disabled':
 					textareaView.updateDisabled(props.disabled)
 					break
+				// #endif
 				case 'selection-start':
 				case 'selectionStart':
 					textareaView.updateSelectionStart(props.selectionStart)
@@ -757,9 +809,12 @@
 					break
 			}
 		}
-		// #ifdef APP-IOS || APP-HARMONY
+		// #ifdef APP-IOS
 		textareaView.updateColor(valueColor.value)
+		// #endif
+		// #ifdef APP-IOS || APP-HARMONY
 		textareaView.updateCursorColor(caretColor.value)
+		textareaView.updateSelectionColor(selectionColor.value)
 		// #endif
 		let updatePadding = false
 		style.forEach((value, key) => {
@@ -821,9 +876,11 @@
 
 	function onViewInit(e : UniNativeViewInitEvent) {
 		// #ifdef APP-HARMONY
-		// 首帧即传入 auto-height 相关初始值，避免原生 textarea 先按默认高度渲染。
+		// 首帧传入禁用状态、文字颜色及 auto-height 所需的初始值。
 		textareaView = new NativeTextareaView(e.detail.element, {
 			autoHeight: props.autoHeight,
+			disabled: propDisabled.value,
+			color: valueColor.value,
 			value: textareaValue.value,
 			fontSize: rpx2px(style.get('font-size')),
 			lineHeight: rpx2px(style.get('line-height')),
@@ -1029,10 +1086,13 @@
 		watch(() => style.get('font-size'), (value : string) => {
 			textareaView?.updateFontSize(rpx2px(value))
 		})
-		// #ifdef APP-IOS || APP-HARMONY
+		// #ifdef APP-IOS
 		watch(() => valueColor.value, (value : string) => {
 			textareaView?.updateColor(value)
 		})
+		// #endif
+		// #ifdef APP-HARMONY
+		watch([propDisabled, valueColor], syncHarmonyTextareaAppearance)
 		// #endif
 		watch(() => style.get('line-height'), (value : string) => {
 			textareaView?.updateLineHeight(rpx2px(value))
@@ -1079,9 +1139,11 @@
 		})
 		// #endif
 
+		// #ifndef APP-HARMONY
 		watch(() => props.disabled, (newValue : boolean) => {
 			textareaView?.updateDisabled(newValue)
 		})
+		// #endif
 		watch(() => props.maxlength, (newValue : number | string) => {
 			const oldValue = textareaValue.value
 			textareaValue.value = normalizeByMaxLength(textareaValue.value)
@@ -1104,6 +1166,9 @@
 		// #endif
 
 		watch(() => props.focus, (newValue : boolean) => {
+			// #ifdef APP-HARMONY
+			syncHarmonyTextareaAppearance()
+			// #endif
 			textareaView?.updateFocus(newValue)
 		})
 
@@ -1222,12 +1287,12 @@
 		position: absolute;
 		top: 0;
 		left: 0;
-		color: #808080;
+		color: rgba(60, 60, 67, 0.30);
 		font-size: var(--uni-textarea-placeholder-font-size, 16px);
 	}
 	@media (prefers-color-scheme: dark) {
 		.uni-textarea-placeholder {
-			color: #5f5f5f;
+			color: rgba(255, 255, 255, 0.35);
 		}
 	}
 </style>

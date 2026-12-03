@@ -69,6 +69,14 @@
     "input": {
       "src/runtime/webview/index.ts": "dist/__uniwebview.dev.js"
     },
+    "alias": {
+      "entries": [
+        {
+          "find": "@dcloudio/uni-shared",
+          "replacement": "packages/uni-shared/src/console.ts"
+        }
+      ]
+    },
     "output": {
       "format": "iife"
     },
@@ -86,6 +94,14 @@
   {
     "input": {
       "src/runtime/webview/index.ts": "dist/__uniwebview.js"
+    },
+    "alias": {
+      "entries": [
+        {
+          "find": "@dcloudio/uni-shared",
+          "replacement": "packages/uni-shared/src/console.ts"
+        }
+      ]
     },
     "output": {
       "format": "iife",

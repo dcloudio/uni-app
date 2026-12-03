@@ -49,6 +49,7 @@ public:
 
 private:
   void ensureInputNode();
+  void updateInteraction();
   void setStringAttribute(ArkUI_NodeAttributeType type, const std::string &value);
   void setBoolAttribute(ArkUI_NodeAttributeType type, bool value);
   void setIntAttribute(ArkUI_NodeAttributeType type, int32_t value);

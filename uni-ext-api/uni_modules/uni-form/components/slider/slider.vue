@@ -1,44 +1,32 @@
 <template>
-  <view style="width: 100%;flex-direction: row;box-sizing: border-box;overflow: visible;padding: 4px;">
-    <view ref="containerRef" style="position: relative;flex: 1;align-items: center;justify-content: center;overflow: visible;cursor: pointer;"
-      @touchstart="handleTouchStart" @touchmove="handleTouchMove" @touchend="handleTouchEnd">
-
+  <view class="container">
+    <view ref="containerRef" class="slider-track"
+      <!-- #ifndef WEB -->
+      @touchstart="handleTouchStart" @touchmove="handleTouchMove" @touchend="handleTouchEnd" @touchcancel="handleTouchCancel"
+      <!-- #endif -->
+      <!-- #ifdef WEB -->
+      @pointerdown="handlePointerDown" @pointermove="handlePointerMove" @pointerup="handlePointerUp"
+      @pointercancel="handlePointerCancel" @lostpointercapture="handleLostPointerCapture"
+      @touchstart="handleWebTouchStart" @touchmove="handleWebTouchMove" @touchend="handleWebTouchEnd"
+      @touchcancel="handleWebTouchCancel"
+      <!-- #endif -->
+    >
       <!-- 背景轨道 -->
-      <view
-        <!-- #ifndef APP-ANDROID -->
-        flatten
-        <!-- #endif -->
-        class="slider-track-bg" :class="props.trackClass">
-        <!-- 填充条(左边线) -->
-        <view
-          <!-- #ifndef APP-ANDROID -->
-          flatten
-          <!-- #endif -->
-          <!-- #ifdef APP-ANDROID -->
-          android-layer-type="hardware"
-          <!-- #endif -->
-          ref="fillRef" class="slider-track-fill"
-          :class="props.trackActiveClass"
-          :style="{ transform: `scaleX(${trackActiveScaleX})` }">
+      <view flatten ref="backgroundRef" class="slider-track-bg" :class="props.trackClass">
+        <!-- 禁用色作为默认样式，外部 class 后置以保证自定义样式可覆盖 -->
+        <view flatten ref="fillRef" class="slider-track-fill"
+          :class="[props.disabled ? 'slider-track-fill-disabled' : '', props.trackActiveClass]" :style="{ transform: `scaleX(${trackActiveScaleX})` }">
         </view>
       </view>
 
       <!-- 滑块 -->
-      <view
-        <!-- #ifndef APP-ANDROID -->
-        flatten
-        <!-- #endif -->
-        ref="handleRef" style="overflow: visible; align-self: flex-start;z-index: 2;"
+      <view flatten ref="handleRef" class="slider-handle-wrapper" style="overflow: visible; align-self: flex-start;z-index: 2;"
         :style="{ width: '100%', transform: `translateX(${thumbTranslateX}%)` }">
-        <view
-          <!-- #ifndef APP-ANDROID -->
-          flatten
-          <!-- #endif -->
-          <!-- #ifdef APP-ANDROID -->
-          android-layer-type="hardware"
-          <!-- #endif -->
+        <view flatten
           <!-- #ifdef WEB -->
-          tabIndex="0" role="slider" :aria-valuenow="currentValue" :aria-valuemin="min" :aria-valuemax="max"
+          :tabindex="props.disabled ? -1 : 0" role="slider" :aria-disabled="props.disabled" aria-orientation="horizontal"
+          :aria-valuenow="currentValue" :aria-valuemin="Number.isFinite(props.min) ? props.min : 0" :aria-valuemax="effectiveMax"
+          @keydown="handleKeyDown" @keyup="handleKeyUp" @blur="handleThumbBlur" @click="handleThumbClick"
           <!-- #endif -->
           ref="thumbRef" class="slider-handle"
           :class="props.thumbClass"
@@ -48,43 +36,16 @@
     </view>
 
     <!-- 显示当前值 -->
-    <text
-      <!-- #ifndef APP-ANDROID -->
-      flatten
-      <!-- #endif -->
-      v-if="props.showValue" ref="showValueRef" style="width: 35px;color: #888;font-size: 14px;align-self: center;margin-left: 5px;white-space: nowrap;">
-      <!-- #ifndef APP -->
+    <text flatten v-if="props.showValue" style="width: 35px;color: #888;font-size: 14px;align-self: center;margin-left: 5px;white-space: nowrap;">
       {{ currentValue }}
-      <!-- #endif -->
-      <!-- #ifdef APP -->
-      {{ initialValue }}
-      <!-- #endif -->
     </text>
   </view>
 </template>
 
-<script setup lang="uts">
-  import { FORM_KEY, LABEL_KEY, dispatchLabelClick, registerLabelTarget } from '../common.uts'
-  import { UniSliderChangeEvent, UniSliderElement } from './global.uts'
-  import { ActivatableChild } from '../types.uts'
-
-  type UnRegisterField = (name : string) => void
-  type InjectForm = { unregisterField : UnRegisterField }
-  type InjectLabel = { unregister : (id ?: string) => void }
-  type SliderInFormContextField = {
-    name : string,
-    getValue : () => any,
-    reset ?: () => void
-  }
-  type SliderInFormContext = {
-    registerField : (field : SliderInFormContextField) => void,
-    unregisterField : UnRegisterField
-  }
-  type LabelContextRegChild = ActivatableChild
-  type LabelContextReg = {
-    register : (child : LabelContextRegChild) => void
-    unregister : (id ?: string) => void
-  }
+<script setup lang="ts">
+  import { FORM_KEY, LABEL_KEY, dispatchLabelClick, registerLabelTarget } from '../common.ts'
+  import { UniSliderChangeEvent, UniSliderElement } from './global.ts'
+  import { ActivatableChild, FormContext, LabelContext } from '../types.ts'
 
   defineOptions({
     name: 'slider',
@@ -96,6 +57,8 @@
   })
   // Emits 定义
   const emit = defineEmits<{
+    'update:modelValue' : [value: number]
+    'update:value' : [value: number]
     'change' : [event: UniSliderChangeEvent]
     'changing' : [event: UniSliderChangeEvent]
   }>()
@@ -120,7 +83,7 @@
        }
      }
      */
-    name : string
+    name ?: string
     /**
      * slider 最小值
      * @uniPlatform {
@@ -139,7 +102,7 @@
        }
      }
      */
-    min : number
+    min ?: number
     /**
      * slider 最大值
      * @uniPlatform {
@@ -158,7 +121,7 @@
        }
      }
      */
-    max : number
+    max ?: number
     /**
      * slider 步长，取值必须大于 0，并且可被(max - min)整除
      * @uniPlatform {
@@ -177,7 +140,7 @@
        }
      }
      */
-    step : number
+    step ?: number
     /**
      * slider 当前取值
      * @uniPlatform {
@@ -196,7 +159,9 @@
        }
      }
      */
-    value : number
+    value ?: number
+    /** 双向绑定值，设置时优先于 value */
+    modelValue ?: number | null
     /**
      * 是否禁用
      * @uniPlatform {
@@ -215,7 +180,7 @@
        }
      }
      */
-    disabled : boolean
+    disabled ?: boolean
     /**
      * 是否显示当前 value
      * @uniPlatform {
@@ -234,7 +199,85 @@
        }
      }
      */
-    showValue : boolean
+    showValue ?: boolean
+    /**
+     * 滑块左侧已选择部分的线条颜色
+     * @defaultValue #007aff
+     */
+    activeColor ?: string.ColorString
+    /** 滑块左侧已选择部分的线条颜色，优先级高于 activeColor
+     * @defaultValue #007aff
+     * @uniPlatform {
+       "app": {
+         "ios": {
+           "unixVaporVer": "5.41"
+         },
+         "android": {
+           "unixVaporVer": "5.41"
+         },
+         "harmony": {
+           "unixVaporVer": "5.41"
+         }
+       }
+     }
+    */
+    activeBackgroundColor ?: string.ColorString
+    /** 背景条的颜色
+     * @defaultValue #e9e9e9
+     * @uniPlatform {
+       "app": {
+         "ios": {
+           "unixVaporVer": "5.41"
+         },
+         "android": {
+           "unixVaporVer": "5.41"
+         },
+         "harmony": {
+           "unixVaporVer": "5.41"
+         }
+       }
+     }
+    */
+    backgroundColor ?: string.ColorString
+    /** 滑块的大小，取值范围为 12 到 28，单位为 px；未设置时使用 thumbClass 或默认样式
+     * @defaultValue 28
+     * @uniPlatform {
+       "app": {
+         "ios": {
+           "unixVaporVer": "5.41"
+         },
+         "android": {
+           "unixVaporVer": "5.41"
+         },
+         "harmony": {
+           "unixVaporVer": "5.41"
+         }
+       }
+     }
+    */
+    blockSize ?: number | null
+    /**
+     * 滑块的颜色 (使用foreColor替代)
+     * @defaultValue #ffffff
+     */
+    blockColor ?: string.ColorString
+    /** 滑块的颜色
+     * @defaultValue #ffffff
+     * @uniPlatform {
+       "app": {
+         "ios": {
+           "unixVaporVer": "5.41"
+         },
+         "android": {
+           "unixVaporVer": "5.41"
+         },
+         "harmony": {
+           "unixVaporVer": "5.41"
+         }
+       }
+     }
+    */
+    foreColor ?: string.ColorString
     /**
      * slider 背景条样式类名
      * @uniPlatform {
@@ -253,7 +296,7 @@
        }
      }
      */
-    trackClass : string.ClassString
+    trackClass ?: string.ClassString
     /**
      * slider 滑块左侧已选择部分的线条样式类名
      * @uniPlatform {
@@ -272,7 +315,7 @@
        }
      }
      */
-    trackActiveClass : string.ClassString
+    trackActiveClass ?: string.ClassString
     /**
      * slider 滑块样式类名
      * @uniPlatform {
@@ -291,7 +334,7 @@
        }
      }
      */
-    thumbClass : string.ClassString
+    thumbClass ?: string.ClassString
   }
 
   const attrs = useAttrs()
@@ -305,47 +348,137 @@
     max: 100,
     step: 1,
     value: 0,
+    modelValue: null,
     disabled: false,
     showValue: false,
+    activeBackgroundColor: '',
+    backgroundColor: '',
+    blockSize: null,
+    foreColor: '',
     trackClass: '',
     trackActiveClass: '',
-    thumbClass: ''
+    thumbClass: '',
+    // 已废弃
+    activeColor: '',
+    blockColor: '',
   })
 
   // Refs
   const containerRef = ref<UniElement | null>(null)
+  const backgroundRef = ref<UniElement | null>(null)
   const fillRef = ref<UniElement | null>(null)
   const handleRef = ref<UniElement | null>(null)
   const thumbRef = ref<UniElement | null>(null)
-  const showValueRef = ref<UniTextElement | null>(null)
+
+  function setColor(element : UniElement | null, color : string) {
+    if (element == null) return
+    if (color.length > 0) {
+      element.style.setProperty('background-color', color)
+    } else {
+      element.style.removeProperty('background-color')
+    }
+  }
+
+  watchEffect(() => {
+    setColor(backgroundRef.value, props.backgroundColor)
+    setColor(fillRef.value, props.activeBackgroundColor.length > 0 ? props.activeBackgroundColor : props.activeColor)
+    setColor(thumbRef.value, props.foreColor.length > 0 ? props.foreColor : props.blockColor)
+    const blockSize = props.blockSize
+    const thumbEl = thumbRef.value
+    if (thumbEl != null) {
+      if (blockSize != null && !isNaN(blockSize)) {
+        const size = Math.min(Math.max(blockSize, 12), 28)
+        thumbEl.style.setProperty('width', size + 'px')
+        thumbEl.style.setProperty('height', size + 'px')
+        thumbEl.style.setProperty('border-radius', size / 2 + 'px')
+      } else {
+        thumbEl.style.removeProperty('width')
+        thumbEl.style.removeProperty('height')
+        thumbEl.style.removeProperty('border-radius')
+      }
+    }
+  })
 
   // 状态
-  const initialValue = props.value
-  const currentValue = ref(props.value)
+  const propValue = computed(() : number => props.modelValue ?? props.value)
+  const initialValue = propValue.value
+  const currentValue = ref(initialValue)
   const isDragging = ref(false)
+  let hasPendingValue = false
   // 轨道尺寸缓存
-  let trackWidth = 0
+  let trackTravelWidth = 0
   let trackLeft = 0
   let rafId = 0
   let ticking = false
-  let isTouchDevice = false
   let cachedDecimalPlaces = -1 // 缓存 step 小数位数，-1表示未缓存
   let cachedStep = props.step // 缓存 step 值，便于检测变化
   let lastValue = 0 // 用于判断是否触发 change
+  let latestTouchClientX = 0
+  let isTouchActive = false
+  // #ifdef WEB
+  const thumbTranslateX = ref(0)
+  const trackActiveScaleX = ref(0)
+  // #endif
+  // #ifndef WEB
   let thumbTranslateX = 0
   let trackActiveScaleX = 0
+  // #endif
 
   // 计算有效的最大值（考虑 step）
   const effectiveMax = computed(() : number => {
-    const range = props.max - props.min
-    const steps = Math.floor(range / props.step)
-    return props.min + steps * props.step
+    const min = Number.isFinite(props.min) ? props.min : 0
+    const max = Number.isFinite(props.max) ? props.max : min
+    const step = props.step
+    const range = max - min
+    if (!Number.isFinite(step) || step <= 0 || range <= 0) return min
+    return min + Math.floor(range / step) * step
   })
 
   let _activeStatus : number = 0 // 滑动判断 0:未激活 1:已激活
   let touchStartX = 0 // 触摸起始 X 坐标
   let touchStartY = 0 // 触摸起始 Y 坐标
   const TOUCH_THRESHOLD = 4 // 触摸阈值（像素）
+  // 手势开始时缓存，避免首次渲染等待布局测量。
+  let thumbOffsetX = 0
+
+  // #ifdef WEB
+  let activePointerId = -1
+  let pointerTarget : HTMLElement | null = null
+  let pointerClientX = 0
+  let pointerStartFocus : Element | null = null
+
+  function releasePointerCapture() {
+    window.removeEventListener('pointermove', handlePointerMove, true)
+    window.removeEventListener('pointerup', handlePointerUp, true)
+    window.removeEventListener('pointercancel', handlePointerCancel, true)
+    window.removeEventListener('blur', handleWindowBlur)
+    const target = pointerTarget
+    const pointerId = activePointerId
+    activePointerId = -1
+    pointerTarget = null
+    pointerStartFocus = null
+    if (target != null && target.hasPointerCapture(pointerId)) {
+      target.releasePointerCapture(pointerId)
+    }
+  }
+  // #endif
+
+  function resetInteractionState() {
+    if (rafId != 0) {
+      cancelAnimationFrame(rafId)
+      rafId = 0
+    }
+    ticking = false
+    isDragging.value = false
+    _activeStatus = 0
+    isTouchActive = false
+    trackTravelWidth = 0
+    thumbOffsetX = 0
+    lastValue = currentValue.value
+    // #ifdef WEB
+    releasePointerCapture()
+    // #endif
+  }
 
   function preventDefaultEvent(e : UniTouchEvent) {
     if (e.cancelable) {
@@ -363,13 +496,19 @@
 
   // 获取数字的小数位数
   function getDecimalPlaces(num : number) : number {
-    if (num == 0) return 0
-    if (cachedStep !== num || cachedDecimalPlaces == -1) {
-      const str = num.toString()
-      const decimalIndex = str.indexOf('.')
-      if (decimalIndex == -1) cachedDecimalPlaces = 0
-      cachedDecimalPlaces = str.length - decimalIndex - 1
+    if (!Number.isFinite(num) || num == 0) return 0
+    if (cachedStep == num && cachedDecimalPlaces != -1) {
+      return cachedDecimalPlaces
     }
+
+    const parts = num.toString().toLowerCase().split('e')
+    const decimalIndex = parts[0].indexOf('.')
+    const mantissaDecimalPlaces = decimalIndex == -1
+      ? 0
+      : parts[0].length - decimalIndex - 1
+    const exponent = parts.length > 1 ? Number(parts[1]) : 0
+    cachedStep = num
+    cachedDecimalPlaces = Math.max(0, mantissaDecimalPlaces - exponent)
     return cachedDecimalPlaces
   }
 
@@ -390,128 +529,161 @@
     return result
   }
 
-  function setTextValue() {
-    const showValueEl = showValueRef.value
-    if (props.showValue && showValueEl != null) {
-      showValueEl.value = currentValue.value + ''
-    }
-  }
-
-  // 核心渲染函数：更新视觉效果
-  function renderVisuals(newValue : number) {
-    // 1. 边界限制（使用有效最大值）
-    const clampedValue = Math.max(props.min, Math.min(newValue, effectiveMax.value))
-    currentValue.value = clampedValue
-
-    // 2. 使用 value、min、max 计算比例（不依赖布局信息）
-    const percentage = (clampedValue - props.min) / (props.max - props.min)
-
-    // 3. 填充条缩放比例（减去微小值避免边界问题）
-    const fillScale = percentage - 0.001
-
-    // 4. 直接使用百分比修改元素的 transform 属性
+  function applyVisualPosition(percentage : number, fillScale : number) {
+    // #ifdef WEB
+    thumbTranslateX.value = percentage * 100
+    trackActiveScaleX.value = fillScale
+    // #endif
+    // #ifndef WEB
     const handleEl = handleRef.value
     if (handleEl != null) {
       handleEl.style.setProperty('transform', `translateX(${percentage * 100}%)`)
     } else {
       thumbTranslateX = percentage * 100
     }
-
-    // 5. 为 thumbRef 设置反向 transform，确保滑块不超出容器
     const thumbEl = thumbRef.value
     if (thumbEl != null) {
       thumbEl.style.setProperty('transform', `translateX(-${percentage * 100}%)`)
     }
-
     const fillEl = fillRef.value
     if (fillEl != null) {
       fillEl.style.setProperty('transform', `scaleX(${fillScale})`)
     } else {
       trackActiveScaleX = fillScale
     }
-
-    // #ifdef APP
-    setTextValue()
     // #endif
+  }
+
+  // 核心渲染函数：更新视觉效果
+  function renderVisuals(newValue : number) {
+    // 1. 边界限制（使用有效最大值）
+    const min = Number.isFinite(props.min) ? props.min : 0
+    const valueMax = Number.isFinite(effectiveMax.value) ? effectiveMax.value : min
+    const visualMax = Number.isFinite(props.max) ? props.max : min
+    const clampedValue = Number.isFinite(newValue) ? Math.max(min, Math.min(newValue, valueMax)) : min
+    currentValue.value = clampedValue
+
+    // 2. 使用原始 max 计算比例，使未被 step 整除的 max 保留末端空白
+    const range = visualMax - min
+    const percentage = range > 0 ? (clampedValue - min) / range : 0
+
+    // 3. 填充条缩放比例限制在有效范围内
+    const fillScale = Math.max(0, Math.min(1, percentage))
+
+    applyVisualPosition(percentage, fillScale)
+
+  }
+
+  function emitModelValue(value : number) {
+    emit('update:modelValue', value)
+    emit('update:value', value)
+  }
+
+  // 只在交互和表单重置时同步双向绑定，属性回传、布局更新不派发更新事件。
+  function updateModelValue(newValue : number) : number {
+    const previousValue = currentValue.value
+    renderVisuals(newValue)
+    const value = currentValue.value
+    if (value != previousValue) {
+      emitModelValue(value)
+    }
+    return value
+  }
+
+  function cacheTrackGeometry(clientX : number, clientY : number) {
+    trackTravelWidth = 0
+    trackLeft = 0
+    thumbOffsetX = 0
+    const containerEl = containerRef.value
+    if (containerEl != null) {
+      const rect = containerEl.getBoundingClientRect()
+      trackTravelWidth = rect.width
+      trackLeft = rect.left
+    }
+    const thumbEl = thumbRef.value
+    if (thumbEl != null) {
+      const rect = thumbEl.getBoundingClientRect()
+      const thumbWidth = rect.width
+      trackTravelWidth -= thumbWidth
+      thumbOffsetX = clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom
+        ? clientX - rect.left
+        : thumbWidth / 2
+    }
   }
 
   // 计算新值
   function calculateValue(clientX : number) : number {
-    if (trackWidth <= 0) {
-      return currentValue.value
-    }
+    if (trackTravelWidth <= 0) return currentValue.value
 
-    const containerWidth = trackWidth
     const containerLeft = trackLeft
+    const min = Number.isFinite(props.min) ? props.min : 0
+    const max = Number.isFinite(props.max) ? props.max : min
+    if (max <= min) return min
 
-    let currentX = clientX - containerLeft
+    let currentX = clientX - containerLeft - thumbOffsetX
 
     // 边界检查
-    currentX = Math.max(0, Math.min(currentX, containerWidth))
+    currentX = Math.max(0, Math.min(currentX, trackTravelWidth))
 
     // 计算比例
-    const ratio = currentX / containerWidth
+    const ratio = currentX / trackTravelWidth
 
     // 使用线性插值计算实际值
-    let newValue = lerp(props.min, props.max, ratio)
+    let newValue = lerp(min, max, ratio)
 
     // 应用步进精度处理
     newValue = applyStepPrecision(newValue)
 
     // 确保不超过有效最大值
-    newValue = Math.min(newValue, effectiveMax.value)
+    newValue = Math.max(min, Math.min(newValue, effectiveMax.value))
 
     return newValue
   }
 
+  // #ifndef WEB
   // 触摸开始
   function handleTouchStart(e : UniTouchEvent) {
     if (props.disabled == true) {
       return
     }
 
-    // 标记为触摸设备
-    isTouchDevice = true
-
     // 记录触摸起始位置
     if (e.touches.length > 0) {
+      isTouchActive = true
       lastValue = currentValue.value
       // 重置激活状态
       _activeStatus = 0
       touchStartX = e.touches[0].clientX
       touchStartY = e.touches[0].clientY
+      latestTouchClientX = touchStartX
 
-      // 缓存轨道尺寸
-      const containerEl = containerRef.value
-      if (containerEl != null) {
-        const rect = containerEl.getBoundingClientRect()
-        trackWidth = rect.width
-        trackLeft = rect.left
-      }
+      cacheTrackGeometry(touchStartX, touchStartY)
     }
   }
 
   // 触摸结束
   function handleTouchEnd(e : UniTouchEvent) {
-    if (_activeStatus == 0 && e.changedTouches.length > 0) {
+    const previousValue = currentValue.value
+    const hasSliderInteraction = isTouchActive && _activeStatus != -1
+    if (!props.disabled && hasSliderInteraction && e.changedTouches.length > 0) {
       const newValue = calculateValue(e.changedTouches[0].clientX)
-      renderVisuals(newValue)
+      if (newValue != currentValue.value) renderVisuals(newValue)
     }
 
-    if (rafId != 0) {
-      cancelAnimationFrame(rafId)
-      rafId = 0
-    }
-    ticking = false
+    const value = currentValue.value
+    const changed = !props.disabled && hasSliderInteraction && lastValue !== value
+    resetInteractionState()
+    if (previousValue != value) emitModelValue(value)
+    if (changed) emit('change', new UniSliderChangeEvent(value))
+  }
 
-    if (lastValue !== currentValue.value) {
-      emit('change', new UniSliderChangeEvent(currentValue.value))
-    }
+  function handleTouchCancel() {
+    resetInteractionState()
   }
 
   // 触摸移动处理
   function handleTouchMove(e : UniTouchEvent) {
-    if (props.disabled == true) {
+    if (props.disabled == true || !isTouchActive) {
       return
     }
 
@@ -526,6 +698,7 @@
         if (deltaX > deltaY) {
           // 水平滑动，激活 slider
           _activeStatus = 1
+          isDragging.value = true
         } else {
           // 垂直滑动，不激活 slider，让页面滚动
           _activeStatus = -1
@@ -541,172 +714,280 @@
     if (_activeStatus != 1) {
       return
     }
+    if (e.touches.length == 0) {
+      return
+    }
 
     preventDefaultEvent(e)
+    latestTouchClientX = e.touches[0].clientX
 
     if (ticking == false) {
       rafId = requestAnimationFrame(() => {
-        if (e.touches.length > 0) {
-          const newValue = calculateValue(e.touches[0].clientX)
-          if (newValue === currentValue.value) {
-            ticking = false
-            return
-          }
-          renderVisuals(newValue)
-          emit('changing', new UniSliderChangeEvent(currentValue.value))
+        const newValue = calculateValue(latestTouchClientX)
+        if (newValue === currentValue.value) {
+          ticking = false
+          return
         }
+        const value = updateModelValue(newValue)
+        emit('changing', new UniSliderChangeEvent(value))
         ticking = false
       })
       ticking = true
     }
   }
+  // #endif
 
-  // #region Mouse End Resize	// 鼠标移动处理 (使用 rAF 优化)
-  function handleMouseMove(e : MouseEvent) {
-    if (isDragging.value == false || props.disabled == true) {
+  // #ifdef WEB
+  function focusThumb() {
+    if (props.disabled) return
+    const element = thumbRef.value as HTMLElement | null
+    if (element != null && element.ownerDocument.activeElement !== element) element.focus({ preventScroll: true })
+  }
+
+  function handleThumbClick(e : MouseEvent) {
+    // label 和辅助技术的 click 没有 pointer 流程；指针点击已在拖动处理中完成聚焦。
+    if (e.detail == 0) focusThumb()
+  }
+
+  function finishPointerInteraction(clientX : number) {
+    if (props.disabled) {
+      resetInteractionState()
       return
     }
+    const previousValue = currentValue.value
+    // 松开可能早于待执行的 rAF，先应用最终位置，清理交互后再同步模型和 change。
+    if (_activeStatus != -1) {
+      const element = thumbRef.value as HTMLElement | null
+      // 手势期间焦点已转给其他控件时，不在松开时将焦点抢回。
+      if (element != null && element.ownerDocument.activeElement === pointerStartFocus) focusThumb()
+      const newValue = calculateValue(clientX)
+      if (newValue != currentValue.value) renderVisuals(newValue)
+    }
+    const value = currentValue.value
+    const changed = lastValue !== value
+    // 先结束本轮交互，避免 change 回调内开始的新交互被旧清理覆盖。
+    resetInteractionState()
+    if (previousValue != value) emitModelValue(value)
+    if (changed) emit('change', new UniSliderChangeEvent(value))
+  }
+
+  function handlePointerMove(e : PointerEvent) {
+    if (e.pointerId != activePointerId || props.disabled == true) {
+      return
+    }
+
+    // 多键同时按下时，左键释放可能只有 pointermove，没有 pointerup。
+    if (e.pointerType == 'mouse' && (e.buttons & 1) == 0) {
+      finishPointerInteraction(e.clientX)
+      return
+    }
+
+    if (_activeStatus == 0) {
+      const deltaX = Math.abs(e.clientX - touchStartX)
+      const deltaY = Math.abs(e.clientY - touchStartY)
+      if (deltaX <= TOUCH_THRESHOLD && deltaY <= TOUCH_THRESHOLD) return
+      _activeStatus = deltaX > deltaY ? 1 : -1
+    }
+    if (_activeStatus != 1) return
 
     if (e.cancelable) {
       e.preventDefault()
     }
+    e.stopPropagation()
+    pointerClientX = e.clientX
 
     if (ticking == false) {
-      rafId = requestAnimationFrame(() => {
-        const newValue = calculateValue(e.clientX)
-          if (newValue === currentValue.value) {
-            ticking = false
-            return
-          }
-        renderVisuals(newValue)
-        emit('changing', new UniSliderChangeEvent(currentValue.value))
-        ticking = false
-      })
       ticking = true
+      const pointerId = activePointerId
+      const frameId = requestAnimationFrame(() => {
+        if (rafId != frameId) return
+        rafId = 0
+        ticking = false
+        if (activePointerId != pointerId || props.disabled) return
+        const newValue = calculateValue(pointerClientX)
+        if (newValue === currentValue.value) return
+        const value = updateModelValue(newValue)
+        emit('changing', new UniSliderChangeEvent(value))
+      })
+      rafId = frameId
     }
   }
 
-  // 鼠标按下
-  function handleMouseDown(e : MouseEvent) {
-    if (props.disabled == true) {
+  function handlePointerDown(e : PointerEvent) {
+    if (props.disabled == true || activePointerId != -1 || !e.isPrimary || e.button != 0) {
       return
     }
+    e.stopPropagation()
 
-    // 如果是触摸设备，忽略鼠标事件
-    if (isTouchDevice == true) {
-      return
-    }
-
-    e.preventDefault()
+    lastValue = currentValue.value
     isDragging.value = true
+    touchStartX = e.clientX
+    touchStartY = e.clientY
+    pointerClientX = e.clientX
+    _activeStatus = e.pointerType == 'mouse' ? 1 : 0
+    activePointerId = e.pointerId
+    const thumbEl = thumbRef.value as HTMLElement | null
+    pointerStartFocus = thumbEl?.ownerDocument.activeElement ?? null
+    pointerTarget = e.currentTarget as HTMLElement
+    // 正常拖动使用指针捕获，捕获丢失后才通过窗口监听继续接收手势。
+    pointerTarget.setPointerCapture(e.pointerId)
+    window.addEventListener('blur', handleWindowBlur)
 
-    // 缓存轨道尺寸
-    const containerEl = containerRef.value
-    if (containerEl != null) {
-      const rect = containerEl.getBoundingClientRect()
-      trackLeft = rect.left
-      trackWidth = rect.width
+    cacheTrackGeometry(e.clientX, e.clientY)
+
+    if (e.pointerType == 'mouse') {
+      e.preventDefault()
+      focusThumb()
     }
-
-    // 立即更新到点击位置
-    const newValue = calculateValue(e.clientX)
-    renderVisuals(newValue)
-
-    // #ifdef WEB
-    // 绑定全局鼠标事件
-    window.addEventListener('mousemove', handleMouseMove)
-    window.addEventListener('mouseup', handleMouseUp)
-    // #endif
   }
 
-  // 鼠标释放
-  function handleMouseUp() {
-    if (isDragging.value == false) {
+  function handlePointerUp(e : PointerEvent) {
+    if (e.pointerId != activePointerId || e.button != 0) {
       return
     }
+    e.stopPropagation()
 
-    isDragging.value = false
-
-    // 取消 rAF
-    if (rafId != 0) {
-      cancelAnimationFrame(rafId)
-      rafId = 0
-    }
-    ticking = false
-
-    // 触发 change 事件
-    emit('change', new UniSliderChangeEvent(currentValue.value))
-
-    // #ifdef WEB
-    // 移除全局鼠标事件
-    window.removeEventListener('mousemove', handleMouseMove)
-    window.removeEventListener('mouseup', handleMouseUp)
-    // #endif
+    finishPointerInteraction(e.clientX)
   }
 
-  // #ifdef WEB
-  // 键盘事件处理
+  function handlePointerCancel(e : PointerEvent) {
+    if (e.pointerId == activePointerId) {
+      e.stopPropagation()
+      resetInteractionState()
+    }
+  }
+
+  function handleLostPointerCapture(e : PointerEvent) {
+    if (e.pointerId == activePointerId) {
+      e.stopPropagation()
+      window.addEventListener('pointermove', handlePointerMove, true)
+      window.addEventListener('pointerup', handlePointerUp, true)
+      window.addEventListener('pointercancel', handlePointerCancel, true)
+    }
+  }
+
+  function handleWebTouchStart(e : TouchEvent) {
+    e.stopPropagation()
+  }
+
+  function handleWebTouchMove(e : TouchEvent) {
+    e.stopPropagation()
+  }
+
+  function handleWebTouchEnd(e : TouchEvent) {
+    e.stopPropagation()
+  }
+
+  function handleWebTouchCancel(e : TouchEvent) {
+    e.stopPropagation()
+  }
+
+  const sliderKeys = ['ArrowLeft', 'ArrowDown', 'ArrowRight', 'ArrowUp', 'Home', 'End', 'PageUp', 'PageDown']
+  const pressedSliderKeys = new Set<string>()
+
+  function handleThumbBlur() {
+    pressedSliderKeys.clear()
+    if (activePointerId == -1) resetInteractionState()
+  }
+
+  function handleWindowBlur() {
+    pressedSliderKeys.clear()
+    resetInteractionState()
+  }
+
+  function getKeyboardDecimalPlaces(value : number) : number {
+    const parts = value.toString().split('e')
+    const fraction = parts[0].split('.')[1] ?? ''
+    return Math.max(0, fraction.length - Number(parts[1] ?? '0'))
+  }
+
+  function ownsKeyboardEvent(e : KeyboardEvent) : boolean {
+    const element = thumbRef.value as HTMLElement | null
+    // 只处理滑块本体持有焦点时的按键，不接管其他控件、输入法或组合快捷键。
+    return !props.disabled && element != null && e.target === element && e.currentTarget === element &&
+      element.ownerDocument.activeElement === element && !e.defaultPrevented && !e.isComposing &&
+      !e.altKey && !e.ctrlKey && !e.metaKey && sliderKeys.includes(e.key)
+  }
+
+  function handleKeyUp(e : KeyboardEvent) {
+    const handled = pressedSliderKeys.delete(e.key)
+    const element = thumbRef.value as HTMLElement | null
+    // 与实际接管的 keydown 配对，避免修饰键松开顺序改变按键归属。
+    if (handled && element != null && e.target === element && e.currentTarget === element) e.stopPropagation()
+  }
+
   function handleKeyDown(e : KeyboardEvent) {
-    if (props.disabled == true) {
-      return
-    }
+    if (!ownsKeyboardEvent(e)) return
+    pressedSliderKeys.add(e.key)
+    // 包含边界值未变化的情况，避免祖先 swiper 等组件再次响应同一按键。
+    e.preventDefault()
+    e.stopPropagation()
+    if (isDragging.value || !Number.isFinite(props.step) || props.step <= 0) return
 
+    const min = Number.isFinite(props.min) ? props.min : 0
     let newValue = currentValue.value
 
     if (e.key == 'ArrowLeft' || e.key == 'ArrowDown') {
       newValue -= props.step
-      e.preventDefault()
     } else if (e.key == 'ArrowRight' || e.key == 'ArrowUp') {
       newValue += props.step
-      e.preventDefault()
+    } else if (e.key == 'PageUp') {
+      newValue += props.step * 10
+    } else if (e.key == 'PageDown') {
+      newValue -= props.step * 10
     } else if (e.key == 'Home') {
-      newValue = props.min
-      e.preventDefault()
+      newValue = min
     } else if (e.key == 'End') {
-      newValue = props.max
-      e.preventDefault()
-    } else {
-      return
+      newValue = effectiveMax.value
     }
 
-    // 应用步进精度处理
-    newValue = applyStepPrecision(newValue)
-
-    // 键盘操作频率低，直接调用
-    requestAnimationFrame(() => {
-      renderVisuals(newValue)
-      emit('change', new UniSliderChangeEvent(currentValue.value))
-    })
+    // 键盘步进相对 min 对齐；同步提交，连续按键不会覆盖，失焦后也没有遗留帧。
+    newValue = min + Math.round((newValue - min) / props.step) * props.step
+    const precision = Math.min(100, Math.max(getKeyboardDecimalPlaces(min), getKeyboardDecimalPlaces(props.step)))
+    newValue = parseFloat(newValue.toFixed(precision))
+    newValue = Math.max(min, Math.min(newValue, effectiveMax.value))
+    if (newValue === currentValue.value) return
+    const value = updateModelValue(newValue)
+    emit('change', new UniSliderChangeEvent(value))
   }
   // #endif
 
   // 窗口resize处理
   function handleResize() {
     // 清除缓存的尺寸，强制重新计算
-    trackWidth = 0
+    trackTravelWidth = 0
     trackLeft = 0
     // 重新渲染当前值
     renderVisuals(currentValue.value)
   }
-  // #endregion
 
   // 初始化渲染
   renderVisuals(currentValue.value)
 
+  watch(propValue, (newValue : number) => {
+    // 拖动期间暂缓属性回传，结束后应用父组件的最新修正值。
+    if (isDragging.value) {
+      hasPendingValue = true
+      return
+    }
+    hasPendingValue = false
+    renderVisuals(newValue)
+  })
+
+  watch(isDragging, (dragging : boolean) => {
+    if (!dragging && hasPendingValue) {
+      hasPendingValue = false
+      renderVisuals(propValue.value)
+    }
+  })
+
   onMounted(() => {
     nextTick(() => {
       // 监听 props 变化
-      watch(() : number => { return props.value }, (newValue : number) => {
-        if (isDragging.value == false) {
-          renderVisuals(newValue)
-        }
-      })
-
-      watch(() : number => { return props.min }, () => {
-        renderVisuals(currentValue.value)
-      })
-
-      watch(() : number => { return props.max }, () => {
+      watch([
+        () : number => props.min,
+        () : number => props.max
+      ], () => {
         renderVisuals(currentValue.value)
       })
 
@@ -717,22 +998,31 @@
       watch(() : boolean => props.showValue, () => {
         nextTick(() => setTimeout(handleResize, 10))
       })
+
+      watch(() : boolean => props.disabled, (disabled : boolean) => {
+        if (disabled) {
+          resetInteractionState()
+          // #ifdef WEB
+          const element = thumbRef.value as HTMLElement | null
+          if (element != null && element.ownerDocument.activeElement === element) element.blur()
+          // #endif
+        }
+      })
     })
 
     // register with form if available
-    const formCtx = inject<SliderInFormContext | null>(FORM_KEY, null)
+    const formCtx = inject<FormContext | null>(FORM_KEY, null)
     if (formCtx != null && props.name.length > 0) {
       formCtx.registerField({
         name: props.name,
         getValue: () => currentValue.value,
         reset: () => {
-          currentValue.value = initialValue
-          renderVisuals(initialValue)
+          updateModelValue(initialValue)
         }
       })
     }
     // register with label if available
-    const labelCtx = inject<LabelContextReg | null>(LABEL_KEY, null)
+    const labelCtx = inject<LabelContext | null>(LABEL_KEY, null)
     const target: ActivatableChild = {
       id: id.length > 0 ? id : props.name,
       activate: (event: UniPointerEvent) => {
@@ -751,25 +1041,16 @@
     // #ifdef WEB
     // 监听窗口resize
     window.addEventListener('resize', handleResize)
-    // 监听鼠标按下事件
-    const containerEl = containerRef.value
-    if (containerEl != null) {
-      containerEl.addEventListener('mousedown', handleMouseDown)
-    }
-    const handleEl = handleRef.value
-    if (handleEl != null) {
-      handleEl.addEventListener('keydown', handleKeyDown)
-    }
     // #endif
   })
 
   // 清理
   onUnmounted(() => {
-    const formCtx = inject<InjectForm | null>(FORM_KEY, null)
+    const formCtx = inject<FormContext | null>(FORM_KEY, null)
     if (formCtx != null && props.name.length > 0) {
       formCtx.unregisterField(props.name)
     }
-    const labelCtx = inject<InjectLabel | null>(LABEL_KEY, null)
+    const labelCtx = inject<LabelContext | null>(LABEL_KEY, null)
     if (labelCtx != null) {
       if (id.length > 0) {
         labelCtx.unregister(id)
@@ -779,19 +1060,12 @@
     }
     unregisterLabelTarget?.()
     unregisterLabelTarget = null
-    if (rafId != 0) {
-      cancelAnimationFrame(rafId)
-    }
+    resetInteractionState()
   })
   onBeforeUnmount(() => {
     // #ifdef WEB
-    window.removeEventListener('mousemove', handleMouseMove)
-    window.removeEventListener('mouseup', handleMouseUp)
+    resetInteractionState()
     window.removeEventListener('resize', handleResize)
-    const containerEl = containerRef.value
-    if (containerEl != null) {
-      containerEl.removeEventListener('mousedown', handleMouseDown)
-    }
     // #endif
   })
   defineExpose({
@@ -801,6 +1075,32 @@
 </script>
 
 <style>
+  /* #ifdef WEB */
+  slider
+  /* #endif */
+  /* #ifndef WEB */
+  .container
+  /* #endif */
+  {
+    width: 100%;
+    flex-direction: row;
+    padding: 4px;
+    overflow: visible;
+  }
+
+  .slider-track {
+    position: relative;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    /* #ifdef WEB */
+    cursor: pointer;
+    touch-action: pan-y;
+    user-select: none;
+    /* #endif */
+  }
+
   .slider-track-bg {
     width: 100%;
     border-radius: 2px;
@@ -832,12 +1132,30 @@
     /* #ifdef WEB */
     will-change: transform;
     cursor: grab;
+    pointer-events: auto;
     /* #endif */
   }
 
+  .slider-track-fill-disabled {
+    background-color: #ccc;
+  }
+
+  /* #ifdef WEB */
+  .slider-handle-wrapper {
+    pointer-events: none;
+  }
+  /* #endif */
+
+  /* #ifdef WEB */
+  .slider-handle:focus-visible {
+    outline: 1px solid #007aff;
+    outline-offset: 1px;
+  }
+  /* #endif */
+
   @media (prefers-color-scheme: dark) {
     .slider-track-bg {
-      background-color: #393939;
+      background-color: #343434;
     }
   }
 </style>

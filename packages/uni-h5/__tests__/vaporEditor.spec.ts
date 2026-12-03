@@ -74,6 +74,7 @@ describe('Web Vapor Editor 原生宿主', () => {
       '__X__',
       '__NODE_JS__',
       '__PLATFORM__',
+      '__VAPOR__',
     ]) {
       globals.set(name, (global as any)[name])
       ;(global as any)[name] = dom.window[name]
@@ -82,6 +83,7 @@ describe('Web Vapor Editor 原生宿主', () => {
       __X__: true,
       __NODE_JS__: false,
       __PLATFORM__: 'h5',
+      __VAPOR__: true,
     })
     // JSDOM 缺少布局及旧编辑命令，仅补充 Quill 读取的浏览器能力。
     dom.window.document.execCommand = () => false

@@ -1,69 +1,117 @@
-import { ResizeSensor, defineSystemComponent } from '@dcloudio/uni-components'
+import { ResizeSensor } from '@dcloudio/uni-components'
 import { ref, watch } from 'vue'
-import { usePageMeta } from '../../setup/provide'
 import PageRefresh from './page-refresh/component.vue'
 import { usePageRefresh } from './page-refresh'
 import { getSafeAreaInsets } from '../../../helpers/safeArea'
+import { useBackgroundColorContent } from '../../../helpers/useBackgroundColorContent'
 
-// 功能开关保留为 JS 条件表达式，使项目发行时能裁剪关闭的分支及其组件依赖。
-export default /*#__PURE__*/ defineSystemComponent({
-  name: 'PageBody',
-  setup() {
-    const pageMeta = __UNI_FEATURE_PULL_DOWN_REFRESH__ ? usePageMeta() : null
+function clearImageError(event: Event) {
+  const image = event.target as HTMLImageElement
+  if (image.localName === 'img' && image.hasAttribute('uni-image-error')) {
+    image.removeAttribute('uni-image-error')
+  }
+}
 
-    const refreshRef = ref(null)
-    const wrapperRef = ref<HTMLElement | null>(null)
+function onImageError(this: HTMLElement, event: Event) {
+  const image = event.target as HTMLImageElement
+  if (
+    image.localName === 'img' &&
+    image.hasAttribute('uni-image') &&
+    !image.hasAttribute('uni-image-error') &&
+    (image.getAttribute('src') || image.currentSrc || image.srcset)
+  ) {
+    image.setAttribute('uni-image-error', '')
+    // 首次坏图后才监听 load，在图片自身的业务监听之前恢复显示。
+    // TODO: 图片失败后若被 Teleport 移出当前正文，重试成功的 load 不会经过这里，错误标记可能保留。
+    this.addEventListener('load', clearImageError, true)
+  }
+}
 
-    const _pageRefresh =
-      !__NODE_JS__ &&
-      __UNI_FEATURE_PULL_DOWN_REFRESH__ &&
-      pageMeta &&
-      (pageMeta.enablePullDownRefresh || __X__)
-        ? usePageRefresh(refreshRef)
-        : null
-    const pageRefresh = ref<typeof _pageRefresh>(null)
-    watch(
-      () => pageMeta?.enablePullDownRefresh,
-      () => {
-        pageRefresh.value = pageMeta?.enablePullDownRefresh
-          ? _pageRefresh
-          : null
-      },
-      {
-        immediate: true,
-      }
-    )
+// 页面内部直接组合正文，避免仅为传递页面内容而创建组件和通用插槽。
+// pageMeta 由 Page 显式传入：合并后不能再通过 inject 读取当前实例自己提供的值。
+export default function usePageBody(
+  meta: UniApp.PageRouteMeta,
+  renderPage: () => JSX.Element,
+  options: {
+    attrs?: Record<string, any>
+    style?: Record<string, any>
+    onElement?: (element: HTMLElement | null) => void
+  } = {}
+) {
+  const pageMeta = __UNI_FEATURE_PULL_DOWN_REFRESH__ ? meta : null
+  const refreshRef = ref(null)
+  const bodyRef = ref<HTMLElement | null>(null)
+  useBackgroundColorContent(meta, bodyRef)
 
-    function resize() {
-      if (!__X__ || __NODE_JS__) {
-        return
-      }
-      const { top, left, right, bottom } = getSafeAreaInsets(wrapperRef.value!)
-      const vars = {
-        '--uni-safe-area-inset-top': `${top}px`,
-        '--uni-safe-area-inset-left': `${left}px`,
-        '--uni-safe-area-inset-right': `${right}px`,
-        '--uni-safe-area-inset-bottom': `${bottom}px`,
-      }
-      for (const key in vars) {
-        wrapperRef.value!.style.setProperty(key, vars[key])
-      }
+  function setBodyRef(element: HTMLElement | null) {
+    // error 不冒泡，绑定在正文上才能在页面移入 KeepAlive 缓存后继续捕获。
+    if (!__NODE_JS__) element?.addEventListener('error', onImageError, true)
+    bodyRef.value = element
+    options.onElement?.(element)
+  }
+
+  const _pageRefresh =
+    !__NODE_JS__ &&
+    __UNI_FEATURE_PULL_DOWN_REFRESH__ &&
+    pageMeta &&
+    (pageMeta.enablePullDownRefresh || __X__)
+      ? usePageRefresh(refreshRef, pageMeta)
+      : null
+  const pageRefresh = ref<typeof _pageRefresh>(null)
+  watch(
+    () => pageMeta?.enablePullDownRefresh,
+    () => {
+      pageRefresh.value = pageMeta?.enablePullDownRefresh ? _pageRefresh : null
+    },
+    {
+      immediate: true,
     }
+  )
 
-    return () => (
-      <>
-        {__UNI_FEATURE_PULL_DOWN_REFRESH__ &&
-          !!pageMeta &&
-          (__X__ || !!pageMeta.enablePullDownRefresh) && (
-            <PageRefresh ref={refreshRef}></PageRefresh>
-          )}
-        <uni-page-wrapper ref={wrapperRef} {...pageRefresh.value}>
-          <uni-page-body>
-            <slot />
-          </uni-page-body>
-          {__X__ && <ResizeSensor onResize={resize}></ResizeSensor>}
-        </uni-page-wrapper>
-      </>
-    )
-  },
-})
+  function resize() {
+    if (!__X__ || __NODE_JS__) {
+      return
+    }
+    const { top, left, right, bottom } = getSafeAreaInsets(bodyRef.value!)
+    const vars = {
+      '--uni-safe-area-inset-top': `${top}px`,
+      '--uni-safe-area-inset-left': `${left}px`,
+      '--uni-safe-area-inset-right': `${right}px`,
+      '--uni-safe-area-inset-bottom': `${bottom}px`,
+    }
+    for (const key in vars) {
+      bodyRef.value!.style.setProperty(key, vars[key])
+    }
+  }
+
+  return () => (
+    <>
+      {__UNI_FEATURE_PULL_DOWN_REFRESH__ &&
+        !!pageMeta &&
+        (__X__ || !!pageMeta.enablePullDownRefresh) && (
+          <PageRefresh
+            ref={refreshRef}
+            data-type={options.attrs?.['data-type']}
+            style={
+              options.attrs?.['data-type'] ? options.attrs.style : undefined
+            }
+          ></PageRefresh>
+        )}
+      <uni-page-body
+        {...options.attrs}
+        data-page={meta.route}
+        data-page-id={meta.id}
+        style={[
+          options.attrs?.style,
+          options.style,
+          { overflowY: meta.disableScroll ? 'hidden' : undefined },
+        ]}
+        ref={setBodyRef}
+        {...pageRefresh.value}
+      >
+        {renderPage()}
+        {__X__ && <ResizeSensor onResize={resize}></ResizeSensor>}
+      </uni-page-body>
+    </>
+  )
+}

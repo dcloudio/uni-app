@@ -134,6 +134,7 @@
     dataList : Array<UTSJSONObject> = []
 
     loadData(options : UTSJSONObject = {}) {
+      //#ifdef APP
       this.onLoadData({
         clear: options.getBoolean('clear'),
         current: options.getNumber('current'),
@@ -141,6 +142,16 @@
         fail: cast_callback<FailCallback>(options['fail']),
         complete: cast_callback<CompleteCallback>(options['complete'])
       } as UniCloudDBComponentLoadDataOptions)
+      //#endif
+      //#ifdef WEB || MP
+      this.onLoadData({
+        clear: options['clear'],
+        current: options['current'],
+        success: cast_callback<GetSuccessCallback>(options['success']),
+        fail: cast_callback<FailCallback>(options['fail']),
+        complete: cast_callback<CompleteCallback>(options['complete'])
+      } as UniCloudDBComponentLoadDataOptions)
+      //#endif
     }
 
     loadMore() {
@@ -148,6 +159,7 @@
     }
 
     add(value : UTSJSONObject, options : UTSJSONObject) {
+      //#ifdef APP
       this.onAdd(value, {
         showToast: options.getBoolean('showToast') ?? true,
         toastTitle: options.getString('toastTitle'),
@@ -157,6 +169,18 @@
         fail: cast_callback<FailCallback>(options['fail']),
         complete: cast_callback<CompleteCallback>(options['complete'])
       } as UniCloudDBComponentAddOptions)
+      //#endif
+      //#ifdef WEB || MP
+      this.onAdd(value, {
+        showToast: options['showToast'] ?? true,
+        toastTitle: options['toastTitle'],
+        needLoading: options['needLoading'] ?? true,
+        loadingTitle: options['loadingTitle'],
+        success: cast_callback<AddSuccessCallback>(options['success']),
+        fail: cast_callback<FailCallback>(options['fail']),
+        complete: cast_callback<CompleteCallback>(options['complete'])
+      } as UniCloudDBComponentAddOptions)
+      //#endif
     }
     // @ts-ignore
     remove(id : any, options : UTSJSONObject) {
@@ -168,6 +192,7 @@
       }
       //#endif
 
+      //#ifdef APP
       this.onRemove(id, {
         confirmTitle: options.getString('confirmTitle'),
         confirmContent: options.getString('confirmContent'),
@@ -178,9 +203,23 @@
         fail: cast_callback<FailCallback>(options['fail']),
         complete: cast_callback<CompleteCallback>(options['complete'])
       } as UniCloudDBComponentRemoveOptions)
+      //#endif
+      //#ifdef WEB || MP
+      this.onRemove(id, {
+        confirmTitle: options['confirmTitle'],
+        confirmContent: options['confirmContent'],
+        needConfirm: options['needConfirm'] ?? true,
+        needLoading: options['needLoading'] ?? true,
+        loadingTitle: options['loadingTitle'],
+        success: cast_callback<RemoveSuccessCallback>(options['success']),
+        fail: cast_callback<FailCallback>(options['fail']),
+        complete: cast_callback<CompleteCallback>(options['complete'])
+      } as UniCloudDBComponentRemoveOptions)
+      //#endif
     }
 
     update(id : string, value : UTSJSONObject, options : UTSJSONObject) {
+      //#ifdef APP
       this.onUpdate(id, value, {
         showToast: options.getBoolean('showToast') ?? true,
         toastTitle: options.getString('toastTitle'),
@@ -193,6 +232,21 @@
         fail: cast_callback<FailCallback>(options['fail']),
         complete: cast_callback<CompleteCallback>(options['complete'])
       } as UniCloudDBComponentUpdateOptions)
+      //#endif
+      //#ifdef WEB || MP
+      this.onUpdate(id, value, {
+        showToast: options['showToast'] ?? true,
+        toastTitle: options['toastTitle'],
+        confirmTitle: options['confirmTitle'],
+        confirmContent: options['confirmContent'],
+        needConfirm: options['needConfirm'] ?? true,
+        needLoading: options['needLoading'] ?? true,
+        loadingTitle: options['loadingTitle'],
+        success: cast_callback<UpdateSuccessCallback>(options['success']),
+        fail: cast_callback<FailCallback>(options['fail']),
+        complete: cast_callback<CompleteCallback>(options['complete'])
+      } as UniCloudDBComponentUpdateOptions)
+      //#endif
     }
 
     onLoadData! : (_ : UniCloudDBComponentLoadDataOptions) => Promise<void>

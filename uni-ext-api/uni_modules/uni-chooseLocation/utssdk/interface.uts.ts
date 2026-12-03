@@ -54,15 +54,99 @@ export type ChooseLocationErrorCode =
     4;
 
 export interface ChooseLocationSuccess {
+    /**
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "unixVer": "4.33" },
+     *     "ios": { "uniVer": "√", "unixVer": "4.33" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
+     */
     errMsg: string,
+    /**
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "unixVer": "4.33" },
+     *     "ios": { "uniVer": "√", "unixVer": "4.33" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
+     */
     name: string,
+    /**
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "unixVer": "4.33" },
+     *     "ios": { "uniVer": "√", "unixVer": "4.33" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
+     */
     address: string,
+    /**
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "unixVer": "4.33" },
+     *     "ios": { "uniVer": "√", "unixVer": "4.33" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
+     */
     latitude: number,
+    /**
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "unixVer": "4.33" },
+     *     "ios": { "uniVer": "√", "unixVer": "4.33" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
+     */
     longitude: number
 }
 type ChooseLocationSuccessCallback = (result: ChooseLocationSuccess) => void
 
 export interface ChooseLocationFail extends IUniError {
+    /**
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "unixVer": "4.33" },
+     *     "ios": { "uniVer": "√", "unixVer": "4.33" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
+     */
     errCode: ChooseLocationErrorCode
 }
 type ChooseLocationFailCallback = (result: ChooseLocationFail) => void
@@ -103,7 +187,6 @@ export type ChooseLocationOptions = {
      *        "unixVer": "4.41"
      *      },
      *      "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *      }
@@ -140,7 +223,6 @@ export type ChooseLocationOptions = {
      *        "unixVer": "4.41"
      *      },
      *      "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *      }
@@ -151,6 +233,10 @@ export type ChooseLocationOptions = {
     /**
      * 指示位置的名称
      * @uniPlatform {
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
      *    "app": {
      *      "android": {
      *        "uniVer": "√",
@@ -176,6 +262,10 @@ export type ChooseLocationOptions = {
     /**
      * 用户自定义参数
      * @uniPlatform {
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
      *    "app": {
      *      "android": {
      *        "uniVer": "√",
@@ -222,12 +312,10 @@ export type ChooseLocationOptions = {
      *    },
      *    "mp": {
      *      "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *      },
      *      "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *      }
@@ -259,12 +347,10 @@ export type ChooseLocationOptions = {
      *    },
      *    "mp": {
      *      "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *      },
      *      "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *      }
@@ -296,12 +382,10 @@ export type ChooseLocationOptions = {
      *    },
      *    "mp": {
      *      "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *      },
      *      "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *      }
@@ -357,9 +441,7 @@ export interface Uni {
         }
       });
      * ```
-     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/choose-location.html
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/choose-location.html
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/location/location.html#chooselocation
+     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/choose-location.html#chooselocation
      * @uniPlatform {
      *  "app": {
      *    "android": {
@@ -378,44 +460,30 @@ export interface Uni {
      *  },
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    }
      *  },
      *  "web": {

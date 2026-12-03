@@ -22,6 +22,134 @@ async function compileEntry(file: string, vapor: boolean, node: boolean) {
 }
 
 describe('Web 框架组件入口', () => {
+  test.each([
+    [false, false, true],
+    [false, true, true],
+    [true, false, undefined],
+    [true, false, false],
+    [true, false, true],
+    [true, true, true],
+  ])(
+    'X Web 按模式初始化原生事件和文档配色（Vapor=%s，Node=%s，darkmode=%s）',
+    async (vapor, node, darkmode) => {
+      const code = await compileEntry(
+        'src/framework/plugin/index.ts',
+        vapor,
+        node
+      )
+      const initApp = jest.fn()
+      const initViewPlugin = jest.fn()
+      const initServicePlugin = jest.fn()
+      const setNativeEventNormalizer = jest.fn()
+      const normalizeVaporNativeEvent = jest.fn()
+      const imports: Record<string, any> = {
+        vue: { setRealPathResolver: jest.fn(), setNativeEventNormalizer },
+        '@dcloudio/uni-core': {
+          initViewPlugin,
+          initServicePlugin,
+          normalizeVaporNativeEvent,
+        },
+        '@dcloudio/uni-vue': { initApp },
+        '../../platform': { getRealPath: jest.fn() },
+        './router': { initRouter: jest.fn() },
+      }
+      const exports: any = {}
+      const style = { colorScheme: '' }
+      new Function(
+        'require',
+        'exports',
+        '__UNI_FEATURE_PAGES__',
+        '__VAPOR__',
+        '__DEV__',
+        'document',
+        '__uniConfig',
+        ts.transpileModule(code, {
+          compilerOptions: { module: ts.ModuleKind.CommonJS },
+        }).outputText
+      )(
+        (id: string) => {
+          if (!(id in imports)) throw new Error(`意外依赖：${id}`)
+          return imports[id]
+        },
+        exports,
+        false,
+        vapor,
+        false,
+        { documentElement: { style } },
+        { darkmode }
+      )
+      const app = { config: {} }
+      exports.default.install(app)
+      expect(initApp).toHaveBeenCalledWith(app)
+      expect(initServicePlugin).toHaveBeenCalledWith(app)
+      expect(initViewPlugin).toHaveBeenCalledTimes(vapor ? 0 : 1)
+      if (vapor && !node) {
+        const resolveImageSrc = imports.vue.setRealPathResolver.mock.calls[0][0]
+        expect(resolveImageSrc('')).toBe('')
+        expect(imports['../../platform'].getRealPath).not.toHaveBeenCalled()
+        resolveImageSrc('/static/logo.png')
+        expect(imports['../../platform'].getRealPath).toHaveBeenCalledWith(
+          '/static/logo.png'
+        )
+        expect(setNativeEventNormalizer).toHaveBeenCalledWith(
+          normalizeVaporNativeEvent
+        )
+      } else {
+        expect(setNativeEventNormalizer).not.toHaveBeenCalled()
+      }
+      expect(style.colorScheme).toBe(
+        node ? '' : darkmode ? 'light dark' : 'light'
+      )
+    }
+  )
+
+  test.each([false, true])(
+    '仅 VDOM 注入 animation mixin，保留已有配置（Vapor=%s）',
+    async (vapor) => {
+      const code = await compileEntry(
+        '../uni-components/src/helpers/component.ts',
+        vapor,
+        true
+      )
+      const animation = { mounted: jest.fn() }
+      const load = jest.fn((id: string) => {
+        if (id === './animation') return { default: animation }
+        if (id === './component-vapor' || id === './component-vdom') {
+          return { defineComponent: (options: unknown) => options }
+        }
+        if (id === '@vue/shared') return {}
+        throw new Error(`意外依赖：${id}`)
+      })
+      const exports: any = {}
+      new Function(
+        'require',
+        'exports',
+        '__X__',
+        '__NODE_JS__',
+        ts.transpileModule(code, {
+          compilerOptions: { module: ts.ModuleKind.CommonJS },
+        }).outputText
+      )(load, exports, true, true)
+      const existingMixin = {}
+      for (const props of [undefined, {}, { animation: Object }]) {
+        const options = { props, mixins: [existingMixin] }
+        expect(exports.defineBuiltInComponent(options)).toBe(options)
+        expect(options.mixins).toEqual(
+          !vapor && !props?.animation
+            ? [existingMixin, animation]
+            : [existingMixin]
+        )
+      }
+      const options: any = {}
+      exports.defineBuiltInComponent(options)
+      expect(options.mixins).toEqual(vapor ? undefined : [animation])
+      const system: any = {}
+      exports.defineSystemComponent(system)
+      expect(system.mixins).toBeUndefined()
+      expect(load.mock.calls.some(([id]) => id === './animation')).toBe(!vapor)
+    }
+  )
+
   test('Vapor 窗口直接读取公开根元素，不再使用 VNode 查找', () => {
     const layout = fs.readFileSync(
       path.join(root, 'src/framework/components/layout/index-vapor.tsx'),

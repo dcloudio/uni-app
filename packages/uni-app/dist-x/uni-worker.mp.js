@@ -276,6 +276,8 @@
             const property = propertyList[i];
             propertyDescriptorMap[property] = {
                 enumerable: false,
+                configurable: true,
+                writable: true,
                 value: obj[property],
             };
         }

@@ -48,25 +48,19 @@
     disabled: false
   })
 
-  // #ifdef WEB
-  class UniCustomEvent<T> {
-    detail : T
-    constructor(type : string, detail : T) {
-      // this.type = type
-      this.detail = detail
-    }
-  }
-  // #endif
-
   class UniFormSubmitEvent extends UniCustomEvent<UniFormSubmitEventDetail> {
     constructor(value : UTSJSONObject) {
-      super('submit', { value } as UniFormSubmitEventDetail)
+      super('submit', {
+        detail: { value } as UniFormSubmitEventDetail
+      } as UniCustomEventOptions<UniFormSubmitEventDetail>)
     }
   }
 
   class UniFormResetEvent extends UniCustomEvent<UniFormResetEventDetail> {
     constructor() {
-      super('reset', {} as UniFormResetEventDetail)
+      super('reset', {
+        detail: {} as UniFormResetEventDetail
+      } as UniCustomEventOptions<UniFormResetEventDetail>)
     }
   }
 
@@ -92,7 +86,7 @@
     fields.delete(name)
   }
 
-  function submit() {
+  function submit(event?: UniPointerEvent) {
     if (props.disabled) {
       return
     }
@@ -104,7 +98,7 @@
     emit('submit', new UniFormSubmitEvent(data))
   }
 
-  function reset() {
+  function reset(event?: UniPointerEvent) {
     if (props.disabled) {
       return
     }

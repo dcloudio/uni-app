@@ -1,16 +1,31 @@
 <template>
-  <view @click="handleTap">
+  <view
+    <!-- #ifdef WEB -->
+    :tabindex="disabled ? -1 : 0"
+    @keydown="handleKeydown"
+    @keyup="handleKeyup"
+    @blur="handleBlur"
+    @mouseenter="handleMouseenter"
+    @mouseleave="handleMouseleave"
+    class="uni-label"
+    :aria-disabled="disabled"
+    <!-- #endif -->
+    @click="handleTap"
+  >
     <slot></slot>
   </view>
 </template>
 
-<script lang="uts" setup>
+<script lang="ts" setup>
+  // #ifdef WEB
+  import { createSpaceKeyHandlers, subscribeLabelTargets } from '../common.ts'
+  // #endif
   // Label that supports internal form controls (checkbox/radio/switch)
   // via provide/inject registration. Clicking the label will activate
   // the first registered control, or the one matching `for` if provided.
-  import { LABEL_KEY, findLabelTarget } from '../common.uts'
-  import { UniLabelElement } from './global.uts'
-  import { ActivatableChild, LabelContext } from '../types.uts'
+  import { LABEL_KEY, findLabelTarget } from '../common.ts'
+  import { UniLabelElement } from './global.ts'
+  import { ActivatableChild, LabelContext } from '../types.ts'
 
   interface LabelProps {
     /**
@@ -54,6 +69,10 @@
     for: ''
   })
 
+  // #ifdef WEB
+  const { handleKeydown, handleKeyup, handleBlur } = createSpaceKeyHandlers(() => props.disabled)
+  // #endif
+
   defineOptions({
     name: 'label',
     // @ts-ignore
@@ -66,6 +85,19 @@
   const children: Array<ActivatableChild> = []
 
   function register(child: ActivatableChild) {
+    // #ifdef WEB
+    // Use identity so anonymous children can also unregister reliably.
+    const index = child.id ? children.findIndex(c => c.id === child.id) : -1
+    if (index !== -1) children[index] = child
+    else children.push(child)
+    syncLabelHover()
+    return () => {
+      const index = children.indexOf(child)
+      if (index !== -1) children.splice(index, 1)
+      syncLabelHover()
+    }
+    // #endif
+    // #ifndef WEB
     // prevent duplicate by id if available
     if (child.id && child.id.length > 0) {
       const idx = children.findIndex(c => c.id === child.id)
@@ -75,6 +107,7 @@
       }
     }
     children.push(child)
+    // #endif
   }
 
   function unregister(id?: string) {
@@ -82,6 +115,9 @@
     const idx = children.findIndex(c => c.id === id)
     if (idx !== -1) {
       children.splice(idx, 1)
+      // #ifdef WEB
+      syncLabelHover()
+      // #endif
     }
   }
 
@@ -101,11 +137,54 @@
     return children[0]
   }
 
+  // #ifdef WEB
+  const hoverSource = {}
+  let mouseInside = false
+  let hoverTarget: ActivatableChild | null = null
+
+  function syncLabelHover() {
+    const next = mouseInside && !props.disabled ? findTarget() : null
+    if (next === hoverTarget) return
+    hoverTarget?.setLabelHovered?.(hoverSource, false)
+    hoverTarget = next
+    hoverTarget?.setLabelHovered?.(hoverSource, true)
+  }
+
+  function handleMouseenter() {
+    mouseInside = true
+    syncLabelHover()
+  }
+
+  function handleMouseleave() {
+    mouseInside = false
+    syncLabelHover()
+  }
+
+  watch(() => [props.for, props.disabled], syncLabelHover)
+  const unsubscribeLabelTargets = subscribeLabelTargets(syncLabelHover)
+  onBeforeUnmount(() => {
+    unsubscribeLabelTargets()
+    handleMouseleave()
+  })
+  // #endif
+
   const handleTap = (event: UniPointerEvent) => {
+    // #ifdef WEB
+    // Web 通过 DOM 祖先识别按钮：旧宿主使用 uni-button 标签，Vapor 使用同名属性，新 UVue 使用同名根类。
+    // 按钮已处理自身点击，跳过 Label 联动以免激活其他控件，同时保留业务事件冒泡。
+    // Node、Element 和 closest 仅用于 Web，App 保持原有处理流程。
+    const eventTarget = event.target as Node | null
+    const element = eventTarget?.nodeType === 1
+      ? eventTarget as Element
+      : eventTarget?.parentElement
+    if (element?.closest('uni-button, [uni-button], .uni-button')) {
+      return
+    }
+    // #endif
     const classList: string[] = event.target?.classList ? event.target.classList : []
-    if (classList.length > 0) {
-      const shouldStopPagination = classList.some((cls) => /^uni-(checkbox|radio|switch)/.test(cls))
-      if (shouldStopPagination) {
+    // 索引遍历同时兼容 App 的数组和 Web 的 DOMTokenList，避免额外转换。
+    for (let i = 0; i < classList.length; i++) {
+      if (/^uni-(checkbox|radio|switch)/.test(classList[i])) {
         return
       }
     }

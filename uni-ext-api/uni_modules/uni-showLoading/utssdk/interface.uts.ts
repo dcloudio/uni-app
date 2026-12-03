@@ -28,44 +28,30 @@ export interface ShowLoadingSuccess {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -83,6 +69,20 @@ export interface ShowLoadingSuccess {
 export type ShowLoadingFailErrorCode = 4
 
 export interface ShowLoadingFail extends IUniError {
+  /**
+   * @uniPlatform {
+   *   "app": {
+   *     "android": { "uniVer": "x", "uniUtsPlugin": "x", "unixVer": "4.61", "unixVaporVer": "5.21" },
+   *     "ios": { "uniVer": "x", "uniUtsPlugin": "x", "unixVer": "4.61", "unixUtsPlugin": "4.61", "unixVaporVer": "5.11" },
+   *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+   *   },
+   *   "mp": {
+   *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+   *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+   *   },
+   *   "web": { "uniVer": "√", "unixVer": "4.0" }
+   * }
+   */
   errCode: ShowLoadingFailErrorCode
 }
 
@@ -147,44 +147,30 @@ export type ShowLoadingOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -217,44 +203,30 @@ export type ShowLoadingOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -298,33 +270,27 @@ export type ShowLoadingOptions = {
         },
         "baidu": {
           "hostVer": "x",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "toutiao": {
           "hostVer": "x",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "lark": {
           "hostVer": "x",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "qq": {
           "hostVer": "x",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "kuaishou": {
           "hostVer": "x",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "jd": {
           "hostVer": "x",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         }
       },
       "web": {
@@ -363,44 +329,30 @@ export type ShowLoadingOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -436,44 +388,30 @@ export type ShowLoadingOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -509,44 +447,30 @@ export type ShowLoadingOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -590,44 +514,30 @@ export interface HideLoadingSuccess {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -647,6 +557,20 @@ export type HideLoadingFailErrorCode = 4
  * uni.hideLoading失败回调参数
  */
 export interface HideLoadingFail extends IUniError {
+  /**
+   * @uniPlatform {
+   *   "app": {
+   *     "android": { "uniVer": "x", "uniUtsPlugin": "x", "unixVer": "4.61", "unixVaporVer": "5.21" },
+   *     "ios": { "uniVer": "x", "uniUtsPlugin": "x", "unixVer": "4.61", "unixUtsPlugin": "4.61", "unixVaporVer": "5.11" },
+   *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+   *   },
+   *   "mp": {
+   *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+   *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+   *   },
+   *   "web": { "uniVer": "√", "unixVer": "4.0" }
+   * }
+   */
   errCode: HideLoadingFailErrorCode
 }
 
@@ -721,33 +645,27 @@ export type HideLoadingOptions = {
         },
         "baidu": {
           "hostVer": "x",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "toutiao": {
           "hostVer": "x",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "lark": {
           "hostVer": "x",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "qq": {
           "hostVer": "x",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "kuaishou": {
           "hostVer": "x",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "jd": {
           "hostVer": "x",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         }
       },
       "web": {
@@ -783,44 +701,30 @@ export type HideLoadingOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -856,44 +760,30 @@ export type HideLoadingOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -929,44 +819,30 @@ export type HideLoadingOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -994,9 +870,7 @@ export interface Uni {
    * @remark
    * - showLoading 和 showToast 同时只能显示一个
    * - showToast 应与 hideToast 配对使用
-   * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/ui/prompt.html#showloading
-   * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/loading.html
-   * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/loading.html
+   * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/loading.html#showloading
    * @uniPlatform
     {
       "app": {
@@ -1021,44 +895,30 @@ export interface Uni {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -1081,9 +941,7 @@ export interface Uni {
       uni.hideLoading();
     }, 2000);
     ```
-   * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/ui/prompt.html#hideloading
-   * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/loading.html#hideloadinghttps://doc.dcloud.net.cn/uni-app-x/api/loading.html
-   * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/loading.html#hideloadinghttps://doc.dcloud.net.cn/uni-app-x/api/loading.html
+   * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/loading.html#hideloading
    * @uniPlatform
     {
       "app": {
@@ -1108,44 +966,30 @@ export interface Uni {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {

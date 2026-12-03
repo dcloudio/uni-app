@@ -2,16 +2,54 @@
   <text
     v-if="!hasDefaultSlot"
     class="uni-checkbox-view uni-checkbox-icon"
-    :class="disabled ? 'uni-checkbox-disabled' : [isChecked ? checkboxActiveClass : checkboxClass, iconClass]"
+    :class="classes(
+      [isChecked, 'uni-checkbox-active'],
+      [disabled, 'uni-checkbox-disabled'],
+      [isLabelHovered, 'uni-checkbox-hover'],
+      [!disabled && isChecked, checkboxActiveClass],
+      [!disabled && !isChecked, checkboxClass],
+      [!disabled, iconClass]
+    )"
+    :style="activeStyle"
+    <!-- #ifdef WEB -->
+    :tabindex="disabled ? -1 : 0"
+    @keydown="handleKeydown"
+    @keyup="handleKeyup"
+    @blur="handleBlur"
+    role="checkbox"
+    :aria-checked="isChecked"
+    :aria-disabled="disabled"
+    <!-- #endif -->
     @click.stop="handleTap"
   >
     {{ isChecked ? fontUnicode : '' }}
   </text>
-  <view v-else class="uni-checkbox" @click.stop="handleTap">
+  <view v-else class="uni-checkbox"
+    <!-- #ifdef WEB -->
+    :tabindex="disabled ? -1 : 0"
+    @keydown="handleKeydown"
+    @keyup="handleKeyup"
+    @blur="handleBlur"
+    role="checkbox"
+    :aria-checked="isChecked"
+    :aria-disabled="disabled"
+    <!-- #endif -->
+    @click.stop="handleTap"
+  >
     <text
       class="uni-checkbox-view uni-checkbox-icon"
-      :class="disabled ? 'uni-checkbox-disabled' : [isChecked ? checkboxActiveClass : checkboxClass, iconClass]"
-    >{{ isChecked ? fontUnicode : '' }}</text>
+      :class="classes(
+        [isChecked, 'uni-checkbox-active'],
+        [disabled, 'uni-checkbox-disabled'],
+        [isLabelHovered, 'uni-checkbox-hover'],
+        [!disabled && isChecked, checkboxActiveClass],
+        [!disabled && !isChecked, checkboxClass],
+        [!disabled, iconClass]
+      )"
+      :style="activeStyle"
+    >
+      {{ isChecked ? fontUnicode : '' }}
+    </text>
     <text v-if="isStringSlot">
       <slot></slot>
     </text>
@@ -19,12 +57,32 @@
   </view>
 </template>
 
-<script lang="uts" setup>
-  import { CHECKBOX_GROUP_KEY, FORM_KEY, LABEL_KEY, dispatchLabelClick, registerLabelTarget, toStringOrEmpty } from '../common.uts'
-  import { UniCheckboxElement } from './global.uts'
-  import { ActivatableChild, LabelContext, CheckboxGroupContext } from '../types.uts'
+<script lang="ts" setup>
+  // #ifdef WEB
+  import { createSpaceKeyHandlers, createLabelHoverState } from '../common.ts'
+  // #endif
+  import { CHECKBOX_GROUP_KEY, FORM_KEY, LABEL_KEY, dispatchLabelClick, registerLabelTarget, classes, toStringOrEmpty } from '../common.ts'
+  import { UniCheckboxElement } from './global.ts'
+  import { ActivatableChild, LabelContext, CheckboxGroupContext } from '../types.ts'
 
   interface CheckboxProps {
+    /**
+     * checkbox 的颜色，同css的color
+     * @uniPlatform {
+       "app": {
+         "ios": {
+           "unixVaporVer": "5.34"
+         },
+         "android": {
+           "unixVaporVer": "5.34"
+         },
+         "harmony": {
+           "unixVaporVer": "5.34"
+         }
+       }
+     }
+     */
+    color?: string;
     /**
      * 是否禁用
      * @uniPlatform {
@@ -179,6 +237,7 @@
   }
 
   const props = withDefaults(defineProps<CheckboxProps>(), {
+    color: '',
     disabled: false,
     checked: false,
     value: '',
@@ -186,6 +245,15 @@
     checkboxClass: '',
     checkboxActiveClass: ''
   })
+
+  // #ifdef WEB
+  const { handleKeydown, handleKeyup, handleBlur } = createSpaceKeyHandlers(() => props.disabled)
+  const { isLabelHovered, setLabelHovered } = createLabelHoverState()
+  let unregisterLabelChild: (() => void) | null = null
+  // #endif
+  // #ifndef WEB
+  const isLabelHovered = false
+  // #endif
 
   defineOptions({
     name: 'checkbox',
@@ -205,12 +273,20 @@
 
   const proxy = getCurrentInstance()?.proxy
 
-  const isChecked = ref(props.checked)
+  const group = inject<CheckboxGroupContext | null>(CHECKBOX_GROUP_KEY, null)
+  const localChecked = ref(props.checked)
+  const isChecked = computed(() => group?.modelChecked(toStringOrEmpty(props.value)) ?? localChecked.value)
+
+  const activeStyle = computed(() => {
+    if (isChecked.value && !props.disabled && props.color) {
+      return { color: props.color }
+    }
+    return {}
+  })
 
   // TODO 需编译器修复
   const fontUnicode = '\ueA08'
 
-  const group = inject<CheckboxGroupContext | null>(CHECKBOX_GROUP_KEY, null)
   const labelCtx = inject<LabelContext | null>(LABEL_KEY, null)
   let unregisterLabelTarget: (() => void) | null = null
 
@@ -218,14 +294,14 @@
     if (isChecked.value == checked) {
       return
     }
-    isChecked.value = checked
+    localChecked.value = checked
     if (syncGroup && group != null) {
       group.toggle(toStringOrEmpty(props.value), checked, false)
     }
   }
 
   watch(() => props.checked, (value : boolean) => {
-    setChecked(value, true)
+    if (group?.modelChecked(toStringOrEmpty(props.value)) === undefined) setChecked(value, true)
   })
 
   onMounted(() => {
@@ -235,22 +311,34 @@
       const current = group.isChecked(value)
       // if group has no opinion yet, fall back to prop
       const initial = current ? true : props.checked
-      isChecked.value = initial
-      group.register(value, isChecked.value, (checked: boolean) => {
-        setChecked(checked, false)
+      localChecked.value = initial
+      const setLocalChecked = (checked: boolean) => { localChecked.value = checked }
+      group.register(value, initial, setLocalChecked)
+      watch(() => props.value, (next, previous) => {
+        group.register(toStringOrEmpty(next), localChecked.value, setLocalChecked, toStringOrEmpty(previous))
       })
     }
     // Register with enclosing label if any
     const target: ActivatableChild = {
-      id: id || toStringOrEmpty(props.value),
-      activate: (event: UniPointerEvent) => {
-        const element = proxy?.$el
-        if (element != null) dispatchLabelClick(element, event)
-      },
-      getDisabled: () => props.disabled
+        id: id || toStringOrEmpty(props.value),
+        activate: (event: UniPointerEvent) => {
+          const element = proxy?.$el
+          if (element != null) {
+            dispatchLabelClick(element, event)
+          }
+        },
+        // #ifdef WEB
+        setLabelHovered,
+        // #endif
+        getDisabled: () => props.disabled
     }
     if (labelCtx != null) {
+      // #ifdef WEB
+      unregisterLabelChild = labelCtx.register(target)
+      // #endif
+      // #ifndef WEB
       labelCtx.register(target)
+      // #endif
     }
     if (id != null && id.length > 0) {
       unregisterLabelTarget = registerLabelTarget(id, target)
@@ -261,9 +349,15 @@
     if (group != null) {
       group.unregister(toStringOrEmpty(props.value))
     }
+    // #ifdef WEB
+    unregisterLabelChild?.()
+    unregisterLabelChild = null
+    // #endif
+    // #ifndef WEB
     if (labelCtx != null) {
       labelCtx.unregister(id || toStringOrEmpty(props.value))
     }
+    // #endif
     unregisterLabelTarget?.()
     unregisterLabelTarget = null
   })
@@ -272,9 +366,10 @@
     if (props.disabled) {
       return
     }
-    isChecked.value = !isChecked.value
+    const checked = !isChecked.value
+    localChecked.value = checked
     if (group != null) {
-      group.toggle(toStringOrEmpty(props.value), isChecked.value, true)
+      group.toggle(toStringOrEmpty(props.value), checked, true)
     }
   }
 
@@ -300,6 +395,10 @@
     border: 1px solid #d1d1d1;
     background-color: #ffffff;
     border-radius: 3px;
+    /* #ifdef WEB */
+    /* Web 蒸汽模式下 text 的 display 默认为 block，需设为 flex 使图标居中。 */
+    display: flex;
+    /* #endif */
     align-items: center;
     justify-content: center;
     margin-right: 5px;
@@ -315,6 +414,24 @@
     font-family: uni-icon;
   }
 
+  /* #ifdef WEB */
+  @media (hover: hover) {
+    .uni-checkbox-view:not(.uni-checkbox-disabled):not(.uni-checkbox-active):hover,
+    .uni-checkbox:hover > .uni-checkbox-view:not(.uni-checkbox-disabled):not(.uni-checkbox-active),
+    .uni-checkbox-view.uni-checkbox-hover:not(.uni-checkbox-disabled):not(.uni-checkbox-active) {
+      border-color: #007aff;
+    }
+  }
+
+  @media (hover: hover) and (prefers-color-scheme: dark) {
+    .uni-checkbox-view:not(.uni-checkbox-disabled):not(.uni-checkbox-active):hover,
+    .uni-checkbox:hover > .uni-checkbox-view:not(.uni-checkbox-disabled):not(.uni-checkbox-active),
+    .uni-checkbox-view.uni-checkbox-hover:not(.uni-checkbox-disabled):not(.uni-checkbox-active) {
+      border-color: #409cff;
+    }
+  }
+  /* #endif */
+
   .uni-checkbox-disabled {
     background-color: #e1e1e1;
     border-color: #d1d1d1;
@@ -322,6 +439,10 @@
   }
 
   @media (prefers-color-scheme: dark) {
+    .uni-checkbox-icon {
+      color: #409cff;
+    }
+
     .uni-checkbox-view,
     .uni-checkbox-disabled {
       background-color: #2c2c2c;

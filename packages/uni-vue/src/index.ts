@@ -28,7 +28,11 @@ export function initApp(app: App) {
   // - 部分平台（目前主要是小程序）开发阶段 uni-console 会调用 uni.onError 注册监听
   appConfig.errorHandler = invokeCreateErrorHandler(app, createErrorHandler)
 
+  //#if !_X_VAPOR_ || _NODE_JS_
+  // Web Vapor 客户端不合并 Options API/mixin，页面生命周期由独立入口初始化。
+  // 服务端仍保留标准渲染流程所需的合并策略。
   initOptionMergeStrategies(appConfig.optionMergeStrategies)
+  //#endif
 
   const globalProperties = appConfig.globalProperties
   if (__PLATFORM__ === 'h5') {
@@ -38,6 +42,9 @@ export function initApp(app: App) {
   } else {
     uniIdMixin(globalProperties)
   }
+  //#if !_X_VAPOR_ || _NODE_JS_
+  // Web Vapor 客户端不提供 $set，$callMethod 由运行时的实例属性表提供。
+  // 构建框架时直接排除注入，避免保留项目阶段无法裁剪的旧实现。
   if (__VUE_OPTIONS_API__) {
     globalProperties.$set = set
     //#if !_X_VAPOR_
@@ -45,6 +52,7 @@ export function initApp(app: App) {
     //#endif
     globalProperties.$callMethod = $callMethod
   }
+  //#endif
   //#if _X_VAPOR_ && !_NODE_JS_
   // Vapor 页面在模板创建前触发初始化，不依赖全局属性注入或 Options API 开关。
   setUniPageHooksInitializer(initVaporPageHooks)

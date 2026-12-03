@@ -76,6 +76,7 @@ function rewriteVaporTag(selector: selectorParser.Tag) {
   if (tag === 'text') host = 'span'
   else if (tag === 'image') host = 'img'
   else if (tag === 'canvas') host = 'canvas'
+  else if (tag === 'web-view') host = 'iframe'
   // Button、Navigator 会使用 View 或 Text 根，切换分支后仍须匹配。
   else if (tag === 'button' || tag === 'navigator') host = ':is(div,span)'
 
@@ -113,7 +114,9 @@ function walkRules(options: TransformOptions) {
     rule.selector = selectorParser((selectors) =>
       selectors.walk((selector) => transform(selector, state, options))
     ).processSync(rule.selector)
-    state.body && createBodyRule(rule)
+    if (state.body && !options.vapor) {
+      createBodyRule(rule)
+    }
   }
 }
 

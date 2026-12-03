@@ -1,8 +1,8 @@
-import { getGlobal, UTS as UTS$1, UTSJSONObject, UTSValueIterable, UniError as UniError$1, getUniElementPage, initVaporDataset, once, UNI_STORAGE_LOCALE, I18N_JSON_DELIMITERS, Emitter, passive, resolveComponentInstance, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, removeLeadingSlash, ON_SHOW, ON_HIDE, resolveOwnerVm, resolveOwnerEl, ON_WXS_INVOKE_CALL_METHOD, ON_RESIZE, ON_APP_ENTER_FOREGROUND, ON_APP_ENTER_BACKGROUND, ON_PAGE_SCROLL, ON_REACH_BOTTOM, EventChannel, LINEFEED, parseQuery, NAVBAR_HEIGHT, ON_ERROR, callOptions, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, getLen, getCustomDataset, createUniDOMStringMap, parseUrl, stringifyQuery as stringifyQuery$1, decodedQuery, ON_THEME_CHANGE, ON_REACH_BOTTOM_DISTANCE, normalizeTitleColor, setUniElementPage, ON_UNLOAD, SCHEME_RE, DATA_RE, addFont, ON_NAVIGATION_BAR_CHANGE, RESPONSIVE_MIN_WIDTH, debounce, WEB_INVOKE_APPSERVICE, ON_WEB_INVOKE_APP_SERVICE, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_PULL_DOWN_REFRESH, PRIMARY_COLOR, ON_LOAD, ON_READY, isUniLifecycleHook, UniLifecycleHooks, invokeCreateErrorHandler, invokeCreateVueAppHook, ON_HOST_THEME_CHANGE, OFF_HOST_THEME_CHANGE, OFF_THEME_CHANGE, updateElementStyle, scrollTo, onCreateVueApp } from "@dcloudio/uni-shared";
+import { getGlobal, UTS as UTS$1, UTSJSONObject, UTSValueIterable, UniError as UniError$1, getUniElementPage, initVaporDataset, once, UNI_STORAGE_LOCALE, I18N_JSON_DELIMITERS, Emitter, passive, resolveComponentInstance, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, removeLeadingSlash, ON_SHOW, ON_HIDE, ON_RESIZE, ON_APP_ENTER_FOREGROUND, ON_APP_ENTER_BACKGROUND, ON_PAGE_SCROLL, ON_REACH_BOTTOM, EventChannel, LINEFEED, parseQuery, NAVBAR_HEIGHT, ON_ERROR, callOptions, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, getLen, getCustomDataset, createUniDOMStringMap, parseUrl, decodedQuery, stringifyQuery as stringifyQuery$1, ON_THEME_CHANGE, ON_REACH_BOTTOM_DISTANCE, normalizeTitleColor, setUniElementPage, ON_UNLOAD, SCHEME_RE, DATA_RE, addFont, ON_NAVIGATION_BAR_CHANGE, RESPONSIVE_MIN_WIDTH, debounce, WEB_INVOKE_APPSERVICE, ON_WEB_INVOKE_APP_SERVICE, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_PULL_DOWN_REFRESH, PRIMARY_COLOR, ON_LOAD, ON_READY, isUniLifecycleHook, invokeCreateErrorHandler, invokeCreateVueAppHook, ON_HOST_THEME_CHANGE, OFF_HOST_THEME_CHANGE, OFF_THEME_CHANGE, updateElementStyle, onCreateVueApp } from "@dcloudio/uni-shared";
 import { UTS as UTS2, UTSJSONObject as UTSJSONObject2, UTSValueIterable as UTSValueIterable2, UniError as UniError2, onCreateVueApp as onCreateVueApp2 } from "@dcloudio/uni-shared";
 import * as Vue from "vue";
-import { defineVaporComponent, createPlainElement, template, ref, watch, withModifiers, setAttr, getCurrentInstance, warn, unref, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, Fragment, EffectScope, createTemplateRefSetter, child, next, renderEffect, setDynamicProps, applyVShow, txt, setInsertionState, createIf, on as on$1, setBlockKey, setValue as setValue$1, setProp, setClass, setStyle, onActivated, setClassName, shallowRef, watchEffect, provide, injectHook, isReactive, markRaw, querySelectorInComponent, querySelectorAllInComponent, createFor, setText, toDisplayString, withComponentId, createDynamicComponent, setStaticTemplateRef, createComponent as createComponent$1, VaporKeepAlive, extend as extend$1, onServerPrefetch, initUniPageHooks, onBeforeActivate, onBeforeDeactivate, onUnmounted, initUniElementType, initUniElement, setHtml, createSlot, toRaw, createKeyedFragment, createTextNode, remove as remove$1, effectScope, insert, syncSelectValue, setHover, createComponentWithFallback, useAttrs as useAttrs$1, useSlots, getBlockFirstNode, isInSSRComponentSetup, normalizeUniText, queuePostFlushCb, logError, setUniPageHooksInitializer, setRealPathResolver, setNativeEventNormalizer, createVaporApp, VaporTransition, nthChild, withImageEventDetail, setImageMode, setImageSrc } from "vue";
-import { capitalize, camelize, isArray, isString, extend, remove, stringifyStyle, parseStringStyle, isPlainObject, isFunction, hyphenate, hasOwn, isObject, toRawType, makeMap as makeMap$1, isPromise, invokeArrayFns as invokeArrayFns$1, EMPTY_OBJ, Namespaces } from "@vue/shared";
+import { defineVaporComponent, createPlainElement, initUniElement, template, withModifiers, setAttr, getCurrentInstance, warn, unref, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, Fragment, EffectScope, createTemplateRefSetter, child, applyVShow, txt, renderEffect, setDynamicProps, setInsertionState, createIf, on as on$1, setBlockKey, setValue as setValue$1, setProp, setStyle, onActivated, next, setClassName, shallowRef, watchEffect, provide, injectHook, isReactive, onBeforeDeactivate, markRaw, onScopeDispose, querySelectorInComponent, querySelectorAllInComponent, createFor, setClass, extend as extend$1, VaporKeepAlive, createDynamicComponent, setText, toDisplayString, onServerPrefetch, initUniPageHooks, onBeforeActivate, createComponent as createComponent$1, setHtml, onUnmounted, toRaw, createKeyedFragment, createTextNode, remove as remove$1, effectScope, insert, syncSelectValue, onDeactivated, initUniElementType, setHover, withComponentId, createComponentWithFallback, createSlot, setStaticTemplateRef, useAttrs as useAttrs$1, useSlots, normalizeUniText, getBlockFirstNode, isInSSRComponentSetup, queuePostFlushCb, logError, setUniPageHooksInitializer, setRealPathResolver, setNativeEventNormalizer, createVaporApp, VaporTransition, nthChild, setTextMaxLines, withImageEventDetail, setImageMode, setImageSrc } from "vue";
+import { capitalize, camelize, isArray, isString, extend, remove, isPlainObject, isFunction, hyphenate, hasOwn, isObject, toRawType, makeMap as makeMap$1, isPromise, invokeArrayFns as invokeArrayFns$1, EMPTY_OBJ, Namespaces } from "@vue/shared";
 import { useRoute, isNavigationFailure, VaporRouterView, useRouter, createRouter, createWebHistory, createWebHashHistory } from "vue-router";
 import { initVueI18n, isI18nStr, LOCALE_EN, LOCALE_ES, LOCALE_FR, LOCALE_ZH_HANS, LOCALE_ZH_HANT } from "@dcloudio/uni-i18n";
 const realGlobal = getGlobal();
@@ -27,125 +27,10 @@ function createUnsupportedRender$1(name) {
   element.textContent = name + " is unsupported";
   return element;
 }
-function converPx(value) {
-  if (/^-?\d+[ur]px$/i.test(value)) {
-    return value.replace(/(^-?\d+)[ur]px$/i, (text2, num) => {
-      return `${uni.upx2px(parseFloat(num))}px`;
-    });
-  } else if (/^-?[\d\.]+$/.test(value)) {
-    return `${value}px`;
-  }
-  return value || "";
-}
-function converType(type) {
-  return type.replace(/[A-Z]/g, (text2) => {
-    return `-${text2.toLowerCase()}`;
-  }).replace("webkit", "-webkit");
-}
-function getStyle(action) {
-  const animateTypes1 = [
-    "matrix",
-    "matrix3d",
-    "scale",
-    "scale3d",
-    "rotate3d",
-    "skew",
-    "translate",
-    "translate3d"
-  ];
-  const animateTypes2 = [
-    "scaleX",
-    "scaleY",
-    "scaleZ",
-    "rotate",
-    "rotateX",
-    "rotateY",
-    "rotateZ",
-    "skewX",
-    "skewY",
-    "translateX",
-    "translateY",
-    "translateZ"
-  ];
-  const animateTypes3 = ["opacity", "background-color"];
-  const animateTypes4 = ["width", "height", "left", "right", "top", "bottom"];
-  const animates = action.animates;
-  const option = action.option;
-  const transition = option.transition;
-  const style = {};
-  const transform = [];
-  animates.forEach((animate) => {
-    let type = animate.type;
-    let args = [...animate.args];
-    if (animateTypes1.concat(animateTypes2).includes(type)) {
-      if (type.startsWith("rotate") || type.startsWith("skew")) {
-        args = args.map((value) => parseFloat(value) + "deg");
-      } else if (type.startsWith("translate")) {
-        args = args.map(converPx);
-      }
-      if (animateTypes2.indexOf(type) >= 0) {
-        args.length = 1;
-      }
-      transform.push(`${type}(${args.join(",")})`);
-    } else if (animateTypes3.concat(animateTypes4).includes(args[0])) {
-      type = args[0];
-      const value = args[1];
-      style[type] = animateTypes4.includes(type) ? converPx(value) : value;
-    }
-  });
-  style.transform = style.webkitTransform = transform.join(" ");
-  style.transition = style.webkitTransition = Object.keys(style).map(
-    (type) => `${converType(type)} ${transition.duration}ms ${transition.timingFunction} ${transition.delay}ms`
-  ).join(",");
-  style.transformOrigin = style.webkitTransformOrigin = option.transformOrigin;
-  return style;
-}
-function startAnimation(context) {
-  const animation2 = context.animation;
-  if (!animation2 || !animation2.actions || !animation2.actions.length) {
-    return;
-  }
-  let index2 = 0;
-  const actions = animation2.actions;
-  const length = animation2.actions.length;
-  function animate() {
-    const action = actions[index2];
-    const transition = action.option.transition;
-    const style = getStyle(action);
-    Object.keys(style).forEach((key) => {
-      context.$el.style[key] = style[key];
-    });
-    index2 += 1;
-    if (index2 < length) {
-      setTimeout(animate, transition.duration + transition.delay);
-    }
-  }
-  setTimeout(() => {
-    animate();
-  }, 0);
-}
-const animation = {
-  props: ["animation"],
-  watch: {
-    animation: {
-      deep: true,
-      handler() {
-        startAnimation(this);
-      }
-    }
-  },
-  mounted() {
-    startAnimation(this);
-  }
-};
 const defineRuntimeComponent = defineComponent;
 const createUnsupportedRender = createUnsupportedRender$1;
 const defineBuiltInComponent = (options) => {
   options.__reserved = true;
-  const { props: props2, mixins } = options;
-  if (!props2 || !props2.animation) {
-    (mixins || (options.mixins = [])).push(animation);
-  }
   return defineSystemComponent(options);
 };
 const defineSystemComponent = (options) => {
@@ -194,18 +79,20 @@ let UniElement$1 = class UniElement extends HTMLElement {
   }
 };
 const UniElement2 = UniElement$1;
-const _UniCanvasElement = class _UniCanvasElement extends UniElement2 {
+class UniCanvasElement extends UniElement2 {
   static [Symbol.hasInstance](value) {
     const el = value;
-    return this === _UniCanvasElement && (el == null ? void 0 : el.nodeType) === 1 && el.localName === "canvas" && el.hasAttribute("uni-canvas") || Function.prototype[Symbol.hasInstance].call(this, value);
+    return this === UniCanvasElement && (el == null ? void 0 : el.nodeType) === 1 && el.localName === "canvas" && el.hasAttribute("uni-canvas") || Function.prototype[Symbol.hasInstance].call(this, value);
   }
-};
-_UniCanvasElement.__uniElement = {};
-let UniCanvasElement = _UniCanvasElement;
+  static get __uniElement() {
+    return {};
+  }
+}
+const uniTagName$c = { value: "CANVAS" };
 function initCanvasElement(root) {
+  initUniElement(root, uniTagName$c);
   const canvas = root;
   Object.defineProperties(root, {
-    uniTagName: { value: "CANVAS" },
     // 方法只绑定一次，保留原生参数、返回值和异常行为。
     getContext: { value: canvas.getContext.bind(canvas) },
     toBlob: { value: canvas.toBlob.bind(canvas) },
@@ -218,7 +105,7 @@ const canvasProps = {
     default: false
   }
 };
-const _t0$g = template("<canvas uni-canvas class=uni-canvas-canvas>", 3);
+const _t0$j = template("<canvas uni-canvas class=uni-canvas-canvas>", 3);
 const indexVapor$8 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Canvas",
   props: canvasProps,
@@ -228,95 +115,13 @@ const indexVapor$8 = /* @__PURE__ */ defineBuiltInComponent({
   },
   setup() {
     const root = (() => {
-      const _n0 = _t0$g();
+      const _n0 = _t0$j();
       return _n0;
     })();
     initCanvasElement(root);
     return root;
   }
 });
-const selectionProperty = "--uni-selection-background-color";
-const selectionAttribute = "data-uni-selection";
-const probeBackgroundProperty = "--uni-selection-probe-background-color";
-const fieldSelectionProps = {
-  selectionClass: {
-    type: String,
-    default: ""
-  }
-};
-const fieldSelectionProbeStyle = "display: none !important;";
-function clearSelection(field) {
-  field.style.removeProperty(selectionProperty);
-  field.removeAttribute(selectionAttribute);
-}
-function resolveSelectionColor(probe) {
-  const color = getComputedStyle(probe).backgroundColor;
-  if (color === "transparent" || color.replace(/\s/g, "") === "rgba(0,0,0,0)") {
-    probe.style.setProperty(probeBackgroundProperty, "#000000");
-    try {
-      return getComputedStyle(probe).backgroundColor === color ? color : "";
-    } finally {
-      probe.style.removeProperty(probeBackgroundProperty);
-    }
-  }
-  return color;
-}
-function updateSelection(field, color) {
-  if (!color) {
-    clearSelection(field);
-    return;
-  }
-  if (field.style.getPropertyValue(selectionProperty) !== color) {
-    field.style.setProperty(selectionProperty, color);
-  }
-  if (!field.hasAttribute(selectionAttribute)) {
-    field.setAttribute(selectionAttribute, "");
-  }
-}
-function observeSelection(probe, field) {
-  let refreshFrame = null;
-  function refreshSelection() {
-    refreshFrame = null;
-    if (!field.isConnected || field.ownerDocument.activeElement !== field) {
-      return;
-    }
-    updateSelection(field, resolveSelectionColor(probe));
-    refreshFrame = requestAnimationFrame(refreshSelection);
-  }
-  function startRefresh() {
-    if (refreshFrame === null) {
-      refreshSelection();
-    }
-  }
-  function stopRefresh() {
-    if (refreshFrame !== null) {
-      cancelAnimationFrame(refreshFrame);
-      refreshFrame = null;
-    }
-  }
-  field.addEventListener("focus", startRefresh);
-  field.addEventListener("blur", stopRefresh);
-  startRefresh();
-  return () => {
-    field.removeEventListener("focus", startRefresh);
-    field.removeEventListener("blur", stopRefresh);
-    stopRefresh();
-    clearSelection(field);
-  };
-}
-function useFieldSelection(props2, fieldRef) {
-  const selectionRef = ref(null);
-  watch(
-    [() => props2.selectionClass, fieldRef, selectionRef],
-    ([className, field, probe], _, onCleanup) => {
-      if (className && field && probe) {
-        onCleanup(observeSelection(probe, field));
-      }
-    },
-    { immediate: true, flush: "post" }
-  );
-  return selectionRef;
-}
 const nativeHasInstance = Function.prototype[Symbol.hasInstance];
 function isUniNativeElement(value, tag, marker) {
   const el = value;
@@ -368,6 +173,9 @@ function installWebVaporElements(realm) {
             case "canvas":
               marker = "uni-canvas";
               break;
+            case "iframe":
+              marker = "uni-web-view";
+              break;
           }
           if (marker && el.hasAttribute(marker))
             return true;
@@ -406,7 +214,8 @@ function installWebVaporElements(realm) {
     [hosts.HTMLDivElement, "uni-view", "VIEW"],
     [hosts.HTMLSpanElement, "uni-text", "TEXT"],
     [hosts.HTMLImageElement, "uni-image", "IMAGE"],
-    [hosts.HTMLCanvasElement, "uni-canvas", "CANVAS"]
+    [hosts.HTMLCanvasElement, "uni-canvas", "CANVAS"],
+    [hosts.HTMLIFrameElement, "uni-web-view", "WEB-VIEW"]
   ]) {
     const prototype = Host.prototype;
     if (!("uniTagName" in prototype)) {
@@ -429,9 +238,9 @@ function installWebVaporElements(realm) {
   }
   initVaporDataset(realm);
 }
-const _UniInputElement = class _UniInputElement extends UniViewElement {
+class UniInputElement extends UniViewElement {
   static [Symbol.hasInstance](value) {
-    return this === _UniInputElement && value instanceof UniViewElement && value.hasAttribute("uni-input") || Function.prototype[Symbol.hasInstance].call(this, value);
+    return this === UniInputElement && value instanceof UniViewElement && value.hasAttribute("uni-input") || Function.prototype[Symbol.hasInstance].call(this, value);
   }
   focus(options) {
     var _a;
@@ -443,15 +252,17 @@ const _UniInputElement = class _UniInputElement extends UniViewElement {
   set value(value) {
     this.querySelector("input").value = value;
   }
-};
-_UniInputElement.__uniElement = {};
-let UniInputElement = _UniInputElement;
-const descriptors$1 = {
-  uniTagName: { value: "INPUT" },
+  static get __uniElement() {
+    return {};
+  }
+}
+const uniTagName$b = { value: "INPUT" };
+const descriptors$1 = /* @__PURE__ */ (() => ({
   focus: Object.getOwnPropertyDescriptor(UniInputElement.prototype, "focus"),
   value: Object.getOwnPropertyDescriptor(UniInputElement.prototype, "value")
-};
+}))();
 function initInputElement(root) {
+  initUniElement(root, uniTagName$b);
   Object.defineProperties(root, descriptors$1);
 }
 const isEnableLocale = /* @__PURE__ */ once(
@@ -1011,7 +822,7 @@ const ViewJSBridge = /* @__PURE__ */ extend(
 );
 const LONGPRESS_TIMEOUT = 350;
 const LONGPRESS_THRESHOLD = 10;
-const passiveOptions$3 = /* @__PURE__ */ passive(true);
+const passiveOptions$2 = /* @__PURE__ */ passive(true);
 let longPressTimer;
 function clearLongPressTimer() {
   if (longPressTimer) {
@@ -1055,10 +866,10 @@ function touchmove(evt) {
   }
 }
 function initLongPress() {
-  window.addEventListener("touchstart", touchstart, passiveOptions$3);
-  window.addEventListener("touchmove", touchmove, passiveOptions$3);
-  window.addEventListener("touchend", clearLongPressTimer, passiveOptions$3);
-  window.addEventListener("touchcancel", clearLongPressTimer, passiveOptions$3);
+  window.addEventListener("touchstart", touchstart, passiveOptions$2);
+  window.addEventListener("touchmove", touchmove, passiveOptions$2);
+  window.addEventListener("touchend", clearLongPressTimer, passiveOptions$2);
+  window.addEventListener("touchcancel", clearLongPressTimer, passiveOptions$2);
 }
 function checkValue$1(value, defaultValue) {
   const newValue = Number(value);
@@ -1413,22 +1224,23 @@ const createSvgIconVNode = createSvgIcon;
 const ICON_PATH_CANCEL = "M20.928 10.176l-4.928 4.928-4.928-4.928-0.896 0.896 4.928 4.928-4.928 4.928 0.896 0.896 4.928-4.928 4.928 4.928 0.896-0.896-4.928-4.928 4.928-4.928-0.896-0.896zM16 2.080q-3.776 0-7.040 1.888-3.136 1.856-4.992 4.992-1.888 3.264-1.888 7.040t1.888 7.040q1.856 3.136 4.992 4.992 3.264 1.888 7.040 1.888t7.040-1.888q3.136-1.856 4.992-4.992 1.888-3.264 1.888-7.040t-1.888-7.040q-1.856-3.136-4.992-4.992-3.264-1.888-7.040-1.888zM16 28.64q-3.424 0-6.4-1.728-2.848-1.664-4.512-4.512-1.728-2.976-1.728-6.4t1.728-6.4q1.664-2.848 4.512-4.512 2.976-1.728 6.4-1.728t6.4 1.728q2.848 1.664 4.512 4.512 1.728 2.976 1.728 6.4t-1.728 6.4q-1.664 2.848-4.512 4.512-2.976 1.728-6.4 1.728z";
 const ICON_PATH_CLEAR = "M16 0q-4.352 0-8.064 2.176-3.616 2.144-5.76 5.76-2.176 3.712-2.176 8.064t2.176 8.064q2.144 3.616 5.76 5.76 3.712 2.176 8.064 2.176t8.064-2.176q3.616-2.144 5.76-5.76 2.176-3.712 2.176-8.064t-2.176-8.064q-2.144-3.616-5.76-5.76-3.712-2.176-8.064-2.176zM22.688 21.408q0.32 0.32 0.304 0.752t-0.336 0.736-0.752 0.304-0.752-0.32l-5.184-5.376-5.376 5.184q-0.32 0.32-0.752 0.304t-0.736-0.336-0.304-0.752 0.32-0.752l5.376-5.184-5.184-5.376q-0.32-0.32-0.304-0.752t0.336-0.752 0.752-0.304 0.752 0.336l5.184 5.376 5.376-5.184q0.32-0.32 0.752-0.304t0.752 0.336 0.304 0.752-0.336 0.752l-5.376 5.184 5.184 5.376z";
 const ICON_PATH_DOWNLOAD = "M15.808 1.696q-3.776 0-7.072 1.984-3.2 1.888-5.088 5.152-1.952 3.392-1.952 7.36 0 3.776 1.952 7.072 1.888 3.2 5.088 5.088 3.296 1.952 7.072 1.952 3.968 0 7.36-1.952 3.264-1.888 5.152-5.088 1.984-3.296 1.984-7.072 0-4-1.984-7.36-1.888-3.264-5.152-5.152-3.36-1.984-7.36-1.984zM20.864 18.592l-3.776 4.928q-0.448 0.576-1.088 0.576t-1.088-0.576l-3.776-4.928q-0.448-0.576-0.24-0.992t0.944-0.416h2.976v-8.928q0-0.256 0.176-0.432t0.4-0.176h1.216q0.224 0 0.4 0.176t0.176 0.432v8.928h2.976q0.736 0 0.944 0.416t-0.24 0.992z";
-const ICON_PATH_INFO = "M15.808 0.128q-4.224 0-7.872 2.176-3.552 2.112-5.632 5.728-2.176 3.776-2.176 8.16 0 4.224 2.176 7.872 2.080 3.552 5.632 5.632 3.648 2.176 7.872 2.176 4.384 0 8.16-2.176 3.616-2.080 5.728-5.632 2.176-3.648 2.176-7.872 0-4.416-2.176-8.16-2.112-3.616-5.728-5.728-3.744-2.176-8.16-2.176zM16.864 23.776q0 0.064-0.064 0.064h-1.568q-0.096 0-0.096-0.064l-0.256-11.328q0-0.064 0.064-0.064h2.112q0.096 0 0.064 0.064l-0.256 11.328zM16 10.88q-0.576 0-0.976-0.4t-0.4-0.96 0.4-0.96 0.976-0.4 0.976 0.4 0.4 0.96-0.4 0.96-0.976 0.4z";
-const ICON_PATH_SEARCH = "M20.928 22.688q-1.696 1.376-3.744 2.112-2.112 0.768-4.384 0.768-3.488 0-6.464-1.728-2.88-1.696-4.576-4.608-1.76-2.976-1.76-6.464t1.76-6.464q1.696-2.88 4.576-4.576 2.976-1.76 6.464-1.76t6.464 1.76q2.912 1.696 4.608 4.576 1.728 2.976 1.728 6.464 0 2.272-0.768 4.384-0.736 2.048-2.112 3.744l9.312 9.28-1.824 1.824-9.28-9.312zM12.8 23.008q2.784 0 5.184-1.376 2.304-1.376 3.68-3.68 1.376-2.4 1.376-5.184t-1.376-5.152q-1.376-2.336-3.68-3.68-2.4-1.408-5.184-1.408t-5.152 1.408q-2.336 1.344-3.68 3.68-1.408 2.368-1.408 5.152t1.408 5.184q1.344 2.304 3.68 3.68 2.368 1.376 5.152 1.376zM12.8 23.008v0z";
-const ICON_PATH_SUCCESS_NO_CIRCLE = "M1.952 18.080q-0.32-0.352-0.416-0.88t0.128-0.976l0.16-0.352q0.224-0.416 0.64-0.528t0.8 0.176l6.496 4.704q0.384 0.288 0.912 0.272t0.88-0.336l17.312-14.272q0.352-0.288 0.848-0.256t0.848 0.352l-0.416-0.416q0.32 0.352 0.32 0.816t-0.32 0.816l-18.656 18.912q-0.32 0.352-0.8 0.352t-0.8-0.32l-7.936-8.064z";
 const ICON_PATH_SUCCESS = "M15.808 0.16q-4.224 0-7.872 2.176-3.552 2.112-5.632 5.728-2.144 3.744-2.144 8.128 0 4.192 2.144 7.872 2.112 3.52 5.632 5.632 3.68 2.144 7.872 2.144 4.384 0 8.128-2.144 3.616-2.080 5.728-5.632 2.176-3.648 2.176-7.872 0-4.384-2.176-8.128-2.112-3.616-5.728-5.728-3.744-2.176-8.128-2.176zM24.832 11.328l-11.264 11.104q-0.032 0.032-0.112 0.032t-0.112-0.032l-5.216-5.376q-0.096-0.128 0-0.288l0.704-0.96q0.032-0.064 0.112-0.064t0.112 0.032l4.256 3.264q0.064 0.032 0.144 0.032t0.112-0.032l10.336-8.608q0.064-0.064 0.144-0.064t0.112 0.064l0.672 0.672q0.128 0.128 0 0.224z";
 const ICON_PATH_WAITING = "M15.84 0.096q-4.224 0-7.872 2.176-3.552 2.112-5.632 5.728-2.144 3.744-2.144 8.128 0 4.192 2.144 7.872 2.112 3.52 5.632 5.632 3.68 2.144 7.872 2.144 4.384 0 8.128-2.144 3.616-2.080 5.728-5.632 2.176-3.648 2.176-7.872 0-4.384-2.176-8.128-2.112-3.616-5.728-5.728-3.744-2.176-8.128-2.176zM23.008 21.92l-0.512 0.896q-0.096 0.128-0.224 0.064l-8-3.808q-0.096-0.064-0.16-0.128-0.128-0.096-0.128-0.288l0.512-12.096q0-0.064 0.048-0.112t0.112-0.048h1.376q0.064 0 0.112 0.048t0.048 0.112l0.448 10.848 6.304 4.256q0.064 0.064 0.080 0.128t-0.016 0.128z";
-const ICON_PATH_WARN = "M15.808 0.16q-4.224 0-7.872 2.176-3.552 2.112-5.632 5.728-2.144 3.744-2.144 8.128 0 4.192 2.144 7.872 2.112 3.52 5.632 5.632 3.68 2.144 7.872 2.144 4.384 0 8.128-2.144 3.616-2.080 5.728-5.632 2.176-3.648 2.176-7.872 0-4.384-2.176-8.128-2.112-3.616-5.728-5.728-3.744-2.176-8.128-2.176zM15.136 8.672h1.728q0.128 0 0.224 0.096t0.096 0.256l-0.384 10.24q0 0.064-0.048 0.112t-0.112 0.048h-1.248q-0.096 0-0.144-0.048t-0.048-0.112l-0.384-10.24q0-0.16 0.096-0.256t0.224-0.096zM16 23.328q-0.48 0-0.832-0.352t-0.352-0.848 0.352-0.848 0.832-0.352 0.832 0.352 0.352 0.848-0.352 0.848-0.832 0.352z";
 const ICON_PATH_BACK = "M20 25L11 16L20 7";
-const ICON_PATH_CLOSE = "M17.25 16.156l7.375-7.313q0.281-0.281 0.281-0.641t-0.281-0.641q-0.25-0.25-0.625-0.25t-0.625 0.25l-7.375 7.344-7.313-7.344q-0.25-0.25-0.625-0.25t-0.625 0.25q-0.281 0.25-0.281 0.625t0.281 0.625l7.313 7.344-7.375 7.344q-0.281 0.25-0.281 0.625t0.281 0.625q0.125 0.125 0.281 0.188t0.344 0.063q0.156 0 0.328-0.063t0.297-0.188l7.375-7.344 7.375 7.406q0.125 0.156 0.297 0.219t0.328 0.063q0.188 0 0.344-0.078t0.281-0.203q0.281-0.25 0.281-0.609t-0.281-0.641l-7.375-7.406z";
+const ICON_FONT_BACK = "";
+const ICON_FONT_CLOSE = "";
+const ICON_FONT_INFO = "";
+const ICON_FONT_SUCCESS_NO_CIRCLE = "";
+const ICON_FONT_WARN = "";
+const ICON_FONT_SEARCH = "";
 function useCurrentPageId() {
   {
     const { $pageInstance } = getCurrentInstance();
     return $pageInstance && getPageProxyId($pageInstance.proxy);
   }
 }
-function getPageIdByVm(instance2) {
-  const vm = resolveComponentInstance(instance2);
+function getPageIdByVm(instance) {
+  const vm = resolveComponentInstance(instance);
   if (vm.$page) {
     return getPageProxyId(vm);
   }
@@ -1556,27 +1368,36 @@ function invokeHook(vm, name, args) {
   }
   return hooks && invokeArrayFns(hooks, args);
 }
-function disableScrollListener(evt) {
-  evt.preventDefault();
-}
 let testReachBottomTimer;
 let lastScrollHeight = 0;
 function createScrollListener({
   onPageScroll,
   onReachBottom,
-  onReachBottomDistance
+  onReachBottomDistance,
+  scrollElement
 }) {
   let ticking = false;
   let hasReachBottom = false;
   let reachBottomLocking = true;
+  let elementLastScrollHeight = 0;
+  let elementTestReachBottomTimer;
+  let unlockTimer;
+  let frame;
+  let disposed = false;
   const isReachBottom = () => {
-    const { scrollHeight } = document.documentElement;
-    const windowHeight = window.innerHeight;
-    const scrollY = window.scrollY;
+    const { scrollHeight } = scrollElement || document.documentElement;
+    const windowHeight = scrollElement ? scrollElement.clientHeight : window.innerHeight;
+    const scrollY = scrollElement ? scrollElement.scrollTop : window.scrollY;
     const isBottom = scrollY > 0 && scrollHeight > windowHeight && scrollY + windowHeight + onReachBottomDistance >= scrollHeight;
-    const heightChanged = Math.abs(scrollHeight - lastScrollHeight) > onReachBottomDistance;
+    const heightChanged = Math.abs(
+      scrollHeight - (scrollElement ? elementLastScrollHeight : lastScrollHeight)
+    ) > onReachBottomDistance;
     if (isBottom && (!hasReachBottom || heightChanged)) {
-      lastScrollHeight = scrollHeight;
+      if (scrollElement) {
+        elementLastScrollHeight = scrollHeight;
+      } else {
+        lastScrollHeight = scrollHeight;
+      }
       hasReachBottom = true;
       return true;
     }
@@ -1586,12 +1407,15 @@ function createScrollListener({
     return false;
   };
   const trigger = () => {
-    onPageScroll && onPageScroll(window.pageYOffset);
+    if (disposed) {
+      return;
+    }
+    onPageScroll && onPageScroll(scrollElement ? scrollElement.scrollTop : window.pageYOffset);
     function testReachBottom() {
       if (isReachBottom()) {
         onReachBottom && onReachBottom();
         reachBottomLocking = false;
-        setTimeout(function() {
+        unlockTimer = setTimeout(function() {
           reachBottomLocking = true;
         }, 350);
         return true;
@@ -1601,18 +1425,35 @@ function createScrollListener({
       if (testReachBottom())
         ;
       else {
-        testReachBottomTimer = setTimeout(testReachBottom, 300);
+        if (scrollElement) {
+          elementTestReachBottomTimer = setTimeout(testReachBottom, 300);
+        } else {
+          testReachBottomTimer = setTimeout(testReachBottom, 300);
+        }
       }
     }
     ticking = false;
   };
-  return function onScroll() {
-    clearTimeout(testReachBottomTimer);
+  function onScroll() {
+    clearTimeout(
+      scrollElement ? elementTestReachBottomTimer : testReachBottomTimer
+    );
     if (!ticking) {
-      requestAnimationFrame(trigger);
+      frame = requestAnimationFrame(trigger);
     }
     ticking = true;
+  }
+  onScroll.dispose = () => {
+    disposed = true;
+    if (frame !== void 0) {
+      cancelAnimationFrame(frame);
+    }
+    clearTimeout(unlockTimer);
+    clearTimeout(
+      scrollElement ? elementTestReachBottomTimer : testReachBottomTimer
+    );
   };
+  return onScroll;
 }
 function normalizeRoute(toRoute) {
   if (toRoute.indexOf("/") === 0 || toRoute.indexOf("uni:") === 0) {
@@ -1830,13 +1671,13 @@ function createInitUniAppVmMethodWarnings() {
   ]);
   function getMethodSources(vm) {
     var _a;
-    const instance2 = vm.$;
-    if (instance2.exposed) {
-      return [instance2.exposed];
+    const instance = vm.$;
+    if (instance.exposed) {
+      return [instance.exposed];
     }
     return [
-      instance2.ctx,
-      ((_a = instance2.setupState) == null ? void 0 : _a.__isScriptSetup) ? void 0 : instance2.setupState
+      instance.ctx,
+      ((_a = instance.setupState) == null ? void 0 : _a.__isScriptSetup) ? void 0 : instance.setupState
     ];
   }
   function getVmMethodNames(vm) {
@@ -1948,252 +1789,6 @@ function createInitUniAppVmMethodWarnings() {
   };
 }
 const initUniAppVmMethodWarnings = process.env.NODE_ENV !== "production" ? createInitUniAppVmMethodWarnings() : () => /* @__PURE__ */ new Set();
-class ComponentDescriptor {
-  constructor(vm) {
-    this.$bindClass = false;
-    this.$bindStyle = false;
-    this.$vm = vm;
-    {
-      this.$el = resolveOwnerEl(vm.$);
-    }
-    if (this.$el.getAttribute) {
-      this.$bindClass = !!this.$el.getAttribute("class");
-      this.$bindStyle = !!this.$el.getAttribute("style");
-    }
-  }
-  selectComponent(selector) {
-    if (!this.$el || !selector) {
-      return;
-    }
-    const wxsVm = getWxsVm(this.$el.querySelector(selector));
-    if (!wxsVm) {
-      return;
-    }
-    return createComponentDescriptor(wxsVm, false);
-  }
-  selectAllComponents(selector) {
-    if (!this.$el || !selector) {
-      return [];
-    }
-    const descriptors2 = [];
-    const els = this.$el.querySelectorAll(selector);
-    for (let i = 0; i < els.length; i++) {
-      const wxsVm = getWxsVm(els[i]);
-      if (wxsVm) {
-        descriptors2.push(createComponentDescriptor(wxsVm, false));
-      }
-    }
-    return descriptors2;
-  }
-  forceUpdate(type) {
-    if (type === "class") {
-      if (this.$bindClass) {
-        this.$el.__wxsClassChanged = true;
-        this.$vm.$forceUpdate();
-      } else {
-        this.updateWxsClass();
-      }
-    } else if (type === "style") {
-      if (this.$bindStyle) {
-        this.$el.__wxsStyleChanged = true;
-        this.$vm.$forceUpdate();
-      } else {
-        this.updateWxsStyle();
-      }
-    }
-  }
-  updateWxsClass() {
-    const { __wxsAddClass } = this.$el;
-    if (__wxsAddClass.length) {
-      this.$el.className = __wxsAddClass.join(" ");
-    }
-  }
-  updateWxsStyle() {
-    const { __wxsStyle } = this.$el;
-    if (__wxsStyle) {
-      this.$el.setAttribute("style", stringifyStyle(__wxsStyle));
-    }
-  }
-  setStyle(style) {
-    if (!this.$el || !style) {
-      return this;
-    }
-    if (isString(style)) {
-      style = parseStringStyle(style);
-    }
-    if (isPlainObject(style)) {
-      this.$el.__wxsStyle = style;
-      this.forceUpdate("style");
-    }
-    return this;
-  }
-  addClass(clazz) {
-    if (!this.$el || !clazz) {
-      return this;
-    }
-    const __wxsAddClass = this.$el.__wxsAddClass || (this.$el.__wxsAddClass = []);
-    if (__wxsAddClass.indexOf(clazz) === -1) {
-      __wxsAddClass.push(clazz);
-      this.forceUpdate("class");
-    }
-    return this;
-  }
-  removeClass(clazz) {
-    if (!this.$el || !clazz) {
-      return this;
-    }
-    const { __wxsAddClass } = this.$el;
-    if (__wxsAddClass) {
-      const index2 = __wxsAddClass.indexOf(clazz);
-      if (index2 > -1) {
-        __wxsAddClass.splice(index2, 1);
-      }
-    }
-    const __wxsRemoveClass = this.$el.__wxsRemoveClass || (this.$el.__wxsRemoveClass = []);
-    if (__wxsRemoveClass.indexOf(clazz) === -1) {
-      __wxsRemoveClass.push(clazz);
-      this.forceUpdate("class");
-    }
-    return this;
-  }
-  hasClass(cls) {
-    return this.$el && this.$el.classList.contains(cls);
-  }
-  getDataset() {
-    return this.$el && this.$el.dataset;
-  }
-  callMethod(funcName, args = {}) {
-    const func = this.$vm[funcName];
-    if (isFunction(func)) {
-      func(JSON.parse(JSON.stringify(args)));
-    } else if (this.$vm.ownerId) {
-      UniViewJSBridge.publishHandler(ON_WXS_INVOKE_CALL_METHOD, {
-        nodeId: this.$el.__id,
-        ownerId: this.$vm.ownerId,
-        method: funcName,
-        args
-      });
-    }
-  }
-  requestAnimationFrame(callback) {
-    return window.requestAnimationFrame(callback);
-  }
-  getState() {
-    return this.$el && (this.$el.__wxsState || (this.$el.__wxsState = {}));
-  }
-  triggerEvent(eventName, detail = {}) {
-    return this.$vm.$emit(eventName, detail), this;
-  }
-  getComputedStyle(names) {
-    if (this.$el) {
-      const styles = window.getComputedStyle(this.$el);
-      if (names && names.length) {
-        return names.reduce((res, n) => {
-          res[n] = styles[n];
-          return res;
-        }, {});
-      }
-      return styles;
-    }
-    return {};
-  }
-  setTimeout(handler, timeout) {
-    return window.setTimeout(handler, timeout);
-  }
-  clearTimeout(handle) {
-    return window.clearTimeout(handle);
-  }
-  getBoundingClientRect() {
-    return this.$el.getBoundingClientRect();
-  }
-}
-function createComponentDescriptor(vm, isOwnerInstance = true) {
-  {
-    if (isOwnerInstance && vm) {
-      vm = resolveOwnerVm(vm.$);
-    }
-  }
-  if (vm && vm.$el) {
-    if (!vm.$el.__wxsComponentDescriptor) {
-      vm.$el.__wxsComponentDescriptor = new ComponentDescriptor(vm);
-    }
-    return vm.$el.__wxsComponentDescriptor;
-  }
-}
-function getComponentDescriptor(instance2, isOwnerInstance) {
-  return createComponentDescriptor(instance2, isOwnerInstance);
-}
-function resolveOwnerComponentPublicInstance(eventValue, instance2, checkArgsLength = true) {
-  if (!instance2) {
-    return false;
-  }
-  if (checkArgsLength && eventValue.length < 2) {
-    return false;
-  }
-  const ownerVm = resolveOwnerVm(instance2);
-  if (!ownerVm) {
-    return false;
-  }
-  const type = ownerVm.$.type;
-  if (!type.$wxs && !type.$renderjs) {
-    return false;
-  }
-  return ownerVm;
-}
-function wrapperH5WxsEvent(event, eventValue, instance2, checkArgsLength = true) {
-  if (eventValue) {
-    if (!event.__instance) {
-      event.__instance = true;
-      Object.defineProperty(event, "instance", {
-        get() {
-          return getComponentDescriptor(instance2.proxy, false);
-        }
-      });
-    }
-    const ownerVm = resolveOwnerComponentPublicInstance(
-      eventValue,
-      instance2,
-      checkArgsLength
-    );
-    if (ownerVm) {
-      return [event, getComponentDescriptor(ownerVm, false)];
-    }
-  }
-}
-function getWxsVm(el) {
-  if (!el) {
-    return;
-  }
-  {
-    return el.__vueParentComponent && el.__vueParentComponent.proxy;
-  }
-}
-function $nne(evt, eventValue, instance2) {
-  const { currentTarget } = evt;
-  if (!(evt instanceof Event) || !(currentTarget instanceof HTMLElement)) {
-    return [evt];
-  }
-  const isHTMLTarget = !isBuiltInElement(currentTarget);
-  {
-    if (isHTMLTarget) {
-      return wrapperH5WxsEvent(
-        evt,
-        eventValue,
-        instance2,
-        false
-        // 原生标签事件可能被cache，参数长度不准确，故默认不校验
-      ) || [evt];
-    }
-  }
-  const res = createNativeEvent(evt, isHTMLTarget);
-  {
-    return wrapperH5WxsEvent(
-      res,
-      eventValue,
-      instance2
-    ) || [res];
-  }
-}
 function findUniTarget(target) {
   while (target && !isBuiltInElement(target)) {
     target = target.parentElement;
@@ -2222,21 +1817,6 @@ function createNativeEvent(evt, htmlElement = false) {
       return isFunction(value) ? value.bind(target2) : value;
     }
   });
-}
-const instance = /* @__PURE__ */ Object.defineProperty({
-  __proto__: null,
-  $nne,
-  createNativeEvent
-}, Symbol.toStringTag, { value: "Module" });
-function initAppConfig$1(appConfig) {
-  const globalProperties = appConfig.globalProperties;
-  extend(globalProperties, instance);
-  if (__UNI_FEATURE_WXS__) {
-    globalProperties.$gcd = getComponentDescriptor;
-  }
-}
-function initViewPlugin(app) {
-  initAppConfig$1(app._context.config);
 }
 function normalizeVaporNativeEvent(event) {
   const { currentTarget } = event;
@@ -2345,6 +1925,18 @@ function initAppVm(appVm2) {
   appVm2.$vm = appVm2;
   appVm2.$mpType = "app";
   const locale = ref(useI18n().getLocale());
+  Object.defineProperty(appVm2, "$watchLocale", {
+    configurable: true,
+    value(callback) {
+      const scope2 = appVm2.$.scope;
+      return scope2.run(
+        () => (
+          // 先更新翻译器语言，再让读取 $locale 的组件刷新，避免显示上一种语言。
+          watch(locale, callback, { flush: "sync" })
+        )
+      );
+    }
+  });
   Object.defineProperty(appVm2, "$locale", {
     get() {
       return locale.value;
@@ -2493,7 +2085,7 @@ function normalizeCustomEvent(name, domEvt, el, detail) {
     detail
   };
 }
-const passiveOptions$2 = /* @__PURE__ */ passive(true);
+const passiveOptions$1 = /* @__PURE__ */ passive(true);
 const states = [];
 let userInteract = 0;
 let inited = false;
@@ -2517,7 +2109,7 @@ function addInteractListener(vm = { userAction: false }) {
             !--userInteract && setUserAction(false);
           }, 0);
         },
-        passiveOptions$2
+        passiveOptions$1
       );
     });
     inited = true;
@@ -2605,13 +2197,13 @@ function useScopedAttrs() {
     attrs: {}
   });
   onMounted(() => {
-    let instance2 = getCurrentInstance();
-    while (instance2) {
-      const scopeId = instance2.type.__scopeId;
+    let instance = getCurrentInstance();
+    while (instance) {
+      const scopeId = instance.type.__scopeId;
       if (scopeId) {
         state.attrs[scopeId] = "";
       }
-      instance2 = instance2.proxy && instance2.proxy.$mpType === "page" ? null : instance2.parent;
+      instance = instance.proxy && instance.proxy.$mpType === "page" ? null : instance.parent;
     }
   });
   return {
@@ -3042,22 +2634,16 @@ once(() => {
     return !!osVersion && parseInt(osVersion) >= 16 && parseFloat(osVersion) < 17.2;
   }
 });
-const webSelectionProps$1 = fieldSelectionProps;
-const props$9 = /* @__PURE__ */ extend(
-  {},
-  props$a,
-  {
-    placeholderClass: {
-      type: String,
-      default: "input-placeholder"
-    },
-    textContentType: {
-      type: String,
-      default: ""
-    }
+const props$9 = /* @__PURE__ */ extend({}, props$a, {
+  placeholderClass: {
+    type: String,
+    default: "input-placeholder"
   },
-  webSelectionProps$1
-);
+  textContentType: {
+    type: String,
+    default: ""
+  }
+});
 function isPaste(event) {
   return event.inputType === "insertFromPaste";
 }
@@ -3153,7 +2739,6 @@ function useInput(props2, { emit: emit2, expose }) {
       return;
     }
   });
-  const selectionRef = useFieldSelection(props2, fieldRef);
   watch(
     () => state.value,
     (value) => {
@@ -3213,7 +2798,6 @@ function useInput(props2, { emit: emit2, expose }) {
     fieldRef,
     state,
     scopedAttrsState,
-    selectionRef,
     fixDisabledColor,
     type,
     autocomplete,
@@ -3351,11 +2935,10 @@ function setNodes(anchor, ...values) {
 function createNodes(...values) {
   return resolveValues(values);
 }
-const _t0$f = template("<input tabindex=-1>");
-const _t1$4 = template("<input>");
-const _t2$3 = template("<form action novalidate class=uni-input-form> ");
-const _t3$3 = template("<div uni-input uni-view><div class=uni-input-wrapper> <div> </div>", 1);
-const _t4$3 = template("<div>", 1);
+const _t0$i = template("<input tabindex=-1 class=uni-input-input>");
+const _t1$9 = template("<input class=uni-input-input>");
+const _t2$6 = template("<form action novalidate class=uni-input-form> ");
+const _t3$6 = template("<div uni-input uni-view><div class=uni-input-wrapper><div> </div>", 1);
 const __syscom_0$2 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Input",
   props: props$9,
@@ -3365,11 +2948,11 @@ const __syscom_0$2 = /* @__PURE__ */ defineBuiltInComponent({
     class: UniInputElement
   },
   setup(props2, context) {
-    const { rootRef, fieldRef, state, scopedAttrsState, selectionRef, fixDisabledColor, type, autocomplete, inputmode, cache, step, onKeyUpEnter, onInput } = useInput(props2, context);
+    const { rootRef, fieldRef, state, scopedAttrsState, fixDisabledColor, type, autocomplete, inputmode, cache, step, onKeyUpEnter, onInput } = useInput(props2, context);
     const renderInput = () => (() => {
       const _setTemplateRef = createTemplateRefSetter();
       const _n0 = createIf(() => props2.disabled && fixDisabledColor, () => {
-        const _n2 = _t0$f();
+        const _n2 = _t0$i();
         setBlockKey(_n2, "disabled-input");
         on$1(
           _n2,
@@ -3383,14 +2966,13 @@ const __syscom_0$2 = /* @__PURE__ */ defineBuiltInComponent({
           setProp(_n2, "type", type.value);
           setProp(_n2, "maxlength", state.maxlength);
           setProp(_n2, "step", step.value);
-          setClass(_n2, props2.selectionClass ? "uni-input-input uni-field-selection" : "uni-input-input");
           setStyle(_n2, props2.cursorColor ? { caretColor: props2.cursorColor } : {});
           setProp(_n2, "inputmode", inputmode.value);
           _setTemplateRef(_n2, fieldRef);
         });
         return _n2;
       }, () => {
-        const _n4 = _t1$4();
+        const _n4 = _t1$9();
         setBlockKey(_n4, "input");
         on$1(_n4, "input", withModifiers(onInput, ["stop"]));
         on$1(_n4, "keyup", onKeyUpEnter);
@@ -3402,7 +2984,6 @@ const __syscom_0$2 = /* @__PURE__ */ defineBuiltInComponent({
           setProp(_n4, "step", step.value);
           setProp(_n4, "enterkeyhint", props2.confirmType);
           setProp(_n4, "pattern", props2.type === "number" ? "[0-9]*" : void 0);
-          setClass(_n4, props2.selectionClass ? "uni-input-input uni-field-selection" : "uni-input-input");
           setStyle(_n4, props2.cursorColor ? { caretColor: props2.cursorColor } : {});
           setProp(_n4, "autocomplete", autocomplete.value);
           setProp(_n4, "inputmode", inputmode.value);
@@ -3414,43 +2995,32 @@ const __syscom_0$2 = /* @__PURE__ */ defineBuiltInComponent({
     })();
     const root = (() => {
       const _setTemplateRef = createTemplateRefSetter();
-      const _n8 = _t3$3();
-      const _n7 = child(_n8);
-      const _n0 = child(_n7, true);
-      const _n1 = next(_n0);
-      setNodes(_n0, () => props2.selectionClass && (() => {
-        const _setTemplateRef2 = createTemplateRefSetter();
-        const _n02 = _t4$3();
-        renderEffect(() => {
-          setDynamicProps(_n02, [scopedAttrsState.attrs, {
-            class: ["uni-field-selection-probe", props2.selectionClass],
-            "aria-hidden": "true",
-            style: fieldSelectionProbeStyle
-          }]);
-          _setTemplateRef2(_n02, selectionRef);
-        });
-        return _n02;
-      })());
-      applyVShow(_n1, () => !(state.value.length || cache.value === "-" || cache.value.includes(".")));
-      const _x1 = txt(_n1);
-      setNodes(_x1, () => props2.placeholder);
-      renderEffect(() => setDynamicProps(_n1, [scopedAttrsState.attrs, {
-        style: props2.placeholderStyle,
-        class: ["uni-input-placeholder", props2.placeholderClass]
-      }]));
-      setInsertionState(_n7, 2);
+      const _n7 = _t3$6();
+      const _n6 = child(_n7);
+      const _n0 = child(_n6);
+      applyVShow(_n0, () => !(state.value.length || cache.value === "-" || cache.value.includes(".")));
+      const _x0 = txt(_n0);
+      setNodes(_x0, () => props2.placeholder);
+      renderEffect(() => {
+        setAttr(_n7, "uni-disabled", props2.disabled ? "" : void 0);
+        setDynamicProps(_n0, [scopedAttrsState.attrs, {
+          style: props2.placeholderStyle,
+          class: ["uni-input-placeholder", props2.placeholderClass]
+        }]);
+      });
+      setInsertionState(_n6, 1);
       createIf(() => props2.confirmType === "search", () => {
-        const _n4 = _t2$3();
-        on$1(_n4, "submit", (event) => event.preventDefault());
-        const _x4 = txt(_n4);
-        setNodes(_x4, () => renderInput());
-        return _n4;
+        const _n3 = _t2$6();
+        on$1(_n3, "submit", (event) => event.preventDefault());
+        const _x3 = txt(_n3);
+        setNodes(_x3, () => renderInput());
+        return _n3;
       }, () => {
-        const _n6 = createNodes(() => renderInput());
-        return _n6;
+        const _n5 = createNodes(() => renderInput());
+        return _n5;
       }, 265);
-      renderEffect(() => _setTemplateRef(_n8, rootRef));
-      return _n8;
+      renderEffect(() => _setTemplateRef(_n7, rootRef));
+      return _n7;
     })();
     initInputElement(root);
     return root;
@@ -3509,7 +3079,7 @@ function useResizeSensorLifecycle(rootRef, props2, update, reset) {
     }
   });
 }
-const _t0$e = template("<div uni-resize-sensor><div><div></div></div><div><div>", 1);
+const _t0$h = template("<div uni-resize-sensor><div><div></div></div><div><div>", 1);
 const ResizeSensor = /* @__PURE__ */ defineBuiltInComponent({
   name: "ResizeSensor",
   props: resizeSensorProps,
@@ -3518,7 +3088,7 @@ const ResizeSensor = /* @__PURE__ */ defineBuiltInComponent({
     const { rootRef, update } = useResizeSensor(props2, emit2);
     const root = (() => {
       const _setTemplateRef = createTemplateRefSetter();
-      const _n2 = _t0$e();
+      const _n2 = _t0$h();
       const _n0 = child(_n2);
       const _n1 = next(_n0);
       on$1(_n0, "scroll", update);
@@ -3530,57 +3100,53 @@ const ResizeSensor = /* @__PURE__ */ defineBuiltInComponent({
     return root;
   }
 });
-const _UniTextareaElement = class _UniTextareaElement extends UniViewElement {
+class UniTextareaElement extends UniViewElement {
   static [Symbol.hasInstance](value) {
-    return this === _UniTextareaElement && value instanceof UniViewElement && value.hasAttribute("uni-textarea") || Function.prototype[Symbol.hasInstance].call(this, value);
+    return this === UniTextareaElement && value instanceof UniViewElement && value.hasAttribute("uni-textarea") || Function.prototype[Symbol.hasInstance].call(this, value);
   }
   focus(options) {
     var _a;
     (_a = this.querySelector("textarea")) == null ? void 0 : _a.focus(options);
   }
-};
-_UniTextareaElement.__uniElement = {};
-let UniTextareaElement = _UniTextareaElement;
-const descriptors = {
-  uniTagName: { value: "TEXTAREA" },
+  static get __uniElement() {
+    return {};
+  }
+}
+const uniTagName$a = { value: "TEXTAREA" };
+const descriptors = /* @__PURE__ */ (() => ({
   focus: Object.getOwnPropertyDescriptor(
     UniTextareaElement.prototype,
     "focus"
   )
-};
+}))();
 function setValue(value) {
   this.querySelector("textarea").value = value;
 }
 function initTextareaElement(root, state) {
+  initUniElement(root, uniTagName$a);
   Object.defineProperties(root, descriptors);
   Object.defineProperty(root, "value", {
     get: () => state.value,
     set: setValue
   });
 }
-const webSelectionProps = fieldSelectionProps;
-const props$8 = /* @__PURE__ */ extend(
-  {},
-  props$a,
-  {
-    placeholderClass: {
-      type: String,
-      default: "input-placeholder"
-    },
-    autoHeight: {
-      type: [Boolean, String],
-      default: false
-    },
-    confirmType: {
-      type: String,
-      default: "return",
-      validator(val) {
-        return ConfirmTypes.concat("return").includes(val);
-      }
-    }
+const props$8 = /* @__PURE__ */ extend({}, props$a, {
+  placeholderClass: {
+    type: String,
+    default: "input-placeholder"
   },
-  webSelectionProps
-);
+  autoHeight: {
+    type: [Boolean, String],
+    default: false
+  },
+  confirmType: {
+    type: String,
+    default: "return",
+    validator(val) {
+      return ConfirmTypes.concat("return").includes(val);
+    }
+  }
+});
 let fixMargin = false;
 const ConfirmTypes = ["done", "go", "next", "search", "send"];
 function setFixMargin() {
@@ -3592,7 +3158,6 @@ function useTextarea(props2, { emit: emit2, expose }) {
   const rootRef = ref(null);
   const wrapperRef = ref(null);
   const { fieldRef, state, scopedAttrsState, fixDisabledColor, trigger } = useField(props2, rootRef, emit2);
-  const selectionRef = useFieldSelection(props2, fieldRef);
   const valueCompute = computed(() => state.value.split(LINEFEED));
   const isDone = computed(() => ConfirmTypes.includes(props2.confirmType));
   const heightRef = ref(0);
@@ -3678,7 +3243,6 @@ function useTextarea(props2, { emit: emit2, expose }) {
     fieldRef,
     state,
     scopedAttrsState,
-    selectionRef,
     fixDisabledColor,
     valueCompute,
     lineRef,
@@ -3688,11 +3252,11 @@ function useTextarea(props2, { emit: emit2, expose }) {
     onKeyUpEnter
   };
 }
-const _t0$d = template("<textarea tabindex=-1>");
-const _t1$3 = template("<textarea>");
-const _t2$2 = template("<form action class=uni-input-form> ");
-const _t3$2 = template("<div uni-textarea uni-view><div class=uni-textarea-wrapper> <div> </div><div class=uni-textarea-line> </div><div> </div>", 1);
-const _t4$2 = template("<div>", 1);
+const _t0$g = template("<textarea tabindex=-1>");
+const _t1$8 = template("<textarea>");
+const _t2$5 = template("<form action class=uni-input-form> ");
+const _t3$5 = template("<div uni-textarea uni-view><div class=uni-textarea-wrapper><div> </div><div class=uni-textarea-line> </div><div> </div>", 1);
+const _t4$5 = template("<div>", 1);
 const __syscom_0$1 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Textarea",
   props: props$8,
@@ -3702,11 +3266,11 @@ const __syscom_0$1 = /* @__PURE__ */ defineBuiltInComponent({
     class: UniTextareaElement
   },
   setup(props2, context) {
-    const { rootRef, wrapperRef, fieldRef, state, scopedAttrsState, selectionRef, fixDisabledColor, valueCompute, lineRef, onResize: onResize2, onChange: onChange2, onKeyDownEnter, onKeyUpEnter } = useTextarea(props2, context);
+    const { rootRef, wrapperRef, fieldRef, state, scopedAttrsState, fixDisabledColor, valueCompute, lineRef, onResize: onResize2, onChange: onChange2, onKeyDownEnter, onKeyUpEnter } = useTextarea(props2, context);
     const renderTextarea = () => (() => {
       const _setTemplateRef = createTemplateRefSetter();
       const _n0 = createIf(() => props2.disabled && fixDisabledColor, () => {
-        const _n2 = _t0$d();
+        const _n2 = _t0$g();
         setBlockKey(_n2, "disabled-textarea");
         on$1(
           _n2,
@@ -3718,11 +3282,7 @@ const __syscom_0$1 = /* @__PURE__ */ defineBuiltInComponent({
           setValue$1(_n2, state.value);
           setProp(_n2, "readonly", !!props2.disabled);
           setProp(_n2, "maxlength", state.maxlength);
-          setClassName(_n2, 1 | (!!props2.selectionClass ? 2 : 0) | (fixMargin ? 4 : 0), [
-            " uni-textarea-textarea",
-            " uni-field-selection",
-            " uni-textarea-textarea-fix-margin"
-          ]);
+          setClassName(_n2, 1 | (fixMargin ? 2 : 0), [" uni-textarea-textarea", " uni-textarea-textarea-fix-margin"]);
           setStyle(_n2, {
             overflowY: props2.autoHeight ? "hidden" : "auto",
             /* eslint-disable no-restricted-syntax */
@@ -3732,7 +3292,7 @@ const __syscom_0$1 = /* @__PURE__ */ defineBuiltInComponent({
         });
         return _n2;
       }, () => {
-        const _n4 = _t1$3();
+        const _n4 = _t1$8();
         setBlockKey(_n4, "textarea");
         on$1(_n4, "keydown", onKeyDownEnter);
         on$1(_n4, "keyup", onKeyUpEnter);
@@ -3743,11 +3303,7 @@ const __syscom_0$1 = /* @__PURE__ */ defineBuiltInComponent({
           setProp(_n4, "maxlength", state.maxlength);
           setProp(_n4, "enterkeyhint", props2.confirmType);
           setProp(_n4, "inputmode", props2.inputmode);
-          setClassName(_n4, 1 | (!!props2.selectionClass ? 2 : 0) | (fixMargin ? 4 : 0), [
-            " uni-textarea-textarea",
-            " uni-field-selection",
-            " uni-textarea-textarea-fix-margin"
-          ]);
+          setClassName(_n4, 1 | (fixMargin ? 2 : 0), [" uni-textarea-textarea", " uni-textarea-textarea-fix-margin"]);
           setStyle(_n4, {
             overflowY: props2.autoHeight ? "hidden" : "auto",
             /* eslint-disable no-restricted-syntax */
@@ -3761,31 +3317,17 @@ const __syscom_0$1 = /* @__PURE__ */ defineBuiltInComponent({
     })();
     const root = (() => {
       const _setTemplateRef = createTemplateRefSetter();
-      const _n12 = _t3$2();
-      const _n11 = child(_n12);
-      const _n0 = child(_n11, true);
+      const _n11 = _t3$5();
+      const _n10 = child(_n11);
+      const _n0 = child(_n10);
       const _n1 = next(_n0);
-      const _n2 = next(_n1);
-      const _n5 = next(_n2);
-      const _n3 = child(_n5, true);
-      setNodes(_n0, () => props2.selectionClass && (() => {
-        const _setTemplateRef2 = createTemplateRefSetter();
-        const _n02 = _t4$2();
-        renderEffect(() => {
-          setDynamicProps(_n02, [scopedAttrsState.attrs, {
-            class: ["uni-field-selection-probe", props2.selectionClass],
-            "aria-hidden": "true",
-            style: fieldSelectionProbeStyle
-          }]);
-          _setTemplateRef2(_n02, selectionRef);
-        });
-        return _n02;
-      })());
-      applyVShow(_n1, () => !state.value.length);
-      const _x1 = txt(_n1);
-      setNodes(_x1, () => props2.placeholder);
-      setNodes(_n3, () => valueCompute.value.map((item) => (() => {
-        const _n52 = _t4$2();
+      const _n4 = next(_n1);
+      const _n2 = child(_n4, true);
+      applyVShow(_n0, () => !state.value.length);
+      const _x0 = txt(_n0);
+      setNodes(_x0, () => props2.placeholder);
+      setNodes(_n2, () => valueCompute.value.map((item) => (() => {
+        const _n52 = _t4$5();
         setInsertionState(_n52);
         createIf(() => item.trim(), () => {
           const _n22 = createNodes(() => item);
@@ -3797,35 +3339,36 @@ const __syscom_0$1 = /* @__PURE__ */ defineBuiltInComponent({
         return _n52;
       })()));
       renderEffect(() => {
-        setAttr(_n12, "auto-height", props2.autoHeight);
-        setDynamicProps(_n1, [scopedAttrsState.attrs, {
+        setAttr(_n11, "uni-disabled", props2.disabled ? "" : void 0);
+        setAttr(_n11, "auto-height", props2.autoHeight);
+        setDynamicProps(_n0, [scopedAttrsState.attrs, {
           style: props2.placeholderStyle,
           class: ["uni-textarea-placeholder", props2.placeholderClass]
         }]);
-        _setTemplateRef(_n2, lineRef);
-        setClassName(_n5, 1 | (props2.autoHeight ? 2 : 0), [" uni-textarea-compute", " uni-textarea-compute-auto-height"]);
+        _setTemplateRef(_n1, lineRef);
+        setClassName(_n4, 1 | (props2.autoHeight ? 2 : 0), [" uni-textarea-compute", " uni-textarea-compute-auto-height"]);
       });
-      setInsertionState(_n5, 1);
+      setInsertionState(_n4, 1);
       createComponent(ResizeSensor, {
         initial: true,
         onResize: () => onResize2
       });
-      setInsertionState(_n11, 4);
+      setInsertionState(_n10, 3);
       createIf(() => props2.confirmType === "search", () => {
-        const _n8 = _t2$2();
-        on$1(_n8, "submit", (event) => event.preventDefault());
-        const _x8 = txt(_n8);
-        setNodes(_x8, () => renderTextarea());
-        return _n8;
+        const _n7 = _t2$5();
+        on$1(_n7, "submit", (event) => event.preventDefault());
+        const _x7 = txt(_n7);
+        setNodes(_x7, () => renderTextarea());
+        return _n7;
       }, () => {
-        const _n10 = createNodes(() => renderTextarea());
-        return _n10;
+        const _n9 = createNodes(() => renderTextarea());
+        return _n9;
       }, 265);
       renderEffect(() => {
-        _setTemplateRef(_n11, wrapperRef);
-        _setTemplateRef(_n12, rootRef);
+        _setTemplateRef(_n10, wrapperRef);
+        _setTemplateRef(_n11, rootRef);
       });
-      return _n12;
+      return _n11;
     })();
     initTextareaElement(root, state);
     return root;
@@ -3859,8 +3402,8 @@ function removeSubscribe(name, pageId) {
   unregisterViewMethod(pageId || getCurrentPageId(), name);
 }
 function useSubscribe(callback, name, multiple, pageId) {
-  const instance2 = getCurrentInstance();
-  const vm = instance2.proxy;
+  const instance = getCurrentInstance();
+  const vm = instance.proxy;
   pageId = pageId == null ? useCurrentPageId() : pageId;
   onMounted(() => {
     addSubscribe(name || normalizeEvent(vm), callback, pageId);
@@ -3885,8 +3428,8 @@ function useOn(name, callback) {
 let index$8 = 0;
 function useContextInfo(_id) {
   const page = useCurrentPageId();
-  const instance2 = getCurrentInstance();
-  const vm = instance2.proxy;
+  const instance = getCurrentInstance();
+  const vm = instance.proxy;
   const type = vm.$options.name.toLowerCase();
   const id2 = vm.id || `context${index$8++}`;
   onMounted(() => {
@@ -3902,6 +3445,71 @@ function useContextInfo(_id) {
 function getContextInfo(el) {
   return el.__uniContextInfo;
 }
+const registrations = /* @__PURE__ */ new WeakMap();
+const controllers = /* @__PURE__ */ new WeakMap();
+class ScrollViewContext {
+  constructor(controller) {
+    Object.defineProperty(this, "__v_skip", { value: true });
+    controllers.set(this, controller);
+  }
+  get scrollEnabled() {
+    var _a;
+    return ((_a = controllers.get(this)) == null ? void 0 : _a.scrollEnabled) ?? false;
+  }
+  set scrollEnabled(value) {
+    const controller = controllers.get(this);
+    if (controller)
+      controller.scrollEnabled = !!value;
+  }
+  get showScrollbar() {
+    var _a;
+    return ((_a = controllers.get(this)) == null ? void 0 : _a.showScrollbar) ?? false;
+  }
+  set showScrollbar(value) {
+    const controller = controllers.get(this);
+    if (controller)
+      controller.showScrollbar = !!value;
+  }
+  get pagingEnabled() {
+    var _a;
+    return ((_a = controllers.get(this)) == null ? void 0 : _a.pagingEnabled) ?? false;
+  }
+  set pagingEnabled(value) {
+    const controller = controllers.get(this);
+    if (controller)
+      controller.pagingEnabled = !!value;
+  }
+  scrollTo(options) {
+    var _a;
+    (_a = controllers.get(this)) == null ? void 0 : _a.scrollTo(options);
+  }
+  scrollIntoView(selector) {
+    var _a;
+    (_a = controllers.get(this)) == null ? void 0 : _a.scrollIntoView(selector);
+  }
+}
+function getScrollViewContext(root) {
+  const registration = registrations.get(root);
+  if (!registration)
+    return;
+  return registration.context ?? (registration.context = new ScrollViewContext(
+    registration.controller
+  ));
+}
+function registerScrollViewContext(root, controller) {
+  var _a;
+  const previous = (_a = registrations.get(root)) == null ? void 0 : _a.context;
+  if (previous)
+    controllers.delete(previous);
+  const registration = { controller };
+  registrations.set(root, registration);
+  return () => {
+    if (registration.context)
+      controllers.delete(registration.context);
+    if (registrations.get(root) === registration)
+      registrations.delete(root);
+  };
+}
 function entries(obj) {
   return Object.keys(obj).map((key) => [key, obj[key]]);
 }
@@ -3909,14 +3517,14 @@ const DEFAULT_EXCLUDE_KEYS = ["class", "style"];
 const LISTENER_PREFIX = /^on[A-Z]+/;
 const useAttrs = (params = {}) => {
   const { excludeListeners = false, excludeKeys = [] } = params;
-  const instance2 = getCurrentInstance();
+  const instance = getCurrentInstance();
   const attrs2 = shallowRef({});
   const listeners2 = shallowRef({});
   const excludeAttrs = shallowRef({});
   const allExcludeKeys = excludeKeys.concat(DEFAULT_EXCLUDE_KEYS);
-  instance2.attrs = reactive(instance2.attrs);
+  instance.attrs = reactive(instance.attrs);
   watchEffect(() => {
-    const res = entries(instance2.attrs).reduce(
+    const res = entries(instance.attrs).reduce(
       (acc, [key, val]) => {
         if (allExcludeKeys.includes(key)) {
           acc.exclude[key] = val;
@@ -4072,6 +3680,8 @@ function useTouchtrack(element, method, useCancel) {
     }
   });
 }
+let UniCustomEvent$1 = class UniCustomEvent extends CustomEvent {
+};
 const TEMP_PATH = "";
 const pageMetaKey = PolySymbol(process.env.NODE_ENV !== "production" ? "UniPageMeta" : "upm");
 function usePageMeta() {
@@ -4336,9 +3946,9 @@ function assertType(value, type) {
   let valid;
   const expectedType = getType(type);
   if (isSimpleType(expectedType)) {
-    const t12 = typeof value;
-    valid = t12 === expectedType.toLowerCase();
-    if (!valid && t12 === "object") {
+    const t8 = typeof value;
+    valid = t8 === expectedType.toLowerCase();
+    if (!valid && t8 === "object") {
       valid = value instanceof type;
     }
   } else if (expectedType === "Object") {
@@ -5078,7 +4688,7 @@ class EventBus {
     this.$emitter.emit(name, ...args);
   }
 }
-const eventBus = new EventBus();
+const eventBus = /* @__PURE__ */ new EventBus();
 const $on = /* @__PURE__ */ defineSyncApi(
   API_ON,
   (name, callback) => {
@@ -5586,39 +5196,39 @@ const predefinedColor = {
 };
 function checkColor(e2) {
   e2 = e2 || "#000000";
-  let t12 = null;
-  if ((t12 = /^#([0-9|A-F|a-f]{6})$/.exec(e2)) != null) {
-    const n = parseInt(t12[1].slice(0, 2), 16);
-    const o = parseInt(t12[1].slice(2, 4), 16);
-    const r = parseInt(t12[1].slice(4), 16);
+  let t8 = null;
+  if ((t8 = /^#([0-9|A-F|a-f]{6})$/.exec(e2)) != null) {
+    const n = parseInt(t8[1].slice(0, 2), 16);
+    const o = parseInt(t8[1].slice(2, 4), 16);
+    const r = parseInt(t8[1].slice(4), 16);
     return [n, o, r, 255];
   }
-  if ((t12 = /^#([0-9|A-F|a-f]{3})$/.exec(e2)) != null) {
-    let n = t12[1].slice(0, 1);
-    let o = t12[1].slice(1, 2);
-    let r = t12[1].slice(2, 3);
+  if ((t8 = /^#([0-9|A-F|a-f]{3})$/.exec(e2)) != null) {
+    let n = t8[1].slice(0, 1);
+    let o = t8[1].slice(1, 2);
+    let r = t8[1].slice(2, 3);
     n = parseInt(n + n, 16);
     o = parseInt(o + o, 16);
     r = parseInt(r + r, 16);
     return [n, o, r, 255];
   }
-  if ((t12 = /^rgb\((.+)\)$/.exec(e2)) != null) {
-    return t12[1].split(",").map(function(e22) {
+  if ((t8 = /^rgb\((.+)\)$/.exec(e2)) != null) {
+    return t8[1].split(",").map(function(e22) {
       return Math.min(255, parseInt(e22.trim()));
     }).concat(255);
   }
-  if ((t12 = /^rgba\((.+)\)$/.exec(e2)) != null) {
-    return t12[1].split(",").map(function(e22, t22) {
+  if ((t8 = /^rgba\((.+)\)$/.exec(e2)) != null) {
+    return t8[1].split(",").map(function(e22, t22) {
       return t22 === 3 ? Math.floor(255 * parseFloat(e22.trim())) : Math.min(255, parseInt(e22.trim()));
     });
   }
   var i = e2.toLowerCase();
   if (hasOwn(predefinedColor, i)) {
-    t12 = /^#([0-9|A-F|a-f]{6,8})$/.exec(predefinedColor[i]);
-    const n = parseInt(t12[1].slice(0, 2), 16);
-    const o = parseInt(t12[1].slice(2, 4), 16);
-    const r = parseInt(t12[1].slice(4, 6), 16);
-    let a = parseInt(t12[1].slice(6, 8), 16);
+    t8 = /^#([0-9|A-F|a-f]{6,8})$/.exec(predefinedColor[i]);
+    const n = parseInt(t8[1].slice(0, 2), 16);
+    const o = parseInt(t8[1].slice(2, 4), 16);
+    const r = parseInt(t8[1].slice(4, 6), 16);
+    let a = parseInt(t8[1].slice(6, 8), 16);
     a = a >= 0 ? a : 255;
     return [n, o, r, a];
   }
@@ -6677,11 +6287,12 @@ class SelectorQuery {
     return this._nodesRef;
   }
   in(component) {
+    var _a;
     this._component = resolveComponentInstance(component);
-    if (this._component && this._component.$root) {
-      const root = resolveComponentInstance(this._component.$root);
-      if (root) {
-        this._page = root;
+    if (this._component) {
+      const page = (_a = this._component.$.$pageInstance) == null ? void 0 : _a.proxy;
+      if (page) {
+        this._page = page;
       }
     }
     return this;
@@ -7005,84 +6616,92 @@ const eventTransport = /* @__PURE__ */ new Emitter();
 let activeBeforeAppRouteContext;
 const MAX_APP_ROUTE_REWRITE_COUNT = 100;
 const APP_ROUTE_ERROR_CODE = 4;
-function createAppRouteRuntime(options = {}) {
-  let routeEventId = 0;
-  const onAppRoute2 = /* @__PURE__ */ defineOnApi(API_ON_APP_ROUTE, () => {
-  }, {
+const onAppRoute = /* @__PURE__ */ defineOnApi(
+  API_ON_APP_ROUTE,
+  () => {
+  },
+  {
     eventTransport
-  });
-  const offAppRoute2 = /* @__PURE__ */ defineOffApi(API_OFF_APP_ROUTE, () => {
-  }, {
+  }
+);
+const offAppRoute = /* @__PURE__ */ defineOffApi(
+  API_OFF_APP_ROUTE,
+  () => {
+  },
+  {
     allowClearAll: true,
     eventTransport
-  });
-  const onBeforeAppRoute2 = /* @__PURE__ */ defineOnApi(
-    API_ON_BEFORE_APP_ROUTE,
-    () => {
-    },
-    { eventTransport }
-  );
-  const offBeforeAppRoute2 = /* @__PURE__ */ defineOffApi(
-    API_OFF_BEFORE_APP_ROUTE,
-    () => {
-    },
-    {
-      allowClearAll: true,
-      eventTransport
-    }
-  );
-  const rewriteRoute2 = /* @__PURE__ */ defineAsyncApi(
-    API_REWRITE_ROUTE,
-    ({ url, preserveQuery }, { resolve, reject }) => {
-      const rejectRewriteRoute = (errMsg) => reject(errMsg, { errCode: APP_ROUTE_ERROR_CODE });
-      const context = activeBeforeAppRouteContext;
-      if (!context) {
-        rejectRewriteRoute(
-          "rewriteRoute is only allowed in a onBeforeAppRoute callback"
-        );
-        return;
-      }
-      if (context.event.openType === "navigateBack") {
-        rejectRewriteRoute(
-          'a "navigateBack" event is not allowed to be rewritten'
-        );
-        return;
-      }
-      if (context.rewrite) {
-        rejectRewriteRoute(
-          `rewriteRoute can only be called once in a route event, this page has been rewritten to "${context.rewrite.path}"`
-        );
-        return;
-      }
-      if ((context.rewriteCount || 0) >= MAX_APP_ROUTE_REWRITE_COUNT) {
-        rejectRewriteRoute(
-          `rewriteRoute exceeded the maximum rewrite count of ${MAX_APP_ROUTE_REWRITE_COUNT}`
-        );
-        return;
-      }
-      if (!context.normalizeRewriteRoute) {
-        rejectRewriteRoute("not supported");
-        return;
-      }
-      const rewrite = context.normalizeRewriteRoute(
-        { url, preserveQuery },
-        context.event
+  }
+);
+const onBeforeAppRoute = /* @__PURE__ */ defineOnApi(
+  API_ON_BEFORE_APP_ROUTE,
+  () => {
+  },
+  { eventTransport }
+);
+const offBeforeAppRoute = /* @__PURE__ */ defineOffApi(
+  API_OFF_BEFORE_APP_ROUTE,
+  () => {
+  },
+  {
+    allowClearAll: true,
+    eventTransport
+  }
+);
+const rewriteRoute = /* @__PURE__ */ defineAsyncApi(
+  API_REWRITE_ROUTE,
+  ({ url, preserveQuery }, { resolve, reject }) => {
+    const rejectRewriteRoute = (errMsg) => reject(errMsg, { errCode: APP_ROUTE_ERROR_CODE });
+    const context = activeBeforeAppRouteContext;
+    if (!context) {
+      rejectRewriteRoute(
+        "rewriteRoute is only allowed in a onBeforeAppRoute callback"
       );
-      if (typeof rewrite === "string") {
-        rejectRewriteRoute(rewrite);
-        return;
-      }
-      context.rewrite = rewrite;
-      resolve();
-    },
-    {
-      url: {
-        type: String,
-        required: true
-      },
-      preserveQuery: Boolean
+      return;
     }
-  );
+    if (context.event.openType === "navigateBack") {
+      rejectRewriteRoute(
+        'a "navigateBack" event is not allowed to be rewritten'
+      );
+      return;
+    }
+    if (context.rewrite) {
+      rejectRewriteRoute(
+        `rewriteRoute can only be called once in a route event, this page has been rewritten to "${context.rewrite.path}"`
+      );
+      return;
+    }
+    if ((context.rewriteCount || 0) >= MAX_APP_ROUTE_REWRITE_COUNT) {
+      rejectRewriteRoute(
+        `rewriteRoute exceeded the maximum rewrite count of ${MAX_APP_ROUTE_REWRITE_COUNT}`
+      );
+      return;
+    }
+    if (!context.normalizeRewriteRoute) {
+      rejectRewriteRoute("not supported");
+      return;
+    }
+    const rewrite = context.normalizeRewriteRoute(
+      { url, preserveQuery },
+      context.event
+    );
+    if (typeof rewrite === "string") {
+      rejectRewriteRoute(rewrite);
+      return;
+    }
+    context.rewrite = rewrite;
+    resolve();
+  },
+  {
+    url: {
+      type: String,
+      required: true
+    },
+    preserveQuery: Boolean
+  }
+);
+function createAppRouteRuntime(options = {}) {
+  let routeEventId = 0;
   function createAppRouteContext2(event) {
     const timeStamp = event.timeStamp ?? Date.now();
     return {
@@ -7134,11 +6753,6 @@ function createAppRouteRuntime(options = {}) {
     }
   }
   return {
-    onAppRoute: onAppRoute2,
-    offAppRoute: offAppRoute2,
-    onBeforeAppRoute: onBeforeAppRoute2,
-    offBeforeAppRoute: offBeforeAppRoute2,
-    rewriteRoute: rewriteRoute2,
     createAppRouteContext: createAppRouteContext2,
     dispatchBeforeAppRoute,
     dispatchAppRoute: dispatchAppRoute2
@@ -7252,8 +6866,8 @@ const SetClipboardDataOptions = {
   beforeSuccess(res, params) {
     if (!params.showToast)
       return;
-    const { t: t12 } = useI18n();
-    const title = t12("uni.setClipboardData.success");
+    const { t: t8 } = useI18n();
+    const title = t8("uni.setClipboardData.success");
     if (title) {
       uni.showToast({
         title,
@@ -7922,13 +7536,13 @@ const FRONT_COLORS = ["#ffffff", "#000000"];
 const API_SET_NAVIGATION_BAR_COLOR = "setNavigationBarColor";
 const SetNavigationBarColorOptions = {
   formatArgs: {
-    animation(animation2, params) {
-      if (!animation2) {
-        animation2 = { duration: 0, timingFunc: "linear" };
+    animation(animation, params) {
+      if (!animation) {
+        animation = { duration: 0, timingFunc: "linear" };
       }
       params.animation = {
-        duration: animation2.duration || 0,
-        timingFunc: animation2.timingFunc || "linear"
+        duration: animation.duration || 0,
+        timingFunc: animation.timingFunc || "linear"
       };
     }
   }
@@ -8258,13 +7872,13 @@ const initIntersectionObserverPolyfill = function() {
     var threshold2 = opt_threshold || [0];
     if (!Array.isArray(threshold2))
       threshold2 = [threshold2];
-    return threshold2.sort().filter(function(t12, i, a) {
-      if (typeof t12 != "number" || isNaN(t12) || t12 < 0 || t12 > 1) {
+    return threshold2.sort().filter(function(t8, i, a) {
+      if (typeof t8 != "number" || isNaN(t8) || t8 < 0 || t8 > 1) {
         throw new Error(
           "threshold must be a number between 0 and 1 inclusively"
         );
       }
-      return t12 !== a[i - 1];
+      return t8 !== a[i - 1];
     });
   };
   IntersectionObserver2.prototype._parseRootMargin = function(opt_rootMargin) {
@@ -8713,7 +8327,7 @@ function requestComponentObserver($el, options, callback) {
     }
   } else {
     intersectionObserver.USE_MUTATION_OBSERVER = false;
-    const el = $el.matches(options.selector) ? $el : $el.querySelector(options.selector);
+    const el = "matches" in $el && $el.matches(options.selector) ? $el : $el.querySelector(options.selector);
     if (!el) {
       console.warn(
         `Node ${options.selector} is not found. Intersection observer will not trigger.`
@@ -8724,108 +8338,6 @@ function requestComponentObserver($el, options, callback) {
   }
   return intersectionObserver;
 }
-function removeNonTabBarPages(targetPageId) {
-  const curTabBarPageVm = getCurrentPageVm();
-  if (!curTabBarPageVm) {
-    return;
-  }
-  const pagesMap = getCurrentPagesMap();
-  const keys = pagesMap.keys();
-  for (const routeKey of keys) {
-    const page = pagesMap.get(routeKey);
-    if (!page.$.__isTabBar) {
-      removePage(routeKey);
-    } else {
-      page.$.__isActive = targetPageId !== void 0 && getPage$BasePage(page).id === targetPageId;
-    }
-  }
-  if (curTabBarPageVm.$.__isTabBar && (targetPageId === void 0 || getPage$BasePage(curTabBarPageVm).id !== targetPageId)) {
-    curTabBarPageVm.$.__isVisible = false;
-    invokeHook(curTabBarPageVm, ON_HIDE);
-  }
-}
-function isSamePage(url, $page) {
-  return url === $page.fullPath || url === "/" && $page.meta.isEntry;
-}
-function getTabBarPageId(url) {
-  const pages = getCurrentPagesMap().values();
-  for (const page of pages) {
-    const $page = getPage$BasePage(page);
-    if (isSamePage(url, $page)) {
-      page.$.__isActive = true;
-      return $page.id;
-    }
-  }
-}
-const switchTab = /* @__PURE__ */ defineAsyncApi(
-  API_SWITCH_TAB,
-  // @ts-expect-error
-  ({ url, tabBarText, isAutomatedTesting }, { resolve, reject }) => {
-    if (!entryPageState.handledBeforeEntryPageRoutes) {
-      switchTabPagesBeforeEntryPages.push({
-        args: { type: API_SWITCH_TAB, url, tabBarText, isAutomatedTesting },
-        resolve,
-        reject
-      });
-      return;
-    }
-    return navigate(
-      { type: API_SWITCH_TAB, url, tabBarText, isAutomatedTesting },
-      void 0
-    ).then(resolve).catch(reject);
-  },
-  SwitchTabProtocol,
-  SwitchTabOptions
-);
-function removeLastPage() {
-  var _a;
-  const page = (_a = getCurrentPage()) == null ? void 0 : _a.vm;
-  if (!page) {
-    return;
-  }
-  const $page = getPage$BasePage(page);
-  removePage(normalizeRouteKey($page.path, $page.id));
-}
-const redirectTo = /* @__PURE__ */ defineAsyncApi(
-  API_REDIRECT_TO,
-  // @ts-expect-error
-  ({ url, isAutomatedTesting }, { resolve, reject }) => {
-    if (!entryPageState.handledBeforeEntryPageRoutes) {
-      redirectToPagesBeforeEntryPages.push({
-        args: { type: API_REDIRECT_TO, url, isAutomatedTesting },
-        resolve,
-        reject
-      });
-      return;
-    }
-    return navigate({ type: API_REDIRECT_TO, url, isAutomatedTesting }).then(resolve).catch(reject);
-  },
-  RedirectToProtocol,
-  RedirectToOptions
-);
-function removeAllPages() {
-  const keys = getCurrentPagesMap().keys();
-  for (const routeKey of keys) {
-    removePage(routeKey);
-  }
-}
-const reLaunch = /* @__PURE__ */ defineAsyncApi(
-  API_RE_LAUNCH,
-  // @ts-expect-error
-  ({ url, isAutomatedTesting }, { resolve, reject }) => {
-    if (!entryPageState.handledBeforeEntryPageRoutes) {
-      reLaunchPagesBeforeEntryPages.push({
-        args: { type: API_RE_LAUNCH, url, isAutomatedTesting },
-        resolve,
-        reject
-      });
-      return;
-    }
-    return navigate({ type: API_RE_LAUNCH, url, isAutomatedTesting }).then(resolve).catch(reject);
-  },
-  ReLaunchProtocol,
-  ReLaunchOptions
-);
 function normalizeAppRoutePath(path) {
   const route = getRouteOptions(path, true);
   const pagePath = route == null ? void 0 : route.meta.route;
@@ -8861,11 +8373,6 @@ const launchExecutorReady = new Promise((resolve) => {
   resolveLaunchExecutor = resolve;
 });
 let singlePageAppRouteContext;
-const onAppRoute = appRouteRuntime.onAppRoute;
-const offAppRoute = appRouteRuntime.offAppRoute;
-const onBeforeAppRoute = appRouteRuntime.onBeforeAppRoute;
-const offBeforeAppRoute = appRouteRuntime.offBeforeAppRoute;
-const rewriteRoute = appRouteRuntime.rewriteRoute;
 function createAppRouteContext(path, query, openType, notFound = false) {
   return appRouteRuntime.createAppRouteContext({
     path: normalizeAppRoutePath(path),
@@ -9236,29 +8743,16 @@ function handleBeforeEntryPageRoutes() {
     return;
   }
   entryPageState.handledBeforeEntryPageRoutes = true;
-  const navigateToPages = [...navigateToPagesBeforeEntryPages];
-  navigateToPagesBeforeEntryPages.length = 0;
-  navigateToPages.forEach(
-    ({ args, resolve, reject }) => (
-      // @ts-expect-error
-      navigate(args).then(resolve).catch(reject)
-    )
-  );
-  const switchTabPages = [...switchTabPagesBeforeEntryPages];
-  switchTabPagesBeforeEntryPages.length = 0;
-  switchTabPages.forEach(({ args, resolve, reject }) => {
-    navigate(args, void 0).then(resolve).catch(reject);
-  });
-  const redirectToPages = [...redirectToPagesBeforeEntryPages];
-  redirectToPagesBeforeEntryPages.length = 0;
-  redirectToPages.forEach(({ args, resolve, reject }) => {
-    navigate(args).then(resolve).catch(reject);
-  });
-  const reLaunchPages = [...reLaunchPagesBeforeEntryPages];
-  reLaunchPagesBeforeEntryPages.length = 0;
-  reLaunchPages.forEach(({ args, resolve, reject }) => {
-    navigate(args).then(resolve).catch(reject);
-  });
+  for (const queue2 of [
+    navigateToPagesBeforeEntryPages,
+    switchTabPagesBeforeEntryPages,
+    redirectToPagesBeforeEntryPages,
+    reLaunchPagesBeforeEntryPages
+  ]) {
+    const pending = [...queue2];
+    queue2.length = 0;
+    pending.forEach((execute) => execute());
+  }
 }
 const ua = navigator.userAgent;
 const isAndroid = /* @__PURE__ */ /android/i.test(ua);
@@ -9661,8 +9155,38 @@ function initLaunchOptions({
   extend(enterOptions, launchOptions);
   return extend({}, launchOptions);
 }
-function getScopeId(instance2) {
-  return instance2.type.__scopeId;
+function getScopeId(instance) {
+  return instance.type.__scopeId;
+}
+function getPageBody(instance) {
+  var _a;
+  return (_a = getPageInstanceByChild(instance)) == null ? void 0 : _a.__pageBodyEl;
+}
+function usePageTeleportTarget() {
+  const pageBody = getPageBody(getCurrentInstance());
+  if (pageBody)
+    return pageBody;
+  const id2 = useCurrentPageId();
+  return id2 == null ? null : `uni-page-body[data-page-id="${id2}"]`;
+}
+function usePageBodyScrollPosition(instance) {
+  let position;
+  onBeforeDeactivate(() => {
+    const body = getPageBody(instance);
+    if (body) {
+      position = { left: body.scrollLeft, top: body.scrollTop };
+    }
+  });
+  onActivated(() => {
+    const body = getPageBody(instance);
+    if (body && position) {
+      body.scrollLeft = position.left;
+      body.scrollTop = position.top;
+    }
+  });
+}
+function normalizePageSelector(selector) {
+  return selector.replace(/^(\s*)page(?=\s|$)/i, "$1uni-page-body");
 }
 const SAFE_AREA_INSET_PROPERTY_PREFIX = "--uni-safe-area-inset-";
 function getSafeAreaInset(style, position) {
@@ -9715,7 +9239,6 @@ let escBackPageNum = 0;
 const homeDialogPages = [];
 const homeSystemDialogPages = [];
 function getPageElement(page) {
-  var _a;
   const currentPage = getCurrentPage();
   if (page !== currentPage) {
     const dialogPages = currentPage.getDialogPages();
@@ -9728,13 +9251,18 @@ function getPageElement(page) {
       }
     }
   }
-  const pageEle = document.querySelector(
-    `uni-page[data-page="${(_a = page.vm) == null ? void 0 : _a.route}"]`
-  );
+  const pageEle = page.vm && getPageBody(page.vm.$);
   if (!pageEle) {
     throw new Error("page not found");
   }
   return pageEle;
+}
+function getPageBodyElement(page) {
+  const pageElement = getPageElement(page);
+  return pageElement;
+}
+function getQueryPageBody(page) {
+  return page.vm && getPageBody(page.vm.$) || null;
 }
 class UniPageImpl {
   constructor({
@@ -9755,13 +9283,12 @@ class UniPageImpl {
     return this.pageBody.width;
   }
   get height() {
-    const pageEle = getPageElement(this);
-    const pageHead = pageEle.querySelector("uni-page-head");
+    var _a, _b, _c;
+    const pageHead = (_c = (_b = (_a = this.vm) == null ? void 0 : _a.$pageLayoutInstance) == null ? void 0 : _b.refs.pageHead) == null ? void 0 : _c.$el;
     return this.pageBody.height + (pageHead ? pageHead.clientHeight : 0);
   }
   get pageBody() {
-    const pageEle = getPageElement(this);
-    const pageBody = pageEle.querySelector("uni-page-wrapper");
+    const pageBody = getPageBodyElement(this);
     const pageWrapperInfo = getPageWrapperInfo(pageBody);
     return {
       top: pageWrapperInfo.top,
@@ -9773,8 +9300,7 @@ class UniPageImpl {
     };
   }
   get safeAreaInsets() {
-    const pageEle = getPageElement(this);
-    const pageBody = pageEle.querySelector("uni-page-wrapper");
+    const pageBody = getPageBodyElement(this);
     return getSafeAreaInsets(pageBody);
   }
   getPageStyle() {
@@ -9842,27 +9368,37 @@ class UniPageImpl {
     if (currentPage !== this) {
       return null;
     }
-    const uniPageBody = document.querySelector("uni-page-body");
+    const uniPageBody = getQueryPageBody(this);
     return uniPageBody ? uniPageBody.querySelector(`#${id2}`) : null;
   }
   querySelector(selector) {
     const currentPage = getCurrentPage();
-    if (currentPage !== this) {
+    if (currentPage !== this && (!currentPage || currentPage !== this.getParentPage())) {
       return null;
     }
-    const uniPageBody = document.querySelector("uni-page-body");
+    const uniPageBody = getQueryPageBody(this);
+    const normalizedSelector = normalizePageSelector(selector);
+    if (normalizedSelector !== selector && (uniPageBody == null ? void 0 : uniPageBody.matches(normalizedSelector))) {
+      return uniPageBody;
+    }
+    selector = normalizedSelector;
     return uniPageBody ? uniPageBody.querySelector(selector) : null;
   }
   querySelectorAll(selector) {
     const res = [];
     const currentPage = getCurrentPage();
-    if (currentPage !== this) {
+    if (currentPage !== this && (!currentPage || currentPage !== this.getParentPage())) {
       return res;
     }
-    const uniPageBody = document.querySelector("uni-page-body");
+    const uniPageBody = getQueryPageBody(this);
     if (!uniPageBody) {
       return res;
     }
+    const normalizedSelector = normalizePageSelector(selector);
+    if (normalizedSelector !== selector && uniPageBody.matches(normalizedSelector)) {
+      res.push(uniPageBody);
+    }
+    selector = normalizedSelector;
     const nodeList = uniPageBody.querySelectorAll(selector);
     nodeList.forEach((node) => {
       res.push(node);
@@ -9880,7 +9416,7 @@ class UniPageImpl {
     if (currentPage !== this) {
       return null;
     }
-    return document.querySelector("uni-page-body");
+    return getQueryPageBody(this);
   }
   getDialogPages() {
     return [];
@@ -9955,29 +9491,23 @@ class UniDialogPageImpl extends UniPageImpl {
     this.$triggerParentHide = !!$triggerParentHide;
   }
   getElementById(id2) {
-    var _a;
     const currentPage = getCurrentPage();
     if (currentPage !== this.getParentPage()) {
       return null;
     }
-    const uniPageBody = document.querySelector(
-      `uni-page[data-page="${(_a = this.vm) == null ? void 0 : _a.route}"] uni-page-body`
-    );
+    const uniPageBody = getQueryPageBody(this);
     return uniPageBody ? uniPageBody.querySelector(`#${id2}`) : null;
   }
   getHTMLElement() {
-    var _a;
     const currentPage = getCurrentPage();
     if (currentPage !== this.getParentPage()) {
       return null;
     }
-    return document.querySelector(
-      `uni-page[data-page="${(_a = this.vm) == null ? void 0 : _a.route}"] uni-page-body`
-    );
+    return getQueryPageBody(this);
   }
 }
 function initXPage(vm, route, page) {
-  var _a, _b, _c;
+  var _a, _b;
   initPageVm(vm, page);
   if (!("$pageLayoutInstance" in vm)) {
     Object.defineProperty(vm, "$pageLayoutInstance", {
@@ -10034,20 +9564,12 @@ function initXPage(vm, route, page) {
     pageInstance.$dialogPage.$vm = vm;
     vm.$basePage.fullPath = vm.$basePage.path;
   }
-  const pageElement = (_c = pageInstance.proxy) == null ? void 0 : _c.$el;
-  if (pageElement instanceof Element) {
-    setUniElementPage(pageElement, vm.$.page);
+  {
+    onMounted(() => {
+      const pageElement = getPageBody(vm.$);
+      pageElement && setUniElementPage(pageElement, vm.$.page);
+    });
   }
-}
-function useBackgroundColorContent$1(vm) {
-  vm && watchEffect(() => {
-    const uniPageBody = document.querySelector(
-      `uni-page[data-page="${vm.route}"] uni-page-body`
-    );
-    if (uniPageBody && vm.$basePage.meta.backgroundColorContent) {
-      uniPageBody.style.backgroundColor = vm.$basePage.meta.backgroundColorContent;
-    }
-  });
 }
 function handleEscKeyPress(event) {
   if (event.key !== "Escape" && event.key !== "Esc") {
@@ -10355,120 +9877,108 @@ function updateCurPageAttrs(pageMeta) {
     document.body.setAttribute(uvueDirKey, "");
   }
 }
-function onPageShow(instance2, pageMeta) {
-  updateCurPageBodyScopeId(instance2);
-  updateBodyScopeId(instance2);
-  updateCurPageCssVar(pageMeta);
+function onPageShow(instance, pageMeta) {
+  const isDialogPage = isDialogPageInstance(getPageInstanceByChild(instance));
+  updateCurPageBodyScopeId(instance);
   updateCurPageAttrs();
-  if (isDialogPageInstance(getPageInstanceByChild(instance2))) {
-    return;
+  if (!isDialogPage) {
+    updateCurPageCssVar(pageMeta);
   }
-  initPageScrollListener(instance2, pageMeta);
+  {
+    initPageScrollListener(instance, pageMeta);
+  }
 }
-function onPageReady(instance2) {
-  if (!updateCurPageBodyScopeId(instance2) && process.env.NODE_ENV !== "production") {
+function onPageReady(instance) {
+  if (!updateCurPageBodyScopeId(instance) && process.env.NODE_ENV !== "production") {
     console.warn("uni-page-body not found");
   }
 }
-function updateCurPageBodyScopeId(instance2) {
+function updateCurPageBodyScopeId(instance) {
   var _a, _b;
-  const pageRoot = (_b = (_a = getPageInstanceByChild(instance2)) == null ? void 0 : _a.proxy) == null ? void 0 : _b.$el;
-  const pageBodyEl = pageRoot == null ? void 0 : pageRoot.querySelector("uni-page-body");
+  (_b = (_a = getPageInstanceByChild(instance)) == null ? void 0 : _a.proxy) == null ? void 0 : _b.$el;
+  const pageBodyEl = getPageBody(instance);
   if (!pageBodyEl) {
     return false;
   }
-  const type = instance2.type;
+  const type = instance.type;
   if (type.styleIsolation !== "isolated") {
-    const appScopeId = getScopeId(instance2.root);
+    const appScopeId = getScopeId(instance.root);
     appScopeId && pageBodyEl.setAttribute(appScopeId, "");
   }
-  const pageScopeId = getScopeId(instance2);
+  const pageScopeId = getScopeId(instance);
   pageScopeId && pageBodyEl.setAttribute(pageScopeId, "");
   return true;
 }
-let curScopeId;
-function updateBodyScopeId(instance2) {
-  const scopeId = getScopeId(instance2);
-  const { body } = document;
-  curScopeId && body.removeAttribute(curScopeId);
-  scopeId && body.setAttribute(scopeId, "");
-  curScopeId = scopeId;
+const pageScrollCleanups = /* @__PURE__ */ new WeakMap();
+function initVaporPageScrollListener(instance, pageMeta) {
+  const previousCleanup = pageScrollCleanups.get(instance);
+  previousCleanup == null ? void 0 : previousCleanup();
+  let disposed = false;
+  let removeListeners;
+  const cleanup = () => {
+    disposed = true;
+    removeListeners == null ? void 0 : removeListeners();
+  };
+  pageScrollCleanups.set(instance, cleanup);
+  if (!previousCleanup) {
+    instance.scope.run(
+      () => onScopeDispose(() => {
+        var _a;
+        (_a = pageScrollCleanups.get(instance)) == null ? void 0 : _a();
+        pageScrollCleanups.delete(instance);
+      })
+    );
+  }
+  nextTick(() => {
+    if (disposed || instance.isUnmounted) {
+      return;
+    }
+    const pageBody = getPageBody(instance);
+    if (!pageBody) {
+      return;
+    }
+    const { onPageScroll, onReachBottom } = instance;
+    const navigationBarTransparent = pageMeta.navigationBar.type === "transparent";
+    const opts = { scrollElement: pageBody };
+    const pageId = getPage$BasePage(instance.proxy).id;
+    if ((onPageScroll == null ? void 0 : onPageScroll.length) || navigationBarTransparent) {
+      opts.onPageScroll = createOnPageScroll(
+        pageId,
+        onPageScroll,
+        navigationBarTransparent
+      );
+    }
+    if (onReachBottom == null ? void 0 : onReachBottom.length) {
+      opts.onReachBottom = () => UniViewJSBridge.publishHandler(ON_REACH_BOTTOM, {}, pageId);
+    }
+    let listener2;
+    const stopWatch = watch(
+      [() => pageMeta.disableScroll, () => pageMeta.onReachBottomDistance],
+      ([disableScroll, onReachBottomDistance]) => {
+        if (listener2) {
+          pageBody.removeEventListener("scroll", listener2);
+          listener2.dispose();
+        }
+        if (!disableScroll && (opts.onPageScroll || opts.onReachBottom)) {
+          opts.onReachBottomDistance = onReachBottomDistance || ON_REACH_BOTTOM_DISTANCE;
+          listener2 = createScrollListener(opts);
+          pageBody.addEventListener("scroll", listener2);
+        }
+      },
+      { immediate: true }
+    );
+    removeListeners = () => {
+      stopWatch();
+      if (listener2) {
+        pageBody.removeEventListener("scroll", listener2);
+        listener2.dispose();
+      }
+    };
+  });
 }
-const supportsPassive = /* @__PURE__ */ (() => {
-  let supportsPassive2 = false;
-  try {
-    const opts = {};
-    Object.defineProperty(opts, "passive", {
-      get() {
-        supportsPassive2 = true;
-      }
-    });
-    window.addEventListener("test-passive", () => {
-    }, opts);
-  } catch (e2) {
-  }
-  return supportsPassive2;
-})();
-const passiveOptions$1 = supportsPassive ? {
-  passive: false
-} : false;
-let curScrollListener;
-function initPageScrollListener(instance2, pageMeta) {
-  document.removeEventListener("touchmove", disableScrollListener);
-  if (curScrollListener) {
-    document.removeEventListener("scroll", curScrollListener);
-  }
-  if (pageMeta.disableScroll) {
-    return document.addEventListener(
-      "touchmove",
-      disableScrollListener,
-      passiveOptions$1
-    );
-  }
-  const { onPageScroll, onReachBottom } = instance2;
-  const navigationBarTransparent = pageMeta.navigationBar.type === "transparent";
-  if (!(onPageScroll == null ? void 0 : onPageScroll.length) && !(onReachBottom == null ? void 0 : onReachBottom.length) && !navigationBarTransparent) {
-    return;
-  }
-  const opts = {};
-  const pageId = getPage$BasePage(instance2.proxy).id;
-  if (onPageScroll || navigationBarTransparent) {
-    opts.onPageScroll = createOnPageScroll(
-      pageId,
-      onPageScroll,
-      navigationBarTransparent
-    );
-  }
-  if (onReachBottom == null ? void 0 : onReachBottom.length) {
-    opts.onReachBottomDistance = pageMeta.onReachBottomDistance || ON_REACH_BOTTOM_DISTANCE;
-    opts.onReachBottom = () => UniViewJSBridge.publishHandler(ON_REACH_BOTTOM, {}, pageId);
-  }
-  curScrollListener = createScrollListener(opts);
-  requestAnimationFrame(
-    () => document.addEventListener("scroll", curScrollListener)
-  );
+function initPageScrollListener(instance, pageMeta) {
   {
-    watch(
-      () => pageMeta.onReachBottomDistance,
-      (onReachBottomDistance) => {
-        if (!onReachBottom) {
-          return;
-        }
-        opts.onReachBottomDistance = onReachBottomDistance || ON_REACH_BOTTOM_DISTANCE;
-        document.removeEventListener("scroll", curScrollListener);
-        curScrollListener = createScrollListener(opts);
-        document.addEventListener("scroll", curScrollListener);
-      }
-    );
-    watch(
-      () => pageMeta.disableScroll,
-      (disableScroll) => {
-        document.removeEventListener("touchmove", disableScrollListener);
-        if (disableScroll) {
-          return document.addEventListener("touchmove", disableScrollListener);
-        }
-      }
-    );
+    return initVaporPageScrollListener(instance, pageMeta);
   }
 }
 function createOnPageScroll(pageId, onPageScroll, navigationBarTransparent) {
@@ -10482,9 +9992,6 @@ function createOnPageScroll(pageId, onPageScroll, navigationBarTransparent) {
       });
     }
   };
-}
-function findElem(vm) {
-  return vm.$el;
 }
 function addBase(filePath) {
   const { base: baseUrl } = __uniConfig.router;
@@ -10553,8 +10060,9 @@ function operateMap(id2, pageId, type, data, operateMapCallback2) {
 function createDatasetSnapshot(dataset) {
   return createUniDOMStringMap(dataset);
 }
-function getRootInfo(fields) {
+function getRootInfo(fields, page) {
   const info = {};
+  const root = getPageBody(page.$) || document.documentElement;
   if (fields.id) {
     info.id = "";
   }
@@ -10568,16 +10076,14 @@ function getRootInfo(fields) {
     info.bottom = 0;
   }
   if (fields.size) {
-    info.width = document.documentElement.clientWidth;
-    info.height = document.documentElement.clientHeight;
+    info.width = root.clientWidth;
+    info.height = root.clientHeight;
   }
   if (fields.scrollOffset) {
-    const documentElement = document.documentElement;
-    const body = document.body;
-    info.scrollLeft = documentElement.scrollLeft || body.scrollLeft || 0;
-    info.scrollTop = documentElement.scrollTop || body.scrollTop || 0;
-    info.scrollHeight = documentElement.scrollHeight || body.scrollHeight || 0;
-    info.scrollWidth = documentElement.scrollWidth || body.scrollWidth || 0;
+    info.scrollLeft = root.scrollLeft;
+    info.scrollTop = root.scrollTop;
+    info.scrollHeight = root.scrollHeight;
+    info.scrollWidth = root.scrollWidth;
   }
   return info;
 }
@@ -10585,7 +10091,7 @@ function getNodeInfo(el, fields) {
   const info = {};
   const { top, topWindowHeight } = getWindowOffset();
   if (fields.node) {
-    info.node = el;
+    info.node = getScrollViewContext(el) || el;
   }
   if (fields.id) {
     info.id = el.id;
@@ -10608,8 +10114,8 @@ function getNodeInfo(el, fields) {
   }
   if (isArray(fields.properties)) {
     fields.properties.forEach((prop) => {
-      prop = prop.replace(/-([a-z])/g, function(e2, t12) {
-        return t12.toUpperCase();
+      prop = prop.replace(/-([a-z])/g, function(e2, t8) {
+        return t8.toUpperCase();
       });
     });
   }
@@ -10631,20 +10137,25 @@ function getNodeInfo(el, fields) {
   return info;
 }
 function getNodesInfo(pageVm, component, selector, single, fields) {
-  const instance2 = (component || pageVm).$;
+  const owner = (component || pageVm).$;
+  const instance = owner;
+  const normalizedSelector = normalizePageSelector(selector);
+  const pageBody = normalizedSelector !== selector && (!component || component === pageVm || owner.$pageInstance === owner) ? getPageBody(owner) : void 0;
   if (single) {
-    const node = querySelectorInComponent(instance2, selector);
+    const node = pageBody ? pageBody.matches(normalizedSelector) ? pageBody : pageBody.querySelector(normalizedSelector) : querySelectorInComponent(instance, normalizedSelector);
     return node ? getNodeInfo(node, fields) : null;
   }
-  return querySelectorAllInComponent(instance2, selector).map(
-    (node) => getNodeInfo(node, fields)
-  );
+  const nodes = pageBody ? [
+    ...pageBody.matches(normalizedSelector) ? [pageBody] : [],
+    ...pageBody.querySelectorAll(normalizedSelector)
+  ] : querySelectorAllInComponent(instance, normalizedSelector);
+  return nodes.map((node) => getNodeInfo(node, fields));
 }
 function requestComponentInfo(page, reqs, callback) {
   const result = [];
   reqs.forEach(({ component, selector, single, fields }) => {
     if (component === null) {
-      result.push(getRootInfo(fields));
+      result.push(getRootInfo(fields, page));
     } else {
       result.push(getNodesInfo(page, component, selector, single, fields));
     }
@@ -10653,27 +10164,75 @@ function requestComponentInfo(page, reqs, callback) {
 }
 function setCurrentPageMeta(_page, { pageStyle, rootFontSize }) {
   if (pageStyle) {
-    const pageElm = document.querySelector("uni-page-body") || document.body;
-    pageElm.setAttribute("style", pageStyle);
+    const pageElm = _page && getPageBody(_page.$);
+    if (pageElm) {
+      const properties = [
+        "--uni-safe-area-inset-top",
+        "--uni-safe-area-inset-right",
+        "--uni-safe-area-inset-bottom",
+        "--uni-safe-area-inset-left",
+        "--background-color-content",
+        "--uni-dialog-page-index",
+        "z-index",
+        "overflow-y"
+      ].map((name) => [
+        name,
+        pageElm.style.getPropertyValue(name),
+        pageElm.style.getPropertyPriority(name)
+      ]);
+      pageElm.setAttribute("style", pageStyle);
+      properties.forEach(([name, value, priority]) => {
+        if (value && !pageElm.style.getPropertyValue(name)) {
+          pageElm.style.setProperty(name, value, priority);
+        }
+      });
+    }
   }
   if (rootFontSize && document.documentElement.style.fontSize !== rootFontSize) {
     document.documentElement.style.fontSize = rootFontSize;
   }
 }
+const componentObservers = /* @__PURE__ */ new WeakMap();
 function addIntersectionObserver({ reqId, component, options, callback }, _pageId) {
-  const $el = findElem(component);
-  ($el.__io || ($el.__io = {}))[reqId] = requestComponentObserver(
-    $el,
+  const instance = component.$;
+  const observer = requestComponentObserver(
+    {
+      querySelector(selector) {
+        const normalizedSelector = normalizePageSelector(selector);
+        const pageBody = normalizedSelector !== selector && component.$.$pageInstance === component.$ ? getPageBody(component.$) : void 0;
+        return pageBody ? pageBody.matches(normalizedSelector) ? pageBody : pageBody.querySelector(normalizedSelector) : querySelectorInComponent(instance, normalizedSelector);
+      },
+      querySelectorAll(selector) {
+        const normalizedSelector = normalizePageSelector(selector);
+        const pageBody = normalizedSelector !== selector && component.$.$pageInstance === component.$ ? getPageBody(component.$) : void 0;
+        return pageBody ? [
+          ...pageBody.matches(normalizedSelector) ? [pageBody] : [],
+          ...pageBody.querySelectorAll(normalizedSelector)
+        ] : querySelectorAllInComponent(instance, normalizedSelector);
+      }
+    },
     options,
     callback
   );
+  let observers = componentObservers.get(instance);
+  if (!observers) {
+    componentObservers.set(instance, observers = /* @__PURE__ */ new Map());
+  }
+  observers.set(reqId, observer);
 }
 function removeIntersectionObserver({ reqId, component }, _pageId) {
-  const $el = findElem(component);
-  const intersectionObserver = $el.__io && $el.__io[reqId];
-  if (intersectionObserver) {
-    intersectionObserver.disconnect();
-    delete $el.__io[reqId];
+  const instance = component.$;
+  const observers = componentObservers.get(instance);
+  if (!observers) {
+    return;
+  }
+  const observer = observers.get(reqId);
+  if (observer) {
+    observer.disconnect();
+    observers.delete(reqId);
+    if (!observers.size) {
+      componentObservers.delete(instance);
+    }
   }
 }
 let mediaQueryObservers = {};
@@ -10821,32 +10380,36 @@ const loadFontFace = /* @__PURE__ */ defineAsyncApi(
   },
   LoadFontFaceProtocol
 );
-const t0$G = template("<img>");
-const t1$l = template("<div class=uni-tabbar__mid>");
-const t2$b = template("<div class=uni-tabbar__iconfont> ");
-const t3$8 = template("<div>");
-const t4$5 = template("<div class=uni-tabbar__label> ");
-const t5$4 = template("<div> ");
-const t6$3 = template("<div class=uni-tabbar__item><!><div class=uni-tabbar__bd></div>");
-const t7$2 = template("<uni-tabbar><div class=uni-tabbar><div class=uni-tabbar-border></div></div><div class=uni-placeholder>", 1);
+const _t0$f = template("<div class=uni-tabbar><div class=uni-tabbar-border></div> </div>");
+const _t1$7 = template("<div class=uni-placeholder>");
+const _t2$4 = template("<div class=uni-tabbar__iconfont> ");
+const _t3$4 = template("<div>");
+const _t4$4 = template("<img>");
+const _t5$1 = template("<div class=uni-tabbar__label> ");
+const _t6$1 = template("<div> ");
+const _t7$1 = template("<div class=uni-tabbar__item> <div class=uni-tabbar__bd>", 1);
+const _t8$1 = template("<div class=uni-tabbar__mid>", 1);
 const UNI_TABBAR_ICON_FONT = "UniTabbarIconFont";
+const _middleButton = {
+  width: "50px",
+  height: "50px",
+  iconWidth: "24px"
+};
 const DEFAULT_BG_COLOR = "#f7f7fa";
 const BLUR_EFFECT_COLOR_DARK = "rgb(0, 0, 0, 0.8)";
 const BLUR_EFFECT_COLOR_LIGHT = "rgb(250, 250, 250, 0.8)";
-const _sfc_main$G = /* @__PURE__ */ defineVaporComponent({
-  ...{
-    name: "TabBar",
-    __reserved: true,
-    compatConfig: { MODE: 3 }
-  },
-  __name: "tabBar",
-  setup(__props) {
-    const hasMidButton = __UNI_FEATURE_TABBAR_MIDBUTTON__;
-    const _middleButton = {
-      width: "50px",
-      height: "50px",
-      iconWidth: "24px"
-    };
+const BLUR_EFFECT_COLORS = {
+  dark: BLUR_EFFECT_COLOR_DARK,
+  light: BLUR_EFFECT_COLOR_LIGHT,
+  extralight: BLUR_EFFECT_COLOR_LIGHT
+};
+const BORDER_COLORS = {
+  white: "rgba(255, 255, 255, 0.33)",
+  black: "rgba(0, 0, 0, 0.33)"
+};
+const TabBar = /* @__PURE__ */ defineSystemComponent({
+  name: "TabBar",
+  setup() {
     const visibleList = ref([]);
     const tabBar = useTabBar();
     useVisibleList(tabBar, visibleList);
@@ -10861,150 +10424,6 @@ const _sfc_main$G = /* @__PURE__ */ defineVaporComponent({
         });
       }
     });
-    function useTabBarCssVar(tabBar2) {
-      watch(
-        () => tabBar2.shown,
-        (value) => {
-          updatePageCssVar({
-            "--window-bottom": normalizeWindowBottom(
-              value ? parseInt(tabBar2.height) : 0
-            )
-          });
-        }
-      );
-    }
-    function useVisibleList(tabBar2, visibleList2) {
-      const internalMidButton = ref(
-        extend({ type: "midButton" }, tabBar2.midButton)
-      );
-      function setVisibleList() {
-        let tempList = [];
-        tempList = tabBar2.list.filter((item) => item.visible !== false);
-        if (hasMidButton && tabBar2.midButton) {
-          internalMidButton.value = extend(
-            {},
-            _middleButton,
-            internalMidButton.value,
-            tabBar2.midButton
-          );
-          tempList = tempList.filter((item) => !isMidButton(item));
-          if (tempList.length % 2 === 0) {
-            tempList.splice(
-              Math.floor(tempList.length / 2),
-              0,
-              internalMidButton.value
-            );
-          }
-        }
-        visibleList2.value = tempList;
-      }
-      watchEffect(setVisibleList);
-    }
-    function useSwitchTab(route, tabBar2, visibleList2) {
-      watchEffect(() => {
-        const meta = route.meta;
-        if (meta.isTabBar) {
-          const pagePath = meta.route;
-          const index2 = visibleList2.value.findIndex(
-            (item) => item.pagePath === pagePath
-          );
-          tabBar2.selectedIndex = index2;
-        }
-      });
-      return (tabBarItem, index2) => {
-        const { type } = tabBarItem;
-        if (hasMidButton && type === "midButton") {
-          return UniServiceJSBridge.invokeOnCallback(
-            API_ON_TAB_BAR_MID_BUTTON_TAP
-          );
-        }
-        const { pagePath, text: text2 } = tabBarItem;
-        let url = addLeadingSlash(pagePath);
-        if (url === __uniRoutes[0].alias) {
-          url = "/";
-        }
-        if (route.path !== url) {
-          uni.switchTab({ from: "tabBar", url, tabBarText: text2 });
-        } else {
-          invokeHook("onTabItemTap", {
-            index: index2,
-            text: text2,
-            pagePath
-          });
-        }
-      };
-    }
-    const BLUR_EFFECT_COLORS = {
-      dark: BLUR_EFFECT_COLOR_DARK,
-      light: BLUR_EFFECT_COLOR_LIGHT,
-      extralight: BLUR_EFFECT_COLOR_LIGHT
-    };
-    const BORDER_COLORS = {
-      white: "rgba(255, 255, 255, 0.33)",
-      black: "rgba(0, 0, 0, 0.33)"
-    };
-    function useTabBarStyle(tabBar2) {
-      const style2 = computed(() => {
-        let backgroundColor = tabBar2.backgroundColor;
-        const blurEffect = tabBar2.blurEffect;
-        if (!backgroundColor) {
-          if (cssBackdropFilter && blurEffect && blurEffect !== "none") {
-            backgroundColor = BLUR_EFFECT_COLORS[blurEffect];
-          }
-        }
-        return {
-          backgroundColor: backgroundColor || DEFAULT_BG_COLOR,
-          backdropFilter: blurEffect !== "none" ? "blur(10px)" : blurEffect
-        };
-      });
-      const borderStyle2 = computed(() => {
-        const { borderStyle: borderStyle3, borderColor } = tabBar2;
-        if (borderColor && isString(borderColor)) {
-          return {
-            backgroundColor: borderColor
-          };
-        }
-        return {
-          backgroundColor: BORDER_COLORS[borderStyle3] || BORDER_COLORS["black"]
-        };
-      });
-      const placeholderStyle2 = computed(() => {
-        return {
-          height: tabBar2.height
-        };
-      });
-      return {
-        style: style2,
-        borderStyle: borderStyle2,
-        placeholderStyle: placeholderStyle2
-      };
-    }
-    function isMidButton(item) {
-      return item.type === "midButton";
-    }
-    function isRenderedMidButton(item) {
-      return hasMidButton && isMidButton(item);
-    }
-    function getMidButton(item) {
-      return item;
-    }
-    function getItemStyle(item) {
-      if (!isRenderedMidButton(item)) {
-        return;
-      }
-      return {
-        flex: "0 0 " + item.width,
-        position: "relative"
-      };
-    }
-    function getMidButtonStyle(item) {
-      const { width, height, backgroundImage } = getMidButton(item);
-      return {
-        width,
-        height,
-        backgroundImage: backgroundImage ? "url('" + getRealPath(backgroundImage) + "')" : "none"
-      };
-    }
     function isSelected(index2) {
       return tabBar.selectedIndex === index2;
     }
@@ -11026,11 +10445,11 @@ const _sfc_main$G = /* @__PURE__ */ defineVaporComponent({
       }
       return isSelected(index2) ? item.iconfont.selectedColor || item.iconfont.color : item.iconfont.color;
     }
-    function getIconClass(item) {
-      return "uni-tabbar__icon" + (item.text ? " uni-tabbar__icon__diff" : "");
-    }
     function getIconStyle() {
-      return { width: tabBar.iconWidth, height: tabBar.iconWidth };
+      return {
+        width: tabBar.iconWidth,
+        height: tabBar.iconWidth
+      };
     }
     function getIconfontStyle(item, index2) {
       var _a;
@@ -11047,118 +10466,235 @@ const _sfc_main$G = /* @__PURE__ */ defineVaporComponent({
         marginTop: !item.iconPath ? "inherit" : tabBar.spacing
       };
     }
-    const n31 = t7$2();
-    const n29 = child(n31);
-    const n0 = child(n29);
-    const n30 = next(n29);
-    renderEffect(() => {
-      setClass(n31, "uni-tabbar-" + unref(tabBar).position);
-      setStyle(n29, unref(style));
-      setStyle(n0, unref(borderStyle));
-    });
-    setInsertionState(n29, 1);
-    createFor(
-      () => visibleList.value,
-      (_for_item0, _for_key0) => {
-        const n28 = t6$3();
-        const n27 = child(n28);
-        const n26 = next(n27);
-        renderEffect(() => setStyle(n28, getItemStyle(_for_item0.value)));
-        setInsertionState(n28, n27);
-        createIf(() => isRenderedMidButton(_for_item0.value), () => {
-          const n8 = t1$l();
-          renderEffect(() => setStyle(n8, getMidButtonStyle(_for_item0.value)));
-          setInsertionState(n8);
-          createIf(() => getIconPath(_for_item0.value, _for_key0.value), () => {
-            const n7 = t0$G();
-            renderEffect(() => {
-              setStyle(n7, {
-                width: getMidButton(_for_item0.value).iconWidth,
-                height: getMidButton(_for_item0.value).iconWidth
-              });
-              setProp(n7, "src", unref(getRealPath)(getIconPath(_for_item0.value, _for_key0.value)));
+    return () => (() => {
+      const _n4 = createPlainElement("uni-tabbar", { class: () => "uni-tabbar-" + tabBar.position }, () => {
+        const _n2 = _t0$f();
+        const _n0 = child(_n2);
+        const _n1 = next(_n0, true);
+        const _n3 = _t1$7();
+        setNodes(_n1, () => createFor(() => visibleList.value, (item, index2) => (() => {
+          const _n02 = _t7$1();
+          const _n12 = child(_n02, true);
+          const _n29 = next(_n12);
+          on$1(_n02, "click", ($event) => onSwitchTab(item.value, index2.value));
+          setNodes(_n12, () => __UNI_FEATURE_TABBAR_MIDBUTTON__ && (() => {
+            const _n03 = createIf(() => isMidButton(item.value), () => {
+              const _n7 = _t8$1();
+              renderEffect(() => setStyle(_n7, getMidButtonStyle(item.value)));
+              setInsertionState(_n7);
+              createIf(() => getIconPath(item.value, index2.value), () => {
+                const _n42 = _t4$4();
+                renderEffect(() => {
+                  setStyle(_n42, {
+                    width: getMidButton(item.value).iconWidth,
+                    height: getMidButton(item.value).iconWidth
+                  });
+                  setProp(_n42, "src", getRealPath(getIconPath(item.value, index2.value)));
+                });
+                return _n42;
+              }, () => {
+                const _n6 = createNodes(null);
+                return _n6;
+              }, 265);
+              return _n7;
             });
-            return n7;
-          });
-          return n8;
-        });
-        renderEffect(() => setStyle(n26, { height: unref(tabBar).height }));
-        setInsertionState(n26);
-        createIf(
-          () => getIconfontText(_for_item0.value, _for_key0.value),
-          () => {
-            const n14 = t3$8();
-            renderEffect(() => {
-              setClass(n14, getIconClass(_for_item0.value));
-              setStyle(n14, getIconStyle());
-            });
-            setInsertionState(n14);
-            createIf(() => _for_item0.value.type !== "midButton", () => {
-              const n13 = t2$b();
-              const x13 = txt(n13);
-              renderEffect(() => {
-                const _item = _for_item0.value;
-                const _index = _for_key0.value;
-                setStyle(n13, getIconfontStyle(_item, _index));
-                setText(x13, toDisplayString(getIconfontText(_item, _index)));
-              });
-              return n13;
-            });
-            return n14;
-          },
-          () => createIf(() => getIconPath(_for_item0.value, _for_key0.value), () => {
-            const n19 = t3$8();
-            renderEffect(() => {
-              setClass(n19, getIconClass(_for_item0.value));
-              setStyle(n19, getIconStyle());
-            });
-            setInsertionState(n19);
-            createIf(() => _for_item0.value.type !== "midButton", () => {
-              const n18 = t0$G();
-              renderEffect(() => setProp(n18, "src", unref(getRealPath)(getIconPath(_for_item0.value, _for_key0.value))));
-              return n18;
-            });
-            return n19;
-          }),
-          1037
-          /* TRUE_SINGLE_ROOT, FALSE_ELSE_IF, KEYED_INDEX_3 */
-        );
-        setInsertionState(n26, 1);
-        createIf(() => _for_item0.value.text, () => {
-          const n22 = t4$5();
-          const x22 = txt(n22);
+            return _n03;
+          })());
           renderEffect(() => {
-            const _item = _for_item0.value;
-            setStyle(n22, getLabelStyle(_item, _for_key0.value));
-            setText(x22, toDisplayString(_item.text));
+            setStyle(_n02, getItemStyle(item.value));
+            setStyle(_n29, { height: tabBar.height });
           });
-          return n22;
+          setInsertionState(_n29);
+          createIf(() => getIconfontText(item.value, index2.value), () => {
+            const _n9 = _t3$4();
+            renderEffect(() => {
+              setClass(_n9, getIconClass(item.value));
+              setStyle(_n9, getIconStyle());
+            });
+            setInsertionState(_n9);
+            createIf(() => item.value.type !== "midButton", () => {
+              const _n6 = _t2$4();
+              const _x6 = txt(_n6);
+              setNodes(_x6, () => getIconfontText(item.value, index2.value));
+              renderEffect(() => setStyle(_n6, getIconfontStyle(item.value, index2.value)));
+              return _n6;
+            }, () => {
+              const _n8 = createNodes(null);
+              return _n8;
+            }, 265);
+            return _n9;
+          }, () => createIf(() => getIconPath(item.value, index2.value), () => {
+            const _n16 = _t3$4();
+            renderEffect(() => {
+              setClass(_n16, getIconClass(item.value));
+              setStyle(_n16, getIconStyle());
+            });
+            setInsertionState(_n16);
+            createIf(() => item.value.type !== "midButton", () => {
+              const _n13 = _t4$4();
+              renderEffect(() => setProp(_n13, "src", getRealPath(getIconPath(item.value, index2.value))));
+              return _n13;
+            }, () => {
+              const _n15 = createNodes(null);
+              return _n15;
+            }, 777);
+            return _n16;
+          }, () => {
+            const _n18 = createNodes(null);
+            return _n18;
+          }, 1025), 517);
+          setInsertionState(_n29, 1);
+          createIf(() => item.value.text, () => {
+            const _n21 = _t5$1();
+            const _x21 = txt(_n21);
+            setNodes(_x21, () => item.value.text);
+            renderEffect(() => setStyle(_n21, getLabelStyle(item.value, index2.value)));
+            return _n21;
+          }, () => {
+            const _n23 = createNodes(null);
+            return _n23;
+          }, 1289);
+          setInsertionState(_n29, 2);
+          createIf(() => item.value.redDot, () => {
+            const _n26 = _t6$1();
+            const _x26 = txt(_n26);
+            setNodes(_x26, () => item.value.badge);
+            renderEffect(() => setClass(_n26, ["uni-tabbar__reddot", item.value.badge ? "uni-tabbar__badge" : ""]));
+            return _n26;
+          }, () => {
+            const _n28 = createNodes(null);
+            return _n28;
+          }, 1545);
+          return _n02;
+        })(), (item, index2) => isRenderedMidButton(item) ? "midButton" : index2, 8));
+        renderEffect(() => {
+          setStyle(_n2, style.value);
+          setStyle(_n0, borderStyle.value);
+          setStyle(_n3, placeholderStyle.value);
         });
-        setInsertionState(n26, 2);
-        createIf(() => _for_item0.value.redDot, () => {
-          const n25 = t5$4();
-          const x25 = txt(n25);
-          renderEffect(() => {
-            const _item_badge = _for_item0.value.badge;
-            setClass(n25, [
-              "uni-tabbar__reddot",
-              _item_badge ? "uni-tabbar__badge" : ""
-            ]);
-            setText(x25, toDisplayString(_item_badge));
-          });
-          return n25;
-        });
-        on$1(n28, "click", () => unref(onSwitchTab)(_for_item0.value, _for_key0.value));
-        return n28;
-      },
-      (item, index2) => isRenderedMidButton(item) ? "midButton" : index2,
-      8
-      /* IS_SINGLE_NODE */
-    );
-    renderEffect(() => setStyle(n30, unref(placeholderStyle)));
-    return n31;
+        return [_n2, _n3];
+      }, true);
+      return _n4;
+    })();
   }
 });
+function useTabBarCssVar(tabBar) {
+  watch(() => tabBar.shown, (value) => {
+    updatePageCssVar({ "--window-bottom": normalizeWindowBottom(value ? parseInt(tabBar.height) : 0) });
+  });
+}
+function useVisibleList(tabBar, visibleList) {
+  const internalMidButton = __UNI_FEATURE_TABBAR_MIDBUTTON__ ? ref(extend({ type: "midButton" }, tabBar.midButton)) : void 0;
+  function setVisibleList() {
+    let tempList = [];
+    tempList = tabBar.list.filter((item) => item.visible !== false);
+    if (__UNI_FEATURE_TABBAR_MIDBUTTON__ && tabBar.midButton) {
+      internalMidButton.value = extend({}, _middleButton, internalMidButton.value, tabBar.midButton);
+      tempList = tempList.filter((item) => !isMidButton(item));
+      if (tempList.length % 2 === 0) {
+        tempList.splice(Math.floor(tempList.length / 2), 0, internalMidButton.value);
+      }
+    }
+    visibleList.value = tempList;
+  }
+  watchEffect(setVisibleList);
+}
+function useSwitchTab(route, tabBar, visibleList) {
+  watchEffect(() => {
+    const meta = route.meta;
+    if (meta.isTabBar) {
+      const pagePath = meta.route;
+      const index2 = visibleList.value.findIndex((item) => item.pagePath === pagePath);
+      tabBar.selectedIndex = index2;
+    }
+  });
+  return (tabBarItem, index2) => {
+    const { type } = tabBarItem;
+    if (__UNI_FEATURE_TABBAR_MIDBUTTON__ && type === "midButton") {
+      return UniServiceJSBridge.invokeOnCallback(API_ON_TAB_BAR_MID_BUTTON_TAP);
+    }
+    const { pagePath, text: text2 } = tabBarItem;
+    let url = addLeadingSlash(pagePath);
+    if (url === __uniRoutes[0].alias) {
+      url = "/";
+    }
+    if (route.path !== url) {
+      uni.switchTab({
+        from: "tabBar",
+        url,
+        tabBarText: text2
+      });
+    } else {
+      invokeHook("onTabItemTap", {
+        index: index2,
+        text: text2,
+        pagePath
+      });
+    }
+  };
+}
+function useTabBarStyle(tabBar) {
+  const style = computed(() => {
+    let backgroundColor = tabBar.backgroundColor;
+    const blurEffect = tabBar.blurEffect;
+    if (!backgroundColor) {
+      if (cssBackdropFilter && blurEffect && blurEffect !== "none") {
+        backgroundColor = BLUR_EFFECT_COLORS[blurEffect];
+      }
+    }
+    return {
+      backgroundColor: backgroundColor || DEFAULT_BG_COLOR,
+      backdropFilter: blurEffect !== "none" ? "blur(10px)" : blurEffect
+    };
+  });
+  const borderStyle = computed(() => {
+    const { borderStyle: borderStyle2, borderColor } = tabBar;
+    if (borderColor && isString(borderColor)) {
+      return { backgroundColor: borderColor };
+    }
+    return {
+      // 主题解析后的 rgba 可直接使用，未解析的变量仍按原有规则回退。
+      backgroundColor: BORDER_COLORS[borderStyle2] || (isString(borderStyle2) && borderStyle2.startsWith("rgba(") ? borderStyle2 : BORDER_COLORS["black"])
+    };
+  });
+  const placeholderStyle = computed(() => {
+    return { height: tabBar.height };
+  });
+  return {
+    style,
+    borderStyle,
+    placeholderStyle
+  };
+}
+function isMidButton(item) {
+  return item.type === "midButton";
+}
+function isRenderedMidButton(item) {
+  return __UNI_FEATURE_TABBAR_MIDBUTTON__ && isMidButton(item);
+}
+function getMidButton(item) {
+  return item;
+}
+function getItemStyle(item) {
+  if (!isRenderedMidButton(item)) {
+    return;
+  }
+  return {
+    flex: "0 0 " + item.width,
+    position: "relative"
+  };
+}
+function getMidButtonStyle(item) {
+  const { width, height, backgroundImage } = getMidButton(item);
+  return {
+    width,
+    height,
+    backgroundImage: backgroundImage ? "url('" + getRealPath(backgroundImage) + "')" : "none"
+  };
+}
+function getIconClass(item) {
+  return "uni-tabbar__icon" + (item.text ? " uni-tabbar__icon__diff" : "");
+}
 let globalLayoutState;
 function getLayoutState() {
   return globalLayoutState;
@@ -11166,539 +10702,422 @@ function getLayoutState() {
 function setLayoutState(state) {
   globalLayoutState = state;
 }
-const t0$F = template("<uni-top-window><div class=uni-top-window></div><div class=uni-top-window--placeholder>");
-const t1$k = template("<div class=uni-mask>");
-const t2$a = template("<uni-left-window><!><div class=uni-left-window>");
-const t3$7 = template("<uni-right-window><!><div class=uni-right-window>");
-const t4$4 = template("<uni-layout><!><uni-content><uni-main></uni-main>");
-const t5$3 = template("<uni-app>", 1);
-const _sfc_main$F = /* @__PURE__ */ defineVaporComponent({
-  ...{
-    name: "Layout",
-    __reserved: true,
-    compatConfig: { MODE: 3 }
-  },
-  __name: "index-vapor",
-  setup(__props) {
-    const DEFAULT_CSS_VAR_VALUE = "0px";
-    const hasPages = __UNI_FEATURE_PAGES__;
-    const hasResponsive = __UNI_FEATURE_RESPONSIVE__;
-    const hasTopWindow = __UNI_FEATURE_TOPWINDOW__;
-    const hasLeftWindow = __UNI_FEATURE_LEFTWINDOW__;
-    const hasRightWindow = __UNI_FEATURE_RIGHTWINDOW__;
-    const hasTabBar = __UNI_FEATURE_TABBAR__;
+const _t0$e = template("<div class=uni-top-window></div>");
+const _t1$6 = template("<div class=uni-top-window--placeholder>");
+const _t2$3 = template("<div class=uni-mask>");
+const _t3$3 = template("<div class=uni-left-window>");
+const _t4$3 = template("<div class=uni-right-window>");
+const DEFAULT_CSS_VAR_VALUE = "0px";
+const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
+  name: "Layout",
+  setup() {
     const rootRef = ref(null);
     initCssVar();
-    const firstPageComponent = !hasPages && __uniRoutes[0].component;
-    const keepAliveRoute = hasPages ? useKeepAliveRoute() : void 0;
+    const FirstPageComponent = !__UNI_FEATURE_PAGES__ && __uniRoutes[0].component;
+    const keepAliveRoute = __UNI_FEATURE_PAGES__ ? useKeepAliveRoute() : void 0;
     const routeKey = keepAliveRoute == null ? void 0 : keepAliveRoute.routeKey;
     const isTabBar = keepAliveRoute == null ? void 0 : keepAliveRoute.isTabBar;
     const routeCache2 = keepAliveRoute == null ? void 0 : keepAliveRoute.routeCache;
-    const route = hasPages ? useRoute() : void 0;
+    const route = __UNI_FEATURE_PAGES__ ? useRoute() : void 0;
     const { layoutState, windowState } = useState();
     useMaxWidth(layoutState, rootRef);
-    const topWindow = hasTopWindow && useTopWindow(layoutState);
-    const leftWindow = hasLeftWindow && useLeftWindow(layoutState);
-    const rightWindow = hasRightWindow && useRightWindow(layoutState);
+    const topWindow = __UNI_FEATURE_TOPWINDOW__ && useTopWindow(layoutState);
+    const leftWindow = __UNI_FEATURE_LEFTWINDOW__ && useLeftWindow(layoutState);
+    const rightWindow = __UNI_FEATURE_RIGHTWINDOW__ && useRightWindow(layoutState);
     const TopWindow = topWindow && topWindow.component;
     const LeftWindow = leftWindow && leftWindow.component;
     const RightWindow = rightWindow && rightWindow.component;
     const topWindowRef = topWindow && topWindow.windowRef;
     const leftWindowRef = leftWindow && leftWindow.windowRef;
     const rightWindowRef = rightWindow && rightWindow.windowRef;
-    const showTabBar2 = hasTabBar && useShowTabBar();
+    const showTabBar2 = __UNI_FEATURE_TABBAR__ && useShowTabBar();
     const clazz = useAppClass(showTabBar2);
     setLayoutState(layoutState);
-    function useAppClass(showTabBar22) {
-      const showMaxWidth = ref(false);
-      return computed(() => {
-        return {
-          "uni-app--showtabbar": showTabBar22 && showTabBar22.value,
-          "uni-app--maxwidth": showMaxWidth.value
-        };
-      });
-    }
-    function initCssVar() {
-      updateCssVar({
-        "--status-bar-height": DEFAULT_CSS_VAR_VALUE,
-        "--top-window-height": DEFAULT_CSS_VAR_VALUE,
-        "--window-left": DEFAULT_CSS_VAR_VALUE,
-        "--window-right": DEFAULT_CSS_VAR_VALUE,
-        "--window-margin": DEFAULT_CSS_VAR_VALUE,
-        "--tab-bar-height": DEFAULT_CSS_VAR_VALUE
-      });
-    }
-    function initMediaQuery(minWidth, callback) {
-      const mediaQueryList = window.matchMedia("(min-width: " + minWidth + "px)");
-      if (mediaQueryList.addEventListener) {
-        mediaQueryList.addEventListener("change", callback);
-      } else {
-        mediaQueryList.addListener(callback);
-      }
-      return mediaQueryList.matches;
-    }
-    function useMaxWidth(layoutState2, rootRef2) {
-      const route2 = usePageRoute();
-      function checkMaxWidth2() {
-        const windowWidth = document.body.clientWidth;
-        const pages = getCurrentBasePages();
-        let meta = {};
-        if (pages.length > 0) {
-          const curPage = pages[pages.length - 1];
-          meta = getPage$BasePage(curPage).meta;
-        } else {
-          const routeOptions = getRouteOptions(route2.path, true);
-          if (routeOptions) {
-            meta = routeOptions.meta;
-          }
-        }
-        const maxWidth2 = parseInt(
-          String(
-            (hasOwn(meta, "maxWidth") ? meta.maxWidth : __uniConfig.globalStyle.maxWidth) || Number.MAX_SAFE_INTEGER
-          )
-        );
-        let showMaxWidth = false;
-        if (windowWidth > maxWidth2) {
-          showMaxWidth = true;
-        } else {
-          showMaxWidth = false;
-        }
-        if (showMaxWidth && maxWidth2) {
-          layoutState2.marginWidth = (windowWidth - maxWidth2) / 2;
-          nextTick(() => {
-            const rootEl = rootRef2.value;
-            if (rootEl) {
-              rootEl.setAttribute(
-                "style",
-                "max-width:" + maxWidth2 + "px;margin:0 auto;"
-              );
-            }
+    function renderPage() {
+      if (__UNI_FEATURE_PAGES__) {
+        return (() => {
+          const _n0 = createIf(() => route == null ? void 0 : route.meta.route, () => {
+            const _n2 = createComponent(VaporRouterView, { type: () => unref(isTabBar) ? "tabBar" : "" }, (slotProps) => (() => {
+              const _n02 = createComponent(VaporKeepAlive, {
+                "match-by": "key",
+                cache: () => unref(routeCache2)
+              }, () => createDynamicComponent(() => slotProps.Component, null, null, 5, () => unref(routeKey)), true);
+              return _n02;
+            })(), true);
+            return _n2;
           });
-        } else {
-          layoutState2.marginWidth = 0;
-          nextTick(() => {
-            const rootEl = rootRef2.value;
-            if (rootEl) {
-              rootEl.removeAttribute("style");
-            }
-          });
-        }
+          return _n0;
+        })();
       }
-      watch([() => route2.path], checkMaxWidth2);
-      onMounted(() => {
-        checkMaxWidth2();
-        window.addEventListener("resize", checkMaxWidth2);
-      });
+      return (() => {
+        const _n0 = createComponent(FirstPageComponent, null, null, true);
+        return _n0;
+      })();
     }
-    function useState() {
-      const route2 = usePageRoute();
-      if (!hasResponsive) {
-        const layoutState3 = reactive({
-          marginWidth: 0,
-          leftWindowWidth: 0,
-          rightWindowWidth: 0
-        });
-        watch(
-          () => layoutState3.marginWidth,
-          (value) => updateCssVar({ "--window-margin": value + "px" })
-        );
-        watch(
-          () => layoutState3.leftWindowWidth + layoutState3.marginWidth,
-          (value) => {
-            updateCssVar({ "--window-left": value + "px" });
-          }
-        );
-        watch(
-          () => layoutState3.rightWindowWidth + layoutState3.marginWidth,
-          (value) => {
-            updateCssVar({ "--window-right": value + "px" });
-          }
-        );
-        return {
-          layoutState: layoutState3,
-          windowState: computed(() => ({}))
-        };
+    function renderTabBar() {
+      if (__UNI_FEATURE_TABBAR__) {
+        return (() => {
+          const _n0 = createComponent(TabBar, null, null, true);
+          applyVShow(_n0, () => unref(showTabBar2));
+          return _n0;
+        })();
       }
-      const topWindowMediaQuery = ref(false);
-      const leftWindowMediaQuery = ref(false);
-      const rightWindowMediaQuery = ref(false);
-      const showTopWindow2 = computed(
-        () => hasTopWindow && route2.meta.topWindow !== false && topWindowMediaQuery.value
-      );
-      const showLeftWindow2 = computed(
-        () => hasLeftWindow && route2.meta.leftWindow !== false && leftWindowMediaQuery.value
-      );
-      const showRightWindow2 = computed(
-        () => hasRightWindow && route2.meta.rightWindow !== false && rightWindowMediaQuery.value
-      );
-      const layoutState2 = reactive({
-        topWindowMediaQuery,
-        showTopWindow: showTopWindow2,
-        apiShowTopWindow: false,
-        leftWindowMediaQuery,
-        showLeftWindow: showLeftWindow2,
-        apiShowLeftWindow: false,
-        rightWindowMediaQuery,
-        showRightWindow: showRightWindow2,
-        apiShowRightWindow: false,
-        topWindowHeight: 0,
-        marginWidth: 0,
-        leftWindowWidth: 0,
-        rightWindowWidth: 0,
-        navigationBarTitleText: "",
-        topWindowStyle: {},
-        leftWindowStyle: {},
-        rightWindowStyle: {}
-      });
-      const props2 = [
-        "topWindow",
-        "leftWindow",
-        "rightWindow"
-      ];
-      props2.forEach((prop) => {
-        var _a;
-        const matchMedia = (_a = __uniConfig[prop]) == null ? void 0 : _a.matchMedia;
-        let topWindowMinWidth = RESPONSIVE_MIN_WIDTH;
-        if (matchMedia && hasOwn(matchMedia, "minWidth")) {
-          const minWidth = matchMedia.minWidth;
-          topWindowMinWidth = checkMinWidth(minWidth) ? minWidth : topWindowMinWidth;
-        }
-        const matches = initMediaQuery(topWindowMinWidth, (ev) => {
-          layoutState2[`${prop}MediaQuery`] = ev.matches;
-        });
-        layoutState2[`${prop}MediaQuery`] = matches;
-      });
-      watch(
-        () => layoutState2.topWindowHeight,
-        (value) => updateCssVar({ "--top-window-height": value + "px" })
-      );
-      watch(
-        () => layoutState2.marginWidth,
-        (value) => updateCssVar({ "--window-margin": value + "px" })
-      );
-      watch(
-        () => layoutState2.leftWindowWidth + layoutState2.marginWidth,
-        (value) => {
-          updateCssVar({ "--window-left": value + "px" });
-        }
-      );
-      watch(
-        () => layoutState2.rightWindowWidth + layoutState2.marginWidth,
-        (value) => {
-          updateCssVar({ "--window-right": value + "px" });
-        }
-      );
-      UniServiceJSBridge.on(ON_NAVIGATION_BAR_CHANGE, (navigationBar) => {
-        layoutState2.navigationBarTitleText = navigationBar.titleText;
-      });
-      const windowState2 = computed(() => ({
-        matchTopWindow: layoutState2.topWindowMediaQuery,
-        showTopWindow: layoutState2.showTopWindow || layoutState2.apiShowTopWindow,
-        matchLeftWindow: layoutState2.leftWindowMediaQuery,
-        showLeftWindow: layoutState2.showLeftWindow || layoutState2.apiShowLeftWindow,
-        matchRightWindow: layoutState2.rightWindowMediaQuery,
-        showRightWindow: layoutState2.showRightWindow || layoutState2.apiShowRightWindow
-      }));
-      return {
-        layoutState: layoutState2,
-        windowState: windowState2
-      };
     }
-    function useShowTabBar() {
-      const route2 = usePageRoute();
-      const tabBar = useTabBar();
-      const showTabBar22 = computed(() => route2.meta.isTabBar && tabBar.shown);
-      updateCssVar({
-        "--tab-bar-height": tabBar.height
-      });
-      return showTabBar22;
-    }
-    function useTopWindow(layoutState2) {
-      const { component, style } = __uniConfig.topWindow;
-      const windowRef = ref(null);
-      function updateWindow() {
-        const instance2 = windowRef.value;
-        if (!instance2) {
-          return;
-        }
-        const el = instance2.$el;
-        if (!el) {
-          return;
-        }
-        const uniTopWindowStyleEl = el.parentElement;
-        if (!uniTopWindowStyleEl) {
-          return;
-        }
-        const height = uniTopWindowStyleEl.getBoundingClientRect().height;
-        layoutState2.topWindowHeight = height;
+    function renderLayout() {
+      if (__UNI_FEATURE_RESPONSIVE__) {
+        return (() => {
+          const _n0 = createNodes(() => __UNI_FEATURE_TOPWINDOW__ && TopWindow && (() => {
+            const _setTemplateRef = createTemplateRefSetter();
+            const _n02 = createPlainElement("uni-top-window", null, () => {
+              const _n2 = _t0$e();
+              renderEffect(() => setStyle(_n2, layoutState.topWindowStyle));
+              setInsertionState(_n2);
+              const _n1 = createComponent(TopWindow, {
+                "navigation-bar-title-text": () => layoutState.navigationBarTitleText,
+                $: [() => windowState.value]
+              });
+              const _n3 = _t1$6();
+              renderEffect(() => {
+                _setTemplateRef(_n1, topWindowRef);
+                setStyle(_n3, { height: layoutState.topWindowHeight + "px" });
+              });
+              return [_n2, _n3];
+            }, true);
+            applyVShow(_n02, () => layoutState.showTopWindow || layoutState.apiShowTopWindow);
+            return _n02;
+          })());
+          const _n6 = createPlainElement("uni-content", null, () => {
+            const _n3 = createPlainElement("uni-main", null, extend$1(() => {
+              const _n1 = createNodes(() => renderPage(), () => renderTabBar());
+              return _n1;
+            }, { _: 1 }));
+            const _n4 = createNodes(() => __UNI_FEATURE_LEFTWINDOW__ && LeftWindow && (() => {
+              const _setTemplateRef = createTemplateRefSetter();
+              const _n02 = createPlainElement("uni-left-window", {
+                "data-show": () => layoutState.apiShowLeftWindow || void 0,
+                style: () => layoutState.leftWindowStyle
+              }, () => {
+                const _n1 = createIf(() => layoutState.apiShowLeftWindow, () => {
+                  const _n32 = _t2$3();
+                  on$1(_n32, "click", () => layoutState.apiShowLeftWindow = false);
+                  return _n32;
+                }, () => {
+                  const _n5 = createNodes(null);
+                  return _n5;
+                }, 265);
+                const _n7 = _t3$3();
+                setInsertionState(_n7);
+                const _n62 = createComponent(LeftWindow, { $: [() => windowState.value] });
+                renderEffect(() => _setTemplateRef(_n62, leftWindowRef));
+                return [_n1, _n7];
+              }, true);
+              applyVShow(_n02, () => layoutState.showLeftWindow || layoutState.apiShowLeftWindow);
+              return _n02;
+            })(), () => __UNI_FEATURE_RIGHTWINDOW__ && RightWindow && (() => {
+              const _setTemplateRef = createTemplateRefSetter();
+              const _n02 = createPlainElement("uni-right-window", {
+                "data-show": () => layoutState.apiShowRightWindow || void 0,
+                style: () => layoutState.rightWindowStyle
+              }, () => {
+                const _n1 = createIf(() => layoutState.apiShowRightWindow, () => {
+                  const _n32 = _t2$3();
+                  on$1(_n32, "click", () => layoutState.apiShowRightWindow = false);
+                  return _n32;
+                }, () => {
+                  const _n5 = createNodes(null);
+                  return _n5;
+                }, 265);
+                const _n7 = _t4$3();
+                setInsertionState(_n7);
+                const _n62 = createComponent(RightWindow, { $: [() => windowState.value] });
+                renderEffect(() => _setTemplateRef(_n62, rightWindowRef));
+                return [_n1, _n7];
+              }, true);
+              applyVShow(_n02, () => layoutState.showRightWindow || layoutState.apiShowRightWindow);
+              return _n02;
+            })());
+            return [_n3, _n4];
+          });
+          return [_n0, _n6];
+        })();
       }
-      watch(
-        () => windowRef.value,
-        () => {
-          updateWindow();
-        }
-      );
-      watch(
-        () => layoutState2.showTopWindow || layoutState2.apiShowTopWindow,
-        () => nextTick(updateWindow)
-      );
-      watch(
-        () => layoutState2.topWindowStyle,
-        () => nextTick(updateWindow)
-      );
-      layoutState2.topWindowStyle = style;
-      return {
-        component,
-        windowRef
-      };
+      return (() => {
+        const _n0 = createNodes(() => renderPage(), () => renderTabBar());
+        return _n0;
+      })();
     }
-    function useLeftWindow(layoutState2) {
-      const { component, style } = __uniConfig.leftWindow;
-      const windowRef = ref(null);
-      function updateWindow() {
-        const instance2 = windowRef.value;
-        if (!instance2) {
-          return;
-        }
-        const el = instance2.$el;
-        if (!el) {
-          return;
-        }
-        const uniLeftWindowStyleEl = el.parentElement && el.parentElement.parentElement;
-        if (!uniLeftWindowStyleEl) {
-          return;
-        }
-        const width = uniLeftWindowStyleEl.getBoundingClientRect().width;
-        layoutState2.leftWindowWidth = width;
-      }
-      watch(
-        () => windowRef.value,
-        () => {
-          updateWindow();
-        }
-      );
-      watch(
-        () => layoutState2.showLeftWindow || layoutState2.apiShowLeftWindow,
-        () => nextTick(updateWindow)
-      );
-      watch(
-        () => layoutState2.leftWindowStyle,
-        () => nextTick(updateWindow)
-      );
-      layoutState2.leftWindowStyle = style;
-      return {
-        component,
-        windowRef
-      };
-    }
-    function useRightWindow(layoutState2) {
-      const { component, style } = __uniConfig.rightWindow;
-      const windowRef = ref(null);
-      function updateWindow() {
-        const instance2 = windowRef.value;
-        if (!instance2) {
-          return;
-        }
-        const el = instance2.$el;
-        if (!el) {
-          return;
-        }
-        const uniRightWindowStyleEl = el.parentElement && el.parentElement.parentElement;
-        if (!uniRightWindowStyleEl) {
-          return;
-        }
-        const width = uniRightWindowStyleEl.getBoundingClientRect().width;
-        layoutState2.rightWindowWidth = width;
-      }
-      watch(
-        () => windowRef.value,
-        () => {
-          updateWindow();
-        }
-      );
-      watch(
-        () => layoutState2.showRightWindow || layoutState2.apiShowRightWindow,
-        () => nextTick(updateWindow)
-      );
-      watch(
-        () => layoutState2.rightWindowStyle,
-        () => nextTick(updateWindow)
-      );
-      layoutState2.rightWindowStyle = style;
-      return {
-        component,
-        windowRef
-      };
-    }
-    const n49 = t5$3();
-    renderEffect(() => setClass(n49, unref(clazz)));
-    setInsertionState(n49);
-    createIf(
-      () => unref(hasResponsive),
-      () => {
-        const n36 = t4$4();
-        const n35 = child(n36);
-        const n34 = next(n35);
-        const n15 = child(n34);
-        renderEffect(() => {
-          const _layoutState = unref(layoutState);
-          setClassName(n36, (unref(hasTopWindow) && _layoutState.showTopWindow ? 1 : 0) | (unref(hasLeftWindow) && _layoutState.showLeftWindow ? 2 : 0) | (unref(hasRightWindow) && _layoutState.showRightWindow ? 4 : 0), [" uni-app--showtopwindow", " uni-app--showleftwindow", " uni-app--showrightwindow"]);
-        });
-        setInsertionState(n36, n35);
-        createIf(() => unref(hasTopWindow) && unref(TopWindow), () => {
-          const n7 = t0$F();
-          const n5 = child(n7);
-          const n6 = next(n5);
-          renderEffect(() => setStyle(n5, unref(layoutState).topWindowStyle));
-          setInsertionState(n5);
-          const n4 = withComponentId("7b5159a7", () => createDynamicComponent(() => unref(TopWindow), {
-            "navigation-bar-title-text": () => unref(layoutState).navigationBarTitleText,
-            $: [
-              () => unref(windowState)
-            ]
-          }));
-          setStaticTemplateRef(n4, topWindowRef, null, "topWindowRef");
-          applyVShow(n7, () => unref(layoutState).showTopWindow || unref(layoutState).apiShowTopWindow);
-          renderEffect(() => setStyle(n6, { height: unref(layoutState).topWindowHeight + "px" }));
-          return n7;
-        });
-        setInsertionState(n15);
-        createIf(
-          () => {
-            var _a;
-            return unref(hasPages) && ((_a = unref(route)) == null ? void 0 : _a.meta.route);
-          },
-          () => {
-            const n12 = withComponentId("2251cd94", () => createComponent$1(unref(VaporRouterView), { type: () => unref(isTabBar) ? "tabBar" : "" }, (_slotProps0) => {
-              const n11 = withComponentId("2251bf54", () => createComponent$1(
-                VaporKeepAlive,
-                {
-                  "match-by": "key",
-                  cache: () => unref(routeCache2)
-                },
-                extend$1(() => {
-                  const n10 = withComponentId("2251bdde", () => createDynamicComponent(() => _slotProps0.Component, null, null, 5, () => unref(routeKey)));
-                  return n10;
-                }, {
-                  _: 1
-                  /* NON_STABLE */
-                }),
-                2
-                /* SLOT */
-              ));
-              return n11;
-            }));
-            return n12;
-          },
-          () => createIf(() => !unref(hasPages), () => {
-            const n14 = withComponentId("2251b652", () => createDynamicComponent(() => unref(firstPageComponent)));
-            return n14;
-          }),
-          525
-          /* TRUE_SINGLE_ROOT, FALSE_ELSE_IF, KEYED_INDEX_1 */
-        );
-        setInsertionState(n34, 1);
-        createIf(() => unref(hasLeftWindow) && unref(LeftWindow), () => {
-          const n24 = t2$a();
-          const n23 = child(n24);
-          const n22 = next(n23);
-          renderEffect(() => {
-            const _layoutState = unref(layoutState);
-            setAttr(n24, "data-show", _layoutState.apiShowLeftWindow || void 0);
-            setStyle(n24, _layoutState.leftWindowStyle);
-          });
-          setInsertionState(n24, n23);
-          createIf(() => unref(layoutState).apiShowLeftWindow, () => {
-            const n20 = t1$k();
-            on$1(n20, "click", () => unref(layoutState).apiShowLeftWindow = false);
-            return n20;
-          });
-          setInsertionState(n22);
-          const n21 = withComponentId("2250de56", () => createDynamicComponent(() => unref(LeftWindow), { $: [
-            () => unref(windowState)
-          ] }));
-          setStaticTemplateRef(n21, leftWindowRef, null, "leftWindowRef");
-          applyVShow(n24, () => unref(layoutState).showLeftWindow || unref(layoutState).apiShowLeftWindow);
-          return n24;
-        });
-        setInsertionState(n34, 2);
-        createIf(() => unref(hasRightWindow) && unref(RightWindow), () => {
-          const n33 = t3$7();
-          const n32 = child(n33);
-          const n31 = next(n32);
-          renderEffect(() => {
-            const _layoutState = unref(layoutState);
-            setAttr(n33, "data-show", _layoutState.apiShowRightWindow || void 0);
-            setStyle(n33, _layoutState.rightWindowStyle);
-          });
-          setInsertionState(n33, n32);
-          createIf(() => unref(layoutState).apiShowRightWindow, () => {
-            const n29 = t1$k();
-            on$1(n29, "click", () => unref(layoutState).apiShowRightWindow = false);
-            return n29;
-          });
-          setInsertionState(n31);
-          const n30 = withComponentId("22500414", () => createDynamicComponent(() => unref(RightWindow), { $: [
-            () => unref(windowState)
-          ] }));
-          setStaticTemplateRef(n30, rightWindowRef, null, "rightWindowRef");
-          applyVShow(n33, () => unref(layoutState).showRightWindow || unref(layoutState).apiShowRightWindow);
-          return n33;
-        });
-        return n36;
-      },
-      () => {
-        const n38 = createIf(
-          () => {
-            var _a;
-            return unref(hasPages) && ((_a = unref(route)) == null ? void 0 : _a.meta.route);
-          },
-          () => {
-            const n42 = withComponentId("224ff418", () => createComponent$1(unref(VaporRouterView), { type: () => unref(isTabBar) ? "tabBar" : "" }, (_slotProps0) => {
-              const n41 = withComponentId("224fe654", () => createComponent$1(
-                VaporKeepAlive,
-                {
-                  "match-by": "key",
-                  cache: () => unref(routeCache2)
-                },
-                extend$1(() => {
-                  const n40 = withComponentId("224fe510", () => createDynamicComponent(() => _slotProps0.Component, null, null, 5, () => unref(routeKey)));
-                  return n40;
-                }, {
-                  _: 1
-                  /* NON_STABLE */
-                }),
-                2
-                /* SLOT */
-              ));
-              return n41;
-            }));
-            return n42;
-          },
-          () => createIf(() => !unref(hasPages), () => {
-            const n44 = withComponentId("224fdd9c", () => createDynamicComponent(() => unref(firstPageComponent)));
-            return n44;
-          }),
-          2317
-          /* TRUE_SINGLE_ROOT, FALSE_ELSE_IF, KEYED_INDEX_8 */
-        );
-        return n38;
-      },
-      2057
-      /* TRUE_SINGLE_ROOT, FALSE_MULTI_ROOT, KEYED_INDEX_7 */
-    );
-    setInsertionState(n49, 1);
-    createIf(() => unref(hasTabBar), () => {
-      const n48 = withComponentId("224fd694", () => createComponent$1(_sfc_main$G));
-      applyVShow(n48, () => unref(showTabBar2));
-      return n48;
-    });
-    setStaticTemplateRef(n49, rootRef, null, "rootRef");
-    return n49;
+    return () => (() => {
+      const _setTemplateRef = createTemplateRefSetter();
+      const _n1 = createPlainElement("uni-app", { class: () => clazz.value }, extend$1(() => {
+        const _n0 = createNodes(() => renderLayout());
+        return _n0;
+      }, { _: 1 }), true);
+      renderEffect(() => _setTemplateRef(_n1, rootRef));
+      return _n1;
+    })();
   }
 });
-const t0$E = template("<div class=uni-async-loading><i class=uni-loading>", 3);
-const _sfc_main$E = /* @__PURE__ */ defineVaporComponent({
+function useAppClass(showTabBar2) {
+  const showMaxWidth = ref(false);
+  return computed(() => {
+    return {
+      "uni-app--showtabbar": showTabBar2 && showTabBar2.value,
+      "uni-app--tabbar-top": __UNI_FEATURE_TABBAR__ && useTabBar().position === "top",
+      "uni-app--maxwidth": showMaxWidth.value
+    };
+  });
+}
+function initCssVar() {
+  updateCssVar({
+    "--status-bar-height": DEFAULT_CSS_VAR_VALUE,
+    "--top-window-height": DEFAULT_CSS_VAR_VALUE,
+    "--window-left": DEFAULT_CSS_VAR_VALUE,
+    "--window-right": DEFAULT_CSS_VAR_VALUE,
+    "--window-margin": DEFAULT_CSS_VAR_VALUE,
+    "--tab-bar-height": DEFAULT_CSS_VAR_VALUE
+  });
+}
+function initMediaQuery(minWidth, callback) {
+  const mediaQueryList = window.matchMedia("(min-width: " + minWidth + "px)");
+  if (mediaQueryList.addEventListener) {
+    mediaQueryList.addEventListener("change", callback);
+  } else {
+    mediaQueryList.addListener(callback);
+  }
+  return mediaQueryList.matches;
+}
+function useMaxWidth(layoutState, rootRef) {
+  const route = usePageRoute();
+  function checkMaxWidth2() {
+    const windowWidth = document.body.clientWidth;
+    const pages = getCurrentBasePages();
+    let meta = {};
+    if (pages.length > 0) {
+      const curPage = pages[pages.length - 1];
+      meta = getPage$BasePage(curPage).meta;
+    } else {
+      const routeOptions = getRouteOptions(route.path, true);
+      if (routeOptions) {
+        meta = routeOptions.meta;
+      }
+    }
+    const maxWidth2 = parseInt(String((hasOwn(meta, "maxWidth") ? meta.maxWidth : __uniConfig.globalStyle.maxWidth) || Number.MAX_SAFE_INTEGER));
+    let showMaxWidth = false;
+    if (windowWidth > maxWidth2) {
+      showMaxWidth = true;
+    } else {
+      showMaxWidth = false;
+    }
+    if (showMaxWidth && maxWidth2) {
+      layoutState.marginWidth = (windowWidth - maxWidth2) / 2;
+      nextTick(() => {
+        const rootEl = rootRef.value;
+        if (rootEl) {
+          rootEl.setAttribute("style", "max-width:" + maxWidth2 + "px;margin:0 auto;");
+        }
+      });
+    } else {
+      layoutState.marginWidth = 0;
+      nextTick(() => {
+        const rootEl = rootRef.value;
+        if (rootEl) {
+          rootEl.removeAttribute("style");
+        }
+      });
+    }
+  }
+  watch([() => route.path], checkMaxWidth2);
+  onMounted(() => {
+    checkMaxWidth2();
+    window.addEventListener("resize", checkMaxWidth2);
+  });
+}
+function useState() {
+  const route = usePageRoute();
+  if (!__UNI_FEATURE_RESPONSIVE__) {
+    const layoutState2 = reactive({
+      marginWidth: 0,
+      leftWindowWidth: 0,
+      rightWindowWidth: 0
+    });
+    watch(() => layoutState2.marginWidth, (value) => updateCssVar({ "--window-margin": value + "px" }));
+    watch(() => layoutState2.leftWindowWidth + layoutState2.marginWidth, (value) => {
+      updateCssVar({ "--window-left": value + "px" });
+    });
+    watch(() => layoutState2.rightWindowWidth + layoutState2.marginWidth, (value) => {
+      updateCssVar({ "--window-right": value + "px" });
+    });
+    return {
+      layoutState: layoutState2,
+      windowState: computed(() => ({}))
+    };
+  }
+  const topWindowMediaQuery = ref(false);
+  const leftWindowMediaQuery = ref(false);
+  const rightWindowMediaQuery = ref(false);
+  const showTopWindow2 = computed(() => __UNI_FEATURE_TOPWINDOW__ && route.meta.topWindow !== false && topWindowMediaQuery.value);
+  const showLeftWindow2 = computed(() => __UNI_FEATURE_LEFTWINDOW__ && route.meta.leftWindow !== false && leftWindowMediaQuery.value);
+  const showRightWindow2 = computed(() => __UNI_FEATURE_RIGHTWINDOW__ && route.meta.rightWindow !== false && rightWindowMediaQuery.value);
+  const layoutState = reactive({
+    topWindowMediaQuery,
+    showTopWindow: showTopWindow2,
+    apiShowTopWindow: false,
+    leftWindowMediaQuery,
+    showLeftWindow: showLeftWindow2,
+    apiShowLeftWindow: false,
+    rightWindowMediaQuery,
+    showRightWindow: showRightWindow2,
+    apiShowRightWindow: false,
+    topWindowHeight: 0,
+    marginWidth: 0,
+    leftWindowWidth: 0,
+    rightWindowWidth: 0,
+    navigationBarTitleText: "",
+    topWindowStyle: {},
+    leftWindowStyle: {},
+    rightWindowStyle: {}
+  });
+  const props2 = [
+    "topWindow",
+    "leftWindow",
+    "rightWindow"
+  ];
+  props2.forEach((prop) => {
+    var _a;
+    const matchMedia = (_a = __uniConfig[prop]) == null ? void 0 : _a.matchMedia;
+    let topWindowMinWidth = RESPONSIVE_MIN_WIDTH;
+    if (matchMedia && hasOwn(matchMedia, "minWidth")) {
+      const minWidth = matchMedia.minWidth;
+      topWindowMinWidth = checkMinWidth(minWidth) ? minWidth : topWindowMinWidth;
+    }
+    const matches = initMediaQuery(topWindowMinWidth, (ev) => {
+      layoutState[`${prop}MediaQuery`] = ev.matches;
+    });
+    layoutState[`${prop}MediaQuery`] = matches;
+  });
+  watch(() => layoutState.topWindowHeight, (value) => updateCssVar({ "--top-window-height": value + "px" }));
+  watch(() => layoutState.marginWidth, (value) => updateCssVar({ "--window-margin": value + "px" }));
+  watch(() => (layoutState.showLeftWindow && !layoutState.apiShowLeftWindow ? layoutState.leftWindowWidth : 0) + layoutState.marginWidth, (value) => {
+    updateCssVar({ "--window-left": value + "px" });
+  });
+  watch(() => (layoutState.showRightWindow && !layoutState.apiShowRightWindow ? layoutState.rightWindowWidth : 0) + layoutState.marginWidth, (value) => {
+    updateCssVar({ "--window-right": value + "px" });
+  });
+  UniServiceJSBridge.on(ON_NAVIGATION_BAR_CHANGE, (navigationBar) => {
+    layoutState.navigationBarTitleText = navigationBar.titleText;
+  });
+  const windowState = computed(() => ({
+    matchTopWindow: layoutState.topWindowMediaQuery,
+    showTopWindow: layoutState.showTopWindow || layoutState.apiShowTopWindow,
+    matchLeftWindow: layoutState.leftWindowMediaQuery,
+    showLeftWindow: layoutState.showLeftWindow || layoutState.apiShowLeftWindow,
+    matchRightWindow: layoutState.rightWindowMediaQuery,
+    showRightWindow: layoutState.showRightWindow || layoutState.apiShowRightWindow
+  }));
+  return {
+    layoutState,
+    windowState
+  };
+}
+function useShowTabBar() {
+  const route = usePageRoute();
+  const tabBar = useTabBar();
+  const showTabBar2 = computed(() => route.meta.isTabBar && tabBar.shown);
+  updateCssVar({ "--tab-bar-height": tabBar.height });
+  return showTabBar2;
+}
+function useTopWindow(layoutState) {
+  const { component, style } = __uniConfig.topWindow;
+  const windowRef = ref(null);
+  function updateWindow() {
+    const instance = windowRef.value;
+    if (!instance) {
+      return;
+    }
+    const el = instance.$el;
+    if (!el) {
+      return;
+    }
+    const uniTopWindowStyleEl = el.parentElement;
+    if (!uniTopWindowStyleEl) {
+      return;
+    }
+    const height = uniTopWindowStyleEl.getBoundingClientRect().height;
+    layoutState.topWindowHeight = height;
+  }
+  watch(() => windowRef.value, () => {
+    updateWindow();
+  });
+  watch(() => layoutState.showTopWindow || layoutState.apiShowTopWindow, () => nextTick(updateWindow));
+  watch(() => layoutState.topWindowStyle, () => nextTick(updateWindow));
+  layoutState.topWindowStyle = style;
+  return {
+    component,
+    windowRef
+  };
+}
+function useLeftWindow(layoutState) {
+  const { component, style } = __uniConfig.leftWindow;
+  const windowRef = ref(null);
+  function updateWindow() {
+    const instance = windowRef.value;
+    if (!instance) {
+      return;
+    }
+    const el = instance.$el;
+    if (!el) {
+      return;
+    }
+    const uniLeftWindowStyleEl = el.parentElement && el.parentElement.parentElement;
+    if (!uniLeftWindowStyleEl) {
+      return;
+    }
+    const width = uniLeftWindowStyleEl.getBoundingClientRect().width;
+    layoutState.leftWindowWidth = width;
+  }
+  watch(() => windowRef.value, () => {
+    updateWindow();
+  });
+  watch(() => layoutState.showLeftWindow || layoutState.apiShowLeftWindow, () => nextTick(updateWindow));
+  watch(() => layoutState.leftWindowStyle, () => nextTick(updateWindow));
+  layoutState.leftWindowStyle = style;
+  return {
+    component,
+    windowRef
+  };
+}
+function useRightWindow(layoutState) {
+  const { component, style } = __uniConfig.rightWindow;
+  const windowRef = ref(null);
+  function updateWindow() {
+    const instance = windowRef.value;
+    if (!instance) {
+      return;
+    }
+    const el = instance.$el;
+    if (!el) {
+      return;
+    }
+    const uniRightWindowStyleEl = el.parentElement && el.parentElement.parentElement;
+    if (!uniRightWindowStyleEl) {
+      return;
+    }
+    const width = uniRightWindowStyleEl.getBoundingClientRect().width;
+    layoutState.rightWindowWidth = width;
+  }
+  watch(() => windowRef.value, () => {
+    updateWindow();
+  });
+  watch(() => layoutState.showRightWindow || layoutState.apiShowRightWindow, () => nextTick(updateWindow));
+  watch(() => layoutState.rightWindowStyle, () => nextTick(updateWindow));
+  layoutState.rightWindowStyle = style;
+  return {
+    component,
+    windowRef
+  };
+}
+const t0$A = template("<div class=uni-async-loading><i class=uni-loading>", 3);
+const _sfc_main$A = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "AsyncLoading",
     __reserved: true,
@@ -11706,12 +11125,12 @@ const _sfc_main$E = /* @__PURE__ */ defineVaporComponent({
   },
   __name: "asyncLoading",
   setup(__props) {
-    const n0 = t0$E();
+    const n0 = t0$A();
     return n0;
   }
 });
-const t0$D = template("<div class=uni-async-error> ", 1);
-const _sfc_main$D = /* @__PURE__ */ defineVaporComponent({
+const t0$z = template("<div class=uni-async-error> ", 1);
+const _sfc_main$z = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "AsyncError",
     __reserved: true,
@@ -11721,14 +11140,14 @@ const _sfc_main$D = /* @__PURE__ */ defineVaporComponent({
   props: ["error"],
   setup(__props) {
     initI18nAsyncMsgsOnce();
-    const { t: t12 } = useI18n();
+    const { t: t8 } = useI18n();
     function reload() {
       window.location.reload();
     }
-    const n0 = t0$D();
+    const n0 = t0$z();
     const x0 = txt(n0);
     on$1(n0, "click", reload);
-    renderEffect(() => setText(x0, toDisplayString(unref(t12)("uni.async.error"))));
+    renderEffect(() => setText(x0, toDisplayString(unref(t8)("uni.async.error"))));
     return n0;
   }
 });
@@ -11784,11 +11203,11 @@ function initApp$1(vm) {
     }
   });
   const app = appVm.$.appContext.app;
-  if (!app.component(_sfc_main$E.name)) {
-    app.component(_sfc_main$E.name, _sfc_main$E);
+  if (!app.component(_sfc_main$A.name)) {
+    app.component(_sfc_main$A.name, _sfc_main$A);
   }
-  if (!app.component(_sfc_main$D.name)) {
-    app.component(_sfc_main$D.name, _sfc_main$D);
+  if (!app.component(_sfc_main$z.name)) {
+    app.component(_sfc_main$z.name, _sfc_main$z);
   }
   initAppVm(appVm);
   defineGlobalData(appVm);
@@ -11811,9 +11230,9 @@ function wrapperComponentSetup(comp, { type, clone, init: init2, setup, before, 
   before && before(comp);
   const oldSetup = comp.setup;
   comp.setup = (props2, ctx) => {
-    const instance2 = getCurrentInstance();
-    init2(instance2.proxy);
-    setup(instance2);
+    const instance = getCurrentInstance();
+    init2(instance.proxy);
+    setup(instance);
     if (oldSetup) {
       return oldSetup(props2, ctx);
     }
@@ -11845,8 +11264,8 @@ function setupWindow(comp, id2) {
         };
       }
     },
-    setup(instance2) {
-      instance2.$pageInstance = instance2;
+    setup(instance) {
+      instance.$pageInstance = instance;
     }
   });
 }
@@ -11865,43 +11284,47 @@ function setupPage(comp, path) {
       comp2.inheritAttrs = false;
     },
     init: initPage,
-    setup(instance2) {
-      instance2.$pageInstance = instance2;
+    setup(instance) {
+      instance.$pageInstance = instance;
       const route = usePageRoute();
       const router2 = __UNI_FEATURE_PAGES__ ? useRouter() : void 0;
       const query = decodedQuery(route.query);
-      instance2.__pageQuery = query;
+      instance.__pageQuery = query;
       {
-        const pageInstance = getPageInstanceByChild(instance2);
+        const pageInstance = getPageInstanceByChild(instance);
         if (isDialogPageInstance(pageInstance)) {
           const dialogQuery = decodedQuery(
             parseQuery(
               (pageInstance == null ? void 0 : pageInstance.attrs.route).split("?")[1] || ""
             )
           );
-          instance2.__pageQuery = dialogQuery;
+          instance.__pageQuery = dialogQuery;
         }
       }
-      getPage$BasePage(instance2.proxy).options = query;
-      instance2.proxy.options = query;
+      getPage$BasePage(instance.proxy).options = query;
+      instance.proxy.options = query;
       const pageMeta = usePageMeta();
-      updateCurPageCssVar(pageMeta);
-      instance2.onReachBottom = reactive([]);
-      instance2.onPageScroll = reactive([]);
+      if (!isDialogPageInstance(getPageInstanceByChild(instance))) {
+        updateCurPageCssVar(pageMeta);
+      }
+      instance.onReachBottom = reactive([]);
+      instance.onPageScroll = reactive([]);
+      const scrollWatchOptions = { once: true };
+      scrollWatchOptions.once = false;
       watch(
-        [instance2.onReachBottom, instance2.onPageScroll],
+        [instance.onReachBottom, instance.onPageScroll],
         () => {
-          const currentPage = getCurrentPage().vm;
-          if (instance2.proxy === currentPage) {
-            initPageScrollListener(instance2, pageMeta);
+          {
+            initPageScrollListener(instance, pageMeta);
+            return;
           }
         },
-        { once: true }
+        scrollWatchOptions
       );
       onBeforeMount(() => {
-        onPageShow(instance2, pageMeta);
+        onPageShow(instance, pageMeta);
         {
-          const pageInstance = getPageInstanceByChild(instance2);
+          const pageInstance = getPageInstanceByChild(instance);
           if (!isDialogPageInstance(pageInstance)) {
             dispatchWebAppRoute(router2 == null ? void 0 : router2.currentRoute.value);
           }
@@ -11910,30 +11333,27 @@ function setupPage(comp, path) {
       onMounted(() => {
         var _a;
         {
-          const pageInstance = getPageInstanceByChild(instance2);
-          if (isDialogPageInstance(pageInstance)) {
-            useBackgroundColorContent$1(instance2.proxy);
-          }
-          dialogPageTriggerParentHide((_a = instance2.proxy) == null ? void 0 : _a.$page);
+          getPageInstanceByChild(instance);
+          dialogPageTriggerParentHide((_a = instance.proxy) == null ? void 0 : _a.$page);
         }
-        onPageReady(instance2);
-        const { onReady: onReady2 } = instance2;
+        onPageReady(instance);
+        const { onReady: onReady2 } = instance;
         onReady2 && invokeArrayFns$1(onReady2);
         invokeOnTabItemTap(route);
       });
       onBeforeActivate(() => {
         var _a;
-        if (!instance2.__isVisible) {
-          onPageShow(instance2, pageMeta);
-          instance2.__isVisible = true;
+        if (!instance.__isVisible) {
+          onPageShow(instance, pageMeta);
+          instance.__isVisible = true;
           {
-            const pageInstance = getPageInstanceByChild(instance2);
+            const pageInstance = getPageInstanceByChild(instance);
             if (!isDialogPageInstance(pageInstance)) {
-              const { onShow } = instance2;
+              const { onShow } = instance;
               onShow && invokeArrayFns$1(onShow);
               dispatchWebAppRoute(router2 == null ? void 0 : router2.currentRoute.value);
               invokeLastDialogPageHookByUniPage(
-                (_a = instance2.proxy) == null ? void 0 : _a.$page,
+                (_a = instance.proxy) == null ? void 0 : _a.$page,
                 ON_SHOW
               );
             }
@@ -11945,22 +11365,22 @@ function setupPage(comp, path) {
       });
       onBeforeDeactivate(() => {
         var _a;
-        if (instance2.__isVisible && !instance2.__isUnload) {
-          instance2.__isVisible = false;
+        if (instance.__isVisible && !instance.__isUnload) {
+          instance.__isVisible = false;
           {
-            const pageInstance = getPageInstanceByChild(instance2);
+            const pageInstance = getPageInstanceByChild(instance);
             if (!isDialogPageInstance(pageInstance)) {
-              const { onHide } = instance2;
+              const { onHide } = instance;
               onHide && invokeArrayFns$1(onHide);
               invokeLastDialogPageHookByUniPage(
-                (_a = instance2.proxy) == null ? void 0 : _a.$page,
+                (_a = instance.proxy) == null ? void 0 : _a.$page,
                 ON_HIDE
               );
             }
           }
         }
       });
-      const pageId = getPageProxyId(instance2.proxy);
+      const pageId = getPageProxyId(instance.proxy);
       subscribeViewMethod(pageId);
       onBeforeUnmount(() => {
         unsubscribeViewMethod(pageId);
@@ -11975,11 +11395,11 @@ function setupApp(comp) {
   }
   return setupComponent(comp, {
     init: initApp$1,
-    setup(instance2) {
+    setup(instance) {
       const route = usePageRoute();
       const onLaunch = (launchRoute = route) => {
-        injectAppHooks(instance2);
-        const { onLaunch: onLaunch2, onShow, onPageNotFound: onPageNotFound2 } = instance2;
+        injectAppHooks(instance);
+        const { onLaunch: onLaunch2, onShow, onPageNotFound: onPageNotFound2 } = instance;
         const path = launchRoute.path.slice(1);
         const launchOptions2 = initLaunchOptions({
           path: path || __uniRoutes[0].meta.route,
@@ -12021,7 +11441,7 @@ function setupApp(comp) {
       comp2.mpType = "app";
       const { setup } = comp2;
       const render = () => {
-        return createComponent$1(_sfc_main$F, null, null, true);
+        return createComponent$1(LayoutComponent, null, null, true);
       };
       comp2.setup = (props2, ctx) => {
         const res = setup && setup(props2, ctx);
@@ -12035,7 +11455,7 @@ function setupApp(comp) {
   });
 }
 function onResize$1() {
-  const { windowWidth, windowHeight, screenWidth, screenHeight } = uni.getSystemInfoSync();
+  const { windowWidth, windowHeight, screenWidth, screenHeight } = uni.getWindowInfo();
   const landscape = Math.abs(Number(window.orientation)) === 90;
   const deviceOrientation = landscape ? "landscape" : "portrait";
   UniServiceJSBridge.emit(ON_RESIZE, {
@@ -12107,113 +11527,7 @@ function useDocumentTitle(pageMeta) {
   watchEffect(update);
   onActivated(update);
 }
-function updateBackgroundColorContent(backgroundColorContent) {
-  if (backgroundColorContent) {
-    document.body.style.setProperty(
-      "--background-color-content",
-      backgroundColorContent
-    );
-  } else {
-    document.body.style.removeProperty("--background-color-content");
-  }
-}
-function useBackgroundColorContent(pageMeta) {
-  function update() {
-    if (pageMeta.backgroundColorContent) {
-      updateBackgroundColorContent(
-        parseTheme({ backgroundColorContent: pageMeta.backgroundColorContent }).backgroundColorContent
-      );
-    } else {
-      updateBackgroundColorContent("transparent");
-    }
-  }
-  onThemeChange$2(update);
-  watchEffect(update);
-  onActivated(update);
-}
-const _UniLoadingElement = class _UniLoadingElement extends UniViewElement {
-};
-_UniLoadingElement.__uniElement = {};
-let UniLoadingElement = _UniLoadingElement;
-function useLoadingStyle(targetElement, bold) {
-  const loadingSize = ref("16px");
-  const loadingBorderWidth = ref("1px");
-  const loadingBorderRadius = ref("8px");
-  let observer = null;
-  const calculateLoadingWidth = (element, bold2) => {
-    const { width, height } = element.getBoundingClientRect();
-    const coefficient = bold2 ? 2 : 1;
-    const minSide = Math.min(width, height);
-    const calculatedWidth = minSide / 16 * coefficient;
-    loadingSize.value = `${minSide}px`;
-    loadingBorderWidth.value = `${calculatedWidth}px`;
-    loadingBorderRadius.value = `${minSide / 2}px`;
-  };
-  const setupObserver = (cb) => {
-    const el = targetElement.value;
-    if (!el)
-      return;
-    observer = new ResizeObserver((entries2) => {
-      cb(el);
-    });
-    observer.observe(el);
-  };
-  onMounted(() => {
-    setupObserver((el) => {
-      calculateLoadingWidth(el, bold.value);
-    });
-    watchEffect(() => {
-      const _bold = bold.value;
-      const el = targetElement.value;
-      if (el !== null) {
-        calculateLoadingWidth(el, _bold);
-      }
-    });
-  });
-  onUnmounted(() => {
-    if (observer) {
-      observer.disconnect();
-    }
-  });
-  return {
-    width: loadingSize,
-    height: loadingSize,
-    borderWidth: loadingBorderWidth
-    // borderRadius: loadingBorderRadius,
-  };
-}
-const t0$C = template('<div uni-loading uni-view data-v-212d40c7 class="default __uni_loading_container__" style="display: flex;"><div uni-view data-v-212d40c7>', 257);
-const _uniLoadingElement = { value: "LOADING" };
-const _sfc_main$C = /* @__PURE__ */ defineVaporComponent({
-  ...{
-    name: "loading",
-    styleIsolation: "app-and-page",
-    // @ts-ignore
-    rootElement: {
-      class: /* @__PURE__ */ initUniElementType(UniLoadingElement, "loading")
-    }
-  },
-  __name: "loading",
-  props: {
-    paused: { type: Boolean, default: false },
-    bold: { type: Boolean, default: false },
-    iosSpinner: { type: Boolean, default: false }
-  },
-  setup(__props) {
-    const props2 = __props;
-    const LoadingRef = ref(null);
-    const loadingStyle = reactive(useLoadingStyle(LoadingRef, computed(() => props2.bold)));
-    const n0 = t0$C();
-    const n1 = child(n0);
-    initUniElement(n0, _uniLoadingElement);
-    setStaticTemplateRef(n0, LoadingRef, null, "LoadingRef");
-    renderEffect(() => {
-      setClassName(n1, props2.paused ? 1 : 0, " __uni-loading__paused", "__uni-loading__ __loading-4-3__");
-      setStyle(n1, loadingStyle);
-    });
-    return n0;
-  }
-});
+const dialogPageRenderer = /* @__PURE__ */ shallowRef();
 function hexToRgba(hex) {
   if (!hex) {
     return {
@@ -12290,11 +11604,17 @@ function usePageHeadTransparent(headRef, {
     }
     if (alpha > 0.5 && A <= 0.5) {
       iconElemsPaths.forEach(function(iconElemPath) {
-        iconElemPath.setAttribute("fill", titleColor);
+        iconElemPath.setAttribute(
+          iconElemPath.getAttribute("fill") === "none" ? "stroke" : "fill",
+          titleColor
+        );
       });
     } else if (alpha <= 0.5 && A > 0.5) {
       iconElemsPaths.forEach(function(iconElemPath) {
-        iconElemPath.setAttribute("fill", "#fff");
+        iconElemPath.setAttribute(
+          iconElemPath.getAttribute("fill") === "none" ? "stroke" : "fill",
+          "#fff"
+        );
       });
     }
     A = alpha;
@@ -12311,41 +11631,54 @@ function usePageHeadTransparent(headRef, {
     });
   });
 }
-const t0$B = template('<div class=uni-page-head-btn><svg width=26 height=26 viewBox="0 0 32 32"><path fill=none stroke-width=2 stroke-linecap=round>');
-const t1$j = template('<svg viewBox="0 0 32 32"><path>', 0, 1);
-const t2$9 = template('<span><i class=uni-btn-icon></i><svg width=14 height=14 viewBox="0 0 32 32"><path fill=none stroke=#000 stroke-width=2 stroke-linecap=round>');
-const t3$6 = template("<i class=uni-btn-icon></i>");
-const t4$3 = template("<div>");
-const t5$2 = template("<i class=uni-loading></i>", 2);
-const t6$2 = template("<img class=uni-page-head__title_image>");
-const t7$1 = template(" ");
-const t8 = template("<div class=uni-page-head-bd><div class=uni-page-head__title></div>");
-const t9 = template('<div class=uni-page-head-search><div><div class=uni-page-head-search-icon><svg width=20 height=20 viewBox="0 0 32 32"><path></div></div>');
-const t10 = template('<span><i class=uni-btn-icon></i><svg width=14 height=14 viewBox="0 0 32 32"><path fill=#000>');
-const t11 = template("<uni-page-head><div><div class=uni-page-head-hd></div><!><div class=uni-page-head-ft></div></div>", 1);
-const _sfc_main$B = /* @__PURE__ */ defineVaporComponent({
-  ...{
-    name: "PageHead",
-    __reserved: true,
-    compatConfig: { MODE: 3 }
-  },
-  __name: "pageHead",
-  setup(__props) {
-    const hasPages = __UNI_FEATURE_PAGES__;
-    const hasButtons = __UNI_FEATURE_NAVIGATIONBAR_BUTTONS__;
-    const hasSearchInput = __UNI_FEATURE_NAVIGATIONBAR_SEARCHINPUT__;
-    const isXVapor = true;
-    const ICON_PATHS = {
-      none: "",
-      forward: "M11 7.844q-0.25-0.219-0.25-0.578t0.25-0.578q0.219-0.25 0.563-0.25t0.563 0.25l9.656 9.125q0.125 0.125 0.188 0.297t0.063 0.328q0 0.188-0.063 0.359t-0.188 0.297l-9.656 9.125q-0.219 0.25-0.563 0.25t-0.563-0.25q-0.25-0.219-0.25-0.578t0.25-0.609l9.063-8.594-9.063-8.594z",
-      back: ICON_PATH_BACK,
-      select: ICON_PATH_BACK,
-      share: "M26.563 24.844q0 0.125-0.109 0.234t-0.234 0.109h-17.938q-0.125 0-0.219-0.109t-0.094-0.234v-13.25q0-0.156 0.094-0.25t0.219-0.094h5.5v-1.531h-6q-0.531 0-0.906 0.391t-0.375 0.922v14.375q0 0.531 0.375 0.922t0.906 0.391h18.969q0.531 0 0.891-0.391t0.359-0.953v-5.156h-1.438v4.625zM29.813 10.969l-5.125-5.375-1.031 1.094 3.438 3.594-3.719 0.031q-2.313 0.188-4.344 1.125t-3.578 2.422-2.5 3.453-1.109 4.188l-0.031 0.25h1.469v-0.219q0.156-1.875 1-3.594t2.25-3.063 3.234-2.125 3.828-0.906l0.188-0.031 3.313-0.031-3.438 3.625 1.031 1.063 5.125-5.375-0.031-0.063 0.031-0.063z",
-      favorite: "M27.594 13.375q-0.063-0.188-0.219-0.313t-0.344-0.156l-7.094-0.969-3.219-6.406q-0.094-0.188-0.25-0.281t-0.375-0.094q-0.188 0-0.344 0.094t-0.25 0.281l-3.125 6.438-7.094 1.094q-0.188 0.031-0.344 0.156t-0.219 0.313q-0.031 0.188 0.016 0.375t0.172 0.313l5.156 4.969-1.156 7.063q-0.031 0.188 0.047 0.375t0.234 0.313q0.094 0.063 0.188 0.094t0.219 0.031q0.063 0 0.141-0.031t0.172-0.063l6.313-3.375 6.375 3.313q0.063 0.031 0.141 0.047t0.172 0.016q0.188 0 0.344-0.094t0.25-0.281q0.063-0.094 0.078-0.234t-0.016-0.234q0-0.031 0-0.063l-1.25-6.938 5.094-5.031q0.156-0.156 0.203-0.344t-0.016-0.375zM11.469 19.063q0.031-0.188-0.016-0.344t-0.172-0.281l-4.406-4.25 6.063-0.906q0.156-0.031 0.297-0.125t0.203-0.25l2.688-5.531 2.75 5.5q0.063 0.156 0.203 0.25t0.297 0.125l6.094 0.844-4.375 4.281q-0.125 0.125-0.172 0.297t-0.016 0.328l1.063 6.031-5.438-2.813q-0.156-0.094-0.328-0.078t-0.297 0.078l-5.438 2.875 1-6.031z",
-      home: "M23.719 16.5q-0.313 0-0.531 0.219t-0.219 0.5v7.063q0 0.219-0.172 0.391t-0.391 0.172h-12.344q-0.25 0-0.422-0.172t-0.172-0.391v-7.063q0-0.281-0.219-0.5t-0.531-0.219q-0.281 0-0.516 0.219t-0.234 0.5v7.063q0.031 0.844 0.625 1.453t1.438 0.609h12.375q0.844 0 1.453-0.609t0.609-1.453v-7.063q0-0.125-0.063-0.266t-0.156-0.234q-0.094-0.125-0.234-0.172t-0.297-0.047zM26.5 14.875l-8.813-8.813q-0.313-0.313-0.688-0.453t-0.781-0.141-0.781 0.141-0.656 0.422l-8.813 8.844q-0.188 0.219-0.188 0.516t0.219 0.484q0.094 0.125 0.234 0.172t0.297 0.047q0.125 0 0.25-0.047t0.25-0.141l8.781-8.781q0.156-0.156 0.406-0.156t0.406 0.156l8.813 8.781q0.219 0.188 0.516 0.188t0.516-0.219q0.188-0.188 0.203-0.484t-0.172-0.516z",
-      menu: "M8.938 18.313q0.875 0 1.484-0.609t0.609-1.453-0.609-1.453-1.484-0.609q-0.844 0-1.453 0.609t-0.609 1.453 0.609 1.453 1.453 0.609zM16.188 18.313q0.875 0 1.484-0.609t0.609-1.453-0.609-1.453-1.484-0.609q-0.844 0-1.453 0.609t-0.609 1.453 0.609 1.453 1.453 0.609zM23.469 18.313q0.844 0 1.453-0.609t0.609-1.453-0.609-1.453-1.453-0.609q-0.875 0-1.484 0.609t-0.609 1.453 0.609 1.453 1.484 0.609z",
-      close: ICON_PATH_CLOSE
-    };
+let NavigationBarLoading;
+function setNavigationBarLoadingComponent(component) {
+  NavigationBarLoading = component;
+}
+const _t0$d = template("<i class=uni-icon-font> ", 1);
+const _t1$5 = template("<img class=uni-page-head__title_image>");
+const _t2$2 = template("<div class=uni-page-head-bd><div class=uni-page-head__title>", 1);
+const _t3$2 = template("<div class=uni-page-head-search><div><div class=uni-page-head-search-icon> </div> </div>", 1);
+const _t4$2 = template("<div><div class=uni-page-head-hd> </div> <div class=uni-page-head-ft> </div></div>");
+const _t5 = template('<div class=uni-page-head-btn><svg width=26 height=26 viewBox="0 0 32 32"><path fill=none stroke-width=2 stroke-linecap=round>', 1);
+const _t6 = template('<svg viewBox="0 0 32 32"><path>', false, 1);
+const _t7 = template("<span><i class=uni-btn-icon></i> ");
+const _t8 = template("<i class=uni-btn-icon>");
+const _t9 = template("<div>", 1);
+const ICON_PATHS = {
+  none: "",
+  forward: "M11 7.844q-0.25-0.219-0.25-0.578t0.25-0.578q0.219-0.25 0.563-0.25t0.563 0.25l9.656 9.125q0.125 0.125 0.188 0.297t0.063 0.328q0 0.188-0.063 0.359t-0.188 0.297l-9.656 9.125q-0.219 0.25-0.563 0.25t-0.563-0.25q-0.25-0.219-0.25-0.578t0.25-0.609l9.063-8.594-9.063-8.594z",
+  back: "",
+  select: "",
+  search: "",
+  share: "M26.563 24.844q0 0.125-0.109 0.234t-0.234 0.109h-17.938q-0.125 0-0.219-0.109t-0.094-0.234v-13.25q0-0.156 0.094-0.25t0.219-0.094h5.5v-1.531h-6q-0.531 0-0.906 0.391t-0.375 0.922v14.375q0 0.531 0.375 0.922t0.906 0.391h18.969q0.531 0 0.891-0.391t0.359-0.953v-5.156h-1.438v4.625zM29.813 10.969l-5.125-5.375-1.031 1.094 3.438 3.594-3.719 0.031q-2.313 0.188-4.344 1.125t-3.578 2.422-2.5 3.453-1.109 4.188l-0.031 0.25h1.469v-0.219q0.156-1.875 1-3.594t2.25-3.063 3.234-2.125 3.828-0.906l0.188-0.031 3.313-0.031-3.438 3.625 1.031 1.063 5.125-5.375-0.031-0.063 0.031-0.063z",
+  favorite: "M27.594 13.375q-0.063-0.188-0.219-0.313t-0.344-0.156l-7.094-0.969-3.219-6.406q-0.094-0.188-0.25-0.281t-0.375-0.094q-0.188 0-0.344 0.094t-0.25 0.281l-3.125 6.438-7.094 1.094q-0.188 0.031-0.344 0.156t-0.219 0.313q-0.031 0.188 0.016 0.375t0.172 0.313l5.156 4.969-1.156 7.063q-0.031 0.188 0.047 0.375t0.234 0.313q0.094 0.063 0.188 0.094t0.219 0.031q0.063 0 0.141-0.031t0.172-0.063l6.313-3.375 6.375 3.313q0.063 0.031 0.141 0.047t0.172 0.016q0.188 0 0.344-0.094t0.25-0.281q0.063-0.094 0.078-0.234t-0.016-0.234q0-0.031 0-0.063l-1.25-6.938 5.094-5.031q0.156-0.156 0.203-0.344t-0.016-0.375zM11.469 19.063q0.031-0.188-0.016-0.344t-0.172-0.281l-4.406-4.25 6.063-0.906q0.156-0.031 0.297-0.125t0.203-0.25l2.688-5.531 2.75 5.5q0.063 0.156 0.203 0.25t0.297 0.125l6.094 0.844-4.375 4.281q-0.125 0.125-0.172 0.297t-0.016 0.328l1.063 6.031-5.438-2.813q-0.156-0.094-0.328-0.078t-0.297 0.078l-5.438 2.875 1-6.031z",
+  home: "M23.719 16.5q-0.313 0-0.531 0.219t-0.219 0.5v7.063q0 0.219-0.172 0.391t-0.391 0.172h-12.344q-0.25 0-0.422-0.172t-0.172-0.391v-7.063q0-0.281-0.219-0.5t-0.531-0.219q-0.281 0-0.516 0.219t-0.234 0.5v7.063q0.031 0.844 0.625 1.453t1.438 0.609h12.375q0.844 0 1.453-0.609t0.609-1.453v-7.063q0-0.125-0.063-0.266t-0.156-0.234q-0.094-0.125-0.234-0.172t-0.297-0.047zM26.5 14.875l-8.813-8.813q-0.313-0.313-0.688-0.453t-0.781-0.141-0.781 0.141-0.656 0.422l-8.813 8.844q-0.188 0.219-0.188 0.516t0.219 0.484q0.094 0.125 0.234 0.172t0.297 0.047q0.125 0 0.25-0.047t0.25-0.141l8.781-8.781q0.156-0.156 0.406-0.156t0.406 0.156l8.813 8.781q0.219 0.188 0.516 0.188t0.516-0.219q0.188-0.188 0.203-0.484t-0.172-0.516z",
+  menu: "M8.938 18.313q0.875 0 1.484-0.609t0.609-1.453-0.609-1.453-1.484-0.609q-0.844 0-1.453 0.609t-0.609 1.453 0.609 1.453 1.453 0.609zM16.188 18.313q0.875 0 1.484-0.609t0.609-1.453-0.609-1.453-1.484-0.609q-0.844 0-1.453 0.609t-0.609 1.453 0.609 1.453 1.453 0.609zM23.469 18.313q0.844 0 1.453-0.609t0.609-1.453-0.609-1.453-1.453-0.609q-0.875 0-1.484 0.609t-0.609 1.453 0.609 1.453 1.484 0.609z",
+  close: ""
+};
+const ICON_FONTS = {
+  back: ICON_FONT_BACK,
+  select: ICON_FONT_BACK,
+  close: ICON_FONT_CLOSE,
+  search: ICON_FONT_SEARCH
+};
+function createPageHeadIconTsx(type, color, size) {
+  const font2 = ICON_FONTS[type];
+  return font2 ? (() => {
+    const _n0 = _t0$d();
+    const _x0 = txt(_n0);
+    setNodes(_x0, () => font2);
+    renderEffect(() => setStyle(_n0, {
+      color,
+      fontSize: typeof size === "number" ? size + "px" : size
+    }));
+    return _n0;
+  })() : null;
+}
+const PageHead = /* @__PURE__ */ defineSystemComponent({
+  name: "PageHead",
+  setup() {
     const headRef = ref(null);
     const pageMeta = usePageMeta();
     const navigationBar = useTheme(pageMeta.navigationBar, () => {
@@ -12354,8 +11687,8 @@ const _sfc_main$B = /* @__PURE__ */ defineVaporComponent({
       navigationBar.titleColor = _navigationBar.titleColor;
     });
     const { clazz, style } = usePageHead(navigationBar);
-    const buttons = hasButtons && usePageHeadButtons(pageMeta);
-    const searchInput = hasSearchInput && navigationBar.searchInput && usePageHeadSearchInput(pageMeta);
+    const buttons = __UNI_FEATURE_NAVIGATIONBAR_BUTTONS__ && usePageHeadButtons(pageMeta);
+    const searchInput = __UNI_FEATURE_NAVIGATIONBAR_SEARCHINPUT__ && navigationBar.searchInput && usePageHeadSearchInput(pageMeta);
     const searchFocus = searchInput && searchInput.focus;
     const searchText = searchInput && searchInput.text;
     const searchComposing = searchInput && searchInput.composing;
@@ -12365,465 +11698,368 @@ const _sfc_main$B = /* @__PURE__ */ defineVaporComponent({
     const searchOnInput = searchInput && searchInput.onInput;
     const searchOnConfirm = searchInput && searchInput.onConfirm;
     __UNI_FEATURE_NAVIGATIONBAR_TRANSPARENT__ && navigationBar.type === "transparent" && usePageHeadTransparent(headRef, pageMeta);
-    function getSvgSize(size) {
-      return size == null ? 27 : size;
+    function renderTitle() {
+      return (() => {
+        const _n8 = _t2$2();
+        const _n7 = child(_n8);
+        renderEffect(() => setStyle(_n7, {
+          fontSize: navigationBar.titleSize,
+          opacity: navigationBar.type === "transparent" ? 0 : 1
+        }));
+        setInsertionState(_n7);
+        createIf(() => navigationBar.loading, () => {
+          const _n2 = createComponent(NavigationBarLoading, { style: "display: inline-block; width: 20px; height: 20px; margin-top: 7px;" });
+          return _n2;
+        }, () => createIf(() => navigationBar.titleImage, () => {
+          const _n4 = _t1$5();
+          renderEffect(() => setProp(_n4, "src", navigationBar.titleImage));
+          return _n4;
+        }, () => {
+          const _n6 = createNodes(() => navigationBar.titleText);
+          return _n6;
+        }, 513), 261);
+        return _n8;
+      })();
     }
-    function getSvgColor(color) {
-      return color == null ? "#000" : color;
-    }
-    function onPageHeadBackButton() {
-      if (getCurrentPages().length === 1) {
-        uni.reLaunch({
-          url: "/"
-        });
-      } else {
-        uni.navigateBack({
-          from: "backbutton",
-          success() {
-          }
-          // 传入空方法，避免返回Promise，因为onBackPress可能导致fail
-        });
-      }
-    }
-    function usePageHead(navigationBar2) {
-      const clazz2 = computed(() => {
-        const { type, titlePenetrate, shadowColorType } = navigationBar2;
-        const clazz3 = {
-          "uni-page-head": true,
-          "uni-page-head-transparent": type === "transparent",
-          "uni-page-head-titlePenetrate": titlePenetrate === "YES",
-          "uni-page-head-shadow": !!shadowColorType
-        };
-        if (shadowColorType) {
-          clazz3[`uni-page-head-shadow-${shadowColorType}`] = true;
-        }
-        return clazz3;
-      });
-      const style2 = computed(() => {
-        const backgroundColor = __UNI_FEATURE_NAVIGATIONBAR_TRANSPARENT__ && navigationBar2.type === "transparent" ? usePageHeadTransparentBackgroundColor(navigationBar2.backgroundColor) : navigationBar2.backgroundColor;
-        return {
-          backgroundColor,
-          color: navigationBar2.titleColor,
-          transitionDuration: navigationBar2.duration,
-          transitionTimingFunction: navigationBar2.timingFunc
-        };
-      });
-      return { clazz: clazz2, style: style2 };
-    }
-    function usePageHeadButtons({ id: id2, navigationBar: navigationBar2 }) {
-      const left = [];
-      const right = [];
-      const { buttons: buttons2 } = navigationBar2;
-      if (isArray(buttons2)) {
-        const { type } = navigationBar2;
-        const isTransparent = type === "transparent";
-        const fonts = /* @__PURE__ */ Object.create(null);
-        buttons2.forEach((btn, index2) => {
-          if (btn.fontSrc && !btn.fontFamily) {
-            const fontSrc = getRealPath(btn.fontSrc);
-            let fontFamily = fonts[fontSrc];
-            if (!fontFamily) {
-              fontFamily = `font${Date.now()}`;
-              fonts[fontSrc] = fontFamily;
-              onBeforeMount(
-                () => updateStyle(
-                  "uni-btn-" + fontFamily,
-                  `@font-face{font-family: "${fontFamily}";src: url("${fontSrc}") format("truetype")}`
-                )
-              );
-            }
-            btn.fontFamily = fontFamily;
-          }
-          const pageHeadBtn = usePageHeadButton(id2, index2, btn, isTransparent);
-          if (btn.float === "left") {
-            left.push(pageHeadBtn);
-          } else {
-            right.push(pageHeadBtn);
-          }
-        });
-      }
-      return { left, right };
-    }
-    function usePageHeadButton(pageId, index2, btn, isTransparent) {
-      const iconStyle = {
-        color: btn.color,
-        fontSize: btn.fontSize,
-        fontWeight: btn.fontWeight
-      };
-      if (btn.fontFamily) {
-        iconStyle.fontFamily = btn.fontFamily;
-      }
-      return new Proxy(
-        {
-          btnClass: {
-            "uni-page-head-btn": true,
-            "uni-page-head-btn-red-dot": !!(btn.redDot || btn.badgeText),
-            "uni-page-head-btn-select": !!btn.select
-          },
-          btnStyle: {
-            backgroundColor: isTransparent ? btn.background : "transparent",
-            width: btn.width
-          },
-          btnText: "",
-          btnIconPath: ICON_PATHS[btn.type],
-          badgeText: btn.badgeText,
-          iconStyle,
-          onClick() {
-            invokeHook(pageId, ON_NAVIGATION_BAR_BUTTON_TAP, extend({ index: index2 }, btn));
-          },
-          btnSelect: btn.select
-        },
-        {
-          get(target, key, receiver) {
-            if (["btnText"].includes(key)) {
-              return btn.fontSrc && btn.fontFamily ? btn.text.replace("\\u", "&#x") : btn.text;
-            } else {
-              return Reflect.get(target, key, receiver);
-            }
-          }
-        }
-      );
-    }
-    function usePageHeadSearchInput({
-      id: id2,
-      navigationBar: { searchInput: searchInput2 }
-    }) {
-      const focus = ref(false);
-      const text2 = ref("");
-      const composing = ref(false);
-      const { disabled } = searchInput2;
-      if (disabled) {
-        const onClick = () => {
-          invokeHook(id2, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED);
-        };
-        return { focus, text: text2, composing, onClick };
-      }
-      const onFocus = () => {
-        focus.value = true;
-        invokeHook(id2, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, {
-          focus: true
-        });
-      };
-      const onBlur = () => {
-        focus.value = false;
-        invokeHook(id2, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, {
-          focus: false
-        });
-      };
-      const onInput = (evt) => {
-        text2.value = evt.detail.value;
-        invokeHook(id2, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, {
-          text: text2.value
-        });
-      };
-      const onConfirm = (evt) => {
-        invokeHook(id2, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, {
-          text: text2.value
-        });
-      };
-      return { focus, text: text2, composing, onFocus, onBlur, onInput, onConfirm };
-    }
-    const n66 = t11();
-    const n62 = child(n66);
-    const n19 = child(n62);
-    const n61 = next(n19);
-    const n60 = next(n61);
-    renderEffect(() => {
-      setAttr(n66, "uni-page-head-type", unref(navigationBar).type || "default");
-      setClass(n62, unref(clazz));
-      setStyle(n62, unref(style));
-    });
-    setInsertionState(n19);
-    createIf(() => unref(hasPages) && !unref(pageMeta).isQuit, () => {
-      const n3 = t0$B();
-      const n2 = child(child(n3));
-      on$1(n3, "click", onPageHeadBackButton);
-      renderEffect(() => {
-        const _navigationBar = unref(navigationBar);
-        setAttr(n2, "d", unref(ICON_PATH_BACK), true);
-        setAttr(
-          n2,
-          "stroke",
-          _navigationBar.type === "transparent" ? "#fff" : _navigationBar.titleColor,
-          true
-        );
-      });
-      return n3;
-    });
-    setInsertionState(n19, 1);
-    createIf(() => unref(hasButtons) && unref(buttons), () => {
-      const n6 = createFor(
-        () => unref(buttons).left,
-        (_for_item0, _for_key0) => {
-          const n18 = t4$3();
+    function renderTitleOrSearch() {
+      if (__UNI_FEATURE_NAVIGATIONBAR_SEARCHINPUT__) {
+        return navigationBar.searchInput ? (() => {
+          const _n8 = _t3$2();
+          const _n2 = child(_n8);
+          const _n0 = child(_n2);
+          const _n1 = next(_n0, true);
+          const _x0 = txt(_n0);
+          setNodes(_x0, () => createPageHeadIconTsx("search", navigationBar.searchInput.placeholderColor, 20));
+          setNodes(_n1, () => !(unref(searchText) || unref(searchComposing)) && (() => {
+            const _n02 = createNodes(() => navigationBar.searchInput.placeholder);
+            return _n02;
+          })());
           renderEffect(() => {
-            const _button = _for_item0.value;
-            setClass(n18, _button.btnClass);
-            setStyle(n18, _button.btnStyle);
-            setAttr(n18, "badge-text", _button.badgeText);
+            setStyle(_n8, {
+              borderRadius: navigationBar.searchInput.borderRadius,
+              backgroundColor: navigationBar.searchInput.backgroundColor
+            });
+            setStyle(_n2, { color: navigationBar.searchInput.placeholderColor });
+            setClass(_n2, ["uni-page-head-search-placeholder", `uni-page-head-search-placeholder-${unref(searchFocus) || unref(searchText) ? "left" : navigationBar.searchInput.align}`]);
           });
-          setInsertionState(n18);
-          createIf(
-            () => _for_item0.value.btnIconPath,
-            () => {
-              const n11 = t1$j();
-              const n10 = child(n11);
-              renderEffect(() => {
-                const _button = _for_item0.value;
-                const _button_iconStyle = _button.iconStyle;
-                const _getSvgSize_button_iconStyle_fontSize = getSvgSize(_button_iconStyle.fontSize);
-                setAttr(n11, "width", _getSvgSize_button_iconStyle_fontSize, true);
-                setAttr(n11, "height", _getSvgSize_button_iconStyle_fontSize, true);
-                setAttr(n10, "d", _button.btnIconPath, true);
-                setAttr(n10, "fill", getSvgColor(_button_iconStyle.color), true);
-              });
-              return n11;
-            },
-            () => createIf(
-              () => _for_item0.value.btnSelect,
-              () => {
-                const n15 = t2$9();
-                const n13 = child(n15);
-                const n14 = child(next(n13));
-                renderEffect(() => {
-                  const _button = _for_item0.value;
-                  setStyle(n15, _button.iconStyle);
-                  setHtml(n13, _button.btnText);
-                  setAttr(n14, "d", ICON_PATHS.select, true);
-                });
-                return n15;
-              },
-              () => {
-                const n17 = t3$6();
-                renderEffect(() => {
-                  const _button = _for_item0.value;
-                  setStyle(n17, _button.iconStyle);
-                  setHtml(n17, _button.btnText);
-                });
-                return n17;
-              },
-              773
-              /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_2 */
-            ),
-            525
-            /* TRUE_SINGLE_ROOT, FALSE_ELSE_IF, KEYED_INDEX_1 */
-          );
-          on$1(n18, "click", (e2) => _for_item0.value.onClick(e2));
-          return n18;
-        },
-        (button, index2) => index2,
-        8
-        /* IS_SINGLE_NODE */
-      );
-      return n6;
-    });
-    setInsertionState(n62, n61);
-    createIf(
-      () => !unref(hasSearchInput) || !unref(navigationBar).searchInput,
-      () => {
-        const n32 = t8();
-        const n31 = child(n32);
-        renderEffect(() => {
-          const _navigationBar = unref(navigationBar);
-          setStyle(n31, {
-            fontSize: _navigationBar.titleSize,
-            opacity: _navigationBar.type === "transparent" ? 0 : 1
-          });
-        });
-        setInsertionState(n31);
-        createIf(
-          () => !unref(isXVapor) && unref(navigationBar).loading,
-          () => {
-            const n24 = t5$2();
-            return n24;
-          },
-          () => createIf(
-            () => unref(isXVapor) && unref(navigationBar).loading,
-            () => {
-              const n26 = withComponentId("96682308", () => createComponent$1(unref(_sfc_main$C), { style: { "display": "inline-block", "width": "20px", "height": "20px", "margin-top": "7px" } }));
-              return n26;
-            },
-            () => createIf(
-              () => unref(navigationBar).titleImage,
-              () => {
-                const n28 = t6$2();
-                renderEffect(() => setProp(n28, "src", unref(navigationBar).titleImage));
-                return n28;
-              },
-              () => {
-                const n30 = t7$1();
-                renderEffect(() => setText(n30, toDisplayString(unref(navigationBar).titleText)));
-                return n30;
-              },
-              1801
-              /* TRUE_SINGLE_ROOT, FALSE_MULTI_ROOT, KEYED_INDEX_6 */
-            ),
-            1549
-            /* TRUE_SINGLE_ROOT, FALSE_ELSE_IF, KEYED_INDEX_5 */
-          ),
-          1293
-          /* TRUE_SINGLE_ROOT, FALSE_ELSE_IF, KEYED_INDEX_4 */
-        );
-        return n32;
-      },
-      () => {
-        const n44 = t9();
-        const n38 = child(n44);
-        const n34 = child(child(child(n38)));
-        renderEffect(() => {
-          const _navigationBar = unref(navigationBar);
-          const _navigationBar_searchInput = _navigationBar.searchInput;
-          setStyle(n44, {
-            borderRadius: _navigationBar_searchInput.borderRadius,
-            backgroundColor: _navigationBar_searchInput.backgroundColor
-          });
-          setStyle(n38, { color: _navigationBar_searchInput.placeholderColor });
-          setClass(n38, [
-            "uni-page-head-search-placeholder",
-            `uni-page-head-search-placeholder-${unref(searchFocus) || unref(searchText) ? "left" : _navigationBar_searchInput.align}`
-          ]);
-          setAttr(n34, "d", unref(ICON_PATH_SEARCH), true);
-          setAttr(n34, "fill", _navigationBar_searchInput.placeholderColor, true);
-        });
-        setInsertionState(n38, 1);
-        createIf(
-          () => !(unref(searchText) || unref(searchComposing)),
-          () => {
-            const n37 = t7$1();
-            renderEffect(() => setText(n37, toDisplayString(unref(navigationBar).searchInput.placeholder)));
-            return n37;
-          },
-          null,
-          2
-          /* TRUE_MULTI_ROOT */
-        );
-        setInsertionState(n44, 1);
-        createIf(
-          () => unref(navigationBar).searchInput.disabled,
-          () => {
-            const _on_click = ($event) => unref(searchOnClick) && unref(searchOnClick)($event);
-            const n41 = withComponentId("96671b3c", () => createComponent$1(unref(__syscom_0$2), {
+          setInsertionState(_n8, 1);
+          createIf(() => navigationBar.searchInput.disabled, () => {
+            const _n5 = createComponent(__syscom_0$2, {
               disabled: true,
-              style: () => ({ color: unref(navigationBar).searchInput.color }),
-              "placeholder-style": () => "color: " + unref(navigationBar).searchInput.placeholderColor,
+              style: () => ({ color: navigationBar.searchInput.color }),
+              "placeholder-style": () => "color: " + navigationBar.searchInput.placeholderColor,
               class: "uni-page-head-search-input",
               "confirm-type": "search",
-              onClick: () => _on_click
-            }));
-            return n41;
-          },
-          () => {
-            const _on_focus = ($event) => unref(searchOnFocus) && unref(searchOnFocus)($event);
-            const _on_blur = ($event) => unref(searchOnBlur) && unref(searchOnBlur)($event);
-            const _on_input = ($event) => unref(searchOnInput) && unref(searchOnInput)($event);
-            const _on_confirm = ($event) => unref(searchOnConfirm) && unref(searchOnConfirm)($event);
-            const n43 = withComponentId("96665f1e", () => createComponent$1(unref(__syscom_0$2), {
-              focus: () => unref(navigationBar).searchInput.autoFocus,
-              style: () => ({ color: unref(navigationBar).searchInput.color }),
-              "placeholder-style": () => "color: " + unref(navigationBar).searchInput.placeholderColor,
+              onClick: () => searchOnClick
+            });
+            return _n5;
+          }, () => {
+            const _n7 = createComponent(__syscom_0$2, {
+              focus: () => navigationBar.searchInput.autoFocus,
+              style: () => ({ color: navigationBar.searchInput.color }),
+              "placeholder-style": () => "color: " + navigationBar.searchInput.placeholderColor,
               class: "uni-page-head-search-input",
               "confirm-type": "search",
-              onFocus: () => _on_focus,
-              onBlur: () => _on_blur,
-              onInput: () => _on_input,
-              onConfirm: () => _on_confirm
-            }));
-            return n43;
-          },
-          2565
-          /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_9 */
-        );
-        return n44;
-      },
-      2053
-      /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_7 */
-    );
-    setInsertionState(n60);
-    createIf(() => unref(hasButtons) && unref(buttons), () => {
-      const n47 = createFor(
-        () => unref(buttons).right,
-        (_for_item0, _for_key0) => {
-          const n59 = t4$3();
+              onConfirm: () => searchOnConfirm,
+              onInput: () => searchOnInput,
+              onBlur: () => searchOnBlur,
+              onFocus: () => searchOnFocus
+            });
+            return _n7;
+          }, 261);
+          return _n8;
+        })() : renderTitle();
+      }
+      return renderTitle();
+    }
+    return () => (() => {
+      const _setTemplateRef = createTemplateRefSetter();
+      const _n5 = createPlainElement("uni-page-head", { "uni-page-head-type": () => navigationBar.type || "default" }, () => {
+        const _n3 = _t4$2();
+        const _n0 = child(_n3);
+        const _n1 = next(_n0, true);
+        const _n2 = next(_n1);
+        const _x0 = txt(_n0);
+        setNodes(_x0, () => __UNI_FEATURE_PAGES__ && !pageMeta.isQuit && (() => {
+          const _n02 = _t5();
+          const _n12 = child(child(_n02));
+          on$1(_n02, "click", onPageHeadBackButton);
           renderEffect(() => {
-            const _button = _for_item0.value;
-            setClass(n59, _button.btnClass);
-            setStyle(n59, _button.btnStyle);
-            setAttr(n59, "badge-text", _button.badgeText);
+            setAttr(_n12, "d", ICON_PATH_BACK, true);
+            setAttr(_n12, "stroke", navigationBar.type === "transparent" ? "#fff" : navigationBar.titleColor, true);
           });
-          setInsertionState(n59);
-          createIf(
-            () => _for_item0.value.btnIconPath,
-            () => {
-              const n52 = t1$j();
-              const n51 = child(n52);
+          return _n02;
+        })(), () => __UNI_FEATURE_NAVIGATIONBAR_BUTTONS__ && buttons && (() => {
+          const _n02 = createNodes(() => createFor(() => buttons.left, (button) => (() => {
+            const _n03 = _t9();
+            on$1(_n03, "click", button.value.onClick);
+            renderEffect(() => {
+              setClass(_n03, button.value.btnClass);
+              setStyle(_n03, button.value.btnStyle);
+              setAttr(_n03, "badge-text", button.value.badgeText);
+            });
+            setInsertionState(_n03);
+            createIf(() => button.value.btnIconPath, () => {
+              const _n42 = _t6();
+              const _n32 = child(_n42);
               renderEffect(() => {
-                const _button = _for_item0.value;
-                const _button_iconStyle = _button.iconStyle;
-                const _getSvgSize_button_iconStyle_fontSize = getSvgSize(_button_iconStyle.fontSize);
-                setAttr(n52, "width", _getSvgSize_button_iconStyle_fontSize, true);
-                setAttr(n52, "height", _getSvgSize_button_iconStyle_fontSize, true);
-                setAttr(n51, "d", _button.btnIconPath, true);
-                setAttr(n51, "fill", getSvgColor(_button_iconStyle.color), true);
+                setAttr(_n42, "width", getSvgSize(button.value.iconStyle.fontSize), true);
+                setAttr(_n42, "height", getSvgSize(button.value.iconStyle.fontSize), true);
+                setAttr(_n32, "d", button.value.btnIconPath, true);
+                setAttr(_n32, "fill", getSvgColor(button.value.iconStyle.color), true);
               });
-              return n52;
-            },
-            () => createIf(
-              () => _for_item0.value.btnSelect,
-              () => {
-                const n56 = t10();
-                const n54 = child(n56);
-                const n55 = child(next(n54));
-                renderEffect(() => {
-                  const _button = _for_item0.value;
-                  setStyle(n56, _button.iconStyle);
-                  setHtml(n54, _button.btnText);
-                  setAttr(n55, "d", ICON_PATHS.select, true);
-                });
-                return n56;
-              },
-              () => {
-                const n58 = t3$6();
-                renderEffect(() => {
-                  const _button = _for_item0.value;
-                  setStyle(n58, _button.iconStyle);
-                  setHtml(n58, _button.btnText);
-                });
-                return n58;
-              },
-              3077
-              /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_11 */
-            ),
-            2829
-            /* TRUE_SINGLE_ROOT, FALSE_ELSE_IF, KEYED_INDEX_10 */
-          );
-          on$1(n59, "click", (e2) => _for_item0.value.onClick(e2));
-          return n59;
-        },
-        (button, index2) => index2,
-        8
-        /* IS_SINGLE_NODE */
-      );
-      return n47;
-    });
-    setStaticTemplateRef(n62, headRef, null, "headRef");
-    setInsertionState(n66, 1);
-    createIf(() => unref(navigationBar).type !== "transparent" && unref(navigationBar).type !== "float", () => {
-      const n65 = t4$3();
-      renderEffect(() => setClassName(n65, 1 | (unref(navigationBar).titlePenetrate ? 2 : 0), [" uni-placeholder", " uni-placeholder-titlePenetrate"]));
-      return n65;
-    });
-    return n66;
+              return _n42;
+            }, () => createIf(() => button.value.btnIconType && ICON_FONTS[button.value.btnIconType], () => {
+              const _n6 = createNodes(() => createPageHeadIconTsx(button.value.btnIconType, button.value.iconStyle.color || "currentColor", button.value.iconStyle.fontSize || 27));
+              return _n6;
+            }, () => createIf(() => button.value.btnSelect, () => {
+              const _n10 = _t7();
+              const _n8 = child(_n10);
+              const _n9 = next(_n8, true);
+              setNodes(_n9, () => createPageHeadIconTsx("select", "currentColor", 14));
+              renderEffect(() => {
+                setStyle(_n10, button.value.iconStyle);
+                setHtml(_n8, button.value.btnText);
+              });
+              return _n10;
+            }, () => {
+              const _n122 = _t8();
+              renderEffect(() => {
+                setStyle(_n122, button.value.iconStyle);
+                setHtml(_n122, button.value.btnText);
+              });
+              return _n122;
+            }, 769), 514), 261);
+            return _n03;
+          })(), (button, index2) => index2, 8));
+          return _n02;
+        })());
+        setNodes(_n1, () => renderTitleOrSearch());
+        const _x2 = txt(_n2);
+        setNodes(_x2, () => __UNI_FEATURE_NAVIGATIONBAR_BUTTONS__ && buttons && (() => {
+          const _n02 = createNodes(() => createFor(() => buttons.right, (button) => (() => {
+            const _n03 = _t9();
+            on$1(_n03, "click", button.value.onClick);
+            renderEffect(() => {
+              setClass(_n03, button.value.btnClass);
+              setStyle(_n03, button.value.btnStyle);
+              setAttr(_n03, "badge-text", button.value.badgeText);
+            });
+            setInsertionState(_n03);
+            createIf(() => button.value.btnIconPath, () => {
+              const _n42 = _t6();
+              const _n32 = child(_n42);
+              renderEffect(() => {
+                setAttr(_n42, "width", getSvgSize(button.value.iconStyle.fontSize), true);
+                setAttr(_n42, "height", getSvgSize(button.value.iconStyle.fontSize), true);
+                setAttr(_n32, "d", button.value.btnIconPath, true);
+                setAttr(_n32, "fill", getSvgColor(button.value.iconStyle.color), true);
+              });
+              return _n42;
+            }, () => createIf(() => button.value.btnIconType && ICON_FONTS[button.value.btnIconType], () => {
+              const _n6 = createNodes(() => createPageHeadIconTsx(button.value.btnIconType, button.value.iconStyle.color || "currentColor", button.value.iconStyle.fontSize || 27));
+              return _n6;
+            }, () => createIf(() => button.value.btnSelect, () => {
+              const _n10 = _t7();
+              const _n8 = child(_n10);
+              const _n9 = next(_n8, true);
+              setNodes(_n9, () => createPageHeadIconTsx("select", "currentColor", 14));
+              renderEffect(() => {
+                setStyle(_n10, button.value.iconStyle);
+                setHtml(_n8, button.value.btnText);
+              });
+              return _n10;
+            }, () => {
+              const _n122 = _t8();
+              renderEffect(() => {
+                setStyle(_n122, button.value.iconStyle);
+                setHtml(_n122, button.value.btnText);
+              });
+              return _n122;
+            }, 769), 514), 261);
+            return _n03;
+          })(), (button, index2) => index2, 8));
+          return _n02;
+        })());
+        const _n4 = createNodes(() => navigationBar.type !== "transparent" && navigationBar.type !== "float" && (() => {
+          const _n02 = _t9();
+          renderEffect(() => setClassName(_n02, 1 | (navigationBar.titlePenetrate ? 2 : 0), [" uni-placeholder", " uni-placeholder-titlePenetrate"]));
+          return _n02;
+        })());
+        renderEffect(() => {
+          setClass(_n3, clazz.value);
+          setStyle(_n3, style.value);
+          _setTemplateRef(_n3, headRef);
+        });
+        return [_n3, _n4];
+      }, true);
+      return _n5;
+    })();
   }
 });
-const t0$A = template('<uni-page-refresh><div class=uni-page-refresh><div class=uni-page-refresh-inner><svg class=uni-page-refresh__icon width=24 height=24 viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"></path><path d="M0 0h24v24H0z" fill=none></svg><svg class=uni-page-refresh__spinner width=24 height=24 viewBox="25 25 50 50"><circle class=uni-page-refresh__path cx=50 cy=50 r=20 fill=none stroke-width=4 stroke-miterlimit=10>', 1);
-const _sfc_main$A = /* @__PURE__ */ defineVaporComponent({
+function getSvgSize(size) {
+  return size == null ? 27 : size;
+}
+function getSvgColor(color) {
+  return color == null ? "#000" : color;
+}
+function onPageHeadBackButton() {
+  if (getCurrentPages().length === 1) {
+    uni.reLaunch({ url: "/" });
+  } else {
+    uni.navigateBack({
+      from: "backbutton",
+      success() {
+      }
+    });
+  }
+}
+function usePageHead(navigationBar) {
+  const clazz = computed(() => {
+    const { type, titlePenetrate, shadowColorType } = navigationBar;
+    const clazz2 = {
+      "uni-page-head": true,
+      "uni-page-head-transparent": type === "transparent",
+      "uni-page-head-titlePenetrate": titlePenetrate === "YES",
+      "uni-page-head-shadow": !!shadowColorType
+    };
+    if (shadowColorType) {
+      clazz2[`uni-page-head-shadow-${shadowColorType}`] = true;
+    }
+    return clazz2;
+  });
+  const style = computed(() => {
+    const backgroundColor = __UNI_FEATURE_NAVIGATIONBAR_TRANSPARENT__ && navigationBar.type === "transparent" ? usePageHeadTransparentBackgroundColor(navigationBar.backgroundColor) : navigationBar.backgroundColor;
+    return {
+      backgroundColor,
+      color: navigationBar.titleColor,
+      transitionDuration: navigationBar.duration,
+      transitionTimingFunction: navigationBar.timingFunc
+    };
+  });
+  return {
+    clazz,
+    style
+  };
+}
+function usePageHeadButtons({ id: id2, navigationBar }) {
+  const left = [];
+  const right = [];
+  const { buttons } = navigationBar;
+  if (isArray(buttons)) {
+    const { type } = navigationBar;
+    const isTransparent = type === "transparent";
+    const fonts = /* @__PURE__ */ Object.create(null);
+    buttons.forEach((btn, index2) => {
+      if (btn.fontSrc && !btn.fontFamily) {
+        const fontSrc = getRealPath(btn.fontSrc);
+        let fontFamily = fonts[fontSrc];
+        if (!fontFamily) {
+          fontFamily = `font${Date.now()}`;
+          fonts[fontSrc] = fontFamily;
+          onBeforeMount(() => updateStyle("uni-btn-" + fontFamily, `@font-face{font-family: "${fontFamily}";src: url("${fontSrc}") format("truetype")}`));
+        }
+        btn.fontFamily = fontFamily;
+      }
+      const pageHeadBtn = usePageHeadButton(id2, index2, btn, isTransparent);
+      if (btn.float === "left") {
+        left.push(pageHeadBtn);
+      } else {
+        right.push(pageHeadBtn);
+      }
+    });
+  }
+  return {
+    left,
+    right
+  };
+}
+function usePageHeadButton(pageId, index2, btn, isTransparent) {
+  const iconStyle = {
+    color: btn.color,
+    fontSize: btn.fontSize,
+    fontWeight: btn.fontWeight
+  };
+  if (btn.fontFamily) {
+    iconStyle.fontFamily = btn.fontFamily;
+  }
+  return new Proxy({
+    btnClass: {
+      "uni-page-head-btn": true,
+      "uni-page-head-btn-red-dot": !!(btn.redDot || btn.badgeText),
+      "uni-page-head-btn-select": !!btn.select
+    },
+    btnStyle: {
+      backgroundColor: isTransparent ? btn.background : "transparent",
+      width: btn.width
+    },
+    btnText: "",
+    btnIconPath: ICON_PATHS[btn.type],
+    btnIconType: btn.type,
+    badgeText: btn.badgeText,
+    iconStyle,
+    onClick() {
+      invokeHook(pageId, ON_NAVIGATION_BAR_BUTTON_TAP, extend({ index: index2 }, btn));
+    },
+    btnSelect: btn.select
+  }, { get(target, key, receiver) {
+    if (["btnText"].includes(key)) {
+      return btn.fontSrc && btn.fontFamily ? btn.text.replace("\\u", "&#x") : btn.text;
+    } else {
+      return Reflect.get(target, key, receiver);
+    }
+  } });
+}
+function usePageHeadSearchInput({ id: id2, navigationBar: { searchInput } }) {
+  const focus = ref(false);
+  const text2 = ref("");
+  const composing = ref(false);
+  const { disabled } = searchInput;
+  if (disabled) {
+    const onClick = () => {
+      invokeHook(id2, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED);
+    };
+    return {
+      focus,
+      text: text2,
+      composing,
+      onClick
+    };
+  }
+  const onFocus = () => {
+    focus.value = true;
+    invokeHook(id2, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, { focus: true });
+  };
+  const onBlur = () => {
+    focus.value = false;
+    invokeHook(id2, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, { focus: false });
+  };
+  const onInput = (evt) => {
+    text2.value = evt.detail.value;
+    invokeHook(id2, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, { text: text2.value });
+  };
+  const onConfirm = (evt) => {
+    invokeHook(id2, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, { text: text2.value });
+  };
+  return {
+    focus,
+    text: text2,
+    composing,
+    onFocus,
+    onBlur,
+    onInput,
+    onConfirm
+  };
+}
+const t0$y = template('<uni-page-refresh><div class=uni-page-refresh><div class=uni-page-refresh-inner><svg class=uni-page-refresh__icon width=24 height=24 viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"></path><path d="M0 0h24v24H0z" fill=none></svg><svg class=uni-page-refresh__spinner width=24 height=24 viewBox="25 25 50 50"><circle class=uni-page-refresh__path cx=50 cy=50 r=20 fill=none stroke-width=4 stroke-miterlimit=10>', 1);
+const _sfc_main$y = /* @__PURE__ */ defineVaporComponent({
   ...{ name: "PageRefresh" },
   __name: "component",
   setup(__props) {
     const { pullToRefresh } = usePageMeta();
     const offset = pullToRefresh.offset;
     const color = pullToRefresh.color;
-    const n3 = t0$A();
+    const n3 = t0$y();
     const n2 = child(n3);
     const n0 = child(child(n2));
     const n1 = child(next(n0));
@@ -12849,8 +12085,7 @@ const REACHED = "reached";
 const ABORTING = "aborting";
 const REFRESHING = "refreshing";
 const RESTORING = "restoring";
-function usePageRefresh(refreshRef) {
-  const pageMeta = usePageMeta();
+function usePageRefresh(refreshRef, pageMeta = usePageMeta()) {
   const { id: id2, pullToRefresh } = pageMeta;
   const { range, height } = pullToRefresh;
   let refreshContainerElem;
@@ -12975,7 +12210,8 @@ function usePageRefresh(refreshRef) {
       return;
     }
     let { deltaY } = ev;
-    if ((document.documentElement.scrollTop || document.body.scrollTop) !== 0) {
+    const scrollTop = ev.currentTarget.scrollTop;
+    if (scrollTop !== 0) {
       touchId = null;
       return;
     }
@@ -13091,95 +12327,147 @@ function usePageRefresh(refreshRef) {
     onTouchcancel: onTouchend
   };
 }
-const t0$z = template("<uni-page-wrapper><uni-page-body>");
-const _sfc_main$z = /* @__PURE__ */ defineVaporComponent({
-  ...{
-    name: "PageBody",
-    __reserved: true,
-    compatConfig: { MODE: 3 }
-  },
-  __name: "pageBody",
-  __multiRoot: true,
-  setup(__props) {
-    const isX = true;
-    const hasPullDownRefresh = __UNI_FEATURE_PULL_DOWN_REFRESH__;
-    const pageMeta = hasPullDownRefresh ? usePageMeta() : null;
-    const refreshRef = ref(null);
-    const wrapperRef = ref(null);
-    const _pageRefresh = hasPullDownRefresh && pageMeta && (pageMeta.enablePullDownRefresh || isX) ? usePageRefresh(refreshRef) : null;
-    const pageRefresh = ref(null);
-    watch(
-      () => pageMeta == null ? void 0 : pageMeta.enablePullDownRefresh,
-      () => {
-        pageRefresh.value = (pageMeta == null ? void 0 : pageMeta.enablePullDownRefresh) ? _pageRefresh : null;
-      },
-      {
-        immediate: true
-      }
+function updateBackgroundColorContent(backgroundColorContent, element) {
+  element = element || document.body;
+  if (backgroundColorContent) {
+    element.style.setProperty(
+      "--background-color-content",
+      backgroundColorContent
     );
-    function resize() {
-      const { top, left, right, bottom } = getSafeAreaInsets(wrapperRef.value);
-      const vars = {
-        "--uni-safe-area-inset-top": `${top}px`,
-        "--uni-safe-area-inset-left": `${left}px`,
-        "--uni-safe-area-inset-right": `${right}px`,
-        "--uni-safe-area-inset-bottom": `${bottom}px`
-      };
-      for (const key in vars) {
-        wrapperRef.value.style.setProperty(key, vars[key]);
-      }
-    }
-    const n0 = createIf(() => unref(hasPullDownRefresh) && !!unref(pageMeta) && (unref(isX) || !!unref(pageMeta).enablePullDownRefresh), () => {
-      const n2 = withComponentId("2d14e6de", () => createComponent$1(_sfc_main$A));
-      setStaticTemplateRef(n2, refreshRef, null, "refreshRef");
-      return n2;
-    });
-    const n8 = t0$z();
-    const n4 = child(n8);
-    renderEffect(() => setDynamicProps(n8, [pageRefresh.value]));
-    setInsertionState(n4);
-    createSlot();
-    setInsertionState(n8, 1);
-    createIf(() => unref(isX), () => {
-      const n7 = withComponentId("3b76aa59", () => createComponent$1(unref(ResizeSensor), { onResize: () => resize }));
-      return n7;
-    });
-    setStaticTemplateRef(n8, wrapperRef, null, "wrapperRef");
-    return [n0, n8];
+  } else {
+    element.style.removeProperty("--background-color-content");
   }
-});
-const t0$y = template("<uni-page>", 1);
-const _sfc_main$y = /* @__PURE__ */ defineVaporComponent({
-  ...{
-    name: "Page",
-    __reserved: true,
-    compatConfig: { MODE: 3 }
-  },
-  __name: "index-vapor",
-  setup(__props) {
+}
+function useBackgroundColorContent(pageMeta, pageBody) {
+  function update() {
+    if (pageBody && !pageBody.value) {
+      return;
+    }
+    const element = pageBody ? pageBody.value : document.body;
+    if (pageMeta.backgroundColorContent) {
+      updateBackgroundColorContent(
+        parseTheme({ backgroundColorContent: pageMeta.backgroundColorContent }).backgroundColorContent,
+        element
+      );
+    } else {
+      updateBackgroundColorContent("transparent", element);
+    }
+  }
+  onThemeChange$2(update);
+  watchEffect(update);
+  onActivated(update);
+}
+function clearImageError(event) {
+  const image2 = event.target;
+  if (image2.localName === "img" && image2.hasAttribute("uni-image-error")) {
+    image2.removeAttribute("uni-image-error");
+  }
+}
+function onImageError(event) {
+  const image2 = event.target;
+  if (image2.localName === "img" && image2.hasAttribute("uni-image") && !image2.hasAttribute("uni-image-error") && (image2.getAttribute("src") || image2.currentSrc || image2.srcset)) {
+    image2.setAttribute("uni-image-error", "");
+    this.addEventListener("load", clearImageError, true);
+  }
+}
+function usePageBody(meta, renderPage, options = {}) {
+  const pageMeta = __UNI_FEATURE_PULL_DOWN_REFRESH__ ? meta : null;
+  const refreshRef = ref(null);
+  const bodyRef = ref(null);
+  useBackgroundColorContent(meta, bodyRef);
+  function setBodyRef(element) {
     var _a;
-    const hasNavigationBar = __UNI_FEATURE_NAVIGATIONBAR__;
+    element == null ? void 0 : element.addEventListener("error", onImageError, true);
+    bodyRef.value = element;
+    (_a = options.onElement) == null ? void 0 : _a.call(options, element);
+  }
+  const _pageRefresh = __UNI_FEATURE_PULL_DOWN_REFRESH__ && pageMeta && (pageMeta.enablePullDownRefresh || true) ? usePageRefresh(refreshRef, pageMeta) : null;
+  const pageRefresh = ref(null);
+  watch(() => pageMeta == null ? void 0 : pageMeta.enablePullDownRefresh, () => {
+    pageRefresh.value = (pageMeta == null ? void 0 : pageMeta.enablePullDownRefresh) ? _pageRefresh : null;
+  }, { immediate: true });
+  function resize() {
+    const { top, left, right, bottom } = getSafeAreaInsets(bodyRef.value);
+    const vars = {
+      "--uni-safe-area-inset-top": `${top}px`,
+      "--uni-safe-area-inset-left": `${left}px`,
+      "--uni-safe-area-inset-right": `${right}px`,
+      "--uni-safe-area-inset-bottom": `${bottom}px`
+    };
+    for (const key in vars) {
+      bodyRef.value.style.setProperty(key, vars[key]);
+    }
+  }
+  return () => (() => {
+    const _setTemplateRef = createTemplateRefSetter();
+    const _n0 = createNodes(() => __UNI_FEATURE_PULL_DOWN_REFRESH__ && !!pageMeta && true && (() => {
+      const _setTemplateRef2 = createTemplateRefSetter();
+      const _n02 = createComponent(_sfc_main$y, {
+        "data-type": () => {
+          var _a;
+          return (_a = options.attrs) == null ? void 0 : _a["data-type"];
+        },
+        style: () => {
+          var _a;
+          return ((_a = options.attrs) == null ? void 0 : _a["data-type"]) ? options.attrs.style : void 0;
+        }
+      }, null, true);
+      renderEffect(() => _setTemplateRef2(_n02, refreshRef));
+      return _n02;
+    })());
+    const _n3 = createPlainElement("uni-page-body", { $: [
+      () => options.attrs,
+      {
+        "data-page": () => meta.route,
+        "data-page-id": () => meta.id,
+        style: () => {
+          var _a;
+          return [
+            (_a = options.attrs) == null ? void 0 : _a.style,
+            options.style,
+            { overflowY: meta.disableScroll ? "hidden" : void 0 }
+          ];
+        }
+      },
+      () => pageRefresh.value
+    ] }, extend$1(() => {
+      const _n1 = createNodes(() => renderPage(), () => (() => {
+        const _n02 = createComponent(ResizeSensor, { onResize: () => resize }, null, true);
+        return _n02;
+      })());
+      return _n1;
+    }, { _: 1 }));
+    renderEffect(() => _setTemplateRef(_n3, setBodyRef));
+    return [_n0, _n3];
+  })();
+}
+const PageComponent = /* @__PURE__ */ defineSystemComponent({
+  name: "Page",
+  inheritAttrs: false,
+  setup() {
+    var _a;
     const pageStyle = {};
     let pageMeta = providePageMeta(getStateId());
     const navigationBar = pageMeta.navigationBar;
     const currentInstance = getCurrentInstance();
+    const pageBody = shallowRef(null);
+    Object.defineProperty(currentInstance, "__pageBodyEl", {
+      configurable: true,
+      get: () => pageBody.value
+    });
+    usePageBodyScrollPosition(currentInstance);
     const attrs2 = currentInstance.attrs;
     const routeComponent = currentInstance.type;
-    const pageComponent = routeComponent.__uniPageComponent;
+    const PageComponent2 = routeComponent.__uniPageComponent;
     const pageProps = usePageRoute().query;
     useDocumentTitle(pageMeta);
     currentInstance.$dialogPages = ref([]);
     currentInstance.$systemDialogPages = ref([]);
     if (isDialogPageInstance(currentInstance)) {
       pageMeta.route = attrs2.route;
-      const routePageMeta = (_a = __uniRoutes.find(
-        (route) => route.path === pageMeta.route.split("?")[0]
-      )) == null ? void 0 : _a.meta;
+      const routePageMeta = (_a = __uniRoutes.find((route) => route.path === pageMeta.route.split("?")[0])) == null ? void 0 : _a.meta;
       if (routePageMeta) {
-        routePageMeta.navigationBar = Object.assign(
-          navigationBar,
-          routePageMeta.navigationBar
-        );
+        routePageMeta.navigationBar = Object.assign(navigationBar, routePageMeta.navigationBar);
         pageMeta = Object.assign(pageMeta, routePageMeta);
       }
       pageMeta.id = createDialogPageId();
@@ -13198,40 +12486,8 @@ const _sfc_main$y = /* @__PURE__ */ defineVaporComponent({
         assignDialogPage(currentInstance, parentInstance, currentInstance);
       }
     } else {
-      useBackgroundColorContent(pageMeta);
       provide("parentInstance", currentInstance);
     }
-    function getDialogPages() {
-      const pages = [
-        ...currentInstance.$dialogPages.value.map((page) => ({
-          page,
-          type: DIALOG_TAG
-        })),
-        ...currentInstance.$systemDialogPages.value.map((page) => ({
-          page,
-          type: SYSTEM_DIALOG_TAG
-        }))
-      ];
-      pages.sort((a, b) => {
-        var _a2, _b, _c, _d;
-        const aId = ((_b = (_a2 = a.page.vm) == null ? void 0 : _a2.$basePage) == null ? void 0 : _b.id) || Number.MAX_SAFE_INTEGER;
-        const bId = ((_d = (_c = b.page.vm) == null ? void 0 : _c.$basePage) == null ? void 0 : _d.id) || Number.MAX_SAFE_INTEGER;
-        return aId - bId;
-      });
-      return pages.map(({ page, type }) => ({
-        component: page.$component,
-        type,
-        route: `${page.route}${stringifyQuery$1(page.options)}`
-      }));
-    }
-    const dialogPageStyle = {
-      position: "fixed",
-      zIndex: 999,
-      top: 0,
-      right: 0,
-      bottom: 0,
-      left: 0
-    };
     function assignDialogPage(ctx, parentInstance, currentInstance2) {
       let parentDialogPages = [];
       if (isNormalDialogPageInstance(ctx)) {
@@ -13251,53 +12507,37 @@ const _sfc_main$y = /* @__PURE__ */ defineVaporComponent({
         }
       }
     }
-    const n8 = t0$y();
-    renderEffect(() => {
-      setAttr(n8, "data-page", unref(pageMeta).route);
-      setStyle(n8, pageStyle);
+    const renderPageBody = usePageBody(pageMeta, () => (() => {
+      const _setTemplateRef = createTemplateRefSetter();
+      const _n0 = createComponent(PageComponent2, { $: [() => pageProps] }, null, true);
+      _setTemplateRef(_n0, "page");
+      return _n0;
+    })(), {
+      attrs: attrs2,
+      style: pageStyle,
+      onElement(element) {
+        pageBody.value = element;
+      }
     });
-    setInsertionState(n8);
-    createIf(() => unref(hasNavigationBar) && unref(navigationBar).style !== "custom", () => {
-      const n2 = withComponentId("6ae207a0", () => createComponent$1(_sfc_main$B));
-      return n2;
-    });
-    setInsertionState(n8, 1);
-    withComponentId("f15f11c4", () => createComponent$1(_sfc_main$z, null, extend$1(() => {
-      const n3 = withComponentId("f15f1178", () => createDynamicComponent(
-        () => unref(pageComponent),
-        { $: [
-          () => unref(pageProps)
-        ] },
-        null,
-        36
-        /* SLOT_SINGLE_ROOT, SLOT_ROOT */
-      ));
-      setStaticTemplateRef(n3, "page");
-      return n3;
-    }, {
-      _: 1
-      /* NON_STABLE */
-    })));
-    setInsertionState(n8, 2);
-    createFor(
-      () => getDialogPages(),
-      (_for_item0) => {
-        const n7 = withComponentId("f15f0a40-" + _for_item0.value.route, () => createDynamicComponent(() => _for_item0.value.component, {
-          style: () => dialogPageStyle,
-          "data-type": () => _for_item0.value.type,
-          route: () => _for_item0.value.route
-        }));
-        return n7;
-      },
-      (dialogPage) => dialogPage.route,
-      18
-      /* IS_COMPONENT, IS_FRAGMENT */
-    );
-    return n8;
+    return () => (() => {
+      const _n0 = createNodes(() => __UNI_FEATURE_NAVIGATIONBAR__ && (() => {
+        const _setTemplateRef = createTemplateRefSetter();
+        const _n02 = createIf(() => !isDialogPageInstance(currentInstance) && navigationBar.style !== "custom", () => {
+          const _n2 = createComponent(PageHead, null, null, true);
+          _setTemplateRef(_n2, "pageHead");
+          return _n2;
+        });
+        return _n02;
+      })(), () => renderPageBody(), () => {
+        var _a2;
+        return (_a2 = dialogPageRenderer.value) == null ? void 0 : _a2.call(dialogPageRenderer, currentInstance);
+      });
+      return _n0;
+    })();
   }
 });
 function createVaporPageRouteComponent(pageComponent) {
-  return Object.assign({}, _sfc_main$y, {
+  return Object.assign({}, PageComponent, {
     __uniPageComponent: pageComponent
   });
 }
@@ -14304,7 +13544,7 @@ class UniEditorElement extends UniViewElement {
     return this === UniEditorElement && value instanceof UniViewElement && value.hasAttribute("uni-editor") || Function.prototype[Symbol.hasInstance].call(this, value);
   }
 }
-const uniTagName$8 = { value: "EDITOR" };
+const uniTagName$9 = { value: "EDITOR" };
 const indexVapor$7 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Editor",
   props: editorProps,
@@ -14324,7 +13564,7 @@ const indexVapor$7 = /* @__PURE__ */ defineBuiltInComponent({
       });
       return _n0;
     })();
-    Object.defineProperty(root, "uniTagName", uniTagName$8);
+    initUniElement(root, uniTagName$9);
     return root;
   }
 });
@@ -14338,15 +13578,15 @@ const ICONS = {
     c: PRIMARY_COLOR
   },
   success_no_circle: {
-    d: ICON_PATH_SUCCESS_NO_CIRCLE,
+    f: ICON_FONT_SUCCESS_NO_CIRCLE,
     c: PRIMARY_COLOR
   },
   info: {
-    d: ICON_PATH_INFO,
+    f: ICON_FONT_INFO,
     c: INFO_COLOR
   },
   warn: {
-    d: ICON_PATH_WARN,
+    f: ICON_FONT_WARN,
     c: WARN_COLOR
   },
   waiting: {
@@ -14362,7 +13602,7 @@ const ICONS = {
     c: PRIMARY_COLOR
   },
   search: {
-    d: ICON_PATH_SEARCH,
+    f: ICON_FONT_SEARCH,
     c: GREY_COLOR
   },
   clear: {
@@ -14386,15 +13626,18 @@ const iconProps = {
   }
 };
 function useIcon(props2) {
-  return computed(() => ICONS[props2.type]);
+  return computed(
+    () => ICONS[props2.type]
+  );
 }
-const _t0$b = template("<div uni-icon uni-view> ", 1);
+const _t0$b = template("<i class=uni-icon-font> ");
+const _t1$4 = template("<div uni-icon uni-view>", 1);
 class UniIconElement extends UniViewElement {
   static [Symbol.hasInstance](value) {
     return this === UniIconElement && value instanceof UniViewElement && value.hasAttribute("uni-icon") || Function.prototype[Symbol.hasInstance].call(this, value);
   }
 }
-const uniTagName$7 = { value: "ICON" };
+const uniTagName$8 = { value: "ICON" };
 const indexVapor$6 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Icon",
   props: iconProps,
@@ -14405,12 +13648,33 @@ const indexVapor$6 = /* @__PURE__ */ defineBuiltInComponent({
   setup(props2) {
     const path = useIcon(props2);
     const root = (() => {
-      const _n0 = _t0$b();
-      const _x0 = txt(_n0);
-      setNodes(_x0, () => path.value && path.value.d && createSvgIconVNode(path.value.d, props2.color || path.value.c, rpx2px(props2.size)));
-      return _n0;
+      const _n7 = _t1$4();
+      setInsertionState(_n7);
+      createIf(() => {
+        var _a;
+        return (_a = path.value) == null ? void 0 : _a.f;
+      }, () => {
+        const _n2 = _t0$b();
+        const _x2 = txt(_n2);
+        setNodes(_x2, () => path.value.f);
+        renderEffect(() => setStyle(_n2, {
+          color: props2.color || path.value.c,
+          fontSize: rpx2px(props2.size) + "px"
+        }));
+        return _n2;
+      }, () => createIf(() => {
+        var _a;
+        return (_a = path.value) == null ? void 0 : _a.d;
+      }, () => {
+        const _n4 = createNodes(() => createSvgIconVNode(path.value.d, props2.color || path.value.c, rpx2px(props2.size)));
+        return _n4;
+      }, () => {
+        const _n6 = createNodes(null);
+        return _n6;
+      }, 514), 261);
+      return _n7;
     })();
-    Object.defineProperty(root, "uniTagName", uniTagName$7);
+    initUniElement(root, uniTagName$8);
     return root;
   }
 });
@@ -14513,8 +13777,8 @@ function useMovableAreaState(props2, rootRef) {
     }
     return get(target);
   }
-  const _onTouchstart = withWebEvent((t12) => {
-    let i = t12.touches;
+  const _onTouchstart = withWebEvent((t8) => {
+    let i = t8.touches;
     if (i) {
       if (i.length > 1) {
         let r = {
@@ -14532,11 +13796,11 @@ function useMovableAreaState(props2, rootRef) {
       }
     }
   });
-  const _onTouchmove = withWebEvent((t12) => {
-    let n = t12.touches;
+  const _onTouchmove = withWebEvent((t8) => {
+    let n = t8.touches;
     if (n) {
       if (n.length > 1) {
-        t12.preventDefault();
+        t8.preventDefault();
         let i = {
           x: n[1].pageX - n[0].pageX,
           y: n[1].pageY - n[0].pageY
@@ -14551,8 +13815,8 @@ function useMovableAreaState(props2, rootRef) {
     }
   });
   const _onTouchend = withWebEvent((e2) => {
-    let t12 = e2.touches;
-    if (!(t12 && t12.length)) {
+    let t8 = e2.touches;
+    if (!(t8 && t8.length)) {
       if (e2.changedTouches) {
         gapV.x = 0;
         gapV.y = 0;
@@ -14609,7 +13873,7 @@ class UniMovableAreaElement extends UniViewElement {
     return this === UniMovableAreaElement && value instanceof UniViewElement && value.hasAttribute("uni-movable-area") || Function.prototype[Symbol.hasInstance].call(this, value);
   }
 }
-const uniTagName$6 = { value: "MOVABLE-AREA" };
+const uniTagName$7 = { value: "MOVABLE-AREA" };
 const indexVapor$5 = /* @__PURE__ */ defineBuiltInComponent({
   inheritAttrs: false,
   name: "MovableArea",
@@ -14641,24 +13905,24 @@ const indexVapor$5 = /* @__PURE__ */ defineBuiltInComponent({
       renderEffect(() => _setTemplateRef(_n3, rootRef));
       return _n3;
     })();
-    Object.defineProperty(root, "uniTagName", uniTagName$6);
+    initUniElement(root, uniTagName$7);
     return root;
   }
 });
-function e(e2, t12, n) {
-  return e2 > t12 - n && e2 < t12 + n;
+function e(e2, t8, n) {
+  return e2 > t8 - n && e2 < t8 + n;
 }
-function t(t12, n) {
-  return e(t12, 0, n);
+function t(t8, n) {
+  return e(t8, 0, n);
 }
 function Decline() {
 }
 Decline.prototype.x = function(e2) {
   return Math.sqrt(e2);
 };
-function Friction$1(e2, t12) {
+function Friction$1(e2, t8) {
   this._m = e2;
-  this._f = 1e3 * t12;
+  this._f = 1e3 * t8;
   this._startTime = 0;
   this._v = 0;
 }
@@ -14676,16 +13940,16 @@ Friction$1.prototype.setS = function(x, y) {
   this._x_s = x;
   this._y_s = y;
 };
-Friction$1.prototype.s = function(t12) {
-  if (void 0 === t12) {
-    t12 = ((/* @__PURE__ */ new Date()).getTime() - this._startTime) / 1e3;
+Friction$1.prototype.s = function(t8) {
+  if (void 0 === t8) {
+    t8 = ((/* @__PURE__ */ new Date()).getTime() - this._startTime) / 1e3;
   }
-  if (t12 > this._t) {
-    t12 = this._t;
-    this._lastDt = t12;
+  if (t8 > this._t) {
+    t8 = this._t;
+    this._lastDt = t8;
   }
-  let x = this._x_v * t12 + 0.5 * this._x_a * Math.pow(t12, 2) + this._x_s;
-  let y = this._y_v * t12 + 0.5 * this._y_a * Math.pow(t12, 2) + this._y_s;
+  let x = this._x_v * t8 + 0.5 * this._x_a * Math.pow(t8, 2) + this._x_s;
+  let y = this._y_v * t8 + 0.5 * this._y_a * Math.pow(t8, 2) + this._y_s;
   if (this._x_a > 0 && x < this._endPositionX || this._x_a < 0 && x > this._endPositionX) {
     x = this._endPositionX;
   }
@@ -14697,16 +13961,16 @@ Friction$1.prototype.s = function(t12) {
     y
   };
 };
-Friction$1.prototype.ds = function(t12) {
-  if (void 0 === t12) {
-    t12 = ((/* @__PURE__ */ new Date()).getTime() - this._startTime) / 1e3;
+Friction$1.prototype.ds = function(t8) {
+  if (void 0 === t8) {
+    t8 = ((/* @__PURE__ */ new Date()).getTime() - this._startTime) / 1e3;
   }
-  if (t12 > this._t) {
-    t12 = this._t;
+  if (t8 > this._t) {
+    t8 = this._t;
   }
   return {
-    dx: this._x_v + this._x_a * t12,
-    dy: this._y_v + this._y_a * t12
+    dx: this._x_v + this._x_a * t8,
+    dy: this._y_v + this._y_a * t8
   };
 };
 Friction$1.prototype.delta = function() {
@@ -14719,9 +13983,9 @@ Friction$1.prototype.dt = function() {
   return -this._x_v / this._x_a;
 };
 Friction$1.prototype.done = function() {
-  const t12 = e(this.s().x, this._endPositionX) || e(this.s().y, this._endPositionY) || this._lastDt === this._t;
+  const t8 = e(this.s().x, this._endPositionX) || e(this.s().y, this._endPositionY) || this._lastDt === this._t;
   this._lastDt = null;
-  return t12;
+  return t8;
 };
 Friction$1.prototype.setEnd = function(x, y) {
   this._endPositionX = x;
@@ -14739,7 +14003,7 @@ function Spring(m, k, c) {
   this._endPosition = 0;
   this._startTime = 0;
 }
-Spring.prototype._solve = function(e2, t12) {
+Spring.prototype._solve = function(e2, t8) {
   const n = this._c;
   const i = this._m;
   const r = this._k;
@@ -14747,70 +14011,70 @@ Spring.prototype._solve = function(e2, t12) {
   if (o === 0) {
     const a = -n / (2 * i);
     const s = e2;
-    const l = t12 / (a * e2);
+    const l = t8 / (a * e2);
     return {
       x: function(e3) {
         return (s + l * e3) * Math.pow(Math.E, a * e3);
       },
       dx: function(e3) {
-        const t13 = Math.pow(Math.E, a * e3);
-        return a * (s + l * e3) * t13 + l * t13;
+        const t9 = Math.pow(Math.E, a * e3);
+        return a * (s + l * e3) * t9 + l * t9;
       }
     };
   }
   if (o > 0) {
     const c = (-n - Math.sqrt(o)) / (2 * i);
     const u = (-n + Math.sqrt(o)) / (2 * i);
-    const d = (t12 - c * e2) / (u - c);
+    const d = (t8 - c * e2) / (u - c);
     const h = e2 - d;
     return {
       x: function(e3) {
-        let t13;
+        let t9;
         let n2;
         if (e3 === this._t) {
-          t13 = this._powER1T;
+          t9 = this._powER1T;
           n2 = this._powER2T;
         }
         this._t = e3;
-        if (!t13) {
-          t13 = this._powER1T = Math.pow(Math.E, c * e3);
+        if (!t9) {
+          t9 = this._powER1T = Math.pow(Math.E, c * e3);
         }
         if (!n2) {
           n2 = this._powER2T = Math.pow(Math.E, u * e3);
         }
-        return h * t13 + d * n2;
+        return h * t9 + d * n2;
       },
       dx: function(e3) {
-        let t13;
+        let t9;
         let n2;
         if (e3 === this._t) {
-          t13 = this._powER1T;
+          t9 = this._powER1T;
           n2 = this._powER2T;
         }
         this._t = e3;
-        if (!t13) {
-          t13 = this._powER1T = Math.pow(Math.E, c * e3);
+        if (!t9) {
+          t9 = this._powER1T = Math.pow(Math.E, c * e3);
         }
         if (!n2) {
           n2 = this._powER2T = Math.pow(Math.E, u * e3);
         }
-        return h * c * t13 + d * u * n2;
+        return h * c * t9 + d * u * n2;
       }
     };
   }
   const p2 = Math.sqrt(4 * i * r - n * n) / (2 * i);
   const f2 = -n / 2 * i;
   const v2 = e2;
-  const g2 = (t12 - f2 * e2) / p2;
+  const g2 = (t8 - f2 * e2) / p2;
   return {
     x: function(e3) {
       return Math.pow(Math.E, f2 * e3) * (v2 * Math.cos(p2 * e3) + g2 * Math.sin(p2 * e3));
     },
     dx: function(e3) {
-      const t13 = Math.pow(Math.E, f2 * e3);
+      const t9 = Math.pow(Math.E, f2 * e3);
       const n2 = Math.cos(p2 * e3);
       const i2 = Math.sin(p2 * e3);
-      return t13 * (g2 * p2 * n2 - v2 * p2 * i2) + f2 * t13 * (g2 * i2 + v2 * n2);
+      return t9 * (g2 * p2 * n2 - v2 * p2 * i2) + f2 * t9 * (g2 * i2 + v2 * n2);
     }
   };
 };
@@ -14871,9 +14135,9 @@ Spring.prototype.done = function(n) {
   }
   return e(this.x(), this._endPosition, 0.1) && t(this.dx(), 0.1);
 };
-Spring.prototype.reconfigure = function(m, t12, c) {
+Spring.prototype.reconfigure = function(m, t8, c) {
   this._m = m;
-  this._k = t12;
+  this._k = t8;
   this._c = c;
   if (!this.done()) {
     this._solution = this._solve(this.x() - this._endPosition, this.dx());
@@ -14887,11 +14151,11 @@ Spring.prototype.damping = function() {
   return this._c;
 };
 Spring.prototype.configuration = function() {
-  function e2(e3, t13) {
-    e3.reconfigure(1, t13, e3.damping());
+  function e2(e3, t9) {
+    e3.reconfigure(1, t9, e3.damping());
   }
-  function t12(e3, t13) {
-    e3.reconfigure(1, e3.springConstant(), t13);
+  function t8(e3, t9) {
+    e3.reconfigure(1, e3.springConstant(), t9);
   }
   return [
     {
@@ -14904,22 +14168,22 @@ Spring.prototype.configuration = function() {
     {
       label: "Damping",
       read: this.damping.bind(this),
-      write: t12.bind(this, this),
+      write: t8.bind(this, this),
       min: 1,
       max: 500
     }
   ];
 };
-function STD(e2, t12, n) {
-  this._springX = new Spring(e2, t12, n);
-  this._springY = new Spring(e2, t12, n);
-  this._springScale = new Spring(e2, t12, n);
+function STD(e2, t8, n) {
+  this._springX = new Spring(e2, t8, n);
+  this._springY = new Spring(e2, t8, n);
+  this._springScale = new Spring(e2, t8, n);
   this._startTime = 0;
 }
-STD.prototype.setEnd = function(e2, t12, n, i) {
+STD.prototype.setEnd = function(e2, t8, n, i) {
   const r = (/* @__PURE__ */ new Date()).getTime();
   this._springX.setEnd(e2, i, r);
-  this._springY.setEnd(t12, i, r);
+  this._springY.setEnd(t8, i, r);
   this._springScale.setEnd(n, i, r);
   this._startTime = r;
 };
@@ -14935,10 +14199,10 @@ STD.prototype.done = function() {
   const e2 = (/* @__PURE__ */ new Date()).getTime();
   return this._springX.done(e2) && this._springY.done(e2) && this._springScale.done(e2);
 };
-STD.prototype.reconfigure = function(e2, t12, n) {
-  this._springX.reconfigure(e2, t12, n);
-  this._springY.reconfigure(e2, t12, n);
-  this._springScale.reconfigure(e2, t12, n);
+STD.prototype.reconfigure = function(e2, t8, n) {
+  this._springX.reconfigure(e2, t8, n);
+  this._springY.reconfigure(e2, t8, n);
+  this._springScale.reconfigure(e2, t8, n);
 };
 const movableViewProps = {
   direction: {
@@ -15034,19 +14298,19 @@ function useMovableView(props2, emit2) {
   const { setParent } = useMovableViewState(props2, trigger, rootRef);
   return { rootRef, setParent };
 }
-function p(t12, n) {
-  if (t12 === n) {
+function p(t8, n) {
+  if (t8 === n) {
     return 0;
   }
-  let i = t12.offsetLeft;
-  return t12.offsetParent ? i += p(t12.offsetParent, n) : 0;
+  let i = t8.offsetLeft;
+  return t8.offsetParent ? i += p(t8.offsetParent, n) : 0;
 }
-function f(t12, n) {
-  if (t12 === n) {
+function f(t8, n) {
+  if (t8 === n) {
     return 0;
   }
-  let i = t12.offsetTop;
-  return t12.offsetParent ? i += f(t12.offsetParent, n) : 0;
+  let i = t8.offsetTop;
+  return t8.offsetParent ? i += f(t8.offsetParent, n) : 0;
 }
 function g(friction, execute, endCallback) {
   let record = {
@@ -15710,9 +14974,9 @@ function useMovableViewState(props2, trigger, rootRef) {
         _FA = g(
           _friction,
           function() {
-            let t12 = _friction.s();
-            let x2 = t12.x;
-            let y2 = t12.y;
+            let t8 = _friction.s();
+            let x2 = t8.x;
+            let y2 = t8.y;
             _setTransform(x2, y2, _scale.value, "friction");
           },
           function() {
@@ -15788,7 +15052,7 @@ class UniMovableViewElement extends UniViewElement {
     return this === UniMovableViewElement && value instanceof UniViewElement && value.hasAttribute("uni-movable-view") || Function.prototype[Symbol.hasInstance].call(this, value);
   }
 }
-const uniTagName$5 = { value: "MOVABLE-VIEW" };
+const uniTagName$6 = { value: "MOVABLE-VIEW" };
 const indexVapor$4 = /* @__PURE__ */ defineBuiltInComponent({
   name: "MovableView",
   props: movableViewProps,
@@ -15810,7 +15074,7 @@ const indexVapor$4 = /* @__PURE__ */ defineBuiltInComponent({
       renderEffect(() => _setTemplateRef(_n3, rootRef));
       return _n3;
     })();
-    Object.defineProperty(root, "uniTagName", uniTagName$5);
+    initUniElement(root, uniTagName$6);
     return root;
   }
 });
@@ -16188,7 +15452,7 @@ class UniRichTextElement extends UniViewElement {
     return this === UniRichTextElement && value instanceof UniViewElement && value.hasAttribute("uni-rich-text") || Function.prototype[Symbol.hasInstance].call(this, value);
   }
 }
-const uniTagName$4 = { value: "RICH-TEXT" };
+const uniTagName$5 = { value: "RICH-TEXT" };
 const indexVapor$3 = /* @__PURE__ */ defineBuiltInComponent({
   name: "RichText",
   compatConfig: { MODE: 3 },
@@ -16205,22 +15469,21 @@ const indexVapor$3 = /* @__PURE__ */ defineBuiltInComponent({
       trigger("itemclick", e2, detail);
     }
     const result = renderRichText(props2, rootRef, triggerItemClick);
-    Object.defineProperty(result, "uniTagName", uniTagName$4);
+    initUniElement(result, uniTagName$5);
     return result;
   }
 });
-const _UniScrollViewElement = class _UniScrollViewElement extends UniViewElement {
+class UniScrollViewElement extends UniViewElement {
   static [Symbol.hasInstance](value) {
-    return this === _UniScrollViewElement && value instanceof UniViewElement && value.hasAttribute("uni-scroll-view") || Function.prototype[Symbol.hasInstance].call(this, value);
+    return this === UniScrollViewElement && value instanceof UniViewElement && value.hasAttribute("uni-scroll-view") || Function.prototype[Symbol.hasInstance].call(this, value);
   }
-};
-_UniScrollViewElement.__uniElement = {};
-let UniScrollViewElement = _UniScrollViewElement;
+  static get __uniElement() {
+    return {};
+  }
+}
+const uniTagName$4 = { value: "SCROLL-VIEW", configurable: true };
 function initScrollViewElement(root) {
-  Object.defineProperty(root, "uniTagName", {
-    value: "SCROLL-VIEW",
-    configurable: true
-  });
+  initUniElement(root, uniTagName$4);
 }
 const SCROLL_END_DELAY = 100;
 const passiveOptions = { passive: true };
@@ -16296,9 +15559,28 @@ function threshold(value) {
   const number = Number(value);
   return isNaN(number) ? 50 : number;
 }
+function isScrollReversed(style, horizontal) {
+  const flexReversed = ((style == null ? void 0 : style.display) === "flex" || (style == null ? void 0 : style.display) === "inline-flex") && // 主轴由 flex-direction 反转，交叉轴由 wrap-reverse 反转。
+  (style.flexDirection === (horizontal ? "row-reverse" : "column-reverse") || style.flexWrap === "wrap-reverse" && style.flexDirection.startsWith(horizontal ? "column" : "row"));
+  return horizontal ? (style == null ? void 0 : style.direction) === "rtl" !== flexReversed : flexReversed;
+}
+function canScroll(element, horizontal, delta, reverse) {
+  const size = horizontal ? element.clientWidth : element.clientHeight;
+  const total = horizontal ? element.scrollWidth : element.scrollHeight;
+  const extent = Math.max(0, total - size);
+  const current = horizontal ? element.scrollLeft : element.scrollTop;
+  return delta < 0 ? current > (reverse ? -extent : 0) : delta > 0 && current < (reverse ? 0 : extent);
+}
 function useScrollView(props2, { emit: emit2, expose }) {
   const rootRef = ref(null);
   const trigger = useCustomEvent(rootRef, emit2);
+  const controller = reactive({
+    scrollEnabled: true,
+    showScrollbar: props2.showScrollbar !== false,
+    pagingEnabled: false,
+    scrollTo: contextScrollTo,
+    scrollIntoView: scrollIntoViewSelector
+  });
   const scrollX = computed(
     () => props2.direction === "horizontal" || props2.direction === "all"
   );
@@ -16306,22 +15588,96 @@ function useScrollView(props2, { emit: emit2, expose }) {
     () => props2.direction === "vertical" || props2.direction === "all"
   );
   const rootStyle = computed(
-    () => `overflow-x:${scrollX.value ? "auto" : "hidden"};overflow-y:${scrollY.value ? "auto" : "hidden"};`
+    () => `overflow-x:${controller.scrollEnabled && scrollX.value ? "auto" : "hidden"};overflow-y:${controller.scrollEnabled && scrollY.value ? "auto" : "hidden"};scroll-behavior:${props2.scrollWithAnimation ? "smooth" : "auto"};`
   );
   const scrollBarClassName = computed(
-    () => props2.showScrollbar === false ? "uni-scroll-view-scrollbar-hidden" : ""
+    () => controller.showScrollbar ? "" : "uni-scroll-view-scrollbar-hidden"
   );
   let lastScrollTop = 0;
   let lastScrollLeft = 0;
+  let restoreScrollTop = 0;
+  let restoreScrollLeft = 0;
   let lastUpperTime = 0;
   let lastLowerTime = 0;
-  function scrollTo2(options) {
-    var _a;
-    (_a = rootRef.value) == null ? void 0 : _a.scrollTo(
-      Object.assign(options, {
-        behavior: props2.scrollWithAnimation ? "smooth" : "instant"
-      })
-    );
+  let pagingUserScroll = false;
+  let initialPositionPending = true;
+  let deactivated = false;
+  let pagingInput;
+  let pagingInputTimer;
+  function clearPagingInput() {
+    pagingInput = void 0;
+    if (pagingInputTimer !== void 0)
+      clearTimeout(pagingInputTimer);
+    pagingInputTimer = void 0;
+  }
+  function resetPaging() {
+    clearPagingInput();
+    pagingUserScroll = false;
+  }
+  function initialPosition() {
+    const position = {};
+    if (scrollX.value)
+      position.left = Number(props2.scrollLeft) || 0;
+    if (scrollY.value)
+      position.top = Number(props2.scrollTop) || 0;
+    return position;
+  }
+  function cacheScrollPosition(root) {
+    if (deactivated)
+      return;
+    restoreScrollTop = root.scrollTop;
+    restoreScrollLeft = root.scrollLeft;
+  }
+  function scrollTo(options) {
+    const root = rootRef.value;
+    if (!root)
+      return;
+    resetPaging();
+    root.scrollTo(options);
+    cacheScrollPosition(root);
+  }
+  function contextScrollTo(options) {
+    const position = {
+      behavior: options.animated ? "smooth" : "instant"
+    };
+    if (scrollX.value && Number.isFinite(options.left))
+      position.left = options.left;
+    if (scrollY.value && Number.isFinite(options.top))
+      position.top = options.top;
+    if (position.left === void 0 && position.top === void 0)
+      return;
+    const target = initialPositionPending ? Object.assign(initialPosition(), position) : position;
+    initialPositionPending = false;
+    scrollTo(target);
+  }
+  function scrollToElement(element) {
+    const root = rootRef.value;
+    const rootRect = root.getBoundingClientRect();
+    const rect = element.getBoundingClientRect();
+    const options = {};
+    if (scrollX.value) {
+      options.left = root.scrollLeft + rect.left - rootRect.left - root.clientLeft;
+    }
+    if (scrollY.value) {
+      options.top = root.scrollTop + rect.top - rootRect.top - root.clientTop;
+    }
+    if (options.left !== void 0 || options.top !== void 0)
+      scrollTo(options);
+  }
+  function scrollIntoViewSelector(selector) {
+    const root = rootRef.value;
+    if (!root || !selector)
+      return;
+    let element;
+    try {
+      element = root.querySelector(selector);
+    } catch {
+      return;
+    }
+    if (element) {
+      initialPositionPending = false;
+      scrollToElement(element);
+    }
   }
   function scrollIntoView(id2) {
     const root = rootRef.value;
@@ -16334,17 +15690,7 @@ function useScrollView(props2, { emit: emit2, expose }) {
     const element = root.querySelector(`[id="${id2}"]`);
     if (!element)
       return;
-    const rootRect = root.getBoundingClientRect();
-    const rect = element.getBoundingClientRect();
-    const options = {};
-    if (scrollX.value) {
-      options.left = root.scrollLeft + rect.left - rootRect.left - root.clientLeft;
-    }
-    if (scrollY.value) {
-      options.top = root.scrollTop + rect.top - rootRect.top - root.clientTop;
-    }
-    if (options.left !== void 0 || options.top !== void 0)
-      scrollTo2(options);
+    scrollToElement(element);
   }
   function detail(root) {
     return {
@@ -16368,9 +15714,15 @@ function useScrollView(props2, { emit: emit2, expose }) {
   }
   function handleScroll(event) {
     const root = rootRef.value;
-    if (event.target !== root)
+    if (event.target !== root || deactivated)
       return;
     event.stopPropagation();
+    if (pagingInput == null ? void 0 : pagingInput.event.defaultPrevented)
+      clearPagingInput();
+    if ((pagingInput == null ? void 0 : pagingInput.x) && root.scrollLeft !== lastScrollLeft || (pagingInput == null ? void 0 : pagingInput.y) && root.scrollTop !== lastScrollTop) {
+      pagingUserScroll = true;
+      clearPagingInput();
+    }
     trigger("scroll", event, detail(root));
     if (scrollY.value) {
       checkBoundary(
@@ -16396,29 +15748,119 @@ function useScrollView(props2, { emit: emit2, expose }) {
     }
     lastScrollTop = root.scrollTop;
     lastScrollLeft = root.scrollLeft;
+    restoreScrollTop = lastScrollTop;
+    restoreScrollLeft = lastScrollLeft;
   }
   function handleScrollEnd(event) {
-    if (event.target === rootRef.value) {
-      trigger("scrollend", event, detail(rootRef.value));
+    var _a;
+    const root = rootRef.value;
+    if (event.target !== root || deactivated)
+      return;
+    clearPagingInput();
+    if (pagingUserScroll && controller.pagingEnabled && controller.scrollEnabled) {
+      pagingUserScroll = false;
+      const position = { behavior: "smooth" };
+      const style = (_a = root.ownerDocument.defaultView) == null ? void 0 : _a.getComputedStyle(root);
+      if (scrollX.value) {
+        const left = pagePosition(
+          root.scrollLeft,
+          root.clientWidth,
+          root.scrollWidth,
+          isScrollReversed(style, true)
+        );
+        if (Math.abs(left - root.scrollLeft) > 0.5)
+          position.left = left;
+      }
+      if (scrollY.value) {
+        const top = pagePosition(
+          root.scrollTop,
+          root.clientHeight,
+          root.scrollHeight,
+          isScrollReversed(style, false)
+        );
+        if (Math.abs(top - root.scrollTop) > 0.5)
+          position.top = top;
+      }
+      if (position.left !== void 0 || position.top !== void 0) {
+        root.scrollTo(position);
+        return;
+      }
+    }
+    trigger("scrollend", event, detail(root));
+  }
+  function pagePosition(position, size, total, reverse = false) {
+    if (size <= 0)
+      return position;
+    const sign = reverse ? -1 : 1;
+    const max = Math.max(0, total - size);
+    const current = Math.max(0, Math.min(sign * position, max));
+    const page = Math.min(max, Math.round(current / size) * size);
+    return sign * (max - current < Math.abs(page - current) ? max : page);
+  }
+  function beginUserScroll(deltaX, deltaY, event) {
+    if (!controller.pagingEnabled || !controller.scrollEnabled || deactivated || event.defaultPrevented)
+      return;
+    const x = scrollX.value && Number.isFinite(deltaX) && deltaX !== 0;
+    const y = scrollY.value && Number.isFinite(deltaY) && deltaY !== 0;
+    if (!x && !y)
+      return;
+    clearPagingInput();
+    pagingInput = { x, y, event };
+    pagingInputTimer = setTimeout(clearPagingInput, 150);
+  }
+  function handleWheel(event) {
+    beginUserScroll(event.deltaX, event.deltaY, event);
+  }
+  function handleKeyDown(event) {
+    if (!controller.pagingEnabled || !controller.scrollEnabled || deactivated)
+      return;
+    const target = event.target;
+    if (!event.defaultPrevented && !/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName) && !target.isContentEditable && !(event.key === " " && target.closest("button, summary")) && /^(ArrowUp|ArrowDown|ArrowLeft|ArrowRight|PageUp|PageDown|Home|End| )$/.test(
+      event.key
+    )) {
+      const horizontal = event.key === "ArrowLeft" || event.key === "ArrowRight" || !scrollY.value && scrollX.value;
+      beginUserScroll(horizontal ? 1 : 0, horizontal ? 0 : 1, event);
     }
   }
   let touchStart = null;
   function handleTouchStart(event) {
-    touchStart = event.touches.length === 1 ? { x: event.touches[0].pageX, y: event.touches[0].pageY } : null;
+    const touch = event.touches.length === 1 ? event.touches[0] : null;
+    touchStart = touch ? {
+      x: touch.pageX,
+      y: touch.pageY,
+      lastX: touch.pageX,
+      lastY: touch.pageY
+    } : null;
   }
   function handleTouchMove(event) {
-    if (!touchStart || event.touches.length !== 1)
+    var _a;
+    if (!controller.scrollEnabled || !touchStart || event.touches.length !== 1)
       return;
     const root = rootRef.value;
-    const dx = event.touches[0].pageX - touchStart.x;
-    const dy = event.touches[0].pageY - touchStart.y;
-    const horizontal = Math.abs(dx) > Math.abs(dy);
+    const touch = event.touches[0];
+    const distanceX = touch.pageX - touchStart.x;
+    const distanceY = touch.pageY - touchStart.y;
+    const dx = touch.pageX - touchStart.lastX;
+    const dy = touch.pageY - touchStart.lastY;
+    touchStart.lastX = touch.pageX;
+    touchStart.lastY = touch.pageY;
+    const horizontal = Math.abs(distanceX) > Math.abs(distanceY);
     if (horizontal ? !scrollX.value : !scrollY.value)
       return;
-    const position = horizontal ? root.scrollLeft : root.scrollTop;
-    const max = horizontal ? root.scrollWidth - root.clientWidth : root.scrollHeight - root.clientHeight;
+    if (!touchStart.reverse) {
+      const style = (_a = root.ownerDocument.defaultView) == null ? void 0 : _a.getComputedStyle(root);
+      touchStart.reverse = {
+        x: isScrollReversed(style, true),
+        y: isScrollReversed(style, false)
+      };
+    }
+    const reverse = horizontal ? touchStart.reverse.x : touchStart.reverse.y;
+    if (controller.pagingEnabled) {
+      beginUserScroll(horizontal ? -dx : 0, horizontal ? 0 : -dy, event);
+    }
     const delta = horizontal ? dx : dy;
-    if (delta > 0 && position > 0 || delta < 0 && position < max) {
+    const boundaryDelta = delta || (horizontal ? distanceX : distanceY);
+    if (canScroll(root, horizontal, -boundaryDelta, reverse)) {
       event.stopPropagation();
     }
   }
@@ -16428,12 +15870,15 @@ function useScrollView(props2, { emit: emit2, expose }) {
   let removeListeners;
   onMounted(() => {
     const root = rootRef.value;
+    const unregisterContext = registerScrollViewContext(root, controller);
     const passive2 = { passive: true };
     root.addEventListener("scroll", handleScroll, passive2);
     root.addEventListener("touchstart", handleTouchStart, passive2);
     root.addEventListener("touchmove", handleTouchMove, passive2);
     root.addEventListener("touchend", handleTouchEnd, passive2);
     root.addEventListener("touchcancel", handleTouchEnd, passive2);
+    root.addEventListener("wheel", handleWheel, passive2);
+    root.addEventListener("keydown", handleKeyDown);
     const removeScrollend = onScrollend(root, handleScrollEnd);
     removeListeners = () => {
       root.removeEventListener("scroll", handleScroll);
@@ -16441,30 +15886,38 @@ function useScrollView(props2, { emit: emit2, expose }) {
       root.removeEventListener("touchmove", handleTouchMove);
       root.removeEventListener("touchend", handleTouchEnd);
       root.removeEventListener("touchcancel", handleTouchEnd);
+      root.removeEventListener("wheel", handleWheel);
+      root.removeEventListener("keydown", handleKeyDown);
       removeScrollend();
+      unregisterContext();
+      resetPaging();
     };
     nextTick(() => {
-      if (!rootRef.value)
+      if (!rootRef.value || !initialPositionPending)
         return;
-      const options = {};
-      if (scrollX.value)
-        options.left = Number(props2.scrollLeft) || 0;
-      if (scrollY.value)
-        options.top = Number(props2.scrollTop) || 0;
+      initialPositionPending = false;
+      const options = initialPosition();
       if (options.left !== void 0 || options.top !== void 0)
-        scrollTo2(options);
+        scrollTo(options);
       scrollIntoView(props2.scrollIntoView);
     });
   });
   onBeforeUnmount(() => removeListeners == null ? void 0 : removeListeners());
+  onDeactivated(() => {
+    resetPaging();
+    touchStart = null;
+    deactivated = true;
+  });
   onActivated(() => {
-    var _a;
+    if (!deactivated)
+      return;
+    deactivated = false;
     const options = { behavior: "instant" };
     if (scrollX.value)
-      options.left = lastScrollLeft;
+      options.left = restoreScrollLeft;
     if (scrollY.value)
-      options.top = lastScrollTop;
-    (_a = rootRef.value) == null ? void 0 : _a.scrollTo(options);
+      options.top = restoreScrollTop;
+    scrollTo(options);
   });
   watch(
     () => [props2.scrollTop, props2.scrollLeft],
@@ -16475,11 +15928,24 @@ function useScrollView(props2, { emit: emit2, expose }) {
       if (scrollX.value && left !== previousLeft)
         options.left = Number(left) || 0;
       if (options.left !== void 0 || options.top !== void 0)
-        scrollTo2(options);
+        scrollTo(options);
     },
     { flush: "post" }
   );
   watch(() => props2.scrollIntoView, scrollIntoView, { flush: "post" });
+  watch(
+    () => props2.showScrollbar,
+    (value) => {
+      controller.showScrollbar = value !== false;
+    }
+  );
+  watch(
+    () => [controller.scrollEnabled, controller.pagingEnabled, props2.direction],
+    () => {
+      resetPaging();
+    },
+    { flush: "sync" }
+  );
   expose({ $getMain: () => rootRef.value });
   return { rootRef, rootStyle, scrollBarClassName };
 }
@@ -16528,6 +15994,7 @@ function registerLabelTarget(id2, target) {
     labelTargets.set(id2, targets);
   }
   targets.push(target);
+  notifyLabelTargetsChanged();
   return () => {
     const current = labelTargets.get(id2);
     if (current == null)
@@ -16537,6 +16004,7 @@ function registerLabelTarget(id2, target) {
       current.splice(index2, 1);
     if (current.length === 0)
       labelTargets.delete(id2);
+    notifyLabelTargetsChanged();
   };
 }
 function findLabelTarget(id2) {
@@ -16560,6 +16028,9 @@ function buildPointerEvent(event) {
 function dispatchLabelClick(element, event) {
   element.dispatchEvent(buildPointerEvent(event));
 }
+function sameArrayValues(a, b) {
+  return a.length === b.length && a.every((value, index2) => value === b[index2]);
+}
 function toStringOrEmpty(val) {
   if (val == null) {
     return "";
@@ -16577,6 +16048,28 @@ function classes(...classList) {
     }
     return className ?? "";
   });
+}
+const labelTargetListeners = /* @__PURE__ */ new Set();
+function notifyLabelTargetsChanged() {
+  labelTargetListeners.forEach((listener2) => listener2());
+}
+function subscribeLabelTargets(listener2) {
+  labelTargetListeners.add(listener2);
+  return () => {
+    labelTargetListeners.delete(listener2);
+  };
+}
+function createLabelHoverState() {
+  const sources = /* @__PURE__ */ new Set();
+  const isLabelHovered = ref(false);
+  function setLabelHovered(source, hovered) {
+    if (hovered)
+      sources.add(source);
+    else
+      sources.delete(source);
+    isLabelHovered.value = sources.size > 0;
+  }
+  return { isLabelHovered, setLabelHovered };
 }
 function createSpaceKeyHandlers(isDisabled) {
   let spacePressed = false;
@@ -16609,7 +16102,7 @@ function createSpaceKeyHandlers(isDisabled) {
   }
   return { handleKeydown, handleKeyup, handleBlur };
 }
-const _UniButtonElement = class _UniButtonElement extends UniTextElement {
+class UniButtonElement extends UniTextElement {
   constructor() {
     super(...arguments);
     this.tagName = "BUTTON";
@@ -16623,13 +16116,14 @@ const _UniButtonElement = class _UniButtonElement extends UniTextElement {
     }
     return super.value ?? this._value;
   }
-};
-_UniButtonElement.__uniElement = { vm: true, init() {
-  Object.defineProperty(this, "_value", { value: "", writable: true, enumerable: true, configurable: true });
-} };
-let UniButtonElement = _UniButtonElement;
+  static get __uniElement() {
+    return { vm: true, init() {
+      Object.defineProperty(this, "_value", { value: "", writable: true, enumerable: true, configurable: true });
+    } };
+  }
+}
 const t0$x = template('<div uni-button uni-view style="display: flex;justify-content: center;flex-direction: row;align-items: center" role=button><!><span uni-text>', 1);
-const t1$i = template("<span uni-button uni-text role=button>", 1);
+const t1$h = template("<span uni-button uni-text role=button>", 1);
 const _uniButtonElement = { value: "BUTTON" };
 const DEFAULT_BUTTON_HOVER_CLASS_NAME = "button-hover";
 const _sfc_main$x = /* @__PURE__ */ defineVaporComponent({
@@ -16662,14 +16156,24 @@ const _sfc_main$x = /* @__PURE__ */ defineVaporComponent({
   setup(__props, { expose: __expose, emit: __emit }) {
     const emit2 = __emit;
     const props2 = __props;
-    const { handleKeydown: handleSpaceKeydown, handleKeyup, handleBlur } = createSpaceKeyHandlers(() => props2.disabled);
+    const mouseHoverEnabled = computed(() => {
+      const hoverClass = props2.hoverClass == null ? DEFAULT_BUTTON_HOVER_CLASS_NAME : `${props2.hoverClass}`.replace(/^\^+/, "");
+      return !props2.disabled && !props2.loading && hoverClass === DEFAULT_BUTTON_HOVER_CLASS_NAME;
+    });
+    const spaceKeys = createSpaceKeyHandlers(() => props2.disabled);
+    const pressedKeys = reactive(/* @__PURE__ */ new Set());
+    const keyboardHoverClass = computed(
+      () => pressedKeys.size > 0 && !props2.disabled && hoverClasses.value !== "none" ? hoverClasses.value : ""
+    );
     function handleKeydown(event) {
       var _a;
-      if (event.key !== "Enter") {
-        handleSpaceKeydown(event);
+      const key = event.key;
+      if (key !== "Enter" && key !== " " || event.target !== event.currentTarget || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey)
         return;
-      }
-      if (event.target !== event.currentTarget || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) {
+      if (!props2.disabled && !event.repeat)
+        pressedKeys.add(key);
+      if (key === " ") {
+        spaceKeys.handleKeydown(event);
         return;
       }
       event.preventDefault();
@@ -16677,6 +16181,33 @@ const _sfc_main$x = /* @__PURE__ */ defineVaporComponent({
         (_a = event.currentTarget) == null ? void 0 : _a.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
       }
     }
+    function handleKeyup(event) {
+      if (event.target === event.currentTarget)
+        pressedKeys.delete(event.key);
+      spaceKeys.handleKeyup(event);
+    }
+    function handleBlur() {
+      spaceKeys.handleBlur();
+      pressedKeys.clear();
+    }
+    watch(() => pressedKeys.size > 0, (pressed, _, onCleanup) => {
+      if (!pressed)
+        return;
+      const onVisibilityChange2 = () => {
+        if (document.visibilityState === "hidden")
+          handleBlur();
+      };
+      window.addEventListener("blur", handleBlur);
+      document.addEventListener("visibilitychange", onVisibilityChange2);
+      onCleanup(() => {
+        window.removeEventListener("blur", handleBlur);
+        document.removeEventListener("visibilitychange", onVisibilityChange2);
+      });
+    }, { flush: "sync" });
+    watch(() => props2.disabled, (disabled) => {
+      if (disabled)
+        handleBlur();
+    });
     const loadingRootRef = ref(null);
     watch(() => props2.loading && !props2.disabled, (_loading, wasLoading) => {
       const element = wasLoading ? loadingRootRef.value : textRef.value;
@@ -16752,7 +16283,7 @@ const _sfc_main$x = /* @__PURE__ */ defineVaporComponent({
       }
       return classes2.join(" ");
     });
-    const checkFormAndSubmitOrReset = () => {
+    const checkFormAndSubmitOrReset = (event) => {
       if (props2.formType != "submit" && props2.formType != "reset") {
         return;
       }
@@ -16760,9 +16291,9 @@ const _sfc_main$x = /* @__PURE__ */ defineVaporComponent({
         return;
       }
       if (props2.formType == "submit") {
-        formCtx.submit();
+        formCtx.submit(event);
       } else if (props2.formType == "reset") {
-        formCtx.reset();
+        formCtx.reset(event);
       }
     };
     const handleTap = (event) => {
@@ -16770,7 +16301,7 @@ const _sfc_main$x = /* @__PURE__ */ defineVaporComponent({
         return;
       }
       emit2("click", event);
-      checkFormAndSubmitOrReset();
+      checkFormAndSubmitOrReset(event);
     };
     __expose({
       getValue() {
@@ -16783,7 +16314,7 @@ const _sfc_main$x = /* @__PURE__ */ defineVaporComponent({
         return props2.loading && !props2.disabled;
       }
     });
-    const _component_loading = _sfc_main$C;
+    const _component_loading = _sfc_main$p;
     const n0 = createIf(
       () => __props.loading && !__props.disabled,
       () => {
@@ -16811,13 +16342,15 @@ const _sfc_main$x = /* @__PURE__ */ defineVaporComponent({
             [_plain && __props.loading, "uni-button-text-plain"],
             [_plain, "uni-button-view-plain"],
             [_size == "mini", "uni-button-text-size-mini"],
-            [_size == "default", "uni-button-text-size-default"]
+            [_size == "default", "uni-button-text-size-default"],
+            unref(keyboardHoverClass)
           )]);
           setProp(n2, "tabindex", _disabled ? -1 : 0);
           setAttr(n2, "aria-disabled", _disabled);
+          setAttr(n2, "data-mouse-hover", unref(mouseHoverEnabled));
         });
         setInsertionState(n2, n6);
-        withComponentId("0ed9fc4b", () => createComponentWithFallback(_component_loading, { class: () => ["uni-button-loading-icon", unref(classes)(
+        withComponentId("0ed9fd0d", () => createComponentWithFallback(_component_loading, { class: () => ["uni-button-loading-icon", unref(classes)(
           [unref(buttonType) == "default", "uni-loading-default"],
           [__props.plain && unref(buttonType) == "primary", "uni-loading-plain-primary"],
           [__props.plain && unref(buttonType) == "warn", "uni-loading-plain-warn"],
@@ -16837,14 +16370,14 @@ const _sfc_main$x = /* @__PURE__ */ defineVaporComponent({
         );
         setStaticTemplateRef(n5, textRef, null, "textRef");
         on$1(n2, "keydown", handleKeydown);
-        on$1(n2, "keyup", (e2) => unref(handleKeyup)(e2));
-        on$1(n2, "blur", (e2) => unref(handleBlur)(e2));
+        on$1(n2, "keyup", handleKeyup);
+        on$1(n2, "blur", handleBlur);
         on$1(n2, "click", handleTap);
         setStaticTemplateRef(n2, loadingRootRef, null, "loadingRootRef");
         return n2;
       },
       () => {
-        const n8 = t1$i();
+        const n8 = t1$h();
         initUniElement(n8, _uniButtonElement);
         renderEffect(() => {
           const _disabled = __props.disabled;
@@ -16866,10 +16399,12 @@ const _sfc_main$x = /* @__PURE__ */ defineVaporComponent({
             [_plain && __props.loading, "uni-button-text-plain"],
             [_plain, "uni-button-view-plain"],
             [_size == "mini", "uni-button-text-size-mini"],
-            [_size == "default", "uni-button-text-size-default"]
+            [_size == "default", "uni-button-text-size-default"],
+            unref(keyboardHoverClass)
           )]);
           setProp(n8, "tabindex", _disabled ? -1 : 0);
           setAttr(n8, "aria-disabled", _disabled);
+          setAttr(n8, "data-mouse-hover", unref(mouseHoverEnabled));
         });
         setInsertionState(n8);
         createSlot(
@@ -16880,8 +16415,8 @@ const _sfc_main$x = /* @__PURE__ */ defineVaporComponent({
           /* TEXT_MODE */
         );
         on$1(n8, "keydown", handleKeydown);
-        on$1(n8, "keyup", (e2) => unref(handleKeyup)(e2));
-        on$1(n8, "blur", (e2) => unref(handleBlur)(e2));
+        on$1(n8, "keyup", handleKeyup);
+        on$1(n8, "blur", handleBlur);
         on$1(n8, "click", handleTap);
         setStaticTemplateRef(n8, textRef, null, "textRef");
         return n8;
@@ -16892,7 +16427,7 @@ const _sfc_main$x = /* @__PURE__ */ defineVaporComponent({
     return n0;
   }
 });
-const _UniCheckboxElement = class _UniCheckboxElement extends UniViewElement {
+class UniCheckboxElement extends UniViewElement {
   constructor() {
     super(...arguments);
     this.tagName = "CHECKBOX";
@@ -16911,17 +16446,17 @@ const _UniCheckboxElement = class _UniCheckboxElement extends UniViewElement {
     this._checked = val;
     (_a = this.vm) == null ? void 0 : _a.setCheckboxChecked(val);
   }
-};
-_UniCheckboxElement.__uniElement = { vm: true, init() {
-  Object.defineProperty(this, "_checked", { value: false, writable: true, enumerable: true, configurable: true });
-} };
-let UniCheckboxElement = _UniCheckboxElement;
-const t0$w = template('<svg class=uni-checkbox-svg viewBox="0 0 32 32"><path fill=currentColor>', 0, 1);
-const t1$h = template("<div uni-checkbox uni-view role=checkbox>", 1);
-const t2$8 = template("<span uni-text>");
-const t3$5 = template("<div uni-checkbox uni-view class=uni-checkbox role=checkbox><div uni-view></div>", 1);
+  static get __uniElement() {
+    return { vm: true, init() {
+      Object.defineProperty(this, "_checked", { value: false, writable: true, enumerable: true, configurable: true });
+    } };
+  }
+}
+const t0$w = template("<span uni-checkbox uni-text role=checkbox> ", 1);
+const t1$g = template("<span uni-text>");
+const t2$7 = template("<div uni-checkbox uni-view class=uni-checkbox role=checkbox><span uni-text> </span>", 1);
 const _uniCheckboxElement = { value: "CHECKBOX" };
-const iconPath$1 = "M1.952 18.080q-0.32-0.352-0.416-0.88t0.128-0.976l0.16-0.352q0.224-0.416 0.64-0.528t0.8 0.176l6.496 4.704q0.384 0.288 0.912 0.272t0.88-0.336l17.312-14.272q0.352-0.288 0.848-0.256t0.848 0.352l-0.416-0.416q0.32 0.352 0.32 0.816t-0.32 0.816l-18.656 18.912q-0.32 0.352-0.8 0.352t-0.8-0.32l-7.936-8.064z";
+const fontUnicode$1 = "";
 const _sfc_main$w = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "checkbox",
@@ -16945,42 +16480,50 @@ const _sfc_main$w = /* @__PURE__ */ defineVaporComponent({
     var _a, _b;
     const props2 = __props;
     const { handleKeydown, handleKeyup, handleBlur } = createSpaceKeyHandlers(() => props2.disabled);
+    const { isLabelHovered, setLabelHovered } = createLabelHoverState();
+    let unregisterLabelChild = null;
     const attrs2 = useAttrs$1();
     const id2 = attrs2.id;
     const slots = useSlots();
     const isStringSlot = ((_a = slots["default"]) == null ? void 0 : _a["returnType"]) == "string";
     const hasDefaultSlot = slots["default"] != null;
     const proxy = (_b = getCurrentInstance()) == null ? void 0 : _b.proxy;
-    const isChecked = ref(props2.checked);
+    const group = inject(CHECKBOX_GROUP_KEY, null);
+    const localChecked = ref(props2.checked);
+    const isChecked = computed(() => (group == null ? void 0 : group.modelChecked(toStringOrEmpty(props2.value))) ?? localChecked.value);
     const activeStyle = computed(() => {
       if (isChecked.value && !props2.disabled && props2.color) {
         return { color: props2.color };
       }
       return {};
     });
-    const group = inject(CHECKBOX_GROUP_KEY, null);
     const labelCtx = inject(LABEL_KEY, null);
     let unregisterLabelTarget = null;
     const setChecked = (checked, syncGroup) => {
       if (isChecked.value == checked) {
         return;
       }
-      isChecked.value = checked;
-      if (syncGroup && group != null) {
+      localChecked.value = checked;
+      if (group != null) {
         group.toggle(toStringOrEmpty(props2.value), checked, false);
       }
     };
     watch(() => props2.checked, (value) => {
-      setChecked(value, true);
+      if ((group == null ? void 0 : group.modelChecked(toStringOrEmpty(props2.value))) === void 0)
+        setChecked(value);
     });
     onMounted(() => {
       if (group != null) {
         const value = toStringOrEmpty(props2.value);
         const current = group.isChecked(value);
         const initial = current ? true : props2.checked;
-        isChecked.value = initial;
-        group.register(value, isChecked.value, (checked) => {
-          setChecked(checked, false);
+        localChecked.value = initial;
+        const setLocalChecked = (checked) => {
+          localChecked.value = checked;
+        };
+        group.register(value, initial, setLocalChecked);
+        watch(() => props2.value, (next2, previous) => {
+          group.register(toStringOrEmpty(next2), localChecked.value, setLocalChecked, toStringOrEmpty(previous));
         });
       }
       const target = {
@@ -16991,10 +16534,11 @@ const _sfc_main$w = /* @__PURE__ */ defineVaporComponent({
             dispatchLabelClick(element, event);
           }
         },
+        setLabelHovered,
         getDisabled: () => props2.disabled
       };
       if (labelCtx != null) {
-        labelCtx.register(target);
+        unregisterLabelChild = labelCtx.register(target);
       }
       if (id2 != null && id2.length > 0) {
         unregisterLabelTarget = registerLabelTarget(id2, target);
@@ -17004,9 +16548,8 @@ const _sfc_main$w = /* @__PURE__ */ defineVaporComponent({
       if (group != null) {
         group.unregister(toStringOrEmpty(props2.value));
       }
-      if (labelCtx != null) {
-        labelCtx.unregister(id2 || toStringOrEmpty(props2.value));
-      }
+      unregisterLabelChild == null ? void 0 : unregisterLabelChild();
+      unregisterLabelChild = null;
       unregisterLabelTarget == null ? void 0 : unregisterLabelTarget();
       unregisterLabelTarget = null;
     });
@@ -17014,9 +16557,10 @@ const _sfc_main$w = /* @__PURE__ */ defineVaporComponent({
       if (props2.disabled) {
         return;
       }
-      isChecked.value = !isChecked.value;
+      const checked = !isChecked.value;
+      localChecked.value = checked;
       if (group != null) {
-        group.toggle(toStringOrEmpty(props2.value), isChecked.value, true);
+        group.toggle(toStringOrEmpty(props2.value), checked, true);
       }
     };
     __expose({
@@ -17024,19 +16568,26 @@ const _sfc_main$w = /* @__PURE__ */ defineVaporComponent({
         return isChecked.value;
       },
       setCheckboxChecked: (checked) => {
-        setChecked(checked, true);
+        setChecked(checked);
       }
     });
     const n0 = createIf(
       () => !hasDefaultSlot,
       () => {
-        const n2 = t1$h();
+        const n2 = t0$w();
+        const x2 = txt(n2);
         initUniElement(n2, _uniCheckboxElement);
+        on$1(n2, "keydown", (e2) => unref(handleKeydown)(e2));
+        on$1(n2, "keyup", (e2) => unref(handleKeyup)(e2));
+        on$1(n2, "blur", (e2) => unref(handleBlur)(e2));
+        on$1(n2, "click", withModifiers(handleTap, ["stop"]));
         renderEffect(() => {
-          const _disabled = __props.disabled;
           const _isChecked = unref(isChecked);
+          const _disabled = __props.disabled;
           setClass(n2, ["uni-checkbox-view uni-checkbox-icon", unref(classes)(
+            [_isChecked, "uni-checkbox-active"],
             [_disabled, "uni-checkbox-disabled"],
+            [unref(isLabelHovered), "uni-checkbox-hover"],
             [!_disabled && _isChecked, __props.checkboxActiveClass],
             [!_disabled && !_isChecked, __props.checkboxClass],
             [!_disabled, __props.iconClass]
@@ -17045,51 +16596,38 @@ const _sfc_main$w = /* @__PURE__ */ defineVaporComponent({
           setProp(n2, "tabindex", _disabled ? -1 : 0);
           setAttr(n2, "aria-checked", _isChecked);
           setAttr(n2, "aria-disabled", _disabled);
+          setText(x2, normalizeUniText(toDisplayString(_isChecked ? fontUnicode$1 : "")));
         });
-        setInsertionState(n2);
-        createIf(() => unref(isChecked), () => {
-          const n6 = t0$w();
-          const n5 = child(n6);
-          setAttr(n5, "d", iconPath$1, true);
-          return n6;
-        });
-        on$1(n2, "keydown", (e2) => unref(handleKeydown)(e2));
-        on$1(n2, "keyup", (e2) => unref(handleKeyup)(e2));
-        on$1(n2, "blur", (e2) => unref(handleBlur)(e2));
-        on$1(n2, "click", withModifiers(handleTap, ["stop"]));
         return n2;
       },
       () => {
-        const n8 = t3$5();
-        const n13 = child(n8);
-        initUniElement(n8, _uniCheckboxElement);
+        const n4 = t2$7();
+        const n5 = child(n4);
+        initUniElement(n4, _uniCheckboxElement);
+        const x5 = txt(n5);
         renderEffect(() => {
           const _disabled = __props.disabled;
           const _isChecked = unref(isChecked);
-          setProp(n8, "tabindex", _disabled ? -1 : 0);
-          setAttr(n8, "aria-checked", _isChecked);
-          setAttr(n8, "aria-disabled", _disabled);
-          setClass(n13, ["uni-checkbox-view uni-checkbox-icon", unref(classes)(
+          setProp(n4, "tabindex", _disabled ? -1 : 0);
+          setAttr(n4, "aria-checked", _isChecked);
+          setAttr(n4, "aria-disabled", _disabled);
+          setClass(n5, ["uni-checkbox-view uni-checkbox-icon", unref(classes)(
+            [_isChecked, "uni-checkbox-active"],
             [_disabled, "uni-checkbox-disabled"],
+            [unref(isLabelHovered), "uni-checkbox-hover"],
             [!_disabled && _isChecked, __props.checkboxActiveClass],
             [!_disabled && !_isChecked, __props.checkboxClass],
             [!_disabled, __props.iconClass]
           )]);
-          setStyle(n13, unref(activeStyle));
+          setStyle(n5, unref(activeStyle));
+          setText(x5, normalizeUniText(toDisplayString(_isChecked ? fontUnicode$1 : "")));
         });
-        setInsertionState(n13);
-        createIf(() => unref(isChecked), () => {
-          const n12 = t0$w();
-          const n11 = child(n12);
-          setAttr(n11, "d", iconPath$1, true);
-          return n12;
-        });
-        setInsertionState(n8, 1);
+        setInsertionState(n4, 1);
         createIf(
           () => isStringSlot,
           () => {
-            const n17 = t2$8();
-            setInsertionState(n17);
+            const n9 = t1$g();
+            setInsertionState(n9);
             createSlot(
               "default",
               null,
@@ -17097,31 +16635,32 @@ const _sfc_main$w = /* @__PURE__ */ defineVaporComponent({
               256
               /* TEXT_MODE */
             );
-            return n17;
+            return n9;
           },
           () => {
-            const n19 = createSlot();
-            return n19;
+            const n11 = createSlot();
+            return n11;
           },
-          1029
-          /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_3 */
+          517
+          /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_1 */
         );
-        on$1(n8, "keydown", (e2) => unref(handleKeydown)(e2));
-        on$1(n8, "keyup", (e2) => unref(handleKeyup)(e2));
-        on$1(n8, "blur", (e2) => unref(handleBlur)(e2));
-        on$1(n8, "click", withModifiers(handleTap, ["stop"]));
-        return n8;
+        on$1(n4, "keydown", (e2) => unref(handleKeydown)(e2));
+        on$1(n4, "keyup", (e2) => unref(handleKeyup)(e2));
+        on$1(n4, "blur", (e2) => unref(handleBlur)(e2));
+        on$1(n4, "click", withModifiers(handleTap, ["stop"]));
+        return n4;
       },
-      517
-      /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_1 */
+      261
+      /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_0 */
     );
     return n0;
   }
 });
-const _UniCheckboxGroupElement = class _UniCheckboxGroupElement extends UniViewElement {
-};
-_UniCheckboxGroupElement.__uniElement = {};
-let UniCheckboxGroupElement = _UniCheckboxGroupElement;
+class UniCheckboxGroupElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
 const t0$v = template("<div uni-checkbox-group uni-view>", 1);
 const _uniCheckboxGroupElement = { value: "CHECKBOX-GROUP" };
 const _sfc_main$v = /* @__PURE__ */ defineVaporComponent({
@@ -17134,23 +16673,22 @@ const _sfc_main$v = /* @__PURE__ */ defineVaporComponent({
   },
   __name: "checkbox-group",
   props: {
+    modelValue: { type: Array },
     name: { default: "", type: String }
   },
-  emits: ["change"],
+  emits: ["update:modelValue", "change"],
   setup(__props, { emit: __emit }) {
     const props2 = __props;
-    class UniCustomEvent3 {
-      constructor(type, detail) {
-        this.detail = detail;
-      }
-    }
-    class UniCheckboxGroupChangeEvent extends UniCustomEvent3 {
+    class UniCheckboxGroupChangeEvent extends UniCustomEvent$1 {
       constructor(value) {
-        super("change", { value });
+        super("change", {
+          detail: { value }
+        });
       }
     }
     const emit2 = __emit;
     const selectedValues = ref([]);
+    const values = computed(() => props2.modelValue ?? selectedValues.value);
     const initialSelected = ref([]);
     const childSetters = /* @__PURE__ */ new Map();
     let elementOrderCounter = 0;
@@ -17166,28 +16704,52 @@ const _sfc_main$v = /* @__PURE__ */ defineVaporComponent({
         selectedValues.value.splice(i, 1);
       }
     };
-    const updateSelection2 = (value, checked) => {
+    const updateSelection = (value, checked) => {
       if (checked) {
         ensureIncluded(value);
       } else {
         ensureExcluded(value);
       }
     };
-    const dispatchEvent = () => {
-      const sortedValues = selectedValues.value.slice().sort((a, b) => {
-        const orderA = elementOrderMap.get(a) ?? 0;
-        const orderB = elementOrderMap.get(b) ?? 0;
+    const sortedValues = () => {
+      return selectedValues.value.slice().sort((a, b) => {
+        const orderA = elementOrderMap.get(a) ?? elementOrderCounter;
+        const orderB = elementOrderMap.get(b) ?? elementOrderCounter;
         return orderA - orderB;
       });
-      emit2("change", new UniCheckboxGroupChangeEvent(sortedValues));
     };
+    watch(() => props2.modelValue, (next2, previous) => {
+      if (next2 !== void 0 || previous === void 0)
+        return;
+      const retained = new Set(previous.filter((value) => childSetters.has(value)));
+      selectedValues.value = Array.from(retained);
+      childSetters.forEach((setChecked, value) => setChecked(retained.has(value)));
+    });
     const ctx = {
-      register: (value, checked, setChecked) => {
+      modelChecked: (value) => {
+        var _a;
+        return (_a = props2.modelValue) == null ? void 0 : _a.includes(value);
+      },
+      register: (value, checked, setChecked, previous) => {
+        const order = previous === void 0 ? void 0 : elementOrderMap.get(previous);
+        if (previous !== void 0)
+          ctx.unregister(previous);
         childSetters.set(value, setChecked);
-        elementOrderMap.set(value, elementOrderCounter++);
-        updateSelection2(value, checked);
-        if (initialSelected.value.indexOf(value) == -1 && checked) {
-          initialSelected.value.push(value);
+        elementOrderMap.set(value, order ?? elementOrderCounter++);
+        const initial = initialSelected.value;
+        if (props2.modelValue === void 0) {
+          updateSelection(value, checked);
+          if (previous === void 0 && checked && !initial.includes(value))
+            initial.push(value);
+        }
+        if (previous !== void 0 && previous !== value) {
+          const index2 = initial.indexOf(previous);
+          if (index2 < 0)
+            return;
+          if (initial.includes(value))
+            initial.splice(index2, 1);
+          else
+            initial[index2] = value;
         }
       },
       unregister: (value) => {
@@ -17196,9 +16758,16 @@ const _sfc_main$v = /* @__PURE__ */ defineVaporComponent({
         elementOrderMap.delete(value);
       },
       toggle: (value, checked, emitChange) => {
-        updateSelection2(value, checked);
-        if (emitChange) {
-          dispatchEvent();
+        const changed = values.value.includes(value) !== checked;
+        if (props2.modelValue !== void 0)
+          selectedValues.value = props2.modelValue.slice();
+        updateSelection(value, checked);
+        if (emitChange || props2.modelValue !== void 0) {
+          const next2 = sortedValues();
+          if (changed)
+            emit2("update:modelValue", next2);
+          if (emitChange)
+            emit2("change", new UniCheckboxGroupChangeEvent(next2));
         }
       },
       isChecked: (value) => {
@@ -17210,17 +16779,20 @@ const _sfc_main$v = /* @__PURE__ */ defineVaporComponent({
     const formCtx = inject(FORM_KEY, null);
     onMounted(() => {
       if (formCtx && props2.name) {
-        initialSelected.value = selectedValues.value.slice();
+        initialSelected.value = values.value.slice();
         formCtx.registerField({
           name: props2.name,
-          getValue: () => selectedValues.value.slice(),
+          getValue: () => values.value.slice(),
           reset: () => {
+            const changed = !sameArrayValues(values.value, initialSelected.value);
             const initial = new Set(initialSelected.value);
             selectedValues.value = initialSelected.value.slice();
             childSetters.forEach((setChecked, val) => {
               setChecked(initial.has(val));
             });
-            dispatchEvent();
+            if (changed)
+              emit2("update:modelValue", initialSelected.value.slice());
+            emit2("change", new UniCheckboxGroupChangeEvent(sortedValues()));
           }
         });
       }
@@ -17239,14 +16811,16 @@ const _sfc_main$v = /* @__PURE__ */ defineVaporComponent({
     return n0;
   }
 });
-const _UniFlowItemElement = class _UniFlowItemElement extends UniViewElement {
-};
-_UniFlowItemElement.__uniElement = {};
-let UniFlowItemElement = _UniFlowItemElement;
-const _UniWaterflowElement = class _UniWaterflowElement extends UniScrollViewElement {
-};
-_UniWaterflowElement.__uniElement = {};
-let UniWaterflowElement = _UniWaterflowElement;
+class UniFlowItemElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+class UniWaterflowElement extends UniScrollViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
 const t0$u = template('<div uni-flow-item uni-view class=uni-flow-item style="position: absolute; top: 0; left: 0; width: 0px">', 1);
 const _uniFlowItemElement = { value: "FLOW-ITEM" };
 const _sfc_main$u = /* @__PURE__ */ defineVaporComponent({
@@ -17272,8 +16846,15 @@ const _sfc_main$u = /* @__PURE__ */ defineVaporComponent({
     const item = {
       size: -1,
       updateItemOffset(x, y) {
-        if (element.value)
-          element.value.style.translate = `${x}px ${y}px`;
+        var _a;
+        const style = (_a = element.value) == null ? void 0 : _a.style;
+        if (!style)
+          return;
+        if (typeof style.translate === "string") {
+          style.translate = `${x}px ${y}px`;
+        } else {
+          style.transform = `translate(${x}px, ${y}px)`;
+        }
       },
       updateItemCrossAxisSize(width) {
         if (element.value)
@@ -17344,10 +16925,11 @@ const _sfc_main$u = /* @__PURE__ */ defineVaporComponent({
     return n0;
   }
 });
-const _UniFormElement = class _UniFormElement extends UniViewElement {
-};
-_UniFormElement.__uniElement = {};
-let UniFormElement = _UniFormElement;
+class UniFormElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
 const t0$t = template("<div uni-form uni-view class=uni-form>", 1);
 const _uniFormElement = { value: "FORM" };
 const _sfc_main$t = /* @__PURE__ */ defineVaporComponent({
@@ -17365,19 +16947,18 @@ const _sfc_main$t = /* @__PURE__ */ defineVaporComponent({
   emits: ["submit", "reset"],
   setup(__props, { expose: __expose, emit: __emit }) {
     const props2 = __props;
-    class UniCustomEvent3 {
-      constructor(type, detail) {
-        this.detail = detail;
-      }
-    }
-    class UniFormSubmitEvent extends UniCustomEvent3 {
+    class UniFormSubmitEvent extends UniCustomEvent$1 {
       constructor(value) {
-        super("submit", { value });
+        super("submit", {
+          detail: { value }
+        });
       }
     }
-    class UniFormResetEvent extends UniCustomEvent3 {
+    class UniFormResetEvent extends UniCustomEvent$1 {
       constructor() {
-        super("reset", {});
+        super("reset", {
+          detail: {}
+        });
       }
     }
     const emit2 = __emit;
@@ -17394,7 +16975,7 @@ const _sfc_main$t = /* @__PURE__ */ defineVaporComponent({
       }
       fields.delete(name);
     }
-    function submit() {
+    function submit(event) {
       if (props2.disabled) {
         return;
       }
@@ -17404,7 +16985,7 @@ const _sfc_main$t = /* @__PURE__ */ defineVaporComponent({
       });
       emit2("submit", new UniFormSubmitEvent(data));
     }
-    function reset() {
+    function reset(event) {
       if (props2.disabled) {
         return;
       }
@@ -17423,10 +17004,11 @@ const _sfc_main$t = /* @__PURE__ */ defineVaporComponent({
     return n0;
   }
 });
-const _UniLabelElement = class _UniLabelElement extends UniViewElement {
-};
-_UniLabelElement.__uniElement = {};
-let UniLabelElement = _UniLabelElement;
+class UniLabelElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
 const t0$s = template("<div uni-label uni-view class=uni-label>", 1);
 const _uniLabelElement = { value: "LABEL" };
 const _sfc_main$s = /* @__PURE__ */ defineVaporComponent({
@@ -17447,14 +17029,18 @@ const _sfc_main$s = /* @__PURE__ */ defineVaporComponent({
     const { handleKeydown, handleKeyup, handleBlur } = createSpaceKeyHandlers(() => props2.disabled);
     const children = [];
     function register2(child2) {
-      if (child2.id && child2.id.length > 0) {
-        const idx = children.findIndex((c) => c.id === child2.id);
-        if (idx !== -1) {
-          children[idx] = child2;
-          return;
-        }
-      }
-      children.push(child2);
+      const index2 = child2.id ? children.findIndex((c) => c.id === child2.id) : -1;
+      if (index2 !== -1)
+        children[index2] = child2;
+      else
+        children.push(child2);
+      syncLabelHover();
+      return () => {
+        const index22 = children.indexOf(child2);
+        if (index22 !== -1)
+          children.splice(index22, 1);
+        syncLabelHover();
+      };
     }
     function unregister(id2) {
       if (!id2)
@@ -17462,6 +17048,7 @@ const _sfc_main$s = /* @__PURE__ */ defineVaporComponent({
       const idx = children.findIndex((c) => c.id === id2);
       if (idx !== -1) {
         children.splice(idx, 1);
+        syncLabelHover();
       }
     }
     const ctx = { register: register2, unregister };
@@ -17479,6 +17066,32 @@ const _sfc_main$s = /* @__PURE__ */ defineVaporComponent({
         return null;
       return children[0];
     }
+    const hoverSource = {};
+    let mouseInside = false;
+    let hoverTarget = null;
+    function syncLabelHover() {
+      var _a, _b;
+      const next2 = mouseInside && !props2.disabled ? findTarget() : null;
+      if (next2 === hoverTarget)
+        return;
+      (_a = hoverTarget == null ? void 0 : hoverTarget.setLabelHovered) == null ? void 0 : _a.call(hoverTarget, hoverSource, false);
+      hoverTarget = next2;
+      (_b = hoverTarget == null ? void 0 : hoverTarget.setLabelHovered) == null ? void 0 : _b.call(hoverTarget, hoverSource, true);
+    }
+    function handleMouseenter() {
+      mouseInside = true;
+      syncLabelHover();
+    }
+    function handleMouseleave() {
+      mouseInside = false;
+      syncLabelHover();
+    }
+    watch(() => [props2.for, props2.disabled], syncLabelHover);
+    const unsubscribeLabelTargets = subscribeLabelTargets(syncLabelHover);
+    onBeforeUnmount(() => {
+      unsubscribeLabelTargets();
+      handleMouseleave();
+    });
     const handleTap = (event) => {
       var _a;
       const eventTarget = event.target;
@@ -17514,26 +17127,32 @@ const _sfc_main$s = /* @__PURE__ */ defineVaporComponent({
     on$1(n0, "keydown", (e2) => unref(handleKeydown)(e2));
     on$1(n0, "keyup", (e2) => unref(handleKeyup)(e2));
     on$1(n0, "blur", (e2) => unref(handleBlur)(e2));
+    on$1(n0, "mouseenter", handleMouseenter);
+    on$1(n0, "mouseleave", handleMouseleave);
     on$1(n0, "click", handleTap);
     return n0;
   }
 });
-const _UniListItemElement = class _UniListItemElement extends UniViewElement {
-};
-_UniListItemElement.__uniElement = {};
-let UniListItemElement = _UniListItemElement;
-const _UniStickySectionElement = class _UniStickySectionElement extends UniViewElement {
-};
-_UniStickySectionElement.__uniElement = {};
-let UniStickySectionElement = _UniStickySectionElement;
-const _UniStickyHeaderElement = class _UniStickyHeaderElement extends UniViewElement {
-};
-_UniStickyHeaderElement.__uniElement = {};
-let UniStickyHeaderElement = _UniStickyHeaderElement;
-const _UniListViewElement = class _UniListViewElement extends UniScrollViewElement {
-};
-_UniListViewElement.__uniElement = {};
-let UniListViewElement = _UniListViewElement;
+class UniListItemElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+class UniStickySectionElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+class UniStickyHeaderElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+class UniListViewElement extends UniScrollViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
 const t0$r = template('<div uni-list-item uni-view class=uni-list-item style="position: absolute; top: 0; left: 0; width: 100%">', 1);
 const _uniListItemElement = { value: "LIST-ITEM" };
 const _sfc_main$r = /* @__PURE__ */ defineVaporComponent({
@@ -17559,8 +17178,15 @@ const _sfc_main$r = /* @__PURE__ */ defineVaporComponent({
     const item = {
       size: -1,
       updateItemOffset(offset) {
-        if (element.value)
-          element.value.style.translate = `0 ${offset}px`;
+        var _a;
+        const style = (_a = element.value) == null ? void 0 : _a.style;
+        if (!style)
+          return;
+        if (typeof style.translate === "string") {
+          style.translate = `0 ${offset}px`;
+        } else {
+          style.transform = `translateY(${offset}px)`;
+        }
       }
     };
     const recycleHooks = /* @__PURE__ */ new Map([
@@ -17628,7 +17254,7 @@ class RecycleListItemDataStore {
     this.list = [];
     this.keyItemMap = /* @__PURE__ */ new Map();
     this.itemInstanceMap = /* @__PURE__ */ new Map();
-    this.defaultItemSize = 150;
+    this.defaultItemSize = 100;
   }
   realItemSize(item) {
     return item.size < 0 ? this.defaultItemSize : item.size;
@@ -17641,11 +17267,11 @@ class RecycleListItemDataStore {
     const oldItems = this.keyItemMap;
     this.keyItemMap = /* @__PURE__ */ new Map();
     this.list = keys.map((key, index2) => {
-      const instance2 = this.itemInstanceMap.get(key);
+      const instance = this.itemInstanceMap.get(key);
       const item = oldItems.get(key) || {
         key,
         index: index2,
-        size: instance2 ? instance2.size : -1,
+        size: instance ? instance.size : -1,
         offset: 0
       };
       item.index = index2;
@@ -17661,25 +17287,30 @@ class RecycleListItemDataStore {
     }
   }
   updateItemOffset(baseOffset) {
-    this.itemInstanceMap.forEach((instance2, key) => {
+    this.itemInstanceMap.forEach((instance, key) => {
       const item = this.keyItemMap.get(key);
       if (item)
-        instance2.updateItemOffset(item.offset + baseOffset);
+        instance.updateItemOffset(item.offset + baseOffset);
     });
   }
-  getRenderRange(min, max) {
+  firstItemIndexAt(offset, includeEnd) {
     let low = 0;
     let high = this.list.length;
     while (low < high) {
       const mid = low + high >>> 1;
       const item = this.list[mid];
-      if (item.offset + this.realItemSize(item) < min)
+      const end = item.offset + this.realItemSize(item);
+      if (includeEnd ? end < offset : end <= offset)
         low = mid + 1;
       else
         high = mid;
     }
-    const start = low;
-    high = this.list.length;
+    return low;
+  }
+  getRenderRange(min, max) {
+    const start = this.firstItemIndexAt(min, true);
+    let low = start;
+    let high = this.list.length;
     while (low < high) {
       const mid = low + high >>> 1;
       if (this.list[mid].offset <= max)
@@ -17690,9 +17321,21 @@ class RecycleListItemDataStore {
     return [start, low - start];
   }
 }
+function getObservedBorderBoxHeight(entry) {
+  var _a, _b;
+  const blockSize = (_b = (_a = entry.borderBoxSize) == null ? void 0 : _a[0]) == null ? void 0 : _b.blockSize;
+  if (blockSize !== void 0)
+    return blockSize;
+  const { height } = entry.contentRect;
+  if (height === 0 && entry.target.getClientRects().length === 0)
+    return 0;
+  const style = getComputedStyle(entry.target);
+  return height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
+}
 const t0$q = template("<div uni-view></div>");
-const t1$g = template('<div uni-view style="position: relative; overflow: visible; overflow-anchor: none"><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
+const t1$f = template('<div uni-view style="position: relative; overflow: visible; overflow-anchor: none"><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
 const _uniListViewElement = { value: "LIST-VIEW" };
+const cachedSizeMultiplier = 4;
 const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "list-view",
@@ -17708,7 +17351,6 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
   },
   setup(__props, { expose: __expose }) {
     const props2 = __props;
-    useAttrs$1();
     const scrollElement = ref(null);
     const headerElement = ref(null);
     const bodyElement = ref(null);
@@ -17726,8 +17368,8 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
     let fastScrollOffset = 0;
     let lastScrollTimestamp = 0;
     let lastScrollOffset = 0;
-    let cachedSizeStart = 200;
-    let cachedSizeEnd = 200;
+    let maxItemSize = store.defaultItemSize;
+    let cachedSize = maxItemSize * cachedSizeMultiplier;
     let scrolling = false;
     let scrollEndTimer;
     let queued = false;
@@ -17740,8 +17382,7 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
     let pendingScrollId = props2.scrollIntoView;
     let targetOffset = -1;
     let itemSizeChangedCompensation = 0;
-    let sizeChangeAnchorKey;
-    let sizeChangeAnchorOffset = 0;
+    let sizeChangeAnchor;
     provide("__uni_recycle_view_instance", getCurrentInstance());
     provide("__uni_recycle_state_map", /* @__PURE__ */ new Map());
     provide("__uni_recycle_list", {
@@ -17764,6 +17405,7 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
       });
     }
     function updateList(newList) {
+      resetItemSizeChangeCompensation();
       if (listDataStatus === 0 && newList.length)
         listDataStatus = 1;
       else if (listDataStatus === 1)
@@ -17791,18 +17433,32 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
       const item = store.keyItemMap.get(key);
       if (!item || item.size === height)
         return;
+      if (height > maxItemSize) {
+        maxItemSize = height;
+        cachedSize = maxItemSize * cachedSizeMultiplier;
+      }
       item.size = height;
       store.rebuildItemOffsetsFrom(item.index + 1);
-      if (scrolling && !scrollTarget && sizeChangeAnchorKey) {
-        const anchor = store.keyItemMap.get(sizeChangeAnchorKey);
+      if (sizeChangeAnchor && !scrollTarget && (scrolling || shouldAnchorToBottom())) {
+        const anchor = store.keyItemMap.get(sizeChangeAnchor.key);
         if (anchor)
-          itemSizeChangedCompensation = anchor.offset - sizeChangeAnchorOffset;
+          itemSizeChangedCompensation = anchor.offset - sizeChangeAnchor.offset;
       }
       queueLayout();
     }
     function syncDefaultItemSize(height) {
       if (height > 0)
         sectionMap.forEach((section) => section.applyDefaultItemSize(height));
+    }
+    function shouldAnchorToBottom() {
+      return props2.initialScrollBottom && maintainInitialScrollBottom && listDataStatus === 1 && !sectionMap.size && !scrolling;
+    }
+    function resetItemSizeChangeCompensation() {
+      sizeChangeAnchor = void 0;
+      itemSizeChangedCompensation = 0;
+      if (scrollElement.value)
+        realScrollOffset = scrollOffset = Math.max(0, scrollElement.value.scrollTop);
+      fastScrollOffset = 0;
     }
     function queueLayout() {
       if (queued || destroyed)
@@ -17848,15 +17504,17 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
         }
       }
       if (scrollTarget) {
+        resetItemSizeChangeCompensation();
         pendingScrollId = "";
         maintainInitialScrollBottom = false;
-        cachedSizeStart = 0;
         targetOffset = -1;
       }
     }
-    function scrollToOffset(offset) {
+    function scrollToOffset(offset, followScrollBehavior = false) {
       const element = scrollElement.value;
-      element.scrollTo(0, offset);
+      element.scrollTo(
+        followScrollBehavior ? { top: offset } : { top: offset, behavior: "instant" }
+      );
       realScrollOffset = element.scrollTop;
       scrollOffset = realScrollOffset;
       fastScrollOffset = 0;
@@ -17864,39 +17522,51 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
     function updateRenderList() {
       const element = scrollElement.value;
       const sections = linkSection();
-      if (placeholderElement.value)
-        placeholderElement.value.style.height = `${sections.length ? 0 : store.contentSize}px`;
       resolveScrollTarget(sections);
+      const anchorToBottom = shouldAnchorToBottom();
+      let compensatedScrollTop;
+      if (anchorToBottom && headerSize + store.contentSize > size) {
+        const last = store.list[store.list.length - 1];
+        if ((sizeChangeAnchor == null ? void 0 : sizeChangeAnchor.key) !== last.key) {
+          sizeChangeAnchor = { key: last.key, offset: last.offset - itemSizeChangedCompensation };
+        }
+      } else if (!scrolling && sizeChangeAnchor) {
+        if (itemSizeChangedCompensation !== 0)
+          compensatedScrollTop = Math.max(0, realScrollOffset + itemSizeChangedCompensation);
+        sizeChangeAnchor = void 0;
+        itemSizeChangedCompensation = 0;
+      }
+      const placeholderSize = sections.length ? 0 : store.contentSize - itemSizeChangedCompensation;
+      if (placeholderElement.value)
+        placeholderElement.value.style.height = `${placeholderSize}px`;
+      store.updateItemOffset(fastScrollOffset - itemSizeChangedCompensation);
       if (scrollTarget) {
         const { key, section } = scrollTarget;
         const item = store.keyItemMap.get(key);
         const offset = section ? section.offsetTop + (key ? section.getItemOffset(key) : 0) : item ? item.offset : -1;
         if (offset >= 0 && targetOffset !== offset + headerSize) {
           targetOffset = offset + headerSize;
-          scrollToOffset(
-            targetOffset
-          );
+          scrollToOffset(targetOffset, true);
         }
-      } else if (!sections.length && !scrolling) {
-        if (props2.initialScrollBottom && maintainInitialScrollBottom && listDataStatus === 1) {
-          scrollToOffset(
-            Math.max(element.scrollHeight, headerSize + store.contentSize) - size
-          );
-        } else if (props2.scrollAnchoring && anchorKey) {
-          const anchor = store.keyItemMap.get(anchorKey);
-          if (anchor) {
-            scrollToOffset(realScrollOffset + anchor.offset - anchorOffset);
-            anchorOffset = anchor.offset;
-          } else
-            anchorKey = void 0;
-        }
+      } else if (anchorToBottom) {
+        scrollToOffset(Math.max(0, element.scrollHeight - element.clientHeight));
+      } else if (compensatedScrollTop !== void 0) {
+        scrollToOffset(compensatedScrollTop);
+      } else if (!sections.length && !scrolling && props2.scrollAnchoring && anchorKey) {
+        const anchor = store.keyItemMap.get(anchorKey);
+        if (anchor) {
+          const delta = anchor.offset - anchorOffset;
+          if (delta !== 0)
+            scrollToOffset(realScrollOffset + delta);
+          anchorOffset = anchor.offset;
+        } else
+          anchorKey = void 0;
       }
       const min = Math.max(
         0,
-        scrollOffset - headerSize - cachedSizeStart + itemSizeChangedCompensation + 0.2
+        scrollOffset - headerSize - cachedSize + itemSizeChangedCompensation + 0.2
       );
-      const max = scrollOffset - headerSize + size + cachedSizeEnd + itemSizeChangedCompensation - 0.2;
-      store.updateItemOffset(fastScrollOffset - itemSizeChangedCompensation);
+      const max = scrollOffset - headerSize + size + cachedSize + itemSizeChangedCompensation - 0.2;
       updateRenderInfo(...store.getRenderRange(min, max));
       for (const section of sections) {
         section.onScrollContextUpdate({
@@ -17913,45 +17583,42 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
       anchorKey = void 0;
       if (!props2.scrollAnchoring || realScrollOffset <= 0 || sectionMap.size)
         return;
-      const offset = realScrollOffset - headerSize;
-      const [index2] = store.getRenderRange(offset, offset);
-      const item = store.list[index2];
+      const offset = realScrollOffset - headerSize + itemSizeChangedCompensation;
+      const item = store.list[store.firstItemIndexAt(offset, true)];
       if (item) {
         anchorKey = item.key;
-        anchorOffset = item.offset;
+        anchorOffset = item.offset - itemSizeChangedCompensation;
       }
     }
-    function onScroll(e2) {
+    function onScroll() {
       const element = scrollElement.value;
-      const offset = Math.max(0, e2.detail.scrollTop);
+      let offset = Math.max(0, element.scrollTop);
       if (offset < element.scrollHeight - size - 0.2 && Math.abs(offset - realScrollOffset) > 0.2)
         maintainInitialScrollBottom = false;
       if (!scrolling) {
         scrolling = true;
         anchorKey = void 0;
-        const item = store.list[renderRange.value[0] + renderRange.value[1] - 1];
-        sizeChangeAnchorKey = item && item.key;
-        sizeChangeAnchorOffset = item ? item.offset : 0;
+        if (!sizeChangeAnchor && itemSizeChangedCompensation === 0) {
+          const start = Math.max(0, offset - headerSize - fastScrollOffset);
+          const item = store.list[store.firstItemIndexAt(start, false)];
+          if (item)
+            sizeChangeAnchor = { key: item.key, offset: item.offset };
+        }
       }
-      if (offset === 0 || offset >= store.contentSize - size)
-        itemSizeChangedCompensation = 0;
-      if (offset + itemSizeChangedCompensation < 0) {
-        itemSizeChangedCompensation = 0;
+      if (offset > 0 && offset + itemSizeChangedCompensation < 0) {
         scrollToOffset(0);
-        return;
+        offset = 0;
+      }
+      if (offset === 0) {
+        sizeChangeAnchor = void 0;
+        itemSizeChangedCompensation = 0;
       }
       const timestamp = Date.now();
       const elapsed = timestamp - lastScrollTimestamp;
       const delta = offset - lastScrollOffset;
       realScrollOffset = offset;
-      cachedSizeStart = scrollTarget ? 0 : 200;
-      cachedSizeEnd = 200;
       const fast = sectionMap.size === 0 && !scrollTarget && lastScrollTimestamp > 0 && elapsed > 0 && Math.abs(delta / elapsed) > 15 && offset > 1 && offset < element.scrollHeight - size - 1;
       if (fast) {
-        if (delta > 0)
-          cachedSizeStart = 0;
-        else
-          cachedSizeEnd = 0;
         scrollOffset += Math.sign(delta) * Math.min(Math.abs(delta), 120);
         fastScrollOffset = offset - scrollOffset;
       } else {
@@ -17969,25 +17636,24 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
       if (!scrolling)
         return;
       scrolling = false;
-      if (itemSizeChangedCompensation)
-        scrollToOffset(realScrollOffset + itemSizeChangedCompensation);
-      itemSizeChangedCompensation = 0;
-      sizeChangeAnchorKey = void 0;
       scrollOffset = realScrollOffset;
       fastScrollOffset = 0;
       lastScrollTimestamp = 0;
       updateRenderList();
       scrollTarget = void 0;
-      cachedSizeStart = 200;
-      cachedSizeEnd = 200;
       updateScrollAnchorItem();
     }
     const resizeObserver = new ResizeObserver((entries2) => {
       for (const entry of entries2) {
-        if (entry.target === scrollElement.value)
-          size = entry.contentRect.height;
-        else if (entry.target === headerElement.value)
-          headerSize = entry.borderBoxSize[0].blockSize;
+        if (entry.target === scrollElement.value) {
+          const height = entry.target.clientHeight;
+          if (size > 0 && height !== size) {
+            maintainInitialScrollBottom = false;
+            resetItemSizeChangeCompensation();
+          }
+          size = height;
+        } else if (entry.target === headerElement.value)
+          headerSize = getObservedBorderBoxHeight(entry);
       }
       queueLayout();
     });
@@ -18022,14 +17688,8 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
     });
     __expose({ renderRange, updateList, updateListIds, updateRenderInfo });
     const n9 = withComponentId("34459316", () => createComponent$1(__syscom_1, { onScroll: () => onScroll }, {
-      "refresher": extend$1(() => {
-        const n7 = createSlot(
-          "refresher",
-          null,
-          null,
-          4
-          /* FORWARDED */
-        );
+      "refresher": extend$1((_slotProps, _uniTextMode) => {
+        const n7 = createSlot("refresher", null, null, 4 | (_uniTextMode ? 256 : 0));
         return n7;
       }, {
         _: 1
@@ -18039,7 +17699,7 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
         const n1 = t0$q();
         setInsertionState(n1);
         createSlot("header");
-        const n4 = t1$g();
+        const n4 = t1$f();
         const n2 = child(n4);
         setStaticTemplateRef(n1, headerElement, null, "headerElement");
         setStaticTemplateRef(n2, placeholderElement, null, "placeholderElement");
@@ -18061,10 +17721,95 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
     return n9;
   }
 });
-const _UniMatchMediaElement = class _UniMatchMediaElement extends UniViewElement {
-};
-_UniMatchMediaElement.__uniElement = {};
-let UniMatchMediaElement = _UniMatchMediaElement;
+class UniLoadingElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+function useLoadingStyle(targetElement, bold) {
+  const loadingSize = ref("16px");
+  const loadingBorderWidth = ref("1px");
+  const loadingBorderRadius = ref("8px");
+  let observer = null;
+  const calculateLoadingWidth = (element, bold2) => {
+    const { width, height } = element.getBoundingClientRect();
+    const coefficient = bold2 ? 2 : 1;
+    const minSide = Math.min(width, height);
+    const calculatedWidth = minSide / 16 * coefficient;
+    loadingSize.value = `${minSide}px`;
+    loadingBorderWidth.value = `${calculatedWidth}px`;
+    loadingBorderRadius.value = `${minSide / 2}px`;
+  };
+  const setupObserver = (cb) => {
+    const el = targetElement.value;
+    if (!el)
+      return;
+    observer = new ResizeObserver((entries2) => {
+      cb(el);
+    });
+    observer.observe(el);
+  };
+  onMounted(() => {
+    setupObserver((el) => {
+      calculateLoadingWidth(el, bold.value);
+    });
+    watchEffect(() => {
+      const _bold = bold.value;
+      const el = targetElement.value;
+      if (el !== null) {
+        calculateLoadingWidth(el, _bold);
+      }
+    });
+  });
+  onUnmounted(() => {
+    if (observer) {
+      observer.disconnect();
+    }
+  });
+  return {
+    width: loadingSize,
+    height: loadingSize,
+    borderWidth: loadingBorderWidth
+    // borderRadius: loadingBorderRadius,
+  };
+}
+const t0$p = template('<div uni-loading uni-view data-v-212d40c7 class="default __uni_loading_container__" style="display: flex;"><div uni-view data-v-212d40c7>', 257);
+const _uniLoadingElement = { value: "LOADING" };
+const _sfc_main$p = /* @__PURE__ */ defineVaporComponent({
+  ...{
+    name: "loading",
+    styleIsolation: "app-and-page",
+    // @ts-ignore
+    rootElement: {
+      class: /* @__PURE__ */ initUniElementType(UniLoadingElement, "loading")
+    }
+  },
+  __name: "loading",
+  props: {
+    paused: { type: Boolean, default: false },
+    bold: { type: Boolean, default: false },
+    iosSpinner: { type: Boolean, default: false }
+  },
+  setup(__props) {
+    const props2 = __props;
+    const LoadingRef = ref(null);
+    const loadingStyle = reactive(useLoadingStyle(LoadingRef, computed(() => props2.bold)));
+    const n0 = t0$p();
+    const n1 = child(n0);
+    initUniElement(n0, _uniLoadingElement);
+    setStaticTemplateRef(n0, LoadingRef, null, "LoadingRef");
+    renderEffect(() => {
+      setClassName(n1, props2.paused ? 1 : 0, " __uni-loading__paused", "__uni-loading__ __loading-4-3__");
+      setStyle(n1, loadingStyle);
+    });
+    return n0;
+  }
+});
+class UniMatchMediaElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
 const createLifeCycleHook = (lifecycle, flag = 0) => (hook, target = getCurrentInstance()) => {
   if (isInSSRComponentSetup)
     return;
@@ -18095,9 +17840,9 @@ const onBackPress = /* @__PURE__ */ createLifeCycleHook(
   2
   /* HookFlags.PAGE */
 );
-const t0$p = template("<div uni-match-media uni-view>", 1);
+const t0$o = template("<div uni-match-media uni-view>", 1);
 const _uniMatchMediaElement = { value: "MATCH-MEDIA" };
-const _sfc_main$p = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "match-media",
     // @ts-ignore
@@ -18176,7 +17921,7 @@ const _sfc_main$p = /* @__PURE__ */ defineVaporComponent({
         }
       });
     }
-    const n0 = t0$p();
+    const n0 = t0$o();
     initUniElement(n0, _uniMatchMediaElement);
     setInsertionState(n0);
     createSlot();
@@ -18184,14 +17929,15 @@ const _sfc_main$p = /* @__PURE__ */ defineVaporComponent({
     return n0;
   }
 });
-const _UniNavigatorElement = class _UniNavigatorElement extends UniViewElement {
-};
-_UniNavigatorElement.__uniElement = {};
-let UniNavigatorElement = _UniNavigatorElement;
-const t0$o = template("<span uni-navigator uni-text>", 1);
-const t1$f = template("<div uni-navigator uni-view>", 1);
+class UniNavigatorElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+const t0$n = template("<span uni-navigator uni-text>", 1);
+const t1$e = template("<div uni-navigator uni-view>", 1);
 const _uniNavigatorElement = { value: "NAVIGATOR" };
-const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$n = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "navigator",
     // @ts-ignore
@@ -18261,7 +18007,7 @@ const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
     const n0 = createIf(
       () => isStringSlot,
       () => {
-        const n2 = t0$o();
+        const n2 = t0$n();
         initUniElement(n2, _uniNavigatorElement);
         setInsertionState(n2);
         createSlot(
@@ -18275,7 +18021,7 @@ const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
         return n2;
       },
       () => {
-        const n5 = t1$f();
+        const n5 = t1$e();
         initUniElement(n5, _uniNavigatorElement);
         setInsertionState(n5);
         createSlot();
@@ -18290,15 +18036,16 @@ const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
 });
 class UniVueElement extends HTMLElement {
 }
-const _UniPageContainerElement = class _UniPageContainerElement extends UniVueElement {
-};
-_UniPageContainerElement.__uniElement = {};
-let UniPageContainerElement = _UniPageContainerElement;
-const t0$n = template("<div uni-view class=uni-page-container-overlay>");
-const t1$e = template("<div uni-view>");
+class UniPageContainerElement extends UniVueElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+const t0$m = template("<div uni-view class=uni-page-container-overlay>");
+const t1$d = template("<div uni-view>");
 const MAX_SLIDER_DISTANCE = 100;
 const MIN_SLIDER_VELOCITY = 0.3;
-const _sfc_main$n = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$m = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "page-container",
     rootElement: {
@@ -18318,7 +18065,6 @@ const _sfc_main$n = /* @__PURE__ */ defineVaporComponent({
     closeOnSlideDown: { type: Boolean, default: false }
   },
   emits: ["beforeenter", "enter", "afterenter", "beforeleave", "leave", "afterleave", "clickoverlay"],
-  __multiRoot: true,
   setup(__props, { emit: __emit }) {
     const props2 = __props;
     const emits2 = __emit;
@@ -18616,7 +18362,7 @@ const _sfc_main$n = /* @__PURE__ */ defineVaporComponent({
       clearTransitionTimer();
     });
     const n0 = createIf(() => __props.overlay && unref(showPageContainer), () => {
-      const n2 = t0$n();
+      const n2 = t0$m();
       on$1(n2, "click", onClickOverlay);
       on$1(n2, "touchmove", withModifiers(() => {
       }, ["prevent", "stop"]));
@@ -18624,7 +18370,7 @@ const _sfc_main$n = /* @__PURE__ */ defineVaporComponent({
       return n2;
     });
     const n3 = createIf(() => unref(showPageContainer), () => {
-      const n6 = t1$e();
+      const n6 = t1$d();
       renderEffect(() => {
         setClass(n6, ["uni-page-container-popup", unref(popupClasses)]);
         setStyle(n6, [unref(innerStyleMap), __props.customStyle]);
@@ -18640,7 +18386,7 @@ const _sfc_main$n = /* @__PURE__ */ defineVaporComponent({
     return [n0, n3];
   }
 });
-const _UniPickerElement = class _UniPickerElement extends UniViewElement {
+class UniPickerElement extends UniViewElement {
   constructor() {
     super(...arguments);
     this.tagName = "PICKER";
@@ -18656,17 +18402,18 @@ const _UniPickerElement = class _UniPickerElement extends UniViewElement {
     this._value = val;
     (_a = this.vm) == null ? void 0 : _a.setPickerValue(val);
   }
-};
-_UniPickerElement.__uniElement = { vm: true, init() {
-  Object.defineProperty(this, "_value", { value: "", writable: true, enumerable: true, configurable: true });
-} };
-let UniPickerElement = _UniPickerElement;
-const t0$m = template("<div uni-picker uni-view>", 1);
+  static get __uniElement() {
+    return { vm: true, init() {
+      Object.defineProperty(this, "_value", { value: "", writable: true, enumerable: true, configurable: true });
+    } };
+  }
+}
+const t0$l = template("<div uni-picker uni-view>", 1);
 const _uniPickerElement = { value: "PICKER" };
 const OPEN_LOCK_DURATION = 300;
 const DEFAULT_START_YEAR = 1970;
 const DEFAULT_END_YEAR = 2099;
-const _sfc_main$m = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$l = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "picker",
     // @ts-ignore
@@ -18700,26 +18447,21 @@ const _sfc_main$m = /* @__PURE__ */ defineVaporComponent({
     const multiSelectorChangeEventName = `${baseEventName}_multiSelector_change`;
     const timeChangeEventName = `${baseEventName}_time_change`;
     const columnChangeEventName = `${baseEventName}_column_change`;
-    class UniCustomEvent3 {
-      constructor(type, options) {
-        this.detail = options.detail;
-      }
-    }
-    class UniPickerCancelEvent extends UniCustomEvent3 {
+    class UniPickerCancelEvent extends UniCustomEvent$1 {
       constructor() {
         super("cancel", {
           detail: {}
         });
       }
     }
-    class UniPickerChangeEvent extends UniCustomEvent3 {
+    class UniPickerChangeEvent extends UniCustomEvent$1 {
       constructor(value) {
         super("change", {
           detail: { value }
         });
       }
     }
-    class UniPickerColumnChangeEvent extends UniCustomEvent3 {
+    class UniPickerColumnChangeEvent extends UniCustomEvent$1 {
       constructor(column, value) {
         super("columnchange", {
           detail: { value, column }
@@ -18980,7 +18722,7 @@ const _sfc_main$m = /* @__PURE__ */ defineVaporComponent({
         innerValue.value = value;
       }
     });
-    const n0 = t0$m();
+    const n0 = t0$l();
     initUniElement(n0, _uniPickerElement);
     setInsertionState(n0);
     createSlot();
@@ -18988,13 +18730,935 @@ const _sfc_main$m = /* @__PURE__ */ defineVaporComponent({
     return n0;
   }
 });
-const _UniPickerViewElement = class _UniPickerViewElement extends UniViewElement {
+const POPUP_WIDTH = 300;
+const POPUP_EDGE = 6;
+function getPickerPopupStyle(popover, windowWidth, windowHeight, contentHeight) {
+  const availableWidth = Math.max(0, windowWidth - POPUP_EDGE * 2);
+  const availableHeight = Math.max(0, windowHeight - POPUP_EDGE * 2);
+  const width = Math.min(POPUP_WIDTH, availableWidth);
+  let height = Math.min(Math.max(0, contentHeight), availableHeight);
+  let left = (windowWidth - width) / 2;
+  let top = (windowHeight - height) / 2;
+  if (popover != null) {
+    left = Math.max(POPUP_EDGE, Math.min(windowWidth - width - POPUP_EDGE, popover.left));
+    const spaceAbove = Math.max(0, popover.top - POPUP_EDGE * 2);
+    const spaceBelow = Math.max(0, windowHeight - popover.top - popover.height - POPUP_EDGE * 2);
+    const above = spaceBelow < height && spaceAbove > spaceBelow;
+    height = Math.min(height, above ? spaceAbove : spaceBelow);
+    top = above ? popover.top - height - POPUP_EDGE : popover.top + popover.height + POPUP_EDGE;
+    top = Math.max(POPUP_EDGE, Math.min(windowHeight - height - POPUP_EDGE, top));
+  }
+  return {
+    content: {
+      left: `${left}px`,
+      top: `${top}px`,
+      right: "auto",
+      bottom: "auto",
+      width: `${width}px`,
+      height: `${height}px`
+    }
+  };
+}
+const t0$k = template("<span uni-text data-v-212d40c7> ");
+const t1$c = template("<div uni-view data-v-212d40c7><span uni-text data-v-212d40c7> </span><span uni-text data-v-212d40c7 class=uni-picker__header-btn-ok> </div>");
+const t2$6 = template("<div uni-view data-v-212d40c7 class=uni-picker__view>");
+const t3$3 = template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7></div><div uni-view data-v-212d40c7>", 1);
+const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
+  __name: "picker",
+  setup(__props) {
+    const show = ref(false);
+    const readyEventName = ref("");
+    const optionsEventName = ref("");
+    const cancelEventName = ref("");
+    const selectorChangeEventName = ref("");
+    const multiSelectorChangeEventName = ref("");
+    const timeChangeEventName = ref("");
+    const columnChangeEventName = ref("");
+    const mode = ref("selector");
+    const range = ref([]);
+    const rangeKey = ref("");
+    const value = ref([]);
+    const eventValue = ref([]);
+    const prevMultiValue = ref([]);
+    const selected = reactive({
+      year: (/* @__PURE__ */ new Date()).getFullYear(),
+      month: (/* @__PURE__ */ new Date()).getMonth() + 1,
+      day: (/* @__PURE__ */ new Date()).getDate()
+    });
+    const years = ref([]);
+    const months = ref(Array.from({ length: 12 }, (_, i) => i + 1));
+    const days = ref([]);
+    const hours = ref([]);
+    const minutes = ref([]);
+    const fields = ref("day");
+    const start = ref([]);
+    const end = ref([]);
+    const yearRange = ref([]);
+    const monthRange = ref([]);
+    const dayRange = ref([]);
+    const timer = ref(0);
+    const theme = ref("light");
+    const maskTopStyle = ref("background-image: linear-gradient(to bottom, rgba(255,255,255,1), rgba(255, 255, 255, 0));");
+    const maskBottomStyle = ref("background-image: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255, 255, 255, 1));");
+    const i18nText = {
+      "en": {
+        "cancel": "Cancel",
+        "confirm": "OK",
+        "year": "",
+        "month": "",
+        "day": "",
+        "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"]
+      },
+      "es": {
+        "cancel": "Cancelar",
+        "confirm": "Aceptar",
+        "year": "",
+        "month": "",
+        "day": "",
+        "months": ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
+      },
+      "fr": {
+        "cancel": "Annuler",
+        "confirm": "Valider",
+        "year": "",
+        "month": "",
+        "day": "",
+        "months": ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Aoû", "Sep", "Oct", "Nov", "Déc"]
+      },
+      "zh-Hans": {
+        "cancel": "取消",
+        "confirm": "确定",
+        "year": "年",
+        "month": "月",
+        "day": "日",
+        "months": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+      },
+      "zh-Hant": {
+        "cancel": "取消",
+        "confirm": "確定",
+        "year": "年",
+        "month": "月",
+        "day": "日",
+        "months": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+      }
+    };
+    const language = ref("zh-Hans");
+    const instance = getCurrentInstance();
+    const popover = ref(null);
+    const selectorType = ref("select");
+    const windowWidth = ref(0);
+    const windowHeight = ref(0);
+    const containerRef = ref(null);
+    const selectRef = ref(null);
+    let layoutFrame = null;
+    let closing = false;
+    const isDesktop = computed(() => windowWidth.value >= 500 && windowHeight.value >= 500);
+    const isSelect = computed(() => isDesktop.value && mode.value == "selector" && selectorType.value == "select");
+    const popupStyle = computed(() => {
+      if (!isDesktop.value)
+        return { content: {} };
+      const contentHeight = isSelect.value ? Math.min(300, range.value.length * 34 + 12) : 300;
+      return getPickerPopupStyle(popover.value, windowWidth.value, windowHeight.value, contentHeight);
+    });
+    const updateLayout = () => {
+      windowWidth.value = window.innerWidth;
+      windowHeight.value = window.innerHeight;
+      uni.$emit(`${optionsEventName.value}_layout`);
+    };
+    const scheduleLayout = () => {
+      if (layoutFrame != null)
+        return;
+      layoutFrame = window.requestAnimationFrame(() => {
+        layoutFrame = null;
+        updateLayout();
+      });
+    };
+    const handleScroll = (event) => {
+      var _a;
+      if (event.target instanceof Node && ((_a = containerRef.value) == null ? void 0 : _a.contains(event.target)))
+        return;
+      scheduleLayout();
+    };
+    const selectItem = (index2) => {
+      eventValue.value = [index2];
+      confirm();
+    };
+    watch(isSelect, (select) => {
+      if (!select)
+        value.value = eventValue.value.slice();
+    });
+    watch(() => [isSelect.value, eventValue.value[0], range.value.length, show.value], () => {
+      if (isSelect.value && show.value) {
+        nextTick(() => {
+          var _a;
+          return (_a = selectRef.value) == null ? void 0 : _a.scrollTo(0, Math.max(0, eventValue.value[0] ?? 0) * 34);
+        });
+      }
+    });
+    const selectedDate = computed(() => {
+      const { year, month, day } = selected;
+      switch (fields.value) {
+        case "year":
+          return `${year}`;
+        case "month":
+          return `${year}-${formatSingle(month)}`;
+        case "day":
+          return `${year}-${formatSingle(month)}-${formatSingle(day)}`;
+        default:
+          return `${year}-${formatSingle(month)}-${formatSingle(day)}`;
+      }
+    });
+    const indicatorStyle = computed(() => {
+      const color = theme.value == "dark" ? "rgba(255,255,255,0.05)" : "#F5F5F5";
+      return `height:50px;background:rgba(255,255,255,0);border-top:1px ${color} solid;border-bottom:1px ${color} solid;`;
+    });
+    const cancelText = computed(() => {
+      return i18nHandle("cancel", "取消");
+    });
+    const confirmText = computed(() => {
+      return i18nHandle("confirm", "确定");
+    });
+    const yearText = computed(() => {
+      return i18nHandle("year", "年");
+    });
+    const monthText = computed(() => {
+      return i18nHandle("month", "月");
+    });
+    const dayText = computed(() => {
+      return i18nHandle("day", "日");
+    });
+    const monthsText = computed(() => {
+      let monthsList = months.value;
+      let i18months = i18nHandle("months", i18nText["zh-Hans"]["months"]);
+      let arr = [];
+      monthsList.forEach((v2) => {
+        let index2 = v2 - 1;
+        arr.push(i18months[index2].toString().padStart(2, "0"));
+      });
+      return arr;
+    });
+    const switchTheme = (themeValue) => {
+      if (themeValue == "light") {
+        maskTopStyle.value = "background-image: linear-gradient(to bottom, rgba(255,255,255,1), rgba(255, 255, 255, 0));";
+        maskBottomStyle.value = "background-image: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255, 255, 255, 1));";
+      } else {
+        maskTopStyle.value = "background-image: linear-gradient(to bottom, rgba(35, 35, 35, 1), rgba(35, 35, 35, 0));";
+        maskBottomStyle.value = "background-image: linear-gradient(to bottom, rgba(35, 35, 35, 0), rgba(35, 35, 35, 1));";
+      }
+    };
+    const confirm = () => {
+      if (closing)
+        return;
+      const val = eventValue.value;
+      const modeValue = mode.value;
+      switch (modeValue) {
+        case "selector":
+          uni.$emit(selectorChangeEventName.value, val[0]);
+          break;
+        case "multiSelector":
+          uni.$emit(multiSelectorChangeEventName.value, val);
+          break;
+        case "time":
+          const h = hours.value[val[0]];
+          const m = minutes.value[val[1]];
+          uni.$emit(timeChangeEventName.value, `${h}:${m}`);
+          break;
+        case "date":
+          uni.$emit(timeChangeEventName.value, selectedDate.value);
+          break;
+      }
+      closeDialog();
+    };
+    const close = () => {
+      if (closing)
+        return;
+      uni.$emit(cancelEventName.value);
+      closeDialog();
+    };
+    const closeDialog = () => {
+      closing = true;
+      show.value = false;
+      clearTimeout(timer.value);
+      timer.value = setTimeout(() => {
+        var _a;
+        const dialogPages = (_a = instance == null ? void 0 : instance.proxy) == null ? void 0 : _a.$page;
+        uni.closeDialogPage({
+          dialogPage: dialogPages
+        });
+      }, 250);
+    };
+    const handleChange = (e2) => {
+      const val = e2.detail.value;
+      if (mode.value == "date") {
+        let yIdx = val[0];
+        let mIdx = val[1] ?? 0;
+        let dIdx = val[2] ?? 0;
+        yIdx = Math.max(yearRange.value[0], Math.min(yearRange.value[1], yIdx));
+        const currentYear = years.value[yIdx];
+        let sy = parseInt(start.value[0]);
+        let sm = parseInt(start.value[1]);
+        let ey = parseInt(end.value[0]);
+        let em = parseInt(end.value[1]);
+        if (currentYear == sy || currentYear == ey) {
+          let newMonths = getMonths(currentYear);
+          if (months.value.length !== newMonths.length) {
+            calculateRanges();
+            const originalMonth = months.value[mIdx];
+            mIdx = newMonths.findIndex((month) => month === originalMonth);
+            mIdx = Math.max(0, mIdx);
+            months.value = newMonths;
+          }
+        } else {
+          if (months.value.length != 12) {
+            const nowMonth = months.value[mIdx];
+            months.value = getMonths(currentYear);
+            calculateRanges();
+            mIdx = nowMonth - 1;
+          }
+        }
+        mIdx = Math.max(0, Math.min(mIdx, months.value.length - 1));
+        const monthsValue = months.value[mIdx];
+        if (currentYear == sy && monthsValue == sm || currentYear == ey && monthsValue == em) {
+          let newDays = getDays(currentYear, monthsValue);
+          if (days.value.length != newDays.length) {
+            calculateRanges();
+            let dayIdx = newDays.length - 1;
+            if (currentYear == sy && monthsValue == sm) {
+              dIdx = Math.max(0, dIdx - dayIdx);
+            }
+            if (currentYear == ey && monthsValue == em) {
+              dIdx = Math.max(0, dayIdx);
+            }
+            days.value = newDays;
+          }
+        } else {
+          const nowDay = days.value[dIdx];
+          days.value = getDays(currentYear, monthsValue);
+          calculateRanges();
+          dIdx = days.value.findIndex((day) => day === nowDay);
+          dIdx = Math.max(0, dIdx);
+        }
+        if (dIdx >= days.value.length) {
+          dIdx = 0;
+        }
+        selected.year = years.value[yIdx];
+        selected.month = months.value[mIdx];
+        selected.day = days.value[dIdx];
+        const indices = fields.value == "year" ? [yIdx] : fields.value == "month" ? [yIdx, mIdx] : [yIdx, mIdx, dIdx];
+        value.value = indices;
+        eventValue.value = indices.slice();
+      } else if (mode.value == "time") {
+        let h_idx = val[0];
+        let m_idx = val[1];
+        let h = parseInt(hours.value[h_idx]);
+        let m = parseInt(minutes.value[m_idx]);
+        let sh = parseInt(start.value[0]);
+        let eh = parseInt(end.value[0]);
+        const adjusted = adjustTime(h, m);
+        h = adjusted.h;
+        m = adjusted.m;
+        const hStr = h.toString().padStart(2, "0");
+        const mStr = m.toString().padStart(2, "0");
+        const newHIdx = hours.value.findIndex((e22) => e22 == hStr);
+        let newMIdx = minutes.value.findIndex((e22) => e22 == mStr);
+        if (h == sh || h == eh) {
+          const newMinutes = getMinutes(h);
+          if (minutes.value.length !== newMinutes.length) {
+            const originalMinute = minutes.value[newMIdx];
+            newMIdx = newMinutes.findIndex((m2) => m2 === originalMinute);
+            newMIdx = Math.max(0, newMIdx);
+            minutes.value = newMinutes;
+          }
+        } else {
+          if (minutes.value.length != 60) {
+            const nowMinutes = minutes.value[newMIdx];
+            minutes.value = getMinutes(h);
+            newMIdx = parseInt(nowMinutes);
+          }
+        }
+        const indices = [newHIdx, newMIdx];
+        value.value = indices;
+        eventValue.value = indices.slice();
+      } else if (mode.value == "multiSelector") {
+        const newValue = val;
+        const oldValue = prevMultiValue.value;
+        newValue.forEach((v2, column) => {
+          if (oldValue[column] !== v2) {
+            uni.$emit(columnChangeEventName.value, column, v2);
+          }
+        });
+        prevMultiValue.value = [...newValue];
+        eventValue.value = [...newValue];
+      } else {
+        eventValue.value = val;
+      }
+    };
+    const calculateRanges = () => {
+      const startYear = parseInt(start.value[0]);
+      const endYear = parseInt(end.value[0]);
+      yearRange.value = [
+        years.value.findIndex((y) => y >= startYear),
+        years.value.findIndex((y) => y >= endYear)
+      ];
+      const startMonth = parseInt(start.value[1]);
+      const endMonth = parseInt(end.value[1]);
+      monthRange.value = [startMonth - 1, endMonth - 1];
+      const startDay = parseInt(start.value[2]);
+      const endDay = parseInt(end.value[2]);
+      dayRange.value = [startDay - 1, endDay - 1];
+    };
+    const getYears = () => {
+      const startYear = parseInt(start.value[0] || "1970");
+      const endYear = parseInt(end.value[0] || "2099");
+      return Array.from({ length: endYear - startYear + 1 }, (_, i) => startYear + i);
+    };
+    const getMonths = (year) => {
+      let startMonth = 1;
+      let endMonth = 12;
+      if (year == parseInt(start.value[0])) {
+        startMonth = parseInt(start.value[1]) ?? 1;
+      }
+      if (year == parseInt(end.value[0])) {
+        endMonth = parseInt(end.value[1]) ?? 12;
+      }
+      return Array.from({ length: endMonth - startMonth + 1 }, (_, i) => startMonth + i);
+    };
+    const getDays = (currentYear, currentMonth) => {
+      let startDay = 1;
+      let endDay = new Date(currentYear, currentMonth, 0).getDate();
+      if (currentYear == parseInt(start.value[0]) && currentMonth == parseInt(start.value[1])) {
+        startDay = parseInt(start.value[2]) || 1;
+      }
+      if (currentYear == parseInt(end.value[0]) && currentMonth == parseInt(end.value[1])) {
+        endDay = Math.min(endDay, parseInt(end.value[2]) || endDay);
+      }
+      return Array.from({ length: endDay - startDay + 1 }, (_, i) => startDay + i);
+    };
+    const updateDateColumns = () => {
+      years.value = getYears();
+      months.value = getMonths(selected.year);
+      days.value = getDays(selected.year, selected.month);
+    };
+    const getHours = () => {
+      const sH = parseInt(start.value[0] || "1");
+      const eH = parseInt(end.value[0] || "12");
+      return Array.from({ length: eH - sH + 1 }, (_, i) => String(sH + i).padStart(2, "0"));
+    };
+    const getMinutes = (hour) => {
+      let startMinute = 0;
+      let endMinute = 59;
+      if (hour == parseInt(start.value[0])) {
+        startMinute = parseInt(start.value[1]) ?? 1;
+      }
+      if (hour == parseInt(end.value[0])) {
+        endMinute = parseInt(end.value[1]) ?? 12;
+      }
+      return Array.from({ length: endMinute - startMinute + 1 }, (_, i) => String(startMinute + i).padStart(2, "0"));
+    };
+    const updateTimeColumns = (hour) => {
+      hours.value = getHours();
+      let minuteHour = hour;
+      if (minuteHour == null || isNaN(minuteHour)) {
+        minuteHour = parseInt(hours.value[0] || "00");
+      }
+      minutes.value = getMinutes(minuteHour);
+    };
+    const adjustTime = (h, m) => {
+      var _a, _b;
+      if (!((_a = start.value) == null ? void 0 : _a.length) || !((_b = end.value) == null ? void 0 : _b.length))
+        return { h, m };
+      const startHour = parseInt(start.value[0]);
+      const startMinute = parseInt(start.value[1]);
+      const endHour = parseInt(end.value[0]);
+      const endMinute = parseInt(end.value[1]);
+      const current = h * 60 + m;
+      const startTotal = startHour * 60 + startMinute;
+      const endTotal = endHour * 60 + endMinute;
+      if (current < startTotal) {
+        return { h: startHour, m: startMinute };
+      } else if (current > endTotal) {
+        return { h: endHour, m: endMinute };
+      } else {
+        if (h == startHour && m < startMinute)
+          return { h, m: startMinute };
+        if (h == endHour && m > endMinute)
+          return { h, m: endMinute };
+        return { h, m };
+      }
+    };
+    const initTimeValue = (timeValue) => {
+      let h = parseInt(timeValue[0]);
+      let m = parseInt(timeValue[1]);
+      const adjusted = adjustTime(h, m);
+      const hStr = adjusted.h.toString().padStart(2, "0");
+      const mStr = adjusted.m.toString().padStart(2, "0");
+      return [
+        hours.value.findIndex((e2) => e2 == hStr),
+        minutes.value.findIndex((e2) => e2 == mStr)
+      ];
+    };
+    const formatSingle = (num) => {
+      return num.toString().padStart(2, "0");
+    };
+    const i18nHandle = (key, defaultVal) => {
+      if (language.value.startsWith("en")) {
+        return i18nText["en"][key];
+      }
+      if (language.value.startsWith("es")) {
+        return i18nText["es"][key];
+      }
+      if (language.value.startsWith("fr")) {
+        return i18nText["fr"][key];
+      }
+      if (language.value.startsWith("zh-Hans")) {
+        return i18nText["zh-Hans"][key];
+      }
+      if (language.value.startsWith("zh-Hant")) {
+        return i18nText["zh-Hant"][key];
+      }
+      return defaultVal;
+    };
+    const initLanguageAndTheme = () => {
+      const appBaseInfo = uni.getAppBaseInfo();
+      language.value = uni.getLocale();
+      theme.value = appBaseInfo.hostTheme == "dark" ? "dark" : "light";
+    };
+    onLoad((options) => {
+      readyEventName.value = options["readyEventName"];
+      optionsEventName.value = options["optionsEventName"];
+      cancelEventName.value = options["cancelEventName"];
+      selectorChangeEventName.value = options["selectorChangeEventName"];
+      multiSelectorChangeEventName.value = options["multiSelectorChangeEventName"];
+      timeChangeEventName.value = options["timeChangeEventName"];
+      columnChangeEventName.value = options["columnChangeEventName"];
+      uni.$on(optionsEventName.value, (data) => {
+        if (data["layoutOnly"] == true) {
+          popover.value = data["popover"];
+          return;
+        }
+        if (data["selectorType"] != null) {
+          selectorType.value = data["selectorType"];
+          popover.value = data["popover"];
+        }
+        if (data["mode"] != null) {
+          mode.value = data["mode"];
+        }
+        if (data["range"] != null) {
+          range.value = data["range"];
+        }
+        if (data["rangeKey"] != null) {
+          rangeKey.value = data["rangeKey"];
+        }
+        if (data["selectorValue"] != null) {
+          value.value = [data["selectorValue"]];
+        }
+        if (data["multiSelectorValue"] != null) {
+          value.value.length = 0;
+          const multiSelectorValue = data["multiSelectorValue"];
+          const len = range.value.length;
+          let arr = Array.from({ length: len }, () => 0);
+          arr.forEach((_, index2) => {
+            let val = multiSelectorValue[index2] ?? 0;
+            value.value.push(val);
+          });
+          prevMultiValue.value = value.value.slice();
+        }
+        if (data["timeValue"] != null) {
+          const timeVal = data["timeValue"];
+          start.value = data["start"];
+          end.value = data["end"];
+          const timeHour = parseInt(timeVal[0]);
+          const timeMinute = parseInt(timeVal[1]);
+          const adjusted = adjustTime(timeHour, timeMinute);
+          updateTimeColumns(adjusted.h);
+          value.value = initTimeValue(timeVal);
+        }
+        if (data["dateValue"] != null) {
+          const dateValue = data["dateValue"];
+          const year = dateValue[0];
+          const month = dateValue[1];
+          const day = dateValue[2];
+          fields.value = data["fields"];
+          start.value = data["start"] ?? ["1970", "01", "01"];
+          end.value = data["end"] ?? ["2099", "12", "31"];
+          selected.year = parseInt(year) ?? (/* @__PURE__ */ new Date()).getFullYear();
+          selected.month = parseInt(month) ?? 1;
+          selected.day = parseInt(day) ?? 1;
+          selected.year = Math.max(
+            parseInt(start.value[0]),
+            Math.min(parseInt(end.value[0]), selected.year)
+          );
+          selected.month = Math.max(1, Math.min(12, selected.month));
+          selected.day = Math.max(1, Math.min(
+            new Date(selected.year, selected.month, 0).getDate(),
+            selected.day
+          ));
+          updateDateColumns();
+          const yIdx = years.value.findIndex((y) => y == selected.year);
+          const mIdx = months.value.findIndex((m) => m == selected.month);
+          const dIdx = days.value.findIndex((d) => d == selected.day);
+          switch (fields.value) {
+            case "year":
+              value.value = [yIdx];
+              break;
+            case "month":
+              value.value = [yIdx, mIdx];
+              break;
+            case "day":
+              value.value = [yIdx, mIdx, dIdx];
+              break;
+          }
+        }
+        eventValue.value = value.value;
+        calculateRanges();
+      });
+      updateLayout();
+      window.addEventListener("resize", scheduleLayout);
+      document.addEventListener("scroll", handleScroll, true);
+      uni.$emit(readyEventName.value);
+      initLanguageAndTheme();
+      switchTheme(theme.value);
+      uni.onHostThemeChange((res) => {
+        theme.value = res.hostTheme == "dark" ? "dark" : "light";
+        switchTheme(theme.value);
+      });
+    });
+    onReady(() => {
+      show.value = true;
+    });
+    onUnload(() => {
+      window.removeEventListener("resize", scheduleLayout);
+      document.removeEventListener("scroll", handleScroll, true);
+      if (layoutFrame != null) {
+        window.cancelAnimationFrame(layoutFrame);
+        layoutFrame = null;
+      }
+      uni.$off(optionsEventName.value, null);
+      if (timer.value) {
+        clearTimeout(timer.value);
+      }
+    });
+    initUniPageHooks();
+    const _component_scroll_view = __syscom_1;
+    const _component_picker_view_column = _sfc_main$i;
+    const _component_picker_view = _sfc_main$j;
+    const n56 = t3$3();
+    const n0 = child(n56);
+    const n55 = next(n0);
+    on$1(n0, "click", close);
+    renderEffect(() => {
+      const _theme = unref(theme);
+      const _isDesktop = unref(isDesktop);
+      const _show = unref(show);
+      setClass(n56, ["uni-picker__container", ["uni-picker-theme--" + _theme, { "uni-picker__container--desktop": _isDesktop }]]);
+      setClassName(n0, _show ? 1 : 0, " picker__ani-show", "uni-picker__mask");
+      setClass(n55, ["uni-picker__inner-box", [_show ? "picker__ani-box-show" : "", "inner-box--" + _theme, { "uni-picker__inner-box--desktop": _isDesktop }]]);
+      setStyle(n55, unref(popupStyle).content);
+    });
+    setInsertionState(n55);
+    createIf(
+      () => unref(isSelect),
+      () => {
+        const n6 = withComponentId("3e320992", () => createComponentWithFallback(_component_scroll_view, {
+          class: "uni-picker__select",
+          direction: "vertical",
+          "show-scrollbar": true
+        }, extend$1(() => {
+          const n3 = createFor(
+            () => unref(range),
+            (_for_item0, _for_key0) => {
+              const n5 = t0$k();
+              const x5 = txt(n5);
+              on$1(n5, "click", () => selectItem(_for_key0.value));
+              renderEffect(() => {
+                const _rangeKey = unref(rangeKey);
+                const _item = _for_item0.value;
+                setClassName(n5, unref(eventValue)[0] == _for_key0.value ? 1 : 0, " uni-picker__select-item--selected", "uni-picker__select-item");
+                setText(x5, normalizeUniText(toDisplayString(_rangeKey ? _item[_rangeKey] : _item)));
+              });
+              return n5;
+            },
+            (item, selectorIdx) => selectorIdx,
+            40
+            /* IS_SINGLE_NODE, SLOT_ROOT */
+          );
+          return n3;
+        }, {
+          _: 1
+          /* NON_STABLE */
+        })));
+        setStaticTemplateRef(n6, selectRef, null, "selectRef");
+        return n6;
+      },
+      () => {
+        const n10 = t1$c();
+        const n8 = child(n10);
+        const n9 = next(n8);
+        const n54 = t2$6();
+        const x8 = txt(n8);
+        on$1(n8, "click", close);
+        const x9 = txt(n9);
+        on$1(n9, "click", confirm);
+        on$1(n10, "click", withModifiers(() => {
+        }, ["stop"]));
+        renderEffect(() => {
+          const _theme = unref(theme);
+          setClass(n10, ["uni-picker__header-btn", ["header-btn--" + _theme]]);
+          setClass(n8, ["uni-picker__header-btn-cancel", ["header-btn-cannel--" + _theme]]);
+          setText(x8, normalizeUniText(toDisplayString(unref(cancelText))));
+          setText(x9, normalizeUniText(toDisplayString(unref(confirmText))));
+        });
+        setInsertionState(n54);
+        withComponentId("3bf70f00", () => createComponentWithFallback(_component_picker_view, {
+          style: { "flex": "1" },
+          onChange: () => handleChange,
+          "mask-top-style": () => unref(maskTopStyle),
+          "mask-bottom-style": () => unref(maskBottomStyle),
+          indicatorStyle: () => unref(indicatorStyle),
+          value: () => unref(value)
+        }, extend$1(() => {
+          const n11 = createIf(
+            () => unref(mode) == "selector",
+            () => {
+              const n16 = withComponentId("3bf716bc", () => createComponentWithFallback(_component_picker_view_column, null, extend$1(() => {
+                const n13 = createFor(
+                  () => unref(range),
+                  (_for_item0, _for_key0) => {
+                    const n15 = t0$k();
+                    const x15 = txt(n15);
+                    renderEffect(() => {
+                      const _rangeKey = unref(rangeKey);
+                      const _item = _for_item0.value;
+                      setClass(n15, ["uni-picker__view-item", ["view-item--" + unref(theme)]]);
+                      setText(x15, normalizeUniText(toDisplayString(_rangeKey ? _item[_rangeKey] : _item)));
+                    });
+                    return n15;
+                  },
+                  (item, selectorIdx) => selectorIdx,
+                  40
+                  /* IS_SINGLE_NODE, SLOT_ROOT */
+                );
+                return n13;
+              }, {
+                _: 1
+                /* NON_STABLE */
+              })));
+              return n16;
+            },
+            null,
+            129
+            /* TRUE_SINGLE_ROOT, SLOT_ROOT */
+          );
+          const n17 = createIf(
+            () => unref(mode) == "multiSelector",
+            () => {
+              const n19 = createFor(
+                () => unref(range),
+                (_for_item0, _for_key0) => {
+                  const n24 = withComponentId("3bf725c5-" + _for_key0.value, () => createComponentWithFallback(_component_picker_view_column, null, extend$1(() => {
+                    const n21 = createFor(
+                      () => _for_item0.value,
+                      (_for_item1, _for_key1) => {
+                        const n23 = t0$k();
+                        const x23 = txt(n23);
+                        renderEffect(() => {
+                          const _rangeKey = unref(rangeKey);
+                          const _column = _for_item1.value;
+                          setClass(n23, ["uni-picker__view-item", ["view-item--" + unref(theme)]]);
+                          setText(x23, normalizeUniText(toDisplayString(_rangeKey ? _column[_rangeKey] : _column)));
+                        });
+                        return n23;
+                      },
+                      (column, colIdx) => colIdx,
+                      40
+                      /* IS_SINGLE_NODE, SLOT_ROOT */
+                    );
+                    return n21;
+                  }, {
+                    _: 1
+                    /* NON_STABLE */
+                  })));
+                  return n24;
+                },
+                (item, multiIdx) => multiIdx,
+                34
+                /* IS_COMPONENT, SLOT_ROOT */
+              );
+              return n19;
+            },
+            null,
+            129
+            /* TRUE_SINGLE_ROOT, SLOT_ROOT */
+          );
+          const n25 = createIf(
+            () => unref(mode) == "time",
+            () => {
+              const n30 = withComponentId("3bf782ff", () => createComponentWithFallback(_component_picker_view_column, null, extend$1(() => {
+                const n27 = createFor(
+                  () => unref(hours),
+                  (_for_item0, _for_key0) => {
+                    const n29 = t0$k();
+                    const x29 = txt(n29);
+                    renderEffect(() => {
+                      setClass(n29, ["uni-picker__view-item", ["view-item--" + unref(theme)]]);
+                      setText(x29, normalizeUniText(toDisplayString(_for_item0.value)));
+                    });
+                    return n29;
+                  },
+                  (h, hIdx) => h,
+                  40
+                  /* IS_SINGLE_NODE, SLOT_ROOT */
+                );
+                return n27;
+              }, {
+                _: 1
+                /* NON_STABLE */
+              })));
+              const n34 = withComponentId("3bf78a48", () => createComponentWithFallback(_component_picker_view_column, null, extend$1(() => {
+                const n31 = createFor(
+                  () => unref(minutes),
+                  (_for_item0, _for_key0) => {
+                    const n33 = t0$k();
+                    const x33 = txt(n33);
+                    renderEffect(() => {
+                      setClass(n33, ["uni-picker__view-item", ["view-item--" + unref(theme)]]);
+                      setText(x33, normalizeUniText(toDisplayString(_for_item0.value)));
+                    });
+                    return n33;
+                  },
+                  (m, mIdx) => m,
+                  40
+                  /* IS_SINGLE_NODE, SLOT_ROOT */
+                );
+                return n31;
+              }, {
+                _: 1
+                /* NON_STABLE */
+              })));
+              return [n30, n34];
+            },
+            null,
+            130
+            /* TRUE_MULTI_ROOT, SLOT_ROOT */
+          );
+          const n35 = createIf(
+            () => unref(mode) == "date",
+            () => {
+              const n40 = withComponentId("3bf7925d", () => createComponentWithFallback(_component_picker_view_column, null, extend$1(() => {
+                const n37 = createFor(
+                  () => unref(years),
+                  (_for_item0) => {
+                    const n39 = t0$k();
+                    const x39 = txt(n39);
+                    renderEffect(() => {
+                      setClass(n39, ["uni-picker__view-item", ["view-item--" + unref(theme)]]);
+                      setText(x39, normalizeUniText(toDisplayString(_for_item0.value) + toDisplayString(unref(yearText))));
+                    });
+                    return n39;
+                  },
+                  (year) => year,
+                  40
+                  /* IS_SINGLE_NODE, SLOT_ROOT */
+                );
+                return n37;
+              }, {
+                _: 1
+                /* NON_STABLE */
+              })));
+              const n41 = createIf(() => unref(fields) != "year", () => {
+                const n46 = withComponentId("3bf799c9", () => createComponentWithFallback(_component_picker_view_column, null, extend$1(() => {
+                  const n43 = createFor(
+                    () => unref(monthsText),
+                    (_for_item0) => {
+                      const n45 = t0$k();
+                      const x45 = txt(n45);
+                      renderEffect(() => {
+                        setClass(n45, ["uni-picker__view-item", ["view-item--" + unref(theme)]]);
+                        setText(x45, normalizeUniText(toDisplayString(formatSingle(_for_item0.value)) + toDisplayString(unref(monthText))));
+                      });
+                      return n45;
+                    },
+                    (month) => month,
+                    40
+                    /* IS_SINGLE_NODE, SLOT_ROOT */
+                  );
+                  return n43;
+                }, {
+                  _: 1
+                  /* NON_STABLE */
+                })));
+                return n46;
+              });
+              const n47 = createIf(() => unref(fields) == "day", () => {
+                const n52 = withComponentId("3bf7f342", () => createComponentWithFallback(_component_picker_view_column, null, extend$1(() => {
+                  const n49 = createFor(
+                    () => unref(days),
+                    (_for_item0) => {
+                      const n51 = t0$k();
+                      const x51 = txt(n51);
+                      renderEffect(() => {
+                        setClass(n51, ["uni-picker__view-item", ["view-item--" + unref(theme)]]);
+                        setText(x51, normalizeUniText(toDisplayString(formatSingle(_for_item0.value)) + toDisplayString(unref(dayText))));
+                      });
+                      return n51;
+                    },
+                    (day) => day,
+                    40
+                    /* IS_SINGLE_NODE, SLOT_ROOT */
+                  );
+                  return n49;
+                }, {
+                  _: 1
+                  /* NON_STABLE */
+                })));
+                return n52;
+              });
+              return [n40, n41, n47];
+            },
+            null,
+            130
+            /* TRUE_MULTI_ROOT, SLOT_ROOT */
+          );
+          return [n11, n17, n25, n35];
+        }, {
+          _: 1
+          /* NON_STABLE */
+        })));
+        return [n10, n54];
+      },
+      265
+      /* TRUE_SINGLE_ROOT, FALSE_MULTI_ROOT, KEYED_INDEX_0 */
+    );
+    setStaticTemplateRef(n56, containerRef, null, "containerRef");
+    return n56;
+  }
+});
+const _style_0$8 = "\n.uni-picker__container {\n		flex: 1;\n}\n.uni-picker__mask {\n		flex: 1;\n		background-color: rgba(0, 0, 0, .55);\n		opacity: 0;\n		transition-property: opacity;\n		transition-duration: 0.3s;\n}\n.picker__ani-show {\n		opacity: 1;\n}\n.uni-picker__inner-box {\n		position: absolute;\n		bottom: 0;\n		left: 0;\n		right: 0;\n		height: 300px;\n		transform: translateY(100%);\n		transition-property: transform;\n		transition-duration: 0.2s;\n}\n.picker__ani-box-show {\n		transform: translateY(0%);\n}\n.uni-picker__header-btn {\n		flex-direction: row;\n		justify-content: space-between;\n		border-bottom: 1px #f7f7f7 solid;\n}\n.uni-picker__header-btn-cancel {\n		font-size: 14px;\n		padding: 15px;\n		background-color: transparent;\n}\n.uni-picker__header-btn-ok {\n		font-size: 14px;\n		padding: 15px;\n		color: #007aff;\n}\n.uni-picker__view {\n		position: relative;\n		flex: 1;\n}\n.uni-picker__view-item {\n		width: 100%;\n		text-align: center;\n		height: 50px;\n		line-height: 50px;\n}\n.inner-box--light {\n		background-color: #fff;\n}\n.header-btn-cannel--light {\n		color: #000;\n}\n.inner-box--dark {\n		background-color: #232323;\n}\n.header-btn-cannel--dark {\n		color: rgba(255, 255, 255, .8);\n}\n.view-item--dark {\n		color: rgba(255, 255, 255, .8);\n}\n.header-btn--dark {\n		border-color: rgba(255, 255, 255, .05);\n}\n.uni-picker__mask {\n		/* 建立滚动容器，通过 CSS 阻止遮罩上的滚动传递到背景页面。 */\n		overflow: auto;\n		overscroll-behavior: none;\n		touch-action: none;\n}\n.uni-picker__container--desktop .uni-picker__mask {\n		background-color: transparent;\n}\n.uni-picker__inner-box--desktop {\n		transform: none;\n		opacity: 0;\n		border-radius: 5px;\n		box-shadow: 0 0 20px 5px rgba(0, 0, 0, .3);\n		transition-property: opacity;\n}\n.uni-picker__inner-box--desktop.picker__ani-box-show {\n		transform: none;\n		opacity: 1;\n}\n.uni-picker__inner-box--desktop .uni-picker__header-btn {\n		flex-shrink: 0;\n}\n.uni-picker__inner-box--desktop .uni-picker__view {\n		min-height: 0;\n		overflow: hidden;\n		border-radius: 0 0 5px 5px;\n}\n.uni-picker__select {\n		height: 100%;\n		box-sizing: border-box;\n		padding: 6px 0;\n		border-radius: 5px;\n		overscroll-behavior: contain;\n}\n.uni-picker__select .uni-scroll-view {\n		overscroll-behavior: contain;\n}\n.uni-picker__select-item {\n		flex-shrink: 0;\n		height: 34px;\n		line-height: 34px;\n		padding: 0 10px;\n		text-align: center;\n		color: #555;\n		white-space: nowrap;\n		text-overflow: ellipsis;\n		overflow: hidden;\n		cursor: pointer;\n}\n.uni-picker__select-item:hover {\n		background-color: #f6f6f6;\n}\n.uni-picker-theme--dark .uni-picker__select-item {\n		color: rgba(255, 255, 255, .8);\n}\n.uni-picker-theme--dark .uni-picker__select-item:hover {\n		background-color: rgba(255, 255, 255, .1);\n}\n.uni-picker__select-item.uni-picker__select-item--selected {\n		color: #007aff;\n}\n\n";
+const _export_sfc = (sfc, props2) => {
+  const target = sfc.__vccOpts || sfc;
+  for (const [key, val] of props2) {
+    target[key] = val;
+  }
+  return target;
 };
-_UniPickerViewElement.__uniElement = {};
-let UniPickerViewElement = _UniPickerViewElement;
-const t0$l = template("<div uni-picker-view uni-view class=uni-picker-view>", 1);
+const UniPickerPage = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["styles", [_style_0$8]]]);
+const registerPickerOnce = /* @__PURE__ */ once(() => {
+  registerSystemRoute("uni:picker", UniPickerPage);
+});
+const picker = /* @__PURE__ */ extend({}, _sfc_main$l, {
+  setup: (props2, context) => {
+    registerPickerOnce();
+    return _sfc_main$l.setup(props2, context);
+  }
+});
+class UniPickerViewElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+const t0$j = template("<div uni-picker-view uni-view class=uni-picker-view>", 1);
 const _uniPickerViewElement = { value: "PICKER-VIEW" };
-const _sfc_main$l = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$j = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "picker-view",
     // @ts-ignore
@@ -19005,6 +19669,7 @@ const _sfc_main$l = /* @__PURE__ */ defineVaporComponent({
   },
   __name: "picker-view",
   props: {
+    modelValue: { type: Array },
     indicatorStyle: { default: "", type: String },
     indicatorClass: { default: "", type: null },
     maskClass: { default: "", type: null },
@@ -19013,17 +19678,14 @@ const _sfc_main$l = /* @__PURE__ */ defineVaporComponent({
     name: { default: "", type: String },
     value: { default: () => [], type: Array }
   },
-  emits: ["change"],
+  emits: ["update:modelValue", "update:value", "change"],
   setup(__props, { emit: __emit }) {
     const props2 = __props;
-    class UniCustomEvent3 {
-      constructor(type, detail) {
-        this.detail = detail;
-      }
-    }
-    class UniPickerViewChangeEvent extends UniCustomEvent3 {
+    class UniPickerViewChangeEvent extends UniCustomEvent$1 {
       constructor(value) {
-        super("change", { value });
+        super("change", {
+          detail: { value }
+        });
       }
     }
     const emit2 = __emit;
@@ -19054,14 +19716,23 @@ const _sfc_main$l = /* @__PURE__ */ defineVaporComponent({
       setTimeout(() => {
         for (let i = 0; i < columns.length; i++) {
           const api2 = columns[i];
-          const index2 = indexes[i];
+          const index2 = innerValue.value[i] ?? 0;
           api2.setScrollTop(index2);
         }
       }, 30);
     }
-    watch(() => props2.value, (newValue) => {
+    const valueProp = computed(() => props2.modelValue ?? props2.value);
+    watch(valueProp, (newValue) => {
       syncFromProp(normalizeValue2(newValue));
     }, { deep: true });
+    watch(itemHeight, () => {
+      setTimeout(() => {
+        for (let i = 0; i < columns.length; i++) {
+          const api2 = columns[i];
+          api2.setScrollTop(api2.getIndex());
+        }
+      }, 0);
+    }, { flush: "post" });
     function registerColumn(api2) {
       columns.push(api2);
       const idx = columns.length - 1;
@@ -19073,11 +19744,30 @@ const _sfc_main$l = /* @__PURE__ */ defineVaporComponent({
         columns.splice(i, 1);
       }
     }
-    function onColumnIndexChange(col, index2) {
+    function syncControlledValue() {
+      const value = props2.modelValue;
+      if (value == null)
+        return;
+      const indexes = normalizeValue2(value);
+      if (!sameArrayValues(innerValue.value, indexes))
+        syncFromProp(indexes);
+    }
+    function emitModelValue(indexes) {
+      const controlled = props2.modelValue != null;
+      emit2("update:modelValue", indexes.slice());
+      emit2("update:value", indexes.slice());
+      if (controlled)
+        nextTick(syncControlledValue);
+    }
+    async function onColumnIndexChange(col, index2) {
       const curr = innerValue.value.slice();
       if (curr[col] !== index2) {
         curr[col] = index2;
         innerValue.value = curr;
+        const controlled = props2.modelValue != null;
+        emitModelValue(curr);
+        if (controlled)
+          await nextTick();
         emit2("change", new UniPickerViewChangeEvent(curr));
       }
     }
@@ -19095,13 +19785,17 @@ const _sfc_main$l = /* @__PURE__ */ defineVaporComponent({
     });
     const formCtx = inject(FORM_KEY, null);
     onMounted(() => {
-      const initialValue = props2.value;
+      const initialValue = valueProp.value.slice();
       if (formCtx && props2.name) {
         formCtx.registerField({
           name: props2.name,
           getValue: () => innerValue.value,
           reset: () => {
-            syncFromProp(normalizeValue2(initialValue));
+            const indexes = normalizeValue2(initialValue);
+            const changed = !sameArrayValues(innerValue.value, indexes) || !sameArrayValues(valueProp.value, initialValue);
+            syncFromProp(indexes);
+            if (changed)
+              emitModelValue(initialValue);
           }
         });
       }
@@ -19109,9 +19803,11 @@ const _sfc_main$l = /* @__PURE__ */ defineVaporComponent({
       syncFromProp(normalizeValue2(initialValue));
     });
     onUnmounted(() => {
+      if (formCtx && props2.name)
+        formCtx.unregisterField(props2.name);
       columns.splice(0, columns.length);
     });
-    const n0 = t0$l();
+    const n0 = t0$j();
     initUniElement(n0, _uniPickerViewElement);
     setInsertionState(n0);
     createSlot();
@@ -19119,15 +19815,16 @@ const _sfc_main$l = /* @__PURE__ */ defineVaporComponent({
     return n0;
   }
 });
-const _UniPickerViewColumnElement = class _UniPickerViewColumnElement extends UniViewElement {
-};
-_UniPickerViewColumnElement.__uniElement = {};
-let UniPickerViewColumnElement = _UniPickerViewColumnElement;
-const t0$k = template("<div uni-view>");
-const t1$d = template("<div uni-picker-view-column uni-view class=picker-view-column tabindex=0><!><div uni-view></div><div uni-view></div><div uni-view>", 1);
+class UniPickerViewColumnElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+const t0$i = template("<div uni-view>");
+const t1$b = template("<div uni-picker-view-column uni-view class=picker-view-column tabindex=0><!><div uni-view></div><div uni-view></div><div uni-view>", 1);
 const _uniPickerViewColumnElement = { value: "PICKER-VIEW-COLUMN" };
 const EPSILON = 1;
-const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$i = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "picker-view-column",
     // @ts-ignore
@@ -19268,7 +19965,7 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
         ctx == null ? void 0 : ctx.onColumnIndexChange(columnIndex, targetIndex);
       }
     }
-    const n0 = t1$d();
+    const n0 = t1$b();
     const n7 = child(n0);
     const n4 = next(n7);
     const n5 = next(n4);
@@ -19283,7 +19980,7 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
       onScrollend: () => onScrollEnd,
       onScroll: () => onScroll
     }, () => {
-      const n2 = t0$k();
+      const n2 = t0$i();
       renderEffect(() => {
         const _containerPaddingPx = unref(containerPaddingPx);
         setStyle(n2, { "padding-top": _containerPaddingPx, "padding-bottom": _containerPaddingPx });
@@ -19312,14 +20009,15 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
     return n0;
   }
 });
-const _UniProgressElement = class _UniProgressElement extends UniViewElement {
-};
-_UniProgressElement.__uniElement = {};
-let UniProgressElement = _UniProgressElement;
-const t0$j = template("<span uni-text class=uni-progress-value> ");
-const t1$c = template("<div uni-progress uni-view class=uni-progress><div uni-view class=uni-progress-background><div uni-view class=uni-progress-fill></div></div>", 1);
+class UniProgressElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+const t0$h = template("<span uni-text class=uni-progress-value> ");
+const t1$a = template("<div uni-progress uni-view class=uni-progress><div uni-view class=uni-progress-background><div uni-view class=uni-progress-fill></div></div>", 1);
 const _uniProgressElement = { value: "PROGRESS" };
-const _sfc_main$j = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$h = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "progress",
     // @ts-ignore
@@ -19343,14 +20041,11 @@ const _sfc_main$j = /* @__PURE__ */ defineVaporComponent({
   emits: ["activeend"],
   setup(__props, { emit: __emit }) {
     const props2 = __props;
-    class UniCustomEvent3 {
-      constructor(type, detail) {
-        this.detail = detail;
-      }
-    }
-    class UniProgressActiveendEvent extends UniCustomEvent3 {
+    class UniProgressActiveendEvent extends UniCustomEvent$1 {
       constructor(type, curPercent) {
-        super(type, { curPercent });
+        super(type, {
+          detail: { curPercent }
+        });
       }
     }
     const emit2 = __emit;
@@ -19435,7 +20130,7 @@ const _sfc_main$j = /* @__PURE__ */ defineVaporComponent({
     onUnmounted(() => {
       clearTimer();
     });
-    const n0 = t1$c();
+    const n0 = t1$a();
     const n2 = child(n0);
     const n1 = child(n2);
     initUniElement(n0, _uniProgressElement);
@@ -19446,7 +20141,7 @@ const _sfc_main$j = /* @__PURE__ */ defineVaporComponent({
     });
     setInsertionState(n0, 1);
     createIf(() => __props.showInfo, () => {
-      const n5 = t0$j();
+      const n5 = t0$h();
       const x5 = txt(n5);
       renderEffect(() => {
         setStyle(n5, unref(fontStyle));
@@ -19457,7 +20152,7 @@ const _sfc_main$j = /* @__PURE__ */ defineVaporComponent({
     return n0;
   }
 });
-const _UniRadioElement = class _UniRadioElement extends UniViewElement {
+class UniRadioElement extends UniViewElement {
   constructor() {
     super(...arguments);
     this.tagName = "RADIO";
@@ -19473,18 +20168,18 @@ const _UniRadioElement = class _UniRadioElement extends UniViewElement {
     this._checked = val;
     (_a = this.vm) == null ? void 0 : _a.setRadioChecked(val);
   }
-};
-_UniRadioElement.__uniElement = { vm: true, init() {
-  Object.defineProperty(this, "_checked", { value: false, writable: true, enumerable: true, configurable: true });
-} };
-let UniRadioElement = _UniRadioElement;
-const t0$i = template('<svg class=uni-radio-svg viewBox="0 0 32 32"><path fill=currentColor>', 0, 1);
-const t1$b = template("<div uni-radio uni-view role=radio>", 1);
-const t2$7 = template("<span uni-text>");
-const t3$4 = template("<div uni-radio uni-view class=uni-radio role=radio><div uni-view></div>", 1);
+  static get __uniElement() {
+    return { vm: true, init() {
+      Object.defineProperty(this, "_checked", { value: false, writable: true, enumerable: true, configurable: true });
+    } };
+  }
+}
+const t0$g = template("<span uni-radio uni-text role=radio> ", 1);
+const t1$9 = template("<span uni-text>");
+const t2$5 = template("<div uni-radio uni-view class=uni-radio role=radio><span uni-text> </span>", 1);
 const _uniRadioElement = { value: "RADIO" };
-const iconPath = "M1.952 18.080q-0.32-0.352-0.416-0.88t0.128-0.976l0.16-0.352q0.224-0.416 0.64-0.528t0.8 0.176l6.496 4.704q0.384 0.288 0.912 0.272t0.88-0.336l17.312-14.272q0.352-0.288 0.848-0.256t0.848 0.352l-0.416-0.416q0.32 0.352 0.32 0.816t-0.32 0.816l-18.656 18.912q-0.32 0.352-0.8 0.352t-0.8-0.32l-7.936-8.064z";
-const _sfc_main$i = /* @__PURE__ */ defineVaporComponent({
+const fontUnicode = "";
+const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "radio",
     // @ts-ignore
@@ -19507,6 +20202,8 @@ const _sfc_main$i = /* @__PURE__ */ defineVaporComponent({
     var _a, _b;
     const props2 = __props;
     const { handleKeydown, handleKeyup, handleBlur } = createSpaceKeyHandlers(() => props2.disabled);
+    const { isLabelHovered, setLabelHovered } = createLabelHoverState();
+    let unregisterLabelChild = null;
     const attrs2 = useAttrs$1();
     const id2 = attrs2.id;
     const slots = useSlots();
@@ -19526,24 +20223,27 @@ const _sfc_main$i = /* @__PURE__ */ defineVaporComponent({
     const groupCtx = inject(RADIO_GROUP_KEY, null);
     const labelCtx = inject(LABEL_KEY, null);
     let unregisterLabelTarget = null;
-    const setChecked = (checked, syncGroup) => {
+    const setChecked = (checked, syncGroup, notify = false) => {
       if (syncGroup && groupCtx != null) {
         const value = toStringOrEmpty(props2.value);
         if (checked) {
-          groupCtx.setSelectedValue(value);
+          groupCtx.setSelectedValue(value, notify);
         } else if (groupCtx.selectedValue.value == value) {
-          groupCtx.setSelectedValue(null);
+          groupCtx.setSelectedValue(null, notify);
         }
         return;
       }
       isChecked.value = checked;
     };
     if (groupCtx != null) {
-      watch(() => groupCtx.selectedValue.value, (val) => {
-        setChecked(val == toStringOrEmpty(props2.value), false);
+      watch(() => groupCtx.selectedValue.value == toStringOrEmpty(props2.value), (checked) => {
+        setChecked(checked, false);
       }, { immediate: true });
-      watch(() => props2.checked, (value) => {
-        setChecked(value, true);
+      watch(() => props2.value, (next2, previous) => {
+        groupCtx.renameOption(toStringOrEmpty(previous), toStringOrEmpty(next2));
+      });
+      watch(() => props2.checked, (checked) => {
+        groupCtx.queueOptionChecked(toStringOrEmpty(props2.value), checked);
       });
     } else {
       watch(() => props2.checked, (value) => {
@@ -19574,19 +20274,19 @@ const _sfc_main$i = /* @__PURE__ */ defineVaporComponent({
             dispatchLabelClick(element, event);
           }
         },
+        setLabelHovered,
         getDisabled: () => props2.disabled
       };
       if (labelCtx != null) {
-        labelCtx.register(target);
+        unregisterLabelChild = labelCtx.register(target);
       }
       if (id2 != null && id2.length > 0) {
         unregisterLabelTarget = registerLabelTarget(id2, target);
       }
     });
     onUnmounted(() => {
-      if (labelCtx != null) {
-        labelCtx.unregister(id2 || toStringOrEmpty(props2.value));
-      }
+      unregisterLabelChild == null ? void 0 : unregisterLabelChild();
+      unregisterLabelChild = null;
       unregisterLabelTarget == null ? void 0 : unregisterLabelTarget();
       unregisterLabelTarget = null;
     });
@@ -19595,19 +20295,25 @@ const _sfc_main$i = /* @__PURE__ */ defineVaporComponent({
         return isChecked.value;
       },
       setRadioChecked: (checked) => {
-        setChecked(checked, true);
+        setChecked(checked, true, true);
       }
     });
     const n0 = createIf(
       () => !hasDefaultSlot,
       () => {
-        const n2 = t1$b();
+        const n2 = t0$g();
+        const x2 = txt(n2);
         initUniElement(n2, _uniRadioElement);
+        on$1(n2, "keydown", (e2) => unref(handleKeydown)(e2));
+        on$1(n2, "keyup", (e2) => unref(handleKeyup)(e2));
+        on$1(n2, "blur", (e2) => unref(handleBlur)(e2));
+        on$1(n2, "click", withModifiers(handleTap, ["stop"]));
         renderEffect(() => {
           const _disabled = __props.disabled;
           const _isChecked = unref(isChecked);
           setClass(n2, ["uni-radio-view uni-radio-icon", unref(classes)(
             [_disabled, "uni-radio-disabled"],
+            [unref(isLabelHovered), "uni-radio-hover"],
             [!_disabled && _isChecked, "uni-radio-active"],
             [!_disabled && _isChecked, __props.radioActiveClass],
             [!_disabled && !_isChecked, __props.radioClass],
@@ -19617,52 +20323,38 @@ const _sfc_main$i = /* @__PURE__ */ defineVaporComponent({
           setProp(n2, "tabindex", _disabled ? -1 : 0);
           setAttr(n2, "aria-checked", _isChecked);
           setAttr(n2, "aria-disabled", _disabled);
+          setText(x2, normalizeUniText(toDisplayString(_isChecked ? fontUnicode : "")));
         });
-        setInsertionState(n2);
-        createIf(() => unref(isChecked), () => {
-          const n6 = t0$i();
-          const n5 = child(n6);
-          setAttr(n5, "d", iconPath, true);
-          return n6;
-        });
-        on$1(n2, "keydown", (e2) => unref(handleKeydown)(e2));
-        on$1(n2, "keyup", (e2) => unref(handleKeyup)(e2));
-        on$1(n2, "blur", (e2) => unref(handleBlur)(e2));
-        on$1(n2, "click", withModifiers(handleTap, ["stop"]));
         return n2;
       },
       () => {
-        const n8 = t3$4();
-        const n13 = child(n8);
-        initUniElement(n8, _uniRadioElement);
+        const n4 = t2$5();
+        const n5 = child(n4);
+        initUniElement(n4, _uniRadioElement);
+        const x5 = txt(n5);
         renderEffect(() => {
           const _disabled = __props.disabled;
           const _isChecked = unref(isChecked);
-          setProp(n8, "tabindex", _disabled ? -1 : 0);
-          setAttr(n8, "aria-checked", _isChecked);
-          setAttr(n8, "aria-disabled", _disabled);
-          setClass(n13, ["uni-radio-view uni-radio-icon", unref(classes)(
+          setProp(n4, "tabindex", _disabled ? -1 : 0);
+          setAttr(n4, "aria-checked", _isChecked);
+          setAttr(n4, "aria-disabled", _disabled);
+          setClass(n5, ["uni-radio-view uni-radio-icon", unref(classes)(
             [_disabled, "uni-radio-disabled"],
+            [unref(isLabelHovered), "uni-radio-hover"],
             [!_disabled && _isChecked, "uni-radio-active"],
             [!_disabled && _isChecked, __props.radioActiveClass],
             [!_disabled && !_isChecked, __props.radioClass],
             [!_disabled, __props.iconClass]
           )]);
-          setStyle(n13, unref(activeStyle));
+          setStyle(n5, unref(activeStyle));
+          setText(x5, normalizeUniText(toDisplayString(_isChecked ? fontUnicode : "")));
         });
-        setInsertionState(n13);
-        createIf(() => unref(isChecked), () => {
-          const n12 = t0$i();
-          const n11 = child(n12);
-          setAttr(n11, "d", iconPath, true);
-          return n12;
-        });
-        setInsertionState(n8, 1);
+        setInsertionState(n4, 1);
         createIf(
           () => isStringSlot,
           () => {
-            const n17 = t2$7();
-            setInsertionState(n17);
+            const n9 = t1$9();
+            setInsertionState(n9);
             createSlot(
               "default",
               null,
@@ -19670,34 +20362,35 @@ const _sfc_main$i = /* @__PURE__ */ defineVaporComponent({
               256
               /* TEXT_MODE */
             );
-            return n17;
+            return n9;
           },
           () => {
-            const n19 = createSlot();
-            return n19;
+            const n11 = createSlot();
+            return n11;
           },
-          1029
-          /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_3 */
+          517
+          /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_1 */
         );
-        on$1(n8, "keydown", (e2) => unref(handleKeydown)(e2));
-        on$1(n8, "keyup", (e2) => unref(handleKeyup)(e2));
-        on$1(n8, "blur", (e2) => unref(handleBlur)(e2));
-        on$1(n8, "click", withModifiers(handleTap, ["stop"]));
-        return n8;
+        on$1(n4, "keydown", (e2) => unref(handleKeydown)(e2));
+        on$1(n4, "keyup", (e2) => unref(handleKeyup)(e2));
+        on$1(n4, "blur", (e2) => unref(handleBlur)(e2));
+        on$1(n4, "click", withModifiers(handleTap, ["stop"]));
+        return n4;
       },
-      517
-      /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_1 */
+      261
+      /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_0 */
     );
     return n0;
   }
 });
-const _UniRadioGroupElement = class _UniRadioGroupElement extends UniViewElement {
-};
-_UniRadioGroupElement.__uniElement = {};
-let UniRadioGroupElement = _UniRadioGroupElement;
-const t0$h = template("<div uni-radio-group uni-view role=radiogroup>", 1);
+class UniRadioGroupElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+const t0$f = template("<div uni-radio-group uni-view role=radiogroup>", 1);
 const _uniRadioGroupElement = { value: "RADIO-GROUP" };
-const _sfc_main$h = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$f = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "radio-group",
     // @ts-ignore
@@ -19707,33 +20400,60 @@ const _sfc_main$h = /* @__PURE__ */ defineVaporComponent({
   },
   __name: "radio-group",
   props: {
+    modelValue: { type: [String, null] },
     name: { default: "", type: String }
   },
-  emits: ["change"],
+  emits: ["update:modelValue", "change"],
   setup(__props, { emit: __emit }) {
-    class UniCustomEvent3 {
-      constructor(type, detail) {
-        this.detail = detail;
-      }
-    }
-    class UniRadioGroupChangeEvent extends UniCustomEvent3 {
+    class UniRadioGroupChangeEvent extends UniCustomEvent$1 {
       constructor(value) {
-        super("change", { value });
+        super("change", {
+          detail: { value }
+        });
       }
     }
     const emit2 = __emit;
     const props2 = __props;
-    const selectedValue = ref(null);
+    const localValue = ref(null);
+    const selectedValue = computed(() => props2.modelValue === void 0 ? localValue.value : props2.modelValue);
     const initialValue = ref(null);
-    function setSelectedValue(val) {
-      if (selectedValue.value == val) {
+    watch(() => props2.modelValue, (next2, previous) => {
+      if (next2 === void 0 && previous !== void 0)
+        localValue.value = previous;
+    });
+    const renamedOptions = reactive(/* @__PURE__ */ new Map());
+    const pendingChecked = reactive(/* @__PURE__ */ new Map());
+    watch(() => renamedOptions.size + pendingChecked.size, () => {
+      if (props2.modelValue === void 0) {
+        if (localValue.value !== null)
+          localValue.value = renamedOptions.get(localValue.value) ?? localValue.value;
+        if (initialValue.value !== null)
+          initialValue.value = renamedOptions.get(initialValue.value) ?? initialValue.value;
+        pendingChecked.forEach((checked, value) => {
+          if (checked)
+            localValue.value = value;
+          else if (localValue.value === value)
+            localValue.value = null;
+        });
+      }
+      renamedOptions.clear();
+      pendingChecked.clear();
+    }, { flush: "post" });
+    function setSelectedValue(val, notify = false) {
+      if (selectedValue.value === val) {
         return;
       }
-      selectedValue.value = val;
+      if (props2.modelValue === void 0)
+        localValue.value = val;
+      if (notify)
+        emit2("update:modelValue", val);
     }
-    function change(val) {
-      setSelectedValue(val);
-      emit2("change", new UniRadioGroupChangeEvent(val));
+    async function change(val) {
+      const controlled = props2.modelValue !== void 0;
+      setSelectedValue(val, true);
+      if (controlled)
+        await nextTick();
+      emit2("change", new UniRadioGroupChangeEvent(toStringOrEmpty(val)));
     }
     function handleKeydown(event) {
       const direction2 = event.key === "ArrowUp" || event.key === "ArrowLeft" ? -1 : event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : 0;
@@ -19761,6 +20481,14 @@ const _sfc_main$h = /* @__PURE__ */ defineVaporComponent({
     }
     const ctx = {
       selectedValue,
+      renameOption: (previous, next2) => {
+        if (props2.modelValue === void 0)
+          renamedOptions.set(previous, next2);
+      },
+      queueOptionChecked: (value, checked) => {
+        if (props2.modelValue === void 0)
+          pendingChecked.set(value, checked);
+      },
       change,
       setSelectedValue
     };
@@ -19773,8 +20501,7 @@ const _sfc_main$h = /* @__PURE__ */ defineVaporComponent({
           name: props2.name,
           getValue: () => toStringOrEmpty(selectedValue.value),
           reset: () => {
-            selectedValue.value = initialValue.value;
-            emit2("change", new UniRadioGroupChangeEvent(toStringOrEmpty(initialValue.value)));
+            change(initialValue.value);
           }
         });
       }
@@ -19784,7 +20511,7 @@ const _sfc_main$h = /* @__PURE__ */ defineVaporComponent({
         formCtx.unregisterField(props2.name);
       }
     });
-    const n0 = t0$h();
+    const n0 = t0$f();
     initUniElement(n0, _uniRadioGroupElement);
     setInsertionState(n0);
     createSlot();
@@ -19792,17 +20519,17 @@ const _sfc_main$h = /* @__PURE__ */ defineVaporComponent({
     return n0;
   }
 });
-let UniCustomEvent$1 = class UniCustomEvent {
+class UniCustomEvent2 {
   constructor(type, detail) {
     this.detail = detail;
   }
-};
-class UniSliderChangeEvent extends UniCustomEvent$1 {
+}
+class UniSliderChangeEvent extends UniCustomEvent2 {
   constructor(value) {
     super("change", { value });
   }
 }
-const _UniSliderElement = class _UniSliderElement extends UniViewElement {
+class UniSliderElement extends UniViewElement {
   constructor() {
     super(...arguments);
     this.tagName = "SLIDER";
@@ -19819,14 +20546,15 @@ const _UniSliderElement = class _UniSliderElement extends UniViewElement {
     }
     (_a = this.vm) == null ? void 0 : _a.renderVisuals(val);
   }
-};
-_UniSliderElement.__uniElement = { vm: true };
-let UniSliderElement = _UniSliderElement;
-const t0$g = template('<span uni-text style="width: 35px;color: #888;font-size: 14px;align-self: center;margin-left: 5px;white-space: nowrap;"> ');
-const t1$a = template("<div uni-slider uni-view class=container><div uni-view class=slider-track><div uni-view><div uni-view></div></div><div uni-view><div uni-view role=slider aria-orientation=horizontal></div></div></div>", 1);
+  static get __uniElement() {
+    return { vm: true };
+  }
+}
+const t0$e = template('<span uni-text style="width: 35px;color: #888;font-size: 14px;align-self: center;margin-left: 5px;white-space: nowrap;"> ');
+const t1$8 = template("<div uni-slider uni-view class=container><div uni-view class=slider-track><div uni-view><div uni-view></div></div><div uni-view class=slider-handle-wrapper><div uni-view role=slider aria-orientation=horizontal></div></div></div>", 1);
 const _uniSliderElement = { value: "SLIDER" };
 const TOUCH_THRESHOLD = 4;
-const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "slider",
     externalClasses: ["track-class", "track-active-class", "thumb-class"],
@@ -19842,6 +20570,7 @@ const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
     max: { default: 100, type: Number },
     step: { default: 1, type: Number },
     value: { default: 0, type: Number },
+    modelValue: { default: null, type: [Number, null] },
     disabled: { type: Boolean, default: false },
     showValue: { type: Boolean, default: false },
     activeColor: { default: "", type: null },
@@ -19854,7 +20583,7 @@ const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
     trackActiveClass: { default: "", type: null },
     thumbClass: { default: "", type: null }
   },
-  emits: ["change", "changing"],
+  emits: ["update:modelValue", "update:value", "change", "changing"],
   setup(__props, { expose: __expose, emit: __emit }) {
     const emit2 = __emit;
     const attrs2 = useAttrs$1();
@@ -19894,10 +20623,12 @@ const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
         }
       }
     });
-    const initialValue = props2.value;
-    const currentValue = ref(props2.value);
+    const propValue = computed(() => props2.modelValue ?? props2.value);
+    const initialValue = propValue.value;
+    const currentValue = ref(initialValue);
     const isDragging = ref(false);
-    let trackWidth = 0;
+    let hasPendingValue = false;
+    let trackTravelWidth = 0;
     let trackLeft = 0;
     let rafId = 0;
     let ticking = false;
@@ -19918,11 +20649,16 @@ const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
     let _activeStatus = 0;
     let touchStartX = 0;
     let touchStartY = 0;
+    let thumbOffsetX = 0;
     let activePointerId = -1;
     let pointerTarget = null;
     let pointerClientX = 0;
     let pointerStartFocus = null;
     function releasePointerCapture() {
+      window.removeEventListener("pointermove", handlePointerMove, true);
+      window.removeEventListener("pointerup", handlePointerUp, true);
+      window.removeEventListener("pointercancel", handlePointerCancel, true);
+      window.removeEventListener("blur", handleWindowBlur);
       const target = pointerTarget;
       const pointerId = activePointerId;
       activePointerId = -1;
@@ -19939,23 +20675,28 @@ const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
       }
       ticking = false;
       isDragging.value = false;
+      _activeStatus = 0;
+      trackTravelWidth = 0;
+      thumbOffsetX = 0;
       lastValue = currentValue.value;
       releasePointerCapture();
     }
-    function lerp(start, end, t12) {
-      const clampedT = Math.max(0, Math.min(1, t12));
+    function lerp(start, end, t8) {
+      const clampedT = Math.max(0, Math.min(1, t8));
       return start * (1 - clampedT) + end * clampedT;
     }
     function getDecimalPlaces(num) {
-      if (num == 0)
+      if (!Number.isFinite(num) || num == 0)
         return 0;
-      if (cachedStep !== num || cachedDecimalPlaces == -1) {
-        const str = num.toString();
-        const decimalIndex = str.indexOf(".");
-        if (decimalIndex == -1)
-          cachedDecimalPlaces = 0;
-        cachedDecimalPlaces = str.length - decimalIndex - 1;
+      if (cachedStep == num && cachedDecimalPlaces != -1) {
+        return cachedDecimalPlaces;
       }
+      const parts = num.toString().toLowerCase().split("e");
+      const decimalIndex = parts[0].indexOf(".");
+      const mantissaDecimalPlaces = decimalIndex == -1 ? 0 : parts[0].length - decimalIndex - 1;
+      const exponent = parts.length > 1 ? Number(parts[1]) : 0;
+      cachedStep = num;
+      cachedDecimalPlaces = Math.max(0, mantissaDecimalPlaces - exponent);
       return cachedDecimalPlaces;
     }
     function applyStepPrecision(value) {
@@ -19975,27 +20716,57 @@ const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
     }
     function renderVisuals(newValue) {
       const min = Number.isFinite(props2.min) ? props2.min : 0;
-      const max = Number.isFinite(effectiveMax.value) ? effectiveMax.value : min;
-      const clampedValue = Number.isFinite(newValue) ? Math.max(min, Math.min(newValue, max)) : min;
+      const valueMax = Number.isFinite(effectiveMax.value) ? effectiveMax.value : min;
+      const visualMax = Number.isFinite(props2.max) ? props2.max : min;
+      const clampedValue = Number.isFinite(newValue) ? Math.max(min, Math.min(newValue, valueMax)) : min;
       currentValue.value = clampedValue;
-      const range = max - min;
+      const range = visualMax - min;
       const percentage = range > 0 ? (clampedValue - min) / range : 0;
-      const fillScale = percentage - 1e-3;
+      const fillScale = Math.max(0, Math.min(1, percentage));
       applyVisualPosition(percentage, fillScale);
     }
-    function calculateValue(clientX) {
-      if (trackWidth <= 0) {
-        return currentValue.value;
+    function emitModelValue(value) {
+      emit2("update:modelValue", value);
+      emit2("update:value", value);
+    }
+    function updateModelValue(newValue) {
+      const previousValue = currentValue.value;
+      renderVisuals(newValue);
+      const value = currentValue.value;
+      if (value != previousValue) {
+        emitModelValue(value);
       }
-      const containerWidth = trackWidth;
+      return value;
+    }
+    function cacheTrackGeometry(clientX, clientY) {
+      trackTravelWidth = 0;
+      trackLeft = 0;
+      thumbOffsetX = 0;
+      const containerEl = containerRef.value;
+      if (containerEl != null) {
+        const rect = containerEl.getBoundingClientRect();
+        trackTravelWidth = rect.width;
+        trackLeft = rect.left;
+      }
+      const thumbEl = thumbRef.value;
+      if (thumbEl != null) {
+        const rect = thumbEl.getBoundingClientRect();
+        const thumbWidth = rect.width;
+        trackTravelWidth -= thumbWidth;
+        thumbOffsetX = clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom ? clientX - rect.left : thumbWidth / 2;
+      }
+    }
+    function calculateValue(clientX) {
+      if (trackTravelWidth <= 0)
+        return currentValue.value;
       const containerLeft = trackLeft;
       const min = Number.isFinite(props2.min) ? props2.min : 0;
       const max = Number.isFinite(props2.max) ? props2.max : min;
       if (max <= min)
         return min;
-      let currentX = clientX - containerLeft;
-      currentX = Math.max(0, Math.min(currentX, containerWidth));
-      const ratio = currentX / containerWidth;
+      let currentX = clientX - containerLeft - thumbOffsetX;
+      currentX = Math.max(0, Math.min(currentX, trackTravelWidth));
+      const ratio = currentX / trackTravelWidth;
       let newValue = lerp(min, max, ratio);
       newValue = applyStepPrecision(newValue);
       newValue = Math.max(min, Math.min(newValue, effectiveMax.value));
@@ -20017,15 +20788,20 @@ const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
         resetInteractionState();
         return;
       }
+      const previousValue = currentValue.value;
       if (_activeStatus != -1) {
         const element = thumbRef.value;
         if (element != null && element.ownerDocument.activeElement === pointerStartFocus)
           focusThumb();
-        renderVisuals(calculateValue(clientX));
+        const newValue = calculateValue(clientX);
+        if (newValue != currentValue.value)
+          renderVisuals(newValue);
       }
       const value = currentValue.value;
       const changed = lastValue !== value;
       resetInteractionState();
+      if (previousValue != value)
+        emitModelValue(value);
       if (changed)
         emit2("change", new UniSliderChangeEvent(value));
     }
@@ -20064,8 +20840,8 @@ const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
           const newValue = calculateValue(pointerClientX);
           if (newValue === currentValue.value)
             return;
-          renderVisuals(newValue);
-          emit2("changing", new UniSliderChangeEvent(currentValue.value));
+          const value = updateModelValue(newValue);
+          emit2("changing", new UniSliderChangeEvent(value));
         });
         rafId = frameId;
       }
@@ -20074,41 +20850,66 @@ const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
       if (props2.disabled == true || activePointerId != -1 || !e2.isPrimary || e2.button != 0) {
         return;
       }
+      e2.stopPropagation();
       lastValue = currentValue.value;
       isDragging.value = true;
       touchStartX = e2.clientX;
       touchStartY = e2.clientY;
+      pointerClientX = e2.clientX;
       _activeStatus = e2.pointerType == "mouse" ? 1 : 0;
       activePointerId = e2.pointerId;
       const thumbEl = thumbRef.value;
       pointerStartFocus = (thumbEl == null ? void 0 : thumbEl.ownerDocument.activeElement) ?? null;
       pointerTarget = e2.currentTarget;
       pointerTarget.setPointerCapture(e2.pointerId);
-      const containerEl = containerRef.value;
-      if (containerEl != null) {
-        const rect = containerEl.getBoundingClientRect();
-        trackLeft = rect.left;
-        trackWidth = rect.width;
-      }
+      window.addEventListener("blur", handleWindowBlur);
+      cacheTrackGeometry(e2.clientX, e2.clientY);
       if (e2.pointerType == "mouse") {
         e2.preventDefault();
         focusThumb();
-        renderVisuals(calculateValue(e2.clientX));
       }
     }
     function handlePointerUp(e2) {
       if (e2.pointerId != activePointerId || e2.button != 0) {
         return;
       }
+      e2.stopPropagation();
       finishPointerInteraction(e2.clientX);
     }
     function handlePointerCancel(e2) {
-      if (e2.pointerId == activePointerId)
+      if (e2.pointerId == activePointerId) {
+        e2.stopPropagation();
         resetInteractionState();
+      }
+    }
+    function handleLostPointerCapture(e2) {
+      if (e2.pointerId == activePointerId) {
+        e2.stopPropagation();
+        window.addEventListener("pointermove", handlePointerMove, true);
+        window.addEventListener("pointerup", handlePointerUp, true);
+        window.addEventListener("pointercancel", handlePointerCancel, true);
+      }
+    }
+    function handleWebTouchStart(e2) {
+      e2.stopPropagation();
+    }
+    function handleWebTouchMove(e2) {
+      e2.stopPropagation();
+    }
+    function handleWebTouchEnd(e2) {
+      e2.stopPropagation();
+    }
+    function handleWebTouchCancel(e2) {
+      e2.stopPropagation();
     }
     const sliderKeys = ["ArrowLeft", "ArrowDown", "ArrowRight", "ArrowUp", "Home", "End", "PageUp", "PageDown"];
     const pressedSliderKeys = /* @__PURE__ */ new Set();
     function handleThumbBlur() {
+      pressedSliderKeys.clear();
+      if (activePointerId == -1)
+        resetInteractionState();
+    }
+    function handleWindowBlur() {
       pressedSliderKeys.clear();
       resetInteractionState();
     }
@@ -20156,24 +20957,31 @@ const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
       newValue = Math.max(min, Math.min(newValue, effectiveMax.value));
       if (newValue === currentValue.value)
         return;
-      renderVisuals(newValue);
-      emit2("change", new UniSliderChangeEvent(currentValue.value));
+      const value = updateModelValue(newValue);
+      emit2("change", new UniSliderChangeEvent(value));
     }
     function handleResize() {
-      trackWidth = 0;
+      trackTravelWidth = 0;
       trackLeft = 0;
       renderVisuals(currentValue.value);
     }
     renderVisuals(currentValue.value);
+    watch(propValue, (newValue) => {
+      if (isDragging.value) {
+        hasPendingValue = true;
+        return;
+      }
+      hasPendingValue = false;
+      renderVisuals(newValue);
+    });
+    watch(isDragging, (dragging) => {
+      if (!dragging && hasPendingValue) {
+        hasPendingValue = false;
+        renderVisuals(propValue.value);
+      }
+    });
     onMounted(() => {
       nextTick(() => {
-        watch(() => {
-          return props2.value;
-        }, (newValue) => {
-          if (isDragging.value)
-            return;
-          renderVisuals(newValue);
-        });
         watch([
           () => props2.min,
           () => props2.max
@@ -20203,8 +21011,7 @@ const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
           name: props2.name,
           getValue: () => currentValue.value,
           reset: () => {
-            currentValue.value = initialValue;
-            renderVisuals(initialValue);
+            updateModelValue(initialValue);
           }
         });
       }
@@ -20251,7 +21058,7 @@ const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
       renderVisuals,
       getCurrentValue: () => currentValue.value
     });
-    const n0 = t1$a();
+    const n0 = t1$8();
     const n5 = child(n0);
     const n2 = child(n5);
     const n1 = child(n2);
@@ -20270,14 +21077,18 @@ const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
     on$1(n5, "pointermove", handlePointerMove);
     on$1(n5, "pointerup", handlePointerUp);
     on$1(n5, "pointercancel", handlePointerCancel);
-    on$1(n5, "lostpointercapture", handlePointerCancel);
+    on$1(n5, "lostpointercapture", handleLostPointerCapture);
+    on$1(n5, "touchstart", handleWebTouchStart);
+    on$1(n5, "touchmove", handleWebTouchMove);
+    on$1(n5, "touchend", handleWebTouchEnd);
+    on$1(n5, "touchcancel", handleWebTouchCancel);
     setStaticTemplateRef(n5, containerRef, null, "containerRef");
     renderEffect(() => {
       const _props = props2;
       const _thumbTranslateX = unref(thumbTranslateX);
       const _props_disabled = _props.disabled;
       setClass(n2, ["slider-track-bg", _props.trackClass]);
-      setClass(n1, ["slider-track-fill", _props.trackActiveClass]);
+      setClass(n1, ["slider-track-fill", [_props_disabled ? "slider-track-fill-disabled" : "", _props.trackActiveClass]]);
       setStyle(n1, { transform: `scaleX(${unref(trackActiveScaleX)})` });
       setStyle(n4, ["overflow: visible; align-self: flex-start;z-index: 2;", { width: "100%", transform: `translateX(${_thumbTranslateX}%)` }]);
       setProp(n3, "tabindex", _props_disabled ? -1 : 0);
@@ -20290,7 +21101,7 @@ const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
     });
     setInsertionState(n0, 1);
     createIf(() => props2.showValue, () => {
-      const n8 = t0$g();
+      const n8 = t0$e();
       const x8 = txt(n8);
       renderEffect(() => setText(x8, normalizeUniText(toDisplayString(unref(currentValue)))));
       return n8;
@@ -20298,9 +21109,9 @@ const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
     return n0;
   }
 });
-const t0$f = template('<div uni-sticky-header uni-view class=uni-sticky-header style="position: sticky; top: 0; width: 100%; z-index: 1">', 1);
+const t0$d = template('<div uni-sticky-header uni-view class=uni-sticky-header style="position: sticky; top: 0; width: 100%; z-index: 1">', 1);
 const _uniStickyHeaderElement = { value: "STICKY-HEADER" };
-const _sfc_main$f = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$d = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "sticky-header",
     rootElement: {
@@ -20313,7 +21124,7 @@ const _sfc_main$f = /* @__PURE__ */ defineVaporComponent({
     const { section, updateHeaderSize } = inject("__uni_recycle_section");
     const observer = new UniResizeObserver((entries2) => {
       if (element.value && element.value.isConnected) {
-        updateHeaderSize(entries2[entries2.length - 1].borderBoxSize[0].blockSize);
+        updateHeaderSize(getObservedBorderBoxHeight(entries2[entries2.length - 1]));
       }
     });
     onMounted(() => {
@@ -20326,7 +21137,7 @@ const _sfc_main$f = /* @__PURE__ */ defineVaporComponent({
       section.headerElement = null;
       updateHeaderSize(0);
     });
-    const n0 = t0$f();
+    const n0 = t0$d();
     initUniElement(n0, _uniStickyHeaderElement);
     setInsertionState(n0);
     createSlot();
@@ -20334,9 +21145,9 @@ const _sfc_main$f = /* @__PURE__ */ defineVaporComponent({
     return n0;
   }
 });
-const t0$e = template('<div uni-sticky-section uni-view class=uni-sticky-section style="position: relative; overflow: visible"><!><div uni-view style="width: 1px; flex-shrink: 0;">', 1);
+const t0$c = template('<div uni-sticky-section uni-view class=uni-sticky-section style="position: relative; overflow: visible"><!><div uni-view style="width: 1px; flex-shrink: 0;">', 1);
 const _uniStickySectionElement = { value: "STICKY-SECTION" };
-const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$c = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "sticky-section",
     rootElement: {
@@ -20349,8 +21160,8 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
   },
   setup(__props, { expose: __expose }) {
     const props2 = __props;
-    const instance2 = getCurrentInstance();
-    const sectionId = instance2.uid;
+    const instance = getCurrentInstance();
+    const sectionId = instance.uid;
     const listView = inject("__uni_recycle_list");
     const element = ref(null);
     const placeholderElement = ref(null);
@@ -20372,7 +21183,7 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
       applyDefaultItemSize
     };
     listView.sectionMap.set(sectionId, section);
-    provide("__uni_recycle_view_instance", instance2);
+    provide("__uni_recycle_view_instance", instance);
     provide("__uni_recycle_section_id", sectionId);
     provide("__uni_recycle_section", { section, updateHeaderSize });
     provide("__uni_recycle_container", {
@@ -20483,7 +21294,7 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
       listView.queueLayout();
     });
     __expose({ renderRange, updateList, updateListIds, updateRenderInfo });
-    const n0 = t0$e();
+    const n0 = t0$c();
     const n3 = child(n0);
     const n2 = next(n3);
     initUniElement(n0, _uniStickySectionElement);
@@ -20494,33 +21305,27 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
     return n0;
   }
 });
-class UniCustomEvent2 {
-  constructor(type, detail) {
-    this.type = type;
-    this.detail = detail;
-  }
-}
-class UniSwiperChangeEvent extends UniCustomEvent2 {
+class UniSwiperChangeEvent extends UniCustomEvent$1 {
   constructor(current, source, currentItemId) {
     const detail = { current, source };
     if (currentItemId != null) {
       detail.currentItemId = currentItemId;
     }
-    super("change", detail);
+    super("change", { detail });
   }
 }
-class UniSwiperTransitionEvent extends UniCustomEvent2 {
+class UniSwiperTransitionEvent extends UniCustomEvent$1 {
   constructor(dx, dy) {
-    super("transition", { dx, dy });
+    super("transition", { detail: { dx, dy } });
   }
 }
-class UniSwiperAnimationFinishEvent extends UniCustomEvent2 {
+class UniSwiperAnimationFinishEvent extends UniCustomEvent$1 {
   constructor(current, source, currentItemId) {
     const detail = { current, source };
     if (currentItemId != null) {
       detail.currentItemId = currentItemId;
     }
-    super("animationfinish", detail);
+    super("animationfinish", { detail });
   }
 }
 function parsePxRpx(margin) {
@@ -20535,15 +21340,16 @@ function parsePxRpx(margin) {
   }
   return 0;
 }
-const _UniSwiperElement = class _UniSwiperElement extends UniViewElement {
-};
-_UniSwiperElement.__uniElement = {};
-let UniSwiperElement = _UniSwiperElement;
-const t0$d = template("<div uni-view>");
-const t1$9 = template("<div uni-swiper uni-view class=uni-swiper-wrapper><div uni-view></div><div uni-view>", 1);
+class UniSwiperElement extends UniViewElement {
+  static get __uniElement() {
+    return {};
+  }
+}
+const t0$b = template("<div uni-view>");
+const t1$7 = template("<div uni-swiper uni-view class=uni-swiper-wrapper><div uni-view></div><div uni-view>", 1);
 const _uniSwiperElement = { value: "SWIPER" };
 const DIRECTION_LOCK_THRESHOLD = 5;
-const _sfc_main$d = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "swiper",
     rootElement: {
@@ -21366,12 +22172,12 @@ const _sfc_main$d = /* @__PURE__ */ defineVaporComponent({
       e2.stopPropagation();
       if (!dragging)
         return;
-      const t12 = getActiveTouch(e2);
-      if (t12 == null)
+      const t8 = getActiveTouch(e2);
+      if (t8 == null)
         return;
       touchMoving = true;
-      const dx = t12.pageX - touchStartX;
-      const dy = t12.pageY - touchStartY;
+      const dx = t8.pageX - touchStartX;
+      const dy = t8.pageY - touchStartY;
       const delta = props2.vertical ? dy : dx;
       const currentTranslate = touchStartTranslate + delta;
       const overallDelta = currentTranslate - touchStartTranslate;
@@ -21618,7 +22424,7 @@ const _sfc_main$d = /* @__PURE__ */ defineVaporComponent({
         resizeObserver.disconnect(wrapper);
       }
     });
-    const n0 = t1$9();
+    const n0 = t1$7();
     const n2 = child(n0);
     const n9 = next(n2);
     initUniElement(n0, _uniSwiperElement);
@@ -21636,7 +22442,7 @@ const _sfc_main$d = /* @__PURE__ */ defineVaporComponent({
       const n6 = createFor(
         () => unref(sliderCount),
         (_for_item0) => {
-          const n8 = t0$d();
+          const n8 = t0$b();
           on$1(n8, "touchstart", (e2) => {
             e2.stopPropagation();
           });
@@ -21677,20 +22483,21 @@ const _sfc_main$d = /* @__PURE__ */ defineVaporComponent({
     return n0;
   }
 });
-const _UniSwiperItemElement = class _UniSwiperItemElement extends UniViewElement {
+class UniSwiperItemElement extends UniViewElement {
   constructor() {
     super(...arguments);
     this.itemId = null;
   }
-};
-_UniSwiperItemElement.__uniElement = { init() {
-  Object.defineProperty(this, "itemId", { value: null, writable: true, enumerable: true, configurable: true });
-} };
-let UniSwiperItemElement = _UniSwiperItemElement;
-const t0$c = template("<div uni-view class=uni-swiper-item-content>");
-const t1$8 = template('<div uni-swiper-item uni-view class=uni-swiper-item style="position: absolute; visibility: hidden;">', 1);
+  static get __uniElement() {
+    return { init() {
+      Object.defineProperty(this, "itemId", { value: null, writable: true, enumerable: true, configurable: true });
+    } };
+  }
+}
+const t0$a = template("<div uni-view class=uni-swiper-item-content>");
+const t1$6 = template('<div uni-swiper-item uni-view class=uni-swiper-item style="position: absolute; visibility: hidden;">', 1);
 const _uniSwiperItemElement = { value: "SWIPER-ITEM" };
-const _sfc_main$c = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$a = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "swiper-item",
     rootElement: {
@@ -21716,13 +22523,13 @@ const _sfc_main$c = /* @__PURE__ */ defineVaporComponent({
         handleUnMounted();
       });
     });
-    const n0 = t1$8();
+    const n0 = t1$6();
     initUniElement(n0, _uniSwiperItemElement);
     setInsertionState(n0);
     createIf(
       () => unref(autoHeight),
       () => {
-        const n4 = t0$c();
+        const n4 = t0$a();
         setInsertionState(n4);
         createSlot();
         return n4;
@@ -21738,7 +22545,7 @@ const _sfc_main$c = /* @__PURE__ */ defineVaporComponent({
     return n0;
   }
 });
-const _UniSwitchElement = class _UniSwitchElement extends UniViewElement {
+class UniSwitchElement extends UniViewElement {
   constructor() {
     super(...arguments);
     this.tagName = "SWITCH";
@@ -21754,14 +22561,15 @@ const _UniSwitchElement = class _UniSwitchElement extends UniViewElement {
     this._checked = val;
     (_a = this.vm) == null ? void 0 : _a.setSwitchChecked(val);
   }
-};
-_UniSwitchElement.__uniElement = { vm: true, init() {
-  Object.defineProperty(this, "_checked", { value: false, writable: true, enumerable: true, configurable: true });
-} };
-let UniSwitchElement = _UniSwitchElement;
-const t0$b = template("<div uni-switch uni-view role=switch><div uni-view>", 1);
+  static get __uniElement() {
+    return { vm: true, init() {
+      Object.defineProperty(this, "_checked", { value: false, writable: true, enumerable: true, configurable: true });
+    } };
+  }
+}
+const t0$9 = template("<div uni-switch uni-view role=switch><div uni-view>", 1);
 const _uniSwitchElement = { value: "SWITCH" };
-const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$9 = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "switch",
     // @ts-ignore
@@ -21772,6 +22580,7 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
   },
   __name: "switch",
   props: {
+    modelValue: { type: Boolean, default: void 0 },
     color: { default: "", type: String },
     disabled: { type: Boolean, default: false },
     checked: { type: Boolean, default: false },
@@ -21780,7 +22589,7 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
     thumbActiveClass: { default: "", type: null },
     switchActiveClass: { default: "", type: null }
   },
-  emits: ["change"],
+  emits: ["update:modelValue", "update:checked", "change"],
   setup(__props, { expose: __expose, emit: __emit }) {
     var _a;
     const props2 = __props;
@@ -21788,21 +22597,19 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
     const attrs2 = useAttrs$1();
     const id2 = attrs2.id;
     const proxy = (_a = getCurrentInstance()) == null ? void 0 : _a.proxy;
-    class UniCustomEvent3 {
-      constructor(type, detail) {
-        this.detail = detail;
-      }
-    }
-    class UniSwitchChangeEvent extends UniCustomEvent3 {
+    class UniSwitchChangeEvent extends UniCustomEvent$1 {
       constructor(value) {
-        super("change", { value });
+        super("change", {
+          detail: { value }
+        });
       }
     }
     const emit2 = __emit;
     const formCtx = inject(FORM_KEY, null);
     const labelCtx = inject(LABEL_KEY, null);
     let unregisterLabelTarget = null;
-    const isChecked = ref(props2.checked);
+    const localChecked = ref(props2.checked);
+    const isChecked = computed(() => props2.modelValue ?? localChecked.value);
     const activeStyle = computed(() => {
       if (isChecked.value && props2.color) {
         return { "background-color": props2.color };
@@ -21812,13 +22619,22 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
     const initialChecked = ref(false);
     const enableTransition = ref(false);
     const setChecked = (checked) => {
-      isChecked.value = checked;
+      if (isChecked.value === checked)
+        return;
+      if (props2.modelValue == null)
+        localChecked.value = checked;
+      emit2("update:modelValue", checked);
+      emit2("update:checked", checked);
     };
+    watch(() => props2.modelValue, (value, previous) => {
+      if (value == null && previous != null)
+        localChecked.value = previous;
+    }, { flush: "sync" });
     watch(() => props2.checked, (value) => {
-      setChecked(value);
+      localChecked.value = value;
     });
     onMounted(() => {
-      initialChecked.value = props2.checked;
+      initialChecked.value = isChecked.value;
       if (formCtx && props2.name) {
         formCtx.registerField({
           name: props2.name,
@@ -21856,12 +22672,16 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
       unregisterLabelTarget == null ? void 0 : unregisterLabelTarget();
       unregisterLabelTarget = null;
     });
-    const handleTap = () => {
+    const handleTap = async () => {
       if (props2.disabled) {
         return;
       }
-      setChecked(!isChecked.value);
-      emit2("change", new UniSwitchChangeEvent(isChecked.value));
+      const controlled = props2.modelValue != null;
+      const checked = !isChecked.value;
+      setChecked(checked);
+      if (controlled)
+        await nextTick();
+      emit2("change", new UniSwitchChangeEvent(checked));
     };
     __expose({
       getSwitchChecked: () => {
@@ -21871,7 +22691,7 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
         setChecked(checked);
       }
     });
-    const n0 = t0$b();
+    const n0 = t0$9();
     const n1 = child(n0);
     initUniElement(n0, _uniSwitchElement);
     on$1(n0, "keydown", (e2) => unref(handleKeydown)(e2));
@@ -21902,9 +22722,10 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
     return n0;
   }
 });
-const t0$a = template('<div uni-view style="position: relative; overflow-anchor: none"><!><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
+const t0$8 = template('<div uni-view style="position: relative; overflow-anchor: none"><!><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
 const _uniWaterflowElement = { value: "WATERFLOW" };
-const _sfc_main$a = /* @__PURE__ */ defineVaporComponent({
+const defaultItemSize = 100;
+const _sfc_main$8 = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "waterflow",
     rootElement: {
@@ -21944,7 +22765,7 @@ const _sfc_main$a = /* @__PURE__ */ defineVaporComponent({
     let layoutCrossAxisCount = 2;
     let placeholderSize = 0;
     let scrollOffset = 0;
-    let cachedSizeStart = 200;
+    let maxItemSize = defaultItemSize;
     let queued = false;
     let destroyed = false;
     let pendingScrollId = props2.scrollIntoView;
@@ -21973,11 +22794,11 @@ const _sfc_main$a = /* @__PURE__ */ defineVaporComponent({
       const oldItems = keyItemMap;
       keyItemMap = /* @__PURE__ */ new Map();
       list2 = keys.map((key, index2) => {
-        const instance2 = itemInstanceMap.get(key);
+        const instance = itemInstanceMap.get(key);
         const item = oldItems.get(key) || {
           key,
           index: index2,
-          size: instance2 ? instance2.size : -1,
+          size: instance ? instance.size : -1,
           offsetX: 0,
           offsetY: 0,
           maxEndOffset: 0
@@ -22001,7 +22822,7 @@ const _sfc_main$a = /* @__PURE__ */ defineVaporComponent({
       }
     }
     function realItemSize(item) {
-      return item.size < 0 ? 150 : item.size;
+      return item.size < 0 ? defaultItemSize : item.size;
     }
     function rebuildItemOffsetsFrom(start) {
       const columns = new Array(layoutCrossAxisCount).fill(0);
@@ -22056,6 +22877,7 @@ const _sfc_main$a = /* @__PURE__ */ defineVaporComponent({
       const item = keyItemMap.get(key);
       if (!item || item.size === height)
         return;
+      maxItemSize = Math.max(maxItemSize, height);
       item.size = height;
       rebuildItemOffsetsFrom(item.index);
       queueLayout();
@@ -22084,15 +22906,14 @@ const _sfc_main$a = /* @__PURE__ */ defineVaporComponent({
           scrollingToItemKey = key;
           scrollingToItemOffset = -1;
           scrollingToItemTimestamp = Date.now();
-          cachedSizeStart = 0;
         }
       }
       if (scrollingToItemKey !== void 0) {
         const item = keyItemMap.get(scrollingToItemKey);
         if (item && item.offsetY !== scrollingToItemOffset) {
           scrollingToItemOffset = item.offsetY;
-          const animation2 = attrs2["scroll-with-animation"];
-          const animated = (animation2 === "" || animation2 === true || animation2 === "true") && Date.now() - scrollingToItemTimestamp < 300;
+          const animation = attrs2["scroll-with-animation"];
+          const animated = (animation === "" || animation === true || animation === "true") && Date.now() - scrollingToItemTimestamp < 300;
           scrollElement.value.scrollTo({
             top: item.offsetY,
             behavior: animated ? "smooth" : "instant"
@@ -22101,13 +22922,15 @@ const _sfc_main$a = /* @__PURE__ */ defineVaporComponent({
             scrollOffset = scrollElement.value.scrollTop;
         }
       }
-      itemInstanceMap.forEach((instance2, key) => {
+      itemInstanceMap.forEach((instance, key) => {
         const item = keyItemMap.get(key);
         if (item)
-          instance2.updateItemOffset(item.offsetX, item.offsetY);
+          instance.updateItemOffset(item.offsetX, item.offsetY);
       });
+      const cachedSize = maxItemSize * 2;
+      const cachedSizeStart = scrollingToItemKey === void 0 ? cachedSize : 0;
       const min = Math.max(0, scrollOffset - cachedSizeStart + 0.2);
-      const max = scrollOffset + size + 200 - 0.2;
+      const max = scrollOffset + size + cachedSize - 0.2;
       let low = 0;
       let high = list2.length;
       while (low < high) {
@@ -22138,7 +22961,6 @@ const _sfc_main$a = /* @__PURE__ */ defineVaporComponent({
       clearTimeout(scrollEndTimer);
       updateRenderList();
       scrollingToItemKey = void 0;
-      cachedSizeStart = 200;
     }
     const observer = new ResizeObserver((entries2) => {
       const entry = entries2[entries2.length - 1];
@@ -22186,27 +23008,21 @@ const _sfc_main$a = /* @__PURE__ */ defineVaporComponent({
       onScroll: () => onScroll,
       onScrollend: () => onScrollEnd
     }, {
-      "refresher": extend$1(() => {
-        const n4 = createSlot(
-          "refresher",
-          null,
-          null,
-          4
-          /* FORWARDED */
-        );
+      "refresher": extend$1((_slotProps, _uniTextMode) => {
+        const n4 = createSlot("refresher", null, null, 4 | (_uniTextMode ? 256 : 0));
         return n4;
       }, {
         _: 1
         /* NON_STABLE */
       }),
-      "default": () => {
-        const n3 = t0$a();
+      "default": (_slotProps1, _uniTextMode1) => {
+        const n3 = t0$8();
         const n2 = child(n3);
         const n1 = next(n2);
         setInsertionState(n3, n2);
         createSlot();
         setStaticTemplateRef(n1, placeholderElement, null, "placeholderElement");
-        const n6 = createSlot("load-more");
+        const n6 = createSlot("load-more", null, null, 0 | (_uniTextMode1 ? 256 : 0));
         return [n3, n6];
       }
     }, true));
@@ -22219,11 +23035,11 @@ const _sfc_main$a = /* @__PURE__ */ defineVaporComponent({
     return n7;
   }
 });
-const _t0$7 = template('<text class="uni-video-icon uni-video-toast-icon">', false, 1);
-const _t1$2 = template("<div><!><div class=uni-video-toast-draw></div>");
-const _t2$1 = template('<div class=uni-video-container><video></video><div class="uni-video-bar uni-video-bar-full"><div class=uni-video-controls><div></div><div class=uni-video-current-time> </div><div class=uni-video-progress-container><div><div class=uni-video-progress-buffered></div><div class=uni-video-progress-played></div><div><div class=uni-video-inner></div></div></div></div><div class=uni-video-duration> </div></div><div></div><div></div></div><div style="z-index: 0;" class=uni-video-danmu></div> <div class=uni-video-loading></div><div><div class=uni-video-toast-title><span class=uni-video-toast-title-current-time> </span> </div></div><div class=uni-video-slots> ', 1);
-const _t3$1 = template('<div class=uni-video-cover><div class="uni-video-cover-play-button uni-video-icon"></div>', 1);
-const _t4$1 = template('<text class="uni-video-icon uni-video-toast-icon">', 1, 1);
+const _t0$7 = template("<div> <div class=uni-video-toast-draw></div>");
+const _t1$3 = template('<div><video></video><div><div></div><div class=uni-video-current-time> </div><div><div></div></div><div class=uni-video-duration> </div><div></div><div></div></div><div style="z-index: 0;" class=uni-video-danmu></div> <!><div><span class=uni-video-toast-title-current-time> </span> </div><div class=uni-video-slots> ', 1);
+const _t2$1 = template("<div class=uni-video-cover>", 1);
+const _t3$1 = template('<div class="uni-video-cover-play-button uni-video-icon">', 1);
+const _t4$1 = template('<span class="uni-video-icon uni-video-toast-icon">', 1);
 function formatTime(val) {
   val = val > 0 && val < Infinity ? val : 0;
   const h = Math.floor(val / 3600);
@@ -22327,9 +23143,7 @@ function useGesture(props2, videoState, videoRef, fullscreenState) {
         state.gestureType = "stop";
         return;
       }
-      changeToastThin();
-      state.gestureType = "volume";
-      state.volumeOld = video.volume;
+      startVolume();
       if (!fullscreenState.fullscreen) {
         stop();
       }
@@ -22344,9 +23158,16 @@ function useGesture(props2, videoState, videoRef, fullscreenState) {
       event.preventDefault();
     }
     if (state.gestureType === "progress" && state.currentTimeOld !== state.currentTimeNew) {
-      video.currentTime = state.currentTimeNew;
+      if (event.type === "touchcancel") {
+        state.currentTimeNew = state.currentTimeOld;
+      } else {
+        video.currentTime = state.currentTimeNew;
+      }
     }
-    state.gestureType = "none";
+    if (state.gestureType === "volume")
+      endVolume();
+    else
+      state.gestureType = "none";
   }
   function changeProgress(x) {
     const duration = videoState.currentDuration;
@@ -22375,8 +23196,26 @@ function useGesture(props2, videoState, videoRef, fullscreenState) {
       state.volumeNew = value;
     }
   }
+  function startVolume() {
+    changeToastThin();
+    state.gestureType = "volume";
+    state.volumeOld = videoRef.value.volume;
+    state.volumeNew = state.volumeOld;
+  }
+  function endVolume() {
+    state.gestureType = "none";
+    if (changeToastThinTimer != null)
+      clearTimeout(changeToastThinTimer);
+    changeToastThinTimer = null;
+    clearChangeShowToast();
+    state.toastThin = false;
+  }
+  onBeforeUnmount(endVolume);
   return {
     state,
+    startVolume,
+    changeVolume,
+    endVolume,
     onTouchstart,
     onTouchmove,
     onTouchend
@@ -22588,7 +23427,7 @@ function useVideo(props2, attrs2, trigger) {
     onTimeUpdate
   };
 }
-function useControls(props2, videoState, seek, seeking) {
+function useControls(props2, videoState, containerRef, gesture, seek, seeking) {
   const progressRef = ref(null);
   const ballRef = ref(null);
   const centerPlayBtnShow = computed(() => props2.showCenterPlayBtn && !videoState.start);
@@ -22603,18 +23442,10 @@ function useControls(props2, videoState, seek, seeking) {
     controlsVisible
   });
   function clickProgress(event) {
-    const $progress = progressRef.value;
-    let element = event.target;
-    let x = event.offsetX;
-    while (element && element !== $progress) {
-      x += element.offsetLeft;
-      element = element.parentNode;
-    }
-    const w = $progress.offsetWidth;
-    let progress = 0;
-    if (x >= 0 && x <= w) {
-      progress = x / w;
-      seek(videoState.currentDuration * progress);
+    const rect = progressRef.value.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    if (rect.width > 0 && x >= 0 && x <= rect.width) {
+      seek(videoState.currentDuration * x / rect.width);
     }
   }
   function toggleControls() {
@@ -22632,10 +23463,12 @@ function useControls(props2, videoState, seek, seeking) {
       hideTiming = null;
     }
   }
+  let removeProgressListeners;
   onBeforeUnmount(() => {
     if (hideTiming) {
       clearTimeout(hideTiming);
     }
+    removeProgressListeners == null ? void 0 : removeProgressListeners();
   });
   watch(() => state.controlsShow && videoState.playing && !state.controlsTouching, (val) => {
     if (val) {
@@ -22650,54 +23483,185 @@ function useControls(props2, videoState, seek, seeking) {
     let originY;
     let moveOnce = true;
     let originProgress;
+    let trackWidth;
+    let trackLeft;
+    let mouseDragging = false;
+    let draggingTrack = false;
+    let draggingVideo = false;
+    let draggingVolume = false;
+    let suppressClick = false;
     const ball = ballRef.value;
-    function touchmove2(event) {
-      const toucher = event.targetTouches[0];
+    const progress = progressRef.value;
+    const container = containerRef.value;
+    function updateDrag(event) {
+      const toucher = event.type === "touchmove" ? event.targetTouches[0] : event;
       const pageX = toucher.pageX;
       const pageY = toucher.pageY;
-      if (moveOnce && Math.abs(pageX - originX) < Math.abs(pageY - originY)) {
-        touchend(event);
+      if (pageX === originX && pageY === originY && moveOnce)
+        return;
+      if ((event.type === "touchmove" || mouseDragging && draggingVideo) && moveOnce && Math.abs(pageX - originX) < Math.abs(pageY - originY)) {
+        if (mouseDragging && (props2.pageGesture || props2.vslideGesture)) {
+          gesture.startVolume();
+          draggingVolume = true;
+          moveOnce = false;
+        } else {
+          if (mouseDragging)
+            mousecancel();
+          else
+            endDrag(event);
+          return;
+        }
+      }
+      if (draggingVolume) {
+        gesture.changeVolume(pageY - originY);
+        event.preventDefault();
+        event.stopPropagation();
         return;
       }
-      moveOnce = false;
-      const progressEl = progressRef.value;
-      const w = progressEl.offsetWidth;
-      let progress = originProgress + (pageX - originX) / w * 100;
-      if (progress < 0) {
-        progress = 0;
-      } else if (progress > 100) {
-        progress = 100;
+      if (mouseDragging && draggingVideo && !props2.enableProgressGesture) {
+        mousecancel();
+        return;
       }
-      videoState.progress = progress;
-      seeking == null ? void 0 : seeking(videoState.currentDuration * progress / 100);
+      if (moveOnce && pageX === originX)
+        return;
+      if (mouseDragging && moveOnce)
+        state.controlsVisible = true;
+      moveOnce = false;
+      let progress2 = mouseDragging && draggingTrack ? (toucher.clientX - trackLeft) / trackWidth * 100 : originProgress + (pageX - originX) / trackWidth * 100;
+      if (progress2 < 0) {
+        progress2 = 0;
+      } else if (progress2 > 100) {
+        progress2 = 100;
+      }
+      if (!state.seeking || progress2 !== videoState.progress) {
+        videoState.progress = progress2;
+        seeking == null ? void 0 : seeking(videoState.currentDuration * progress2 / 100);
+      }
       state.seeking = true;
       event.preventDefault();
       event.stopPropagation();
     }
-    function touchend(event) {
+    function endDrag(event) {
+      if (mouseDragging)
+        return;
       state.controlsTouching = false;
       if (state.touching) {
-        ball.removeEventListener("touchmove", touchmove2, passiveOptions2);
-        if (!moveOnce) {
+        ball.removeEventListener("touchmove", updateDrag, passiveOptions2);
+        if (state.seeking) {
           event.preventDefault();
           event.stopPropagation();
-          seek(videoState.currentDuration * videoState.progress / 100);
+          if (event.type === "touchcancel")
+            resetProgress();
+          else
+            seek(videoState.currentDuration * videoState.progress / 100);
         }
+        state.seeking = false;
         state.touching = false;
       }
     }
-    ball.addEventListener("touchstart", (event) => {
+    function start(toucher, fromVideo = false) {
+      const rect = (fromVideo ? container : progress).getBoundingClientRect();
+      trackWidth = rect.width;
+      if (!trackWidth)
+        return false;
+      trackLeft = rect.left;
+      suppressClick = false;
       state.controlsTouching = true;
-      const toucher = event.targetTouches[0];
       originX = toucher.pageX;
       originY = toucher.pageY;
       originProgress = videoState.progress;
       moveOnce = true;
+      state.seeking = false;
       state.touching = true;
-      ball.addEventListener("touchmove", touchmove2, passiveOptions2);
-    });
-    ball.addEventListener("touchend", touchend);
-    ball.addEventListener("touchcancel", touchend);
+      return true;
+    }
+    function touchstart2(event) {
+      if (state.touching || !start(event.targetTouches[0]))
+        return;
+      ball.addEventListener("touchmove", updateDrag, passiveOptions2);
+    }
+    function releaseMouse() {
+      if (draggingVolume) {
+        gesture.endVolume();
+        draggingVolume = false;
+      }
+      mouseDragging = false;
+      window.removeEventListener("mousemove", mousemove, true);
+      window.removeEventListener("mouseup", mouseend, true);
+      window.removeEventListener("blur", mousecancel);
+    }
+    function mousestart(event) {
+      if (event.button !== 0 || state.touching)
+        return;
+      suppressClick = false;
+      const target = event.target;
+      const fromVideo = !progress.contains(target);
+      if (fromVideo && (!props2.enableProgressGesture && !props2.pageGesture && !props2.vslideGesture || target.closest(".uni-video-bar, .uni-video-cover-play-button, .uni-video-slots")))
+        return;
+      if (!start(event, fromVideo))
+        return;
+      draggingTrack = !fromVideo && !ball.contains(target);
+      draggingVideo = fromVideo;
+      event.preventDefault();
+      event.stopPropagation();
+      mouseDragging = true;
+      window.addEventListener("mousemove", mousemove, {
+        capture: true,
+        passive: false
+      });
+      window.addEventListener("mouseup", mouseend, true);
+      window.addEventListener("blur", mousecancel);
+    }
+    function mousemove(event) {
+      if (!(event.buttons & 1)) {
+        mouseend(event);
+        return;
+      }
+      updateDrag(event);
+    }
+    function mouseend(event) {
+      if (event.type === "mouseup" && event.button !== 0)
+        return;
+      if (!moveOnce || event.pageX !== originX || event.pageY !== originY)
+        updateDrag(event);
+      suppressClick = !moveOnce;
+      releaseMouse();
+      endDrag(event);
+    }
+    function mousecancel() {
+      suppressClick = !moveOnce;
+      releaseMouse();
+      state.controlsTouching = state.touching = false;
+      resetProgress();
+    }
+    function resetProgress() {
+      if (state.seeking) {
+        videoState.progress = originProgress;
+        seeking == null ? void 0 : seeking(videoState.currentDuration * originProgress / 100);
+        state.seeking = false;
+      }
+    }
+    function click(event) {
+      if (!suppressClick)
+        return;
+      suppressClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    container.addEventListener("mousedown", mousestart);
+    container.addEventListener("click", click, true);
+    ball.addEventListener("touchstart", touchstart2);
+    ball.addEventListener("touchend", endDrag);
+    ball.addEventListener("touchcancel", endDrag);
+    removeProgressListeners = () => {
+      releaseMouse();
+      container.removeEventListener("mousedown", mousestart);
+      container.removeEventListener("click", click, true);
+      ball.removeEventListener("touchstart", touchstart2);
+      ball.removeEventListener("touchmove", updateDrag);
+      ball.removeEventListener("touchend", endDrag);
+      ball.removeEventListener("touchcancel", endDrag);
+    };
   });
   return {
     state,
@@ -22817,7 +23781,7 @@ function useContext(play, pause, stop, seek, sendDanmu, playbackRate, requestFul
   }, id2, true);
 }
 function useProgressing(videoState, gestureState, controlsState, autoHideEnd, autoHideStart) {
-  const progressing = computed(() => gestureState.gestureType === "progress" || controlsState.touching);
+  const progressing = computed(() => gestureState.gestureType === "progress" || controlsState.touching && controlsState.seeking);
   watch(progressing, (val) => {
     videoState.pauseUpdatingCurrentTime = val;
     controlsState.controlsTouching = val;
@@ -22947,8 +23911,9 @@ function useVideoComponent(props2, { emit: emit2, attrs: attrs2, slots }) {
   const { videoRef, state: videoState, play, pause, stop, seek, playbackRate, toggle, onDurationChange, onLoadedMetadata, onProgress, onWaiting, onVideoError, onPlay, onPause, onEnded, onTimeUpdate } = useVideo(props2, attrs2, trigger);
   const { state: danmuState, danmuRef, updateDanmu, toggleDanmu, sendDanmu } = useDanmu(props2, videoState);
   const { state: fullscreenState, onFullscreenChange, emitFullscreenChange, toggleFullscreen, requestFullScreen, exitFullScreen } = useFullscreen(trigger, containerRef, videoRef, userActionState, rootRef);
-  const { state: gestureState, onTouchstart, onTouchend, onTouchmove } = useGesture(props2, videoState, videoRef, fullscreenState);
-  const { state: controlsState, progressRef, ballRef, clickProgress, toggleControls, autoHideEnd, autoHideStart } = useControls(props2, videoState, seek, (currentTimeNew) => {
+  const gesture = useGesture(props2, videoState, videoRef, fullscreenState);
+  const { state: gestureState, onTouchstart, onTouchend, onTouchmove } = gesture;
+  const { state: controlsState, progressRef, ballRef, clickProgress, toggleControls, autoHideEnd, autoHideStart } = useControls(props2, videoState, containerRef, gesture, seek, (currentTimeNew) => {
     gestureState.currentTimeNew = currentTimeNew;
   });
   useContext(play, pause, stop, seek, sendDanmu, playbackRate, requestFullScreen, exitFullScreen);
@@ -22969,29 +23934,26 @@ function useVideoComponent(props2, { emit: emit2, attrs: attrs2, slots }) {
     render: () => {
       return (() => {
         const _setTemplateRef = createTemplateRefSetter();
-        const _n0 = _t2$1();
+        const _n0 = _t1$3();
         const _n1 = child(_n0);
         const _n2 = next(_n1);
-        let _p0 = child(_n2);
-        const _n3 = child(_p0);
+        const _n3 = child(_n2);
         const _n4 = next(_n3);
         const _n5 = next(_n4);
-        const _n9 = child(_n5);
-        const _n6 = child(_n9);
-        const _n7 = next(_n6);
+        const _n6 = child(_n5);
+        const _n7 = next(_n5);
         const _n8 = next(_n7);
-        const _n10 = next(_n5);
-        const _n11 = next(_p0);
-        const _n12 = next(_n11);
-        const _n13 = next(_n2);
-        const _n14 = next(_n13, true);
-        const _n27 = next(_n14);
-        const _n30 = next(_n27);
-        const _n28 = child(child(_n30));
-        const _n29 = next(_n28, true);
-        const _n31 = next(_n30);
+        const _n9 = next(_n8);
+        const _n10 = next(_n2);
+        const _n11 = next(_n10, true);
+        const _n23 = next(_n11);
+        const _n21 = next(_n23);
+        const _n19 = child(_n21);
+        const _n20 = next(_n19, true);
+        const _n22 = next(_n21);
         on$1(_n0, "touchstart", onTouchstart);
         on$1(_n0, "touchend", onTouchend);
+        on$1(_n0, "touchcancel", onTouchend);
         on$1(_n0, "touchmove", onTouchmove);
         on$1(
           _n0,
@@ -23026,23 +23988,28 @@ function useVideoComponent(props2, { emit: emit2, attrs: attrs2, slots }) {
         setNodes(_x4, () => formatTime(videoState.currentTime));
         on$1(_n5, "click", withModifiers(clickProgress, ["stop"]));
         applyVShow(_n5, () => props2.showProgress);
-        applyVShow(_n10, () => props2.showProgress);
-        const _x10 = txt(_n10);
-        setNodes(_x10, () => formatTime(videoState.currentDuration));
-        applyVShow(_n11, () => props2.danmuBtn);
-        on$1(_n11, "click", withModifiers(toggleDanmu, ["stop"]));
-        applyVShow(_n12, () => props2.showFullscreenBtn);
-        on$1(_n12, "click", withModifiers(() => toggleFullscreen(!fullscreenState.fullscreen), ["stop"]));
-        applyVShow(_n13, () => videoState.start && danmuState.enable);
-        setNodes(_n14, () => controlsState.centerPlayBtnShow && (() => {
-          const _n02 = _t3$1();
-          const _n16 = child(_n02);
+        on$1(_n6, "click", withModifiers(() => {
+        }, ["stop"]));
+        applyVShow(_n7, () => props2.showProgress);
+        const _x7 = txt(_n7);
+        setNodes(_x7, () => formatTime(videoState.currentDuration));
+        applyVShow(_n8, () => props2.danmuBtn);
+        on$1(_n8, "click", withModifiers(toggleDanmu, ["stop"]));
+        applyVShow(_n9, () => props2.showFullscreenBtn);
+        on$1(_n9, "click", withModifiers(() => toggleFullscreen(!fullscreenState.fullscreen), ["stop"]));
+        applyVShow(_n10, () => videoState.start && danmuState.enable);
+        setNodes(_n11, () => controlsState.centerPlayBtnShow && (() => {
+          const _n02 = _t2$1();
           on$1(_n02, "click", withModifiers(() => {
           }, ["stop"]));
-          on$1(_n16, "click", withModifiers(play, ["stop"]));
+          return _n02;
+        })(), () => controlsState.centerPlayBtnShow && (() => {
+          const _n02 = _t3$1();
+          on$1(_n02, "click", withModifiers(play, ["stop"]));
           return _n02;
         })());
         renderEffect(() => {
+          setClassName(_n0, 1 | (props2.enableProgressGesture || props2.pageGesture || props2.vslideGesture ? 2 : 0), [" uni-video-container", " uni-video-container-seekable"]);
           setDynamicProps(_n1, [
             {
               style: { "object-fit": props2.objectFit },
@@ -23063,65 +24030,72 @@ function useVideoComponent(props2, { emit: emit2, attrs: attrs2, slots }) {
             }
           ]);
           _setTemplateRef(_n1, videoRef);
+          setClassName(_n2, 1 | 2 | (!props2.showProgress ? 4 : 0), [
+            " uni-video-bar",
+            " uni-video-bar-full",
+            " uni-video-bar-no-progress"
+          ]);
           setClassName(_n3, 1 | 2 | (!videoState.playing ? 4 : 0) | (videoState.playing ? 8 : 0), [
             " uni-video-icon",
             " uni-video-control-button",
             " uni-video-control-button-play",
             " uni-video-control-button-pause"
           ]);
-          setClassName(_n9, 1 | (progressing.value ? 2 : 0), [" uni-video-progress", " uni-video-progress-progressing"]);
-          setStyle(_n6, {
-            width: videoState.buffered - videoState.progress + "%",
-            left: videoState.progress + "%"
+          setClassName(_n5, 1 | (progressing.value ? 2 : 0), [" uni-video-progress", " uni-video-progress-progressing"]);
+          setStyle(_n5, {
+            // 伪元素绘制播放和缓冲进度，圆点保留独立的拖动区域。
+            "--uni-video-progress": videoState.progress + "%",
+            "--uni-video-buffered": videoState.buffered + "%"
           });
-          setStyle(_n7, { width: videoState.progress + "%" });
-          setStyle(_n8, { left: videoState.progress + "%" });
-          setClassName(_n8, 1 | (progressing.value ? 2 : 0), [" uni-video-ball", " uni-video-ball-progressing"]);
-          _setTemplateRef(_n8, ballRef);
+          setStyle(_n6, { left: videoState.progress + "%" });
+          setClassName(_n6, 1 | (progressing.value ? 2 : 0), [" uni-video-ball", " uni-video-ball-progressing"]);
+          _setTemplateRef(_n6, ballRef);
           _setTemplateRef(_n5, progressRef);
-          setClassName(_n11, 1 | 2 | (danmuState.enable ? 4 : 0), [
+          setClassName(_n8, 1 | 2 | (danmuState.enable ? 4 : 0), [
             " uni-video-icon",
             " uni-video-danmu-button",
             " uni-video-danmu-button-active"
           ]);
-          setClassName(_n12, 1 | 2 | (fullscreenState.fullscreen ? 4 : 0), [
+          setClassName(_n9, 1 | 2 | (fullscreenState.fullscreen ? 4 : 0), [
             " uni-video-icon",
             " uni-video-fullscreen",
             " uni-video-type-fullscreen"
           ]);
-          _setTemplateRef(_n13, danmuRef);
+          _setTemplateRef(_n10, danmuRef);
         });
-        setInsertionState(_n27);
+        setInsertionState(_n0, _n23);
         createIf(() => gestureState.gestureType === "volume", () => {
-          const _n24 = _t1$2();
-          const _n23 = child(_n24);
-          const _n22 = next(_n23);
-          renderEffect(() => setClassName(_n24, 1 | (gestureState.toastThin ? 2 : 0), [" uni-video-toast-container", " uni-video-toast-container-thin"]));
-          setInsertionState(_n24, _n23);
-          createIf(() => !gestureState.toastThin && gestureState.volumeNew > 0 && gestureState.gestureType === "volume", () => {
-            const _n19 = _t0$7();
-            return _n19;
-          }, () => {
-            const _n21 = createNodes(() => !gestureState.toastThin && (() => {
-              const _n02 = _t4$1();
-              return _n02;
-            })());
-            return _n21;
-          }, 265);
-          setStyle(_n24, { marginTop: `5px` });
-          renderEffect(() => setStyle(_n22, { width: `${gestureState.volumeNew * 100}%` }));
-          return _n24;
+          const _n16 = _t0$7();
+          const _n14 = child(_n16, true);
+          const _n15 = next(_n14);
+          setNodes(_n14, () => !gestureState.toastThin && (() => {
+            const _n52 = _t4$1();
+            setInsertionState(_n52);
+            createIf(() => gestureState.volumeNew > 0, () => {
+              const _n24 = createNodes("");
+              return _n24;
+            }, () => {
+              const _n42 = createNodes("");
+              return _n42;
+            }, 266);
+            return _n52;
+          })());
+          renderEffect(() => {
+            setClassName(_n16, 1 | (gestureState.toastThin ? 2 : 0), [" uni-video-toast-container", " uni-video-toast-container-thin"]);
+            setStyle(_n15, { width: `${gestureState.volumeNew * 100}%` });
+          });
+          return _n16;
         }, () => {
-          const _n26 = createNodes(null);
-          return _n26;
-        }, 521);
-        const _x28 = txt(_n28);
-        setNodes(_x28, () => formatTime(gestureState.currentTimeNew));
-        setNodes(_n29, " / ", () => formatTime(videoState.currentDuration));
-        const _x31 = txt(_n31);
-        setNodes(_x31, () => slots.default && slots.default());
+          const _n18 = createNodes(null);
+          return _n18;
+        }, 265);
+        const _x19 = txt(_n19);
+        setNodes(_x19, () => formatTime(gestureState.currentTimeNew));
+        setNodes(_n20, " / ", () => formatTime(videoState.currentDuration));
+        const _x22 = txt(_n22);
+        setNodes(_x22, () => slots.default && slots.default());
         renderEffect(() => {
-          setClassName(_n30, 1 | (progressing.value ? 2 : 0), [" uni-video-toast", " uni-video-toast-progress"]);
+          setClassName(_n21, 1 | (progressing.value ? 2 : 0), [" uni-video-toast", " uni-video-toast-progress"]);
           _setTemplateRef(_n0, containerRef);
         });
         return _n0;
@@ -23159,7 +24133,7 @@ const indexVapor$2 = /* @__PURE__ */ defineBuiltInComponent({
     setInsertionState(root);
     insert(render(), root);
     Object.assign(root, methods);
-    Object.defineProperty(root, "uniTagName", uniTagName$3);
+    initUniElement(root, uniTagName$3);
     return root;
   }
 });
@@ -23186,7 +24160,7 @@ const onWebInvokeAppService = ({ name, arg }) => {
     }
   }
 };
-const Invoke = /* @__PURE__ */ once(
+const initWebViewBridge = /* @__PURE__ */ once(
   () => UniServiceJSBridge.on(ON_WEB_INVOKE_APP_SERVICE, onWebInvokeAppService)
 );
 const webViewProps = {
@@ -23195,48 +24169,15 @@ const webViewProps = {
     default: ""
   }
 };
-function useWebView(props2, emit2) {
-  Invoke();
-  const rootRef = ref(null);
-  const iframeRef = ref(null);
-  const { $attrs, $excludeAttrs, $listeners } = useAttrs({
-    excludeListeners: true
-  });
-  const trigger = useCustomEvent(rootRef, emit2);
-  const renderIframe = () => {
-    const iframe = document.createElement("iframe");
-    iframe.onload = function(event) {
-      trigger("load", event, { src: props2.src, url: props2.src });
-    };
-    watchEffect(() => {
-      for (const key in $attrs.value) {
-        if (hasOwn($attrs.value, key)) {
-          const attr2 = $attrs.value[key];
-          iframe[key] = attr2;
-        }
-      }
-    });
-    watchEffect(() => {
-      iframe.src = getRealPath(props2.src);
-    });
-    iframeRef.value = iframe;
-  };
-  renderIframe();
-  onMounted(() => {
-    var _a;
-    (_a = rootRef.value) == null ? void 0 : _a.appendChild(iframeRef.value);
-  });
-  return { rootRef, $listeners, $excludeAttrs };
-}
-const _t0$5 = template("<div>", 1);
-class UniWebViewElement extends UniViewElement {
+const _t0$5 = template("<iframe uni-web-view uni-view class=uni-webview>", 1);
+class UniWebViewElement extends UniElement2 {
   static [Symbol.hasInstance](value) {
-    return this === UniWebViewElement && value instanceof UniViewElement && value.hasAttribute("uni-web-view") || Function.prototype[Symbol.hasInstance].call(this, value);
+    const el = value;
+    return this === UniWebViewElement && (el == null ? void 0 : el.nodeType) === 1 && el.localName === "iframe" && el.hasAttribute("uni-web-view") || Function.prototype[Symbol.hasInstance].call(this, value);
   }
 }
 const uniTagName$2 = { value: "WEB-VIEW" };
 const indexVapor$1 = /* @__PURE__ */ defineBuiltInComponent({
-  inheritAttrs: false,
   name: "WebView",
   props: webViewProps,
   emits: ["load"],
@@ -23245,25 +24186,23 @@ const indexVapor$1 = /* @__PURE__ */ defineBuiltInComponent({
     class: UniWebViewElement
   },
   setup(props2, { emit: emit2 }) {
-    const { rootRef, $listeners, $excludeAttrs } = useWebView(props2, emit2);
+    initWebViewBridge();
+    const rootRef = ref(null);
+    const trigger = useCustomEvent(rootRef, emit2);
     const root = (() => {
       const _setTemplateRef = createTemplateRefSetter();
       const _n0 = _t0$5();
+      on$1(_n0, "load", (event) => trigger("load", event, {
+        src: props2.src,
+        url: props2.src
+      }));
       renderEffect(() => {
-        setDynamicProps(_n0, [
-          {
-            "uni-web-view": "",
-            "uni-view": "",
-            class: "uni-webview"
-          },
-          $listeners.value,
-          $excludeAttrs.value
-        ]);
+        setProp(_n0, "src", getRealPath(props2.src));
         _setTemplateRef(_n0, rootRef);
       });
       return _n0;
     })();
-    Object.defineProperty(root, "uniTagName", uniTagName$2);
+    initUniElement(root, uniTagName$2);
     return root;
   }
 });
@@ -25567,7 +26506,7 @@ const __syscom_0 = /* @__PURE__ */ defineBuiltInComponent({
       });
       return _n3;
     })();
-    Object.defineProperty(root, "uniTagName", uniTagName$1);
+    initUniElement(root, uniTagName$1);
     return root;
   }
 });
@@ -26221,7 +27160,7 @@ function useAd(props2, emit2, hasCustomTuiaMaterial) {
   return { rootRef, customTuiaVisible, $excludeAttrs, $listeners, ad };
 }
 const _t0$2 = template("<div class=uni-ad-custom-material> ");
-const _t1$1 = template("<div><div class=uni-ad-container></div>", 1);
+const _t1$2 = template("<div><div class=uni-ad-container></div>", 1);
 const uniTagName = { value: "AD" };
 const indexVapor = /* @__PURE__ */ defineBuiltInComponent({
   inheritAttrs: false,
@@ -26257,7 +27196,7 @@ const indexVapor = /* @__PURE__ */ defineBuiltInComponent({
     };
     const root = (() => {
       const _setTemplateRef = createTemplateRefSetter();
-      const _n6 = _t1$1();
+      const _n6 = _t1$2();
       const _n0 = child(_n6);
       on$1(_n0, "click", () => ad.report(41));
       renderEffect(() => {
@@ -26289,7 +27228,7 @@ const indexVapor = /* @__PURE__ */ defineBuiltInComponent({
       }, 265);
       return _n6;
     })();
-    Object.defineProperty(root, "uniTagName", uniTagName);
+    initUniElement(root, uniTagName);
     return root;
   }
 });
@@ -26298,15 +27237,15 @@ const index$4 = /* @__PURE__ */ defineUnsupportedComponent("ad-draw");
 const index$3 = /* @__PURE__ */ defineUnsupportedComponent("camera");
 const index$2 = /* @__PURE__ */ defineUnsupportedComponent("live-player");
 const index$1 = /* @__PURE__ */ defineUnsupportedComponent("live-pusher");
-function injectLifecycleHook(name, hook, publicThis, instance2) {
+function injectLifecycleHook(name, hook, publicThis, instance) {
   if (isFunction(hook)) {
-    injectHook(name, hook.bind(publicThis), instance2);
+    injectHook(name, hook.bind(publicThis), instance);
   }
 }
-function initHooks(options, instance2, publicThis) {
+function initHooks(options, instance, publicThis) {
   const mpType = options.mpType || publicThis.$mpType;
   if (!mpType || mpType === "component" || // instance.renderer 标识页面是否作为组件渲染
-  mpType === "page" && instance2.renderer === "component") {
+  mpType === "page" && instance.renderer === "component") {
     return;
   }
   Object.keys(options).forEach((name) => {
@@ -26314,33 +27253,36 @@ function initHooks(options, instance2, publicThis) {
       const hooks = options[name];
       if (isArray(hooks)) {
         hooks.forEach(
-          (hook) => injectLifecycleHook(name, hook, publicThis, instance2)
+          (hook) => injectLifecycleHook(name, hook, publicThis, instance)
         );
       } else {
-        injectLifecycleHook(name, hooks, publicThis, instance2);
+        injectLifecycleHook(name, hooks, publicThis, instance);
       }
     }
   });
   if (mpType === "page") {
-    instance2.__isVisible = true;
+    instance.__isVisible = true;
     try {
       let query;
-      query = instance2.__pageQuery;
-      const scriptLang = instance2.type.__scriptLang;
+      query = instance.__pageQuery;
+      const scriptLang = instance.type.__scriptLang;
       const isUTS = !scriptLang || scriptLang === "uts";
       if (true) {
-        query = isUTS ? new UTSJSONObject(decodedQuery(query)) : decodedQuery(query);
+        query = isUTS ? false ? (
+          // @ts-expect-error use globalThis.UTSJSONObject
+          new globalThis.UTSJSONObject(decodedQuery(query))
+        ) : new UTSJSONObject(decodedQuery(query)) : decodedQuery(query);
       }
       if (false)
         ;
       invokeHook(publicThis, ON_LOAD, query);
-      if (!instance2.vapor) {
-        delete instance2.attrs.__pageQuery;
+      if (!instance.vapor) {
+        delete instance.attrs.__pageQuery;
       }
       const $basePage = true ? publicThis.$basePage : publicThis.$page;
       if (true) {
         if (($basePage == null ? void 0 : $basePage.openType) !== "preloadPage") {
-          if (isDialogPageInstance(getPageInstanceByChild(instance2))) {
+          if (isDialogPageInstance(getPageInstanceByChild(instance))) {
             invokeNewDialogPageHook(publicThis.$page, ON_SHOW);
           } else {
             invokeHook(publicThis, ON_SHOW);
@@ -26352,22 +27294,11 @@ function initHooks(options, instance2, publicThis) {
     }
   }
 }
-function set(target, key, val) {
-  return target[key] = val;
-}
-function $callMethod(method, ...args) {
-  const fn = this[method];
-  if (fn) {
-    return fn(...args);
-  }
-  console.error(`method ${method} not found`);
-  return null;
-}
 function createErrorHandler(app) {
   const userErrorHandler = app.config.errorHandler;
-  return function errorHandler(err, instance2, info) {
+  return function errorHandler(err, instance, info) {
     if (userErrorHandler) {
-      userErrorHandler(err, instance2, info);
+      userErrorHandler(err, instance, info);
     }
     const appInstance = app._instance;
     if (!appInstance || !appInstance.proxy) {
@@ -26378,17 +27309,9 @@ function createErrorHandler(app) {
         invokeHook(appInstance.proxy, ON_ERROR, err);
       }
     } else {
-      logError(err, info, instance2 == null ? void 0 : instance2.$, false);
+      logError(err, info, instance == null ? void 0 : instance.$, false);
     }
   };
-}
-function mergeAsArray(to, from) {
-  return to ? [...new Set([].concat(to, from))] : from;
-}
-function initOptionMergeStrategies(optionMergeStrategies) {
-  UniLifecycleHooks.forEach((name) => {
-    optionMergeStrategies[name] = mergeAsArray;
-  });
 }
 let realAtob;
 const b64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
@@ -26466,26 +27389,123 @@ function uniIdMixin(globalProperties) {
 function initApp(app) {
   const appConfig = app.config;
   appConfig.errorHandler = invokeCreateErrorHandler(app, createErrorHandler);
-  initOptionMergeStrategies(appConfig.optionMergeStrategies);
   const globalProperties = appConfig.globalProperties;
   {
     if (__UNI_FEATURE_UNI_CLOUD__) {
       uniIdMixin(globalProperties);
     }
   }
-  {
-    globalProperties.$set = set;
-    globalProperties.$callMethod = $callMethod;
-  }
   setUniPageHooksInitializer(initVaporPageHooks);
   {
     invokeCreateVueAppHook(app);
   }
 }
-function initVaporPageHooks(instance2) {
-  const page = instance2;
+function initVaporPageHooks(instance) {
+  const page = instance;
   initHooks(page.type, page, page.proxy);
 }
+function removeLastPage() {
+  var _a;
+  const page = (_a = getCurrentPage()) == null ? void 0 : _a.vm;
+  if (!page) {
+    return;
+  }
+  const $page = getPage$BasePage(page);
+  removePage(normalizeRouteKey($page.path, $page.id));
+}
+const redirectTo = /* @__PURE__ */ defineAsyncApi(
+  API_REDIRECT_TO,
+  function redirectTo2(args, callbacks2) {
+    const { url, isAutomatedTesting } = args;
+    const { resolve, reject } = callbacks2;
+    if (!entryPageState.handledBeforeEntryPageRoutes) {
+      const options = { url, isAutomatedTesting };
+      redirectToPagesBeforeEntryPages.push(() => {
+        redirectTo2(options, callbacks2);
+      });
+      return;
+    }
+    return navigate({ type: API_REDIRECT_TO, url, isAutomatedTesting }).then(resolve).catch(reject);
+  },
+  RedirectToProtocol,
+  RedirectToOptions
+);
+function removeAllPages() {
+  const keys = getCurrentPagesMap().keys();
+  for (const routeKey of keys) {
+    removePage(routeKey);
+  }
+}
+const reLaunch = /* @__PURE__ */ defineAsyncApi(
+  API_RE_LAUNCH,
+  function reLaunch2(args, callbacks2) {
+    const { url, isAutomatedTesting } = args;
+    const { resolve, reject } = callbacks2;
+    if (!entryPageState.handledBeforeEntryPageRoutes) {
+      const options = { url, isAutomatedTesting };
+      reLaunchPagesBeforeEntryPages.push(() => {
+        reLaunch2(options, callbacks2);
+      });
+      return;
+    }
+    return navigate({ type: API_RE_LAUNCH, url, isAutomatedTesting }).then(resolve).catch(reject);
+  },
+  ReLaunchProtocol,
+  ReLaunchOptions
+);
+function removeNonTabBarPages(targetPageId) {
+  const curTabBarPageVm = getCurrentPageVm();
+  if (!curTabBarPageVm) {
+    return;
+  }
+  const pagesMap = getCurrentPagesMap();
+  const keys = pagesMap.keys();
+  for (const routeKey of keys) {
+    const page = pagesMap.get(routeKey);
+    if (!page.$.__isTabBar) {
+      removePage(routeKey);
+    } else {
+      page.$.__isActive = targetPageId !== void 0 && getPage$BasePage(page).id === targetPageId;
+    }
+  }
+  if (curTabBarPageVm.$.__isTabBar && (targetPageId === void 0 || getPage$BasePage(curTabBarPageVm).id !== targetPageId)) {
+    curTabBarPageVm.$.__isVisible = false;
+    invokeHook(curTabBarPageVm, ON_HIDE);
+  }
+}
+function isSamePage(url, $page) {
+  return url === $page.fullPath || url === "/" && $page.meta.isEntry;
+}
+function getTabBarPageId(url) {
+  const pages = getCurrentPagesMap().values();
+  for (const page of pages) {
+    const $page = getPage$BasePage(page);
+    if (isSamePage(url, $page)) {
+      page.$.__isActive = true;
+      return $page.id;
+    }
+  }
+}
+const switchTab = /* @__PURE__ */ defineAsyncApi(
+  API_SWITCH_TAB,
+  function switchTab2(args, callbacks2) {
+    const { url, tabBarText, isAutomatedTesting } = args;
+    const { resolve, reject } = callbacks2;
+    if (!entryPageState.handledBeforeEntryPageRoutes) {
+      const options = { url, tabBarText, isAutomatedTesting };
+      switchTabPagesBeforeEntryPages.push(() => {
+        switchTab2(options, callbacks2);
+      });
+      return;
+    }
+    return navigate(
+      { type: API_SWITCH_TAB, url, tabBarText, isAutomatedTesting },
+      void 0
+    ).then(resolve).catch(reject);
+  },
+  SwitchTabProtocol,
+  SwitchTabOptions
+);
 function initRouter(app) {
   const router2 = createRouter(createRouterOptions());
   setRouterInstance(router2);
@@ -26494,39 +27514,13 @@ function initRouter(app) {
     onMissingRoute: handleBeforeEntryPageRoutes
   });
   router2.beforeEach((to, from) => {
-    if (to && from && to.meta.isTabBar && from.meta.isTabBar) {
-      saveTabBarScrollPosition(from.meta.tabBarIndex);
-    }
   });
   app.router = router2;
   app.use(router2);
 }
-let positionStore = /* @__PURE__ */ Object.create(null);
-function getTabBarScrollPosition(id2) {
-  return positionStore[id2];
-}
-function saveTabBarScrollPosition(id2) {
-  if (typeof window !== "undefined") {
-    positionStore[id2] = {
-      left: window.pageXOffset,
-      top: window.pageYOffset
-    };
-  }
-}
 const scrollBehavior = (to, from, savedPosition) => {
-  if (savedPosition) {
-    return savedPosition;
-  } else {
-    if (to && from && to.meta.isTabBar && from.meta.isTabBar) {
-      const position = getTabBarScrollPosition(to.meta.tabBarIndex);
-      if (position) {
-        return position;
-      }
-    }
-    return {
-      left: 0,
-      top: 0
-    };
+  {
+    return false;
   }
 };
 function createRouterOptions() {
@@ -26575,12 +27569,12 @@ function initHistory() {
 }
 const index = {
   install(app) {
-    setRealPathResolver(getRealPath);
+    setRealPathResolver((src) => src && getRealPath(src));
     setNativeEventNormalizer(normalizeVaporNativeEvent);
+    document.documentElement.style.colorScheme = __uniConfig.darkmode ? "light dark" : "light";
     initApp(app);
-    initViewPlugin(app);
     initServicePlugin(app);
-    if (!app.config.warnHandler) {
+    if ((process.env.NODE_ENV !== "production" || false) && !app.config.warnHandler) {
       app.config.warnHandler = warnHandler;
     }
     if (__UNI_FEATURE_PAGES__) {
@@ -26588,9 +27582,9 @@ const index = {
     }
   }
 };
-function warnHandler(msg, instance2, trace) {
-  if (instance2) {
-    const internalInstance = "$" in instance2 ? instance2.$ : instance2;
+function warnHandler(msg, instance, trace) {
+  if (instance) {
+    const internalInstance = "$" in instance ? instance.$ : instance;
     const name = internalInstance.type.name;
     if ("PageMetaHead" === name) {
       return;
@@ -27079,13 +28073,13 @@ const getClipboardData = /* @__PURE__ */ defineAsyncApi(
   API_GET_CLIPBOARD_DATA,
   async (_, { resolve, reject }) => {
     initI18nGetClipboardDataMsgsOnce();
-    const { t: t12 } = useI18n();
+    const { t: t8 } = useI18n();
     try {
       const data = await navigator.clipboard.readText();
       resolve({ data });
     } catch (error) {
       _getClipboardData(resolve, () => {
-        reject(`${error} ${t12("uni.getClipboardData.fail")}`);
+        reject(`${error} ${t8("uni.getClipboardData.fail")}`);
       });
     }
   }
@@ -27529,7 +28523,7 @@ const chooseFile = /* @__PURE__ */ defineAsyncApi(
     extension
   }, { resolve, reject }) => {
     initI18nChooseFileMsgsOnce();
-    const { t: t12 } = useI18n();
+    const { t: t8 } = useI18n();
     if (fileInput) {
       document.body.removeChild(fileInput);
       fileInput = null;
@@ -27572,7 +28566,7 @@ const chooseFile = /* @__PURE__ */ defineAsyncApi(
     });
     fileInput.click();
     if (!getInteractStatus()) {
-      console.warn(t12("uni.chooseFile.notUserActivation"));
+      console.warn(t8("uni.chooseFile.notUserActivation"));
     }
   },
   ChooseFileProtocol,
@@ -27588,7 +28582,7 @@ const chooseImage = /* @__PURE__ */ defineAsyncApi(
     extension
   }, { resolve, reject }) => {
     initI18nChooseFileMsgsOnce();
-    const { t: t12 } = useI18n();
+    const { t: t8 } = useI18n();
     if (imageInput) {
       document.body.removeChild(imageInput);
       imageInput = null;
@@ -27631,7 +28625,7 @@ const chooseImage = /* @__PURE__ */ defineAsyncApi(
     });
     imageInput.click();
     if (!getInteractStatus()) {
-      console.warn(t12("uni.chooseFile.notUserActivation"));
+      console.warn(t8("uni.chooseFile.notUserActivation"));
     }
   },
   ChooseImageProtocol,
@@ -27642,7 +28636,7 @@ const chooseVideo = /* @__PURE__ */ defineAsyncApi(
   API_CHOOSE_VIDEO,
   ({ sourceType, extension }, { resolve, reject }) => {
     initI18nChooseFileMsgsOnce();
-    const { t: t12 } = useI18n();
+    const { t: t8 } = useI18n();
     if (videoInput) {
       document.body.removeChild(videoInput);
       videoInput = null;
@@ -27700,7 +28694,7 @@ const chooseVideo = /* @__PURE__ */ defineAsyncApi(
     });
     videoInput.click();
     if (!getInteractStatus()) {
-      console.warn(t12("uni.chooseFile.notUserActivation"));
+      console.warn(t8("uni.chooseFile.notUserActivation"));
     }
   },
   ChooseVideoProtocol,
@@ -28264,13 +29258,13 @@ const navigateBack = /* @__PURE__ */ defineAsyncApi(
 );
 const navigateTo = /* @__PURE__ */ defineAsyncApi(
   API_NAVIGATE_TO,
-  // @ts-expect-error
-  ({ url, events, isAutomatedTesting }, { resolve, reject }) => {
+  function navigateTo2(args, callbacks2) {
+    const { url, events, isAutomatedTesting } = args;
+    const { resolve, reject } = callbacks2;
     if (!entryPageState.handledBeforeEntryPageRoutes) {
-      navigateToPagesBeforeEntryPages.push({
-        args: { type: API_NAVIGATE_TO, url, events, isAutomatedTesting },
-        resolve,
-        reject
+      const options = { url, events, isAutomatedTesting };
+      navigateToPagesBeforeEntryPages.push(() => {
+        navigateTo2(options, callbacks2);
       });
       return;
     }
@@ -28299,18 +29293,31 @@ const preloadPage = /* @__PURE__ */ defineAsyncApi(
   },
   PreloadPageProtocol
 );
-const _t0$1 = template('<i class="uni-toast__icon uni-loading">', 3);
+const _t0$1 = template('<i class="uni-toast__icon uni-icon-font">', 1);
+const _t1$1 = template('<i class="uni-toast__icon uni-loading">', 3);
+function createToastIconVNode(icon) {
+  const element = (() => {
+    const _n0 = _t0$1();
+    setStyle(_n0, {
+      color: "#fff",
+      fontSize: "36px"
+    });
+    return _n0;
+  })();
+  element.textContent = icon === "success" ? ICON_FONT_SUCCESS_NO_CIRCLE : ICON_FONT_WARN;
+  return element;
+}
 function createToastIcon$1(icon) {
   switch (icon) {
     case "success":
     case "error": {
-      const element = createSvgIconVNode(icon === "success" ? ICON_PATH_SUCCESS_NO_CIRCLE : ICON_PATH_WARN, "#fff", 36);
-      element.setAttribute("class", "uni-toast__icon");
+      const element = createToastIconVNode(icon);
+      element.setAttribute("class", "uni-toast__icon uni-icon-font");
       return element;
     }
     case "loading":
       return (() => {
-        const _n0 = _t0$1();
+        const _n0 = _t1$1();
         return _n0;
       })();
     default:
@@ -28528,6 +29535,13 @@ function createToast(controller, args, type, pageId) {
   controller.token++;
   if (!controller.state) {
     controller.state = reactive(extend({}, args, { visible: false }));
+    if (controller === pageToast) {
+      onPageUnload((pageId2) => {
+        if (pageToast.pageId === pageId2 && pageToast.type === "onShowToast") {
+          hidePopup("onHideToast", pageToast);
+        }
+      });
+    }
     nextTick(() => {
       watchVisible(controller);
       if (controller === pageToast) {
@@ -28585,15 +29599,15 @@ const hideToast = /* @__PURE__ */ defineAsyncApi(
   HideToastOptions
 );
 function hidePopup(type, controller) {
-  const { t: t12 } = useI18n();
+  const { t: t8 } = useI18n();
   if (!controller.type) {
     return;
   }
   let warnMsg = "";
   if (type === "onHideToast" && controller.type !== "onShowToast") {
-    warnMsg = t12("uni.showToast.unpaired");
+    warnMsg = t8("uni.showToast.unpaired");
   } else if (type === "onHideLoading" && controller.type !== "onShowLoading") {
-    warnMsg = t12("uni.showLoading.unpaired");
+    warnMsg = t8("uni.showLoading.unpaired");
   }
   if (warnMsg) {
     return console.warn(warnMsg);
@@ -28609,11 +29623,6 @@ function hidePopup(type, controller) {
     }
   }, 10);
 }
-onPageUnload((pageId) => {
-  if (pageToast.pageId === pageId && pageToast.type === "onShowToast") {
-    hidePopup("onHideToast", pageToast);
-  }
-});
 function setNavigationBar(pageMeta, type, args, resolve, reject) {
   if (!pageMeta) {
     return reject("page not found");
@@ -28621,8 +29630,8 @@ function setNavigationBar(pageMeta, type, args, resolve, reject) {
   const { navigationBar } = pageMeta;
   switch (type) {
     case API_SET_NAVIGATION_BAR_COLOR:
-      const { frontColor, backgroundColor, animation: animation2 } = args;
-      const { duration, timingFunc } = animation2;
+      const { frontColor, backgroundColor, animation } = args;
+      const { duration, timingFunc } = animation;
       if (frontColor) {
         navigationBar.titleColor = frontColor === "#000000" ? "#000000" : "#ffffff";
       }
@@ -28662,8 +29671,12 @@ const setNavigationBarColor = /* @__PURE__ */ defineAsyncApi(
 const showNavigationBarLoading = /* @__PURE__ */ defineAsyncApi(
   API_SHOW_NAVIGATION_BAR_LOADING,
   (args, { resolve, reject }) => {
+    const pageMeta = getCurrentPageMeta();
+    if (pageMeta) {
+      setNavigationBarLoadingComponent(_sfc_main$p);
+    }
     setNavigationBar(
-      getCurrentPageMeta(),
+      pageMeta,
       API_SHOW_NAVIGATION_BAR_LOADING,
       args || {},
       resolve,
@@ -28696,11 +29709,76 @@ const setNavigationBarTitle = /* @__PURE__ */ defineAsyncApi(
   },
   SetNavigationBarTitleProtocol
 );
+const pageScrollFrames = /* @__PURE__ */ new WeakMap();
+function animatePageBodyScroll(pageBody, top, duration) {
+  const previousFrame = pageScrollFrames.get(pageBody);
+  if (previousFrame !== void 0) {
+    cancelAnimationFrame(previousFrame);
+    pageScrollFrames.delete(pageBody);
+  }
+  top = Math.max(
+    0,
+    Math.min(top, pageBody.scrollHeight - pageBody.clientHeight)
+  );
+  if (duration <= 0 || !Number.isFinite(duration)) {
+    pageBody.scrollTo({ top, behavior: "instant" });
+    return;
+  }
+  const startTop = pageBody.scrollTop;
+  if (startTop === top) {
+    return;
+  }
+  const startTime = performance.now();
+  let expectedTop = startTop;
+  function step(time) {
+    if (!pageBody.isConnected || Math.abs(pageBody.scrollTop - expectedTop) > 1) {
+      pageScrollFrames.delete(pageBody);
+      return;
+    }
+    const progress = Math.min(1, Math.max(0, (time - startTime) / duration));
+    pageBody.scrollTo({
+      top: startTop + (top - startTop) * progress,
+      // 逐帧写入必须跳过原生平滑滚动，包括业务 CSS 的 scroll-behavior。
+      behavior: "instant"
+    });
+    expectedTop = pageBody.scrollTop;
+    if (progress < 1) {
+      pageScrollFrames.set(pageBody, requestAnimationFrame(step));
+    } else {
+      pageScrollFrames.delete(pageBody);
+    }
+  }
+  pageScrollFrames.set(pageBody, requestAnimationFrame(step));
+}
+function scrollPageBodyTo(pageBody, top, selector, duration, offsetTop = 0) {
+  if (selector) {
+    const normalizedSelector = normalizePageSelector(selector);
+    const element = normalizedSelector !== selector && pageBody.matches(normalizedSelector) ? pageBody : pageBody.querySelector(normalizedSelector);
+    if (!element) {
+      return;
+    }
+    top = element === pageBody ? 0 : element.getBoundingClientRect().top - pageBody.getBoundingClientRect().top - pageBody.clientTop + pageBody.scrollTop;
+  }
+  animatePageBodyScroll(pageBody, top + offsetTop, duration);
+}
 const pageScrollTo = /* @__PURE__ */ defineAsyncApi(
   API_PAGE_SCROLL_TO,
-  ({ scrollTop, selector, duration }, { resolve }) => {
-    scrollTo(selector || scrollTop || 0, duration, true);
-    resolve();
+  ({ scrollTop, selector, duration, offsetTop }, { resolve }) => {
+    {
+      const page = getCurrentPage();
+      const pageBody = (page == null ? void 0 : page.vm) && getPageBody(page.vm.$);
+      if (pageBody) {
+        scrollPageBodyTo(
+          pageBody,
+          scrollTop || 0,
+          selector,
+          duration,
+          offsetTop
+        );
+      }
+      resolve();
+      return;
+    }
   },
   PageScrollToProtocol,
   PageScrollToOptions
@@ -29345,918 +30423,44 @@ const createEditorContextAsync = function(options) {
     );
   });
 };
-const POPUP_WIDTH = 300;
-const POPUP_EDGE = 6;
-function getPickerPopupStyle(popover, windowWidth, windowHeight, contentHeight) {
-  const availableWidth = Math.max(0, windowWidth - POPUP_EDGE * 2);
-  const availableHeight = Math.max(0, windowHeight - POPUP_EDGE * 2);
-  const width = Math.min(POPUP_WIDTH, availableWidth);
-  let height = Math.min(Math.max(0, contentHeight), availableHeight);
-  let left = (windowWidth - width) / 2;
-  let top = (windowHeight - height) / 2;
-  if (popover != null) {
-    left = Math.max(POPUP_EDGE, Math.min(windowWidth - width - POPUP_EDGE, popover.left));
-    const spaceAbove = Math.max(0, popover.top - POPUP_EDGE * 2);
-    const spaceBelow = Math.max(0, windowHeight - popover.top - popover.height - POPUP_EDGE * 2);
-    const above = spaceBelow < height && spaceAbove > spaceBelow;
-    height = Math.min(height, above ? spaceAbove : spaceBelow);
-    top = above ? popover.top - height - POPUP_EDGE : popover.top + popover.height + POPUP_EDGE;
-    top = Math.max(POPUP_EDGE, Math.min(windowHeight - height - POPUP_EDGE, top));
+function renderDialogPages(currentInstance) {
+  function getDialogPages() {
+    const pages = [
+      ...currentInstance.$dialogPages.value.map((page) => ({
+        page,
+        type: DIALOG_TAG
+      })),
+      ...currentInstance.$systemDialogPages.value.map((page) => ({
+        page,
+        type: SYSTEM_DIALOG_TAG
+      }))
+    ];
+    pages.sort((a, b) => {
+      var _a, _b, _c, _d;
+      const aId = ((_b = (_a = a.page.vm) == null ? void 0 : _a.$basePage) == null ? void 0 : _b.id) || Number.MAX_SAFE_INTEGER;
+      const bId = ((_d = (_c = b.page.vm) == null ? void 0 : _c.$basePage) == null ? void 0 : _d.id) || Number.MAX_SAFE_INTEGER;
+      return aId - bId;
+    });
+    return pages.map(({ page, type }, index2) => ({
+      component: page.$component,
+      type,
+      route: `${page.route}${stringifyQuery$1(page.options)}`,
+      // 同一弹页的各根节点共享索引，具体层级由 CSS 统一定义。
+      style: { "--uni-dialog-page-index": index2 }
+    }));
   }
-  return {
-    content: {
-      left: `${left}px`,
-      top: `${top}px`,
-      right: "auto",
-      bottom: "auto",
-      width: `${width}px`,
-      height: `${height}px`
-    }
-  };
+  return createFor(
+    () => getDialogPages(),
+    (dialogPage) => createDynamicComponent(() => dialogPage.value.component, {
+      style: () => dialogPage.value.style,
+      "data-type": () => dialogPage.value.type,
+      route: () => dialogPage.value.route
+    }),
+    (dialogPage) => dialogPage.route,
+    18
+    /* IS_COMPONENT | IS_FRAGMENT：沿用原列表的卸载、插入和按 key 复用行为。 */
+  );
 }
-const t0$9 = template("<span uni-text data-v-212d40c7> ");
-const t1$7 = template("<div uni-view data-v-212d40c7><span uni-text data-v-212d40c7> </span><span uni-text data-v-212d40c7 class=uni-picker__header-btn-ok> </div>");
-const t2$6 = template("<div uni-view data-v-212d40c7 class=uni-picker__view>");
-const t3$3 = template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7></div><div uni-view data-v-212d40c7>", 1);
-const _sfc_main$9 = /* @__PURE__ */ defineVaporComponent({
-  __name: "picker",
-  setup(__props) {
-    const show = ref(false);
-    const readyEventName = ref("");
-    const optionsEventName = ref("");
-    const cancelEventName = ref("");
-    const selectorChangeEventName = ref("");
-    const multiSelectorChangeEventName = ref("");
-    const timeChangeEventName = ref("");
-    const columnChangeEventName = ref("");
-    const mode = ref("selector");
-    const range = ref([]);
-    const rangeKey = ref("");
-    const value = ref([]);
-    const eventValue = ref([]);
-    const prevMultiValue = ref([]);
-    const selected = reactive({
-      year: (/* @__PURE__ */ new Date()).getFullYear(),
-      month: (/* @__PURE__ */ new Date()).getMonth() + 1,
-      day: (/* @__PURE__ */ new Date()).getDate()
-    });
-    const years = ref([]);
-    const months = ref(Array.from({ length: 12 }, (_, i) => i + 1));
-    const days = ref([]);
-    const hours = ref([]);
-    const minutes = ref([]);
-    const fields = ref("day");
-    const start = ref([]);
-    const end = ref([]);
-    const yearRange = ref([]);
-    const monthRange = ref([]);
-    const dayRange = ref([]);
-    const timer = ref(0);
-    const theme = ref("light");
-    const maskTopStyle = ref("background-image: linear-gradient(to bottom, rgba(255,255,255,1), rgba(255, 255, 255, 0));");
-    const maskBottomStyle = ref("background-image: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255, 255, 255, 1));");
-    const i18nText = {
-      "en": {
-        "cancel": "Cancel",
-        "confirm": "OK",
-        "year": "",
-        "month": "",
-        "day": "",
-        "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"]
-      },
-      "es": {
-        "cancel": "Cancelar",
-        "confirm": "Aceptar",
-        "year": "",
-        "month": "",
-        "day": "",
-        "months": ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
-      },
-      "fr": {
-        "cancel": "Annuler",
-        "confirm": "Valider",
-        "year": "",
-        "month": "",
-        "day": "",
-        "months": ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Aoû", "Sep", "Oct", "Nov", "Déc"]
-      },
-      "zh-Hans": {
-        "cancel": "取消",
-        "confirm": "确定",
-        "year": "年",
-        "month": "月",
-        "day": "日",
-        "months": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
-      },
-      "zh-Hant": {
-        "cancel": "取消",
-        "confirm": "確定",
-        "year": "年",
-        "month": "月",
-        "day": "日",
-        "months": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
-      }
-    };
-    const language = ref("zh-Hans");
-    const instance2 = getCurrentInstance();
-    const popover = ref(null);
-    const selectorType = ref("select");
-    const windowWidth = ref(0);
-    const windowHeight = ref(0);
-    const containerRef = ref(null);
-    const selectRef = ref(null);
-    let layoutFrame = null;
-    let closing = false;
-    const isDesktop = computed(() => windowWidth.value >= 500 && windowHeight.value >= 500);
-    const isSelect = computed(() => isDesktop.value && mode.value == "selector" && selectorType.value == "select");
-    const popupStyle = computed(() => {
-      if (!isDesktop.value)
-        return { content: {} };
-      const contentHeight = isSelect.value ? Math.min(300, range.value.length * 34 + 12) : 300;
-      return getPickerPopupStyle(popover.value, windowWidth.value, windowHeight.value, contentHeight);
-    });
-    const updateLayout = () => {
-      windowWidth.value = window.innerWidth;
-      windowHeight.value = window.innerHeight;
-      uni.$emit(`${optionsEventName.value}_layout`);
-    };
-    const scheduleLayout = () => {
-      if (layoutFrame != null)
-        return;
-      layoutFrame = window.requestAnimationFrame(() => {
-        layoutFrame = null;
-        updateLayout();
-      });
-    };
-    const handleScroll = (event) => {
-      var _a;
-      if (event.target instanceof Node && ((_a = containerRef.value) == null ? void 0 : _a.contains(event.target)))
-        return;
-      scheduleLayout();
-    };
-    const selectItem = (index2) => {
-      eventValue.value = [index2];
-      confirm();
-    };
-    watch(isSelect, (select) => {
-      if (!select)
-        value.value = eventValue.value.slice();
-    });
-    watch(() => [isSelect.value, eventValue.value[0], range.value.length, show.value], () => {
-      if (isSelect.value && show.value) {
-        nextTick(() => {
-          var _a;
-          return (_a = selectRef.value) == null ? void 0 : _a.scrollTo(0, Math.max(0, eventValue.value[0] ?? 0) * 34);
-        });
-      }
-    });
-    const selectedDate = computed(() => {
-      const { year, month, day } = selected;
-      switch (fields.value) {
-        case "year":
-          return `${year}`;
-        case "month":
-          return `${year}-${formatSingle(month)}`;
-        case "day":
-          return `${year}-${formatSingle(month)}-${formatSingle(day)}`;
-        default:
-          return `${year}-${formatSingle(month)}-${formatSingle(day)}`;
-      }
-    });
-    const indicatorStyle = computed(() => {
-      const color = theme.value == "dark" ? "rgba(255,255,255,0.05)" : "#F5F5F5";
-      return `height:50px;background:rgba(255,255,255,0);border-top:1px ${color} solid;border-bottom:1px ${color} solid;`;
-    });
-    const cancelText = computed(() => {
-      return i18nHandle("cancel", "取消");
-    });
-    const confirmText = computed(() => {
-      return i18nHandle("confirm", "确定");
-    });
-    const yearText = computed(() => {
-      return i18nHandle("year", "年");
-    });
-    const monthText = computed(() => {
-      return i18nHandle("month", "月");
-    });
-    const dayText = computed(() => {
-      return i18nHandle("day", "日");
-    });
-    const monthsText = computed(() => {
-      let monthsList = months.value;
-      let i18months = i18nHandle("months", i18nText["zh-Hans"]["months"]);
-      let arr = [];
-      monthsList.forEach((v2) => {
-        let index2 = v2 - 1;
-        arr.push(i18months[index2].toString().padStart(2, "0"));
-      });
-      return arr;
-    });
-    const switchTheme = (themeValue) => {
-      if (themeValue == "light") {
-        maskTopStyle.value = "background-image: linear-gradient(to bottom, rgba(255,255,255,1), rgba(255, 255, 255, 0));";
-        maskBottomStyle.value = "background-image: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255, 255, 255, 1));";
-      } else {
-        maskTopStyle.value = "background-image: linear-gradient(to bottom, rgba(35, 35, 35, 1), rgba(35, 35, 35, 0));";
-        maskBottomStyle.value = "background-image: linear-gradient(to bottom, rgba(35, 35, 35, 0), rgba(35, 35, 35, 1));";
-      }
-    };
-    const confirm = () => {
-      if (closing)
-        return;
-      const val = eventValue.value;
-      const modeValue = mode.value;
-      switch (modeValue) {
-        case "selector":
-          uni.$emit(selectorChangeEventName.value, val[0]);
-          break;
-        case "multiSelector":
-          uni.$emit(multiSelectorChangeEventName.value, val);
-          break;
-        case "time":
-          const h = hours.value[val[0]];
-          const m = minutes.value[val[1]];
-          uni.$emit(timeChangeEventName.value, `${h}:${m}`);
-          break;
-        case "date":
-          uni.$emit(timeChangeEventName.value, selectedDate.value);
-          break;
-      }
-      closeDialog();
-    };
-    const close = () => {
-      if (closing)
-        return;
-      uni.$emit(cancelEventName.value);
-      closeDialog();
-    };
-    const closeDialog = () => {
-      closing = true;
-      show.value = false;
-      clearTimeout(timer.value);
-      timer.value = setTimeout(() => {
-        var _a;
-        const dialogPages = (_a = instance2 == null ? void 0 : instance2.proxy) == null ? void 0 : _a.$page;
-        uni.closeDialogPage({
-          dialogPage: dialogPages
-        });
-      }, 250);
-    };
-    const handleChange = (e2) => {
-      const val = e2.detail.value;
-      if (mode.value == "date") {
-        let yIdx = val[0];
-        let mIdx = val[1] ?? 0;
-        let dIdx = val[2] ?? 0;
-        yIdx = Math.max(yearRange.value[0], Math.min(yearRange.value[1], yIdx));
-        const currentYear = years.value[yIdx];
-        let sy = parseInt(start.value[0]);
-        let sm = parseInt(start.value[1]);
-        let ey = parseInt(end.value[0]);
-        let em = parseInt(end.value[1]);
-        if (currentYear == sy || currentYear == ey) {
-          let newMonths = getMonths(currentYear);
-          if (months.value.length !== newMonths.length) {
-            calculateRanges();
-            const originalMonth = months.value[mIdx];
-            mIdx = newMonths.findIndex((month) => month === originalMonth);
-            mIdx = Math.max(0, mIdx);
-            months.value = newMonths;
-          }
-        } else {
-          if (months.value.length != 12) {
-            const nowMonth = months.value[mIdx];
-            months.value = getMonths(currentYear);
-            calculateRanges();
-            mIdx = nowMonth - 1;
-          }
-        }
-        mIdx = Math.max(0, Math.min(mIdx, months.value.length - 1));
-        const monthsValue = months.value[mIdx];
-        if (currentYear == sy && monthsValue == sm || currentYear == ey && monthsValue == em) {
-          let newDays = getDays(currentYear, monthsValue);
-          if (days.value.length != newDays.length) {
-            calculateRanges();
-            let dayIdx = newDays.length - 1;
-            if (currentYear == sy && monthsValue == sm) {
-              dIdx = Math.max(0, dIdx - dayIdx);
-            }
-            if (currentYear == ey && monthsValue == em) {
-              dIdx = Math.max(0, dayIdx);
-            }
-            days.value = newDays;
-          }
-        } else {
-          const nowDay = days.value[dIdx];
-          days.value = getDays(currentYear, monthsValue);
-          calculateRanges();
-          dIdx = days.value.findIndex((day) => day === nowDay);
-          dIdx = Math.max(0, dIdx);
-        }
-        if (dIdx >= days.value.length) {
-          dIdx = 0;
-        }
-        selected.year = years.value[yIdx];
-        selected.month = months.value[mIdx];
-        selected.day = days.value[dIdx];
-        const indices = fields.value == "year" ? [yIdx] : fields.value == "month" ? [yIdx, mIdx] : [yIdx, mIdx, dIdx];
-        value.value = indices;
-        eventValue.value = indices.slice();
-      } else if (mode.value == "time") {
-        let h_idx = val[0];
-        let m_idx = val[1];
-        let h = parseInt(hours.value[h_idx]);
-        let m = parseInt(minutes.value[m_idx]);
-        let sh = parseInt(start.value[0]);
-        let eh = parseInt(end.value[0]);
-        const adjusted = adjustTime(h, m);
-        h = adjusted.h;
-        m = adjusted.m;
-        const hStr = h.toString().padStart(2, "0");
-        const mStr = m.toString().padStart(2, "0");
-        const newHIdx = hours.value.findIndex((e22) => e22 == hStr);
-        let newMIdx = minutes.value.findIndex((e22) => e22 == mStr);
-        if (h == sh || h == eh) {
-          const newMinutes = getMinutes(h);
-          if (minutes.value.length !== newMinutes.length) {
-            const originalMinute = minutes.value[newMIdx];
-            newMIdx = newMinutes.findIndex((m2) => m2 === originalMinute);
-            newMIdx = Math.max(0, newMIdx);
-            minutes.value = newMinutes;
-          }
-        } else {
-          if (minutes.value.length != 60) {
-            const nowMinutes = minutes.value[newMIdx];
-            minutes.value = getMinutes(h);
-            newMIdx = parseInt(nowMinutes);
-          }
-        }
-        const indices = [newHIdx, newMIdx];
-        value.value = indices;
-        eventValue.value = indices.slice();
-      } else if (mode.value == "multiSelector") {
-        const newValue = val;
-        const oldValue = prevMultiValue.value;
-        newValue.forEach((v2, column) => {
-          if (oldValue[column] !== v2) {
-            uni.$emit(columnChangeEventName.value, column, v2);
-          }
-        });
-        prevMultiValue.value = [...newValue];
-        eventValue.value = [...newValue];
-      } else {
-        eventValue.value = val;
-      }
-    };
-    const calculateRanges = () => {
-      const startYear = parseInt(start.value[0]);
-      const endYear = parseInt(end.value[0]);
-      yearRange.value = [
-        years.value.findIndex((y) => y >= startYear),
-        years.value.findIndex((y) => y >= endYear)
-      ];
-      const startMonth = parseInt(start.value[1]);
-      const endMonth = parseInt(end.value[1]);
-      monthRange.value = [startMonth - 1, endMonth - 1];
-      const startDay = parseInt(start.value[2]);
-      const endDay = parseInt(end.value[2]);
-      dayRange.value = [startDay - 1, endDay - 1];
-    };
-    const getYears = () => {
-      const startYear = parseInt(start.value[0] || "1970");
-      const endYear = parseInt(end.value[0] || "2099");
-      return Array.from({ length: endYear - startYear + 1 }, (_, i) => startYear + i);
-    };
-    const getMonths = (year) => {
-      let startMonth = 1;
-      let endMonth = 12;
-      if (year == parseInt(start.value[0])) {
-        startMonth = parseInt(start.value[1]) ?? 1;
-      }
-      if (year == parseInt(end.value[0])) {
-        endMonth = parseInt(end.value[1]) ?? 12;
-      }
-      return Array.from({ length: endMonth - startMonth + 1 }, (_, i) => startMonth + i);
-    };
-    const getDays = (currentYear, currentMonth) => {
-      let startDay = 1;
-      let endDay = new Date(currentYear, currentMonth, 0).getDate();
-      if (currentYear == parseInt(start.value[0]) && currentMonth == parseInt(start.value[1])) {
-        startDay = parseInt(start.value[2]) || 1;
-      }
-      if (currentYear == parseInt(end.value[0]) && currentMonth == parseInt(end.value[1])) {
-        endDay = Math.min(endDay, parseInt(end.value[2]) || endDay);
-      }
-      return Array.from({ length: endDay - startDay + 1 }, (_, i) => startDay + i);
-    };
-    const updateDateColumns = () => {
-      years.value = getYears();
-      months.value = getMonths(selected.year);
-      days.value = getDays(selected.year, selected.month);
-    };
-    const getHours = () => {
-      const sH = parseInt(start.value[0] || "1");
-      const eH = parseInt(end.value[0] || "12");
-      return Array.from({ length: eH - sH + 1 }, (_, i) => String(sH + i).padStart(2, "0"));
-    };
-    const getMinutes = (hour) => {
-      let startMinute = 0;
-      let endMinute = 59;
-      if (hour == parseInt(start.value[0])) {
-        startMinute = parseInt(start.value[1]) ?? 1;
-      }
-      if (hour == parseInt(end.value[0])) {
-        endMinute = parseInt(end.value[1]) ?? 12;
-      }
-      return Array.from({ length: endMinute - startMinute + 1 }, (_, i) => String(startMinute + i).padStart(2, "0"));
-    };
-    const updateTimeColumns = (hour) => {
-      hours.value = getHours();
-      let minuteHour = hour;
-      if (minuteHour == null || isNaN(minuteHour)) {
-        minuteHour = parseInt(hours.value[0] || "00");
-      }
-      minutes.value = getMinutes(minuteHour);
-    };
-    const adjustTime = (h, m) => {
-      var _a, _b;
-      if (!((_a = start.value) == null ? void 0 : _a.length) || !((_b = end.value) == null ? void 0 : _b.length))
-        return { h, m };
-      const startHour = parseInt(start.value[0]);
-      const startMinute = parseInt(start.value[1]);
-      const endHour = parseInt(end.value[0]);
-      const endMinute = parseInt(end.value[1]);
-      const current = h * 60 + m;
-      const startTotal = startHour * 60 + startMinute;
-      const endTotal = endHour * 60 + endMinute;
-      if (current < startTotal) {
-        return { h: startHour, m: startMinute };
-      } else if (current > endTotal) {
-        return { h: endHour, m: endMinute };
-      } else {
-        if (h == startHour && m < startMinute)
-          return { h, m: startMinute };
-        if (h == endHour && m > endMinute)
-          return { h, m: endMinute };
-        return { h, m };
-      }
-    };
-    const initTimeValue = (timeValue) => {
-      let h = parseInt(timeValue[0]);
-      let m = parseInt(timeValue[1]);
-      const adjusted = adjustTime(h, m);
-      const hStr = adjusted.h.toString().padStart(2, "0");
-      const mStr = adjusted.m.toString().padStart(2, "0");
-      return [
-        hours.value.findIndex((e2) => e2 == hStr),
-        minutes.value.findIndex((e2) => e2 == mStr)
-      ];
-    };
-    const formatSingle = (num) => {
-      return num.toString().padStart(2, "0");
-    };
-    const i18nHandle = (key, defaultVal) => {
-      if (language.value.startsWith("en")) {
-        return i18nText["en"][key];
-      }
-      if (language.value.startsWith("es")) {
-        return i18nText["es"][key];
-      }
-      if (language.value.startsWith("fr")) {
-        return i18nText["fr"][key];
-      }
-      if (language.value.startsWith("zh-Hans")) {
-        return i18nText["zh-Hans"][key];
-      }
-      if (language.value.startsWith("zh-Hant")) {
-        return i18nText["zh-Hant"][key];
-      }
-      return defaultVal;
-    };
-    const initLanguageAndTheme = () => {
-      const appBaseInfo = uni.getAppBaseInfo();
-      language.value = uni.getLocale();
-      theme.value = appBaseInfo.hostTheme == "dark" ? "dark" : "light";
-    };
-    onLoad((options) => {
-      readyEventName.value = options["readyEventName"];
-      optionsEventName.value = options["optionsEventName"];
-      cancelEventName.value = options["cancelEventName"];
-      selectorChangeEventName.value = options["selectorChangeEventName"];
-      multiSelectorChangeEventName.value = options["multiSelectorChangeEventName"];
-      timeChangeEventName.value = options["timeChangeEventName"];
-      columnChangeEventName.value = options["columnChangeEventName"];
-      uni.$on(optionsEventName.value, (data) => {
-        if (data["layoutOnly"] == true) {
-          popover.value = data["popover"];
-          return;
-        }
-        if (data["selectorType"] != null) {
-          selectorType.value = data["selectorType"];
-          popover.value = data["popover"];
-        }
-        if (data["mode"] != null) {
-          mode.value = data["mode"];
-        }
-        if (data["range"] != null) {
-          range.value = data["range"];
-        }
-        if (data["rangeKey"] != null) {
-          rangeKey.value = data["rangeKey"];
-        }
-        if (data["selectorValue"] != null) {
-          value.value = [data["selectorValue"]];
-        }
-        if (data["multiSelectorValue"] != null) {
-          value.value.length = 0;
-          const multiSelectorValue = data["multiSelectorValue"];
-          const len = range.value.length;
-          let arr = Array.from({ length: len }, () => 0);
-          arr.forEach((_, index2) => {
-            let val = multiSelectorValue[index2] ?? 0;
-            value.value.push(val);
-          });
-          prevMultiValue.value = value.value.slice();
-        }
-        if (data["timeValue"] != null) {
-          const timeVal = data["timeValue"];
-          start.value = data["start"];
-          end.value = data["end"];
-          const timeHour = parseInt(timeVal[0]);
-          const timeMinute = parseInt(timeVal[1]);
-          const adjusted = adjustTime(timeHour, timeMinute);
-          updateTimeColumns(adjusted.h);
-          value.value = initTimeValue(timeVal);
-        }
-        if (data["dateValue"] != null) {
-          const dateValue = data["dateValue"];
-          const year = dateValue[0];
-          const month = dateValue[1];
-          const day = dateValue[2];
-          fields.value = data["fields"];
-          start.value = data["start"] ?? ["1970", "01", "01"];
-          end.value = data["end"] ?? ["2099", "12", "31"];
-          selected.year = parseInt(year) ?? (/* @__PURE__ */ new Date()).getFullYear();
-          selected.month = parseInt(month) ?? 1;
-          selected.day = parseInt(day) ?? 1;
-          selected.year = Math.max(
-            parseInt(start.value[0]),
-            Math.min(parseInt(end.value[0]), selected.year)
-          );
-          selected.month = Math.max(1, Math.min(12, selected.month));
-          selected.day = Math.max(1, Math.min(
-            new Date(selected.year, selected.month, 0).getDate(),
-            selected.day
-          ));
-          updateDateColumns();
-          const yIdx = years.value.findIndex((y) => y == selected.year);
-          const mIdx = months.value.findIndex((m) => m == selected.month);
-          const dIdx = days.value.findIndex((d) => d == selected.day);
-          switch (fields.value) {
-            case "year":
-              value.value = [yIdx];
-              break;
-            case "month":
-              value.value = [yIdx, mIdx];
-              break;
-            case "day":
-              value.value = [yIdx, mIdx, dIdx];
-              break;
-          }
-        }
-        eventValue.value = value.value;
-        calculateRanges();
-      });
-      updateLayout();
-      window.addEventListener("resize", scheduleLayout);
-      document.addEventListener("scroll", handleScroll, true);
-      uni.$emit(readyEventName.value);
-      initLanguageAndTheme();
-      switchTheme(theme.value);
-      uni.onHostThemeChange((res) => {
-        theme.value = res.hostTheme == "dark" ? "dark" : "light";
-        switchTheme(theme.value);
-      });
-    });
-    onReady(() => {
-      show.value = true;
-    });
-    onUnload(() => {
-      window.removeEventListener("resize", scheduleLayout);
-      document.removeEventListener("scroll", handleScroll, true);
-      if (layoutFrame != null) {
-        window.cancelAnimationFrame(layoutFrame);
-        layoutFrame = null;
-      }
-      uni.$off(optionsEventName.value, null);
-      if (timer.value) {
-        clearTimeout(timer.value);
-      }
-    });
-    initUniPageHooks();
-    const _component_scroll_view = __syscom_1;
-    const _component_picker_view_column = _sfc_main$k;
-    const _component_picker_view = _sfc_main$l;
-    const n56 = t3$3();
-    const n0 = child(n56);
-    const n55 = next(n0);
-    on$1(n0, "click", close);
-    renderEffect(() => {
-      const _theme = unref(theme);
-      const _isDesktop = unref(isDesktop);
-      const _show = unref(show);
-      setClass(n56, ["uni-picker__container", ["uni-picker-theme--" + _theme, { "uni-picker__container--desktop": _isDesktop }]]);
-      setClassName(n0, (_show ? 1 : 0) | (_theme == "dark" ? 2 : 0), [" picker__ani-show", " picker__mask--dark"], "uni-picker__mask");
-      setClass(n55, ["uni-picker__inner-box", [_show ? "picker__ani-box-show" : "", "inner-box--" + _theme, { "uni-picker__inner-box--desktop": _isDesktop }]]);
-      setStyle(n55, unref(popupStyle).content);
-    });
-    setInsertionState(n55);
-    createIf(
-      () => unref(isSelect),
-      () => {
-        const n6 = withComponentId("3e32089c", () => createComponentWithFallback(_component_scroll_view, {
-          class: "uni-picker__select",
-          direction: "vertical",
-          "show-scrollbar": true
-        }, extend$1(() => {
-          const n3 = createFor(
-            () => unref(range),
-            (_for_item0, _for_key0) => {
-              const n5 = t0$9();
-              const x5 = txt(n5);
-              on$1(n5, "click", () => selectItem(_for_key0.value));
-              renderEffect(() => {
-                const _rangeKey = unref(rangeKey);
-                const _item = _for_item0.value;
-                setClassName(n5, unref(eventValue)[0] == _for_key0.value ? 1 : 0, " uni-picker__select-item--selected", "uni-picker__select-item");
-                setText(x5, normalizeUniText(toDisplayString(_rangeKey ? _item[_rangeKey] : _item)));
-              });
-              return n5;
-            },
-            (item, selectorIdx) => selectorIdx,
-            40
-            /* IS_SINGLE_NODE, SLOT_ROOT */
-          );
-          return n3;
-        }, {
-          _: 1
-          /* NON_STABLE */
-        })));
-        setStaticTemplateRef(n6, selectRef, null, "selectRef");
-        return n6;
-      },
-      () => {
-        const n10 = t1$7();
-        const n8 = child(n10);
-        const n9 = next(n8);
-        const n54 = t2$6();
-        const x8 = txt(n8);
-        on$1(n8, "click", close);
-        const x9 = txt(n9);
-        on$1(n9, "click", confirm);
-        on$1(n10, "click", withModifiers(() => {
-        }, ["stop"]));
-        renderEffect(() => {
-          const _theme = unref(theme);
-          setClass(n10, ["uni-picker__header-btn", ["header-btn--" + _theme]]);
-          setClass(n8, ["uni-picker__header-btn-cancel", ["header-btn-cannel--" + _theme]]);
-          setText(x8, normalizeUniText(toDisplayString(unref(cancelText))));
-          setText(x9, normalizeUniText(toDisplayString(unref(confirmText))));
-        });
-        setInsertionState(n54);
-        withComponentId("3bf71206", () => createComponentWithFallback(_component_picker_view, {
-          style: { "flex": "1" },
-          onChange: () => handleChange,
-          "mask-top-style": () => unref(maskTopStyle),
-          "mask-bottom-style": () => unref(maskBottomStyle),
-          indicatorStyle: () => unref(indicatorStyle),
-          value: () => unref(value)
-        }, extend$1(() => {
-          const n11 = createIf(
-            () => unref(mode) == "selector",
-            () => {
-              const n16 = withComponentId("3bf719c2", () => createComponentWithFallback(_component_picker_view_column, null, extend$1(() => {
-                const n13 = createFor(
-                  () => unref(range),
-                  (_for_item0, _for_key0) => {
-                    const n15 = t0$9();
-                    const x15 = txt(n15);
-                    renderEffect(() => {
-                      const _rangeKey = unref(rangeKey);
-                      const _item = _for_item0.value;
-                      setClass(n15, ["uni-picker__view-item", ["view-item--" + unref(theme)]]);
-                      setText(x15, normalizeUniText(toDisplayString(_rangeKey ? _item[_rangeKey] : _item)));
-                    });
-                    return n15;
-                  },
-                  (item, selectorIdx) => selectorIdx,
-                  40
-                  /* IS_SINGLE_NODE, SLOT_ROOT */
-                );
-                return n13;
-              }, {
-                _: 1
-                /* NON_STABLE */
-              })));
-              return n16;
-            },
-            null,
-            129
-            /* TRUE_SINGLE_ROOT, SLOT_ROOT */
-          );
-          const n17 = createIf(
-            () => unref(mode) == "multiSelector",
-            () => {
-              const n19 = createFor(
-                () => unref(range),
-                (_for_item0, _for_key0) => {
-                  const n24 = withComponentId("3bf728cb-" + _for_key0.value, () => createComponentWithFallback(_component_picker_view_column, null, extend$1(() => {
-                    const n21 = createFor(
-                      () => _for_item0.value,
-                      (_for_item1, _for_key1) => {
-                        const n23 = t0$9();
-                        const x23 = txt(n23);
-                        renderEffect(() => {
-                          const _rangeKey = unref(rangeKey);
-                          const _column = _for_item1.value;
-                          setClass(n23, ["uni-picker__view-item", ["view-item--" + unref(theme)]]);
-                          setText(x23, normalizeUniText(toDisplayString(_rangeKey ? _column[_rangeKey] : _column)));
-                        });
-                        return n23;
-                      },
-                      (column, colIdx) => colIdx,
-                      40
-                      /* IS_SINGLE_NODE, SLOT_ROOT */
-                    );
-                    return n21;
-                  }, {
-                    _: 1
-                    /* NON_STABLE */
-                  })));
-                  return n24;
-                },
-                (item, multiIdx) => multiIdx,
-                34
-                /* IS_COMPONENT, SLOT_ROOT */
-              );
-              return n19;
-            },
-            null,
-            129
-            /* TRUE_SINGLE_ROOT, SLOT_ROOT */
-          );
-          const n25 = createIf(
-            () => unref(mode) == "time",
-            () => {
-              const n30 = withComponentId("3bf7837a", () => createComponentWithFallback(_component_picker_view_column, null, extend$1(() => {
-                const n27 = createFor(
-                  () => unref(hours),
-                  (_for_item0, _for_key0) => {
-                    const n29 = t0$9();
-                    const x29 = txt(n29);
-                    renderEffect(() => {
-                      setClass(n29, ["uni-picker__view-item", ["view-item--" + unref(theme)]]);
-                      setText(x29, normalizeUniText(toDisplayString(_for_item0.value)));
-                    });
-                    return n29;
-                  },
-                  (h, hIdx) => h,
-                  40
-                  /* IS_SINGLE_NODE, SLOT_ROOT */
-                );
-                return n27;
-              }, {
-                _: 1
-                /* NON_STABLE */
-              })));
-              const n34 = withComponentId("3bf78ac3", () => createComponentWithFallback(_component_picker_view_column, null, extend$1(() => {
-                const n31 = createFor(
-                  () => unref(minutes),
-                  (_for_item0, _for_key0) => {
-                    const n33 = t0$9();
-                    const x33 = txt(n33);
-                    renderEffect(() => {
-                      setClass(n33, ["uni-picker__view-item", ["view-item--" + unref(theme)]]);
-                      setText(x33, normalizeUniText(toDisplayString(_for_item0.value)));
-                    });
-                    return n33;
-                  },
-                  (m, mIdx) => m,
-                  40
-                  /* IS_SINGLE_NODE, SLOT_ROOT */
-                );
-                return n31;
-              }, {
-                _: 1
-                /* NON_STABLE */
-              })));
-              return [n30, n34];
-            },
-            null,
-            130
-            /* TRUE_MULTI_ROOT, SLOT_ROOT */
-          );
-          const n35 = createIf(
-            () => unref(mode) == "date",
-            () => {
-              const n40 = withComponentId("3bf7954e", () => createComponentWithFallback(_component_picker_view_column, null, extend$1(() => {
-                const n37 = createFor(
-                  () => unref(years),
-                  (_for_item0) => {
-                    const n39 = t0$9();
-                    const x39 = txt(n39);
-                    renderEffect(() => {
-                      setClass(n39, ["uni-picker__view-item", ["view-item--" + unref(theme)]]);
-                      setText(x39, normalizeUniText(toDisplayString(_for_item0.value) + toDisplayString(unref(yearText))));
-                    });
-                    return n39;
-                  },
-                  (year) => year,
-                  40
-                  /* IS_SINGLE_NODE, SLOT_ROOT */
-                );
-                return n37;
-              }, {
-                _: 1
-                /* NON_STABLE */
-              })));
-              const n41 = createIf(() => unref(fields) != "year", () => {
-                const n46 = withComponentId("3bf79ccf", () => createComponentWithFallback(_component_picker_view_column, null, extend$1(() => {
-                  const n43 = createFor(
-                    () => unref(monthsText),
-                    (_for_item0) => {
-                      const n45 = t0$9();
-                      const x45 = txt(n45);
-                      renderEffect(() => {
-                        setClass(n45, ["uni-picker__view-item", ["view-item--" + unref(theme)]]);
-                        setText(x45, normalizeUniText(toDisplayString(formatSingle(_for_item0.value)) + toDisplayString(unref(monthText))));
-                      });
-                      return n45;
-                    },
-                    (month) => month,
-                    40
-                    /* IS_SINGLE_NODE, SLOT_ROOT */
-                  );
-                  return n43;
-                }, {
-                  _: 1
-                  /* NON_STABLE */
-                })));
-                return n46;
-              });
-              const n47 = createIf(() => unref(fields) == "day", () => {
-                const n52 = withComponentId("3bf7f3bd", () => createComponentWithFallback(_component_picker_view_column, null, extend$1(() => {
-                  const n49 = createFor(
-                    () => unref(days),
-                    (_for_item0) => {
-                      const n51 = t0$9();
-                      const x51 = txt(n51);
-                      renderEffect(() => {
-                        setClass(n51, ["uni-picker__view-item", ["view-item--" + unref(theme)]]);
-                        setText(x51, normalizeUniText(toDisplayString(formatSingle(_for_item0.value)) + toDisplayString(unref(dayText))));
-                      });
-                      return n51;
-                    },
-                    (day) => day,
-                    40
-                    /* IS_SINGLE_NODE, SLOT_ROOT */
-                  );
-                  return n49;
-                }, {
-                  _: 1
-                  /* NON_STABLE */
-                })));
-                return n52;
-              });
-              return [n40, n41, n47];
-            },
-            null,
-            130
-            /* TRUE_MULTI_ROOT, SLOT_ROOT */
-          );
-          return [n11, n17, n25, n35];
-        }, {
-          _: 1
-          /* NON_STABLE */
-        })));
-        return [n10, n54];
-      },
-      265
-      /* TRUE_SINGLE_ROOT, FALSE_MULTI_ROOT, KEYED_INDEX_0 */
-    );
-    setStaticTemplateRef(n56, containerRef, null, "containerRef");
-    return n56;
-  }
-});
-const _style_0$9 = "\n.uni-picker__container {\n		flex: 1;\n}\n.uni-picker__mask {\n		flex: 1;\n		background-color: rgba(0, 0, 0, .3);\n		opacity: 0;\n		transition-property: opacity;\n		transition-duration: 0.3s;\n}\n.picker__mask--dark {\n		background-color: rgba(0, 0, 0, .6);\n}\n.picker__ani-show {\n		opacity: 1;\n}\n.uni-picker__inner-box {\n		position: absolute;\n		bottom: 0;\n		left: 0;\n		right: 0;\n		height: 300px;\n		transform: translateY(100%);\n		transition-property: transform;\n		transition-duration: 0.2s;\n}\n.picker__ani-box-show {\n		transform: translateY(0%);\n}\n.uni-picker__header-btn {\n		flex-direction: row;\n		justify-content: space-between;\n		border-bottom: 1px #f7f7f7 solid;\n}\n.uni-picker__header-btn-cancel {\n		font-size: 14px;\n		padding: 15px;\n		background-color: transparent;\n}\n.uni-picker__header-btn-ok {\n		font-size: 14px;\n		padding: 15px;\n		color: #007aff;\n}\n.uni-picker__view {\n		position: relative;\n		flex: 1;\n}\n.uni-picker__view-item {\n		width: 100%;\n		text-align: center;\n		height: 50px;\n		line-height: 50px;\n}\n.inner-box--light {\n		background-color: #fff;\n}\n.header-btn-cannel--light {\n		color: #000;\n}\n.inner-box--dark {\n		background-color: #232323;\n}\n.header-btn-cannel--dark {\n		color: rgba(255, 255, 255, .8);\n}\n.view-item--dark {\n		color: rgba(255, 255, 255, .8);\n}\n.header-btn--dark {\n		border-color: rgba(255, 255, 255, .05);\n}\n.uni-picker__mask {\n		/* 建立滚动容器，通过 CSS 阻止遮罩上的滚动传递到背景页面。 */\n		overflow: auto;\n		overscroll-behavior: none;\n		touch-action: none;\n}\n.uni-picker__container--desktop .uni-picker__mask {\n		background-color: transparent;\n}\n.uni-picker__inner-box--desktop {\n		transform: none;\n		opacity: 0;\n		border-radius: 5px;\n		box-shadow: 0 0 20px 5px rgba(0, 0, 0, .3);\n		transition-property: opacity;\n}\n.uni-picker__inner-box--desktop.picker__ani-box-show {\n		transform: none;\n		opacity: 1;\n}\n.uni-picker__inner-box--desktop .uni-picker__header-btn {\n		flex-shrink: 0;\n}\n.uni-picker__inner-box--desktop .uni-picker__view {\n		min-height: 0;\n		overflow: hidden;\n		border-radius: 0 0 5px 5px;\n}\n.uni-picker__select {\n		height: 100%;\n		box-sizing: border-box;\n		padding: 6px 0;\n		border-radius: 5px;\n		overscroll-behavior: contain;\n}\n.uni-picker__select .uni-scroll-view {\n		overscroll-behavior: contain;\n}\n.uni-picker__select-item {\n		flex-shrink: 0;\n		height: 34px;\n		line-height: 34px;\n		padding: 0 10px;\n		text-align: center;\n		color: #555;\n		white-space: nowrap;\n		text-overflow: ellipsis;\n		overflow: hidden;\n		cursor: pointer;\n}\n.uni-picker__select-item:hover {\n		background-color: #f6f6f6;\n}\n.uni-picker-theme--dark .uni-picker__select-item {\n		color: rgba(255, 255, 255, .8);\n}\n.uni-picker-theme--dark .uni-picker__select-item:hover {\n		background-color: rgba(255, 255, 255, .1);\n}\n.uni-picker__select-item.uni-picker__select-item--selected {\n		color: #007aff;\n}\n\n";
-const _export_sfc = (sfc, props2) => {
-  const target = sfc.__vccOpts || sfc;
-  for (const [key, val] of props2) {
-    target[key] = val;
-  }
-  return target;
-};
-const UniPickerPage = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["styles", [_style_0$9]]]);
 const openDialogPage = (options) => {
   var _a, _b, _c;
   if (!options.url) {
@@ -30265,9 +30469,6 @@ const openDialogPage = (options) => {
   }
   let { path, query } = parseUrl(options.url);
   path = normalizeRoute(path);
-  if (path === "uni:picker") {
-    registerSystemRoute(path, UniPickerPage);
-  }
   const normalizeUrl = createNormalizeUrl("navigateTo");
   const errMsg = normalizeUrl(options.url, {});
   if (errMsg) {
@@ -30296,6 +30497,7 @@ const openDialogPage = (options) => {
       return null;
     }
   }
+  dialogPageRenderer.value = renderDialogPages;
   if (!isSystemDialogPage(dialogPage)) {
     if (!currentPages.length) {
       homeDialogPages.push(dialogPage);
@@ -30352,14 +30554,17 @@ function triggerFailCallback(options, errMsg) {
   (_a = options.fail) == null ? void 0 : _a.call(options, failOptions);
   (_b = options.complete) == null ? void 0 : _b.call(options, failOptions);
 }
-const t0$8 = template("<div uni-view data-v-212d40c7><span uni-text data-v-212d40c7 class=uni-action-sheet_dialog__title__text> </div>");
-const t1$6 = template("<div uni-view data-v-212d40c7 class=divider>", 2);
-const t2$5 = template("<div uni-view data-v-212d40c7 class=divider>");
+const t0$7 = template("<div uni-view data-v-212d40c7><span uni-text data-v-212d40c7 class=uni-action-sheet_dialog__title__text> </div>");
+const t1$5 = template("<div uni-view data-v-212d40c7 class=divider>", 2);
+const t2$4 = template("<div uni-view data-v-212d40c7 class=divider>");
 const t3$2 = template("<div uni-view data-v-212d40c7><span uni-text data-v-212d40c7 class=uni-action-sheet_dialog__cell__text> ");
 const t4$2 = template("<div uni-view data-v-212d40c7 class=uni-action-sheet_dialog__safe-area>");
 const t5$1 = template("<div uni-view data-v-212d40c7>");
 const t6$1 = template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7></div><div uni-view data-v-212d40c7><div uni-view data-v-212d40c7><!><div uni-view data-v-212d40c7></div></div><div uni-view data-v-212d40c7><span uni-text data-v-212d40c7 class=uni-action-sheet_dialog__action__text> </div>", 1);
-const _sfc_main$8 = /* @__PURE__ */ defineVaporComponent({
+const popoverWidth = 300;
+const arrowHeight = 6;
+const arrowInset = 12;
+const _sfc_main$7 = /* @__PURE__ */ defineVaporComponent({
   __name: "actionSheet",
   setup(__props) {
     const pageInstance = getCurrentInstance().proxy;
@@ -30407,13 +30612,14 @@ const _sfc_main$8 = /* @__PURE__ */ defineVaporComponent({
     const bottomNavigationHeight = ref(0);
     const menuItemClicked = ref(false);
     const cancelButtonClicked = ref(false);
-    const windowWidth = ref(0);
-    const windowHeight = ref(0);
-    const popover = reactive({});
+    const viewport = ref({ width: 0, height: 0, widescreen: false });
+    const popover = ref(null);
     const fixSize = () => {
-      const windowInfo = uni.getWindowInfo();
-      windowWidth.value = windowInfo.windowWidth;
-      windowHeight.value = windowInfo.windowHeight + (windowInfo.windowTop || 0);
+      viewport.value = {
+        width: document.documentElement.clientWidth,
+        height: document.documentElement.clientHeight,
+        widescreen: window.matchMedia("screen and (min-width: 500px) and (min-height: 500px)").matches
+      };
     };
     const getCloseAnimationDelay = () => {
       return 180;
@@ -30465,9 +30671,8 @@ const _sfc_main$8 = /* @__PURE__ */ defineVaporComponent({
         if (data["backgroundColor"] != null) {
           backgroundColor.value = data["backgroundColor"];
         }
-        if (data["popover"] != null) {
-          popover.value = data["popover"];
-        }
+        const anchor = data["popover"];
+        popover.value = anchor != null && Number.isFinite(anchor.top) && Number.isFinite(anchor.left) && Number.isFinite(anchor.width) && anchor.width >= 0 && Number.isFinite(anchor.height) && anchor.height >= 0 ? anchor : null;
       });
       uni.$emit(readyEventName.value, {});
       const deviceInfo = uni.getDeviceInfo();
@@ -30477,8 +30682,10 @@ const _sfc_main$8 = /* @__PURE__ */ defineVaporComponent({
       } else if (deviceInfo.osLanguage != null) {
         language.value = deviceInfo.osLanguage;
       }
-      fixSize();
-      window.addEventListener("resize", fixSize);
+      if (popover.value != null) {
+        fixSize();
+        window.addEventListener("resize", fixSize);
+      }
       const locale = uni.getLocale();
       language.value = locale;
       uni.onLocaleChange((res) => {
@@ -30488,67 +30695,57 @@ const _sfc_main$8 = /* @__PURE__ */ defineVaporComponent({
       });
       isLandscape2.value = deviceInfo.deviceOrientation == "landscape";
     });
-    const isWidescreen = computed(() => {
-      return windowHeight.value >= 500 && windowWidth.value >= 500;
+    const popoverLayout = computed(() => {
+      const anchor = popover.value;
+      const { width, height, widescreen } = viewport.value;
+      if (!widescreen || anchor == null) {
+        return null;
+      }
+      const anchorTop = Math.max(0, anchor.top);
+      const anchorBottom = Math.min(height, anchor.top + anchor.height);
+      const visibleWidth = Math.min(width, anchor.left + anchor.width) - Math.max(0, anchor.left);
+      const visibleHeight = anchorBottom - anchorTop;
+      if (visibleWidth < 0 || visibleHeight < 0 || visibleWidth == 0 && anchor.width > 0 || visibleHeight == 0 && anchor.height > 0) {
+        return null;
+      }
+      const availableAbove = anchorTop - arrowHeight;
+      const availableBelow = height - anchorBottom - arrowHeight;
+      const above = availableAbove > availableBelow;
+      const maxHeight = Math.max(availableAbove, availableBelow);
+      if (maxHeight < (title.value ? 96 : 48)) {
+        return null;
+      }
+      const center = anchor.left + anchor.width / 2;
+      const left = Math.max(0, Math.min(center - popoverWidth / 2, width - popoverWidth));
+      const arrowLeft = Math.max(arrowInset, Math.min(center - left, popoverWidth - arrowInset));
+      return { above, left, arrowLeft, maxHeight, anchorTop, anchorBottom, height };
     });
     const containerStyle = computed(() => {
-      if (Object.keys(popover).length == 0) {
+      const layout = popoverLayout.value;
+      if (layout == null) {
         return {};
       }
-      const res = {
-        transform: "none !important"
+      return {
+        transform: "none !important",
+        // 箭头位于容器外侧，避免被 view 的默认样式裁剪。
+        overflow: "visible",
+        left: `${layout.left}px`,
+        top: layout.above ? "auto" : `${layout.anchorBottom + arrowHeight}px`,
+        bottom: layout.above ? `${layout.height - layout.anchorTop + arrowHeight}px` : "auto",
+        "--uni-action-sheet-popover-height": `${layout.maxHeight}px`
       };
-      const top = popover.top;
-      const left = popover.left;
-      const width = popover.width;
-      const height = popover.height;
-      const center = left + width / 2;
-      const contentLeft = Math.max(0, center - 300 / 2);
-      res["left"] = `${contentLeft}px`;
-      const vcl = windowHeight.value / 2;
-      if (top + height - vcl > vcl - top) {
-        res["top"] = "auto";
-        res["bottom"] = `${windowHeight.value - top + 6}px`;
-      } else {
-        res["top"] = `${top + height + 6}px`;
-      }
-      return res;
     });
     const triangleStyle = computed(() => {
-      if (Object.keys(popover).length == 0) {
+      const layout = popoverLayout.value;
+      if (layout == null) {
         return {};
       }
-      const res = {};
-      const top = popover.top;
-      const left = popover.left;
-      const width = popover.width;
-      const height = popover.height;
-      const center = left + width / 2;
-      const contentLeft = Math.max(0, center - 300 / 2);
-      let triangleLeft = Math.max(12, center - contentLeft);
-      triangleLeft = Math.min(300 - 12, triangleLeft);
-      res["left"] = `${triangleLeft}px`;
-      const vcl = windowHeight.value / 2;
-      if (top + height - vcl > vcl - top) {
-        res["bottom"] = "-6px";
-        res["border-width"] = "6px 6px 0 6px";
-        if (backgroundColor.value != null) {
-          res["border-color"] = `${backgroundColor.value} transparent transparent transparent`;
-        }
-      } else {
-        res["top"] = "-6px";
-        res["border-width"] = "0 6px 6px 6px";
-        if (backgroundColor.value != null) {
-          res["border-color"] = `transparent transparent ${backgroundColor.value} transparent`;
-        }
+      const res = { left: `${layout.arrowLeft}px` };
+      let borderColor = backgroundColor.value;
+      if (borderColor != null) {
+        res["border-color"] = layout.above ? `${borderColor} transparent transparent transparent` : `transparent transparent ${borderColor} transparent`;
       }
       return res;
-    });
-    const triangleClass = computed(() => {
-      if (Object.keys(popover).length == 0) {
-        return "";
-      }
-      return triangleStyle.value["bottom"] != null ? "uni-action-sheet_dialog__triangle--bottom" : "uni-action-sheet_dialog__triangle--top";
     });
     const cancelText = computed(() => {
       if (optionCancelText.value != null) {
@@ -30609,7 +30806,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineVaporComponent({
     renderEffect(() => {
       const _backgroundColor = backgroundColor.value;
       setClass(n0, ["uni-action-sheet_dialog__mask", maskAnimationClass.value]);
-      setStyle(n24, isWidescreen.value ? containerStyle.value : {});
+      setStyle(n24, containerStyle.value);
       setClass(n24, ["uni-action-sheet_dialog__container", containerAnimationClass.value]);
       setStyle(n15, _backgroundColor != null ? { backgroundColor: _backgroundColor } : {});
       setClassName(n15, isLandscape2.value ? 1 : 0, " uni-action-sheet_landscape__mode", "uni-action-sheet_dialog__menu");
@@ -30618,9 +30815,9 @@ const _sfc_main$8 = /* @__PURE__ */ defineVaporComponent({
     createIf(
       () => title.value,
       () => {
-        const n4 = t0$8();
+        const n4 = t0$7();
         const n3 = child(n4);
-        const n5 = t1$6();
+        const n5 = t1$5();
         const x3 = txt(n3);
         renderEffect(() => {
           const _titleColor = titleColor.value;
@@ -30639,16 +30836,10 @@ const _sfc_main$8 = /* @__PURE__ */ defineVaporComponent({
     createFor(
       () => itemList.value,
       (_for_item0, _for_key0) => {
-        const n8 = createIf(
-          () => _for_key0.value !== 0,
-          () => {
-            const n10 = t2$5();
-            return n10;
-          },
-          null,
-          10
-          /* TRUE_MULTI_ROOT, FALSE_MULTI_ROOT */
-        );
+        const n8 = createIf(() => _for_key0.value !== 0, () => {
+          const n10 = t2$4();
+          return n10;
+        });
         const n12 = t3$2();
         const n11 = child(n12);
         const x11 = txt(n11);
@@ -30678,7 +30869,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineVaporComponent({
       setText(x16, normalizeUniText(toDisplayString(cancelText.value)));
     });
     setInsertionState(n24, 2);
-    createIf(() => !isLandscape2.value, () => {
+    createIf(() => !isLandscape2.value && popoverLayout.value == null, () => {
       const n20 = t4$2();
       renderEffect(() => {
         const _backgroundColor = backgroundColor.value;
@@ -30688,26 +30879,26 @@ const _sfc_main$8 = /* @__PURE__ */ defineVaporComponent({
       return n20;
     });
     setInsertionState(n24, 3);
-    createIf(() => isWidescreen.value && Object.keys(popover).length > 0, () => {
+    createIf(() => popoverLayout.value != null, () => {
       const n23 = t5$1();
       renderEffect(() => {
         setStyle(n23, triangleStyle.value);
-        setClass(n23, ["uni-action-sheet_dialog__triangle", triangleClass.value]);
+        setClass(n23, ["uni-action-sheet_dialog__triangle", popoverLayout.value.above ? "uni-action-sheet_dialog__triangle--bottom" : "uni-action-sheet_dialog__triangle--top"]);
       });
       return n23;
     });
     return n25;
   }
 });
-const _style_0$8 = "\n.uni-action-sheet_dialog__mask {\n    position: fixed;\n    z-index: 999;\n    top: 0;\n    right: 0;\n    left: 0;\n    bottom: 0;\n    opacity: 0;\n    background-color: rgba(0, 0, 0, 0.6);\n}\n.uni-action-sheet_dialog__mask__hide {\n    animation: uni-action-sheet-mask-fade-out 0.15s ease-in forwards;\n}\n.uni-action-sheet_dialog__mask__show {\n    animation: uni-action-sheet-mask-fade-in 0.15s ease-out forwards;\n}\n.uni-action-sheet_dialog__container {\n    position: fixed;\n    width: 100%;\n    left: 0;\n    bottom: 0;\n    z-index: 999;\n    transform: translate(0, 100%);\n\n\n\n\n    background-color: #f7f7f7;\n    border-top-left-radius: 12px;\n    border-top-right-radius: 12px;\n}\n.uni-action-sheet_dialog__menu {\n    border-top-left-radius: 12px;\n    border-top-right-radius: 12px;\n    overflow: hidden;\n}\n.uni-action-sheet_dialog__container.uni-action-sheet_dialog__show {\n    animation: uni-action-sheet-slide-in 0.15s ease-out forwards;\n}\n.uni-action-sheet_dialog__container.uni-action-sheet_dialog__hide {\n    animation: uni-action-sheet-slide-out 0.15s ease-in forwards;\n}\n.uni-action-sheet_dialog__title,\n  .uni-action-sheet_dialog__cell,\n  .uni-action-sheet_dialog__action {\n    padding: 16px;\n}\n.uni-action-sheet_dialog__title__text,\n  .uni-action-sheet_dialog__cell__text,\n  .uni-action-sheet_dialog__action__text {\n    line-height: 1.4;\n    text-align: center;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n.uni-action-sheet_dialog__action {\n    margin-top: 8px;\n}\n.uni-action-sheet_dialog__title__text {\n    color: #666666;\n}\n.uni-action-sheet_dialog__cell__text,\n  .uni-action-sheet_dialog__action__text {\n    color: #000000;\n}\n.uni-action-sheet_dialog__menu,\n  .uni-action-sheet_dialog__action,\n  .uni-action-sheet_dialog__safe-area {\n    background-color: #ffffff;\n}\n.uni-action-sheet_dialog__cell__container {\n    max-height: 330px;\n\n    display: block;\n    overflow-y: auto;\n    scrollbar-width: none;\n}\n.uni-action-sheet_dialog__hover {\n		background-color: #efefef;\n}\n.divider{\n    height: 1px;\n    background-color: #e5e5e5;\n    transform: scaleY(0.5);\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  /* landscape mode */\n.uni-action-sheet_dialog__container.uni-action-sheet_landscape__mode {\n    width: 300px;\n    position: fixed;\n    left: 50%;\n    right: auto;\n    top: 50%;\n    bottom: auto;\n    z-index: 999;\n    transform: translate(-50%, -50%);\n    border-top-left-radius: 5px;\n    border-top-right-radius: 5px;\n    border-bottom-left-radius: 5px;\n    border-bottom-right-radius: 5px;\n\n    animation: none;\n}\n.uni-action-sheet_dialog__menu.uni-action-sheet_landscape__mode {\n    border-top-left-radius: 5px;\n    border-top-right-radius: 5px;\n    border-bottom-left-radius: 5px;\n    border-bottom-right-radius: 5px;\n    box-shadow: 0 0 20px 5px rgba(0, 0, 0, 0.3);\n}\n.uni-action-sheet_dialog__action.uni-action-sheet_landscape__mode {\n    display: none;\n}\n.uni-action-sheet_dialog__cell__container.uni-action-sheet_landscape__mode {\n    max-height: 260px;\n}\n.uni-action-sheet_dialog__title.uni-action-sheet_landscape__mode,\n  .uni-action-sheet_dialog__cell.uni-action-sheet_landscape__mode,\n  .uni-action-sheet_dialog__action.uni-action-sheet_landscape__mode {\n    padding: 10px 6px;\n}\n.uni-action-sheet_dialog__menu {\n    display: block;\n}\n.uni-action-sheet_dialog__title,\n  .uni-action-sheet_dialog__cell,\n  .uni-action-sheet_dialog__action {\n    display: block;\n    text-align: center;\n    line-height: 1.4;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n.uni-action-sheet_dialog__cell,\n  .uni-action-sheet_dialog__action {\n    cursor: pointer;\n}\n.uni-action-sheet_dialog__triangle {\n    position: absolute;\n    width: 0;\n    height: 0;\n    margin-left: -6px;\n    border-style: solid;\n}\n.uni-action-sheet_dialog__triangle--bottom {\n    border-color: #fcfcfd transparent transparent transparent;\n}\n.uni-action-sheet_dialog__triangle--top {\n    border-color: transparent transparent #fcfcfd transparent;\n}\n\n  /* web wide screen */\n@media screen and (min-width: 500px) and (min-height: 500px) {\n.uni-action-sheet_dialog__mask {\n      background: none;\n}\n.uni-action-sheet_dialog__container {\n      width: 300px;\n      position: fixed;\n      left: 50%;\n      right: auto;\n      top: 50%;\n      bottom: auto;\n      z-index: 999;\n      border-radius: 5px;\n      transform: translate(-50%, -50%);\n      box-shadow: 0 0 20px 5px rgba(0, 0, 0, 0.3);\n}\n.uni-action-sheet_dialog__container.uni-action-sheet_dialog__show,\n    .uni-action-sheet_dialog__container.uni-action-sheet_dialog__hide {\n      transform: translate(-50%, -50%);\n      animation: none;\n}\n.uni-action-sheet_dialog__show {\n      transform: translate(-50%, -50%) !important;\n}\n.uni-action-sheet_dialog__menu {\n      border-radius: 5px;\n}\n.uni-action-sheet_dialog__cell__container {\n      max-height: 260px;\n}\n.uni-action-sheet_dialog__action {\n      display: none;\n}\n.uni-action-sheet_dialog__title {\n      font-size: 15px;\n}\n.uni-action-sheet_dialog__title,\n    .uni-action-sheet_dialog__cell,\n    .uni-action-sheet_dialog__action {\n      padding: 10px 6px;\n}\n}\n@media (prefers-color-scheme: dark) {\n.uni-action-sheet_dialog__container {\n      background-color: #1D1E1E;\n}\n.uni-action-sheet_dialog__menu,\n    .uni-action-sheet_dialog__action,\n    .uni-action-sheet_dialog__safe-area {\n      background-color: #2C2C2C;\n}\n.uni-action-sheet_dialog__title__text {\n      color: #999999;\n}\n.uni-action-sheet_dialog__cell__text,\n    .uni-action-sheet_dialog__action__text {\n      color: #ffffff;\n}\n.uni-action-sheet_dialog__hover {\n      background-color: #414141;\n}\n.divider {\n      background-color: #2F3131;\n}\n.uni-action-sheet_dialog__triangle--bottom {\n      border-color: #2C2C2C transparent transparent transparent;\n}\n.uni-action-sheet_dialog__triangle--top {\n      border-color: transparent transparent #2C2C2C transparent;\n}\n}\n@keyframes uni-action-sheet-mask-fade-in {\nfrom {\n      opacity: 0;\n}\nto {\n      opacity: 1;\n}\n}\n@keyframes uni-action-sheet-mask-fade-out {\nfrom {\n      opacity: 1;\n}\nto {\n      opacity: 0;\n}\n}\n@keyframes uni-action-sheet-slide-in {\nfrom {\n      transform: translate(0, 100%);\n}\nto {\n      transform: translate(0, 0);\n}\n}\n@keyframes uni-action-sheet-slide-out {\nfrom {\n      transform: translate(0, 0);\n}\nto {\n      transform: translate(0, 100%);\n}\n}\n\n";
-const UniActionSheetPage = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["styles", [_style_0$8]]]);
+const _style_0$7 = "\n.uni-action-sheet_dialog__mask {\n    position: fixed;\n    z-index: 999;\n    top: 0;\n    right: 0;\n    left: 0;\n    bottom: 0;\n    opacity: 0;\n    background-color: rgba(0, 0, 0, 0.55);\n}\n.uni-action-sheet_dialog__mask__hide {\n    animation: uni-action-sheet-mask-fade-out 0.15s ease-in forwards;\n}\n.uni-action-sheet_dialog__mask__show {\n    animation: uni-action-sheet-mask-fade-in 0.15s ease-out forwards;\n}\n.uni-action-sheet_dialog__container {\n    position: fixed;\n    width: 100%;\n    left: 0;\n    bottom: 0;\n    z-index: 999;\n    transform: translate(0, 100%);\n\n\n\n\n    background-color: #f7f7f7;\n    border-top-left-radius: 12px;\n    border-top-right-radius: 12px;\n}\n.uni-action-sheet_dialog__menu {\n    border-top-left-radius: 12px;\n    border-top-right-radius: 12px;\n    overflow: hidden;\n}\n.uni-action-sheet_dialog__container.uni-action-sheet_dialog__show {\n    animation: uni-action-sheet-slide-in 0.15s ease-out forwards;\n}\n.uni-action-sheet_dialog__container.uni-action-sheet_dialog__hide {\n    animation: uni-action-sheet-slide-out 0.15s ease-in forwards;\n}\n.uni-action-sheet_dialog__title,\n  .uni-action-sheet_dialog__cell,\n  .uni-action-sheet_dialog__action {\n    padding: 16px;\n}\n.uni-action-sheet_dialog__title__text,\n  .uni-action-sheet_dialog__cell__text,\n  .uni-action-sheet_dialog__action__text {\n    line-height: 1.4;\n    text-align: center;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n.uni-action-sheet_dialog__action {\n    margin-top: 8px;\n}\n.uni-action-sheet_dialog__title__text {\n    color: #666666;\n}\n.uni-action-sheet_dialog__cell__text,\n  .uni-action-sheet_dialog__action__text {\n    color: #000000;\n}\n.uni-action-sheet_dialog__menu,\n  .uni-action-sheet_dialog__action,\n  .uni-action-sheet_dialog__safe-area {\n    background-color: #ffffff;\n}\n.uni-action-sheet_dialog__cell__container {\n    max-height: 330px;\n\n    display: block;\n    overflow-y: auto;\n    scrollbar-width: none;\n}\n.uni-action-sheet_dialog__hover {\n		background-color: #efefef;\n}\n.divider{\n    height: 1px;\n    background-color: #e5e5e5;\n    transform: scaleY(0.5);\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  /* landscape mode */\n.uni-action-sheet_dialog__container.uni-action-sheet_landscape__mode {\n    width: 300px;\n    position: fixed;\n    left: 50%;\n    right: auto;\n    top: 50%;\n    bottom: auto;\n    z-index: 999;\n    transform: translate(-50%, -50%);\n    border-top-left-radius: 5px;\n    border-top-right-radius: 5px;\n    border-bottom-left-radius: 5px;\n    border-bottom-right-radius: 5px;\n\n    animation: none;\n}\n.uni-action-sheet_dialog__menu.uni-action-sheet_landscape__mode {\n    border-top-left-radius: 5px;\n    border-top-right-radius: 5px;\n    border-bottom-left-radius: 5px;\n    border-bottom-right-radius: 5px;\n    box-shadow: 0 0 20px 5px rgba(0, 0, 0, 0.3);\n}\n.uni-action-sheet_dialog__action.uni-action-sheet_landscape__mode {\n    display: none;\n}\n.uni-action-sheet_dialog__cell__container.uni-action-sheet_landscape__mode {\n    max-height: 260px;\n}\n.uni-action-sheet_dialog__title.uni-action-sheet_landscape__mode,\n  .uni-action-sheet_dialog__cell.uni-action-sheet_landscape__mode,\n  .uni-action-sheet_dialog__action.uni-action-sheet_landscape__mode {\n    padding: 10px 6px;\n}\n.uni-action-sheet_dialog__menu {\n    display: block;\n}\n.uni-action-sheet_dialog__title,\n  .uni-action-sheet_dialog__cell,\n  .uni-action-sheet_dialog__action {\n    display: block;\n    text-align: center;\n    line-height: 1.4;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n.uni-action-sheet_dialog__cell,\n  .uni-action-sheet_dialog__action {\n    cursor: pointer;\n}\n.uni-action-sheet_dialog__triangle {\n    position: absolute;\n    width: 0;\n    height: 0;\n    margin-left: -6px;\n    border-style: solid;\n}\n.uni-action-sheet_dialog__triangle--bottom {\n    bottom: -6px;\n    border-width: 6px 6px 0;\n    border-color: #fcfcfd transparent transparent transparent;\n}\n.uni-action-sheet_dialog__triangle--top {\n    top: -6px;\n    border-width: 0 6px 6px;\n    border-color: transparent transparent #fcfcfd transparent;\n}\n  /* web wide screen */\n@media screen and (min-width: 500px) and (min-height: 500px) {\n.uni-action-sheet_dialog__mask {\n      background: none;\n}\n.uni-action-sheet_dialog__container {\n      width: 300px;\n      position: fixed;\n      left: 50%;\n      right: auto;\n      top: 50%;\n      bottom: auto;\n      z-index: 999;\n      border-radius: 5px;\n      transform: translate(-50%, -50%);\n      box-shadow: 0 0 20px 5px rgba(0, 0, 0, 0.3);\n}\n.uni-action-sheet_dialog__container.uni-action-sheet_dialog__show,\n    .uni-action-sheet_dialog__container.uni-action-sheet_dialog__hide {\n      transform: translate(-50%, -50%);\n      animation: none;\n}\n.uni-action-sheet_dialog__show {\n      transform: translate(-50%, -50%) !important;\n}\n.uni-action-sheet_dialog__menu {\n      display: flex;\n      flex-direction: column;\n      max-height: var(--uni-action-sheet-popover-height, none);\n      border-radius: 5px;\n}\n.uni-action-sheet_dialog__cell__container {\n      flex-shrink: 1;\n      min-height: 0;\n      max-height: 260px;\n}\n.uni-action-sheet_dialog__action {\n      display: none;\n}\n.uni-action-sheet_dialog__title {\n      font-size: 15px;\n}\n.uni-action-sheet_dialog__title,\n    .uni-action-sheet_dialog__menu > .divider {\n      flex-shrink: 0;\n}\n.uni-action-sheet_dialog__title,\n    .uni-action-sheet_dialog__cell,\n    .uni-action-sheet_dialog__action {\n      padding: 10px 6px;\n}\n}\n@media (prefers-color-scheme: dark) {\n.uni-action-sheet_dialog__container {\n      background-color: #1D1E1E;\n}\n.uni-action-sheet_dialog__menu,\n    .uni-action-sheet_dialog__action,\n    .uni-action-sheet_dialog__safe-area {\n      background-color: #2C2C2C;\n}\n.uni-action-sheet_dialog__title__text {\n      color: #999999;\n}\n.uni-action-sheet_dialog__cell__text,\n    .uni-action-sheet_dialog__action__text {\n      color: #ffffff;\n}\n.uni-action-sheet_dialog__hover {\n      background-color: #414141;\n}\n.divider {\n      background-color: #2F3131;\n}\n.uni-action-sheet_dialog__triangle--bottom {\n      border-color: #2C2C2C transparent transparent transparent;\n}\n.uni-action-sheet_dialog__triangle--top {\n      border-color: transparent transparent #2C2C2C transparent;\n}\n}\n@keyframes uni-action-sheet-mask-fade-in {\nfrom {\n      opacity: 0;\n}\nto {\n      opacity: 1;\n}\n}\n@keyframes uni-action-sheet-mask-fade-out {\nfrom {\n      opacity: 1;\n}\nto {\n      opacity: 0;\n}\n}\n@keyframes uni-action-sheet-slide-in {\nfrom {\n      transform: translate(0, 100%);\n}\nto {\n      transform: translate(0, 0);\n}\n}\n@keyframes uni-action-sheet-slide-out {\nfrom {\n      transform: translate(0, 0);\n}\nto {\n      transform: translate(0, 100%);\n}\n}\n\n";
+const UniActionSheetPage = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["styles", [_style_0$7]]]);
 class ShowActionSheetSuccessImpl {
   constructor(tapIndex, errMsg = "showActionSheet:ok") {
     this.errMsg = errMsg;
     this.tapIndex = tapIndex;
   }
 }
-class ShowActionSheetFailImpl extends UniError {
+class ShowActionSheetFailImpl extends UniError$1 {
   constructor(errMsg = "showActionSheet:fail cancel", errCode = 4) {
     super();
     this.errMsg = errMsg;
@@ -30721,17 +30912,31 @@ const showActionSheet$1 = (options) => {
   const optionsEventName = `${baseEventName}_options`;
   const successEventName = `${baseEventName}_success`;
   const failEventName = `${baseEventName}_fail`;
+  let completed = false;
+  const finish = () => {
+    if (completed)
+      return false;
+    completed = true;
+    uni.$off(readyEventName);
+    uni.$off(successEventName);
+    uni.$off(failEventName);
+    return true;
+  };
   uni.$on(readyEventName, () => {
     uni.$emit(optionsEventName, JSON.parse(JSON.stringify(options)));
   });
   uni.$on(successEventName, (index2) => {
     var _a, _b;
+    if (!finish())
+      return;
     const res = new ShowActionSheetSuccessImpl(index2);
     (_a = options.success) == null ? void 0 : _a.call(options, res);
     (_b = options.complete) == null ? void 0 : _b.call(options, res);
   });
   uni.$on(failEventName, () => {
     var _a, _b;
+    if (!finish())
+      return;
     const res = new ShowActionSheetFailImpl();
     (_a = options.fail) == null ? void 0 : _a.call(options, res);
     (_b = options.complete) == null ? void 0 : _b.call(options, res);
@@ -30741,12 +30946,11 @@ const showActionSheet$1 = (options) => {
     animationType: "none",
     fail(err) {
       var _a, _b;
+      if (!finish())
+        return;
       const res = new ShowActionSheetFailImpl(`showActionSheet failed, ${err.errMsg}`);
       (_a = options.fail) == null ? void 0 : _a.call(options, res);
       (_b = options.complete) == null ? void 0 : _b.call(options, res);
-      uni.$off(readyEventName);
-      uni.$off(successEventName);
-      uni.$off(failEventName);
     }
   });
 };
@@ -30791,15 +30995,15 @@ const showActionSheet = /* @__PURE__ */ defineAsyncApi(
     );
   }
 );
-const t0$7 = template("<span uni-text data-v-212d40c7 class=uni-choose-location-poi-search-cancel> ");
-const t1$5 = template("<div uni-view data-v-212d40c7 class=uni-choose-location-poi-search-error><span uni-text data-v-212d40c7> ");
-const t2$4 = template("<div uni-view data-v-212d40c7 class=uni-choose-location-poi-search-loading><span uni-text data-v-212d40c7> ");
+const t0$6 = template("<span uni-text data-v-212d40c7 class=uni-choose-location-poi-search-cancel> ");
+const t1$4 = template("<div uni-view data-v-212d40c7 class=uni-choose-location-poi-search-error><span uni-text data-v-212d40c7> ");
+const t2$3 = template("<div uni-view data-v-212d40c7 class=uni-choose-location-poi-search-loading><span uni-text data-v-212d40c7> ");
 const t3$1 = template("<div uni-view data-v-212d40c7 class=uni-choose-location-poi-search-loading>");
 const t4$1 = template('<span uni-text data-v-212d40c7 class="uni-choose-location-icons uni-choose-location-poi-item-selected-icon"> ');
 const t5 = template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7><div uni-view data-v-212d40c7><span uni-text data-v-212d40c7> </div><div uni-view data-v-212d40c7><span uni-text data-v-212d40c7> </div></div><!><div uni-view data-v-212d40c7></div>");
 const t6 = template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7><div uni-view data-v-212d40c7><span uni-text data-v-212d40c7> </div>");
 const t7 = template('<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7><!><div uni-view data-v-212d40c7 class=uni-choose-location-map-target><span uni-text data-v-212d40c7 class="uni-choose-location-icons uni-choose-location-map-target-icon"> </div><div uni-view data-v-212d40c7><span uni-text data-v-212d40c7> </div></div><div uni-view data-v-212d40c7 class=uni-choose-location-nav><div uni-view data-v-212d40c7><span uni-text data-v-212d40c7 class="uni-choose-location-nav-text uni-choose-location-nav-back-text"> </div><div uni-view data-v-212d40c7><span uni-text data-v-212d40c7 class="uni-choose-location-nav-text uni-choose-location-nav-confirm-text"> </div></div>', 1);
-const _sfc_main$7 = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$6 = /* @__PURE__ */ defineVaporComponent({
   __name: "chooseLocation",
   setup(__props) {
     const defaultPoi = {
@@ -31386,7 +31590,7 @@ const _sfc_main$7 = /* @__PURE__ */ defineVaporComponent({
     });
     initUniPageHooks();
     const _component_input = __syscom_0$2;
-    const _component_loading = _sfc_main$C;
+    const _component_loading = _sfc_main$p;
     const _component_scroll_view = __syscom_1;
     const n51 = t7();
     const n6 = child(n51);
@@ -31469,9 +31673,10 @@ const _sfc_main$7 = /* @__PURE__ */ defineVaporComponent({
       setInsertionState(n16, 1);
       const _on_focus = () => isFocus.value = true;
       const _on_confirm = () => poiSearch("poiSearch");
+      const _on_update_modelValue = (_value) => searchValue.value = _value;
       withComponentId("f5b8b00e", () => createComponentWithFallback(_component_input, {
         modelValue: () => searchValue.value,
-        "onUpdate:modelValue": () => (_value) => searchValue.value = _value,
+        "onUpdate:modelValue": () => _on_update_modelValue,
         type: "text",
         placeholder: () => languageCom.value["search"],
         class: () => ["uni-choose-location-poi-search-input uni-choose-location-icons", [darkClassCom.value]],
@@ -31481,7 +31686,7 @@ const _sfc_main$7 = /* @__PURE__ */ defineVaporComponent({
       }));
       setInsertionState(n20, 1);
       createIf(() => isFocus.value || searchValue.value != "", () => {
-        const n19 = t0$7();
+        const n19 = t0$6();
         const x19 = txt(n19);
         on$1(n19, "click", cancelSearch);
         renderEffect(() => setText(x19, normalizeUniText(toDisplayString(languageCom.value["cancel"]))));
@@ -31499,7 +31704,7 @@ const _sfc_main$7 = /* @__PURE__ */ defineVaporComponent({
         const n21 = createIf(
           () => errMsg.value != "",
           () => {
-            const n24 = t1$5();
+            const n24 = t1$4();
             const n23 = child(n24);
             const x23 = txt(n23);
             renderEffect(() => {
@@ -31511,7 +31716,7 @@ const _sfc_main$7 = /* @__PURE__ */ defineVaporComponent({
           () => createIf(
             () => locationLoading.value,
             () => {
-              const n27 = t2$4();
+              const n27 = t2$3();
               const n26 = child(n27);
               const x26 = txt(n26);
               renderEffect(() => {
@@ -31599,7 +31804,7 @@ const _sfc_main$7 = /* @__PURE__ */ defineVaporComponent({
     return n51;
   }
 });
-const _style_0$7 = `
+const _style_0$6 = `
 @font-face {
     font-family: UniChooseLocationFontFamily;
     
@@ -31909,8 +32114,8 @@ const _style_0$7 = `
   /* 暗黑模式样式结束 */
 
 `;
-const UniChooseLocationPage = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["styles", [_style_0$7]]]);
-class ChooseLocationFailImpl extends UniError {
+const UniChooseLocationPage = /* @__PURE__ */ _export_sfc(_sfc_main$6, [["styles", [_style_0$6]]]);
+class ChooseLocationFailImpl extends UniError$1 {
   constructor(errMsg = "chooseLocation:fail cancel", errCode = 1) {
     super();
     this.errCode = errCode;
@@ -31972,12 +32177,12 @@ const chooseLocation = /* @__PURE__ */ defineAsyncApi(
     );
   }
 );
-const t0$6 = template("<span uni-text data-v-212d40c7 class=uni-modal-dialog__title> ");
-const t1$4 = template("<span uni-text data-v-212d40c7 class=uni-modal-dialog__message> ");
-const t2$3 = template('<div uni-view data-v-212d40c7 class="uni-modal-dialog__action uni-modal-dialog__action--cancel"><span uni-text data-v-212d40c7 class=uni-modal-dialog__action-text> ');
+const t0$5 = template("<span uni-text data-v-212d40c7 style=--uni-text-max-lines:2 uni-text-max-lines class=uni-modal-dialog__title> ");
+const t1$3 = template("<span uni-text data-v-212d40c7 class=uni-modal-dialog__message> ");
+const t2$2 = template('<div uni-view data-v-212d40c7 class="uni-modal-dialog__action uni-modal-dialog__action--cancel"><span uni-text data-v-212d40c7 class=uni-modal-dialog__action-text> ');
 const t3 = template("<div uni-view data-v-212d40c7 class=uni-modal-dialog__split>", 2);
 const t4 = template('<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7><div uni-view data-v-212d40c7 class=uni-modal-dialog__inner><div uni-view data-v-212d40c7 class=uni-modal-dialog__title__container></div><div uni-view data-v-212d40c7></div><div uni-view data-v-212d40c7 class=uni-modal-dialog__divider></div><div uni-view data-v-212d40c7 class=uni-modal-dialog__actions><!><!><div uni-view data-v-212d40c7 class="uni-modal-dialog__action uni-modal-dialog__action--confirm"><span uni-text data-v-212d40c7 class="uni-modal-dialog__action-text uni-modal-dialog__action-text--confirm"> ', 1);
-const _sfc_main$6 = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$5 = /* @__PURE__ */ defineVaporComponent({
   __name: "uniModal",
   setup(__props) {
     const language = ref("zh-Hans");
@@ -32028,7 +32233,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineVaporComponent({
     const hasTitle = computed(() => {
       return title.value != "";
     });
-    const instance2 = getCurrentInstance();
+    const instance = getCurrentInstance();
     const cancelText = computed(() => {
       if (inputCancelText.value != null) {
         return inputCancelText.value;
@@ -32107,7 +32312,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineVaporComponent({
       setTimeout(() => {
         var _a;
         uni.closeDialogPage({
-          dialogPage: (_a = instance2 == null ? void 0 : instance2.proxy) == null ? void 0 : _a.$page
+          dialogPage: (_a = instance == null ? void 0 : instance.proxy) == null ? void 0 : _a.$page
         });
       }, getCloseAnimationDelay());
     };
@@ -32223,7 +32428,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineVaporComponent({
     });
     setInsertionState(n3);
     createIf(() => hasTitle.value, () => {
-      const n2 = t0$6();
+      const n2 = t0$5();
       const x2 = txt(n2);
       renderEffect(() => setText(x2, normalizeUniText(toDisplayString(title.value))));
       return n2;
@@ -32233,9 +32438,10 @@ const _sfc_main$6 = /* @__PURE__ */ defineVaporComponent({
     createIf(
       () => editable.value,
       () => {
+        const _on_update_modelValue = (_value) => content.value = _value;
         const n6 = withComponentId("876dd6da", () => createComponentWithFallback(_component_textarea, {
           modelValue: () => content.value,
-          "onUpdate:modelValue": () => (_value) => content.value = _value,
+          "onUpdate:modelValue": () => _on_update_modelValue,
           class: "uni-modal-dialog__textarea",
           "placeholder-class": "uni-modal-dialog__textarea-placeholder",
           focus: true,
@@ -32250,11 +32456,9 @@ const _sfc_main$6 = /* @__PURE__ */ defineVaporComponent({
       () => createIf(() => content.value.length > 0, () => {
         const n9 = withComponentId("876dbf60", () => createComponentWithFallback(_component_scroll_view, {
           class: "uni-modal-dialog__scroll",
-          "show-scrollbar": false,
-          bounces: false,
           style: () => ({ maxHeight: maxScrollHeight.value })
         }, () => {
-          const n8 = t1$4();
+          const n8 = t1$3();
           const x8 = txt(n8);
           renderEffect(() => setText(x8, normalizeUniText(toDisplayString(content.value))));
           return n8;
@@ -32266,9 +32470,10 @@ const _sfc_main$6 = /* @__PURE__ */ defineVaporComponent({
     );
     setInsertionState(n21, n20);
     createIf(() => showCancel.value, () => {
-      const n14 = t2$3();
+      const n14 = t2$2();
       const n13 = child(n14);
       const x13 = txt(n13);
+      setTextMaxLines(n13, 1);
       on$1(n14, "click", handleCancel);
       setHover(n14, "uni-modal-dialog__action--hover", false, 50, 400, "uni-modal-dialog__action uni-modal-dialog__action--cancel");
       renderEffect(() => {
@@ -32289,6 +32494,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineVaporComponent({
       /* TRUE_SINGLE_ROOT, TRUE_NO_SCOPE */
     );
     const x18 = txt(n18);
+    setTextMaxLines(n18, 1);
     on$1(n19, "click", handleSure);
     setHover(n19, "uni-modal-dialog__action--hover", false, 50, 400, "uni-modal-dialog__action uni-modal-dialog__action--confirm");
     renderEffect(() => {
@@ -32298,8 +32504,8 @@ const _sfc_main$6 = /* @__PURE__ */ defineVaporComponent({
     return n24;
   }
 });
-const _style_0$6 = "\n	/**\n	 * 透明背景\n	 */\n.uni-modal-mask {\n		display: flex;\n		height: 100%;\n		width: 100%;\n		justify-content: center;\n		align-items: center;\n		background-color: rgba(0, 0, 0, 0.55);\n\n\n\n\n		opacity: 0;\n}\n.uni-modal-mask--hide {\n		animation: uni-modal-mask-fade-out 0.15s ease-in forwards;\n}\n.uni-modal-mask--show {\n		animation: uni-modal-mask-fade-in 0.15s ease-out forwards;\n}\n@keyframes uni-modal-mask-fade-in {\nfrom {\n			opacity: 0;\n}\nto {\n			opacity: 1;\n}\n}\n@keyframes uni-modal-mask-fade-out {\nfrom {\n			opacity: 1;\n}\nto {\n			opacity: 0;\n}\n}\n\n\n	/**\n	 * 居中的内容展示区域\n	 */\n.uni-modal-dialog {\n		width: 80%;\n		max-width: 90%;\n		max-height: 90%;\n		background-color: #ffffff;\n		box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n		border-radius: 16px;\n		opacity: 0;\n		transform: scale(0.9);\n}\n@media screen and (min-width: 768px) {\n.uni-modal-dialog {\n			max-width: 556px;\n}\n}\n.uni-modal-dialog--show {\n		animation: uni-modal-dialog-scale-in 0.15s ease-out forwards;\n}\n.uni-modal-dialog--hide {\n		animation: uni-modal-dialog-scale-out 0.15s ease-in forwards;\n}\n@keyframes uni-modal-dialog-scale-in {\nfrom {\n			opacity: 0;\n			transform: scale(0.9);\n}\nto {\n			opacity: 1;\n			transform: scale(1);\n}\n}\n@keyframes uni-modal-dialog-scale-out {\nfrom {\n			opacity: 1;\n			transform: scale(1);\n}\nto {\n			opacity: 0;\n			transform: scale(0.9);\n}\n}\n.uni-modal-dialog__inner {\n		width: 100%;\n		height: 100%;\n		background-color: #ffffff;\n		border-radius: 8px;\n}\n.uni-modal-dialog__title__container {\n		padding: 33px 24px 18px;\n}\n.uni-modal-dialog__title {\n		font-size: 17px;\n		font-weight: 600;\n		text-align: center;\n		text-overflow: ellipsis;\n\n\n\n		line-height: 22px;\n\n		display: -webkit-box;\n		-webkit-line-clamp: 2;\n		-webkit-box-orient: vertical;\n		overflow: hidden;\n}\n.uni-modal-dialog__body {\n		justify-content: center;\n		align-items: center;\n		padding: 0 22px;\n		margin-bottom: 13px;\n}\n.uni-modal-dialog__body.no-title {\n		margin-top: -10px;\n		margin-bottom: 20px;\n}\n.uni-modal-dialog__scroll {\n		max-height: 192px;\n		margin: 2px;\n		width: 100%;\n}\n.uni-modal-dialog__message {\n		font-size: 17px;\n		font-weight: normal;\n		text-align: center;\n		color: #7f7f7f;\n		line-height: 1.5em;\n		width: 100%;\n		padding-bottom: 10px;\n}\n.uni-modal-dialog__textarea {\n		font-size: 17px;\n		background-color: #f6f6f6;\n		color: #000000;\n		width: 96%;\n		padding: 5px;\n		margin-top: 2px;\n		margin-bottom: 7px;\n		max-height: 192px;\n\n		word-break: break-word;\n}\n.uni-modal-dialog__textarea-placeholder {\n		color: #808080;\n}\n.uni-modal-dialog__divider {\n		width: 100%;\n		height: 1px;\n		transform: scaleY(0.5);\n		background-color: #e3e3e3;\n}\n.uni-modal-dialog__actions {\n		display: flex;\n		width: 100%;\n		height: 56px;\n		flex-direction: row;\n		overflow: hidden;\n}\n.uni-modal-dialog__action {\n		width: 50%;\n		justify-content: center;\n		flex-grow: 1;\n}\n.uni-modal-dialog__action--cancel{\n		padding: 0 4px 0 10px;\n}\n.uni-modal-dialog__action--confirm{\n		padding: 0 10px 0 4px;\n}\n.uni-modal-dialog__action--hover {\n		background-color: #efefef;\n}\n.uni-modal-dialog__action-text {\n		color: #000000;\n		letter-spacing: 1px;\n		font-size: 17px;\n		text-align: center;\n\n\n\n		overflow: hidden;\n		text-overflow: ellipsis;\n		white-space: nowrap;\n		font-weight: 600;\n}\n.uni-modal-dialog__action-text--confirm {\n		color: #4A5E86;\n}\n.uni-modal-dialog__split {\n		width: 1px;\n		height: 100%;\n		transform: scaleX(0.5);\n		background-color: #e3e3e3;\n}\n.uni-textarea-wrapper {\n		min-height: 18px !important;\n}\n@media (prefers-color-scheme: dark) {\n.uni-modal-dialog,\n		.uni-modal-dialog__inner {\n			background-color: #272727;\n}\n.uni-modal-dialog__title {\n			color: #cfcfcf;\n}\n.uni-modal-dialog__textarea {\n			background-color: #3d3d3d;\n			color: #cfcfcf;\n}\n.uni-modal-dialog__divider,\n		.uni-modal-dialog__split {\n			background-color: #303030;\n}\n.uni-modal-dialog__action--hover {\n			background-color: #414141;\n}\n.uni-modal-dialog__action-text {\n			color: #a5a5a5;\n}\n.uni-modal-dialog__action-text--confirm {\n			color: #7388a2;\n}\n}\n\n";
-const UniModalPage = /* @__PURE__ */ _export_sfc(_sfc_main$6, [["styles", [_style_0$6]]]);
+const _style_0$5 = "\n	/**\n	 * 透明背景\n	 */\n.uni-modal-mask {\n		display: flex;\n		height: 100%;\n		width: 100%;\n		justify-content: center;\n		align-items: center;\n		background-color: rgba(0, 0, 0, 0.55);\n\n\n\n\n		opacity: 0;\n}\n.uni-modal-mask--hide {\n		animation: uni-modal-mask-fade-out 0.15s ease-in forwards;\n}\n.uni-modal-mask--show {\n		animation: uni-modal-mask-fade-in 0.15s ease-out forwards;\n}\n@keyframes uni-modal-mask-fade-in {\nfrom {\n			opacity: 0;\n}\nto {\n			opacity: 1;\n}\n}\n@keyframes uni-modal-mask-fade-out {\nfrom {\n			opacity: 1;\n}\nto {\n			opacity: 0;\n}\n}\n\n\n	/**\n	 * 居中的内容展示区域\n	 */\n.uni-modal-dialog {\n		width: 80%;\n		max-width: 90%;\n		max-height: 90%;\n		background-color: #ffffff;\n		box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n		border-radius: 16px;\n		opacity: 0;\n		transform: scale(0.9);\n}\n@media screen and (min-width: 768px) {\n.uni-modal-dialog {\n			max-width: 556px;\n}\n}\n.uni-modal-dialog--show {\n		animation: uni-modal-dialog-scale-in 0.15s ease-out forwards;\n}\n.uni-modal-dialog--hide {\n		animation: uni-modal-dialog-scale-out 0.15s ease-in forwards;\n}\n@keyframes uni-modal-dialog-scale-in {\nfrom {\n			opacity: 0;\n			transform: scale(0.9);\n}\nto {\n			opacity: 1;\n			transform: scale(1);\n}\n}\n@keyframes uni-modal-dialog-scale-out {\nfrom {\n			opacity: 1;\n			transform: scale(1);\n}\nto {\n			opacity: 0;\n			transform: scale(0.9);\n}\n}\n.uni-modal-dialog__inner {\n		width: 100%;\n		height: 100%;\n		background-color: #ffffff;\n		border-radius: 8px;\n}\n.uni-modal-dialog__title__container {\n		padding: 33px 24px 18px;\n}\n.uni-modal-dialog__title {\n		font-size: 17px;\n		font-weight: 600;\n		text-align: center;\n		text-overflow: ellipsis;\n\n\n\n		line-height: 22px;\n\n		display: -webkit-box;\n		-webkit-line-clamp: 2;\n		-webkit-box-orient: vertical;\n		overflow: hidden;\n}\n.uni-modal-dialog__body {\n		justify-content: center;\n		align-items: center;\n		padding: 0 22px;\n		margin-bottom: 13px;\n}\n.uni-modal-dialog__body.no-title {\n		margin-top: -10px;\n		margin-bottom: 20px;\n}\n.uni-modal-dialog__scroll {\n		max-height: 192px;\n		margin: 2px;\n		width: 100%;\n}\n.uni-modal-dialog__message {\n		font-size: 17px;\n		font-weight: normal;\n		text-align: center;\n		color: #7f7f7f;\n		line-height: 1.5em;\n		width: 100%;\n		padding-bottom: 10px;\n}\n.uni-modal-dialog__textarea {\n		font-size: 17px;\n		background-color: #f6f6f6;\n		color: #000000;\n		width: 96%;\n		padding: 5px;\n		margin-top: 2px;\n		margin-bottom: 7px;\n		max-height: 192px;\n\n		word-break: break-word;\n}\n.uni-modal-dialog__textarea-placeholder {\n		color: #808080;\n}\n.uni-modal-dialog__divider {\n		width: 100%;\n		height: 1px;\n		transform: scaleY(0.5);\n		background-color: #e3e3e3;\n}\n.uni-modal-dialog__actions {\n		display: flex;\n		width: 100%;\n		height: 56px;\n		flex-direction: row;\n		overflow: hidden;\n}\n.uni-modal-dialog__action {\n		width: 50%;\n		justify-content: center;\n		flex-grow: 1;\n}\n.uni-modal-dialog__action--cancel{\n		padding: 0 4px 0 10px;\n}\n.uni-modal-dialog__action--confirm{\n		padding: 0 10px 0 4px;\n}\n.uni-modal-dialog__action--hover {\n		background-color: #efefef;\n}\n.uni-modal-dialog__action-text {\n		color: #000000;\n		letter-spacing: 1px;\n		font-size: 17px;\n		text-align: center;\n\n\n\n		overflow: hidden;\n		text-overflow: ellipsis;\n		white-space: nowrap;\n		font-weight: 600;\n}\n.uni-modal-dialog__action-text--confirm {\n		color: #4A5E86;\n}\n.uni-modal-dialog__split {\n		width: 1px;\n		height: 100%;\n		transform: scaleX(0.5);\n		background-color: #e3e3e3;\n}\n.uni-textarea-wrapper {\n		min-height: 18px !important;\n}\n@media (prefers-color-scheme: dark) {\n.uni-modal-dialog,\n		.uni-modal-dialog__inner {\n			background-color: #272727;\n}\n.uni-modal-dialog__title {\n			color: #cfcfcf;\n}\n.uni-modal-dialog__textarea {\n			background-color: #3d3d3d;\n			color: #cfcfcf;\n}\n.uni-modal-dialog__divider,\n		.uni-modal-dialog__split {\n			background-color: #303030;\n}\n.uni-modal-dialog__action--hover {\n			background-color: #414141;\n}\n.uni-modal-dialog__action-text {\n			color: #a5a5a5;\n}\n.uni-modal-dialog__action-text--confirm {\n			color: #7388a2;\n}\n}\n\n";
+const UniModalPage = /* @__PURE__ */ _export_sfc(_sfc_main$5, [["styles", [_style_0$5]]]);
 class ShowModalSuccessImpl {
   constructor(cancel, confirm, content = null, errMsg = "showModal:ok") {
     this.errMsg = errMsg;
@@ -32308,7 +32514,7 @@ class ShowModalSuccessImpl {
     this.confirm = confirm;
   }
 }
-class ShowModalFailImpl extends UniError {
+class ShowModalFailImpl extends UniError$1 {
   constructor(errMsg = "showModal:fail cancel", errCode = 4) {
     super();
     this.errMsg = errMsg;
@@ -32320,7 +32526,7 @@ class HideModalSuccessImpl {
     this.errMsg = errMsg;
   }
 }
-class HideModalFailImpl extends UniError {
+class HideModalFailImpl extends UniError$1 {
   constructor(errMsg = "hideModal:fail cancel", errCode = 4) {
     super();
     this.errMsg = errMsg;
@@ -32328,52 +32534,53 @@ class HideModalFailImpl extends UniError {
   }
 }
 const showModal$1 = (options) => {
-  var _a, _b;
   const uuid = `${Date.now()}${Math.floor(Math.random() * 1e7)}`;
   const baseEventName = `uni_modal_${uuid}`;
   const readyEventName = `${baseEventName}_ready`;
   const optionsEventName = `${baseEventName}_options`;
   const successEventName = `${baseEventName}_success`;
   const failEventName = `${baseEventName}_fail`;
+  let failed = false;
+  const fail = (res) => {
+    var _a, _b;
+    if (failed)
+      return;
+    failed = true;
+    uni.$off(readyEventName);
+    uni.$off(successEventName);
+    uni.$off(failEventName);
+    (_a = options == null ? void 0 : options.fail) == null ? void 0 : _a.call(options, res);
+    (_b = options == null ? void 0 : options.complete) == null ? void 0 : _b.call(options, res);
+  };
   uni.$on(readyEventName, () => {
     uni.$emit(optionsEventName, options != null ? JSON.parse(JSON.stringify(options)) : {});
   });
   uni.$on(successEventName, (inputParamStr) => {
-    var _a2, _b2;
+    var _a, _b;
     const inputParam = JSON.parse(inputParamStr);
-    const res2 = new ShowModalSuccessImpl(
+    const res = new ShowModalSuccessImpl(
       inputParam["cancel"],
       inputParam["confirm"],
       inputParam["content"]
     );
-    (_a2 = options == null ? void 0 : options.success) == null ? void 0 : _a2.call(options, res2);
-    (_b2 = options == null ? void 0 : options.complete) == null ? void 0 : _b2.call(options, res2);
+    (_a = options == null ? void 0 : options.success) == null ? void 0 : _a.call(options, res);
+    (_b = options == null ? void 0 : options.complete) == null ? void 0 : _b.call(options, res);
   });
   uni.$on(failEventName, () => {
-    var _a2, _b2;
-    const res2 = new ShowModalFailImpl();
-    (_a2 = options == null ? void 0 : options.fail) == null ? void 0 : _a2.call(options, res2);
-    (_b2 = options == null ? void 0 : options.complete) == null ? void 0 : _b2.call(options, res2);
+    fail(new ShowModalFailImpl());
   });
   const openRet = uni.openDialogPage({
     url: `uni:uniModal?readyEventName=${readyEventName}&optionsEventName=${optionsEventName}&successEventName=${successEventName}&failEventName=${failEventName}`,
     animationType: "none",
     fail(err) {
-      var _a2, _b2;
-      const res2 = new ShowModalFailImpl(`showModal failed, ${err.errMsg}`);
-      (_a2 = options == null ? void 0 : options.fail) == null ? void 0 : _a2.call(options, res2);
-      (_b2 = options == null ? void 0 : options.complete) == null ? void 0 : _b2.call(options, res2);
-      uni.$off(readyEventName);
-      uni.$off(successEventName);
-      uni.$off(failEventName);
+      const res = new ShowModalFailImpl(`showModal failed, ${err.errMsg}`);
+      fail(res);
     }
   });
   if (openRet != null) {
     return openRet;
   }
-  const res = new ShowModalFailImpl();
-  (_a = options == null ? void 0 : options.fail) == null ? void 0 : _a.call(options, res);
-  (_b = options == null ? void 0 : options.complete) == null ? void 0 : _b.call(options, res);
+  fail(new ShowModalFailImpl());
   return null;
 };
 const SYSTEM_DIALOG_MODAL_PAGE_PATH = "uni:uniModal";
@@ -32453,9 +32660,9 @@ const showModal = /* @__PURE__ */ defineAsyncApi(
     );
   }
 );
-const t0$5 = template("<span uni-text data-v-212d40c7 class=uni-loading-dialog__title> ");
-const t1$3 = template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7>", 1);
-const _sfc_main$5 = /* @__PURE__ */ defineVaporComponent({
+const t0$4 = template("<span uni-text data-v-212d40c7 style=--uni-text-max-lines:1 uni-text-max-lines class=uni-loading-dialog__title> ");
+const t1$2 = template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7>", 1);
+const _sfc_main$4 = /* @__PURE__ */ defineVaporComponent({
   __name: "showLoading",
   setup(__props) {
     const readyEventName = ref("");
@@ -32493,7 +32700,7 @@ const _sfc_main$5 = /* @__PURE__ */ defineVaporComponent({
       uni.$off(failEventName.value, null);
     });
     initUniPageHooks();
-    const n5 = t1$3();
+    const n5 = t1$2();
     const n4 = child(n5);
     renderEffect(() => {
       const _showAnim = showAnim.value;
@@ -32501,13 +32708,13 @@ const _sfc_main$5 = /* @__PURE__ */ defineVaporComponent({
       setClassName(n4, _showAnim ? 1 : 0, " uni-loading-dialog--show", "uni-loading-dialog");
     });
     setInsertionState(n4);
-    withComponentId("9a8ccad6", () => createComponent$1(_sfc_main$C, {
+    withComponentId("9a8ccad6", () => createComponent$1(_sfc_main$p, {
       class: "uni-loading-dialog__spinner",
       "ios-spinner": () => iosSpinner.value
     }));
     setInsertionState(n4, 1);
     createIf(() => title.value, () => {
-      const n3 = t0$5();
+      const n3 = t0$4();
       const x3 = txt(n3);
       renderEffect(() => setText(x3, normalizeUniText(toDisplayString(title.value))));
       return n3;
@@ -32515,14 +32722,14 @@ const _sfc_main$5 = /* @__PURE__ */ defineVaporComponent({
     return n5;
   }
 });
-const _style_0$5 = "\n	/**\n	 * 透明背景\n	 */\n.uni-loading-mask {\n		display: flex;\n		height: 100%;\n		width: 100%;\n		justify-content: center;\n		align-items: center;\n		background-color: rgba(0, 0, 0, 0);\n		transition-duration: 0.1s;\n		transition-property: opacity;\n		opacity: 0;\n}\n.uni-loading-mask--show {\n		opacity: 1;\n}\n\n	/**\n	 * 居中的内容展示区域\n	 */\n.uni-loading-dialog {\n		display: flex;\n		justify-content: center;\n		align-items: center;\n		min-width: 136px;\n\n\n\n\n		max-width: 80%;\n\n		height: 136px;\n		padding: 10px;\n		background-color: rgba(76, 76, 76, 0.95);\n		box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n		border-radius: 10px;\n		opacity: 0;\n		transform: scale(0.9);\n		transition-duration: 0.1s;\n		transition-property: opacity, transform;\n}\n.uni-loading-dialog.uni-loading-dialog--show {\n		opacity: 1;\n		transform: scale(1);\n}\n.uni-loading-dialog__spinner {\n		width: 36px;\n		height: 36px;\n		border-color: white;\n}\n.uni-loading-dialog__title {\n		margin-top: 14px;\n		color: white;\n		font-size: 16px;\n		lines: 1;\n		text-align: center;\n		text-overflow: ellipsis;\n\n		display: -webkit-box;\n		-webkit-line-clamp: 1;\n		-webkit-box-orient: vertical;\n		overflow: hidden;\n}\n";
-const UniLoadingPage = /* @__PURE__ */ _export_sfc(_sfc_main$5, [["styles", [_style_0$5]]]);
+const _style_0$4 = "\n	/**\n	 * 透明背景\n	 */\n.uni-loading-mask {\n		display: flex;\n		height: 100%;\n		width: 100%;\n		justify-content: center;\n		align-items: center;\n		background-color: rgba(0, 0, 0, 0);\n		transition-duration: 0.1s;\n		transition-property: opacity;\n		opacity: 0;\n}\n.uni-loading-mask--show {\n		opacity: 1;\n}\n\n	/**\n	 * 居中的内容展示区域\n	 */\n.uni-loading-dialog {\n		display: flex;\n		justify-content: center;\n		align-items: center;\n		min-width: 136px;\n\n\n\n\n		max-width: 80%;\n\n		height: 136px;\n		padding: 10px;\n		background-color: rgba(76, 76, 76, 0.95);\n		box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n		border-radius: 10px;\n		opacity: 0;\n		transform: scale(0.9);\n		transition-duration: 0.1s;\n		transition-property: opacity, transform;\n}\n.uni-loading-dialog.uni-loading-dialog--show {\n		opacity: 1;\n		transform: scale(1);\n}\n.uni-loading-dialog__spinner {\n		width: 36px;\n		height: 36px;\n		border-color: white;\n}\n.uni-loading-dialog__title {\n		margin-top: 14px;\n		color: white;\n		font-size: 16px;\n		lines: 1;\n		text-align: center;\n		text-overflow: ellipsis;\n\n		display: -webkit-box;\n		-webkit-line-clamp: 1;\n		-webkit-box-orient: vertical;\n		overflow: hidden;\n}\n";
+const UniLoadingPage = /* @__PURE__ */ _export_sfc(_sfc_main$4, [["styles", [_style_0$4]]]);
 class ShowLoadingSuccessImpl {
   constructor(errMsg = "showLoading:ok") {
     this.errMsg = errMsg;
   }
 }
-class ShowLoadingFailImpl extends UniError {
+class ShowLoadingFailImpl extends UniError$1 {
   constructor(errMsg = "showLoading:fail cancel", errCode = 4) {
     super();
     this.errMsg = errMsg;
@@ -32534,7 +32741,7 @@ class HideLoadingSuccessImpl {
     this.errMsg = errMsg;
   }
 }
-class HideLoadingFailImpl extends UniError {
+class HideLoadingFailImpl extends UniError$1 {
   constructor(errMsg = "hideLoading:fail cancel", errCode = 4) {
     super();
     this.errMsg = errMsg;
@@ -32542,47 +32749,48 @@ class HideLoadingFailImpl extends UniError {
   }
 }
 const showLoading$1 = (options) => {
-  var _a, _b;
   const uuid = `${Date.now()}${Math.floor(Math.random() * 1e7)}`;
   const baseEventName = `uni_loading_${uuid}`;
   const readyEventName = `${baseEventName}_ready`;
   const optionsEventName = `${baseEventName}_options`;
   const successEventName = `${baseEventName}_success`;
   const failEventName = `${baseEventName}_fail`;
+  let failed = false;
+  const fail = (res) => {
+    var _a, _b;
+    if (failed)
+      return;
+    failed = true;
+    uni.$off(readyEventName);
+    uni.$off(successEventName);
+    uni.$off(failEventName);
+    (_a = options == null ? void 0 : options.fail) == null ? void 0 : _a.call(options, res);
+    (_b = options == null ? void 0 : options.complete) == null ? void 0 : _b.call(options, res);
+  };
   uni.$on(readyEventName, () => {
     uni.$emit(optionsEventName, options != null ? JSON.parse(JSON.stringify(options)) : {});
   });
   uni.$on(successEventName, (_) => {
-    var _a2, _b2;
-    const res2 = new ShowLoadingSuccessImpl();
-    (_a2 = options == null ? void 0 : options.success) == null ? void 0 : _a2.call(options, res2);
-    (_b2 = options == null ? void 0 : options.complete) == null ? void 0 : _b2.call(options, res2);
+    var _a, _b;
+    const res = new ShowLoadingSuccessImpl();
+    (_a = options == null ? void 0 : options.success) == null ? void 0 : _a.call(options, res);
+    (_b = options == null ? void 0 : options.complete) == null ? void 0 : _b.call(options, res);
   });
   uni.$on(failEventName, () => {
-    var _a2, _b2;
-    const res2 = new ShowLoadingFailImpl();
-    (_a2 = options == null ? void 0 : options.fail) == null ? void 0 : _a2.call(options, res2);
-    (_b2 = options == null ? void 0 : options.complete) == null ? void 0 : _b2.call(options, res2);
+    fail(new ShowLoadingFailImpl());
   });
   const openRet = uni.openDialogPage({
     url: `uni:showLoading?readyEventName=${readyEventName}&optionsEventName=${optionsEventName}&successEventName=${successEventName}&failEventName=${failEventName}`,
     animationType: "none",
     fail(err) {
-      var _a2, _b2;
-      const res2 = new ShowLoadingFailImpl(`showLoading failed, ${err.errMsg}`);
-      (_a2 = options == null ? void 0 : options.fail) == null ? void 0 : _a2.call(options, res2);
-      (_b2 = options == null ? void 0 : options.complete) == null ? void 0 : _b2.call(options, res2);
-      uni.$off(readyEventName);
-      uni.$off(successEventName);
-      uni.$off(failEventName);
+      const res = new ShowLoadingFailImpl(`showLoading failed, ${err.errMsg}`);
+      fail(res);
     }
   });
   if (openRet != null) {
     return openRet;
   }
-  const res = new ShowLoadingFailImpl();
-  (_a = options == null ? void 0 : options.fail) == null ? void 0 : _a.call(options, res);
-  (_b = options == null ? void 0 : options.complete) == null ? void 0 : _b.call(options, res);
+  fail(new ShowLoadingFailImpl());
   return null;
 };
 const SYSTEM_DIALOG_LOADING_PAGE_PATH = "uni:showLoading";
@@ -32704,16 +32912,16 @@ class Friction {
     this.endPosition = { x, y };
   }
   // 计算并返回物体在时间 t 时的位置
-  positionAtTime(t12) {
-    if (t12 == null) {
-      t12 = (Date.now() - this.startTime) / 1e3;
+  positionAtTime(t8) {
+    if (t8 == null) {
+      t8 = (Date.now() - this.startTime) / 1e3;
     }
-    if (t12 > this.totalTimeToStop) {
-      t12 = this.totalTimeToStop;
-      this.lastTimeElapsed = t12;
+    if (t8 > this.totalTimeToStop) {
+      t8 = this.totalTimeToStop;
+      this.lastTimeElapsed = t8;
     }
-    var x = this.velocity.x * t12 + 0.5 * this.acceleration.x * t12 * t12 + this.startPosition.x;
-    var y = this.velocity.y * t12 + 0.5 * this.acceleration.y * t12 * t12 + this.startPosition.y;
+    var x = this.velocity.x * t8 + 0.5 * this.acceleration.x * t8 * t8 + this.startPosition.x;
+    var y = this.velocity.y * t8 + 0.5 * this.acceleration.y * t8 * t8 + this.startPosition.y;
     if (this.acceleration.x > 0 && x < this.endPosition.x || this.acceleration.x < 0 && x > this.endPosition.x) {
       x = this.endPosition.x;
     }
@@ -32723,16 +32931,16 @@ class Friction {
     return { x, y };
   }
   // 计算并返回物体在时间 t 时的速度
-  velocityAtTime(t12) {
-    if (t12 == null) {
-      t12 = (Date.now() - this.startTime) / 1e3;
+  velocityAtTime(t8) {
+    if (t8 == null) {
+      t8 = (Date.now() - this.startTime) / 1e3;
     }
-    if (t12 > this.totalTimeToStop) {
-      t12 = this.totalTimeToStop;
+    if (t8 > this.totalTimeToStop) {
+      t8 = this.totalTimeToStop;
     }
     return {
-      dx: this.velocity.x + this.acceleration.x * t12,
-      dy: this.velocity.y + this.acceleration.y * t12
+      dx: this.velocity.x + this.acceleration.x * t8,
+      dy: this.velocity.y + this.acceleration.y * t8
     };
   }
   // 计算物体停止前的位移量（这里的方法名可能不准确，因为 delta 通常表示变化量）
@@ -32766,16 +32974,16 @@ class Friction {
     this.frictionForce = 1e3 * frictionForce;
   }
 }
-const t0$4 = template("<div uni-view class=uni-preview-image-loading>");
-const t1$2 = template('<div uni-view style="align-items: center;justify-content: center;position: absolute;top: 0;bottom: 0;left: 0;right: 0;"><img uni-image mode=aspectFit style="width: 70px;height: 70px;" draggable=false>');
-const t2$2 = template("<div uni-view style=flex:1; class=uni-preview-image-item-background><img uni-image class=uni-preview-image-item draggable=false><div uni-view class=uni-preview-image-patch></div>", 1);
+const t0$3 = template("<div uni-view class=uni-preview-image-loading>");
+const t1$1 = template('<div uni-view style="align-items: center;justify-content: center;position: absolute;top: 0;bottom: 0;left: 0;right: 0;"><img uni-image mode=aspectFit style="width: 70px;height: 70px;" draggable=false>');
+const t2$1 = template("<div uni-view style=flex:1; class=uni-preview-image-item-background><img uni-image class=uni-preview-image-item draggable=false><div uni-view class=uni-preview-image-patch></div>", 1);
 const DEFAULT_DISTANCE = 4;
 const FAST_SLIDE_LENGTH = 10;
 const SCALE_BOUNDARY_BUFFER = 2;
 const MIN_SCALE = 1;
 const MAX_SCALE = 3;
 const ANIMATION_DURATION = 200;
-const _sfc_main$4 = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
   __name: "uni-previewImageItem",
   props: {
     src: {
@@ -32843,7 +33051,7 @@ const _sfc_main$4 = /* @__PURE__ */ defineVaporComponent({
     const ignoreClickUntil = ref(0);
     const inScaleBounceBack = ref(false);
     const bounceTransitionUntil = ref(0);
-    const instance2 = getCurrentInstance().proxy;
+    const instance = getCurrentInstance().proxy;
     const getSrcLocalPath = (url) => {
       srcPath.value = url;
     };
@@ -32926,7 +33134,7 @@ const _sfc_main$4 = /* @__PURE__ */ defineVaporComponent({
           },
           fail() {
             var _a;
-            (_a = longPressAction.fail) == null ? void 0 : _a.call(longPressAction, new UniError("uni-previewImage", 1101001, "user cancel"));
+            (_a = longPressAction.fail) == null ? void 0 : _a.call(longPressAction, new UniError$1("uni-previewImage", 1101001, "user cancel"));
             uni.$emit("__UNIPREVIEWLONGPRESS", { type: "fail", tapIndex: -1, index: -1 });
           }
         });
@@ -33490,7 +33698,7 @@ const _sfc_main$4 = /* @__PURE__ */ defineVaporComponent({
     const onImageLoad = (e2) => {
       var _a;
       (_a = mask.value) == null ? void 0 : _a.style.setProperty("point-events", "none");
-      uni.createSelectorQuery().in(instance2).select(".uni-preview-image-patch").boundingClientRect().exec((ret) => {
+      uni.createSelectorQuery().in(instance).select(".uni-preview-image-patch").boundingClientRect().exec((ret) => {
         if (ret.length == 1) {
           var rect = mask.value.getBoundingClientRect();
           screenHeight.value = rect.height;
@@ -33530,8 +33738,8 @@ const _sfc_main$4 = /* @__PURE__ */ defineVaporComponent({
       }, 100);
       e2.stopPropagation();
     };
-    const _component_loading = _sfc_main$C;
-    const n10 = t2$2();
+    const _component_loading = _sfc_main$p;
+    const n10 = t2$1();
     const n0 = child(n10);
     const n1 = next(n0);
     on$1(n0, "error", withImageEventDetail(previewImageError, "error"));
@@ -33551,14 +33759,14 @@ const _sfc_main$4 = /* @__PURE__ */ defineVaporComponent({
     });
     setInsertionState(n10, 2);
     createIf(() => !loadingFinished.value, () => {
-      const n5 = t0$4();
+      const n5 = t0$3();
       setInsertionState(n5);
       withComponentId("9ba1ca88", () => createComponentWithFallback(_component_loading, { style: { "margin": "auto", "width": "54px", "height": "54px", "border-color": "#d3d3d3" } }));
       return n5;
     });
     setInsertionState(n10, 3);
     createIf(() => loadError.value, () => {
-      const n9 = t1$2();
+      const n9 = t1$1();
       const n8 = child(n9);
       on$1(n8, "click", reloadImage);
       setImageSrc(n8, "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAMAAADQmBKKAAAAilBMVEUAAAD////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////2N2iNAAAALXRSTlMAf/kN/BOp7IxPBsMz9NzMRi0h4L7Q5pFjnhfVmIN3WUo6W6NUPrVtJ0yhcR84ApfrAAADTElEQVR42u3b3XaiMBSG4V1CABFBhFr/f1q1Tmf2/d/eHJoYrNJvu1a6Vp7zzrwthAAJFARBEARBEARBEPxmqtiuk3bZTJmnzbJN1ttC0SNeSJ76k71yhyrbqbs9LF4zG8Z8U9TO1Pc9wkG7JOI7Rh/jb3pkg96X/JBqcKtHNGhW8sOW284eyaD9K/cyrN0ewSA9577iTDk9YkGDlH+gOVo9ckH5G/9MvHF7mGCTin/spK978KAiZUA5sXvwoPGIO8XVfDM4TxZEi0k92HzdGoTTwuzBg7ZR5//yNlDOQDysUu4wOlo9DPbE7Ihuzg354RSzI2a5oHHk/sLZgr5xnrs/IhdUjNyrnb47KJOnBU3SrvngvnH5nKC8Ylv0iVxJ8aDrf7Us6GGHVD5owLZW9TrcpXSQTtmS5NTLohIOmrNlRX2pRjRoz5aEenth0SB7ampzrAcPmtnjS4E9eJA1RqIC7MGD3tn0ifbgQUtrvkB78KCddcBqtAcPStiQoT14kIrM+x8t28PomM/gHjxoaJ5BC7QHD1IxX3zAPXjQHzaM4R48KDOfd8R7GJtX38R7GDuFBnAPHlTwRazFexiaWCvywNoImpMHzIlsQx4YWue0B8xRX5MHGiNoQh5IjSBNHoiMoJw84F2Qd4fMu5Pau2Hv3YXRu6nDu8nVu9sP5wYNpmNz4MK3sLiD9dQA3+TjVnxxIvgxCDflixeSfVCEX+4cCX2Ulr2wpUT4ywbQv8i+sOGvY0AZO6MWfWEF0SPziOX4UecMHfPOVQR/6QmoYzacyQC/FoYHCLdkwV+c97dh045M+NJCf3UE/KnhxReXbhi46qPLU668ZeAMghfwXAkDo1V+iZO+2LImBL4InCdsKXMC4MvkumVLfCQAvpGgKNm2IQC81YI+I7adCABvRqmHfKXRBAC36+gs4ivpmQDYhqbFeuT+yJ4AyJYvOnZtJo6AORXZFKfGqyl3GDn5z942qCf14O/qNeZOKXS85DdWNjUB5LeetppA+OZc4AHh6duXkdNZfoM3rxQBxLfAV8j0Lv+RQHkggPxnFDMCSH9oEid7Akh/inOaaQKIfqwUV28HRTD8c660aYYf6/e9oiAIgiAIgiAIguAX+w9i21DdU9TtnwAAAABJRU5ErkJggg==");
@@ -33568,14 +33776,13 @@ const _sfc_main$4 = /* @__PURE__ */ defineVaporComponent({
     return n10;
   }
 });
-const _style_0$4 = "\n.uni-preview-image-item {\n		width: 100%;\n		height: 100%;\n		transition-property: transform;\n		transition-duration: 0ms;\n}\n.uni-preview-image-patch {\n		width: 100%;\n		height: 100%;\n		background-color: transparent;\n		position: absolute;\n}\n.uni-preview-image-loading {\n		position: absolute;\n		top: 0;\n		bottom: 0;\n		left: 0;\n		right: 0;\n		pointer-events: none;\n}\n.uni-preview-image-item-background {\n		background-color: black;\n		overflow: hidden;\n}\n.uni-preview-image-tips-retry {\n		color: blue;\n		font-size: 18px;\n		margin-top: 16px;\n		text-decoration-line: underline;\n}\n.uni-preview-image-tips-error {\n		font-size: 18px;\n		color: red;\n}\n";
-const UniPreviewImageItem = /* @__PURE__ */ _export_sfc(_sfc_main$4, [["styles", [_style_0$4]]]);
-const t0$3 = template("<div uni-view data-v-212d40c7 class=uni-preview-image-number-indicator-layout><span uni-text data-v-212d40c7 class=uni-preview-image-number-indicator> ");
-const t1$1 = template("<div uni-view data-v-212d40c7>");
-const t2$1 = template("<div uni-view data-v-212d40c7 class=uni-preview-image-default-indicator-layout>");
-const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
+const _style_0$3 = "\n.uni-preview-image-item {\n		width: 100%;\n		height: 100%;\n		transition-property: transform;\n		transition-duration: 0ms;\n}\n.uni-preview-image-patch {\n		width: 100%;\n		height: 100%;\n		background-color: transparent;\n		position: absolute;\n}\n.uni-preview-image-loading {\n		position: absolute;\n		top: 0;\n		bottom: 0;\n		left: 0;\n		right: 0;\n		pointer-events: none;\n}\n.uni-preview-image-item-background {\n		background-color: black;\n		overflow: hidden;\n}\n.uni-preview-image-tips-retry {\n		color: blue;\n		font-size: 18px;\n		margin-top: 16px;\n		text-decoration-line: underline;\n}\n.uni-preview-image-tips-error {\n		font-size: 18px;\n		color: red;\n}\n";
+const UniPreviewImageItem = /* @__PURE__ */ _export_sfc(_sfc_main$3, [["styles", [_style_0$3]]]);
+const t0$2 = template("<div uni-view data-v-212d40c7 class=uni-preview-image-number-indicator-layout><span uni-text data-v-212d40c7 class=uni-preview-image-number-indicator> ");
+const t1 = template("<div uni-view data-v-212d40c7>");
+const t2 = template("<div uni-view data-v-212d40c7 class=uni-preview-image-default-indicator-layout>");
+const _sfc_main$2 = /* @__PURE__ */ defineVaporComponent({
   __name: "previewImage",
-  __multiRoot: true,
   setup(__props) {
     const urls = ref(null);
     const current = ref(0);
@@ -33821,8 +34028,8 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
       return false;
     });
     initUniPageHooks();
-    const _component_swiper_item = _sfc_main$c;
-    const n8 = withComponentId("c275e6b6", () => createComponent$1(_sfc_main$d, {
+    const _component_swiper_item = _sfc_main$a;
+    const n8 = withComponentId("c275e6b6", () => createComponent$1(_sfc_main$b, {
       class: "uni-preview-image-swiper",
       style: { "flex": "1", "background-color": "black" },
       "indicator-dots": false,
@@ -33885,19 +34092,19 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
       /* NON_STABLE */
     })));
     const n9 = createIf(() => unref(indicator) == "number", () => {
-      const n12 = t0$3();
+      const n12 = t0$2();
       const n11 = child(n12);
       const x11 = txt(n11);
       renderEffect(() => setText(x11, normalizeUniText(toDisplayString(unref(numberIndicator)))));
       return n12;
     });
     const n13 = createIf(() => unref(indicator) == "default", () => {
-      const n18 = t2$1();
+      const n18 = t2();
       setInsertionState(n18);
       createFor(
         () => unref(urls).length,
         (_for_item0) => {
-          const n17 = t1$1();
+          const n17 = t1();
           renderEffect(() => setClass(n17, ["uni-preview-image-default-indicator", unref(indicatorIndex) + 1 == _for_item0.value ? "uni-preview-image-default-indicator-active" : "uni-preview-image-default-indicator-default"]));
           return n17;
         },
@@ -33911,181 +34118,8 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
     return [n8, n9, n13];
   }
 });
-const _style_0$3 = "\n.uni-preview-image-swiper {\n		overflow: hidden;\n}\n.uni-preview-image-swiper-item {\n		background-color: black;\n		overflow: hidden;\n}\n.uni-preview-image-default-indicator {\n		width: 9px;\n		height: 9px;\n		border-style: solid;\n		border-radius: 9px;\n		margin: 2px 3px;\n		border-width: .1px;\n		border-color: #AAAAAA;\n}\n.uni-preview-image-default-indicator-default {\n		background-color: #AAAAAA;\n}\n.uni-preview-image-default-indicator-active {\n		background-color: #ffffff;\n}\n.uni-preview-image-default-indicator-layout {\n		bottom: var(--uni-safe-area-inset-bottom);\n		margin-bottom: 8px;\n		flex-direction: row;\n		position: absolute;\n		left: 0px;\n		right: 0px;\n		justify-content: center;\n}\n.uni-preview-image-number-indicator-layout {\n		position: absolute;\n		left: 0;\n		right: 0;\n		top: var(--uni-safe-area-inset-top);\n		margin-top: 8px;\n}\n.uni-preview-image-number-indicator {\n		color: white;\n		font-size: 16px;\n		margin: auto;\n		padding: 8px 20px;\n		background-color: rgba(0, 0, 0, .3);\n		line-height: 1;\n		border-radius: 32px;\n}\n\n";
-const UniPreviewImagePage = /* @__PURE__ */ _export_sfc(_sfc_main$3, [["styles", [_style_0$3]]]);
-const t0$2 = template("<div uni-view class=uni-preview-image-number-indicator-layout><span uni-text class=uni-preview-image-number-indicator> ");
-const t1 = template("<div uni-view>");
-const t2 = template("<div uni-view class=uni-preview-image-default-indicator-layout>");
-const _sfc_main$2 = /* @__PURE__ */ defineVaporComponent({
-  __name: "uni-previewImageNonVapor",
-  props: {
-    urls: {
-      type: Array,
-      default: null
-    },
-    current: {
-      type: Number,
-      default: 0
-    },
-    resetCurrent: {
-      type: Number,
-      default: 0
-    },
-    loop: {
-      type: Boolean,
-      default: false
-    },
-    disableTouch: {
-      type: Boolean,
-      default: false
-    },
-    numberIndicator: {
-      type: String,
-      default: ""
-    },
-    indicatorIndex: {
-      type: Number,
-      default: 0
-    },
-    indicator: {
-      type: String,
-      default: "number"
-    },
-    longPressAction: {
-      type: Object
-    },
-    tips: {
-      type: Object
-    }
-  },
-  emits: ["previewImageChanged", "previewImageFinish"],
-  __multiRoot: true,
-  setup(__props, { emit: __emit }) {
-    const props2 = __props;
-    const emit2 = __emit;
-    const shouldRender = (index2) => {
-      var _a;
-      const len = (_a = props2.urls) == null ? void 0 : _a.length;
-      if (len == null) {
-        return false;
-      }
-      if (len <= 3) {
-        return true;
-      }
-      const c = props2.current;
-      if (index2 == c) {
-        return true;
-      }
-      if (props2.loop) {
-        const prev = c == 0 ? len - 1 : c - 1;
-        const next2 = c == len - 1 ? 0 : c + 1;
-        const prev2 = prev == 0 ? len - 1 : prev - 1;
-        const next22 = next2 == len - 1 ? 0 : next2 + 1;
-        if (index2 == prev || index2 == next2 || index2 == prev2 || index2 == next22) {
-          return true;
-        }
-      } else if (Math.abs(index2 - c) <= 2) {
-        return true;
-      }
-      return false;
-    };
-    const handlePreviewImageChanged = (e2) => {
-      emit2("previewImageChanged", e2);
-    };
-    const handlePreviewImageFinish = (e2) => {
-      emit2("previewImageFinish", e2);
-    };
-    const _component_swiper_item = _sfc_main$c;
-    const n8 = withComponentId("782d2844", () => createComponent$1(_sfc_main$d, {
-      class: "uni-preview-image-swiper",
-      style: { "flex": "1", "background-color": "black" },
-      "indicator-dots": false,
-      circular: () => props2.loop,
-      current: () => props2.current,
-      onChange: () => handlePreviewImageChanged,
-      onAnimationfinish: () => handlePreviewImageFinish,
-      "disable-touch": () => props2.disableTouch
-    }, extend$1(() => {
-      const n0 = createIf(
-        () => props2.urls != null,
-        () => {
-          const n2 = createFor(
-            () => props2.urls,
-            (_for_item0, _for_key0) => {
-              const n7 = withComponentId("6f3de455", () => createComponentWithFallback(_component_swiper_item, { class: "uni-preview-image-swiper-item" }, extend$1(() => {
-                const n4 = createIf(
-                  () => shouldRender(_for_key0.value),
-                  () => {
-                    const n6 = withComponentId("6f3deadc", () => createComponent$1(
-                      UniPreviewImageItem,
-                      {
-                        index: () => _for_key0.value,
-                        src: () => _for_item0.value,
-                        longPressAction: () => props2.longPressAction,
-                        tips: () => props2.tips,
-                        reset: () => _for_key0.value == props2.resetCurrent
-                      },
-                      null,
-                      2
-                      /* SLOT */
-                    ));
-                    return n6;
-                  },
-                  null,
-                  129
-                  /* TRUE_SINGLE_ROOT, SLOT_ROOT */
-                );
-                return n4;
-              }, {
-                _: 1
-                /* NON_STABLE */
-              })));
-              return n7;
-            },
-            void 0,
-            34
-            /* IS_COMPONENT, SLOT_ROOT */
-          );
-          return n2;
-        },
-        null,
-        129
-        /* TRUE_SINGLE_ROOT, SLOT_ROOT */
-      );
-      return n0;
-    }, {
-      _: 1
-      /* NON_STABLE */
-    })));
-    const n9 = createIf(() => props2.indicator == "number", () => {
-      const n12 = t0$2();
-      const n11 = child(n12);
-      const x11 = txt(n11);
-      renderEffect(() => setText(x11, normalizeUniText(toDisplayString(props2.numberIndicator))));
-      return n12;
-    });
-    const n13 = createIf(() => props2.indicator == "default", () => {
-      const n18 = t2();
-      setInsertionState(n18);
-      createFor(
-        () => props2.urls.length,
-        (_for_item0) => {
-          const n17 = t1();
-          renderEffect(() => setClass(n17, ["uni-preview-image-default-indicator", props2.indicatorIndex + 1 == _for_item0.value ? "uni-preview-image-default-indicator-active" : "uni-preview-image-default-indicator-default"]));
-          return n17;
-        },
-        void 0,
-        9
-        /* FAST_REMOVE, IS_SINGLE_NODE */
-      );
-      applyVShow(n18, () => props2.urls != null);
-      return n18;
-    });
-    return [n8, n9, n13];
-  }
-});
-const _style_0$2 = "\n.uni-preview-image-swiper {\n		overflow: hidden;\n}\n.uni-preview-image-swiper-item {\n		background-color: black;\n		overflow: hidden;\n}\n.uni-preview-image-default-indicator {\n		width: 9px;\n		height: 9px;\n		border-style: solid;\n		border-radius: 9px;\n		margin: 2px 3px;\n		border-width: .1px;\n		border-color: #AAAAAA;\n}\n.uni-preview-image-default-indicator-default {\n		background-color: #AAAAAA;\n}\n.uni-preview-image-default-indicator-active {\n		background-color: #ffffff;\n}\n.uni-preview-image-default-indicator-layout {\n		bottom: var(--uni-safe-area-inset-bottom);\n		margin-bottom: 8px;\n		flex-direction: row;\n		position: absolute;\n		left: 0px;\n		right: 0px;\n		justify-content: center;\n}\n.uni-preview-image-number-indicator-layout {\n		position: absolute;\n		left: 0;\n		right: 0;\n		top: var(--uni-safe-area-inset-top);\n		margin-top: 8px;\n}\n.uni-preview-image-number-indicator {\n		color: white;\n		font-size: 16px;\n		margin: auto;\n		padding: 8px 20px;\n		background-color: rgba(0, 0, 0, .3);\n		line-height: 1;\n		border-radius: 32px;\n}\n";
-const UniPreviewImageNonVapor = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["styles", [_style_0$2]]]);
+const _style_0$2 = "\n.uni-preview-image-swiper {\n		overflow: hidden;\n}\n.uni-preview-image-swiper-item {\n		background-color: black;\n		overflow: hidden;\n}\n.uni-preview-image-default-indicator {\n		width: 9px;\n		height: 9px;\n		border-style: solid;\n		border-radius: 9px;\n		margin: 2px 3px;\n		border-width: .1px;\n		border-color: #AAAAAA;\n}\n.uni-preview-image-default-indicator-default {\n		background-color: #AAAAAA;\n}\n.uni-preview-image-default-indicator-active {\n		background-color: #ffffff;\n}\n.uni-preview-image-default-indicator-layout {\n		bottom: var(--uni-safe-area-inset-bottom);\n		margin-bottom: 8px;\n		flex-direction: row;\n		position: absolute;\n		left: 0px;\n		right: 0px;\n		justify-content: center;\n}\n.uni-preview-image-number-indicator-layout {\n		position: absolute;\n		left: 0;\n		right: 0;\n		top: var(--uni-safe-area-inset-top);\n		margin-top: 8px;\n}\n.uni-preview-image-number-indicator {\n		color: white;\n		font-size: 16px;\n		margin: auto;\n		padding: 8px 20px;\n		background-color: rgba(0, 0, 0, .3);\n		line-height: 1;\n		border-radius: 32px;\n}\n\n";
+const UniPreviewImagePage = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["styles", [_style_0$2]]]);
 const UniErrorPreviewImage = "uni-previewImage";
 const PreviewImageUniErrors = /* @__PURE__ */ new Map([
   /**
@@ -34113,7 +34147,7 @@ const PreviewImageUniErrors = /* @__PURE__ */ new Map([
    */
   [1101010, "unexpect error:please check previewImage.uvue is in pages.json"]
 ]);
-class PreviewImageErrorImpl extends UniError {
+class PreviewImageErrorImpl extends UniError$1 {
   constructor(errCode, uniErrorSubject) {
     super();
     this.errSubject = uniErrorSubject;
@@ -34205,7 +34239,9 @@ function mergeComponentStyles(page, components) {
 const registerPreviewImageOnce = /* @__PURE__ */ once(() => {
   mergeComponentStyles(
     UniPreviewImagePage,
-    [UniPreviewImageNonVapor, UniPreviewImageItem]
+    [
+      UniPreviewImageItem
+    ]
   );
   registerSystemRoute("uni:previewImage", UniPreviewImagePage);
 });
@@ -34535,7 +34571,7 @@ const UniErrors = /* @__PURE__ */ new Map([
    */
   [4, "internal error"]
 ]);
-class OpenLocationFailImpl extends UniError {
+class OpenLocationFailImpl extends UniError$1 {
   constructor(errCode) {
     super();
     this.errSubject = UniErrorSubject;
@@ -34580,6 +34616,9 @@ const openLocation$1 = function(options) {
   });
 };
 const registerOpenLocationOnce = /* @__PURE__ */ once(() => {
+  const page = UniOpenLocationPage;
+  const backArrow = UniBackArrowCircle;
+  page.styles = [...page.styles || [], ...backArrow.styles || []];
   registerSystemRoute("uni:openLocation", UniOpenLocationPage);
 });
 const openLocation = /* @__PURE__ */ defineAsyncApi(
@@ -34890,8 +34929,8 @@ export {
   indexVapor as Ad,
   index$5 as AdContentPage,
   index$4 as AdDraw,
-  _sfc_main$D as AsyncErrorComponent,
-  _sfc_main$E as AsyncLoadingComponent,
+  _sfc_main$z as AsyncErrorComponent,
+  _sfc_main$A as AsyncLoadingComponent,
   _sfc_main$x as Button,
   index$3 as Camera,
   indexVapor$8 as Canvas,
@@ -34903,34 +34942,34 @@ export {
   indexVapor$6 as Icon,
   __syscom_0$2 as Input,
   _sfc_main$s as Label,
-  _sfc_main$F as LayoutComponent,
+  LayoutComponent,
   _sfc_main$r as ListItem,
   _sfc_main$q as ListView,
   index$2 as LivePlayer,
   index$1 as LivePusher,
-  _sfc_main$C as Loading,
+  _sfc_main$p as Loading,
   __syscom_0 as Map,
-  _sfc_main$p as MatchMedia,
+  _sfc_main$o as MatchMedia,
   indexVapor$5 as MovableArea,
   indexVapor$4 as MovableView,
-  _sfc_main$o as Navigator,
-  _sfc_main$y as PageComponent,
-  _sfc_main$n as PageContainer,
-  _sfc_main$m as Picker,
-  _sfc_main$l as PickerView,
-  _sfc_main$k as PickerViewColumn,
-  _sfc_main$j as Progress,
-  _sfc_main$i as Radio,
-  _sfc_main$h as RadioGroup,
+  _sfc_main$n as Navigator,
+  PageComponent,
+  _sfc_main$m as PageContainer,
+  picker as Picker,
+  _sfc_main$j as PickerView,
+  _sfc_main$i as PickerViewColumn,
+  _sfc_main$h as Progress,
+  _sfc_main$g as Radio,
+  _sfc_main$f as RadioGroup,
   ResizeSensor,
   indexVapor$3 as RichText,
   __syscom_1 as ScrollView,
-  _sfc_main$g as Slider,
-  _sfc_main$f as StickyHeader,
-  _sfc_main$e as StickySection,
-  _sfc_main$d as Swiper,
-  _sfc_main$c as SwiperItem,
-  _sfc_main$b as Switch,
+  _sfc_main$e as Slider,
+  _sfc_main$d as StickyHeader,
+  _sfc_main$c as StickySection,
+  _sfc_main$b as Swiper,
+  _sfc_main$a as SwiperItem,
+  _sfc_main$9 as Switch,
   __syscom_0$1 as Textarea,
   UTS2 as UTS,
   UTSJSONObject2 as UTSJSONObject,
@@ -34943,6 +34982,7 @@ export {
   UniCheckboxElement as UniCheckboxElementImpl,
   UniCheckboxGroupElement,
   UniCheckboxGroupElement as UniCheckboxGroupElementImpl,
+  UniCustomEvent$1 as UniCustomEvent,
   UniEditorElement,
   UniEditorElement as UniEditorElementImpl,
   UniElement2 as UniElement,
@@ -35006,7 +35046,7 @@ export {
   UniViewJSBridge$1 as UniViewJSBridge,
   UniWebViewElement,
   indexVapor$2 as Video,
-  _sfc_main$a as Waterflow,
+  _sfc_main$8 as Waterflow,
   indexVapor$1 as WebView,
   __f__,
   addInterceptor,
@@ -35209,6 +35249,7 @@ export {
   uploadFile,
   upx2px,
   useI18n,
+  usePageTeleportTarget,
   useTabBar,
   vibrateLong,
   vibrateShort

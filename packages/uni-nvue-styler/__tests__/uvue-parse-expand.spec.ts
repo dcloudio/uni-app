@@ -843,7 +843,15 @@ test.each(['app-android', 'app-ios', 'app-harmony'])(
     expect(supported.code).toContain('caretColor')
     const unsupported = await parse('.foo { caret-color: red; }', options)
     expect(unsupported.messages).toHaveLength(1)
-    for (const value of ['auto', 'inherit', 'currentColor']) {
+    for (const value of ['auto', 'AuTo']) {
+      const keyword = await parse(`.foo { caret-color: ${value}; }`, {
+        ...options,
+        dom2: true,
+      })
+      expect(keyword.messages).toHaveLength(0)
+      expect(keyword.code).toContain('auto')
+    }
+    for (const value of ['inherit', 'currentColor']) {
       const invalid = await parse(`.foo { caret-color: ${value}; }`, {
         ...options,
         dom2: true,
@@ -853,3 +861,43 @@ test.each(['app-android', 'app-ios', 'app-harmony'])(
     }
   }
 )
+
+describe('DOM2 Grid track sizing', () => {
+  const options = {
+    type: 'uvue',
+    dom2: true,
+    platform: 'app-android',
+  } as const
+
+  test.each([
+    ['grid-template-columns', 'gridTemplateColumns'],
+    ['grid-template-rows', 'gridTemplateRows'],
+    ['grid-auto-columns', 'gridAutoColumns'],
+    ['grid-auto-rows', 'gridAutoRows'],
+  ])('validates fit-content on %s', async (property, normalized) => {
+    const explicit = property.startsWith('grid-template-')
+    const tracks = '50px fit-content(calc(50% - 10px))'
+    const valid = explicit ? `repeat(2, ${tracks})` : tracks
+    const result = await parse(`.grid { ${property}: ${valid} }`, options)
+    expect(result.messages).toHaveLength(0)
+    expect(JSON.parse(result.code)).toEqual({
+      grid: { '': { [normalized]: valid } },
+    })
+
+    for (const invalid of [
+      '50px fit-content',
+      'fit-content()',
+      'fit-content(2fr)',
+      'repeat(2, fit-content)',
+      'repeat(10000, 1px) auto',
+      ...(explicit ? [] : ['repeat(2, 50px)']),
+    ]) {
+      const result = await parse(
+        `.grid { ${property}: ${invalid}; width: 10px }`,
+        options
+      )
+      expect(result.messages).toHaveLength(1)
+      expect(JSON.parse(result.code)).toEqual({ grid: { '': { width: 10 } } })
+    }
+  })
+})

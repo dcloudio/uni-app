@@ -1,5 +1,3 @@
-// @ts-expect-error 当前 Vue 类型尚未升级到 3.6，Vapor runtime 已导出该方法
-import { createDynamicComponent, createFor } from 'vue'
 import { defineSystemComponent } from '@dcloudio/uni-components'
 import {
   type ComponentInternalInstance,
@@ -8,19 +6,19 @@ import {
   inject,
   provide,
   ref,
+  shallowRef,
 } from 'vue'
 import { useDocumentTitle } from '../../../helpers/useDocumentTitle'
-import { useBackgroundColorContent } from '../../../helpers/useBackgroundColorContent'
 import { providePageMeta, usePageRoute } from '../../setup/provide'
 import { getStateId } from '../../../helpers/dom'
-import { stringifyQuery } from '@dcloudio/uni-shared'
+import { usePageBodyScrollPosition } from '../../../helpers/pageBody'
+import { dialogPageRenderer } from './dialogPageRenderer-vapor'
 import PageHead from './pageHead-vapor'
-import PageBody from './pageBody-vapor'
+import usePageBody from './pageBody-vapor'
 import type { VaporPageRouteComponent } from './route-vapor'
 import { createDialogPageId } from '../../setup/page'
 import type { UniDialogPage } from '@dcloudio/uni-app-x/types/page'
 import {
-  DIALOG_TAG,
   SYSTEM_DIALOG_TAG,
   isDialogPageInstance,
   isNormalDialogPageInstance,
@@ -30,11 +28,19 @@ import {
 // 功能开关保留为 JS 条件表达式，使项目发行时能裁剪关闭的分支及其组件依赖。
 export default /*#__PURE__*/ defineSystemComponent({
   name: 'Page',
+  inheritAttrs: false,
   setup() {
     const pageStyle = {} as Record<string, any>
     let pageMeta = providePageMeta(getStateId())
     const navigationBar = pageMeta.navigationBar
     const currentInstance = getCurrentInstance()!
+    const pageBody = shallowRef<HTMLElement | null>(null)
+    // Teleport 先于正文 ref 创建，目标需能随正文挂载重新求值。
+    Object.defineProperty(currentInstance, '__pageBodyEl', {
+      configurable: true,
+      get: () => pageBody.value,
+    })
+    usePageBodyScrollPosition(currentInstance)
     const attrs = currentInstance.attrs
     const routeComponent = currentInstance.type as VaporPageRouteComponent
     const PageComponent = routeComponent.__uniPageComponent as DefineComponent
@@ -78,46 +84,7 @@ export default /*#__PURE__*/ defineSystemComponent({
         assignDialogPage(currentInstance, parentInstance, currentInstance)
       }
     } else {
-      useBackgroundColorContent(pageMeta)
       provide('parentInstance', currentInstance)
-    }
-
-    interface DialogPageInfo {
-      component: UniDialogPage['$component']
-      type: string
-      route: string
-    }
-
-    function getDialogPages(): DialogPageInfo[] {
-      const pages = [
-        ...currentInstance.$dialogPages!.value.map((page) => ({
-          page,
-          type: DIALOG_TAG,
-        })),
-        ...currentInstance.$systemDialogPages!.value.map((page) => ({
-          page,
-          type: SYSTEM_DIALOG_TAG,
-        })),
-      ]
-      pages.sort((a, b) => {
-        const aId = a.page.vm?.$basePage?.id || Number.MAX_SAFE_INTEGER
-        const bId = b.page.vm?.$basePage?.id || Number.MAX_SAFE_INTEGER
-        return aId - bId
-      })
-      return pages.map(({ page, type }) => ({
-        component: page.$component,
-        type,
-        route: `${page.route}${stringifyQuery(page.options)}`,
-      }))
-    }
-
-    const dialogPageStyle = {
-      position: 'fixed',
-      zIndex: 999,
-      top: 0,
-      right: 0,
-      bottom: 0,
-      left: 0,
     }
 
     function assignDialogPage(
@@ -147,26 +114,32 @@ export default /*#__PURE__*/ defineSystemComponent({
       }
     }
 
+    const renderPageBody = usePageBody(
+      pageMeta,
+      () => <PageComponent {...pageProps} ref={'page'}></PageComponent>,
+      {
+        attrs,
+        style: pageStyle,
+        onElement(element) {
+          pageBody.value = element
+        },
+      }
+    )
+
     return () => (
-      <uni-page data-page={pageMeta.route} style={pageStyle}>
+      <>
         {__UNI_FEATURE_NAVIGATIONBAR__ && (
-          <PageHead v-if={navigationBar.style !== 'custom'} />
+          <PageHead
+            v-if={
+              !isDialogPageInstance(currentInstance) &&
+              navigationBar.style !== 'custom'
+            }
+            ref={'pageHead'}
+          />
         )}
-        <PageBody>
-          <PageComponent {...pageProps} ref={'page'}></PageComponent>
-        </PageBody>
-        {createFor(
-          () => getDialogPages(),
-          (dialogPage) =>
-            createDynamicComponent(() => dialogPage.value.component, {
-              style: () => dialogPageStyle,
-              'data-type': () => dialogPage.value.type,
-              route: () => dialogPage.value.route,
-            }),
-          (dialogPage) => dialogPage.route,
-          18 /* IS_COMPONENT | IS_FRAGMENT：与原动态组件 v-for 的卸载及插入路径一致。 */
-        )}
-      </uni-page>
+        {renderPageBody()}
+        {dialogPageRenderer.value?.(currentInstance)}
+      </>
     )
   },
 })

@@ -35,6 +35,87 @@ function evaluate(code: string, imports: Record<string, any>, globals = {}) {
 
 describe('Web Vapor 系统页面接入', () => {
   test.each([false, true])(
+    '导航栏 Loading 随显示 API 提供定义，非 Vapor 保持原行为：%s',
+    async (vapor) => {
+      const loading = {}
+      const loadingState = evaluate(
+        await frameworkSource(
+          'packages/uni-h5/src/framework/components/page/navigationBarLoading-vapor.ts',
+          true
+        ),
+        {}
+      )
+      let visible = false
+      const navigationBar = {
+        titleText: '',
+        get loading() {
+          return visible
+        },
+        set loading(value: boolean) {
+          if (vapor && value) {
+            expect(loadingState.NavigationBarLoading).toBe(loading)
+          }
+          visible = value
+        },
+      }
+      let pageMeta: { navigationBar: typeof navigationBar } | undefined
+      const resolve = jest.fn()
+      const reject = jest.fn()
+      const exports = evaluate(
+        await frameworkSource(
+          'packages/uni-h5/src/service/api/ui/navigationBar.ts',
+          vapor
+        ),
+        {
+          '@dcloudio/uni-api': {
+            API_SHOW_NAVIGATION_BAR_LOADING: 'showNavigationBarLoading',
+            API_HIDE_NAVIGATION_BAR_LOADING: 'hideNavigationBarLoading',
+            API_SET_NAVIGATION_BAR_COLOR: 'setNavigationBarColor',
+            API_SET_NAVIGATION_BAR_TITLE: 'setNavigationBarTitle',
+            defineAsyncApi:
+              (_name: string, handler: Function) =>
+              (args = {}) =>
+                handler(args, { resolve, reject }),
+          },
+          '@dcloudio/uni-core': { getCurrentPageMeta: () => pageMeta },
+          '../../../helpers/useDocumentTitle': {
+            updateDocumentTitle: jest.fn(),
+          },
+          ...(vapor
+            ? {
+                '../../../../../uni-components/src/vue/loading': {
+                  default: loading,
+                },
+                '../../../framework/components/page/navigationBarLoading-vapor':
+                  loadingState,
+              }
+            : {}),
+        },
+        { __NODE_JS__: false }
+      )
+      expect(loadingState.NavigationBarLoading).toBeUndefined()
+      exports.showNavigationBarLoading()
+      expect(reject).toHaveBeenCalledWith('page not found')
+      expect(loadingState.NavigationBarLoading).toBeUndefined()
+      pageMeta = { navigationBar }
+      exports.setNavigationBarTitle({ title: '标题' })
+      exports.hideNavigationBarLoading()
+      expect(loadingState.NavigationBarLoading).toBeUndefined()
+      expect(navigationBar.titleText).toBe('标题')
+      exports.showNavigationBarLoading()
+      expect(visible).toBe(true)
+      exports.hideNavigationBarLoading()
+      expect(visible).toBe(false)
+      exports.showNavigationBarLoading()
+      expect(visible).toBe(true)
+      expect(loadingState.NavigationBarLoading).toBe(
+        vapor ? loading : undefined
+      )
+      expect(resolve).toHaveBeenCalledTimes(5)
+    }
+  )
+
+  test.each([false, true])(
     'openLocation 仅在 Vapor 切换内网实现：%s',
     async (vapor) => {
       const api = await frameworkSource(
@@ -54,9 +135,16 @@ describe('Web Vapor 系统页面接入', () => {
     }
   )
 
-  test('openLocation 先注册页面，保留参数校验、格式化和回调', async () => {
+  test.each([
+    [undefined, undefined],
+    [['.page {}'], undefined],
+    [undefined, ['.back-circle {}']],
+    [['.page {}'], ['.back-circle {}']],
+  ])('openLocation 合并样式：%j / %j', async (pageStyles, arrowStyles) => {
     const events: string[] = []
-    const page = {}
+    const page = { styles: pageStyles }
+    const backArrow = { styles: arrowStyles }
+    const expectedStyles = [...(pageStyles || []), ...(arrowStyles || [])]
     const api = jest.fn((args) => {
       events.push('open')
       args.success({})
@@ -78,18 +166,25 @@ describe('Web Vapor 系统页面接入', () => {
         '@/uni_modules/uni-openLocation/pages/openLocation/openLocation.vue': {
           default: page,
         },
+        '@/uni_modules/uni-openLocation/pages/openLocation/uni-back-arrow-circle.vue':
+          {
+            default: backArrow,
+          },
         '@/uni_modules/uni-openLocation': { openLocation: api },
         '@dcloudio/uni-api': { ...helper, ...protocol },
         '../../../framework/route': {
           registerSystemRoute: (route: string, component: unknown) => {
             expect(route).toBe('uni:openLocation')
             expect(component).toBe(page)
+            expect(page.styles).toEqual(expectedStyles)
             events.push('register')
           },
         },
         '@vue/shared': jest.requireActual('@vue/shared'),
       }
     )
+    expect(page.styles).toBe(pageStyles)
+    expect(events).toEqual([])
     const params = { latitude: 0, longitude: 0, scale: 12.9 }
     await expect(exports.openLocation(params)).resolves.toMatchObject({
       errMsg: 'openLocation:ok',
@@ -100,7 +195,11 @@ describe('Web Vapor 系统页面接入', () => {
       scale: 12,
     })
     expect(params).toEqual({ latitude: 0, longitude: 0, scale: 12.9 })
+    const mergedStyles = page.styles
     await exports.openLocation({ latitude: 1, longitude: 2 })
+    expect(page.styles).toBe(mergedStyles)
+    expect(page.styles).toEqual(expectedStyles)
+    expect(backArrow.styles).toBe(arrowStyles)
     expect(api.mock.calls[1][0].scale).toBe(18)
     expect(events).toEqual(['register', 'open', 'open'])
     const fail = jest.fn()
@@ -115,9 +214,87 @@ describe('Web Vapor 系统页面接入', () => {
     ).rejects.toMatchObject({ errMsg: 'openLocation:fail cancelled' })
   })
 
+  test.each([
+    [false, false],
+    [false, true],
+    [true, false],
+    [true, true],
+  ])(
+    '预览图片按模式合并样式且只注册一次：Vapor=%s，先关闭=%s',
+    async (vapor, closeFirst) => {
+      const page = { styles: ['.page {}'] }
+      const item = { styles: ['.item {}'] }
+      const legacy = { styles: ['.legacy {}'] }
+      const expected = vapor
+        ? ['.page {}', '.item {}']
+        : ['.page {}', '.legacy {}', '.item {}']
+      const registered = jest.fn((route, component) => {
+        expect(route).toBe('uni:previewImage')
+        expect(component).toBe(page)
+        expect(page.styles).toEqual(expected)
+      })
+      const preview = jest.fn()
+      const close = jest.fn()
+      const exports = evaluate(
+        await frameworkSource(
+          'packages/uni-h5/src/x/service/api/pages/previewImage.ts',
+          vapor
+        ),
+        {
+          '@dcloudio/uni-shared': jest.requireActual('../../uni-shared/src'),
+          '@vue/shared': jest.requireActual('@vue/shared'),
+          '@/uni_modules/uni-previewImage/pages/previewImage/previewImage.vue':
+            {
+              default: page,
+            },
+          '@/uni_modules/uni-previewImage/components/uni-previewImageItem/uni-previewImageItem.vue':
+            {
+              default: item,
+            },
+          // Vapor 不提供旧组件模块：残留导入会直接使测试失败。
+          ...(!vapor
+            ? {
+                '@/uni_modules/uni-previewImage/components/uni-previewImageNonVapor/uni-previewImageNonVapor.vue':
+                  {
+                    default: legacy,
+                  },
+              }
+            : {}),
+          '@/uni_modules/uni-previewImage': {
+            previewImage: preview,
+            closePreviewImage: close,
+          },
+          '@dcloudio/uni-api': {
+            API_PREVIEW_IMAGE: 'previewImage',
+            defineAsyncApi:
+              (_name: string, handler: Function) => (args: object) =>
+                handler(args, { resolve: jest.fn(), reject: jest.fn() }),
+          },
+          '../../../framework/route': { registerSystemRoute: registered },
+        }
+      )
+      expect(registered).not.toHaveBeenCalled()
+      expect(page.styles).toEqual(['.page {}'])
+      if (closeFirst) exports.closePreviewImage()
+      exports.previewImage({ urls: ['test.png'] })
+      const merged = page.styles
+      exports.closePreviewImage()
+      exports.previewImage({ urls: ['test.png'] })
+      expect(registered).toHaveBeenCalledTimes(1)
+      expect(page.styles).toBe(merged)
+      expect(page.styles).toEqual(expected)
+      expect(item.styles).toEqual(['.item {}'])
+      expect(legacy.styles).toEqual(['.legacy {}'])
+      expect(preview).toHaveBeenCalledTimes(2)
+      expect(close).toHaveBeenCalledTimes(closeFirst ? 2 : 1)
+    }
+  )
+
   test.each([false, true])(
-    'Picker 在校验路由前按需注册，非 Vapor 不变：%s',
+    'Picker 由组件入口注册，通用 openDialogPage 不依赖 Picker：%s',
     async (vapor) => {
+      const rendererState = { value: undefined as unknown }
+      const renderDialogPages = jest.fn()
       const routes: any[] = []
       const dialogs: any[] = []
       const page = {}
@@ -126,12 +303,64 @@ describe('Web Vapor 系统页面接入', () => {
           routes.push({ path: route, component, meta: { route } })
         }
       })
+      if (vapor) {
+        const props = { mode: 'selector' }
+        const context = { expose: jest.fn() }
+        const render = jest.fn()
+        const setup = jest.fn((receivedProps, receivedContext) => {
+          expect(registered).toHaveBeenCalledTimes(1)
+          expect(receivedProps).toBe(props)
+          expect(receivedContext).toBe(context)
+          return render
+        })
+        const original = {
+          name: 'picker',
+          __vapor: true,
+          props: { mode: String },
+          rootElement: {},
+          setup,
+        }
+        const picker = evaluate(
+          await frameworkSource(
+            'packages/uni-h5/src/x/view/components/picker.ts',
+            true
+          ),
+          {
+            '@dcloudio/uni-ext-component/uni-form/components/picker/picker.uvue':
+              { default: original },
+            '@/uni_modules/uni-form/pages/picker/picker.vue': { default: page },
+            '@dcloudio/uni-shared': jest.requireActual('../../uni-shared/src'),
+            '@vue/shared': jest.requireActual('@vue/shared'),
+            '../../framework/route': { registerSystemRoute: registered },
+          }
+        ).default
+        expect(registered).not.toHaveBeenCalled()
+        expect(picker).toMatchObject({
+          name: 'picker',
+          __vapor: true,
+          props: original.props,
+          rootElement: original.rootElement,
+        })
+        expect(picker.setup(props, context)).toBe(render)
+        expect(picker.setup(props, context)).toBe(render)
+        expect(setup).toHaveBeenCalledTimes(2)
+        expect(original.setup).toBe(setup)
+      }
       const exports = evaluate(
         await frameworkSource(
           'packages/uni-h5/src/x/service/api/route/openDialogPage.ts',
           vapor
         ),
         {
+          ...(vapor
+            ? {
+                '../../../../framework/components/page/dialogPageRenderer-vapor':
+                  { dialogPageRenderer: rendererState },
+                '../../../../framework/components/page/dialogPages-vapor': {
+                  renderDialogPages,
+                },
+              }
+            : {}),
           '@dcloudio/uni-api': {
             createNormalizeUrl: () => (url: string) =>
               routes.some((route) => route.path === url.split('?')[0])
@@ -161,8 +390,6 @@ describe('Web Vapor 系统页面接入', () => {
           },
           './utils': {},
           vue: { markRaw: (value: unknown) => value },
-          '@/uni_modules/uni-form/pages/picker/picker.vue': { default: page },
-          '../../../framework/route': { registerSystemRoute: registered },
         },
         {
           __uniRoutes: routes,
@@ -170,13 +397,17 @@ describe('Web Vapor 系统页面接入', () => {
           UniError: class {},
         }
       )
-      expect(registered).not.toHaveBeenCalled()
+      expect(registered).toHaveBeenCalledTimes(vapor ? 1 : 0)
       const fail = jest.fn()
+      exports.openDialogPage({ url: '/pages/missing' })
+      exports.openDialogPage({ url: 'uni:picker', parentPage: {} })
+      expect(rendererState.value).toBeUndefined()
       const result = exports.openDialogPage({
         url: 'uni:picker?readyEventName=ready',
         fail,
       })
       if (vapor) {
+        expect(rendererState.value).toBe(renderDialogPages)
         expect(result.$component).toBe(page)
         expect(result.options).toEqual({ readyEventName: 'ready' })
         expect(fail).not.toHaveBeenCalled()

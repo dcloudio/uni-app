@@ -63,7 +63,9 @@ export function findJsonFile(filename: string) {
 }
 
 export function findUsingComponents(filename: string) {
-  return jsonUsingComponentsCache.get(filename)
+  return jsonUsingComponentsCache.get(
+    normalizeUsingComponentsCacheKey(filename)
+  )
 }
 
 export function findMiniProgramSubPackageRoot(filename: string) {
@@ -75,12 +77,13 @@ export function findMiniProgramSubPackageRoot(filename: string) {
 
 export function addMiniProgramComponentPackageRoot(
   filename: string,
-  packageRoot?: string
+  packageRoot?: string,
+  hasExt = true
 ) {
   if (!isUniAppX()) {
     return
   }
-  const normalizedFilename = normalizeComponentPackageFilename(filename)
+  const normalizedFilename = normalizeComponentPackageFilename(filename, hasExt)
   if (!normalizedFilename.startsWith('uni_modules/')) {
     return
   }
@@ -90,22 +93,28 @@ export function addMiniProgramComponentPackageRoot(
   componentPackageRootsCache.set(normalizedFilename, roots)
 }
 
-export function findMiniProgramComponentPackageRoot(filename: string) {
+export function findMiniProgramComponentPackageRoot(
+  filename: string,
+  hasExt = true
+) {
   if (!isUniAppX()) {
     return
   }
-  const roots = getMiniProgramComponentPackageRoots(filename)
+  const roots = getMiniProgramComponentPackageRoots(filename, hasExt)
   if (roots?.size === 1) {
     const [root] = [...roots]
     return root || undefined
   }
 }
 
-export function findMiniProgramComponentPackageRoots(filename: string) {
+export function findMiniProgramComponentPackageRoots(
+  filename: string,
+  hasExt = true
+) {
   if (!isUniAppX()) {
     return
   }
-  const roots = getMiniProgramComponentPackageRoots(filename)
+  const roots = getMiniProgramComponentPackageRoots(filename, hasExt)
   if (roots) {
     if (roots.has(mainPackageRoot) || roots.size > 1) {
       return [undefined]
@@ -116,12 +125,13 @@ export function findMiniProgramComponentPackageRoots(filename: string) {
 
 export function resolveMiniProgramComponentPackageRoot(
   filename: string,
-  packageRoot?: string
+  packageRoot?: string,
+  hasExt = true
 ) {
   if (!isUniAppX()) {
     return
   }
-  const roots = getMiniProgramComponentPackageRoots(filename)
+  const roots = getMiniProgramComponentPackageRoots(filename, hasExt)
   if (!roots) {
     return packageRoot
   }
@@ -158,7 +168,7 @@ export function findChangedJsonFiles(
     if (!newJson.usingComponents) {
       newJson.usingComponents = {}
     }
-    extend(newJson.usingComponents, jsonUsingComponentsCache.get(cacheFilename))
+    extend(newJson.usingComponents, findUsingComponents(cacheFilename))
     // 格式化为相对路径，这样作为分包也可以直接运行
     // app.json mp-baidu 在 win 不支持相对路径。所有平台改用绝对路径
     if (outputFilename !== 'app') {
@@ -316,7 +326,7 @@ export function addMiniProgramUsingComponents(
   filename: string,
   json: UsingComponents
 ) {
-  jsonUsingComponentsCache.set(filename, json)
+  jsonUsingComponentsCache.set(normalizeUsingComponentsCacheKey(filename), json)
 }
 
 export function resetMiniProgramJsonFiles() {
@@ -354,7 +364,7 @@ function parseSubPackageRoots(pagesJson: UniApp.PagesJson | undefined) {
 function normalizeJsonPackageFilename(filename: string) {
   const unrootedFilename = withoutSubPackageRootForUniModules(filename)
   const ownerRoot = findMiniProgramSubPackageRoot(filename)
-  const roots = getMiniProgramComponentPackageRoots(unrootedFilename)
+  const roots = getMiniProgramComponentPackageRoots(unrootedFilename, false)
   if (
     unrootedFilename !== filename &&
     roots &&
@@ -384,7 +394,7 @@ function normalizeUsingComponentPackageFilename(
   if (!unrootedFilename.startsWith('uni_modules/')) {
     return componentFilename
   }
-  const roots = getMiniProgramComponentPackageRoots(unrootedFilename)
+  const roots = getMiniProgramComponentPackageRoots(unrootedFilename, false)
   if (!roots) {
     return componentFilename
   }
@@ -395,8 +405,17 @@ function normalizeUsingComponentPackageFilename(
   if (ownerRoot && roots.has(ownerRoot)) {
     return '/' + `${ownerRoot}/${unrootedFilename}`
   }
-  const packageRoot = findMiniProgramComponentPackageRoot(unrootedFilename)
+  const packageRoot = findMiniProgramComponentPackageRoot(
+    unrootedFilename,
+    false
+  )
   return '/' + (packageRoot ? `${packageRoot}/` : '') + unrootedFilename
+}
+
+// 普通分包组件可能在加载后变为主包共享组件，声明缓存不能使用临时输出路径。
+// 仅去除普通分包的 uni_modules 前缀，独立分包仍保留各自的缓存。
+function normalizeUsingComponentsCacheKey(filename: string) {
+  return isUniAppX() ? withoutSubPackageRootForUniModules(filename) : filename
 }
 
 function withoutSubPackageRootForUniModules(filename: string) {
@@ -408,7 +427,7 @@ function withoutSubPackageRootForUniModules(filename: string) {
   return filename
 }
 
-function normalizeComponentPackageFilename(filename: string) {
+function normalizeComponentPackageFilename(filename: string, hasExt = true) {
   let normalizedFilename = withoutSubPackageRootForUniModules(
     normalizePath(filename).split('?')[0].replace(/^\/+/, '')
   )
@@ -416,12 +435,12 @@ function normalizeComponentPackageFilename(filename: string) {
   if (uniModulesIndex > -1) {
     normalizedFilename = normalizedFilename.slice(uniModulesIndex)
   }
-  return removeExt(normalizedFilename)
+  return hasExt ? removeExt(normalizedFilename) : normalizedFilename
 }
 
-function getMiniProgramComponentPackageRoots(filename: string) {
+function getMiniProgramComponentPackageRoots(filename: string, hasExt = true) {
   return componentPackageRootsCache.get(
-    normalizeComponentPackageFilename(filename)
+    normalizeComponentPackageFilename(filename, hasExt)
   )
 }
 

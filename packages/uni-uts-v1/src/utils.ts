@@ -50,6 +50,7 @@ interface ToOptions {
   extApis?: Record<string, [string, string]>
   transform?: UTSOutputOptions['transform']
   uniModules: string[]
+  onCompileStart?: () => void
 }
 export type ToKotlinOptions = ToOptions
 export type ToSwiftOptions = ToOptions
@@ -72,6 +73,7 @@ export interface RunOptions {
   sourceMap: boolean
   transform?: UTSOutputOptions['transform']
   uniModules: string[]
+  onCompileStart?: () => void
 }
 
 export interface RunProdOptions extends RunOptions {
@@ -688,7 +690,7 @@ export function genConfigJson(
     is_uni_modules ? 'utssdk' : '',
     platform
   )
-  copyConfigJson(
+  const configFile = copyConfigJson(
     platform,
     isX,
     utsInputDir,
@@ -712,6 +714,7 @@ export function genConfigJson(
   if (configJsonCacheFile && fs.existsSync(configJsonDestFile)) {
     fs.copySync(configJsonDestFile, configJsonCacheFile)
   }
+  return configFile
 }
 
 function copyConfigJson(
@@ -813,11 +816,12 @@ function copyConfigJson(
       outputConfigJsonFilename,
       JSON.stringify(configJson, null, 2)
     )
+  } else if (fs.existsSync(configJsonFilename)) {
+    fs.copySync(configJsonFilename, outputConfigJsonFilename)
   } else {
-    if (fs.existsSync(configJsonFilename)) {
-      fs.copySync(configJsonFilename, outputConfigJsonFilename)
-    }
+    return
   }
+  return outputConfigJsonFilename
 }
 
 function resolveComponentDelegateClassOptions(
@@ -1181,6 +1185,16 @@ export function parseExtApiModules() {
   return normalizeExtApiModules(readExtApiModulesJson())
 }
 
+/**
+ * 不支持摇树的模块（treeShaking 为 false）
+ */
+export function parseNonTreeShakingModules() {
+  const modules = readExtApiModulesJson()
+  return Object.keys(modules).filter(
+    (name) => modules[name]?.treeShaking === false
+  )
+}
+
 export function parseExtApiProviders() {
   const modules = readExtApiModulesJson()
   const providers: {
@@ -1322,12 +1336,15 @@ export function requireUniHelpers() {
 
 export function resolveBundleInputRoot(
   platform: UTSPluginPlatform,
-  root: string
+  root: string,
+  isModule = false
 ) {
   if (
     process.env.UNI_APP_X_TSC === 'true' &&
-    // 云端uni_modules编译，传入的已经是真实地址
-    (isNormalCompileTarget() || process.env.UNI_COMPILE_TARGET === 'ext-api')
+    // module 可传入源目录入口，其余云端 uni_modules 调用已经使用转换后的地址。
+    (isNormalCompileTarget() ||
+      process.env.UNI_COMPILE_TARGET === 'ext-api' ||
+      isModule)
   ) {
     return uvueOutDir(platform)
   }
@@ -1336,12 +1353,15 @@ export function resolveBundleInputRoot(
 
 export function resolveBundleInputFileName(
   platform: UTSPluginPlatform,
-  fileName: string
+  fileName: string,
+  isModule = false
 ) {
   if (
     process.env.UNI_APP_X_TSC === 'true' &&
-    // 云端uni_modules编译，传入的已经是真实地址 uni-cli-shared/vite/cloud.ts:190
-    (isNormalCompileTarget() || process.env.UNI_COMPILE_TARGET === 'ext-api')
+    // module 可传入源目录入口，其余云端 uni_modules 调用已经使用转换后的地址。
+    (isNormalCompileTarget() ||
+      process.env.UNI_COMPILE_TARGET === 'ext-api' ||
+      isModule)
   ) {
     const uvueDir = normalizePath(uvueOutDir(platform))
     if (!fileName.startsWith(uvueDir)) {
@@ -1400,6 +1420,35 @@ export function normalizeUTSResult(
 export function isNormalCompileTarget() {
   // 目前有特殊编译目标 uni_modules 和 ext-api
   return !process.env.UNI_COMPILE_TARGET
+}
+
+export function needsUTSPluginSourceMapForPackaging() {
+  const {
+    NODE_ENV,
+    UNI_APP_PACK_TYPE,
+    UNI_APP_PRODUCTION_TYPE,
+    UNI_APP_X,
+    UNI_PLATFORM,
+  } = process.env
+  if (
+    NODE_ENV !== 'production' ||
+    !isNormalCompileTarget() ||
+    UNI_APP_PRODUCTION_TYPE === 'WGT'
+  ) {
+    return false
+  }
+  // HBuilderX 的普通 uni-app 打包入口可能不传 UNI_APP_PACK_TYPE。
+  if (
+    UNI_APP_X !== 'true' &&
+    (UNI_PLATFORM === 'app' || UNI_PLATFORM === 'app-plus') &&
+    runByHBuilderX()
+  ) {
+    return true
+  }
+  return (
+    UNI_APP_PRODUCTION_TYPE !== 'LOCAL_PACKAGING' &&
+    (UNI_APP_PACK_TYPE === 'debug' || UNI_APP_PACK_TYPE === 'release')
+  )
 }
 
 // 首先确保是字符串键

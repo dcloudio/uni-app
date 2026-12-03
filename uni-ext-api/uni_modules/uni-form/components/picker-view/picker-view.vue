@@ -4,12 +4,13 @@
   </view>
 </template>
 
-<script lang="uts" setup>
-  import { FORM_KEY, PICKER_VIEW_KEY } from '../common.uts'
-  import { UniPickerViewElement } from './global.uts'
-  import { FormContext, PickerViewColumnApi, PickerViewContext } from '../types.uts'
+<script lang="ts" setup>
+  import { FORM_KEY, PICKER_VIEW_KEY, sameArrayValues } from '../common.ts'
+  import { UniPickerViewElement } from './global.ts'
+  import { FormContext, PickerViewColumnApi, PickerViewContext } from '../types.ts'
 
   interface PickerViewProps {
+    modelValue?: number[];
     /**
      * 指示器样式
      * @uniPlatform {
@@ -157,23 +158,15 @@
     value: () => []
   })
 
-  // #ifdef WEB
-  class UniCustomEvent<T> {
-    detail : T
-    constructor(type : string, detail : T) {
-      // this.type = type
-      this.detail = detail
-    }
-  }
-  // #endif
-
   type UniPickerViewChangeEventDetail = {
     value : number[]
   }
 
   class UniPickerViewChangeEvent extends UniCustomEvent<UniPickerViewChangeEventDetail> {
     constructor(value : number[]) {
-      super('change', { value } as UniPickerViewChangeEventDetail)
+      super('change', {
+        detail: { value } as UniPickerViewChangeEventDetail
+      } as UniCustomEventOptions<UniPickerViewChangeEventDetail>)
     }
   }
 
@@ -187,6 +180,8 @@
   })
 
   const emit = defineEmits<{
+    'update:modelValue': [value: number[]]
+    'update:value': [value: number[]]
     change: [event: UniPickerViewChangeEvent]
   }>()
 
@@ -226,13 +221,14 @@
       // TODO 此处不加延时，会存在滚动异常的问题
       for (let i = 0; i < columns.length; i++) {
         const api = columns[i]
-        const index = indexes[i]
+        const index = innerValue.value[i] ?? 0
         api.setScrollTop(index)
       }
     }, 30)
   }
 
-  watch(() => props.value, (newValue: number[]) => {
+  const valueProp = computed(() => props.modelValue ?? props.value)
+  watch(valueProp, (newValue: number[]) => {
     syncFromProp(normalizeValue(newValue))
   }, { deep: true })
 
@@ -259,13 +255,29 @@
     }
   }
 
-  function onColumnIndexChange(col: number, index: number) {
+  function syncControlledValue() {
+    const value = props.modelValue
+    if (value == null) return
+    const indexes = normalizeValue(value)
+    if (!sameArrayValues(innerValue.value, indexes)) syncFromProp(indexes)
+  }
+
+  function emitModelValue(indexes: number[]) {
+    const controlled = props.modelValue != null
+    emit('update:modelValue', indexes.slice())
+    emit('update:value', indexes.slice())
+    if (controlled) nextTick(syncControlledValue)
+  }
+
+  async function onColumnIndexChange(col: number, index: number) {
     // update inner state
     const curr = innerValue.value.slice()
     if (curr[col] !== index) {
       curr[col] = index
       innerValue.value = curr
-      // emit consolidated change
+      const controlled = props.modelValue != null
+      emitModelValue(curr)
+      if (controlled) await nextTick()
       emit('change', new UniPickerViewChangeEvent(curr))
     }
   }
@@ -285,12 +297,17 @@
   const formCtx = inject<FormContext | null>(FORM_KEY, null)
 
   onMounted(() => {
-    const initialValue = props.value
+    const initialValue = valueProp.value.slice()
     if (formCtx && props.name) {
       formCtx.registerField({
         name: props.name,
         getValue: () => innerValue.value,
-        reset: () => { syncFromProp(normalizeValue(initialValue)) }
+        reset: () => {
+          const indexes = normalizeValue(initialValue)
+          const changed = !sameArrayValues(innerValue.value, indexes) || !sameArrayValues(valueProp.value, initialValue)
+          syncFromProp(indexes)
+          if (changed) emitModelValue(initialValue)
+        }
       })
     }
     offsetHeight.value = pickViewRef.value!.offsetHeight
@@ -299,6 +316,7 @@
   })
 
   onUnmounted(() => {
+    if (formCtx && props.name) formCtx.unregisterField(props.name)
     // clear columns
     columns.splice(0, columns.length)
   })

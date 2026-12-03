@@ -1,10 +1,44 @@
 import {
   normalizeExtApiDefaultParameters,
   normalizeExtApiModules,
+  parseNonTreeShakingModules,
   // parseExtApiModules,
 } from '../src/utils'
+import modulesJson from '../lib/ext-api/modules.json'
+import modulesVaporJson from '../lib/ext-api/modules-vapor.json'
 
 describe('ext-api', () => {
+  test('non tree shaking modules', () => {
+    const originalDom2 = process.env.UNI_APP_X_DOM2
+    try {
+      delete process.env.UNI_APP_X_DOM2
+      expect(new Set(parseNonTreeShakingModules())).toEqual(
+        new Set(
+          Object.keys(modulesJson).filter(
+            (name) =>
+              (modulesJson as Record<string, any>)[name].treeShaking === false
+          )
+        )
+      )
+      process.env.UNI_APP_X_DOM2 = 'true'
+      expect(new Set(parseNonTreeShakingModules())).toEqual(
+        new Set(
+          Object.keys(modulesVaporJson).filter(
+            (name) =>
+              (modulesVaporJson as Record<string, any>)[name].treeShaking ===
+              false
+          )
+        )
+      )
+    } finally {
+      if (originalDom2 === undefined) {
+        delete process.env.UNI_APP_X_DOM2
+      } else {
+        process.env.UNI_APP_X_DOM2 = originalDom2
+      }
+    }
+  })
+
   test('default parameters', () => {
     expect(
       normalizeExtApiDefaultParameters({

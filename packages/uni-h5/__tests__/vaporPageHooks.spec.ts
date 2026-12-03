@@ -1,6 +1,7 @@
 import path from 'path'
 import ts from 'typescript'
 import jscc from 'rollup-plugin-jscc'
+import { $callMethod, set } from '../../uni-vue/src/componentInstance'
 
 const root = path.resolve(__dirname, '../../..')
 
@@ -33,6 +34,62 @@ async function load(
   return exports
 }
 
+describe('Web 框架默认告警处理器', () => {
+  test.each([
+    { vapor: false, dev: false },
+    { vapor: false, dev: true },
+    { vapor: true, dev: false },
+    { vapor: true, dev: true },
+  ])('按模式注册且保留用户配置：%j', async ({ vapor, dev }) => {
+    const { default: plugin } = await load(
+      'packages/uni-h5/src/framework/plugin/index.ts',
+      vapor,
+      {
+        vue: {
+          setRealPathResolver: jest.fn(),
+          setNativeEventNormalizer: jest.fn(),
+        },
+        '@dcloudio/uni-vue': { initApp: jest.fn() },
+        '@dcloudio/uni-core': {
+          initServicePlugin: jest.fn(),
+          initViewPlugin: jest.fn(),
+        },
+        '../../platform': {},
+        './router': {},
+      },
+      {
+        __DEV__: dev,
+        __VAPOR__: vapor,
+        __UNI_FEATURE_PAGES__: false,
+        __uniConfig: {},
+        document: { documentElement: { style: {} } },
+      }
+    )
+    const app = { config: { warnHandler: undefined as Function | undefined } }
+    plugin.install(app)
+    if (dev || !vapor) {
+      expect(app.config.warnHandler).toEqual(expect.any(Function))
+      const warn = jest.spyOn(console, 'warn').mockImplementation(() => {})
+      try {
+        app.config.warnHandler!('测试告警', null, '组件调用链')
+        expect(warn).toHaveBeenCalledWith(
+          '[Vue warn]: 测试告警',
+          '\n',
+          '组件调用链'
+        )
+      } finally {
+        warn.mockRestore()
+      }
+    } else {
+      expect(app.config.warnHandler).toBeUndefined()
+    }
+    const customHandler = jest.fn()
+    app.config.warnHandler = customHandler
+    plugin.install(app)
+    expect(app.config.warnHandler).toBe(customHandler)
+  })
+})
+
 describe('Web Vapor 页面生命周期框架接入', () => {
   test.each([
     { optionsApi: false, ssr: false },
@@ -46,6 +103,7 @@ describe('Web Vapor 页面生命周期框架接入', () => {
       for (const vapor of [false, true]) {
         const setUniPageHooksInitializer = jest.fn()
         const initHooks = jest.fn()
+        const initOptionMergeStrategies = jest.fn()
         const { initApp } = await load(
           'packages/uni-vue/src/index.ts',
           vapor,
@@ -57,8 +115,8 @@ describe('Web Vapor 页面生命周期框架接入', () => {
             },
             './componentOptions': { applyOptions },
             './componentOptions/hooks': { initHooks },
-            './componentInstance': {},
-            './appConfig': { initOptionMergeStrategies: () => {} },
+            './componentInstance': { $callMethod, set },
+            './appConfig': { initOptionMergeStrategies },
             './uni-id-mixin': {},
             './reactivity': {},
           },
@@ -73,6 +131,22 @@ describe('Web Vapor 页面生命周期框架接入', () => {
           config: { globalProperties: {}, optionMergeStrategies: {} },
         }
         initApp(app)
+        // Web Vapor 客户端不依赖 Options API 开关，旧模式和服务端保持原行为。
+        const injectOptionsApi = (!vapor || ssr) && optionsApi
+        expect((app.config.globalProperties as any).$set).toBe(
+          injectOptionsApi ? set : undefined
+        )
+        expect((app.config.globalProperties as any).$callMethod).toBe(
+          injectOptionsApi ? $callMethod : undefined
+        )
+        expect(initOptionMergeStrategies).toHaveBeenCalledTimes(
+          vapor && !ssr ? 0 : 1
+        )
+        if (!vapor || ssr) {
+          expect(initOptionMergeStrategies).toHaveBeenCalledWith(
+            app.config.optionMergeStrategies
+          )
+        }
         expect((app.config.globalProperties as any).$applyOptions).toBe(
           !vapor && optionsApi ? applyOptions : undefined
         )
@@ -263,6 +337,7 @@ describe('Web 弹窗不覆盖父页窗口变量', () => {
     const tabBar = { shown: true, height: '50px' }
     const globals = {
       __X__: true,
+      __VAPOR__: vapor,
       __DEV__: false,
       __NODE_JS__: false,
       __PLATFORM__: 'h5',
@@ -276,7 +351,7 @@ describe('Web 弹窗不覆盖父页窗口变量', () => {
     const vue = {
       getCurrentInstance: () => instance,
       reactive: (value: any) => value,
-      watch: () => {},
+      watch: () => () => {},
       nextTick: (callback: Function) => callback(),
       onBeforeMount: (callback: Function) =>
         lifecycle.beforeMount.push(callback),
@@ -285,6 +360,7 @@ describe('Web 弹窗不覆盖父页窗口变量', () => {
         lifecycle.activate.push(callback),
       onBeforeDeactivate: () => {},
       onBeforeUnmount: (callback: Function) => lifecycle.unmount.push(callback),
+      onScopeDispose: () => {},
       withModifiers: (callback: Function) => callback,
     }
     const dialogHelpers = await load(
@@ -336,6 +412,10 @@ describe('Web 弹窗不覆盖父页窗口变量', () => {
         '../../service/api/route/utils': {},
         '../../helpers/cssVar': cssHelpers,
         '../../helpers/dom': { getStateId: () => 1 },
+        '../../helpers/pageBody': {
+          getPageBody: (value: any) =>
+            core.getPageInstanceByChild(value)?.__pageBodyEl,
+        },
         './utils': { getScopeId: (value: any) => value.type.__scopeId },
         '../../x/service/api/route/utils': {},
         '../../x/framework/setup/page': {},
@@ -379,13 +459,18 @@ describe('Web 弹窗不覆盖父页窗口变量', () => {
       { ...globals, getCurrentPages: () => [parentPage] }
     )
     function createPage(meta: any, type?: 'dialog' | 'systemDialog') {
-      const pageRoot = document.createElement('uni-page')
-      pageRoot.appendChild(document.createElement('uni-page-body'))
+      const pageRoot = document.createElement(
+        vapor ? 'uni-page-body' : 'uni-page'
+      )
+      if (!vapor) {
+        pageRoot.appendChild(document.createElement('uni-page-body'))
+      }
       document.body.appendChild(pageRoot)
       const layout = {
         type: { name: 'Page' },
         attrs: { 'data-type': type, route: 'uni:modal?title=test' },
         proxy: { $el: pageRoot },
+        __pageBodyEl: vapor ? pageRoot : undefined,
       }
       const vm = { $basePage: { meta }, $page: null as any }
       instance = {
@@ -394,6 +479,7 @@ describe('Web 弹窗不覆盖父页窗口变量', () => {
         root: { type: {} },
         proxy: vm,
         attrs: {},
+        scope: { run: (callback: Function) => callback() },
       }
       pageMeta = meta
       lifecycle = { beforeMount: [], mounted: [], activate: [], unmount: [] }
@@ -420,6 +506,7 @@ describe('Web 弹窗不覆盖父页窗口变量', () => {
       setupPage({ setup: () => {} }, 'pages/test').setup({}, {})
       return {
         page,
+        element: pageRoot,
         mount: () => {
           hooks.beforeMount.forEach((callback) => callback())
           hooks.mounted.forEach((callback) => callback())
@@ -439,6 +526,7 @@ describe('Web 弹窗不覆盖父页窗口变量', () => {
       createPage,
       tabBar,
       style: document.documentElement.style,
+      body: document.body,
       variables: () =>
         ['--window-top', '--window-bottom'].map((name) =>
           document.documentElement.style.getPropertyValue(name)
@@ -453,9 +541,15 @@ describe('Web 弹窗不覆盖父页窗口变量', () => {
       const harness = await createPageHarness(vapor)
       let write: jest.SpyInstance | undefined
       try {
-        harness
-          .createPage({ navigationBar: { type: 'default' }, isTabBar: true })
-          .mount()
+        const parent = harness.createPage({
+          navigationBar: { type: 'default' },
+          isTabBar: true,
+        })
+        parent.mount()
+        if (vapor) {
+          expect(parent.element.hasAttribute('data-v-parent')).toBe(true)
+          expect(harness.body.hasAttribute('data-v-parent')).toBe(false)
+        }
         const parentVariables = harness.variables()
         expect(parentVariables).toEqual([
           'calc(44px + env(safe-area-inset-top))',
@@ -473,6 +567,11 @@ describe('Web 弹窗不覆盖父页窗口变量', () => {
           expect(harness.variables()).toEqual(parentVariables)
           dialog.mount()
           dialog.activate()
+          if (vapor) {
+            expect(dialog.element.hasAttribute('data-v-dialog')).toBe(true)
+            expect(parent.element.hasAttribute('data-v-parent')).toBe(true)
+            expect(harness.body.hasAttribute('data-v-dialog')).toBe(false)
+          }
           expect(harness.variables()).toEqual(parentVariables)
           return dialog
         })

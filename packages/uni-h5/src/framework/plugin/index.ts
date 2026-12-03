@@ -16,15 +16,26 @@ import { initRouter } from './router'
 export default {
   install(app: App) {
     //#if _X_VAPOR_ && !_NODE_JS_
-    setRealPathResolver(getRealPath)
+    // 保留 image 的空 src，避免发行时将其解析为当前页面目录。
+    setRealPathResolver((src: string) => src && getRealPath(src))
     setNativeEventNormalizer(normalizeVaporNativeEvent)
     //#endif
 
+    //#if _X_ && !_NODE_JS_
+    document.documentElement.style.colorScheme = __uniConfig.darkmode
+      ? 'light dark'
+      : 'light'
+    //#endif
+
     initApp(app)
+    //#if !_X_VAPOR_
+    // Vapor 使用上面的原生事件归一化入口，不安装旧 $nne/$gcd 及 WXS/renderjs 支持。
     initViewPlugin(app)
+    //#endif
     initServicePlugin(app)
 
-    if (!app.config.warnHandler) {
+    // Vapor 发行产物不调用 Vue 告警处理器，跳过默认注册以裁剪其实现；旧模式保持不变。
+    if ((__DEV__ || !__VAPOR__) && !app.config.warnHandler) {
       app.config.warnHandler = warnHandler
     }
 

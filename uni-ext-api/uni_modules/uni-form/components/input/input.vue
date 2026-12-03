@@ -47,6 +47,7 @@
         @blur="onBlur"
         @change="onChange"
         @confirm="onConfirm"
+        :selection-color="selectionColor satisfies string" change:selection-color="inputCpp.updateSelectionColor"
         :input-configuration="harmonyInputConfiguration satisfies string" change:input-configuration="inputCpp.applyConfiguration"
         :input-runtime-state="harmonyInputRuntimeState satisfies string" change:input-runtime-state="inputCpp.applyRuntimeState"
       ></native-view>
@@ -61,12 +62,15 @@
 <!-- #ifdef APP-HARMONY -->
 <script module="inputCpp" lang="cpp" class-name="NativeInputView" src="../../cppsdk/app-harmony/input_view.h" namespace="uniappx::form"></script>
 <!-- #endif -->
-<script setup lang="uts">
+<script setup lang="ts">
 	// #ifdef APP-IOS || APP-HARMONY || APP-ANDROID
-	import { useEditorColor } from "../editor-color.uts"
+	import { useEditorColor } from "../editor-color.ts"
 	// #endif
 	// #ifdef APP-IOS || APP-HARMONY
-	import { resolveEditorCaretColor } from "../editor-color.uts"
+	import { resolveEditorCaretColor } from "../editor-color.ts"
+	// #endif
+	// #ifdef APP-ANDROID
+	import { useFormThemeIsDark } from "../theme.ts"
 	// #endif
 	import {
 		// #ifdef APP-ANDROID || APP-IOS
@@ -94,10 +98,10 @@
 		// #endif
 	} from "@/uni_modules/uni-form";
 	// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
-	import { hasRecentEditorTouch, markEditorTouchStart } from "../common.uts"
+	import { hasRecentEditorTouch, markEditorTouchStart } from "../common.ts"
 	// #endif
-	import { LABEL_KEY, dispatchLabelClick, registerLabelTarget } from "../common.uts"
-	import { ActivatableChild, LabelContext } from "../types.uts"
+	import { LABEL_KEY, dispatchLabelClick, registerLabelTarget } from "../common.ts"
+	import { ActivatableChild, LabelContext } from "../types.ts"
 
 	const keyboardHeight = ref(0)
 	const isFocusing = ref(false)
@@ -157,16 +161,6 @@
 		],
 		filterProperties: true
 	})
-	// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
-	const valueColor = useEditorColor(style)
-	// #endif
-
-	// #ifdef APP-ANDROID
-	watch(valueColor, (value : string) => {
-		inputView?.updateColor(value)
-	})
-	// #endif
-
 	const rpx2px = (value: string | null): string => {
 		if (value == null) {
 			return ''
@@ -258,7 +252,9 @@
 			class: UniInputElementImpl
 			// #endif
 		},
-		externalClasses: ['placeholder-class']
+		externalClasses: [
+			'placeholder-class',
+		]
 	})
 
 	interface ModelModifiers {
@@ -496,9 +492,55 @@
 		holdKeyboard: false,
 	});
 
+	// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
+	const propDisabled = computed(() => props.disabled === true || props.disabled === 'true')
+	const valueColor = useEditorColor(style, () => propDisabled.value)
+	// #endif
+
+	// #ifdef APP-ANDROID
+	watch(valueColor, (value : string) => {
+		inputView?.updateColor(value)
+	})
+	// #endif
+
 	// #ifdef APP-IOS || APP-HARMONY
 	const caretColor = computed(() => {
 		return resolveEditorCaretColor(style.get('caret-color'), props.cursorColor)
+	})
+	// #endif
+
+	// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
+	// #ifdef APP-ANDROID
+	const isDarkTheme = useFormThemeIsDark()
+	// #endif
+	const selectionStyle = useComputedStyle({
+		pseudoElement: '::selection',
+		properties: ['background-color']
+	})
+	const selectionColor = computed(() => {
+		const value = selectionStyle.get('background-color')
+		return typeof value == 'string' ? value : ''
+	})
+	// #endif
+	// #ifdef APP-ANDROID
+	const resolvedSelectionColor = computed(() : string => {
+		return selectionColor.value || (isDarkTheme.value ? '#14324e' : '#c9d8ea')
+	})
+	watch(resolvedSelectionColor, (value : string) => {
+		inputView?.updateSelectionColor(value)
+	})
+	// #endif
+	// #ifdef APP-IOS
+	watch(selectionColor, (value : string) => {
+		inputView?.updateSelectionColor(value)
+	})
+	// #endif
+	// #ifdef APP-ANDROID
+	const selectionHandleColor = computed(() : string => {
+		return isDarkTheme.value ? '#146ee0' : '#156fdf'
+	})
+	watch(selectionHandleColor, (value : string) => {
+		inputView?.updateSelectionHandleColor(value)
 	})
 	// #endif
 
@@ -517,6 +559,8 @@
 	function syncAndroidInputStyleProps() {
 		inputView?.updateFontSize(rpx2px(style.get('font-size')))
 		inputView?.updateColor(valueColor.value)
+		inputView?.updateSelectionColor(resolvedSelectionColor.value)
+		inputView?.updateSelectionHandleColor(selectionHandleColor.value)
 		inputView?.updateLetterSpacing(rpx2px(style.get('letter-spacing')))
 		inputView?.updateFontWeight(style.get('font-weight'))
 		inputView?.updateFontStyle(style.get('font-style'))
@@ -596,7 +640,7 @@
 	const harmonyInputConfiguration = computed(() : string => {
 		const fields : string[] = [
 			'1',
-			props.disabled === true || props.disabled === 'true' ? '0' : '1',
+			propDisabled.value ? '0' : '1',
 			getMaxLength(props.maxlength).toString(),
 			props.type,
 			props.password === true || props.password === 'true' ? '1' : '0',
@@ -681,13 +725,13 @@
 	watch(() => props.cursorSpacing, (newValue : number) => {
 		inputView?.updateCursorSpacing(newValue)
 	})
-	// 光标色：优先 cursor-color 属性；未设置时取 CSS caret-color（支持 css 变量控制），都没有则跟原生默认
+	// 光标色：优先 cursor-color 属性，其次 CSS caret-color，都未设置时使用主题默认色
 	const resolvedCursorColor = computed(() : string => {
 		if (props.cursorColor != '') {
 			return props.cursorColor
 		}
 		const caretColor = style.get('caret-color')
-		return caretColor == null ? '' : caretColor
+		return caretColor || (isDarkTheme.value ? '#0A84FF' : '#007AFF')
 	})
 	watch(resolvedCursorColor, (newValue : string) => {
 		inputView?.updateCursorColor(newValue)
@@ -821,6 +865,7 @@
 		})
 		inputView?.updateColor(valueColor.value)
 		inputView?.updateCursorColor(caretColor.value)
+		inputView?.updateSelectionColor(selectionColor.value)
 	}
 	// #endif
 
@@ -943,8 +988,7 @@
 	}
 
 	function beginHarmonyFocusAttempt() {
-		const harmonyDisabled = props.disabled === true || props.disabled === 'true'
-		if (harmonyDisabled) return
+		if (propDisabled.value) return
 		ensureHarmonyKeyboardHeightListener()
 		beginHarmonyInputKeyboardAvoid(harmonyPositionOwner)
 		clearHarmonyFocusAttemptTimer()
@@ -1042,10 +1086,11 @@
 	}
 
 	function onInput(e : UniInputEvent) {
+		const newValue = e.detail?.value
+		if (typeof newValue != 'string') return
 		const detail = e.detail as unknown as HarmonyInputEventDetail
 		isComposing.value = detail.composing == true
 		if (isComposing.value) return
-		const newValue = e.detail.value
 		if (newValue !== inputValue.value) {
 			inputValue.value = newValue;
 			inputElement?.updateValue(newValue);
@@ -1620,12 +1665,12 @@
 		transform: translateY(-50%);
 		left: 0;
 		right: 0;
-		color: #808080;
+		color: rgba(60, 60, 67, 0.30);
 		white-space: nowrap;
 	}
 	@media (prefers-color-scheme: dark) {
 		.uni-input-placeholder {
-			color: #5f5f5f;
+			color: rgba(255, 255, 255, 0.35);
 		}
 	}
 </style>

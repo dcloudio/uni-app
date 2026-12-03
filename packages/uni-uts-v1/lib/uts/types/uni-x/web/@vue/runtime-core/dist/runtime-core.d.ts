@@ -44,10 +44,20 @@ declare enum SchedulerJobFlags {
    * Requeue a Suspense effect if its pending branch is discarded.
    * @internal
    */
-  REQUEUE_ON_SUSPENSE_DISCARD = 8
+  REQUEUE_ON_SUSPENSE_DISCARD = 8,
+  /**
+   * A post job buffered by a suspense boundary is queued as soon as that
+   * boundary resolves.
+   */
+  FLUSH_ON_SUSPENSE_RESOLVE = 16
 }
 export interface SchedulerJob extends Function {
   order?: number;
+  /**
+   * Sorts jobs of the same `order`, e.g. Vapor effects by their creation order
+   * within a component. Never decreases for a job; absent (0) on other jobs.
+   */
+  subOrder?: number;
   /**
    * flags can technically be undefined, but it can still be used in bitwise
    * operations just like 0.
@@ -571,6 +581,7 @@ export interface SuspenseBoundary {
   deps: number;
   pendingId: number;
   timeout: number;
+  timeoutTimer: ReturnType<typeof setTimeout> | undefined;
   isInFallback: boolean;
   isHydrating: boolean;
   isUnmounted: boolean;
@@ -648,13 +659,12 @@ export declare const BaseTransition: {
   };
 };
 export interface TransitionHooksContext {
-  isLeaving: () => boolean;
   setLeavingNodeCache: (node: any) => void;
   unsetLeavingNodeCache: (node: any) => void;
   earlyRemove: () => void;
   cloneHooks?: (node: any) => TransitionHooks;
 }
-export declare function resolveTransitionHooks(vnode: VNode, props: BaseTransitionProps<any>, state: TransitionState, instance: GenericComponentInstance, postClone?: (hooks: TransitionHooks) => void): TransitionHooks;
+export declare function resolveTransitionHooks(vnode: VNode, props: BaseTransitionProps<any>, state: TransitionState, instance: GenericComponentInstance): TransitionHooks;
 export declare function setTransitionHooks(vnode: VNode, hooks: TransitionHooks): TransitionHooks;
 export declare function getTransitionRawChildren(children: VNode[], keepComment?: boolean, parentKey?: VNode["key"]): VNode[];
 //#endregion
@@ -748,7 +758,7 @@ export interface KeepAliveProps {
 export interface KeepAliveContext extends ComponentRenderContext {
   renderer: RendererInternals;
   activate: (vnode: VNode, container: RendererElement, anchor: RendererNode | null, namespace: ElementNamespace, optimized: boolean) => void;
-  deactivate: (vnode: VNode) => void;
+  deactivate: (vnode: VNode) => boolean;
   getCachedComponent: (vnode: VNode) => VNode;
   getStorageContainer: () => RendererElement;
 }
@@ -1037,6 +1047,11 @@ export declare function inject<T>(key: InjectionKey<T> | string, defaultValue: T
  * user. One example is `useRoute()` in `vue-router`.
  */
 export declare function hasInjectionContext(): boolean;
+/**
+ * Returns the current app within a context, scope or `app.runWithContext()`.
+ * Returns null or undefined if called anywhere else.
+ */
+export declare function getCurrentApp<HostElement = any>(): App<HostElement> | null | undefined;
 //#endregion
 //#region temp/packages/runtime-core/src/apiDefineComponent.d.ts
 export type PublicProps = VNodeProps & AllowedComponentProps & ComponentCustomProps;
@@ -1207,7 +1222,7 @@ export declare const NULL_DYNAMIC_COMPONENT: unique symbol;
 /**
  * @private
  */
-export declare function resolveDynamicComponent(component: unknown): VNodeTypes;
+export declare function resolveDynamicComponent(component: unknown, instance?: GenericComponentInstance | null): VNodeTypes;
 /**
  * @private
  */
@@ -1449,10 +1464,6 @@ export interface ComponentInternalOptions {
    */
   __vapor?: boolean;
   /**
-   * whether this vapor component has multiple root nodes
-   */
-  __multiRoot?: boolean;
-  /**
    * indicates keep-alive component
    */
   __isKeepAlive?: boolean;
@@ -1653,6 +1664,34 @@ export declare function useTemplateRef<T = unknown, Keys extends string = string
 //#region temp/packages/runtime-core/src/helpers/useId.d.ts
 export declare function useId(): string;
 //#endregion
+//#region temp/packages/runtime-core/src/helpers/useInstanceInfo.d.ts
+export interface ComponentInstanceInfo {
+  readonly uid: number;
+  readonly type: ConcreteComponent;
+  /**
+   * The host element of a component defined via `defineCustomElement`.
+   */
+  readonly ce: HTMLElement | null;
+  /**
+   * The root element, or the root elements in order when there are several.
+   * Marker comments, anchors and text are skipped; `null` when there is no
+   * element. `null` until the component is mounted, unless it is being
+   * hydrated: then it is what the server rendered.
+   */
+  readonly el: RendererElement | RendererElement[] | null;
+  readonly isVapor: boolean;
+  readonly isHydrating: boolean;
+  /**
+   * Keys of the props, attrs and listeners the parent passed, as written.
+   */
+  readonly rawPropKeys: string[];
+}
+/**
+ * Read-only data about the current component, vdom or vapor. Returns `null`
+ * when there is no current instance.
+ */
+export declare function useInstanceInfo(): ComponentInstanceInfo | null;
+//#endregion
 //#region temp/packages/runtime-core/src/h.d.ts
 type RawProps = VNodeProps & {
   __v_isVNode?: never;
@@ -1719,7 +1758,7 @@ export declare enum ErrorCodes {
 type ErrorTypes = LifecycleHooks | ErrorCodes | WatchErrorCodes;
 export declare function callWithErrorHandling(fn: Function, instance: GenericComponentInstance | null | undefined, type: ErrorTypes, args?: unknown[]): any;
 export declare function callWithAsyncErrorHandling(fn: Function | Function[], instance: GenericComponentInstance | null, type: ErrorTypes, args?: unknown[]): any;
-export declare function handleError(err: unknown, instance: GenericComponentInstance | null | undefined, type: ErrorTypes, throwInDev?: boolean): void;
+export declare function handleError(err: unknown, instance: GenericComponentInstance | null | undefined, type: ErrorTypes, throwInDev?: boolean, isAsyncError?: boolean): void;
 export declare function logError(err: unknown, type: ErrorTypes | string, instance: GenericComponentInstance | VNode | null | undefined, throwInDev?: boolean, throwInProd?: boolean): void;
 //#endregion
 //#region temp/packages/runtime-core/src/customFormatter.d.ts

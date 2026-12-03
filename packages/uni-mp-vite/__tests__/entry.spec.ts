@@ -303,6 +303,42 @@ describe('entry virtual paths', () => {
     })
   })
 
+  test.each([
+    [
+      '组件 [demo] (test)/demo.generated.uvue',
+      '组件 [demo] (test)/demo.generated',
+    ],
+    ['pages/example/page.generated.uvue', 'pages/example/page.generated'],
+  ])('preserves dots in template filename %s', async (source, output) => {
+    await withEntryProject((inputDir) => {
+      const filename = normalizePath(path.join(inputDir, source))
+      emitFile({ type: 'asset', fileName: filename, source: '<view />' })
+
+      expect(getTemplateFiles({} as any)).toEqual({ [output]: '<view />' })
+    })
+  })
+
+  test('promotes a dotted uni_modules template without recompiling the component', async () => {
+    await withEntryProject((inputDir) => {
+      const component = normalizePath(
+        path.join(inputDir, 'uni_modules/foo/components/foo.generated.uvue')
+      )
+      const cache = new Map<string, string>()
+      resetMiniProgramJsonFiles()
+      emitFile({ type: 'asset', fileName: component, source: '<view />' })
+      addMiniProgramComponentPackageRoot(component, 'pages-a')
+
+      expect(getTemplateFiles({} as any, cache)).toEqual({
+        'pages-a/uni_modules/foo/components/foo.generated': '<view />',
+      })
+      addMiniProgramComponentPackageRoot(component)
+      expect(getTemplateFiles({} as any, cache)).toEqual({
+        'uni_modules/foo/components/foo.generated': '<view />',
+      })
+      expect(getTemplateFiles({} as any, cache)).toEqual({})
+    })
+  })
+
   test('emits package scoped template for each package root that uses the component', async () => {
     await withEntryProject((inputDir) => {
       const component = normalizePath(
@@ -350,6 +386,26 @@ describe('entry virtual paths', () => {
 
       expect(getTemplateFiles({} as any)).toEqual({
         'pages-a/uni_modules/foo/components/foo/foo': '<view />',
+      })
+    })
+  })
+
+  test('keeps dotted uni_modules template in main when main and subpackage use it', async () => {
+    await withEntryProject((inputDir) => {
+      const component = normalizePath(
+        path.join(inputDir, 'uni_modules/foo/components/foo.generated.uvue')
+      )
+      resetMiniProgramJsonFiles()
+      addMiniProgramComponentPackageRoot(component, 'pages-a')
+      addMiniProgramComponentPackageRoot(
+        'uni_modules/foo/components/foo.generated',
+        undefined,
+        false
+      )
+      emitFile({ type: 'asset', fileName: component, source: '<view />' })
+
+      expect(getTemplateFiles({} as any)).toEqual({
+        'uni_modules/foo/components/foo.generated': '<view />',
       })
     })
   })

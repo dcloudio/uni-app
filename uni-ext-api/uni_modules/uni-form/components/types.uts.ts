@@ -1,16 +1,25 @@
 export type ActivatableChild = {
   id?: string,
   activate: (event: UniPointerEvent) => void,
+  // #ifdef WEB
+  setLabelHovered?: (source: object, hovered: boolean) => void,
+  // #endif
   getDisabled?: () => boolean
 }
 
 export type LabelContext = {
+  // #ifdef WEB
+  register: (child: ActivatableChild) => (() => void)
+  // #endif
+  // #ifndef WEB
   register: (child: ActivatableChild) => void
+  // #endif
   unregister: (id?: string) => void
 }
 
 export type CheckboxGroupContext = {
-  register: (value: string, checked: boolean, setChecked: (checked: boolean) => void) => void
+  modelChecked: (value: string) => boolean | undefined
+  register: (value: string, checked: boolean, setChecked: (checked: boolean) => void, previous?: string) => void
   unregister: (value: string) => void
   toggle: (value: string, checked: boolean, emitChange: boolean) => void
   isChecked: (value: string) => boolean
@@ -26,8 +35,8 @@ export type FormField = {
 export type FormContext = {
   registerField: (field: FormField) => void
   unregisterField: (name: string) => void
-  submit: () => void
-  reset: () => void
+  submit: (event?: UniPointerEvent) => void
+  reset: (event?: UniPointerEvent) => void
 }
 
 export type PickerViewColumnApi = {

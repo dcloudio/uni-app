@@ -259,6 +259,10 @@ export declare function generateCodeFrame(source: string, start?: number, end?: 
 export type NormalizedStyle = Record<string, unknown>;
 export declare function normalizeStyle(value: unknown): NormalizedStyle | string | undefined;
 export declare function parseStringStyle(cssText: string): NormalizedStyle;
+export declare function parseStylePriority(value: string): {
+  value: string;
+  important: boolean;
+};
 export declare function stringifyStyle(styles: NormalizedStyle | string | undefined): string;
 export declare function normalizeClass(value: unknown): string;
 export declare function normalizeProps(props: Record<string, any> | null): Record<string, any> | null;
@@ -509,6 +513,18 @@ export declare function isForwardedSlot(flags: number): boolean;
  * and `<!--]-->` closes it like a fragment.
  */
 export declare function isVaporBranchStart(data: string): boolean;
+/**
+ * The data of a comment opening a range only a vapor server render emits:
+ * `<!--[$-->` around the roots of a component, or a v-if branch's. Like
+ * every range, `<!--]-->` closes it.
+ */
+export declare function isVaporRangeStart(data: string): boolean;
+/**
+ * The data of a comment opening a range a hydration steps over as one, up to
+ * its `<!--]-->`: a fragment, a slot fallback (`[!`) or what only a vapor
+ * server render opens.
+ */
+export declare function isHydrationRangeStart(data: string): boolean;
 export declare function slotNotifiesBoundary(flags: number): boolean;
 /**
  * Per-slot-function metadata attached by the compiler as `fn._`.
@@ -524,7 +540,8 @@ export declare enum VaporDynamicComponentFlags {
   DOM2_FLATTEN_FALSE = 131072,
   NS_SVG = 8,
   NS_MATHML = 16,
-  SLOT_SINGLE_ROOT = 32
+  SLOT_SINGLE_ROOT = 32,
+  SINGLE_ROOT_WITH_COMMENTS = 64
 }
 /**
  * `isSingleRoot` of a component creation call for the single root of a slot
@@ -532,6 +549,7 @@ export declare enum VaporDynamicComponentFlags {
  * resolveFallthroughOwner in runtime-vapor.
  */
 export declare enum VaporSingleRoot {
-  SLOT = 2
+  SLOT = 2,
+  WITH_COMMENTS = 3
 }
 //#endregion

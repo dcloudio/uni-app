@@ -141,11 +141,11 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
     nativeElements.installWebVaporElements(dom.window)
     inputElement = evaluate(
       await preprocess('vue/input/element-vapor.ts', true),
-      { '../web-vapor-elements': nativeElements }
+      { vue, '../web-vapor-elements': nativeElements }
     )
     textareaElement = evaluate(
       await preprocess('vue/textarea/element-vapor.ts', true),
-      { '../web-vapor-elements': nativeElements }
+      { vue, '../web-vapor-elements': nativeElements }
     )
     const builtIn = evaluate(await preprocess('helpers/component.ts', true), {
       '@vue/shared': shared,
@@ -182,17 +182,12 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
         return { ...fields.useField(...args), fixDisabledColor }
       },
     }
-    const selection = evaluate(
-      await preprocess('helpers/useFieldSelection.ts', true),
-      { vue }
-    )
     const inputState = evaluate(
       await preprocess('vue/input/useInput.ts', true),
       {
         vue,
         '@vue/shared': shared,
         '../../helpers/useField': fieldHelpers,
-        '../../helpers/useFieldSelection': selection,
         './utils': { resolveDigitDecimalPoint() {} },
       }
     )
@@ -203,7 +198,6 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
         '@vue/shared': shared,
         '@dcloudio/uni-shared': { LINEFEED: '\n' },
         '../../helpers/useField': fieldHelpers,
-        '../../helpers/useFieldSelection': selection,
       }
     )
     for (const name of ['input', 'textarea']) {
@@ -218,7 +212,6 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
         './useInput': inputState,
         './useTextarea': textareaState,
         '../../helpers/useField': fieldHelpers,
-        '../../helpers/useFieldSelection': selection,
         './utils': { resolveDigitDecimalPoint() {} },
         '../resize-sensor/index-vapor': {
           default: vue.defineVaporComponent({
@@ -294,9 +287,11 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
     }).code
     const label = evaluate(
       `import { defineProps, withDefaults, defineOptions, provide } from 'test-macros';
+      import { watch, onBeforeUnmount } from 'vue';
       ${script}
       export { ctx, handleTap, children };`,
       {
+        vue: { watch: vue.watch, onBeforeUnmount() {} },
         '../common.ts': evaluate(
           preprocess(
             fs.readFileSync(
@@ -555,6 +550,7 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
     const root = host.querySelector('div[uni-input]') as any
     let field = root.querySelector('input')
     expect(field.parentElement.tagName).toBe('FORM')
+    expect(root.hasAttribute('uni-disabled')).toBe(false)
     field.value = 'search'
     field.dispatchEvent(
       new dom.window.KeyboardEvent('keyup', { key: 'Enter', bubbles: true })
@@ -565,6 +561,7 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
     const readonly = root.querySelector('input')
     expect(readonly).not.toBe(field)
     expect(readonly.readOnly).toBe(true)
+    expect(root.hasAttribute('uni-disabled')).toBe(true)
     root.value = 'readonly'
     expect(readonly.value).toBe('readonly')
     expect(root.value).toBe('readonly')
@@ -574,6 +571,7 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
     field = root.querySelector('input')
     expect(root.querySelector('form')).toBeNull()
     expect(field.readOnly).toBe(false)
+    expect(root.hasAttribute('uni-disabled')).toBe(false)
     root.focus()
     expect(document.activeElement).toBe(field)
     root.value = 'restored'
@@ -747,12 +745,14 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
         await vue.nextTick()
         let field = root.querySelector('textarea')
         expect(fixDisabled ? field.readOnly : field.disabled).toBe(true)
+        expect(root.hasAttribute('uni-disabled')).toBe(true)
         props.disabled = false
         props.value = 'value-' + i
         await vue.nextTick()
         jest.advanceTimersByTime(100)
         await vue.nextTick()
         field = root.querySelector('textarea')
+        expect(root.hasAttribute('uni-disabled')).toBe(false)
         expect(root.querySelectorAll('textarea')).toHaveLength(1)
         expect(field.value).toBe(props.value)
         expect(root.value).toBe(props.value)

@@ -1,5 +1,5 @@
 /**
-  * @dcloudio/compiler-vapor-web v3.6.0-rc.14
+  * @dcloudio/compiler-vapor-web v3.6.0-rc.17
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -81,21 +81,75 @@ function transformView(node) {
 }
 //#endregion
 //#region packages/compiler-vapor-web/src/transforms/transformText.ts
-const unsupportedProps = /* @__PURE__ */ new Set([
-	"space",
-	"decode",
-	"max-lines"
-]);
+const unsupportedProps = /* @__PURE__ */ new Set(["space", "decode"]);
+const maxLinesAttr = "uni-text-max-lines";
+const maxLinesVar = "--uni-text-max-lines";
+function transformMaxLines(node, prop) {
+	var _prop$value;
+	const exp = prop.type === 7 ? prop.exp : void 0;
+	const literal = prop.type === 6 ? Number((_prop$value = prop.value) === null || _prop$value === void 0 ? void 0 : _prop$value.content) : (exp === null || exp === void 0 ? void 0 : exp.type) === 4 && exp.ast && exp.ast.type === "NumericLiteral" ? exp.ast.value : void 0;
+	if (literal !== void 0) {
+		if (!Number.isInteger(literal) || literal <= 0) return;
+		if (node.props.some((p) => p.type === 7 && p.name === "bind" && (!p.arg || p.arg.type !== 4 || !p.arg.isStatic || p.arg.content === "style"))) return {
+			type: 7,
+			name: "bind",
+			arg: void 0,
+			modifiers: [],
+			exp: (0, _vue_compiler_dom.createSimpleExpression)(String(literal), false, prop.loc),
+			loc: prop.loc
+		};
+		const attr = {
+			type: 6,
+			name: maxLinesAttr,
+			nameLoc: prop.loc,
+			loc: prop.loc,
+			value: void 0
+		};
+		node.props.unshift(attr);
+		const style = node.props.find((p) => p.type === 6 && p.name === "style");
+		const declaration = `${maxLinesVar}:${literal}`;
+		if (style) {
+			if (style.value) style.value.content = declaration + ";" + style.value.content;
+			else style.value = {
+				type: 2,
+				content: declaration,
+				loc: style.loc
+			};
+		} else node.props.unshift({
+			...attr,
+			name: "style",
+			value: {
+				type: 2,
+				content: declaration,
+				loc: prop.loc
+			}
+		});
+	} else if (prop.type === 7) {
+		if (!exp) {
+			const shorthand = (0, _vue_compiler_dom.createSimpleExpression)("maxLines", false, prop.arg.loc);
+			shorthand.ast = null;
+			prop.exp = shorthand;
+		}
+		return prop;
+	}
+}
 function transformText(node) {
 	if (node.type !== 1 || node.tag !== "text" || node.ns !== 0) return;
 	node.tag = "span";
 	node.tagType = 0;
 	node.__uniText = true;
 	for (const child of node.children) if (child.type === 2) child.content = (0, _vue_shared.normalizeUniText)(child.content);
+	let maxLines;
 	node.props = node.props.filter((prop) => {
 		var _prop$arg;
-		if (prop.type === 6) return !unsupportedProps.has(prop.name);
-		return !(prop.name === "bind" && ((_prop$arg = prop.arg) === null || _prop$arg === void 0 ? void 0 : _prop$arg.type) === 4 && prop.arg.isStatic && unsupportedProps.has(prop.arg.content));
+		const name = prop.type === 6 ? prop.name : prop.name === "bind" && ((_prop$arg = prop.arg) === null || _prop$arg === void 0 ? void 0 : _prop$arg.type) === 4 && prop.arg.isStatic ? prop.arg.content : void 0;
+		if (name === "max-lines") {
+			var _prop$exp;
+			if (prop.type === 7 && ((_prop$exp = prop.exp) === null || _prop$exp === void 0 ? void 0 : _prop$exp.type) === 4 && !prop.exp.content.trim()) return true;
+			maxLines = prop;
+			return false;
+		}
+		return !name || !unsupportedProps.has(name);
 	});
 	if (!node.props.some((prop) => prop.type === 6 && prop.name === "uni-text")) node.props.unshift({
 		__uniTemplate: true,
@@ -106,15 +160,43 @@ function transformText(node) {
 		loc: node.loc
 	});
 	for (const child of node.children) if (child.type === 1 && child.tag === "slot") child.__uniTextSlot = true;
+	return maxLines && transformMaxLines(node, maxLines);
 }
 const isUniTextElement = (node) => node.type === 1 && node.tag === "span" && node.props.some((prop) => prop.type === 6 && prop.name === "uni-text");
+const transformSSRText = (node) => {
+	const binding = transformText(node);
+	if (binding && node.type === 1) {
+		binding.arg = (0, _vue_compiler_dom.createSimpleExpression)("__uniTextMaxLines", true);
+		node.props.push(binding);
+		node.__uniMaxLines = binding;
+	}
+};
 function createTextTransform() {
 	const textElements = /* @__PURE__ */ new Set();
 	return {
-		transformElementProps(props, node, context) {
-			if (node.type === 1 && isUniTextElement(node)) textElements.add(context.reference());
+		transform(node) {
+			const binding = transformText(node);
+			if (binding) node.__uniMaxLines = binding;
+		},
+		transformElementProps(_props, node, context, getEffectOrder) {
+			if (!isUniTextElement(node)) return;
+			const element = context.reference();
+			textElements.add(element);
+			const dir = node.__uniMaxLines;
+			if (dir) context.registerEffect(dir.arg ? [dir.exp] : [], {
+				type: 14,
+				element,
+				name: "uniTextMaxLines",
+				dir,
+				builtin: true
+			}, getEffectOrder);
 		},
 		genOperation(operation, context) {
+			if (operation.type === 14 && operation.name === "uniTextMaxLines" && operation.builtin) return [_vue_compiler_vapor.NEWLINE, ...(0, _vue_compiler_vapor.genCall)(context.helper("setTextMaxLines"), `n${operation.element}`, [
+				"(",
+				(0, _vue_compiler_vapor.genExpression)(operation.dir.exp, context),
+				")"
+			])];
 			if (operation.type !== 6 || !textElements.has(operation.element)) return;
 			const value = operation.values.flatMap((expression, index) => {
 				let result = (0, _vue_compiler_vapor.genExpression)(expression, context);
@@ -582,9 +664,8 @@ function createDatasetTransform() {
 }
 //#endregion
 //#region packages/compiler-vapor-web/src/uniElement.ts
-const names = /* @__PURE__ */ new Set([..._dcloudio_uni_shared.BUILT_IN_TAGS, ..._dcloudio_uni_shared.UVUE_WEB_BUILT_IN_TAGS]);
 function resolveUniElementRoots(ast, name) {
-	if (!ast || !(names.has(`uni-${name}`) || (0, _dcloudio_uni_shared.isDom2WebVueComponentTag)(name))) return;
+	if (!ast || !(name === "unicloud-db" || (0, _dcloudio_uni_shared.isDom2WebVueComponentTag)(name))) return;
 	const roots = ast.children.filter((node) => node.type !== 3 && !(node.type === 2 && !node.content.trim()));
 	if (!roots.length) return;
 	const elements = roots.filter((node) => node.type === 1);
@@ -697,7 +778,7 @@ function createUniAppXWebTransform(options = {}) {
 			transformListView(node);
 			transformWaterflow(node);
 			transformView(node);
-			transformText(node);
+			transformSSRText(node, context);
 			transformSSRImage(node, context);
 			transformStaticStyle(node);
 			return transformSSRHover(node, context);
@@ -718,7 +799,7 @@ function createUniAppXWebTransform(options = {}) {
 			const exitRecycle = recycle.transform(node, context);
 			const exitComponentId = componentId.transform(node, context);
 			transformView(node);
-			transformText(node);
+			text.transform(node);
 			transformImage(node);
 			transformStaticStyle(node);
 			return [exitRecycle, exitComponentId].flat().filter((exit) => !!exit);
@@ -748,7 +829,8 @@ function compile(source, options = {}) {
 	var _options$bindingMetad, _options$isUniPage, _options$expressionPl;
 	const resolvedOptions = {
 		...options,
-		...resolveParserOptions(options)
+		...resolveParserOptions(options),
+		uniTextSlots: true
 	};
 	const isolation = (_options$bindingMetad = options.bindingMetadata) === null || _options$bindingMetad === void 0 ? void 0 : _options$bindingMetad.__uniStyleIsolation;
 	if (isolation === null) throw new SyntaxError("Web Vapor 的 styleIsolation 必须在编译期确定，请使用字符串字面量，例如 styleIsolation: 'isolated'。");
@@ -786,6 +868,7 @@ function compileSSR(source, options = {}) {
 	const { ssrPreTagTransforms = [], nodeTransforms = [], ...compilerOptions } = options;
 	return (0, _vue_compiler_ssr.compile)(ast, {
 		...compilerOptions,
+		uniTextSlots: true,
 		nodeTransforms: nodeTransforms.filter((transform) => !ssrPreTagTransforms.includes(transform)),
 		preNodeTransforms: [web.transform, ...ssrPreTagTransforms]
 	});

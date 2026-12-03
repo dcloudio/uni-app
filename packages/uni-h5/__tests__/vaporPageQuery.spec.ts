@@ -41,6 +41,7 @@ describe('Vapor 页面查询参数', () => {
           type: { __uniPageComponent: {} },
         }),
         ref: (value: unknown) => ({ value }),
+        shallowRef: (value: unknown) => ({ value }),
         provide: () => {},
       },
       '../../setup/provide': {
@@ -56,11 +57,13 @@ describe('Vapor 页面查询参数', () => {
         useBackgroundColorContent: () => {},
       },
       '../../../helpers/dom': { getStateId: () => 1 },
+      '../../../helpers/pageBody': { usePageBodyScrollPosition: () => {} },
       '@dcloudio/uni-core': { isDialogPageInstance: () => false },
       '@dcloudio/uni-shared': {},
       '../../setup/page': {},
       './pageHead-vapor': {},
-      './pageBody-vapor': {},
+      './pageBody-vapor': { default: () => () => [] },
+      './dialogPageRenderer-vapor': { dialogPageRenderer: {} },
     }
     const exports = {} as any
     new Function('require', 'exports', '__UNI_FEATURE_NAVIGATIONBAR__', code)(
@@ -103,6 +106,7 @@ describe('Vapor 页面查询参数', () => {
         '../../service/api/route/utils': {},
         '../../helpers/cssVar': {},
         '../../helpers/dom': { getStateId: () => 1 },
+        '../../helpers/pageBody': {},
         './utils': {},
         '../../x/service/api/route/utils': {},
         '../../x/framework/setup/page': { initXPage },

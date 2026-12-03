@@ -1,5 +1,12 @@
 export * from './vue'
 export * from './log'
+export {
+  formatConsoleArgs,
+  formatConsoleError,
+  formatHarmonyConsoleArgs,
+  formatConsoleLog,
+  getConsoleError,
+} from './console'
 export * from './dom'
 export * from './rpx'
 export * from './url'

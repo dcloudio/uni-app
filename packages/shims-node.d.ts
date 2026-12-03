@@ -8,7 +8,7 @@ declare namespace NodeJS {
     UNI_NODE_ENV: 'production' | 'development' | 'test'
     UNI_SUB_PLATFORM: 'quickapp-webview-huawei' | 'quickapp-webview-union'
     UNI_UTS_PLATFORM: 'app-android' | 'app-ios' | 'web' | UniApp.PLATFORM
-
+    // 云端编译加密插件时会传递cjs
     UNI_UTS_JS_CODE_FORMAT?: 'cjs' | 'es'
     UNI_UTS_MODULE_TYPE?: 'built-in' | ''
     UNI_UTS_MODULE_PREFIX?: string
@@ -38,7 +38,7 @@ declare namespace NodeJS {
     UNI_RENDERER_NATIVE: 'appService' | 'pages'
     UNI_NVUE_APP_STYLES: string
     UNI_APP_CHANGED_FILES: string
-    UNI_APP_X_DOM2_BIN_CHANGED_FILES: string // 动态渲染变更文件列表
+    UNI_APP_X_DOM2_BYTES_CHANGED_FILES: string // 动态渲染 bytes 变更文件列表
     UNI_APP_CHANGED_PAGES: string
     VUE_APP_DARK_MODE: 'true' | 'false'
 
@@ -61,7 +61,10 @@ declare namespace NodeJS {
     UNI_APP_X_SETUP?: string
     UNI_APP_X_UVUE_SCRIPT_ENGINE?: 'native' | 'js'
     UNI_APP_X_HARMONY_SCRIPT_ENGINE?: 'arkts' | 'jsvm'
-
+    /**
+     * - uni_modules 云端编译（包括前端插件、utssdk插件）
+     * - ext-api 内部插件编译
+     */
     UNI_COMPILE_TARGET?: 'uni_modules' | 'ext-api'
     UNI_COMPILE_CLOUD_DIR?: string
     UNI_MODULES_ENCRYPT_CACHE_DIR?: string
@@ -80,12 +83,13 @@ declare namespace NodeJS {
     UNI_H5_BROWSER?: 'builtin'
 
     HX_DEPENDENCIES_DIR?: string // 基座缓存目录，如：unpackage/cache/uts_standard_android
+    HX_IS_CLEAN_CACHE?: 'true' | 'false' // 本次运行是否勾选清理缓存
     HX_USE_BASE_TYPE?: 'standard' | 'custom' // 基座类型
     SOURCEMAP?: 'true' | 'false' // 是否生成 sourcemap (已废弃，请使用 UNI_APP_SOURCEMAP 代替)
     UNI_APP_SOURCEMAP?: 'true' | 'false' // 是否生成 sourcemap
     UNI_APP_PACK_TYPE?: 'release' | 'debug' // 打包类型
     UNI_APP_PLATFORM?: 'android' | 'ios' | 'harmony' // 运行时，可能传入了 UNI_APP_PLATFORM = 'android'|'ios'|'harmony'
-    UNI_APP_PRODUCTION_TYPE?: 'WGT' // 发行类型
+    UNI_APP_PRODUCTION_TYPE?: 'WGT' | 'LOCAL_PACKAGING' // 发行类型
     UNI_APP_X_TARGET_ARCHS?: string // 当前运行设备支持的 ABI 列表，值为按优先级排序的 JSON 数组字符串
     UNI_APP_X_CACHE_DIR: string // 当前运行/发行平台的缓存目录，如：unpackage/cache/.app-android
     UNI_APP_X_DOM2?: 'true' // 内部 DOM2 模式状态
@@ -102,6 +106,7 @@ declare namespace NodeJS {
      */
     UNI_INPUT_DIR: string
     UNI_OUTPUT_DIR: string // 输出目录
+    UNI_COMPILE_SNAPSHOT_DIR?: string // 热更新快照根目录
     UNI_MINIMIZE?: 'true' // 是否压缩
     UNI_MP_PLUGIN?: string // 发行小程序插件的插件名
     UNI_PLATFORM: Exclude<UniApp.PLATFORM, 'app-android' | 'app-ios'> // 目标平台
