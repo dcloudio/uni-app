@@ -33,6 +33,7 @@ describe('Web Vapor 标签选择器', () => {
     ['text', 'span:where([uni-text])'],
     ['image', 'img:where([uni-image])'],
     ['canvas', 'canvas:where([uni-canvas])'],
+    ['web-view', 'iframe:where([uni-web-view])'],
     ['cover-view', 'div:where([uni-view])'],
     ['cover-image', 'img:where([uni-image])'],
     ['button', ':is(div,span):where([uni-button])'],
@@ -209,7 +210,7 @@ describe('Web Vapor 标签选择器', () => {
   test('匹配复合 View 根及可切换根，不将 Canvas 认作 View', async () => {
     const { JSDOM } = jest.requireActual('jsdom')
     const dom = new JSDOM(
-      '<div uni-progress uni-view></div><canvas uni-canvas></canvas><div uni-button uni-view></div><span uni-button uni-text></span>'
+      '<div uni-progress uni-view></div><canvas uni-canvas></canvas><div uni-button uni-view></div><span uni-button uni-text></span><iframe uni-web-view uni-view></iframe><iframe></iframe>'
     )
     try {
       async function count(tag: string) {
@@ -219,6 +220,7 @@ describe('Web Vapor 标签选择器', () => {
       }
       expect(await count('view')).toBe(2)
       expect(await count('canvas')).toBe(1)
+      expect(await count('web-view')).toBe(1)
       expect(await count('progress')).toBe(1)
       expect(await count('button')).toBe(2)
     } finally {
