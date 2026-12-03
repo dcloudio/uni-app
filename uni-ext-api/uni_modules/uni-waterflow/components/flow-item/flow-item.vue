@@ -80,7 +80,13 @@ defineExpose({
     const item : FlowItemInstance = {
         size: -1,
         updateItemOffset(x, y) {
-            if (element.value) element.value.style.translate = `${x}px ${y}px`
+            const style = element.value?.style
+            if (!style) return
+            if (typeof style.translate === 'string') {
+                style.translate = `${x}px ${y}px`
+            } else {
+                style.transform = `translate(${x}px, ${y}px)`
+            }
         },
         updateItemCrossAxisSize(width) {
             if (element.value) element.value.style.width = `${width}px`

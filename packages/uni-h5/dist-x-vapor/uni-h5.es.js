@@ -16846,8 +16846,15 @@ const _sfc_main$u = /* @__PURE__ */ defineVaporComponent({
     const item = {
       size: -1,
       updateItemOffset(x, y) {
-        if (element.value)
-          element.value.style.translate = `${x}px ${y}px`;
+        var _a;
+        const style = (_a = element.value) == null ? void 0 : _a.style;
+        if (!style)
+          return;
+        if (typeof style.translate === "string") {
+          style.translate = `${x}px ${y}px`;
+        } else {
+          style.transform = `translate(${x}px, ${y}px)`;
+        }
       },
       updateItemCrossAxisSize(width) {
         if (element.value)
@@ -17171,8 +17178,15 @@ const _sfc_main$r = /* @__PURE__ */ defineVaporComponent({
     const item = {
       size: -1,
       updateItemOffset(offset) {
-        if (element.value)
-          element.value.style.translate = `0 ${offset}px`;
+        var _a;
+        const style = (_a = element.value) == null ? void 0 : _a.style;
+        if (!style)
+          return;
+        if (typeof style.translate === "string") {
+          style.translate = `0 ${offset}px`;
+        } else {
+          style.transform = `translateY(${offset}px)`;
+        }
       }
     };
     const recycleHooks = /* @__PURE__ */ new Map([
@@ -17306,6 +17320,17 @@ class RecycleListItemDataStore {
     }
     return [start, low - start];
   }
+}
+function getObservedBorderBoxHeight(entry) {
+  var _a, _b;
+  const blockSize = (_b = (_a = entry.borderBoxSize) == null ? void 0 : _a[0]) == null ? void 0 : _b.blockSize;
+  if (blockSize !== void 0)
+    return blockSize;
+  const { height } = entry.contentRect;
+  if (height === 0 && entry.target.getClientRects().length === 0)
+    return 0;
+  const style = getComputedStyle(entry.target);
+  return height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
 }
 const t0$q = template("<div uni-view></div>");
 const t1$f = template('<div uni-view style="position: relative; overflow: visible; overflow-anchor: none"><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
@@ -17628,7 +17653,7 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
           }
           size = height;
         } else if (entry.target === headerElement.value)
-          headerSize = entry.borderBoxSize[0].blockSize;
+          headerSize = getObservedBorderBoxHeight(entry);
       }
       queueLayout();
     });
@@ -21099,7 +21124,7 @@ const _sfc_main$d = /* @__PURE__ */ defineVaporComponent({
     const { section, updateHeaderSize } = inject("__uni_recycle_section");
     const observer = new UniResizeObserver((entries2) => {
       if (element.value && element.value.isConnected) {
-        updateHeaderSize(entries2[entries2.length - 1].borderBoxSize[0].blockSize);
+        updateHeaderSize(getObservedBorderBoxHeight(entries2[entries2.length - 1]));
       }
     });
     onMounted(() => {
