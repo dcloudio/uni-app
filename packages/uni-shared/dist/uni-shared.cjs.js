@@ -1198,12 +1198,12 @@ class UniError extends Error {
 class UTSValueIterable {
 }
 
-function isComponentInternalInstance(vm) {
+function isComponentInternalInstance$1(vm) {
     return !!vm.appContext;
 }
 function resolveComponentInstance(instance) {
     return (instance &&
-        (isComponentInternalInstance(instance) ? instance.proxy : instance));
+        (isComponentInternalInstance$1(instance) ? instance.proxy : instance));
 }
 function resolveOwnerVm(vm) {
     if (!vm) {
@@ -1333,6 +1333,341 @@ function formatLog(module, ...args) {
     return `[${now}][${diff}ms][${module}]：${args
         .map((arg) => JSON.stringify(arg))
         .join(' ')}`;
+}
+
+const EXCEPTION_BEGIN_MARK = '---BEGIN:EXCEPTION---';
+const EXCEPTION_END_MARK = '---END:EXCEPTION---';
+function getConsoleError(type, args) {
+    if (type !== 'error' || args.length !== 1) {
+        return;
+    }
+    const arg = args[0];
+    if (typeof arg === 'string' && arg.startsWith(EXCEPTION_BEGIN_MARK)) {
+        return arg.slice(EXCEPTION_BEGIN_MARK.length, -EXCEPTION_END_MARK.length);
+    }
+    if (arg instanceof Error) {
+        return arg;
+    }
+}
+function formatConsoleError(error) {
+    if (error instanceof Error && error.stack) {
+        if (error.message && !error.stack.includes(error.message)) {
+            return error.message + '\n' + error.stack;
+        }
+        return error.stack;
+    }
+    if (typeof error === 'object' && error !== null) {
+        try {
+            return String(JSON.stringify(error));
+        }
+        catch (serializationError) {
+            return String(serializationError);
+        }
+    }
+    return String(error);
+}
+function formatConsoleLog(type, args) {
+    try {
+        const error = getConsoleError(type, args);
+        if (error !== undefined) {
+            return (EXCEPTION_BEGIN_MARK + formatConsoleError(error) + EXCEPTION_END_MARK);
+        }
+        return ('---BEGIN:CONSOLE---' +
+            JSON.stringify(formatConsoleArgs(args)) +
+            '---END:CONSOLE---');
+    }
+    catch (_a) {
+        return '---BEGIN:CONSOLE---[]---END:CONSOLE---';
+    }
+}
+function formatConsoleArgs(args) {
+    return args.map((arg) => formatArg(arg, 0, false));
+}
+function formatHarmonyConsoleArgs(args) {
+    return args.map((arg) => formatArg(arg, 0, true));
+}
+function formatArg(arg, depth, isHarmony) {
+    if (depth >= 7) {
+        return {
+            type: 'object',
+            value: '[Maximum depth reached]',
+        };
+    }
+    const type = typeof arg;
+    switch (type) {
+        case 'string':
+            return formatString(arg);
+        case 'number':
+            return formatNumber(arg);
+        case 'boolean':
+            return formatBoolean(arg);
+        case 'object':
+            try {
+                // 鸿蒙里边 object 可能包含 nativePtr 指针，该指针 typeof 是 object
+                // 但是又不能访问上边的任意属性，否则会报：TypeError: Can not get Prototype on non ECMA Object
+                // 所以这里需要捕获异常，防止报错
+                return formatObject(arg, depth, isHarmony);
+            }
+            catch (e) {
+                return {
+                    type: 'object',
+                    value: {
+                        properties: [],
+                    },
+                };
+            }
+        case 'undefined':
+            return formatUndefined();
+        case 'function':
+            return formatFunction(arg);
+        case 'symbol':
+            if (isHarmony) {
+                return formatUnknown('symbol', arg);
+            }
+            else {
+                return formatSymbol(arg);
+            }
+        case 'bigint':
+            return formatBigInt(arg);
+    }
+}
+function formatFunction(value) {
+    return {
+        type: 'function',
+        value: `function ${value.name}() {}`,
+    };
+}
+function formatUndefined() {
+    return {
+        type: 'undefined',
+    };
+}
+function formatBoolean(value) {
+    return {
+        type: 'boolean',
+        value: String(value),
+    };
+}
+function formatNumber(value) {
+    return {
+        type: 'number',
+        value: String(value),
+    };
+}
+function formatBigInt(value) {
+    return {
+        type: 'bigint',
+        value: String(value),
+    };
+}
+function formatString(value) {
+    return {
+        type: 'string',
+        value,
+    };
+}
+function formatSymbol(value) {
+    return {
+        type: 'symbol',
+        value: value.description,
+    };
+}
+function formatUnknown(type, value) {
+    return {
+        type,
+        value: String(value),
+    };
+}
+function formatObject(value, depth, isHarmony) {
+    if (value === null) {
+        return {
+            type: 'null',
+        };
+    }
+    if (!isHarmony) {
+        if (isComponentPublicInstance(value)) {
+            return formatComponentPublicInstance(value, depth, isHarmony);
+        }
+        if (isComponentInternalInstance(value)) {
+            return formatComponentInternalInstance(value, depth, isHarmony);
+        }
+        if (isUniElement(value)) {
+            return formatUniElement(value, depth, isHarmony);
+        }
+        if (isCSSStyleDeclaration(value)) {
+            return formatCSSStyleDeclaration(value, depth, isHarmony);
+        }
+    }
+    if (Array.isArray(value)) {
+        return {
+            type: 'object',
+            subType: 'array',
+            value: {
+                properties: value.map((v, i) => formatArrayElement(v, i, depth + 1, isHarmony)),
+            },
+        };
+    }
+    if (value instanceof Set) {
+        return {
+            type: 'object',
+            subType: 'set',
+            className: 'Set',
+            description: `Set(${value.size})`,
+            value: {
+                entries: Array.from(value).map((v) => formatSetEntry(v, depth + 1, isHarmony)),
+            },
+        };
+    }
+    if (value instanceof Map) {
+        return {
+            type: 'object',
+            subType: 'map',
+            className: 'Map',
+            description: `Map(${value.size})`,
+            value: {
+                entries: Array.from(value.entries()).map((v) => formatMapEntry(v, depth + 1, isHarmony)),
+            },
+        };
+    }
+    if (value instanceof Promise) {
+        return {
+            type: 'object',
+            subType: 'promise',
+            value: {
+                properties: [],
+            },
+        };
+    }
+    if (value instanceof RegExp) {
+        return {
+            type: 'object',
+            subType: 'regexp',
+            value: String(value),
+            className: 'Regexp',
+        };
+    }
+    if (value instanceof Date) {
+        return {
+            type: 'object',
+            subType: 'date',
+            value: String(value),
+            className: 'Date',
+        };
+    }
+    if (value instanceof Error) {
+        return {
+            type: 'object',
+            subType: 'error',
+            value: value.message || String(value),
+            className: value.name || 'Error',
+        };
+    }
+    let className = undefined;
+    if (!isHarmony) {
+        const constructor = value.constructor;
+        if (constructor) {
+            // @ts-expect-error
+            if (constructor.get$UTSMetadata$) {
+                // @ts-expect-error
+                className = constructor.get$UTSMetadata$().name;
+            }
+        }
+    }
+    let entries = Object.entries(value);
+    if (isHarmonyBuilderParams(value)) {
+        entries = entries.filter(([key]) => key !== 'modifier' && key !== 'nodeContent');
+    }
+    return {
+        type: 'object',
+        className,
+        value: {
+            properties: entries.map((entry) => formatObjectProperty(entry[0], entry[1], depth + 1, isHarmony)),
+        },
+    };
+}
+function isHarmonyBuilderParams(value) {
+    return value.modifier && value.modifier._attribute && value.nodeContent;
+}
+function isComponentPublicInstance(value) {
+    return value.$ && isComponentInternalInstance(value.$);
+}
+function isComponentInternalInstance(value) {
+    return value.type && value.uid != null && value.appContext;
+}
+function formatComponentPublicInstance(value, depth, isHarmony) {
+    return {
+        type: 'object',
+        className: 'ComponentPublicInstance',
+        value: {
+            properties: Object.entries(value.$.type).map(([name, value]) => formatObjectProperty(name, value, depth + 1, isHarmony)),
+        },
+    };
+}
+function formatComponentInternalInstance(value, depth, isHarmony) {
+    return {
+        type: 'object',
+        className: 'ComponentInternalInstance',
+        value: {
+            properties: Object.entries(value.type).map(([name, value]) => formatObjectProperty(name, value, depth + 1, isHarmony)),
+        },
+    };
+}
+function isUniElement(value) {
+    return value.style && value.tagName != null && value.nodeName != null;
+}
+function formatUniElement(value, depth, isHarmony) {
+    return {
+        type: 'object',
+        // 非 x 没有 UniElement 的概念
+        // className: 'UniElement',
+        value: {
+            properties: Object.entries(value)
+                .filter(([name]) => [
+                'id',
+                'tagName',
+                'nodeName',
+                'dataset',
+                'offsetTop',
+                'offsetLeft',
+                'style',
+            ].includes(name))
+                .map(([name, value]) => formatObjectProperty(name, value, depth + 1, isHarmony)),
+        },
+    };
+}
+function isCSSStyleDeclaration(value) {
+    return (typeof value.getPropertyValue === 'function' &&
+        typeof value.setProperty === 'function' &&
+        value.$styles);
+}
+function formatCSSStyleDeclaration(style, depth, isHarmony) {
+    return {
+        type: 'object',
+        value: {
+            properties: Object.entries(style.$styles).map(([name, value]) => formatObjectProperty(name, value, depth + 1, isHarmony)),
+        },
+    };
+}
+function formatObjectProperty(name, value, depth, isHarmony) {
+    const result = formatArg(value, depth, isHarmony);
+    result.name = name;
+    return result;
+}
+function formatArrayElement(value, index, depth, isHarmony) {
+    const result = formatArg(value, depth, isHarmony);
+    result.name = `${index}`;
+    return result;
+}
+function formatSetEntry(value, depth, isHarmony) {
+    return {
+        value: formatArg(value, depth, isHarmony),
+    };
+}
+function formatMapEntry(value, depth, isHarmony) {
+    return {
+        key: formatArg(value[0], depth, isHarmony),
+        value: formatArg(value[1], depth, isHarmony),
+    };
 }
 
 function cache(fn) {
@@ -3118,8 +3453,13 @@ exports.defaultNVueRpx2Unit = defaultNVueRpx2Unit;
 exports.defaultRpx2Unit = defaultRpx2Unit;
 exports.dynamicSlotName = dynamicSlotName;
 exports.forcePatchProp = forcePatchProp;
+exports.formatConsoleArgs = formatConsoleArgs;
+exports.formatConsoleError = formatConsoleError;
+exports.formatConsoleLog = formatConsoleLog;
 exports.formatDateTime = formatDateTime;
+exports.formatHarmonyConsoleArgs = formatHarmonyConsoleArgs;
 exports.formatLog = formatLog;
+exports.getConsoleError = getConsoleError;
 exports.getCustomDataset = getCustomDataset;
 exports.getEnvLocale = getEnvLocale;
 exports.getGlobal = getGlobal;
@@ -3142,7 +3482,7 @@ exports.isAppUVueBuiltInEasyComponent = isAppUVueBuiltInEasyComponent;
 exports.isAppUVueNativeTag = isAppUVueNativeTag;
 exports.isAppVoidTag = isAppVoidTag;
 exports.isBuiltInComponent = isBuiltInComponent;
-exports.isComponentInternalInstance = isComponentInternalInstance;
+exports.isComponentInternalInstance = isComponentInternalInstance$1;
 exports.isComponentTag = isComponentTag;
 exports.isDom2AppNativeTag = isDom2AppNativeTag;
 exports.isDom2AppUserVueComponentTag = isDom2AppUserVueComponentTag;

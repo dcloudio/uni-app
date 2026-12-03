@@ -236,12 +236,22 @@ export declare const forcePatchProp: (el: {
     nodeName: string;
 }, key: string) => boolean;
 
+export declare function formatConsoleArgs(args: readonly unknown[]): NormalizeResult[];
+
+export declare function formatConsoleError(error: unknown): string;
+
+export declare function formatConsoleLog(type: string, args: readonly unknown[]): string;
+
 export declare function formatDateTime({ date, mode }: {
     date?: Date | undefined;
     mode?: string | undefined;
 }): string;
 
+export declare function formatHarmonyConsoleArgs(args: readonly unknown[]): NormalizeResult[];
+
 export declare function formatLog(module: string, ...args: any[]): string;
+
+export declare function getConsoleError(type: string, args: readonly unknown[]): Error | string | undefined;
 
 export declare function getCustomDataset(el: HTMLElement | HTMLElementWithDataset): DOMStringMap & Record<string, any>;
 
@@ -424,6 +434,15 @@ export declare function normalizeDatasetKey(key: string): string;
 export declare function normalizeEventType(type: string, options?: AddEventListenerOptions): string;
 
 export declare function normalizeProps(props: Record<string, any> | null): Record<string, any> | null;
+
+declare interface NormalizeResult {
+    name?: string;
+    type: string;
+    subType?: string;
+    className?: string;
+    description?: string;
+    value?: any;
+}
 
 export declare function normalizeRpx(value: string): string;
 

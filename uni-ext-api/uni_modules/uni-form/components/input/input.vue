@@ -161,16 +161,6 @@
 		],
 		filterProperties: true
 	})
-	// #ifdef APP-ANDROID
-	const valueColor = useEditorColor(style)
-	// #endif
-
-	// #ifdef APP-ANDROID
-	watch(valueColor, (value : string) => {
-		inputView?.updateColor(value)
-	})
-	// #endif
-
 	const rpx2px = (value: string | null): string => {
 		if (value == null) {
 			return ''
@@ -502,9 +492,15 @@
 		holdKeyboard: false,
 	});
 
-	// #ifdef APP-IOS || APP-HARMONY
+	// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
 	const propDisabled = computed(() => props.disabled === true || props.disabled === 'true')
 	const valueColor = useEditorColor(style, () => propDisabled.value)
+	// #endif
+
+	// #ifdef APP-ANDROID
+	watch(valueColor, (value : string) => {
+		inputView?.updateColor(value)
+	})
 	// #endif
 
 	// #ifdef APP-IOS || APP-HARMONY

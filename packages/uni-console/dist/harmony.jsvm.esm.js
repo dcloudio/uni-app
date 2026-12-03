@@ -89,132 +89,41 @@ function tryConnectSocket(host, port, id) {
     });
 }
 
-const CONSOLE_TYPES = ['log', 'warn', 'error', 'info', 'debug'];
-const originalConsole = /*@__PURE__*/ CONSOLE_TYPES.reduce((methods, type) => {
-    methods[type] = console[type].bind(console);
-    return methods;
-}, {});
-
-let sendError = null;
-// App.onError会监听到两类错误，一类是小程序自身抛出的，一类是 vue 的 errorHandler 触发的
-// uni.onError 和 App.onError 会同时监听到错误(主要是App.onError监听之前的错误)，所以需要用 Set 来去重
-// uni.onError 会在 App.onError 上边同时增加监听，因为要监听 vue 的errorHandler
-// 目前 vue 的 errorHandler 仅会callHook('onError')，所以需要把uni.onError的也挂在 App.onError 上
-const errorQueue = new Set();
-const errorExtra = {};
-function sendErrorMessages(errors) {
-    if (sendError == null) {
-        errors.forEach((error) => {
-            errorQueue.add(error);
-        });
+const EXCEPTION_BEGIN_MARK = '---BEGIN:EXCEPTION---';
+const EXCEPTION_END_MARK = '---END:EXCEPTION---';
+function getConsoleError(type, args) {
+    if (type !== 'error' || args.length !== 1) {
         return;
     }
-    const data = errors
-        .map((err) => {
-        if (typeof err === 'string') {
-            return err;
-        }
-        const isPromiseRejection = err && 'promise' in err && 'reason' in err;
-        const prefix = isPromiseRejection ? 'UnhandledPromiseRejection: ' : '';
-        if (isPromiseRejection) {
-            err = err.reason;
-        }
-        if (err instanceof Error && err.stack) {
-            if (err.message && !err.stack.includes(err.message)) {
-                return `${prefix}${err.message}
-${err.stack}`;
-            }
-            return `${prefix}${err.stack}`;
-        }
-        if (typeof err === 'object' && err !== null) {
-            try {
-                return prefix + JSON.stringify(err);
-            }
-            catch (err) {
-                return prefix + String(err);
-            }
-        }
-        return prefix + String(err);
-    })
-        .filter(Boolean);
-    if (data.length > 0) {
-        sendError(JSON.stringify(Object.assign({
-            type: 'error',
-            data,
-        }, errorExtra)));
+    const arg = args[0];
+    if (typeof arg === 'string' && arg.startsWith(EXCEPTION_BEGIN_MARK)) {
+        return arg.slice(EXCEPTION_BEGIN_MARK.length, -EXCEPTION_END_MARK.length);
+    }
+    if (arg instanceof Error) {
+        return arg;
     }
 }
-function setSendError(value, extra = {}) {
-    sendError = value;
-    Object.assign(errorExtra, extra);
-    if (value != null && errorQueue.size > 0) {
-        const errors = Array.from(errorQueue);
-        errorQueue.clear();
-        sendErrorMessages(errors);
+function formatConsoleError(error) {
+    if (error instanceof Error && error.stack) {
+        if (error.message && !error.stack.includes(error.message)) {
+            return error.message + '\n' + error.stack;
+        }
+        return error.stack;
     }
-}
-function initOnError() {
-    function onError(error) {
+    if (typeof error === 'object' && error !== null) {
         try {
-            // 小红书小程序 socket.send 时，会报错，onError错误信息为：
-            // Cannot create property 'errMsg' on string 'taskId'
-            // 导致陷入死循环
-            if (typeof PromiseRejectionEvent !== 'undefined' &&
-                error instanceof PromiseRejectionEvent &&
-                error.reason instanceof Error &&
-                error.reason.message &&
-                error.reason.message.includes(`Cannot create property 'errMsg' on string 'taskId`)) {
-                return;
-            }
-            if (process.env.UNI_CONSOLE_KEEP_ORIGINAL) {
-                originalConsole.error(error);
-            }
-            sendErrorMessages([error]);
+            return String(JSON.stringify(error));
         }
-        catch (err) {
-            originalConsole.error(err);
+        catch (serializationError) {
+            return String(serializationError);
         }
     }
-    if (typeof uni !== 'undefined') {
-        if (typeof uni.onError === 'function') {
-            uni.onError(onError);
-        }
-        if (typeof uni.onUnhandledRejection === 'function') {
-            uni.onUnhandledRejection(onError);
-        }
-    }
-    return function offError() {
-        if (typeof uni !== 'undefined') {
-            if (typeof uni.offError === 'function') {
-                uni.offError(onError);
-            }
-            if (typeof uni.offUnhandledRejection === 'function') {
-                uni.offUnhandledRejection(onError);
-            }
-        }
-    };
+    return String(error);
 }
-
-function formatMessage(type, args) {
-    const messageType = type === 'warn' ? 'warning' : type;
-    try {
-        return {
-            type: messageType,
-            args: formatArgs(args),
-        };
-    }
-    catch (e) {
-        // originalConsole.error(e)
-    }
-    return {
-        type: messageType,
-        args: [],
-    };
+function formatConsoleArgs(args) {
+    return args.map((arg) => formatArg(arg, 0, false));
 }
-function formatArgs(args) {
-    return args.map((arg) => formatArg(arg));
-}
-function formatArg(arg, depth = 0) {
+function formatArg(arg, depth, isHarmony) {
     if (depth >= 7) {
         return {
             type: 'object',
@@ -234,7 +143,7 @@ function formatArg(arg, depth = 0) {
                 // 鸿蒙里边 object 可能包含 nativePtr 指针，该指针 typeof 是 object
                 // 但是又不能访问上边的任意属性，否则会报：TypeError: Can not get Prototype on non ECMA Object
                 // 所以这里需要捕获异常，防止报错
-                return formatObject(arg, depth);
+                return formatObject(arg, depth, isHarmony);
             }
             catch (e) {
                 return {
@@ -297,7 +206,7 @@ function formatSymbol(value) {
         value: value.description,
     };
 }
-function formatObject(value, depth) {
+function formatObject(value, depth, isHarmony) {
     if (value === null) {
         return {
             type: 'null',
@@ -305,16 +214,16 @@ function formatObject(value, depth) {
     }
     {
         if (isComponentPublicInstance(value)) {
-            return formatComponentPublicInstance(value, depth);
+            return formatComponentPublicInstance(value, depth, isHarmony);
         }
         if (isComponentInternalInstance(value)) {
-            return formatComponentInternalInstance(value, depth);
+            return formatComponentInternalInstance(value, depth, isHarmony);
         }
         if (isUniElement(value)) {
-            return formatUniElement(value, depth);
+            return formatUniElement(value, depth, isHarmony);
         }
         if (isCSSStyleDeclaration(value)) {
-            return formatCSSStyleDeclaration(value, depth);
+            return formatCSSStyleDeclaration(value, depth, isHarmony);
         }
     }
     if (Array.isArray(value)) {
@@ -322,7 +231,7 @@ function formatObject(value, depth) {
             type: 'object',
             subType: 'array',
             value: {
-                properties: value.map((v, i) => formatArrayElement(v, i, depth + 1)),
+                properties: value.map((v, i) => formatArrayElement(v, i, depth + 1, isHarmony)),
             },
         };
     }
@@ -333,7 +242,7 @@ function formatObject(value, depth) {
             className: 'Set',
             description: `Set(${value.size})`,
             value: {
-                entries: Array.from(value).map((v) => formatSetEntry(v, depth + 1)),
+                entries: Array.from(value).map((v) => formatSetEntry(v, depth + 1, isHarmony)),
             },
         };
     }
@@ -344,7 +253,7 @@ function formatObject(value, depth) {
             className: 'Map',
             description: `Map(${value.size})`,
             value: {
-                entries: Array.from(value.entries()).map((v) => formatMapEntry(v, depth + 1)),
+                entries: Array.from(value.entries()).map((v) => formatMapEntry(v, depth + 1, isHarmony)),
             },
         };
     }
@@ -400,7 +309,7 @@ function formatObject(value, depth) {
         type: 'object',
         className,
         value: {
-            properties: entries.map((entry) => formatObjectProperty(entry[0], entry[1], depth + 1)),
+            properties: entries.map((entry) => formatObjectProperty(entry[0], entry[1], depth + 1, isHarmony)),
         },
     };
 }
@@ -413,28 +322,28 @@ function isComponentPublicInstance(value) {
 function isComponentInternalInstance(value) {
     return value.type && value.uid != null && value.appContext;
 }
-function formatComponentPublicInstance(value, depth) {
+function formatComponentPublicInstance(value, depth, isHarmony) {
     return {
         type: 'object',
         className: 'ComponentPublicInstance',
         value: {
-            properties: Object.entries(value.$.type).map(([name, value]) => formatObjectProperty(name, value, depth + 1)),
+            properties: Object.entries(value.$.type).map(([name, value]) => formatObjectProperty(name, value, depth + 1, isHarmony)),
         },
     };
 }
-function formatComponentInternalInstance(value, depth) {
+function formatComponentInternalInstance(value, depth, isHarmony) {
     return {
         type: 'object',
         className: 'ComponentInternalInstance',
         value: {
-            properties: Object.entries(value.type).map(([name, value]) => formatObjectProperty(name, value, depth + 1)),
+            properties: Object.entries(value.type).map(([name, value]) => formatObjectProperty(name, value, depth + 1, isHarmony)),
         },
     };
 }
 function isUniElement(value) {
     return value.style && value.tagName != null && value.nodeName != null;
 }
-function formatUniElement(value, depth) {
+function formatUniElement(value, depth, isHarmony) {
     return {
         type: 'object',
         // 非 x 没有 UniElement 的概念
@@ -450,7 +359,7 @@ function formatUniElement(value, depth) {
                 'offsetLeft',
                 'style',
             ].includes(name))
-                .map(([name, value]) => formatObjectProperty(name, value, depth + 1)),
+                .map(([name, value]) => formatObjectProperty(name, value, depth + 1, isHarmony)),
         },
     };
 }
@@ -459,41 +368,148 @@ function isCSSStyleDeclaration(value) {
         typeof value.setProperty === 'function' &&
         value.$styles);
 }
-function formatCSSStyleDeclaration(style, depth) {
+function formatCSSStyleDeclaration(style, depth, isHarmony) {
     return {
         type: 'object',
         value: {
-            properties: Object.entries(style.$styles).map(([name, value]) => formatObjectProperty(name, value, depth + 1)),
+            properties: Object.entries(style.$styles).map(([name, value]) => formatObjectProperty(name, value, depth + 1, isHarmony)),
         },
     };
 }
-function formatObjectProperty(name, value, depth) {
-    const result = formatArg(value, depth);
+function formatObjectProperty(name, value, depth, isHarmony) {
+    const result = formatArg(value, depth, isHarmony);
     result.name = name;
     return result;
 }
-function formatArrayElement(value, index, depth) {
-    const result = formatArg(value, depth);
+function formatArrayElement(value, index, depth, isHarmony) {
+    const result = formatArg(value, depth, isHarmony);
     result.name = `${index}`;
     return result;
 }
-function formatSetEntry(value, depth) {
+function formatSetEntry(value, depth, isHarmony) {
     return {
-        value: formatArg(value, depth),
+        value: formatArg(value, depth, isHarmony),
     };
 }
-function formatMapEntry(value, depth) {
+function formatMapEntry(value, depth, isHarmony) {
     return {
-        key: formatArg(value[0], depth),
-        value: formatArg(value[1], depth),
+        key: formatArg(value[0], depth, isHarmony),
+        value: formatArg(value[1], depth, isHarmony),
+    };
+}
+
+const CONSOLE_TYPES = ['log', 'warn', 'error', 'info', 'debug'];
+const originalConsole = /*@__PURE__*/ CONSOLE_TYPES.reduce((methods, type) => {
+    methods[type] = console[type].bind(console);
+    return methods;
+}, {});
+
+let sendError = null;
+// App.onError会监听到两类错误，一类是小程序自身抛出的，一类是 vue 的 errorHandler 触发的
+// uni.onError 和 App.onError 会同时监听到错误(主要是App.onError监听之前的错误)，所以需要用 Set 来去重
+// uni.onError 会在 App.onError 上边同时增加监听，因为要监听 vue 的errorHandler
+// 目前 vue 的 errorHandler 仅会callHook('onError')，所以需要把uni.onError的也挂在 App.onError 上
+const errorQueue = new Set();
+const errorExtra = {};
+function sendErrorMessages(errors) {
+    if (sendError == null) {
+        errors.forEach((error) => {
+            errorQueue.add(error);
+        });
+        return;
+    }
+    const data = errors
+        .map((err) => {
+        if (typeof err === 'string') {
+            return err;
+        }
+        const isPromiseRejection = err && 'promise' in err && 'reason' in err;
+        const prefix = isPromiseRejection ? 'UnhandledPromiseRejection: ' : '';
+        if (isPromiseRejection) {
+            err = err.reason;
+        }
+        return prefix + formatConsoleError(err);
+    })
+        .filter(Boolean);
+    if (data.length > 0) {
+        sendError(JSON.stringify(Object.assign({
+            type: 'error',
+            data,
+        }, errorExtra)));
+    }
+}
+function setSendError(value, extra = {}) {
+    sendError = value;
+    Object.assign(errorExtra, extra);
+    if (value != null && errorQueue.size > 0) {
+        const errors = Array.from(errorQueue);
+        errorQueue.clear();
+        sendErrorMessages(errors);
+    }
+}
+function initOnError() {
+    function onError(error) {
+        try {
+            // 小红书小程序 socket.send 时，会报错，onError错误信息为：
+            // Cannot create property 'errMsg' on string 'taskId'
+            // 导致陷入死循环
+            if (typeof PromiseRejectionEvent !== 'undefined' &&
+                error instanceof PromiseRejectionEvent &&
+                error.reason instanceof Error &&
+                error.reason.message &&
+                error.reason.message.includes(`Cannot create property 'errMsg' on string 'taskId`)) {
+                return;
+            }
+            if (process.env.UNI_CONSOLE_KEEP_ORIGINAL) {
+                originalConsole.error(error);
+            }
+            sendErrorMessages([error]);
+        }
+        catch (err) {
+            originalConsole.error(err);
+        }
+    }
+    if (typeof uni !== 'undefined') {
+        if (typeof uni.onError === 'function') {
+            uni.onError(onError);
+        }
+        if (typeof uni.onUnhandledRejection === 'function') {
+            uni.onUnhandledRejection(onError);
+        }
+    }
+    return function offError() {
+        if (typeof uni !== 'undefined') {
+            if (typeof uni.offError === 'function') {
+                uni.offError(onError);
+            }
+            if (typeof uni.offUnhandledRejection === 'function') {
+                uni.offUnhandledRejection(onError);
+            }
+        }
+    };
+}
+
+const formatArgs = formatConsoleArgs;
+function formatMessage(type, args) {
+    const messageType = type === 'warn' ? 'warning' : type;
+    try {
+        return {
+            type: messageType,
+            args: formatArgs(args),
+        };
+    }
+    catch (e) {
+        // originalConsole.error(e)
+    }
+    return {
+        type: messageType,
+        args: [],
     };
 }
 
 let sendConsole = null;
 const messageQueue = [];
 const messageExtra = {};
-const EXCEPTION_BEGIN_MARK = '---BEGIN:EXCEPTION---';
-const EXCEPTION_END_MARK = '---END:EXCEPTION---';
 function sendConsoleMessages(messages) {
     if (sendConsole == null) {
         messageQueue.push(...messages);
@@ -538,18 +554,10 @@ function rewriteConsole() {
                 }
                 originalConsole[type](...originalArgs);
             }
-            if (type === 'error' && args.length === 1) {
-                const arg = args[0];
-                if (typeof arg === 'string' && arg.startsWith(EXCEPTION_BEGIN_MARK)) {
-                    const startIndex = EXCEPTION_BEGIN_MARK.length;
-                    const endIndex = arg.length - EXCEPTION_END_MARK.length;
-                    sendErrorMessages([arg.slice(startIndex, endIndex)]);
-                    return;
-                }
-                else if (arg instanceof Error) {
-                    sendErrorMessages([arg]);
-                    return;
-                }
+            const error = getConsoleError(type, args);
+            if (error !== undefined) {
+                sendErrorMessages([error]);
+                return;
             }
             sendConsoleMessages([formatMessage(type, args)]);
         };
