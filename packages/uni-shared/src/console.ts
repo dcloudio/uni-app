@@ -98,18 +98,33 @@ interface MapResult extends NormalizeResult {
   value: MapResultValue
 }
 
+interface FormatContext {
+  isHarmony: boolean
+  references?: {
+    depths: Map<object, number>
+    changes: Array<[object, number | undefined]>
+  }
+}
+
+const FORMATTING_OBJECT = -1
+
 export function formatConsoleArgs(args: readonly unknown[]) {
-  return args.map((arg) => formatArg(arg, 0, false))
+  return formatArgs(args, false)
 }
 
 export function formatHarmonyConsoleArgs(args: readonly unknown[]) {
-  return args.map((arg) => formatArg(arg, 0, true))
+  return formatArgs(args, true)
+}
+
+function formatArgs(args: readonly unknown[], isHarmony: boolean) {
+  const context: FormatContext = { isHarmony }
+  return args.map((arg) => formatArg(arg, 0, context))
 }
 
 function formatArg(
   arg: unknown,
   depth: number,
-  isHarmony: boolean
+  context: FormatContext
 ): NormalizeResult {
   if (depth >= 7) {
     return {
@@ -126,25 +141,15 @@ function formatArg(
     case 'boolean':
       return formatBoolean(arg as boolean)
     case 'object':
-      try {
-        // 鸿蒙里边 object 可能包含 nativePtr 指针，该指针 typeof 是 object
-        // 但是又不能访问上边的任意属性，否则会报：TypeError: Can not get Prototype on non ECMA Object
-        // 所以这里需要捕获异常，防止报错
-        return formatObject(arg as object, depth, isHarmony)
-      } catch (e) {
-        return {
-          type: 'object',
-          value: {
-            properties: [],
-          },
-        }
-      }
+      return arg === null
+        ? { type: 'null' }
+        : formatObject(arg as object, depth, context)
     case 'undefined':
       return formatUndefined()
     case 'function':
       return formatFunction(arg as Function)
     case 'symbol':
-      if (isHarmony) {
+      if (context.isHarmony) {
         return formatUnknown('symbol', arg as unknown)
       } else {
         return formatSymbol(arg as symbol)
@@ -213,29 +218,82 @@ function formatUnknown(type: string, value: unknown): NormalizeResult {
 function formatObject(
   value: object,
   depth: number,
-  isHarmony: boolean
+  context: FormatContext
 ): NormalizeResult {
-  if (value === null) {
-    return {
-      type: 'null',
-    }
+  if (!context.references) {
+    context.references = { depths: new Map(), changes: [] }
+  }
+  const { depths, changes } = context.references
+  const previousDepth = depths.get(value)
+  if (previousDepth === FORMATTING_OBJECT) {
+    return { type: 'object', value: '[Circular]' }
+  }
+  // 较浅的位置能展示更多属性，例如同一对象随后作为独立参数输出。
+  if (previousDepth !== undefined && previousDepth <= depth) {
+    return { type: 'object', value: '[Reference]' }
   }
 
-  if (!isHarmony) {
+  const checkpoint = changes.length
+  let expandedDepth = previousDepth
+  depths.set(value, FORMATTING_OBJECT)
+  try {
+    const result = formatObjectValue(value, depth, context)
+    if (
+      result.subType === undefined ||
+      result.subType === 'array' ||
+      result.subType === 'map' ||
+      result.subType === 'set'
+    ) {
+      expandedDepth = depth
+      if (depth > 0) {
+        changes.push([value, previousDepth])
+      }
+    }
+    return result
+  } catch {
+    // 原生指针等对象可能无法读取；丢弃子树时同步撤销其引用记录。
+    while (changes.length > checkpoint) {
+      const [object, previousDepth] = changes.pop()!
+      if (previousDepth === undefined) {
+        depths.delete(object)
+      } else {
+        depths.set(object, previousDepth)
+      }
+    }
+    return { type: 'object', value: { properties: [] } }
+  } finally {
+    if (expandedDepth === undefined) {
+      depths.delete(value)
+    } else {
+      depths.set(value, expandedDepth)
+    }
+    // 顶层参数已完成，后续参数回退时不再需要这些历史记录。
+    if (depth === 0) {
+      changes.length = 0
+    }
+  }
+}
+
+function formatObjectValue(
+  value: object,
+  depth: number,
+  context: FormatContext
+): NormalizeResult {
+  if (!context.isHarmony) {
     if (isComponentPublicInstance(value)) {
-      return formatComponentPublicInstance(value, depth, isHarmony)
+      return formatComponentPublicInstance(value, depth, context)
     }
 
     if (isComponentInternalInstance(value)) {
-      return formatComponentInternalInstance(value, depth, isHarmony)
+      return formatComponentInternalInstance(value, depth, context)
     }
 
     if (isUniElement(value)) {
-      return formatUniElement(value, depth, isHarmony)
+      return formatUniElement(value, depth, context)
     }
 
     if (isCSSStyleDeclaration(value)) {
-      return formatCSSStyleDeclaration(value, depth, isHarmony)
+      return formatCSSStyleDeclaration(value, depth, context)
     }
   }
 
@@ -246,7 +304,7 @@ function formatObject(
       value: {
         properties: value.map(
           (v: any | null, i: number): NormalizeResult =>
-            formatArrayElement(v, i, depth + 1, isHarmony)
+            formatArrayElement(v, i, depth + 1, context)
         ),
       },
     } as ArrayResult
@@ -260,7 +318,7 @@ function formatObject(
       value: {
         entries: Array.from(value).map(
           (v: any | null): SetResultEntry =>
-            formatSetEntry(v, depth + 1, isHarmony)
+            formatSetEntry(v, depth + 1, context)
         ),
       },
     } as SetResult
@@ -274,7 +332,7 @@ function formatObject(
       value: {
         entries: Array.from(value.entries()).map(
           (v: Array<any | null>): MapResultEntry =>
-            formatMapEntry(v, depth + 1, isHarmony)
+            formatMapEntry(v, depth + 1, context)
         ),
       },
     } as MapResult
@@ -314,7 +372,7 @@ function formatObject(
     }
   }
   let className: string | undefined = undefined
-  if (!isHarmony) {
+  if (!context.isHarmony) {
     const constructor = value.constructor
     if (constructor) {
       // @ts-expect-error
@@ -336,7 +394,7 @@ function formatObject(
     value: {
       properties: entries.map(
         (entry: [string, any | null]): NormalizeResult =>
-          formatObjectProperty(entry[0], entry[1], depth + 1, isHarmony)
+          formatObjectProperty(entry[0], entry[1], depth + 1, context)
       ),
     },
   } as ObjectResult
@@ -361,7 +419,7 @@ function isComponentInternalInstance(
 function formatComponentPublicInstance(
   value: ComponentPublicInstance,
   depth: number,
-  isHarmony: boolean
+  context: FormatContext
 ) {
   return {
     type: 'object',
@@ -369,7 +427,7 @@ function formatComponentPublicInstance(
     value: {
       properties: Object.entries(value.$.type).map(
         ([name, value]): NormalizeResult =>
-          formatObjectProperty(name, value, depth + 1, isHarmony)
+          formatObjectProperty(name, value, depth + 1, context)
       ),
     },
   }
@@ -378,7 +436,7 @@ function formatComponentPublicInstance(
 function formatComponentInternalInstance(
   value: ComponentInternalInstance,
   depth: number,
-  isHarmony: boolean
+  context: FormatContext
 ) {
   return {
     type: 'object',
@@ -386,7 +444,7 @@ function formatComponentInternalInstance(
     value: {
       properties: Object.entries(value.type).map(
         ([name, value]): NormalizeResult =>
-          formatObjectProperty(name, value, depth + 1, isHarmony)
+          formatObjectProperty(name, value, depth + 1, context)
       ),
     },
   }
@@ -396,7 +454,11 @@ function isUniElement(value: any): boolean {
   return value.style && value.tagName != null && value.nodeName != null
 }
 
-function formatUniElement(value: object, depth: number, isHarmony: boolean) {
+function formatUniElement(
+  value: object,
+  depth: number,
+  context: FormatContext
+) {
   return {
     type: 'object',
     // 非 x 没有 UniElement 的概念
@@ -416,7 +478,7 @@ function formatUniElement(value: object, depth: number, isHarmony: boolean) {
         )
         .map(
           ([name, value]): NormalizeResult =>
-            formatObjectProperty(name, value, depth + 1, isHarmony)
+            formatObjectProperty(name, value, depth + 1, context)
         ),
     },
   }
@@ -435,13 +497,13 @@ function isCSSStyleDeclaration(
 function formatCSSStyleDeclaration(
   style: CSSStyleDeclaration & { $styles: Record<string, string | null> },
   depth: number,
-  isHarmony: boolean
+  context: FormatContext
 ) {
   return {
     type: 'object',
     value: {
       properties: Object.entries(style.$styles).map(([name, value]) =>
-        formatObjectProperty(name, value, depth + 1, isHarmony)
+        formatObjectProperty(name, value, depth + 1, context)
       ),
     },
   }
@@ -451,9 +513,9 @@ function formatObjectProperty(
   name: string,
   value: any | null,
   depth: number,
-  isHarmony: boolean
+  context: FormatContext
 ) {
-  const result = formatArg(value, depth, isHarmony)
+  const result = formatArg(value, depth, context)
   result.name = name
   return result
 }
@@ -462,9 +524,9 @@ function formatArrayElement(
   value: any | null,
   index: number,
   depth: number,
-  isHarmony: boolean
+  context: FormatContext
 ) {
-  const result = formatArg(value, depth, isHarmony)
+  const result = formatArg(value, depth, context)
   result.name = `${index}`
   return result
 }
@@ -472,20 +534,20 @@ function formatArrayElement(
 function formatSetEntry(
   value: any | null,
   depth: number,
-  isHarmony: boolean
+  context: FormatContext
 ): SetResultEntry {
   return {
-    value: formatArg(value, depth, isHarmony),
+    value: formatArg(value, depth, context),
   }
 }
 
 function formatMapEntry(
   value: Array<any | null>,
   depth: number,
-  isHarmony: boolean
+  context: FormatContext
 ): MapResultEntry {
   return {
-    key: formatArg(value[0], depth, isHarmony),
-    value: formatArg(value[1], depth, isHarmony),
+    key: formatArg(value[0], depth, context),
+    value: formatArg(value[1], depth, context),
   }
 }
