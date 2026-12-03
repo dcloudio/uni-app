@@ -99,10 +99,7 @@ export function useI18n() {
           navigator.language) as BuiltInLocale
       }
     } else if (__PLATFORM__ === 'app') {
-      if (__X__) {
-        const { appLanguage, language } = uni.getAppBaseInfo()
-        locale = (appLanguage || language) as BuiltInLocale
-      } else if (typeof getApp === 'function') {
+      if (typeof getApp === 'function') {
         locale = weex.requireModule('plus').getLanguage() as BuiltInLocale
       } else {
         locale = (
