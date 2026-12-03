@@ -1,4 +1,4 @@
-import { getGlobal, UTS as UTS$1, UTSJSONObject, UTSValueIterable, UniError as UniError$1, getUniElementPage, initVaporDataset, once, UNI_STORAGE_LOCALE, I18N_JSON_DELIMITERS, Emitter, passive, resolveComponentInstance, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, removeLeadingSlash, ON_SHOW, ON_HIDE, ON_RESIZE, ON_APP_ENTER_FOREGROUND, ON_APP_ENTER_BACKGROUND, ON_PAGE_SCROLL, ON_REACH_BOTTOM, EventChannel, LINEFEED, parseQuery, NAVBAR_HEIGHT, ON_ERROR, callOptions, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, getLen, getCustomDataset, createUniDOMStringMap, parseUrl, decodedQuery, stringifyQuery as stringifyQuery$1, ON_THEME_CHANGE, ON_REACH_BOTTOM_DISTANCE, normalizeTitleColor, setUniElementPage, ON_UNLOAD, SCHEME_RE, DATA_RE, addFont, ON_NAVIGATION_BAR_CHANGE, RESPONSIVE_MIN_WIDTH, debounce, WEB_INVOKE_APPSERVICE, ON_WEB_INVOKE_APP_SERVICE, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_PULL_DOWN_REFRESH, PRIMARY_COLOR, ON_LOAD, ON_READY, isUniLifecycleHook, invokeCreateErrorHandler, invokeCreateVueAppHook, ON_HOST_THEME_CHANGE, OFF_HOST_THEME_CHANGE, OFF_THEME_CHANGE, updateElementStyle, onCreateVueApp } from "@dcloudio/uni-shared";
+import { getGlobal, UTS as UTS$1, UTSJSONObject, UTSValueIterable, UniError as UniError$1, getUniElementPage, initVaporDataset, once, UNI_STORAGE_LOCALE, I18N_JSON_DELIMITERS, Emitter, passive, resolveComponentInstance, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, removeLeadingSlash, ON_SHOW, ON_HIDE, ON_RESIZE, ON_APP_ENTER_FOREGROUND, ON_APP_ENTER_BACKGROUND, ON_PAGE_SCROLL, ON_REACH_BOTTOM, EventChannel, LINEFEED, parseQuery, NAVBAR_HEIGHT, ON_ERROR, callOptions, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, getLen, getCustomDataset, createUniDOMStringMap, parseUrl, decodedQuery, stringifyQuery as stringifyQuery$1, ON_THEME_CHANGE, ON_REACH_BOTTOM_DISTANCE, normalizeTitleColor, setUniElementPage, ON_UNLOAD, SCHEME_RE, DATA_RE, addFont, ON_NAVIGATION_BAR_CHANGE, RESPONSIVE_MIN_WIDTH, createUniAppMethodWarningProxy, debounce, WEB_INVOKE_APPSERVICE, ON_WEB_INVOKE_APP_SERVICE, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_PULL_DOWN_REFRESH, PRIMARY_COLOR, ON_LOAD, ON_READY, isUniLifecycleHook, invokeCreateErrorHandler, invokeCreateVueAppHook, ON_HOST_THEME_CHANGE, OFF_HOST_THEME_CHANGE, OFF_THEME_CHANGE, updateElementStyle, onCreateVueApp } from "@dcloudio/uni-shared";
 import { UTS as UTS2, UTSJSONObject as UTSJSONObject2, UTSValueIterable as UTSValueIterable2, UniError as UniError2, onCreateVueApp as onCreateVueApp2 } from "@dcloudio/uni-shared";
 import * as Vue from "vue";
 import { defineVaporComponent, createPlainElement, initUniElement, template, withModifiers, setAttr, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, Fragment, EffectScope, createTemplateRefSetter, child, applyVShow, txt, renderEffect, setDynamicProps, setInsertionState, createIf, on as on$1, setBlockKey, setValue as setValue$1, setProp, setStyle, onActivated, next, setClassName, shallowRef, watchEffect, provide, injectHook, isReactive, onBeforeDeactivate, markRaw, onScopeDispose, querySelectorInComponent, querySelectorAllInComponent, createFor, setClass, extend as extend$1, VaporKeepAlive, unref, createDynamicComponent, setText, toDisplayString, initUniPageHooks, onBeforeActivate, createComponent as createComponent$1, setHtml, onUnmounted, toRaw, createKeyedFragment, createTextNode, remove as remove$1, effectScope, insert, syncSelectValue, onDeactivated, initUniElementType, setHover, withComponentId, createComponentWithFallback, createSlot, setStaticTemplateRef, useAttrs as useAttrs$1, useSlots, normalizeUniText, getBlockFirstNode, isInSSRComponentSetup, queuePostFlushCb, logError, setUniPageHooksInitializer, setRealPathResolver, setNativeEventNormalizer, createVaporApp, VaporTransition, nthChild, setTextMaxLines, withImageEventDetail, setImageMode, setImageSrc } from "vue";
@@ -10980,7 +10980,8 @@ let $uniApp;
       return null;
     }
   }
-  $uniApp = new UniAppImpl();
+  const uniApp = new UniAppImpl();
+  $uniApp = process.env.NODE_ENV !== "production" ? createUniAppMethodWarningProxy(uniApp) : uniApp;
 }
 function getApp$1() {
   {
@@ -16638,15 +16639,8 @@ const _sfc_main$u = /* @__PURE__ */ defineVaporComponent({
     const item = {
       size: -1,
       updateItemOffset(x, y) {
-        var _a;
-        const style = (_a = element.value) == null ? void 0 : _a.style;
-        if (!style)
-          return;
-        if (typeof style.translate === "string") {
-          style.translate = `${x}px ${y}px`;
-        } else {
-          style.transform = `translate(${x}px, ${y}px)`;
-        }
+        if (element.value)
+          element.value.style.translate = `${x}px ${y}px`;
       },
       updateItemCrossAxisSize(width) {
         if (element.value)
@@ -16970,15 +16964,8 @@ const _sfc_main$r = /* @__PURE__ */ defineVaporComponent({
     const item = {
       size: -1,
       updateItemOffset(offset) {
-        var _a;
-        const style = (_a = element.value) == null ? void 0 : _a.style;
-        if (!style)
-          return;
-        if (typeof style.translate === "string") {
-          style.translate = `0 ${offset}px`;
-        } else {
-          style.transform = `translateY(${offset}px)`;
-        }
+        if (element.value)
+          element.value.style.translate = `0 ${offset}px`;
       }
     };
     const recycleHooks = /* @__PURE__ */ new Map([
@@ -17112,17 +17099,6 @@ class RecycleListItemDataStore {
     }
     return [start, low - start];
   }
-}
-function getObservedBorderBoxHeight(entry) {
-  var _a, _b;
-  const blockSize = (_b = (_a = entry.borderBoxSize) == null ? void 0 : _a[0]) == null ? void 0 : _b.blockSize;
-  if (blockSize !== void 0)
-    return blockSize;
-  const { height } = entry.contentRect;
-  if (height === 0 && entry.target.getClientRects().length === 0)
-    return 0;
-  const style = getComputedStyle(entry.target);
-  return height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
 }
 const t0$q = template("<div uni-view></div>");
 const t1$f = template('<div uni-view style="position: relative; overflow: visible; overflow-anchor: none"><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
@@ -17445,7 +17421,7 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
           }
           size = height;
         } else if (entry.target === headerElement.value)
-          headerSize = getObservedBorderBoxHeight(entry);
+          headerSize = entry.borderBoxSize[0].blockSize;
       }
       queueLayout();
     });
@@ -19461,7 +19437,6 @@ const _sfc_main$j = /* @__PURE__ */ defineVaporComponent({
   },
   __name: "picker-view",
   props: {
-    modelValue: { type: Array },
     indicatorStyle: { default: "", type: String },
     indicatorClass: { default: "", type: null },
     maskClass: { default: "", type: null },
@@ -19470,7 +19445,7 @@ const _sfc_main$j = /* @__PURE__ */ defineVaporComponent({
     name: { default: "", type: String },
     value: { default: () => [], type: Array }
   },
-  emits: ["update:modelValue", "update:value", "change"],
+  emits: ["change"],
   setup(__props, { emit: __emit }) {
     const props2 = __props;
     class UniPickerViewChangeEvent extends UniCustomEvent$1 {
@@ -19508,13 +19483,12 @@ const _sfc_main$j = /* @__PURE__ */ defineVaporComponent({
       setTimeout(() => {
         for (let i = 0; i < columns.length; i++) {
           const api2 = columns[i];
-          const index2 = innerValue.value[i] ?? 0;
+          const index2 = indexes[i];
           api2.setScrollTop(index2);
         }
       }, 30);
     }
-    const valueProp = computed(() => props2.modelValue ?? props2.value);
-    watch(valueProp, (newValue) => {
+    watch(() => props2.value, (newValue) => {
       syncFromProp(normalizeValue2(newValue));
     }, { deep: true });
     watch(itemHeight, () => {
@@ -19536,30 +19510,11 @@ const _sfc_main$j = /* @__PURE__ */ defineVaporComponent({
         columns.splice(i, 1);
       }
     }
-    function syncControlledValue() {
-      const value = props2.modelValue;
-      if (value == null)
-        return;
-      const indexes = normalizeValue2(value);
-      if (!sameArrayValues(innerValue.value, indexes))
-        syncFromProp(indexes);
-    }
-    function emitModelValue(indexes) {
-      const controlled = props2.modelValue != null;
-      emit2("update:modelValue", indexes.slice());
-      emit2("update:value", indexes.slice());
-      if (controlled)
-        nextTick(syncControlledValue);
-    }
-    async function onColumnIndexChange(col, index2) {
+    function onColumnIndexChange(col, index2) {
       const curr = innerValue.value.slice();
       if (curr[col] !== index2) {
         curr[col] = index2;
         innerValue.value = curr;
-        const controlled = props2.modelValue != null;
-        emitModelValue(curr);
-        if (controlled)
-          await nextTick();
         emit2("change", new UniPickerViewChangeEvent(curr));
       }
     }
@@ -19577,17 +19532,13 @@ const _sfc_main$j = /* @__PURE__ */ defineVaporComponent({
     });
     const formCtx = inject(FORM_KEY, null);
     onMounted(() => {
-      const initialValue = valueProp.value.slice();
+      const initialValue = props2.value;
       if (formCtx && props2.name) {
         formCtx.registerField({
           name: props2.name,
           getValue: () => innerValue.value,
           reset: () => {
-            const indexes = normalizeValue2(initialValue);
-            const changed = !sameArrayValues(innerValue.value, indexes) || !sameArrayValues(valueProp.value, initialValue);
-            syncFromProp(indexes);
-            if (changed)
-              emitModelValue(initialValue);
+            syncFromProp(normalizeValue2(initialValue));
           }
         });
       }
@@ -19595,8 +19546,6 @@ const _sfc_main$j = /* @__PURE__ */ defineVaporComponent({
       syncFromProp(normalizeValue2(initialValue));
     });
     onUnmounted(() => {
-      if (formCtx && props2.name)
-        formCtx.unregisterField(props2.name);
       columns.splice(0, columns.length);
     });
     const n0 = t0$j();
@@ -20916,7 +20865,7 @@ const _sfc_main$d = /* @__PURE__ */ defineVaporComponent({
     const { section, updateHeaderSize } = inject("__uni_recycle_section");
     const observer = new UniResizeObserver((entries2) => {
       if (element.value && element.value.isConnected) {
-        updateHeaderSize(getObservedBorderBoxHeight(entries2[entries2.length - 1]));
+        updateHeaderSize(entries2[entries2.length - 1].borderBoxSize[0].blockSize);
       }
     });
     onMounted(() => {
@@ -22372,7 +22321,6 @@ const _sfc_main$9 = /* @__PURE__ */ defineVaporComponent({
   },
   __name: "switch",
   props: {
-    modelValue: { type: Boolean, default: void 0 },
     color: { default: "", type: String },
     disabled: { type: Boolean, default: false },
     checked: { type: Boolean, default: false },
@@ -22381,7 +22329,7 @@ const _sfc_main$9 = /* @__PURE__ */ defineVaporComponent({
     thumbActiveClass: { default: "", type: null },
     switchActiveClass: { default: "", type: null }
   },
-  emits: ["update:modelValue", "update:checked", "change"],
+  emits: ["change"],
   setup(__props, { expose: __expose, emit: __emit }) {
     var _a;
     const props2 = __props;
@@ -22400,8 +22348,7 @@ const _sfc_main$9 = /* @__PURE__ */ defineVaporComponent({
     const formCtx = inject(FORM_KEY, null);
     const labelCtx = inject(LABEL_KEY, null);
     let unregisterLabelTarget = null;
-    const localChecked = ref(props2.checked);
-    const isChecked = computed(() => props2.modelValue ?? localChecked.value);
+    const isChecked = ref(props2.checked);
     const activeStyle = computed(() => {
       if (isChecked.value && props2.color) {
         return { "background-color": props2.color };
@@ -22411,22 +22358,13 @@ const _sfc_main$9 = /* @__PURE__ */ defineVaporComponent({
     const initialChecked = ref(false);
     const enableTransition = ref(false);
     const setChecked = (checked) => {
-      if (isChecked.value === checked)
-        return;
-      if (props2.modelValue == null)
-        localChecked.value = checked;
-      emit2("update:modelValue", checked);
-      emit2("update:checked", checked);
+      isChecked.value = checked;
     };
-    watch(() => props2.modelValue, (value, previous) => {
-      if (value == null && previous != null)
-        localChecked.value = previous;
-    }, { flush: "sync" });
     watch(() => props2.checked, (value) => {
-      localChecked.value = value;
+      setChecked(value);
     });
     onMounted(() => {
-      initialChecked.value = isChecked.value;
+      initialChecked.value = props2.checked;
       if (formCtx && props2.name) {
         formCtx.registerField({
           name: props2.name,
@@ -22464,16 +22402,12 @@ const _sfc_main$9 = /* @__PURE__ */ defineVaporComponent({
       unregisterLabelTarget == null ? void 0 : unregisterLabelTarget();
       unregisterLabelTarget = null;
     });
-    const handleTap = async () => {
+    const handleTap = () => {
       if (props2.disabled) {
         return;
       }
-      const controlled = props2.modelValue != null;
-      const checked = !isChecked.value;
-      setChecked(checked);
-      if (controlled)
-        await nextTick();
-      emit2("change", new UniSwitchChangeEvent(checked));
+      setChecked(!isChecked.value);
+      emit2("change", new UniSwitchChangeEvent(isChecked.value));
     };
     __expose({
       getSwitchChecked: () => {

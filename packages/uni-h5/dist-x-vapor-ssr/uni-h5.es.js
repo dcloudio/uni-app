@@ -1,4 +1,4 @@
-import { getGlobal, UTS as UTS$1, UTSJSONObject, UTSValueIterable, UniError as UniError$1, getUniElementPage, once, getEnvLocale, I18N_JSON_DELIMITERS, Emitter, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, normalizeTarget, passive, LINEFEED, parseQuery, NAVBAR_HEIGHT, ON_THEME_CHANGE, removeLeadingSlash, ON_REACH_BOTTOM_DISTANCE, normalizeTitleColor, SCHEME_RE, DATA_RE, addFont, ON_NAVIGATION_BAR_CHANGE, decodedQuery, UNI_SSR_TITLE, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, PRIMARY_COLOR, debounce, ON_LOAD, ON_READY, ON_UNLOAD, ON_RESIZE, ON_WEB_INVOKE_APP_SERVICE, callOptions, ON_ERROR, UniLifecycleHooks, invokeCreateErrorHandler, invokeCreateVueAppHook } from "@dcloudio/uni-shared";
+import { getGlobal, UTS as UTS$1, UTSJSONObject, UTSValueIterable, UniError as UniError$1, getUniElementPage, once, getEnvLocale, I18N_JSON_DELIMITERS, Emitter, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, normalizeTarget, passive, LINEFEED, parseQuery, NAVBAR_HEIGHT, ON_THEME_CHANGE, removeLeadingSlash, ON_REACH_BOTTOM_DISTANCE, normalizeTitleColor, SCHEME_RE, DATA_RE, addFont, ON_NAVIGATION_BAR_CHANGE, createUniAppMethodWarningProxy, decodedQuery, UNI_SSR_TITLE, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, PRIMARY_COLOR, debounce, ON_LOAD, ON_READY, ON_UNLOAD, ON_RESIZE, ON_WEB_INVOKE_APP_SERVICE, callOptions, ON_ERROR, UniLifecycleHooks, invokeCreateErrorHandler, invokeCreateVueAppHook } from "@dcloudio/uni-shared";
 import { UTS as UTS2, UTSJSONObject as UTSJSONObject2, UTSValueIterable as UTSValueIterable2, UniError as UniError2 } from "@dcloudio/uni-shared";
 import { defineVaporComponent, createPlainElement, openBlock, createBlock, initUniElement, setAttr, template, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, isVNode, createElementBlock, Fragment, createElementVNode, Comment, Text, cloneVNode, renderList, createVNode, defineComponent as defineComponent$2, withDirectives, mergeProps, vShow, onActivated, shallowRef, watchEffect, provide, isReactive, onBeforeDeactivate, createFor, createCommentVNode, unref, VaporKeepAlive, createDynamicComponent, useSSRContext, ssrContextKey, markRaw, onUnmounted, toRaw, createKeyedFragment, createTextNode, renderEffect, setText, remove, setDynamicProps, effectScope, insert, syncSelectValue, onDeactivated, useAttrs as useAttrs$1, useSlots, withCtx, renderSlot, isInSSRComponentSetup, injectHook, toDisplayString, queuePostFlushCb, logError } from "vue";
 import { capitalize, camelize, isArray, isString, extend, isFunction, hyphenate, hasOwn, isPlainObject, isObject, toRawType, makeMap as makeMap$1, isPromise, EMPTY_OBJ, Namespaces } from "@vue/shared";
@@ -4099,7 +4099,8 @@ let $uniApp;
       return null;
     }
   }
-  $uniApp = new UniAppImpl();
+  const uniApp = new UniAppImpl();
+  $uniApp = process.env.NODE_ENV !== "production" ? createUniAppMethodWarningProxy(uniApp) : uniApp;
 }
 function getApp$1() {
   {
@@ -8930,15 +8931,8 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent$2({
     const item = {
       size: -1,
       updateItemOffset(x, y) {
-        var _a;
-        const style = (_a = element.value) == null ? void 0 : _a.style;
-        if (!style)
-          return;
-        if (typeof style.translate === "string") {
-          style.translate = `${x}px ${y}px`;
-        } else {
-          style.transform = `translate(${x}px, ${y}px)`;
-        }
+        if (element.value)
+          element.value.style.translate = `${x}px ${y}px`;
       },
       updateItemCrossAxisSize(width) {
         if (element.value)
@@ -9236,15 +9230,8 @@ const _sfc_main$j = /* @__PURE__ */ defineComponent$2({
     const item = {
       size: -1,
       updateItemOffset(offset) {
-        var _a;
-        const style = (_a = element.value) == null ? void 0 : _a.style;
-        if (!style)
-          return;
-        if (typeof style.translate === "string") {
-          style.translate = `0 ${offset}px`;
-        } else {
-          style.transform = `translateY(${offset}px)`;
-        }
+        if (element.value)
+          element.value.style.translate = `0 ${offset}px`;
       }
     };
     const recycleHooks = /* @__PURE__ */ new Map([
@@ -9389,17 +9376,6 @@ class RecycleListItemDataStore {
     }
     return [start, low - start];
   }
-}
-function getObservedBorderBoxHeight(entry) {
-  var _a, _b;
-  const blockSize = (_b = (_a = entry.borderBoxSize) == null ? void 0 : _a[0]) == null ? void 0 : _b.blockSize;
-  if (blockSize !== void 0)
-    return blockSize;
-  const { height } = entry.contentRect;
-  if (height === 0 && entry.target.getClientRects().length === 0)
-    return 0;
-  const style = getComputedStyle(entry.target);
-  return height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
 }
 const cachedSizeMultiplier = 4;
 const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
@@ -9721,7 +9697,7 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
           }
           size = height;
         } else if (entry.target === headerElement.value)
-          headerSize = getObservedBorderBoxHeight(entry);
+          headerSize = entry.borderBoxSize[0].blockSize;
       }
       queueLayout();
     });
@@ -11641,7 +11617,6 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent$2({
   __name: "picker-view",
   __ssrInlineRender: true,
   props: {
-    modelValue: { type: Array },
     indicatorStyle: { default: "", type: String },
     indicatorClass: { default: "", type: null },
     maskClass: { default: "", type: null },
@@ -11650,7 +11625,7 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent$2({
     name: { default: "", type: String },
     value: { default: () => [], type: Array }
   },
-  emits: ["update:modelValue", "update:value", "change"],
+  emits: ["change"],
   __vapor: true,
   setup(__props, { emit: __emit }) {
     const props2 = __props;
@@ -11689,13 +11664,12 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent$2({
       setTimeout(() => {
         for (let i = 0; i < columns.length; i++) {
           const api2 = columns[i];
-          const index2 = innerValue.value[i] ?? 0;
+          const index2 = indexes[i];
           api2.setScrollTop(index2);
         }
       }, 30);
     }
-    const valueProp = computed(() => props2.modelValue ?? props2.value);
-    watch(valueProp, (newValue) => {
+    watch(() => props2.value, (newValue) => {
       syncFromProp(normalizeValue2(newValue));
     }, { deep: true });
     watch(itemHeight, () => {
@@ -11717,30 +11691,11 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent$2({
         columns.splice(i, 1);
       }
     }
-    function syncControlledValue() {
-      const value = props2.modelValue;
-      if (value == null)
-        return;
-      const indexes = normalizeValue2(value);
-      if (!sameArrayValues(innerValue.value, indexes))
-        syncFromProp(indexes);
-    }
-    function emitModelValue(indexes) {
-      const controlled = props2.modelValue != null;
-      emit2("update:modelValue", indexes.slice());
-      emit2("update:value", indexes.slice());
-      if (controlled)
-        nextTick(syncControlledValue);
-    }
-    async function onColumnIndexChange(col, index2) {
+    function onColumnIndexChange(col, index2) {
       const curr = innerValue.value.slice();
       if (curr[col] !== index2) {
         curr[col] = index2;
         innerValue.value = curr;
-        const controlled = props2.modelValue != null;
-        emitModelValue(curr);
-        if (controlled)
-          await nextTick();
         emit2("change", new UniPickerViewChangeEvent(curr));
       }
     }
@@ -11758,17 +11713,13 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent$2({
     });
     const formCtx = inject(FORM_KEY, null);
     onMounted(() => {
-      const initialValue = valueProp.value.slice();
+      const initialValue = props2.value;
       if (formCtx && props2.name) {
         formCtx.registerField({
           name: props2.name,
           getValue: () => innerValue.value,
           reset: () => {
-            const indexes = normalizeValue2(initialValue);
-            const changed = !sameArrayValues(innerValue.value, indexes) || !sameArrayValues(valueProp.value, initialValue);
-            syncFromProp(indexes);
-            if (changed)
-              emitModelValue(initialValue);
+            syncFromProp(normalizeValue2(initialValue));
           }
         });
       }
@@ -11776,8 +11727,6 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent$2({
       syncFromProp(normalizeValue2(initialValue));
     });
     onUnmounted(() => {
-      if (formCtx && props2.name)
-        formCtx.unregisterField(props2.name);
       columns.splice(0, columns.length);
     });
     return (_ctx, _push, _parent, _attrs) => {
@@ -12823,7 +12772,7 @@ const _sfc_main$5 = /* @__PURE__ */ defineComponent$2({
     const { section, updateHeaderSize } = inject("__uni_recycle_section");
     const observer = new UniResizeObserver((entries2) => {
       if (element.value && element.value.isConnected) {
-        updateHeaderSize(getObservedBorderBoxHeight(entries2[entries2.length - 1]));
+        updateHeaderSize(entries2[entries2.length - 1].borderBoxSize[0].blockSize);
       }
     });
     onMounted(() => {
@@ -13971,7 +13920,6 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent$2({
   __name: "switch",
   __ssrInlineRender: true,
   props: {
-    modelValue: { type: Boolean, default: void 0 },
     color: { default: "", type: String },
     disabled: { type: Boolean, default: false },
     checked: { type: Boolean, default: false },
@@ -13980,7 +13928,7 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent$2({
     thumbActiveClass: { default: "", type: null },
     switchActiveClass: { default: "", type: null }
   },
-  emits: ["update:modelValue", "update:checked", "change"],
+  emits: ["change"],
   __vapor: true,
   setup(__props, { expose: __expose, emit: __emit }) {
     var _a;
@@ -13988,12 +13936,10 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent$2({
     const attrs = useAttrs$1();
     const id = attrs.id;
     const proxy = (_a = getCurrentInstance()) == null ? void 0 : _a.proxy;
-    const emit2 = __emit;
     const formCtx = inject(FORM_KEY, null);
     const labelCtx = inject(LABEL_KEY, null);
     let unregisterLabelTarget = null;
-    const localChecked = ref(props2.checked);
-    const isChecked = computed(() => props2.modelValue ?? localChecked.value);
+    const isChecked = ref(props2.checked);
     const activeStyle = computed(() => {
       if (isChecked.value && props2.color) {
         return { "background-color": props2.color };
@@ -14003,22 +13949,13 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent$2({
     const initialChecked = ref(false);
     const enableTransition = ref(false);
     const setChecked = (checked) => {
-      if (isChecked.value === checked)
-        return;
-      if (props2.modelValue == null)
-        localChecked.value = checked;
-      emit2("update:modelValue", checked);
-      emit2("update:checked", checked);
+      isChecked.value = checked;
     };
-    watch(() => props2.modelValue, (value, previous) => {
-      if (value == null && previous != null)
-        localChecked.value = previous;
-    }, { flush: "sync" });
     watch(() => props2.checked, (value) => {
-      localChecked.value = value;
+      setChecked(value);
     });
     onMounted(() => {
-      initialChecked.value = isChecked.value;
+      initialChecked.value = props2.checked;
       if (formCtx && props2.name) {
         formCtx.registerField({
           name: props2.name,

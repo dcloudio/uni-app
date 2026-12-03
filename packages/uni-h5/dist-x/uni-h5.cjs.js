@@ -2951,7 +2951,8 @@ let $uniApp;
       return null;
     }
   }
-  $uniApp = new UniAppImpl();
+  const uniApp = new UniAppImpl();
+  $uniApp = process.env.NODE_ENV !== "production" ? uniShared.createUniAppMethodWarningProxy(uniApp) : uniApp;
 }
 function getApp$1() {
   {

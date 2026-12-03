@@ -142,6 +142,10 @@ export declare function createIsCustomElement(tags?: string[]): (tag: string) =>
 
 export declare function createRpx2Unit(unit: string, unitRatio: number, unitPrecision: number): (val: string) => string;
 
+export declare function createUniAppMethodWarningProxy<T extends {
+    vm?: object | null;
+}>(app: T): T;
+
 export declare function createUniDOMStringMap(source?: UniDOMStringMapSource, options?: UniDOMStringMapOptions): UniDOMStringMap;
 
 export declare function createUniEvent(evt: Record<string, any>): UniEvent;
