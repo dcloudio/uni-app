@@ -22,11 +22,11 @@
 
 ### OnCompassChangeCallbackResult 的属性值 @oncompasschangecallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| direction | number | 是 | 面对的方向度数 |
-| accuracy | number \| string | 否 | 精度 |
-| errMsg | string | 否 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| direction | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; iOS(VDOM) UTS 插件: x; HarmonyOS: 5.08 | 面对的方向度数 |
+| accuracy | number \| string | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; iOS(VDOM) UTS 插件: x; HarmonyOS: 5.08 | 精度 |
+| errMsg | string | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; iOS(VDOM) UTS 插件: x; HarmonyOS: 5.08 | 错误信息 |
 
 
 
@@ -58,11 +58,11 @@
 
 ### OnCompassChangeCallbackResult 的属性值 @oncompasschangecallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| direction | number | 是 | 面对的方向度数 |
-| accuracy | number \| string | 否 | 精度 |
-| errMsg | string | 否 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| direction | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; iOS(VDOM) UTS 插件: x; HarmonyOS: 5.08 | 面对的方向度数 |
+| accuracy | number \| string | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; iOS(VDOM) UTS 插件: x; HarmonyOS: 5.08 | 精度 |
+| errMsg | string | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; iOS(VDOM) UTS 插件: x; HarmonyOS: 5.08 | 错误信息 |
 
 
 
@@ -96,27 +96,27 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5
 
 #### options 的属性描述
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| success | (res: [StartCompassSuccess](#startcompasssuccess-values)) => void | 否 | 开始监听罗盘数据调用成功的回调函数 |
-| fail | (res: [StartCompassFail](#startcompassfail-values)) => void | 否 | 开始监听罗盘数据调用失败的回调函数 |
-| complete | (res: [StartCompassSuccess](#startcompasssuccess-values) \| [StartCompassFail](#startcompassfail-values)) => void | 否 | 开始监听罗盘数据调用结束的回调函数（调用成功、失败都会执行） | 
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| success | (res: [StartCompassSuccess](#startcompasssuccess-values)) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 开始监听罗盘数据调用成功的回调函数 |
+| fail | (res: [StartCompassFail](#startcompassfail-values)) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 开始监听罗盘数据调用失败的回调函数 |
+| complete | (res: [StartCompassSuccess](#startcompasssuccess-values) \| [StartCompassFail](#startcompassfail-values)) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 开始监听罗盘数据调用结束的回调函数（调用成功、失败都会执行） | 
 
 #### StartCompassSuccess 的属性值 @startcompasssuccess-values 
 
-| 名称 | 类型 | 必备 |
-| :- | :- | :- |
-| errMsg | string | 否 |
+| 名称 | 类型 | 必备 | 兼容性 |
+| :- | :- | :- |  :-: |
+| errMsg | string | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 #### StartCompassFail 的属性值 @startcompassfail-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errCode | number | 是 |  |
-| errSubject | string | 是 | 统一错误主题（模块）名称 |
-| data | any | 否 | 错误信息中包含的数据 |
-| cause | [Error](/err-spec.md#unierror) | 否 | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 |  |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errCode | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |  |
+| errSubject | string | 是 |   | 统一错误主题（模块）名称 |
+| data | any | 否 |   | 错误信息中包含的数据 |
+| cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
+| errMsg | string | 是 |   |  |
 
 #### errCode 的属性描述
 
@@ -172,27 +172,27 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5
 
 #### options 的属性描述
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| success | (res: [StopCompassSuccess](#stopcompasssuccess-values)) => void | 否 | 停止监听罗盘数据调用成功的回调函数 |
-| fail | (res: [StopCompassFail](#stopcompassfail-values)) => void | 否 | 停止监听罗盘数据调用失败的回调函数 |
-| complete | (res: [StopCompassSuccess](#stopcompasssuccess-values) \| [StopCompassFail](#stopcompassfail-values)) => void | 否 | 停止监听罗盘数据调用结束的回调函数（调用成功、失败都会执行） | 
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| success | (res: [StopCompassSuccess](#stopcompasssuccess-values)) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 停止监听罗盘数据调用成功的回调函数 |
+| fail | (res: [StopCompassFail](#stopcompassfail-values)) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 停止监听罗盘数据调用失败的回调函数 |
+| complete | (res: [StopCompassSuccess](#stopcompasssuccess-values) \| [StopCompassFail](#stopcompassfail-values)) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 停止监听罗盘数据调用结束的回调函数（调用成功、失败都会执行） | 
 
 #### StopCompassSuccess 的属性值 @stopcompasssuccess-values 
 
-| 名称 | 类型 | 必备 |
-| :- | :- | :- |
-| errMsg | string | 否 |
+| 名称 | 类型 | 必备 | 兼容性 |
+| :- | :- | :- |  :-: |
+| errMsg | string | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 #### StopCompassFail 的属性值 @stopcompassfail-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errCode | number | 是 |  |
-| errSubject | string | 是 | 统一错误主题（模块）名称 |
-| data | any | 否 | 错误信息中包含的数据 |
-| cause | [Error](/err-spec.md#unierror) | 否 | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 |  |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errCode | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |  |
+| errSubject | string | 是 |   | 统一错误主题（模块）名称 |
+| data | any | 否 |   | 错误信息中包含的数据 |
+| cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
+| errMsg | string | 是 |   |  |
 
 #### errCode 的属性描述
 
@@ -543,7 +543,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5
 
 ### GeneralCallbackResult @generalcallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errMsg | string | 是 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
 

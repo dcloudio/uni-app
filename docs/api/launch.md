@@ -32,46 +32,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4
 | path | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 首次启动时的页面路径。返回值与App.onLaunch的回调参数一致<br/> |
 | appScheme | string | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.25; Android(Vapor): 5.25; iOS(VDOM): 4.25; iOS(Vapor): 5.25; HarmonyOS(VDOM): 4.81; HarmonyOS(Vapor): 5.25 | 首次启动时的Scheme。返回值与App.onLaunch的回调参数一致<br/> |
 | appLink | string | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS(VDOM): 4.25; iOS(Vapor): 5.25; HarmonyOS(VDOM): 4.81; HarmonyOS(Vapor): 5.25 | 首次启动时的appLink。返回值与App.onLaunch的回调参数一致<br/> |
-| query | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: √; iOS: √; HarmonyOS: 4.81 | 启动时的 query 参数<br/> |
-| apiCategory | string | 否 | 微信小程序: 4.41; 支付宝小程序: 5.25 | 需要基础库： `2.20.0`<br/><br/>API 类别<br/><br/>可选值：<br/>- 'default': 默认类别;<br/>- 'nativeFunctionalized': 原生功能化，视频号直播商品、商品橱窗等场景打开的小程序;<br/>- 'browseOnly': 仅浏览，朋友圈快照页等场景打开的小程序;<br/>- 'embedded': 内嵌，通过打开半屏小程序能力打开的小程序;<br/>- 'chatTool': 聊天工具，通过打开聊天工具能力打开的小程序;<br/> |
-| forwardMaterials | any | 否 | 微信小程序: 4.41 | 打开的文件信息数组，只有从聊天素材场景打开（scene为1173）才会携带该参数<br/> |
-| hostExtraData | **OnLaunchOptionsHostExtraData** | 否 | 微信小程序: 4.41 | 宿主传递的数据，第三方 app 中运行小程序时返回<br/> |
-| referrerInfo | **OnLaunchOptionsReferrerInfo** | 否 | 微信小程序: 4.41; 支付宝小程序: 5.25 | 来源信息。从另一个小程序、公众号或 App 进入小程序时返回。否则返回 `{}`。(参见后文注意)<br/> |
-| scene | number | 否 | 微信小程序: 4.41; 支付宝小程序: 5.25 | 启动小程序的<br/> |
-| chatType | number | 否 | 微信小程序: 4.41 | 从微信群聊/单聊打开小程序时，chatType 表示具体微信群聊/单聊类型<br/><br/>可选值：<br/>- 1: 微信联系人单聊;<br/>- 2: 企业微信联系人单聊;<br/>- 3: 普通微信群聊;<br/>- 4: 企业微信互通群聊;<br/> |
-| shareTicket | string | 否 | 微信小程序: 4.41 | shareTicket，详见<br/> | 
-
-##### apiCategory 的属性描述
-
-| 合法值 |
-| :- |
-| "default" |
-| "nativeFunctionalized" |
-| "browseOnly" |
-| "embedded" |
-| "chatTool" |
-
-##### hostExtraData 的属性描述
-
-| 名称 | 类型 | 必备 | 兼容性 | 描述 |
-| :- | :- | :- |  :-: | :- |
-| host_scene | string | 否 | 微信小程序: 4.41 | 宿主app对应的场景值<br/> |
-
-##### referrerInfo 的属性描述
-
-| 名称 | 类型 | 必备 | 兼容性 | 描述 |
-| :- | :- | :- |  :-: | :- |
-| appId | string | 否 | 微信小程序: 4.41; 支付宝小程序: 5.25 | 来源小程序、公众号或 App 的 appId<br/> |
-| extraData | IAnyObject | 否 | 微信小程序: 4.41; 支付宝小程序: 5.25 | 来源小程序传过来的数据，scene=1037或1038时支持<br/> |
-
-##### chatType 的属性描述
-
-| 合法值 |
-| :- |
-| 1 |
-| 2 |
-| 3 |
-| 4 |
+| query | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: √; iOS: √; HarmonyOS: 4.81 | 启动时的 query 参数<br/> | 
 
 
 - 如果应用通过scheme或applink（通用链接）启动，可以通过本API获取相应参数。配置scheme或applink需manifest.json中配置，或者在原生的AndroidManifest.xml、iOS的info.plist、鸿蒙的json5中配置，打包后生效。如开发直达页面功能，一般在应用的onShow生命周期监听。[详见](../collocation/app.md#onshow)
@@ -191,46 +152,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.25; iOS: 4
 | path | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61 | 本次启动时页面的路径<br/> |
 | appScheme | string | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.25; Android(Vapor): 5.25; iOS(VDOM): 4.25; iOS(Vapor): 5.25; HarmonyOS(VDOM): 4.81; HarmonyOS(Vapor): 5.25 | 本次启动时的Scheme。返回值与App.onShow的回调参数一致<br/> |
 | appLink | string | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS(VDOM): 4.25; iOS(Vapor): 5.25; HarmonyOS(VDOM): 4.81; HarmonyOS(Vapor): 5.25 | 本次启动时的appLink。返回值与App.onShow的回调参数一致<br/> |
-| query | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: √; iOS: √; HarmonyOS: 4.81 | 启动时的 query 参数<br/> |
-| apiCategory | string | 否 | 微信小程序: 4.41; 支付宝小程序: 5.25 | 需要基础库： `2.20.0`<br/><br/>API 类别<br/><br/>可选值：<br/>- 'default': 默认类别;<br/>- 'nativeFunctionalized': 原生功能化，视频号直播商品、商品橱窗等场景打开的小程序;<br/>- 'browseOnly': 仅浏览，朋友圈快照页等场景打开的小程序;<br/>- 'embedded': 内嵌，通过打开半屏小程序能力打开的小程序;<br/>- 'chatTool': 聊天工具，通过打开聊天工具能力打开的小程序;<br/> |
-| forwardMaterials | any | 否 | 微信小程序: 4.41 | 打开的文件信息数组，只有从聊天素材场景打开（scene为1173）才会携带该参数<br/> |
-| hostExtraData | **OnShowOptionsHostExtraData** | 否 | 微信小程序: 4.41 | 宿主传递的数据，第三方 app 中运行小程序时返回<br/> |
-| referrerInfo | **OnShowOptionsReferrerInfo** | 否 | 微信小程序: 4.41; 支付宝小程序: 5.25 | 来源信息。从另一个小程序、公众号或 App 进入小程序时返回。否则返回 `{}`。(参见后文注意)<br/> |
-| scene | number | 否 | 微信小程序: 4.41; 支付宝小程序: 5.25 | 启动小程序的<br/> |
-| chatType | number | 否 | 微信小程序: 4.41 | 从微信群聊/单聊打开小程序时，chatType 表示具体微信群聊/单聊类型<br/><br/>可选值：<br/>- 1: 微信联系人单聊;<br/>- 2: 企业微信联系人单聊;<br/>- 3: 普通微信群聊;<br/>- 4: 企业微信互通群聊;<br/> |
-| shareTicket | string | 否 | 微信小程序: 4.41 | shareTicket，详见<br/> | 
-
-##### apiCategory 的属性描述
-
-| 合法值 |
-| :- |
-| "default" |
-| "nativeFunctionalized" |
-| "browseOnly" |
-| "embedded" |
-| "chatTool" |
-
-##### hostExtraData 的属性描述
-
-| 名称 | 类型 | 必备 | 兼容性 | 描述 |
-| :- | :- | :- |  :-: | :- |
-| host_scene | string | 否 | 微信小程序: 4.41 | 宿主app对应的场景值<br/> |
-
-##### referrerInfo 的属性描述
-
-| 名称 | 类型 | 必备 | 兼容性 | 描述 |
-| :- | :- | :- |  :-: | :- |
-| appId | string | 否 | 微信小程序: 4.41; 支付宝小程序: 5.25 | 来源小程序、公众号或 App 的 appId<br/> |
-| extraData | IAnyObject | 否 | 微信小程序: 4.41; 支付宝小程序: 5.25 | 来源小程序传过来的数据，scene=1037或1038时支持<br/> |
-
-##### chatType 的属性描述
-
-| 合法值 |
-| :- |
-| 1 |
-| 2 |
-| 3 |
-| 4 |
+| query | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: √; iOS: √; HarmonyOS: 4.81 | 启动时的 query 参数<br/> | 
 
 
 - 如果应用通过scheme或applink（通用链接）启动或从后台激活到前台，可以通过本API获取相应参数。配置scheme或applink需在AndroidManifest.xml或info.plist中配置，打包后生效。如开发直达页面功能，一般在应用的onShow生命周期监听。[详见](../collocation/app.md#onshow)
@@ -294,7 +216,7 @@ defineExpose({
 
 ### GeneralCallbackResult @generalcallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errMsg | string | 是 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
 

@@ -512,7 +512,7 @@ Web: 4.31; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; Harmon
 
 
 
-#### exitFullscreen(options: ExitFullscreenOptions): void @exitfullscreen
+#### exitFullscreen(options?: ExitFullscreenOptions): void @exitfullscreen
 
 将当前在全屏模式下显示的元素退出全屏模式，恢复全屏之前的状态
 

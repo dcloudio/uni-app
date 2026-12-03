@@ -70,8 +70,9 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4
 | loop | boolean | 是 | false | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.41; HarmonyOS: 4.61 | 是否循环播放，默认 false |
 | obeyMuteSwitch | boolean | 是 |  | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: 5.0; HarmonyOS: x | 是否遵循系统静音开关，当此参数为 false 时，即使用户打开了静音开关，也能继续发出声音，默认值 true |
 | volume | number | 是 |  | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.41; HarmonyOS: 4.61 | 音量。范围 0~1。 |
-| playbackRate | number | 否 | 1.0 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.41; HarmonyOS: x | 播放的倍率。可取值： 0.5/0.8/1.0/1.25/1.5/2.0，默认值为1.0。（仅 App 支持） |
+| playbackRate | number | 否 | 1.0 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.41; HarmonyOS: x | 播放的倍率。可取值： 0.5/0.8/1.0/1.25/1.5/2.0，默认值为1.0。 |
 | cache | boolean | 是 |  | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.71; iOS: 4.71; HarmonyOS: x | 是否缓存线上音频资源，默认值为true，当设置false时，不会缓存资源到本地，直播地址需要主动设置为false |
+| referrerPolicy | string | 否 |  | 微信小程序: 4.41 | 需要基础库： `2.13.0`<br/><br/>`origin`: 发送完整的referrer; `no-referrer`: 不发送。格式固定为 `https://servicewechat.com/{appid}/{version}/page-frame.html`，其中 {appid} 为小程序的 appid，{version} 为小程序的版本号，版本号为 0 表示为开发版、体验版以及审核版本，版本号为 devtools 表示为开发者工具，其余为正式版本；<br/> |
 #### InnerAudioContext 的方法 @inneraudiocontext-values 
 
 #### pause(): void; @pause
@@ -119,7 +120,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4
 destroy
 销毁当前实例
 ##### destroy 兼容性 <Help /> 
-Web: 4.0; Android: 4.33; iOS: 4.41; HarmonyOS: 4.61
+Web: 4.0; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.41; HarmonyOS: 4.61
 
 
 
@@ -142,7 +143,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4
 onPlay
 音频播放事件
 ##### onPlay 兼容性 <Help /> 
-Web: 4.0; Android: 4.33; iOS: 4.41; HarmonyOS: 4.61
+Web: 4.0; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.41; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -222,13 +223,13 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4
 
 ##### ICreateInnerAudioContextFail 的属性值 @icreateinneraudiocontextfail-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errCode | number | 是 | 错误码 |
-| errSubject | string | 是 | 统一错误主题（模块）名称 |
-| data | any | 否 | 错误信息中包含的数据 |
-| cause | [Error](/err-spec.md#unierror) | 否 | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 |  |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errCode | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.41; HarmonyOS: 4.61 | 错误码 |
+| errSubject | string | 是 |   | 统一错误主题（模块）名称 |
+| data | any | 否 |   | 错误信息中包含的数据 |
+| cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
+| errMsg | string | 是 |   |  |
 
 #### errCode 的属性描述
 
@@ -383,13 +384,13 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4
 
 ##### ICreateInnerAudioContextFail 的属性值 @icreateinneraudiocontextfail-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errCode | number | 是 | 错误码 |
-| errSubject | string | 是 | 统一错误主题（模块）名称 |
-| data | any | 否 | 错误信息中包含的数据 |
-| cause | [Error](/err-spec.md#unierror) | 否 | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 |  |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errCode | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.41; HarmonyOS: 4.61 | 错误码 |
+| errSubject | string | 是 |   | 统一错误主题（模块）名称 |
+| data | any | 否 |   | 错误信息中包含的数据 |
+| cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
+| errMsg | string | 是 |   |  |
 
 #### errCode 的属性描述
 
@@ -408,7 +409,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4
 offWaiting
 取消监听 onWaiting 事件
 ##### offWaiting 兼容性 <Help /> 
-Web: 4.0; Android: 4.33; iOS: 4.41; HarmonyOS: 4.61
+Web: 4.0; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.41; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -874,7 +875,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4
 设置 InnerAudioContext 的播放选项，需要在InnerAudioContext对象调用音频播放前设置才生效。
 
 ### setInnerAudioOption 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"Web"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=setInnerAudioOption&amp;sector=miniprogram"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=setInnerAudioOption&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all"},{"title":"Android"},{"title":"iOS"},{"title":"HarmonyOS"}],"rows":[["4.0","4.41","5.31","4.73","4.81","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"status":"PARTIALLY_SUPPORTED"}' />
+<CompatibilityTable mode="table" table='{"headers":[{"title":"Web"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/media/audio/wx.setInnerAudioOption.html"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=setInnerAudioOption&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all"},{"title":"Android"},{"title":"iOS"},{"title":"HarmonyOS"}],"rows":[["4.0","4.41","5.31","4.73","4.81","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
@@ -898,7 +899,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | HarmonyOS: x | 错误码 |
+| errCode | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.41; HarmonyOS: x | 错误码 |
 | errSubject | string | 是 | HarmonyOS: x | 统一错误主题（模块）名称 |
 | data | any | 否 | HarmonyOS: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -1106,7 +1107,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4
 
 ### GeneralCallbackResult @generalcallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errMsg | string | 是 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
 

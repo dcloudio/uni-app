@@ -33,6 +33,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.
 | @change | (event: [UniPickerViewChangeEvent](#unipickerviewchangeevent)) => void | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 当滚动选择，value 改变时触发 change 事件，event.detail = {value: value}；value为数组，表示 picker-view 内的 picker-view-column 当前选择的是第几项（下标从 0<br/>		开始） |
 | @pickstart | eventhandle | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x | *(eventhandle)*<br/>当滚动选择开始时候触发事件 |
 | @pickend | eventhandle | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x | *(eventhandle)*<br/>当滚动选择结束时候触发事件 |
+| @update:value | Event |   |   |
 
 
 ### 事件

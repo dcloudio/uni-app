@@ -556,14 +556,14 @@ GATT 还区分 **客户端（Client）** 和 **服务端（Server）**：客户�
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **SetBLEMTUOptions** | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 仅 Android 支持。 |
+| options | **SetBLEMTUOptions** | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.36; iOS: x; HarmonyOS: x | Android、HarmonyOS 支持；iOS 不支持设置 MTU。 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
 | deviceId | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 蓝牙设备 ID。 |
-| mtu | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 最大传输单元，取值范围为 (22, 512)，单位 bytes。 |
+| mtu | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 最大传输单元，单位 bytes。Android、HarmonyOS 的取值范围为 \[23, 517]；iOS 不支持设置；微信小程序的取值范围为 (22, 512)，即整数 23 至 511。 |
 | success | (result: [SetBLEMTUSuccess](#setblemtusuccess-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 接口调用成功的回调函数。 |
 | fail | (result: [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 接口调用失败的回调函数。 |
 | complete | (result: [SetBLEMTUSuccess](#setblemtusuccess-values) \| [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 接口调用结束的回调函数，调用成功、失败都会执行。 | 
@@ -573,7 +573,7 @@ GATT 还区分 **客户端（Client）** 和 **服务端（Server）**：客户�
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
 | errMsg | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 调用结果信息。 |
-| mtu | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 最终协商的 MTU 值，与传入参数一致，单位 bytes。 |
+| mtu | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 实际生效的 MTU 值，单位 bytes；HarmonyOS 以 MTU 事件值为准，可能与请求值不同。 |
 
 #### BluetoothFail 的属性值 @bluetoothfail-values 
 
@@ -635,7 +635,7 @@ iOS 不支持主动设置 MTU，当前插件调用此接口会执行 `fail` 和 
 
 :::
 
-监听 MTU 变化，仅 Android 支持。
+监听 MTU 变化，Android、HarmonyOS 支持。
 
 ### onBLEMTUChange 兼容性 <Help /> 
 <CompatibilityTable mode="table" table='{"headers":[{"title":"Web"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.onBLEMTUChange.html"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=onBLEMTUChange&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all"},{"title":"Android"},{"title":"iOS"},{"title":"HarmonyOS"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","5.36","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"status":"PARTIALLY_SUPPORTED"}' />
@@ -680,7 +680,7 @@ iOS 不支持主动设置 MTU，当前插件调用此接口会执行 `fail` 和 
 
 :::
 
-移除 MTU 变化监听，仅 Android 支持。传 ID 删除对应监听，否则清空全部监听。
+移除 MTU 变化监听，Android、HarmonyOS 支持。传 ID、原回调或省略参数，分别删除对应监听或清空全部监听。
 
 ### offBLEMTUChange 兼容性 <Help /> 
 <CompatibilityTable mode="table" table='{"headers":[{"title":"Web"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.offBLEMTUChange.html"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=offBLEMTUChange&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all"},{"title":"Android"},{"title":"iOS"},{"title":"HarmonyOS"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","5.36","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"status":"PARTIALLY_SUPPORTED"}' />
@@ -2445,7 +2445,7 @@ iOS 不支持主动设置 MTU，当前插件调用此接口会执行 `fail` 和 
 
 ### GeneralCallbackResult @generalcallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errMsg | string | 是 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
 

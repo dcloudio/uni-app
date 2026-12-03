@@ -41,7 +41,7 @@
 请求支付
 
 ### requestVirtualPayment 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"Web"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/payment/wx.requestVirtualPayment.html"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=requestVirtualPayment&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all"},{"title":"Android"},{"title":"iOS 系统版本","group":"iOS","subtitle":"系统版本"},{"title":"iOS","group":"iOS","subtitle":"uni-app x"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","15.0","4.25"]],"status":"PARTIALLY_SUPPORTED"}' />
+<CompatibilityTable mode="table" table='{"headers":[{"title":"Web"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/payment/wx.requestVirtualPayment.html"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=requestVirtualPayment&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all"},{"title":"Android"},{"title":"iOS"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.25"]],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 uni.requestVirtualPayment是一个统一各平台虚拟支付客户端API。
@@ -58,10 +58,10 @@ uni.requestVirtualPayment是一个统一各平台虚拟支付客户端API。
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| apple | **AppleIAPOptions** | 否 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 苹果IAP的参数 |
-| success | (result: [RequestVirtualPaymentSuccess](#requestvirtualpaymentsuccess-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 接口调用成功的回调函数 |
-| fail | (result: [RequestVirtualPaymentFail](#requestvirtualpaymentfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 接口调用失败的回调函数 |
-| complete | (result: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 接口调用结束的回调函数（调用成功、失败都会执行） |
+| apple | **AppleIAPOptions** | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 4.25 | 苹果IAP的参数 |
+| success | (result: [RequestVirtualPaymentSuccess](#requestvirtualpaymentsuccess-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: 4.25 | 接口调用成功的回调函数 |
+| fail | (result: [RequestVirtualPaymentFail](#requestvirtualpaymentfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: 4.25 | 接口调用失败的回调函数 |
+| complete | (result: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: 4.25 | 接口调用结束的回调函数（调用成功、失败都会执行） |
 | mode | string | 否 | Web: x; 微信小程序: 4.41; Android: x | 支付的类型, 不同的支付类型有各自额外要传的附加参数<br/><br/>可选值：<br/>- 'short_series_goods': 道具直购;<br/>- 'short_series_coin': 代币充值;<br/> |
 | paySig | string | 否 | Web: x; 微信小程序: 4.41; Android: x | 支付签名, 详见<br/> |
 | signData | **RequestVirtualPaymentOptionsSignData** | 否 | Web: x; 微信小程序: 4.41; Android: x | 具体支付参数见signData, 该参数需以string形式传递, 例如signData: '{"offerId":"123","buyQuantity":1,"env":0,"currencyType":"CNY","productId":"testproductId","goodsPrice":10,"outTradeNo":"xxxxxx","attach":"testdata"}'<br/> |
@@ -71,20 +71,20 @@ uni.requestVirtualPayment是一个统一各平台虚拟支付客户端API。
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| productId | string | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 产品id，在苹果开发者中心配置 |
-| appAccountToken | string | 否 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 透传参数，一般用于标记订单和用户的关系，可以用来验证和关联用户账户和购买记录 |
-| quantity | number | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 购买数量，默认是1，最小值是1，最大值是10 |
-| promotionalOffer | **AppleIAPPromotionalOffer** | 否 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 促销优惠参数说明 |
+| productId | string | 是 | Web: x; Android: x; iOS: 4.25 | 产品id，在苹果开发者中心配置 |
+| appAccountToken | string | 否 | Web: x; Android: x; iOS: 4.25 | 透传参数，一般用于标记订单和用户的关系，可以用来验证和关联用户账户和购买记录 |
+| quantity | number | 是 | Web: x; Android: x; iOS: 4.25 | 购买数量，默认是1，最小值是1，最大值是10 |
+| promotionalOffer | **AppleIAPPromotionalOffer** | 否 | Web: x; Android: x; iOS: 4.25 | 促销优惠参数说明 |
 
 ###### promotionalOffer 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| offerIdentifier | string | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 促销id |
-| keyIdentifier | string | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 密钥 |
-| nonce | string | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 唯一id (必须小写 24小时有效) |
-| signature | string | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 签名 |
-| timestamp | number | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 创建证书的时间戳(毫秒 24小时有效) |
+| offerIdentifier | string | 是 | Web: x; Android: x; iOS: 4.25 | 促销id |
+| keyIdentifier | string | 是 | Web: x; Android: x; iOS: 4.25 | 密钥 |
+| nonce | string | 是 | Web: x; Android: x; iOS: 4.25 | 唯一id (必须小写 24小时有效) |
+| signature | string | 是 | Web: x; Android: x; iOS: 4.25 | 签名 |
+| timestamp | number | 是 | Web: x; Android: x; iOS: 4.25 | 创建证书的时间戳(毫秒 24小时有效) |
 
 ##### mode 的属性描述
 
@@ -111,26 +111,26 @@ uni.requestVirtualPayment是一个统一各平台虚拟支付客户端API。
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| apple | **AppleIAPTransactionOptions** | 否 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 支付成功返回结果 |
+| apple | **AppleIAPTransactionOptions** | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 4.25 | 支付成功返回结果 |
 
 #### apple 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| productId | string | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 产品id，和苹果开发者中心配置的一样 |
-| appAccountToken | string | 否 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 透传参数，一般用于标记订单和用户的关系，可以用来验证和关联用户账户和购买记录 |
-| quantity | number | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 购买数量 |
-| transactionDate | Date | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 交易日期，示例 2022-01-01 08:00:00 |
-| transactionIdentifier | string | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 交易唯一标识 |
-| originalTransactionDate | Date | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 原始交易日期，示例 2022-01-01 08:00:00 |
-| originalTransactionIdentifier | string | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 原始交易唯一标识 |
-| jsonRepresentation | string | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 支付票据 |
+| productId | string | 是 | Web: x; Android: x; iOS: 4.25 | 产品id，和苹果开发者中心配置的一样 |
+| appAccountToken | string | 否 | Web: x; Android: x; iOS: 4.25 | 透传参数，一般用于标记订单和用户的关系，可以用来验证和关联用户账户和购买记录 |
+| quantity | number | 是 | Web: x; Android: x; iOS: 4.25 | 购买数量 |
+| transactionDate | Date | 是 | Web: x; Android: x; iOS: 4.25 | 交易日期，示例 2022-01-01 08:00:00 |
+| transactionIdentifier | string | 是 | Web: x; Android: x; iOS: 4.25 | 交易唯一标识 |
+| originalTransactionDate | Date | 是 | Web: x; Android: x; iOS: 4.25 | 原始交易日期，示例 2022-01-01 08:00:00 |
+| originalTransactionIdentifier | string | 是 | Web: x; Android: x; iOS: 4.25 | 原始交易唯一标识 |
+| jsonRepresentation | string | 是 | Web: x; Android: x; iOS: 4.25 | 支付票据 |
 
 #### RequestVirtualPaymentFail 的属性值 @requestvirtualpaymentfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 错误码 |
+| errCode | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 4.25 | 错误码 |
 | errSubject | string | 是 | Web: x; Android: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x; Android: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -140,15 +140,15 @@ uni.requestVirtualPayment是一个统一各平台虚拟支付客户端API。
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 700000 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 其他未知错误。 |
-| 700600 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 正在处理中，支付结果未知 |
-| 700601 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 用户中途取消。 |
-| 700602 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 网络连接出错。 |
-| 700604 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 不允许App内购买项目, 请授权应用内购买权限。 |
-| 700605 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 产品无效。 |
-| 700606 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 促销信息错误。 |
-| 700607 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 缺少支付参数。 |
-| 700800 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25 | 只支持iOS15以上的版本。 |
+| 700000 | Web: x; Android: x; iOS: 4.25 | 其他未知错误。 |
+| 700600 | Web: x; Android: x; iOS: 4.25 | 正在处理中，支付结果未知 |
+| 700601 | Web: x; Android: x; iOS: 4.25 | 用户中途取消。 |
+| 700602 | Web: x; Android: x; iOS: 4.25 | 网络连接出错。 |
+| 700604 | Web: x; Android: x; iOS: 4.25 | 不允许App内购买项目, 请授权应用内购买权限。 |
+| 700605 | Web: x; Android: x; iOS: 4.25 | 产品无效。 |
+| 700606 | Web: x; Android: x; iOS: 4.25 | 促销信息错误。 |
+| 700607 | Web: x; Android: x; iOS: 4.25 | 缺少支付参数。 |
+| 700800 | Web: x; Android: x; iOS: 4.25 | 只支持iOS15以上的版本。 |
 
 
 
@@ -227,7 +227,7 @@ uni.requestVirtualPayment({
 获取各平台虚拟支付的管理类，用于操作各平台专有的API。
 
 ### getVirtualPaymentManager 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"Web"},{"title":"Android"},{"title":"iOS 系统版本","group":"iOS","subtitle":"系统版本"},{"title":"iOS","group":"iOS","subtitle":"uni-app x"},{"title":"HarmonyOS"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","15.0","4.25","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"status":"PARTIALLY_SUPPORTED"}' />
+<CompatibilityTable mode="table" table='{"headers":[{"title":"Web"},{"title":"Android"},{"title":"iOS"},{"title":"HarmonyOS"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.25","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 
@@ -252,7 +252,7 @@ uni.getVirtualPaymentManager(): 用来创建各个平台虚拟支付的管理类
 restoreTransactions
 恢复苹果服务器已支付的交易列表
 ##### restoreTransactions 兼容性 <Help /> 
-Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x
+Web: x; Android: x; iOS: 4.25; HarmonyOS: x
 
 ##### 参数 
 
@@ -264,34 +264,34 @@ Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| success | (result: [AppleIAPRestoreSuccess](#appleiaprestoresuccess-values)) => void | 否 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 接口调用成功的回调函数 |
-| fail | (result: [AppleIAPRestoreFail](#appleiaprestorefail-values)) => void | 否 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 接口调用失败的回调函数 |
-| complete | (result: any) => void | 否 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 接口调用结束的回调函数（调用成功、失败都会执行） | 
+| success | (result: [AppleIAPRestoreSuccess](#appleiaprestoresuccess-values)) => void | 否 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 接口调用成功的回调函数 |
+| fail | (result: [AppleIAPRestoreFail](#appleiaprestorefail-values)) => void | 否 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 接口调用失败的回调函数 |
+| complete | (result: any) => void | 否 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 接口调用结束的回调函数（调用成功、失败都会执行） | 
 
 ###### AppleIAPRestoreSuccess 的属性值 @appleiaprestoresuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| transactions | Array&lt;**AppleIAPTransactionOptions**&gt; | 否 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 返回的交易列表 |
+| transactions | Array&lt;**AppleIAPTransactionOptions**&gt; | 否 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 返回的交易列表 |
 
 #### transactions 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| productId | string | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 产品id，和苹果开发者中心配置的一样 |
-| appAccountToken | string | 否 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 透传参数，一般用于标记订单和用户的关系，可以用来验证和关联用户账户和购买记录 |
-| quantity | number | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 购买数量 |
-| transactionDate | Date | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 交易日期，示例 2022-01-01 08:00:00 |
-| transactionIdentifier | string | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 交易唯一标识 |
-| originalTransactionDate | Date | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 原始交易日期，示例 2022-01-01 08:00:00 |
-| originalTransactionIdentifier | string | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 原始交易唯一标识 |
-| jsonRepresentation | string | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 支付票据 |
+| productId | string | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 产品id，和苹果开发者中心配置的一样 |
+| appAccountToken | string | 否 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 透传参数，一般用于标记订单和用户的关系，可以用来验证和关联用户账户和购买记录 |
+| quantity | number | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 购买数量 |
+| transactionDate | Date | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 交易日期，示例 2022-01-01 08:00:00 |
+| transactionIdentifier | string | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 交易唯一标识 |
+| originalTransactionDate | Date | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 原始交易日期，示例 2022-01-01 08:00:00 |
+| originalTransactionIdentifier | string | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 原始交易唯一标识 |
+| jsonRepresentation | string | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 支付票据 |
 
 ###### AppleIAPRestoreFail 的属性值 @appleiaprestorefail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 错误码 |
+| errCode | number | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 错误码 |
 | errSubject | string | 是 | Web: x; Android: x; HarmonyOS: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x; Android: x; HarmonyOS: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -301,10 +301,10 @@ Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 700600 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | apple restore 请求失败。 |
-| 700601 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 用户中途取消。 |
-| 700602 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 网络连接出错。 |
-| 700800 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 只支持iOS15以上的版本。 |
+| 700600 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | apple restore 请求失败。 |
+| 700601 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 用户中途取消。 |
+| 700602 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 网络连接出错。 |
+| 700800 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 只支持iOS15以上的版本。 |
 
 
 
@@ -312,7 +312,7 @@ Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x
 getUnfinishedTransactions
 获取苹果服务器已支付且未关闭的交易列表
 ##### getUnfinishedTransactions 兼容性 <Help /> 
-Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x
+Web: x; Android: x; iOS: 4.25; HarmonyOS: x
 
 ##### 参数 
 
@@ -324,28 +324,28 @@ Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| success | (result: [AppleIAPUnfinishedTransactionSuccess](#appleiapunfinishedtransactionsuccess-values)) => void | 否 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 接口调用成功的回调函数 |
-| fail | (result: [AppleIAPUnfinishedTransactionFail](#appleiapunfinishedtransactionfail-values)) => void | 否 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 接口调用失败的回调函数 |
-| complete | (result: any) => void | 否 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 接口调用结束的回调函数（调用成功、失败都会执行） | 
+| success | (result: [AppleIAPUnfinishedTransactionSuccess](#appleiapunfinishedtransactionsuccess-values)) => void | 否 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 接口调用成功的回调函数 |
+| fail | (result: [AppleIAPUnfinishedTransactionFail](#appleiapunfinishedtransactionfail-values)) => void | 否 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 接口调用失败的回调函数 |
+| complete | (result: any) => void | 否 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 接口调用结束的回调函数（调用成功、失败都会执行） | 
 
 ###### AppleIAPUnfinishedTransactionSuccess 的属性值 @appleiapunfinishedtransactionsuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| transactions | Array&lt;**AppleIAPTransactionOptions**&gt; | 否 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 返回的交易列表 |
+| transactions | Array&lt;**AppleIAPTransactionOptions**&gt; | 否 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 返回的交易列表 |
 
 #### transactions 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| productId | string | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 产品id，和苹果开发者中心配置的一样 |
-| appAccountToken | string | 否 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 透传参数，一般用于标记订单和用户的关系，可以用来验证和关联用户账户和购买记录 |
-| quantity | number | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 购买数量 |
-| transactionDate | Date | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 交易日期，示例 2022-01-01 08:00:00 |
-| transactionIdentifier | string | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 交易唯一标识 |
-| originalTransactionDate | Date | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 原始交易日期，示例 2022-01-01 08:00:00 |
-| originalTransactionIdentifier | string | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 原始交易唯一标识 |
-| jsonRepresentation | string | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 支付票据 |
+| productId | string | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 产品id，和苹果开发者中心配置的一样 |
+| appAccountToken | string | 否 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 透传参数，一般用于标记订单和用户的关系，可以用来验证和关联用户账户和购买记录 |
+| quantity | number | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 购买数量 |
+| transactionDate | Date | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 交易日期，示例 2022-01-01 08:00:00 |
+| transactionIdentifier | string | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 交易唯一标识 |
+| originalTransactionDate | Date | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 原始交易日期，示例 2022-01-01 08:00:00 |
+| originalTransactionIdentifier | string | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 原始交易唯一标识 |
+| jsonRepresentation | string | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 支付票据 |
 
 ###### AppleIAPUnfinishedTransactionFail 的属性值 @appleiapunfinishedtransactionfail-values 
 
@@ -363,7 +363,7 @@ Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x
 finishTransaction
 关闭苹果服务器订单
 ##### finishTransaction 兼容性 <Help /> 
-Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x
+Web: x; Android: x; iOS: 4.25; HarmonyOS: x
 
 ##### 参数 
 
@@ -375,35 +375,35 @@ Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| transaction | **AppleIAPTransactionOptions** | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 交易对象 |
-| success | (result: [AppleIAPFinishTransactionSuccess](#appleiapfinishtransactionsuccess-values)) => void | 否 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 接口调用成功的回调函数 |
-| fail | (result: [AppleIAPFinishTransactionFail](#appleiapfinishtransactionfail-values)) => void | 否 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 接口调用失败的回调函数 |
-| complete | (result: any) => void | 否 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 接口调用结束的回调函数（调用成功、失败都会执行） | 
+| transaction | **AppleIAPTransactionOptions** | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 交易对象 |
+| success | (result: [AppleIAPFinishTransactionSuccess](#appleiapfinishtransactionsuccess-values)) => void | 否 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 接口调用成功的回调函数 |
+| fail | (result: [AppleIAPFinishTransactionFail](#appleiapfinishtransactionfail-values)) => void | 否 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 接口调用失败的回调函数 |
+| complete | (result: any) => void | 否 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 接口调用结束的回调函数（调用成功、失败都会执行） | 
 
 ##### transaction 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| productId | string | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 产品id，和苹果开发者中心配置的一样 |
-| appAccountToken | string | 否 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 透传参数，一般用于标记订单和用户的关系，可以用来验证和关联用户账户和购买记录 |
-| quantity | number | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 购买数量 |
-| transactionDate | Date | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 交易日期，示例 2022-01-01 08:00:00 |
-| transactionIdentifier | string | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 交易唯一标识 |
-| originalTransactionDate | Date | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 原始交易日期，示例 2022-01-01 08:00:00 |
-| originalTransactionIdentifier | string | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 原始交易唯一标识 |
-| jsonRepresentation | string | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 支付票据 |
+| productId | string | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 产品id，和苹果开发者中心配置的一样 |
+| appAccountToken | string | 否 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 透传参数，一般用于标记订单和用户的关系，可以用来验证和关联用户账户和购买记录 |
+| quantity | number | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 购买数量 |
+| transactionDate | Date | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 交易日期，示例 2022-01-01 08:00:00 |
+| transactionIdentifier | string | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 交易唯一标识 |
+| originalTransactionDate | Date | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 原始交易日期，示例 2022-01-01 08:00:00 |
+| originalTransactionIdentifier | string | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 原始交易唯一标识 |
+| jsonRepresentation | string | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 支付票据 |
 
 ###### AppleIAPFinishTransactionSuccess 的属性值 @appleiapfinishtransactionsuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| state | boolean | 否 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 关单状态 |
+| state | boolean | 否 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 关单状态 |
 
 ###### AppleIAPFinishTransactionFail 的属性值 @appleiapfinishtransactionfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 错误码 |
+| errCode | number | 是 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 错误码 |
 | errSubject | string | 是 | Web: x; Android: x; HarmonyOS: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x; Android: x; HarmonyOS: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -413,8 +413,8 @@ Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 700600 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 没有该交易。 |
-| 700800 | Web: x; Android: x; iOS 系统版本: 15.0; iOS: 4.25; HarmonyOS: x | 只支持iOS15以上的版本。 |
+| 700600 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 没有该交易。 |
+| 700800 | Web: x; Android: x; iOS: 4.25; HarmonyOS: x | 只支持iOS15以上的版本。 |
 
 
  

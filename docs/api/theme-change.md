@@ -329,7 +329,7 @@ uni-app x的UI相关的API（比如showModal），也会响应setAppTheme。
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| theme | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x |
+| theme | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 4.71 |
 
 #### AppThemeFail 的属性值 @appthemefail-values 
 
@@ -591,7 +591,7 @@ uni.offOsThemeChange(callbackId)
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| hostTheme | string | 是 | Android: x; iOS: x | 主题名称 |
+| hostTheme | string | 是 | Web: 4.35; 微信小程序: 4.41; 支付宝小程序: 5.36; Android: x; iOS: x; HarmonyOS: 4.71 | 主题名称 |
 
 #### hostTheme 的属性描述
 
@@ -670,7 +670,7 @@ uni.offOsThemeChange(callbackId)
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| theme | string | 是 | Android: x; iOS: x | 主题名称 |
+| theme | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: 4.71 | 主题名称 |
 
 #### theme 的属性描述
 
@@ -712,7 +712,7 @@ uni.offOsThemeChange(callbackId)
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| theme | string | 是 | Android: x; iOS: x | 主题名称 |
+| theme | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: 4.71 | 主题名称 |
 
 #### theme 的属性描述
 
@@ -1198,7 +1198,7 @@ uni.offOsThemeChange(callbackId)
 
 ### GeneralCallbackResult @generalcallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errMsg | string | 是 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
 

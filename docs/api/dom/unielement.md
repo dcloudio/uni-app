@@ -13,7 +13,7 @@
 | :- | :- | :- |  :-: | :- |
 | id | string | 是 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: 4.25; iOS(Vapor) UTS 插件: x; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.0 | 只读属性,当前元素的标识符 |
 | isConnected | boolean | 是 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: 4.25; iOS(Vapor) UTS 插件: x; HarmonyOS: 4.61 | 只读属性,当前元素是否与 DOM 树连接 |
-| attributes | Map\<string, any> | 是 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android(Vapor): 5.31; iOS(VDOM): 4.11; iOS(Vapor): 5.31; iOS(VDOM) UTS 插件: 4.25; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): 5.31 | 只读属性,当前元素上所有属性元素的集合 |
+| attributes | Map\<string, any> | 是 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android(Vapor): x; iOS(VDOM): 4.11; iOS(Vapor): x; iOS(VDOM) UTS 插件: 4.25; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x | 只读属性,当前元素上所有属性元素的集合 |
 | classList | Array&lt;string&gt; | 是 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61 | 只读属性,当前元素 class 属性的动态集合 |
 | dataset | any | 是 | Web: 4.0; 微信小程序: 4.41 仅在event对象内的target上可用; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61 | 只读属性,当前元素上自定义数据属性（data-*）的集合 |
 | children | Array&lt;[UniElement](/api/dom/unielement.md)&gt; | 是 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: 4.25; HarmonyOS: 4.61 | 只读属性,当前元素包含的子元素的集合 |
@@ -2829,7 +2829,7 @@ Android: x; iOS: x; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.36
 
 #### getHarmonyController(): any \| null @getharmonycontroller
 
-鸿蒙原生组件控制器，可以控制组件的状态。可能返回null
+鸿蒙原生组件控制器,可以控制组件的状态。可能返回null
 
 注意：getHarmonyController限于ets环境。只能获取在ets环境中创建的原生对象。鸿蒙蒸汽模式中，view、text、image等大部分内置组件都不是ets组件，无法get到其Controller。
 

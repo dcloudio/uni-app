@@ -98,9 +98,9 @@ Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| success | (res: [UniVerifyManagerPreLoginSuccess](#univerifymanagerpreloginsuccess-values)) => void | 否 | Web: x |
-| fail | (err: [UniVerifyManagerPreLoginFail](#univerifymanagerpreloginfail-values)) => void | 否 | Web: x |
-| complete | (res: any) => void | 否 | Web: x | 
+| success | (res: [UniVerifyManagerPreLoginSuccess](#univerifymanagerpreloginsuccess-values)) => void | 否 | Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 |
+| fail | (err: [UniVerifyManagerPreLoginFail](#univerifymanagerpreloginfail-values)) => void | 否 | Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 |
+| complete | (res: any) => void | 否 | Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 
 
 ###### UniVerifyManagerPreLoginSuccess 的属性值 @univerifymanagerpreloginsuccess-values 
 
@@ -115,7 +115,7 @@ Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x | 错误码 |
+| errCode | number | 是 | Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -158,10 +158,10 @@ Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
 | uniVerifyStyle | **UniVerifyManagerLoginStyle** | 否 | Web: x; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | 登录页样式 |
-| success | (res: [UniVerifyManagerLoginSuccess](#univerifymanagerloginsuccess-values)) => void | 否 | Web: x |  |
-| fail | (err: [UniVerifyManagerLoginFail](#univerifymanagerloginfail-values)) => void | 否 | Web: x |  |
-| complete | (res: any) => void | 否 | Web: x |  |
-| ~~univerifyStyle~~ | **UniVerifyManagerLoginStyle** | 否 | Web: x | 登录页样式  **已废弃，建议使用 uniVerifyStyle** |
+| success | (res: [UniVerifyManagerLoginSuccess](#univerifymanagerloginsuccess-values)) => void | 否 | Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 |  |
+| fail | (err: [UniVerifyManagerLoginFail](#univerifymanagerloginfail-values)) => void | 否 | Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 |  |
+| complete | (res: any) => void | 否 | Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 |  |
+| ~~univerifyStyle~~ | **UniVerifyManagerLoginStyle** | 否 | Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 登录页样式  **已废弃，建议使用 uniVerifyStyle** |
 
 ##### uniVerifyStyle 的属性描述
 
@@ -185,14 +185,14 @@ Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| openId | string | 是 | Web: x | 登录授权唯一标识 |
-| accessToken | string | 是 | Web: x | token |
+| openId | string | 是 | Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 登录授权唯一标识 |
+| accessToken | string | 是 | Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | token |
 
 ###### UniVerifyManagerLoginFail 的属性值 @univerifymanagerloginfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x | 错误码 |
+| errCode | number | 是 | Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -234,27 +234,27 @@ Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.71
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| numberTextElement | [UniElement](/api/dom/unielement.md) | 是 |   | 号码栏，仅支持使用text组件 |
-| sloganTextElement | [UniElement](/api/dom/unielement.md) | 是 |   | 品牌露出，仅支持使用text组件 |
-| loginButtonElement | [UniElement](/api/dom/unielement.md) | 是 |   | 登录按钮，仅支持使用button组件 |
-| privacyCheckBoxElement | [UniElement](/api/dom/unielement.md) | 是 |   | 隐私确认，仅支持使用checkbox组件 |
-| privacyTextElement | [UniElement](/api/dom/unielement.md) | 是 |   | 隐私标题，仅支持使用text组件 |
-| success | (res: [UniVerifyManagerLoginSuccess](#univerifymanagerloginsuccess-values)) => void | 否 | Web: x |  |
-| fail | (err: [UniVerifyManagerLoginFail](#univerifymanagerloginfail-values)) => void | 否 | Web: x |  |
-| complete | (res: any) => void | 否 | Web: x |  | 
+| numberTextElement | [UniElement](/api/dom/unielement.md) | 是 | Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 | 号码栏，仅支持使用text组件 |
+| sloganTextElement | [UniElement](/api/dom/unielement.md) | 是 | Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 | 品牌露出，仅支持使用text组件 |
+| loginButtonElement | [UniElement](/api/dom/unielement.md) | 是 | Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 | 登录按钮，仅支持使用button组件 |
+| privacyCheckBoxElement | [UniElement](/api/dom/unielement.md) | 是 | Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 | 隐私确认，仅支持使用checkbox组件 |
+| privacyTextElement | [UniElement](/api/dom/unielement.md) | 是 | Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 | 隐私标题，仅支持使用text组件 |
+| success | (res: [UniVerifyManagerLoginSuccess](#univerifymanagerloginsuccess-values)) => void | 否 | Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 |  |
+| fail | (err: [UniVerifyManagerLoginFail](#univerifymanagerloginfail-values)) => void | 否 | Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 |  |
+| complete | (res: any) => void | 否 | Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 |  | 
 
 ###### UniVerifyManagerLoginSuccess 的属性值 @univerifymanagerloginsuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| openId | string | 是 | Web: x | 登录授权唯一标识 |
-| accessToken | string | 是 | Web: x | token |
+| openId | string | 是 | Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 登录授权唯一标识 |
+| accessToken | string | 是 | Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | token |
 
 ###### UniVerifyManagerLoginFail 的属性值 @univerifymanagerloginfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x | 错误码 |
+| errCode | number | 是 | Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -748,7 +748,7 @@ hello uni-app x里有完整的自定义登录的示例代码，该示例中：
 
 ### GeneralCallbackResult @generalcallbackresult-values 
 
-| 名称 | 类型 | 必备 | 描述 |
-| :- | :- | :- | :- |
-| errMsg | string | 是 | 错误信息 |
+| 名称 | 类型 | 必备 | 兼容性 | 描述 |
+| :- | :- | :- |  :-: | :- |
+| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
 
