@@ -1051,7 +1051,6 @@ export class NativeInputView extends NativeInputFileView {
 	}
 
 	private propsType: string = 'text'
-	private lineHeight: number | null = null
 	private fontSize: number | null = null
 	private defaultInputHeight = 24
 	private isPassword = false
@@ -1188,7 +1187,7 @@ export class NativeInputView extends NativeInputFileView {
 	}
 
 	private updateTextInputHeight() {
-		const newHeight = `${Math.max(this.defaultInputHeight, this.fontSize ?? 0, this.lineHeight ?? 0)}vp`
+		const newHeight = `${Math.max(this.defaultInputHeight, this.fontSize ?? 0)}vp`
 		if (this._params.height != newHeight) {
 			this._params.height = newHeight
 			this.updateParams()
@@ -1218,32 +1217,9 @@ export class NativeInputView extends NativeInputFileView {
 		}
 		this.updateTextInputHeight()
 	}
-	updateLineHeight(value?: string) {
-		if (isEmptyStyleValue(value)) {
-			if (this.lineHeight == null) return
 
-			this.lineHeight = null
-			this.updateTextInputHeight()
-			return
-		}
-
-		let newLineHeight: number | null = null
-		if (value!.endsWith('px')) {
-			newLineHeight = parseInt(value!)
-		} else if (!isNaN(Number(value)) || value!.endsWith('em')) {
-			newLineHeight = parseFloat(value!) * (this.fontSize == null ? this.defaultFontSize : this.fontSize)
-		}
-		if (newLineHeight == null) {
-			if (this.lineHeight != null) {
-				this.lineHeight = null
-				this.updateTextInputHeight()
-			}
-			return
-		}
-		if (newLineHeight != null && this.lineHeight != newLineHeight) {
-			this.lineHeight = newLineHeight
-			this.updateTextInputHeight()
-		}
+	updateLineHeight(_value?: string) {
+		// 单行 input 不应用 line-height。
 	}
 
 	// @ts-expect-error

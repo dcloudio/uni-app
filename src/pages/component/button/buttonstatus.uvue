@@ -31,10 +31,10 @@
       </button>
 
       <button id="test-button-hover-class" class="margin-10 test-hover-class" :disabled="disabled_boolean" hover-class="button-hover" :hover-stay-time="5000">hover-class button-hover</button>
-      <button class="margin-10 btn custom-btn" :disabled="disabled_boolean" hover-class="is-hover">
+      <button class="margin-10 btn custom-btn" :class="disabled_boolean ? '' : 'custom-btn-colors'" :disabled="disabled_boolean" hover-class="is-hover">
         custom-btn
       </button>
-      <button class="margin-10 btn custom-btn" :disabled="disabled_boolean" plain hover-class="is-hover">
+      <button class="margin-10 btn custom-btn" :class="disabled_boolean ? '' : 'custom-btn-colors'" :disabled="disabled_boolean" plain hover-class="is-hover">
         custom-btn
       </button>
       <button class="margin-10 btn" style="font-size: 15px;color: red;" type="warn" :plain="true" :disabled="disabled_boolean">
@@ -146,12 +146,15 @@
   }
 
   .custom-btn {
-    color: #ffffff;
-    background-color: #1AAD19;
-    border-color: #1AAD19;
     border-radius: 5px;
     border-width: 0.5px;
     height: 53px;
+  }
+
+  .custom-btn-colors {
+    color: #ffffff;
+    background-color: #1AAD19;
+    border-color: #1AAD19;
   }
 
   .is-hover {

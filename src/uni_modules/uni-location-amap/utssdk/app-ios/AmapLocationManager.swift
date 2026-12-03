@@ -1,10 +1,10 @@
 import Foundation
 import UIKit
 import CoreLocation
-import AMapFoundationKit
-import AMapLocationKit
+@_implementationOnly import AMapFoundationKit
+@_implementationOnly import AMapLocationKit
 
-public final class AmapLocationManager: NSObject, AMapLocationManagerDelegate, CLLocationManagerDelegate {
+public final class AmapLocationManager: NSObject, CLLocationManagerDelegate {
     public typealias LocationResult = [String: Any]
     public typealias SuccessCallback = (LocationResult) -> Void
     public typealias FailureCallback = (NSNumber, String) -> Void
@@ -29,6 +29,27 @@ public final class AmapLocationManager: NSObject, AMapLocationManagerDelegate, C
             self.failure = failure
         }
     }
+
+    private final class AMapDelegateProxy: NSObject, AMapLocationManagerDelegate {
+        private weak var owner: AmapLocationManager?
+
+        init(owner: AmapLocationManager) {
+            self.owner = owner
+            super.init()
+        }
+
+        func amapLocationManager(
+            _ manager: AMapLocationManager!,
+            didUpdate location: CLLocation!,
+            reGeocode: AMapLocationReGeocode!
+        ) {
+            owner?.handleLocationUpdate(manager: manager, location: location, reGeocode: reGeocode)
+        }
+
+        func amapLocationManager(_ manager: AMapLocationManager!, didFailWithError error: Error!) {
+            owner?.handleLocationFailure(manager: manager, error: error)
+        }
+    }
     
     private var sdkInitialized = false
     private var authorizationManager: CLLocationManager?
@@ -44,6 +65,7 @@ public final class AmapLocationManager: NSObject, AMapLocationManagerDelegate, C
     private var updateGeocode = false
     private var updateSuccess: SuccessCallback?
     private var updateFailure: FailureCallback?
+    private lazy var amapDelegate = AMapDelegateProxy(owner: self)
     
     public override init() {
         super.init()
@@ -198,7 +220,7 @@ public final class AmapLocationManager: NSObject, AMapLocationManagerDelegate, C
                 self.updateGeocode = geocode
                 self.updateSuccess = success
                 self.updateFailure = updateFailure
-                manager.delegate = self
+                manager.delegate = self.amapDelegate
                 manager.startUpdatingLocation()
                 started()
             }
@@ -227,10 +249,10 @@ public final class AmapLocationManager: NSObject, AMapLocationManagerDelegate, C
         }
     }
     
-    public func amapLocationManager(
-        _ manager: AMapLocationManager!,
-        didUpdate location: CLLocation!,
-        reGeocode: AMapLocationReGeocode!
+    private func handleLocationUpdate(
+        manager: AMapLocationManager?,
+        location: CLLocation?,
+        reGeocode: AMapLocationReGeocode?
     ) {
         Self.onMain { [weak self] in
             guard let self = self, let manager = manager, manager === self.updateManager,
@@ -242,7 +264,7 @@ public final class AmapLocationManager: NSObject, AMapLocationManagerDelegate, C
         }
     }
     
-    public func amapLocationManager(_ manager: AMapLocationManager!, didFailWithError error: Error!) {
+    private func handleLocationFailure(manager: AMapLocationManager?, error: Error?) {
         Self.onMain { [weak self] in
             guard let self = self, let manager = manager, manager === self.updateManager,
                   let error = error,

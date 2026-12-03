@@ -113,10 +113,6 @@
 		],
 		filterProperties: true
 	})
-	// #ifdef APP-ANDROID
-	const valueColor = useEditorColor(style)
-	// #endif
-
 	const rpx2px = (value : string) : string => {
 		if (value == null) return ''
 		if (value.endsWith('rpx')) {
@@ -448,7 +444,7 @@
 		holdKeyboard: false,
 	});
 
-	// #ifdef APP-IOS || APP-HARMONY
+	// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
 	const propDisabled = computed(() => props.disabled === true || props.disabled === 'true')
 	const valueColor = useEditorColor(style, () => propDisabled.value)
 	// #endif

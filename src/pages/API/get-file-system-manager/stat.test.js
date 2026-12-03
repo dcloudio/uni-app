@@ -83,9 +83,9 @@ describe('FileSystemManager.stat', () => {
 
   const androidIt = isAndroid ? it : it.skip
 
-  androidIt('reports each stat entry type through isFile and isDirectory', async () => {
+  androidIt.each(['stat', 'statSync'])('%s reports entry types through isFile and isDirectory', async (method) => {
     await callMethodAndWait(page, 'setupStatDemo')
-    await callMethodAndWait(page, 'stat')
+    await callMethodAndWait(page, method)
     expect(await readData(page, 'lastResult')).toEqual('success')
     const stats = await readData(page, 'statsList')
     const typeByPath = {}

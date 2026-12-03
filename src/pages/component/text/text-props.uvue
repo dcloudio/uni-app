@@ -384,6 +384,10 @@ function getBoundingClientRectForTest() : DOMRect | null {
   return uni.getElementById('nested-text2')?.getBoundingClientRect();
 }
 
+function getSingleCharacterRectForTest(id : string) : DOMRect | null {
+  return uni.getElementById(id)?.getBoundingClientRect() ?? null;
+}
+
 function nestedText1TapForTest() {
   data.isNestedText1TapTriggered = true;
 }
@@ -398,6 +402,7 @@ defineExpose({
   setEmptyText,
   setHeightText,
   getBoundingClientRectForTest,
+  getSingleCharacterRectForTest,
   nestedText1TapForTest,
   nestedText2TapForTest
 })

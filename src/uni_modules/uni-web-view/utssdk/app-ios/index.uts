@@ -154,6 +154,7 @@ export class NativeWebView {
 	element : UniNativeViewElement;
 	webView : InnerWebView | null = null;
 	iosAllowsInlineMediaPlayback : boolean = false;
+	iosHideInputAccessoryView : boolean = false;
 	elementImpl: UniWebViewElementImpl | null = null
 
 	constructor(element : UniNativeViewElement, iosAllowsInlineMediaPlayback : boolean = false) {
@@ -344,6 +345,11 @@ export class NativeWebView {
 	setIOSAllowsInlineMediaPlayback(iosAllowsInlineMediaPlayback : boolean) {
 		this.iosAllowsInlineMediaPlayback = iosAllowsInlineMediaPlayback
 		this.webView?.setIOSAllowsInlineMediaPlayback(iosAllowsInlineMediaPlayback)
+	}
+
+	setIOSHideInputAccessoryView(iosHideInputAccessoryView : boolean) {
+		this.iosHideInputAccessoryView = iosHideInputAccessoryView
+		this.webView?.setIOSHideInputAccessoryView(iosHideInputAccessoryView)
 	}
 
 	destroy() {

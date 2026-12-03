@@ -444,6 +444,7 @@ public class InnerWebView: UniBaseWebView, UIGestureRecognizerDelegate {
     public var wvStyles: InnerWebViewStyles?
     public var disableUserSelectMenu: Bool = false
     public var allowsInlineMediaPlayback: Bool = false
+    private var hidesInputAccessoryView = false
     private var nestedScrollCoordinator: WebViewNestedScrollCoordinator?
     
     public var needRemoveObserver: Bool = false
@@ -499,6 +500,22 @@ public class InnerWebView: UniBaseWebView, UIGestureRecognizerDelegate {
         return self.allowsInlineMediaPlayback
     }
     
+    public override var inputAccessoryView: UIView? {
+        hidesInputAccessoryView ? nil : super.inputAccessoryView
+    }
+
+    private func inputFirstResponder(in view: UIView) -> UIView? {
+        if view.isFirstResponder {
+            return view
+        }
+        for child in view.subviews {
+            if let responder = inputFirstResponder(in: child) {
+                return responder
+            }
+        }
+        return nil
+    }
+
     // MARK: - Init
     public init(frame: CGRect = .zero,
                 configuration: WKWebViewConfiguration? = nil,
@@ -1569,6 +1586,7 @@ protocol InnerWebViewInterface {
     func setBounces(_ bounces : Bool)
     func setDisableUserSelectMenu(_ disableUserSelectMenu : Bool)
     func setIOSAllowsInlineMediaPlayback(_ allowsInlineMediaPlayback : Bool)
+    func setIOSHideInputAccessoryView(_ hideInputAccessoryView: Bool)
     
     func setOnLoadingCallback(_ callback: UniNativeViewEventCallback?)
     func setOnLoadedCallback(_ callback: UniNativeViewEventCallback?)
@@ -1617,6 +1635,12 @@ extension InnerWebView: InnerWebViewInterface {
         self.innerConfiguration?.allowsInlineMediaPlayback = allowsInlineMediaPlayback
     }
     
+    public func setIOSHideInputAccessoryView(_ hideInputAccessoryView: Bool) {
+        guard hidesInputAccessoryView != hideInputAccessoryView else { return }
+        hidesInputAccessoryView = hideInputAccessoryView
+        inputFirstResponder(in: self)?.reloadInputViews()
+    }
+
     //设置callback回调
     public func setOnLoadingCallback(_ callback: UniNativeViewEventCallback?) {
         onLoadingCallback = callback

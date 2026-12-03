@@ -1,5 +1,3 @@
-jest.setTimeout(30000)
-
 const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase()
 const isMP = platformInfo.startsWith('mp')
 const isWeb = platformInfo.startsWith('web') || platformInfo.startsWith('h5')
@@ -127,82 +125,81 @@ describe('rich-text-test', () => {
     })
   }
 
-  if (!isAppWebView) {
-    it('rich-text ::selection 样式切换和恢复默认', async () => {
-      const cases = [
-        { index: 0, name: 'rich-text-selection-default' },
-        { index: 1, name: 'rich-text-selection-static' },
-        { index: 2, name: 'rich-text-selection-variable' }
-      ]
-      for (const item of cases) {
-        await page.callMethod('onSelectionStyleChange', item.index)
-        await page.waitFor(300)
-        expect(await page.data('data.selectionStyleIndex')).toBe(item.index)
-        await screenshotSelection(item.name)
-      }
-      await page.callMethod('onSelectionStyleChange', 0)
+  itIf(!isAppWebView)('rich-text ::selection 样式切换和恢复默认', async () => {
+    const cases = [
+      { index: 0, name: 'rich-text-selection-default' },
+      { index: 1, name: 'rich-text-selection-static' },
+      { index: 2, name: 'rich-text-selection-variable' }
+    ]
+    for (const item of cases) {
+      await page.callMethod('onSelectionStyleChange', item.index)
       await page.waitFor(300)
-      expect(await page.data('data.selectionStyleIndex')).toBe(0)
-      if (isWeb) {
-        await screenshotSelection('rich-text-selection-restored')
-        await page.callMethod('selectRichTextForTest', false)
-      }
-    })
+      expect(await page.data('data.selectionStyleIndex')).toBe(item.index)
+      await screenshotSelection(item.name)
+    }
+    await page.callMethod('onSelectionStyleChange', 0)
+    await page.waitFor(300)
+    expect(await page.data('data.selectionStyleIndex')).toBe(0)
+    if (isWeb) {
+      await screenshotSelection('rich-text-selection-restored')
+      await page.callMethod('selectRichTextForTest', false)
+    }
+  }, 50000)
 
-    it('rich-text user-select true', async () => {
-      await setPageData({ userSelect: true })
-      await page.waitFor(300)
-      await program.pageScrollTo(99999)
-      await page.waitFor(500)
-      await page.callMethod('queryUserSelectRect')
-      await page.waitFor(500)
-      const rectX = await page.data('data.userSelectRectX')
-      const rectY = await page.data('data.userSelectRectY')
-      const rectWidth = await page.data('data.userSelectRectWidth')
-      const rectHeight = await page.data('data.userSelectRectHeight')
-      console.log('user-select true rect:', { rectX, rectY, rectWidth, rectHeight })
-      const tapPoint = {
-        x: Math.round(rectX + 20),
-        y: Math.round(rectY + 10)
-      }
-      console.log('user-select true tap point:', tapPoint)
-      await program.tap({
-        x: tapPoint.x,
-        y: tapPoint.y,
-        duration: 3000,
-      })
-      await page.waitFor(500)
-      const image = await program.screenshot({ fullPage: true })
-      expect(image).toSaveImageSnapshot()
+  itIf(!isAppWebView)('rich-text user-select true', async () => {
+    await setPageData({ userSelect: true })
+    await page.waitFor(300)
+    await program.pageScrollTo(99999)
+    await page.waitFor(500)
+    await page.callMethod('queryUserSelectRect')
+    await page.waitFor(500)
+    const rectX = await page.data('data.userSelectRectX')
+    const rectY = await page.data('data.userSelectRectY')
+    const rectWidth = await page.data('data.userSelectRectWidth')
+    const rectHeight = await page.data('data.userSelectRectHeight')
+    console.log('user-select true rect:', { rectX, rectY, rectWidth, rectHeight })
+    const tapPoint = {
+      x: Math.round(rectX + 20),
+      y: Math.round(rectY + 10)
+    }
+    console.log('user-select true tap point:', tapPoint)
+    await program.tap({
+      x: tapPoint.x,
+      y: tapPoint.y,
+      duration: 3000,
     })
+    await page.waitFor(500)
+    const image = await program.screenshot({ fullPage: true })
+    expect(image).toSaveImageSnapshot()
+  })
 
-    it('rich-text user-select false', async () => {
-      await setPageData({ userSelect: false })
-      await page.waitFor(300)
-      await program.pageScrollTo(99999)
-      await page.waitFor(500)
-      await page.callMethod('queryUserSelectRect')
-      await page.waitFor(500)
-      const rectX = await page.data('data.userSelectRectX')
-      const rectY = await page.data('data.userSelectRectY')
-      const rectWidth = await page.data('data.userSelectRectWidth')
-      const rectHeight = await page.data('data.userSelectRectHeight')
-      console.log('user-select false rect:', { rectX, rectY, rectWidth, rectHeight })
-      const tapPoint = {
-        x: Math.round(rectX + 20),
-        y: Math.round(rectY + 10)
-      }
-      console.log('user-select false tap point:', tapPoint)
-      await program.tap({
-        x: tapPoint.x,
-        y: tapPoint.y,
-        duration: 3000,
-      })
-      await page.waitFor(500)
-      const image = await program.screenshot({ fullPage: true })
-      expect(image).toSaveImageSnapshot()
+  itIf(!isAppWebView)('rich-text user-select false', async () => {
+    await setPageData({ userSelect: false })
+    await page.waitFor(300)
+    await program.pageScrollTo(99999)
+    await page.waitFor(500)
+    await page.callMethod('queryUserSelectRect')
+    await page.waitFor(500)
+    const rectX = await page.data('data.userSelectRectX')
+    const rectY = await page.data('data.userSelectRectY')
+    const rectWidth = await page.data('data.userSelectRectWidth')
+    const rectHeight = await page.data('data.userSelectRectHeight')
+    console.log('user-select false rect:', { rectX, rectY, rectWidth, rectHeight })
+    const tapPoint = {
+      x: Math.round(rectX + 20),
+      y: Math.round(rectY + 10)
+    }
+    console.log('user-select false tap point:', tapPoint)
+    await program.tap({
+      x: tapPoint.x,
+      y: tapPoint.y,
+      duration: 3000,
     })
-  }
+    await page.waitFor(500)
+    const image = await program.screenshot({ fullPage: true })
+    expect(image).toSaveImageSnapshot()
+  })
+
 
   it('richt-text-height', async () => {
     let beforeValue = await page.data('data.richTextHeight')

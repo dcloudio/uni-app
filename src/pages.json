@@ -120,7 +120,7 @@
 				"navigationBarTitleText": "swiper | 滑块视图容器 - 动画测试"
 			}
 		},
-		// #ifdef APP || MP
+		// #ifdef APP || WEB || MP
 		{
 			"path": "pages/component/swiper/swiper-more",
 			"style": {

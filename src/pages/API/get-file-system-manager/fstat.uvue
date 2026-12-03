@@ -50,6 +50,8 @@
     filePath : string
     fd : string
     fstatSize : number
+    fstatIsFile : string
+    fstatIsDirectory : string
     existsRet : boolean
     done : boolean
     lastResult : string
@@ -62,6 +64,8 @@
     filePath: 'fsm-fstat-demo/1.txt',
     fd: '',
     fstatSize: 0,
+    fstatIsFile: '-',
+    fstatIsDirectory: '-',
     existsRet: false,
     done: false,
     lastResult: '',
@@ -81,6 +85,21 @@
     data.done = false
     data.lastResult = ''
     data.fstatSize = 0
+    data.fstatIsFile = '-'
+    data.fstatIsDirectory = '-'
+  }
+
+  function applyStats(stats : Stats) : void {
+    data.fstatSize = stats.size
+    // #ifdef APP-ANDROID
+    try {
+      data.fstatIsFile = stats.isFile() ? '是' : '否'
+      data.fstatIsDirectory = stats.isDirectory() ? '是' : '否'
+    } catch (e) {
+      data.fstatIsFile = 'err'
+      data.fstatIsDirectory = 'err'
+    }
+    // #endif
   }
 
   function applyFail(res : IUniError) {
@@ -136,7 +155,7 @@
     const options : FStatOptions = {
       fd: data.fd,
       success: (res : FStatSuccessResult) => {
-        data.fstatSize = res.stats.size
+        applyStats(res.stats)
         data.lastResult = 'success'
       },
       fail: (res : IUniError) => {
@@ -157,7 +176,7 @@
     }
     try {
       const stat = uni.getFileSystemManager().fstatSync({ fd: data.fd } as FStatSyncOptions)
-      data.fstatSize = stat.size
+      applyStats(stat)
       data.lastResult = 'success'
     } catch (e) {
       data.lastResult = 'fail'

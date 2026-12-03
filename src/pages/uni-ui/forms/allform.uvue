@@ -134,7 +134,7 @@
 		<uni-data-checkbox v-model="data.dataCheckbox" :localdata="dataCheckboxOptions" :disabled="isDisabled" />
 	</uni-forms-item>
 	<uni-forms-item label="data-picker" label-position="top">
-		<uni-data-picker v-model="data.dataPicker" :localdata="dataPickerOptions" placeholder="请选择班级"
+		<uni-data-picker v-model="data.dataPicker" :localdata="dataPickerOptions" placeholder="请选择班级" tab-placeholder="请选择"
 			:readonly="isDisabled" />
 	</uni-forms-item>
 	<uni-forms-item label="calendar-picker" label-position="top">

@@ -3,6 +3,8 @@ const fs = require("fs");
 const {
     configureToMatchImageSnapshot
 } = require('jest-image-snapshot');
+
+const g = globalThis;
 const MATCH_IMAGE_SNAPSHOTS_DIR = "__image_snapshots_for_match__";
 const toMatchImageSnapshotBase = configureToMatchImageSnapshot({
     customSnapshotIdentifier(args) {
@@ -214,3 +216,10 @@ function checkSnapshotDir(snapshotDir) {
 }
 
 const timesCalled = new Map();
+
+g.itIf = (condition) => (condition ? g.it : g.it.skip);
+g.describeIf = (condition) => (condition ? g.describe : g.describe.skip);
+
+// 可选：加一组反向的，语义更直白
+g.itUnless = (condition) => g.itIf(!condition);
+g.describeUnless = (condition) => g.describeIf(!condition);

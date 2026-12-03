@@ -540,9 +540,14 @@ namespace recycle_waterflow {
                 ItemInfo current;
                 current.index = static_cast<int>(i);
                 current.key = key;
-                auto instanceIt = this->itemInstanceMap.find(key);
-                auto instance = instanceIt != this->itemInstanceMap.end() ? instanceIt->second.lock() : nullptr;
-                current.size = instance ? instance->size : -1.0f;
+                current.size = -1.0f;
+                auto [first, last] = this->itemInstanceMap.equal_range(key);
+                for (auto entry = first; entry != last; ++entry) {
+                    if (auto instance = entry->second.lock(); instance && instance->size >= 0.0f) {
+                        current.size = instance->size;
+                        break;
+                    }
+                }
                 current.offsetX = 0.0f;
                 current.offsetY = 0.0f;
                 current.type = 0;
@@ -863,10 +868,9 @@ namespace recycle_waterflow {
 
     void RecycleWaterflow::updateItemCrossAxisSize() {
         for (auto &item: this->list) {
-            auto it = this->itemInstanceMap.find(item.key);
-            if (it != this->itemInstanceMap.end()) {
-                auto itemInstance = it->second.lock();
-                if (itemInstance) {
+            auto [first, last] = this->itemInstanceMap.equal_range(item.key);
+            for (auto entry = first; entry != last; ++entry) {
+                if (auto itemInstance = entry->second.lock()) {
                     itemInstance->updateItemCrossAxisSize(this->itemCrossAxisSize);
                 }
             }
@@ -919,6 +923,17 @@ namespace recycle_waterflow {
 
     RecycleFlowItem::RecycleFlowItem() {};
 
+    static void eraseItemInstance(IRecycleWaterflow &waterflow, const std::string &key,
+                                  const std::weak_ptr<RecycleFlowItem> &owner) {
+        auto [first, last] = waterflow.itemInstanceMap.equal_range(key);
+        for (auto entry = first; entry != last; ++entry) {
+            if (hasSameOwner(entry->second, owner)) {
+                waterflow.itemInstanceMap.erase(entry);
+                return;
+            }
+        }
+    }
+
     RecycleFlowItem::~RecycleFlowItem() {
         auto observer = std::exchange(this->resizeObserver, nullptr);
         if (!observer && this->waterflowId < 1.0) {
@@ -930,10 +945,7 @@ namespace recycle_waterflow {
             if (cacheIt != waterflowInstanceCache.end()) {
                 auto waterflow = cacheIt->second.lock();
                 if (waterflow) {
-                    auto it = waterflow->itemInstanceMap.find(key);
-                    if (it != waterflow->itemInstanceMap.end() && hasSameOwner(it->second, owner)) {
-                        waterflow->itemInstanceMap.erase(it);
-                    }
+                    eraseItemInstance(*waterflow, key, owner);
                 }
             }
             delete observer;
@@ -1049,20 +1061,26 @@ namespace recycle_waterflow {
     }
 
     void RecycleFlowItem::setInstance(std::string key) {
+        if (key.empty()) {
+            return;
+        }
         auto recycleWaterflow = this->getRecycleWaterflow();
         if (recycleWaterflow) {
-            recycleWaterflow->itemInstanceMap[key] = this->weak_from_this();
+            auto owner = this->weak_from_this();
+            auto [first, last] = recycleWaterflow->itemInstanceMap.equal_range(key);
+            for (auto entry = first; entry != last; ++entry) {
+                if (hasSameOwner(entry->second, owner)) {
+                    return;
+                }
+            }
+            recycleWaterflow->itemInstanceMap.emplace(key, owner);
         }
     }
 
     void RecycleFlowItem::removeInstance(std::string key) {
         auto recycleWaterflow = this->getRecycleWaterflow();
         if (recycleWaterflow) {
-            auto it = recycleWaterflow->itemInstanceMap.find(key);
-            if (it != recycleWaterflow->itemInstanceMap.end() &&
-                it->second.lock().get() == this) {
-                recycleWaterflow->itemInstanceMap.erase(it);
-            }
+            eraseItemInstance(*recycleWaterflow, key, this->weak_from_this());
         }
     }
 

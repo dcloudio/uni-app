@@ -89,7 +89,7 @@ defineExpose({
 	height: 32px;
 }
 .uni-number-box-plain{
-	border: 1px solid var(--uni-separator);
+	border: 1px solid var(--uni-border);
 	border-radius: 5px;
 }
 .uni-number-box-plain-btn{

@@ -2,7 +2,6 @@
   position: relative;
   flex-direction: column;
   overflow: hidden;
-  background-color: #ffffff;
 }
 
 .loading-cover {
@@ -18,7 +17,7 @@
 
 .error-text {
   background-color: #ffffff;
-  color: rgb(255, 59, 48);
+  color: var(--uni-system-red, rgb(255, 59, 48));
   padding: 15px;
 }
 
@@ -32,15 +31,15 @@
   margin-right: 10px;
   padding: 8px 10px;
   font-size: 14px;
-  color: #333333;
+  /* color: #333333; */
   border-bottom-width: 2px;
   border-bottom-style: solid;
   border-bottom-color: transparent;
 }
 
 .selected-node-item-active {
-  color: rgb(0, 122, 255);
-  border-bottom-color: rgb(0, 122, 255);
+  color: var(--uni-primary-color, #007aff);
+  border-bottom-color: var(--uni-primary-color, #007aff);
 }
 
 .list-view {
@@ -54,12 +53,12 @@
   padding: 12px 15px;
   border-bottom-width: 0.5px;
   border-bottom-style: solid;
-    border-bottom-color: #e5e5e5;
+  border-bottom-color: var(--uni-separator)
 }
 
 .item-text {
   font-size: 14px;
-  color: #333333;
+  /* color: #333333; */
 }
 
 .item-text-disabled {
@@ -75,7 +74,7 @@
 }
 
 .check {
-  color: rgb(0, 122, 255);
+  color: var(--uni-primary-color, #007aff);
   margin-left: 8px;
   /* #ifdef uniVersion>=5.36 */
   font-family: uni-icon;
@@ -108,7 +107,7 @@
 }
 
 .selected-node-item:focus {
-  border-bottom-color: rgb(0, 122, 255);
+	border-bottom-color: var(--uni-primary-color, #007aff);
 }
 
 .list-item {
@@ -117,11 +116,11 @@
 }
 
 .list-item:hover {
-  background-color: rgba(0, 0, 0, 0.04);
+  background-color: var(--uni-hover-bg);
 }
 
 .list-item:focus {
-  background-color: rgba(0, 0, 0, 0.06);
+  background-color: var(--uni-hover-bg);
 }
 /* #endif */
 
@@ -139,7 +138,7 @@
   }
 
   .item-text-active {
-    color: rgb(0, 122, 255);
+    color: var(--uni-primary-color, #007aff);
   }
 
   .check {
@@ -148,11 +147,8 @@
 }
 /* #endif */
 
+/* #ifdef uniVersion <5.41 */
 @media (prefers-color-scheme: dark) {
-  .uni-data-picker-view {
-    background-color: #2d2d2d;
-  }
-
   .error-text {
     background-color: #2d2d2d;
     color: rgb(255, 91, 95);
@@ -205,3 +201,4 @@
   }
   /* #endif */
 }
+/* #endif */

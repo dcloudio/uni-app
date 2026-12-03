@@ -3,14 +3,14 @@ import { UniVerifyManagerCustomLoginOptions, UniVerifyManagerPreLoginSuccess } f
 export function verifyOptions(options : UniVerifyManagerCustomLoginOptions, preLoginSuccess : UniVerifyManagerPreLoginSuccess): number {
   // 1. 验证有没有弹窗
   // @ts-ignore
-  const pages = globalThis.getCurrentPages() as UniPageImpl[];
+  /* const pages = globalThis.getCurrentPages() as UniPageImpl[];
   if (pages.length == 0) {
     return 40002
   }
   let topPage : UniPage = pages[pages.length - 1];
   if (topPage == null) {
       return 40002;
-  }
+  } */
   /* const dialogPages = topPage.getDialogPages();
 
   if (dialogPages.length > 0) {
@@ -19,10 +19,10 @@ export function verifyOptions(options : UniVerifyManagerCustomLoginOptions, preL
     return 40002
   } */
 
-  const rootView = ((topPage.vm as object)['$el'] as UniElement | null)?.parentElement as UniElement | null;
+  /* const rootView = ((topPage.vm as object)['$el'] as UniElement | null)?.parentElement as UniElement | null;
   if (!rootView) {
     return 40002
-  }
+  } */
 
   // 2. 验证传参数是否正确
   const res =

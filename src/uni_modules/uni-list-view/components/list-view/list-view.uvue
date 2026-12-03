@@ -270,6 +270,7 @@ defineExpose({
         type RecycleList,
         type SectionState,
     } from '../../common/web/recycle-list'
+    import { getObservedBorderBoxHeight } from '../../common/web/resize-observer'
 
     defineOptions({
         name: 'list-view',
@@ -638,7 +639,7 @@ defineExpose({
                 }
                 size = height
             } else if (entry.target === headerElement.value)
-                headerSize = entry.borderBoxSize[0].blockSize
+                headerSize = getObservedBorderBoxHeight(entry)
         }
         queueLayout()
     })

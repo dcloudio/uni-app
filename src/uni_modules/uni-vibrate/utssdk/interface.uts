@@ -87,6 +87,7 @@ export type VibrateLongCompleteCallback = (result : VibrateLongComplete) => void
 
 export type VibrateShortOptions = {
   /**
+   * 震动强度类型，有效值为：heavy、medium、light
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "unixVer": "5.08" },
@@ -102,6 +103,7 @@ export type VibrateShortOptions = {
    */
   type : VibrateShortType,
   /**
+   * 接口调用成功的回调函数
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "unixVer": "5.08" },
@@ -117,6 +119,7 @@ export type VibrateShortOptions = {
    */
   success ?: VibrateShortSuccessCallback,
   /**
+   * 接口调用失败的回调函数
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "unixVer": "5.08" },
@@ -132,6 +135,7 @@ export type VibrateShortOptions = {
    */
   fail ?: VibrateShortFailCallback,
   /**
+   * 接口调用结束的回调函数（调用成功、失败都会执行）
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "unixVer": "5.08" },
@@ -150,6 +154,7 @@ export type VibrateShortOptions = {
 
 export type VibrateLongOptions = {
   /**
+   * 接口调用成功的回调函数
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "unixVer": "5.08" },
@@ -165,6 +170,7 @@ export type VibrateLongOptions = {
    */
   success ?: VibrateLongSuccessCallback,
   /**
+   * 接口调用失败的回调函数
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "unixVer": "5.08" },
@@ -180,6 +186,7 @@ export type VibrateLongOptions = {
    */
   fail ?: VibrateLongFailCallback,
   /**
+   * 接口调用结束的回调函数（调用成功、失败都会执行）
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "unixVer": "5.08" },

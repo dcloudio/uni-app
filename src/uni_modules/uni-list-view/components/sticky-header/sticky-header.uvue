@@ -31,6 +31,7 @@ const sectionId = inject<number>('__uni_recycle_section_id', 0)
     import { inject, onBeforeUnmount, onMounted, ref } from 'vue'
     import { UniStickyHeaderElement } from '../../common/element'
     import type { SectionState } from '../../common/web/recycle-list'
+    import { getObservedBorderBoxHeight } from '../../common/web/resize-observer'
 
     defineOptions({
         name: 'sticky-header',
@@ -45,7 +46,7 @@ const sectionId = inject<number>('__uni_recycle_section_id', 0)
     }>('__uni_recycle_section')!
     const observer = new UniResizeObserver(entries => {
         if (element.value && element.value.isConnected) {
-            updateHeaderSize(entries[entries.length - 1].borderBoxSize[0].blockSize)
+            updateHeaderSize(getObservedBorderBoxHeight(entries[entries.length - 1]))
         }
     })
     onMounted(() => {

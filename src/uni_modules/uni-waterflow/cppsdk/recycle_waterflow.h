@@ -52,9 +52,11 @@ namespace recycle_waterflow {
         virtual float getItemSize(const std::string key) { return -1.0; };
 
         virtual float getItemCrossAxisSize() { return -1.0; };
-        // Lock ownership while cross-thread cleanup is pending.
-        // 异步注销期间，读取方通过 lock() 保持列表项存活。
-        std::unordered_map<std::string, std::weak_ptr<IRecycleFlowItem>> itemInstanceMap;
+        // 即使业务数据的 key 唯一，flow-item 实例 A 入池后仍保留原 key，实例 B 也可能绑定到这个 key。
+        // 如果 B 的登记覆盖了 A，B 换 key 或销毁时就会删掉这个 key 唯一的登记。
+        // A 再次显示时自身的 key 没变，因而不会触发 updateKey 重新登记，后续重排也无法向 A 下发坐标和列宽。
+        // 同一 key 下保留各实例的弱引用。同一实例只登记一次，换 key 或异步析构清理时只移除自己的记录。
+        std::unordered_multimap<std::string, std::weak_ptr<IRecycleFlowItem>> itemInstanceMap;
     };
     // common end
 

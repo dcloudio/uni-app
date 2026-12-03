@@ -353,6 +353,8 @@
 	const isFocused = ref<boolean>(false)
 	const passwordVisible = ref<boolean>(false)
 	const lastChangeValue = ref<string | null>(null)
+	// 清空可能先于原生 blur 到达，不能让随后携带旧值的 blur 撤销清空。
+	let clearPendingBlur = false
 
 	const nameValue = computed((): string => props.name ?? '')
 	const placeholderValue = computed((): string => props.placeholder ?? '')
@@ -406,12 +408,14 @@
 		if (props.disabled == true) {
 			return currentValue.value
 		}
+		clearPendingBlur = false
 		const value = event.detail.value
 		applyInput(value)
 		return value
 	}
 
 	function onFocus(event : UniInputFocusEvent | UniTextareaFocusEvent) {
+		clearPendingBlur = false
 		isFocused.value = true
 		lastChangeValue.value = null
 		emit('focus', event)
@@ -420,6 +424,10 @@
 	function onBlur(event : UniInputBlurEvent | UniTextareaBlurEvent) {
 		isFocused.value = false
 		inputFocus.value = false
+		if (clearPendingBlur) {
+			event.detail.value = currentValue.value
+			clearPendingBlur = false
+		}
 		const value = syncValue(event.detail.value)
 		emit('blur', event)
 		emitChange(value)
@@ -438,6 +446,7 @@
 		if (props.disabled == true) {
 			return
 		}
+		clearPendingBlur = isFocused.value
 		applyInput('')
 		lastChangeValue.value = ''
 		emit('clear')

@@ -1,4 +1,5 @@
 const {
+  isAndroid,
   isHarmony,
   isUnsupported,
   pagePath,
@@ -41,6 +42,15 @@ describe('FileSystemManager.fstat', () => {
     await callMethodAndWait(page, 'fstatSync')
     expect(await readData(page, 'lastResult')).toEqual('success')
     expect(await readData(page, 'fstatSize')).toEqual(BASE_SIZE)
+  })
+
+  const androidIt = isAndroid ? it : it.skip
+
+  androidIt.each(['fstat', 'fstatSync'])('%s reports a regular file through isFile and isDirectory', async (method) => {
+    await callMethodAndWait(page, method)
+    expect(await readData(page, 'lastResult')).toEqual('success')
+    expect(await readData(page, 'fstatIsFile')).toEqual('是')
+    expect(await readData(page, 'fstatIsDirectory')).toEqual('否')
   })
 
   it('reports an invalid descriptor', async () => {

@@ -167,6 +167,11 @@
      */
     disableUserSelectMenu ?: boolean,
     iosAllowsInlineMediaPlayback ?: boolean,
+    /**
+     * 是否隐藏 iOS 网页输入时键盘上方的表单辅助栏，不影响键盘和候选词栏。
+     * @defaultValue false
+     */
+    iosHideInputAccessoryView ?: boolean,
     darkMode ?: boolean,
     /**
      * 关联的滚动容器
@@ -208,6 +213,7 @@
     androidNestedScroll: 'all',
     disableUserSelectMenu: false,
     iosAllowsInlineMediaPlayback: false,
+    iosHideInputAccessoryView: false,
     darkMode: true,
     associativeContainer: ''
   });
@@ -295,6 +301,11 @@
   watchEffect(() => {
     const iosAllowsInlineMediaPlayback = props.iosAllowsInlineMediaPlayback
     native.webview?.setIOSAllowsInlineMediaPlayback(iosAllowsInlineMediaPlayback)
+  })
+
+  watchEffect(() => {
+    const iosHideInputAccessoryView = props.iosHideInputAccessoryView
+    native.webview?.setIOSHideInputAccessoryView(iosHideInputAccessoryView)
   })
 	// #endif
 
@@ -478,6 +489,7 @@
 
     // #ifdef APP-IOS
     native.webview = new NativeWebView(e.detail.element, props.iosAllowsInlineMediaPlayback);
+    native.webview?.setIOSHideInputAccessoryView(props.iosHideInputAccessoryView)
     // #endif
 
     // #ifdef APP-ANDROID

@@ -170,7 +170,6 @@ page {
 .native-input,
 .native-textarea,
 .picker-control {
-	flex: 1;
 	width: 100%;
 	font-size: 14px;
 	color: var(--text-color, #333333);
@@ -182,7 +181,12 @@ page {
 	background-color: var(--list-background-color, #ffffff);
 }
 
+.picker-control {
+	flex: 1;
+}
+
 .native-input {
+	height: 38px;
 	min-height: 38px;
 	padding: 0 10px;
 	border-width: 1px;
@@ -192,6 +196,7 @@ page {
 }
 
 .native-textarea {
+	height: 76px;
 	min-height: 76px;
 	padding: 8px 10px;
 	border-width: 1px;

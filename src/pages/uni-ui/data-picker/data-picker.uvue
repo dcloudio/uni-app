@@ -67,6 +67,7 @@
   <text class="uni-h4">externalClass 自定义输入框、弹出框样式</text>
   <uni-data-picker placeholder="请选择班级" popup-title="请选择" tab-placeholder="请选择" :localdata="classDataTree"
     v-model="externalClassValue" input-class="demo-picker-input" error-class="demo-picker-error"
+    title-class="demo-picker-title" close-class="demo-picker-close"
     popup-class="demo-picker-popup" mask-class="demo-picker-mask" @change="onchange"
     @nodeclick="onnodeclick" @popupopened="onpopupopened" @popupclosed="onpopupclosed"></uni-data-picker>
 
@@ -287,6 +288,15 @@
     color: #ea580c;
   }
 
+  .demo-picker-title {
+    color: #16a34a;
+    font-weight: 700;
+  }
+
+  .demo-picker-close {
+    width: 60px;
+  }
+
   .demo-picker-popup {
     height: 300px;
     background-color: #f0fdf4;
@@ -336,6 +346,10 @@
 
     .demo-picker-error {
       color: #ff9c6e;
+    }
+
+    .demo-picker-title {
+      color: #4ade80;
     }
 
     .demo-picker-popup {

@@ -208,6 +208,8 @@ for (const platform of platforms) {
 }
 
 for (const [component, platform] of [
+  ['input', 'APP-ANDROID'],
+  ['textarea', 'APP-ANDROID'],
   ['input', 'APP-HARMONY'],
   ['textarea', 'APP-HARMONY'],
   ['input', 'APP-IOS'],

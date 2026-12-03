@@ -319,9 +319,9 @@
         <textarea class="textarea-instance" :placeholder="`占位符字体大小为${data.textareaPlaceholderClass == '' ? '15px' : '30px'}`" :placeholder-class="data.textareaPlaceholderClass"  />
       </view>
       <view class="textarea-wrap">
-        <button @click="togglePlaceholderClass">切换 placeholder-class</button>
+        <button style="margin: 0 0 10px 10px;" @click="togglePlaceholderClass">切换 placeholder-class</button>
       </view>
-      <view class="uni-title-text">
+      <view class="title-wrap">
         <text>style 设置 font-size:20px</text>
       </view>
       <view class="textarea-wrap">
@@ -353,7 +353,9 @@
         <textarea class="textarea-instance" style="font-size: 20px;padding: 5px;" :auto-height="true" value="font-size: 20px;padding: 5px;" />
       </view>
 
-      <text class="uni-title-text">textarea样式大合集</text>
+      <view class="title-wrap">
+        <view>textarea样式大合集</view>
+      </view>
       <view class="textarea-wrap">
         <textarea class="textarea-all-styles" value="样式效果：文本颜色深蓝色、字号16px、字重400、行高1.5、文本居左对齐；外边距10px、内边距10px；圆角8px；浅蓝色渐变背景、蓝色边框、透明度70%、阴影效果。" />
       </view>
@@ -373,6 +375,10 @@
         <textarea class="textarea-instance pacifico-font" v-model="data.customFontValue" :auto-height="true"
           :adjust-position="true" />
       </view>
+      <view class="title-wrap">
+        <view>默认 color 的禁用状态 textarea</view>
+      </view>
+      <textarea style="height: 40px; margin: 10px;" :disabled="true" value="默认 color 的禁用状态 textarea" />
     </view>
 </template>
 

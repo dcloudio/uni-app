@@ -36,6 +36,7 @@
 }
 .uni-palceholder {
 	color:var(--uni-placeholder-text);
+	font-size: 14px;
 	flex: 1;
 }
 .uni-value-disabled {
@@ -112,16 +113,12 @@
 /* #endif */
 
 .uni-data-tree-mask {
-  /* #ifdef WEB */
-  cursor: pointer;
-  /* #endif */
   position: fixed;
   left: 0;
   top: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.30);
-  flex-direction: column;
+  background-color: var(--uni-sheet-overlay, rgba(0, 0, 0, 0.30));
   z-index: 199;
   opacity: 0;
   transition-property: opacity;
@@ -168,39 +165,47 @@
 .dialog-caption {
   position: relative;
   flex-direction: row;
-  /* background-color: #ffffff; */
+  align-items: center;
+  height: 44px;
   border-bottom-width: 1px;
   border-bottom-style: solid;
-  border-bottom-color: #e5e5e5;
-}
-
-.dialog-title-view {
-  flex: 1;
+  border-bottom-color: var(--uni-border, #e5e5e5);
 }
 
 .dialog-title {
-  align-self: center;
-  padding: 0 10px;
+  flex: 1;
+  height: 44px;
+  padding-left: 44px;
+  padding-right: 44px;
+  text-align: center;
   font-size: 15px;
   font-weight: 500;
-  color: #333333;
+  /* color: #333333; */
   line-height: 44px;
 }
 
 .dialog-close {
   position: absolute;
+  left: 0;
   top: 0;
-  right: 0;
   bottom: 0;
+  width: 44px;
   flex-direction: row;
   align-items: center;
-  padding: 0 15px;
+  justify-content: center;
+  z-index: 2;
 }
 
+.uni-close {
+  font-family: uni-icon;
+  font-size: 20px;
+}
+
+/* #ifdef uniVersion < 5.36 */
 .dialog-close-plus {
   width: 16px;
   height: 2px;
-  background-color: #657180;
+  background-color: #999999;
   border-radius: 2px;
   transform: rotate(45deg);
 }
@@ -209,6 +214,7 @@
   position: absolute;
   transform: rotate(-45deg);
 }
+/* #endif */
 
 /* #ifdef WEB */
 .uni-data-tree-input {
@@ -231,13 +237,13 @@
 }
 
 .dialog-close:focus .dialog-close-plus {
-  background-color: #0958d9;
+  background-color: var(--uni-primary-color);
 }
 /* #endif */
 
 /* #ifdef WEB */
 /* Web 宽屏：picker 按下拉浮层展示，位置与宽度由组件内联样式锚定触发区 */
-@media all and (min-width: 700px) {
+@media all and (min-width: 768px) {
   .uni-data-tree-dialog {
     position: fixed;
     left: 0;

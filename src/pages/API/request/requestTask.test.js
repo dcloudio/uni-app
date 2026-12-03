@@ -12,10 +12,21 @@ describe('ExtApi-RequestTask', () => {
 
   const PAGE_PATH = '/pages/API/request/requestTask'
   let page;
+  let resultTextarea;
+
+  async function waitForResult(includedTexts, excludedTexts = []) {
+    await page.waitFor(async () => {
+      const result = await resultTextarea.property('value')
+      return includedTexts.every((text) => result.includes(text)) &&
+        excludedTexts.every((text) => !result.includes(text))
+    })
+    return await resultTextarea.property('value')
+  }
 
   beforeAll(async () => {
     page = await program.reLaunch(PAGE_PATH)
     await page.waitFor('view');
+    resultTextarea = await page.$('.uni-textarea')
   });
 
 
@@ -38,42 +49,44 @@ describe('ExtApi-RequestTask', () => {
     await checkRequestTask_btn.tap()
 
 
-    await page.waitFor(8000);
-    let jest_requestTask_result = await page.data('jest_requestTask_result')
-    if (jest_requestTask_result) {
-      let res = await page.data('res')
-      let checkSuccess = res.includes('onHeadersReceived监听1') && res.includes('onHeadersReceived监听2') && res
-        .includes('onChunkReceived监听1') && res.includes('onChunkReceived监听2')
-      expect(checkSuccess).toBe(true)
+    let res = await waitForResult([
+      '流式请求结束',
+      'onHeadersReceived监听1',
+      'onHeadersReceived监听2',
+      'onChunkReceived监听1',
+      'onChunkReceived监听2'
+    ])
+    expect(res).toContain('onHeadersReceived监听1')
+    expect(res).toContain('onHeadersReceived监听2')
+    expect(res).toContain('onChunkReceived监听1')
+    expect(res).toContain('onChunkReceived监听2')
 
-      const offHeadersReceived_id_btn = await page.$('#offHeadersReceived_id')
-      await offHeadersReceived_id_btn.tap()
+    const offHeadersReceived_id_btn = await page.$('#offHeadersReceived_id')
+    await offHeadersReceived_id_btn.tap()
 
-      await checkRequestTask_btn.tap()
+    await checkRequestTask_btn.tap()
 
-      await page.waitFor(8000);
-      jest_requestTask_result = await page.data('jest_requestTask_result')
-      if (jest_requestTask_result) {
-        res = await page.data('res')
-        checkSuccess = res.includes('onHeadersReceived监听2') == false && res.includes('onHeadersReceived监听1')
-        expect(checkSuccess).toBe(true)
-      }
+    res = await waitForResult([
+      '流式请求结束',
+      'onHeadersReceived监听1'
+    ], ['onHeadersReceived监听2'])
+    expect(res).toContain('onHeadersReceived监听1')
+    expect(res).not.toContain('onHeadersReceived监听2')
 
-      const offChunkReceived_observe_btn = await page.$('#offChunkReceived_observe')
-      await offChunkReceived_observe_btn.tap()
-      const offHeadersReceived_observe_btn = await page.$('#offHeadersReceived_observe')
-      await offHeadersReceived_observe_btn.tap()
+    const offChunkReceived_observe_btn = await page.$('#offChunkReceived_observe')
+    await offChunkReceived_observe_btn.tap()
+    const offHeadersReceived_observe_btn = await page.$('#offHeadersReceived_observe')
+    await offHeadersReceived_observe_btn.tap()
 
-      await checkRequestTask_btn.tap()
+    await checkRequestTask_btn.tap()
 
-      await page.waitFor(8000);
-      jest_requestTask_result = await page.data('jest_requestTask_result')
-      if (jest_requestTask_result) {
-        res = await page.data('res')
-        checkSuccess = res.includes('点击了 offHeadersReceived') && res.includes('点击了 offChunkReceived')
-        expect(checkSuccess).toBe(true)
-      }
-    }
-  })
+    res = await waitForResult([
+      '流式请求结束',
+      '点击了 offHeadersReceived',
+      '点击了 offChunkReceived'
+    ])
+    expect(res).toContain('点击了 offHeadersReceived')
+    expect(res).toContain('点击了 offChunkReceived')
+  }, 40000)
 
 });

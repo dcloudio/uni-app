@@ -1400,7 +1400,7 @@ onBackPress(() : boolean => {
 /* #endif */
 .uni-combobox-pop__item--selected,
 .uni-combobox-pop__item--highlight {
-	background-color: rgba(0, 0, 0, 0.04);
+	background-color: var(--uni-hover-bg);
 }
 
 .uni-combobox-pop__empty {

@@ -103,6 +103,9 @@
         <view class="input-wrapper">
           <input id="uni-input-disable" class="uni-input" :disabled="true" value="禁用状态 input" />
         </view>
+        <view class="input-wrapper">
+          <input class="uni-flex-item" :disabled="true" value="默认 color 的禁用状态 input" />
+        </view>
       </view>
 
       <view>
@@ -811,7 +814,7 @@
   .placeholder-class{
     font-size: 30px;
   }
-  
+
   .input-vertical-center-wrapper {
     position: relative;
     height: 32px;

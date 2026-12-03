@@ -63,6 +63,28 @@ describe('easyinput', () => {
     expect(await page.data('data.eyesCount')).toBe(2)
   })
 
+  it('keeps clear when a later blur carries the value from before clear', async () => {
+    const basicInput = await page.$('.test-basic-input')
+    await basicInput.trigger('focus', { value: '初始内容' })
+    await basicInput.input('清空前的内容')
+    const clearIcon = await page.$('.test-clear-icon')
+    await clearIcon.tap()
+    await basicInput.trigger('blur', { value: '清空前的内容' })
+
+    expect(await page.data('data.basicValue')).toBe('')
+    expect(await basicInput.value()).toBe('')
+    expect(await page.data('data.clearCount')).toBe(1)
+    expect(await page.data('data.changeCount')).toBe(0)
+    expect(await page.data('data.blurCount')).toBe(1)
+
+    await basicInput.trigger('focus', { value: '' })
+    await basicInput.input('重新输入')
+    await basicInput.trigger('blur', { value: '重新输入' })
+    expect(await page.data('data.basicValue')).toBe('重新输入')
+    expect(await page.data('data.lastChangeValue')).toBe('重新输入')
+    expect(await page.data('data.changeCount')).toBe(1)
+  })
+
   it('renders textarea and blocks actions while disabled', async () => {
     expect(await page.$('.test-textarea')).not.toBeNull()
     expect(await page.$('.test-disabled-icon')).toBeNull()

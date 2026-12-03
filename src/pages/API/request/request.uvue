@@ -203,7 +203,6 @@
     headerUrls: string[];
     contentTypeUrls: string[];
     postUrls: string[];
-    jest_requestTask_result: boolean;
     jest_result: boolean;
     jest_result_data: string;
     jest_complete: boolean;
@@ -256,7 +255,6 @@
       "/api/http/contentType/xWwwFormUrlencoded",
     ],
     //自动化测试例专用
-    jest_requestTask_result: false,
     jest_result: false,
     jest_complete: false,
     jest_result_data: ""

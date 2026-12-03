@@ -30,7 +30,6 @@ public:
   void updateAutoFocus(bool auto_focus);
   void updateFontSize(const std::string &value);
   void updateColor(const std::string &value);
-  void updateLineHeight(const std::string &value);
   void updateLetterSpacing(const std::string &value);
   void updateFontWeight(const std::string &value);
   void updateFontStyle(const std::string &value);
@@ -95,7 +94,6 @@ private:
   float font_size_ = 16.0f;
   std::string font_size_value_;
   std::string color_;
-  std::string line_height_;
   std::string letter_spacing_;
   std::string font_weight_;
   std::string font_style_;

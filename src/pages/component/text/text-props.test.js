@@ -37,7 +37,7 @@ describe('text-props', () => {
         await page.waitFor('#single-character-explicit-line-height')
         await page.waitFor(300)
         const info = await program.callUniMethod('getWindowInfo')
-        const pixelTolerance = 1 / info.pixelRatio
+        const physicalPixelTolerance = 1 + 1e-4
 
         for (const prefix of ['single-character', 'single-character-flat']) {
           const explicit = await page.$('#' + prefix + '-explicit-line-height')
@@ -46,12 +46,16 @@ describe('text-props', () => {
           expect(reference).not.toBeNull()
           expect(await explicit.text()).toBe('0')
           expect(await reference.text()).toBe('0')
-          const actualSize = await explicit.size()
-          const referenceSize = await reference.size()
+          // size() 读取整数 offset 尺寸，使用 DOMRect 保留亚像素精度。
+          const actualSize = await page.callMethod('getSingleCharacterRectForTest', prefix + '-explicit-line-height')
+          const referenceSize = await page.callMethod('getSingleCharacterRectForTest', prefix + '-normal-line-height')
+          expect(actualSize).not.toBeNull()
+          expect(referenceSize).not.toBeNull()
           expect(referenceSize.width).toBeGreaterThan(0)
-          expect(Math.abs(actualSize.width - referenceSize.width))
-            .toBeLessThanOrEqual(pixelTolerance)
-          expect(Math.abs(actualSize.height - 22)).toBeLessThanOrEqual(pixelTolerance)
+          expect(Math.abs(actualSize.width - referenceSize.width) * info.pixelRatio)
+            .toBeLessThanOrEqual(physicalPixelTolerance)
+          expect(Math.abs(actualSize.height - 22) * info.pixelRatio)
+            .toBeLessThanOrEqual(physicalPixelTolerance)
         }
       } finally {
         await setPageData({ singleCharacterAutoTest: false })

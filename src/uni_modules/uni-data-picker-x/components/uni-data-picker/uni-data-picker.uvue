@@ -24,14 +24,14 @@
             </view>
           </scroll-view>
           <text flatten v-else-if="dataPicker.error==null&&!dataPicker.loading" class="uni-palceholder">{{placeholder}}</text>
-          <view class="arrow-area">
-            <!-- #ifdef uniVersion >=5.36 -->
-						<text flatten class="uni-down-arrow-iconfont" :class="props.arrowClass">{{`\uE601`}}</text>
-            <!-- #endif -->
-						<!-- #ifdef uniVersion <5.36 -->
+          <!-- #ifdef uniVersion >=5.36 -->
+          <text flatten class="uni-down-arrow-iconfont" :class="props.arrowClass">{{`\uE601`}}</text>
+          <!-- #endif -->
+					<!-- #ifdef uniVersion <5.36 -->
+					<view class="arrow-area">
             <view class="input-arrow" flatten></view>
-            <!-- #endif -->
           </view>
+          <!-- #endif -->
         </view>
       </slot>
       <view v-if="dataPicker.loading && !isOpened" class="uni-field-loading">
@@ -54,17 +54,20 @@
     >
       <view class="dialog-caption" @touchstart="onTitleTouchStart" @touchmove="onTitleTouchMove"
         @touchend="onTouchEnd" @touchcancel="onTouchEnd">
-        <view class="dialog-title-view" flatten>
-          <text class="dialog-title" flatten>{{popupTitle}}</text>
-        </view>
-        <view class="dialog-close" @click="handleClose"
+        <text class="dialog-title" :class="props.titleClass" flatten>{{popupTitle}}</text>
+        <view class="dialog-close" :class="props.closeClass" @click="handleClose"
           <!-- #ifdef WEB -->
           tabindex="0"
           @keydown="onCloseKeydown"
           <!-- #endif -->
         >
-          <view class="dialog-close-plus" data-id="close" flatten></view>
-          <view class="dialog-close-plus dialog-close-rotate" data-id="close" flatten></view>
+          <!-- #ifdef uniVersion >= 5.36 -->
+          <text flatten class="uni-close">{{`\uE650`}}</text>
+          <!-- #endif -->
+          <!-- #ifdef uniVersion < 5.36 -->
+          <view class="dialog-close-plus" flatten></view>
+          <view class="dialog-close-plus dialog-close-rotate" flatten></view>
+          <!-- #endif -->
         </view>
       </view>
       <view class="dialog-body" @touchstart="onBodyTouchStart" @touchmove="onBodyTouchMove"
@@ -189,6 +192,22 @@
       default: ''
     },
     /**
+     * @description 弹出窗口标题的 external class
+     * @default ""
+     */
+    titleClass: {
+      type: String,
+      default: ''
+    },
+    /**
+     * @description 关闭按钮的 external class
+     * @default ""
+     */
+    closeClass: {
+      type: String,
+      default: ''
+    },
+    /**
      * @description 弹出窗口的 external class
      * @default ""
      */
@@ -215,7 +234,7 @@
     }
   })
   defineOptions({
-    externalClasses: ['input-class','arrow-class', 'error-class', 'popup-class', 'mask-class', 'cover-class']
+    externalClasses: ['input-class','arrow-class', 'error-class', 'title-class', 'close-class', 'popup-class', 'mask-class', 'cover-class']
   })
 
   const dataPicker = useDataPicker(props)

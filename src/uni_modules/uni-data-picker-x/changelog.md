@@ -1,3 +1,6 @@
+## 1.0.5 (2026-12-03)
+- 弹出窗口关闭按钮移至标题左侧，关闭图标在 uniVersion 5.36+ 使用 iconfont
+- 新增 `title-class`、`close-class` external class，支持自定义弹层标题与关闭按钮样式
 ## 1.0.4 (2026-11-30)
 - `readonly` 属性改为 `disabled`，不兼容旧属性；禁用时触发区不可交互、不再打开弹层，已选文字置灰
 - 移除 `inputclick` 事件
