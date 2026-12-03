@@ -48,7 +48,7 @@ export function init() {
     ...(isNormalCompileTarget()
       ? [uniWorkersPlugin(), uniDecryptUniModulesPlugin()]
       : []),
-    uniHBuilderXConsolePlugin('uni.__log__'),
+    uniHBuilderXConsolePlugin(isDom2 ? 'uni.__f__' : 'uni.__log__'),
     // 非 isNormalCompileTarget 时（ext-api模式），仍需要编译 uni_modules 获取 js code
     uniUTSAppUniModulesPlugin({
       x: true,

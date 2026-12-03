@@ -1,3 +1,4 @@
+import { formatConsoleError } from '@dcloudio/uni-shared'
 import { originalConsole } from './console/utils'
 import type { SendFn } from './utils'
 
@@ -28,21 +29,7 @@ export function sendErrorMessages(errors: any[]) {
       if (isPromiseRejection) {
         err = err.reason
       }
-      if (err instanceof Error && err.stack) {
-        if (err.message && !err.stack.includes(err.message)) {
-          return `${prefix}${err.message}
-${err.stack}`
-        }
-        return `${prefix}${err.stack}`
-      }
-      if (typeof err === 'object' && err !== null) {
-        try {
-          return prefix + JSON.stringify(err)
-        } catch (err) {
-          return prefix + String(err)
-        }
-      }
-      return prefix + String(err)
+      return prefix + formatConsoleError(err)
     })
     .filter(Boolean)
   if (data.length > 0) {
