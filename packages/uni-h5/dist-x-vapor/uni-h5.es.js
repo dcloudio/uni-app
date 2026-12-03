@@ -19644,6 +19644,7 @@ const _sfc_main$j = /* @__PURE__ */ defineVaporComponent({
   },
   __name: "picker-view",
   props: {
+    modelValue: { type: Array },
     indicatorStyle: { default: "", type: String },
     indicatorClass: { default: "", type: null },
     maskClass: { default: "", type: null },
@@ -19652,7 +19653,7 @@ const _sfc_main$j = /* @__PURE__ */ defineVaporComponent({
     name: { default: "", type: String },
     value: { default: () => [], type: Array }
   },
-  emits: ["change"],
+  emits: ["update:modelValue", "update:value", "change"],
   setup(__props, { emit: __emit }) {
     const props2 = __props;
     class UniPickerViewChangeEvent extends UniCustomEvent$1 {
@@ -19690,12 +19691,13 @@ const _sfc_main$j = /* @__PURE__ */ defineVaporComponent({
       setTimeout(() => {
         for (let i = 0; i < columns.length; i++) {
           const api2 = columns[i];
-          const index2 = indexes[i];
+          const index2 = innerValue.value[i] ?? 0;
           api2.setScrollTop(index2);
         }
       }, 30);
     }
-    watch(() => props2.value, (newValue) => {
+    const valueProp = computed(() => props2.modelValue ?? props2.value);
+    watch(valueProp, (newValue) => {
       syncFromProp(normalizeValue2(newValue));
     }, { deep: true });
     watch(itemHeight, () => {
@@ -19717,11 +19719,30 @@ const _sfc_main$j = /* @__PURE__ */ defineVaporComponent({
         columns.splice(i, 1);
       }
     }
-    function onColumnIndexChange(col, index2) {
+    function syncControlledValue() {
+      const value = props2.modelValue;
+      if (value == null)
+        return;
+      const indexes = normalizeValue2(value);
+      if (!sameArrayValues(innerValue.value, indexes))
+        syncFromProp(indexes);
+    }
+    function emitModelValue(indexes) {
+      const controlled = props2.modelValue != null;
+      emit2("update:modelValue", indexes.slice());
+      emit2("update:value", indexes.slice());
+      if (controlled)
+        nextTick(syncControlledValue);
+    }
+    async function onColumnIndexChange(col, index2) {
       const curr = innerValue.value.slice();
       if (curr[col] !== index2) {
         curr[col] = index2;
         innerValue.value = curr;
+        const controlled = props2.modelValue != null;
+        emitModelValue(curr);
+        if (controlled)
+          await nextTick();
         emit2("change", new UniPickerViewChangeEvent(curr));
       }
     }
@@ -19739,13 +19760,17 @@ const _sfc_main$j = /* @__PURE__ */ defineVaporComponent({
     });
     const formCtx = inject(FORM_KEY, null);
     onMounted(() => {
-      const initialValue = props2.value;
+      const initialValue = valueProp.value.slice();
       if (formCtx && props2.name) {
         formCtx.registerField({
           name: props2.name,
           getValue: () => innerValue.value,
           reset: () => {
-            syncFromProp(normalizeValue2(initialValue));
+            const indexes = normalizeValue2(initialValue);
+            const changed = !sameArrayValues(innerValue.value, indexes) || !sameArrayValues(valueProp.value, initialValue);
+            syncFromProp(indexes);
+            if (changed)
+              emitModelValue(initialValue);
           }
         });
       }
@@ -19753,6 +19778,8 @@ const _sfc_main$j = /* @__PURE__ */ defineVaporComponent({
       syncFromProp(normalizeValue2(initialValue));
     });
     onUnmounted(() => {
+      if (formCtx && props2.name)
+        formCtx.unregisterField(props2.name);
       columns.splice(0, columns.length);
     });
     const n0 = t0$j();
@@ -22528,6 +22555,7 @@ const _sfc_main$9 = /* @__PURE__ */ defineVaporComponent({
   },
   __name: "switch",
   props: {
+    modelValue: { type: Boolean, default: void 0 },
     color: { default: "", type: String },
     disabled: { type: Boolean, default: false },
     checked: { type: Boolean, default: false },
@@ -22536,7 +22564,7 @@ const _sfc_main$9 = /* @__PURE__ */ defineVaporComponent({
     thumbActiveClass: { default: "", type: null },
     switchActiveClass: { default: "", type: null }
   },
-  emits: ["change"],
+  emits: ["update:modelValue", "update:checked", "change"],
   setup(__props, { expose: __expose, emit: __emit }) {
     var _a;
     const props2 = __props;
@@ -22555,7 +22583,8 @@ const _sfc_main$9 = /* @__PURE__ */ defineVaporComponent({
     const formCtx = inject(FORM_KEY, null);
     const labelCtx = inject(LABEL_KEY, null);
     let unregisterLabelTarget = null;
-    const isChecked = ref(props2.checked);
+    const localChecked = ref(props2.checked);
+    const isChecked = computed(() => props2.modelValue ?? localChecked.value);
     const activeStyle = computed(() => {
       if (isChecked.value && props2.color) {
         return { "background-color": props2.color };
@@ -22565,13 +22594,22 @@ const _sfc_main$9 = /* @__PURE__ */ defineVaporComponent({
     const initialChecked = ref(false);
     const enableTransition = ref(false);
     const setChecked = (checked) => {
-      isChecked.value = checked;
+      if (isChecked.value === checked)
+        return;
+      if (props2.modelValue == null)
+        localChecked.value = checked;
+      emit2("update:modelValue", checked);
+      emit2("update:checked", checked);
     };
+    watch(() => props2.modelValue, (value, previous) => {
+      if (value == null && previous != null)
+        localChecked.value = previous;
+    }, { flush: "sync" });
     watch(() => props2.checked, (value) => {
-      setChecked(value);
+      localChecked.value = value;
     });
     onMounted(() => {
-      initialChecked.value = props2.checked;
+      initialChecked.value = isChecked.value;
       if (formCtx && props2.name) {
         formCtx.registerField({
           name: props2.name,
@@ -22609,12 +22647,16 @@ const _sfc_main$9 = /* @__PURE__ */ defineVaporComponent({
       unregisterLabelTarget == null ? void 0 : unregisterLabelTarget();
       unregisterLabelTarget = null;
     });
-    const handleTap = () => {
+    const handleTap = async () => {
       if (props2.disabled) {
         return;
       }
-      setChecked(!isChecked.value);
-      emit2("change", new UniSwitchChangeEvent(isChecked.value));
+      const controlled = props2.modelValue != null;
+      const checked = !isChecked.value;
+      setChecked(checked);
+      if (controlled)
+        await nextTick();
+      emit2("change", new UniSwitchChangeEvent(checked));
     };
     __expose({
       getSwitchChecked: () => {

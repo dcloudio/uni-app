@@ -7404,6 +7404,9 @@ function findLabelTarget(id) {
     return null;
   return targets[targets.length - 1];
 }
+function sameArrayValues(a, b) {
+  return a.length === b.length && a.every((value, index2) => value === b[index2]);
+}
 function toStringOrEmpty(val) {
   if (val == null) {
     return "";
@@ -10619,6 +10622,7 @@ const _sfc_main$b = /* @__PURE__ */ Vue.defineVaporComponent({
   },
   __name: "picker-view",
   props: {
+    modelValue: { type: Array },
     indicatorStyle: { default: "", type: String },
     indicatorClass: { default: "", type: null },
     maskClass: { default: "", type: null },
@@ -10627,7 +10631,7 @@ const _sfc_main$b = /* @__PURE__ */ Vue.defineVaporComponent({
     name: { default: "", type: String },
     value: { default: () => [], type: Array }
   },
-  emits: ["change"],
+  emits: ["update:modelValue", "update:value", "change"],
   setup(__props, { emit: __emit }) {
     const props2 = __props;
     class UniPickerViewChangeEvent extends UniCustomEvent$1 {
@@ -10665,12 +10669,13 @@ const _sfc_main$b = /* @__PURE__ */ Vue.defineVaporComponent({
       setTimeout(() => {
         for (let i = 0; i < columns.length; i++) {
           const api2 = columns[i];
-          const index2 = indexes[i];
+          const index2 = innerValue.value[i] ?? 0;
           api2.setScrollTop(index2);
         }
       }, 30);
     }
-    Vue.watch(() => props2.value, (newValue) => {
+    const valueProp = Vue.computed(() => props2.modelValue ?? props2.value);
+    Vue.watch(valueProp, (newValue) => {
       syncFromProp(normalizeValue2(newValue));
     }, { deep: true });
     Vue.watch(itemHeight, () => {
@@ -10692,11 +10697,30 @@ const _sfc_main$b = /* @__PURE__ */ Vue.defineVaporComponent({
         columns.splice(i, 1);
       }
     }
-    function onColumnIndexChange(col, index2) {
+    function syncControlledValue() {
+      const value = props2.modelValue;
+      if (value == null)
+        return;
+      const indexes = normalizeValue2(value);
+      if (!sameArrayValues(innerValue.value, indexes))
+        syncFromProp(indexes);
+    }
+    function emitModelValue(indexes) {
+      const controlled = props2.modelValue != null;
+      emit2("update:modelValue", indexes.slice());
+      emit2("update:value", indexes.slice());
+      if (controlled)
+        Vue.nextTick(syncControlledValue);
+    }
+    async function onColumnIndexChange(col, index2) {
       const curr = innerValue.value.slice();
       if (curr[col] !== index2) {
         curr[col] = index2;
         innerValue.value = curr;
+        const controlled = props2.modelValue != null;
+        emitModelValue(curr);
+        if (controlled)
+          await Vue.nextTick();
         emit2("change", new UniPickerViewChangeEvent(curr));
       }
     }
@@ -12715,6 +12739,7 @@ const _sfc_main$1 = /* @__PURE__ */ Vue.defineVaporComponent({
   },
   __name: "switch",
   props: {
+    modelValue: { type: Boolean, default: void 0 },
     color: { default: "", type: String },
     disabled: { type: Boolean, default: false },
     checked: { type: Boolean, default: false },
@@ -12723,7 +12748,7 @@ const _sfc_main$1 = /* @__PURE__ */ Vue.defineVaporComponent({
     thumbActiveClass: { default: "", type: null },
     switchActiveClass: { default: "", type: null }
   },
-  emits: ["change"],
+  emits: ["update:modelValue", "update:checked", "change"],
   setup(__props, { expose: __expose, emit: __emit }) {
     var _a;
     const props2 = __props;
@@ -12741,7 +12766,8 @@ const _sfc_main$1 = /* @__PURE__ */ Vue.defineVaporComponent({
     const emit2 = __emit;
     Vue.inject(FORM_KEY, null);
     Vue.inject(LABEL_KEY, null);
-    const isChecked = Vue.ref(props2.checked);
+    const localChecked = Vue.ref(props2.checked);
+    const isChecked = Vue.computed(() => props2.modelValue ?? localChecked.value);
     const activeStyle = Vue.computed(() => {
       if (isChecked.value && props2.color) {
         return { "background-color": props2.color };
@@ -12751,17 +12777,30 @@ const _sfc_main$1 = /* @__PURE__ */ Vue.defineVaporComponent({
     Vue.ref(false);
     const enableTransition = Vue.ref(false);
     const setChecked = (checked) => {
-      isChecked.value = checked;
+      if (isChecked.value === checked)
+        return;
+      if (props2.modelValue == null)
+        localChecked.value = checked;
+      emit2("update:modelValue", checked);
+      emit2("update:checked", checked);
     };
+    Vue.watch(() => props2.modelValue, (value, previous) => {
+      if (value == null && previous != null)
+        localChecked.value = previous;
+    }, { flush: "sync" });
     Vue.watch(() => props2.checked, (value) => {
-      setChecked(value);
+      localChecked.value = value;
     });
-    const handleTap = () => {
+    const handleTap = async () => {
       if (props2.disabled) {
         return;
       }
-      setChecked(!isChecked.value);
-      emit2("change", new UniSwitchChangeEvent(isChecked.value));
+      const controlled = props2.modelValue != null;
+      const checked = !isChecked.value;
+      setChecked(checked);
+      if (controlled)
+        await Vue.nextTick();
+      emit2("change", new UniSwitchChangeEvent(checked));
     };
     __expose({
       getSwitchChecked: () => {

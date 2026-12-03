@@ -39,6 +39,7 @@
   import { ActivatableChild, FormContext, LabelContext } from '../types.ts'
 
   interface SwitchProps {
+    modelValue?: boolean;
     /**
      * switch 的颜色，同css的color
      * @uniPlatform {
@@ -212,6 +213,7 @@
     color: '',
     disabled: false,
     checked: false,
+    modelValue: undefined,
     name: '',
     thumbClass: '',
     thumbActiveClass: '',
@@ -249,6 +251,8 @@
   }
 
   const emit = defineEmits<{
+    'update:modelValue': [value: boolean]
+    'update:checked': [value: boolean]
     change : [event: UniSwitchChangeEvent]
   }>()
 
@@ -256,7 +260,8 @@
   const labelCtx = inject<LabelContext | null>(LABEL_KEY, null)
   let unregisterLabelTarget: (() => void) | null = null
 
-  const isChecked = ref(props.checked)
+  const localChecked = ref(props.checked)
+  const isChecked = computed(() => props.modelValue ?? localChecked.value)
   const activeStyle = computed(() => {
     if (isChecked.value && props.color) {
       return { 'background-color': props.color }
@@ -267,15 +272,22 @@
   const enableTransition = ref(false)
 
   const setChecked = (checked : boolean) => {
-    isChecked.value = checked
+    if (isChecked.value === checked) return
+    if (props.modelValue == null) localChecked.value = checked
+    emit('update:modelValue', checked)
+    emit('update:checked', checked)
   }
 
+  watch(() => props.modelValue, (value, previous) => {
+    if (value == null && previous != null) localChecked.value = previous
+  }, { flush: 'sync' })
+
   watch(() => props.checked, (value : boolean) => {
-    setChecked(value)
+    localChecked.value = value
   })
 
   onMounted(() => {
-    initialChecked.value = props.checked
+    initialChecked.value = isChecked.value
     // register with form if available
     if (formCtx && props.name) {
       formCtx.registerField({
@@ -316,12 +328,15 @@
     unregisterLabelTarget = null
   })
 
-  const handleTap = () => {
+  const handleTap = async () => {
     if (props.disabled) {
       return
     }
-    setChecked(!isChecked.value)
-    emit('change', new UniSwitchChangeEvent(isChecked.value))
+    const controlled = props.modelValue != null
+    const checked = !isChecked.value
+    setChecked(checked)
+    if (controlled) await nextTick()
+    emit('change', new UniSwitchChangeEvent(checked))
   }
 
   defineExpose({
