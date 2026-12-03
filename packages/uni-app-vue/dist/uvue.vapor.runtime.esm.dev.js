@@ -3355,24 +3355,6 @@ function getDeclTransforms(options, dom2) {
   if (options.type === 'uvue' && dom2) {
     styleMap.animation = createTransformAnimation(options);
     styleMap.gap = transformGap;
-    styleMap['grid-row-gap'] = styleMap.gridRowGap = _ref => {
-      var {
-        value,
-        important,
-        raws,
-        source
-      } = _ref;
-      return [createDecl('row-gap', value, important, raws, source)];
-    };
-    styleMap['grid-column-gap'] = styleMap.gridColumnGap = _ref2 => {
-      var {
-        value,
-        important,
-        raws,
-        source
-      } = _ref2;
-      return [createDecl('column-gap', value, important, raws, source)];
-    };
   }
   if (options.type === 'uvue') {
     styleMap.flex = createTransformFlex(dom2);
@@ -3461,10 +3443,10 @@ function warn$1(msg) {
     msg + args.map(a => {
       var _a, _b;
       return (_b = (_a = a.toString) == null ? void 0 : _a.call(a)) != null ? _b : JSON.stringify(a);
-    }).join(""), instance && instance.proxy || instance, trace.map(_ref3 => {
+    }).join(""), instance && instance.proxy || instance, trace.map(_ref => {
       var {
         ctx
-      } = _ref3;
+      } = _ref;
       return "at <".concat(formatComponentName(instance, ctx.type), ">");
     }).join("\n"), trace]);
   } else {
@@ -3511,11 +3493,11 @@ function formatTrace(trace) {
   });
   return logs;
 }
-function formatTraceEntry(_ref4) {
+function formatTraceEntry(_ref2) {
   var {
     ctx,
     recurseCount
-  } = _ref4;
+  } = _ref2;
   var postfix = recurseCount > 0 ? "... (".concat(recurseCount, " recursive calls)") : "";
   var instance = isVNode(ctx) ? ctx.component : ctx;
   var isRoot = instance ? instance.parent == null : false;
@@ -4063,11 +4045,11 @@ function setDevtoolsHook$1(hook, target) {
   devtools$1 = hook;
   if (devtools$1) {
     devtools$1.enabled = true;
-    buffer.forEach(_ref5 => {
+    buffer.forEach(_ref3 => {
       var {
         event,
         args
-      } = _ref5;
+      } = _ref3;
       return devtools$1.emit(event, ...args);
     });
     buffer = [];
@@ -4376,13 +4358,13 @@ var TeleportImpl = {
       updateCssVars(n2, disabled);
     }
   },
-  remove(vnode, parentComponent, parentSuspense, _ref6, doRemove) {
+  remove(vnode, parentComponent, parentSuspense, _ref4, doRemove) {
     var {
       um: unmount,
       o: {
         remove: hostRemove
       }
-    } = _ref6;
+    } = _ref4;
     var {
       shapeFlag,
       children,
@@ -4408,13 +4390,13 @@ var TeleportImpl = {
   move: moveTeleport,
   hydrate: hydrateTeleport
 };
-function moveTeleport(vnode, container, parentAnchor, _ref7, parentComponent) {
+function moveTeleport(vnode, container, parentAnchor, _ref5, parentComponent) {
   var {
     o: {
       insert
     },
     m: move
-  } = _ref7;
+  } = _ref5;
   var moveType = arguments.length > 5 && arguments[5] !== undefined ? arguments[5] : 2;
   if (moveType === 0) {
     insert(vnode.targetAnchor, container, parentAnchor);
@@ -4441,7 +4423,7 @@ function moveTeleport(vnode, container, parentAnchor, _ref7, parentComponent) {
     insert(anchor, container, parentAnchor);
   }
 }
-function hydrateTeleport(node, vnode, parentComponent, parentSuspense, slotScopeIds, optimized, _ref8, hydrateChildren, container) {
+function hydrateTeleport(node, vnode, parentComponent, parentSuspense, slotScopeIds, optimized, _ref6, hydrateChildren, container) {
   var {
     o: {
       nextSibling,
@@ -4450,7 +4432,7 @@ function hydrateTeleport(node, vnode, parentComponent, parentSuspense, slotScope
       insert,
       createText
     }
-  } = _ref8;
+  } = _ref6;
   var target = vnode.target = resolveTarget(vnode.props, querySelector, parentComponent);
   if (target) {
     var disabled = isTeleportDisabled(vnode.props);
@@ -4559,10 +4541,10 @@ var recursiveGetSubtree = instance => {
 var BaseTransitionImpl = {
   name: "BaseTransition",
   props: BaseTransitionPropsValidators,
-  setup(props, _ref9) {
+  setup(props, _ref7) {
     var {
       slots
-    } = _ref9;
+    } = _ref7;
     var instance = getCurrentInstance();
     var state = useTransitionState();
     return () => {
@@ -5806,10 +5788,10 @@ var KeepAliveImpl = {
     exclude: [String, RegExp, Array],
     max: [String, Number]
   },
-  setup(props, _ref10) {
+  setup(props, _ref8) {
     var {
       slots
-    } = _ref10;
+    } = _ref8;
     var keepAliveInstance = getCurrentInstance();
     var sharedContext = keepAliveInstance.ctx;
     var cache = /* @__PURE__ */new Map();
@@ -5892,8 +5874,8 @@ var KeepAliveImpl = {
       cache.delete(key);
       keys.delete(key);
     }
-    watch(() => [props.include, props.exclude], _ref11 => {
-      var [include, exclude] = _ref11;
+    watch(() => [props.include, props.exclude], _ref9 => {
+      var [include, exclude] = _ref9;
       include && pruneCache(name => matches(include, name));
       exclude && pruneCache(name => !matches(exclude, name));
     },
@@ -6342,10 +6324,10 @@ publicPropertiesMap.$callMethod = i => {
 var isReservedPrefix = key => key === "_" || key === "$";
 var hasSetupBinding = (state, key) => state !== EMPTY_OBJ && !state.__isScriptSetup && hasOwn(state, key);
 var PublicInstanceProxyHandlers = {
-  get(_ref12, key) {
+  get(_ref10, key) {
     var {
       _: instance
-    } = _ref12;
+    } = _ref10;
     if (key === "__v_skip") {
       return true;
     }
@@ -6429,10 +6411,10 @@ var PublicInstanceProxyHandlers = {
       }
     }
   },
-  set(_ref13, key, value) {
+  set(_ref11, key, value) {
     var {
       _: instance
-    } = _ref13;
+    } = _ref11;
     var {
       data,
       setupState,
@@ -6467,7 +6449,7 @@ var PublicInstanceProxyHandlers = {
     }
     return true;
   },
-  has(_ref14, key) {
+  has(_ref12, key) {
     var {
       _: {
         data,
@@ -6477,7 +6459,7 @@ var PublicInstanceProxyHandlers = {
         appContext,
         propsOptions
       }
-    } = _ref14;
+    } = _ref12;
     var normalizedProps;
     return !!accessCache[key] || data !== EMPTY_OBJ && hasOwn(data, key) || hasSetupBinding(setupState, key) || (normalizedProps = propsOptions[0]) && hasOwn(normalizedProps, key) || hasOwn(ctx, key) || hasOwn(publicPropertiesMap, key) || hasOwn(appContext.config.globalProperties, key);
   },
@@ -7990,11 +7972,11 @@ function baseCreateRenderer(options, createHydrationFns) {
       n2.anchor = n1.anchor;
     }
   };
-  var moveStaticNode = (_ref15, container, nextSibling) => {
+  var moveStaticNode = (_ref13, container, nextSibling) => {
     var {
       el,
       anchor
-    } = _ref15;
+    } = _ref13;
     var next;
     while (el && el !== anchor) {
       next = hostNextSibling(el);
@@ -8003,11 +7985,11 @@ function baseCreateRenderer(options, createHydrationFns) {
     }
     hostInsert(anchor, container, nextSibling);
   };
-  var removeStaticNode = _ref16 => {
+  var removeStaticNode = _ref14 => {
     var {
       el,
       anchor
-    } = _ref16;
+    } = _ref14;
     var next;
     while (el && el !== anchor) {
       next = hostNextSibling(el);
@@ -9091,19 +9073,19 @@ function baseCreateRenderer(options, createHydrationFns) {
     createApp: createAppAPI(mountApp, unmountApp, getComponentPublicInstance)
   };
 }
-function resolveChildrenNamespace(_ref17, currentNamespace) {
+function resolveChildrenNamespace(_ref15, currentNamespace) {
   var {
     type,
     props
-  } = _ref17;
+  } = _ref15;
   return currentNamespace === "svg" && type === "foreignObject" || currentNamespace === "mathml" && type === "annotation-xml" && props && props.encoding && props.encoding.includes("html") ? void 0 : currentNamespace;
 }
-function toggleRecurse(_ref18, allowed) {
+function toggleRecurse(_ref16, allowed) {
   var {
     effect,
     job,
     vapor
-  } = _ref18;
+  } = _ref16;
   if (!vapor) {
     if (allowed) {
       effect.flags |= 128;
@@ -9765,11 +9747,11 @@ function hasPropsChanged(prevProps, nextProps, emitsOptions) {
   }
   return false;
 }
-function updateHOCHostEl(_ref19, el) {
+function updateHOCHostEl(_ref17, el) {
   var {
     vnode,
     parent
-  } = _ref19;
+  } = _ref17;
   while (parent && !parent.vapor) {
     var root = parent.subTree;
     if (root.suspense && root.suspense.activeBranch === vnode) {
@@ -9836,14 +9818,14 @@ function mountSuspense(vnode, container, anchor, parentComponent, parentSuspense
     suspense.resolve(false, true);
   }
 }
-function patchSuspense(n1, n2, container, anchor, parentComponent, namespace, slotScopeIds, optimized, _ref20) {
+function patchSuspense(n1, n2, container, anchor, parentComponent, namespace, slotScopeIds, optimized, _ref18) {
   var {
     p: patch,
     um: unmount,
     o: {
       createElement
     }
-  } = _ref20;
+  } = _ref18;
   var suspense = n2.suspense = n1.suspense;
   suspense.vnode = n2;
   n2.el = n1.el;
@@ -10288,18 +10270,18 @@ var createVNodeWithArgsTransform = function () {
   }
   return _createVNode(...(vnodeArgsTransformer ? vnodeArgsTransformer(args, currentRenderingInstance) : args));
 };
-var normalizeKey = _ref21 => {
+var normalizeKey = _ref19 => {
   var {
     key
-  } = _ref21;
+  } = _ref19;
   return key != null ? key : null;
 };
-var normalizeRef = _ref22 => {
+var normalizeRef = _ref20 => {
   var {
     ref,
     ref_key,
     ref_for
-  } = _ref22;
+  } = _ref20;
   if (typeof ref === "number") {
     ref = "" + ref;
   }
@@ -10752,10 +10734,10 @@ function createComponentInstance(vnode, parent, suspense) {
   }
   return instance;
 }
-function validateComponentName(name, _ref23) {
+function validateComponentName(name, _ref21) {
   var {
     isNativeTag
-  } = _ref23;
+  } = _ref21;
   if (isBuiltInTag(name) || isNativeTag(name)) {
     warn$1("Do not use built-in or reserved HTML elements as component id: " + name);
   }
@@ -11413,11 +11395,11 @@ function isMatchParentSelector(parentSelector, el) {
   return true;
 }
 var WEIGHT_IMPORTANT = 1e3;
-function parseClassName(_ref24, parentStyles, el) {
+function parseClassName(_ref22, parentStyles, el) {
   var {
     styles,
     weights
-  } = _ref24;
+  } = _ref22;
   each(parentStyles).forEach(parentSelector => {
     if (parentSelector && el) {
       if (!isMatchParentSelector(parentSelector, el)) {
@@ -11479,12 +11461,12 @@ function parseClassList(classList, instance) {
   var el = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : null;
   return parseClassListWithStyleSheet(classList, parseStyleSheet(instance), null, el).styles;
 }
-function parseStyleSheet(_ref25) {
+function parseStyleSheet(_ref23) {
   var {
     type,
     appContext,
     root
-  } = _ref25;
+  } = _ref23;
   var component = type;
   var pageInstance = root;
   if (!pageInstance.componentStylesCache) {
@@ -11535,13 +11517,13 @@ function toStyle(el, classStyle, classStyleWeights) {
 var vShowOriginalDisplay = Symbol("_vod");
 var vShowHidden = Symbol("_vsh");
 var vShow = {
-  beforeMount(el, _ref26, _ref27) {
+  beforeMount(el, _ref24, _ref25) {
     var {
       value
-    } = _ref26;
+    } = _ref24;
     var {
       transition
-    } = _ref27;
+    } = _ref25;
     el[vShowOriginalDisplay] = el.style.getPropertyValue("display") === "none" ? "" : "flex";
     if (transition && value) {
       transition.beforeEnter(el);
@@ -11549,25 +11531,25 @@ var vShow = {
       setDisplay$1(el, value);
     }
   },
-  mounted(el, _ref28, _ref29) {
+  mounted(el, _ref26, _ref27) {
     var {
       value
-    } = _ref28;
+    } = _ref26;
     var {
       transition
-    } = _ref29;
+    } = _ref27;
     if (transition && value) {
       transition.enter(el);
     }
   },
-  updated(el, _ref30, _ref31) {
+  updated(el, _ref28, _ref29) {
     var {
       value,
       oldValue
-    } = _ref30;
+    } = _ref28;
     var {
       transition
-    } = _ref31;
+    } = _ref29;
     if (!value === !oldValue) return;
     if (transition) {
       if (value) {
@@ -11583,10 +11565,10 @@ var vShow = {
       setDisplay$1(el, value);
     }
   },
-  beforeUnmount(el, _ref32) {
+  beforeUnmount(el, _ref30) {
     var {
       value
-    } = _ref32;
+    } = _ref30;
     setDisplay$1(el, value);
   }
 };
@@ -13035,10 +13017,10 @@ function getExposed(instance) {
     }));
   }
 }
-function getRootElement(_ref33) {
+function getRootElement(_ref31) {
   var {
     block
-  } = _ref33;
+  } = _ref31;
   if (block instanceof UniElement) {
     return block;
   }
@@ -13320,12 +13302,12 @@ var createFor = function (doc, src, renderItem, getKey) {
     if (parent) insert(block.nodes, parent, anchor);
     return block;
   };
-  var update = (_ref34, newItem, newKey, newIndex) => {
+  var update = (_ref32, newItem, newKey, newIndex) => {
     var {
       itemRef,
       keyRef,
       indexRef
-    } = _ref34;
+    } = _ref32;
     if (newItem !== itemRef.value) {
       itemRef.value = newItem;
     }
@@ -13460,13 +13442,13 @@ function normalizeSource(source) {
     keys
   };
 }
-function getItem(_ref35, idx) {
+function getItem(_ref33, idx) {
   var {
     keys,
     values,
     needsWrap,
     isReadonlySource
-  } = _ref35;
+  } = _ref33;
   var value = needsWrap ? isReadonlySource ? toReadonly(toReactive(values[idx])) : toReactive(values[idx]) : values[idx];
   if (keys) {
     return [value, keys[idx], idx];
@@ -13995,14 +13977,14 @@ var getModelAssigner = vnode => {
   return isArray$1(fn) ? value => invokeArrayFns(fn, value) : fn;
 };
 var vModelText = {
-  created(el, _ref36, vnode) {
+  created(el, _ref34, vnode) {
     var {
       modifiers: {
         lazy,
         trim,
         number
       }
-    } = _ref36;
+    } = _ref34;
     el[assignKey] = getModelAssigner(vnode);
     vModelTextInit(el, trim, number || !!(vnode.props && vnode.props.type === "number"));
   },
@@ -14010,7 +13992,7 @@ var vModelText = {
     var _a;
     el.setAnyAttribute("value", (_a = _binding.value) != null ? _a : "");
   },
-  beforeUpdate(el, _ref37, vnode) {
+  beforeUpdate(el, _ref35, vnode) {
     var {
       value,
       oldValue,
@@ -14019,7 +14001,7 @@ var vModelText = {
         trim,
         number
       }
-    } = _ref37;
+    } = _ref35;
     el[assignKey] = getModelAssigner(vnode);
     vModelTextUpdate(el, oldValue, value, trim, number);
   }
