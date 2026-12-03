@@ -52,6 +52,18 @@ export function rewriteConsole() {
       ])
     }
   }
+  if (__HARMONY_VAPOR_JSVM__) {
+    if (
+      typeof UTSProxyObject === 'object' &&
+      UTSProxyObject !== null &&
+      typeof UTSProxyObject.invokeSync === 'function'
+    ) {
+      UTSProxyObject.invokeSync('__UniConsole', 'setSendConsoleMessages', [
+        [sendConsoleMessages],
+        [],
+      ])
+    }
+  }
   function wrapConsole(type: MessageType) {
     return function (...args: any[]) {
       if (process.env.UNI_CONSOLE_KEEP_ORIGINAL) {
@@ -114,6 +126,15 @@ export function rewriteConsole() {
         typeof UTSProxyObject.invokeSync === 'function'
       ) {
         UTSProxyObject.invokeSync('__UniConsole', 'restoreConsole', [])
+      }
+    }
+    if (__HARMONY_VAPOR_JSVM__) {
+      if (
+        typeof UTSProxyObject === 'object' &&
+        UTSProxyObject !== null &&
+        typeof UTSProxyObject.invokeSync === 'function'
+      ) {
+        UTSProxyObject.invokeSync('__UniConsole', 'restoreConsole', [[], []])
       }
     }
   }
