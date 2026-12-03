@@ -319,7 +319,6 @@ struct ParsedInputConfiguration {
   bool hold_keyboard = false;
   std::string_view font_size;
   std::string_view color;
-  std::string_view line_height;
   std::string_view letter_spacing;
   std::string_view font_weight;
   std::string_view font_style;
@@ -364,7 +363,7 @@ bool parseConfiguration(const std::string &configuration,
   result.hold_keyboard = fields[index++].value == "1";
   result.font_size = fields[index++].value;
   result.color = fields[index++].value;
-  result.line_height = fields[index++].value;
+  ++index; // Accept the line-height field in both formats without applying it.
   result.letter_spacing = fields[index++].value;
   result.font_weight = fields[index++].value;
   result.font_style = fields[index++].value;
@@ -509,7 +508,6 @@ void NativeInputView::applyConfiguration(const std::string &configuration) {
         : std::strtof(font_size_text.c_str(), nullptr);
     font_size_ = parsed_font_size > 0 ? parsed_font_size : 16.0f;
     assignString(color_, next.color);
-    assignString(line_height_, next.line_height);
     assignString(letter_spacing_, next.letter_spacing);
     assignString(font_weight_, next.font_weight);
     assignString(font_style_, next.font_style);
@@ -564,9 +562,6 @@ void NativeInputView::applyConfiguration(const std::string &configuration) {
     updateFontSize(std::string(next.font_size));
   }
   if (!stringEquals(color_, next.color)) updateColor(std::string(next.color));
-  if (!stringEquals(line_height_, next.line_height)) {
-    updateLineHeight(std::string(next.line_height));
-  }
   if (!stringEquals(letter_spacing_, next.letter_spacing)) {
     updateLetterSpacing(std::string(next.letter_spacing));
   }
@@ -700,9 +695,6 @@ void NativeInputView::ensureInputNode() {
   setFloatAttribute(NODE_FONT_SIZE, font_size_);
   if (!color_.empty()) {
     updateColor(color_);
-  }
-  if (!line_height_.empty()) {
-    updateLineHeight(line_height_);
   }
   if (!letter_spacing_.empty()) {
     updateLetterSpacing(letter_spacing_);
@@ -992,9 +984,6 @@ void NativeInputView::updateFontSize(const std::string &value) {
     font_size_ = 16.0f;
     resetAttribute(NODE_FONT_SIZE);
   }
-  if (!line_height_.empty()) {
-    updateLineHeight(line_height_);
-  }
 }
 
 void NativeInputView::updateColor(const std::string &value) {
@@ -1004,32 +993,6 @@ void NativeInputView::updateColor(const std::string &value) {
     resetAttribute(NODE_FONT_COLOR);
   } else {
     setColorAttribute(NODE_FONT_COLOR, value);
-  }
-}
-
-void NativeInputView::updateLineHeight(const std::string &value) {
-  line_height_ = value;
-  ensureInputNode();
-  const std::string normalized = trim(value);
-  if (normalized.empty() || normalized == "normal") {
-    resetAttribute(NODE_TEXT_INPUT_LINE_HEIGHT);
-    return;
-  }
-  float line_height = std::strtof(normalized.c_str(), nullptr);
-  if (normalized.size() >= 2 &&
-      normalized.substr(normalized.size() - 2) == "em") {
-    line_height *= font_size_;
-  } else if (!normalized.ends_with("px")) {
-    if (normalized.ends_with("%")) {
-      line_height = line_height / 100.0f * font_size_;
-    } else {
-      line_height *= font_size_;
-    }
-  }
-  if (line_height > 0) {
-    setFloatAttribute(NODE_TEXT_INPUT_LINE_HEIGHT, line_height);
-  } else {
-    resetAttribute(NODE_TEXT_INPUT_LINE_HEIGHT);
   }
 }
 

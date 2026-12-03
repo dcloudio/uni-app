@@ -71,13 +71,13 @@
      * @uniPlatform {
        "app": {
          "ios": {
-           "unixVaporVer": "5.34"
+           "unixVaporVer": "5.41"
          },
          "android": {
-           "unixVaporVer": "5.34"
+           "unixVaporVer": "5.41"
          },
          "harmony": {
-           "unixVaporVer": "5.34"
+           "unixVaporVer": "5.41"
          }
        }
      }

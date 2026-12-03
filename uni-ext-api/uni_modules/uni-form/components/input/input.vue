@@ -189,13 +189,6 @@
 			}
 		}
 
-		let styleLineHeight = style.get('line-height') as string
-		if (styleLineHeight) {
-			styleLineHeight = rpx2px(styleLineHeight)
-			if (styleLineHeight.endsWith('px')) {
-				res = Math.max(res, parseInt(styleLineHeight))
-			}
-		}
 		return res
 	})
 	const placeholderStyle = computed(() => {
@@ -220,7 +213,6 @@
 			styleText += `direction:${styleDirection};`
 		}
 		appendStyle('text-align', getStyleValue('text-align'))
-		appendStyle('line-height', rpx2px(getStyleValue('line-height')))
 		appendStyle('letter-spacing', rpx2px(getStyleValue('letter-spacing')))
 		appendStyle('font-weight', getStyleValue('font-weight'))
 		appendStyle('font-style', getStyleValue('font-style'))
