@@ -7,6 +7,7 @@ import {
   initService,
   initView,
 } from '@dcloudio/uni-core'
+import { createUniAppMethodWarningProxy } from '@dcloudio/uni-shared'
 import { getCurrentBasePages } from './page'
 import { getScopeId } from './utils'
 import type { UniApp } from '@dcloudio/uni-app-x/types/app'
@@ -31,7 +32,8 @@ if (__X__) {
       return null
     }
   }
-  $uniApp = new UniAppImpl()
+  const uniApp = new UniAppImpl()
+  $uniApp = __DEV__ ? createUniAppMethodWarningProxy(uniApp) : uniApp
 }
 
 export function getApp() {
