@@ -50,11 +50,11 @@ export default () => {
       let hasRuntimeSocket = isEnableConsole()
       const isX = process.env.UNI_APP_X === 'true'
       const isVapor = process.env.UNI_APP_X_VAPOR === 'true'
-      const isHarmonyJsvm =
-        (isVapor &&
-          process.env.UNI_PLATFORM === 'app-harmony' &&
-          process.env.UNI_APP_X_HARMONY_SCRIPT_ENGINE === 'jsvm') ||
-        (!isX && process.env.UNI_PLATFORM === 'app-harmony')
+      const isHarmonyVaporJsvm =
+        isVapor &&
+        process.env.UNI_PLATFORM === 'app-harmony' &&
+        process.env.UNI_APP_X_HARMONY_SCRIPT_ENGINE === 'jsvm'
+      const isHarmonyJsvm = !isX && process.env.UNI_PLATFORM === 'app-harmony'
       const useUniAppXAndroidNative = isUniAppXAndroidNative()
       // 基座类型为custom时，不启用运行时socket
       // 需要判断自定义基座是否包含socket模块，有的话才可以启用
@@ -71,12 +71,13 @@ export default () => {
           }.esm.js`
         )
       )
-      if (isHarmonyJsvm) {
-        if (process.env.UNI_PLATFORM === 'app-harmony') {
-          uniConsolePath = resolveBuiltIn(
-            path.posix.join('@dcloudio/uni-console', 'dist/harmony.jsvm.esm.js')
+      if (isHarmonyVaporJsvm) {
+        uniConsolePath = resolveBuiltIn(
+          path.posix.join(
+            '@dcloudio/uni-console',
+            'dist/harmony.vapor.jsvm.esm.js'
           )
-        }
+        )
       } else if (isX) {
         if (useUniAppXAndroidNative) {
           uniConsolePath = resolveBuiltIn(
@@ -90,6 +91,10 @@ export default () => {
             path.posix.join('@dcloudio/uni-console', 'dist/app.esm.js')
           )
         }
+      } else if (isHarmonyJsvm) {
+        uniConsolePath = resolveBuiltIn(
+          path.posix.join('@dcloudio/uni-console', 'dist/harmony.jsvm.esm.js')
+        )
       }
       return {
         name: 'uni:console-main-js',

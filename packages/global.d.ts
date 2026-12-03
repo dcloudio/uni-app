@@ -88,6 +88,7 @@ declare var __id__: string
 // uni-console
 declare var __HARMONY__: boolean
 declare var __HARMONY_JSVM__: boolean
+declare var __HARMONY_VAPOR_JSVM__: boolean
 declare var UTSProxyObject: {
   invokeSync: (name: string, method: string, args: any[]) => void
 }
