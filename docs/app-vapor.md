@@ -501,6 +501,7 @@ ninja: error: failed recompaction: Permission denied。
     * list-view下仅第一个在list-item上的v-for且有:key属性，才支持复用。如果一个list-view下多组list-item各自有v-for，第2个起的v-for并不复用
     * list-item和list-view需要编写在同一个uvue文件内，否则list-item不会被复用。即，不要把list-item包装到另一个组件。
     * 符合条件能复用的list-item会当做真正的list-item，其他不符合复用条件的list-item都会被编译为view。
+    * 横向滚动和 `list-item` 的 `margin` 限制见[蒸汽模式 list-view 注意事项](component/list-view.md#蒸汽模式list-view调整及注意事项)。
 - 变更：swiper组件的变化
     * 可以通过indicator-class、indicator-active-class自定义默认指示器的样式
     * 可通过 `<template v-slot:indicator>` ，传入自定义的指示器
