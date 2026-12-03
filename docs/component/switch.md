@@ -35,7 +35,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.
 | switch-active-class | string([string.ClassString](/uts/data-type.md#ide-string)) |   | Web: x; 微信小程序: x; 支付宝小程序: x; Android(Vapor): 5.21; iOS(Vapor): 5.11; HarmonyOS(Vapor): 5.0 | 开关选择器选中的类名 |
 | @change | (event: [UniSwitchChangeEvent](#uniswitchchangeevent)) => void |   | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | checked 改变时触发 change 事件，event.detail={ value:checked} |
 | @update:checked | Event |   |   |   |
-| ~~color~~ | string([string.ColorString](/uts/data-type.md#ide-string)) |   | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android(VDOM): 3.9; Android(Vapor): 5.34; iOS(VDOM): 4.11; iOS(Vapor): 5.34; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): 5.34 | switch 的颜色，同css的color |
+| ~~color~~ | string([string.ColorString](/uts/data-type.md#ide-string)) |   | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android(VDOM): 3.9; Android(Vapor): 5.41; iOS(VDOM): 4.11; iOS(Vapor): 5.41; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): 5.41 | switch 的颜色，同css的color |
 
 #### type 的属性描述
 
