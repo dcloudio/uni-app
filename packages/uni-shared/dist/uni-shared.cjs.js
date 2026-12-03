@@ -3088,6 +3088,8 @@ const UVUE_VAPOR_APP_EASYCOMS = [
     'loading',
     'map',
     'match-media',
+    'movable-area',
+    'movable-view',
     'navigator',
     'page-container',
     'progress',
