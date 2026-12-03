@@ -186,9 +186,11 @@ uni相关的异步api在web端不传回调时会返回promise（详情参考：[
 
 ## 运行与发行@dev-and-build
 
-运行到web端时，uni-app-x编译器不会对语法进行转化来兼容低版本浏览器。发行时会对代码进行转化，以保证低版本浏览器能正常运行。
+运行到 Web 端时，uni-app x 编译器不会为低版本浏览器降级 JavaScript 语法。发行时，编译器会按目标浏览器转译 JavaScript 语法。
 
-发行时支持的最低浏览器版本为：`chrome 64`、`safari 11.1`、`firefox 62`、`edge 79`、`safari on iOS 12`。
+Web VDOM 模式发行时支持的最低浏览器版本为 `Chrome 64`、`Safari 11.1`、`Firefox 62`、`Edge 79`、`Safari on iOS 12`。
+
+启用 Web 蒸汽模式后，运行和发行的基础布局样式均要求浏览器原生支持 CSS `:where()`。最低版本为 `Chrome 88`、`Safari 14`、`Firefox 78`、`Edge 88`、`Safari on iOS 14`。部分组件和 API 可能需要更高版本。
 
 为优化开发体验减少运行时页面跳转等待时间，HBuilderX 4.28起，运行到web端浏览器打开后会自动触发剩余页面编译。
 

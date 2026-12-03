@@ -411,8 +411,9 @@ uni-app x 毕竟是原生应用，内嵌flutter、rn这些没有任何问题，�
   * Android VDOM最低支持`Android 5`，蒸汽模式最低支持`Android 6`；
   * iOS版 VDOM模式最低支持`iOS12`，蒸汽模式最低支持`iOS15`
   * harmonyOS版 VDOM模式最低支持`API14`；蒸汽模式最低支持`API20`
-  * Web版`发行模式`最低支持`chrome 64`、`safari 11.1`、`firefox 62`、`edge 79`、`safari on iOS 12`；
-  * Web版`运行模式`最低支持`chrome 66`、`safari 11.1`、`firefox 62`、`edge 79`、`safari on iOS 12`；另外由于运行时不会对语法进行转化来兼容低版本浏览器，如果使用了一些比较新的语法可能会无法在低版本浏览器上运行。
+  * Web VDOM `发行模式`最低支持`chrome 64`、`safari 11.1`、`firefox 62`、`edge 79`、`safari on iOS 12`；
+  * Web VDOM `运行模式`最低支持`chrome 66`、`safari 11.1`、`firefox 62`、`edge 79`、`safari on iOS 12`；另外由于运行时不会对语法进行转化来兼容低版本浏览器，如果使用了一些比较新的语法可能会无法在低版本浏览器上运行。
+  * Web 蒸汽模式的基础布局样式要求浏览器原生支持 CSS `:where()`，最低版本为 `Chrome 88`、`Safari 14`、`Firefox 78`、`Edge 88`、`Safari on iOS 14`。部分组件和 API 可能需要更高版本。
 
 - 除了性能，uni-app x 比 uni-app 还有哪些优势？
 
