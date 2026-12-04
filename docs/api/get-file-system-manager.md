@@ -27,6 +27,8 @@
 
 - [ReadFileSuccessResult](./get-file-system-manager.md#readfilesuccessresult-values) 的data参数以前类型是string，Android平台4.31、iOS平台4.61起为了同时支持arraybuffer，类型改成了‘string | ArrayBuffer’，请在使用时手动as为指定类型；
 
+- `stat`、`statSync` 在微信小程序API类型定义中返回类型为 `Stats | Array<FileStats>`。UTS不支持这种联合类型，app平台简化声明为任何情况下都返回 `Array<FileStats>`。微信小程序两种类型都有可能返回。
+
 :::warning 注意
 
 ##### 为了和微信小程序保持一致，`HBuilderX 4.71+` 涉及如下API调整
