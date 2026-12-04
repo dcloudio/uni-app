@@ -26,6 +26,7 @@ import {
   isColorSupported,
   isEnableGenericsParameterDefaults,
   isEnableInlineReified,
+  isNormalCompileTarget,
   moveRootIndexSourceMap,
   normalizeUTSResult,
   parseExtApiDefaultParameters,
@@ -380,14 +381,7 @@ export async function runKotlinDev(
         waiting,
         hbuilderKotlinCompileErrorFormatter
       )
-    ).catch((error) => {
-      if (isX && process.env.UNI_APP_X_DOM2 !== 'true') throw error
-      // 保留转译得到的桥接信息，由上层根据构建阶段处理原生编译失败。
-      return {
-        code: 1,
-        msg: error instanceof Error ? error.message : String(error),
-      }
-    })
+    )
 
     result.code = code
     result.msg = msg
@@ -413,7 +407,12 @@ export async function runKotlinDev(
         }
         result.changed = [normalizePath(path.relative(outputDir, dexFile))]
       }
-    } else if (isX && process.env.UNI_APP_X_DOM2 !== 'true') {
+    } else if (
+      !isX ||
+      process.env.UNI_APP_X_DOM2 !== 'true' ||
+      process.env.UNI_APP_X_UVUE_SCRIPT_ENGINE === 'native' ||
+      !isNormalCompileTarget()
+    ) {
       throw new Error(msg || 'kotlin编译失败')
     }
   }

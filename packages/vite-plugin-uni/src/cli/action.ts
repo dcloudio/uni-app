@@ -15,8 +15,8 @@ import {
   isUniAppXIOS,
   isUniAppXVapor,
   output,
+  resetUTSPluginCompileErrors,
   runByHBuilderX,
-  setUTSPluginErrorHandler,
 } from '@dcloudio/uni-cli-shared'
 import type { CliOptions } from '.'
 import { build, buildSSR } from './build'
@@ -48,7 +48,7 @@ export async function runDev(options: CliOptions & ServerOptions) {
   if (process.env.UNI_MINIMIZE === 'true') {
     ;(options as BuildOptions).minify = true
   }
-  setUTSPluginErrorHandler()
+  resetUTSPluginCompileErrors()
   initEnv('dev', options)
   if (isUniAppXAndroidNative()) {
     return runUVueAndroidDev(options)
@@ -66,17 +66,6 @@ export async function runDev(options: CliOptions & ServerOptions) {
       initEasycom()
       let isFirstStart = true
       let isFirstEnd = true
-      if (
-        isNormalCompileTarget() &&
-        (process.env.UNI_UTS_PLATFORM === 'app-android' ||
-          process.env.UNI_UTS_PLATFORM === 'app-ios') &&
-        !(isUniAppXAndroid() && !isUniAppXVapor())
-      ) {
-        setUTSPluginErrorHandler((error) => {
-          // 首次项目编译成功前统一汇总，之后的热更新失败直接中断。
-          if (!isFirstEnd) throw error
-        })
-      }
       let showCompileProgress = false
       let needsFullSyncAfterError = false
       const isVaporApp =
@@ -318,7 +307,6 @@ export async function runDev(options: CliOptions & ServerOptions) {
 }
 
 export async function runBuild(options: CliOptions & BuildOptions) {
-  setUTSPluginErrorHandler()
   initEnv('build', options)
   if (isUniAppXAndroidNative()) {
     return runUVueAndroidBuild(options)

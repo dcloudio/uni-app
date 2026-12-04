@@ -2,12 +2,7 @@ import fs from 'fs'
 import fsPromises from 'fs/promises'
 import os from 'os'
 import path from 'path'
-import {
-  M,
-  hasUTSPluginCompileErrors,
-  output,
-  setUTSPluginErrorHandler,
-} from '@dcloudio/uni-cli-shared'
+import { M, hasUTSPluginCompileErrors, output } from '@dcloudio/uni-cli-shared'
 import type { RollupWatcherEvent } from 'rollup'
 import { runDev } from '../src/cli/action'
 import { build } from '../src/cli/build'
@@ -16,9 +11,8 @@ import { initEnv } from '../src/cli/utils'
 jest.mock('@dcloudio/uni-cli-shared', () => ({
   ...jest.requireActual('@dcloudio/uni-cli-shared'),
   isUniAppXAndroidNative: () => false,
-  output: jest.fn(),
-  setUTSPluginErrorHandler: jest.fn(),
   hasUTSPluginCompileErrors: jest.fn(() => false),
+  output: jest.fn(),
 }))
 jest.mock('../src/cli/build', () => ({ build: jest.fn() }))
 jest.mock('../src/cli/utils', () => ({
@@ -28,102 +22,25 @@ jest.mock('../src/cli/utils', () => ({
 }))
 jest.mock('../src/utils/easycom', () => ({ initEasycom: jest.fn() }))
 
-describe('首次完成时汇总 UTS 插件错误', () => {
+test('首轮带 UTS 插件错误完成时保留构建完成日志', async () => {
   const originalEnv = process.env
-  beforeEach(() => {
-    jest.mocked(hasUTSPluginCompileErrors).mockReturnValue(false)
-    process.env = { ...originalEnv, UNI_APP_X: 'true' }
-    delete process.env.UNI_COMPILE_TARGET
-  })
-  afterEach(() => {
-    process.env = originalEnv
-    setUTSPluginErrorHandler()
-    jest.mocked(hasUTSPluginCompileErrors).mockReturnValue(false)
-    jest.clearAllMocks()
-  })
-
-  test.each([
-    ['app-android', true, true, true],
-    ['app-ios', true, true, true],
-    ['app-ios', true, false, true],
-    ['app-android', true, false, false],
-    ['app-harmony', true, true, false],
-    ['app-android', false, false, true],
-    ['app-ios', false, false, true],
-  ])(
-    '首次成功前容错，之后抛错（%s，uni-app x=%s，蒸汽=%s）',
-    async (platform, isX, vapor, tolerate) => {
-      process.env.UNI_APP_X = isX ? 'true' : 'false'
-      process.env.UNI_UTS_PLATFORM = platform as
-        | 'app-ios'
-        | 'app-android'
-        | 'app-harmony'
-      process.env.UNI_APP_X_DOM2 = vapor ? 'true' : undefined
-      await runDev({ platform: 'app' })
-      const onError = jest
-        .mocked(setUTSPluginErrorHandler)
-        .mock.calls.slice(-1)[0]?.[0]
-      if (!tolerate) {
-        expect(onError).toBeUndefined()
-        return
-      }
-      const onBuildEvent = jest.mocked(build).mock.calls[0][1]!
-      const start = {
-        code: 'BUNDLE_START',
-        input: 'main.js',
-        output: [],
-      } as const
-      const error = new Error('插件失败')
-      for (let attempt = 0; attempt < 2; attempt++) {
-        await onBuildEvent(start)
-        expect(() => onError!(error)).not.toThrow()
-        await onBuildEvent({
-          code: 'ERROR',
-          error: new Error('项目失败'),
-          result: null,
-        })
-      }
-      expect(output).not.toHaveBeenCalledWith(
-        'log',
-        expect.stringContaining('Build complete.')
-      )
-      await onBuildEvent(start)
-      onError!(error)
-      jest.mocked(hasUTSPluginCompileErrors).mockReturnValue(true)
-      await onBuildEvent({
-        code: 'BUNDLE_END',
-        result: { close: jest.fn() },
-      } as unknown as RollupWatcherEvent)
-      expect(output).toHaveBeenLastCalledWith(
-        'log',
-        'DONE  Build complete. UTS plugin compilation completed with errors. Watching for changes...'
-      )
-      expect(() => onError!(error)).toThrow(error)
-    }
-  )
-
-  test('失败轮次的记录不会带入已修复后的完成通知', async () => {
-    process.env.UNI_UTS_PLATFORM = 'app-ios'
+  process.env = { ...originalEnv, UNI_UTS_PLATFORM: 'app-android' }
+  try {
     await runDev({ platform: 'app' })
-    const onBuildEvent = jest.mocked(build).mock.calls[0][1]!
-    const onError = jest
-      .mocked(setUTSPluginErrorHandler)
-      .mock.calls.slice(-1)[0][0]!
-    onError(new Error('插件失败'))
-    jest.mocked(hasUTSPluginCompileErrors).mockReturnValue(true)
-    await onBuildEvent({
-      code: 'ERROR',
-      error: new Error('项目失败'),
-      result: null,
-    })
-    // 共享层在重试时清理该编译实例的状态，修复成功后汇总为空。
-    jest.mocked(hasUTSPluginCompileErrors).mockReturnValue(false)
-    await onBuildEvent({
+    const [, onBuildEvent] = jest.mocked(build).mock.calls[0]
+    jest.mocked(hasUTSPluginCompileErrors).mockReturnValueOnce(true)
+    await onBuildEvent!({
       code: 'BUNDLE_END',
       result: { close: jest.fn() },
     } as unknown as RollupWatcherEvent)
-    expect(output).toHaveBeenLastCalledWith('log', M['dev.watching.end'])
-  })
+    expect(output).toHaveBeenCalledWith(
+      'log',
+      'DONE  Build complete. UTS plugin compilation completed with errors. Watching for changes...'
+    )
+  } finally {
+    process.env = originalEnv
+    jest.clearAllMocks()
+  }
 })
 
 test.each([

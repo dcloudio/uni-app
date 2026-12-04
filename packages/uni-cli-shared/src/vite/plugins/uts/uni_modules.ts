@@ -36,7 +36,7 @@ import {
   resolveEncryptUniModule,
   resolveUniModuleNativeEntry,
 } from '../../../uni_modules.cloud'
-import { isUniAppXJsEngine } from '../../../x'
+import { isUniAppXAndroidNative, isUniAppXJsEngine } from '../../../x'
 import { createWorkerTransformer } from '../../../workers'
 import { initUts2jsSharedDataOptions } from '../../../dom2'
 import {
@@ -252,6 +252,17 @@ const createUniXAppHarmonyUniModulesSyncFilePreprocessorOnce = once(() => {
 const utsModuleCaches = new Map<string, () => Promise<void | CompileResult>>()
 const compiledUniModules = new Map<string, CompileResult>()
 const pendingUTSCompiles = new Set<Promise<void | CompileResult>>()
+const failedUTSPluginCompilers = new Set<symbol>()
+const failedFallbackUTSPlugins = new Set<string>()
+
+export function resetUTSPluginCompileErrors() {
+  failedUTSPluginCompilers.clear()
+  failedFallbackUTSPlugins.clear()
+}
+
+export function hasUTSPluginCompileErrors() {
+  return failedUTSPluginCompilers.size > 0 || failedFallbackUTSPlugins.size > 0
+}
 
 export function getCompiledUniModule(pluginId: string) {
   return compiledUniModules.get(pluginId)
@@ -334,20 +345,6 @@ const handleCompileResult = (
       pluginContext.addWatchFile(dep)
     })
   }
-}
-
-let onUTSPluginError: ((error: Error) => void) | undefined
-// 复用各编译实例的失败集合，汇总 Vue/nvue 的结果，不额外复制插件状态。
-const failedUTSPluginCompilers = new Set<Set<string>>()
-
-// CLI 决定原生编译失败是否中断构建；不传回调时恢复直接抛错。
-export function setUTSPluginErrorHandler(handler?: (error: Error) => void) {
-  onUTSPluginError = handler
-  failedUTSPluginCompilers.clear()
-}
-
-export function hasUTSPluginCompileErrors() {
-  return failedUTSPluginCompilers.size > 0
 }
 
 // 该插件仅限app-android、app-ios、app-harmony
@@ -455,44 +452,32 @@ export function uniUTSAppUniModulesPlugin(
       event: ChangeEvent
     }[]
   >()
-  const failedPlugins = new Set<string>()
-
-  const trackFailedPlugin = (pluginDir: string, result: CompileResult) => {
-    // 复用其他实例的失败结果时，也要保留本实例的汇总和重试状态。
-    if (result.meta?.utsPluginCompileFailed) {
-      failedPlugins.add(path.basename(pluginDir))
-      failedUTSPluginCompilers.add(failedPlugins)
-    }
-  }
+  const compilerId = Symbol()
 
   const compilePlugin = (pluginDir: string, pluginContext?: PluginContext) => {
     // 跟踪完整任务，包含入队前的文件同步和依赖编译。
     const task = doCompilePlugin(pluginDir, pluginContext).then((result) => {
-      // 所有入口统一判定，包括 writeBundle 才编译的 provider 和非摇树插件。
       if (
+        result?.errMsg &&
         (process.env.UNI_UTS_PLATFORM === 'app-android' ||
           process.env.UNI_UTS_PLATFORM === 'app-ios') &&
-        result?.errMsg
+        (process.env.NODE_ENV !== 'development' ||
+          !isNormalCompileTarget() ||
+          isUniAppXAndroidNative())
       ) {
-        // 失败时也登记依赖，修正插件源码后才能触发下一轮编译。
         handleCompileResult(result, pluginContext)
-        const error = new Error(result.errMsg)
-        // 插件已经输出具体错误，保留原有的去重行为。
-        ;(error as any).customPrint = () => {}
-        if (onUTSPluginError) {
-          onUTSPluginError(error)
-        } else {
-          throw error
-        }
+        // 插件已输出具体诊断。
+        throw Object.assign(new Error(result.errMsg), { customPrint: () => {} })
       }
-      if (result && onUTSPluginError) {
-        // 依赖失败也影响当前代理的可复用性，但只由失败插件报告错误。
-        result.meta = {
-          ...result.meta,
-          utsPluginCompileFailed:
-            !!result.errMsg || !!result.meta?.utsPluginCompileFailed,
-        }
-        trackFailedPlugin(pluginDir, result)
+      if (result?.errMsg) {
+        result.meta = { ...result.meta, utsPluginCompileFailed: true }
+      }
+      // 兜底入口没有 Rollup 代理模块，成功产出后清除此前的错误。
+      if (result?.meta?.utsPluginCompileFailed) {
+        if (!pluginContext)
+          failedFallbackUTSPlugins.add(normalizePath(pluginDir))
+      } else {
+        failedFallbackUTSPlugins.delete(normalizePath(pluginDir))
       }
       return result
     })
@@ -501,8 +486,8 @@ export function uniUTSAppUniModulesPlugin(
       pendingUTSCompiles.delete(task)
     }
     task.then(settled, () => {
-      // 失败的 provider 和非摇树插件仍需允许后续构建重试。
-      utsPlugins.delete(path.basename(pluginDir))
+      // 兜底入口没有代理模块，失败后恢复候选资格。
+      if (!pluginContext) utsPlugins.delete(path.basename(pluginDir))
       settled()
     })
     return task
@@ -643,7 +628,6 @@ export function uniUTSAppUniModulesPlugin(
           }
           const result = await compile()
           if (result) {
-            trackFailedPlugin(depPluginDir, result)
             handleCompileResult(result, pluginContext)
             hasFailedDependency ||= !!result.meta?.utsPluginCompileFailed
           }
@@ -726,7 +710,7 @@ export function uniUTSAppUniModulesPlugin(
       ),
       // harmonyPreprocessor: createAppHarmonyUniModulesSyncFilePreprocessorOnce(!!options.x),
     })
-    if (hasFailedDependency && result) {
+    if (result && hasFailedDependency) {
       result.meta = { ...result.meta, utsPluginCompileFailed: true }
     }
     if (nativeEntry && result) {
@@ -745,7 +729,6 @@ export function uniUTSAppUniModulesPlugin(
       }
       const result = await compile()
       if (result) {
-        trackFailedPlugin(pluginDir, result)
         handleCompileResult(result, pluginContext)
       }
     }
@@ -809,7 +792,7 @@ export function uniUTSAppUniModulesPlugin(
     isNormalCompileTarget()
 
   const clearCompileTasks = async () => {
-    // Rollup 报错后可能仍有编译任务；先等完（含期间新增的依赖），再清理任务缓存。
+    // Rollup 报错后可能仍有编译任务；先等完（含期间新增的依赖），再清理和关闭编译器。
     while (pendingUTSCompiles.size) {
       await Promise.allSettled(pendingUTSCompiles)
     }
@@ -837,12 +820,11 @@ export function uniUTSAppUniModulesPlugin(
     apply: 'build',
     enforce: 'pre',
     buildStart() {
-      // 首次容错的失败插件本轮仍去重，下一轮必须重新编译并报告结果。
-      failedPlugins.forEach((plugin) => utsPlugins.delete(plugin))
-      failedPlugins.clear()
-      // Vue/nvue 独立构建，只重置当前实例，保留另一侧尚未修复的错误。
-      failedUTSPluginCompilers.delete(failedPlugins)
+      failedUTSPluginCompilers.delete(compilerId)
       compiledUniModules.clear()
+    },
+    moduleParsed({ meta }) {
+      if (meta.utsPluginCompileFailed) failedUTSPluginCompilers.add(compilerId)
     },
     async configResolved() {
       if (uniXKotlinCompiler) {
@@ -887,12 +869,6 @@ export function uniUTSAppUniModulesPlugin(
         return ''
       }
     },
-    shouldTransformCachedModule({ id, meta }) {
-      // 首次容错返回的代理必须重新编译，避免后续构建复用它而漏报失败。
-      if (isUTSProxy(id) && meta.utsPluginCompileFailed) {
-        return true
-      }
-    },
     async buildEnd() {
       if (!deferBuildCleanup) {
         await cleanupBuild()
@@ -902,7 +878,7 @@ export function uniUTSAppUniModulesPlugin(
       if (deferBuildCleanup) {
         await cleanupBuild()
       } else {
-        // writeBundle 还会编译 provider 及其依赖，不能把这些任务缓存留到下一轮。
+        // 收尾时清理 writeBundle 中新增的兜底编译任务。
         await clearCompileTasks()
       }
     },
@@ -937,7 +913,6 @@ export function uniUTSAppUniModulesPlugin(
       if (utsModuleCaches.get(pluginDir)) {
         return utsModuleCaches.get(pluginDir)!().then((result) => {
           if (result) {
-            trackFailedPlugin(pluginDir, result)
             handleCompileResult(result, this)
             return {
               code: result.code,
