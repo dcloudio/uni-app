@@ -14,10 +14,8 @@ import {
   createCompoundExpression,
   createObjectProperty,
   createSimpleExpression,
-  findDir,
   findProp,
   isSimpleIdentifier,
-  isStaticArgOf,
   isStaticExp,
 } from '@vue/compiler-core'
 import { DOMErrorCodes, createDOMCompilerError } from '@vue/compiler-dom'
@@ -60,8 +58,9 @@ export const transformModel: DirectiveTransform = (
   }
 
   function checkDuplicatedValue() {
-    const value = findDir(node, 'bind')
-    if (value && isStaticArgOf(value.arg, 'value')) {
+    // 只检查动态 :value，保留静态 value 属性的原有行为。
+    const value = findProp(node, 'value', true)
+    if (value) {
       context.onError(
         createDOMCompilerError(
           DOMErrorCodes.X_V_MODEL_UNNECESSARY_VALUE,
@@ -72,7 +71,7 @@ export const transformModel: DirectiveTransform = (
   }
 
   const { tag } = node
-  if (tag === 'input' || tag === 'textarea') {
+  if (tag === 'input' || tag === 'textarea' || tag === 'slider') {
     checkDuplicatedValue()
   } else {
     context.onError(
@@ -83,16 +82,19 @@ export const transformModel: DirectiveTransform = (
     )
   }
 
-  // 仅 uni-app-x 微信小程序将原生 input 的 .lazy 绑定到 change
-  const useChangeEvent =
-    tag === 'input' &&
+  let events = tag === 'slider' ? ['changing', 'change'] : ['input']
+  let modelModifiers = dir.modifiers
+  if (
     context.isX &&
     process.env.UNI_PLATFORM === 'mp-weixin' &&
-    dir.modifiers.includes('lazy')
-  // 启用 change 时，lazy 已在编译期处理；trim、number 等修饰符仍交给运行时
-  const modelModifiers = useChangeEvent
-    ? dir.modifiers.filter((modifier) => modifier !== 'lazy')
-    : dir.modifiers
+    dir.modifiers.includes('lazy') &&
+    (tag === 'input' || tag === 'slider')
+  ) {
+    // 仅 uni-app-x 微信小程序的 input、slider 将 .lazy 绑定到 change。
+    events = ['change']
+    // lazy 已在编译期处理，其他修饰符仍交给运行时。
+    modelModifiers = modelModifiers.filter((modifier) => modifier !== 'lazy')
+  }
 
   if (modelModifiers.length) {
     const arg = dir.arg
@@ -121,11 +123,11 @@ export const transformModel: DirectiveTransform = (
     baseResult.props,
     node,
     context,
-    useChangeEvent ? 'change' : 'input'
+    events
   ) as unknown as DirectiveTransformResult
 }
 
-function findInputDirectiveNode(
+function findEventDirectiveNode(
   props: (AttributeNode | DirectiveNode)[],
   event: string
 ) {
@@ -142,34 +144,37 @@ function transformElementVModel(
   props: Property[],
   node: ElementNode,
   context: TransformContext,
-  event: string
+  events: string[]
 ) {
   const dirs = transformVModel(props, node, context, {
     isComponent: false,
     binding: 'value',
-    event,
+    event: events[0],
     formatEventCode(code) {
       return code.replace(/=\s\$event/g, `= $event.detail.value`)
     },
   })
   if (dirs.length === 2) {
-    // 按实际的模型更新事件合并，避免 .lazy 的赋值被并入用户的 @input 中。
-    // 快手小程序的 input v-model 被转换到 data-e-o 中，补充到 data-e-o 中
-    const inputExp = findDatasetEventOpts(node, event)
-    if (inputExp) {
-      inputExp.children[2] = combineVOn(
-        dirs[1].exp!,
-        inputExp.children[2] as ExpressionNode,
-        node,
-        context
-      )
-      dirs.length = 1
-    } else {
-      const inputDir = findInputDirectiveNode(node.props, event)
-      if (inputDir && inputDir.exp) {
-        // 合并到对应事件中，先更新 v-model，再执行用户的事件处理器
-        inputDir.exp = combineVOn(dirs[1].exp!, inputDir.exp, node, context)
-        dirs.length = 1
+    const modelExp = dirs[1].exp!
+    dirs.length = 1
+    // 按各自事件合并，先更新 v-model，再执行用户的事件处理器。
+    for (const event of events) {
+      // 快手小程序的 input 事件可能已被转换到 data-e-o 中。
+      const eventExp = findDatasetEventOpts(node, event)
+      if (eventExp) {
+        eventExp.children[2] = combineVOn(
+          modelExp,
+          eventExp.children[2] as ExpressionNode,
+          node,
+          context
+        )
+      } else {
+        const eventDir = findEventDirectiveNode(node.props, event)
+        if (eventDir && eventDir.exp) {
+          eventDir.exp = combineVOn(modelExp, eventDir.exp, node, context)
+        } else {
+          dirs.push(createOnDirectiveNode(event, modelExp))
+        }
       }
     }
   }

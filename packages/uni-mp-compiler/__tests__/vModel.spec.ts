@@ -1,4 +1,11 @@
 import { BindingTypes } from '@vue/compiler-core'
+import { DOMErrorCodes } from '@vue/compiler-dom'
+import {
+  isMiniProgramNativeTag,
+  isMiniProgramUVueNativeTag,
+} from '@dcloudio/uni-shared'
+import { compile } from '../src'
+import { withModelModifiers } from '../../uni-mp-vue/src/helpers/withModelModifiers'
 import { assert, miniProgram } from './testUtils'
 
 describe('compiler: transform v-model', () => {
@@ -81,6 +88,236 @@ describe('compiler: transform v-model', () => {
 }`
     )
   })
+  test(`slider v-model`, () => {
+    assert(
+      `<slider v-model="model" />`,
+      `<slider value="{{a}}" bindchanging="{{b}}" bindchange="{{c}}"/>`,
+      `(_ctx, _cache) => {
+  return { a: _ctx.model, b: _o($event => _ctx.model = $event.detail.value, "29"), c: _o($event => _ctx.model = $event.detail.value, "29") }
+}`
+    )
+  })
+  test.each(['slider', 'input', 'textarea'])(
+    `%s v-model rejects :value after another binding`,
+    (tag) => {
+      const onError = jest.fn()
+      assert(`<${tag} :min="min" :value="value" v-model="model" />`, '', '', {
+        onError,
+      })
+      expect(onError).toHaveBeenCalledTimes(1)
+      expect(onError.mock.calls[0][0]).toMatchObject({
+        code: DOMErrorCodes.X_V_MODEL_UNNECESSARY_VALUE,
+      })
+    }
+  )
+  test.each(['slider', 'input', 'textarea'])(
+    `%s v-model keeps accepting a static value attribute`,
+    (tag) => {
+      const onError = jest.fn()
+      assert(`<${tag} value="50" v-model="model" />`, '', '', { onError })
+      expect(onError).not.toHaveBeenCalled()
+    }
+  )
+  test(`slider v-model + v-on`, () => {
+    for (const template of [
+      `<slider v-model="model" @changing="onChanging" @change="onChange" />`,
+      `<slider @changing="onChanging" @change="onChange" v-model="model" />`,
+    ]) {
+      assert(
+        template,
+        `<slider bindchanging="{{a}}" bindchange="{{b}}" value="{{c}}"/>`,
+        `(_ctx, _cache) => {
+  return { a: _o([$event => _ctx.model = $event.detail.value, _ctx.onChanging], "5c"), b: _o([$event => _ctx.model = $event.detail.value, _ctx.onChange], "11"), c: _ctx.model }
+}`
+      )
+    }
+  })
+  test(`slider v-model with setup ref in uni-app-x`, () => {
+    assert(
+      `<slider v-model="model" />`,
+      `<slider style="{{'--status-bar-height:' + a + ';' + ('--uni-safe-area-inset-bottom:' + b)}}" value="{{c}}" bindchanging="{{d}}" bindchange="{{e}}"/>`,
+      `(_ctx, _cache) => { "raw js"
+  const __returned__ = { a: \`\${_ctx.u_s_b_h}px\`, b: \`\${_ctx.u_s_a_i_b}px\`, c: model.value, d: _o($event => model.value = $event.detail.value, "f7"), e: _o($event => model.value = $event.detail.value, "f7") }
+  return __returned__
+}`,
+      { isX: true, bindingMetadata: { model: BindingTypes.SETUP_REF } }
+    )
+  })
+  test.each([
+    ['changing', 'onChanging', 'change', '5c'],
+    ['change', 'onChange', 'changing', '11'],
+  ])(`slider v-model with only @%s`, (event, handler, otherEvent, hash) => {
+    assert(
+      `<slider v-model="model" @${event}="${handler}" />`,
+      `<slider bind${event}="{{a}}" value="{{b}}" bind${otherEvent}="{{c}}"/>`,
+      `(_ctx, _cache) => {
+  return { a: _o([$event => _ctx.model = $event.detail.value, _ctx.${handler}], "${hash}"), b: _ctx.model, c: _o($event => _ctx.model = $event.detail.value, "29") }
+}`
+    )
+  })
+  test(`slider updates model on changing and change independently`, () => {
+    const { code } = compile(`<slider v-model="model" />`, {
+      filename: 'foo.vue',
+      mode: 'module',
+      inline: true,
+      prefixIdentifiers: true,
+      isNativeTag: isMiniProgramNativeTag,
+      miniProgram,
+    })
+    const render = new Function('_o', `return ${code}`)(
+      (handler: Function) => handler
+    )
+    const context = { model: 50 }
+    const { b: changing, c: change } = render(context, {})
+    change({ detail: { value: 0 } })
+    expect(context.model).toBe(0)
+    changing({ detail: { value: 75 } })
+    expect(context.model).toBe(75)
+    change({ detail: { value: 100 } })
+    expect(context.model).toBe(100)
+  })
+  describe('slider lazy modifier', () => {
+    const env: Record<string, string | undefined> = process.env
+    const originalPlatform = env.UNI_PLATFORM
+    beforeEach(() => {
+      env.UNI_PLATFORM = 'mp-weixin'
+    })
+    afterEach(() => {
+      if (originalPlatform === undefined) {
+        delete env.UNI_PLATFORM
+      } else {
+        env.UNI_PLATFORM = originalPlatform
+      }
+    })
+    test.each<[boolean, string, string]>([
+      [false, 'mp-weixin', '.lazy'],
+      [false, 'mp-weixin', '.lazy.number'],
+      [true, 'mp-weixin', '.lazy'],
+      [true, 'mp-weixin', '.lazy.number'],
+      [false, 'mp-alipay', '.lazy'],
+      [false, 'mp-alipay', '.lazy.number'],
+      [true, 'mp-alipay', '.lazy'],
+      [true, 'mp-alipay', '.lazy.number'],
+    ])('isX=%s platform=%s modifier=%s', (isX, platform, modifier) => {
+      env.UNI_PLATFORM = platform
+      const useLazy = isX && platform === 'mp-weixin'
+      let template = ''
+      const { code } = compile(
+        `<slider v-model${modifier}="model" @changing="onChanging" @change="onChange" />`,
+        {
+          filename: 'foo.vue',
+          mode: 'module',
+          inline: true,
+          prefixIdentifiers: true,
+          isX,
+          isNativeTag: isX
+            ? isMiniProgramUVueNativeTag
+            : isMiniProgramNativeTag,
+          miniProgram: {
+            ...miniProgram,
+            emitFile({ source }) {
+              template = source as string
+              return ''
+            },
+          },
+        }
+      )
+      const on = (handlers: Function | Function[]) => (event: unknown) => {
+        for (const handler of ([] as Function[]).concat(handlers))
+          handler(event)
+      }
+      const modifiers = jest.fn(withModelModifiers)
+      const render = new Function('_o', '_m', `return ${code}`)(on, modifiers)
+      const context = {
+        model: 50,
+        onChanging: jest.fn(() =>
+          expect(context.model).toBe(useLazy ? 50 : 75)
+        ),
+        onChange: jest.fn(() => expect(context.model).toBe(0)),
+      }
+      const result = render(context, {})
+      const changingKey = template.match(/bindchanging="\{\{(\w+)\}\}"/)![1]
+      const changeKey = template.match(/bindchange="\{\{(\w+)\}\}"/)![1]
+      result[changingKey]({ detail: { value: 75 } })
+      expect(context.model).toBe(useLazy ? 50 : 75)
+      result[changeKey]({
+        detail: { value: modifier === '.lazy.number' ? '0' : 0 },
+      })
+      expect(context.model).toBe(0)
+      expect(context.onChanging).toHaveBeenCalledTimes(1)
+      expect(context.onChange).toHaveBeenCalledTimes(1)
+      if (useLazy && modifier === '.lazy') {
+        expect(modifiers).not.toHaveBeenCalled()
+      } else {
+        expect(modifiers).toHaveBeenCalledWith(expect.any(Function), {
+          ...(useLazy ? {} : { lazy: true }),
+          ...(modifier === '.lazy.number' ? { number: true } : {}),
+        })
+      }
+    })
+    test('slider v-model.lazy only generates a change listener', () => {
+      let template = ''
+      compile(`<slider v-model.lazy="model" />`, {
+        filename: 'foo.vue',
+        isX: true,
+        isNativeTag: isMiniProgramUVueNativeTag,
+        miniProgram: {
+          ...miniProgram,
+          emitFile({ source }) {
+            template = source as string
+            return ''
+          },
+        },
+      })
+      expect(template).toContain('bindchange=')
+      expect(template).not.toContain('bindchanging=')
+    })
+  })
+  test.each(['', '.number'])(
+    `slider v-model%s in v-for updates before both user handlers`,
+    (modifier) => {
+      const { code } = compile(
+        `<view v-for="item in items" :key="item.id"><slider v-model${modifier}="item.value" @changing="onChanging(item)" @change="onChange(item)" /></view>`,
+        {
+          filename: 'foo.vue',
+          mode: 'module',
+          inline: true,
+          prefixIdentifiers: true,
+          isNativeTag: isMiniProgramNativeTag,
+          miniProgram: { ...miniProgram, event: { key: true } },
+        }
+      )
+      const wrap = (handlers: Function | Function[]) => (event: unknown) => {
+        for (const handler of ([] as Function[]).concat(handlers)) {
+          handler(event)
+        }
+      }
+      const render = new Function('_o', '_f', '_m', `return ${code}`)(
+        wrap,
+        (items: unknown[], callback: Function) =>
+          items.map((item, i) => callback(item, i, i)),
+        withModelModifiers
+      )
+      const context = {
+        items: [
+          { id: 1, value: 50 },
+          { id: 2, value: 50 },
+        ],
+        onChanging: jest.fn((item) => expect(item.value).toBe(75)),
+        onChange: jest.fn((item) => expect(item.value).toBe(0)),
+      }
+      const { a: items } = render(context, {})
+      for (let i = 0; i < items.length; i++) {
+        const { a: changing, b: change } = items[i]
+        changing({ detail: { value: modifier ? '75' : 75 } })
+        expect(context.items[i].value).toBe(75)
+        change({ detail: { value: modifier ? '0' : 0 } })
+        expect(context.items[i].value).toBe(0)
+      }
+      expect(context.onChanging).toHaveBeenCalledTimes(2)
+      expect(context.onChange).toHaveBeenCalledTimes(2)
+    }
+  )
   test(`input v-model with number`, () => {
     assert(
       `<input v-model.number="model" />`,
