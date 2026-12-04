@@ -1,6 +1,7 @@
 import {
   type EventChannel,
   addLeadingSlash,
+  isComponentInternalInstance,
   normalizeStyles,
   resolveComponentInstance,
 } from '@dcloudio/uni-shared'
@@ -54,6 +55,33 @@ export function getPageIdByVm(
   if (rootProxy && rootProxy.$page) {
     return getPageProxyId(rootProxy)
   }
+}
+
+export function getPageByComponent(
+  component: ComponentPublicInstance | ComponentInternalInstance
+): ComponentPublicInstance | undefined {
+  const internal = isComponentInternalInstance(component)
+  const instance = internal ? component : component.$
+  // H5 的页面和弹页使用独立的页面归属，组件树的 root 可能是 App。
+  const page = instance?.$pageInstance?.proxy
+  if (page) {
+    return page
+  }
+
+  // 从内部实例取 proxy，避免 $root 返回的公开代理（defineExpose）隐藏页面元数据。
+  const vm = instance?.proxy ?? (internal ? null : component)
+  if (isPageVm(vm)) {
+    return vm
+  }
+
+  const root = instance?.root?.proxy
+  return isPageVm(root) ? root : undefined
+}
+
+function isPageVm(
+  vm: ComponentPublicInstance | null | undefined
+): vm is ComponentPublicInstance {
+  return !!vm && (vm.$mpType === 'page' || !!(__X__ ? vm.$basePage : vm.$page))
 }
 
 function getPageById(id: number) {

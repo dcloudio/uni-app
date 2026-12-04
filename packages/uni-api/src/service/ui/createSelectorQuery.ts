@@ -1,7 +1,11 @@
 import type { ComponentInternalInstance, ComponentPublicInstance } from 'vue'
 import { isArray, isFunction } from '@vue/shared'
 import { resolveComponentInstance } from '@dcloudio/uni-shared'
-import { getCurrentPageVm, getPageIdByVm } from '@dcloudio/uni-core'
+import {
+  getCurrentPageVm,
+  getPageByComponent,
+  getPageIdByVm,
+} from '@dcloudio/uni-core'
 import { requestComponentInfo } from '@dcloudio/uni-platform'
 import type { getContextInfo } from '@dcloudio/uni-components'
 import { defineSyncApi } from '../../helpers/api'
@@ -174,20 +178,16 @@ class SelectorQuery implements UniApp.SelectorQuery {
   in(component?: ComponentPublicInstance | ComponentInternalInstance) {
     this._component = resolveComponentInstance(component)
     /**
-     * 页面切换后的延迟调用中，当前页可能与 component 所属页不同，需同步 _page。
-     * H5 的 $root 指向 App，所属页面（包括弹页）应取 $pageInstance；其他平台保留 $root。
-     * 文档滚动时，视口尺寸和滚动偏移直接读取 documentElement。改为 uni-page-body
-     * 区域滚动后，selectViewport() 必须通过所属页面实例定位正文滚动区域。
-     * 若把 App 当作页面，getPageBody() 找不到正文并回退 documentElement，便会读错数据；
-     * 未绑定组件作用域的普通节点查询也可能扩大到整个 App。
+     * 此处修复的解决的问题
+     * - 页面切换后的延迟调用中，当前页可能与 component 所属页不同，需同步 _page。 搜索<ref context>查找问题源头
+     * - Web 的 $root 指向 App，所属页面（包括弹页）应取 $pageInstance。
+     * - 非 uni-app-x App 端从内部实例取页面代理，避免 $root 返回的公开代理（defineExpose）隐藏页面元数据。
+     * - web平台蒸汽页面滚动已调整为区域滚动，视口尺寸和滚动偏移应相对于 uni-page-body（selectViewport）
+     *
+     * 非X也有问题，但是不再更新内容了，为避免产生负面影响，故只在 __X__ 下修正 _page。
      */
-    if (this._component) {
-      const page =
-        __PLATFORM__ === 'h5'
-          ? this._component.$.$pageInstance?.proxy
-          : this._component.$root
-          ? resolveComponentInstance(this._component.$root)
-          : null
+    if (__X__) {
+      const page = this._component && getPageByComponent(this._component)
       if (page) {
         this._page = page
       }
@@ -241,5 +241,6 @@ export const createSelectorQuery = defineSyncApi<
   if (context && !getPageIdByVm(context)) {
     context = null
   }
+  // <ref context> 问题出在此处
   return new SelectorQuery(context || getCurrentPageVm()!)
 })
