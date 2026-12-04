@@ -5040,14 +5040,7 @@ class SelectorQuery {
     return this._nodesRef;
   }
   in(component) {
-    var _a;
     this._component = resolveComponentInstance(component);
-    if (this._component) {
-      const page = (_a = this._component.$.$pageInstance) == null ? void 0 : _a.proxy;
-      if (page) {
-        this._page = page;
-      }
-    }
     return this;
   }
   select(selector) {
