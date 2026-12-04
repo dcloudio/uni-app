@@ -233,6 +233,7 @@ declare class VaporSharedDataComponentInstance<SharedData extends string = strin
   rtc?: LifecycleHook;
   ec?: LifecycleHook;
   sp?: LifecycleHook<() => Promise<unknown>>;
+  hasVNodeHooks: boolean;
   effectCount: number;
   /**
    * fixed by uts
