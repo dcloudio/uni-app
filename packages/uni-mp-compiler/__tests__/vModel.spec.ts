@@ -139,6 +139,46 @@ describe('compiler: transform v-model', () => {
       })
     )
   })
+  test('picker-view v-model updates before @change', () => {
+    assert(
+      `<view><picker-view v-model="selected" @change="onChange"><picker-view-column /></picker-view></view>`,
+      `<view style="{{'--status-bar-height:' + c + ';' + ('--uni-safe-area-inset-bottom:' + d)}}"><picker-view bindchange="{{a}}" value="{{b}}"><picker-view-column/></picker-view></view>`,
+      `(_ctx, _cache) => { "raw js"
+  const __returned__ = { a: _o([$event => _ctx.selected = $event.detail.value, _ctx.onChange], "c7"), b: _ctx.selected, c: \`\${_ctx.u_s_b_h}px\`, d: \`\${_ctx.u_s_a_i_b}px\` }
+  return __returned__
+}`,
+      { isX: true }
+    )
+  })
+  test('picker-view v-model rejects a duplicate :value', () => {
+    expect(() =>
+      assert(
+        '<picker-view :indicator-style="style" :value="initial" v-model="selected" />',
+        '',
+        '',
+        { isX: true }
+      )
+    ).toThrow(
+      expect.objectContaining({
+        code: DOMErrorCodes.X_V_MODEL_UNNECESSARY_VALUE,
+      })
+    )
+  })
+  test('picker-view v-model allows static value', () => {
+    const onError = jest.fn()
+    assert('<picker-view value="[1]" v-model="selected" />', '', '', {
+      isX: true,
+      onError,
+    })
+    expect(onError).not.toHaveBeenCalled()
+  })
+  test('picker-view v-model requires uni-app-x', () => {
+    expect(() => assert('<picker-view v-model="selected" />', '', '')).toThrow(
+      expect.objectContaining({
+        code: DOMErrorCodes.X_V_MODEL_ON_INVALID_ELEMENT,
+      })
+    )
+  })
   test(`slider v-model`, () => {
     assert(
       `<slider v-model="model" />`,
