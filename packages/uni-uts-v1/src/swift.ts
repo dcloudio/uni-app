@@ -172,7 +172,7 @@ export async function runSwiftDev(
     return
   }
   if (!isEnvReady) {
-    console.error(`已跳过uts插件[${resolvePackage(filename)?.id}]的编译`)
+    logSwiftCompileSkipped(filename)
     return
   }
   const compilerServer = getSwiftCompilerServer()
@@ -184,6 +184,7 @@ export async function runSwiftDev(
     if (code) {
       isEnvReady = false
       console.error(msg)
+      logSwiftCompileSkipped(filename)
       return
     }
   }
@@ -265,6 +266,12 @@ export async function runSwiftDev(
     result.changed = [swiftFile]
   }
   return result
+}
+
+function logSwiftCompileSkipped(filename: string) {
+  console.error(
+    `uts插件[${resolvePackage(filename)?.id}]编译环境不可用，跳过编译`
+  )
 }
 
 function resolveCompilerUTSPath(projectPath: string, is_uni_modules: boolean) {
