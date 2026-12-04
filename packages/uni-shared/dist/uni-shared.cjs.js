@@ -2945,6 +2945,39 @@ const invokeCreateErrorHandler = once((app, createErrorHandler) => {
     return createErrorHandler(app);
 });
 
+function hasExposedProperty(vm, key) {
+    var _a;
+    const exposed = (_a = vm.$) === null || _a === void 0 ? void 0 : _a.exposed;
+    return exposed != null && shared.hasOwn(exposed, key);
+}
+function createUniAppMethodWarningProxy(app) {
+    return new Proxy(app, {
+        get(target, key, receiver) {
+            const value = Reflect.get(target, key, receiver);
+            if (value !== undefined ||
+                typeof key !== 'string' ||
+                Reflect.has(target, key)) {
+                return value;
+            }
+            let method;
+            try {
+                const vm = target.vm;
+                if (vm && (Reflect.has(vm, key) || hasExposedProperty(vm, key))) {
+                    method = Reflect.get(vm, key);
+                }
+            }
+            catch (_a) {
+                // 探测 VM 属性时发生的异常不应影响原本的 UniApp 属性访问。
+                return value;
+            }
+            if (typeof method === 'function') {
+                console.warn(`不应直接通过 UniApp 调用方法“${key}”，请改用“getApp().vm?.${key}()”。`);
+            }
+            return value;
+        },
+    });
+}
+
 // 构造函数及原型作为整体初始化，未使用 Emitter 时可完整移除。
 const E = /*#__PURE__*/ (() => {
     const E = function () {
@@ -3430,6 +3463,7 @@ exports.cacheStringFunction = cacheStringFunction;
 exports.callOptions = callOptions;
 exports.createIsCustomElement = createIsCustomElement;
 exports.createRpx2Unit = createRpx2Unit;
+exports.createUniAppMethodWarningProxy = createUniAppMethodWarningProxy;
 exports.createUniDOMStringMap = createUniDOMStringMap;
 exports.createUniEvent = createUniEvent;
 exports.customizeEvent = customizeEvent;

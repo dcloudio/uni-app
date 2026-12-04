@@ -265,55 +265,6 @@ function normalizeMessages(module2, keys, values) {
     return res;
   }, {});
 }
-const initI18nAppVmMsgsOnce = /* @__PURE__ */ uniShared.once(() => {
-  const name = "uni.appVm.";
-  const keys = ["methodWarning"];
-  if (__UNI_FEATURE_I18N_EN__) {
-    useI18n().add(
-      uniI18n.LOCALE_EN,
-      normalizeMessages(name, keys, [
-        'Method "{methodName}" should not be called directly on UniApp. Use "{methodCall}" instead.'
-      ]),
-      false
-    );
-  }
-  if (__UNI_FEATURE_I18N_ES__) {
-    useI18n().add(
-      uniI18n.LOCALE_ES,
-      normalizeMessages(name, keys, [
-        'El método "{methodName}" no debe llamarse directamente en UniApp. Use "{methodCall}" en su lugar.'
-      ]),
-      false
-    );
-  }
-  if (__UNI_FEATURE_I18N_FR__) {
-    useI18n().add(
-      uniI18n.LOCALE_FR,
-      normalizeMessages(name, keys, [
-        'La méthode "{methodName}" ne doit pas être appelée directement sur UniApp. Utilisez "{methodCall}" à la place.'
-      ]),
-      false
-    );
-  }
-  if (__UNI_FEATURE_I18N_ZH_HANS__) {
-    useI18n().add(
-      uniI18n.LOCALE_ZH_HANS,
-      normalizeMessages(name, keys, [
-        "不应直接通过 UniApp 调用方法“{methodName}”，请改用“{methodCall}”。"
-      ]),
-      false
-    );
-  }
-  if (__UNI_FEATURE_I18N_ZH_HANT__) {
-    useI18n().add(
-      uniI18n.LOCALE_ZH_HANT,
-      normalizeMessages(name, keys, [
-        "不應直接透過 UniApp 呼叫方法「{methodName}」，請改用「{methodCall}」。"
-      ]),
-      false
-    );
-  }
-});
 const initI18nAsyncMsgsOnce = /* @__PURE__ */ uniShared.once(() => {
   const name = "uni.async.";
   const keys = ["error"];
@@ -901,148 +852,6 @@ function isNormalDialogPageInstance(vm) {
 function isSystemDialogPageInstance(vm) {
   return vm.attrs["data-type"] === SYSTEM_DIALOG_TAG;
 }
-function warnUniAppVmMethod(methodName) {
-  initI18nAppVmMsgsOnce();
-  const methodCall = `getApp().vm?.${methodName}()`;
-  Vue.warn(
-    useI18n().t("uni.appVm.methodWarning", {
-      methodName,
-      methodCall
-    })
-  );
-}
-function createInitUniAppVmMethodWarnings() {
-  const VM_METHOD_WARNING_GETTER = Symbol.for(
-    "uni-app.vm-method-warning-getter"
-  );
-  const UNI_APP_METHODS = /* @__PURE__ */ new Set([
-    "$vm",
-    "globalData",
-    "getAndroidApplication",
-    "getHarmonyAbility",
-    "restart",
-    "vm"
-  ]);
-  function getMethodSources(vm) {
-    var _a;
-    const instance = vm.$;
-    if (instance.exposed) {
-      return [instance.exposed];
-    }
-    return [
-      instance.ctx,
-      ((_a = instance.setupState) == null ? void 0 : _a.__isScriptSetup) ? void 0 : instance.setupState
-    ];
-  }
-  function getVmMethodNames(vm) {
-    const methodNames = /* @__PURE__ */ new Set();
-    getMethodSources(vm).forEach((source) => {
-      if (!source) {
-        return;
-      }
-      Object.getOwnPropertyNames(source).forEach((name) => {
-        const descriptor = Object.getOwnPropertyDescriptor(source, name);
-        if (typeof Vue.unref(descriptor == null ? void 0 : descriptor.value) === "function") {
-          methodNames.add(name);
-        }
-      });
-    });
-    return methodNames;
-  }
-  function createWarningGetter(methodName, getter) {
-    const warningGetter = function() {
-      warnUniAppVmMethod(methodName);
-      return Reflect.apply(getter, this, []);
-    };
-    Object.defineProperty(warningGetter, VM_METHOD_WARNING_GETTER, {
-      value: { methodName }
-    });
-    return warningGetter;
-  }
-  function findPropertyDescriptor(target, methodName) {
-    try {
-      let owner = target;
-      while (owner) {
-        const descriptor = Object.getOwnPropertyDescriptor(owner, methodName);
-        if (descriptor) {
-          return { descriptor, own: owner === target };
-        }
-        owner = Object.getPrototypeOf(owner);
-      }
-    } catch {
-      return;
-    }
-  }
-  function defineProperty(target, methodName, descriptor) {
-    try {
-      Object.defineProperty(target, methodName, descriptor);
-    } catch {
-    }
-  }
-  function wrapAccessor(uniApp, methodName, descriptor, own) {
-    var _a;
-    const getter = descriptor.get;
-    if (!getter || ((_a = getter[VM_METHOD_WARNING_GETTER]) == null ? void 0 : _a.methodName) === methodName || own && !descriptor.configurable) {
-      return;
-    }
-    defineProperty(uniApp, methodName, {
-      configurable: own ? descriptor.configurable : true,
-      enumerable: descriptor.enumerable,
-      get: createWarningGetter(methodName, getter),
-      set: descriptor.set
-    });
-  }
-  function wrapDataProperty(uniApp, methodName, value, descriptor, own = false) {
-    if (own && !(descriptor == null ? void 0 : descriptor.configurable)) {
-      return;
-    }
-    let currentValue = value;
-    defineProperty(uniApp, methodName, {
-      configurable: own ? descriptor == null ? void 0 : descriptor.configurable : true,
-      enumerable: (descriptor == null ? void 0 : descriptor.enumerable) ?? false,
-      get: createWarningGetter(methodName, () => currentValue),
-      set: (descriptor == null ? void 0 : descriptor.writable) === false ? void 0 : (value2) => {
-        currentValue = value2;
-      }
-    });
-  }
-  function wrapUniAppMethod(uniApp, methodName, wrapMissingProperty = false) {
-    if (UNI_APP_METHODS.has(methodName)) {
-      return;
-    }
-    const property = findPropertyDescriptor(uniApp, methodName);
-    if (property) {
-      const { descriptor, own } = property;
-      if (descriptor.get) {
-        wrapAccessor(uniApp, methodName, descriptor, own);
-      } else if (typeof descriptor.value === "function") {
-        wrapDataProperty(uniApp, methodName, descriptor.value, descriptor, own);
-      }
-      return;
-    }
-    let method;
-    try {
-      method = uniApp[methodName];
-    } catch {
-      return;
-    }
-    if (typeof method === "function" || wrapMissingProperty) {
-      wrapDataProperty(uniApp, methodName, method);
-    }
-  }
-  return function initUniAppVmMethodWarnings2(uniApp) {
-    if (!uniApp.vm) {
-      return /* @__PURE__ */ new Set();
-    }
-    const methodNames = getVmMethodNames(uniApp.vm);
-    UNI_APP_METHODS.forEach((methodName) => methodNames.delete(methodName));
-    methodNames.forEach((methodName) => {
-      wrapUniAppMethod(uniApp, methodName, false);
-    });
-    return methodNames;
-  };
-}
-const initUniAppVmMethodWarnings = process.env.NODE_ENV !== "production" ? createInitUniAppVmMethodWarnings() : () => /* @__PURE__ */ new Set();
 const invokeOnCallback = (name, res) => UniServiceJSBridge.emit("api." + name, res);
 let invokeViewMethodId = 1;
 function publishViewMethodName(pageId) {
@@ -4384,7 +4193,6 @@ const _sfc_main$r = /* @__PURE__ */ Vue.defineVaporComponent({
 });
 let appVm;
 let $uniApp;
-let uniAppVmMethodNames = /* @__PURE__ */ new Set();
 {
   class UniAppImpl {
     get vm() {
@@ -4404,15 +4212,7 @@ let uniAppVmMethodNames = /* @__PURE__ */ new Set();
     }
   }
   const uniApp = new UniAppImpl();
-  $uniApp = process.env.NODE_ENV !== "production" ? new Proxy(uniApp, {
-    get(target, key, receiver) {
-      const value = Reflect.get(target, key, receiver);
-      if (typeof key === "string" && value === void 0 && uniAppVmMethodNames.has(key)) {
-        warnUniAppVmMethod(key);
-      }
-      return value;
-    }
-  }) : uniApp;
+  $uniApp = process.env.NODE_ENV !== "production" ? uniShared.createUniAppMethodWarningProxy(uniApp) : uniApp;
 }
 function getApp$1() {
   {
@@ -4421,12 +4221,6 @@ function getApp$1() {
 }
 function initApp$1(vm) {
   appVm = vm;
-  if (process.env.NODE_ENV !== "production") {
-    const initVmMethodWarnings = () => {
-      uniAppVmMethodNames = initUniAppVmMethodWarnings($uniApp);
-    };
-    Vue.onServerPrefetch(initVmMethodWarnings);
-  }
   Object.defineProperty(appVm.$.ctx, "$children", {
     get() {
       return getCurrentBasePages().map((page) => page.$vm);
@@ -7684,7 +7478,6 @@ const _sfc_main$p = /* @__PURE__ */ Vue.defineVaporComponent({
         return props2.loading && !props2.disabled;
       }
     });
-    const _component_loading = _sfc_main$h;
     const n0 = Vue.createIf(
       () => __props.loading && !__props.disabled,
       () => {
@@ -7720,7 +7513,7 @@ const _sfc_main$p = /* @__PURE__ */ Vue.defineVaporComponent({
           Vue.setAttr(n2, "data-mouse-hover", Vue.unref(mouseHoverEnabled));
         });
         Vue.setInsertionState(n2, n6);
-        Vue.withComponentId("0ed9fd0d", () => Vue.createComponentWithFallback(_component_loading, { class: () => ["uni-button-loading-icon", Vue.unref(classes)(
+        Vue.withComponentId("0ed9fd0d", () => Vue.createComponent(__props.loading, { class: () => ["uni-button-loading-icon", Vue.unref(classes)(
           [Vue.unref(buttonType) == "default", "uni-loading-default"],
           [__props.plain && Vue.unref(buttonType) == "primary", "uni-loading-plain-primary"],
           [__props.plain && Vue.unref(buttonType) == "warn", "uni-loading-plain-warn"],
@@ -8121,13 +7914,12 @@ class UniWaterflowElement extends UniScrollViewElement {
     return {};
   }
 }
-const t0$m = Vue.template('<div uni-flow-item uni-view class=uni-flow-item style="position: absolute; top: 0; left: 0; width: 0px">', 1);
-const _uniFlowItemElement = { value: "FLOW-ITEM" };
+const t0$m = Vue.template('<div uni-view class=uni-flow-item style="position: absolute; top: 0; left: 0; width: 0px">', 1);
 const _sfc_main$m = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "flow-item",
     rootElement: {
-      class: /* @__PURE__ */ Vue.initUniElementType(UniFlowItemElement, "flow-item")
+      class: UniFlowItemElement
     }
   },
   __name: "flow-item",
@@ -8210,12 +8002,11 @@ const _sfc_main$m = /* @__PURE__ */ Vue.defineVaporComponent({
       { flush: "post" }
     );
     __expose({ recycleHooks });
-    const n0 = t0$m();
-    Vue.initUniElement(n0, _uniFlowItemElement);
-    Vue.setInsertionState(n0);
+    const n1 = t0$m();
+    Vue.setInsertionState(n1);
     Vue.createSlot();
-    Vue.setStaticTemplateRef(n0, element, null, "element");
-    return n0;
+    Vue.setStaticTemplateRef(n1, element, null, "element");
+    return n1;
   }
 });
 class UniFormElement extends UniViewElement {
@@ -8442,13 +8233,12 @@ class UniListViewElement extends UniScrollViewElement {
     return {};
   }
 }
-const t0$j = Vue.template('<div uni-list-item uni-view class=uni-list-item style="position: absolute; top: 0; left: 0; width: 100%">', 1);
-const _uniListItemElement = { value: "LIST-ITEM" };
+const t0$j = Vue.template('<div uni-view class=uni-list-item style="position: absolute; top: 0; left: 0; width: 100%">', 1);
 const _sfc_main$j = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "list-item",
     rootElement: {
-      class: /* @__PURE__ */ Vue.initUniElementType(UniListItemElement, "list-item")
+      class: UniListItemElement
     }
   },
   __name: "list-item",
@@ -8523,12 +8313,11 @@ const _sfc_main$j = /* @__PURE__ */ Vue.defineVaporComponent({
       { flush: "post" }
     );
     __expose({ recycleHooks });
-    const n0 = t0$j();
-    Vue.initUniElement(n0, _uniListItemElement);
-    Vue.setInsertionState(n0);
+    const n1 = t0$j();
+    Vue.setInsertionState(n1);
     Vue.createSlot();
-    Vue.setStaticTemplateRef(n0, element, null, "element");
-    return n0;
+    Vue.setStaticTemplateRef(n1, element, null, "element");
+    return n1;
   }
 });
 class RecycleListItemDataStore {
@@ -8616,13 +8405,12 @@ function getObservedBorderBoxHeight(entry) {
 }
 const t0$i = Vue.template("<div uni-view></div>");
 const t1$9 = Vue.template('<div uni-view style="position: relative; overflow: visible; overflow-anchor: none"><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
-const _uniListViewElement = { value: "LIST-VIEW" };
 const cachedSizeMultiplier = 4;
 const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "list-view",
     rootElement: {
-      class: /* @__PURE__ */ Vue.initUniElementType(UniListViewElement, "list-view")
+      class: UniListViewElement
     }
   },
   __name: "list-view",
@@ -8977,11 +8765,6 @@ const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
       }
     }, true));
     Vue.setStaticTemplateRef(n9, scrollElement, null, "scrollElement");
-    const _uniListViewRoot = Vue.getBlockFirstNode(n9);
-    if (_uniListViewRoot && _uniListViewRoot.nodeType === 1) {
-      _uniListViewRoot.setAttribute("uni-list-view", "");
-      Vue.initUniElement(_uniListViewRoot, _uniListViewElement);
-    }
     return n9;
   }
 });
@@ -9001,15 +8784,14 @@ function useLoadingStyle(targetElement, bold) {
     // borderRadius: loadingBorderRadius,
   };
 }
-const t0$h = Vue.template('<div uni-loading uni-view data-v-212d40c7 class="default __uni_loading_container__" style="display: flex;"><div uni-view data-v-212d40c7>', 257);
-const _uniLoadingElement = { value: "LOADING" };
+const t0$h = Vue.template('<div uni-view data-v-212d40c7 class="default __uni_loading_container__" style="display: flex;"><div uni-view data-v-212d40c7>', 257);
 const _sfc_main$h = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "loading",
     styleIsolation: "app-and-page",
     // @ts-ignore
     rootElement: {
-      class: /* @__PURE__ */ Vue.initUniElementType(UniLoadingElement, "loading")
+      class: UniLoadingElement
     }
   },
   __name: "loading",
@@ -9022,15 +8804,14 @@ const _sfc_main$h = /* @__PURE__ */ Vue.defineVaporComponent({
     const props2 = __props;
     const LoadingRef = Vue.ref(null);
     const loadingStyle = Vue.reactive(useLoadingStyle(LoadingRef, Vue.computed(() => props2.bold)));
-    const n0 = t0$h();
-    const n1 = Vue.child(n0);
-    Vue.initUniElement(n0, _uniLoadingElement);
-    Vue.setStaticTemplateRef(n0, LoadingRef, null, "LoadingRef");
+    const n1 = t0$h();
+    const n0 = Vue.child(n1);
+    Vue.setStaticTemplateRef(n1, LoadingRef, null, "LoadingRef");
     Vue.renderEffect(() => {
-      Vue.setClassName(n1, props2.paused ? 1 : 0, " __uni-loading__paused", "__uni-loading__ __loading-4-3__");
-      Vue.setStyle(n1, loadingStyle);
+      Vue.setClassName(n0, props2.paused ? 1 : 0, " __uni-loading__paused", "__uni-loading__ __loading-4-3__");
+      Vue.setStyle(n0, loadingStyle);
     });
-    return n0;
+    return n1;
   }
 });
 class UniMatchMediaElement extends UniViewElement {
@@ -11912,13 +11693,12 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
     return n0;
   }
 });
-const t0$5 = Vue.template('<div uni-sticky-header uni-view class=uni-sticky-header style="position: sticky; top: 0; width: 100%; z-index: 1">', 1);
-const _uniStickyHeaderElement = { value: "STICKY-HEADER" };
+const t0$5 = Vue.template('<div uni-view class=uni-sticky-header style="position: sticky; top: 0; width: 100%; z-index: 1">', 1);
 const _sfc_main$5 = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "sticky-header",
     rootElement: {
-      class: /* @__PURE__ */ Vue.initUniElementType(UniStickyHeaderElement, "sticky-header")
+      class: UniStickyHeaderElement
     }
   },
   __name: "sticky-header",
@@ -11930,21 +11710,19 @@ const _sfc_main$5 = /* @__PURE__ */ Vue.defineVaporComponent({
         updateHeaderSize(getObservedBorderBoxHeight(entries2[entries2.length - 1]));
       }
     });
-    const n0 = t0$5();
-    Vue.initUniElement(n0, _uniStickyHeaderElement);
-    Vue.setInsertionState(n0);
+    const n1 = t0$5();
+    Vue.setInsertionState(n1);
     Vue.createSlot();
-    Vue.setStaticTemplateRef(n0, element, null, "element");
-    return n0;
+    Vue.setStaticTemplateRef(n1, element, null, "element");
+    return n1;
   }
 });
-const t0$4 = Vue.template('<div uni-sticky-section uni-view class=uni-sticky-section style="position: relative; overflow: visible"><!><div uni-view style="width: 1px; flex-shrink: 0;">', 1);
-const _uniStickySectionElement = { value: "STICKY-SECTION" };
+const t0$4 = Vue.template('<div uni-view class=uni-sticky-section style="position: relative; overflow: visible"><!><div uni-view style="width: 1px; flex-shrink: 0;">', 1);
 const _sfc_main$4 = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "sticky-section",
     rootElement: {
-      class: /* @__PURE__ */ Vue.initUniElementType(UniStickySectionElement, "sticky-section")
+      class: UniStickySectionElement
     }
   },
   __name: "sticky-section",
@@ -12078,15 +11856,14 @@ const _sfc_main$4 = /* @__PURE__ */ Vue.defineVaporComponent({
       () => listView.queueLayout()
     );
     __expose({ renderRange, updateList, updateListIds, updateRenderInfo });
-    const n0 = t0$4();
-    const n3 = Vue.child(n0);
-    const n2 = Vue.next(n3);
-    Vue.initUniElement(n0, _uniStickySectionElement);
-    Vue.setInsertionState(n0, n3);
+    const n3 = t0$4();
+    const n2 = Vue.child(n3);
+    const n1 = Vue.next(n2);
+    Vue.setInsertionState(n3, n2);
     Vue.createSlot();
-    Vue.setStaticTemplateRef(n2, placeholderElement, null, "placeholderElement");
-    Vue.setStaticTemplateRef(n0, element, null, "element");
-    return n0;
+    Vue.setStaticTemplateRef(n1, placeholderElement, null, "placeholderElement");
+    Vue.setStaticTemplateRef(n3, element, null, "element");
+    return n3;
   }
 });
 class UniSwiperChangeEvent extends UniCustomEvent$1 {
@@ -12867,13 +12644,12 @@ const _sfc_main$1 = /* @__PURE__ */ Vue.defineVaporComponent({
   }
 });
 const t0 = Vue.template('<div uni-view style="position: relative; overflow-anchor: none"><!><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
-const _uniWaterflowElement = { value: "WATERFLOW" };
 const defaultItemSize = 100;
 const _sfc_main = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "waterflow",
     rootElement: {
-      class: /* @__PURE__ */ Vue.initUniElementType(UniWaterflowElement, "waterflow")
+      class: UniWaterflowElement
     }
   },
   __name: "waterflow",
@@ -13156,11 +12932,6 @@ const _sfc_main = /* @__PURE__ */ Vue.defineVaporComponent({
       }
     }, true));
     Vue.setStaticTemplateRef(n7, scrollElement, null, "scrollElement");
-    const _uniWaterflowRoot = Vue.getBlockFirstNode(n7);
-    if (_uniWaterflowRoot && _uniWaterflowRoot.nodeType === 1) {
-      _uniWaterflowRoot.setAttribute("uni-waterflow", "");
-      Vue.initUniElement(_uniWaterflowRoot, _uniWaterflowElement);
-    }
     return n7;
   }
 });

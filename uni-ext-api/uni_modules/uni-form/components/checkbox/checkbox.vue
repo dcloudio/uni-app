@@ -71,13 +71,13 @@
      * @uniPlatform {
        "app": {
          "ios": {
-           "unixVaporVer": "5.34"
+           "unixVaporVer": "5.41"
          },
          "android": {
-           "unixVaporVer": "5.34"
+           "unixVaporVer": "5.41"
          },
          "harmony": {
-           "unixVaporVer": "5.34"
+           "unixVaporVer": "5.41"
          }
        }
      }
@@ -398,6 +398,7 @@
     /* #ifdef WEB */
     /* Web 蒸汽模式下 text 的 display 默认为 block，需设为 flex 使图标居中。 */
     display: flex;
+    box-sizing: content-box;
     /* #endif */
     align-items: center;
     justify-content: center;
