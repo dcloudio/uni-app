@@ -183,14 +183,10 @@ class SelectorQuery implements UniApp.SelectorQuery {
      * - Web 的 $root 指向 App，所属页面（包括弹页）应取 $pageInstance。
      * - 非 uni-app-x App 端从内部实例取页面代理，避免 $root 返回的公开代理（defineExpose）隐藏页面元数据。
      * - web平台蒸汽页面滚动已调整为区域滚动，视口尺寸和滚动偏移应相对于 uni-page-body（selectViewport）
-     *
-     * 非X也有问题，但是不再更新内容了，为避免产生负面影响，故只在 __X__ 下修正 _page。
      */
-    if (__X__) {
-      const page = this._component && getPageByComponent(this._component)
-      if (page) {
-        this._page = page
-      }
+    const page = this._component && getPageByComponent(this._component)
+    if (page) {
+      this._page = page
     }
     return this
   }
