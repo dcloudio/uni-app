@@ -6115,11 +6115,9 @@ class SelectorQuery {
   }
   in(component) {
     this._component = resolveComponentInstance(component);
-    {
-      const page = this._component && getPageByComponent(this._component);
-      if (page) {
-        this._page = page;
-      }
+    const page = this._component && getPageByComponent(this._component);
+    if (page) {
+      this._page = page;
     }
     return this;
   }
