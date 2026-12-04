@@ -14,7 +14,10 @@
           <!-- #ifndef APP-ANDROID -->
           flatten
           <!-- #endif -->
-          ref="fillRef" class="slider-track-fill" android-layer-type="hardware"
+          <!-- #ifdef APP-ANDROID -->
+          android-layer-type="hardware"
+          <!-- #endif -->
+          ref="fillRef" class="slider-track-fill"
           :class="props.trackActiveClass"
           :style="{ transform: `scaleX(${trackActiveScaleX})` }">
         </view>
@@ -31,10 +34,13 @@
           <!-- #ifndef APP-ANDROID -->
           flatten
           <!-- #endif -->
+          <!-- #ifdef APP-ANDROID -->
+          android-layer-type="hardware"
+          <!-- #endif -->
           <!-- #ifdef WEB -->
           tabIndex="0" role="slider" :aria-valuenow="currentValue" :aria-valuemin="min" :aria-valuemax="max"
           <!-- #endif -->
-          ref="thumbRef" class="slider-handle" android-layer-type="hardware"
+          ref="thumbRef" class="slider-handle"
           :class="props.thumbClass"
           :style="{ transform: `translateX(-${thumbTranslateX}%)` }">
         </view>
@@ -46,7 +52,7 @@
       <!-- #ifndef APP-ANDROID -->
       flatten
       <!-- #endif -->
-      v-if="props.showValue" ref="showValueRef" style="width: 35px;color: #888;font-size: 14px;align-self: center;margin-left: 3px;white-space: nowrap;">
+      v-if="props.showValue" ref="showValueRef" style="width: 35px;color: #888;font-size: 14px;align-self: center;margin-left: 5px;white-space: nowrap;">
       <!-- #ifndef APP -->
       {{ currentValue }}
       <!-- #endif -->
@@ -58,8 +64,9 @@
 </template>
 
 <script setup lang="uts">
-  import { FORM_KEY, LABEL_KEY } from '../common.uts'
+  import { FORM_KEY, LABEL_KEY, dispatchLabelClick, registerLabelTarget } from '../common.uts'
   import { UniSliderChangeEvent, UniSliderElement } from './global.uts'
+  import { ActivatableChild } from '../types.uts'
 
   type UnRegisterField = (name : string) => void
   type InjectForm = { unregisterField : UnRegisterField }
@@ -73,7 +80,7 @@
     registerField : (field : SliderInFormContextField) => void,
     unregisterField : UnRegisterField
   }
-  type LabelContextRegChild = { id ?: string, getDisabled ?: () => boolean }
+  type LabelContextRegChild = ActivatableChild
   type LabelContextReg = {
     register : (child : LabelContextRegChild) => void
     unregister : (id ?: string) => void
@@ -288,7 +295,8 @@
   }
 
   const attrs = useAttrs()
-  const id = attrs.id
+  const id = attrs.id ?? ''
+  let unregisterLabelTarget: (() => void) | null = null
 
   // Props 定义
   const props = withDefaults(defineProps<SliderProps>(), {
@@ -725,11 +733,19 @@
     }
     // register with label if available
     const labelCtx = inject<LabelContextReg | null>(LABEL_KEY, null)
+    const target: ActivatableChild = {
+      id: id.length > 0 ? id : props.name,
+      activate: (event: UniPointerEvent) => {
+        const element = thumbRef.value
+        if (element != null) dispatchLabelClick(element, event)
+      },
+      getDisabled: () => props.disabled
+    }
     if (labelCtx != null) {
-      labelCtx.register({
-        id: id.length > 0 ? id : props.name,
-        getDisabled: () => props.disabled
-      })
+      labelCtx.register(target)
+    }
+    if (id.length > 0) {
+      unregisterLabelTarget = registerLabelTarget(id, target)
     }
 
     // #ifdef WEB
@@ -761,6 +777,8 @@
         labelCtx.unregister(props.name)
       }
     }
+    unregisterLabelTarget?.()
+    unregisterLabelTarget = null
     if (rafId != 0) {
       cancelAnimationFrame(rafId)
     }
@@ -815,5 +833,11 @@
     will-change: transform;
     cursor: grab;
     /* #endif */
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .slider-track-bg {
+      background-color: #393939;
+    }
   }
 </style>

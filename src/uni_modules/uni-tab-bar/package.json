@@ -1,25 +1,56 @@
 {
   "id": "uni-tab-bar",
   "displayName": "uni-tab-bar 选项卡",
-  "version": "1.3.1",
-  "description": "自定义选项卡",
+  "version": "1.0.2",
+  "description": "底部选项卡组件集",
+  "isExt": true,
+  "extUrl": "https://ext.dcloud.net.cn/plugin?id=27849",
+  "examples": [
+    {
+      "name": "tab-bar-dark",
+      "description": "暗色风格",
+      "url": "https://gitcode.com/dcloud/hello-uni-app-x/blob/prod_alpha/pages/uni-ui/tab-bar/tab-bar-dark.uvue"
+    },
+    {
+      "name": "tab-bar-custom",
+      "description": "自定义样式",
+      "url": "https://gitcode.com/dcloud/hello-uni-app-x/blob/prod_alpha/pages/uni-ui/tab-bar/tab-bar-custom.uvue"
+    },
+    {
+      "name": "tab-bar-blur",
+      "description": "半透明毛玻璃",
+      "url": "https://gitcode.com/dcloud/hello-uni-app-x/blob/prod_alpha/pages/uni-ui/tab-bar/tab-bar-blur.uvue"
+    },
+    {
+      "id": "uni-tab-midbutton",
+      "name": "tab-bar-midbutton",
+      "description": "中间按钮",
+      "url": "https://gitcode.com/dcloud/hello-uni-app-x/blob/prod_alpha/pages/uni-ui/tab-bar/tab-bar-midbutton.uvue"
+    },
+    {
+      "id": "uni-tab-midbutton",
+      "name": "tab-bar-midbutton-notch",
+      "description": "中间按钮镂空",
+      "url": "https://gitcode.com/dcloud/hello-uni-app-x/blob/prod_alpha/pages/uni-ui/tab-bar/tab-bar-midbutton-notch.uvue"
+    }
+  ],
   "keywords": [
     "uni-ui",
     "uniui",
-    "自定义选项卡"
+    "自定义选项卡",
+    "uni-app-x",
+    "tab-bar"
 ],
-  "repository": "https://github.com/dcloudio/uni-ui",
+  "repository": "https://gitcode.com/dcloud/uni-ui-x",
   "engines": {
-    "HBuilderX": ""
+    "HBuilderX": "^5.07",
+    "uni-app": "",
+    "uni-app-x": "^5.07"
   },
   "directories": {
     "example": "../../temps/example_temps"
   },
   "dcloudext": {
-    "category": [
-      "前端组件",
-      "通用组件"
-    ],
     "sale": {
       "regular": {
         "price": "0.00"
@@ -36,51 +67,35 @@
       "data": "无",
       "permissions": "无"
     },
-    "npmurl": "https://www.npmjs.com/package/@dcloudio/uni-ui"
+    "type": "component-vue",
+    "darkmode": "x",
+    "i18n": "x",
+    "widescreen": "x",
+    "npmurl": ""
   },
   "uni_modules": {
-    "dependencies": [
-			"uni-scss",
-			"uni-icons"
-		],
+    "dependencies": [],
     "encrypt": [],
     "platforms": {
       "cloud": {
-        "tcb": "y",
-        "aliyun": "y"
+        "tcb": "√",
+        "aliyun": "x",
+        "alipay": "x"
       },
       "client": {
-        "App": {
-          "app-vue": "y",
-          "app-nvue": "y"
-        },
-        "H5-mobile": {
-          "Safari": "y",
-          "Android Browser": "y",
-          "微信浏览器(Android)": "y",
-          "QQ浏览器(Android)": "y"
-        },
-        "H5-pc": {
-          "Chrome": "y",
-          "IE": "y",
-          "Edge": "y",
-          "Firefox": "y",
-          "Safari": "y"
-        },
-        "小程序": {
-          "微信": "y",
-          "阿里": "y",
-          "百度": "y",
-          "字节跳动": "y",
-          "QQ": "y"
-        },
-        "快应用": {
-          "华为": "u",
-          "联盟": "u"
-        },
-        "Vue": {
-            "vue2": "y",
-            "vue3": "y"
+        "uni-app-x": {
+          "web": {
+            "safari": "√",
+            "chrome": "√"
+          },
+          "app": {
+            "android": "√",
+            "ios": "√",
+            "harmony": "√"
+          },
+          "mp": {
+            "weixin": "√"
+          }
         }
       }
     }

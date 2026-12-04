@@ -20,9 +20,9 @@
 </template>
 
 <script lang="uts" setup>
-  import { CHECKBOX_GROUP_KEY, FORM_KEY, LABEL_KEY, buildPointerEvent, toStringOrEmpty } from '../common.uts'
+  import { CHECKBOX_GROUP_KEY, FORM_KEY, LABEL_KEY, dispatchLabelClick, registerLabelTarget, toStringOrEmpty } from '../common.uts'
   import { UniCheckboxElement } from './global.uts'
-  import { LabelContext, CheckboxGroupContext } from '../types.uts'
+  import { ActivatableChild, LabelContext, CheckboxGroupContext } from '../types.uts'
 
   interface CheckboxProps {
     /**
@@ -77,7 +77,8 @@
      */
     value?: string;
     /**
-     * 复选框选中图标的类名
+     * 复选框图标区域的公共类名
+     * @deprecated 已废弃，请使用 checkboxClass 和 checkboxActiveClass
      * @uniPlatform {
        "app": {
          "ios": {
@@ -88,6 +89,22 @@
          },
         "harmony": {
            "unixVaporVer": "5.0"
+         }
+       },
+       "web": {
+         "uniVer": "x",
+         "unixVer": "x"
+       },
+       "mp": {
+         "weixin": {
+           "hostVer": "x",
+           "uniVer": "x",
+           "unixVer": "x"
+         },
+         "alipay": {
+           "hostVer": "x",
+           "uniVer": "x",
+           "unixVer": "x"
          }
        }
      }
@@ -106,6 +123,22 @@
         "harmony": {
            "unixVaporVer": "5.0"
          }
+       },
+       "web": {
+         "uniVer": "x",
+         "unixVer": "x"
+       },
+       "mp": {
+         "weixin": {
+           "hostVer": "x",
+           "uniVer": "x",
+           "unixVer": "x"
+         },
+         "alipay": {
+           "hostVer": "x",
+           "uniVer": "x",
+           "unixVer": "x"
+         }
        }
      }
      */
@@ -122,6 +155,22 @@
          },
         "harmony": {
            "unixVaporVer": "5.0"
+         }
+       },
+       "web": {
+         "uniVer": "x",
+         "unixVer": "x"
+       },
+       "mp": {
+         "weixin": {
+           "hostVer": "x",
+           "uniVer": "x",
+           "unixVer": "x"
+         },
+         "alipay": {
+           "hostVer": "x",
+           "uniVer": "x",
+           "unixVer": "x"
          }
        }
      }
@@ -163,6 +212,7 @@
 
   const group = inject<CheckboxGroupContext | null>(CHECKBOX_GROUP_KEY, null)
   const labelCtx = inject<LabelContext | null>(LABEL_KEY, null)
+  let unregisterLabelTarget: (() => void) | null = null
 
   const setChecked = (checked : boolean, syncGroup : boolean) => {
     if (isChecked.value == checked) {
@@ -191,14 +241,19 @@
       })
     }
     // Register with enclosing label if any
+    const target: ActivatableChild = {
+      id: id || toStringOrEmpty(props.value),
+      activate: (event: UniPointerEvent) => {
+        const element = proxy?.$el
+        if (element != null) dispatchLabelClick(element, event)
+      },
+      getDisabled: () => props.disabled
+    }
     if (labelCtx != null) {
-      labelCtx.register({
-        id: id || toStringOrEmpty(props.value),
-        activate: (event: UniPointerEvent) => {
-          proxy?.$el?.dispatchEvent('click', buildPointerEvent(event))
-        },
-        getDisabled: () => props.disabled
-      })
+      labelCtx.register(target)
+    }
+    if (id != null && id.length > 0) {
+      unregisterLabelTarget = registerLabelTarget(id, target)
     }
   })
 
@@ -209,6 +264,8 @@
     if (labelCtx != null) {
       labelCtx.unregister(id || toStringOrEmpty(props.value))
     }
+    unregisterLabelTarget?.()
+    unregisterLabelTarget = null
   })
 
   const handleTap = () => {
@@ -237,12 +294,6 @@
     align-items: center;
   }
 
-  .uni-checkbox-disabled {
-    background-color: #e1e1e1;
-    border-color: #d1d1d1;
-    color: #adadad;
-  }
-
   .uni-checkbox-view {
     width: 22px;
     height: 22px;
@@ -262,5 +313,24 @@
     font-size: 16px;
     color: #007aff;
     font-family: uni-icon;
+  }
+
+  .uni-checkbox-disabled {
+    background-color: #e1e1e1;
+    border-color: #d1d1d1;
+    color: #adadad;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .uni-checkbox-view,
+    .uni-checkbox-disabled {
+      background-color: #2c2c2c;
+      border-color: #656565;
+    }
+
+    .uni-checkbox-disabled {
+      border-color: #373737;
+      color: #656565;
+    }
   }
 </style>

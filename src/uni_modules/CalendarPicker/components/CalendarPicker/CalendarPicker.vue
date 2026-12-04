@@ -1,7 +1,7 @@
 <template>
     <native-view @init="onInit"></native-view>
 </template>
-<script setup>
+<script setup lang="ts">
     import {
         CalendarPicker
     } from '@/uni_modules/CalendarPicker'

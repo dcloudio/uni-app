@@ -4,15 +4,15 @@
 		<view class="mobile-pay-popup">
 			<view class="mobile-pay-popup-amount-box">
 				<view><text class="mobile-pay-popup-amount-box-text">待支付金额：</text></view>
-				<view class="mobile-pay-popup-amount"><text class="mobile-pay-popup-amount-text">{{ amountFormat(myOptions.getNumber('total_fee')) }}</text></view>
+				<view class="mobile-pay-popup-amount"><text class="mobile-pay-popup-amount-text">{{ amountFormat((myOptions.total_fee as number)) }}</text></view>
 			</view>
 			<view class="mobile-pay-popup-provider-list">
 				<view class="uni-list">
-					<!-- #ifdef MP-WEIXIN || H5 || APP -->
+					<!-- #ifdef MP-WEIXIN || WEB || APP -->
 					<view class="uni-list-item" v-if="checkProvider('wxpay')" @click="createOrderByProvider('wxpay')">
 						<view class="uni-list-item__container uni-list-item__container--right">
 							<view class="uni-list-item__header">
-								<image :src="insideData.getJSON('images')!['wxpay']" class="uni-list-item__header-image"></image>
+								<image :src="(insideData.images as UTSJSONObject)!['wxpay']" class="uni-list-item__header-image"></image>
 							</view>
 							<view class="uni-list-item__content uni-list-item__content--center">
 								<text class="uni-list-item__content-text">微信支付</text>
@@ -21,11 +21,11 @@
 						<view class="uni-list-item-arrowright"></view>
 					</view>
 					<!-- #endif -->
-					<!-- #ifdef MP-ALIPAY || H5 || APP -->
+					<!-- #ifdef MP-ALIPAY || WEB || APP -->
 					<view class="uni-list-item" v-if="checkProvider('alipay')" @click="createOrderByProvider('alipay')">
 						<view class="uni-list-item__container uni-list-item__container--right">
 							<view class="uni-list-item__header">
-								<image :src="insideData.getJSON('images')!['alipay']" class="uni-list-item__header-image"></image>
+								<image :src="(insideData.images as UTSJSONObject)!['alipay']" class="uni-list-item__header-image"></image>
 							</view>
 							<view class="uni-list-item__content uni-list-item__content--center">
 								<text class="uni-list-item__content-text">支付宝</text>
@@ -42,9 +42,13 @@
 	</view>
 </template>
 
-<script setup lang="uts">
+<script setup lang="ts">
+  /**
+   * @description: 演示 uni-pay 自定义收银台页面，展示待支付金额并根据可用支付渠道发起支付。
+   * @logic: 页面加载时接收并解析订单参数，支付组件挂载后回填可用渠道与图标；用户选择支付渠道后调用 `createOrder` 发起支付，支付成功时跳转到成功页。
+   * @optimization: 将下单入口统一收口到 `createOrder`，并通过 `insideData` 管理支付组件返回的渠道能力，避免不同支付方式分散维护。
+   */
   import { objectAssign } from "../../js_sdk/js_sdk"
-
   const myOptions = ref({
     total_fee: "",
   } as UTSJSONObject)
@@ -62,8 +66,8 @@
 
   // 监听 - 支付组件加载完毕事件
   function onMounted(insideData_ : UTSJSONObject) {
-    insideData.value['currentProviders'] = insideData_.getArray('currentProviders') as Array<string>;
-    insideData.value['images'] = insideData_.getJSON('images') as UTSJSONObject;
+    insideData.value['currentProviders'] = (insideData_.currentProviders as Array<any>) as Array<string>;
+    insideData.value['images'] = (insideData_.images as UTSJSONObject) as UTSJSONObject;
   }
   // 发起支付
   function createOrder(data : UTSJSONObject) {
@@ -81,10 +85,10 @@
   // 监听事件 - 支付成功
   function onSuccess(res : UTSJSONObject) {
     let out_trade_no = res['out_trade_no'] as string;
-    let pay_order = res.getJSON('pay_order') as UTSJSONObject;
+    let pay_order = (res.pay_order as UTSJSONObject) as UTSJSONObject;
     let order_no = pay_order['order_no'] as string;
     //let pay_date = pay_order['pay_date'] as string;
-    let total_fee = pay_order.getNumber('total_fee');
+    let total_fee = (pay_order.total_fee as number);
     if (total_fee == null) {
       total_fee = 0;
     }
@@ -93,7 +97,7 @@
     let main_color_ = main_color.value as string;
 
     console.log('success: ', res);
-    let user_order_success = res.getBoolean('user_order_success');
+    let user_order_success = (res.user_order_success as boolean);
     if (user_order_success != null && user_order_success != true) {
       // 代表用户已付款，且你自己写的回调成功并正确执行了
       uni.redirectTo({
@@ -123,7 +127,7 @@
   }
   // 检测provider
   function checkProvider(provider : string) : boolean {
-    let currentProviders = insideData.value.getArray<string>('currentProviders');
+    let currentProviders = (insideData.value.currentProviders as Array<string>);
     return currentProviders != null && currentProviders.indexOf(provider) > -1 ? true : false;
   }
 
@@ -137,7 +141,7 @@
     console.log('myOptions: ', myOptions.value)
   })
 </script>
-<style lang="scss" scoped>
+<style>
   .uni-pay {
     flex: 1;
     display: flex;
@@ -188,7 +192,7 @@
     background-color: #fff;
     flex-direction: row;
     border-bottom: 1px solid #f8f8f8;
-    /* #ifdef H5 */
+    /* #ifdef WEB */
     cursor: pointer;
     /* #endif */
   }

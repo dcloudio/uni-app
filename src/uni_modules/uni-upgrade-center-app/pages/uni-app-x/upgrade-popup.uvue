@@ -22,8 +22,9 @@
           </scroll-view>
         </view>
         <view class="footer flex-center">
-          <template v-if="isiOS || isHarmony">
-            <button class="content-button" style="border: none;color: #fff;" type="primary" plain
+          <!-- 跳转应用商店：鸿蒙暂不支持热更新；iOS 仅整包更新跳转，vapor 模式的 wgt 走下载安装 -->
+          <template v-if="needJumpToStore">
+            <button class="content-button" style="border: none;color:#fff;background-color: #1785ff;" type="primary" plain
               @click="jumpToAppStore">
               {{downLoadBtnTextiOS}}
             </button>
@@ -39,25 +40,29 @@
                 </view>
               </view>
 
-              <button v-else class="content-button" @click="updateApp">
-                {{downLoadBtnText}}
+              <button v-else class="content-button" :disabled="verifyBlocked" @click="updateApp">
+                {{verifyBlocked ? '安装包校验失败，请联系管理员重新发布' : downLoadBtnText}}
               </button>
             </template>
 
             <button v-else-if="downloadSuccess && !installed" class="content-button" :loading="installing"
               :disabled="installing" @click="installPackage">
-              {{installing ? '正在安装……' : '下载完成，立即安装'}}
+              {{verifying ? '正在校验安装包……' : (installing ? '正在安装……' : '下载完成，立即安装')}}
             </button>
 
-            <button v-else-if="installed" class="content-button" @click="installPackage">
+            <button v-else-if="installed && !isWgt" class="content-button" @click="installPackage">
               安装未完成，点击安装
+            </button>
+
+            <button v-else-if="installed && !readyPromptHandled" class="content-button" @click="restartApp">
+              安装完毕，点击重启
             </button>
           </template>
         </view>
       </view>
 
       <view class="content-bottom">
-        <image v-if="!is_mandatory" class="close-img" mode="widthFix"
+        <image v-if="!is_mandatory || verifyBlocked" class="close-img" mode="widthFix"
           src="/uni_modules/uni-upgrade-center-app/static/app/app_update_close.png" @click="closeUpdate">
         </image>
       </view>
@@ -65,18 +70,27 @@
   </view>
 </template>
 
-<script setup lang="uts">
+<script setup lang="ts">
   import { openSchema as utsOpenSchema } from '@/uni_modules/uts-openSchema'
-  import { UniUpgradeCenterResult, StoreListItem } from '../../utils/call-check-version'
-  import { platform_iOS, platform_Android, platform_Harmony } from '../../utils/utils'
+  import { UniUpgradeCenterResult, StoreListItem, isWgtPackage } from '../../utils/call-check-version'
+  import { platform_iOS, platform_Android, platform_Harmony, probeFileSize } from '../../utils'
+  import { createUpdateManager, UpdateTaskContext, UpgradePopupPayload } from '../../utils/update-manager'
+  import { verifyPackageSha256 } from '../../utils/verify-package'
+  // #ifdef VUE3-VAPOR && APP && !APP-HARMONY
+  import { installVaporWgt, getWgtCacheFilePath, getWgtCacheRecord, saveWgtCacheRecord, clearWgtCache, isSameWgtPackage } from '../../utils/install-wgt'
+  // #endif
   // #ifdef APP-ANDROID
-  import { createNotificationProgress, cancelNotificationProgress, finishNotificationProgress } from '@/uni_modules/uts-progressNotification'
-  import { type CreateNotificationProgressOptions, type FinishNotificationProgressOptions } from '@/uni_modules/uts-progressNotification/utssdk/interface.uts'
+  import { createNotificationProgress, cancelNotificationProgress, finishNotificationProgress, CreateNotificationProgressOptions, FinishNotificationProgressOptions } from '@/uni_modules/uts-progressNotification'
   // #endif
 
   const requiredKey = ['version', 'url', 'type']
   let downloadTask : DownloadTask | null = null;
   let openSchemePromise : Promise<boolean> | null = null;
+  // 支付宝云等 chunked 响应不返回 Content-Length，onProgressUpdate 的 totalBytesExpectedToWrite 为 -1、progress 为负数，
+  // 需复用 download.ts 的 probeFileSize 探测安装包总大小来计算进度
+  let packageTotalSize : number = 0;
+  // 弹窗已关闭标记：关闭后异步回调不得再触发安装或更新界面
+  let popupClosed = false
 
   const openSchema = (url : string) : Promise<boolean> => new Promise<boolean>((resolve, reject) => {
     try {
@@ -87,12 +101,14 @@
     }
   })
 
-  // 从之前下载安装
-  const installForBeforeFilePath = ref<string>('')
-
   // 安装
   const installed = ref<boolean>(false)
+  const readyPromptHandled = ref<boolean>(false)
   const installing = ref<boolean>(false)
+  // 安装包校验进行中：禁止关闭弹窗，避免校验期间退出导致安装被静默取消
+  const verifying = ref<boolean>(false)
+  // 校验配置错误（如 sha256 为空/格式非法）：重新下载无法修复，禁用下载入口
+  const verifyBlocked = ref<boolean>(false)
 
   // 下载
   const downloadSuccess = ref<boolean>(false)
@@ -113,6 +129,14 @@
   const url = ref<string>("")
   const platform = ref<string[]>([])
   const store_list = ref<StoreListItem[] | null>(null)
+  // 完整安装包信息（vapor wgt 安装时使用）
+  const packageInfo = ref<UniUpgradeCenterResult | null>(null)
+  const taskContext = ref<UpdateTaskContext | null>(null)
+  const updateManager = createUpdateManager()
+
+  function restartApp() : void {
+    updateManager.applyUpdate()
+  }
 
   // 可自定义属性
   const subTitle = ref<string>('发现新版本')
@@ -124,6 +148,23 @@
   const isHarmony = computed(() : boolean => platform.value.includes(platform_Harmony))
   const isAndroid = computed(() : boolean => platform.value.includes(platform_Android))
   const needNotificationProgress = computed(() : boolean => isAndroid.value && !is_mandatory.value)
+  // 是否跳转应用商店更新：
+  // - 鸿蒙：暂不支持热更新，apk 与 wgt 统一跳转
+  // - Android：apk 与 wgt 都下载安装
+  // - iOS：整包更新跳转 AppStore；wgt 在 vapor 模式下支持下载安装热更新
+  const needJumpToStore = computed(() : boolean => {
+    if (isHarmony.value) return true
+    if (isAndroid.value) return false
+    // iOS：整包更新跳转 AppStore
+    if (!isWgtPackage(packageInfo.value)) return true
+    // iOS 的 wgt：vapor 模式支持下载安装热更新，非 vapor 模式维持跳转
+    let vaporSupported = false
+    // #ifdef VUE3-VAPOR
+    vaporSupported = true
+    // #endif
+    return !vaporSupported
+  })
+  const isWgt = computed(() : boolean => isWgtPackage(packageInfo.value))
 
   function getCurrentDialogPage() : UniPage | null {
     const pages = getCurrentPages()
@@ -137,6 +178,7 @@
   }
 
   function closePopup() {
+    popupClosed = true
     downloadSuccess.value = false
     downloading.value = false
     downLoadPercent.value = 0
@@ -146,11 +188,14 @@
 
     installing.value = false
     installed.value = false
+    readyPromptHandled.value = false
 
     uni.closeDialogPage({
       dialogPage: getCurrentDialogPage(),
       fail(e) {
         console.log('e: ', e);
+        // 关闭失败时页面仍在，恢复可交互，避免异步回调被误判为已关闭而不执行
+        popupClosed = false
       }
     })
   }
@@ -175,6 +220,8 @@
   }
 
   function closeUpdate() {
+    // 校验进行中禁止关闭，避免安装被静默取消
+    if (verifying.value) return
     if (downloading.value && !needNotificationProgress.value) {
       askAbortDownload()
       return;
@@ -186,7 +233,7 @@
     openSchema(url.value)
   }
 
-  function show(localPackageInfo : UniUpgradeCenterResult | null) {
+  function show(localPackageInfo : UniUpgradeCenterResult | null, localTaskContext : UpdateTaskContext | null = null) {
     if (localPackageInfo === null) return;
     for (let key in localPackageInfo) {
       if (requiredKey.indexOf(key) != -1 && localPackageInfo[key] === null) {
@@ -198,11 +245,51 @@
     title.value = localPackageInfo.title
     url.value = localPackageInfo.url
     contents.value = localPackageInfo.contents
-    is_mandatory.value = localPackageInfo.is_mandatory
+    is_mandatory.value = (localPackageInfo.effective_is_mandatory ?? false) || localPackageInfo.is_mandatory
     platform.value = localPackageInfo.platform
     version.value = localPackageInfo.version
     store_list.value = localPackageInfo.store_list
+    packageInfo.value = localPackageInfo
+    taskContext.value = localTaskContext == null ? updateManager.createTaskContext(0) : { taskId: localTaskContext.taskId, checkId: localTaskContext.checkId }
+    readyPromptHandled.value = false
+    verifyBlocked.value = false
+    // #ifdef VUE3-VAPOR && APP && !APP-HARMONY
+    // 校验本地 wgt 缓存：同一个资源包直接复用，避免重复下载（apk 不参与）
+    checkWgtCache()
+    // #endif
   }
+
+  // #ifdef VUE3-VAPOR && APP && !APP-HARMONY
+  /**
+   * 校验本地 wgt 缓存：
+   * - 与远端包（版本/链接）一致且文件存在时直接进入"下载完成，立即安装"
+   * - 版本过期、与远端不一致或文件缺失（CACHE_PATH 可能被系统清理）时清除缓存
+   */
+  function checkWgtCache() {
+    if (!isWgtPackage(packageInfo.value) || needJumpToStore.value) return
+    const record = getWgtCacheRecord()
+    if (record == null) return
+    const localPath = `${uni.env.CACHE_PATH}${record.fileName}`
+    if (!isSameWgtPackage(record, packageInfo.value!)) {
+      clearWgtCache(localPath)
+      return
+    }
+    try {
+      // 同步校验文件存在性，避免与用户操作的异步窗口
+      uni.getFileSystemManager().accessSync(localPath)
+    } catch (e) {
+      clearWgtCache(localPath)
+      return
+    }
+    tempFilePath.value = localPath
+    downloadSuccess.value = true
+    uni.showToast({
+      icon: 'none',
+      title: '使用已下载的安装包',
+      duration: 1000
+    })
+  }
+  // #endif
 
   function checkStoreScheme() : Promise<boolean> | null {
     if (store_list.value !== null) {
@@ -224,35 +311,11 @@
     return null
   }
 
-  function installPackage() {
-    installing.value = true;
-    // #ifdef APP
-    uni.installApk({
-      filePath: tempFilePath.value,
-      success: _ => {
-        installing.value = false;
-        installed.value = true;
-      },
-      fail: err => {
-        console.error('installApk fail', err);
-        // 安装失败需要重新下载安装包
-        installing.value = false;
-        installed.value = false;
-        uni.showModal({
-          title: '更新失败，请重新下载',
-          content: `uni.installApk 错误码 ${err.errCode}`,
-          showCancel: false
-        });
-      }
-    });
-    // 安装跳出覆盖安装，此处直接返回上一页
-    if (!is_mandatory.value) {
-      uni.navigateBack()
+  function downloadFail(message : string = '下载失败，请点击重试', reportFailure : boolean = true) {
+    if (reportFailure && packageInfo.value != null && taskContext.value != null) {
+      updateManager.notifyUpdateFailed({ taskId: taskContext.value!.taskId, checkId: taskContext.value!.checkId,
+        packageInfo: packageInfo.value, stage: 'download', code: null, message, retryable: true })
     }
-    // #endif
-  }
-
-  function downloadFail() {
     const errMsg = '下载失败，请点击重试'
     downloadSuccess.value = false;
     downloading.value = false;
@@ -272,8 +335,115 @@
     }
   }
 
+  function installPackage() {
+    const currentPackageInfo = packageInfo.value
+    const currentTaskContext = taskContext.value
+    if (currentPackageInfo == null || currentTaskContext == null) return
+    installing.value = true;
+    // #ifdef VUE3-VAPOR && APP && !APP-HARMONY
+    // vapor wgt：先做 SHA256 完整性校验再安装（vapor-harmony 暂不支持热更新）
+    if (isWgtPackage(packageInfo.value)) {
+      installVaporWgt({
+        packageInfo: currentPackageInfo,
+        filePath: tempFilePath.value,
+        onFail: (message : string) => {
+          installing.value = false;
+          installed.value = false;
+          updateManager.notifyUpdateFailed({ taskId: currentTaskContext.taskId, checkId: currentTaskContext.checkId, packageInfo: currentPackageInfo, stage: 'install', code: message.includes('不支持') ? 'UNSUPPORTED_INSTALL_WGT' : null, message, retryable: !message.includes('不支持') })
+          uni.showModal({
+            title: '更新失败',
+            content: message,
+            showCancel: false
+          });
+          // 校验失败需重新下载安装包
+          downloadFail(message, false);
+        },
+		onAlreadyLatest: () => { closePopup() },
+         onSuccess: () => {
+           installing.value = false;
+           installed.value = true;
+            readyPromptHandled.value = currentPackageInfo.is_update_prompt ?? false
+            updateManager.notifyUpdateReady(currentPackageInfo, currentTaskContext.taskId, false, currentTaskContext)
+        }
+      });
+      return;
+    }
+    // #endif
+    // #ifdef APP
+    const installApk = () => {
+      if (popupClosed) {
+        installing.value = false;
+        return
+      }
+      uni.installApk({
+        filePath: tempFilePath.value,
+        success: _ => {
+          installing.value = false;
+          installed.value = true;
+        },
+        fail: err => {
+          console.error('installApk fail', err);
+          // 安装失败需要重新下载安装包
+          installing.value = false;
+          installed.value = false;
+          updateManager.notifyUpdateFailed({ taskId: currentTaskContext.taskId, checkId: currentTaskContext.checkId,
+            packageInfo: currentPackageInfo, stage: 'install', code: err.errCode, message: err.errMsg, retryable: true })
+          uni.showModal({
+            title: '更新失败，请重新下载',
+            content: `uni.installApk 错误码 ${err.errCode}`,
+            showCancel: false
+          });
+        }
+      });
+      // 不是强制更新直接关闭
+      if (!is_mandatory.value) {
+        closeUpdate()
+      }
+    }
+    // #ifdef UNI-APP-X
+    // 发布端开启 verify_sha256 时，先校验安装包 SHA256 再安装
+    if (currentPackageInfo.verify_sha256 == true) {
+      verifying.value = true
+      verifyPackageSha256(tempFilePath.value, currentPackageInfo.sha256,
+        () => {
+          verifying.value = false
+          installApk()
+        },
+        (message : string, retryable : boolean) => {
+          verifying.value = false
+          if (popupClosed) return
+          installing.value = false;
+          installed.value = false;
+          updateManager.notifyUpdateFailed({ taskId: currentTaskContext.taskId, checkId: currentTaskContext.checkId, packageInfo: currentPackageInfo, stage: 'verify', code: null, message, retryable })
+          uni.showModal({
+            title: '更新失败',
+            content: message,
+            showCancel: false
+          });
+          if (retryable) {
+            // 文件损坏等可恢复原因：回到可重新下载状态
+            downloadFail(message, false);
+          } else {
+            // 发布配置错误：重新下载无法修复，禁用下载入口避免无效循环
+            verifyBlocked.value = true;
+            downloadSuccess.value = false;
+          }
+        })
+      return;
+    }
+    // #endif
+    installApk()
+    // #endif
+  }
+
   function downLoadComplete() {
     downloadSuccess.value = true;
+    // #ifdef VUE3-VAPOR && APP && !APP-HARMONY
+    // wgt 下载完成：记录缓存信息，供下次进入弹窗时比对复用（apk 不参与）
+    if (isWgtPackage(packageInfo.value)) {
+      saveWgtCacheRecord(packageInfo.value!)
+    }
+    // #endif
     downloading.value = false;
     downLoadPercent.value = 0
     downloadedSize.value = 0
@@ -297,32 +467,80 @@
   }
 
   function downloadPackage() {
+    // #ifdef APP-ANDROID
+    if (needNotificationProgress.value && packageInfo.value != null) {
+      updateManager.startNotificationDownload(packageInfo.value!, taskContext.value!)
+      closePopup()
+      return
+    }
+    // #endif
     //下载包
-    downloadTask = uni.downloadFile({
-      url: url.value,
-      success: res => {
-        if (res.statusCode == 200) {
-          tempFilePath.value = res.tempFilePath
-          downLoadComplete()
-        } else {
-          console.log('downloadFile err: ', res);
-          downloadFail()
+    packageTotalSize = 0;
+    // vapor 的 wgt 资源包指定落盘路径（后缀跟随下载链接）
+    let downloadFilePath = ''
+    // #ifdef VUE3-VAPOR && APP && !APP-HARMONY
+    if (isWgtPackage(packageInfo.value)) {
+      downloadFilePath = getWgtCacheFilePath(url.value)
+      // 下载前清除旧缓存记录与残留文件（命中缓存复用不会走到下载流程）
+      clearWgtCache(downloadFilePath)
+    }
+    // #endif
+
+    const handleDownloadSuccess = (res : DownloadFileSuccess) => {
+      if (res.statusCode == 200) {
+        // 传 filePath 时部分平台 tempFilePath 为空，回退使用落盘路径
+        const downloadedPath = res.tempFilePath.length > 0 ? res.tempFilePath : downloadFilePath
+        if (downloadedPath.length == 0) {
+          // 未拿到可用路径时按失败处理，避免把空路径当成已下载
+          console.log('downloadFile err: empty file path')
+          downloadFail('下载文件路径为空，请重新检查更新')
+          return
         }
-      },
-      fail: err => {
-        console.log('downloadFile err: ', err);
-        downloadFail()
+        tempFilePath.value = downloadedPath
+        downLoadComplete()
+      } else {
+        console.log('downloadFile err: ', res);
+        downloadFail(`下载失败（HTTP ${res.statusCode}）`)
       }
-    });
+    }
+    const handleDownloadFail = (err : DownloadFileFail) => {
+      console.log('downloadFile err: ', err);
+      downloadFail(err.errMsg)
+    }
+
+    if (downloadFilePath.length > 0) {
+      downloadTask = uni.downloadFile({
+        url: url.value,
+        filePath: downloadFilePath,
+        success: handleDownloadSuccess,
+        fail: handleDownloadFail
+      });
+    } else {
+      downloadTask = uni.downloadFile({
+        url: url.value,
+        success: handleDownloadSuccess,
+        fail: handleDownloadFail
+      });
+    }
     if (downloadTask !== null) {
       downloading.value = true;
-      if (needNotificationProgress.value) {
-        closePopup()
-      }
+      // 支付宝云等 chunked 响应无 Content-Length，并行探测安装包总大小
+      probeFileSize(url.value, (size : number) => {
+        if (size > 0) {
+          packageTotalSize = size
+        }
+      })
       downloadTask!.onProgressUpdate(res => {
-        downLoadPercent.value = parseFloat(res.progress.toFixed(0));
+        // chunked 响应 totalBytesExpectedToWrite 为 -1，用探测到的总大小计算进度
+        const totalSize = res.totalBytesExpectedToWrite > 0 ? res.totalBytesExpectedToWrite : packageTotalSize
         downloadedSize.value = parseFloat((res.totalBytesWritten / Math.pow(1024, 2)).toFixed(2));
-        packageFileSize.value = parseFloat((res.totalBytesExpectedToWrite / Math.pow(1024, 2)).toFixed(2));
+        if (totalSize > 0) {
+          downLoadPercent.value = parseFloat((res.totalBytesWritten / totalSize * 100).toFixed(0));
+          packageFileSize.value = parseFloat((totalSize / Math.pow(1024, 2)).toFixed(2));
+        } else {
+          downLoadPercent.value = 0;
+          packageFileSize.value = 0;
+        }
         if (needNotificationProgress.value) {
           // #ifdef APP-ANDROID
           createNotificationProgress({
@@ -342,6 +560,11 @@
   }
 
   function updateApp() {
+    // 应用市场 scheme 跳转仅 Android 支持（store_list 为 Android 应用市场），其他平台直接下载安装
+    if (!isAndroid.value) {
+      downloadPackage()
+      return
+    }
     const checkStoreSchemeResult = checkStoreScheme()
     if (checkStoreSchemeResult !== null) {
       checkStoreSchemeResult
@@ -353,14 +576,6 @@
     } else { downloadPackage() }
   }
 
-  onUnload(() => {
-    if (needNotificationProgress.value) {
-      // #ifdef APP-ANDROID
-      cancelNotificationProgress()
-      // #endif
-    }
-  })
-
   onLoad((onLoadOptions : OnLoadOptions) => {
     const local_storage_key : string | null = onLoadOptions['local_storage_key']
     if (local_storage_key == null) {
@@ -369,16 +584,25 @@
       return;
     };
     const localPackageInfo = uni.getStorageSync(local_storage_key);
+    uni.removeStorageSync(local_storage_key)
     if (localPackageInfo == null) {
       console.error('安装包信息为空，请检查后重试')
       closePopup()
       return;
     };
-    show(JSON.parse<UniUpgradeCenterResult>(JSON.stringify(localPackageInfo)) as UniUpgradeCenterResult)
+    const parsed = JSON.parse(JSON.stringify(localPackageInfo)) as UTSJSONObject
+    if (parsed['packageInfo'] != null) {
+      const payload = JSON.parse<UpgradePopupPayload>(JSON.stringify(localPackageInfo)) as UpgradePopupPayload
+      show(payload.packageInfo, payload.taskContext)
+    } else {
+      // 兼容旧裸包存储及 nvue 入口，不把上下文写进安装包字段。
+      show(JSON.parse<UniUpgradeCenterResult>(JSON.stringify(localPackageInfo)) as UniUpgradeCenterResult)
+    }
   })
 
   onBackPress((options : OnBackPressOptions) : boolean | null => {
-    if (is_mandatory.value) return true
+    // 强制更新不允许返回；但校验配置错误（无法安装）时放行，避免用户被困在弹窗内
+    if ((is_mandatory.value && !verifyBlocked.value) || verifying.value) return true
     if (!needNotificationProgress.value) {
       if (downloadTask !== null) {
         downloadTask!.abort()
@@ -386,13 +610,21 @@
     }
     return false
   })
+
+  onUnload(() => {
+    // 页面已销毁：阻止校验等异步回调继续安装或改状态
+    popupClosed = true
+  })
 </script>
 
 <style>
+  /* #ifdef VUE3-VAPOR */
+  page {
+    background-color: transparent;
+  }
+  /* #endif */
+
   .flex-center {
-    /* #ifndef APP-NVUE | UNI-APP-X */
-    display: flex;
-    /* #endif */
     justify-content: center;
     align-items: center;
   }
@@ -527,6 +759,8 @@
     width: 100%;
     height: 40px;
     line-height: 40px;
+    /* 在蒸汽上使用 height、line-height 居中时，需要设置 padding: 0; */
+    padding: 0;
 
     font-size: 15px;
     font-weight: 400;

@@ -20,10 +20,10 @@
     <slot name="load-more"></slot>
   </scroll-view>
 </template>
-<script setup>
+<script setup lang="ts">
   import {
     LayoutItem
-  } from '../../common/types.uts'
+  } from '../../common/types.ts'
   const props = defineProps({
     itemHeight: {
       type: Number,

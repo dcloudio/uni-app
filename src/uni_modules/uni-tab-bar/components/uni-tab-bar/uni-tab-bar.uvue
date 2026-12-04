@@ -1,54 +1,139 @@
 <template>
-	<view style="position: relative;"> <!-- 如果tabbar是一个非全屏的组件，需要套一层。如果是全屏的，比如pages.json中的tabbar，其实不需要这一层-->
+	<view class="uni-tab-list-root" :class="tabBarRootClass">
 		<slot></slot>
 	</view>
 </template>
 
-<script setup lang="uts">
+<script setup lang="ts">
+  /**
+   * 底部选项卡栏
+   * @description 底部选项卡栏组件
+   * @uniPlatform {
+   *   "app": {
+   *     "android": {
+   *       "uniVer": "x",
+   *       "unixVer": "5.07",
+   *       "unixVaporVer": "5.21"
+   *     },
+   *     "ios": {
+   *       "uniVer": "x",
+   *       "unixVer": "5.07",
+   *       "unixVaporVer": "5.11"
+   *     },
+   *     "harmony": {
+   *       "uniVer": "x",
+   *       "unixVer": "5.07",
+   *       "unixVaporVer": "5.07"
+   *     }
+   *   },
+   *   "mp": {
+   *     "weixin": {
+   *       "uniVer": "x",
+   *       "unixVer": "5.07"
+   *     },
+   *     "alipay": {
+   *       "uniVer": "x",
+   *       "unixVer": "5.31"
+   *     }
+   *   },
+   *   "web": {
+   *     "uniVer": "x",
+   *     "unixVer": "5.07"
+   *   }
+   * }
+   */
+const tabContentHeightFull = inject<Ref<boolean>>('uniTabContentHeightFull', ref(false))
+const changeTab = inject<(index: number) => void>('uniTabBarChangeTab', (index: number) => {})
 
-// 定义组件属性
-const props = defineProps<{
-	/**
-	 * @description 当前激活的选项卡索引
-	 */
-	activeIndex: number
-}>()
+const itemCount = ref<number>(0)
+const hasMidButtonItem = ref<boolean>(false)
 
-// 定义事件
-const emit = defineEmits<{
-	change: [index: number]
-}>()
-
-// 当前激活的索引
-const currentIndex = ref<number>(props.activeIndex)
-
-// tab-content 的数量计数器
-const contentCount = ref<number>(0)
-
-// 监听 activeIndex 变化
-watch((): number => {
-	return props.activeIndex
-}, (newIndex: number) => {
-	currentIndex.value = newIndex
+const tabBarRootClass = computed(() : string => {
+	return tabContentHeightFull.value ? 'uni-tab-list-root-full' : 'uni-tab-list-root-normal'
 })
 
-// 切换选项卡
-function changeTab(index: number): void {
-	if (currentIndex.value != index) {
-		currentIndex.value = index
-		emit('change', index)
-	}
-}
-/*
-// 注册 tab-content
-function registerContent(): number {
-	const index = contentCount.value
-	contentCount.value++
+const validMidButtonLayout = computed(() : boolean => {
+	return hasMidButtonItem.value == false || (itemCount.value > 0 && itemCount.value % 2 == 0)
+})
+
+function registerItem() : number {
+	const index = itemCount.value
+	itemCount.value++
 	return index
 }
 
-// 通过 provide 向子组件提供数据和方法
-provide('tabBarCurrentIndex', currentIndex)
-provide('tabBarChangeTab', changeTab)
-provide('tabBarRegisterContent', registerContent) */
+
+function registerMidButton(width : number, height : number) : void {
+	hasMidButtonItem.value = true
+	if (width <= 0) {
+		console.warn('uni-tab-midbutton: width 必须大于 0')
+	}
+	if (height <= 0) {
+		console.warn('uni-tab-midbutton: height 必须大于 0')
+	}
+}
+
+function syncOccupiedHeight() : void {
+	if (hasMidButtonItem.value && validMidButtonLayout.value == false) {
+		console.warn('uni-tab-bar: mid-button 需要偶数个普通 uni-tab-item，才能保持居中均分布局')
+	}
+}
+
+onMounted(() => {
+	syncOccupiedHeight()
+})
+
+watch(() : number => itemCount.value, () => {
+	syncOccupiedHeight()
+})
+
+watch(() : boolean => hasMidButtonItem.value, () => {
+	syncOccupiedHeight()
+})
+
+provide('uniTabListRegisterItem', registerItem)
+provide('uniTabListRegisterMidButton', registerMidButton)
+provide('uniTabListChangeTab', changeTab)
 </script>
+
+<style>
+	.uni-tab-list-root {
+		display: flex;
+		flex-direction: row;
+		width: 100%;
+		height: var(--uni-tab-bar-height, 50px);
+		flex-shrink: 0;
+		box-sizing: content-box;
+		padding-bottom: var(--uni-safe-area-inset-bottom);
+		justify-content: flex-start;
+		align-items: flex-end;
+		overflow: visible;
+		border-top-width: 0.5px;
+		border-top-color: rgba(0,0,0,0.33);
+		border-top-style: solid;
+	}
+
+	.uni-tab-list-root-normal {
+		position: relative;
+		z-index: 10;
+		background-color: #ffffff;
+	}
+
+	/* #ifdef MP-ALIPAY */
+	.uni-tab-list-root-normal {
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+	}
+	/* #endif */
+
+	.uni-tab-list-root-full {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 10;
+		background-color: #ffffff;
+	}
+</style>

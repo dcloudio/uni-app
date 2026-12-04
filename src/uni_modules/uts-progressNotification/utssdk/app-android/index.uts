@@ -11,7 +11,7 @@ import { ACTION_DOWNLOAD_FINISH, ACTION_DOWNLOAD_PROGRESS } from "./constant.uts
 
 import { setGlobalNotificationProgressCallBack, setGlobalNotificationProgressFinishCallBack } from './callbacks.uts';
 
-export { TransparentActivity } from './TransparentActivity.uts';
+// export { TransparentActivity } from './TransparentActivity.uts';
 
 
 const DOWNLOAD_PROGRESS_NOTIFICATION_ID : Int = 7890
@@ -107,18 +107,15 @@ function reset() {
 	}
 }
 
-
-
 function createPendingIntent(context : Context, action : string) : PendingIntent {
-	const i = new Intent(action);
-	i.setComponent(new ComponentName(context.getPackageName(), "uts.sdk.modules.utsProgressNotification.TransparentActivity"));
-	let flags = PendingIntent.FLAG_ONE_SHOT;
+	const intent = new Intent(action);
+	intent.setComponent(new ComponentName(context.getPackageName(), "uts.sdk.modules.utsProgressNotification.TransparentActivity"));
+	let flags = PendingIntent.FLAG_UPDATE_CURRENT;
 	if (Build.VERSION.SDK_INT >= 23) {
-		flags = PendingIntent.FLAG_ONE_SHOT | PendingIntent.FLAG_IMMUTABLE;
+		flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
 	}
-	return PendingIntent.getActivity(context, DOWNLOAD_PROGRESS_NOTIFICATION_ID, i, flags);
+	return PendingIntent.getActivity(context, DOWNLOAD_PROGRESS_NOTIFICATION_ID, intent, flags);
 }
-
 
 function createDownloadChannel(notificationManager : NotificationManager) {
 	if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

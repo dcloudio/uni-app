@@ -1,6 +1,6 @@
 import { UTSWorkerAddListenerOptions, UTSWorkerAddListenerOptionsSuccess, UTSWorkerSendWorkerMessageOptions } from './interface.uts';
 // #ifdef APP-HARMONY
-import { SendableObject } from './sendable.ets';
+import { SendableObject } from './app-harmony/sendable.ets';
 // #endif
 
 export * from './interface.uts';

@@ -20,7 +20,7 @@
       <!-- #endif -->
       <button @click="getPropertyValue">getPropertyValue获取背景色值</button>
 
-      <child id="child" ref="childRef"></child>
+      <child id="child"></child>
       <button @click="getBoundingClientRectAsyncChild">获取自定义组件child元素信息</button>
       <view class="rect-info" v-if="data.rectInfo">
         <view class="node-info-item">
@@ -64,6 +64,7 @@
       <!-- #ifndef WEB -->
       <button @click="scrollTo">scrollTo设置left滚动200px</button>
       <!-- #endif -->
+      <button style="margin-top: 8px" @click="getUniElementScrollOffset">打印 scroll-view 滚动属性</button>
 
       <view id="scaledView" style="transform: scale(2);background-color: green;width: 50px;height: 50px;margin-top: 45px;margin-left: 25px;"></view>
 
@@ -73,7 +74,7 @@
   </scroll-view>
   <!-- #endif -->
 </template>
-<script setup lang="uts">
+<script setup lang="ts">
 
   import child from './child.uvue'
 
@@ -97,6 +98,14 @@
     scaledViewHeight: number
   }
 
+  type ScrollOffset = {
+    scrollTop: number,
+    scrollHeight: number,
+    scrollWidth: number,
+    scrollLeft: number,
+    width: number
+  }
+
   const boxRef = ref<UniElement | null>(null)
   const scrollViewRef = ref<UniScrollViewElement | null>(null)
   const data = reactive({
@@ -116,6 +125,13 @@
     scaledViewWidth: 0,
     scaledViewHeight: 0
   } as DataType)
+  const scrollOffset = reactive<ScrollOffset>({
+    scrollTop: 0,
+    scrollHeight: 0,
+    scrollWidth: 0,
+    scrollLeft: 0,
+    width: 0
+  })
 
   function getBoundingClientRectAsyncChild(){
     const childEl = uni.getElementById('child')!
@@ -160,14 +176,30 @@
 
   function scrollTo() {
     if (scrollViewRef.value != null) {
-      // #ifdef MP-WEIXIN
+      // #ifdef MP
       scrollViewRef.value!.scrollTo({
         left: 200
       })
       // #endif
-      // #ifndef MP-WEIXIN
+      // #ifndef MP
       scrollViewRef.value!.scrollTo(200,0)
       // #endif
+    }
+  }
+
+  function getUniElementScrollOffset() {
+    if (scrollViewRef.value != null) {
+      const scrollView = scrollViewRef.value!
+      console.log("scrollTop: ", scrollView.scrollTop)
+      console.log("scrollHeight: ", scrollView.scrollHeight)
+      console.log("scrollWidth: ", scrollView.scrollWidth)
+      console.log("scrollLeft: ", scrollView.scrollLeft)
+      const screenWidth = uni.getWindowInfo().screenWidth
+      scrollOffset.width = (screenWidth - 30) * 3
+      scrollOffset.scrollTop = scrollView.scrollTop
+      scrollOffset.scrollHeight = scrollView.scrollHeight
+      scrollOffset.scrollWidth = scrollView.scrollWidth
+      scrollOffset.scrollLeft = scrollView.scrollLeft
     }
   }
 
@@ -179,10 +211,15 @@
     return ""
   }
 
-  const handleGetScaledViewSize = () => {
+  const handleGetScaledViewSize = async () => {
     const element = uni.getElementById("scaledView")
     if (element != null) {
+      // #ifndef MP
       const rect = element.getBoundingClientRect()
+      // #endif
+      // #ifdef MP
+      const rect = await element.getBoundingClientRectAsync()
+      // #endif
       data.scaledViewWidth = rect.width
       data.scaledViewHeight = rect.height
       console.log("scaledView size : ", data.scaledViewWidth, data.scaledViewHeight);
@@ -195,6 +232,7 @@
 
   defineExpose({
     data,
+    scrollOffset,
     getAttributeId,
     setStyle,
     getAttributeStyle,

@@ -6,7 +6,7 @@
 			<view class="header-hr"></view>
 		</view>
 		<view class="info-box">
-			<view class="info-box-amount"><text class="info-box-amount-text">¥ {{ amountFormat(myOptions.getNumber('total_fee')) }}</text></view>
+			<view class="info-box-amount"><text class="info-box-amount-text">¥ {{ amountFormat((myOptions.total_fee as number)) }}</text></view>
 			<view class="info-box-left-circle"></view>
 			<view class="info-box-right-circle"></view>
 			<view class="info-box-main">
@@ -32,7 +32,12 @@
 	</view>
 </template>
 
-<script setup lang="uts">
+<script setup lang="ts">
+  /**
+   * @description: 展示支付成功后的结果页，包含金额、订单编号以及返回订单详情入口。
+   * @logic: 页面加载时读取支付结果参数，格式化展示订单金额和编号；当存在 `return_url` 时，点击“查看订单”会拼接订单参数并跳转详情页。
+   * @optimization: 将支付结果参数统一存入 `myOptions`，并通过 `amountFormat` 与 `queryOrder` 收敛展示和跳转逻辑，减少模板层的处理负担。
+   */
   const myOptions = ref({
     adpid: "",
     order_no: "",
@@ -83,18 +88,15 @@
     myOptions.value['return_url'] = options['return_url'];
   })
 </script>
-<style lang="scss" scoped>
-  /* uniappx不支持自定义var变量，故此处只能使用 scss 变量*/
-  $bgcolor: #f3f3f3;
-  $main: #007aff;
+<style>
 
   .app {
-    background-color: $bgcolor;
+    background-color: #f3f3f3;
     flex: 1;
   }
 
   .header {
-    background-color: $main;
+    background-color: #007aff;
     display: flex;
     align-items: center;
     padding: 40px 15px 25px 15px;
@@ -135,14 +137,14 @@
 
   .info-box-amount-text {
     line-height: 75px;
-    color: $main;
+    color: #007aff;
     font-weight: bold;
     font-size: 30px;
     text-align: center;
   }
 
   .info-box-left-circle {
-    background-color: $bgcolor;
+    background-color: #f3f3f3;
     position: absolute;
     width: 20px;
     height: 20px;
@@ -152,7 +154,7 @@
   }
 
   .info-box-right-circle {
-    background-color: $bgcolor;
+    background-color: #f3f3f3;
     position: absolute;
     width: 20px;
     height: 20px;
@@ -200,7 +202,7 @@
   }
 
   .button-query {
-    background-color: $main;
+    background-color: #007aff;
     margin: 25px 30px 0 30px;
     padding: 10px 15px;
     border-radius: 25px;

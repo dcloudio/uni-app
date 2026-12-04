@@ -2,7 +2,7 @@
 	<view class="uni-pay">
 
 		<!-- PC版收银台弹窗开始 -->
-		<uni-pay-popup v-if="modeCom == 'pc'" ref="payPopup" type="center" :safe-area="false">
+		<uni-pay-popup v-if="modeCom == 'pc'" ref="payPopupRef" type="center" :safe-area="false">
 			<view class="pc-pay-popup">
 				<view class="pc-pay-popup-title"><text class="pc-pay-popup-title-text">收银台</text></view>
 				<view class="pc-pay-popup-flex">
@@ -41,7 +41,7 @@
 		<!-- PC版收银台弹窗结束 -->
 
 		<!-- 手机版收银台弹窗开始 -->
-		<uni-pay-popup v-else ref="payPopup" type="bottom" :safe-area="false">
+		<uni-pay-popup v-else ref="payPopupRef" type="bottom" :safe-area="false">
 			<view class="mobile-pay-popup" :style="'min-height: '+height+';'">
 				<view class="mobile-pay-popup-title"><text class="mobile-pay-popup-title-text">收银台</text></view>
 				<view class="mobile-pay-popup-amount-box">
@@ -50,7 +50,7 @@
 				</view>
 				<view class="mobile-pay-popup-provider-list">
 					<view class="uni-list">
-						<!-- #ifdef MP-WEIXIN || H5 || APP -->
+						<!-- #ifdef MP-WEIXIN || WEB || APP -->
 						<view class="uni-list-item" v-if="currentProviders.indexOf('wxpay') > -1" @click="createOrderByProvider('wxpay')">
 							<view class="uni-list-item__container uni-list-item__container--right">
 								<view class="uni-list-item__header">
@@ -63,7 +63,7 @@
 							<view class="uni-list-item-arrowright"></view>
 						</view>
 						<!-- #endif -->
-						<!-- #ifdef MP-ALIPAY || H5 || APP -->
+						<!-- #ifdef MP-ALIPAY || WEB || APP -->
 						<view class="uni-list-item" v-if="currentProviders.indexOf('alipay') > -1" @click="createOrderByProvider('alipay')">
 							<view class="uni-list-item__container uni-list-item__container--right">
 								<view class="uni-list-item__header">
@@ -83,7 +83,7 @@
 		<!-- 手机版收银台弹窗结束 -->
 
 		<!-- 二维码支付弹窗开始 -->
-		<uni-pay-popup ref="qrcodePopup" type="center" :safe-area="false" :animation="false" :mask-click="false" @close="clearQrcode">
+		<uni-pay-popup ref="qrcodePopupRef" type="center" :safe-area="false" :animation="false" :mask-click="false" @close="clearQrcode">
 			<view class="qrcode-popup-content">
 				<image :src="orderRes['qr_code_image']" class="qrcode-popup-content-qrcode-image"></image>
 				<view class="qrcode-popup-info">
@@ -105,7 +105,7 @@
 		<!-- 二维码支付弹窗结束 -->
 
 		<!-- 外部浏览器确认支付弹窗开始 -->
-		<uni-pay-popup ref="payConfirmPopup" type="center" :safe-area="false" :animation="false" :mask-click="false">
+		<uni-pay-popup ref="payConfirmPopupRef" type="center" :safe-area="false" :animation="false" :mask-click="false">
 			<view class="pay-confirm-popup-content">
 				<view class="pay-confirm-popup-title"><text class="pay-confirm-popup-title-text">请确认支付是否已完成</text></view>
 				<view><button type="primary" @click="_getOrder()">已完成支付</button></view>
@@ -119,7 +119,7 @@
 	</view>
 </template>
 
-<script setup lang="uts">
+<script setup lang="ts">
 	import { checkPlatform, objectAssign, getWeixinCode, getAlipayCode } from "../../js_sdk/js_sdk"
 
 	// Props
@@ -206,19 +206,31 @@
 		return systemInfo.deviceType == "pc" ? "pc" : "mobile"
 	})
 
-	// Get current instance for $refs and $emit
-	const instance = getCurrentInstance()
+	// 组件引用
+	const payPopupRef = ref<UniPayPopupComponentPublicInstance | null>(null)
+	const qrcodePopupRef = ref<UniPayPopupComponentPublicInstance | null>(null)
+	const payConfirmPopupRef = ref<UniPayPopupComponentPublicInstance | null>(null)
 
 	// Functions - MUST be declared BEFORE lifecycle hooks in UTS
 	function openPopup(name : string) {
-		let popupRef = instance!.proxy!.$refs[name] as UniPayPopupComponentPublicInstance
-		popupRef.open()
+		if (name == "payPopup") {
+			(payPopupRef.value as UniPayPopupComponentPublicInstance).open()
+		} else if (name == "qrcodePopup") {
+			(qrcodePopupRef.value as UniPayPopupComponentPublicInstance).open()
+		} else if (name == "payConfirmPopup") {
+			(payConfirmPopupRef.value as UniPayPopupComponentPublicInstance).open()
+		}
 	}
 
 	// 关闭弹窗
 	function closePopup(name : string) {
-		let popupRef = instance!.proxy!.$refs[name] as UniPayPopupComponentPublicInstance
-		popupRef.close()
+		if (name == "payPopup") {
+			(payPopupRef.value as UniPayPopupComponentPublicInstance).close()
+		} else if (name == "qrcodePopup") {
+			(qrcodePopupRef.value as UniPayPopupComponentPublicInstance).close()
+		} else if (name == "payConfirmPopup") {
+			(payConfirmPopupRef.value as UniPayPopupComponentPublicInstance).close()
+		}
 	}
 
 	// 查询订单（查询支付情况）
@@ -244,10 +256,10 @@
 
 	function pageToSuccess(res : UTSJSONObject) {
 		let out_trade_no = res['out_trade_no'] as string
-		let pay_order = res.getJSON('pay_order') as UTSJSONObject
+		let pay_order = res['pay_order'] as UTSJSONObject
 		let order_no = pay_order['order_no'] as string
 		//let pay_date = pay_order['pay_date'];
-		let total_fee = pay_order.getNumber('total_fee')
+		let total_fee = pay_order['total_fee'] as number | null
 		if (total_fee == null) {
 			total_fee = 0
 		}
@@ -291,7 +303,7 @@
 			await_notify: true
 		})
 		if (res['errCode'] == 0) {
-			let has_paid = res.getBoolean('has_paid')
+			let has_paid = res['has_paid'] as boolean | null
 			if (has_paid != null && has_paid == true) {
 				closePopup("qrcodePopup")
 				paySuccess(res)
@@ -304,8 +316,8 @@
 		if (res['qr_code'] != null && res['qr_code'] != "") {
 			emit("qrcode", res)
 		}
-		// #ifdef H5
-		let order = res.get('order') as UTSJSONObject
+		// #ifdef WEB
+		let order = res['order'] as UTSJSONObject
 		if (res['provider_pay_type'] == "jsapi") {
 			// 微信公众号支付
 			(window.WeixinJSBridge as any).invoke("getBrandWCPayRequest", order, (res : any) => {
@@ -331,8 +343,8 @@
 			}, 200)
 		}
 		// #endif
-		// #ifndef H5
-		let _order = res.get('order')
+		// #ifndef WEB
+		let _order = res['order']
 		let orderStr = typeof _order == "string" ? _order as string : JSON.stringify(_order) as string
 		console.log('orderStr: ', orderStr)
 		uni.requestPayment({
@@ -399,7 +411,7 @@
 		}
 		// #endif
 
-		// #ifdef H5
+		// #ifdef WEB
 		// 判断如果是pc访问，则强制扫码模式
 		if (checkPlatform() == "pc") {
 			options['qr_code'] = true
@@ -407,17 +419,17 @@
 		// #endif
 		let createOrderData = {
 			provider: options['provider'],
-			total_fee: options.getNumber('total_fee'),
+			total_fee: options['total_fee'],
 			order_no: options['order_no'],
 			out_trade_no: options['out_trade_no'],
 			description: options['description'],
 			type: options['type'],
-			qr_code: options.getBoolean('qr_code'),
-			custom: options.getJSON('custom'),
-			other: options.getJSON('other'),
-			wxpay_virtual: options.getJSON('wxpay_virtual'), // 微信小程序虚拟支付需要
+			qr_code: options['qr_code'],
+			custom: options['custom'],
+			other: options['other'],
+			wxpay_virtual: options['wxpay_virtual'], // 微信小程序虚拟支付需要
 		} as UTSJSONObject
-		// #ifdef H5
+		// #ifdef WEB
 		if (options['openid'] != "" && options['provider'] == "wxpay") {
 			createOrderData['openid'] = options['openid']
 		}
@@ -433,7 +445,7 @@
 			let res = await uniPayCo.createOrder(createOrderData)
 			if (res['errCode'] == 0) {
 				emit("create", res)
-				if (res['qr_code'] != null && res['qr_code'] == true && options.getBoolean('cancel_popup') != true) {
+				if (res['qr_code'] != null && res['qr_code'] == true && options['cancel_popup'] != true) {
 					orderRes.value = res
 					// 展示组件内置的二维码弹窗
 					if (modeCom.value == "pc") {
@@ -674,9 +686,9 @@
 				if (debug) console.log("正在请求苹果服务器", res.out_trade_no)
 				uni.requestVirtualPayment({
 					apple: {
-						productId: options.getJSON('apple_virtual')!.getString('product_id')!,
+						productId: (options['apple_virtual'] as UTSJSONObject)['product_id'] as string,
 						appAccountToken: res.appleiap_account_token,
-						quantity: options.getJSON('apple_virtual')!.getNumber('buy_quantity')! || 1,
+						quantity: ((options['apple_virtual'] as UTSJSONObject)['buy_quantity'] as number) || 1,
 					},
 					success: async (requestPaymentRes) => {
 						uni.hideLoading()
@@ -831,7 +843,7 @@
 
 	// Computed properties
 	const totalFeeCom = computed(() : number => {
-		let totalFee = myOptions.value.getNumber('total_fee')
+		let totalFee = myOptions.value['total_fee'] as number | null
 		return totalFee != null ? totalFee : 0
 	})
 
@@ -894,8 +906,7 @@
 		emit("mounted", insideData)
 	})
 </script>
-<style lang="scss" scoped>
-	$bgcolor: #f3f3f3;
+<style>
 
 	.uni-pay {}
 
@@ -903,7 +914,7 @@
 	.mobile-pay-popup {
 		width: 100%;
 		min-height: 450px;
-		background-color: $bgcolor;
+		background-color: #f3f3f3;
 		border-radius: 15px 15px 0 0;
 		overflow: hidden;
 	}
@@ -958,11 +969,11 @@
 		background-color: #fff;
 		flex-direction: row;
 		border-bottom: 1px solid #f8f8f8;
-		/* #ifdef H5 */
+		/* #ifdef WEB */
 		cursor: pointer;
 		/* #endif */
 	}
-	
+
 	/* #ifndef VUE3-VAPOR */
 	.uni-list-item:hover {
 		background-color: #f1f1f1;
@@ -1028,7 +1039,7 @@
 	.pc-pay-popup {
 		width: 800px;
 		height: 600px;
-		background-color: $bgcolor;
+		background-color: #f3f3f3;
 		border-radius: 10px;
 		overflow: hidden;
 	}
@@ -1111,11 +1122,11 @@
 	.pc-pay-popup-provider-item-active {
 		background-color: #ffffff;
 	}
-	
+
 	/* #ifndef VUE3-VAPOR */
 	.pc-pay-popup-provider-item:hover {
 		background-color: #ffffff;
-		/* #ifdef H5 */
+		/* #ifdef WEB */
 		cursor: pointer;
 		/* #endif */
 	}
@@ -1224,7 +1235,7 @@
 
 	/* 二维码支付弹窗结束 */
 
-	/* 外部浏览器H5支付弹窗确认开始 */
+	/* 外部浏览器WEB支付弹窗确认开始 */
 	.pay-confirm-popup-content {
 		width: 275px;
 		background-color: #ffffff;

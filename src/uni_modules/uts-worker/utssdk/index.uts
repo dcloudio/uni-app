@@ -7,11 +7,13 @@ export * from './interface.uts';
 export const createWorkers : CreateWorkers = function () : void {
 	UTSWorkerImpl.shared.create();
 }
+
 export const sendWorkerMessage : SendWorkerMessage = function (options : UTSWorkerSendWorkerMessageOptions) : void {
 	UTSWorkerImpl.shared.sendMessage(options);
 }
 
-export const onWorkerMessage : OnWorkerMessage  = function (options : UTSWorkerAddListenerOptions) : void {
+@UTSJS.keepAlive
+export function onWorkerMessage (options : UTSWorkerAddListenerOptions) : void {
 	UTSWorkerImpl.shared.onMessage(options);
 }
 
@@ -19,7 +21,8 @@ export const destroyWorker : DestroyWorker = function () : void {
 	UTSWorkerImpl.shared.destroy();
 }
 
-export const onWorkerError : OnWorkerError = function (options: UTSWorkerErrorOptions) : void {
+@UTSJS.keepAlive
+export function onWorkerError (options: UTSWorkerErrorOptions) : void {
 	UTSWorkerImpl.shared.onError(options);
 }
 
@@ -39,7 +42,6 @@ export class UTSWorkerImpl{
 		const worker = uni.createWorker('workers/helloWorkerTask.uts');
 		this.workerImp = worker;
 	}
-
 
 	sendMessage(options : UTSWorkerSendWorkerMessageOptions){
 		if (this.workerImp == null) {
@@ -62,6 +64,7 @@ export class UTSWorkerImpl{
 		this.workerImp!.postMessage(messageToWorker,null);
 	}
 
+
 	onMessage(options : UTSWorkerAddListenerOptions){
 		if (this.workerImp == null) {
 			console.error('Worker未创建，无法监听消息');
@@ -81,6 +84,7 @@ export class UTSWorkerImpl{
 			}
 		})
 	}
+
 	onError(options: UTSWorkerErrorOptions){
 		if (this.workerImp == null) {
 			console.error('Worker未创建，无法监听错误');

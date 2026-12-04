@@ -4,7 +4,7 @@
   </view>
 </template>
 
-<script lang="uts" setup>
+<script lang="ts" setup>
 	import { NativeTimePicker } from "@/uni_modules/native-time-picker";
 
   // 定义 props
