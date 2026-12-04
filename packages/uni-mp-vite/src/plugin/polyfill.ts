@@ -5,6 +5,7 @@ import {
   findMiniProgramComponentStyleIsolation,
   isAppVue,
   isMiniProgramPageFile,
+  parsePagesJsonOnce,
   parseStyleIsolation,
   resolveBuiltIn,
   updateMiniProgramComponentStyleIsolation,
@@ -43,7 +44,13 @@ function rewriteCompileScript(extname: string) {
       process.env.UNI_APP_X === 'true'
     ) {
       if (isAppVue(options.filename)) {
-        options.source = `@import "/uvue${extname}";\n` + options.source
+        const pagesJson = parsePagesJsonOnce(
+          process.env.UNI_INPUT_DIR,
+          process.env.UNI_PLATFORM
+        )
+        if (pagesJson.globalStyle?.enableUcssReset !== false) {
+          options.source = `@import "/uvue${extname}";\n` + options.source
+        }
       } else {
         const { styleIsolation, isPage } =
           findMiniProgramComponentStyleIsolation(options.filename) || {}
