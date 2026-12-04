@@ -91,7 +91,7 @@ export async function runDev(options: CliOptions & ServerOptions) {
           ? () => {
               if (showCompileProgress) {
                 showCompileProgress = false
-                console.log(M['compiling'])
+                console.log(M['dev.watching.rendering'])
               }
             }
           : undefined

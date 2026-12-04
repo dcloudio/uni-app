@@ -11,6 +11,7 @@ import {
 import type { RollupWatcherEvent } from 'rollup'
 import { runDev } from '../src/cli/action'
 import { build } from '../src/cli/build'
+import { initEnv } from '../src/cli/utils'
 
 jest.mock('@dcloudio/uni-cli-shared', () => ({
   ...jest.requireActual('@dcloudio/uni-cli-shared'),
@@ -125,21 +126,27 @@ describe('首次完成时汇总 UTS 插件错误', () => {
   })
 })
 
-test.each([false, true])(
-  '字节码模式只在首轮产物生成时补充编译提示（首轮失败=%s）',
-  async (firstBuildFailed) => {
+test.each([
+  ['app', 'app-android'],
+  ['app', 'app-ios'],
+  ['app-harmony', 'app-harmony'],
+] as const)(
+  '字节码模式 %s（%s）首轮分别提示编译和产物生成，后续轮次提示差量编译',
+  async (platform, utsPlatform) => {
     const originalEnv = process.env
     process.env = {
       ...originalEnv,
       UNI_APP_X: 'true',
       UNI_APP_X_DOM2: 'true',
       UNI_APP_X_DOM2_DYNAMIC: 'true',
+      UNI_UTS_PLATFORM: utsPlatform,
       HX_IS_CLEAN_CACHE: 'true',
     }
     delete process.env.UNI_COMPILE_TARGET
     const log = jest.spyOn(console, 'log').mockImplementation(() => {})
+    jest.mocked(initEnv).mockImplementationOnce(() => console.log(M.compiling))
     try {
-      await runDev({ platform: 'app' })
+      await runDev({ platform })
       const [, onBuildEvent, onRenderStart] = jest.mocked(build).mock.calls[0]
       const start = {
         code: 'BUNDLE_START',
@@ -149,12 +156,15 @@ test.each([false, true])(
 
       await onBuildEvent!(start)
       expect(process.env.HX_IS_CLEAN_CACHE).toBe('true')
-      if (!firstBuildFailed) {
-        onRenderStart!()
-        onRenderStart!()
-      }
       expect(output).not.toHaveBeenCalled()
-      expect(log.mock.calls).toEqual(firstBuildFailed ? [] : [[M.compiling]])
+      expect(log.mock.calls).toEqual([[M.compiling]])
+      onRenderStart!()
+      onRenderStart!()
+      expect(M['dev.watching.rendering']).not.toBe(M.compiling)
+      expect(log.mock.calls).toEqual([
+        [M.compiling],
+        [M['dev.watching.rendering']],
+      ])
 
       log.mockClear()
       await onBuildEvent!(start)
