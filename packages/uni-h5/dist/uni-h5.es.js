@@ -1,12 +1,6 @@
-var __defProp = Object.defineProperty;
-var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __publicField = (obj, key, value) => {
-  __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
-  return value;
-};
-import { withModifiers, createVNode, getCurrentInstance, ref, defineComponent, openBlock, createElementBlock, provide, computed, watch, onUnmounted, inject, onBeforeUnmount, mergeProps, reactive, injectHook, isReactive, nextTick, onActivated, onMounted, onBeforeMount, withDirectives, vShow, shallowRef, watchEffect, isVNode, Fragment, markRaw, Comment, createTextVNode, h, renderSlot, logError, createElementVNode, toDisplayString, unref, onBeforeActivate, onBeforeDeactivate, createBlock, onDeactivated, createApp, Transition, effectScope, renderList, normalizeClass, normalizeStyle, createCommentVNode, withCtx, KeepAlive, resolveDynamicComponent } from "vue";
+import { withModifiers, createVNode, getCurrentInstance, ref, openBlock, createElementBlock, defineComponent, provide, computed, watch, onUnmounted, inject, onBeforeUnmount, mergeProps, reactive, injectHook, isReactive, nextTick, onActivated, onMounted, onBeforeMount, withDirectives, vShow, shallowRef, watchEffect, isVNode, Fragment, markRaw, Comment, createTextVNode, h, renderSlot, logError, createElementVNode, toDisplayString, unref, onBeforeActivate, onBeforeDeactivate, createBlock, onDeactivated, createApp, Transition, effectScope, renderList, withCtx, KeepAlive, resolveDynamicComponent, normalizeStyle } from "vue";
 import { isArray, isString, extend, remove, stringifyStyle, parseStringStyle, isPlainObject, isFunction, capitalize, camelize, hasOwn, isObject, toRawType, makeMap as makeMap$1, isPromise, hyphenate, invokeArrayFns as invokeArrayFns$1 } from "@vue/shared";
-import { once, UNI_STORAGE_LOCALE, I18N_JSON_DELIMITERS, Emitter, passive, resolveComponentInstance, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, removeLeadingSlash, initCustomDatasetOnce, resolveOwnerVm, resolveOwnerEl, ON_WXS_INVOKE_CALL_METHOD, normalizeTarget, ON_RESIZE, ON_APP_ENTER_FOREGROUND, ON_APP_ENTER_BACKGROUND, ON_SHOW, ON_HIDE, ON_PAGE_SCROLL, ON_REACH_BOTTOM, EventChannel, createRpx2Unit, defaultRpx2Unit, parseQuery, NAVBAR_HEIGHT, ON_ERROR, callOptions, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, PRIMARY_COLOR, getLen, getCustomDataset, parseUrl, ON_THEME_CHANGE, ON_UNLOAD, ON_REACH_BOTTOM_DISTANCE, SCHEME_RE, DATA_RE, LINEFEED, debounce, isUniLifecycleHook, UTSJSONObject, decodedQuery, ON_LOAD, UniLifecycleHooks, invokeCreateErrorHandler, invokeCreateVueAppHook, WEB_INVOKE_APPSERVICE, ON_WEB_INVOKE_APP_SERVICE, updateElementStyle, OFF_THEME_CHANGE, addFont, ON_NAVIGATION_BAR_CHANGE, scrollTo, onCreateVueApp, formatDateTime, RESPONSIVE_MIN_WIDTH, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_PULL_DOWN_REFRESH } from "@dcloudio/uni-shared";
+import { once, UNI_STORAGE_LOCALE, I18N_JSON_DELIMITERS, Emitter, resolveComponentInstance, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, removeLeadingSlash, passive, initCustomDatasetOnce, resolveOwnerVm, resolveOwnerEl, ON_WXS_INVOKE_CALL_METHOD, normalizeTarget, ON_RESIZE, ON_APP_ENTER_FOREGROUND, ON_APP_ENTER_BACKGROUND, ON_SHOW, ON_HIDE, ON_PAGE_SCROLL, ON_REACH_BOTTOM, EventChannel, createRpx2Unit, defaultRpx2Unit, parseQuery, NAVBAR_HEIGHT, ON_ERROR, callOptions, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, PRIMARY_COLOR, getLen, getCustomDataset, parseUrl, ON_THEME_CHANGE, ON_UNLOAD, ON_REACH_BOTTOM_DISTANCE, SCHEME_RE, DATA_RE, LINEFEED, debounce, isUniLifecycleHook, UTSJSONObject, decodedQuery, ON_LOAD, UniLifecycleHooks, invokeCreateErrorHandler, invokeCreateVueAppHook, WEB_INVOKE_APPSERVICE, ON_WEB_INVOKE_APP_SERVICE, updateElementStyle, OFF_THEME_CHANGE, addFont, ON_NAVIGATION_BAR_CHANGE, scrollTo, onCreateVueApp, formatDateTime, RESPONSIVE_MIN_WIDTH, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_PULL_DOWN_REFRESH } from "@dcloudio/uni-shared";
 import { onCreateVueApp as onCreateVueApp2 } from "@dcloudio/uni-shared";
 import { useRoute, isNavigationFailure, createRouter, createWebHistory, createWebHashHistory, useRouter, RouterView } from "vue-router";
 import { initVueI18n, isI18nStr, LOCALE_EN, LOCALE_ES, LOCALE_FR, LOCALE_ZH_HANS, LOCALE_ZH_HANT } from "@dcloudio/uni-i18n";
@@ -660,93 +654,6 @@ const ViewJSBridge = /* @__PURE__ */ extend(
     invokeServiceMethod
   }
 );
-const LONGPRESS_TIMEOUT = 350;
-const LONGPRESS_THRESHOLD = 10;
-const passiveOptions$3 = /* @__PURE__ */ passive(true);
-let longPressTimer;
-function clearLongPressTimer() {
-  if (longPressTimer) {
-    clearTimeout(longPressTimer);
-    longPressTimer = null;
-  }
-}
-let startPageX = 0;
-let startPageY = 0;
-function touchstart(evt) {
-  clearLongPressTimer();
-  if (evt.touches.length !== 1) {
-    return;
-  }
-  const { pageX, pageY } = evt.touches[0];
-  startPageX = pageX;
-  startPageY = pageY;
-  longPressTimer = setTimeout(function() {
-    const customEvent = new CustomEvent("longpress", {
-      bubbles: true,
-      cancelable: true,
-      // @ts-expect-error
-      target: evt.target,
-      currentTarget: evt.currentTarget
-    });
-    customEvent.touches = evt.touches;
-    customEvent.changedTouches = evt.changedTouches;
-    evt.target.dispatchEvent(customEvent);
-  }, LONGPRESS_TIMEOUT);
-}
-function touchmove(evt) {
-  if (!longPressTimer) {
-    return;
-  }
-  if (evt.touches.length !== 1) {
-    return clearLongPressTimer();
-  }
-  const { pageX, pageY } = evt.touches[0];
-  if (Math.abs(pageX - startPageX) > LONGPRESS_THRESHOLD || Math.abs(pageY - startPageY) > LONGPRESS_THRESHOLD) {
-    return clearLongPressTimer();
-  }
-}
-function initLongPress() {
-  window.addEventListener("touchstart", touchstart, passiveOptions$3);
-  window.addEventListener("touchmove", touchmove, passiveOptions$3);
-  window.addEventListener("touchend", clearLongPressTimer, passiveOptions$3);
-  window.addEventListener("touchcancel", clearLongPressTimer, passiveOptions$3);
-}
-function checkValue$1(value, defaultValue) {
-  const newValue = Number(value);
-  return isNaN(newValue) ? defaultValue : newValue;
-}
-const isApple$1 = () => /^Apple/.test(navigator.vendor);
-function getWindowWidth$1() {
-  const isApple2 = /^Apple/.test(navigator.vendor);
-  const screenFix = isApple2 && window.matchMedia("(orientation:landscape)").matches;
-  var screenWidth = screenFix ? Math.max(screen.width, screen.height) : screen.width;
-  var windowWidth = isApple2 ? Math.min(
-    window.innerWidth,
-    document.documentElement.clientWidth,
-    screenWidth
-  ) || screenWidth : Math.min(window.innerWidth, document.documentElement.clientWidth);
-  return windowWidth;
-}
-function useRem() {
-  const config = __uniConfig.globalStyle || {};
-  const maxWidth2 = checkValue$1(config.rpxCalcMaxDeviceWidth, 960);
-  const baseWidth2 = checkValue$1(config.rpxCalcBaseDeviceWidth, 375);
-  function updateRem() {
-    let width = getWindowWidth$1();
-    width = width <= maxWidth2 ? width : baseWidth2;
-    document.documentElement.style.fontSize = width / 23.4375 + "px";
-  }
-  updateRem();
-  document.addEventListener("DOMContentLoaded", updateRem);
-  window.addEventListener("load", updateRem);
-  window.addEventListener("resize", updateRem);
-  if (isApple$1()) {
-    window.addEventListener("orientationchange", () => {
-      updateRem();
-      setTimeout(updateRem, 50);
-    });
-  }
-}
 function getDefaultExportFromCjs(x) {
   return x && x.__esModule && Object.prototype.hasOwnProperty.call(x, "default") ? x["default"] : x;
 }
@@ -1040,6 +947,37 @@ function get$pageByPage(page) {
 function isBuiltInElement(target) {
   return target.tagName.indexOf("UNI-") === 0;
 }
+function createSvgIcon(path, color = "#000", size = 27, stroke = false) {
+  const pathProps = {
+    d: path,
+    fill: stroke ? "none" : color
+  };
+  if (stroke) {
+    pathProps.stroke = color;
+    pathProps.strokeWidth = 2;
+    pathProps.strokeLinecap = "round";
+  }
+  return createVNode(
+    "svg",
+    {
+      width: size,
+      height: size,
+      viewBox: "0 0 32 32"
+    },
+    [
+      createVNode("path", pathProps, null, 8, [
+        "d",
+        "fill",
+        "stroke",
+        "strokeWidth",
+        "strokeLinecap"
+      ])
+    ],
+    8,
+    ["width", "height"]
+  );
+}
+const createSvgIconVNode = createSvgIcon;
 const ICON_PATH_CANCEL = "M20.928 10.176l-4.928 4.928-4.928-4.928-0.896 0.896 4.928 4.928-4.928 4.928 0.896 0.896 4.928-4.928 4.928 4.928 0.896-0.896-4.928-4.928 4.928-4.928-0.896-0.896zM16 2.080q-3.776 0-7.040 1.888-3.136 1.856-4.992 4.992-1.888 3.264-1.888 7.040t1.888 7.040q1.856 3.136 4.992 4.992 3.264 1.888 7.040 1.888t7.040-1.888q3.136-1.856 4.992-4.992 1.888-3.264 1.888-7.040t-1.888-7.040q-1.856-3.136-4.992-4.992-3.264-1.888-7.040-1.888zM16 28.64q-3.424 0-6.4-1.728-2.848-1.664-4.512-4.512-1.728-2.976-1.728-6.4t1.728-6.4q1.664-2.848 4.512-4.512 2.976-1.728 6.4-1.728t6.4 1.728q2.848 1.664 4.512 4.512 1.728 2.976 1.728 6.4t-1.728 6.4q-1.664 2.848-4.512 4.512-2.976 1.728-6.4 1.728z";
 const ICON_PATH_CLEAR = "M16 0q-4.352 0-8.064 2.176-3.616 2.144-5.76 5.76-2.176 3.712-2.176 8.064t2.176 8.064q2.144 3.616 5.76 5.76 3.712 2.176 8.064 2.176t8.064-2.176q3.616-2.144 5.76-5.76 2.176-3.712 2.176-8.064t-2.176-8.064q-2.144-3.616-5.76-5.76-3.712-2.176-8.064-2.176zM22.688 21.408q0.32 0.32 0.304 0.752t-0.336 0.736-0.752 0.304-0.752-0.32l-5.184-5.376-5.376 5.184q-0.32 0.32-0.752 0.304t-0.736-0.336-0.304-0.752 0.32-0.752l5.376-5.184-5.184-5.376q-0.32-0.32-0.304-0.752t0.336-0.752 0.752-0.304 0.752 0.336l5.184 5.376 5.376-5.184q0.32-0.32 0.752-0.304t0.752 0.336 0.304 0.752-0.336 0.752l-5.376 5.184 5.184 5.376z";
 const ICON_PATH_DOWNLOAD = "M15.808 1.696q-3.776 0-7.072 1.984-3.2 1.888-5.088 5.152-1.952 3.392-1.952 7.36 0 3.776 1.952 7.072 1.888 3.2 5.088 5.088 3.296 1.952 7.072 1.952 3.968 0 7.36-1.952 3.264-1.888 5.152-5.088 1.984-3.296 1.984-7.072 0-4-1.984-7.36-1.888-3.264-5.152-5.152-3.36-1.984-7.36-1.984zM20.864 18.592l-3.776 4.928q-0.448 0.576-1.088 0.576t-1.088-0.576l-3.776-4.928q-0.448-0.576-0.24-0.992t0.944-0.416h2.976v-8.928q0-0.256 0.176-0.432t0.4-0.176h1.216q0.224 0 0.4 0.176t0.176 0.432v8.928h2.976q0.736 0 0.944 0.416t-0.24 0.992z";
@@ -1049,33 +987,9 @@ const ICON_PATH_SUCCESS_NO_CIRCLE = "M1.952 18.080q-0.32-0.352-0.416-0.88t0.128-
 const ICON_PATH_SUCCESS = "M15.808 0.16q-4.224 0-7.872 2.176-3.552 2.112-5.632 5.728-2.144 3.744-2.144 8.128 0 4.192 2.144 7.872 2.112 3.52 5.632 5.632 3.68 2.144 7.872 2.144 4.384 0 8.128-2.144 3.616-2.080 5.728-5.632 2.176-3.648 2.176-7.872 0-4.384-2.176-8.128-2.112-3.616-5.728-5.728-3.744-2.176-8.128-2.176zM24.832 11.328l-11.264 11.104q-0.032 0.032-0.112 0.032t-0.112-0.032l-5.216-5.376q-0.096-0.128 0-0.288l0.704-0.96q0.032-0.064 0.112-0.064t0.112 0.032l4.256 3.264q0.064 0.032 0.144 0.032t0.112-0.032l10.336-8.608q0.064-0.064 0.144-0.064t0.112 0.064l0.672 0.672q0.128 0.128 0 0.224z";
 const ICON_PATH_WAITING = "M15.84 0.096q-4.224 0-7.872 2.176-3.552 2.112-5.632 5.728-2.144 3.744-2.144 8.128 0 4.192 2.144 7.872 2.112 3.52 5.632 5.632 3.68 2.144 7.872 2.144 4.384 0 8.128-2.144 3.616-2.080 5.728-5.632 2.176-3.648 2.176-7.872 0-4.384-2.176-8.128-2.112-3.616-5.728-5.728-3.744-2.176-8.128-2.176zM23.008 21.92l-0.512 0.896q-0.096 0.128-0.224 0.064l-8-3.808q-0.096-0.064-0.16-0.128-0.128-0.096-0.128-0.288l0.512-12.096q0-0.064 0.048-0.112t0.112-0.048h1.376q0.064 0 0.112 0.048t0.048 0.112l0.448 10.848 6.304 4.256q0.064 0.064 0.080 0.128t-0.016 0.128z";
 const ICON_PATH_WARN = "M15.808 0.16q-4.224 0-7.872 2.176-3.552 2.112-5.632 5.728-2.144 3.744-2.144 8.128 0 4.192 2.144 7.872 2.112 3.52 5.632 5.632 3.68 2.144 7.872 2.144 4.384 0 8.128-2.144 3.616-2.080 5.728-5.632 2.176-3.648 2.176-7.872 0-4.384-2.176-8.128-2.112-3.616-5.728-5.728-3.744-2.176-8.128-2.176zM15.136 8.672h1.728q0.128 0 0.224 0.096t0.096 0.256l-0.384 10.24q0 0.064-0.048 0.112t-0.112 0.048h-1.248q-0.096 0-0.144-0.048t-0.048-0.112l-0.384-10.24q0-0.16 0.096-0.256t0.224-0.096zM16 23.328q-0.48 0-0.832-0.352t-0.352-0.848 0.352-0.848 0.832-0.352 0.832 0.352 0.352 0.848-0.352 0.848-0.832 0.352z";
-const ICON_PATH_BACK = "M21.781 7.844l-9.063 8.594 9.063 8.594q0.25 0.25 0.25 0.609t-0.25 0.578q-0.25 0.25-0.578 0.25t-0.578-0.25l-9.625-9.125q-0.156-0.125-0.203-0.297t-0.047-0.359q0-0.156 0.047-0.328t0.203-0.297l9.625-9.125q0.25-0.25 0.578-0.25t0.578 0.25q0.25 0.219 0.25 0.578t-0.25 0.578z";
+const ICON_PATH_BACK = "M20 25L11 16L20 7";
 const ICON_PATH_CLOSE = "M17.25 16.156l7.375-7.313q0.281-0.281 0.281-0.641t-0.281-0.641q-0.25-0.25-0.625-0.25t-0.625 0.25l-7.375 7.344-7.313-7.344q-0.25-0.25-0.625-0.25t-0.625 0.25q-0.281 0.25-0.281 0.625t0.281 0.625l7.313 7.344-7.375 7.344q-0.281 0.25-0.281 0.625t0.281 0.625q0.125 0.125 0.281 0.188t0.344 0.063q0.156 0 0.328-0.063t0.297-0.188l7.375-7.344 7.375 7.406q0.125 0.156 0.297 0.219t0.328 0.063q0.188 0 0.344-0.078t0.281-0.203q0.281-0.25 0.281-0.609t-0.281-0.641l-7.375-7.406z";
 const ICON_PATH_CONFIRM = "M31.562 4.9966666659375q0.435 0.399 0.435 0.87 0.036 0.58-0.399 0.98l-18.61 19.917q-0.145 0.145-0.327 0.217-0.073 0.037-0.145 0.11-0.254 0.035-0.472 0.035-0.29 0-0.544-0.036l-0.145-0.072q-0.109-0.073-0.217-0.182l-0.11-0.072L0.363 16.2786666659375q-0.327-0.399-0.363-0.907 0-0.544 0.363-1.016 0.435-0.326 0.961-0.362 0.527-0.036 0.962 0.362l9.722 9.542L29.712 5.0326666659375q0.399-0.363 0.943-0.363 0.544-0.036 0.907 0.327z";
-function createSvgIconVNode(path, color = "#000", size = 27) {
-  return createVNode(
-    "svg",
-    {
-      width: size,
-      height: size,
-      viewBox: "0 0 32 32"
-    },
-    [
-      createVNode(
-        "path",
-        {
-          d: path,
-          fill: color
-        },
-        null,
-        8,
-        ["d", "fill"]
-      )
-    ],
-    8,
-    ["width", "height"]
-  );
-}
 function useCurrentPageId() {
   {
     const { $pageInstance } = getCurrentInstance();
@@ -1330,6 +1244,93 @@ function getPageInstanceByChild(child) {
     pageInstance = pageInstance.parent;
   }
   return pageInstance;
+}
+const LONGPRESS_TIMEOUT = 350;
+const LONGPRESS_THRESHOLD = 10;
+const passiveOptions$4 = /* @__PURE__ */ passive(true);
+let longPressTimer;
+function clearLongPressTimer() {
+  if (longPressTimer) {
+    clearTimeout(longPressTimer);
+    longPressTimer = null;
+  }
+}
+let startPageX = 0;
+let startPageY = 0;
+function touchstart(evt) {
+  clearLongPressTimer();
+  if (evt.touches.length !== 1) {
+    return;
+  }
+  const { pageX, pageY } = evt.touches[0];
+  startPageX = pageX;
+  startPageY = pageY;
+  longPressTimer = setTimeout(function() {
+    const customEvent = new CustomEvent("longpress", {
+      bubbles: true,
+      cancelable: true,
+      // @ts-expect-error
+      target: evt.target,
+      currentTarget: evt.currentTarget
+    });
+    customEvent.touches = evt.touches;
+    customEvent.changedTouches = evt.changedTouches;
+    evt.target.dispatchEvent(customEvent);
+  }, LONGPRESS_TIMEOUT);
+}
+function touchmove(evt) {
+  if (!longPressTimer) {
+    return;
+  }
+  if (evt.touches.length !== 1) {
+    return clearLongPressTimer();
+  }
+  const { pageX, pageY } = evt.touches[0];
+  if (Math.abs(pageX - startPageX) > LONGPRESS_THRESHOLD || Math.abs(pageY - startPageY) > LONGPRESS_THRESHOLD) {
+    return clearLongPressTimer();
+  }
+}
+function initLongPress() {
+  window.addEventListener("touchstart", touchstart, passiveOptions$4);
+  window.addEventListener("touchmove", touchmove, passiveOptions$4);
+  window.addEventListener("touchend", clearLongPressTimer, passiveOptions$4);
+  window.addEventListener("touchcancel", clearLongPressTimer, passiveOptions$4);
+}
+function checkValue$1(value, defaultValue) {
+  const newValue = Number(value);
+  return isNaN(newValue) ? defaultValue : newValue;
+}
+const isApple$1 = () => /^Apple/.test(navigator.vendor);
+function getWindowWidth$1() {
+  const isApple2 = /^Apple/.test(navigator.vendor);
+  const screenFix = isApple2 && window.matchMedia("(orientation:landscape)").matches;
+  var screenWidth = screenFix ? Math.max(screen.width, screen.height) : screen.width;
+  var windowWidth = isApple2 ? Math.min(
+    window.innerWidth,
+    document.documentElement.clientWidth,
+    screenWidth
+  ) || screenWidth : Math.min(window.innerWidth, document.documentElement.clientWidth);
+  return windowWidth;
+}
+function useRem() {
+  const config = __uniConfig.globalStyle || {};
+  const maxWidth2 = checkValue$1(config.rpxCalcMaxDeviceWidth, 960);
+  const baseWidth2 = checkValue$1(config.rpxCalcBaseDeviceWidth, 375);
+  function updateRem() {
+    let width = getWindowWidth$1();
+    width = width <= maxWidth2 ? width : baseWidth2;
+    document.documentElement.style.fontSize = width / 23.4375 + "px";
+  }
+  updateRem();
+  document.addEventListener("DOMContentLoaded", updateRem);
+  window.addEventListener("load", updateRem);
+  window.addEventListener("resize", updateRem);
+  if (isApple$1()) {
+    window.addEventListener("orientationchange", () => {
+      updateRem();
+      setTimeout(updateRem, 50);
+    });
+  }
 }
 function initView() {
   useRem();
@@ -1618,7 +1619,7 @@ function findUniTarget(target) {
   return target;
 }
 function createNativeEvent(evt, htmlElement = false) {
-  const { type, timeStamp, target, currentTarget } = evt;
+  const { target, currentTarget } = evt;
   let realTarget, realCurrentTarget;
   {
     realTarget = normalizeTarget(
@@ -1626,6 +1627,7 @@ function createNativeEvent(evt, htmlElement = false) {
     );
     realCurrentTarget = normalizeTarget(currentTarget);
   }
+  const { type, timeStamp } = evt;
   const event = {
     type,
     timeStamp,
@@ -1899,6 +1901,9 @@ function defineGlobalData(app, defaultGlobalData) {
     }
   });
 }
+function createUnsupportedRender$1(name) {
+  return () => (openBlock(), createElementBlock("uni-" + name, null, name + " is unsupported"));
+}
 function converPx(value) {
   if (/^-?\d+[ur]px$/i.test(value)) {
     return value.replace(/(^-?\d+)[ur]px$/i, (text2, num) => {
@@ -2010,6 +2015,8 @@ const animation = {
     startAnimation(this);
   }
 };
+const defineRuntimeComponent = defineComponent;
+const createUnsupportedRender = createUnsupportedRender$1;
 const defineBuiltInComponent = (options) => {
   options.__reserved = true;
   const { props: props2, mixins } = options;
@@ -2024,13 +2031,13 @@ const defineSystemComponent = (options) => {
     MODE: 3
     // 标记为vue3
   };
-  return defineComponent(options);
+  return defineRuntimeComponent(options);
 };
 const defineUnsupportedComponent = (name) => {
   return defineBuiltInComponent({
     name: capitalize(camelize(name)),
     setup() {
-      return () => (openBlock(), createElementBlock("uni-" + name, null, name + " is unsupported"));
+      return createUnsupportedRender(name);
     }
   });
 };
@@ -5002,6 +5009,12 @@ class SelectorQuery {
   }
   in(component) {
     this._component = resolveComponentInstance(component);
+    if (this._component && this._component.$root) {
+      const root = resolveComponentInstance(this._component.$root);
+      if (root) {
+        this._page = root;
+      }
+    }
     return this;
   }
   select(selector) {
@@ -6031,8 +6044,10 @@ function createAnimationProtocol(animationTypes) {
   };
 }
 let navigatorLock;
+let navigatorLockId = 0;
 function beforeRoute() {
   navigatorLock = "";
+  navigatorLockId++;
 }
 function createRouteOptions(type) {
   return {
@@ -6044,6 +6059,7 @@ function createRouteOptions(type) {
 }
 function createNormalizeUrl(type, options = {}) {
   return function normalizeUrl(url, params) {
+    var _a;
     if (!url) {
       return `Missing required args: "url"`;
     }
@@ -6086,6 +6102,12 @@ function createNormalizeUrl(type, options = {}) {
     }
     if (!options.skipNavigatorLock && __uniConfig.ready) {
       navigatorLock = url;
+      const lockId = ++navigatorLockId;
+      (_a = options.onNavigatorLock) == null ? void 0 : _a.call(options, () => {
+        if (lockId === navigatorLockId) {
+          beforeRoute();
+        }
+      });
     }
   };
 }
@@ -7748,9 +7770,11 @@ function updateCurPageAttrs(pageMeta) {
 function onPageShow(instance2, pageMeta) {
   updateCurPageBodyScopeId(instance2);
   updateBodyScopeId(instance2);
-  updateCurPageCssVar(pageMeta);
   updateCurPageAttrs(pageMeta);
-  initPageScrollListener(instance2, pageMeta);
+  {
+    updateCurPageCssVar(pageMeta);
+    initPageScrollListener(instance2, pageMeta);
+  }
 }
 function onPageReady(instance2) {
   if (!updateCurPageBodyScopeId(instance2) && process.env.NODE_ENV !== "production") {
@@ -7792,7 +7816,7 @@ const supportsPassive = /* @__PURE__ */ (() => {
   }
   return supportsPassive2;
 })();
-const passiveOptions$2 = supportsPassive ? {
+const passiveOptions$3 = supportsPassive ? {
   passive: false
 } : false;
 let curScrollListener;
@@ -7805,7 +7829,7 @@ function initPageScrollListener(instance2, pageMeta) {
     return document.addEventListener(
       "touchmove",
       disableScrollListener,
-      passiveOptions$2
+      passiveOptions$3
     );
   }
   const { onPageScroll, onReachBottom } = instance2;
@@ -8218,38 +8242,25 @@ const inflateRaw = (...args) => {
 };
 const deflateRaw = (...args) => {
 };
-const ResizeSensor = /* @__PURE__ */ defineBuiltInComponent({
-  name: "ResizeSensor",
-  props: {
-    initial: {
-      type: Boolean,
-      default: false
-    }
-  },
-  emits: ["resize"],
-  setup(props2, {
-    emit: emit2
-  }) {
-    const rootRef = ref(null);
-    const reset = useResizeSensorReset(rootRef);
-    const update = useResizeSensorUpdate(rootRef, emit2, reset);
-    useResizeSensorLifecycle(rootRef, props2, update, reset);
-    return () => createVNode("uni-resize-sensor", {
-      "ref": rootRef,
-      "onAnimationstartOnce": update
-    }, [createVNode("div", {
-      "onScroll": update
-    }, [createVNode("div", null, null)], 40, ["onScroll"]), createVNode("div", {
-      "onScroll": update
-    }, [createVNode("div", null, null)], 40, ["onScroll"])], 40, ["onAnimationstartOnce"]);
+const resizeSensorProps = {
+  initial: {
+    type: Boolean,
+    default: false
   }
-});
+};
+function useResizeSensor(props2, emit2) {
+  const rootRef = ref(null);
+  const reset = useResizeSensorReset(rootRef);
+  const update = useResizeSensorUpdate(rootRef, emit2, reset);
+  useResizeSensorLifecycle(rootRef, props2, update, reset);
+  return { rootRef, update };
+}
 function useResizeSensorUpdate(rootRef, emit2, reset) {
-  const size = reactive({
-    width: -1,
-    height: -1
-  });
-  watch(() => extend({}, size), (value) => emit2("resize", value));
+  const size = reactive({ width: -1, height: -1 });
+  watch(
+    () => extend({}, size),
+    (value) => emit2("resize", value)
+  );
   return () => {
     const rootEl = rootRef.value;
     if (!rootEl)
@@ -8262,10 +8273,7 @@ function useResizeSensorUpdate(rootRef, emit2, reset) {
 }
 function useResizeSensorReset(rootRef) {
   return () => {
-    const {
-      firstElementChild,
-      lastElementChild
-    } = rootRef.value;
+    const { firstElementChild, lastElementChild } = rootRef.value;
     firstElementChild.scrollLeft = 1e5;
     firstElementChild.scrollTop = 1e5;
     lastElementChild.scrollLeft = 1e5;
@@ -8287,6 +8295,27 @@ function useResizeSensorLifecycle(rootRef, props2, update, reset) {
     }
   });
 }
+const ResizeSensor = /* @__PURE__ */ defineBuiltInComponent({
+  name: "ResizeSensor",
+  props: resizeSensorProps,
+  emits: ["resize"],
+  setup(props2, {
+    emit: emit2
+  }) {
+    const {
+      rootRef,
+      update
+    } = useResizeSensor(props2, emit2);
+    return () => createVNode("uni-resize-sensor", {
+      "ref": rootRef,
+      "onAnimationstartOnce": update
+    }, [createVNode("div", {
+      "onScroll": update
+    }, [createVNode("div", null, null)], 40, ["onScroll"]), createVNode("div", {
+      "onScroll": update
+    }, [createVNode("div", null, null)], 40, ["onScroll"])], 40, ["onAnimationstartOnce"]);
+  }
+});
 const pixelRatio = /* @__PURE__ */ function() {
   if (navigator.userAgent.includes("jsdom")) {
     return 1;
@@ -8465,7 +8494,7 @@ function getTempCanvas(width = 0, height = 0) {
   tempCanvas.height = height;
   return tempCanvas;
 }
-const props$x = {
+const props$u = {
   canvasId: {
     type: String,
     default: ""
@@ -8485,7 +8514,7 @@ const index$v = /* @__PURE__ */ defineBuiltInComponent({
   compatConfig: {
     MODE: 3
   },
-  props: props$x,
+  props: props$u,
   computed: {
     id() {
       return this.canvasId;
@@ -8953,7 +8982,7 @@ function useMethods(props2, canvasRef, actionsWaiting) {
   });
 }
 const uniCheckGroupKey = PolySymbol(process.env.NODE_ENV !== "production" ? "uniCheckGroup" : "ucg");
-const props$w = {
+const props$t = {
   name: {
     type: String,
     default: ""
@@ -8961,7 +8990,7 @@ const props$w = {
 };
 const index$u = /* @__PURE__ */ defineBuiltInComponent({
   name: "CheckboxGroup",
-  props: props$w,
+  props: props$t,
   emits: ["change"],
   setup(props2, {
     emit: emit2,
@@ -9013,7 +9042,7 @@ function useProvideCheckGroup(props2, trigger) {
   }
   return getFieldsValue;
 }
-const props$v = {
+const props$s = {
   checked: {
     type: [Boolean, String],
     default: false
@@ -9062,7 +9091,7 @@ const props$v = {
 };
 const index$t = /* @__PURE__ */ defineBuiltInComponent({
   name: "Checkbox",
-  props: props$v,
+  props: props$s,
   setup(props2, {
     slots
   }) {
@@ -9173,7 +9202,7 @@ function useCheckboxInject(checkboxChecked, checkboxValue, reset) {
 let resetTimer;
 function iosHideKeyboard() {
 }
-const props$u = {
+const props$r = {
   cursorSpacing: {
     type: [Number, String],
     default: 0
@@ -10145,7 +10174,7 @@ function useQuill(props2, rootRef, trigger) {
     });
   });
 }
-const props$t = /* @__PURE__ */ extend({}, props$u, {
+const editorProps = /* @__PURE__ */ extend({}, props$r, {
   id: {
     type: String,
     default: ""
@@ -10175,17 +10204,29 @@ const props$t = /* @__PURE__ */ extend({}, props$u, {
     default: false
   }
 });
+const editorEmit = [
+  "ready",
+  "focus",
+  "blur",
+  "input",
+  "statuschange",
+  ...emit$1
+];
+function useEditor(props2, emit2) {
+  const rootRef = ref(null);
+  const trigger = useCustomEvent(rootRef, emit2);
+  useQuill(props2, rootRef, trigger);
+  useKeyboard$1(props2, rootRef);
+  return rootRef;
+}
 const index$s = /* @__PURE__ */ defineBuiltInComponent({
   name: "Editor",
-  props: props$t,
-  emit: ["ready", "focus", "blur", "input", "statuschange", ...emit$1],
+  props: editorProps,
+  emits: editorEmit,
   setup(props2, {
     emit: emit2
   }) {
-    const rootRef = ref(null);
-    const trigger = useCustomEvent(rootRef, emit2);
-    useQuill(props2, rootRef, trigger);
-    useKeyboard$1(props2, rootRef);
+    const rootRef = useEditor(props2, emit2);
     return () => {
       return createVNode("uni-editor", {
         "ref": rootRef,
@@ -10237,37 +10278,38 @@ const ICONS = {
     c: GREY_COLOR
   }
 };
+const iconProps = {
+  type: {
+    type: String,
+    required: true,
+    default: ""
+  },
+  size: {
+    type: [String, Number],
+    default: 23
+  },
+  color: {
+    type: String,
+    default: ""
+  }
+};
+function useIcon(props2) {
+  return computed(() => ICONS[props2.type]);
+}
 const index$r = /* @__PURE__ */ defineBuiltInComponent({
   name: "Icon",
-  props: {
-    type: {
-      type: String,
-      required: true,
-      default: ""
-    },
-    size: {
-      type: [String, Number],
-      default: 23
-    },
-    color: {
-      type: String,
-      default: ""
-    }
-  },
+  props: iconProps,
   setup(props2) {
     const rootRef = ref(null);
-    const path = computed(() => ICONS[props2.type]);
+    const path = useIcon(props2);
     return () => {
-      const {
-        value
-      } = path;
       return createVNode("uni-icon", {
         "ref": rootRef
-      }, [value && value.d && createSvgIconVNode(value.d, props2.color || value.c, rpx2px(props2.size))], 512);
+      }, [path.value && path.value.d && createSvgIconVNode(path.value.d, props2.color || path.value.c, rpx2px(props2.size))], 512);
     };
   }
 });
-const props$s = {
+const props$q = {
   src: {
     type: String,
     default: ""
@@ -10306,7 +10348,7 @@ const IMAGE_MODES = {
 };
 const index$q = /* @__PURE__ */ defineBuiltInComponent({
   name: "Image",
-  props: props$s,
+  props: props$q,
   setup(props2, {
     emit: emit2
   }) {
@@ -10480,6 +10522,88 @@ function useImageSize(rootRef, props2, state2) {
     resetSize
   };
 }
+const selectionProperty = "--uni-selection-background-color";
+const selectionAttribute = "data-uni-selection";
+const probeBackgroundProperty = "--uni-selection-probe-background-color";
+const fieldSelectionProps = {
+  selectionClass: {
+    type: String,
+    default: ""
+  }
+};
+const fieldSelectionProbeStyle = "display: none !important;";
+function clearSelection(field) {
+  field.style.removeProperty(selectionProperty);
+  field.removeAttribute(selectionAttribute);
+}
+function resolveSelectionColor(probe) {
+  const color = getComputedStyle(probe).backgroundColor;
+  if (color === "transparent" || color.replace(/\s/g, "") === "rgba(0,0,0,0)") {
+    probe.style.setProperty(probeBackgroundProperty, "#000000");
+    try {
+      return getComputedStyle(probe).backgroundColor === color ? color : "";
+    } finally {
+      probe.style.removeProperty(probeBackgroundProperty);
+    }
+  }
+  return color;
+}
+function updateSelection(field, color) {
+  if (!color) {
+    clearSelection(field);
+    return;
+  }
+  if (field.style.getPropertyValue(selectionProperty) !== color) {
+    field.style.setProperty(selectionProperty, color);
+  }
+  if (!field.hasAttribute(selectionAttribute)) {
+    field.setAttribute(selectionAttribute, "");
+  }
+}
+function observeSelection(probe, field) {
+  let refreshFrame = null;
+  function refreshSelection() {
+    refreshFrame = null;
+    if (!field.isConnected || field.ownerDocument.activeElement !== field) {
+      return;
+    }
+    updateSelection(field, resolveSelectionColor(probe));
+    refreshFrame = requestAnimationFrame(refreshSelection);
+  }
+  function startRefresh() {
+    if (refreshFrame === null) {
+      refreshSelection();
+    }
+  }
+  function stopRefresh() {
+    if (refreshFrame !== null) {
+      cancelAnimationFrame(refreshFrame);
+      refreshFrame = null;
+    }
+  }
+  field.addEventListener("focus", startRefresh);
+  field.addEventListener("blur", stopRefresh);
+  startRefresh();
+  return () => {
+    field.removeEventListener("focus", startRefresh);
+    field.removeEventListener("blur", stopRefresh);
+    stopRefresh();
+    clearSelection(field);
+  };
+}
+function useFieldSelection(props2, fieldRef) {
+  const selectionRef = ref(null);
+  watch(
+    [() => props2.selectionClass, fieldRef, selectionRef],
+    ([className, field, probe], _, onCleanup) => {
+      if (className && field && probe) {
+        onCleanup(observeSelection(probe, field));
+      }
+    },
+    { immediate: true, flush: "post" }
+  );
+  return selectionRef;
+}
 function throttle(fn, wait) {
   let last = 0;
   let timeout;
@@ -10508,7 +10632,7 @@ function throttle(fn, wait) {
   };
   return newFn;
 }
-const passiveOptions$1 = /* @__PURE__ */ passive(true);
+const passiveOptions$2 = /* @__PURE__ */ passive(true);
 const states = [];
 let userInteract = 0;
 let inited = false;
@@ -10532,7 +10656,7 @@ function addInteractListener(vm = { userAction: false }) {
             !--userInteract && setUserAction(false);
           }, 0);
         },
-        passiveOptions$1
+        passiveOptions$2
       );
     });
     inited = true;
@@ -10650,7 +10774,7 @@ const INPUT_MODES = [
   "email",
   "url"
 ];
-const props$r = /* @__PURE__ */ extend(
+const props$p = /* @__PURE__ */ extend(
   {},
   {
     name: {
@@ -10740,7 +10864,7 @@ const props$r = /* @__PURE__ */ extend(
       default: ""
     }
   },
-  props$u
+  props$r
 );
 const emit = [
   "input",
@@ -10795,7 +10919,11 @@ function useBase(props2, rootRef, emit2) {
   );
   watch(
     () => state2.maxlength,
-    (val) => state2.value = state2.value.slice(0, val),
+    (val) => {
+      if (val >= 0) {
+        state2.value = state2.value.slice(0, val);
+      }
+    },
     {
       immediate: false
     }
@@ -10889,14 +11017,14 @@ function useAutoFocus(props2, fieldRef) {
 function useEvent(fieldRef, state2, props2, trigger, triggerInput, beforeInput) {
   function checkSelection() {
     const field = fieldRef.value;
-    if (field && state2.focus && state2.selectionStart > -1 && state2.selectionEnd > -1 && field.type !== "number") {
+    if (field && state2.focus && state2.selectionStart > -1 && state2.selectionEnd > -1 && typeof field.selectionStart === "number") {
       field.selectionStart = state2.selectionStart;
       field.selectionEnd = state2.selectionEnd;
     }
   }
   function checkCursor() {
     const field = fieldRef.value;
-    if (field && state2.focus && state2.selectionStart < 0 && state2.selectionEnd < 0 && state2.cursor > -1 && field.type !== "number") {
+    if (field && state2.focus && state2.selectionStart < 0 && state2.selectionEnd < 0 && state2.cursor > -1 && typeof field.selectionStart === "number") {
       field.selectionEnd = field.selectionStart = state2.cursor;
     }
   }
@@ -11039,164 +11167,248 @@ function resolveDigitDecimalPoint(event, cache, state2, input, resetCache) {
     }
   }
 }
-const props$q = /* @__PURE__ */ extend({}, props$r, {
-  placeholderClass: {
-    type: String,
-    default: "input-placeholder"
+const webSelectionProps$1 = fieldSelectionProps;
+const props$o = /* @__PURE__ */ extend(
+  {},
+  props$p,
+  {
+    placeholderClass: {
+      type: String,
+      default: "input-placeholder"
+    },
+    textContentType: {
+      type: String,
+      default: ""
+    }
   },
-  textContentType: {
-    type: String,
-    default: ""
-  }
-});
+  webSelectionProps$1
+);
 function isPaste(event) {
   return event.inputType === "insertFromPaste";
 }
 function useCache(props2, type) {
   if (type.value === "number") {
     const value = typeof props2.modelValue === "undefined" ? props2.value : props2.modelValue;
-    const cache = ref(typeof value !== "undefined" && value !== null ? value.toLocaleString() : "");
-    watch(() => props2.modelValue, (value2) => {
-      cache.value = typeof value2 !== "undefined" && value2 !== null ? value2.toLocaleString() : "";
-    });
-    watch(() => props2.value, (value2) => {
-      cache.value = typeof value2 !== "undefined" && value2 !== null ? value2.toLocaleString() : "";
-    });
+    const cache = ref(
+      typeof value !== "undefined" && value !== null ? value.toLocaleString() : ""
+    );
+    watch(
+      () => props2.modelValue,
+      (value2) => {
+        cache.value = typeof value2 !== "undefined" && value2 !== null ? value2.toLocaleString() : "";
+      }
+    );
+    watch(
+      () => props2.value,
+      (value2) => {
+        cache.value = typeof value2 !== "undefined" && value2 !== null ? value2.toLocaleString() : "";
+      }
+    );
     return cache;
   } else {
     return ref("");
   }
 }
-const Input = /* @__PURE__ */ defineBuiltInComponent({
-  name: "Input",
-  props: props$q,
-  emits: ["confirm", ...emit],
-  setup(props2, {
-    emit: emit2,
-    expose
-  }) {
-    const INPUT_TYPES = ["text", "number", "idcard", "digit", "password", "tel"];
-    const AUTOCOMPLETES = ["off", "one-time-code"];
-    const type = computed(() => {
-      let type2 = "";
-      switch (props2.type) {
-        case "text":
-          type2 = "text";
-          if (props2.confirmType === "search") {
-            type2 = "search";
-          }
-          break;
-        case "idcard":
-          type2 = "text";
-          break;
-        case "digit":
-          type2 = "number";
-          break;
-        case "none":
-          type2 = "text";
-          break;
-        default:
-          type2 = INPUT_TYPES.includes(props2.type) ? props2.type : "text";
-          break;
-      }
-      return props2.password ? "password" : type2;
-    });
-    const autocomplete = computed(() => {
-      const camelizeIndex = AUTOCOMPLETES.indexOf(props2.textContentType);
-      const kebabCaseIndex = AUTOCOMPLETES.indexOf(hyphenate(props2.textContentType));
-      const index2 = camelizeIndex !== -1 ? camelizeIndex : kebabCaseIndex !== -1 ? kebabCaseIndex : 0;
-      return AUTOCOMPLETES[index2];
-    });
-    const inputmode = computed(() => {
-      if (props2.inputmode !== void 0) {
-        return props2.inputmode;
-      }
-      if (INPUT_MODES.includes(props2.type)) {
-        return props2.type;
-      }
-      let inputmodeMap = {};
-      {
-        inputmodeMap = {
-          idcard: "text"
-        };
-      }
-      return inputmodeMap[props2.type];
-    });
-    let cache = useCache(props2, type);
-    let resetCache = {
-      fn: null
-    };
-    const rootRef = ref(null);
-    const {
-      fieldRef,
-      state: state2,
-      scopedAttrsState,
-      fixDisabledColor,
-      trigger
-    } = useField(props2, rootRef, emit2, (event, state22) => {
-      const input = event.target;
-      if (type.value === "number") {
-        if (resetCache.fn) {
-          input.removeEventListener("blur", resetCache.fn);
-          resetCache.fn = null;
+const emits$2 = ["confirm", ...emit];
+function useInput(props2, { emit: emit2, expose }) {
+  const INPUT_TYPES = [
+    "text",
+    "number",
+    "idcard",
+    "digit",
+    "password",
+    "tel",
+    "search",
+    "email"
+  ];
+  const AUTOCOMPLETES = ["off", "one-time-code"];
+  const type = computed(() => {
+    let type2 = "";
+    switch (props2.type) {
+      case "text":
+        type2 = "text";
+        if (props2.confirmType === "search") {
+          type2 = "search";
         }
-        if (input.validity && !input.validity.valid) {
-          if ((!cache.value || !input.value) && event.data === "-" || cache.value[0] === "-" && event.inputType === "deleteContentBackward") {
-            cache.value = "-";
-            state22.value = "";
-            resetCache.fn = () => {
-              cache.value = input.value = "";
-            };
-            input.addEventListener("blur", resetCache.fn);
-            return false;
-          }
-          const res = resolveDigitDecimalPoint(event, cache, state22, input, resetCache);
-          if (typeof res === "boolean")
-            return res;
-          cache.value = state22.value = input.value = cache.value === "-" ? "" : cache.value;
-          return false;
-        } else {
-          const res = resolveDigitDecimalPoint(event, cache, state22, input, resetCache);
-          if (typeof res === "boolean")
-            return res;
-          cache.value = input.value;
-        }
-        if (state22.maxlength > 0 && input.value.length > state22.maxlength && !isPaste(event)) {
-          input.value = cache.value = state22.value;
+        break;
+      case "idcard":
+        type2 = "text";
+        break;
+      case "digit":
+        type2 = "number";
+        break;
+      case "none":
+        type2 = "text";
+        break;
+      default:
+        type2 = INPUT_TYPES.includes(props2.type) ? props2.type : "text";
+        break;
+    }
+    return props2.password ? "password" : type2;
+  });
+  const autocomplete = computed(() => {
+    const camelizeIndex = AUTOCOMPLETES.indexOf(props2.textContentType);
+    const kebabCaseIndex = AUTOCOMPLETES.indexOf(
+      hyphenate(props2.textContentType)
+    );
+    const index2 = camelizeIndex !== -1 ? camelizeIndex : kebabCaseIndex !== -1 ? kebabCaseIndex : 0;
+    return AUTOCOMPLETES[index2];
+  });
+  const inputmode = computed(() => {
+    if (props2.inputmode !== void 0) {
+      return props2.inputmode;
+    }
+    if (INPUT_MODES.includes(props2.type)) {
+      return props2.type;
+    }
+    let inputmodeMap = {};
+    {
+      inputmodeMap = {
+        idcard: "text"
+      };
+    }
+    return inputmodeMap[props2.type];
+  });
+  let cache = useCache(props2, type);
+  let resetCache = { fn: null };
+  const rootRef = ref(null);
+  const { fieldRef, state: state2, scopedAttrsState, fixDisabledColor, trigger } = useField(props2, rootRef, emit2, (event, state22) => {
+    const input = event.target;
+    if (type.value === "number") {
+      if (resetCache.fn) {
+        input.removeEventListener("blur", resetCache.fn);
+        resetCache.fn = null;
+      }
+      if (input.validity && !input.validity.valid) {
+        if ((!cache.value || !input.value) && event.data === "-" || cache.value[0] === "-" && event.inputType === "deleteContentBackward") {
+          cache.value = "-";
+          state22.value = "";
+          resetCache.fn = () => {
+            cache.value = input.value = "";
+          };
+          input.addEventListener("blur", resetCache.fn);
           return false;
         }
+        const res = resolveDigitDecimalPoint(
+          event,
+          cache,
+          state22,
+          input,
+          resetCache
+        );
+        if (typeof res === "boolean")
+          return res;
+        cache.value = state22.value = input.value = cache.value === "-" ? "" : cache.value;
+        return false;
+      } else {
+        const res = resolveDigitDecimalPoint(
+          event,
+          cache,
+          state22,
+          input,
+          resetCache
+        );
+        if (typeof res === "boolean")
+          return res;
+        cache.value = input.value;
       }
-    });
-    watch(() => state2.value, (value) => {
+      if (state22.maxlength > 0 && input.value.length > state22.maxlength && !isPaste(event)) {
+        input.value = cache.value = state22.value;
+        return false;
+      }
+    }
+  });
+  const selectionRef = useFieldSelection(props2, fieldRef);
+  watch(
+    () => state2.value,
+    (value) => {
       if (props2.type === "number" && !(cache.value === "-" && value === "")) {
         cache.value = value.toString();
       }
-    });
-    watch(() => props2.maxlength, (length) => {
+    }
+  );
+  watch(
+    () => props2.maxlength,
+    (length) => {
       length = parseInt(length, 10);
-      const realValue = state2.value.slice(0, length);
-      realValue !== state2.value && (state2.value = realValue);
-    });
-    const NUMBER_TYPES = ["number", "digit"];
-    const step = computed(() => NUMBER_TYPES.includes(props2.type) ? props2.step : "");
-    function onKeyUpEnter(event) {
-      if (event.key !== "Enter") {
+      if (!(length >= 0)) {
         return;
       }
-      const input = event.target;
-      event.stopPropagation();
-      trigger("confirm", event, {
-        value: input.value
-      });
-      !props2.confirmHold && input.blur();
+      const realValue = state2.value.slice(0, length);
+      realValue !== state2.value && (state2.value = realValue);
     }
-    expose({
-      $triggerInput: (detail) => {
-        emit2("update:modelValue", detail.value);
-        emit2("update:value", detail.value);
-        state2.value = detail.value;
-      }
+  );
+  const NUMBER_TYPES = ["number", "digit"];
+  const step = computed(
+    () => NUMBER_TYPES.includes(props2.type) ? props2.step : ""
+  );
+  function onKeyUpEnter(event) {
+    if (event.key !== "Enter") {
+      return;
+    }
+    const input = event.target;
+    event.stopPropagation();
+    trigger("confirm", event, {
+      value: input.value
     });
+    !props2.confirmHold && input.blur();
+  }
+  expose({
+    $triggerInput: (detail) => {
+      emit2("update:modelValue", detail.value);
+      emit2("update:value", detail.value);
+      state2.value = detail.value;
+    }
+  });
+  function onInput(event) {
+    const value = event.target.value.toString();
+    if (type.value === "number" && state2.maxlength > 0 && value.length > state2.maxlength) {
+      if (isPaste(event)) {
+        state2.value = value.slice(0, state2.maxlength);
+      }
+      return;
+    }
+    if (value.length === 0 && event.inputType === "insertText" && event.data === ".") {
+      return;
+    }
+    state2.value = value;
+  }
+  return {
+    rootRef,
+    fieldRef,
+    state: state2,
+    scopedAttrsState,
+    selectionRef,
+    fixDisabledColor,
+    type,
+    autocomplete,
+    inputmode,
+    cache,
+    step,
+    onKeyUpEnter,
+    onInput
+  };
+}
+const Input = /* @__PURE__ */ defineBuiltInComponent({
+  name: "Input",
+  props: props$o,
+  emits: emits$2,
+  setup(props2, context) {
+    const {
+      rootRef,
+      fieldRef,
+      state: state2,
+      scopedAttrsState,
+      selectionRef,
+      fixDisabledColor,
+      type,
+      autocomplete,
+      inputmode,
+      cache,
+      step,
+      onKeyUpEnter,
+      onInput
+    } = useInput(props2, context);
     return () => {
       let inputNode = props2.disabled && fixDisabledColor ? createVNode("input", {
         "key": "disabled-input",
@@ -11207,58 +11419,59 @@ const Input = /* @__PURE__ */ defineBuiltInComponent({
         "type": type.value,
         "maxlength": state2.maxlength,
         "step": step.value,
-        "class": "uni-input-input",
+        "class": props2.selectionClass ? "uni-input-input uni-field-selection" : "uni-input-input",
         "style": props2.cursorColor ? {
           caretColor: props2.cursorColor
         } : {},
         "inputmode": inputmode.value,
         "onFocus": (event) => event.target.blur()
-      }, null, 44, ["value", "readonly", "type", "maxlength", "step", "inputmode", "onFocus"]) : createVNode("input", {
+      }, null, 46, ["value", "readonly", "type", "maxlength", "step", "inputmode", "onFocus"]) : createVNode("input", {
         "key": "input",
         "ref": fieldRef,
         "value": state2.value,
-        "onInput": withModifiers((event) => {
-          const value = event.target.value.toString();
-          if (type.value === "number" && state2.maxlength > 0 && value.length > state2.maxlength) {
-            if (isPaste(event)) {
-              state2.value = value.slice(0, state2.maxlength);
-            }
-            return;
-          }
-          if (value.length === 0 && event.inputType === "insertText" && event.data === ".") {
-            return;
-          }
-          state2.value = value;
-        }, ["stop"]),
+        "onInput": withModifiers(onInput, ["stop"]),
         "disabled": !!props2.disabled,
         "type": type.value,
         "maxlength": state2.maxlength,
         "step": step.value,
         "enterkeyhint": props2.confirmType,
         "pattern": props2.type === "number" ? "[0-9]*" : void 0,
-        "class": "uni-input-input",
+        "class": props2.selectionClass ? "uni-input-input uni-field-selection" : "uni-input-input",
         "style": props2.cursorColor ? {
           caretColor: props2.cursorColor
         } : {},
         "autocomplete": autocomplete.value,
         "onKeyup": onKeyUpEnter,
         "inputmode": inputmode.value
-      }, null, 44, ["value", "onInput", "disabled", "type", "maxlength", "step", "enterkeyhint", "pattern", "autocomplete", "onKeyup", "inputmode"]);
+      }, null, 46, ["value", "onInput", "disabled", "type", "maxlength", "step", "enterkeyhint", "pattern", "autocomplete", "onKeyup", "inputmode"]);
       return createVNode("uni-input", {
         "ref": rootRef
       }, [createVNode("div", {
         "class": "uni-input-wrapper"
-      }, [withDirectives(createVNode("div", mergeProps(scopedAttrsState.attrs, {
+      }, [props2.selectionClass && createVNode("div", mergeProps({
+        "ref": selectionRef
+      }, scopedAttrsState.attrs, {
+        "class": ["uni-field-selection-probe", props2.selectionClass],
+        "aria-hidden": "true",
+        "style": fieldSelectionProbeStyle
+      }), null, 16), withDirectives(createVNode("div", mergeProps(scopedAttrsState.attrs, {
         "style": props2.placeholderStyle,
         "class": ["uni-input-placeholder", props2.placeholderClass]
       }), [props2.placeholder], 16), [[vShow, !(state2.value.length || cache.value === "-" || cache.value.includes("."))]]), props2.confirmType === "search" ? createVNode("form", {
         "action": "",
+        "novalidate": true,
         "onSubmit": (event) => event.preventDefault(),
         "class": "uni-input-form"
-      }, [inputNode], 40, ["onSubmit"]) : inputNode])], 512);
+      }, [inputNode], 40, ["novalidate", "onSubmit"]) : inputNode])], 512);
     };
   }
 });
+const movableAreaProps = {
+  scaleArea: {
+    type: Boolean,
+    default: false
+  }
+};
 function entries(obj) {
   return Object.keys(obj).map((key) => [key, obj[key]]);
 }
@@ -11316,85 +11529,78 @@ function flatVNode(nodes) {
   }
   return array;
 }
-const movableAreaProps = {
-  scaleArea: {
-    type: Boolean,
-    default: false
-  }
-};
-const MovableArea = /* @__PURE__ */ defineBuiltInComponent({
-  inheritAttrs: false,
-  name: "MovableArea",
-  props: movableAreaProps,
-  setup(props2, {
-    slots
-  }) {
-    const rootRef = ref(null);
-    const _isMounted = ref(false);
-    let {
-      setContexts,
-      events: movableAreaEvents
-    } = useMovableAreaState(props2, rootRef);
-    const {
-      $listeners,
-      $attrs,
-      $excludeAttrs
-    } = useAttrs();
-    const _listeners = $listeners.value;
-    let events = ["onTouchstart", "onTouchmove", "onTouchend"];
-    events.forEach((event) => {
-      let existing = _listeners[event];
-      let ours = movableAreaEvents[`_${event}`];
-      _listeners[event] = existing ? [].concat(existing, ours) : ours;
-    });
-    onMounted(() => {
-      movableAreaEvents._resize();
-      _isMounted.value = true;
-    });
-    let movableViewItems = [];
-    const originMovableViewContexts = [];
-    function updateMovableViewContexts() {
-      const contexts = [];
-      for (let index2 = 0; index2 < movableViewItems.length; index2++) {
-        let movableViewItem = movableViewItems[index2];
-        {
-          movableViewItem = movableViewItem.el;
-        }
-        const movableViewContext = originMovableViewContexts.find((context) => movableViewItem === context.rootRef.value);
-        if (movableViewContext) {
-          contexts.push(markRaw(movableViewContext));
-        }
-      }
-      setContexts(contexts);
-    }
-    const addMovableViewContext = (movableViewContext) => {
-      originMovableViewContexts.push(movableViewContext);
-      updateMovableViewContexts();
-    };
-    const removeMovableViewContext = (movableViewContext) => {
-      const index2 = originMovableViewContexts.indexOf(movableViewContext);
-      if (index2 >= 0) {
-        originMovableViewContexts.splice(index2, 1);
-        updateMovableViewContexts();
-      }
-    };
-    provide("_isMounted", _isMounted);
-    provide("movableAreaRootRef", rootRef);
-    provide("addMovableViewContext", addMovableViewContext);
-    provide("removeMovableViewContext", removeMovableViewContext);
-    return () => {
-      const defaultSlots = slots.default && slots.default();
+function useMovableAreaChildren$1(rootRef, slots, setContexts) {
+  let movableViewItems = [];
+  const originMovableViewContexts = [];
+  function updateMovableViewContexts() {
+    const contexts = [];
+    for (let index2 = 0; index2 < movableViewItems.length; index2++) {
+      let movableViewItem = movableViewItems[index2];
       {
-        movableViewItems = flatVNode(defaultSlots);
+        movableViewItem = movableViewItem.el;
       }
-      return createVNode("uni-movable-area", mergeProps({
-        "ref": rootRef
-      }, $attrs.value, $excludeAttrs.value, _listeners), [createVNode(ResizeSensor, {
-        "onResize": movableAreaEvents._resize
-      }, null, 8, ["onResize"]), movableViewItems], 16);
-    };
+      const movableViewContext = originMovableViewContexts.find(
+        (context) => movableViewItem === context.rootRef.value
+      );
+      if (movableViewContext) {
+        contexts.push(markRaw(movableViewContext));
+      }
+    }
+    setContexts(contexts);
   }
-});
+  const addMovableViewContext = (movableViewContext) => {
+    originMovableViewContexts.push(movableViewContext);
+    updateMovableViewContexts();
+  };
+  const removeMovableViewContext = (movableViewContext) => {
+    const index2 = originMovableViewContexts.indexOf(movableViewContext);
+    if (index2 >= 0) {
+      originMovableViewContexts.splice(index2, 1);
+      updateMovableViewContexts();
+    }
+  };
+  provide("addMovableViewContext", addMovableViewContext);
+  provide("removeMovableViewContext", removeMovableViewContext);
+  return () => {
+    const defaultSlots = slots.default && slots.default();
+    {
+      movableViewItems = flatVNode(defaultSlots);
+    }
+    return movableViewItems;
+  };
+}
+const useMovableAreaChildren = useMovableAreaChildren$1;
+function useMovableArea(props2, slots) {
+  const rootRef = ref(null);
+  const _isMounted = ref(false);
+  let { setContexts, events: movableAreaEvents } = useMovableAreaState(
+    props2,
+    rootRef
+  );
+  const { $listeners, $attrs, $excludeAttrs } = useAttrs();
+  const _listeners = $listeners.value;
+  let events = ["onTouchstart", "onTouchmove", "onTouchend"];
+  events.forEach((event) => {
+    let existing = _listeners[event];
+    let ours = movableAreaEvents[`_${event}`];
+    _listeners[event] = existing ? [].concat(existing, ours) : ours;
+  });
+  onMounted(() => {
+    movableAreaEvents._resize();
+    _isMounted.value = true;
+  });
+  const renderChildren = useMovableAreaChildren(rootRef, slots, setContexts);
+  provide("_isMounted", _isMounted);
+  provide("movableAreaRootRef", rootRef);
+  return {
+    rootRef,
+    renderChildren,
+    movableAreaEvents,
+    $attrs,
+    $excludeAttrs,
+    _listeners
+  };
+}
 function calc(e2) {
   return Math.sqrt(e2.x * e2.x + e2.y * e2.y);
 }
@@ -11527,136 +11733,31 @@ function useMovableAreaState(props2, rootRef) {
     }
   };
 }
-const addListenerToElement = function(element, type, callback, capture) {
-  element.addEventListener(
-    type,
-    ($event) => {
-      if (isFunction(callback)) {
-        if (callback($event) === false) {
-          if (typeof $event.cancelable !== "undefined" ? $event.cancelable : true) {
-            $event.preventDefault();
-          }
-          $event.stopPropagation();
-        }
-      }
-    },
-    {
-      passive: false
-    }
-  );
-};
-let __mouseMoveEventListener;
-let __mouseUpEventListener;
-function useTouchtrack(element, method, useCancel) {
-  onBeforeUnmount(() => {
-    document.removeEventListener("mousemove", __mouseMoveEventListener);
-    document.removeEventListener("mouseup", __mouseUpEventListener);
-  });
-  let x0 = 0;
-  let y0 = 0;
-  let x1 = 0;
-  let y1 = 0;
-  const fn = function($event, state2, x, y) {
-    if (method({
-      // @ts-expect-error
-      cancelable: $event.cancelable,
-      target: $event.target,
-      currentTarget: $event.currentTarget,
-      preventDefault: $event.preventDefault.bind($event),
-      stopPropagation: $event.stopPropagation.bind($event),
-      touches: $event.touches,
-      changedTouches: $event.changedTouches,
-      detail: {
-        state: state2,
-        x,
-        y,
-        dx: x - x0,
-        dy: y - y0,
-        ddx: x - x1,
-        ddy: y - y1,
-        timeStamp: $event.timeStamp
-      }
-    }) === false) {
-      return false;
-    }
-  };
-  let $eventOld = null;
-  let hasTouchStart;
-  let hasMouseDown;
-  addListenerToElement(element, "touchstart", function($event) {
-    hasTouchStart = true;
-    if ($event.touches.length === 1 && !$eventOld) {
-      $eventOld = $event;
-      x0 = x1 = $event.touches[0].pageX;
-      y0 = y1 = $event.touches[0].pageY;
-      return fn($event, "start", x0, y0);
-    }
-  });
-  addListenerToElement(element, "mousedown", function($event) {
-    hasMouseDown = true;
-    if (!hasTouchStart && !$eventOld) {
-      $eventOld = $event;
-      x0 = x1 = $event.pageX;
-      y0 = y1 = $event.pageY;
-      return fn($event, "start", x0, y0);
-    }
-  });
-  addListenerToElement(element, "touchmove", function($event) {
-    if ($event.touches.length === 1 && $eventOld) {
-      const res = fn(
-        $event,
-        "move",
-        $event.touches[0].pageX,
-        $event.touches[0].pageY
-      );
-      x1 = $event.touches[0].pageX;
-      y1 = $event.touches[0].pageY;
-      return res;
-    }
-  });
-  const mouseMoveEventListener = __mouseMoveEventListener = function($event) {
-    if (!hasTouchStart && hasMouseDown && $eventOld) {
-      const res = fn($event, "move", $event.pageX, $event.pageY);
-      x1 = $event.pageX;
-      y1 = $event.pageY;
-      return res;
-    }
-  };
-  document.addEventListener("mousemove", mouseMoveEventListener);
-  addListenerToElement(element, "touchend", function($event) {
-    if ($event.touches.length === 0 && $eventOld) {
-      hasTouchStart = false;
-      $eventOld = null;
-      return fn(
-        $event,
-        "end",
-        $event.changedTouches[0].pageX,
-        $event.changedTouches[0].pageY
-      );
-    }
-  });
-  const mouseUpEventListener = __mouseUpEventListener = function($event) {
-    hasMouseDown = false;
-    if (!hasTouchStart && $eventOld) {
-      $eventOld = null;
-      return fn($event, "end", $event.pageX, $event.pageY);
-    }
-  };
-  document.addEventListener("mouseup", mouseUpEventListener);
-  addListenerToElement(element, "touchcancel", function($event) {
-    if ($eventOld) {
-      hasTouchStart = false;
-      const $eventTemp = $eventOld;
-      $eventOld = null;
-      return fn(
-        $event,
-        useCancel ? "cancel" : "end",
-        $eventTemp.touches[0].pageX,
-        $eventTemp.touches[0].pageY
-      );
-    }
-  });
-}
+const MovableArea = /* @__PURE__ */ defineBuiltInComponent({
+  inheritAttrs: false,
+  name: "MovableArea",
+  props: movableAreaProps,
+  setup(props2, {
+    slots
+  }) {
+    const {
+      rootRef,
+      renderChildren,
+      movableAreaEvents,
+      $attrs,
+      $excludeAttrs,
+      _listeners
+    } = useMovableArea(props2, slots);
+    return () => {
+      const movableViewItems = renderChildren();
+      return createVNode("uni-movable-area", mergeProps({
+        "ref": rootRef
+      }, $attrs.value, $excludeAttrs.value, _listeners), [createVNode(ResizeSensor, {
+        "onResize": movableAreaEvents._resize
+      }, null, 8, ["onResize"]), movableViewItems], 16);
+    };
+  }
+});
 function e(e2, t2, n) {
   return e2 > t2 - n && e2 < t2 + n;
 }
@@ -12009,28 +12110,142 @@ const movableViewProps = {
 function v(a2, b) {
   return +((1e3 * a2 - 1e3 * b) / 1e3).toFixed(1);
 }
-const MovableView = /* @__PURE__ */ defineBuiltInComponent({
-  name: "MovableView",
-  props: movableViewProps,
-  emits: ["change", "scale"],
-  setup(props2, {
-    slots,
-    emit: emit2
-  }) {
-    const rootRef = ref(null);
-    const trigger = useCustomEvent(rootRef, emit2);
-    const {
-      setParent
-    } = useMovableViewState(props2, trigger, rootRef);
-    return () => {
-      return createVNode("uni-movable-view", {
-        "ref": rootRef
-      }, [createVNode(ResizeSensor, {
-        "onResize": setParent
-      }, null, 8, ["onResize"]), slots.default && slots.default()], 512);
-    };
-  }
-});
+const addListenerToElement = function(element, type, callback, capture) {
+  element.addEventListener(
+    type,
+    ($event) => {
+      if (isFunction(callback)) {
+        if (callback($event) === false) {
+          if (typeof $event.cancelable !== "undefined" ? $event.cancelable : true) {
+            $event.preventDefault();
+          }
+          $event.stopPropagation();
+        }
+      }
+    },
+    {
+      passive: false
+    }
+  );
+};
+let __mouseMoveEventListener;
+let __mouseUpEventListener;
+function useTouchtrack(element, method, useCancel) {
+  onBeforeUnmount(() => {
+    document.removeEventListener("mousemove", __mouseMoveEventListener);
+    document.removeEventListener("mouseup", __mouseUpEventListener);
+  });
+  let x0 = 0;
+  let y0 = 0;
+  let x1 = 0;
+  let y1 = 0;
+  const fn = function($event, state2, x, y) {
+    if (method({
+      // @ts-expect-error
+      cancelable: $event.cancelable,
+      target: $event.target,
+      currentTarget: $event.currentTarget,
+      preventDefault: $event.preventDefault.bind($event),
+      stopPropagation: $event.stopPropagation.bind($event),
+      touches: $event.touches,
+      changedTouches: $event.changedTouches,
+      detail: {
+        state: state2,
+        x,
+        y,
+        dx: x - x0,
+        dy: y - y0,
+        ddx: x - x1,
+        ddy: y - y1,
+        timeStamp: $event.timeStamp
+      }
+    }) === false) {
+      return false;
+    }
+  };
+  let $eventOld = null;
+  let hasTouchStart;
+  let hasMouseDown;
+  addListenerToElement(element, "touchstart", function($event) {
+    hasTouchStart = true;
+    if ($event.touches.length === 1 && !$eventOld) {
+      $eventOld = $event;
+      x0 = x1 = $event.touches[0].pageX;
+      y0 = y1 = $event.touches[0].pageY;
+      return fn($event, "start", x0, y0);
+    }
+  });
+  addListenerToElement(element, "mousedown", function($event) {
+    hasMouseDown = true;
+    if (!hasTouchStart && !$eventOld) {
+      $eventOld = $event;
+      x0 = x1 = $event.pageX;
+      y0 = y1 = $event.pageY;
+      return fn($event, "start", x0, y0);
+    }
+  });
+  addListenerToElement(element, "touchmove", function($event) {
+    if ($event.touches.length === 1 && $eventOld) {
+      const res = fn(
+        $event,
+        "move",
+        $event.touches[0].pageX,
+        $event.touches[0].pageY
+      );
+      x1 = $event.touches[0].pageX;
+      y1 = $event.touches[0].pageY;
+      return res;
+    }
+  });
+  const mouseMoveEventListener = __mouseMoveEventListener = function($event) {
+    if (!hasTouchStart && hasMouseDown && $eventOld) {
+      const res = fn($event, "move", $event.pageX, $event.pageY);
+      x1 = $event.pageX;
+      y1 = $event.pageY;
+      return res;
+    }
+  };
+  document.addEventListener("mousemove", mouseMoveEventListener);
+  addListenerToElement(element, "touchend", function($event) {
+    if ($event.touches.length === 0 && $eventOld) {
+      hasTouchStart = false;
+      $eventOld = null;
+      return fn(
+        $event,
+        "end",
+        $event.changedTouches[0].pageX,
+        $event.changedTouches[0].pageY
+      );
+    }
+  });
+  const mouseUpEventListener = __mouseUpEventListener = function($event) {
+    hasMouseDown = false;
+    if (!hasTouchStart && $eventOld) {
+      $eventOld = null;
+      return fn($event, "end", $event.pageX, $event.pageY);
+    }
+  };
+  document.addEventListener("mouseup", mouseUpEventListener);
+  addListenerToElement(element, "touchcancel", function($event) {
+    if ($eventOld) {
+      hasTouchStart = false;
+      const $eventTemp = $eventOld;
+      $eventOld = null;
+      return fn(
+        $event,
+        useCancel ? "cancel" : "end",
+        $eventTemp.touches[0].pageX,
+        $eventTemp.touches[0].pageY
+      );
+    }
+  });
+}
+function useMovableView(props2, emit2) {
+  const rootRef = ref(null);
+  const trigger = useCustomEvent(rootRef, emit2);
+  const { setParent } = useMovableViewState(props2, trigger, rootRef);
+  return { rootRef, setParent };
+}
 let requesting = false;
 function _requestAnimationFrame(e2) {
   if (!requesting) {
@@ -12074,7 +12289,9 @@ function g(friction, execute, endCallback) {
       let isDone = friction2.done();
       if (!isDone) {
         if (!record2.cancelled) {
-          record2.id = requestAnimationFrame(fn.bind(null, record2, friction2, execute2, endCallback2));
+          record2.id = requestAnimationFrame(
+            fn.bind(null, record2, friction2, execute2, endCallback2)
+          );
         }
       }
       if (isDone && endCallback2) {
@@ -12153,23 +12370,37 @@ function useMovableViewTransform(rootRef, props2, _scaleOffset, _scale, maxX, ma
     let val = Number(props2.damping);
     return isNaN(val) ? 20 : val;
   });
-  const xMove = computed(() => props2.direction === "all" || props2.direction === "horizontal");
-  const yMove = computed(() => props2.direction === "all" || props2.direction === "vertical");
+  const xMove = computed(
+    () => props2.direction === "all" || props2.direction === "horizontal"
+  );
+  const yMove = computed(
+    () => props2.direction === "all" || props2.direction === "vertical"
+  );
   const xSync = ref(_getPx(props2.x));
   const ySync = ref(_getPx(props2.y));
-  watch(() => props2.x, (val) => {
-    xSync.value = _getPx(val);
-  });
-  watch(() => props2.y, (val) => {
-    ySync.value = _getPx(val);
-  });
+  watch(
+    () => props2.x,
+    (val) => {
+      xSync.value = _getPx(val);
+    }
+  );
+  watch(
+    () => props2.y,
+    (val) => {
+      ySync.value = _getPx(val);
+    }
+  );
   watch(xSync, (val) => {
     _setX(val);
   });
   watch(ySync, (val) => {
     _setY(val);
   });
-  const _STD = new STD(1, 9 * Math.pow(dampingNumber.value, 2) / 40, dampingNumber.value);
+  const _STD = new STD(
+    1,
+    9 * Math.pow(dampingNumber.value, 2) / 40,
+    dampingNumber.value
+  );
   function _getLimitXY(x, y) {
     let outOfBounds = false;
     if (x > maxX.value) {
@@ -12229,15 +12460,19 @@ function useMovableViewTransform(rootRef, props2, _scaleOffset, _scale, maxX, ma
     _STD._springY._endPosition = _translateY.value;
     _STD._springScale._endPosition = _scale.value;
     _STD.setEnd(x, y, scale, 1);
-    _SFA = g(_STD, function() {
-      let data = _STD.x();
-      let x2 = data.x;
-      let y2 = data.y;
-      let scale2 = data.scale;
-      _setTransform(x2, y2, scale2, source, r, o2);
-    }, function() {
-      _SFA.cancel();
-    });
+    _SFA = g(
+      _STD,
+      function() {
+        let data = _STD.x();
+        let x2 = data.x;
+        let y2 = data.y;
+        let scale2 = data.scale;
+        _setTransform(x2, y2, scale2, source, r, o2);
+      },
+      function() {
+        _SFA.cancel();
+      }
+    );
   }
   function _setTransform(x, y, scale, source = "", r, o2) {
     if (!(x !== null && x.toString() !== "NaN" && typeof x === "number")) {
@@ -12297,7 +12532,11 @@ function useMovableViewTransform(rootRef, props2, _scaleOffset, _scale, maxX, ma
         if (_SFA) {
           _SFA.cancel();
         }
-        _animationTo(val + _scaleOffset.x, ySync.value + _scaleOffset.y, _scale.value);
+        _animationTo(
+          val + _scaleOffset.x,
+          ySync.value + _scaleOffset.y,
+          _scale.value
+        );
       }
     }
     return val;
@@ -12310,7 +12549,11 @@ function useMovableViewTransform(rootRef, props2, _scaleOffset, _scale, maxX, ma
         if (_SFA) {
           _SFA.cancel();
         }
-        _animationTo(xSync.value + _scaleOffset.x, val + _scaleOffset.y, _scale.value);
+        _animationTo(
+          xSync.value + _scaleOffset.x,
+          val + _scaleOffset.y,
+          _scale.value
+        );
       }
     }
     return val;
@@ -12348,9 +12591,12 @@ function useMovableViewInit(props2, rootRef, trigger, _scale, _oldScale, _isScal
   watch(scaleMaxNumber, () => {
     _setScaleMinOrMax();
   });
-  watch(() => props2.scaleValue, (val) => {
-    scaleValueSync.value = Number(val) || 0;
-  });
+  watch(
+    () => props2.scaleValue,
+    (val) => {
+      scaleValueSync.value = Number(val) || 0;
+    }
+  );
   const {
     _updateBoundary,
     _updateOffset,
@@ -12373,7 +12619,22 @@ function useMovableViewInit(props2, rootRef, trigger, _scale, _oldScale, _isScal
     xSync,
     ySync,
     _STD
-  } = useMovableViewTransform(rootRef, props2, _scaleOffset, _scale, maxX, maxY, minX, minY, _translateX, _translateY, _SFA, _FA, _adjustScale, trigger);
+  } = useMovableViewTransform(
+    rootRef,
+    props2,
+    _scaleOffset,
+    _scale,
+    maxX,
+    maxY,
+    minX,
+    minY,
+    _translateX,
+    _translateY,
+    _SFA,
+    _FA,
+    _adjustScale,
+    trigger
+  );
   function _updateScale(scale, animat) {
     if (props2.scale) {
       scale = _adjustScale(scale);
@@ -12460,10 +12721,16 @@ function useMovableViewInit(props2, rootRef, trigger, _scale, _oldScale, _isScal
 }
 function useMovableViewState(props2, trigger, rootRef) {
   const _isMounted = inject("_isMounted", ref(false));
-  const addMovableViewContext = inject("addMovableViewContext", () => {
-  });
-  const removeMovableViewContext = inject("removeMovableViewContext", () => {
-  });
+  const addMovableViewContext = inject(
+    "addMovableViewContext",
+    () => {
+    }
+  );
+  const removeMovableViewContext = inject(
+    "removeMovableViewContext",
+    () => {
+    }
+  );
   let _scale = ref(1);
   let _oldScale = ref(1);
   let _isScaling = ref(false);
@@ -12488,9 +12755,12 @@ function useMovableViewState(props2, trigger, rootRef) {
     return isNaN(val) || val <= 0 ? 2 : val;
   });
   const _friction = new Friction$1(1, frictionNumber.value);
-  watch(() => props2.disabled, () => {
-    __handleTouchStart();
-  });
+  watch(
+    () => props2.disabled,
+    () => {
+      __handleTouchStart();
+    }
+  );
   const {
     // scale
     _updateOldScale,
@@ -12517,7 +12787,18 @@ function useMovableViewState(props2, trigger, rootRef) {
     xSync,
     ySync,
     _STD
-  } = useMovableViewInit(props2, rootRef, trigger, _scale, _oldScale, _isScaling, _translateX, _translateY, _SFA, _FA);
+  } = useMovableViewInit(
+    props2,
+    rootRef,
+    trigger,
+    _scale,
+    _oldScale,
+    _isScaling,
+    _translateX,
+    _translateY,
+    _SFA,
+    _FA
+  );
   function __handleTouchStart() {
     if (!_isScaling.value) {
       if (!props2.disabled) {
@@ -12638,14 +12919,18 @@ function useMovableViewState(props2, trigger, rootRef) {
           }
         }
         _friction.setEnd(x, y);
-        _FA = g(_friction, function() {
-          let t2 = _friction.s();
-          let x2 = t2.x;
-          let y2 = t2.y;
-          _setTransform(x2, y2, _scale.value, "friction");
-        }, function() {
-          _FA.cancel();
-        });
+        _FA = g(
+          _friction,
+          function() {
+            let t2 = _friction.s();
+            let x2 = t2.x;
+            let y2 = t2.y;
+            _setTransform(x2, y2, _scale.value, "friction");
+          },
+          function() {
+            _FA.cancel();
+          }
+        );
       }
     }
     if (!props2.outOfBounds && !props2.inertia) {
@@ -12661,7 +12946,10 @@ function useMovableViewState(props2, trigger, rootRef) {
     _updateOffset();
     _updateWH(scale);
     _updateBoundary();
-    let limitXY = _getLimitXY(xSync.value + _scaleOffset.x, ySync.value + _scaleOffset.y);
+    let limitXY = _getLimitXY(
+      xSync.value + _scaleOffset.x,
+      ySync.value + _scaleOffset.y
+    );
     let x = limitXY.x;
     let y = limitXY.y;
     _setTransform(x, y, scale, "", true);
@@ -12682,7 +12970,11 @@ function useMovableViewState(props2, trigger, rootRef) {
     });
     setParent();
     _friction.reconfigure(1, frictionNumber.value);
-    _STD.reconfigure(1, 9 * Math.pow(dampingNumber.value, 2) / 40, dampingNumber.value);
+    _STD.reconfigure(
+      1,
+      9 * Math.pow(dampingNumber.value, 2) / 40,
+      dampingNumber.value
+    );
     rootRef.value.style.transformOrigin = "center";
     const context = {
       rootRef,
@@ -12702,6 +12994,27 @@ function useMovableViewState(props2, trigger, rootRef) {
     setParent
   };
 }
+const MovableView = /* @__PURE__ */ defineBuiltInComponent({
+  name: "MovableView",
+  props: movableViewProps,
+  emits: ["change", "scale"],
+  setup(props2, {
+    slots,
+    emit: emit2
+  }) {
+    const {
+      rootRef,
+      setParent
+    } = useMovableView(props2, emit2);
+    return () => {
+      return createVNode("uni-movable-view", {
+        "ref": rootRef
+      }, [createVNode(ResizeSensor, {
+        "onResize": setParent
+      }, null, 8, ["onResize"]), slots.default && slots.default()], 512);
+    };
+  }
+});
 const OPEN_TYPES = [
   "navigate",
   "redirect",
@@ -14029,7 +14342,7 @@ function _activeAnimation(state2, props2) {
   }
 }
 const uniRadioGroupKey = PolySymbol(process.env.NODE_ENV !== "production" ? "uniCheckGroup" : "ucg");
-const props$p = {
+const props$n = {
   name: {
     type: String,
     default: ""
@@ -14037,7 +14350,7 @@ const props$p = {
 };
 const index$n = /* @__PURE__ */ defineBuiltInComponent({
   name: "RadioGroup",
-  props: props$p,
+  props: props$n,
   // emits: ['change'],
   setup(props2, {
     emit: emit2,
@@ -14121,7 +14434,7 @@ function useProvideRadioGroup(props2, trigger) {
   }
   return fields2;
 }
-const props$o = {
+const props$m = {
   checked: {
     type: [Boolean, String],
     default: false
@@ -14165,7 +14478,7 @@ const props$o = {
 };
 const index$m = /* @__PURE__ */ defineBuiltInComponent({
   name: "Radio",
-  props: props$o,
+  props: props$m,
   setup(props2, {
     slots
   }) {
@@ -14284,6 +14597,115 @@ function useRadioInject(radioChecked, radioValue, reset) {
     field
   };
 }
+function removeDOCTYPE(html) {
+  return html.replace(/<\?xml.*\?>\n/, "").replace(/<!doctype.*>\n/, "").replace(/<!DOCTYPE.*>\n/, "");
+}
+function parseAttrs(attrs2) {
+  return attrs2.reduce(function(pre, attr2) {
+    let value = attr2.value;
+    const name = attr2.name;
+    if (value.match(/ /) && ["style", "src"].indexOf(name) === -1) {
+      value = value.split(" ");
+    }
+    if (pre[name]) {
+      if (Array.isArray(pre[name])) {
+        pre[name].push(value);
+      } else {
+        pre[name] = [pre[name], value];
+      }
+    } else {
+      pre[name] = value;
+    }
+    return pre;
+  }, {});
+}
+function parseHtml(html) {
+  html = removeDOCTYPE(html);
+  const stacks = [];
+  const results = {
+    node: "root",
+    children: []
+  };
+  HTMLParser(html, {
+    start: function(tag, attrs2, unary) {
+      const node = {
+        name: tag
+      };
+      if (attrs2.length !== 0) {
+        node.attrs = parseAttrs(attrs2);
+      }
+      if (unary) {
+        const parent = stacks[0] || results;
+        if (!parent.children) {
+          parent.children = [];
+        }
+        parent.children.push(node);
+      } else {
+        stacks.unshift(node);
+      }
+    },
+    end: function(tag) {
+      const node = stacks.shift();
+      if (node.name !== tag)
+        console.error("invalid state: mismatch end tag");
+      if (stacks.length === 0) {
+        results.children.push(node);
+      } else {
+        const parent = stacks[0];
+        if (!parent.children) {
+          parent.children = [];
+        }
+        parent.children.push(node);
+      }
+    },
+    chars: function(text2) {
+      const node = {
+        type: "text",
+        text: text2
+      };
+      if (stacks.length === 0) {
+        results.children.push(node);
+      } else {
+        const parent = stacks[0];
+        if (!parent.children) {
+          parent.children = [];
+        }
+        parent.children.push(node);
+      }
+    },
+    comment: function(text2) {
+      const node = {
+        node: "comment",
+        text: text2
+      };
+      const parent = stacks[0];
+      if (parent) {
+        if (!parent.children) {
+          parent.children = [];
+        }
+        parent.children.push(node);
+      }
+    }
+  });
+  return results.children;
+}
+const props$l = {
+  nodes: {
+    type: [Array, String],
+    default: function() {
+      return [];
+    }
+  },
+  /** @deprecated 请使用 user-select */
+  selectable: {
+    type: [Boolean, String],
+    default: false
+  },
+  userSelect: {
+    type: [Boolean, String],
+    default: false
+  }
+};
 const TAGS = {
   a: "",
   abbr: "",
@@ -14445,148 +14867,44 @@ const nodeList2VNode = (scopeId, triggerItemClick, nodeList) => {
     }
   });
 };
-function removeDOCTYPE(html) {
-  return html.replace(/<\?xml.*\?>\n/, "").replace(/<!doctype.*>\n/, "").replace(/<!DOCTYPE.*>\n/, "");
-}
-function parseAttrs(attrs2) {
-  return attrs2.reduce(function(pre, attr2) {
-    let value = attr2.value;
-    const name = attr2.name;
-    if (value.match(/ /) && ["style", "src"].indexOf(name) === -1) {
-      value = value.split(" ");
+function renderRichText(props2, rootRef, triggerItemClick) {
+  const vm = getCurrentInstance();
+  const scopeId = vm && vm.vnode.scopeId || "";
+  const vnode = shallowRef([]);
+  function renderVNode() {
+    let nodeList = props2.nodes;
+    if (isString(nodeList)) {
+      nodeList = parseHtml(props2.nodes);
     }
-    if (pre[name]) {
-      if (Array.isArray(pre[name])) {
-        pre[name].push(value);
-      } else {
-        pre[name] = [pre[name], value];
-      }
-    } else {
-      pre[name] = value;
-    }
-    return pre;
-  }, {});
-}
-function parseHtml(html) {
-  html = removeDOCTYPE(html);
-  const stacks = [];
-  const results = {
-    node: "root",
-    children: []
-  };
-  HTMLParser(html, {
-    start: function(tag, attrs2, unary) {
-      const node = {
-        name: tag
-      };
-      if (attrs2.length !== 0) {
-        node.attrs = parseAttrs(attrs2);
-      }
-      if (unary) {
-        const parent = stacks[0] || results;
-        if (!parent.children) {
-          parent.children = [];
-        }
-        parent.children.push(node);
-      } else {
-        stacks.unshift(node);
-      }
-    },
-    end: function(tag) {
-      const node = stacks.shift();
-      if (node.name !== tag)
-        console.error("invalid state: mismatch end tag");
-      if (stacks.length === 0) {
-        results.children.push(node);
-      } else {
-        const parent = stacks[0];
-        if (!parent.children) {
-          parent.children = [];
-        }
-        parent.children.push(node);
-      }
-    },
-    chars: function(text2) {
-      const node = {
-        type: "text",
-        text: text2
-      };
-      if (stacks.length === 0) {
-        results.children.push(node);
-      } else {
-        const parent = stacks[0];
-        if (!parent.children) {
-          parent.children = [];
-        }
-        parent.children.push(node);
-      }
-    },
-    comment: function(text2) {
-      const node = {
-        node: "comment",
-        text: text2
-      };
-      const parent = stacks[0];
-      if (parent) {
-        if (!parent.children) {
-          parent.children = [];
-        }
-        parent.children.push(node);
-      }
-    }
-  });
-  return results.children;
-}
-const props$n = {
-  nodes: {
-    type: [Array, String],
-    default: function() {
-      return [];
-    }
-  },
-  /** @deprecated 请使用 user-select */
-  selectable: {
-    type: [Boolean, String],
-    default: false
-  },
-  userSelect: {
-    type: [Boolean, String],
-    default: false
+    vnode.value = nodeList2VNode(scopeId, triggerItemClick, nodeList);
   }
-};
+  watch(() => props2.nodes, renderVNode, { immediate: true, deep: true });
+  return () => h(
+    "uni-rich-text",
+    {
+      ref: rootRef,
+      selectable: props2.userSelect || props2.selectable ? true : null
+    },
+    h("div", {}, vnode.value)
+  );
+}
 const index$l = /* @__PURE__ */ defineBuiltInComponent({
   name: "RichText",
   compatConfig: {
     MODE: 3
   },
-  props: props$n,
+  props: props$l,
   emits: ["itemclick"],
   setup(props2, {
     emit: emit2
   }) {
-    const vm = getCurrentInstance();
-    const scopeId = vm && vm.vnode.scopeId || "";
     const rootRef = ref(null);
-    const _vnode = shallowRef([]);
     const trigger = useCustomEvent(rootRef, emit2);
     function triggerItemClick(e2, detail = {}) {
       trigger("itemclick", e2, detail);
     }
-    function renderVNode() {
-      let nodeList = props2.nodes;
-      if (isString(nodeList)) {
-        nodeList = parseHtml(props2.nodes);
-      }
-      _vnode.value = nodeList2VNode(scopeId, triggerItemClick, nodeList);
-    }
-    watch(() => props2.nodes, renderVNode, {
-      immediate: true,
-      deep: true
-    });
-    return () => h("uni-rich-text", {
-      ref: rootRef,
-      selectable: props2.userSelect || props2.selectable ? true : null
-    }, h("div", {}, _vnode.value));
+    const result = renderRichText(props2, rootRef, triggerItemClick);
+    return result;
   }
 });
 const Refresher = /* @__PURE__ */ defineBuiltInComponent({
@@ -14606,6 +14924,9 @@ const Refresher = /* @__PURE__ */ defineBuiltInComponent({
     },
     refresherDefaultStyle: {
       type: String,
+      /**
+       * auto为内部值，蒸汽模式下用户未设置时使用该值
+       */
       default: "black"
     },
     refresherBackground: {
@@ -14642,21 +14963,26 @@ const Refresher = /* @__PURE__ */ defineBuiltInComponent({
       const route = props2.refresherHeight / props2.refresherThreshold;
       return (route > 1 ? 1 : route) * 360;
     });
+    computed(() => {
+      switch (props2.refresherDefaultStyle) {
+        case "black":
+        case "white":
+          return props2.refresherDefaultStyle;
+        case "auto":
+        default:
+          return void 0;
+      }
+    });
     return () => {
-      const {
-        refreshState,
-        refresherDefaultStyle,
-        refresherThreshold
-      } = props2;
       return createVNode("div", {
         "ref": rootRef,
         "style": rootStyle.value,
         "class": "uni-scroll-view-refresher"
-      }, [refresherDefaultStyle !== "none" ? createVNode("div", {
+      }, [props2.refresherDefaultStyle !== "none" ? createVNode("div", {
         "class": "uni-scroll-view-refresh"
       }, [createVNode("div", {
         "class": "uni-scroll-view-refresh-inner"
-      }, [refreshState == "pulling" ? createVNode("svg", {
+      }, [props2.refreshState == "pulling" ? createVNode("svg", {
         "key": "refresh__icon",
         "style": {
           transform: "rotate(" + refreshRotate.value + "deg)"
@@ -14671,7 +14997,7 @@ const Refresher = /* @__PURE__ */ defineBuiltInComponent({
       }, null), createVNode("path", {
         "d": "M0 0h24v24H0z",
         "fill": "none"
-      }, null)], 4) : null, refreshState == "refreshing" ? createVNode("svg", {
+      }, null)], 4) : null, props2.refreshState == "refreshing" ? createVNode("svg", {
         "key": "refresh__spinner",
         "class": "uni-scroll-view-refresh__spinner",
         "width": "24",
@@ -14684,17 +15010,76 @@ const Refresher = /* @__PURE__ */ defineBuiltInComponent({
         "fill": "none",
         "style": "color: #2bd009",
         "stroke-width": "3"
-      }, null)]) : null])]) : null, refresherDefaultStyle === "none" ? createVNode("div", {
+      }, null)]) : null])]) : null, props2.refresherDefaultStyle === "none" ? createVNode("div", {
         "class": "uni-scroll-view-refresher-container",
         "style": {
-          height: `${refresherThreshold}px`
+          height: `${props2.refresherThreshold}px`
         }
       }, [slots.default && slots.default()]) : null], 4);
     };
   }
 });
+const SCROLL_END_DELAY = 100;
+const passiveOptions$1 = { passive: true };
+function onScrollend(element, listener2) {
+  if ("onscrollend" in element) {
+    element.addEventListener("scrollend", listener2, passiveOptions$1);
+    return () => {
+      element.removeEventListener("scrollend", listener2);
+    };
+  }
+  const activeTouches = /* @__PURE__ */ new Set();
+  let lastScrollEvent = null;
+  let waitingForTouchEnd = false;
+  const schedule = debounce(
+    () => {
+      if (activeTouches.size > 0) {
+        waitingForTouchEnd = true;
+      } else if (lastScrollEvent !== null) {
+        const event = lastScrollEvent;
+        lastScrollEvent = null;
+        listener2(event);
+      }
+    },
+    SCROLL_END_DELAY,
+    { setTimeout, clearTimeout }
+  );
+  const onScroll = (event) => {
+    waitingForTouchEnd = false;
+    lastScrollEvent = event;
+    schedule();
+  };
+  const onTouchStart = (event) => {
+    for (let i = 0; i < event.changedTouches.length; i++) {
+      activeTouches.add(event.changedTouches[i].identifier);
+    }
+  };
+  const onTouchEnd = (event) => {
+    for (let i = 0; i < event.changedTouches.length; i++) {
+      activeTouches.delete(event.changedTouches[i].identifier);
+    }
+    if (activeTouches.size === 0 && waitingForTouchEnd) {
+      waitingForTouchEnd = false;
+      schedule();
+    }
+  };
+  element.addEventListener("touchstart", onTouchStart, passiveOptions$1);
+  element.addEventListener("touchend", onTouchEnd, passiveOptions$1);
+  element.addEventListener("touchcancel", onTouchEnd, passiveOptions$1);
+  element.addEventListener("scroll", onScroll, passiveOptions$1);
+  return () => {
+    element.removeEventListener("touchstart", onTouchStart);
+    element.removeEventListener("touchend", onTouchEnd);
+    element.removeEventListener("touchcancel", onTouchEnd);
+    element.removeEventListener("scroll", onScroll);
+    schedule.cancel();
+    activeTouches.clear();
+    lastScrollEvent = null;
+    waitingForTouchEnd = false;
+  };
+}
 const passiveOptions = /* @__PURE__ */ passive(true);
-const props$m = {
+const props$k = {
   direction: {
     type: [String],
     default: "vertical"
@@ -14749,6 +15134,9 @@ const props$m = {
   },
   refresherDefaultStyle: {
     type: String,
+    /**
+     * auto为内部值，蒸汽模式下用户未设置时使用该值
+     */
     default: "black"
   },
   refresherBackground: {
@@ -14760,88 +15148,66 @@ const props$m = {
     default: false
   }
 };
-const ScrollView = /* @__PURE__ */ defineBuiltInComponent({
-  name: "ScrollView",
-  compatConfig: {
-    MODE: 3
-  },
-  props: props$m,
-  emits: ["scroll", "scrolltoupper", "scrolltolower", "refresherrefresh", "refresherrestore", "refresherpulling", "refresherabort", "update:refresherTriggered"],
-  setup(props2, {
-    emit: emit2,
-    slots,
-    expose
-  }) {
-    const rootRef = ref(null);
-    const main = ref(null);
-    const wrap = ref(null);
-    const content = ref(null);
-    const trigger = useCustomEvent(rootRef, emit2);
-    const {
-      state: state2,
-      scrollTopNumber,
-      scrollLeftNumber
-    } = useScrollViewState(props2);
-    const {
-      realScrollX,
-      realScrollY,
-      _scrollLeftChanged,
-      _scrollTopChanged
-    } = useScrollViewLoader(props2, state2, scrollTopNumber, scrollLeftNumber, trigger, rootRef, main, content, emit2);
-    const mainStyle = computed(() => {
-      let style = "";
-      realScrollX.value ? style += "overflow-x:auto;" : style += "overflow-x:hidden;";
-      realScrollY.value ? style += "overflow-y:auto;" : style += "overflow-y:hidden;";
-      return style;
-    });
-    const scrollBarClassName = computed(() => {
-      let className = "uni-scroll-view";
-      if (props2.showScrollbar === false) {
-        className += " uni-scroll-view-scrollbar-hidden";
-      }
-      return className;
-    });
-    expose({
-      // 自动化测试需要暴露main从而获取scrollLeft
-      $getMain() {
-        return main.value;
-      }
-    });
-    return () => {
-      const {
-        refresherEnabled,
-        refresherBackground,
-        refresherDefaultStyle,
-        refresherThreshold
-      } = props2;
-      const {
-        refresherHeight,
-        refreshState
-      } = state2;
-      return createVNode("uni-scroll-view", {
-        "ref": rootRef
-      }, [createVNode("div", {
-        "ref": wrap,
-        "class": "uni-scroll-view"
-      }, [createVNode("div", {
-        "ref": main,
-        "style": mainStyle.value,
-        "class": scrollBarClassName.value
-      }, [refresherEnabled ? createVNode(Refresher, {
-        "refreshState": refreshState,
-        "refresherHeight": refresherHeight,
-        "refresherThreshold": refresherThreshold,
-        "refresherDefaultStyle": refresherDefaultStyle,
-        "refresherBackground": refresherBackground
-      }, {
-        default: () => [refresherDefaultStyle == "none" ? slots.refresher && slots.refresher() : null]
-      }, 8, ["refreshState", "refresherHeight", "refresherThreshold", "refresherDefaultStyle", "refresherBackground"]) : null, createVNode("div", {
-        "ref": content,
-        "class": "uni-scroll-view-content"
-      }, [slots.default && slots.default()], 512)], 6)], 512)], 512);
-    };
-  }
-});
+const emits$1 = [
+  "scroll",
+  "scrollend",
+  "scrolltoupper",
+  "scrolltolower",
+  "refresherrefresh",
+  "refresherrestore",
+  "refresherpulling",
+  "refresherabort",
+  "update:refresherTriggered"
+];
+function useScrollView(props2, { emit: emit2, expose }) {
+  const rootRef = ref(null);
+  const main = ref(null);
+  const wrap = ref(null);
+  const content = ref(null);
+  const trigger = useCustomEvent(rootRef, emit2);
+  const { state: state2, scrollTopNumber, scrollLeftNumber } = useScrollViewState(props2);
+  const { realScrollX, realScrollY, _scrollLeftChanged, _scrollTopChanged } = useScrollViewLoader(
+    props2,
+    state2,
+    scrollTopNumber,
+    scrollLeftNumber,
+    trigger,
+    rootRef,
+    main,
+    content,
+    emit2
+  );
+  const mainStyle = computed(() => {
+    let style = "";
+    realScrollX.value ? style += "overflow-x:auto;" : style += "overflow-x:hidden;";
+    realScrollY.value ? style += "overflow-y:auto;" : style += "overflow-y:hidden;";
+    return style;
+  });
+  const scrollBarClassName = computed(() => {
+    let className = "uni-scroll-view";
+    if (props2.showScrollbar === false) {
+      className += " uni-scroll-view-scrollbar-hidden";
+    }
+    return className;
+  });
+  expose({
+    // 自动化测试需要暴露main从而获取scrollLeft
+    $getMain() {
+      return main.value;
+    }
+  });
+  return {
+    rootRef,
+    main,
+    wrap,
+    content,
+    state: state2,
+    mainStyle,
+    scrollBarClassName,
+    _scrollLeftChanged,
+    _scrollTopChanged
+  };
+}
 function useScrollViewState(props2) {
   const scrollTopNumber = computed(() => {
     return Number(props2.scrollTop) || 0;
@@ -14952,6 +15318,17 @@ function useScrollViewLoader(props2, state2, scrollTopNumber, scrollLeftNumber, 
     }
     state2.lastScrollTop = target.scrollTop;
     state2.lastScrollLeft = target.scrollLeft;
+  }
+  function _handleScrollEnd($event) {
+    const target = $event.target;
+    trigger("scrollend", $event, {
+      scrollLeft: target.scrollLeft,
+      scrollTop: target.scrollTop,
+      scrollHeight: target.scrollHeight,
+      scrollWidth: target.scrollWidth,
+      deltaX: state2.lastScrollLeft - target.scrollLeft,
+      deltaY: state2.lastScrollTop - target.scrollTop
+    });
   }
   function _scrollTopChanged(val) {
     if (realScrollY.value) {
@@ -15170,15 +15547,21 @@ function useScrollViewLoader(props2, state2, scrollTopNumber, scrollLeftNumber, 
         y: props2.refresherThreshold
       };
     };
-    main.value.addEventListener("touchstart", __handleTouchStart, passiveOptions);
+    main.value.addEventListener(
+      "touchstart",
+      __handleTouchStart,
+      passiveOptions
+    );
     main.value.addEventListener("touchmove", __handleTouchMove, passive(false));
     main.value.addEventListener("scroll", __handleScroll, passive(false));
     main.value.addEventListener("touchend", __handleTouchEnd, passiveOptions);
+    const removeScrollendListener = onScrollend(main.value, _handleScrollEnd);
     onBeforeUnmount(() => {
       main.value.removeEventListener("touchstart", __handleTouchStart);
       main.value.removeEventListener("touchmove", __handleTouchMove);
       main.value.removeEventListener("scroll", __handleScroll);
       main.value.removeEventListener("touchend", __handleTouchEnd);
+      removeScrollendListener();
     });
   });
   onActivated(() => {
@@ -15191,16 +15574,22 @@ function useScrollViewLoader(props2, state2, scrollTopNumber, scrollLeftNumber, 
   watch(scrollLeftNumber, (val) => {
     _scrollLeftChanged(val);
   });
-  watch(() => props2.scrollIntoView, (val) => {
-    _scrollIntoViewChanged(val);
-  });
-  watch(() => props2.refresherTriggered, (val) => {
-    if (val === true) {
-      _setRefreshState("refreshing");
-    } else if (val === false) {
-      _setRefreshState("restore");
+  watch(
+    () => props2.scrollIntoView,
+    (val) => {
+      _scrollIntoViewChanged(val);
     }
-  });
+  );
+  watch(
+    () => props2.refresherTriggered,
+    (val) => {
+      if (val === true) {
+        _setRefreshState("refreshing");
+      } else if (val === false) {
+        _setRefreshState("restore");
+      }
+    }
+  );
   return {
     realScrollX,
     realScrollY,
@@ -15208,13 +15597,70 @@ function useScrollViewLoader(props2, state2, scrollTopNumber, scrollLeftNumber, 
     _scrollLeftChanged
   };
 }
+const ScrollView = /* @__PURE__ */ defineBuiltInComponent({
+  name: "ScrollView",
+  compatConfig: {
+    MODE: 3
+  },
+  props: props$k,
+  emits: emits$1,
+  setup(props2, context) {
+    const {
+      rootRef,
+      main,
+      wrap,
+      content,
+      state: state2,
+      mainStyle,
+      scrollBarClassName,
+      _scrollLeftChanged,
+      _scrollTopChanged
+    } = useScrollView(props2, context);
+    const {
+      slots
+    } = context;
+    return () => {
+      const {
+        refresherEnabled,
+        refresherBackground,
+        refresherDefaultStyle,
+        refresherThreshold
+      } = props2;
+      const {
+        refresherHeight,
+        refreshState
+      } = state2;
+      return createVNode("uni-scroll-view", {
+        "ref": rootRef
+      }, [createVNode("div", {
+        "ref": wrap,
+        "class": "uni-scroll-view"
+      }, [createVNode("div", {
+        "ref": main,
+        "style": mainStyle.value,
+        "class": scrollBarClassName.value
+      }, [refresherEnabled ? createVNode(Refresher, {
+        "refreshState": refreshState,
+        "refresherHeight": refresherHeight,
+        "refresherThreshold": refresherThreshold,
+        "refresherDefaultStyle": refresherDefaultStyle,
+        "refresherBackground": refresherBackground
+      }, {
+        default: () => [refresherDefaultStyle == "none" ? slots.refresher && slots.refresher() : null]
+      }, 8, ["refreshState", "refresherHeight", "refresherThreshold", "refresherDefaultStyle", "refresherBackground"]) : null, createVNode("div", {
+        "ref": content,
+        "class": "uni-scroll-view-content"
+      }, [slots.default && slots.default()], 512)], 6)], 512)], 512);
+    };
+  }
+});
 function createBackgroundColorStyle(color) {
   return color ? { backgroundColor: color } : void 0;
 }
 function withBackgroundColor(style, color) {
   return color ? Object.assign(style, { backgroundColor: color }) : style;
 }
-const props$l = {
+const props$j = {
   name: {
     type: String,
     default: ""
@@ -15265,7 +15711,7 @@ const props$l = {
 };
 const index$k = /* @__PURE__ */ defineBuiltInComponent({
   name: "Slider",
-  props: props$l,
+  props: props$j,
   emits: ["changing", "change"],
   setup(props2, {
     emit: emit2
@@ -15444,7 +15890,7 @@ function lerp(min, max, t2) {
   t2 = Math.min(1, Math.max(0, t2));
   return min * (1 - t2) + max * t2;
 }
-const props$k = {
+const props$i = {
   indicatorDots: {
     type: [Boolean, String],
     default: false
@@ -15945,7 +16391,7 @@ function useLayout(props2, state2, swiperContexts, slideFrameRef, emit2, trigger
 }
 const Swiper = /* @__PURE__ */ defineBuiltInComponent({
   name: "Swiper",
-  props: props$k,
+  props: props$i,
   emits: ["change", "transition", "animationfinish", "update:current", "update:currentItemId"],
   setup(props2, {
     slots,
@@ -16169,7 +16615,7 @@ const useSwiperNavigation = (rootRef, props2, state2, onSwiperDotClick, swiperCo
   }
   return createNavigationTsx;
 };
-const props$j = {
+const props$h = {
   itemId: {
     type: String,
     default: ""
@@ -16177,7 +16623,7 @@ const props$j = {
 };
 const SwiperItem = /* @__PURE__ */ defineBuiltInComponent({
   name: "SwiperItem",
-  props: props$j,
+  props: props$h,
   setup(props2, {
     slots
   }) {
@@ -16226,7 +16672,7 @@ const SwiperItem = /* @__PURE__ */ defineBuiltInComponent({
     };
   }
 });
-const props$i = {
+const props$g = {
   name: {
     type: String,
     default: ""
@@ -16254,7 +16700,7 @@ const props$i = {
 };
 const index$j = /* @__PURE__ */ defineBuiltInComponent({
   name: "Switch",
-  props: props$i,
+  props: props$g,
   emits: ["change"],
   setup(props2, {
     emit: emit2
@@ -16430,51 +16876,48 @@ const index$i = /* @__PURE__ */ defineBuiltInComponent({
     };
   }
 });
-const props$h = /* @__PURE__ */ extend({}, props$r, {
-  placeholderClass: {
-    type: String,
-    default: "input-placeholder"
-  },
-  autoHeight: {
-    type: [Boolean, String],
-    default: false
-  },
-  confirmType: {
-    type: String,
-    default: "return",
-    validator(val) {
-      return ConfirmTypes.concat("return").includes(val);
+const webSelectionProps = fieldSelectionProps;
+const props$f = /* @__PURE__ */ extend(
+  {},
+  props$p,
+  {
+    placeholderClass: {
+      type: String,
+      default: "input-placeholder"
+    },
+    autoHeight: {
+      type: [Boolean, String],
+      default: false
+    },
+    confirmType: {
+      type: String,
+      default: "return",
+      validator(val) {
+        return ConfirmTypes.concat("return").includes(val);
+      }
     }
-  }
-});
+  },
+  webSelectionProps
+);
 let fixMargin = false;
 const ConfirmTypes = ["done", "go", "next", "search", "send"];
 function setFixMargin() {
   const DARK_TEST_STRING = "(prefers-color-scheme: dark)";
   fixMargin = String(navigator.platform).indexOf("iP") === 0 && String(navigator.vendor).indexOf("Apple") === 0 && window.matchMedia(DARK_TEST_STRING).media !== DARK_TEST_STRING;
 }
-const index$h = /* @__PURE__ */ defineBuiltInComponent({
-  name: "Textarea",
-  props: props$h,
-  emits: ["confirm", "change", "linechange", ...emit],
-  setup(props2, {
-    emit: emit2,
-    expose
-  }) {
-    const rootRef = ref(null);
-    const wrapperRef = ref(null);
-    const {
-      fieldRef,
-      state: state2,
-      scopedAttrsState,
-      fixDisabledColor,
-      trigger
-    } = useField(props2, rootRef, emit2);
-    const valueCompute = computed(() => state2.value.split(LINEFEED));
-    const isDone = computed(() => ConfirmTypes.includes(props2.confirmType));
-    const heightRef = ref(0);
-    const lineRef = ref(null);
-    watch(() => heightRef.value, (height) => {
+const emits = ["confirm", "change", "linechange", ...emit];
+function useTextarea(props2, { emit: emit2, expose }) {
+  const rootRef = ref(null);
+  const wrapperRef = ref(null);
+  const { fieldRef, state: state2, scopedAttrsState, fixDisabledColor, trigger } = useField(props2, rootRef, emit2);
+  const selectionRef = useFieldSelection(props2, fieldRef);
+  const valueCompute = computed(() => state2.value.split(LINEFEED));
+  const isDone = computed(() => ConfirmTypes.includes(props2.confirmType));
+  const heightRef = ref(0);
+  const lineRef = ref(null);
+  watch(
+    () => heightRef.value,
+    (height) => {
       const el = rootRef.value;
       const lineEl = lineRef.value;
       const wrapper2 = wrapperRef.value;
@@ -16491,47 +16934,82 @@ const index$h = /* @__PURE__ */ defineBuiltInComponent({
       if (props2.autoHeight) {
         wrapper2.style.height = height + "px";
       }
+    }
+  );
+  function onResize2({ height }) {
+    heightRef.value = height;
+  }
+  function onChange2(event) {
+  }
+  function confirm(event) {
+    trigger("confirm", event, {
+      value: state2.value
     });
-    function onResize2({
-      height
-    }) {
-      heightRef.value = height;
+  }
+  function onKeyDownEnter(event) {
+    if (event.key !== "Enter") {
+      return;
     }
-    function onChange2(event) {
+    if (isDone.value) {
+      event.preventDefault();
     }
-    function confirm(event) {
-      trigger("confirm", event, {
-        value: state2.value
-      });
+  }
+  function onKeyUpEnter(event) {
+    if (event.key !== "Enter") {
+      return;
     }
-    function onKeyDownEnter(event) {
-      if (event.key !== "Enter") {
-        return;
-      }
-      if (isDone.value) {
-        event.preventDefault();
-      }
+    if (isDone.value) {
+      confirm(event);
+      const textarea = event.target;
+      !props2.confirmHold && textarea.blur();
     }
-    function onKeyUpEnter(event) {
-      if (event.key !== "Enter") {
-        return;
-      }
-      if (isDone.value) {
-        confirm(event);
-        const textarea = event.target;
-        !props2.confirmHold && textarea.blur();
-      }
+  }
+  {
+    setFixMargin();
+  }
+  expose({
+    $triggerInput: (detail) => {
+      emit2("update:modelValue", detail.value);
+      emit2("update:value", detail.value);
+      state2.value = detail.value;
     }
-    {
-      setFixMargin();
-    }
-    expose({
-      $triggerInput: (detail) => {
-        emit2("update:modelValue", detail.value);
-        emit2("update:value", detail.value);
-        state2.value = detail.value;
-      }
-    });
+  });
+  return {
+    rootRef,
+    wrapperRef,
+    fieldRef,
+    state: state2,
+    scopedAttrsState,
+    selectionRef,
+    fixDisabledColor,
+    valueCompute,
+    lineRef,
+    onResize: onResize2,
+    onChange: onChange2,
+    onKeyDownEnter,
+    onKeyUpEnter
+  };
+}
+const index$h = /* @__PURE__ */ defineBuiltInComponent({
+  name: "Textarea",
+  props: props$f,
+  emits,
+  setup(props2, context) {
+    const {
+      rootRef,
+      wrapperRef,
+      fieldRef,
+      state: state2,
+      scopedAttrsState,
+      selectionRef,
+      fixDisabledColor,
+      valueCompute,
+      lineRef,
+      onResize: onResize2,
+      onChange: onChange2,
+      onKeyDownEnter,
+      onKeyUpEnter
+    } = useTextarea(props2, context);
     return () => {
       let textareaNode = props2.disabled && fixDisabledColor ? createVNode("textarea", {
         "key": "disabled-textarea",
@@ -16542,6 +17020,7 @@ const index$h = /* @__PURE__ */ defineBuiltInComponent({
         "maxlength": state2.maxlength,
         "class": {
           "uni-textarea-textarea": true,
+          "uni-field-selection": !!props2.selectionClass,
           "uni-textarea-textarea-fix-margin": fixMargin
         },
         "style": {
@@ -16562,6 +17041,7 @@ const index$h = /* @__PURE__ */ defineBuiltInComponent({
         "inputmode": props2.inputmode,
         "class": {
           "uni-textarea-textarea": true,
+          "uni-field-selection": !!props2.selectionClass,
           "uni-textarea-textarea-fix-margin": fixMargin
         },
         "style": {
@@ -16581,7 +17061,13 @@ const index$h = /* @__PURE__ */ defineBuiltInComponent({
       }, [createVNode("div", {
         "ref": wrapperRef,
         "class": "uni-textarea-wrapper"
-      }, [withDirectives(createVNode("div", mergeProps(scopedAttrsState.attrs, {
+      }, [props2.selectionClass && createVNode("div", mergeProps({
+        "ref": selectionRef
+      }, scopedAttrsState.attrs, {
+        "class": ["uni-field-selection-probe", props2.selectionClass],
+        "aria-hidden": "true",
+        "style": fieldSelectionProbeStyle
+      }), null, 16), withDirectives(createVNode("div", mergeProps(scopedAttrsState.attrs, {
         "style": props2.placeholderStyle,
         "class": ["uni-textarea-placeholder", props2.placeholderClass]
       }), [props2.placeholder], 16), [[vShow, !state2.value.length]]), createVNode("div", {
@@ -16980,12 +17466,12 @@ function warnHandler(msg, instance2, trace) {
   }
   console.warn(...warnArgs);
 }
-const _hoisted_1$3 = { class: "uni-async-loading" };
-const _hoisted_2$3 = /* @__PURE__ */ createElementVNode("i", { class: "uni-loading" }, null, -1);
-const _hoisted_3$3 = [
-  _hoisted_2$3
+const _hoisted_1$1 = { class: "uni-async-loading" };
+const _hoisted_2$1 = /* @__PURE__ */ createElementVNode("i", { class: "uni-loading" }, null, -1);
+const _hoisted_3$1 = [
+  _hoisted_2$1
 ];
-const _sfc_main$5 = /* @__PURE__ */ defineComponent({
+const _sfc_main$2 = /* @__PURE__ */ defineComponent({
   ...{
     name: "AsyncLoading",
     __reserved: true,
@@ -16994,11 +17480,11 @@ const _sfc_main$5 = /* @__PURE__ */ defineComponent({
   __name: "asyncLoading",
   setup(__props) {
     return (_ctx, _cache) => {
-      return openBlock(), createElementBlock("div", _hoisted_1$3, _hoisted_3$3);
+      return openBlock(), createElementBlock("div", _hoisted_1$1, _hoisted_3$1);
     };
   }
 });
-const _sfc_main$4 = /* @__PURE__ */ defineComponent({
+const _sfc_main$1 = /* @__PURE__ */ defineComponent({
   ...{
     name: "AsyncError",
     __reserved: true,
@@ -17034,11 +17520,11 @@ function initApp(vm) {
     }
   });
   const app = appVm.$.appContext.app;
-  if (!app.component(_sfc_main$5.name)) {
-    app.component(_sfc_main$5.name, _sfc_main$5);
+  if (!app.component(_sfc_main$2.name)) {
+    app.component(_sfc_main$2.name, _sfc_main$2);
   }
-  if (!app.component(_sfc_main$4.name)) {
-    app.component(_sfc_main$4.name, _sfc_main$4);
+  if (!app.component(_sfc_main$1.name)) {
+    app.component(_sfc_main$1.name, _sfc_main$1);
   }
   initAppVm(appVm);
   defineGlobalData(appVm);
@@ -17108,7 +17594,9 @@ function setupPage(comp, path) {
       getPage$BasePage(instance2.proxy).options = query;
       instance2.proxy.options = query;
       const pageMeta = usePageMeta();
-      updateCurPageCssVar(pageMeta);
+      {
+        updateCurPageCssVar(pageMeta);
+      }
       instance2.onReachBottom = reactive([]);
       instance2.onPageScroll = reactive([]);
       watch(
@@ -17907,7 +18395,7 @@ function useProgressing(videoState, gestureState, controlsState, autoHideEnd, au
   });
   return progressing;
 }
-const props$g = {
+const videoProps = {
   id: {
     type: String,
     default: ""
@@ -17995,86 +18483,92 @@ const props$g = {
     default: true
   }
 };
-const index$d = /* @__PURE__ */ defineBuiltInComponent({
-  name: "Video",
-  props: props$g,
-  emits: ["fullscreenchange", "progress", "loadedmetadata", "waiting", "error", "play", "pause", "ended", "timeupdate"],
-  setup(props2, {
-    emit: emit2,
-    attrs: attrs2,
-    slots
-  }) {
-    const rootRef = ref(null);
-    const containerRef = ref(null);
-    const trigger = useCustomEvent(rootRef, emit2);
-    const {
-      state: userActionState
-    } = useUserAction();
-    const {
-      $attrs: videoAttrs
-    } = useAttrs({
-      excludeListeners: true
-    });
-    initI18nVideoMsgsOnce();
-    const {
-      videoRef,
-      state: videoState,
+const videoEmits = ["fullscreenchange", "progress", "loadedmetadata", "waiting", "error", "play", "pause", "ended", "timeupdate"];
+function useVideoComponent(props2, {
+  emit: emit2,
+  attrs: attrs2,
+  slots
+}) {
+  const rootRef = ref(null);
+  const containerRef = ref(null);
+  const trigger = useCustomEvent(rootRef, emit2);
+  const {
+    state: userActionState
+  } = useUserAction();
+  const {
+    $attrs: videoAttrs
+  } = useAttrs({
+    excludeListeners: true
+  });
+  initI18nVideoMsgsOnce();
+  const {
+    videoRef,
+    state: videoState,
+    play,
+    pause,
+    stop,
+    seek,
+    playbackRate,
+    toggle,
+    onDurationChange,
+    onLoadedMetadata,
+    onProgress,
+    onWaiting,
+    onVideoError,
+    onPlay,
+    onPause,
+    onEnded,
+    onTimeUpdate
+  } = useVideo(props2, attrs2, trigger);
+  const {
+    state: danmuState,
+    danmuRef,
+    updateDanmu,
+    toggleDanmu,
+    sendDanmu
+  } = useDanmu(props2, videoState);
+  const {
+    state: fullscreenState,
+    onFullscreenChange,
+    emitFullscreenChange,
+    toggleFullscreen,
+    requestFullScreen,
+    exitFullScreen
+  } = useFullscreen(trigger, containerRef, videoRef, userActionState, rootRef);
+  const {
+    state: gestureState,
+    onTouchstart,
+    onTouchend,
+    onTouchmove
+  } = useGesture(props2, videoState, videoRef, fullscreenState);
+  const {
+    state: controlsState,
+    progressRef,
+    ballRef,
+    clickProgress,
+    toggleControls,
+    autoHideEnd,
+    autoHideStart
+  } = useControls(props2, videoState, seek, (currentTimeNew) => {
+    gestureState.currentTimeNew = currentTimeNew;
+  });
+  useContext(play, pause, stop, seek, sendDanmu, playbackRate, requestFullScreen, exitFullScreen);
+  const progressing = useProgressing(videoState, gestureState, controlsState);
+  return {
+    rootRef,
+    toggleControls,
+    methods: {
       play,
       pause,
       stop,
       seek,
+      sendDanmu,
       playbackRate,
-      toggle,
-      onDurationChange,
-      onLoadedMetadata,
-      onProgress,
-      onWaiting,
-      onVideoError,
-      onPlay,
-      onPause,
-      onEnded,
-      onTimeUpdate
-    } = useVideo(props2, attrs2, trigger);
-    const {
-      state: danmuState,
-      danmuRef,
-      updateDanmu,
-      toggleDanmu,
-      sendDanmu
-    } = useDanmu(props2, videoState);
-    const {
-      state: fullscreenState,
-      onFullscreenChange,
-      emitFullscreenChange,
-      toggleFullscreen,
       requestFullScreen,
       exitFullScreen
-    } = useFullscreen(trigger, containerRef, videoRef, userActionState, rootRef);
-    const {
-      state: gestureState,
-      onTouchstart,
-      onTouchend,
-      onTouchmove
-    } = useGesture(props2, videoState, videoRef, fullscreenState);
-    const {
-      state: controlsState,
-      progressRef,
-      ballRef,
-      clickProgress,
-      toggleControls,
-      autoHideEnd,
-      autoHideStart
-    } = useControls(props2, videoState, seek, (currentTimeNew) => {
-      gestureState.currentTimeNew = currentTimeNew;
-    });
-    useContext(play, pause, stop, seek, sendDanmu, playbackRate, requestFullScreen, exitFullScreen);
-    const progressing = useProgressing(videoState, gestureState, controlsState);
-    return () => {
-      return createVNode("uni-video", {
-        "ref": rootRef,
-        "id": props2.id,
-        "onClick": toggleControls
-      }, [createVNode("div", {
+    },
+    render: () => {
+      return createVNode("div", {
         "ref": containerRef,
         "class": "uni-video-container",
         "onTouchstart": onTouchstart,
@@ -18219,8 +18713,26 @@ const index$d = /* @__PURE__ */ defineBuiltInComponent({
         "class": "uni-video-toast-title-current-time"
       }, [formatTime(gestureState.currentTimeNew)]), " / ", formatTime(videoState.currentDuration)])], 2), createVNode("div", {
         "class": "uni-video-slots"
-      }, [slots.default && slots.default()])], 40, ["onTouchstart", "onTouchend", "onTouchmove", "onFullscreenchange", "onWebkitfullscreenchange"])], 8, ["id", "onClick"]);
-    };
+      }, [slots.default && slots.default()])], 40, ["onTouchstart", "onTouchend", "onTouchmove", "onFullscreenchange", "onWebkitfullscreenchange"]);
+    }
+  };
+}
+const index$d = /* @__PURE__ */ defineBuiltInComponent({
+  name: "Video",
+  props: videoProps,
+  emits: videoEmits,
+  setup(props2, context) {
+    const {
+      rootRef,
+      toggleControls,
+      methods,
+      render
+    } = useVideoComponent(props2, context);
+    return () => createVNode("uni-video", {
+      "ref": rootRef,
+      "id": props2.id,
+      "onClick": toggleControls
+    }, [render()], 8, ["id", "onClick"]);
   }
 });
 const onWebInvokeAppService = ({ name, arg }) => {
@@ -18247,7 +18759,7 @@ const onWebInvokeAppService = ({ name, arg }) => {
   }
 };
 const Invoke = /* @__PURE__ */ once(() => UniServiceJSBridge.on(ON_WEB_INVOKE_APP_SERVICE, onWebInvokeAppService));
-const props$f = {
+const props$e = {
   src: {
     type: String,
     default: ""
@@ -18260,7 +18772,7 @@ const props$f = {
 const index$c = /* @__PURE__ */ defineBuiltInComponent({
   inheritAttrs: false,
   name: "WebView",
-  props: props$f,
+  props: props$e,
   emits: ["load"],
   setup(props2, {
     emit: emit2
@@ -18753,7 +19265,7 @@ function translateCoordinateSystem(type, coords, skip) {
     )
   );
 }
-const props$e = {
+const props$d = {
   id: {
     type: [Number, String],
     default: ""
@@ -18839,7 +19351,7 @@ function useMarkerLabelStyle(id2) {
 }
 const MapMarker = /* @__PURE__ */ defineSystemComponent({
   name: "MapMarker",
-  props: props$e,
+  props: props$d,
   setup(props2) {
     const id2 = String(!isNaN(Number(props2.id)) ? props2.id : "");
     const onMapReady = inject("onMapReady");
@@ -19216,7 +19728,7 @@ function hexToRgba(hex) {
     a: (`0x100${sa}` - 65536) / 255
   };
 }
-const props$d = {
+const props$c = {
   points: {
     type: Array,
     require: true
@@ -19262,7 +19774,7 @@ const props$d = {
 };
 const MapPolyline = /* @__PURE__ */ defineSystemComponent({
   name: "MapPolyline",
-  props: props$d,
+  props: props$c,
   setup(props2) {
     const onMapReady = inject("onMapReady");
     let polyline;
@@ -19351,7 +19863,7 @@ const MapPolyline = /* @__PURE__ */ defineSystemComponent({
     };
   }
 });
-const props$c = {
+const props$b = {
   latitude: {
     type: [Number, String],
     require: true
@@ -19383,7 +19895,7 @@ const props$c = {
 };
 const MapCircle = /* @__PURE__ */ defineSystemComponent({
   name: "MapCircle",
-  props: props$c,
+  props: props$b,
   setup(props2) {
     const onMapReady = inject("onMapReady");
     let circle;
@@ -19459,7 +19971,7 @@ const MapCircle = /* @__PURE__ */ defineSystemComponent({
     };
   }
 });
-const props$b = {
+const props$a = {
   id: {
     type: [Number, String],
     default: ""
@@ -19483,7 +19995,7 @@ const props$b = {
 };
 const MapControl = /* @__PURE__ */ defineSystemComponent({
   name: "MapControl",
-  props: props$b,
+  props: props$a,
   setup(props2) {
     const imgPath = computed(() => getRealPath(props2.iconPath));
     const positionStyle = computed(() => {
@@ -20679,7 +21191,7 @@ function usePreventScroll() {
   onMounted(() => preventScroll(true));
   onUnmounted(() => preventScroll(false));
 }
-const props$a = {
+const props$9 = {
   src: {
     type: String,
     default: ""
@@ -20687,7 +21199,7 @@ const props$a = {
 };
 const ImageView = /* @__PURE__ */ defineSystemComponent({
   name: "ImageView",
-  props: props$a,
+  props: props$9,
   setup(props2) {
     const state2 = reactive({
       direction: "none"
@@ -20777,7 +21289,7 @@ const ImageView = /* @__PURE__ */ defineSystemComponent({
 function _isSlot$2(s) {
   return typeof s === "function" || Object.prototype.toString.call(s) === "[object Object]" && !isVNode(s);
 }
-const props$9 = {
+const props$8 = {
   urls: {
     type: Array,
     default() {
@@ -20796,7 +21308,7 @@ function getIndex(props2) {
 }
 const ImagePreview = /* @__PURE__ */ defineSystemComponent({
   name: "ImagePreview",
-  props: props$9,
+  props: props$8,
   emits: ["close"],
   setup(props2, {
     emit: emit2
@@ -21885,7 +22397,7 @@ const getLocation = /* @__PURE__ */ defineAsyncApi(
   GetLocationOptions
 );
 const ICON_PATH_NAV = "M28 17c-6.49396875 0-12.13721875 2.57040625-15 6.34840625V5.4105l6.29859375 6.29859375c0.387875 0.387875 1.02259375 0.387875 1.4105 0 0.387875-0.387875 0.387875-1.02259375 0-1.4105L12.77853125 2.36803125a0.9978125 0.9978125 0 0 0-0.0694375-0.077125c-0.1944375-0.1944375-0.45090625-0.291375-0.70721875-0.290875l-0.00184375-0.0000625-0.00184375 0.0000625c-0.2563125-0.0005-0.51278125 0.09640625-0.70721875 0.290875a0.9978125 0.9978125 0 0 0-0.0694375 0.077125l-7.930625 7.9305625c-0.387875 0.387875-0.387875 1.02259375 0 1.4105 0.387875 0.387875 1.02259375 0.387875 1.4105 0L11 5.4105V29c0 0.55 0.45 1 1 1s1-0.45 1-1c0-5.52284375 6.71571875-10 15-10 0.55228125 0 1-0.44771875 1-1 0-0.55228125-0.44771875-1-1-1z";
-const props$8 = {
+const props$7 = {
   latitude: {
     type: Number
   },
@@ -21942,7 +22454,7 @@ function useState$2(props2) {
 }
 const LocationView = /* @__PURE__ */ defineSystemComponent({
   name: "LocationView",
-  props: props$8,
+  props: props$7,
   emits: ["close"],
   setup(props2, {
     emit: emit2
@@ -22019,7 +22531,7 @@ const LocationView = /* @__PURE__ */ defineSystemComponent({
       }, [createSvgIconVNode(ICON_PATH_NAV, "#ffffff", 26)], 8, ["onClick"])]), createVNode("div", {
         "class": "nav-btn-back",
         "onClick": back
-      }, [createSvgIconVNode(ICON_PATH_BACK, "#ffffff", 26)], 8, ["onClick"])]);
+      }, [createSvgIconVNode(ICON_PATH_BACK, "#ffffff", 26, true)], 8, ["onClick"])]);
     };
   }
 });
@@ -22049,7 +22561,7 @@ const openLocation = /* @__PURE__ */ defineAsyncApi(
 function _isSlot$1(s) {
   return typeof s === "function" || Object.prototype.toString.call(s) === "[object Object]" && !isVNode(s);
 }
-const props$7 = {
+const props$6 = {
   latitude: {
     type: Number
   },
@@ -22216,7 +22728,7 @@ function useList(state2) {
 }
 const LoctaionPicker = /* @__PURE__ */ defineSystemComponent({
   name: "LoctaionPicker",
-  props: props$7,
+  props: props$6,
   emits: ["close"],
   setup(props2, {
     emit: emit2
@@ -22534,7 +23046,7 @@ const ModalTheme = {
   }
 };
 const setCancelColor = (theme, cancelColor) => cancelColor.value = ModalTheme[theme].cancelColor;
-const props$6 = {
+const props$5 = {
   title: {
     type: String,
     default: ""
@@ -22577,7 +23089,7 @@ const props$6 = {
   }
 };
 const modal = /* @__PURE__ */ defineComponent({
-  props: props$6,
+  props: props$5,
   setup(props2, {
     emit: emit2
   }) {
@@ -22707,7 +23219,29 @@ const showModal = /* @__PURE__ */ defineAsyncApi(
   ShowModalProtocol,
   ShowModalOptions
 );
-const props$5 = {
+const ToastIconClassName$1 = "uni-toast__icon";
+function createToastIcon$1(icon) {
+  switch (icon) {
+    case "success":
+      return createVNode(createSvgIconVNode(ICON_PATH_SUCCESS_NO_CIRCLE, "#fff", 36), {
+        class: ToastIconClassName$1
+      });
+    case "error":
+      return createVNode(createSvgIconVNode(ICON_PATH_WARN, "#fff", 36), {
+        class: ToastIconClassName$1
+      });
+    case "loading":
+      return createVNode("i", {
+        "class": [ToastIconClassName$1, "uni-loading"]
+      }, null, 2);
+    default:
+      return null;
+  }
+}
+const ToastTransition = Transition;
+const defineToast = defineComponent;
+const createToastIcon = createToastIcon$1;
+const props$4 = {
   title: {
     type: String,
     default: ""
@@ -22738,74 +23272,40 @@ const props$5 = {
   }
 };
 const ToastIconClassName = "uni-toast__icon";
-const Toast = /* @__PURE__ */ defineComponent({
+const Toast = /* @__PURE__ */ defineToast({
   name: "Toast",
-  props: props$5,
+  props: props$4,
   setup(props2) {
     initI18nShowToastMsgsOnce();
     initI18nShowLoadingMsgsOnce();
-    const {
-      Icon
-    } = useToastIcon(props2);
+    const Icon = computed(() => createToastIcon(props2.icon));
     const visible = usePopup(props2, {});
     return () => {
-      const {
-        mask,
-        duration,
-        title,
-        image: image2,
-        position
-      } = props2;
-      const positionClass = position ? `uni-toast--${position}` : "";
-      const simpleToast = !!position || !image2 && !Icon.value;
-      return createVNode(Transition, {
+      return createVNode(ToastTransition, {
         "name": "uni-fade"
       }, {
         default: () => [withDirectives(createVNode("uni-toast", {
-          "data-duration": duration
-        }, [mask && !position ? createVNode("div", {
+          "data-duration": props2.duration
+        }, [props2.mask && !props2.position ? createVNode("div", {
           "class": "uni-mask",
           "style": "background: transparent;",
           "onTouchmove": onEventPrevent
-        }, null, 40, ["onTouchmove"]) : "", simpleToast ? createVNode("div", {
-          "class": ["uni-sample-toast", positionClass]
+        }, null, 40, ["onTouchmove"]) : "", !!props2.position || !props2.image && !Icon.value ? createVNode("div", {
+          "class": ["uni-sample-toast", props2.position ? `uni-toast--${props2.position}` : ""]
         }, [createVNode("p", {
           "class": "uni-simple-toast__text"
-        }, [title])], 2) : createVNode("div", {
+        }, [props2.title])], 2) : createVNode("div", {
           "class": "uni-toast"
-        }, [image2 ? createVNode("img", {
-          "src": image2,
+        }, [props2.image ? createVNode("img", {
+          "src": props2.image,
           "class": ToastIconClassName
-        }, null, 10, ["src"]) : Icon.value, title ? createVNode("p", {
+        }, null, 10, ["src"]) : Icon.value, props2.title ? createVNode("p", {
           "class": "uni-toast__content"
-        }, [title]) : ""])], 8, ["data-duration"]), [[vShow, visible.value]])]
+        }, [props2.title]) : ""])], 8, ["data-duration"]), [[vShow, visible.value]])]
       });
     };
   }
 });
-function useToastIcon(props2) {
-  const Icon = computed(() => {
-    switch (props2.icon) {
-      case "success":
-        return createVNode(createSvgIconVNode(ICON_PATH_SUCCESS_NO_CIRCLE, "#fff", 36), {
-          class: ToastIconClassName
-        });
-      case "error":
-        return createVNode(createSvgIconVNode(ICON_PATH_WARN, "#fff", 36), {
-          class: ToastIconClassName
-        });
-      case "loading":
-        return createVNode("i", {
-          "class": [ToastIconClassName, "uni-loading"]
-        }, null, 2);
-      default:
-        return null;
-    }
-  });
-  return {
-    Icon
-  };
-}
 const pageToast = { type: "", token: 0 };
 const appToast = { type: "", token: 0 };
 const scope = /* @__PURE__ */ effectScope();
@@ -23073,7 +23573,7 @@ function setActionSheetTheme(theme, actionSheetTheme) {
     actionSheetTheme[key] = ACTION_SHEET_THEME[theme][key];
   });
 }
-const props$4 = {
+const props$3 = {
   title: {
     type: String,
     default: ""
@@ -23099,7 +23599,7 @@ const props$4 = {
 };
 const actionSheet = /* @__PURE__ */ defineComponent({
   name: "ActionSheet",
-  props: props$4,
+  props: props$3,
   emits: ["close"],
   setup(props2, {
     emit: emit2
@@ -24234,7 +24734,7 @@ const MapLocation = /* @__PURE__ */ defineSystemComponent({
     };
   }
 });
-const props$3 = {
+const props$2 = {
   // 边框虚线，腾讯地图支持，google 高德 地图不支持，默认值为[0, 0] 为实线，非 [0, 0] 为虚线，H5 端无法像微信小程序一样控制虚线的间隔像素大小
   dashArray: {
     type: Array,
@@ -24268,7 +24768,7 @@ const props$3 = {
 };
 const MapPolygon = /* @__PURE__ */ defineSystemComponent({
   name: "MapPolygon",
-  props: props$3,
+  props: props$2,
   setup(props2) {
     let polygonIns;
     const onMapReady = inject("onMapReady");
@@ -24356,12 +24856,12 @@ const MapPolygon = /* @__PURE__ */ defineSystemComponent({
       watch(props2, drawPolygon);
     });
     onUnmounted(() => {
-      polygonIns.setMap(null);
+      polygonIns == null ? void 0 : polygonIns.setMap(null);
     });
     return () => null;
   }
 });
-const props$2 = {
+const mapProps = {
   id: {
     type: String,
     default: ""
@@ -24452,7 +24952,11 @@ function getMapPosition(maps2, latitude, longitude) {
   } else if (getIsAMap()) {
     return getAMapPosition(maps2, latitude, longitude);
   } else {
-    return getGoogleOrQQMapPosition(maps2, latitude, longitude);
+    return getGoogleOrQQMapPosition(
+      maps2,
+      latitude,
+      longitude
+    );
   }
 }
 function getLat(latLng) {
@@ -24515,26 +25019,37 @@ function useMap(props2, rootRef, emit2) {
   function removeMapChidlContext(context) {
     delete contexts[context.id];
   }
-  watch([() => props2.latitude, () => props2.longitude], ([latitudeVlaue, longitudeVlaue]) => {
-    const latitude = Number(latitudeVlaue);
-    const longitude = Number(longitudeVlaue);
-    if (latitude !== state2.latitude || longitude !== state2.longitude) {
-      state2.latitude = latitude;
-      state2.longitude = longitude;
-      if (map) {
-        const centerPosition = getMapPosition(maps2, state2.latitude, state2.longitude);
-        map.setCenter(centerPosition);
+  watch(
+    [() => props2.latitude, () => props2.longitude],
+    ([latitudeVlaue, longitudeVlaue]) => {
+      const latitude = Number(latitudeVlaue);
+      const longitude = Number(longitudeVlaue);
+      if (latitude !== state2.latitude || longitude !== state2.longitude) {
+        state2.latitude = latitude;
+        state2.longitude = longitude;
+        if (map) {
+          const centerPosition = getMapPosition(
+            maps2,
+            state2.latitude,
+            state2.longitude
+          );
+          map.setCenter(centerPosition);
+        }
       }
     }
-  });
-  watch(() => props2.includePoints, (points) => {
-    state2.includePoints = getPoints(points);
-    if (isBoundsReady) {
-      updateBounds();
+  );
+  watch(
+    () => props2.includePoints,
+    (points) => {
+      state2.includePoints = getPoints(points);
+      if (isBoundsReady) {
+        updateBounds();
+      }
+    },
+    {
+      deep: true
     }
-  }, {
-    deep: true
-  });
+  );
   function emitBoundsReady() {
     isBoundsReady = true;
     onBoundsReadyCallbacks.forEach((callback) => callback());
@@ -24566,11 +25081,11 @@ function useMap(props2, rootRef, emit2) {
       ;
     else {
       const bounds = new maps2.LatLngBounds();
-      state2.includePoints.forEach(({
-        latitude,
-        longitude
-      }) => {
-        const latLng = new maps2.LatLng(latitude, longitude);
+      state2.includePoints.forEach(({ latitude, longitude }) => {
+        const latLng = new maps2.LatLng(
+          latitude,
+          longitude
+        );
         bounds.extend(latLng);
       });
       map.fitBounds(bounds);
@@ -24601,9 +25116,12 @@ function useMap(props2, rootRef, emit2) {
       map2.enableScrollWheelZoom();
       map2._printLog && map2._printLog("uniapp");
     }
-    watch(() => props2.scale, (scale) => {
-      map2.setZoom(Number(scale) || 16);
-    });
+    watch(
+      () => props2.scale,
+      (scale) => {
+        map2.setZoom(Number(scale) || 16);
+      }
+    );
     onBoundsReady(() => {
       if (state2.includePoints.length) {
         updateBounds();
@@ -24622,16 +25140,27 @@ function useMap(props2, rootRef, emit2) {
         });
       });
       map2.addEventListener("dragend", () => {
-        trigger("regionchange", {}, extend({
-          type: "end",
-          causedBy: "drag"
-        }, getMapInfo2()));
+        trigger(
+          "regionchange",
+          {},
+          extend(
+            {
+              type: "end",
+              causedBy: "drag"
+            },
+            getMapInfo2()
+          )
+        );
       });
     } else {
-      const boundsChangedEvent = event.addListener(map2, "bounds_changed", () => {
-        boundsChangedEvent.remove();
-        emitBoundsReady();
-      });
+      const boundsChangedEvent = event.addListener(
+        map2,
+        "bounds_changed",
+        () => {
+          boundsChangedEvent.remove();
+          emitBoundsReady();
+        }
+      );
       event.addListener(map2, "complete", () => {
         emitBoundsReady();
       });
@@ -24646,17 +25175,31 @@ function useMap(props2, rootRef, emit2) {
         });
       });
       event.addListener(map2, "dragend", () => {
-        trigger("regionchange", {}, extend({
-          type: "end",
-          causedBy: "drag"
-        }, getMapInfo2()));
+        trigger(
+          "regionchange",
+          {},
+          extend(
+            {
+              type: "end",
+              causedBy: "drag"
+            },
+            getMapInfo2()
+          )
+        );
       });
       const zoomChangedCallback = () => {
         emit2("update:scale", map2.getZoom());
-        trigger("regionchange", {}, extend({
-          type: "end",
-          causedBy: "scale"
-        }, getMapInfo2()));
+        trigger(
+          "regionchange",
+          {},
+          extend(
+            {
+              type: "end",
+              causedBy: "scale"
+            },
+            getMapInfo2()
+          )
+        );
       };
       event.addListener(map2, "zoom_changed", zoomChangedCallback);
       event.addListener(map2, "zoomend", zoomChangedCallback);
@@ -24672,96 +25215,104 @@ function useMap(props2, rootRef, emit2) {
   }
   try {
     const id2 = useContextInfo();
-    useSubscribe((type, data = {}) => {
-      switch (type) {
-        case "getCenterLocation":
-          onMapReady(() => {
-            const center = map.getCenter();
-            callOptions(data, {
-              latitude: getLat(center),
-              longitude: getLng(center),
-              errMsg: `${type}:ok`
-            });
-          });
-          break;
-        case "moveToLocation":
-          {
-            let latitude = Number(data.latitude);
-            let longitude = Number(data.longitude);
-            if (!latitude || !longitude) {
-              const context = contexts[CONTEXT_ID];
-              if (context) {
-                latitude = context.state.latitude;
-                longitude = context.state.longitude;
-              }
-            }
-            if (latitude && longitude) {
-              state2.latitude = latitude;
-              state2.longitude = longitude;
-              if (map) {
-                const centerPosition = getMapPosition(maps2, latitude, longitude);
-                map.setCenter(centerPosition);
-              }
-              onMapReady(() => {
-                callOptions(data, `${type}:ok`);
+    useSubscribe(
+      (type, data = {}) => {
+        switch (type) {
+          case "getCenterLocation":
+            onMapReady(() => {
+              const center = map.getCenter();
+              callOptions(data, {
+                latitude: getLat(center),
+                longitude: getLng(center),
+                errMsg: `${type}:ok`
               });
-            } else {
-              callOptions(data, `${type}:fail`);
-            }
-          }
-          break;
-        case "translateMarker":
-          onMapReady(() => {
-            const context = contexts[data.markerId];
-            if (context) {
-              try {
-                context.translate(data);
-              } catch (error) {
-                callOptions(data, `${type}:fail ${error.message}`);
+            });
+            break;
+          case "moveToLocation":
+            {
+              let latitude = Number(data.latitude);
+              let longitude = Number(data.longitude);
+              if (!latitude || !longitude) {
+                const context = contexts[CONTEXT_ID];
+                if (context) {
+                  latitude = context.state.latitude;
+                  longitude = context.state.longitude;
+                }
               }
-              callOptions(data, `${type}:ok`);
-            } else {
-              callOptions(data, `${type}:fail not found`);
+              if (latitude && longitude) {
+                state2.latitude = latitude;
+                state2.longitude = longitude;
+                if (map) {
+                  const centerPosition = getMapPosition(
+                    maps2,
+                    latitude,
+                    longitude
+                  );
+                  map.setCenter(centerPosition);
+                }
+                onMapReady(() => {
+                  callOptions(data, `${type}:ok`);
+                });
+              } else {
+                callOptions(data, `${type}:fail`);
+              }
             }
-          });
-          break;
-        case "includePoints":
-          state2.includePoints = getPoints(data.includePoints);
-          if (isBoundsReady || getIsAMap()) {
-            updateBounds();
-          }
-          onBoundsReady(() => {
-            callOptions(data, `${type}:ok`);
-          });
-          break;
-        case "getRegion":
-          onBoundsReady(() => {
-            const latLngBounds = map.getBounds();
-            const southwest = latLngBounds.getSouthWest();
-            const northeast = latLngBounds.getNorthEast();
-            callOptions(data, {
-              southwest: {
-                latitude: getLat(southwest),
-                longitude: getLng(southwest)
-              },
-              northeast: {
-                latitude: getLat(northeast),
-                longitude: getLng(northeast)
-              },
-              errMsg: `${type}:ok`
+            break;
+          case "translateMarker":
+            onMapReady(() => {
+              const context = contexts[data.markerId];
+              if (context) {
+                try {
+                  context.translate(data);
+                } catch (error) {
+                  callOptions(data, `${type}:fail ${error.message}`);
+                }
+                callOptions(data, `${type}:ok`);
+              } else {
+                callOptions(data, `${type}:fail not found`);
+              }
             });
-          });
-          break;
-        case "getScale":
-          onMapReady(() => {
-            callOptions(data, {
-              scale: map.getZoom(),
-              errMsg: `${type}:ok`
+            break;
+          case "includePoints":
+            state2.includePoints = getPoints(data.includePoints);
+            if (isBoundsReady || getIsAMap()) {
+              updateBounds();
+            }
+            onBoundsReady(() => {
+              callOptions(data, `${type}:ok`);
             });
-          });
-          break;
-      }
-    }, id2, true);
+            break;
+          case "getRegion":
+            onBoundsReady(() => {
+              const latLngBounds = map.getBounds();
+              const southwest = latLngBounds.getSouthWest();
+              const northeast = latLngBounds.getNorthEast();
+              callOptions(data, {
+                southwest: {
+                  latitude: getLat(southwest),
+                  longitude: getLng(southwest)
+                },
+                northeast: {
+                  latitude: getLat(northeast),
+                  longitude: getLng(northeast)
+                },
+                errMsg: `${type}:ok`
+              });
+            });
+            break;
+          case "getScale":
+            onMapReady(() => {
+              callOptions(data, {
+                scale: map.getZoom(),
+                errMsg: `${type}:ok`
+              });
+            });
+            break;
+        }
+      },
+      id2,
+      true
+    );
   } catch (error) {
   }
   onMounted(() => {
@@ -24781,10 +25332,23 @@ function useMap(props2, rootRef, emit2) {
     trigger
   };
 }
+const mapEmits = [
+  "markertap",
+  "labeltap",
+  "callouttap",
+  "controltap",
+  "regionchange",
+  "tap",
+  "click",
+  "updated",
+  "update:scale",
+  "update:latitude",
+  "update:longitude"
+];
 const Map$1 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Map",
-  props: props$2,
-  emits: ["markertap", "labeltap", "callouttap", "controltap", "regionchange", "tap", "click", "updated", "update:scale", "update:latitude", "update:longitude"],
+  props: mapProps,
+  emits: mapEmits,
   setup(props2, {
     emit: emit2,
     slots
@@ -25678,10 +26242,10 @@ function usePickerForm(_resetFormData, _getFormData) {
 }
 const _AdConfig = class _AdConfig {
   constructor() {
-    __publicField(this, "_adConfig", null);
-    __publicField(this, "_isLoading", false);
-    __publicField(this, "_callbacks", []);
-    __publicField(this, "_configLast", 0);
+    this._adConfig = null;
+    this._isLoading = false;
+    this._callbacks = [];
+    this._configLast = 0;
   }
   static get instance() {
     if (!_AdConfig._instance) {
@@ -25730,10 +26294,7 @@ const _AdConfig = class _AdConfig {
   }
   _doCallback(adpid, success, fail) {
     _AdConfig.IS++;
-    var {
-      a: a2,
-      b
-    } = this._adConfig;
+    var { a: a2, b } = this._adConfig;
     const adData = a2[adpid];
     if (adData) {
       success(b, Array.isArray(adData) ? adData : [adData]);
@@ -25764,19 +26325,12 @@ const _AdConfig = class _AdConfig {
           this._adConfig = data;
           this._configLast = Date.now();
           this._setConfig(data);
-          this._callbacks.forEach(({
-            adpid: adpid2,
-            success,
-            fail
-          }) => {
+          this._callbacks.forEach(({ adpid: adpid2, success, fail }) => {
             this._doCallback(adpid2, success, fail);
           });
         } else {
           this._callbacks.forEach((i) => {
-            i.fail({
-              errCode: rd.ret,
-              errMsg: rd.msg
-            });
+            i.fail({ errCode: rd.ret, errMsg: rd.msg });
           });
         }
         this._callbacks = [];
@@ -25803,26 +26357,23 @@ const _AdConfig = class _AdConfig {
     if (!navigator.cookieEnabled || !window.localStorage) {
       return null;
     }
-    localStorage.setItem(_AdConfig.KEY, JSON.stringify({
-      last: Date.now(),
-      data
-    }));
+    localStorage.setItem(
+      _AdConfig.KEY,
+      JSON.stringify({
+        last: Date.now(),
+        data
+      })
+    );
   }
 };
-__publicField(_AdConfig, "IC", 0);
-__publicField(_AdConfig, "IS", 0);
-// 生产环境地址
-// private static readonly URL: string = 'https://hac1.dcloud.net.cn/ah5'
-// 生产环境地址v2
-__publicField(_AdConfig, "URL", "https://hac1.dcloud.net.cn/ah5v2");
-// 测试环境地址
-// private static readonly URL: string = 'http://t-ac1.dcloud.net.cn/ah5'
-// private static readonly URL: string = 'http://t-ac1.dcloud.net.cn/ah5v2'
-__publicField(_AdConfig, "KEY", "uni_app_ad_config");
-__publicField(_AdConfig, "CACHE_TIME", 1e3 * 60 * 10);
-__publicField(_AdConfig, "ERROR_INVALID_ADPID", {
+_AdConfig.IC = 0;
+_AdConfig.IS = 0;
+_AdConfig.URL = "https://hac1.dcloud.net.cn/ah5v2";
+_AdConfig.KEY = "uni_app_ad_config";
+_AdConfig.CACHE_TIME = 1e3 * 60 * 10;
+_AdConfig.ERROR_INVALID_ADPID = {
   "-5002": "invalid adpid"
-});
+};
 let AdConfig = _AdConfig;
 const _AdReport = class _AdReport {
   static get instance() {
@@ -25841,10 +26392,12 @@ const _AdReport = class _AdReport {
     this._setConfig(this._guid);
   }
   get(data) {
-    this._process(Object.assign(data, {
-      d: location.hostname,
-      i: this._guid
-    }));
+    this._process(
+      Object.assign(data, {
+        d: location.hostname,
+        i: this._guid
+      })
+    );
   }
   _process(data) {
     uni.request({
@@ -25879,14 +26432,17 @@ const _AdReport = class _AdReport {
     if (!navigator.cookieEnabled || !window.localStorage) {
       return null;
     }
-    localStorage.setItem(_AdReport.KEY, JSON.stringify({
-      last: Date.now(),
-      guid
-    }));
+    localStorage.setItem(
+      _AdReport.KEY,
+      JSON.stringify({
+        last: Date.now(),
+        guid
+      })
+    );
   }
 };
-__publicField(_AdReport, "URL", "https://has1.dcloud.net.cn/ahl");
-__publicField(_AdReport, "KEY", "uni_app_ad_guid");
+_AdReport.URL = "https://has1.dcloud.net.cn/ahl";
+_AdReport.KEY = "uni_app_ad_guid";
 let AdReport = _AdReport;
 class AdScript {
   static get instance() {
@@ -25934,18 +26490,14 @@ class AdScript {
     }
     ads.onload = () => {
       this._cache[provider] = 1;
-      this._callback[provider].forEach(({
-        success
-      }) => {
+      this._callback[provider].forEach(({ success }) => {
         success();
       });
       this._callback[provider].length = 0;
     };
     ads.onerror = (err) => {
       this._cache[provider] = void 0;
-      this._callback[provider].forEach(({
-        fail
-      }) => {
+      this._callback[provider].forEach(({ fail }) => {
         fail(err);
       });
       this._callback[provider].length = 0;
@@ -25961,12 +26513,12 @@ const AD_PROVIDER = {
 };
 class AdRender {
   constructor(props2, trigger, rootRef, options) {
-    __publicField(this, "_pi", 0);
-    __publicField(this, "_pl", []);
-    __publicField(this, "_b", {});
-    __publicField(this, "_checkTimerCount", 0);
-    __publicField(this, "_currentChannel", null);
-    __publicField(this, "_tuiaData", null);
+    this._pi = 0;
+    this._pl = [];
+    this._b = {};
+    this._checkTimerCount = 0;
+    this._currentChannel = null;
+    this._tuiaData = null;
     this._checkTimer = null;
     this._adpid = props2.adpid;
     this._adpidWidescreen = props2.adpidWidescreen;
@@ -25989,13 +26541,17 @@ class AdRender {
   load(adpid) {
     this._currentAdpid = adpid || (this.isWidescreen ? this._adpidWidescreen : this._adpid);
     this._reset();
-    AdConfig.instance.get(this._currentAdpid, (b, a2) => {
-      this._b = b;
-      this._pl = a2;
-      this._renderAd();
-    }, (err) => {
-      this._trigger("error", {}, err);
-    });
+    AdConfig.instance.get(
+      this._currentAdpid,
+      (b, a2) => {
+        this._b = b;
+        this._pl = a2;
+        this._renderAd();
+      },
+      (err) => {
+        this._trigger("error", {}, err);
+      }
+    );
   }
   dispose() {
     this._clearCheckTimer();
@@ -26024,27 +26580,29 @@ class AdRender {
     this._createView(id2);
     if (providerId === AD_PROVIDER.GDT) {
       window.TencentGDT = window.TencentGDT || [];
-      AdScript.instance.load({
-        provider: providerId,
-        script
-      }, () => {
-        this._renderGdt(id2, data);
-      }, (err) => {
-        this._trigger("error", {}, err);
-        this._renderNext();
-      });
+      AdScript.instance.load(
+        { provider: providerId, script },
+        () => {
+          this._renderGdt(id2, data);
+        },
+        (err) => {
+          this._trigger("error", {}, err);
+          this._renderNext();
+        }
+      );
       return;
     }
     if (providerId === AD_PROVIDER.TUIA) {
-      AdScript.instance.load({
-        provider: providerId,
-        script
-      }, () => {
-        this._renderTuiaMaterial(id2, data);
-      }, (err) => {
-        this._trigger("error", {}, err);
-        this._renderNext();
-      });
+      AdScript.instance.load(
+        { provider: providerId, script },
+        () => {
+          this._renderTuiaMaterial(id2, data);
+        },
+        (err) => {
+          this._trigger("error", {}, err);
+          this._renderNext();
+        }
+      );
       return;
     }
     this._renderNext();
@@ -26071,9 +26629,11 @@ class AdRender {
           window.TencentGDT.NATIVE.renderAd(res[0], id2);
           this._trigger("load", {}, {});
         } else {
-          this._trigger("error", {}, res || {
-            errMsg: "No advertisement"
-          });
+          this._trigger(
+            "error",
+            {},
+            res || { errMsg: "No advertisement" }
+          );
           this._renderNext();
         }
       }
@@ -26083,9 +26643,7 @@ class AdRender {
   _renderTuiaMaterial(id2, data) {
     const adView = document.getElementById(id2);
     if (!adView) {
-      this._trigger("error", {}, {
-        errMsg: "Invalid ad container"
-      });
+      this._trigger("error", {}, { errMsg: "Invalid ad container" });
       this._renderNext();
       return;
     }
@@ -26097,6 +26655,9 @@ class AdRender {
       this._trigger("load", {}, {});
       return;
     }
+    this._renderTuiaDefaultMaterial(adView, data);
+  }
+  _renderTuiaDefaultMaterial(adView, data) {
     this._setCustomTuiaVisible(false);
     const materialSrc = this._getRandomTuiaMaterial(data == null ? void 0 : data.imgs, data == null ? void 0 : data.img);
     if (!materialSrc) {
@@ -26109,9 +26670,7 @@ class AdRender {
     const img = document.createElement("img");
     img.src = materialSrc;
     img.onerror = () => {
-      this._trigger("error", {}, {
-        errMsg: "Tuia material load fail"
-      });
+      this._trigger("error", {}, { errMsg: "Tuia material load fail" });
       this._renderNext();
     };
     img.alt = "ad";
@@ -26145,9 +26704,7 @@ class AdRender {
     this._setCustomTuiaVisible(false);
     const tuia = window.TuiaSDKLite;
     if (!tuia || typeof tuia.execute !== "function") {
-      this._trigger("error", {}, {
-        errMsg: "Invalid TuiaSDKLite"
-      });
+      this._trigger("error", {}, { errMsg: "Invalid TuiaSDKLite" });
       this._renderNext();
       return;
     }
@@ -26161,9 +26718,11 @@ class AdRender {
         this._trigger("load", {}, res || {});
       },
       fail: (err) => {
-        this._trigger("error", {}, err || {
-          errMsg: "TuiaSDKLite execute fail"
-        });
+        this._trigger(
+          "error",
+          {},
+          err || { errMsg: "TuiaSDKLite execute fail" }
+        );
         this._renderNext();
       }
     });
@@ -26176,9 +26735,7 @@ class AdRender {
     this._rootRef.value.append(adView);
     const scriptPath = provider.s || provider.script;
     if (!scriptPath || typeof scriptPath !== "string") {
-      this._trigger("error", {}, {
-        errMsg: "Invalid provider script"
-      });
+      this._trigger("error", {}, { errMsg: "Invalid provider script" });
       this._renderNext();
       return;
     }
@@ -26266,62 +26823,78 @@ class AdRender {
   }
 }
 const DEFAULT_WIDESCREEN_WIDTH = 750;
+const adProps = {
+  adpid: {
+    type: String,
+    default: ""
+  },
+  adpidWidescreen: {
+    type: String,
+    default: ""
+  },
+  widescreenWidth: {
+    type: Number,
+    default: DEFAULT_WIDESCREEN_WIDTH
+  }
+};
+function useAd(props2, emit2, hasCustomTuiaMaterial) {
+  const rootRef = ref(null);
+  const customTuiaVisible = ref(
+    false
+  );
+  const { $excludeAttrs, $listeners } = useAttrs({
+    excludeListeners: true
+  });
+  const trigger = useCustomEvent(rootRef, emit2);
+  const ad = new AdRender(props2, trigger, rootRef, {
+    hasCustomTuiaMaterial,
+    setCustomTuiaVisible: (visible, onRendered) => {
+      customTuiaVisible.value = visible;
+    }
+  });
+  watch(
+    () => props2.adpid,
+    (val) => {
+      ad.load(val);
+    }
+  );
+  watch(
+    () => props2.adpidWidescreen,
+    (val) => {
+      ad.load(val);
+    }
+  );
+  onMounted(() => {
+    const compilerVersion = typeof __uniConfig !== "undefined" ? __uniConfig.compilerVersion ?? "" : "";
+    ad.load(null);
+    AdReport.instance.get({
+      h: compilerVersion,
+      a: props2.adpid,
+      at: -3,
+      ic: AdConfig.IC,
+      is: AdConfig.IS
+    });
+  });
+  onBeforeUnmount(() => {
+    ad.dispose();
+  });
+  return { rootRef, customTuiaVisible, $excludeAttrs, $listeners, ad };
+}
 const index$6 = /* @__PURE__ */ defineBuiltInComponent({
   inheritAttrs: false,
   name: "Ad",
-  props: {
-    adpid: {
-      type: String,
-      default: ""
-    },
-    adpidWidescreen: {
-      type: String,
-      default: ""
-    },
-    widescreenWidth: {
-      type: Number,
-      default: DEFAULT_WIDESCREEN_WIDTH
-    }
-  },
+  props: adProps,
   setup(props2, {
     emit: emit2,
     slots
   }) {
-    const rootRef = ref(null);
-    const customTuiaVisible = ref(false);
     const {
+      rootRef,
+      customTuiaVisible,
       $excludeAttrs,
-      $listeners
-    } = useAttrs({
-      excludeListeners: true
-    });
-    const trigger = useCustomEvent(rootRef, emit2);
-    const ad = new AdRender(props2, trigger, rootRef, {
-      hasCustomTuiaMaterial: () => Boolean(slots.default && slots.default().length),
-      setCustomTuiaVisible: (visible) => {
-        customTuiaVisible.value = visible;
-      }
-    });
-    watch(() => props2.adpid, (val) => {
-      ad.load(val);
-    });
-    watch(() => props2.adpidWidescreen, (val) => {
-      ad.load(val);
-    });
-    onMounted(() => {
-      const compilerVersion = typeof __uniConfig !== "undefined" ? __uniConfig.compilerVersion ?? "" : "";
-      ad.load(null);
-      AdReport.instance.get({
-        h: compilerVersion,
-        a: props2.adpid,
-        at: -3,
-        ic: AdConfig.IC,
-        is: AdConfig.IS
-      });
-    });
-    onBeforeUnmount(() => {
-      ad.dispose();
-    });
+      $listeners,
+      ad
+    } = useAd(props2, emit2, () => Boolean(slots.default && slots.default().length));
     return () => {
       const {
         adpid,
@@ -26359,33 +26932,25 @@ const UniServiceJSBridge$1 = /* @__PURE__ */ extend(ServiceJSBridge, {
     UniViewJSBridge.subscribeHandler(event, args, pageId);
   }
 });
-const _hoisted_1$2 = ["onClick"];
-const _hoisted_2$2 = ["src"];
-const _hoisted_3$2 = ["src"];
 const UNI_TABBAR_ICON_FONT = "UniTabbarIconFont";
-const DEFAULT_BG_COLOR = "#f7f7fa";
-const BLUR_EFFECT_COLOR_DARK = "rgb(0, 0, 0, 0.8)";
-const BLUR_EFFECT_COLOR_LIGHT = "rgb(250, 250, 250, 0.8)";
-const _sfc_main$3 = /* @__PURE__ */ defineComponent({
-  ...{
-    name: "TabBar",
-    __reserved: true,
-    compatConfig: { MODE: 3 }
-  },
-  __name: "tabBar",
-  setup(__props) {
-    const hasMidButton = __UNI_FEATURE_TABBAR_MIDBUTTON__;
-    const _middleButton = {
-      width: "50px",
-      height: "50px",
-      iconWidth: "24px"
-    };
+const _middleButton = {
+  width: "50px",
+  height: "50px",
+  iconWidth: "24px"
+};
+const TabBar = /* @__PURE__ */ defineSystemComponent({
+  name: "TabBar",
+  setup() {
     const visibleList = ref([]);
     const tabBar = useTabBar();
     useVisibleList(tabBar, visibleList);
     useTabBarCssVar(tabBar);
     const onSwitchTab = useSwitchTab(useRoute(), tabBar, visibleList);
-    const { style, borderStyle, placeholderStyle } = useTabBarStyle(tabBar);
+    const {
+      style,
+      borderStyle,
+      placeholderStyle
+    } = useTabBarStyle(tabBar);
     onMounted(() => {
       if (tabBar.iconfontSrc) {
         loadFontFace({
@@ -26394,273 +26959,281 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
         });
       }
     });
-    function useTabBarCssVar(tabBar2) {
-      watch(
-        () => tabBar2.shown,
-        (value) => {
-          updatePageCssVar({
-            "--window-bottom": normalizeWindowBottom(
-              value ? parseInt(tabBar2.height) : 0
-            )
-          });
-        }
-      );
-    }
-    function useVisibleList(tabBar2, visibleList2) {
-      const internalMidButton = ref(
-        extend({ type: "midButton" }, tabBar2.midButton)
-      );
-      function setVisibleList() {
-        let tempList = [];
-        tempList = tabBar2.list.filter((item) => item.visible !== false);
-        if (hasMidButton && tabBar2.midButton) {
-          internalMidButton.value = extend(
-            {},
-            _middleButton,
-            internalMidButton.value,
-            tabBar2.midButton
-          );
-          tempList = tempList.filter((item) => !isMidButton(item));
-          if (tempList.length % 2 === 0) {
-            tempList.splice(
-              Math.floor(tempList.length / 2),
-              0,
-              internalMidButton.value
-            );
-          }
-        }
-        visibleList2.value = tempList;
-      }
-      watchEffect(setVisibleList);
-    }
-    function useSwitchTab(route, tabBar2, visibleList2) {
-      watchEffect(() => {
-        const meta = route.meta;
-        if (meta.isTabBar) {
-          const pagePath = meta.route;
-          const index2 = visibleList2.value.findIndex(
-            (item) => item.pagePath === pagePath
-          );
-          tabBar2.selectedIndex = index2;
-        }
-      });
-      return (tabBarItem, index2) => {
-        const { type } = tabBarItem;
-        if (hasMidButton && type === "midButton") {
-          return UniServiceJSBridge.invokeOnCallback(
-            API_ON_TAB_BAR_MID_BUTTON_TAP
-          );
-        }
-        const { pagePath, text: text2 } = tabBarItem;
-        let url = addLeadingSlash(pagePath);
-        if (url === __uniRoutes[0].alias) {
-          url = "/";
-        }
-        if (route.path !== url) {
-          uni.switchTab({ from: "tabBar", url, tabBarText: text2 });
-        } else {
-          invokeHook("onTabItemTap", {
-            index: index2,
-            text: text2,
-            pagePath
-          });
-        }
-      };
-    }
-    const BLUR_EFFECT_COLORS = {
-      dark: BLUR_EFFECT_COLOR_DARK,
-      light: BLUR_EFFECT_COLOR_LIGHT,
-      extralight: BLUR_EFFECT_COLOR_LIGHT
-    };
-    const BORDER_COLORS = {
-      white: "rgba(255, 255, 255, 0.33)",
-      black: "rgba(0, 0, 0, 0.33)"
-    };
-    function useTabBarStyle(tabBar2) {
-      const style2 = computed(() => {
-        let backgroundColor = tabBar2.backgroundColor;
-        const blurEffect = tabBar2.blurEffect;
-        if (!backgroundColor) {
-          if (cssBackdropFilter && blurEffect && blurEffect !== "none") {
-            backgroundColor = BLUR_EFFECT_COLORS[blurEffect];
-          }
-        }
-        return {
-          backgroundColor: backgroundColor || DEFAULT_BG_COLOR,
-          backdropFilter: blurEffect !== "none" ? "blur(10px)" : blurEffect
-        };
-      });
-      const borderStyle2 = computed(() => {
-        const { borderStyle: borderStyle3, borderColor } = tabBar2;
-        if (borderColor && isString(borderColor)) {
-          return {
-            backgroundColor: borderColor
-          };
-        }
-        return {
-          backgroundColor: BORDER_COLORS[borderStyle3] || BORDER_COLORS["black"]
-        };
-      });
-      const placeholderStyle2 = computed(() => {
-        return {
-          height: tabBar2.height
-        };
-      });
-      return {
-        style: style2,
-        borderStyle: borderStyle2,
-        placeholderStyle: placeholderStyle2
-      };
-    }
-    function isMidButton(item) {
-      return item.type === "midButton";
-    }
-    function isRenderedMidButton(item) {
-      return hasMidButton && isMidButton(item);
-    }
-    function getMidButton(item) {
-      return item;
-    }
-    function getItemStyle(item) {
-      if (!isRenderedMidButton(item)) {
-        return;
-      }
-      return {
-        flex: "0 0 " + item.width,
-        position: "relative"
-      };
-    }
-    function getMidButtonStyle(item) {
-      const { width, height, backgroundImage } = getMidButton(item);
-      return {
-        width,
-        height,
-        backgroundImage: backgroundImage ? "url('" + getRealPath(backgroundImage) + "')" : "none"
-      };
-    }
-    function isSelected(index2) {
-      return tabBar.selectedIndex === index2;
-    }
-    function getTextColor(index2) {
-      return isSelected(index2) ? tabBar.selectedColor : tabBar.color;
-    }
-    function getIconPath(item, index2) {
-      return (isSelected(index2) ? item.selectedIconPath || item.iconPath : item.iconPath) || "";
-    }
-    function getIconfontText(item, index2) {
-      if (!item.iconfont) {
-        return;
-      }
-      return isSelected(index2) ? item.iconfont.selectedText || item.iconfont.text : item.iconfont.text;
-    }
-    function getIconfontColor(item, index2) {
-      if (!item.iconfont) {
-        return;
-      }
-      return isSelected(index2) ? item.iconfont.selectedColor || item.iconfont.color : item.iconfont.color;
-    }
-    function getIconClass(item) {
-      return "uni-tabbar__icon" + (item.text ? " uni-tabbar__icon__diff" : "");
-    }
-    function getIconStyle() {
-      return { width: tabBar.iconWidth, height: tabBar.iconWidth };
-    }
-    function getIconfontStyle(item, index2) {
-      var _a;
-      return {
-        fontSize: ((_a = item.iconfont) == null ? void 0 : _a.fontSize) || tabBar.iconWidth,
-        color: getIconfontColor(item, index2) || BLUR_EFFECT_COLOR_DARK
-      };
-    }
-    function getLabelStyle(item, index2) {
-      return {
-        color: getTextColor(index2),
-        fontSize: tabBar.fontSize,
-        lineHeight: !item.iconPath ? 1.8 : "normal",
-        marginTop: !item.iconPath ? "inherit" : tabBar.spacing
-      };
-    }
-    return (_ctx, _cache) => {
-      return openBlock(), createElementBlock("uni-tabbar", {
-        class: normalizeClass("uni-tabbar-" + unref(tabBar).position)
-      }, [
-        createElementVNode("div", {
-          class: "uni-tabbar",
-          style: normalizeStyle(unref(style))
-        }, [
-          createElementVNode("div", {
-            class: "uni-tabbar-border",
-            style: normalizeStyle(unref(borderStyle))
-          }, null, 4),
-          (openBlock(true), createElementBlock(Fragment, null, renderList(visibleList.value, (item, index2) => {
-            return openBlock(), createElementBlock("div", {
-              key: isRenderedMidButton(item) ? "midButton" : index2,
-              class: "uni-tabbar__item",
-              style: normalizeStyle(getItemStyle(item)),
-              onClick: ($event) => unref(onSwitchTab)(item, index2)
-            }, [
-              isRenderedMidButton(item) ? (openBlock(), createElementBlock("div", {
-                key: 0,
-                class: "uni-tabbar__mid",
-                style: normalizeStyle(getMidButtonStyle(item))
-              }, [
-                getIconPath(item, index2) ? (openBlock(), createElementBlock("img", {
-                  key: 0,
-                  style: normalizeStyle({
-                    width: getMidButton(item).iconWidth,
-                    height: getMidButton(item).iconWidth
-                  }),
-                  src: unref(getRealPath)(getIconPath(item, index2))
-                }, null, 12, _hoisted_2$2)) : createCommentVNode("", true)
-              ], 4)) : createCommentVNode("", true),
-              createElementVNode("div", {
-                class: "uni-tabbar__bd",
-                style: normalizeStyle({ height: unref(tabBar).height })
-              }, [
-                getIconfontText(item, index2) ? (openBlock(), createElementBlock("div", {
-                  key: 0,
-                  class: normalizeClass(getIconClass(item)),
-                  style: normalizeStyle(getIconStyle())
-                }, [
-                  item.type !== "midButton" ? (openBlock(), createElementBlock("div", {
-                    key: 0,
-                    class: "uni-tabbar__iconfont",
-                    style: normalizeStyle(getIconfontStyle(item, index2))
-                  }, toDisplayString(getIconfontText(item, index2)), 5)) : createCommentVNode("", true)
-                ], 6)) : getIconPath(item, index2) ? (openBlock(), createElementBlock("div", {
-                  key: 1,
-                  class: normalizeClass(getIconClass(item)),
-                  style: normalizeStyle(getIconStyle())
-                }, [
-                  item.type !== "midButton" ? (openBlock(), createElementBlock("img", {
-                    key: 0,
-                    src: unref(getRealPath)(getIconPath(item, index2))
-                  }, null, 8, _hoisted_3$2)) : createCommentVNode("", true)
-                ], 6)) : createCommentVNode("", true),
-                item.text ? (openBlock(), createElementBlock("div", {
-                  key: 2,
-                  class: "uni-tabbar__label",
-                  style: normalizeStyle(getLabelStyle(item, index2))
-                }, toDisplayString(item.text), 5)) : createCommentVNode("", true),
-                item.redDot ? (openBlock(), createElementBlock("div", {
-                  key: 3,
-                  class: normalizeClass([
-                    "uni-tabbar__reddot",
-                    item.badge ? "uni-tabbar__badge" : ""
-                  ])
-                }, toDisplayString(item.badge), 3)) : createCommentVNode("", true)
-              ], 4)
-            ], 12, _hoisted_1$2);
-          }), 128))
-        ], 4),
-        createElementVNode("div", {
-          class: "uni-placeholder",
-          style: normalizeStyle(unref(placeholderStyle))
-        }, null, 4)
-      ], 2);
+    return () => {
+      const tabBarItemsTsx = createTabBarItemsTsx(tabBar, onSwitchTab, visibleList);
+      return createVNode("uni-tabbar", {
+        "class": "uni-tabbar-" + tabBar.position
+      }, [createVNode("div", {
+        "class": "uni-tabbar",
+        "style": style.value
+      }, [createVNode("div", {
+        "class": "uni-tabbar-border",
+        "style": borderStyle.value
+      }, null, 4), tabBarItemsTsx], 4), createVNode("div", {
+        "class": "uni-placeholder",
+        "style": placeholderStyle.value
+      }, null, 4)], 2);
     };
   }
 });
+function useTabBarCssVar(tabBar) {
+  watch(() => tabBar.shown, (value) => {
+    updatePageCssVar({
+      "--window-bottom": normalizeWindowBottom(value ? parseInt(tabBar.height) : 0)
+    });
+  });
+}
+function useVisibleList(tabBar, visibleList) {
+  const internalMidButton = ref(extend({
+    type: "midButton"
+  }, tabBar.midButton));
+  function setVisibleList() {
+    let tempList = [];
+    tempList = tabBar.list.filter((item) => item.visible !== false);
+    if (__UNI_FEATURE_TABBAR_MIDBUTTON__ && tabBar.midButton) {
+      internalMidButton.value = extend({}, _middleButton, internalMidButton.value, tabBar.midButton);
+      tempList = tempList.filter((item) => !isMidButton(item));
+      if (tempList.length % 2 === 0) {
+        tempList.splice(Math.floor(tempList.length / 2), 0, internalMidButton.value);
+      }
+    }
+    visibleList.value = tempList;
+  }
+  watchEffect(setVisibleList);
+}
+function useSwitchTab(route, tabBar, visibleList) {
+  watchEffect(() => {
+    const meta = route.meta;
+    if (meta.isTabBar) {
+      const pagePath = meta.route;
+      const index2 = visibleList.value.findIndex((item) => item.pagePath === pagePath);
+      tabBar.selectedIndex = index2;
+    }
+  });
+  return (tabBarItem, index2) => {
+    const {
+      type
+    } = tabBarItem;
+    return () => {
+      if (__UNI_FEATURE_TABBAR_MIDBUTTON__ && type === "midButton") {
+        return UniServiceJSBridge.invokeOnCallback(API_ON_TAB_BAR_MID_BUTTON_TAP);
+      }
+      const {
+        pagePath,
+        text: text2
+      } = tabBarItem;
+      let url = addLeadingSlash(pagePath);
+      if (url === __uniRoutes[0].alias) {
+        url = "/";
+      }
+      if (route.path !== url) {
+        uni.switchTab({
+          from: "tabBar",
+          url,
+          tabBarText: text2
+        });
+      } else {
+        invokeHook("onTabItemTap", {
+          index: index2,
+          text: text2,
+          pagePath
+        });
+      }
+    };
+  };
+}
+const DEFAULT_BG_COLOR = "#f7f7fa";
+const BLUR_EFFECT_COLOR_DARK = "rgb(0, 0, 0, 0.8)";
+const BLUR_EFFECT_COLOR_LIGHT = "rgb(250, 250, 250, 0.8)";
+const BLUR_EFFECT_COLORS = {
+  dark: BLUR_EFFECT_COLOR_DARK,
+  light: BLUR_EFFECT_COLOR_LIGHT,
+  extralight: BLUR_EFFECT_COLOR_LIGHT
+};
+const BORDER_COLORS = {
+  white: "rgba(255, 255, 255, 0.33)",
+  black: "rgba(0, 0, 0, 0.33)"
+};
+function useTabBarStyle(tabBar) {
+  const style = computed(() => {
+    let backgroundColor = tabBar.backgroundColor;
+    const blurEffect = tabBar.blurEffect;
+    if (!backgroundColor) {
+      if (cssBackdropFilter && blurEffect && blurEffect !== "none") {
+        backgroundColor = BLUR_EFFECT_COLORS[blurEffect];
+      }
+    }
+    return {
+      backgroundColor: backgroundColor || DEFAULT_BG_COLOR,
+      backdropFilter: blurEffect !== "none" ? "blur(10px)" : blurEffect
+    };
+  });
+  const borderStyle = computed(() => {
+    const {
+      borderStyle: borderStyle2,
+      borderColor
+    } = tabBar;
+    if (borderColor && isString(borderColor)) {
+      return {
+        backgroundColor: borderColor
+      };
+    }
+    return {
+      backgroundColor: BORDER_COLORS[borderStyle2] || BORDER_COLORS["black"]
+    };
+  });
+  const placeholderStyle = computed(() => {
+    return {
+      height: tabBar.height
+    };
+  });
+  return {
+    style,
+    borderStyle,
+    placeholderStyle
+  };
+}
+function isMidButton(item) {
+  return item.type === "midButton";
+}
+function createTabBarItemsTsx(tabBar, onSwitchTab, visibleList) {
+  const {
+    selectedIndex,
+    selectedColor,
+    color
+  } = tabBar;
+  return visibleList.value.map((item, index2) => {
+    const selected = selectedIndex === index2;
+    const textColor = selected ? selectedColor : color;
+    const iconPath = (selected ? item.selectedIconPath || item.iconPath : item.iconPath) || "";
+    const iconfontText = item.iconfont ? selected ? item.iconfont.selectedText || item.iconfont.text : item.iconfont.text : void 0;
+    const iconfontColor = item.iconfont ? selected ? item.iconfont.selectedColor || item.iconfont.color : item.iconfont.color : void 0;
+    if (!__UNI_FEATURE_TABBAR_MIDBUTTON__) {
+      return createTabBarItemTsx(textColor, iconPath, iconfontText, iconfontColor, item, tabBar, index2, onSwitchTab);
+    }
+    return isMidButton(item) ? createTabBarMidButtonTsx(textColor, iconPath, iconfontText, iconfontColor, item, tabBar, index2, onSwitchTab) : createTabBarItemTsx(textColor, iconPath, iconfontText, iconfontColor, item, tabBar, index2, onSwitchTab);
+  });
+}
+function createTabBarItemTsx(color, iconPath, iconfontText, iconfontColor, tabBarItem, tabBar, index2, onSwitchTab) {
+  return createVNode("div", {
+    "key": index2,
+    "class": "uni-tabbar__item",
+    "onClick": onSwitchTab(tabBarItem, index2)
+  }, [createTabBarItemBdTsx(color, iconPath || "", iconfontText, iconfontColor, tabBarItem, tabBar)], 8, ["onClick"]);
+}
+function createTabBarItemBdTsx(color, iconPath, iconfontText, iconfontColor, tabBarItem, tabBar) {
+  const {
+    height
+  } = tabBar;
+  return createVNode("div", {
+    "class": "uni-tabbar__bd",
+    "style": {
+      height
+    }
+  }, [iconfontText ? createTabBarItemIconfontTsx(iconfontText, iconfontColor || BLUR_EFFECT_COLOR_DARK, tabBarItem, tabBar) : iconPath && createTabBarItemIconTsx(iconPath, tabBarItem, tabBar), tabBarItem.text && createTabBarItemTextTsx(color, tabBarItem, tabBar), tabBarItem.redDot && createTabBarItemRedDotTsx(tabBarItem.badge)], 4);
+}
+function createTabBarItemIconTsx(iconPath, tabBarItem, tabBar) {
+  const {
+    type,
+    text: text2
+  } = tabBarItem;
+  const {
+    iconWidth
+  } = tabBar;
+  const clazz = "uni-tabbar__icon" + (text2 ? " uni-tabbar__icon__diff" : "");
+  const style = {
+    width: iconWidth,
+    height: iconWidth
+  };
+  return createVNode("div", {
+    "class": clazz,
+    "style": style
+  }, [type !== "midButton" && createVNode("img", {
+    "src": getRealPath(iconPath)
+  }, null, 8, ["src"])], 6);
+}
+function createTabBarItemIconfontTsx(iconfontText, iconfontColor, tabBarItem, tabBar) {
+  var _a;
+  const {
+    type,
+    text: text2
+  } = tabBarItem;
+  const {
+    iconWidth
+  } = tabBar;
+  const clazz = "uni-tabbar__icon" + (text2 ? " uni-tabbar__icon__diff" : "");
+  const style = {
+    width: iconWidth,
+    height: iconWidth
+  };
+  const iconfontStyle = {
+    fontSize: ((_a = tabBarItem.iconfont) == null ? void 0 : _a.fontSize) || iconWidth,
+    color: iconfontColor
+  };
+  return createVNode("div", {
+    "class": clazz,
+    "style": style
+  }, [type !== "midButton" && createVNode("div", {
+    "class": "uni-tabbar__iconfont",
+    "style": iconfontStyle
+  }, [iconfontText], 4)], 6);
+}
+function createTabBarItemTextTsx(color, tabBarItem, tabBar) {
+  const {
+    iconPath,
+    text: text2
+  } = tabBarItem;
+  const {
+    fontSize,
+    spacing
+  } = tabBar;
+  const style = {
+    color,
+    fontSize,
+    lineHeight: !iconPath ? 1.8 : "normal",
+    marginTop: !iconPath ? "inherit" : spacing
+  };
+  return createVNode("div", {
+    "class": "uni-tabbar__label",
+    "style": style
+  }, [text2], 4);
+}
+function createTabBarItemRedDotTsx(badge) {
+  const clazz = "uni-tabbar__reddot" + (badge ? " uni-tabbar__badge" : "");
+  return createVNode("div", {
+    "class": clazz
+  }, [badge], 2);
+}
+function createTabBarMidButtonTsx(color, iconPath, iconfontText, iconfontColor, midButton, tabBar, index2, onSwitchTab) {
+  const {
+    width,
+    height,
+    backgroundImage,
+    iconWidth
+  } = midButton;
+  return createVNode("div", {
+    "key": "midButton",
+    "class": "uni-tabbar__item",
+    "style": {
+      flex: "0 0 " + width,
+      position: "relative"
+    },
+    "onClick": onSwitchTab(midButton, index2)
+  }, [createVNode("div", {
+    "class": "uni-tabbar__mid",
+    "style": {
+      width,
+      height,
+      backgroundImage: backgroundImage ? "url('" + getRealPath(backgroundImage) + "')" : "none"
+    }
+  }, [iconPath && createVNode("img", {
+    "style": {
+      width: iconWidth,
+      height: iconWidth
+    },
+    "src": getRealPath(iconPath)
+  }, null, 12, ["src"])], 4), createTabBarItemBdTsx(color, iconPath, iconfontText, iconfontColor, midButton, tabBar)], 12, ["onClick"]);
+}
 const DEFAULT_CSS_VAR_VALUE = "0px";
 const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
   name: "Layout",
@@ -26888,7 +27461,7 @@ function useShowTabBar(emit2) {
   return showTabBar2;
 }
 function createTabBarTsx(showTabBar2) {
-  return withDirectives(createVNode(_sfc_main$3, null, null, 512), [[vShow, showTabBar2.value]]);
+  return withDirectives(createVNode(TabBar, null, null, 512), [[vShow, showTabBar2.value]]);
 }
 function createPageVNode() {
   return createVNode(__uniRoutes[0].component);
@@ -27111,11 +27684,17 @@ function usePageHeadTransparent(headRef, {
     }
     if (alpha > 0.5 && A <= 0.5) {
       iconElemsPaths.forEach(function(iconElemPath) {
-        iconElemPath.setAttribute("fill", titleColor);
+        iconElemPath.setAttribute(
+          iconElemPath.getAttribute("fill") === "none" ? "stroke" : "fill",
+          titleColor
+        );
       });
     } else if (alpha <= 0.5 && A > 0.5) {
       iconElemsPaths.forEach(function(iconElemPath) {
-        iconElemPath.setAttribute("fill", "#fff");
+        iconElemPath.setAttribute(
+          iconElemPath.getAttribute("fill") === "none" ? "stroke" : "fill",
+          "#fff"
+        );
       });
     }
     A = alpha;
@@ -27132,75 +27711,20 @@ function usePageHeadTransparent(headRef, {
     });
   });
 }
-const _hoisted_1$1 = ["uni-page-head-type"];
-const _hoisted_2$1 = { class: "uni-page-head-hd" };
-const _hoisted_3$1 = {
-  width: "26",
-  height: "26",
-  viewBox: "0 0 32 32"
+const ICON_PATHS = {
+  none: "",
+  forward: "M11 7.844q-0.25-0.219-0.25-0.578t0.25-0.578q0.219-0.25 0.563-0.25t0.563 0.25l9.656 9.125q0.125 0.125 0.188 0.297t0.063 0.328q0 0.188-0.063 0.359t-0.188 0.297l-9.656 9.125q-0.219 0.25-0.563 0.25t-0.563-0.25q-0.25-0.219-0.25-0.578t0.25-0.609l9.063-8.594-9.063-8.594z",
+  back: ICON_PATH_BACK,
+  select: ICON_PATH_BACK,
+  share: "M26.563 24.844q0 0.125-0.109 0.234t-0.234 0.109h-17.938q-0.125 0-0.219-0.109t-0.094-0.234v-13.25q0-0.156 0.094-0.25t0.219-0.094h5.5v-1.531h-6q-0.531 0-0.906 0.391t-0.375 0.922v14.375q0 0.531 0.375 0.922t0.906 0.391h18.969q0.531 0 0.891-0.391t0.359-0.953v-5.156h-1.438v4.625zM29.813 10.969l-5.125-5.375-1.031 1.094 3.438 3.594-3.719 0.031q-2.313 0.188-4.344 1.125t-3.578 2.422-2.5 3.453-1.109 4.188l-0.031 0.25h1.469v-0.219q0.156-1.875 1-3.594t2.25-3.063 3.234-2.125 3.828-0.906l0.188-0.031 3.313-0.031-3.438 3.625 1.031 1.063 5.125-5.375-0.031-0.063 0.031-0.063z",
+  favorite: "M27.594 13.375q-0.063-0.188-0.219-0.313t-0.344-0.156l-7.094-0.969-3.219-6.406q-0.094-0.188-0.25-0.281t-0.375-0.094q-0.188 0-0.344 0.094t-0.25 0.281l-3.125 6.438-7.094 1.094q-0.188 0.031-0.344 0.156t-0.219 0.313q-0.031 0.188 0.016 0.375t0.172 0.313l5.156 4.969-1.156 7.063q-0.031 0.188 0.047 0.375t0.234 0.313q0.094 0.063 0.188 0.094t0.219 0.031q0.063 0 0.141-0.031t0.172-0.063l6.313-3.375 6.375 3.313q0.063 0.031 0.141 0.047t0.172 0.016q0.188 0 0.344-0.094t0.25-0.281q0.063-0.094 0.078-0.234t-0.016-0.234q0-0.031 0-0.063l-1.25-6.938 5.094-5.031q0.156-0.156 0.203-0.344t-0.016-0.375zM11.469 19.063q0.031-0.188-0.016-0.344t-0.172-0.281l-4.406-4.25 6.063-0.906q0.156-0.031 0.297-0.125t0.203-0.25l2.688-5.531 2.75 5.5q0.063 0.156 0.203 0.25t0.297 0.125l6.094 0.844-4.375 4.281q-0.125 0.125-0.172 0.297t-0.016 0.328l1.063 6.031-5.438-2.813q-0.156-0.094-0.328-0.078t-0.297 0.078l-5.438 2.875 1-6.031z",
+  home: "M23.719 16.5q-0.313 0-0.531 0.219t-0.219 0.5v7.063q0 0.219-0.172 0.391t-0.391 0.172h-12.344q-0.25 0-0.422-0.172t-0.172-0.391v-7.063q0-0.281-0.219-0.5t-0.531-0.219q-0.281 0-0.516 0.219t-0.234 0.5v7.063q0.031 0.844 0.625 1.453t1.438 0.609h12.375q0.844 0 1.453-0.609t0.609-1.453v-7.063q0-0.125-0.063-0.266t-0.156-0.234q-0.094-0.125-0.234-0.172t-0.297-0.047zM26.5 14.875l-8.813-8.813q-0.313-0.313-0.688-0.453t-0.781-0.141-0.781 0.141-0.656 0.422l-8.813 8.844q-0.188 0.219-0.188 0.516t0.219 0.484q0.094 0.125 0.234 0.172t0.297 0.047q0.125 0 0.25-0.047t0.25-0.141l8.781-8.781q0.156-0.156 0.406-0.156t0.406 0.156l8.813 8.781q0.219 0.188 0.516 0.188t0.516-0.219q0.188-0.188 0.203-0.484t-0.172-0.516z",
+  menu: "M8.938 18.313q0.875 0 1.484-0.609t0.609-1.453-0.609-1.453-1.484-0.609q-0.844 0-1.453 0.609t-0.609 1.453 0.609 1.453 1.453 0.609zM16.188 18.313q0.875 0 1.484-0.609t0.609-1.453-0.609-1.453-1.484-0.609q-0.844 0-1.453 0.609t-0.609 1.453 0.609 1.453 1.453 0.609zM23.469 18.313q0.844 0 1.453-0.609t0.609-1.453-0.609-1.453-1.453-0.609q-0.875 0-1.484 0.609t-0.609 1.453 0.609 1.453 1.484 0.609z",
+  close: ICON_PATH_CLOSE
 };
-const _hoisted_4$1 = ["d", "fill"];
-const _hoisted_5$1 = ["badge-text", "onClick"];
-const _hoisted_6$1 = ["width", "height"];
-const _hoisted_7$1 = ["d", "fill"];
-const _hoisted_8 = ["innerHTML"];
-const _hoisted_9 = {
-  width: "14",
-  height: "14",
-  viewBox: "0 0 32 32"
-};
-const _hoisted_10 = ["d"];
-const _hoisted_11 = ["innerHTML"];
-const _hoisted_12 = {
-  key: 0,
-  class: "uni-page-head-bd"
-};
-const _hoisted_13 = {
-  key: 0,
-  class: "uni-loading"
-};
-const _hoisted_14 = ["src"];
-const _hoisted_15 = { class: "uni-page-head-search-icon" };
-const _hoisted_16 = {
-  width: "20",
-  height: "20",
-  viewBox: "0 0 32 32"
-};
-const _hoisted_17 = ["d", "fill"];
-const _hoisted_18 = { class: "uni-page-head-ft" };
-const _hoisted_19 = ["badge-text", "onClick"];
-const _hoisted_20 = ["width", "height"];
-const _hoisted_21 = ["d", "fill"];
-const _hoisted_22 = ["innerHTML"];
-const _hoisted_23 = {
-  width: "14",
-  height: "14",
-  viewBox: "0 0 32 32"
-};
-const _hoisted_24 = ["d"];
-const _hoisted_25 = ["innerHTML"];
-const _sfc_main$2 = /* @__PURE__ */ defineComponent({
-  ...{
-    name: "PageHead",
-    __reserved: true,
-    compatConfig: { MODE: 3 }
-  },
-  __name: "pageHead",
-  setup(__props) {
-    const hasPages = __UNI_FEATURE_PAGES__;
-    const hasButtons = __UNI_FEATURE_NAVIGATIONBAR_BUTTONS__;
-    const hasSearchInput = __UNI_FEATURE_NAVIGATIONBAR_SEARCHINPUT__;
-    const ICON_PATHS = {
-      none: "",
-      forward: "M11 7.844q-0.25-0.219-0.25-0.578t0.25-0.578q0.219-0.25 0.563-0.25t0.563 0.25l9.656 9.125q0.125 0.125 0.188 0.297t0.063 0.328q0 0.188-0.063 0.359t-0.188 0.297l-9.656 9.125q-0.219 0.25-0.563 0.25t-0.563-0.25q-0.25-0.219-0.25-0.578t0.25-0.609l9.063-8.594-9.063-8.594z",
-      back: ICON_PATH_BACK,
-      select: ICON_PATH_BACK,
-      share: "M26.563 24.844q0 0.125-0.109 0.234t-0.234 0.109h-17.938q-0.125 0-0.219-0.109t-0.094-0.234v-13.25q0-0.156 0.094-0.25t0.219-0.094h5.5v-1.531h-6q-0.531 0-0.906 0.391t-0.375 0.922v14.375q0 0.531 0.375 0.922t0.906 0.391h18.969q0.531 0 0.891-0.391t0.359-0.953v-5.156h-1.438v4.625zM29.813 10.969l-5.125-5.375-1.031 1.094 3.438 3.594-3.719 0.031q-2.313 0.188-4.344 1.125t-3.578 2.422-2.5 3.453-1.109 4.188l-0.031 0.25h1.469v-0.219q0.156-1.875 1-3.594t2.25-3.063 3.234-2.125 3.828-0.906l0.188-0.031 3.313-0.031-3.438 3.625 1.031 1.063 5.125-5.375-0.031-0.063 0.031-0.063z",
-      favorite: "M27.594 13.375q-0.063-0.188-0.219-0.313t-0.344-0.156l-7.094-0.969-3.219-6.406q-0.094-0.188-0.25-0.281t-0.375-0.094q-0.188 0-0.344 0.094t-0.25 0.281l-3.125 6.438-7.094 1.094q-0.188 0.031-0.344 0.156t-0.219 0.313q-0.031 0.188 0.016 0.375t0.172 0.313l5.156 4.969-1.156 7.063q-0.031 0.188 0.047 0.375t0.234 0.313q0.094 0.063 0.188 0.094t0.219 0.031q0.063 0 0.141-0.031t0.172-0.063l6.313-3.375 6.375 3.313q0.063 0.031 0.141 0.047t0.172 0.016q0.188 0 0.344-0.094t0.25-0.281q0.063-0.094 0.078-0.234t-0.016-0.234q0-0.031 0-0.063l-1.25-6.938 5.094-5.031q0.156-0.156 0.203-0.344t-0.016-0.375zM11.469 19.063q0.031-0.188-0.016-0.344t-0.172-0.281l-4.406-4.25 6.063-0.906q0.156-0.031 0.297-0.125t0.203-0.25l2.688-5.531 2.75 5.5q0.063 0.156 0.203 0.25t0.297 0.125l6.094 0.844-4.375 4.281q-0.125 0.125-0.172 0.297t-0.016 0.328l1.063 6.031-5.438-2.813q-0.156-0.094-0.328-0.078t-0.297 0.078l-5.438 2.875 1-6.031z",
-      home: "M23.719 16.5q-0.313 0-0.531 0.219t-0.219 0.5v7.063q0 0.219-0.172 0.391t-0.391 0.172h-12.344q-0.25 0-0.422-0.172t-0.172-0.391v-7.063q0-0.281-0.219-0.5t-0.531-0.219q-0.281 0-0.516 0.219t-0.234 0.5v7.063q0.031 0.844 0.625 1.453t1.438 0.609h12.375q0.844 0 1.453-0.609t0.609-1.453v-7.063q0-0.125-0.063-0.266t-0.156-0.234q-0.094-0.125-0.234-0.172t-0.297-0.047zM26.5 14.875l-8.813-8.813q-0.313-0.313-0.688-0.453t-0.781-0.141-0.781 0.141-0.656 0.422l-8.813 8.844q-0.188 0.219-0.188 0.516t0.219 0.484q0.094 0.125 0.234 0.172t0.297 0.047q0.125 0 0.25-0.047t0.25-0.141l8.781-8.781q0.156-0.156 0.406-0.156t0.406 0.156l8.813 8.781q0.219 0.188 0.516 0.188t0.516-0.219q0.188-0.188 0.203-0.484t-0.172-0.516z",
-      menu: "M8.938 18.313q0.875 0 1.484-0.609t0.609-1.453-0.609-1.453-1.484-0.609q-0.844 0-1.453 0.609t-0.609 1.453 0.609 1.453 1.453 0.609zM16.188 18.313q0.875 0 1.484-0.609t0.609-1.453-0.609-1.453-1.484-0.609q-0.844 0-1.453 0.609t-0.609 1.453 0.609 1.453 1.453 0.609zM23.469 18.313q0.844 0 1.453-0.609t0.609-1.453-0.609-1.453-1.453-0.609q-0.875 0-1.484 0.609t-0.609 1.453 0.609 1.453 1.484 0.609z",
-      close: ICON_PATH_CLOSE
-    };
+const PageHead = /* @__PURE__ */ defineSystemComponent({
+  name: "PageHead",
+  setup() {
     const headRef = ref(null);
     const pageMeta = usePageMeta();
     const navigationBar = useTheme(pageMeta.navigationBar, () => {
@@ -27208,358 +27732,368 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
       navigationBar.backgroundColor = _navigationBar.backgroundColor;
       navigationBar.titleColor = _navigationBar.titleColor;
     });
-    const { clazz, style } = usePageHead(navigationBar);
-    const buttons = hasButtons && usePageHeadButtons(pageMeta);
-    const searchInput = hasSearchInput && navigationBar.searchInput && usePageHeadSearchInput(pageMeta);
-    const searchFocus = searchInput && searchInput.focus;
-    const searchText = searchInput && searchInput.text;
-    const searchComposing = searchInput && searchInput.composing;
-    const searchOnClick = searchInput && searchInput.onClick;
-    const searchOnFocus = searchInput && searchInput.onFocus;
-    const searchOnBlur = searchInput && searchInput.onBlur;
-    const searchOnInput = searchInput && searchInput.onInput;
-    const searchOnConfirm = searchInput && searchInput.onConfirm;
+    const {
+      clazz,
+      style
+    } = usePageHead(navigationBar);
+    const buttons = __UNI_FEATURE_NAVIGATIONBAR_BUTTONS__ && usePageHeadButtons(pageMeta);
+    const searchInput = __UNI_FEATURE_NAVIGATIONBAR_SEARCHINPUT__ && navigationBar.searchInput && usePageHeadSearchInput(pageMeta);
     __UNI_FEATURE_NAVIGATIONBAR_TRANSPARENT__ && navigationBar.type === "transparent" && usePageHeadTransparent(headRef, pageMeta);
-    function getSvgSize(size) {
-      return size == null ? 27 : size;
-    }
-    function getSvgColor(color) {
-      return color == null ? "#000" : color;
-    }
-    function onPageHeadBackButton() {
-      if (getCurrentPages().length === 1) {
-        uni.reLaunch({
-          url: "/"
-        });
-      } else {
-        uni.navigateBack({
-          from: "backbutton",
-          success() {
-          }
-          // 传入空方法，避免返回Promise，因为onBackPress可能导致fail
-        });
-      }
-    }
-    function usePageHead(navigationBar2) {
-      const clazz2 = computed(() => {
-        const { type, titlePenetrate, shadowColorType } = navigationBar2;
-        const clazz3 = {
-          "uni-page-head": true,
-          "uni-page-head-transparent": type === "transparent",
-          "uni-page-head-titlePenetrate": titlePenetrate === "YES",
-          "uni-page-head-shadow": !!shadowColorType
-        };
-        if (shadowColorType) {
-          clazz3[`uni-page-head-shadow-${shadowColorType}`] = true;
+    return () => {
+      const backButtonTsx = __UNI_FEATURE_PAGES__ ? createBackButtonTsx(navigationBar, pageMeta.isQuit) : null;
+      const leftButtonsTsx = __UNI_FEATURE_NAVIGATIONBAR_BUTTONS__ ? createButtonsTsx(buttons.left, true) : [];
+      const rightButtonsTsx = __UNI_FEATURE_NAVIGATIONBAR_BUTTONS__ ? createButtonsTsx(buttons.right) : [];
+      const type = navigationBar.type || "default";
+      const placeholderTsx = type !== "transparent" && type !== "float" && createVNode("div", {
+        "class": {
+          "uni-placeholder": true,
+          "uni-placeholder-titlePenetrate": navigationBar.titlePenetrate
         }
-        return clazz3;
-      });
-      const style2 = computed(() => {
-        const backgroundColor = __UNI_FEATURE_NAVIGATIONBAR_TRANSPARENT__ && navigationBar2.type === "transparent" ? usePageHeadTransparentBackgroundColor(navigationBar2.backgroundColor) : navigationBar2.backgroundColor;
-        return {
-          backgroundColor,
-          color: navigationBar2.titleColor,
-          transitionDuration: navigationBar2.duration,
-          transitionTimingFunction: navigationBar2.timingFunc
-        };
-      });
-      return { clazz: clazz2, style: style2 };
-    }
-    function usePageHeadButtons({ id: id2, navigationBar: navigationBar2 }) {
-      const left = [];
-      const right = [];
-      const { buttons: buttons2 } = navigationBar2;
-      if (isArray(buttons2)) {
-        const { type } = navigationBar2;
-        const isTransparent = type === "transparent";
-        const fonts = /* @__PURE__ */ Object.create(null);
-        buttons2.forEach((btn, index2) => {
-          if (btn.fontSrc && !btn.fontFamily) {
-            const fontSrc = getRealPath(btn.fontSrc);
-            let fontFamily = fonts[fontSrc];
-            if (!fontFamily) {
-              fontFamily = `font${Date.now()}`;
-              fonts[fontSrc] = fontFamily;
-              onBeforeMount(
-                () => updateStyle(
-                  "uni-btn-" + fontFamily,
-                  `@font-face{font-family: "${fontFamily}";src: url("${fontSrc}") format("truetype")}`
-                )
-              );
-            }
-            btn.fontFamily = fontFamily;
-          }
-          const pageHeadBtn = usePageHeadButton(id2, index2, btn, isTransparent);
-          if (btn.float === "left") {
-            left.push(pageHeadBtn);
-          } else {
-            right.push(pageHeadBtn);
-          }
-        });
-      }
-      return { left, right };
-    }
-    function usePageHeadButton(pageId, index2, btn, isTransparent) {
-      const iconStyle = {
-        color: btn.color,
-        fontSize: btn.fontSize,
-        fontWeight: btn.fontWeight
-      };
-      if (btn.fontFamily) {
-        iconStyle.fontFamily = btn.fontFamily;
-      }
-      return new Proxy(
-        {
-          btnClass: {
-            "uni-page-head-btn": true,
-            "uni-page-head-btn-red-dot": !!(btn.redDot || btn.badgeText),
-            "uni-page-head-btn-select": !!btn.select
-          },
-          btnStyle: {
-            backgroundColor: isTransparent ? btn.background : "transparent",
-            width: btn.width
-          },
-          btnText: "",
-          btnIconPath: ICON_PATHS[btn.type],
-          badgeText: btn.badgeText,
-          iconStyle,
-          onClick() {
-            invokeHook(pageId, ON_NAVIGATION_BAR_BUTTON_TAP, extend({ index: index2 }, btn));
-          },
-          btnSelect: btn.select
-        },
-        {
-          get(target, key, receiver) {
-            if (["btnText"].includes(key)) {
-              return btn.fontSrc && btn.fontFamily ? btn.text.replace("\\u", "&#x") : btn.text;
-            } else {
-              return Reflect.get(target, key, receiver);
-            }
-          }
-        }
-      );
-    }
-    function usePageHeadSearchInput({
-      id: id2,
-      navigationBar: { searchInput: searchInput2 }
-    }) {
-      const focus = ref(false);
-      const text2 = ref("");
-      const composing = ref(false);
-      const { disabled } = searchInput2;
-      if (disabled) {
-        const onClick = () => {
-          invokeHook(id2, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED);
-        };
-        return { focus, text: text2, composing, onClick };
-      }
-      const onFocus = () => {
-        focus.value = true;
-        invokeHook(id2, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, {
-          focus: true
-        });
-      };
-      const onBlur = () => {
-        focus.value = false;
-        invokeHook(id2, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, {
-          focus: false
-        });
-      };
-      const onInput = (evt) => {
-        text2.value = evt.detail.value;
-        invokeHook(id2, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, {
-          text: text2.value
-        });
-      };
-      const onConfirm = (evt) => {
-        invokeHook(id2, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, {
-          text: text2.value
-        });
-      };
-      return { focus, text: text2, composing, onFocus, onBlur, onInput, onConfirm };
-    }
-    return (_ctx, _cache) => {
-      return openBlock(), createElementBlock("uni-page-head", {
-        "uni-page-head-type": unref(navigationBar).type || "default"
-      }, [
-        createElementVNode("div", {
-          ref_key: "headRef",
-          ref: headRef,
-          class: normalizeClass(unref(clazz)),
-          style: normalizeStyle(unref(style))
-        }, [
-          createElementVNode("div", _hoisted_2$1, [
-            unref(hasPages) && !unref(pageMeta).isQuit ? (openBlock(), createElementBlock("div", {
-              key: 0,
-              class: "uni-page-head-btn",
-              onClick: onPageHeadBackButton
-            }, [
-              (openBlock(), createElementBlock("svg", _hoisted_3$1, [
-                createElementVNode("path", {
-                  d: unref(ICON_PATH_BACK),
-                  fill: unref(navigationBar).type === "transparent" ? "#fff" : unref(navigationBar).titleColor
-                }, null, 8, _hoisted_4$1)
-              ]))
-            ])) : createCommentVNode("", true),
-            unref(hasButtons) && unref(buttons) ? (openBlock(true), createElementBlock(Fragment, { key: 1 }, renderList(unref(buttons).left, (button, index2) => {
-              return openBlock(), createElementBlock("div", {
-                key: index2,
-                class: normalizeClass(button.btnClass),
-                style: normalizeStyle(button.btnStyle),
-                "badge-text": button.badgeText,
-                onClick: button.onClick
-              }, [
-                button.btnIconPath ? (openBlock(), createElementBlock("svg", {
-                  key: 0,
-                  width: getSvgSize(button.iconStyle.fontSize),
-                  height: getSvgSize(button.iconStyle.fontSize),
-                  viewBox: "0 0 32 32"
-                }, [
-                  createElementVNode("path", {
-                    d: button.btnIconPath,
-                    fill: getSvgColor(button.iconStyle.color)
-                  }, null, 8, _hoisted_7$1)
-                ], 8, _hoisted_6$1)) : button.btnSelect ? (openBlock(), createElementBlock("span", {
-                  key: 1,
-                  style: normalizeStyle(button.iconStyle)
-                }, [
-                  createElementVNode("i", {
-                    class: "uni-btn-icon",
-                    innerHTML: button.btnText
-                  }, null, 8, _hoisted_8),
-                  (openBlock(), createElementBlock("svg", _hoisted_9, [
-                    createElementVNode("path", {
-                      d: ICON_PATHS.select,
-                      fill: "#000"
-                    }, null, 8, _hoisted_10)
-                  ]))
-                ], 4)) : (openBlock(), createElementBlock("i", {
-                  key: 2,
-                  class: "uni-btn-icon",
-                  style: normalizeStyle(button.iconStyle),
-                  innerHTML: button.btnText
-                }, null, 12, _hoisted_11))
-              ], 14, _hoisted_5$1);
-            }), 128)) : createCommentVNode("", true)
-          ]),
-          !unref(hasSearchInput) || !unref(navigationBar).searchInput ? (openBlock(), createElementBlock("div", _hoisted_12, [
-            createElementVNode("div", {
-              class: "uni-page-head__title",
-              style: normalizeStyle({
-                fontSize: unref(navigationBar).titleSize,
-                opacity: unref(navigationBar).type === "transparent" ? 0 : 1
-              })
-            }, [
-              unref(navigationBar).loading ? (openBlock(), createElementBlock("i", _hoisted_13)) : unref(navigationBar).titleImage ? (openBlock(), createElementBlock("img", {
-                key: 1,
-                src: unref(navigationBar).titleImage,
-                class: "uni-page-head__title_image"
-              }, null, 8, _hoisted_14)) : (openBlock(), createElementBlock(Fragment, { key: 2 }, [
-                createTextVNode(toDisplayString(unref(navigationBar).titleText), 1)
-              ], 64))
-            ], 4)
-          ])) : (openBlock(), createElementBlock("div", {
-            key: 1,
-            class: "uni-page-head-search",
-            style: normalizeStyle({
-              borderRadius: unref(navigationBar).searchInput.borderRadius,
-              backgroundColor: unref(navigationBar).searchInput.backgroundColor
-            })
-          }, [
-            createElementVNode("div", {
-              style: normalizeStyle({ color: unref(navigationBar).searchInput.placeholderColor }),
-              class: normalizeClass([
-                "uni-page-head-search-placeholder",
-                `uni-page-head-search-placeholder-${unref(searchFocus) || unref(searchText) ? "left" : unref(navigationBar).searchInput.align}`
-              ])
-            }, [
-              createElementVNode("div", _hoisted_15, [
-                (openBlock(), createElementBlock("svg", _hoisted_16, [
-                  createElementVNode("path", {
-                    d: unref(ICON_PATH_SEARCH),
-                    fill: unref(navigationBar).searchInput.placeholderColor
-                  }, null, 8, _hoisted_17)
-                ]))
-              ]),
-              !(unref(searchText) || unref(searchComposing)) ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-                createTextVNode(toDisplayString(unref(navigationBar).searchInput.placeholder), 1)
-              ], 64)) : createCommentVNode("", true)
-            ], 6),
-            unref(navigationBar).searchInput.disabled ? (openBlock(), createBlock(unref(Input), {
-              key: 0,
-              disabled: true,
-              style: normalizeStyle({ color: unref(navigationBar).searchInput.color }),
-              "placeholder-style": "color: " + unref(navigationBar).searchInput.placeholderColor,
-              class: "uni-page-head-search-input",
-              "confirm-type": "search",
-              onClick: _cache[0] || (_cache[0] = ($event) => unref(searchOnClick) && unref(searchOnClick)($event))
-            }, null, 8, ["style", "placeholder-style"])) : (openBlock(), createBlock(unref(Input), {
-              key: 1,
-              focus: unref(navigationBar).searchInput.autoFocus,
-              style: normalizeStyle({ color: unref(navigationBar).searchInput.color }),
-              "placeholder-style": "color: " + unref(navigationBar).searchInput.placeholderColor,
-              class: "uni-page-head-search-input",
-              "confirm-type": "search",
-              onFocus: _cache[1] || (_cache[1] = ($event) => unref(searchOnFocus) && unref(searchOnFocus)($event)),
-              onBlur: _cache[2] || (_cache[2] = ($event) => unref(searchOnBlur) && unref(searchOnBlur)($event)),
-              onInput: _cache[3] || (_cache[3] = ($event) => unref(searchOnInput) && unref(searchOnInput)($event)),
-              onConfirm: _cache[4] || (_cache[4] = ($event) => unref(searchOnConfirm) && unref(searchOnConfirm)($event))
-            }, null, 8, ["focus", "style", "placeholder-style"]))
-          ], 4)),
-          createElementVNode("div", _hoisted_18, [
-            unref(hasButtons) && unref(buttons) ? (openBlock(true), createElementBlock(Fragment, { key: 0 }, renderList(unref(buttons).right, (button, index2) => {
-              return openBlock(), createElementBlock("div", {
-                key: index2,
-                class: normalizeClass(button.btnClass),
-                style: normalizeStyle(button.btnStyle),
-                "badge-text": button.badgeText,
-                onClick: button.onClick
-              }, [
-                button.btnIconPath ? (openBlock(), createElementBlock("svg", {
-                  key: 0,
-                  width: getSvgSize(button.iconStyle.fontSize),
-                  height: getSvgSize(button.iconStyle.fontSize),
-                  viewBox: "0 0 32 32"
-                }, [
-                  createElementVNode("path", {
-                    d: button.btnIconPath,
-                    fill: getSvgColor(button.iconStyle.color)
-                  }, null, 8, _hoisted_21)
-                ], 8, _hoisted_20)) : button.btnSelect ? (openBlock(), createElementBlock("span", {
-                  key: 1,
-                  style: normalizeStyle(button.iconStyle)
-                }, [
-                  createElementVNode("i", {
-                    class: "uni-btn-icon",
-                    innerHTML: button.btnText
-                  }, null, 8, _hoisted_22),
-                  (openBlock(), createElementBlock("svg", _hoisted_23, [
-                    createElementVNode("path", {
-                      d: ICON_PATHS.select,
-                      fill: "#000"
-                    }, null, 8, _hoisted_24)
-                  ]))
-                ], 4)) : (openBlock(), createElementBlock("i", {
-                  key: 2,
-                  class: "uni-btn-icon",
-                  style: normalizeStyle(button.iconStyle),
-                  innerHTML: button.btnText
-                }, null, 12, _hoisted_25))
-              ], 14, _hoisted_19);
-            }), 128)) : createCommentVNode("", true)
-          ])
-        ], 6),
-        unref(navigationBar).type !== "transparent" && unref(navigationBar).type !== "float" ? (openBlock(), createElementBlock("div", {
-          key: 0,
-          class: normalizeClass({
-            "uni-placeholder": true,
-            "uni-placeholder-titlePenetrate": unref(navigationBar).titlePenetrate
-          })
-        }, null, 2)) : createCommentVNode("", true)
-      ], 8, _hoisted_1$1);
+      }, null, 2);
+      return createVNode("uni-page-head", {
+        "uni-page-head-type": type
+      }, [createVNode("div", {
+        "ref": headRef,
+        "class": clazz.value,
+        "style": style.value
+      }, [createVNode("div", {
+        "class": "uni-page-head-hd"
+      }, [backButtonTsx, ...leftButtonsTsx]), createPageHeadBdTsx(navigationBar, searchInput), createVNode("div", {
+        "class": "uni-page-head-ft"
+      }, [...rightButtonsTsx])], 6), placeholderTsx], 8, ["uni-page-head-type"]);
     };
   }
 });
+function createBackButtonTsx(navigationBar, isQuit) {
+  if (!isQuit) {
+    return createVNode("div", {
+      "class": "uni-page-head-btn",
+      "onClick": onPageHeadBackButton
+    }, [createVNode("svg", {
+      "width": "26",
+      "height": "26",
+      "viewBox": "0 0 32 32"
+    }, [createVNode("path", {
+      "d": ICON_PATH_BACK,
+      "fill": "none",
+      "stroke": navigationBar.type === "transparent" ? "#fff" : navigationBar.titleColor,
+      "stroke-width": "2",
+      "stroke-linecap": "round"
+    }, null, 8, ["d", "stroke"])])], 8, ["onClick"]);
+  }
+}
+function createButtonsTsx(btns, left = false) {
+  return btns.map(({
+    onClick,
+    btnClass,
+    btnStyle,
+    btnText,
+    btnIconPath,
+    badgeText,
+    iconStyle,
+    btnSelect
+  }, index2) => {
+    return createVNode("div", {
+      "key": index2,
+      "class": btnClass,
+      "style": btnStyle,
+      "onClick": onClick,
+      "badge-text": badgeText
+    }, [btnIconPath ? createSvgIconVNode(btnIconPath, iconStyle.color, iconStyle.fontSize) : btnSelect ? createVNode("span", {
+      "style": iconStyle
+    }, [createVNode("i", {
+      "class": "uni-btn-icon",
+      "innerHTML": btnText
+    }, null, 8, ["innerHTML"]), left ? createVNode("svg", {
+      "width": "14",
+      "height": "14",
+      "viewBox": "0 0 32 32"
+    }, [createVNode("path", {
+      "d": ICON_PATHS.select,
+      "fill": "none",
+      "stroke": "#000",
+      "stroke-width": "2",
+      "stroke-linecap": "round"
+    }, null, 8, ["d"])]) : createSvgIconVNode(ICON_PATHS.select, "#000", 14)], 4) : createVNode("i", {
+      "class": "uni-btn-icon",
+      "style": iconStyle,
+      "innerHTML": btnText
+    }, null, 12, ["innerHTML"])], 14, ["onClick", "badge-text"]);
+  });
+}
+function createPageHeadBdTsx(navigationBar, searchInput) {
+  if (__UNI_FEATURE_NAVIGATIONBAR_SEARCHINPUT__) {
+    if (navigationBar.searchInput) {
+      return createPageHeadSearchInputTsx(navigationBar, searchInput);
+    }
+  }
+  return createPageHeadTitleTextTsx(navigationBar);
+}
+function createPageHeadTitleTextTsx({
+  type,
+  loading,
+  titleSize,
+  titleText,
+  titleImage
+}) {
+  return createVNode("div", {
+    "key": "title",
+    "class": "uni-page-head-bd"
+  }, [createVNode("div", {
+    "style": {
+      fontSize: titleSize,
+      opacity: type === "transparent" ? 0 : 1
+    },
+    "class": "uni-page-head__title"
+  }, [loading ? createVNode("i", {
+    "class": "uni-loading"
+  }, null) : titleImage ? createVNode("img", {
+    "src": titleImage,
+    "class": "uni-page-head__title_image"
+  }, null, 8, ["src"]) : titleText], 4)]);
+}
+function createPageHeadSearchInputTsx(navigationBar, {
+  text: text2,
+  focus,
+  composing,
+  onBlur,
+  onFocus,
+  onInput,
+  onConfirm,
+  onClick
+} = {}) {
+  const {
+    color,
+    align: align2,
+    autoFocus,
+    disabled,
+    borderRadius,
+    backgroundColor,
+    placeholder,
+    placeholderColor
+  } = navigationBar.searchInput;
+  const searchStyle = {
+    borderRadius,
+    backgroundColor
+  };
+  const placeholderClass = ["uni-page-head-search-placeholder", `uni-page-head-search-placeholder-${(focus == null ? void 0 : focus.value) || (text2 == null ? void 0 : text2.value) ? "left" : align2}`];
+  return createVNode("div", {
+    "key": "search",
+    "class": "uni-page-head-search",
+    "style": searchStyle
+  }, [createVNode("div", {
+    "style": {
+      color: placeholderColor
+    },
+    "class": placeholderClass
+  }, [createVNode("div", {
+    "class": "uni-page-head-search-icon"
+  }, [createSvgIconVNode(ICON_PATH_SEARCH, placeholderColor, 20)]), (text2 == null ? void 0 : text2.value) || (composing == null ? void 0 : composing.value) ? "" : placeholder], 6), disabled ? createVNode(Input, {
+    "key": "disabled",
+    "disabled": true,
+    "style": {
+      color
+    },
+    "placeholder-style": "color: " + placeholderColor,
+    "class": "uni-page-head-search-input",
+    "confirm-type": "search",
+    "onClick": onClick
+  }, null, 8, ["style", "placeholder-style", "onClick"]) : createVNode(Input, {
+    "key": "enabled",
+    "focus": autoFocus,
+    "style": {
+      color
+    },
+    "placeholder-style": "color: " + placeholderColor,
+    "class": "uni-page-head-search-input",
+    "confirm-type": "search",
+    "onFocus": onFocus,
+    "onBlur": onBlur,
+    "onInput": onInput,
+    "onConfirm": onConfirm
+  }, null, 8, ["focus", "style", "placeholder-style", "onFocus", "onBlur", "onInput", "onConfirm"])], 4);
+}
+function onPageHeadBackButton() {
+  if (getCurrentPages().length === 1) {
+    uni.reLaunch({
+      url: "/"
+    });
+  } else {
+    uni.navigateBack({
+      from: "backbutton",
+      success() {
+      }
+      // 传入空方法，避免返回Promise，因为onBackPress可能导致fail
+    });
+  }
+}
+function usePageHead(navigationBar) {
+  const clazz = computed(() => {
+    const {
+      type,
+      titlePenetrate,
+      shadowColorType
+    } = navigationBar;
+    const clazz2 = {
+      "uni-page-head": true,
+      "uni-page-head-transparent": type === "transparent",
+      "uni-page-head-titlePenetrate": titlePenetrate === "YES",
+      "uni-page-head-shadow": !!shadowColorType
+    };
+    if (shadowColorType) {
+      clazz2[`uni-page-head-shadow-${shadowColorType}`] = true;
+    }
+    return clazz2;
+  });
+  const style = computed(() => {
+    const backgroundColor = __UNI_FEATURE_NAVIGATIONBAR_TRANSPARENT__ && navigationBar.type === "transparent" ? usePageHeadTransparentBackgroundColor(navigationBar.backgroundColor) : navigationBar.backgroundColor;
+    return {
+      backgroundColor,
+      color: navigationBar.titleColor,
+      transitionDuration: navigationBar.duration,
+      transitionTimingFunction: navigationBar.timingFunc
+    };
+  });
+  return {
+    clazz,
+    style
+  };
+}
+function usePageHeadButtons({
+  id: id2,
+  navigationBar
+}) {
+  const left = [];
+  const right = [];
+  const {
+    buttons
+  } = navigationBar;
+  if (isArray(buttons)) {
+    const {
+      type
+    } = navigationBar;
+    const isTransparent = type === "transparent";
+    const fonts = /* @__PURE__ */ Object.create(null);
+    buttons.forEach((btn, index2) => {
+      if (btn.fontSrc && !btn.fontFamily) {
+        const fontSrc = getRealPath(btn.fontSrc);
+        let fontFamily = fonts[fontSrc];
+        if (!fontFamily) {
+          fontFamily = `font${Date.now()}`;
+          fonts[fontSrc] = fontFamily;
+          onBeforeMount(() => updateStyle("uni-btn-" + fontFamily, `@font-face{font-family: "${fontFamily}";src: url("${fontSrc}") format("truetype")}`));
+        }
+        btn.fontFamily = fontFamily;
+      }
+      const pageHeadBtn = usePageHeadButton(id2, index2, btn, isTransparent);
+      if (btn.float === "left") {
+        left.push(pageHeadBtn);
+      } else {
+        right.push(pageHeadBtn);
+      }
+    });
+  }
+  return {
+    left,
+    right
+  };
+}
+function usePageHeadButton(pageId, index2, btn, isTransparent) {
+  const iconStyle = {
+    color: btn.color,
+    fontSize: btn.fontSize,
+    fontWeight: btn.fontWeight
+  };
+  if (btn.fontFamily) {
+    iconStyle.fontFamily = btn.fontFamily;
+  }
+  return new Proxy({
+    btnClass: {
+      // 类似这样的大量重复的字符串，会在gzip时压缩大小，无需在代码层考虑优化相同字符串
+      "uni-page-head-btn": true,
+      "uni-page-head-btn-red-dot": !!(btn.redDot || btn.badgeText),
+      "uni-page-head-btn-select": !!btn.select
+    },
+    btnStyle: {
+      backgroundColor: isTransparent ? btn.background : "transparent",
+      width: btn.width
+    },
+    btnText: "",
+    btnIconPath: ICON_PATHS[btn.type],
+    badgeText: btn.badgeText,
+    iconStyle,
+    onClick() {
+      invokeHook(pageId, ON_NAVIGATION_BAR_BUTTON_TAP, extend({
+        index: index2
+      }, btn));
+    },
+    btnSelect: btn.select
+  }, {
+    get(target, key, receiver) {
+      if (["btnText"].includes(key)) {
+        return btn.fontSrc && btn.fontFamily ? btn.text.replace("\\u", "&#x") : btn.text;
+      } else {
+        return Reflect.get(target, key, receiver);
+      }
+    }
+  });
+}
+function usePageHeadSearchInput({
+  id: id2,
+  navigationBar: {
+    searchInput
+  }
+}) {
+  const focus = ref(false);
+  const text2 = ref("");
+  const composing = ref(false);
+  const {
+    disabled
+  } = searchInput;
+  if (disabled) {
+    const onClick = () => {
+      invokeHook(id2, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED);
+    };
+    return {
+      focus,
+      text: text2,
+      composing,
+      onClick
+    };
+  }
+  const onFocus = () => {
+    focus.value = true;
+    invokeHook(id2, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, {
+      focus: true
+    });
+  };
+  const onBlur = () => {
+    focus.value = false;
+    invokeHook(id2, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, {
+      focus: false
+    });
+  };
+  const onInput = (evt) => {
+    text2.value = evt.detail.value;
+    invokeHook(id2, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, {
+      text: text2.value
+    });
+  };
+  const onConfirm = (evt) => {
+    invokeHook(id2, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, {
+      text: text2.value
+    });
+  };
+  return {
+    focus,
+    text: text2,
+    composing,
+    onFocus,
+    onBlur,
+    onInput,
+    onConfirm
+  };
+}
 const _hoisted_1 = { class: "uni-page-refresh-inner" };
 const _hoisted_2 = ["fill"];
 const _hoisted_3 = /* @__PURE__ */ createElementVNode("path", { d: "M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" }, null, -1);
@@ -27578,7 +28112,7 @@ const _hoisted_6 = {
   viewBox: "25 25 50 50"
 };
 const _hoisted_7 = ["stroke"];
-const _sfc_main$1 = /* @__PURE__ */ defineComponent({
+const _sfc_main = /* @__PURE__ */ defineComponent({
   ...{ name: "PageRefresh" },
   __name: "component",
   setup(__props) {
@@ -27860,58 +28394,38 @@ function usePageRefresh(refreshRef) {
     onTouchcancel: onTouchend
   };
 }
-const _sfc_main = /* @__PURE__ */ defineComponent({
-  ...{
-    name: "PageBody",
-    __reserved: true,
-    compatConfig: { MODE: 3 }
-  },
-  __name: "pageBody",
-  setup(__props) {
-    const isX = false;
-    const hasPullDownRefresh = __UNI_FEATURE_PULL_DOWN_REFRESH__;
-    const pageMeta = hasPullDownRefresh ? usePageMeta() : null;
-    const refreshRef = ref(null);
+const PageBody = /* @__PURE__ */ defineSystemComponent({
+  name: "PageBody",
+  setup(props2, ctx) {
+    const pageMeta = __UNI_FEATURE_PULL_DOWN_REFRESH__ && usePageMeta();
+    const refreshRef = __UNI_FEATURE_PULL_DOWN_REFRESH__ && ref(null);
     const wrapperRef = ref(null);
-    const _pageRefresh = hasPullDownRefresh && pageMeta && (pageMeta.enablePullDownRefresh || isX) ? usePageRefresh(refreshRef) : null;
+    const _pageRefresh = __UNI_FEATURE_PULL_DOWN_REFRESH__ && (pageMeta.enablePullDownRefresh || false) ? usePageRefresh(refreshRef) : null;
     const pageRefresh = ref(null);
-    watch(
-      () => pageMeta == null ? void 0 : pageMeta.enablePullDownRefresh,
-      () => {
-        pageRefresh.value = (pageMeta == null ? void 0 : pageMeta.enablePullDownRefresh) ? _pageRefresh : null;
-      },
-      {
-        immediate: true
-      }
-    );
-    function resize() {
-      {
-        return;
-      }
-    }
-    return (_ctx, _cache) => {
-      return openBlock(), createElementBlock(Fragment, null, [
-        unref(hasPullDownRefresh) && !!unref(pageMeta) && (unref(isX) || !!unref(pageMeta).enablePullDownRefresh) ? (openBlock(), createBlock(_sfc_main$1, {
-          key: 0,
-          ref_key: "refreshRef",
-          ref: refreshRef
-        }, null, 512)) : createCommentVNode("", true),
-        createElementVNode("uni-page-wrapper", mergeProps({
-          ref_key: "wrapperRef",
-          ref: wrapperRef
-        }, pageRefresh.value), [
-          createElementVNode("uni-page-body", null, [
-            renderSlot(_ctx.$slots, "default")
-          ]),
-          unref(isX) ? (openBlock(), createBlock(unref(ResizeSensor), {
-            key: 0,
-            onResize: resize
-          })) : createCommentVNode("", true)
-        ], 16)
-      ], 64);
+    watch(() => {
+      return pageMeta.enablePullDownRefresh;
+    }, () => {
+      pageRefresh.value = pageMeta.enablePullDownRefresh ? _pageRefresh : null;
+    }, {
+      immediate: true
+    });
+    return () => {
+      const pageRefreshTsx = __UNI_FEATURE_PULL_DOWN_REFRESH__ && createPageRefreshTsx(refreshRef, pageMeta);
+      const pageResizeSensor = null;
+      return createVNode(Fragment, null, [pageRefreshTsx, createVNode("uni-page-wrapper", mergeProps({
+        "ref": wrapperRef
+      }, pageRefresh.value), [createVNode("uni-page-body", null, [renderSlot(ctx.slots, "default")]), pageResizeSensor], 16)]);
     };
   }
 });
+function createPageRefreshTsx(refreshRef, pageMeta) {
+  if (!__UNI_FEATURE_PULL_DOWN_REFRESH__ || !pageMeta.enablePullDownRefresh) {
+    return null;
+  }
+  return createVNode(_sfc_main, {
+    "ref": refreshRef
+  }, null, 512);
+}
 const index = /* @__PURE__ */ defineSystemComponent({
   name: "Page",
   setup(_props, ctx) {
@@ -27927,7 +28441,7 @@ const index = /* @__PURE__ */ defineSystemComponent({
         style: pageStyle
       },
       __UNI_FEATURE_NAVIGATIONBAR__ && navigationBar.style !== "custom" ? [
-        createVNode(_sfc_main$2),
+        createVNode(PageHead),
         createPageBodyVNode(ctx),
         null
       ] : [
@@ -27939,7 +28453,7 @@ const index = /* @__PURE__ */ defineSystemComponent({
 });
 function createPageBodyVNode(ctx) {
   return openBlock(), createBlock(
-    _sfc_main,
+    PageBody,
     { key: 0 },
     {
       default: withCtx(() => [renderSlot(ctx.slots, "page")]),
@@ -27955,8 +28469,8 @@ export {
   index$6 as Ad,
   index$5 as AdContentPage,
   index$4 as AdDraw,
-  _sfc_main$4 as AsyncErrorComponent,
-  _sfc_main$5 as AsyncLoadingComponent,
+  _sfc_main$1 as AsyncErrorComponent,
+  _sfc_main$2 as AsyncLoadingComponent,
   index$x as Button,
   index$3 as Camera,
   index$v as Canvas,

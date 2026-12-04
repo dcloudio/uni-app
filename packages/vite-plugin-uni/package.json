@@ -1,6 +1,6 @@
 {
   "name": "@dcloudio/vite-plugin-uni",
-  "version": "3.0.0-5030420261029002",
+  "version": "3.0.0-5030820261130001",
   "description": "uni-app vite plugin",
   "bin": {
     "uni": "bin/uni.js"
@@ -69,7 +69,7 @@
     "vite": "catalog:"
   },
   "uni-app": {
-    "compilerVersion": "5.34"
+    "compilerVersion": "5.38"
   },
   "gitHead": "33e807d66e1fe47e2ee08ad9c59247e37b8884da"
 }

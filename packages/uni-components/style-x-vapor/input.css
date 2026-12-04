@@ -1,0 +1,22 @@
+.uni-input-wrapper {
+}
+
+.uni-input-container {
+  width: 100%;
+}
+
+.uni-input-placeholder {
+  font-size: var(--uni-input-placeholder-font-size, 16px);
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
+  right: 0;
+  color: #808080;
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) {
+  .uni-input-placeholder {
+    color: #5f5f5f;
+  }
+}

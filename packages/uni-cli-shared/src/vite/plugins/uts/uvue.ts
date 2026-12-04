@@ -13,6 +13,7 @@ import {
   isUniAppXAppPlatform,
   isUniAppXStandardScriptSupported,
   isUniAppXVapor,
+  isUniAppXWebVapor,
 } from '../../../x'
 
 const SCRIPT_OPEN_TAG_RE = /<script([^>]*)>/gi
@@ -73,6 +74,8 @@ export function uniUTSUVueJavaScriptPlugin(
 ): Plugin {
   process.env.UNI_UTS_USING_ROLLUP = 'true'
   const isDom2 = process.env.UNI_APP_X_DOM2 === 'true'
+  // Web 由 plugin-vue 根据有效 setup 决定模式，避免空 setup 被额外的 vapor 标记强制生效。
+  const addVaporToSetup = isDom2 && !isUniAppXWebVapor()
   const standardScriptSupported = isUniAppXStandardScriptSupported()
   const platform = process.env.UNI_UTS_PLATFORM || process.env.UNI_PLATFORM
   const isAppDom2 = isDom2 && isUniAppXAppPlatform(platform)
@@ -83,10 +86,12 @@ export function uniUTSUVueJavaScriptPlugin(
   const defaultScriptLang = vaporScriptPlatform
     ? getUniAppXVaporScriptLang(process.env.UNI_INPUT_DIR)
     : 'uts'
+  let isDevServer = false
   return {
     name: 'uni:uts-uvue',
     enforce: 'pre',
     configResolved(config) {
+      isDevServer = config.command === 'serve'
       if (standardScriptSupported) {
         return
       }
@@ -149,7 +154,7 @@ export function uniUTSUVueJavaScriptPlugin(
         const transformed = new MagicString(code)
         let changed = false
         for (const script of scriptTags) {
-          const addVapor = isDom2 && script.setup && !script.vapor
+          const addVapor = addVaporToSetup && script.setup && !script.vapor
           if (script.langAttr) {
             if (addVapor) {
               const langText = code.slice(
@@ -182,10 +187,13 @@ export function uniUTSUVueJavaScriptPlugin(
         }
         return {
           code: transformed.toString(),
-          // 此插件只改写 script 开始标签。常规多行脚本的正文行列不变，继续沿用旧的空 map
-          // 可避免后续 SFC 虚拟模块针对同一文件生成不同 sourcesContent。遗留问题：单行
-          // <script>code</script> 中正文的列偏移暂时无法还原。
-          map: { mappings: '' },
+          // Web 开发服务器返回 null，避免空 map 截断后续映射链；发行和其他平台
+          // 保留空 map，避免 SFC 虚拟模块的 sourcesContent 冲突。
+          // 仅改写 script 开始标签，同行正文的列偏移仍无法还原。
+          map:
+            isDevServer && (platform === 'h5' || platform === 'web')
+              ? null
+              : { mappings: '' },
         }
       }
       return {

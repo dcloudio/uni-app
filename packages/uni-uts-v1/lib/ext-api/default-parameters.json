@@ -127,12 +127,6 @@
     "offAudioInterruptionEnd": [
       "null"
     ],
-    "offBLEConnectionStateChange": [
-      "null"
-    ],
-    "offBLEMTUChange": [
-      "null"
-    ],
     "offBLEPeripheralConnectionStateChanged": [
       "null"
     ],
@@ -315,6 +309,23 @@
       "null"
     ]
   },
+  "uni-bluetooth": {
+    "offBluetoothAdapterStateChange": [
+      "null"
+    ],
+    "offBluetoothDeviceFound": [
+      "null"
+    ],
+    "offBLEMTUChange": [
+      "null"
+    ],
+    "offBLEConnectionStateChange": [
+      "null"
+    ],
+    "offBLECharacteristicValueChange": [
+      "null"
+    ]
+  },
   "uni-compass": {
     "offCompassChange": [
       "null"
@@ -405,6 +416,12 @@
       "null"
     ],
     "offLocationChangeError": [
+      "null"
+    ]
+  },
+  "uni-map-tencent": {
+    "createMapContext": [
+      null,
       "null"
     ]
   },
@@ -502,12 +519,6 @@
   },
   "uni-live-pusher": {
     "createLivePusherContext": [
-      null,
-      "null"
-    ]
-  },
-  "uni-map-tencent": {
-    "createMapContext": [
       null,
       "null"
     ]

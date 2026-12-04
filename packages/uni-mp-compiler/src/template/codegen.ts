@@ -115,6 +115,12 @@ export function generate(
     genNode(node, context)
   })
   if (filter && filter.generate && autoImportFilters.length) {
+    const isAlipayX = isX && process.env.UNI_PLATFORM === 'mp-alipay'
+    const templateCode = context.code
+    // 支付宝 x 兼容钉钉：先输出 SJS 声明，再接回模板，否则动态 class 不生效。
+    if (isAlipayX) {
+      context.code = ''
+    }
     autoImportFilters.forEach((autoImportFilter) => {
       const filterPath =
         (process.env.UNI_SUBPACKAGE
@@ -127,6 +133,9 @@ export function generate(
       ) => string | void
       context.code += generate(autoImportFilter, filterPath, filename) + '\n'
     })
+    if (isAlipayX) {
+      context.code += templateCode
+    }
   }
   emitFile!({ type: 'asset', fileName: filename, source: context.code })
 }
@@ -678,12 +687,7 @@ function genDirectiveNode(
     }
     const exp = (prop.exp as SimpleExpressionNode).content
     checkVirtualHostProps(arg, virtualHost).forEach((arg) => {
-      // 组件作为根节点，virtualHostStyle="{{virtualHostStyle}}" 会产生警告 Setting data field "virtualHostStyle" to undefined is invalid.
-      if (arg === VIRTUAL_HOST_STYLE && exp === VIRTUAL_HOST_STYLE) {
-        push(` ${arg}="{{${exp} || ''}}"`)
-      } else {
-        push(` ${arg}="{{${exp}}}"`)
-      }
+      push(` ${arg}="{{${exp}}}"`)
     })
   } else {
     if (prop.name !== 'bind') {

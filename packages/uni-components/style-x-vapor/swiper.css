@@ -1,0 +1,45 @@
+@import url('../styles/common.css');
+
+.uni-swiper-wrapper {
+  display: block;
+  height: 150px;
+}
+.uni-swiper-wrapper::-webkit-scrollbar {
+  display: none;
+}
+.uni-swiper-wrapper {
+  /* IE and Edge */
+  -ms-overflow-style: none;
+  /* Firefox */
+  scrollbar-width: none;
+}
+
+.uni-swiper-indicator {
+  z-index: 10;
+  background-color: transparent;
+  bottom: 0px;
+  right: 0px;
+}
+
+.uni-swiper-indicator_horizontal {
+  left: 0px;
+  height: 40px;
+}
+
+.uni-swiper-indicator_vertical {
+  top: 0px;
+  width: 40px;
+}
+.uni-swiper-indicator-item {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background-color: rgba(0, 0, 0, 0.3);
+  border: 0.1px solid rgba(230, 230, 230, 0.3);
+  margin: 2px 4px;
+}
+
+.uni-swiper-indicator-item.active {
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 0.1px solid rgba(225, 225, 225, 0.9);
+}
