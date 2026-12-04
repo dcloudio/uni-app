@@ -72,6 +72,18 @@ describe('compileEncrypt', () => {
     )
   })
 
+  test('WGT 缺少加密插件代理产物时返回失败', async () => {
+    process.env.NODE_ENV = 'production'
+    process.env.UNI_APP_PRODUCTION_TYPE = 'WGT'
+    process.env.UNI_UTS_PLATFORM = 'app-ios'
+    process.env.UNI_MODULES_ENCRYPT_CACHE_DIR = cacheDir
+    jest.spyOn(console, 'error').mockImplementation(() => {})
+
+    await expect(compileEncrypt(pluginDir, true)).resolves.toMatchObject({
+      errMsg: 'uts插件[test-encrypt]编译失败',
+    })
+  })
+
   test('Android 原生模式缺少 jar 缓存时记录失败', async () => {
     delete process.env.UNI_APP_X_DOM2
     jest.spyOn(console, 'error').mockImplementation(() => {})

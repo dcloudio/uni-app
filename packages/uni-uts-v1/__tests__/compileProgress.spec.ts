@@ -129,16 +129,18 @@ describe('UTS 插件编译提示', () => {
   })
 
   test.each([
-    [true, '返回失败'],
-    [true, '抛出异常'],
-    [false, '返回失败'],
-    [false, '抛出异常'],
-  ])(
-    'Android JS 模式原生失败保留代理和旧缓存，x VDOM 仍抛错（uni-app x=%s，%s）',
-    async (isX, failureType) => {
+    ['Vapor JS', true, true, 'js', false, true],
+    ['Vapor JS 编译服务异常', true, true, 'js', true, false],
+    ['VDOM', true, false, 'native', false, false],
+    ['Vapor native', true, true, 'native', false, false],
+    ['uni-app', false, false, undefined, false, false],
+  ] as const)(
+    'Android %s 原生编译失败的处理',
+    async (_, isX, vapor, scriptEngine, throws, continues) => {
       process.env.UNI_UTS_PLATFORM = 'app-android'
       process.env.UNI_APP_X = isX ? 'true' : 'false'
-      process.env.UNI_APP_X_DOM2 = isX ? 'true' : undefined
+      if (vapor) process.env.UNI_APP_X_DOM2 = 'true'
+      if (scriptEngine) process.env.UNI_APP_X_UVUE_SCRIPT_ENGINE = scriptEngine
       process.env.HX_IS_CLEAN_CACHE = 'true'
       process.env.HX_DEPENDENCIES_DIR = resolve(outputDir, 'cache')
       const cachedPluginDir = resolve(
@@ -171,22 +173,25 @@ describe('UTS 插件编译提示', () => {
         getKotlincHome: () => outputDir,
         getDefaultJar: () => [],
         compile: async () => {
-          if (failureType === '抛出异常') throw new Error('native error')
+          if (throws) throw new Error('native error')
           return { code: 1, msg: 'native error' }
         },
         compileCpp: jest.fn(),
       })
-      const options = { isX: !!isX, isPlugin: true, isSingleThread: true }
-
-      const result = await compile(pluginDir, {
-        ...options,
+      const compilation = compile(pluginDir, {
+        isX,
+        isPlugin: true,
+        isSingleThread: true,
       })
-      expect(result?.errMsg).toBe(failure + '，无法使用')
-      expect(result?.code).not.toBe('')
-      if (isX) {
-        expect(result?.code).toContain('export const test =')
-        expect(result?.code).toContain('methodId: 17')
+      if (!continues) {
+        await expect(compilation).rejects.toThrow('native error')
+        return
       }
+
+      const result = await compilation
+      expect(result?.errMsg).toBe(failure + '，无法使用')
+      expect(result?.code).toContain('export const test =')
+      expect(result?.code).toContain('methodId: 17')
       expect(log).not.toHaveBeenCalledWith(complete)
       expect(genManifestFile).not.toHaveBeenCalled()
       expect(
@@ -198,12 +203,6 @@ describe('UTS 插件编译提示', () => {
       expect(
         fs.readFileSync(resolve(cachedPluginDir, 'manifest.json'), 'utf8')
       ).toBe('{}')
-
-      delete process.env.UNI_APP_X_DOM2
-      process.env.UNI_APP_X = 'true'
-      await expect(
-        compile(pluginDir, { ...options, isX: true })
-      ).rejects.toThrow('native error')
     }
   )
 
@@ -290,7 +289,7 @@ describe('UTS 插件编译提示', () => {
     [true, false],
     [false, false],
   ])(
-    'iOS 原生异常统一返回失败结果和监听依赖（uni-app x=%s，蒸汽=%s）',
+    'iOS 原生编译返回失败时保留监听依赖（uni-app x=%s，蒸汽=%s）',
     async (isX, vapor) => {
       if (process.platform === 'win32') return
       process.env.UNI_APP_X = isX ? 'true' : 'false'
@@ -306,7 +305,7 @@ describe('UTS 插件编译提示', () => {
       fs.writeFileSync(nativeFile, 'class Native {}')
       process.env.UNI_INPUT_DIR = projectDir
       bundle.mockImplementation(async () => writeSwiftFile())
-      compileFramework.mockRejectedValue(new Error('Swift native error'))
+      compileFramework.mockResolvedValue({ code: 1, msg: 'Swift native error' })
       const result = await compile(testPlugin, {
         isX,
         isPlugin: true,
