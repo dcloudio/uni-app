@@ -1,7 +1,11 @@
 import type { ComponentInternalInstance, ComponentPublicInstance } from 'vue'
 import { isArray, isFunction } from '@vue/shared'
 import { resolveComponentInstance } from '@dcloudio/uni-shared'
-import { getCurrentPageVm, getPageIdByVm } from '@dcloudio/uni-core'
+import {
+  getCurrentPageVm,
+  getPageByComponent,
+  getPageIdByVm,
+} from '@dcloudio/uni-core'
 import { requestComponentInfo } from '@dcloudio/uni-platform'
 import type { getContextInfo } from '@dcloudio/uni-components'
 import { defineSyncApi } from '../../helpers/api'
@@ -174,16 +178,18 @@ class SelectorQuery implements UniApp.SelectorQuery {
   in(component?: ComponentPublicInstance | ComponentInternalInstance) {
     this._component = resolveComponentInstance(component)
     /**
-     * 如下逻辑用于处理下述场景
-     * 在B页面延迟1s调用createSelectQuery不传context，调用in方法传入当前实例。在1s内从B页面返回A页面
-     * 等createSelectorQuery执行时，context已经不再是B页面的实例，而是A页面的实例
-     * 但是this._component仍然是B页面的实例，两者无法对应导致findElem报错
-     * web端findElem仅依赖component实例，不会报错
+     * 此处修复的解决的问题
+     * - 页面切换后的延迟调用中，当前页可能与 component 所属页不同，需同步 _page。 搜索<ref context>查找问题源头
+     * - Web 的 $root 指向 App，所属页面（包括弹页）应取 $pageInstance。
+     * - 非 uni-app-x App 端从内部实例取页面代理，避免 $root 返回的公开代理（defineExpose）隐藏页面元数据。
+     * - web平台蒸汽页面滚动已调整为区域滚动，视口尺寸和滚动偏移应相对于 uni-page-body（selectViewport）
+     *
+     * 非X也有问题，但是不再更新内容了，为避免产生负面影响，故只在 __X__ 下修正 _page。
      */
-    if (this._component && this._component.$root) {
-      const root = resolveComponentInstance(this._component.$root)
-      if (root) {
-        this._page = root
+    if (__X__) {
+      const page = this._component && getPageByComponent(this._component)
+      if (page) {
+        this._page = page
       }
     }
     return this
@@ -235,5 +241,6 @@ export const createSelectorQuery = defineSyncApi<
   if (context && !getPageIdByVm(context)) {
     context = null
   }
+  // <ref context> 问题出在此处
   return new SelectorQuery(context || getCurrentPageVm()!)
 })
