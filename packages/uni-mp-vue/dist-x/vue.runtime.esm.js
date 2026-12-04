@@ -6529,7 +6529,10 @@ function patchStopImmediatePropagation(e, value) {
             originalStop && originalStop.call(e);
             e._stopped = true;
         };
-        return [].concat(...value).map((fn) => (e) => !e._stopped && fn(e));
+        // 模型处理器与用户处理器数组合并后，展开一层再调用。
+        return []
+            .concat(...value)
+            .map((fn) => (e) => !e._stopped && fn(e));
     }
     else {
         return value;

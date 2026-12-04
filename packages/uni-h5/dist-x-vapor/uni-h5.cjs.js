@@ -11235,6 +11235,8 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
     step: { default: 1, type: Number },
     value: { default: 0, type: Number },
     modelValue: { default: null, type: [Number, null] },
+    modelModifiers: { type: Object },
+    valueModifiers: { type: Object },
     disabled: { type: Boolean, default: false },
     showValue: { type: Boolean, default: false },
     activeColor: { default: "", type: null },
@@ -11288,6 +11290,8 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
     });
     const propValue = Vue.computed(() => props2.modelValue ?? props2.value);
     const initialValue = propValue.value;
+    let lastModelValue = initialValue;
+    let lastValueModel = props2.value;
     const currentValue = Vue.ref(initialValue);
     const isDragging = Vue.ref(false);
     let hasPendingValue = false;
@@ -11388,17 +11392,21 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
       const fillScale = Math.max(0, Math.min(1, percentage));
       applyVisualPosition(percentage, fillScale);
     }
-    function emitModelValue(value) {
-      emit2("update:modelValue", value);
-      emit2("update:value", value);
+    function emitModelValue(value, commitLazy = true) {
+      var _a, _b;
+      if ((commitLazy || ((_a = props2.modelModifiers) == null ? void 0 : _a.lazy) != true) && value != lastModelValue) {
+        lastModelValue = value;
+        emit2("update:modelValue", value);
+      }
+      if ((commitLazy || ((_b = props2.valueModifiers) == null ? void 0 : _b.lazy) != true) && value != lastValueModel) {
+        lastValueModel = value;
+        emit2("update:value", value);
+      }
     }
-    function updateModelValue(newValue) {
-      const previousValue = currentValue.value;
+    function updateModelValue(newValue, commitLazy = true) {
       renderVisuals(newValue);
       const value = currentValue.value;
-      if (value != previousValue) {
-        emitModelValue(value);
-      }
+      emitModelValue(value, commitLazy);
       return value;
     }
     function cacheTrackGeometry(clientX, clientY) {
@@ -11461,10 +11469,10 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
           renderVisuals(newValue);
       }
       const value = currentValue.value;
-      const changed = lastValue !== value;
+      const changed = _activeStatus != -1 && lastValue !== value;
       resetInteractionState();
-      if (previousValue != value)
-        emitModelValue(value);
+      if (previousValue != value || changed)
+        emitModelValue(value, changed);
       if (changed)
         emit2("change", new UniSliderChangeEvent(value));
     }
@@ -11503,7 +11511,7 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
           const newValue = calculateValue(pointerClientX);
           if (newValue === currentValue.value)
             return;
-          const value = updateModelValue(newValue);
+          const value = updateModelValue(newValue, false);
           emit2("changing", new UniSliderChangeEvent(value));
         });
         rafId = frameId;
@@ -11624,6 +11632,12 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
       emit2("change", new UniSliderChangeEvent(value));
     }
     renderVisuals(currentValue.value);
+    Vue.watch(() => props2.modelValue, (value) => {
+      lastModelValue = value ?? props2.value;
+    });
+    Vue.watch(() => props2.value, (value) => {
+      lastValueModel = value;
+    });
     Vue.watch(propValue, (newValue) => {
       if (isDragging.value) {
         hasPendingValue = true;
