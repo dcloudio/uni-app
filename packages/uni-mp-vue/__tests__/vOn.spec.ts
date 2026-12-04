@@ -2,11 +2,12 @@ jest.mock('vue', () => ({
   getCurrentInstance: jest.fn(),
   callWithAsyncErrorHandling: jest.fn(
     (
-      fn: (...args: unknown[]) => unknown,
+      fn: Function | Function[],
       _instance: unknown,
       _type: unknown,
       args: unknown[]
-    ) => fn(...args)
+    ) =>
+      Array.isArray(fn) ? fn.map((handler) => handler(...args)) : fn(...args)
   ),
 }))
 import { RuntimeEventFlags } from '@dcloudio/uni-shared'
@@ -132,6 +133,48 @@ describe('uni-mp-vue: vOn', () => {
       x: 196,
       y: 492,
     })
+  })
+
+  it.each(['changing', 'change'])(
+    'updates the model before user handler arrays on %s',
+    (event) => {
+      const { scope } = mockCurrentInstance()
+      const calls: string[] = []
+      let value = 50
+      const model = (e: any) => {
+        value = e.detail.value
+        calls.push('model')
+      }
+      const handlers = [
+        (e: any) => {
+          expect(value).toBe(e.detail.value)
+          calls.push('first')
+        },
+        (e: any) => {
+          expect(value).toBe(e.detail.value)
+          calls.push('second')
+        },
+      ]
+      const name = vOn([model, handlers] as any)
+      for (const nextValue of [75, 0]) {
+        calls.length = 0
+        scope[name]({ ...createMPEvent(event), detail: { value: nextValue } })
+        expect(value).toBe(nextValue)
+        expect(calls).toEqual(['model', 'first', 'second'])
+      }
+    }
+  )
+
+  it('preserves stopImmediatePropagation in merged model and user handler arrays', () => {
+    const { scope } = mockCurrentInstance()
+    const model = jest.fn()
+    const first = jest.fn((event) => event.stopImmediatePropagation())
+    const second = jest.fn()
+    const name = vOn([model, [first, second]] as any)
+    scope[name](createMPEvent('change'))
+    expect(model).toHaveBeenCalledTimes(1)
+    expect(first).toHaveBeenCalledTimes(1)
+    expect(second).not.toHaveBeenCalled()
   })
 
   describe('once modifier', () => {
