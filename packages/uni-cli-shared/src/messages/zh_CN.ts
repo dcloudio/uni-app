@@ -10,6 +10,7 @@ export default {
   'style.isolation.version.upgrade':
     '当前样式隔离策略：{version}。推荐升级为 2.0。详见：https://doc.dcloud.net.cn/uni-app-x/css/common/style-isolation.html',
   compiling: '正在编译中...',
+  'dev.watching.rendering': '正在生成编译产物...',
   'dev.performance':
     '请注意运行模式下，因日志输出、sourcemap 以及未压缩源码等原因，性能和包体积，均不及发行模式。',
   'dev.performance.nvue': '尤其是 app-nvue 的 sourcemap 影响较大',

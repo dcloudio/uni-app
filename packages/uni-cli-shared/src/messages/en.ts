@@ -10,6 +10,7 @@ export default {
   'style.isolation.version.upgrade':
     'Style isolation version: {version}. Upgrading to 2.0 is recommended.',
   compiling: 'Compiling...',
+  'dev.watching.rendering': 'Generating build output...',
   'dev.performance':
     'Please note that in running mode, due to log output, sourcemap, and uncompressed source code, the performance and package size are not as good as release mode.',
   'dev.performance.nvue':
