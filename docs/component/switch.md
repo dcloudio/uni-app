@@ -71,8 +71,11 @@ UniSwitchChangeEvent -- Extends --> UniCustomEvent&ltUniSwitchChangeEventDetail&
 
 
 
+### 默认样式@defaultstyle
+
+在 Web VDOM 模式和小程序端，`switch` 组件默认有 `5px` 的右外边距。在 Web 和 App 的蒸汽模式下，默认右外边距为 `0`。
+
 ### 注意事项：
-- 在 Web VDOM 模式和小程序端，`switch` 组件默认有 `5px` 的右外边距。在 Web 和 App 的蒸汽模式下，默认右外边距为 `0`。
 - app-ios平台不支持padding style（padding-top、padding-left、padding-right、padding-bottom）
 
 ### 暗黑模式
