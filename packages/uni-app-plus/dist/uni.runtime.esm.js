@@ -1,5 +1,5 @@
 import { isArray, hasOwn as hasOwn$1, isString, isPlainObject, isObject as isObject$1, toRawType, capitalize, makeMap, isFunction, isPromise, extend, remove, toTypeString } from '@vue/shared';
-import { once, I18N_JSON_DELIMITERS, Emitter, normalizeStyles, addLeadingSlash, resolveComponentInstance, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, removeLeadingSlash, ON_RESIZE, ON_APP_ENTER_FOREGROUND, ON_APP_ENTER_BACKGROUND, ON_SHOW, ON_HIDE, ON_PAGE_SCROLL, ON_REACH_BOTTOM, formatLog, parseNVueDataset, SCHEME_RE, DATA_RE, cacheStringFunction, parseQuery, ON_ERROR, callOptions, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, PRIMARY_COLOR, getLen, ON_THEME_CHANGE, TABBAR_HEIGHT, NAVBAR_HEIGHT, OFF_THEME_CHANGE, ON_KEYBOARD_HEIGHT_CHANGE, UniNode, NODE_TYPE_PAGE, ACTION_TYPE_PAGE_CREATE, ACTION_TYPE_PAGE_CREATED, ACTION_TYPE_PAGE_SCROLL, ACTION_TYPE_INSERT, ACTION_TYPE_CREATE, ACTION_TYPE_REMOVE, ACTION_TYPE_ADD_EVENT, ACTION_TYPE_ADD_WXS_EVENT, ACTION_TYPE_REMOVE_EVENT, ACTION_TYPE_SET_ATTRIBUTE, ACTION_TYPE_REMOVE_ATTRIBUTE, ACTION_TYPE_SET_TEXT, EventChannel, ON_READY, ON_UNLOAD, normalizeTabBarStyles, ON_NAVIGATION_BAR_BUTTON_TAP, stringifyQuery as stringifyQuery$1, ON_REACH_BOTTOM_DISTANCE, debounce, ON_PULL_DOWN_REFRESH, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, parseUrl, onCreateVueApp, ON_TAB_ITEM_TAP, ON_LAUNCH, ACTION_TYPE_EVENT, createUniEvent, ON_WXS_INVOKE_CALL_METHOD, WEB_INVOKE_APPSERVICE } from '@dcloudio/uni-shared';
+import { once, I18N_JSON_DELIMITERS, Emitter, normalizeStyles, addLeadingSlash, resolveComponentInstance, isComponentInternalInstance, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, removeLeadingSlash, ON_RESIZE, ON_APP_ENTER_FOREGROUND, ON_APP_ENTER_BACKGROUND, ON_SHOW, ON_HIDE, ON_PAGE_SCROLL, ON_REACH_BOTTOM, formatLog, parseNVueDataset, SCHEME_RE, DATA_RE, cacheStringFunction, parseQuery, ON_ERROR, callOptions, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, PRIMARY_COLOR, getLen, ON_THEME_CHANGE, TABBAR_HEIGHT, NAVBAR_HEIGHT, OFF_THEME_CHANGE, ON_KEYBOARD_HEIGHT_CHANGE, UniNode, NODE_TYPE_PAGE, ACTION_TYPE_PAGE_CREATE, ACTION_TYPE_PAGE_CREATED, ACTION_TYPE_PAGE_SCROLL, ACTION_TYPE_INSERT, ACTION_TYPE_CREATE, ACTION_TYPE_REMOVE, ACTION_TYPE_ADD_EVENT, ACTION_TYPE_ADD_WXS_EVENT, ACTION_TYPE_REMOVE_EVENT, ACTION_TYPE_SET_ATTRIBUTE, ACTION_TYPE_REMOVE_ATTRIBUTE, ACTION_TYPE_SET_TEXT, EventChannel, ON_READY, ON_UNLOAD, normalizeTabBarStyles, ON_NAVIGATION_BAR_BUTTON_TAP, stringifyQuery as stringifyQuery$1, ON_REACH_BOTTOM_DISTANCE, debounce, ON_PULL_DOWN_REFRESH, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, parseUrl, onCreateVueApp, ON_TAB_ITEM_TAP, ON_LAUNCH, ACTION_TYPE_EVENT, createUniEvent, ON_WXS_INVOKE_CALL_METHOD, WEB_INVOKE_APPSERVICE } from '@dcloudio/uni-shared';
 import { ref, createMountPage, unmountPage, injectHook, queuePostFlushCb, getCurrentGenericInstance, onMounted, nextTick, onBeforeUnmount, openBlock, createElementBlock, createCommentVNode } from 'vue';
 
 /*
@@ -1482,6 +1482,26 @@ function getPageIdByVm(instance) {
     if (rootProxy && rootProxy.$page) {
         return getPageProxyId(rootProxy);
     }
+}
+function getPageByComponent(component) {
+    var _a, _b, _c;
+    const internal = isComponentInternalInstance(component);
+    const instance = internal ? component : component.$;
+    // H5 的页面和弹页使用独立的页面归属，组件树的 root 可能是 App。
+    const page = (_a = instance === null || instance === void 0 ? void 0 : instance.$pageInstance) === null || _a === void 0 ? void 0 : _a.proxy;
+    if (page) {
+        return page;
+    }
+    // 从内部实例取 proxy，避免 $root 返回的公开代理（defineExpose）隐藏页面元数据。
+    const vm = (_b = instance === null || instance === void 0 ? void 0 : instance.proxy) !== null && _b !== void 0 ? _b : (internal ? null : component);
+    if (isPageVm(vm)) {
+        return vm;
+    }
+    const root = (_c = instance === null || instance === void 0 ? void 0 : instance.root) === null || _c === void 0 ? void 0 : _c.proxy;
+    return isPageVm(root) ? root : undefined;
+}
+function isPageVm(vm) {
+    return !!vm && (vm.$mpType === 'page' || !!(vm.$page));
 }
 function getCurrentPage() {
     const pages = getCurrentPages();
@@ -11014,6 +11034,17 @@ class SelectorQuery {
     }
     in(component) {
         this._component = resolveComponentInstance(component);
+        /**
+         * 此处修复的解决的问题
+         * - 页面切换后的延迟调用中，当前页可能与 component 所属页不同，需同步 _page。 搜索<ref context>查找问题源头
+         * - Web 的 $root 指向 App，所属页面（包括弹页）应取 $pageInstance。
+         * - 非 uni-app-x App 端从内部实例取页面代理，避免 $root 返回的公开代理（defineExpose）隐藏页面元数据。
+         * - web平台蒸汽页面滚动已调整为区域滚动，视口尺寸和滚动偏移应相对于 uni-page-body（selectViewport）
+         */
+        const page = this._component && getPageByComponent(this._component);
+        if (page) {
+            this._page = page;
+        }
         return this;
     }
     select(selector) {

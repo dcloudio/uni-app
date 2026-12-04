@@ -64,6 +64,10 @@
   }>()
 
   // Props 类型定义
+  type SliderModelModifiers = {
+    lazy ?: boolean
+  }
+
   type SliderProps = {
     /**
      * 表单的控件名称，作为键值对的一部分与表单(form组件)一同提交
@@ -162,6 +166,14 @@
     value ?: number
     /** 双向绑定值，设置时优先于 value */
     modelValue ?: number | null
+    /**
+     * @internal
+    */
+    modelModifiers ?: SliderModelModifiers
+    /**
+     * @internal
+    */
+    valueModifiers ?: SliderModelModifiers
     /**
      * 是否禁用
      * @uniPlatform {
@@ -402,6 +414,8 @@
   // 状态
   const propValue = computed(() : number => props.modelValue ?? props.value)
   const initialValue = propValue.value
+  let lastModelValue = initialValue
+  let lastValueModel = props.value
   const currentValue = ref(initialValue)
   const isDragging = ref(false)
   let hasPendingValue = false
@@ -574,19 +588,23 @@
 
   }
 
-  function emitModelValue(value : number) {
-    emit('update:modelValue', value)
-    emit('update:value', value)
+  function emitModelValue(value : number, commitLazy : boolean = true) {
+    if ((commitLazy || props.modelModifiers?.lazy != true) && value != lastModelValue) {
+      lastModelValue = value
+      emit('update:modelValue', value)
+    }
+    if ((commitLazy || props.valueModifiers?.lazy != true) && value != lastValueModel) {
+      lastValueModel = value
+      emit('update:value', value)
+    }
   }
 
   // 只在交互和表单重置时同步双向绑定，属性回传、布局更新不派发更新事件。
-  function updateModelValue(newValue : number) : number {
-    const previousValue = currentValue.value
+  function updateModelValue(newValue : number, commitLazy : boolean = true) : number {
     renderVisuals(newValue)
     const value = currentValue.value
-    if (value != previousValue) {
-      emitModelValue(value)
-    }
+    // lazy 拖动取消后，显示值可能已是重置值，模型仍需单独同步。
+    emitModelValue(value, commitLazy)
     return value
   }
 
@@ -673,7 +691,8 @@
     const value = currentValue.value
     const changed = !props.disabled && hasSliderInteraction && lastValue !== value
     resetInteractionState()
-    if (previousValue != value) emitModelValue(value)
+    // 松手帧回到起点时仍需同步普通绑定；没有 change 则不提交 lazy。
+    if (previousValue != value || changed) emitModelValue(value, changed)
     if (changed) emit('change', new UniSliderChangeEvent(value))
   }
 
@@ -728,7 +747,7 @@
           ticking = false
           return
         }
-        const value = updateModelValue(newValue)
+        const value = updateModelValue(newValue, false)
         emit('changing', new UniSliderChangeEvent(value))
         ticking = false
       })
@@ -764,10 +783,11 @@
       if (newValue != currentValue.value) renderVisuals(newValue)
     }
     const value = currentValue.value
-    const changed = lastValue !== value
+    // 纵向手势已交给页面滚动，期间属性引起的值变化不属于滑块交互。
+    const changed = _activeStatus != -1 && lastValue !== value
     // 先结束本轮交互，避免 change 回调内开始的新交互被旧清理覆盖。
     resetInteractionState()
-    if (previousValue != value) emitModelValue(value)
+    if (previousValue != value || changed) emitModelValue(value, changed)
     if (changed) emit('change', new UniSliderChangeEvent(value))
   }
 
@@ -806,7 +826,7 @@
         if (activePointerId != pointerId || props.disabled) return
         const newValue = calculateValue(pointerClientX)
         if (newValue === currentValue.value) return
-        const value = updateModelValue(newValue)
+        const value = updateModelValue(newValue, false)
         emit('changing', new UniSliderChangeEvent(value))
       })
       rafId = frameId
@@ -963,6 +983,13 @@
 
   // 初始化渲染
   renderVisuals(currentValue.value)
+
+  watch(() : number | null => props.modelValue, (value : number | null) => {
+    lastModelValue = value ?? props.value
+  })
+  watch(() : number => props.value, (value : number) => {
+    lastValueModel = value
+  })
 
   watch(propValue, (newValue : number) => {
     // 拖动期间暂缓属性回传，结束后应用父组件的最新修正值。
