@@ -64,15 +64,15 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| true | Web: -; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: -; iOS: -; HarmonyOS: - | 去重 |
-| false | Web: -; 微信小程序: -; 支付宝小程序: 5.31; Android: -; iOS: -; HarmonyOS: - | 不去重 |
+| true | Web: -; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 去重 |
+| false | Web: -; 微信小程序: -; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 不去重 |
 
 #### page-data 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| add | Web: -; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: -; iOS: -; HarmonyOS: 4.61 | 多次查询的集合 |
-| replace | Web: -; 微信小程序: -; 支付宝小程序: 5.31; Android: -; iOS: -; HarmonyOS: 4.61 | 当前查询的集合 |
+| add | Web: -; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 多次查询的集合 |
+| replace | Web: -; 微信小程序: -; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 当前查询的集合 |
 
 #### loadtime 的属性描述
 
