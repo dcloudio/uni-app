@@ -24,6 +24,7 @@ import {
   ATTR_DATASET_EVENT_OPTS,
   createBindDirectiveNode,
   createOnDirectiveNode,
+  isDirectiveNode,
   isSimpleExpressionNode,
 } from '@dcloudio/uni-cli-shared'
 import { V_ON, WITH_MODEL_MODIFIERS } from '../runtimeHelpers'
@@ -57,20 +58,31 @@ export const transformModel: DirectiveTransform = (
     )
   }
 
-  function checkDuplicatedValue() {
-    // 只检查动态 :value，保留静态 value 属性的原有行为。
-    const value = findProp(node, 'value', true)
-    if (value) {
+  function checkDuplicatedValue(binding = 'value') {
+    // 只检查动态绑定，保留静态属性的原有行为。
+    const prop = findProp(node, binding, true)
+    if (prop) {
       context.onError(
         createDOMCompilerError(
           DOMErrorCodes.X_V_MODEL_UNNECESSARY_VALUE,
-          value.loc
+          prop.loc
         )
       )
     }
   }
 
   const { tag } = node
+  if (context.isX && tag === 'switch') {
+    const binding = 'checked'
+    checkDuplicatedValue(binding)
+    return transformElementVModel(
+      baseResult.props,
+      node,
+      context,
+      ['change'],
+      binding
+    ) as unknown as DirectiveTransformResult
+  }
   if (tag === 'input' || tag === 'textarea' || tag === 'slider') {
     checkDuplicatedValue()
   } else {
@@ -133,7 +145,7 @@ function findEventDirectiveNode(
 ) {
   return props.find(
     (prop) =>
-      prop.type === NodeTypes.DIRECTIVE &&
+      isDirectiveNode(prop) &&
       prop.name === 'on' &&
       prop.arg?.type === NodeTypes.SIMPLE_EXPRESSION &&
       prop.arg.content === event
@@ -144,11 +156,12 @@ function transformElementVModel(
   props: Property[],
   node: ElementNode,
   context: TransformContext,
-  events: string[]
+  events: string[],
+  binding = 'value'
 ) {
   const dirs = transformVModel(props, node, context, {
     isComponent: false,
-    binding: 'value',
+    binding,
     event: events[0],
     formatEventCode(code) {
       return code.replace(/=\s\$event/g, `= $event.detail.value`)
