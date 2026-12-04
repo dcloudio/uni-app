@@ -5738,7 +5738,7 @@ function patchStopImmediatePropagation(e, value) {
             originalStop && originalStop.call(e);
             e._stopped = true;
         };
-        return value.map((fn) => (e) => !e._stopped && fn(e));
+        return [].concat(...value).map((fn) => (e) => !e._stopped && fn(e));
     }
     else {
         return value;

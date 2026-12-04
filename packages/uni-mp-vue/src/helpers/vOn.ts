@@ -279,7 +279,10 @@ function patchStopImmediatePropagation(
       originalStop && originalStop.call(e)
       ;(e as any)._stopped = true
     }
-    return value.map((fn) => (e: Event) => !(e as any)._stopped && fn(e))
+    // 模型处理器与用户处理器数组合并后，展开一层再调用。
+    return ([] as Function[])
+      .concat(...value)
+      .map((fn) => (e: Event) => !(e as any)._stopped && fn(e))
   } else {
     return value
   }
