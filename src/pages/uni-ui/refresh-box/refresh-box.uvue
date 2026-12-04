@@ -36,7 +36,7 @@
 		  @refresherrefresh="onRefresherrefresh2"
 		  @refresherrestore="onRefresherrestore2"
 		  @refresherabort="onRefresherabort2"
-		> 
+		>
 		  <!-- 列表内容 -->
 		  <view v-for="i in data.listCount2" :key="i" class="content-item">
 		    <text class="text">item-{{ i }}</text>
@@ -53,7 +53,7 @@
 				pulling-text="继续下拉可刷新"
 				loosing-text="释放后会刷新"
 				loading-text="奋力加载中..."
-			></uni-refresh-box> 
+			></uni-refresh-box>
 		</scroll-view>
 		<text class="uni-h4">slot自定义下拉图标</text>
 		<scroll-view
@@ -67,7 +67,7 @@
 		  @refresherrefresh="onRefresherrefresh3"
 		  @refresherrestore="onRefresherrestore3"
 		  @refresherabort="onRefresherabort3"
-		> 
+		>
 		  <!-- 列表内容 -->
 		  <view v-for="i in data.listCount3" :key="i" class="content-item">
 		    <text class="text">item-{{ i }}</text>
@@ -92,7 +92,7 @@
 				  /> <!-- 非刷新中的图，可以和刷新中的图是一张，也可以分开-->
 				</template>
 				<!-- <image src="https://web-ext-storage.dcloud.net.cn/hello-uni-app-x/refresh-box-run.gif" style="width:20px;height:20px;"></image> -->
-			</uni-refresh-box> 
+			</uni-refresh-box>
 		</scroll-view>
 		<text class="uni-h4">无文字，纯loading</text>
 		<scroll-view
@@ -106,7 +106,7 @@
 		  @refresherrefresh="onRefresherrefresh4"
 		  @refresherrestore="onRefresherrestore4"
 		  @refresherabort="onRefresherabort4"
-		> 
+		>
 		  <!-- 列表内容 -->
 		  <view v-for="i in data.listCount4" :key="i" class="content-item">
 		    <text class="text">item-{{ i }}</text>
@@ -121,7 +121,7 @@
 				loosing-text=""
 				loading-text=""
 				loading-class="loading-big-font"
-		  ></uni-refresh-box> 
+		  ></uni-refresh-box>
 		</scroll-view>
   </view>
 </template>
@@ -255,7 +255,6 @@ defineExpose({
   margin: 5px 10px;
 }
 .text {
-  color: var(--text-color, #333333);
   font-size: 14px;
 }
 

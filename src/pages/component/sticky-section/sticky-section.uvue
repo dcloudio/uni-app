@@ -12,9 +12,6 @@
       <button @click="deleteSection()" size="mini">删除第一组 section</button>
     </list-item>
     <sticky-section class="content-section" ref="sectionRefs" style="align-items: stretch; align-content: stretch;" v-for="(section) in pageData.sectionArray" :key="section.name"
-      <!-- #ifndef APP && VUE3-VAPOR -->
-      :padding="pageData.sectionPadding"
-      <!-- #endif -->
       <!-- #ifdef APP && VUE3-VAPOR -->
       :preload="true"
       <!-- #endif -->
@@ -48,7 +45,6 @@
   }
   type DataType = {
     data: string[];
-    sectionPadding: number[];
     scrollIntoView: string;
     scrolling: boolean;
     sectionArray: sectionData[];
@@ -59,7 +55,6 @@
 
   const pageData = reactive({
     data: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N'],
-    sectionPadding: [0, 10, 0, 10],
     scrollIntoView: "",
     scrolling: false,
     sectionArray: [],
@@ -178,10 +173,8 @@
   }
 
   .content-section {
-    /* #ifdef APP && VUE3-VAPOR */
     /* 蒸汽模式sticky-section支持padding样式，不支持padding属性 */
     padding: 0px 10px 0px 10px;
-    /* #endif */
   }
 
   .content-item {

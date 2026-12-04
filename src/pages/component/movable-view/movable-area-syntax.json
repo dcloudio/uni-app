@@ -1,0 +1,138 @@
+{
+  "name": "movable-area",
+  "description": {
+    "value": "movable-view 的可移动区域",
+    "kind": "markdown"
+  },
+  "uniPlatform": {
+    "app": {
+      "android": {
+        "uniVer": "√",
+        "unixVer": "x",
+        "unixVaporVer": "5.41"
+      },
+      "ios": {
+        "uniVer": "√",
+        "unixVer": "x",
+        "unixVaporVer": "5.41"
+      },
+      "harmony": {
+        "uniVer": "4.23",
+        "unixVer": "x",
+        "unixVaporVer": "5.41"
+      }
+    },
+    "web": {
+      "uniVer": "√",
+      "unixVer": "4.0"
+    },
+    "mp": {
+      "weixin": {
+        "hostVer": "1.2.0+",
+        "uniVer": "√",
+        "unixVer": "4.41"
+      },
+      "alipay": {
+        "uniVer": "√",
+        "unixVer": "5.31"
+      },
+      "baidu": {
+        "uniVer": "√"
+      },
+      "toutiao": {
+        "uniVer": "√"
+      },
+      "lark": {
+        "uniVer": "√"
+      },
+      "qq": {
+        "uniVer": "√"
+      },
+      "kuaishou": {
+        "uniVer": "√"
+      },
+      "jd": {
+        "uniVer": "√"
+      }
+    }
+  },
+  "attributes": [
+    {
+      "name": "scale-area",
+      "description": "当里面的movable-view设置为支持双指缩放时，设置此值可将缩放手势生效区域修改为整个movable-area",
+      "type": "Boolean",
+      "uniPlatform": {
+        "app": {
+          "android": {
+            "uniVer": "x",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "ios": {
+            "uniVer": "x",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "harmony": {
+            "uniVer": "x",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          }
+        },
+        "mp": {
+          "weixin": {
+            "hostVer": "1.9.9+",
+            "uniVer": "√",
+            "unixVer": "4.41"
+          },
+          "alipay": {
+            "uniVer": "√",
+            "unixVer": "5.31"
+          },
+          "baidu": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "toutiao": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "lark": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "qq": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "kuaishou": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "jd": {
+            "hostVer": "x",
+            "uniVer": "x"
+          }
+        },
+        "web": {
+          "uniVer": "√",
+          "unixVer": "4.0"
+        }
+      },
+      "defaultValue": false
+    }
+  ],
+  "references": [
+    {
+      "type": "uni-app",
+      "name": "参见uni-app相关文档",
+      "url": "https://uniapp.dcloud.io/component/movable-area.html"
+    },
+    {
+      "name": "微信小程序文档",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/component/movable-area.html"
+    }
+  ],
+  "hasGeneralAttrs": true,
+  "hasGeneralEvents": true
+}

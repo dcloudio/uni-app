@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>网页表单输入示例</title>
+    <style>
+        body { margin: 24px; font-family: -apple-system, sans-serif; }
+        h1 { margin: 0 0 12px; font-size: 24px; line-height: 32px; }
+        p { margin: 0 0 24px; line-height: 24px; }
+        label { display: block; margin-top: 16px; }
+        input, textarea {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            margin-top: 8px;
+            padding: 12px;
+            border: 1px solid #aaa;
+            border-radius: 8px;
+            font: inherit;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1>网页表单输入示例</h1>
+    <p>点击输入框，观察键盘上方的表单辅助栏。辅助栏的按钮和样式可能因 iOS 版本而异。</p>
+    <label for="input-1">输入框 1</label>
+    <input id="input-1" type="text" placeholder="请输入第一项内容">
+    <label for="input-2">输入框 2</label>
+    <input id="input-2" type="text" placeholder="请输入第二项内容">
+    <label for="textarea">多行输入</label>
+    <textarea id="textarea" rows="4" placeholder="请输入多行内容"></textarea>
+</body>
+</html>

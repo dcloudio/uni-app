@@ -1,0 +1,136 @@
+<template>
+  <view style="flex-grow: 1;">
+    <text class="uni-tips">说明：左边是正常版本，右边是拍平版本</text>
+
+    <view class="demo-box">
+      <view class="demo-column">
+        <text class="demo-text align-content-flex-start">align-content: flex-start</text>
+        <text class="demo-text uni-common-mt align-content-center">align-content: center</text>
+        <text class="demo-text uni-common-mt align-content-flex-end">align-content: flex-end</text>
+      </view>
+
+      <view class="demo-column">
+        <text class="demo-text align-content-flex-start" flatten>align-content: flex-start</text>
+        <text class="demo-text uni-common-mt align-content-center" flatten>align-content: center</text>
+        <text class="demo-text uni-common-mt align-content-flex-end" flatten>align-content: flex-end</text>
+      </view>
+    </view>
+
+    <view class="uni-common-mt">
+      <text class="uni-title-text">setProperty 设置与 getPropertyValue 获取</text>
+    </view>
+
+    <view class="common-box">
+      <view class="test-column uni-common-mt">
+        <text class="uni-title-text">align-content</text>
+        <text class="uni-info">设置值: {{data.alignContent}}</text>
+        <text class="uni-info">获取值: {{data.alignContentActual}}</text>
+        <view class="test-box">
+          <text ref="textRef" class="demo-text">当前 align-content</text>
+        </view>
+      </view>
+
+      <view class="test-column uni-common-mt">
+        <text class="uni-title-text">拍平</text>
+        <text class="uni-info">设置值: {{data.alignContent}}</text>
+        <text class="uni-info">获取值: {{data.alignContentActualFlat}}</text>
+        <view class="test-box">
+          <text ref="textRefFlat" class="demo-text" flatten>当前 align-content</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="uni-common-mt uni-common-mb">
+      <enum-data-checkbox :items="alignContentEnum" title="align-content 枚举值" :compact="true"
+        @change="radioChangeAlignContent"></enum-data-checkbox>
+      <input-data :defaultValue="data.alignContent" title="align-content 自定义值" type="text"
+        @confirm="changeAlignContent"></input-data>
+    </view>
+  </view>
+</template>
+
+<script setup lang="ts">
+  import { ItemType } from '@/components/enum-data-checkbox/enum-data-checkbox-types'
+
+  const alignContentEnum: ItemType[] = [
+    { value: 1, name: 'flex-start' },
+    { value: 2, name: 'flex-end' },
+    { value: 3, name: 'center' }
+  ]
+
+  const data = reactive({
+    alignContent: 'flex-start',
+    alignContentActual: '',
+    alignContentActualFlat: ''
+  })
+  const textRef = ref(null as UniTextElement | null)
+  const textRefFlat = ref(null as UniTextElement | null)
+
+  const changeAlignContent = (value: string) => {
+    data.alignContent = value
+    textRef.value?.style.setProperty('align-content', value)
+    textRefFlat.value?.style.setProperty('align-content', value)
+    nextTick(() => {
+      data.alignContentActual = textRef.value?.style.getPropertyValue('align-content') ?? ''
+      data.alignContentActualFlat = textRefFlat.value?.style.getPropertyValue('align-content') ?? ''
+    })
+  }
+
+  const radioChangeAlignContent = (index: number) => {
+    const value = alignContentEnum.find((item): boolean => item.value === index)?.name
+    if (value != null) {
+      changeAlignContent(value)
+    }
+  }
+
+  onReady(() => {
+    changeAlignContent(data.alignContent)
+  })
+</script>
+
+<style>
+  .demo-box {
+    flex-direction: row;
+    margin-top: 10px;
+  }
+
+  .demo-column {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    background-color: gray;
+  }
+
+  .demo-text {
+    height: 64px;
+    font-size: 14px;
+    background-color: lightgray;
+    text-align: center;
+  }
+
+  .align-content-flex-start {
+    align-content: flex-start;
+  }
+
+  .align-content-center {
+    align-content: center;
+  }
+
+  .align-content-flex-end {
+    align-content: flex-end;
+  }
+
+  .common-box {
+    flex-direction: row;
+  }
+
+  .test-column {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .test-box {
+    padding: 10px;
+    background-color: gray;
+  }
+</style>

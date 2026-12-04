@@ -63,6 +63,17 @@ describe('easyinput', () => {
     expect(await page.data('data.eyesCount')).toBe(2)
   })
 
+  it('focuses the input after clearing while unfocused', async () => {
+    const basicInput = await page.$('.test-basic-input')
+    const clearIcon = await page.$('.test-clear-icon')
+    await clearIcon.tap()
+    await page.waitFor(50)
+
+    expect(await basicInput.value()).toBe('')
+    expect(await basicInput.attribute('focus')).toBe('true')
+    expect(await page.data('data.clearCount')).toBe(1)
+  })
+
   it('keeps clear when a later blur carries the value from before clear', async () => {
     const basicInput = await page.$('.test-basic-input')
     await basicInput.trigger('focus', { value: '初始内容' })

@@ -94,6 +94,7 @@ export class NativeWebView {
             bodyElement = bodyElement.parentElement;
         }
         this.webViewImpl!.mRenderContainer = bodyElement.getAndroidView();
+		const nativeWebView = this;
 		this.webViewImpl?.setEventCallback(new (class implements EventCallback {
 			override onError(errCode : number, errMsg : string, fullUrl : string) {
 				let url = fullUrl;
@@ -171,6 +172,9 @@ export class NativeWebView {
 				} else if (sourceId.includes('/static')) {
 					console.log(`${message} at ${sourceId.slice(sourceId.indexOf('static'))}:${lineNumber}`);
 				}
+			}
+			override onRenderProcessExit() {
+				nativeWebView.webViewImpl = null;
 			}
 		}));
 	}

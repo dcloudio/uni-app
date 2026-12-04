@@ -3,9 +3,9 @@
 		<view v-if="caseNames.length > 1" id="grid-case-picker" class="case-picker">
 		  <text class="case-label">测试项 · {{ caseNames[data.caseIndex] }}</text>
 		</view>
-    <view id="grid-preview" class="preview">
+    <view id="grid-preview" class="preview" :style="initialStyles[0]">
       <view v-for="(label, index) in labels" :key="label" :id="'grid-cell-' + (index + 1)"
-        class="grid-cell" :class="'grid-cell-' + (index + 1)">
+        class="grid-cell" :class="'grid-cell-' + (index + 1)" :style="initialStyles[index + 1]">
         <text class="cell-label">{{ label }}</text>
       </view>
     </view>
@@ -32,9 +32,9 @@
 			</radio-group>
 			
 			<text class="note">{{ current.note }}</text>
-      <view class="results">
+      <view class="results" :class="data.appliedPresetIndex < 0 ? '' : 'grid-ready-' + data.caseIndex + '-' + data.appliedPresetIndex">
         <text class="result">设置值：{{ data.requested }}</text>
-        <text v-for="line in data.readback" :key="line" class="result">{{ line }}</text>
+        <text v-for="(line, index) in data.readback" :key="index" class="result">{{ line }}</text>
         <text v-if="data.status != ''" class="result">{{ data.status }}</text>
       </view>
       
@@ -62,23 +62,50 @@
 <script setup lang="ts">
   import { GridCase, GridWrite } from './grid-cases'
 
-  const props = defineProps<{ cases: GridCase[] }>()
+  const props = defineProps<{
+    cases: GridCase[]
+    resetStyles?: GridWrite[]
+  }>()
   const labels = ['A', 'B', 'C', 'D', 'E', 'F']
+  const initialCase = props.cases[0]
+  const initialPreset = initialCase.values[0] ?? ''
+  const hasInitialPreset = initialCase.values.length > 0
+  // 首帧按动态用例相同的顺序声明样式，后续交互仍由样式 API 写入。
+  const initialStyles = ['', ...labels.map((): string => '')]
+  const initialWrites: GridWrite[] = [...(initialCase.setup ?? [])]
+  if (hasInitialPreset) {
+    initialWrites.push(
+      ...(initialCase.before ?? []),
+      { property: initialCase.property, cell: initialCase.cell, value: initialPreset },
+      ...(initialCase.after ?? [])
+    )
+  }
+  initialWrites.forEach((style) => {
+    const cell = style.cell ?? 0
+    let value = style.value
+    // #ifdef APP
+    // 原生模板样式解析使用 flex-start，动态 API 也接受用例中的 start。
+    if (style.property == 'justify-content' && value == 'start') value = 'flex-start'
+    // #endif
+    initialStyles[cell] += style.property + ': ' + value + ';'
+  })
+
   const data = reactive({
     caseIndex: 0,
-    presetIndex: -1,
+    presetIndex: hasInitialPreset ? 0 : -1,
+    appliedPresetIndex: -1,
     invalidIndex: -1,
     showCases: false,
-    input: '',
-    requested: '',
-    readback: [] as string[],
+    input: initialPreset,
+    requested: hasInitialPreset ? requestedValue(initialCase.property, initialPreset) : '请选择下方拒绝用例',
+    readback: (initialCase.read ?? [initialCase.property]).map((name): string => name + ' = …'),
     status: ''
   })
   const current = computed((): GridCase => props.cases[data.caseIndex])
   const caseNames = computed((): string[] => props.cases.map((item): string => item.title ?? item.property))
   const invalidValues = computed((): string[] => current.value.invalid ?? [])
   let revision = 0
-  let activeCase: GridCase | null = null
+  let activeCase = initialCase
 
   function element(cell: number): UniElement | null {
     return uni.getElementById(cell == 0 ? 'grid-preview' : 'grid-cell-' + cell)
@@ -88,6 +115,15 @@
     styles?.forEach((style) => {
       element(style.cell ?? 0)?.style.setProperty(style.property, style.value)
     })
+  }
+
+  function resetValue(property: string, cell: number): string {
+    const reset = props.resetStyles?.find((item) => item.property == property && (item.cell ?? 0) == cell)
+    return reset?.value ?? ''
+  }
+
+  function requestedValue(property: string, value: string): string {
+    return property + ' = ' + (value == '' ? '（清空）' : value)
   }
 
   function readStyles(test: GridCase, target: UniElement): string[] {
@@ -126,13 +162,13 @@
 
   async function applyValue(value: string, invalid: boolean = false) {
     const test = current.value
+    const id = ++revision
+    data.appliedPresetIndex = -1
     const target = element(test.cell ?? 0)
     if (target == null) {
       data.status = '未能找到测试元素'
       return
     }
-    const id = ++revision
-
     if (invalid) {
       data.invalidIndex = (test.invalid ?? []).indexOf(value)
     } else {
@@ -140,14 +176,15 @@
       data.invalidIndex = -1
     }
     data.input = value
-    data.requested = test.property + ' = ' + (value == '' ? '（清空）' : value)
+    data.requested = requestedValue(test.property, value)
     data.status = invalid ? '正在校验…' : '正在应用样式…'
     try {
       const oldLayout = invalid ? await measureLayout() : null
       if (id != revision) return
       const oldStyle = invalid ? readStyles(test, target).join(' | ') : ''
       if (!invalid) writeStyles(test.before)
-      target.style.setProperty(test.property, value)
+      const appliedValue = !invalid && value == '' ? resetValue(test.property, test.cell ?? 0) : value
+      target.style.setProperty(test.property, appliedValue)
       if (!invalid) writeStyles(test.after)
 
       const layout = invalid ? await measureLayout() : null
@@ -156,6 +193,7 @@
       const readback = readStyles(test, target)
       data.readback = readback
       if (!invalid) {
+        data.appliedPresetIndex = data.presetIndex
         data.status = ''
       } else if (oldLayout == null || layout == null) {
         data.status = '未能校验布局'
@@ -176,8 +214,23 @@
       ...(test.after ?? [])
     ]
     styles.forEach((style) => {
-      element(style.cell ?? 0)?.style.setProperty(style.property, '')
+      const cell = style.cell ?? 0
+      element(cell)?.style.setProperty(style.property, resetValue(style.property, cell))
     })
+  }
+
+  async function readCase(test: GridCase, id: number) {
+    try {
+      await waitForLayout()
+      if (id != revision) return
+      const target = element(test.cell ?? 0)
+      if (target != null) {
+        data.readback = readStyles(test, target)
+        data.appliedPresetIndex = data.presetIndex
+      }
+    } catch (error) {
+      if (id == revision) data.status = '读取样式失败：' + String(error)
+    }
   }
 
   async function setupCase(index: number) {
@@ -185,6 +238,7 @@
     const previous = activeCase
     data.caseIndex = index
     data.presetIndex = -1
+    data.appliedPresetIndex = -1
     data.invalidIndex = -1
     const test = current.value
     data.readback = []
@@ -192,7 +246,7 @@
     data.status = ''
     await nextTick()
     if (id != revision) return
-    if (previous != null) clearCase(previous)
+    clearCase(previous)
 
     activeCase = test
     writeStyles(test.setup)
@@ -201,14 +255,7 @@
     } else {
       data.input = ''
       data.requested = '请选择下方拒绝用例'
-      try {
-        await waitForLayout()
-        if (id != revision) return
-        const target = element(test.cell ?? 0)
-        if (target != null) data.readback = readStyles(test, target)
-      } catch (error) {
-        if (id == revision) data.status = '读取样式失败：' + String(error)
-      }
+      await readCase(test, id)
     }
   }
 
@@ -243,7 +290,7 @@
   }
 
   onMounted(() => {
-    setupCase(0)
+    readCase(initialCase, revision)
   })
 </script>
 
@@ -350,6 +397,7 @@
   .result {
     color: #182b42;
     font-size: 13px;
+    line-height: 18px;
     margin-top: 2px;
   }
 

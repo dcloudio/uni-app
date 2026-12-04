@@ -44,6 +44,13 @@
       </navigator>
     </view>
     <!-- #endif -->
+    <!-- #ifdef APP-IOS -->
+    <view class="uni-btn-v">
+      <navigator url="/pages/component/web-view/web-view-input-accessory-view">
+        <button type="primary">ios-hide-input-accessory-view</button>
+      </navigator>
+    </view>
+    <!-- #endif -->
     <!-- #ifdef APP-ANDROID || APP-HARMONY || APP-IOS -->
     <boolean-data :value="true" title="显示横向滚动条" @change="changeHorizontalScrollBarAccess"></boolean-data>
     <boolean-data :value="true" title="显示竖向滚动条" @change="changeVerticalScrollBarAccess"></boolean-data>

@@ -22,6 +22,7 @@ import Parcelable from 'android.os.Parcelable';
 import FileProvider from 'androidx.core.content.FileProvider';
 import Build from 'android.os.Build';
 import Manifest from 'android.Manifest';
+import PackageManager from 'android.content.pm.PackageManager';
 import Listener from 'io.dcloud.uts.androidtranscoder.MediaTranscoder.Listener';
 import MediaTranscoder from 'io.dcloud.uts.androidtranscoder.MediaTranscoder';
 import MediaFormatStrategyPresets from 'io.dcloud.uts.androidtranscoder.format.MediaFormatStrategyPresets';
@@ -35,6 +36,66 @@ const GALLERY_MEDIA_PICKER_RESULT = 1004;
 
 const mediaCachePath = UTSAndroid.getAppCachePath() + "uni-media/"
 const ASSETS_PATH = '/android_asset/'
+
+function requestAlbumPermission(openAlbum : (useSystem : boolean) => void, onDenied : () => void) {
+	const activity = getUniActivity()!
+	const targetSdkVersion = activity.applicationInfo.targetSdkVersion
+	const useMediaPermissions = Build.VERSION.SDK_INT >= 33 && targetSdkVersion >= 33
+	const fullPermissions : string[] = useMediaPermissions
+		? ["android.permission.READ_MEDIA_IMAGES", "android.permission.READ_MEDIA_VIDEO"]
+		: [Manifest.permission.READ_EXTERNAL_STORAGE]
+	const supportsLimitedAccess = Build.VERSION.SDK_INT >= 34 && targetSdkVersion >= 34
+	const limitedPermission = "android.permission.READ_MEDIA_VISUAL_USER_SELECTED"
+	// 有限访问时，框架的权限检查可能把媒体读取权限也报告为已授权。
+	const isGranted = (permission : string) : boolean => {
+		return activity.packageManager.checkPermission(permission, activity.packageName) == PackageManager.PERMISSION_GRANTED
+	}
+	const hasFullAccess = fullPermissions.every(isGranted)
+	if (hasFullAccess) {
+		openAlbum(false)
+		return
+	}
+
+	if (Build.VERSION.SDK_INT < 33) {
+		let handled = false
+		const finish = (granted : boolean) => {
+			if (handled) return
+			handled = true
+			if (granted && isGranted(Manifest.permission.READ_EXTERNAL_STORAGE)) {
+				openAlbum(false)
+			} else {
+				onDenied()
+			}
+		}
+		UTSAndroid.requestSystemPermission(activity, fullPermissions, (allRight : boolean, _granted : string[]) => {
+			finish(allRight)
+		}, (_ : boolean, _granted : string[]) => {
+			finish(false)
+		}, targetSdkVersion >= 33)
+		return
+	}
+
+	if (supportsLimitedAccess && isGranted(limitedPermission)) {
+		openAlbum(true)
+		return
+	}
+	const requestPermissions : string[] = supportsLimitedAccess
+		? ["android.permission.READ_MEDIA_IMAGES", "android.permission.READ_MEDIA_VIDEO", limitedPermission]
+		: fullPermissions
+	let handled = false
+	const onPermissionResult = (_ : boolean, _granted : string[]) => {
+		// 部分授权可能同时触发成功和失败回调。
+		if (handled) return
+		handled = true
+		const full = fullPermissions.every(isGranted)
+		const limited = supportsLimitedAccess && isGranted(limitedPermission)
+		// 本次获得有限访问时先使用自定义相册，下次进入再走系统选择器。
+		const useSystem = !full && !limited
+		openAlbum(useSystem)
+	}
+	UTSAndroid.requestSystemPermission(activity, requestPermissions, onPermissionResult, onPermissionResult,
+		supportsLimitedAccess || (!useMediaPermissions && targetSdkVersion >= 33))
+}
 
 export function chooseMediaImage(option : ChooseImageOptions) {
 	uniChooseImage(option, function (count : number, compressed : boolean, index : number) {
@@ -54,34 +115,28 @@ export function chooseMediaImage(option : ChooseImageOptions) {
 					option.complete?.(error)
 				})
 			}
-		} else {
+		} else if (index == 0) {
 			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-				let requestPermissionList : Array<string> = [Manifest.permission.CAMERA]
-				if (index == 1) {
-					requestPermissionList = [Manifest.permission.READ_EXTERNAL_STORAGE]
-					if (getUniActivity()!.getApplicationInfo().targetSdkVersion >= 33) {
-						requestPermissionList = ["android.permission.READ_MEDIA_IMAGES"]
-					}
-				}
-				UTSAndroid.requestSystemPermission(UTSAndroid.getUniActivity()!, requestPermissionList, (a : boolean, b : string[]) => {
-					if (index == 0) {
-						openCameraForImage(option, compressed)
-					} else {
-						openAlbumForImage(option, count, 100)
-					}
+				UTSAndroid.requestSystemPermission(UTSAndroid.getUniActivity()!, [Manifest.permission.CAMERA], (a : boolean, b : string[]) => {
+					openCameraForImage(option, compressed)
 				}, (a : boolean, b : string[]) => {
-					// 失败回调
 					let error = new MediaErrorImpl(1101005, UniError_ChooseImage);
 					option.fail?.(error)
 					option.complete?.(error)
 				})
 			} else {
-				if (index == 0) {
-					openCameraForImage(option, compressed)
-				} else if (index == 1) {
-					openAlbumForImage(option, count, 101)
-				}
+				openCameraForImage(option, compressed)
 			}
+		} else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+			requestAlbumPermission((useSystem : boolean) => {
+				openAlbumForImage(option, count, 100, useSystem)
+			}, () => {
+				let error = new MediaErrorImpl(1101005, UniError_ChooseImage);
+				option.fail?.(error)
+				option.complete?.(error)
+			})
+		} else {
+			openAlbumForImage(option, count, 100)
 		}
 	})
 }
@@ -194,7 +249,7 @@ var albumFunction : ((requestCode : Int, resultCode : Int, data ?: Intent) => vo
  * count
  * type PICKER_IMAGE = 100 PICKER_VIDEO = 102 PICKER_IMAGE_VIDEO = 101
  */
-function openAlbumForImage(option : ChooseImageOptions, count : number, type : number) {
+function openAlbumForImage(option : ChooseImageOptions, count : number, type : number, useSystem : boolean = false) {
 	if (albumFunction != null) {
 		UTSAndroid.offAppActivityResult(albumFunction!)
 	}
@@ -239,7 +294,7 @@ function openAlbumForImage(option : ChooseImageOptions, count : number, type : n
 		}
 	}
 	UTSAndroid.onAppActivityResult(albumFunction!)
-	openGalleryActivity(count, type, false, option.sizeType, option.crop, option.pageOrientation, option.albumMode);
+	openGalleryActivity(count, type, false, option.sizeType, option.crop, option.pageOrientation, useSystem ? "system" : option.albumMode);
 }
 
 export function chooseMediaVideo(options : ChooseVideoOptions) {
@@ -260,40 +315,28 @@ export function chooseMediaVideo(options : ChooseVideoOptions) {
 					options.complete?.(error)
 				})
 			}
-		} else {
+		} else if (index == 0) {
 			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-				let requestPermissionList : Array<string> = [Manifest.permission.CAMERA]
-				if (index == 1) {
-					requestPermissionList = [Manifest.permission.READ_EXTERNAL_STORAGE]
-					if (getUniActivity()!.getApplicationInfo().targetSdkVersion >= 33) {
-						requestPermissionList = ["android.permission.READ_MEDIA_VIDEO"]
-					}
-				}
-				UTSAndroid.requestSystemPermission(UTSAndroid.getUniActivity()!, requestPermissionList, (a : boolean, b : string[]) => {
-					if (index == 0) {
-						openCameraForVideo(options, compressed)
-					} else {
-						openAlbumForVideo(options, count, 102, compressed)
-					}
+				UTSAndroid.requestSystemPermission(UTSAndroid.getUniActivity()!, [Manifest.permission.CAMERA], (a : boolean, b : string[]) => {
+					openCameraForVideo(options, compressed)
 				}, (a : boolean, b : string[]) => {
-					// 失败回调
-					if (index == 0) {
-						let error = new MediaErrorImpl(1101005, UniError_ChooseVideo);
-						options.fail?.(error)
-						options.complete?.(error)
-					} else {
-						let error = new MediaErrorImpl(1101005, UniError_ChooseVideo);
-						options.fail?.(error)
-						options.complete?.(error)
-					}
+					let error = new MediaErrorImpl(1101005, UniError_ChooseVideo);
+					options.fail?.(error)
+					options.complete?.(error)
 				})
 			} else {
-				if (index == 0) {
-					openCameraForVideo(options, compressed)
-				} else if (index == 1) {
-					openAlbumForVideo(options, count, 102, compressed)
-				}
+				openCameraForVideo(options, compressed)
 			}
+		} else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+			requestAlbumPermission((useSystem : boolean) => {
+				openAlbumForVideo(options, count, 102, compressed, useSystem)
+			}, () => {
+				let error = new MediaErrorImpl(1101005, UniError_ChooseVideo);
+				options.fail?.(error)
+				options.complete?.(error)
+			})
+		} else {
+			openAlbumForVideo(options, count, 102, compressed)
 		}
 	})
 }
@@ -421,7 +464,7 @@ class MediaTranscoderListener implements Listener {
 
 var openAlbumFunction : ((requestCode : Int, resultCode : Int, data ?: Intent) => void) | null = null
 
-function openAlbumForVideo(option : ChooseVideoOptions, count : number, type : number, compressed : boolean) {
+function openAlbumForVideo(option : ChooseVideoOptions, count : number, type : number, compressed : boolean, useSystem : boolean = false) {
 	if (openAlbumFunction != null) {
 		UTSAndroid.offAppActivityResult(openAlbumFunction!)
 	}
@@ -465,7 +508,7 @@ function openAlbumForVideo(option : ChooseVideoOptions, count : number, type : n
 		}
 	}
 	UTSAndroid.onAppActivityResult(openAlbumFunction!)
-	openGalleryActivity(count, type, compressed, null, null, option.pageOrientation, option.albumMode);
+	openGalleryActivity(count, type, compressed, null, null, option.pageOrientation, useSystem ? "system" : option.albumMode);
 }
 
 function openGalleryActivity(count : number, type : number, compressed : boolean, sizeType ?: (string[]) | null, crop ?: ChooseImageCropOptions | null, pageOrientation ?: ChooseImagePageOrientation | null, useSystem : string | null) {

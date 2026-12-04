@@ -1,6 +1,6 @@
 <template>
   <scroll-view class="page" direction="vertical">
-    <GridTest :cases="cases">
+    <GridTest :cases="cases" :reset-styles="resetStyles">
       <view class="overview">
         <text class="title">CSS Grid</text>
         <text class="intro">查看样式读回与网格预览，验证 Grid 布局。</text>
@@ -11,7 +11,9 @@
 
 <script setup lang="ts">
   import GridTest from './grid-test.uvue'
-  import { GridCase } from './grid-cases'
+  import { GridCase, GridWrite } from './grid-cases'
+
+  const resetStyles: GridWrite[] = [{ property: 'display', value: 'grid' }]
 
   const cases: GridCase[] = [
     {

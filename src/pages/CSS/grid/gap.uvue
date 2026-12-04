@@ -1,12 +1,15 @@
 <template>
   <scroll-view class="page" direction="vertical">
-    <GridTest :cases="cases" />
+    <GridTest :cases="cases" :reset-styles="resetStyles" />
   </scroll-view>
 </template>
 
 <script setup lang="ts">
   import GridTest from './grid-test.uvue'
-  import { GridCase } from './grid-cases'
+  import { GridCase, GridWrite } from './grid-cases'
+
+  const resetStyles: GridWrite[] = ['gap', 'row-gap', 'column-gap', 'grid-row-gap', 'grid-column-gap']
+    .map((property): GridWrite => ({ property, value: '4px' }))
 
   const sideValues = ['10px', '20rpx', '5%', 'calc(3% + 4px)', '0', '4px 8px']
   const sideInvalid = ['normal', '-8px', '4px 8px 12px']

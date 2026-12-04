@@ -31,6 +31,7 @@ import android.webkit.GeolocationPermissions
 import android.webkit.JavascriptInterface
 import android.webkit.MimeTypeMap
 import android.webkit.PermissionRequest
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.SslErrorHandler
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
@@ -42,6 +43,7 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import android.widget.Toast
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.FileProvider
@@ -149,6 +151,8 @@ class NativeWebViewImpl @JvmOverloads constructor(
 
     /** 调试模式 */
     private var mDebug = false
+
+    private var mDestroyed = false
 
     init {
         initWebView()
@@ -269,10 +273,18 @@ class NativeWebViewImpl @JvmOverloads constructor(
     }
 
     fun destroy() {
+        destroyInternal(false)
+    }
+
+    private fun destroyInternal(processExit: Boolean) {
+        if (mDestroyed) return
+        mDestroyed = true
         if (mCustomViewShow) {
             (mCustomView?.parent as? ViewGroup)?.removeView(mCustomView)
             mCustomView = null
-            mCustomViewCallback?.onCustomViewHidden()
+            if (!processExit) {
+                mCustomViewCallback?.onCustomViewHidden()
+            }
             mCustomViewCallback = null
             mCustomViewShow = false
             setSystemBarsVisible(true)
@@ -281,7 +293,7 @@ class NativeWebViewImpl @JvmOverloads constructor(
         if (mAppThemeChangedListenerId != 0) {
             UTSAndroid.offAppThemeChanged(mAppThemeChangedListenerId)
         }
-        if (showProgress()) {
+        if (processExit || showProgress()) {
             (mWebViewProgressBar.parent as? ViewGroup)?.removeView(mWebViewProgressBar)
             mWebViewProgressBar.destroy()
         }
@@ -426,6 +438,14 @@ class NativeWebViewImpl @JvmOverloads constructor(
                 override fun onScaleChanged(view: WebView?, oldScale: Float, newScale: Float) {
                     super.onScaleChanged(view, oldScale, newScale)
                     mWebView.mScale = newScale
+                }
+                
+                @RequiresApi(Build.VERSION_CODES.O)
+                override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+                    if (view != mWebView) return false
+                    mEventCallback?.onRenderProcessExit()
+                    destroyInternal(true)
+                    return true
                 }
             }
             webChromeClient = object : WebChromeClient() {
@@ -1020,6 +1040,7 @@ interface EventCallback {
     fun onMessage(params: String, type: Number)
     fun onContentHeightChange(height: Number)
     fun onConsoleMessage(message: String, lineNumber: Number, sourceId: String)
+    fun onRenderProcessExit()
 }
 
 private class DisableMenuCallback() : ActionMode.Callback {

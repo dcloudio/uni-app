@@ -593,6 +593,14 @@
 			}
 		},
 		// #endif
+    // #ifdef APP-IOS
+    {
+    	"path": "pages/component/web-view/web-view-input-accessory-view",
+    	"style": {
+    		"navigationBarTitleText": "web-view-input-accessory-view"
+    	}
+    },
+    // #endif
 		// #ifdef APP-ANDROID || APP-HARMONY || APP-IOS || WEB
 		{
 			"path": "pages/component/web-view/web-view/web-view-local",
@@ -3252,7 +3260,7 @@
 						"navigationBarTitleText": "窗口自适应导航栏",
 						"navigationStyle": "custom",
 						"pageOrientation": "auto",
-						"iosDisableVerticalBar": false,
+						"iosVerticalBarBehavior": "automatic",
 						"disableScroll": true
 					}
 				},
@@ -3262,7 +3270,7 @@
 						"navigationBarTitleText": "二级自适应导航栏",
 						"navigationStyle": "custom",
 						"pageOrientation": "auto",
-						"iosDisableVerticalBar": false,
+						"iosVerticalBarBehavior": "automatic",
 						"disableScroll": true
 					}
 				},
@@ -3289,7 +3297,7 @@
 						"navigationBarTitleText": "TabBar 窗口自适应",
 						"navigationStyle": "custom",
 						"pageOrientation": "auto",
-						"iosDisableVerticalBar": false,
+						"iosVerticalBarBehavior": "automatic",
 						"disableScroll": true
 					}
 				},
@@ -3682,7 +3690,7 @@
 					"path": "grid/gap",
 					"group": "2,9",
 					"style": {
-						"navigationBarTitleText": "行列间距",
+						"navigationBarTitleText": "行列间距(gap)",
 						"disableScroll": true
 					}
 				},
@@ -4019,6 +4027,13 @@
 					}
 				},
 				{
+					"path": "text/align-content",
+					"group": "2,16,19",
+					"style": {
+						"navigationBarTitleText": "align-content"
+					}
+				},
+				{
 					"path": "text/font-family-icon",
 					"style": {
 						"navigationBarTitleText": "font-family: uni-icon"
@@ -4119,6 +4134,13 @@
 					}
 				},
 				{
+					"path": "transform/transform",
+					"group": "2,19",
+					"style": {
+						"navigationBarTitleText": "transform"
+					}
+				},
+				{
 					"path": "transform/translate",
 					"group": "2,19",
 					"style": {
@@ -4140,6 +4162,12 @@
 					}
 				},
 				{
+					"path": "transform/transform-origin",
+					"style": {
+						"navigationBarTitleText": "transform-origin"
+					}
+				},
+				{
 					"path": "variable/variable",
 					"group": "2,23",
 					"style": {
@@ -4152,12 +4180,6 @@
 					"group": "2,13",
 					"style": {
 						"navigationBarTitleText": "overflow-visible-event"
-					}
-				},
-				{
-					"path": "transform/transform-origin",
-					"style": {
-						"navigationBarTitleText": "transform-origin"
 					}
 				},
 				{
@@ -4292,9 +4314,19 @@
 					"path": "layout/gap",
 					"group": "2,7,0",
 					"style": {
-						"navigationBarTitleText": "gap"
+						"navigationBarTitleText": "gap (flex)"
 					}
 				}
+				// #ifdef VUE3-VAPOR
+				,{
+					"path": "layout/grid-gap",
+					"group": "2,7,1",
+					"style": {
+						"navigationBarTitleText": "gap (grid)",
+						"disableScroll": true
+					}
+				}
+				// #endif
 			]
 		}
 	],
@@ -5358,6 +5390,10 @@
 						{
 							"id": "css.properties.gap.gap",
 							"name": "gap"
+						},
+						{
+							"id": "css.properties.gap.grid-gap",
+							"name": "grid-gap"
 						}
 					]
 				},
@@ -5590,6 +5626,10 @@
 						{
 							"id": "css.properties.text.word-break",
 							"name": "word-break"
+						},
+						{
+							"id": "css.properties.text.align-content",
+							"name": "align-content"
 						}
 					]
 				},

@@ -42,7 +42,6 @@
     cross_axis_count: number;
     main_axis_gap: number;
     cross_axis_gap: number;
-    waterflowPadding: Array<number>;
     isLoadingMore: boolean;
     hasMore: boolean;
     osHarmonySDKAPIVersion: number;
@@ -83,7 +82,6 @@
     cross_axis_count: 2,
     main_axis_gap: 2,
     cross_axis_gap: 2,
-    waterflowPadding: [10, 5, 10, 5],
     isLoadingMore: false,
     hasMore: true,
     osHarmonySDKAPIVersion: 0
@@ -283,7 +281,6 @@
     data.cross_axis_count = 4
     data.main_axis_gap = 6
     data.cross_axis_gap = 6
-    data.waterflowPadding = [5, 10, 5, 10]
   }
   //仅自动化测试调用
   const testModifyWaterflowSingleRow = () => {
@@ -349,7 +346,7 @@
       @refresherrefresh="waterflow_refresherrefresh" @refresherrestore="waterflow_refresherrestore"
       @refresherabort="waterflow_refresherabort" @scrolltoupper="waterflow_scrolltoupper" ref="waterflowRef"
       @scrolltolower="waterflow_scrolltolower" @scroll="waterflow_scroll" @scrollend="waterflow_scrollend"
-      style="width:100%; " id="waterflow" :padding="data.waterflowPadding">
+      class="waterflow" id="waterflow">
 
       <flow-item v-for="(item, index) in data.scrollData" :key="index" :id="item.text" @click="flow_item_click"
         :style="{'height' : item.height}" @touchstart="flow_item_touchstart" @touchmove="flow_item_touchmove"
@@ -441,6 +438,10 @@
     border-bottom: 1px solid rgba(0, 0, 0, .06);
     flex-direction: row;
     justify-content: center;
+  }
+
+  .waterflow {
+    padding: 10px 5px;
   }
 
   .flow-item {

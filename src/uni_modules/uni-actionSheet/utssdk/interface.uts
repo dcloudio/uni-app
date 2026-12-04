@@ -540,64 +540,6 @@ export type ShowActionSheetOptions = {
    */
   title?: string | null,
   /**
-   * 警示文案
-   * @uniPlatform {
-   *  "app": {
-   *    "android": {
-   *      "uniVer": "√",
-   *      "uniUtsPlugin": "x",
-   *      "unixVer": "3.91",
-   *      "unixVaporVer": "5.21"
-   *    },
-   *    "ios": {
-   *      "uniVer": "√",
-   *      "uniUtsPlugin": "x",
-   *      "unixVer": "4.11",
-   *      "unixUtsPlugin": "4.11",
-   *      "unixVaporVer": "5.11"
-   *    },
-   *    "harmony": {
-   *      "uniVer": "4.23",
-   *      "unixVer": "4.61",
-   *      "unixVaporVer": "5.0"
-   *    }
-   *  },
-   *  "mp": {
-   *    "weixin": {
-   *      "uniVer": "√",
-   *      "unixVer": "4.41"
-   *    },
-   *    "alipay": {
-   *      "uniVer": "√",
-   *      "unixVer": "5.31"
-   *    },
-   *    "baidu": {
-   *      "uniVer": "√",
-   *    },
-   *    "toutiao": {
-   *      "uniVer": "√",
-   *    },
-   *    "lark": {
-   *      "uniVer": "√",
-   *    },
-   *    "qq": {
-   *      "uniVer": "√",
-   *    },
-   *    "kuaishou": {
-   *      "uniVer": "√",
-   *    },
-   *    "jd": {
-   *      "uniVer": "√",
-   *    }
-   *  },
-   *  "web": {
-   *    "uniVer": "√",
-   *    "unixVer": "4.0"
-   *  }
-   * }
-   */
-  alertText?: string | null,
-  /**
    * 按钮的文字数组
    * @uniPlatform {
    *  "app": {

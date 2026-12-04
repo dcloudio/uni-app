@@ -3,8 +3,19 @@
     sliderValue: number;
     sliderModelValue: number;
     sliderModelChangeValue: number;
+    sliderModelValueOnChange: number;
     sliderModelChangeCount: number;
     sliderModelChangeSource: string;
+    sliderModelChangingValue: number;
+    sliderModelValueOnChanging: number;
+    sliderNumberModelValue: number;
+    sliderNumberEventValue: number;
+    sliderNumberModelInHandler: number;
+    sliderLazyModelValue: number;
+    sliderLazyChangingValue: number;
+    sliderLazyModelOnChanging: number;
+    sliderLazyChangeValue: number;
+    sliderLazyModelOnChange: number;
     sliderBlockSize: number;
     sliderBackgroundColor: string;
     sliderActiveColor: string;
@@ -27,8 +38,19 @@
     sliderValue: 50,
     sliderModelValue: 50,
     sliderModelChangeValue: -1,
+    sliderModelValueOnChange: -1,
     sliderModelChangeCount: 0,
     sliderModelChangeSource: '',
+    sliderModelChangingValue: -1,
+    sliderModelValueOnChanging: -1,
+    sliderNumberModelValue: 50,
+    sliderNumberEventValue: -1,
+    sliderNumberModelInHandler: -1,
+    sliderLazyModelValue: 50,
+    sliderLazyChangingValue: -1,
+    sliderLazyModelOnChanging: -1,
+    sliderLazyChangeValue: -1,
+    sliderLazyModelOnChange: -1,
     sliderBlockSize: 20,
     sliderBackgroundColor: "#000000",
     sliderActiveColor: "#FFCC33",
@@ -53,9 +75,36 @@
 
   const sliderModelChange = (e: UniSliderChangeEvent, id: string) => {
     data.sliderModelChangeValue = e.detail.value;
+    data.sliderModelValueOnChange = data.sliderModelValue;
     data.sliderModelChangeCount++;
     data.sliderModelChangeSource = id;
   }
+
+  const sliderModelChanging = (e: UniSliderChangeEvent) => {
+    data.sliderModelChangingValue = e.detail.value;
+    data.sliderModelValueOnChanging = data.sliderModelValue;
+  }
+
+  // #ifdef MP
+  const sliderNumberEvent = (e: UniSliderChangeEvent) => {
+    data.sliderNumberEventValue = e.detail.value;
+  }
+  const sliderNumberObserveModel = (_e: UniSliderChangeEvent) => {
+    data.sliderNumberModelInHandler = data.sliderNumberModelValue;
+  }
+  const sliderNumberHandlers = [sliderNumberEvent, sliderNumberObserveModel]
+  // #endif
+
+  // #ifdef WEB || APP || MP-WEIXIN
+  const sliderLazyChanging = (e: UniSliderChangeEvent) => {
+    data.sliderLazyChangingValue = e.detail.value;
+    data.sliderLazyModelOnChanging = data.sliderLazyModelValue;
+  }
+  const sliderLazyChange = (e: UniSliderChangeEvent) => {
+    data.sliderLazyChangeValue = e.detail.value;
+    data.sliderLazyModelOnChange = data.sliderLazyModelValue;
+  }
+  // #endif
 
   const slider_click = () => {
     console.log("组件被点击时触发");
@@ -140,7 +189,7 @@
   }
 
   // #ifdef WEB
-  function getSliderModelTapPointForTest({ id, value }: { id: string; value: number }) {
+  function getSliderModelPointForTest({ id, value }: { id: string; value: number }) {
     const slider = document.getElementById(id)
     if (slider == null) throw new Error('未找到 slider：' + id)
     slider.scrollIntoView({ block: 'center', behavior: 'instant' })
@@ -171,7 +220,7 @@
   defineExpose({
     data,
     // #ifdef WEB
-    getSliderModelTapPointForTest,
+    getSliderModelPointForTest,
     // #endif
     // #ifdef APP
     scrollToSliderModelForTest,
@@ -259,19 +308,42 @@
         <slider :show-value="true" backgroundColor="rgba(32,32,32,0.5)" valueColor="#555" track-class="dark-track" thumb-class="dark-thumb"/>
       </view>
 
-      <!-- #ifndef MP -->
       <view>
         <page-head title="双向绑定"></page-head>
         <view class="uni-title">v-model</view>
-        <slider id="slider-v-model" v-model="data.sliderModelValue" :show-value="true" @change="sliderModelChange($event, 'slider-v-model')" />
+        <slider id="slider-v-model" v-model="data.sliderModelValue" :show-value="true" @changing="sliderModelChanging" @change="sliderModelChange($event, 'slider-v-model')" />
+        <!-- #ifndef MP -->
         <view class="uni-title">v-model:value</view>
-        <slider id="slider-v-model-value" v-model:value="data.sliderModelValue" :show-value="true" @change="sliderModelChange($event, 'slider-v-model-value')" />
+        <slider id="slider-v-model-value" v-model:value="data.sliderModelValue" :show-value="true" @changing="sliderModelChanging" @change="sliderModelChange($event, 'slider-v-model-value')" />
+        <!-- #endif -->
         <text>当前绑定值：<text id="slider-model-value">{{ data.sliderModelValue }}</text></text>
+        <text>拖动事件值：<text id="slider-model-changing-value">{{ data.sliderModelChangingValue }}</text></text>
         <view class="uni-row uni-common-mt uni-common-mb">
           <button size="mini" @click="data.sliderModelValue = 0">设为 0</button>
           <button size="mini" @click="data.sliderModelValue = 50">设为 50</button>
           <button size="mini" @click="data.sliderModelValue = 100">设为 100</button>
         </view>
+      </view>
+
+      <!-- #ifdef MP -->
+      <view>
+        <view class="uni-title">v-model.number 与多个事件处理器</view>
+        <slider id="slider-v-model-number" v-model.number="data.sliderNumberModelValue" :show-value="true"
+          @changing="sliderNumberHandlers" @change="sliderNumberHandlers" />
+        <text>当前绑定值：<text id="slider-number-model-value">{{ data.sliderNumberModelValue }}</text></text>
+        <text>事件值：{{ data.sliderNumberEventValue }}</text>
+        <text>回调中的绑定值：{{ data.sliderNumberModelInHandler }}</text>
+      </view>
+      <!-- #endif -->
+
+      <!-- #ifdef WEB || APP || MP-WEIXIN -->
+      <view>
+        <view class="uni-title">v-model.lazy</view>
+        <slider id="slider-v-model-lazy" v-model.lazy="data.sliderLazyModelValue" :show-value="true"
+          @changing="sliderLazyChanging" @change="sliderLazyChange" />
+        <text>当前绑定值：<text id="slider-lazy-model-value">{{ data.sliderLazyModelValue }}</text></text>
+        <text>拖动事件值：{{ data.sliderLazyChangingValue }}</text>
+        <text>结束事件值：{{ data.sliderLazyChangeValue }}</text>
       </view>
       <!-- #endif -->
 

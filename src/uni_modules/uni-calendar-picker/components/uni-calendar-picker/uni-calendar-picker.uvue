@@ -1391,10 +1391,10 @@ if (webUseAnchorPositioning) {
 const POPUP_DURATION = 250
 const DRAG_CLOSE_THRESHOLD = 60
 // 宽屏弹层宽度（px）：单日历与双日历
-const WIDE_POPUP_WIDTH_SINGLE = 380
-const WIDE_POPUP_WIDTH_RANGE = 640
+const WIDE_POPUP_WIDTH_SINGLE = 340
+const WIDE_POPUP_WIDTH_RANGE = 600
 // 宽屏弹层最大高度、与触发区间距、与视口边缘间距（px）
-const WIDE_POPUP_MAX_HEIGHT = 560
+const WIDE_POPUP_MAX_HEIGHT = 520
 const WIDE_POPUP_GAP = 4
 const WIDE_VIEWPORT_GAP = 16
 let startY = 0
@@ -1447,9 +1447,14 @@ const COMPACT_CALENDAR_HEIGHT = 64 + 35 + 6 * 36
 // 三段式紧凑模式单个日历高度估算：单元格 44px
 const COMPACT_CELL_CALENDAR_HEIGHT = 64 + 35 + 6 * 44
 
+// 宽屏弹层始终使用紧凑单元格，使弹层贴合内容、更紧凑：
+// 三段式布局（day-extras / 范围首尾标签）用 44px 单元格，纯文本布局用 36px 行高
 // 窄屏范围选择时，按可用空间选择紧凑模式；空间不足时返回 0 保持滚动布局
 function computeCompactMode() : number {
-	if (!props.range || isWideScreenLayout()) {
+	if (isWideScreenLayout()) {
+		return hasCellLayout.value ? 2 : 1
+	}
+	if (!props.range) {
 		return 0
 	}
 	const windowInfo = uni.getWindowInfo()
@@ -2258,9 +2263,9 @@ defineExpose({
 		top: 0;
 		right: 0;
 		bottom: 0;
-		background-color: rgba(0, 0, 0, 0.30);
+		background-color: var(--uni-sheet-overlay,rgba(0,0,0,0.3));
 		flex-direction: column;
-		z-index: 100;
+		z-index: 199;
 		opacity: 0;
 		transition-property: opacity;
 		transition-duration: 250ms;
@@ -2276,16 +2281,16 @@ defineExpose({
 		left: 0;
 		right: 0;
 		bottom: 0;
-		height: 80%;
-		background-color: #ffffff;
-		border-top-left-radius: 12px;
-		border-top-right-radius: 12px;
+		height: 85%;
+		background-color: var(--uni-sheet-bg);
+		border-top-left-radius: var(--uni-sheet-border-radius, 16px);
+		border-top-right-radius: var(--uni-sheet-border-radius, 16px);
 		flex-direction: column;
-		z-index: 102;
+		z-index: 200;
 		overflow: hidden;
 		transform: translateY(100%);
 		transition-property: transform;
-		transition-duration: 250ms;
+		transition-duration: 200ms;
 		transition-timing-function: ease-out;
 	}
 
@@ -2302,10 +2307,9 @@ defineExpose({
 		flex-direction: row;
 		align-items: center;
 		height: 44px;
-		background-color: #ffffff;
 		border-bottom-width: 1px;
 		border-bottom-style: solid;
-		border-bottom-color: #eeeeee;
+		border-bottom-color: var(--uni-separator,#e7e7e8)
 	}
 
 	.cp-close {
@@ -2404,10 +2408,9 @@ defineExpose({
 		height: 28px;
 		align-items: center;
 		padding: 10px 16px;
-		background-color: #ffffff;
 		border-top-width: 1px;
 		border-top-style: solid;
-		border-top-color: #eeeeee;
+		border-top-color: var(--uni-separator,#e7e7e8);
 	}
 
 	.cp-preview-text {
@@ -2467,11 +2470,12 @@ defineExpose({
 	/* Web 宽屏：弹层由组件内联样式锚定触发区，关闭过渡与遮罩淡入 */
 	@media all and (min-width: 700px) {
 		.cp-popup {
-			border-radius: 12px;
+			background-color: var(--uni-dropdown-bg, #ffffff);
+			height: auto !important;
+			border-radius: var(--uni-dropdown-border-radius,6px) ;
 			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 			transition-duration: 0ms;
 		}
-
 		.cp-mask {
 			opacity: 1;
 			transition-duration: 0ms;
@@ -2493,7 +2497,7 @@ defineExpose({
 	.cp-cal-wide-second {
 		border-left-width: 1px;
 		border-left-style: solid;
-		border-left-color: #eeeeee;
+		border-left-color: var(--uni-separator, #e7e7e8);
 	}
 
 	@media (prefers-color-scheme: dark) {
@@ -2579,7 +2583,7 @@ defineExpose({
 		.cp-popup,
 		.cp-header,
 		.cp-footer {
-			background-color: #3b3b3b;
+			background-color: var(--uni-dropdown-bg ,#252525);
 		}
 
 		.cp-popup {

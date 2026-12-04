@@ -105,13 +105,13 @@
 
 页面顶部的导航栏应放在 template 根部，使用 `navigationStyle: custom` 和 `disableScroll: true`，可滚动内容放在它后面的 `scroll-view`。侧边操作区只覆盖自身控件范围，不创建全屏透明遮罩。
 
-App iOS 在 iOS 27.1 及以上支持页面级 `iosDisableVerticalBar`。省略该配置或设为 `true` 时，Duo 的系统栏保持横向。希望系统根据当前窗口选择顶部或侧边布局时，在 `pages.json` 的页面 `style` 中配置以下内容，并保留组件默认的 `placement="auto"`。同一份页面配置可供各平台使用。
+页面级 `iosVerticalBarBehavior` 从 uni-app x 蒸汽模式 5.41 起支持，在 iOS 27.1 及以上的 iPhone Duo 上生效。省略该配置或设为 `"disabled"` 时，系统栏保持横向。要由 iOS 根据窗口形态决定系统栏的位置，在 `pages.json` 的页面 `style` 中加入以下配置，并保留组件默认的 `placement="auto"`。
 
 ```json
 {
   "navigationStyle": "custom",
   "disableScroll": true,
-  "iosDisableVerticalBar": false
+  "iosVerticalBarBehavior": "automatic"
 }
 ```
 

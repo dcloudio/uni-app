@@ -1,0 +1,1213 @@
+{
+  "name": "movable-view",
+  "description": {
+    "value": "可移动的视图容器，在页面中可以拖拽滑动",
+    "kind": "markdown"
+  },
+  "uniPlatform": {
+    "app": {
+      "android": {
+        "uniVer": "√",
+        "unixVer": "x",
+        "unixVaporVer": "5.41"
+      },
+      "ios": {
+        "uniVer": "√",
+        "unixVer": "x",
+        "unixVaporVer": "5.41"
+      },
+      "harmony": {
+        "uniVer": "4.23",
+        "unixVer": "x",
+        "unixVaporVer": "5.41"
+      }
+    },
+    "web": {
+      "uniVer": "√",
+      "unixVer": "4.0"
+    },
+    "mp": {
+      "weixin": {
+        "hostVer": "1.2.0+",
+        "uniVer": "√",
+        "unixVer": "4.41"
+      },
+      "alipay": {
+        "uniVer": "√",
+        "unixVer": "5.31"
+      },
+      "baidu": {
+        "uniVer": "√"
+      },
+      "toutiao": {
+        "uniVer": "√"
+      },
+      "lark": {
+        "uniVer": "√"
+      },
+      "qq": {
+        "uniVer": "√"
+      },
+      "kuaishou": {
+        "uniVer": "√"
+      },
+      "jd": {
+        "uniVer": "√"
+      }
+    }
+  },
+  "attributes": [
+    {
+      "name": "direction",
+      "description": {
+        "value": "movable-view的移动方向，属性值有all、vertical、horizontal、none",
+        "kind": "markdown"
+      },
+      "uniPlatform": {
+        "app": {
+          "android": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "ios": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "harmony": {
+            "uniVer": "4.23",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          }
+        },
+        "web": {
+          "uniVer": "√",
+          "unixVer": "4.0"
+        },
+        "mp": {
+          "weixin": {
+            "hostVer": "1.2.0+",
+            "uniVer": "√",
+            "unixVer": "4.41"
+          },
+          "alipay": {
+            "uniVer": "√",
+            "unixVer": "5.31"
+          },
+          "baidu": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "toutiao": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "lark": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "qq": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "kuaishou": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "jd": {
+            "hostVer": "x",
+            "uniVer": "x"
+          }
+        }
+      },
+      "values": [
+        {
+          "name": "all"
+        },
+        {
+          "name": "vertical"
+        },
+        {
+          "name": "horizontal"
+        },
+        {
+          "name": "none"
+        }
+      ],
+      "type": "string",
+      "defaultValue": "none"
+    },
+    {
+      "name": "inertia",
+      "description": {
+        "value": "movable-view 是否带有惯性。",
+        "kind": "markdown"
+      },
+      "uniPlatform": {
+        "app": {
+          "android": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "ios": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "harmony": {
+            "uniVer": "4.23",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          }
+        },
+        "web": {
+          "uniVer": "√",
+          "unixVer": "4.0"
+        },
+        "mp": {
+          "weixin": {
+            "hostVer": "1.2.0+",
+            "uniVer": "√",
+            "unixVer": "4.41"
+          },
+          "alipay": {
+            "uniVer": "√",
+            "unixVer": "5.31"
+          },
+          "baidu": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "toutiao": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "lark": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "qq": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "kuaishou": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "jd": {
+            "hostVer": "x",
+            "uniVer": "x"
+          }
+        }
+      },
+      "type": "boolean",
+      "defaultValue": false
+    },
+    {
+      "name": "out-of-bounds",
+      "description": {
+        "value": "超过可移动区域后，movable-view 是否还可以移动。",
+        "kind": "markdown"
+      },
+      "uniPlatform": {
+        "app": {
+          "android": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "ios": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "harmony": {
+            "uniVer": "4.23",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          }
+        },
+        "web": {
+          "uniVer": "√",
+          "unixVer": "4.0"
+        },
+        "mp": {
+          "weixin": {
+            "hostVer": "1.2.0+",
+            "uniVer": "√",
+            "unixVer": "4.41"
+          },
+          "alipay": {
+            "uniVer": "√",
+            "unixVer": "5.31"
+          },
+          "baidu": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "toutiao": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "lark": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "qq": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "kuaishou": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "jd": {
+            "hostVer": "x",
+            "uniVer": "x"
+          }
+        }
+      },
+      "type": "boolean",
+      "defaultValue": false
+    },
+    {
+      "name": "x",
+      "description": {
+        "value": "定义 x 轴方向的偏移，如果 x 的值不在可移动范围内，会自动移动到可移动范围；改变 x 的值会触发动画。",
+        "kind": "markdown"
+      },
+      "uniPlatform": {
+        "app": {
+          "android": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "ios": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "harmony": {
+            "uniVer": "4.23",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          }
+        },
+        "web": {
+          "uniVer": "√",
+          "unixVer": "4.0"
+        },
+        "mp": {
+          "weixin": {
+            "hostVer": "1.2.0+",
+            "uniVer": "√",
+            "unixVer": "4.41"
+          },
+          "alipay": {
+            "uniVer": "√",
+            "unixVer": "5.31"
+          },
+          "baidu": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "toutiao": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "lark": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "qq": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "kuaishou": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "jd": {
+            "hostVer": "x",
+            "uniVer": "x"
+          }
+        }
+      },
+      "type": "string|number",
+      "defaultValue": 0
+    },
+    {
+      "name": "y",
+      "description": {
+        "value": "定义 y 轴方向的偏移，如果 y 的值不在可移动范围内，会自动移动到可移动范围；改变 y 的值会触发动画。",
+        "kind": "markdown"
+      },
+      "uniPlatform": {
+        "app": {
+          "android": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "ios": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "harmony": {
+            "uniVer": "4.23",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          }
+        },
+        "web": {
+          "uniVer": "√",
+          "unixVer": "4.0"
+        },
+        "mp": {
+          "weixin": {
+            "hostVer": "1.2.0+",
+            "uniVer": "√",
+            "unixVer": "4.41"
+          },
+          "alipay": {
+            "uniVer": "√",
+            "unixVer": "5.31"
+          },
+          "baidu": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "toutiao": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "lark": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "qq": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "kuaishou": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "jd": {
+            "hostVer": "x",
+            "uniVer": "x"
+          }
+        }
+      },
+      "type": "string|number",
+      "defaultValue": 0
+    },
+    {
+      "name": "damping",
+      "description": {
+        "value": "阻尼系数，用于控制 x 或 y 改变时的动画和过界回弹的动画，值越大移动越快。",
+        "kind": "markdown"
+      },
+      "uniPlatform": {
+        "app": {
+          "android": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "ios": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "harmony": {
+            "uniVer": "4.23",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          }
+        },
+        "web": {
+          "uniVer": "√",
+          "unixVer": "4.0"
+        },
+        "mp": {
+          "weixin": {
+            "hostVer": "1.2.0+",
+            "uniVer": "√",
+            "unixVer": "4.41"
+          },
+          "alipay": {
+            "uniVer": "√",
+            "unixVer": "5.31"
+          },
+          "baidu": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "toutiao": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "lark": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "qq": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "kuaishou": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "jd": {
+            "hostVer": "x",
+            "uniVer": "x"
+          }
+        }
+      },
+      "type": "number",
+      "defaultValue": 20
+    },
+    {
+      "name": "friction",
+      "description": {
+        "value": "摩擦系数，用于控制惯性滑动的动画，值越大摩擦力越大，滑动越快停止；必须大于0，否则会被设置成默认值 2。",
+        "kind": "markdown"
+      },
+      "uniPlatform": {
+        "app": {
+          "android": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "ios": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "harmony": {
+            "uniVer": "4.23",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          }
+        },
+        "web": {
+          "uniVer": "√",
+          "unixVer": "4.0"
+        },
+        "mp": {
+          "weixin": {
+            "hostVer": "1.2.0+",
+            "uniVer": "√",
+            "unixVer": "4.41"
+          },
+          "alipay": {
+            "uniVer": "√",
+            "unixVer": "5.31"
+          },
+          "baidu": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "toutiao": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "lark": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "qq": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "kuaishou": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "jd": {
+            "hostVer": "x",
+            "uniVer": "x"
+          }
+        }
+      },
+      "type": "number",
+      "defaultValue": 2
+    },
+    {
+      "name": "disabled",
+      "description": {
+        "value": "是否禁用。",
+        "kind": "markdown"
+      },
+      "uniPlatform": {
+        "app": {
+          "android": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "ios": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "harmony": {
+            "uniVer": "4.23",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          }
+        },
+        "web": {
+          "uniVer": "√",
+          "unixVer": "4.0"
+        },
+        "mp": {
+          "weixin": {
+            "hostVer": "1.9.9+",
+            "uniVer": "√",
+            "unixVer": "4.41"
+          },
+          "alipay": {
+            "uniVer": "√",
+            "unixVer": "5.31"
+          },
+          "baidu": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "toutiao": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "lark": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "qq": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "kuaishou": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "jd": {
+            "hostVer": "x",
+            "uniVer": "x"
+          }
+        }
+      },
+      "type": "boolean",
+      "defaultValue": false
+    },
+    {
+      "name": "scale",
+      "description": {
+        "value": "是否支持双指缩放，默认缩放手势生效区域是在 movable-view 内。",
+        "kind": "markdown"
+      },
+      "uniPlatform": {
+        "app": {
+          "android": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "ios": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "harmony": {
+            "uniVer": "4.23",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          }
+        },
+        "web": {
+          "uniVer": "√",
+          "unixVer": "4.0"
+        },
+        "mp": {
+          "weixin": {
+            "hostVer": "1.9.9+",
+            "uniVer": "√",
+            "unixVer": "4.41"
+          },
+          "alipay": {
+            "uniVer": "√",
+            "unixVer": "5.31"
+          },
+          "baidu": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "toutiao": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "lark": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "qq": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "kuaishou": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "jd": {
+            "hostVer": "x",
+            "uniVer": "x"
+          }
+        }
+      },
+      "type": "boolean",
+      "defaultValue": false
+    },
+    {
+      "name": "scale-min",
+      "description": {
+        "value": "定义缩放倍数最小值，默认为 0.1。",
+        "kind": "markdown"
+      },
+      "uniPlatform": {
+        "app": {
+          "android": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "ios": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "harmony": {
+            "uniVer": "4.23",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          }
+        },
+        "web": {
+          "uniVer": "√",
+          "unixVer": "4.0"
+        },
+        "mp": {
+          "weixin": {
+            "hostVer": "1.9.9+",
+            "uniVer": "√",
+            "unixVer": "4.41"
+          },
+          "alipay": {
+            "uniVer": "√",
+            "unixVer": "5.31"
+          },
+          "baidu": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "toutiao": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "lark": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "qq": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "kuaishou": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "jd": {
+            "hostVer": "x",
+            "uniVer": "x"
+          }
+        }
+      },
+      "type": "number",
+      "defaultValue": 0.1
+    },
+    {
+      "name": "scale-max",
+      "description": {
+        "value": "定义缩放倍数最大值，默认为 10。",
+        "kind": "markdown"
+      },
+      "uniPlatform": {
+        "app": {
+          "android": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "ios": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "harmony": {
+            "uniVer": "4.23",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          }
+        },
+        "web": {
+          "uniVer": "√",
+          "unixVer": "4.0"
+        },
+        "mp": {
+          "weixin": {
+            "hostVer": "1.9.9+",
+            "uniVer": "√",
+            "unixVer": "4.41"
+          },
+          "alipay": {
+            "uniVer": "√",
+            "unixVer": "5.31"
+          },
+          "baidu": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "toutiao": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "lark": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "qq": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "kuaishou": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "jd": {
+            "hostVer": "x",
+            "uniVer": "x"
+          }
+        }
+      },
+      "type": "number",
+      "defaultValue": 10
+    },
+    {
+      "name": "scale-value",
+      "description": {
+        "value": "定义缩放倍数，取值范围为 0.1 - 10。",
+        "kind": "markdown"
+      },
+      "uniPlatform": {
+        "app": {
+          "android": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "ios": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "harmony": {
+            "uniVer": "4.23",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          }
+        },
+        "web": {
+          "uniVer": "√",
+          "unixVer": "4.0"
+        },
+        "mp": {
+          "weixin": {
+            "hostVer": "1.9.9+",
+            "uniVer": "√",
+            "unixVer": "4.41"
+          },
+          "alipay": {
+            "uniVer": "√",
+            "unixVer": "5.31"
+          },
+          "baidu": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "toutiao": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "lark": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "qq": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "kuaishou": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "jd": {
+            "hostVer": "x",
+            "uniVer": "x"
+          }
+        }
+      },
+      "type": "number",
+      "defaultValue": 1
+    },
+    {
+      "name": "animation",
+      "description": {
+        "value": "是否使用动画，默认为 true。",
+        "kind": "markdown"
+      },
+      "uniPlatform": {
+        "app": {
+          "android": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "ios": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "harmony": {
+            "uniVer": "4.23",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          }
+        },
+        "web": {
+          "uniVer": "√",
+          "unixVer": "4.0"
+        },
+        "mp": {
+          "weixin": {
+            "hostVer": "2.1.0+",
+            "uniVer": "√",
+            "unixVer": "4.41"
+          },
+          "alipay": {
+            "uniVer": "√",
+            "unixVer": "5.31"
+          },
+          "baidu": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "toutiao": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "lark": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "qq": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "kuaishou": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "jd": {
+            "hostVer": "x",
+            "uniVer": "x"
+          }
+        }
+      },
+      "type": "boolean",
+      "defaultValue": true
+    },
+    {
+      "name": "[event]change",
+      "description": {
+        "value": "拖动过程中触发的事件，event.detail = {x: x, y: y, source: source}。其中source表示产生移动的原因，值可为touch（拖动）、touch-out-of-bounds（超出移动范围）、out-of-bounds（超出移动范围后的回弹）、friction（惯性）和空字符串（setData）。",
+        "kind": "markdown"
+      },
+      "uniPlatform": {
+        "app": {
+          "android": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "ios": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "harmony": {
+            "uniVer": "4.23",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          }
+        },
+        "web": {
+          "uniVer": "√",
+          "unixVer": "4.0"
+        },
+        "mp": {
+          "weixin": {
+            "hostVer": "1.9.9+",
+            "uniVer": "√",
+            "unixVer": "4.41"
+          },
+          "alipay": {
+            "uniVer": "√",
+            "unixVer": "5.31"
+          },
+          "baidu": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "toutiao": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "lark": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "qq": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "kuaishou": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "jd": {
+            "hostVer": "x",
+            "uniVer": "x"
+          }
+        }
+      },
+      "type": "(event: UniEvent) => void"
+    },
+    {
+      "name": "[event]scale",
+      "description": {
+        "value": "缩放过程中触发的事件，event.detail = {x: x, y: y, scale: scale}。",
+        "kind": "markdown"
+      },
+      "uniPlatform": {
+        "app": {
+          "android": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "ios": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "harmony": {
+            "uniVer": "4.23",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          }
+        },
+        "web": {
+          "uniVer": "√",
+          "unixVer": "4.0"
+        },
+        "mp": {
+          "weixin": {
+            "hostVer": "1.9.9+",
+            "uniVer": "√",
+            "unixVer": "4.41"
+          },
+          "alipay": {
+            "uniVer": "√",
+            "unixVer": "5.31"
+          },
+          "baidu": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "toutiao": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "lark": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "qq": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "kuaishou": {
+            "hostVer": "x",
+            "uniVer": "x"
+          },
+          "jd": {
+            "hostVer": "x",
+            "uniVer": "x"
+          }
+        }
+      },
+      "type": "(event: UniEvent) => void"
+    },
+    {
+      "name": "htouchmove",
+      "description": "*(eventhandle)*\n初次手指触摸后移动为横向的移动时触发，如果catch此事件，则意味着touchmove事件也被catch",
+      "type": "eventhandle",
+      "uniPlatform": {
+        "app": {
+          "android": {
+            "uniVer": "-",
+            "unixVer": "-"
+          },
+          "ios": {
+            "uniVer": "-",
+            "unixVer": "-"
+          },
+          "harmony": {
+            "uniVer": "-",
+            "unixVer": "-"
+          }
+        },
+        "mp": {
+          "weixin": {
+            "hostVer": "1.9.9+",
+            "uniVer": "√",
+            "unixVer": "4.41"
+          },
+          "alipay": {
+            "hostVer": "x",
+            "uniVer": "x",
+            "unixVer": "x"
+          },
+          "baidu": {
+            "hostVer": "-",
+            "uniVer": "-"
+          },
+          "toutiao": {
+            "hostVer": "-",
+            "uniVer": "-"
+          },
+          "lark": {
+            "hostVer": "-",
+            "uniVer": "-"
+          },
+          "qq": {
+            "hostVer": "-",
+            "uniVer": "-"
+          },
+          "kuaishou": {
+            "hostVer": "-",
+            "uniVer": "-"
+          },
+          "jd": {
+            "hostVer": "-",
+            "uniVer": "-"
+          }
+        },
+        "web": {
+          "uniVer": "-",
+          "unixVer": "-"
+        }
+      }
+    },
+    {
+      "name": "vtouchmove",
+      "description": "*(eventhandle)*\n初次手指触摸后移动为纵向的移动时触发，如果catch此事件，则意味着touchmove事件也被catch",
+      "type": "eventhandle",
+      "uniPlatform": {
+        "app": {
+          "android": {
+            "uniVer": "-",
+            "unixVer": "-"
+          },
+          "ios": {
+            "uniVer": "-",
+            "unixVer": "-"
+          },
+          "harmony": {
+            "uniVer": "-",
+            "unixVer": "-"
+          }
+        },
+        "mp": {
+          "weixin": {
+            "hostVer": "1.9.9+",
+            "uniVer": "√",
+            "unixVer": "4.41"
+          },
+          "alipay": {
+            "hostVer": "x",
+            "uniVer": "x",
+            "unixVer": "x"
+          },
+          "baidu": {
+            "hostVer": "-",
+            "uniVer": "-"
+          },
+          "toutiao": {
+            "hostVer": "-",
+            "uniVer": "-"
+          },
+          "lark": {
+            "hostVer": "-",
+            "uniVer": "-"
+          },
+          "qq": {
+            "hostVer": "-",
+            "uniVer": "-"
+          },
+          "kuaishou": {
+            "hostVer": "-",
+            "uniVer": "-"
+          },
+          "jd": {
+            "hostVer": "-",
+            "uniVer": "-"
+          }
+        },
+        "web": {
+          "uniVer": "-",
+          "unixVer": "-"
+        }
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "uni-app",
+      "name": "参见uni-app相关文档",
+      "url": "https://uniapp.dcloud.io/component/movable-view.html"
+    },
+    {
+      "name": "微信小程序文档",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/component/movable-view.html"
+    }
+  ],
+  "hasGeneralAttrs": true,
+  "hasGeneralEvents": true
+}

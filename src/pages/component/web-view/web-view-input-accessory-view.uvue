@@ -1,0 +1,31 @@
+<template>
+	<boolean-data :value="hideInputAccessoryView" title="ios-hide-input-accessory-view：隐藏 iOS 网页输入辅助栏"
+		@change="onHideInputAccessoryViewChange"></boolean-data>
+	<text class="tips">关闭时显示 WebKit 默认表单辅助栏，开启时隐藏辅助栏。切换后点击网页输入框查看效果；该属性不影响键盘及输入法候选词栏。</text>
+	<web-view class="web-view" src="/hybrid/html/web-view-input-accessory-view.html"
+		:ios-hide-input-accessory-view="hideInputAccessoryView"></web-view>
+</template>
+
+<script setup lang="ts">
+	const hideInputAccessoryView = ref(false)
+
+	const onHideInputAccessoryViewChange = (value : boolean) => {
+		hideInputAccessoryView.value = value
+	}
+
+	defineExpose({
+		onHideInputAccessoryViewChange
+	})
+</script>
+
+<style>
+	.tips {
+		padding: 10px 15px;
+		font-size: 14px;
+		color: #666666;
+	}
+
+	.web-view {
+		flex: 1;
+	}
+</style>

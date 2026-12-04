@@ -44,6 +44,9 @@
 			:maxlength="maxlengthValue"
 			:focus="inputFocus"
 			:confirm-type="inputConfirmType"
+			<!-- #ifdef APP -->
+			:hold-keyboard="clearTouchActive"
+			<!-- #endif -->
 			:cursor-spacing="cursorSpacingValue"
 			:adjust-position="adjustPosition == true"
 			@input="onInput"
@@ -70,9 +73,15 @@
 			class="uni-easyinput__icon"
 			:class="iconActionClass"
 			type="clear"
+			<!-- #ifdef APP -->
+			@touchstart="clearTouchActive = true"
+			@touchend="releaseClearTouch"
+			@touchcancel="releaseClearTouch"
+			<!-- #endif -->
 			@click="onClear"
 			<!-- #ifdef WEB -->
 			:tabindex="disabled ? '-1' : '0'"
+			@mousedown.prevent
 			@keydown="onClearKeydown"
 			<!-- #endif -->
 		></uni-icons>
@@ -355,6 +364,13 @@
 	const lastChangeValue = ref<string | null>(null)
 	// 清空可能先于原生 blur 到达，不能让随后携带旧值的 blur 撤销清空。
 	let clearPendingBlur = false
+	// #ifdef APP
+	const clearTouchActive = ref(false)
+	function releaseClearTouch() {
+		// 页面触摸结束的默认失焦处理完成后，再恢复点击外部收键盘。
+		setTimeout(() => { clearTouchActive.value = false }, 0)
+	}
+	// #endif
 
 	const nameValue = computed((): string => props.name ?? '')
 	const placeholderValue = computed((): string => props.placeholder ?? '')
@@ -450,6 +466,9 @@
 		applyInput('')
 		lastChangeValue.value = ''
 		emit('clear')
+		if (!isFocused.value) {
+			focusInput()
+		}
 	}
 
 	function onEyes() {

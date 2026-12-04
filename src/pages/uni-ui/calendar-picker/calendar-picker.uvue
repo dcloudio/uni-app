@@ -392,8 +392,7 @@
 		padding: 4px 10px;
 		border-radius: 12px;
 		font-size: 12px;
-		color: var(--text-color, #333333);
-		background-color: var(--active-background-color, #f2f3f5);
+		background-color: var(--uni-button-fill);
 	}
 
 	/* #ifdef WEB */

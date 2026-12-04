@@ -1,11 +1,21 @@
 <template>
 	<!-- 年月标题与左右切换箭头 -->
 	<view style="flex-direction: row" class="year-month-row">
+		<!-- #ifdef uniVersion <5.36 -->
 		<text class="year-month-arrow" :class="props.yearMonthArrowClass" @click="prevMonth">‹</text>
+		<!-- #endif -->
+		<!-- #ifdef uniVersion >=5.36 -->
+		<text class="year-month-arrow" :class="props.yearMonthArrowClass" @click="prevMonth">{{`\uE601`}}</text>
+		<!-- #endif -->
 		<picker class="year-month-picker" mode="date" :value="pickerValue" fields="month" @change="onPickerChange">
 			<text class="year-month-text" :class="props.yearMonthClass">{{ yearMonthText }}</text>
 		</picker>
-		<text class="year-month-arrow" :class="props.yearMonthArrowClass" @click="nextMonth">›</text>
+		<!-- #ifdef uniVersion <5.36 -->
+		<text class="year-month-arrow" :class="props.yearMonthArrowClass" @click="prevMonth">›</text>
+		<!-- #endif -->
+		<!-- #ifdef uniVersion >=5.36 -->
+		<text class="year-month-arrow" style="transform: rotate(180deg);" :class="props.yearMonthArrowClass" @click="prevMonth">{{`\uE601`}}</text>
+		<!-- #endif -->
 	</view>
 
 	<!-- 星期标题 -->
@@ -1806,11 +1816,22 @@ defineExpose({
 	.year-month-arrow {
 		width: 40px;
 		height: 40px;
-		line-height: 40px;
-		font-size: 28px;
 		text-align: center;
 		/* #ifdef WEB */
 		cursor: pointer;
+		/* #endif */
+		/* #ifdef uniVersion>=5.36 */
+		font-family: uni-icon;
+		font-size: 14px;
+		/* #endif */
+		/* #ifdef uniVersion<5.36 */
+		font-size: 28px;
+		/* #endif */
+		/* #ifdef uniVersion >=5.41 */
+		align-content: center;
+		/* #endif */
+		/* #ifdef uniVersion <5.41 */
+		line-height: 40px;
 		/* #endif */
 	}
 
@@ -1830,7 +1851,7 @@ defineExpose({
 		width: 14.28%;
 		font-size: 13px;
 		text-align: center;
-		opacity: 0.75;
+		color: var(--uni-secondary-text, #999999);
 	}
 
 	.calendar-swiper-item {
@@ -1852,7 +1873,7 @@ defineExpose({
 
 	.day-cell {
 		width: 14.28%;
-		height: 60px;
+		/* height: 60px; */
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
@@ -1867,10 +1888,10 @@ defineExpose({
 
 	.day-text {
 		width: 14.28%;
-		height: 60px;
-		line-height: 60px;
-		font-size: 16px;
+		height: 56px;
+		line-height: 56px;
 		text-align: center;
+		align-content: center;
 	}
 
 	.day-text-inner {
@@ -1887,12 +1908,12 @@ defineExpose({
 		text-align: center;
 		white-space: nowrap;
 		text-overflow: ellipsis;
-		color: var(--text-color, #999999);
+		color: var(--uni-secondary-text, #999999);
 	}
 
 	.day-extra-disabled {
-		color: #cccccc;
-		opacity: 0.5;
+		color: var(--uni-disabled-text,rgba(60, 60, 67, 0.3));
+		/* opacity: 0.5; */
 	}
 
 	.day-empty {
@@ -1900,7 +1921,7 @@ defineExpose({
 	}
 
 	.day-today {
-		color: #1976d2;
+		color: var(--uni-primary-color,#007aff);
 	}
 
 	.day-holiday {
@@ -1908,12 +1929,12 @@ defineExpose({
 	}
 
 	.day-disabled {
-		color: #cccccc;
-		opacity: 0.5;
+		color: var(--uni-disabled-text,rgba(60, 60, 67, 0.3));
+		/* opacity: 0.5; */
 	}
 
 	.day-selected {
-		background-color: #1976d2;
+		background-color: var(--uni-primary-color,#007aff);
 		color: #ffffff;
 	}
 
@@ -1933,7 +1954,7 @@ defineExpose({
 
 	/* 范围中间日期背景（两种布局共用） */
 	.day-range {
-		background-color: rgba(25, 118, 210, 0.12);
+		background-color: rgba(0, 122, 255, 0.12);
 	}
 
 	/* 纯文本布局：区间中间日期，与选中日期同高同边距 */
@@ -2088,15 +2109,15 @@ defineExpose({
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
-		color: var(--text-color, #999999);
+		/* color: var(--text-color, #999999); */
 	}
 
 	/* 选中时单元格内文字颜色，需位于 today / 节假日 / 标签颜色之后 */
 	.day-selected-text {
 		color: #ffffff;
 	}
-
 	@media (prefers-color-scheme: dark) {
+/* #ifdef uniVersion <5.41 */
 		.day-today {
 			color: #64b5f6;
 		}
@@ -2109,8 +2130,9 @@ defineExpose({
 			color: #ffffff;
 		}
 
+/* #endif */
 		.day-range {
-			background-color: rgba(100, 181, 246, 0.22);
+			background-color: rgba(64, 156, 255, 0.18);
 		}
 	}
 </style>

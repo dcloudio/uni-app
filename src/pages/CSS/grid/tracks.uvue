@@ -1,12 +1,19 @@
 <template>
   <scroll-view class="page" direction="vertical">
-    <GridTest :cases="cases" />
+    <GridTest :cases="cases" :reset-styles="resetStyles" />
   </scroll-view>
 </template>
 
 <script setup lang="ts">
   import GridTest from './grid-test.uvue'
-  import { GridCase } from './grid-cases'
+  import { GridCase, GridWrite } from './grid-cases'
+
+  const resetStyles: GridWrite[] = [
+    { property: 'grid-template-columns', value: '54px 72px 84px' },
+    { property: 'grid-template-rows', value: '34px 44px 54px' },
+    { property: 'grid-auto-columns', value: '28px' },
+    { property: 'grid-auto-rows', value: '24px' }
+  ]
 
   const invalidTracks = ['none', 'min-content', 'subgrid', '[main] 1fr', '-1px', '1em', 'minmax(1fr, 2fr)',
     'repeat(auto-fit, 40px)', 'repeat(2, repeat(2, 40px))']

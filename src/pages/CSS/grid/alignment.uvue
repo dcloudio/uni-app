@@ -1,16 +1,22 @@
 <template>
   <scroll-view class="page" direction="vertical">
-    <GridTest :cases="cases" />
+    <GridTest :cases="cases" :reset-styles="resetStyles" />
   </scroll-view>
 </template>
 
 <script setup lang="ts">
   import GridTest from './grid-test.uvue'
-  import { GridCase } from './grid-cases'
+  import { GridCase, GridWrite } from './grid-cases'
+
+  // 切换用例时显式恢复 .preview 的基准样式。
+  const resetStyles: GridWrite[] = [
+    { property: 'grid-template-columns', value: '54px 72px 84px' },
+    { property: 'grid-template-rows', value: '34px 44px 54px' },
+    { property: 'align-content', value: 'start' }
+  ]
 
   const items = ['start', 'center', 'end', 'stretch']
-  const flexItems = [...items, 'flex-start', 'flex-end']
-  const content = ['start', 'center', 'end', 'space-between', 'space-around', 'stretch', 'flex-start', 'flex-end']
+  const content = ['start', 'center', 'end', 'space-between', 'space-around', 'stretch']
 
   const cases: GridCase[] = [
     {
@@ -33,7 +39,7 @@
     {
       property: 'align-items',
       note: '观察所有项目如何在各自的网格区域内纵向对齐。',
-      values: flexItems
+      values: items
     },
     {
       property: 'justify-self', cell: 1,
@@ -45,7 +51,7 @@
       property: 'align-self', cell: 1,
       note: '容器纵向对齐设为 center。A 使用 auto 时跟随容器，其余值只改变 A。',
       setup: [{ property: 'align-items', value: 'center' }],
-      values: ['auto', ...flexItems]
+      values: ['auto', ...items]
     }
   ]
 </script>

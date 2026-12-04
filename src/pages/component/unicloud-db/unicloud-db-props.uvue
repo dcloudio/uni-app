@@ -1,0 +1,442 @@
+<template>
+  <view class="query-props">
+    <text class="heading">查询属性示例</text>
+    <text class="hint">分页示例可用上方 Add 添加数据，超过 5 条可体验翻页。</text>
+
+    <view class="card">
+      <text class="title">1. 分页查询</text>
+      <text class="hint">field 选择字段 · orderby 排序 · page-current 页码 · manual 手动查询</text>
+      <text class="description">按创建时间排序，每页 5 条。切换后点击“查询当前页”生效。</text>
+      <radio-group class="actions sort-control" @change="onSortChange">
+        <radio class="sort-option" value="asc" :checked="!queryDescending" :disabled="pageBusy">升序</radio>
+        <radio class="sort-option" value="desc" :checked="queryDescending" :disabled="pageBusy">降序</radio>
+      </radio-group>
+      <text class="status">待查询排序：{{ queryDescending ? '降序（新 → 旧）' : '升序（旧 → 新）' }}</text>
+      <text class="status">待查询：第 {{ queryPage }} 页 ·
+        已显示：{{ loadedPage == 0 ? '尚未查询' : '第 ' + loadedPage + ' 页，' + (loadedDescending ? '新 → 旧' : '旧 → 新') }}</text>
+      <view class="actions">
+        <button class="page-button" :disabled="queryPage <= 1 || pageBusy"
+          @click="queryPage = Math.max(1, queryPage - 1)">上一页</button>
+        <button class="page-button" :disabled="pageBusy" @click="queryPage += 1">下一页</button>
+      </view>
+      <button :disabled="pageBusy" @click="loadPageQuery">查询当前页</button>
+      <unicloud-db id="db-query-props" ref="pageQueryRef" collection="unicloud-db-test"
+        field="_id,title,comment,create_date"
+        :orderby="queryDescending ? 'create_date desc,_id asc' : 'create_date asc,_id asc'" :getcount="true"
+        :page-current="queryPage" :page-size="5" page-data="replace" :manual="true" loadtime="manual" @load="onPageLoad"
+        @error="onPageError" v-slot:default="{data, pagination, loading, error}">
+        <text class="hint" v-if="loadedPage > 0">getcount：共 {{ pagination.count }} 条记录，每页 5 条。</text>
+        <text v-if="loading">查询中…</text>
+        <text class="error" v-if="error != null">{{ error.errMsg }}</text>
+        <text class="hint" v-if="!pageRequested">尚未查询。</text>
+        <text class="hint" v-else-if="!loading && !pageBusy && error == null && data.length == 0">本页无记录，可返回上一页或 Add 添加数据。</text>
+        <view class="record" v-for="(item, index) in data" :key="(item._id as string)">
+          <text class="title">{{ (loadedPage - 1) * 5 + index + 1 }}. {{ item.title }}</text>
+          <text class="description">评论：{{ item.comment }}</text>
+          <text class="hint">创建时间：{{ item.create_date }}</text>
+          <text class="hint">ID：{{ item._id }}</text>
+        </view>
+      </unicloud-db>
+
+    </view>
+    <view class="card">
+      <text class="title">2. 按标题分组统计</text>
+      <text class="hint">groupby 分组字段 · group-field 统计表达式</text>
+      <text class="description">添加“示例 A、示例 A、示例 B”，对比 3 条记录合并为 2 组：A 为 2 条，B 为 1 条。</text>
+      <button :disabled="groupAdding || groupPrepared" @click="addGroupExamples">{{ groupPrepared ? '已添加 3 条示例数据' : '添加 3 条分组示例数据' }}</button>
+      <text class="error" v-if="groupAddError.length > 0">{{ groupAddError }}</text>
+      <button :disabled="!groupPrepared || groupAdding || groupBusy || groupRawBusy" @click="loadGroupQuery">查询分组对比</button>
+      <text class="status">分组前：原始记录</text>
+      <unicloud-db ref="groupRawRef" collection="unicloud-db-test" :where="groupWhere" field="_id,title"
+        orderby="title asc,_id asc" page-data="replace" :manual="true" loadtime="manual"
+        @load="onGroupRawLoad" @error="onGroupRawError" v-slot:default="{data, loading, error}">
+        <text v-if="loading">查询中…</text>
+        <text class="error" v-if="error != null">{{ error.errMsg }}</text>
+        <text class="hint" v-if="groupRequested && !loading && !groupRawBusy && error == null">共 {{ data.length }} 条记录</text>
+        <text class="record" v-for="(item, index) in data" :key="(item._id as string)">{{ index + 1 }}. {{ item.title }}</text>
+      </unicloud-db>
+      <text class="status">分组后：同标题合并计数</text>
+      <unicloud-db id="db-group-props" ref="groupQueryRef" collection="unicloud-db-test" :where="groupWhere" field="title" groupby="title" orderby="title asc"
+        group-field="count(*) as total" page-data="replace" :manual="true" loadtime="manual" @load="onGroupLoad"
+        @error="onGroupError" v-slot:default="{data, loading, error}">
+        <text v-if="loading">查询中…</text>
+        <text class="error" v-if="error != null">{{ error.errMsg }}</text>
+        <text class="hint" v-if="!groupRequested">先添加示例数据，再查询对比。</text>
+        <text class="hint" v-else-if="!loading && !groupBusy && error == null">共 {{ data.length }} 组</text>
+        <view class="record actions" v-for="(item, index) in data" :key="index">
+          <text class="group-name">{{ item.title }}</text>
+          <text class="count">{{ item.total }} 条</text>
+        </view>
+      </unicloud-db>
+
+    </view>
+    <view class="card">
+      <text class="title">3. 查询两层树结构</text>
+      <text class="hint">gettree 树形结果 · startwith 起点 · limitlevel 层级限制</text>
+      <text class="description">从根节点查询，limitlevel = 1，仅返回前两层。</text>
+      <button :disabled="treeBusy" @click="loadTreeQuery">查询两层树结构</button>
+      <unicloud-db id="db-tree-props" ref="treeQueryRef" collection="unicloud-db-tree-example" :gettree="treeOptions"
+        startwith="_id == 'example-root'" :limitlevel="1" page-data="replace" :manual="true" loadtime="manual"
+        @load="onTreeLoad" @error="onTreeError" v-slot:default="{data, loading, error}">
+        <text v-if="loading">查询中…</text>
+        <text class="error" v-if="error != null">{{ error.errMsg }}</text>
+        <text class="hint" v-if="!treeRequested">尚未查询。</text>
+        <text class="hint"
+          v-else-if="!loading && !treeBusy && error == null && data.length == 0">未找到根节点，请初始化示例数据。</text>
+        <view class="record" v-for="(root, index) in data" :key="index">
+          <text class="title">{{ root.name }}（第 1 层）</text>
+          <view class="tree-child" v-for="(child, childIndex) in root.children" :key="childIndex">
+            <text>{{ child.name }}（第 2 层）</text>
+          </view>
+        </view>
+      </unicloud-db>
+    </view>
+    <view class="card">
+      <text class="title">4. 条件筛选（where）</text>
+      <text class="hint">where 条件筛选 · parent_id == 'example-root'</text>
+      <button :disabled="whereBusy" @click="loadWhereQuery">查询根节点的直接子节点</button>
+      <unicloud-db ref="whereQueryRef" collection="unicloud-db-tree-example" where="parent_id == 'example-root'"
+        field="_id,name,parent_id" :manual="true" loadtime="manual" page-data="replace" @load="onWhereLoad"
+        @error="onWhereError" v-slot:default="{data, loading, error}">
+        <text v-if="loading">查询中…</text>
+        <text class="error" v-if="error != null">{{ error.errMsg }}</text>
+        <text class="hint" v-if="!whereRequested">预期结果：第二层节点。</text>
+        <text class="hint"
+          v-else-if="!loading && !whereBusy && error == null && data.length == 0">无匹配记录，请初始化示例数据。</text>
+        <view class="record" v-for="(item, index) in data" :key="index">
+          <text class="title">{{ item.name }}</text>
+          <text class="hint">父节点 ID：{{ item.parent_id }}</text>
+        </view>
+      </unicloud-db>
+    </view>
+
+    <!-- #ifdef WEB || MP-WEIXIN || MP-ALIPAY || (APP-HARMONY && VUE3-VAPOR) -->
+    <view class="card">
+      <text class="title">5. 单条查询（getone）</text>
+      <text class="hint">getone 返回单个对象 · 用 data.name 读取根节点名称</text>
+      <button :disabled="oneBusy" @click="loadOneQuery">查询根节点详情</button>
+      <unicloud-db ref="oneQueryRef" collection="unicloud-db-tree-example" where="_id == 'example-root'" :getone="true"
+        :page-size="1" :manual="true" loadtime="manual" @load="onOneLoad" @error="onOneError"
+        v-slot:default="{data, loading, error}">
+        <text v-if="loading">查询中…</text>
+        <text class="error" v-if="error != null">{{ error.errMsg }}</text>
+        <text class="hint" v-if="!oneRequested">预期结果：一个根节点对象。</text>
+        <view class="record" v-else-if="!loading && !oneBusy && error == null && data != null">
+          <text class="title">{{ data.name }}</text>
+          <text class="hint">ID：{{ data._id }}</text>
+        </view>
+        <text class="hint" v-else-if="!loading && !oneBusy && error == null">未找到根节点，请初始化示例数据。</text>
+      </unicloud-db>
+    </view>
+    <!-- #endif -->
+
+    <!-- #ifdef APP-ANDROID || APP-IOS || WEB || MP-WEIXIN || MP-ALIPAY -->
+    <view class="card">
+      <text class="title">6. 字段去重（distinct）</text>
+      <text class="hint">distinct 字段去重 · field 仅选择 category</text>
+      <text class="description">目录、内容、内容（3 条）→ 目录、内容（2 条）。</text>
+      <text class="hint">需同步示例数据的 category 字段。</text>
+      <button :disabled="distinctBusy" @click="loadDistinctQuery">对比普通查询与去重查询</button>
+      <text class="status">普通查询</text>
+      <unicloud-db ref="rawCategoryRef" collection="unicloud-db-tree-example" field="category" :page-size="20"
+        :manual="true" loadtime="manual" page-data="replace" @load="onRawCategoryLoad" @error="onRawCategoryError"
+        v-slot:default="{data, loading, error}">
+        <text v-if="loading">查询中…</text>
+        <text class="error" v-if="error != null">{{ error.errMsg }}</text>
+        <text class="hint" v-if="distinctRequested && !loading && !rawCategoryBusy && error == null">返回
+          {{ data.length }} 条</text>
+        <text class="record" v-for="(item, index) in data" :key="index">{{ index + 1 }}. {{ item.category }}</text>
+      </unicloud-db>
+      <text class="status">去重查询（distinct = true）</text>
+      <unicloud-db ref="distinctQueryRef" collection="unicloud-db-tree-example" field="category" :distinct="true"
+        :page-size="20" :manual="true" loadtime="manual" page-data="replace" @load="onDistinctLoad"
+        @error="onDistinctError" v-slot:default="{data, loading, error}">
+        <text v-if="loading">查询中…</text>
+        <text class="error" v-if="error != null">{{ error.errMsg }}</text>
+        <text class="hint" v-if="distinctRequested && !loading && !dedupBusy && error == null">返回 {{ data.length }}
+          条</text>
+        <text class="record" v-for="(item, index) in data" :key="index">{{ index + 1 }}. {{ item.category }}</text>
+      </unicloud-db>
+    </view>
+    <!-- #endif -->
+
+    <view class="card">
+      <text class="title">查询事件（load / error）</text>
+      <text class="hint">load 成功 · error 失败（最近 6 条，最新在前）</text>
+      <text class="hint" v-if="eventLogs.length == 0">暂无事件。</text>
+      <text class="event" v-for="(log, _) in eventLogs" :key="log">{{ log }}</text>
+    </view>
+  </view>
+</template>
+
+<script setup lang="ts">
+  const queryPage = ref(1)
+  const queryDescending = ref(true)
+  const loadedDescending = ref(true)
+  let requestedDescending = true
+  const loadedPage = ref(0)
+  let requestedPage = 1
+  const pageRequested = ref(false)
+  const groupRequested = ref(false)
+  const treeRequested = ref(false)
+  const pageBusy = ref(false)
+  const groupBusy = ref(false)
+  const treeBusy = ref(false)
+  const treeOptions = {}
+  const pageQueryRef = ref<UniCloudDBElement | null>(null)
+  const groupQueryRef = ref<UniCloudDBElement | null>(null)
+  const groupRawRef = ref<UniCloudDBElement | null>(null)
+  const groupRawBusy = ref(false)
+  const groupAdding = ref(false)
+  const groupPrepared = ref(false)
+  const groupAddError = ref('')
+  // 用本次示例的标记筛选，两组查询使用相同记录，不混入上方 Add 的数据。
+  const groupBatch = 'group-example-' + Date.now() + '-' + Math.floor(Math.random() * 1000000)
+  const groupWhere = "comment == '" + groupBatch + "'"
+  const addGroupExamples = async () => {
+    if (groupAdding.value || groupPrepared.value) return
+    groupAdding.value = true
+    groupAddError.value = ''
+    try {
+      await uniCloud.databaseForJQL().collection('unicloud-db-test').add([
+        { title: '示例 A', comment: groupBatch },
+        { title: '示例 A', comment: groupBatch },
+        { title: '示例 B', comment: groupBatch }
+      ])
+      groupPrepared.value = true
+    } catch (err) {
+      groupAddError.value = getErrMsg(err)
+    } finally {
+      groupAdding.value = false
+    }
+  }
+  const onGroupRawLoad = (data : Array<UTSJSONObject>, ended : boolean) => {
+    groupRawBusy.value = false
+    logEvent(`分组原始记录 load → ${data.length} 条，ended=${ended}`)
+  }
+  const onGroupRawError = (err : any | null) => {
+    groupRawBusy.value = false
+    logEvent(`分组原始记录 error → ${getErrMsg(err)}`)
+  }
+  const treeQueryRef = ref<UniCloudDBElement | null>(null)
+  const onSortChange = (event : UniRadioGroupChangeEvent) => {
+    queryDescending.value = event.detail.value == 'desc'
+    queryPage.value = 1
+  }
+  const loadPageQuery = () => {
+    pageRequested.value = true
+    pageBusy.value = true
+    requestedPage = queryPage.value
+    requestedDescending = queryDescending.value
+    pageQueryRef.value?.loadData()
+  }
+  const loadGroupQuery = () => {
+    groupRequested.value = true
+    groupBusy.value = true
+    groupRawBusy.value = true
+    groupRawRef.value?.loadData()
+    groupQueryRef.value?.loadData()
+  }
+  const loadTreeQuery = () => {
+    treeRequested.value = true
+    treeBusy.value = true
+    treeQueryRef.value?.loadData()
+  }
+
+  const eventLogs = ref<Array<string>>([])
+  let eventSeq = 0
+  const logEvent = (msg : string) => {
+    eventSeq++
+    eventLogs.value = [`#${eventSeq} ${msg}`, ...eventLogs.value].slice(0, 6)
+  }
+
+  const getErrMsg = (err : any | null) : string => {
+    if (err != null && err.errMsg != null) {
+      return err.errMsg as string
+    }
+    return 'unknown error'
+  }
+
+  const onPageLoad = (data : Array<UTSJSONObject>, ended : boolean) => {
+    pageBusy.value = false
+    loadedPage.value = requestedPage
+    loadedDescending.value = requestedDescending
+    logEvent(`page load → ${data.length} 条，ended=${ended}`)
+  }
+  const onPageError = (err : any | null) => {
+    pageBusy.value = false
+    logEvent(`page error → ${getErrMsg(err)}`)
+  }
+  const onGroupLoad = (data : Array<UTSJSONObject>, ended : boolean) => {
+    groupBusy.value = false
+    logEvent(`group load → ${data.length} 条，ended=${ended}`)
+  }
+  const onGroupError = (err : any | null) => {
+    groupBusy.value = false
+    logEvent(`group error → ${getErrMsg(err)}`)
+  }
+  const onTreeLoad = (data : Array<UTSJSONObject>, ended : boolean) => {
+    treeBusy.value = false
+    logEvent(`tree load → ${data.length} 条，ended=${ended}`)
+  }
+  const onTreeError = (err : any | null) => {
+    treeBusy.value = false
+    logEvent(`tree error → ${getErrMsg(err)}`)
+  }
+  const whereQueryRef = ref<UniCloudDBElement | null>(null)
+  const whereRequested = ref(false)
+  const whereBusy = ref(false)
+  const loadWhereQuery = () => {
+    whereRequested.value = true
+    whereBusy.value = true
+    whereQueryRef.value?.loadData()
+  }
+  const onWhereLoad = (data : Array<UTSJSONObject>, ended : boolean) => {
+    whereBusy.value = false
+    logEvent(`where load → ${data.length} 条，ended=${ended}`)
+  }
+  const onWhereError = (err : any | null) => {
+    whereBusy.value = false
+    logEvent(`where error → ${getErrMsg(err)}`)
+  }
+  // #ifdef WEB || MP-WEIXIN || MP-ALIPAY || (APP-HARMONY && VUE3-VAPOR)
+  const oneQueryRef = ref<UniCloudDBElement | null>(null)
+  const oneRequested = ref(false)
+  const oneBusy = ref(false)
+  const loadOneQuery = () => {
+    oneRequested.value = true
+    oneBusy.value = true
+    oneQueryRef.value?.loadData()
+  }
+  const onOneLoad = (data : any | null) => {
+    oneBusy.value = false
+    logEvent(data != null ? 'getone load → 返回单个对象' : 'getone load → 未找到记录')
+  }
+  const onOneError = (err : any | null) => {
+    oneBusy.value = false
+    logEvent(`one error → ${getErrMsg(err)}`)
+  }
+  // #endif
+  // #ifdef APP-ANDROID || APP-IOS || WEB || MP-WEIXIN || MP-ALIPAY
+  const rawCategoryRef = ref<UniCloudDBElement | null>(null)
+  const distinctQueryRef = ref<UniCloudDBElement | null>(null)
+  const distinctRequested = ref(false)
+  const rawCategoryBusy = ref(false)
+  const dedupBusy = ref(false)
+  const distinctBusy = computed(() : boolean => rawCategoryBusy.value || dedupBusy.value)
+  const loadDistinctQuery = () => {
+    distinctRequested.value = true
+    rawCategoryBusy.value = true
+    dedupBusy.value = true
+    rawCategoryRef.value?.loadData()
+    distinctQueryRef.value?.loadData()
+  }
+  const onRawCategoryLoad = (data : Array<UTSJSONObject>, ended : boolean) => {
+    rawCategoryBusy.value = false
+    logEvent(`普通分类 load → ${data.length} 条，ended=${ended}`)
+  }
+  const onRawCategoryError = (err : any | null) => {
+    rawCategoryBusy.value = false
+    logEvent(`普通分类 error → ${getErrMsg(err)}`)
+  }
+  const onDistinctLoad = (data : Array<UTSJSONObject>, ended : boolean) => {
+    dedupBusy.value = false
+    logEvent(`distinct load → ${data.length} 条，ended=${ended}`)
+  }
+  const onDistinctError = (err : any | null) => {
+    dedupBusy.value = false
+    logEvent(`distinct error → ${getErrMsg(err)}`)
+  }
+  // #endif
+</script>
+
+<style scoped>
+  .query-props {
+    padding: 15px;
+    background-color: #f5f5f5;
+  }
+
+  .heading {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+
+  .card {
+    padding: 15px;
+    margin-top: 15px;
+    background-color: #ffffff;
+    border-radius: 8px;
+  }
+
+  .title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+
+  .hint {
+    font-size: 12px;
+    color: #666666;
+    margin-bottom: 8px;
+  }
+
+  .description {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .status {
+    font-size: 14px;
+    color: #007aff;
+    margin-bottom: 10px;
+  }
+
+  .actions {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .page-button {
+    flex: 1;
+    margin: 0 5px 10px;
+    font-size: 14px;
+  }
+
+  .record {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #f5f7fa;
+    border-radius: 4px;
+  }
+
+  .group-name {
+    flex: 1;
+    font-size: 14px;
+  }
+
+  .count {
+    margin-left: 10px;
+    color: #007aff;
+    font-weight: bold;
+  }
+
+  .tree-child {
+    margin-left: 16px;
+    margin-top: 8px;
+    padding-left: 12px;
+    border-left: 2px solid #007aff;
+  }
+
+  .event {
+    font-size: 12px;
+    margin-top: 8px;
+  }
+
+  .error {
+    color: #d93025;
+    margin-top: 10px;
+  }
+  .sort-control { margin-bottom: 10px; }
+  .sort-option { margin-right: 20px; font-size: 14px; }
+</style>

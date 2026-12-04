@@ -22,12 +22,16 @@
       <button class="btn" @click="add()">Add</button>
       <button class="btn" @click="get()">Get</button>
     </view>
+
+    <scroll-view style="height: 480px;">
+      <unicloud-db-props></unicloud-db-props>
+    </scroll-view>
 </template>
 
 <script setup lang="ts">
+import UnicloudDbProps from './unicloud-db-props.uvue'
 
 const db = uniCloud.databaseForJQL()
-
 // Template refs
 const udbRef = ref<UniCloudDBElement | null>(null)
 const listViewRef = ref<UniListViewElement | null>(null)

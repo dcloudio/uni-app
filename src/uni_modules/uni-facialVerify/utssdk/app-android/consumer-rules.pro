@@ -65,5 +65,7 @@
 -keep class org.eid_bc.bouncycastle.jcajce.provider.symmetric.**{*;}
 
 # 忽略警告
+-dontwarn com.dtf.face.camera.render.BeautyPreviewHelper$OnPreviewSwitchFailedListener
+-dontwarn com.dtf.face.sms.verify.DTFSMSFacade
 -dontwarn okio.**
 -dontwarn org.apache.commons.codec.binary.**

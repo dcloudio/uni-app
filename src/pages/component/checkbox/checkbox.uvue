@@ -83,6 +83,10 @@
     foreColor_input: '#ff0000'
   } as DataType)
 
+  // #ifdef WEB && VUE3-VAPOR
+  data.color = data.foreColor
+  // #endif
+
   const checkboxChange = (e: UniCheckboxGroupChangeEvent) => {
     // 自动化测试
     if ((e.target?.tagName ?? '') == 'CHECKBOX-GROUP' && e.type === 'change') {

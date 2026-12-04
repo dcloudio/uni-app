@@ -80,12 +80,12 @@
 
 ### 页面配置和正文避让
 
-页面级 `uni-tab` 应横向铺满窗口并延伸到窗口底部，正文边距放到内容容器里。Duo 的系统栏默认横向显示。希望系统根据当前窗口选择顶部或侧边布局时，在 `pages.json` 的页面 `style` 中配置以下内容。页面同时使用自定义导航栏时，可加上 `navigationStyle: "custom"`。
+页面级 `uni-tab` 应横向铺满窗口并延伸到窗口底部，正文边距放到内容容器里。要在 iPhone Duo 上让 iOS 根据窗口形态决定系统栏的位置，在 `pages.json` 的页面 `style` 中设置 `iosVerticalBarBehavior: "automatic"`。该配置从 uni-app x 蒸汽模式 5.41 起支持，需要 iOS 27.1 或更高版本。省略该配置或设为 `"disabled"` 时，系统栏保持横向。页面同时使用自定义导航栏时，可加上 `navigationStyle: "custom"`。
 
 ```json
 {
   "disableScroll": true,
-  "iosDisableVerticalBar": false
+  "iosVerticalBarBehavior": "automatic"
 }
 ```
 

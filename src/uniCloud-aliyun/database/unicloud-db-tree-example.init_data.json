@@ -1,0 +1,19 @@
+[
+  {
+    "_id": "example-root",
+    "name": "根节点",
+    "category": "目录"
+  },
+  {
+    "_id": "example-child",
+    "name": "第二层节点",
+    "parent_id": "example-root",
+    "category": "内容"
+  },
+  {
+    "_id": "example-grandchild",
+    "name": "第三层节点（两层查询不返回）",
+    "parent_id": "example-child",
+    "category": "内容"
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "bsonType": "object",
+  "permission": {
+    "read": true,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": {
+      "description": "示例节点 ID"
+    },
+    "name": {
+      "bsonType": "string"
+    },
+    "parent_id": {
+      "bsonType": "string",
+      "foreignKey": "unicloud-db-tree-example._id",
+      "parentKey": "_id"
+    },
+    "category": {
+      "bsonType": "string",
+      "description": "分类，用于 distinct 去重对比"
+    }
+  }
+}

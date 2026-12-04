@@ -5,7 +5,7 @@
       <text class="tip">扫码体验 uni-app x</text>
       <text class="desc">
         <text class="code">uni-app x </text>
-        <text class="desc">是下一代uni-app，基于uts的、兼容vue语法的跨平台开发框架。</text>
+        <text class="desc">是下一代uni-app，兼容vue语法的跨平台开发框架。</text>
       </text>
       <text class="source desc">本应用源码获取方式：</text>
       <view class="sourcelist">
