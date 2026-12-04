@@ -88,6 +88,57 @@ describe('compiler: transform v-model', () => {
 }`
     )
   })
+  test('switch v-model binds checked', () => {
+    assert(
+      `<view><switch v-model="enabled" /></view>`,
+      `<view style="{{'--status-bar-height:' + c + ';' + ('--uni-safe-area-inset-bottom:' + d)}}"><switch checked="{{a}}" bindchange="{{b}}"/></view>`,
+      `(_ctx, _cache) => { "raw js"
+  const __returned__ = { a: _ctx.enabled, b: _o($event => _ctx.enabled = $event.detail.value, "7a"), c: \`\${_ctx.u_s_b_h}px\`, d: \`\${_ctx.u_s_a_i_b}px\` }
+  return __returned__
+}`,
+      { isX: true }
+    )
+  })
+  test('switch v-model updates before @change', () => {
+    assert(
+      `<view><switch v-model="enabled" @change="onChange" /></view>`,
+      `<view style="{{'--status-bar-height:' + c + ';' + ('--uni-safe-area-inset-bottom:' + d)}}"><switch bindchange="{{a}}" checked="{{b}}"/></view>`,
+      `(_ctx, _cache) => { "raw js"
+  const __returned__ = { a: _o([$event => _ctx.enabled = $event.detail.value, _ctx.onChange], "58"), b: _ctx.enabled, c: \`\${_ctx.u_s_b_h}px\`, d: \`\${_ctx.u_s_a_i_b}px\` }
+  return __returned__
+}`,
+      { isX: true }
+    )
+  })
+  test('switch v-model rejects a duplicate :checked', () => {
+    expect(() =>
+      assert(
+        '<switch :disabled="disabled" :checked="initial" v-model="enabled" />',
+        '',
+        '',
+        { isX: true }
+      )
+    ).toThrow(
+      expect.objectContaining({
+        code: DOMErrorCodes.X_V_MODEL_UNNECESSARY_VALUE,
+      })
+    )
+  })
+  test('switch v-model allows static checked', () => {
+    const onError = jest.fn()
+    assert('<switch checked v-model="enabled" />', '', '', {
+      isX: true,
+      onError,
+    })
+    expect(onError).not.toHaveBeenCalled()
+  })
+  test('switch v-model requires uni-app-x', () => {
+    expect(() => assert('<switch v-model="enabled" />', '', '')).toThrow(
+      expect.objectContaining({
+        code: DOMErrorCodes.X_V_MODEL_ON_INVALID_ELEMENT,
+      })
+    )
+  })
   test(`slider v-model`, () => {
     assert(
       `<slider v-model="model" />`,
