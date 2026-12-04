@@ -7478,6 +7478,7 @@ const _sfc_main$p = /* @__PURE__ */ Vue.defineVaporComponent({
         return props2.loading && !props2.disabled;
       }
     });
+    const _component_loading = _sfc_main$h;
     const n0 = Vue.createIf(
       () => __props.loading && !__props.disabled,
       () => {
@@ -7513,7 +7514,7 @@ const _sfc_main$p = /* @__PURE__ */ Vue.defineVaporComponent({
           Vue.setAttr(n2, "data-mouse-hover", Vue.unref(mouseHoverEnabled));
         });
         Vue.setInsertionState(n2, n6);
-        Vue.withComponentId("0ed9fd0d", () => Vue.createComponent(__props.loading, { class: () => ["uni-button-loading-icon", Vue.unref(classes)(
+        Vue.withComponentId("0ed9fd0d", () => Vue.createComponentWithFallback(_component_loading, { class: () => ["uni-button-loading-icon", Vue.unref(classes)(
           [Vue.unref(buttonType) == "default", "uni-loading-default"],
           [__props.plain && Vue.unref(buttonType) == "primary", "uni-loading-plain-primary"],
           [__props.plain && Vue.unref(buttonType) == "warn", "uni-loading-plain-warn"],
@@ -7914,12 +7915,13 @@ class UniWaterflowElement extends UniScrollViewElement {
     return {};
   }
 }
-const t0$m = Vue.template('<div uni-view class=uni-flow-item style="position: absolute; top: 0; left: 0; width: 0px">', 1);
+const t0$m = Vue.template('<div uni-flow-item uni-view class=uni-flow-item style="position: absolute; top: 0; left: 0; width: 0px">', 1);
+const _uniFlowItemElement = { value: "FLOW-ITEM" };
 const _sfc_main$m = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "flow-item",
     rootElement: {
-      class: UniFlowItemElement
+      class: /* @__PURE__ */ Vue.initUniElementType(UniFlowItemElement, "flow-item")
     }
   },
   __name: "flow-item",
@@ -8002,11 +8004,12 @@ const _sfc_main$m = /* @__PURE__ */ Vue.defineVaporComponent({
       { flush: "post" }
     );
     __expose({ recycleHooks });
-    const n1 = t0$m();
-    Vue.setInsertionState(n1);
+    const n0 = t0$m();
+    Vue.initUniElement(n0, _uniFlowItemElement);
+    Vue.setInsertionState(n0);
     Vue.createSlot();
-    Vue.setStaticTemplateRef(n1, element, null, "element");
-    return n1;
+    Vue.setStaticTemplateRef(n0, element, null, "element");
+    return n0;
   }
 });
 class UniFormElement extends UniViewElement {
@@ -8233,12 +8236,13 @@ class UniListViewElement extends UniScrollViewElement {
     return {};
   }
 }
-const t0$j = Vue.template('<div uni-view class=uni-list-item style="position: absolute; top: 0; left: 0; width: 100%">', 1);
+const t0$j = Vue.template('<div uni-list-item uni-view class=uni-list-item style="position: absolute; top: 0; left: 0; width: 100%">', 1);
+const _uniListItemElement = { value: "LIST-ITEM" };
 const _sfc_main$j = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "list-item",
     rootElement: {
-      class: UniListItemElement
+      class: /* @__PURE__ */ Vue.initUniElementType(UniListItemElement, "list-item")
     }
   },
   __name: "list-item",
@@ -8313,11 +8317,12 @@ const _sfc_main$j = /* @__PURE__ */ Vue.defineVaporComponent({
       { flush: "post" }
     );
     __expose({ recycleHooks });
-    const n1 = t0$j();
-    Vue.setInsertionState(n1);
+    const n0 = t0$j();
+    Vue.initUniElement(n0, _uniListItemElement);
+    Vue.setInsertionState(n0);
     Vue.createSlot();
-    Vue.setStaticTemplateRef(n1, element, null, "element");
-    return n1;
+    Vue.setStaticTemplateRef(n0, element, null, "element");
+    return n0;
   }
 });
 class RecycleListItemDataStore {
@@ -8405,12 +8410,13 @@ function getObservedBorderBoxHeight(entry) {
 }
 const t0$i = Vue.template("<div uni-view></div>");
 const t1$9 = Vue.template('<div uni-view style="position: relative; overflow: visible; overflow-anchor: none"><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
+const _uniListViewElement = { value: "LIST-VIEW" };
 const cachedSizeMultiplier = 4;
 const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "list-view",
     rootElement: {
-      class: UniListViewElement
+      class: /* @__PURE__ */ Vue.initUniElementType(UniListViewElement, "list-view")
     }
   },
   __name: "list-view",
@@ -8765,6 +8771,11 @@ const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
       }
     }, true));
     Vue.setStaticTemplateRef(n9, scrollElement, null, "scrollElement");
+    const _uniListViewRoot = Vue.getBlockFirstNode(n9);
+    if (_uniListViewRoot && _uniListViewRoot.nodeType === 1) {
+      _uniListViewRoot.setAttribute("uni-list-view", "");
+      Vue.initUniElement(_uniListViewRoot, _uniListViewElement);
+    }
     return n9;
   }
 });
@@ -8784,14 +8795,15 @@ function useLoadingStyle(targetElement, bold) {
     // borderRadius: loadingBorderRadius,
   };
 }
-const t0$h = Vue.template('<div uni-view data-v-212d40c7 class="default __uni_loading_container__" style="display: flex;"><div uni-view data-v-212d40c7>', 257);
+const t0$h = Vue.template('<div uni-loading uni-view data-v-212d40c7 class="default __uni_loading_container__" style="display: flex;"><div uni-view data-v-212d40c7>', 257);
+const _uniLoadingElement = { value: "LOADING" };
 const _sfc_main$h = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "loading",
     styleIsolation: "app-and-page",
     // @ts-ignore
     rootElement: {
-      class: UniLoadingElement
+      class: /* @__PURE__ */ Vue.initUniElementType(UniLoadingElement, "loading")
     }
   },
   __name: "loading",
@@ -8804,14 +8816,15 @@ const _sfc_main$h = /* @__PURE__ */ Vue.defineVaporComponent({
     const props2 = __props;
     const LoadingRef = Vue.ref(null);
     const loadingStyle = Vue.reactive(useLoadingStyle(LoadingRef, Vue.computed(() => props2.bold)));
-    const n1 = t0$h();
-    const n0 = Vue.child(n1);
-    Vue.setStaticTemplateRef(n1, LoadingRef, null, "LoadingRef");
+    const n0 = t0$h();
+    const n1 = Vue.child(n0);
+    Vue.initUniElement(n0, _uniLoadingElement);
+    Vue.setStaticTemplateRef(n0, LoadingRef, null, "LoadingRef");
     Vue.renderEffect(() => {
-      Vue.setClassName(n0, props2.paused ? 1 : 0, " __uni-loading__paused", "__uni-loading__ __loading-4-3__");
-      Vue.setStyle(n0, loadingStyle);
+      Vue.setClassName(n1, props2.paused ? 1 : 0, " __uni-loading__paused", "__uni-loading__ __loading-4-3__");
+      Vue.setStyle(n1, loadingStyle);
     });
-    return n1;
+    return n0;
   }
 });
 class UniMatchMediaElement extends UniViewElement {
@@ -11707,12 +11720,13 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
     return n0;
   }
 });
-const t0$5 = Vue.template('<div uni-view class=uni-sticky-header style="position: sticky; top: 0; width: 100%; z-index: 1">', 1);
+const t0$5 = Vue.template('<div uni-sticky-header uni-view class=uni-sticky-header style="position: sticky; top: 0; width: 100%; z-index: 1">', 1);
+const _uniStickyHeaderElement = { value: "STICKY-HEADER" };
 const _sfc_main$5 = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "sticky-header",
     rootElement: {
-      class: UniStickyHeaderElement
+      class: /* @__PURE__ */ Vue.initUniElementType(UniStickyHeaderElement, "sticky-header")
     }
   },
   __name: "sticky-header",
@@ -11724,19 +11738,21 @@ const _sfc_main$5 = /* @__PURE__ */ Vue.defineVaporComponent({
         updateHeaderSize(getObservedBorderBoxHeight(entries2[entries2.length - 1]));
       }
     });
-    const n1 = t0$5();
-    Vue.setInsertionState(n1);
+    const n0 = t0$5();
+    Vue.initUniElement(n0, _uniStickyHeaderElement);
+    Vue.setInsertionState(n0);
     Vue.createSlot();
-    Vue.setStaticTemplateRef(n1, element, null, "element");
-    return n1;
+    Vue.setStaticTemplateRef(n0, element, null, "element");
+    return n0;
   }
 });
-const t0$4 = Vue.template('<div uni-view class=uni-sticky-section style="position: relative; overflow: visible"><!><div uni-view style="width: 1px; flex-shrink: 0;">', 1);
+const t0$4 = Vue.template('<div uni-sticky-section uni-view class=uni-sticky-section style="position: relative; overflow: visible"><!><div uni-view style="width: 1px; flex-shrink: 0;">', 1);
+const _uniStickySectionElement = { value: "STICKY-SECTION" };
 const _sfc_main$4 = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "sticky-section",
     rootElement: {
-      class: UniStickySectionElement
+      class: /* @__PURE__ */ Vue.initUniElementType(UniStickySectionElement, "sticky-section")
     }
   },
   __name: "sticky-section",
@@ -11870,14 +11886,15 @@ const _sfc_main$4 = /* @__PURE__ */ Vue.defineVaporComponent({
       () => listView.queueLayout()
     );
     __expose({ renderRange, updateList, updateListIds, updateRenderInfo });
-    const n3 = t0$4();
-    const n2 = Vue.child(n3);
-    const n1 = Vue.next(n2);
-    Vue.setInsertionState(n3, n2);
+    const n0 = t0$4();
+    const n3 = Vue.child(n0);
+    const n2 = Vue.next(n3);
+    Vue.initUniElement(n0, _uniStickySectionElement);
+    Vue.setInsertionState(n0, n3);
     Vue.createSlot();
-    Vue.setStaticTemplateRef(n1, placeholderElement, null, "placeholderElement");
-    Vue.setStaticTemplateRef(n3, element, null, "element");
-    return n3;
+    Vue.setStaticTemplateRef(n2, placeholderElement, null, "placeholderElement");
+    Vue.setStaticTemplateRef(n0, element, null, "element");
+    return n0;
   }
 });
 class UniSwiperChangeEvent extends UniCustomEvent$1 {
@@ -12658,12 +12675,13 @@ const _sfc_main$1 = /* @__PURE__ */ Vue.defineVaporComponent({
   }
 });
 const t0 = Vue.template('<div uni-view style="position: relative; overflow-anchor: none"><!><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
+const _uniWaterflowElement = { value: "WATERFLOW" };
 const defaultItemSize = 100;
 const _sfc_main = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "waterflow",
     rootElement: {
-      class: UniWaterflowElement
+      class: /* @__PURE__ */ Vue.initUniElementType(UniWaterflowElement, "waterflow")
     }
   },
   __name: "waterflow",
@@ -12946,6 +12964,11 @@ const _sfc_main = /* @__PURE__ */ Vue.defineVaporComponent({
       }
     }, true));
     Vue.setStaticTemplateRef(n7, scrollElement, null, "scrollElement");
+    const _uniWaterflowRoot = Vue.getBlockFirstNode(n7);
+    if (_uniWaterflowRoot && _uniWaterflowRoot.nodeType === 1) {
+      _uniWaterflowRoot.setAttribute("uni-waterflow", "");
+      Vue.initUniElement(_uniWaterflowRoot, _uniWaterflowElement);
+    }
     return n7;
   }
 });

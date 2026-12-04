@@ -1,7 +1,7 @@
 import { getGlobal, UTS as UTS$1, UTSJSONObject, UTSValueIterable, UniError as UniError$1, getUniElementPage, initVaporDataset, once, UNI_STORAGE_LOCALE, I18N_JSON_DELIMITERS, Emitter, passive, resolveComponentInstance, isComponentInternalInstance, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, removeLeadingSlash, ON_SHOW, ON_HIDE, ON_RESIZE, ON_APP_ENTER_FOREGROUND, ON_APP_ENTER_BACKGROUND, ON_PAGE_SCROLL, ON_REACH_BOTTOM, EventChannel, LINEFEED, parseQuery, NAVBAR_HEIGHT, ON_ERROR, callOptions, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, getLen, getCustomDataset, createUniDOMStringMap, parseUrl, decodedQuery, stringifyQuery as stringifyQuery$1, ON_THEME_CHANGE, ON_REACH_BOTTOM_DISTANCE, normalizeTitleColor, setUniElementPage, ON_UNLOAD, SCHEME_RE, DATA_RE, addFont, ON_NAVIGATION_BAR_CHANGE, RESPONSIVE_MIN_WIDTH, createUniAppMethodWarningProxy, debounce, WEB_INVOKE_APPSERVICE, ON_WEB_INVOKE_APP_SERVICE, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_PULL_DOWN_REFRESH, PRIMARY_COLOR, ON_LOAD, ON_READY, isUniLifecycleHook, invokeCreateErrorHandler, invokeCreateVueAppHook, ON_HOST_THEME_CHANGE, OFF_HOST_THEME_CHANGE, OFF_THEME_CHANGE, updateElementStyle, onCreateVueApp } from "@dcloudio/uni-shared";
 import { UTS as UTS2, UTSJSONObject as UTSJSONObject2, UTSValueIterable as UTSValueIterable2, UniError as UniError2, onCreateVueApp as onCreateVueApp2 } from "@dcloudio/uni-shared";
 import * as Vue from "vue";
-import { defineVaporComponent, createPlainElement, initUniElement, template, withModifiers, setAttr, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, Fragment, EffectScope, createTemplateRefSetter, child, applyVShow, txt, renderEffect, setDynamicProps, setInsertionState, createIf, on as on$1, setBlockKey, setValue as setValue$1, setProp, setStyle, onActivated, next, setClassName, shallowRef, watchEffect, provide, injectHook, isReactive, onBeforeDeactivate, markRaw, onScopeDispose, querySelectorInComponent, querySelectorAllInComponent, createFor, setClass, extend as extend$1, VaporKeepAlive, unref, createDynamicComponent, setText, toDisplayString, initUniPageHooks, onBeforeActivate, createComponent as createComponent$1, setHtml, onUnmounted, toRaw, createKeyedFragment, createTextNode, remove as remove$1, effectScope, insert, syncSelectValue, onDeactivated, initUniElementType, setHover, withComponentId, createSlot, setStaticTemplateRef, useAttrs as useAttrs$1, useSlots, normalizeUniText, isInSSRComponentSetup, createComponentWithFallback, queuePostFlushCb, logError, setUniPageHooksInitializer, setRealPathResolver, setNativeEventNormalizer, createVaporApp, VaporTransition, resolveComponent, nthChild, setTextMaxLines, createAssetComponent, withImageEventDetail, setImageMode, setImageSrc } from "vue";
+import { defineVaporComponent, createPlainElement, initUniElement, template, withModifiers, setAttr, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, Fragment, EffectScope, createTemplateRefSetter, child, applyVShow, txt, renderEffect, setDynamicProps, setInsertionState, createIf, on as on$1, setBlockKey, setValue as setValue$1, setProp, setStyle, onActivated, next, setClassName, shallowRef, watchEffect, provide, injectHook, isReactive, onBeforeDeactivate, markRaw, onScopeDispose, querySelectorInComponent, querySelectorAllInComponent, createFor, setClass, extend as extend$1, VaporKeepAlive, unref, createDynamicComponent, setText, toDisplayString, initUniPageHooks, onBeforeActivate, createComponent as createComponent$1, setHtml, onUnmounted, toRaw, createKeyedFragment, createTextNode, remove as remove$1, effectScope, insert, syncSelectValue, onDeactivated, initUniElementType, setHover, withComponentId, createComponentWithFallback, createSlot, setStaticTemplateRef, useAttrs as useAttrs$1, useSlots, normalizeUniText, getBlockFirstNode, isInSSRComponentSetup, queuePostFlushCb, logError, setUniPageHooksInitializer, setRealPathResolver, setNativeEventNormalizer, createVaporApp, VaporTransition, nthChild, setTextMaxLines, withImageEventDetail, setImageMode, setImageSrc } from "vue";
 import { capitalize, camelize, isArray, isString, extend, remove, isPlainObject, isFunction, hyphenate, hasOwn, isObject, toRawType, makeMap as makeMap$1, isPromise, invokeArrayFns as invokeArrayFns$1, EMPTY_OBJ, Namespaces } from "@vue/shared";
 import { useRoute, isNavigationFailure, VaporRouterView, useRouter, createRouter, createWebHistory, createWebHashHistory } from "vue-router";
 import { initVueI18n, isI18nStr, LOCALE_EN, LOCALE_ES, LOCALE_FR, LOCALE_ZH_HANS, LOCALE_ZH_HANT } from "@dcloudio/uni-i18n";
@@ -16122,6 +16122,7 @@ const _sfc_main$x = /* @__PURE__ */ defineVaporComponent({
         return props2.loading && !props2.disabled;
       }
     });
+    const _component_loading = _sfc_main$p;
     const n0 = createIf(
       () => __props.loading && !__props.disabled,
       () => {
@@ -16157,7 +16158,7 @@ const _sfc_main$x = /* @__PURE__ */ defineVaporComponent({
           setAttr(n2, "data-mouse-hover", unref(mouseHoverEnabled));
         });
         setInsertionState(n2, n6);
-        withComponentId("0ed9fd0d", () => createComponent$1(__props.loading, { class: () => ["uni-button-loading-icon", unref(classes)(
+        withComponentId("0ed9fd0d", () => createComponentWithFallback(_component_loading, { class: () => ["uni-button-loading-icon", unref(classes)(
           [unref(buttonType) == "default", "uni-loading-default"],
           [__props.plain && unref(buttonType) == "primary", "uni-loading-plain-primary"],
           [__props.plain && unref(buttonType) == "warn", "uni-loading-plain-warn"],
@@ -16628,12 +16629,13 @@ class UniWaterflowElement extends UniScrollViewElement {
     return {};
   }
 }
-const t0$u = template('<div uni-view class=uni-flow-item style="position: absolute; top: 0; left: 0; width: 0px">', 1);
+const t0$u = template('<div uni-flow-item uni-view class=uni-flow-item style="position: absolute; top: 0; left: 0; width: 0px">', 1);
+const _uniFlowItemElement = { value: "FLOW-ITEM" };
 const _sfc_main$u = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "flow-item",
     rootElement: {
-      class: UniFlowItemElement
+      class: /* @__PURE__ */ initUniElementType(UniFlowItemElement, "flow-item")
     }
   },
   __name: "flow-item",
@@ -16723,11 +16725,12 @@ const _sfc_main$u = /* @__PURE__ */ defineVaporComponent({
       unregister();
     });
     __expose({ recycleHooks });
-    const n1 = t0$u();
-    setInsertionState(n1);
+    const n0 = t0$u();
+    initUniElement(n0, _uniFlowItemElement);
+    setInsertionState(n0);
     createSlot();
-    setStaticTemplateRef(n1, element, null, "element");
-    return n1;
+    setStaticTemplateRef(n0, element, null, "element");
+    return n0;
   }
 });
 class UniFormElement extends UniViewElement {
@@ -16958,12 +16961,13 @@ class UniListViewElement extends UniScrollViewElement {
     return {};
   }
 }
-const t0$r = template('<div uni-view class=uni-list-item style="position: absolute; top: 0; left: 0; width: 100%">', 1);
+const t0$r = template('<div uni-list-item uni-view class=uni-list-item style="position: absolute; top: 0; left: 0; width: 100%">', 1);
+const _uniListItemElement = { value: "LIST-ITEM" };
 const _sfc_main$r = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "list-item",
     rootElement: {
-      class: UniListItemElement
+      class: /* @__PURE__ */ initUniElementType(UniListItemElement, "list-item")
     }
   },
   __name: "list-item",
@@ -17045,11 +17049,12 @@ const _sfc_main$r = /* @__PURE__ */ defineVaporComponent({
       unregister();
     });
     __expose({ recycleHooks });
-    const n1 = t0$r();
-    setInsertionState(n1);
+    const n0 = t0$r();
+    initUniElement(n0, _uniListItemElement);
+    setInsertionState(n0);
     createSlot();
-    setStaticTemplateRef(n1, element, null, "element");
-    return n1;
+    setStaticTemplateRef(n0, element, null, "element");
+    return n0;
   }
 });
 class RecycleListItemDataStore {
@@ -17137,12 +17142,13 @@ function getObservedBorderBoxHeight(entry) {
 }
 const t0$q = template("<div uni-view></div>");
 const t1$f = template('<div uni-view style="position: relative; overflow: visible; overflow-anchor: none"><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
+const _uniListViewElement = { value: "LIST-VIEW" };
 const cachedSizeMultiplier = 4;
 const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "list-view",
     rootElement: {
-      class: UniListViewElement
+      class: /* @__PURE__ */ initUniElementType(UniListViewElement, "list-view")
     }
   },
   __name: "list-view",
@@ -17515,6 +17521,11 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
       }
     }, true));
     setStaticTemplateRef(n9, scrollElement, null, "scrollElement");
+    const _uniListViewRoot = getBlockFirstNode(n9);
+    if (_uniListViewRoot && _uniListViewRoot.nodeType === 1) {
+      _uniListViewRoot.setAttribute("uni-list-view", "");
+      initUniElement(_uniListViewRoot, _uniListViewElement);
+    }
     return n9;
   }
 });
@@ -17570,14 +17581,15 @@ function useLoadingStyle(targetElement, bold) {
     // borderRadius: loadingBorderRadius,
   };
 }
-const t0$p = template('<div uni-view data-v-212d40c7 class="default __uni_loading_container__" style="display: flex;"><div uni-view data-v-212d40c7>', 257);
+const t0$p = template('<div uni-loading uni-view data-v-212d40c7 class="default __uni_loading_container__" style="display: flex;"><div uni-view data-v-212d40c7>', 257);
+const _uniLoadingElement = { value: "LOADING" };
 const _sfc_main$p = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "loading",
     styleIsolation: "app-and-page",
     // @ts-ignore
     rootElement: {
-      class: UniLoadingElement
+      class: /* @__PURE__ */ initUniElementType(UniLoadingElement, "loading")
     }
   },
   __name: "loading",
@@ -17590,14 +17602,15 @@ const _sfc_main$p = /* @__PURE__ */ defineVaporComponent({
     const props2 = __props;
     const LoadingRef = ref(null);
     const loadingStyle = reactive(useLoadingStyle(LoadingRef, computed(() => props2.bold)));
-    const n1 = t0$p();
-    const n0 = child(n1);
-    setStaticTemplateRef(n1, LoadingRef, null, "LoadingRef");
+    const n0 = t0$p();
+    const n1 = child(n0);
+    initUniElement(n0, _uniLoadingElement);
+    setStaticTemplateRef(n0, LoadingRef, null, "LoadingRef");
     renderEffect(() => {
-      setClassName(n0, props2.paused ? 1 : 0, " __uni-loading__paused", "__uni-loading__ __loading-4-3__");
-      setStyle(n0, loadingStyle);
+      setClassName(n1, props2.paused ? 1 : 0, " __uni-loading__paused", "__uni-loading__ __loading-4-3__");
+      setStyle(n1, loadingStyle);
     });
-    return n1;
+    return n0;
   }
 });
 class UniMatchMediaElement extends UniViewElement {
@@ -20918,12 +20931,13 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
     return n0;
   }
 });
-const t0$d = template('<div uni-view class=uni-sticky-header style="position: sticky; top: 0; width: 100%; z-index: 1">', 1);
+const t0$d = template('<div uni-sticky-header uni-view class=uni-sticky-header style="position: sticky; top: 0; width: 100%; z-index: 1">', 1);
+const _uniStickyHeaderElement = { value: "STICKY-HEADER" };
 const _sfc_main$d = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "sticky-header",
     rootElement: {
-      class: UniStickyHeaderElement
+      class: /* @__PURE__ */ initUniElementType(UniStickyHeaderElement, "sticky-header")
     }
   },
   __name: "sticky-header",
@@ -20945,19 +20959,21 @@ const _sfc_main$d = /* @__PURE__ */ defineVaporComponent({
       section.headerElement = null;
       updateHeaderSize(0);
     });
-    const n1 = t0$d();
-    setInsertionState(n1);
+    const n0 = t0$d();
+    initUniElement(n0, _uniStickyHeaderElement);
+    setInsertionState(n0);
     createSlot();
-    setStaticTemplateRef(n1, element, null, "element");
-    return n1;
+    setStaticTemplateRef(n0, element, null, "element");
+    return n0;
   }
 });
-const t0$c = template('<div uni-view class=uni-sticky-section style="position: relative; overflow: visible"><!><div uni-view style="width: 1px; flex-shrink: 0;">', 1);
+const t0$c = template('<div uni-sticky-section uni-view class=uni-sticky-section style="position: relative; overflow: visible"><!><div uni-view style="width: 1px; flex-shrink: 0;">', 1);
+const _uniStickySectionElement = { value: "STICKY-SECTION" };
 const _sfc_main$c = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "sticky-section",
     rootElement: {
-      class: UniStickySectionElement
+      class: /* @__PURE__ */ initUniElementType(UniStickySectionElement, "sticky-section")
     }
   },
   __name: "sticky-section",
@@ -21100,14 +21116,15 @@ const _sfc_main$c = /* @__PURE__ */ defineVaporComponent({
       listView.queueLayout();
     });
     __expose({ renderRange, updateList, updateListIds, updateRenderInfo });
-    const n3 = t0$c();
-    const n2 = child(n3);
-    const n1 = next(n2);
-    setInsertionState(n3, n2);
+    const n0 = t0$c();
+    const n3 = child(n0);
+    const n2 = next(n3);
+    initUniElement(n0, _uniStickySectionElement);
+    setInsertionState(n0, n3);
     createSlot();
-    setStaticTemplateRef(n1, placeholderElement, null, "placeholderElement");
-    setStaticTemplateRef(n3, element, null, "element");
-    return n3;
+    setStaticTemplateRef(n2, placeholderElement, null, "placeholderElement");
+    setStaticTemplateRef(n0, element, null, "element");
+    return n0;
   }
 });
 class UniSwiperChangeEvent extends UniCustomEvent$1 {
@@ -22528,12 +22545,13 @@ const _sfc_main$9 = /* @__PURE__ */ defineVaporComponent({
   }
 });
 const t0$8 = template('<div uni-view style="position: relative; overflow-anchor: none"><!><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
+const _uniWaterflowElement = { value: "WATERFLOW" };
 const defaultItemSize = 100;
 const _sfc_main$8 = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "waterflow",
     rootElement: {
-      class: UniWaterflowElement
+      class: /* @__PURE__ */ initUniElementType(UniWaterflowElement, "waterflow")
     }
   },
   __name: "waterflow",
@@ -22831,6 +22849,11 @@ const _sfc_main$8 = /* @__PURE__ */ defineVaporComponent({
       }
     }, true));
     setStaticTemplateRef(n7, scrollElement, null, "scrollElement");
+    const _uniWaterflowRoot = getBlockFirstNode(n7);
+    if (_uniWaterflowRoot && _uniWaterflowRoot.nodeType === 1) {
+      _uniWaterflowRoot.setAttribute("uni-waterflow", "");
+      initUniElement(_uniWaterflowRoot, _uniWaterflowElement);
+    }
     return n7;
   }
 });
@@ -31389,7 +31412,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineVaporComponent({
     });
     initUniPageHooks();
     const _component_input = __syscom_0$2;
-    const _component_loading = resolveComponent("loading");
+    const _component_loading = _sfc_main$p;
     const _component_scroll_view = __syscom_1;
     const n51 = t7();
     const n6 = child(n51);
@@ -32507,7 +32530,7 @@ const _sfc_main$4 = /* @__PURE__ */ defineVaporComponent({
       setClassName(n4, _showAnim ? 1 : 0, " uni-loading-dialog--show", "uni-loading-dialog");
     });
     setInsertionState(n4);
-    withComponentId("9a8ccad6", () => createAssetComponent("loading", {
+    withComponentId("9a8ccad6", () => createComponent$1(_sfc_main$p, {
       class: "uni-loading-dialog__spinner",
       "ios-spinner": () => iosSpinner.value
     }));
@@ -33537,7 +33560,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
       }, 100);
       e2.stopPropagation();
     };
-    const _component_loading = resolveComponent("loading");
+    const _component_loading = _sfc_main$p;
     const n10 = t2$1();
     const n0 = child(n10);
     const n1 = next(n0);
