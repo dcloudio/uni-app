@@ -13,7 +13,8 @@ async function objectifierRule(input: string, options = {}) {
   })
   return {
     json: JSON.parse(code),
-    messages,
+    // 只保留断言用到的字段，避免 Jest worker 序列化失败结果时遇到 PostCSS 节点的循环引用。
+    messages: messages.map(({ type, text }) => ({ type, text })),
   }
 }
 
@@ -90,7 +91,7 @@ paddingBottom: 11rpx;
     expect(messages[0]).toEqual(
       expect.objectContaining({
         type: 'warning',
-        text: 'ERROR: property value `max-content` is not supported for `max-width` (supported values are: `number`|`pixel`)',
+        text: 'ERROR: property value `max-content` is not supported for `max-width` (supported values are: `number`|`pixel`|`percent`)',
       })
     )
     expect(messages[1]).toEqual(
@@ -111,6 +112,26 @@ paddingBottom: 11rpx;
         text: 'ERROR: property value `11upx` is not supported for `padding-top` (supported values are: `number`|`pixel`|`percent`)',
       })
     )
+  })
+
+  test('最小和最大宽高支持百分比', async () => {
+    const { json, messages } = await objectifierRule(`.foo {
+min-width: 25%;
+max-width: 75%;
+min-height: 20%;
+max-height: 80%;
+}`)
+    expect(json).toEqual({
+      foo: {
+        '': {
+          minWidth: '25%',
+          maxWidth: '75%',
+          minHeight: '20%',
+          maxHeight: '80%',
+        },
+      },
+    })
+    expect(messages).toHaveLength(0)
   })
 
   test('enum', async () => {
