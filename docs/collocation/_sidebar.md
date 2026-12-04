@@ -1,5 +1,6 @@
 * [pages.json](pagesjson.md)
 * [theme.json](themejson.md)
+* [package.json](package.md)
 * [main.uts](main.md)
 * [app.uvue](app.md)
 * manifest.json
@@ -11,5 +12,4 @@
 * [AndroidManifest.xml](app-nativeresource-android.md)
 * [Info.plist](app-nativeresource-ios.md)
 * [uni.scss](uni-scss.md)
-* [vue.config.js](vue-config.md)
 * [vite.config.js](vite-config.md)
