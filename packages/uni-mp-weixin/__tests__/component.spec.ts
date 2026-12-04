@@ -100,6 +100,22 @@ describe('mp-weixin: transform component', () => {
 }`
     )
   })
+  test('lazy element: picker-view with v-model in uni-app-x', () => {
+    assert(
+      `<view>
+        <picker-view v-model="selected">
+          <picker-view-column><view>A</view><view>B</view></picker-view-column>
+          <picker-view-column><view>1</view><view>2</view></picker-view-column>
+        </picker-view>
+      </view>`,
+      `<view style="{{'--status-bar-height:' + c + ';' + ('--uni-safe-area-inset-bottom:' + d)}}"><block wx:if="{{r0}}"><picker-view value="{{a}}" bindchange="{{b}}"><picker-view-column><view>A</view><view>B</view></picker-view-column><picker-view-column><view>1</view><view>2</view></picker-view-column></picker-view></block></view>`,
+      `(_ctx, _cache) => { "raw js"
+  const __returned__ = { a: _ctx.selected, b: _o($event => _ctx.selected = $event.detail.value, "30"), c: \`\${_ctx.u_s_b_h}px\`, d: \`\${_ctx.u_s_a_i_b}px\` }
+  return __returned__
+}`,
+      { isX: true }
+    )
+  })
   test('lazy element: editor', () => {
     assert(
       `<editor/>`,

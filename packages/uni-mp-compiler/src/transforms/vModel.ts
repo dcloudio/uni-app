@@ -72,8 +72,8 @@ export const transformModel: DirectiveTransform = (
   }
 
   const { tag } = node
-  if (context.isX && tag === 'switch') {
-    const binding = 'checked'
+  if (context.isX && (tag === 'switch' || tag === 'picker-view')) {
+    const binding = tag === 'switch' ? 'checked' : 'value'
     checkDuplicatedValue(binding)
     return transformElementVModel(
       baseResult.props,
