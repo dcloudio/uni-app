@@ -1,11 +1,12 @@
 import { type PropType, inject, onUnmounted, watch } from 'vue'
+import { extend } from '@vue/shared'
 import {
   defineSystemComponent,
   type useCustomEvent,
 } from '@dcloudio/uni-components'
 import type { LatLng, Map, Maps, Polyline, PolylineOptions } from './maps'
 import { hexToRgba } from '../../../helpers/hexToRgba'
-import { getIsAMap, getIsBMap } from '../../../helpers/location'
+import { getBMapPoint, getIsAMap, getIsBMap } from '../../../helpers/location'
 
 interface Point {
   latitude: number
@@ -46,7 +47,7 @@ export default /*#__PURE__*/ defineSystemComponent({
     const onMapReady: OnMapReady = inject('onMapReady') as OnMapReady
     let polyline: Polyline
     let polylineBorder: Polyline
-    function removePolyline() {
+    let removePolyline = () => {
       if (polyline) {
         polyline.setMap(null)
       }
@@ -55,6 +56,18 @@ export default /*#__PURE__*/ defineSystemComponent({
       }
     }
     onMapReady((map, maps) => {
+      if (getIsBMap()) {
+        removePolyline = () => {
+          if (polyline) {
+            // @ts-expect-error
+            map.removeOverlay(polyline)
+          }
+          if (polylineBorder) {
+            // @ts-expect-error
+            map.removeOverlay(polylineBorder)
+          }
+        }
+      }
       function updatePolyline(option: Props) {
         removePolyline()
         addPolyline(option)
@@ -66,8 +79,7 @@ export default /*#__PURE__*/ defineSystemComponent({
           if (getIsAMap()) {
             pointPosition = [point.longitude, point.latitude]
           } else if (getIsBMap()) {
-            // @ts-expect-error
-            pointPosition = new maps.Point(point.longitude, point.latitude)
+            pointPosition = getBMapPoint(maps, point.latitude, point.longitude)
           } else {
             pointPosition = new (maps as typeof google.maps).LatLng(
               point.latitude,
@@ -110,22 +122,38 @@ export default /*#__PURE__*/ defineSystemComponent({
           polylineBorderOptions.strokeColor = `rgb(${br}, ${bg}, ${bb})`
           polylineBorderOptions.strokeOpacity = ba
         }
-        if (borderWidth) {
-          polylineBorder = new maps.Polyline(polylineBorderOptions)
-        }
         if (getIsBMap()) {
-          // @ts-expect-error
-          polyline = new maps.Polyline(polylineOptions.path, polylineOptions)
+          const strokeStyle = option.dottedLine ? 'dashed' : 'solid'
+          // 百度虚线周期默认按各自线宽计算，边框线更宽会和主线错开，
+          // 统一按主线宽度指定 dashArray，让边框与主线的虚线段对齐
+          const dashArray = option.dottedLine
+            ? [strokeWeight * 2, strokeWeight * 2]
+            : undefined
+          if (borderWidth) {
+            polylineBorder = new (maps as any).Polyline(
+              path,
+              extend({}, polylineBorderOptions, { strokeStyle, dashArray })
+            )
+            // @ts-expect-error
+            map.addOverlay(polylineBorder)
+          }
+          polyline = new (maps as any).Polyline(
+            path,
+            extend({}, polylineOptions, { strokeStyle, dashArray })
+          )
           // @ts-expect-error
           map.addOverlay(polyline)
         } else {
+          if (borderWidth) {
+            polylineBorder = new maps.Polyline(polylineBorderOptions)
+          }
           polyline = new maps.Polyline(polylineOptions)
         }
       }
       addPolyline(props as Props)
       watch(props, updatePolyline)
     })
-    onUnmounted(removePolyline)
+    onUnmounted(() => removePolyline())
     //#if _X_VAPOR_
     // 覆盖物由地图 SDK 绘制，Vapor 使用空 Block，不创建 DOM。
     return []

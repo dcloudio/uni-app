@@ -1,4 +1,5 @@
 import { inject, onUnmounted, watch } from 'vue'
+import { extend } from '@vue/shared'
 import { defineSystemComponent } from '@dcloudio/uni-components'
 import props from './props'
 import type {
@@ -11,7 +12,11 @@ import type {
 } from './interface'
 import type { GoogleMap, QQMap } from '../maps'
 import { hexToRgba } from '../../../../helpers/hexToRgba'
-import { getIsAMap, getIsBMap } from '../../../../helpers/location'
+import {
+  getBMapPoint,
+  getIsAMap,
+  getIsBMap,
+} from '../../../../helpers/location'
 import type { QQMaps } from '../maps/qq/types'
 import type { GoogleMaps } from '../maps/google/types'
 
@@ -46,8 +51,7 @@ export default /*#__PURE__*/ defineSystemComponent({
             if (getIsAMap()) {
               return [longitude, latitude]
             } else if (getIsBMap()) {
-              // @ts-expect-error
-              return new maps.Point(longitude, latitude)
+              return getBMapPoint(maps, latitude, longitude)
             } else {
               return new (maps as QQMaps | GoogleMaps).LatLng(
                 latitude,
@@ -121,20 +125,30 @@ export default /*#__PURE__*/ defineSystemComponent({
             polygonOptions.strokeOpacity = scA
           }
 
+          if (getIsBMap()) {
+            const bmapOptions = extend({}, polygonOptions, {
+              strokeStyle:
+                polygonOptions.strokeDashStyle === 'dash' ? 'dashed' : 'solid',
+            })
+            if (polygonIns) {
+              ;(polygonIns as any).setPath(path)
+              polygonIns.setOptions(bmapOptions)
+              return
+            }
+            // @ts-expect-error
+            polygonIns = new maps.Polygon(path, bmapOptions)
+            // @ts-expect-error
+            map.addOverlay(polygonIns)
+            return
+          }
+
           if (polygonIns) {
             // 更新区域属性
             polygonIns.setOptions(polygonOptions)
             return
           }
-          if (getIsBMap()) {
-            // @ts-expect-error
-            polygonIns = new maps.Polygon(polygonOptions.path, polygonOptions)
-            // @ts-expect-error
-            map.addOverlay(polygonIns)
-          } else {
-            // 说明是新增区域
-            polygonIns = new maps.Polygon(polygonOptions)
-          }
+          // 说明是新增区域
+          polygonIns = new maps.Polygon(polygonOptions)
         }
 
         // 给地图添加区域
@@ -146,6 +160,11 @@ export default /*#__PURE__*/ defineSystemComponent({
 
     onUnmounted(() => {
       // SDK 尚未加载时也可能卸载，此时还没有创建 polygon。
+      if (getIsBMap()) {
+        const map = polygonIns && (polygonIns.getMap() as any)
+        map && map.removeOverlay(polygonIns)
+        return
+      }
       polygonIns?.setMap(null)
     })
     //#if _X_VAPOR_

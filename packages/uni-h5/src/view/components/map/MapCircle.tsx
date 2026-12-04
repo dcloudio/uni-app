@@ -5,7 +5,7 @@ import {
 } from '@dcloudio/uni-components'
 import type { Circle, CircleOptions, Map, Maps } from './maps'
 import { hexToRgba } from '../../../helpers/hexToRgba'
-import { getIsAMap, getIsBMap } from '../../../helpers/location'
+import { getBMapPoint, getIsAMap, getIsBMap } from '../../../helpers/location'
 import type { QQMaps } from './maps/qq/types'
 import type { GoogleMaps } from './maps/google/types'
 
@@ -34,12 +34,20 @@ export default /*#__PURE__*/ defineSystemComponent({
   setup(props) {
     const onMapReady: OnMapReady = inject('onMapReady') as OnMapReady
     let circle: Circle
-    function removeCircle() {
+    let removeCircle = () => {
       if (circle) {
         circle.setMap(null)
       }
     }
     onMapReady((map, maps) => {
+      if (getIsBMap()) {
+        removeCircle = () => {
+          if (circle) {
+            // @ts-expect-error
+            map.removeOverlay(circle)
+          }
+        }
+      }
       function updateCircle(option: Props) {
         removeCircle()
         addCircle(option)
@@ -60,11 +68,7 @@ export default /*#__PURE__*/ defineSystemComponent({
           strokeWeight: Number(option.strokeWidth) || 1,
           strokeDashStyle: 'solid',
         }
-        if (getIsBMap()) {
-          circleOptions.strokeColor = option.color
-          circleOptions.fillColor = option.fillColor || '#000'
-          circleOptions.fillOpacity = 1
-        } else {
+        {
           const { r: fr, g: fg, b: fb, a: fa } = hexToRgba(option.fillColor)
           const { r: sr, g: sg, b: sb, a: sa } = hexToRgba(option.color)
           if ('Color' in maps) {
@@ -78,13 +82,7 @@ export default /*#__PURE__*/ defineSystemComponent({
           }
         }
         if (getIsBMap()) {
-          // @ts-expect-error
-          let pt = new maps.Point(
-            // @ts-expect-error
-            circleOptions.center[0],
-            // @ts-expect-error
-            circleOptions.center[1]
-          )
+          const pt = getBMapPoint(maps, option.latitude, option.longitude)
           // @ts-expect-error
           circle = new maps.Circle(pt, circleOptions.radius, circleOptions)
           // @ts-expect-error
@@ -99,7 +97,7 @@ export default /*#__PURE__*/ defineSystemComponent({
       addCircle(props as Props)
       watch(props, updateCircle)
     })
-    onUnmounted(removeCircle)
+    onUnmounted(() => removeCircle())
     //#if _X_VAPOR_
     // 覆盖物由地图 SDK 绘制，Vapor 使用空 Block，不创建 DOM。
     return []

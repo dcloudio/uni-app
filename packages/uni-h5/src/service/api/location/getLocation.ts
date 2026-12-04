@@ -1,3 +1,4 @@
+import { extend } from '@vue/shared'
 import {
   API_GET_LOCATION,
   type API_TYPE_GET_LOCATION,
@@ -8,6 +9,7 @@ import {
 import {
   MapType,
   type TranslateCoordinateSystemOptions,
+  getBMapLocation,
   getMapInfo,
   translateCoordinateSystem,
 } from '../../../helpers/location'
@@ -114,6 +116,39 @@ export const getLocation = defineAsyncApi<API_TYPE_GET_LOCATION>(
                       }
                     }
                   )
+                })
+              })
+            } else if (mapInfo.type === MapType.BMAP) {
+              loadMaps([], (maps: any) => {
+                // 先用百度定位（含高精 IP 定位），失败再退到城市级 IP 定位。
+                // iOS 在 http 页面上浏览器定位直接报无权限，百度定位不会再走 IP 定位
+                const ipLocate = () => {
+                  new maps.LocalCity().get((res: any) => {
+                    if (res && res.center) {
+                      resolve({
+                        coords: getBMapLocation(
+                          res.center
+                        ) as GeolocationCoordinates,
+                        skip: true,
+                      })
+                    } else {
+                      reject(error)
+                    }
+                  })
+                }
+                const geolocation = new maps.Geolocation()
+                geolocation.getCurrentPosition(function (this: any, res: any) {
+                  // BMAP_STATUS_SUCCESS
+                  if (this.getStatus() === 0 && res && res.point) {
+                    resolve({
+                      coords: extend(getBMapLocation(res.point), {
+                        accuracy: res.accuracy,
+                      }) as GeolocationCoordinates,
+                      skip: true,
+                    })
+                  } else {
+                    ipLocate()
+                  }
                 })
               })
             } else {
