@@ -165,7 +165,7 @@ describe('Web Vapor 独立组件样式', () => {
     expect(code).not.toContain('uni-page-body::after')
   })
 
-  test.each(['input', 'textarea', 'video'])(
+  test.each(['textarea', 'video'])(
     '%s 独立样式保留旧实现的内部规则，不再依赖旧 CSS',
     (name) => {
       const oldFile =
@@ -190,6 +190,77 @@ describe('Web Vapor 独立组件样式', () => {
     }
   )
 
+  test('Input 的原生根和简化占位结构各有默认样式', () => {
+    const code = read('vapor/input.css')
+    expect(code).not.toMatch(/uni-input-wrapper|^\s*@import\b/m)
+    expect(code).toContain(':where(div[uni-input]) > :where(.uni-input-input)')
+    const colors = {
+      light: 'rgba(60, 60, 67, 0.3)',
+      dark: 'rgba(255, 255, 255, 0.35)',
+    }
+    expect(
+      getThemeColors(code, ':where(input[uni-input])::placeholder')
+    ).toEqual(colors)
+    expect(getThemeColors(code, ':where(.uni-input-placeholder)')).toEqual(
+      colors
+    )
+  })
+
+  test('Input 原生根沿用 Flex 宽度规则，占位层按内容区定位', () => {
+    const code = read('vapor/input.css')
+    const rules = new Map<string, string>()
+    postcss.parse(code).walkRules((rule) => {
+      if (rule.parent?.type === 'root')
+        rules.set(rule.selector, rule.toString())
+    })
+    const native = rules.get(':where(input[uni-input])')
+    expect(native).toContain('flex-shrink: 0')
+    expect(native).toContain('min-height: 0')
+    expect(native).toContain('text-align: left')
+    expect(native).not.toMatch(/\b(width|justify-self|align-self):/)
+    expect(rules.get(':where(.uni-input-input)')).toContain(
+      'text-align: inherit'
+    )
+    expect(rules.get(':where(.uni-input-placeholder)')).toContain(
+      'grid-area: 1 / 1 / 2 / 2'
+    )
+    expect(
+      rules.get(':where(div[uni-input]) > :where(.uni-input-input)')
+    ).toContain('grid-area: 1 / 1')
+    const wrapper = postcss
+      .parse(read('framework/uvue-vapor.css'))
+      .nodes.find(
+        (node) =>
+          node.type === 'rule' &&
+          node.selector === 'uni-app div:where([uni-input])'
+      )
+    expect(wrapper?.toString()).toContain('display: grid')
+  })
+
+  test('Input 光标继承限定于内部输入框，保留 Textarea 搜索表单布局', () => {
+    const code = read('vapor/input.css')
+    const caretSelectors: string[] = []
+    postcss.parse(code).walkRules((rule) => {
+      rule.walkDecls('caret-color', () => {
+        caretSelectors.push(rule.selector)
+      })
+    })
+    expect(caretSelectors).toEqual([
+      'uni-app :where(div[uni-input]) > .uni-input-input',
+    ])
+    const form = postcss
+      .parse(code)
+      .nodes.find(
+        (node) =>
+          node.type === 'rule' &&
+          node.selector === ':where(div[uni-textarea]) .uni-input-form'
+      )
+    const formStyle = form?.toString()
+    expect(formStyle).toContain('display: flex')
+    expect(formStyle).toContain('position: relative')
+    expect(formStyle).toContain('height: 100%')
+  })
+
   test('单层 scroll-view 只保留滚动条样式，不覆盖宿主尺寸和 flex 布局', () => {
     const code = read('vapor/scroll-view.css')
     postcss.parse(code).walkRules((rule) => {
@@ -204,7 +275,11 @@ describe('Web Vapor 独立组件样式', () => {
 
   test.each(['input', 'textarea'])('%s 保留 placeholder 和暗色样式', (name) => {
     const code = read(`vapor/${name}.css`)
-    expect(getThemeColors(code, `.uni-${name}-placeholder`)).toEqual({
+    const selector =
+      name === 'input'
+        ? ':where(.uni-input-placeholder)'
+        : '.uni-textarea-placeholder'
+    expect(getThemeColors(code, selector)).toEqual({
       light: 'rgba(60, 60, 67, 0.3)',
       dark: 'rgba(255, 255, 255, 0.35)',
     })
@@ -217,14 +292,18 @@ describe('Web Vapor 独立组件样式', () => {
     '%s 禁用态的默认颜色由根节点提供',
     (name) => {
       const code = read(`vapor/${name}.css`)
-      expect(
-        getThemeColors(code, `:where(div[uni-${name}][uni-disabled])`)
-      ).toEqual({
+      const disabledRoot =
+        name === 'input'
+          ? ':where([uni-input][uni-disabled])'
+          : ':where(div[uni-textarea][uni-disabled])'
+      expect(getThemeColors(code, disabledRoot)).toEqual({
         light: 'rgba(60, 60, 67, 0.3)',
         dark: 'rgba(255, 255, 255, 0.4)',
       })
       const field = `.uni-${name}-${name}`
-      expect(getThemeColors(code, field)).toEqual({ light: 'inherit' })
+      expect(
+        getThemeColors(code, name === 'input' ? `:where(${field})` : field)
+      ).toEqual({ light: 'inherit' })
       expect(getThemeColors(code, `${field}:disabled`)).toEqual({})
       expect(getThemeColors(code, `${field}[readonly]`)).toEqual({})
     }

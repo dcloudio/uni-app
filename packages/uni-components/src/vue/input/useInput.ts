@@ -32,7 +32,10 @@ function isPaste(event: InputEvent) {
   return event.inputType === 'insertFromPaste'
 }
 
-type Props = ExtractPropTypes<typeof props>
+type Props = Omit<
+  ExtractPropTypes<typeof props>,
+  'placeholderClass' | 'placeholderStyle'
+>
 type ResetCache = { fn: (() => void) | null }
 function useCache(props: Props, type: ComputedRef<string>) {
   if (type.value === 'number') {

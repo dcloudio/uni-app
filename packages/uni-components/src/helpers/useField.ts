@@ -193,7 +193,10 @@ export const emit = [
   ...keyboardEmit,
 ]
 
-type Props = ExtractPropTypes<typeof props>
+type Props = Omit<
+  ExtractPropTypes<typeof props>,
+  'placeholderClass' | 'placeholderStyle'
+>
 
 export interface State {
   value: string

@@ -5,10 +5,12 @@ import { UniViewElement } from '../web-vapor-elements'
 // 只提供逻辑类型与公开成员，根节点仍由模板创建，不构造或注册 Custom Element。
 export class UniInputElement extends UniViewElement {
   static [Symbol.hasInstance](value: unknown): boolean {
+    const el = value as Element | null | undefined
     return (
       (this === UniInputElement &&
-        value instanceof UniViewElement &&
-        (value as Element).hasAttribute('uni-input')) ||
+        el?.nodeType === 1 &&
+        el.hasAttribute('uni-input') &&
+        (el.localName === 'input' || value instanceof UniViewElement)) ||
       Function.prototype[Symbol.hasInstance].call(this, value)
     )
   }
@@ -26,10 +28,7 @@ export class UniInputElement extends UniViewElement {
   }
 }
 
-// 当前公开根是外层 div，需将 focus/value 转发到内部 input；描述符按类型共享。
-// 每次访问当前 input，兼容 disabled 修复分支、搜索表单等场景替换内部节点。
-// 若将来根节点直接使用原生 input，应移除 focus/value 转发及其描述符安装，使用原生能力；
-// uniTagName 和 instanceof 的逻辑身份适配需按新的根结构处理，不能随转发逻辑一起删除。
+// 只有带自定义占位节点的外层 div 需要转发 focus/value。
 const uniTagName = { value: 'INPUT' }
 // 整体标记这段无副作用的初始化，避免类原型读取阻止未使用的组件被裁剪。
 const descriptors: PropertyDescriptorMap = /*#__PURE__*/ (() => ({
@@ -39,5 +38,5 @@ const descriptors: PropertyDescriptorMap = /*#__PURE__*/ (() => ({
 
 export function initInputElement(root: Element) {
   initUniElement(root, uniTagName)
-  Object.defineProperties(root, descriptors)
+  if (root.localName !== 'input') Object.defineProperties(root, descriptors)
 }
