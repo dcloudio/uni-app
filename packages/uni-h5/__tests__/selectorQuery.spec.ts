@@ -2,6 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import ts from 'typescript'
 import jscc from 'rollup-plugin-jscc'
+import { getPageByComponent } from '../../uni-core/src/helpers/page'
 
 // Vapor runtime 与测试模块必须使用同版本 shared，避免解析到工作区的 VDOM 版本。
 jest.mock('@vue/shared', () =>
@@ -43,7 +44,7 @@ describe('SelectorQuery 模式兼容', () => {
   let scrollContexts: any
   let currentPage: any
   let createSelectorQuery: Function
-  let loadSelectorQuery: (platform: string, request?: Function) => Function
+  let loadSelectorQuery: (request?: Function) => Function
   const apps: any[] = []
   const globals = new Map<string, any>()
 
@@ -142,7 +143,7 @@ describe('SelectorQuery 模式兼容', () => {
       ),
       { compilerOptions: { module: ts.ModuleKind.CommonJS } }
     ).outputText
-    loadSelectorQuery = (platform, request = query) => {
+    loadSelectorQuery = (request = query) => {
       const exports = {} as any
       const imports: Record<string, any> = {
         '@vue/shared': {
@@ -152,6 +153,7 @@ describe('SelectorQuery 模式兼容', () => {
         '@dcloudio/uni-shared': jest.requireActual('@dcloudio/uni-shared'),
         '@dcloudio/uni-core': {
           getCurrentPageVm: () => currentPage,
+          getPageByComponent,
           getPageIdByVm: () => 1,
         },
         '@dcloudio/uni-platform': { requestComponentInfo: request },
@@ -163,17 +165,13 @@ describe('SelectorQuery 模式兼容', () => {
         '../context/createMapContext': { MapContext: Context },
         '../context/createVideoContext': { VideoContext: Context },
       }
-      new Function('require', 'exports', '__PLATFORM__', selectorQueryCode)(
-        (id: string) => {
-          if (!(id in imports)) throw new Error('缺少测试依赖：' + id)
-          return imports[id]
-        },
-        exports,
-        platform
-      )
+      new Function('require', 'exports', selectorQueryCode)((id: string) => {
+        if (!(id in imports)) throw new Error('缺少测试依赖：' + id)
+        return imports[id]
+      }, exports)
       return exports.createSelectorQuery
     }
-    createSelectorQuery = loadSelectorQuery('h5')
+    createSelectorQuery = loadSelectorQuery()
   })
   afterEach(() => {
     apps.forEach((app) => app.unmount())
@@ -289,19 +287,29 @@ describe('SelectorQuery 模式兼容', () => {
     }
   )
 
-  test('非 H5 平台保留通过 $root 绑定请求页面的行为', () => {
-    const app = mount('<main></main>')
-    const page = mountQueryPage(app, 'page-hit', 120)
-    currentPage = page.vm
+  test('App 查询使用组件所属页面的 VM，保留组件查询范围', () => {
+    currentPage = mount('<main></main>').vm
+    const page = mount('<main></main>')
+    page.vm.$mpType = 'page'
+    page.vm.$.exposed = {}
+    const child = mount('<b id="child-hit"></b>')
+    child.vm.$.root = page.vm.$
+    expect(child.vm.$root).not.toBe(page.vm)
+
     const request = jest.fn((_page, _reqs, callback) => callback([]))
-    loadSelectorQuery('app', request)()
-      .in(page.vm.$)
-      .selectViewport()
-      .scrollOffset()
+    loadSelectorQuery(request)()
+      .in(child.vm.$)
+      .select('#child-hit')
+      .boundingClientRect()
       .exec()
     expect(request).toHaveBeenCalledWith(
-      app.vm,
-      expect.any(Array),
+      page.vm,
+      [
+        expect.objectContaining({
+          component: child.vm,
+          selector: '#child-hit',
+        }),
+      ],
       expect.any(Function)
     )
   })
