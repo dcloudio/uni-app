@@ -24555,6 +24555,7 @@ export interface CreateComponentIRNode extends BaseIRNode, EffectBoundary, Inser
    */
   flatten?: boolean;
   sharedDataEmpty?: SimpleExpressionNode["sharedData"];
+  sharedDataRevision?: SimpleExpressionNode["sharedData"];
   ns?: Namespace;
   key?: SimpleExpressionNode;
 }

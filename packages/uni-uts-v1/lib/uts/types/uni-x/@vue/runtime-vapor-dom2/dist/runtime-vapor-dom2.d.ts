@@ -42,7 +42,7 @@ declare class RenderContextFragment extends VaporFragment {
 }
 declare class DynamicFragment extends RenderContextFragment {
   scope: EffectScope$1 | undefined;
-  current?: BlockFn;
+  current?: any;
   everUpdated: boolean;
   getScope?: (key: any) => EffectScope$1 | undefined;
   hasFallthroughAttrs?: true;
@@ -359,7 +359,7 @@ export declare const onReuse: typeof onReused;
 export declare function resolveBuiltInComponent(name: string): VaporSharedDataComponent;
 //#endregion
 //#region temp/packages/runtime-vapor-dom2/src/apiCreateDynamicComponent.d.ts
-export declare function createSharedDataDynamicComponent(getter: () => any, setter: (ins: VaporSharedDataComponentInstance | null, isEmpty: boolean) => any, rawCid?: string, rawProps?: RawProps | null, rawSlots?: RawSlots | null, flags?: number): Block;
+export declare function createSharedDataDynamicComponent(getter: () => any, setter: (ins: VaporSharedDataComponentInstance | null, isEmpty: boolean) => any, rawCid?: string, rawProps?: RawProps | null, rawSlots?: RawSlots | null, flags?: number, key?: () => any): Block;
 export declare function resolveSharedDataOwnerComponent(name: string);
 //#endregion
 //#region temp/packages/runtime-vapor-dom2/src/apiCreateFragment.d.ts
