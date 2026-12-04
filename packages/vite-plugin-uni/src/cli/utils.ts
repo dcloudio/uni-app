@@ -580,7 +580,10 @@ function initCustomScripts(options: CliOptions) {
   if (!custom) {
     return
   }
-  options.platform = custom.platform
+  options.platform = custom.platform === 'web' ? 'h5' : custom.platform
+  if (options.platform === 'h5') {
+    initUTSPlatform(options)
+  }
   process.env.UNI_CUSTOM_SCRIPT = custom.name
   process.env.UNI_CUSTOM_DEFINE = JSON.stringify(custom.define)
   process.env.UNI_CUSTOM_CONTEXT = JSON.stringify(custom.context)
