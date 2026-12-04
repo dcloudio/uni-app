@@ -78,7 +78,7 @@ uni-app x 通过在项目根目录的 `package.json` 文件中增加 `uni-app` �
 
 **在代码中使用自定义平台**
 
-开发者可在 `.uts` 文件或 `.uvue` 的脚本中使用 `MP-DINGTALK` 进行条件编译。
+上面的 `define` 新增了 `MP-DINGTALK` 宏。用 `#ifdef MP-DINGTALK` 标记钉钉小程序专用代码。 [条件编译](../compiler/README.md#条件编译)
 
 ```ts
 // #ifdef MP
