@@ -5,7 +5,7 @@
 	</view>
 
 	<text class="uni-h4">公告通知</text>
-	<text class="section-desc">左侧图标搭配上下滚动的公告文字，点击公告文字可回传数据。</text>
+	<text class="uni-info">左侧图标搭配上下滚动的公告文字，点击公告文字可回传数据。</text>
 	<view class="notice-bar">
 		<uni-icons type="sound" class="notice-bar__icon" />
 		<view class="notice-bar__body">
@@ -14,10 +14,10 @@
 	</view>
 
 	<text class="uni-h4">搜索框推荐词</text>
-	<text class="section-desc">搜索框内上下滚动推荐词，点击搜索按钮弹出当前展示的推荐词。</text>
+	<text class="uni-info">搜索框内上下滚动推荐词，点击搜索按钮弹出当前展示的推荐词。</text>
 	<view class="search-bar">
 		<view class="search-bar__field">
-			<view class="search-bar__word" @click="gotosearch"> <!-- 父子都得监听click，容器宽高不一样-->
+			<view class="search-bar__word" @click="gotosearch">
 				<uni-data-vertical-marquee class="test-search-marquee" :localdata="data.searchWords" text-class="search-bar__word-text" @change="onSearchWordChange" @click="gotosearch" />
 			</view>
 			<view class="search-bar__divider"></view>
@@ -26,31 +26,21 @@
 	</view>
 
 	<text class="uni-h4">对象数组与点击事件</text>
-	<text class="section-desc">数据项使用 text、value 字段，点击文字触发 click 事件并回传点中的数据。</text>
-	<view class="marquee-box">
-		<uni-data-vertical-marquee :localdata="data.noticeList" @click="onNoticeClick" />
-	</view>
-	<view class="result-block">
-		<text class="result-text">最近点击：{{ data.latestClick }}</text>
-	</view>
+	<text class="uni-info">数据项使用 text、value 字段，点击文字触发 click 事件并回传点中的数据。</text>
+	<uni-data-vertical-marquee :localdata="data.noticeList" @click="onNoticeClick" />
+	<text class="uni-log">最近点击：{{ data.latestClick }}</text>
 
 	<text class="uni-h4">字符串数组</text>
-	<text class="section-desc">直接传入字符串数组，文字即数据本身。</text>
-	<view class="marquee-box">
-		<uni-data-vertical-marquee class="test-string-marquee" :localdata="data.stringList" :interval="2000" @click="onStringClick" />
-	</view>
+	<text class="uni-info">直接传入字符串数组，文字即数据本身。</text>
+	<uni-data-vertical-marquee class="test-string-marquee" :localdata="data.stringList" :interval="2000" @click="onStringClick" />
 
 	<text class="uni-h4">单条数据不滚动</text>
-	<text class="section-desc">数据只有一条时不做上下滚动。</text>
-	<view class="marquee-box">
-		<uni-data-vertical-marquee class="test-single-marquee" :localdata="data.singleList" />
-	</view>
+	<text class="uni-info">数据只有一条时不做上下滚动。</text>
+	<uni-data-vertical-marquee class="test-single-marquee" :localdata="data.singleList" />
 
 	<text class="uni-h4">interval 滚动间隔</text>
-	<text class="section-desc">切换 interval 会即时生效，单位毫秒。当前：{{ data.intervalValue }} ms。</text>
-	<view class="marquee-box">
-		<uni-data-vertical-marquee class="test-interval-marquee" :localdata="data.noticeList" :interval="data.intervalValue" />
-	</view>
+	<text class="uni-info">切换 interval 会即时生效，单位毫秒。当前：{{ data.intervalValue }} ms。</text>
+	<uni-data-vertical-marquee class="test-interval-marquee" :localdata="data.noticeList" :interval="data.intervalValue" />
 	<view class="btn-row">
 		<button class="demo-btn" size="mini" @click="setInterval1000">1000ms</button>
 		<button class="demo-btn" size="mini" @click="setInterval2000">2000ms</button>
@@ -58,41 +48,33 @@
 	</view>
 
 	<text class="uni-h4">text-class 自定义文字样式</text>
-	<text class="section-desc">通过 external class 定制文字字号、颜色、字重等。</text>
-	<view class="marquee-box marquee-box-tall">
-		<uni-data-vertical-marquee :localdata="data.stringList" text-class="demo-marquee-text" />
-	</view>
+	<text class="uni-info">通过 external class 定制文字字号、颜色、字重等。</text>
+	<uni-data-vertical-marquee :localdata="data.stringList" text-class="demo-marquee-text" />
 
 	<text class="uni-h4">动态更新数据</text>
-	<text class="section-desc">数据由 1 条增到多条时开始滚动，减到 1 条时停止。</text>
-	<view class="marquee-box">
-		<uni-data-vertical-marquee class="test-dynamic-marquee" :localdata="data.dynamicList" />
-	</view>
+	<text class="uni-info">数据由 1 条增到多条时开始滚动，减到 1 条时停止。</text>
+	<uni-data-vertical-marquee class="test-dynamic-marquee" :localdata="data.dynamicList" />
 	<view class="btn-row">
 		<button class="demo-btn" size="mini" @click="addDynamicItem">新增一条</button>
 		<button class="demo-btn" size="mini" @click="removeDynamicItem">删除一条</button>
 	</view>
-	<text class="result-text result-standalone">当前条数：{{ data.dynamicList.length }}</text>
+	<text class="uni-log">当前条数：{{ data.dynamicList.length }}</text>
 
 	<text class="uni-h4">空数据</text>
-	<text class="section-desc">数据为空时不渲染内容，也不会启动定时器。</text>
-	<view class="marquee-box">
-		<uni-data-vertical-marquee class="test-empty-marquee" :localdata="data.emptyList" />
-	</view>
+	<text class="uni-info">数据为空时不渲染内容，也不会启动定时器。</text>
+	<uni-data-vertical-marquee class="test-empty-marquee" :localdata="data.emptyList" />
 
 	<text class="uni-h4">collection 与查询参数</text>
-	<text class="section-desc">不传 localdata 并设置 collection 后使用 uniCloud 数据，可通过 field / where / orderby / page-size 指定查询。需关联服务空间。</text>
-	<view class="marquee-box">
-		<uni-data-vertical-marquee
-			ref="cloudMarquee"
-			collection="opendb-notice"
-			field="data as text, _id as value"
-			where="is_del == false"
-			orderby="update_time desc"
-			:page-size="20"
-			:interval="3000"
-		/>
-	</view>
+	<text class="uni-info">不传 localdata 并设置 collection 后使用 uniCloud 数据，可通过 field / where / orderby / page-size 指定查询。需关联服务空间。</text>
+	<uni-data-vertical-marquee
+		ref="cloudMarquee"
+		collection="opendb-notice"
+		field="data as text, _id as value"
+		where="is_del == false"
+		orderby="update_time desc"
+		:page-size="20"
+		:interval="3000"
+	/>
 	<view class="btn-row">
 		<button class="demo-btn" size="mini" @click="loadCloudData">loadData</button>
 		<button class="demo-btn" size="mini" @click="refreshCloudData">refresh</button>
@@ -168,6 +150,7 @@ function onStringClick(event : any) {
 function onSearchWordChange(event : any) {
 	const item = event.data
 	data.currentSearchWord = item != null ? item['text'] : ''
+	console.log('uni-data-vertical-marquee change:', event)
 }
 
 const gotosearch = () => {
@@ -226,11 +209,6 @@ defineExpose({
 </script>
 
 <style>
-page {
-	padding: 12px;
-	background-color: var(--background-color, #f5f5f5);
-}
-
 .intro {
 	padding: 4px;
 	margin-bottom: 12px;
@@ -239,42 +217,13 @@ page {
 .page-title {
 	font-size: 18px;
 	font-weight: bold;
-	color: var(--text-color, #222222);
 }
 
 .page-desc {
 	margin-top: 6px;
 	font-size: 13px;
 	line-height: 20px;
-	color: var(--secondary-text-color, #657180);
-}
-
-.section-desc {
-	margin-top: 4px;
-	margin-bottom: 8px;
-	font-size: 13px;
-	line-height: 20px;
-	color: var(--secondary-text-color, #657180);
-}
-
-.marquee-box {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	height: 40px;
-	padding-left: 12px;
-	padding-right: 12px;
-	margin-bottom: 4px;
-	border-width: 1px;
-	border-style: solid;
-	border-color: var(--divider-color, #e2e5e9);
-	border-radius: 6px;
-	background-color: var(--active-background-color, #f7f8fa);
-	color: #333333;
-}
-
-.marquee-box-tall {
-	height: 56px;
+	color: var(--uni-secondary-text);
 }
 
 .demo-marquee-text {
@@ -288,7 +237,7 @@ page {
 	flex-direction: row;
 	align-items: center;
 	padding: 10px 12px;
-	margin-bottom: 4px;
+	margin-bottom: 8px;
 	background-color: #fff7e6;
 }
 
@@ -310,7 +259,7 @@ page {
 
 .search-bar {
 	padding: 12px;
-	margin-bottom: 4px;
+	margin-bottom: 8px;
 	background-color: #2b5cff;
 }
 
@@ -352,7 +301,7 @@ page {
 	display: flex;
 	flex-direction: row;
 	flex-wrap: wrap;
-	margin-top: 12px;
+	margin-top: 8px;
 }
 
 .demo-btn {
@@ -360,27 +309,7 @@ page {
 	margin-bottom: 8px;
 }
 
-.result-block,
-.result-standalone {
-	margin-top: 10px;
-}
-
-.result-block {
-	flex-direction: column;
-}
-
-.result-text {
-	font-size: 13px;
-	line-height: 20px;
-	color: var(--secondary-text-color, #657180);
-}
-
 @media (prefers-color-scheme: dark) {
-	.marquee-box {
-		color: #ffffff;
-		background-color: #262626;
-	}
-
 	.demo-marquee-text {
 		color: #91caff;
 	}

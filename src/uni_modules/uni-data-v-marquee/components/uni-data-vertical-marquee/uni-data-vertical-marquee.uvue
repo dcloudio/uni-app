@@ -294,17 +294,24 @@ function emitChange(index: number) : void {
 }
 
 function getObserverScope() : any {
-  // 传 null 使用页面作用域。H5 端若传入自定义组件实例，框架会把它当成 options 参数做
-  // extend 枚举（触发 “Avoid app logic that relies on enumerating keys...” 警告），且组件监听
-  // 的目标节点本就在页面中，页面作用域即可。
+  // #ifdef WEB
+  // Web 端相交 API 以「当前页面实例的 $el」为查找根；若传入自定义组件实例，框架会把它当成
+  // options 参数做 extend 枚举（触发 “Avoid app logic that relies on enumerating keys...” 告警），
+  // 且监听目标节点本就在页面中，页面作用域即可。
   return null
+  // #endif
+  // #ifndef WEB
+  // App 端需要传入组件实例作为作用域，否则命中不到自定义组件内部的节点。
+  return getCurrentInstance()!.proxy
+  // #endif
 }
 
 function setupObserver() : void {
-  // 相交观察器仅在 Web 端启用：
-  // - 小程序端组件自身节点位于自定义组件内部，页面作用域的选择器取不到该节点，会报
-  //   “Node ... is not found”；而组件作用域又会触发 Vue “枚举组件实例”的开发告警。
-  // - Web 端相交 API 以「当前页面实例的 $el」为查找根，若页面为多根节点会抛错，用 try/catch 降级。
+  // 相交观察器用于把定时器限制在组件可见时才运行，不可见时停掉以省电。
+  // - App 端需以组件实例为作用域；Web 端则固定使用页面作用域（见 getObserverScope）。
+  // - 小程序端组件节点位于自定义组件内部，页面作用域选择器取不到该节点，会报
+  //   “Node ... is not found”；而组件作用域又会触发 Vue “枚举组件实例”的开发告警，故暂不启用。
+  // - 各平台能力/作用域差异可能导致创建或监听抛错，统一 try/catch 降级为“始终视为可见”。
   try {
     observer = uni.createIntersectionObserver(getObserverScope(), { thresholds: [0] })
     observer.relativeToViewport().observe('#' + marqueeId, (res : ObserveResult) => {
@@ -323,7 +330,7 @@ function setupObserver() : void {
 const shouldUseDatacom = props.localdata.length === 0 && props.collection !== ''
 const canUseDatacom = shouldUseDatacom && typeof uniCloud.useDatacom === 'function'
 
-// H5 等运行时未提供 uniCloud.useDatacom / datacomProps（runtime 只暴露 mixinDatacom），
+// HBuilder 5.36以前，WEB和小程序运行时未提供 uniCloud.useDatacom / datacomProps（runtime 只暴露 mixinDatacom），
 // 这里用 uniCloud.database() 兜底实现等价查询，保证组件在各平台都能加载云端数据。
 const fallbackDatacom: any = reactive({
   loading: false,
@@ -378,8 +385,7 @@ if (shouldUseDatacom) {
   datacom.easyGet()
 }
 onMounted(() => {
-	// TODO 目前相交检测API还无法全平台正常使用
-  // #ifdef WEB
+  // #ifdef WEB || APP
   setupObserver()
   // #endif
   updateTimer()
@@ -398,7 +404,7 @@ onPageHide(() => {
 onUnmounted(() => {
   clearTimer()
   clearEndTimer()
-  // #ifdef WEB
+  // #ifdef WEB || APP
   if (observer != null) {
     observer.disconnect()
     observer = null
