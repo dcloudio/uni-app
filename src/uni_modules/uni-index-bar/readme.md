@@ -12,14 +12,14 @@ uni-index-bar 以竖排方式显示字母索引，常悬浮或固定于列表右
 
 - 渲染竖排索引字符（`indexs` 按换行符分行）。
 - 处理触摸/点击/键盘选择，并触发 `select` 事件。
-- 触摸时在索引条左侧显示水滴形气泡，展示当前触摸的索引字符，并可经外部样式类定制。
+- 触摸时在索引条左侧显示水滴形气泡指示器，展示当前触摸的索引字符，并可经外部样式类定制。（注意鼠标环境下不显示指示器）
 
 使用者负责：
 
 - 提供一个相对定位的父容器，将本组件与列表放在一起。
 - 使用 `list-view` 渲染列表，并为可跳转的分组设置带 `id` 的 `list-item`。
 - 在 `select` 事件中通过 `scroll-into-view` 或 `scrollTop` 驱动列表跳转。
-- 按需通过外部样式类定制指示器气泡和文字样式。
+- 按需通过外部样式类定制气泡指示器和文字样式。索引条文字样式直接在组件根上设置style或class。气泡指示器使用externalClass。
 
 本组件不包含列表组件，必须配合 `list-view` 使用。
 
@@ -46,7 +46,7 @@ const onSelect = (index : string) => {
 <uni-index-bar :indexs="'☆\nA\nB\nC\n#'" @select="onSelect"></uni-index-bar>
 ```
 
-自定义指示器样式，通过外部样式类 `indicator-view-class`、`indicator-text-class`：
+自定义气泡指示器样式，通过外部样式类 `indicator-view-class`、`indicator-text-class`：
 
 ```html
 <uni-index-bar

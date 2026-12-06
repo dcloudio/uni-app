@@ -341,14 +341,14 @@ onUnmounted(() => reserveSide('right', 0))
 		align-items: flex-end;
 		overflow: visible;
 		border-top-width: 0.5px;
-		border-top-color: rgba(0,0,0,0.33);
+		border-top-color: var(--uni-border, rgba(0,0,0,0.33));
 		border-top-style: solid;
 	}
 
 	.uni-tab-list-root-normal {
 		position: relative;
 		z-index: 10;
-		background-color: #ffffff;
+		background-color: var(--uni-tabbar-bg, #ffffff);
 	}
 
 	/* #ifdef MP-ALIPAY */
@@ -366,7 +366,7 @@ onUnmounted(() => reserveSide('right', 0))
 		right: 0;
 		bottom: 0;
 		z-index: 10;
-		background-color: #ffffff;
+		background-color: var(--uni-tabbar-bg, #ffffff);
 	}
 
 	/* #ifdef APP-IOS */

@@ -222,6 +222,6 @@
 <style>
   .time-text {
     font-size: 12px;
-    color: #999999;
+    color: #999; /* 这里没有使用--uni-tertiary-text的透明度颜色。影响组件性能和背景适应性*/
   }
 </style>

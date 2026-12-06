@@ -183,14 +183,6 @@
 </script>
 
 <style>
-  page {
-    padding: 12px;
-  }
-
-  .section {
-    margin-bottom: 20px;
-  }
-
   .input-block {
     margin-top: 8px;
     margin-bottom: 8px;
@@ -201,12 +193,11 @@
     margin-bottom: 6px;
     border-width: 1px;
     border-style: solid;
-    border-color: #dddddd;
+    border-color: var(--uni-border);
+		background-color: var(--uni-field-fill);
     height: 38px;
     padding-left: 10px;
     padding-right: 10px;
-    color: #333333;
-    background-color: #ffffff;
   }
 
   .row {
@@ -221,18 +212,4 @@
 		color: var(--uni-secondary-text);
   }
 
-  .tip-text {
-    margin-top: 4px;
-    font-size: 12px;
-    color: var(--text-color, #333333);
-    opacity: 0.6;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .datetime-input {
-      border-color: rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-      background-color: #2d2d2d;
-    }
-  }
 </style>

@@ -113,6 +113,7 @@
 	<style>
 		page {
 			background-color: #0f172a;
+			padding: 0px;
 		}
 
 	.first-tab-button {

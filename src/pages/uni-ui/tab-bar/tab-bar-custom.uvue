@@ -97,6 +97,7 @@
 	<style>
 		page {
 			background-color: #dff3e8;
+			padding: 0px;
 		}
 
 	.custom-panel {

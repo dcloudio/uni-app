@@ -99,10 +99,6 @@ defineExpose({
 </script>
 
 <style>
-page{
-  padding: 10px;
-}
-
 /* 外部控制正文样式 */
 .custom-text {
   font-size: 15px;

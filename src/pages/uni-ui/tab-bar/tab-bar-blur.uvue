@@ -1,5 +1,6 @@
 <template>
-	<uni-tab style="flex: 1; --uni-tab-bar-height: 64px" :active-index="activeIndex" :tab-content-height-full="tabContentHeightFull" @change="handleChange">
+	<uni-tab style="flex: 1; --uni-tab-bar-height: 64px" :active-index="activeIndex"
+		:tab-content-height-full="tabContentHeightFull" @change="handleChange">
 		<uni-tab-content :style="tabContentStyle">
 			<scroll-view class="blur-scroll blur-scene-morning" direction="vertical">
 				<view class="blur-content-inner">
@@ -96,7 +97,7 @@
 						</view>
 						<view class="blur-card blur-card-blue">
 							<text class="blur-card-title">动态宽度</text>
-							<text class="blur-card-desc">通过窗口宽度计算 px，避免在鸿蒙端依赖 calc。</text>
+							<text class="blur-card-desc">使用 calc(100% - 48px) 计算宽度，窗口变化时自动跟随。</text>
 						</view>
 						<view class="blur-card blur-card-coral">
 							<text class="blur-card-title">真实内容</text>
@@ -142,27 +143,18 @@
 </template>
 
 <script setup lang="ts">
-	const TAB_BAR_MARGIN = 24
+	// const TAB_BAR_MARGIN = 24
 	const TAB_BAR_BOTTOM = 40
 
-	function buildTabBarStyle() : string {
-		const windowInfo = uni.getWindowInfo()
-		const tabBarWidth = Math.max(0, windowInfo.windowWidth - TAB_BAR_MARGIN * 2)
-		return 'left: ' + TAB_BAR_MARGIN + 'px; bottom: ' + TAB_BAR_BOTTOM + 'px; width: ' + tabBarWidth + 'px; padding-bottom: 0px; align-items: center; border-radius: 22px; overflow: hidden; border-top-width: 0px; background-color: rgba(255, 255, 255, 0.12);'
-	}
+	// const tabBarStyle = 'left: ' + TAB_BAR_MARGIN + 'px; bottom: ' + TAB_BAR_BOTTOM + 'px; width: calc(100% - ' + TAB_BAR_MARGIN * 2 + 'px); '
 
 	const activeIndex = ref<number>(0)
-	const tabBarStyle = ref<string>(buildTabBarStyle())
 	let tabContentHeightFull = true
 	let tabContentStyle = ''
 	// #ifdef MP-ALIPAY
 	tabContentHeightFull = false
 	tabContentStyle = 'flex: 1; min-height: 0px;'
 	// #endif
-
-	function syncTabBarStyle() : void {
-		tabBarStyle.value = buildTabBarStyle()
-	}
 
 	function syncNavigationBar(index : number) : void {
 		switch (index) {
@@ -196,19 +188,15 @@
 	}
 
 	onLoad(() => {
-		syncTabBarStyle()
 		syncNavigationBar(activeIndex.value)
-	})
-
-	onReady(() => {
-		syncTabBarStyle()
 	})
 </script>
 
-	<style>
-		page {
-			background-color: #f4f8ff;
-		}
+<style>
+	page {
+		background-color: #f4f8ff;
+		padding: 0px;
+	}
 
 	.blur-scroll {
 		position: relative;
@@ -300,12 +288,31 @@
 	.blur-tab-list {
 		backdrop-filter: blur(5px);
 		box-shadow: 0px 8px 24px rgba(31, 41, 55, 0.10);
+		padding-bottom: 0px;
+		align-items: center;
+		border-radius: 22px;
+		overflow: hidden;
+		border-top-width: 0px;
+		background-color: rgba(255, 255, 255, 0.12);
+		width: 80%;
+		bottom: v-bind("TAB_BAR_BOTTOM + 'px'");
+		/* 通过left和translate组合让绝对定位元素居中 */
+		left: 50%;
+		transform: translateX(-50%);
+		/*
+		left: 0;
+		right: 0;
+		margin: 0 auto; */
+		/* TODO 以上CSS写法目前APP平台无法居中 */
+		/*width: v-bind("'calc(100% - ' + TAB_BAR_MARGIN * 2 + 'px'" ); */
+		/* TODO v-bind和calc组合使用app平台不生效 */
 	}
 
 	/* #ifdef WEB */
 	.blur-tab-list {
 		-webkit-backdrop-filter: blur(5px);
 	}
+
 	/* #endif */
 
 	.blur-tab-item {

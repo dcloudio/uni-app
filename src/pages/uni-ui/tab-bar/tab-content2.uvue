@@ -27,18 +27,12 @@ const activeIndex = inject<Ref<number>>('uniTabBarCurrentIndex', ref(0))
 .page-title {
 	font-size: 28px;
 	font-weight: bold;
-	color: #333;
 	margin-bottom: 20px;
 }
 
 .page-text {
-	font-size: 16px;
-	color: #666;
+	color: #888;
 	margin-bottom: 10px;
 }
 
-@media (prefers-color-scheme: dark) {
-	.page-title { color: #ffffff; }
-	.page-text { color: #a0a0a0; }
-}
 </style>

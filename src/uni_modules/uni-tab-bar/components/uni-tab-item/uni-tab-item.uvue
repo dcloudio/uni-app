@@ -197,7 +197,7 @@ function onKeydown(event : KeyboardEvent) : void {
 }
 
 .uni-tab-list-item-badge-text {
-	background-color: rgb(225, 80, 80);
+	background-color: var(--uni-system-red-light, rgb(225, 80, 80));
 	min-width: 14px;
 	height: 14px;
 	line-height: 14px;
@@ -209,7 +209,7 @@ function onKeydown(event : KeyboardEvent) : void {
 }
 
 .uni-tab-list-item-badge-dot {
-	background-color: rgb(225, 80, 80);
+	background-color: var(--uni-system-red-light, rgb(225, 80, 80));
 	width: 8px;
 	height: 8px;
 	border-radius: 4px;

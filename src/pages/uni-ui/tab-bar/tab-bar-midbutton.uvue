@@ -103,6 +103,9 @@
 </script>
 
 <style>
+	page{
+		padding: 0px;
+	}
 	.tab-icon-image {
 		width: 24px;
 		height: 24px;
