@@ -136,26 +136,38 @@ export function resolveComponentsLibPath() {
         dir
       )
     } else {
+      const basedirs = [process.env.UNI_INPUT_DIR, process.cwd()]
       try {
-        componentsLibPath = path.join(
-          resolveWithSymlinks(
-            '@dcloudio/uni-components/package.json',
-            process.env.UNI_INPUT_DIR
-          ),
-          dir
-        )
-      } catch (e) {
-        try {
-          componentsLibPath = path.join(
-            resolveWithSymlinks(
-              '@dcloudio/uni-components/package.json',
-              process.cwd()
-            ),
-            dir
+        basedirs.push(
+          path.dirname(
+            require.resolve('@dcloudio/uni-app/package.json', {
+              paths: [process.env.UNI_CLI_CONTEXT || process.cwd()],
+            })
           )
-        } catch (e) {
-          console.log(e)
+        )
+      } catch (e) {}
+
+      let componentsPackagePath = ''
+      let resolveError: unknown
+      for (const basedir of basedirs) {
+        if (!basedir) {
+          continue
         }
+        try {
+          componentsPackagePath = resolveWithSymlinks(
+            '@dcloudio/uni-components/package.json',
+            basedir
+          )
+          break
+        } catch (e) {
+          resolveError = e
+        }
+      }
+
+      if (componentsPackagePath) {
+        componentsLibPath = path.join(componentsPackagePath, dir)
+      } else {
+        console.log(resolveError)
       }
     }
   }
