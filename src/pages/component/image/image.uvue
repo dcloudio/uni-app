@@ -39,13 +39,16 @@
         <button class="uni-btn" @tap="imageLong">长图示例</button>
         <button class="uni-btn" @tap="imageOrientation">图片方向修正示例</button>
 
-        <!-- #ifdef VUE3-VAPOR && !MP-ALIPAY -->
+        <!-- #ifdef VUE3-VAPOR && APP -->
         <navigator url="/pages/template/2000-image/2000-image">
           <button class="uni-btn">组件性能测试</button>
         </navigator>
         <navigator url="/pages/template/2000-image/2000-image-svg">
           <button class="uni-btn">组件性能测试(SVG)</button>
         </navigator>
+        <!-- #endif -->
+
+        <!-- #ifdef VUE3-VAPOR && !MP-ALIPAY -->
         <navigator url="/pages/component/image/image-mode-svg">
           <button class="uni-btn">图片缩放模式清晰度测试(SVG)</button>
         </navigator>

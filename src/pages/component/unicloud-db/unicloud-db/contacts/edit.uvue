@@ -1,36 +1,36 @@
 <template>
   <scroll-view class="scroll-view">
     <unicloud-db ref="udbRef" v-slot:default="{data, loading, error}" :collection="collection" :where="where"
-      page-data="replace">
+      page-data="replace" @load="onFormDataLoad">
       <view v-if="error!=null" class="error">{{error.errMsg}}</view>
       <view v-if="loading" class="loading">正在加载...</view>
       <form v-if="data.length>0" @submit="onFormSubmit($event, data[0].gender as number)">
         <view class="form-item">
           <text class="form-item-label">姓名</text>
-          <input class="form-item-input" placeholder="姓名" name="username" :value="(data[0].username as string)" />
+          <input class="form-item-input" placeholder="姓名" name="username" v-model="formData.username" />
         </view>
         <view class="form-item">
           <text class="form-item-label">电话</text>
-          <input class="form-item-input" placeholder="电话" name="mobile" :value="(data[0].mobile as string)" />
+          <input class="form-item-input" placeholder="电话" name="mobile" v-model="formData.mobile" />
         </view>
         <view class="form-item">
           <text class="form-item-label">邮箱</text>
-          <input class="form-item-input" placeholder="邮箱地址" name="email" :value="(data[0].email as string)" />
+          <input class="form-item-input" placeholder="邮箱地址" name="email" v-model="formData.email" />
         </view>
         <view class="form-item">
           <text class="form-item-label">备注</text>
           <textarea class="form-item-input-comment" placeholder="备注" name="comment" :maxlength="-1"
-            :value="(data[0].comment as string)" />
+            v-model="formData.comment" />
         </view>
         <view class="form-item">
           <text class="form-item-label">性别</text>
           <enum-data-checkbox
             class="flex-1"
-            :model-value="selectedGender ?? (data[0].gender as number)"
+            :model-value="formData.gender ?? (data[0].gender as number)"
             :items="genderList"
             mode="default"
             :show-toast="false"
-            @change="selectedGender = $event as number"
+            @change="formData.gender = $event as number"
           />
         </view>
         <view class="btn-group">
@@ -44,7 +44,7 @@
 </template>
 
 <script setup lang="ts">
-  const selectedGender = ref<number | null>(null)
+  const formData = reactive({ username: '', mobile: '', email: '', comment: '', gender: null as number | null })
 
 
   import { COLLECTION_NAME, GenderType, GenderList, UNICLOUD_DB_CONTACTS_UPDATE, UNICLOUD_DB_CONTACTS_DELETE } from './types.ts'
@@ -56,10 +56,10 @@
   const udbRef = ref<UniCloudDBElement | null>(null)
 
   function onFormSubmit(e : UniFormSubmitEvent, originalGender : number | null = null) {
-    const formData = e.detail.value
-    formData['gender'] = selectedGender.value ?? originalGender ?? -1
+    const values = e.detail.value
+    values['gender'] = formData.gender ?? originalGender ?? -1
     if (udbRef.value != null) {
-      udbRef.value!.update(whereID.value, formData, {
+      udbRef.value!.update(whereID.value, values, {
       showToast: false,
       needLoading: true,
       needConfirm: false,
@@ -114,6 +114,16 @@
     whereID.value = options['id'] as string;
     where.value = `_id=='${whereID.value}'`;
   })
+  function onFormDataLoad(records : UTSJSONObject[]) {
+    if (records.length == 0) return
+    const record = records[0]
+    formData.username = record['username'] as string
+    formData.mobile = record['mobile'] as string
+    formData.email = record['email'] as string
+    formData.comment = record['comment'] as string
+  }
+
+  defineExpose({ formData })
 </script>
 
 <style>

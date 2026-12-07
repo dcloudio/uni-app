@@ -116,9 +116,11 @@
       :step="step" :show-value="showValue" :disabled="disabled" @change="onSliderChange" @changing="onSliderChanging" />
   </uni-forms-item>
   <uni-forms-item v-else :id="controlId" class="form-item-compact" :label="label" :name="name" :label-width="104" content-class="form-item-combobox-content">
-    <uni-combobox class="form-item-combobox-control" :model-value="inputValue()" :options="options"
-      :placeholder="placeholder" :disabled="disabled" @update:modelValue="onComboboxUpdate"
-      @selectchange="onComboboxSelect" />
+    <view class="form-item-combobox-control">
+      <uni-combobox :model-value="inputValue()" :options="options"
+        :placeholder="placeholder" :disabled="disabled" @update:modelValue="onComboboxUpdate"
+        @select-change="onComboboxSelect" />
+    </view>
   </uni-forms-item>
 </template>
 
@@ -172,5 +174,9 @@
     box-sizing: border-box;
     padding: 0 11px;
     /* #endif */
+  }
+
+  .comboboxViewClass {
+    background-color: var(--background-color, #fff);
   }
 </style>

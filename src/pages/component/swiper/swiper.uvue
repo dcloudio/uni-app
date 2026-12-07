@@ -100,10 +100,10 @@
         <navigator url="/pages/component/swiper/swiper-in-swiper" style="margin-top: 10px;">
           <button type="primary">嵌套测试</button>
         </navigator>
-        <!-- #ifndef MP-ALIPAY -->
-          <navigator url="/pages/component/swiper/swiper-item-100" style="margin-top: 10px;">
-            <button>组件性能测试</button>
-          </navigator>
+        <!-- #ifdef APP -->
+        <navigator url="/pages/component/swiper/swiper-item-100" style="margin-top: 10px;">
+          <button>组件性能测试</button>
+        </navigator>
         <!-- #endif -->
         <!-- #endif -->
       </view>

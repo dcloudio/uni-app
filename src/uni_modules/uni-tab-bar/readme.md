@@ -56,10 +56,10 @@
 </template>
 ```
 
-底栏主体高度默认为 `50px`。如果需要自定义，请在 `uni-tab` 上设置 `--uni-tab-bar-height` CSS 变量：
+底栏主体高度默认为 `50px`。如果需要自定义，请在 `uni-tab` 上设置 `--uni-tabbar-height` CSS 变量：
 
 ```vue
-<uni-tab style="flex: 1; --uni-tab-bar-height: 40px" :active-index="activeIndex" @change="handleChange">
+<uni-tab style="flex: 1; --uni-tabbar-height: 40px" :active-index="activeIndex" @change="handleChange">
 	...
 </uni-tab>
 ```
@@ -70,17 +70,13 @@
 
 ## iPhone Duo 自适应
 
-各平台可以共用同一套 `uni-tab`、`uni-tab-content` 和 `uni-tab-bar` 用法。仅 App iOS 的 iPhone Duo 会进入侧栏适配，并需要配套 Runtime 和窗口信息插件提供系统保留区域。使用默认的 `placement="auto"` 时，组件随窗口变化更新布局。系统栏位于侧边且空间足够时，选项卡在同侧靠下竖排。
+从 **HBuilderX 5.41** 起，`uni-tab-bar` 支持 iPhone Duo 的侧边布局，适用于运行 iOS 27.1 及以上的 uni-app x App iOS 蒸汽模式项目。
 
-系统栏在顶部、使用 `uni-tab-midbutton`、设置 `placement="bottom"` 或侧边空间不足时，使用常规底栏。普通 iPhone、Android、Harmony 和 Web 沿用原有底栏布局和样式。
+当 iOS 把系统栏移到侧边且空间足够时，选项卡会在同侧靠下竖排。窗口形态变化时，组件会重新选择布局，并保留当前选中的选项卡和已加载的内容。
 
-将图标放进 `uni-tab-item` 的 `#icon` 插槽，文字放进默认插槽。Duo 侧栏显示图标和角标，切回底栏后同时显示图标和文字。只提供默认插槽的选项卡继续显示其自定义内容。
+### 启用自动布局
 
-长按侧栏选项卡时，侧栏展开并淡入文字。按住后上下滑动可移动选中框，在目标选项卡上松手即切换。原地松手或在侧栏外松手时，侧栏收起并保留当前选项卡。短按也可以直接切换。
-
-### 页面配置和正文避让
-
-页面级 `uni-tab` 应横向铺满窗口并延伸到窗口底部，正文边距放到内容容器里。要在 iPhone Duo 上让 iOS 根据窗口形态决定系统栏的位置，在 `pages.json` 的页面 `style` 中设置 `iosVerticalBarBehavior: "automatic"`。该配置从 uni-app x 蒸汽模式 5.41 起支持，需要 iOS 27.1 或更高版本。省略该配置或设为 `"disabled"` 时，系统栏保持横向。页面同时使用自定义导航栏时，可加上 `navigationStyle: "custom"`。
+在 `pages.json` 中找到要适配的页面，在该页面的 `style` 中加入以下配置。
 
 ```json
 {
@@ -89,11 +85,34 @@
 }
 ```
 
-组件默认会为展开后的侧栏留出正文空间。开启 `tab-content-height-full` 后，正文可延伸到玻璃后方。折叠、展开和旋转时，组件保留当前选中的选项卡及内容状态。
+- `disableScroll: true` 关闭页面整体滚动。需要滚动的正文放在各自 `uni-tab-content` 内的 `scroll-view` 中。
+- `iosVerticalBarBehavior: "automatic"` 让 iOS 根据窗口形态决定系统栏横排还是竖排。省略此配置时，系统栏默认横排。页面需要随设备旋转时，可另外设置 `pageOrientation: "auto"`。
+- 页面同时使用 `uni-nav-bar` 时，在同一个 `style` 中设置 `navigationStyle: "custom"`，关闭内置导航栏。[iPhone Duo 导航栏适配](../uni-nav-bar-x/readme.md)
 
-需要让 `scroll-view` 铺满横向视口时，可给 `uni-tab` 开启 `inset-scroll-content`，从默认插槽接收 `sideInsetLeft` 和 `sideInsetRight`（单位 px），再将避让距离设到滚动视图内的正文容器上。
+沿用上面的基本用法，将 `uni-tab-bar` 放在 `uni-tab` 内。组件的 `placement` 默认为 `"auto"`。使用 `pages.json` 配置的内置 `tabBar` 会继续显示在底部。需要侧边选项卡时，在页面内使用这里的 `uni-tab-bar` 组件。
 
-[窗口自适应 TabBar 示例](../../pages/uni-ui/tab-bar/tab-bar-adaptive.uvue)展示了图标与文字插槽、侧栏拖动选择、正文避让，以及固定底栏和中间按钮的回退行为。
+### 图标、文字和侧栏交互
+
+把图标放进 `uni-tab-item` 的 `#icon` 插槽，把文字放在默认插槽。下面是一个选项卡项的写法，图片地址可换成项目里的图标。
+
+```vue
+<uni-tab-item badge-text="2">
+	<template #icon>
+		<image src="/static/api.png" style="width: 24px; height: 24px" />
+	</template>
+	<text>消息</text>
+</uni-tab-item>
+```
+
+侧栏收起时显示图标和角标，底栏同时显示图标和文字。只填写默认插槽的选项卡会继续显示自定义内容。点按侧栏选项卡可直接切换。长按会展开文字，保持按住并上下滑动，在目标选项卡上松手即可切换。长按后原地松手或在侧栏外松手，侧栏会收起并保留当前选项卡。
+
+### 使用注意事项
+
+- 让 `uni-tab` 横向铺满窗口并延伸到窗口底部，把左右边距放到正文容器上。侧栏默认会为正文留出空间。需要让 `scroll-view` 横向铺满窗口，同时让文字和按钮避开侧栏时，可在 `uni-tab` 上开启 `inset-scroll-content`，将默认插槽返回的 `sideInsetLeft` 和 `sideInsetRight`（单位为 `px`）用作滚动内容的左右留白。希望正文延伸到玻璃后方时，可开启 `tab-content-height-full`，此时这两个留白值均为 `0`。
+- 普通设备、系统栏横排在顶部、保留区域不可用、侧边空间不足，或者使用了 `uni-tab-midbutton` 时，组件使用底栏。希望始终显示底栏时，设置 `placement="bottom"`。
+- Duo 上始终显示底栏时，检查当前页面的 `iosVerticalBarBehavior`、组件的 `placement`，以及 iOS 当前是否把系统栏放在侧边。使用自定义基座时，确认基座支持新版 `uni.getWindowInfo()` 的 `reservedRegions` 字段。
+
+[窗口自适应 TabBar 示例](../../pages/uni-ui/tab-bar/tab-bar-adaptive.uvue)演示了图标和文字、长按滑动切换、正文留白、固定底栏和中间按钮。
 
 ## 注意事项
 
@@ -101,7 +120,7 @@
 2. 屏幕变化适配，Android 需 HBuilderX 5.09+ 支持。之前版本组件里无法监听页面的 `onResize`。
 3. `uni-tab-content` 与 `uni-tab-item` 的数量必须一致，顺序也必须一一对应，否则切换后的内容会错位。
 4. `uni-tab` 默认占满页面的宽度和高度，即 `style="flex: 1"`。
-5. 自定义底栏高度时，请在 `uni-tab` 上设置带长度单位的 `--uni-tab-bar-height` CSS 变量，例如 `--uni-tab-bar-height: 40px`。底栏和需要显式计算高度的内容区会共用该变量。
+5. 自定义底栏高度时，请在 `uni-tab` 上设置带长度单位的 `--uni-tabbar-height` CSS 变量，例如 `--uni-tabbar-height: 40px`。底栏和需要显式计算高度的内容区会共用该变量。
 6. 如果底栏存在镂空、下凹或透明边缘，需要让底部内容透出来，请在 `uni-tab` 上开启 `tab-content-height-full`，此时内容区会延伸到 `uni-tab-bar` 下方。
 7. `uni-tab-content` 采用"首次激活再渲染"的策略；第一次切入前不会创建实例，切走后只隐藏不销毁，适合保留 tab 内部状态。
 8. `uni-tab-item` 只负责普通 tab 项注册与展示，不提供单独点击事件；请统一监听 `uni-tab` 的 `change`。

@@ -333,7 +333,7 @@ onUnmounted(() => reserveSide('right', 0))
 		display: flex;
 		flex-direction: row;
 		width: 100%;
-		height: var(--uni-tab-bar-height, 50px);
+		height: var(--uni-tabbar-height, 50px);
 		flex-shrink: 0;
 		box-sizing: content-box;
 		padding-bottom: var(--uni-safe-area-inset-bottom);

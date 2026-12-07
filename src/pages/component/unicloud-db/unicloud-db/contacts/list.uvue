@@ -84,6 +84,20 @@
       })
     }
   })
+  // 自动化测试按唯一邮箱查询、清理本轮数据，不受列表分页影响。
+  async function testContacts(email : string, cleanup : boolean = false) : Promise<UTSJSONObject[]> {
+    if (!email.startsWith('autotest-contacts-') || !email.endsWith('@example.com')) {
+      throw new Error('只允许操作自动化测试联系人')
+    }
+    const query = uniCloud.databaseForJQL().collection(COLLECTION_NAME).where({ email: email })
+    if (cleanup) {
+      await query.remove()
+    }
+    const result = await uniCloud.databaseForJQL().collection(COLLECTION_NAME).where({ email: email }).get()
+    return result.data
+  }
+
+  defineExpose({ testContacts })
 </script>
 
 <style>

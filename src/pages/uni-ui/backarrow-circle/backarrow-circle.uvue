@@ -3,7 +3,7 @@
 		<view class="navigation-bar" :class="{ 'navigation-bar--scrolled': scrolled }">
 			<!-- 支付宝小程序导航栏左上角返回按钮始终存在，无法隐藏，会导致重叠，保留原生返回按钮，仅由页面绘制标题。 -->
 			<!-- #ifndef MP-ALIPAY -->
-			<uni-backarrow-circle id="default-back" class="navigation-back" :class="{ 'navigation-back--scrolled': scrolled }" ios-glass auto-back @click="onBackClick" />
+			<uni-backarrow-circle id="default-back" class="navigation-back" :arrow-class="scrolled ? 'navigation-arrow-scrolled' : ''" ios-glass auto-back @click="onBackClick" />
 			<!-- #endif -->
 			<text class="navigation-title" :class="{ 'navigation-title--show': scrolled }" :style="{ marginRight: titleRightSpace + 'px' }">uni-backarrow-circle</text>
 		</view>
@@ -110,9 +110,7 @@
 	}
 
 	.blue-arrow {
-		background-color: #e5f1ff;
-		--uni-backarrow-circle-color: #007aff;
-		--uni-backarrow-circle-width: 3px;
+		background-color: #c1d9f4;
 	}
 
 	.large-arrow,
@@ -122,12 +120,10 @@
 
 	.large-arrow {
 		transform: scale(1.25);
-		--uni-backarrow-circle-width: 3px;
 	}
 
 	.dark-arrow {
 		background-color: #333;
-		--uni-backarrow-circle-color: #fff;
 	}
 
 	/* 悬浮导航：固定在页面顶部，覆盖在内容之上，安全区由自身内边距处理。 */
@@ -153,11 +149,10 @@
 	.navigation-back {
 		margin-top: 0;
 		flex-shrink: 0;
-		--uni-backarrow-circle-color: #ffffff;
 	}
 
-	.navigation-back--scrolled {
-		--uni-backarrow-circle-color: #1a1a1a;
+	.navigation-arrow-scrolled {
+		color: #000000;
 	}
 
 	.navigation-title {
@@ -179,5 +174,15 @@
 	.navigation-bar--scrolled {
 		background-color: #ffffff;
 		border-bottom: 1px solid #ececec;
+	}
+	@media (prefers-color-scheme: dark) {
+		.navigation-arrow-scrolled,
+		.navigation-title {
+			color: #ffffff;
+		}
+		.navigation-bar--scrolled {
+			background-color: #1a1a1a;
+			border-bottom-color: #373737;
+		}
 	}
 </style>

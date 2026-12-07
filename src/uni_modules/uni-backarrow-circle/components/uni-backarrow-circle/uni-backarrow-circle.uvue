@@ -1,17 +1,21 @@
 <template>
-  <!-- 圆形背景承载点击区域，箭头由旋转边框绘制。 -->
+  <!-- 圆形背景承载点击区域，箭头使用内置字体图标。 -->
   <!-- #ifdef APP-IOS -->
   <glass-effect-view v-if="props.iosGlass" class="back-circle back-circle-glass" glass-style="clear" tint-color="transparent" :interactive="true" @click="handleClick">
-    <view class="back-arrow" flatten></view>
+    <text class="back-arrow" :class="props.arrowClass" flatten>{{ '\uE601' }}</text>
   </glass-effect-view>
   <!-- #endif -->
   <view
     <!-- #ifdef APP-IOS -->
     v-else
     <!-- #endif -->
-    class="back-circle" hover-class="back-circle-hover" @click="handleClick">
+    class="back-circle"
+    <!-- #ifdef WEB || MP -->
+    :class="props.arrowClass"
+    <!-- #endif -->
+    hover-class="back-circle-hover" @click="handleClick">
     <!-- #ifdef APP -->
-    <view class="back-arrow" flatten></view>
+    <text class="back-arrow" :class="props.arrowClass" flatten>{{ '\uE601' }}</text>
     <!-- #endif -->
   </view>
 </template>
@@ -19,7 +23,7 @@
 <script lang="ts" setup>
   /**
    * uni-backarrow-circle 圆形返回按钮
-   * @description 带圆形背景的返回箭头组件，使用旋转边框绘制箭头，支持暗黑模式与 CSS 变量定制箭头颜色、线宽；默认只触发 click，开启 autoBack 后自动返回上一页。
+   * @description 带圆形背景的返回箭头组件，使用内置字体图标；默认只触发 click，开启 autoBack 后自动返回上一页。
    * @uniPlatform {
    *   "app": {
    *     "android": {"unixVaporVer": "5.33"},
@@ -37,7 +41,26 @@
    * @event {Function} click 点击时触发，无参数；当 autoBack 为 true 时随后返回上一页
    */
 
+  defineOptions({ externalClasses: ['arrow-class'] })
+
   const props = withDefaults(defineProps<{
+    /**
+     * @description 箭头颜色的外部样式类，通过 color 自定义；默认白色
+     * @default ""
+     * @uniPlatform {
+     *   "app": {
+     *     "android": {"unixVaporVer": "5.33"},
+     *     "ios": {"unixVaporVer": "5.33"},
+     *     "harmony": {"unixVaporVer": "5.33"}
+     *   },
+     *   "mp": {
+     *     "weixin": {"unixVer": "5.33"},
+     *     "alipay": {"unixVer": "5.33"}
+     *   },
+     *   "web": {"unixVer": "5.33"}
+     * }
+     */
+    arrowClass?: string.ClassString
     /**
      * @description 点击后是否自动调用 uni.navigateBack({}) 返回上一页
      * @default false
@@ -73,6 +96,7 @@
      */
     iosGlass?: boolean
   }>(), {
+    arrowClass: '',
     autoBack: false,
     iosGlass: false
   })
@@ -118,8 +142,6 @@
     /* #ifndef MP */
     margin-top: var(--uni-safe-area-inset-top);
     /* #endif */
-    /* 将旋转边框绘制的箭头向右微调，使其在圆形背景内视觉居中。 */
-    padding-left: 4px;
   }
 
   /* 按下时的点击态：整体降低不透明度，兼容自定义背景色，不覆盖外部样式。 */
@@ -145,22 +167,30 @@
   }
   /* #endif */
 
-  /* 通过根节点上的 CSS 变量定制箭头颜色和线宽。 */
   /* #ifdef WEB || MP */
   .back-circle::after,
   /* #endif */
   .back-arrow {
-    width: 12px;
-    height: 12px;
-    transform: rotate(45deg);
-    border-left: var(--uni-backarrow-circle-width, 2px) solid var(--uni-backarrow-circle-color, #ffffff);
-    border-bottom: var(--uni-backarrow-circle-width, 2px) solid var(--uni-backarrow-circle-color, #ffffff);
+    font-family: uni-icon;
+    font-size: 18px;
+    line-height: 18px;
+    text-align: center;
+    /* back 字形右侧笔画较重，向左微调以实现视觉居中。 */
+    transform: translateX(-1px);
+    /* #ifdef APP */
+    color: #ffffff;
+    /* #endif */
   }
 
   /* #ifdef WEB || MP */
+  /* 外部样式类的颜色由伪元素继承，不增加子节点。 */
+  .back-circle {
+    color: #ffffff;
+  }
+
   .back-circle::after {
-    content: '';
-    box-sizing: border-box;
+    content: '\e601';
+    color: inherit;
   }
   /* #endif */
 
@@ -175,12 +205,5 @@
     }
     /* #endif */
 
-    /* #ifdef WEB || MP */
-    .back-circle::after,
-    /* #endif */
-    .back-arrow {
-      border-left-color: var(--uni-backarrow-circle-color, #ffffff);
-      border-bottom-color: var(--uni-backarrow-circle-color, #ffffff);
-    }
   }
 </style>

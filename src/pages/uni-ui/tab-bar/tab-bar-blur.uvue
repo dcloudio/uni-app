@@ -1,5 +1,5 @@
 <template>
-	<uni-tab style="flex: 1; --uni-tab-bar-height: 64px" :active-index="activeIndex"
+	<uni-tab style="flex: 1; --uni-tabbar-height: 64px" :active-index="activeIndex"
 		:tab-content-height-full="tabContentHeightFull" @change="handleChange">
 		<uni-tab-content :style="tabContentStyle">
 			<scroll-view class="blur-scroll blur-scene-morning" direction="vertical">

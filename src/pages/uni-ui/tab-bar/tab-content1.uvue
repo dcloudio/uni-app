@@ -50,7 +50,7 @@
 
 /* #ifdef MP-ALIPAY */
 .content-page {
-	height: calc(100vh - var(--uni-tab-bar-height, 50px) - var(--uni-safe-area-inset-bottom));
+	height: calc(100vh - var(--uni-tabbar-height, 50px) - var(--uni-safe-area-inset-bottom));
 	flex: none;
 	min-height: 0px;
 }

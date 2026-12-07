@@ -1,4 +1,6 @@
 const PAGE_PATH = '/pages/uni-ui/easyinput/easyinput'
+const platformInfo = (process.env.uniTestPlatformInfo || '').toLowerCase()
+const appTest = /^(android|ios|harmony)/.test(platformInfo) ? it : it.skip
 
 describe('easyinput', () => {
   let page
@@ -74,6 +76,18 @@ describe('easyinput', () => {
     expect(await page.data('data.clearCount')).toBe(1)
   })
 
+  appTest('reopens the keyboard when clearing after the keyboard was hidden', async () => {
+    const basicInput = await page.$('.test-basic-input')
+    await basicInput.trigger('focus', { value: '初始内容' })
+    await basicInput.trigger('keyboardheightchange', { height: 300, duration: 0 })
+    await basicInput.trigger('keyboardheightchange', { height: 0, duration: 0 })
+    await (await page.$('.test-clear-icon')).tap()
+    await page.waitFor(50)
+
+    expect(await basicInput.value()).toBe('')
+    expect(await basicInput.attribute('focus')).toBe('true')
+    expect(await page.data('data.clearCount')).toBe(1)
+  })
   it('keeps clear when a later blur carries the value from before clear', async () => {
     const basicInput = await page.$('.test-basic-input')
     await basicInput.trigger('focus', { value: '初始内容' })

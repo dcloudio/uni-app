@@ -4,8 +4,7 @@ const isMP = platform.startsWith('mp')
 const PAGE = '/pages/component/movable-view/movable-view'
 
 describe('uni-movable', () => {
-  // 暂时屏蔽 WEB
-  if (isMP || isWeb) {
+  if (isMP) {
     it.skip('小程序不在此插件支持范围内', () => {})
     return
   }
@@ -198,16 +197,23 @@ describe('uni-movable', () => {
       await set({ animation: false })
       const initial = await position()
       await page.callMethod('pressXSliderKey', 'PageUp')
-      await page.waitFor(async () => (await page.data('data.x')) === 10)
+      await page.waitFor(async () => (await page.data('data.changeX')) === 10)
+      expect(await page.data('data.x')).toBe(10)
       const rect = await position()
       expect(rect.left - initial.left).toBeCloseTo(10, 0)
       await (await page.$('#movable-view-direction .uni-field-default')).tap()
-      await page.waitFor('.uni-dropdown')
-      const options = await page.$$('.uni-combobox-pop__item-text')
-      const labels = await Promise.all(options.map(option => option.text()))
-      const index = labels.findIndex(label => label.trim() === 'vertical')
-      expect(index).toBeGreaterThanOrEqual(0)
-      await options[index].tap()
+      let verticalOption
+      await page.waitFor(async () => {
+        const options = await page.$$('.uni-dropdown .uni-combobox-pop__item')
+        for (const option of options) {
+          if ((await option.text())?.trim() === 'vertical') {
+            verticalOption = option
+            return true
+          }
+        }
+        return false
+      })
+      await verticalOption.tap()
       await page.waitFor(async () => (await page.data('data.direction')) === 'vertical')
       expect(await page.data('data.direction')).toBe('vertical')
     })

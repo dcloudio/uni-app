@@ -11,8 +11,6 @@
 
 		<!-- #ifdef WEB -->
 		@click="onIndexClick"
-		:tabindex="'0'"
-		@keydown="onIndexKeydown"
 		<!-- #endif -->
 
 		>{{ indexs }}</text>
@@ -250,7 +248,7 @@
 	}
 
 	// Web 端键盘操作：上下方向键切换索引，回车或空格确认选择
-	const onIndexKeydown = (e : KeyboardEvent) => {
+	/* const onIndexKeydown = (e : KeyboardEvent) => {
 		updateLayout()
 		if (cachedIndexList.length == 0) {
 			return
@@ -277,7 +275,7 @@
 			currentIndex.value = target
 			emit('select', target)
 		}
-	}
+	} */
 
 	// Web 端：测量浏览器垂直滚动条宽度，动态调整 right 值，避免与滚动条重叠
 	const getScrollbarWidth = () : number => {
@@ -322,10 +320,10 @@
 		transform: translateY(-50%);
 		width: 28px;
 		font-size: 11px;
-		color: #757575;
+		color: #8C8C8C;
 		text-align: center;
-		line-height: 1.4;
-		z-index: 1000;
+		line-height: 1.5;
+		z-index: 90;
 	}
 
 	.index-item {
@@ -337,12 +335,12 @@
 		right: 50px;
 		width: 50px;
 		height: 50px;
-		background-color: #c9c9c9;
+		background-color: #ccc;
 		border-radius: 25px 25px 25px 0;
 		transform: rotate(225deg);
 		align-items: center;
 		justify-content: center;
-		z-index: 99;
+		z-index: 91;
 	}
 
 	.indicator-text {
@@ -360,12 +358,15 @@
 	/* #endif */
 
 	@media (prefers-color-scheme: dark) {
-		.index-text {
+		/* .index-text {
 			color: #b0b0b0;
-		}
-
+		} */
 		.indicator {
-			background-color: #8f8f8f;
+			background-color: #353535;
+		}
+		.indicator-text {
+			color: #bbb;
 		}
 	}
+
 </style>

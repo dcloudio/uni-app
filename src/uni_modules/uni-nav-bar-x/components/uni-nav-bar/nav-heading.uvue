@@ -4,7 +4,7 @@
   <!-- 前景独立绘制，避免被背后的玻璃材质模糊。 -->
   <view class="uni-mid-class-builtin" :class="[midClass, adaptive ? 'uni-nav-glass-heading' : 'uni-nav-top-mid']"
     :style="midStyle">
-    <text v-if="!hasMidSlot" :style="titleStyle" :class="adaptive ? 'uni-nav-title-text' : ''" flatten>{{ title }}</text>
+    <text v-if="!hasMidSlot" class="uni-nav-heading-text" :style="titleStyle" :class="adaptive ? 'uni-nav-title-text' : ''" flatten>{{ title }}</text>
     <slot v-else></slot>
   </view>
 </template>
@@ -28,5 +28,8 @@
   .uni-mid-class-builtin { height: 44px; flex-direction: row; align-items: center; justify-content: center; }
   .uni-nav-top-mid { left: 52px; right: 52px; }
   .uni-nav-glass-heading { padding-left: 12px; padding-right: 12px; }
+  /* #ifdef MP-WEIXIN */
+  .uni-nav-heading-text,
+  /* #endif */
   .uni-nav-title-text { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>

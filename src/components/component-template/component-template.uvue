@@ -104,7 +104,7 @@
     padding: 10px 14px;
     margin-bottom: 8px;
     margin-top: 8px;
-    border-radius: 10px;
+    border-radius: 5px;
     background-color: var(--list-background-color, #ffffff);
   }
 

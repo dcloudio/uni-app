@@ -1,27 +1,27 @@
 <template>
-  <view :id="rootId" style="position: relative;box-sizing: content-box;flex-direction: row;align-items: center;" :style="rootStyle">
-    <view :id="leftId" class="uni-left-class-builtin"
+  <view style="position: relative;box-sizing: content-box;flex-direction: row;align-items: center;" :style="rootStyle">
+    <view ref="leftRef" class="uni-left-class-builtin"
       :class="[leftClass, usesAdaptiveLayout ? 'uni-nav-adaptive-left' : 'uni-nav-top-left']" :style="leftStyle">
       <slot v-if="slots['left'] != null" name="left" :placement="actualPlacement" :direction="direction"></slot>
       <template v-else-if="!hideDefaultBack">
         <NavSurface v-if="usesAdaptiveLayout" class="uni-nav-back" :interactive="true" @click="back">
-          <view flatten class="uni-nav-back-icon" :style="backIconStyle"></view>
+          <text flatten class="uni-nav-back-icon" :style="foregroundStyle">{{ '\uE601' }}</text>
         </NavSurface>
         <view v-else class="uni-nav-back" style="justify-content: center;align-items: center;" @click="back"
           <!-- #ifdef WEB -->
-          :tabindex="'0'" @keydown="onBackKeydown"
+          tabindex="0" @keydown="onBackKeydown"
           <!-- #endif -->
         >
-          <view flatten style="width: 12px;height: 12px;transform: rotate(45deg);border-left: 2px solid;border-bottom: 2px solid;" :style="backIconStyle"></view>
+          <text flatten class="uni-nav-back-icon" :style="foregroundStyle">{{ '\uE601' }}</text>
         </view>
       </template>
     </view>
     <NavHeading :adaptive="usesAdaptiveLayout"
       :title="title" :has-mid-slot="slots['mid'] != null" :mid-class="midClass" :mid-style="midStyle"
-      :title-style="titleStyle" :backdrop-style="headingBackdropStyle">
+      :title-style="foregroundStyle" :backdrop-style="headingBackdropStyle">
       <slot name="mid" :placement="actualPlacement" :direction="direction"></slot>
     </NavHeading>
-    <view v-if="slots['right'] != null || !usesAdaptiveLayout" :id="rightId" class="uni-right-class-builtin"
+    <view v-if="slots['right'] != null || !usesAdaptiveLayout" ref="rightRef" class="uni-right-class-builtin"
       :class="[rightClass, usesAdaptiveLayout ? 'uni-nav-adaptive-right' : 'uni-nav-top-right']" :style="rightStyle">
       <view v-if="slots['right'] != null" :class="usesAdaptiveLayout ? 'uni-nav-glass-actions' : 'uni-nav-top-actions'"
         :hover-class="usesAdaptiveLayout ? 'uni-nav-actions-pressed' : 'none'"
@@ -190,10 +190,20 @@
     placement: { type: String as PropType<'auto' | 'top'>, default: 'auto' }
   })
   const slots = useSlots()
-  const uid = getCurrentInstance()!.uid
-  const rootId = 'uni-nav-' + uid
-  const leftId = rootId + '-left'
-  const rightId = rootId + '-right'
+  const leftRef = ref<UniElement | null>(null)
+  const rightRef = ref<UniElement | null>(null)
+  // #ifdef MP-WEIXIN
+  const capsuleInset = ref(0)
+  async function updateCapsuleInset() {
+    const rect = await rightRef.value?.getBoundingClientRectAsync()
+    const menu = uni.getMenuButtonBoundingClientRect()
+    capsuleInset.value = rect != null && menu.width > 0 && menu.height > 0 &&
+      rect.top < menu.bottom && rect.bottom > menu.top && rect.left < menu.right
+      ? Math.max(0, rect.right - menu.left + 6) : 0
+  }
+  onMounted(updateCapsuleInset)
+  onResize(updateCapsuleInset)
+  // #endif
   const windowState = shallowRef<NavWindow | null>(null)
   const leftWidth = ref(44)
   const rightWidth = ref(44)
@@ -256,6 +266,11 @@
     return 'position:fixed;z-index:10;left:' + l.railLeft + 'px;top:' + l.railTop + 'px;width:' + l.railWidth + 'px;margin-left:0;'
   })
   const rightStyle = computed(() => {
+    // #ifdef MP-WEIXIN
+    if (capsuleInset.value > 0 && slots['right'] != null) {
+      return 'position:static;flex-shrink:0;box-sizing:content-box;min-width:max-content;padding-right:' + capsuleInset.value + 'px;'
+    }
+    // #endif
     const l = adaptiveLayout.value
     if (l == null) {
       const top = topLayout.value
@@ -266,6 +281,9 @@
     return 'position:fixed;z-index:10;left:' + l.railLeft + 'px;top:' + (l.railTop + gap) + 'px;width:' + l.railWidth + 'px;margin-right:0;'
   })
   const midStyle = computed(() => {
+    // #ifdef MP-WEIXIN
+    if (capsuleInset.value > 0 && slots['right'] != null) return 'position:static;flex:1;min-width:0;overflow:hidden;margin:0 2px;'
+    // #endif
     const l = adaptiveLayout.value
     if (l == null) {
       const top = topLayout.value
@@ -282,9 +300,7 @@
     const width = l.placement != 'top' ? l.railWidth : windowState.value?.windowWidth
     return 'flex-direction:' + direction.value + ';' + (width == null ? '' : 'max-width:' + width + 'px;')
   })
-  const backIconStyle = computed(() => props.navigationBarTextStyle == '' ? '' :
-    'border-left-color:' + props.navigationBarTextStyle + ';border-bottom-color:' + props.navigationBarTextStyle + ';')
-  const titleStyle = computed(() => props.navigationBarTextStyle == '' ? '' : 'color:' + props.navigationBarTextStyle + ';')
+  const foregroundStyle = computed(() => props.navigationBarTextStyle == '' ? '' : 'color:' + props.navigationBarTextStyle + ';')
 
   let mounted = false
   let measurementPending = false
@@ -322,8 +338,8 @@
       measurementPending = false
       const l = adaptiveLayout.value
       if (!mounted || windowLayout.value?.hasDuoLayout != true) return
-      const left = uni.getElementById(leftId)?.getBoundingClientRect()
-      const right = uni.getElementById(rightId)?.getBoundingClientRect()
+      const left = leftRef.value?.getBoundingClientRect()
+      const right = rightRef.value?.getBoundingClientRect()
       // 自动回退后保留共用行的实测宽度，避免在窄窗口反复切换。
       const measureTopWidths = l?.sharedTopRow == true || props.placement == 'top'
       if (left != null) {
@@ -396,18 +412,9 @@
     height: 44px;
   }
   .uni-nav-back-icon {
-    width: 12px;
-    height: 12px;
-    margin-left: 4px;
-    transform: rotate(45deg);
-    border-left: 2px solid #000000;
-    border-bottom: 2px solid #000000;
-  }
-  @media (prefers-color-scheme: dark) {
-    .uni-nav-back-icon {
-      border-left-color: #ffffff;
-      border-bottom-color: #ffffff;
-    }
+    font-family: uni-icon;
+    font-size: 18px;
+    line-height: 18px;
   }
   /* #ifdef WEB */
   .uni-nav-back {

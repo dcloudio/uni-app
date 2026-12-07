@@ -6,9 +6,9 @@
 
 同时这个按钮需要自带有透明度的背景，以防止和界面背景元素重叠造成不可见。
 
-箭头由旋转 45° 的边框绘制，保留 28px × 28px 的圆形点击区域，支持系统暗黑模式，无字体或图片依赖。组件内置按下降低不透明度与 Web 端悬浮阴影效果。
+箭头使用内置字体图标，保留 28px × 28px 的圆形点击区域，支持系统暗黑模式，无需额外字体或图片资源。组件内置按下降低不透明度与 Web 端悬浮阴影效果。
 
-App 端使用一个 `flatten` 子 view 绘制箭头并拍平到圆形背景上；Web、小程序端使用根节点的 `::after` 伪元素绘制箭头，不额外创建内部节点。
+App 端使用一个 `flatten` 子 text 显示内置字体箭头并拍平到圆形背景上；Web、小程序端使用根节点的 `::after` 伪元素绘制箭头，不额外创建内部节点。
 
 ### 基本用法
 
@@ -50,13 +50,21 @@ App 端使用一个 `flatten` 子 view 绘制箭头并拍平到圆形背景上�
 
 通过根节点的 class 或 style 可定制圆形区域样式，包括背景、位置等。
 
-箭头子元素，为了性能通过边框和伪类实现，如使用externalClasses来自定义，需开发者理解组件内部实现。
-所以本组件改为通过 css变量 自定义箭头样式，提供了如下2个css变量。
+箭头使用内置字体图标 `back`，默认白色。通过 `arrow-class` 外部样式类的 `color` 自定义箭头颜色。App 将样式类应用于箭头 text；Web、小程序将样式类应用于根节点，再由字体伪元素继承颜色。
 
-| CSS 变量 | 默认值 | 说明 |
-| --- | --- | --- |
-| --uni-backarrow-circle-color | #ffffff | 箭头颜色；深浅色模式默认均为白色，显式设置后覆盖默认值 |
-| --uni-backarrow-circle-width | 2px | 箭头边框线宽 |
+透明玻璃背景叠在浅色内容上时，可由页面根据滚动状态切换箭头颜色：
+
+```vue
+<uni-backarrow-circle :arrow-class="scrolled ? 'back-scrolled' : ''" ios-glass auto-back />
+```
+
+```css
+.back-scrolled {
+  color: #000000;
+}
+```
+
+`scrolled` 由页面维护，清空样式类后恢复默认白色。若页面在暗黑模式下使用深色导航背景，自定义箭头颜色也需在页面中适配。
 
 ```vue
 <uni-backarrow-circle class="back" />
@@ -64,8 +72,6 @@ App 端使用一个 `flatten` 子 view 绘制箭头并拍平到圆形背景上�
 
 ```css
 .back {
-  --uni-backarrow-circle-color: #ffffff;
-  --uni-backarrow-circle-width: 1px;
   background-color: rgba(0, 0, 0, 0.3);
 }
 ```
@@ -74,4 +80,4 @@ App 端使用一个 `flatten` 子 view 绘制箭头并拍平到圆形背景上�
 
 ### 暗黑模式
 
-组件默认跟随系统暗黑模式：圆形背景色自动加深，箭头颜色默认统一为 `#ffffff`。未显式设置 `--uni-backarrow-circle-color` 时生效。
+亮色模式下为白色箭头搭配浅灰色圆形背景；暗黑模式下箭头仍为白色，圆形背景自动加深。页面无需为暗黑适配额外传入属性或样式类。

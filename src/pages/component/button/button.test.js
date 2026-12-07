@@ -241,13 +241,24 @@ describe('Buttonstatus.uvue', () => {
         duration: 300
       })
     } else {
+      if (isWeb) {
+        // web vapor 因为调整页面滚动容器的原因，导致截长图时需要调整页面布局，此时会丢失hover状态
+        // 所以改为调整滚动位置把hover按钮露出，只截当前屏内容
+        screenShotOptions.fullPage = false
+        await program.pageScrollTo(100)
+        await page.waitFor(1000)
+      }
       await btn.longpress()
     }
     await page.waitFor(400)
     const image = await program.screenshot(screenShotOptions);
     expect(image).toSaveImageSnapshot({customSnapshotIdentifier() {
       return 'buttonstatus-button-hover-class-default-value'
-    }});
+    }
+    });
+    if (isWeb) {
+        // reset screenShotOptions
+        screenShotOptions.fullPage = true
+      }
   })
-
 })

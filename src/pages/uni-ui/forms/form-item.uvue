@@ -126,7 +126,7 @@
 
 	<view class="demo-section">
 		<text class="uni-h4">向右箭头</text>
-		<text class="uni-info">箭头在行尾，留在这一行里面。开关控制「个人资料」那一行。</text>
+		<text class="uni-info">箭头在行尾，留在这一行里面。开关控制「个人资料」那一行，「语言」通过 arrow-class 自定义箭头颜色。</text>
 		<uni-forms border>
 			<uni-forms-item label="显示箭头">
 				<view class="trail">
@@ -138,7 +138,7 @@
 					<text class="value-text">已填写</text>
 				</view>
 			</uni-forms-item>
-			<uni-forms-item label="语言" show-arrow>
+			<uni-forms-item label="语言" show-arrow arrow-class="arrow-custom">
 				<view class="trail">
 					<text class="value-text">简体中文</text>
 				</view>
@@ -242,16 +242,6 @@
 	page {
 		padding: 12px 16px 24px;
 		box-sizing: border-box;
-		--list-background-color: #ffffff;
-		--active-color: #a0a0a0;
-		--active-background-color: #f8f8f8;
-		--text-color: #333333;
-		--arrow-color: #999999;
-		--content-background-color: #ffffff;
-		--secondary-text-color: #657180;
-		--input-border-color: #dcdfe6;
-		--divider-color: #e5e5e5;
-		--forms-error-background-color: #fff2f0;
 		--card-label-color: #878787;
 		--desc-custom-color: #576b95;
 		--email-error-bg: #fff7e8;
@@ -287,17 +277,17 @@
 	.sample-name {
 		margin-right: 8px;
 		font-size: 12px;
-		color: var(--secondary-text-color, #657180);
+		color: var(--uni-secondary-text);
 	}
 
 	.sample-default {
 		margin-right: 20px;
-		color: var(--text-color, #333333);
+		color: var(--uni-text);
 	}
 
 	.sample-14 {
 		font-size: 14px;
-		color: var(--text-color, #333333);
+		color: var(--uni-text);
 	}
 
 	.top-field,
@@ -329,7 +319,7 @@
 		min-width: 0;
 		height: 36px;
 		text-align: right;
-		color: var(--text-color, #333333);
+		color: var(--uni-text);
 		background-color: transparent;
 	}
 
@@ -352,11 +342,16 @@
 
 	.value-text {
 		font-size: 16px;
-		color: var(--secondary-text-color, #888888);
+		color: var(--uni-secondary-text);
 	}
 
 	.desc-custom {
 		color: var(--desc-custom-color, #576b95);
+	}
+
+	.arrow-custom {
+		border-top-color: var(--uni-primary-color);
+		border-right-color: var(--uni-primary-color);
 	}
 
 	.button-row {
@@ -367,12 +362,12 @@
 	.action-button {
 		margin-right: 10px;
 		color: #ffffff;
-		background-color: #007aff;
+		background-color: var(--uni-primary-color);
 	}
 
 	.secondary-button {
-		color: var(--text-color, #333333);
-		background-color: var(--active-background-color, #e9eef5);
+		color: var(--uni-text);
+		background-color: var(--uni-button-fill);
 	}
 
 	.card-block {
@@ -388,7 +383,7 @@
 	.card-group {
 		margin: 12px 16px 0;
 		font-size: 14px;
-		color: var(--secondary-text-color, #888888);
+		color: var(--uni-secondary-text);
 	}
 
 	.demo-card {
@@ -407,7 +402,7 @@
 	}
 
 	.demo-card-color {
-		background-color: var(--content-background-color, #ffffff);
+		background-color: var(--uni-card-group-bg);
 	}
 
 	.card-label {
@@ -417,14 +412,14 @@
 	}
 
 	.card-input {
-		color: var(--text-color, #333333);
+		color: var(--uni-text);
 		background-color: transparent;
 	}
 
 	.card-line {
 		border-bottom-width: 0.5px;
 		border-bottom-style: solid;
-		border-bottom-color: var(--divider-color, #cccccc);
+		border-bottom-color: var(--uni-separator);
 	}
 
 	.email-error {
@@ -451,16 +446,6 @@
 
 	@media (prefers-color-scheme: dark) {
 		page {
-			--list-background-color: #2d2d2d;
-			--active-color: #8f8f8f;
-			--active-background-color: #3b3b3b;
-			--text-color: #ffffff;
-			--arrow-color: #ffffff;
-			--content-background-color: #2d2d2d;
-			--secondary-text-color: rgba(255, 255, 255, 0.65);
-			--input-border-color: rgba(255, 255, 255, 0.18);
-			--divider-color: rgba(255, 255, 255, 0.12);
-			--forms-error-background-color: #3a1a1c;
 			--card-label-color: rgba(255, 255, 255, 0.65);
 			--desc-custom-color: #9db7e8;
 			--email-error-bg: #3a2a12;

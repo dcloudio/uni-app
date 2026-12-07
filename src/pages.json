@@ -128,7 +128,7 @@
 			}
 		},
 		// #endif
-		// #ifdef APP || MP
+		// #ifdef APP || MP || WEB
 		{
 			"path": "pages/component/swiper/swiper-in-swiper",
 			"style": {
@@ -3447,12 +3447,6 @@
 					}
 				},
 				{
-					"path": "data-checkbox/alipay-label-event",
-					"style": {
-						"navigationBarTitleText": "label 点击验证"
-					}
-				},
-				{
 					"path": "data-picker/data-picker",
 					"style": {
 						"navigationBarTitleText": "uni-data-picker"
@@ -4134,13 +4128,6 @@
 					}
 				},
 				{
-					"path": "transform/transform",
-					"group": "2,19",
-					"style": {
-						"navigationBarTitleText": "transform"
-					}
-				},
-				{
 					"path": "transform/translate",
 					"group": "2,19",
 					"style": {
@@ -4162,12 +4149,6 @@
 					}
 				},
 				{
-					"path": "transform/transform-origin",
-					"style": {
-						"navigationBarTitleText": "transform-origin"
-					}
-				},
-				{
 					"path": "variable/variable",
 					"group": "2,23",
 					"style": {
@@ -4180,6 +4161,12 @@
 					"group": "2,13",
 					"style": {
 						"navigationBarTitleText": "overflow-visible-event"
+					}
+				},
+				{
+					"path": "transform/transform-origin",
+					"style": {
+						"navigationBarTitleText": "transform-origin"
 					}
 				},
 				{

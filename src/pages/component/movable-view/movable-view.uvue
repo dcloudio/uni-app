@@ -215,35 +215,35 @@
 </template>
 
 <style>
-  .page { flex: 1; height: 100%; background-color: #f6f7f9; }
+  .page { flex: 1; height: 100%; }
   .workspace { flex: 1; min-height: 0; }
-  .preview-pane { padding: 12px 16px; background-color: #ffffff; border-bottom: 1px solid #e8ebef; }
+  .preview-pane { padding: 12px 16px; background-color: var(--list-background-color); border-bottom: 1px solid var(--border-color); }
   .preview-heading { flex-direction: row; justify-content: space-between; align-items: center; }
-  .section-title { font-size: 14px; font-weight: bold; color: #303943; }
-  .preview-direction { color: #737d89; font-size: 12px; }
+  .section-title { font-size: 14px; font-weight: bold; color: var(--text-color); }
+  .preview-direction { color: var(--text-color); font-size: 12px; }
   .stage-shell { padding: 16px 0; align-items: center; overflow: hidden; }
-  .area { background-color: #edf1f5; }
-  .multi-area { width: 280px; height: 200px; background-color: #edf1f5; overflow: hidden; margin-top: 16px; }
-  .block { display: flex; width: 64px; height: 64px; background-color: #007aff; align-items: center; justify-content: center; border-radius: 6px; }
+  .area { background-color: var(--background-color); border-radius: 5px; }
+  .multi-area { width: 280px; height: 200px; background-color: var(--active-background-color); overflow: hidden; margin-top: 16px; border-radius: 5px; }
+  .block { display: flex; flex-direction: column; width: 64px; height: 64px; background-color: #007aff; align-items: center; justify-content: center; border-radius: 5px; }
   .second { background-color: #168546; }
   .block-text { color: #ffffff; font-size: 14px; }
-  .metrics { flex-direction: row; padding: 8px 0; border-top: 1px solid #edf0f3; }
+  .metrics { flex-direction: row; padding: 8px 0; border-top: 1px solid var(--border-color); }
   .metric { flex: 1; align-items: center; }
-  .metric-label { color: #737d89; font-size: 12px; }
-  .metric-value { color: #20252b; font-size: 18px; margin-top: 3px; }
+  .metric-label { color: var(--text-color); font-size: 12px; }
+  .metric-value { color: var(--text-color); font-size: 18px; margin-top: 3px; }
   .preview-actions { flex-direction: row; margin-top: 6px; }
   .action-button { flex: 1; margin: 0 4px; font-size: 13px; }
   .event-status { flex-direction: row; justify-content: space-between; align-items: center; margin-top: 12px; }
-  .event-source { color: #536171; font-size: 12px; }
+  .event-source { color: var(--text-color); font-size: 12px; }
   .controls-pane { flex: 1; min-height: 0; }
   .controls-content { padding: 12px 16px 24px; }
   .reset-properties { margin: 4px 0; align-self: flex-start; }
-  .dimensions { padding: 14px; background-color: #ffffff; margin-top: 8px; margin-bottom: 16px; }
+  .dimensions { padding: 14px; background-color: var(--list-background-color); margin-top: 8px; margin-bottom: 16px; border-radius: 5px; }
   .multi-example { padding-top: 12px; align-items: center; }
   /* #ifdef WEB */
   @media (min-width: 900px) {
     .workspace { flex-direction: row; }
-    .preview-pane { width: 40%; max-width: 480px; padding: 24px; border-bottom-width: 0; border-right: 1px solid #e8ebef; }
+    .preview-pane { width: 40%; max-width: 480px; padding: 24px; border-bottom-width: 0; border-right: 1px solid var(--border-color); }
     .stage-shell { padding: 40px 0; }
     .controls-content { max-width: 760px; padding: 16px 24px 32px; }
   }

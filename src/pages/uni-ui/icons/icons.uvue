@@ -173,7 +173,7 @@
 
 	/* #ifdef WEB */
 	.icon-item:focus-visible {
-		outline: 2px solid #2979ff;
+		outline: 2px solid var(--uni-primary-focus);
 		outline-offset: -2px;
 	}
 
@@ -189,13 +189,11 @@
 		font-size: 12px;
 		line-height: 16px;
 		text-align: center;
-		/* color: var(--text-color, #333333); */
-		opacity: 0.65;
+		color: var(--uni-secondary-text);
 	}
 
 	.icon-label-active {
-		color: #007aff;
-		opacity: 1;
+		color: var(--uni-primary-color);
 	}
 
 	.icon-glyph {
@@ -205,14 +203,12 @@
 		text-align: center;
 		align-self: center;
 		flex-shrink: 0;
-		/* color: var(--text-color, #333333); */
+		color: var(--uni-text);
 		font-size: 30px;
-		/* opacity: 0.65; */
 	}
 
 	.icon-glyph-active {
-		color: #007aff;
-		opacity: 1;
+		color: var(--uni-primary-color);
 	}
 
 </style>

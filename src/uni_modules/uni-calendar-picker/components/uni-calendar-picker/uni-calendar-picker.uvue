@@ -1412,12 +1412,14 @@ let committed = false
 let widePopupLeft = 0
 let widePopupTop = 0
 let widePopupWidth = 0
-let widePopupHeight = 0
+// 宽屏弹层高度由内容决定（贴合内容），此值仅作为最大高度约束
+let widePopupMaxHeight = 0
 let widePopupReady = false
-// 锚点定位时弹层是否展示在触发区上方，是否可直接使用 anchor(left)，以及 top 是否可用 anchor() 表达
+// 锚点定位时弹层是否展示在触发区上方，是否可直接使用 anchor(left)
 let widePopupAbove = false
 let wideUseAnchorLeft = true
-let wideAnchorTopMode = false
+// 触发区顶部边缘（px），用于向上展示时按底边锚定弹层
+let wideTriggerTop = 0
 // 锚定定位请求序号，用于丢弃过期的异步测量结果
 let positionRequestId = 0
 
@@ -1498,10 +1500,17 @@ function getTouchY(touch : Touch) : number {
 function buildMeasuredPopupStyle() : string {
 	const windowInfo = uni.getWindowInfo()
 	const right = windowInfo.windowWidth - widePopupLeft - widePopupWidth
-	const bottom = windowInfo.windowHeight - widePopupTop - widePopupHeight
-	return 'position: fixed; left: ' + widePopupLeft.toFixed(2) + 'px; top: ' + widePopupTop.toFixed(2) +
-		'px; width: ' + widePopupWidth.toFixed(2) + 'px; height: ' + widePopupHeight.toFixed(2) +
-		'px; right: ' + right.toFixed(2) + 'px; bottom: ' + bottom.toFixed(2) + 'px; transform: translateY(0);'
+	let style = 'position: fixed; left: ' + widePopupLeft.toFixed(2) + 'px; width: ' +
+		widePopupWidth.toFixed(2) + 'px; right: ' + right.toFixed(2) + 'px; max-height: ' +
+		widePopupMaxHeight.toFixed(2) + 'px; transform: translateY(0);'
+	// 高度由内容决定，向上展示时以底边对齐触发区顶部，避免按预估高度预留造成整体上移
+	if (widePopupAbove) {
+		const bottom = windowInfo.windowHeight - (wideTriggerTop - WIDE_POPUP_GAP)
+		style += ' top: auto; bottom: ' + bottom.toFixed(2) + 'px;'
+	} else {
+		style += ' top: ' + widePopupTop.toFixed(2) + 'px; bottom: auto;'
+	}
+	return style
 }
 
 function buildPopupStyle() {
@@ -1510,16 +1519,17 @@ function buildPopupStyle() {
 		// #ifdef WEB
 		if (webUseAnchorPositioning) {
 			// 优先使用 CSS 锚点定位：滚动位移由浏览器原生处理，无需 JS 逐帧更新
-			let top = widePopupTop.toFixed(2) + 'px'
-			if (wideAnchorTopMode) {
-				top = widePopupAbove
-					? 'calc(anchor(top) - ' + WIDE_POPUP_GAP + 'px - ' + widePopupHeight.toFixed(2) + 'px)'
-					: 'calc(anchor(bottom) + ' + WIDE_POPUP_GAP + 'px)'
-			}
 			const left = wideUseAnchorLeft ? 'anchor(left)' : widePopupLeft.toFixed(2) + 'px'
-			style += 'position: fixed; position-anchor: ' + webAnchorName + '; left: ' + left + '; top: ' + top +
-				'; right: auto; bottom: auto; width: ' + widePopupWidth.toFixed(2) + 'px; height: ' +
-				widePopupHeight.toFixed(2) + 'px; transform: translateY(0);'
+			let vertical = ''
+			if (widePopupAbove) {
+				// 弹层实际高度由内容决定，向上展示时用 bottom 锚定触发区顶部，避免按预估高度预留导致偏上
+				vertical = 'top: auto; bottom: calc(anchor(top) + ' + WIDE_POPUP_GAP + 'px);'
+			} else {
+				vertical = 'top: calc(anchor(bottom) + ' + WIDE_POPUP_GAP + 'px); bottom: auto;'
+			}
+			style += 'position: fixed; position-anchor: ' + webAnchorName + '; left: ' + left + '; ' +
+				vertical + ' right: auto; width: ' + widePopupWidth.toFixed(2) + 'px; max-height: ' +
+				widePopupMaxHeight.toFixed(2) + 'px; height: auto; transform: translateY(0);'
 		} else {
 			style += buildMeasuredPopupStyle()
 		}
@@ -1538,6 +1548,7 @@ function buildPopupStyle() {
 }
 
 // 根据触发区位置计算宽屏弹层锚定矩形：优先展示在触发区下方，下方空间不足且上方更大时改为上方
+// 弹层宽度固定贴合内容，高度由内容决定，这里只计算锚定边与可用最大高度
 function applyWidePopupRect(rect : DOMRect | null) {
 	const windowInfo = uni.getWindowInfo()
 	const winWidth = windowInfo.windowWidth
@@ -1550,24 +1561,17 @@ function applyWidePopupRect(rect : DOMRect | null) {
 		width = maxWidth
 	}
 	let left = (winWidth - width) / 2
-	// 锚定弹层优先保证内容完整展示，高度取视口可容纳的最大值
-	let height = WIDE_POPUP_MAX_HEIGHT
-	const maxHeight = winHeight - gap * 2
-	if (height > maxHeight) {
-		height = maxHeight
-	}
-	if (height < 1) {
-		height = 1
-	}
 	let top = gap
+	let maxHeight = winHeight - gap * 2
 	widePopupAbove = false
 	wideUseAnchorLeft = true
-	wideAnchorTopMode = false
+	wideTriggerTop = 0
 	if (rect != null) {
 		const rectTop = rect.top != null ? rect.top : 0
 		const rectLeft = rect.left != null ? rect.left : 0
 		const rectHeight = rect.height != null ? rect.height : 0
 		const rectBottom = rect.bottom != null ? rect.bottom : rectTop + rectHeight
+		wideTriggerTop = rectTop
 		left = rectLeft
 		const maxLeft = winWidth - width - gap
 		if (left > maxLeft) {
@@ -1579,34 +1583,36 @@ function applyWidePopupRect(rect : DOMRect | null) {
 		// 触发区未被视口边缘裁切时可直接使用 anchor(left)，否则回退到 clamp 后的数值
 		wideUseAnchorLeft = rectLeft >= gap && rectLeft <= maxLeft
 		const belowTop = rectBottom + WIDE_POPUP_GAP
-		const aboveTop = rectTop - WIDE_POPUP_GAP - height
-		if (belowTop + height <= winHeight - gap) {
+		const belowSpace = winHeight - belowTop - gap
+		const aboveSpace = rectTop - WIDE_POPUP_GAP - gap
+		if (belowSpace >= WIDE_POPUP_MAX_HEIGHT) {
 			// 下方可完整展示
 			top = belowTop
-			wideAnchorTopMode = true
-		} else if (aboveTop >= gap) {
+			maxHeight = belowSpace
+		} else if (aboveSpace >= WIDE_POPUP_MAX_HEIGHT) {
 			// 下方放不下时改到上方完整展示
-			top = aboveTop
+			top = rectTop - WIDE_POPUP_GAP - WIDE_POPUP_MAX_HEIGHT
+			maxHeight = aboveSpace
 			widePopupAbove = true
-			wideAnchorTopMode = true
 		} else {
-			// 上下空间都不足以完整展示：选空间较大的一侧，必要时向视口内收拢并覆盖触发区
-			const belowSpace = winHeight - rectBottom - WIDE_POPUP_GAP - gap
-			const aboveSpace = rectTop - WIDE_POPUP_GAP - gap
+			// 上下空间都不足以完整展示：选空间较大的一侧，弹层按该侧空间限高并在内部滚动
 			widePopupAbove = aboveSpace > belowSpace
-			top = widePopupAbove ? aboveTop : belowTop
-			if (top + height > winHeight - gap) {
-				top = winHeight - gap - height
+			if (widePopupAbove) {
+				top = rectTop - WIDE_POPUP_GAP - aboveSpace
+				maxHeight = aboveSpace
+			} else {
+				top = belowTop
+				maxHeight = belowSpace
 			}
-			if (top < gap) {
-				top = gap
-			}
+		}
+		if (maxHeight < 1) {
+			maxHeight = 1
 		}
 	}
 	widePopupLeft = left
 	widePopupTop = top
 	widePopupWidth = width
-	widePopupHeight = height
+	widePopupMaxHeight = maxHeight
 	widePopupReady = true
 }
 

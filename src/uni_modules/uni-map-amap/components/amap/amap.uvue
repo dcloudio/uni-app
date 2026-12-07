@@ -44,6 +44,10 @@
 		rotate ?: number,
 		skew ?: number,
 		markers ?: Array<AmapMarker> | null,
+		polyline ?: Array<Polyline> | null,
+		/**
+		 * @deprecated 请使用 polyline。polyline 和 polylines 同时传入时以 polyline 为准。
+		 */
 		polylines ?: Array<Polyline> | null,
 		polygons ?: Array<Polygon> | null,
 		circles ?: Array<Circle> | null,
@@ -73,6 +77,7 @@
 		rotate: 0,
 		skew: 0,
 		markers: null,
+		polyline: null,
 		polylines: null,
 		polygons: null,
 		circles: null,
@@ -120,11 +125,11 @@
 		map?.setShowScale(props.showScale)
 		map?.setEnablePoi(props.enablePoi)
 		map?.setEnableIndoorMap(props.enableIndoorMap)
-		const polylines = props.polylines
-		if (polylines == null) {
+		const polyline = props.polyline ?? props.polylines
+		if (polyline == null) {
 			map?.setPolyline([] as Polyline[])
 		} else {
-			map?.setPolyline(polylines)
+			map?.setPolyline(polyline)
 		}
 		const polygons = props.polygons
 		if (polygons == null) {
@@ -154,11 +159,11 @@
 	})
 
 	watchEffect(() => {
-		const polylines = props.polylines
-		if (polylines == null) {
+		const polyline = props.polyline ?? props.polylines
+		if (polyline == null) {
 			map?.setPolyline([] as Polyline[])
 		} else {
-			map?.setPolyline(polylines)
+			map?.setPolyline(polyline)
 		}
 	})
 

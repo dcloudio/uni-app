@@ -346,7 +346,7 @@ defineExpose({
 }
 
 .demo-empty-text {
-	color: var(--data-checkbox-demo-error-color, #dd524d);
+	color: var(--uni-system-red);
 }
 
 .demo-checkbox {

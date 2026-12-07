@@ -6,11 +6,7 @@
 				<button class="control-btn" @click="toggleIndexs">{{ data.useCustomIndexs ? '根据数据设索引' : '自定义索引' }}</button>
 			</view>
 			<list-view ref="listRef" style="flex: 1;" class="city-list" :scroll-into-view="data.indexViewID" :scroll-with-animation="data.scrollWithAnimation">
-			<sticky-section v-for="group in cityGroups" :key="group.index" :id="'idx-' + group.index"
-			<!-- #ifdef APP && VUE3-VAPOR -->
-			:preload="true"
-			<!-- #endif -->
-			>
+			<sticky-section v-for="group in cityGroups" :key="group.index" :id="'idx-' + group.index" :preload="true">
 				<sticky-header>
 					<view class="group-header">
 						<text class="group-header-text">{{ group.index }}</text>

@@ -32,7 +32,7 @@
 			class="uni-forms-item__error-message"
 			:class="errorMessageClass"
 		>{{ message }}</text>
-		<view v-if="showBorder" class="uni-forms-item__line"></view>
+		<view flatten v-if="showBorder" class="uni-forms-item__line"></view>
 	</view>
 
 	<!-- 左侧布局：标签列与控件垂直居中。说明在标签下方。错误单独一行，不参与这次居中。 -->
@@ -68,7 +68,7 @@
 				<slot></slot>
 			</view>
 			<view v-if="showArrow" class="uni-forms-item__arrow-wrap">
-				<view class="uni-forms-item__arrow"></view>
+				<view flatten class="uni-forms-item__arrow" :class="arrowClass"></view>
 			</view>
 		</view>
 		<view v-if="message != ''" class="uni-forms-item__error-row">
@@ -120,6 +120,7 @@
 	 * @property {String} descriptionClass 说明文字自定义样式类，默认值为空字符串
 	 * @property {String} requiredClass 必填标记自定义样式类，默认值为空字符串
 	 * @property {String} contentClass 左侧布局中控件所在列的自定义样式类，顶部布局没有这一层，默认值为空字符串
+	 * @property {String} arrowClass 箭头的自定义样式类，默认值为空字符串
 	 * @property {String} errorMessageClass 错误文字自定义样式类，默认值为空字符串
 	 * @property {String} errorClass toast 失败时表单项错误边框的自定义样式类，默认值为空字符串
 	 */
@@ -142,6 +143,7 @@
 			'description-class',
 			'required-class',
 			'content-class',
+			'arrow-class',
 			'error-message-class',
 			'error-class'
 		]
@@ -394,6 +396,24 @@
 		 */
 		requiredClass?: string.ClassString,
 		/**
+		 * @description 箭头的自定义样式类
+		 * @default ""
+		 * @uniPlatform {
+		 *   "app": {
+		 *     "android": {"unixVaporVer": "5.21"},
+		 *     "ios": {"unixVaporVer": "5.11"},
+		 *     "harmony": {"unixVaporVer": "5.07"}
+		 *   },
+		 *   "mp": {
+		 *     "weixin": {"unixVer": "5.07"},
+		 *     "alipay": {"unixVer": "5.31"}
+		 *   },
+		 *   "web": {"unixVer": "5.07"}
+		 * }
+		 */
+		arrowClass?: string.ClassString,
+
+		/**
 		 * @description 单行横排布局中控件区域的自定义样式类，顶部布局不使用
 		 * @default ""
 		 * @uniPlatform {
@@ -461,6 +481,7 @@
 		descriptionClass: '',
 		requiredClass: '',
 		contentClass: '',
+		arrowClass: '',
 		errorMessageClass: '',
 		errorClass: ''
 	})
@@ -978,7 +999,7 @@
 	.uni-forms-item__required {
 		margin-right: 4px;
 		flex-shrink: 0;
-		color: #dd524d;
+		color: var(--uni-system-red, #ff3b30);
 	}
 
 	.uni-forms-item__top-font {
@@ -989,6 +1010,10 @@
 	.uni-forms-item__label-text--flex {
 		flex: 1;
 		min-width: 0;
+	}
+
+	.uni-forms-item__label-text {
+		color: var(--uni-text, #000000);
 	}
 
 	.uni-forms-item__label-text--top {
@@ -1003,7 +1028,7 @@
 		margin-top: 2px;
 		font-size: 12px;
 		line-height: 18px;
-		color: #999999;
+		color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
 	}
 
 	.uni-forms-item__description--top {
@@ -1037,10 +1062,10 @@
 		height: 8px;
 		border-top-width: 1px;
 		border-top-style: solid;
-		border-top-color: #999999;
+		border-top-color: var(--uni-text, #000000);
 		border-right-width: 1px;
 		border-right-style: solid;
-		border-right-color: #999999;
+		border-right-color: var(--uni-text, #000000);
 		transform: rotate(45deg);
 	}
 
@@ -1056,7 +1081,7 @@
 		margin-top: 4px;
 		font-size: 12px;
 		line-height: 18px;
-		color: #dd524d;
+		color: var(--uni-system-red, #ff3b30);
 	}
 
 	.uni-forms-item__error-main {
@@ -1076,13 +1101,13 @@
 		width: 100%;
 		height: 0.5px;
 		margin-top: 10px;
-		background-color: var(--divider-color, #e5e5e5);
+		background-color: var(--uni-separator, #e7e7e8);
 	}
 
 	.uni-forms-item--border {
 		border-bottom-width: 0.5px;
 		border-bottom-style: solid;
-		border-bottom-color: var(--divider-color, #e5e5e5);
+		border-bottom-color: var(--uni-separator, #e7e7e8);
 		padding-top: 10px;
 		padding-bottom: 10px;
 	}
@@ -1095,8 +1120,7 @@
 		padding-bottom: 10px;
 		padding-left: 8px;
 		border-radius: 8px;
-		/* 浅色默认浅红底。暗黑模式由主题变量或下面的媒体查询换成深色底，避免白字贴在浅粉底上。 */
-		background-color: var(--forms-error-background-color, #fff2f0);
+		background-color: var(--uni-field-fill, #ffffff);
 		border-top-width: 1px;
 		border-right-width: 1px;
 		border-bottom-width: 1px;
@@ -1105,16 +1129,41 @@
 		border-right-style: solid;
 		border-bottom-style: solid;
 		border-left-style: solid;
-		border-top-color: #ff4d4f;
-		border-right-color: #ff4d4f;
-		border-bottom-color: #ff4d4f;
-		border-left-color: #ff4d4f;
+		border-top-color: var(--uni-system-red, #ff3b30);
+		border-right-color: var(--uni-system-red, #ff3b30);
+		border-bottom-color: var(--uni-system-red, #ff3b30);
+		border-left-color: var(--uni-system-red, #ff3b30);
 	}
 
-	/* 宿主没提供主题变量时，系统暗色仍使用深色错误底。 */
+	/* 未提供 uni-spec 变量时，也保持对应的暗色兜底。 */
 	@media (prefers-color-scheme: dark) {
+		.uni-forms-item__label-text {
+			color: var(--uni-text, #d1d1d1);
+		}
+		.uni-forms-item__required,
+		.uni-forms-item__error-message {
+			color: var(--uni-system-red, #ff5b5f);
+		}
+		.uni-forms-item__description {
+			color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
+		}
+		.uni-forms-item__arrow {
+			border-top-color: var(--uni-text, #d1d1d1);
+			border-right-color: var(--uni-text, #d1d1d1);
+		}
+		.uni-forms-item__line {
+			background-color: var(--uni-separator, #38383b);
+		}
+		.uni-forms-item--border {
+			border-bottom-color: var(--uni-separator, #38383b);
+		}
+
 		.uni-forms-item--error {
-			background-color: var(--forms-error-background-color, #3a1a1c);
+			border-top-color: var(--uni-system-red, #ff5b5f);
+			border-right-color: var(--uni-system-red, #ff5b5f);
+			border-bottom-color: var(--uni-system-red, #ff5b5f);
+			border-left-color: var(--uni-system-red, #ff5b5f);
+			background-color: var(--uni-field-fill, #232323);
 		}
 	}
 </style>

@@ -1358,7 +1358,7 @@ type GetLocationCompleteCallback = (result: GetLocationComplete) => void;
 export type GetLocationOptions = {
     /**
      * 定位服务提供商，通过 [uni.getProvider](https://doc.dcloud.net.cn/uni-app-x/api/provider.html) 获取,目前支持系统定位(system)、腾讯定位(tencent)、高德定位(amap)
-     * 腾讯定位是4.25版本后支持的；高德定位是5.36版本后支持的；
+     * 腾讯定位是4.25版本后支持的；高德定位是5.41版本后支持的；
      * web端暂不支持provider机制；
      * @defaultValue system
      * @uniPlatform {

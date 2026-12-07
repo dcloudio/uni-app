@@ -141,7 +141,7 @@
     {
       "name": "inertia",
       "description": {
-        "value": "movable-view 是否带有惯性。",
+        "value": "开启后，用手指或鼠标在区域内快速拖动并立即松开，视图会沿松手时的方向继续滑动。松手速度越快、摩擦系数（friction）越小，滑得越远，直到停下或碰到边界。",
         "kind": "markdown"
       },
       "uniPlatform": {
@@ -208,7 +208,7 @@
     {
       "name": "out-of-bounds",
       "description": {
-        "value": "超过可移动区域后，movable-view 是否还可以移动。",
+        "value": "开启后，可以把视图拖过边界，松手后回到可移动范围。保持动画（animation）开启，调节阻尼系数（damping）可以对比回弹速度。",
         "kind": "markdown"
       },
       "uniPlatform": {
@@ -409,7 +409,7 @@
     {
       "name": "damping",
       "description": {
-        "value": "阻尼系数，用于控制 x 或 y 改变时的动画和过界回弹的动画，值越大移动越快。",
+        "value": "阻尼系数。开启允许越界（out-of-bounds）和动画（animation），把视图拖过边界再松手，对比阻尼为 5 和 60 时的回弹速度。值越大，回弹越快，也会加快 x 或 y 属性变化引起的动画。",
         "kind": "markdown"
       },
       "uniPlatform": {
@@ -476,7 +476,7 @@
     {
       "name": "friction",
       "description": {
-        "value": "摩擦系数，用于控制惯性滑动的动画，值越大摩擦力越大，滑动越快停止；必须大于0，否则会被设置成默认值 2。",
+        "value": "摩擦系数，仅在开启惯性（inertia）时影响松手后的滑行。分别设为 1 和 10，从同一位置沿同一方向快速短拖后松手，给视图留出滑行空间。松手速度相近时，值越大，滑行越短、停止越快。非正数按默认值 2 处理。",
         "kind": "markdown"
       },
       "uniPlatform": {

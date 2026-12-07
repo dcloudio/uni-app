@@ -12,6 +12,22 @@
       </view>
 
       <view class="uni-common-mt">
+        <text class="theme-label">min-height: 50%（父容器 height: 200px）</text>
+        <text class="theme-label">普通，预期 height: 100px</text>
+        <view class="percentage-box">
+          <view class="common" style="height: 50px; min-height: 50%; flex-shrink: 0;">
+            <text class="cyan-label">height: 50px</text>
+          </view>
+        </view>
+        <text class="theme-label">拍平，预期 height: 100px</text>
+        <view class="percentage-box">
+          <view class="common" style="height: 50px; min-height: 50%; flex-shrink: 0;" flatten>
+            <text class="cyan-label">height: 50px</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="uni-common-mt">
         <text class="uni-title-text">scroll-view 组件</text>
       </view>
 
@@ -130,6 +146,9 @@
     { value: 3, name: '50px' },
     { value: 4, name: '150px' },
     { value: 5, name: '80rpx' },
+    { value: 6, name: '0%' },
+    { value: 7, name: '50%' },
+    { value: 8, name: '100%' },
   ]
 
   const data = reactive({
@@ -209,6 +228,13 @@
     background-color: cyan;
     justify-content: center;
     align-items: center;
+  }
+
+  .percentage-box {
+    width: 200px;
+    height: 200px;
+    flex-direction: row;
+    background-color: gray;
   }
 
   .common-dynamic {

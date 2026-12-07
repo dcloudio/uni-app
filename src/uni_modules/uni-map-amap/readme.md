@@ -1,6 +1,6 @@
 # uni-map-amap
 
-当前版本：`1.5.1`
+当前版本：`1.5.2`
 
 `uni-map-amap` 是基于高德地图原生 SDK 实现的 uni-app x 地图组件。
 自 `1.1.0` 起支持 iOS，iOS 功能与 Android 之前保持一致；
@@ -99,7 +99,7 @@ Android、iOS 和 Harmony 使用不同类型的 Key，需要分别在高德开�
 | enable-satellite   |    ✓     |       1.0.0+       |     1.1.0+     |       1.5.0+       |
 | enable-traffic     |    ✓     |       1.0.0+       |     1.1.0+     |       1.5.0+       |
 | **覆盖物**         |          |                    |                |                    |
-| polylines          |    ✓     |       1.4.0+       |     1.3.0+     |       1.5.0+       |
+| polyline           |    ✓     |       1.5.2+       |     1.5.2+     |       1.5.2+       |
 | polygons           |    ✓     |       1.4.0+       |     1.3.0+     |       1.5.0+       |
 | circles            |    ✓     |       1.4.0+       |     1.3.0+     |       1.5.0+       |
 | controls           |    ✓     |       1.4.0+       |     1.3.0+     |       1.5.0+       |
@@ -118,6 +118,8 @@ Android、iOS 和 Harmony 使用不同类型的 Key，需要分别在高德开�
 | enable-poi         |    ✓     |       1.4.0+       |     1.3.0+     |       1.5.0+       |
 | enable-building    |    ✓     |       1.4.0+       |     1.3.0+     |       1.5.0+       |
 | enable-indoorMap   |    ✓     |       1.4.0+       |     1.3.0+     |       1.5.0+       |
+
+`polyline` 是当前推荐的折线属性名称。为兼容 1.5.1 及更早版本，`polylines` 仍可使用。两者同时传入时，以 `polyline` 为准。
 
 ### 事件差异
 
