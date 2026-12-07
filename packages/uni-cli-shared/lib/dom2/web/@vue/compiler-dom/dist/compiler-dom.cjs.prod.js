@@ -1,5 +1,5 @@
 /**
-  * @vue/compiler-dom v3.6.0-rc.17
+  * @vue/compiler-dom v3.6.0-rc.18
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -9,7 +9,7 @@ Object.defineProperties(exports, {
 });
 let _vue_compiler_core = require("@vue/compiler-core");
 let _vue_shared = require("@vue/shared");
-//#region packages/compiler-dom/src/runtimeHelpers.ts
+// packages/compiler-dom/src/runtimeHelpers.ts
 const V_MODEL_RADIO = Symbol(``);
 const V_MODEL_CHECKBOX = Symbol(``);
 const V_MODEL_TEXT = Symbol(``);
@@ -32,8 +32,7 @@ const TRANSITION_GROUP = Symbol(``);
 	[TRANSITION]: `Transition`,
 	[TRANSITION_GROUP]: `TransitionGroup`
 });
-//#endregion
-//#region packages/compiler-dom/src/parserOptions.ts
+// packages/compiler-dom/src/parserOptions.ts
 const parserOptions = {
 	parseMode: "html",
 	isVoidTag: _vue_shared.isVoidTag,
@@ -49,21 +48,20 @@ const parserOptions = {
 		let ns = parent ? parent.ns : rootNamespace;
 		if (parent && ns === 2) {
 			if (parent.tag === "annotation-xml") {
-				if ((0, _vue_shared.isSVGTag)(tag)) return 1;
+				if ((0, _vue_shared.isSVGTag)(tag) && !(0, _vue_shared.isHTMLTag)(tag)) return 1;
 				if (parent.props.some((a) => a.type === 6 && a.name === "encoding" && a.value != null && (a.value.content === "text/html" || a.value.content === "application/xhtml+xml"))) ns = 0;
 			} else if (/^m(?:[ions]|text)$/.test(parent.tag) && tag !== "mglyph" && tag !== "malignmark") ns = 0;
 		} else if (parent && ns === 1) {
 			if (parent.tag === "foreignObject" || parent.tag === "desc" || parent.tag === "title") ns = 0;
 		}
 		if (ns === 0) {
-			if ((0, _vue_shared.isSVGTag)(tag)) return 1;
+			if ((0, _vue_shared.isSVGTag)(tag) && !(0, _vue_shared.isHTMLTag)(tag)) return 1;
 			if ((0, _vue_shared.isMathMLTag)(tag)) return 2;
 		}
 		return ns;
 	}
 };
-//#endregion
-//#region packages/compiler-dom/src/transforms/transformStyle.ts
+// packages/compiler-dom/src/transforms/transformStyle.ts
 const transformStyle = (node) => {
 	if (node.type === 1) node.props.forEach((p, i) => {
 		if (p.type === 6 && p.name === "style" && p.value) node.props[i] = {
@@ -80,8 +78,7 @@ const parseInlineCSS = (cssText, loc) => {
 	const normalized = (0, _vue_shared.parseStringStyle)(cssText);
 	return (0, _vue_compiler_core.createSimpleExpression)(JSON.stringify(normalized), false, loc, 3);
 };
-//#endregion
-//#region packages/compiler-dom/src/errors.ts
+// packages/compiler-dom/src/errors.ts
 function createDOMCompilerError(code, loc) {
 	return (0, _vue_compiler_core.createCompilerError)(code, loc, DOMErrorMessages);
 }
@@ -125,8 +122,7 @@ const DOMErrorMessages = {
 	[64]: `Tags with side effect (<script> and <style>) are ignored in client component templates.`,
 	[65]: ``
 };
-//#endregion
-//#region packages/compiler-dom/src/transforms/vHtml.ts
+// packages/compiler-dom/src/transforms/vHtml.ts
 const transformVHtml = (dir, node, context) => {
 	const { exp, loc } = dir;
 	if (!exp) context.onError(createDOMCompilerError(54, loc));
@@ -136,8 +132,7 @@ const transformVHtml = (dir, node, context) => {
 	}
 	return { props: [(0, _vue_compiler_core.createObjectProperty)((0, _vue_compiler_core.createSimpleExpression)(`innerHTML`, true, loc), exp || (0, _vue_compiler_core.createSimpleExpression)("", true))] };
 };
-//#endregion
-//#region packages/compiler-dom/src/transforms/vText.ts
+// packages/compiler-dom/src/transforms/vText.ts
 const transformVText = (dir, node, context) => {
 	const { exp, loc } = dir;
 	if (!exp) context.onError(createDOMCompilerError(56, loc));
@@ -147,8 +142,7 @@ const transformVText = (dir, node, context) => {
 	}
 	return { props: [(0, _vue_compiler_core.createObjectProperty)((0, _vue_compiler_core.createSimpleExpression)(`textContent`, true), exp ? (0, _vue_compiler_core.getConstantType)(exp, context) > 0 ? exp : (0, _vue_compiler_core.createCallExpression)(context.helperString(_vue_compiler_core.TO_DISPLAY_STRING), [exp], loc) : (0, _vue_compiler_core.createSimpleExpression)("", true))] };
 };
-//#endregion
-//#region packages/compiler-dom/src/transforms/vModel.ts
+// packages/compiler-dom/src/transforms/vModel.ts
 const transformModel = (dir, node, context) => {
 	const baseResult = (0, _vue_compiler_core.transformModel)(dir, node, context);
 	if (!baseResult.props.length || node.tagType === 1) return baseResult;
@@ -180,8 +174,7 @@ const transformModel = (dir, node, context) => {
 	baseResult.props = baseResult.props.filter((p) => !(p.key.type === 4 && p.key.content === "modelValue"));
 	return baseResult;
 };
-//#endregion
-//#region packages/compiler-dom/src/transforms/vOn.ts
+// packages/compiler-dom/src/transforms/vOn.ts
 const isEventOptionModifier = /*@__PURE__*/ (0, _vue_shared.makeMap)(`passive,once,capture`);
 const isNonKeyModifier = /*@__PURE__*/ (0, _vue_shared.makeMap)("stop,prevent,self,ctrl,shift,alt,meta,exact,middle");
 const maybeKeyModifier = /*@__PURE__*/ (0, _vue_shared.makeMap)("left,right");
@@ -252,8 +245,7 @@ const transformOn = (dir, node, context) => {
 		return { props: [(0, _vue_compiler_core.createObjectProperty)(key, handlerExp)] };
 	});
 };
-//#endregion
-//#region packages/compiler-dom/src/transforms/vShow.ts
+// packages/compiler-dom/src/transforms/vShow.ts
 const transformShow = (dir, node, context) => {
 	const { exp, loc } = dir;
 	if (!exp) context.onError(createDOMCompilerError(62, loc));
@@ -262,8 +254,7 @@ const transformShow = (dir, node, context) => {
 		needRuntime: context.helper(V_SHOW)
 	};
 };
-//#endregion
-//#region packages/compiler-dom/src/transforms/Transition.ts
+// packages/compiler-dom/src/transforms/Transition.ts
 const transformTransition = (node, context) => {
 	if (node.type === 1 && node.tagType === 1) {
 		if (context.isBuiltInComponent(node.tag) === TRANSITION) return postTransformTransition(node, context.onError);
@@ -290,8 +281,7 @@ function defaultHasMultipleChildren(node) {
 	const child = children[0];
 	return children.length !== 1 || child.type === 11 || child.type === 9 && child.branches.some(defaultHasMultipleChildren);
 }
-//#endregion
-//#region packages/compiler-dom/src/transforms/stringifyStatic.ts
+// packages/compiler-dom/src/transforms/stringifyStatic.ts
 /**
 * This module is Node-only.
 */
@@ -484,13 +474,11 @@ function evaluateConstant(exp) {
 		return res;
 	}
 }
-//#endregion
-//#region packages/compiler-dom/src/transforms/ignoreSideEffectTags.ts
+// packages/compiler-dom/src/transforms/ignoreSideEffectTags.ts
 const ignoreSideEffectTags = (node, context) => {
 	if (node.type === 1 && node.tagType === 0 && (node.tag === "script" || node.tag === "style")) context.removeNode();
 };
-//#endregion
-//#region packages/compiler-dom/src/htmlNesting.ts
+// packages/compiler-dom/src/htmlNesting.ts
 /**
 * Copied from https://github.com/MananTank/validate-html-nesting
 * with ISC license
@@ -679,8 +667,7 @@ const knownInvalidParents = {
 	h5: headings,
 	h6: headings
 };
-//#endregion
-//#region packages/compiler-dom/src/index.ts
+// packages/compiler-dom/src/index.ts
 const DOMNodeTransforms = [
 	transformStyle,
 	transformTransition,
@@ -708,7 +695,6 @@ function compile(src, options = {}) {
 function parse(template, options = {}) {
 	return (0, _vue_compiler_core.baseParse)(template, (0, _vue_shared.extend)({}, parserOptions, options));
 }
-//#endregion
 exports.DOMDirectiveTransforms = DOMDirectiveTransforms;
 exports.DOMErrorCodes = DOMErrorCodes;
 exports.DOMErrorMessages = DOMErrorMessages;
@@ -732,11 +718,10 @@ exports.parserOptions = parserOptions;
 exports.postTransformTransition = postTransformTransition;
 exports.resolveModifiers = resolveModifiers;
 exports.transformStyle = transformStyle;
+Object.prototype.hasOwnProperty.call(_vue_compiler_core, "__proto__") && !Object.prototype.hasOwnProperty.call(exports, "__proto__") && Object.defineProperty(exports, "__proto__", {
+	enumerable: true,
+	value: _vue_compiler_core["__proto__"]
+});
 Object.keys(_vue_compiler_core).forEach(function(k) {
-	if (k !== "default" && !Object.prototype.hasOwnProperty.call(exports, k)) Object.defineProperty(exports, k, {
-		enumerable: true,
-		get: function() {
-			return _vue_compiler_core[k];
-		}
-	});
+	if (k !== "default" && !Object.prototype.hasOwnProperty.call(exports, k)) exports[k] = _vue_compiler_core[k];
 });

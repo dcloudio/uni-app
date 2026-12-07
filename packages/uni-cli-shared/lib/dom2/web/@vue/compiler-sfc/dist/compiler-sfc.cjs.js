@@ -1,5 +1,5 @@
 /**
-  * @vue/compiler-sfc v3.6.0-rc.17
+  * @vue/compiler-sfc v3.6.0-rc.18
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -7,21 +7,23 @@ Object.defineProperties(exports, {
 	__esModule: { value: true },
 	[Symbol.toStringTag]: { value: "Module" }
 });
-//#region \0rolldown/runtime.js
+// \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod), cb = null), mod.exports);
+var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 var __copyProps = (to, from, except, desc) => {
-	if (from && typeof from === "object" || typeof from === "function") for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-		key = keys[i];
-		if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-			get: ((k) => from[k]).bind(null, key),
-			enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-		});
+	if (from && typeof from === "object" || typeof from === "function") {
+		for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) {
+			desc = __getOwnPropDesc(from, key);
+			__defProp(to, key, {
+				get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+				enumerable: !desc || desc.enumerable
+			});
+		}
 	}
 	return to;
 };
@@ -29,29 +31,27 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 	value: mod,
 	enumerable: true
 }) : target, mod));
-//#endregion
 let _vue_compiler_core = require("@vue/compiler-core");
 let _dcloudio_compiler_vapor_web = require("@dcloudio/compiler-vapor-web");
-_dcloudio_compiler_vapor_web = __toESM(_dcloudio_compiler_vapor_web);
 let source_map_js = require("source-map-js");
 let _vue_compiler_dom = require("@vue/compiler-dom");
-_vue_compiler_dom = __toESM(_vue_compiler_dom);
 let _vue_shared = require("@vue/shared");
-let path = require("path");
-path = __toESM(path);
 let url = require("url");
+let path = require("path");
 let _vue_compiler_ssr = require("@vue/compiler-ssr");
-_vue_compiler_ssr = __toESM(_vue_compiler_ssr);
 let postcss = require("postcss");
-postcss = __toESM(postcss);
 let _babel_parser = require("@babel/parser");
 let estree_walker = require("estree-walker");
 let magic_string = require("magic-string");
-magic_string = __toESM(magic_string);
 let process$1 = require("process");
+_dcloudio_compiler_vapor_web = __toESM(_dcloudio_compiler_vapor_web);
+_vue_compiler_dom = __toESM(_vue_compiler_dom);
+path = __toESM(path);
+_vue_compiler_ssr = __toESM(_vue_compiler_ssr);
+postcss = __toESM(postcss);
+magic_string = __toESM(magic_string);
 process$1 = __toESM(process$1);
-//#endregion
-//#region packages/compiler-sfc/src/style/cssVars.ts
+// packages/compiler-sfc/src/style/cssVars.ts
 var import_hash_sum = /* @__PURE__ */ __toESM((/* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function pad(hash, len) {
 		while (hash.length < len) hash = "0" + hash;
@@ -263,8 +263,7 @@ function genCssVarsCode(vars, bindings, id, isProd, vapor) {
 function genNormalScriptCssVarsCode(cssVars, bindings, id, isProd, defaultVar) {
 	return `\nimport { ${CSS_VARS_HELPER} as _${CSS_VARS_HELPER} } from 'vue'\nconst __injectCSSVars__ = () => {\n${genCssVarsCode(cssVars, bindings, id, isProd)}}\nconst __setup__ = ${defaultVar}.setup\n${defaultVar}.setup = __setup__\n  ? (props, ctx) => { __injectCSSVars__();return __setup__(props, ctx) }\n  : __injectCSSVars__\n`;
 }
-//#endregion
-//#region node_modules/.pnpm/lru-cache@10.1.0/node_modules/lru-cache/dist/esm/index.js
+// node_modules/.pnpm/lru-cache@10.1.0/node_modules/lru-cache/dist/esm/index.js
 /**
 * @module LRUCache
 */
@@ -588,7 +587,7 @@ var LRUCache = class LRUCache {
 	* Return the remaining TTL time for a given entry key
 	*/
 	getRemainingTTL(key) {
-		return this.#keyMap.has(key) ? Infinity : 0;
+		return this.#keyMap.has(key) ? 1e400 : 0;
 	}
 	#initializeTTLTracking() {
 		const ttls = new ZeroArray(this.#max);
@@ -637,7 +636,7 @@ var LRUCache = class LRUCache {
 			if (index === void 0) return 0;
 			const ttl = ttls[index];
 			const start = starts[index];
-			if (!ttl || !start) return Infinity;
+			if (!ttl || !start) return 1e400;
 			return ttl - ((cachedNow || getNow()) - start);
 		};
 		this.#isStale = (index) => {
@@ -1323,13 +1322,11 @@ var LRUCache = class LRUCache {
 		}
 	}
 };
-//#endregion
-//#region packages/compiler-sfc/src/cache.ts
+// packages/compiler-sfc/src/cache.ts
 function createCache(max = 500) {
 	return new LRUCache({ max });
 }
-//#endregion
-//#region packages/compiler-sfc/src/template/resolveTemplateAST.ts
+// packages/compiler-sfc/src/template/resolveTemplateAST.ts
 function resolveTemplateAST(inAST, options) {
 	if (!inAST?.transformed) return inAST;
 	const { compiler = _vue_compiler_dom, compilerOptions, ssr, onError } = options;
@@ -1341,8 +1338,7 @@ function resolveTemplateAST(inAST, options) {
 	}).children.find((node) => node.type === 1 && node.tag === "template");
 	return (0, _vue_compiler_core.createRoot)(template.children, inAST.source);
 }
-//#endregion
-//#region packages/compiler-sfc/src/script/importUsageCheck.ts
+// packages/compiler-sfc/src/script/importUsageCheck.ts
 /**
 * Check if an identifier is used in the SFC's template.
 * - 1.used to determine the properties that should be included in the object returned from setup()
@@ -1420,8 +1416,7 @@ function extractIdentifiers$2(ids, node) {
 	if (node.ast) (0, _vue_compiler_dom.walkIdentifiers)(node.ast, (n) => ids.add(n.name));
 	else if (node.ast === null) ids.add(node.content);
 }
-//#endregion
-//#region packages/compiler-sfc/src/parse.ts
+// packages/compiler-sfc/src/parse.ts
 const DEFAULT_FILENAME = "anonymous.vue";
 const parseCache$1 = createCache();
 function parse(source, options = {}) {
@@ -1644,25 +1639,24 @@ function dedent(s) {
 		if (line.trim() === "") return minIndent;
 		const indent = line.match(/^\s*/)?.[0]?.length || 0;
 		return Math.min(indent, minIndent);
-	}, Infinity);
+	}, 1e400);
 	if (minIndent === 0) return [s, minIndent];
 	return [lines.map(function(line) {
 		return line.slice(minIndent);
 	}).join("\n"), minIndent];
 }
-//#endregion
-//#region packages/compiler-sfc/src/template/templateUtils.ts
-function isRelativeUrl(url$1) {
-	const firstChar = url$1.charAt(0);
+// packages/compiler-sfc/src/template/templateUtils.ts
+function isRelativeUrl(url) {
+	const firstChar = url.charAt(0);
 	return firstChar === "." || firstChar === "~" || firstChar === "@" || firstChar === "#";
 }
 const externalRE = /^(?:https?:)?\/\//;
-function isExternalUrl(url$2) {
-	return externalRE.test(url$2);
+function isExternalUrl(url) {
+	return externalRE.test(url);
 }
 const dataUrlRE = /^\s*data:/i;
-function isDataUrl(url$3) {
-	return dataUrlRE.test(url$3);
+function isDataUrl(url) {
+	return dataUrlRE.test(url);
 }
 function normalizeDecodedImportPath(source) {
 	try {
@@ -1674,12 +1668,12 @@ function normalizeDecodedImportPath(source) {
 /**
 * Parses string url into URL object.
 */
-function parseUrl(url$4) {
-	if (url$4.charAt(0) === "~") {
-		const secondChar = url$4.charAt(1);
-		url$4 = url$4.slice(secondChar === "/" ? 2 : 1);
+function parseUrl(url) {
+	if (url.charAt(0) === "~") {
+		const secondChar = url.charAt(1);
+		url = url.slice(secondChar === "/" ? 2 : 1);
 	}
-	return parseUriParts(url$4);
+	return parseUriParts(url);
 }
 /**
 * vuejs/component-compiler-utils#22 Support uri fragment in transformed require
@@ -1688,8 +1682,15 @@ function parseUrl(url$4) {
 function parseUriParts(urlString) {
 	return (0, url.parse)((0, _vue_shared.isString)(urlString) ? urlString : "", false, true);
 }
-//#endregion
-//#region packages/compiler-sfc/src/template/transformAssetUrl.ts
+function joinUrl(base, url, basePath = base.pathname || "/") {
+	const protocol = base.protocol || "";
+	const host = base.host ? protocol + "//" + base.host : "";
+	const suffixIndex = url.search(/[?#]/);
+	const pathname = suffixIndex < 0 ? url : url.slice(0, suffixIndex);
+	const suffix = suffixIndex < 0 ? "" : url.slice(suffixIndex);
+	return host + (path.default.posix || path.default).join(basePath, pathname) + suffix;
+}
+// packages/compiler-sfc/src/template/transformAssetUrl.ts
 const resourceUrlTagConfig = {
 	video: ["src", "poster"],
 	source: ["src"],
@@ -1749,10 +1750,7 @@ const transformAssetUrl = (node, context, options = defaultAssetUrlOptions) => {
 			const url = parseUrl(urlValue);
 			if (options.base && urlValue[0] === ".") {
 				const base = parseUrl(options.base);
-				const protocol = base.protocol || "";
-				const host = base.host ? protocol + "//" + base.host : "";
-				const basePath = base.path || "/";
-				attr.value.content = host + (path.default.posix || path.default).join(basePath, url.path + (url.hash || ""));
+				attr.value.content = joinUrl(base, url.path + (url.hash || ""));
 				return;
 			}
 			const exp = getImportsExpressionExp(url.path, url.hash, attr.loc, context);
@@ -1795,17 +1793,17 @@ function resolveOrRegisterImport(source, loc, context) {
 /**
 * Transforms asset URLs into import expressions or string literals
 */
-function getImportsExpressionExp(path$24, hash, loc, context) {
-	if (!path$24 && !hash) return (0, _vue_compiler_core.createSimpleExpression)(`''`, false, loc, 3);
-	if (!path$24 && hash) {
+function getImportsExpressionExp(path, hash, loc, context) {
+	if (!path && !hash) return (0, _vue_compiler_core.createSimpleExpression)(`''`, false, loc, 3);
+	if (!path && hash) {
 		const { exp } = resolveOrRegisterImport(hash, loc, context);
 		return exp;
 	}
-	if (path$24 && !hash) {
-		const { exp } = resolveOrRegisterImport(path$24, loc, context);
+	if (path && !hash) {
+		const { exp } = resolveOrRegisterImport(path, loc, context);
 		return exp;
 	}
-	const { name } = resolveOrRegisterImport(path$24, loc, context);
+	const { name } = resolveOrRegisterImport(path, loc, context);
 	const hashExp = `${name} + '${hash}'`;
 	const finalExp = (0, _vue_compiler_core.createSimpleExpression)(hashExp, false, loc, 3);
 	if (!context.hoistStatic) return finalExp;
@@ -1815,8 +1813,7 @@ function getImportsExpressionExp(path$24, hash, loc, context) {
 	if (existingHoistIndex > -1) return (0, _vue_compiler_core.createSimpleExpression)(`_hoisted_${existingHoistIndex + 1}`, false, loc, 3);
 	return context.hoist(finalExp);
 }
-//#endregion
-//#region packages/compiler-sfc/src/template/transformSrcset.ts
+// packages/compiler-sfc/src/template/transformSrcset.ts
 const srcsetTags = ["img", "source"];
 const escapedSpaceCharacters = /( |\\t|\\n|\\f|\\r)+/g;
 const createSrcsetTransformWithOptions = (options) => {
@@ -1848,14 +1845,15 @@ const transformSrcset = (node, context, options = defaultAssetUrlOptions) => {
 				};
 				if (!imageCandidates.some(({ url }) => shouldProcessUrl(url))) return;
 				if (options.base) {
-					const base = options.base;
+					const base = parseUrl(options.base);
+					const basePath = base.host ? base.pathname || "/" : options.base.split(/[?#]/, 1)[0];
 					const set = [];
 					let needImportTransform = false;
 					imageCandidates.forEach((candidate) => {
 						let { url, descriptor } = candidate;
 						descriptor = descriptor ? ` ${descriptor}` : ``;
 						if (url[0] === ".") {
-							candidate.url = (path.default.posix || path.default).join(base, url);
+							candidate.url = joinUrl(base, url, basePath);
 							set.push(candidate.url + descriptor);
 						} else if (shouldProcessUrl(url)) needImportTransform = true;
 						else set.push(url + descriptor);
@@ -1868,8 +1866,8 @@ const transformSrcset = (node, context, options = defaultAssetUrlOptions) => {
 				let content = "";
 				imageCandidates.forEach(({ url, descriptor }, index) => {
 					if (shouldProcessUrl(url)) {
-						const { path: path$23, hash } = parseUrl(url);
-						const source = path$23 ? path$23 : hash;
+						const { path, hash } = parseUrl(url);
+						const source = path ? path : hash;
 						if (source) {
 							let exp = "";
 							const normalizedSource = normalizeDecodedImportPath(source);
@@ -1882,7 +1880,7 @@ const transformSrcset = (node, context, options = defaultAssetUrlOptions) => {
 									path: normalizedSource
 								});
 							}
-							if (path$23 && hash) exp = `${exp} + '${hash}'`;
+							if (path && hash) exp = `${exp} + '${hash}'`;
 							content += exp;
 						}
 					} else content += `"${url}"`;
@@ -1907,20 +1905,19 @@ const transformSrcset = (node, context, options = defaultAssetUrlOptions) => {
 		});
 	}
 };
-//#endregion
-//#region node_modules/.pnpm/@vue+consolidate@1.0.0/node_modules/@vue/consolidate/lib/consolidate.js
+// node_modules/.pnpm/@vue+consolidate@1.0.0/node_modules/@vue/consolidate/lib/consolidate.js
 var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	/**
 	* Module dependencies.
 	*/
 	var fs = require("fs");
-	var path$5 = require("path");
+	var path = require("path");
 	var util = require("util");
-	var join = path$5.join;
-	var resolve = path$5.resolve;
-	var extname = path$5.extname;
-	var dirname = path$5.dirname;
-	var isAbsolute = path$5.isAbsolute;
+	var join = path.join;
+	var resolve = path.resolve;
+	var extname = path.extname;
+	var dirname = path.dirname;
+	var isAbsolute = path.isAbsolute;
 	var readCache = {};
 	/**
 	* Require cache.
@@ -1966,13 +1963,13 @@ var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	* @param {Function} cb
 	* @api private
 	*/
-	function read(path$8, options, cb) {
-		var str = readCache[path$8];
+	function read(path, options, cb) {
+		var str = readCache[path];
 		if (options.cache && str && typeof str === "string") return cb(null, str);
-		fs.readFile(path$8, "utf8", function(err, str) {
+		fs.readFile(path, "utf8", function(err, str) {
 			if (err) return cb(err);
 			str = str.replace(/^\uFEFF/, "");
-			if (options.cache) readCache[path$8] = str;
+			if (options.cache) readCache[path] = str;
 			cb(null, str);
 		});
 	}
@@ -1985,7 +1982,7 @@ var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	* @param {Function} fn
 	* @api private
 	*/
-	function readPartials(path$9, options, cb) {
+	function readPartials(path, options, cb) {
 		if (!options.partials) return cb();
 		var keys = Object.keys(options.partials);
 		var partials = {};
@@ -1997,8 +1994,8 @@ var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 			var file;
 			if (isAbsolute(partialPath)) {
 				if (extname(partialPath) !== "") file = partialPath;
-				else file = join(partialPath + extname(path$9));
-			} else file = join(dirname(path$9), partialPath + extname(path$9));
+				else file = join(partialPath + extname(path));
+			} else file = join(dirname(path), partialPath + extname(path));
 			read(file, options, function(err, str) {
 				if (err) return cb(err);
 				partials[key] = str;
@@ -2023,15 +2020,15 @@ var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	* fromStringRenderer
 	*/
 	function fromStringRenderer(name) {
-		return function(path$10, options, cb) {
-			options.filename = path$10;
+		return function(path, options, cb) {
+			options.filename = path;
 			return promisify(cb, function(cb) {
-				readPartials(path$10, options, function(err, partials) {
+				readPartials(path, options, function(err, partials) {
 					var opts = (requires.extend || (requires.extend = require("util")._extend))({}, options);
 					opts.partials = partials;
 					if (err) return cb(err);
 					if (cache(opts)) exports[name].render("", opts, cb);
-					else read(path$10, opts, function(err, str) {
+					else read(path, opts, function(err, str) {
 						if (err) return cb(err);
 						exports[name].render(str, opts, cb);
 					});
@@ -2098,8 +2095,8 @@ var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 		*/
 		var includeDir = options.includeDir || process.cwd();
 		context.onInclude(function(name, callback) {
-			var extname = path$5.extname(name) ? "" : ".liquid";
-			var filename = path$5.resolve(includeDir, name + extname);
+			var extname = path.extname(name) ? "" : ".liquid";
+			var filename = path.resolve(includeDir, name + extname);
 			fs.readFile(filename, { encoding: "utf8" }, function(err, data) {
 				if (err) return callback(err);
 				callback(null, engine.parse(data));
@@ -2190,7 +2187,7 @@ var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	/**
 	* Jade support.
 	*/
-	exports.jade = function(path$11, options, cb) {
+	exports.jade = function(path, options, cb) {
 		return promisify(cb, function(cb) {
 			var engine = requires.jade;
 			if (!engine) try {
@@ -2203,7 +2200,7 @@ var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 				}
 			}
 			try {
-				cb(null, (cache(options) || cache(options, engine.compileFile(path$11, options)))(options));
+				cb(null, (cache(options) || cache(options, engine.compileFile(path, options)))(options));
 			} catch (err) {
 				cb(err);
 			}
@@ -2258,10 +2255,10 @@ var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 				if (options.settings && options.settings.views) views = options.settings.views;
 			}
 			if (!options || options && !options.cache) engine.cache = {};
-			engine.onLoad = function(path$12, callback) {
-				if (extname(path$12) === "") path$12 += "." + ext;
-				if (path$12[0] !== "/") path$12 = views + "/" + path$12;
-				read(path$12, options, callback);
+			engine.onLoad = function(path, callback) {
+				if (extname(path) === "") path += "." + ext;
+				if (path[0] !== "/") path = views + "/" + path;
+				read(path, options, callback);
 			};
 			try {
 				var templateName;
@@ -2303,7 +2300,7 @@ var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	/**
 	* Razor support.
 	*/
-	exports.razor = function(path$13, options, cb) {
+	exports.razor = function(path, options, cb) {
 		return promisify(cb, function(cb) {
 			var engine = requires.razor;
 			if (!engine) try {
@@ -2313,8 +2310,8 @@ var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 			}
 			try {
 				cb(null, (cache(options) || cache(options, (locals) => {
-					console.log("Rendering razor file", path$13);
-					return engine.renderFileSync(path$13, locals);
+					console.log("Rendering razor file", path);
+					return engine.renderFileSync(path, locals);
 				}))(options));
 			} catch (err) {
 				cb(err);
@@ -2506,9 +2503,9 @@ var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	/**
 	* Whiskers support.
 	*/
-	exports.whiskers = function(path$14, options, cb) {
+	exports.whiskers = function(path, options, cb) {
 		return promisify(cb, function(cb) {
-			(requires.whiskers || (requires.whiskers = require("whiskers"))).__express(path$14, options, cb);
+			(requires.whiskers || (requires.whiskers = require("whiskers"))).__express(path, options, cb);
 		});
 	};
 	/**
@@ -2634,7 +2631,7 @@ var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	/**
 	* Pug support. (formerly Jade)
 	*/
-	exports.pug = function(path$15, options, cb) {
+	exports.pug = function(path, options, cb) {
 		return promisify(cb, function(cb) {
 			var engine = requires.pug;
 			if (!engine) try {
@@ -2647,7 +2644,7 @@ var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 				}
 			}
 			try {
-				cb(null, (cache(options) || cache(options, engine.compileFile(path$15, options)))(options));
+				cb(null, (cache(options) || cache(options, engine.compileFile(path, options)))(options));
 			} catch (err) {
 				cb(err);
 			}
@@ -2732,12 +2729,12 @@ var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	/**
 	* Just support.
 	*/
-	exports.just = function(path$16, options, cb) {
+	exports.just = function(path, options, cb) {
 		return promisify(cb, function(cb) {
 			var engine = requires.just;
 			if (!engine) engine = requires.just = new (require("just"))();
 			engine.configure({ useCache: options.cache });
-			engine.render(path$16, options, cb);
+			engine.render(path, options, cb);
 		});
 	};
 	/**
@@ -2751,12 +2748,12 @@ var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	/**
 	* ECT support.
 	*/
-	exports.ect = function(path$17, options, cb) {
+	exports.ect = function(path, options, cb) {
 		return promisify(cb, function(cb) {
 			var engine = requires.ect;
 			if (!engine) engine = requires.ect = new (require("ect"))(options);
 			engine.configure({ cache: options.cache });
-			engine.render(path$17, options, cb);
+			engine.render(path, options, cb);
 		});
 	};
 	/**
@@ -2787,9 +2784,9 @@ var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	/**
 	* Toffee support.
 	*/
-	exports.toffee = function(path$18, options, cb) {
+	exports.toffee = function(path, options, cb) {
 		return promisify(cb, function(cb) {
-			(requires.toffee || (requires.toffee = require("toffee"))).__consolidate_engine_render(path$18, options, cb);
+			(requires.toffee || (requires.toffee = require("toffee"))).__consolidate_engine_render(path, options, cb);
 		});
 	};
 	/**
@@ -2922,9 +2919,9 @@ var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	/**
 	*  Rendering function
 	*/
-	function requireReact(module$1, filename) {
+	function requireReact(module, filename) {
 		var compiled = (requires.babel || (requires.babel = require("babel-core"))).transformFileSync(filename, { presets: ["react"] }).code;
-		return module$1._compile(compiled, filename);
+		return module._compile(compiled, filename);
 	}
 	exports.requireReact = requireReact;
 	/**
@@ -2997,9 +2994,9 @@ var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 					var parsed;
 					if (!cache(options)) {
 						if (type === "path") {
-							var path$19 = resolve(str);
-							delete require.cache[path$19];
-							Code = require(path$19);
+							var path = resolve(str);
+							delete require.cache[path];
+							Code = require(path);
 						} else Code = requireReactString(str);
 						Factory = cache(options, react.createFactory(Code));
 					} else Factory = cache(options);
@@ -3036,8 +3033,8 @@ var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	exports["arc-templates"].render = function(str, options, cb) {
 		var readFileWithOptions = util.promisify(read);
 		var consolidateFileSystem = {};
-		consolidateFileSystem.readFile = function(path$20) {
-			return readFileWithOptions(path$20, options);
+		consolidateFileSystem.readFile = function(path) {
+			return readFileWithOptions(path, options);
 		};
 		return promisify(cb, function(cb) {
 			try {
@@ -3098,12 +3095,12 @@ var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	/**
 	* Marko support.
 	*/
-	exports.marko = function(path$21, options, cb) {
+	exports.marko = function(path, options, cb) {
 		return promisify(cb, function(cb) {
 			var engine = requires.marko || (requires.marko = require("marko"));
 			options.writeToDisk = !!options.cache;
 			try {
-				(cache(options) || cache(options, engine.load(path$21, options))).renderToString(options, cb);
+				(cache(options) || cache(options, engine.load(path, options))).renderToString(options, cb);
 			} catch (err) {
 				cb(err);
 			}
@@ -3127,19 +3124,19 @@ var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	/**
 	* Teacup support.
 	*/
-	exports.teacup = function(path$22, options, cb) {
+	exports.teacup = function(path, options, cb) {
 		return promisify(cb, function(cb) {
 			var engine = requires.teacup || (requires.teacup = require("teacup/lib/express"));
 			require.extensions[".teacup"] = require.extensions[".coffee"];
-			if (path$22[0] !== "/") path$22 = join(process.cwd(), path$22);
+			if (path[0] !== "/") path = join(process.cwd(), path);
 			if (!options.cache) {
 				var callback = cb;
 				cb = function() {
-					delete require.cache[path$22];
+					delete require.cache[path];
 					callback.apply(this, arguments);
 				};
 			}
-			engine.renderFile(path$22, options, cb);
+			engine.renderFile(path, options, cb);
 		});
 	};
 	/**
@@ -3154,8 +3151,7 @@ var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 		};
 		return promisify(cb, function(cb) {
 			vm.runInNewContext(coffee.compile(str), sandbox);
-			var tmpl = sandbox.module.exports;
-			cb(null, tmpl(options));
+			cb(null, (0, sandbox.module.exports)(options));
 		});
 	};
 	/**
@@ -3203,8 +3199,7 @@ var require_consolidate$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	*/
 	exports.requires = requires;
 }));
-//#endregion
-//#region packages/compiler-sfc/src/warn.ts
+// packages/compiler-sfc/src/warn.ts
 var import_consolidate = /* @__PURE__ */ __toESM((/* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_consolidate$1();
 })))());
@@ -3218,8 +3213,7 @@ function warnOnce(msg) {
 function warn(msg) {
 	console.warn(`\x1b[1m\x1b[33m[@vue/compiler-sfc]\x1b[0m\x1b[33m ${msg}\x1b[0m\n`);
 }
-//#endregion
-//#region packages/compiler-sfc/src/compileTemplate.ts
+// packages/compiler-sfc/src/compileTemplate.ts
 const CompilerVaporWebSSR = {
 	compile: _dcloudio_compiler_vapor_web.compileSSR,
 	parse: _dcloudio_compiler_vapor_web.parse
@@ -3381,8 +3375,7 @@ function patchErrors(errors, source, inMap) {
 		}
 	});
 }
-//#endregion
-//#region packages/compiler-sfc/src/style/pluginTrim.ts
+// packages/compiler-sfc/src/style/pluginTrim.ts
 const trimPlugin = () => {
 	return {
 		postcssPlugin: "vue-sfc-trim",
@@ -3397,8 +3390,7 @@ const trimPlugin = () => {
 	};
 };
 trimPlugin.postcss = true;
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/util/unesc.js
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/util/unesc.js
 var require_unesc = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.default = unesc;
@@ -3448,8 +3440,7 @@ var require_unesc = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return ret;
 	}
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/util/getProp.js
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/util/getProp.js
 var require_getProp = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.default = getProp;
@@ -3464,8 +3455,7 @@ var require_getProp = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return obj;
 	}
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/util/ensureObject.js
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/util/ensureObject.js
 var require_ensureObject = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.default = ensureObject;
@@ -3479,8 +3469,7 @@ var require_ensureObject = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	}
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/util/stripComments.js
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/util/stripComments.js
 var require_stripComments = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.default = stripComments;
@@ -3499,8 +3488,7 @@ var require_stripComments = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return s;
 	}
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/util/maxNestingDepth.js
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/util/maxNestingDepth.js
 var require_maxNestingDepth = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.MAX_NESTING_DEPTH = void 0;
@@ -3526,10 +3514,9 @@ var require_maxNestingDepth = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return Number.isSafeInteger(value) && value >= 0 ? value : exports.MAX_NESTING_DEPTH;
 	}
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/util/index.js
-var require_util$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/util/index.js
+var require_util$1 = /* @__PURE__ */ __commonJSMin(((exports, module, this$21) => {
+	var __importDefault = this$21 && this$21.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
@@ -3576,8 +3563,7 @@ var require_util$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	});
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/node.js
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/node.js
 var require_node$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	var util_1 = require_util$1();
@@ -3730,8 +3716,7 @@ var require_node$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return Node;
 	}();
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/types.js
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/types.js
 var require_types = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.UNIVERSAL = exports.ATTRIBUTE = exports.CLASS = exports.COMBINATOR = exports.COMMENT = exports.ID = exports.NESTING = exports.PSEUDO = exports.ROOT = exports.SELECTOR = exports.STRING = exports.TAG = void 0;
@@ -3748,10 +3733,9 @@ var require_types = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.ATTRIBUTE = "attribute";
 	exports.UNIVERSAL = "universal";
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/container.js
-var require_container = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __extends = exports && exports.__extends || (function() {
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/container.js
+var require_container = /* @__PURE__ */ __commonJSMin(((exports, module, this$20) => {
+	var __extends = this$20 && this$20.__extends || (function() {
 		var extendStatics = function(d, b) {
 			extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d, b) {
 				d.__proto__ = b;
@@ -3769,7 +3753,7 @@ var require_container = /* @__PURE__ */ __commonJSMin(((exports) => {
 			d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
 		};
 	})();
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+	var __createBinding = this$20 && this$20.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -3783,7 +3767,7 @@ var require_container = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+	var __setModuleDefault = this$20 && this$20.__setModuleDefault || (Object.create ? (function(o, v) {
 		Object.defineProperty(o, "default", {
 			enumerable: true,
 			value: v
@@ -3791,7 +3775,7 @@ var require_container = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}) : function(o, v) {
 		o["default"] = v;
 	});
-	var __importStar = exports && exports.__importStar || (function() {
+	var __importStar = this$20 && this$20.__importStar || (function() {
 		var ownKeys = function(o) {
 			ownKeys = Object.getOwnPropertyNames || function(o) {
 				var ar = [];
@@ -3810,7 +3794,7 @@ var require_container = /* @__PURE__ */ __commonJSMin(((exports) => {
 			return result;
 		};
 	})();
-	var __values = exports && exports.__values || function(o) {
+	var __values = this$20 && this$20.__values || function(o) {
 		var s = typeof Symbol === "function" && Symbol.iterator, m = s && o[s], i = 0;
 		if (m) return m.call(o);
 		if (o && typeof o.length === "number") return { next: function() {
@@ -3822,7 +3806,7 @@ var require_container = /* @__PURE__ */ __commonJSMin(((exports) => {
 		} };
 		throw new TypeError(s ? "Object is not iterable." : "Symbol.iterator is not defined.");
 	};
-	var __read = exports && exports.__read || function(o, n) {
+	var __read = this$20 && this$20.__read || function(o, n) {
 		var m = typeof Symbol === "function" && o[Symbol.iterator];
 		if (!m) return o;
 		var i = m.call(o), r, ar = [], e;
@@ -3839,7 +3823,7 @@ var require_container = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		return ar;
 	};
-	var __spreadArray = exports && exports.__spreadArray || function(to, from, pack) {
+	var __spreadArray = this$20 && this$20.__spreadArray || function(to, from, pack) {
 		if (pack || arguments.length === 2) {
 			for (var i = 0, l = from.length, ar; i < l; i++) if (ar || !(i in from)) {
 				if (!ar) ar = Array.prototype.slice.call(from, 0, i);
@@ -3848,7 +3832,7 @@ var require_container = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		return to.concat(ar || Array.prototype.slice.call(from));
 	};
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+	var __importDefault = this$20 && this$20.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
@@ -4145,10 +4129,9 @@ var require_container = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return Container;
 	}(node_1.default);
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/root.js
-var require_root = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __extends = exports && exports.__extends || (function() {
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/root.js
+var require_root = /* @__PURE__ */ __commonJSMin(((exports, module, this$19) => {
+	var __extends = this$19 && this$19.__extends || (function() {
 		var extendStatics = function(d, b) {
 			extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d, b) {
 				d.__proto__ = b;
@@ -4166,7 +4149,7 @@ var require_root = /* @__PURE__ */ __commonJSMin(((exports) => {
 			d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
 		};
 	})();
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+	var __importDefault = this$19 && this$19.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
@@ -4201,10 +4184,9 @@ var require_root = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return Root;
 	}(container_1.default);
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/selector.js
-var require_selector = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __extends = exports && exports.__extends || (function() {
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/selector.js
+var require_selector = /* @__PURE__ */ __commonJSMin(((exports, module, this$18) => {
+	var __extends = this$18 && this$18.__extends || (function() {
 		var extendStatics = function(d, b) {
 			extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d, b) {
 				d.__proto__ = b;
@@ -4222,7 +4204,7 @@ var require_selector = /* @__PURE__ */ __commonJSMin(((exports) => {
 			d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
 		};
 	})();
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+	var __importDefault = this$18 && this$18.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
@@ -4238,8 +4220,7 @@ var require_selector = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return Selector;
 	}(container_1.default);
 }));
-//#endregion
-//#region node_modules/.pnpm/cssesc@3.0.0/node_modules/cssesc/cssesc.js
+// node_modules/.pnpm/cssesc@3.0.0/node_modules/cssesc/cssesc.js
 /*! https://mths.be/cssesc v3.0.0 by @mathias */
 var require_cssesc = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var hasOwnProperty = {}.hasOwnProperty;
@@ -4300,10 +4281,9 @@ var require_cssesc = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	cssesc.version = "3.0.0";
 	module.exports = cssesc;
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/className.js
-var require_className = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __extends = exports && exports.__extends || (function() {
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/className.js
+var require_className = /* @__PURE__ */ __commonJSMin(((exports, module, this$17) => {
+	var __extends = this$17 && this$17.__extends || (function() {
 		var extendStatics = function(d, b) {
 			extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d, b) {
 				d.__proto__ = b;
@@ -4321,7 +4301,7 @@ var require_className = /* @__PURE__ */ __commonJSMin(((exports) => {
 			d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
 		};
 	})();
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+	var __importDefault = this$17 && this$17.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
@@ -4360,10 +4340,9 @@ var require_className = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return ClassName;
 	}(node_1.default);
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/comment.js
-var require_comment = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __extends = exports && exports.__extends || (function() {
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/comment.js
+var require_comment = /* @__PURE__ */ __commonJSMin(((exports, module, this$16) => {
+	var __extends = this$16 && this$16.__extends || (function() {
 		var extendStatics = function(d, b) {
 			extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d, b) {
 				d.__proto__ = b;
@@ -4381,7 +4360,7 @@ var require_comment = /* @__PURE__ */ __commonJSMin(((exports) => {
 			d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
 		};
 	})();
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+	var __importDefault = this$16 && this$16.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
@@ -4397,10 +4376,9 @@ var require_comment = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return Comment;
 	}(node_1.default);
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/id.js
-var require_id = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __extends = exports && exports.__extends || (function() {
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/id.js
+var require_id = /* @__PURE__ */ __commonJSMin(((exports, module, this$15) => {
+	var __extends = this$15 && this$15.__extends || (function() {
 		var extendStatics = function(d, b) {
 			extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d, b) {
 				d.__proto__ = b;
@@ -4418,7 +4396,7 @@ var require_id = /* @__PURE__ */ __commonJSMin(((exports) => {
 			d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
 		};
 	})();
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+	var __importDefault = this$15 && this$15.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
@@ -4437,10 +4415,9 @@ var require_id = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return ID;
 	}(node_1.default);
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/namespace.js
-var require_namespace = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __extends = exports && exports.__extends || (function() {
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/namespace.js
+var require_namespace = /* @__PURE__ */ __commonJSMin(((exports, module, this$14) => {
+	var __extends = this$14 && this$14.__extends || (function() {
 		var extendStatics = function(d, b) {
 			extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d, b) {
 				d.__proto__ = b;
@@ -4458,7 +4435,7 @@ var require_namespace = /* @__PURE__ */ __commonJSMin(((exports) => {
 			d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
 		};
 	})();
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+	var __importDefault = this$14 && this$14.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
@@ -4520,10 +4497,9 @@ var require_namespace = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return Namespace;
 	}(__importDefault(require_node$1()).default);
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/tag.js
-var require_tag = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __extends = exports && exports.__extends || (function() {
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/tag.js
+var require_tag = /* @__PURE__ */ __commonJSMin(((exports, module, this$13) => {
+	var __extends = this$13 && this$13.__extends || (function() {
 		var extendStatics = function(d, b) {
 			extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d, b) {
 				d.__proto__ = b;
@@ -4541,7 +4517,7 @@ var require_tag = /* @__PURE__ */ __commonJSMin(((exports) => {
 			d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
 		};
 	})();
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+	var __importDefault = this$13 && this$13.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
@@ -4557,10 +4533,9 @@ var require_tag = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return Tag;
 	}(namespace_1.default);
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/string.js
-var require_string = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __extends = exports && exports.__extends || (function() {
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/string.js
+var require_string = /* @__PURE__ */ __commonJSMin(((exports, module, this$12) => {
+	var __extends = this$12 && this$12.__extends || (function() {
 		var extendStatics = function(d, b) {
 			extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d, b) {
 				d.__proto__ = b;
@@ -4578,7 +4553,7 @@ var require_string = /* @__PURE__ */ __commonJSMin(((exports) => {
 			d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
 		};
 	})();
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+	var __importDefault = this$12 && this$12.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
@@ -4595,10 +4570,9 @@ var require_string = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}(node_1.default);
 	exports.default = String;
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/pseudo.js
-var require_pseudo = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __extends = exports && exports.__extends || (function() {
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/pseudo.js
+var require_pseudo = /* @__PURE__ */ __commonJSMin(((exports, module, this$11) => {
+	var __extends = this$11 && this$11.__extends || (function() {
 		var extendStatics = function(d, b) {
 			extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d, b) {
 				d.__proto__ = b;
@@ -4616,7 +4590,7 @@ var require_pseudo = /* @__PURE__ */ __commonJSMin(((exports) => {
 			d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
 		};
 	})();
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+	var __importDefault = this$11 && this$11.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
@@ -4645,18 +4619,16 @@ var require_pseudo = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return Pseudo;
 	}(container_1.default);
 }));
-//#endregion
-//#region node_modules/.pnpm/util-deprecate@1.0.2/node_modules/util-deprecate/node.js
+// node_modules/.pnpm/util-deprecate@1.0.2/node_modules/util-deprecate/node.js
 var require_node = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	/**
 	* For Node.js, simply re-export the core `util.deprecate` function.
 	*/
 	module.exports = require("util").deprecate;
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/attribute.js
-var require_attribute = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __extends = exports && exports.__extends || (function() {
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/attribute.js
+var require_attribute = /* @__PURE__ */ __commonJSMin(((exports, module, this$10) => {
+	var __extends = this$10 && this$10.__extends || (function() {
 		var extendStatics = function(d, b) {
 			extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d, b) {
 				d.__proto__ = b;
@@ -4674,7 +4646,7 @@ var require_attribute = /* @__PURE__ */ __commonJSMin(((exports) => {
 			d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
 		};
 	})();
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+	var __importDefault = this$10 && this$10.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	var _a;
@@ -5039,10 +5011,9 @@ var require_attribute = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return "".concat(attrSpaces.before).concat(attrValue).concat(attrSpaces.after);
 	}
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/universal.js
-var require_universal = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __extends = exports && exports.__extends || (function() {
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/universal.js
+var require_universal = /* @__PURE__ */ __commonJSMin(((exports, module, this$9) => {
+	var __extends = this$9 && this$9.__extends || (function() {
 		var extendStatics = function(d, b) {
 			extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d, b) {
 				d.__proto__ = b;
@@ -5060,7 +5031,7 @@ var require_universal = /* @__PURE__ */ __commonJSMin(((exports) => {
 			d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
 		};
 	})();
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+	var __importDefault = this$9 && this$9.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
@@ -5077,10 +5048,9 @@ var require_universal = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return Universal;
 	}(namespace_1.default);
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/combinator.js
-var require_combinator = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __extends = exports && exports.__extends || (function() {
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/combinator.js
+var require_combinator = /* @__PURE__ */ __commonJSMin(((exports, module, this$8) => {
+	var __extends = this$8 && this$8.__extends || (function() {
 		var extendStatics = function(d, b) {
 			extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d, b) {
 				d.__proto__ = b;
@@ -5098,7 +5068,7 @@ var require_combinator = /* @__PURE__ */ __commonJSMin(((exports) => {
 			d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
 		};
 	})();
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+	var __importDefault = this$8 && this$8.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
@@ -5126,10 +5096,9 @@ var require_combinator = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return Combinator;
 	}(node_1.default);
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/nesting.js
-var require_nesting = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __extends = exports && exports.__extends || (function() {
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/nesting.js
+var require_nesting = /* @__PURE__ */ __commonJSMin(((exports, module, this$7) => {
+	var __extends = this$7 && this$7.__extends || (function() {
 		var extendStatics = function(d, b) {
 			extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d, b) {
 				d.__proto__ = b;
@@ -5147,7 +5116,7 @@ var require_nesting = /* @__PURE__ */ __commonJSMin(((exports) => {
 			d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
 		};
 	})();
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+	var __importDefault = this$7 && this$7.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
@@ -5164,8 +5133,7 @@ var require_nesting = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return Nesting;
 	}(node_1.default);
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/sortAscending.js
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/sortAscending.js
 var require_sortAscending = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.default = sortAscending;
@@ -5175,8 +5143,7 @@ var require_sortAscending = /* @__PURE__ */ __commonJSMin(((exports) => {
 		});
 	}
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/tokenTypes.js
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/tokenTypes.js
 var require_tokenTypes = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.combinator = exports.word = exports.comment = exports.str = exports.tab = exports.newline = exports.feed = exports.cr = exports.backslash = exports.bang = exports.slash = exports.doubleQuote = exports.singleQuote = exports.space = exports.greaterThan = exports.pipe = exports.equals = exports.plus = exports.caret = exports.tilde = exports.dollar = exports.closeSquare = exports.openSquare = exports.closeParenthesis = exports.openParenthesis = exports.semicolon = exports.colon = exports.comma = exports.at = exports.asterisk = exports.ampersand = void 0;
@@ -5212,10 +5179,9 @@ var require_tokenTypes = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.word = -2;
 	exports.combinator = -3;
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/tokenize.js
-var require_tokenize = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/tokenize.js
+var require_tokenize = /* @__PURE__ */ __commonJSMin(((exports, module, this$6) => {
+	var __createBinding = this$6 && this$6.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -5229,7 +5195,7 @@ var require_tokenize = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+	var __setModuleDefault = this$6 && this$6.__setModuleDefault || (Object.create ? (function(o, v) {
 		Object.defineProperty(o, "default", {
 			enumerable: true,
 			value: v
@@ -5237,7 +5203,7 @@ var require_tokenize = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}) : function(o, v) {
 		o["default"] = v;
 	});
-	var __importStar = exports && exports.__importStar || (function() {
+	var __importStar = this$6 && this$6.__importStar || (function() {
 		var ownKeys = function(o) {
 			ownKeys = Object.getOwnPropertyNames || function(o) {
 				var ar = [];
@@ -5454,10 +5420,9 @@ var require_tokenize = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return tokens;
 	}
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/parser.js
-var require_parser = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __assign = exports && exports.__assign || function() {
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/parser.js
+var require_parser = /* @__PURE__ */ __commonJSMin(((exports, module, this$5) => {
+	var __assign = this$5 && this$5.__assign || function() {
 		__assign = Object.assign || function(t) {
 			for (var s, i = 1, n = arguments.length; i < n; i++) {
 				s = arguments[i];
@@ -5467,7 +5432,7 @@ var require_parser = /* @__PURE__ */ __commonJSMin(((exports) => {
 		};
 		return __assign.apply(this, arguments);
 	};
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+	var __createBinding = this$5 && this$5.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -5481,7 +5446,7 @@ var require_parser = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+	var __setModuleDefault = this$5 && this$5.__setModuleDefault || (Object.create ? (function(o, v) {
 		Object.defineProperty(o, "default", {
 			enumerable: true,
 			value: v
@@ -5489,7 +5454,7 @@ var require_parser = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}) : function(o, v) {
 		o["default"] = v;
 	});
-	var __importStar = exports && exports.__importStar || (function() {
+	var __importStar = this$5 && this$5.__importStar || (function() {
 		var ownKeys = function(o) {
 			ownKeys = Object.getOwnPropertyNames || function(o) {
 				var ar = [];
@@ -5508,7 +5473,7 @@ var require_parser = /* @__PURE__ */ __commonJSMin(((exports) => {
 			return result;
 		};
 	})();
-	var __read = exports && exports.__read || function(o, n) {
+	var __read = this$5 && this$5.__read || function(o, n) {
 		var m = typeof Symbol === "function" && o[Symbol.iterator];
 		if (!m) return o;
 		var i = m.call(o), r, ar = [], e;
@@ -5525,7 +5490,7 @@ var require_parser = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		return ar;
 	};
-	var __spreadArray = exports && exports.__spreadArray || function(to, from, pack) {
+	var __spreadArray = this$5 && this$5.__spreadArray || function(to, from, pack) {
 		if (pack || arguments.length === 2) {
 			for (var i = 0, l = from.length, ar; i < l; i++) if (ar || !(i in from)) {
 				if (!ar) ar = Array.prototype.slice.call(from, 0, i);
@@ -5534,7 +5499,7 @@ var require_parser = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		return to.concat(ar || Array.prototype.slice.call(from));
 	};
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+	var __importDefault = this$5 && this$5.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	var _a;
@@ -6432,10 +6397,9 @@ var require_parser = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return Parser;
 	}();
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/processor.js
-var require_processor = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/processor.js
+var require_processor = /* @__PURE__ */ __commonJSMin(((exports, module, this$4) => {
+	var __importDefault = this$4 && this$4.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
@@ -6581,10 +6545,9 @@ var require_processor = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return Processor;
 	}();
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/constructors.js
-var require_constructors = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/constructors.js
+var require_constructors = /* @__PURE__ */ __commonJSMin(((exports, module, this$3) => {
+	var __importDefault = this$3 && this$3.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
@@ -6650,8 +6613,7 @@ var require_constructors = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.universal = universal;
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/guards.js
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/guards.js
 var require_guards = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var _a;
 	Object.defineProperty(exports, "__esModule", { value: true });
@@ -6694,10 +6656,9 @@ var require_guards = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return (0, exports.isAttribute)(node) || (0, exports.isTag)(node);
 	}
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/index.js
-var require_selectors = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/selectors/index.js
+var require_selectors = /* @__PURE__ */ __commonJSMin(((exports, module, this$2) => {
+	var __createBinding = this$2 && this$2.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -6711,18 +6672,17 @@ var require_selectors = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __exportStar = exports && exports.__exportStar || function(m, exports$9) {
-		for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports$9, p)) __createBinding(exports$9, m, p);
+	var __exportStar = this$2 && this$2.__exportStar || function(m, exports) {
+		for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	__exportStar(require_types(), exports);
 	__exportStar(require_constructors(), exports);
 	__exportStar(require_guards(), exports);
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/index.js
-var require_dist = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+// node_modules/.pnpm/postcss-selector-parser@7.1.7/node_modules/postcss-selector-parser/dist/index.js
+var require_dist = /* @__PURE__ */ __commonJSMin(((exports, module, this$1) => {
+	var __createBinding = this$1 && this$1.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -6736,7 +6696,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+	var __setModuleDefault = this$1 && this$1.__setModuleDefault || (Object.create ? (function(o, v) {
 		Object.defineProperty(o, "default", {
 			enumerable: true,
 			value: v
@@ -6744,7 +6704,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}) : function(o, v) {
 		o["default"] = v;
 	});
-	var __importStar = exports && exports.__importStar || (function() {
+	var __importStar = this$1 && this$1.__importStar || (function() {
 		var ownKeys = function(o) {
 			ownKeys = Object.getOwnPropertyNames || function(o) {
 				var ar = [];
@@ -6763,7 +6723,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			return result;
 		};
 	})();
-	var processor_1 = (exports && exports.__importDefault || function(mod) {
+	var processor_1 = (this$1 && this$1.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	})(require_processor());
 	var selectors = __importStar(require_selectors());
@@ -6774,8 +6734,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	delete parser.__esModule;
 	module.exports = parser;
 }));
-//#endregion
-//#region packages/compiler-sfc/src/style/pluginScoped.ts
+// packages/compiler-sfc/src/style/pluginScoped.ts
 var import_dist = /* @__PURE__ */ __toESM(require_dist());
 const animationNameRE = /^(?:-\w+-)?animation-name$/;
 const animationRE = /^(?:-\w+-)?animation$/;
@@ -6982,8 +6941,7 @@ function extractAndWrapNodes(parentNode) {
 	}
 }
 scopedPlugin.postcss = true;
-//#endregion
-//#region node_modules/.pnpm/source-map@0.6.1/node_modules/source-map/lib/base64.js
+// node_modules/.pnpm/source-map@0.6.1/node_modules/source-map/lib/base64.js
 var require_base64 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var intToCharMap = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".split("");
 	/**
@@ -7016,8 +6974,7 @@ var require_base64 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return -1;
 	};
 }));
-//#endregion
-//#region node_modules/.pnpm/source-map@0.6.1/node_modules/source-map/lib/base64-vlq.js
+// node_modules/.pnpm/source-map@0.6.1/node_modules/source-map/lib/base64-vlq.js
 var require_base64_vlq = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var base64 = require_base64();
 	var VLQ_BASE_SHIFT = 5;
@@ -7031,7 +6988,7 @@ var require_base64_vlq = /* @__PURE__ */ __commonJSMin(((exports) => {
 	*   2 becomes 4 (100 binary), -2 becomes 5 (101 binary)
 	*/
 	function toVLQSigned(aValue) {
-		return aValue < 0 ? (-aValue << 1) + 1 : (aValue << 1) + 0;
+		return aValue < 0 ? (-aValue << 1) + 1 : aValue << 1;
 	}
 	/**
 	* Converts to a two-complement value from a value where the sign bit is
@@ -7081,8 +7038,7 @@ var require_base64_vlq = /* @__PURE__ */ __commonJSMin(((exports) => {
 		aOutParam.rest = aIndex;
 	};
 }));
-//#endregion
-//#region node_modules/.pnpm/source-map@0.6.1/node_modules/source-map/lib/util.js
+// node_modules/.pnpm/source-map@0.6.1/node_modules/source-map/lib/util.js
 var require_util = /* @__PURE__ */ __commonJSMin(((exports) => {
 	/**
 	* This is a helper function for getting values from parameter/options
@@ -7365,8 +7321,7 @@ var require_util = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}
 	exports.computeSourceURL = computeSourceURL;
 }));
-//#endregion
-//#region node_modules/.pnpm/source-map@0.6.1/node_modules/source-map/lib/array-set.js
+// node_modules/.pnpm/source-map@0.6.1/node_modules/source-map/lib/array-set.js
 var require_array_set = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var util = require_util();
 	var has = Object.prototype.hasOwnProperty;
@@ -7459,8 +7414,7 @@ var require_array_set = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.ArraySet = ArraySet;
 }));
-//#endregion
-//#region node_modules/.pnpm/source-map@0.6.1/node_modules/source-map/lib/mapping-list.js
+// node_modules/.pnpm/source-map@0.6.1/node_modules/source-map/lib/mapping-list.js
 var require_mapping_list = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var util = require_util();
 	/**
@@ -7528,8 +7482,7 @@ var require_mapping_list = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.MappingList = MappingList;
 }));
-//#endregion
-//#region node_modules/.pnpm/source-map@0.6.1/node_modules/source-map/lib/source-map-generator.js
+// node_modules/.pnpm/source-map@0.6.1/node_modules/source-map/lib/source-map-generator.js
 var require_source_map_generator = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var base64VLQ = require_base64_vlq();
 	var util = require_util();
@@ -7797,8 +7750,7 @@ var require_source_map_generator = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.SourceMapGenerator = SourceMapGenerator;
 }));
-//#endregion
-//#region node_modules/.pnpm/source-map@0.6.1/node_modules/source-map/lib/binary-search.js
+// node_modules/.pnpm/source-map@0.6.1/node_modules/source-map/lib/binary-search.js
 var require_binary_search = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.GREATEST_LOWER_BOUND = 1;
 	exports.LEAST_UPPER_BOUND = 2;
@@ -7858,8 +7810,7 @@ var require_binary_search = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return index;
 	};
 }));
-//#endregion
-//#region node_modules/.pnpm/source-map@0.6.1/node_modules/source-map/lib/quick-sort.js
+// node_modules/.pnpm/source-map@0.6.1/node_modules/source-map/lib/quick-sort.js
 var require_quick_sort = /* @__PURE__ */ __commonJSMin(((exports) => {
 	/**
 	* Swap the elements indexed by `x` and `y` in the array `ary`.
@@ -7927,8 +7878,7 @@ var require_quick_sort = /* @__PURE__ */ __commonJSMin(((exports) => {
 		doQuickSort(ary, comparator, 0, ary.length - 1);
 	};
 }));
-//#endregion
-//#region node_modules/.pnpm/source-map@0.6.1/node_modules/source-map/lib/source-map-consumer.js
+// node_modules/.pnpm/source-map@0.6.1/node_modules/source-map/lib/source-map-consumer.js
 var require_source_map_consumer = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var util = require_util();
 	var binarySearch = require_binary_search();
@@ -8154,8 +8104,8 @@ var require_source_map_consumer = /* @__PURE__ */ __commonJSMin(((exports) => {
 		var relativeSource = aSource;
 		if (this.sourceRoot != null) relativeSource = util.relative(this.sourceRoot, relativeSource);
 		if (this._sources.has(relativeSource)) return this._sources.indexOf(relativeSource);
-		var i;
-		for (i = 0; i < this._absoluteSources.length; ++i) if (this._absoluteSources[i] == aSource) return i;
+		var i = 0;
+		for (; i < this._absoluteSources.length; ++i) if (this._absoluteSources[i] == aSource) return i;
 		return -1;
 	};
 	/**
@@ -8308,7 +8258,7 @@ var require_source_map_consumer = /* @__PURE__ */ __commonJSMin(((exports) => {
 					continue;
 				}
 			}
-			mapping.lastGeneratedColumn = Infinity;
+			mapping.lastGeneratedColumn = 1e400;
 		}
 	};
 	/**
@@ -8676,8 +8626,7 @@ var require_source_map_consumer = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.IndexedSourceMapConsumer = IndexedSourceMapConsumer;
 }));
-//#endregion
-//#region node_modules/.pnpm/source-map@0.6.1/node_modules/source-map/lib/source-node.js
+// node_modules/.pnpm/source-map@0.6.1/node_modules/source-map/lib/source-node.js
 var require_source_node = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var SourceMapGenerator = require_source_map_generator().SourceMapGenerator;
 	var util = require_util();
@@ -8962,15 +8911,13 @@ var require_source_node = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.SourceNode = SourceNode;
 }));
-//#endregion
-//#region node_modules/.pnpm/source-map@0.6.1/node_modules/source-map/source-map.js
+// node_modules/.pnpm/source-map@0.6.1/node_modules/source-map/source-map.js
 var require_source_map = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.SourceMapGenerator = require_source_map_generator().SourceMapGenerator;
 	exports.SourceMapConsumer = require_source_map_consumer().SourceMapConsumer;
 	exports.SourceNode = require_source_node().SourceNode;
 }));
-//#endregion
-//#region packages/compiler-sfc/src/style/preprocessors.ts
+// packages/compiler-sfc/src/style/preprocessors.ts
 var import_merge_source_map = /* @__PURE__ */ __toESM((/* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var sourceMap = require_source_map();
 	var SourceMapConsumer = sourceMap.SourceMapConsumer;
@@ -9144,8 +9091,7 @@ const processors = {
 	styl,
 	stylus: styl
 };
-//#endregion
-//#region node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/fs.js
+// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/fs.js
 var require_fs = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.getFileSystem = getFileSystem;
@@ -9166,8 +9112,7 @@ var require_fs = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return fileSystem;
 	}
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/unquote.js
+// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/unquote.js
 var require_unquote = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.default = unquote;
@@ -9179,8 +9124,7 @@ var require_unquote = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return str;
 	}
 }));
-//#endregion
-//#region node_modules/.pnpm/icss-utils@5.1.0_postcss@8.5.32/node_modules/icss-utils/src/replaceValueSymbols.js
+// node_modules/.pnpm/icss-utils@5.1.0_postcss@8.5.32/node_modules/icss-utils/src/replaceValueSymbols.js
 var require_replaceValueSymbols = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const matchValueName = /[$]?[\w-]+/g;
 	const replaceValueSymbols = (value, replacements) => {
@@ -9196,8 +9140,7 @@ var require_replaceValueSymbols = /* @__PURE__ */ __commonJSMin(((exports, modul
 	};
 	module.exports = replaceValueSymbols;
 }));
-//#endregion
-//#region node_modules/.pnpm/icss-utils@5.1.0_postcss@8.5.32/node_modules/icss-utils/src/replaceSymbols.js
+// node_modules/.pnpm/icss-utils@5.1.0_postcss@8.5.32/node_modules/icss-utils/src/replaceSymbols.js
 var require_replaceSymbols = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const replaceValueSymbols = require_replaceValueSymbols();
 	const replaceSymbols = (css, replacements) => {
@@ -9209,8 +9152,7 @@ var require_replaceSymbols = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 	};
 	module.exports = replaceSymbols;
 }));
-//#endregion
-//#region node_modules/.pnpm/icss-utils@5.1.0_postcss@8.5.32/node_modules/icss-utils/src/extractICSS.js
+// node_modules/.pnpm/icss-utils@5.1.0_postcss@8.5.32/node_modules/icss-utils/src/extractICSS.js
 var require_extractICSS = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const importPattern = /^:import\(("[^"]*"|'[^']*'|[^"']+)\)$/;
 	const balancedQuotes = /^("[^"]*"|'[^']*'|[^"']+)$/;
@@ -9263,8 +9205,7 @@ var require_extractICSS = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	module.exports = extractICSS;
 }));
-//#endregion
-//#region node_modules/.pnpm/icss-utils@5.1.0_postcss@8.5.32/node_modules/icss-utils/src/createICSSRules.js
+// node_modules/.pnpm/icss-utils@5.1.0_postcss@8.5.32/node_modules/icss-utils/src/createICSSRules.js
 var require_createICSSRules = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const createImports = (imports, postcss, mode = "rule") => {
 		return Object.keys(imports).map((path) => {
@@ -9287,10 +9228,10 @@ var require_createICSSRules = /* @__PURE__ */ __commonJSMin(((exports, module) =
 			return rule;
 		});
 	};
-	const createExports = (exports$7, postcss, mode = "rule") => {
-		const declarations = Object.keys(exports$7).map((key) => postcss.decl({
+	const createExports = (exports, postcss, mode = "rule") => {
+		const declarations = Object.keys(exports).map((key) => postcss.decl({
 			prop: key,
-			value: exports$7[key],
+			value: exports[key],
 			raws: { before: "\n  " }
 		}));
 		if (declarations.length === 0) return [];
@@ -9304,11 +9245,10 @@ var require_createICSSRules = /* @__PURE__ */ __commonJSMin(((exports, module) =
 		rule.append(declarations);
 		return [rule];
 	};
-	const createICSSRules = (imports, exports$8, postcss, mode) => [...createImports(imports, postcss, mode), ...createExports(exports$8, postcss, mode)];
+	const createICSSRules = (imports, exports, postcss, mode) => [...createImports(imports, postcss, mode), ...createExports(exports, postcss, mode)];
 	module.exports = createICSSRules;
 }));
-//#endregion
-//#region node_modules/.pnpm/icss-utils@5.1.0_postcss@8.5.32/node_modules/icss-utils/src/index.js
+// node_modules/.pnpm/icss-utils@5.1.0_postcss@8.5.32/node_modules/icss-utils/src/index.js
 var require_src$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = {
 		replaceValueSymbols: require_replaceValueSymbols(),
@@ -9317,8 +9257,7 @@ var require_src$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		createICSSRules: require_createICSSRules()
 	};
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/Parser.js
+// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/Parser.js
 var require_Parser = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.default = void 0;
@@ -9372,10 +9311,10 @@ var require_Parser = /* @__PURE__ */ __commonJSMin(((exports) => {
 		async fetchImport(importNode, relativeTo, depNr) {
 			const file = importNode.selector.match(importRegexp)[1];
 			const depTrace = this.trace + String.fromCharCode(depNr);
-			const exports$6 = await this.pathFetcher(file, relativeTo, depTrace);
+			const exports = await this.pathFetcher(file, relativeTo, depTrace);
 			try {
 				importNode.each((decl) => {
-					if (decl.type == "decl") this.translations[decl.prop] = exports$6[decl.value];
+					if (decl.type == "decl") this.translations[decl.prop] = exports[decl.value];
 				});
 				importNode.remove();
 			} catch (err) {
@@ -9385,8 +9324,7 @@ var require_Parser = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.default = Parser;
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/saveJSON.js
+// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/saveJSON.js
 var require_saveJSON = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.default = saveJSON;
@@ -9398,8 +9336,7 @@ var require_saveJSON = /* @__PURE__ */ __commonJSMin(((exports) => {
 		});
 	}
 }));
-//#endregion
-//#region node_modules/.pnpm/lodash.camelcase@4.3.0/node_modules/lodash.camelcase/index.js
+// node_modules/.pnpm/lodash.camelcase@4.3.0/node_modules/lodash.camelcase/index.js
 var require_lodash_camelcase = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	/** `Object#toString` result references. */
 	var symbolTag = "[object Symbol]";
@@ -9842,7 +9779,7 @@ var require_lodash_camelcase = /* @__PURE__ */ __commonJSMin(((exports, module) 
 		if (typeof value == "string") return value;
 		if (isSymbol(value)) return symbolToString ? symbolToString.call(value) : "";
 		var result = value + "";
-		return result == "0" && 1 / value == -Infinity ? "-0" : result;
+		return result == "0" && 1 / value == -1e400 ? "-0" : result;
 	}
 	/**
 	* Casts `array` to a slice if it's needed.
@@ -10066,8 +10003,7 @@ var require_lodash_camelcase = /* @__PURE__ */ __commonJSMin(((exports, module) 
 	}
 	module.exports = camelCase;
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/localsConvention.js
+// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/localsConvention.js
 var require_localsConvention = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.makeLocalsConventionReducer = makeLocalsConventionReducer;
@@ -10104,12 +10040,11 @@ var require_localsConvention = /* @__PURE__ */ __commonJSMin(((exports) => {
 		};
 	}
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/FileSystemLoader.js
+// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/FileSystemLoader.js
 var require_FileSystemLoader = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.default = void 0;
-	var _postcss$1 = _interopRequireDefault(require("postcss"));
+	var _postcss = _interopRequireDefault(require("postcss"));
 	var _path = _interopRequireDefault(require("path"));
 	var _Parser = _interopRequireDefault(require_Parser());
 	var _fs = require_fs();
@@ -10124,7 +10059,7 @@ var require_FileSystemLoader = /* @__PURE__ */ __commonJSMin(((exports) => {
 			const parser = new _Parser.default(pathFetcher, trace);
 			const plugins = this.plugins.concat([parser.plugin()]);
 			return {
-				injectableSource: (await (0, _postcss$1.default)(plugins).process(sourceString, { from: sourcePath })).css,
+				injectableSource: (await (0, _postcss.default)(plugins).process(sourceString, { from: sourcePath })).css,
 				exportTokens: parser.exportTokens
 			};
 		}
@@ -10189,8 +10124,7 @@ var require_FileSystemLoader = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.default = FileSystemLoader;
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-modules-extract-imports@3.1.0_postcss@8.5.32/node_modules/postcss-modules-extract-imports/src/topologicalSort.js
+// node_modules/.pnpm/postcss-modules-extract-imports@3.1.0_postcss@8.5.32/node_modules/postcss-modules-extract-imports/src/topologicalSort.js
 var require_topologicalSort = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const PERMANENT_MARKER = 2;
 	const TEMPORARY_MARKER = 1;
@@ -10228,8 +10162,7 @@ var require_topologicalSort = /* @__PURE__ */ __commonJSMin(((exports, module) =
 	}
 	module.exports = topologicalSort;
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-modules-extract-imports@3.1.0_postcss@8.5.32/node_modules/postcss-modules-extract-imports/src/index.js
+// node_modules/.pnpm/postcss-modules-extract-imports@3.1.0_postcss@8.5.32/node_modules/postcss-modules-extract-imports/src/index.js
 var require_src$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const topologicalSort = require_topologicalSort();
 	const matchImports = /^(.+?)\s+from\s+(?:"([^"]+)"|'([^']+)'|(global))$/;
@@ -10359,8 +10292,7 @@ var require_src$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	module.exports.postcss = true;
 }));
-//#endregion
-//#region node_modules/.pnpm/loader-utils@3.3.1/node_modules/loader-utils/lib/hash/wasm-hash.js
+// node_modules/.pnpm/loader-utils@3.3.1/node_modules/loader-utils/lib/hash/wasm-hash.js
 var require_wasm_hash = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const MAX_SHORT_STRING = Math.floor(16368) & -4;
 	var WasmHash = class {
@@ -10371,10 +10303,10 @@ var require_wasm_hash = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		* @param {number} digestSize size of digest returned by wasm
 		*/
 		constructor(instance, instancesPool, chunkSize, digestSize) {
-			const exports$2 = instance.exports;
-			exports$2.init();
-			this.exports = exports$2;
-			this.mem = Buffer.from(exports$2.memory.buffer, 0, 65536);
+			const exports = instance.exports;
+			exports.init();
+			this.exports = exports;
+			this.mem = Buffer.from(exports.memory.buffer, 0, 65536);
 			this.buffered = 0;
 			this.instancesPool = instancesPool;
 			this.chunkSize = chunkSize;
@@ -10407,7 +10339,7 @@ var require_wasm_hash = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		* @returns {void}
 		*/
 		_updateWithShortString(data, encoding) {
-			const { exports: exports$3, buffered, mem, chunkSize } = this;
+			const { exports, buffered, mem, chunkSize } = this;
 			let endPos;
 			if (data.length < 70) {
 				if (!encoding || encoding === "utf-8" || encoding === "utf8") {
@@ -10435,7 +10367,7 @@ var require_wasm_hash = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			if (endPos < chunkSize) this.buffered = endPos;
 			else {
 				const l = endPos & ~(this.chunkSize - 1);
-				exports$3.update(l);
+				exports.update(l);
 				const newBuffered = endPos - l;
 				this.buffered = newBuffered;
 				if (newBuffered > 0) mem.copyWithin(0, l, endPos);
@@ -10446,7 +10378,7 @@ var require_wasm_hash = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		* @returns {void}
 		*/
 		_updateWithBuffer(data) {
-			const { exports: exports$4, buffered, mem } = this;
+			const { exports, buffered, mem } = this;
 			const length = data.length;
 			if (buffered + length < this.chunkSize) {
 				data.copy(mem, buffered, 0, length);
@@ -10456,18 +10388,18 @@ var require_wasm_hash = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 				if (l > 65536) {
 					let i = 65536 - buffered;
 					data.copy(mem, buffered, 0, i);
-					exports$4.update(65536);
+					exports.update(65536);
 					const stop = l - buffered - 65536;
 					while (i < stop) {
 						data.copy(mem, 0, i, i + 65536);
-						exports$4.update(65536);
+						exports.update(65536);
 						i += 65536;
 					}
 					data.copy(mem, 0, i, l - buffered);
-					exports$4.update(l - buffered - i);
+					exports.update(l - buffered - i);
 				} else {
 					data.copy(mem, buffered, 0, l - buffered);
-					exports$4.update(l);
+					exports.update(l);
 				}
 				const newBuffered = length + buffered - l;
 				this.buffered = newBuffered;
@@ -10475,8 +10407,8 @@ var require_wasm_hash = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			}
 		}
 		digest(type) {
-			const { exports: exports$5, buffered, mem, digestSize } = this;
-			exports$5.final(buffered);
+			const { exports, buffered, mem, digestSize } = this;
+			exports.final(buffered);
 			this.instancesPool.push(this);
 			const hex = mem.toString("latin1", 0, digestSize);
 			if (type === "hex") return hex;
@@ -10494,15 +10426,13 @@ var require_wasm_hash = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = create;
 	module.exports.MAX_SHORT_STRING = MAX_SHORT_STRING;
 }));
-//#endregion
-//#region node_modules/.pnpm/loader-utils@3.3.1/node_modules/loader-utils/lib/hash/xxhash64.js
+// node_modules/.pnpm/loader-utils@3.3.1/node_modules/loader-utils/lib/hash/xxhash64.js
 var require_xxhash64 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const create = require_wasm_hash();
 	const xxhash64 = new WebAssembly.Module(Buffer.from("AGFzbQEAAAABCAJgAX8AYAAAAwQDAQAABQMBAAEGGgV+AUIAC34BQgALfgFCAAt+AUIAC34BQgALByIEBGluaXQAAAZ1cGRhdGUAAQVmaW5hbAACBm1lbW9yeQIACrUIAzAAQtbrgu7q/Yn14AAkAELP1tO+0ser2UIkAUIAJAJC+erQ0OfJoeThACQDQgAkBAvUAQIBfwR+IABFBEAPCyMEIACtfCQEIwAhAiMBIQMjAiEEIwMhBQNAIAIgASkDAELP1tO+0ser2UJ+fEIfiUKHla+vmLbem55/fiECIAMgASkDCELP1tO+0ser2UJ+fEIfiUKHla+vmLbem55/fiEDIAQgASkDEELP1tO+0ser2UJ+fEIfiUKHla+vmLbem55/fiEEIAUgASkDGELP1tO+0ser2UJ+fEIfiUKHla+vmLbem55/fiEFIAAgAUEgaiIBSw0ACyACJAAgAyQBIAQkAiAFJAMLqwYCAX8EfiMEQgBSBH4jACICQgGJIwEiA0IHiXwjAiIEQgyJfCMDIgVCEol8IAJCz9bTvtLHq9lCfkIfiUKHla+vmLbem55/foVCh5Wvr5i23puef35CnaO16oOxjYr6AH0gA0LP1tO+0ser2UJ+Qh+JQoeVr6+Ytt6bnn9+hUKHla+vmLbem55/fkKdo7Xqg7GNivoAfSAEQs/W077Sx6vZQn5CH4lCh5Wvr5i23puef36FQoeVr6+Ytt6bnn9+Qp2jteqDsY2K+gB9IAVCz9bTvtLHq9lCfkIfiUKHla+vmLbem55/foVCh5Wvr5i23puef35CnaO16oOxjYr6AH0FQsXP2bLx5brqJwsjBCAArXx8IQIDQCABQQhqIABNBEAgAiABKQMAQs/W077Sx6vZQn5CH4lCh5Wvr5i23puef36FQhuJQoeVr6+Ytt6bnn9+Qp2jteqDsY2K+gB9IQIgAUEIaiEBDAELCyABQQRqIABNBEACfyACIAE1AgBCh5Wvr5i23puef36FQheJQs/W077Sx6vZQn5C+fPd8Zn2masWfCECIAFBBGoLIQELA0AgACABRwRAIAIgATEAAELFz9my8eW66id+hUILiUKHla+vmLbem55/fiECIAFBAWohAQwBCwtBACACIAJCIYiFQs/W077Sx6vZQn4iAiACQh2IhUL5893xmfaZqxZ+IgIgAkIgiIUiAkIgiCIDQv//A4NCIIYgA0KAgPz/D4NCEIiEIgNC/4GAgPAfg0IQhiADQoD+g4CA4D+DQgiIhCIDQo+AvIDwgcAHg0IIhiADQvCBwIeAnoD4AINCBIiEIgNChoyYsODAgYMGfEIEiEKBgoSIkKDAgAGDQid+IANCsODAgYOGjJgwhHw3AwBBCCACQv////8PgyICQv//A4NCIIYgAkKAgPz/D4NCEIiEIgJC/4GAgPAfg0IQhiACQoD+g4CA4D+DQgiIhCICQo+AvIDwgcAHg0IIhiACQvCBwIeAnoD4AINCBIiEIgJChoyYsODAgYMGfEIEiEKBgoSIkKDAgAGDQid+IAJCsODAgYOGjJgwhHw3AwAL", "base64"));
 	module.exports = create.bind(null, xxhash64, [], 32, 16);
 }));
-//#endregion
-//#region node_modules/.pnpm/loader-utils@3.3.1/node_modules/loader-utils/lib/hash/BatchedHash.js
+// node_modules/.pnpm/loader-utils@3.3.1/node_modules/loader-utils/lib/hash/BatchedHash.js
 var require_BatchedHash = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const MAX_SHORT_STRING = require_wasm_hash().MAX_SHORT_STRING;
 	var BatchedHash = class {
@@ -10546,15 +10476,13 @@ var require_BatchedHash = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	module.exports = BatchedHash;
 }));
-//#endregion
-//#region node_modules/.pnpm/loader-utils@3.3.1/node_modules/loader-utils/lib/hash/md4.js
+// node_modules/.pnpm/loader-utils@3.3.1/node_modules/loader-utils/lib/hash/md4.js
 var require_md4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const create = require_wasm_hash();
 	const md4 = new WebAssembly.Module(Buffer.from("AGFzbQEAAAABCAJgAX8AYAAAAwUEAQAAAAUDAQABBhoFfwFBAAt/AUEAC38BQQALfwFBAAt/AUEACwciBARpbml0AAAGdXBkYXRlAAIFZmluYWwAAwZtZW1vcnkCAAqFEAQmAEGBxpS6BiQBQYnXtv5+JAJB/rnrxXkkA0H2qMmBASQEQQAkAAvMCgEYfyMBIQojAiEGIwMhByMEIQgDQCAAIAVLBEAgBSgCCCINIAcgBiAFKAIEIgsgCCAHIAUoAgAiDCAKIAggBiAHIAhzcXNqakEDdyIDIAYgB3Nxc2pqQQd3IgEgAyAGc3FzampBC3chAiAFKAIUIg8gASACIAUoAhAiCSADIAEgBSgCDCIOIAYgAyACIAEgA3Nxc2pqQRN3IgQgASACc3FzampBA3ciAyACIARzcXNqakEHdyEBIAUoAiAiEiADIAEgBSgCHCIRIAQgAyAFKAIYIhAgAiAEIAEgAyAEc3FzampBC3ciAiABIANzcXNqakETdyIEIAEgAnNxc2pqQQN3IQMgBSgCLCIVIAQgAyAFKAIoIhQgAiAEIAUoAiQiEyABIAIgAyACIARzcXNqakEHdyIBIAMgBHNxc2pqQQt3IgIgASADc3FzampBE3chBCAPIBAgCSAVIBQgEyAFKAI4IhYgAiAEIAUoAjQiFyABIAIgBSgCMCIYIAMgASAEIAEgAnNxc2pqQQN3IgEgAiAEc3FzampBB3ciAiABIARzcXNqakELdyIDIAkgAiAMIAEgBSgCPCIJIAQgASADIAEgAnNxc2pqQRN3IgEgAiADcnEgAiADcXJqakGZ84nUBWpBA3ciAiABIANycSABIANxcmpqQZnzidQFakEFdyIEIAEgAnJxIAEgAnFyaiASakGZ84nUBWpBCXciAyAPIAQgCyACIBggASADIAIgBHJxIAIgBHFyampBmfOJ1AVqQQ13IgEgAyAEcnEgAyAEcXJqakGZ84nUBWpBA3ciAiABIANycSABIANxcmpqQZnzidQFakEFdyIEIAEgAnJxIAEgAnFyampBmfOJ1AVqQQl3IgMgECAEIAIgFyABIAMgAiAEcnEgAiAEcXJqakGZ84nUBWpBDXciASADIARycSADIARxcmogDWpBmfOJ1AVqQQN3IgIgASADcnEgASADcXJqakGZ84nUBWpBBXciBCABIAJycSABIAJxcmpqQZnzidQFakEJdyIDIBEgBCAOIAIgFiABIAMgAiAEcnEgAiAEcXJqakGZ84nUBWpBDXciASADIARycSADIARxcmpqQZnzidQFakEDdyICIAEgA3JxIAEgA3FyampBmfOJ1AVqQQV3IgQgASACcnEgASACcXJqakGZ84nUBWpBCXciAyAMIAIgAyAJIAEgAyACIARycSACIARxcmpqQZnzidQFakENdyIBcyAEc2pqQaHX5/YGakEDdyICIAQgASACcyADc2ogEmpBodfn9gZqQQl3IgRzIAFzampBodfn9gZqQQt3IgMgAiADIBggASADIARzIAJzampBodfn9gZqQQ93IgFzIARzaiANakGh1+f2BmpBA3ciAiAUIAQgASACcyADc2pqQaHX5/YGakEJdyIEcyABc2pqQaHX5/YGakELdyIDIAsgAiADIBYgASADIARzIAJzampBodfn9gZqQQ93IgFzIARzampBodfn9gZqQQN3IgIgEyAEIAEgAnMgA3NqakGh1+f2BmpBCXciBHMgAXNqakGh1+f2BmpBC3chAyAKIA4gAiADIBcgASADIARzIAJzampBodfn9gZqQQ93IgFzIARzampBodfn9gZqQQN3IgJqIQogBiAJIAEgESADIAIgFSAEIAEgAnMgA3NqakGh1+f2BmpBCXciBHMgAXNqakGh1+f2BmpBC3ciAyAEcyACc2pqQaHX5/YGakEPd2ohBiADIAdqIQcgBCAIaiEIIAVBQGshBQwBCwsgCiQBIAYkAiAHJAMgCCQECw0AIAAQASMAIABqJAAL/wQCA38BfiMAIABqrUIDhiEEIABByABqQUBxIgJBCGshAyAAIgFBAWohACABQYABOgAAA0AgACACSUEAIABBB3EbBEAgAEEAOgAAIABBAWohAAwBCwsDQCAAIAJJBEAgAEIANwMAIABBCGohAAwBCwsgAyAENwMAIAIQAUEAIwGtIgRC//8DgyAEQoCA/P8Pg0IQhoQiBEL/gYCA8B+DIARCgP6DgIDgP4NCCIaEIgRCj4C8gPCBwAeDQgiGIARC8IHAh4CegPgAg0IEiIQiBEKGjJiw4MCBgwZ8QgSIQoGChIiQoMCAAYNCJ34gBEKw4MCBg4aMmDCEfDcDAEEIIwKtIgRC//8DgyAEQoCA/P8Pg0IQhoQiBEL/gYCA8B+DIARCgP6DgIDgP4NCCIaEIgRCj4C8gPCBwAeDQgiGIARC8IHAh4CegPgAg0IEiIQiBEKGjJiw4MCBgwZ8QgSIQoGChIiQoMCAAYNCJ34gBEKw4MCBg4aMmDCEfDcDAEEQIwOtIgRC//8DgyAEQoCA/P8Pg0IQhoQiBEL/gYCA8B+DIARCgP6DgIDgP4NCCIaEIgRCj4C8gPCBwAeDQgiGIARC8IHAh4CegPgAg0IEiIQiBEKGjJiw4MCBgwZ8QgSIQoGChIiQoMCAAYNCJ34gBEKw4MCBg4aMmDCEfDcDAEEYIwStIgRC//8DgyAEQoCA/P8Pg0IQhoQiBEL/gYCA8B+DIARCgP6DgIDgP4NCCIaEIgRCj4C8gPCBwAeDQgiGIARC8IHAh4CegPgAg0IEiIQiBEKGjJiw4MCBgwZ8QgSIQoGChIiQoMCAAYNCJ34gBEKw4MCBg4aMmDCEfDcDAAs=", "base64"));
 	module.exports = create.bind(null, md4, [], 64, 32);
 }));
-//#endregion
-//#region node_modules/.pnpm/loader-utils@3.3.1/node_modules/loader-utils/lib/hash/BulkUpdateDecorator.js
+// node_modules/.pnpm/loader-utils@3.3.1/node_modules/loader-utils/lib/hash/BulkUpdateDecorator.js
 var require_BulkUpdateDecorator = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const BULK_SIZE = 2e3;
 	const digestCaches = {};
@@ -10622,8 +10550,7 @@ var require_BulkUpdateDecorator = /* @__PURE__ */ __commonJSMin(((exports, modul
 	};
 	module.exports = BulkUpdateDecorator;
 }));
-//#endregion
-//#region node_modules/.pnpm/loader-utils@3.3.1/node_modules/loader-utils/lib/getHashDigest.js
+// node_modules/.pnpm/loader-utils@3.3.1/node_modules/loader-utils/lib/getHashDigest.js
 var require_getHashDigest = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const baseEncodeTables = {
 		26: "abcdefghijklmnopqrstuvwxyz",
@@ -10700,10 +10627,9 @@ var require_getHashDigest = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	}
 	module.exports = getHashDigest;
 }));
-//#endregion
-//#region node_modules/.pnpm/loader-utils@3.3.1/node_modules/loader-utils/lib/interpolateName.js
+// node_modules/.pnpm/loader-utils@3.3.1/node_modules/loader-utils/lib/interpolateName.js
 var require_interpolateName = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const path$4 = require("path");
+	const path = require("path");
 	const getHashDigest = require_getHashDigest();
 	function interpolateName(loaderContext, name, options = {}) {
 		let filename;
@@ -10719,19 +10645,19 @@ var require_interpolateName = /* @__PURE__ */ __commonJSMin(((exports, module) =
 		let folder = "";
 		let query = "";
 		if (loaderContext.resourcePath) {
-			const parsed = path$4.parse(loaderContext.resourcePath);
+			const parsed = path.parse(loaderContext.resourcePath);
 			let resourcePath = loaderContext.resourcePath;
 			if (parsed.ext) ext = parsed.ext.substr(1);
 			if (parsed.dir) {
 				basename = parsed.name;
-				resourcePath = parsed.dir + path$4.sep;
+				resourcePath = parsed.dir + path.sep;
 			}
 			if (typeof context !== "undefined") {
-				directory = path$4.relative(context, resourcePath + "_").replace(/\\/g, "/").replace(/\.\.(\/)?/g, "_$1");
+				directory = path.relative(context, resourcePath + "_").replace(/\\/g, "/").replace(/\.\.(\/)?/g, "_$1");
 				directory = directory.substr(0, directory.length - 1);
 			} else directory = resourcePath.replace(/\\/g, "/").replace(/\.\.(\/)?/g, "_$1");
 			if (directory.length <= 1) directory = "";
-			else folder = path$4.basename(directory);
+			else folder = path.basename(directory);
 		}
 		if (loaderContext.resourceQuery && loaderContext.resourceQuery.length > 1) {
 			query = loaderContext.resourceQuery;
@@ -10752,11 +10678,10 @@ var require_interpolateName = /* @__PURE__ */ __commonJSMin(((exports, module) =
 	}
 	module.exports = interpolateName;
 }));
-//#endregion
-//#region node_modules/.pnpm/generic-names@4.0.0/node_modules/generic-names/index.js
+// node_modules/.pnpm/generic-names@4.0.0/node_modules/generic-names/index.js
 var require_generic_names = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var interpolateName = require_interpolateName();
-	var path$3 = require("path");
+	var path = require("path");
 	/**
 	* @param  {string} pattern
 	* @param  {object} options
@@ -10776,14 +10701,13 @@ var require_generic_names = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 		return function generate(localName, filepath) {
 			var name = pattern.replace(/\[local\]/gi, localName);
 			return interpolateName({ resourcePath: filepath }, name, {
-				content: hashPrefix + path$3.relative(context, filepath).replace(/\\/g, "/") + "\0" + localName,
+				content: hashPrefix + path.relative(context, filepath).replace(/\\/g, "/") + "\0" + localName,
 				context
 			}).replace(/* @__PURE__ */ new RegExp("[^a-zA-Z0-9\\-_\xA0-￿]", "g"), "-").replace(/^((-?[0-9])|--)/, "_$1");
 		};
 	};
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-value-parser@4.2.0/node_modules/postcss-value-parser/lib/parse.js
+// node_modules/.pnpm/postcss-value-parser@4.2.0/node_modules/postcss-value-parser/lib/parse.js
 var require_parse = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var openParentheses = "(".charCodeAt(0);
 	var closeParentheses = ")".charCodeAt(0);
@@ -11013,12 +10937,11 @@ var require_parse = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return stack[0].nodes;
 	};
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-value-parser@4.2.0/node_modules/postcss-value-parser/lib/walk.js
+// node_modules/.pnpm/postcss-value-parser@4.2.0/node_modules/postcss-value-parser/lib/walk.js
 var require_walk = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = function walk(nodes, cb, bubble) {
-		var i, max, node, result;
-		for (i = 0, max = nodes.length; i < max; i += 1) {
+		var i = 0, max = nodes.length, node, result;
+		for (; i < max; i += 1) {
 			node = nodes[i];
 			if (!bubble) result = cb(node, i, nodes);
 			if (result !== false && node.type === "function" && Array.isArray(node.nodes)) walk(node.nodes, cb, bubble);
@@ -11026,8 +10949,7 @@ var require_walk = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		}
 	};
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-value-parser@4.2.0/node_modules/postcss-value-parser/lib/stringify.js
+// node_modules/.pnpm/postcss-value-parser@4.2.0/node_modules/postcss-value-parser/lib/stringify.js
 var require_stringify = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function stringifyNode(node, custom) {
 		var type = node.type;
@@ -11059,8 +10981,7 @@ var require_stringify = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}
 	module.exports = stringify;
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-value-parser@4.2.0/node_modules/postcss-value-parser/lib/unit.js
+// node_modules/.pnpm/postcss-value-parser@4.2.0/node_modules/postcss-value-parser/lib/unit.js
 var require_unit = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var minus = "-".charCodeAt(0);
 	var plus = "+".charCodeAt(0);
@@ -11126,8 +11047,7 @@ var require_unit = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		};
 	};
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-value-parser@4.2.0/node_modules/postcss-value-parser/lib/index.js
+// node_modules/.pnpm/postcss-value-parser@4.2.0/node_modules/postcss-value-parser/lib/index.js
 var require_lib = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var parse = require_parse();
 	var walk = require_walk();
@@ -11151,8 +11071,7 @@ var require_lib = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	ValueParser.stringify = stringify;
 	module.exports = ValueParser;
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-modules-local-by-default@4.2.0_postcss@8.5.32/node_modules/postcss-modules-local-by-default/src/index.js
+// node_modules/.pnpm/postcss-modules-local-by-default@4.2.0_postcss@8.5.32/node_modules/postcss-modules-local-by-default/src/index.js
 var require_src$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const selectorParser = require_dist();
 	const valueParser = require_lib();
@@ -11403,12 +11322,12 @@ var require_src$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		$linear: 1,
 		"$step-end": 1,
 		"$step-start": 1,
-		$none: Infinity,
-		$initial: Infinity,
-		$inherit: Infinity,
-		$unset: Infinity,
-		$revert: Infinity,
-		"$revert-layer": Infinity
+		$none: 1e400,
+		$initial: 1e400,
+		$inherit: 1e400,
+		$unset: 1e400,
+		$revert: 1e400,
+		"$revert-layer": 1e400
 	};
 	function localizeDeclaration(declaration, context) {
 		if (/animation(-name)?$/i.test(declaration.prop)) {
@@ -11548,8 +11467,7 @@ var require_src$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	module.exports.postcss = true;
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-modules-scope@3.2.1_postcss@8.5.32/node_modules/postcss-modules-scope/src/index.js
+// node_modules/.pnpm/postcss-modules-scope@3.2.1_postcss@8.5.32/node_modules/postcss-modules-scope/src/index.js
 var require_src$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const selectorParser = require_dist();
 	const hasOwnProperty = Object.prototype.hasOwnProperty;
@@ -11585,12 +11503,12 @@ var require_src$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return {
 			postcssPlugin: "postcss-modules-scope",
 			Once(root, { rule }) {
-				const exports$1 = Object.create(null);
+				const exports = Object.create(null);
 				function exportScopedName(name, rawName, node) {
 					const scopedName = generateScopedName(rawName ? rawName : name, root.source.input.from, root.source.input.css, node);
 					const { key, value } = generateExportEntry(rawName ? rawName : name, scopedName, root.source.input.from, root.source.input.css, node);
-					exports$1[key] = exports$1[key] || [];
-					if (exports$1[key].indexOf(value) < 0) exports$1[key].push(value);
+					exports[key] = exports[key] || [];
+					if (exports[key].indexOf(value) < 0) exports[key].push(value);
 					return scopedName;
 				}
 				function localizeNode(node) {
@@ -11625,7 +11543,7 @@ var require_src$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 							node.each((item) => traverseNode(item));
 							break;
 						case "id":
-						case "class": if (exportGlobals) exports$1[node.value] = [node.value];
+						case "class": if (exportGlobals) exports[node.value] = [node.value];
 					}
 					return node;
 				}
@@ -11644,14 +11562,14 @@ var require_src$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 							value.trim().split(/\s+/).forEach((className) => {
 								const global = /^global\(([^)]+)\)$/.exec(className);
 								if (global) localNames.forEach((exportedName) => {
-									exports$1[exportedName].push(global[1]);
+									exports[exportedName].push(global[1]);
 								});
 								else if (hasOwnProperty.call(importedNames, className)) localNames.forEach((exportedName) => {
-									exports$1[exportedName].push(className);
+									exports[exportedName].push(className);
 								});
-								else if (hasOwnProperty.call(exports$1, className)) localNames.forEach((exportedName) => {
-									exports$1[className].forEach((item) => {
-										exports$1[exportedName].push(item);
+								else if (hasOwnProperty.call(exports, className)) localNames.forEach((exportedName) => {
+									exports[className].forEach((item) => {
+										exports[exportedName].push(item);
 									});
 								});
 								else throw decl.error(`referenced class name "${className}" in ${decl.prop} not found`);
@@ -11669,8 +11587,7 @@ var require_src$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 								if (localMatch) {
 									const input = localMatch.input;
 									const matchPattern = localMatch[0];
-									const matchVal = localMatch[1];
-									const newVal = exportScopedName(matchVal);
+									const newVal = exportScopedName(localMatch[1]);
 									result = input.replace(matchPattern, newVal);
 								} else return token;
 								return result;
@@ -11691,12 +11608,12 @@ var require_src$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 						return `(${traverseNode(selectorParser().astSync(selector)).toString()})`;
 					}).join(" to ");
 				});
-				const exportedNames = Object.keys(exports$1);
+				const exportedNames = Object.keys(exports);
 				if (exportedNames.length > 0) {
 					const exportRule = rule({ selector: ":export" });
 					exportedNames.forEach((exportedName) => exportRule.append({
 						prop: exportedName,
-						value: exports$1[exportedName].join(" "),
+						value: exports[exportedName].join(" "),
 						raws: { before: "\n  " }
 					}));
 					root.append(exportRule);
@@ -11716,8 +11633,7 @@ var require_src$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	module.exports = plugin;
 }));
-//#endregion
-//#region node_modules/.pnpm/string-hash@1.1.3/node_modules/string-hash/index.js
+// node_modules/.pnpm/string-hash@1.1.3/node_modules/string-hash/index.js
 var require_string_hash = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function hash(str) {
 		var hash = 5381, i = str.length;
@@ -11726,8 +11642,7 @@ var require_string_hash = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}
 	module.exports = hash;
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-modules-values@4.0.0_postcss@8.5.32/node_modules/postcss-modules-values/src/index.js
+// node_modules/.pnpm/postcss-modules-values@4.0.0_postcss@8.5.32/node_modules/postcss-modules-values/src/index.js
 var require_src = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const ICSSUtils = require_src$4();
 	const matchImports = /^(.+?|\([\s\S]+?\))\s+from\s+("[^"]*"|'[^']*'|[\w-]+)$/;
@@ -11813,8 +11728,7 @@ var require_src = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	module.exports.postcss = true;
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/scoping.js
+// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/scoping.js
 var require_scoping = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.behaviours = void 0;
@@ -11875,8 +11789,7 @@ var require_scoping = /* @__PURE__ */ __commonJSMin(((exports) => {
 		});
 	}
 }));
-//#endregion
-//#region node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/pluginFactory.js
+// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/pluginFactory.js
 var require_pluginFactory = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.makePlugin = makePlugin;
@@ -11949,8 +11862,7 @@ var require_pluginFactory = /* @__PURE__ */ __commonJSMin(((exports) => {
 		};
 	}
 }));
-//#endregion
-//#region packages/compiler-sfc/src/compileStyle.ts
+// packages/compiler-sfc/src/compileStyle.ts
 var import_build = /* @__PURE__ */ __toESM((/* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var _fs = require("fs");
 	var _fs2 = require_fs();
@@ -12058,8 +11970,7 @@ function preprocess(options, preprocessor) {
 		...options.preprocessOptions
 	}, options.preprocessCustomRequire);
 }
-//#endregion
-//#region packages/compiler-sfc/src/script/utils.ts
+// packages/compiler-sfc/src/script/utils.ts
 const UNKNOWN_TYPE = "Unknown";
 function resolveObjectKey(node, computed) {
 	switch (node.type) {
@@ -12121,11 +12032,10 @@ function getEscapedPropName(key) {
 }
 const isJS = (...langs) => langs.some((lang) => lang === "js" || lang === "jsx");
 const isTS = (...langs) => langs.some((lang) => lang === "ts" || lang === "tsx" || lang === "uts");
-//#endregion
-//#region packages/compiler-sfc/src/script/analyzeScriptBindings.ts
+// packages/compiler-sfc/src/script/analyzeScriptBindings.ts
 /**
 * Analyze bindings in normal `<script>`
-* Note that `compileScriptSetup` already analyzes bindings as part of its
+* Note that `compileScript` already analyzes bindings as part of its
 * compilation process so this should only be used on single `<script>` SFCs.
 */
 function analyzeScriptBindings(ast) {
@@ -12166,8 +12076,7 @@ function getObjectOrArrayExpressionKeys(value) {
 	if (value.type === "ObjectExpression") return getObjectExpressionKeys(value);
 	return [];
 }
-//#endregion
-//#region packages/compiler-sfc/src/script/context.ts
+// packages/compiler-sfc/src/script/context.ts
 var ScriptCompileContext = class {
 	helper(key) {
 		this.helperImports.add(key);
@@ -12247,8 +12156,7 @@ function resolveParserPlugins(lang, userPlugins, dts = false) {
 	if (userPlugins) plugins.push(...userPlugins);
 	return plugins;
 }
-//#endregion
-//#region packages/compiler-sfc/src/rewriteDefault.ts
+// packages/compiler-sfc/src/rewriteDefault.ts
 function rewriteDefault(input, as, parserPlugins) {
 	const ast = (0, _babel_parser.parse)(input, {
 		sourceType: "module",
@@ -12314,8 +12222,7 @@ function specifierEnd(s, end, nodeEnd) {
 	} else if (s.slice(end, end + 1) === "}") break;
 	return hasCommas ? end : oldEnd;
 }
-//#endregion
-//#region packages/compiler-sfc/src/script/normalScript.ts
+// packages/compiler-sfc/src/script/normalScript.ts
 const normalScriptDefaultVar = `__default__`;
 function processNormalScript(ctx, scopeId) {
 	const script = ctx.descriptor.script;
@@ -12327,7 +12234,7 @@ function processNormalScript(ctx, scopeId) {
 		const { cssVars } = ctx.descriptor;
 		const { genDefaultAs, isProd } = ctx.options;
 		if (cssVars.length || genDefaultAs) {
-			const defaultVar = genDefaultAs || normalScriptDefaultVar;
+			const defaultVar = genDefaultAs || "__default__";
 			const s = new magic_string.default(content);
 			rewriteDefaultAST(scriptAst.body, s, defaultVar);
 			content = s.toString();
@@ -12345,8 +12252,7 @@ function processNormalScript(ctx, scopeId) {
 		return script;
 	}
 }
-//#endregion
-//#region node_modules/.pnpm/balanced-match@4.0.4/node_modules/balanced-match/dist/esm/index.js
+// node_modules/.pnpm/balanced-match@4.0.4/node_modules/balanced-match/dist/esm/index.js
 const balanced = (a, b, str) => {
 	const ma = a instanceof RegExp ? maybeMatch(a, str) : a;
 	const mb = b instanceof RegExp ? maybeMatch(b, str) : b;
@@ -12393,8 +12299,7 @@ const range = (a, b, str) => {
 	}
 	return result;
 };
-//#endregion
-//#region node_modules/.pnpm/brace-expansion@5.0.12/node_modules/brace-expansion/dist/esm/index.js
+// node_modules/.pnpm/brace-expansion@5.0.12/node_modules/brace-expansion/dist/esm/index.js
 const escSlash = "\0SLASH" + Math.random() + "\0";
 const escOpen = "\0OPEN" + Math.random() + "\0";
 const escClose = "\0CLOSE" + Math.random() + "\0";
@@ -12594,8 +12499,7 @@ function expand_(str, max, maxLength, maxDepth, depth, maxRewrites, isTop) {
 	}
 	return acc;
 }
-//#endregion
-//#region node_modules/.pnpm/@isaacs+nonrecursive-glob-match@1.1.0/node_modules/@isaacs/nonrecursive-glob-match/dist/esm/numeric-range.js
+// node_modules/.pnpm/@isaacs+nonrecursive-glob-match@1.1.0/node_modules/@isaacs/nonrecursive-glob-match/dist/esm/numeric-range.js
 const digit = (a, b) => a === b ? {
 	t: "lit",
 	ch: String(a)
@@ -12659,8 +12563,7 @@ const numericRange = (loStr, hiStr) => {
 	if (hi >= 0) out.push(...nonneg(Math.max(lo, 0), hi, width));
 	return out;
 };
-//#endregion
-//#region node_modules/.pnpm/@isaacs+nonrecursive-glob-match@1.1.0/node_modules/@isaacs/nonrecursive-glob-match/dist/esm/parse-class.js
+// node_modules/.pnpm/@isaacs+nonrecursive-glob-match@1.1.0/node_modules/@isaacs/nonrecursive-glob-match/dist/esm/parse-class.js
 const posixClasses = {
 	"[:alnum:]": ["\\p{L}\\p{Nl}\\p{Nd}"],
 	"[:alpha:]": ["\\p{L}\\p{Nl}"],
@@ -12753,8 +12656,7 @@ const parseClass = (glob, position, nocase = false, form) => {
 	const comb = "^" + (ranges.length && negs.length ? "(" + sranges + "|" + snegs + ")" : ranges.length ? sranges : snegs);
 	return [new RegExp(comb, nocase ? "iu" : "u"), endPos - pos];
 };
-//#endregion
-//#region node_modules/.pnpm/@isaacs+nonrecursive-glob-match@1.1.0/node_modules/@isaacs/nonrecursive-glob-match/dist/esm/index.js
+// node_modules/.pnpm/@isaacs+nonrecursive-glob-match@1.1.0/node_modules/@isaacs/nonrecursive-glob-match/dist/esm/index.js
 const MATCH = {
 	t: "match",
 	id: 0
@@ -13202,13 +13104,13 @@ const lengths = (items) => {
 	return [min, max];
 };
 const itemLengths = (it) => {
-	if (it.t === "star") return [0, Infinity];
+	if (it.t === "star") return [0, 1e400];
 	if (it.t !== "ext") return [1, 1];
-	if (it.type === "!") return [0, Infinity];
+	if (it.type === "!") return [0, 1e400];
 	const alts = it.alts.map(lengths);
 	const min = Math.min(...alts.map((a) => a[0]));
 	const max = Math.max(...alts.map((a) => a[1]));
-	const loop = max === 0 ? 0 : Infinity;
+	const loop = max === 0 ? 0 : 1e400;
 	return it.type === "@" ? [min, max] : it.type === "?" ? [0, max] : it.type === "*" ? [0, loop] : [min, loop];
 };
 const hasAffix = (lits, chars, start) => {
@@ -13234,7 +13136,7 @@ var Matcher = class {
 	#linear;
 	#wild = false;
 	#min = 0;
-	#max = Infinity;
+	#max = 1e400;
 	#prefix = [];
 	#suffix = [];
 	#prefixStr;
@@ -13363,15 +13265,13 @@ var Matcher = class {
 		return show(this.#start);
 	}
 };
-//#endregion
-//#region node_modules/.pnpm/minimatch@11.0.9/node_modules/minimatch/dist/esm/assert-valid-pattern.js
+// node_modules/.pnpm/minimatch@11.0.10/node_modules/minimatch/dist/esm/assert-valid-pattern.js
 const MAX_PATTERN_LENGTH = 65536;
 const assertValidPattern = (pattern) => {
 	if (typeof pattern !== "string") throw new TypeError("invalid pattern");
 	if (pattern.length > MAX_PATTERN_LENGTH) throw new TypeError("pattern is too long");
 };
-//#endregion
-//#region node_modules/.pnpm/minimatch@11.0.9/node_modules/minimatch/dist/esm/escape.js
+// node_modules/.pnpm/minimatch@11.0.10/node_modules/minimatch/dist/esm/escape.js
 /**
 * Escape all magic characters in a glob pattern.
 *
@@ -13395,8 +13295,7 @@ const escape = (s, { windowsPathsNoEscape = false, magicalBraces = false } = {})
 	if (c === "!") return (windowsPathsNoEscape ? "@(!)" : "\\!") + e.slice(1);
 	return e;
 };
-//#endregion
-//#region node_modules/.pnpm/minimatch@11.0.9/node_modules/minimatch/dist/esm/unescape.js
+// node_modules/.pnpm/minimatch@11.0.10/node_modules/minimatch/dist/esm/unescape.js
 /**
 * Un-escape a string that has been escaped with {@link escape}.
 *
@@ -13424,8 +13323,7 @@ const unescape = (s, { windowsPathsNoEscape = false, magicalBraces = true } = {}
 	if (magicalBraces) return windowsPathsNoEscape ? s.replace(/\[([^/\\])\]/g, "$1") : s.replace(/((?!\\).|^)\[([^/\\])\]/g, "$1$2").replace(/\\([^/])/g, "$1");
 	return windowsPathsNoEscape ? s.replace(/\[([^/\\{}])\]/g, "$1") : s.replace(/((?!\\).|^)\[([^/\\{}])\]/g, "$1$2").replace(/\\([^/{}])/g, "$1");
 };
-//#endregion
-//#region node_modules/.pnpm/minimatch@11.0.9/node_modules/minimatch/dist/esm/index.js
+// node_modules/.pnpm/minimatch@11.0.10/node_modules/minimatch/dist/esm/index.js
 const DEFAULT_BRACE_EXPAND_MAX = 1e5;
 const DEFAULT_GLOB_STAR_RECURSION_MAX = 200;
 const AWE_KEY = "allowWindowsEscape";
@@ -13507,12 +13405,14 @@ const optionsKey = (o) => {
 	return wpe ? n + 12 : n;
 };
 const copyOptions = (o) => {
-	const copy = {};
+	const copy = Object.create(null);
 	for (const k in o) copy[k] = o[k];
 	return copy;
 };
+const noOptions = {};
 const cachedMinimatch = (pattern, options) => {
-	const key = options ? optionsKey(options) : 0;
+	options ||= noOptions;
+	const key = optionsKey(options);
 	let mm = cache.get(key)?.get(pattern);
 	if (mm) return mm;
 	mm = oldCache.get(key)?.get(pattern) ?? new Minimatch(pattern, copyOptions(options));
@@ -13531,7 +13431,6 @@ const cachedMinimatch = (pattern, options) => {
 	cacheTotalWeight += weight;
 	return mm;
 };
-/* c8 ignore start */
 const defaultPlatform = typeof process === "object" && process ? process.env?.__MINIMATCH_TESTING_PLATFORM__ || process.platform : "posix";
 const path$1 = {
 	win32: { sep: "\\" },
@@ -14347,16 +14246,13 @@ var Minimatch = class {
 		for (fi = fileIndex, pi = patternIndex, fl = Math.min(fileEnd, file.length), pl = pattern.length; fi < fl && pi < pl; fi++, pi++) {
 			let p = pattern[pi];
 			let f = file[fi];
-			/* c8 ignore start */
 			if (p === false || p === GLOBSTAR) return false;
-			/* c8 ignore stop */
 			if (!portionMatch(p, f)) return false;
 		}
 		if (fi === fl && pi === pl) return true;
 		else if (fi === fl) return partial;
 		else if (pi === pl) return fi === fl - 1 && file[fi] === "";
 		else throw new Error("wtf?");
-		/* c8 ignore stop */
 	}
 	braceExpand() {
 		return braceExpand(this.pattern, this.options);
@@ -14449,12 +14345,10 @@ var Minimatch = class {
 		return minimatch.defaults(def).Minimatch;
 	}
 };
-/* c8 ignore stop */
 minimatch.Minimatch = Minimatch;
 minimatch.escape = escape;
 minimatch.unescape = unescape;
-//#endregion
-//#region packages/compiler-sfc/src/script/resolveType.ts
+// packages/compiler-sfc/src/script/resolveType.ts
 var TypeScope = class {
 	constructor(filename, source, offset = 0, imports = Object.create(null), types = Object.create(null), declares = Object.create(null)) {
 		this.filename = filename;
@@ -14790,7 +14684,8 @@ function resolveTypeReference(ctx, node, scope, name, onlyExported = false) {
 		recordScopeDep(ctx, node._resolvedReference._ownerScope);
 		return node._resolvedReference;
 	}
-	const resolved = innerResolveTypeReference(ctx, scope || ctxToScope(ctx), name || getReferenceName(node), node, onlyExported);
+	let resolved = innerResolveTypeReference(ctx, scope || ctxToScope(ctx), name || getReferenceName(node), node, onlyExported);
+	if (resolved && resolved._reExport) resolved = resolveTypeFromImport(ctx, node, resolved._reExport, resolved._ownerScope);
 	if (canCache) Object.defineProperty(node, "_resolvedReference", {
 		value: resolved,
 		writable: true,
@@ -15036,8 +14931,8 @@ function parseFile(filename, content, fs, parserPlugins) {
 	if (ext === ".vue") {
 		const { descriptor: { script, scriptSetup } } = parse(content);
 		if (!script && !scriptSetup) return [];
-		const scriptOffset = script ? script.loc.start.offset : Infinity;
-		const scriptSetupOffset = scriptSetup ? scriptSetup.loc.start.offset : Infinity;
+		const scriptOffset = script ? script.loc.start.offset : 1e400;
+		const scriptSetupOffset = scriptSetup ? scriptSetup.loc.start.offset : 1e400;
 		const firstBlock = scriptOffset < scriptSetupOffset ? script : scriptSetup;
 		const secondBlock = scriptOffset < scriptSetupOffset ? scriptSetup : script;
 		let scriptContent = " ".repeat(Math.min(scriptOffset, scriptSetupOffset)) + firstBlock.content;
@@ -15116,7 +15011,8 @@ function recordTypes(ctx, body, scope, asGlobal = false) {
 							type: "Identifier",
 							name: local
 						},
-						_ownerScope: scope
+						_ownerScope: scope,
+						_reExport: exported
 					};
 				} else if (types[local]) exportedTypes[exported] = types[local];
 			}
@@ -15496,8 +15392,7 @@ function resolveUnionType(ctx, node, scope) {
 	else types = [node];
 	return types;
 }
-//#endregion
-//#region packages/compiler-sfc/src/script/defineModel.ts
+// packages/compiler-sfc/src/script/defineModel.ts
 const DEFINE_MODEL = "defineModel";
 function processDefineModel(ctx, node, declId) {
 	if (!isCallOf(node, "defineModel")) return false;
@@ -15566,7 +15461,7 @@ function genModelProps(ctx) {
 				} else runtimeTypes = ["null"];
 			}
 			if (!isProd) codegenOptions = `type: ${toRuntimeTypeString(runtimeTypes)}` + (skipCheck ? ", skipCheck: true" : "");
-			else if (hasBoolean || runtimeOptions && hasFunction) codegenOptions = `type: ${toRuntimeTypeString(runtimeTypes)}`;
+			else if (hasBoolean || runtimeOptions && hasFunction || ctx.isCE) codegenOptions = `type: ${toRuntimeTypeString(runtimeTypes)}`;
 		}
 		let decl;
 		if (codegenOptions && runtimeOptions) decl = ctx.isTS ? `{ ${codegenOptions}, ...${runtimeOptions} }` : `Object.assign({ ${codegenOptions} }, ${runtimeOptions})`;
@@ -15579,8 +15474,7 @@ function genModelProps(ctx) {
 	}
 	return `{${modelPropsDecl}\n  }`;
 }
-//#endregion
-//#region packages/compiler-sfc/src/script/defineProps.ts
+// packages/compiler-sfc/src/script/defineProps.ts
 const DEFINE_PROPS = "defineProps";
 const WITH_DEFAULTS = "withDefaults";
 function processDefineProps(ctx, node, declId, isWithDefaults = false) {
@@ -15724,9 +15618,10 @@ function genDestructuredDefaultValue(ctx, key, inferredType) {
 			const valueType = inferValueType(unwrapped);
 			if (valueType && !inferredType.includes(valueType)) ctx.error(`Default value of prop "${key}" does not match declared type.`, unwrapped);
 		}
-		const needSkipFactory = !inferredType && ((0, _vue_compiler_dom.isFunctionType)(unwrapped) || unwrapped.type === "Identifier");
+		const isFunctionOnly = !!inferredType && inferredType.length === 1 && inferredType[0] === "Function";
+		const needSkipFactory = (!inferredType || !isFunctionOnly && inferredType.includes("Function")) && ((0, _vue_compiler_dom.isFunctionType)(unwrapped) || unwrapped.type === "Identifier");
 		return {
-			valueString: !needSkipFactory && !isLiteralNode(unwrapped) && !inferredType?.includes("Function") ? `() => (${value})` : value,
+			valueString: !needSkipFactory && !isLiteralNode(unwrapped) && !isFunctionOnly ? `() => (${value})` : value,
 			needSkipFactory
 		};
 	}
@@ -15742,8 +15637,7 @@ function inferValueType(node) {
 		case "ArrowFunctionExpression": return "Function";
 	}
 }
-//#endregion
-//#region packages/compiler-sfc/src/script/definePropsDestructure.ts
+// packages/compiler-sfc/src/script/definePropsDestructure.ts
 function processPropsDestructure(ctx, declId) {
 	if (ctx.options.propsDestructure === "error") ctx.error(`Props destructure is explicitly prohibited via config.`, declId);
 	else if (ctx.options.propsDestructure === false) return;
@@ -15853,10 +15747,15 @@ function transformDestructuredProps(ctx, vueImportAliases) {
 			parent && parentStack.push(parent);
 			if (parent && parent.type.startsWith("TS") && !_vue_compiler_dom.TS_NODE_TYPES.includes(parent.type)) return this.skip();
 			if (modelOptionNodes.has(node)) currentModelOption = node;
+			if (parent && parent.type === "ClassExpression" && parent.id && (node === parent.superClass || node === parent.body)) {
+				pushScope();
+				registerLocalBinding(parent.id);
+			}
 			checkUsage(node, "watch", vueImportAliases.watch);
 			checkUsage(node, "toRef", vueImportAliases.toRef);
 			if ((0, _vue_compiler_dom.isFunctionType)(node)) {
 				pushScope(true);
+				if (node.type === "FunctionExpression" && node.id) registerLocalBinding(node.id);
 				(0, _vue_compiler_dom.walkFunctionParams)(node, registerLocalBinding);
 				if (node.body.type === "BlockStatement") {
 					walkFunctionScopeVarDeclarations(node.body);
@@ -15899,6 +15798,7 @@ function transformDestructuredProps(ctx, vueImportAliases) {
 			if ((0, _vue_compiler_dom.isFunctionType)(node) || node.type === "StaticBlock") popScope(true);
 			else if (node.type === "BlockStatement" && !(0, _vue_compiler_dom.isFunctionType)(parent)) popScope();
 			else if (node.type === "CatchClause" || node.type === "SwitchStatement" || node.type === "ForOfStatement" || node.type === "ForInStatement" || node.type === "ForStatement") popScope();
+			if (parent && parent.type === "ClassExpression" && parent.id && (node === parent.superClass || node === parent.body)) popScope();
 			if (parent && parent.type === "SwitchStatement" && node === parent.discriminant) {
 				pushScope();
 				for (const switchCase of parent.cases) walkScope(switchCase);
@@ -15906,8 +15806,7 @@ function transformDestructuredProps(ctx, vueImportAliases) {
 		}
 	});
 }
-//#endregion
-//#region packages/compiler-sfc/src/script/defineEmits.ts
+// packages/compiler-sfc/src/script/defineEmits.ts
 const DEFINE_EMITS = "defineEmits";
 function processDefineEmits(ctx, node, declId) {
 	if (!isCallOf(node, "defineEmits")) return false;
@@ -15961,8 +15860,7 @@ function extractEventNames(ctx, eventName, emits) {
 		}
 	}
 }
-//#endregion
-//#region packages/compiler-sfc/src/script/defineExpose.ts
+// packages/compiler-sfc/src/script/defineExpose.ts
 const DEFINE_EXPOSE = "defineExpose";
 function processDefineExpose(ctx, node) {
 	if (isCallOf(node, "defineExpose")) {
@@ -15972,8 +15870,7 @@ function processDefineExpose(ctx, node) {
 	}
 	return false;
 }
-//#endregion
-//#region packages/compiler-sfc/src/script/defineSlots.ts
+// packages/compiler-sfc/src/script/defineSlots.ts
 const DEFINE_SLOTS = "defineSlots";
 function processDefineSlots(ctx, node, declId) {
 	if (!isCallOf(node, "defineSlots")) return false;
@@ -15983,8 +15880,7 @@ function processDefineSlots(ctx, node, declId) {
 	if (declId) ctx.s.overwrite(ctx.startOffset + node.start, ctx.startOffset + node.end, `${ctx.helper("useSlots")}()`);
 	return true;
 }
-//#endregion
-//#region packages/compiler-sfc/src/script/defineOptions.ts
+// packages/compiler-sfc/src/script/defineOptions.ts
 const DEFINE_OPTIONS = "defineOptions";
 function processDefineOptions(ctx, node) {
 	if (!isCallOf(node, "defineOptions")) return false;
@@ -16030,8 +15926,7 @@ function resolveUniStyleIsolation(node, value) {
 	}
 	return value;
 }
-//#endregion
-//#region packages/compiler-sfc/src/script/topLevelAwait.ts
+// packages/compiler-sfc/src/script/topLevelAwait.ts
 /**
 * Support context-persistence between top-level await expressions:
 *
@@ -16073,8 +15968,7 @@ function processAwait(ctx, node, needSemi, isStatement) {
 	ctx.s.overwrite(node.start + startOffset, argumentStart + startOffset, `${needSemi ? `;` : ``}(\n  ([__temp,__restore] = ${ctx.helper(`withAsyncContext`)}(${containsNestedAwait ? `async ` : ``}() => `);
 	ctx.s.appendLeft(node.end + startOffset, `)),\n  ${isStatement ? `` : `__temp = `}await __temp,\n  __restore()${isStatement ? `` : `,\n  __temp`}\n)`);
 }
-//#endregion
-//#region packages/compiler-sfc/src/script/uniElement.ts
+// packages/compiler-sfc/src/script/uniElement.ts
 function processUniElement(ctx) {
 	const { descriptor, options } = ctx;
 	const template = descriptor.template;
@@ -16099,8 +15993,7 @@ function readOption(node, name) {
 	}
 	return value;
 }
-//#endregion
-//#region packages/compiler-sfc/src/compileScript.ts
+// packages/compiler-sfc/src/compileScript.ts
 const MACROS = [
 	DEFINE_PROPS,
 	DEFINE_EMITS,
@@ -16490,7 +16383,7 @@ function compileScript(sfc, options) {
 		if (helpers && (helpers.has(_vue_compiler_dom.UNREF) || helpers.has("unref"))) ctx.helperImports.delete("unref");
 		returned = vapor && !ssr && hasAwait ? `return () => {${code}}` : code;
 		if (cssModuleBindings.length) returned = `{\n${cssModuleBindings.join("\n")}\n${returned}\n}`;
-	} else returned = `() => {}`;
+	} else returned = vapor && !ssr ? `return []` : `() => {}`;
 	if (vapor && !ssr && options.componentType === "page") ctx.s.appendRight(endOffset, `\n;${ctx.helper("initUniPageHooks")}()\n`);
 	if (!inlineMode && true) ctx.s.appendRight(endOffset, `\nconst __returned__ = ${returned}\nObject.defineProperty(__returned__, '__isScriptSetup', { enumerable: false, value: true })\nreturn __returned__\n}\n\n`);
 	else ctx.s.appendRight(endOffset, `\n${vapor && !ssr && inlineMode && !(!sfc.template && ctx.hasDefaultExportRender) ? `` : `return `}${returned}\n}\n\n`);
@@ -16661,9 +16554,8 @@ function mergeSourceMaps(scriptMap, templateMap, templateLineOffset) {
 	generator._file = scriptMap.file;
 	return generator.toJSON();
 }
-//#endregion
-//#region packages/compiler-sfc/src/index.ts
-const version = "3.6.0-rc.17";
+// packages/compiler-sfc/src/index.ts
+const version = "3.6.0-rc.18";
 const parseCache = parseCache$1;
 const errorMessages = {
 	..._vue_compiler_dom.errorMessages,
@@ -16676,7 +16568,6 @@ const walk = estree_walker.walk;
 * ignoring the option instead of breaking.
 */
 const shouldTransformRef = () => false;
-//#endregion
 exports.MagicString = magic_string.default;
 exports.babelParse = _babel_parser.parse;
 exports.compileScript = compileScript;

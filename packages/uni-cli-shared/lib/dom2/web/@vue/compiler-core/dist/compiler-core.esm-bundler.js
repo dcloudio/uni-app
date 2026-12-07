@@ -1,10 +1,10 @@
 /**
-  * @vue/compiler-core v3.6.0-rc.17
+  * @vue/compiler-core v3.6.0-rc.18
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
 import { EMPTY_OBJ, NO, NOOP, PatchFlagNames, camelize, capitalize, extend, generateCodeFrame, getModifierPropName, isArray, isBuiltInDirective, isObject, isOn, isReservedProp, isString, isSymbol, makeMap, slotFlagsText, toHandlerKey } from "@vue/shared";
-//#region packages/compiler-core/src/runtimeHelpers.ts
+// packages/compiler-core/src/runtimeHelpers.ts
 const FRAGMENT = Symbol(!!(process.env.NODE_ENV !== "production") ? `Fragment` : ``);
 const TELEPORT = Symbol(!!(process.env.NODE_ENV !== "production") ? `Teleport` : ``);
 const SUSPENSE = Symbol(!!(process.env.NODE_ENV !== "production") ? `Suspense` : ``);
@@ -97,8 +97,7 @@ function registerRuntimeHelpers(helpers) {
 		helperNameMap[s] = helpers[s];
 	});
 }
-//#endregion
-//#region packages/compiler-core/src/ast.ts
+// packages/compiler-core/src/ast.ts
 const NodeTypes = {
 	"ROOT": 0,
 	"0": "ROOT",
@@ -374,8 +373,7 @@ function convertToBlock(node, { helper, removeHelper, inSSR }) {
 		helper(getVNodeBlockHelper(inSSR, node.isComponent));
 	}
 }
-//#endregion
-//#region packages/compiler-core/src/tokenizer.ts
+// packages/compiler-core/src/tokenizer.ts
 const defaultDelimitersOpen = new Uint8Array([123, 123]);
 const defaultDelimitersClose = new Uint8Array([125, 125]);
 /**
@@ -494,6 +492,7 @@ var Tokenizer = class {
 		this.index = 0;
 		this.baseState = 1;
 		this.inRCDATA = false;
+		this.inVPre = false;
 		this.currentSequence = void 0;
 		this.newlines.length = 0;
 		this.delimiterOpen = defaultDelimitersOpen;
@@ -1084,8 +1083,7 @@ var Tokenizer = class {
 	}
 	emitCodePoint(cp, consumed) {}
 };
-//#endregion
-//#region packages/compiler-core/src/compat/compatConfig.ts
+// packages/compiler-core/src/compat/compatConfig.ts
 const CompilerDeprecationTypes = {
 	"COMPILER_IS_ON_ELEMENT": "COMPILER_IS_ON_ELEMENT",
 	"COMPILER_V_BIND_SYNC": "COMPILER_V_BIND_SYNC",
@@ -1151,8 +1149,7 @@ function warnDeprecation(key, context, loc, ...args) {
 	if (loc) err.loc = loc;
 	context.onWarn(err);
 }
-//#endregion
-//#region packages/compiler-core/src/errors.ts
+// packages/compiler-core/src/errors.ts
 function defaultOnError(error) {
 	throw error;
 }
@@ -1335,8 +1332,7 @@ const errorMessages = {
 	[51]: `"scopeId" option is only supported in module mode.`,
 	[54]: ``
 };
-//#endregion
-//#region packages/compiler-core/src/babelUtils.ts
+// packages/compiler-core/src/babelUtils.ts
 /**
 * Return value indicates whether the AST walked can be a constant
 */
@@ -1470,8 +1466,7 @@ function isConstantNode(node, bindings) {
 	}
 	return false;
 }
-//#endregion
-//#region packages/compiler-core/src/utils.ts
+// packages/compiler-core/src/utils.ts
 const isStaticExp = (p) => p.type === 4 && p.isStatic;
 function isCoreComponent(tag) {
 	switch (tag) {
@@ -1756,8 +1751,7 @@ function isWhitespaceText(node) {
 function isCommentOrWhitespace(node) {
 	return node.type === 3 || isWhitespaceText(node);
 }
-//#endregion
-//#region packages/compiler-core/src/parser.ts
+// packages/compiler-core/src/parser.ts
 const defaultParserOptions = {
 	parseMode: "base",
 	ns: 0,
@@ -2266,6 +2260,9 @@ function reset() {
 	currentAttrValue = "";
 	currentAttrStartIndex = -1;
 	currentAttrEndIndex = -1;
+	inPre = 0;
+	inVPre = false;
+	currentVPreBoundary = null;
 	stack.length = 0;
 }
 function baseParse(input, options) {
@@ -2293,8 +2290,7 @@ function baseParse(input, options) {
 	currentRoot = null;
 	return root;
 }
-//#endregion
-//#region packages/compiler-core/src/transforms/cacheStatic.ts
+// packages/compiler-core/src/transforms/cacheStatic.ts
 function cacheStatic(root, context) {
 	walk(root, void 0, context, !!getSingleElementRoot(root));
 }
@@ -2490,8 +2486,7 @@ function getNodeProps(node) {
 	const codegenNode = node.codegenNode;
 	if (codegenNode.type === 13) return codegenNode.props;
 }
-//#endregion
-//#region packages/compiler-core/src/transform.ts
+// packages/compiler-core/src/transform.ts
 function getSelfName(filename) {
 	const nameMatch = filename.replace(/\?.*$/, "").match(/([^/\\]+)\.\w+$/);
 	return nameMatch ? capitalize(camelize(nameMatch[1])) : null;
@@ -2706,8 +2701,7 @@ function createStructuralDirectiveTransform(name, fn) {
 		}
 	};
 }
-//#endregion
-//#region packages/compiler-core/src/codegen.ts
+// packages/compiler-core/src/codegen.ts
 const PURE_ANNOTATION = `/*@__PURE__*/`;
 const aliasHelper = (s) => `${helperNameMap[s]}: _${helperNameMap[s]}`;
 const NewlineType = {
@@ -3148,8 +3142,7 @@ function genCacheExpression(node, context) {
 	push(`)`);
 	if (needArraySpread) push(`)]`);
 }
-//#endregion
-//#region packages/compiler-core/src/validateExpression.ts
+// packages/compiler-core/src/validateExpression.ts
 const prohibitedKeywordRE = new RegExp("\\b" + "arguments,await,break,case,catch,class,const,continue,debugger,default,delete,do,else,export,extends,finally,for,function,if,import,let,new,return,super,switch,throw,try,var,void,while,with,yield".split(",").join("\\b|\\b") + "\\b");
 const stripStringRE = /'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*\$\{|\}(?:[^`\\]|\\.)*`|`(?:[^`\\]|\\.)*`/g;
 /**
@@ -3169,8 +3162,7 @@ function validateBrowserExpression(node, context, asParams = false, asRawStateme
 		context.onError(createCompilerError(46, node.loc, void 0, message));
 	}
 }
-//#endregion
-//#region packages/compiler-core/src/transforms/transformExpression.ts
+// packages/compiler-core/src/transforms/transformExpression.ts
 const isLiteralWhitelisted = /*@__PURE__*/ makeMap("true,false,null,this");
 const transformExpression = (node, context) => {
 	if (node.type === 5) node.content = processExpression(node.content, context);
@@ -3196,8 +3188,7 @@ function stringifyExpression(exp) {
 	else if (exp.type === 4) return exp.content;
 	else return exp.children.map(stringifyExpression).join("");
 }
-//#endregion
-//#region packages/compiler-core/src/transforms/vIf.ts
+// packages/compiler-core/src/transforms/vIf.ts
 const transformIf = createStructuralDirectiveTransform(/^(?:if|else|else-if)$/, (node, dir, context) => {
 	return processIf(node, dir, context, (ifNode, branch, isRoot) => {
 		const siblings = context.parent.children;
@@ -3320,8 +3311,7 @@ function getParentCondition(node) {
 		else return node;
 	} else if (node.type === 20) node = node.value;
 }
-//#endregion
-//#region packages/compiler-core/src/transforms/vFor.ts
+// packages/compiler-core/src/transforms/vFor.ts
 const transformFor = createStructuralDirectiveTransform("for", (node, dir, context) => {
 	const { helper, removeHelper } = context;
 	return processFor(node, dir, context, (forNode) => {
@@ -3456,8 +3446,7 @@ function createParamsList(args) {
 	while (i--) if (args[i]) break;
 	return args.slice(0, i + 1).map((arg, i) => arg || createSimpleExpression(`_`.repeat(i + 1), false));
 }
-//#endregion
-//#region packages/compiler-core/src/transforms/vSlot.ts
+// packages/compiler-core/src/transforms/vSlot.ts
 const defaultFallback = createSimpleExpression(`undefined`, false);
 const trackSlotScopes = (node, context) => {
 	if (node.type === 1 && (node.tagType === 1 || node.tagType === 3)) {
@@ -3604,8 +3593,7 @@ function hasForwardedSlots(children) {
 	}
 	return false;
 }
-//#endregion
-//#region packages/compiler-core/src/transforms/transformElement.ts
+// packages/compiler-core/src/transforms/transformElement.ts
 const directiveImportMap = /* @__PURE__ */ new WeakMap();
 const transformElement = (node, context) => {
 	return function postTransformElement() {
@@ -3622,15 +3610,15 @@ const transformElement = (node, context) => {
 		let dynamicPropNames;
 		let vnodeDirectives;
 		let needsPatch = false;
-		let isBlockRequired = false;
-		let shouldUseBlock = isDynamicComponent || vnodeTag === TELEPORT || vnodeTag === SUSPENSE || !isComponent && (tag === "svg" || tag === "foreignObject" || tag === "math");
+		let isBlockRequired = !isComponent && (tag === "svg" || tag === "foreignObject" || tag === "math");
+		let shouldUseBlock = isDynamicComponent || vnodeTag === TELEPORT || vnodeTag === SUSPENSE || isBlockRequired;
 		if (props.length > 0) {
 			const propsBuildResult = buildProps(node, context, void 0, isComponent, isDynamicComponent);
 			vnodeProps = propsBuildResult.props;
 			patchFlag = propsBuildResult.patchFlag;
 			dynamicPropNames = propsBuildResult.dynamicPropNames;
 			needsPatch = propsBuildResult.needsPatch;
-			isBlockRequired = propsBuildResult.isBlockRequired;
+			if (propsBuildResult.isBlockRequired) isBlockRequired = true;
 			const directives = propsBuildResult.directives;
 			vnodeDirectives = directives && directives.length ? createArrayExpression(directives.map((dir) => buildDirectiveArgs(dir, context))) : void 0;
 			if (propsBuildResult.shouldUseBlock) shouldUseBlock = true;
@@ -3915,8 +3903,7 @@ function stringifyDynamicPropNames(props) {
 function isComponentTag(tag) {
 	return tag === "component" || tag === "Component";
 }
-//#endregion
-//#region packages/compiler-core/src/transforms/transformSlotOutlet.ts
+// packages/compiler-core/src/transforms/transformSlotOutlet.ts
 const transformSlotOutlet = (node, context) => {
 	if (isSlotOutlet(node)) {
 		const { children, loc } = node;
@@ -3974,8 +3961,7 @@ function processSlotOutlet(node, context) {
 		slotProps
 	};
 }
-//#endregion
-//#region packages/compiler-core/src/transforms/vOn.ts
+// packages/compiler-core/src/transforms/vOn.ts
 const transformOn = (dir, node, context, augmentor) => {
 	const { loc, modifiers, arg } = dir;
 	if (!dir.exp && !modifiers.length) context.onError(createCompilerError(35, loc));
@@ -4016,8 +4002,7 @@ const transformOn = (dir, node, context, augmentor) => {
 	ret.props.forEach((p) => p.key.isHandlerKey = true);
 	return ret;
 };
-//#endregion
-//#region packages/compiler-core/src/transforms/vBind.ts
+// packages/compiler-core/src/transforms/vBind.ts
 const transformBind = (dir, _node, context) => {
 	const { modifiers, loc } = dir;
 	const arg = dir.arg;
@@ -4051,8 +4036,7 @@ const injectPrefix = (arg, prefix) => {
 		arg.children.push(`)`);
 	}
 };
-//#endregion
-//#region packages/compiler-core/src/transforms/transformText.ts
+// packages/compiler-core/src/transforms/transformText.ts
 const transformText = (node, context) => {
 	if (node.type === 0 || node.type === 1 || node.type === 11 || node.type === 10) return () => {
 		const children = node.children;
@@ -4093,8 +4077,7 @@ const transformText = (node, context) => {
 		}
 	};
 };
-//#endregion
-//#region packages/compiler-core/src/transforms/vOnce.ts
+// packages/compiler-core/src/transforms/vOnce.ts
 const seen$1 = /* @__PURE__ */ new WeakSet();
 const transformOnce = (node, context) => {
 	if (node.type === 1 && findDir(node, "once", true)) {
@@ -4109,8 +4092,7 @@ const transformOnce = (node, context) => {
 		};
 	}
 };
-//#endregion
-//#region packages/compiler-core/src/transforms/vModel.ts
+// packages/compiler-core/src/transforms/vModel.ts
 const transformModel = (dir, node, context) => {
 	const { exp, arg } = dir;
 	if (!exp) {
@@ -4151,8 +4133,7 @@ const transformModel = (dir, node, context) => {
 function createTransformProps(props = []) {
 	return { props };
 }
-//#endregion
-//#region packages/compiler-core/src/compat/transformFilter.ts
+// packages/compiler-core/src/compat/transformFilter.ts
 const validDivisionCharRE = /[\w).+\-_$\]]/;
 const transformFilter = (node, context) => {
 	if (!isCompatEnabled("COMPILER_FILTERS", context)) return;
@@ -4263,8 +4244,7 @@ function wrapFilter(exp, filter, context) {
 		return `${toValidAssetId(name, "filter")}(${exp}${args !== ")" ? "," + args : args}`;
 	}
 }
-//#endregion
-//#region packages/compiler-core/src/transforms/vMemo.ts
+// packages/compiler-core/src/transforms/vMemo.ts
 const seen = /* @__PURE__ */ new WeakSet();
 const transformMemo = (node, context) => {
 	if (node.type === 1) {
@@ -4286,8 +4266,7 @@ const transformMemo = (node, context) => {
 		};
 	}
 };
-//#endregion
-//#region packages/compiler-core/src/transforms/transformVBindShorthand.ts
+// packages/compiler-core/src/transforms/transformVBindShorthand.ts
 const transformVBindShorthand = (node, context) => {
 	if (node.type === 1) {
 		for (const prop of node.props) if (prop.type === 7 && prop.name === "bind" && (!prop.exp || prop.exp.type === 4 && !prop.exp.content.trim()) && prop.arg) {
@@ -4302,8 +4281,7 @@ const transformVBindShorthand = (node, context) => {
 		}
 	}
 };
-//#endregion
-//#region packages/compiler-core/src/compile.ts
+// packages/compiler-core/src/compile.ts
 function getBaseTransformPreset(prefixIdentifiers) {
 	return [[
 		transformVBindShorthand,
@@ -4341,8 +4319,7 @@ function baseCompile(source, options = {}) {
 	}));
 	return generate(ast, resolvedOptions);
 }
-//#endregion
-//#region packages/compiler-core/src/options.ts
+// packages/compiler-core/src/options.ts
 const BindingTypes = {
 	"DATA": "data",
 	"PROPS": "props",
@@ -4355,8 +4332,6 @@ const BindingTypes = {
 	"OPTIONS": "options",
 	"LITERAL_CONST": "literal-const"
 };
-//#endregion
-//#region packages/compiler-core/src/transforms/noopDirectiveTransform.ts
+// packages/compiler-core/src/transforms/noopDirectiveTransform.ts
 const noopDirectiveTransform = () => ({ props: [] });
-//#endregion
 export { BASE_TRANSITION, BindingTypes, CAMELIZE, CAPITALIZE, CREATE_BLOCK, CREATE_COMMENT, CREATE_ELEMENT_BLOCK, CREATE_ELEMENT_VNODE, CREATE_SLOTS, CREATE_STATIC, CREATE_TEXT, CREATE_VNODE, CompilerDeprecationTypes, ConstantTypes, ElementTypes, ErrorCodes, FRAGMENT, GUARD_REACTIVE_PROPS, IS_MEMO_SAME, IS_REF, KEEP_ALIVE, MERGE_PROPS, MemberExpLexState, NORMALIZE_CLASS, NORMALIZE_PROPS, NORMALIZE_STYLE, NewlineType, NodeTypes, OPEN_BLOCK, POP_SCOPE_ID, PUSH_SCOPE_ID, RENDER_LIST, RENDER_SLOT, RESOLVE_COMPONENT, RESOLVE_DIRECTIVE, RESOLVE_DYNAMIC_COMPONENT, RESOLVE_FILTER, SET_BLOCK_TRACKING, SUSPENSE, TELEPORT, TO_DISPLAY_STRING, TO_HANDLERS, TO_HANDLER_KEY, TS_NODE_TYPES, UNREF, WITH_CTX, WITH_DIRECTIVES, WITH_MEMO, advancePositionWithClone, advancePositionWithMutation, assert, baseCompile, baseParse, buildDirectiveArgs, buildProps, buildSlots, checkCompatEnabled, convertToBlock, createArrayExpression, createAssignmentExpression, createBlockStatement, createCacheExpression, createCallExpression, createCompilerError, createCompoundExpression, createConditionalExpression, createForLoopParams, createFunctionExpression, createIfStatement, createInterpolation, createObjectExpression, createObjectProperty, createReturnStatement, createRoot, createSequenceExpression, createSimpleExpression, createStructuralDirectiveTransform, createTemplateLiteral, createTransformContext, createVNodeCall, defaultOnError, defaultOnWarn, errorMessages, extractIdentifiers, filterNonCommentChildren, findDir, findProp, forAliasRE, generate, generateCodeFrame, getBaseTransformPreset, getConstantType, getMemoedVNodeCall, getSelfName, getVNodeBlockHelper, getVNodeHelper, hasDynamicKeyVBind, hasScopeRef, hasSingleChild, helperNameMap, injectProp, isAllWhitespace, isCommentOrWhitespace, isConstantNode, isCoreComponent, isFnExpression, isFnExpressionBrowser, isFnExpressionNode, isFunctionType, isInDestructureAssignment, isInNewExpression, isLiteralWhitelisted, isMemberExpression, isMemberExpressionBrowser, isMemberExpressionNode, isReferencedIdentifier, isSimpleIdentifier, isSingleIfBlock, isSlotOutlet, isStaticArgOf, isStaticExp, isStaticNode, isStaticProperty, isStaticPropertyKey, isTemplateNode, isText, isVPre, isVSlot, isWhitespaceText, locStub, noopDirectiveTransform, processExpression, processFor, processIf, processSlotOutlet, registerRuntimeHelpers, resolveComponentType, stringifyExpression, toValidAssetId, trackSlotScopes, trackVForSlotScopes, transform, transformBind, transformElement, transformExpression, transformModel, transformOn, transformVBindShorthand, traverseNode, unwrapTSNode, validFirstIdentCharRE, walkBlockDeclarations, walkFunctionParams, walkIdentifiers, warnDeprecation };

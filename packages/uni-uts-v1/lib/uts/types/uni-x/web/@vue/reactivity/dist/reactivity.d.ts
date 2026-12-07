@@ -1,5 +1,4 @@
 import { IfAny } from "@vue/shared";
-//#region temp/packages/reactivity/src/constants.d.ts
 export declare enum TrackOpTypes {
   GET = "get",
   HAS = "has",
@@ -19,8 +18,6 @@ export declare enum ReactiveFlags {
   RAW = "__v_raw",
   IS_REF = "__v_isRef"
 }
-//#endregion
-//#region temp/packages/reactivity/src/effectScope.d.ts
 export declare class EffectScope implements ReactiveNode {
   deps: Link | undefined;
   depsTail: Link | undefined;
@@ -62,8 +59,6 @@ export declare function setCurrentScope(scope?: EffectScope): EffectScope | unde
  * @see {@link https://vuejs.org/api/reactivity-advanced.html#onscopedispose}
  */
 export declare function onScopeDispose(fn: () => void, failSilently?: boolean): void;
-//#endregion
-//#region temp/packages/reactivity/src/system.d.ts
 interface ReactiveNode {
   deps?: Link;
   depsTail?: Link;
@@ -89,8 +84,6 @@ declare const enum ReactiveFlags$1 {
   Dirty = 16,
   Pending = 32
 }
-//#endregion
-//#region temp/packages/reactivity/src/effect.d.ts
 export type EffectScheduler = (...args: any[]) => any;
 export type DebuggerEvent = {
   effect: ReactiveNode;
@@ -173,8 +166,6 @@ export declare function resetTracking(): void;
  * an active effect.
  */
 export declare function onEffectCleanup(fn: () => void, failSilently?: boolean): void;
-//#endregion
-//#region temp/packages/reactivity/src/computed.d.ts
 declare const ComputedRefSymbol: unique symbol;
 declare const WritableComputedRefSymbol: unique symbol;
 interface BaseComputedRef<T, S = T> extends Ref<T, S> {
@@ -252,8 +243,6 @@ export declare class ComputedRefImpl<T = any> implements ReactiveNode {
  */
 export declare function computed<T>(getter: ComputedGetter<T>, debugOptions?: DebuggerOptions): ComputedRef<T>;
 export declare function computed<T, S = T>(options: WritableComputedOptions<T, S>, debugOptions?: DebuggerOptions): WritableComputedRef<T, S>;
-//#endregion
-//#region temp/packages/reactivity/src/reactive.d.ts
 export type UnwrapNestedRefs<T> = T extends Ref ? T : UnwrapRefSimple<T>;
 declare const ReactiveMarkerSymbol: unique symbol;
 export interface ReactiveMarker {
@@ -482,8 +471,6 @@ export declare const toReactive: <T extends unknown>(value: T) => T;
  * @param value - The value for which a readonly proxy shall be created.
  */
 export declare const toReadonly: <T extends unknown>(value: T) => DeepReadonly<T>;
-//#endregion
-//#region temp/packages/reactivity/src/ref.d.ts
 declare const RefSymbol: unique symbol;
 declare const RawSymbol: unique symbol;
 export interface Ref<T = any, S = T> {
@@ -698,8 +685,6 @@ export type UnwrapRef<T> = T extends ShallowRef<infer V, unknown> ? V : T extend
 type UnwrapRefSimple<T> = T extends Builtin | Ref | RefUnwrapBailTypes[keyof RefUnwrapBailTypes] | {
   [RawSymbol]?: true;
 } ? T : T extends ShallowReactiveBrand ? T : T extends Map<infer K, infer V> ? Map<K, UnwrapRefSimple<V>> & UnwrapRef<Omit<T, keyof Map<any, any>>> : T extends WeakMap<infer K, infer V> ? WeakMap<K, UnwrapRefSimple<V>> & UnwrapRef<Omit<T, keyof WeakMap<any, any>>> : T extends Set<infer V> ? Set<UnwrapRefSimple<V>> & UnwrapRef<Omit<T, keyof Set<any>>> : T extends WeakSet<infer V> ? WeakSet<UnwrapRefSimple<V>> & UnwrapRef<Omit<T, keyof WeakSet<any>>> : T extends ReadonlyArray<any> ? { [K in keyof T]: UnwrapRefSimple<T[K]>; } : T extends object ? { [P in keyof T]: P extends symbol ? T[P] : UnwrapRef<T[P]>; } : T;
-//#endregion
-//#region temp/packages/reactivity/src/dep.d.ts
 export declare const ITERATE_KEY: unique symbol;
 export declare const MAP_KEY_ITERATE_KEY: unique symbol;
 export declare const ARRAY_ITERATE_KEY: unique symbol;
@@ -723,8 +708,6 @@ export declare function track(target: object, type: TrackOpTypes, key: unknown):
  * @param key - Can be used to target a specific reactive property in the target object.
  */
 export declare function trigger(target: object, type: TriggerOpTypes, key?: unknown, newValue?: unknown, oldValue?: unknown, oldTarget?: Map<unknown, unknown> | Set<unknown>): void;
-//#endregion
-//#region temp/packages/reactivity/src/arrayInstrumentations.d.ts
 /**
  * Track array iteration and return:
  * - if input is reactive: a cloned raw array with reactive values
@@ -737,8 +720,6 @@ export declare function reactiveReadArray<T>(array: T[]): T[];
  * Track array iteration and return raw array
  */
 export declare function shallowReadArray<T>(arr: T[]): T[];
-//#endregion
-//#region temp/packages/reactivity/src/watch.d.ts
 export declare enum WatchErrorCodes {
   WATCH_GETTER = 2,
   WATCH_CALLBACK = 3,
@@ -783,6 +764,7 @@ export declare class WatcherEffect extends ReactiveEffect {
   isMultiSource: boolean;
   oldValue: any;
   cbCleanups?: (() => void)[];
+  onceCallbackInvoked: boolean;
   boundCleanup: typeof onWatcherCleanup;
   constructor(source: WatchSource | WatchSource[] | WatchEffect | object, cb?: WatchCallback<any, any> | null | undefined, options?: WatchOptions);
   cleanupCallback(): void;
@@ -791,4 +773,3 @@ export declare class WatcherEffect extends ReactiveEffect {
 }
 export declare function watch(source: WatchSource | WatchSource[] | WatchEffect | object, cb?: WatchCallback | null, options?: WatchOptions): WatchHandle;
 export declare function traverse(value: unknown, depth?: number, seen?: Map<unknown, number>): unknown;
-//#endregion
