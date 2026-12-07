@@ -1,4 +1,4 @@
-import { AppContext, ComponentInternalOptions, ComponentPropsOptions, ComponentPublicInstance, CreateAppFunction, EffectScope, EmitFn, EmitsOptions, GenericAppContext, GenericComponentInstance, LifecycleHook, NormalizedPropsOptions, ObjectEmitsOptions, SuspenseBoundary, defineComponent, defineComponent as defineVaporSharedDataComponent, ref, shallowRef } from "@vue/runtime-core";
+import { AppContext, ComponentInternalOptions, ComponentPropsOptions, ComponentPublicInstance, CreateAppFunction, EffectScope, EmitFn, EmitsOptions, GenericAppContext, GenericComponentInstance, LifecycleHook, NormalizedPropsOptions, ObjectEmitsOptions, RendererElement, SuspenseBoundary, defineComponent, defineComponent as defineVaporSharedDataComponent, ref, shallowRef } from "@vue/runtime-core";
 import { VaporSlotStability, extend, hyphenate } from "@vue/shared";
 import { Dep, EffectScope as EffectScope$1, Reactive, Ref, ShallowRef } from "@vue/reactivity";
 import "@vue/compiler-dom";
@@ -270,6 +270,8 @@ declare class VaporSharedDataComponentInstance<SharedData extends string = strin
    * paths where it's needed, e.g. `useModel`
    */
   rawKeys(): string[];
+  rootEls(roots: RendererElement[]): void;
+  hydrating(): boolean;
   $waitNativeRender(fn: () => void): void;
   get cid(): string;
 }
