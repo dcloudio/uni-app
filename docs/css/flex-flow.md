@@ -44,13 +44,15 @@ flex-flow: <'flex-direction'> || <'flex-wrap'>;
 
 
 ### 适用组件 @unix-tags 
- - [view](/component/view.md)
-- [scroll-view](/component/scroll-view.md)
-- [list-view](/component/list-view.md)
-- [list-item](/component/list-item.md)
-- [flow-item](/component/flow-item.md)
-- [swiper-item](/component/swiper-item.md)
-- [navigator](/component/navigator.md)
+ | 名称 | 兼容性 |
+| :- |  :-: |
+| [view](/component/view.md) | √ |
+| [scroll-view](/component/scroll-view.md) | √ |
+| [list-view](/component/list-view.md) | √ |
+| [list-item](/component/list-item.md) | √ |
+| [flow-item](/component/flow-item.md) | √ |
+| [swiper-item](/component/swiper-item.md) | √ |
+| [navigator](/component/navigator.md) | √ |
 
 
 

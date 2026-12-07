@@ -46,12 +46,14 @@ flex-direction: row | row-reverse | column | column-reverse;
  **注意**：W3C 默认值为：row
 
 ### 适用组件 @unix-tags 
- - [view](/component/view.md)
-- [scroll-view](/component/scroll-view.md)
-- [list-item](/component/list-item.md)
-- [swiper-item](/component/swiper-item.md)
-- [flow-item](/component/flow-item.md)
-- [navigator](/component/navigator.md)
+ | 名称 | 兼容性 |
+| :- |  :-: |
+| [view](/component/view.md) | √ |
+| [scroll-view](/component/scroll-view.md) | √ |
+| [list-item](/component/list-item.md) | √ |
+| [swiper-item](/component/swiper-item.md) | √ |
+| [flow-item](/component/flow-item.md) | √ |
+| [navigator](/component/navigator.md) | √ |
 
 
 

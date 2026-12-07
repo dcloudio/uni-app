@@ -52,8 +52,10 @@ text-decoration: <'text-decoration-line'> || <'text-decoration-style'> || <'text
 
 
 ### 适用组件 @unix-tags 
- - [text](/component/text.md)
-- [button](/component/button.md)
+ | 名称 | 兼容性 |
+| :- |  :-: |
+| [text](/component/text.md) | √ |
+| [button](/component/button.md) | √ |
 
 
 

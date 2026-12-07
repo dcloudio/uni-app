@@ -29,9 +29,11 @@ caret-color: auto | <color>;
 
 
 ### 适用组件 @unix-tags 
- - [input](/component/input.md)
-- [textarea](/component/textarea.md)
-- [editor](/component/editor.md)
+ | 名称 | 兼容性 |
+| :- |  :-: |
+| [input](/component/input.md) | √ |
+| [textarea](/component/textarea.md) | √ |
+| [editor](/component/editor.md) | √ |
 
 
 

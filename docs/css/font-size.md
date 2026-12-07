@@ -53,10 +53,12 @@ font-size: <absolute-size> | <relative-size> | <length-percentage>;
  **注意**：W3C 默认值为：medium
 
 ### 适用组件 @unix-tags 
- - [text](/component/text.md)
-- [button](/component/button.md)
-- [input](/component/input.md)
-- [textarea](/component/textarea.md)
+ | 名称 | 兼容性 |
+| :- |  :-: |
+| [text](/component/text.md) | √ |
+| [button](/component/button.md) | √ |
+| [input](/component/input.md) | √ |
+| [textarea](/component/textarea.md) | √ |
 
 
 

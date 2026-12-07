@@ -51,13 +51,15 @@ justify-content: normal | <content-distribution> | <overflow-position>? [ <conte
  **注意**：W3C 默认值为：normal
 
 ### 适用组件 @unix-tags 
- - [view](/component/view.md)
-- [scroll-view](/component/scroll-view.md)
-- [list-view](/component/list-view.md)
-- [list-item](/component/list-item.md)
-- [flow-item](/component/flow-item.md)
-- [swiper-item](/component/swiper-item.md)
-- [navigator](/component/navigator.md)
+ | 名称 | 兼容性 |
+| :- |  :-: |
+| [view](/component/view.md) | √ |
+| [scroll-view](/component/scroll-view.md) | √ |
+| [list-view](/component/list-view.md) | √ |
+| [list-item](/component/list-item.md) | √ |
+| [flow-item](/component/flow-item.md) | √ |
+| [swiper-item](/component/swiper-item.md) | √ |
+| [navigator](/component/navigator.md) | √ |
 
 
 

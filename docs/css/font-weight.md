@@ -50,11 +50,13 @@ font-weight: <font-weight-absolute>{1,2};
  `normal`
 
 ### 适用组件 @unix-tags 
- - [text](/component/text.md)
-- [button](/component/button.md)
-- [input](/component/input.md)
-- [textarea](/component/textarea.md)
-- [loading](/component/loading.md)
+ | 名称 | 兼容性 |
+| :- |  :-: |
+| [text](/component/text.md) | √ |
+| [button](/component/button.md) | √ |
+| [input](/component/input.md) | √ |
+| [textarea](/component/textarea.md) | √ |
+| [loading](/component/loading.md) | √ |
 
 
 
