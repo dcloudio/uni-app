@@ -16,6 +16,7 @@ export interface UniAppCssProcessorOptions {
   unit?: string // 目标单位，默认rem
   unitRatio?: number // 单位转换比例，默认10/320
   unitPrecision?: number // 单位精度，默认5
+  transformRoot?: boolean
 }
 
 const defaultUniAppCssProcessorOptions = extend({}, defaultRpx2Unit)
@@ -130,6 +131,24 @@ function walkDecls(rpx2unit: ReturnType<typeof createRpx2Unit>) {
   }
 }
 
+function transformRootSelectors(root: Root) {
+  root.walkRules((rule) => {
+    // 跳过 Alipay 兼容逻辑生成的 page 背景规则。
+    if (!rule.source || !rule.selector.includes(':root')) return
+    rule.selector = selectorParser((selectors) => {
+      selectors.each((selector) => {
+        if (
+          selector.nodes.length === 1 &&
+          selector.nodes[0].type === 'pseudo' &&
+          selector.nodes[0].value.toLowerCase() === ':root'
+        ) {
+          selector.nodes[0].replaceWith(selectorParser.tag({ value: 'page' }))
+        }
+      })
+    }).processSync(rule.selector)
+  })
+}
+
 export function filterPrefersColorScheme(root: Root, force: boolean = false) {
   if (process.env.VUE_APP_DARK_MODE !== 'true') {
     const filePath = root.source?.input.file
@@ -195,6 +214,9 @@ const uniapp = (opts?: UniAppCssProcessorOptions) => {
           const rewriteTag = transforms[platform]
           filterPrefersColorScheme(root)
           adaptAlipayPageBackground(root)
+          if (opts?.transformRoot) {
+            transformRootSelectors(root)
+          }
           if (rewriteTag) {
             root.walkRules(
               walkRules({

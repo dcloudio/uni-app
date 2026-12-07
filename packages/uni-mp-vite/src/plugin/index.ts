@@ -187,10 +187,13 @@ export function uniMiniProgramPlugin(
         css: {
           postcss: {
             plugins: initPostcssPlugin({
-              uniApp: parseRpx2UnitOnce(
-                process.env.UNI_INPUT_DIR,
-                process.env.UNI_PLATFORM
-              ),
+              uniApp: {
+                ...parseRpx2UnitOnce(
+                  process.env.UNI_INPUT_DIR,
+                  process.env.UNI_PLATFORM
+                ),
+                transformRoot: process.env.UNI_APP_X === 'true',
+              },
             }),
           },
         },
