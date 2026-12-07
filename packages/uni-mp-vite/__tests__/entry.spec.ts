@@ -3,6 +3,7 @@ import os from 'os'
 import path from 'path'
 import {
   addMiniProgramComponentPackageRoot,
+  clearMiniProgramTemplateFilter,
   findChangedJsonFiles,
   normalizePath,
   resetMiniProgramJsonFiles,
@@ -17,7 +18,12 @@ import {
   virtualComponentPath,
   virtualPagePath,
 } from '../src/plugins/entry'
-import { emitFile, getTemplateFiles } from '../src/plugin/template'
+import * as renderjs from '../src/plugins/renderjs'
+import {
+  emitFile,
+  getFilterFiles,
+  getTemplateFiles,
+} from '../src/plugin/template'
 import {
   UNI_MP_RUNTIME_ID,
   withIndependentRoot,
@@ -430,6 +436,40 @@ describe('entry virtual paths', () => {
       })
     })
   })
+
+  test.each(['wxs', 'sjs'])(
+    'emits external %s under the final component root',
+    async (lang) => {
+      await withEntryProject(() => {
+        const dir = 'uni_modules/probe/components/探针 [1] (box)'
+        const owner = dir + '/box'
+        const file = dir + '/scripts/probe'
+        process.env.UNI_PLATFORM = lang === 'sjs' ? 'mp-alipay' : 'mp-weixin'
+        const filter = {
+          id: file + '.' + lang,
+          type: lang,
+          name: 'probe',
+          code: '/* import from require */',
+        }
+        const spy = jest
+          .spyOn(renderjs, 'getFiltersCache')
+          .mockReturnValue([filter])
+        const info = () => ({ importers: [owner + '.uvue'] } as any)
+        try {
+          resetMiniProgramJsonFiles()
+          addMiniProgramComponentPackageRoot(owner, 'pkg', false)
+          expect(Object.keys(getFilterFiles({} as any, info))).toEqual([
+            'pkg/' + file,
+          ])
+          addMiniProgramComponentPackageRoot(owner, undefined, false)
+          expect(Object.keys(getFilterFiles({} as any, info))).toEqual([file])
+        } finally {
+          spy.mockRestore()
+          clearMiniProgramTemplateFilter(owner)
+        }
+      })
+    }
+  )
 
   test('keeps independent uni_modules template under root', async () => {
     await withEntryProject((inputDir) => {
