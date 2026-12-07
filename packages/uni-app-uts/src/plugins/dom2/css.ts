@@ -248,12 +248,6 @@ export function uniAppCssPlugin(): Plugin {
         cssSourceMap ? new TraceMap(cssSourceMap) : undefined
       ) as TraceMap
       messages.forEach((message) => {
-        if (
-          message.type === 'error' &&
-          message.plugin === 'dom2:app-css-variables'
-        ) {
-          this.error(message.text)
-        }
         if (message.type === 'warning') {
           // 拆分成多行，第一行输出信息（有颜色），后续输出错误代码+文件行号
           const originalPos = originalPositionFor(sourceMap, {
