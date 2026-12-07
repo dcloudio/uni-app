@@ -8,7 +8,6 @@ import type {
   LocaleAndScreen,
   SystemInfoStatic,
 } from '../../../src/public/adapter/system'
-import type { LocationResult } from '../../../src/public/adapter/location'
 import type { NetResult } from '../../../src/public/adapter/network'
 import type { PackageInfo } from '../../../src/public/adapter/package'
 import type { SessionSnapshot } from '../../../src/public/domain/session/machine'
@@ -37,7 +36,6 @@ function makeDeps(overrides: Partial<StatDataDeps> = {}): StatDataDeps {
     pr: 3,
   }
   const net: NetResult = { net: 'wifi', raw: 'wifi' }
-  const location: LocationResult = { lat: '', lng: '', ok: false }
   const pkg: PackageInfo = {
     mpn: 'com.x.y',
     tdaid: 'wxabc',
@@ -52,7 +50,6 @@ function makeDeps(overrides: Partial<StatDataDeps> = {}): StatDataDeps {
       locale,
       device: { uuid: 'uuid-1' },
       net,
-      location,
       pkg,
       web: { domain: 'https://example.com' },
     } as StatDataDeps,

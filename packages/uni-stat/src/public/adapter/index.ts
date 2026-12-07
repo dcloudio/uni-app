@@ -41,12 +41,6 @@ export {
   onChange as onNetChange,
 } from './network'
 
-export {
-  type GetLocationOptions,
-  type LocationResult,
-  getLocation,
-} from './location'
-
 export { type PackageInfo, getPackageInfo } from './package'
 
 export { getAppChannel } from './channel'

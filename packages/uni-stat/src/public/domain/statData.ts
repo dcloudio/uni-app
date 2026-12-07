@@ -25,7 +25,6 @@
 import { type IEYValue, type LTValue, toIey } from './eventTypes'
 
 import type { LocaleAndScreen, SystemInfoStatic } from '../adapter/system'
-import type { LocationResult } from '../adapter/location'
 import type { NetResult } from '../adapter/network'
 import type { PackageInfo } from '../adapter/package'
 import type { Platform } from '../adapter/platform'
@@ -97,8 +96,6 @@ export interface StatDataDeps {
   device: { uuid: string }
   /** 网络快照（异步获取后由 collector 缓存）。 */
   net: NetResult
-  /** 位置快照（默认全空）。 */
-  location: LocationResult
   /** 包信息（mpn/tdaid/pkn/an）。 */
   pkg: PackageInfo
   /** H5 专用 Web 信息；非 H5 传 `{ domain: '' }`。 */
@@ -146,22 +143,12 @@ export function createStatDataBuilder(deps: StatDataDeps) {
    *   - `mpv` ← `system.mpvHostVersion`（宿主客户端版本，与私有版 `sys.version` 同源）
    *   - `domain` ← `web.domain`（H5 含协议域名，如 `https://www.example.com`，非 H5 为空串）
    *   - `pr/ww/wh/sw/sh/lang` 来自 `locale`（实时取，修复缺陷 #18）
-   *   - `lat/lng` 当前 LocationResult 仅含字符串经纬度，cn/pn/ct 留空待 adapter 扩展
+   *   - `lat/lng` 保留兼容字段但固定为空，不读取设备位置
    *
    * 不再装配 `odid`（老 App 兼容字段已移除）。
    */
   function baseFields(): StatData {
-    const {
-      config,
-      platform,
-      system,
-      device,
-      net,
-      location,
-      pkg,
-      legacy,
-      web,
-    } = deps
+    const { config, platform, system, device, net, pkg, legacy, web } = deps
     const locale = deps.resolveLocale ? deps.resolveLocale() : deps.locale
     return {
       ak: s(config.ak),
@@ -184,8 +171,8 @@ export function createStatDataBuilder(deps: StatDataDeps) {
       sh: n(locale.sh),
       lang: s(locale.lang),
       net: s(net.net, 'unknown'),
-      lat: s(location.lat),
-      lng: s(location.lng),
+      lat: '',
+      lng: '',
       mpn: s(legacy?.mpn ?? pkg.mpn),
       tdaid: s(pkg.tdaid),
       pkn: s(pkg.pkn),

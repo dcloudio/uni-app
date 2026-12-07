@@ -518,7 +518,6 @@ export class StatApp {
         },
       },
       net: { net: 'unknown', raw: '' },
-      location: { lat: '', lng: '', ok: false },
       pkg: tryRun(() => getPackageInfo(), {
         mpn: '',
         tdaid: '',
