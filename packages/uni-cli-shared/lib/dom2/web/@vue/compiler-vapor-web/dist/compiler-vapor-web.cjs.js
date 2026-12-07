@@ -103,7 +103,11 @@ function transformMaxLines(node, prop) {
 			name: maxLinesAttr,
 			nameLoc: prop.loc,
 			loc: prop.loc,
-			value: void 0
+			value: literal === 1 ? {
+				type: 2,
+				content: "1",
+				loc: prop.loc
+			} : void 0
 		};
 		node.props.unshift(attr);
 		const style = node.props.find((p) => p.type === 6 && p.name === "style");

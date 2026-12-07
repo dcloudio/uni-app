@@ -13471,7 +13471,7 @@ function setTextMaxLines(el, value) {
 		});
 	}
 	el.$textMaxLines = lines;
-	if (!prev) el.setAttribute("uni-text-max-lines", "");
+	if (!prev || prev === 1 || lines === 1) el.setAttribute("uni-text-max-lines", lines === 1 ? "1" : "");
 	el.style.setProperty(textLinesVar, String(lines));
 }
 function setStyle(el, value) {
