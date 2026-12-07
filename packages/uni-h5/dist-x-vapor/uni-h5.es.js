@@ -32487,7 +32487,7 @@ const showModal = /* @__PURE__ */ defineAsyncApi(
     );
   }
 );
-const t0$4 = template("<span uni-text data-v-212d40c7 style=--uni-text-max-lines:1 uni-text-max-lines class=uni-loading-dialog__title> ");
+const t0$4 = template("<span uni-text data-v-212d40c7 style=--uni-text-max-lines:1 uni-text-max-lines=1 class=uni-loading-dialog__title> ");
 const t1$2 = template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7>", 1);
 const _sfc_main$4 = /* @__PURE__ */ defineVaporComponent({
   __name: "showLoading",

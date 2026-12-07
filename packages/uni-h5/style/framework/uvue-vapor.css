@@ -397,6 +397,11 @@ span:where([uni-text-max-lines]) {
   -webkit-line-clamp: var(--uni-text-max-lines);
 }
 
+/* 多行截断由 line-clamp 显示末行省略号，避免其他行横向溢出时也显示省略号。 */
+span:where([uni-text-max-lines='']) {
+  text-overflow: clip !important;
+}
+
 span:where([uni-text][selectable]) {
   cursor: auto;
   user-select: text;
