@@ -3,6 +3,7 @@ import path from 'path'
 import { EXTNAME_JS_RE, EXTNAME_VUE } from '../../constants'
 
 export interface VueQuery {
+  componentType?: 'app'
   vue?: boolean
   src?: boolean
   type?: 'script' | 'template' | 'style' | 'custom' | 'page'
