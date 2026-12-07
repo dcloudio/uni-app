@@ -114,7 +114,6 @@ export default /*#__PURE__*/ defineBuiltInComponent({
           // 供禁用态样式匹配，编辑状态由 disabled 或 readonly 控制。
           uni-disabled={native && props.disabled ? '' : undefined}
           ref={native ? setNativeRef : fieldRef}
-          {...(native ? scopedAttrsState.attrs : {})}
           {...serverValue}
           class="uni-input-input"
           style={

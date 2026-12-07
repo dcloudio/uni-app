@@ -174,7 +174,10 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
         useUserAction: () => ({ state: { userAction: true } }),
       },
       './useKeyboard': { props: {}, emit: [], useKeyboard() {} },
-      './useScopedAttrs': { useScopedAttrs: () => ({ state: { attrs: {} } }) },
+      './useScopedAttrs': evaluate(
+        await preprocess('helpers/useScopedAttrs.ts', true),
+        { vue }
+      ),
     })
     const fieldHelpers = {
       ...fields,
@@ -501,6 +504,33 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
     } finally {
       initialized.mockRestore()
     }
+  })
+
+  test('Input 原生根节点保留直接父组件的 scoped 样式隔离', async () => {
+    const Field = vue.defineVaporComponent({
+      __scopeId: 'data-v-field',
+      setup() {
+        const root = document.createElement('section')
+        vue.insert(
+          vue.createComponent(inputs.input, { class: () => 'field' }),
+          root
+        )
+        return root
+      },
+    })
+    const Outer = vue.defineVaporComponent({
+      __scopeId: 'data-v-outer',
+      setup() {
+        const root = document.createElement('article')
+        vue.insert(vue.createComponent(Field), root)
+        return root
+      },
+    })
+    const { host } = mount(() => vue.createComponent(Outer))
+    await vue.nextTick()
+    const field = host.querySelector('input[uni-input].field')!
+    expect(field.hasAttribute('data-v-field')).toBe(true)
+    expect(field.hasAttribute('data-v-outer')).toBe(false)
   })
 
   test('Input 的业务 dataset 透传保留原始值，实例隔离且不拦截手动属性操作', async () => {

@@ -237,24 +237,30 @@ describe('Web Vapor 独立组件样式', () => {
     expect(wrapper?.toString()).toContain('display: grid')
   })
 
-  test('Input 光标继承限定于内部输入框，保留 Textarea 搜索表单布局', () => {
-    const code = read('vapor/input.css')
+  test('Input 保留禁用光标样式和内部插入光标继承，Textarea 搜索仍用表单布局', () => {
+    const css = postcss.parse(read('vapor/input.css'))
     const caretSelectors: string[] = []
-    postcss.parse(code).walkRules((rule) => {
-      rule.walkDecls('caret-color', () => {
-        caretSelectors.push(rule.selector)
+    const cursorSelectors: string[] = []
+    css.walkRules((rule) => {
+      rule.walkDecls(({ prop, value }) => {
+        if (prop === 'caret-color') caretSelectors.push(rule.selector)
+        if (prop === 'cursor' && value === 'inherit') {
+          cursorSelectors.push(rule.selector)
+        }
       })
     })
     expect(caretSelectors).toEqual([
       'uni-app :where(div[uni-input]) > .uni-input-input',
     ])
-    const form = postcss
-      .parse(code)
-      .nodes.find(
-        (node) =>
-          node.type === 'rule' &&
-          node.selector === ':where(div[uni-textarea]) .uni-input-form'
-      )
+    expect(cursorSelectors).toEqual([
+      ':where(input[uni-input]:disabled)',
+      'uni-app :where(div[uni-input]) > .uni-input-input:disabled',
+    ])
+    const form = css.nodes.find(
+      (node) =>
+        node.type === 'rule' &&
+        node.selector === ':where(div[uni-textarea]) .uni-input-form'
+    )
     const formStyle = form?.toString()
     expect(formStyle).toContain('display: flex')
     expect(formStyle).toContain('position: relative')

@@ -42,8 +42,10 @@
 }
 
 :where(input[uni-input]) {
-  font-size: 16px;
+  min-height: 0;
   flex-shrink: 0;
+  font-size: 16px;
+  text-align: left;
 }
 
 :where(div[uni-input]) > :where(.uni-input-input) {
@@ -53,6 +55,10 @@
 
 :where(input[uni-input])[hidden] {
   display: none !important;
+}
+
+:where(input[uni-input]:disabled) {
+  cursor: inherit;
 }
 
 :where(input[uni-input])::placeholder {
