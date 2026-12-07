@@ -9,14 +9,17 @@ export const resizeSensorProps = {
   },
 }
 
+type EnsureParentPosition = (rootEl: HTMLElement | null) => void
+
 export function useResizeSensor(
   props: { initial: boolean },
-  emit: SetupContext<['resize']>['emit']
+  emit: SetupContext<['resize']>['emit'],
+  ensureParentPosition?: EnsureParentPosition
 ) {
   const rootRef = ref<HTMLElement | null>(null)
   const reset = useResizeSensorReset(rootRef)
   const update = useResizeSensorUpdate(rootRef, emit, reset)
-  useResizeSensorLifecycle(rootRef, props, update, reset)
+  useResizeSensorLifecycle(rootRef, props, update, reset, ensureParentPosition)
   return { rootRef, update }
 }
 
@@ -55,19 +58,28 @@ function useResizeSensorLifecycle(
   rootRef: Ref<HTMLElement | null>,
   props: { initial: boolean },
   update: () => void,
-  reset: () => void
+  reset: () => void,
+  ensureParentPosition?: EnsureParentPosition
 ) {
-  onActivated(reset)
+  onActivated(() => {
+    ensureParentPosition?.(rootRef.value)
+    reset()
+  })
   onMounted(() => {
     if (props.initial) {
       nextTick(update)
     }
-    const rootEl = rootRef.value!
-    if (rootEl.offsetParent !== rootEl.parentElement) {
-      rootEl.parentElement!.style.position = 'relative'
-    }
+    ensureParentPosition
+      ? ensureParentPosition(rootRef.value)
+      : ensureDefaultParentPosition(rootRef.value!)
     if (!('AnimationEvent' in window)) {
       reset()
     }
   })
+}
+
+function ensureDefaultParentPosition(rootEl: HTMLElement) {
+  if (rootEl.offsetParent !== rootEl.parentElement) {
+    rootEl.parentElement!.style.position = 'relative'
+  }
 }
