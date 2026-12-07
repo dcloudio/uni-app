@@ -50,8 +50,10 @@ white-space: normal | pre | nowrap | pre-wrap | pre-line | break-spaces | [ <'wh
  **注意**：W3C 默认值为：normal
 
 ### 适用组件 @unix-tags 
- - [text](/component/text.md)
-- [button](/component/button.md)
+ | 名称 | 兼容性 |
+| :- |  :-: |
+| [text](/component/text.md) | √ |
+| [button](/component/button.md) | √ |
 
 
 

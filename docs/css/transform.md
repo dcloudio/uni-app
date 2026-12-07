@@ -215,6 +215,12 @@ web中经常使用scaleY缩放一个1px的线条变成0.5px的细线。这个方
 
 :::
 
+<!-- EXAMPLEJSON.transform.translate: 未找到映射 transform -->
+
+<!-- EXAMPLEJSON.transform.scale: 未找到映射 transform -->
+
+<!-- EXAMPLEJSON.transform.rotate: 未找到映射 transform -->
+
 
 ### 参见
 - [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/transform)

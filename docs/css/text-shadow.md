@@ -44,8 +44,10 @@ text-shadow: none | [ <color>? && <length>{2,3} ]#;
 阴影颜色默认值为文本颜色，模糊半径默认值为0。
 
 ### 适用组件 @unix-tags 
- - [text](/component/text.md)
-- [button](/component/button.md)
+ | 名称 | 兼容性 |
+| :- |  :-: |
+| [text](/component/text.md) | √ |
+| [button](/component/button.md) | √ |
 
 ### 示例 
  示例为[hello uni-app x alpha分支](https://gitcode.com/dcloud/hello-uni-app-x/blob/prod_alpha/pages/CSS/text/text-shadow.uvue)，与最新HBuilderX Alpha版同步。与最新正式版同步的master分支示例[另见](https://gitcode.com/dcloud/hello-uni-app-x/blob/master//pages/CSS/text/text-shadow.uvue) 

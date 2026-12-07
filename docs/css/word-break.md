@@ -45,7 +45,9 @@ App平台 word-break 为 normal 时与 web 平台存在差异：对于 non-CJK(C
  **注意**：W3C 默认值为：normal
 
 ### 适用组件 @unix-tags 
- - [text](/component/text.md)
+ | 名称 | 兼容性 |
+| :- |  :-: |
+| [text](/component/text.md) | √ |
 
 ### 示例 
  示例为[hello uni-app x alpha分支](https://gitcode.com/dcloud/hello-uni-app-x/blob/prod_alpha/pages/CSS/text/word-break.uvue)，与最新HBuilderX Alpha版同步。与最新正式版同步的master分支示例[另见](https://gitcode.com/dcloud/hello-uni-app-x/blob/master//pages/CSS/text/word-break.uvue) 

@@ -42,8 +42,10 @@ text-decoration-line: none | [ underline || overline || line-through || blink ] 
  `none`
 
 ### 适用组件 @unix-tags 
- - [text](/component/text.md)
-- [button](/component/button.md)
+ | 名称 | 兼容性 |
+| :- |  :-: |
+| [text](/component/text.md) | √ |
+| [button](/component/button.md) | √ |
 
 
 

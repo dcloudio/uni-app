@@ -54,14 +54,16 @@ align-content: normal | <baseline-position> | <content-distribution> | <overflow
 按W3C规范，normal值在弹性布局（display: flex）中行为与stretch一致，详情参考：[CSS Box Alignment](https://drafts.csswg.org/css-align/#distribution-flex)。
 
 ### 适用组件 @unix-tags 
- - [view](/component/view.md)
-- [text](/component/text.md)
-- [scroll-view](/component/scroll-view.md)
-- [list-view](/component/list-view.md)
-- [list-item](/component/list-item.md)
-- [flow-item](/component/flow-item.md)
-- [swiper-item](/component/swiper-item.md)
-- [navigator](/component/navigator.md)
+ | 名称 | 兼容性 |
+| :- |  :-: |
+| [view](/component/view.md) | √ |
+| [text](/component/text.md) | √ |
+| [scroll-view](/component/scroll-view.md) | √ |
+| [list-view](/component/list-view.md) | √ |
+| [list-item](/component/list-item.md) | √ |
+| [flow-item](/component/flow-item.md) | √ |
+| [swiper-item](/component/swiper-item.md) | √ |
+| [navigator](/component/navigator.md) | √ |
 
 
 

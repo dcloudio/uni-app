@@ -41,8 +41,10 @@ text-decoration-style: solid | double | dotted | dashed | wavy;
 
 
 ### 适用组件 @unix-tags 
- - [text](/component/text.md)
-- [button](/component/button.md)
+ | 名称 | 兼容性 |
+| :- |  :-: |
+| [text](/component/text.md) | √ |
+| [button](/component/button.md) | √ |
 
 
 
