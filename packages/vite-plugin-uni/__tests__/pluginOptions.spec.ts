@@ -520,7 +520,7 @@ describe('initPluginVueOptions', () => {
   })
 
   test.each([true, false])(
-    'App 按所属样式块标记内联和外链请求（动态渲染 %s）',
+    'App 按文件归属标记内联、外链和 scoped 样式（动态渲染 %s）',
     (dynamic) => {
       process.env.UNI_APP_X = 'true'
       process.env.UNI_APP_X_DOM2 = 'true'
@@ -532,7 +532,7 @@ describe('initPluginVueOptions', () => {
         { inputDir, platform: 'app' } as any,
         initPluginUniOptions([])
       ) as any
-      for (const file of ['App.uvue', 'Page.uvue']) {
+      for (const file of ['App.uvue', 'Page.uvue', 'components/App.uvue']) {
         const styles = [
           { attrs: {} },
           { src: './shared.css', attrs: { src: './shared.css' } },
@@ -544,7 +544,7 @@ describe('initPluginVueOptions', () => {
         })
         expect(styles.map((style) => style.attrs.componentType)).toEqual(
           file === 'App.uvue'
-            ? ['app', 'app', undefined]
+            ? ['app', 'app', 'app']
             : [undefined, undefined, undefined]
         )
       }
@@ -552,7 +552,7 @@ describe('initPluginVueOptions', () => {
   )
 
   test.each(['h5', 'mp-weixin'] as const)(
-    '%s 在 SFC 解析时标记 App 全局样式，外链与 scoped 不混淆',
+    '%s 按 App 文件归属标记样式，包含外链和 scoped 样式',
     async (platform) => {
       process.env.UNI_APP_X = 'true'
       delete process.env.UNI_APP_X_DOM2
@@ -574,7 +574,7 @@ describe('initPluginVueOptions', () => {
           result.descriptor.styles.map((style) => style.attrs.componentType)
         ).toEqual(
           file === 'App.uvue'
-            ? ['app', 'app', undefined]
+            ? ['app', 'app', 'app']
             : [undefined, undefined, undefined]
         )
       }
