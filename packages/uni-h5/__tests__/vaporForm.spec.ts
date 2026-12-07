@@ -644,6 +644,42 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
   )
 
   test.each([undefined, 'custom-hint'])(
+    'Input 的 Enter 只触发 confirm，保留普通 keyup 和捕获监听，class=%s',
+    (placeholderClass) => {
+      const calls: string[] = []
+      const { host } = mount(() =>
+        vue.createComponent(inputs.input, {
+          placeholderClass: () => placeholderClass,
+          onConfirm: () => () => calls.push('confirm'),
+          onKeydown: () => () => calls.push('keydown'),
+          onKeyupCapture: () => () => calls.push('keyup-capture'),
+          onKeyup: () => () => calls.push('keyup'),
+          onKeyupOnce: () => () => calls.push('keyup-once'),
+        })
+      )
+      const field = host.querySelector('input')!
+      function press(key: string) {
+        for (const type of ['keydown', 'keyup']) {
+          field.dispatchEvent(
+            new dom.window.KeyboardEvent(type, { key, bubbles: true })
+          )
+        }
+      }
+      press('Enter')
+      expect(calls.splice(0)).toEqual(['keydown', 'keyup-capture', 'confirm'])
+      press('a')
+      expect(calls.splice(0)).toEqual([
+        'keydown',
+        'keyup-capture',
+        'keyup',
+        'keyup-once',
+      ])
+      press('b')
+      expect(calls).toEqual(['keydown', 'keyup-capture', 'keyup'])
+    }
+  )
+
+  test.each([undefined, 'custom-hint'])(
     'Input 切换搜索和禁用时复用原生输入、保留事件和 ref，class=%s',
     async (placeholderClass) => {
       jest.useFakeTimers()

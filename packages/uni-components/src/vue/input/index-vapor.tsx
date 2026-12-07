@@ -142,8 +142,13 @@ export default /*#__PURE__*/ defineBuiltInComponent({
           onFocus={(event: Event) => {
             if (readonly.value) (event.target as HTMLInputElement).blur()
           }}
-          onKeyup={(event: Event) => {
-            if (!readonly.value) onKeyUpEnter(event)
+          onKeyup={(event: KeyboardEvent) => {
+            if (readonly.value) return
+            // 内部监听和业务监听共用节点，由内部监听消费确认键。
+            if (native && event.key === 'Enter') {
+              event.stopImmediatePropagation()
+            }
+            onKeyUpEnter(event)
           }}
           {...(native ? nativeAttrs.value : {})}
         />
