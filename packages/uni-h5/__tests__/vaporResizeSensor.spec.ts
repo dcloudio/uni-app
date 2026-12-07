@@ -161,6 +161,8 @@ describe('Web Vapor ResizeSensor 原生宿主', () => {
   function mount(initial = false, vapor = true, active?: any) {
     const resize = jest.fn(),
       host = document.createElement('div')
+    // JSDOM 未给普通 div 返回 position 的默认值。
+    host.style.position = 'static'
     document.body.appendChild(host)
     const Page = vue.defineVaporComponent({
       setup: () =>
@@ -265,6 +267,82 @@ describe('Web Vapor ResizeSensor 原生宿主', () => {
       element.dispatchEvent(new dom.window.Event('animationstart'))
       await vue.nextTick()
       expect(rect).toHaveBeenCalledTimes(1)
+    }
+  )
+
+  test('VDOM 在离线容器挂载时仍为父节点补定位', () => {
+    const host = document.createElement('div')
+    const app = vue.createApp({ render: () => vue.h(VdomSensor) })
+    apps.push(app)
+    app.mount(host)
+    const element = host.querySelector('uni-resize-sensor')
+    expect(element).not.toBeNull()
+    expect(host.isConnected).toBe(false)
+    expect(host.style.position).toBe('relative')
+
+    document.body.appendChild(host)
+    expect(element!.isConnected).toBe(true)
+    expect(host.style.position).toBe('relative')
+  })
+
+  test.each(['fixed', 'static'])(
+    '缓存页中挂载的传感器在激活时保留 fixed 或为 static 补定位：%s',
+    async (position) => {
+      const active = vue.ref(true)
+      const opened = vue.ref(false)
+      const host = document.createElement('uni-app')
+      const pageBody = document.createElement('uni-page-body')
+      if (position === 'fixed') {
+        pageBody.setAttribute('data-type', 'dialog')
+      } else {
+        pageBody.style.position = 'static'
+      }
+      const originalInlinePosition = pageBody.style.position
+      document.body.appendChild(host)
+
+      const Page = vue.defineVaporComponent({
+        setup() {
+          vue.setInsertionState(pageBody)
+          vue.createIf(
+            () => opened.value,
+            () => vue.createComponent(Sensor)
+          )
+          return pageBody
+        },
+      })
+      const Empty = vue.defineVaporComponent({
+        setup: () => document.createElement('aside'),
+      })
+      const app = vue.createVaporApp({
+        setup: () =>
+          vue.createComponent(vue.VaporKeepAlive, null, {
+            default: () =>
+              vue.createDynamicComponent(() => (active.value ? Page : Empty)),
+          }),
+      })
+      apps.push(app)
+      app.mount(host)
+      expect(dom.window.getComputedStyle(pageBody).position).toBe(position)
+
+      active.value = false
+      await vue.nextTick()
+      expect(pageBody.isConnected).toBe(false)
+      opened.value = true
+      await vue.nextTick()
+
+      const element = pageBody.querySelector<HTMLElement>(
+        '[uni-resize-sensor]'
+      )!
+      expect(element).not.toBeNull()
+      expect(element.offsetParent).toBeNull()
+      expect(pageBody.style.position).toBe(originalInlinePosition)
+
+      active.value = true
+      await vue.nextTick()
+      expect(host.querySelector('[uni-resize-sensor]')).toBe(element)
+      expect(dom.window.getComputedStyle(pageBody).position).toBe(
+        position === 'static' ? 'relative' : 'fixed'
+      )
     }
   )
 
