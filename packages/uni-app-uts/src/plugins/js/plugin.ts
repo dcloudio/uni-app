@@ -386,6 +386,7 @@ export function createUniAppJsEnginePlugin(
       },
       async writeBundle() {
         // x 上暂时编译所有uni ext api，不管代码里是否调用了
+        // 仅在此处兜底编译的 UTS 插件没有向 Rollup 注册源码依赖，单独保存源码不会触发热更新。
         // 框架内部编译时，不需要
         if (process.env.UNI_COMPILE_TARGET !== 'ext-api') {
           await buildUniExtApis(process.env.UNI_UTS_PLATFORM === 'app-harmony')
