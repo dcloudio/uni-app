@@ -1,14 +1,9 @@
 import { App, BaseTransitionProps, Component, ComponentCustomElementInterface, ComponentInjectOptions, ComponentObjectPropsOptions, ComponentOptions, ComponentOptionsBase, ComponentOptionsMixin, ComponentProvideOptions, ComponentPublicInstance, ComputedOptions, ConcreteComponent, CreateAppFunction, CreateComponentPublicInstanceWithMixins, DefineComponent, Directive, EmitsOptions, EmitsToProps, ExtractPropTypes, FunctionalComponent, MethodOptions, ObjectDirective, RenderFunction, RendererOptions, RootHydrateFunction, RootRenderFunction, SetupContext, SlotsType, VNodeRef } from "@vue/runtime-core";
 import * as CSS from "csstype";
 export * from "@vue/runtime-core";
-//#region temp/packages/runtime-dom/src/nodeOps.d.ts
 export declare const nodeOps: Omit<RendererOptions<Node, Element>, "patchProp">;
-//#endregion
-//#region temp/packages/runtime-dom/src/patchProp.d.ts
 type DOMRendererOptions = RendererOptions<Node, Element>;
 export declare const patchProp: DOMRendererOptions["patchProp"];
-//#endregion
-//#region temp/packages/runtime-dom/src/components/Transition.d.ts
 declare const TRANSITION = "transition";
 declare const ANIMATION = "animation";
 type AnimationTypes = typeof TRANSITION | typeof ANIMATION;
@@ -35,8 +30,6 @@ export interface TransitionProps extends BaseTransitionProps<Element> {
  * base Transition component, with DOM-specific logic.
  */
 export declare const Transition: FunctionalComponent<TransitionProps>;
-//#endregion
-//#region temp/packages/runtime-dom/src/components/TransitionGroup.d.ts
 export type TransitionGroupProps = Omit<TransitionProps, "mode"> & {
   tag?: string;
   moveClass?: string;
@@ -46,8 +39,6 @@ export declare const TransitionGroup: {
     $props: TransitionGroupProps;
   };
 };
-//#endregion
-//#region temp/packages/runtime-dom/src/directives/vShow.d.ts
 declare const vShowOriginalDisplay: unique symbol;
 declare const vShowHidden: unique symbol;
 interface VShowElement extends HTMLElement {
@@ -57,8 +48,6 @@ interface VShowElement extends HTMLElement {
 export declare const vShow: ObjectDirective<VShowElement> & {
   name: "show";
 };
-//#endregion
-//#region temp/packages/runtime-dom/src/directives/vOn.d.ts
 declare const systemModifiers: readonly ["ctrl", "shift", "alt", "meta"];
 type SystemModifiers = (typeof systemModifiers)[number];
 type CompatModifiers = keyof typeof keyNames;
@@ -82,8 +71,6 @@ export declare const withKeys: <T extends (event: KeyboardEvent) => any>(fn: T &
   };
 }, modifiers: string[]) => T;
 type VOnDirective = Directive<any, any, VOnModifiers>;
-//#endregion
-//#region temp/packages/runtime-dom/src/directives/vModel.d.ts
 type AssignerFn = (value: any) => void;
 declare const assignKey: unique symbol;
 declare const initialValueKey: unique symbol;
@@ -98,8 +85,6 @@ export declare const vModelRadio: ModelDirective<HTMLInputElement>;
 export declare const vModelSelect: ModelDirective<HTMLSelectElement, "number">;
 export declare const vModelDynamic: ObjectDirective<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>;
 type VModelDirective = typeof vModelText | typeof vModelCheckbox | typeof vModelSelect | typeof vModelRadio | typeof vModelDynamic;
-//#endregion
-//#region temp/packages/runtime-dom/src/jsx.d.ts
 export interface CSSProperties extends CSS.Properties<string | number>, CSS.PropertiesHyphen<string | number> {
   /**
    * The index signature was removed to enable closed typing for style
@@ -303,6 +288,8 @@ export type StyleValue = false | null | undefined | string | CSSProperties | Arr
 export type ClassValue = false | null | undefined | string | Record<string, any> | Array<ClassValue>;
 export interface HTMLAttributes extends AriaAttributes, EventHandlers<Events> {
   innerHTML?: string | undefined;
+  innerText?: string | undefined;
+  textContent?: string | undefined;
   class?: ClassValue | undefined;
   style?: StyleValue | undefined;
   accesskey?: string | undefined;
@@ -773,6 +760,7 @@ export interface WebViewHTMLAttributes extends HTMLAttributes {
 }
 export interface SVGAttributes extends AriaAttributes, EventHandlers<Events> {
   innerHTML?: string | undefined;
+  textContent?: string | undefined;
   /**
    * SVG Styling Attributes
    * @see https://www.w3.org/TR/SVG/styling.html#ElementSpecificStyling
@@ -1311,8 +1299,6 @@ export interface ReservedProps {
   ref_key?: string | undefined;
 }
 export type NativeElements = { [K in keyof IntrinsicElementAttributes]: IntrinsicElementAttributes[K] & ReservedProps; };
-//#endregion
-//#region temp/packages/runtime-dom/src/apiCustomElement.d.ts
 export type VueElementConstructor<P = {}> = {
   new (initialProps?: Record<string, any>): VueElement & P;
 };
@@ -1414,18 +1400,12 @@ export declare function useHost(caller?: string): VueElementBase | null;
  * of a `defineCustomElement` component.
  */
 export declare function useShadowRoot(): ShadowRoot | null;
-//#endregion
-//#region temp/packages/runtime-dom/src/helpers/useCssModule.d.ts
 export declare function useCssModule(name?: string): Record<string, string>;
-//#endregion
-//#region temp/packages/runtime-dom/src/helpers/useCssVars.d.ts
 /**
  * Runtime helper for SFC's CSS variable injection feature.
  * @private
  */
 export declare function useCssVars(getter: (ctx: any) => Record<string, unknown>): void;
-//#endregion
-//#region temp/packages/runtime-dom/src/index.d.ts
 /**
  * This is a stub implementation to prevent the need to use dom types.
  *
@@ -1461,4 +1441,3 @@ export declare const render: RootRenderFunction<Element | ShadowRoot>;
 export declare const hydrate: RootHydrateFunction;
 export declare const createApp: CreateAppFunction<Element, Component>;
 export declare const createSSRApp: CreateAppFunction<Element>;
-//#endregion

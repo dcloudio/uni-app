@@ -1,5 +1,5 @@
 /**
-  * @vue/compiler-ssr v3.6.0-rc.17
+  * @vue/compiler-ssr v3.6.0-rc.18
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -9,7 +9,7 @@ Object.defineProperties(exports, {
 });
 let _vue_compiler_dom = require("@vue/compiler-dom");
 let _vue_shared = require("@vue/shared");
-//#region packages/compiler-ssr/src/runtimeHelpers.ts
+// packages/compiler-ssr/src/runtimeHelpers.ts
 const SSR_INTERPOLATE = Symbol(`ssrInterpolate`);
 const SSR_RENDER_VNODE = Symbol(`ssrRenderVNode`);
 const SSR_RENDER_DYNAMIC_COMPONENT = Symbol(`ssrRenderDynamicComponent`);
@@ -55,8 +55,7 @@ const ssrHelpers = {
 	[SSR_GET_DIRECTIVE_PROPS]: `ssrGetDirectiveProps`
 };
 (0, _vue_compiler_dom.registerRuntimeHelpers)(ssrHelpers);
-//#endregion
-//#region packages/compiler-ssr/src/transforms/ssrVIf.ts
+// packages/compiler-ssr/src/transforms/ssrVIf.ts
 const ssrTransformIf = (0, _vue_compiler_dom.createStructuralDirectiveTransform)(/^(?:if|else|else-if)$/, _vue_compiler_dom.processIf);
 function ssrProcessIf(node, context, disableNestedFragments = false, disableComment = false) {
 	const { branches } = node;
@@ -103,8 +102,7 @@ function hasLookalikeBranches(branches) {
 	}
 	return false;
 }
-//#endregion
-//#region packages/compiler-ssr/src/transforms/ssrVFor.ts
+// packages/compiler-ssr/src/transforms/ssrVFor.ts
 const ssrTransformFor = (0, _vue_compiler_dom.createStructuralDirectiveTransform)("for", _vue_compiler_dom.processFor);
 function ssrProcessFor(node, context, disableNestedFragments = false) {
 	const needFragmentWrapper = !disableNestedFragments && (node.children.length !== 1 || node.children[0].type !== 1);
@@ -114,8 +112,7 @@ function ssrProcessFor(node, context, disableNestedFragments = false) {
 	context.pushStatement((0, _vue_compiler_dom.createCallExpression)(context.helper(SSR_RENDER_LIST), [node.source, renderLoop]));
 	if (!disableNestedFragments) context.pushStringPart(`<!--]-->`);
 }
-//#endregion
-//#region packages/compiler-ssr/src/errors.ts
+// packages/compiler-ssr/src/errors.ts
 function createSSRCompilerError(code, loc) {
 	return (0, _vue_compiler_dom.createCompilerError)(code, loc, SSRErrorMessages);
 }
@@ -124,8 +121,7 @@ const SSRErrorMessages = {
 	[66]: `Missing the 'to' prop on teleport element.`,
 	[67]: `Invalid AST node during SSR transform.`
 };
-//#endregion
-//#region packages/compiler-ssr/src/transforms/ssrTransformTeleport.ts
+// packages/compiler-ssr/src/transforms/ssrTransformTeleport.ts
 function ssrProcessTeleport(node, context) {
 	const targetProp = (0, _vue_compiler_dom.findProp)(node, "to");
 	if (!targetProp) {
@@ -151,8 +147,7 @@ function ssrProcessTeleport(node, context) {
 		`_parent`
 	]));
 }
-//#endregion
-//#region packages/compiler-ssr/src/transforms/ssrTransformSuspense.ts
+// packages/compiler-ssr/src/transforms/ssrTransformSuspense.ts
 const wipMap$3 = /* @__PURE__ */ new WeakMap();
 function ssrTransformSuspense(node, context) {
 	return () => {
@@ -183,8 +178,7 @@ function ssrProcessSuspense(node, context) {
 	}
 	context.pushStatement((0, _vue_compiler_dom.createCallExpression)(context.helper(SSR_RENDER_SUSPENSE), [`_push`, slotsExp]));
 }
-//#endregion
-//#region packages/compiler-ssr/src/transforms/ssrInjectFallthroughAttrs.ts
+// packages/compiler-ssr/src/transforms/ssrInjectFallthroughAttrs.ts
 const slotAttrsBinds = /* @__PURE__ */ new WeakMap();
 const slotBodies = /* @__PURE__ */ new WeakSet();
 const ssrInjectFallthroughAttrs = (node, context) => {
@@ -242,8 +236,7 @@ function injectFallthroughAttrs(node, attrs) {
 		if (attrs === `_slotAttrs`) slotAttrsBinds.set(node, bind);
 	}
 }
-//#endregion
-//#region packages/compiler-ssr/src/transforms/ssrTransformElement.ts
+// packages/compiler-ssr/src/transforms/ssrTransformElement.ts
 const rawChildrenMap = /* @__PURE__ */ new WeakMap();
 const tagSpecificDOMProps = {
 	form: "acceptCharset",
@@ -262,7 +255,7 @@ const ssrTransformElement = (node, context) => {
 		const lines = linesBinding === null || linesBinding === void 0 ? void 0 : linesBinding.exp;
 		if (linesBinding) node.props.splice(node.props.indexOf(linesBinding), 1);
 		const openTag = [`<${node.tag}`];
-		const needTagForRuntime = node.tag === "textarea" || node.tag.indexOf("-") > 0;
+		const needTagForRuntime = node.tag === "textarea" || node.tag.indexOf("-") > 0 || (0, _vue_shared.isSVGTag)(node.tag) && (node.ns === 1 || !(0, _vue_shared.isHTMLTag)(node.tag));
 		const hasDynamicVBind = (0, _vue_compiler_dom.hasDynamicKeyVBind)(node);
 		const hasCustomDir = node.props.some((p) => p.type === 7 && !(0, _vue_shared.isBuiltInDirective)(p.name));
 		const vShowPropIndex = node.props.findIndex((i) => i.type === 7 && i.name === "show");
@@ -289,17 +282,19 @@ const ssrTransformElement = (node, context) => {
 						propsExp.arguments = [(0, _vue_compiler_dom.createAssignmentExpression)((0, _vue_compiler_dom.createSimpleExpression)(tempId, false), mergedProps)];
 						rawChildrenMap.set(node, (0, _vue_compiler_dom.createCallExpression)(context.helper(SSR_INTERPOLATE), [(0, _vue_compiler_dom.createConditionalExpression)((0, _vue_compiler_dom.createSimpleExpression)(`${tempId} && "value" in ${tempId}`, false), (0, _vue_compiler_dom.createSimpleExpression)(`${tempId}.value`, false), (0, _vue_compiler_dom.createSimpleExpression)(existingText ? existingText.content : ``, true), false)]));
 					}
-				} else if (node.tag === "input") {
-					const vModel = findVModel(node);
+				} else {
+					let tempId;
+					const vModel = node.tag === "input" || context.isCustomElement(node.tag) ? findVModel(node) : void 0;
 					if (vModel) {
-						const tempId = `_temp${context.temps++}`;
+						tempId = `_temp${context.temps++}`;
 						const tempExp = (0, _vue_compiler_dom.createSimpleExpression)(tempId, false);
 						propsExp.arguments = [(0, _vue_compiler_dom.createSequenceExpression)([(0, _vue_compiler_dom.createAssignmentExpression)(tempExp, mergedProps), (0, _vue_compiler_dom.createCallExpression)(context.helper(_vue_compiler_dom.MERGE_PROPS), [tempExp, (0, _vue_compiler_dom.createCallExpression)(context.helper(SSR_GET_DYNAMIC_MODEL_PROPS), [tempExp, vModel.exp])])])];
 					}
-				} else if (directives.length && !node.children.length) {
-					if (!hasContentOverrideDirective(node)) {
-						const tempId = `_temp${context.temps++}`;
-						propsExp.arguments = [(0, _vue_compiler_dom.createAssignmentExpression)((0, _vue_compiler_dom.createSimpleExpression)(tempId, false), mergedProps)];
+					if (node.tag !== "input" && directives.length && !node.children.length && !hasContentOverrideDirective(node)) {
+						if (!tempId) {
+							tempId = `_temp${context.temps++}`;
+							propsExp.arguments = [(0, _vue_compiler_dom.createAssignmentExpression)((0, _vue_compiler_dom.createSimpleExpression)(tempId, false), mergedProps)];
+						}
 						rawChildrenMap.set(node, (0, _vue_compiler_dom.createConditionalExpression)((0, _vue_compiler_dom.createSimpleExpression)(`"textContent" in ${tempId}`, false), (0, _vue_compiler_dom.createCallExpression)(context.helper(SSR_INTERPOLATE), [(0, _vue_compiler_dom.createSimpleExpression)(`${tempId}.textContent`, false)]), (0, _vue_compiler_dom.createSimpleExpression)(`${tempId}.innerHTML ?? ''`, false), false));
 					}
 				}
@@ -466,8 +461,7 @@ function ssrProcessElement(node, context) {
 	else if (node.children.length) processChildren(node, context);
 	if (!isVoidTag(node.tag)) context.pushStringPart(`</${node.tag}>`);
 }
-//#endregion
-//#region packages/compiler-ssr/src/transforms/ssrTransformTransitionGroup.ts
+// packages/compiler-ssr/src/transforms/ssrTransformTransitionGroup.ts
 const wipMap$2 = /* @__PURE__ */ new WeakMap();
 function ssrTransformTransitionGroup(node, context) {
 	return () => {
@@ -528,8 +522,7 @@ function ssrProcessTransitionGroup(node, context) {
 		}
 	} else processChildren(node, context, true, disableNestedFragments, true);
 }
-//#endregion
-//#region packages/compiler-ssr/src/transforms/ssrTransformTransition.ts
+// packages/compiler-ssr/src/transforms/ssrTransformTransition.ts
 const wipMap$1 = /* @__PURE__ */ new WeakMap();
 function ssrTransformTransition(node, context) {
 	return () => {
@@ -546,8 +539,7 @@ function ssrProcessTransition(node, context) {
 		context.pushStringPart(`</template>`);
 	} else processChildren(node, context, false, disableNestedFragments);
 }
-//#endregion
-//#region packages/compiler-ssr/src/transforms/ssrTransformComponent.ts
+// packages/compiler-ssr/src/transforms/ssrTransformComponent.ts
 const wipMap = /* @__PURE__ */ new WeakMap();
 const WIP_SLOT = Symbol();
 const componentTypeMap = /* @__PURE__ */ new WeakMap();
@@ -679,7 +671,7 @@ function createVNodeSlotBranch(slotProps, vFor, children, parentContext) {
 		}
 	};
 	const wrapperProps = [];
-	if (slotProps) wrapperProps.push({
+	if (slotProps || vFor) wrapperProps.push({
 		type: 7,
 		name: "slot",
 		exp: slotProps,
@@ -742,8 +734,7 @@ function needsUniTextMode(children) {
 		return false;
 	});
 }
-//#endregion
-//#region packages/compiler-ssr/src/transforms/ssrTransformSlotOutlet.ts
+// packages/compiler-ssr/src/transforms/ssrTransformSlotOutlet.ts
 const ssrTransformSlotOutlet = (node, context) => {
 	if ((0, _vue_compiler_dom.isSlotOutlet)(node)) {
 		const { slotName, slotProps } = (0, _vue_compiler_dom.processSlotOutlet)(node, context);
@@ -794,8 +785,7 @@ function ssrProcessSlotOutlet(node, context) {
 	}
 	context.pushStatement(node.ssrCodegenNode);
 }
-//#endregion
-//#region packages/compiler-ssr/src/ssrCodegenTransform.ts
+// packages/compiler-ssr/src/ssrCodegenTransform.ts
 function ssrCodegenTransform(ast, options) {
 	const context = createSSRTransformContext(ast, options);
 	if (options.ssrCssVars) {
@@ -939,8 +929,7 @@ function processChildrenAsStatement(parent, parentContext, asFragment = false, w
 	processChildren(parent, childContext, asFragment);
 	return (0, _vue_compiler_dom.createBlockStatement)(childContext.body);
 }
-//#endregion
-//#region packages/compiler-ssr/src/transforms/ssrVModel.ts
+// packages/compiler-ssr/src/transforms/ssrVModel.ts
 const ssrTransformModel = (dir, node, context) => {
 	const model = dir.exp;
 	function checkDuplicatedValue() {
@@ -964,26 +953,21 @@ const ssrTransformModel = (dir, node, context) => {
 	}
 	if (node.tagType === 0) {
 		const res = { props: [] };
-		if (node.tag === "input") {
+		if (node.tag === "input" || context.isCustomElement(node.tag)) {
 			const defaultProps = [(0, _vue_compiler_dom.createObjectProperty)(`value`, model)];
 			const type = (0, _vue_compiler_dom.findProp)(node, "type");
 			if (type) {
-				const value = findValueBinding(node);
-				if (type.type === 7) res.ssrTagParts = [(0, _vue_compiler_dom.createCallExpression)(context.helper(SSR_RENDER_DYNAMIC_MODEL), [
-					type.exp,
-					model,
-					value
-				])];
+				const value = findValueBinding(node, "undefined");
+				const modelArgs = [model, value];
+				const trueValueBinding = (0, _vue_compiler_dom.findProp)(node, "true-value");
+				if (trueValueBinding) modelArgs.push(trueValueBinding.type === 6 ? (0, _vue_compiler_dom.createSimpleExpression)(trueValueBinding.value.content, true) : trueValueBinding.exp);
+				if (type.type === 7) res.ssrTagParts = [(0, _vue_compiler_dom.createCallExpression)(context.helper(SSR_RENDER_DYNAMIC_MODEL), [type.exp, ...modelArgs])];
 				else if (type.value) switch (type.value.content) {
 					case "radio":
 						res.props = [(0, _vue_compiler_dom.createObjectProperty)(`checked`, (0, _vue_compiler_dom.createCallExpression)(context.helper(SSR_LOOSE_EQUAL), [model, value]))];
 						break;
 					case "checkbox":
-						const trueValueBinding = (0, _vue_compiler_dom.findProp)(node, "true-value");
-						if (trueValueBinding) {
-							const trueValue = trueValueBinding.type === 6 ? JSON.stringify(trueValueBinding.value.content) : trueValueBinding.exp;
-							res.props = [(0, _vue_compiler_dom.createObjectProperty)(`checked`, (0, _vue_compiler_dom.createCallExpression)(context.helper(SSR_LOOSE_EQUAL), [model, trueValue]))];
-						} else res.props = [(0, _vue_compiler_dom.createObjectProperty)(`checked`, (0, _vue_compiler_dom.createConditionalExpression)((0, _vue_compiler_dom.createCallExpression)(`Array.isArray`, [model]), (0, _vue_compiler_dom.createCallExpression)(context.helper(SSR_LOOSE_CONTAIN), [model, value]), model))];
+						res.ssrTagParts = [(0, _vue_compiler_dom.createCallExpression)(context.helper(SSR_RENDER_DYNAMIC_MODEL), [(0, _vue_compiler_dom.createSimpleExpression)("checkbox", true), ...modelArgs])];
 						break;
 					case "file":
 						context.onError((0, _vue_compiler_dom.createDOMCompilerError)(60, dir.loc));
@@ -1004,35 +988,32 @@ const ssrTransformModel = (dir, node, context) => {
 		return res;
 	} else return (0, _vue_compiler_dom.transformModel)(dir, node, context);
 };
-function findValueBinding(node) {
+function findValueBinding(node, defaultValue = "null") {
 	const valueBinding = (0, _vue_compiler_dom.findProp)(node, "value");
-	return valueBinding ? valueBinding.type === 7 ? valueBinding.exp : (0, _vue_compiler_dom.createSimpleExpression)(valueBinding.value.content, true) : (0, _vue_compiler_dom.createSimpleExpression)(`null`, false);
+	return valueBinding ? valueBinding.type === 7 ? valueBinding.exp : (0, _vue_compiler_dom.createSimpleExpression)(valueBinding.value.content, true) : (0, _vue_compiler_dom.createSimpleExpression)(defaultValue, false);
 }
-//#endregion
-//#region packages/compiler-ssr/src/transforms/ssrVShow.ts
+// packages/compiler-ssr/src/transforms/ssrVShow.ts
 const ssrTransformShow = (dir, node, context) => {
 	if (!dir.exp) context.onError((0, _vue_compiler_dom.createDOMCompilerError)(62));
 	return { props: [(0, _vue_compiler_dom.createObjectProperty)(`style`, (0, _vue_compiler_dom.createConditionalExpression)(dir.exp, (0, _vue_compiler_dom.createSimpleExpression)(`null`, false), (0, _vue_compiler_dom.createObjectExpression)([(0, _vue_compiler_dom.createObjectProperty)(`display`, (0, _vue_compiler_dom.createSimpleExpression)(`none`, true))]), false))] };
 };
-//#endregion
-//#region packages/compiler-ssr/src/transforms/ssrInjectCssVars.ts
+// packages/compiler-ssr/src/transforms/ssrInjectCssVars.ts
 const ssrInjectCssVars = (node, context) => {
 	if (!context.ssrCssVars) return;
 	if (node.type === 0) context.identifiers._cssVars = 1;
 	const parent = context.parent;
 	if (!parent || parent.type !== 0) return;
-	if (node.type === 10 || node.type === 11) for (const child of node.children) injectCssVars(child);
-	else injectCssVars(node);
+	if (node.type === 10 || node.type === 11) for (const child of node.children) injectCssVars(child, context);
+	else injectCssVars(node, context);
 };
-const isTransparentBuiltin = (tag) => tag === "suspense" || tag === "Suspense" || tag === "keep-alive" || tag === "KeepAlive" || tag === "teleport" || tag === "Teleport";
-function injectCssVars(node) {
+const isTransparentBuiltin = (tag, context) => !!(0, _vue_compiler_dom.isCoreComponent)(tag) || context.isBuiltInComponent(tag) === _vue_compiler_dom.TRANSITION;
+function injectCssVars(node, context) {
 	if (node.type === 1 && node.tagType === 3) {
-		node.children.forEach(injectCssVars);
+		for (const child of node.children) injectCssVars(child, context);
 		return;
 	}
 	if (node.type === 1 && (node.tagType === 0 || node.tagType === 1)) {
-		if (isTransparentBuiltin(node.tag)) for (const child of node.children) if (child.type === 1 && child.tagType === 3) child.children.forEach(injectCssVars);
-		else injectCssVars(child);
+		if (isTransparentBuiltin(node.tag, context)) for (const child of node.children) injectCssVars(child, context);
 		else node.props.push({
 			type: 7,
 			name: "bind",
@@ -1043,8 +1024,7 @@ function injectCssVars(node) {
 		});
 	}
 }
-//#endregion
-//#region packages/compiler-ssr/src/index.ts
+// packages/compiler-ssr/src/index.ts
 function compile(source, options = {}) {
 	options = {
 		...options,
@@ -1091,5 +1071,4 @@ function compile(source, options = {}) {
 	ssrCodegenTransform(ast, options);
 	return (0, _vue_compiler_dom.generate)(ast, options);
 }
-//#endregion
 exports.compile = compile;

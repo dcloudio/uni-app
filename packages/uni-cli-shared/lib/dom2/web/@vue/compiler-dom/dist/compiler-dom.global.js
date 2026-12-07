@@ -1,11 +1,11 @@
 /**
-  * @vue/compiler-dom v3.6.0-rc.17
+  * @vue/compiler-dom v3.6.0-rc.18
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
 var VueCompilerDOM = (function(exports) {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
-	//#region packages/shared/src/makeMap.ts
+	// packages/shared/src/makeMap.ts
 	/**
 	* Make a map and return a function for checking if a key
 	* is in that map.
@@ -19,8 +19,7 @@ var VueCompilerDOM = (function(exports) {
 		for (const key of str.split(",")) map[key] = 1;
 		return (val) => val in map;
 	}
-	//#endregion
-	//#region packages/shared/src/general.ts
+	// packages/shared/src/general.ts
 	const EMPTY_OBJ = Object.freeze({});
 	Object.freeze([]);
 	const NOOP = () => {};
@@ -77,8 +76,7 @@ var VueCompilerDOM = (function(exports) {
 	const getModifierPropName = (name) => {
 		return `${name === "modelValue" || name === "model-value" ? "model" : name}Modifiers${name === "model" ? "$" : ""}`;
 	};
-	//#endregion
-	//#region packages/shared/src/patchFlags.ts
+	// packages/shared/src/patchFlags.ts
 	/**
 	* dev only flag -> name mapping
 	*/
@@ -98,8 +96,7 @@ var VueCompilerDOM = (function(exports) {
 		[-1]: `CACHED`,
 		[-2]: `BAIL`
 	};
-	//#endregion
-	//#region packages/shared/src/slotFlags.ts
+	// packages/shared/src/slotFlags.ts
 	/**
 	* Dev only
 	*/
@@ -108,8 +105,7 @@ var VueCompilerDOM = (function(exports) {
 		[2]: "DYNAMIC",
 		[3]: "FORWARDED"
 	};
-	//#endregion
-	//#region packages/shared/src/codeframe.ts
+	// packages/shared/src/codeframe.ts
 	const range = 2;
 	function generateCodeFrame(source, start = 0, end = source.length) {
 		start = Math.max(0, Math.min(start, source.length));
@@ -146,8 +142,7 @@ var VueCompilerDOM = (function(exports) {
 		}
 		return res.join("\n");
 	}
-	//#endregion
-	//#region packages/shared/src/normalizeProp.ts
+	// packages/shared/src/normalizeProp.ts
 	const listDelimiterRE = /;(?![^(]*\))/g;
 	const propertyDelimiterRE = /:([^]+)/;
 	const styleCommentRE = /"(?:[^"\\]|\\[^])*"|'(?:[^'\\]|\\[^])*'|\\[^]|\/\*[^]*?\*\//g;
@@ -161,8 +156,7 @@ var VueCompilerDOM = (function(exports) {
 		});
 		return ret;
 	}
-	//#endregion
-	//#region packages/shared/src/domTagConfig.ts
+	// packages/shared/src/domTagConfig.ts
 	const HTML_TAGS = "html,body,base,head,link,meta,style,title,address,article,aside,footer,header,hgroup,h1,h2,h3,h4,h5,h6,nav,section,div,dd,dl,dt,figcaption,figure,picture,hr,img,li,main,ol,p,pre,ul,a,b,abbr,bdi,bdo,br,cite,code,data,dfn,em,i,kbd,mark,q,rp,rt,ruby,s,samp,small,span,strong,sub,sup,time,u,var,wbr,area,audio,map,track,video,embed,object,param,source,canvas,script,noscript,del,ins,caption,col,colgroup,table,thead,tbody,td,th,tr,button,datalist,fieldset,form,input,label,legend,meter,optgroup,option,output,progress,select,textarea,details,dialog,menu,summary,template,blockquote,iframe,tfoot";
 	const SVG_TAGS = "svg,animate,animateMotion,animateTransform,circle,clipPath,color-profile,defs,desc,discard,ellipse,feBlend,feColorMatrix,feComponentTransfer,feComposite,feConvolveMatrix,feDiffuseLighting,feDisplacementMap,feDistantLight,feDropShadow,feFlood,feFuncA,feFuncB,feFuncG,feFuncR,feGaussianBlur,feImage,feMerge,feMergeNode,feMorphology,feOffset,fePointLight,feSpecularLighting,feSpotLight,feTile,feTurbulence,filter,foreignObject,g,hatch,hatchpath,image,line,linearGradient,marker,mask,mesh,meshgradient,meshpatch,meshrow,metadata,mpath,path,pattern,polygon,polyline,radialGradient,rect,set,solidcolor,stop,switch,symbol,text,textPath,title,tspan,unknown,use,view";
 	const MATH_TAGS = "annotation,annotation-xml,maction,maligngroup,malignmark,math,menclose,merror,mfenced,mfrac,mfraction,mglyph,mi,mlabeledtr,mlongdiv,mmultiscripts,mn,mo,mover,mpadded,mphantom,mprescripts,mroot,mrow,ms,mscarries,mscarry,msgroup,msline,mspace,msqrt,msrow,mstack,mstyle,msub,msubsup,msup,mtable,mtd,mtext,mtr,munder,munderover,none,semantics";
@@ -187,8 +181,7 @@ var VueCompilerDOM = (function(exports) {
 	* Do NOT use in runtime code paths unless behind `__DEV__` flag.
 	*/
 	const isVoidTag = /*@__PURE__*/ makeMap(VOID_TAGS);
-	//#endregion
-	//#region packages/compiler-core/src/runtimeHelpers.ts
+	// packages/compiler-core/src/runtimeHelpers.ts
 	const FRAGMENT = Symbol(`Fragment`);
 	const TELEPORT = Symbol(`Teleport`);
 	const SUSPENSE = Symbol(`Suspense`);
@@ -281,8 +274,7 @@ var VueCompilerDOM = (function(exports) {
 			helperNameMap[s] = helpers[s];
 		});
 	}
-	//#endregion
-	//#region packages/compiler-core/src/ast.ts
+	// packages/compiler-core/src/ast.ts
 	const NodeTypes = {
 		"ROOT": 0,
 		"0": "ROOT",
@@ -558,8 +550,7 @@ var VueCompilerDOM = (function(exports) {
 			helper(getVNodeBlockHelper(inSSR, node.isComponent));
 		}
 	}
-	//#endregion
-	//#region packages/compiler-core/src/tokenizer.ts
+	// packages/compiler-core/src/tokenizer.ts
 	const defaultDelimitersOpen = new Uint8Array([123, 123]);
 	const defaultDelimitersClose = new Uint8Array([125, 125]);
 	/**
@@ -678,6 +669,7 @@ var VueCompilerDOM = (function(exports) {
 			this.index = 0;
 			this.baseState = 1;
 			this.inRCDATA = false;
+			this.inVPre = false;
 			this.currentSequence = void 0;
 			this.newlines.length = 0;
 			this.delimiterOpen = defaultDelimitersOpen;
@@ -1268,8 +1260,7 @@ var VueCompilerDOM = (function(exports) {
 		}
 		emitCodePoint(cp, consumed) {}
 	};
-	//#endregion
-	//#region packages/compiler-core/src/compat/compatConfig.ts
+	// packages/compiler-core/src/compat/compatConfig.ts
 	const CompilerDeprecationTypes = {
 		"COMPILER_IS_ON_ELEMENT": "COMPILER_IS_ON_ELEMENT",
 		"COMPILER_V_BIND_SYNC": "COMPILER_V_BIND_SYNC",
@@ -1335,8 +1326,7 @@ var VueCompilerDOM = (function(exports) {
 		if (loc) err.loc = loc;
 		context.onWarn(err);
 	}
-	//#endregion
-	//#region packages/compiler-core/src/errors.ts
+	// packages/compiler-core/src/errors.ts
 	function defaultOnError(error) {
 		throw error;
 	}
@@ -1519,8 +1509,7 @@ var VueCompilerDOM = (function(exports) {
 		[51]: `"scopeId" option is only supported in module mode.`,
 		[54]: ``
 	};
-	//#endregion
-	//#region packages/compiler-core/src/babelUtils.ts
+	// packages/compiler-core/src/babelUtils.ts
 	/**
 	* Return value indicates whether the AST walked can be a constant
 	*/
@@ -1654,8 +1643,7 @@ var VueCompilerDOM = (function(exports) {
 		}
 		return false;
 	}
-	//#endregion
-	//#region packages/compiler-core/src/utils.ts
+	// packages/compiler-core/src/utils.ts
 	const isStaticExp = (p) => p.type === 4 && p.isStatic;
 	function isCoreComponent(tag) {
 		switch (tag) {
@@ -1938,8 +1926,7 @@ var VueCompilerDOM = (function(exports) {
 	function isCommentOrWhitespace(node) {
 		return node.type === 3 || isWhitespaceText(node);
 	}
-	//#endregion
-	//#region packages/compiler-core/src/parser.ts
+	// packages/compiler-core/src/parser.ts
 	const defaultParserOptions = {
 		parseMode: "base",
 		ns: 0,
@@ -2448,6 +2435,9 @@ var VueCompilerDOM = (function(exports) {
 		currentAttrValue = "";
 		currentAttrStartIndex = -1;
 		currentAttrEndIndex = -1;
+		inPre = 0;
+		inVPre = false;
+		currentVPreBoundary = null;
 		stack.length = 0;
 	}
 	function baseParse(input, options) {
@@ -2473,8 +2463,7 @@ var VueCompilerDOM = (function(exports) {
 		currentRoot = null;
 		return root;
 	}
-	//#endregion
-	//#region packages/compiler-core/src/transforms/cacheStatic.ts
+	// packages/compiler-core/src/transforms/cacheStatic.ts
 	function cacheStatic(root, context) {
 		walk(root, void 0, context, !!getSingleElementRoot(root));
 	}
@@ -2668,8 +2657,7 @@ var VueCompilerDOM = (function(exports) {
 		const codegenNode = node.codegenNode;
 		if (codegenNode.type === 13) return codegenNode.props;
 	}
-	//#endregion
-	//#region packages/compiler-core/src/transform.ts
+	// packages/compiler-core/src/transform.ts
 	function getSelfName(filename) {
 		const nameMatch = filename.replace(/\?.*$/, "").match(/([^/\\]+)\.\w+$/);
 		return nameMatch ? capitalize(camelize(nameMatch[1])) : null;
@@ -2881,8 +2869,7 @@ var VueCompilerDOM = (function(exports) {
 			}
 		};
 	}
-	//#endregion
-	//#region packages/compiler-core/src/codegen.ts
+	// packages/compiler-core/src/codegen.ts
 	const PURE_ANNOTATION = `/*@__PURE__*/`;
 	const aliasHelper = (s) => `${helperNameMap[s]}: _${helperNameMap[s]}`;
 	const NewlineType = {
@@ -3320,8 +3307,7 @@ var VueCompilerDOM = (function(exports) {
 		push(`)`);
 		if (needArraySpread) push(`)]`);
 	}
-	//#endregion
-	//#region packages/compiler-core/src/validateExpression.ts
+	// packages/compiler-core/src/validateExpression.ts
 	const prohibitedKeywordRE = new RegExp("\\b" + "arguments,await,break,case,catch,class,const,continue,debugger,default,delete,do,else,export,extends,finally,for,function,if,import,let,new,return,super,switch,throw,try,var,void,while,with,yield".split(",").join("\\b|\\b") + "\\b");
 	const stripStringRE = /'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*\$\{|\}(?:[^`\\]|\\.)*`|`(?:[^`\\]|\\.)*`/g;
 	/**
@@ -3341,8 +3327,7 @@ var VueCompilerDOM = (function(exports) {
 			context.onError(createCompilerError(46, node.loc, void 0, message));
 		}
 	}
-	//#endregion
-	//#region packages/compiler-core/src/transforms/transformExpression.ts
+	// packages/compiler-core/src/transforms/transformExpression.ts
 	const isLiteralWhitelisted = /*@__PURE__*/ makeMap("true,false,null,this");
 	const transformExpression = (node, context) => {
 		if (node.type === 5) node.content = processExpression(node.content, context);
@@ -3368,8 +3353,7 @@ var VueCompilerDOM = (function(exports) {
 		else if (exp.type === 4) return exp.content;
 		else return exp.children.map(stringifyExpression).join("");
 	}
-	//#endregion
-	//#region packages/compiler-core/src/transforms/vIf.ts
+	// packages/compiler-core/src/transforms/vIf.ts
 	const transformIf = createStructuralDirectiveTransform(/^(?:if|else|else-if)$/, (node, dir, context) => {
 		return processIf(node, dir, context, (ifNode, branch, isRoot) => {
 			const siblings = context.parent.children;
@@ -3492,8 +3476,7 @@ var VueCompilerDOM = (function(exports) {
 			else return node;
 		} else if (node.type === 20) node = node.value;
 	}
-	//#endregion
-	//#region packages/compiler-core/src/transforms/vFor.ts
+	// packages/compiler-core/src/transforms/vFor.ts
 	const transformFor = createStructuralDirectiveTransform("for", (node, dir, context) => {
 		const { helper, removeHelper } = context;
 		return processFor(node, dir, context, (forNode) => {
@@ -3626,8 +3609,7 @@ var VueCompilerDOM = (function(exports) {
 		while (i--) if (args[i]) break;
 		return args.slice(0, i + 1).map((arg, i) => arg || createSimpleExpression(`_`.repeat(i + 1), false));
 	}
-	//#endregion
-	//#region packages/compiler-core/src/transforms/vSlot.ts
+	// packages/compiler-core/src/transforms/vSlot.ts
 	const defaultFallback = createSimpleExpression(`undefined`, false);
 	const trackSlotScopes = (node, context) => {
 		if (node.type === 1 && (node.tagType === 1 || node.tagType === 3)) {
@@ -3774,8 +3756,7 @@ var VueCompilerDOM = (function(exports) {
 		}
 		return false;
 	}
-	//#endregion
-	//#region packages/compiler-core/src/transforms/transformElement.ts
+	// packages/compiler-core/src/transforms/transformElement.ts
 	const directiveImportMap = /* @__PURE__ */ new WeakMap();
 	const transformElement = (node, context) => {
 		return function postTransformElement() {
@@ -3792,15 +3773,15 @@ var VueCompilerDOM = (function(exports) {
 			let dynamicPropNames;
 			let vnodeDirectives;
 			let needsPatch = false;
-			let isBlockRequired = false;
-			let shouldUseBlock = isDynamicComponent || vnodeTag === TELEPORT || vnodeTag === SUSPENSE || !isComponent && (tag === "svg" || tag === "foreignObject" || tag === "math");
+			let isBlockRequired = !isComponent && (tag === "svg" || tag === "foreignObject" || tag === "math");
+			let shouldUseBlock = isDynamicComponent || vnodeTag === TELEPORT || vnodeTag === SUSPENSE || isBlockRequired;
 			if (props.length > 0) {
 				const propsBuildResult = buildProps(node, context, void 0, isComponent, isDynamicComponent);
 				vnodeProps = propsBuildResult.props;
 				patchFlag = propsBuildResult.patchFlag;
 				dynamicPropNames = propsBuildResult.dynamicPropNames;
 				needsPatch = propsBuildResult.needsPatch;
-				isBlockRequired = propsBuildResult.isBlockRequired;
+				if (propsBuildResult.isBlockRequired) isBlockRequired = true;
 				const directives = propsBuildResult.directives;
 				vnodeDirectives = directives && directives.length ? createArrayExpression(directives.map((dir) => buildDirectiveArgs(dir, context))) : void 0;
 				if (propsBuildResult.shouldUseBlock) shouldUseBlock = true;
@@ -4083,8 +4064,7 @@ var VueCompilerDOM = (function(exports) {
 	function isComponentTag(tag) {
 		return tag === "component" || tag === "Component";
 	}
-	//#endregion
-	//#region packages/compiler-core/src/transforms/transformSlotOutlet.ts
+	// packages/compiler-core/src/transforms/transformSlotOutlet.ts
 	const transformSlotOutlet = (node, context) => {
 		if (isSlotOutlet(node)) {
 			const { children, loc } = node;
@@ -4142,8 +4122,7 @@ var VueCompilerDOM = (function(exports) {
 			slotProps
 		};
 	}
-	//#endregion
-	//#region packages/compiler-core/src/transforms/vOn.ts
+	// packages/compiler-core/src/transforms/vOn.ts
 	const transformOn = (dir, node, context, augmentor) => {
 		const { loc, modifiers, arg } = dir;
 		if (!dir.exp && !modifiers.length) context.onError(createCompilerError(35, loc));
@@ -4184,8 +4163,7 @@ var VueCompilerDOM = (function(exports) {
 		ret.props.forEach((p) => p.key.isHandlerKey = true);
 		return ret;
 	};
-	//#endregion
-	//#region packages/compiler-core/src/transforms/vBind.ts
+	// packages/compiler-core/src/transforms/vBind.ts
 	const transformBind = (dir, _node, context) => {
 		const { modifiers, loc } = dir;
 		const arg = dir.arg;
@@ -4219,8 +4197,7 @@ var VueCompilerDOM = (function(exports) {
 			arg.children.push(`)`);
 		}
 	};
-	//#endregion
-	//#region packages/compiler-core/src/transforms/transformText.ts
+	// packages/compiler-core/src/transforms/transformText.ts
 	const transformText = (node, context) => {
 		if (node.type === 0 || node.type === 1 || node.type === 11 || node.type === 10) return () => {
 			const children = node.children;
@@ -4261,8 +4238,7 @@ var VueCompilerDOM = (function(exports) {
 			}
 		};
 	};
-	//#endregion
-	//#region packages/compiler-core/src/transforms/vOnce.ts
+	// packages/compiler-core/src/transforms/vOnce.ts
 	const seen$1 = /* @__PURE__ */ new WeakSet();
 	const transformOnce = (node, context) => {
 		if (node.type === 1 && findDir(node, "once", true)) {
@@ -4277,8 +4253,7 @@ var VueCompilerDOM = (function(exports) {
 			};
 		}
 	};
-	//#endregion
-	//#region packages/compiler-core/src/transforms/vModel.ts
+	// packages/compiler-core/src/transforms/vModel.ts
 	const transformModel = (dir, node, context) => {
 		const { exp, arg } = dir;
 		if (!exp) {
@@ -4319,8 +4294,7 @@ var VueCompilerDOM = (function(exports) {
 	function createTransformProps(props = []) {
 		return { props };
 	}
-	//#endregion
-	//#region packages/compiler-core/src/compat/transformFilter.ts
+	// packages/compiler-core/src/compat/transformFilter.ts
 	const validDivisionCharRE = /[\w).+\-_$\]]/;
 	const transformFilter = (node, context) => {
 		if (!isCompatEnabled("COMPILER_FILTERS", context)) return;
@@ -4431,8 +4405,7 @@ var VueCompilerDOM = (function(exports) {
 			return `${toValidAssetId(name, "filter")}(${exp}${args !== ")" ? "," + args : args}`;
 		}
 	}
-	//#endregion
-	//#region packages/compiler-core/src/transforms/vMemo.ts
+	// packages/compiler-core/src/transforms/vMemo.ts
 	const seen = /* @__PURE__ */ new WeakSet();
 	const transformMemo = (node, context) => {
 		if (node.type === 1) {
@@ -4454,8 +4427,7 @@ var VueCompilerDOM = (function(exports) {
 			};
 		}
 	};
-	//#endregion
-	//#region packages/compiler-core/src/transforms/transformVBindShorthand.ts
+	// packages/compiler-core/src/transforms/transformVBindShorthand.ts
 	const transformVBindShorthand = (node, context) => {
 		if (node.type === 1) {
 			for (const prop of node.props) if (prop.type === 7 && prop.name === "bind" && (!prop.exp || prop.exp.type === 4 && !prop.exp.content.trim()) && prop.arg) {
@@ -4470,8 +4442,7 @@ var VueCompilerDOM = (function(exports) {
 			}
 		}
 	};
-	//#endregion
-	//#region packages/compiler-core/src/compile.ts
+	// packages/compiler-core/src/compile.ts
 	function getBaseTransformPreset(prefixIdentifiers) {
 		return [[
 			transformVBindShorthand,
@@ -4509,8 +4480,7 @@ var VueCompilerDOM = (function(exports) {
 		}));
 		return generate(ast, resolvedOptions);
 	}
-	//#endregion
-	//#region packages/compiler-core/src/options.ts
+	// packages/compiler-core/src/options.ts
 	const BindingTypes = {
 		"DATA": "data",
 		"PROPS": "props",
@@ -4523,11 +4493,9 @@ var VueCompilerDOM = (function(exports) {
 		"OPTIONS": "options",
 		"LITERAL_CONST": "literal-const"
 	};
-	//#endregion
-	//#region packages/compiler-core/src/transforms/noopDirectiveTransform.ts
+	// packages/compiler-core/src/transforms/noopDirectiveTransform.ts
 	const noopDirectiveTransform = () => ({ props: [] });
-	//#endregion
-	//#region packages/compiler-dom/src/runtimeHelpers.ts
+	// packages/compiler-dom/src/runtimeHelpers.ts
 	const V_MODEL_RADIO = Symbol(`vModelRadio`);
 	const V_MODEL_CHECKBOX = Symbol(`vModelCheckbox`);
 	const V_MODEL_TEXT = Symbol(`vModelText`);
@@ -4550,8 +4518,7 @@ var VueCompilerDOM = (function(exports) {
 		[TRANSITION]: `Transition`,
 		[TRANSITION_GROUP]: `TransitionGroup`
 	});
-	//#endregion
-	//#region packages/compiler-dom/src/decodeHtmlBrowser.ts
+	// packages/compiler-dom/src/decodeHtmlBrowser.ts
 	let decoder;
 	function decodeHtmlBrowser(raw, asAttr = false) {
 		if (!decoder) decoder = document.createElement("div");
@@ -4563,8 +4530,7 @@ var VueCompilerDOM = (function(exports) {
 			return decoder.textContent;
 		}
 	}
-	//#endregion
-	//#region packages/compiler-dom/src/parserOptions.ts
+	// packages/compiler-dom/src/parserOptions.ts
 	const parserOptions = {
 		parseMode: "html",
 		isVoidTag,
@@ -4580,21 +4546,20 @@ var VueCompilerDOM = (function(exports) {
 			let ns = parent ? parent.ns : rootNamespace;
 			if (parent && ns === 2) {
 				if (parent.tag === "annotation-xml") {
-					if (isSVGTag(tag)) return 1;
+					if (isSVGTag(tag) && !isHTMLTag(tag)) return 1;
 					if (parent.props.some((a) => a.type === 6 && a.name === "encoding" && a.value != null && (a.value.content === "text/html" || a.value.content === "application/xhtml+xml"))) ns = 0;
 				} else if (/^m(?:[ions]|text)$/.test(parent.tag) && tag !== "mglyph" && tag !== "malignmark") ns = 0;
 			} else if (parent && ns === 1) {
 				if (parent.tag === "foreignObject" || parent.tag === "desc" || parent.tag === "title") ns = 0;
 			}
 			if (ns === 0) {
-				if (isSVGTag(tag)) return 1;
+				if (isSVGTag(tag) && !isHTMLTag(tag)) return 1;
 				if (isMathMLTag(tag)) return 2;
 			}
 			return ns;
 		}
 	};
-	//#endregion
-	//#region packages/compiler-dom/src/transforms/transformStyle.ts
+	// packages/compiler-dom/src/transforms/transformStyle.ts
 	const transformStyle = (node) => {
 		if (node.type === 1) node.props.forEach((p, i) => {
 			if (p.type === 6 && p.name === "style" && p.value) node.props[i] = {
@@ -4611,8 +4576,7 @@ var VueCompilerDOM = (function(exports) {
 		const normalized = parseStringStyle(cssText);
 		return createSimpleExpression(JSON.stringify(normalized), false, loc, 3);
 	};
-	//#endregion
-	//#region packages/compiler-dom/src/errors.ts
+	// packages/compiler-dom/src/errors.ts
 	function createDOMCompilerError(code, loc) {
 		return createCompilerError(code, loc, DOMErrorMessages);
 	}
@@ -4656,8 +4620,7 @@ var VueCompilerDOM = (function(exports) {
 		[64]: `Tags with side effect (<script> and <style>) are ignored in client component templates.`,
 		[65]: ``
 	};
-	//#endregion
-	//#region packages/compiler-dom/src/transforms/vHtml.ts
+	// packages/compiler-dom/src/transforms/vHtml.ts
 	const transformVHtml = (dir, node, context) => {
 		const { exp, loc } = dir;
 		if (!exp) context.onError(createDOMCompilerError(54, loc));
@@ -4667,8 +4630,7 @@ var VueCompilerDOM = (function(exports) {
 		}
 		return { props: [createObjectProperty(createSimpleExpression(`innerHTML`, true, loc), exp || createSimpleExpression("", true))] };
 	};
-	//#endregion
-	//#region packages/compiler-dom/src/transforms/vText.ts
+	// packages/compiler-dom/src/transforms/vText.ts
 	const transformVText = (dir, node, context) => {
 		const { exp, loc } = dir;
 		if (!exp) context.onError(createDOMCompilerError(56, loc));
@@ -4678,8 +4640,7 @@ var VueCompilerDOM = (function(exports) {
 		}
 		return { props: [createObjectProperty(createSimpleExpression(`textContent`, true), exp ? getConstantType(exp, context) > 0 ? exp : createCallExpression(context.helperString(TO_DISPLAY_STRING), [exp], loc) : createSimpleExpression("", true))] };
 	};
-	//#endregion
-	//#region packages/compiler-dom/src/transforms/vModel.ts
+	// packages/compiler-dom/src/transforms/vModel.ts
 	const transformModel$1 = (dir, node, context) => {
 		const baseResult = transformModel(dir, node, context);
 		if (!baseResult.props.length || node.tagType === 1) return baseResult;
@@ -4719,8 +4680,7 @@ var VueCompilerDOM = (function(exports) {
 		baseResult.props = baseResult.props.filter((p) => !(p.key.type === 4 && p.key.content === "modelValue"));
 		return baseResult;
 	};
-	//#endregion
-	//#region packages/compiler-dom/src/transforms/vOn.ts
+	// packages/compiler-dom/src/transforms/vOn.ts
 	const isEventOptionModifier = /*@__PURE__*/ makeMap(`passive,once,capture`);
 	const isNonKeyModifier = /*@__PURE__*/ makeMap("stop,prevent,self,ctrl,shift,alt,meta,exact,middle");
 	const maybeKeyModifier = /*@__PURE__*/ makeMap("left,right");
@@ -4791,8 +4751,7 @@ var VueCompilerDOM = (function(exports) {
 			return { props: [createObjectProperty(key, handlerExp)] };
 		});
 	};
-	//#endregion
-	//#region packages/compiler-dom/src/transforms/vShow.ts
+	// packages/compiler-dom/src/transforms/vShow.ts
 	const transformShow = (dir, node, context) => {
 		const { exp, loc } = dir;
 		if (!exp) context.onError(createDOMCompilerError(62, loc));
@@ -4801,8 +4760,7 @@ var VueCompilerDOM = (function(exports) {
 			needRuntime: context.helper(V_SHOW)
 		};
 	};
-	//#endregion
-	//#region packages/compiler-dom/src/transforms/Transition.ts
+	// packages/compiler-dom/src/transforms/Transition.ts
 	const transformTransition = (node, context) => {
 		if (node.type === 1 && node.tagType === 1) {
 			if (context.isBuiltInComponent(node.tag) === TRANSITION) return postTransformTransition(node, context.onError);
@@ -4833,16 +4791,14 @@ var VueCompilerDOM = (function(exports) {
 		const child = children[0];
 		return children.length !== 1 || child.type === 11 || child.type === 9 && child.branches.some(defaultHasMultipleChildren);
 	}
-	//#endregion
-	//#region packages/compiler-dom/src/transforms/ignoreSideEffectTags.ts
+	// packages/compiler-dom/src/transforms/ignoreSideEffectTags.ts
 	const ignoreSideEffectTags = (node, context) => {
 		if (node.type === 1 && node.tagType === 0 && (node.tag === "script" || node.tag === "style")) {
 			context.onError(createDOMCompilerError(64, node.loc));
 			context.removeNode();
 		}
 	};
-	//#endregion
-	//#region packages/compiler-dom/src/htmlNesting.ts
+	// packages/compiler-dom/src/htmlNesting.ts
 	/**
 	* Copied from https://github.com/MananTank/validate-html-nesting
 	* with ISC license
@@ -5031,8 +4987,7 @@ var VueCompilerDOM = (function(exports) {
 		h5: headings,
 		h6: headings
 	};
-	//#endregion
-	//#region packages/compiler-dom/src/transforms/validateHtmlNesting.ts
+	// packages/compiler-dom/src/transforms/validateHtmlNesting.ts
 	const validateHtmlNesting = (node, context) => {
 		if (node.type === 1 && node.tagType === 0 && context.parent && context.parent.type === 1 && context.parent.tagType === 0 && !isValidHTMLNesting(context.parent.tag, node.tag)) {
 			const error = /* @__PURE__ */ new SyntaxError(`<${node.tag}> cannot be child of <${context.parent.tag}>, according to HTML specifications. This can cause hydration errors or potentially disrupt future functionality.`);
@@ -5040,8 +4995,7 @@ var VueCompilerDOM = (function(exports) {
 			context.onWarn(error);
 		}
 	};
-	//#endregion
-	//#region packages/compiler-dom/src/index.ts
+	// packages/compiler-dom/src/index.ts
 	const DOMNodeTransforms = [
 		transformStyle,
 		transformTransition,
@@ -5069,7 +5023,6 @@ var VueCompilerDOM = (function(exports) {
 	function parse(template, options = {}) {
 		return baseParse(template, extend({}, parserOptions, options));
 	}
-	//#endregion
 	exports.BASE_TRANSITION = BASE_TRANSITION;
 	exports.BindingTypes = BindingTypes;
 	exports.CAMELIZE = CAMELIZE;

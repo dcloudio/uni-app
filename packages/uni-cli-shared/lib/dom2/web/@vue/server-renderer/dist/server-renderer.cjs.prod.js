@@ -1,5 +1,5 @@
 /**
-  * @vue/server-renderer v3.6.0-rc.17
+  * @vue/server-renderer v3.6.0-rc.18
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -7,29 +7,31 @@ Object.defineProperties(exports, {
 	__esModule: { value: true },
 	[Symbol.toStringTag]: { value: "Module" }
 });
-//#region \0rolldown/runtime.js
+// \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __exportAll = (all, no_symbols) => {
-	let target = {};
+var __exportAll = (all, flags) => {
+	let target = Object.setPrototypeOf({}, null);
 	for (var name in all) __defProp(target, name, {
 		get: all[name],
 		enumerable: true
 	});
-	if (!no_symbols) __defProp(target, Symbol.toStringTag, { value: "Module" });
-	return target;
+	if (!(flags & 1)) __defProp(target, Symbol.toStringTag, { value: "Module" });
+	return flags & 2 ? target : Object.preventExtensions(target);
 };
 var __copyProps = (to, from, except, desc) => {
-	if (from && typeof from === "object" || typeof from === "function") for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-		key = keys[i];
-		if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-			get: ((k) => from[k]).bind(null, key),
-			enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-		});
+	if (from && typeof from === "object" || typeof from === "function") {
+		for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) {
+			desc = __getOwnPropDesc(from, key);
+			__defProp(to, key, {
+				get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+				enumerable: !desc || desc.enumerable
+			});
+		}
 	}
 	return to;
 };
@@ -37,13 +39,12 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 	value: mod,
 	enumerable: true
 }) : target, mod));
-//#endregion
 let _vue_runtime_dom = require("@vue/runtime-dom");
-_vue_runtime_dom = __toESM(_vue_runtime_dom);
 let _vue_shared = require("@vue/shared");
 let _dcloudio_uni_shared = require("@dcloudio/uni-shared");
 let _vue_compiler_ssr = require("@vue/compiler-ssr");
-//#region packages/server-renderer/src/helpers/ssrRenderAttrs.ts
+_vue_runtime_dom = __toESM(_vue_runtime_dom);
+// packages/server-renderer/src/helpers/ssrRenderAttrs.ts
 const shouldIgnoreProp = /*@__PURE__*/ (0, _vue_shared.makeMap)(`,key,ref,innerHTML,textContent,ref_key,ref_for`);
 function ssrRenderTextAttrs(props, lines, style) {
 	let attrs = "";
@@ -102,8 +103,7 @@ function ssrResetCssVars(raw) {
 	}
 	return raw;
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrRenderSlot.ts
+// packages/server-renderer/src/helpers/ssrRenderSlot.ts
 const { ensureValidVNode, rawVaporSlotKey: rawVaporSlotKey$1 } = _vue_runtime_dom.ssrUtils;
 let vaporSlots = 0;
 let bare = null;
@@ -232,8 +232,7 @@ function spansBuffer(buffer) {
 	}
 	return true;
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrRenderComponent.ts
+// packages/server-renderer/src/helpers/ssrRenderComponent.ts
 function ssrRenderComponent(comp, props = null, children = null, parentComponent = null, slotScopeId) {
 	if ((0, _vue_shared.isString)(comp)) {
 		const { getBuffer, push } = createBuffer();
@@ -242,8 +241,7 @@ function ssrRenderComponent(comp, props = null, children = null, parentComponent
 	}
 	return renderComponentVNode((0, _vue_runtime_dom.createVNode)(comp, props, children), parentComponent, slotScopeId);
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrRenderTeleport.ts
+// packages/server-renderer/src/helpers/ssrRenderTeleport.ts
 function ssrRenderTeleport(parentPush, contentRenderFn, target, disabled, parentComponent) {
 	parentPush("<!--teleport start-->");
 	const context = parentComponent.appContext.provides[_vue_runtime_dom.ssrContextKey];
@@ -265,14 +263,12 @@ function ssrRenderTeleport(parentPush, contentRenderFn, target, disabled, parent
 	if ((0, _vue_shared.isPromise)(teleportContent) || (0, _vue_shared.isArray)(teleportContent) && teleportContent.hasAsync) targetBuffer.hasAsync = true;
 	parentPush("<!--teleport end-->");
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrInterpolate.ts
+// packages/server-renderer/src/helpers/ssrInterpolate.ts
 function ssrInterpolate(value, uniText = false) {
 	if (!uniText) return (0, _vue_shared.escapeHtml)((0, _vue_shared.toDisplayString)(value));
 	return (0, _vue_shared.escapeHtml)((0, _vue_shared.normalizeUniText)((0, _vue_shared.toDisplayString)(value)));
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrRenderList.ts
+// packages/server-renderer/src/helpers/ssrRenderList.ts
 function ssrRenderList(source, renderItem) {
 	if ((0, _vue_shared.isArray)(source) || (0, _vue_shared.isString)(source)) for (let i = 0, l = source.length; i < l; i++) renderItem(source[i], i);
 	else if (typeof source === "number") {
@@ -291,16 +287,14 @@ function ssrRenderList(source, renderItem) {
 		}
 	}
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrRenderSuspense.ts
+// packages/server-renderer/src/helpers/ssrRenderSuspense.ts
 function ssrRenderSuspense(push, { default: renderContent }) {
 	if (renderContent) renderContent();
 	else push(`<!---->`);
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrGetDirectiveProps.ts
+// packages/server-renderer/src/helpers/ssrGetDirectiveProps.ts
 function ssrGetDirectiveProps(instance, dir, value, arg, modifiers = {}) {
-	if (typeof dir !== "function" && dir.getSSRProps) return dir.getSSRProps({
+	if ("getSSRProps" in dir && dir.getSSRProps) return dir.getSSRProps({
 		dir,
 		instance: _vue_runtime_dom.ssrUtils.getComponentPublicInstance(instance.$),
 		value,
@@ -310,16 +304,15 @@ function ssrGetDirectiveProps(instance, dir, value, arg, modifiers = {}) {
 	}, null) || {};
 	return {};
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrVModelHelpers.ts
+// packages/server-renderer/src/helpers/ssrVModelHelpers.ts
 const ssrLooseEqual = _vue_shared.looseEqual;
 function ssrLooseContain(arr, value) {
 	return (0, _vue_shared.looseIndexOf)(arr, value) > -1;
 }
-function ssrRenderDynamicModel(type, model, value) {
+function ssrRenderDynamicModel(type, model, value, trueValue) {
 	switch (type) {
 		case "radio": return (0, _vue_shared.looseEqual)(model, value) ? " checked" : "";
-		case "checkbox": return ((0, _vue_shared.isArray)(model) ? ssrLooseContain(model, value) : model) ? " checked" : "";
+		case "checkbox": return ((0, _vue_shared.isArray)(model) ? ssrLooseContain(model, value) : (0, _vue_shared.isSet)(model) ? model.has(value) : arguments.length > 3 ? (0, _vue_shared.looseEqual)(model, trueValue) : model) ? " checked" : "";
 		default: return ssrRenderAttr("value", model);
 	}
 }
@@ -327,12 +320,11 @@ function ssrGetDynamicModelProps(existingProps = {}, model) {
 	const { type, value } = existingProps;
 	switch (type) {
 		case "radio": return (0, _vue_shared.looseEqual)(model, value) ? { checked: true } : null;
-		case "checkbox": return ((0, _vue_shared.isArray)(model) ? ssrLooseContain(model, value) : model) ? { checked: true } : null;
+		case "checkbox": return { checked: (0, _vue_shared.isArray)(model) ? ssrLooseContain(model, value) : (0, _vue_shared.isSet)(model) ? model.has(value) : "true-value" in existingProps ? (0, _vue_shared.looseEqual)(model, existingProps["true-value"]) : !!model };
 		default: return { value: model };
 	}
 }
-//#endregion
-//#region packages/server-renderer/src/internal.ts
+// packages/server-renderer/src/internal.ts
 var internal_exports = /* @__PURE__ */ __exportAll({
 	ssrGetDirectiveProps: () => ssrGetDirectiveProps,
 	ssrGetDynamicModelProps: () => ssrGetDynamicModelProps,
@@ -356,8 +348,7 @@ var internal_exports = /* @__PURE__ */ __exportAll({
 	ssrRenderTextAttrs: () => ssrRenderTextAttrs,
 	ssrRenderVNode: () => renderVNode
 });
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrCompile.ts
+// packages/server-renderer/src/helpers/ssrCompile.ts
 const compileCache = Object.create(null);
 function ssrCompile(template, instance) {
 	const Component = instance.type;
@@ -388,8 +379,7 @@ function ssrCompile(template, instance) {
 	const fakeRequire = (id) => requireMap[id];
 	return compileCache[cacheKey] = Function("require", code)(fakeRequire);
 }
-//#endregion
-//#region packages/server-renderer/src/render.ts
+// packages/server-renderer/src/render.ts
 const { createComponentInstance, setCurrentRenderingInstance, setupComponent, renderComponentRoot, isVNode: isVNode$2, normalizeVNode, pushWarningContext, popWarningContext, VaporSlot, rawVaporSlotKey, invokeSlotFallback, filterSingleRoot, setBlockTrackingState, setDeferElementSlots } = _vue_runtime_dom.ssrUtils;
 function renderRoot(instance) {
 	const prev = setDeferElementSlots(true);
@@ -728,8 +718,7 @@ function renderTeleportVNode(push, vnode, parentComponent, slotScopeId) {
 		renderVNodeChildren(push, vnode.children, parentComponent, slotScopeId);
 	}, target, disabled || disabled === "", parentComponent);
 }
-//#endregion
-//#region packages/server-renderer/src/renderToString.ts
+// packages/server-renderer/src/renderToString.ts
 const { isVNode: isVNode$1 } = _vue_runtime_dom.ssrUtils;
 function nestedUnrollBuffer(buffer, parentRet, startIndex) {
 	if (!buffer.hasAsync) return parentRet + unrollBufferSync$1(buffer);
@@ -812,8 +801,7 @@ async function resolveTeleports(context) {
 		for (const key in context.__teleportBuffers) context.teleports[key] = await unrollBuffer$1(context.__teleportBuffers[key]);
 	}
 }
-//#endregion
-//#region packages/server-renderer/src/renderToStream.ts
+// packages/server-renderer/src/renderToStream.ts
 const { isVNode } = _vue_runtime_dom.ssrUtils;
 async function unrollBuffer(buffer, stream) {
 	if (buffer.hasAsync) for (let i = 0; i < buffer.length; i++) {
@@ -910,10 +898,8 @@ function pipeToWebWritable(input, context = {}, writable) {
 		}
 	});
 }
-//#endregion
-//#region packages/server-renderer/src/index.ts
+// packages/server-renderer/src/index.ts
 (0, _vue_runtime_dom.initDirectivesForSSR)();
-//#endregion
 exports.pipeToNodeWritable = pipeToNodeWritable;
 exports.pipeToWebWritable = pipeToWebWritable;
 exports.renderToNodeStream = renderToNodeStream;

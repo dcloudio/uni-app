@@ -1,9 +1,9 @@
 /**
-  * @vue/server-renderer v3.6.0-rc.17
+  * @vue/server-renderer v3.6.0-rc.18
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
-//#region packages/shared/src/makeMap.ts
+// packages/shared/src/makeMap.ts
 /**
 * Make a map and return a function for checking if a key
 * is in that map.
@@ -17,8 +17,7 @@ function makeMap(str) {
 	for (const key of str.split(",")) map[key] = 1;
 	return (val) => val in map;
 }
-//#endregion
-//#region packages/shared/src/general.ts
+// packages/shared/src/general.ts
 const EMPTY_OBJ = Object.freeze({});
 const EMPTY_ARR = Object.freeze([]);
 const NOOP = () => {};
@@ -130,8 +129,7 @@ const getGlobalThis = () => {
 function canSetValueDirectly(tagName) {
 	return tagName !== "PROGRESS" && !tagName.includes("-");
 }
-//#endregion
-//#region packages/shared/src/normalizeProp.ts
+// packages/shared/src/normalizeProp.ts
 function normalizeStyle(value) {
 	if (isArray(value)) {
 		const res = {};
@@ -156,6 +154,7 @@ function parseStringStyle(cssText) {
 	});
 	return ret;
 }
+const vendorPrefixRE = /^(?:webkit|moz|ms)-/;
 function stringifyStyle(styles) {
 	if (!styles) return "";
 	if (isString(styles)) return styles;
@@ -163,7 +162,8 @@ function stringifyStyle(styles) {
 	for (const key in styles) {
 		const value = styles[key];
 		if (isString(value) || typeof value === "number") {
-			const normalizedKey = key.startsWith(`--`) ? key : hyphenate(key);
+			let normalizedKey = key.startsWith(`--`) ? key : hyphenate(key);
+			if (vendorPrefixRE.test(normalizedKey)) normalizedKey = `-${normalizedKey}`;
 			ret += `${normalizedKey}:${value};`;
 		}
 	}
@@ -181,8 +181,7 @@ function normalizeClass(value) {
 	}
 	return res.trim();
 }
-//#endregion
-//#region packages/shared/src/domTagConfig.ts
+// packages/shared/src/domTagConfig.ts
 const HTML_TAGS = "html,body,base,head,link,meta,style,title,address,article,aside,footer,header,hgroup,h1,h2,h3,h4,h5,h6,nav,section,div,dd,dl,dt,figcaption,figure,picture,hr,img,li,main,ol,p,pre,ul,a,b,abbr,bdi,bdo,br,cite,code,data,dfn,em,i,kbd,mark,q,rp,rt,ruby,s,samp,small,span,strong,sub,sup,time,u,var,wbr,area,audio,map,track,video,embed,object,param,source,canvas,script,noscript,del,ins,caption,col,colgroup,table,thead,tbody,td,th,tr,button,datalist,fieldset,form,input,label,legend,meter,optgroup,option,output,progress,select,textarea,details,dialog,menu,summary,template,blockquote,iframe,tfoot";
 const SVG_TAGS = "svg,animate,animateMotion,animateTransform,circle,clipPath,color-profile,defs,desc,discard,ellipse,feBlend,feColorMatrix,feComponentTransfer,feComposite,feConvolveMatrix,feDiffuseLighting,feDisplacementMap,feDistantLight,feDropShadow,feFlood,feFuncA,feFuncB,feFuncG,feFuncR,feGaussianBlur,feImage,feMerge,feMergeNode,feMorphology,feOffset,fePointLight,feSpecularLighting,feSpotLight,feTile,feTurbulence,filter,foreignObject,g,hatch,hatchpath,image,line,linearGradient,marker,mask,mesh,meshgradient,meshpatch,meshrow,metadata,mpath,path,pattern,polygon,polyline,radialGradient,rect,set,solidcolor,stop,switch,symbol,text,textPath,title,tspan,unknown,use,view";
 const MATH_TAGS = "annotation,annotation-xml,maction,maligngroup,malignmark,math,menclose,merror,mfenced,mfrac,mfraction,mglyph,mi,mlabeledtr,mlongdiv,mmultiscripts,mn,mo,mover,mpadded,mphantom,mprescripts,mroot,mrow,ms,mscarries,mscarry,msgroup,msline,mspace,msqrt,msrow,mstack,mstyle,msub,msubsup,msup,mtable,mtd,mtext,mtr,munder,munderover,none,semantics";
@@ -211,7 +210,7 @@ const isSpecialBooleanAttr = /*@__PURE__*/ makeMap("itemscope,allowfullscreen,di
 /**
 * The full list is needed during SSR to produce the correct initial markup.
 */
-const isBooleanAttr = /*@__PURE__*/ makeMap("itemscope,allowfullscreen,disablepictureinpicture,disableremoteplayback,formnovalidate,ismap,nomodule,novalidate,playsinline,readonly,async,autofocus,autoplay,controls,default,defer,disabled,inert,loop,open,required,reversed,scoped,seamless,checked,muted,multiple,selected");
+const isBooleanAttr = /*@__PURE__*/ makeMap("itemscope,allowfullscreen,disablepictureinpicture,disableremoteplayback,formnovalidate,ismap,nomodule,novalidate,playsinline,readonly,async,autofocus,autoplay,controls,default,defer,disabled,inert,loop,open,required,reversed,scoped,seamless,checked,muted,multiple,selected,webkitdirectory");
 /**
 * Boolean attributes should be included if the value is truthy or ''.
 * e.g. `<select multiple>` compiles to `{ multiple: '' }`
@@ -237,7 +236,7 @@ const propsToAttrMap = /*@__PURE__*/ extend(Object.create(null), {
 function isRenderableAttrValue(value) {
 	if (value == null) return false;
 	const type = typeof value;
-	return type === "string" || type === "number" || type === "boolean";
+	return type === "string" || type === "number" || type === "boolean" || type === "bigint";
 }
 function shouldSetAsAttr(tagName, key) {
 	if (key === "spellcheck" || key === "draggable" || key === "translate" || key === "autocorrect") return true;
@@ -248,8 +247,7 @@ function shouldSetAsAttr(tagName, key) {
 	if (key === "sandbox" && tagName === "IFRAME") return true;
 	return false;
 }
-//#endregion
-//#region packages/shared/src/escapeHtml.ts
+// packages/shared/src/escapeHtml.ts
 const escapeRE = /["'&<>]/;
 function escapeHtml(string) {
 	const str = "" + string;
@@ -293,8 +291,7 @@ function escapeHtmlComment(src) {
 	} while (src !== prev);
 	return src;
 }
-//#endregion
-//#region packages/shared/src/looseEqual.ts
+// packages/shared/src/looseEqual.ts
 function looseCompareArrays(a, b, seen) {
 	if (a.length !== b.length) return false;
 	let equal = true;
@@ -367,8 +364,7 @@ function looseIndexOf(arr, val) {
 function toComparableString(value) {
 	return Object.getPrototypeOf(value) === null && value[Symbol.toPrimitive] == null && typeof value.toString !== "function" && typeof value.valueOf !== "function" ? toTypeString(value) : String(value);
 }
-//#endregion
-//#region packages/shared/src/toDisplayString.ts
+// packages/shared/src/toDisplayString.ts
 const isRef$1 = (val) => {
 	return !!(val && val["__v_isRef"] === true);
 };
@@ -401,8 +397,7 @@ const stringifySymbol = (v, i = "") => {
 	var _description;
 	return isSymbol(v) ? `Symbol(${(_description = v.description) !== null && _description !== void 0 ? _description : i})` : v;
 };
-//#endregion
-//#region packages/shared/src/text.ts
+// packages/shared/src/text.ts
 function normalizeUniText(value) {
 	if (value.indexOf("\\") === -1) return value;
 	let result = "";
@@ -414,8 +409,7 @@ function normalizeUniText(value) {
 	else result += char;
 	return result;
 }
-//#endregion
-//#region packages/shared/src/subSequence.ts
+// packages/shared/src/subSequence.ts
 function getSequence(arr) {
 	const p = arr.slice();
 	const result = [0];
@@ -451,8 +445,7 @@ function getSequence(arr) {
 	}
 	return result;
 }
-//#endregion
-//#region packages/shared/src/cssVars.ts
+// packages/shared/src/cssVars.ts
 /**
 * Normalize CSS var value created by `v-bind` in `<style>` block
 * See https://github.com/vuejs/core/pull/12461#issuecomment-2495804664
@@ -463,8 +456,7 @@ function normalizeCssVarValue(value) {
 	if (typeof value !== "number" || !Number.isFinite(value)) console.warn("[Vue warn] Invalid value used for CSS binding. Expected a string or a finite number but received:", value);
 	return String(value);
 }
-//#endregion
-//#region packages/shared/src/vaporFlags.ts
+// packages/shared/src/vaporFlags.ts
 /**
 * The data of the comment a vapor server render opens the branch of a `v-if`
 * chain with, `<!--[1-->`: the digits are the branch's position in the chain,
@@ -494,13 +486,11 @@ function isVaporRangeStart(data) {
 function isHydrationRangeStart(data) {
 	return data === "[" || data === "[!" || isVaporRangeStart(data);
 }
-//#endregion
-//#region packages/reactivity/src/warning.ts
+// packages/reactivity/src/warning.ts
 function warn$2(msg, ...args) {
 	console.warn(`[Vue warn] ${msg}`, ...args);
 }
-//#endregion
-//#region packages/reactivity/src/system.ts
+// packages/reactivity/src/system.ts
 const notifyBuffer = [];
 let batchDepth = 0;
 let activeSub = void 0;
@@ -767,8 +757,7 @@ function markRecursed(sub) {
 		}
 	} while (nodes.length);
 }
-//#endregion
-//#region packages/reactivity/src/debug.ts
+// packages/reactivity/src/debug.ts
 const triggered = [];
 function onTrack(sub, debugInfo) {
 	if (sub.onTrack) sub.onTrack(extend({ effect: sub }, debugInfo));
@@ -819,8 +808,7 @@ function setupFlagsHandler(target) {
 		}
 	});
 }
-//#endregion
-//#region packages/reactivity/src/dep.ts
+// packages/reactivity/src/dep.ts
 var Dep = class {
 	constructor(map, key) {
 		this.map = map;
@@ -923,8 +911,7 @@ function trigger(target, type, key, newValue, oldValue, oldTarget) {
 	});
 	endBatch();
 }
-//#endregion
-//#region packages/reactivity/src/arrayInstrumentations.ts
+// packages/reactivity/src/arrayInstrumentations.ts
 /**
 * Track array iteration and return:
 * - if input is reactive: a cloned raw array with reactive values
@@ -947,21 +934,23 @@ function shallowReadArray(arr) {
 	track(arr = /* @__PURE__ */ toRaw(arr), "iterate", ARRAY_ITERATE_KEY);
 	return arr;
 }
-function toWrapped(target, item) {
-	if (/* @__PURE__ */ isReadonly(target)) return /* @__PURE__ */ isReactive(target) ? toReadonly(toReactive(item)) : toReadonly(item);
-	return toReactive(item);
+const toReadonlyReactive = (item) => toReadonly(toReactive(item));
+function getWrapper(target) {
+	if (/* @__PURE__ */ isReadonly(target)) return /* @__PURE__ */ isReactive(target) ? toReadonlyReactive : toReadonly;
+	return toReactive;
 }
 const arrayInstrumentations = {
 	__proto__: null,
 	[Symbol.iterator]() {
-		return iterator(this, Symbol.iterator, (item) => toWrapped(this, item));
+		return iterator(this, Symbol.iterator, getWrapper(this));
 	},
 	concat(...args) {
 		return reactiveReadArray(this).concat(...args.map((x) => isArray(x) ? reactiveReadArray(x) : x));
 	},
 	entries() {
+		const wrap = getWrapper(this);
 		return iterator(this, "entries", (value) => {
-			value[1] = toWrapped(this, value[1]);
+			value[1] = wrap(value[1]);
 			return value;
 		});
 	},
@@ -969,16 +958,16 @@ const arrayInstrumentations = {
 		return apply(this, "every", fn, thisArg, void 0, arguments);
 	},
 	filter(fn, thisArg) {
-		return apply(this, "filter", fn, thisArg, (v) => v.map((item) => toWrapped(this, item)), arguments);
+		return apply(this, "filter", fn, thisArg, (v) => v.map(getWrapper(this)), arguments);
 	},
 	find(fn, thisArg) {
-		return apply(this, "find", fn, thisArg, (item) => toWrapped(this, item), arguments);
+		return apply(this, "find", fn, thisArg, (item) => getWrapper(this)(item), arguments);
 	},
 	findIndex(fn, thisArg) {
 		return apply(this, "findIndex", fn, thisArg, void 0, arguments);
 	},
 	findLast(fn, thisArg) {
-		return apply(this, "findLast", fn, thisArg, (item) => toWrapped(this, item), arguments);
+		return apply(this, "findLast", fn, thisArg, (item) => getWrapper(this)(item), arguments);
 	},
 	findLastIndex(fn, thisArg) {
 		return apply(this, "findLastIndex", fn, thisArg, void 0, arguments);
@@ -1035,7 +1024,7 @@ const arrayInstrumentations = {
 		return noTracking(this, "unshift", args);
 	},
 	values() {
-		return iterator(this, "values", (item) => toWrapped(this, item));
+		return iterator(this, "values", getWrapper(this));
 	}
 };
 function iterator(self, method, wrapValue) {
@@ -1078,10 +1067,12 @@ function apply(self, method, fn, thisArg, wrappedRetFn, args) {
 	}
 	let wrappedFn = fn;
 	if (arr !== self) {
-		if (needsWrap) wrappedFn = function(item, index) {
-			return fn.call(this, toWrapped(self, item), index, self);
-		};
-		else if (fn.length > 2) wrappedFn = function(item, index) {
+		if (needsWrap) {
+			const wrap = getWrapper(self);
+			wrappedFn = function(item, index) {
+				return fn.call(this, wrap(item), index, self);
+			};
+		} else if (fn.length > 2) wrappedFn = function(item, index) {
 			return fn.call(this, item, index, self);
 		};
 	}
@@ -1095,20 +1086,21 @@ function reduce(self, method, fn, args) {
 	let wrapInitialAccumulator = false;
 	if (arr !== self) {
 		if (needsWrap) {
+			const wrap = getWrapper(self);
 			wrapInitialAccumulator = args.length === 0;
 			wrappedFn = function(acc, item, index) {
 				if (wrapInitialAccumulator) {
 					wrapInitialAccumulator = false;
-					acc = toWrapped(self, acc);
+					acc = wrap(acc);
 				}
-				return fn.call(this, acc, toWrapped(self, item), index, self);
+				return fn.call(this, acc, wrap(item), index, self);
 			};
 		} else if (fn.length > 3) wrappedFn = function(acc, item, index) {
 			return fn.call(this, acc, item, index, self);
 		};
 	}
 	const result = arr[method](wrappedFn, ...args);
-	return wrapInitialAccumulator ? toWrapped(self, result) : result;
+	return wrapInitialAccumulator ? getWrapper(self)(result) : result;
 }
 function searchProxy(self, method, args) {
 	const arr = /* @__PURE__ */ toRaw(self);
@@ -1128,8 +1120,7 @@ function noTracking(self, method, args = []) {
 	endBatch();
 	return res;
 }
-//#endregion
-//#region packages/reactivity/src/baseHandlers.ts
+// packages/reactivity/src/baseHandlers.ts
 const isNonTrackableKeys = /*@__PURE__*/ makeMap(`__proto__,__v_isRef,__isVue`);
 const builtInSymbols = /*@__PURE__*/ new Set(/*@__PURE__*/ Object.getOwnPropertyNames(Symbol).filter((key) => key !== "arguments" && key !== "caller").map((key) => Symbol[key]).filter(isSymbol));
 function hasOwnProperty(key) {
@@ -1238,8 +1229,7 @@ const mutableHandlers = /*@__PURE__*/ new MutableReactiveHandler();
 const readonlyHandlers = /*@__PURE__*/ new ReadonlyReactiveHandler();
 const shallowReactiveHandlers = /*@__PURE__*/ new MutableReactiveHandler(true);
 const shallowReadonlyHandlers = /*@__PURE__*/ new ReadonlyReactiveHandler(true);
-//#endregion
-//#region packages/reactivity/src/collectionHandlers.ts
+// packages/reactivity/src/collectionHandlers.ts
 const toShallow = (value) => value;
 const getProto = (v) => Reflect.getPrototypeOf(v);
 function createIterableMethod(method, isReadonly, isShallow) {
@@ -1400,8 +1390,7 @@ function checkIdentityKeys(target, has, key) {
 		warn$2(`Reactive ${type} contains both the raw and reactive versions of the same object${type === `Map` ? ` as keys` : ``}, which can lead to inconsistencies. Avoid differentiating between the raw and reactive versions of an object and only use the reactive version if possible.`);
 	}
 }
-//#endregion
-//#region packages/reactivity/src/reactive.ts
+// packages/reactivity/src/reactive.ts
 const reactiveMap = /* @__PURE__ */ new WeakMap();
 const shallowReactiveMap = /* @__PURE__ */ new WeakMap();
 const readonlyMap = /* @__PURE__ */ new WeakMap();
@@ -1661,8 +1650,7 @@ const toReactive = (value) => isObject(value) ? /* @__PURE__ */ reactive(value) 
 * @param value - The value for which a readonly proxy shall be created.
 */
 const toReadonly = (value) => isObject(value) ? /* @__PURE__ */ readonly(value) : value;
-//#endregion
-//#region packages/reactivity/src/ref.ts
+// packages/reactivity/src/ref.ts
 /*@__NO_SIDE_EFFECTS__*/
 function isRef(r) {
 	return r ? r["__v_isRef"] === true : false;
@@ -1707,8 +1695,7 @@ const shallowUnwrapHandlers = {
 function proxyRefs(objectWithRefs) {
 	return /* @__PURE__ */ isReactive(objectWithRefs) ? objectWithRefs : new Proxy(objectWithRefs, shallowUnwrapHandlers);
 }
-//#endregion
-//#region packages/reactivity/src/effect.ts
+// packages/reactivity/src/effect.ts
 var ReactiveEffect = class {
 	fn() {}
 	constructor(fn) {
@@ -1783,9 +1770,9 @@ function cleanup(sub) {
 		sub.cleanupsLength = 0;
 	}
 }
-//#endregion
-//#region packages/reactivity/src/effectScope.ts
+// packages/reactivity/src/effectScope.ts
 let activeEffectScope;
+const SCOPED = 2048;
 var EffectScope = class {
 	constructor(detached = false) {
 		this.deps = void 0;
@@ -1796,6 +1783,13 @@ var EffectScope = class {
 		this.cleanups = void 0;
 		this.cleanupsLength = 0;
 		if (!detached && activeEffectScope) link(this, activeEffectScope);
+	}
+	/**
+	* Never proxied: read through a proxy, a linked computed is its value.
+	* @internal
+	*/
+	get __v_skip() {
+		return true;
 	}
 	get active() {
 		return !(this.flags & 1024);
@@ -1853,7 +1847,10 @@ var EffectScope = class {
 				node.stop();
 				const next = prev !== void 0 ? prev.nextDep : this.deps;
 				dep = next === dep ? dep.nextDep : next;
-			} else dep = unlink(dep, this);
+			} else {
+				node.flags &= -2049;
+				dep = unlink(dep, this);
+			}
 		}
 		cleanup(this);
 	}
@@ -1882,12 +1879,17 @@ function setCurrentScope(scope) {
 */
 function onScopeDispose(fn, failSilently = false) {
 	if (activeEffectScope !== void 0) {
-		if (activeEffectScope.active) (activeEffectScope.cleanups || (activeEffectScope.cleanups = []))[activeEffectScope.cleanupsLength++] = fn;
-		else fn();
+		if (activeEffectScope.active) {
+			const cleanups = activeEffectScope.cleanups;
+			if (cleanups !== void 0) cleanups[activeEffectScope.cleanupsLength++] = fn;
+			else {
+				activeEffectScope.cleanups = [fn];
+				activeEffectScope.cleanupsLength = 1;
+			}
+		} else fn();
 	} else if (!failSilently) warn$2("onScopeDispose() is called when there is no active effect scope to be associated with.");
 }
-//#endregion
-//#region packages/reactivity/src/computed.ts
+// packages/reactivity/src/computed.ts
 const FAILED = 64;
 /**
 * @private exported by @vue/reactivity for Vue core use, but not exported from
@@ -1909,9 +1911,9 @@ var ComputedRefImpl = class {
 		if (flags & 16) return true;
 		if (flags & 32) {
 			if (checkDirty(this.deps, this)) {
-				this.flags = flags | 16;
+				this.flags |= 16;
 				return true;
-			} else this.flags = flags & -33;
+			} else this.flags &= -33;
 		}
 		return false;
 	}
@@ -1944,7 +1946,7 @@ var ComputedRefImpl = class {
 					const subs = this.subs;
 					if (subs !== void 0) shallowPropagate(subs);
 				}
-			} else if (flags & 32) this.flags = flags & -33;
+			} else if (flags & 32) this.flags &= -33;
 		} finally {
 			if (activeSub !== void 0) {
 				onTrack(activeSub, {
@@ -1953,10 +1955,12 @@ var ComputedRefImpl = class {
 					key: "value"
 				});
 				link(this, activeSub);
-			} else if (activeEffectScope !== void 0 || this.subs === void 0 && this.scope !== void 0) {
+			} else if (!(this.flags & 2048) && (activeEffectScope !== void 0 || this.subs === void 0 && this.scope !== void 0)) {
 				const scope = activeEffectScope || this.scope;
-				if (scope.active) link(this, scope);
-				else if (this.subs === void 0) {
+				if (scope.active) {
+					this.flags |= SCOPED;
+					link(this, scope);
+				} else if (this.subs === void 0) {
 					let dep = this.deps;
 					if (dep !== void 0) {
 						do
@@ -2009,8 +2013,7 @@ function computed$1(getterOrOptions, debugOptions, isSSR = false) {
 	}
 	return cRef;
 }
-//#endregion
-//#region packages/reactivity/src/watch.ts
+// packages/reactivity/src/watch.ts
 const INITIAL_WATCHER_VALUE = {};
 let activeWatcher = void 0;
 /**
@@ -2078,18 +2081,20 @@ var WatcherEffect = class extends ReactiveEffect {
 		}
 		if (cb && deep) {
 			const baseGetter = getter;
-			const depth = deep === true ? Infinity : deep;
-			getter = () => traverse(baseGetter(), depth);
+			const depth = deep === true ? 1e400 : deep;
+			getter = () => traverse(baseGetter(), isMultiSource ? depth + 1 : depth);
 		}
 		super(getter);
 		this.cb = cb;
 		this.options = options;
+		this.onceCallbackInvoked = false;
 		this.boundCleanup = (fn) => onWatcherCleanup(fn, false, this);
 		this.forceTrigger = forceTrigger;
 		this.isMultiSource = isMultiSource;
 		if (once && cb) {
 			const _cb = cb;
 			cb = (...args) => {
+				this.onceCallbackInvoked = true;
 				try {
 					return _cb(...args);
 				} finally {
@@ -2116,6 +2121,7 @@ var WatcherEffect = class extends ReactiveEffect {
 		}
 	}
 	run(initialRun = false) {
+		if (this.onceCallbackInvoked) return;
 		const oldValue = this.oldValue;
 		const newValue = this.oldValue = super.run();
 		if (!this.cb) return;
@@ -2148,25 +2154,33 @@ function reactiveGetter(source, deep) {
 function warnInvalidSource(s, onWarn) {
 	(onWarn || warn$2)(`Invalid watch source: `, s, "A watch source can only be a getter/effect function, a ref, a reactive object, or an array of these types.");
 }
-function traverse(value, depth = Infinity, seen) {
+function traverse(value, depth = 1e400, seen) {
 	if (depth <= 0 || !isObject(value) || value["__v_skip"]) return value;
 	seen = seen || /* @__PURE__ */ new Map();
 	if ((seen.get(value) || 0) >= depth) return value;
 	seen.set(value, depth);
 	depth--;
 	if (/* @__PURE__ */ isRef(value)) traverse(value.value, depth, seen);
-	else if (isArray(value)) for (let i = 0; i < value.length; i++) traverse(value[i], depth, seen);
-	else if (isSet(value) || isMap(value)) value.forEach((v) => {
+	else if (isArray(value)) {
+		if (/* @__PURE__ */ isReactive(value) && !/* @__PURE__ */ isReadonly(value) && !/* @__PURE__ */ isShallow(value)) {
+			const raw = /* @__PURE__ */ toRaw(value);
+			track(raw, "iterate", ARRAY_ITERATE_KEY);
+			for (let i = 0; i < raw.length; i++) {
+				const item = raw[i];
+				traverse(/* @__PURE__ */ isRef(item) ? item : toReactive(item), depth, seen);
+			}
+		} else for (let i = 0; i < value.length; i++) traverse(value[i], depth, seen);
+	} else if (isSet(value) || isMap(value)) value.forEach((v) => {
 		traverse(v, depth, seen);
 	});
 	else if (isPlainObject(value)) {
 		for (const key in value) traverse(value[key], depth, seen);
-		for (const key of Object.getOwnPropertySymbols(value)) if (Object.prototype.propertyIsEnumerable.call(value, key)) traverse(value[key], depth, seen);
+		const raw = /* @__PURE__ */ toRaw(value);
+		for (const key of Object.getOwnPropertySymbols(raw)) if (Object.prototype.propertyIsEnumerable.call(raw, key)) traverse(value[key], depth, seen);
 	}
 	return value;
 }
-//#endregion
-//#region packages/runtime-core/src/warning.ts
+// packages/runtime-core/src/warning.ts
 const stack = [];
 /**
 * @internal
@@ -2274,8 +2288,7 @@ function formatProp(key, value, raw) {
 	}
 }
 /* v8 ignore stop */
-//#endregion
-//#region packages/runtime-core/src/errorHandling.ts
+// packages/runtime-core/src/errorHandling.ts
 const ErrorTypeStrings = {
 	["sp"]: "serverPrefetch hook",
 	["bc"]: "beforeCreate hook",
@@ -2368,8 +2381,7 @@ function logError(err, type, instance, throwInDev = true, throwInProd = false) {
 		else console.error(err);
 	}
 }
-//#endregion
-//#region packages/runtime-core/src/scheduler.ts
+// packages/runtime-core/src/scheduler.ts
 const jobs = [];
 let postJobs = [];
 let activePostJobs = null;
@@ -2399,7 +2411,7 @@ function sortsAtOrAfter(order, subOrder, job) {
 * @internal for runtime-vapor only
 */
 function queueJob(job, id, isPre = false, subOrder = 0) {
-	if (queueJobWorker(job, id === void 0 ? isPre ? -2 : Infinity : isPre ? id * 2 : id * 2 + 1, jobs, jobsLength, flushIndex, subOrder)) {
+	if (queueJobWorker(job, id === void 0 ? isPre ? -2 : 1e400 : isPre ? id * 2 : id * 2 + 1, jobs, jobsLength, flushIndex, subOrder)) {
 		jobsLength++;
 		queueFlush();
 	}
@@ -2428,7 +2440,7 @@ const doFlushJobs = () => {
 function queueFlush() {
 	if (!currentFlushPromise) currentFlushPromise = resolvedPromise.then(doFlushJobs);
 }
-function queuePostFlushCb(jobs, id = Infinity) {
+function queuePostFlushCb(jobs, id = 1e400) {
 	if (!isArray(jobs)) {
 		if (activePostJobs && id === -1) activePostJobs.splice(postFlushIndex, 0, jobs);
 		else queueJobWorker(jobs, id, postJobs, postJobs.length, 0);
@@ -2439,7 +2451,7 @@ function flushPreFlushCbs(instance, minUid, seen) {
 	seen = seen || /* @__PURE__ */ new Map();
 	for (let i = flushIndex; i < jobsLength; i++) {
 		const cb = jobs[i];
-		if (cb.order & 1 || cb.order === Infinity) continue;
+		if (cb.order & 1 || cb.order === 1e400) continue;
 		if (instance && cb.order !== instance.uid * 2 || minUid !== void 0 && !(cb.order >= minUid * 2)) continue;
 		if (checkRecursiveUpdates(seen, cb)) continue;
 		jobs.splice(i, 1);
@@ -2558,8 +2570,7 @@ function checkRecursiveUpdates(seen, fn) {
 	seen.set(fn, count + 1);
 	return false;
 }
-//#endregion
-//#region packages/runtime-core/src/hmr.ts
+// packages/runtime-core/src/hmr.ts
 let isHmrUpdating = false;
 const setHmrUpdating = (v) => {
 	try {
@@ -2757,8 +2768,7 @@ function tryWrap(fn) {
 		}
 	};
 }
-//#endregion
-//#region packages/runtime-core/src/devtools.ts
+// packages/runtime-core/src/devtools.ts
 let devtools;
 let buffer = [];
 let devtoolsNotInstalled = false;
@@ -2825,8 +2835,7 @@ function createDevtoolsPerformanceHook(hook) {
 function devtoolsComponentEmit(component, event, params) {
 	emit$1("component:emit", component.appContext.app, component, event, params);
 }
-//#endregion
-//#region packages/runtime-core/src/componentRenderContext.ts
+// packages/runtime-core/src/componentRenderContext.ts
 /**
 * mark the current rendering instance for asset resolution (e.g.
 * resolveComponent, resolveDirective) during render
@@ -2876,8 +2885,7 @@ function withCtx(fn, ctx = currentRenderingInstance, isNonScopedSlot) {
 	renderFnWithContext._d = true;
 	return renderFnWithContext;
 }
-//#endregion
-//#region packages/runtime-core/src/directives.ts
+// packages/runtime-core/src/directives.ts
 function validateDirectiveName(name) {
 	if (isBuiltInDirective(name)) warn$1("Do not use built-in directive ids as custom directive id: " + name);
 }
@@ -2917,8 +2925,7 @@ function invokeDirectiveHook(vnode, prevVNode, instance, name) {
 		}
 	}
 }
-//#endregion
-//#region packages/runtime-core/src/apiInject.ts
+// packages/runtime-core/src/apiInject.ts
 function provide(key, value) {
 	if (!currentInstance || currentInstance.isMounted && !isHmrUpdating) warn$1(`provide() can only be used inside setup().`);
 	if (currentInstance) {
@@ -2937,8 +2944,7 @@ function inject(key, defaultValue, treatDefaultAsFactory = false) {
 		else warn$1(`injection "${String(key)}" not found.`);
 	} else warn$1(`inject() can only be used inside setup() or functional components.`);
 }
-//#endregion
-//#region packages/runtime-core/src/helpers/useSsrContext.ts
+// packages/runtime-core/src/helpers/useSsrContext.ts
 const ssrContextKey = Symbol.for("v-scx");
 const useSSRContext = () => {
 	{
@@ -2947,8 +2953,7 @@ const useSSRContext = () => {
 		return ctx;
 	}
 };
-//#endregion
-//#region packages/runtime-core/src/apiWatch.ts
+// packages/runtime-core/src/apiWatch.ts
 function watch(source, cb, options) {
 	if (!isFunction(cb)) warn$1("`watch(fn, options?)` signature has been moved to a separate API. Use `watchEffect(fn, options?)` instead. `watch` now only supports `watch(source, cb, options?) signature.");
 	return doWatch(source, cb, options);
@@ -3045,8 +3050,7 @@ function createPathGetter(ctx, path) {
 		return cur;
 	};
 }
-//#endregion
-//#region ../uni-app-next/packages/uni-shared/dist/uni-shared.es.js
+// ../uni-app-next/packages/uni-shared/dist/uni-shared.es.js
 const ON_SHOW = "onShow";
 const ON_HIDE = "onHide";
 const ON_LOAD = "onLoad";
@@ -3078,7 +3082,7 @@ function normalizeRpx(value) {
 	if (!hasRpxRE.test(value)) return value;
 	return value.replace(rpxRE, (match, number) => {
 		if (!number) return match;
-		const whole = Math.floor(parseFloat(number) * (10 / 320) * 1e6);
+		const whole = Math.floor(parseFloat(number) * .03125 * 1e6);
 		const result = Math.round(whole / 10) * 10 / 1e6;
 		return result === 0 ? "0" : `${result}rem`;
 	});
@@ -3116,8 +3120,7 @@ function isRootImmediateHook(name) {
 function isRootHook(name) {
 	return PAGE_HOOKS.indexOf(name) > -1;
 }
-//#endregion
-//#region packages/runtime-core/src/vaporInteropState.ts
+// packages/runtime-core/src/vaporInteropState.ts
 /**
 * Set by `vaporInteropPlugin`. Stays false in apps that never import the
 * plugin, so bundlers drop the vapor-in-vdom branches of the renderer.
@@ -3126,12 +3129,10 @@ let isVaporInteropEnabled = false;
 function setVaporInteropEnabled() {
 	isVaporInteropEnabled = true;
 }
-//#endregion
-//#region packages/runtime-core/src/components/Teleport.ts
+// packages/runtime-core/src/components/Teleport.ts
 const TeleportEndKey = Symbol("_vte");
 const isTeleport = (type) => type.__isTeleport;
-//#endregion
-//#region packages/runtime-core/src/components/BaseTransition.ts
+// packages/runtime-core/src/components/BaseTransition.ts
 const leaveCbKey = Symbol("_leaveCb");
 function findNonCommentChild(children) {
 	let child = children[0];
@@ -3194,8 +3195,7 @@ function getTransitionRoot(vnode) {
 	}
 	if (vnode.type !== Comment) return vnode;
 }
-//#endregion
-//#region packages/runtime-core/src/helpers/useId.ts
+// packages/runtime-core/src/helpers/useId.ts
 /**
 * There are 3 types of async boundaries:
 * - async components
@@ -3209,15 +3209,13 @@ function markAsyncBoundary(instance) {
 		0
 	];
 }
-//#endregion
-//#region packages/runtime-core/src/helpers/useTemplateRef.ts
+// packages/runtime-core/src/helpers/useTemplateRef.ts
 const knownTemplateRefs = /* @__PURE__ */ new WeakSet();
 function isTemplateRefKey(refs, key) {
 	let desc;
 	return !!((desc = Object.getOwnPropertyDescriptor(refs, key)) && !desc.configurable);
 }
-//#endregion
-//#region packages/runtime-core/src/rendererTemplateRef.ts
+// packages/runtime-core/src/rendererTemplateRef.ts
 const pendingSetRefMap = /* @__PURE__ */ new WeakMap();
 /**
 * Function for handling a template ref
@@ -3322,11 +3320,9 @@ function invalidatePendingSetRef(rawRef) {
 		pendingSetRefMap.delete(rawRef);
 	}
 }
-//#endregion
-//#region packages/runtime-core/src/apiAsyncComponent.ts
+// packages/runtime-core/src/apiAsyncComponent.ts
 const isAsyncWrapper = (i) => !!i.type.__asyncLoader;
-//#endregion
-//#region packages/runtime-core/src/components/KeepAlive.ts
+// packages/runtime-core/src/components/KeepAlive.ts
 const isKeepAlive = (vnode) => vnode.type.__isKeepAlive;
 function onActivated(hook, target) {
 	registerKeepAliveHook(hook, "a", target);
@@ -3367,8 +3363,7 @@ function invokeKeepAliveHooks(hooks) {
 		}
 	}
 }
-//#endregion
-//#region packages/runtime-core/src/apiLifecycle.ts
+// packages/runtime-core/src/apiLifecycle.ts
 function injectHook(type, hook, target = currentInstance, prepend = false) {
 	if (target) {
 		const pageInstance = target.$pageInstance;
@@ -3413,11 +3408,9 @@ const onRenderTracked = /* @__PURE__ */ createHook("rtc");
 function onErrorCaptured(hook, target = currentInstance) {
 	injectHook("ec", hook, target);
 }
-//#endregion
-//#region packages/runtime-core/src/helpers/resolveAssets.ts
+// packages/runtime-core/src/helpers/resolveAssets.ts
 const NULL_DYNAMIC_COMPONENT = Symbol.for("v-ndc");
-//#endregion
-//#region packages/runtime-core/src/helpers/renderSlot.ts
+// packages/runtime-core/src/helpers/renderSlot.ts
 /**
 * Links a slot function to its raw vapor slot: a raw vapor slot carries
 * itself, and the wrapper the interop slots proxy hands out carries the raw
@@ -3515,8 +3508,7 @@ function ensureValidVNode$1(vnodes) {
 		return true;
 	}) ? vnodes : null;
 }
-//#endregion
-//#region packages/runtime-core/src/componentPublicInstance.ts
+// packages/runtime-core/src/componentPublicInstance.ts
 /**
 * #2437 In Vue 3, functional components do not have a public instance proxy but
 * they exist in the internal parent chain. For code that relies on traversing
@@ -3729,16 +3721,14 @@ function exposeSetupStateOnRenderContext(instance) {
 		}
 	});
 }
-//#endregion
-//#region packages/runtime-core/src/apiSetupHelpers.ts
+// packages/runtime-core/src/apiSetupHelpers.ts
 /**
 * @internal
 */
 function normalizePropsOrEmits(props) {
 	return isArray(props) ? props.reduce((normalized, p) => (normalized[p] = null, normalized), {}) : props;
 }
-//#endregion
-//#region packages/runtime-core/src/componentOptions.ts
+// packages/runtime-core/src/componentOptions.ts
 function createDuplicateChecker() {
 	const cache = Object.create(null);
 	return (type, key) => {
@@ -3985,8 +3975,7 @@ function mergeWatchOptions(to, from) {
 	for (const key in from) merged[key] = mergeAsArray(to[key], from[key]);
 	return merged;
 }
-//#endregion
-//#region packages/runtime-core/src/apiCreateApp.ts
+// packages/runtime-core/src/apiCreateApp.ts
 function createAppContext() {
 	return {
 		app: null,
@@ -4118,13 +4107,11 @@ function createAppAPI(mount, unmount, getPublicInstance, render) {
 * `app.runWithContext()`.
 */
 let currentApp = null;
-//#endregion
-//#region packages/runtime-core/src/helpers/useModel.ts
+// packages/runtime-core/src/helpers/useModel.ts
 const getModelModifiers = (props, modelName, getter) => {
 	return getter(props, getModifierPropName(modelName)) || getter(props, `${camelize(modelName)}Modifiers`) || getter(props, `${hyphenate(modelName)}Modifiers`);
 };
-//#endregion
-//#region packages/runtime-core/src/componentEmits.ts
+// packages/runtime-core/src/componentEmits.ts
 function emit(instance, event, ...rawArgs) {
 	return baseEmit(instance, instance.vnode.props || EMPTY_OBJ, defaultPropGetter, event, ...rawArgs);
 }
@@ -4215,8 +4202,7 @@ function isEmitListener(options, key) {
 	key = key === "Once" ? key : key.replace(/Once$/, "");
 	return hasOwn(options, key[0].toLowerCase() + key.slice(1)) || hasOwn(options, hyphenate(key)) || hasOwn(options, key);
 }
-//#endregion
-//#region packages/runtime-core/src/componentRenderUtils.ts
+// packages/runtime-core/src/componentRenderUtils.ts
 /**
 * dev only flag to track whether $attrs was used during render.
 * If $attrs was used during render then the warning for failed attrs
@@ -4416,8 +4402,7 @@ function updateHOCHostEl({ vnode, parent, suspense }, el) {
 	}
 	if (suspense && suspense.activeBranch === vnode) suspense.vnode.el = el;
 }
-//#endregion
-//#region packages/runtime-core/src/internalObject.ts
+// packages/runtime-core/src/internalObject.ts
 /**
 * Used during vnode props/slots normalization to check if the vnode props/slots
 * are the internal attrs / slots object of a component via
@@ -4427,8 +4412,7 @@ function updateHOCHostEl({ vnode, parent, suspense }, el) {
 const internalObjectProto = {};
 const createInternalObject = () => Object.create(internalObjectProto);
 const isInternalObject = (obj) => Object.getPrototypeOf(obj) === internalObjectProto;
-//#endregion
-//#region packages/runtime-core/src/componentProps.ts
+// packages/runtime-core/src/componentProps.ts
 function initProps(instance, rawProps, isStateful, isSSR = false) {
 	const props = instance.props = {};
 	const attrs = createInternalObject();
@@ -4730,8 +4714,7 @@ function isCoercible(...args) {
 		return value !== "boolean" && value !== "symbol";
 	});
 }
-//#endregion
-//#region packages/runtime-core/src/componentSlots.ts
+// packages/runtime-core/src/componentSlots.ts
 const isInternalKey = (key) => key === "_" || key === "_ctx" || key === "$stable";
 const normalizeSlotValue = (value) => isArray(value) ? value.map(normalizeVNode$1) : [normalizeVNode$1(value)];
 const normalizeSlot = (key, rawSlot, ctx) => {
@@ -4799,8 +4782,7 @@ const updateSlots = (instance, children, optimized) => {
 		for (const key in slots) if (!isInternalKey(key) && deletionComparisonTarget[key] == null) delete slots[key];
 	}
 };
-//#endregion
-//#region packages/runtime-core/src/profiling.ts
+// packages/runtime-core/src/profiling.ts
 let supported;
 let perf;
 let cachedNow$1 = 0;
@@ -4837,8 +4819,7 @@ function isSupported() {
 	} else supported = false;
 	return supported;
 }
-//#endregion
-//#region packages/runtime-core/src/renderer.ts
+// packages/runtime-core/src/renderer.ts
 const queuePostRenderEffect = queueEffectWithSuspense;
 /**
 * The createRenderer function accepts two generic arguments:
@@ -5351,8 +5332,8 @@ function baseCreateRenderer(options, createHydrationFns) {
 		const oldLength = c1.length;
 		const newLength = c2.length;
 		const commonLength = Math.min(oldLength, newLength);
-		let i;
-		for (i = 0; i < commonLength; i++) {
+		let i = 0;
+		for (; i < commonLength; i++) {
 			const nextChild = c2[i] = optimized ? cloneIfMounted(c2[i]) : normalizeVNode$1(c2[i]);
 			patch(c1[i], nextChild, container, null, parentComponent, parentSuspense, namespace, slotScopeIds, optimized);
 		}
@@ -5772,8 +5753,7 @@ function resolveAsyncComponentPlaceholder(anchorVnode) {
 	if (suspense && suspense.activeBranch) return resolveAsyncComponentPlaceholder(suspense.activeBranch);
 	return null;
 }
-//#endregion
-//#region packages/runtime-core/src/components/Suspense.ts
+// packages/runtime-core/src/components/Suspense.ts
 const isSuspense = (type) => type.__isSuspense;
 const deferredEnterKey = Symbol("_deferredEnter");
 function queueEffectWithSuspense(fn, id, suspense) {
@@ -5782,8 +5762,7 @@ function queueEffectWithSuspense(fn, id, suspense) {
 		else suspense.effects.push(fn);
 	} else queuePostFlushCb(fn, id);
 }
-//#endregion
-//#region packages/runtime-core/src/vnode.ts
+// packages/runtime-core/src/vnode.ts
 const Fragment = Symbol.for("v-fgt");
 const Text = Symbol.for("v-txt");
 const Comment = Symbol.for("v-cmt");
@@ -6152,8 +6131,7 @@ function mergeProps(...args) {
 function invokeVNodeHook(hook, instance, vnode, prevVNode = null) {
 	callWithAsyncErrorHandling(hook, instance, 7, [vnode, prevVNode]);
 }
-//#endregion
-//#region packages/runtime-core/src/componentCurrentInstance.ts
+// packages/runtime-core/src/componentCurrentInstance.ts
 /**
 * @internal
 */
@@ -6203,8 +6181,7 @@ const restoreCurrentInstance = (prev) => {
 	setCurrentScope(prev[1]);
 	simpleSetCurrentInstance(prev[0]);
 };
-//#endregion
-//#region packages/runtime-core/src/component.ts
+// packages/runtime-core/src/component.ts
 const emptyAppContext = /*@__PURE__*/ createAppContext();
 let uid = 0;
 function getNextUid() {
@@ -6487,14 +6464,12 @@ function formatComponentName(instance, Component, isRoot = false) {
 function isClassComponent(value) {
 	return isFunction(value) && "__vccOpts" in value;
 }
-//#endregion
-//#region packages/runtime-core/src/apiComputed.ts
+// packages/runtime-core/src/apiComputed.ts
 const computed = (getterOrOptions, debugOptions) => {
 	return /* @__PURE__ */ computed$1(getterOrOptions, debugOptions, isInSSRComponentSetup);
 };
-//#endregion
-//#region packages/runtime-core/src/index.ts
-const version = "3.6.0-rc.17";
+// packages/runtime-core/src/index.ts
+const version = "3.6.0-rc.18";
 const warn = warn$1;
 /**
 * SSR utils for \@vue/server-renderer. Only exposed in ssr-possible builds.
@@ -6518,8 +6493,7 @@ const ssrUtils = {
 	setBlockTrackingState: setBlockTrackingState$1,
 	setDeferElementSlots: setDeferElementSlots$1
 };
-//#endregion
-//#region packages/runtime-dom/src/nodeOps.ts
+// packages/runtime-dom/src/nodeOps.ts
 let policy = void 0;
 const tt = typeof window !== "undefined" && window.trustedTypes;
 if (tt) try {
@@ -6578,11 +6552,9 @@ const nodeOps = {
 		return [before ? before.nextSibling : parent.firstChild, anchor ? anchor.previousSibling : parent.lastChild];
 	}
 };
-//#endregion
-//#region packages/runtime-dom/src/components/Transition.ts
+// packages/runtime-dom/src/components/Transition.ts
 const vtcKey = Symbol("_vtc");
-//#endregion
-//#region packages/runtime-dom/src/modules/class.ts
+// packages/runtime-dom/src/modules/class.ts
 function patchClass(el, value, isSVG) {
 	const transitionClasses = el[vtcKey];
 	if (transitionClasses) value = (value ? [value, ...transitionClasses] : [...transitionClasses]).join(" ");
@@ -6590,14 +6562,14 @@ function patchClass(el, value, isSVG) {
 	else if (isSVG) el.setAttribute("class", value);
 	else el.className = value;
 }
-//#endregion
-//#region packages/runtime-dom/src/directives/vShow.ts
+// packages/runtime-dom/src/directives/vShow.ts
 const vShowOriginalDisplay = Symbol("_vod");
 const vShowHidden = Symbol("_vsh");
 const vShow = {
 	name: "show",
-	beforeMount(el, { value }, { transition }) {
-		el[vShowOriginalDisplay] = el.style.display === "none" ? "" : el.style.display;
+	beforeMount(el, { value }, vnode) {
+		el[vShowOriginalDisplay] = resolveOriginalDisplay(el, vnode);
+		const { transition } = vnode;
 		if (transition && value) transition.beforeEnter(el);
 		else setDisplay(el, value);
 	},
@@ -6624,16 +6596,25 @@ function setDisplay(el, value) {
 	el.style.display = value ? el[vShowOriginalDisplay] : "none";
 	el[vShowHidden] = !value;
 }
+let scratch;
+function resolveOriginalDisplay(el, { props }) {
+	let display = el.style.display;
+	const style = props && props.style;
+	if (display === "none" && style) {
+		patchStyle(scratch || (scratch = document.createElement("div")), null, style);
+		display = scratch.style.display;
+		scratch.style.cssText = "";
+	}
+	return display === "none" ? "" : display;
+}
 function initVShowForSSR() {
 	vShow.getSSRProps = ({ value }) => {
 		if (!value) return { style: { display: "none" } };
 	};
 }
-//#endregion
-//#region packages/runtime-dom/src/helpers/useCssVars.ts
+// packages/runtime-dom/src/helpers/useCssVars.ts
 const CSS_VAR_TEXT = Symbol("CSS_VAR_TEXT");
-//#endregion
-//#region packages/runtime-dom/src/modules/style.ts
+// packages/runtime-dom/src/modules/style.ts
 const displayRE = /(?:^|;)\s*display\s*:/;
 function patchStyle(el, prev, next) {
 	const style = el.style;
@@ -6715,8 +6696,7 @@ function autoPrefix(style, rawName) {
 function shouldPreserveTextareaResizeStyle(el, key, prev, next) {
 	return el.tagName === "TEXTAREA" && (key === "width" || key === "height") && isString(next) && prev === next;
 }
-//#endregion
-//#region packages/runtime-dom/src/modules/attrs.ts
+// packages/runtime-dom/src/modules/attrs.ts
 const xlinkNS = "http://www.w3.org/1999/xlink";
 function patchAttr(el, key, value, isSVG, instance, isBoolean = isSpecialBooleanAttr(key)) {
 	if (isSVG && key.startsWith("xlink:")) {
@@ -6725,8 +6705,7 @@ function patchAttr(el, key, value, isSVG, instance, isBoolean = isSpecialBoolean
 	} else if (value == null || isBoolean && !includeBooleanAttr(value)) el.removeAttribute(key);
 	else el.setAttribute(key, isBoolean ? "" : isSymbol(value) ? String(value) : value);
 }
-//#endregion
-//#region packages/runtime-dom/src/modules/props.ts
+// packages/runtime-dom/src/modules/props.ts
 function patchDOMProp(el, key, value, parentComponent, attrName) {
 	if (key === "innerHTML" || key === "textContent") {
 		if (value != null) el[key] = key === "innerHTML" ? unsafeToTrustedHTML(value) : value;
@@ -6760,8 +6739,7 @@ function patchDOMProp(el, key, value, parentComponent, attrName) {
 	}
 	needRemove && el.removeAttribute(attrName || key);
 }
-//#endregion
-//#region packages/runtime-dom/src/modules/events.ts
+// packages/runtime-dom/src/modules/events.ts
 function addEventListener(el, event, handler, options) {
 	el.addEventListener(event, handler, options);
 }
@@ -6826,8 +6804,7 @@ function sanitizeEventValue(value, propName) {
 	warn(`Wrong type passed as event handler to ${propName} - did you forget @ or : in front of your prop?\nExpected function or array of functions, received type ${typeof value}.`);
 	return NOOP;
 }
-//#endregion
-//#region packages/runtime-dom/src/patchProp.ts
+// packages/runtime-dom/src/patchProp.ts
 const patchProp = (el, key, prevValue, nextValue, namespace, parentComponent) => {
 	const isSVG = namespace === "svg";
 	if (key === "class") patchClass(el, nextValue, isSVG);
@@ -6860,8 +6837,7 @@ function shouldSetAsPropForVueCE(el, key) {
 	const camelKey = camelize(key);
 	return Array.isArray(props) ? props.some((prop) => camelize(prop) === camelKey) : Object.keys(props).some((prop) => camelize(prop) === camelKey);
 }
-//#endregion
-//#region packages/runtime-dom/src/directives/vModel.ts
+// packages/runtime-dom/src/directives/vModel.ts
 const getModelAssigner = (vnode) => {
 	const fn = vnode.props["onUpdate:modelValue"] || false;
 	return isArray(fn) ? (value) => invokeArrayFns(fn, value) : fn;
@@ -7142,8 +7118,7 @@ function initVModelForSSR() {
 		if (modelToUse.getSSRProps) return modelToUse.getSSRProps(binding, vnode);
 	};
 }
-//#endregion
-//#region packages/runtime-dom/src/index.ts
+// packages/runtime-dom/src/index.ts
 const rendererOptions = /*@__PURE__*/ extend({ patchProp }, nodeOps);
 let renderer;
 function ensureRenderer() {
@@ -7219,15 +7194,14 @@ let ssrDirectiveInitialized = false;
 /**
 * @internal
 */
-const initDirectivesForSSR = () => {
+const initDirectivesForSSR = (0, () => {
 	if (!ssrDirectiveInitialized) {
 		ssrDirectiveInitialized = true;
 		initVModelForSSR();
 		initVShowForSSR();
 	}
-};
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrRenderAttrs.ts
+});
+// packages/server-renderer/src/helpers/ssrRenderAttrs.ts
 const shouldIgnoreProp = /*@__PURE__*/ makeMap(`,key,ref,innerHTML,textContent,ref_key,ref_for`);
 function ssrRenderTextAttrs(props, lines, style) {
 	let attrs = "";
@@ -7285,8 +7259,7 @@ function ssrResetCssVars(raw) {
 	}
 	return raw;
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrRenderSlot.ts
+// packages/server-renderer/src/helpers/ssrRenderSlot.ts
 const { ensureValidVNode, rawVaporSlotKey: rawVaporSlotKey$1 } = ssrUtils;
 let vaporSlots = 0;
 let bare = null;
@@ -7415,8 +7388,7 @@ function spansBuffer(buffer) {
 	}
 	return true;
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrRenderComponent.ts
+// packages/server-renderer/src/helpers/ssrRenderComponent.ts
 function ssrRenderComponent(comp, props = null, children = null, parentComponent = null, slotScopeId) {
 	if (isString(comp)) {
 		const { getBuffer, push } = createBuffer();
@@ -7425,8 +7397,7 @@ function ssrRenderComponent(comp, props = null, children = null, parentComponent
 	}
 	return renderComponentVNode(createVNode(comp, props, children), parentComponent, slotScopeId);
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrRenderTeleport.ts
+// packages/server-renderer/src/helpers/ssrRenderTeleport.ts
 function ssrRenderTeleport(parentPush, contentRenderFn, target, disabled, parentComponent) {
 	parentPush("<!--teleport start-->");
 	const context = parentComponent.appContext.provides[ssrContextKey];
@@ -7448,14 +7419,12 @@ function ssrRenderTeleport(parentPush, contentRenderFn, target, disabled, parent
 	if (isPromise(teleportContent) || isArray(teleportContent) && teleportContent.hasAsync) targetBuffer.hasAsync = true;
 	parentPush("<!--teleport end-->");
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrInterpolate.ts
+// packages/server-renderer/src/helpers/ssrInterpolate.ts
 function ssrInterpolate(value, uniText = false) {
 	if (!uniText) return escapeHtml(toDisplayString(value));
 	return escapeHtml(normalizeUniText(toDisplayString(value)));
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrRenderList.ts
+// packages/server-renderer/src/helpers/ssrRenderList.ts
 function ssrRenderList(source, renderItem) {
 	if (isArray(source) || isString(source)) for (let i = 0, l = source.length; i < l; i++) renderItem(source[i], i);
 	else if (typeof source === "number") {
@@ -7477,16 +7446,14 @@ function ssrRenderList(source, renderItem) {
 		}
 	}
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrRenderSuspense.ts
+// packages/server-renderer/src/helpers/ssrRenderSuspense.ts
 function ssrRenderSuspense(push, { default: renderContent }) {
 	if (renderContent) renderContent();
 	else push(`<!---->`);
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrGetDirectiveProps.ts
+// packages/server-renderer/src/helpers/ssrGetDirectiveProps.ts
 function ssrGetDirectiveProps(instance, dir, value, arg, modifiers = {}) {
-	if (typeof dir !== "function" && dir.getSSRProps) return dir.getSSRProps({
+	if ("getSSRProps" in dir && dir.getSSRProps) return dir.getSSRProps({
 		dir,
 		instance: ssrUtils.getComponentPublicInstance(instance.$),
 		value,
@@ -7496,16 +7463,15 @@ function ssrGetDirectiveProps(instance, dir, value, arg, modifiers = {}) {
 	}, null) || {};
 	return {};
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrVModelHelpers.ts
+// packages/server-renderer/src/helpers/ssrVModelHelpers.ts
 const ssrLooseEqual = looseEqual;
 function ssrLooseContain(arr, value) {
 	return looseIndexOf(arr, value) > -1;
 }
-function ssrRenderDynamicModel(type, model, value) {
+function ssrRenderDynamicModel(type, model, value, trueValue) {
 	switch (type) {
 		case "radio": return looseEqual(model, value) ? " checked" : "";
-		case "checkbox": return (isArray(model) ? ssrLooseContain(model, value) : model) ? " checked" : "";
+		case "checkbox": return (isArray(model) ? ssrLooseContain(model, value) : isSet(model) ? model.has(value) : arguments.length > 3 ? looseEqual(model, trueValue) : model) ? " checked" : "";
 		default: return ssrRenderAttr("value", model);
 	}
 }
@@ -7513,17 +7479,15 @@ function ssrGetDynamicModelProps(existingProps = {}, model) {
 	const { type, value } = existingProps;
 	switch (type) {
 		case "radio": return looseEqual(model, value) ? { checked: true } : null;
-		case "checkbox": return (isArray(model) ? ssrLooseContain(model, value) : model) ? { checked: true } : null;
+		case "checkbox": return { checked: isArray(model) ? ssrLooseContain(model, value) : isSet(model) ? model.has(value) : "true-value" in existingProps ? looseEqual(model, existingProps["true-value"]) : !!model };
 		default: return { value: model };
 	}
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrCompile.ts
+// packages/server-renderer/src/helpers/ssrCompile.ts
 function ssrCompile(template, instance) {
 	throw new Error("On-the-fly template compilation is not supported in the ESM build of @vue/server-renderer. All templates must be pre-compiled into render functions.");
 }
-//#endregion
-//#region packages/server-renderer/src/render.ts
+// packages/server-renderer/src/render.ts
 const { createComponentInstance, setCurrentRenderingInstance, setupComponent, renderComponentRoot, isVNode: isVNode$2, normalizeVNode, pushWarningContext, popWarningContext, VaporSlot, rawVaporSlotKey, invokeSlotFallback, filterSingleRoot, setBlockTrackingState, setDeferElementSlots } = ssrUtils;
 function renderRoot(instance) {
 	const prev = setDeferElementSlots(true);
@@ -7866,8 +7830,7 @@ function renderTeleportVNode(push, vnode, parentComponent, slotScopeId) {
 		renderVNodeChildren(push, vnode.children, parentComponent, slotScopeId);
 	}, target, disabled || disabled === "", parentComponent);
 }
-//#endregion
-//#region packages/server-renderer/src/renderToString.ts
+// packages/server-renderer/src/renderToString.ts
 const { isVNode: isVNode$1 } = ssrUtils;
 function nestedUnrollBuffer(buffer, parentRet, startIndex) {
 	if (!buffer.hasAsync) return parentRet + unrollBufferSync$1(buffer);
@@ -7950,8 +7913,7 @@ async function resolveTeleports(context) {
 		for (const key in context.__teleportBuffers) context.teleports[key] = await unrollBuffer$1(context.__teleportBuffers[key]);
 	}
 }
-//#endregion
-//#region packages/server-renderer/src/renderToStream.ts
+// packages/server-renderer/src/renderToStream.ts
 const { isVNode } = ssrUtils;
 async function unrollBuffer(buffer, stream) {
 	if (buffer.hasAsync) for (let i = 0; i < buffer.length; i++) {
@@ -8046,8 +8008,6 @@ function pipeToWebWritable(input, context = {}, writable) {
 		}
 	});
 }
-//#endregion
-//#region packages/server-renderer/src/index.ts
+// packages/server-renderer/src/index.ts
 initDirectivesForSSR();
-//#endregion
 export { pipeToNodeWritable, pipeToWebWritable, renderToNodeStream, renderToSimpleStream, renderToStream, renderToString, renderToWebStream, ssrGetDirectiveProps, ssrGetDynamicModelProps, includeBooleanAttr as ssrIncludeBooleanAttr, ssrInterpolate, ssrLooseContain, ssrLooseEqual, ssrRenderAttr, ssrRenderAttrs, ssrRenderClass, ssrRenderComponent, ssrRenderDynamicAttr, renderDynamicComponent as ssrRenderDynamicComponent, ssrRenderDynamicModel, ssrRenderList, ssrRenderSlot, ssrRenderSlotInner, ssrRenderStyle, ssrRenderSuspense, ssrRenderTeleport, ssrRenderTextAttrs, renderVNode as ssrRenderVNode };

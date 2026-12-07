@@ -1,8 +1,7 @@
 import { AllowedComponentProps, AsyncComponentInternalOptions, AsyncComponentLoader, AsyncComponentOptions, ComponentCustomElementInterface, ComponentCustomProps, ComponentInternalOptions, ComponentObjectPropsOptions, ComponentPropsOptions, ComponentTypeEmits, CreateAppFunction, CustomElementOptions, DirectiveModifiers, EffectScope, EmitFn, EmitsOptions, EmitsToProps, ExtractDefaultPropTypes, ExtractPropTypes, GenericAppContext, GenericComponentInstance, KeepAliveProps, LifecycleHook, MoveType, NULL_DYNAMIC_COMPONENT, NormalizedPropsOptions, ObjectEmitsOptions, Plugin, ReservedProps, SchedulerJob, ShallowUnwrapRef, SuspenseBoundary, TeleportProps, TransitionGroupProps, TransitionHooks, TransitionProps, TransitionState, TypeEmitsToOptions, VNode, VueElementBase } from "@vue/runtime-dom";
 import { EffectScope as EffectScope$1, ReactiveEffect, Ref, ShallowRef } from "@vue/reactivity";
 import { IsKeyValues, Namespace, NormalizedStyle, Prettify, VaporSingleRoot, VaporSlotStability, extend } from "@vue/shared";
-//#region temp/packages/runtime-vapor/src/apiTemplateRef.d.ts
-type NodeRef = string | Ref | ((ref: Element | VaporComponentInstance, refs: Record<string, any>) => void);
+type NodeRef = string | Ref | ((ref: Node | Record<string, any> | null, refs: Record<string, any>) => void);
 type RefEl = Element | VaporComponentInstance | DynamicFragment | VaporFragment;
 type setRefFn = (el: RefEl, ref: NodeRef, refFor?: boolean, refKey?: string) => void;
 export declare function createTemplateRefSetter(): setRefFn;
@@ -13,8 +12,6 @@ export declare function createTemplateRefSetter(): setRefFn;
  */
 export declare function setStaticTemplateRef(el: RefEl, ref: NodeRef, refFor?: boolean, refKey?: string): void;
 export declare function setTemplateRefBinding(el: RefEl, getter: () => any, refFor?: boolean, refKey?: string): void;
-//#endregion
-//#region temp/packages/runtime-vapor/src/components/Transition.d.ts
 export declare const VaporTransition: FunctionalVaporComponent<TransitionProps>;
 interface KeyContext {
   key: any;
@@ -23,11 +20,7 @@ interface KeyContext {
   siblings?: boolean;
   index?: number;
 }
-//#endregion
-//#region temp/packages/runtime-vapor/src/dom/hydrationState.d.ts
 export declare let isHydrating: boolean;
-//#endregion
-//#region temp/packages/runtime-vapor/src/dom/hydration.d.ts
 export declare let currentHydrationNode: Node | null;
 type Anchor = Node & {
   $vha?: number;
@@ -115,8 +108,6 @@ export declare function hydrateBlock<T extends Block>(fn: () => T, close?: Node)
 export declare function enterHydrationBoundary(close: Node | null): () => void;
 /** Trim the unclaimed SSR nodes left between the cursor and `close`. */
 export declare function trimHydrationBoundary(close: Node | null): void;
-//#endregion
-//#region temp/packages/runtime-vapor/src/slotBoundary.d.ts
 interface SlotBoundaryContext {
   getParent: () => SlotBoundaryContext | null;
   getFallback: () => BlockFn | undefined;
@@ -128,8 +119,6 @@ interface SlotBoundaryContext {
   isHeld: () => boolean;
   fallthroughOwner?: FallthroughOwner;
 }
-//#endregion
-//#region temp/packages/runtime-vapor/src/renderContext.d.ts
 interface RenderContext {
   readonly slotOwner: VaporComponentInstance | null;
   readonly slotBoundary: SlotBoundaryContext | null;
@@ -138,9 +127,7 @@ interface RenderContext {
   readonly nested: GenericComponentInstance | null;
 }
 export declare let currentRenderContext: RenderContext;
-export declare function withRenderContext<R>(ctx: RenderContext, fn: () => R): R;
-//#endregion
-//#region temp/packages/runtime-vapor/src/vdomInterop.d.ts
+export declare function withRenderContext<R>(ctx: RenderContext, fn: () => R, instance?: GenericComponentInstance | null): R;
 export declare const vaporInteropPlugin: Plugin;
 interface InteropDirsOwner {
   comp: VaporComponentInstance;
@@ -151,8 +138,6 @@ interface InteropDirsOwner {
   patching: InteropDirsOwner | null;
   pending: VNode | null;
 }
-//#endregion
-//#region temp/packages/runtime-vapor/src/keepAlive.d.ts
 export interface VaporKeepAliveContext {
   prepareBranchRemoval(frag: DynamicFragment, scope: EffectScope$1, prevKey: any): boolean;
   runBranchRender(frag: DynamicFragment, fn: () => void, useScope: boolean, removePrevious?: () => void): void;
@@ -160,8 +145,6 @@ export interface VaporKeepAliveContext {
   getStorageContainer(): ParentNode;
   inUncachedBranch: boolean;
 }
-//#endregion
-//#region temp/packages/runtime-vapor/src/slotFragment.d.ts
 interface RenderedSlotFallback {
   block: Block;
   boundary: SlotBoundaryContext;
@@ -192,8 +175,6 @@ interface SlotResolutionState {
   fallthrough?: (nodes: Block, scope?: EffectScope$1) => void;
   awaitLeavingRoot?(cb: () => void): boolean;
 }
-//#endregion
-//#region temp/packages/runtime-vapor/src/fragment.d.ts
 export declare class VaporFragment<T extends Block = Block> implements TransitionOptions {
   $key?: any;
   $transition?: VaporTransitionHooks | undefined;
@@ -303,8 +284,6 @@ export declare function resolveFragmentAnchor(adopt: Node | undefined, anchorLab
  */
 export declare function finishBlockCreation(block: Block, anchor: Node | undefined, cursor: HydrationCursor | null, insertionParent: ParentNode | undefined, insertionAnchor: Node | undefined, force?: boolean): void;
 export declare function isFragment(val: unknown): val is VaporFragment;
-//#endregion
-//#region temp/packages/runtime-vapor/src/block.d.ts
 interface VaporTransitionState extends TransitionState {
   root?: Block;
   persisted?: boolean;
@@ -342,10 +321,10 @@ interface TransitionOptions {
 export type Block = Node | VaporFragment | DynamicFragment | VaporComponentInstance | Block[];
 type BlockFn = (...args: any[]) => Block;
 export declare function isValidSlot(block: Block | null | undefined): boolean;
-export declare function insert(block: Block, parent: ParentNode, anchor?: Node | null, parentSuspense?: any): void;
-export declare function insertNode(block: Node, parent: ParentNode, anchor?: Node | null, parentSuspense?: any): void;
-export declare function insertFragment(block: VaporFragment | DynamicFragment, parent: ParentNode, anchor?: Node | null, parentSuspense?: any): void;
-export declare function move(block: Block, parent: ParentNode, anchor?: Node | null, moveType?: MoveType, parentComponent?: VaporComponentInstance, parentSuspense?: any): void;
+export declare function insert(block: Block, parent: ParentNode, anchor?: Node | null, parentSuspense?: SuspenseBoundary | null): void;
+export declare function insertNode(block: Node, parent: ParentNode, anchor?: Node | null, parentSuspense?: SuspenseBoundary | null): void;
+export declare function insertFragment(block: VaporFragment | DynamicFragment, parent: ParentNode, anchor?: Node | null, parentSuspense?: SuspenseBoundary | null): void;
+export declare function move(block: Block, parent: ParentNode, anchor?: Node | null, moveType?: MoveType, parentComponent?: VaporComponentInstance, parentSuspense?: SuspenseBoundary | null): void;
 export declare function remove(block: Block, parent?: ParentNode): void;
 export declare function removeNode(block: Node, parent?: ParentNode): void;
 /**
@@ -359,8 +338,6 @@ export declare function findBlockBoundary(block: Block): {
   parentNode: Node | null;
   nextNode: Node | null;
 };
-//#endregion
-//#region temp/packages/runtime-vapor/src/componentSlots.d.ts
 type RawSlots = Record<string, VaporSlot> & {
   $?: DynamicSlotSource[];
 };
@@ -378,12 +355,8 @@ type DynamicSlot = {
 };
 type DynamicSlotFn = () => DynamicSlot | DynamicSlot[];
 type DynamicSlotSource = StaticSlots | DynamicSlotFn;
-export declare function createSlot(name?: string | (() => string), rawProps?: LooseRawProps | null, fallback?: VaporSlot, flags?: number): Block;
-//#endregion
-//#region temp/packages/runtime-vapor/src/vdomInteropState.d.ts
+export declare function createSlot(name?: string | (() => string), rawProps?: RawProps | null, fallback?: VaporSlot, flags?: number): Block;
 declare const interopKey: unique symbol;
-//#endregion
-//#region temp/packages/runtime-vapor/src/componentProps.d.ts
 declare const fallthroughOnlyKey: unique symbol;
 type RawProps = Record<string, unknown> & {
   $?: DynamicPropsSource[];
@@ -400,11 +373,9 @@ interface PropsProxyTarget {
   i: VaporComponentInstance;
 }
 type PropsProxyHandlers = [props: ProxyHandler<PropsProxyTarget> | null, attrs: ProxyHandler<PropsProxyTarget>, readAttrs: (instance: VaporComponentInstance) => Record<string, any>];
-//#endregion
-//#region temp/packages/runtime-vapor/src/renderEffect.d.ts
 declare class RenderEffect extends ReactiveEffect {
   i: VaporComponentInstance | null;
-  slotOwner?: VaporComponentInstance;
+  ctx: RenderContext | null;
   job?: SchedulerJob;
   updateJob?: SchedulerJob;
   render: () => void;
@@ -415,8 +386,6 @@ declare class RenderEffect extends ReactiveEffect {
   notify(): void;
 }
 export declare function renderEffect(fn: () => void, noLifecycle?: boolean): void;
-//#endregion
-//#region temp/packages/runtime-vapor/src/apiDefineComponent.d.ts
 export type VaporPublicProps = ReservedProps & AllowedComponentProps & ComponentCustomProps;
 export type VaporRenderResult<T = Block> = VNode | T | VaporRenderResult<T>[];
 type VaporComponentInstanceConstructor<T extends VaporComponentInstance> = {
@@ -458,8 +427,6 @@ export declare function defineVaporComponent<TypeProps, RuntimePropsOptions exte
    */
   __typeEl?: TypeBlock;
 } & ThisType<void>): DefineVaporComponent<RuntimePropsOptions, RuntimePropsKeys, InferredProps, ResolvedEmits, RuntimeEmitsKeys, Slots, Exposed extends VaporRenderResult ? Record<string, any> : Exposed, TypeBlock, TypeRefs, unknown extends TypeProps ? true : false>;
-//#endregion
-//#region temp/packages/runtime-vapor/src/component.d.ts
 export type VaporComponent = FunctionalVaporComponent<any> | VaporComponentOptions | DefineVaporComponent;
 export type FunctionalVaporComponent<Props = {}, Emits extends EmitsOptions = {}, Slots extends StaticSlots = StaticSlots, Exposed extends Record<string, any> = Record<string, any>> = ((props: Props & EmitsToProps<Emits>, ctx: {
   emit: EmitFn<Emits>;
@@ -507,9 +474,6 @@ interface SharedInternalOptions {
    */
   __emitsOptions?: ObjectEmitsOptions;
 }
-type LooseRawProps = Record<string, unknown> & {
-  $?: DynamicPropsSource[];
-};
 interface FallthroughOwner {
   type: VaporComponent;
   attrs: Record<string, any>;
@@ -517,7 +481,7 @@ interface FallthroughOwner {
   instance?: GenericComponentInstance | null;
   adoptRoot?: (el: Element) => void;
 }
-export declare function createComponent(component: VaporComponent, rawProps?: LooseRawProps | null, rawSlots?: LooseRawSlots | null, isSingleRoot?: boolean | VaporSingleRoot, once?: boolean, appContext?: GenericAppContext, managedMount?: boolean, ce?: (instance: VaporComponentInstance) => void): VaporComponentInstance;
+export declare function createComponent(component: VaporComponent, rawProps?: RawProps | null, rawSlots?: LooseRawSlots | null, isSingleRoot?: boolean | VaporSingleRoot, once?: boolean, appContext?: GenericAppContext, managedMount?: boolean, ce?: (instance: VaporComponentInstance) => void): VaporComponentInstance | VaporFragment;
 export declare class VaporComponentInstance<Props extends Record<string, any> = {}, Emits extends EmitsOptions = {}, Slots extends StaticSlots = StaticSlots, Exposed extends Record<string, any> = Record<string, any>, TypeBlock extends Block = Block, TypeRefs extends Record<string, any> = Record<string, any>> implements GenericComponentInstance {
   vapor: true;
   propsValues: Record<string, any>;
@@ -560,6 +524,7 @@ export declare class VaporComponentInstance<Props extends Record<string, any> = 
   provides: Record<string, any>;
   ids: [string, number, number];
   setupBoundaryMarked?: boolean;
+  slotOwner?: GenericComponentInstance | null;
   suspense: SuspenseBoundary | null;
   suspenseId: number;
   asyncDep: Promise<any> | null;
@@ -624,41 +589,28 @@ export declare function isVaporComponent(value: unknown): value is VaporComponen
  * a string passed directly to `createComponentWithFallback` is plain element
  * fallback, not a component name.
  */
-export declare function createAssetComponent(name: string, rawProps?: LooseRawProps | null, rawSlots?: LooseRawSlots | null, isSingleRoot?: boolean | VaporSingleRoot, once?: boolean, maybeSelfReference?: boolean, ns?: Namespace, appContext?: GenericAppContext): HTMLElement | VaporComponentInstance;
+export declare function createAssetComponent(name: string, rawProps?: RawProps | null, rawSlots?: LooseRawSlots | null, isSingleRoot?: boolean | VaporSingleRoot, once?: boolean, maybeSelfReference?: boolean, ns?: Namespace, appContext?: GenericAppContext): Node | VaporComponentInstance | VaporFragment;
 /**
  * Used when a component cannot be resolved at compile time
  * and needs rely on runtime resolution - where it might fallback to a plain
  * element if the resolution fails.
  */
-export declare function createComponentWithFallback(comp: VaporComponent | typeof NULL_DYNAMIC_COMPONENT | string, rawProps?: LooseRawProps | null, rawSlots?: LooseRawSlots | null, isSingleRoot?: boolean | VaporSingleRoot, once?: boolean, ns?: Namespace, appContext?: GenericAppContext): HTMLElement | VaporComponentInstance;
-export declare function createPlainElement(comp: string, rawProps?: LooseRawProps | null, rawSlots?: LooseRawSlots | null, isSingleRoot?: boolean | VaporSingleRoot, once?: boolean, ns?: Namespace): HTMLElement;
+export declare function createComponentWithFallback(comp: VaporComponent | typeof NULL_DYNAMIC_COMPONENT | string, rawProps?: RawProps | null, rawSlots?: LooseRawSlots | null, isSingleRoot?: boolean | VaporSingleRoot, once?: boolean, ns?: Namespace, appContext?: GenericAppContext): Node | VaporComponentInstance | VaporFragment;
+export declare function createPlainElement(comp: string, rawProps?: RawProps | null, rawSlots?: LooseRawSlots | null, isSingleRoot?: boolean | VaporSingleRoot, once?: boolean, ns?: Namespace): Element;
 interface DeferredRootUpdates {
   effects: SchedulerJob[];
   owners: VaporComponentInstance[];
-  suspense: SuspenseBoundary;
-  pendingId: number;
   pendingRoot?: VaporComponentInstance;
-  flushQueued: boolean;
   flushJob: SchedulerJob;
 }
-//#endregion
-//#region temp/packages/runtime-vapor/src/apiCreateApp.d.ts
 export declare const createVaporApp: CreateAppFunction<ParentNode, VaporComponent>;
 export declare const createVaporSSRApp: CreateAppFunction<ParentNode, VaporComponent>;
-//#endregion
-//#region temp/packages/runtime-vapor/src/apiDefineAsyncComponent.d.ts
 export declare function defineVaporAsyncComponent<T extends VaporComponent>(source: AsyncComponentLoader<T> | AsyncComponentOptions<T>): T;
-//#endregion
-//#region temp/packages/runtime-vapor/src/directives/custom.d.ts
 export type VaporDirective<HostElement extends Element = Element, Value = any, Modifiers extends string = string, Arg = any> = (node: HostElement, value?: () => Value, argument?: () => Arg, modifiers?: DirectiveModifiers<Modifiers>) => (() => void) | void;
 type AnyVaporDirective = VaporDirective<any>;
 type VaporDirectiveArguments = Array<[AnyVaporDirective | undefined] | [AnyVaporDirective | undefined, () => any] | [AnyVaporDirective | undefined, (() => any) | undefined, argument: () => any] | [AnyVaporDirective | undefined, value: (() => any) | undefined, argument: (() => any) | undefined, modifiers: DirectiveModifiers]>;
 export declare function withVaporDirectives(node: Element | VaporComponentInstance | VaporFragment, dirs: VaporDirectiveArguments): void;
-//#endregion
-//#region temp/packages/runtime-vapor/src/components/Teleport.d.ts
 export declare const VaporTeleport: DefineVaporSetupFnComponent<TeleportProps>;
-//#endregion
-//#region temp/packages/runtime-vapor/src/components/KeepAlive.d.ts
 type CacheKey = any;
 export interface VaporKeepAliveCache {
   get(key: CacheKey): object | void;
@@ -672,8 +624,6 @@ interface VaporKeepAliveProps extends KeepAliveProps {
   cache?: VaporKeepAliveCache;
 }
 export declare const VaporKeepAlive: DefineVaporComponent<{}, string, VaporKeepAliveProps>;
-//#endregion
-//#region temp/packages/runtime-vapor/src/apiDefineCustomElement.d.ts
 export type VaporElementConstructor<P = {}> = {
   new (initialProps?: Record<string, any>): VaporElement & P;
 };
@@ -722,8 +672,6 @@ export declare class VaporElement extends VueElementBase<ParentNode, VaporCompon
    */
   private _createSlots;
 }
-//#endregion
-//#region temp/packages/runtime-vapor/src/insertionState.d.ts
 type InsertionParent = ParentNode & {
   $llc?: Node | null;
   $lli?: number;
@@ -744,11 +692,7 @@ export declare let insertionIndex: number | undefined;
  */
 export declare function setInsertionState(parent: ParentNode, anchor?: Node | number): void;
 export declare function resetInsertionState(): void;
-//#endregion
-//#region temp/packages/runtime-vapor/src/once.d.ts
 export declare function withOnce<T>(fn: () => T, value?: boolean): T;
-//#endregion
-//#region temp/packages/runtime-vapor/src/dom/template.d.ts
 type RootMeta = {
   readonly cls?: string[];
   readonly sty?: NormalizedStyle;
@@ -756,16 +700,12 @@ type RootMeta = {
 export declare function template(html: string, flags?: number, ns?: Namespace): () => Node & {
   $root?: RootMeta;
 };
-//#endregion
-//#region temp/packages/runtime-vapor/src/dom/slotText.d.ts
 type SlotText = Text & {
   $uniText?: boolean;
   $txt?: string;
 };
 export declare function slotTextTemplate(raw: string, flags?: number, ns?: Namespace): (textMode: boolean) => Node;
 export declare function setSlotText(node: SlotText, value: string): void;
-//#endregion
-//#region temp/packages/runtime-vapor/src/dom/node.d.ts
 export declare function createTextNode(value?: string): Text;
 export declare function createComment(data: string): Comment;
 export declare function txt(node: ParentNode): Node;
@@ -773,8 +713,6 @@ export declare function child(node: InsertionParent, isText?: boolean): Node;
 export declare function nthChild(node: InsertionParent, i: number, isText?: boolean): Node;
 export declare function next(node: Node, isText?: boolean): Node;
 export declare function setLastLocatedLogicalChild(parent: InsertionParent, child: Node, logicalIndex: number): void;
-//#endregion
-//#region temp/packages/runtime-vapor/src/dom/event.d.ts
 type EventHandler = ((...args: any[]) => any) & {
   __wwe?: boolean;
 };
@@ -804,8 +742,6 @@ export declare const delegateEvents: (...names: string[]) => void;
 export declare function withVaporModifiers<T extends (event: Event, ...args: unknown[]) => any>(fn: T | null | undefined, modifiers: string[], native?: boolean): T;
 export declare function withVaporKeys<T extends (event: KeyboardEvent) => any>(fn: T | null | undefined, modifiers: string[], native?: boolean): T;
 export declare function createInvoker(handler: MaybeEventHandlerValue, native?: boolean): EventHandler;
-//#endregion
-//#region temp/packages/runtime-vapor/src/dom/prop.d.ts
 type TargetElement = Element & {
   $textMaxLines?: number;
   $root?: boolean | RootMeta;
@@ -850,11 +786,7 @@ export declare function setHtml(el: TargetElement, value: any, forceHydrate?: bo
 export declare function setDynamicProps(el: any, args: any[], staticKeys?: string[], isSVG?: boolean): void;
 export declare function syncSelectValue(el: TargetElement, staticKeys?: string[]): void;
 export declare function setDynamicEvents(el: HTMLElement, events: Record<string, EventHandlerValue>): void;
-//#endregion
-//#region temp/packages/runtime-vapor/src/apiCreateIf.d.ts
 export declare function createIf(condition: () => any, b1: BlockFn, b2?: BlockFn, flags?: number): Block;
-//#endregion
-//#region temp/packages/runtime-vapor/src/apiCreateIfChain.d.ts
 /**
  * A long `v-if` / `v-else-if` chain as one fragment: `select` returns the
  * index of the branch to render, `blocks.length` when none matches. Nested
@@ -866,8 +798,6 @@ export declare function createIf(condition: () => any, b1: BlockFn, b2?: BlockFn
  * and the empty state is empty.
  */
 export declare function createIfChain(select: () => number, blocks: BlockFn[], branchFlags: number[] | null, flags: number): Block;
-//#endregion
-//#region temp/packages/runtime-vapor/src/apiCreateFragment.d.ts
 /**
  * Create a dynamic fragment keyed by a reactive value for Vapor transitions.
  * The fragment is re-rendered when the key changes to trigger enter/leave
@@ -879,8 +809,6 @@ export declare function createIfChain(select: () => number, blocks: BlockFn[], b
  * </VaporTransition>
  */
 export declare function createKeyedFragment(key: () => any, render: BlockFn, trackSlotBoundary?: boolean): Block;
-//#endregion
-//#region temp/packages/runtime-vapor/src/apiCreateFor.d.ts
 type Source = any[] | Record<any, any> | number | Set<any> | Map<any, any>;
 export declare const createFor: (src: () => Source, renderItem: (item: ShallowRef<any>, key: ShallowRef<any>, index: ShallowRef<number | undefined>) => Block, getKey?: (item: any, key: any, index?: number) => any, flags?: number) => ForFragment;
 interface ForSelector {
@@ -909,8 +837,6 @@ export declare function createForSlots(rawSource: () => Source, renderSlot: (ite
 export declare function createItemRef(item: any): ShallowRef;
 export declare function getRestElement(val: any, keys: string[]): any;
 export declare function getDefaultValue(val: any, getDefaultVal: () => any): any;
-//#endregion
-//#region temp/packages/runtime-vapor/src/helpers/useCssVars.d.ts
 /**
  * Css vars are root-inherited state: the owner writes its root chain before
  * insertion, containers on that chain write the content they produce later
@@ -918,21 +844,15 @@ export declare function getDefaultValue(val: any, getDefaultVal: () => any): any
  * directly as outlets since their content leaves the chain.
  */
 export declare function useVaporCssVars(getter: (ctx: any) => Record<string, unknown>): void;
-//#endregion
-//#region temp/packages/runtime-vapor/src/helpers/setKey.d.ts
 export declare function setBlockKey(block: Exclude<Block, Block[]> & {
   $key?: any;
 }, key: any): void;
-//#endregion
-//#region temp/packages/runtime-vapor/src/apiCreateDynamicComponent.d.ts
 export declare function createDynamicComponent(getter: () => any, rawProps?: RawProps | null, rawSlots?: LooseRawSlots | null, flags?: number, key?: () => any): Block;
 /**
  * Resolve the name of a static `<component is="name">`. Slot content runs in
  * the component that renders it, so the name is resolved in the slot owner.
  */
 export declare function resolveOwnerComponent(name: string): VaporComponent | string;
-//#endregion
-//#region temp/packages/runtime-vapor/src/directives/vShow.d.ts
 /**
  * v-show is root-inherited state: it lands on the effective root element of
  * `target`, and any producer on the root chain (dynamic fragment branch,
@@ -941,25 +861,17 @@ export declare function resolveOwnerComponent(name: string): VaporComponent | st
  * every producer it passes, so a replacement root re-enters `apply` and
  * registers the producers inside it in turn.
  */
-export declare function applyVShow(target: Block, source: () => any): void;
-//#endregion
-//#region temp/packages/runtime-vapor/src/directives/vModel.d.ts
+export declare function applyVShow(target: Block, source: () => any, display?: string): void;
 type VaporModelDirective<T extends HTMLElement = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement, Modifiers extends string = string> = (el: T, get: () => any, set: (v: any) => void, modifiers?: { [key in Modifiers]?: true; }) => void;
 export declare const applyTextModel: VaporModelDirective<HTMLInputElement | HTMLTextAreaElement, "trim" | "number" | "lazy">;
 export declare const applyCheckboxModel: VaporModelDirective<HTMLInputElement>;
 export declare const applyRadioModel: VaporModelDirective<HTMLInputElement>;
 export declare const applySelectModel: VaporModelDirective<HTMLSelectElement, "number">;
 export declare const applyDynamicModel: VaporModelDirective;
-//#endregion
-//#region temp/packages/runtime-vapor/src/components/TransitionGroup.d.ts
 export declare const VaporTransitionGroup: DefineVaporComponent<{}, string, TransitionGroupProps>;
-//#endregion
-//#region temp/packages/runtime-vapor/src/transition.d.ts
 type ApplyTransitionHooksFn = (block: Block, hooks: VaporTransitionHooks, owner?: VaporFragment) => VaporTransitionHooks;
 export declare let applyTransitionHooks: ApplyTransitionHooksFn;
 export declare let isTransitionEnabled: boolean;
-//#endregion
-//#region temp/packages/runtime-vapor/src/externalClasses.d.ts
 type ExternalClassElement = Element & {
   $externalClass?: {
     raw: string;
@@ -968,7 +880,6 @@ type ExternalClassElement = Element & {
   };
 };
 export declare function resolveExternalClass(el: ExternalClassElement, value: string): string;
-//#endregion
 export { extend, isHydrating as isVaporHydrating };
 // fixed by uts：模块内兼容 UTS TypeScript 5.2，不污染全局 NoInfer。
 type NoInfer<T> = [T][T extends any ? 0 : never]

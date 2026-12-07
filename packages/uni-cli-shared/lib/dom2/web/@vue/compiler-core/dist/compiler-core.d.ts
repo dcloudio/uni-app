@@ -1,7 +1,6 @@
 import { Namespace, Namespaces, PatchFlags, generateCodeFrame } from "@vue/shared";
 import { BlockStatement as BlockStatement$1, Function, Identifier, Node as Node$1, ObjectProperty, Program, SwitchCase } from "@babel/types";
 import { ParserPlugin } from "@babel/parser";
-//#region temp/packages/compiler-core/src/runtimeHelpers.d.ts
 export declare const FRAGMENT: unique symbol;
 export declare const TELEPORT: unique symbol;
 export declare const SUSPENSE: unique symbol;
@@ -50,13 +49,9 @@ export declare const WITH_MEMO: unique symbol;
 export declare const IS_MEMO_SAME: unique symbol;
 export declare const helperNameMap: Record<symbol, string>;
 export declare function registerRuntimeHelpers(helpers: Record<symbol, string>): void;
-//#endregion
-//#region temp/packages/compiler-core/src/parser.d.ts
 type OptionalOptions = "decodeEntities" | "whitespace" | "isNativeTag" | "isBuiltInComponent" | "expressionPlugins" | keyof CompilerCompatOptions;
 type MergedParserOptions = Omit<Required<ParserOptions>, OptionalOptions> & Pick<ParserOptions, OptionalOptions>;
 export declare function baseParse(input: string, options?: ParserOptions): RootNode;
-//#endregion
-//#region temp/packages/compiler-core/src/compat/compatConfig.d.ts
 type CompilerCompatConfig = Partial<Record<CompilerDeprecationTypes, boolean | "suppress-warning">> & {
   MODE?: 2 | 3;
 };
@@ -75,8 +70,6 @@ export declare enum CompilerDeprecationTypes {
 }
 export declare function checkCompatEnabled(key: CompilerDeprecationTypes, context: MergedParserOptions | TransformContext, loc: SourceLocation | null, ...args: any[]): boolean;
 export declare function warnDeprecation(key: CompilerDeprecationTypes, context: MergedParserOptions | TransformContext, loc: SourceLocation | null, ...args: any[]): void;
-//#endregion
-//#region temp/packages/compiler-core/src/transform.d.ts
 export type NodeTransform = (node: RootNode | TemplateChildNode, context: TransformContext) => void | (() => void) | (() => void)[];
 export type DirectiveTransform = (dir: DirectiveNode, node: ElementNode, context: TransformContext, augmentor?: (ret: DirectiveTransformResult) => DirectiveTransformResult) => DirectiveTransformResult;
 interface DirectiveTransformResult {
@@ -137,8 +130,6 @@ export declare function createTransformContext(root: RootNode, { filename, prefi
 export declare function transform(root: RootNode, options: TransformOptions): void;
 export declare function traverseNode(node: RootNode | TemplateChildNode, context: TransformContext): void;
 export declare function createStructuralDirectiveTransform(name: string | RegExp, fn: StructuralDirectiveTransform): NodeTransform;
-//#endregion
-//#region temp/packages/compiler-core/src/transforms/transformElement.d.ts
 export declare const transformElement: NodeTransform;
 export declare function resolveComponentType(node: ComponentNode, context: TransformContext, ssr?: boolean): string | symbol | CallExpression;
 export type PropsExpression = ObjectExpression | CallExpression | ExpressionNode;
@@ -152,8 +143,6 @@ export declare function buildProps(node: ElementNode, context: TransformContext,
   isBlockRequired: boolean;
 };
 export declare function buildDirectiveArgs(dir: DirectiveNode, context: TransformContext): ArrayExpression;
-//#endregion
-//#region temp/packages/compiler-core/src/ast.d.ts
 export declare enum NodeTypes {
   ROOT = 0,
   ELEMENT = 1,
@@ -565,8 +554,6 @@ export declare function createReturnStatement(returns: ReturnStatement["returns"
 export declare function getVNodeHelper(ssr: boolean, isComponent: boolean): typeof CREATE_VNODE | typeof CREATE_ELEMENT_VNODE;
 export declare function getVNodeBlockHelper(ssr: boolean, isComponent: boolean): typeof CREATE_BLOCK | typeof CREATE_ELEMENT_BLOCK;
 export declare function convertToBlock(node: VNodeCall, { helper, removeHelper, inSSR }: TransformContext): void;
-//#endregion
-//#region temp/packages/compiler-core/src/errors.d.ts
 export interface CompilerError extends SyntaxError {
   code: number | string;
   loc?: SourceLocation;
@@ -638,8 +625,6 @@ export declare enum ErrorCodes {
   __EXTEND_POINT__ = 54
 }
 export declare const errorMessages: Record<ErrorCodes, string>;
-//#endregion
-//#region temp/packages/compiler-core/src/options.d.ts
 interface ErrorHandlingOptions {
   onWarn?: (warning: CompilerError) => void;
   onError?: (error: CompilerError) => void;
@@ -955,8 +940,6 @@ export interface CodegenOptions extends SharedTransformCodegenOptions {
 export type CompilerOptions = ParserOptions & TransformOptions & CodegenOptions & {
   vapor?: boolean;
 };
-//#endregion
-//#region temp/packages/compiler-core/src/codegen.d.ts
 /**
  * The `SourceMapGenerator` type from `source-map-js` is a bit incomplete as it
  * misses `toJSON()`. We also need to add types for internal properties which we
@@ -1031,13 +1014,9 @@ export interface CodegenContext extends Omit<Required<CodegenOptions>, "bindingM
 export declare function generate(ast: RootNode, options?: CodegenOptions & {
   onContextCreated?: (context: CodegenContext) => void;
 }): CodegenResult;
-//#endregion
-//#region temp/packages/compiler-core/src/compile.d.ts
 export type TransformPreset = [NodeTransform[], Record<string, DirectiveTransform>];
 export declare function getBaseTransformPreset(prefixIdentifiers?: boolean): TransformPreset;
 export declare function baseCompile(source: string | RootNode, options?: CompilerOptions): CodegenResult;
-//#endregion
-//#region temp/packages/compiler-core/src/utils.d.ts
 export declare const isStaticExp: (p: JSChildNode) => p is SimpleExpressionNode;
 export declare function isCoreComponent(tag: string): symbol | void;
 export declare const isSimpleIdentifier: (name: string) => boolean;
@@ -1078,8 +1057,6 @@ export declare const forAliasRE: RegExp;
 export declare function isAllWhitespace(str: string): boolean;
 export declare function isWhitespaceText(node: TemplateChildNode): boolean;
 export declare function isCommentOrWhitespace(node: TemplateChildNode): boolean;
-//#endregion
-//#region temp/packages/compiler-core/src/babelUtils.d.ts
 /**
  * Return value indicates whether the AST walked can be a constant
  */
@@ -1097,33 +1074,17 @@ export declare const TS_NODE_TYPES: string[];
 export declare function unwrapTSNode(node: Node$1): Node$1;
 export declare function isStaticNode(node: Node$1): boolean;
 export declare function isConstantNode(node: Node$1, bindings: BindingMetadata): boolean;
-//#endregion
-//#region temp/packages/compiler-core/src/transforms/vModel.d.ts
 export declare const transformModel: DirectiveTransform;
-//#endregion
-//#region temp/packages/compiler-core/src/transforms/vOn.d.ts
 export declare const transformOn: DirectiveTransform;
-//#endregion
-//#region temp/packages/compiler-core/src/transforms/vBind.d.ts
 export declare const transformBind: DirectiveTransform;
-//#endregion
-//#region temp/packages/compiler-core/src/transforms/noopDirectiveTransform.d.ts
 export declare const noopDirectiveTransform: DirectiveTransform;
-//#endregion
-//#region temp/packages/compiler-core/src/transforms/vIf.d.ts
 export declare function processIf(node: ElementNode, dir: DirectiveNode, context: TransformContext, processCodegen?: (node: IfNode, branch: IfBranchNode, isRoot: boolean) => (() => void) | undefined): (() => void) | undefined;
-//#endregion
-//#region temp/packages/compiler-core/src/transforms/vFor.d.ts
 export declare function processFor(node: ElementNode, dir: DirectiveNode, context: TransformContext, processCodegen?: (forNode: ForNode) => (() => void) | undefined): (() => void) | undefined;
 export declare function createForLoopParams({ value, key, index }: ForParseResult, memoArgs?: ExpressionNode[]): ExpressionNode[];
-//#endregion
-//#region temp/packages/compiler-core/src/transforms/transformExpression.d.ts
 export declare const isLiteralWhitelisted: (key: string) => boolean;
 export declare const transformExpression: NodeTransform;
 export declare function processExpression(node: SimpleExpressionNode, context: TransformContext, asParams?: boolean, asRawStatements?: boolean, localVars?: Record<string, number>): ExpressionNode;
 export declare function stringifyExpression(exp: ExpressionNode | string): string;
-//#endregion
-//#region temp/packages/compiler-core/src/transforms/vSlot.d.ts
 export declare const trackSlotScopes: NodeTransform;
 export declare const trackVForSlotScopes: NodeTransform;
 export type SlotFnBuilder = (slotProps: ExpressionNode | undefined, vFor: DirectiveNode | undefined, slotChildren: TemplateChildNode[], loc: SourceLocation) => FunctionExpression;
@@ -1131,18 +1092,11 @@ export declare function buildSlots(node: ElementNode, context: TransformContext,
   slots: SlotsExpression;
   hasDynamicSlots: boolean;
 };
-//#endregion
-//#region temp/packages/compiler-core/src/transforms/transformVBindShorthand.d.ts
 export declare const transformVBindShorthand: NodeTransform;
-//#endregion
-//#region temp/packages/compiler-core/src/transforms/transformSlotOutlet.d.ts
 interface SlotOutletProcessResult {
   slotName: string | ExpressionNode;
   slotProps: PropsExpression | undefined;
 }
 export declare function processSlotOutlet(node: SlotOutletNode, context: TransformContext): SlotOutletProcessResult;
-//#endregion
-//#region temp/packages/compiler-core/src/transforms/cacheStatic.d.ts
 export declare function getConstantType(node: TemplateChildNode | SimpleExpressionNode | CacheExpression, context: TransformContext): ConstantTypes;
-//#endregion
 export { generateCodeFrame };

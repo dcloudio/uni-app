@@ -1,9 +1,6 @@
 import { CodegenResult, CompilerError, CompilerOptions, ComponentNode, DirectiveTransform, ExpressionNode, NodeTransform, ParserOptions, RootNode, SimpleExpressionNode, SourceLocation, TransformContext } from "@vue/compiler-core";
 export * from "@vue/compiler-core";
-//#region temp/packages/compiler-dom/src/parserOptions.d.ts
 export declare const parserOptions: ParserOptions;
-//#endregion
-//#region temp/packages/compiler-dom/src/runtimeHelpers.d.ts
 export declare const V_MODEL_RADIO: unique symbol;
 export declare const V_MODEL_CHECKBOX: unique symbol;
 export declare const V_MODEL_TEXT: unique symbol;
@@ -14,11 +11,7 @@ export declare const V_ON_WITH_KEYS: unique symbol;
 export declare const V_SHOW: unique symbol;
 export declare const TRANSITION: unique symbol;
 export declare const TRANSITION_GROUP: unique symbol;
-//#endregion
-//#region temp/packages/compiler-dom/src/transforms/transformStyle.d.ts
 export declare const transformStyle: NodeTransform;
-//#endregion
-//#region temp/packages/compiler-dom/src/errors.d.ts
 interface DOMCompilerError extends CompilerError {
   code: DOMErrorCodes;
 }
@@ -38,16 +31,12 @@ export declare enum DOMErrorCodes {
   __EXTEND_POINT__ = 65
 }
 export declare const DOMErrorMessages: Record<DOMErrorCodes, string>;
-//#endregion
-//#region temp/packages/compiler-dom/src/transforms/vOn.d.ts
 export declare const isKeyboardEvent: (key: string) => boolean;
 export declare const resolveModifiers: (key: ExpressionNode | string, modifiers: SimpleExpressionNode[], context: TransformContext | null, loc: SourceLocation) => {
   keyModifiers: string[];
   nonKeyModifiers: string[];
   eventOptionModifiers: string[];
 };
-//#endregion
-//#region temp/packages/compiler-dom/src/htmlNesting.d.ts
 /**
  * Copied from https://github.com/MananTank/validate-html-nesting
  * with ISC license
@@ -60,13 +49,8 @@ export declare const resolveModifiers: (key: ExpressionNode | string, modifiers:
  * returns true if given parent-child nesting is valid HTML
  */
 export declare function isValidHTMLNesting(parent: string, child: string): boolean;
-//#endregion
-//#region temp/packages/compiler-dom/src/transforms/Transition.d.ts
 export declare function postTransformTransition(node: ComponentNode, onError: (error: CompilerError) => void, hasMultipleChildren?: (node: ComponentNode) => boolean): () => void;
-//#endregion
-//#region temp/packages/compiler-dom/src/index.d.ts
 export declare const DOMNodeTransforms: NodeTransform[];
 export declare const DOMDirectiveTransforms: Record<string, DirectiveTransform>;
 export declare function compile(src: string | RootNode, options?: CompilerOptions): CodegenResult;
 export declare function parse(template: string, options?: ParserOptions): RootNode;
-//#endregion

@@ -1,5 +1,5 @@
 /**
-  * @dcloudio/compiler-vapor-web v3.6.0-rc.17
+  * @dcloudio/compiler-vapor-web v3.6.0-rc.18
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -7,7 +7,7 @@ Object.defineProperties(exports, {
 	__esModule: { value: true },
 	[Symbol.toStringTag]: { value: "Module" }
 });
-//#region \0rolldown/runtime.js
+// \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -15,12 +15,14 @@ var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __copyProps = (to, from, except, desc) => {
-	if (from && typeof from === "object" || typeof from === "function") for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-		key = keys[i];
-		if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-			get: ((k) => from[k]).bind(null, key),
-			enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-		});
+	if (from && typeof from === "object" || typeof from === "function") {
+		for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) {
+			desc = __getOwnPropDesc(from, key);
+			__defProp(to, key, {
+				get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+				enumerable: !desc || desc.enumerable
+			});
+		}
 	}
 	return to;
 };
@@ -28,7 +30,6 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 	value: mod,
 	enumerable: true
 }) : target, mod));
-//#endregion
 let _vue_compiler_dom = require("@vue/compiler-dom");
 let _vue_compiler_vapor = require("@vue/compiler-vapor");
 let _vue_compiler_ssr = require("@vue/compiler-ssr");
@@ -36,7 +37,7 @@ let _vue_shared = require("@vue/shared");
 let _dcloudio_uni_shared = require("@dcloudio/uni-shared");
 let hash_sum = require("hash-sum");
 hash_sum = __toESM(hash_sum);
-//#region packages/compiler-vapor-web/src/parse.ts
+// packages/compiler-vapor-web/src/parse.ts
 const uniNativeTags = /* @__PURE__ */ new Set([
 	"view",
 	"text",
@@ -59,8 +60,7 @@ function resolveParserOptions(options) {
 function parse(source, options = {}) {
 	return (0, _vue_compiler_dom.parse)(source, resolveParserOptions(options));
 }
-//#endregion
-//#region packages/compiler-vapor-web/src/transforms/transformView.ts
+// packages/compiler-vapor-web/src/transforms/transformView.ts
 function transformView(node) {
 	if (node.type !== 1 || node.tag !== "view" && node.tag !== "cover-view" || node.ns !== 0) return;
 	node.tag = "div";
@@ -79,8 +79,7 @@ function transformView(node) {
 		loc: node.loc
 	});
 }
-//#endregion
-//#region packages/compiler-vapor-web/src/transforms/transformText.ts
+// packages/compiler-vapor-web/src/transforms/transformText.ts
 const unsupportedProps = /* @__PURE__ */ new Set(["space", "decode"]);
 const maxLinesAttr = "uni-text-max-lines";
 const maxLinesVar = "--uni-text-max-lines";
@@ -213,8 +212,7 @@ function createTextTransform() {
 		}
 	};
 }
-//#endregion
-//#region packages/compiler-vapor-web/src/transforms/transformImage.ts
+// packages/compiler-vapor-web/src/transforms/transformImage.ts
 function genImageExpression(expression, context) {
 	if (!expression.isStatic && expression.ast === void 0) return [[
 		expression.content,
@@ -297,8 +295,7 @@ function createImageTransform() {
 		}
 	};
 }
-//#endregion
-//#region packages/compiler-vapor-web/src/transforms/transformHover.ts
+// packages/compiler-vapor-web/src/transforms/transformHover.ts
 const hoverProps = [
 	"hoverClass",
 	"hoverStopPropagation",
@@ -367,8 +364,7 @@ function createHoverTransform() {
 function isHoverElement(node) {
 	return node.tag === "div" && node.props.some((p) => p.type === 6 && p.name === "uni-view") || node.tag === "span" && isUniTextElement(node);
 }
-//#endregion
-//#region packages/compiler-vapor-web/src/transforms/transformRecycleFor.ts
+// packages/compiler-vapor-web/src/transforms/transformRecycleFor.ts
 function markRecycleFor(node) {
 	const key = (0, _vue_compiler_dom.findProp)(node, "key");
 	if (!key) return false;
@@ -489,8 +485,7 @@ function wrapTemplate(name, children) {
 		codegenNode: void 0
 	};
 }
-//#endregion
-//#region packages/compiler-vapor-web/src/transforms/transformComponentId.ts
+// packages/compiler-vapor-web/src/transforms/transformComponentId.ts
 function createComponentIdTransform(recycle) {
 	const positions = /* @__PURE__ */ new WeakMap();
 	let forKey;
@@ -526,8 +521,7 @@ function createComponentIdTransform(recycle) {
 		}
 	};
 }
-//#endregion
-//#region packages/compiler-vapor-web/src/transforms/transformListView.ts
+// packages/compiler-vapor-web/src/transforms/transformListView.ts
 function transformListView(node) {
 	if (node.type === 1 && node.tag === "list-item") {
 		if (!node.__recycleFor) toViewElement(node);
@@ -582,8 +576,7 @@ function transformListView(node) {
 function isListRow(node) {
 	return node.type === 1 && (node.tag === "list-item" || node.tag === "template" && node.children.length === 1 && node.children[0].type === 1 && node.children[0].tag === "list-item" && !(0, _vue_compiler_dom.findDir)(node.children[0], "for"));
 }
-//#endregion
-//#region packages/compiler-vapor-web/src/transforms/transformWaterflow.ts
+// packages/compiler-vapor-web/src/transforms/transformWaterflow.ts
 function transformWaterflow(node) {
 	if (node.type === 1 && node.tag === "flow-item") {
 		if (!node.__recycleFor) toViewElement(node);
@@ -628,8 +621,7 @@ function transformWaterflow(node) {
 function isFlowRow(node) {
 	return node.type === 1 && (node.tag === "flow-item" || node.tag === "template" && node.children.length === 1 && node.children[0].type === 1 && node.children[0].tag === "flow-item" && !(0, _vue_compiler_dom.findDir)(node.children[0], "for"));
 }
-//#endregion
-//#region packages/compiler-vapor-web/src/transforms/transformDataset.ts
+// packages/compiler-vapor-web/src/transforms/transformDataset.ts
 function createDatasetTransform() {
 	const operations = /* @__PURE__ */ new WeakMap();
 	const hoists = /* @__PURE__ */ new Map();
@@ -666,8 +658,7 @@ function createDatasetTransform() {
 		}
 	};
 }
-//#endregion
-//#region packages/compiler-vapor-web/src/uniElement.ts
+// packages/compiler-vapor-web/src/uniElement.ts
 function resolveUniElementRoots(ast, name) {
 	if (!ast || !(name === "unicloud-db" || (0, _dcloudio_uni_shared.isDom2WebVueComponentTag)(name))) return;
 	const roots = ast.children.filter((node) => node.type !== 3 && !(node.type === 2 && !node.content.trim()));
@@ -692,8 +683,7 @@ function resolveUniElementRoots(ast, name) {
 	].includes(root.tag) || root.props.some((prop) => prop.type === 7 && prop.name === "for" || prop.type === 6 && prop.name === `uni-${name}`))) return;
 	return elements;
 }
-//#endregion
-//#region packages/compiler-vapor-web/src/transforms/transformUniElement.ts
+// packages/compiler-vapor-web/src/transforms/transformUniElement.ts
 function createUniElementTransform() {
 	let roots;
 	let name;
@@ -774,8 +764,7 @@ function createUniElementTransform() {
 		}
 	};
 }
-//#endregion
-//#region packages/compiler-vapor-web/src/transforms/transformUniAppXWeb.ts
+// packages/compiler-vapor-web/src/transforms/transformUniAppXWeb.ts
 function createUniAppXWebTransform(options = {}) {
 	if (options.ssr) {
 		const transform = (node, context) => {
@@ -827,8 +816,7 @@ function transformStaticStyle(node) {
 	if (node.type !== 1 || node.tagType !== 0 && node.tagType !== 1) return;
 	for (const prop of node.props) if (prop.type === 6 && prop.name === "style" && prop.value) prop.value.content = (0, _dcloudio_uni_shared.normalizeRpx)(prop.value.content);
 }
-//#endregion
-//#region packages/compiler-vapor-web/src/compile.ts
+// packages/compiler-vapor-web/src/compile.ts
 function compile(source, options = {}) {
 	var _options$bindingMetad, _options$isUniPage, _options$expressionPl;
 	const resolvedOptions = {
@@ -877,7 +865,6 @@ function compileSSR(source, options = {}) {
 		preNodeTransforms: [web.transform, ...ssrPreTagTransforms]
 	});
 }
-//#endregion
 exports.UNI_APP_SCOPE_ID = _vue_shared.UNI_APP_SCOPE_ID;
 exports.compile = compile;
 exports.compileSSR = compileSSR;

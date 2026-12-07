@@ -1,12 +1,12 @@
 /**
-  * @vue/server-renderer v3.6.0-rc.17
+  * @vue/server-renderer v3.6.0-rc.18
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
 import { Comment, Fragment, Static, Text, cloneVNode, createApp, createVNode, getCurrentInstance, handleError, initDirectivesForSSR, mergeProps, renderSlot, setVaporInteropEnabled, ssrContextKey, ssrUtils, warn } from "@vue/runtime-dom";
-import { EMPTY_OBJ, NOOP, escapeHtml, escapeHtmlComment, hasOwn, includeBooleanAttr, includeBooleanAttr as ssrIncludeBooleanAttr, isArray, isBooleanAttr, isFunction, isHydrationRangeStart, isObject, isOn, isPromise, isRenderableAttrValue, isSSRSafeAttrName, isSVGTag, isString, isVoidTag, looseEqual, looseIndexOf, makeMap, normalizeClass, normalizeCssVarValue, normalizeStyle, normalizeUniText, propsToAttrMap, stringifyStyle, toDisplayString } from "@vue/shared";
+import { EMPTY_OBJ, NOOP, escapeHtml, escapeHtmlComment, hasOwn, includeBooleanAttr, includeBooleanAttr as ssrIncludeBooleanAttr, isArray, isBooleanAttr, isFunction, isHydrationRangeStart, isObject, isOn, isPromise, isRenderableAttrValue, isSSRSafeAttrName, isSVGTag, isSet, isString, isVoidTag, looseEqual, looseIndexOf, makeMap, normalizeClass, normalizeCssVarValue, normalizeStyle, normalizeUniText, propsToAttrMap, stringifyStyle, toDisplayString } from "@vue/shared";
 import { normalizeRpx } from "@dcloudio/uni-shared";
-//#region packages/server-renderer/src/helpers/ssrRenderAttrs.ts
+// packages/server-renderer/src/helpers/ssrRenderAttrs.ts
 const shouldIgnoreProp = /*@__PURE__*/ makeMap(`,key,ref,innerHTML,textContent,ref_key,ref_for`);
 function ssrRenderTextAttrs(props, lines, style) {
 	let attrs = "";
@@ -65,8 +65,7 @@ function ssrResetCssVars(raw) {
 	}
 	return raw;
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrRenderSlot.ts
+// packages/server-renderer/src/helpers/ssrRenderSlot.ts
 const { ensureValidVNode, rawVaporSlotKey: rawVaporSlotKey$1 } = ssrUtils;
 let vaporSlots = 0;
 let bare = null;
@@ -195,8 +194,7 @@ function spansBuffer(buffer) {
 	}
 	return true;
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrRenderComponent.ts
+// packages/server-renderer/src/helpers/ssrRenderComponent.ts
 function ssrRenderComponent(comp, props = null, children = null, parentComponent = null, slotScopeId) {
 	if (isString(comp)) {
 		const { getBuffer, push } = createBuffer();
@@ -205,8 +203,7 @@ function ssrRenderComponent(comp, props = null, children = null, parentComponent
 	}
 	return renderComponentVNode(createVNode(comp, props, children), parentComponent, slotScopeId);
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrRenderTeleport.ts
+// packages/server-renderer/src/helpers/ssrRenderTeleport.ts
 function ssrRenderTeleport(parentPush, contentRenderFn, target, disabled, parentComponent) {
 	parentPush("<!--teleport start-->");
 	const context = parentComponent.appContext.provides[ssrContextKey];
@@ -228,14 +225,12 @@ function ssrRenderTeleport(parentPush, contentRenderFn, target, disabled, parent
 	if (isPromise(teleportContent) || isArray(teleportContent) && teleportContent.hasAsync) targetBuffer.hasAsync = true;
 	parentPush("<!--teleport end-->");
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrInterpolate.ts
+// packages/server-renderer/src/helpers/ssrInterpolate.ts
 function ssrInterpolate(value, uniText = false) {
 	if (!uniText) return escapeHtml(toDisplayString(value));
 	return escapeHtml(normalizeUniText(toDisplayString(value)));
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrRenderList.ts
+// packages/server-renderer/src/helpers/ssrRenderList.ts
 function ssrRenderList(source, renderItem) {
 	if (isArray(source) || isString(source)) for (let i = 0, l = source.length; i < l; i++) renderItem(source[i], i);
 	else if (typeof source === "number") {
@@ -257,16 +252,14 @@ function ssrRenderList(source, renderItem) {
 		}
 	}
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrRenderSuspense.ts
+// packages/server-renderer/src/helpers/ssrRenderSuspense.ts
 function ssrRenderSuspense(push, { default: renderContent }) {
 	if (renderContent) renderContent();
 	else push(`<!---->`);
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrGetDirectiveProps.ts
+// packages/server-renderer/src/helpers/ssrGetDirectiveProps.ts
 function ssrGetDirectiveProps(instance, dir, value, arg, modifiers = {}) {
-	if (typeof dir !== "function" && dir.getSSRProps) return dir.getSSRProps({
+	if ("getSSRProps" in dir && dir.getSSRProps) return dir.getSSRProps({
 		dir,
 		instance: ssrUtils.getComponentPublicInstance(instance.$),
 		value,
@@ -276,16 +269,15 @@ function ssrGetDirectiveProps(instance, dir, value, arg, modifiers = {}) {
 	}, null) || {};
 	return {};
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrVModelHelpers.ts
+// packages/server-renderer/src/helpers/ssrVModelHelpers.ts
 const ssrLooseEqual = looseEqual;
 function ssrLooseContain(arr, value) {
 	return looseIndexOf(arr, value) > -1;
 }
-function ssrRenderDynamicModel(type, model, value) {
+function ssrRenderDynamicModel(type, model, value, trueValue) {
 	switch (type) {
 		case "radio": return looseEqual(model, value) ? " checked" : "";
-		case "checkbox": return (isArray(model) ? ssrLooseContain(model, value) : model) ? " checked" : "";
+		case "checkbox": return (isArray(model) ? ssrLooseContain(model, value) : isSet(model) ? model.has(value) : arguments.length > 3 ? looseEqual(model, trueValue) : model) ? " checked" : "";
 		default: return ssrRenderAttr("value", model);
 	}
 }
@@ -293,17 +285,15 @@ function ssrGetDynamicModelProps(existingProps = {}, model) {
 	const { type, value } = existingProps;
 	switch (type) {
 		case "radio": return looseEqual(model, value) ? { checked: true } : null;
-		case "checkbox": return (isArray(model) ? ssrLooseContain(model, value) : model) ? { checked: true } : null;
+		case "checkbox": return { checked: isArray(model) ? ssrLooseContain(model, value) : isSet(model) ? model.has(value) : "true-value" in existingProps ? looseEqual(model, existingProps["true-value"]) : !!model };
 		default: return { value: model };
 	}
 }
-//#endregion
-//#region packages/server-renderer/src/helpers/ssrCompile.ts
+// packages/server-renderer/src/helpers/ssrCompile.ts
 function ssrCompile(template, instance) {
 	throw new Error("On-the-fly template compilation is not supported in the ESM build of @vue/server-renderer. All templates must be pre-compiled into render functions.");
 }
-//#endregion
-//#region packages/server-renderer/src/render.ts
+// packages/server-renderer/src/render.ts
 const { createComponentInstance, setCurrentRenderingInstance, setupComponent, renderComponentRoot, isVNode: isVNode$2, normalizeVNode, pushWarningContext, popWarningContext, VaporSlot, rawVaporSlotKey, invokeSlotFallback, filterSingleRoot, setBlockTrackingState, setDeferElementSlots } = ssrUtils;
 function renderRoot(instance) {
 	const prev = setDeferElementSlots(true);
@@ -646,8 +636,7 @@ function renderTeleportVNode(push, vnode, parentComponent, slotScopeId) {
 		renderVNodeChildren(push, vnode.children, parentComponent, slotScopeId);
 	}, target, disabled || disabled === "", parentComponent);
 }
-//#endregion
-//#region packages/server-renderer/src/renderToString.ts
+// packages/server-renderer/src/renderToString.ts
 const { isVNode: isVNode$1 } = ssrUtils;
 function nestedUnrollBuffer(buffer, parentRet, startIndex) {
 	if (!buffer.hasAsync) return parentRet + unrollBufferSync$1(buffer);
@@ -730,8 +719,7 @@ async function resolveTeleports(context) {
 		for (const key in context.__teleportBuffers) context.teleports[key] = await unrollBuffer$1(context.__teleportBuffers[key]);
 	}
 }
-//#endregion
-//#region packages/server-renderer/src/renderToStream.ts
+// packages/server-renderer/src/renderToStream.ts
 const { isVNode } = ssrUtils;
 async function unrollBuffer(buffer, stream) {
 	if (buffer.hasAsync) for (let i = 0; i < buffer.length; i++) {
@@ -826,8 +814,6 @@ function pipeToWebWritable(input, context = {}, writable) {
 		}
 	});
 }
-//#endregion
-//#region packages/server-renderer/src/index.ts
+// packages/server-renderer/src/index.ts
 initDirectivesForSSR();
-//#endregion
 export { pipeToNodeWritable, pipeToWebWritable, renderToNodeStream, renderToSimpleStream, renderToStream, renderToString, renderToWebStream, ssrGetDirectiveProps, ssrGetDynamicModelProps, ssrIncludeBooleanAttr, ssrInterpolate, ssrLooseContain, ssrLooseEqual, ssrRenderAttr, ssrRenderAttrs, ssrRenderClass, ssrRenderComponent, ssrRenderDynamicAttr, renderDynamicComponent as ssrRenderDynamicComponent, ssrRenderDynamicModel, ssrRenderList, ssrRenderSlot, ssrRenderSlotInner, ssrRenderStyle, ssrRenderSuspense, ssrRenderTeleport, ssrRenderTextAttrs, renderVNode as ssrRenderVNode };
