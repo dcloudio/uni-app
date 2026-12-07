@@ -137,8 +137,9 @@ interface UniRuntimeApis {
  * 用字面量 `uni.方法` 引用拼出一个可用的 `uni` facade。
  *
  * uni-app 各端构建的 API 注入器仅识别字面量成员表达式 `uni.方法`（H5 → `@dcloudio/uni-h5`，
- * 小程序 / App 同理），动态 `u.方法` 不会被注入。这里对所需 API 逐个写字面量 `uni.方法`，
- * 使其被注入后收敛为一个对象供下游适配器使用。
+ * 小程序 / App 同理），动态 `u.方法` 不会被注入。除默认关闭的 Push ClientID 外，
+ * 这里对所需 API 逐个写字面量 `uni.方法`，使其被注入后收敛为一个对象供下游适配器使用。
+ * Push 使用动态键访问：仅在宿主已经提供 API 时透传，避免统计包触发 uni-push 依赖扫描。
  *
  * 仅在 `globalThis.uni` 与模块 `uni` 均不可用时作为兜底（典型：H5 发行摇树后 `window.uni`
  * 为 `{}` 空桩）。未经注入的环境下 `uni.方法` 读到空桩 / 未声明，拼不出方法时返回 undefined。
@@ -149,7 +150,9 @@ function buildInjectedUniRuntime(): Record<string, unknown> | undefined {
     const pick = (name: string, fn: unknown): void => {
       if (typeof fn === 'function') out[name] = fn
     }
-    // 必须逐个写字面量 `(uni as ...).方法`（emit 后为 `uni.方法`），不可别名 / 循环，否则不会被注入。
+    // 除 Push 外必须逐个写字面量 `(uni as ...).方法`（emit 后为 `uni.方法`），
+    // 不可别名 / 循环，否则不会被注入。Push 默认关闭，使用动态键访问避免依赖扫描器
+    // 将统计包误判为必须启用 uni-push；宿主已提供该 API 时仍可正常使用。
     pick('getStorageSync', (uni as UniRuntimeApis).getStorageSync)
     pick('setStorageSync', (uni as UniRuntimeApis).setStorageSync)
     pick('removeStorageSync', (uni as UniRuntimeApis).removeStorageSync)
@@ -172,7 +175,8 @@ function buildInjectedUniRuntime(): Record<string, unknown> | undefined {
     pick('getLaunchOptionsSync', (uni as UniRuntimeApis).getLaunchOptionsSync)
     pick('addInterceptor', (uni as UniRuntimeApis).addInterceptor)
     pick('removeInterceptor', (uni as UniRuntimeApis).removeInterceptor)
-    pick('getPushClientId', (uni as UniRuntimeApis).getPushClientId)
+    const pushApi: keyof UniRuntimeApis = 'getPushClientId'
+    pick(pushApi, (uni as UniRuntimeApis)[pushApi])
     pick('getAccountInfoSync', (uni as UniRuntimeApis).getAccountInfoSync)
     pick('onCreateVueApp', (uni as UniRuntimeApis).onCreateVueApp)
     return Object.keys(out).length > 0 ? out : undefined

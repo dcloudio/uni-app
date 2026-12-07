@@ -57,7 +57,8 @@ describe('collectExtApiUsageAst', () => {
     'collects native dependencies from the complete %s entry',
     (entry) => {
       const filename = path.resolve(__dirname, '../../uni-stat/dist', entry)
-      expect(collect(readFileSync(filename, 'utf8'), filename)).toEqual(
+      const usages = collect(readFileSync(filename, 'utf8'), filename)
+      expect(usages).toEqual(
         expect.arrayContaining([
           'uni.getStorageSync',
           'uni.setStorageSync',
@@ -68,11 +69,23 @@ describe('collectExtApiUsageAst', () => {
           'uni.getAppBaseInfo',
           'uni.getNetworkType',
           'uni.request',
-          'uni.getPushClientId',
         ])
       )
     }
   )
+
+  test.each([
+    'uni-stat.es.js',
+    'uni-cloud-stat.es.js',
+    'uni-cloud-stat-vapor.es.js',
+    'uni-stat-public.es.js',
+    'uni-stat-public.mp-weixin.es.js',
+  ])('does not collect optional push and location from %s', (entry) => {
+    const filename = path.resolve(__dirname, '../../uni-stat/dist', entry)
+    const usages = collect(readFileSync(filename, 'utf8'), filename)
+    expect(usages).not.toContain('uni.getPushClientId')
+    expect(usages).not.toContain('uni.getLocation')
+  })
 
   test.each([
     'uni.request',

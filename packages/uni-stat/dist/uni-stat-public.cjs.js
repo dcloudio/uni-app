@@ -269,8 +269,9 @@ function getGlobalObject() {
  * 用字面量 `uni.方法` 引用拼出一个可用的 `uni` facade。
  *
  * uni-app 各端构建的 API 注入器仅识别字面量成员表达式 `uni.方法`（H5 → `@dcloudio/uni-h5`，
- * 小程序 / App 同理），动态 `u.方法` 不会被注入。这里对所需 API 逐个写字面量 `uni.方法`，
- * 使其被注入后收敛为一个对象供下游适配器使用。
+ * 小程序 / App 同理），动态 `u.方法` 不会被注入。除默认关闭的 Push ClientID 外，
+ * 这里对所需 API 逐个写字面量 `uni.方法`，使其被注入后收敛为一个对象供下游适配器使用。
+ * Push 使用动态键访问：仅在宿主已经提供 API 时透传，避免统计包触发 uni-push 依赖扫描。
  *
  * 仅在 `globalThis.uni` 与模块 `uni` 均不可用时作为兜底（典型：H5 发行摇树后 `window.uni`
  * 为 `{}` 空桩）。未经注入的环境下 `uni.方法` 读到空桩 / 未声明，拼不出方法时返回 undefined。
@@ -282,7 +283,9 @@ function buildInjectedUniRuntime() {
             if (typeof fn === 'function')
                 out[name] = fn;
         };
-        // 必须逐个写字面量 `(uni as ...).方法`（emit 后为 `uni.方法`），不可别名 / 循环，否则不会被注入。
+        // 除 Push 外必须逐个写字面量 `(uni as ...).方法`（emit 后为 `uni.方法`），
+        // 不可别名 / 循环，否则不会被注入。Push 默认关闭，使用动态键访问避免依赖扫描器
+        // 将统计包误判为必须启用 uni-push；宿主已提供该 API 时仍可正常使用。
         pick('getStorageSync', uni.getStorageSync);
         pick('setStorageSync', uni.setStorageSync);
         pick('removeStorageSync', uni.removeStorageSync);
@@ -305,7 +308,8 @@ function buildInjectedUniRuntime() {
         pick('getLaunchOptionsSync', uni.getLaunchOptionsSync);
         pick('addInterceptor', uni.addInterceptor);
         pick('removeInterceptor', uni.removeInterceptor);
-        pick('getPushClientId', uni.getPushClientId);
+        const pushApi = 'getPushClientId';
+        pick(pushApi, uni[pushApi]);
         pick('getAccountInfoSync', uni.getAccountInfoSync);
         pick('onCreateVueApp', uni.onCreateVueApp);
         return Object.keys(out).length > 0 ? out : undefined;
@@ -5583,13 +5587,13 @@ function createStatDataBuilder(deps) {
      *   - `mpv` ← `system.mpvHostVersion`（宿主客户端版本，与私有版 `sys.version` 同源）
      *   - `domain` ← `web.domain`（H5 含协议域名，如 `https://www.example.com`，非 H5 为空串）
      *   - `pr/ww/wh/sw/sh/lang` 来自 `locale`（实时取，修复缺陷 #18）
-     *   - `lat/lng` 当前 LocationResult 仅含字符串经纬度，cn/pn/ct 留空待 adapter 扩展
+     *   - `lat/lng` 保留兼容字段但固定为空，不读取设备位置
      *
      * 不再装配 `odid`（老 App 兼容字段已移除）。
      */
     function baseFields() {
         var _a, _b, _c;
-        const { config, platform, system, device, net, location, pkg, legacy, web, } = deps;
+        const { config, platform, system, device, net, pkg, legacy, web } = deps;
         const locale = deps.resolveLocale ? deps.resolveLocale() : deps.locale;
         return {
             ak: s(config.ak),
@@ -5612,8 +5616,8 @@ function createStatDataBuilder(deps) {
             sh: n(locale.sh),
             lang: s(locale.lang),
             net: s(net.net, 'unknown'),
-            lat: s(location.lat),
-            lng: s(location.lng),
+            lat: '',
+            lng: '',
             mpn: s((_c = legacy === null || legacy === void 0 ? void 0 : legacy.mpn) !== null && _c !== void 0 ? _c : pkg.mpn),
             tdaid: s(pkg.tdaid),
             pkn: s(pkg.pkn),
@@ -7022,7 +7026,6 @@ class StatApp {
                 },
             },
             net: { net: 'unknown', raw: '' },
-            location: { lat: '', lng: '', ok: false },
             pkg: tryRun(() => getPackageInfo(), {
                 mpn: '',
                 tdaid: '',

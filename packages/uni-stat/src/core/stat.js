@@ -72,8 +72,10 @@ class Stat extends Report {
    */
   pushEvent(options) {
     const ClientID = is_push_clientid()
-    if (uni.getPushClientId && ClientID) {
-      uni.getPushClientId({
+    // 统计默认不采集 Push ClientID，使用动态键访问避免依赖扫描器误判为必须启用 uni-push。
+    const pushApi = 'getPushClientId'
+    if (typeof uni[pushApi] === 'function' && ClientID) {
+      uni[pushApi]({
         success: (res) => {
           const cid = res.cid || false
           //  只有获取到才会上传

@@ -547,36 +547,11 @@ export default class Report {
       success: (result) => {
         updateReportNetworkState(result)
         this.statData.net = result.networkType
-        this.getLocation(type)
+        this.statData.lat = 0
+        this.statData.lng = 0
+        this.request(this.statData, type)
       },
     })
-  }
-
-  /**
-   * 获取位置信息
-   */
-  getLocation(type) {
-    if (stat_config.getLocation) {
-      uni.getLocation({
-        type: 'wgs84',
-        geocode: true,
-        success: (result) => {
-          if (result.address) {
-            this.statData.cn = result.address.country
-            this.statData.pn = result.address.province
-            this.statData.ct = result.address.city
-          }
-
-          this.statData.lat = result.latitude
-          this.statData.lng = result.longitude
-          this.request(this.statData, type)
-        },
-      })
-    } else {
-      this.statData.lat = 0
-      this.statData.lng = 0
-      this.request(this.statData, type)
-    }
   }
 
   /**
