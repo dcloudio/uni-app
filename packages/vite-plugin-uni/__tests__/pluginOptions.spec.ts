@@ -45,6 +45,7 @@ describe('initPluginVueOptions', () => {
   const originalEnv = {
     UNI_APP_X: process.env.UNI_APP_X,
     UNI_APP_X_DOM2: process.env.UNI_APP_X_DOM2,
+    UNI_APP_X_DOM2_DYNAMIC: process.env.UNI_APP_X_DOM2_DYNAMIC,
     UNI_APP_X_VAPOR: process.env.UNI_APP_X_VAPOR,
     UNI_INPUT_DIR: process.env.UNI_INPUT_DIR,
     NODE_ENV: process.env.NODE_ENV,
@@ -177,6 +178,8 @@ describe('initPluginVueOptions', () => {
     process.env.UNI_INPUT_DIR = inputDir
     const createDescriptor = () =>
       ({
+        filename: path.join(inputDir, 'App.uvue'),
+        styles: [],
         script: null,
         scriptSetup: { attrs: {} },
       } as any)
@@ -507,6 +510,38 @@ describe('initPluginVueOptions', () => {
     expect(vueOptions.features!.componentIdGenerator).toBe(componentIdGenerator)
     expect(vueOptions.template!.compilerOptions).not.toHaveProperty('isUniPage')
   })
+
+  test.each([true, false])(
+    'App 按所属样式块标记内联和外链请求（动态渲染 %s）',
+    (dynamic) => {
+      process.env.UNI_APP_X = 'true'
+      process.env.UNI_APP_X_DOM2 = 'true'
+      if (dynamic) process.env.UNI_APP_X_DOM2_DYNAMIC = 'true'
+      else delete process.env.UNI_APP_X_DOM2_DYNAMIC
+      process.env.UNI_UTS_PLATFORM = 'app-harmony'
+      process.env.UNI_INPUT_DIR = inputDir
+      const options = initPluginVueOptions(
+        { inputDir, platform: 'app' } as any,
+        initPluginUniOptions([])
+      ) as any
+      for (const file of ['App.uvue', 'Page.uvue']) {
+        const styles = [
+          { attrs: {} },
+          { src: './shared.css', attrs: { src: './shared.css' } },
+          { scoped: true, attrs: { componentType: 'app' } },
+        ]
+        options.uniAppXVaporSfcTransform({
+          filename: path.join(inputDir, file),
+          styles,
+        })
+        expect(styles.map((style) => style.attrs.componentType)).toEqual(
+          file === 'App.uvue'
+            ? ['app', 'app', undefined]
+            : [undefined, undefined, undefined]
+        )
+      }
+    }
+  )
 
   test('App Vapor 保留 SharedData 和模板扩展配置', () => {
     process.env.UNI_APP_X = 'true'

@@ -90,6 +90,7 @@ export function uniAppCssPrePlugin(): Plugin {
             fontFaces,
             pageSelectorBackgroundDeclarations,
           } = await parseCss(cssCode, {
+            componentType: filename === 'App.uvue' ? 'app' : undefined,
             platform: process.env.UNI_UTS_PLATFORM,
             helper: requireUniHelpers(),
             output,
@@ -141,7 +142,12 @@ export function uniAppCssPrePlugin(): Plugin {
           const { ASDSF } = requireUniHelpers()
           const styleSheetOptions =
             typeof cssCode === 'string'
-              ? { styleSheetTypeName: 'UniCSSStyleSheet' }
+              ? {
+                  styleSheetTypeName:
+                    filename === 'App.uvue'
+                      ? 'UniAppCSSStyleSheet'
+                      : 'UniCSSStyleSheet',
+                }
               : undefined
           ASDSF(
             normalizePath(filename),
@@ -225,7 +231,10 @@ export function uniAppCssPlugin(): Plugin {
       // 仅做校验使用
       const output =
         process.env.UNI_APP_X_DOM2_DYNAMIC === 'true' ? 'bin' : 'code'
+      const { query } = parseVueRequest(filename)
       const { messages } = await parseCss(source, {
+        componentType:
+          query.vue && query.type === 'style' ? query.componentType : undefined,
         platform: process.env.UNI_UTS_PLATFORM,
         helper: requireUniHelpers(),
         output,
@@ -239,6 +248,12 @@ export function uniAppCssPlugin(): Plugin {
         cssSourceMap ? new TraceMap(cssSourceMap) : undefined
       ) as TraceMap
       messages.forEach((message) => {
+        if (
+          message.type === 'error' &&
+          message.plugin === 'dom2:app-css-variables'
+        ) {
+          this.error(message.text)
+        }
         if (message.type === 'warning') {
           // 拆分成多行，第一行输出信息（有颜色），后续输出错误代码+文件行号
           const originalPos = originalPositionFor(sourceMap, {

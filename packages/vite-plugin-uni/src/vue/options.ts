@@ -348,6 +348,12 @@ export function initPluginVueOptions(
         ;(vueOptions as any).uniAppXVaporSfcTransform = (
           descriptor: SFCDescriptor
         ) => {
+          const appStyle = isAppVue(descriptor.filename)
+          // plugin-vue 会把样式块的 attrs 带入请求，外链样式也能保留所属组件。
+          for (const style of descriptor.styles) {
+            if (appStyle && !style.scoped) style.attrs.componentType = 'app'
+            else delete style.attrs.componentType
+          }
           const scripts = [descriptor.script, descriptor.scriptSetup].filter(
             (script): script is NonNullable<typeof script> => !!script
           )
