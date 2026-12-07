@@ -33,15 +33,20 @@ export function getFilterFiles(
     const templateFilename = removeExt(
       normalizeMiniProgramFilename(id, inputDir)
     )
-    addMiniProgramTemplateFilter(templateFilename, filter)
     const filterFilename = removeExt(
       normalizeMiniProgramFilename(filter.id, inputDir)
     )
     if (templateFilename !== filterFilename) {
-      // 外链
-      filter.src = filterFilename
-      filters[filterFilename] = filter
+      // 外链脚本跟随引用组件的最终分包归属。
+      const src = normalizeMiniProgramComponentFilename(
+        filterFilename,
+        inputDir,
+        findMiniProgramComponentPackageRoot(templateFilename, false)
+      )
+      filter = { ...filter, src }
+      filters[src] = filter
     }
+    addMiniProgramTemplateFilter(templateFilename, filter)
   }
   filtersCache.forEach((filter) => {
     const moduleInfo = getModuleInfo(filter.id)
