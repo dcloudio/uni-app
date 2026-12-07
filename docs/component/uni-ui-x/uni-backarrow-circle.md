@@ -12,7 +12,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-backarrow
 
 :::
 
-带圆形背景的返回箭头组件，使用旋转边框绘制箭头，支持暗黑模式与 CSS 变量定制箭头颜色、线宽；默认只触发 click，开启 autoBack 后自动返回上一页。
+带圆形背景的返回箭头组件，使用内置字体图标；默认只触发 click，开启 autoBack 后自动返回上一页。
 
 > 本 Component 是 uni ext component，需下载插件：[uni-backarrow-circle](https://ext.dcloud.net.cn/plugin?id=30536)
 
@@ -25,9 +25,9 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-backarrow
 
 同时这个按钮需要自带有透明度的背景，以防止和界面背景元素重叠造成不可见。
 
-箭头由旋转 45° 的边框绘制，保留 28px × 28px 的圆形点击区域，支持系统暗黑模式，无字体或图片依赖。组件内置按下降低不透明度与 Web 端悬浮阴影效果。
+箭头使用内置字体图标，保留 28px × 28px 的圆形点击区域，支持系统暗黑模式，无需额外字体或图片资源。组件内置按下降低不透明度与 Web 端悬浮阴影效果。
 
-App 端使用一个 `flatten` 子 view 绘制箭头并拍平到圆形背景上；Web、小程序端使用根节点的 `::after` 伪元素绘制箭头，不额外创建内部节点。
+App 端使用一个 `flatten` 子 text 显示内置字体箭头并拍平到圆形背景上；Web、小程序端使用根节点的 `::after` 伪元素绘制箭头，不额外创建内部节点。
 
 ### 基本用法
 
@@ -55,7 +55,7 @@ App 端使用一个 `flatten` 子 view 绘制箭头并拍平到圆形背景上�
 <uni-backarrow-circle auto-back />
 ```
 
-请使用 `:auto-back="true"` 传入布尔值。开启自动返回后，组件先触发 `click`，随后调用 `uni.navigateBack({})`，不会等待异步点击处理完成；需要离开确认时，保持默认关闭，在确认后自行调用导航 API。
+请使用 `:auto-back="true"` 传入布尔值。开启自动返回后，组件先触发 `click`，随后调用 `uni.navigateBack({})`，不会等待异步点击处理完成；需要离开确认时，保持默认关闭，在确认后自行调用路由 API。
 
 #### ios-glass
 
@@ -65,20 +65,25 @@ App 端使用一个 `flatten` 子 view 绘制箭头并拍平到圆形背景上�
 <uni-backarrow-circle ios-glass auto-back />
 ```
 
-### 事件
-
-| 事件 | 说明 | 回调参数 |
-| --- | --- | --- |
-| click | 点击时触发；当 `auto-back` 为 `true` 时随后返回上一页 | 无 |
-
 ### 自定义样式
 
-通过根节点的 class 或 style 定制背景、位置等样式，无需 externalClasses。
+通过根节点的 class 或 style 可定制圆形区域样式，包括背景、位置等。
 
-| CSS 变量 | 默认值 | 说明 |
-| --- | --- | --- |
-| --uni-backarrow-circle-color | #ffffff | 箭头颜色；深浅色模式默认均为白色，显式设置后覆盖默认值 |
-| --uni-backarrow-circle-width | 2px | 箭头边框线宽 |
+箭头使用内置字体图标 `back`，默认白色。通过 `arrow-class` 外部样式类的 `color` 自定义箭头颜色。App 将样式类应用于箭头 text；Web、小程序将样式类应用于根节点，再由字体伪元素继承颜色。
+
+透明玻璃背景叠在浅色内容上时，可由页面根据滚动状态切换箭头颜色：
+
+```vue
+<uni-backarrow-circle :arrow-class="scrolled ? 'back-scrolled' : ''" ios-glass auto-back />
+```
+
+```css
+.back-scrolled {
+  color: #000000;
+}
+```
+
+`scrolled` 由页面维护，清空样式类后恢复默认白色。若页面在暗黑模式下使用深色导航背景，自定义箭头颜色也需在页面中适配。
 
 ```vue
 <uni-backarrow-circle class="back" />
@@ -86,8 +91,6 @@ App 端使用一个 `flatten` 子 view 绘制箭头并拍平到圆形背景上�
 
 ```css
 .back {
-  --uni-backarrow-circle-color: #ffffff;
-  --uni-backarrow-circle-width: 1px;
   background-color: rgba(0, 0, 0, 0.3);
 }
 ```
@@ -96,7 +99,7 @@ App 端使用一个 `flatten` 子 view 绘制箭头并拍平到圆形背景上�
 
 ### 暗黑模式
 
-组件默认跟随系统暗黑模式：圆形背景色自动加深，箭头颜色默认统一为 `#ffffff`。未显式设置 `--uni-backarrow-circle-color` 时生效。
+亮色模式下为白色箭头搭配浅灰色圆形背景；暗黑模式下箭头仍为白色，圆形背景自动加深。页面无需为暗黑适配额外传入属性或样式类。
 
 
 
@@ -109,6 +112,7 @@ Web: 5.33; 微信小程序: 5.33; 支付宝小程序: 5.33; Android(Vapor): 5.33
 | :- | :- | :- |  :-: | :- |
 | auto-back | boolean | false | Web: 5.33; 微信小程序: 5.33; 支付宝小程序: 5.33; Android(Vapor): 5.33; iOS(Vapor): 5.33; HarmonyOS(Vapor): 5.33 | 点击后是否自动调用 uni.navigateBack({}) 返回上一页 |
 | ios-glass | boolean | false | Web: x; 微信小程序: x; 支付宝小程序: x; Android(Vapor): x; iOS(Vapor): 5.33; HarmonyOS(Vapor): x | 仅 iOS 使用 glass-effect-view 液态玻璃背景，并启用按下交互效果 |
+| arrow-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.33; 微信小程序: 5.33; 支付宝小程序: 5.33; Android(Vapor): 5.33; iOS(Vapor): 5.33; HarmonyOS(Vapor): 5.33 | 箭头颜色的外部样式类，通过 color 自定义；默认白色 |
 | @click | Function |   |   | 点击时触发，无参数；当 autoBack 为 true 时随后返回上一页 |
 
 <!-- UTSCOMJSON.uni-backarrow-circle.fileFormates -->
