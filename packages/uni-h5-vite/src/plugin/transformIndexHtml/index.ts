@@ -1,4 +1,5 @@
 import type { HtmlTagDescriptor, Plugin, ResolvedConfig } from 'vite'
+import { NodeTypes, parse } from '@vue/compiler-dom'
 
 import {
   getPlatformManifestJson,
@@ -40,13 +41,32 @@ export function createTransformIndexHtml(options: {
     }
 
     const config = options.resolvedConfig
-    if (
-      isUniAppXWebVapor() &&
-      config &&
-      !isSsr(config.command, config) &&
-      !isSsrManifest(config.command, config)
-    ) {
-      html = html.replace('<!--app-html-->', '')
+    if (isUniAppXWebVapor()) {
+      const { UNI_APP_SCOPE_ID } = require('@dcloudio/compiler-vapor-web')
+      // 只定位 HTML 根标签，不按 Vue 模板语法校验 HTML 文档。
+      const root = parse(html, { onError() {} }).children.find(
+        (node) =>
+          node.type === NodeTypes.ELEMENT && node.tag.toLowerCase() === 'html'
+      )
+      if (
+        root?.type === NodeTypes.ELEMENT &&
+        !root.props.some(
+          (prop) =>
+            prop.type === NodeTypes.ATTRIBUTE && prop.name === UNI_APP_SCOPE_ID
+        )
+      ) {
+        // 首屏 HTML 即携带 App 作用域，CSR 与 SSR 共用，保留正常 scoped 编译。
+        const offset = root.loc.start.offset + '<html'.length
+        html =
+          html.slice(0, offset) + ` ${UNI_APP_SCOPE_ID}` + html.slice(offset)
+      }
+      if (
+        config &&
+        !isSsr(config.command, config) &&
+        !isSsrManifest(config.command, config)
+      ) {
+        html = html.replace('<!--app-html-->', '')
+      }
     }
 
     const tags: HtmlTagDescriptor[] = []

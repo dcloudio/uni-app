@@ -351,7 +351,7 @@ export function initPluginVueOptions(
           const appStyle = isAppVue(descriptor.filename)
           // plugin-vue 会把样式块的 attrs 带入请求，外链样式也能保留所属组件。
           for (const style of descriptor.styles) {
-            if (appStyle && !style.scoped) style.attrs.componentType = 'app'
+            if (appStyle) style.attrs.componentType = 'app'
             else delete style.attrs.componentType
           }
           const scripts = [descriptor.script, descriptor.scriptSetup].filter(
@@ -464,7 +464,7 @@ export function initPluginVueOptions(
         const appStyle = normalizePath(result.descriptor.filename) === appVue
         // 复用 App 的请求标记，外链样式也按所属 SFC 校验。
         for (const style of result.descriptor.styles) {
-          if (appStyle && !style.scoped) style.attrs.componentType = 'app'
+          if (appStyle) style.attrs.componentType = 'app'
           else delete style.attrs.componentType
         }
         return result
