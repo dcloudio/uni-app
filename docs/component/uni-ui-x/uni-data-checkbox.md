@@ -368,47 +368,47 @@ Web: 5.33; 微信小程序: 5.33; 支付宝小程序: 5.33; Android(Vapor): 5.33
 
 
 ### 属性 
-| 名称 | 类型 | 默认值 | 描述 |
-| :- | :- | :- | :- |
-| mode | string | "default" | 展示模式 |
-| multiple | boolean | false | 是否启用多选 |
-| value | Array \| string \| number | "" | 当前值的兼容属性，推荐使用 v-model；组件更新时只触发 update:modelValue |
-| model-value | Array \| string \| number | "" | v-model 绑定值；单选为字符串或数字，多选为数组 |
-| localdata | Array | \[\] | 本地候选数据；数据项默认使用 text、value、disabled、disable、selected 字段 |
-| min | number \| string | "" | 多选模式的最少选择数量 |
-| max | number \| string | "" | 多选模式的最多选择数量 |
-| icon | string | "left" | 选中标记位置 |
-| empty-text | string | "" | 云端数据为空时显示的文字；为空时使用跟随系统语言的内置文案 |
-| map | object | {"text":"text","value":"value"} | 自定义候选数据的文字字段和值字段 |
-| disabled | boolean | false | 是否禁用全部选项 |
-| label-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 每个选项外层容器的自定义样式类 |
-| text-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 每个选项文字的自定义样式类 |
-| checkbox-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 左侧单选或复选控件的自定义样式类 |
-| label-selected-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 已选项外层容器的自定义样式类 |
-| text-selected-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 已选项文字的自定义样式类 |
-| checkbox-selected-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 已选单选或复选控件的自定义样式类 |
-| icon-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | icon 为 right 时右侧选中标记的自定义样式类 |
-| empty-text-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 云端数据为空或加载失败提示文字的自定义样式类 |
-| collection | string | "" | uniCloud 数据库集合名称；设置后且未提供 localdata 时使用云端数据，需要 HBuilder 5.32 或更高版本并关联服务空间 |
-| options | object \| Array |   |   |
-| action | string |   |   |
-| field | string |   |   |
-| where | string \| object |   |   |
-| orderby | string |   |   |
-| page-data | string |   |  |
-| page-current | number |   |   |
-| page-size | number |   |   |
-| getcount | boolean \| string |   |   |
-| gettree | boolean \| string |   |   |
-| gettreepath | boolean \| string |   |   |
-| startwith | string |   |   |
-| limitlevel | number |   |   |
-| groupby | string |   |   |
-| group-field | string |   |   |
-| distinct | boolean \| string |   |   |
-| manual | boolean |   |   |
-| @change | Function |   | 用户选择变化时触发 |
-| @update:modelValue | Event |   | 用户选择变化时更新绑定值 |
+| 名称 | 类型 | 描述 |
+| :- | :- | :- |
+| mode | string |  |
+| multiple | boolean |  |
+| value | Array \| string \| number |   |
+| model-value | Array \| string \| number |   |
+| localdata | Array |   |
+| min | string \| number |   |
+| max | string \| number |   |
+| icon | string |  |
+| empty-text | string |   |
+| map | object |   |
+| disabled | boolean |   |
+| label-class | string([string.ClassString](/uts/data-type.md#ide-string)) |   |
+| text-class | string([string.ClassString](/uts/data-type.md#ide-string)) |   |
+| checkbox-class | string([string.ClassString](/uts/data-type.md#ide-string)) |   |
+| label-selected-class | string([string.ClassString](/uts/data-type.md#ide-string)) |   |
+| text-selected-class | string([string.ClassString](/uts/data-type.md#ide-string)) |   |
+| checkbox-selected-class | string([string.ClassString](/uts/data-type.md#ide-string)) |   |
+| icon-class | string([string.ClassString](/uts/data-type.md#ide-string)) |   |
+| empty-text-class | string([string.ClassString](/uts/data-type.md#ide-string)) |   |
+| collection | string |   |
+| options | object \| Array |   |
+| action | string |   |
+| field | string |   |
+| where | string \| object |   |
+| orderby | string |   |
+| page-data | string |  |
+| page-current | number |   |
+| page-size | number |   |
+| getcount | boolean \| string |   |
+| gettree | boolean \| string |   |
+| gettreepath | boolean \| string |   |
+| startwith | string |   |
+| limitlevel | number |   |
+| groupby | string |   |
+| group-field | string |   |
+| distinct | boolean \| string |   |
+| manual | boolean |   |
+| @change | Function | 用户选择变化时触发 |
+| @update:modelValue | Event | 用户选择变化时更新绑定值 |
 
 #### mode 的属性描述
 
