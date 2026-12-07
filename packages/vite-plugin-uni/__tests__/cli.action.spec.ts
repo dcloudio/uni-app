@@ -22,23 +22,34 @@ jest.mock('../src/cli/utils', () => ({
 }))
 jest.mock('../src/utils/easycom', () => ({ initEasycom: jest.fn() }))
 
-test('首轮带 UTS 插件错误完成时保留构建完成日志', async () => {
+test('UTS 插件错误汇总只在首轮完成时输出', async () => {
   const originalEnv = process.env
   process.env = { ...originalEnv, UNI_UTS_PLATFORM: 'app-android' }
   try {
     await runDev({ platform: 'app' })
     const [, onBuildEvent] = jest.mocked(build).mock.calls[0]
-    jest.mocked(hasUTSPluginCompileErrors).mockReturnValueOnce(true)
-    await onBuildEvent!({
+    const bundleEnd = {
       code: 'BUNDLE_END',
       result: { close: jest.fn() },
-    } as unknown as RollupWatcherEvent)
+    } as unknown as RollupWatcherEvent
+    jest.mocked(hasUTSPluginCompileErrors).mockReturnValue(true)
+    await onBuildEvent!(bundleEnd)
     expect(output).toHaveBeenCalledWith(
       'log',
       'DONE  Build complete. UTS plugin compilation completed with errors. Watching for changes...'
     )
+    jest.mocked(output).mockClear()
+    await onBuildEvent!(bundleEnd)
+    jest.mocked(hasUTSPluginCompileErrors).mockReturnValue(false)
+    await onBuildEvent!(bundleEnd)
+    expect(output).toHaveBeenCalledTimes(2)
+    expect(output).not.toHaveBeenCalledWith(
+      'log',
+      expect.stringContaining('UTS plugin compilation completed with errors.')
+    )
   } finally {
     process.env = originalEnv
+    jest.mocked(hasUTSPluginCompileErrors).mockReturnValue(false)
     jest.clearAllMocks()
   }
 })
