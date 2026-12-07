@@ -1,5 +1,4 @@
-import { ResizeSensor } from '@dcloudio/uni-components'
-import { ref, watch } from 'vue'
+import { onBeforeUnmount, ref, watch } from 'vue'
 import PageRefresh from './page-refresh/component.vue'
 import { usePageRefresh } from './page-refresh'
 import { getSafeAreaInsets } from '../../../helpers/safeArea'
@@ -41,20 +40,31 @@ export default function usePageBody(
   const pageMeta = __UNI_FEATURE_PULL_DOWN_REFRESH__ ? meta : null
   const refreshRef = ref(null)
   const bodyRef = ref<HTMLElement | null>(null)
+  const bodyResizeObserver: ResizeObserver | null = __NODE_JS__
+    ? null
+    : new ResizeObserver(resize)
   useBackgroundColorContent(meta, bodyRef)
 
   function setBodyRef(element: HTMLElement | null) {
+    if (__NODE_JS__ || !element) {
+      return
+    }
     // error 不冒泡，绑定在正文上才能在页面移入 KeepAlive 缓存后继续捕获。
-    if (!__NODE_JS__) element?.addEventListener('error', onImageError, true)
+    element.addEventListener('error', onImageError, true)
     bodyRef.value = element
     options.onElement?.(element)
+    bodyResizeObserver?.observe(element)
   }
+
+  onBeforeUnmount(() => {
+    bodyResizeObserver?.disconnect()
+  })
 
   const _pageRefresh =
     !__NODE_JS__ &&
     __UNI_FEATURE_PULL_DOWN_REFRESH__ &&
     pageMeta &&
-    (pageMeta.enablePullDownRefresh || __X__)
+    pageMeta.enablePullDownRefresh
       ? usePageRefresh(refreshRef, pageMeta)
       : null
   const pageRefresh = ref<typeof _pageRefresh>(null)
@@ -69,7 +79,7 @@ export default function usePageBody(
   )
 
   function resize() {
-    if (!__X__ || __NODE_JS__) {
+    if (__NODE_JS__) {
       return
     }
     const { top, left, right, bottom } = getSafeAreaInsets(bodyRef.value!)
@@ -88,7 +98,7 @@ export default function usePageBody(
     <>
       {__UNI_FEATURE_PULL_DOWN_REFRESH__ &&
         !!pageMeta &&
-        (__X__ || !!pageMeta.enablePullDownRefresh) && (
+        !!pageMeta.enablePullDownRefresh && (
           <PageRefresh
             ref={refreshRef}
             data-type={options.attrs?.['data-type']}
@@ -110,7 +120,6 @@ export default function usePageBody(
         {...pageRefresh.value}
       >
         {renderPage()}
-        {__X__ && <ResizeSensor onResize={resize}></ResizeSensor>}
       </uni-page-body>
     </>
   )
