@@ -28,6 +28,19 @@ describe('uniapp postcss plugin', () => {
   const normalizeCss = (css: string) => css.replace(/\s+/g, ' ').trim()
   const createProcessor = () => postcss([uniappPlugin()])
 
+  test('transforms standalone :root selectors for mini programs', async () => {
+    const result = await postcss([
+      uniappPlugin({ transformRoot: true }),
+    ]).process(
+      '/* :root { --ignored: red; } */ :root, .box { --color: var(--root); }',
+      { from: 'App.uvue', map: false }
+    )
+
+    expect(normalizeCss(result.css)).toBe(
+      '/* :root { --ignored: red; } */ page, .box { --color: var(--root); }'
+    )
+  })
+
   test('moves plain background-color to body selector', async () => {
     const result = await createProcessor().process(
       `page {
