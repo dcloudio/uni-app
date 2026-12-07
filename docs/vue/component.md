@@ -61,7 +61,7 @@ uni-app x 项目支持使用 `.vue`、`.uvue` 文件作为组件使用，但同�
   ```html
   <template>
       <view>
-        <uni-link></uni-link><!-- 这里会显示一个loading -->
+        <uni-link href="https://uniapp.dcloud.net.cn">uni-app x 文档</uni-link><!-- 这里会显示一个可点击链接 -->
       </view>
     </template>
   <script>
