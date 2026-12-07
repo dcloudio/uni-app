@@ -1,7 +1,10 @@
 import path from 'path'
 import fs from 'fs'
 import { initPluginUniOptions } from '../src/utils/plugin'
-import { initPluginVueOptions } from '../src/vue/options'
+import {
+  createPluginVueInstance,
+  initPluginVueOptions,
+} from '../src/vue/options'
 import {
   initEasycoms,
   isUniPageFile,
@@ -244,7 +247,12 @@ describe('initPluginVueOptions', () => {
           }
         )?.vapor
       ).toBe(true)
-      expect(vueOptions.compiler).toBe(require('vue/compiler-sfc'))
+      expect(vueOptions.compiler!.compileScript).toBe(
+        require('vue/compiler-sfc').compileScript
+      )
+      expect(vueOptions.compiler!.compileStyleAsync).toBe(
+        require('vue/compiler-sfc').compileStyleAsync
+      )
       expect((vueOptions as any).defaultScriptLang).toBe('ts')
       expect(vueOptions).not.toHaveProperty('uniAppXVaporSfcTransform')
       expect(vueOptions.template).not.toHaveProperty('vaporCompiler')
@@ -540,6 +548,58 @@ describe('initPluginVueOptions', () => {
             : [undefined, undefined, undefined]
         )
       }
+    }
+  )
+
+  test.each(['h5', 'mp-weixin'] as const)(
+    '%s 在 SFC 解析时标记 App 全局样式，外链与 scoped 不混淆',
+    async (platform) => {
+      process.env.UNI_APP_X = 'true'
+      delete process.env.UNI_APP_X_DOM2
+      process.env.UNI_PLATFORM = platform
+      process.env.UNI_UTS_PLATFORM = platform === 'h5' ? 'web' : platform
+      process.env.UNI_INPUT_DIR = inputDir
+      const options = initPluginVueOptions(
+        { inputDir, platform } as any,
+        initPluginUniOptions([])
+      )
+      for (const file of ['App.uvue', 'components/App.uvue']) {
+        const result = options.compiler!.parse(
+          '<style>:root { --color: red }</style>' +
+            '<style src="./shared.css"></style>' +
+            '<style scoped componentType="app">:root { --color: red }</style>',
+          { filename: path.join(inputDir, file) }
+        )
+        expect(
+          result.descriptor.styles.map((style) => style.attrs.componentType)
+        ).toEqual(
+          file === 'App.uvue'
+            ? ['app', 'app', undefined]
+            : [undefined, undefined, undefined]
+        )
+      }
+      const plugin = createPluginVueInstance(options) as any
+      plugin.configResolved({
+        root: inputDir,
+        command: 'build',
+        isProduction: true,
+        build: { sourcemap: false },
+        css: {},
+        define: {},
+        logger: { warn: jest.fn() },
+      })
+      const output = await plugin.transform.call(
+        {
+          resolve: async () => ({ id: path.join(inputDir, 'shared.css') }),
+          addWatchFile: jest.fn(),
+          error: (error: Error) => {
+            throw error
+          },
+        },
+        '<script>export default {}</script><style src="./shared.css"></style>',
+        path.join(inputDir, 'App.uvue')
+      )
+      expect(output.code).toContain('componentType=app')
     }
   )
 

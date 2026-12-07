@@ -1,5 +1,5 @@
 import { extend } from '@vue/shared'
-import type { Declaration, Plugin, Root, Rule } from 'postcss'
+import type { Declaration, Plugin, Result, Root, Rule } from 'postcss'
 import selectorParser from 'postcss-selector-parser'
 import {
   COMPONENT_SELECTOR_PREFIX,
@@ -11,6 +11,7 @@ import {
 import { BG_PROPS } from './constants'
 import { adaptAlipayPageBackground } from './alipayPageBackground'
 import { isUniAppXWebVapor } from '../../x'
+import { parseVueRequest } from '../../vite/utils/url'
 
 export interface UniAppCssProcessorOptions {
   unit?: string // 目标单位，默认rem
@@ -131,10 +132,39 @@ function walkDecls(rpx2unit: ReturnType<typeof createRpx2Unit>) {
   }
 }
 
+function validateRootSelectors(root: Root, result: Result) {
+  // 按入口样式判断归属；@import 子节点的 source 指向被导入文件。
+  if (parseVueRequest(result.opts.from || '').query.componentType === 'app') {
+    return
+  }
+  root.walkRules((rule) => {
+    if (!rule.source || !rule.selector.includes(':')) return
+    let removed = false
+    const selectors = selectorParser().astSync(rule.selector)
+    selectors.each((selector) => {
+      let hasRoot = false
+      selector.walkPseudos((pseudo) => {
+        if (pseudo.value.toLowerCase() === ':root') hasRoot = true
+      })
+      if (hasRoot) {
+        selector.remove()
+        removed = true
+      }
+    })
+    if (!removed) return
+    rule.warn(
+      result,
+      ':root is only allowed in App.uvue global styles and their CSS imports.'
+    )
+    if (selectors.nodes.length) rule.selector = selectors.toString()
+    else rule.remove()
+  })
+}
+
 function transformRootSelectors(root: Root) {
   root.walkRules((rule) => {
     // 跳过 Alipay 兼容逻辑生成的 page 背景规则。
-    if (!rule.source || !rule.selector.includes(':root')) return
+    if (!rule.source || !rule.selector.includes(':')) return
     rule.selector = selectorParser((selectors) => {
       selectors.each((selector) => {
         if (
@@ -209,9 +239,17 @@ const uniapp = (opts?: UniAppCssProcessorOptions) => {
     postcssPlugin: 'uni-app',
     prepare() {
       return {
-        OnceExit(root) {
+        OnceExit(root, { result }) {
           root.walkDecls(walkDecls(rpx2unit))
           const rewriteTag = transforms[platform]
+          if (
+            process.env.UNI_APP_X === 'true' &&
+            (platform === 'h5' ||
+              platform === 'web' ||
+              platform?.startsWith('mp-'))
+          ) {
+            validateRootSelectors(root, result)
+          }
           filterPrefersColorScheme(root)
           adaptAlipayPageBackground(root)
           if (opts?.transformRoot) {

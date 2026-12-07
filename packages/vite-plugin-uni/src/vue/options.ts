@@ -449,6 +449,29 @@ export function initPluginVueOptions(
     }
   }
 
+  if (
+    isX &&
+    (process.env.UNI_PLATFORM === 'h5' ||
+      process.env.UNI_PLATFORM === 'web' ||
+      process.env.UNI_PLATFORM?.startsWith('mp-'))
+  ) {
+    const compiler = vueOptions.compiler || require('@vue/compiler-sfc')
+    const appVue = resolveAppVue(options.inputDir)
+    vueOptions.compiler = {
+      ...compiler,
+      parse(source, parseOptions) {
+        const result = compiler.parse(source, parseOptions)
+        const appStyle = normalizePath(result.descriptor.filename) === appVue
+        // 复用 App 的请求标记，外链样式也按所属 SFC 校验。
+        for (const style of result.descriptor.styles) {
+          if (appStyle && !style.scoped) style.attrs.componentType = 'app'
+          else delete style.attrs.componentType
+        }
+        return result
+      },
+    }
+  }
+
   return vueOptions
 }
 

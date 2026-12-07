@@ -1,6 +1,106 @@
 import postcss from 'postcss'
+import postcssImport from 'postcss-import'
 
 import uniappPlugin from '../src/postcss/plugins/uniapp'
+
+describe('uni-app x :root 使用位置', () => {
+  const env = { ...process.env }
+  afterEach(() => {
+    for (const key of ['UNI_PLATFORM', 'UNI_APP_X', 'VUE_APP_DARK_MODE']) {
+      if (env[key] === undefined) delete process.env[key]
+      else process.env[key] = env[key]
+    }
+  })
+
+  test.each(['h5', 'mp-weixin', 'mp-alipay'] as const)(
+    '%s 仅校验归属，保留 App 的属性和任意媒体条件',
+    async (platform) => {
+      process.env.UNI_PLATFORM = platform
+      process.env.UNI_APP_X = 'true'
+      process.env.VUE_APP_DARK_MODE = 'true'
+      const result = await postcss([
+        uniappPlugin({ transformRoot: platform.startsWith('mp-') }),
+      ]).process(
+        '@media (min-width: 600px) { :root { color: red; --color: blue } }',
+        { from: '/project/App.uvue?vue&type=style&componentType=app' }
+      )
+      expect(result.warnings()).toHaveLength(0)
+      expect(result.css).toContain(platform === 'h5' ? ':root {' : 'page {')
+      expect(result.css).toContain('color: red; --color: blue')
+    }
+  )
+
+  test.each([
+    '/project/pages/index.uvue?vue&type=style',
+    '/project/components/App.uvue?vue&type=style',
+    '/project/App.uvue?vue&type=style&scoped=abc',
+    'C:\\项目 [demo]\\components\\App.uvue?vue&type=style',
+    '//server/share/项目 [demo]/components/App.uvue?vue&type=style',
+  ])('非法位置移除含 :root 的分支：%s', async (from) => {
+    process.env.UNI_PLATFORM = 'h5'
+    process.env.UNI_APP_X = 'true'
+    const result = await postcss([uniappPlugin()]).process(
+      ':root, .keep { --color: red }\n:ROOT .child, :is(:root, .other) { color: red }\n[data-value=":root"] { color: blue }',
+      { from }
+    )
+    expect(result.css).toContain('.keep { --color: red }')
+    expect(result.css).not.toContain('.child')
+    expect(result.css).not.toContain('.other')
+    expect(result.css).toContain('[data-value=":root"] { color: blue }')
+    expect(result.warnings()).toHaveLength(2)
+    expect(result.warnings()[0]).toMatchObject({
+      plugin: 'uni-app',
+      line: 1,
+      column: 1,
+      text: ':root is only allowed in App.uvue global styles and their CSS imports.',
+    })
+  })
+
+  test.each(['h5', 'mp-weixin', 'mp-alipay'] as const)(
+    '%s 同一份嵌套导入 CSS 按当前所属样式校验并保留告警来源',
+    async (platform) => {
+      process.env.UNI_PLATFORM = platform
+      process.env.UNI_APP_X = 'true'
+      for (const app of [true, false]) {
+        const result = await postcss([
+          postcssImport({
+            resolve: (id) => '/project/styles/' + id,
+            load: (filename) =>
+              filename.endsWith('outer.css')
+                ? '@import "theme.css";'
+                : ':root, .keep { --color: red }',
+          }),
+          uniappPlugin({ transformRoot: platform.startsWith('mp-') }),
+        ]).process('@import "outer.css";', {
+          from: app
+            ? '/project/shared.css?vue&type=style&src=true&componentType=app'
+            : '/project/shared.css?vue&type=style&src=true',
+        })
+        expect(result.css).toContain('.keep')
+        expect(result.warnings()).toHaveLength(app ? 0 : 1)
+        if (app) {
+          expect(result.css).toContain(platform === 'h5' ? ':root' : 'page')
+        } else {
+          expect(result.css).not.toContain(':root')
+          expect(result.warnings()[0].node?.source?.input.file).toBe(
+            '/project/styles/theme.css'
+          )
+        }
+      }
+    }
+  )
+
+  test('普通 uni-app 不启用限制', async () => {
+    process.env.UNI_PLATFORM = 'h5'
+    process.env.UNI_APP_X = 'false'
+    const source = ':root { color: red }'
+    const result = await postcss([uniappPlugin()]).process(source, {
+      from: '/project/components/Test.vue?vue&type=style',
+    })
+    expect(result.css).toBe(source)
+    expect(result.warnings()).toHaveLength(0)
+  })
+})
 
 describe('uniapp postcss plugin', () => {
   const originalEnv = {
@@ -33,7 +133,7 @@ describe('uniapp postcss plugin', () => {
       uniappPlugin({ transformRoot: true }),
     ]).process(
       '/* :root { --ignored: red; } */ :root, .box { --color: var(--root); }',
-      { from: 'App.uvue', map: false }
+      { from: 'App.uvue?vue&type=style&componentType=app', map: false }
     )
 
     expect(normalizeCss(result.css)).toBe(
