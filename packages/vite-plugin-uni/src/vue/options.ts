@@ -455,6 +455,9 @@ export function initPluginVueOptions(
       process.env.UNI_PLATFORM === 'web' ||
       process.env.UNI_PLATFORM?.startsWith('mp-'))
   ) {
+    const ignoreScoped =
+      process.env.UNI_PLATFORM?.startsWith('mp-') &&
+      process.env.UNI_APP_STYLE_ISOLATION_VERSION === '2'
     const compiler = vueOptions.compiler || require('@vue/compiler-sfc')
     const appVue = resolveAppVue(options.inputDir)
     vueOptions.compiler = {
@@ -462,8 +465,14 @@ export function initPluginVueOptions(
       parse(source, parseOptions) {
         const result = compiler.parse(source, parseOptions)
         const appStyle = normalizePath(result.descriptor.filename) === appVue
+        // 小程序策略 2 使用平台样式隔离，不再生成 Vue scoped 标记。
+        if (ignoreScoped) result.descriptor.slotted = false
         // 复用 App 的请求标记，外链样式也按所属 SFC 校验。
         for (const style of result.descriptor.styles) {
+          if (ignoreScoped) {
+            style.scoped = false
+            delete style.attrs.scoped
+          }
           if (appStyle) style.attrs.componentType = 'app'
           else delete style.attrs.componentType
         }
