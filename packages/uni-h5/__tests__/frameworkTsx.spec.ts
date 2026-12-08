@@ -32,6 +32,7 @@ describe('框架 TSX 动态行为', () => {
       'Text',
       'Comment',
       'ShadowRoot',
+      'ResizeObserver',
     ]) {
       globals.set(name, (global as any)[name])
       ;(global as any)[name] = dom.window[name]
@@ -87,6 +88,7 @@ describe('框架 TSX 动态行为', () => {
   afterEach(() => {
     apps.splice(0).forEach((app) => app.unmount())
     document.body.innerHTML = ''
+    global.ResizeObserver = globals.get('ResizeObserver')
   })
   afterAll(() => {
     dom.window.close()
@@ -419,23 +421,27 @@ describe('框架 TSX 动态行为', () => {
       let refreshRef: any
       let resize: () => void
       const safeArea = jest.fn(() => ({ top: 1, left: 2, right: 3, bottom: 4 }))
+      const observe = jest.fn()
+      const disconnect = jest.fn()
+      if (vapor) {
+        global.ResizeObserver = class {
+          observe = observe
+          disconnect = disconnect
+          unobserve = jest.fn()
+          constructor(callback: ResizeObserverCallback) {
+            resize = () => callback([], this)
+          }
+        }
+      }
       const Component = load('page/pageBody', vapor, {
         '@dcloudio/uni-components': {
-          ResizeSensor: vapor
-            ? vue.defineVaporComponent({
-                props: ['onResize'],
-                setup(props: any) {
-                  resize = props.onResize
-                  return document.createElement('resize-stub')
-                },
-              })
-            : vue.defineComponent({
-                props: ['onResize'],
-                setup(props: any) {
-                  resize = props.onResize
-                  return () => vue.h('resize-stub')
-                },
-              }),
+          ResizeSensor: vue.defineComponent({
+            props: ['onResize'],
+            setup(props: any) {
+              resize = props.onResize
+              return () => vue.h('resize-stub')
+            },
+          }),
         },
         '../../setup/provide': { usePageMeta: () => meta },
         './page-refresh/component.vue': {
@@ -487,10 +493,10 @@ describe('框架 TSX 动态行为', () => {
       expect(!!wrapper).toBe(!vapor)
       expect(host.querySelector('uni-page')).toBeNull()
       expect(body.textContent).toBe('正文')
-      expect(host.querySelector('resize-stub')!.parentElement).toBe(
-        scrollContainer
-      )
+      const resizeStub = host.querySelector('resize-stub')
       if (vapor) {
+        expect(resizeStub).toBeNull()
+        expect(observe).toHaveBeenCalledWith(body)
         expect(body.getAttribute('data-page')).toBe(meta.route)
         expect(body.style.color).toBe('red')
         expect(onElement).toHaveBeenCalledWith(body)
@@ -504,6 +510,8 @@ describe('框架 TSX 动态行为', () => {
         meta.disableScroll = false
         await vue.nextTick()
         expect(body.style.overflowY).not.toBe('hidden')
+      } else {
+        expect(resizeStub?.parentElement).toBe(scrollContainer)
       }
       const slotElement = host.querySelector('uni-page-body span')!
       expect(slotElement.hasAttribute('data-v-page-body-s')).toBe(!vapor)
@@ -535,6 +543,10 @@ describe('框架 TSX 动态行为', () => {
       await vue.nextTick()
       scrollContainer.dispatchEvent(new window.Event('touchstart'))
       expect(onTouchstart).toHaveBeenCalledTimes(2)
+      if (vapor) {
+        apps.pop().unmount()
+        expect(disconnect).toHaveBeenCalledTimes(1)
+      }
     }
   )
 
