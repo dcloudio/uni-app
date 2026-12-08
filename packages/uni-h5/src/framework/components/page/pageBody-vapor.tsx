@@ -40,9 +40,10 @@ export default function usePageBody(
   const pageMeta = __UNI_FEATURE_PULL_DOWN_REFRESH__ ? meta : null
   const refreshRef = ref(null)
   const bodyRef = ref<HTMLElement | null>(null)
-  const bodyResizeObserver: ResizeObserver | null = __NODE_JS__
-    ? null
-    : new ResizeObserver(resize)
+  const bodyResizeObserver: ResizeObserver | null =
+    __NODE_JS__ || typeof ResizeObserver === 'undefined'
+      ? null
+      : new ResizeObserver(resize)
   useBackgroundColorContent(meta, bodyRef)
 
   function setBodyRef(element: HTMLElement | null) {
