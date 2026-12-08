@@ -3,19 +3,22 @@
 
 之前的非蒸汽模式，也称之为VDOM模式。
 
-uni-app x 的蒸汽模式，包含了去掉虚拟DOM的vue框架，以及App平台的一套基于原生渲染管线的、超过原生渲染速度的全新渲染引擎。
+uni-app x 的蒸汽模式，包含了去掉虚拟DOM的Vue框架，以及 App 平台的一套基于原生渲染管线的、超过原生渲染速度的全新渲染引擎。Web 平台使用 Vue Vapor 渲染模式。
 
 - HBuilderX 5.0+，鸿蒙支持蒸汽模式
 - HBuilderX 5.11+，iOS支持蒸汽模式
 - HBuilderX 5.21+，Android支持蒸汽模式
+- HBuilderX 5.41+，Web支持蒸汽模式
 
-目前 uni-app x 蒸汽模式编译到web时，会以VDOM模式运行，后续会升级为蒸汽模式，无需担心使用蒸汽模式后无法编译到web。小程序没有蒸汽模式的概念。
+小程序没有蒸汽模式的概念。
 
 ## 体验方式
 
 hello uni-app x的3个App平台示例均已更新为蒸汽模式，下载地址：[http://hellouniappx.dcloud.net.cn/](http://hellouniappx.dcloud.net.cn/)
 
 下载HBuilderX 5.21+，运行[hello uni-app x](https://gitcode.com/dcloud/hello-uni-app-x)。
+
+体验 Web 平台蒸汽模式，请使用 HBuilderX 5.41+。
 
 如在自己的项目下打开蒸汽模式，需要确保使用 uni-app x 项目，在**manifest.json的可视化界面首页中勾选蒸汽模式**。
 
