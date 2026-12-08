@@ -340,7 +340,38 @@ export default {
 
 `@media` 用于根据媒体查询结果应用一组样式。Web 和小程序平台支持媒体查询，具体能力由对应平台决定。
 
-HBuilderX 5.25+，App 平台蒸汽模式支持通过 `prefers-color-scheme` 媒体查询来适配应用暗黑主题：
+App 平台蒸汽模式支持的媒体特性如下：
+
+| 媒体特性 | 支持语法 | App 蒸汽模式版本 |
+| --- | --- | --- |
+| 主题 | `prefers-color-scheme: light/dark` | HBuilderX 5.25+ |
+| 宽度 | `width`、`min-width`、`max-width` | HBuilderX 5.41+ |
+| 高度 | `height`、`min-height`、`max-height` | HBuilderX 5.41+ |
+| 方向 | `orientation: portrait/landscape` | HBuilderX 5.41+ |
+| 宽高比 | `aspect-ratio`、`min-aspect-ratio`、`max-aspect-ratio` | HBuilderX 5.41+ |
+| 分辨率 | `resolution`、`min-resolution`、`max-resolution` | HBuilderX 5.41+ |
+
+宽度和高度使用页面的可用内容视口，单位为 CSS px；在分屏、窗口尺寸变化或设备旋转导致页面视口变化时重新匹配。导航栏和 tabBar 已由页面内容区域处理，不需要在 CSS 中再次扣除。软键盘仅遮挡或平移内容时不会改变媒体查询的视口。
+
+支持带值查询、`and`、`or`、`not`、括号分组和 MQ4 范围语法。例如：
+
+```css
+@media (min-width: 600px) and (orientation: landscape) {
+  .content {
+    flex-direction: row;
+  }
+}
+
+@media (600px <= width < 1000px) {
+  .content {
+    padding: 16px;
+  }
+}
+```
+
+比例支持 `N/D` 写法，分辨率支持 `dppx`、`x`、`dpi` 和 `dpcm`。`calc()`、`var()`、`env()` 以及未列出的媒体特性当前不支持；非法或不支持的查询项不会匹配。
+
+主题查询示例：
 
 ```css
 .page {
@@ -356,7 +387,7 @@ HBuilderX 5.25+，App 平台蒸汽模式支持通过 `prefers-color-scheme` 媒�
 
 详见 [暗黑主题适配教程](https://doc.dcloud.net.cn/uni-app-x/api/theme-change.html)。
 
-目前App平台`@media`暂不支持尺寸、宽高、屏幕方向、分辨率等其他媒体特性的匹配，如需适配宽屏，请使用专门的`<match-media>组件`，[详见](../../component/match-media.md)。
+如需在脚本中读取媒体状态并执行逻辑，请使用专门的 `<match-media>` 组件，[详见](../../component/match-media.md)。
 
 ## 示例
 
