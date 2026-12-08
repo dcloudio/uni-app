@@ -8,6 +8,7 @@ import uniPostcssPlugin, {
 export { uniPostcssPlugin }
 export { uniPostcssScopedPlugin }
 export { uniPostcssExternalPlugin }
+export { createUniCSSVariables } from './uniCSSVariables'
 export function initPostcssPlugin({
   uniApp,
   autoprefixer,

@@ -17,6 +17,7 @@ import {
 import {
   EXTNAME_VUE_RE,
   type UniVitePlugin,
+  createDefaultSFCStyleBlock,
   createResolveStaticAsset,
   createUniVueTransformAssetUrls,
   createVueCompilerFs,
@@ -465,6 +466,14 @@ export function initPluginVueOptions(
       parse(source, parseOptions) {
         const result = compiler.parse(source, parseOptions)
         const appStyle = normalizePath(result.descriptor.filename) === appVue
+        // 即使 App 没有样式，也需要通过样式编译输出内置变量。
+        if (
+          appStyle &&
+          (isWebVapor || process.env.UNI_PLATFORM?.startsWith('mp-')) &&
+          result.descriptor.styles.length === 0
+        ) {
+          result.descriptor.styles = [createDefaultSFCStyleBlock(source)]
+        }
         // 小程序策略 2 使用平台样式隔离，不再生成 Vue scoped 标记。
         if (ignoreScoped) result.descriptor.slotted = false
         // 复用 App 的请求标记，外链样式也按所属 SFC 校验。

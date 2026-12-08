@@ -602,6 +602,50 @@ describe('initPluginVueOptions', () => {
         path.join(inputDir, 'App.uvue')
       )
       expect(output.code).toContain('componentType=app')
+      for (const ssr of [false, true]) {
+        const emptyApp = await plugin.transform.call(
+          {
+            error: (error: Error) => {
+              throw error
+            },
+          },
+          '<script>export default {}</script>',
+          path.join(inputDir, 'App.uvue'),
+          { ssr }
+        )
+        if (platform === 'mp-weixin') {
+          expect(emptyApp.code).toContain('type=style&index=0')
+          expect(emptyApp.code).toContain('componentType=app')
+        } else {
+          expect(emptyApp.code).not.toContain('type=style')
+        }
+      }
+    }
+  )
+
+  test.each([
+    ['h5', true, true],
+    ['h5', false, false],
+    ['mp-weixin', false, true],
+  ] as const)(
+    '%s（Vapor %s）仅在支持默认变量时补空 App 样式',
+    (platform, vapor, expected) => {
+      process.env.UNI_APP_X = 'true'
+      if (vapor) process.env.UNI_APP_X_DOM2 = 'true'
+      else delete process.env.UNI_APP_X_DOM2
+      process.env.UNI_PLATFORM = platform
+      process.env.UNI_UTS_PLATFORM = platform === 'h5' ? 'web' : platform
+      process.env.UNI_INPUT_DIR = inputDir
+      const options = initPluginVueOptions(
+        { inputDir, platform } as any,
+        initPluginUniOptions([])
+      )
+      const { descriptor } = options.compiler!.parse(
+        `<script setup>const test = '${platform}-${vapor}'</script>`,
+        { filename: path.join(inputDir, 'App.uvue') }
+      )
+      expect(descriptor.styles.length).toBe(expected ? 1 : 0)
+      if (expected) expect(descriptor.styles[0].attrs.componentType).toBe('app')
     }
   )
 

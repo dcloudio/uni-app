@@ -845,6 +845,55 @@ app.mount('#app', "package-a", { independent: true, createApp: createIndependent
     )
   })
 
+  test('uni-app x 独立分包默认变量不依赖样式重置或主包 App 样式', async () => {
+    process.env.UNI_PLATFORM = 'mp-weixin'
+    process.env.UNI_APP_X = 'true'
+    await withPagesJson(
+      {
+        globalStyle: { enableUcssReset: false },
+        subPackages: [
+          {
+            root: 'package-a',
+            independent: true,
+            pages: [{ path: 'pages/index/index' }, { path: 'pages/empty' }],
+          },
+        ],
+      },
+      async (inputDir) => {
+        process.env.UNI_INPUT_DIR = inputDir
+        const plugin = uniIndependentSubpackagePlugin({
+          global: 'wx',
+          style: { extname: '.wxss' },
+        } as any)
+        callBuildStart(plugin)
+        const emitFile = jest.fn(() => 'asset-reference')
+        const bundle = {
+          'package-a/pages/index/index.wxss': {
+            type: 'asset',
+            fileName: 'package-a/pages/index/index.wxss',
+            source: 'page{--uni-primary-color:red}',
+          },
+        }
+        callGenerateBundle(plugin, { emitFile }, bundle)
+        expect(emitFile).toHaveBeenCalledWith({
+          type: 'asset',
+          fileName: 'package-a/common/uni-css-variables.wxss',
+          source: expect.stringMatching(
+            /page \{[\s\S]*--uni-primary-color: #007aff/
+          ),
+        })
+        expect(bundle['package-a/pages/index/index.wxss'].source).toBe(
+          '@import "../../common/uni-css-variables.wxss";\npage{--uni-primary-color:red}'
+        )
+        expect(emitFile).toHaveBeenCalledWith({
+          type: 'asset',
+          fileName: 'package-a/pages/empty.wxss',
+          source: '@import "../common/uni-css-variables.wxss";\n',
+        })
+      }
+    )
+  })
+
   test('throws when independent style imports main app style', async () => {
     process.env.UNI_PLATFORM = 'mp-weixin'
     await withPagesJson(
