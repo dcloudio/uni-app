@@ -111654,8 +111654,6 @@ ${lanes.join("\n")}
           return visitMethodDeclaration(node);
         case 243 /* VariableStatement */:
           return visitVariableStatement(node);
-        case 304 /* ShorthandPropertyAssignment */:
-          return visitShorthandPropertyAssignment(node);
         default:
           return visitEachChild(node, visitor, context);
       }
@@ -113002,17 +113000,6 @@ ${lanes.join("\n")}
         functionExpression.parameters,
         functionExpression.type,
         functionExpression.body
-      );
-    }
-    function visitShorthandPropertyAssignment(node) {
-      const name = node.name;
-      return setTextRange(
-        factory2.createPropertyAssignment(
-          name,
-          factory2.cloneNode(name)
-        ),
-        /*location*/
-        node
       );
     }
     function onEmitNode(hint, node, emitCallback) {
