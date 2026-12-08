@@ -31,6 +31,35 @@ const jsonComponentsCache = new Map<string, ComponentJson>()
 const jsonUsingComponentsCache = new Map<string, UsingComponents>()
 const componentPackageRootsCache = new Map<string, Set<string>>()
 const mainPackageRoot = ''
+const mainPackageRoots = new Set([mainPackageRoot])
+const mainPackageComponents = new Set<string>()
+
+export function clearMiniProgramComponentPackageResolution() {
+  mainPackageComponents.clear()
+}
+
+export function finalizeMiniProgramComponentPackageRoots() {
+  mainPackageComponents.clear()
+  if (!isUniAppX() || !subPackageRootsCache.length) return
+
+  for (const [filename, roots] of componentPackageRootsCache) {
+    if (roots.has(mainPackageRoot) || roots.size > 1) {
+      mainPackageComponents.add(filename)
+    }
+  }
+  // 遍历 Set 时也会访问新加入的子组件；共享组件的同步依赖逐层提升，循环引用只处理一次。
+  for (const filename of mainPackageComponents) {
+    const components = jsonUsingComponentsCache.get(filename)
+    if (!components) continue
+    for (const target of Object.values(components)) {
+      if (!target.startsWith('/')) continue
+      const child = withoutSubPackageRootForUniModules(target.slice(1))
+      if (componentPackageRootsCache.has(child)) {
+        mainPackageComponents.add(child)
+      }
+    }
+  }
+}
 
 export function isMiniProgramPageFile(file: string, inputDir?: string) {
   if (inputDir && path.isAbsolute(file)) {
@@ -299,6 +328,7 @@ export function addMiniProgramAppJson(
 ) {
   appJsonCache = appJson
   componentPackageRootsCache.clear()
+  mainPackageComponents.clear()
   subPackageRootsCache =
     !isUniAppX() || options.subPackages === false
       ? []
@@ -335,6 +365,7 @@ export function resetMiniProgramJsonFiles() {
   independentRootsCache = []
   setIndependentSubPackages([])
   componentPackageRootsCache.clear()
+  mainPackageComponents.clear()
   jsonFilesCache.clear()
   jsonPagesCache.clear()
   jsonComponentsCache.clear()
@@ -439,9 +470,10 @@ function normalizeComponentPackageFilename(filename: string, hasExt = true) {
 }
 
 function getMiniProgramComponentPackageRoots(filename: string, hasExt = true) {
-  return componentPackageRootsCache.get(
-    normalizeComponentPackageFilename(filename, hasExt)
-  )
+  const key = normalizeComponentPackageFilename(filename, hasExt)
+  return mainPackageComponents.has(key)
+    ? mainPackageRoots
+    : componentPackageRootsCache.get(key)
 }
 
 export function isMiniProgramUsingComponent(

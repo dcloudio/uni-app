@@ -6,8 +6,10 @@ import {
   addMiniProgramComponentPackageRoot,
   camelize,
   capitalize,
+  clearMiniProgramComponentPackageResolution,
   decodeBase64Url,
   encodeBase64Url,
+  finalizeMiniProgramComponentPackageRoots,
   getUniModulesEncryptType,
   isAlipayXStyleIsolation,
   isUniAppX,
@@ -172,8 +174,12 @@ export function uniEntryPlugin({
       }
     },
     buildStart() {
+      clearMiniProgramComponentPackageResolution()
       easycomEncryptComponentPaths.clear()
       initSubPackages()
+    },
+    buildEnd() {
+      finalizeMiniProgramComponentPackageRoots()
     },
     load(id) {
       if (isUniPageUrl(id)) {
