@@ -9780,7 +9780,7 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
             ssrRenderSlot(_ctx.$slots, "header", {}, null, _push2, _parent2, _scopeId);
             _push2(`</div><div uni-view style="position:relative;overflow:visible;overflow-anchor:none;"${_scopeId}><div uni-view style="width:1px;flex-shrink:0;"${_scopeId}></div>`);
             ssrRenderSlot(_ctx.$slots, "default", {}, null, _push2, _parent2, _scopeId);
-            _push2(`</div><div uni-view${_scopeId}>`);
+            _push2(`</div><div uni-view style="overflow-anchor:none;"${_scopeId}>`);
             ssrRenderSlot(_ctx.$slots, "footer", {}, null, _push2, _parent2, _scopeId);
             _push2(`</div>`);
           } else {
@@ -9806,7 +9806,10 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
                 }, null, 512),
                 renderSlot(_ctx.$slots, "default")
               ], 512),
-              createVNode("div", { "uni-view": "" }, [
+              createVNode("div", {
+                "uni-view": "",
+                style: { "overflow-anchor": "none" }
+              }, [
                 renderSlot(_ctx.$slots, "footer")
               ])
             ];

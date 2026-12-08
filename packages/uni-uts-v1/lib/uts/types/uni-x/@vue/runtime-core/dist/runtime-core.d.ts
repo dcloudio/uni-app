@@ -1,10 +1,7 @@
-import { ComputedGetter, ComputedGetter as ComputedGetter$1, ComputedRef, ComputedSetter, CustomRefFactory, DebuggerEvent, DebuggerEvent as DebuggerEvent$1, DebuggerEventExtraInfo, DebuggerOptions, DebuggerOptions as DebuggerOptions$1, DeepReadonly, EffectScheduler, EffectScope, MaybeRef, MaybeRefOrGetter, OnCleanup, Raw, Reactive, ReactiveEffect, ReactiveEffect as ReactiveEffect$1, ReactiveEffectOptions, ReactiveEffectRunner, ReactiveFlags, ReactiveMarker, Ref, Ref as Ref$1, ShallowReactive, ShallowRef, ShallowRef as ShallowRef$1, ShallowUnwrapRef, ShallowUnwrapRef as ShallowUnwrapRef$1, ToRef, ToRefs, TrackOpTypes, TriggerOpTypes, UnwrapNestedRefs, UnwrapNestedRefs as UnwrapNestedRefs$1, UnwrapRef, WatchCallback, WatchCallback as WatchCallback$1, WatchEffect, WatchEffect as WatchEffect$1, WatchErrorCodes, WatchHandle, WatchHandle as WatchHandle$1, WatchSource, WatchSource as WatchSource$1, WatchStopHandle, WritableComputedOptions, WritableComputedOptions as WritableComputedOptions$1, WritableComputedRef, computed as computed$1, customRef, effect, effectScope, getCurrentScope, getCurrentWatcher, isProxy, isReactive, isReadonly, isRef, isShallow, markRaw, onScopeDispose, onWatcherCleanup, proxyRefs, reactive, reactive as reactive$1, readonly, ref as ref$1, shallowReactive, shallowReadonly, shallowRef, stop, toRaw, toRef, toRefs, toValue, triggerRef, unref } from "@vue/reactivity";
+import { ComputedGetter, ComputedGetter as ComputedGetter$1, ComputedRef, ComputedSetter, CustomRefFactory, DebuggerEvent, DebuggerEvent as DebuggerEvent$1, DebuggerEventExtraInfo, DebuggerOptions, DebuggerOptions as DebuggerOptions$1, DeepReadonly, EffectScheduler, EffectScope, MaybeRef, MaybeRefOrGetter, OnCleanup, Raw, Reactive, ReactiveEffect, ReactiveEffect as ReactiveEffect$1, ReactiveEffectOptions, ReactiveEffectRunner, ReactiveFlags, ReactiveMarker, Ref, Ref as Ref$1, ShallowReactive, ShallowRef, ShallowRef as ShallowRef$1, ShallowUnwrapRef, ShallowUnwrapRef as ShallowUnwrapRef$1, ToRef, ToRefs, TrackOpTypes, TriggerOpTypes, UnwrapNestedRefs, UnwrapNestedRefs as UnwrapNestedRefs$1, UnwrapRef, WatchCallback, WatchCallback as WatchCallback$1, WatchEffect, WatchEffect as WatchEffect$1, WatchErrorCodes, WatchHandle, WatchHandle as WatchHandle$1, WatchSource, WatchSource as WatchSource$1, WatchStopHandle, WritableComputedOptions, WritableComputedOptions as WritableComputedOptions$1, WritableComputedRef, computed as computed$1, customRef, effect, effectScope, getCurrentScope, getCurrentWatcher, isProxy, isReactive, isReadonly, isRef, isShallow, markRaw, onScopeDispose, onWatcherCleanup, proxyRefs, reactive, reactive as reactive$1, readonly, ref, shallowReactive, shallowReadonly, shallowRef, stop, toRaw, toRef, toRefs, toValue, triggerRef, unref } from "@vue/reactivity";
 import { IfAny, IsKeyValues, LooseRequired, OverloadParameters, Prettify, UnionToIntersection, camelize, capitalize, normalizeClass, toDisplayString, toHandlerKey } from "@vue/shared";
 import { normalizeVaporProps as normalizeProps, normalizeVaporStyle as normalizeStyle } from "@dcloudio/uni-shared";
-//#region temp/packages/runtime-core/src/apiComputed.d.ts
 export declare const computed: typeof computed$1;
-//#endregion
-//#region temp/packages/runtime-core/src/componentSlots.d.ts
 export type Slot<T extends any = any> = (...args: IfAny<T, any[], [T] | (T extends undefined ? [] : never)>) => VNode[];
 type InternalSlots = {
   [name: string]: Slot | undefined;
@@ -20,8 +17,6 @@ type RawSlots = {
   [name: string]: unknown;
   $stable?: boolean;
 };
-//#endregion
-//#region temp/packages/runtime-core/src/scheduler.d.ts
 declare enum SchedulerJobFlags {
   QUEUED = 1,
   /**
@@ -76,8 +71,6 @@ export declare function nextTick(): Promise<void>;
 export declare function nextTick<T, R>(this: T, fn: (this: T) => R | Promise<R>): Promise<R>;
 export declare function nextTick<T, R>(this: T, fn: (this: T) => R | Promise<R>, instance: GenericComponentInstance): Promise<R>;
 export declare function queuePostFlushCb(jobs: SchedulerJobs, id?: number): void;
-//#endregion
-//#region temp/packages/runtime-core/src/componentProps.d.ts
 export type ComponentPropsOptions<P = Data> = ComponentObjectPropsOptions<P> | string[];
 export type ComponentObjectPropsOptions<P = Data> = { [K in keyof P]: Prop<P[K]> | null; };
 export type Prop<T, D = T> = PropOptions<T, D> | PropType<T>;
@@ -167,8 +160,6 @@ type NormalizedProp = PropOptions & {
  */
 type NormalizedProps = Record<string, NormalizedProp>;
 export type NormalizedPropsOptions = [NormalizedProps, string[]] | [];
-//#endregion
-//#region temp/packages/runtime-core/src/apiSetupHelpers.d.ts
 /**
  * Vue `<script setup>` compiler macro for declaring component props. The
  * expected argument is the same as the component `props` option.
@@ -376,8 +367,6 @@ type PropsWithDefaults<T, Defaults extends InferDefaults<T>, BKeys extends keyof
 export declare function withDefaults<T, BKeys extends keyof T, Defaults extends InferDefaults<T>>(props: DefineProps<T, BKeys>, defaults: Defaults): PropsWithDefaults<T, Defaults, BKeys>;
 export declare function useSlots(): SetupContext["slots"];
 export declare function useAttrs(): SetupContext["attrs"];
-//#endregion
-//#region temp/packages/runtime-core/src/componentEmits.d.ts
 export type ObjectEmitsOptions = Record<string, ((...args: any[]) => any) | null | any[]>;
 export type EmitsOptions = ObjectEmitsOptions | string[];
 export type EmitsToProps<T extends EmitsOptions | ComponentTypeEmits> = T extends string[] ? { [K in `on${Capitalize<T[number]>}`]?: (...args: any[]) => any; } : T extends ObjectEmitsOptions ? { [K in string & keyof T as `on${Capitalize<K>}`]?: (...args: T[K] extends ((...args: infer P) => any) ? P : T[K] extends null ? any[] : T[K] extends any[] ? T[K] : never) => any; } : {};
@@ -386,19 +375,17 @@ type ParametersToFns<T extends any[]> = { [K in T[0]]: IsStringLiteral<K> extend
 type IsStringLiteral<T> = T extends string ? string extends T ? false : true : false;
 export type ShortEmitsToObject<E> = E extends Record<string, any[]> ? { [K in keyof E]: (...args: E[K]) => any; } : E;
 export type EmitFn<Options = ObjectEmitsOptions, Event extends keyof Options = keyof Options> = Options extends Array<infer V> ? (event: V, ...args: any[]) => void : {} extends Options ? (event: string, ...args: any[]) => void : UnionToIntersection<{ [key in Event]: Options[key] extends ((...args: infer Args) => any) ? (event: key, ...args: Args) => void : Options[key] extends any[] ? (event: key, ...args: Options[key]) => void : (event: key, ...args: any[]) => void; }[Event]>;
-//#endregion
-//#region temp/packages/runtime-core/src/directives.d.ts
 export interface DirectiveBinding<Value = any, Modifiers extends string = string, Arg = any> {
   instance: ComponentPublicInstance | Record<string, any> | null;
   value: Value;
   oldValue: Value | null;
   arg?: Arg;
   modifiers: DirectiveModifiers<Modifiers>;
-  dir: ObjectDirective$1<any, Value, Modifiers, Arg>;
+  dir: ObjectDirective<any, Value, Modifiers, Arg>;
 }
 export type DirectiveHook<HostElement = any, Prev = VNode<any, HostElement> | null, Value = any, Modifiers extends string = string, Arg = any> = (el: HostElement, binding: DirectiveBinding<Value, Modifiers, Arg>, vnode: VNode<any, HostElement>, prevVNode: Prev) => void;
 type SSRDirectiveHook<Value = any, Modifiers extends string = string, Arg = any> = (binding: DirectiveBinding<Value, Modifiers, Arg>, vnode: VNode) => Data | undefined;
-export interface ObjectDirective$1<HostElement = any, Value = any, Modifiers extends string = string, Arg = any> {
+export interface ObjectDirective<HostElement = any, Value = any, Modifiers extends string = string, Arg = any> {
   created?: DirectiveHook<HostElement, null, Value, Modifiers, Arg>;
   beforeMount?: DirectiveHook<HostElement, null, Value, Modifiers, Arg>;
   mounted?: DirectiveHook<HostElement, null, Value, Modifiers, Arg>;
@@ -410,15 +397,13 @@ export interface ObjectDirective$1<HostElement = any, Value = any, Modifiers ext
   deep?: boolean;
 }
 export type FunctionDirective<HostElement = any, V = any, Modifiers extends string = string, Arg = any> = DirectiveHook<HostElement, any, V, Modifiers, Arg>;
-export type Directive<HostElement = any, Value = any, Modifiers extends string = string, Arg = any> = ObjectDirective$1<HostElement, Value, Modifiers, Arg> | FunctionDirective<HostElement, Value, Modifiers, Arg>;
+export type Directive<HostElement = any, Value = any, Modifiers extends string = string, Arg = any> = ObjectDirective<HostElement, Value, Modifiers, Arg> | FunctionDirective<HostElement, Value, Modifiers, Arg>;
 export type DirectiveModifiers<K extends string = string> = Partial<Record<K, boolean>>;
 export type DirectiveArguments = Array<[Directive | undefined] | [Directive | undefined, any] | [Directive | undefined, any, any] | [Directive | undefined, any, any, DirectiveModifiers]>;
 /**
  * Adds directives to a VNode.
  */
 export declare function withDirectives<T extends VNode>(vnode: T, directives: DirectiveArguments): T;
-//#endregion
-//#region temp/packages/runtime-core/src/componentPublicInstance.d.ts
 /**
  * Custom properties added to component instances in any way and can be accessed through `this`
  *
@@ -497,8 +482,6 @@ interface ComponentRenderContext {
   _: ComponentInternalInstance;
 }
 export declare const PublicInstanceProxyHandlers: ProxyHandler<any>;
-//#endregion
-//#region temp/packages/runtime-core/src/enums.d.ts
 declare enum LifecycleHooks {
   BEFORE_CREATE = "bc",
   CREATED = "c",
@@ -515,8 +498,6 @@ declare enum LifecycleHooks {
   ERROR_CAPTURED = "ec",
   SERVER_PREFETCH = "sp"
 }
-//#endregion
-//#region temp/packages/runtime-core/src/components/Suspense.d.ts
 export interface SuspenseProps {
   onResolve?: () => void;
   onPending?: () => void;
@@ -579,15 +560,11 @@ export interface SuspenseBoundary {
 }
 declare function hydrateSuspense(node: Node, vnode: VNode, parentComponent: ComponentInternalInstance | null, parentSuspense: SuspenseBoundary | null, namespace: ElementNamespace, slotScopeIds: string[] | null, optimized: boolean, rendererInternals: RendererInternals, hydrateNode: (node: Node, vnode: VNode, parentComponent: ComponentInternalInstance | null, parentSuspense: SuspenseBoundary | null, slotScopeIds: string[] | null, optimized: boolean) => Node | null): Node | null;
 declare function normalizeSuspenseChildren(vnode: VNode): void;
-//#endregion
-//#region temp/packages/runtime-core/src/hydration.d.ts
 export declare function setIsHydratingEnabled(value: boolean): void;
 export type RootHydrateFunction = (vnode: VNode<Node, Element>, container: (Element | ShadowRoot) & {
   _vnode?: VNode;
 }) => void;
 declare function createHydrationFunctions(rendererInternals: RendererInternals<Node, Element>): [RootHydrateFunction, (node: Node, vnode: VNode, parentComponent: ComponentInternalInstance | null, parentSuspense: SuspenseBoundary | null, slotScopeIds: string[] | null, optimized?: boolean) => Node | null];
-//#endregion
-//#region temp/packages/runtime-core/src/components/BaseTransition.d.ts
 type Hook<T = () => void> = T | T[];
 declare const leaveCbKey: unique symbol;
 declare const enterCbKey: unique symbol;
@@ -651,8 +628,6 @@ export interface TransitionHooksContext {
 export declare function resolveTransitionHooks(vnode: VNode, props: BaseTransitionProps<any>, state: TransitionState, instance: GenericComponentInstance): TransitionHooks;
 export declare function setTransitionHooks(vnode: VNode, hooks: TransitionHooks): TransitionHooks;
 export declare function getTransitionRawChildren(children: VNode[], keepComment?: boolean, parentKey?: VNode["key"]): VNode[];
-//#endregion
-//#region temp/packages/runtime-core/src/renderer.d.ts
 export interface Renderer<HostElement = RendererElement> {
   render: RootRenderFunction<HostElement>;
   createApp: CreateAppFunction<HostElement>;
@@ -730,8 +705,6 @@ export declare enum MoveType {
  */
 export declare function createRenderer<HostNode = RendererNode, HostElement = RendererElement>(options: RendererOptions<HostNode, HostElement>): Renderer<HostElement>;
 export declare function createHydrationRenderer(options: RendererOptions<Node, Element>): HydrationRenderer;
-//#endregion
-//#region temp/packages/runtime-core/src/components/KeepAlive.d.ts
 type MatchPattern = string | RegExp | (string | RegExp)[];
 export interface KeepAliveProps {
   include?: MatchPattern;
@@ -758,8 +731,6 @@ export declare const KeepAlive: {
 };
 export declare function onActivated(hook: Function, target?: GenericComponentInstance | null): void;
 export declare function onDeactivated(hook: Function, target?: GenericComponentInstance | null): void;
-//#endregion
-//#region temp/packages/runtime-core/src/apiLifecycle.d.ts
 export declare function injectHook(type: LifecycleHooks, hook: Function & {
   __weh?: Function;
 }, target?: GenericComponentInstance | null, prepend?: boolean): Function | undefined;
@@ -776,8 +747,6 @@ export declare const onRenderTriggered: CreateHook<DebuggerHook>;
 export declare const onRenderTracked: CreateHook<DebuggerHook>;
 type ErrorCapturedHook<TError = unknown> = (err: TError, instance: ComponentPublicInstance | null, info: string) => boolean | void;
 export declare function onErrorCaptured<TError = Error>(hook: ErrorCapturedHook<TError>, target?: GenericComponentInstance | null): void;
-//#endregion
-//#region temp/packages/runtime-core/src/compat/compatConfig.d.ts
 declare enum DeprecationTypes$1 {
   GLOBAL_MOUNT = "GLOBAL_MOUNT",
   GLOBAL_MOUNT_CONTAINER = "GLOBAL_MOUNT_CONTAINER",
@@ -826,8 +795,6 @@ type CompatConfig = Partial<Record<DeprecationTypes$1, boolean | "suppress-warni
   MODE?: 2 | 3 | ((comp: Component | null) => 2 | 3);
 };
 declare function configureCompat(config: CompatConfig): void;
-//#endregion
-//#region temp/packages/runtime-core/src/componentOptions.d.ts
 /**
  * Interface for declaring custom options.
  *
@@ -1013,8 +980,6 @@ export type ComponentOptionsWithArrayProps<PropNames extends string = string, Ra
 export type ComponentOptionsWithObjectProps<PropsOptions = ComponentObjectPropsOptions, RawBindings = {}, D = {}, C extends ComputedOptions = {}, M extends MethodOptions = {}, Mixin extends ComponentOptionsMixin = ComponentOptionsMixin, Extends extends ComponentOptionsMixin = ComponentOptionsMixin, E extends EmitsOptions = EmitsOptions, EE extends string = string, I extends ComponentInjectOptions = {}, II extends string = string, S extends SlotsType = {}, LC extends Record<string, Component> = {}, Directives extends Record<string, Directive> = {}, Exposed extends string = string, Provide extends ComponentProvideOptions = ComponentProvideOptions, Props = Prettify<Readonly<ExtractPropTypes<PropsOptions>> & Readonly<EmitsToProps<E>>>, Defaults = ExtractDefaultPropTypes<PropsOptions>> = ComponentOptionsBase<Props, RawBindings, D, C, M, Mixin, Extends, E, EE, Defaults, I, II, S, LC, Directives, Exposed, Provide> & {
   props: PropsOptions & ThisType<void>;
 } & ThisType<CreateComponentPublicInstanceWithMixins<Props, RawBindings, D, C, M, Mixin, Extends, E, Props, Defaults, false, I, S, LC, Directives>>;
-//#endregion
-//#region temp/packages/runtime-core/src/apiInject.d.ts
 interface InjectionConstraint<T> {}
 export type InjectionKey<T> = symbol & InjectionConstraint<T>;
 export declare function provide<T, K = InjectionKey<T> | string | number>(key: K, value: K extends InjectionKey<infer V> ? V : T): void;
@@ -1032,8 +997,6 @@ export declare function hasInjectionContext(): boolean;
  * Returns null or undefined if called anywhere else.
  */
 export declare function getCurrentApp<HostElement = any>(): App<HostElement> | null | undefined;
-//#endregion
-//#region temp/packages/runtime-core/src/apiDefineComponent.d.ts
 export type PublicProps = VNodeProps & AllowedComponentProps & ComponentCustomProps;
 type ResolveProps<PropsOrPropOptions, E extends EmitsOptions> = Readonly<PropsOrPropOptions extends ComponentPropsOptions ? ExtractPropTypes<PropsOrPropOptions> : PropsOrPropOptions> & ({} extends E ? {} : EmitsToProps<E>);
 export type DefineComponent<PropsOrPropOptions = {}, RawBindings = {}, D = {}, C extends ComputedOptions = ComputedOptions, M extends MethodOptions = MethodOptions, Mixin extends ComponentOptionsMixin = ComponentOptionsMixin, Extends extends ComponentOptionsMixin = ComponentOptionsMixin, E extends EmitsOptions = {}, EE extends string = string, PP = PublicProps, Props = ResolveProps<PropsOrPropOptions, E>, Defaults = ExtractDefaultPropTypes<PropsOrPropOptions>, S extends SlotsType = {}, LC extends Record<string, Component> = {}, Directives extends Record<string, Directive> = {}, Exposed extends string = string, Provide extends ComponentProvideOptions = ComponentProvideOptions, MakeDefaultsOptional extends boolean = true, TypeRefs extends Record<string, unknown> = {}, TypeEl = any, ClassName extends string = string, InjectOptions extends ComponentInjectOptions = {}> = ComponentPublicInstanceConstructor<CreateComponentPublicInstanceWithMixins<Props, RawBindings, D, C, M, Mixin, Extends, E, PP, Defaults, MakeDefaultsOptional, InjectOptions, S, LC & GlobalComponents, Directives & GlobalDirectives, Exposed, TypeRefs, TypeEl>> & ComponentOptionsBase<Props, RawBindings, D, C, M, Mixin, Extends, E, EE, Defaults, {}, string, S, LC & GlobalComponents, Directives & GlobalDirectives, Exposed, Provide> & PP & {
@@ -1080,8 +1043,6 @@ export declare function defineComponent<TypeProps, RuntimePropsOptions extends C
    */
   __dynamicSharedData?: boolean;
 } & ComponentOptionsBase<ToResolvedProps<InferredProps, ResolvedEmits>, SetupBindings, Data, Computed, Methods, Mixin, Extends, RuntimeEmitsOptions, RuntimeEmitsKeys, {}, InjectOptions, InjectKeys, Slots, LocalComponents, Directives, Exposed, Provide> & ThisType<CreateComponentPublicInstanceWithMixins<ToResolvedProps<InferredProps, ResolvedEmits>, SetupBindings, Data, Computed, Methods, Mixin, Extends, ResolvedEmits, {}, {}, false, InjectOptions, Slots, LocalComponents, Directives, string>>): DefineComponent<InferredProps, SetupBindings, Data, Computed, Methods, Mixin, Extends, ResolvedEmits, RuntimeEmitsKeys, PublicProps, ToResolvedProps<InferredProps, ResolvedEmits>, ExtractDefaultPropTypes<RuntimePropsOptions>, Slots, LocalComponents, Directives, Exposed, Provide, unknown extends TypeProps ? true : false, TypeRefs, TypeEl, ClassName, InjectOptions>;
-//#endregion
-//#region temp/packages/runtime-core/src/apiCreateApp.d.ts
 export interface App<HostElement = any> {
   vapor?: boolean;
   version: string;
@@ -1177,8 +1138,6 @@ export type ObjectPlugin<Options = any[]> = {
 export type FunctionPlugin<Options = any[]> = PluginInstallFunction<Options> & Partial<ObjectPlugin<Options>>;
 export type Plugin<Options = any[], P extends unknown[] = Options extends unknown[] ? Options : [Options]> = FunctionPlugin<P> | ObjectPlugin<P>;
 export type CreateAppFunction<HostElement, Comp = Component> = (rootComponent: Comp, rootProps?: Data | null) => App<HostElement>;
-//#endregion
-//#region temp/packages/runtime-core/src/components/Teleport.d.ts
 type TeleportVNode = VNode<RendererNode, RendererElement, TeleportProps>;
 export interface TeleportProps {
   to: string | RendererElement | null | undefined;
@@ -1199,7 +1158,7 @@ declare enum TeleportMoveTypes {
   REORDER = 2
 }
 declare function moveTeleport(vnode: VNode, container: RendererElement, parentAnchor: RendererNode | null, { o: { insert }, m: move }: RendererInternals, parentComponent: ComponentInternalInstance | null, moveType?: TeleportMoveTypes): void;
-declare function hydrateTeleport(node: Node, vnode: TeleportVNode, parentComponent: ComponentInternalInstance | null, parentSuspense: SuspenseBoundary | null, slotScopeIds: string[] | null, optimized: boolean, { o: { nextSibling, parentNode, querySelector, insert, createText } }: RendererInternals<Node, Element>, hydrateChildren: (node: Node | null, vnode: VNode, container: Element, parentComponent: ComponentInternalInstance | null, parentSuspense: SuspenseBoundary | null, slotScopeIds: string[] | null, optimized: boolean) => Node | null, container: RendererElement): Node | null;
+declare function hydrateTeleport(node: Node, vnode: TeleportVNode, parentComponent: ComponentInternalInstance | null, parentSuspense: SuspenseBoundary | null, slotScopeIds: string[] | null, optimized: boolean, { o: { nextSibling, parentNode, querySelector, insert, createText } }: RendererInternals<Node, Element>, hydrateChildren: (node: Node | null, vnode: VNode, container: Element, parentComponent: ComponentInternalInstance | null, parentSuspense: SuspenseBoundary | null, slotScopeIds: string[] | null, optimized: boolean, anchor?: Node | null) => Node | null, container: RendererElement): Node | null;
 export declare const Teleport: {
   __isTeleport: true;
   new (): {
@@ -1209,8 +1168,6 @@ export declare const Teleport: {
     };
   };
 };
-//#endregion
-//#region temp/packages/runtime-core/src/helpers/resolveAssets.d.ts
 /**
  * @private
  */
@@ -1224,8 +1181,6 @@ export declare function resolveDynamicComponent(component: unknown, instance?: G
  * @private
  */
 export declare function resolveDirective(name: string): Directive | undefined;
-//#endregion
-//#region temp/packages/runtime-core/src/vnode.d.ts
 export declare const Fragment: {
   __isFragment: true;
   new (): {
@@ -1376,8 +1331,6 @@ export declare function createStaticVNode(content: string, numberOfNodes: number
  */
 export declare function createCommentVNode(text?: string, asBlock?: boolean): VNode;
 export declare function mergeProps(...args: (Data & VNodeProps)[]): Data;
-//#endregion
-//#region temp/packages/runtime-core/src/componentCurrentInstance.d.ts
 /**
  * fixed by uts 移除 internal 注解
  */
@@ -1388,8 +1341,6 @@ export declare const getCurrentGenericInstance: () => GenericComponentInstance |
  */
 export declare const getCurrentInstance: () => ComponentInternalInstance | null;
 export declare let isInSSRComponentSetup: boolean;
-//#endregion
-//#region temp/packages/runtime-core/src/component.d.ts
 type Data = Record<string, unknown>;
 /**
  * For extending allowed non-declared attrs on components in TSX
@@ -1600,8 +1551,6 @@ export interface ComponentInternalInstance extends GenericComponentInstance {
 export declare function registerRuntimeCompiler(_compile: any): void;
 export declare const isRuntimeOnly: () => boolean;
 export interface ComponentCustomElementInterface {}
-//#endregion
-//#region temp/packages/runtime-core/src/apiWatch.d.ts
 type MaybeUndefined<T, I> = I extends true ? T | undefined : T;
 type MapSources<T, Immediate> = { [K in keyof T]: T[K] extends WatchSource$1<infer V> ? MaybeUndefined<V, Immediate> : T[K] extends object ? MaybeUndefined<T[K], Immediate> : never; };
 export interface WatchEffectOptions extends DebuggerOptions$1 {
@@ -1620,8 +1569,6 @@ export declare function watch<T, Immediate extends Readonly<boolean> = false>(so
 export declare function watch<T extends Readonly<MultiWatchSources>, Immediate extends Readonly<boolean> = false>(sources: readonly [...T] | T, cb: [T] extends [ReactiveMarker] ? WatchCallback$1<T, MaybeUndefined<T, Immediate>> : WatchCallback$1<MapSources<T, false>, MapSources<T, Immediate>>, options?: WatchOptions<Immediate>): WatchHandle$1;
 export declare function watch<T extends MultiWatchSources, Immediate extends Readonly<boolean> = false>(sources: [...T], cb: WatchCallback$1<MapSources<T, false>, MapSources<T, Immediate>>, options?: WatchOptions<Immediate>): WatchHandle$1;
 export declare function watch<T extends object, Immediate extends Readonly<boolean> = false>(source: T, cb: WatchCallback$1<T, MaybeUndefined<T, Immediate>>, options?: WatchOptions<Immediate>): WatchHandle$1;
-//#endregion
-//#region temp/packages/runtime-core/src/hydrationStrategies.d.ts
 /**
  * A lazy hydration strategy for async components.
  * @param hydrate - call this to perform the actual hydration.
@@ -1633,8 +1580,6 @@ export declare function watch<T extends object, Immediate extends Readonly<boole
  */
 export type HydrationStrategy = (hydrate: () => void, forEachElement: (cb: (el: Element) => any) => void) => (() => void) | void;
 export type HydrationStrategyFactory<Options> = (options?: Options) => HydrationStrategy;
-//#endregion
-//#region temp/packages/runtime-core/src/apiAsyncComponent.d.ts
 type AsyncComponentResolveResult<T = Component> = T | {
   default: T;
 };
@@ -1652,22 +1597,14 @@ export interface AsyncComponentOptions<T = any, C = any> {
 export declare function defineAsyncComponent<T extends Component = {
   new (): ComponentPublicInstance;
 }>(source: AsyncComponentLoader<T> | AsyncComponentOptions<T, Component>): T;
-//#endregion
-//#region temp/packages/runtime-core/src/helpers/useModel.d.ts
 export declare function useModel<M extends PropertyKey, T extends Record<string, any>, K extends keyof T, G = T[K], S = T[K]>(props: T, name: K, options?: DefineModelOptions<T[K], G, S>): ModelRef<T[K], M, G, S>;
 export declare function useModel<R>(props: any, name: string, options?: {
   get?: () => R;
   set?: (v: R) => void;
 }): ModelRef<R, string>;
-//#endregion
-//#region temp/packages/runtime-core/src/helpers/useTemplateRef.d.ts
 export type TemplateRef<T = unknown> = Readonly<ShallowRef$1<T | null>>;
 export declare function useTemplateRef<T = unknown, Keys extends string = string>(key: Keys): Readonly<ShallowRef$1<T | null>>;
-//#endregion
-//#region temp/packages/runtime-core/src/helpers/useId.d.ts
 export declare function useId(): string;
-//#endregion
-//#region temp/packages/runtime-core/src/helpers/useInstanceInfo.d.ts
 export interface ComponentInstanceInfo {
   readonly uid: number;
   readonly type: ConcreteComponent;
@@ -1694,8 +1631,6 @@ export interface ComponentInstanceInfo {
  * when there is no current instance.
  */
 export declare function useInstanceInfo(): ComponentInstanceInfo | null;
-//#endregion
-//#region temp/packages/runtime-core/src/h.d.ts
 type RawProps = VNodeProps & {
   __v_isVNode?: never;
   [Symbol.iterator]?: never;
@@ -1730,15 +1665,9 @@ export declare function h(type: DefineComponent, children?: RawChildren): VNode;
 export declare function h<P>(type: DefineComponent<P>, props?: (RawProps & P) | ({} extends P ? null : never), children?: RawChildren | RawSlots): VNode;
 export declare function h(type: string | Component, children?: RawChildren): VNode;
 export declare function h<P>(type: string | Component<P>, props?: (RawProps & P) | ({} extends P ? null : never), children?: RawChildren | RawSlots): VNode;
-//#endregion
-//#region temp/packages/runtime-core/src/helpers/useSsrContext.d.ts
 export declare const ssrContextKey: unique symbol;
 export declare const useSSRContext: <T = Record<string, any>>() => T | undefined;
-//#endregion
-//#region temp/packages/runtime-core/src/warning.d.ts
 declare function warn$1(msg: string, ...args: any[]): void;
-//#endregion
-//#region temp/packages/runtime-core/src/errorHandling.d.ts
 export declare enum ErrorCodes {
   SETUP_FUNCTION = 0,
   RENDER_FUNCTION = 1,
@@ -1760,11 +1689,7 @@ export declare function callWithErrorHandling(fn: Function, instance: GenericCom
 export declare function callWithAsyncErrorHandling(fn: Function | Function[], instance: GenericComponentInstance | null, type: ErrorTypes, args?: unknown[]): any;
 export declare function handleError(err: unknown, instance: GenericComponentInstance | null | undefined, type: ErrorTypes, throwInDev?: boolean, isAsyncError?: boolean): void;
 export declare function logError(err: unknown, type: ErrorTypes, instance: GenericComponentInstance | null | undefined, throwInDev?: boolean, throwInProd?: boolean): void;
-//#endregion
-//#region temp/packages/runtime-core/src/customFormatter.d.ts
 export declare function initCustomFormatter(): void;
-//#endregion
-//#region temp/packages/runtime-core/src/devtools.d.ts
 interface AppRecord {
   id: number;
   app: App;
@@ -1785,8 +1710,6 @@ interface DevtoolsHook {
   cleanupBuffer?: (matchArg: unknown) => boolean;
 }
 declare function setDevtoolsHook$1(hook: DevtoolsHook, target: any): void;
-//#endregion
-//#region temp/packages/runtime-core/src/hmr.d.ts
 type HMRComponent = ComponentOptions | ClassComponent;
 export interface HMRRuntime {
   createRecord: typeof createRecord;
@@ -1796,8 +1719,6 @@ export interface HMRRuntime {
 declare function createRecord(id: string, initialDef: HMRComponent): boolean;
 declare function rerender(id: string, newRender?: Function): void;
 declare function reload(id: string, newComp: HMRComponent): void;
-//#endregion
-//#region temp/packages/runtime-core/src/componentRenderContext.d.ts
 /**
  * Set scope id when creating hoisted vnodes.
  * @private compiler helper
@@ -1819,8 +1740,6 @@ export declare const withScopeId: (_id: string) => typeof withCtx;
  * @private compiler helper
  */
 export declare function withCtx(fn: Function, ctx?: ComponentInternalInstance | null, isNonScopedSlot?: boolean): Function;
-//#endregion
-//#region temp/packages/runtime-core/src/helpers/renderList.d.ts
 /**
  * v-for string
  * @private
@@ -1842,22 +1761,16 @@ export declare function renderList<T>(source: Iterable<T>, renderItem: (value: T
  * v-for object
  */
 export declare function renderList<T>(source: T, renderItem: <K extends keyof T>(value: T[K], key: string, index: number) => VNodeChild): VNodeChild[];
-//#endregion
-//#region temp/packages/runtime-core/src/helpers/toHandlers.d.ts
 /**
  * For prefixing keys in v-on="obj" with "on"
  * @private
  */
 export declare function toHandlers(obj: Record<string, any>, preserveCaseIfNecessary?: boolean): Record<string, any>;
-//#endregion
-//#region temp/packages/runtime-core/src/helpers/renderSlot.d.ts
 /**
  * Compiler runtime helper for rendering `<slot/>`
  * @private
  */
 export declare function renderSlot(slots: Slots, name: string, props?: Data | null, fallback?: () => VNodeArrayChildren, noSlotted?: boolean, branchKey?: PropertyKey): VNode;
-//#endregion
-//#region temp/packages/runtime-core/src/helpers/createSlots.d.ts
 type SSRSlot = (...args: any[]) => VNode[] | undefined;
 interface CompiledSlotDescriptor {
   name: string;
@@ -1869,20 +1782,14 @@ interface CompiledSlotDescriptor {
  * @private
  */
 export declare function createSlots(slots: Record<string, SSRSlot>, dynamicSlots: (CompiledSlotDescriptor | CompiledSlotDescriptor[] | undefined)[]): Record<string, SSRSlot>;
-//#endregion
-//#region temp/packages/runtime-core/src/helpers/withMemo.d.ts
 export declare function withMemo(memo: any[], render: () => VNode<any, any>, cache: any[], index: number): VNode<any, any>;
 export declare function isMemoSame(cached: VNode, memo: any[]): boolean;
-//#endregion
-//#region temp/packages/runtime-core/src/vaporInteropState.d.ts
 /**
  * Set by `vaporInteropPlugin`. Stays false in apps that never import the
  * plugin, so bundlers drop the vapor-in-vdom branches of the renderer.
  */
 export declare let isVaporInteropEnabled: boolean;
 export declare function setVaporInteropEnabled(): void;
-//#endregion
-//#region temp/packages/runtime-core/src/compat/globalConfig.d.ts
 export type LegacyConfig = {
   /**
    * @deprecated `config.silent` option has been removed
@@ -1909,8 +1816,6 @@ export type LegacyConfig = {
    */
   productionTip?: boolean;
 };
-//#endregion
-//#region temp/packages/runtime-core/src/compat/instance.d.ts
 type LegacyPublicInstance = ComponentPublicInstance & LegacyPublicProperties;
 interface LegacyPublicProperties {
   $set<T extends Record<keyof any, any>, K extends keyof T>(target: T, key: K, value: T[K]): void;
@@ -1924,8 +1829,6 @@ interface LegacyPublicProperties {
   $children: LegacyPublicProperties[];
   $listeners: Record<string, Function | Function[]>;
 }
-//#endregion
-//#region temp/packages/runtime-core/src/compat/global.d.ts
 /**
  * @deprecated the default `Vue` export has been removed in Vue 3. The type for
  * the default export is provided only for migration purposes. Please use
@@ -1966,8 +1869,6 @@ export type CompatVue = Pick<App, "version" | "component" | "directive"> & {
    */
   filter(name: string, arg?: any): null;
 };
-//#endregion
-//#region temp/packages/runtime-core/src/index.d.ts
 export declare const version: string;
 export declare const warn: typeof warn$1;
 export declare const devtools: DevtoolsHook;
@@ -2000,8 +1901,7 @@ export declare const vShow: ObjectDirective;
 export declare function defineMixin<Props = {}, RawBindings = {}, D = {}, C extends ComputedOptions = {}, M extends MethodOptions = {}, Mixin extends ComponentOptionsMixin = ComponentOptionsMixin, Extends extends ComponentOptionsMixin = ComponentOptionsMixin, E extends EmitsOptions = {}, EE extends string = string, S extends SlotsType = {}, I extends ComponentInjectOptions = {}, II extends string = string>(options: ComponentOptionsWithoutProps<Props, RawBindings, D, C, M, Mixin, Extends, E, EE, I, II, S>): ComponentOptions<Props, RawBindings, D, C, M, any, any, E, string, {}, {}, string, S>;
 export declare function defineMixin<PropNames extends string, RawBindings, D, C extends ComputedOptions = {}, M extends MethodOptions = {}, Mixin extends ComponentOptionsMixin = ComponentOptionsMixin, Extends extends ComponentOptionsMixin = ComponentOptionsMixin, E extends EmitsOptions = {}, EE extends string = string, S extends SlotsType = {}, I extends ComponentInjectOptions = {}, II extends string = string, Props = Readonly<{ [key in PropNames]?: any; }>>(options: ComponentOptionsWithArrayProps<PropNames, RawBindings, D, C, M, Mixin, Extends, E, EE, I, II, S>): ComponentOptions<Props, RawBindings, D, C, M, any, any, E, string, {}, {}, string, S>;
 export declare function defineMixin<PropsOptions extends Readonly<ComponentPropsOptions>, RawBindings, D, C extends ComputedOptions = {}, M extends MethodOptions = {}, Mixin extends ComponentOptionsMixin = ComponentOptionsMixin, Extends extends ComponentOptionsMixin = ComponentOptionsMixin, E extends EmitsOptions = {}, EE extends string = string, S extends SlotsType = {}, I extends ComponentInjectOptions = {}, II extends string = string, Props = ResolveProps<PropsOptions, EmitsOptions>>(options: ComponentOptionsWithObjectProps<PropsOptions, RawBindings, D, C, M, Mixin, Extends, E, EE, I, II, S>): ComponentOptions<Props, RawBindings, D, C, M, any, any, E, string, {}, {}, string, S>;
-//#endregion
-export { Comment$1 as Comment, type ComputedGetter, type ComputedRef, type ComputedSetter, type CustomRefFactory, type DebuggerEvent, type DebuggerEventExtraInfo, type DebuggerOptions, type DeepReadonly, type EffectScheduler, EffectScope, type MaybeRef, type MaybeRefOrGetter, type ObjectDirective$1 as ObjectDirective, type Raw, type Reactive, ReactiveEffect, type ReactiveEffectOptions, type ReactiveEffectRunner, type ReactiveFlags, type Ref, type ShallowReactive, type ShallowRef, type ShallowUnwrapRef, type ToRef, type ToRefs, TrackOpTypes, TriggerOpTypes, type UnwrapNestedRefs, type UnwrapRef, type WatchCallback, type WatchEffect, type WatchHandle, type WatchEffectOptions as WatchOptionsBase, type WatchSource, type WatchStopHandle, type WritableComputedOptions, type WritableComputedRef, camelize, capitalize, createBaseVNode as createElementVNode, customRef, effect, effectScope, getCurrentScope, getCurrentWatcher, isProxy, isReactive, isReadonly, isRef, isShallow, markRaw, normalizeClass, normalizeProps, normalizeStyle, onScopeDispose, onWatcherCleanup, proxyRefs, reactive, readonly, ref$1 as ref, shallowReactive, shallowReadonly, shallowRef, stop, toDisplayString, toHandlerKey, toRaw, toRef, toRefs, toValue, triggerRef, unref };
+export { Comment$1 as Comment, type ComputedGetter, type ComputedRef, type ComputedSetter, type CustomRefFactory, type DebuggerEvent, type DebuggerEventExtraInfo, type DebuggerOptions, type DeepReadonly, type EffectScheduler, EffectScope, type MaybeRef, type MaybeRefOrGetter, type OnCleanup, type Raw, type Reactive, ReactiveEffect, type ReactiveEffectOptions, type ReactiveEffectRunner, type ReactiveFlags, type Ref, type ShallowReactive, type ShallowRef, type ShallowUnwrapRef, type ToRef, type ToRefs, TrackOpTypes, TriggerOpTypes, type UnwrapNestedRefs, type UnwrapRef, type WatchCallback, type WatchEffect, type WatchHandle, type WatchEffectOptions as WatchOptionsBase, type WatchSource, type WatchStopHandle, type WritableComputedOptions, type WritableComputedRef, camelize, capitalize, createBaseVNode as createElementVNode, customRef, effect, effectScope, getCurrentScope, getCurrentWatcher, isProxy, isReactive, isReadonly, isRef, isShallow, markRaw, normalizeClass, normalizeProps, normalizeStyle, onScopeDispose, onWatcherCleanup, proxyRefs, reactive, readonly, ref, shallowReactive, shallowReadonly, shallowRef, stop, toDisplayString, toHandlerKey, toRaw, toRef, toRefs, toValue, triggerRef, unref };
 // Note: this file is auto concatenated to the end of the bundled d.ts during
 // build.
 

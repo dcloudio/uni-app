@@ -1,5 +1,5 @@
 /**
-  * @vue/compiler-vapor v3.6.0-rc.17
+  * @vue/compiler-vapor v3.6.0-rc.18
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -12,7 +12,7 @@ let _vue_shared = require("@vue/shared");
 let source_map_js = require("source-map-js");
 let _babel_parser = require("@babel/parser");
 let estree_walker = require("estree-walker");
-//#region packages/compiler-vapor/src/ir/component.ts
+// packages/compiler-vapor/src/ir/component.ts
 const IRDynamicPropsKind = {
 	"EXPRESSION": 0,
 	"0": "EXPRESSION",
@@ -31,8 +31,7 @@ const IRSlotType = {
 	"EXPRESSION": 4,
 	"4": "EXPRESSION"
 };
-//#endregion
-//#region packages/compiler-vapor/src/ir/index.ts
+// packages/compiler-vapor/src/ir/index.ts
 const IRNodeTypes = {
 	"ROOT": 0,
 	"0": "ROOT",
@@ -130,8 +129,7 @@ function isBlockOperation(op) {
 	const type = op.type;
 	return type === 12 || type === 13 || type === 15 || type === 17 || type === 16;
 }
-//#endregion
-//#region packages/compiler-vapor/src/transforms/utils.ts
+// packages/compiler-vapor/src/transforms/utils.ts
 const newDynamic = () => ({
 	flags: 1,
 	children: []
@@ -189,11 +187,10 @@ function wrapTemplate(node, dirs) {
 const EMPTY_EXPRESSION = (0, _vue_compiler_dom.createSimpleExpression)("", true);
 const TEXT_PLACEHOLDER = "__vapor_dom2_text_placeholder__";
 const TEXT_NODE_PLACEHOLDER = "__vapor_dom2_text_node_placeholder__";
-//#endregion
-//#region packages/compiler-vapor/src/utils.ts
+// packages/compiler-vapor/src/utils.ts
 const findProp$1 = _vue_compiler_dom.findProp;
 /** find directive */
-const findDir$6 = _vue_compiler_dom.findDir;
+const findDir$7 = _vue_compiler_dom.findDir;
 function propToExpression(prop) {
 	return prop.type === 6 ? prop.value ? (0, _vue_compiler_dom.createSimpleExpression)(prop.value.content, true, prop.value.loc) : EMPTY_EXPRESSION : prop.exp;
 }
@@ -288,7 +285,7 @@ function getBlockShape(block) {
 	const { node } = block;
 	if (node.type !== 1) return 1;
 	const child = node.children.length === 1 ? node.children[0] : void 0;
-	return child && child.type === 1 && !findDir$6(child, "if") ? 1 : 2;
+	return child && child.type === 1 && !findDir$7(child, "if") ? 1 : 2;
 }
 /** the number of `v-if` / `v-else-if` nodes in the chain starting at `head` */
 function getIfChainLength(head) {
@@ -312,8 +309,7 @@ function isVModelOperation(oper) {
 function isVModelListener(oper, modelElements) {
 	return (oper.type === 7 || oper.type === 8 || oper.type === 4 && oper.listeners || oper.type === 3 && !oper.prop.modifier && (0, _vue_shared.isOn)(oper.prop.key.content)) && modelElements.has(oper.element);
 }
-//#endregion
-//#region packages/compiler-vapor/src/transform.ts
+// packages/compiler-vapor/src/transform.ts
 const idWithTrailingDigitsRE = /^([A-Za-z_$][\w$]*?)(\d+)$/;
 function collectReservedNames(bindingMetadata) {
 	const names = new Set(bindingMetadata ? Object.keys(bindingMetadata) : []);
@@ -755,8 +751,7 @@ function getNextId(map, n) {
 function isComponentNode(node) {
 	return node.type === 1 && node.tagType === 1;
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/utils.ts
+// packages/compiler-vapor/src/generators/utils.ts
 /**
 * Run a helper call inside the once ambient: a helper that creates its own
 * effects at a v-once site has them run once like compiled ones do.
@@ -936,15 +931,13 @@ function codeFragmentToString(code, context) {
 function genFlags(flags, names) {
 	return `${flags} /* ${names.join(", ")} */`;
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/dom.ts
+// packages/compiler-vapor/src/generators/dom.ts
 function genInsertNode({ parent, elements, anchor }, { helper }) {
 	let element = elements.map((el) => `n${el}`).join(", ");
 	if (elements.length > 1) element = `[${element}]`;
 	return [NEWLINE, genCall(helper("insert"), element, `n${parent}`, anchor === void 0 ? void 0 : `n${anchor}`)];
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/expression.ts
+// packages/compiler-vapor/src/generators/expression.ts
 function genExpression(node, context, assignment, asParams = false) {
 	node = context.getExpressionReplacement(node);
 	const { content, ast, isStatic, loc } = node;
@@ -1059,7 +1052,7 @@ function genIdentifier(raw, context, loc, assignment, id, parent, parentStack, s
 	}
 	let prefix;
 	let type = bindingMetadata && bindingMetadata[raw];
-	if (inline && !type && raw[0] !== "$" && (0, _vue_compiler_dom.isSimpleIdentifier)(raw) && canPrefix(raw)) type = "props";
+	if (inline && !type && raw[0] !== "$" && canPrefix(raw)) type = "props";
 	const isDestructureAssignment = parent && (0, _vue_compiler_dom.isInDestructureAssignment)(parent, parentStack || []);
 	const isAssignmentLVal = parent && parent.type === "AssignmentExpression" && parent.left === id;
 	const isUpdateArg = parent && parent.type === "UpdateExpression" && parent.argument === id;
@@ -1143,12 +1136,12 @@ function canPrefix(name) {
 }
 function processExpressions(context, expressions, shouldDeclare) {
 	const expressionReplacements = /* @__PURE__ */ new Map();
-	const { seenVariable, variableToExpMap, expressionRecords, seenIdentifier, updatedVariable, eagerVariable } = analyzeExpressions(expressions);
-	const reservedNames = new Set(seenIdentifier);
+	const { seenVariable, variableToExpMap, expressionRecords, seenIdentifier, localNames, updatedVariable, eagerVariable } = analyzeExpressions(expressions);
+	const reservedNames = /* @__PURE__ */ new Set([...seenIdentifier, ...localNames]);
 	const varDeclarations = processRepeatedVariables(context, seenVariable, variableToExpMap, expressionRecords, seenIdentifier, updatedVariable, eagerVariable, reservedNames, expressionReplacements);
 	const expDeclarations = processRepeatedExpressions(context, expressions, varDeclarations, updatedVariable, expressionRecords, reservedNames, expressionReplacements);
 	return {
-		...genDeclarations([...varDeclarations, ...expDeclarations], context, shouldDeclare),
+		...genDeclarations([...varDeclarations, ...expDeclarations], context, shouldDeclare, localNames),
 		expressionReplacements
 	};
 }
@@ -1157,6 +1150,7 @@ function analyzeExpressions(expressions) {
 	const variableToExpMap = /* @__PURE__ */ new Map();
 	const expressionRecords = /* @__PURE__ */ new Map();
 	const seenIdentifier = /* @__PURE__ */ new Set();
+	const localNames = /* @__PURE__ */ new Set();
 	const updatedVariable = /* @__PURE__ */ new Set();
 	const eagerVariable = /* @__PURE__ */ new Set();
 	const getRecord = (exp) => {
@@ -1181,17 +1175,32 @@ function analyzeExpressions(expressions) {
 			continue;
 		}
 		const seenParents = /* @__PURE__ */ new Set();
-		(0, _vue_compiler_dom.walkIdentifiers)(exp.ast, (currentNode, parent, parentStack) => {
+		const seenIds = /* @__PURE__ */ new Set();
+		const knownIds = Object.create(null);
+		(0, _vue_compiler_dom.walkIdentifiers)(exp.ast, (currentNode, parent, parentStack, isReference, isLocal) => {
+			if (isLocal || parent && (parent.type === "FunctionExpression" || parent.type === "ClassExpression") && parent.id === currentNode) {
+				localNames.add(currentNode.name);
+				return;
+			}
+			if (!isReference) return;
 			if (parent && isMemberExpression$3(parent) && !seenParents.has(parent)) {
 				var _parentStack$index;
 				seenParents.add(parent);
 				let hasGlobalIdentifier = false;
+				let hasLocalIdentifier = false;
 				const memberExp = extractMemberExpression(parent, (id) => {
-					registerVariable(id.name, exp, true, {
-						start: id.start,
-						end: id.end
-					});
+					if (knownIds[id.name] || id.name === "arguments") {
+						hasLocalIdentifier = true;
+						return;
+					}
 					if ((0, _vue_shared.isGloballyAllowed)(id.name)) hasGlobalIdentifier = true;
+					if (!seenIds.has(id)) {
+						seenIds.add(id);
+						registerVariable(id.name, exp, true, {
+							start: id.start,
+							end: id.end
+						});
+					}
 				});
 				if (memberExp === void 0) return;
 				const parentOfMemberExp = parentStack[parentStack.length - 2];
@@ -1201,20 +1210,24 @@ function analyzeExpressions(expressions) {
 				while (((_parentStack$index = parentStack[index]) === null || _parentStack$index === void 0 ? void 0 : _parentStack$index.type) === "TSNonNullExpression") chainChild = parentStack[index--];
 				const chainParent = parentStack[index];
 				if (chainParent && chainParent.type === "OptionalMemberExpression" && !chainParent.optional && chainParent.object === chainChild) return;
-				if (hasGlobalIdentifier) return;
+				if (hasGlobalIdentifier || hasLocalIdentifier) return;
 				registerVariable(memberExp, exp, false, {
 					start: parent.start,
 					end: parent.end
 				}, parentStack);
-			} else if (!parentStack.some(isMemberExpression$3)) registerVariable(currentNode.name, exp, true, {
-				start: currentNode.start,
-				end: currentNode.end
-			}, parentStack);
-		});
+			} else if (!seenIds.has(currentNode)) {
+				seenIds.add(currentNode);
+				registerVariable(currentNode.name, exp, true, {
+					start: currentNode.start,
+					end: currentNode.end
+				}, parentStack);
+			}
+		}, true, [], knownIds);
 	}
 	return {
 		seenVariable,
 		seenIdentifier,
+		localNames,
 		variableToExpMap,
 		expressionRecords,
 		updatedVariable,
@@ -1466,20 +1479,23 @@ function applyContentReplacements(content, replacements) {
 	}
 	return result + content.slice(offset);
 }
-function genDeclarations(declarations, context, shouldDeclare) {
+function genDeclarations(declarations, context, shouldDeclare, localNames) {
 	const [frag, push] = buildCodeFragment();
 	const ids = Object.create(null);
-	const varNames = /* @__PURE__ */ new Set();
+	const varNames = [];
+	const scopeNames = new Set(localNames);
 	declarations.forEach(({ name, isIdentifier, value }) => {
 		if (isIdentifier) {
-			const varName = ids[name] = context.getUniqueLocalName(`_${name}`, varNames);
+			const varName = ids[name] = context.getUniqueLocalName(`_${name}`, scopeNames);
+			varNames.push(varName);
 			if (shouldDeclare) push(`const `);
 			push(`${varName} = `, genExpression(value, context), NEWLINE);
 		}
 	});
 	declarations.forEach(({ name, isIdentifier, value }) => {
 		if (!isIdentifier) {
-			const varName = context.getUniqueLocalName(`_${name}`, varNames);
+			const varName = context.getUniqueLocalName(`_${name}`, scopeNames);
+			varNames.push(varName);
 			if (shouldDeclare) push(`const `);
 			push(`${varName} = `, context.withId(() => genExpression(value, context), ids), NEWLINE);
 			ids[name] = varName;
@@ -1488,7 +1504,7 @@ function genDeclarations(declarations, context, shouldDeclare) {
 	return {
 		ids,
 		frag,
-		varNames: [...varNames]
+		varNames
 	};
 }
 function parseExp(context, content, loc) {
@@ -1561,8 +1577,7 @@ const isCallExpression = (node) => {
 const isMemberExpression$3 = (node) => {
 	return node.type === "MemberExpression" || node.type === "OptionalMemberExpression" || node.type === "TSNonNullExpression";
 };
-//#endregion
-//#region packages/compiler-vapor/src/generators/event.ts
+// packages/compiler-vapor/src/generators/event.ts
 function genSetEvent(oper, context) {
 	const { helper } = context;
 	const { element, key, keyOverride, value, modifiers, delegate, effect } = oper;
@@ -1702,8 +1717,7 @@ function isConstantBinding(value, context) {
 		if (context.options.bindingMetadata[value.content] === "setup-const") return true;
 	}
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/for.ts
+// packages/compiler-vapor/src/generators/for.ts
 function genFor(oper, context) {
 	const { helper } = context;
 	const { source, value, key, index, render, keyProp, once, id, component, onlyChild, slotRoot, wrappedRows } = oper;
@@ -1932,7 +1946,7 @@ function matchPatterns(render, keyProp, idMap, context) {
 	const selectorPatterns = [];
 	const keyOnlyBindingPatterns = [];
 	let skippedEffectIndexes;
-	if (keyProp === void 0 || render.effect.some(isSelectValueEffect)) return {
+	if (keyProp === void 0 || keyProp.isStatic || render.effect.some(isSelectValueEffect)) return {
 		keyOnlyBindingPatterns,
 		selectorPatterns,
 		skippedEffectIndexes
@@ -1949,7 +1963,7 @@ function matchPatterns(render, keyProp, idMap, context) {
 		const effect = render.effect[index];
 		if (effect.once || effect.operations.some((operation) => {
 			var _lastOrderedProp$get;
-			return isVModelListener(operation, modelElements) || operation.type === 3 && index < ((_lastOrderedProp$get = lastOrderedProp.get(operation.element)) !== null && _lastOrderedProp$get !== void 0 ? _lastOrderedProp$get : -1);
+			return operation.type === 7 || isVModelListener(operation, modelElements) || operation.type === 3 && index < ((_lastOrderedProp$get = lastOrderedProp.get(operation.element)) !== null && _lastOrderedProp$get !== void 0 ? _lastOrderedProp$get : -1);
 		})) continue;
 		const selector = matchSelectorPattern(effect, keyProp.content, idMap, context);
 		if (selector) {
@@ -2038,15 +2052,13 @@ function isKeyOnlyBinding(expr, key, source) {
 	} });
 	return only;
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/html.ts
+// packages/compiler-vapor/src/generators/html.ts
 function genSetHtml(oper, context) {
 	const { helper } = context;
 	const { value, element } = oper;
 	return [NEWLINE, genCall(helper("setHtml"), `n${element}`, genExpression(value, context))];
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/if.ts
+// packages/compiler-vapor/src/generators/if.ts
 function genIf(oper, context, isNested = false) {
 	if (!isNested && isLongIfChain(oper)) return genIfChain(oper, context);
 	const { helper } = context;
@@ -2148,8 +2160,7 @@ function genIfChainFlags(once, slotRoot, index) {
 	}
 	return genFlags(flags, names);
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/prop.ts
+// packages/compiler-vapor/src/generators/prop.ts
 const helpers = {
 	setElementText: { name: "setElementText" },
 	setHtml: { name: "setHtml" },
@@ -2454,8 +2465,7 @@ function getSpecialHelper(keyName, tagName, isSVG) {
 	else if (keyName === "innerHTML") return helpers.setHtml;
 	else if (keyName === "textContent") return helpers.setElementText;
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/templateRef.ts
+// packages/compiler-vapor/src/generators/templateRef.ts
 const setTemplateRefIdent = `_setTemplateRef`;
 function genSetTemplateRef(oper, context) {
 	const [refValue, refKey] = genRefValue(oper.value, context);
@@ -2477,8 +2487,7 @@ function genRefValue(value, context) {
 	}
 	return [genExpression(value, context)];
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/text.ts
+// packages/compiler-vapor/src/generators/text.ts
 function genSetText(oper, context) {
 	const { helper } = context;
 	const { element, values, generated } = oper;
@@ -2496,13 +2505,11 @@ function combineValues(values, context) {
 function genGetTextChild(oper, context) {
 	return [NEWLINE, `const x${oper.parent} = ${context.helper("txt")}(n${oper.parent})`];
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/modifier.ts
+// packages/compiler-vapor/src/generators/modifier.ts
 function genDirectiveModifiers(modifiers) {
 	return modifiers.map((value) => `${(0, _vue_compiler_dom.isSimpleIdentifier)(value) ? value : JSON.stringify(value)}: true`).join(", ");
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/vModel.ts
+// packages/compiler-vapor/src/generators/vModel.ts
 const helperMap = {
 	text: "applyTextModel",
 	radio: "applyRadioModel",
@@ -2525,8 +2532,7 @@ function genModelHandler(exp, context) {
 		")"
 	];
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/component.ts
+// packages/compiler-vapor/src/generators/component.ts
 function genStaticModifierPropKey(name) {
 	const key = (0, _vue_shared.getModifierPropName)(name);
 	return [(0, _vue_compiler_dom.isSimpleIdentifier)(key) ? key : JSON.stringify(key)];
@@ -2590,6 +2596,16 @@ function genCreateComponent(operation, context) {
 			if (builtInTag) {
 				helper(builtInTag);
 				return `_${builtInTag}`;
+			}
+			const dotIndex = tag.indexOf(".");
+			if (dotIndex > 0) {
+				const ns = tag.slice(0, dotIndex);
+				const { identifiers } = context;
+				const scoped = identifiers[ns];
+				identifiers[ns] = [];
+				const nsExp = genExpression((0, _vue_shared.extend)((0, _vue_compiler_dom.createSimpleExpression)(ns, false), { ast: null }), context);
+				identifiers[ns] = scoped;
+				return [nsExp, tag.slice(dotIndex)];
 			}
 			return genExpression((0, _vue_shared.extend)((0, _vue_compiler_dom.createSimpleExpression)(tag, false), { ast: null }), context);
 		}
@@ -3023,8 +3039,7 @@ function hasComponentOrSlotInIf(node) {
 	}
 	return false;
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/slotOutlet.ts
+// packages/compiler-vapor/src/generators/slotOutlet.ts
 function genSlotOutlet(oper, context) {
 	const { helper } = context;
 	const { id, name, fallback, flags } = oper;
@@ -3073,18 +3088,16 @@ function genSlotFlags(flags) {
 	if (flags & 4) names.push("FORWARDED");
 	return genFlags(flags, names);
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/vShow.ts
+// packages/compiler-vapor/src/generators/vShow.ts
 function genVShow(oper, context) {
-	const { element } = oper;
+	const { element, display } = oper;
 	return genCall(context.helper("applyVShow"), `n${element}`, [
 		`() => (`,
 		genExpression(oper.dir.exp, context),
 		`)`
-	]);
+	], display && JSON.stringify(display));
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/directive.ts
+// packages/compiler-vapor/src/generators/directive.ts
 function genBuiltinDirective(oper, context) {
 	let call;
 	switch (oper.name) {
@@ -3140,8 +3153,7 @@ function genElementDirectives(opers, context) {
 		return genMulti(DELIMITERS_ARRAY.concat("void 0"), directiveVar, value, argument, modifiers);
 	}
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/key.ts
+// packages/compiler-vapor/src/generators/key.ts
 function genKey(oper, context) {
 	const { id, value, block, slotRoot } = oper;
 	const [frag, push] = buildCodeFragment();
@@ -3156,8 +3168,7 @@ function genKey(oper, context) {
 function genSetBlockKey(oper, context) {
 	return [NEWLINE, genCall(context.helper("setBlockKey"), `n${oper.element}`, genExpression(oper.value, context))];
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/operation.ts
+// packages/compiler-vapor/src/generators/operation.ts
 function genOperations(opers, context) {
 	const [frag, push] = buildCodeFragment();
 	for (const operation of opers) push(genOperationWithInsertionState(operation, context));
@@ -3290,8 +3301,7 @@ function genInsertionState(operation, context) {
 	const { parent, anchor, appendIndex } = operation;
 	return [NEWLINE, genCall(context.helper("setInsertionState"), `n${parent}`, anchor != null ? `n${anchor}` : appendIndex ? String(appendIndex) : void 0)];
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/template.ts
+// packages/compiler-vapor/src/generators/template.ts
 function genTemplates(templates, context) {
 	const result = [];
 	templates.forEach(({ content, ns, root, static: isStatic }, i) => {
@@ -3370,8 +3380,7 @@ function genAccessPath({ helper }, from, { index, adjacent }, prev, isText) {
 	}
 	return genCall(helper("nthChild"), from, String(index), textHint);
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/block.ts
+// packages/compiler-vapor/src/generators/block.ts
 function genBlock(oper, context, args = [], root) {
 	return [
 		"(",
@@ -3578,8 +3587,7 @@ function collectSingleUseAssetComponents(block, assetComponents) {
 		}
 	}
 }
-//#endregion
-//#region packages/compiler-vapor/src/generate.ts
+// packages/compiler-vapor/src/generate.ts
 const helperNameAliases = {
 	withVaporKeys: "withKeys",
 	withVaporModifiers: "withModifiers"
@@ -3633,7 +3641,7 @@ var CodegenContext = class {
 	}
 	isNameAvailable(name, reservedNames) {
 		var _this$identifiers$nam;
-		if (name === "_ctx" || name === setTemplateRefIdent) return false;
+		if (name === "_ctx" || name === "_setTemplateRef") return false;
 		if (this.bindingNames.has(name) || reservedNames.has(name)) return false;
 		if ((_this$identifiers$nam = this.identifiers[name]) === null || _this$identifiers$nam === void 0 ? void 0 : _this$identifiers$nam.length) return false;
 		return !this.helperAliases.has(name);
@@ -3778,8 +3786,7 @@ function genAssetImports({ ir }) {
 	}
 	return imports;
 }
-//#endregion
-//#region packages/compiler-vapor/src/htmlNesting.ts
+// packages/compiler-vapor/src/htmlNesting.ts
 const isPClosingTag = /*@__PURE__*/ (0, _vue_shared.makeMap)("address,article,aside,blockquote,dd,details,dialog,div,dl,dt,fieldset,figcaption,figure,footer,form,h1,h2,h3,h4,h5,h6,header,hgroup,hr,li,main,menu,nav,ol,p,pre,section,summary,table,ul");
 const isForeign = (ns) => ns !== 0;
 const isScopeBoundaryTag = /*@__PURE__*/ (0, _vue_shared.makeMap)("caption,object,select,table,td,th");
@@ -3866,8 +3873,7 @@ function closesOpenAncestor(tag, ns, parentTag, scope) {
 	}
 	return false;
 }
-//#endregion
-//#region packages/compiler-vapor/src/transforms/vBind.ts
+// packages/compiler-vapor/src/transforms/vBind.ts
 function normalizeBindShorthand(arg, context) {
 	if (arg.type !== 4 || !arg.isStatic) {
 		context.options.onError((0, _vue_compiler_dom.createCompilerError)(53, arg.loc));
@@ -3905,11 +3911,10 @@ const transformVBind = (dir, node, context) => {
 		modifier: modifiersString.includes("prop") ? "." : modifiersString.includes("attr") ? "^" : void 0
 	};
 };
-//#endregion
-//#region packages/compiler-vapor/src/transforms/transformKey.ts
+// packages/compiler-vapor/src/transforms/transformKey.ts
 const dynamicComponentKeys = /* @__PURE__ */ new WeakMap();
 const transformKey = (node, context) => {
-	if (node.type !== 1 || context.inVOnce || findDir$6(node, "for") || node.tagType === 3 && findDir$6(node, /^(if|else-if|else|slot)$/, true)) return;
+	if (node.type !== 1 || context.inVOnce || findDir$7(node, "for") || node.tagType === 3 && findDir$7(node, /^(if|else-if|else|slot)$/, true)) return;
 	if (isComponentTag(node.tag) && findProp$1(node, "is", true, true)) {
 		const prop = findProp$1(node, "key", false, true);
 		if (prop) dynamicComponentKeys.set(node, prop.type === 6 ? (0, _vue_compiler_dom.createSimpleExpression)(prop.value ? prop.value.content : "", true) : prop.exp || normalizeBindShorthand(prop.arg, context));
@@ -3939,8 +3944,7 @@ const transformKey = (node, context) => {
 		};
 	};
 };
-//#endregion
-//#region packages/compiler-vapor/src/transforms/vHtml.ts
+// packages/compiler-vapor/src/transforms/vHtml.ts
 function ignoreVHtmlChildren(node, context, clear) {
 	if (!node.children.length) return;
 	const dir = (0, _vue_compiler_dom.findDir)(node, "html");
@@ -3967,8 +3971,292 @@ const transformVHtml = (dir, node, context) => {
 		value: exp
 	});
 };
-//#endregion
-//#region packages/compiler-vapor/src/errors.ts
+// packages/compiler-vapor/src/transforms/transformComment.ts
+const ignoredComments = /* @__PURE__ */ new WeakMap();
+function ignoreComment(node, context) {
+	let ignored = ignoredComments.get(context.root);
+	if (!ignored) ignoredComments.set(context.root, ignored = /* @__PURE__ */ new WeakSet());
+	ignored.add(node);
+}
+const transformComment = (node, context) => {
+	var _ignoredComments$get;
+	if (node.type !== 3) return;
+	if ((_ignoredComments$get = ignoredComments.get(context.root)) === null || _ignoredComments$get === void 0 ? void 0 : _ignoredComments$get.has(node)) context.dynamic.flags |= 2;
+	else if (getSiblingIf(context)) {
+		context.comment.push(node);
+		context.dynamic.flags |= 2;
+	} else context.template += `<!--${node.content}-->`;
+};
+function getSiblingIf(context, reverse) {
+	const parent = context.parent;
+	if (!parent) return;
+	const siblings = parent.node.children;
+	let sibling;
+	let i = context.index;
+	while (reverse ? --i >= 0 : ++i < siblings.length) {
+		sibling = siblings[i];
+		if (!(0, _vue_compiler_dom.isCommentOrWhitespace)(sibling)) break;
+	}
+	if (sibling && sibling.type === 1 && !(sibling.tagType === 3 && sibling.props.some(_vue_compiler_dom.isVSlot)) && sibling.props.some(({ type, name }) => type === 7 && ["else-if", reverse ? "if" : "else"].includes(name))) return sibling;
+}
+// packages/compiler-vapor/src/transforms/transformText.ts
+const seen = /* @__PURE__ */ new WeakMap();
+function markNonTemplate(node, context) {
+	let seenNodes = seen.get(context.root);
+	if (!seenNodes) {
+		seenNodes = /* @__PURE__ */ new WeakSet();
+		seen.set(context.root, seenNodes);
+	}
+	seenNodes.add(node);
+}
+const transformText = (node, context) => {
+	if (!seen.has(context.root)) seen.set(context.root, /* @__PURE__ */ new WeakSet());
+	if (seen.get(context.root).has(node)) {
+		context.dynamic.flags |= 2;
+		return;
+	}
+	const isFragment = node.type === 0 || node.type === 1 && (node.tagType === 3 || node.tagType === 1);
+	if ((isFragment || node.type === 1 && node.tagType === 0) && node.children.length) {
+		let hasInterp = false;
+		let isAllTextLike = true;
+		for (const c of node.children) if (c.type === 5) hasInterp = true;
+		else if (c.type !== 2) isAllTextLike = false;
+		if (!isFragment && isAllTextLike && hasInterp) {
+			const elementContext = context;
+			if (shouldUseCreateElement(node, elementContext)) processCreateElementTextContainer(node.children, elementContext);
+			else processTextContainer(node.children, elementContext);
+		} else if (hasInterp) for (let i = 0; i < node.children.length; i++) {
+			const c = node.children[i];
+			const prev = node.children[i - 1];
+			if (c.type === 5 && prev && prev.type === 2) markNonTemplate(prev, context);
+		}
+	} else if (node.type === 5) processInterpolation(context);
+	else if (node.type === 2) {
+		var _context$parent;
+		if (!node.content.trim() && getSiblingIf(context)) {
+			context.dynamic.flags |= 2;
+			return;
+		}
+		const parent = (_context$parent = context.parent) === null || _context$parent === void 0 ? void 0 : _context$parent.node;
+		const createElementParent = parent && parent.type === 1 && shouldUseCreateElement(parent, context.parent);
+		const isRootText = !parent || parent.type === 0 || parent.type === 1 && (parent.tagType === 3 || parent.tagType === 1);
+		const isRawText = createElementParent || isRootText;
+		if (needsTextNode(parent, node.content, isRawText)) {
+			materializeLiteralTextNode((0, _vue_compiler_dom.createSimpleExpression)(node.content, true, node.loc), context);
+			return;
+		}
+		context.template += isRawText ? node.content : (0, _vue_shared.escapeHtml)(node.content);
+	}
+};
+function processInterpolation(context) {
+	const parentNode = context.parent.node;
+	const values = processTextLikeChildren(collectAdjacentText(context), context);
+	const isElementChild = parentNode.type === 1 && parentNode.tagType === 0;
+	if (values.length === 0) {
+		if (!isElementChild) context.dynamic.template = context.pushTemplate(context.options.platform ? TEXT_NODE_PLACEHOLDER : "");
+		return;
+	}
+	const literalValues = values.map((v) => getLiteralExpressionValue(v));
+	const text = literalValues.every((v) => v != null) ? literalValues.join("") : null;
+	if (text !== null && parentNode.type !== 0 && (isElementChild || text !== "")) {
+		const isRawText = !isElementChild || parentNode.type === 1 && shouldUseCreateElement(parentNode, context.parent);
+		if (needsTextNode(parentNode, text, isRawText)) {
+			materializeLiteralTextNode((0, _vue_compiler_dom.createSimpleExpression)(text, true, context.node.loc), context);
+			return;
+		}
+		context.template += isRawText ? text : (0, _vue_shared.escapeHtml)(text);
+		return;
+	}
+	const isDom2 = !!context.options.platform;
+	let isTextNode = false;
+	let isInComponentSlot = false;
+	let shouldReuseParentText = false;
+	if (isDom2) {
+		const grandNode = context.parent.parent && context.parent.parent.node;
+		function isComponent(node) {
+			return !!(node && node.type === 1 && node.tagType === 1);
+		}
+		isInComponentSlot = parentNode.type === 1 && (parentNode.tagType === 1 || (0, _vue_compiler_dom.isTemplateNode)(parentNode) && isComponent(grandNode));
+		shouldReuseParentText = !!(!isInComponentSlot && parentNode.loc.source.startsWith("<slot") && parentNode.type === 1 && parentNode.tag === "template" && grandNode && grandNode.tag === "text" && parentNode.children.every((child) => isTextLike(child)));
+		isTextNode = isInComponentSlot || shouldReuseParentText;
+	}
+	context.template += isDom2 ? isTextNode ? TEXT_NODE_PLACEHOLDER : TEXT_PLACEHOLDER : " ";
+	const id = context.reference();
+	context.dynamic.isText = isElementChild;
+	context.registerEffect(values, {
+		type: 6,
+		node: context.node,
+		element: id,
+		values
+	});
+}
+function collectAdjacentText(context) {
+	const children = context.parent.node.children;
+	const nodes = [];
+	const prev = children[context.index - 1];
+	let index = prev && prev.type === 2 ? context.index - 1 : context.index;
+	for (; index < children.length; index++) {
+		const child = children[index];
+		if (!isTextLike(child)) break;
+		nodes.push(child);
+	}
+	return nodes;
+}
+function processTextContainer(children, context) {
+	const values = processTextLikeChildren(children, context);
+	const literals = values.map((value) => getLiteralExpressionValue(value));
+	const text = literals.every((l) => l != null) ? literals.join("") : null;
+	if (text !== null && !needsTextNode(context.node, text, false)) context.childrenTemplate = [(0, _vue_shared.escapeHtml)(text)];
+	else {
+		const textValues = text !== null ? [(0, _vue_compiler_dom.createSimpleExpression)(text, true, context.node.loc)] : values;
+		context.childrenTemplate = [context.options.platform ? TEXT_PLACEHOLDER : " "];
+		context.registerOperation({
+			type: 18,
+			node: context.node,
+			parent: context.reference()
+		});
+		context.registerEffect(textValues, {
+			type: 6,
+			node: context.node,
+			element: context.reference(),
+			values: textValues,
+			generated: true
+		});
+	}
+}
+function registerSyntheticTextChild(context, template, values) {
+	const id = context.increaseId();
+	context.dynamic.children[context.node.children.length] = {
+		id,
+		flags: 6,
+		children: [],
+		template: context.pushTemplate(template)
+	};
+	context.dynamic.hasDynamicChild = true;
+	if (values && values.length) context.registerEffect(values, {
+		type: 6,
+		node: context.node,
+		element: id,
+		values
+	});
+	return id;
+}
+function processCreateElementTextContainer(children, context) {
+	registerSyntheticTextChild(context, "", processTextLikeChildren(children, context));
+}
+/**
+* Text that cannot be written into a template string and is created
+* imperatively instead: unescaped text starting with "<" (the runtime only
+* turns a template into a text node when it does not start with "<", see
+* `template()` in runtime-vapor), and text other than ascii whitespace in a
+* table part, which the parser would move in front of the table.
+*/
+function needsTextNode(parent, text, isRawText) {
+	return isRawText && text[0] === "<" || !!parent && parent.type === 1 && parent.ns === 0 && isFosterParentingTag(parent.tag) && !(0, _vue_compiler_dom.isAllWhitespace)(text);
+}
+function materializeLiteralTextNode(value, context) {
+	const id = context.reference();
+	context.dynamic.flags |= 6;
+	context.dynamic.template = context.pushTemplate("");
+	context.registerEffect([value], {
+		type: 6,
+		node: context.node,
+		element: id,
+		values: [value]
+	});
+}
+function processTextLikeChildren(nodes, context) {
+	const exps = [];
+	for (const node of nodes) {
+		let exp;
+		markNonTemplate(node, context);
+		if (node.type === 2) exp = (0, _vue_compiler_dom.createSimpleExpression)(node.content, true, node.loc);
+		else exp = node.content;
+		if (exp.content) exps.push(exp);
+	}
+	return exps;
+}
+function isTextLike(node) {
+	return node.type === 5 || node.type === 2;
+}
+// packages/compiler-vapor/src/transforms/vText.ts
+const isRawTextContainer = /*@__PURE__*/ (0, _vue_shared.makeMap)("iframe,noembed,noframes,noscript,script,style,xmp");
+function ignoreVTextChildren(node, context, clear) {
+	if (!node.children.length) return;
+	const dir = (0, _vue_compiler_dom.findDir)(node, "text", true);
+	if (!dir) return;
+	context.options.onError((0, _vue_compiler_dom.createDOMCompilerError)(57, dir.loc));
+	if (clear === "node") node.children.length = 0;
+	else context.childrenTemplate.length = 0;
+}
+const transformVText = (dir, node, context) => {
+	let { exp, loc } = dir;
+	if (!exp) {
+		context.options.onError((0, _vue_compiler_dom.createDOMCompilerError)(56, loc));
+		exp = EMPTY_EXPRESSION;
+	}
+	ignoreVTextChildren(node, context, "template");
+	if ((0, _vue_shared.isVoidTag)(context.node.tag)) return;
+	if (node.tagType === 1) return {
+		key: (0, _vue_compiler_dom.createSimpleExpression)("textContent", true),
+		value: exp,
+		toDisplayString: !isConstantVTextExpression(exp, context.options.bindingMetadata)
+	};
+	const literal = getLiteralExpressionValue(exp);
+	const useCreateElement = shouldUseCreateElement(context.node, context);
+	if (literal != null && !needsTextNode(node, literal, false)) {
+		if (useCreateElement || isRawTextContainer(node.tag)) {
+			const id = registerSyntheticTextChild(context, "", [exp]);
+			context.registerOperation({
+				type: 11,
+				node,
+				elements: [id],
+				parent: context.reference()
+			});
+		} else context.childrenTemplate = [(0, _vue_shared.escapeHtml)(literal)];
+	} else {
+		const textExp = literal != null ? (0, _vue_compiler_dom.createSimpleExpression)(literal, true, exp.loc) : exp;
+		let id;
+		if (useCreateElement) {
+			id = registerSyntheticTextChild(context, "");
+			context.registerOperation({
+				type: 11,
+				node,
+				elements: [id],
+				parent: context.reference()
+			});
+		} else {
+			context.childrenTemplate = [context.options.platform ? TEXT_PLACEHOLDER : " "];
+			context.registerOperation({
+				type: 18,
+				node,
+				parent: context.reference()
+			});
+		}
+		context.registerEffect([textExp], {
+			type: 6,
+			node,
+			element: useCreateElement ? id : context.reference(),
+			values: [textExp],
+			generated: !useCreateElement
+		});
+	}
+};
+function isConstantVTextExpression(exp, bindings) {
+	if (isConstantExpression(exp, bindings)) return true;
+	if (exp.ast === null) {
+		const type = bindings[exp.content];
+		return type === "setup-const" || type === "literal-const";
+	}
+	if (!exp.ast) return false;
+	let isConstant = true;
+	(0, _vue_compiler_dom.walkIdentifiers)(exp.ast, (id, parent, _parentStack, isReferenced) => {
+		if (parent && (0, _vue_compiler_dom.isStaticPropertyKey)(id, parent)) return;
+		if (isReferenced && (bindings[id.name] || !(0, _vue_shared.isGloballyAllowed)(id.name) && id.name !== "require") || (parent === null || parent === void 0 ? void 0 : parent.type) === "CallExpression" || (parent === null || parent === void 0 ? void 0 : parent.type) === "NewExpression" || (parent === null || parent === void 0 ? void 0 : parent.type) === "MemberExpression") isConstant = false;
+	}, true);
+	return isConstant;
+}
+// packages/compiler-vapor/src/errors.ts
 function createVaporCompilerError(code, loc) {
 	return (0, _vue_compiler_dom.createCompilerError)(code, loc, VaporErrorMessages);
 }
@@ -3991,8 +4279,7 @@ const VaporErrorMessages = {
 	[103]: "@vue:xxx per-element lifecycle events are not supported in Vapor mode and will be ignored.",
 	[104]: ``
 };
-//#endregion
-//#region packages/compiler-vapor/src/transforms/transformElement.ts
+// packages/compiler-vapor/src/transforms/transformElement.ts
 const isReservedProp = /*#__PURE__*/ (0, _vue_shared.makeMap)(",key,ref,ref_for,ref_key,");
 /**
 * `true-value` / `false-value` are only read back by `v-model` on a checkbox,
@@ -4052,7 +4339,10 @@ const transformElement = (node, context) => {
 	const getEffectOrder = () => ++effectOrder;
 	let operationIndex = context.block.operation.length;
 	const getOperationIndex = () => operationIndex++;
-	if (node.type === 1 && node.children.length) ignoreVHtmlChildren(node, context, "node");
+	if (node.type === 1 && (node.tagType === 0 || node.tagType === 1) && node.children.length) {
+		ignoreVHtmlChildren(node, context, "node");
+		ignoreVTextChildren(node, context, "node");
+	}
 	let parentSlots;
 	if (node.type === 1 && (node.tagType === 1 || shouldUseCreateElement(node, context))) {
 		parentSlots = context.slots;
@@ -4238,9 +4528,9 @@ function resolveSlotScopeReference(name, context) {
 		while (parent) {
 			const { node } = parent;
 			if (node.type === 1) {
-				const slot = findDir$6(node, "slot");
+				const slot = findDir$7(node, "slot");
 				if (slot && hasScopeBinding(reference, slot.exp)) return reference;
-				const vFor = findDir$6(node, "for");
+				const vFor = findDir$7(node, "for");
 				const aliases = vFor && vFor.forParseResult;
 				if (aliases && [
 					aliases.value,
@@ -4360,6 +4650,7 @@ function transformNativeElement(node, propsResult, staticKey, singleRoot, contex
 		const datasetProps = [];
 		const appendTemplateProp = (key, value = "") => {
 			template += ` ${key}`;
+			if (key === "style" && !singleRoot) setVShowDisplay(node, value, context);
 			if (value) {
 				const escapedValue = escapeAttrValue(value);
 				template += NEEDS_QUOTES_RE.test(value) ? `="${escapedValue}"` : `=${escapedValue}`;
@@ -4524,6 +4815,14 @@ function foldStyleValues(values) {
 	const normalized = (0, _vue_shared.normalizeStyle)(evaluatedValues.length === 1 ? evaluatedValues[0] : evaluatedValues);
 	return (0, _vue_shared.stringifyStyle)(normalized);
 }
+function setVShowDisplay(node, style, context) {
+	const vShow = findDir$7(node, "show");
+	const display = vShow && (0, _vue_shared.parseStringStyle)(style).display;
+	if (display) {
+		const oper = context.block.operation.find((oper) => oper.type === 14 && oper.dir === vShow);
+		if (oper) oper.display = display;
+	}
+}
 function isStaticStyleValue(value) {
 	if (typeof value === "string") return true;
 	if (!value || typeof value !== "object" || Array.isArray(value)) return false;
@@ -4645,7 +4944,7 @@ function buildProps(node, context, isComponent, isDynamicComponent, getEffectOrd
 	const dynamicArgs = [];
 	const dynamicExpr = [];
 	let results = [];
-	const deferListeners = !isComponent && !!findDir$6(node, "model") && props.some((prop) => prop.type === 7 && prop.name === "on" && !prop.arg) && mergesListeners(node, context) && props.every((prop) => {
+	const deferListeners = !isComponent && !!findDir$7(node, "model") && props.some((prop) => prop.type === 7 && prop.name === "on" && !prop.arg) && mergesListeners(node, context) && props.every((prop) => {
 		if (prop.type !== 7 || prop.name !== "bind") return true;
 		if (prop.arg) return prop.arg.type === 4 && prop.arg.isStatic;
 		if (!prop.exp) return false;
@@ -5015,8 +5314,7 @@ function mergePropValues(existing, incoming) {
 function shouldUseCreateElement(node, context) {
 	return context.options.isCustomElement(node.tag) || node.tagType === 0 && (node.tag === "template" || node.ns !== 0 && isForeignBreakoutTag(node.tag));
 }
-//#endregion
-//#region packages/compiler-vapor/src/transforms/transformChildren.ts
+// packages/compiler-vapor/src/transforms/transformChildren.ts
 const transformChildren = (node, context) => {
 	const isFragment = node.type === 0 || node.type === 1 && (node.tagType === 3 || node.tagType === 1);
 	if (!isFragment && node.type !== 1) return;
@@ -5131,293 +5429,11 @@ function planAccess(children) {
 		index++;
 	}
 }
-//#endregion
-//#region packages/compiler-vapor/src/transforms/vOnce.ts
+// packages/compiler-vapor/src/transforms/vOnce.ts
 const transformVOnce = (node, context) => {
 	if (node.type === 1 && (0, _vue_compiler_dom.findDir)(node, "once", true)) context.inVOnce = true;
 };
-//#endregion
-//#region packages/compiler-vapor/src/transforms/transformComment.ts
-const ignoredComments = /* @__PURE__ */ new WeakMap();
-function ignoreComment(node, context) {
-	let ignored = ignoredComments.get(context.root);
-	if (!ignored) ignoredComments.set(context.root, ignored = /* @__PURE__ */ new WeakSet());
-	ignored.add(node);
-}
-const transformComment = (node, context) => {
-	var _ignoredComments$get;
-	if (node.type !== 3) return;
-	if ((_ignoredComments$get = ignoredComments.get(context.root)) === null || _ignoredComments$get === void 0 ? void 0 : _ignoredComments$get.has(node)) context.dynamic.flags |= 2;
-	else if (getSiblingIf(context)) {
-		context.comment.push(node);
-		context.dynamic.flags |= 2;
-	} else context.template += `<!--${node.content}-->`;
-};
-function getSiblingIf(context, reverse) {
-	const parent = context.parent;
-	if (!parent) return;
-	const siblings = parent.node.children;
-	let sibling;
-	let i = context.index;
-	while (reverse ? --i >= 0 : ++i < siblings.length) {
-		sibling = siblings[i];
-		if (!(0, _vue_compiler_dom.isCommentOrWhitespace)(sibling)) break;
-	}
-	if (sibling && sibling.type === 1 && !(sibling.tagType === 3 && sibling.props.some(_vue_compiler_dom.isVSlot)) && sibling.props.some(({ type, name }) => type === 7 && ["else-if", reverse ? "if" : "else"].includes(name))) return sibling;
-}
-//#endregion
-//#region packages/compiler-vapor/src/transforms/transformText.ts
-const seen = /* @__PURE__ */ new WeakMap();
-function markNonTemplate(node, context) {
-	let seenNodes = seen.get(context.root);
-	if (!seenNodes) {
-		seenNodes = /* @__PURE__ */ new WeakSet();
-		seen.set(context.root, seenNodes);
-	}
-	seenNodes.add(node);
-}
-const transformText = (node, context) => {
-	if (!seen.has(context.root)) seen.set(context.root, /* @__PURE__ */ new WeakSet());
-	if (seen.get(context.root).has(node)) {
-		context.dynamic.flags |= 2;
-		return;
-	}
-	const isFragment = node.type === 0 || node.type === 1 && (node.tagType === 3 || node.tagType === 1);
-	if ((isFragment || node.type === 1 && node.tagType === 0) && node.children.length) {
-		let hasInterp = false;
-		let isAllTextLike = true;
-		for (const c of node.children) if (c.type === 5) hasInterp = true;
-		else if (c.type !== 2) isAllTextLike = false;
-		if (!isFragment && isAllTextLike && hasInterp) {
-			const elementContext = context;
-			if (shouldUseCreateElement(node, elementContext)) processCreateElementTextContainer(node.children, elementContext);
-			else processTextContainer(node.children, elementContext);
-		} else if (hasInterp) for (let i = 0; i < node.children.length; i++) {
-			const c = node.children[i];
-			const prev = node.children[i - 1];
-			if (c.type === 5 && prev && prev.type === 2) markNonTemplate(prev, context);
-		}
-	} else if (node.type === 5) processInterpolation(context);
-	else if (node.type === 2) {
-		var _context$parent;
-		if (!node.content.trim() && getSiblingIf(context)) {
-			context.dynamic.flags |= 2;
-			return;
-		}
-		const parent = (_context$parent = context.parent) === null || _context$parent === void 0 ? void 0 : _context$parent.node;
-		const createElementParent = parent && parent.type === 1 && shouldUseCreateElement(parent, context.parent);
-		const isRootText = !parent || parent.type === 0 || parent.type === 1 && (parent.tagType === 3 || parent.tagType === 1);
-		const isRawText = createElementParent || isRootText;
-		if (needsTextNode(parent, node.content, isRawText)) {
-			materializeLiteralTextNode((0, _vue_compiler_dom.createSimpleExpression)(node.content, true, node.loc), context);
-			return;
-		}
-		context.template += isRawText ? node.content : (0, _vue_shared.escapeHtml)(node.content);
-	}
-};
-function processInterpolation(context) {
-	const parentNode = context.parent.node;
-	const values = processTextLikeChildren(collectAdjacentText(context), context);
-	if (values.length === 0 && parentNode.type !== 0) return;
-	const literalValues = values.map((v) => getLiteralExpressionValue(v));
-	const text = literalValues.every((v) => v != null) ? literalValues.join("") : null;
-	const isElementChild = parentNode.type === 1 && parentNode.tagType === 0;
-	if (text !== null && parentNode.type !== 0 && (isElementChild || text !== "")) {
-		const isRawText = !isElementChild || parentNode.type === 1 && shouldUseCreateElement(parentNode, context.parent);
-		if (needsTextNode(parentNode, text, isRawText)) {
-			materializeLiteralTextNode((0, _vue_compiler_dom.createSimpleExpression)(text, true, context.node.loc), context);
-			return;
-		}
-		context.template += isRawText ? text : (0, _vue_shared.escapeHtml)(text);
-		return;
-	}
-	const isDom2 = !!context.options.platform;
-	let isTextNode = false;
-	let isInComponentSlot = false;
-	let shouldReuseParentText = false;
-	if (isDom2) {
-		const grandNode = context.parent.parent && context.parent.parent.node;
-		function isComponent(node) {
-			return !!(node && node.type === 1 && node.tagType === 1);
-		}
-		isInComponentSlot = parentNode.type === 1 && (parentNode.tagType === 1 || (0, _vue_compiler_dom.isTemplateNode)(parentNode) && isComponent(grandNode));
-		shouldReuseParentText = !!(!isInComponentSlot && parentNode.loc.source.startsWith("<slot") && parentNode.type === 1 && parentNode.tag === "template" && grandNode && grandNode.tag === "text" && parentNode.children.every((child) => isTextLike(child)));
-		isTextNode = isInComponentSlot || shouldReuseParentText;
-	}
-	context.template += isDom2 ? isTextNode ? TEXT_NODE_PLACEHOLDER : TEXT_PLACEHOLDER : " ";
-	const id = context.reference();
-	context.dynamic.isText = isElementChild;
-	if (values.length === 0) return;
-	context.registerEffect(values, {
-		type: 6,
-		node: context.node,
-		element: id,
-		values
-	});
-}
-function collectAdjacentText(context) {
-	const children = context.parent.node.children;
-	const nodes = [];
-	const prev = children[context.index - 1];
-	let index = prev && prev.type === 2 ? context.index - 1 : context.index;
-	for (; index < children.length; index++) {
-		const child = children[index];
-		if (!isTextLike(child)) break;
-		nodes.push(child);
-	}
-	return nodes;
-}
-function processTextContainer(children, context) {
-	const values = processTextLikeChildren(children, context);
-	const literals = values.map((value) => getLiteralExpressionValue(value));
-	if (literals.every((l) => l != null)) context.childrenTemplate = literals.map((l) => (0, _vue_shared.escapeHtml)(String(l)));
-	else {
-		context.childrenTemplate = [context.options.platform ? TEXT_PLACEHOLDER : " "];
-		context.registerOperation({
-			type: 18,
-			node: context.node,
-			parent: context.reference()
-		});
-		context.registerEffect(values, {
-			type: 6,
-			node: context.node,
-			element: context.reference(),
-			values,
-			generated: true
-		});
-	}
-}
-function registerSyntheticTextChild(context, template, values) {
-	const id = context.increaseId();
-	context.dynamic.children[context.node.children.length] = {
-		id,
-		flags: 6,
-		children: [],
-		template: context.pushTemplate(template)
-	};
-	context.dynamic.hasDynamicChild = true;
-	if (values && values.length) context.registerEffect(values, {
-		type: 6,
-		node: context.node,
-		element: id,
-		values
-	});
-	return id;
-}
-function processCreateElementTextContainer(children, context) {
-	registerSyntheticTextChild(context, "", processTextLikeChildren(children, context));
-}
-/**
-* Text that cannot be written into a template string and is created
-* imperatively instead: unescaped text starting with "<" (the runtime only
-* turns a template into a text node when it does not start with "<", see
-* `template()` in runtime-vapor), and text other than ascii whitespace in a
-* table part, which the parser would move in front of the table.
-*/
-function needsTextNode(parent, text, isRawText) {
-	return isRawText && text[0] === "<" || !!parent && parent.type === 1 && parent.ns === 0 && isFosterParentingTag(parent.tag) && !(0, _vue_compiler_dom.isAllWhitespace)(text);
-}
-function materializeLiteralTextNode(value, context) {
-	const id = context.reference();
-	context.dynamic.flags |= 6;
-	context.dynamic.template = context.pushTemplate("");
-	context.registerEffect([value], {
-		type: 6,
-		node: context.node,
-		element: id,
-		values: [value]
-	});
-}
-function processTextLikeChildren(nodes, context) {
-	const exps = [];
-	for (const node of nodes) {
-		let exp;
-		markNonTemplate(node, context);
-		if (node.type === 2) exp = (0, _vue_compiler_dom.createSimpleExpression)(node.content, true, node.loc);
-		else exp = node.content;
-		if (exp.content) exps.push(exp);
-	}
-	return exps;
-}
-function isTextLike(node) {
-	return node.type === 5 || node.type === 2;
-}
-//#endregion
-//#region packages/compiler-vapor/src/transforms/vText.ts
-const isRawTextContainer = /*@__PURE__*/ (0, _vue_shared.makeMap)("iframe,noembed,noframes,noscript,script,style,xmp");
-const transformVText = (dir, node, context) => {
-	let { exp, loc } = dir;
-	if (!exp) {
-		context.options.onError((0, _vue_compiler_dom.createDOMCompilerError)(56, loc));
-		exp = EMPTY_EXPRESSION;
-	}
-	if (node.children.length) {
-		context.options.onError((0, _vue_compiler_dom.createDOMCompilerError)(57, loc));
-		context.childrenTemplate.length = 0;
-		for (const child of node.children) markNonTemplate(child, context);
-	}
-	if ((0, _vue_shared.isVoidTag)(context.node.tag)) return;
-	const isComponent = node.tagType === 1;
-	if (isComponent) return {
-		key: (0, _vue_compiler_dom.createSimpleExpression)("textContent", true),
-		value: exp,
-		toDisplayString: !isConstantVTextExpression(exp, context.options.bindingMetadata)
-	};
-	const literal = getLiteralExpressionValue(exp);
-	const useCreateElement = shouldUseCreateElement(context.node, context);
-	if (literal != null) {
-		if (useCreateElement || isRawTextContainer(node.tag)) {
-			const id = registerSyntheticTextChild(context, "", [exp]);
-			context.registerOperation({
-				type: 11,
-				node,
-				elements: [id],
-				parent: context.reference()
-			});
-		} else context.childrenTemplate = [(0, _vue_shared.escapeHtml)(literal)];
-	} else {
-		let id;
-		if (useCreateElement) {
-			id = registerSyntheticTextChild(context, "");
-			context.registerOperation({
-				type: 11,
-				node,
-				elements: [id],
-				parent: context.reference()
-			});
-		} else {
-			context.childrenTemplate = [context.options.platform ? TEXT_PLACEHOLDER : " "];
-			if (!isComponent) context.registerOperation({
-				type: 18,
-				node,
-				parent: context.reference()
-			});
-		}
-		context.registerEffect([exp], {
-			type: 6,
-			node,
-			element: useCreateElement ? id : context.reference(),
-			values: [exp],
-			generated: !useCreateElement
-		});
-	}
-};
-function isConstantVTextExpression(exp, bindings) {
-	if (isConstantExpression(exp, bindings)) return true;
-	if (exp.ast === null) {
-		const type = bindings[exp.content];
-		return type === "setup-const" || type === "literal-const";
-	}
-	if (!exp.ast) return false;
-	let isConstant = true;
-	(0, _vue_compiler_dom.walkIdentifiers)(exp.ast, (id, parent, _parentStack, isReferenced) => {
-		if (parent && (0, _vue_compiler_dom.isStaticPropertyKey)(id, parent)) return;
-		if (isReferenced && (bindings[id.name] || !(0, _vue_shared.isGloballyAllowed)(id.name) && id.name !== "require") || (parent === null || parent === void 0 ? void 0 : parent.type) === "CallExpression" || (parent === null || parent === void 0 ? void 0 : parent.type) === "NewExpression" || (parent === null || parent === void 0 ? void 0 : parent.type) === "MemberExpression") isConstant = false;
-	}, true);
-	return isConstant;
-}
-//#endregion
-//#region packages/compiler-vapor/src/transforms/vOn.ts
+// packages/compiler-vapor/src/transforms/vOn.ts
 const delegatedEvents = /*#__PURE__*/ (0, _vue_shared.makeMap)("beforeinput,click,dblclick,contextmenu,focusin,focusout,input,keydown,keyup,mousedown,mousemove,mouseout,mouseover,mouseup,pointerdown,pointermove,pointerout,pointerover,pointerup,touchend,touchmove,touchstart");
 const transformVOn = (dir, node, context) => {
 	let { arg, exp, loc, modifiers } = dir;
@@ -5483,9 +5499,9 @@ const transformVOn = (dir, node, context) => {
 		},
 		keyOverride,
 		delegate,
-		effect: !arg.isStatic
+		effect: false
 	};
-	context.registerEffect([arg], operation);
+	operation.effect = context.registerEffect([arg], operation);
 };
 function normalizeStaticEventArg(arg, nonKeyModifiers) {
 	if (!arg.isStatic) return arg;
@@ -5509,8 +5525,7 @@ function warnDelegate(context, modifier, message) {
 	error.loc = modifier.loc;
 	context.options.onWarn(error);
 }
-//#endregion
-//#region packages/compiler-vapor/src/transforms/vShow.ts
+// packages/compiler-vapor/src/transforms/vShow.ts
 const transformVShow = (dir, node, context) => {
 	const { exp, loc } = dir;
 	if (!exp) {
@@ -5531,10 +5546,9 @@ const transformVShow = (dir, node, context) => {
 		once: context.inVOnce
 	});
 };
-//#endregion
-//#region packages/compiler-vapor/src/transforms/transformTemplateRef.ts
+// packages/compiler-vapor/src/transforms/transformTemplateRef.ts
 const transformTemplateRef = (node, context) => {
-	if (node.type !== 1) return;
+	if (node.type !== 1 || node.tagType === 3) return;
 	const dir = findProp$1(node, "ref", false, true);
 	if (!dir) return;
 	context.ir.hasTemplateRef = true;
@@ -5554,8 +5568,7 @@ const transformTemplateRef = (node, context) => {
 		});
 	};
 };
-//#endregion
-//#region packages/compiler-vapor/src/transforms/vModel.ts
+// packages/compiler-vapor/src/transforms/vModel.ts
 const transformVModel = (dir, node, context) => {
 	const { exp, arg } = dir;
 	if (!exp) {
@@ -5647,8 +5660,7 @@ function isScopeVariable(name, context) {
 	}
 	return false;
 }
-//#endregion
-//#region packages/compiler-vapor/src/transforms/vIf.ts
+// packages/compiler-vapor/src/transforms/vIf.ts
 const transformVIf = createStructuralDirectiveTransform([
 	"if",
 	"else",
@@ -5796,8 +5808,7 @@ function isSameKey(a, b) {
 	}
 	return true;
 }
-//#endregion
-//#region packages/compiler-vapor/src/transforms/vFor.ts
+// packages/compiler-vapor/src/transforms/vFor.ts
 const transformVFor = createStructuralDirectiveTransform("for", processFor);
 function processFor(node, dir, context) {
 	if (!dir.exp) {
@@ -5817,7 +5828,7 @@ function processFor(node, dir, context) {
 	const keyProp = findProp$1(node, "key", false, true);
 	const keyProperty = keyProp && (keyProp.type === 6 ? keyProp.value && propToExpression(keyProp) : keyProp.exp || normalizeBindShorthand(keyProp.arg, context));
 	const isComponent = node.tagType === 1 || isTemplateWithSingleComponent(node);
-	const wrappedRows = node.tagType === 3 && !isInTransition(context) && (node.children.length !== 1 || node.children[0].type !== 1 || !!findDir$6(node.children[0], ROW_FRAGMENT_DIR_RE));
+	const wrappedRows = node.tagType === 3 && !isInTransition(context) && (node.children.length !== 1 || node.children[0].type !== 1 || !!findDir$7(node.children[0], ROW_FRAGMENT_DIR_RE));
 	context.node = node = wrapTemplate(node, ["for", "key"]);
 	context.dynamic.flags |= 6;
 	const id = context.reference();
@@ -5854,8 +5865,7 @@ function isTemplateWithSingleComponent(node) {
 	const nonCommentChildren = node.children.filter((c) => c.type !== 3);
 	return nonCommentChildren.length === 1 && nonCommentChildren[0].type === 1 && nonCommentChildren[0].tagType === 1;
 }
-//#endregion
-//#region packages/compiler-vapor/src/transforms/transformSlotOutlet.ts
+// packages/compiler-vapor/src/transforms/transformSlotOutlet.ts
 const transformSlotOutlet = (node, context) => {
 	if (node.type !== 1 || node.tag !== "slot") return;
 	const id = context.reference();
@@ -5927,11 +5937,10 @@ function createFallback(node, context) {
 	context.reference();
 	return [fallback, exitBlock];
 }
-//#endregion
-//#region packages/compiler-vapor/src/transforms/vSlot.ts
+// packages/compiler-vapor/src/transforms/vSlot.ts
 const transformVSlot = (node, context) => {
 	if (node.type !== 1) return;
-	const dir = findDir$6(node, "slot", true);
+	const dir = findDir$7(node, "slot", true);
 	const { tagType, children } = node;
 	const { parent } = context;
 	const isComponent = tagType === 1;
@@ -5984,9 +5993,9 @@ function transformTemplateSlot(node, dir, context) {
 	const resolvedArg = dir.arg && resolveExpression(dir.arg);
 	let arg = resolvedArg;
 	if (!arg) arg = (0, _vue_compiler_dom.createSimpleExpression)("default", true);
-	const vFor = findDir$6(node, "for");
-	const vIf = findDir$6(node, "if");
-	const vElse = findDir$6(node, /^else(-if)?$/, true);
+	const vFor = findDir$7(node, "for");
+	const vIf = findDir$7(node, "if");
+	const vElse = findDir$7(node, /^else(-if)?$/, true);
 	const { slots } = context;
 	const [block, onExit] = createSlotBlock(node, dir, context);
 	if (!vFor && !vIf && !vElse) {
@@ -6071,8 +6080,7 @@ function isNonWhitespaceContent(node) {
 	if (node.type !== 2) return true;
 	return !(0, _vue_compiler_dom.isAllWhitespace)(node.content);
 }
-//#endregion
-//#region packages/compiler-vapor/src/transforms/transformTransition.ts
+// packages/compiler-vapor/src/transforms/transformTransition.ts
 const transformTransition = (node, context) => {
 	if (node.type === 1 && node.tagType === 1) {
 		if (isTransitionTag(node.tag)) return (0, _vue_compiler_dom.postTransformTransition)(node, context.options.onError, hasMultipleChildren);
@@ -6082,22 +6090,20 @@ function hasMultipleChildren(node) {
 	const children = node.children = node.children.filter((c) => c.type !== 3 && !(c.type === 2 && !c.content.trim()));
 	const first = children[0];
 	if (children.length === 1 && first.type === 1) {
-		if (findDir$6(first, "for")) return true;
+		if (findDir$7(first, "for")) return true;
 		if ((0, _vue_compiler_dom.isTemplateNode)(first)) return hasMultipleChildren(first);
 	}
-	const hasElse = (node) => findDir$6(node, "else-if") || findDir$6(node, "else", true);
-	if (children.length > 0 && children.every((c, index) => c.type === 1 && (!(0, _vue_compiler_dom.isTemplateNode)(c) || !hasMultipleChildren(c)) && !findDir$6(c, "for") && (index === 0 ? findDir$6(c, "if") : hasElse(c)))) return false;
+	const hasElse = (node) => findDir$7(node, "else-if") || findDir$7(node, "else", true);
+	if (children.length > 0 && children.every((c, index) => c.type === 1 && (!(0, _vue_compiler_dom.isTemplateNode)(c) || !hasMultipleChildren(c)) && !findDir$7(c, "for") && (index === 0 ? findDir$7(c, "if") : hasElse(c)))) return false;
 	return children.length !== 1;
 }
-//#endregion
-//#region packages/compiler-vapor/src/transforms/vMemo.ts
+// packages/compiler-vapor/src/transforms/vMemo.ts
 const transformVMemo = (node, context) => {
 	if (node.type !== 1) return;
 	const memo = (0, _vue_compiler_dom.findDir)(node, "memo", true);
 	if (memo) context.options.onWarn(createVaporCompilerError(102, memo.loc));
 };
-//#endregion
-//#region packages/compiler-vapor/src/transforms/ignoreSideEffectTags.ts
+// packages/compiler-vapor/src/transforms/ignoreSideEffectTags.ts
 const ignoreSideEffectTags = (node, context) => {
 	if (node.type !== 0 && node.type !== 1) return;
 	const { children } = node;
@@ -6113,8 +6119,7 @@ const ignoreSideEffectTags = (node, context) => {
 		}
 	}
 };
-//#endregion
-//#region packages/compiler-vapor/src/compile.ts
+// packages/compiler-vapor/src/compile.ts
 function compile(source, options = {}) {
 	const resolvedOptions = (0, _vue_shared.extend)({}, options);
 	const ast = (0, _vue_shared.isString)(source) ? (0, _vue_compiler_dom.parse)(source, resolvedOptions) : source;
@@ -6156,7 +6161,6 @@ function getBaseTransformPreset() {
 		model: transformVModel
 	}];
 }
-//#endregion
 exports.CodegenContext = CodegenContext;
 exports.DELIMITERS_ARRAY = DELIMITERS_ARRAY;
 exports.DELIMITERS_ARRAY_NEWLINE = DELIMITERS_ARRAY_NEWLINE;

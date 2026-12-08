@@ -10,20 +10,15 @@ import "@dcloudio/uni-app-x/types/dom2-internal/UniCSSProperty";
 import "@dcloudio/uni-app-x/types/dom2-internal/UniCSSTransition";
 import { Element as Element$1 } from "@dcloudio/uni-app-x/types/native";
 export * from "@vue/runtime-x";
-//#region temp/packages/runtime-vapor-dom2/src/slotBoundary.d.ts
 interface SlotBoundaryContext {
   getFallback(): BlockFn | undefined;
   run<T>(fn: () => T, scope?: EffectScope$1): T;
   markDirty(): void;
 }
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/renderContext.d.ts
 interface RenderContext {
   readonly slotOwner: VaporSharedDataComponentInstance | null;
   readonly slotBoundary: SlotBoundaryContext | null;
 }
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/fragment.d.ts
 declare class VaporFragment {
   readonly __vf: number;
   nodes: Block;
@@ -50,16 +45,12 @@ declare class DynamicFragment extends RenderContextFragment {
   update(render?: BlockFn | null, key?: any, noScope?: boolean): void;
   private renderBranch;
 }
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/apiTemplateRef.d.ts
 type NodeRef = string | Ref | ((ref: Element) => void);
 type RefEl = UniElement | VaporSharedDataComponentInstance | DynamicFragment | VaporFragment;
 type setRefFn = (el: RefEl | null, ref: NodeRef, refFor?: boolean | null, refKey?: string | null) => void;
 export declare function createSharedDataTemplateRefSetter(): setRefFn;
 export declare function setSharedDataStaticTemplateRef(el: RefEl | null, ref: NodeRef, refFor?: boolean | null, refKey?: string | null): void;
 export declare function setSharedDataTemplateRefBinding(el: RefEl | null, getter: () => any, refFor?: boolean | null, refKey?: string | null): void;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/block.d.ts
 type Block = {
   readonly __slotRoot: true;
 } | Node | VaporFragment | DynamicFragment | VaporSharedDataComponentInstance | (Block | void)[] | RefEl;
@@ -67,8 +58,6 @@ type BlockFn = (...args: any[]) => any;
 export declare const sharedDataSlotRoot: {
   readonly __slotRoot: true;
 };
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/componentSlots.d.ts
 type RawSlots = Record<string, VaporSlot> & {
   $?: DynamicSlotSource[];
 };
@@ -101,8 +90,6 @@ export declare function guardSharedDataSlotProps(props: Record<string, any> | nu
 export declare function normalizeSharedDataSlotProps(result: Record<string, any> | null): Record<string, any> | null;
 export declare function createSharedDataSlot(name?: string | (() => string), rawProps?: LooseRawProps | null, setSharedDataSlotProps?: ((data: UniSharedData) => void) | null, fallback?: VaporSlot | null, flags?: number): DynamicFragment;
 export declare function createSharedDataScopedSlot<S extends UniSharedData>(sharedDataVFor: UniSharedDataVFor<S>, fn: VaporScopedSlot<S>): VaporScopedSlot<S>;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/componentProps.d.ts
 declare const fallthroughOnlyKey: unique symbol;
 type RawProps = Record<string, unknown> & {
   $?: DynamicPropsSource[];
@@ -113,8 +100,6 @@ interface PropsProxyTarget {
   i: VaporSharedDataComponentInstance;
 }
 type PropsProxyHandlers = [props: ProxyHandler<PropsProxyTarget> | null, attrs: ProxyHandler<PropsProxyTarget>, readAttrs: (instance: VaporSharedDataComponentInstance) => Record<string, any>];
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/component.d.ts
 export type VaporSharedDataComponent = ObjectVaporSharedDataComponent & {
   __className?: string;
   /** 编译器生成的页面或组件最终生效的 script lang。 */
@@ -282,13 +267,9 @@ export declare function isVaporSharedDataComponent(value: unknown): value is Vap
  * element if the resolution fails.
  */
 export declare function createSharedDataComponentWithFallback(comp: VaporSharedDataComponent | string | any, rawCid?: string, rawProps?: LooseRawProps | null, rawSlots?: LooseRawSlots | null, flags?: number, appContext?: GenericAppContext): VaporSharedDataComponentInstance | null;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/apiCreateApp.d.ts
 export declare const createVaporApp: CreateAppFunction<ParentNode, VaporSharedDataComponent>;
 export declare const createVaporSSRApp: CreateAppFunction<ParentNode, VaporSharedDataComponent>;
 export declare const createApp: CreateAppFunction<ParentNode, VaporSharedDataComponent>;
-//#endregion
-//#region temp/packages/compiler-vapor-dom2/src/utils/options.d.ts
 declare enum DOM2_APP_TARGET {
   C = "c",
   DOM_C = "dom-c",
@@ -300,11 +281,7 @@ declare enum DOM2_APP_TARGET {
   TXT_C = "txt-c",
   DOM_TS = "dom-ts"
 }
-//#endregion
-//#region temp/packages/compiler-vapor-dom2/src/style/processors/color.d.ts
 export declare function toUniNativeColor(target: DOM2_APP_TARGET, value: string | number, defaultValue?: number): number | undefined;
-//#endregion
-//#region temp/packages/compiler-vapor-dom2/src/style/processors/runtime/index.d.ts
 export declare function toSharedDataStyle(target: DOM2_APP_TARGET, style: Map<string, unknown>, result?: Record<number, unknown>, options?: {
   filename?: string | null;
 }): Record<number, unknown>;
@@ -313,18 +290,10 @@ export declare function getComputedStyle(element: {
     getPropertyValue(property: string): string;
   };
 }): Record<string, string>;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/apiMountPage.d.ts
 export declare function createMountPage(appContext: AppContext): (pageComponent: ReturnType<typeof defineComponent> | VaporSharedDataComponent, pageProps: Record<string, any>, pageContainer?: Element$1) => ComponentPublicInstance;
 export declare function unmountPage(pageInstance: ComponentPublicInstance): void;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/apiCreateIf.d.ts
 export declare function createSharedDataIf(condition: () => any, b1: BlockFn, b2?: BlockFn | null, flags?: number): Block | void;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/apiCreateIfChain.d.ts
 export declare function createSharedDataIfChain(select: () => number, blocks: BlockFn[], branchFlags: number[] | null, flags: number): Block | void;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/apiCreateFor.d.ts
 type ItemOf<S> = S extends readonly (infer T)[] ? T : S extends Reactive<readonly (infer T)[]> ? T : S extends Set<infer T> ? T : S extends Map<infer K, infer V> ? [K, V] : S extends string ? string : S extends number ? number : S extends Record<any, infer V> ? V : S extends Iterable<infer T> ? T : any;
 type KeyOf<S> = S extends readonly unknown[] | Iterable<unknown> ? number : S extends Record<any, any> ? string : number;
 type IndexOfKey<K> = K extends string ? number : undefined;
@@ -342,8 +311,6 @@ export declare function createSharedDataSelector(source: () => any): SharedDataS
 export declare function createSharedDataForSlots<S extends UniSharedData, Source>(sharedDataVFor: UniSharedDataVFor<S>, rawSource: () => Source, renderSlot: (sharedData: S, item: ShallowRef<ItemOf<Source>>, key?: ShallowRef<KeyOf<Source>>, index?: ShallowRef<IndexOfKey<KeyOf<Source>> | undefined>) => VaporSlot, getName: (item: ItemOf<Source>, key: KeyOf<Source>, index?: IndexOfKey<KeyOf<Source>>) => unknown, setName: (sharedData: S, item: ItemOf<Source>, key: KeyOf<Source>, index?: IndexOfKey<KeyOf<Source>>) => unknown, getKey?: (item: ItemOf<Source>, key: KeyOf<Source>, index?: IndexOfKey<KeyOf<Source>>) => unknown): () => DynamicSlot[];
 export declare function getSharedDataRestElement(val: any, keys: string[]): any;
 export declare function getSharedDataDefaultValue(val: any, defaultVal: any): any;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/apiCreateRecycleFor.d.ts
 export declare const preCreateSharedDataRecycleFor: <Source>(src: () => Source, getKey?: (item: ItemOf<Source>, key: KeyOf<Source>, index?: number) => any, getId?: (item: ItemOf<Source>, key: KeyOf<Source>, index?: number) => any) => (() => Source);
 declare class RecycleContext {}
 export declare function createRecycleContext(): RecycleContext;
@@ -357,15 +324,9 @@ declare function onReused(callback: () => void): void;
 declare function onBeforeRecycle(callback: () => void): void;
 export declare const onRecycle: typeof onBeforeRecycle;
 export declare const onReuse: typeof onReused;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/apiResolveBuiltInComponent.d.ts
 export declare function resolveBuiltInComponent(name: string): VaporSharedDataComponent;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/apiCreateDynamicComponent.d.ts
 export declare function createSharedDataDynamicComponent(getter: () => any, setter: (ins: VaporSharedDataComponentInstance | null, isEmpty: boolean) => any, rawCid?: string, rawProps?: RawProps | null, rawSlots?: RawSlots | null, flags?: number, key?: () => any): Block;
 export declare function resolveSharedDataOwnerComponent(name: string);
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/apiCreateFragment.d.ts
 /**
  * Create a dynamic fragment keyed by a reactive value for Vapor transitions.
  * The fragment is re-rendered when the key changes to trigger enter/leave
@@ -377,8 +338,6 @@ export declare function resolveSharedDataOwnerComponent(name: string);
  * </VaporTransition>
  */
 export declare function createSharedDataKeyedFragment(key: () => any, render: BlockFn, slotRoot?: boolean): Block;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/apiCreateTeleport.d.ts
 export type SharedDataTeleportPropSetters = {
   to?: () => void;
   disabled?: () => void;
@@ -388,8 +347,6 @@ export type SharedDataTeleportSlots = {
   default?: BlockFn | null;
 };
 export declare function createSharedDataTeleport(propSetters?: SharedDataTeleportPropSetters | null, slots?: SharedDataTeleportSlots | null): void;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/apiUseComputedStyle.d.ts
 type UseComputedStyleOptions = {
   /**
    * 需要监听的样式属性列表
@@ -404,15 +361,9 @@ type UseComputedStyleOptions = {
   pseudoElement?: "::selection";
 };
 export declare function useComputedStyle(options: UseComputedStyleOptions): Map<string, any | null>;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/helpers/useCssVars.d.ts
 export declare function useSharedDataCssVars(getter: (ctx: any) => Record<string, unknown>): void;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/renderEffect.d.ts
 export declare function renderSharedDataEffect(fn: () => unknown, noLifecycle?: boolean): void;
 export declare function nextSharedDataTick(fn: () => void): Promise<void>;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/sharedData/index.d.ts
 type SharedDataRootDatasetSource = "own" | "fallthrough";
 export declare function setSharedData<S extends UniSharedData, V>(sharedData: S, key: string, value: V, useCache?: boolean): V;
 /**
@@ -505,8 +456,6 @@ interface UniDynamicSharedDataInitOptions {
 }
 export declare function useSharedDataPageOptions(options?: UniDynamicSharedDataInitOptions): UniSharedDataComponentOptions | UniDynamicSharedDataComponentOptions;
 export declare function useSharedDataComponentOptions(options?: UniDynamicSharedDataInitOptions): UniSharedDataComponentOptions | UniDynamicSharedDataComponentOptions;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/sharedData/enum/global.d.ts
 /**
  * 将字符串值转换为 UniSlotType 枚举类型
  * @param value - 字符串值
@@ -522,16 +471,12 @@ export declare const toSharedDataNestedScrollHeaderSlot: (value: string) => UniS
 export declare const toSharedDataNestedScrollBodySlot: (value: string) => UniSlotType;
 export declare const toSharedDataRichTextNativeSlot: (value: string) => UniSlotType;
 export declare const toSharedDataGlassEffectViewSlot: (value: string) => UniSlotType;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/sharedData/enum/image.d.ts
 /**
  * 将字符串值转换为 UniImageModeType 枚举类型
  * @param value - 字符串值
  * @returns UniImageModeType 枚举值
  */
 export declare function toSharedDataImageMode(value: string): UniImageModeType;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/sharedData/enum/scroll-view.d.ts
 /**
  * 将字符串值转换为 UniNativeScrollViewDirectionType 枚举类型
  * @param value - 字符串值
@@ -556,16 +501,12 @@ export declare function toSharedDataScrollViewType(value: string): UniNativeScro
  * @returns UniNativeScrollViewAssociativeContainerType 枚举值
  */
 export declare function toSharedDataScrollViewAssociativeContainer(value: string): UniNativeScrollViewAssociativeContainerType;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/sharedData/enum/glass-effect-view.d.ts
 /**
  * 将字符串值转换为 UniGlassEffectViewStyle 枚举类型
  * @param value - 字符串值
  * @returns UniGlassEffectViewStyle 枚举值
  */
 export declare function toSharedDataGlassEffectViewGlassStyle(value: string): UniGlassEffectViewStyle;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/types/common.d.ts
 export interface VaporSlotHandler {
   fn: VaporSlot;
   readonly nonStable: boolean;
@@ -574,8 +515,6 @@ export type NativeRawSlots = Record<string, VaporSlot | VaporSlotHandler | Dynam
   $?: DynamicSlotSource[];
 };
 export declare function toVueForItemKey(key: any): string | number;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/types/element.d.ts
 export declare function getCurrentElementVaporComponentInstance(): VaporSharedDataComponentInstance | null;
 export declare function createElementTextPlaceholder(): Block;
 type TemplateFactory = (page: UniPage) => UniElement & {
@@ -648,8 +587,6 @@ export declare function createElementKeyedFragment(page: UniPage, key: () => str
 export declare function createElementScopedSlot<S extends UniSharedData>(sharedDataVFor: UniSharedDataVFor<S>, fn: VaporSlot): VaporSlot;
 export declare function createElementSlotHandler(fn: VaporSlot, nonStable: boolean): VaporSlotHandler;
 export declare function createElementSlotCache(initialize: () => VaporSlotHandler): () => VaporSlotHandler;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/types/nativeView.d.ts
 export declare function getCurrentNativeViewVaporComponentInstance(): VaporSharedDataComponentInstance | null;
 export declare function createNativeViewTextPlaceholder(): Block;
 type NativeViewFactory = (page: UniPage) => UniNativeBaseView & {
@@ -703,12 +640,8 @@ export declare function createNativeViewKeyedFragment(page: UniPage, key: () => 
 export declare function createNativeViewScopedSlot<S extends UniSharedData>(sharedDataVForGetter: () => UniSharedDataVFor<S>, fn: VaporSlot): VaporSlot;
 export declare function createNativeViewSlotHandler(fn: VaporSlot, nonStable: boolean): VaporSlotHandler;
 export declare function createNativeViewSlotCache(initialize: () => VaporSlotHandler): () => VaporSlotHandler;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/types/index.d.ts
 export declare function runOnMainQueue(fn: () => void): void;
 export declare function createUserClass<T>(): T;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/registry.d.ts
 /**
  * 根据 uid 查找 Vue 实例
  * 主要用于 root element 通过 uid 获取对应的 vue 实例，以访问组件数据和方法
@@ -718,9 +651,6 @@ export declare function createUserClass<T>(): T;
  * @returns
  */
 export declare function findVueInstanceByUid(uid: number): VaporSharedDataComponentInstance | null;
-//#endregion
-//#region temp/packages/runtime-vapor-dom2/src/index.d.ts
 export declare const ssrRef: typeof ref;
 export declare const shallowSsrRef: typeof shallowRef;
-//#endregion
 export { defineVaporSharedDataComponent, extend, hyphenate };

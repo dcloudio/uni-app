@@ -12182,7 +12182,7 @@ function usePageBody(meta, renderPage, options = {}) {
   const pageMeta = __UNI_FEATURE_PULL_DOWN_REFRESH__ ? meta : null;
   const refreshRef = ref(null);
   const bodyRef = ref(null);
-  const bodyResizeObserver = new ResizeObserver(resize);
+  const bodyResizeObserver = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(resize);
   useBackgroundColorContent(meta, bodyRef);
   function setBodyRef(element) {
     var _a;
@@ -16267,7 +16267,7 @@ class UniCheckboxElement extends UniViewElement {
 }
 const t0$w = template("<span uni-checkbox uni-text role=checkbox> ", 1);
 const t1$g = template("<span uni-text>");
-const t2$7 = template("<div uni-checkbox uni-view class=uni-checkbox role=checkbox><span uni-text> </span>", 1);
+const t2$8 = template("<div uni-checkbox uni-view class=uni-checkbox role=checkbox><span uni-text> </span>", 1);
 const _uniCheckboxElement = { value: "CHECKBOX" };
 const fontUnicode$1 = "";
 const _sfc_main$w = /* @__PURE__ */ defineVaporComponent({
@@ -16414,7 +16414,7 @@ const _sfc_main$w = /* @__PURE__ */ defineVaporComponent({
         return n2;
       },
       () => {
-        const n4 = t2$7();
+        const n4 = t2$8();
         const n5 = child(n4);
         initUniElement(n4, _uniCheckboxElement);
         const x5 = txt(n5);
@@ -17147,6 +17147,7 @@ function getObservedBorderBoxHeight(entry) {
 }
 const t0$q = template("<div uni-view></div>");
 const t1$f = template('<div uni-view style="position: relative; overflow: visible; overflow-anchor: none"><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
+const t2$7 = template('<div uni-view style="overflow-anchor: none"></div>');
 const _uniListViewElement = { value: "LIST-VIEW" };
 const cachedSizeMultiplier = 4;
 const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
@@ -17518,7 +17519,7 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
         setStaticTemplateRef(n2, placeholderElement, null, "placeholderElement");
         setInsertionState(n4, 1);
         createSlot();
-        const n6 = t0$q();
+        const n6 = t2$7();
         setStaticTemplateRef(n4, bodyElement, null, "bodyElement");
         setInsertionState(n6);
         createSlot("footer");

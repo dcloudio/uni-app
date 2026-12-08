@@ -1,4 +1,4 @@
-import { BaseCodegenResult, BindingMetadata, BindingMetadata as BindingMetadata$1, CompilerError, CompilerError as CompilerError$1, CompilerOptions, CompilerOptions as CompilerOptions$1, ParserOptions, RawSourceMap, RootNode, SourceLocation, extractIdentifiers, generateCodeFrame, isInDestructureAssignment, isStaticProperty, walkIdentifiers } from "@vue/compiler-core";
+import { BaseCodegenResult, BindingMetadata, BindingMetadata as BindingMetadata$2, CompilerError, CompilerError as CompilerError$1, CompilerOptions, CompilerOptions as CompilerOptions$1, ParserOptions, RawSourceMap, RootNode, SourceLocation, extractIdentifiers, generateCodeFrame, isInDestructureAssignment, isStaticProperty, walkIdentifiers } from "@vue/compiler-core";
 import { CallExpression, Expression, Node, ObjectPattern, Program, Statement, TSCallSignatureDeclaration, TSFunctionType, TSMethodSignature, TSModuleDeclaration, TSPropertySignature, TSType } from "@babel/types";
 import { ParserPlugin, parse as babelParse } from "@babel/parser";
 import "source-map-js";
@@ -7,7 +7,6 @@ import { LazyResult, Result } from "postcss";
 import MagicString, { default as MagicString$1 } from "magic-string";
 import "@vue/shared";
 import TS from "typescript";
-//#region temp/packages/compiler-sfc/src/template/transformAssetUrl.d.ts
 export interface AssetURLTagConfig {
   [name: string]: string[];
 }
@@ -23,8 +22,6 @@ export interface AssetURLOptions {
   includeAbsolute?: boolean;
   tags?: AssetURLTagConfig;
 }
-//#endregion
-//#region temp/packages/compiler-sfc/src/compileTemplate.d.ts
 export interface TemplateCompiler {
   resolvePseudoElements?(setup: Program, script: Program | null): string[];
   compile(source: string | RootNode, options: CompilerOptions$1): BaseCodegenResult;
@@ -69,8 +66,6 @@ export interface SFCTemplateCompileOptions {
   transformAssetUrls?: AssetURLOptions | AssetURLTagConfig | boolean;
 }
 export declare function compileTemplate(options: SFCTemplateCompileOptions): SFCTemplateCompileResults;
-//#endregion
-//#region temp/packages/compiler-sfc/src/compileScript.d.ts
 export interface SFCScriptCompileOptions {
   /**
    * Scope ID for prefixing injected CSS variables.
@@ -159,8 +154,6 @@ interface ImportBinding {
  * normal `<script>` + `<script setup>` if both are present.
  */
 export declare function compileScript(sfc: SFCDescriptor, options: SFCScriptCompileOptions): SFCScriptBlock;
-//#endregion
-//#region temp/packages/compiler-sfc/src/parse.d.ts
 export interface SFCParseOptions {
   filename?: string;
   sourceMap?: boolean;
@@ -189,7 +182,7 @@ export interface SFCTemplateBlock extends SFCBlock {
 export interface SFCScriptBlock extends SFCBlock {
   type: "script";
   setup?: string | boolean;
-  bindings?: BindingMetadata$1;
+  bindings?: BindingMetadata$2;
   imports?: Record<string, ImportBinding>;
   scriptAst?: import("@babel/types").Statement[];
   scriptSetupAst?: import("@babel/types").Statement[];
@@ -244,11 +237,7 @@ export interface SFCScriptCppBlock {
   namespace: string;
   errors?: SyntaxError[];
 }
-//#endregion
-//#region temp/packages/compiler-sfc/src/style/preprocessors.d.ts
 type PreprocessLang = "less" | "sass" | "scss" | "styl" | "stylus";
-//#endregion
-//#region temp/packages/compiler-sfc/src/compileStyle.d.ts
 export interface SFCStyleCompileOptions {
   source: string;
   filename: string;
@@ -294,31 +283,23 @@ export interface SFCStyleCompileResults {
 }
 export declare function compileStyle(options: SFCStyleCompileOptions): SFCStyleCompileResults;
 export declare function compileStyleAsync(options: SFCAsyncStyleCompileOptions): Promise<SFCStyleCompileResults>;
-//#endregion
-//#region temp/packages/compiler-sfc/src/rewriteDefault.d.ts
 export declare function rewriteDefault(input: string, as: string, parserPlugins?: ParserPlugin[]): string;
 /**
  * Utility for rewriting `export default` in a script block into a variable
  * declaration so that we can inject things into it
  */
 export declare function rewriteDefaultAST(ast: Statement[], s: MagicString$1, as: string): void;
-//#endregion
-//#region temp/packages/compiler-sfc/src/script/defineProps.d.ts
 type PropsDestructureBindings = Record<string, {
   local: string;
   default?: Expression;
 }>;
 export declare function extractRuntimeProps(ctx: TypeResolveContext): string | undefined;
-//#endregion
-//#region temp/packages/compiler-sfc/src/script/defineModel.d.ts
 interface ModelDecl {
   type: TSType | undefined;
   options: string | undefined;
   identifier: string | undefined;
   runtimeOptionNodes: Node[];
 }
-//#endregion
-//#region temp/packages/compiler-core/src/options.d.ts
 declare enum BindingTypes {
   /**
    * returned from data()
@@ -364,14 +345,12 @@ declare enum BindingTypes {
    */
   LITERAL_CONST = "literal-const"
 }
-type BindingMetadata$2 = {
+type BindingMetadata$1 = {
   [key: string]: BindingTypes | undefined;
 } & {
   __isScriptSetup?: boolean;
   __propsAliases?: Record<string, string>;
 };
-//#endregion
-//#region temp/packages/compiler-sfc/src/script/context.d.ts
 export declare class ScriptCompileContext {
   descriptor: SFCDescriptor;
   options: Partial<SFCScriptCompileOptions>;
@@ -410,7 +389,7 @@ export declare class ScriptCompileContext {
   emitDecl: Node | undefined;
   modelDecls: Record<string, ModelDecl>;
   optionsRuntimeDecl: Node | undefined;
-  bindingMetadata: BindingMetadata$2;
+  bindingMetadata: BindingMetadata$1;
   helperImports: Set<string>;
   helper(key: string): string;
   /**
@@ -426,8 +405,6 @@ export declare class ScriptCompileContext {
   warn(msg: string, node: Node, scope?: TypeScope): void;
   error(msg: string, node: Node, scope?: TypeScope): never;
 }
-//#endregion
-//#region temp/packages/compiler-sfc/src/script/resolveType.d.ts
 export type SimpleTypeResolveOptions = Partial<Pick<SFCScriptCompileOptions, "globalTypeFiles" | "fs" | "babelParserPlugins" | "isProd">>;
 /**
  * TypeResolveContext is compatible with ScriptCompileContext
@@ -457,6 +434,7 @@ interface WithScope {
 }
 type ScopeTypeNode = Node & WithScope & {
   _ns?: TSModuleDeclaration & WithScope;
+  _reExport?: string;
 };
 declare class TypeScope {
   filename: string;
@@ -496,11 +474,7 @@ export declare function registerTS(_loadTS: () => typeof TS): void;
  */
 export declare function invalidateTypeCache(filename: string): void;
 export declare function inferRuntimeType(ctx: TypeResolveContext, node: Node & MaybeWithScope, scope?: TypeScope, isKeyOf?: boolean, typeParameters?: Record<string, Node>): string[];
-//#endregion
-//#region temp/packages/compiler-sfc/src/script/defineEmits.d.ts
 export declare function extractRuntimeEmits(ctx: TypeResolveContext): Set<string>;
-//#endregion
-//#region temp/packages/compiler-sfc/src/index.d.ts
 export declare const version: string;
 export declare const parseCache: Map<string, SFCParseResult>;
 export declare const errorMessages: Record<number, string>;
@@ -511,5 +485,4 @@ export declare const walk: any;
  * ignoring the option instead of breaking.
  */
 export declare const shouldTransformRef: () => boolean;
-//#endregion
 export { type BindingMetadata, type CompilerError, type CompilerOptions, MagicString, babelParse, extractIdentifiers, generateCodeFrame, isInDestructureAssignment, isStaticProperty, walkIdentifiers };
