@@ -174,16 +174,18 @@ export default /*#__PURE__*/ defineBuiltInComponent({
         ref={rootRef}
         {...context.attrs}
       >
-        {renderField()}
-        {showPlaceholder.value ? (
-          <div
-            {...scopedAttrsState.attrs}
-            style={props.placeholderStyle}
-            class={['uni-input-placeholder', props.placeholderClass]}
-          >
-            {props.placeholder}
-          </div>
-        ) : null}
+        <div class="uni-input-content">
+          {renderField()}
+          {showPlaceholder.value ? (
+            <div
+              {...scopedAttrsState.attrs}
+              style={props.placeholderStyle}
+              class={['uni-input-placeholder', props.placeholderClass]}
+            >
+              {props.placeholder}
+            </div>
+          ) : null}
+        </div>
       </div>
     )
     if (!__NODE_JS__) initInputElement(root)

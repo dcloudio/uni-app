@@ -576,7 +576,7 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
     ['', undefined],
     [undefined, ''],
   ])(
-    'Input 自定义占位只增加包装和占位节点，class=%s、style=%s',
+    'Input 自定义占位在内容层内切换，class=%s、style=%s',
     async (placeholderClass, placeholderStyle) => {
       const props = vue.reactive({
         placeholderClass,
@@ -592,12 +592,14 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
       )
       await vue.nextTick()
       const root = host.querySelector('div[uni-input][uni-view]')!
-      const field = root.querySelector<HTMLInputElement>(':scope > input')!
+      const content = root.querySelector(':scope > .uni-input-content')!
+      const field = content.querySelector<HTMLInputElement>(':scope > input')!
       const getPlaceholder = () =>
-        root.querySelector<HTMLElement>(':scope > .uni-input-placeholder')
+        content.querySelector<HTMLElement>(':scope > .uni-input-placeholder')
       const placeholder = getPlaceholder()!
       expect(host.firstElementChild).toBe(root)
-      expect(root.children).toHaveLength(2)
+      expect(Array.from(root.children)).toEqual([content])
+      expect(Array.from(content.children)).toEqual([field, placeholder])
       expect(field.placeholder).toBe('')
       expect(placeholder.textContent).toBe('请输入')
       if (placeholderClass) {
@@ -620,7 +622,7 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
       field.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
       await vue.nextTick()
       expect(getPlaceholder()).toBeNull()
-      expect(Array.from(root.children)).toEqual([field])
+      expect(Array.from(content.children)).toEqual([field])
       field.value = ''
       field.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
       await vue.nextTick()
@@ -632,11 +634,11 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
       props.placeholder = ''
       await vue.nextTick()
       expect(host.firstElementChild).toBe(root)
-      expect(root.children).toHaveLength(1)
-      expect(root.querySelector('input')).toBe(field)
+      expect(root.firstElementChild).toBe(content)
+      expect(Array.from(content.children)).toEqual([field])
       props.placeholder = '恢复占位'
       await vue.nextTick()
-      expect(root.children).toHaveLength(2)
+      expect(content.children).toHaveLength(2)
       expect(getPlaceholder()?.classList.contains('updated-hint')).toBe(false)
       expect(getPlaceholder()?.style.color).toBe('')
       expect(getPlaceholder()?.textContent).toBe('恢复占位')

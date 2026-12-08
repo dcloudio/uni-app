@@ -193,7 +193,6 @@ describe('Web Vapor 独立组件样式', () => {
   test('Input 的原生根和简化占位结构各有默认样式', () => {
     const code = read('vapor/input.css')
     expect(code).not.toMatch(/uni-input-wrapper|^\s*@import\b/m)
-    expect(code).toContain(':where(div[uni-input]) > :where(.uni-input-input)')
     const colors = {
       light: 'rgba(60, 60, 67, 0.3)',
       dark: 'rgba(255, 255, 255, 0.35)',
@@ -206,7 +205,7 @@ describe('Web Vapor 独立组件样式', () => {
     )
   })
 
-  test('Input 原生根沿用 Flex 宽度规则，占位层按内容区定位', () => {
+  test('Input 两种根节点使用 flex，自定义占位基于内容层绝对定位', () => {
     const code = read('vapor/input.css')
     const rules = new Map<string, string>()
     postcss.parse(code).walkRules((rule) => {
@@ -215,26 +214,40 @@ describe('Web Vapor 独立组件样式', () => {
     })
     const native = rules.get(':where(input[uni-input])')
     expect(native).toContain('flex-shrink: 0')
-    expect(native).toContain('min-height: 0')
     expect(native).toContain('text-align: left')
     expect(native).not.toMatch(/\b(width|justify-self|align-self):/)
-    expect(rules.get(':where(.uni-input-input)')).toContain(
-      'text-align: inherit'
+    const input = rules.get(':where(.uni-input-input)')
+    expect(input).toContain('display: flex')
+    expect(input).toContain('min-height: 0')
+    expect(input).toContain('text-align: inherit')
+    const content = rules.get(':where(.uni-input-content)')
+    expect(content).toContain('display: flex')
+    expect(content).toContain('position: relative')
+    expect(content).toContain('flex: 1')
+    expect(content).toContain('align-self: stretch')
+    const placeholder = rules.get(':where(.uni-input-placeholder)')
+    expect(placeholder).toContain('position: absolute')
+    expect(placeholder).toContain('left: 0')
+    expect(placeholder).toContain('right: 0')
+    expect(placeholder).toContain('align-self: center')
+    expect(placeholder).toContain('pointer-events: none')
+    expect(placeholder).not.toContain('margin-inline-start:')
+    const field = rules.get(
+      ':where(.uni-input-content) > :where(.uni-input-input)'
     )
-    expect(rules.get(':where(.uni-input-placeholder)')).toContain(
-      'grid-area: 1 / 1 / 2 / 2'
+    expect(field).toContain('flex: 1')
+    const framework = postcss.parse(read('framework/uvue-vapor.css'))
+    const view = framework.nodes.find(
+      (node) =>
+        node.type === 'rule' && node.selector === 'div:where([uni-view])'
     )
-    expect(
-      rules.get(':where(div[uni-input]) > :where(.uni-input-input)')
-    ).toContain('grid-area: 1 / 1')
-    const wrapper = postcss
-      .parse(read('framework/uvue-vapor.css'))
-      .nodes.find(
-        (node) =>
-          node.type === 'rule' &&
-          node.selector === 'uni-app div:where([uni-input])'
-      )
-    expect(wrapper?.toString()).toContain('display: grid')
+    expect(view?.toString()).toContain('display: flex')
+    const roots = framework.nodes.find(
+      (node) =>
+        node.type === 'rule' &&
+        node.selector === 'uni-app :is(div, input):where([uni-input])'
+    )
+    expect(roots?.toString()).toContain('line-height: 1.4em')
   })
 
   test('Input 保留禁用光标样式和内部插入光标继承，Textarea 搜索仍用表单布局', () => {
@@ -250,11 +263,11 @@ describe('Web Vapor 独立组件样式', () => {
       })
     })
     expect(caretSelectors).toEqual([
-      'uni-app :where(div[uni-input]) > .uni-input-input',
+      'uni-app :where(.uni-input-content) > .uni-input-input',
     ])
     expect(cursorSelectors).toEqual([
       ':where(input[uni-input]:disabled)',
-      'uni-app :where(div[uni-input]) > .uni-input-input:disabled',
+      'uni-app :where(.uni-input-content) > .uni-input-input:disabled',
     ])
     const form = css.nodes.find(
       (node) =>

@@ -147,18 +147,8 @@ uni-app uni-page-refresh[data-type] {
   left: 0;
 }
 
-/* input 布局对齐 App 端 */
-uni-app div:where([uni-input]) {
-  height: auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  line-height: 1.4em;
-  align-items: normal;
-  align-content: normal;
-  justify-content: normal;
-}
-
-uni-app input:where([uni-input]) {
+/* Input 两种根节点共用默认行高。 */
+uni-app :is(div, input):where([uni-input]) {
   line-height: 1.4em;
 }
 
