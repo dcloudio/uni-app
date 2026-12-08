@@ -28,7 +28,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| provider | string | 否 | system | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 4.25; HarmonyOS: 4.81 | 定位服务提供商，通过 [uni.getProvider](https://doc.dcloud.net.cn/uni-app-x/api/provider.html) 获取,目前支持系统定位(system)、腾讯定位(tencent)、高德定位(amap)<br/>腾讯定位是4.25版本后支持的；高德定位是5.36版本后支持的；<br/>web端暂不支持provider机制； |
+| provider | string | 否 | system | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 4.25; HarmonyOS: 4.81 | 定位服务提供商，通过 [uni.getProvider](https://doc.dcloud.net.cn/uni-app-x/api/provider.html) 获取,目前支持系统定位(system)、腾讯定位(tencent)、高德定位(amap)<br/>腾讯定位是4.25版本后支持的；高德定位是5.41版本后支持的；<br/>web端暂不支持provider机制； |
 | type | string | 否 | wgs84 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.81 | 默认为 wgs84 返回 gps 坐标，gcj02 返回可用于uni.openLocation的坐标，web端需配置定位 SDK 信息才可支持 gcj02； |
 | altitude | boolean | 否 | false | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.81 | 传入 true 会返回高度信息，由于获取高度需要较高精确度，会减慢接口返回速度 |
 | geocode | boolean | 否 | false | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9.0; iOS: 4.11; HarmonyOS: x | 传入 true 会解析地址；<br/>使用系统定位时平台差异：iOS支持逆地理编码，Android、HarmonyOS 不支持； |
