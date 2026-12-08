@@ -47,6 +47,8 @@ describe('initPluginUniOptions', () => {
 describe('initPluginVueOptions', () => {
   const originalEnv = {
     UNI_APP_X: process.env.UNI_APP_X,
+    UNI_APP_STYLE_ISOLATION_VERSION:
+      process.env.UNI_APP_STYLE_ISOLATION_VERSION,
     UNI_APP_X_DOM2: process.env.UNI_APP_X_DOM2,
     UNI_APP_X_DOM2_DYNAMIC: process.env.UNI_APP_X_DOM2_DYNAMIC,
     UNI_APP_X_VAPOR: process.env.UNI_APP_X_VAPOR,
@@ -600,6 +602,83 @@ describe('initPluginVueOptions', () => {
         path.join(inputDir, 'App.uvue')
       )
       expect(output.code).toContain('componentType=app')
+    }
+  )
+
+  test.each([
+    ['mp-weixin', true, '2', false],
+    ['mp-alipay', true, '2', false],
+    ['mp-weixin', true, undefined, true],
+    ['mp-alipay', true, undefined, true],
+    ['mp-weixin', false, '2', true],
+    ['h5', true, '2', true],
+  ] as const)(
+    '%s（uni-app x %s，策略 %s）的 scoped 产物',
+    async (platform, isX, version, scoped) => {
+      if (isX) process.env.UNI_APP_X = 'true'
+      else delete process.env.UNI_APP_X
+      delete process.env.UNI_APP_X_DOM2
+      if (version) process.env.UNI_APP_STYLE_ISOLATION_VERSION = version
+      else delete process.env.UNI_APP_STYLE_ISOLATION_VERSION
+      process.env.UNI_PLATFORM = platform
+      process.env.UNI_UTS_PLATFORM = platform === 'h5' ? 'web' : platform
+      process.env.UNI_INPUT_DIR = inputDir
+      const options = initPluginVueOptions(
+        { inputDir, platform } as any,
+        initPluginUniOptions([])
+      )
+      const compiler = options.compiler || require('@vue/compiler-sfc')
+      const plugin = createPluginVueInstance({ ...options, compiler }) as any
+      plugin.configResolved({
+        root: inputDir,
+        command: 'build',
+        isProduction: true,
+        build: { sourcemap: false },
+        css: {},
+        define: {},
+        logger: { warn: jest.fn() },
+      })
+      for (const file of [
+        'App.uvue',
+        'pages/index.uvue',
+        'components/box.uvue',
+      ]) {
+        const filename = path.join(inputDir, file)
+        // 唯一源码避免各平台测试复用 compiler-sfc 的解析缓存。
+        const source =
+          `<!--${platform}-${isX}-${version}-->` +
+          '<script>export default {}</script>' +
+          '<style scoped>:root { --color: red } .box { color: red } :slotted(.item) { color: blue }</style>' +
+          '<style scoped src="./shared.css"></style>'
+        const { descriptor, errors } = compiler.parse(source, { filename })
+        expect(errors).toEqual([])
+        expect(descriptor.slotted).toBe(scoped)
+        expect(
+          descriptor.styles.every((style: any) => !!style.scoped === scoped)
+        ).toBe(true)
+        const css = await compiler.compileStyleAsync({
+          ...options.style,
+          filename,
+          id: 'data-v-test',
+          source: descriptor.styles[0].content,
+          scoped: descriptor.styles[0].scoped,
+        })
+        expect(css.errors).toEqual([])
+        expect(css.code.includes('data-v-test')).toBe(scoped)
+        const output = await plugin.transform.call(
+          {
+            resolve: async () => ({ id: path.join(inputDir, 'shared.css') }),
+            addWatchFile: jest.fn(),
+            error: (error: Error) => {
+              throw error
+            },
+          },
+          source,
+          filename
+        )
+        expect(output.code.includes('&scoped=')).toBe(scoped)
+        expect(output.code.includes('__scopeId')).toBe(scoped)
+      }
     }
   )
 
