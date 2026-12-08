@@ -4857,26 +4857,21 @@ function useBackgroundColorContent(pageMeta, pageBody) {
 function usePageBody(meta, renderPage, options = {}) {
   const pageMeta = __UNI_FEATURE_PULL_DOWN_REFRESH__ ? meta : null;
   const refreshRef = Vue.ref(null);
-  const bodyRef = Vue.ref(null);
+  Vue.ref(null);
   useBackgroundColorContent();
   function setBodyRef(element) {
-    var _a;
-    bodyRef.value = element;
-    (_a = options.onElement) == null ? void 0 : _a.call(options, element);
+    {
+      return;
+    }
   }
   const _pageRefresh = null;
   const pageRefresh = Vue.ref(null);
   Vue.watch(() => pageMeta == null ? void 0 : pageMeta.enablePullDownRefresh, () => {
     pageRefresh.value = (pageMeta == null ? void 0 : pageMeta.enablePullDownRefresh) ? _pageRefresh : null;
   }, { immediate: true });
-  function resize() {
-    {
-      return;
-    }
-  }
   return () => (() => {
     const _setTemplateRef = Vue.createTemplateRefSetter();
-    const _n0 = createNodes(() => __UNI_FEATURE_PULL_DOWN_REFRESH__ && !!pageMeta && true && (() => {
+    const _n0 = createNodes(() => __UNI_FEATURE_PULL_DOWN_REFRESH__ && !!pageMeta && !!pageMeta.enablePullDownRefresh && (() => {
       const _setTemplateRef2 = Vue.createTemplateRefSetter();
       const _n02 = createComponent(_sfc_main$q, {
         "data-type": () => {
@@ -4891,7 +4886,7 @@ function usePageBody(meta, renderPage, options = {}) {
       Vue.renderEffect(() => _setTemplateRef2(_n02, refreshRef));
       return _n02;
     })());
-    const _n3 = Vue.createPlainElement("uni-page-body", { $: [
+    const _n2 = Vue.createPlainElement("uni-page-body", { $: [
       () => options.attrs,
       {
         "data-page": () => meta.route,
@@ -4907,14 +4902,11 @@ function usePageBody(meta, renderPage, options = {}) {
       },
       () => pageRefresh.value
     ] }, Vue.extend(() => {
-      const _n1 = createNodes(() => renderPage(), () => (() => {
-        const _n02 = createComponent(ResizeSensor, { onResize: () => resize }, null, true);
-        return _n02;
-      })());
+      const _n1 = createNodes(() => renderPage());
       return _n1;
     }, { _: 1 }));
-    Vue.renderEffect(() => _setTemplateRef(_n3, setBodyRef));
-    return [_n0, _n3];
+    Vue.renderEffect(() => _setTemplateRef(_n2, setBodyRef));
+    return [_n0, _n2];
   })();
 }
 const PageComponent = /* @__PURE__ */ defineSystemComponent({

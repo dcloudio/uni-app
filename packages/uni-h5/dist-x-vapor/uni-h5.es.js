@@ -12182,14 +12182,22 @@ function usePageBody(meta, renderPage, options = {}) {
   const pageMeta = __UNI_FEATURE_PULL_DOWN_REFRESH__ ? meta : null;
   const refreshRef = ref(null);
   const bodyRef = ref(null);
+  const bodyResizeObserver = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(resize);
   useBackgroundColorContent(meta, bodyRef);
   function setBodyRef(element) {
     var _a;
-    element == null ? void 0 : element.addEventListener("error", onImageError, true);
+    if (!element) {
+      return;
+    }
+    element.addEventListener("error", onImageError, true);
     bodyRef.value = element;
     (_a = options.onElement) == null ? void 0 : _a.call(options, element);
+    bodyResizeObserver == null ? void 0 : bodyResizeObserver.observe(element);
   }
-  const _pageRefresh = __UNI_FEATURE_PULL_DOWN_REFRESH__ && pageMeta && (pageMeta.enablePullDownRefresh || true) ? usePageRefresh(refreshRef, pageMeta) : null;
+  onBeforeUnmount(() => {
+    bodyResizeObserver == null ? void 0 : bodyResizeObserver.disconnect();
+  });
+  const _pageRefresh = __UNI_FEATURE_PULL_DOWN_REFRESH__ && pageMeta && pageMeta.enablePullDownRefresh ? usePageRefresh(refreshRef, pageMeta) : null;
   const pageRefresh = ref(null);
   watch(() => pageMeta == null ? void 0 : pageMeta.enablePullDownRefresh, () => {
     pageRefresh.value = (pageMeta == null ? void 0 : pageMeta.enablePullDownRefresh) ? _pageRefresh : null;
@@ -12208,7 +12216,7 @@ function usePageBody(meta, renderPage, options = {}) {
   }
   return () => (() => {
     const _setTemplateRef = createTemplateRefSetter();
-    const _n0 = createNodes(() => __UNI_FEATURE_PULL_DOWN_REFRESH__ && !!pageMeta && true && (() => {
+    const _n0 = createNodes(() => __UNI_FEATURE_PULL_DOWN_REFRESH__ && !!pageMeta && !!pageMeta.enablePullDownRefresh && (() => {
       const _setTemplateRef2 = createTemplateRefSetter();
       const _n02 = createComponent(_sfc_main$y, {
         "data-type": () => {
@@ -12223,7 +12231,7 @@ function usePageBody(meta, renderPage, options = {}) {
       renderEffect(() => _setTemplateRef2(_n02, refreshRef));
       return _n02;
     })());
-    const _n3 = createPlainElement("uni-page-body", { $: [
+    const _n2 = createPlainElement("uni-page-body", { $: [
       () => options.attrs,
       {
         "data-page": () => meta.route,
@@ -12239,14 +12247,11 @@ function usePageBody(meta, renderPage, options = {}) {
       },
       () => pageRefresh.value
     ] }, extend$1(() => {
-      const _n1 = createNodes(() => renderPage(), () => (() => {
-        const _n02 = createComponent(ResizeSensor, { onResize: () => resize }, null, true);
-        return _n02;
-      })());
+      const _n1 = createNodes(() => renderPage());
       return _n1;
     }, { _: 1 }));
-    renderEffect(() => _setTemplateRef(_n3, setBodyRef));
-    return [_n0, _n3];
+    renderEffect(() => _setTemplateRef(_n2, setBodyRef));
+    return [_n0, _n2];
   })();
 }
 const PageComponent = /* @__PURE__ */ defineSystemComponent({

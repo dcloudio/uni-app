@@ -4725,13 +4725,15 @@ const __moduleId$1 = "packages/uni-h5/src/framework/components/page/pageBody-vap
 function usePageBody(meta, renderPage, options = {}) {
   const pageMeta = __UNI_FEATURE_PULL_DOWN_REFRESH__ ? meta : null;
   const refreshRef = ref(null);
-  const bodyRef = ref(null);
+  ref(null);
   useBackgroundColorContent();
   function setBodyRef(element) {
-    var _a;
-    bodyRef.value = element;
-    (_a = options.onElement) == null ? void 0 : _a.call(options, element);
+    {
+      return;
+    }
   }
+  onBeforeUnmount(() => {
+  });
   const _pageRefresh = null;
   const pageRefresh = ref(null);
   watch(() => pageMeta == null ? void 0 : pageMeta.enablePullDownRefresh, () => {
@@ -4741,7 +4743,7 @@ function usePageBody(meta, renderPage, options = {}) {
     var _a;
     return openBlock(), createBlock(Fragment, null, [normalizeVNode(() => {
       var _a2, _b;
-      return __UNI_FEATURE_PULL_DOWN_REFRESH__ && !!pageMeta && true && (openBlock(), createBlock(_sfc_main$q, {
+      return __UNI_FEATURE_PULL_DOWN_REFRESH__ && !!pageMeta && !!pageMeta.enablePullDownRefresh && (openBlock(), createBlock(_sfc_main$q, {
         ref: refreshRef,
         "data-type": (_a2 = options.attrs) == null ? void 0 : _a2["data-type"],
         style: ((_b = options.attrs) == null ? void 0 : _b["data-type"]) ? options.attrs.style : void 0
@@ -4755,7 +4757,7 @@ function usePageBody(meta, renderPage, options = {}) {
         { overflowY: meta.disableScroll ? "hidden" : void 0 }
       ],
       ref: setBodyRef
-    }, pageRefresh.value), [normalizeVNode(() => renderPage()), normalizeVNode(() => (openBlock(), createBlock(ResizeSensor)))], 16)], 64);
+    }, pageRefresh.value), [normalizeVNode(() => renderPage())], 16)], 64);
   };
 }
 ssrRegisterHelper(usePageBody, __moduleId$1);
