@@ -147,16 +147,9 @@ uni-app uni-page-refresh[data-type] {
   left: 0;
 }
 
-/* input 布局对齐 App 端 */
-uni-app div:where([uni-input]) {
-  height: auto;
-  display: flex;
+/* Input 两种根节点共用默认行高。 */
+uni-app :is(div, input):where([uni-input]) {
   line-height: 1.4em;
-  /* 保留旧 input 的 flex 默认值，不继承基础 view 的纵向布局。 */
-  flex-direction: row;
-  align-items: normal;
-  align-content: normal;
-  justify-content: normal;
 }
 
 /* Textarea 保留旧宿主的尺寸、换行和布局默认值，内部类样式位于 style/vapor/textarea.css。 */

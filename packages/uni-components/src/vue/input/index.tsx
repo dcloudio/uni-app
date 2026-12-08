@@ -1,6 +1,7 @@
 import { onMounted, withModifiers } from 'vue'
 import { defineBuiltInComponent } from '../../helpers/component'
 import { UniElement } from '../../helpers/UniElement'
+import { useScopedAttrs } from '../../helpers/useScopedAttrs'
 import { emits, props, useInput } from './useInput'
 
 export class UniInputElement extends UniElement {
@@ -24,7 +25,6 @@ export default /*#__PURE__*/ defineBuiltInComponent({
       rootRef,
       fieldRef,
       state,
-      scopedAttrsState,
       fixDisabledColor,
       type,
       autocomplete,
@@ -34,6 +34,7 @@ export default /*#__PURE__*/ defineBuiltInComponent({
       onKeyUpEnter,
       onInput,
     } = useInput(props, context)
+    const { state: scopedAttrsState } = useScopedAttrs()
     //#if _X_ && !_NODE_JS_
     onMounted(() => {
       const rootElement = rootRef.value as UniInputElement

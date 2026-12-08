@@ -28,13 +28,16 @@ describe('Web Vapor 标签选择器', () => {
     ).css
   }
 
+  const viewHost = ':is(div,input)'
+  const viewSelector = `${viewHost}:where([uni-view])`
+
   test.each([
-    ['view', 'div:where([uni-view])'],
+    ['view', viewSelector],
     ['text', 'span:where([uni-text])'],
     ['image', 'img:where([uni-image])'],
     ['canvas', 'canvas:where([uni-canvas])'],
     ['web-view', 'iframe:where([uni-web-view])'],
-    ['cover-view', 'div:where([uni-view])'],
+    ['cover-view', viewSelector],
     ['cover-image', 'img:where([uni-image])'],
     ['button', ':is(div,span):where([uni-button])'],
     ['navigator', ':is(div,span):where([uni-navigator])'],
@@ -43,7 +46,9 @@ describe('Web Vapor 标签选择器', () => {
     ['list-view', 'div:where([uni-list-view])'],
     ['waterflow', 'div:where([uni-waterflow])'],
     ['match-media', 'div:where([uni-match-media])'],
-    ['v-uni-input', 'div:where([uni-input])'],
+    ['input', ':is(input,div):where([uni-input])'],
+    ['v-uni-input', ':is(input,div):where([uni-input])'],
+    ['textarea', 'div:where([uni-textarea])'],
     ['page', 'uni-page-body'],
   ])('%s 保留标签权重并匹配对应宿主', async (input, output) => {
     expect(await css(`${input} { color: red }`)).toBe(
@@ -57,12 +62,12 @@ describe('Web Vapor 标签选择器', () => {
         'view.active > text:hover, button + image[data-name="view"]::before { color:red }'
       )
     ).toBe(
-      'div:where([uni-view]).active > span:where([uni-text]):hover, :is(div,span):where([uni-button]) + img:where([uni-image])[data-name="view"]::before { color:red }'
+      `${viewSelector}.active > span:where([uni-text]):hover, :is(div,span):where([uni-button]) + img:where([uni-image])[data-name="view"]::before { color:red }`
     )
     expect(
       await css(':is(view, button):not(.text) ~ image { color:red }')
     ).toBe(
-      ':is(div:where([uni-view]), :is(div,span):where([uni-button])):not(.text) ~ img:where([uni-image]) { color:red }'
+      `:is(${viewSelector}, :is(div,span):where([uni-button])):not(.text) ~ img:where([uni-image]) { color:red }`
     )
   })
 
@@ -80,15 +85,33 @@ describe('Web Vapor 标签选择器', () => {
     expect(await css(source)).toBe(source)
   })
 
+  test.each(['input:where([uni-input])', 'input[uni-input]'])(
+    '保留只匹配原生 Input 的显式选择器：%s',
+    async (selector) => {
+      const source = `${selector}::placeholder { color:red }`
+      expect(await css(source)).toBe(source)
+    }
+  )
+
+  test('Input 占位伪元素保留在同一条规则，重复处理不改写宿主分支', async () => {
+    const source = 'input::placeholder, .hint { color:red }'
+    const output = await css(source)
+    expect(output).toBe(
+      ':is(input,div):where([uni-input])::placeholder, .hint { color:red }'
+    )
+    expect(await css(output)).toBe(output)
+  })
+
   test.each([
-    ['view', 'view', 'div'],
+    ['view', 'view', viewHost],
     ['text', 'text', 'span'],
     ['image', 'image', 'img'],
     ['canvas', 'canvas', 'canvas'],
     ['button', 'button', ':is(div,span)'],
     ['navigator', 'navigator', ':is(div,span)'],
     ['progress', 'progress', 'div'],
-    ['cover-view', 'view', 'div'],
+    ['cover-view', 'view', viewHost],
+    ['v-uni-input', 'input', ':is(input,div)'],
     ['v-uni-image', 'image', 'img'],
   ])('%s 已有身份时只转换宿主，重复处理保持不变', async (tag, marker, host) => {
     const source = `${tag}:where([uni-${marker}][hidden]) { color:red }`
@@ -108,7 +131,7 @@ describe('Web Vapor 标签选择器', () => {
     '不把其他分支、后代、否定条件或其他身份当成 View 标识：%s',
     async (suffix) => {
       expect(await css(`view${suffix} { color:red }`)).toBe(
-        `div:where([uni-view])${suffix} { color:red }`
+        `${viewSelector}${suffix} { color:red }`
       )
     }
   )
@@ -138,7 +161,7 @@ describe('Web Vapor 标签选择器', () => {
     expect(result.errors).toEqual([])
     const output = await css(result.code)
     expect(output).toContain(
-      'div:where([uni-view]) > span:where([uni-text])[data-v-test]'
+      `${viewSelector} > span:where([uni-text])[data-v-test]`
     )
     expect(output).toContain(
       ':is(div,span):where([uni-button])[data-v-test] img:where([uni-image])'
@@ -200,7 +223,7 @@ describe('Web Vapor 标签选择器', () => {
   test('复用项目 DOM2 开关，不依赖派生的 VAPOR 环境变量', async () => {
     delete process.env.UNI_APP_X_VAPOR
     expect(await css('view { color:red }')).toBe(
-      'div:where([uni-view]) { color:red }'
+      `${viewSelector} { color:red }`
     )
     process.env.UNI_APP_X_VAPOR = 'true'
     delete process.env.UNI_APP_X_DOM2
@@ -223,6 +246,30 @@ describe('Web Vapor 标签选择器', () => {
       expect(await count('web-view')).toBe(1)
       expect(await count('progress')).toBe(1)
       expect(await count('button')).toBe(2)
+    } finally {
+      dom.window.close()
+    }
+  })
+
+  test('Input 选择器匹配两种组件根，不匹配未带标识的原生控件', async () => {
+    const { JSDOM } = jest.requireActual('jsdom')
+    const dom = new JSDOM(
+      '<input id="native" uni-input uni-view><div id="custom" uni-input uni-view><input></div><input><div id="view" uni-view></div>'
+    )
+    try {
+      async function getMatchedIds(tag: string) {
+        const output = await css(`${tag} { color:red }`)
+        const { selector } = postcss.parse(output).first as postcss.Rule
+        const matches = dom.window.document.querySelectorAll(selector)
+        return Array.from(matches, (node: Element) => node.id)
+      }
+      expect(await getMatchedIds('input')).toEqual(['native', 'custom'])
+      expect(await getMatchedIds('view')).toEqual(['native', 'custom', 'view'])
+      expect(await getMatchedIds('cover-view')).toEqual([
+        'native',
+        'custom',
+        'view',
+      ])
     } finally {
       dom.window.close()
     }

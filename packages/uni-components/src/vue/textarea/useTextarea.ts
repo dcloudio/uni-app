@@ -14,6 +14,7 @@ import {
   props as fieldProps,
   useField,
 } from '../../helpers/useField'
+import { useScopedAttrs } from '../../helpers/useScopedAttrs'
 
 export const props = /*#__PURE__*/ extend({}, fieldProps, {
   placeholderClass: {
@@ -56,8 +57,12 @@ export function useTextarea(
 ) {
   const rootRef: Ref<HTMLElement | null> = ref(null)
   const wrapperRef: Ref<HTMLElement | null> = ref(null)
-  const { fieldRef, state, scopedAttrsState, fixDisabledColor, trigger } =
-    useField(props, rootRef, emit)
+  const { fieldRef, state, fixDisabledColor, trigger } = useField(
+    props,
+    rootRef,
+    emit
+  )
+  const { state: scopedAttrsState } = useScopedAttrs()
   const valueCompute = computed(() => state.value.split(LINEFEED))
   const isDone = computed(() => ConfirmTypes.includes(props.confirmType))
   const heightRef = ref(0)

@@ -174,7 +174,6 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
         useUserAction: () => ({ state: { userAction: true } }),
       },
       './useKeyboard': { props: {}, emit: [], useKeyboard() {} },
-      './useScopedAttrs': { useScopedAttrs: () => ({ state: { attrs: {} } }) },
     })
     const fieldHelpers = {
       ...fields,
@@ -198,6 +197,10 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
         '@vue/shared': shared,
         '@dcloudio/uni-shared': { LINEFEED: '\n' },
         '../../helpers/useField': fieldHelpers,
+        '../../helpers/useScopedAttrs': evaluate(
+          await preprocess('helpers/useScopedAttrs.ts', true),
+          { vue }
+        ),
       }
     )
     for (const name of ['input', 'textarea']) {
@@ -411,9 +414,13 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
       )
       await vue.nextTick()
       const element = host.querySelector(name) as HTMLInputElement
-      expect(host.querySelectorAll(`div[uni-${name}][uni-view]`)).toHaveLength(
-        1
-      )
+      if (name === 'input') {
+        expect(host.firstElementChild).toBe(element)
+      } else {
+        expect(
+          host.querySelectorAll('div[uni-textarea][uni-view]')
+        ).toHaveLength(1)
+      }
       expect(element.value).toBe('initial')
       element.value = 'edited'
       element.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
@@ -446,6 +453,7 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
       const component = vue.createComponent(inputs.input, {
         value: () => value.value,
         id: () => 'native-input',
+        placeholder: () => '请输入',
       })
       vue.setStaticTemplateRef(component, node)
       vue.onMounted(() => {
@@ -459,12 +467,14 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
       const root = node.value
       expect(root).toBe(mountedRoot)
       expect(root).toBe(host.querySelector('#native-input'))
-      expect(root).toBeInstanceOf(dom.window.HTMLDivElement)
+      expect(root).toBeInstanceOf(dom.window.HTMLInputElement)
       expect(root).toBeInstanceOf(NativeUniElement)
-      expect(root).toBeInstanceOf(nativeElements.UniViewElement)
       expect(root).toBeInstanceOf(inputElement.UniInputElement)
-      expect(root.tagName).toBe('DIV')
-      expect(root.constructor).toBe(dom.window.HTMLDivElement)
+      expect(root).toBe(host.firstElementChild)
+      expect(host.children).toHaveLength(1)
+      expect(root.children).toHaveLength(0)
+      expect(root.placeholder).toBe('请输入')
+      expect(root.constructor).toBe(dom.window.HTMLInputElement)
       expect(root.setAttribute).toBe(dom.window.Element.prototype.setAttribute)
       expect(root.removeAttribute).toBe(
         dom.window.Element.prototype.removeAttribute
@@ -472,13 +482,15 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
       expect(root.attachVmProps).toBeUndefined()
       expect(root.__uniDataset).toBeUndefined()
       expect(dom.window.customElements.get('uni-input')).toBeUndefined()
-      const field = root.querySelector('input')
-      const focus = jest.spyOn(field, 'focus')
+      expect(root.focus).toBe(dom.window.HTMLElement.prototype.focus)
+      await expect(root.getBoundingClientRectAsync()).resolves.toMatchObject({
+        width: 0,
+        height: 0,
+      })
       root.focus({ preventScroll: true })
-      expect(focus).toHaveBeenCalledWith({ preventScroll: true })
-      expect(document.activeElement).toBe(field)
+      expect(document.activeElement).toBe(root)
       root.value = 'manual'
-      expect(field.value).toBe('manual')
+      expect(root.value).toBe('manual')
       value.value = 'updated'
       await vue.nextTick()
       expect(root.value).toBe('updated')
@@ -486,12 +498,106 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
       expect(initialized).toHaveBeenCalledTimes(1)
       class Derived extends inputElement.UniInputElement {}
       expect(root).not.toBeInstanceOf(Derived)
-      const plain = document.createElement('div')
+      const plain = document.createElement('input')
       plain.setAttribute('uni-view', '')
       expect(plain).not.toBeInstanceOf(inputElement.UniInputElement)
     } finally {
       initialized.mockRestore()
     }
+  })
+
+  test('Input 切换根节点时保留直接父组件的 scoped 样式隔离', async () => {
+    const hint = vue.ref('')
+    const Field = vue.defineVaporComponent({
+      __scopeId: 'data-v-field',
+      setup() {
+        const root = document.createElement('section')
+        vue.insert(
+          vue.createComponent(inputs.input, {
+            class: () => 'field',
+            'placeholder-class': () => hint.value,
+            placeholder: () => '请输入',
+          }),
+          root
+        )
+        return root
+      },
+    })
+    const Outer = vue.defineVaporComponent({
+      __scopeId: 'data-v-outer',
+      setup() {
+        const root = document.createElement('article')
+        vue.insert(vue.createComponent(Field), root)
+        return root
+      },
+    })
+    const { host } = mount(() => vue.createComponent(Outer))
+    await vue.nextTick()
+    const field = host.querySelector('input[uni-input].field')!
+    expect(field.hasAttribute('data-v-field')).toBe(true)
+    expect(field.hasAttribute('data-v-outer')).toBe(false)
+
+    hint.value = 'scoped-hint'
+    await vue.nextTick()
+    const wrapper = host.querySelector('div[uni-input].field')!
+    const placeholder = wrapper.querySelector('.scoped-hint')!
+    expect(wrapper.hasAttribute('data-v-field')).toBe(true)
+    expect(wrapper.hasAttribute('data-v-outer')).toBe(false)
+    expect(placeholder.hasAttribute('data-v-field')).toBe(true)
+    expect(placeholder.hasAttribute('data-v-outer')).toBe(false)
+    expect(field.hasAttribute('data-v-field')).toBe(false)
+
+    hint.value = ''
+    await vue.nextTick()
+    expect(host.querySelector('input[uni-input].field')).toBe(field)
+    expect(field.hasAttribute('data-v-field')).toBe(true)
+    expect(field.hasAttribute('data-v-outer')).toBe(false)
+  })
+
+  test('Input 占位节点只继承外部类来源的作用域', async () => {
+    const Field = vue.defineVaporComponent({
+      __scopeId: 'data-v-field',
+      setup() {
+        const root = document.createElement('section')
+        vue.insert(
+          [
+            vue.createComponent(inputs.input, {
+              'placeholder-class': () => 'scoped-hint secondary-hint',
+              placeholder: () => '外部占位类',
+            }),
+            vue.createComponent(inputs.input, {
+              'placeholder-style': () => 'color: red',
+              placeholder: () => '占位行内样式',
+            }),
+          ],
+          root
+        )
+        return root
+      },
+    })
+    const Outer = vue.defineVaporComponent({
+      __scopeId: 'data-v-outer',
+      setup() {
+        const root = document.createElement('article')
+        vue.insert(vue.createComponent(Field), root)
+        return root
+      },
+    })
+    const { host } = mount(() => vue.createComponent(Outer))
+    await vue.nextTick()
+    const [classHint, styleHint] = Array.from(
+      host.querySelectorAll<HTMLElement>('.uni-input-placeholder')
+    )
+    expect(Array.from(classHint.classList)).toEqual([
+      'uni-input-placeholder',
+      'scoped-hint',
+      'secondary-hint',
+    ])
+    expect(classHint.hasAttribute('data-v-field')).toBe(true)
+    expect(classHint.hasAttribute('data-v-outer')).toBe(false)
+    expect(styleHint.style.color).toBe('red')
+    expect(styleHint.hasAttribute('data-v-field')).toBe(false)
+    expect(styleHint.hasAttribute('data-v-outer')).toBe(false)
   })
 
   test('Input 的业务 dataset 透传保留原始值，实例隔离且不拦截手动属性操作', async () => {
@@ -509,7 +615,7 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
       vue.createComponent(inputs.input),
     ])
     const [first, second] = Array.from(
-      host.querySelectorAll('div[uni-input]')
+      host.querySelectorAll('input[uni-input]')
     ) as any[]
     const dataset = first.dataset
     expect(dataset.get('payload')).toBe(data.value)
@@ -530,123 +636,360 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
     expect(first.hasAttribute('data-payload')).toBe(false)
   })
 
-  test('Input 搜索表单与禁用修复分支切换后，Element 仍访问当前输入节点', async () => {
-    jest.useFakeTimers()
-    fixDisabledColor = true
-    const props = vue.reactive({
-      disabled: false,
-      confirmType: 'search',
-      value: 'initial',
-    })
-    const confirm = jest.fn()
-    const { host } = mount(() =>
-      vue.createComponent(inputs.input, {
-        disabled: () => props.disabled,
-        confirmType: () => props.confirmType,
-        value: () => props.value,
-        onConfirm: () => confirm,
+  test.each([
+    ['custom-hint', undefined],
+    [undefined, 'color: red'],
+    ['input-placeholder', 'color: red'],
+  ])(
+    'Input 自定义占位在内容层内切换，class=%s、style=%s',
+    async (placeholderClass, placeholderStyle) => {
+      const props = vue.reactive({
+        placeholderClass,
+        placeholderStyle,
+        placeholder: '请输入',
       })
-    )
-    const root = host.querySelector('div[uni-input]') as any
-    let field = root.querySelector('input')
-    expect(field.parentElement.tagName).toBe('FORM')
-    expect(root.hasAttribute('uni-disabled')).toBe(false)
-    field.value = 'search'
-    field.dispatchEvent(
-      new dom.window.KeyboardEvent('keyup', { key: 'Enter', bubbles: true })
-    )
-    expect(confirm.mock.calls[0][0].detail.value).toBe('search')
-    props.disabled = true
-    await vue.nextTick()
-    const readonly = root.querySelector('input')
-    expect(readonly).not.toBe(field)
-    expect(readonly.readOnly).toBe(true)
-    expect(root.hasAttribute('uni-disabled')).toBe(true)
-    root.value = 'readonly'
-    expect(readonly.value).toBe('readonly')
-    expect(root.value).toBe('readonly')
-    props.disabled = false
-    props.confirmType = 'done'
-    await vue.nextTick()
-    field = root.querySelector('input')
-    expect(root.querySelector('form')).toBeNull()
-    expect(field.readOnly).toBe(false)
-    expect(root.hasAttribute('uni-disabled')).toBe(false)
-    root.focus()
-    expect(document.activeElement).toBe(field)
-    root.value = 'restored'
-    expect(field.value).toBe('restored')
-    props.disabled = true
-    await vue.nextTick()
-    expect(root.querySelector('input').readOnly).toBe(true)
-    props.value = 'after-search'
-    await vue.nextTick()
-    expect(root.value).toBe('after-search')
-    props.confirmType = 'search'
-    props.disabled = false
-    await vue.nextTick()
-    expect(root.querySelector('form input')).not.toBeNull()
-    expect(root.querySelector('input').readOnly).toBe(false)
-    props.value = 'twice'
-    await vue.nextTick()
-    jest.advanceTimersByTime(100)
-    await vue.nextTick()
-    expect(root.value).toBe('twice')
-  })
+      const { host } = mount(() =>
+        vue.createComponent(inputs.input, {
+          placeholderClass: () => props.placeholderClass,
+          placeholderStyle: () => props.placeholderStyle,
+          placeholder: () => props.placeholder,
+        })
+      )
+      await vue.nextTick()
+      const root = host.querySelector('div[uni-input][uni-view]')!
+      const content = root.querySelector(':scope > .uni-input-content')!
+      const field = content.querySelector<HTMLInputElement>(':scope > input')!
+      const getPlaceholder = () =>
+        content.querySelector<HTMLElement>(':scope > .uni-input-placeholder')
+      const placeholder = getPlaceholder()!
+      expect(host.firstElementChild).toBe(root)
+      expect(Array.from(root.children)).toEqual([content])
+      expect(Array.from(content.children)).toEqual([field, placeholder])
+      expect(field.placeholder).toBe('')
+      expect(placeholder.textContent).toBe('请输入')
+      if (placeholderClass) {
+        expect(placeholder.classList.contains(placeholderClass)).toBe(true)
+      }
+      expect(placeholder.style.color).toBe(placeholderStyle ? 'red' : '')
 
-  test.each([false, true])(
-    'Input 搜索模式反复切换后保持值同步、事件和根节点身份，禁用修复=%s',
-    async (fixDisabled) => {
+      props.placeholderClass = 'updated-hint'
+      props.placeholderStyle = 'color: blue'
+      props.placeholder = '更新后的占位'
+      await vue.nextTick()
+      expect(host.firstElementChild).toBe(root)
+      expect(root.querySelector('input')).toBe(field)
+      expect(getPlaceholder()).toBe(placeholder)
+      expect(placeholder.classList.contains('updated-hint')).toBe(true)
+      expect(placeholder.style.color).toBe('blue')
+      expect(placeholder.textContent).toBe('更新后的占位')
+
+      field.value = '已输入'
+      field.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
+      await vue.nextTick()
+      expect(getPlaceholder()).toBeNull()
+      expect(Array.from(content.children)).toEqual([field])
+      field.value = ''
+      field.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
+      await vue.nextTick()
+      expect(getPlaceholder()?.textContent).toBe('更新后的占位')
+      expect(root.querySelector('input')).toBe(field)
+
+      props.placeholderClass = ''
+      await vue.nextTick()
+      expect(host.firstElementChild).toBe(root)
+      expect(getPlaceholder()?.classList.contains('updated-hint')).toBe(false)
+      expect(getPlaceholder()?.style.color).toBe('blue')
+
+      props.placeholderStyle = ''
+      await vue.nextTick()
+      expect(host.firstElementChild).toBe(field)
+      expect(host.childNodes).toHaveLength(1)
+      expect(root.isConnected).toBe(false)
+      expect(field.placeholder).toBe('更新后的占位')
+    }
+  )
+
+  test.each([undefined, 'custom-hint'])(
+    'Input 的 Enter 只触发 confirm，保留普通 keyup 和捕获监听，class=%s',
+    (placeholderClass) => {
+      const calls: string[] = []
+      const { host } = mount(() =>
+        vue.createComponent(inputs.input, {
+          ...(placeholderClass === undefined
+            ? {}
+            : { placeholderClass: () => placeholderClass }),
+          onConfirm: () => () => calls.push('confirm'),
+          onKeydown: () => () => calls.push('keydown'),
+          onKeyupCapture: () => () => calls.push('keyup-capture'),
+          onKeyup: () => () => calls.push('keyup'),
+          onKeyupOnce: () => () => calls.push('keyup-once'),
+        })
+      )
+      const field = host.querySelector('input')!
+      function press(key: string) {
+        for (const type of ['keydown', 'keyup']) {
+          field.dispatchEvent(
+            new dom.window.KeyboardEvent(type, { key, bubbles: true })
+          )
+        }
+      }
+      press('Enter')
+      expect(calls.splice(0)).toEqual(['keydown', 'keyup-capture', 'confirm'])
+      press('a')
+      expect(calls.splice(0)).toEqual([
+        'keydown',
+        'keyup-capture',
+        'keyup',
+        'keyup-once',
+      ])
+      press('b')
+      expect(calls).toEqual(['keydown', 'keyup-capture', 'keyup'])
+    }
+  )
+
+  test.each([undefined, 'custom-hint'])(
+    'Input 切换搜索和禁用时复用原生输入、保留事件和 ref，class=%s',
+    async (placeholderClass) => {
       jest.useFakeTimers()
-      fixDisabledColor = fixDisabled
-      const props = vue.reactive({ confirmType: 'search', value: 'initial' })
+      fixDisabledColor = true
+      const props = vue.reactive({
+        confirmType: 'search',
+        disabled: false,
+        value: 'initial',
+      })
+      const confirm = jest.fn()
       const update = jest.fn()
       const node = vue.shallowRef()
       const { host } = mount(() => {
         const component = vue.createComponent(inputs.input, {
           confirmType: () => props.confirmType,
+          disabled: () => props.disabled,
           modelValue: () => props.value,
+          ...(placeholderClass === undefined
+            ? {}
+            : { placeholderClass: () => placeholderClass }),
+          onConfirm: () => confirm,
           'onUpdate:modelValue': () => update,
         })
         vue.setStaticTemplateRef(component, node)
         return component
       })
+      await vue.nextTick()
       const root = node.value
-      const focus = root.focus
-      const descriptor = Object.getOwnPropertyDescriptor(root, 'value')
-      for (let i = 0; i < 4; i++) {
-        const previous = root.querySelector('input')
-        props.confirmType = i % 2 ? 'search' : 'done'
-        await vue.nextTick()
-        props.value = 'value-' + i
-        await vue.nextTick()
-        // useField 的外部值同步保留既有 100ms 节流，先完成该任务再检查渲染结果。
-        jest.advanceTimersByTime(100)
-        await vue.nextTick()
-        const field = root.querySelector('input')
-        expect(field).not.toBe(previous)
-        expect(root.value).toBe(props.value)
-        expect(field.value).toBe(props.value)
-        expect(node.value).toBe(root)
-        expect(host.querySelectorAll('div[uni-input]')).toHaveLength(1)
-        expect(root.querySelectorAll('input')).toHaveLength(1)
-        expect(root.focus).toBe(focus)
-        expect(Object.getOwnPropertyDescriptor(root, 'value')).toEqual(
-          descriptor
-        )
-        root.focus()
-        expect(document.activeElement).toBe(field)
-        update.mockClear()
-        field.value = 'typed-' + i
-        field.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
-        await vue.nextTick()
-        jest.advanceTimersByTime(100)
-        await vue.nextTick()
-        expect(update).toHaveBeenCalledTimes(1)
-        expect(update).toHaveBeenCalledWith(field.value)
-      }
+      const field = host.querySelector('input')!
+      const form = document.createElement('form')
+      document.body.append(form)
+      form.append(host)
+      expect(root).toBe(host.firstElementChild)
+      expect(root).toBeInstanceOf(inputElement.UniInputElement)
+      expect(field.type).toBe('search')
+      expect(field.form).toBeNull()
+      expect(host.querySelector('form')).toBeNull()
+      root.value = 'search'
+      field.dispatchEvent(
+        new dom.window.KeyboardEvent('keyup', { key: 'Enter', bubbles: true })
+      )
+      expect(confirm.mock.calls[0][0].detail.value).toBe('search')
+
+      root.focus()
+      expect(document.activeElement).toBe(field)
+      props.disabled = true
+      props.confirmType = 'done'
+      await vue.nextTick()
+      expect(field.readOnly).toBe(true)
+      expect(root.hasAttribute('uni-disabled')).toBe(true)
+      expect(document.activeElement).not.toBe(field)
+      expect(field.type).toBe('text')
+      expect(field.form).toBe(form)
+
+      props.disabled = false
+      props.confirmType = 'search'
+      props.value = 'updated'
+      await vue.nextTick()
+      jest.advanceTimersByTime(100)
+      await vue.nextTick()
+      expect(field.readOnly).toBe(false)
+      expect(root.hasAttribute('uni-disabled')).toBe(false)
+      expect(field.form).toBeNull()
+      expect(field.type).toBe('search')
+      expect(root.value).toBe('updated')
+      expect(node.value).toBe(root)
+      expect(Array.from(host.querySelectorAll('input'))).toEqual([field])
+      root.focus()
+      expect(document.activeElement).toBe(field)
+      field.value = 'typed'
+      field.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
+      await vue.nextTick()
+      expect(update.mock.calls).toEqual([['typed']])
     }
   )
+
+  test.each([
+    ['placeholder-class', 'uni-input-placeholder-class'],
+    ['placeholder-style', 'color: red'],
+  ])('Input 的 %s 从空到非空再清空时复用原生节点', async (prop, custom) => {
+    const hint = vue.ref('')
+    const mounted = vue.ref(true)
+    const confirm = jest.fn()
+    const update = jest.fn()
+    const keyup = jest.fn()
+    const { host } = mount(() =>
+      vue.createIf(
+        () => mounted.value,
+        () =>
+          vue.createComponent(inputs.input, {
+            [prop]: () => hint.value,
+            id: () => 'dynamic-input',
+            class: () => 'custom-field',
+            style: () => 'padding: 5px',
+            placeholder: () => (hint.value ? '自定义占位' : '原生占位'),
+            confirmHold: () => true,
+            onConfirm: () => confirm,
+            'onUpdate:value': () => update,
+            onKeyup: () => keyup,
+          })
+      )
+    )
+    await vue.nextTick()
+    const field = host.querySelector('input')!
+    expect(host.firstElementChild).toBe(field)
+    expect(field.placeholder).toBe('原生占位')
+    field.focus()
+    field.value = 'typed'
+    field.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
+    field.setSelectionRange(1, 3, 'backward')
+    expect(update.mock.calls).toEqual([['typed']])
+
+    function checkField() {
+      expect(Array.from(host.querySelectorAll('input'))).toEqual([field])
+      expect(field.value).toBe('typed')
+      expect(document.activeElement).toBe(field)
+      expect([
+        field.selectionStart,
+        field.selectionEnd,
+        field.selectionDirection,
+      ]).toEqual([1, 3, 'backward'])
+    }
+    function press(key: string) {
+      field.dispatchEvent(
+        new dom.window.KeyboardEvent('keyup', { key, bubbles: true })
+      )
+    }
+
+    hint.value = custom
+    await vue.nextTick()
+    const wrapper = host.querySelector<HTMLDivElement & { value: string }>(
+      'div[uni-input].custom-field'
+    )!
+    expect(host.firstElementChild).toBe(wrapper)
+    expect(wrapper.id).toBe('dynamic-input')
+    expect(wrapper.style.padding).toBe('5px')
+    expect(wrapper.value).toBe('typed')
+    expect(field.id).toBe('')
+    expect(field.className).toBe('uni-input-input')
+    expect(field.style.padding).toBe('')
+    expect(field.placeholder).toBe('')
+    expect(wrapper.querySelector('.uni-input-placeholder')).toBeNull()
+    checkField()
+    press('a')
+    press('Enter')
+    expect(keyup).toHaveBeenCalledTimes(1)
+    expect(confirm).toHaveBeenCalledTimes(1)
+
+    hint.value = ''
+    await vue.nextTick()
+    expect(host.firstElementChild).toBe(field)
+    expect(field.id).toBe('dynamic-input')
+    expect(field.classList.contains('custom-field')).toBe(true)
+    expect(field.style.padding).toBe('5px')
+    expect(field.placeholder).toBe('原生占位')
+    expect(wrapper.isConnected).toBe(false)
+    checkField()
+    press('b')
+    press('Enter')
+    expect(keyup).toHaveBeenCalledTimes(2)
+    expect(confirm).toHaveBeenCalledTimes(2)
+    expect(update.mock.calls).toEqual([['typed']])
+
+    hint.value = custom
+    await vue.nextTick()
+    checkField()
+    mounted.value = false
+    await vue.nextTick()
+    expect(host.children).toHaveLength(0)
+    expect(field.isConnected).toBe(false)
+  })
+
+  test.each([
+    ['', ''],
+    ['custom-hint', ''],
+    ['custom-hint', '已输入'],
+  ])('Input 接管服务端输入节点，class=%s、value=%s', async (hint, value) => {
+    const fieldHTML = `<input class="uni-input-input" value="${value}" type="text" maxlength="Infinity" step="" enterkeyhint="done" autocomplete="off" inputmode="text" ${
+      hint ? '' : 'uni-input uni-view placeholder="请输入"'
+    }>`
+    const placeholderHTML = value
+      ? '<!---->'
+      : '<div class="uni-input-placeholder custom-hint">请输入</div>'
+    const host = document.createElement('div')
+    host.innerHTML = hint
+      ? `<div uni-input uni-view><div class="uni-input-content">${fieldHTML}${placeholderHTML}</div></div>`
+      : fieldHTML
+    document.body.appendChild(host)
+    const root = host.firstElementChild
+    const field = host.querySelector('input')!
+    const placeholder = host.querySelector('.uni-input-placeholder')
+    const app = vue.createVaporSSRApp(inputs.input, {
+      placeholderClass: hint,
+      placeholder: '请输入',
+      value,
+    })
+    app.config.warnHandler = (message: string) => {
+      throw new Error(message)
+    }
+    apps.push(app)
+    app.mount(host)
+    await vue.nextTick()
+    expect(host.firstElementChild).toBe(root)
+    expect(host.querySelector('input')).toBe(field)
+    expect(host.querySelector('.uni-input-placeholder')).toBe(placeholder)
+    expect(field.value).toBe(value)
+  })
+
+  test('Input 回退到 insertBefore 时等组字结束再切换根节点', async () => {
+    const hint = vue.ref('custom-hint')
+    const update = jest.fn()
+    const { host } = mount(() =>
+      vue.createComponent(inputs.input, {
+        placeholderClass: () => hint.value,
+        placeholder: () => '请输入',
+        'onUpdate:value': () => update,
+      })
+    )
+    await vue.nextTick()
+    const wrapper = host.querySelector('div[uni-input]')!
+    const field = host.querySelector('input')!
+    field.focus()
+    field.dispatchEvent(new dom.window.CompositionEvent('compositionstart'))
+    field.value = 'ni'
+    field.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
+
+    hint.value = ''
+    await vue.nextTick()
+    expect(host.firstElementChild).toBe(wrapper)
+    expect(field.hasAttribute('uni-input')).toBe(false)
+    expect(document.activeElement).toBe(field)
+    expect(update).not.toHaveBeenCalled()
+
+    field.value = '你'
+    field.dispatchEvent(new dom.window.CompositionEvent('compositionend'))
+    await vue.nextTick()
+    expect(host.firstElementChild).toBe(field)
+    expect(field.hasAttribute('uni-input')).toBe(true)
+    expect(field.value).toBe('你')
+    expect(document.activeElement).toBe(field)
+    expect(update.mock.calls).toEqual([['你']])
+  })
 
   test('Textarea 原生根节点保留 value 状态语义，dataset 与属性 API 不受影响', async () => {
     jest.useFakeTimers()

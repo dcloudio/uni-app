@@ -32,7 +32,10 @@ function isPaste(event: InputEvent) {
   return event.inputType === 'insertFromPaste'
 }
 
-type Props = ExtractPropTypes<typeof props>
+type Props = Omit<
+  ExtractPropTypes<typeof props>,
+  'placeholderClass' | 'placeholderStyle'
+>
 type ResetCache = { fn: (() => void) | null }
 function useCache(props: Props, type: ComputedRef<string>) {
   if (type.value === 'number') {
@@ -148,8 +151,11 @@ export function useInput(
   let cache = useCache(props, type)
   let resetCache: ResetCache = { fn: null }
   const rootRef: Ref<HTMLElement | null> = ref(null)
-  const { fieldRef, state, scopedAttrsState, fixDisabledColor, trigger } =
-    useField(props, rootRef, emit, (event, state) => {
+  const { fieldRef, state, fixDisabledColor, trigger } = useField(
+    props,
+    rootRef,
+    emit,
+    (event, state) => {
       if (__X__) {
         return
       }
@@ -215,7 +221,8 @@ export function useInput(
           return false
         }
       }
-    })
+    }
+  )
   watch(
     () => state.value,
     (value) => {
@@ -286,7 +293,6 @@ export function useInput(
     rootRef,
     fieldRef,
     state,
-    scopedAttrsState,
     fixDisabledColor,
     type,
     autocomplete,
