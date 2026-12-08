@@ -81,7 +81,7 @@ export function uniEncryptUniModulesPlugin(): Plugin {
   let resolvedConfig: ResolvedConfig
   const isMp = process.env.UNI_UTS_PLATFORM.startsWith('mp-')
   const useUniAppXAndroidNative = isUniAppXAndroidNative()
-  const encryptModuleOutputFiles: string[] = []
+  const mpModuleIdsByEntryName = isMp ? new Map<string, string>() : undefined
   const virtualEntries = new Map<string, string>()
   return {
     name: 'uni:encrypt-uni-modules',
@@ -90,11 +90,9 @@ export function uniEncryptUniModulesPlugin(): Plugin {
       const build = initEncryptUniModulesBuildOptions(
         process.env.UNI_UTS_PLATFORM,
         process.env.UNI_INPUT_DIR,
-        virtualEntries
+        virtualEntries,
+        mpModuleIdsByEntryName
       )
-      Object.keys(build.rollupOptions?.input || {}).forEach((key) => {
-        encryptModuleOutputFiles.push(key + '.js')
-      })
       return {
         resolve: {
           alias: initEncryptUniModulesAlias(),
@@ -145,17 +143,27 @@ export function uniEncryptUniModulesPlugin(): Plugin {
     },
     generateBundle(_, bundle) {
       Object.keys(bundle).forEach((fileName) => {
-        if (fileName.endsWith('.module.js')) {
-          const uniModuleId = path.basename(fileName).replace('.module.js', '')
-          // 仅旧版 Android x 不需要 js
-          if (!useUniAppXAndroidNative) {
-            const newFileName =
-              'uni_modules/' +
-              fileName.replace('.module.js', '/index.module.js')
-            bundle[newFileName] = bundle[fileName]
-            bundle[newFileName].fileName = newFileName
+        let uniModuleId: string | undefined
+        if (mpModuleIdsByEntryName) {
+          const chunk = bundle[fileName]
+          if (chunk.type === 'chunk' && chunk.isEntry) {
+            uniModuleId = mpModuleIdsByEntryName.get(chunk.name)
           }
-          delete bundle[fileName]
+        } else if (fileName.endsWith('.module.js')) {
+          uniModuleId = path.basename(fileName).replace('.module.js', '')
+        }
+        if (uniModuleId !== undefined) {
+          if (!isMp) {
+            // 仅旧版 Android x 不需要 js
+            if (!useUniAppXAndroidNative) {
+              const newFileName =
+                'uni_modules/' +
+                fileName.replace('.module.js', '/index.module.js')
+              bundle[newFileName] = bundle[fileName]
+              bundle[newFileName].fileName = newFileName
+            }
+            delete bundle[fileName]
+          }
           const pkg = `uni_modules/${uniModuleId}/package.json`
           const compiledModule = getCompiledUniModule(uniModuleId)
           const components: string[] = compiledModule?.meta?.components || []
@@ -185,34 +193,6 @@ export function uniEncryptUniModulesPlugin(): Plugin {
                   : {}),
               }
             ),
-          }
-        } else if (fileName.endsWith('.js')) {
-          if (isMp) {
-            const output = bundle[fileName]
-            if (output.type === 'chunk') {
-              // 组件 js 可能会引用 index.module.js，需要替换路径
-              const relativePath = path.relative(
-                path.dirname(fileName),
-                'index.module.js'
-              )
-              let code = output.code
-              encryptModuleOutputFiles.forEach((file) => {
-                const relativeModulePath = relativePath.replace(
-                  'index.module.js',
-                  file
-                )
-                // import { TuiCharts } from "../../../../tui-xechars_2.0.0.module.js";
-                if (code.includes(relativeModulePath)) {
-                  code = code.replaceAll(
-                    relativeModulePath,
-                    relativeModulePath
-                      .replace('../../', '')
-                      .replace(file, 'index.module.js')
-                  )
-                }
-              })
-              output.code = code
-            }
           }
         }
       })
@@ -417,7 +397,8 @@ function initEncryptUniModulesAlias(): AliasOptions {
 function initEncryptUniModulesBuildOptions(
   platform: typeof process.env.UNI_UTS_PLATFORM,
   inputDir: string,
-  virtualEntries: Map<string, string>
+  virtualEntries: Map<string, string>,
+  mpModuleIdsByEntryName?: Map<string, string>
 ): BuildOptions {
   const modules = parseUniModules(inputDir, platform)
   const moduleNames = Object.keys(modules)
@@ -426,11 +407,14 @@ function initEncryptUniModulesBuildOptions(
   }
   // 生成入口文件
   const input: { [entryAlias: string]: string } = {}
+  mpModuleIdsByEntryName?.clear()
   moduleNames.forEach((module) => {
     const moduleDir = path.resolve(inputDir, 'uni_modules', module)
     const indexEncryptFile = path.resolve(moduleDir, 'index.module.uts')
     const entry = modules[module]
     if (entry.jsEntry) {
+      const entryName = module + '.module'
+      mpModuleIdsByEntryName?.set(entryName, module)
       if (
         entry.kind === 'utssdk' &&
         (platform === 'app-android' || platform === 'app-ios') &&
@@ -439,12 +423,12 @@ function initEncryptUniModulesBuildOptions(
         // 代理入口仅供 Vite 使用，不能作为原生 module 的输入文件。
         const virtualId = `\0uni-module:${module}.js`
         virtualEntries.set(virtualId, entry.jsEntry)
-        input[module + '.module'] = virtualId
+        input[entryName] = virtualId
         return
       }
       fs.writeFileSync(indexEncryptFile, entry.jsEntry)
       // 输出 xxx.module ，确保相对路径的准确性，因为真正引用的时候，是从 @/uni_modules/xxx 引入的
-      input[module + '.module'] = indexEncryptFile
+      input[entryName] = indexEncryptFile
     }
   })
   return {
@@ -457,7 +441,15 @@ function initEncryptUniModulesBuildOptions(
       output: {
         format: 'es',
         banner: ``,
-        entryFileNames: '[name].js',
+        // 小程序入口直接写入插件目录，由 Rollup 生成分块的相对引用。
+        entryFileNames: mpModuleIdsByEntryName
+          ? ({ name }) => {
+              const uniModuleId = mpModuleIdsByEntryName.get(name)
+              return uniModuleId
+                ? `uni_modules/${uniModuleId}/index.module.js`
+                : '[name].js'
+            }
+          : '[name].js',
         assetFileNames(asset) {
           if (asset.name && path.isAbsolute(asset.name)) {
             const uniModuleId = parseUniModuleId(
