@@ -299,8 +299,9 @@ describe('uni-app x 内置 CSS 变量', () => {
             )
           }
           if (lang === 'scss') {
+            // Sass 依赖保留系统路径，区别于上方 PostCSS 导入依赖的正斜杠路径。
             expect(addWatchFile).toHaveBeenCalledWith(
-              normalizePath(path.join(dir, 'bridge.scss'))
+              path.join(dir, 'bridge.scss')
             )
           }
         }
