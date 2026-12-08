@@ -7,6 +7,7 @@ import {
   addMiniProgramComponentPackageRoot,
   addMiniProgramPageJson,
   addMiniProgramUsingComponents,
+  finalizeMiniProgramComponentPackageRoots,
   findChangedJsonFiles,
   findMiniProgramUsingComponents,
   findUsingComponents,
@@ -204,6 +205,47 @@ describe('miniProgram:jsonFile', () => {
         })
         expect(files.has(scoped('pages-a'))).toBe(false)
         expect(files.has(scoped('pages-b'))).toBe(false)
+      }
+    )
+
+    test.each([true, false])(
+      'promotes transitive dependencies regardless of discovery order (second package first: %s)',
+      (secondPackageFirst) => {
+        addMiniProgramAppJson(createSubPackagesAppJson(['pages-a', 'pages-b']))
+        const leaf = 'uni_modules/foo/components/leaf/leaf'
+        for (const name of [component, icon, leaf]) {
+          addMiniProgramComponentPackageRoot(name, 'pages-a', false)
+          addMiniProgramComponentJson(`pages-a/${name}`, { component: true })
+        }
+        if (secondPackageFirst) {
+          addMiniProgramComponentPackageRoot(component, 'pages-b', false)
+        }
+        addMiniProgramUsingComponents(scoped('pages-a'), {
+          icon: `/pages-a/${icon}`,
+        })
+        addMiniProgramUsingComponents(icon, { leaf: `/pages-a/${leaf}` })
+        addMiniProgramUsingComponents(leaf, { icon: `/pages-a/${icon}` })
+        if (!secondPackageFirst) {
+          finalizeMiniProgramComponentPackageRoots()
+          const privateFiles = findChangedJsonFiles()
+          for (const name of [component, icon, leaf]) {
+            expect(privateFiles.has(`pages-a/${name}`)).toBe(true)
+          }
+          addMiniProgramComponentPackageRoot(component, 'pages-b', false)
+        }
+
+        finalizeMiniProgramComponentPackageRoots()
+        const files = findChangedJsonFiles()
+        for (const name of [component, icon, leaf]) {
+          expect(files.has(name)).toBe(true)
+          expect(files.has(`pages-a/${name}`)).toBe(false)
+        }
+        expect(JSON.parse(files.get(component)!).usingComponents.icon).toBe(
+          '../icon/icon'
+        )
+        expect(JSON.parse(files.get(icon)!).usingComponents.leaf).toBe(
+          '../leaf/leaf'
+        )
       }
     )
 
