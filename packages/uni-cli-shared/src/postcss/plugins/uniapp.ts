@@ -12,6 +12,7 @@ import { BG_PROPS } from './constants'
 import { adaptAlipayPageBackground } from './alipayPageBackground'
 import { isUniAppXWebVapor } from '../../x'
 import { parseVueRequest } from '../../vite/utils/url'
+import { createUniCSSVariables } from '../uniCSSVariables'
 
 export interface UniAppCssProcessorOptions {
   unit?: string // 目标单位，默认rem
@@ -240,6 +241,7 @@ const uniapp = (opts?: UniAppCssProcessorOptions) => {
     prepare() {
       return {
         OnceExit(root, { result }) {
+          let builtinVariables: Root | undefined
           root.walkDecls(walkDecls(rpx2unit))
           const rewriteTag = transforms[platform]
           if (
@@ -249,6 +251,18 @@ const uniapp = (opts?: UniAppCssProcessorOptions) => {
               platform?.startsWith('mp-'))
           ) {
             validateRootSelectors(root, result)
+            const { query } = parseVueRequest(result.opts.from || '')
+            if (
+              query.componentType === 'app' &&
+              query.index === 0 &&
+              (isUniAppXWebVapor() || platform?.startsWith('mp-'))
+            ) {
+              // 仅在 App 首个样式入口注入，后续 style 块保持 CSS 层叠。
+              builtinVariables = createUniCSSVariables(
+                opts?.transformRoot ? 'page' : ':root',
+                root
+              )
+            }
           }
           filterPrefersColorScheme(root)
           adaptAlipayPageBackground(root)
@@ -262,6 +276,17 @@ const uniapp = (opts?: UniAppCssProcessorOptions) => {
                 vapor: isUniAppXWebVapor(),
               })
             )
+          }
+          if (builtinVariables) {
+            // 保留 @import、@charset、@layer 顺序声明等头部语句的位置。
+            // Web 的远程 @import 原样保留，由浏览器加载，不参与内置变量裁剪。
+            // 内置声明位于该导入之后，远程同名声明的覆盖顺序不在本次优化范围内。
+            const firstRule = root.nodes.find(
+              (node) =>
+                node.type === 'rule' || (node.type === 'atrule' && node.nodes)
+            )
+            if (firstRule) root.insertBefore(firstRule, builtinVariables)
+            else root.append(builtinVariables)
           }
         },
       }

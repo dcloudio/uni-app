@@ -693,9 +693,6 @@ async function compileCSS(
     devSourcemap,
   } = config.css || {}
   const isModule = modulesOptions !== false && cssModuleRE.test(id)
-  // although at serve time it can work without processing, we do need to
-  // crawl them in order to register watch dependencies.
-  const needInlineImport = code.includes('@import')
   const hasUrl = cssUrlRE.test(code) || cssImageSetRE.test(code)
   const postcssConfig = await resolvePostcssConfig(config)
   const lang = id.match(cssLangRE)?.[1] as CssLang | undefined
@@ -705,7 +702,7 @@ async function compileCSS(
     lang === 'css' &&
     !postcssConfig &&
     !isModule &&
-    !needInlineImport &&
+    !code.includes('@import') &&
     !hasUrl
   ) {
     return { code, map: null }
@@ -780,7 +777,8 @@ async function compileCSS(
   const postcssPlugins =
     postcssConfig && postcssConfig.plugins ? postcssConfig.plugins.slice() : []
 
-  if (needInlineImport) {
+  // 预处理器也可能生成 @import，必须按最终 CSS 判断，兼顾展开和依赖监听。
+  if (code.includes('@import')) {
     postcssPlugins.unshift(
       (await import('postcss-import')).default({
         async resolve(id, basedir) {

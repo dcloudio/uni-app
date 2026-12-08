@@ -1,6 +1,7 @@
 import path from 'path'
 import {
   PAGES_JSON_JS,
+  createUniCSSVariables,
   normalizePath,
   relativeFile,
 } from '@dcloudio/uni-cli-shared'
@@ -144,6 +145,31 @@ export function uniIndependentSubpackagePlugin(
           )
           injectIndependentBootstrap(bundle, pkg.root)
           relocateIndependentStyleChunks(bundle, pkg.root)
+          if (process.env.UNI_APP_X === 'true') {
+            const fileName = `${pkg.root}/common/uni-css-variables${styleExtname}`
+            this.emitFile({
+              type: 'asset',
+              fileName,
+              source: createUniCSSVariables('page').toString(),
+            })
+            // 独立分包不加载主包 App 样式，默认变量由分包内各页面共享。
+            for (const page of pkg.pages) {
+              const pageStyle = `${pkg.root}/${page}${styleExtname}`
+              const source = `@import ${JSON.stringify(
+                relativeFile(pageStyle, fileName)
+              )};\n`
+              const asset = bundle[pageStyle]
+              if (isOutputAsset(asset)) {
+                asset.source =
+                  source +
+                  (typeof asset.source === 'string'
+                    ? asset.source
+                    : Buffer.from(asset.source).toString('utf8'))
+              } else {
+                this.emitFile({ type: 'asset', fileName: pageStyle, source })
+              }
+            }
+          }
           validateIndependentStyleAssets(bundle, pkg.root, styleExtname)
           validateIndependentJsReferences(bundle, pkg.root)
         })
