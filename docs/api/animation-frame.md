@@ -3,7 +3,7 @@
 在下一次重绘之前，调用用户提供的回调函数
 
 ### requestAnimationFrame 兼容性 <Help /> 
-Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 4.25; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61
+运行环境: uni-app x; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 4.25; iOS: x; HarmonyOS: 
 
 
 ### 参数 
@@ -31,7 +31,7 @@ Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 4.25; i
 取消一个先前通过调用 requestAnimationFrame() 方法添加到计划中的动画帧请求
 
 ### cancelAnimationFrame 兼容性 <Help /> 
-Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 4.25; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61
+运行环境: uni-app x; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 4.25; iOS: x; HarmonyOS: 
 
 
 ### 参数 

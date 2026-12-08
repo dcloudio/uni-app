@@ -6,7 +6,7 @@ word-break 属性指定文本在内容框内溢出时的断行规则。
 
 
 ### uni-app x 兼容性 <Help />
-Web: 4.0; Android(VDOM): x; Android(Vapor): 5.31; iOS(VDOM): x; iOS(Vapor): 5.31; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.31
+运行环境: Vapor; Web: 4.0; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x
 
 
 ### App平台拍平（flatten）兼容性 <Help /> @flatten_compatibility
@@ -29,8 +29,8 @@ word-break: normal | break-all | keep-all | break-word;
 ### word-break 的属性值
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
-| normal | Web: 4.0; Android(VDOM): x; Android(Vapor): 5.31; iOS(VDOM): x; iOS(Vapor): 5.31; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.31 | 使用默认的断行规则。 |
-| break-all | Web: 4.0; Android(VDOM): x; Android(Vapor): 5.31; iOS(VDOM): x; iOS(Vapor): 5.31; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.31 | 对于非中日韩文本，可在任意字符间断行。 |
+| normal | 运行环境: Vapor; Web: 4.0; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 使用默认的断行规则。 |
+| break-all | 运行环境: Vapor; Web: 4.0; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 对于非中日韩文本，可在任意字符间断行。 |
 
 
 #### App平台差异

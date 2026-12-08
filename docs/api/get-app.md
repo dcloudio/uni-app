@@ -14,7 +14,7 @@
 `UniApp` 对象可同时在 uts 插件和 uvue 页面中使用，但 `vm` 属性及其相关的 `globalData` 仍然只能在 uvue 页面中使用。
 
 ### getApp 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"Web"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=getApp&amp;sector=miniprogram"},{"title":"Android","group":"Android","subtitle":"uni-app x"},{"title":"Android(Vapor) UTS 插件","group":"Android","subtitle":"Vapor UTS 插件"},{"title":"iOS","group":"iOS","subtitle":"uni-app x"},{"title":"iOS(VDOM) UTS 插件","group":"iOS","subtitle":"VDOM UTS 插件"},{"title":"iOS(Vapor) UTS 插件","group":"iOS","subtitle":"Vapor UTS 插件"},{"title":"HarmonyOS"}],"rows":[["4.0","√","√","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","√","4.31","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.61"]],"status":"PARTIALLY_SUPPORTED"}' />
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=getApp&amp;sector=miniprogram","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","4.0","√","5.21","5.11","5.0"],["VDOM","4.0","√","√","√","4.61"],["Vapor UTS 插件","","","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;",""],["VDOM UTS 插件","","","","4.31",""]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2]},{"group":0,"environment":"vdom","sharedColumns":[1,2]},{"group":0,"environment":"vaporPlugin"},{"group":0,"environment":"vdomPlugin"}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 
@@ -29,16 +29,16 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| vm | [ComponentPublicInstance](/vue/options-api.md#component-instance) | 否 | Web: 4.31; 微信小程序: x; Android: 4.31; Android(Vapor) UTS 插件: x; iOS: 4.31; iOS UTS 插件: x; HarmonyOS: 4.61 | App vue 实例对象 |
-| globalData | Record\<K, T> | 是 | Web: 4.31; 微信小程序: x; Android: 4.31; Android(Vapor) UTS 插件: x; iOS: 4.31; iOS(Vapor) UTS 插件: x; HarmonyOS: 4.61 | 全局对象 |
-| ~~$vm~~ | [ComponentPublicInstance](/vue/options-api.md#component-instance) | 否 | Web: 4.31; 微信小程序: x; Android: 4.31; Android(Vapor) UTS 插件: x; iOS: 4.31; iOS UTS 插件: x; HarmonyOS: 4.61 | App vue 实例对象  **已废弃，仅为了向下兼容保留** |
+| vm | [ComponentPublicInstance](/vue/options-api.md#component-instance) | 否 | 运行环境: Vapor; Web: 4.31; 微信小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.31; 微信小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; Android: x; iOS: x; HarmonyOS: ; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  | App vue 实例对象 |
+| globalData | Record\<K, T> | 是 | 运行环境: Vapor; Web: 4.31; 微信小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.31; 微信小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; Android: x; iOS: x; HarmonyOS:  | 全局对象 |
+| ~~$vm~~ | [ComponentPublicInstance](/vue/options-api.md#component-instance) | 否 | 运行环境: Vapor; Web: 4.31; 微信小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.31; 微信小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; Android: x; iOS: x; HarmonyOS: ; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  | App vue 实例对象  **已废弃，仅为了向下兼容保留** |
 #### UniApp 的方法 @uniapp-values 
 
 #### getAndroidApplication(): Application @getandroidapplication
 getAndroidApplication
 获取 Android 应用 Application 上下文
 ##### getAndroidApplication 兼容性 <Help /> 
-Web: x; 微信小程序: x; Android(VDOM): 4.31; Android(Vapor): x; iOS: x; HarmonyOS: x
+运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.31; iOS: x; HarmonyOS: x
 
 
 
@@ -53,7 +53,7 @@ Web: x; 微信小程序: x; Android(VDOM): 4.31; Android(Vapor): x; iOS: x; Harm
 getHarmonyAbility
 获取 鸿蒙应用 Ability 实例
 ##### getHarmonyAbility 兼容性 <Help /> 
-Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x
+运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61
 
 
 
@@ -68,19 +68,19 @@ Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS(VDOM): 4.61; HarmonyOS
 restart
 重启应用
 ##### restart 兼容性 <Help /> 
-Web: x; 微信小程序: 5.36; Android(VDOM): x; Android(Vapor): 5.31; iOS(VDOM): x; iOS(Vapor): 5.31; HarmonyOS: x
+运行环境: Vapor; Web: x; 微信小程序: 5.36; Android: 5.31; iOS: 5.31; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 5.36; Android: x; iOS: x; HarmonyOS: x
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| options | **UniAppRestartOptions** | 否 | Web: x; HarmonyOS: x |
+| options | **UniAppRestartOptions** | 否 | 运行环境: Vapor; Web: x; HarmonyOS: x; 运行环境: VDOM; Web: x; HarmonyOS: x |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| url | string | 否 | Web: x; HarmonyOS: x | 重启直达页面路径。路径后可以带参数，参数与路径之间使用 ? 分隔，参数键与参数值用 = 相连，不同参数用 & 分隔，如 'path?key=value&key2=value2' | 
+| url | string | 否 | 运行环境: Vapor; Web: x; HarmonyOS: x; 运行环境: VDOM; Web: x; HarmonyOS: x | 重启直达页面路径。路径后可以带参数，参数与路径之间使用 ? 分隔，参数键与参数值用 = 相连，不同参数用 & 分隔，如 'path?key=value&key2=value2' | 
 
 
  
@@ -355,5 +355,5 @@ restart，并非真正的应用整体重启，而是前端wgt应用重启。js�
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

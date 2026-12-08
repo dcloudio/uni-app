@@ -6,14 +6,14 @@
 > issues: https://issues.dcloud.net.cn/?mid=api.device.screenBrightness.getScreenBrightness
 
 
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-screenbrightness
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-screenBrightness
 
 :::
 
 获取屏幕亮度。
 
 ### getScreenBrightness 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"Web"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=getScreenBrightness&amp;sector=miniprogram"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=getScreenBrightness&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all"},{"title":"Android"},{"title":"iOS"},{"title":"HarmonyOS"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","5.08","5.08","4.81"]],"status":"PARTIALLY_SUPPORTED"}' />
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=getScreenBrightness&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=getScreenBrightness&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","5.08","5.08","5.0"],["VDOM","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","5.08","5.08","4.81"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4,5]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4,5]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
@@ -26,15 +26,15 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| success | (result: [GetScreenBrightnessSuccess](#getscreenbrightnesssuccess-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 成功返回的回调函数 |
-| fail | (result: [GetScreenBrightnessFail](#getscreenbrightnessfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 失败的回调函数 |
-| complete | (result: [GetScreenBrightnessSuccess](#getscreenbrightnesssuccess-values) \| [GetScreenBrightnessFail](#getscreenbrightnessfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 结束的回调函数（调用成功、失败都会执行） | 
+| success | (result: [GetScreenBrightnessSuccess](#getscreenbrightnesssuccess-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 成功返回的回调函数 |
+| fail | (result: [GetScreenBrightnessFail](#getscreenbrightnessfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 失败的回调函数 |
+| complete | (result: [GetScreenBrightnessSuccess](#getscreenbrightnesssuccess-values) \| [GetScreenBrightnessFail](#getscreenbrightnessfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 结束的回调函数（调用成功、失败都会执行） | 
 
 #### GetScreenBrightnessSuccess 的属性值 @getscreenbrightnesssuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| value | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 屏幕亮度值，范围 0~1，0 最暗，1 最亮。 |
+| value | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 屏幕亮度值，范围 0~1，0 最暗，1 最亮。 |
 
 #### GetScreenBrightnessFail 的属性值 @getscreenbrightnessfail-values 
 
@@ -61,14 +61,14 @@
 > issues: https://issues.dcloud.net.cn/?mid=api.device.screenBrightness.setScreenBrightness
 
 
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-screenbrightness
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-screenBrightness
 
 :::
 
 设置屏幕亮度。
 
 ### setScreenBrightness 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"Web"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=setScreenBrightness&amp;sector=miniprogram"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=setScreenBrightness&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all"},{"title":"Android"},{"title":"iOS"},{"title":"HarmonyOS"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","5.08","5.08","4.81"]],"status":"PARTIALLY_SUPPORTED"}' />
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=setScreenBrightness&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=setScreenBrightness&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","5.08","5.08","5.0"],["VDOM","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","5.08","5.08","4.81"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4,5]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4,5]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
@@ -81,10 +81,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| value | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 屏幕亮度值，范围 0~1，0 最暗，1 最亮 |
-| success | (result: SetScreenBrightnessSuccess) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 接口调用成功的回调函数 |
-| fail | (result: [SetScreenBrightnessFail](#setscreenbrightnessfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 接口调用失败的回调函数 |
-| complete | (result: SetScreenBrightnessSuccess \| [SetScreenBrightnessFail](#setscreenbrightnessfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
+| value | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 屏幕亮度值，范围 0~1，0 最暗，1 最亮 |
+| success | (result: SetScreenBrightnessSuccess) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 接口调用成功的回调函数 |
+| fail | (result: [SetScreenBrightnessFail](#setscreenbrightnessfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 接口调用失败的回调函数 |
+| complete | (result: SetScreenBrightnessSuccess \| [SetScreenBrightnessFail](#setscreenbrightnessfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
 
 #### SetScreenBrightnessFail 的属性值 @setscreenbrightnessfail-values 
 
@@ -111,14 +111,14 @@
 > issues: https://issues.dcloud.net.cn/?mid=api.device.screenBrightness.setKeepScreenOn
 
 
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-screenbrightness
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-screenBrightness
 
 :::
 
 设置是否保持常亮状态。仅在当前应用生效，离开应用后设置失效。
 
 ### setKeepScreenOn 兼容性 <Help /> 
-Web: 5.08; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81
+运行环境: Vapor; Web: 5.08; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: 5.08; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81
 
 
 ### 参数 
@@ -131,16 +131,16 @@ Web: 5.08; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| keepScreenOn | boolean | 是 | Web: 5.08; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 是否保持屏幕常亮 |
-| success | (result: [SetKeepScreenOnSuccess](#setkeepscreenonsuccess-values)) => void | 否 | Web: 5.08; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 接口调用成功的回调函数 |
-| fail | (result: [SetKeepScreenOnFail](#setkeepscreenonfail-values)) => void | 否 | Web: 5.08; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 接口调用失败的回调函数 |
-| complete | (result: [SetKeepScreenOnSuccess](#setkeepscreenonsuccess-values) \| [SetKeepScreenOnFail](#setkeepscreenonfail-values)) => void | 否 | Web: 5.08; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
+| keepScreenOn | boolean | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: 5.08; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 是否保持屏幕常亮 |
+| success | (result: [SetKeepScreenOnSuccess](#setkeepscreenonsuccess-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: 5.08; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 接口调用成功的回调函数 |
+| fail | (result: [SetKeepScreenOnFail](#setkeepscreenonfail-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: 5.08; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 接口调用失败的回调函数 |
+| complete | (result: [SetKeepScreenOnSuccess](#setkeepscreenonsuccess-values) \| [SetKeepScreenOnFail](#setkeepscreenonfail-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: 5.08; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
 
 #### SetKeepScreenOnSuccess 的属性值 @setkeepscreenonsuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 5.08; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 调用结果 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: 5.08; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 调用结果 |
 
 #### SetKeepScreenOnFail 的属性值 @setkeepscreenonfail-values 
 
@@ -459,7 +459,7 @@ Web: 5.08; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.08; iOS: 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 
 
 ## tips

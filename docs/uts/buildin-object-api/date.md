@@ -1619,7 +1619,7 @@ Android UTS 插件: 3.90; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 4.71; Android(VDOM) UTS 插件: x; iOS: x; HarmonyOS: 4.61
+运行环境: uni-app x; Web: 4.0; Android: 4.71; iOS: x; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: x; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**

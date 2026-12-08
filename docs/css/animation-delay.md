@@ -6,7 +6,7 @@ animation-delay CSS 属性指定从应用动画到元素开始执行动画之前
 
 
 ### uni-app x 兼容性 <Help />
-Web: 4.0; Android(VDOM): x; Android(Vapor): 5.31; iOS(VDOM): x; iOS(Vapor): 5.31; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.31
+运行环境: Vapor; Web: 4.0; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x
 
 
 ### App平台拍平（flatten）兼容性 <Help /> @flatten_compatibility

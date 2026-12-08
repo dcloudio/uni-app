@@ -143,7 +143,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-icons-x
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| type | IconsType | "" | Web: 5.36; 微信小程序: 5.36; 支付宝小程序: 5.36; Android(Vapor): 5.21; iOS(Vapor): 5.21; HarmonyOS(Vapor): 5.21 | 图标名称，取值范围见 icons.ts 导出的 IconsType，未传入或取值不存在时不显示图标 |
+| type | IconsType | "" | 运行环境: Vapor; Web: 5.36; 微信小程序: 5.36; 支付宝小程序: 5.36; Android: 5.21; iOS: 5.21; HarmonyOS: 5.21; 运行环境: VDOM; Web: 5.36; 微信小程序: 5.36; 支付宝小程序: 5.36; Android: ; iOS: ; HarmonyOS:  | 图标名称，取值范围见 icons.ts 导出的 IconsType，未传入或取值不存在时不显示图标 |
 
 #### type 的属性描述
 

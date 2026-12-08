@@ -167,7 +167,7 @@ onLaunch(() => {
 
 
 ### onAppRoute 兼容性 <Help /> 
-Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25
+运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25
 
 
 ### 参数 
@@ -180,12 +180,12 @@ Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| path | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面路径，不包含开头的斜杠 |
-| query | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面参数 |
-| openType | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 应用路由类型。 |
-| notFound | boolean | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面是否不存在。支付宝小程序不提供该信息，固定为 false |
-| timeStamp | number | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 事件触发时的时间戳 |
-| routeEventId | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由事件唯一标识 |
+| path | string | 是 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面路径，不包含开头的斜杠 |
+| query | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面参数 |
+| openType | string | 是 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 应用路由类型。 |
+| notFound | boolean | 是 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面是否不存在。支付宝小程序不提供该信息，固定为 false |
+| timeStamp | number | 是 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 事件触发时的时间戳 |
+| routeEventId | string | 是 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由事件唯一标识 |
 | page | IAnyObject | 否 | 微信小程序: 4.41 | 当前打开页面的相关配置<br/> |
 | pipMode | string | 否 | 微信小程序: 4.41 | 可选值：<br/>- 'min': 视频页面缩小为小窗;<br/>- 'max': 视频小窗还原为页面;<br/> |
 | renderer | string | 否 | 微信小程序: 4.41 | 渲染引擎<br/><br/>可选值：<br/>- 'webview': Webview 渲染引擎;<br/>- 'skyline': Skyline 渲染引擎;<br/>- 'xr-frame': xr-frame 解决方案;<br/> |
@@ -258,7 +258,7 @@ uni.offAppRoute(appRouteCallback)
 
 
 ### offAppRoute 兼容性 <Help /> 
-Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25
+运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25
 
 
 ### 参数 
@@ -271,12 +271,12 @@ Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| path | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面路径，不包含开头的斜杠 |
-| query | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面参数 |
-| openType | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 应用路由类型。 |
-| notFound | boolean | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面是否不存在。支付宝小程序不提供该信息，固定为 false |
-| timeStamp | number | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 事件触发时的时间戳 |
-| routeEventId | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由事件唯一标识 |
+| path | string | 是 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面路径，不包含开头的斜杠 |
+| query | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面参数 |
+| openType | string | 是 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 应用路由类型。 |
+| notFound | boolean | 是 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面是否不存在。支付宝小程序不提供该信息，固定为 false |
+| timeStamp | number | 是 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 事件触发时的时间戳 |
+| routeEventId | string | 是 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由事件唯一标识 |
 | page | IAnyObject | 否 | 微信小程序: 4.41 | 当前打开页面的相关配置<br/> |
 | pipMode | string | 否 | 微信小程序: 4.41 | 可选值：<br/>- 'min': 视频页面缩小为小窗;<br/>- 'max': 视频小窗还原为页面;<br/> |
 | renderer | string | 否 | 微信小程序: 4.41 | 渲染引擎<br/><br/>可选值：<br/>- 'webview': Webview 渲染引擎;<br/>- 'skyline': Skyline 渲染引擎;<br/>- 'xr-frame': xr-frame 解决方案;<br/> |
@@ -355,7 +355,7 @@ uni.offAppRoute()
 
 
 ### onBeforeAppRoute 兼容性 <Help /> 
-Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25
+运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25
 
 
 ### 参数 
@@ -368,11 +368,11 @@ Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| path | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面路径，不包含开头的斜杠 |
-| query | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面参数 |
-| openType | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 应用路由类型。 |
-| notFound | boolean | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面是否不存在。支付宝小程序不提供该信息，固定为 false |
-| routeEventId | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由事件唯一标识 |
+| path | string | 是 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面路径，不包含开头的斜杠 |
+| query | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面参数 |
+| openType | string | 是 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 应用路由类型。 |
+| notFound | boolean | 是 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面是否不存在。支付宝小程序不提供该信息，固定为 false |
+| routeEventId | string | 是 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由事件唯一标识 |
 | page | IAnyObject | 否 | 微信小程序: 4.41 | 当前打开页面的相关配置<br/> |
 | pipMode | string | 否 | 微信小程序: 4.41 | 可选值：<br/>- 'min': 视频页面缩小为小窗;<br/>- 'max': 视频小窗还原为页面;<br/> |
 | renderer | string | 否 | 微信小程序: 4.41 | 渲染引擎<br/><br/>可选值：<br/>- 'webview': Webview 渲染引擎;<br/>- 'skyline': Skyline 渲染引擎;<br/>- 'xr-frame': xr-frame 解决方案;<br/> |
@@ -445,7 +445,7 @@ onLaunch(() => {
 
 
 ### offBeforeAppRoute 兼容性 <Help /> 
-Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25
+运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25
 
 
 ### 参数 
@@ -458,11 +458,11 @@ Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| path | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面路径，不包含开头的斜杠 |
-| query | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面参数 |
-| openType | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 应用路由类型。 |
-| notFound | boolean | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面是否不存在。支付宝小程序不提供该信息，固定为 false |
-| routeEventId | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由事件唯一标识 |
+| path | string | 是 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面路径，不包含开头的斜杠 |
+| query | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面参数 |
+| openType | string | 是 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 应用路由类型。 |
+| notFound | boolean | 是 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面是否不存在。支付宝小程序不提供该信息，固定为 false |
+| routeEventId | string | 是 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由事件唯一标识 |
 | page | IAnyObject | 否 | 微信小程序: 4.41 | 当前打开页面的相关配置<br/> |
 | pipMode | string | 否 | 微信小程序: 4.41 | 可选值：<br/>- 'min': 视频页面缩小为小窗;<br/>- 'max': 视频小窗还原为页面;<br/> |
 | renderer | string | 否 | 微信小程序: 4.41 | 渲染引擎<br/><br/>可选值：<br/>- 'webview': Webview 渲染引擎;<br/>- 'skyline': Skyline 渲染引擎;<br/>- 'xr-frame': xr-frame 解决方案;<br/> |
@@ -533,7 +533,7 @@ uni.offBeforeAppRoute()
 
 
 ### rewriteRoute 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"Web"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/route/wx.rewriteRoute.html"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=rewriteRoute&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all"},{"title":"Android"},{"title":"iOS"},{"title":"HarmonyOS"}],"rows":[["5.25","5.25","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.25","5.25","5.25"]],"status":"PARTIALLY_SUPPORTED"}' />
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/route/wx.rewriteRoute.html","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=rewriteRoute&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","5.25","5.25","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.25","5.25","5.25"],["VDOM","5.25","5.25","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.25","5.25","5.25"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
@@ -546,11 +546,11 @@ uni.offBeforeAppRoute()
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| url | string ([string.PageURIString](/uts/data-type.md#ide-string)) | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 重写后的页面路径 |
-| preserveQuery | boolean | 否 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 是否保留原路由参数，默认 false |
-| success | (result: [RewriteRouteSuccess](#rewriteroutesuccess-values)) => void | 否 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 接口调用成功的回调函数 |
-| fail | (result: [RewriteRouteFail](#rewriteroutefail-values)) => void | 否 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 接口调用失败的回调函数 |
-| complete | (result: [RewriteRouteComplete](#rewriteroutecomplete-values)) => void | 否 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 接口调用结束的回调函数 | 
+| url | string ([string.PageURIString](/uts/data-type.md#ide-string)) | 是 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 重写后的页面路径 |
+| preserveQuery | boolean | 否 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 是否保留原路由参数，默认 false |
+| success | (result: [RewriteRouteSuccess](#rewriteroutesuccess-values)) => void | 否 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 接口调用成功的回调函数 |
+| fail | (result: [RewriteRouteFail](#rewriteroutefail-values)) => void | 否 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 接口调用失败的回调函数 |
+| complete | (result: [RewriteRouteComplete](#rewriteroutecomplete-values)) => void | 否 | 运行环境: Vapor; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 5.25; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 接口调用结束的回调函数 | 
 
 #### RewriteRouteSuccess 的属性值 @rewriteroutesuccess-values 
 
@@ -863,5 +863,5 @@ C -> onAppRoute(routeEventId=3)
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

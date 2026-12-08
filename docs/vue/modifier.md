@@ -14,7 +14,7 @@
 阻止事件的默认行为（例如阻止链接跳转或表单提交）
 
 **兼容性 <Help />** 
- Web: 4.0; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.51; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.0
+ 运行环境: Vapor; Web: 4.0; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.51; HarmonyOS: x
 
 `android & ios 4.51 +` 支持 `touch` 事件通过 `preventDefault` 阻止滚动与点击事件
 
@@ -209,7 +209,7 @@
 默认情况下，`v-model` 会在每次 `input` 事件后更新数据 (IME 拼字阶段的状态例外)。你可以添加 `lazy` 修饰符来改为在每次 `change` 事件后更新数据
 
 **兼容性 <Help />** 
- Web: x; 微信小程序: 5.41; 支付宝小程序: x; Android(VDOM): 3.9; Android(Vapor): 5.36; iOS(VDOM): x; iOS(Vapor): 5.36; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.36
+ 运行环境: Vapor; Web: x; 微信小程序: 5.41; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: x; Android: 3.9; iOS: x; HarmonyOS: x
 
 ### number
 
@@ -217,7 +217,7 @@
 如果你想让用户输入自动转换为数字，你可以在 `v-model` 后添加 `.number` 修饰符来管理输入
 
 **兼容性 <Help />** 
- Web: 4.0; 微信小程序: √; 支付宝小程序: 5.31; Android: 3.9; iOS(VDOM): x; iOS(Vapor): 5.11; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.0
+ 运行环境: Vapor; Web: 4.0; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: √; 支付宝小程序: 5.31; Android: 3.9; iOS: x; HarmonyOS: x
 
 ### trim
 
@@ -225,4 +225,4 @@
 如果你想要默认自动去除用户输入内容中两端的空格，你可以在 `v-model` 后添加 `.trim` 修饰符
 
 **兼容性 <Help />** 
- Web: 4.0; 微信小程序: √; 支付宝小程序: 5.31; Android: 3.9; iOS(VDOM): x; iOS(Vapor): 5.11; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.0
+ 运行环境: Vapor; Web: 4.0; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: √; 支付宝小程序: 5.31; Android: 3.9; iOS: x; HarmonyOS: x

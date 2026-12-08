@@ -67,33 +67,35 @@ App 端使用一个 `flatten` 子 text 显示内置字体箭头并拍平到圆�
 
 ### 自定义样式
 
-通过根节点的 class 或 style 可定制圆形区域样式，包括背景、位置等。
-
-箭头使用内置字体图标 `back`，默认白色。通过 `arrow-class` 外部样式类的 `color` 自定义箭头颜色。App 将样式类应用于箭头 text；Web、小程序将样式类应用于根节点，再由字体伪元素继承颜色。
-
-透明玻璃背景叠在浅色内容上时，可由页面根据滚动状态切换箭头颜色：
+通过 `class` 或 `style` 设置圆形区域的背景、位置等样式；通过 `arrow-class` 指定外部样式类，使用 `color` 设置箭头颜色。箭头默认白色。
 
 ```vue
-<uni-backarrow-circle :arrow-class="scrolled ? 'back-scrolled' : ''" ios-glass auto-back />
-```
+<template>
+  <uni-backarrow-circle class="custom-back" arrow-class="custom-arrow" auto-back />
+</template>
 
-```css
-.back-scrolled {
-  color: #000000;
+<style>
+.custom-back {
+  background-color: #e5e5e5;
 }
-```
 
-`scrolled` 由页面维护，清空样式类后恢复默认白色。若页面在暗黑模式下使用深色导航背景，自定义箭头颜色也需在页面中适配。
-
-```vue
-<uni-backarrow-circle class="back" />
-```
-
-```css
-.back {
-  background-color: rgba(0, 0, 0, 0.3);
+.custom-arrow {
+  color: #333333;
 }
+
+@media (prefers-color-scheme: dark) {
+  .custom-back {
+    background-color: #333333;
+  }
+
+  .custom-arrow {
+    color: #ffffff;
+  }
+}
+</style>
 ```
+
+不设置 `arrow-class` 时使用组件默认的白色箭头。自定义背景和箭头颜色后，使用者需确保明暗模式下箭头与背景有足够的对比度。
 
 圆形背景直径为 28px，组件已适配安全区，左侧额外保留 6px 间距。若外层已处理安全区，需覆盖组件对应的 margin，避免重复留白。
 
@@ -104,15 +106,15 @@ App 端使用一个 `flatten` 子 text 显示内置字体箭头并拍平到圆�
 
 
 ### 兼容性 <Help />
-Web: 5.33; 微信小程序: 5.33; 支付宝小程序: 5.33; Android(Vapor): 5.33; iOS(Vapor): 5.33; HarmonyOS(Vapor): 5.33
+运行环境: Vapor; Web: 5.33; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: 5.33; iOS: 5.33; HarmonyOS: 5.33; 运行环境: VDOM; Web: 5.33; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: ; iOS: ; HarmonyOS: 
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| auto-back | boolean | false | Web: 5.33; 微信小程序: 5.33; 支付宝小程序: 5.33; Android(Vapor): 5.33; iOS(Vapor): 5.33; HarmonyOS(Vapor): 5.33 | 点击后是否自动调用 uni.navigateBack({}) 返回上一页 |
-| ios-glass | boolean | false | Web: x; 微信小程序: x; 支付宝小程序: x; Android(Vapor): x; iOS(Vapor): 5.33; HarmonyOS(Vapor): x | 仅 iOS 使用 glass-effect-view 液态玻璃背景，并启用按下交互效果 |
-| arrow-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.33; 微信小程序: 5.33; 支付宝小程序: 5.33; Android(Vapor): 5.33; iOS(Vapor): 5.33; HarmonyOS(Vapor): 5.33 | 箭头颜色的外部样式类，通过 color 自定义；默认白色 |
+| auto-back | boolean | false | 运行环境: Vapor; Web: 5.33; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: 5.33; iOS: 5.33; HarmonyOS: 5.33; 运行环境: VDOM; Web: 5.33; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: ; iOS: ; HarmonyOS:  | 点击后是否自动调用 uni.navigateBack({}) 返回上一页 |
+| ios-glass | boolean | false | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 5.33; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: ; iOS: ; HarmonyOS:  | 仅 iOS 使用 glass-effect-view 液态玻璃背景，并启用按下交互效果 |
+| arrow-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 运行环境: Vapor; Web: 5.33; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: 5.33; iOS: 5.33; HarmonyOS: 5.33; 运行环境: VDOM; Web: 5.33; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: ; iOS: ; HarmonyOS:  | 箭头颜色的外部样式类，通过 color 自定义；默认白色 |
 | @click | Function |   |   | 点击时触发，无参数；当 autoBack 为 true 时随后返回上一页 |
 
 <!-- UTSCOMJSON.uni-backarrow-circle.fileFormates -->

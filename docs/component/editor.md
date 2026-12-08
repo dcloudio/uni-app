@@ -14,25 +14,25 @@
 
 
 ### 兼容性 <Help />
-<CompatibilityTable mode="table" table='{"headers":[{"title":"Web"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/component/editor.html"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=editor&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all"},{"title":"Android 系统版本","group":"Android","subtitle":"系统版本"},{"title":"Android","group":"Android","subtitle":"uni-app x"},{"title":"iOS"},{"title":"HarmonyOS"}],"rows":[["4.0","4.41","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","7.1.1","5.08","5.08","5.08"]],"status":"PARTIALLY_SUPPORTED"}' />
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/component/editor.html","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=editor&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","4.0","4.41","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.08","5.11","5.08"],["VDOM","4.0","4.41","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.08","5.08","5.08"],["系统版本","","","","7.1.1","",""]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4]},{"group":0,"environment":"os"}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| read-only | boolean | false | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android 系统版本: 7.1.1; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 设置编辑器为只读 |
-| placeholder | string | "" | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android 系统版本: 7.1.1; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 提示信息 |
-| show-img-size | boolean | false | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android 系统版本: 7.1.1; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 点击图片时显示图片大小控件 |
-| show-img-toolbar | boolean | false | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android 系统版本: 7.1.1; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 点击图片时显示工具栏控件 |
-| show-img-resize | boolean | false | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android 系统版本: 7.1.1; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 点击图片时显示修改尺寸控件 |
-| enable-formats | Array.&lt;string&gt; |   | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | *(Array.&lt;string&gt;)*<br/>编辑器允许的名单内的格式 |
-| type | "none" | null | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android 系统版本: 8.0.0; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 输入类型，暂只支持<br>  "none": 聚焦时不弹出键盘 |
-| name | string |   | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 表单的控件名称，作为键值对的一部分与表单(form组件)一同提交 |
-| @ready | (event: [UniEvent](/component/common.md#unievent)) => void |   | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 编辑器初始化完成时触发 |
-| @focus | (event: [UniEvent](/component/common.md#unievent)) => void |   | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 编辑器聚焦时触发 |
-| @blur | (event: [UniEvent](/component/common.md#unievent)) => void |   | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 编辑器失去焦点时触发 |
-| @input | (event: [UniEvent](/component/common.md#unievent)) => void |   | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 编辑器内容改变时触发 |
-| @statuschange | (event: [UniEvent](/component/common.md#unievent)) => void |   | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 通过 Context 方法改变编辑器内样式时触发，返回选区已设置的样式 |
+| read-only | boolean | false | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: 系统版本; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 7.1.1; iOS: ; HarmonyOS:  | 设置编辑器为只读 |
+| placeholder | string | "" | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: 系统版本; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 7.1.1; iOS: ; HarmonyOS:  | 提示信息 |
+| show-img-size | boolean | false | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: 系统版本; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 7.1.1; iOS: ; HarmonyOS:  | 点击图片时显示图片大小控件 |
+| show-img-toolbar | boolean | false | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: 系统版本; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 7.1.1; iOS: ; HarmonyOS:  | 点击图片时显示工具栏控件 |
+| show-img-resize | boolean | false | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: 系统版本; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 7.1.1; iOS: ; HarmonyOS:  | 点击图片时显示修改尺寸控件 |
+| enable-formats | Array.&lt;string&gt; |   | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | *(Array.&lt;string&gt;)*<br/>编辑器允许的名单内的格式 |
+| type | "none" | null | 运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 5.08; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: 系统版本; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 8.0.0; iOS: ; HarmonyOS:  | 输入类型，暂只支持<br>  "none": 聚焦时不弹出键盘 |
+| name | string |   | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 表单的控件名称，作为键值对的一部分与表单(form组件)一同提交 |
+| @ready | (event: [UniEvent](/component/common.md#unievent)) => void |   | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 编辑器初始化完成时触发 |
+| @focus | (event: [UniEvent](/component/common.md#unievent)) => void |   | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 编辑器聚焦时触发 |
+| @blur | (event: [UniEvent](/component/common.md#unievent)) => void |   | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 编辑器失去焦点时触发 |
+| @input | (event: [UniEvent](/component/common.md#unievent)) => void |   | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 编辑器内容改变时触发 |
+| @statuschange | (event: [UniEvent](/component/common.md#unievent)) => void |   | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 通过 Context 方法改变编辑器内样式时触发，返回选区已设置的样式 |
 
 #### type 的属性描述
 

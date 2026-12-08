@@ -24,7 +24,7 @@
 
 
 ### chooseLocation 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61
 
 
 ### 参数 
@@ -37,29 +37,29 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| latitude | number | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 指示位置的经度 |
-| longitude | number | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 指示位置的纬度 |
-| keyword | string | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 指示位置的名称 |
-| payload | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 否 | Web: 4.35; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.35; iOS: 4.35; HarmonyOS: 4.61 | 用户自定义参数 |
-| success | (result: [ChooseLocationSuccess](#chooselocationsuccess-values)) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 接口调用成功的回调函数 |
-| fail | (result: [ChooseLocationFail](#chooselocationfail-values)) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 接口调用失败的回调函数 |
-| complete | (result: any) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
+| latitude | number | 否 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 指示位置的经度 |
+| longitude | number | 否 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 指示位置的纬度 |
+| keyword | string | 否 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 指示位置的名称 |
+| payload | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 否 | 运行环境: Vapor; Web: 4.35; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.35; iOS: 4.35; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.35; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.35; iOS: 4.35; HarmonyOS: 4.61 | 用户自定义参数 |
+| success | (result: [ChooseLocationSuccess](#chooselocationsuccess-values)) => void | 否 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 接口调用成功的回调函数 |
+| fail | (result: [ChooseLocationFail](#chooselocationfail-values)) => void | 否 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 接口调用失败的回调函数 |
+| complete | (result: any) => void | 否 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
 
 #### ChooseLocationSuccess 的属性值 @chooselocationsuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 |
-| name | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 |
-| address | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 |
-| latitude | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 |
-| longitude | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 |
+| name | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 |
+| address | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 |
+| latitude | number | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 |
+| longitude | number | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 |
 
 #### ChooseLocationFail 的属性值 @chooselocationfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 |   | 统一错误主题（模块）名称 |
 | data | any | 否 |   | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -69,8 +69,8 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.33; iOS: 4
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1 | Web: 4.34; Android: 4.34; iOS: 4.34; HarmonyOS: 4.61 | 取消 |
-| 4 | Web: 4.34; Android: 4.34; iOS: 4.34; HarmonyOS: 4.61 | 框架内部错误 |
+| 1 | 运行环境: Vapor; Web: 4.34; Android: 4.34; iOS: 4.34; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.34; Android: 4.34; iOS: 4.34; HarmonyOS: 4.61 | 取消 |
+| 4 | 运行环境: Vapor; Web: 4.34; Android: 4.34; iOS: 4.34; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.34; Android: 4.34; iOS: 4.34; HarmonyOS: 4.61 | 框架内部错误 |
 
 
 

@@ -16,33 +16,33 @@
 
 
 ### 兼容性 <Help />
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| name | string |   | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 表单的控件名称，作为键值对的一部分与表单(form组件)一同提交 |
-| disabled | boolean | false | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 是否禁用 |
-| min | number | 0 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | slider 最小值 |
-| max | number | 100 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | slider 最大值 |
-| step | number | 1 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | slider 步长，取值必须大于 0，并且可被(max - min)整除 |
-| value | number | 0 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | slider 当前取值 |
-| active-background-color | string([string.ColorString](/uts/data-type.md#ide-string)) | "#007aff" | Web: 4.18; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.18; Android(Vapor): 5.41; iOS(VDOM): 4.18; iOS(Vapor): 5.41; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): 5.41 | 滑块左侧已选择部分的线条颜色，优先级高于 activeColor |
-| background-color | string([string.ColorString](/uts/data-type.md#ide-string)) | "#e9e9e9" | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android(VDOM): 3.9; Android(Vapor): 5.41; iOS(VDOM): 4.11; iOS(Vapor): 5.41; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): 5.41 | 背景条的颜色 |
-| block-size | number \| null | 28 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android(VDOM): 3.9; Android(Vapor): 5.41; iOS(VDOM): 4.11; iOS(Vapor): 5.41; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): 5.41 | 滑块的大小，取值范围为 12 到 28，单位为 px；未设置时使用 thumbClass 或默认样式 |
-| fore-color | string([string.ColorString](/uts/data-type.md#ide-string)) | "#ffffff" | Web: 4.18; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.18; Android(Vapor): 5.41; iOS(VDOM): 4.18; iOS(Vapor): 5.41; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): 5.41 | 滑块的颜色 |
-| show-value | boolean | false | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 是否显示当前 value |
-| track-class | string([string.ClassString](/uts/data-type.md#ide-string)) |   | 微信小程序: x; 支付宝小程序: x; Android(Vapor): 5.21; iOS(VDOM): x; iOS(Vapor): 5.11; HarmonyOS(Vapor): 5.0 | slider 背景条样式类名 |
-| track-active-class | string([string.ClassString](/uts/data-type.md#ide-string)) |   | 微信小程序: x; 支付宝小程序: x; Android(Vapor): 5.21; iOS(VDOM): x; iOS(Vapor): 5.11; HarmonyOS(Vapor): 5.0 | slider 滑块左侧已选择部分的线条样式类名 |
-| thumb-class | string([string.ClassString](/uts/data-type.md#ide-string)) |   | 微信小程序: x; 支付宝小程序: x; Android(Vapor): 5.21; iOS(VDOM): x; iOS(Vapor): 5.11; HarmonyOS(Vapor): 5.0 | slider 滑块样式类名 |
+| name | string |   | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 表单的控件名称，作为键值对的一部分与表单(form组件)一同提交 |
+| disabled | boolean | false | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 是否禁用 |
+| min | number | 0 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | slider 最小值 |
+| max | number | 100 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | slider 最大值 |
+| step | number | 1 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | slider 步长，取值必须大于 0，并且可被(max - min)整除 |
+| value | number | 0 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | slider 当前取值 |
+| active-background-color | string([string.ColorString](/uts/data-type.md#ide-string)) | "#007aff" | 运行环境: Vapor; Web: 4.18; 微信小程序: x; 支付宝小程序: x; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.18; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 滑块左侧已选择部分的线条颜色，优先级高于 activeColor |
+| background-color | string([string.ColorString](/uts/data-type.md#ide-string)) | "#e9e9e9" | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 背景条的颜色 |
+| block-size | number \| null | 28 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 滑块的大小，取值范围为 12 到 28，单位为 px；未设置时使用 thumbClass 或默认样式 |
+| fore-color | string([string.ColorString](/uts/data-type.md#ide-string)) | "#ffffff" | 运行环境: Vapor; Web: 4.18; 微信小程序: x; 支付宝小程序: x; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.18; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 滑块的颜色 |
+| show-value | boolean | false | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 是否显示当前 value |
+| track-class | string([string.ClassString](/uts/data-type.md#ide-string)) |   | 运行环境: Vapor; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; 微信小程序: x; 支付宝小程序: x; Android: ; iOS: x; HarmonyOS:  | slider 背景条样式类名 |
+| track-active-class | string([string.ClassString](/uts/data-type.md#ide-string)) |   | 运行环境: Vapor; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; 微信小程序: x; 支付宝小程序: x; Android: ; iOS: x; HarmonyOS:  | slider 滑块左侧已选择部分的线条样式类名 |
+| thumb-class | string([string.ClassString](/uts/data-type.md#ide-string)) |   | 运行环境: Vapor; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; 微信小程序: x; 支付宝小程序: x; Android: ; iOS: x; HarmonyOS:  | slider 滑块样式类名 |
 | @change | (event: [UniSliderChangeEvent](#unisliderchangeevent)) => void |   | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 完成一次拖动后触发的事件，event.detail = {value: value} |
 | @changing | (event: [UniSliderChangeEvent](#unisliderchangeevent)) => void |   | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 拖动过程中触发的事件，event.detail = {value: value} |
 | @update:value | Event |   |   |   |
-| ~~active-color~~ | string([string.ColorString](/uts/data-type.md#ide-string)) | "#007aff" | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android(VDOM): 3.9; Android(Vapor): x; iOS(VDOM): 4.11; iOS(Vapor): x; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x | 滑块左侧已选择部分的线条颜色 |
-| ~~block-color~~ | string([string.ColorString](/uts/data-type.md#ide-string)) | "#ffffff" | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android(VDOM): 3.9; Android(Vapor): x; iOS(VDOM): 4.11; iOS(Vapor): x; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x | 滑块的颜色 (使用foreColor替代) |
-| ~~color~~ | color |   | Web: -; 微信小程序: 4.41; 支付宝小程序: x | *(color)*<br/>背景条的颜色（请使用 backgroundColor） |
-| ~~selected-color~~ | color |   | Web: -; 微信小程序: 4.41; 支付宝小程序: x | *(color)*<br/>已选择的颜色（请使用 activeBackgroundColor） |
+| ~~active-color~~ | string([string.ColorString](/uts/data-type.md#ide-string)) | "#007aff" | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 滑块左侧已选择部分的线条颜色 |
+| ~~block-color~~ | string([string.ColorString](/uts/data-type.md#ide-string)) | "#ffffff" | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 滑块的颜色 (使用foreColor替代) |
+| ~~color~~ | color |   | 微信小程序: 4.41; 支付宝小程序: x | *(color)*<br/>背景条的颜色（请使用 backgroundColor） |
+| ~~selected-color~~ | color |   | 微信小程序: 4.41; 支付宝小程序: x | *(color)*<br/>已选择的颜色（请使用 activeBackgroundColor） |
 
 
 ### 事件

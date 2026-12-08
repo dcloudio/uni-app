@@ -13,7 +13,7 @@ cover-image 在uni-app x的app、web、微信小程序上，已废弃，使用 i
 
 
 ### 兼容性 <Help />
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.53; iOS: 4.53; HarmonyOS: 4.61
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.53; iOS: 4.53; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.53; iOS: 4.53; HarmonyOS: 4.61
 
 
 ::: warning 注意

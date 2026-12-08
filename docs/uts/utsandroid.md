@@ -24,7 +24,7 @@ app-android平台专有内置对象。在uni-app和uni-app x的uts环境中均�
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -63,7 +63,7 @@ if (UTSAndroid.checkSystemPermissionGranted(UTSAndroid.getUniActivity()!, permis
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 5.21; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.21; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -90,7 +90,7 @@ Android UTS 插件: x
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -164,7 +164,7 @@ console.log(UTSAndroid.convert2AbsFullPath('../../../io.dcloud.HBuilder/apps/HBu
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.95; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.95; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -196,7 +196,7 @@ console.log("pagePX",pagePX)
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -223,7 +223,7 @@ Android UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.99; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.99; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -250,7 +250,7 @@ Android UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -282,7 +282,7 @@ console.log("packageName",packageName)
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -309,7 +309,7 @@ Android UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -336,7 +336,7 @@ Android UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 4.18; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -363,7 +363,7 @@ Android UTS 插件: 4.18
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -412,7 +412,7 @@ async
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -462,7 +462,7 @@ UTSAndroid.getDispatcher("io").async(function(_){
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 4.14; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.14; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -575,7 +575,7 @@ text
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.99; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.99; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -609,7 +609,7 @@ context.startActivity(intent);
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 4.02; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.02; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -632,7 +632,7 @@ Android UTS 插件: 4.02
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 4.02; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.02; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -659,7 +659,7 @@ Android UTS 插件: 4.02
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 4.65; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.65; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -686,7 +686,7 @@ Android UTS 插件: 4.65
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 4.0; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.0; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -732,7 +732,7 @@ export function getJavaClassTest() : boolean {
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -759,7 +759,7 @@ Android UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -788,7 +788,7 @@ Android UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -854,7 +854,7 @@ console.log(UTSAndroid.getResourcePath('/storage/emulated/0/Android/data/io.dclo
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -885,7 +885,7 @@ Android UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 4.0; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.0; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -915,7 +915,7 @@ console.log(UTSAndroid.getTopPageActivity())
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -953,7 +953,7 @@ if (takePictureIntent.resolveActivity(UTSAndroid.getUniActivity()!.getPackageMan
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -984,7 +984,7 @@ UTSAndroid.gotoSystemPermissionActivity(UTSAndroid.getUniActivity()!,permissionN
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -1010,7 +1010,7 @@ Android UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -1042,7 +1042,7 @@ Android UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -1095,7 +1095,7 @@ Android UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -1130,7 +1130,7 @@ UTSAndroid.onAppActivityBack(() => {
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -1165,7 +1165,7 @@ UTSAndroid.offAppActivityBack(() => {
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -1199,7 +1199,7 @@ onAppActivityDestroy 对应的反注册函数。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -1235,7 +1235,7 @@ UTSAndroid.offAppActivityDestroy(() => {
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -1269,7 +1269,7 @@ onAppActivityPause 对应的反注册函数
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -1304,7 +1304,7 @@ UTSAndroid.offAppActivityPause(() => {
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -1339,7 +1339,7 @@ onAppActivityResume 对应的反注册函数
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -1375,7 +1375,7 @@ UTSAndroid.onAppActivityResume(() => {
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -1422,7 +1422,7 @@ onAppActivityResult 对应的反注册函数。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -1457,7 +1457,7 @@ UTSAndroid.offAppActivityResult(() => {
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -1484,7 +1484,7 @@ onAppConfigChange 对应的反注册函数
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -1511,7 +1511,7 @@ Android UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -1538,7 +1538,7 @@ onAppTrimMemory 对应的反注册函数。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 3.90; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 3.90; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -1566,7 +1566,7 @@ Android UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 4.18; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -1593,7 +1593,7 @@ onActivityCallback对应的反注册函数。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android(VDOM): 4.18; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -1620,7 +1620,7 @@ Android UTS 插件: 4.18
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Android: x; Android UTS 插件: 5.25
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: x; 运行环境: Vapor UTS 插件; Android: 5.25; 运行环境: VDOM UTS 插件; Android: 5.25
 
 
 **uni-app 兼容性 <Help />**
