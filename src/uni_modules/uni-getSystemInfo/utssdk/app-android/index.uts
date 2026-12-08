@@ -361,7 +361,7 @@ export const getWindowInfo: GetWindowInfo = function(): GetWindowInfoResult {
 		screenTop: screenTop,
 		// #ifdef UNI-APP-X
 		cutoutArea: cutoutArea,
-		reservedRegions: [],
+		division: [],
 		screenCornerMetrics: null
 		// #endif
 	} as GetWindowInfoResult;

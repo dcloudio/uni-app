@@ -6,6 +6,9 @@
   }
 
   type DataType = {
+    // #ifdef VUE3-VAPOR && !MP
+    modelValues: string[];
+    // #endif
     items: ItemType[];
     testEvent: boolean;
     text: string;
@@ -29,6 +32,9 @@
   }
   // 使用reactive避免ref数据在自动化测试中无法访问
   const data = reactive({
+    // #ifdef VUE3-VAPOR && !MP
+    modelValues: ['A'],
+    // #endif
     items: [
       {
         value: 'CHN',
@@ -89,9 +95,9 @@
 
   const checkboxChange = (e: UniCheckboxGroupChangeEvent) => {
     // 自动化测试
-    if ((e.target?.tagName ?? '') == 'CHECKBOX-GROUP' && e.type === 'change') {
-      data.testEvent = true
-    }
+    const target = e.target
+    const isGroup = target?.tagName == 'CHECKBOX-GROUP' || target?.id == 'trigger-change'
+    data.testEvent = e.type == 'change' && isGroup
 
     const selectedNames: string[] = []
     data.items.forEach((item) => {
@@ -177,7 +183,16 @@
     data.foreColor_input = value
   }
 
+  // #ifdef VUE3-VAPOR && !MP
+  const resetModelValue = () => {
+    data.modelValues = ['A']
+  }
+  // #endif
+
   defineExpose({
+    // #ifdef VUE3-VAPOR && !MP
+    resetModelValue,
+    // #endif
     data
   })
 </script>
@@ -286,6 +301,17 @@
           <checkbox checkbox-class="custom-checkbox" checkbox-active-class="custom-checkbox-active"
             value="custom" id="checkbox-vapor"> 自定义 checkbox </checkbox>
         </checkbox-group>
+      </view>
+
+      <view class="uni-padding-wrap">
+        <view class="uni-title uni-common-mt">
+          <text class="uni-title-text">v-model 双向绑定</text>
+        </view>
+        <checkbox-group class="uni-row checkbox-group" v-model="data.modelValues">
+          <checkbox id="checkbox-model-a" value="A" style="margin-right: 15px;">选项 A</checkbox>
+          <checkbox id="checkbox-model-b" value="B">选项 B</checkbox>
+        </checkbox-group>
+        <text id="checkbox-model-value" style="margin-top: 8px;">当前绑定值：{{ data.modelValues.length == 0 ? '无' : data.modelValues.join('、') }}</text>
       </view>
       <!-- #endif -->
 

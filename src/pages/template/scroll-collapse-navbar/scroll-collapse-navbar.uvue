@@ -16,7 +16,7 @@
     <view ref="navigatorbarRef" class="navigatorbar">
       <view class="titlebar">
         <!-- #ifndef MP-ALIPAY -->
-        <uni-backarrow-circle auto-back style="background-color: transparent;" class="arrow"></uni-backarrow-circle>
+        <uni-backarrow-circle auto-back style="background-color: transparent;" class="back-arrow" arrow-class="arrow"></uni-backarrow-circle>
         <!-- #endif -->
         <!-- #ifdef MP-ALIPAY -->
         <view style="width:36px;"></view>
@@ -193,10 +193,13 @@ defineExpose({
 }
 
 /* uni-backarrow-circle组件 自定义样式 */
-.arrow {
+.back-arrow {
   /* 导航栏已处理顶部安全区，按钮无需重复偏移。 */
   margin-top: 0;
-  --uni-backarrow-circle-color: #555;
+}
+
+.arrow {
+  color: #555;
 }
 
 .title {
@@ -259,7 +262,7 @@ defineExpose({
 
 @media (prefers-color-scheme: dark) {
   .arrow {
-    --uni-backarrow-circle-color: #ffffff;
+    color: #ffffff;
   }
 
   .searchinput {

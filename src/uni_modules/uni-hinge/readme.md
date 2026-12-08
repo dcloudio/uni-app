@@ -49,7 +49,7 @@ onUnload(() => {
 })
 ```
 
-铰链状态用于选择展示模式。实际分区和避让坐标从 `uni.getWindowInfo().reservedRegions` 取得。
+铰链状态用于选择展示模式。实际分区和避让坐标从 `uni.getWindowInfo().division` 取得。
 窗口布局变化由页面 `onResize` 通知，回调中调用 `uni.getWindowInfo()` 读取完整布局信息。
 两类事件没有固定触发顺序，不能根据铰链状态自行推算分区坐标。
 

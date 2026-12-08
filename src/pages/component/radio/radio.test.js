@@ -1,9 +1,6 @@
 const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase()
 const isMP = platformInfo.startsWith('mp')
 const isMpAlipay = platformInfo === 'mp-alipay'
-const isHarmony = platformInfo.startsWith('harmony')
-const isIOS = platformInfo.startsWith('ios')
-const isAndroid = platformInfo.startsWith('android')
 const isVapor = process.env.UNI_APP_X_DOM2 == 'true'
 
 describe('Radio.uvue', () => {
@@ -31,9 +28,26 @@ describe('Radio.uvue', () => {
     await page.waitFor(100)
     expect(await page.data('data.value')).toEqual('r')
   })
+  itIf(isVapor && !isMP)('v-model 同步选项操作与页面赋值', async () => {
+    const second = await page.$('#radio-model-b')
+    const label = await page.$('#radio-model-value')
+    async function expectSelection(value) {
+      await page.waitFor(async () => await label.text() === '当前绑定值：' + value, 5000)
+      expect(await page.data('data.modelValue')).toBe(value)
+    }
+
+    await expectSelection('A')
+    await second.tap()
+    await expectSelection('B')
+    await page.callMethod('resetModelValue')
+    await expectSelection('A')
+    await second.tap()
+    await expectSelection('B')
+  })
+
   it('length', async () => {
     const radioGroupElements = await page.$$('.radio-group')
-    expect(radioGroupElements.length).toBe(4)
+    expect(radioGroupElements.length).toBe(isVapor && !isMP ? 5 : 4)
     const radioElements = await page.$$('.radio')
     expect(radioElements.length).toBe(12)
   })

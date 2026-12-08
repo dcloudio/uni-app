@@ -166,6 +166,7 @@ export class ReadFileUtil {
 		 */
 		UTSAndroid.getDispatcher('io').async(function (_) {
 
+			try {
 			let filePath = UTSAndroid.convert2AbsFullPath(options.filePath)
 
 			if (filePath.startsWith("/android_asset/")) {
@@ -315,6 +316,13 @@ export class ReadFileUtil {
 			}
 
 
+			} catch (e : Exception) {
+				currentDispatcher.async(function (_) {
+					let err = new FileSystemManagerFailImpl(e instanceof SecurityException ? 1300013 : 1300201)
+					options.fail?.(err)
+					options.complete?.(err)
+				}, null)
+			}
 		}, null)
 
 	}

@@ -551,7 +551,7 @@
      */
     vslideGestureInFullscreen?: boolean;
     /**
-     * 是否开启播放手势，即双击切换播放、暂停
+     * 是否开启控制进度的手势
      * @uniPlatform {
        "app": {
          "harmony": {

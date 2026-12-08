@@ -1,5 +1,5 @@
 <template>
-    <uni-backarrow-circle auto-back class="back arrow"></uni-backarrow-circle>
+    <uni-backarrow-circle auto-back class="back"></uni-backarrow-circle>
     <scroll-view style="flex:1;"  :refresher-enabled="true"
       refresher-default-style="none" @refresherpulling="onRefresherpulling"
       :refresher-threshold="300" :refresher-max-drag-distance="299"
@@ -242,9 +242,5 @@
     position: absolute;
     top: 0;
     z-index: 10;
-  }
-  /* uni-backarrow-circle组件 自定义样式 */
-  .arrow {
-    --uni-backarrow-circle-color: #FFFFFF;
   }
 </style>

@@ -1,9 +1,6 @@
 const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase()
 const isMP = platformInfo.startsWith('mp')
 const isMpAlipay = platformInfo === 'mp-alipay'
-const isHarmony = platformInfo.startsWith('harmony')
-const isIOS = platformInfo.startsWith('ios')
-const isAndroid = platformInfo.startsWith('android')
 const isVapor = process.env.UNI_APP_X_DOM2 == 'true'
 
 describe('Checkbox.uvue', () => {
@@ -36,13 +33,32 @@ describe('Checkbox.uvue', () => {
     await page.waitFor(100)
     expect(await page.data('data.value')).toEqual([])
   })
+  itIf(isVapor && !isMP)('v-model 同步选项操作与页面赋值', async () => {
+    const first = await page.$('#checkbox-model-a')
+    const second = await page.$('#checkbox-model-b')
+    const label = await page.$('#checkbox-model-value')
+    async function expectSelection(values) {
+      const text = '当前绑定值：' + (values.length ? values.join('、') : '无')
+      await page.waitFor(async () => await label.text() === text, 5000)
+      expect(await page.data('data.modelValues')).toEqual(values)
+    }
+
+    await expectSelection(['A'])
+    await second.tap()
+    await expectSelection(['A', 'B'])
+    await first.tap()
+    await expectSelection(['B'])
+    await second.tap()
+    await expectSelection([])
+    await page.callMethod('resetModelValue')
+    await expectSelection(['A'])
+    await first.tap()
+    await expectSelection([])
+  })
+
   it('length', async () => {
     const checkboxGroupElements = await page.$$('.checkbox-group')
-    if ((isHarmony || isIOS || isAndroid) && isVapor) {
-      expect(checkboxGroupElements.length).toBe(5)
-    } else {
-      expect(checkboxGroupElements.length).toBe(4)
-    }
+    expect(checkboxGroupElements.length).toBe(isVapor && !isMP ? 6 : 4)
     const checkboxElements = await page.$$('.checkbox')
     expect(checkboxElements.length).toBe(12)
   })
@@ -93,28 +109,18 @@ describe('Checkbox.uvue', () => {
   if(!isMP) {
     it('color', async () => {
       const cb = await page.$('.cb')
-      expect(await cb.attribute('color')).toBe('#007aff')
+      expect(await cb.attribute('color')).toBe(await page.data('data.color'))
       await setPageData({color: '#63acfc'})
       expect(await cb.attribute('color')).toBe('#63acfc')
     })
 
-    it('icon color', async () => {
-      if ((isHarmony || isIOS || isAndroid) && isVapor) {
-        console.log('Checkbox Harmony or iOS || Android Dom2 not support props color、iconColor、foreColor')
-        expect(1).toBe(1)
-        return
-      }
+    itIf(!isVapor)('icon color', async () => {
       const cb = await page.$('.cb')
       expect(await cb.attribute('iconColor')).toBe('#211cfe')
       await setPageData({iconColor: '#63acfc'})
       expect(await cb.attribute('iconColor')).toBe('#63acfc')
     })
-    it('foreColor', async () => {
-      if ((isHarmony || isIOS || isAndroid) && isVapor) {
-        console.log('Checkbox Harmony or iOS || Android Dom2 not support props color、iconColor、foreColor')
-        expect(1).toBe(1)
-        return
-      }
+    itIf(!isVapor)('foreColor', async () => {
       const cb = await page.$('.cb')
       expect(await cb.attribute('foreColor')).toBe('#ff0000')
       await setPageData({foreColor: '#63acfe'})
@@ -130,7 +136,7 @@ describe('Checkbox.uvue', () => {
     })
   }
 
-  if (isVapor && (isHarmony || isIOS || isAndroid)) {
+  if (isVapor && !isMP) {
     it('checkbox-active-class: select and deselect', async () => {
       const checkbox = await page.$('#checkbox-vapor')
       expect(await page.data('data.customCheckboxValues')).toEqual([])

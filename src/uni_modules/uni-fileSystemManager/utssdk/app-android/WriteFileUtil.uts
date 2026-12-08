@@ -56,6 +56,7 @@ export class WriteFileUtil {
 		let that = this
 		let currentDispatcher = UTSAndroid.getDispatcher("main")
 		UTSAndroid.getDispatcher('io').async(function (_) {
+			try {
 
 			/**
 			 * 如果上一级目录不存在，创建之
@@ -105,6 +106,13 @@ export class WriteFileUtil {
 				options.success?.(ret)
 				options.complete?.(ret)
 			})
+			} catch (e : Exception) {
+				currentDispatcher.async(function (_) {
+					let err = new FileSystemManagerFailImpl(e instanceof SecurityException ? 1300013 : 1300201)
+					options.fail?.(err)
+					options.complete?.(err)
+				}, null)
+			}
 		}, null)
 	}
 
@@ -478,6 +486,7 @@ export class WriteFileUtil {
 		let that = this
 		let currentDispatcher = UTSAndroid.getDispatcher("main")
 		UTSAndroid.getDispatcher('io').async(function (_) {
+			try {
 			//创建ByteBuffer并写入数据
 			if (options.data instanceof ArrayBuffer) {
 				let buffer = options.data as ArrayBuffer
@@ -511,6 +520,13 @@ export class WriteFileUtil {
 				options.success?.(ret)
 				options.complete?.(ret)
 			}, null)
+			} catch (e : Exception) {
+				currentDispatcher.async(function (_) {
+					let err = new FileSystemManagerFailImpl(e instanceof SecurityException ? 1300013 : 1300201)
+					options.fail?.(err)
+					options.complete?.(err)
+				}, null)
+			}
 		}, null)
 	}
 }

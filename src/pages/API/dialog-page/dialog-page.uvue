@@ -519,10 +519,6 @@
 </script>
 
 <style>
-  page {
-    background-color: transparent;
-  }
-
   .uni-padding-wrap{
     padding-bottom: var(--uni-safe-area-inset-bottom);
   }

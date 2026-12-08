@@ -759,7 +759,7 @@ export type SafeAreaInsets = {
 // #ifdef UNI-APP-X
 export type CutoutRect = {
   /**
-   * 挖孔、刘海区域左上角横坐标，单位为px
+   * 遮挡区域左上角横坐标，单位为px
    *
    * @uniPlatform
    * {
@@ -770,8 +770,10 @@ export type CutoutRect = {
    * 			"unixVer": "4.31"
    * 		},
    * 		"ios": {
+   * 			"osVer": "27.1",
    * 			"uniVer": "x",
-   * 			"unixVer": "x"
+   * 			"unixVer": "x",
+   * 			"unixVaporVer": "5.41"
    * 		},
    * 		"harmony": {
    * 			"uniVer": "x",
@@ -814,7 +816,7 @@ export type CutoutRect = {
    */
   left: number,
   /**
-   * 挖孔、刘海区域右下角横坐标，单位为px
+   * 遮挡区域右下角横坐标，单位为px
    *
    * @uniPlatform
    * {
@@ -825,8 +827,10 @@ export type CutoutRect = {
    * 			"unixVer": "4.31"
    * 		},
    * 		"ios": {
+   * 			"osVer": "27.1",
    * 			"uniVer": "x",
-   * 			"unixVer": "x"
+   * 			"unixVer": "x",
+   * 			"unixVaporVer": "5.41"
    * 		},
    * 		"harmony": {
    * 			"uniVer": "x",
@@ -869,7 +873,7 @@ export type CutoutRect = {
    */
   right: number,
   /**
-   * 挖孔、刘海区域左上角纵坐标，单位为px
+   * 遮挡区域左上角纵坐标，单位为px
    *
    * @uniPlatform
    * {
@@ -880,8 +884,10 @@ export type CutoutRect = {
    * 			"unixVer": "4.31"
    * 		},
    * 		"ios": {
+   * 			"osVer": "27.1",
    * 			"uniVer": "x",
-   * 			"unixVer": "x"
+   * 			"unixVer": "x",
+   * 			"unixVaporVer": "5.41"
    * 		},
    * 		"harmony": {
    * 			"uniVer": "x",
@@ -924,7 +930,7 @@ export type CutoutRect = {
    */
   top: number,
   /**
-   * 挖孔、刘海区域右下角纵坐标，单位为px
+   * 遮挡区域右下角纵坐标，单位为px
    *
    * @uniPlatform
    * {
@@ -935,8 +941,10 @@ export type CutoutRect = {
    * 			"unixVer": "4.31"
    * 		},
    * 		"ios": {
+   * 			"osVer": "27.1",
    * 			"uniVer": "x",
-   * 			"unixVer": "x"
+   * 			"unixVer": "x",
+   * 			"unixVaporVer": "5.41"
    * 		},
    * 		"harmony": {
    * 			"uniVer": "x",
@@ -986,12 +994,6 @@ export type UniRect = {
   top: number,
   width: number,
   height: number
-};
-
-/** 系统在当前窗口内保留的分区或遮挡区域。 */
-export type UniReservedRegion = {
-  type: 'division' | 'occlusion',
-  rect: UniRect
 };
 
 // #endif
@@ -4673,7 +4675,7 @@ export type GetWindowInfoResult = {
    */
   screenTop: number,
   /**
-   * 挖孔、刘海区域在屏幕中的位置信息
+   * 遮挡区域的矩形列表。Android 返回屏幕挖孔和刘海的位置。iOS 蒸汽模式从 iOS 27.1 起返回窗口内生效的系统遮挡，包括摄像头、刘海和系统栏。iOS 坐标相对窗口左上角，单位为逻辑 px，无有效区域时返回空数组。
    *
    * @uniPlatform
    * {
@@ -4684,8 +4686,10 @@ export type GetWindowInfoResult = {
    * 			"unixVer": "4.31"
    * 		},
    * 		"ios": {
+   * 			"osVer": "27.1",
    * 			"uniVer": "x",
-   * 			"unixVer": "x"
+   * 			"unixVer": "x",
+   * 			"unixVaporVer": "5.41"
    * 		},
    * 		"harmony": {
    * 			"uniVer": "x",
@@ -4729,7 +4733,7 @@ export type GetWindowInfoResult = {
   // #ifdef UNI-APP-X
   cutoutArea: Array<CutoutRect> | null,
   /**
-   * 当前窗口内需要避让或用于分区的系统保留区域。
+   * 当前窗口内生效的分隔区域，例如折痕或铰链。坐标相对窗口左上角，单位为逻辑 px，范围包含系统要求的交互避让边距。没有有效分隔区域或平台不支持时返回空数组。
    *
    * @uniPlatform
    * {
@@ -4739,9 +4743,10 @@ export type GetWindowInfoResult = {
    *       "unixVer": "x"
    *     },
    *     "ios": {
+   *       "osVer": "27.1",
    *       "uniVer": "x",
    *       "unixVer": "x",
-   *       "unixVaporVer": "5.35"
+   *       "unixVaporVer": "5.41"
    *     },
    *     "harmony": {
    *       "uniVer": "x",
@@ -4751,7 +4756,7 @@ export type GetWindowInfoResult = {
    *   }
    * }
    */
-  reservedRegions: Array<UniReservedRegion>,
+  division: Array<UniRect>,
   /**
    * 当前屏幕四个圆角的几何信息，系统无法提供时为 null。
    *
@@ -4765,7 +4770,7 @@ export type GetWindowInfoResult = {
    *     "ios": {
    *       "uniVer": "x",
    *       "unixVer": "x",
-   *       "unixVaporVer": "5.35"
+   *       "unixVaporVer": "5.41"
    *     },
    *     "harmony": {
    *       "uniVer": "x",

@@ -1,5 +1,5 @@
 <template>
-    <uni-backarrow-circle auto-back class="back arrow"></uni-backarrow-circle>
+    <uni-backarrow-circle auto-back class="back"></uni-backarrow-circle>
     <video ref="video" class="video-box" :src="url" controls="false" autoplay="true" show-progress="false"
       show-fullscreen-btn="false" show-play-btn="false" show-center-play-btn="false"></video>
 </template>
@@ -31,9 +31,5 @@ onLoad((options : OnLoadOptions) => {
     top: 10px;
     /* #endif */
     z-index: 10;
-  }
-  /* uni-backarrow-circle组件 自定义样式 */
-  .arrow {
-    --uni-backarrow-circle-color: #FFFFFF;
   }
 </style>

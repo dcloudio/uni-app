@@ -1,8 +1,6 @@
 const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase()
 const isAndroid = platformInfo.startsWith('android')
 const isMP = platformInfo.startsWith('mp')
-const isHarmony = platformInfo.startsWith('harmony')
-const isIOS = platformInfo.startsWith('ios')
 const isVapor = process.env.UNI_APP_X_DOM2 == 'true'
 const PAGE_PATH = '/pages/component/switch/switch'
 
@@ -34,8 +32,18 @@ describe('switch', () => {
     const newValue2 = await switch_element.property('checked')
     expect(newValue2.toString()).toBe(true + '')
   })
+  it('切换 v-model 绑定值时更新显示值', async () => {
+    const modelValue = await page.$('#switch-model-value')
+    expect(await page.data('data.modelChecked')).toBe(false)
+    for (const checked of [true, false]) {
+      await page.callMethod('toggleModelChecked')
+      await page.waitFor(async () => await modelValue.text() === `当前绑定值：${checked}`, 5000)
+      expect(await page.data('data.modelChecked')).toBe(checked)
+    }
+  })
+
   it('color', async () => {
-    if ((isHarmony || isIOS || isAndroid) && isVapor) {
+    if (isVapor && !isMP) {
       console.log('Switch Harmony or iOS or Android not support props color')
       expect(1).toBe(1)
       return
@@ -51,7 +59,7 @@ describe('switch', () => {
   })
   if(!isMP) {
     it('dark', async () => {
-      if ((isHarmony || isIOS || isAndroid) && isVapor) {
+      if (isVapor && !isMP) {
         console.log('Switch Harmony or iOS or Android not support props background-color、fore-color、active-background-color、active-fore-color')
         expect(1).toBe(1)
         return

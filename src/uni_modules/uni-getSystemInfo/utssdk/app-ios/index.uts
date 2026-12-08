@@ -1,7 +1,7 @@
 import { GetSystemInfoOptions, GetSystemInfo, GetSystemInfoResult, SafeArea, SafeAreaInsets, GetSystemInfoSync, GetWindowInfo, GetWindowInfoResult } from "../interface.uts";
 import { UTSiOS } from "DCloudUTSFoundation";
 // #ifdef VUE3-VAPOR
-import { CutoutRect, UniRect, UniReservedRegion } from "../interface.uts";
+import { CutoutRect, UniRect } from "../interface.uts";
 import { NSNull } from 'Foundation';
 // #endif
 import { UIDevice, UIInterfaceOrientation } from 'UIKit';
@@ -101,26 +101,17 @@ function getWindowInfoNumber(map: Map<string, any> | null, key: string, fallback
 	return (map?.get(key) as number | null) ?? fallback
 }
 
-function getReservedRegions(window: Map<string, any>): Array<UniReservedRegion> {
-	const result: Array<UniReservedRegion> = []
-	const valuesValue = window.get("reservedRegions")
-	if (valuesValue == null || UTSiOS.instanceof(valuesValue, NSNull.self)) return result
-	const values = valuesValue as Array<Map<string, any>>
-	values.forEach((value: Map<string, any>) => {
-		const type = value.get("type") as string | null
-		const rectValue = value.get("rect") as Map<string, any> | null
-		if ((type != "division" && type != "occlusion") || rectValue == null) return
+function getDivision(window: Map<string, any>): Array<UniRect> {
+	const result: Array<UniRect> = []
+	const values = window.get("division") as Array<Map<string, any>> | null
+	values?.forEach((value: Map<string, any>) => {
 		const rect: UniRect = {
-			left: getWindowInfoNumber(rectValue!, "left"),
-			top: getWindowInfoNumber(rectValue!, "top"),
-			width: getWindowInfoNumber(rectValue!, "width"),
-			height: getWindowInfoNumber(rectValue!, "height")
+			left: getWindowInfoNumber(value, "left"),
+			top: getWindowInfoNumber(value, "top"),
+			width: getWindowInfoNumber(value, "width"),
+			height: getWindowInfoNumber(value, "height")
 		}
-		const region: UniReservedRegion = {
-			type: type! as 'division' | 'occlusion',
-			rect: rect
-		}
-		result.push(region)
+		result.push(rect)
 	})
 	return result
 }
@@ -167,7 +158,7 @@ function getWindowInfoResult(): GetWindowInfoResult {
 		width: getWindowInfoNumber(area, "width"),
 		height: getWindowInfoNumber(area, "height")
 	}
-	return {
+	const result: GetWindowInfoResult = {
 		pixelRatio: getWindowInfoNumber(window, "pixelRatio", 1),
 		screenWidth: getWindowInfoNumber(window, "screenWidth"),
 		screenHeight: getWindowInfoNumber(window, "screenHeight"),
@@ -180,9 +171,10 @@ function getWindowInfoResult(): GetWindowInfoResult {
 		safeAreaInsets: safeAreaInsets,
 		screenTop: getWindowInfoNumber(window, "screenTop"),
 		cutoutArea: getCutoutArea(window),
-		reservedRegions: getReservedRegions(window),
+		division: getDivision(window),
 		screenCornerMetrics: getScreenCornerMetrics(window)
 	}
+	return result
 }
 // #endif
 
@@ -252,7 +244,7 @@ function getWindowInfoResult() : GetWindowInfoResult {
 		screenTop: screenTop,
 		// #ifdef UNI-APP-X
 		cutoutArea: null,
-		reservedRegions: [],
+		division: [],
 		screenCornerMetrics: null
 		// #endif
 	};

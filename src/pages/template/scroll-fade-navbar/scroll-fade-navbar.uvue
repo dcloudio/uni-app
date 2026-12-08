@@ -7,9 +7,9 @@
       <view class="status-bar" :style="{ height: statusBarHeight + 'px' }"></view>
       <!-- #endif -->
       <view class="custom-navbar-inner">
-        <!-- uni-backarrow-circle组件：旋转边框的view实现返回箭头 -->
+        <!-- uni-backarrow-circle组件：使用内置字体图标显示返回箭头 -->
         <!-- #ifndef MP-ALIPAY -->
-        <uni-backarrow-circle auto-back :style="{backgroundColor:backBackgroundColor}" :class="arrowClass"></uni-backarrow-circle>
+        <uni-backarrow-circle auto-back :style="{backgroundColor:backBackgroundColor}" class="back-arrow" :arrow-class="arrowClass"></uni-backarrow-circle>
         <!-- #endif -->
         <view class="custom-navbar-content">
           <text ref="textRef" class="content-inner-text">
@@ -314,19 +314,17 @@
   }
 
   /* uni-backarrow-circle组件 自定义样式 */
-  .arrow-gray,
-  .arrow-white {
+  .back-arrow {
     /* 导航栏已处理顶部安全区，按钮无需重复偏移。 */
     margin-top: 0;
-    --uni-backarrow-circle-width: 1px;
   }
 
   .arrow-gray {
-    --uni-backarrow-circle-color: #999999;
+    color: #999999;
   }
 
   .arrow-white {
-    --uni-backarrow-circle-color: #FFFFFF;
+    color: #FFFFFF;
   }
 
   .custom-navbar-content {

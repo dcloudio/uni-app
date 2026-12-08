@@ -407,7 +407,7 @@
       containerTitle.value = '左滑关闭'
       containerContent.value = '左侧弹出: 从内容区域向左滑动可关闭容器'
     } else if (position == 'right') {
-      containerCustomStyle.value = 'width: 300px; height: 100%; left: auto;'
+      containerCustomStyle.value = 'width: 300px; height: 100%; left: auto; right: 0;'
       containerTitle.value = '右滑关闭'
       containerContent.value = '右侧弹出: 从内容区域向右滑动可关闭容器'
     } else if (position == 'top') {
