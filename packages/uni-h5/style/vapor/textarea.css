@@ -39,6 +39,11 @@
   visibility: hidden;
   height: auto;
 }
+.uni-textarea-compute {
+  /* 忽略 Vapor JSX 生成的空白占位文本，避免多测一行。 */
+  display: flex;
+  flex-direction: column;
+}
 .uni-textarea-line {
   width: 1em;
 }

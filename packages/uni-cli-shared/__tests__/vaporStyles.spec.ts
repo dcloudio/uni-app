@@ -296,6 +296,20 @@ describe('Web Vapor 独立组件样式', () => {
     })
   })
 
+  test('textarea 测量层使用纵向 flex 忽略空白占位文本', () => {
+    const declarations: Record<string, string> = {}
+    postcss.parse(read('vapor/textarea.css')).walkRules((rule) => {
+      if (!rule.selectors.includes('.uni-textarea-compute')) return
+      rule.walkDecls(({ prop, value }) => {
+        declarations[prop] = value
+      })
+    })
+    expect(declarations).toMatchObject({
+      display: 'flex',
+      'flex-direction': 'column',
+    })
+  })
+
   test.each(['input', 'textarea'])('%s 保留 placeholder 和暗色样式', (name) => {
     const code = read(`vapor/${name}.css`)
     const selector =
