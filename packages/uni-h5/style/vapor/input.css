@@ -1,8 +1,5 @@
 /* Vapor 独立组件样式；基础节点及根节点重置由 uvue-vapor.css 提供。 */
-.uni-input-wrapper,
-.uni-input-placeholder,
-.uni-input-form,
-.uni-input-input {
+:where(.uni-input-content, .uni-input-placeholder, .uni-input-input) {
   outline: none;
   border: none;
   padding: 0;
@@ -10,26 +7,23 @@
   text-decoration: inherit;
 }
 
-.uni-input-wrapper,
-.uni-input-form {
+/* 内容层填满宿主内容区，作为占位层的定位基准。 */
+:where(.uni-input-content) {
   display: flex;
   position: relative;
-  width: 100%;
-  height: 100%;
-  flex-direction: column;
-  justify-content: center;
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 0;
 }
 
-.uni-input-placeholder,
-.uni-input-input {
-  width: 100%;
-}
-
-.uni-input-placeholder {
+:where(.uni-input-placeholder) {
   position: absolute;
-  top: auto !important;
+  box-sizing: border-box;
   left: 0;
-  color: gray;
+  right: 0;
+  align-self: center;
+  color: rgba(60, 60, 67, 0.3);
   overflow: hidden;
   text-overflow: clip;
   white-space: pre;
@@ -38,20 +32,49 @@
   line-height: inherit;
 }
 
-.uni-input-input {
+:where(.uni-input-input) {
   position: relative;
-  display: block;
-  height: 100%;
-  background: none;
+  display: flex;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 0;
+  appearance: none;
+  background-color: transparent;
   color: inherit;
   opacity: 1;
   font: inherit;
-  line-height: inherit;
   letter-spacing: inherit;
   text-align: inherit;
   text-indent: inherit;
   text-transform: inherit;
   text-shadow: inherit;
+}
+
+:where(input[uni-input]) {
+  flex-shrink: 0;
+  /* 补足纵向 flex 中单节点的高度，上限取默认字号的行高。 */
+  min-height: min(1.4em, 22.4px);
+  min-height: min(1lh, 22.4px);
+  font-size: 16px;
+  text-align: left;
+}
+
+:where(.uni-input-content) > :where(.uni-input-input) {
+  flex: 1;
+}
+
+:where(input[uni-input])[hidden] {
+  display: none !important;
+}
+
+:where(input[uni-input]:disabled) {
+  cursor: inherit;
+}
+
+:where(input[uni-input])::placeholder {
+  color: rgba(60, 60, 67, 0.3);
+  opacity: 1;
 }
 
 .uni-input-input[type='search']::-webkit-search-cancel-button,
@@ -74,48 +97,49 @@
   -webkit-text-fill-color: currentcolor;
 }
 
-div:where([uni-input]:not([uni-disabled])) {
+:is(div, input):where([uni-input]):where(:not([uni-disabled])) {
   color: #000000;
 }
 
-:where(div[uni-input][uni-disabled]) {
-  color: rgba(60, 60, 67, 0.3);
-}
-
-.uni-input-placeholder {
+:where([uni-input][uni-disabled]) {
   color: rgba(60, 60, 67, 0.3);
 }
 
 @media (prefers-color-scheme: dark) {
-  div:where([uni-input]:not([uni-disabled])) {
+  :is(div, input):where([uni-input]):where(:not([uni-disabled])) {
     color: #d1d1d1;
   }
 
-  :where(div[uni-input][uni-disabled]) {
+  :where([uni-input][uni-disabled]) {
     color: rgba(255, 255, 255, 0.4);
   }
 
-  .uni-input-placeholder {
+  :where(.uni-input-placeholder),
+  :where(input[uni-input])::placeholder {
     color: rgba(255, 255, 255, 0.35);
   }
 }
 
-/* Vapor 输入框内部布局；根节点重置仍由 uvue-vapor.css 维护。 */
-uni-app div:where([uni-input]) > .uni-input-wrapper {
-  height: auto;
-  flex: 1;
-}
-
-uni-app div:where([uni-input]) > .uni-input-wrapper > .uni-input-input {
-  height: auto;
-  flex: 1;
-}
-
 /* 内部原生输入框继承组件外部设置的光标样式。 */
-uni-app .uni-input-input {
+uni-app :where(.uni-input-content) > .uni-input-input {
   caret-color: inherit;
 }
 
-uni-app .uni-input-input:disabled {
+uni-app :where(.uni-input-content) > .uni-input-input:disabled {
   cursor: inherit;
+}
+
+/* Textarea 的搜索模式仍使用原有表单布局。 */
+:where(div[uni-textarea]) .uni-input-form {
+  outline: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  text-decoration: inherit;
+  display: flex;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
 }

@@ -165,7 +165,7 @@ describe('Web Vapor 独立组件样式', () => {
     expect(code).not.toContain('uni-page-body::after')
   })
 
-  test.each(['input', 'textarea', 'video'])(
+  test.each(['textarea', 'video'])(
     '%s 独立样式保留旧实现的内部规则，不再依赖旧 CSS',
     (name) => {
       const oldFile =
@@ -190,6 +190,100 @@ describe('Web Vapor 独立组件样式', () => {
     }
   )
 
+  test('Input 的原生根和简化占位结构各有默认样式', () => {
+    const code = read('vapor/input.css')
+    expect(code).not.toMatch(/uni-input-wrapper|^\s*@import\b/m)
+    const colors = {
+      light: 'rgba(60, 60, 67, 0.3)',
+      dark: 'rgba(255, 255, 255, 0.35)',
+    }
+    expect(
+      getThemeColors(code, ':where(input[uni-input])::placeholder')
+    ).toEqual(colors)
+    expect(getThemeColors(code, ':where(.uni-input-placeholder)')).toEqual(
+      colors
+    )
+  })
+
+  test('Input 两种根节点使用 flex，自定义占位基于内容层绝对定位', () => {
+    const code = read('vapor/input.css')
+    const rules = new Map<string, string>()
+    postcss.parse(code).walkRules((rule) => {
+      if (rule.parent?.type === 'root')
+        rules.set(rule.selector, rule.toString())
+    })
+    const native = rules.get(':where(input[uni-input])')
+    expect(native).toContain('flex-shrink: 0')
+    expect(native?.match(/min-height: [^;]+/g)).toEqual([
+      'min-height: min(1.4em, 22.4px)',
+      'min-height: min(1lh, 22.4px)',
+    ])
+    expect(native).toContain('text-align: left')
+    expect(native).not.toMatch(/\b(width|justify-self|align-self):/)
+    const input = rules.get(':where(.uni-input-input)')
+    expect(input).toContain('display: flex')
+    expect(input).toContain('min-height: 0')
+    expect(input).toContain('text-align: inherit')
+    const content = rules.get(':where(.uni-input-content)')
+    expect(content).toContain('display: flex')
+    expect(content).toContain('position: relative')
+    expect(content).toContain('flex: 1')
+    expect(content).toContain('align-self: stretch')
+    const placeholder = rules.get(':where(.uni-input-placeholder)')
+    expect(placeholder).toContain('position: absolute')
+    expect(placeholder).toContain('left: 0')
+    expect(placeholder).toContain('right: 0')
+    expect(placeholder).toContain('align-self: center')
+    expect(placeholder).toContain('pointer-events: none')
+    expect(placeholder).not.toContain('margin-inline-start:')
+    const field = rules.get(
+      ':where(.uni-input-content) > :where(.uni-input-input)'
+    )
+    expect(field).toContain('flex: 1')
+    const framework = postcss.parse(read('framework/uvue-vapor.css'))
+    const view = framework.nodes.find(
+      (node) =>
+        node.type === 'rule' && node.selector === 'div:where([uni-view])'
+    )
+    expect(view?.toString()).toContain('display: flex')
+    const roots = framework.nodes.find(
+      (node) =>
+        node.type === 'rule' &&
+        node.selector === 'uni-app :is(div, input):where([uni-input])'
+    )
+    expect(roots?.toString()).toContain('line-height: 1.4em')
+  })
+
+  test('Input 保留禁用光标样式和内部插入光标继承，Textarea 搜索仍用表单布局', () => {
+    const css = postcss.parse(read('vapor/input.css'))
+    const caretSelectors: string[] = []
+    const cursorSelectors: string[] = []
+    css.walkRules((rule) => {
+      rule.walkDecls(({ prop, value }) => {
+        if (prop === 'caret-color') caretSelectors.push(rule.selector)
+        if (prop === 'cursor' && value === 'inherit') {
+          cursorSelectors.push(rule.selector)
+        }
+      })
+    })
+    expect(caretSelectors).toEqual([
+      'uni-app :where(.uni-input-content) > .uni-input-input',
+    ])
+    expect(cursorSelectors).toEqual([
+      ':where(input[uni-input]:disabled)',
+      'uni-app :where(.uni-input-content) > .uni-input-input:disabled',
+    ])
+    const form = css.nodes.find(
+      (node) =>
+        node.type === 'rule' &&
+        node.selector === ':where(div[uni-textarea]) .uni-input-form'
+    )
+    const formStyle = form?.toString()
+    expect(formStyle).toContain('display: flex')
+    expect(formStyle).toContain('position: relative')
+    expect(formStyle).toContain('height: 100%')
+  })
+
   test('单层 scroll-view 只保留滚动条样式，不覆盖宿主尺寸和 flex 布局', () => {
     const code = read('vapor/scroll-view.css')
     postcss.parse(code).walkRules((rule) => {
@@ -204,7 +298,11 @@ describe('Web Vapor 独立组件样式', () => {
 
   test.each(['input', 'textarea'])('%s 保留 placeholder 和暗色样式', (name) => {
     const code = read(`vapor/${name}.css`)
-    expect(getThemeColors(code, `.uni-${name}-placeholder`)).toEqual({
+    const selector =
+      name === 'input'
+        ? ':where(.uni-input-placeholder)'
+        : '.uni-textarea-placeholder'
+    expect(getThemeColors(code, selector)).toEqual({
       light: 'rgba(60, 60, 67, 0.3)',
       dark: 'rgba(255, 255, 255, 0.35)',
     })
@@ -217,14 +315,18 @@ describe('Web Vapor 独立组件样式', () => {
     '%s 禁用态的默认颜色由根节点提供',
     (name) => {
       const code = read(`vapor/${name}.css`)
-      expect(
-        getThemeColors(code, `:where(div[uni-${name}][uni-disabled])`)
-      ).toEqual({
+      const disabledRoot =
+        name === 'input'
+          ? ':where([uni-input][uni-disabled])'
+          : ':where(div[uni-textarea][uni-disabled])'
+      expect(getThemeColors(code, disabledRoot)).toEqual({
         light: 'rgba(60, 60, 67, 0.3)',
         dark: 'rgba(255, 255, 255, 0.4)',
       })
       const field = `.uni-${name}-${name}`
-      expect(getThemeColors(code, field)).toEqual({ light: 'inherit' })
+      expect(
+        getThemeColors(code, name === 'input' ? `:where(${field})` : field)
+      ).toEqual({ light: 'inherit' })
       expect(getThemeColors(code, `${field}:disabled`)).toEqual({})
       expect(getThemeColors(code, `${field}[readonly]`)).toEqual({})
     }

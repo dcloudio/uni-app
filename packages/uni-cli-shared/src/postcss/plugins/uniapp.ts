@@ -67,6 +67,22 @@ interface TransformOptions {
   vapor?: boolean
 }
 
+function hasVaporMarker(node: selectorParser.Node | undefined, marker: string) {
+  return (
+    node?.type === 'pseudo' &&
+    node.value === ':where' &&
+    node.nodes.length === 1 &&
+    node.nodes[0].nodes.every((child) => child.type === 'attribute') &&
+    node.nodes[0].nodes.some(
+      (child) =>
+        child.type === 'attribute' &&
+        child.attribute === marker &&
+        child.namespace === undefined &&
+        !child.operator
+    )
+  )
+}
+
 function rewriteVaporTag(selector: selectorParser.Tag) {
   // 显式命名空间属于原生 CSS，不将 svg|image 等当成 uni 组件。
   if (selector.namespace !== undefined) return
@@ -80,6 +96,8 @@ function rewriteVaporTag(selector: selectorParser.Tag) {
   else if (tag === 'image') host = 'img'
   else if (tag === 'canvas') host = 'canvas'
   else if (tag === 'web-view') host = 'iframe'
+  else if (tag === 'input') host = ':is(input,div)'
+  else if (tag === 'view') host = ':is(div,input)'
   // Button、Navigator 会使用 View 或 Text 根，切换分支后仍须匹配。
   else if (tag === 'button' || tag === 'navigator') host = ':is(div,span)'
 
@@ -87,18 +105,24 @@ function rewriteVaporTag(selector: selectorParser.Tag) {
   // :where，已有身份时只转换宿主；不推导分支、后代或否定选择器。
   const marker = `uni-${tag}`
   const next = selector.next()
-  const hasMarker =
-    next?.type === 'pseudo' &&
-    next.value === ':where' &&
-    next.nodes.length === 1 &&
-    next.nodes[0].nodes.every((node) => node.type === 'attribute') &&
-    next.nodes[0].nodes.some(
-      (node) =>
-        node.type === 'attribute' &&
-        node.attribute === marker &&
-        node.namespace === undefined &&
-        !node.operator
-    )
+  const hasMarker = hasVaporMarker(next, marker)
+  if (selector.value === 'input') {
+    const group = selector.parent?.parent
+    // 保留框架显式限定的原生 Input，避免再次转换已生成的原生分支。
+    if (
+      hasMarker ||
+      (next?.type === 'attribute' &&
+        next.attribute === marker &&
+        next.namespace === undefined) ||
+      (selector.parent?.nodes.length === 1 &&
+        group?.type === 'pseudo' &&
+        group.value === ':is' &&
+        (hasVaporMarker(group.next(), marker) ||
+          hasVaporMarker(group.next(), 'uni-view')))
+    ) {
+      return
+    }
+  }
 
   // 用 div:where([uni-view]) 而不是 [uni-view]：保留原标签的 (0,0,1)
   // 优先级，避免属性选择器的 (0,1,0) 改变与 class、scoped 样式的覆盖关系。
