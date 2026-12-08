@@ -174,10 +174,6 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
         useUserAction: () => ({ state: { userAction: true } }),
       },
       './useKeyboard': { props: {}, emit: [], useKeyboard() {} },
-      './useScopedAttrs': evaluate(
-        await preprocess('helpers/useScopedAttrs.ts', true),
-        { vue }
-      ),
     })
     const fieldHelpers = {
       ...fields,
@@ -201,6 +197,10 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
         '@vue/shared': shared,
         '@dcloudio/uni-shared': { LINEFEED: '\n' },
         '../../helpers/useField': fieldHelpers,
+        '../../helpers/useScopedAttrs': evaluate(
+          await preprocess('helpers/useScopedAttrs.ts', true),
+          { vue }
+        ),
       }
     )
     for (const name of ['input', 'textarea']) {
@@ -533,6 +533,52 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
     expect(field.hasAttribute('data-v-outer')).toBe(false)
   })
 
+  test('Input 占位节点只继承外部类来源的作用域', async () => {
+    const Field = vue.defineVaporComponent({
+      __scopeId: 'data-v-field',
+      setup() {
+        const root = document.createElement('section')
+        vue.insert(
+          [
+            vue.createComponent(inputs.input, {
+              'placeholder-class': () => 'scoped-hint secondary-hint',
+              placeholder: () => '外部占位类',
+            }),
+            vue.createComponent(inputs.input, {
+              'placeholder-style': () => 'color: red',
+              placeholder: () => '占位行内样式',
+            }),
+          ],
+          root
+        )
+        return root
+      },
+    })
+    const Outer = vue.defineVaporComponent({
+      __scopeId: 'data-v-outer',
+      setup() {
+        const root = document.createElement('article')
+        vue.insert(vue.createComponent(Field), root)
+        return root
+      },
+    })
+    const { host } = mount(() => vue.createComponent(Outer))
+    await vue.nextTick()
+    const [classHint, styleHint] = Array.from(
+      host.querySelectorAll<HTMLElement>('.uni-input-placeholder')
+    )
+    expect(Array.from(classHint.classList)).toEqual([
+      'uni-input-placeholder',
+      'scoped-hint',
+      'secondary-hint',
+    ])
+    expect(classHint.hasAttribute('data-v-field')).toBe(true)
+    expect(classHint.hasAttribute('data-v-outer')).toBe(false)
+    expect(styleHint.style.color).toBe('red')
+    expect(styleHint.hasAttribute('data-v-field')).toBe(false)
+    expect(styleHint.hasAttribute('data-v-outer')).toBe(false)
+  })
+
   test('Input 的业务 dataset 透传保留原始值，实例隔离且不拦截手动属性操作', async () => {
     const data = vue.ref({ count: 1 })
     const enabled = vue.ref(true)
@@ -651,7 +697,9 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
       const calls: string[] = []
       const { host } = mount(() =>
         vue.createComponent(inputs.input, {
-          placeholderClass: () => placeholderClass,
+          ...(placeholderClass === undefined
+            ? {}
+            : { placeholderClass: () => placeholderClass }),
           onConfirm: () => () => calls.push('confirm'),
           onKeydown: () => () => calls.push('keydown'),
           onKeyupCapture: () => () => calls.push('keyup-capture'),
@@ -699,7 +747,9 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
           confirmType: () => props.confirmType,
           disabled: () => props.disabled,
           modelValue: () => props.value,
-          placeholderClass: () => placeholderClass,
+          ...(placeholderClass === undefined
+            ? {}
+            : { placeholderClass: () => placeholderClass }),
           onConfirm: () => confirm,
           'onUpdate:modelValue': () => update,
         })
@@ -757,7 +807,7 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
   )
 
   test('Input 初始使用原生占位时，后来传入自定义类仍保留节点与焦点', async () => {
-    const placeholderClass = vue.ref()
+    const placeholderProps = vue.shallowRef({} as Record<string, string>)
     const placeholder = vue.ref('请输入')
     const key = vue.ref(0)
     const node = vue.shallowRef()
@@ -766,8 +816,8 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
         () => key.value,
         () => {
           const component = vue.createComponent(inputs.input, {
+            $: [() => placeholderProps.value],
             placeholder: () => placeholder.value,
-            placeholderClass: () => placeholderClass.value,
           })
           vue.setStaticTemplateRef(component, node)
           return component
@@ -780,7 +830,7 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
     field.value = 'typed'
     field.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
     field.setSelectionRange(1, 3)
-    placeholderClass.value = 'custom-hint'
+    placeholderProps.value = { placeholderClass: 'custom-hint' }
     placeholder.value = '更新后的占位'
     await vue.nextTick()
     expect(host.firstElementChild).toBe(field)

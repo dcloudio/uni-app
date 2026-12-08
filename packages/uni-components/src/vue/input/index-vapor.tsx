@@ -27,6 +27,7 @@ const vaporProps = /*#__PURE__*/ extend({}, props, {
 export default /*#__PURE__*/ defineBuiltInComponent({
   name: 'Input',
   props: vaporProps,
+  externalClasses: ['placeholder-class'],
   inheritAttrs: false,
   // 原生 change 由 useField 拦截，避免在原生根节点上额外调用组件监听器。
   emits: ['change', ...emits],
@@ -36,7 +37,6 @@ export default /*#__PURE__*/ defineBuiltInComponent({
       rootRef,
       fieldRef,
       state,
-      scopedAttrsState,
       fixDisabledColor,
       type,
       autocomplete,
@@ -178,7 +178,6 @@ export default /*#__PURE__*/ defineBuiltInComponent({
           {renderField()}
           {showPlaceholder.value ? (
             <div
-              {...scopedAttrsState.attrs}
               style={props.placeholderStyle}
               class={['uni-input-placeholder', props.placeholderClass]}
             >

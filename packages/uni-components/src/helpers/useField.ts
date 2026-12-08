@@ -22,7 +22,6 @@ import {
   props as keyboardProps,
   useKeyboard,
 } from './useKeyboard'
-import { useScopedAttrs } from './useScopedAttrs'
 //#if _X_VAPOR_
 import { useVaporFormField } from './form-vapor'
 //#else
@@ -553,7 +552,6 @@ export function useField(
   const { triggerInput } = useValueSync(props, state, emit, trigger, fieldRef)
   useAutoFocus(props, fieldRef)
   useKeyboard(props, fieldRef, trigger)
-  const { state: scopedAttrsState } = useScopedAttrs()
   //#if _X_VAPOR_
   useVaporFormField(props, state)
   //#else
@@ -571,7 +569,6 @@ export function useField(
   return {
     fieldRef,
     state,
-    scopedAttrsState,
     fixDisabledColor,
     trigger,
   }
