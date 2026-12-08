@@ -257,7 +257,8 @@ const uniapp = (opts?: UniAppCssProcessorOptions) => {
               query.index === 0 &&
               (isUniAppXWebVapor() || platform?.startsWith('mp-'))
             ) {
-              // 仅在 App 首个样式入口注入，后续 style 块保持 CSS 层叠。
+              // 各 style 块独立编译，仅根据 App 首个块及其本地导入裁剪并注入内置变量。
+              // 后续块按 CSS 层叠覆盖，不参与裁剪，避免引入跨块收集与重编译依赖。
               builtinVariables = createUniCSSVariables(
                 opts?.transformRoot ? 'page' : ':root',
                 root
