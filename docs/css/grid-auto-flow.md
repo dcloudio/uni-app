@@ -6,7 +6,7 @@
 
 
 ### uni-app x 兼容性 <Help />
-Web: 4.0; Android(VDOM): x; Android(Vapor): 5.41; iOS(VDOM): x; iOS(Vapor): 5.41; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.41
+运行环境: Vapor; Web: 4.0; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x
 
 
 
@@ -26,11 +26,11 @@ grid-auto-flow: [ row | column ] || dense;
 ### grid-auto-flow 的属性值
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
-| row | Web: 4.0; Android(VDOM): x; Android(Vapor): 5.41; iOS(VDOM): x; iOS(Vapor): 5.41; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.41 | 先填满当前行，再填充下一行。 |
-| column | Web: 4.0; Android(VDOM): x; Android(Vapor): 5.41; iOS(VDOM): x; iOS(Vapor): 5.41; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.41 | 先填满当前列，再填充下一列。 |
-| dense | Web: 4.0; Android(VDOM): x; Android(Vapor): 5.41; iOS(VDOM): x; iOS(Vapor): 5.41; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.41 | 优先利用前面有足够空间的空位，默认按行回填。 |
-| row dense | Web: 4.0; Android(VDOM): x; Android(Vapor): 5.41; iOS(VDOM): x; iOS(Vapor): 5.41; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.41 | 按行回填，也可写成 dense row。 |
-| column dense | Web: 4.0; Android(VDOM): x; Android(Vapor): 5.41; iOS(VDOM): x; iOS(Vapor): 5.41; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.41 | 按列回填，也可写成 dense column。 |
+| row | 运行环境: Vapor; Web: 4.0; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 先填满当前行，再填充下一行。 |
+| column | 运行环境: Vapor; Web: 4.0; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 先填满当前列，再填充下一列。 |
+| dense | 运行环境: Vapor; Web: 4.0; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 优先利用前面有足够空间的空位，默认按行回填。 |
+| row dense | 运行环境: Vapor; Web: 4.0; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 按行回填，也可写成 dense row。 |
+| column dense | 运行环境: Vapor; Web: 4.0; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 按列回填，也可写成 dense column。 |
 
 
 ### 默认值 @default-value 

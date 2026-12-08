@@ -6,7 +6,7 @@ border-bottom-color 属性设置一个元素底部边框的颜色。应当指出
 
 
 ### uni-app x 兼容性 <Help />
-Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
 
 
 ### App平台拍平（flatten）兼容性 <Help /> @flatten_compatibility

@@ -116,14 +116,14 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 
 
 ### 兼容性 <Help />
-Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07
+运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| active-index | number |   | Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 当前激活的选项卡索引 |
-| tab-content-height-full | boolean | false | Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | tab-content 的高度是否通到tab-bar下面 |
+| active-index | number |   | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 当前激活的选项卡索引 |
+| tab-content-height-full | boolean | false | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | tab-content 的高度是否通到tab-bar下面 |
 | @change | Event |   |   | 选项卡变化时触发，参数为当前激活的选项卡索引，类型为 number |
 
 <!-- UTSCOMJSON.uni-tab.fileFormates -->
@@ -156,7 +156,7 @@ Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 
 
 
 ### 兼容性 <Help />
-Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07
+运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07
 
 
 
@@ -1234,14 +1234,14 @@ Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 
 
 
 ### 兼容性 <Help />
-Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07
+运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07
 
 
 ### 属性 
 | 名称 | 类型 | 兼容性 | 描述 |
 | :- | :- |  :-: | :- |
-| badge-text | string | Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | badge 的内容 |
-| badge-class | string([string.ClassString](/uts/data-type.md#ide-string)) | Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | badge 的样式类 |
+| badge-text | string | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | badge 的内容 |
+| badge-class | string([string.ClassString](/uts/data-type.md#ide-string)) | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | badge 的样式类 |
 
 <!-- UTSCOMJSON.uni-tab-item.fileFormates -->
 
@@ -1273,7 +1273,7 @@ Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 
 
 
 ### 兼容性 <Help />
-Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07
+运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07
 
 
 
@@ -1308,14 +1308,14 @@ Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 
 
 
 ### 兼容性 <Help />
-Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07
+运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| width | number | 90 | Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 中间按钮宽度，单位 px |
-| height | number | 90 | Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 中间按钮高度，单位 px |
+| width | number | 90 | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 中间按钮宽度，单位 px |
+| height | number | 90 | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 中间按钮高度，单位 px |
 
 <!-- UTSCOMJSON.uni-tab-midbutton.fileFormates -->
 

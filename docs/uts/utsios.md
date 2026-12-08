@@ -26,7 +26,7 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-iOS: x; iOS UTS 插件: 4.25
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.25
 
 
 **uni-app 兼容性 <Help />**
@@ -55,7 +55,7 @@ iOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-iOS: x; iOS UTS 插件: 4.11
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
@@ -84,7 +84,7 @@ iOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-iOS: x; iOS UTS 插件: 4.11
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
@@ -109,7 +109,7 @@ iOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-iOS: x; iOS UTS 插件: 4.11
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
@@ -136,7 +136,7 @@ iOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-iOS: x; iOS UTS 插件: 4.11
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
@@ -163,7 +163,7 @@ iOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-iOS: x; iOS UTS 插件: 4.18
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.18
 
 
 **uni-app 兼容性 <Help />**
@@ -190,7 +190,7 @@ iOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-iOS: x; iOS UTS 插件: 4.11
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
@@ -217,7 +217,7 @@ iOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-iOS: x; iOS UTS 插件: 4.11
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
@@ -244,7 +244,7 @@ iOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-iOS: x; iOS UTS 插件: 4.11
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
@@ -271,7 +271,7 @@ iOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-iOS: x; iOS UTS 插件: 4.11
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
@@ -296,7 +296,7 @@ iOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-iOS: x; iOS UTS 插件: 4.11
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
@@ -321,7 +321,7 @@ iOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-iOS: x; iOS UTS 插件: 4.11
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
@@ -348,7 +348,7 @@ iOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-iOS: x; iOS UTS 插件: 4.11
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
@@ -375,7 +375,7 @@ iOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-iOS: x; iOS UTS 插件: 4.11
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
@@ -402,7 +402,7 @@ iOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-iOS: x; iOS UTS 插件: 4.11
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
@@ -427,7 +427,7 @@ iOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-iOS: x; iOS UTS 插件: 4.11
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
@@ -458,7 +458,7 @@ iOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-iOS: x; iOS UTS 插件: 4.11
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
@@ -483,7 +483,7 @@ iOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-iOS: x; iOS UTS 插件: 4.11
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
@@ -510,7 +510,7 @@ iOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-iOS: x; iOS UTS 插件: 4.11
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
@@ -535,7 +535,7 @@ iOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-iOS: x; iOS UTS 插件: 4.11
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
@@ -562,7 +562,7 @@ iOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-iOS: x; iOS UTS 插件: 4.11
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**

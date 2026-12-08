@@ -12,21 +12,21 @@ uni-app x 目前不提供内置模块选择，而是提供了摇树机制自动�
 
 | 属性 | 类型 | 兼容性 | 描述 |
 | :- | :- | :- | :- |
-| appid | string | Web: 4.0; 微信小程序: √; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | [DCloud AppID 使用说明](https://ask.dcloud.net.cn/article/35907) |
-| name | string | Web: 4.0; 微信小程序: √; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 应用名称 |
-| description | string | Web: 4.0; 微信小程序: √; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 应用描述 |
-| versionName | string | Web: 4.0; 微信小程序: √; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 应用版本名称 |
-| versionCode | integer | Web: 4.0; 微信小程序: √; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 应用版本号，必须是整数，取值范围1~2147483647；升级时必须高于上一次设置的值。 |
+| appid | string | 运行环境: Vapor; Web: 4.0; 微信小程序: √; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: √; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | [DCloud AppID 使用说明](https://ask.dcloud.net.cn/article/35907) |
+| name | string | 运行环境: Vapor; Web: 4.0; 微信小程序: √; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: √; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 应用名称 |
+| description | string | 运行环境: Vapor; Web: 4.0; 微信小程序: √; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: √; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 应用描述 |
+| versionName | string | 运行环境: Vapor; Web: 4.0; 微信小程序: √; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: √; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 应用版本名称 |
+| versionCode | integer | 运行环境: Vapor; Web: 4.0; 微信小程序: √; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: √; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 应用版本号，必须是整数，取值范围1~2147483647；升级时必须高于上一次设置的值。 |
 | locale | '' | Web: x; Android: x; iOS: x | 默认语言 |
 | fallbackLocale | '' | Web: x; Android: x; iOS: x | 默认回退语言 |
-| uni-app-x | [uni-app-x 配置项列表](#manifest-uni-app-x) | Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 存在uni-app-x节点则表示为uni-app x项目 |
-| app | [app 配置项列表](#manifest-app) | Web: x; 微信小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | App平台（原生App）配置 |
-| app-android | [app-android 配置项列表](#manifest-app-android) | Web: x; 微信小程序: x; Android: 4.71; iOS: x; HarmonyOS: x | App-Android平台配置 |
-| app-ios | [app-ios 配置项列表](#manifest-app-ios) | Web: x; 微信小程序: x; Android: x; iOS: 4.71; HarmonyOS: x | iOS App平台配置 |
-| app-harmony | [app-harmony 配置项列表](#manifest-app-harmony) | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | HarmonyOS平台配置 |
-| web | [web 配置项列表](#manifest-web) | Web: 4.0; 微信小程序: x; Android: x; iOS: x; HarmonyOS: x | Web平台配置 |
-| mp-weixin | [mp-weixin 配置项列表](#manifest-mp-weixin) | Web: x; 微信小程序: √; Android: x; iOS: x; HarmonyOS: x |   |
-| mp-alipay | [mp-alipay 配置项列表](#manifest-mp-alipay) | Web: x; 微信小程序: x; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x | 支付宝小程序配置 |
+| uni-app-x | [uni-app-x 配置项列表](#manifest-uni-app-x) | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 存在uni-app-x节点则表示为uni-app x项目 |
+| app | [app 配置项列表](#manifest-app) | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | App平台（原生App）配置 |
+| app-android | [app-android 配置项列表](#manifest-app-android) | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 5.21; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.71; iOS: x; HarmonyOS: x | App-Android平台配置 |
+| app-ios | [app-ios 配置项列表](#manifest-app-ios) | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 5.11; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.71; HarmonyOS: x | iOS App平台配置 |
+| app-harmony | [app-harmony 配置项列表](#manifest-app-harmony) | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | HarmonyOS平台配置 |
+| web | [web 配置项列表](#manifest-web) | 运行环境: Vapor; Web: 4.0; 微信小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; 微信小程序: x; Android: x; iOS: x; HarmonyOS: x | Web平台配置 |
+| mp-weixin | [mp-weixin 配置项列表](#manifest-mp-weixin) | 运行环境: Vapor; Web: x; 微信小程序: √; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: √; Android: x; iOS: x; HarmonyOS: x |   |
+| mp-alipay | [mp-alipay 配置项列表](#manifest-mp-alipay) | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x | 支付宝小程序配置 |
 | __hbuilderx | [__hbuilderx 配置项列表](#manifest-hbuilderx) | Web: x; Android: 4.31; iOS: 4.31 | 用于HBuilderX可视化界面相关操作配置 |
 
 **注意**
@@ -39,21 +39,21 @@ uni-app x 目前不提供内置模块选择，而是提供了摇树机制自动�
 
 存在uni-app-x节点则表示为uni-app x项目
 
-Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
 
 | 属性 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- |
-| flex-direction | 'row' \| 'row-reverse' \| 'column' \| 'column-reverse' | "column" | Web: 4.0; Android: 5.0; iOS: 5.0; HarmonyOS: 5.0 | uvue页面默认flex排列方向 |
-| vapor | boolean | false | Web: 4.0; Android(VDOM): x; Android(Vapor): 5.21; iOS(VDOM): x; iOS(Vapor): 5.11; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.0 | 是否启用蒸汽模式 |
-| styleIsolationVersion | '2' | "2" | Web: 5.0; Android: 5.0; iOS: 5.0; HarmonyOS: 5.0 | 样式隔离策略 |
-| vapor-render-target | 'bytecode' \| 'nativecode' | "bytecode" | Web: x; Android: x; iOS: x; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.11 | 视图层编译目标 |
-| vapor-default-script-lang | 'ts' \| 'js' \| 'uts' | "ts" | Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android(VDOM): x; Android(Vapor): 5.31; iOS(VDOM): x; iOS(Vapor): 5.31; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.31 | uvue/vue 文件 script lang 默认值 |
+| flex-direction | 'row' \| 'row-reverse' \| 'column' \| 'column-reverse' | "column" | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 5.0; iOS: 5.0; HarmonyOS: 5.0 | uvue页面默认flex排列方向 |
+| vapor | boolean | false | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 是否启用蒸汽模式 |
+| styleIsolationVersion | '2' | "2" | 运行环境: Vapor; Web: 5.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 5.0; Android: 5.0; iOS: 5.0; HarmonyOS: 5.0 | 样式隔离策略 |
+| vapor-render-target | 'bytecode' \| 'nativecode' | "bytecode" | 运行环境: Vapor; Web: x; Android: x; iOS: x; HarmonyOS: 5.11; 运行环境: VDOM; Web: x; Android: x; iOS: x; HarmonyOS: x | 视图层编译目标 |
+| vapor-default-script-lang | 'ts' \| 'js' \| 'uts' | "ts" | 运行环境: Vapor; Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x | uvue/vue 文件 script lang 默认值 |
 
 ### APP配置 @manifest-app
 
 App平台（原生App）配置
 
-Web: x; 微信小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
 
 | 属性 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- |
@@ -321,7 +321,7 @@ ios平台微信支付配置信息
 
 App-Android平台配置
 
-Web: x; 微信小程序: x; Android: 4.71; iOS: x; HarmonyOS: x
+运行环境: Vapor; Web: x; 微信小程序: x; Android: 5.21; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.71; iOS: x; HarmonyOS: x
 
 | 属性 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- |
@@ -484,7 +484,7 @@ Android: 4.02
 
 iOS App平台配置
 
-Web: x; 微信小程序: x; Android: x; iOS: 4.71; HarmonyOS: x
+运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 5.11; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.71; HarmonyOS: x
 
 | 属性 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- |
@@ -618,7 +618,7 @@ iOS: 4.18
 
 HarmonyOS平台配置
 
-Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61
 
 | 属性 | 类型 | 兼容性 | 描述 |
 | :- | :- | :- | :- |
@@ -704,7 +704,7 @@ HarmonyOS: 4.75
 
 Web平台配置
 
-Web: 4.0; 微信小程序: x; Android: x; iOS: x; HarmonyOS: x
+运行环境: Vapor; Web: 4.0; 微信小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; 微信小程序: x; Android: x; iOS: x; HarmonyOS: x
 
 | 属性 | 类型 | 描述 |
 | :- | :- | :- |
@@ -837,7 +837,7 @@ Web: 4.0; 微信小程序: x; Android: x; iOS: x; HarmonyOS: x
 
 <!-- MANIFESTJSON.mp-weixin.description -->
 
-Web: x; 微信小程序: √; Android: x; iOS: x; HarmonyOS: x
+运行环境: Vapor; Web: x; 微信小程序: √; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: √; Android: x; iOS: x; HarmonyOS: x
 
 | 属性 | 类型 | 描述 |
 | :- | :- | :- |
@@ -973,7 +973,7 @@ Skyline 渲染配置
 
 支付宝小程序配置
 
-Web: x; 微信小程序: x; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x
+运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x
 
 | 属性 | 类型 | 描述 |
 | :- | :- | :- |

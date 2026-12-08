@@ -11,7 +11,7 @@
 将文件的项目相对地址转换为 运行期对应的绝对地址
 
 ### convert2AbsFullPath 兼容性 <Help /> 
-Android: 5.32; iOS: 5.32; HarmonyOS: 5.32
+运行环境: Vapor; Android: 5.32; iOS: 5.32; HarmonyOS: 5.32; 运行环境: VDOM; Android: 5.32; iOS: 5.32; HarmonyOS: 5.32
 
 
 ### 参数 
@@ -56,5 +56,5 @@ uni.convert2AbsFullPath('/static/logo.png')
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

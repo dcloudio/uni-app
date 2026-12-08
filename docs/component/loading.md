@@ -12,15 +12,15 @@
 
 
 ### 兼容性 <Help />
-Web: 5.0; 微信小程序: 5.0; 支付宝小程序: 5.31; Android: 5.0; iOS: 5.0; HarmonyOS: 5.0
+运行环境: Vapor; Web: 5.0; 微信小程序: 5.0; 支付宝小程序: 5.31; Android: 5.0; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 5.0; 微信小程序: 5.0; 支付宝小程序: 5.31; Android: 5.0; iOS: 5.0; HarmonyOS: 5.0
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| paused | boolean | false | Web: 5.0; 微信小程序: 5.0; 支付宝小程序: 5.31; Android: 5.0; iOS: 5.0; HarmonyOS: 5.0 | 是否暂停动画 |
-| bold | boolean | false | Web: 5.0; 微信小程序: x; 支付宝小程序: x; Android: 5.0; iOS: 5.0; HarmonyOS: 5.0 | 是否加粗线条 |
-| ios-spinner | boolean | false | Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 5.0; HarmonyOS: x | iOS是否采用系统雪花状样式 |
+| paused | boolean | false | 运行环境: Vapor; Web: 5.0; 微信小程序: 5.0; 支付宝小程序: 5.31; Android: 5.0; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 5.0; 微信小程序: 5.0; 支付宝小程序: 5.31; Android: 5.0; iOS: 5.0; HarmonyOS: 5.0 | 是否暂停动画 |
+| bold | boolean | false | 运行环境: Vapor; Web: 5.0; 微信小程序: x; 支付宝小程序: x; Android: 5.0; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 5.0; 微信小程序: x; 支付宝小程序: x; Android: 5.0; iOS: 5.0; HarmonyOS: 5.0 | 是否加粗线条 |
+| ios-spinner | boolean | false | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 5.11; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 5.0; HarmonyOS: x | iOS是否采用系统雪花状样式 |
 
 
 

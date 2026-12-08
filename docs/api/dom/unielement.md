@@ -3,7 +3,7 @@
 所有组件的 DOM 元素对象基类,描述了 UVUE DOM 元素所普通具有的属性和方法。
 
 ### UniElement 兼容性 <Help /> 
- Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61
+ 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61
 
 
 
@@ -11,28 +11,28 @@
 ### UniElement 的属性值 @unielement-values
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| id | string | 是 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: 4.25; iOS(Vapor) UTS 插件: x; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.0 | 只读属性,当前元素的标识符 |
-| isConnected | boolean | 是 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: 4.25; iOS(Vapor) UTS 插件: x; HarmonyOS: 4.61 | 只读属性,当前元素是否与 DOM 树连接 |
-| attributes | Map\<string, any> | 是 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android(Vapor): x; iOS(VDOM): 4.11; iOS(Vapor): x; iOS(VDOM) UTS 插件: 4.25; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x | 只读属性,当前元素上所有属性元素的集合 |
-| classList | Array&lt;string&gt; | 是 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61 | 只读属性,当前元素 class 属性的动态集合 |
-| dataset | any | 是 | Web: 4.0; 微信小程序: 4.41 仅在event对象内的target上可用; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61 | 只读属性,当前元素上自定义数据属性（data-*）的集合 |
-| children | Array&lt;[UniElement](/api/dom/unielement.md)&gt; | 是 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: 4.25; HarmonyOS: 4.61 | 只读属性,当前元素包含的子元素的集合 |
-| firstChild | [UniElement](/api/dom/unielement.md) | 否 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: 4.25; HarmonyOS: 4.61 | 只读属性,当前元素的第一个子元素,如果元素是无子元素,则返回 null |
-| lastChild | [UniElement](/api/dom/unielement.md) | 否 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: 4.25; HarmonyOS: 4.61 | 只读属性,当前元素的最后一个子元素,如果没有子元素,则返回 null |
-| parentElement | [UniElement](/api/dom/unielement.md) | 否 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: 4.25; HarmonyOS: 4.61 | 只读属性,当前元素在 DOM 树中的父元素,如果没有父元素（如未添加到DOM树中）,则返回null。 |
-| nextElementSibling | [UniElement](/api/dom/unielement.md) | 否 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: 4.25; HarmonyOS: 4.61 | 只读属性,当前元素在 DOM 树中紧跟在其后面的同级元素,如果当前元素为最后一个元素,则返回 null |
-| offsetLeft | number | 是 | Web: 4.0; 微信小程序: 4.41 仅在event对象内的target上可用; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: 4.25; HarmonyOS: 4.61 | 只读属性,当前元素左上角相对于其定位父元素内边框（Border内侧）左边缘的逻辑像素值 |
-| offsetTop | number | 是 | Web: 4.0; 微信小程序: 4.41 仅在event对象内的target上可用; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: 4.25; HarmonyOS: 4.61 | 只读属性,当前元素外边框左上角相对于其定位父元素内边框（Border内侧）顶部边缘的逻辑像素值 |
-| offsetWidth | number | 是 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: 4.25; HarmonyOS: 4.61 | 只读属性,当前元素的布局宽度逻辑像素值,包含border、padding区域 |
-| offsetHeight | number | 是 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: 4.25; HarmonyOS: 4.61 | 只读属性,当前元素的布局高度逻辑像素值,包含border、padding区域 |
-| style | [CSSStyleDeclaration](/api/dom/cssstyledeclaration.md) | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: 4.25; HarmonyOS: 4.61 | 只读属性,当前元素的CSS样式对象 |
-| scrollWidth | number | 是 | Web: 4.0; 微信小程序: 5.13; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: 4.25; HarmonyOS: 4.61 | 只读属性,当前元素的可滚动内容总宽度,仅scroll-view、list-view、waterflow等可滚动组件支持,其他组件返回视图宽度 |
-| scrollHeight | number | 是 | Web: 4.0; 微信小程序: 5.13; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: 4.25; HarmonyOS: 4.61 | 只读属性,当前元素可滚动内容的总高度,仅scroll-view、list-view、waterflow等可滚动组件支持,其他组件返回视图高度 |
-| scrollLeft | number | 是 | Web: 4.0; 微信小程序: 5.13; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: 4.25; HarmonyOS: 4.61 | 获取或修改当前元素横向滚动的逻辑像素值,仅scroll-view、list-view等可滚动组件支持,其他组件修改无效、获取时返回 0 |
-| scrollTop | number | 是 | Web: 4.0; 微信小程序: 5.13; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: 4.25; HarmonyOS: 4.61 | 获取或修改当前元素竖向滚动逻辑像素值,仅scroll-view、list-view、waterflow等可滚动组件支持,其他组件修改无效、获取时返回 0 |
-| tagName | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; iOS(VDOM) UTS 插件: 4.25; HarmonyOS: 4.61 | 只读属性,获取当前元素的标签名 |
-| uniPage | [UniPage](/api/unipage.md) | 是 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.61; iOS: 4.61; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61 | 只读属性,当前元素所属的页面对象 |
-| innerHTML | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.84; Android(Vapor): x; iOS: x; HarmonyOS: x | 只读属性,当前元素内部所有子元素（不包括注释节点）的 HTML 内容 |
+| id | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: x; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: ; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素的标识符 |
+| isConnected | boolean | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: ; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素是否与 DOM 树连接 |
+| attributes | Map\<string, any> | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素上所有属性元素的集合 |
+| classList | Array&lt;string&gt; | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS:  | 只读属性,当前元素 class 属性的动态集合 |
+| dataset | any | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41 仅在event对象内的target上可用; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41 仅在event对象内的target上可用; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS:  | 只读属性,当前元素上自定义数据属性（data-*）的集合 |
+| children | Array&lt;[UniElement](/api/dom/unielement.md)&gt; | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素包含的子元素的集合 |
+| firstChild | [UniElement](/api/dom/unielement.md) | 否 | 运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素的第一个子元素,如果元素是无子元素,则返回 null |
+| lastChild | [UniElement](/api/dom/unielement.md) | 否 | 运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素的最后一个子元素,如果没有子元素,则返回 null |
+| parentElement | [UniElement](/api/dom/unielement.md) | 否 | 运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素在 DOM 树中的父元素,如果没有父元素（如未添加到DOM树中）,则返回null。 |
+| nextElementSibling | [UniElement](/api/dom/unielement.md) | 否 | 运行环境: uni-app x; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素在 DOM 树中紧跟在其后面的同级元素,如果当前元素为最后一个元素,则返回 null |
+| offsetLeft | number | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41 仅在event对象内的target上可用; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素左上角相对于其定位父元素内边框（Border内侧）左边缘的逻辑像素值 |
+| offsetTop | number | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41 仅在event对象内的target上可用; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素外边框左上角相对于其定位父元素内边框（Border内侧）顶部边缘的逻辑像素值 |
+| offsetWidth | number | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素的布局宽度逻辑像素值,包含border、padding区域 |
+| offsetHeight | number | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素的布局高度逻辑像素值,包含border、padding区域 |
+| style | [CSSStyleDeclaration](/api/dom/cssstyledeclaration.md) | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素的CSS样式对象 |
+| scrollWidth | number | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 5.13; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素的可滚动内容总宽度,仅scroll-view、list-view、waterflow等可滚动组件支持,其他组件返回视图宽度 |
+| scrollHeight | number | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 5.13; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素可滚动内容的总高度,仅scroll-view、list-view、waterflow等可滚动组件支持,其他组件返回视图高度 |
+| scrollLeft | number | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 5.13; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.25; HarmonyOS:  | 获取或修改当前元素横向滚动的逻辑像素值,仅scroll-view、list-view等可滚动组件支持,其他组件修改无效、获取时返回 0 |
+| scrollTop | number | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 5.13; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.25; HarmonyOS:  | 获取或修改当前元素竖向滚动逻辑像素值,仅scroll-view、list-view、waterflow等可滚动组件支持,其他组件修改无效、获取时返回 0 |
+| tagName | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,获取当前元素的标签名 |
+| uniPage | [UniPage](/api/unipage.md) | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.61; iOS: 4.61; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS:  | 只读属性,当前元素所属的页面对象 |
+| innerHTML | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.84; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS:  | 只读属性,当前元素内部所有子元素（不包括注释节点）的 HTML 内容 |
 
 
 #### dataset@dataset
@@ -56,14 +56,14 @@
 将一个元素添加到指定父元素的子元素列表的末尾处。如果将被插入的元素已经存在于当前文档的文档树中,那么将会它从原先的位置移动到新的位置。
 
 ##### appendChild 兼容性 <Help /> 
-Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android(Vapor): x; Android(VDOM) UTS 插件: 5.23; iOS(VDOM): 4.11; iOS(Vapor): x; iOS(VDOM) UTS 插件: 4.25; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x; HarmonyOS(VDOM) UTS 插件: 5.23
+运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: 4.25; HarmonyOS: 5.23
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| aChild | [UniElement](/api/dom/unielement.md) | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 插入子元素对象 | 
+| aChild | [UniElement](/api/dom/unielement.md) | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 插入子元素对象 | 
 
 
 
@@ -75,15 +75,15 @@ Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android
 在参考元素之前插入一个拥有指定父元素的子元素。如果给定的子元素是对文档中现有元素的引用,insertBefore() 会将其从当前位置移动到新位置。
 
 ##### insertBefore 兼容性 <Help /> 
-Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android(Vapor): x; Android(VDOM) UTS 插件: 5.23; iOS(VDOM): 4.11; iOS(Vapor): x; iOS(VDOM) UTS 插件: 4.25; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x; HarmonyOS(VDOM) UTS 插件: 5.23
+运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: 4.25; HarmonyOS: 5.23
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| newChild | [UniElement](/api/dom/unielement.md) | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 插入子元素对象 |
-| refChild | [UniElement](/api/dom/unielement.md) | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 已存在父元素的子元素对象 | 
+| newChild | [UniElement](/api/dom/unielement.md) | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 插入子元素对象 |
+| refChild | [UniElement](/api/dom/unielement.md) | 否 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 已存在父元素的子元素对象 | 
 
 
 ##### 返回值 
@@ -101,14 +101,14 @@ Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android
 将一个元素添加到指定父元素的子元素列表的末尾处 功能等同于appendChild
 
 ##### insertBefore 兼容性 <Help /> 
-Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android(Vapor): x; iOS(VDOM): 4.11; iOS(Vapor): x; iOS(VDOM) UTS 插件: 4.25; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x
+运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.25; HarmonyOS: 
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| newChild | [UniElement](/api/dom/unielement.md) | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 插入子元素对象 | 
+| newChild | [UniElement](/api/dom/unielement.md) | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 插入子元素对象 | 
 
 
 ##### 返回值 
@@ -126,7 +126,7 @@ Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android
 设置指定元素上的某个属性值。如果设置的属性已经存在,则更新该属性值；否则使用指定的名称和值添加一个新的属性。
 
 ##### setAttribute 兼容性 <Help /> 
-Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; Android(VDOM) UTS 插件: 5.23; iOS(VDOM): 4.11; iOS(Vapor): x; iOS(VDOM) UTS 插件: 4.25; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x; HarmonyOS(VDOM) UTS 插件: 5.23
+运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: 4.25; HarmonyOS: 5.23
 
 
 **注意**
@@ -153,7 +153,7 @@ app平台 setAttribute 不支持设置 class、style 属性，设置了也不会
 设置指定元素上的某个属性值。功能等同setAttribute value支持任意类型
 
 ##### setAnyAttribute 兼容性 <Help /> 
-Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.0; Android(VDOM) UTS 插件: 5.23; iOS(VDOM): 4.11; iOS(Vapor): x; iOS(VDOM) UTS 插件: 4.25; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x; HarmonyOS(VDOM) UTS 插件: 5.23
+运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: 4.25; HarmonyOS: 5.23
 
 
 ##### 参数 
@@ -173,7 +173,7 @@ Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.0; Android(VDOM) U
 获取元素指定的属性值,如果指定的属性不存在则返回null。
 
 ##### getAttribute 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android(VDOM): 4.0; Android(Vapor): 5.23; Android UTS 插件: 5.23; iOS(VDOM): 4.11; iOS(Vapor): x; iOS(VDOM) UTS 插件: 4.25; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x; HarmonyOS(VDOM) UTS 插件: 5.23
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.23; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.21; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: 4.25; HarmonyOS: 5.23
 
 
 **注意**
@@ -501,7 +501,7 @@ app平台 getAttribute 不支持获取 class、style 属性， uvue/vue 页面�
 返回元素上一个指定的属性值。如果指定的属性不存在,则返回 null
 
 ##### getAnyAttribute 兼容性 <Help /> 
-Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.0; Android(VDOM) UTS 插件: 5.23; iOS(VDOM): 4.11; iOS(Vapor): x; iOS(VDOM) UTS 插件: 4.25; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x; HarmonyOS(VDOM) UTS 插件: 5.23
+运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: 4.25; HarmonyOS: 5.23
 
 
 ##### 参数 
@@ -526,7 +526,7 @@ Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.0; Android(VDOM) U
 返回该元素是否包含有指定的属性,属性存在则返回true,否则返回false。
 
 ##### hasAttribute 兼容性 <Help /> 
-Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android(Vapor): x; Android(VDOM) UTS 插件: 5.23; iOS(VDOM): 4.11; iOS(Vapor): x; iOS(VDOM) UTS 插件: 4.25; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x; HarmonyOS(VDOM) UTS 插件: 5.23
+运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: 4.25; HarmonyOS: 5.23
 
 
 ##### 参数 
@@ -551,7 +551,7 @@ Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android
 从元素中删除一个属性,如果指定的属性不存在,则不做任何操作,也不会产生错误。
 
 ##### removeAttribute 兼容性 <Help /> 
-Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; Android(VDOM) UTS 插件: x; iOS(VDOM): 4.11; iOS(Vapor): 5.21; iOS(VDOM) UTS 插件: 4.25; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): 5.21; HarmonyOS(VDOM) UTS 插件: 5.23
+运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.21; HarmonyOS: 5.21; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: x; iOS: 4.25; HarmonyOS: 5.23
 
 
 ##### 参数 
@@ -570,7 +570,7 @@ Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; Android(VDOM)
 获取元素android原生view 可能返回null
 
 ##### getAndroidView 兼容性 <Help /> 
-Web: x; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.25; Android(Vapor): x; Android UTS 插件: 5.23; iOS: x; HarmonyOS: x
+运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: x; HarmonyOS: x; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.21; iOS: ; HarmonyOS: ; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: ; HarmonyOS: 
 
 
 
@@ -609,7 +609,7 @@ if(element != null) {
 获取元素android原生view 通过泛型定义view类型 可能返回null
 
 ##### getAndroidView 兼容性 <Help /> 
-Web: x; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.25; Android(Vapor): x; Android(Vapor) UTS 插件: 5.21; iOS: x; HarmonyOS: x
+运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: x; HarmonyOS: x; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.21; iOS: ; HarmonyOS: ; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: 
 
 
 
@@ -658,7 +658,7 @@ if(webViewElement != null) {
 获取元素android原生activity 可能返回null
 
 ##### getAndroidActivity 兼容性 <Help /> 
-Web: x; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.25; Android(Vapor): x; Android UTS 插件: 5.23; iOS: x; HarmonyOS: x
+运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: x; HarmonyOS: x; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.21; iOS: ; HarmonyOS: ; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: x; HarmonyOS: 
 
 
 
@@ -678,7 +678,7 @@ Web: x; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.25; Android(
 获取元素的大小及其相对于窗口的位置信息。
 
 ##### getBoundingClientRect 兼容性 <Help /> 
-Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android(Vapor): 5.23; Android UTS 插件: 5.23; iOS(VDOM): 4.11; iOS(Vapor): 5.23; iOS(VDOM) UTS 插件: 4.25; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): 5.23; HarmonyOS(VDOM) UTS 插件: 5.23
+运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 5.23; iOS: 5.23; HarmonyOS: 5.23; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.21; iOS: 5.23; HarmonyOS: 5.23; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: 4.25; HarmonyOS: 5.23
 
 
 
@@ -698,7 +698,7 @@ Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android
 获取元素的大小及其相对于窗口的位置信息 异步。
 
 ##### getBoundingClientRectAsync 兼容性 <Help /> 
-Web: 4.41; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; Android(VDOM) UTS 插件: 5.23; Android(Vapor) UTS 插件: x; iOS: 4.41; iOS UTS 插件: x; HarmonyOS: 4.61; HarmonyOS UTS 插件: 5.23
+运行环境: Vapor; Web: 4.41; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.41; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: x; iOS: x; HarmonyOS: 5.23; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: x; HarmonyOS: 5.23
 
 
 ##### 参数 
@@ -1374,7 +1374,7 @@ Web: 4.41; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; Andro
 获取组件的绘制对象,仅uvue页面中的 view 组件支持,其它组件不支持则返回null。
 
 ##### getDrawableContext 兼容性 <Help /> 
-Web: x; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 3.9; Android(Vapor): x; Android(VDOM) UTS 插件: 5.23; iOS(VDOM): 4.11; iOS(Vapor): x; iOS(VDOM) UTS 插件: 4.25; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x; HarmonyOS(VDOM) UTS 插件: 5.23
+运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: 4.25; HarmonyOS: 5.23
 
 
 
@@ -1394,7 +1394,7 @@ Web: x; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 3.9; Android(V
 获取元素ios原生view
 
 ##### getIOSView 兼容性 <Help /> 
-Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; iOS UTS 插件: 4.25; HarmonyOS: x
+运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 5.11; HarmonyOS: ; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.25; HarmonyOS: 
 
 
 
@@ -1449,7 +1449,7 @@ if (view != null && view instanceof WKWebView) {
 将指定的监听器注册到元素对象上,当该对象触发指定的事件时,指定的回调函数就会被执行。
 
 ##### addEventListener 兼容性 <Help /> 
-Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; Android(Vapor) UTS 插件: x; iOS: 4.11; iOS(Vapor) UTS 插件: x; HarmonyOS: 5.23; HarmonyOS(Vapor) UTS 插件: x
+运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 5.23; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: x; iOS: x; HarmonyOS: x
 
 
 ##### 参数 
@@ -1475,7 +1475,7 @@ Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; Android(Vapor
 删除使用 addEventListener 方法添加的事件监听器。
 
 ##### removeEventListener 兼容性 <Help /> 
-Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; Android(VDOM) UTS 插件: 5.23; Android(Vapor) UTS 插件: x; iOS: 4.11; iOS UTS 插件: x; HarmonyOS: 5.23; HarmonyOS(Vapor) UTS 插件: x
+运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 5.23; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: x; HarmonyOS: 5.23
 
 
 ##### 参数 
@@ -1495,14 +1495,14 @@ Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; Android(VDOM)
 从元素中删除一个子元素,返回删除的元素。
 
 ##### removeChild 兼容性 <Help /> 
-Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android(Vapor): x; Android(VDOM) UTS 插件: 5.23; iOS(VDOM): 4.11; iOS(Vapor): x; iOS(VDOM) UTS 插件: 4.25; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x; HarmonyOS(VDOM) UTS 插件: 5.23
+运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: 4.25; HarmonyOS: 5.23
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| aChild | [UniElement](/api/dom/unielement.md) | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 被删除子元素对象 | 
+| aChild | [UniElement](/api/dom/unielement.md) | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 被删除子元素对象 | 
 
 
 ##### 返回值 
@@ -1520,7 +1520,7 @@ Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android
 把元素对象从它所属的 DOM 树中删除。
 
 ##### remove 兼容性 <Help /> 
-Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android(Vapor): x; Android(VDOM) UTS 插件: 5.23; iOS(VDOM): 4.11; iOS(Vapor): x; iOS(VDOM) UTS 插件: 4.25; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x; HarmonyOS(VDOM) UTS 插件: 5.23
+运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: 4.25; HarmonyOS: 5.23
 
 
 
@@ -1534,7 +1534,7 @@ Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android
 向一个指定的事件目标派发一个 Event,并以合适的顺序（同步地）调用此事件的监听器回调函数。
 
 ##### dispatchEvent 兼容性 <Help /> 
-Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61
+运行环境: uni-app x; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.25; HarmonyOS: 
 
 
 ##### 参数 
@@ -1555,7 +1555,7 @@ Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 4.25; H
 使界面滚动到给定元素的指定坐标位置 仅scroll-view、list-view、waterflow等可滚动组件支持
 
 ##### scrollTo 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 5.13; 支付宝小程序: 5.36; Android(VDOM): 4.0; Android(Vapor): 5.23; Android(VDOM) UTS 插件: 5.23; iOS(VDOM): 4.11; iOS(Vapor): 5.23; iOS(VDOM) UTS 插件: 4.25; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): 5.23; HarmonyOS(VDOM) UTS 插件: 5.23
+运行环境: Vapor; Web: 4.0; 微信小程序: 5.13; 支付宝小程序: 5.36; Android: 5.23; iOS: 5.23; HarmonyOS: 5.23; 运行环境: VDOM; Web: 4.0; 微信小程序: 5.13; 支付宝小程序: 5.36; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: 4.25; HarmonyOS: 5.23
 
 
 ##### 参数 
@@ -1575,7 +1575,7 @@ Web: 4.0; 微信小程序: 5.13; 支付宝小程序: 5.36; Android(VDOM): 4.0; A
 使得元素滚动一段特定距离 仅scroll-view、list-view、waterflow等可滚动组件支持
 
 ##### scrollBy 兼容性 <Help /> 
-Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android(Vapor): 5.23; Android(VDOM) UTS 插件: 5.23; iOS(VDOM): 4.11; iOS(Vapor): 5.23; iOS(VDOM) UTS 插件: 4.25; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): 5.23; HarmonyOS(VDOM) UTS 插件: 5.23
+运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 5.23; iOS: 5.23; HarmonyOS: 5.23; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: 4.25; HarmonyOS: 5.23
 
 
 ##### 参数 
@@ -1595,7 +1595,7 @@ Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android
 返回文档中与指定选择器或选择器组匹配的第一个 Element对象。如果找不到匹配项,则返回null
 
 ##### querySelector 兼容性 <Help /> 
-Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android(Vapor): 5.23; Android(VDOM) UTS 插件: 5.23; iOS(VDOM): 4.11; iOS(Vapor): 5.23; iOS(VDOM) UTS 插件: 4.25; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): 5.23; HarmonyOS(VDOM) UTS 插件: 5.23
+运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 5.23; iOS: 5.23; HarmonyOS: 5.23; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: 4.25; HarmonyOS: 5.23
 
 
 ##### 参数 
@@ -1620,7 +1620,7 @@ Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android
 返回与指定的选择器组匹配的文档中的元素列表
 
 ##### querySelectorAll 兼容性 <Help /> 
-Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android(Vapor): 5.23; Android(VDOM) UTS 插件: 5.23; iOS(VDOM): 4.11; iOS(Vapor): 5.23; iOS(VDOM) UTS 插件: 4.25; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): 5.23; HarmonyOS(VDOM) UTS 插件: 5.23
+运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 5.23; iOS: 5.23; HarmonyOS: 5.23; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: 4.25; HarmonyOS: 5.23
 
 
 ##### 参数 
@@ -1649,7 +1649,7 @@ Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android
 使元素获取焦点 仅input、Textarea组件支持
 
 ##### focus 兼容性 <Help /> 
-Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android(Vapor): 5.23; Android UTS 插件: 5.23; iOS(VDOM): 4.11; iOS(Vapor): 5.23; iOS(VDOM) UTS 插件: 4.25; HarmonyOS(VDOM): 4.81; HarmonyOS(Vapor): x; HarmonyOS(VDOM) UTS 插件: 5.23
+运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 5.23; iOS: 5.23; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.81; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.21; iOS: 5.23; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: 4.25; HarmonyOS: 5.23
 
 
 
@@ -1663,7 +1663,7 @@ Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android
 使元素丢失焦点 仅input、Textarea组件支持
 
 ##### blur 兼容性 <Help /> 
-Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android(Vapor): 5.23; Android UTS 插件: 5.23; iOS(VDOM): 4.11; iOS(Vapor): 5.23; iOS(VDOM) UTS 插件: 4.25; HarmonyOS(VDOM): 4.81; HarmonyOS(Vapor): x; HarmonyOS(VDOM) UTS 插件: 5.23
+运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 5.23; iOS: 5.23; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.81; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.21; iOS: 5.23; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: 4.25; HarmonyOS: 5.23
 
 
 
@@ -1679,36 +1679,36 @@ Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android(VDOM): 4.0; Android
 
 
 ##### takeSnapshot 兼容性 <Help /> 
-Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.93; Android(VDOM) UTS 插件: 5.23; iOS: 4.11; iOS(VDOM) UTS 插件: 4.25; HarmonyOS: 4.61; HarmonyOS UTS 插件: x
+运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.21; iOS: 5.11; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: 4.25; HarmonyOS: x
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **TakeSnapshotOptions** | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; iOS(VDOM) UTS 插件: x; HarmonyOS: 5.02; HarmonyOS(VDOM) UTS 插件: x | 组件截图的参数对象 |
+| options | **TakeSnapshotOptions** | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 组件截图的参数对象 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| type | string | 否 | "file" | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; iOS(VDOM) UTS 插件: x; HarmonyOS: 5.02; HarmonyOS(VDOM) UTS 插件: x | 截图导出类型，目前仅支持 'file' 保存到临时文件目录 |
-| format | string | 否 | "png" | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; iOS(VDOM) UTS 插件: x; HarmonyOS: 5.02; HarmonyOS(VDOM) UTS 插件: x | 截图文件格式，目前仅支持 'png' |
-| success | (res: [TakeSnapshotSuccess](#takesnapshotsuccess-values)) => void | 否 |  | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; iOS(VDOM) UTS 插件: x; HarmonyOS: 5.02; HarmonyOS(VDOM) UTS 插件: x | 接口调用成功的回调函数 |
-| fail | (res: [TakeSnapshotFail](#takesnapshotfail-values)) => void | 否 |  | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; iOS(VDOM) UTS 插件: x; HarmonyOS: 5.02; HarmonyOS(VDOM) UTS 插件: x | 接口调用失败的回调函数 |
-| complete | (res: any) => void | 否 |  | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; iOS(VDOM) UTS 插件: x; HarmonyOS: 5.02; HarmonyOS(VDOM) UTS 插件: x | 接口调用结束的回调函数（调用成功、失败都会执行） | 
+| type | string | 否 | "file" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 截图导出类型，目前仅支持 'file' 保存到临时文件目录 |
+| format | string | 否 | "png" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 截图文件格式，目前仅支持 'png' |
+| success | (res: [TakeSnapshotSuccess](#takesnapshotsuccess-values)) => void | 否 |  | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 接口调用成功的回调函数 |
+| fail | (res: [TakeSnapshotFail](#takesnapshotfail-values)) => void | 否 |  | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 接口调用失败的回调函数 |
+| complete | (res: any) => void | 否 |  | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 接口调用结束的回调函数（调用成功、失败都会执行） | 
 
 ###### TakeSnapshotSuccess 的属性值 @takesnapshotsuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| tempFilePath | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; iOS(VDOM) UTS 插件: x; HarmonyOS: 5.02; HarmonyOS(VDOM) UTS 插件: x | 截图保存的临时文件路径 |
+| tempFilePath | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 截图保存的临时文件路径 |
 
 ###### TakeSnapshotFail 的属性值 @takesnapshotfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; iOS(VDOM) UTS 插件: x; HarmonyOS: 5.02; HarmonyOS(VDOM) UTS 插件: x | 截图失败时的错误描述信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 截图失败时的错误描述信息 |
 
 
 
@@ -2157,7 +2157,7 @@ Web: 4.31; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.31; 
 :::
 
 ##### animate 兼容性 <Help /> 
-Web: √; 微信小程序: 4.53; 支付宝小程序: 5.31; Android: 4.51; Android(VDOM) UTS 插件: 5.23; Android(Vapor) UTS 插件: x; iOS: 4.53; iOS UTS 插件: x; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): 5.08; HarmonyOS(VDOM) UTS 插件: x; HarmonyOS(Vapor) UTS 插件: 5.23
+运行环境: Vapor; Web: √; 微信小程序: 4.53; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: 4.53; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: 4.61; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: x; iOS: x; HarmonyOS: 5.23; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: x; HarmonyOS: x
 
 
 ##### 参数 
@@ -2171,52 +2171,52 @@ Web: √; 微信小程序: 4.53; 支付宝小程序: 5.31; Android: 4.51; Androi
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| width | Array&lt;any&gt; | 否 | Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制宽度属性的过渡效果 |
-| height | Array&lt;any&gt; | 否 | Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制高度属性的过渡效果 |
-| margin | Array&lt;any&gt; | 否 | Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制外边距属性的过渡效果 |
-| marginTop | Array&lt;any&gt; | 否 | Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制上外边距属性的过渡效果 |
-| marginBottom | Array&lt;any&gt; | 否 | Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制下外边距属性的过渡效果 |
-| marginLeft | Array&lt;any&gt; | 否 | Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制左外边距属性的过渡效果 |
-| marginRight | Array&lt;any&gt; | 否 | Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制右外边距属性的过渡效果 |
-| left | Array&lt;any&gt; | 否 | Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制左侧位置属性的过渡效果 |
-| right | Array&lt;any&gt; | 否 | Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制右侧位置属性的过渡效果 |
-| top | Array&lt;any&gt; | 否 | Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制顶部位置属性的过渡效果 |
-| bottom | Array&lt;any&gt; | 否 | Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制底部位置属性的过渡效果 |
-| padding | Array&lt;any&gt; | 否 | Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制内边距属性的过渡效果 |
-| paddingLeft | Array&lt;any&gt; | 否 | Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制左内边距属性的过渡效果 |
-| paddingRight | Array&lt;any&gt; | 否 | Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制右内边距属性的过渡效果 |
-| paddingTop | Array&lt;any&gt; | 否 | Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制上内边距属性的过渡效果 |
-| paddingBottom | Array&lt;any&gt; | 否 | Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制下内边距属性的过渡效果 |
-| opacity | Array&lt;any&gt; | 否 | Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制透明度属性的过渡效果 |
-| backgroundColor | Array&lt;any&gt; | 否 | Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制背景颜色属性的过渡效果 |
-| borderColor | Array&lt;any&gt; | 否 | Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制边框颜色属性的过渡效果 |
-| borderTopColor | Array&lt;any&gt; | 否 | Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制上边框颜色属性的过渡效果 |
-| borderBottomColor | Array&lt;any&gt; | 否 | Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制下边框颜色属性的过渡效果 |
-| borderLeftColor | Array&lt;any&gt; | 否 | Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制左边框颜色属性的过渡效果 |
-| borderRightColor | Array&lt;any&gt; | 否 | Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制右边框颜色属性的过渡效果 |
-| transform | Array&lt;any&gt; | 否 | Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制变换属性的过渡效果 |
-| transformOrigin | Array&lt;any&gt; | 否 | Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 控制元素变形的原点的过渡效果 |
-| offset | number | 否 | Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 关键帧的偏移量。为0.0和1.0之间的数字。如果此值缺失,则关键帧将在相邻关键帧之间均匀分布。 |
+| width | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制宽度属性的过渡效果 |
+| height | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制高度属性的过渡效果 |
+| margin | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制外边距属性的过渡效果 |
+| marginTop | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制上外边距属性的过渡效果 |
+| marginBottom | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制下外边距属性的过渡效果 |
+| marginLeft | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制左外边距属性的过渡效果 |
+| marginRight | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制右外边距属性的过渡效果 |
+| left | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制左侧位置属性的过渡效果 |
+| right | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制右侧位置属性的过渡效果 |
+| top | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制顶部位置属性的过渡效果 |
+| bottom | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制底部位置属性的过渡效果 |
+| padding | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制内边距属性的过渡效果 |
+| paddingLeft | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制左内边距属性的过渡效果 |
+| paddingRight | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制右内边距属性的过渡效果 |
+| paddingTop | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制上内边距属性的过渡效果 |
+| paddingBottom | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制下内边距属性的过渡效果 |
+| opacity | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制透明度属性的过渡效果 |
+| backgroundColor | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制背景颜色属性的过渡效果 |
+| borderColor | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制边框颜色属性的过渡效果 |
+| borderTopColor | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制上边框颜色属性的过渡效果 |
+| borderBottomColor | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制下边框颜色属性的过渡效果 |
+| borderLeftColor | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制左边框颜色属性的过渡效果 |
+| borderRightColor | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制右边框颜色属性的过渡效果 |
+| transform | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制变换属性的过渡效果 |
+| transformOrigin | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制元素变形的原点的过渡效果 |
+| offset | number | 否 | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS: x | 关键帧的偏移量。为0.0和1.0之间的数字。如果此值缺失,则关键帧将在相邻关键帧之间均匀分布。 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| delay | number | 否 | 0 | Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): 5.08 | 动画延迟的毫秒数 |
-| direction | string | 否 | normal | Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 动画运行方向 |
-| duration | number | 否 | 0 | Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): 5.08 | 动画时长 |
-| easing | string | 否 | linear | Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): 5.08 | 动画曲线。 |
-| fill | string | 否 |  | Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 决定动画效果是否应在播放前反映在元素中 |
-| iterations | number | 否 | 1 | Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): 5.08 | 动画重复的次数。当设置为`Infinity`时,动画将一直重复执行。 | 
+| delay | number | 否 | 0 | 运行环境: Vapor; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: 4.61 | 动画延迟的毫秒数 |
+| direction | string | 否 | normal | 运行环境: Vapor; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: x | 动画运行方向 |
+| duration | number | 否 | 0 | 运行环境: Vapor; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: 4.61 | 动画时长 |
+| easing | string | 否 | linear | 运行环境: Vapor; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: 4.61 | 动画曲线。 |
+| fill | string | 否 |  | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS: x | 决定动画效果是否应在播放前反映在元素中 |
+| iterations | number | 否 | 1 | 运行环境: Vapor; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: √; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: 4.61 | 动画重复的次数。当设置为`Infinity`时,动画将一直重复执行。 | 
 
 ##### direction 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| "normal" | Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 正向运行 |
-| "reverse" | Web: √; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 反向运行 |
-| "alternate" | Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 每次迭代后切换方向 |
-| "alternate-reverse" | Web: √; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 反向运行并在每次迭代后切换方向 |
+| "normal" | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS: x | 正向运行 |
+| "reverse" | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 反向运行 |
+| "alternate" | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS: x | 每次迭代后切换方向 |
+| "alternate-reverse" | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 反向运行并在每次迭代后切换方向 |
 
 ##### easing 的属性描述
 
@@ -2233,10 +2233,10 @@ Web: √; 微信小程序: 4.53; 支付宝小程序: 5.31; Android: 4.51; Androi
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| "backwards" | Web: √; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画播放完毕后恢复初始状态 |
-| "forwards" | Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 动画播放完毕后保留状态 |
-| "both" | Web: √; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画播放完毕后保留状态 |
-| "none" | Web: √; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画播放完毕后恢复初始状态 |
+| "backwards" | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画播放完毕后恢复初始状态 |
+| "forwards" | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS: x | 动画播放完毕后保留状态 |
+| "both" | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画播放完毕后保留状态 |
+| "none" | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画播放完毕后恢复初始状态 |
 
 
 - keyframes 支持的属性值
@@ -2296,15 +2296,15 @@ Web: √; 微信小程序: 4.53; 支付宝小程序: 5.31; Android: 4.51; Androi
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| id | string | 是 | Web: √; 微信小程序: 4.53; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 获取或设置用于标识动画的字符串 |
-| playState | string | 是 | Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08 | 返回动画播放状态。可选值：`running`动画正在运行；`paused`动画暂停；`finished`动画播放完成；`idle`动画取消或者失败 |
+| id | string | 是 | 运行环境: Vapor; Web: √; 微信小程序: 4.53; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: 4.53; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: x | 获取或设置用于标识动画的字符串 |
+| playState | string | 是 | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS: x | 返回动画播放状态。可选值：`running`动画正在运行；`paused`动画暂停；`finished`动画播放完成；`idle`动画取消或者失败 |
 ###### UniAnimation 的方法 @unianimation-values 
 
 ###### oncancel: (event: UniAnimationPlaybackEvent) => void @oncancel
 oncancel
 监听动画取消事件
 ###### oncancel 兼容性 <Help /> 
-Web: √; 微信小程序: 5.21; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08
+运行环境: Vapor; Web: √; 微信小程序: 5.21; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: 5.21; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: x
 
 ##### 参数 
 
@@ -2324,7 +2324,7 @@ Web: √; 微信小程序: 5.21; 支付宝小程序: 5.31; Android: 4.51; iOS: 4
 onfinish
 监听动画完成事件
 ###### onfinish 兼容性 <Help /> 
-Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08
+运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS: x
 
 ##### 参数 
 
@@ -2344,7 +2344,7 @@ Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; H
 cancel
 终止并取消所有动画
 ###### cancel 兼容性 <Help /> 
-Web: √; 微信小程序: 4.53; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08
+运行环境: Vapor; Web: √; 微信小程序: 4.53; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: 4.53; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: x
 
 
 
@@ -2353,7 +2353,7 @@ Web: √; 微信小程序: 4.53; 支付宝小程序: 5.31; Android: 4.51; iOS: 4
 finish
 动画跳转到最后一毫秒并立即播放完成
 ###### finish 兼容性 <Help /> 
-Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08
+运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS: x
 
 
 
@@ -2362,7 +2362,7 @@ Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; H
 pause
 暂停动画播放
 ###### pause 兼容性 <Help /> 
-Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08
+运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; HarmonyOS: x
 
 
 
@@ -2371,7 +2371,7 @@ Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.53; H
 play
 开始或恢复动画播放
 ###### play 兼容性 <Help /> 
-Web: √; 微信小程序: 4.53; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.08
+运行环境: Vapor; Web: √; 微信小程序: 4.53; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: 5.08; 运行环境: VDOM; Web: √; 微信小程序: 4.53; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.53; HarmonyOS: x
 
 
 
@@ -2792,7 +2792,7 @@ Web: √; 微信小程序: 4.53; 支付宝小程序: 5.31; Android: 4.51; iOS: 4
 获取鸿蒙 FrameNode
 
 ##### getHarmonyFrameNode 兼容性 <Help /> 
-Android: x; iOS: x; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.36
+运行环境: Vapor; Android: x; iOS: x; HarmonyOS: 5.36; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: x
 
 
 
@@ -2812,7 +2812,7 @@ Android: x; iOS: x; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.36
 获取鸿蒙 ComponentContent
 
 ##### getHarmonyComponentContent 兼容性 <Help /> 
-Android: x; iOS: x; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.36
+运行环境: Vapor; Android: x; iOS: x; HarmonyOS: 5.36; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: x
 
 
 
@@ -2834,7 +2834,7 @@ Android: x; iOS: x; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.36
 注意：getHarmonyController限于ets环境。只能获取在ets环境中创建的原生对象。鸿蒙蒸汽模式中，view、text、image等大部分内置组件都不是ets组件，无法get到其Controller。
 
 ##### getHarmonyController 兼容性 <Help /> 
-Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x; HarmonyOS(VDOM) UTS 插件: x
+运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: 4.61; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: ; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: ; HarmonyOS: x
 
 
 
@@ -2857,7 +2857,7 @@ Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS
 鸿蒙原生组件控制器,可以控制组件的状态。通过泛型定义view类型,可能返回null
 
 ##### getHarmonyController 兼容性 <Help /> 
-Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x
+运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: 4.61
 
 
 
@@ -2880,7 +2880,7 @@ Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS
 控制元素进入全屏状态
 
 ##### requestFullscreen 兼容性 <Help /> 
-Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.61; Android(VDOM) UTS 插件: 5.23; iOS: 4.61; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61; HarmonyOS UTS 插件: x
+运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.61; iOS: 4.61; HarmonyOS: 4.61; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.21; iOS: 5.11; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.23; iOS: x; HarmonyOS: x
 
 
 ##### 参数 

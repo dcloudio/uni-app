@@ -13,7 +13,7 @@
 
 
 ### 兼容性 <Help />
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61
 
 
 不同图商在不同平台的兼容性（高德为插件版本）
@@ -32,46 +32,46 @@ App标准基座里地图是腾讯地图，如需高德地图版本，请在插�
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| longitude | number | 0 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 中心经度 |
-| latitude | number | 0 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 中心纬度 |
-| scale | number | 16 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 缩放级别，web端取值范围为5-18 , app端取值范围为3-20 |
-| min-scale | number | 3 | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 最小缩放级别 |
-| max-scale | number | 20 | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 最大缩放级别 |
-| layer-style | string | "1" | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 个性化地图（如实现地图暗黑模式） |
-| markers | Marker\[] \| null | null | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 标记点 |
+| longitude | number | 0 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 中心经度 |
+| latitude | number | 0 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 中心纬度 |
+| scale | number | 16 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 缩放级别，web端取值范围为5-18 , app端取值范围为3-20 |
+| min-scale | number | 3 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 最小缩放级别 |
+| max-scale | number | 20 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 最大缩放级别 |
+| layer-style | string | "1" | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 个性化地图（如实现地图暗黑模式） |
+| markers | Marker\[] \| null | null | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 标记点 |
 | covers | array |   | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x | 即将移除，请使用 markers |
-| polyline | Polyline\[] \| null | null | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 路线 |
-| polygons | Polygon\[] \| null | null | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 多边形 |
-| circles | Circle\[] \| null | null | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 圆 |
-| controls | Control\[] \| null | null | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 控件 |
-| include-points | LocationObject\[] \| null | null | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 缩放视野以包含所有给定的坐标点 |
-| show-location | boolean | false | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 显示带有方向的当前定位点 |
-| enable-3D | boolean | false | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否显示3D楼块 |
-| show-compass | boolean | false | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否显示指南针 |
-| enable-zoom | boolean | true | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否支持缩放 |
-| enable-scroll | boolean | true | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否支持拖动 |
-| enable-rotate | boolean | true | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否支持旋转 |
-| rotate | number | 0 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 旋转角度(范围0-360)地图正北和设备 y 轴角度的夹角 |
-| skew | number | 0 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 倾斜角度，范围 0 ~ 40 , 关于 z 轴的倾角 |
-| enable-overlooking | boolean | false | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否开启俯视（是否开启手势修改倾斜角度） |
-| enable-satellite | boolean | false | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否开启卫星图 |
-| enable-traffic | boolean | false | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否开启实时路况 |
-| enable-poi | boolean | true | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否展示 POI 点 |
-| enable-building | boolean | false | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否展示建筑物 |
+| polyline | Polyline\[] \| null | null | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 路线 |
+| polygons | Polygon\[] \| null | null | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 多边形 |
+| circles | Circle\[] \| null | null | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 圆 |
+| controls | Control\[] \| null | null | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 控件 |
+| include-points | LocationObject\[] \| null | null | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 缩放视野以包含所有给定的坐标点 |
+| show-location | boolean | false | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 显示带有方向的当前定位点 |
+| enable-3D | boolean | false | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否显示3D楼块 |
+| show-compass | boolean | false | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否显示指南针 |
+| enable-zoom | boolean | true | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否支持缩放 |
+| enable-scroll | boolean | true | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否支持拖动 |
+| enable-rotate | boolean | true | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否支持旋转 |
+| rotate | number | 0 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 旋转角度(范围0-360)地图正北和设备 y 轴角度的夹角 |
+| skew | number | 0 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 倾斜角度，范围 0 ~ 40 , 关于 z 轴的倾角 |
+| enable-overlooking | boolean | false | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否开启俯视（是否开启手势修改倾斜角度） |
+| enable-satellite | boolean | false | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否开启卫星图 |
+| enable-traffic | boolean | false | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否开启实时路况 |
+| enable-poi | boolean | true | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否展示 POI 点 |
+| enable-building | boolean | false | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否展示建筑物 |
 | subkey | string |   | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | *(string)*<br/>地图能力【个性化地图】使用的key，不支持动态修改 |
 | show-scale | boolean |   | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x | *(boolean)*<br/>显示比例尺，工具暂不支持 |
 | enable-auto-max-overlooking | boolean |   | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | *(boolean)*<br/>开启最大俯视角，俯视角度从 45 度拓展到 75 度 |
 | setting | object |   | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x | *(object)*<br/>配置项 |
-| enable-indoor-map | boolean | false | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否展示室内地图 |
-| enable3-d | boolean | false | Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否显示3D楼块 |
-| @markertap | (event: [UniMapMarkerTapEvent](#unimapmarkertapevent)) => void |   | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 点击标记点时触发 |
+| enable-indoor-map | boolean | false | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否展示室内地图 |
+| enable3-d | boolean | false | 运行环境: Vapor; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 是否显示3D楼块 |
+| @markertap | (event: [UniMapMarkerTapEvent](#unimapmarkertapevent)) => void |   | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 点击标记点时触发 |
 | @callouttap | (event: [UniEvent](/component/common.md#unievent)) => void |   | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x | 点击标记点对应的气泡时触发 |
-| @controltap | (event: [UniMapControlTapEvent](#unimapcontroltapevent)) => void |   | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 点击控件时触发 |
-| @regionchange | (event: [UniMapRegionChangeEvent](#unimapregionchangeevent)) => void |   | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 视野发生变化时触发 |
-| @updated | (event: [UniMapUpdatedEvent](#unimapupdatedevent)) => void |   | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 在地图渲染更新完成时触发 |
-| @tap | (event: [UniMapTapEvent](#unimaptapevent)) => void |   | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 点击地图时触发 |
-| @anchorpointtap | (event: [UniMapAnchorPointTapEvent](#unimapanchorpointtapevent)) => void |   | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 点击定位标时触发 |
-| @poitap | (event: [UniMapPoiTapEvent](#unimappoitapevent)) => void |   | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 点击地图poi点时触发 |
+| @controltap | (event: [UniMapControlTapEvent](#unimapcontroltapevent)) => void |   | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 点击控件时触发 |
+| @regionchange | (event: [UniMapRegionChangeEvent](#unimapregionchangeevent)) => void |   | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 视野发生变化时触发 |
+| @updated | (event: [UniMapUpdatedEvent](#unimapupdatedevent)) => void |   | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 在地图渲染更新完成时触发 |
+| @tap | (event: [UniMapTapEvent](#unimaptapevent)) => void |   | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 点击地图时触发 |
+| @anchorpointtap | (event: [UniMapAnchorPointTapEvent](#unimapanchorpointtapevent)) => void |   | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 点击定位标时触发 |
+| @poitap | (event: [UniMapPoiTapEvent](#unimappoitapevent)) => void |   | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 点击地图poi点时触发 |
 | @labeltap | eventhandle |   | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | *(eventhandle)*<br/>点击label时触发，`e.detail = {markerId}` |
 | @polylinetap | eventhandle |   | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | *(eventhandle)*<br/>点击地图路线时触发，`e.detail = {longitude, latitude}` |
 | @abilitysuccess | eventhandle |   | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | *(eventhandle)*<br/>地图能力生效时触发，`e.detail = {ability, errCode, errMsg}` |
@@ -79,7 +79,7 @@ App标准基座里地图是腾讯地图，如需高德地图版本，请在插�
 | @authsuccess | eventhandle |   | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | *(eventhandle)*<br/>地图鉴权结果成功时触发，`e.detail = {errCode, errMsg}` |
 | @interpolatepoint | eventhandle |   | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | *(eventhandle)*<br/>MapContext.moveAlong 插值动画时触发。`e.detail = {markerId, longitude, latitude, animationStatus: "interpolating"}` |
 | @error | eventhandle |   | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | *(eventhandle)*<br/>组件错误时触发，例如创建或鉴权失败，`e.detail = {longitude, latitude}` |
-| ~~theme~~ | string | "normal" | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 主题（satellite 或 normal） |
+| ~~theme~~ | string | "normal" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 主题（satellite 或 normal） |
 
 
 ### 事件

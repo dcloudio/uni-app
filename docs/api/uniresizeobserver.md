@@ -3,7 +3,7 @@
 用于监视 UniElement 元素的大小变化。它可以观察一个或多个
 
 ### UniResizeObserver 兼容性 <Help /> 
- Web: 4.16; 微信小程序: x; 支付宝小程序: x; Android: 4.13; iOS: 4.18; HarmonyOS: 4.61
+ 运行环境: Vapor; Web: 4.16; 微信小程序: x; 支付宝小程序: x; Android: 4.13; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.16; 微信小程序: x; 支付宝小程序: x; Android: 4.13; iOS: 4.18; HarmonyOS: 4.61
 
 小程序自身未提供ResizeObserver。社区有三方库可模拟实现，虽性能不及原生ResizeObserver，但在需要时也可以使用。参考[lime-resize](https://ext.dcloud.net.cn/plugin?id=14117)
 
@@ -81,7 +81,7 @@ Web: 4.16; 微信小程序: x; 支付宝小程序: x; Android: 4.13; iOS: 4.18; 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| target | [UniElement](/api/dom/unielement.md) | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 被监视的 UniElement | 
+| target | [UniElement](/api/dom/unielement.md) | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 被监视的 UniElement | 
 
 
 
@@ -100,7 +100,7 @@ Web: 4.16; 微信小程序: x; 支付宝小程序: x; Android: 4.13; iOS: 4.18; 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| target | [UniElement](/api/dom/unielement.md) | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 取消监视的 UniElement | 
+| target | [UniElement](/api/dom/unielement.md) | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 取消监视的 UniElement | 
 
 
 

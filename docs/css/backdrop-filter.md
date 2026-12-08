@@ -6,7 +6,7 @@ backdrop-filter 属性设置元素的背景滤镜效果，即对其后方（背�
 
 
 ### uni-app x 兼容性 <Help />
-Web: 4.0; Android(VDOM): x; Android(Vapor): 5.25; iOS(VDOM): x; iOS(Vapor): 5.25; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.25
+运行环境: Vapor; Web: 4.0; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x
 
 
 
@@ -23,8 +23,8 @@ backdrop-filter: none | <filter-function-list>;
 ### backdrop-filter 的属性值
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
-| none | Web: 4.0; Android(VDOM): x; Android(Vapor): 5.25; iOS(VDOM): x; iOS(Vapor): 5.25; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.25 | 清除/禁用背景滤镜效果 |
-| blur() | Web: 4.0; Android(VDOM): x; Android(Vapor): 5.25; iOS(VDOM): x; iOS(Vapor): 5.25; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.25 | 对背景内容添加高斯模糊（Gaussian Blur）滤镜效果 |
+| none | 运行环境: Vapor; Web: 4.0; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 清除/禁用背景滤镜效果 |
+| blur() | 运行环境: Vapor; Web: 4.0; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 对背景内容添加高斯模糊（Gaussian Blur）滤镜效果 |
 
 
 

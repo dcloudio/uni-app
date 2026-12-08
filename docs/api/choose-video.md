@@ -13,27 +13,27 @@
 拍摄视频或从手机相册中选视频，返回视频的临时文件路径。
 
 ### chooseVideo 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| options | **ChooseVideoOptions** | 是 | 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 |
+| options | **ChooseVideoOptions** | 是 | 运行环境: Vapor; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
 | pageOrientation | string | 否 |  | Android: 4.33; iOS: 4.33; HarmonyOS: x | 屏幕方向。默认为pages.json中的pageOrientation。 |
-| sourceType | Array&lt;string&gt; | 否 |  | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | album 从相册选视频，camera 使用相机拍摄，默认为：\['album', 'camera'\] |
-| maxDuration | number | 否 |  | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 拍摄视频最长拍摄时间，单位秒。最长支持 60 秒 |
-| camera | string | 否 |  | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 摄像切换<br/> |
+| sourceType | Array&lt;string&gt; | 否 |  | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | album 从相册选视频，camera 使用相机拍摄，默认为：\['album', 'camera'\] |
+| maxDuration | number | 否 |  | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 拍摄视频最长拍摄时间，单位秒。最长支持 60 秒 |
+| camera | string | 否 |  | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 摄像切换<br/> |
 | extension | Array&lt;string&gt; | 否 |  | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x | 根据文件拓展名过滤，每一项都不能是空字符串。默认不过滤。 |
-| success | (callback: [ChooseVideoSuccess](#choosevideosuccess-values)) => void | 否 |  | Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 接口调用成功，返回视频文件的临时文件路径，详见返回参数说明 |
-| fail | (callback: [ChooseVideoFail](#choosevideofail-values)) => void | 否 |  | Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 接口调用失败的回调函数 |
-| complete | (callback: any) => void | 否 |  | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 接口调用结束的回调函数（调用成功、失败都会执行） |
+| success | (callback: [ChooseVideoSuccess](#choosevideosuccess-values)) => void | 否 |  | 运行环境: Vapor; Android: 4.18; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 接口调用成功，返回视频文件的临时文件路径，详见返回参数说明 |
+| fail | (callback: [ChooseVideoFail](#choosevideofail-values)) => void | 否 |  | 运行环境: Vapor; Android: 4.18; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 接口调用失败的回调函数 |
+| complete | (callback: any) => void | 否 |  | 运行环境: Vapor; Android: 3.9; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 接口调用结束的回调函数（调用成功、失败都会执行） |
 | ~~albumMode~~ | string | 否 | "custom" | Android: 4.33; iOS: x; HarmonyOS: x | 视频选择模式  **已废弃，仅为了向下兼容保留** |
 | ~~compressed~~ | boolean | 否 | true | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: x | 是否压缩所选的视频源文件，默认值为true，需要压缩  **已废弃，仅为了向下兼容保留** | 
 
@@ -49,8 +49,8 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| "front" | Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 前置摄像头 |
-| "back" | Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 后置摄像头 |
+| "front" | 运行环境: Vapor; Android: 4.18; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 前置摄像头 |
+| "back" | 运行环境: Vapor; Android: 4.18; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 后置摄像头 |
 
 ##### albumMode 的属性描述
 
@@ -63,17 +63,17 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| tempFilePath | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 选定视频的临时文件路径 |
-| duration | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 选定视频的时间长度 |
-| size | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 选定视频的数据量大小 |
-| height | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 返回选定视频的长 |
-| width | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 返回选定视频的宽 |
+| tempFilePath | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 选定视频的临时文件路径 |
+| duration | number | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 选定视频的时间长度 |
+| size | number | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 选定视频的数据量大小 |
+| height | number | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 返回选定视频的长 |
+| width | number | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 返回选定视频的宽 |
 
 #### ChooseVideoFail 的属性值 @choosevideofail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Android: 3.9; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 |   | 统一错误主题（模块）名称 |
 | data | any | 否 |   | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -83,16 +83,16 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1101001 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 用户取消 |
-| 1101002 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | urls至少包含一张图片地址 |
-| 1101003 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 文件不存在 |
-| 1101004 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 图片加载失败 |
-| 1101005 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 未获取权限 |
-| 1101006 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 图片或视频保存失败 |
-| 1101007 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 图片裁剪失败 |
-| 1101008 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 拍照或录像失败 |
-| 1101009 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 图片压缩失败 |
-| 1101010 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 其他错误 |
+| 1101001 | 运行环境: Vapor; Android: 3.9; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 用户取消 |
+| 1101002 | 运行环境: Vapor; Android: 3.9; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | urls至少包含一张图片地址 |
+| 1101003 | 运行环境: Vapor; Android: 3.9; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 文件不存在 |
+| 1101004 | 运行环境: Vapor; Android: 3.9; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 图片加载失败 |
+| 1101005 | 运行环境: Vapor; Android: 3.9; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 未获取权限 |
+| 1101006 | 运行环境: Vapor; Android: 3.9; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 图片或视频保存失败 |
+| 1101007 | 运行环境: Vapor; Android: 3.9; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 图片裁剪失败 |
+| 1101008 | 运行环境: Vapor; Android: 3.9; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 拍照或录像失败 |
+| 1101009 | 运行环境: Vapor; Android: 3.9; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 图片压缩失败 |
+| 1101010 | 运行环境: Vapor; Android: 3.9; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 其他错误 |
 
 
 
@@ -245,7 +245,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 
 
 

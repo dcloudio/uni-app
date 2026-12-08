@@ -1478,7 +1478,7 @@ atob() 函数会对经过 Base64 编码的字符串进行解码
 
 >UTS
 ```uts
-      // #ifdef APP-ANDROID || APP-IOS || WEB
+      // #ifdef APP-ANDROID
       console.log(atob("")) // '';
       console.log(atob('aGVsbG8gd29ybGQ=')) // 'hello world';
       console.log(atob("QC0xMjM0NTY3ODkwcXdlcnR5dWlvcGFzZGZnaGprbHp4Y3Zibm0tUVdFUlRZVUlPUEFTREZHSEpLTFpYQ1ZCTk1ALTEyMzQ1Njc4OTBxd2VydHl1aW9wYXNkZmdoamtsenhjdmJubS1RV0VSVFlVSU9QQVNERkdISktMWlhDVkJOTUAtMTIzNDU2Nzg5MHF3ZXJ0eXVpb3Bhc2RmZ2hqa2x6eGN2Ym5tLVFXRVJUWVVJT1BBU0RGR0hKS0xaWENWQk5NQC0xMjM0NTY3ODkwcXdlcnR5dWlvcGFzZGZnaGprbHp4Y3Zibm0tUVdFUlRZVUlPUEFTREZHSEpLTFpYQ1ZCTk1ALTEyMzQ1Njc4OTBxd2VydHl1aW9wYXNkZmdoamtsenhjdmJubS1RV0VSVFlVSU9QQVNERkdISktMWlhDVkJOTQ==")) // '@-1234567890qwertyuiopasdfghjklzxcvbnm-QWERTYUIOPASDFGHJKLZXCVBNM@-1234567890qwertyuiopasdfghjklzxcvbnm-QWERTYUIOPASDFGHJKLZXCVBNM@-1234567890qwertyuiopasdfghjklzxcvbnm-QWERTYUIOPASDFGHJKLZXCVBNM@-1234567890qwertyuiopasdfghjklzxcvbnm-QWERTYUIOPASDFGHJKLZXCVBNM@-1234567890qwertyuiopasdfghjklzxcvbnm-QWERTYUIOPASDFGHJKLZXCVBNM';
@@ -1490,7 +1490,7 @@ atob() 函数会对经过 Base64 编码的字符串进行解码
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: √; Android: 4.25; iOS: 4.61; HarmonyOS: x
+运行环境: Vapor; Web: √; Android: 5.21; iOS: 4.61; HarmonyOS: x; 运行环境: VDOM; Web: √; Android: 4.25; iOS: 4.61; HarmonyOS: x
 
 
 **uni-app 兼容性 <Help />**
@@ -1526,7 +1526,7 @@ btoa() 方法可以将一个二进制字符串（例如，将字符串中的每�
 
 >UTS
 ```uts
-      // #ifdef APP-ANDROID || APP-IOS || WEB
+      // #ifdef APP-ANDROID
       console.log(btoa("")) // '';
       console.log(btoa("hello world")) // 'aGVsbG8gd29ybGQ=';
       console.log(btoa("@-1234567890qwertyuiopasdfghjklzxcvbnm-QWERTYUIOPASDFGHJKLZXCVBNM@-1234567890qwertyuiopasdfghjklzxcvbnm-QWERTYUIOPASDFGHJKLZXCVBNM@-1234567890qwertyuiopasdfghjklzxcvbnm-QWERTYUIOPASDFGHJKLZXCVBNM@-1234567890qwertyuiopasdfghjklzxcvbnm-QWERTYUIOPASDFGHJKLZXCVBNM@-1234567890qwertyuiopasdfghjklzxcvbnm-QWERTYUIOPASDFGHJKLZXCVBNM")) // 'QC0xMjM0NTY3ODkwcXdlcnR5dWlvcGFzZGZnaGprbHp4Y3Zibm0tUVdFUlRZVUlPUEFTREZHSEpLTFpYQ1ZCTk1ALTEyMzQ1Njc4OTBxd2VydHl1aW9wYXNkZmdoamtsenhjdmJubS1RV0VSVFlVSU9QQVNERkdISktMWlhDVkJOTUAtMTIzNDU2Nzg5MHF3ZXJ0eXVpb3Bhc2RmZ2hqa2x6eGN2Ym5tLVFXRVJUWVVJT1BBU0RGR0hKS0xaWENWQk5NQC0xMjM0NTY3ODkwcXdlcnR5dWlvcGFzZGZnaGprbHp4Y3Zibm0tUVdFUlRZVUlPUEFTREZHSEpLTFpYQ1ZCTk1ALTEyMzQ1Njc4OTBxd2VydHl1aW9wYXNkZmdoamtsenhjdmJubS1RV0VSVFlVSU9QQVNERkdISktMWlhDVkJOTQ==';
@@ -1538,7 +1538,7 @@ btoa() 方法可以将一个二进制字符串（例如，将字符串中的每�
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: √; Android: 4.25; iOS: 4.61; HarmonyOS: x
+运行环境: Vapor; Web: √; Android: 5.21; iOS: 4.61; HarmonyOS: x; 运行环境: VDOM; Web: √; Android: 4.25; iOS: 4.61; HarmonyOS: x
 
 
 **uni-app 兼容性 <Help />**
@@ -1575,7 +1575,7 @@ Android UTS 插件: 4.25; iOS UTS 插件: 4.61; HarmonyOS UTS 插件: x
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 4.25; iOS: 4.25; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61
+运行环境: uni-app x; Web: 4.0; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.25; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
@@ -1608,7 +1608,7 @@ Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: x
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 4.25; iOS: 4.25; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61
+运行环境: uni-app x; Web: 4.0; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.25; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**

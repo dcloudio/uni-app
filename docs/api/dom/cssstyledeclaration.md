@@ -13,7 +13,7 @@ CSSStyleDeclaration表示一个CSS 声明块对象，它是一个 CSS 属性键�
 对CSS指定样式设置一个新值，如有此样式已存在则更新。
 
 ##### setProperty 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.51; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61
 
 
 ##### 参数 
@@ -55,7 +55,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.
 获取CSS指定的样式值，如果指定的样式不存在则返回空字符串。
 
 ##### getPropertyValue 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.51; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61
 
 
 ##### 参数 
@@ -473,7 +473,7 @@ App平台获取样式值与Web平台存在部分差异：
 删除CSS指定的样式值
 
 ##### removeProperty 兼容性 <Help /> 
-Web: 4.0; Android: 4.51; iOS: 4.51; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x
+运行环境: Vapor; Web: 4.0; Android: 4.51; iOS: 4.51; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61
 
 
 ##### 参数 

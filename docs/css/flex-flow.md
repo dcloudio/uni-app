@@ -6,7 +6,7 @@ flex-flow 属性设置弹性容器中子元素的布局主轴方向及单或多�
 
 
 ### uni-app x 兼容性 <Help />
-Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
 
 
 ### App平台拍平（flatten）兼容性 <Help /> @flatten_compatibility
@@ -32,13 +32,13 @@ flex-flow: <'flex-direction'> || <'flex-wrap'>;
 ### flex-flow 的属性值
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
-| column | Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 主轴为垂直方向，起点在上沿。 |
-| column-reverse | Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 主轴为垂直方向（与column相同），起点在下沿（与column相反）。 |
-| row | Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 主轴为水平方向，起点在左端。 |
-| row-reverse | Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 主轴为水平方向（与row相同），起点在右端（与row相反）。 |
-| nowrap | Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 不换行。 |
-| wrap | Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 换行，第一行在上方。 |
-| wrap-reverse | Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 换行（与wrap相同），第一行在下方（与wrap相反）。 |
+| column | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 主轴为垂直方向，起点在上沿。 |
+| column-reverse | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 主轴为垂直方向（与column相同），起点在下沿（与column相反）。 |
+| row | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 主轴为水平方向，起点在左端。 |
+| row-reverse | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 主轴为水平方向（与row相同），起点在右端（与row相反）。 |
+| nowrap | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 不换行。 |
+| wrap | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 换行，第一行在上方。 |
+| wrap-reverse | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 换行（与wrap相同），第一行在下方（与wrap相反）。 |
 
 
 

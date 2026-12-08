@@ -189,7 +189,7 @@ function onChange(event : any) {
 
 
 ### 兼容性 <Help />
-Web(VDOM): 5.33; Web(Vapor): 5.41; 微信小程序: 5.33; 支付宝小程序: 5.33; Android(Vapor): 5.33; iOS(Vapor): 5.33; HarmonyOS(Vapor): 5.33
+运行环境: Vapor; Web: 5.41; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: 5.33; iOS: 5.33; HarmonyOS: 5.33; 运行环境: VDOM; Web: 5.33; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: ; iOS: ; HarmonyOS: 
 
 
 ### 属性 

@@ -6,7 +6,7 @@ CSS animation 属性是 animation-name，animation-duration, animation-timing-fu
 
 
 ### uni-app x 兼容性 <Help />
-Web: 4.0; Android(VDOM): x; Android(Vapor): 5.31; iOS(VDOM): x; iOS(Vapor): 5.31; HarmonyOS(VDOM): x; HarmonyOS(Vapor): 5.31
+运行环境: Vapor; Web: 4.0; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x
 
 
 ### App平台拍平（flatten）兼容性 <Help /> @flatten_compatibility
@@ -30,14 +30,14 @@ animation: <single-animation>#;
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
 | alternate |   | The animation cycle iterations that are odd counts are played in the normal direction, and the animation cycle iterations that are even counts are played in a reverse direction. |
-| alternate-reverse | Android(Vapor): x; iOS(Vapor): x | The animation cycle iterations that are odd counts are played in the reverse direction, and the animation cycle iterations that are even counts are played in a normal direction. |
-| backwards | Android(Vapor): x; iOS(Vapor): x; HarmonyOS(Vapor): x | The beginning property value (as defined in the first @keyframes at-rule) is applied before the animation is displayed, during the period defined by 'animation-delay'. |
-| both | Android(Vapor): x; iOS(Vapor): x; HarmonyOS(Vapor): x | Both forwards and backwards fill modes are applied. |
+| alternate-reverse | 运行环境: Vapor; Android: x; iOS: x | The animation cycle iterations that are odd counts are played in the reverse direction, and the animation cycle iterations that are even counts are played in a normal direction. |
+| backwards | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x | The beginning property value (as defined in the first @keyframes at-rule) is applied before the animation is displayed, during the period defined by 'animation-delay'. |
+| both | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x | Both forwards and backwards fill modes are applied. |
 | forwards |   | The final property value (as defined in the last @keyframes at-rule) is maintained after the animation completes. |
 | infinite |   | Causes the animation to repeat forever. |
 | none |   | No animation is performed |
 | normal |   | Normal playback. |
-| reverse | Android(Vapor): x; iOS(Vapor): x | All iterations of the animation are played in the reverse direction from the way they were specified. |
+| reverse | 运行环境: Vapor; Android: x; iOS: x | All iterations of the animation are played in the reverse direction from the way they were specified. |
 
 
 

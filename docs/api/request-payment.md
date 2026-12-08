@@ -13,7 +13,7 @@
 请求支付
 
 ### requestPayment 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"Web"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/payment/wx.requestPayment.html"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=requestPayment&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all"},{"title":"Android"},{"title":"iOS"},{"title":"HarmonyOS"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","4.02","4.18","4.61"]],"status":"PARTIALLY_SUPPORTED"}' />
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/payment/wx.requestPayment.html","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=requestPayment&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","4.02","4.18","5.0"],["VDOM","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","4.02","4.18","4.61"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4,5]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4,5]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 uni.requestPayment是一个统一各平台的客户端支付API，客户端均使用本API调用支付。
@@ -38,11 +38,11 @@ uni.requestPayment是一个统一各平台的客户端支付API，客户端均�
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| provider | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 支付服务提供商，通过 [uni.getProvider](https://doc.dcloud.net.cn/uni-app-x/api/provider.html) 获取,目前支持支付宝支付(alipay),微信支付(wxpay) |
-| orderInfo | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 订单数据 |
-| success | (result: [RequestPaymentSuccess](#requestpaymentsuccess-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 接口调用成功的回调函数 |
-| fail | (result: [RequestPaymentFail](#requestpaymentfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 接口调用失败的回调函数 |
-| complete | (result: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 接口调用结束的回调函数（调用成功、失败都会执行） |
+| provider | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.02; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 支付服务提供商，通过 [uni.getProvider](https://doc.dcloud.net.cn/uni-app-x/api/provider.html) 获取,目前支持支付宝支付(alipay),微信支付(wxpay) |
+| orderInfo | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.02; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 订单数据 |
+| success | (result: [RequestPaymentSuccess](#requestpaymentsuccess-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.02; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 接口调用成功的回调函数 |
+| fail | (result: [RequestPaymentFail](#requestpaymentfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.02; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 接口调用失败的回调函数 |
+| complete | (result: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.02; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 接口调用结束的回调函数（调用成功、失败都会执行） |
 | nonceStr | string | 否 | Web: x; 微信小程序: 4.41 | 随机字符串，长度为32个字符以下<br/> |
 | package | string | 否 | Web: x; 微信小程序: 4.41 | 统一下单接口返回的 prepay_id 参数值，提交格式如：prepay_id=***<br/> |
 | paySign | string | 否 | Web: x; 微信小程序: 4.41 | 签名，具体见微信支付文档<br/> |
@@ -61,13 +61,13 @@ uni.requestPayment是一个统一各平台的客户端支付API，客户端均�
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| data | object | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 返回数据 |
+| data | object | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.02; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 返回数据 |
 
 #### RequestPaymentFail 的属性值 @requestpaymentfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.02; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -77,19 +77,19 @@ uni.requestPayment是一个统一各平台的客户端支付API，客户端均�
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 700000 | Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 其它支付错误。 |
-| 700600 | Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 正在处理中，支付结果未知（有可能已经支付成功），请查询商家订单列表中订单的支付状态 |
-| 700601 | Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 用户中途取消。 |
-| 700602 | Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 网络连接出错。 |
-| 700603 | Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 支付结果未知（有可能已经支付成功），请查询商家订单列表中订单的支付状态。 |
-| 700604 | Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 微信没有安装。 |
-| 700605 | Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 服务供应商获取失败。 |
-| 700607 | Web: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 支付未完成。 |
-| 700608 | Web: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 服务商返回参数错误。 |
+| 700000 | 运行环境: Vapor; Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 其它支付错误。 |
+| 700600 | 运行环境: Vapor; Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 正在处理中，支付结果未知（有可能已经支付成功），请查询商家订单列表中订单的支付状态 |
+| 700601 | 运行环境: Vapor; Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 用户中途取消。 |
+| 700602 | 运行环境: Vapor; Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 网络连接出错。 |
+| 700603 | 运行环境: Vapor; Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 支付结果未知（有可能已经支付成功），请查询商家订单列表中订单的支付状态。 |
+| 700604 | 运行环境: Vapor; Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 微信没有安装。 |
+| 700605 | 运行环境: Vapor; Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 服务供应商获取失败。 |
+| 700607 | 运行环境: Vapor; Web: x; Android: 4.31; iOS: 4.31; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 支付未完成。 |
+| 700608 | 运行环境: Vapor; Web: x; Android: 4.31; iOS: 4.31; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 服务商返回参数错误。 |
 | 700800 | Web: x; Android: x; iOS: 4.18; HarmonyOS: x | 没有配置对应的URL Scheme。 |
 | 700801 | Web: x; Android: x; iOS: 4.18; HarmonyOS: x | 没有配置对应的Universal Link。 |
-| 701100 | Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 订单支付失败。 |
-| 701110 | Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 重复请求。 |
+| 701100 | 运行环境: Vapor; Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 订单支付失败。 |
+| 701110 | 运行环境: Vapor; Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.02; iOS: 4.18; HarmonyOS: 4.61 | 重复请求。 |
 
 
 ### orderInfo参数说明
@@ -496,7 +496,7 @@ UniPaymentWxpayProvider(微信支付)继承自 [UniProvider](./provider.md#unipr
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 
 
 

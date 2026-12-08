@@ -6,7 +6,7 @@
 
 ## 状态选项
 
-: data; Web: 4.0; 微信小程序: 4.41; Android(VDOM): 3.9; Android(Vapor): x; iOS(VDOM): 4.11; iOS(Vapor): x; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x; : props; Web: 4.0; 微信小程序: 4.41; Android(VDOM): 3.9; Android(Vapor): x; iOS(VDOM): 4.11; iOS(Vapor): x; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x; : computed; Web: 4.0; 微信小程序: 4.41; Android(VDOM): 3.9; Android(Vapor): x; iOS(VDOM): 4.11; iOS(Vapor): x; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x; : methods; Web: 4.0; 微信小程序: 4.41; Android(VDOM): 3.9; Android(Vapor): x; iOS(VDOM): 4.11; iOS(Vapor): x; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x; : watch; Web: 4.0; 微信小程序: 4.41; Android(VDOM): 3.9; Android(Vapor): x; iOS(VDOM): 4.11; iOS(Vapor): x; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x; : emits; Web: 4.0; 微信小程序: 4.41; Android(VDOM): 3.9; Android(Vapor): x; iOS(VDOM): 4.11; iOS(Vapor): x; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x; : expose; Web: 4.0; 微信小程序: 4.41; Android(VDOM): x; Android(Vapor): x; iOS(VDOM): x; iOS(Vapor): x; HarmonyOS(VDOM): x; HarmonyOS(Vapor): x
+: data; 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; Android: x; iOS: x; HarmonyOS: x; : data; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; : props; 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; Android: x; iOS: x; HarmonyOS: x; : props; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; : computed; 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; Android: x; iOS: x; HarmonyOS: x; : computed; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; : methods; 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; Android: x; iOS: x; HarmonyOS: x; : methods; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; : watch; 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; Android: x; iOS: x; HarmonyOS: x; : watch; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; : emits; 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; Android: x; iOS: x; HarmonyOS: x; : emits; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; : expose; 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; Android: x; iOS: x; HarmonyOS: x; : expose; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; Android: x; iOS: x; HarmonyOS: x
 
 ### 示例代码 @example
 
@@ -543,7 +543,7 @@ export default {
 
 ## 渲染选项 @rendering-options
 
-: template; Web(VDOM): x; Web(Vapor):  ; 微信小程序: x; Android(VDOM): x; Android(Vapor): x; iOS(VDOM): x; iOS(Vapor): x; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x; : render; Web(VDOM): 4.0; Web(Vapor): x; 微信小程序: x; Android(VDOM): 3.9; Android(Vapor): x; iOS(VDOM): 4.11; iOS(Vapor): x; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x; : compilerOptions; Web(VDOM): x; Web(Vapor):  ; 微信小程序: x; Android(VDOM): x; Android(Vapor): x; iOS(VDOM): x; iOS(Vapor): x; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x; : slots; Web(VDOM): 4.0; Web(Vapor):  ; 微信小程序: 4.41; Android(VDOM): 3.9; Android(Vapor): 5.21; iOS(VDOM): 4.11; iOS(Vapor): 5.11; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): 5.0
+: template; 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: x; : template; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61; : render; 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: x; : render; 运行环境: VDOM; Web: 4.0; 微信小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; : compilerOptions; 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: x; : compilerOptions; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61; : slots; 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; : slots; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
 
 ### 示例代码 @example
 
@@ -1083,7 +1083,7 @@ export default {
 
 ## 组合选项 @options-composition
 
-: provide; Web(VDOM): 4.0; Web(Vapor):  ; 微信小程序: 4.41; Android(VDOM): 3.99; Android(Vapor): 5.21; iOS(VDOM): 4.11; iOS(Vapor): 5.11; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): 5.0; : inject; Web(VDOM): 4.0; Web(Vapor):  ; 微信小程序: 4.41; Android(VDOM): 3.99; Android(Vapor): 5.21; iOS(VDOM): 4.11; iOS(Vapor): 5.11; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): 5.0; : mixins; Web(VDOM): 4.0; Web(Vapor): x; 微信小程序: 4.41; Android(VDOM): 3.99; Android(Vapor): x; iOS(VDOM): 4.11; iOS(Vapor): x; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x
+: provide; 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; : provide; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; Android: 3.99; iOS: 4.11; HarmonyOS: 4.61; : inject; 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; : inject; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; Android: 3.99; iOS: 4.11; HarmonyOS: 4.61; : mixins; 运行环境: Vapor; Web: x; 微信小程序: 4.41; Android: x; iOS: x; HarmonyOS: x; : mixins; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; Android: 3.99; iOS: 4.11; HarmonyOS: 4.61
 
 ### inject
 
@@ -1933,7 +1933,7 @@ export default {
 
 ## 其他杂项
 
-: name; Web: 4.0; 微信小程序: 4.41; Android(VDOM): 3.9; Android(Vapor): x; iOS(VDOM): 4.11; iOS(Vapor): x; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x; : inheritAttrs; Web: 4.0; 微信小程序: √; Android(VDOM): 3.9; Android(Vapor): 5.21; iOS(VDOM): 4.11; iOS(Vapor): 5.11; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): 5.0; : components; Web: 4.0; 微信小程序: 4.41; Android(VDOM): 3.9; Android(Vapor): x; iOS(VDOM): 4.11; iOS(Vapor): x; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x
+: name; 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; Android: x; iOS: x; HarmonyOS: x; : name; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; : inheritAttrs; 运行环境: Vapor; Web: 4.0; 微信小程序: √; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; : inheritAttrs; 运行环境: VDOM; Web: 4.0; 微信小程序: √; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; : components; 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; Android: x; iOS: x; HarmonyOS: x; : components; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
 
 
 ### 示例代码 @example
@@ -2188,21 +2188,21 @@ export default {
 
 |  | 兼容性 |
 | :- | :- |
-| $data | Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61 |
-| $props | Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61 |
-| $attrs | Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61 |
-| $slots | Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61 |
-| $refs | Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61 |
-| $parent | Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61 |
-| $root | Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61 |
-| $options | Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61 |
-| $nextTick | Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61 |
-| $forceUpdate | Web(VDOM): 4.0; Web(Vapor): x; 微信小程序: 4.41; Android(VDOM): √; Android(Vapor): x; iOS(VDOM): 4.11; iOS(Vapor): x; iOS(VDOM) UTS 插件: x; HarmonyOS(VDOM): 4.61; HarmonyOS(Vapor): x |
-| $el | Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61 |
-| $callMethod | Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61 |
-| $emit | Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61 |
-| $watch | Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61 |
-| $page | Web: 4.31; 微信小程序: √; Android: 4.31; iOS: 4.31; iOS(VDOM) UTS 插件: x; HarmonyOS: 4.61 |
+| $data | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
+| $props | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
+| $attrs | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
+| $slots | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
+| $refs | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
+| $parent | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
+| $root | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
+| $options | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
+| $nextTick | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
+| $forceUpdate | 运行环境: Vapor; Web: x; 微信小程序: 4.41; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
+| $el | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
+| $callMethod | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
+| $emit | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
+| $watch | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
+| $page | 运行环境: uni-app x; Web: 4.31; 微信小程序: √; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
 
 ### 示例代码 @example
 

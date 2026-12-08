@@ -94,7 +94,7 @@ Array.from() 静态方法从可迭代或类数组对象创建一个新的浅拷�
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 4.51; iOS: 4.11; iOS(VDOM) UTS 插件: 4.51; HarmonyOS: 4.61
+运行环境: uni-app x; Web: 4.0; Android: 4.51; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
@@ -123,7 +123,7 @@ Array.of() 静态方法通过可变数量的参数创建一个新的 Array 实�
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 4.51; iOS: 4.11; iOS(VDOM) UTS 插件: 4.51; HarmonyOS: 4.61
+运行环境: uni-app x; Web: 4.0; Android: 4.51; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
@@ -207,7 +207,7 @@ Array.fromAsync() 静态方法可以由一个异步可迭代对象、可迭代�
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 4.51; iOS: 4.11; iOS(VDOM) UTS 插件: 4.51; HarmonyOS: 4.61
+运行环境: uni-app x; Web: 4.0; Android: 4.51; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
@@ -342,7 +342,7 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: x; Android: 3.90; iOS: x; iOS(VDOM) UTS 插件: 4.11; HarmonyOS: x
+运行环境: uni-app x; Web: x; Android: 3.90; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: 3.90; iOS: 4.11; HarmonyOS: x
 
 
 **uni-app 兼容性 <Help />**

@@ -13,7 +13,7 @@
 获取文件管理器
 
 ### getFileSystemManager 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"Web"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/file/FileSystemManager.html"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=getFileSystemManager&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all"},{"title":"Android"},{"title":"iOS"},{"title":"HarmonyOS"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","3.9.0","4.11","4.61"]],"status":"PARTIALLY_SUPPORTED"}' />
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/file/FileSystemManager.html","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=getFileSystemManager&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","3.9.0","4.11","5.0"],["VDOM","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","3.9.0","4.11","4.61"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4,5]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4,5]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 文件管理器对象，用于操作应用可访问的本地文件空间，在app平台是应用沙盒目录。
@@ -65,7 +65,7 @@
 access
 判断文件/目录是否存在
 ##### access 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -77,16 +77,16 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| path | [string.URIString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 要判断是否存在的文件/目录路径 (本地路径) |
-| success | (res: FileManagerSuccessResult) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的正确返回结果回调 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
+| path | [string.URIString](/uts/data-type.md#ide-string) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 要判断是否存在的文件/目录路径 (本地路径) |
+| success | (res: FileManagerSuccessResult) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的正确返回结果回调 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
 
 ###### FileSystemManagerFail 的属性值 @filesystemmanagerfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -96,30 +96,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -127,7 +127,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 accessSync
 FileSystemManager.access 的同步版本
 ##### accessSync 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -141,7 +141,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 appendFile
 在文件结尾追加内容
 ##### appendFile 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -153,12 +153,12 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 要追加内容的文件路径 (本地路径) |
-| encoding | string | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 指定写入文件的字符编码<br/>支持:ascii base64 utf-8<br/>只在 data 类型是 String 时有效 |
-| data | string \| [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 要追加的文本或二进制数据，类型为 String 或 ArrayBuffer，以前类型是string，iOS平台4.61、Android平台4.31及以后支持arraybuffer |
-| success | (res: FileManagerSuccessResult) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的正确返回结果回调 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
+| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 要追加内容的文件路径 (本地路径) |
+| encoding | string | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 指定写入文件的字符编码<br/>支持:ascii base64 utf-8<br/>只在 data 类型是 String 时有效 |
+| data | string \| [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 要追加的文本或二进制数据，类型为 String 或 ArrayBuffer，以前类型是string，iOS平台4.61、Android平台4.31及以后支持arraybuffer |
+| success | (res: FileManagerSuccessResult) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的正确返回结果回调 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
 
 ##### encoding 的属性描述
 
@@ -172,7 +172,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -182,30 +182,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -213,7 +213,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 appendFileSync
 FileSystemManager.appendFile 的同步版本
 ##### appendFileSync 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -229,7 +229,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 close
 关闭文件
 ##### close 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -241,16 +241,16 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| fd | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 需要被关闭的文件描述符。fd 通过 FileSystemManager.open 或 FileSystemManager.openSync 接口获得 |
-| success | (res: FileManagerSuccessResult) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的正确返回结果回调 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
+| fd | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 需要被关闭的文件描述符。fd 通过 FileSystemManager.open 或 FileSystemManager.openSync 接口获得 |
+| success | (res: FileManagerSuccessResult) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的正确返回结果回调 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
 
 ###### FileSystemManagerFail 的属性值 @filesystemmanagerfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -260,30 +260,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -291,7 +291,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 closeSync
 同步关闭文件
 ##### closeSync 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -303,7 +303,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| fd | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 需要被关闭的文件描述符。fd 通过 FileSystemManager.open 或 FileSystemManager.openSync 接口获得 | 
+| fd | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 需要被关闭的文件描述符。fd 通过 FileSystemManager.open 或 FileSystemManager.openSync 接口获得 | 
 
 
 
@@ -311,7 +311,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 copyFile
 复制文件
 ##### copyFile 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -323,17 +323,17 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| srcPath | [string.URIString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 源文件路径，支持本地路径 |
-| destPath | [string.URIString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 新文件路径，支持本地路径<br/>- 传入错误路径：比如无权限的路径，返回 error<br/>- 传入文件路径：如果上一级目录存在，保存到传入的路径，如存在则覆盖；如果上一级目录不存在，上上级目录也不存在，则先递归创建再保存<br/>-传入destPath是目录路径且已存在，则返回错误码1300021<br/>-传入destPath是文件路径且已存在，则覆盖写入<br/>- 判断传入路径尾部是否带斜线，如xxx/path、 xxx/path/，直接视为写入到path文件，如xxx/path/sub.txt 具体的是写入到具体的文件，path是目录 |
-| success | (res: FileManagerSuccessResult) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的正确返回结果回调 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
+| srcPath | [string.URIString](/uts/data-type.md#ide-string) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 源文件路径，支持本地路径 |
+| destPath | [string.URIString](/uts/data-type.md#ide-string) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 新文件路径，支持本地路径<br/>- 传入错误路径：比如无权限的路径，返回 error<br/>- 传入文件路径：如果上一级目录存在，保存到传入的路径，如存在则覆盖；如果上一级目录不存在，上上级目录也不存在，则先递归创建再保存<br/>-传入destPath是目录路径且已存在，则返回错误码1300021<br/>-传入destPath是文件路径且已存在，则覆盖写入<br/>- 判断传入路径尾部是否带斜线，如xxx/path、 xxx/path/，直接视为写入到path文件，如xxx/path/sub.txt 具体的是写入到具体的文件，path是目录 |
+| success | (res: FileManagerSuccessResult) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的正确返回结果回调 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
 
 ###### FileSystemManagerFail 的属性值 @filesystemmanagerfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -343,30 +343,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -374,7 +374,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 copyFileSync
 FileSystemManager.copyFile 的同步版本
 ##### copyFileSync 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -389,7 +389,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 fstat
 获取文件的状态信息
 ##### fstat 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -401,25 +401,25 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| fd | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符。fd 通过 FileSystemManager.open 或 FileSystemManager.openSync 接口获得 |
-| success | (res: [FStatSuccessResult](#fstatsuccessresult-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 接口调用的回调函数 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
+| fd | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符。fd 通过 FileSystemManager.open 或 FileSystemManager.openSync 接口获得 |
+| success | (res: [FStatSuccessResult](#fstatsuccessresult-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 接口调用的回调函数 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
 
 ###### FStatSuccessResult 的属性值 @fstatsuccessresult-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| stats | [Stats](#stats-values) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | Stats 对象，包含了文件的状态信息 |
+| stats | [Stats](#stats-values) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | Stats 对象，包含了文件的状态信息 |
 
 #### stats 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| mode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件的类型和存取的权限，对应 POSIX stat.st_mode<br/>注意android中，文件类型只包含是否是目录与文件，<br/>另外在android中这里的权限指的是当前进程对文件或者文件夹是否有读，写，执行的权限，<br/>这里没有与 POSIX stat.st_mode对应的组，其他人等相关权限的数据返回,只有所有者的相关权限 |
-| size | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件大小，单位：B，对应 POSIX stat.st_size |
-| lastAccessedTime | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件最近一次被存取或被执行的时间，UNIX 时间戳，对应 POSIX stat.st_atime<br/>注意：android中由于系统限制无法获取该数据 |
-| lastModifiedTime | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件最后一次被修改的时间，UNIX 时间戳，对应 POSIX stat.st_mtime |
+| mode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件的类型和存取的权限，对应 POSIX stat.st_mode<br/>注意android中，文件类型只包含是否是目录与文件，<br/>另外在android中这里的权限指的是当前进程对文件或者文件夹是否有读，写，执行的权限，<br/>这里没有与 POSIX stat.st_mode对应的组，其他人等相关权限的数据返回,只有所有者的相关权限 |
+| size | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件大小，单位：B，对应 POSIX stat.st_size |
+| lastAccessedTime | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件最近一次被存取或被执行的时间，UNIX 时间戳，对应 POSIX stat.st_atime<br/>注意：android中由于系统限制无法获取该数据 |
+| lastModifiedTime | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件最后一次被修改的时间，UNIX 时间戳，对应 POSIX stat.st_mtime |
 
 ###### Stats 的方法 @stats-values 
 
@@ -427,7 +427,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 isDirectory
 判断当前文件是否一个目录
 ###### isDirectory 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 4.61
 
 
 
@@ -442,7 +442,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.1
 isFile
 判断当前文件是否一个普通文件
 ###### isFile 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 4.61
 
 
 
@@ -457,7 +457,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.1
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -467,30 +467,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.1
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -498,7 +498,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.1
 fstatSync
 同步获取文件的状态信息
 ##### fstatSync 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -510,7 +510,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| fd | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符。fd 通过 FileSystemManager.open 或 FileSystemManager.openSync 接口获得 | 
+| fd | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符。fd 通过 FileSystemManager.open 或 FileSystemManager.openSync 接口获得 | 
 
 
 ##### 返回值 
@@ -523,17 +523,17 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| mode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件的类型和存取的权限，对应 POSIX stat.st_mode<br/>注意android中，文件类型只包含是否是目录与文件，<br/>另外在android中这里的权限指的是当前进程对文件或者文件夹是否有读，写，执行的权限，<br/>这里没有与 POSIX stat.st_mode对应的组，其他人等相关权限的数据返回,只有所有者的相关权限 |
-| size | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件大小，单位：B，对应 POSIX stat.st_size |
-| lastAccessedTime | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件最近一次被存取或被执行的时间，UNIX 时间戳，对应 POSIX stat.st_atime<br/>注意：android中由于系统限制无法获取该数据 |
-| lastModifiedTime | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件最后一次被修改的时间，UNIX 时间戳，对应 POSIX stat.st_mtime |
+| mode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件的类型和存取的权限，对应 POSIX stat.st_mode<br/>注意android中，文件类型只包含是否是目录与文件，<br/>另外在android中这里的权限指的是当前进程对文件或者文件夹是否有读，写，执行的权限，<br/>这里没有与 POSIX stat.st_mode对应的组，其他人等相关权限的数据返回,只有所有者的相关权限 |
+| size | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件大小，单位：B，对应 POSIX stat.st_size |
+| lastAccessedTime | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件最近一次被存取或被执行的时间，UNIX 时间戳，对应 POSIX stat.st_atime<br/>注意：android中由于系统限制无法获取该数据 |
+| lastModifiedTime | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件最后一次被修改的时间，UNIX 时间戳，对应 POSIX stat.st_mtime |
 ###### Stats 的方法 @stats-values 
 
 ###### isDirectory(): boolean; @isdirectory
 isDirectory
 判断当前文件是否一个目录
 ###### isDirectory 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 4.61
 
 
 
@@ -548,7 +548,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.1
 isFile
 判断当前文件是否一个普通文件
 ###### isFile 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 4.61
 
 
 
@@ -564,7 +564,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.1
 ftruncate
 对文件内容进行截断操作
 ##### ftruncate 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -576,17 +576,17 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| fd | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符。fd 通过 FileSystemManager.open 或 FileSystemManager.openSync 接口获得 |
-| length | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 截断位置，默认0。如果 length 小于文件长度（字节），则只有前面 length 个字节会保留在文件中，其余内容会被删除；<br/>如果 length 大于文件长度，不做处理 |
-| success | (res: FileManagerSuccessResult) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的正确返回结果回调 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
+| fd | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符。fd 通过 FileSystemManager.open 或 FileSystemManager.openSync 接口获得 |
+| length | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 截断位置，默认0。如果 length 小于文件长度（字节），则只有前面 length 个字节会保留在文件中，其余内容会被删除；<br/>如果 length 大于文件长度，不做处理 |
+| success | (res: FileManagerSuccessResult) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的正确返回结果回调 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
 
 ###### FileSystemManagerFail 的属性值 @filesystemmanagerfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -596,30 +596,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -627,7 +627,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 ftruncateSync
 同步对文件内容进行截断操作
 ##### ftruncateSync 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -639,8 +639,8 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| fd | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符。fd 通过 FileSystemManager.open 或 FileSystemManager.openSync 接口获得 |
-| length | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 截断位置，默认0。如果 length 小于文件长度（字节），则只有前面 length 个字节会保留在文件中，其余内容会被删除；<br/>如果 length 大于文件长度，不做处理 | 
+| fd | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符。fd 通过 FileSystemManager.open 或 FileSystemManager.openSync 接口获得 |
+| length | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 截断位置，默认0。如果 length 小于文件长度（字节），则只有前面 length 个字节会保留在文件中，其余内容会被删除；<br/>如果 length 大于文件长度，不做处理 | 
 
 
 
@@ -648,7 +648,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 getFileInfo
 获取该本地临时文件 或 本地缓存文件 信息
 ##### getFileInfo 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -660,11 +660,11 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 要读取的文件路径 (本地路径) |
-| digestAlgorithm | string | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 计算文件摘要的算法，不传默认使用 "md5" |
-| success | (res: [GetFileInfoSuccessResult](#getfileinfosuccessresult-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 接口调用的回调函数 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
+| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 要读取的文件路径 (本地路径) |
+| digestAlgorithm | string | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 计算文件摘要的算法，不传默认使用 "md5" |
+| success | (res: [GetFileInfoSuccessResult](#getfileinfosuccessresult-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 接口调用的回调函数 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
 
 ##### digestAlgorithm 的属性描述
 
@@ -672,21 +672,21 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 | :- |  :-: | :- |
 | "md5" | Web: x | md5 算法 |
 | "sha1" | Web: x | sha1 算法 |
-| "sha256" | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31 | sha256 算法 |
-| "none" | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31 | 不计算摘要，digest 字段返回空字符串 |
+| "sha256" | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31 | sha256 算法 |
+| "none" | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31 | 不计算摘要，digest 字段返回空字符串 |
 
 ###### GetFileInfoSuccessResult 的属性值 @getfileinfosuccessresult-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| digest | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 按照传入的 digestAlgorithm 计算得出的的文件摘要 |
-| size | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 文件大小，以字节为单位 |
+| digest | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 按照传入的 digestAlgorithm 计算得出的的文件摘要 |
+| size | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 文件大小，以字节为单位 |
 
 ###### FileSystemManagerFail 的属性值 @filesystemmanagerfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -696,30 +696,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -727,7 +727,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 getSavedFileList
 获取该已保存的本地缓存文件列表
 ##### getSavedFileList 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -739,21 +739,21 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| success | (res: [GetSavedFileListResult](#getsavedfilelistresult-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 接口调用的回调函数 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
+| success | (res: [GetSavedFileListResult](#getsavedfilelistresult-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 接口调用的回调函数 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
 
 ###### GetSavedFileListResult 的属性值 @getsavedfilelistresult-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| fileList | Array&lt;string&gt; | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件数组。自 `4.71` 起，返回 `unifile://` 协议的路径<br/>返回 `unifile://cache/uni-store/` (uni.env.CACHE_PATH/uni-store/) 目录中的文件列表 |
+| fileList | Array&lt;string&gt; | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件数组。自 `4.71` 起，返回 `unifile://` 协议的路径<br/>返回 `unifile://cache/uni-store/` (uni.env.CACHE_PATH/uni-store/) 目录中的文件列表 |
 
 ###### FileSystemManagerFail 的属性值 @filesystemmanagerfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -763,30 +763,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -794,7 +794,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 mkdir
 创建目录
 ##### mkdir 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -806,17 +806,17 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| dirPath | [string.URIString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 创建的目录路径 (本地路径) |
-| recursive | boolean | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 是否在递归创建该目录的上级目录后再创建该目录。如果对应的上级目录已经存在，则不创建该上级目录。如 dirPath 为 a/b/c/d 且 recursive 为 true，将创建 a 目录，再在 a 目录下创建 b 目录，以此类推直至创建 a/b/c 目录下的 d 目录。 |
-| success | (res: FileManagerSuccessResult) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 接口调用的回调函数 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
+| dirPath | [string.URIString](/uts/data-type.md#ide-string) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 创建的目录路径 (本地路径) |
+| recursive | boolean | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 是否在递归创建该目录的上级目录后再创建该目录。如果对应的上级目录已经存在，则不创建该上级目录。如 dirPath 为 a/b/c/d 且 recursive 为 true，将创建 a 目录，再在 a 目录下创建 b 目录，以此类推直至创建 a/b/c 目录下的 d 目录。 |
+| success | (res: FileManagerSuccessResult) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 接口调用的回调函数 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
 
 ###### FileSystemManagerFail 的属性值 @filesystemmanagerfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -826,30 +826,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -857,7 +857,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 mkdirSync
 FileSystemManager.mkdir 的同步版本
 ##### mkdirSync 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -872,7 +872,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 open
 打开文件，返回文件描述符
 ##### open 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -884,11 +884,11 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 要追加内容的文件路径 (本地路径) |
-| flag | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件系统标志，默认值: 'r' |
-| success | (res: [OpenFileSuccessResult](#openfilesuccessresult-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 接口调用的回调函数 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
+| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 要追加内容的文件路径 (本地路径) |
+| flag | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件系统标志，默认值: 'r' |
+| success | (res: [OpenFileSuccessResult](#openfilesuccessresult-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 接口调用的回调函数 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
 
 ##### flag 的属性描述
 
@@ -909,13 +909,13 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| fd | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符 |
+| fd | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符 |
 
 ###### FileSystemManagerFail 的属性值 @filesystemmanagerfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -925,30 +925,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -956,7 +956,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 openSync
 同步打开文件，返回文件描述符
 ##### openSync 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -968,8 +968,8 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 要追加内容的文件路径 (本地路径) |
-| flag | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件系统标志，默认值: 'r' |
+| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 要追加内容的文件路径 (本地路径) |
+| flag | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件系统标志，默认值: 'r' |
 
 ##### flag 的属性描述
 
@@ -998,7 +998,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 readFile
 读取本地文件内容
 ##### readFile 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -1010,11 +1010,11 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| encoding | string | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | base64 / utf-8 / ascii,指定读取文件的字符编码，(iOS平台4.61及以后、Android平台4.31及以后)如果不传 encoding，则以 ArrayBuffer 格式读取文件的二进制内容 |
-| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 文件路径，支持相对地址和绝对地址，app-android平台支持代码包文件目录 |
-| success | (res: [ReadFileSuccessResult](#readfilesuccessresult-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 接口调用的回调函数 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
+| encoding | string | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | base64 / utf-8 / ascii,指定读取文件的字符编码，(iOS平台4.61及以后、Android平台4.31及以后)如果不传 encoding，则以 ArrayBuffer 格式读取文件的二进制内容 |
+| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 文件路径，支持相对地址和绝对地址，app-android平台支持代码包文件目录 |
+| success | (res: [ReadFileSuccessResult](#readfilesuccessresult-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 接口调用的回调函数 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
 
 ##### encoding 的属性描述
 
@@ -1028,13 +1028,13 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| data | string \| [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 4.61 | 读取的内容，类型为 String 或 ArrayBuffer，在4.31以前类型是string，Android平台4.31、iOS平台4.61起支持ArrayBuffer |
+| data | string \| [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 4.61 | 读取的内容，类型为 String 或 ArrayBuffer，在4.31以前类型是string，Android平台4.31、iOS平台4.61起支持ArrayBuffer |
 
 ###### FileSystemManagerFail 的属性值 @filesystemmanagerfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -1044,30 +1044,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -1075,7 +1075,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 readFileSync
 FileSystemManager.readFile 的同步版本参数
 ##### readFileSync 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -1096,7 +1096,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 read
 读文件
 ##### read 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -1108,20 +1108,20 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| arrayBuffer | [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 数据写入的缓冲区，必须是 ArrayBuffer 实例 |
-| fd | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符。fd 通过 FileSystemManager.open 或 FileSystemManager.openSync 接口获得 |
-| length | number | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 要从文件中读取的字节数，默认0 |
-| offset | number | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 缓冲区中的写入偏移量，默认0 |
-| position | number | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 文件读取的起始位置，如不传或传 null，则会从当前文件指针的位置读取。如果 position 是正整数，则文件指针位置会保持不变并从 position 读取文件。 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| success | (result: [ReadSuccessCallbackResult](#readsuccesscallbackresult-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 接口调用成功的回调函数 | 
+| arrayBuffer | [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 数据写入的缓冲区，必须是 ArrayBuffer 实例 |
+| fd | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符。fd 通过 FileSystemManager.open 或 FileSystemManager.openSync 接口获得 |
+| length | number | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 要从文件中读取的字节数，默认0 |
+| offset | number | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 缓冲区中的写入偏移量，默认0 |
+| position | number | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 文件读取的起始位置，如不传或传 null，则会从当前文件指针的位置读取。如果 position 是正整数，则文件指针位置会保持不变并从 position 读取文件。 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| success | (result: [ReadSuccessCallbackResult](#readsuccesscallbackresult-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 接口调用成功的回调函数 | 
 
 ###### FileSystemManagerFail 的属性值 @filesystemmanagerfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -1131,37 +1131,37 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.6
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 ###### ReadSuccessCallbackResult 的属性值 @readsuccesscallbackresult-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| arrayBuffer | [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 被写入的缓存区的对象，即接口入参的 arrayBuffer |
-| bytesRead | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 实际读取的字节数 |
+| arrayBuffer | [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 被写入的缓存区的对象，即接口入参的 arrayBuffer |
+| bytesRead | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 实际读取的字节数 |
 
 
 
@@ -1169,7 +1169,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.6
 readSync
 读文件
 ##### readSync 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -1181,11 +1181,11 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| arrayBuffer | [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 数据写入的缓冲区，必须是 ArrayBuffer 实例 |
-| fd | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符。fd 通过 [FileSystemManager.open](https://developers.weixin.qq.com/miniprogram/dev/api/file/FileSystemManager.open.html) 或 [FileSystemManager.openSync](https://developers.weixin.qq.com/miniprogram/dev/api/file/FileSystemManager.openSync.html) 接口获得 |
-| length | number | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 要从文件中读取的字节数，默认0 |
-| offset | number | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 缓冲区中的写入偏移量，默认0 |
-| position | number | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 文件读取的起始位置，如不传或传 null，则会从当前文件指针的位置读取。如果 position 是正整数，则文件指针位置会保持不变并从 position 读取文件。 | 
+| arrayBuffer | [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 数据写入的缓冲区，必须是 ArrayBuffer 实例 |
+| fd | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符。fd 通过 [FileSystemManager.open](https://developers.weixin.qq.com/miniprogram/dev/api/file/FileSystemManager.open.html) 或 [FileSystemManager.openSync](https://developers.weixin.qq.com/miniprogram/dev/api/file/FileSystemManager.openSync.html) 接口获得 |
+| length | number | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 要从文件中读取的字节数，默认0 |
+| offset | number | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 缓冲区中的写入偏移量，默认0 |
+| position | number | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 文件读取的起始位置，如不传或传 null，则会从当前文件指针的位置读取。如果 position 是正整数，则文件指针位置会保持不变并从 position 读取文件。 | 
 
 
 ##### 返回值 
@@ -1198,14 +1198,14 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| arrayBuffer | [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 被写入的缓存区的对象，即接口入参的 arrayBuffer |
-| bytesRead | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 实际读取的字节数 | 
+| arrayBuffer | [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 被写入的缓存区的对象，即接口入参的 arrayBuffer |
+| bytesRead | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 实际读取的字节数 | 
 
 #### readdir(options: ReadDirOptions): void; @readdir
 readdir
 读取目录内文件列表
 ##### readdir 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -1217,22 +1217,22 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| dirPath | [string.URIString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 要读取的目录路径 (本地路径) |
-| success | (res: [ReadDirSuccessResult](#readdirsuccessresult-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 接口调用的回调函数 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
+| dirPath | [string.URIString](/uts/data-type.md#ide-string) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 要读取的目录路径 (本地路径) |
+| success | (res: [ReadDirSuccessResult](#readdirsuccessresult-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 接口调用的回调函数 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
 
 ###### ReadDirSuccessResult 的属性值 @readdirsuccessresult-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| files | Array&lt;string&gt; | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 |
+| files | Array&lt;string&gt; | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 |
 
 ###### FileSystemManagerFail 的属性值 @filesystemmanagerfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -1242,30 +1242,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -1273,7 +1273,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 readdirSync
 FileSystemManager.readdir 的同步版本
 ##### readdirSync 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -1293,7 +1293,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 readZipEntry
 读取压缩包内的文件
 ##### readZipEntry 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -1305,12 +1305,12 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 要读取的压缩包的路径 (本地路径)，app-android平台支持代码包文件目录 |
-| encoding | string | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 统一指定读取文件的字符编码，只在 entries 值为"all"时有效。<br/>4.31及以后版本如果 entries 值为 null 且不传 encoding，则以 ArrayBuffer 格式读取文件的二进制内容 |
-| entries | Array&lt;**EntryItem**&gt; | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 要读取的压缩包内的文件列表（当不传入时表示读取压缩包内所有文件） |
-| success | (res: [EntriesResult](#entriesresult-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 接口调用的回调函数 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
+| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 要读取的压缩包的路径 (本地路径)，app-android平台支持代码包文件目录 |
+| encoding | string | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 统一指定读取文件的字符编码，只在 entries 值为"all"时有效。<br/>4.31及以后版本如果 entries 值为 null 且不传 encoding，则以 ArrayBuffer 格式读取文件的二进制内容 |
+| entries | Array&lt;**EntryItem**&gt; | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 要读取的压缩包内的文件列表（当不传入时表示读取压缩包内所有文件） |
+| success | (res: [EntriesResult](#entriesresult-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 接口调用的回调函数 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
 
 ##### encoding 的属性描述
 
@@ -1339,14 +1339,14 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| entries | Map\<string, ZipFileItem> | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件路径 |
-| ~~result~~ | Map\<string, ZipFileItem> | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 |   **已废弃，使用 entries** |
+| entries | Map\<string, ZipFileItem> | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件路径 |
+| ~~result~~ | Map\<string, ZipFileItem> | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 |   **已废弃，使用 entries** |
 
 ###### FileSystemManagerFail 的属性值 @filesystemmanagerfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -1356,30 +1356,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -1387,7 +1387,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 rmdir
 删除目录
 ##### rmdir 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -1399,17 +1399,17 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| dirPath | [string.URIString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 要删除的目录路径 (本地路径)<br/>删除特殊目录，只删除子，保留本身<br/>- uni.env.SANDBOX_PATH<br/>- uni.env.CACHE_PATH<br/>- uni.env.USER_DATA_PATH<br/>- uni.env.ANDROID_INTERNAL_SANDBOX_PATH<br/>其他创建的目录可以删除子和本身 |
-| recursive | boolean | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 是否递归删除目录。如果为 true，则删除该目录和该目录下的所有子目录以及文件。 |
-| success | (res: FileManagerSuccessResult) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 接口调用的回调函数 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
+| dirPath | [string.URIString](/uts/data-type.md#ide-string) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 要删除的目录路径 (本地路径)<br/>删除特殊目录，只删除子，保留本身<br/>- uni.env.SANDBOX_PATH<br/>- uni.env.CACHE_PATH<br/>- uni.env.USER_DATA_PATH<br/>- uni.env.ANDROID_INTERNAL_SANDBOX_PATH<br/>其他创建的目录可以删除子和本身 |
+| recursive | boolean | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 是否递归删除目录。如果为 true，则删除该目录和该目录下的所有子目录以及文件。 |
+| success | (res: FileManagerSuccessResult) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 接口调用的回调函数 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
 
 ###### FileSystemManagerFail 的属性值 @filesystemmanagerfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -1419,30 +1419,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -1450,7 +1450,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 rmdirSync
 FileSystemManager.rmdir 的同步版本
 ##### rmdirSync 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -1465,7 +1465,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 rename
 重命名文件。可以把文件从 oldPath 移动到 newPath
 ##### rename 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -1477,17 +1477,17 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| oldPath | [string.URIString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 源文件路径，支持本地路径 |
-| newPath | [string.URIString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 新文件路径，支持本地路径 |
-| success | (res: FileManagerSuccessResult) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的正确返回结果回调 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
+| oldPath | [string.URIString](/uts/data-type.md#ide-string) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 源文件路径，支持本地路径 |
+| newPath | [string.URIString](/uts/data-type.md#ide-string) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 新文件路径，支持本地路径 |
+| success | (res: FileManagerSuccessResult) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的正确返回结果回调 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
 
 ###### FileSystemManagerFail 的属性值 @filesystemmanagerfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -1497,30 +1497,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -1528,7 +1528,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 renameSync
 FileSystemManager.rename 的同步版本
 ##### renameSync 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -1543,7 +1543,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 removeSavedFile
 删除该小程序下已保存的本地缓存文件
 ##### removeSavedFile 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -1555,16 +1555,16 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 需要删除的文件路径 (本地路径) |
-| success | (res: FileManagerSuccessResult) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的正确返回结果回调 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
+| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 需要删除的文件路径 (本地路径) |
+| success | (res: FileManagerSuccessResult) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的正确返回结果回调 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
 
 ###### FileSystemManagerFail 的属性值 @filesystemmanagerfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -1574,30 +1574,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -1605,7 +1605,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 readCompressedFile
 读取指定压缩类型的本地文件内容
 ##### readCompressedFile 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x
 
 ##### 参数 
 
@@ -1617,23 +1617,23 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x | 要读取的文件的路径 (本地用户文件或代码包文件)，app-android平台支持代码包文件目录 |
-| compressionAlgorithm | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x | 文件压缩类型，目前仅支持 'br'。 |
-| success | (res: [ReadCompressedFileResult](#readcompressedfileresult-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x | 接口调用的回调函数 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x | 通用的结束返回结果回调 | 
+| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x | 要读取的文件的路径 (本地用户文件或代码包文件)，app-android平台支持代码包文件目录 |
+| compressionAlgorithm | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x | 文件压缩类型，目前仅支持 'br'。 |
+| success | (res: [ReadCompressedFileResult](#readcompressedfileresult-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x | 接口调用的回调函数 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x | 通用的结束返回结果回调 | 
 
 ###### ReadCompressedFileResult 的属性值 @readcompressedfileresult-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| data | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x |
+| data | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x |
 
 ###### FileSystemManagerFail 的属性值 @filesystemmanagerfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -1643,30 +1643,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -1674,7 +1674,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 readCompressedFileSync
 同步读取指定压缩类型的本地文件内容
 ##### readCompressedFileSync 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x
 
 ##### 参数 
 
@@ -1695,7 +1695,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 saveFile
 保存临时文件到本地。此接口会移动临时文件，因此调用成功后，tempFilePath 将不可用。
 ##### saveFile 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -1707,23 +1707,23 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| tempFilePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 临时存储文件路径 (本地路径) |
-| filePath | [string.URIString](/uts/data-type.md#ide-string) | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | - 传入null：默认保存到 uni.env.CACHE_PATH/uni-store/ 目录<br/>- 传入错误路径：比如无权限的路径，返回 error<br/>- 传入文件路径：如果上一级目录存在，保存到传入的路径，如存在则覆盖；如果上一级目录不存在，上上级目录也不存在，则先递归创建再保存<br/>- 传入filePath是目录路径且已存在，则返回错误码1300021<br/>- 传入filePath是文件路径且已存在，则覆盖写入<br/>- 判断传入路径尾部是否带斜线，如xxx/path、 xxx/path/，直接视为写入到path文件，如xxx/path/sub.txt 具体的是写入到具体的文件，path是目录 |
-| success | (res: [SaveFileSuccessResult](#savefilesuccessresult-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 接口调用的回调函数 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
+| tempFilePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 临时存储文件路径 (本地路径) |
+| filePath | [string.URIString](/uts/data-type.md#ide-string) | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | - 传入null：默认保存到 uni.env.CACHE_PATH/uni-store/ 目录<br/>- 传入错误路径：比如无权限的路径，返回 error<br/>- 传入文件路径：如果上一级目录存在，保存到传入的路径，如存在则覆盖；如果上一级目录不存在，上上级目录也不存在，则先递归创建再保存<br/>- 传入filePath是目录路径且已存在，则返回错误码1300021<br/>- 传入filePath是文件路径且已存在，则覆盖写入<br/>- 判断传入路径尾部是否带斜线，如xxx/path、 xxx/path/，直接视为写入到path文件，如xxx/path/sub.txt 具体的是写入到具体的文件，path是目录 |
+| success | (res: [SaveFileSuccessResult](#savefilesuccessresult-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 接口调用的回调函数 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
 
 ###### SaveFileSuccessResult 的属性值 @savefilesuccessresult-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| savedFilePath | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 存储后的文件路径 (本地路径)。自 `4.71` 起，返回 `unifile://` 协议的路径<br/>参数filePath=null, savedFilePath= unifile://cache/uni-store/xxx<br/>否则savedFilePath= unifile://cache/xxx/unifile://usr/xxx/unifile://sandbox/xxx |
+| savedFilePath | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 存储后的文件路径 (本地路径)。自 `4.71` 起，返回 `unifile://` 协议的路径<br/>参数filePath=null, savedFilePath= unifile://cache/uni-store/xxx<br/>否则savedFilePath= unifile://cache/xxx/unifile://usr/xxx/unifile://sandbox/xxx |
 
 ###### FileSystemManagerFail 的属性值 @filesystemmanagerfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -1733,30 +1733,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -1764,7 +1764,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 saveFileSync
 FileSystemManager.saveFile 的同步版本。自 `4.71` 起，返回 `unifile://` 协议的路径
 ##### saveFileSync 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -1785,7 +1785,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 stat
 获取文件 Stats 对象
 ##### stat 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -1797,17 +1797,17 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| path | [string.URIString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 文件/目录路径 (本地路径) |
-| recursive | boolean | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 是否递归获取目录下的每个文件的 Stats 信息 |
-| success | (res: [StatSuccessResult](#statsuccessresult-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 接口调用的回调函数 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
+| path | [string.URIString](/uts/data-type.md#ide-string) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 文件/目录路径 (本地路径) |
+| recursive | boolean | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 是否递归获取目录下的每个文件的 Stats 信息 |
+| success | (res: [StatSuccessResult](#statsuccessresult-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 接口调用的回调函数 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
 
 ###### StatSuccessResult 的属性值 @statsuccessresult-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| stats | Array&lt;**FileStats**&gt; | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 微信小程序规则：当 recursive 为 false 时，res.stats 是一个 Stats 对象。当 recursive 为 true 且 path 是一个目录的路径时，res.stats 是一个 Array，数组的每一项是一个对象，每个对象包含 path 和 stats<br/>uniapp-x规则为避免返回值是联合类型，均返回数组，具体优化如下：<br/>-—— 当 path = 文件路径，返回数组，仅包含本身stats，返回 stats.path= ""<br/>-—— 当 path = 目录路径 && recursive = false，返回数组，仅包含本身stats，返回 stats.path= "/"<br/>-—— 当 path = 目录路径 && recursive = true，返回数组，包含本身stats和其递归子文件stats和目录文件stats |
+| stats | Array&lt;**FileStats**&gt; | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 微信小程序规则：当 recursive 为 false 时，res.stats 是一个 Stats 对象。当 recursive 为 true 且 path 是一个目录的路径时，res.stats 是一个 Array，数组的每一项是一个对象，每个对象包含 path 和 stats<br/>uniapp-x规则为避免返回值是联合类型，均返回数组，具体优化如下：<br/>-—— 当 path = 文件路径，返回数组，仅包含本身stats，返回 stats.path= ""<br/>-—— 当 path = 目录路径 && recursive = false，返回数组，仅包含本身stats，返回 stats.path= "/"<br/>-—— 当 path = 目录路径 && recursive = true，返回数组，包含本身stats和其递归子文件stats和目录文件stats |
 
 #### stats 的属性描述
 
@@ -1820,10 +1820,10 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| mode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件的类型和存取的权限，对应 POSIX stat.st_mode<br/>注意android中，文件类型只包含是否是目录与文件，<br/>另外在android中这里的权限指的是当前进程对文件或者文件夹是否有读，写，执行的权限，<br/>这里没有与 POSIX stat.st_mode对应的组，其他人等相关权限的数据返回,只有所有者的相关权限 |
-| size | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件大小，单位：B，对应 POSIX stat.st_size |
-| lastAccessedTime | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件最近一次被存取或被执行的时间，UNIX 时间戳，对应 POSIX stat.st_atime<br/>注意：android中由于系统限制无法获取该数据 |
-| lastModifiedTime | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件最后一次被修改的时间，UNIX 时间戳，对应 POSIX stat.st_mtime |
+| mode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件的类型和存取的权限，对应 POSIX stat.st_mode<br/>注意android中，文件类型只包含是否是目录与文件，<br/>另外在android中这里的权限指的是当前进程对文件或者文件夹是否有读，写，执行的权限，<br/>这里没有与 POSIX stat.st_mode对应的组，其他人等相关权限的数据返回,只有所有者的相关权限 |
+| size | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件大小，单位：B，对应 POSIX stat.st_size |
+| lastAccessedTime | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件最近一次被存取或被执行的时间，UNIX 时间戳，对应 POSIX stat.st_atime<br/>注意：android中由于系统限制无法获取该数据 |
+| lastModifiedTime | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件最后一次被修改的时间，UNIX 时间戳，对应 POSIX stat.st_mtime |
 
 ###### Stats 的方法 @stats-values 
 
@@ -1831,7 +1831,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 isDirectory
 判断当前文件是否一个目录
 ###### isDirectory 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 4.61
 
 
 
@@ -1846,7 +1846,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.1
 isFile
 判断当前文件是否一个普通文件
 ###### isFile 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 4.61
 
 
 
@@ -1861,7 +1861,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.1
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -1871,30 +1871,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.1
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -1902,7 +1902,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.1
 statSync
 FileSystemManager.stat 的同步版本
 ##### statSync 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -1929,17 +1929,17 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| mode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件的类型和存取的权限，对应 POSIX stat.st_mode<br/>注意android中，文件类型只包含是否是目录与文件，<br/>另外在android中这里的权限指的是当前进程对文件或者文件夹是否有读，写，执行的权限，<br/>这里没有与 POSIX stat.st_mode对应的组，其他人等相关权限的数据返回,只有所有者的相关权限 |
-| size | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件大小，单位：B，对应 POSIX stat.st_size |
-| lastAccessedTime | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件最近一次被存取或被执行的时间，UNIX 时间戳，对应 POSIX stat.st_atime<br/>注意：android中由于系统限制无法获取该数据 |
-| lastModifiedTime | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件最后一次被修改的时间，UNIX 时间戳，对应 POSIX stat.st_mtime |
+| mode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件的类型和存取的权限，对应 POSIX stat.st_mode<br/>注意android中，文件类型只包含是否是目录与文件，<br/>另外在android中这里的权限指的是当前进程对文件或者文件夹是否有读，写，执行的权限，<br/>这里没有与 POSIX stat.st_mode对应的组，其他人等相关权限的数据返回,只有所有者的相关权限 |
+| size | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件大小，单位：B，对应 POSIX stat.st_size |
+| lastAccessedTime | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件最近一次被存取或被执行的时间，UNIX 时间戳，对应 POSIX stat.st_atime<br/>注意：android中由于系统限制无法获取该数据 |
+| lastModifiedTime | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件最后一次被修改的时间，UNIX 时间戳，对应 POSIX stat.st_mtime |
 ###### Stats 的方法 @stats-values 
 
 ###### isDirectory(): boolean; @isdirectory
 isDirectory
 判断当前文件是否一个目录
 ###### isDirectory 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 4.61
 
 
 
@@ -1954,7 +1954,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.1
 isFile
 判断当前文件是否一个普通文件
 ###### isFile 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 4.61
 
 
 
@@ -1970,7 +1970,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.1
 truncate
 对文件内容进行截断操作
 ##### truncate 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -1982,17 +1982,17 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 要截断的文件路径 (本地路径) |
-| length | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 截断位置，默认0。如果 length 小于文件长度（字节），则只有前面 length 个字节会保留在文件中，其余内容会被删除；<br/>如果 length 大于文件长度，不做处理 |
-| success | (res: FileManagerSuccessResult) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的正确返回结果回调 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
+| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 要截断的文件路径 (本地路径) |
+| length | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 截断位置，默认0。如果 length 小于文件长度（字节），则只有前面 length 个字节会保留在文件中，其余内容会被删除；<br/>如果 length 大于文件长度，不做处理 |
+| success | (res: FileManagerSuccessResult) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的正确返回结果回调 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
 
 ###### FileSystemManagerFail 的属性值 @filesystemmanagerfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -2002,30 +2002,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -2033,7 +2033,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 truncateSync
 对文件内容进行截断操作 (truncate 的同步版本)
 ##### truncateSync 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -2048,7 +2048,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 unlink
 删除文件
 ##### unlink 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -2060,16 +2060,16 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 文件路径，只支持绝对地址 |
-| success | (res: FileManagerSuccessResult) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 接口调用的回调函数 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
+| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 文件路径，只支持绝对地址 |
+| success | (res: FileManagerSuccessResult) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 接口调用的回调函数 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
 
 ###### FileSystemManagerFail 的属性值 @filesystemmanagerfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -2079,30 +2079,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -2110,7 +2110,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 unlinkSync
 FileSystemManager.unlink 的同步版本
 ##### unlinkSync 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -2124,7 +2124,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 unzip
 解压文件
 ##### unzip 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -2136,17 +2136,17 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| zipFilePath | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 源文件路径，支持本地路径, 只可以是 zip 压缩文件 |
-| targetPath | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 目标目录路径, 支持本地路径 |
-| success | (res: FileManagerSuccessResult) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的正确返回结果回调 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
+| zipFilePath | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 源文件路径，支持本地路径, 只可以是 zip 压缩文件 |
+| targetPath | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 目标目录路径, 支持本地路径 |
+| success | (res: FileManagerSuccessResult) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的正确返回结果回调 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
 
 ###### FileSystemManagerFail 的属性值 @filesystemmanagerfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -2156,30 +2156,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -2187,7 +2187,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 unzipSync
 解压文件
 ##### unzipSync 兼容性 <Help /> 
-Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS 系统版本: 7.0 (26.0.0); HarmonyOS: 5.31
+运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: 系统版本; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: ; HarmonyOS: 7.0 (26.0.0)
 
 ##### 参数 
 
@@ -2199,8 +2199,8 @@ Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; Har
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| zipFilePath | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS 系统版本: 7.0 (26.0.0); HarmonyOS: 5.31 | 源文件路径，支持本地路径, 只可以是 zip 压缩文件 |
-| targetPath | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS 系统版本: 7.0 (26.0.0); HarmonyOS: 5.31 | 目标目录路径, 支持本地路径 | 
+| zipFilePath | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: 系统版本; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: ; HarmonyOS: 7.0 (26.0.0) | 源文件路径，支持本地路径, 只可以是 zip 压缩文件 |
+| targetPath | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: 系统版本; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: ; HarmonyOS: 7.0 (26.0.0) | 目标目录路径, 支持本地路径 | 
 
 
 ##### 返回值 
@@ -2214,7 +2214,7 @@ Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; Har
 writeFile
 写文件
 ##### writeFile 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -2226,12 +2226,12 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 文件路径，只支持绝对地址 |
-| encoding | string | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 指定写入文件的字符编码,<br/>支持:ascii base64 utf-8，默认值是 utf-8，仅在 data 类型是 String 时有效 |
-| data | string \| [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 4.61 | 写入的内容，类型为 String 或 ArrayBuffer，之前类型是string，iOS平台4.61及以后、Android平台4.31及以后支持ArrayBuffer类型 |
-| success | (res: FileManagerSuccessResult) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的正确返回结果回调 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
+| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 文件路径，只支持绝对地址 |
+| encoding | string | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 指定写入文件的字符编码,<br/>支持:ascii base64 utf-8，默认值是 utf-8，仅在 data 类型是 String 时有效 |
+| data | string \| [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.11; HarmonyOS: 4.61 | 写入的内容，类型为 String 或 ArrayBuffer，之前类型是string，iOS平台4.61及以后、Android平台4.31及以后支持ArrayBuffer类型 |
+| success | (res: FileManagerSuccessResult) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的正确返回结果回调 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
 
 ##### encoding 的属性描述
 
@@ -2245,7 +2245,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -2255,30 +2255,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -2286,7 +2286,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.
 writeFileSync
 FileSystemManager.writeFile 的同步版本
 ##### writeFileSync 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.51
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.51
 
 ##### 参数 
 
@@ -2302,7 +2302,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 write
 写入文件
 ##### write 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -2314,15 +2314,15 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| fd | string | 是 |  | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符。fd 通过 FileSystemManager.open 或 FileSystemManager.openSync 接口获得 |
-| data | string \| [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 |  | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 写入的内容，类型为 String 或 ArrayBuffer，以前类型是string，iOS平台4.61、Android平台4.31及以后支持ArrayBuffer |
-| offset | number | 否 | 0 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | Android平台4.31及以后版本新增，只在 data 类型是 ArrayBuffer 时有效，决定 ArrayBuffer 中要被写入的部位，即 ArrayBuffer 中的索引，默认0 |
-| length | number | 否 |  | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | Android平台4.31及以后版本新增，只在 data 类型是 ArrayBuffer 时有效，指定要写入的字节数，默认为 ArrayBuffer 从0开始偏移 offset 个字节后剩余的字节数 |
-| position | number | 否 |  | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: x; HarmonyOS: 4.61 | Andorid平台4.31及以后版本新增，指定文件开头的偏移量，即数据要被写入的位置。当 position 不传或者传入非 Number 类型的值时，数据会被写入当前指针所在位置。 |
-| encoding | string | 否 |  | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 只在 data 类型是 String 时有效，指定写入文件的字符编码，默认为 utf8<br/>支持:ascii base64 utf-8 |
-| success | (res: [WriteResult](#writeresult-values)) => void | 否 |  | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 接口调用的回调函数 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 |  | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 |  | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
+| fd | string | 是 |  | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符。fd 通过 FileSystemManager.open 或 FileSystemManager.openSync 接口获得 |
+| data | string \| [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 |  | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 写入的内容，类型为 String 或 ArrayBuffer，以前类型是string，iOS平台4.61、Android平台4.31及以后支持ArrayBuffer |
+| offset | number | 否 | 0 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | Android平台4.31及以后版本新增，只在 data 类型是 ArrayBuffer 时有效，决定 ArrayBuffer 中要被写入的部位，即 ArrayBuffer 中的索引，默认0 |
+| length | number | 否 |  | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | Android平台4.31及以后版本新增，只在 data 类型是 ArrayBuffer 时有效，指定要写入的字节数，默认为 ArrayBuffer 从0开始偏移 offset 个字节后剩余的字节数 |
+| position | number | 否 |  | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: x; HarmonyOS: 4.61 | Andorid平台4.31及以后版本新增，指定文件开头的偏移量，即数据要被写入的位置。当 position 不传或者传入非 Number 类型的值时，数据会被写入当前指针所在位置。 |
+| encoding | string | 否 |  | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 只在 data 类型是 String 时有效，指定写入文件的字符编码，默认为 utf8<br/>支持:ascii base64 utf-8 |
+| success | (res: [WriteResult](#writeresult-values)) => void | 否 |  | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 接口调用的回调函数 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 |  | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 |  | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 通用的结束返回结果回调 | 
 
 ##### encoding 的属性描述
 
@@ -2336,13 +2336,13 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| bytesWritten | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 实际被写入到文件中的字节数（注意，被写入的字节数不一定与被写入的字符串字符数相同） |
+| bytesWritten | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 实际被写入到文件中的字节数（注意，被写入的字节数不一定与被写入的字符串字符数相同） |
 
 ###### FileSystemManagerFail 的属性值 @filesystemmanagerfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -2352,30 +2352,30 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1200002 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
-| 1300002 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
-| 1300009 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
-| 1300010 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
-| 1300011 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
-| 1300012 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
-| 1300013 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
-| 1300014 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
-| 1300015 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
-| 1300016 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
-| 1300017 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
-| 1300018 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
-| 1300019 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
-| 1300020 | Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
-| 1300021 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
-| 1300022 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
-| 1300033 | Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
-| 1300066 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
-| 1300201 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
-| 1300202 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
-| 1301003 | Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
-| 1301005 | Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
-| 1301111 | Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
-| 1302003 | Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
+| 1200002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 类型错误。仅支持 base64 / utf-8 / ascii |
+| 1300002 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 未找到文件 |
+| 1300009 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符错误 |
+| 1300010 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 重试 |
+| 1300011 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 错误的地址 |
+| 1300012 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 操作阻塞 |
+| 1300013 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 无权限 |
+| 1300014 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 网络不可达 |
+| 1300015 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 未知错误 |
+| 1300016 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 不是文件夹 |
+| 1300017 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文本文件繁忙 |
+| 1300018 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件太大 |
+| 1300019 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 只读文件系统 |
+| 1300020 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.61; HarmonyOS: 4.61 | 文件名称太长 |
+| 1300021 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 是目录 |
+| 1300022 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 参数无效 |
+| 1300033 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 过多符号链接 |
+| 1300066 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 目录非空 |
+| 1300201 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 系统错误 |
+| 1300202 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 超出文件存储限制的最大尺寸 |
+| 1301003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.61; HarmonyOS: 4.61 | 对目录的非法操作 |
+| 1301005 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61 | 文件已存在 |
+| 1301111 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: x; HarmonyOS: 4.61 | brotli解压失败 |
+| 1302003 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 标志无效 |
 
 
 
@@ -2383,7 +2383,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 writeSync
 同步写入文件
 ##### writeSync 兼容性 <Help /> 
-Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -2395,12 +2395,12 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| fd | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符。fd 通过 FileSystemManager.open 或 FileSystemManager.openSync 接口获得 |
-| data | string \| [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 写入的内容，类型为 String 或 ArrayBuffer，以前类型是string，Android平台4.31、iOS平台4.61起支持ArrayBuffer类型 |
-| encoding | string | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 只在 data 类型是 String 时有效，指定写入文件的字符编码，默认为 utf8<br/>支持:ascii base64 utf-8 |
-| length | number | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: x; HarmonyOS: 4.61 | 只在 data 类型是 ArrayBuffer 时有效，指定要写入的字节数，默认为 arrayBuffer 从0开始偏移 offset 个字节后剩余的字节数 ，4.31及以后版本新增 |
-| offset | number | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: x; HarmonyOS: 4.61 | 只在 data 类型是 ArrayBuffer 时有效，决定 arrayBuffer 中要被写入的部位，即 arrayBuffer 中的索引，默认0，4.31及以后版本新增 |
-| position | number | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: x; HarmonyOS: 4.61 | 指定文件开头的偏移量，即数据要被写入的位置。当 position 不传或者传入非 Number 类型的值时，数据会被写入当前指针所在位置。4.31及以后版本新增 | 
+| fd | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 文件描述符。fd 通过 FileSystemManager.open 或 FileSystemManager.openSync 接口获得 |
+| data | string \| [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: 4.61; HarmonyOS: 4.61 | 写入的内容，类型为 String 或 ArrayBuffer，以前类型是string，Android平台4.31、iOS平台4.61起支持ArrayBuffer类型 |
+| encoding | string | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 只在 data 类型是 String 时有效，指定写入文件的字符编码，默认为 utf8<br/>支持:ascii base64 utf-8 |
+| length | number | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: x; HarmonyOS: 4.61 | 只在 data 类型是 ArrayBuffer 时有效，指定要写入的字节数，默认为 arrayBuffer 从0开始偏移 offset 个字节后剩余的字节数 ，4.31及以后版本新增 |
+| offset | number | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: x; HarmonyOS: 4.61 | 只在 data 类型是 ArrayBuffer 时有效，决定 arrayBuffer 中要被写入的部位，即 arrayBuffer 中的索引，默认0，4.31及以后版本新增 |
+| position | number | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.31; iOS: x; HarmonyOS: 4.61 | 指定文件开头的偏移量，即数据要被写入的位置。当 position 不传或者传入非 Number 类型的值时，数据会被写入当前指针所在位置。4.31及以后版本新增 | 
 
 ##### encoding 的属性描述
 
@@ -2421,7 +2421,7 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| bytesWritten | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 实际被写入到文件中的字节数（注意，被写入的字节数不一定与被写入的字符串字符数相同） | 
+| bytesWritten | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: 4.61 | 实际被写入到文件中的字节数（注意，被写入的字节数不一定与被写入的字符串字符数相同） | 
  
 
 
@@ -2744,5 +2744,5 @@ Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.6
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61 | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

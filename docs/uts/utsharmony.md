@@ -25,7 +25,7 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-HarmonyOS: 5.21
+运行环境: Vapor; HarmonyOS: 5.21; 运行环境: VDOM; HarmonyOS: 5.21
 
 
 **uni-app 兼容性 <Help />**
@@ -141,7 +141,7 @@ HarmonyOS UTS 插件: 4.31
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-HarmonyOS 系统版本: 5.0.0 (12); HarmonyOS: 4.71
+运行环境: uni-app x; HarmonyOS: 4.71; 运行环境: 系统版本; HarmonyOS: 5.0.0 (12)
 
 
 **uni-app 兼容性 <Help />**
@@ -195,7 +195,7 @@ HarmonyOS UTS 插件: 4.31
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-HarmonyOS 系统版本: 5.0.0 (12); HarmonyOS: 4.71
+运行环境: uni-app x; HarmonyOS: 4.71; 运行环境: 系统版本; HarmonyOS: 5.0.0 (12)
 
 
 **uni-app 兼容性 <Help />**

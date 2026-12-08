@@ -101,21 +101,21 @@ function onRefresherabort1() {
 
 
 ### 兼容性 <Help />
-<CompatibilityTable mode="table" table='{"headers":[{"title":"Web"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=uni-refresh-box&amp;sector=miniprogram"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=uni-refresh-box&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all"},{"title":"Android"},{"title":"iOS"},{"title":"HarmonyOS"}],"rows":[["5.07","5.07","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.07","5.07","5.07"]],"status":"PARTIALLY_SUPPORTED"}' />
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=uni-refresh-box&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=uni-refresh-box&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","5.07","5.07","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.21","5.11","5.07"],["VDOM","5.07","5.07","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.07","5.07","5.07"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| pulling-distance | number | 0 | Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 当前下拉距离（px），通常由外部 scroll-view 的 refresher 状态传入 |
-| refreshing | boolean | false | Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 是否正在刷新中，外部控制；为 true 时显示 loading 动画 |
-| threshold | number | 45 | Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 触发刷新的下拉阈值（px），下拉距离超过该值时进入“松手刷新”状态 |
-| pulling-text | string | "下拉刷新" | Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 下拉过程中（未达到阈值）显示的提示文字 |
-| loosing-text | string | "松手刷新" | Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 下拉超过阈值后显示的提示文字 |
-| loading-text | string | "正在刷新" | Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 刷新中显示的提示文字 |
-| complete-text | string | "" | Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 刷新完成瞬间显示的提示文字，为空则不展示 |
-| text-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 提示文字的自定义样式类 |
-| loading-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | loading 图标的自定义样式类 |
+| pulling-distance | number | 0 | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 当前下拉距离（px），通常由外部 scroll-view 的 refresher 状态传入 |
+| refreshing | boolean | false | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 是否正在刷新中，外部控制；为 true 时显示 loading 动画 |
+| threshold | number | 45 | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 触发刷新的下拉阈值（px），下拉距离超过该值时进入“松手刷新”状态 |
+| pulling-text | string | "下拉刷新" | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 下拉过程中（未达到阈值）显示的提示文字 |
+| loosing-text | string | "松手刷新" | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 下拉超过阈值后显示的提示文字 |
+| loading-text | string | "正在刷新" | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 刷新中显示的提示文字 |
+| complete-text | string | "" | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 刷新完成瞬间显示的提示文字，为空则不展示 |
+| text-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 提示文字的自定义样式类 |
+| loading-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: x; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | loading 图标的自定义样式类 |
 
 <!-- UTSCOMJSON.uni-refresh-box.fileFormates -->
 

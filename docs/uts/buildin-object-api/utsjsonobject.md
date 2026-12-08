@@ -170,10 +170,6 @@ UTSJSONObject 对象的实例目前主要通过两种方式来创建：
         age: 11
       }
 
-	    let objAs = {
-	      age: 23
-	    } as UTSJSONObject
-
       let ret1 = UTSJSONObject.keys(obj).length
       console.log(ret1) //2
 ```
@@ -203,7 +199,7 @@ UTSJSONObject 对象的实例目前主要通过两种方式来创建：
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.25; Android: 4.18; iOS: x; iOS(VDOM) UTS 插件: 4.23; HarmonyOS: 4.61
+运行环境: uni-app x; Web: 4.25; Android: 4.18; iOS: x; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.18; iOS: 4.23; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
@@ -297,7 +293,7 @@ Android UTS 插件: 4.18; iOS UTS 插件: 4.23; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.25; Android: 4.18; iOS: x; iOS(VDOM) UTS 插件: 4.23; HarmonyOS: 4.61
+运行环境: uni-app x; Web: 4.25; Android: 4.18; iOS: x; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.18; iOS: 4.23; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
@@ -341,7 +337,7 @@ Android UTS 插件: 4.18; iOS UTS 插件: 4.23; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.25; Android: 4.18; iOS: x; iOS(VDOM) UTS 插件: 4.23; HarmonyOS: 4.61
+运行环境: uni-app x; Web: 4.25; Android: 4.18; iOS: x; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.18; iOS: 4.23; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**

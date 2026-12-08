@@ -6,7 +6,7 @@ border-width 属性用于设置元素边框的宽度。
 
 
 ### uni-app x 兼容性 <Help />
-Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
 
 
 ### App平台拍平（flatten）兼容性 <Help /> @flatten_compatibility
@@ -33,9 +33,9 @@ border-width: <line-width>{1,4};
 ### border-width 的属性值
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
-| thin | Web: 4.0; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 细边线，App平台对应值为1px |
-| medium | Web: 4.0; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 中等边线，App平台对应值为3px |
-| thick | Web: 4.0; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 宽边线，App平台对应值为5px |
+| thin | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 细边线，App平台对应值为1px |
+| medium | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 中等边线，App平台对应值为3px |
+| thick | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 宽边线，App平台对应值为5px |
 
 
 ### 默认值 @default-value 
