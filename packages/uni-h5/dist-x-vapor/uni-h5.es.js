@@ -1,8 +1,8 @@
 import { getGlobal, UTS as UTS$1, UTSJSONObject, UTSValueIterable, UniError as UniError$1, getUniElementPage, initVaporDataset, once, UNI_STORAGE_LOCALE, I18N_JSON_DELIMITERS, Emitter, passive, resolveComponentInstance, isComponentInternalInstance, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, removeLeadingSlash, ON_SHOW, ON_HIDE, ON_RESIZE, ON_APP_ENTER_FOREGROUND, ON_APP_ENTER_BACKGROUND, ON_PAGE_SCROLL, ON_REACH_BOTTOM, EventChannel, LINEFEED, parseQuery, NAVBAR_HEIGHT, ON_ERROR, callOptions, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, getLen, getCustomDataset, createUniDOMStringMap, parseUrl, decodedQuery, stringifyQuery as stringifyQuery$1, ON_THEME_CHANGE, ON_REACH_BOTTOM_DISTANCE, normalizeTitleColor, setUniElementPage, ON_UNLOAD, SCHEME_RE, DATA_RE, addFont, ON_NAVIGATION_BAR_CHANGE, RESPONSIVE_MIN_WIDTH, createUniAppMethodWarningProxy, debounce, WEB_INVOKE_APPSERVICE, ON_WEB_INVOKE_APP_SERVICE, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_PULL_DOWN_REFRESH, PRIMARY_COLOR, ON_LOAD, ON_READY, isUniLifecycleHook, invokeCreateErrorHandler, invokeCreateVueAppHook, ON_HOST_THEME_CHANGE, OFF_HOST_THEME_CHANGE, OFF_THEME_CHANGE, updateElementStyle, onCreateVueApp } from "@dcloudio/uni-shared";
 import { UTS as UTS2, UTSJSONObject as UTSJSONObject2, UTSValueIterable as UTSValueIterable2, UniError as UniError2, onCreateVueApp as onCreateVueApp2 } from "@dcloudio/uni-shared";
 import * as Vue from "vue";
-import { defineVaporComponent, createPlainElement, initUniElement, template, withModifiers, setAttr, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, Fragment, EffectScope, createTemplateRefSetter, child, applyVShow, txt, renderEffect, setDynamicProps, setInsertionState, createIf, on as on$1, setBlockKey, setValue as setValue$1, setProp, setStyle, onActivated, next, setClassName, shallowRef, watchEffect, provide, injectHook, isReactive, onBeforeDeactivate, markRaw, onScopeDispose, querySelectorInComponent, querySelectorAllInComponent, createFor, setClass, extend as extend$1, VaporKeepAlive, unref, createDynamicComponent, setText, toDisplayString, initUniPageHooks, onBeforeActivate, createComponent as createComponent$1, setHtml, onUnmounted, toRaw, createKeyedFragment, createTextNode, remove as remove$1, effectScope, insert, syncSelectValue, onDeactivated, initUniElementType, setHover, withComponentId, createComponentWithFallback, createSlot, setStaticTemplateRef, useAttrs as useAttrs$1, useSlots, normalizeUniText, getBlockFirstNode, isInSSRComponentSetup, queuePostFlushCb, logError, setUniPageHooksInitializer, setRealPathResolver, setNativeEventNormalizer, createVaporApp, VaporTransition, nthChild, setTextMaxLines, withImageEventDetail, setImageMode, setImageSrc } from "vue";
-import { capitalize, camelize, isArray, isString, extend, remove, isPlainObject, isFunction, hyphenate, hasOwn, isObject, toRawType, makeMap as makeMap$1, isPromise, invokeArrayFns as invokeArrayFns$1, EMPTY_OBJ, Namespaces } from "@vue/shared";
+import { defineVaporComponent, createPlainElement, initUniElement, template, withModifiers, setAttr, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, Fragment, EffectScope, shallowRef, setInsertionState, insert, VaporFragment, renderEffect, createTemplateRefSetter, on as on$1, setDynamicProps, setValue as setValue$1, effectScope, createIf, txt, setStyle, setClass, onActivated, child, next, applyVShow, setClassName, setBlockKey, setProp, watchEffect, provide, injectHook, isReactive, onBeforeDeactivate, markRaw, onScopeDispose, querySelectorInComponent, querySelectorAllInComponent, createFor, extend as extend$1, VaporKeepAlive, unref, createDynamicComponent, setText, toDisplayString, initUniPageHooks, onBeforeActivate, createComponent as createComponent$1, setHtml, onUnmounted, toRaw, createKeyedFragment, createTextNode, remove as remove$1, syncSelectValue, onDeactivated, initUniElementType, setHover, withComponentId, createComponentWithFallback, createSlot, setStaticTemplateRef, useAttrs as useAttrs$1, useSlots, normalizeUniText, getBlockFirstNode, isInSSRComponentSetup, queuePostFlushCb, logError, setUniPageHooksInitializer, setRealPathResolver, setNativeEventNormalizer, createVaporApp, VaporTransition, nthChild, setTextMaxLines, withImageEventDetail, setImageMode, setImageSrc } from "vue";
+import { capitalize, camelize, isArray, isString, extend, remove, isPlainObject, isFunction, hyphenate, hasOwn, normalizeStyle, isObject, toRawType, makeMap as makeMap$1, isPromise, invokeArrayFns as invokeArrayFns$1, EMPTY_OBJ, Namespaces } from "@vue/shared";
 import { useRoute, isNavigationFailure, VaporRouterView, useRouter, createRouter, createWebHistory, createWebHashHistory } from "vue-router";
 import { initVueI18n, isI18nStr, LOCALE_EN, LOCALE_ES, LOCALE_FR, LOCALE_ZH_HANS, LOCALE_ZH_HANT } from "@dcloudio/uni-i18n";
 const realGlobal = getGlobal();
@@ -130,7 +130,7 @@ function isUniNativeElement(value, tag, marker) {
 const NativeUniElement = UniElement2;
 class UniViewElement extends NativeUniElement {
   static [Symbol.hasInstance](value) {
-    return this === UniViewElement && isUniNativeElement(value, "div", "uni-view") || nativeHasInstance.call(this, value);
+    return this === UniViewElement && (isUniNativeElement(value, "div", "uni-view") || isUniNativeElement(value, "input", "uni-view") && value.hasAttribute("uni-input")) || nativeHasInstance.call(this, value);
   }
 }
 class UniTextElement extends NativeUniElement {
@@ -176,6 +176,9 @@ function installWebVaporElements(realm) {
             case "iframe":
               marker = "uni-web-view";
               break;
+            case "input":
+              marker = "uni-input";
+              break;
           }
           if (marker && el.hasAttribute(marker))
             return true;
@@ -215,7 +218,8 @@ function installWebVaporElements(realm) {
     [hosts.HTMLSpanElement, "uni-text", "TEXT"],
     [hosts.HTMLImageElement, "uni-image", "IMAGE"],
     [hosts.HTMLCanvasElement, "uni-canvas", "CANVAS"],
-    [hosts.HTMLIFrameElement, "uni-web-view", "WEB-VIEW"]
+    [hosts.HTMLIFrameElement, "uni-web-view", "WEB-VIEW"],
+    [hosts.HTMLInputElement, "uni-input", "INPUT"]
   ]) {
     const prototype = Host.prototype;
     if (!("uniTagName" in prototype)) {
@@ -240,7 +244,8 @@ function installWebVaporElements(realm) {
 }
 class UniInputElement extends UniViewElement {
   static [Symbol.hasInstance](value) {
-    return this === UniInputElement && value instanceof UniViewElement && value.hasAttribute("uni-input") || Function.prototype[Symbol.hasInstance].call(this, value);
+    const el = value;
+    return this === UniInputElement && (el == null ? void 0 : el.nodeType) === 1 && el.hasAttribute("uni-input") && (el.localName === "input" || value instanceof UniViewElement) || Function.prototype[Symbol.hasInstance].call(this, value);
   }
   focus(options) {
     var _a;
@@ -263,7 +268,8 @@ const descriptors$1 = /* @__PURE__ */ (() => ({
 }))();
 function initInputElement(root) {
   initUniElement(root, uniTagName$b);
-  Object.defineProperties(root, descriptors$1);
+  if (root.localName !== "input")
+    Object.defineProperties(root, descriptors$1);
 }
 const isEnableLocale = /* @__PURE__ */ once(
   () => typeof __uniConfig !== "undefined" && __uniConfig.locales && !!Object.keys(__uniConfig.locales).length
@@ -2019,24 +2025,6 @@ function useKeyboard$1(props2, elRef, trigger) {
     (el) => el && initKeyboard(el)
   );
 }
-function useScopedAttrs() {
-  const state = reactive({
-    attrs: {}
-  });
-  onMounted(() => {
-    let instance = getCurrentInstance();
-    while (instance) {
-      const scopeId = instance.type.__scopeId;
-      if (scopeId) {
-        state.attrs[scopeId] = "";
-      }
-      instance = instance.proxy && instance.proxy.$mpType === "page" ? null : instance.parent;
-    }
-  });
-  return {
-    state
-  };
-}
 function useVaporFormField(props2, state) {
   const form = inject("UNI_FORM_CTX", null);
   if (!form)
@@ -2433,14 +2421,12 @@ function useField(props2, rootRef, emit2, beforeInput) {
   const { triggerInput } = useValueSync(props2, state, emit2, trigger);
   useAutoFocus(props2, fieldRef);
   useKeyboard$1(props2, fieldRef);
-  const { state: scopedAttrsState } = useScopedAttrs();
   useVaporFormField(props2, state);
   useEvent(fieldRef, state, props2, trigger, triggerInput, beforeInput);
   const fixDisabledColor = String(navigator.vendor).indexOf("Apple") === 0 && CSS.supports("image-orientation:from-image");
   return {
     fieldRef,
     state,
-    scopedAttrsState,
     fixDisabledColor,
     trigger
   };
@@ -2561,11 +2547,16 @@ function useInput(props2, { emit: emit2, expose }) {
   });
   let cache = useCache(props2, type);
   const rootRef = ref(null);
-  const { fieldRef, state, scopedAttrsState, fixDisabledColor, trigger } = useField(props2, rootRef, emit2, (event, state2) => {
-    {
-      return;
+  const { fieldRef, state, fixDisabledColor, trigger } = useField(
+    props2,
+    rootRef,
+    emit2,
+    (event, state2) => {
+      {
+        return;
+      }
     }
-  });
+  );
   watch(
     () => state.value,
     (value) => {
@@ -2624,7 +2615,6 @@ function useInput(props2, { emit: emit2, expose }) {
     rootRef,
     fieldRef,
     state,
-    scopedAttrsState,
     fixDisabledColor,
     type,
     autocomplete,
@@ -2762,97 +2752,236 @@ function setNodes(anchor, ...values) {
 function createNodes(...values) {
   return resolveValues(values);
 }
-const _t0$i = template("<input tabindex=-1 class=uni-input-input>");
-const _t1$9 = template("<input class=uni-input-input>");
-const _t2$6 = template("<form action novalidate class=uni-input-form> ");
-const _t3$6 = template("<div uni-input uni-view><div class=uni-input-wrapper><div> </div>", 1);
+const _t0$i = template("<input>", 1);
+const _t1$9 = template("<div> ", 1);
+const _t2$6 = template("<div><div class=uni-input-content>", 1);
+const vaporProps = /* @__PURE__ */ extend({}, props$9, {
+  placeholderClass: String,
+  placeholderStyle: String
+});
 const __syscom_0$2 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Input",
-  props: props$9,
-  emits: emits$2,
+  props: vaporProps,
+  externalClasses: ["placeholder-class"],
+  inheritAttrs: false,
+  // 原生 change 由 useField 拦截，避免在原生根节点上额外调用组件监听器。
+  emits: ["change", ...emits$2],
   rootElement: {
     name: "uni-input",
     class: UniInputElement
   },
   setup(props2, context) {
-    const { rootRef, fieldRef, state, scopedAttrsState, fixDisabledColor, type, autocomplete, inputmode, cache, step, onKeyUpEnter, onInput } = useInput(props2, context);
-    const renderInput = () => (() => {
-      const _setTemplateRef = createTemplateRefSetter();
-      const _n0 = createIf(() => props2.disabled && fixDisabledColor, () => {
-        const _n2 = _t0$i();
-        setBlockKey(_n2, "disabled-input");
-        on$1(
-          _n2,
-          // fix: 禁止 readonly 状态获取焦点
-          "focus",
-          (event) => event.target.blur()
-        );
-        renderEffect(() => {
-          setValue$1(_n2, state.value);
-          setProp(_n2, "readonly", !!props2.disabled);
-          setProp(_n2, "type", type.value);
-          setProp(_n2, "maxlength", state.maxlength);
-          setProp(_n2, "step", step.value);
-          setStyle(_n2, props2.cursorColor ? { caretColor: props2.cursorColor } : {});
-          setProp(_n2, "inputmode", inputmode.value);
-          _setTemplateRef(_n2, fieldRef);
+    const { rootRef, fieldRef, state, fixDisabledColor, type, autocomplete, inputmode, cache, step, onKeyUpEnter, onInput } = useInput(props2, context);
+    const shouldWrap = computed(() => !!(props2.placeholderClass || props2.placeholderStyle));
+    const wrapped = shallowRef(shouldWrap.value);
+    const showPlaceholder = computed(() => !!props2.placeholder && !state.value.length && cache.value !== "-" && !cache.value.includes("."));
+    const readonly = computed(() => !!props2.disabled && fixDisabledColor);
+    const isSearch = computed(() => props2.confirmType === "search");
+    const onFieldInput = withModifiers(onInput, ["stop"]);
+    if (fixDisabledColor) {
+      watch(readonly, (disabled) => {
+        var _a;
+        if (disabled)
+          (_a = fieldRef.value) == null ? void 0 : _a.blur();
+      }, { flush: "post" });
+    }
+    const nativeAttrs = computed(() => {
+      const attrs2 = extend({}, context.attrs);
+      const protectedAttrs = {
+        disabled: !!props2.disabled,
+        form: isSearch.value,
+        readonly: readonly.value,
+        tabindex: readonly.value
+      };
+      for (const [key, value] of Object.entries(attrs2)) {
+        const name = key.replace(/^[.^]/, "").toLowerCase();
+        if (!hasOwn(protectedAttrs, name))
+          continue;
+        delete attrs2[key];
+        if (!protectedAttrs[name] && !(name === "form" && key.startsWith("."))) {
+          attrs2[name] = value;
+        }
+      }
+      if (props2.cursorColor) {
+        const style = normalizeStyle([attrs2.style]);
+        delete style["caret-color"];
+        style.caretColor = props2.cursorColor;
+        attrs2.style = style;
+      }
+      return attrs2;
+    });
+    const serverValue = {};
+    function renderField() {
+      const field2 = (() => {
+        const _setTemplateRef = createTemplateRefSetter();
+        const _n0 = _t0$i();
+        on$1(_n0, "input", (event) => {
+          if (!readonly.value)
+            onFieldInput(event);
         });
-        return _n2;
-      }, () => {
-        const _n4 = _t1$9();
-        setBlockKey(_n4, "input");
-        on$1(_n4, "input", withModifiers(onInput, ["stop"]));
-        on$1(_n4, "keyup", onKeyUpEnter);
-        renderEffect(() => {
-          setValue$1(_n4, state.value);
-          setProp(_n4, "disabled", !!props2.disabled);
-          setProp(_n4, "type", type.value);
-          setProp(_n4, "maxlength", state.maxlength);
-          setProp(_n4, "step", step.value);
-          setProp(_n4, "enterkeyhint", props2.confirmType);
-          setProp(_n4, "pattern", props2.type === "number" ? "[0-9]*" : void 0);
-          setStyle(_n4, props2.cursorColor ? { caretColor: props2.cursorColor } : {});
-          setProp(_n4, "autocomplete", autocomplete.value);
-          setProp(_n4, "inputmode", inputmode.value);
-          _setTemplateRef(_n4, fieldRef);
+        on$1(_n0, "focus", (event) => {
+          if (readonly.value)
+            event.target.blur();
         });
-        return _n4;
-      }, 261);
-      return _n0;
-    })();
-    const root = (() => {
-      const _setTemplateRef = createTemplateRefSetter();
-      const _n7 = _t3$6();
-      const _n6 = child(_n7);
-      const _n0 = child(_n6);
-      applyVShow(_n0, () => !(state.value.length || cache.value === "-" || cache.value.includes(".")));
-      const _x0 = txt(_n0);
-      setNodes(_x0, () => props2.placeholder);
-      renderEffect(() => {
-        setAttr(_n7, "uni-disabled", props2.disabled ? "" : void 0);
-        setDynamicProps(_n0, [scopedAttrsState.attrs, {
-          style: props2.placeholderStyle,
-          class: ["uni-input-placeholder", props2.placeholderClass]
-        }]);
+        on$1(_n0, "keyup", (event) => {
+          if (readonly.value)
+            return;
+          if (!wrapped.value && event.key === "Enter") {
+            event.stopImmediatePropagation();
+          }
+          onKeyUpEnter(event);
+        });
+        renderEffect(() => {
+          setDynamicProps(_n0, [
+            {
+              "uni-input": wrapped.value ? void 0 : "",
+              "uni-view": wrapped.value ? void 0 : "",
+              "uni-disabled": !wrapped.value && props2.disabled ? "" : void 0
+            },
+            serverValue,
+            {
+              class: "uni-input-input",
+              style: wrapped.value && props2.cursorColor ? { caretColor: props2.cursorColor } : void 0,
+              placeholder: wrapped.value ? void 0 : props2.placeholder,
+              form: isSearch.value ? "" : void 0,
+              disabled: !!props2.disabled && !readonly.value,
+              readonly: readonly.value,
+              tabindex: readonly.value ? -1 : void 0,
+              type: type.value,
+              maxlength: state.maxlength,
+              step: step.value,
+              enterkeyhint: readonly.value ? void 0 : props2.confirmType,
+              pattern: !readonly.value && props2.type === "number" ? "[0-9]*" : void 0,
+              autocomplete: readonly.value ? void 0 : autocomplete.value,
+              inputmode: inputmode.value
+            },
+            wrapped.value ? {} : nativeAttrs.value
+          ]);
+          _setTemplateRef(_n0, fieldRef);
+        });
+        return _n0;
+      })();
+      {
+        renderEffect(() => {
+          void type.value;
+          setValue$1(field2, state.value);
+        });
+      }
+      return field2;
+    }
+    function renderPlaceholder() {
+      return (() => {
+        const _n0 = _t1$9();
+        const _x0 = txt(_n0);
+        setNodes(_x0, () => props2.placeholder);
+        renderEffect(() => {
+          setStyle(_n0, props2.placeholderStyle);
+          setClass(_n0, ["uni-input-placeholder", props2.placeholderClass]);
+        });
+        return _n0;
+      })();
+    }
+    function renderWrapper() {
+      return (() => {
+        const _n0 = _t2$6();
+        renderEffect(() => setDynamicProps(_n0, [{
+          "uni-input": "",
+          "uni-view": "",
+          "uni-disabled": props2.disabled ? "" : void 0
+        }, context.attrs]));
+        return _n0;
+      })();
+    }
+    let wrapperScope;
+    function createWrapper() {
+      wrapperScope = effectScope();
+      return wrapperScope.run(() => {
+        const root = renderWrapper();
+        initInputElement(root);
+        return root;
       });
-      setInsertionState(_n6, 1);
-      createIf(() => props2.confirmType === "search", () => {
-        const _n3 = _t2$6();
-        on$1(_n3, "submit", (event) => event.preventDefault());
-        const _x3 = txt(_n3);
-        setNodes(_x3, () => renderInput());
-        return _n3;
-      }, () => {
-        const _n5 = createNodes(() => renderInput());
-        return _n5;
-      }, 265);
-      renderEffect(() => _setTemplateRef(_n7, rootRef));
-      return _n7;
-    })();
-    initInputElement(root);
-    return root;
+    }
+    function mountPlaceholder(content) {
+      wrapperScope.run(() => {
+        setInsertionState(content, 1);
+        createIf(() => showPlaceholder.value, renderPlaceholder);
+      });
+    }
+    const initialWrapper = wrapped.value ? createWrapper() : void 0;
+    const initialContent = initialWrapper == null ? void 0 : initialWrapper.firstElementChild;
+    if (initialContent)
+      setInsertionState(initialContent);
+    const field = renderField();
+    if (initialContent) {
+      insert(field, initialContent);
+      mountPlaceholder(initialContent);
+    }
+    let fieldInitialized = !initialWrapper;
+    if (fieldInitialized)
+      initInputElement(field);
+    const block2 = new VaporFragment(initialWrapper || field);
+    const supportsMoveBefore = typeof field.moveBefore === "function";
+    rootRef.value = block2.nodes;
+    renderEffect(() => {
+      const enabled2 = shouldWrap.value;
+      const root = block2.nodes;
+      if (enabled2 === (root !== field))
+        return;
+      if (!supportsMoveBefore && state.composing)
+        return;
+      wrapped.value = enabled2;
+      const parent = root.parentNode;
+      if (enabled2) {
+        const wrapper = createWrapper();
+        const content = wrapper.firstElementChild;
+        parent == null ? void 0 : parent.insertBefore(wrapper, field);
+        moveRootScopeIds(field, wrapper);
+        rootRef.value = block2.nodes = wrapper;
+        moveField(field, content);
+        mountPlaceholder(content);
+      } else {
+        if (!fieldInitialized) {
+          initInputElement(field);
+          fieldInitialized = true;
+        }
+        moveRootScopeIds(root, field);
+        rootRef.value = block2.nodes = field;
+        if (parent)
+          moveField(field, parent, root);
+        else
+          field.remove();
+        wrapperScope.stop();
+        wrapperScope = void 0;
+        root.remove();
+      }
+    });
+    return block2;
   }
 });
+function moveRootScopeIds(from, to) {
+  for (const name of from.getAttributeNames()) {
+    if (name.startsWith("data-v-")) {
+      to.setAttribute(name, "");
+      from.removeAttribute(name);
+    }
+  }
+}
+function moveField(field, parent, before = null) {
+  const moveBefore = parent.moveBefore;
+  if (moveBefore && field.isConnected && parent.isConnected) {
+    moveBefore.call(parent, field, before);
+    return;
+  }
+  const focused = field.ownerDocument.activeElement === field;
+  const { selectionStart, selectionEnd, selectionDirection } = field;
+  parent.insertBefore(field, before);
+  if (focused && field.ownerDocument.activeElement !== field) {
+    field.focus({ preventScroll: true });
+    if (selectionStart !== null && selectionEnd !== null) {
+      field.setSelectionRange(selectionStart, selectionEnd, selectionDirection ?? void 0);
+    }
+  }
+}
 const resizeSensorProps = {
   initial: {
     type: Boolean,
@@ -2957,6 +3086,24 @@ function initTextareaElement(root, state) {
     set: setValue
   });
 }
+function useScopedAttrs() {
+  const state = reactive({
+    attrs: {}
+  });
+  onMounted(() => {
+    let instance = getCurrentInstance();
+    while (instance) {
+      const scopeId = instance.type.__scopeId;
+      if (scopeId) {
+        state.attrs[scopeId] = "";
+      }
+      instance = instance.proxy && instance.proxy.$mpType === "page" ? null : instance.parent;
+    }
+  });
+  return {
+    state
+  };
+}
 const props$8 = /* @__PURE__ */ extend({}, props$a, {
   placeholderClass: {
     type: String,
@@ -2984,7 +3131,12 @@ const emits$1 = ["confirm", "change", "linechange", ...emit];
 function useTextarea(props2, { emit: emit2, expose }) {
   const rootRef = ref(null);
   const wrapperRef = ref(null);
-  const { fieldRef, state, scopedAttrsState, fixDisabledColor, trigger } = useField(props2, rootRef, emit2);
+  const { fieldRef, state, fixDisabledColor, trigger } = useField(
+    props2,
+    rootRef,
+    emit2
+  );
+  const { state: scopedAttrsState } = useScopedAttrs();
   const valueCompute = computed(() => state.value.split(LINEFEED));
   const isDone = computed(() => ConfirmTypes.includes(props2.confirmType));
   const heightRef = ref(0);

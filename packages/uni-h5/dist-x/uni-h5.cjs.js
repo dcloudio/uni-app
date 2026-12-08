@@ -4347,6 +4347,14 @@ function useImageSize(rootRef, props2, state) {
     resetSize
   };
 }
+function useScopedAttrs() {
+  const state = vue.reactive({
+    attrs: {}
+  });
+  return {
+    state
+  };
+}
 function throttle(fn, wait) {
   let last = 0;
   let timeout;
@@ -4381,14 +4389,6 @@ function useUserAction() {
      * 是否用户激活
      */
     userAction: false
-  });
-  return {
-    state
-  };
-}
-function useScopedAttrs() {
-  const state = vue.reactive({
-    attrs: {}
   });
   return {
     state
@@ -4785,14 +4785,12 @@ function useField(props2, rootRef, emit2, beforeInput) {
   const { triggerInput } = useValueSync(props2, state, emit2, trigger);
   useAutoFocus(props2, fieldRef);
   useKeyboard$1(props2, fieldRef);
-  const { state: scopedAttrsState } = useScopedAttrs();
   useFormField("name", state);
   useEvent(fieldRef, state, props2, trigger, triggerInput, beforeInput);
   const fixDisabledColor = false;
   return {
     fieldRef,
     state,
-    scopedAttrsState,
     fixDisabledColor,
     trigger
   };
@@ -4899,11 +4897,16 @@ function useInput(props2, { emit: emit2, expose }) {
   });
   let cache = useCache(props2, type);
   const rootRef = vue.ref(null);
-  const { fieldRef, state, scopedAttrsState, fixDisabledColor, trigger } = useField(props2, rootRef, emit2, (event, state2) => {
-    {
-      return;
+  const { fieldRef, state, fixDisabledColor, trigger } = useField(
+    props2,
+    rootRef,
+    emit2,
+    (event, state2) => {
+      {
+        return;
+      }
     }
-  });
+  );
   vue.watch(
     () => state.value,
     (value) => {
@@ -4962,7 +4965,6 @@ function useInput(props2, { emit: emit2, expose }) {
     rootRef,
     fieldRef,
     state,
-    scopedAttrsState,
     fixDisabledColor,
     type,
     autocomplete,
@@ -4982,7 +4984,6 @@ const Input = /* @__PURE__ */ defineBuiltInComponent({
       rootRef,
       fieldRef,
       state,
-      scopedAttrsState,
       fixDisabledColor,
       type,
       autocomplete,
@@ -4992,6 +4993,9 @@ const Input = /* @__PURE__ */ defineBuiltInComponent({
       onKeyUpEnter,
       onInput
     } = useInput(props2, context);
+    const {
+      state: scopedAttrsState
+    } = useScopedAttrs();
     return () => {
       let inputNode = props2.disabled && fixDisabledColor ? vue.createVNode("input", {
         "key": "disabled-input",
@@ -9005,7 +9009,12 @@ const emits = ["confirm", "change", "linechange", ...emit];
 function useTextarea(props2, { emit: emit2, expose }) {
   const rootRef = vue.ref(null);
   const wrapperRef = vue.ref(null);
-  const { fieldRef, state, scopedAttrsState, fixDisabledColor, trigger } = useField(props2, rootRef, emit2);
+  const { fieldRef, state, fixDisabledColor, trigger } = useField(
+    props2,
+    rootRef,
+    emit2
+  );
+  const { state: scopedAttrsState } = useScopedAttrs();
   const valueCompute = vue.computed(() => state.value.split(uniShared.LINEFEED));
   const isDone = vue.computed(() => ConfirmTypes.includes(props2.confirmType));
   const heightRef = vue.ref(0);

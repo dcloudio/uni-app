@@ -12618,6 +12618,24 @@ function useImageSize(rootRef, props2, state2) {
     resetSize
   };
 }
+function useScopedAttrs() {
+  const state2 = reactive({
+    attrs: {}
+  });
+  onMounted(() => {
+    let instance2 = getCurrentInstance();
+    while (instance2) {
+      const scopeId = instance2.type.__scopeId;
+      if (scopeId) {
+        state2.attrs[scopeId] = "";
+      }
+      instance2 = instance2.proxy && instance2.proxy.$mpType === "page" ? null : instance2.parent;
+    }
+  });
+  return {
+    state: state2
+  };
+}
 function throttle(fn, wait) {
   let last = 0;
   let timeout;
@@ -12696,24 +12714,6 @@ function useUserAction() {
   });
   onBeforeUnmount(() => {
     removeInteractListener(state2);
-  });
-  return {
-    state: state2
-  };
-}
-function useScopedAttrs() {
-  const state2 = reactive({
-    attrs: {}
-  });
-  onMounted(() => {
-    let instance2 = getCurrentInstance();
-    while (instance2) {
-      const scopeId = instance2.type.__scopeId;
-      if (scopeId) {
-        state2.attrs[scopeId] = "";
-      }
-      instance2 = instance2.proxy && instance2.proxy.$mpType === "page" ? null : instance2.parent;
-    }
   });
   return {
     state: state2
@@ -13123,14 +13123,12 @@ function useField(props2, rootRef, emit2, beforeInput) {
   const { triggerInput } = useValueSync(props2, state2, emit2, trigger);
   useAutoFocus(props2, fieldRef);
   useKeyboard$1(props2, fieldRef);
-  const { state: scopedAttrsState } = useScopedAttrs();
   useFormField("name", state2);
   useEvent(fieldRef, state2, props2, trigger, triggerInput, beforeInput);
   const fixDisabledColor = String(navigator.vendor).indexOf("Apple") === 0 && CSS.supports("image-orientation:from-image");
   return {
     fieldRef,
     state: state2,
-    scopedAttrsState,
     fixDisabledColor,
     trigger
   };
@@ -13251,11 +13249,16 @@ function useInput(props2, { emit: emit2, expose }) {
   });
   let cache = useCache(props2, type);
   const rootRef = ref(null);
-  const { fieldRef, state: state2, scopedAttrsState, fixDisabledColor, trigger } = useField(props2, rootRef, emit2, (event, state22) => {
-    {
-      return;
+  const { fieldRef, state: state2, fixDisabledColor, trigger } = useField(
+    props2,
+    rootRef,
+    emit2,
+    (event, state22) => {
+      {
+        return;
+      }
     }
-  });
+  );
   watch(
     () => state2.value,
     (value) => {
@@ -13314,7 +13317,6 @@ function useInput(props2, { emit: emit2, expose }) {
     rootRef,
     fieldRef,
     state: state2,
-    scopedAttrsState,
     fixDisabledColor,
     type,
     autocomplete,
@@ -13344,7 +13346,6 @@ const __syscom_3$2 = /* @__PURE__ */ defineBuiltInComponent({
       rootRef,
       fieldRef,
       state: state2,
-      scopedAttrsState,
       fixDisabledColor,
       type,
       autocomplete,
@@ -13354,6 +13355,9 @@ const __syscom_3$2 = /* @__PURE__ */ defineBuiltInComponent({
       onKeyUpEnter,
       onInput
     } = useInput(props2, context);
+    const {
+      state: scopedAttrsState
+    } = useScopedAttrs();
     onMounted(() => {
       const rootElement = rootRef.value;
       Object.defineProperty(rootElement, "value", {
@@ -19289,7 +19293,12 @@ const emits = ["confirm", "change", "linechange", ...emit];
 function useTextarea(props2, { emit: emit2, expose }) {
   const rootRef = ref(null);
   const wrapperRef = ref(null);
-  const { fieldRef, state: state2, scopedAttrsState, fixDisabledColor, trigger } = useField(props2, rootRef, emit2);
+  const { fieldRef, state: state2, fixDisabledColor, trigger } = useField(
+    props2,
+    rootRef,
+    emit2
+  );
+  const { state: scopedAttrsState } = useScopedAttrs();
   const valueCompute = computed(() => state2.value.split(LINEFEED));
   const isDone = computed(() => ConfirmTypes.includes(props2.confirmType));
   const heightRef = ref(0);

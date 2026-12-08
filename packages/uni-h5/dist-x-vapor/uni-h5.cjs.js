@@ -135,7 +135,7 @@ function isUniNativeElement(value, tag, marker) {
 const NativeUniElement = UniElement2;
 class UniViewElement extends NativeUniElement {
   static [Symbol.hasInstance](value) {
-    return this === UniViewElement && isUniNativeElement(value, "div", "uni-view") || nativeHasInstance.call(this, value);
+    return this === UniViewElement && (isUniNativeElement(value, "div", "uni-view") || isUniNativeElement(value, "input", "uni-view") && value.hasAttribute("uni-input")) || nativeHasInstance.call(this, value);
   }
 }
 class UniTextElement extends NativeUniElement {
@@ -155,7 +155,8 @@ class UniImageElement extends NativeUniElement {
 }
 class UniInputElement extends UniViewElement {
   static [Symbol.hasInstance](value) {
-    return this === UniInputElement && value instanceof UniViewElement && value.hasAttribute("uni-input") || Function.prototype[Symbol.hasInstance].call(this, value);
+    const el = value;
+    return this === UniInputElement && (el == null ? void 0 : el.nodeType) === 1 && el.hasAttribute("uni-input") && (el.localName === "input" || value instanceof UniViewElement) || Function.prototype[Symbol.hasInstance].call(this, value);
   }
   focus(options) {
     var _a;
@@ -170,15 +171,6 @@ class UniInputElement extends UniViewElement {
   static get __uniElement() {
     return {};
   }
-}
-const uniTagName$a = { value: "INPUT" };
-const descriptors$1 = /* @__PURE__ */ (() => ({
-  focus: Object.getOwnPropertyDescriptor(UniInputElement.prototype, "focus"),
-  value: Object.getOwnPropertyDescriptor(UniInputElement.prototype, "value")
-}))();
-function initInputElement(root) {
-  Vue.initUniElement(root, uniTagName$a);
-  Object.defineProperties(root, descriptors$1);
 }
 const isEnableLocale = /* @__PURE__ */ uniShared.once(
   () => typeof __uniConfig !== "undefined" && __uniConfig.locales && !!Object.keys(__uniConfig.locales).length
@@ -1045,14 +1037,6 @@ function useKeyboard(props2, elRef, trigger) {
     (el) => el && initKeyboard(el)
   );
 }
-function useScopedAttrs() {
-  const state = Vue.reactive({
-    attrs: {}
-  });
-  return {
-    state
-  };
-}
 function useVaporFormField(props2, state) {
   const form = Vue.inject("UNI_FORM_CTX", null);
   if (!form)
@@ -1436,14 +1420,12 @@ function useField(props2, rootRef, emit2, beforeInput) {
   const { triggerInput } = useValueSync(props2, state, emit2, trigger);
   useAutoFocus(props2, fieldRef);
   useKeyboard(props2, fieldRef);
-  const { state: scopedAttrsState } = useScopedAttrs();
   useVaporFormField(props2, state);
   useEvent(fieldRef, state, props2, trigger, triggerInput, beforeInput);
   const fixDisabledColor = false;
   return {
     fieldRef,
     state,
-    scopedAttrsState,
     fixDisabledColor,
     trigger
   };
@@ -1550,11 +1532,16 @@ function useInput(props2, { emit: emit2, expose }) {
   });
   let cache = useCache(props2, type);
   const rootRef = Vue.ref(null);
-  const { fieldRef, state, scopedAttrsState, fixDisabledColor, trigger } = useField(props2, rootRef, emit2, (event, state2) => {
-    {
-      return;
+  const { fieldRef, state, fixDisabledColor, trigger } = useField(
+    props2,
+    rootRef,
+    emit2,
+    (event, state2) => {
+      {
+        return;
+      }
     }
-  });
+  );
   Vue.watch(
     () => state.value,
     (value) => {
@@ -1613,7 +1600,6 @@ function useInput(props2, { emit: emit2, expose }) {
     rootRef,
     fieldRef,
     state,
-    scopedAttrsState,
     fixDisabledColor,
     type,
     autocomplete,
@@ -1751,95 +1737,145 @@ function setNodes(anchor, ...values) {
 function createNodes(...values) {
   return resolveValues(values);
 }
-const _t0$g = Vue.template("<input tabindex=-1 class=uni-input-input>");
-const _t1$7 = Vue.template("<input class=uni-input-input>");
-const _t2$5 = Vue.template("<form action novalidate class=uni-input-form> ");
-const _t3$5 = Vue.template("<div uni-input uni-view><div class=uni-input-wrapper><div> </div>", 1);
+const _t0$g = Vue.template("<input>", 1);
+const _t1$7 = Vue.template("<div> ", 1);
+const _t2$5 = Vue.template("<div><div class=uni-input-content> ", 1);
+const vaporProps = /* @__PURE__ */ shared.extend({}, props$8, {
+  placeholderClass: String,
+  placeholderStyle: String
+});
 const Input = /* @__PURE__ */ defineBuiltInComponent({
   name: "Input",
-  props: props$8,
-  emits: emits$2,
+  props: vaporProps,
+  externalClasses: ["placeholder-class"],
+  inheritAttrs: false,
+  // 原生 change 由 useField 拦截，避免在原生根节点上额外调用组件监听器。
+  emits: ["change", ...emits$2],
   rootElement: {
     name: "uni-input",
     class: UniInputElement
   },
   setup(props2, context) {
-    const { rootRef, fieldRef, state, scopedAttrsState, fixDisabledColor, type, autocomplete, inputmode, cache, step, onKeyUpEnter, onInput } = useInput(props2, context);
-    const renderInput = () => (() => {
-      const _setTemplateRef = Vue.createTemplateRefSetter();
-      const _n0 = Vue.createIf(() => props2.disabled && fixDisabledColor, () => {
-        const _n2 = _t0$g();
-        Vue.setBlockKey(_n2, "disabled-input");
-        Vue.on(
-          _n2,
-          // fix: 禁止 readonly 状态获取焦点
-          "focus",
-          (event) => event.target.blur()
-        );
-        Vue.renderEffect(() => {
-          Vue.setValue(_n2, state.value);
-          Vue.setProp(_n2, "readonly", !!props2.disabled);
-          Vue.setProp(_n2, "type", type.value);
-          Vue.setProp(_n2, "maxlength", state.maxlength);
-          Vue.setProp(_n2, "step", step.value);
-          Vue.setStyle(_n2, props2.cursorColor ? { caretColor: props2.cursorColor } : {});
-          Vue.setProp(_n2, "inputmode", inputmode.value);
-          _setTemplateRef(_n2, fieldRef);
+    const { rootRef, fieldRef, state, fixDisabledColor, type, autocomplete, inputmode, cache, step, onKeyUpEnter, onInput } = useInput(props2, context);
+    const shouldWrap = Vue.computed(() => !!(props2.placeholderClass || props2.placeholderStyle));
+    const wrapped = Vue.shallowRef(shouldWrap.value);
+    const showPlaceholder = Vue.computed(() => !!props2.placeholder && !state.value.length && cache.value !== "-" && !cache.value.includes("."));
+    const readonly = Vue.computed(() => !!props2.disabled && fixDisabledColor);
+    const isSearch = Vue.computed(() => props2.confirmType === "search");
+    const onFieldInput = Vue.withModifiers(onInput, ["stop"]);
+    if (fixDisabledColor) {
+      Vue.watch(readonly, (disabled) => {
+        var _a;
+        if (disabled)
+          (_a = fieldRef.value) == null ? void 0 : _a.blur();
+      }, { flush: "post" });
+    }
+    const nativeAttrs = Vue.computed(() => {
+      const attrs2 = shared.extend({}, context.attrs);
+      const protectedAttrs = {
+        disabled: !!props2.disabled,
+        form: isSearch.value,
+        readonly: readonly.value,
+        tabindex: readonly.value
+      };
+      for (const [key, value] of Object.entries(attrs2)) {
+        const name = key.replace(/^[.^]/, "").toLowerCase();
+        if (!shared.hasOwn(protectedAttrs, name))
+          continue;
+        delete attrs2[key];
+        if (!protectedAttrs[name] && !(name === "form" && key.startsWith("."))) {
+          attrs2[name] = value;
+        }
+      }
+      if (props2.cursorColor) {
+        const style = shared.normalizeStyle([attrs2.style]);
+        delete style["caret-color"];
+        style.caretColor = props2.cursorColor;
+        attrs2.style = style;
+      }
+      return attrs2;
+    });
+    const serverValue = { value: state.value };
+    function renderField() {
+      const field = (() => {
+        const _setTemplateRef = Vue.createTemplateRefSetter();
+        const _n0 = _t0$g();
+        Vue.on(_n0, "input", (event) => {
+          if (!readonly.value)
+            onFieldInput(event);
         });
-        return _n2;
-      }, () => {
-        const _n4 = _t1$7();
-        Vue.setBlockKey(_n4, "input");
-        Vue.on(_n4, "input", Vue.withModifiers(onInput, ["stop"]));
-        Vue.on(_n4, "keyup", onKeyUpEnter);
-        Vue.renderEffect(() => {
-          Vue.setValue(_n4, state.value);
-          Vue.setProp(_n4, "disabled", !!props2.disabled);
-          Vue.setProp(_n4, "type", type.value);
-          Vue.setProp(_n4, "maxlength", state.maxlength);
-          Vue.setProp(_n4, "step", step.value);
-          Vue.setProp(_n4, "enterkeyhint", props2.confirmType);
-          Vue.setProp(_n4, "pattern", props2.type === "number" ? "[0-9]*" : void 0);
-          Vue.setStyle(_n4, props2.cursorColor ? { caretColor: props2.cursorColor } : {});
-          Vue.setProp(_n4, "autocomplete", autocomplete.value);
-          Vue.setProp(_n4, "inputmode", inputmode.value);
-          _setTemplateRef(_n4, fieldRef);
+        Vue.on(_n0, "focus", (event) => {
+          if (readonly.value)
+            event.target.blur();
         });
-        return _n4;
-      }, 261);
-      return _n0;
-    })();
-    const root = (() => {
-      const _setTemplateRef = Vue.createTemplateRefSetter();
-      const _n7 = _t3$5();
-      const _n6 = Vue.child(_n7);
-      const _n0 = Vue.child(_n6);
-      Vue.applyVShow(_n0, () => !(state.value.length || cache.value === "-" || cache.value.includes(".")));
-      const _x0 = Vue.txt(_n0);
-      setNodes(_x0, () => props2.placeholder);
-      Vue.renderEffect(() => {
-        Vue.setAttr(_n7, "uni-disabled", props2.disabled ? "" : void 0);
-        Vue.setDynamicProps(_n0, [scopedAttrsState.attrs, {
-          style: props2.placeholderStyle,
-          class: ["uni-input-placeholder", props2.placeholderClass]
-        }]);
-      });
-      Vue.setInsertionState(_n6, 1);
-      Vue.createIf(() => props2.confirmType === "search", () => {
-        const _n3 = _t2$5();
-        Vue.on(_n3, "submit", (event) => event.preventDefault());
-        const _x3 = Vue.txt(_n3);
-        setNodes(_x3, () => renderInput());
-        return _n3;
-      }, () => {
-        const _n5 = createNodes(() => renderInput());
-        return _n5;
-      }, 265);
-      Vue.renderEffect(() => _setTemplateRef(_n7, rootRef));
-      return _n7;
-    })();
-    initInputElement(root);
-    return root;
+        Vue.on(_n0, "keyup", (event) => {
+          if (readonly.value)
+            return;
+          if (!wrapped.value && event.key === "Enter") {
+            event.stopImmediatePropagation();
+          }
+          onKeyUpEnter(event);
+        });
+        Vue.renderEffect(() => {
+          Vue.setDynamicProps(_n0, [
+            {
+              "uni-input": wrapped.value ? void 0 : "",
+              "uni-view": wrapped.value ? void 0 : "",
+              "uni-disabled": !wrapped.value && props2.disabled ? "" : void 0
+            },
+            serverValue,
+            {
+              class: "uni-input-input",
+              style: wrapped.value && props2.cursorColor ? { caretColor: props2.cursorColor } : void 0,
+              placeholder: wrapped.value ? void 0 : props2.placeholder,
+              form: isSearch.value ? "" : void 0,
+              disabled: !!props2.disabled && !readonly.value,
+              readonly: readonly.value,
+              tabindex: readonly.value ? -1 : void 0,
+              type: type.value,
+              maxlength: state.maxlength,
+              step: step.value,
+              enterkeyhint: readonly.value ? void 0 : props2.confirmType,
+              pattern: !readonly.value && props2.type === "number" ? "[0-9]*" : void 0,
+              autocomplete: readonly.value ? void 0 : autocomplete.value,
+              inputmode: inputmode.value
+            },
+            wrapped.value ? {} : nativeAttrs.value
+          ]);
+          _setTemplateRef(_n0, fieldRef);
+        });
+        return _n0;
+      })();
+      return field;
+    }
+    function renderPlaceholder() {
+      return (() => {
+        const _n0 = _t1$7();
+        const _x0 = Vue.txt(_n0);
+        setNodes(_x0, () => props2.placeholder);
+        Vue.renderEffect(() => {
+          Vue.setStyle(_n0, props2.placeholderStyle);
+          Vue.setClass(_n0, ["uni-input-placeholder", props2.placeholderClass]);
+        });
+        return _n0;
+      })();
+    }
+    function renderWrapper() {
+      const placeholder = showPlaceholder.value ? renderPlaceholder() : null;
+      return (() => {
+        const _n1 = _t2$5();
+        const _n0 = Vue.child(_n1);
+        const _x0 = Vue.txt(_n0);
+        setNodes(_x0, () => renderField(), () => placeholder);
+        Vue.renderEffect(() => Vue.setDynamicProps(_n1, [{
+          "uni-input": "",
+          "uni-view": "",
+          "uni-disabled": props2.disabled ? "" : void 0
+        }, context.attrs]));
+        return _n1;
+      })();
+    }
+    return wrapped.value ? renderWrapper() : renderField();
   }
 });
 const resizeSensorProps = {
@@ -1929,6 +1965,14 @@ function initTextareaElement(root, state) {
     set: setValue
   });
 }
+function useScopedAttrs() {
+  const state = Vue.reactive({
+    attrs: {}
+  });
+  return {
+    state
+  };
+}
 const props$7 = /* @__PURE__ */ shared.extend({}, props$9, {
   placeholderClass: {
     type: String,
@@ -1951,7 +1995,12 @@ const emits$1 = ["confirm", "change", "linechange", ...emit];
 function useTextarea(props2, { emit: emit2, expose }) {
   const rootRef = Vue.ref(null);
   const wrapperRef = Vue.ref(null);
-  const { fieldRef, state, scopedAttrsState, fixDisabledColor, trigger } = useField(props2, rootRef, emit2);
+  const { fieldRef, state, fixDisabledColor, trigger } = useField(
+    props2,
+    rootRef,
+    emit2
+  );
+  const { state: scopedAttrsState } = useScopedAttrs();
   const valueCompute = Vue.computed(() => state.value.split(uniShared.LINEFEED));
   const isDone = Vue.computed(() => ConfirmTypes.includes(props2.confirmType));
   const heightRef = Vue.ref(0);

@@ -16053,6 +16053,24 @@
       resetSize
     };
   }
+  function useScopedAttrs() {
+    var state = reactive({
+      attrs: {}
+    });
+    onMounted(() => {
+      var instance = getCurrentInstance();
+      while (instance) {
+        var scopeId = instance.type.__scopeId;
+        if (scopeId) {
+          state.attrs[scopeId] = "";
+        }
+        instance = instance.proxy && instance.proxy.$mpType === "page" ? null : instance.parent;
+      }
+    });
+    return {
+      state
+    };
+  }
   function throttle(fn, wait) {
     var last = 0;
     var timeout;
@@ -16126,24 +16144,6 @@
     });
     onBeforeUnmount(() => {
       removeInteractListener(state);
-    });
-    return {
-      state
-    };
-  }
-  function useScopedAttrs() {
-    var state = reactive({
-      attrs: {}
-    });
-    onMounted(() => {
-      var instance = getCurrentInstance();
-      while (instance) {
-        var scopeId = instance.type.__scopeId;
-        if (scopeId) {
-          state.attrs[scopeId] = "";
-        }
-        instance = instance.proxy && instance.proxy.$mpType === "page" ? null : instance.parent;
-      }
     });
     return {
       state
@@ -16535,16 +16535,12 @@
     } = useValueSync(props2, state, emit2, trigger2, fieldRef);
     useAutoFocus(props2, fieldRef);
     useKeyboard(props2, fieldRef, trigger2);
-    var {
-      state: scopedAttrsState
-    } = useScopedAttrs();
     useFormField("name", state);
     useEvent(fieldRef, state, props2, trigger2, triggerInput, beforeInput);
     var fixDisabledColor = String(navigator.vendor).indexOf("Apple") === 0 && CSS.supports("image-orientation:from-image");
     return {
       fieldRef,
       state,
-      scopedAttrsState,
       fixDisabledColor,
       trigger: trigger2
     };
@@ -16671,7 +16667,6 @@
     var {
       fieldRef,
       state,
-      scopedAttrsState,
       fixDisabledColor,
       trigger: trigger2
     } = useField(props2, rootRef, emit2, (event, state2) => {
@@ -16758,7 +16753,6 @@
       rootRef,
       fieldRef,
       state,
-      scopedAttrsState,
       fixDisabledColor,
       type,
       autocomplete,
@@ -16778,7 +16772,6 @@
         rootRef,
         fieldRef,
         state,
-        scopedAttrsState,
         fixDisabledColor,
         type,
         autocomplete,
@@ -16788,6 +16781,9 @@
         onKeyUpEnter,
         onInput
       } = useInput(props2, context);
+      var {
+        state: scopedAttrsState
+      } = useScopedAttrs();
       return () => {
         var inputNode = props2.disabled && fixDisabledColor ? createVNode("input", {
           "key": "disabled-input",
@@ -22420,10 +22416,12 @@
     var {
       fieldRef,
       state,
-      scopedAttrsState,
       fixDisabledColor,
       trigger: trigger2
     } = useField(props2, rootRef, emit2);
+    var {
+      state: scopedAttrsState
+    } = useScopedAttrs();
     var valueCompute = computed(() => state.value.split(LINEFEED));
     var isDone = computed(() => ConfirmTypes.includes(props2.confirmType));
     var heightRef = ref(0);
