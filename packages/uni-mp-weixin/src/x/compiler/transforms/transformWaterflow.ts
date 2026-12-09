@@ -1,6 +1,7 @@
 import {
   createAttributeNode,
   isElementNode,
+  renameMPElement,
   renameProp,
 } from '@dcloudio/uni-cli-shared'
 import {
@@ -38,7 +39,7 @@ function transformChild(node: TemplateChildNode) {
   if (node.tag === 'waterflow') {
     transformWaterflowElement(node)
   } else if (node.tag === 'flow-item') {
-    node.tag = 'view'
+    renameMPElement(node, 'view')
     node.tagType = ElementTypes.ELEMENT
   }
   node.children.forEach(transformChild)
@@ -84,7 +85,7 @@ function transformWaterflowElement(node: ElementNode) {
   } else {
     node.children.splice(index, 1, gridView)
   }
-  node.tag = 'scroll-view'
+  renameMPElement(node, 'scroll-view')
   node.tagType = ElementTypes.ELEMENT
   node.isSelfClosing = false
   node.props.push(createAttributeNode('type', 'custom'))

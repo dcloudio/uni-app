@@ -7,6 +7,7 @@ import {
   findProp,
 } from '@vue/compiler-core'
 import {
+  type MPElementNode,
   createAttributeNode,
   createBindDirectiveNode,
   isAttributeNode,
@@ -50,7 +51,7 @@ import {
 import { parseExpr } from '../ast'
 import { genBabelExpr } from '../codegen'
 
-export function rewriteId(node: ElementNode, context: TransformContext) {
+export function rewriteId(node: MPElementNode, context: TransformContext) {
   const isUniElement = !isUserComponent(node, context)
   const origTagName = node.tag
   const isBuiltInComponent =
@@ -144,6 +145,7 @@ export function rewriteId(node: ElementNode, context: TransformContext) {
   let idOptions:
     | {
         name: string
+        uniTagName?: string
         type?: SetUniElementIdTagType
       }
     | string = origTagName
@@ -154,6 +156,11 @@ export function rewriteId(node: ElementNode, context: TransformContext) {
         ? SetUniElementIdTagType.BuiltInComponent
         : SetUniElementIdTagType.BuiltInRootElement,
     }
+  }
+
+  if (node.uniTagName) {
+    if (isString(idOptions)) idOptions = { name: origTagName }
+    idOptions.uniTagName = node.uniTagName.toUpperCase()
   }
 
   let idExprNode: string | ExpressionNode | undefined

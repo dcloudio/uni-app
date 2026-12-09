@@ -60,6 +60,17 @@ describe('mp-weixin: waterflow', () => {
     process.env.UNI_PLATFORM = 'mp-weixin'
   })
 
+  test('元素登记保留模板标签名和滚动宿主', () => {
+    const { code } = compileWaterflow(
+      '<waterflow id="flow"><flow-item ref="item"/></waterflow>',
+      { generatorOpts: { concise: true } }
+    )
+    expect(code).toContain(
+      '{ "name": "scroll-view", "uniTagName": "WATERFLOW" }'
+    )
+    expect(code).toContain('{ "name": "view", "uniTagName": "FLOW-ITEM" }')
+  })
+
   test('wraps only the first keyed flow-item loop and preserves sibling order', () => {
     const { node, source, code } = compileWaterflow(`<waterflow>
       <view id="intro"/>

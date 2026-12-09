@@ -43,6 +43,10 @@ export class UniElement {
     this.nodeName = this.tagName
   }
 
+  get uniTagName(): string {
+    return this.tagName
+  }
+
   get dataset(): UniDOMStringMap {
     return this._dataset
   }
