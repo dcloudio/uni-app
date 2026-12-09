@@ -1907,6 +1907,10 @@ export default {
 - [监听页面生命周期](../component/README.md#监听页面生命周期)
 - [vue 与 uvue 不同文件后缀的优先级](../component/README.md#priority)
 
+::: warning 注意
+在 App 端，页面级滚动行为随渲染模式不同：VDOM 模式的页面默认不可滚动，需要页面滚动时，根节点需使用 `scroll-view`；蒸汽模式（HBuilder 5.12+）页面默认可滚动，与 Web 和小程序一致。详见[页面的可滚动性](../page.md#disablescroll)。
+:::
+
 ### \<KeepAlive> @keep-alive
 
 > 组件类型：string 
