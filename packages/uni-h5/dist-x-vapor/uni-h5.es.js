@@ -1,7 +1,7 @@
 import { getGlobal, UTS as UTS$1, UTSJSONObject, UTSValueIterable, UniError as UniError$1, getUniElementPage, initVaporDataset, once, UNI_STORAGE_LOCALE, I18N_JSON_DELIMITERS, Emitter, passive, resolveComponentInstance, isComponentInternalInstance, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, removeLeadingSlash, ON_SHOW, ON_HIDE, ON_RESIZE, ON_APP_ENTER_FOREGROUND, ON_APP_ENTER_BACKGROUND, ON_PAGE_SCROLL, ON_REACH_BOTTOM, EventChannel, LINEFEED, parseQuery, NAVBAR_HEIGHT, ON_ERROR, callOptions, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, getLen, getCustomDataset, createUniDOMStringMap, parseUrl, decodedQuery, stringifyQuery as stringifyQuery$1, ON_THEME_CHANGE, ON_REACH_BOTTOM_DISTANCE, normalizeTitleColor, setUniElementPage, ON_UNLOAD, SCHEME_RE, DATA_RE, addFont, ON_NAVIGATION_BAR_CHANGE, RESPONSIVE_MIN_WIDTH, createUniAppMethodWarningProxy, debounce, WEB_INVOKE_APPSERVICE, ON_WEB_INVOKE_APP_SERVICE, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_PULL_DOWN_REFRESH, PRIMARY_COLOR, ON_LOAD, ON_READY, isUniLifecycleHook, invokeCreateErrorHandler, invokeCreateVueAppHook, ON_HOST_THEME_CHANGE, OFF_HOST_THEME_CHANGE, OFF_THEME_CHANGE, updateElementStyle, onCreateVueApp } from "@dcloudio/uni-shared";
 import { UTS as UTS2, UTSJSONObject as UTSJSONObject2, UTSValueIterable as UTSValueIterable2, UniError as UniError2, onCreateVueApp as onCreateVueApp2 } from "@dcloudio/uni-shared";
 import * as Vue from "vue";
-import { defineVaporComponent, createPlainElement, initUniElement, template, withModifiers, setAttr, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, Fragment, EffectScope, shallowRef, setInsertionState, insert, VaporFragment, renderEffect, createTemplateRefSetter, on as on$1, setDynamicProps, setValue as setValue$1, effectScope, createIf, txt, setStyle, setClass, onActivated, child, next, applyVShow, setClassName, setBlockKey, setProp, watchEffect, provide, injectHook, isReactive, onBeforeDeactivate, markRaw, onScopeDispose, querySelectorInComponent, querySelectorAllInComponent, createFor, extend as extend$1, VaporKeepAlive, unref, createDynamicComponent, setText, toDisplayString, initUniPageHooks, onBeforeActivate, createComponent as createComponent$1, setHtml, onUnmounted, toRaw, createKeyedFragment, createTextNode, remove as remove$1, syncSelectValue, onDeactivated, initUniElementType, setHover, withComponentId, createComponentWithFallback, createSlot, setStaticTemplateRef, useAttrs as useAttrs$1, useSlots, normalizeUniText, getBlockFirstNode, isInSSRComponentSetup, queuePostFlushCb, logError, setUniPageHooksInitializer, setRealPathResolver, setNativeEventNormalizer, createVaporApp, VaporTransition, nthChild, setTextMaxLines, withImageEventDetail, setImageMode, setImageSrc } from "vue";
+import { defineVaporComponent, createPlainElement, initUniElement, template, withModifiers, setAttr, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, Fragment, EffectScope, setInsertionState, insert, createIf, createTemplateRefSetter, on as on$1, renderEffect, setDynamicProps, setValue as setValue$1, txt, setStyle, setClass, onActivated, child, next, applyVShow, setClassName, setBlockKey, setProp, shallowRef, watchEffect, provide, injectHook, isReactive, onBeforeDeactivate, markRaw, onScopeDispose, querySelectorInComponent, querySelectorAllInComponent, createFor, extend as extend$1, VaporKeepAlive, unref, createDynamicComponent, setText, toDisplayString, initUniPageHooks, onBeforeActivate, createComponent as createComponent$1, setHtml, onUnmounted, toRaw, createKeyedFragment, createTextNode, remove as remove$1, effectScope, syncSelectValue, onDeactivated, initUniElementType, setHover, withComponentId, createComponentWithFallback, createSlot, setStaticTemplateRef, useAttrs as useAttrs$1, useSlots, normalizeUniText, getBlockFirstNode, isInSSRComponentSetup, queuePostFlushCb, logError, setUniPageHooksInitializer, setRealPathResolver, setNativeEventNormalizer, createVaporApp, VaporTransition, nthChild, setTextMaxLines, withImageEventDetail, setImageMode, setImageSrc } from "vue";
 import { capitalize, camelize, isArray, isString, extend, remove, isPlainObject, isFunction, hyphenate, hasOwn, normalizeStyle, isObject, toRawType, makeMap as makeMap$1, isPromise, invokeArrayFns as invokeArrayFns$1, EMPTY_OBJ, Namespaces } from "@vue/shared";
 import { useRoute, isNavigationFailure, VaporRouterView, useRouter, createRouter, createWebHistory, createWebHashHistory } from "vue-router";
 import { initVueI18n, isI18nStr, LOCALE_EN, LOCALE_ES, LOCALE_FR, LOCALE_ZH_HANS, LOCALE_ZH_HANT } from "@dcloudio/uni-i18n";
@@ -2754,7 +2754,7 @@ function createNodes(...values) {
 }
 const _t0$i = template("<input>", 1);
 const _t1$9 = template("<div> ", 1);
-const _t2$6 = template("<div><div class=uni-input-content>", 1);
+const _t2$6 = template("<div>", 1);
 const vaporProps = /* @__PURE__ */ extend({}, props$9, {
   placeholderClass: String,
   placeholderStyle: String
@@ -2772,8 +2772,7 @@ const __syscom_0$2 = /* @__PURE__ */ defineBuiltInComponent({
   },
   setup(props2, context) {
     const { rootRef, fieldRef, state, fixDisabledColor, type, autocomplete, inputmode, cache, step, onKeyUpEnter, onInput } = useInput(props2, context);
-    const shouldWrap = computed(() => !!(props2.placeholderClass || props2.placeholderStyle));
-    const wrapped = shallowRef(shouldWrap.value);
+    const wrapped = !!(props2.placeholderClass || props2.placeholderStyle);
     const showPlaceholder = computed(() => !!props2.placeholder && !state.value.length && cache.value !== "-" && !cache.value.includes("."));
     const readonly = computed(() => !!props2.disabled && fixDisabledColor);
     const isSearch = computed(() => props2.confirmType === "search");
@@ -2812,7 +2811,7 @@ const __syscom_0$2 = /* @__PURE__ */ defineBuiltInComponent({
     });
     const serverValue = {};
     function renderField() {
-      const field2 = (() => {
+      const field = (() => {
         const _setTemplateRef = createTemplateRefSetter();
         const _n0 = _t0$i();
         on$1(_n0, "input", (event) => {
@@ -2826,7 +2825,7 @@ const __syscom_0$2 = /* @__PURE__ */ defineBuiltInComponent({
         on$1(_n0, "keyup", (event) => {
           if (readonly.value)
             return;
-          if (!wrapped.value && event.key === "Enter") {
+          if (!wrapped && event.key === "Enter") {
             event.stopImmediatePropagation();
           }
           onKeyUpEnter(event);
@@ -2834,15 +2833,15 @@ const __syscom_0$2 = /* @__PURE__ */ defineBuiltInComponent({
         renderEffect(() => {
           setDynamicProps(_n0, [
             {
-              "uni-input": wrapped.value ? void 0 : "",
-              "uni-view": wrapped.value ? void 0 : "",
-              "uni-disabled": !wrapped.value && props2.disabled ? "" : void 0
+              "uni-input": wrapped ? void 0 : "",
+              "uni-view": wrapped ? void 0 : "",
+              "uni-disabled": !wrapped && props2.disabled ? "" : void 0
             },
             serverValue,
             {
               class: "uni-input-input",
-              style: wrapped.value && props2.cursorColor ? { caretColor: props2.cursorColor } : void 0,
-              placeholder: wrapped.value ? void 0 : props2.placeholder,
+              style: wrapped && props2.cursorColor ? { caretColor: props2.cursorColor } : void 0,
+              placeholder: wrapped ? void 0 : props2.placeholder,
               form: isSearch.value ? "" : void 0,
               disabled: !!props2.disabled && !readonly.value,
               readonly: readonly.value,
@@ -2855,7 +2854,7 @@ const __syscom_0$2 = /* @__PURE__ */ defineBuiltInComponent({
               autocomplete: readonly.value ? void 0 : autocomplete.value,
               inputmode: inputmode.value
             },
-            wrapped.value ? {} : nativeAttrs.value
+            wrapped ? {} : nativeAttrs.value
           ]);
           _setTemplateRef(_n0, fieldRef);
         });
@@ -2864,10 +2863,10 @@ const __syscom_0$2 = /* @__PURE__ */ defineBuiltInComponent({
       {
         renderEffect(() => {
           void type.value;
-          setValue$1(field2, state.value);
+          setValue$1(field, state.value);
         });
       }
-      return field2;
+      return field;
     }
     function renderPlaceholder() {
       return (() => {
@@ -2892,96 +2891,18 @@ const __syscom_0$2 = /* @__PURE__ */ defineBuiltInComponent({
         return _n0;
       })();
     }
-    let wrapperScope;
-    function createWrapper() {
-      wrapperScope = effectScope();
-      return wrapperScope.run(() => {
-        const root = renderWrapper();
-        initInputElement(root);
-        return root;
-      });
+    const root = wrapped ? renderWrapper() : renderField();
+    if (wrapped) {
+      setInsertionState(root);
+      insert(renderField(), root);
+      setInsertionState(root, 1);
+      createIf(() => showPlaceholder.value, renderPlaceholder);
     }
-    function mountPlaceholder(content) {
-      wrapperScope.run(() => {
-        setInsertionState(content, 1);
-        createIf(() => showPlaceholder.value, renderPlaceholder);
-      });
-    }
-    const initialWrapper = wrapped.value ? createWrapper() : void 0;
-    const initialContent = initialWrapper == null ? void 0 : initialWrapper.firstElementChild;
-    if (initialContent)
-      setInsertionState(initialContent);
-    const field = renderField();
-    if (initialContent) {
-      insert(field, initialContent);
-      mountPlaceholder(initialContent);
-    }
-    let fieldInitialized = !initialWrapper;
-    if (fieldInitialized)
-      initInputElement(field);
-    const block2 = new VaporFragment(initialWrapper || field);
-    const supportsMoveBefore = typeof field.moveBefore === "function";
-    rootRef.value = block2.nodes;
-    renderEffect(() => {
-      const enabled2 = shouldWrap.value;
-      const root = block2.nodes;
-      if (enabled2 === (root !== field))
-        return;
-      if (!supportsMoveBefore && state.composing)
-        return;
-      wrapped.value = enabled2;
-      const parent = root.parentNode;
-      if (enabled2) {
-        const wrapper = createWrapper();
-        const content = wrapper.firstElementChild;
-        parent == null ? void 0 : parent.insertBefore(wrapper, field);
-        moveRootScopeIds(field, wrapper);
-        rootRef.value = block2.nodes = wrapper;
-        moveField(field, content);
-        mountPlaceholder(content);
-      } else {
-        if (!fieldInitialized) {
-          initInputElement(field);
-          fieldInitialized = true;
-        }
-        moveRootScopeIds(root, field);
-        rootRef.value = block2.nodes = field;
-        if (parent)
-          moveField(field, parent, root);
-        else
-          field.remove();
-        wrapperScope.stop();
-        wrapperScope = void 0;
-        root.remove();
-      }
-    });
-    return block2;
+    initInputElement(root);
+    rootRef.value = root;
+    return root;
   }
 });
-function moveRootScopeIds(from, to) {
-  for (const name of from.getAttributeNames()) {
-    if (name.startsWith("data-v-")) {
-      to.setAttribute(name, "");
-      from.removeAttribute(name);
-    }
-  }
-}
-function moveField(field, parent, before = null) {
-  const moveBefore = parent.moveBefore;
-  if (moveBefore && field.isConnected && parent.isConnected) {
-    moveBefore.call(parent, field, before);
-    return;
-  }
-  const focused = field.ownerDocument.activeElement === field;
-  const { selectionStart, selectionEnd, selectionDirection } = field;
-  parent.insertBefore(field, before);
-  if (focused && field.ownerDocument.activeElement !== field) {
-    field.focus({ preventScroll: true });
-    if (selectionStart !== null && selectionEnd !== null) {
-      field.setSelectionRange(selectionStart, selectionEnd, selectionDirection ?? void 0);
-    }
-  }
-}
 const resizeSensorProps = {
   initial: {
     type: Boolean,
@@ -16088,7 +16009,7 @@ class UniButtonElement extends UniTextElement {
   }
 }
 const t0$x = template('<div uni-button uni-view style="display: flex;justify-content: center;flex-direction: row;align-items: center" role=button><!><span uni-text>', 1);
-const t1$h = template("<span uni-button uni-text role=button>", 1);
+const t1$i = template("<span uni-button uni-text role=button>", 1);
 const _uniButtonElement = { value: "BUTTON" };
 const DEFAULT_BUTTON_HOVER_CLASS_NAME = "button-hover";
 const _sfc_main$x = /* @__PURE__ */ defineVaporComponent({
@@ -16342,7 +16263,7 @@ const _sfc_main$x = /* @__PURE__ */ defineVaporComponent({
         return n2;
       },
       () => {
-        const n8 = t1$h();
+        const n8 = t1$i();
         initUniElement(n8, _uniButtonElement);
         renderEffect(() => {
           const _disabled = __props.disabled;
@@ -16418,8 +16339,8 @@ class UniCheckboxElement extends UniViewElement {
   }
 }
 const t0$w = template("<span uni-checkbox uni-text role=checkbox> ", 1);
-const t1$g = template("<span uni-text>");
-const t2$8 = template("<div uni-checkbox uni-view class=uni-checkbox role=checkbox><span uni-text> </span>", 1);
+const t1$h = template("<span uni-text>");
+const t2$7 = template("<div uni-checkbox uni-view class=uni-checkbox role=checkbox><span uni-text> </span>", 1);
 const _uniCheckboxElement = { value: "CHECKBOX" };
 const fontUnicode$1 = "";
 const _sfc_main$w = /* @__PURE__ */ defineVaporComponent({
@@ -16566,7 +16487,7 @@ const _sfc_main$w = /* @__PURE__ */ defineVaporComponent({
         return n2;
       },
       () => {
-        const n4 = t2$8();
+        const n4 = t2$7();
         const n5 = child(n4);
         initUniElement(n4, _uniCheckboxElement);
         const x5 = txt(n5);
@@ -16591,7 +16512,7 @@ const _sfc_main$w = /* @__PURE__ */ defineVaporComponent({
         createIf(
           () => isStringSlot,
           () => {
-            const n9 = t1$g();
+            const n9 = t1$h();
             setInsertionState(n9);
             createSlot(
               "default",
@@ -17297,9 +17218,8 @@ function getObservedBorderBoxHeight(entry) {
   const style = getComputedStyle(entry.target);
   return height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
 }
-const t0$q = template("<div uni-view></div>");
-const t1$f = template('<div uni-view style="position: relative; overflow: visible; overflow-anchor: none"><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
-const t2$7 = template('<div uni-view style="overflow-anchor: none"></div>');
+const t0$q = template('<div uni-view style="overflow-anchor: none"></div>');
+const t1$g = template('<div uni-view style="position: relative; overflow: visible; overflow-anchor: none"><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
 const _uniListViewElement = { value: "LIST-VIEW" };
 const cachedSizeMultiplier = 4;
 const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
@@ -17342,8 +17262,8 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
     let destroyed = false;
     let listDataStatus = 0;
     let maintainInitialScrollBottom = true;
-    let anchorKey;
-    let anchorOffset = 0;
+    let scrollAnchor;
+    let internalScrollTop;
     let scrollTarget;
     let pendingScrollId = props2.scrollIntoView;
     let targetOffset = -1;
@@ -17371,7 +17291,15 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
       });
     }
     function updateList(newList) {
+      const previousViewport = scrollOffset;
+      const pendingBottom = (scrollAnchor == null ? void 0 : scrollAnchor.edge) === "bottom";
+      if (listDataStatus === 1) {
+        maintainInitialScrollBottom = false;
+        if (pendingBottom && props2.scrollAnchoring)
+          scrollAnchor = void 0;
+      }
       resetItemSizeChangeCompensation();
+      captureScrollAnchor(pendingBottom ? previousViewport : realScrollOffset);
       if (listDataStatus === 0 && newList.length)
         listDataStatus = 1;
       else if (listDataStatus === 1)
@@ -17379,7 +17307,8 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
       keys = newList;
       store.updateKeyList(newList);
       updateIdKeyMap();
-      queueLayout();
+      if (scrollElement.value)
+        updateRenderList();
     }
     function updateListIds(ids) {
       listIds = ids;
@@ -17391,21 +17320,26 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
         renderRange.value = [start, length];
       }
     }
+    function itemBaseOffset() {
+      const translation = scrollAnchor ? realScrollOffset - scrollOffset : 0;
+      return fastScrollOffset - itemSizeChangedCompensation + translation;
+    }
     function getItemOffset(key) {
       const item = store.keyItemMap.get(key);
-      return item ? item.offset + fastScrollOffset - itemSizeChangedCompensation : -1;
+      return item ? item.offset + itemBaseOffset() : -1;
     }
     function updateItemSize(key, height) {
       const item = store.keyItemMap.get(key);
       if (!item || item.size === height)
         return;
+      captureScrollAnchor(realScrollOffset);
       if (height > maxItemSize) {
         maxItemSize = height;
         cachedSize = maxItemSize * cachedSizeMultiplier;
       }
       item.size = height;
       store.rebuildItemOffsetsFrom(item.index + 1);
-      if (sizeChangeAnchor && !scrollTarget && (scrolling || shouldAnchorToBottom())) {
+      if (sizeChangeAnchor && !scrollTarget && scrolling) {
         const anchor = store.keyItemMap.get(sizeChangeAnchor.key);
         if (anchor)
           itemSizeChangedCompensation = anchor.offset - sizeChangeAnchor.offset;
@@ -17417,7 +17351,20 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
         sectionMap.forEach((section) => section.applyDefaultItemSize(height));
     }
     function shouldAnchorToBottom() {
-      return props2.initialScrollBottom && maintainInitialScrollBottom && listDataStatus === 1 && !sectionMap.size && !scrolling;
+      return props2.initialScrollBottom && maintainInitialScrollBottom && listDataStatus === 1 && !sectionMap.size && !scrolling && !scrollTarget;
+    }
+    function viewportStartItem(top) {
+      if (top < headerSize)
+        return store.list[0];
+      const offset = Math.max(0, top - headerSize - fastScrollOffset);
+      return store.list[store.firstItemIndexAt(offset, false)];
+    }
+    function captureScrollAnchor(top) {
+      if (scrollAnchor || !props2.scrollAnchoring || !scrollElement.value || top <= 0 || scrolling || scrollTarget || sectionMap.size || shouldAnchorToBottom())
+        return;
+      const item = viewportStartItem(top);
+      if (item)
+        scrollAnchor = { key: item.key, edge: "top", viewportOffset: headerSize + item.offset - top };
     }
     function resetItemSizeChangeCompensation() {
       sizeChangeAnchor = void 0;
@@ -17470,6 +17417,7 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
         }
       }
       if (scrollTarget) {
+        scrollAnchor = void 0;
         resetItemSizeChangeCompensation();
         pendingScrollId = "";
         maintainInitialScrollBottom = false;
@@ -17484,49 +17432,49 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
       realScrollOffset = element.scrollTop;
       scrollOffset = realScrollOffset;
       fastScrollOffset = 0;
+      internalScrollTop = followScrollBehavior ? void 0 : realScrollOffset;
     }
     function updateRenderList() {
       const element = scrollElement.value;
       const sections = linkSection();
       resolveScrollTarget(sections);
       const anchorToBottom = shouldAnchorToBottom();
-      let compensatedScrollTop;
-      if (anchorToBottom && headerSize + store.contentSize > size) {
-        const last = store.list[store.list.length - 1];
-        if ((sizeChangeAnchor == null ? void 0 : sizeChangeAnchor.key) !== last.key) {
-          sizeChangeAnchor = { key: last.key, offset: last.offset - itemSizeChangedCompensation };
+      if (sectionMap.size && scrollAnchor) {
+        scrollAnchor = void 0;
+        scrollOffset = realScrollOffset;
+      }
+      if (anchorToBottom && size > 0 && store.list.length && (scrollAnchor == null ? void 0 : scrollAnchor.edge) !== "bottom") {
+        scrollAnchor = { key: store.list[store.list.length - 1].key, edge: "bottom", viewportOffset: size };
+      }
+      const anchorItem = scrollAnchor && store.keyItemMap.get(scrollAnchor.key);
+      if (scrollAnchor) {
+        if (anchorItem) {
+          const edge = anchorItem.offset + (scrollAnchor.edge === "bottom" ? store.realItemSize(anchorItem) : 0);
+          const maxTop = Math.max(0, headerSize + store.contentSize - size);
+          scrollOffset = Math.max(0, Math.min(maxTop, headerSize + edge - scrollAnchor.viewportOffset));
+        } else {
+          scrollAnchor = void 0;
+          scrollOffset = realScrollOffset;
         }
-      } else if (!scrolling && sizeChangeAnchor) {
-        if (itemSizeChangedCompensation !== 0)
-          compensatedScrollTop = Math.max(0, realScrollOffset + itemSizeChangedCompensation);
-        sizeChangeAnchor = void 0;
-        itemSizeChangedCompensation = 0;
       }
       const placeholderSize = sections.length ? 0 : store.contentSize - itemSizeChangedCompensation;
       if (placeholderElement.value)
         placeholderElement.value.style.height = `${placeholderSize}px`;
-      store.updateItemOffset(fastScrollOffset - itemSizeChangedCompensation);
+      const baseOffset = itemBaseOffset();
+      store.updateItemOffset(baseOffset);
       if (scrollTarget) {
         const { key, section } = scrollTarget;
         const item = store.keyItemMap.get(key);
         const offset = section ? section.offsetTop + (key ? section.getItemOffset(key) : 0) : item ? item.offset : -1;
         if (offset >= 0 && targetOffset !== offset + headerSize) {
           targetOffset = offset + headerSize;
+          const before = element.scrollTop;
           scrollToOffset(targetOffset, true);
+          const reachable = Math.min(targetOffset, Math.max(0, element.scrollHeight - element.clientHeight));
+          if (!scrolling && realScrollOffset === before && Math.abs(realScrollOffset - reachable) <= 1) {
+            scrollTarget = void 0;
+          }
         }
-      } else if (anchorToBottom) {
-        scrollToOffset(Math.max(0, element.scrollHeight - element.clientHeight));
-      } else if (compensatedScrollTop !== void 0) {
-        scrollToOffset(compensatedScrollTop);
-      } else if (!sections.length && !scrolling && props2.scrollAnchoring && anchorKey) {
-        const anchor = store.keyItemMap.get(anchorKey);
-        if (anchor) {
-          const delta = anchor.offset - anchorOffset;
-          if (delta !== 0)
-            scrollToOffset(realScrollOffset + delta);
-          anchorOffset = anchor.offset;
-        } else
-          anchorKey = void 0;
       }
       const min = Math.max(
         0,
@@ -17542,34 +17490,73 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
           renderEndOffset: max + headerSize
         });
       }
-      if (!scrolling)
-        updateScrollAnchorItem();
+      if (anchorItem)
+        commitScrollAnchor(anchorItem.index, baseOffset);
     }
-    function updateScrollAnchorItem() {
-      anchorKey = void 0;
-      if (!props2.scrollAnchoring || realScrollOffset <= 0 || sectionMap.size)
+    function commitScrollAnchor(anchorIndex, previousBaseOffset) {
+      if (!scrollAnchor)
         return;
-      const offset = realScrollOffset - headerSize + itemSizeChangedCompensation;
-      const item = store.list[store.firstItemIndexAt(offset, true)];
-      if (item) {
-        anchorKey = item.key;
-        anchorOffset = item.offset - itemSizeChangedCompensation;
+      if (scrollAnchor.edge === "top" && scrollAnchor.viewportOffset > 0) {
+        const [start, length] = renderRange.value;
+        for (let i = start; i < Math.min(anchorIndex, start + length); i++) {
+          if (store.list[i].size < 0)
+            return;
+        }
       }
+      const element = scrollElement.value;
+      const measuredMax = Math.max(0, element.scrollHeight - element.clientHeight);
+      if (scrollOffset > measuredMax + 1)
+        return;
+      const target = shouldAnchorToBottom() ? measuredMax : Math.min(scrollOffset, measuredMax);
+      const actual = Math.max(0, element.scrollTop);
+      if (Math.abs(target - actual) > 0.2) {
+        scrollToOffset(target);
+      } else {
+        if (actual !== realScrollOffset)
+          internalScrollTop = actual;
+        realScrollOffset = scrollOffset = actual;
+      }
+      scrollAnchor = void 0;
+      const baseOffset = itemBaseOffset();
+      if (baseOffset !== previousBaseOffset)
+        store.updateItemOffset(baseOffset);
+    }
+    function updateHeaderSize(height) {
+      const element = scrollElement.value;
+      if (!element || height === headerSize)
+        return false;
+      const top = Math.max(0, element.scrollTop);
+      const clamped = height < headerSize && top < realScrollOffset && Math.abs(top - Math.max(0, element.scrollHeight - element.clientHeight)) <= 1;
+      captureScrollAnchor(clamped && top > 0 ? realScrollOffset : top);
+      headerSize = height;
+      if (clamped && !scrolling && !scrollTarget) {
+        realScrollOffset = scrollOffset = top;
+        internalScrollTop = top;
+      }
+      return clamped;
     }
     function onScroll() {
       const element = scrollElement.value;
       let offset = Math.max(0, element.scrollTop);
-      if (offset < element.scrollHeight - size - 0.2 && Math.abs(offset - realScrollOffset) > 0.2)
-        maintainInitialScrollBottom = false;
-      if (!scrolling) {
-        scrolling = true;
-        anchorKey = void 0;
-        if (!sizeChangeAnchor && itemSizeChangedCompensation === 0) {
-          const start = Math.max(0, offset - headerSize - fastScrollOffset);
-          const item = store.list[store.firstItemIndexAt(start, false)];
-          if (item)
-            sizeChangeAnchor = { key: item.key, offset: item.offset };
+      if (!scrolling && !scrollTarget && offset < realScrollOffset && headerElement.value && Math.abs(offset - Math.max(0, element.scrollHeight - element.clientHeight)) <= 1) {
+        if (updateHeaderSize(headerElement.value.getBoundingClientRect().height)) {
+          updateRenderList();
+          return;
         }
+      }
+      if (internalScrollTop !== void 0 && offset === internalScrollTop) {
+        internalScrollTop = void 0;
+        return;
+      }
+      internalScrollTop = void 0;
+      if (offset < element.scrollHeight - size - 1)
+        maintainInitialScrollBottom = false;
+      scrollAnchor = void 0;
+      scrolling = true;
+      if (offset > 0 && !scrollTarget && !sizeChangeAnchor && itemSizeChangedCompensation === 0) {
+        const item = viewportStartItem(offset);
+        if (item)
+          sizeChangeAnchor = { key: item.key, offset: item.offset };
       }
       if (offset > 0 && offset + itemSizeChangedCompensation < 0) {
         scrollToOffset(0);
@@ -17605,9 +17592,16 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
       scrollOffset = realScrollOffset;
       fastScrollOffset = 0;
       lastScrollTimestamp = 0;
-      updateRenderList();
+      const compensation = itemSizeChangedCompensation;
+      sizeChangeAnchor = void 0;
+      itemSizeChangedCompensation = 0;
+      if (compensation !== 0) {
+        const top = Math.max(0, realScrollOffset + compensation);
+        updateRenderList();
+        scrollToOffset(top);
+      }
       scrollTarget = void 0;
-      updateScrollAnchorItem();
+      updateRenderList();
     }
     const resizeObserver = new ResizeObserver((entries2) => {
       for (const entry of entries2) {
@@ -17615,13 +17609,17 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
           const height = entry.target.clientHeight;
           if (size > 0 && height !== size) {
             maintainInitialScrollBottom = false;
+            if ((scrollAnchor == null ? void 0 : scrollAnchor.edge) === "bottom")
+              scrollAnchor = void 0;
             resetItemSizeChangeCompensation();
           }
           size = height;
-        } else if (entry.target === headerElement.value)
-          headerSize = getObservedBorderBoxHeight(entry);
+        } else if (entry.target === headerElement.value) {
+          updateHeaderSize(getObservedBorderBoxHeight(entry));
+        }
       }
-      queueLayout();
+      if (!destroyed && scrollElement.value)
+        updateRenderList();
     });
     const sectionObserver = new MutationObserver(queueLayout);
     onMounted(() => {
@@ -17642,8 +17640,20 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
         queueLayout();
       }
     );
-    watch(() => props2.scrollAnchoring, updateScrollAnchorItem);
-    watch(() => props2.initialScrollBottom, queueLayout);
+    watch(() => props2.scrollAnchoring, (enabled2) => {
+      if (!enabled2 && (scrollAnchor == null ? void 0 : scrollAnchor.edge) === "top") {
+        scrollAnchor = void 0;
+        scrollOffset = realScrollOffset;
+        queueLayout();
+      }
+    });
+    watch(() => props2.initialScrollBottom, (enabled2) => {
+      if (!enabled2 && (scrollAnchor == null ? void 0 : scrollAnchor.edge) === "bottom") {
+        scrollAnchor = void 0;
+        scrollOffset = realScrollOffset;
+      }
+      queueLayout();
+    });
     onBeforeUnmount(() => {
       destroyed = true;
       clearTimeout(scrollEndTimer);
@@ -17665,13 +17675,13 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
         const n1 = t0$q();
         setInsertionState(n1);
         createSlot("header");
-        const n4 = t1$f();
+        const n4 = t1$g();
         const n2 = child(n4);
         setStaticTemplateRef(n1, headerElement, null, "headerElement");
         setStaticTemplateRef(n2, placeholderElement, null, "placeholderElement");
         setInsertionState(n4, 1);
         createSlot();
-        const n6 = t2$7();
+        const n6 = t0$q();
         setStaticTemplateRef(n4, bodyElement, null, "bodyElement");
         setInsertionState(n6);
         createSlot("footer");
@@ -17901,7 +17911,7 @@ class UniNavigatorElement extends UniViewElement {
   }
 }
 const t0$n = template("<span uni-navigator uni-text>", 1);
-const t1$e = template("<div uni-navigator uni-view>", 1);
+const t1$f = template("<div uni-navigator uni-view>", 1);
 const _uniNavigatorElement = { value: "NAVIGATOR" };
 const _sfc_main$n = /* @__PURE__ */ defineVaporComponent({
   ...{
@@ -17987,7 +17997,7 @@ const _sfc_main$n = /* @__PURE__ */ defineVaporComponent({
         return n2;
       },
       () => {
-        const n5 = t1$e();
+        const n5 = t1$f();
         initUniElement(n5, _uniNavigatorElement);
         setInsertionState(n5);
         createSlot();
@@ -18008,7 +18018,7 @@ class UniPageContainerElement extends UniVueElement {
   }
 }
 const t0$m = template("<div uni-view class=uni-page-container-overlay>");
-const t1$d = template("<div uni-view>");
+const t1$e = template("<div uni-view>");
 const MAX_SLIDER_DISTANCE = 100;
 const MIN_SLIDER_VELOCITY = 0.3;
 const _sfc_main$m = /* @__PURE__ */ defineVaporComponent({
@@ -18336,7 +18346,7 @@ const _sfc_main$m = /* @__PURE__ */ defineVaporComponent({
       return n2;
     });
     const n3 = createIf(() => unref(showPageContainer), () => {
-      const n6 = t1$d();
+      const n6 = t1$e();
       renderEffect(() => {
         setClass(n6, ["uni-page-container-popup", unref(popupClasses)]);
         setStyle(n6, [unref(innerStyleMap), __props.customStyle]);
@@ -18726,7 +18736,7 @@ function getPickerPopupStyle(popover, windowWidth, windowHeight, contentHeight) 
   };
 }
 const t0$k = template("<span uni-text data-v-212d40c7> ");
-const t1$c = template("<div uni-view data-v-212d40c7><span uni-text data-v-212d40c7> </span><span uni-text data-v-212d40c7 class=uni-picker__header-btn-ok> </div>");
+const t1$d = template("<div uni-view data-v-212d40c7><span uni-text data-v-212d40c7> </span><span uni-text data-v-212d40c7 class=uni-picker__header-btn-ok> </div>");
 const t2$6 = template("<div uni-view data-v-212d40c7 class=uni-picker__view>");
 const t3$3 = template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7></div><div uni-view data-v-212d40c7>", 1);
 const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
@@ -19357,7 +19367,7 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
         return n6;
       },
       () => {
-        const n10 = t1$c();
+        const n10 = t1$d();
         const n8 = child(n10);
         const n9 = next(n8);
         const n54 = t2$6();
@@ -19787,7 +19797,7 @@ class UniPickerViewColumnElement extends UniViewElement {
   }
 }
 const t0$i = template("<div uni-view>");
-const t1$b = template("<div uni-picker-view-column uni-view class=picker-view-column tabindex=0><!><div uni-view></div><div uni-view></div><div uni-view>", 1);
+const t1$c = template("<div uni-picker-view-column uni-view class=picker-view-column tabindex=0><!><div uni-view></div><div uni-view></div><div uni-view>", 1);
 const _uniPickerViewColumnElement = { value: "PICKER-VIEW-COLUMN" };
 const EPSILON = 1;
 const _sfc_main$i = /* @__PURE__ */ defineVaporComponent({
@@ -19931,7 +19941,7 @@ const _sfc_main$i = /* @__PURE__ */ defineVaporComponent({
         ctx == null ? void 0 : ctx.onColumnIndexChange(columnIndex, targetIndex);
       }
     }
-    const n0 = t1$b();
+    const n0 = t1$c();
     const n7 = child(n0);
     const n4 = next(n7);
     const n5 = next(n4);
@@ -19981,7 +19991,7 @@ class UniProgressElement extends UniViewElement {
   }
 }
 const t0$h = template("<span uni-text class=uni-progress-value> ");
-const t1$a = template("<div uni-progress uni-view class=uni-progress><div uni-view class=uni-progress-background><div uni-view class=uni-progress-fill></div></div>", 1);
+const t1$b = template("<div uni-progress uni-view class=uni-progress><div uni-view class=uni-progress-background><div uni-view class=uni-progress-fill></div></div>", 1);
 const _uniProgressElement = { value: "PROGRESS" };
 const _sfc_main$h = /* @__PURE__ */ defineVaporComponent({
   ...{
@@ -20096,7 +20106,7 @@ const _sfc_main$h = /* @__PURE__ */ defineVaporComponent({
     onUnmounted(() => {
       clearTimer();
     });
-    const n0 = t1$a();
+    const n0 = t1$b();
     const n2 = child(n0);
     const n1 = child(n2);
     initUniElement(n0, _uniProgressElement);
@@ -20141,7 +20151,7 @@ class UniRadioElement extends UniViewElement {
   }
 }
 const t0$g = template("<span uni-radio uni-text role=radio> ", 1);
-const t1$9 = template("<span uni-text>");
+const t1$a = template("<span uni-text>");
 const t2$5 = template("<div uni-radio uni-view class=uni-radio role=radio><span uni-text> </span>", 1);
 const _uniRadioElement = { value: "RADIO" };
 const fontUnicode = "";
@@ -20319,7 +20329,7 @@ const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
         createIf(
           () => isStringSlot,
           () => {
-            const n9 = t1$9();
+            const n9 = t1$a();
             setInsertionState(n9);
             createSlot(
               "default",
@@ -20516,8 +20526,8 @@ class UniSliderElement extends UniViewElement {
     return { vm: true };
   }
 }
-const t0$e = template('<span uni-text style="width: 35px;color: #888;font-size: 14px;align-self: center;margin-left: 5px;white-space: nowrap;"> ');
-const t1$8 = template("<div uni-slider uni-view class=container><div uni-view class=slider-track><div uni-view><div uni-view></div></div><div uni-view class=slider-handle-wrapper><div uni-view role=slider aria-orientation=horizontal></div></div></div>", 1);
+const t0$e = template('<span uni-text class=slider-value style="width: 35px;font-size: 14px;align-self: center;margin-left: 5px;white-space: nowrap;"> ');
+const t1$9 = template("<div uni-slider uni-view class=container><div uni-view class=slider-track><div uni-view><div uni-view></div></div><div uni-view class=slider-handle-wrapper><div uni-view role=slider aria-orientation=horizontal></div></div></div>", 1);
 const _uniSliderElement = { value: "SLIDER" };
 const TOUCH_THRESHOLD = 4;
 const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
@@ -21038,7 +21048,7 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
       renderVisuals,
       getCurrentValue: () => currentValue.value
     });
-    const n0 = t1$8();
+    const n0 = t1$9();
     const n5 = child(n0);
     const n2 = child(n5);
     const n1 = child(n2);
@@ -21326,7 +21336,7 @@ class UniSwiperElement extends UniViewElement {
   }
 }
 const t0$b = template("<div uni-view>");
-const t1$7 = template("<div uni-swiper uni-view class=uni-swiper-wrapper><div uni-view></div><div uni-view>", 1);
+const t1$8 = template("<div uni-swiper uni-view class=uni-swiper-wrapper><div uni-view></div><div uni-view>", 1);
 const _uniSwiperElement = { value: "SWIPER" };
 const DIRECTION_LOCK_THRESHOLD = 5;
 const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
@@ -21368,6 +21378,9 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
     const animating = ref(false);
     const autoPlayTimer = ref(0);
     let resizeObserver = null;
+    let intersectionObserver = null;
+    let swiperVisible = true;
+    const swiperInstance = getCurrentInstance();
     let translate_value = 0;
     let touchStartX = 0, touchStartY = 0, touchStartTime = 0, dragging = false, touchMoving = false, activeTouchId = -1, touchStartTranslate = 0, gestureStartTranslate = 0, prevMargin = parsePxRpx(props2.previousMargin), nextMargin = parsePxRpx(props2.nextMargin), sliderItemSize = 0, firstSliderPosition = "start", lastSliderPosition = "end", maxTranslate = 0, minTranslate = 0, initHasFixedHeight = false, initd = false, animationFrameId = 0, animationStartTranslate = 0, animationTargetTranslate = 0, lastAnimationTranslate = 0, animationStartTime = 0, animationSource = "", sequenceStartTranslate = 0, touchDirectionLocked = false, touchDirection = "", needInitAfterAnimate = false, touchInterruptedAnimation = false, lastSliderCount = 0, lastSliderItemSize = 0, destroyFlag = false;
     const slots = useSlots();
@@ -21815,6 +21828,9 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
     function startAutoPlay() {
       if (!props2.autoplay || sliderCount.value <= 1)
         return;
+      if (!swiperVisible)
+        return;
+      stopAutoPlay();
       autoPlayTimer.value = setInterval(() => {
         if (destroyFlag) {
           stopAutoPlay();
@@ -21828,6 +21844,30 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
       if (autoPlayTimer.value > 0) {
         clearInterval(autoPlayTimer.value);
         autoPlayTimer.value = 0;
+      }
+    }
+    function setupIntersectionObserver() {
+      if (intersectionObserver != null)
+        return;
+      if (swiperInstance == null || swiperInstance.proxy == null)
+        return;
+      intersectionObserver = uni.createIntersectionObserver(swiperInstance.proxy, { thresholds: [0] });
+      intersectionObserver.relativeToViewport().observe(".uni-swiper-container", (res) => {
+        const visible = res.intersectionRatio > 0;
+        if (visible == swiperVisible)
+          return;
+        swiperVisible = visible;
+        if (visible) {
+          startAutoPlay();
+        } else {
+          stopAutoPlay();
+        }
+      });
+    }
+    function destroyIntersectionObserver() {
+      if (intersectionObserver != null) {
+        intersectionObserver.disconnect();
+        intersectionObserver = null;
       }
     }
     const handleIndicatorClick = (index2) => {
@@ -22395,16 +22435,18 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
         });
         resizeObserver.observe(wrapper.value);
       }
+      setupIntersectionObserver();
     });
     onBeforeUnmount(() => {
       destroyFlag = true;
       stopAutoPlay();
       stopAnimationFrame();
+      destroyIntersectionObserver();
       if (resizeObserver != null) {
         resizeObserver.disconnect(wrapper);
       }
     });
-    const n0 = t1$7();
+    const n0 = t1$8();
     const n2 = child(n0);
     const n9 = next(n2);
     initUniElement(n0, _uniSwiperElement);
@@ -22475,7 +22517,7 @@ class UniSwiperItemElement extends UniViewElement {
   }
 }
 const t0$a = template("<div uni-view class=uni-swiper-item-content>");
-const t1$6 = template('<div uni-swiper-item uni-view class=uni-swiper-item style="position: absolute; visibility: hidden;">', 1);
+const t1$7 = template('<div uni-swiper-item uni-view class=uni-swiper-item style="position: absolute; visibility: hidden;">', 1);
 const _uniSwiperItemElement = { value: "SWIPER-ITEM" };
 const _sfc_main$a = /* @__PURE__ */ defineVaporComponent({
   ...{
@@ -22503,7 +22545,7 @@ const _sfc_main$a = /* @__PURE__ */ defineVaporComponent({
         handleUnMounted();
       });
     });
-    const n0 = t1$6();
+    const n0 = t1$7();
     initUniElement(n0, _uniSwiperItemElement);
     setInsertionState(n0);
     createIf(
@@ -22703,6 +22745,7 @@ const _sfc_main$9 = /* @__PURE__ */ defineVaporComponent({
   }
 });
 const t0$8 = template('<div uni-view style="position: relative; overflow-anchor: none"><!><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
+const t1$6 = template('<div uni-view style="overflow-anchor: none">');
 const _uniWaterflowElement = { value: "WATERFLOW" };
 const defaultItemSize = 100;
 const _sfc_main$8 = /* @__PURE__ */ defineVaporComponent({
@@ -22984,7 +23027,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineVaporComponent({
       itemInstanceMap.clear();
     });
     __expose({ renderRange, updateList, updateListIds, updateRenderInfo });
-    const n7 = withComponentId("2edab972", () => createComponent$1(__syscom_1, {
+    const n8 = withComponentId("2edab972", () => createComponent$1(__syscom_1, {
       onScroll: () => onScroll,
       onScrollend: () => onScrollEnd
     }, {
@@ -22995,24 +23038,26 @@ const _sfc_main$8 = /* @__PURE__ */ defineVaporComponent({
         _: 1
         /* NON_STABLE */
       }),
-      "default": (_slotProps1, _uniTextMode1) => {
+      "default": () => {
         const n3 = t0$8();
         const n2 = child(n3);
         const n1 = next(n2);
         setInsertionState(n3, n2);
         createSlot();
+        const n7 = t1$6();
         setStaticTemplateRef(n1, placeholderElement, null, "placeholderElement");
-        const n6 = createSlot("load-more", null, null, 0 | (_uniTextMode1 ? 256 : 0));
-        return [n3, n6];
+        setInsertionState(n7);
+        createSlot("load-more");
+        return [n3, n7];
       }
     }, true));
-    setStaticTemplateRef(n7, scrollElement, null, "scrollElement");
-    const _uniWaterflowRoot = getBlockFirstNode(n7);
+    setStaticTemplateRef(n8, scrollElement, null, "scrollElement");
+    const _uniWaterflowRoot = getBlockFirstNode(n8);
     if (_uniWaterflowRoot && _uniWaterflowRoot.nodeType === 1) {
       _uniWaterflowRoot.setAttribute("uni-waterflow", "");
       initUniElement(_uniWaterflowRoot, _uniWaterflowElement);
     }
-    return n7;
+    return n8;
   }
 });
 const _t0$7 = template("<div> <div class=uni-video-toast-draw></div>");

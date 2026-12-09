@@ -386,6 +386,10 @@ const animating = ref(false)
 const autoPlayTimer = ref(0)
 
 let resizeObserver: UniResizeObserver | null = null
+let intersectionObserver: IntersectionObserver | null = null
+let swiperVisible = true
+// 在 setup 顶层捕获组件实例，供 createIntersectionObserver 限定查询范围
+const swiperInstance = getCurrentInstance()
 
 // 滑动方向判断的常量配置
 const TOUCH_MOVE_THRESHOLD = 5  // 最小移动距离阈值（px）
@@ -986,7 +990,10 @@ function slideTo(targetIndex : number, source : string, direction? : number | nu
 
 function startAutoPlay() {
 	if (!props.autoplay || sliderCount.value <= 1) return
+	// 组件不在可视区域（如已滚出滚动容器）时，不启动自动轮播
+	if (!swiperVisible) return
 
+	stopAutoPlay()
 	autoPlayTimer.value = setInterval(() => {
 		if (destroyFlag) {
 			stopAutoPlay()
@@ -1001,6 +1008,32 @@ function stopAutoPlay() {
 	if (autoPlayTimer.value > 0) {
 		clearInterval(autoPlayTimer.value)
 		autoPlayTimer.value = 0
+	}
+}
+
+// 监听 swiper 在滚动容器中的可见性：不可见时停止自动轮播，可见时恢复
+function setupIntersectionObserver() {
+	if (intersectionObserver != null) return
+	if (swiperInstance == null || swiperInstance.proxy == null) return
+
+	// 第一个参数传入组件实例，将查询范围限定在当前组件内
+	intersectionObserver = uni.createIntersectionObserver(swiperInstance.proxy!, { thresholds: [0] } as CreateIntersectionObserverOptions)
+	intersectionObserver!.relativeToViewport().observe('.uni-swiper-container', (res : ObserveResult) => {
+		const visible = res.intersectionRatio > 0
+		if (visible == swiperVisible) return
+		swiperVisible = visible
+		if (visible) {
+			startAutoPlay()
+		} else {
+			stopAutoPlay()
+		}
+	})
+}
+
+function destroyIntersectionObserver() {
+	if (intersectionObserver != null) {
+		intersectionObserver!.disconnect()
+		intersectionObserver = null
 	}
 }
 
@@ -1687,12 +1720,15 @@ onMounted(() => {
 		})
 		resizeObserver!.observe(wrapper!.value)
 	}
+
+	setupIntersectionObserver()
 })
 
 onBeforeUnmount(() => {
 	destroyFlag = true
 	stopAutoPlay()
 	stopAnimationFrame()
+	destroyIntersectionObserver()
 	if (resizeObserver != null) {
 		resizeObserver!.disconnect(wrapper!)
 	}
