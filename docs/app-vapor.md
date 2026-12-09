@@ -522,6 +522,9 @@ ninja: error: failed recompaction: Permission denied。
 
 其他还有一些差异，见文档的兼容性说明。
 
+### web页面布局调整
+
+web平台蒸汽模式uni-app页面滚动调整为了区域滚动，以便能更好的处理页面根节点相关的布局，受限于VDOM模式使用浏览器页面滚动实现的uni-app页面滚动，给页面设置padding-bottom、tabBar页面内根节点使用flex: 1样式等问题难以解决，改为区域滚动后这些问题就不存在了。
 
 ## 使用uni-agent，从VDOM模式升级到蒸汽模式@vdom2vapor
 
