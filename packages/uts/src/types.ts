@@ -180,12 +180,21 @@ export interface UTSBridgeInterface {
 }
 
 type UTSBridgeWireType = 'double' | 'boolean' | 'string' | 'object' | 'void'
+export type UTSBridgeCallbackInput =
+  | 'function'
+  | 'union'
+  | { function_or: UTSBridgeCallbackInput }
+  | { array: UTSBridgeCallbackInput }
+  | { record: string }
+
 interface UTSBridgeNativeMethod {
   method_id: number
   receiver: boolean
   completion: boolean
+  callback_inputs?: Record<number, UTSBridgeCallbackInput>
   required: number
   params: (
+    | 'callback_id'
     | Exclude<UTSBridgeWireType, 'void'>
     | {
         fields: {
@@ -195,6 +204,7 @@ interface UTSBridgeNativeMethod {
       }
   )[]
   result: UTSBridgeWireType
+  flat_result?: boolean
   result_record?: {
     name: string
     fields: { name: string; descriptor: string }[]
@@ -204,7 +214,25 @@ interface UTSBridgeNativeMethod {
 export interface UTSBridge {
   uts_bridge_name: string
   functions: UTSBridgeFunction[]
-  native?: { version: 3; methods: UTSBridgeNativeMethod[] }
+  native?: {
+    version: 3
+    methods: UTSBridgeNativeMethod[]
+    flat_outputs?: {
+      name: string
+      args: (
+        | 'value'
+        | {
+            name: string
+            fields: {
+              name: string
+              wire: 'string' | 'double' | 'boolean'
+              nullable: boolean
+            }[]
+          }
+      )[]
+    }[]
+    callback_records?: Record<string, Record<string, UTSBridgeCallbackInput>>
+  }
   classes: UTSBridgeClass[]
   interfaces: UTSBridgeInterface[]
   variables?: UTSBridgeVariable[]

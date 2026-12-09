@@ -1,10 +1,14 @@
 import type { UTSBridge } from '@dcloudio/uts'
+import { flatOutputMethods } from './bridgeV3FlatOutput'
 import { collectBridgeTypes, isAndroidElementClass } from './bridgeV3Types'
 
-type Method = NonNullable<UTSBridge['native']>['methods'][number]
+type Native = NonNullable<UTSBridge['native']>
+type Method = Native['methods'][number]
+type CallbackInput = NonNullable<Method['callback_inputs']>[number]
 type WireType = Method['result']
 
-const descriptor: Record<WireType, string> = {
+const descriptor: Record<WireType | 'callback_id', string> = {
+  callback_id: 'J',
   double: 'D',
   boolean: 'Z',
   string: 'Ljava/lang/String;',
@@ -34,26 +38,79 @@ function layouts(method: Method) {
   return { inputs, output, keys }
 }
 
-function overload(method: Method, argc: number, recordId?: number) {
+// 按输入位置引用布局，提前分配索引以支持相互引用的 DTO。
+function callbackShapes(native: Native) {
+  const indices = new Map<string, number>()
+  const declarations: string[] = []
+  const definitions: string[] = []
+  function shape(input: CallbackInput): string {
+    const key = JSON.stringify(input)
+    const existing = indices.get(key)
+    if (existing !== undefined) return `callbackShape${existing}`
+    const id = indices.size
+    const name = `callbackShape${id}`
+    indices.set(key, id)
+    declarations.push(`extern const CallbackShape ${name};`)
+    let fields = 'nullptr'
+    let size = '0'
+    let element = 'nullptr'
+    const union = typeof input === 'object' && 'function_or' in input
+    const container = union ? input.function_or : input
+    if (typeof container === 'object' && 'array' in container) {
+      element = '&' + shape(container.array)
+    } else if (typeof container === 'object' && 'record' in container) {
+      const record = native.callback_records?.[container.record]
+      if (!record)
+        throw new Error(`Missing callback layout for ${container.record}`)
+      fields = `callbackFields${id}`
+      const pairs = Object.entries(record).map(
+        ([key, child]) => `  {u${JSON.stringify(key)}, &${shape(child)}},`
+      )
+      definitions.push(
+        `const CallbackField ${fields}[] = {\n${pairs.join('\n')}\n};`
+      )
+      size = `std::size(${fields})`
+    }
+    definitions.push(
+      `const CallbackShape ${name}{${
+        union || typeof input === 'string'
+      }, ${fields}, ${size}, ${element}};`
+    )
+    return name
+  }
+  return { shape, source: () => [...declarations, ...definitions].join('\n') }
+}
+
+function overload(
+  method: Method,
+  argc: number,
+  callbacks: ReturnType<typeof callbackShapes>,
+  recordId?: number
+) {
   const shape = layouts(method)
   const name = `m${method.method_id}_${argc}`
   const wires: string[] = []
   const length = argc + Number(method.completion)
   const lines: string[] = []
-  function read(wire: Scalar, value: string) {
+  function read(wire: Scalar, value: string, input?: CallbackInput) {
+    const name =
+      wire === 'callback_id'
+        ? 'CallbackId'
+        : input
+        ? 'TypedObject'
+        : wire[0].toUpperCase() + wire.slice(1)
+    const layout =
+      input && wire !== 'callback_id' ? ', ' + callbacks.shape(input) : ''
     lines.push(
-      `      if (!Read${
-        wire[0].toUpperCase() + wire.slice(1)
-      }(context, jni, ${value}, values[${
-        wires.length
-      }])) return ArgumentError(env);`
+      `      if (!Read${name}(context, jni, ${value}, values[${wires.length}]${layout})) return ArgumentError(env);`
     )
     wires.push(descriptor[wire])
   }
   if (method.receiver) read('object', 'info.This()')
   method.params.slice(0, argc).forEach((param, i) => {
     const arg = `info.Arg(${i})`
-    if (typeof param === 'string') return read(param, arg)
+    if (typeof param === 'string')
+      return read(param, arg, method.callback_inputs?.[i])
     lines.push(
       `      fast::Object input${i};`,
       `      fast::LocalObjectLayout keys${i};`,
@@ -68,7 +125,22 @@ function overload(method: Method, argc: number, recordId?: number) {
       read(field.wire, prop)
     })
   })
-  if (method.completion) read('object', `info.Arg(${length - 1})`)
+  if (method.completion)
+    read(
+      method.callback_inputs?.[method.params.length] === 'function'
+        ? 'callback_id'
+        : 'object',
+      `info.Arg(${length - 1})`,
+      method.callback_inputs?.[method.params.length]
+    )
+  const hasDirectCallback = wires.includes(descriptor.callback_id)
+  if (method.flat_result) {
+    lines.push(
+      '      FlatResultScope flatResult(env);',
+      `      values[${wires.length}].j = flatResult.Id();`
+    )
+    wires.push('J')
+  }
   const signature = `(${wires.join('')})${descriptor[method.result]}`
   if (wires.length) lines.unshift(`      jvalue values[${wires.length}]{};`)
   const call = `jni->CallStatic${
@@ -78,6 +150,14 @@ function overload(method: Method, argc: number, recordId?: number) {
     `      ${method.result === 'void' ? '' : 'auto result = '}${call};`,
     '      if (ThrowIfJavaException(env, jni)) return;'
   )
+  if (hasDirectCallback) {
+    lines.push('      callbacks.CommitDirectArguments();')
+  }
+  if (method.flat_result) {
+    lines.push(
+      '      if (auto value = flatResult.Value()) return info.Return(value);'
+    )
+  }
   const returns = {
     void: 'return info.ReturnUndefined();',
     boolean: 'return info.ReturnBoolean(result == JNI_TRUE);',
@@ -197,6 +277,8 @@ export function genBridgeV3Cpp(
     )
   }
   const records: ResultRecord[] = []
+  const flat = flatOutputMethods(native)
+  const callbacks = callbackShapes(native)
   const accessors = native.methods.map((method) => {
     let recordId: number | undefined
     if (method.result_record) {
@@ -206,7 +288,7 @@ export function genBridgeV3Cpp(
     }
     const arms: ReturnType<typeof overload>[] = []
     for (let argc = method.required; argc <= method.params.length; argc++) {
-      arms.push(overload(method, argc, recordId))
+      arms.push(overload(method, argc, callbacks, recordId))
     }
     const keys = layouts(method).keys
     const body = `void Call${method.method_id}(fast::CallbackInfo& info) {
@@ -218,7 +300,11 @@ ${
   if (!jni) { napi_throw_error(env, nullptr, "UTS bridge JNI is unavailable"); return; }
   if (jni->PushLocalFrame(32) != JNI_OK) { ThrowIfJavaException(env, jni); return; }
   LocalFrame frame{jni};
-  switch (info.Length()) {
+${
+  method.callback_inputs && Object.keys(method.callback_inputs).length
+    ? '  CallbackArgumentScope callbacks{env, jni};\n'
+    : ''
+}  switch (info.Length()) {
 ${arms.map((arm) => arm.body).join('\n')}
     default: return ArgumentError(env);
   }
@@ -229,18 +315,24 @@ ${arms.map((arm) => arm.body).join('\n')}
   const fields = records.flatMap((r) => r.fields)
   const unbox = [
     {
-      enabled: fields.some((f) => f.descriptor === 'Ljava/lang/Boolean;'),
+      enabled:
+        flat.unboxBoolean ||
+        fields.some((f) => f.descriptor === 'Ljava/lang/Boolean;'),
       name: 'unboxBoolean',
       clazz: 'java/lang/Boolean',
       method: 'booleanValue',
       signature: '()Z',
     },
     {
-      enabled: fields.some(
-        (f) =>
-          f.descriptor.startsWith('L') &&
-          !['Ljava/lang/String;', 'Ljava/lang/Boolean;'].includes(f.descriptor)
-      ),
+      enabled:
+        flat.unboxNumber ||
+        fields.some(
+          (f) =>
+            f.descriptor.startsWith('L') &&
+            !['Ljava/lang/String;', 'Ljava/lang/Boolean;'].includes(
+              f.descriptor
+            )
+        ),
       name: 'unboxNumber',
       clazz: 'java/lang/Number',
       method: 'doubleValue',
@@ -255,7 +347,7 @@ ${records
   .map((record, i) => `jfieldID record${i}[${record.fields.length}]{};`)
   .join('\n')}
 
-bool CacheMethods(JNIEnv* jni) {
+${flat.source ? flat.source + '\n\n' : ''}bool CacheMethods(JNIEnv* jni) {
   static std::mutex mutex;
   std::lock_guard<std::mutex> lock(mutex);
   if (clazz) return true;
@@ -297,7 +389,7 @@ ${records
   }`
   )
   .join('\n')}
-  clazz = static_cast<jclass>(jni->NewGlobalRef(local));
+${flat.registration}  clazz = static_cast<jclass>(jni->NewGlobalRef(local));
   return clazz != nullptr;
 }`
     : ''
@@ -307,7 +399,7 @@ ${records
 
 namespace {
 using namespace uniappx::uts::v3;
-${cache}
+${cache}${callbacks.source() ? '\n' + callbacks.source() : ''}
 ${members.join('\n')}
 
 ${records.map(resultReader).join('\n\n')}
@@ -369,6 +461,11 @@ export function genBridgeV3KeepRules(bridge: UTSBridge, kotlinPackage: string) {
       ({ name }) => `-keep class ${kotlinPackage}.${name}`
     )
   )
+  if (bridge.native?.flat_outputs?.length) {
+    rules.add(`-keepclassmembers class ${kotlinPackage}.UniUTSBridgeV3 {
+    native <methods>;
+}`)
+  }
   for (const method of bridge.native?.methods || []) {
     const record = method.result_record
     if (record) {

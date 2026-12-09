@@ -1,6 +1,8 @@
+import type { UTSBridge } from '@dcloudio/uts'
 import fs from 'fs-extra'
 import os from 'os'
 import { join } from 'path'
+import { genBridgeV3Cpp } from '../src/bridgeV3Native'
 import { compile } from '../src/index'
 import { getCompiler } from '../src/compiler'
 import { runKotlinProd } from '../src/kotlin'
@@ -269,6 +271,132 @@ describe('uni_modules native module proxy', () => {
     await runKotlinProd(nativeEntry, options)
     expect(fs.existsSync(join(cppDir, 'UniUTSBridgeV3.cpp'))).toBe(false)
     expect(fs.existsSync(join(cppDir, 'UniUTSBridgeV3.pro'))).toBe(false)
+  })
+
+  test('V3 区分直接回调、递归 DTO、数组和动态值', () => {
+    const cpp = genBridgeV3Cpp(
+      {
+        uts_bridge_name: '_callbacks',
+        classes: [],
+        interfaces: [],
+        functions: [],
+        native: {
+          version: 3,
+          callback_records: {
+            Options: {
+              success: 'function',
+              nested: { array: { record: 'Options' } },
+            },
+          },
+          methods: [
+            {
+              method_id: 0,
+              receiver: false,
+              completion: true,
+              required: 3,
+              params: ['callback_id', 'object', 'object'],
+              result: 'void',
+              callback_inputs: {
+                0: 'function',
+                1: { function_or: { record: 'Options' } },
+                3: 'function',
+              },
+            },
+          ],
+        },
+      },
+      'uts.example'
+    )
+    expect(cpp).toContain('CallbackArgumentScope callbacks{env, jni};')
+    expect(cpp).toContain('(JLjava/lang/Object;Ljava/lang/Object;J)V')
+    expect(cpp).toMatch(
+      /CallStaticVoidMethodA\([^;]+;\s*if \(ThrowIfJavaException\(env, jni\)\) return;\s*callbacks\.CommitDirectArguments\(\);/
+    )
+    expect(cpp).toContain(
+      'ReadCallbackId(context, jni, info.Arg(0), values[0])'
+    )
+    expect(cpp).toContain(
+      'ReadTypedObject(context, jni, info.Arg(1), values[1], callbackShape0)'
+    )
+    expect(cpp).toContain('ReadObject(context, jni, info.Arg(2), values[2])')
+    expect(cpp).toContain(
+      'ReadCallbackId(context, jni, info.Arg(3), values[3])'
+    )
+    expect(cpp).toContain('{u"success", &callbackShape1}')
+    expect(cpp).toContain('{u"nested", &callbackShape2}')
+    expect(cpp).toContain(
+      'const CallbackShape callbackShape0{true, callbackFields0,'
+    )
+    expect(cpp).toContain('nullptr, 0, &callbackShape3')
+  })
+
+  test('V3 在 Kotlin 展平返回和多个回调实参，并保留旧的返回路径', () => {
+    const flat = {
+      name: 'Record',
+      fields: [
+        { name: 'count', wire: 'double' as const, nullable: false },
+        { name: 'enabled', wire: 'boolean' as const, nullable: true },
+        { name: 'label', wire: 'string' as const, nullable: true },
+      ],
+    }
+    const bridge: UTSBridge = {
+      uts_bridge_name: '_records',
+      functions: [],
+      classes: [],
+      interfaces: [],
+      native: {
+        version: 3,
+        flat_outputs: [
+          { name: 'flat0', args: [flat] },
+          {
+            name: 'flat1',
+            args: ['value', flat, { name: 'Empty', fields: [] }],
+          },
+        ],
+        methods: [
+          {
+            method_id: 0,
+            receiver: false,
+            completion: false,
+            required: 1,
+            params: ['callback_id'],
+            callback_inputs: { 0: 'function' },
+            result: 'object',
+            flat_result: true,
+          },
+        ],
+      },
+    }
+    const cpp = genBridgeV3Cpp(bridge, 'uts.records')
+    expect(cpp).toContain('DeliverFlat<3>')
+    expect(cpp).toContain('args[0] = ToJS(context.Env(), jni, v0)')
+    expect(cpp).toContain(
+      'Ljava/lang/Object;DLjava/lang/Boolean;Ljava/lang/String;'
+    )
+    expect(cpp).toMatch(
+      /FlatResultScope flatResult\(env\);\s*values\[1\]\.j = flatResult\.Id\(\);\s*auto result = jni->CallStaticObjectMethodA/
+    )
+    expect(cpp).toMatch(
+      /CommitDirectArguments\(\);\s*if \(auto value = flatResult.Value\(\)\)/
+    )
+    expect(cpp).toContain('return info.Return(ToJS(env, jni, result));')
+    expect(cpp).not.toContain('GetObjectField(')
+    expect(cpp).toContain('RegisterNatives(')
+    const fields = Array.from({ length: 15 }, (_, i) => ({
+      name: 'key' + i,
+      wire: 'boolean' as const,
+      nullable: false,
+    }))
+    bridge.native!.flat_outputs = [
+      { name: 'flat0', args: [{ name: 'Limit', fields }] },
+    ]
+    expect(genBridgeV3Cpp(bridge, 'uts.records')).toContain(
+      'std::array<napi_value, 15>'
+    )
+    fields.push({ ...fields[0], name: 'tooMany' })
+    expect(() => genBridgeV3Cpp(bridge, 'uts.records')).toThrow(
+      /Invalid V3 flat record/
+    )
   })
 
   test('V3 注册迁移保留配置值和 V2 的序列化格式', () => {
