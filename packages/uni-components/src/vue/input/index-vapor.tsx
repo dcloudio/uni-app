@@ -4,18 +4,13 @@ import {
   renderEffect,
   // @ts-expect-error 当前 Vue 类型尚未升级到 3.6，Vapor runtime 已导出该方法
   setValue,
-  shallowRef,
   watch,
   withModifiers,
 } from 'vue'
 //#if !_NODE_JS_
 import {
-  type EffectScope,
-  // @ts-expect-error 当前 Vue 类型尚未升级到 3.6，Vapor runtime 已导出该方法
-  VaporFragment,
   // @ts-expect-error 当前 Vue 类型尚未升级到 3.6，Vapor runtime 已导出该方法
   createIf,
-  effectScope,
   // @ts-expect-error 当前 Vue 类型尚未升级到 3.6，Vapor runtime 已导出该方法
   insert,
   // @ts-expect-error 当前 Vue 类型尚未升级到 3.6，Vapor runtime 已导出该方法
@@ -64,10 +59,8 @@ export default /*#__PURE__*/ defineBuiltInComponent({
       onKeyUpEnter,
       onInput,
     } = useInput(props, context)
-    const shouldWrap = computed(
-      () => !!(props.placeholderClass || props.placeholderStyle)
-    )
-    const wrapped = shallowRef(shouldWrap.value)
+    // 只在初始化时根据占位样式选择根节点结构。
+    const wrapped = !!(props.placeholderClass || props.placeholderStyle)
     // 存在placeholder且不是处于正在输入状态时显示placeholder节点
     const showPlaceholder = computed(
       () =>
@@ -123,20 +116,20 @@ export default /*#__PURE__*/ defineBuiltInComponent({
       const field = (
         <input
           // 标识 Input 根，供 input 选择器和 UniInputElement 识别。
-          uni-input={wrapped.value ? undefined : ''}
+          uni-input={wrapped ? undefined : ''}
           // 保留 View 选择器匹配和 UniViewElement 身份。
-          uni-view={wrapped.value ? undefined : ''}
+          uni-view={wrapped ? undefined : ''}
           // 供禁用态样式匹配，编辑状态由 disabled 或 readonly 控制。
-          uni-disabled={!wrapped.value && props.disabled ? '' : undefined}
+          uni-disabled={!wrapped && props.disabled ? '' : undefined}
           ref={fieldRef}
           {...serverValue}
           class="uni-input-input"
           style={
-            wrapped.value && props.cursorColor
+            wrapped && props.cursorColor
               ? { caretColor: props.cursorColor }
               : undefined
           }
-          placeholder={wrapped.value ? undefined : props.placeholder}
+          placeholder={wrapped ? undefined : props.placeholder}
           // 维持原搜索输入与外部原生表单隔离的行为。
           form={isSearch.value ? '' : undefined}
           disabled={!!props.disabled && !readonly.value}
@@ -160,12 +153,12 @@ export default /*#__PURE__*/ defineBuiltInComponent({
           onKeyup={(event: KeyboardEvent) => {
             if (readonly.value) return
             // 内部监听和业务监听共用节点，由内部监听消费确认键。
-            if (!wrapped.value && event.key === 'Enter') {
+            if (!wrapped && event.key === 'Enter') {
               event.stopImmediatePropagation()
             }
             onKeyUpEnter(event)
           }}
-          {...(wrapped.value ? {} : nativeAttrs.value)}
+          {...(wrapped ? {} : nativeAttrs.value)}
         />
       )
       if (!__NODE_JS__) {
@@ -201,132 +194,32 @@ export default /*#__PURE__*/ defineBuiltInComponent({
           uni-disabled={props.disabled ? '' : undefined}
           {...context.attrs}
         >
-          <div class="uni-input-content">
-            {
-              //#if _NODE_JS_
-              renderField()
-              //#endif
-            }
-            {
-              //#if _NODE_JS_
-              placeholder
-              //#endif
-            }
-          </div>
+          {
+            //#if _NODE_JS_
+            renderField()
+            //#endif
+          }
+          {
+            //#if _NODE_JS_
+            placeholder
+            //#endif
+          }
         </div>
       )
     }
 
-    //#if _NODE_JS_
-    return wrapped.value ? renderWrapper() : renderField()
-    //#endif
+    const root = wrapped ? renderWrapper() : renderField()
     //#if !_NODE_JS_
-    let wrapperScope: EffectScope | undefined
-    function createWrapper() {
-      wrapperScope = effectScope()
-      return wrapperScope.run(() => {
-        const root = renderWrapper()
-        initInputElement(root)
-        return root
-      })!
+    if (wrapped) {
+      // Hydration 时按服务端顺序认领根节点下的 input 和占位节点。
+      setInsertionState(root)
+      insert(renderField(), root)
+      setInsertionState(root, 1)
+      createIf(() => showPlaceholder.value, renderPlaceholder)
     }
-    function mountPlaceholder(content: Element) {
-      wrapperScope!.run(() => {
-        setInsertionState(content, 1)
-        createIf(() => showPlaceholder.value, renderPlaceholder)
-      })
-    }
-
-    const initialWrapper = wrapped.value ? createWrapper() : undefined
-    const initialContent = initialWrapper?.firstElementChild
-    // Hydration 时按服务端顺序认领内容层中的 input 和占位节点。
-    if (initialContent) setInsertionState(initialContent)
-    const field = renderField()
-    if (initialContent) {
-      insert(field, initialContent)
-      mountPlaceholder(initialContent)
-    }
-    let fieldInitialized = !initialWrapper
-    if (fieldInitialized) initInputElement(field)
-    // Vapor 插入、移动和卸载组件时从这个块读取当前根。
-    const block = new VaporFragment(initialWrapper || field)
-    const supportsMoveBefore =
-      typeof (field as MoveParent).moveBefore === 'function'
-    rootRef.value = block.nodes
-
-    renderEffect(() => {
-      const enabled = shouldWrap.value
-      const root = block.nodes as HTMLElement
-      if (enabled === (root !== field)) return
-      // insertBefore 会打断正在组字的输入法，等本次组字结束再切换。
-      if (!supportsMoveBefore && state.composing) return
-      wrapped.value = enabled
-      const parent = root.parentNode
-      if (enabled) {
-        const wrapper = createWrapper()
-        const content = wrapper.firstElementChild!
-        parent?.insertBefore(wrapper, field)
-        moveRootScopeIds(field, wrapper)
-        rootRef.value = block.nodes = wrapper
-        moveField(field, content)
-        mountPlaceholder(content)
-      } else {
-        if (!fieldInitialized) {
-          initInputElement(field)
-          fieldInitialized = true
-        }
-        moveRootScopeIds(root, field)
-        rootRef.value = block.nodes = field
-        if (parent) moveField(field, parent, root)
-        else field.remove()
-        wrapperScope!.stop()
-        wrapperScope = undefined
-        root.remove()
-      }
-    })
-    return block
+    initInputElement(root)
+    rootRef.value = root
     //#endif
+    return root
   },
 })
-
-//#if !_NODE_JS_
-function moveRootScopeIds(from: Element, to: Element) {
-  // 只迁移框架已加到旧根的作用域标记。占位节点的作用域由 externalClasses 处理。
-  for (const name of from.getAttributeNames()) {
-    if (name.startsWith('data-v-')) {
-      to.setAttribute(name, '')
-      from.removeAttribute(name)
-    }
-  }
-}
-
-type MoveParent = ParentNode & {
-  moveBefore?: (node: Node, before: Node | null) => void
-}
-
-function moveField(
-  field: HTMLInputElement,
-  parent: ParentNode,
-  before: Node | null = null
-) {
-  const moveBefore = (parent as MoveParent).moveBefore
-  if (moveBefore && field.isConnected && parent.isConnected) {
-    moveBefore.call(parent, field, before)
-    return
-  }
-
-  const focused = field.ownerDocument.activeElement === field
-  const { selectionStart, selectionEnd, selectionDirection } = field
-  parent.insertBefore(field, before)
-  if (focused && field.ownerDocument.activeElement !== field) {
-    field.focus({ preventScroll: true })
-    if (selectionStart !== null && selectionEnd !== null) {
-      field.setSelectionRange(
-        selectionStart,
-        selectionEnd,
-        selectionDirection ?? undefined
-      )
-    }
-  }
-}
-//#endif

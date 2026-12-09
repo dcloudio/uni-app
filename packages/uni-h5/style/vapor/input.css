@@ -1,5 +1,5 @@
 /* Vapor 独立组件样式；基础节点及根节点重置由 uvue-vapor.css 提供。 */
-:where(.uni-input-content, .uni-input-placeholder, .uni-input-input) {
+:where(.uni-input-placeholder, .uni-input-input) {
   outline: none;
   border: none;
   padding: 0;
@@ -7,18 +7,10 @@
   text-decoration: inherit;
 }
 
-/* 内容层填满宿主内容区，作为占位层的定位基准。 */
-:where(.uni-input-content) {
-  display: flex;
-  position: relative;
-  flex: 1;
-  align-self: stretch;
-  min-width: 0;
-  min-height: 0;
-}
-
+/* 以网格单元格为定位区域，使占位层沿宿主的内容区对齐。 */
 :where(.uni-input-placeholder) {
   position: absolute;
+  grid-area: 1 / 1 / 2 / 2;
   box-sizing: border-box;
   left: 0;
   right: 0;
@@ -60,8 +52,8 @@
   text-align: left;
 }
 
-:where(.uni-input-content) > :where(.uni-input-input) {
-  flex: 1;
+:where(div[uni-input]) > :where(.uni-input-input) {
+  place-self: stretch;
 }
 
 :where(input[uni-input])[hidden] {
@@ -121,11 +113,11 @@
 }
 
 /* 内部原生输入框继承组件外部设置的光标样式。 */
-uni-app :where(.uni-input-content) > .uni-input-input {
+uni-app :where(div[uni-input]) > .uni-input-input {
   caret-color: inherit;
 }
 
-uni-app :where(.uni-input-content) > .uni-input-input:disabled {
+uni-app :where(div[uni-input]) > .uni-input-input:disabled {
   cursor: inherit;
 }
 

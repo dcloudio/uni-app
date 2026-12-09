@@ -374,6 +374,12 @@ div:where([uni-view]) {
   justify-content: flex-start;
 }
 
+/* 自定义占位的 Input 由原生输入框撑开一个网格单元格。 */
+div:where([uni-input]) {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
 span:where([uni-text]) {
   display: block;
   letter-spacing: 0;
