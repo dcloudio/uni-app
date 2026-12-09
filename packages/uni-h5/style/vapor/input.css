@@ -120,18 +120,3 @@ uni-app :where(div[uni-input]) > .uni-input-input {
 uni-app :where(div[uni-input]) > .uni-input-input:disabled {
   cursor: inherit;
 }
-
-/* Textarea 的搜索模式仍使用原有表单布局。 */
-:where(div[uni-textarea]) .uni-input-form {
-  outline: none;
-  border: none;
-  padding: 0;
-  margin: 0;
-  text-decoration: inherit;
-  display: flex;
-  position: relative;
-  width: 100%;
-  height: 100%;
-  flex-direction: column;
-  justify-content: center;
-}

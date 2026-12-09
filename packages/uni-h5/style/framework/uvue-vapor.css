@@ -152,11 +152,10 @@ uni-app :is(div, input):where([uni-input]) {
   line-height: 1.4em;
 }
 
-/* Textarea 保留旧宿主的尺寸、换行和布局默认值，内部类样式位于 style/vapor/textarea.css。 */
-uni-app div:where([uni-textarea]) {
+/* Textarea 两种根节点共用默认尺寸及换行规则。 */
+uni-app :is(div, textarea):where([uni-textarea]) {
   width: 300px;
   height: 150px;
-  display: block;
   line-height: normal;
   white-space: pre-wrap;
   word-break: break-all;
@@ -165,6 +164,16 @@ uni-app div:where([uni-textarea]) {
   align-items: normal;
   align-content: normal;
   justify-content: normal;
+}
+
+uni-app textarea:where([uni-textarea]) {
+  display: flex;
+}
+
+/* 多节点 Textarea 与 Input 一样，让辅助节点沿宿主内容区对齐。 */
+uni-app div:where([uni-textarea]) {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 }
 
 uni-app div:where([uni-textarea])[auto-height='true'] {
