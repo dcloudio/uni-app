@@ -29,6 +29,9 @@ export function uniAppPagesPlugin(): Plugin {
   )
 
   const isDom2 = process.env.UNI_APP_X_DOM2 === 'true'
+  const dynamicImport =
+    process.env.UNI_APP_DYNAMIC_IMPORT === 'true' ||
+    process.env.UNI_APP_CODE_SPLITTING === 'true'
 
   let allPagePaths: string[] = []
   let isFirst = true
@@ -125,12 +128,7 @@ export function uniAppPagesPlugin(): Plugin {
           })
         }
         return {
-          code: normalizeAppPagesJson(
-            pagesJson,
-            'app',
-            process.env.UNI_APP_DYNAMIC_IMPORT === 'true' ||
-              process.env.UNI_APP_CODE_SPLITTING === 'true'
-          ),
+          code: normalizeAppPagesJson(pagesJson, 'app', dynamicImport),
           map: { mappings: '' },
         }
       }
@@ -139,7 +137,30 @@ export function uniAppPagesPlugin(): Plugin {
       // page 选择器样式优先级高于 pages.json 的 backgroundColorContent，
       // 必须在 CSS 插件采集完成后再回写 app-config。
       order: 'post',
-      handler(_, bundle) {
+      handler({ format }, bundle) {
+        /**
+         * dynamicImport 标记由如下两个环境变量决定
+         * process.env.UNI_APP_DYNAMIC_IMPORT === 'true' // 鸿蒙 ArkTS
+         * process.env.UNI_APP_CODE_SPLITTING === 'true' // 实验用，暂未对外开放
+         * 在 tree-shaking 后增加 export {}，确保 pages.json 的产物是个模块，
+         * 防止生成的 const $r = () => {} 在脚本作用域中覆盖鸿蒙全局 $r 类型。
+         *
+         * export {} 放在此处而不是放在definePageCode内生成，以便能规避tree-shaking的自动移除
+         */
+        if (dynamicImport && format === 'es') {
+          const pagesChunk = Object.values(bundle).find(
+            (output) =>
+              output.type === 'chunk' &&
+              output.moduleIds.includes(pagesJsonUTSPath)
+          )
+          if (pagesChunk?.type === 'chunk') {
+            pagesChunk.code = pagesChunk.code.replace(
+              /(\n\/\/# sourceMappingURL=.*)?\n?$/,
+              '\nexport {};$1\n'
+            )
+          }
+        }
+
         const output = bundle[APP_CONFIG]
         if (!output || output.type !== 'asset' || !pagesJson || !manifestJson) {
           return

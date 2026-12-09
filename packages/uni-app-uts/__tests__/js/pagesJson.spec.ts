@@ -1,8 +1,10 @@
 import fs from 'fs'
 import os from 'os'
 import path from 'path'
+import { rollup } from 'rollup'
 import { APP_CONFIG, PAGES_JSON_UTS } from '@dcloudio/uni-cli-shared'
 import { uniAppPagesPlugin } from '../../src/plugins/js/pagesJson'
+import { createAppServiceManualChunks } from '../../src/plugins/js/plugin'
 import {
   collectPageSelectorBackgroundColor,
   resetPageSelectorBackgroundColors,
@@ -20,7 +22,9 @@ describe('uni app pages json compile progress', () => {
   const originalExtApiPagePaths = process.env.UNI_COMPILE_EXT_API_PAGE_PATHS
 
   beforeEach(() => {
-    inputDir = fs.mkdtempSync(path.join(os.tmpdir(), 'uni-app-pages-json-'))
+    inputDir = fs.mkdtempSync(
+      path.join(os.tmpdir(), 'uni-app 页面 [测试] (构建)-')
+    )
     fs.writeFileSync(path.join(inputDir, 'manifest.json'), '{}')
     for (const page of ['pages/index/index', 'pages/about/about']) {
       const filename = path.join(inputDir, `${page}.vue`)
@@ -37,6 +41,7 @@ describe('uni app pages json compile progress', () => {
   })
 
   afterEach(() => {
+    jest.restoreAllMocks()
     fs.rmSync(inputDir, { recursive: true, force: true })
     if (originalInputDir === undefined) {
       Reflect.deleteProperty(process.env, 'UNI_INPUT_DIR')
@@ -54,7 +59,6 @@ describe('uni app pages json compile progress', () => {
       process.env.UNI_COMPILE_EXT_API_PAGE_PATHS = originalExtApiPagePaths
     }
     resetPageSelectorBackgroundColors()
-    jest.restoreAllMocks()
   })
 
   test('logs each SFC once and ignores Vue submodule requests', () => {
@@ -118,5 +122,57 @@ describe('uni app pages json compile progress', () => {
     expect(appConfig.source).toContain(
       '"pageSelectorBackgroundColor":{"pages":{"pages/index/index":{"light":"#f8f8f8"}}}'
     )
+  })
+
+  test('marks only the bundled Harmony pages chunk as a module', async () => {
+    jest.spyOn(console, 'log').mockImplementation()
+    jest.replaceProperty(process, 'env', {
+      ...process.env,
+      UNI_PLATFORM: 'app-harmony',
+      UNI_APP_DYNAMIC_IMPORT: 'true',
+    })
+    const entry = path.join(inputDir, 'main.js')
+    fs.writeFileSync(entry, `import './${PAGES_JSON_UTS}'`)
+    fs.writeFileSync(
+      path.join(inputDir, 'pages.json'),
+      JSON.stringify({ pages: [{ path: 'pages/index/index' }] })
+    )
+    const bundle = await rollup({
+      input: entry,
+      preserveEntrySignatures: false,
+      plugins: [
+        uniAppPagesPlugin(),
+        {
+          name: 'page-fixture',
+          transform(_, id) {
+            if (id.endsWith('.vue')) {
+              return { code: 'export default {}', map: { mappings: '' } }
+            }
+          },
+        },
+      ],
+    })
+    try {
+      const fileName = `assets/${PAGES_JSON_UTS}.js`
+      const { output } = await bundle.generate({
+        format: 'esm',
+        chunkFileNames: 'assets/[name].js',
+        manualChunks: createAppServiceManualChunks(true, inputDir),
+        sourcemap: true,
+      })
+      const pagesChunk = output.find((file) => file.fileName === fileName)
+      expect(pagesChunk?.type === 'chunk' && pagesChunk.code).toMatch(
+        /export \{\};\n\/\/# sourceMappingURL=pages-json-uts\.js\.map\n$/
+      )
+      expect(
+        output
+          .filter(
+            (file) => file.type === 'chunk' && file.code.includes('export {};')
+          )
+          .map((file) => file.fileName)
+      ).toEqual([fileName])
+    } finally {
+      await bundle.close()
+    }
   })
 })
