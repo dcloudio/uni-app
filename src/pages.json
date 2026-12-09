@@ -155,7 +155,10 @@
 			"path": "pages/component/page-container/page-container",
 			"group": "0,1,5",
 			"style": {
-				"navigationBarTitleText": "page-container | 页面容器组件"
+				"navigationBarTitleText": "page-container | 页面容器组件",
+				"mp-alipay": {
+					"allowsBounceVertical": "NO"
+				}
 			}
 		},
 		// #ifndef MP-ALIPAY

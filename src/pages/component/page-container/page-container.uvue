@@ -1,5 +1,5 @@
 <template>
-  <scroll-view style="flex: 1">
+  <scroll-view style="flex: 1" :direction="backgroundScrollLocked ? 'none' : 'vertical'">
     <page-intro
       content="本页演示 page-container 页面容器，用于在页面内创建弹出层效果，支持拦截返回操作：顶部/底部/左侧/右侧/居中弹出、圆角、遮罩与透明蒙层、下滑关闭等能力，通过按钮触发不同展示。"></page-intro>
     <view class="uni-padding-wrap uni-common-mt">
@@ -107,82 +107,6 @@
     </view>
     <!-- #endif -->
 
-    <page-container <!-- #ifdef MP -->
-      v-if="containerShow"
-      <!-- #endif -->
-      :show="containerShow" :position="containerPosition" :round="containerRound"
-      :overlay="containerOverlay" :overlay-style="containerOverlayStyle"
-      :custom-style="containerCustomStyle"
-      :close-on-slide-down="containerCloseOnSlideDown" @afterleave="onAfterLeave">
-      <view class="container">
-        <text class="container-title">{{ containerTitle }}</text>
-        <scroll-view v-if="enableScrollThrough" style="height: 200px;margin-bottom: 15px; padding: 10px;">
-          <text class="container-content">{{ containerContent }}</text>
-        </scroll-view>
-        <text v-else class="container-content">{{ containerContent }}</text>
-        <button @click="closeContainer" type="primary">关闭容器</button>
-        <button class="mt-5" @click="navigateBack">后退页面</button>
-      </view>
-    </page-container>
-
-    <!-- #ifndef MP -->
-    <!-- 多层堆叠弹层 - 第1层 -->
-    <page-container v-if="showStackedPop1" :show="showStackedPop1" position="center" @afterleave="closeStackedLayer1">
-      <view class="stacked-container stacked-container-level-1" style="width: 360px;">
-        <text class="container-title">第1层弹层</text>
-        <text class="container-content">这是第1层弹层,点击下方按钮可以打开第2层</text>
-        <view style="flex-direction: row; justify-content: space-around;">
-          <button @click="showStackedLayer2" size="default" type="primary">打开第2层</button>
-          <button @click="closeStackedLayer1" size="default">关闭本层</button>
-        </view>
-      </view>
-    </page-container>
-
-    <!-- 多层堆叠弹层 - 第2层 -->
-    <page-container v-if="showStackedPop2" :show="showStackedPop2" position="center" @afterleave="closeStackedLayer2">
-      <view class="stacked-container stacked-container-level-2" style="width: 340px;">
-        <text class="container-title">第2层弹层</text>
-        <text class="container-content">这是第2层弹层,点击下方按钮可以打开第3层</text>
-        <view style="flex-direction: row; justify-content: space-around;">
-          <button @click="showStackedLayer3" size="default" type="primary">打开第3层</button>
-          <button @click="closeStackedLayer2" size="default">关闭本层</button>
-        </view>
-      </view>
-    </page-container>
-
-    <!-- 多层堆叠弹层 - 第3层 -->
-    <page-container v-if="showStackedPop3" :show="showStackedPop3" position="center" @afterleave="closeStackedLayer3">
-      <view class="stacked-container stacked-container-level-3" style="width: 300px;">
-        <text class="container-title">第3层弹层</text>
-        <text class="container-content">这是第3层弹层,最顶层的弹层</text>
-        <button @click="closeStackedLayer3" size="default">关闭本层</button>
-      </view>
-    </page-container>
-    <!-- #endif -->
-
-    <!-- 跟随元素对齐的弹层 -->
-    <page-container <!-- #ifdef MP -->
-      v-if="showAlignContainer"
-      <!-- #endif -->
-      :show="showAlignContainer" position="center" overlay-style="background-color: rgba(0, 0, 0, 0.1);"
-      :custom-style="alignContainerStyle"
-      @afterleave="closeAlignContainer">
-      <view class="align-shell">
-        <view class="align-arrow" :style="alignArrowStyle"></view>
-        <view class="align-container">
-          <view class="align-menu-item" hover-class="align-menu-item-hover" @click="onAlignMenuClick('菜单1')">
-            <text class="align-menu-text">菜单1</text>
-          </view>
-          <view class="align-menu-item" hover-class="align-menu-item-hover" @click="onAlignMenuClick('菜单2')">
-            <text class="align-menu-text">菜单2</text>
-          </view>
-          <view class="align-menu-item align-menu-item-last" hover-class="align-menu-item-hover"
-            @click="closeAlignContainer">
-            <text class="align-menu-text">关闭</text>
-          </view>
-        </view>
-      </view>
-    </page-container>
     <!-- duration、z-index、生命周期和遮罩点击 -->
     <view class="uni-padding-wrap uni-common-mt">
       <view class="uni-title uni-common-mt">
@@ -194,19 +118,6 @@
       <button class="mt-5" @click="openDurationContainer">打开属性示例弹层</button>
     </view>
 
-    <page-container id="duration-test-container"
-      <!-- #ifdef MP -->
-      v-if="durationContainerMounted"
-      <!-- #endif -->
-      :show="exampleData.durationContainerShow" position="bottom"
-      :duration="exampleData.containerDuration" @afterleave="onDurationContainerAfterLeave">
-      <view class="container">
-        <text class="container-title">动画时长测试</text>
-        <text class="container-content">当前动画时长：{{ exampleData.containerDuration }}ms</text>
-        <button type="primary" @click="exampleData.durationContainerShow = false">关闭容器</button>
-      </view>
-    </page-container>
-
     <!-- #ifndef MP -->
     <view class="uni-padding-wrap uni-common-mt">
       <view class="uni-title uni-common-mt">
@@ -217,27 +128,6 @@
       <button id="open-z-index-high" class="mt-5" :disabled="exampleData.zIndexAShow || exampleData.zIndexBShow" @click="openZIndexExample(300)">打开 A=200、B=300</button>
       <text id="z-index-hit-result">最近点击：{{ exampleData.zIndexHit }}</text>
     </view>
-
-    <page-container id="z-index-layer-a" :show="exampleData.zIndexAShow" position="bottom" :overlay="false" :z-index="200"
-      custom-style="width: 85%; left: 0; right: auto;" @afterenter="openZIndexLayerB" @afterleave="closeZIndexExample">
-      <view class="uni-container z-index-card-a" @click="exampleData.zIndexHit = 'A（蓝色）'">
-        <text class="uni-h3 z-index-card-text">A（蓝色）z-index=200</text>
-        <text class="uni-common-mb z-index-card-text">点击两层重叠空白区域，测试弹层响应</text>
-        <text class="uni-common-mb z-index-card-text">最近点击：{{ exampleData.zIndexHit }}</text>
-        <button size="mini" @click.stop="toggleZIndexLayerB">切换 B 层级（当前 {{ exampleData.zIndexBValue }}）</button>
-        <button class="mt-5" size="mini" @click.stop="closeZIndexExample">关闭两层</button>
-      </view>
-    </page-container>
-    <page-container id="z-index-layer-b" :show="exampleData.zIndexBShow" position="bottom" :overlay="false" :z-index="exampleData.zIndexBValue"
-      custom-style="width: 85%; left: auto; right: 0;" @afterenter="exampleData.zIndexBReady = true" @afterleave="closeZIndexExample">
-      <view class="uni-container z-index-card-b" @click="exampleData.zIndexHit = 'B（橙色）'">
-        <text class="uni-h3 z-index-card-text">B（橙色）z-index={{ exampleData.zIndexBValue }}</text>
-        <text class="uni-common-mb z-index-card-text">点击两层重叠空白区域，测试弹层响应</text>
-        <text class="uni-common-mb z-index-card-text">最近点击：{{ exampleData.zIndexHit }}</text>
-        <button size="mini" @click.stop="toggleZIndexLayerB">切换 B 层级（当前 {{ exampleData.zIndexBValue }}）</button>
-        <button class="mt-5" size="mini" @click.stop="closeZIndexExample">关闭两层</button>
-      </view>
-    </page-container>
 
     <!-- #endif -->
 
@@ -251,28 +141,136 @@
       <text class="uni-info uni-btn-v">点击遮罩额外触发 clickoverlay。</text>
       <text id="container-event-log">{{ exampleData.eventContainerLog.join(' → ') }}</text>
     </view>
-
-    <page-container id="event-test-container"
-      <!-- #ifdef MP -->
-      v-if="eventContainerMounted"
-      <!-- #endif -->
-      :show="exampleData.eventContainerShow" position="bottom" :duration="500"
-      @clickoverlay="recordContainerEvent('clickoverlay')"
-      @beforeenter="recordContainerEvent('beforeenter')"
-      @enter="recordContainerEvent('enter')"
-      @afterenter="recordContainerEvent('afterenter')"
-      @beforeleave="recordContainerEvent('beforeleave')"
-      @leave="recordContainerEvent('leave')"
-      @afterleave="onEventContainerAfterLeave">
-      <view class="container">
-        <text class="container-title">生命周期事件测试</text>
-        <text class="container-content">{{ exampleData.eventContainerLog.join(' → ') }}</text>
-        <button id="close-event-container" type="primary" @click="closeEventContainer">关闭并观察退出事件</button>
-      </view>
-    </page-container>
-
-    <!-- 新增示例结束 -->
   </scroll-view>
+
+  <page-container <!-- #ifdef MP -->
+    v-if="containerShow"
+    <!-- #endif -->
+    :show="containerShow" :position="containerPosition" :round="containerRound"
+    :overlay="containerOverlay" :overlay-style="containerOverlayStyle"
+    :custom-style="containerCustomStyle"
+    :close-on-slide-down="containerCloseOnSlideDown" @afterleave="onAfterLeave">
+    <view class="container">
+      <text class="container-title">{{ containerTitle }}</text>
+      <scroll-view v-if="enableScrollThrough" style="height: 200px;margin-bottom: 15px; padding: 10px;">
+        <text class="container-content">{{ containerContent }}</text>
+      </scroll-view>
+      <text v-else class="container-content">{{ containerContent }}</text>
+      <button @click="closeContainer" type="primary">关闭容器</button>
+      <button class="mt-5" @click="navigateBack">后退页面</button>
+    </view>
+  </page-container>
+
+  <!-- #ifndef MP -->
+  <!-- 多层堆叠弹层 - 第1层 -->
+  <page-container v-if="showStackedPop1" :show="showStackedPop1" position="center" @afterleave="closeStackedLayer1">
+    <view class="stacked-container stacked-container-level-1" style="width: 360px;">
+      <text class="container-title">第1层弹层</text>
+      <text class="container-content">这是第1层弹层,点击下方按钮可以打开第2层</text>
+      <view style="flex-direction: row; justify-content: space-around;">
+        <button @click="showStackedLayer2" size="default" type="primary">打开第2层</button>
+        <button @click="closeStackedLayer1" size="default">关闭本层</button>
+      </view>
+    </view>
+  </page-container>
+
+  <!-- 多层堆叠弹层 - 第2层 -->
+  <page-container v-if="showStackedPop2" :show="showStackedPop2" position="center" @afterleave="closeStackedLayer2">
+    <view class="stacked-container stacked-container-level-2" style="width: 340px;">
+      <text class="container-title">第2层弹层</text>
+      <text class="container-content">这是第2层弹层,点击下方按钮可以打开第3层</text>
+      <view style="flex-direction: row; justify-content: space-around;">
+        <button @click="showStackedLayer3" size="default" type="primary">打开第3层</button>
+        <button @click="closeStackedLayer2" size="default">关闭本层</button>
+      </view>
+    </view>
+  </page-container>
+
+  <!-- 多层堆叠弹层 - 第3层 -->
+  <page-container v-if="showStackedPop3" :show="showStackedPop3" position="center" @afterleave="closeStackedLayer3">
+    <view class="stacked-container stacked-container-level-3" style="width: 300px;">
+      <text class="container-title">第3层弹层</text>
+      <text class="container-content">这是第3层弹层,最顶层的弹层</text>
+      <button @click="closeStackedLayer3" size="default">关闭本层</button>
+    </view>
+  </page-container>
+
+  <page-container id="z-index-layer-a" :show="exampleData.zIndexAShow" position="bottom" :overlay="false" :z-index="200"
+    custom-style="width: 85%; left: 0; right: auto;" @afterenter="openZIndexLayerB" @afterleave="closeZIndexExample">
+    <view class="uni-container z-index-card-a" @click="exampleData.zIndexHit = 'A（蓝色）'">
+      <text class="uni-h3 z-index-card-text">A（蓝色）z-index=200</text>
+      <text class="uni-common-mb z-index-card-text">点击两层重叠空白区域，测试弹层响应</text>
+      <text class="uni-common-mb z-index-card-text">最近点击：{{ exampleData.zIndexHit }}</text>
+      <button size="mini" @click.stop="toggleZIndexLayerB">切换 B 层级（当前 {{ exampleData.zIndexBValue }}）</button>
+      <button class="mt-5" size="mini" @click.stop="closeZIndexExample">关闭两层</button>
+    </view>
+  </page-container>
+  <page-container id="z-index-layer-b" :show="exampleData.zIndexBShow" position="bottom" :overlay="false" :z-index="exampleData.zIndexBValue"
+    custom-style="width: 85%; left: auto; right: 0;" @afterenter="exampleData.zIndexBReady = true" @afterleave="closeZIndexExample">
+    <view class="uni-container z-index-card-b" @click="exampleData.zIndexHit = 'B（橙色）'">
+      <text class="uni-h3 z-index-card-text">B（橙色）z-index={{ exampleData.zIndexBValue }}</text>
+      <text class="uni-common-mb z-index-card-text">点击两层重叠空白区域，测试弹层响应</text>
+      <text class="uni-common-mb z-index-card-text">最近点击：{{ exampleData.zIndexHit }}</text>
+      <button size="mini" @click.stop="toggleZIndexLayerB">切换 B 层级（当前 {{ exampleData.zIndexBValue }}）</button>
+      <button class="mt-5" size="mini" @click.stop="closeZIndexExample">关闭两层</button>
+    </view>
+  </page-container>
+  <!-- #endif -->
+
+  <!-- 跟随元素对齐的弹层 -->
+  <page-container <!-- #ifdef MP -->
+    v-if="showAlignContainer"
+    <!-- #endif -->
+    :show="showAlignContainer" position="center" overlay-style="background-color: rgba(0, 0, 0, 0.1);"
+    :custom-style="alignContainerStyle"
+    @afterleave="closeAlignContainer">
+    <view class="align-shell">
+      <view class="align-arrow" :style="alignArrowStyle"></view>
+      <view class="align-container">
+        <view class="align-menu-item" hover-class="align-menu-item-hover" @click="onAlignMenuClick('菜单1')">
+          <text class="align-menu-text">菜单1</text>
+        </view>
+        <view class="align-menu-item" hover-class="align-menu-item-hover" @click="onAlignMenuClick('菜单2')">
+          <text class="align-menu-text">菜单2</text>
+        </view>
+        <view class="align-menu-item align-menu-item-last" hover-class="align-menu-item-hover"
+          @click="closeAlignContainer">
+          <text class="align-menu-text">关闭</text>
+        </view>
+      </view>
+    </view>
+  </page-container>
+  <page-container id="duration-test-container"
+    <!-- #ifdef MP -->
+    v-if="durationContainerMounted"
+    <!-- #endif -->
+    :show="exampleData.durationContainerShow" position="bottom"
+    :duration="exampleData.containerDuration" @afterleave="onDurationContainerAfterLeave">
+    <view class="container">
+      <text class="container-title">动画时长测试</text>
+      <text class="container-content">当前动画时长：{{ exampleData.containerDuration }}ms</text>
+      <button type="primary" @click="exampleData.durationContainerShow = false">关闭容器</button>
+    </view>
+  </page-container>
+
+  <page-container id="event-test-container"
+    <!-- #ifdef MP -->
+    v-if="eventContainerMounted"
+    <!-- #endif -->
+    :show="exampleData.eventContainerShow" position="bottom" :duration="500"
+    @clickoverlay="recordContainerEvent('clickoverlay')"
+    @beforeenter="recordContainerEvent('beforeenter')"
+    @enter="recordContainerEvent('enter')"
+    @afterenter="recordContainerEvent('afterenter')"
+    @beforeleave="recordContainerEvent('beforeleave')"
+    @leave="recordContainerEvent('leave')"
+    @afterleave="onEventContainerAfterLeave">
+    <view class="container">
+      <text class="container-title">生命周期事件测试</text>
+      <text class="container-content">{{ exampleData.eventContainerLog.join(' → ') }}</text>
+      <button id="close-event-container" type="primary" @click="closeEventContainer">关闭并观察退出事件</button>
+    </view>
+  </page-container>
 </template>
 
 <script setup lang="ts">
@@ -590,6 +588,14 @@
   // 保留实例直到退出动画结束，避免 v-if 提前销毁导致退出事件丢失。
   const durationContainerMounted = ref(false)
   const eventContainerMounted = ref(false)
+
+  const backgroundScrollLocked = computed(() =>
+    containerShow.value || showAlignContainer.value ||
+    showStackedPop1.value || showStackedPop2.value || showStackedPop3.value ||
+    exampleData.zIndexAShow || exampleData.zIndexBShow ||
+    durationContainerMounted.value || eventContainerMounted.value
+  )
+
   const openDurationContainer = () => {
     durationContainerMounted.value = true
     exampleData.durationContainerShow = true

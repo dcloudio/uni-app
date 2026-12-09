@@ -1,230 +1,231 @@
 {
-	"name": "Hello uni-app x",
-	"appid": "__UNI__HelloUniAppX",
-	"description": "",
-	"versionName": "2.3.8",
-	"versionCode": 20308,
-	"uni-app-x": {
-		"styleIsolationVersion": "2",
-		"vapor-default-script-lang": "ts",
-		"vapor": true,
-		"vapor-render-target": "bytecode"
-	},
-	"vueVersion": "3",
-	"uniStatistics": {
-		"enable": true,
-		"type": "public",
-		"debug": true,
-		"version": "2",
-		"reportInterval": "10"
-	},
-	"workers": "workers",
-	/* 微信小程序平台配置 */
-	"mp-weixin": {
-		"darkmode": true,
-		"appid": "",
-		"setting": {
-			"urlCheck": false,
-			"minified": true
-		},
-		"usingComponents": true,
-		"resizable": true,
-		"frameset": true,
-		"libVersion": "3.7.12",
-		"requiredPrivateInfos": [
-			"getLocation",
-			"onLocationChange",
-			"startLocationUpdateBackground"
-		],
-		"permission": {
-			"scope.userLocation": {
-				"desc": "你的位置信息将用于小程序位置接口的效果展示"
-			}
-		},
-		"unipush": {
-			"enable": true
-		},
-		"optimization": {
-			"subPackages": true
-		}
-	},
-	/* app平台配置 */
-	"app": {
-		"defaultAppTheme": "auto",
-		"distribute": {
-			/* android打包配置 */
-			"modules": {
-				"uni-ad": {
-					"gdt": {}
-				}
-			}
-		}
-	},
-	/* app-harmony平台配置 */
-	"app-harmony": {
-		"distribute": {
-			"bundleName": "io.dcloud.uniappx",
-			"modules": {
-				"uni-payment": {
-					"alipay": {},
-					"wxpay": {}
-				},
-				"uni-location": {
-					"system": {}
-				},
-				"uni-push": {},
-				"uni-map": {
-					"tencent": {}
-				},
-				"uni-verify": {},
-				"uni-facialVerify": {},
-				"uni-oauth": {
-					"huawei": {
-						"client_id": "6917567445824957002"
-					},
-					"weixin": {
-						"appid": "wxd1b990d3136e369c"
-					}
-				},
-				"uni-share": {
-					"weixin": {
-						"appid": "wxd1b990d3136e369c"
-					}
-				}
-			},
-			"icons": {
-				"foreground": "package/D-1024.png",
-				"background": "package/background-white.png"
-			},
-			"splashScreens": {
-				"startWindowIcon": "package/icon256.png"
-			},
-			"deviceTypes": [
-				"phone",
-				"tablet"
-			],
-			"deviceArchs": [
-				"arm64-v8a"
-			],
-			"no-debug": true
-		}
-	},
-	/* web平台配置 */
-	"web": {
-		"darkmode": true,
-		"router": {
-			"base": "/web/",
-			"mode": ""
-		},
-		"sdkConfigs": {
-			"maps": {
-				"tencent": {
-					"key": ""
-				}
-			}
-		},
-		"unipush": {
-			"enable": true
-		}
-	},
-	"app-android": {
-		"distribute": {
-			"modules": {
-				"uni-barcode-scanning": {},
-				"uni-network-cronet": {},
-				"uni-location": {
-					"system": {},
-					"tencent": {
-						"key": ""
-					}
-				},
-				"uni-map": {
-					"tencent": {
-						"key": ""
-					}
-				},
-				"uni-oauth": {
-					"weixin": {
-						"appid": ""
-					}
-				},
-				"uni-payment": {
-					"alipay": {},
-					"wxpay": {
-						"appid": ""
-					}
-				},
-				"uni-push": {},
-				"uni-share": {
-					"weixin": {
-						"appid": ""
-					}
-				}
-			},
-			"icons": {
-				"xxhdpi": "package/icon144.png",
-				"xxxhdpi": "package/icon192.png"
-			},
-			"splashScreens": {
-				"default": {}
-			},
-			"abiFilters": [
-				"arm64-v8a"
-			],
-			"disableLegacyPackaging": true,
-			"schemes": "hellouniappx,uniappxhello"
-		}
-	},
-	"app-ios": {
-		"distribute": {
-			"modules": {
-				"uni-barcode-scanning": {},
-				"uni-location": {
-					"system": {},
-					"tencent": {
-						"key": ""
-					}
-				},
-				"uni-map": {
-					"tencent": {
-						"key": ""
-					}
-				},
-				"uni-oauth": {
-					"weixin": {
-						"appid": "",
-						"universalLink": ""
-					}
-				},
-				"uni-payment": {
-					"alipay": {},
-					"wxpay": {
-						"appid": "",
-						"universalLink": ""
-					}
-				},
-				"uni-push": {},
-				"uni-share": {
-					"weixin": {
-						"appid": "",
-						"universalLink": ""
-					}
-				}
-			},
-			"icons": {
-				"appstore": "package/icon1024.png"
-			},
-			"splashScreens": {}
-		}
-	},
-	"mp-alipay": {
-		"unipush": {
-			"enable": true
-		},
-		"optimization": {
-			"subPackages": true
-		},
-		"darkmode": true,
-		"appid": ""
-	}
+  "name": "Hello uni-app x",
+  "appid": "__UNI__HelloUniAppX",
+  "description": "",
+  "versionName": "2.4.1",
+  "versionCode": 20401,
+  "uni-app-x": {
+    "styleIsolationVersion": "2",
+    "vapor-default-script-lang": "ts",
+    "vapor": true,
+    "vapor-render-target": "bytecode"
+  },
+  "vueVersion": "3",
+  "uniStatistics": {
+    "enable": true,
+    "type": "public",
+    "debug": true,
+    "version": "2",
+    "reportInterval": "10"
+  },
+  "workers": "workers",
+  /* app平台配置 */
+  "app": {
+    "defaultAppTheme": "auto",
+    "distribute": {
+      "modules": {
+        "uni-ad": {
+          "gdt": {}
+        }
+      }
+    }
+  },
+  /* app-android平台配置 */
+  "app-android": {
+    "distribute": {
+      "modules": {
+        "uni-barcode-scanning": {},
+        "uni-network-cronet": {},
+        "uni-location": {
+          "system": {},
+          "tencent": {
+            "key": ""
+          }
+        },
+        "uni-map": {
+          "tencent": {
+            "key": ""
+          }
+        },
+        "uni-oauth": {
+          "weixin": {
+            "appid": ""
+          }
+        },
+        "uni-payment": {
+          "alipay": {},
+          "wxpay": {
+            "appid": ""
+          }
+        },
+        "uni-push": {},
+        "uni-share": {
+          "weixin": {
+            "appid": ""
+          }
+        }
+      },
+      "icons": {
+        "xxhdpi": "package/icon144.png",
+        "xxxhdpi": "package/icon192.png"
+      },
+      "splashScreens": {
+        "default": {}
+      },
+      "abiFilters": [
+        "arm64-v8a"
+      ],
+      "disableLegacyPackaging": true,
+      "schemes": "hellouniappx,uniappxhello"
+    }
+  },
+  /* app-ios平台配置 */
+  "app-ios": {
+    "distribute": {
+      "modules": {
+        "uni-barcode-scanning": {},
+        "uni-location": {
+          "system": {},
+          "tencent": {
+            "key": ""
+          }
+        },
+        "uni-map": {
+          "tencent": {
+            "key": ""
+          }
+        },
+        "uni-oauth": {
+          "weixin": {
+            "appid": "",
+            "universalLink": ""
+          }
+        },
+        "uni-payment": {
+          "alipay": {},
+          "wxpay": {
+            "appid": "",
+            "universalLink": ""
+          }
+        },
+        "uni-push": {},
+        "uni-share": {
+          "weixin": {
+            "appid": "",
+            "universalLink": ""
+          }
+        }
+      },
+      "icons": {
+        "appstore": "package/icon1024.png"
+      },
+      "splashScreens": {}
+    }
+  },
+  /* app-harmony平台配置 */
+  "app-harmony": {
+    "distribute": {
+      "bundleName": "io.dcloud.uniappx",
+      "modules": {
+        "uni-payment": {
+          "alipay": {},
+          "wxpay": {}
+        },
+        "uni-location": {
+          "system": {}
+        },
+        "uni-push": {},
+        "uni-map": {
+          "tencent": {}
+        },
+        "uni-verify": {},
+        "uni-facialVerify": {},
+        "uni-oauth": {
+          "huawei": {
+            "client_id": "6917567445824957002"
+          },
+          "weixin": {
+            "appid": "wxd1b990d3136e369c"
+          }
+        },
+        "uni-share": {
+          "weixin": {
+            "appid": "wxd1b990d3136e369c"
+          }
+        }
+      },
+      "icons": {
+        "foreground": "package/D-1024.png",
+        "background": "package/background-white.png"
+      },
+      "splashScreens": {
+        "startWindowIcon": "package/icon256.png"
+      },
+      "deviceTypes": [
+        "phone",
+        "tablet"
+      ],
+      "deviceArchs": [
+        "arm64-v8a"
+      ],
+      "no-debug": true
+    }
+  },
+  /* web平台配置 */
+  "web": {
+    "darkmode": true,
+    "router": {
+      "base": "/web/",
+      "mode": ""
+    },
+    "sdkConfigs": {
+      "maps": {
+        "tencent": {
+          "key": ""
+        }
+      }
+    },
+    "unipush": {
+      "enable": true
+    }
+  },
+  /* 微信小程序平台配置 */
+  "mp-weixin": {
+    "darkmode": true,
+    "appid": "",
+    "setting": {
+      "urlCheck": false,
+      "minified": true
+    },
+    "usingComponents": true,
+    "resizable": true,
+    "frameset": true,
+    "libVersion": "3.7.12",
+    "requiredPrivateInfos": [
+      "getLocation",
+      "onLocationChange",
+      "startLocationUpdateBackground"
+    ],
+    "permission": {
+      "scope.userLocation": {
+        "desc": "你的位置信息将用于小程序位置接口的效果展示"
+      }
+    },
+    "unipush": {
+      "enable": true
+    },
+    "optimization": {
+      "subPackages": true
+    }
+  },
+  "mp-alipay": {
+    "unipush": {
+      "enable": true
+    },
+    "optimization": {
+      "subPackages": true
+    },
+    "darkmode": true,
+    "appid": ""
+  }
 }

@@ -531,11 +531,11 @@ export type SetTabBarItemOptions = {
      *  "app": {
      *    "android": {"uniVer": "√", "unixVer": "3.91","unixVaporVer": "5.22"},
      *    "ios": {"uniVer": "√", "unixVer": "4.11","unixVaporVer": "5.14"},
-     *    "harmony": {"uniVer": "4.23", "unixVer": "4.61","unixVaporVer": "5.0"}
+     *    "harmony": {"uniVer": "x", "unixVer": "x", "unixVaporVer": "x"}
      *  },
      *  "mp": {
-     *    "weixin": {"uniVer": "√", "unixVer": "4.41"},
-     *    "alipay": {"uniVer": "√", "unixVer": "5.31"},
+     *    "weixin": {"uniVer": "x", "unixVer": "x"},
+     *    "alipay": {"uniVer": "x", "unixVer": "x"},
      *    "baidu": {"uniVer": "√"},
      *    "toutiao": {"uniVer": "√"},
      *    "lark": {"uniVer": "√"},

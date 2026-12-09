@@ -905,8 +905,10 @@
     let autoplayStopHandle: (() => void) | null = null;
     let loopStopHandle: (() => void) | null = null;
     let durationStopHandle: (() => void) | null = null;
+    let disposed = false;
     onMounted(() => {
       nextTick(() => {
+        if (disposed) return;
         watchEffect(() => {
           muted.value = props.muted === true;
         });
@@ -986,6 +988,7 @@
       })
     })
     onBeforeUnmount(() => {
+      disposed = true;
       // #ifdef APP-ANDROID || APP-IOS
       httpCacheStopHandle?.();
       headerStopHandle?.();

@@ -52,6 +52,7 @@ export const getWindowInfo: GetWindowInfo = defineSyncApi<GetWindowInfoResult>(
     (): GetWindowInfoResult => {
         const result = internalGetWindowInfo() as GetWindowInfoResult
         // #ifdef UNI-APP-X
+        result.iosOcclusion = null
         result.division = []
         result.screenCornerMetrics = null
         // #endif

@@ -36,7 +36,7 @@
     </view>
 
     <!-- 显示当前值 -->
-    <text flatten v-if="props.showValue" style="width: 35px;color: #888;font-size: 14px;align-self: center;margin-left: 5px;white-space: nowrap;">
+    <text flatten v-if="props.showValue" class="slider-value" style="width: 35px;font-size: 14px;align-self: center;margin-left: 5px;white-space: nowrap;">
       {{ currentValue }}
     </text>
   </view>
@@ -1134,13 +1134,13 @@
     height: 2px;
     position: absolute;
     z-index: 0;
-    background-color: #e9e9e9;
+    background-color: var(--uni-noborder-click-fill);
   }
 
   .slider-track-fill {
     width: 100%;
     height: 2px;
-    background-color: #007aff;
+    background-color: var(--uni-primary-color);
     position: absolute;
     transform-origin: left center;
     z-index: 1;
@@ -1164,7 +1164,11 @@
   }
 
   .slider-track-fill-disabled {
-    background-color: #ccc;
+    background-color: #ccc;;
+  }
+
+  .slider-value {
+    color: var(--uni-secondary-text);
   }
 
   /* #ifdef WEB */
@@ -1175,14 +1179,9 @@
 
   /* #ifdef WEB */
   .slider-handle:focus-visible {
-    outline: 1px solid #007aff;
+    outline: 1px solid var(--uni-primary-focus);
     outline-offset: 1px;
   }
   /* #endif */
 
-  @media (prefers-color-scheme: dark) {
-    .slider-track-bg {
-      background-color: #343434;
-    }
-  }
 </style>

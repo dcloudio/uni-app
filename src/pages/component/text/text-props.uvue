@@ -380,11 +380,11 @@ function setHeightText() {
   data.heightText = "修改设置高度文本";
 }
 
-function getBoundingClientRectForTest() : DOMRect | null {
+function getBoundingClientRectForTest() {
   return uni.getElementById('nested-text2')?.getBoundingClientRect();
 }
 
-function getSingleCharacterRectForTest(id : string) : DOMRect | null {
+function getSingleCharacterRectForTest(id : string) {
   return uni.getElementById(id)?.getBoundingClientRect() ?? null;
 }
 

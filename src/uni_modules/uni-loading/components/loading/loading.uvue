@@ -328,6 +328,10 @@ onUnmounted(() => {
 .default {
   width: 16px;
   height: 16px;
+  /* #ifdef (WEB || MP) && VUE3-VAPOR */
+  color: var(--uni-text);
+  border-color: currentColor;
+  /* #endif */
 }
 .defaultNativeView {
   width: 100%;
@@ -377,7 +381,7 @@ onUnmounted(() => {
 }
 /* #endif */
 
-/* #ifdef WEB || MP || VUE3-VAPOR */
+/* #ifdef (WEB || MP) && !VUE3-VAPOR */
 @media (prefers-color-scheme: dark) {
   .default {
     color: #fff;

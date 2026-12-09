@@ -1,7 +1,7 @@
 import { GetSystemInfoOptions, GetSystemInfo, GetSystemInfoResult, SafeArea, SafeAreaInsets, GetSystemInfoSync, GetWindowInfo, GetWindowInfoResult } from "../interface.uts";
 import { UTSiOS } from "DCloudUTSFoundation";
 // #ifdef VUE3-VAPOR
-import { CutoutRect, UniRect } from "../interface.uts";
+import { CutoutRect, IOSOcclusion, UniRect } from "../interface.uts";
 import { NSNull } from 'Foundation';
 // #endif
 import { UIDevice, UIInterfaceOrientation } from 'UIKit';
@@ -131,6 +131,25 @@ function getCutoutArea(window: Map<string, any>): Array<CutoutRect> {
 	return result
 }
 
+function getIOSOcclusion(window: Map<string, any>): IOSOcclusion | null {
+	const value = window.get("iosOcclusion")
+	if (value == null || UTSiOS.instanceof(value, NSNull.self)) {
+		return null
+	}
+	const rect = value as Map<string, any>
+	const center = rect.get("alignmentCenterX")
+	const alignmentCenterX: number | null = center == null || UTSiOS.instanceof(center, NSNull.self)
+		? null : center as number
+	const result: IOSOcclusion = {
+		left: getWindowInfoNumber(rect, "left"),
+		top: getWindowInfoNumber(rect, "top"),
+		right: getWindowInfoNumber(rect, "right"),
+		bottom: getWindowInfoNumber(rect, "bottom"),
+		alignmentCenterX: alignmentCenterX
+	}
+	return result
+}
+
 function getScreenCornerMetrics(window: Map<string, any>): UTSJSONObject | null {
 	const metrics = window.get("screenCornerMetrics")
 	if (metrics == null || UTSiOS.instanceof(metrics, NSNull.self)) {
@@ -171,6 +190,7 @@ function getWindowInfoResult(): GetWindowInfoResult {
 		safeAreaInsets: safeAreaInsets,
 		screenTop: getWindowInfoNumber(window, "screenTop"),
 		cutoutArea: getCutoutArea(window),
+		iosOcclusion: getIOSOcclusion(window),
 		division: getDivision(window),
 		screenCornerMetrics: getScreenCornerMetrics(window)
 	}
@@ -244,6 +264,7 @@ function getWindowInfoResult() : GetWindowInfoResult {
 		screenTop: screenTop,
 		// #ifdef UNI-APP-X
 		cutoutArea: null,
+		iosOcclusion: null,
 		division: [],
 		screenCornerMetrics: null
 		// #endif

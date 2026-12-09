@@ -15,5 +15,9 @@ export class UniLoadingElement extends UniVueElement { }
 // #ifdef MP
 // vapor 临时处理
 class UniViewElementImpl extends UniElement { }
-export class UniLoadingElement extends UniViewElementImpl { }
+export class UniLoadingElement extends UniViewElementImpl {
+  get uniTagName(): string {
+    return 'LOADING'
+  }
+}
 // #endif

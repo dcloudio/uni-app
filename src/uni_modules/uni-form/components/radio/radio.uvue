@@ -412,7 +412,7 @@
     width: 24px;
     height: 24px;
     border: 1px solid #d1d1d1;
-    background-color: #ffffff;
+    background-color: var(--uni-field-fill);
     border-radius: 50%;
     /* #ifdef WEB */
     /* Web 蒸汽模式下 text 的 display 默认为 block，需设为 flex 使图标居中。 */
@@ -438,7 +438,7 @@
     .uni-radio-view:not(.uni-radio-disabled):not(.uni-radio-active):hover,
     .uni-radio:hover > .uni-radio-view:not(.uni-radio-disabled):not(.uni-radio-active),
     .uni-radio-view.uni-radio-hover:not(.uni-radio-disabled):not(.uni-radio-active) {
-      border-color: #007aff;
+      border-color: var(--uni-primary-color);
     }
   }
 
@@ -446,7 +446,7 @@
     .uni-radio-view:not(.uni-radio-disabled):not(.uni-radio-active):hover,
     .uni-radio:hover > .uni-radio-view:not(.uni-radio-disabled):not(.uni-radio-active),
     .uni-radio-view.uni-radio-hover:not(.uni-radio-disabled):not(.uni-radio-active) {
-      border-color: #409cff;
+      border-color: var(--uni-primary-color);
     }
   }
   /* #endif */
@@ -458,8 +458,8 @@
   }
 
   .uni-radio-active {
-    background-color: #007AFF;
-    border-color: #007AFF;
+    background-color: var(--uni-primary-color);
+    border-color: var(--uni-primary-color);
   }
 
   @media (prefers-color-scheme: dark) {
@@ -475,8 +475,8 @@
     }
 
     .uni-radio-active {
-      background-color: #409cff;
-      border-color: #409cff;
+      background-color: var(--uni-primary-color);
+      border-color: var(--uni-primary-color);
       color: #ffffff;
     }
   }

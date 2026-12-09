@@ -355,7 +355,7 @@
     height: 32px;
     border-radius: 16px;
     padding: 2px 0;
-    background-color: #e9e9e9;
+    background-color: var(--uni-noborder-click-fill);
   }
 
   .uni-switch.transition-enabled {
@@ -390,7 +390,7 @@
   }
 
   .uni-switch-active {
-    background-color: #007aff;
+    background-color: var(--uni-primary-color);
   }
 
   .uni-switch-thumb {
@@ -413,11 +413,11 @@
 
   @media (prefers-color-scheme: dark) {
     .uni-switch {
-      background-color: #343434;
+      background-color: var(--uni-noborder-click-fill);
     }
 
     .uni-switch-active {
-      background-color: #409cff;
+      background-color: var(--uni-primary-color);
     }
   }
 </style>

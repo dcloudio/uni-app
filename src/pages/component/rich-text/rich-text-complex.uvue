@@ -74,7 +74,7 @@ function onModeChange(value : number) {
   data.mode = modeItems[value];
 }
 
-function getBoundingClientRectForRichtext() : DOMRect | null {
+function getBoundingClientRectForRichtext() {
   return uni.getElementById('richtext')?.getBoundingClientRect();
 }
 

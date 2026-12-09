@@ -20,6 +20,22 @@
       </view>
 
       <view>
+        <text class="box-shadow-label">双阴影（预期仅显示第一项，即左侧 5px 红色阴影）</text>
+        <view class="row-container">
+          <view class="row-item">
+            <view class="backgroundview">
+              <view class="common" style="box-shadow: -5px 0px red, 5px 0px blue"></view>
+            </view>
+          </view>
+          <view class="row-item">
+            <view class="backgroundview">
+              <view class="common" style="box-shadow: -5px 0px red, 5px 0px blue" flatten></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view>
         <text class="box-shadow-label">box-shadow: 5px 5px 5px #00FF00</text>
         <view class="row-container">
           <view class="row-item">

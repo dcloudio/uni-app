@@ -22,6 +22,7 @@ import UTSAndroid from 'io.dcloud.uts.UTSAndroid';
 // @ts-expect-error
 import List from 'java.util.List';
 import {
+  STORAGE_DATA_TYPE,
   uni_getStorageAsync,
   uni_getStorageSync,
   uni_setStorageAsync,
@@ -119,6 +120,9 @@ export const getStorage: GetStorage = function getStorage(options: GetStorageOpt
 
       return null
     }, function (key: string): boolean {
+      if (key.endsWith(STORAGE_DATA_TYPE)) {
+        return false
+      }
       let list: String[] = []
 
       let info = dcStorage.performGetAllKeys(UTSAndroid.getAppId())
@@ -156,7 +160,9 @@ export const getStorage: GetStorage = function getStorage(options: GetStorageOpt
  * 同步获取储存项
  */
 export const getStorageSync: GetStorageSync = function (key: string): any | null {
-
+  if (key.endsWith(STORAGE_DATA_TYPE)) {
+    return ""
+  }
 
   return uni_getStorageSync(key, function (itemKey: string): string | null {
     let dcStorage = DCStorage.getDCStorage(UTSAndroid.getAppContext());
@@ -207,7 +213,9 @@ export const getStorageInfo: GetStorageInfo = function (options: GetStorageInfoO
          * 临时语法支持，foreach 组织数组格式
          */
       ;(info.v as List<string>).forEach((perKey: string) => {
-        arrayKeys.push(perKey)
+        if (!perKey.endsWith(STORAGE_DATA_TYPE)) {
+          arrayKeys.push(perKey)
+        }
       });
 
       /**
@@ -260,7 +268,9 @@ export const getStorageInfoSync: GetStorageInfoSync = function (): GetStorageInf
      */
     let arrayKeys: string[] = []
     ;(info.v as List<string>).forEach((perKey: string) => {
-      arrayKeys.push(perKey)
+      if (!perKey.endsWith(STORAGE_DATA_TYPE)) {
+        arrayKeys.push(perKey)
+      }
     });
 
     ret.keys = arrayKeys

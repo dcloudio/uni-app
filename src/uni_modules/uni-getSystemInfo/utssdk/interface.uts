@@ -988,6 +988,16 @@ export type CutoutRect = {
   bottom: number
 };
 
+/** iOS 系统保留区，坐标相对窗口左上角，单位为逻辑 px。 */
+export type IOSOcclusion = {
+  left: number,
+  top: number,
+  right: number,
+  bottom: number,
+  /** 侧边系统栏的横向对齐中心。系统栏横排或没有对齐位置时为 null。 */
+  alignmentCenterX: number | null
+}
+
 /** 窗口区域矩形，坐标和尺寸单位为逻辑 px。 */
 export type UniRect = {
   left: number,
@@ -4675,7 +4685,7 @@ export type GetWindowInfoResult = {
    */
   screenTop: number,
   /**
-   * 遮挡区域的矩形列表。Android 返回屏幕挖孔和刘海的位置。iOS 蒸汽模式从 iOS 27.1 起返回窗口内生效的系统遮挡，包括摄像头、刘海和系统栏。iOS 坐标相对窗口左上角，单位为逻辑 px，无有效区域时返回空数组。
+   * 屏幕挖孔区域列表。Android 返回屏幕挖孔和刘海的位置。iOS 蒸汽模式从 iOS 27.1 起返回系统单独提供的摄像头挖孔矩形，坐标相对窗口左上角，单位为逻辑 px。没有可识别的摄像头挖孔矩形时返回空数组。
    *
    * @uniPlatform
    * {
@@ -4732,6 +4742,22 @@ export type GetWindowInfoResult = {
    */
   // #ifdef UNI-APP-X
   cutoutArea: Array<CutoutRect> | null,
+  /**
+   * iOS 当前窗口的系统保留区，包含系统要求的交互避让边距。没有可用区域或平台不支持时为 null。
+   *
+   * @uniPlatform
+   * {
+   *   "app": {
+   *     "ios": {
+   *       "osVer": "27.1",
+   *       "uniVer": "x",
+   *       "unixVer": "x",
+   *       "unixVaporVer": "5.41"
+   *     }
+   *   }
+   * }
+   */
+  iosOcclusion: IOSOcclusion | null,
   /**
    * 当前窗口内生效的分隔区域，例如折痕或铰链。坐标相对窗口左上角，单位为逻辑 px，范围包含系统要求的交互避让边距。没有有效分隔区域或平台不支持时返回空数组。
    *
