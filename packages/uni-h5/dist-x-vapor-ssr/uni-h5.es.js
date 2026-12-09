@@ -92,7 +92,7 @@ const canvasProps = {
     default: false
   }
 };
-const _hoisted_1$7 = {
+const _hoisted_1$6 = {
   "uni-canvas": "",
   class: "uni-canvas-canvas"
 };
@@ -104,7 +104,7 @@ const indexVapor$a = /* @__PURE__ */ defineBuiltInComponent({
     class: UniCanvasElement
   },
   setup() {
-    const root = (openBlock(), createBlock("canvas", _hoisted_1$7));
+    const root = (openBlock(), createBlock("canvas", _hoisted_1$6));
     return root;
   }
 });
@@ -1532,7 +1532,7 @@ defineComponent(
   },
   { props: ["in"] }
 );
-const _hoisted_1$6 = { class: "uni-input-wrapper" };
+const _hoisted_1$5 = { class: "uni-input-wrapper" };
 const Input = /* @__PURE__ */ defineBuiltInComponent({
   name: "Input",
   props: props$8,
@@ -1575,7 +1575,7 @@ const Input = /* @__PURE__ */ defineBuiltInComponent({
       "uni-view": "",
       "uni-disabled": props2.disabled ? "" : void 0,
       ref: rootRef
-    }, [createVNode("div", _hoisted_1$6, [withDirectives(createVNode("div", mergeProps(scopedAttrsState.attrs, {
+    }, [createVNode("div", _hoisted_1$5, [withDirectives(createVNode("div", mergeProps(scopedAttrsState.attrs, {
       style: props2.placeholderStyle,
       class: ["uni-input-placeholder", props2.placeholderClass]
     }), [normalizeVNode(() => props2.placeholder)], 16), [[vShow, !(state.value.length || cache.value === "-" || cache.value.includes("."))]]), props2.confirmType === "search" ? (openBlock(), createBlock("form", {
@@ -3709,7 +3709,7 @@ function getMidButtonStyle(item) {
 function getIconClass(item) {
   return "uni-tabbar__icon" + (item.text ? " uni-tabbar__icon__diff" : "");
 }
-const _hoisted_1$5 = { class: "uni-left-window" };
+const _hoisted_1$4 = { class: "uni-left-window" };
 const _hoisted_2$2 = { class: "uni-right-window" };
 const _hoisted_3$2 = { key: 6 };
 const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
@@ -3775,7 +3775,7 @@ const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
           }, [layoutState.apiShowLeftWindow ? (openBlock(), createBlock("div", {
             key: 0,
             class: "uni-mask"
-          })) : normalizeVNode(() => null), createVNode("div", _hoisted_1$5, [createVNode(LeftWindow, mergeProps({ ref: leftWindowRef }, windowState.value), null, 16)])])), [[vShow, layoutState.showLeftWindow || layoutState.apiShowLeftWindow]])),
+          })) : normalizeVNode(() => null), createVNode("div", _hoisted_1$4, [createVNode(LeftWindow, mergeProps({ ref: leftWindowRef }, windowState.value), null, 16)])])), [[vShow, layoutState.showLeftWindow || layoutState.apiShowLeftWindow]])),
           normalizeVNode(() => __UNI_FEATURE_RIGHTWINDOW__ && RightWindow && withDirectives((openBlock(), createBlock("uni-right-window", {
             key: 5,
             "data-show": layoutState.apiShowRightWindow || void 0,
@@ -4358,7 +4358,7 @@ function usePageHeadTransparent(headRef, {
   });
 }
 let NavigationBarLoading;
-const _hoisted_1$4 = { class: "uni-page-head-bd" };
+const _hoisted_1$3 = { class: "uni-page-head-bd" };
 const _hoisted_2$1 = { class: "uni-page-head-search-icon" };
 const _hoisted_3$1 = { class: "uni-page-head-btn" };
 const _hoisted_4$1 = {
@@ -4420,7 +4420,7 @@ const PageHead = /* @__PURE__ */ defineSystemComponent({
     searchInput && searchInput.onConfirm;
     __UNI_FEATURE_NAVIGATIONBAR_TRANSPARENT__ && navigationBar.type === "transparent" && usePageHeadTransparent(headRef, pageMeta);
     function renderTitle() {
-      return openBlock(), createBlock("div", _hoisted_1$4, [createVNode("div", {
+      return openBlock(), createBlock("div", _hoisted_1$3, [createVNode("div", {
         class: "uni-page-head__title",
         style: {
           fontSize: navigationBar.titleSize,
@@ -5937,10 +5937,6 @@ function useIcon(props2) {
     () => ICONS[props2.type]
   );
 }
-const _hoisted_1$3 = {
-  "uni-icon": "",
-  "uni-view": ""
-};
 class UniIconElement extends UniViewElement {
   static [Symbol.hasInstance](value) {
     return this === UniIconElement && value instanceof UniViewElement && value.hasAttribute("uni-icon") || Function.prototype[Symbol.hasInstance].call(this, value);
@@ -5957,13 +5953,15 @@ const indexVapor$7 = /* @__PURE__ */ defineBuiltInComponent({
   setup(props2) {
     var _a, _b;
     const path = useIcon(props2);
-    const root = (openBlock(), createBlock("div", _hoisted_1$3, [((_a = path.value) == null ? void 0 : _a.f) ? (openBlock(), createBlock("i", {
+    const root = (openBlock(), createBlock("div", {
+      "uni-icon": "",
+      "uni-view": "",
+      class: `uni-icon-${props2.type}`,
+      style: props2.color ? { color: props2.color } : void 0
+    }, [((_a = path.value) == null ? void 0 : _a.f) ? (openBlock(), createBlock("i", {
       key: 0,
       class: "uni-icon-font",
-      style: {
-        color: props2.color || path.value.c,
-        fontSize: rpx2px(props2.size) + "px"
-      }
+      style: { fontSize: rpx2px(props2.size) + "px" }
     }, [normalizeVNode(() => path.value.f)])) : (openBlock(), createBlock(Fragment, { key: 1 }, [((_b = path.value) == null ? void 0 : _b.d) ? (openBlock(), createBlock(Fragment, { key: 0 }, [normalizeVNode(() => createSvgIconVNode(path.value.d, props2.color || path.value.c, rpx2px(props2.size)))], 64)) : normalizeVNode(() => null)], 64))]));
     initUniElement(root, uniTagName$7);
     return root;
