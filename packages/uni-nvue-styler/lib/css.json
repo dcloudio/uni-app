@@ -407,9 +407,10 @@
     {
       "name": "min-width",
       "restrictions": [
-        "length"
+        "length",
+        "percentage"
       ],
-      "syntax": "<length>",
+      "syntax": "<length> | <percentage>",
       "values": [
         {
           "name": "fit-content",
@@ -586,9 +587,10 @@
     {
       "name": "max-width",
       "restrictions": [
-        "length"
+        "length",
+        "percentage"
       ],
-      "syntax": "<length>",
+      "syntax": "<length> | <percentage>",
       "values": [
         {
           "name": "fit-content",
@@ -1046,9 +1048,10 @@
     {
       "name": "min-height",
       "restrictions": [
-        "length"
+        "length",
+        "percentage"
       ],
-      "syntax": "<length>",
+      "syntax": "<length> | <percentage>",
       "values": [
         {
           "name": "fit-content",
@@ -1225,9 +1228,10 @@
     {
       "name": "max-height",
       "restrictions": [
-        "length"
+        "length",
+        "percentage"
       ],
-      "syntax": "<length>",
+      "syntax": "<length> | <percentage>",
       "values": [
         {
           "name": "fit-content",
