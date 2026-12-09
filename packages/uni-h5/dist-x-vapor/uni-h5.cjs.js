@@ -5401,6 +5401,10 @@ const indexVapor$7 = /* @__PURE__ */ defineBuiltInComponent({
     const path = useIcon(props2);
     const root = (() => {
       const _n7 = _t1$2();
+      Vue.renderEffect(() => {
+        Vue.setClass(_n7, `uni-icon-${props2.type}`);
+        Vue.setStyle(_n7, props2.color ? { color: props2.color } : void 0);
+      });
       Vue.setInsertionState(_n7);
       Vue.createIf(() => {
         var _a;
@@ -5409,10 +5413,7 @@ const indexVapor$7 = /* @__PURE__ */ defineBuiltInComponent({
         const _n2 = _t0$9();
         const _x2 = Vue.txt(_n2);
         setNodes(_x2, () => path.value.f);
-        Vue.renderEffect(() => Vue.setStyle(_n2, {
-          color: props2.color || path.value.c,
-          fontSize: rpx2px(props2.size) + "px"
-        }));
+        Vue.renderEffect(() => Vue.setStyle(_n2, { fontSize: rpx2px(props2.size) + "px" }));
         return _n2;
       }, () => Vue.createIf(() => {
         var _a;

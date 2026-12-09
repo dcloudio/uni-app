@@ -13535,6 +13535,10 @@ const indexVapor$6 = /* @__PURE__ */ defineBuiltInComponent({
     const path = useIcon(props2);
     const root = (() => {
       const _n7 = _t1$4();
+      renderEffect(() => {
+        setClass(_n7, `uni-icon-${props2.type}`);
+        setStyle(_n7, props2.color ? { color: props2.color } : void 0);
+      });
       setInsertionState(_n7);
       createIf(() => {
         var _a;
@@ -13543,10 +13547,7 @@ const indexVapor$6 = /* @__PURE__ */ defineBuiltInComponent({
         const _n2 = _t0$b();
         const _x2 = txt(_n2);
         setNodes(_x2, () => path.value.f);
-        renderEffect(() => setStyle(_n2, {
-          color: props2.color || path.value.c,
-          fontSize: rpx2px(props2.size) + "px"
-        }));
+        renderEffect(() => setStyle(_n2, { fontSize: rpx2px(props2.size) + "px" }));
         return _n2;
       }, () => createIf(() => {
         var _a;
