@@ -1,3 +1,9 @@
+#### 5.39.2026120809
+##### uni-app x
+* Android平台 蒸汽模式 修复 API uni.chooseImage 同意相册权限时，选择图片界面可能为空 [详情](https://issues.dcloud.net.cn/pages/issues/detail?id=35611)
+* Android平台 蒸汽模式 修复 CSS box-shadow 应用切换到后台再打开导致阴影消失 [详情](https://issues.dcloud.net.cn/pages/issues/detail?id=35525)
+* iOS平台 修复 发行 DCloudUTSFoundation 和 DCloudExtAPI 框架的隐私清单文件 `PrivacyInfo.xcprivacy` 包含无效字段 [详情](https://issues.dcloud.net.cn/pages/issues/detail?id=35644)
+
 #### 5.38.2026113003
 ##### uni-app x
 * 修复 编译器 Windows 下开发运行时，部分场景中目录被占用导致重命名等操作失败 [详情](https://issues.dcloud.net.cn/pages/issues/detail?id=34424)
