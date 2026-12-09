@@ -15,30 +15,30 @@
 
 
 ### getBatteryInfo 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=getBatteryInfo&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=getBatteryInfo&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["uni-app x","4.0","4.35","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","3.9","4.11","4.61"],["VDOM UTS 插件","","","","3.9","4.11",""]],"rowMetadata":[{"group":0,"environment":"page"},{"group":0,"environment":"vdomPlugin"}],"status":"PARTIALLY_SUPPORTED"}' />
+运行环境: uni-app x; Web: 4.0; 微信小程序: 4.35; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 3.9; iOS: 4.11; HarmonyOS: 
 
 
 ### 参数 
 
-| 名称 | 类型 | 必填 | 兼容性 |
-| :- | :- | :- |  :-: |
-| options | **GetBatteryInfoOptions** | 是 | 支付宝小程序: x |
+| 名称 | 类型 | 必填 |
+| :- | :- | :- |
+| options | **GetBatteryInfoOptions** | 是 |
 
 #### options 的属性描述
 
-| 名称 | 类型 | 必备 | 兼容性 | 描述 |
-| :- | :- | :- |  :-: | :- |
-| success | (res: [GetBatteryInfoSuccess](#getbatteryinfosuccess-values)) => void | 否 | 支付宝小程序: x | 接口调用成功的回调 |
-| fail | (res: [UniError](/err-spec.md#unierror)) => void | 否 | 支付宝小程序: x | 接口调用失败的回调函数 |
-| complete | (res: any) => void | 否 | 支付宝小程序: x | 接口调用结束的回调函数（调用成功、失败都会执行） | 
+| 名称 | 类型 | 必备 | 描述 |
+| :- | :- | :- | :- |
+| success | (res: [GetBatteryInfoSuccess](#getbatteryinfosuccess-values)) => void | 否 | 接口调用成功的回调 |
+| fail | (res: [UniError](/err-spec.md#unierror)) => void | 否 | 接口调用失败的回调函数 |
+| complete | (res: any) => void | 否 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
 
 #### GetBatteryInfoSuccess 的属性值 @getbatteryinfosuccess-values 
 
-| 名称 | 类型 | 必备 | 兼容性 | 描述 |
-| :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | 支付宝小程序: x |  |
-| level | number | 是 | 支付宝小程序: x | 设备电量，范围1 - 100 |
-| isCharging | boolean | 是 | 支付宝小程序: x | 是否正在充电中 |
+| 名称 | 类型 | 必备 | 描述 |
+| :- | :- | :- | :- |
+| errMsg | string | 是 |  |
+| level | number | 是 | 设备电量，范围1 - 100 |
+| isCharging | boolean | 是 | 是否正在充电中 |
 
 
 
@@ -117,7 +117,7 @@
 
 
 ### getBatteryInfoSync 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=getBatteryInfoSync&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=getBatteryInfoSync&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["uni-app x","4.0","4.35","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","3.9","4.11","4.61"],["VDOM UTS 插件","","","","3.9","4.11",""]],"rowMetadata":[{"group":0,"environment":"page"},{"group":0,"environment":"vdomPlugin"}],"status":"PARTIALLY_SUPPORTED"}' />
+运行环境: uni-app x; Web: 4.0; 微信小程序: 4.35; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 3.9; iOS: 4.11; HarmonyOS: 
 
 
 
@@ -130,10 +130,10 @@
 
 #### GetBatteryInfoResult 的属性描述
 
-| 名称 | 类型 | 必备 | 兼容性 | 描述 |
-| :- | :- | :- |  :-: | :- |
-| level | number | 是 | 支付宝小程序: x | 设备电量，范围1 - 100 |
-| isCharging | boolean | 是 | 支付宝小程序: x | 是否正在充电中 | 
+| 名称 | 类型 | 必备 | 描述 |
+| :- | :- | :- | :- |
+| level | number | 是 | 设备电量，范围1 - 100 |
+| isCharging | boolean | 是 | 是否正在充电中 | 
 
 
 <!-- UTSAPIJSON.getBatteryInfoSync.example -->
