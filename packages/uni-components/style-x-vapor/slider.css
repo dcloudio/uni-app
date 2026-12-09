@@ -51,7 +51,11 @@ slider {
 }
 
 .slider-track-fill-disabled {
-  background-color: #ccc;
+  background-color: var(--uni-disabled-bg);
+}
+
+.slider-value {
+  color: var(--uni-secondary-text);
 }
 
 .slider-value {

@@ -1,0 +1,26 @@
+:where([uni-icon]) {
+  display: inline-block;
+  font-size: 0;
+  box-sizing: border-box;
+  color: var(--uni-system-gray-2);
+}
+
+:where([uni-icon].uni-icon-success, [uni-icon].uni-icon-success_no_circle) {
+  color: var(--uni-system-green);
+}
+
+:where([uni-icon].uni-icon-info, [uni-icon].uni-icon-waiting) {
+  color: var(--uni-system-blue);
+}
+
+:where([uni-icon].uni-icon-warn, [uni-icon].uni-icon-cancel) {
+  color: var(--uni-system-red);
+}
+
+:where([uni-icon].uni-icon-download) {
+  color: var(--uni-primary-color);
+}
+
+:where([uni-icon][hidden]) {
+  display: none;
+}
