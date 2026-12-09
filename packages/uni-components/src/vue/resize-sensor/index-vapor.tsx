@@ -9,6 +9,11 @@ export default /*#__PURE__*/ defineBuiltInComponent({
   name: 'ResizeSensor',
   props: resizeSensorProps,
   emits: ['resize'],
+  //#if _X_VAPOR_SSR_
+  render() {
+    return this.root
+  },
+  //#endif
   setup(props, { emit }) {
     const { rootRef, update } = useResizeSensor(props, emit)
     const root = (
@@ -25,6 +30,10 @@ export default /*#__PURE__*/ defineBuiltInComponent({
     // JSX 对原生节点的事件名未拆分 Once 后缀，显式注册以保留一次触发行为。
     on(root, 'animationstart', update, { once: true })
     //#endif
+    //#if _X_VAPOR_SSR_
+    return { root }
+    //#else
     return root
+    //#endif
   },
 })

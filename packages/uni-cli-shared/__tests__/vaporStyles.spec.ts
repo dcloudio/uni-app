@@ -165,30 +165,23 @@ describe('Web Vapor 独立组件样式', () => {
     expect(code).not.toContain('uni-page-body::after')
   })
 
-  test.each(['textarea', 'video'])(
-    '%s 独立样式保留旧实现的内部规则，不再依赖旧 CSS',
-    (name) => {
-      const oldFile =
-        name === 'video'
-          ? path.join(styles, 'video.css')
-          : path.resolve(__dirname, '../../uni-components/style', name + '.css')
-      const code = read(`vapor/${name}.css`)
-      expect(code).not.toMatch(/^\s*@import\b/m)
-      expect(code).not.toMatch(new RegExp(`^uni-${name}[\\s{[,:]`, 'm'))
-      // 比较内部规则，防止只复制覆盖样式而遗漏控件结构、滚动条或视频控制栏。
-      const selectors = new Set<string>()
-      const normalize = (selector: string) =>
-        selector.replace(/"/g, "'").replace(/\s+/g, ' ').trim()
-      postcss.parse(code).walkRules((rule) => {
-        selectors.add(normalize(rule.selector))
-      })
-      postcss.parse(fs.readFileSync(oldFile, 'utf8')).walkRules((rule) => {
-        if (rule.selector.startsWith('.')) {
-          expect(selectors.has(normalize(rule.selector))).toBe(true)
-        }
-      })
-    }
-  )
+  test('video 独立样式保留旧实现的内部规则，不再依赖旧 CSS', () => {
+    const code = read('vapor/video.css')
+    expect(code).not.toMatch(/^\s*@import\b/m)
+    expect(code).not.toMatch(/^uni-video[\s{[,:]/m)
+    // 比较内部规则，防止遗漏视频控制栏样式。
+    const selectors = new Set<string>()
+    const normalize = (selector: string) =>
+      selector.replace(/"/g, "'").replace(/\s+/g, ' ').trim()
+    postcss.parse(code).walkRules((rule) => {
+      selectors.add(normalize(rule.selector))
+    })
+    postcss.parse(read('video.css')).walkRules((rule) => {
+      if (rule.selector.startsWith('.')) {
+        expect(selectors.has(normalize(rule.selector))).toBe(true)
+      }
+    })
+  })
 
   test('Input 的原生根和简化占位结构各有默认样式', () => {
     const code = read('vapor/input.css')
@@ -256,7 +249,7 @@ describe('Web Vapor 独立组件样式', () => {
     expect(roots?.toString()).toContain('line-height: 1.4em')
   })
 
-  test('Input 保留禁用光标样式和内部插入光标继承，Textarea 搜索仍用表单布局', () => {
+  test('Input 保留禁用光标样式和内部插入光标继承，移除 Textarea 搜索的旧表单样式', () => {
     const css = postcss.parse(read('vapor/input.css'))
     const caretSelectors: string[] = []
     const cursorSelectors: string[] = []
@@ -275,15 +268,7 @@ describe('Web Vapor 独立组件样式', () => {
       ':where(input[uni-input]:disabled)',
       'uni-app :where(div[uni-input]) > .uni-input-input:disabled',
     ])
-    const form = css.nodes.find(
-      (node) =>
-        node.type === 'rule' &&
-        node.selector === ':where(div[uni-textarea]) .uni-input-form'
-    )
-    const formStyle = form?.toString()
-    expect(formStyle).toContain('display: flex')
-    expect(formStyle).toContain('position: relative')
-    expect(formStyle).toContain('height: 100%')
+    expect(css.toString()).not.toContain('.uni-input-form')
   })
 
   test('单层 scroll-view 只保留滚动条样式，不覆盖宿主尺寸和 flex 布局', () => {
@@ -296,6 +281,52 @@ describe('Web Vapor 独立组件样式', () => {
         )
       })
     })
+  })
+
+  test('Textarea 两种根节点共用尺寸，辅助节点沿网格内容区对齐', () => {
+    const framework = postcss.parse(read('framework/uvue-vapor.css'))
+    const declarations = (sheet: postcss.Root, selector: string) =>
+      sheet.nodes
+        .find(
+          (node) => node.type === 'rule' && node.selectors.includes(selector)
+        )
+        ?.toString()
+    const root = declarations(
+      framework,
+      'uni-app :is(div, textarea):where([uni-textarea])'
+    )
+    expect(root).toContain('width: 300px')
+    expect(root).toContain('height: 150px')
+    expect(
+      declarations(framework, 'uni-app textarea:where([uni-textarea])')
+    ).toContain('display: flex')
+    const grid = declarations(framework, 'uni-app div:where([uni-textarea])')
+    expect(grid).toContain('display: grid')
+    expect(grid).toContain('grid-template: minmax(0, 1fr) / minmax(0, 1fr)')
+    const code = read('vapor/textarea.css')
+    expect(code).not.toMatch(/^\s*@import\b/m)
+    const sheet = postcss.parse(code)
+    for (const selector of [
+      '.uni-textarea-placeholder',
+      '.uni-textarea-line',
+      '.uni-textarea-compute',
+    ]) {
+      const rule = declarations(sheet, selector)
+      expect(rule).toContain('position: absolute')
+      expect(rule).toContain('grid-area: 1 / 1 / 2 / 2')
+    }
+    const field = declarations(
+      sheet,
+      ':where(div[uni-textarea]) > :where(.uni-textarea-textarea)'
+    )
+    expect(field).toContain('place-self: stretch')
+    expect(field).not.toContain('position: absolute')
+    expect(
+      declarations(
+        sheet,
+        ":where(div[uni-textarea][auto-height='true']) > :where(.uni-textarea-textarea)"
+      )
+    ).toContain('min-height: inherit')
   })
 
   test('textarea 测量层使用纵向 flex 忽略空白占位文本', () => {
@@ -322,6 +353,12 @@ describe('Web Vapor 独立组件样式', () => {
       light: 'rgba(60, 60, 67, 0.3)',
       dark: 'rgba(255, 255, 255, 0.35)',
     })
+    const field =
+      name === 'input' ? 'input[uni-input]' : '.uni-textarea-textarea'
+    expect(getThemeColors(code, `:where(${field})::placeholder`)).toEqual({
+      light: 'rgba(60, 60, 67, 0.3)',
+      dark: 'rgba(255, 255, 255, 0.35)',
+    })
     expect(code).not.toContain('uni-field-selection')
     expect(code).toContain('caret-color: inherit')
     expect(code).toContain('cursor: inherit')
@@ -331,18 +368,15 @@ describe('Web Vapor 独立组件样式', () => {
     '%s 禁用态的默认颜色由根节点提供',
     (name) => {
       const code = read(`vapor/${name}.css`)
-      const disabledRoot =
-        name === 'input'
-          ? ':where([uni-input][uni-disabled])'
-          : ':where(div[uni-textarea][uni-disabled])'
+      const disabledRoot = `:where([uni-${name}][uni-disabled])`
       expect(getThemeColors(code, disabledRoot)).toEqual({
         light: 'rgba(60, 60, 67, 0.3)',
         dark: 'rgba(255, 255, 255, 0.4)',
       })
       const field = `.uni-${name}-${name}`
-      expect(
-        getThemeColors(code, name === 'input' ? `:where(${field})` : field)
-      ).toEqual({ light: 'inherit' })
+      expect(getThemeColors(code, `:where(${field})`)).toEqual({
+        light: 'inherit',
+      })
       expect(getThemeColors(code, `${field}:disabled`)).toEqual({})
       expect(getThemeColors(code, `${field}[readonly]`)).toEqual({})
     }

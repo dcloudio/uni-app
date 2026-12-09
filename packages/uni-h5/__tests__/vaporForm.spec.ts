@@ -15,9 +15,14 @@ jest.mock('@vue/shared', () =>
 const root = path.resolve(__dirname, '../../..')
 const components = 'packages/uni-components/src/'
 
-async function preprocess(file: string, vapor: boolean) {
+async function preprocess(file: string, vapor: boolean, nodeJs = false) {
   const plugin = jscc({
-    values: { _X_: 1, _X_VAPOR_: +vapor, _NODE_JS_: 0 },
+    values: {
+      _X_: 1,
+      _X_VAPOR_: +vapor,
+      _NODE_JS_: +nodeJs,
+      _X_VAPOR_SSR_: 0,
+    },
   })
   return (
     await (plugin.load as any).call({}, path.join(root, components, file))
@@ -49,6 +54,7 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
   let helpers: any
   let inputElement: any
   let textareaElement: any
+  let cjsTextarea: any
   let resizeTextarea: (height: number) => void
   let nativeElements: any
   let NativeUniElement: any
@@ -97,7 +103,7 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
       ),
       'vapor.js'
     )
-    const compile = async (name: string) =>
+    const compile = async (name: string, nodeJs = false) =>
       execFileSync(
         process.execPath,
         [
@@ -112,7 +118,7 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
     `,
         ],
         {
-          input: await preprocess(`vue/${name}/index-vapor.tsx`, true),
+          input: await preprocess(`vue/${name}/index-vapor.tsx`, true, nodeJs),
           encoding: 'utf8',
         }
       )
@@ -204,7 +210,7 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
       }
     )
     for (const name of ['input', 'textarea']) {
-      inputs[name] = evaluate(await compile(name), {
+      const imports = {
         vue,
         '@vue/shared': shared,
         '@dcloudio/uni-shared': { LINEFEED: '\n' },
@@ -227,13 +233,28 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
             },
           }),
         },
-      }).default
+      }
+      inputs[name] = evaluate(await compile(name), imports).default
+      if (name === 'textarea') {
+        const resizeSensor = evaluate(await compile('resize-sensor', true), {
+          ...imports,
+          './useResizeSensor': evaluate(
+            await preprocess('vue/resize-sensor/useResizeSensor.ts', true),
+            { vue, '@vue/shared': shared }
+          ),
+        })
+        cjsTextarea = evaluate(await compile(name, true), {
+          ...imports,
+          '../resize-sensor/index-vapor': resizeSensor,
+        }).default
+      }
     }
   }, 30000)
 
   afterEach(() => {
     fixDisabledColor = false
     apps.splice(0).forEach((app) => app.unmount())
+    Object.assign(global, { __NODE_JS__: false })
     document.body.innerHTML = ''
     jest.useRealTimers()
   })
@@ -414,13 +435,9 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
       )
       await vue.nextTick()
       const element = host.querySelector(name) as HTMLInputElement
-      if (name === 'input') {
-        expect(host.firstElementChild).toBe(element)
-      } else {
-        expect(
-          host.querySelectorAll('div[uni-textarea][uni-view]')
-        ).toHaveLength(1)
-      }
+      expect(host.firstElementChild).toBe(element)
+      expect(host.children).toHaveLength(1)
+      expect(element.hasAttribute(`uni-${name}`)).toBe(true)
       expect(element.value).toBe('initial')
       element.value = 'edited'
       element.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
@@ -876,71 +893,78 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
     expect(field.value).toBe(value)
   })
 
-  test('Textarea 原生根节点保留 value 状态语义，dataset 与属性 API 不受影响', async () => {
-    jest.useFakeTimers()
-    const node = vue.shallowRef()
-    const value = vue.ref('initial')
-    const payload = { count: 1 }
-    const update = jest.fn()
-    const initialized = jest.spyOn(textareaElement, 'initTextareaElement')
-    const { host } = mount(() => {
-      const component = vue.createComponent(inputs.textarea, {
-        value: () => value.value,
-        'data-payload': () => payload,
-        'onUpdate:value': () => update,
+  test.each([undefined, 'custom-hint'])(
+    'Textarea 两种根节点暴露 Element 能力，placeholder-class=%s',
+    async (hint) => {
+      jest.useFakeTimers()
+      const node = vue.shallowRef()
+      const value = vue.ref('initial')
+      const payload = { count: 1 }
+      const update = jest.fn()
+      const initialized = jest.spyOn(textareaElement, 'initTextareaElement')
+      const { host } = mount(() => {
+        const component = vue.createComponent(inputs.textarea, {
+          value: () => value.value,
+          placeholderClass: () => hint,
+          'data-payload': () => payload,
+          'onUpdate:value': () => update,
+        })
+        vue.setStaticTemplateRef(component, node)
+        vue.onMounted(() => {
+          expect(node.value.value).toBe('initial')
+          expect(node.value.uniTagName).toBe('TEXTAREA')
+        })
+        return component
       })
-      vue.setStaticTemplateRef(component, node)
-      vue.onMounted(() => {
-        expect(node.value.value).toBe('initial')
-        expect(node.value.uniTagName).toBe('TEXTAREA')
-      })
-      return component
-    })
-    // useField 在 ref 的 watcher 中安装原生输入监听，先完成本轮挂载调度。
-    await vue.nextTick()
-    try {
-      const root = node.value
-      expect(root).toBe(host.querySelector('div[uni-textarea][uni-view]'))
-      expect(root).toBeInstanceOf(dom.window.HTMLDivElement)
-      expect(root).toBeInstanceOf(NativeUniElement)
-      expect(root).toBeInstanceOf(nativeElements.UniViewElement)
-      expect(root).toBeInstanceOf(textareaElement.UniTextareaElement)
-      expect(root).not.toBeInstanceOf(inputElement.UniInputElement)
-      expect(root.tagName).toBe('DIV')
-      expect(root.setAttribute).toBe(dom.window.Element.prototype.setAttribute)
-      expect(root.removeAttribute).toBe(
-        dom.window.Element.prototype.removeAttribute
-      )
-      expect(root.attachVmProps).toBeUndefined()
-      expect(dom.window.customElements.get('uni-textarea')).toBeUndefined()
-      expect(root.dataset.get('payload')).toBe(payload)
-      root.setAttribute('data-payload', 'manual')
-      expect(root.dataset.get('payload')).toBe(payload)
-      const field = root.querySelector('textarea')
-      const focus = jest.spyOn(field, 'focus')
-      root.focus({ preventScroll: true })
-      expect(focus).toHaveBeenCalledWith({ preventScroll: true })
-      root.value = 'manual'
-      expect(field.value).toBe('manual')
-      // 与旧版一致：赋值不更新状态、不触发事件，派发 input 后才同步。
-      expect(root.value).toBe('initial')
-      expect(update).not.toHaveBeenCalled()
-      field.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
+      // useField 在 ref 的 watcher 中安装原生输入监听，先完成本轮挂载调度。
       await vue.nextTick()
-      expect(root.value).toBe('manual')
-      expect(update).toHaveBeenCalledTimes(1)
-      value.value = 'updated'
-      await vue.nextTick()
-      jest.advanceTimersByTime(100)
-      await vue.nextTick()
-      expect(root.value).toBe('updated')
-      expect(field.value).toBe('updated')
-      expect(node.value).toBe(root)
-      expect(initialized).toHaveBeenCalledTimes(1)
-    } finally {
-      initialized.mockRestore()
+      try {
+        const root = node.value
+        expect(root).toBe(host.firstElementChild)
+        expect(root).toBeInstanceOf(
+          hint ? dom.window.HTMLDivElement : dom.window.HTMLTextAreaElement
+        )
+        expect(root).toBeInstanceOf(NativeUniElement)
+        expect(root).toBeInstanceOf(nativeElements.UniViewElement)
+        expect(root).toBeInstanceOf(textareaElement.UniTextareaElement)
+        expect(root).not.toBeInstanceOf(inputElement.UniInputElement)
+        expect(root.setAttribute).toBe(
+          dom.window.Element.prototype.setAttribute
+        )
+        expect(root.removeAttribute).toBe(
+          dom.window.Element.prototype.removeAttribute
+        )
+        expect(root.attachVmProps).toBeUndefined()
+        expect(dom.window.customElements.get('uni-textarea')).toBeUndefined()
+        expect(root.dataset.get('payload')).toBe(payload)
+        root.setAttribute('data-payload', 'manual')
+        expect(root.dataset.get('payload')).toBe(payload)
+        const field = hint ? root.querySelector('textarea') : root
+        const focus = jest.spyOn(field, 'focus')
+        root.focus({ preventScroll: true })
+        expect(focus).toHaveBeenCalledWith({ preventScroll: true })
+        root.value = 'manual'
+        expect(field.value).toBe('manual')
+        // 外层根维持原有状态读取语义，原生根直接读取 DOM 值。
+        expect(root.value).toBe(hint ? 'initial' : 'manual')
+        expect(update).not.toHaveBeenCalled()
+        field.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
+        await vue.nextTick()
+        expect(root.value).toBe('manual')
+        expect(update).toHaveBeenCalledTimes(1)
+        value.value = 'updated'
+        await vue.nextTick()
+        jest.advanceTimersByTime(100)
+        await vue.nextTick()
+        expect(root.value).toBe('updated')
+        expect(field.value).toBe('updated')
+        expect(node.value).toBe(root)
+        expect(initialized).toHaveBeenCalledTimes(1)
+      } finally {
+        initialized.mockRestore()
+      }
     }
-  })
+  )
 
   test.each([false, true])(
     'Textarea 搜索、禁用分支切换后保持响应式与事件，禁用修复=%s',
@@ -965,51 +989,222 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
           onChange: () => change,
         })
       )
-      const root = host.querySelector('div[uni-textarea]') as any
-      const descriptor = Object.getOwnPropertyDescriptor(root, 'value')
+      const field = host.querySelector(
+        'textarea[uni-textarea]'
+      ) as HTMLTextAreaElement
+      expect(host.firstElementChild).toBe(field)
       for (let i = 0; i < 4; i++) {
         props.confirmType = i % 2 ? 'search' : 'done'
         props.disabled = true
         await vue.nextTick()
-        let field = root.querySelector('textarea')
         expect(fixDisabled ? field.readOnly : field.disabled).toBe(true)
-        expect(root.hasAttribute('uni-disabled')).toBe(true)
+        expect(field.hasAttribute('uni-disabled')).toBe(true)
         props.disabled = false
         props.value = 'value-' + i
         await vue.nextTick()
         jest.advanceTimersByTime(100)
         await vue.nextTick()
-        field = root.querySelector('textarea')
-        expect(root.hasAttribute('uni-disabled')).toBe(false)
-        expect(root.querySelectorAll('textarea')).toHaveLength(1)
+        expect(field.hasAttribute('uni-disabled')).toBe(false)
+        expect(host.firstElementChild).toBe(field)
+        expect(host.querySelectorAll('textarea')).toHaveLength(1)
         expect(field.value).toBe(props.value)
-        expect(root.value).toBe(props.value)
-        expect(Object.getOwnPropertyDescriptor(root, 'value')).toEqual(
-          descriptor
+        expect(field.getAttribute('form')).toBe(
+          props.confirmType === 'search' ? '' : null
         )
-        root.focus()
+        field.focus()
         expect(document.activeElement).toBe(field)
         update.mockClear()
         field.value = 'typed-' + i
         field.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
         await vue.nextTick()
         expect(update).toHaveBeenCalledTimes(1)
-        expect(root.value).toBe(field.value)
         field.dispatchEvent(new dom.window.Event('change', { bubbles: true }))
         expect(change.mock.calls[i][0].detail.value).toBe(field.value)
         field.dispatchEvent(
           new dom.window.KeyboardEvent('keyup', { key: 'Enter', bubbles: true })
         )
         expect(confirm.mock.calls[i][0].detail.value).toBe(field.value)
-        const form = root.querySelector('form')
-        if (form) {
-          const event = new dom.window.Event('submit', { cancelable: true })
-          form.dispatchEvent(event)
-          expect(event.defaultPrevented).toBe(true)
-        }
+        const event = new dom.window.KeyboardEvent('keydown', {
+          key: 'Enter',
+          bubbles: true,
+          cancelable: true,
+        })
+        field.dispatchEvent(event)
+        expect(event.defaultPrevented).toBe(true)
       }
     }
   )
+
+  test.each([
+    ['placeholderClass', 'custom-hint'],
+    ['placeholderStyle', 'color: red'],
+  ])('Textarea 单节点初始化后仍使用原生占位，属性=%s', async (prop, custom) => {
+    const hint = vue.ref('')
+    const placeholder = vue.ref('原生占位')
+    const { host } = mount(() =>
+      vue.createComponent(inputs.textarea, {
+        [prop]: () => hint.value,
+        placeholder: () => placeholder.value,
+      })
+    )
+    const field = host.querySelector<HTMLTextAreaElement>(
+      'textarea[uni-textarea]'
+    )!
+    expect(field.placeholder).toBe('原生占位')
+
+    hint.value = custom
+    placeholder.value = '更新后的占位'
+    await vue.nextTick()
+    expect(Array.from(host.children)).toEqual([field])
+    expect(field.placeholder).toBe('更新后的占位')
+  })
+
+  test.each([
+    ['placeholderClass', 'custom-hint'],
+    ['placeholderStyle', 'color: red'],
+  ])('Textarea 自定义占位与输入框共用根节点，属性=%s', async (prop, custom) => {
+    const hint = vue.ref(custom)
+    const { host } = mount(() =>
+      vue.createComponent(inputs.textarea, {
+        [prop]: () => hint.value,
+        style: () => 'padding: 5px',
+        placeholder: () => '请输入',
+      })
+    )
+    await vue.nextTick()
+    const root = host.querySelector<HTMLElement>('div[uni-textarea]')!
+    const field = root.querySelector('textarea')!
+    const placeholder = root.querySelector<HTMLElement>(
+      '.uni-textarea-placeholder'
+    )!
+    expect(Array.from(root.children)).toEqual([field, placeholder])
+    expect(root.style.padding).toBe('5px')
+    expect(field.placeholder).toBe('')
+    expect(placeholder.textContent).toBe('请输入')
+    if (prop === 'placeholderClass') {
+      expect(placeholder.classList.contains(custom)).toBe(true)
+    } else {
+      expect(placeholder.style.color).toBe('red')
+    }
+
+    field.focus()
+    hint.value = ''
+    await vue.nextTick()
+    expect(host.firstElementChild).toBe(root)
+    expect(Array.from(root.children)).toEqual([field, placeholder])
+    expect(placeholder.className).toBe('uni-textarea-placeholder')
+    expect(placeholder.style.color).toBe('')
+    expect(document.activeElement).toBe(field)
+
+    field.value = '已输入'
+    field.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
+    await vue.nextTick()
+    expect(Array.from(root.children)).toEqual([field])
+  })
+
+  test('普通 CJS 的 Textarea 和 ResizeSensor 以 Vapor 节点挂载', async () => {
+    Object.assign(global, { __NODE_JS__: true })
+    const { host } = mount(() =>
+      vue.createComponent(cjsTextarea, {
+        autoHeight: () => true,
+        value: () => 'first\nlast',
+      })
+    )
+    await vue.nextTick()
+
+    const root = host.querySelector('div[uni-textarea]')!
+    const compute = root.querySelector('.uni-textarea-compute')!
+    expect(root.querySelector('textarea')!.value).toBe('first\nlast')
+    expect(
+      Array.from(compute.children).map((child) => child.textContent)
+    ).toEqual(['first', 'last', ''])
+    expect(compute.lastElementChild!.hasAttribute('uni-resize-sensor')).toBe(
+      true
+    )
+  })
+
+  test('Textarea 单节点初始化后保持原根和原生高度', async () => {
+    const autoHeight = vue.ref(false)
+    const listener = vue.shallowRef()
+    const { host } = mount(() =>
+      vue.createComponent(inputs.textarea, {
+        autoHeight: () => autoHeight.value,
+        onLinechange: () => listener.value,
+        value: () => 'first\nlast',
+      })
+    )
+    const field = host.querySelector<HTMLTextAreaElement>(
+      'textarea[uni-textarea]'
+    )!
+    autoHeight.value = true
+    listener.value = jest.fn()
+    await vue.nextTick()
+    expect(Array.from(host.children)).toEqual([field])
+    expect(field.style.height).toBe('')
+  })
+
+  test.each([
+    ['native', 'first'],
+    ['placeholder', ''],
+    ['placeholder', 'first'],
+    ['autoHeight', 'first'],
+    ['linechange', 'first'],
+    ['combined', ''],
+  ])('Textarea 认领服务端原生节点，模式=%s，value=%s', async (mode, value) => {
+    const autoHeight = mode === 'autoHeight'
+    const linechange = mode === 'linechange' || mode === 'combined'
+    const measure = autoHeight || linechange
+    const wrapped = mode !== 'native'
+    const customPlaceholder = mode === 'placeholder' || mode === 'combined'
+    const fieldHTML = `<textarea class="uni-textarea-textarea" maxlength="Infinity" enterkeyhint="return" ${
+      customPlaceholder ? '' : 'placeholder="请输入"'
+    } ${
+      wrapped
+        ? `style="overflow-y:${autoHeight ? 'hidden' : 'auto'}"`
+        : 'uni-textarea uni-view'
+    }>${value}</textarea>`
+    const measureHTML = measure
+      ? `<div class="uni-textarea-line"> </div><div class="uni-textarea-compute${
+          autoHeight ? ' uni-textarea-compute-auto-height' : ''
+        }"><!--[--><div>${
+          value || '.'
+        }</div><!--]--><uni-resize-sensor></uni-resize-sensor></div>`
+      : ''
+    const placeholderHTML = !customPlaceholder
+      ? ''
+      : value
+      ? '<!---->'
+      : '<div class="uni-textarea-placeholder custom-hint">请输入</div>'
+    const host = document.createElement('div')
+    host.innerHTML = wrapped
+      ? `<div uni-textarea uni-view ${
+          measure ? `auto-height="${autoHeight}"` : ''
+        }>${fieldHTML}${measureHTML}${placeholderHTML}</div>`
+      : fieldHTML
+    document.body.appendChild(host)
+    const root = host.firstElementChild
+    const field = host.querySelector('textarea')!
+    const placeholder = host.querySelector('.uni-textarea-placeholder')
+    const compute = host.querySelector('.uni-textarea-compute')
+    const app = vue.createVaporSSRApp(inputs.textarea, {
+      autoHeight,
+      ...(linechange ? { onLinechange: () => jest.fn() } : {}),
+      placeholderClass: customPlaceholder ? 'custom-hint' : '',
+      value,
+      placeholder: '请输入',
+    })
+    const warn = jest.fn()
+    app.config.warnHandler = warn
+    app.mount(host)
+    apps.push(app)
+    await vue.nextTick()
+    expect(warn).not.toHaveBeenCalled()
+    expect(host.firstElementChild).toBe(root)
+    expect(host.querySelector('textarea')).toBe(field)
+    expect(host.querySelector('.uni-textarea-placeholder')).toBe(placeholder)
+    expect(host.querySelector('.uni-textarea-compute')).toBe(compute)
+    expect(field.value).toBe(value)
+  })
 
   test('Textarea 自动高度、行数与多行测量内容保持同步', async () => {
     jest.useFakeTimers()
@@ -1024,7 +1219,7 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
     )
     const root = host.querySelector('div[uni-textarea]') as HTMLElement
     root.style.lineHeight = '20px'
-    const wrapper = root.querySelector('.uni-textarea-wrapper') as HTMLElement
+    const field = root.querySelector('textarea')!
     const compute = root.querySelector('.uni-textarea-compute')!
     const lines = () =>
       Array.from(compute.children)
@@ -1038,15 +1233,15 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
       heightRpx: (750 / window.innerWidth) * 60,
       lineCount: 3,
     })
-    expect(wrapper.style.height).toBe('')
+    expect(field.style.height).toBe('')
     props.autoHeight = true
     await vue.nextTick()
     expect(root.getAttribute('auto-height')).toBe('true')
-    expect(wrapper.style.height).toBe('60px')
+    expect(field.style.height).toBe('60px')
     expect(compute.classList.contains('uni-textarea-compute-auto-height')).toBe(
       true
     )
-    expect(root.querySelector('textarea')!.style.overflowY).toBe('hidden')
+    expect(field.style.overflowY).toBe('hidden')
     props.value = 'changed\nlast'
     await vue.nextTick()
     jest.advanceTimersByTime(100)
@@ -1061,13 +1256,13 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
     )
     resizeTextarea(40)
     await vue.nextTick()
-    expect(wrapper.style.height).toBe('40px')
+    expect(field.style.height).toBe('40px')
     expect(linechange.mock.calls[1][0].detail.lineCount).toBe(2)
     props.autoHeight = false
     await vue.nextTick()
     expect(root.getAttribute('auto-height')).toBe('false')
-    expect(wrapper.style.height).toBe('')
-    expect(root.querySelector('textarea')!.style.overflowY).toBe('auto')
+    expect(field.style.height).toBe('')
+    expect(field.style.overflowY).toBe('auto')
   })
 
   test('Label 识别新 Button 根类，内部点击正常冒泡且不联动', () => {

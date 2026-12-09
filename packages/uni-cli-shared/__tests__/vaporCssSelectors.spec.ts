@@ -28,7 +28,7 @@ describe('Web Vapor 标签选择器', () => {
     ).css
   }
 
-  const viewHost = ':is(div,input)'
+  const viewHost = ':is(div,input,textarea)'
   const viewSelector = `${viewHost}:where([uni-view])`
 
   test.each([
@@ -48,7 +48,8 @@ describe('Web Vapor 标签选择器', () => {
     ['match-media', 'div:where([uni-match-media])'],
     ['input', ':is(input,div):where([uni-input])'],
     ['v-uni-input', ':is(input,div):where([uni-input])'],
-    ['textarea', 'div:where([uni-textarea])'],
+    ['textarea', ':is(textarea,div):where([uni-textarea])'],
+    ['v-uni-textarea', ':is(textarea,div):where([uni-textarea])'],
     ['page', 'uni-page-body'],
   ])('%s 保留标签权重并匹配对应宿主', async (input, output) => {
     expect(await css(`${input} { color: red }`)).toBe(
@@ -85,13 +86,15 @@ describe('Web Vapor 标签选择器', () => {
     expect(await css(source)).toBe(source)
   })
 
-  test.each(['input:where([uni-input])', 'input[uni-input]'])(
-    '保留只匹配原生 Input 的显式选择器：%s',
-    async (selector) => {
-      const source = `${selector}::placeholder { color:red }`
-      expect(await css(source)).toBe(source)
-    }
-  )
+  test.each([
+    'input:where([uni-input])',
+    'input[uni-input]',
+    'textarea:where([uni-textarea])',
+    'textarea[uni-textarea]',
+  ])('保留只匹配原生表单控件的显式选择器：%s', async (selector) => {
+    const source = `${selector}::placeholder { color:red }`
+    expect(await css(source)).toBe(source)
+  })
 
   test('Input 占位伪元素保留在同一条规则，重复处理不改写宿主分支', async () => {
     const source = 'input::placeholder, .hint { color:red }'
@@ -112,6 +115,7 @@ describe('Web Vapor 标签选择器', () => {
     ['progress', 'progress', 'div'],
     ['cover-view', 'view', viewHost],
     ['v-uni-input', 'input', ':is(input,div)'],
+    ['v-uni-textarea', 'textarea', ':is(textarea,div)'],
     ['v-uni-image', 'image', 'img'],
   ])('%s 已有身份时只转换宿主，重复处理保持不变', async (tag, marker, host) => {
     const source = `${tag}:where([uni-${marker}][hidden]) { color:red }`
@@ -251,27 +255,34 @@ describe('Web Vapor 标签选择器', () => {
     }
   })
 
-  test('Input 选择器匹配两种组件根，不匹配未带标识的原生控件', async () => {
-    const { JSDOM } = jest.requireActual('jsdom')
-    const dom = new JSDOM(
-      '<input id="native" uni-input uni-view><div id="custom" uni-input uni-view><input></div><input><div id="view" uni-view></div>'
-    )
-    try {
-      async function getMatchedIds(tag: string) {
-        const output = await css(`${tag} { color:red }`)
-        const { selector } = postcss.parse(output).first as postcss.Rule
-        const matches = dom.window.document.querySelectorAll(selector)
-        return Array.from(matches, (node: Element) => node.id)
+  test.each(['input', 'textarea'])(
+    '%s 选择器匹配两种组件根，不匹配未带标识的原生控件',
+    async (tagName) => {
+      const { JSDOM } = jest.requireActual('jsdom')
+      const dom = new JSDOM(
+        `<${tagName} id="native" uni-${tagName} uni-view></${tagName}><div id="custom" uni-${tagName} uni-view><${tagName}></${tagName}></div><${tagName}></${tagName}><div id="view" uni-view></div>`
+      )
+      try {
+        async function getMatchedIds(tag: string) {
+          const output = await css(`${tag} { color:red }`)
+          const { selector } = postcss.parse(output).first as postcss.Rule
+          const matches = dom.window.document.querySelectorAll(selector)
+          return Array.from(matches, (node: Element) => node.id)
+        }
+        expect(await getMatchedIds(tagName)).toEqual(['native', 'custom'])
+        expect(await getMatchedIds('view')).toEqual([
+          'native',
+          'custom',
+          'view',
+        ])
+        expect(await getMatchedIds('cover-view')).toEqual([
+          'native',
+          'custom',
+          'view',
+        ])
+      } finally {
+        dom.window.close()
       }
-      expect(await getMatchedIds('input')).toEqual(['native', 'custom'])
-      expect(await getMatchedIds('view')).toEqual(['native', 'custom', 'view'])
-      expect(await getMatchedIds('cover-view')).toEqual([
-        'native',
-        'custom',
-        'view',
-      ])
-    } finally {
-      dom.window.close()
     }
-  })
+  )
 })

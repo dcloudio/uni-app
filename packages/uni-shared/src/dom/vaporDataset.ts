@@ -17,6 +17,7 @@ export function initVaporDataset(window: Window) {
     HTMLCanvasElement: { prototype: HTMLElement }
     HTMLIFrameElement: { prototype: HTMLElement }
     HTMLInputElement: { prototype: HTMLElement }
+    HTMLTextAreaElement: { prototype: HTMLElement }
   }
   const prototype = realm.HTMLElement.prototype
   if (installed.has(prototype)) return
@@ -30,6 +31,7 @@ export function initVaporDataset(window: Window) {
     [realm.HTMLCanvasElement, 'uni-canvas'],
     [realm.HTMLIFrameElement, 'uni-web-view'],
     [realm.HTMLInputElement, 'uni-input'],
+    [realm.HTMLTextAreaElement, 'uni-textarea'],
   ] as const) {
     if (Object.getOwnPropertyDescriptor(Host.prototype, 'dataset')) continue
     Object.defineProperty(Host.prototype, 'dataset', {

@@ -91,13 +91,14 @@ function rewriteVaporTag(selector: selectorParser.Tag) {
   if (tag === 'cover-image') tag = 'image'
   if (!isBuiltInComponent(tag) && !isDom2WebVueComponentTag(tag)) return
 
+  const isField = tag === 'input' || tag === 'textarea'
   let host = 'div'
   if (tag === 'text') host = 'span'
   else if (tag === 'image') host = 'img'
   else if (tag === 'canvas') host = 'canvas'
   else if (tag === 'web-view') host = 'iframe'
-  else if (tag === 'input') host = ':is(input,div)'
-  else if (tag === 'view') host = ':is(div,input)'
+  else if (isField) host = `:is(${tag},div)`
+  else if (tag === 'view') host = ':is(div,input,textarea)'
   // Button、Navigator 会使用 View 或 Text 根，切换分支后仍须匹配。
   else if (tag === 'button' || tag === 'navigator') host = ':is(div,span)'
 
@@ -106,9 +107,9 @@ function rewriteVaporTag(selector: selectorParser.Tag) {
   const marker = `uni-${tag}`
   const next = selector.next()
   const hasMarker = hasVaporMarker(next, marker)
-  if (selector.value === 'input') {
+  if (isField && selector.value === tag) {
     const group = selector.parent?.parent
-    // 保留框架显式限定的原生 Input，避免再次转换已生成的原生分支。
+    // 保留框架显式限定的原生表单控件，避免再次转换已生成的原生分支。
     if (
       hasMarker ||
       (next?.type === 'attribute' &&

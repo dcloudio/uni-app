@@ -14,7 +14,9 @@ import {
   props as fieldProps,
   useField,
 } from '../../helpers/useField'
+//#if !_X_VAPOR_
 import { useScopedAttrs } from '../../helpers/useScopedAttrs'
+//#endif
 
 export const props = /*#__PURE__*/ extend({}, fieldProps, {
   placeholderClass: {
@@ -62,7 +64,9 @@ export function useTextarea(
     rootRef,
     emit
   )
+  //#if !_X_VAPOR_
   const { state: scopedAttrsState } = useScopedAttrs()
+  //#endif
   const valueCompute = computed(() => state.value.split(LINEFEED))
   const isDone = computed(() => ConfirmTypes.includes(props.confirmType))
   const heightRef = ref(0)
@@ -73,6 +77,9 @@ export function useTextarea(
       const el = rootRef.value as HTMLElement
       const lineEl = lineRef.value as HTMLElement
       const wrapper = wrapperRef.value as HTMLElement
+      //#if _X_VAPOR_
+      if (!height || !el || !lineEl || !wrapper) return
+      //#endif
       let lineHeight = parseFloat(getComputedStyle(el).lineHeight)
       if (isNaN(lineHeight)) {
         lineHeight = lineEl.offsetHeight
@@ -94,6 +101,9 @@ export function useTextarea(
     () => props.autoHeight,
     (autoHeight) => {
       const wrapper = wrapperRef.value as HTMLElement
+      //#if _X_VAPOR_
+      if (!wrapper) return
+      //#endif
       if (autoHeight) {
         wrapper.style.height = heightRef.value + 'px'
       } else {
@@ -160,7 +170,9 @@ export function useTextarea(
     wrapperRef,
     fieldRef,
     state,
+    //#if !_X_VAPOR_
     scopedAttrsState,
+    //#endif
     fixDisabledColor,
     valueCompute,
     lineRef,

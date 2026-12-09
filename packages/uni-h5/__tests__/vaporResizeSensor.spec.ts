@@ -15,7 +15,9 @@ jest.mock('@vue/shared', () =>
 const root = path.resolve(__dirname, '../../..')
 const directory = 'packages/uni-components/src/'
 async function preprocess(file: string, vapor = true) {
-  const plugin = jscc({ values: { _X_: 1, _X_VAPOR_: +vapor, _NODE_JS_: 0 } })
+  const plugin = jscc({
+    values: { _X_: 1, _X_VAPOR_: +vapor, _NODE_JS_: 0, _X_VAPOR_SSR_: 0 },
+  })
   return (await (plugin.load as any).call({}, path.join(root, directory, file)))
     .code as string
 }
