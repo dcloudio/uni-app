@@ -7,6 +7,22 @@ import {
 import { UniCSSStyleDeclaration } from './UniCSSStyleDeclaration'
 import { UniAnimation } from './UniAnimation'
 
+interface UniElementOptions {
+  name: string
+  uniTagName?: string
+}
+
+// 小程序元素缓存依赖本包实现，避免共享声明引入平台源码。
+declare module '@vue/runtime-core' {
+  interface ComponentInternalInstance {
+    $uniElements: Map<
+      string,
+      { options?: UniElementOptions; element: UniElement }
+    >
+    $uniElementIds: Map<string, UniElementOptions>
+  }
+}
+
 export interface UniElementConstructor {
   new (id: string, tagName: string): UniElement
   $vm: ComponentPublicInstance
