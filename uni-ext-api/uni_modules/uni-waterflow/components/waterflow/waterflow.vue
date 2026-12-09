@@ -252,7 +252,10 @@ defineExpose({
         <template #refresher>
             <slot name="refresher" />
         </template>
-        <slot name="load-more" />
+        <!-- 追加瀑布流条目时，避免浏览器跟随 load-more 滚到新底部并再次触发 scrolltolower。 -->
+        <view style="overflow-anchor: none">
+            <slot name="load-more" />
+        </view>
     </scroll-view>
 </template>
 

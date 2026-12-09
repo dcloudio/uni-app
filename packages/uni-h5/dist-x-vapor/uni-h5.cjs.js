@@ -7282,7 +7282,7 @@ class UniButtonElement extends UniTextElement {
   }
 }
 const t0$p = Vue.template('<div uni-button uni-view style="display: flex;justify-content: center;flex-direction: row;align-items: center" role=button><!><span uni-text>', 1);
-const t1$b = Vue.template("<span uni-button uni-text role=button>", 1);
+const t1$c = Vue.template("<span uni-button uni-text role=button>", 1);
 const _uniButtonElement = { value: "BUTTON" };
 const DEFAULT_BUTTON_HOVER_CLASS_NAME = "button-hover";
 const _sfc_main$p = /* @__PURE__ */ Vue.defineVaporComponent({
@@ -7533,7 +7533,7 @@ const _sfc_main$p = /* @__PURE__ */ Vue.defineVaporComponent({
         return n2;
       },
       () => {
-        const n8 = t1$b();
+        const n8 = t1$c();
         Vue.initUniElement(n8, _uniButtonElement);
         Vue.renderEffect(() => {
           const _disabled = __props.disabled;
@@ -7609,8 +7609,8 @@ class UniCheckboxElement extends UniViewElement {
   }
 }
 const t0$o = Vue.template("<span uni-checkbox uni-text role=checkbox> ", 1);
-const t1$a = Vue.template("<span uni-text>");
-const t2$3 = Vue.template("<div uni-checkbox uni-view class=uni-checkbox role=checkbox><span uni-text> </span>", 1);
+const t1$b = Vue.template("<span uni-text>");
+const t2$2 = Vue.template("<div uni-checkbox uni-view class=uni-checkbox role=checkbox><span uni-text> </span>", 1);
 const _uniCheckboxElement = { value: "CHECKBOX" };
 const fontUnicode$1 = "";
 const _sfc_main$o = /* @__PURE__ */ Vue.defineVaporComponent({
@@ -7714,7 +7714,7 @@ const _sfc_main$o = /* @__PURE__ */ Vue.defineVaporComponent({
         return n2;
       },
       () => {
-        const n4 = t2$3();
+        const n4 = t2$2();
         const n5 = Vue.child(n4);
         Vue.initUniElement(n4, _uniCheckboxElement);
         const x5 = Vue.txt(n5);
@@ -7739,7 +7739,7 @@ const _sfc_main$o = /* @__PURE__ */ Vue.defineVaporComponent({
         Vue.createIf(
           () => isStringSlot,
           () => {
-            const n9 = t1$a();
+            const n9 = t1$b();
             Vue.setInsertionState(n9);
             Vue.createSlot(
               "default",
@@ -8400,9 +8400,8 @@ function getObservedBorderBoxHeight(entry) {
   const style = getComputedStyle(entry.target);
   return height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
 }
-const t0$i = Vue.template("<div uni-view></div>");
-const t1$9 = Vue.template('<div uni-view style="position: relative; overflow: visible; overflow-anchor: none"><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
-const t2$2 = Vue.template('<div uni-view style="overflow-anchor: none"></div>');
+const t0$i = Vue.template('<div uni-view style="overflow-anchor: none"></div>');
+const t1$a = Vue.template('<div uni-view style="position: relative; overflow: visible; overflow-anchor: none"><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
 const _uniListViewElement = { value: "LIST-VIEW" };
 const cachedSizeMultiplier = 4;
 const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
@@ -8445,8 +8444,8 @@ const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
     let destroyed = false;
     let listDataStatus = 0;
     let maintainInitialScrollBottom = true;
-    let anchorKey;
-    let anchorOffset = 0;
+    let scrollAnchor;
+    let internalScrollTop;
     let scrollTarget;
     let pendingScrollId = props2.scrollIntoView;
     let targetOffset = -1;
@@ -8474,7 +8473,15 @@ const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
       });
     }
     function updateList(newList) {
+      const previousViewport = scrollOffset;
+      const pendingBottom = (scrollAnchor == null ? void 0 : scrollAnchor.edge) === "bottom";
+      if (listDataStatus === 1) {
+        maintainInitialScrollBottom = false;
+        if (pendingBottom && props2.scrollAnchoring)
+          scrollAnchor = void 0;
+      }
       resetItemSizeChangeCompensation();
+      captureScrollAnchor(pendingBottom ? previousViewport : realScrollOffset);
       if (listDataStatus === 0 && newList.length)
         listDataStatus = 1;
       else if (listDataStatus === 1)
@@ -8482,7 +8489,8 @@ const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
       keys = newList;
       store.updateKeyList(newList);
       updateIdKeyMap();
-      queueLayout();
+      if (scrollElement.value)
+        updateRenderList();
     }
     function updateListIds(ids) {
       listIds = ids;
@@ -8494,21 +8502,26 @@ const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
         renderRange.value = [start, length];
       }
     }
+    function itemBaseOffset() {
+      const translation = scrollAnchor ? realScrollOffset - scrollOffset : 0;
+      return fastScrollOffset - itemSizeChangedCompensation + translation;
+    }
     function getItemOffset(key) {
       const item = store.keyItemMap.get(key);
-      return item ? item.offset + fastScrollOffset - itemSizeChangedCompensation : -1;
+      return item ? item.offset + itemBaseOffset() : -1;
     }
     function updateItemSize(key, height) {
       const item = store.keyItemMap.get(key);
       if (!item || item.size === height)
         return;
+      captureScrollAnchor(realScrollOffset);
       if (height > maxItemSize) {
         maxItemSize = height;
         cachedSize = maxItemSize * cachedSizeMultiplier;
       }
       item.size = height;
       store.rebuildItemOffsetsFrom(item.index + 1);
-      if (sizeChangeAnchor && !scrollTarget && (scrolling || shouldAnchorToBottom())) {
+      if (sizeChangeAnchor && !scrollTarget && scrolling) {
         const anchor = store.keyItemMap.get(sizeChangeAnchor.key);
         if (anchor)
           itemSizeChangedCompensation = anchor.offset - sizeChangeAnchor.offset;
@@ -8520,7 +8533,20 @@ const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
         sectionMap.forEach((section) => section.applyDefaultItemSize(height));
     }
     function shouldAnchorToBottom() {
-      return props2.initialScrollBottom && maintainInitialScrollBottom && listDataStatus === 1 && !sectionMap.size && !scrolling;
+      return props2.initialScrollBottom && maintainInitialScrollBottom && listDataStatus === 1 && !sectionMap.size && !scrolling && !scrollTarget;
+    }
+    function viewportStartItem(top) {
+      if (top < headerSize)
+        return store.list[0];
+      const offset = Math.max(0, top - headerSize - fastScrollOffset);
+      return store.list[store.firstItemIndexAt(offset, false)];
+    }
+    function captureScrollAnchor(top) {
+      if (scrollAnchor || !props2.scrollAnchoring || !scrollElement.value || top <= 0 || scrolling || scrollTarget || sectionMap.size || shouldAnchorToBottom())
+        return;
+      const item = viewportStartItem(top);
+      if (item)
+        scrollAnchor = { key: item.key, edge: "top", viewportOffset: headerSize + item.offset - top };
     }
     function resetItemSizeChangeCompensation() {
       sizeChangeAnchor = void 0;
@@ -8573,6 +8599,7 @@ const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
         }
       }
       if (scrollTarget) {
+        scrollAnchor = void 0;
         resetItemSizeChangeCompensation();
         pendingScrollId = "";
         maintainInitialScrollBottom = false;
@@ -8587,49 +8614,49 @@ const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
       realScrollOffset = element.scrollTop;
       scrollOffset = realScrollOffset;
       fastScrollOffset = 0;
+      internalScrollTop = followScrollBehavior ? void 0 : realScrollOffset;
     }
     function updateRenderList() {
       const element = scrollElement.value;
       const sections = linkSection();
       resolveScrollTarget(sections);
       const anchorToBottom = shouldAnchorToBottom();
-      let compensatedScrollTop;
-      if (anchorToBottom && headerSize + store.contentSize > size) {
-        const last = store.list[store.list.length - 1];
-        if ((sizeChangeAnchor == null ? void 0 : sizeChangeAnchor.key) !== last.key) {
-          sizeChangeAnchor = { key: last.key, offset: last.offset - itemSizeChangedCompensation };
+      if (sectionMap.size && scrollAnchor) {
+        scrollAnchor = void 0;
+        scrollOffset = realScrollOffset;
+      }
+      if (anchorToBottom && size > 0 && store.list.length && (scrollAnchor == null ? void 0 : scrollAnchor.edge) !== "bottom") {
+        scrollAnchor = { key: store.list[store.list.length - 1].key, edge: "bottom", viewportOffset: size };
+      }
+      const anchorItem = scrollAnchor && store.keyItemMap.get(scrollAnchor.key);
+      if (scrollAnchor) {
+        if (anchorItem) {
+          const edge = anchorItem.offset + (scrollAnchor.edge === "bottom" ? store.realItemSize(anchorItem) : 0);
+          const maxTop = Math.max(0, headerSize + store.contentSize - size);
+          scrollOffset = Math.max(0, Math.min(maxTop, headerSize + edge - scrollAnchor.viewportOffset));
+        } else {
+          scrollAnchor = void 0;
+          scrollOffset = realScrollOffset;
         }
-      } else if (!scrolling && sizeChangeAnchor) {
-        if (itemSizeChangedCompensation !== 0)
-          compensatedScrollTop = Math.max(0, realScrollOffset + itemSizeChangedCompensation);
-        sizeChangeAnchor = void 0;
-        itemSizeChangedCompensation = 0;
       }
       const placeholderSize = sections.length ? 0 : store.contentSize - itemSizeChangedCompensation;
       if (placeholderElement.value)
         placeholderElement.value.style.height = `${placeholderSize}px`;
-      store.updateItemOffset(fastScrollOffset - itemSizeChangedCompensation);
+      const baseOffset = itemBaseOffset();
+      store.updateItemOffset(baseOffset);
       if (scrollTarget) {
         const { key, section } = scrollTarget;
         const item = store.keyItemMap.get(key);
         const offset = section ? section.offsetTop + (key ? section.getItemOffset(key) : 0) : item ? item.offset : -1;
         if (offset >= 0 && targetOffset !== offset + headerSize) {
           targetOffset = offset + headerSize;
+          const before = element.scrollTop;
           scrollToOffset(targetOffset, true);
+          const reachable = Math.min(targetOffset, Math.max(0, element.scrollHeight - element.clientHeight));
+          if (!scrolling && realScrollOffset === before && Math.abs(realScrollOffset - reachable) <= 1) {
+            scrollTarget = void 0;
+          }
         }
-      } else if (anchorToBottom) {
-        scrollToOffset(Math.max(0, element.scrollHeight - element.clientHeight));
-      } else if (compensatedScrollTop !== void 0) {
-        scrollToOffset(compensatedScrollTop);
-      } else if (!sections.length && !scrolling && props2.scrollAnchoring && anchorKey) {
-        const anchor = store.keyItemMap.get(anchorKey);
-        if (anchor) {
-          const delta = anchor.offset - anchorOffset;
-          if (delta !== 0)
-            scrollToOffset(realScrollOffset + delta);
-          anchorOffset = anchor.offset;
-        } else
-          anchorKey = void 0;
       }
       const min = Math.max(
         0,
@@ -8645,34 +8672,73 @@ const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
           renderEndOffset: max + headerSize
         });
       }
-      if (!scrolling)
-        updateScrollAnchorItem();
+      if (anchorItem)
+        commitScrollAnchor(anchorItem.index, baseOffset);
     }
-    function updateScrollAnchorItem() {
-      anchorKey = void 0;
-      if (!props2.scrollAnchoring || realScrollOffset <= 0 || sectionMap.size)
+    function commitScrollAnchor(anchorIndex, previousBaseOffset) {
+      if (!scrollAnchor)
         return;
-      const offset = realScrollOffset - headerSize + itemSizeChangedCompensation;
-      const item = store.list[store.firstItemIndexAt(offset, true)];
-      if (item) {
-        anchorKey = item.key;
-        anchorOffset = item.offset - itemSizeChangedCompensation;
+      if (scrollAnchor.edge === "top" && scrollAnchor.viewportOffset > 0) {
+        const [start, length] = renderRange.value;
+        for (let i = start; i < Math.min(anchorIndex, start + length); i++) {
+          if (store.list[i].size < 0)
+            return;
+        }
       }
+      const element = scrollElement.value;
+      const measuredMax = Math.max(0, element.scrollHeight - element.clientHeight);
+      if (scrollOffset > measuredMax + 1)
+        return;
+      const target = shouldAnchorToBottom() ? measuredMax : Math.min(scrollOffset, measuredMax);
+      const actual = Math.max(0, element.scrollTop);
+      if (Math.abs(target - actual) > 0.2) {
+        scrollToOffset(target);
+      } else {
+        if (actual !== realScrollOffset)
+          internalScrollTop = actual;
+        realScrollOffset = scrollOffset = actual;
+      }
+      scrollAnchor = void 0;
+      const baseOffset = itemBaseOffset();
+      if (baseOffset !== previousBaseOffset)
+        store.updateItemOffset(baseOffset);
+    }
+    function updateHeaderSize(height) {
+      const element = scrollElement.value;
+      if (!element || height === headerSize)
+        return false;
+      const top = Math.max(0, element.scrollTop);
+      const clamped = height < headerSize && top < realScrollOffset && Math.abs(top - Math.max(0, element.scrollHeight - element.clientHeight)) <= 1;
+      captureScrollAnchor(clamped && top > 0 ? realScrollOffset : top);
+      headerSize = height;
+      if (clamped && !scrolling && !scrollTarget) {
+        realScrollOffset = scrollOffset = top;
+        internalScrollTop = top;
+      }
+      return clamped;
     }
     function onScroll() {
       const element = scrollElement.value;
       let offset = Math.max(0, element.scrollTop);
-      if (offset < element.scrollHeight - size - 0.2 && Math.abs(offset - realScrollOffset) > 0.2)
-        maintainInitialScrollBottom = false;
-      if (!scrolling) {
-        scrolling = true;
-        anchorKey = void 0;
-        if (!sizeChangeAnchor && itemSizeChangedCompensation === 0) {
-          const start = Math.max(0, offset - headerSize - fastScrollOffset);
-          const item = store.list[store.firstItemIndexAt(start, false)];
-          if (item)
-            sizeChangeAnchor = { key: item.key, offset: item.offset };
+      if (!scrolling && !scrollTarget && offset < realScrollOffset && headerElement.value && Math.abs(offset - Math.max(0, element.scrollHeight - element.clientHeight)) <= 1) {
+        if (updateHeaderSize(headerElement.value.getBoundingClientRect().height)) {
+          updateRenderList();
+          return;
         }
+      }
+      if (internalScrollTop !== void 0 && offset === internalScrollTop) {
+        internalScrollTop = void 0;
+        return;
+      }
+      internalScrollTop = void 0;
+      if (offset < element.scrollHeight - size - 1)
+        maintainInitialScrollBottom = false;
+      scrollAnchor = void 0;
+      scrolling = true;
+      if (offset > 0 && !scrollTarget && !sizeChangeAnchor && itemSizeChangedCompensation === 0) {
+        const item = viewportStartItem(offset);
+        if (item)
+          sizeChangeAnchor = { key: item.key, offset: item.offset };
       }
       if (offset > 0 && offset + itemSizeChangedCompensation < 0) {
         scrollToOffset(0);
@@ -8708,9 +8774,16 @@ const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
       scrollOffset = realScrollOffset;
       fastScrollOffset = 0;
       lastScrollTimestamp = 0;
-      updateRenderList();
+      const compensation = itemSizeChangedCompensation;
+      sizeChangeAnchor = void 0;
+      itemSizeChangedCompensation = 0;
+      if (compensation !== 0) {
+        const top = Math.max(0, realScrollOffset + compensation);
+        updateRenderList();
+        scrollToOffset(top);
+      }
       scrollTarget = void 0;
-      updateScrollAnchorItem();
+      updateRenderList();
     }
     new ResizeObserver((entries2) => {
       for (const entry of entries2) {
@@ -8718,13 +8791,17 @@ const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
           const height = entry.target.clientHeight;
           if (size > 0 && height !== size) {
             maintainInitialScrollBottom = false;
+            if ((scrollAnchor == null ? void 0 : scrollAnchor.edge) === "bottom")
+              scrollAnchor = void 0;
             resetItemSizeChangeCompensation();
           }
           size = height;
-        } else if (entry.target === headerElement.value)
-          headerSize = getObservedBorderBoxHeight(entry);
+        } else if (entry.target === headerElement.value) {
+          updateHeaderSize(getObservedBorderBoxHeight(entry));
+        }
       }
-      queueLayout();
+      if (scrollElement.value)
+        updateRenderList();
     });
     new MutationObserver(queueLayout);
     Vue.watch(
@@ -8735,8 +8812,20 @@ const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
         queueLayout();
       }
     );
-    Vue.watch(() => props2.scrollAnchoring, updateScrollAnchorItem);
-    Vue.watch(() => props2.initialScrollBottom, queueLayout);
+    Vue.watch(() => props2.scrollAnchoring, (enabled) => {
+      if (!enabled && (scrollAnchor == null ? void 0 : scrollAnchor.edge) === "top") {
+        scrollAnchor = void 0;
+        scrollOffset = realScrollOffset;
+        queueLayout();
+      }
+    });
+    Vue.watch(() => props2.initialScrollBottom, (enabled) => {
+      if (!enabled && (scrollAnchor == null ? void 0 : scrollAnchor.edge) === "bottom") {
+        scrollAnchor = void 0;
+        scrollOffset = realScrollOffset;
+      }
+      queueLayout();
+    });
     __expose({ renderRange, updateList, updateListIds, updateRenderInfo });
     const n9 = Vue.withComponentId("34459316", () => Vue.createComponent(__syscom_0, { onScroll: () => onScroll }, {
       "refresher": Vue.extend((_slotProps, _uniTextMode) => {
@@ -8750,13 +8839,13 @@ const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
         const n1 = t0$i();
         Vue.setInsertionState(n1);
         Vue.createSlot("header");
-        const n4 = t1$9();
+        const n4 = t1$a();
         const n2 = Vue.child(n4);
         Vue.setStaticTemplateRef(n1, headerElement, null, "headerElement");
         Vue.setStaticTemplateRef(n2, placeholderElement, null, "placeholderElement");
         Vue.setInsertionState(n4, 1);
         Vue.createSlot();
-        const n6 = t2$2();
+        const n6 = t0$i();
         Vue.setStaticTemplateRef(n4, bodyElement, null, "bodyElement");
         Vue.setInsertionState(n6);
         Vue.createSlot("footer");
@@ -8945,7 +9034,7 @@ class UniNavigatorElement extends UniViewElement {
   }
 }
 const t0$f = Vue.template("<span uni-navigator uni-text>", 1);
-const t1$8 = Vue.template("<div uni-navigator uni-view>", 1);
+const t1$9 = Vue.template("<div uni-navigator uni-view>", 1);
 const _uniNavigatorElement = { value: "NAVIGATOR" };
 const _sfc_main$f = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
@@ -9031,7 +9120,7 @@ const _sfc_main$f = /* @__PURE__ */ Vue.defineVaporComponent({
         return n2;
       },
       () => {
-        const n5 = t1$8();
+        const n5 = t1$9();
         Vue.initUniElement(n5, _uniNavigatorElement);
         Vue.setInsertionState(n5);
         Vue.createSlot();
@@ -9052,7 +9141,7 @@ class UniPageContainerElement extends UniVueElement {
   }
 }
 const t0$e = Vue.template("<div uni-view class=uni-page-container-overlay>");
-const t1$7 = Vue.template("<div uni-view>");
+const t1$8 = Vue.template("<div uni-view>");
 const MAX_SLIDER_DISTANCE = 100;
 const MIN_SLIDER_VELOCITY = 0.3;
 const _sfc_main$e = /* @__PURE__ */ Vue.defineVaporComponent({
@@ -9364,7 +9453,7 @@ const _sfc_main$e = /* @__PURE__ */ Vue.defineVaporComponent({
       return n2;
     });
     const n3 = Vue.createIf(() => Vue.unref(showPageContainer), () => {
-      const n6 = t1$7();
+      const n6 = t1$8();
       Vue.renderEffect(() => {
         Vue.setClass(n6, ["uni-page-container-popup", Vue.unref(popupClasses)]);
         Vue.setStyle(n6, [Vue.unref(innerStyleMap), __props.customStyle]);
@@ -9525,7 +9614,7 @@ function getPickerPopupStyle(popover, windowWidth, windowHeight, contentHeight) 
   };
 }
 const t0$c = Vue.template("<span uni-text data-v-212d40c7> ");
-const t1$6 = Vue.template("<div uni-view data-v-212d40c7><span uni-text data-v-212d40c7> </span><span uni-text data-v-212d40c7 class=uni-picker__header-btn-ok> </div>");
+const t1$7 = Vue.template("<div uni-view data-v-212d40c7><span uni-text data-v-212d40c7> </span><span uni-text data-v-212d40c7 class=uni-picker__header-btn-ok> </div>");
 const t2$1 = Vue.template("<div uni-view data-v-212d40c7 class=uni-picker__view>");
 const t3 = Vue.template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7></div><div uni-view data-v-212d40c7>", 1);
 const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
@@ -10156,7 +10245,7 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
         return n6;
       },
       () => {
-        const n10 = t1$6();
+        const n10 = t1$7();
         const n8 = Vue.child(n10);
         const n9 = Vue.next(n8);
         const n54 = t2$1();
@@ -10563,7 +10652,7 @@ class UniPickerViewColumnElement extends UniViewElement {
   }
 }
 const t0$a = Vue.template("<div uni-view>");
-const t1$5 = Vue.template("<div uni-picker-view-column uni-view class=picker-view-column tabindex=0><!><div uni-view></div><div uni-view></div><div uni-view>", 1);
+const t1$6 = Vue.template("<div uni-picker-view-column uni-view class=picker-view-column tabindex=0><!><div uni-view></div><div uni-view></div><div uni-view>", 1);
 const _uniPickerViewColumnElement = { value: "PICKER-VIEW-COLUMN" };
 const EPSILON = 1;
 const _sfc_main$a = /* @__PURE__ */ Vue.defineVaporComponent({
@@ -10690,7 +10779,7 @@ const _sfc_main$a = /* @__PURE__ */ Vue.defineVaporComponent({
         ctx == null ? void 0 : ctx.onColumnIndexChange(columnIndex, targetIndex);
       }
     }
-    const n0 = t1$5();
+    const n0 = t1$6();
     const n7 = Vue.child(n0);
     const n4 = Vue.next(n7);
     const n5 = Vue.next(n4);
@@ -10740,7 +10829,7 @@ class UniProgressElement extends UniViewElement {
   }
 }
 const t0$9 = Vue.template("<span uni-text class=uni-progress-value> ");
-const t1$4 = Vue.template("<div uni-progress uni-view class=uni-progress><div uni-view class=uni-progress-background><div uni-view class=uni-progress-fill></div></div>", 1);
+const t1$5 = Vue.template("<div uni-progress uni-view class=uni-progress><div uni-view class=uni-progress-background><div uni-view class=uni-progress-fill></div></div>", 1);
 const _uniProgressElement = { value: "PROGRESS" };
 const _sfc_main$9 = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
@@ -10849,7 +10938,7 @@ const _sfc_main$9 = /* @__PURE__ */ Vue.defineVaporComponent({
         _rafId = 0;
       }
     }
-    const n0 = t1$4();
+    const n0 = t1$5();
     const n2 = Vue.child(n0);
     const n1 = Vue.child(n2);
     Vue.initUniElement(n0, _uniProgressElement);
@@ -10894,7 +10983,7 @@ class UniRadioElement extends UniViewElement {
   }
 }
 const t0$8 = Vue.template("<span uni-radio uni-text role=radio> ", 1);
-const t1$3 = Vue.template("<span uni-text>");
+const t1$4 = Vue.template("<span uni-text>");
 const t2 = Vue.template("<div uni-radio uni-view class=uni-radio role=radio><span uni-text> </span>", 1);
 const _uniRadioElement = { value: "RADIO" };
 const fontUnicode = "";
@@ -11040,7 +11129,7 @@ const _sfc_main$8 = /* @__PURE__ */ Vue.defineVaporComponent({
         Vue.createIf(
           () => isStringSlot,
           () => {
-            const n9 = t1$3();
+            const n9 = t1$4();
             Vue.setInsertionState(n9);
             Vue.createSlot(
               "default",
@@ -11221,7 +11310,7 @@ class UniSliderElement extends UniViewElement {
   }
 }
 const t0$6 = Vue.template('<span uni-text style="width: 35px;color: #888;font-size: 14px;align-self: center;margin-left: 5px;white-space: nowrap;"> ');
-const t1$2 = Vue.template("<div uni-slider uni-view class=container><div uni-view class=slider-track><div uni-view><div uni-view></div></div><div uni-view class=slider-handle-wrapper><div uni-view role=slider aria-orientation=horizontal></div></div></div>", 1);
+const t1$3 = Vue.template("<div uni-slider uni-view class=container><div uni-view class=slider-track><div uni-view><div uni-view></div></div><div uni-view class=slider-handle-wrapper><div uni-view role=slider aria-orientation=horizontal></div></div></div>", 1);
 const _uniSliderElement = { value: "SLIDER" };
 const TOUCH_THRESHOLD = 4;
 const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
@@ -11662,7 +11751,7 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
       renderVisuals,
       getCurrentValue: () => currentValue.value
     });
-    const n0 = t1$2();
+    const n0 = t1$3();
     const n5 = Vue.child(n0);
     const n2 = Vue.child(n5);
     const n1 = Vue.child(n2);
@@ -11931,7 +12020,7 @@ class UniSwiperElement extends UniViewElement {
   }
 }
 const t0$3 = Vue.template("<div uni-view>");
-const t1$1 = Vue.template("<div uni-swiper uni-view class=uni-swiper-wrapper><div uni-view></div><div uni-view>", 1);
+const t1$2 = Vue.template("<div uni-swiper uni-view class=uni-swiper-wrapper><div uni-view></div><div uni-view>", 1);
 const _uniSwiperElement = { value: "SWIPER" };
 const DIRECTION_LOCK_THRESHOLD = 5;
 const _sfc_main$3 = /* @__PURE__ */ Vue.defineVaporComponent({
@@ -12419,7 +12508,7 @@ const _sfc_main$3 = /* @__PURE__ */ Vue.defineVaporComponent({
     Vue.provide("handleSwiperItemMounted", handleSwiperItemMounted);
     Vue.provide("handleSwiperItemUnMounted", handleSwiperItemUnMounted);
     Vue.provide("autoHeight", props2.autoHeight);
-    const n0 = t1$1();
+    const n0 = t1$2();
     const n2 = Vue.child(n0);
     const n9 = Vue.next(n2);
     Vue.initUniElement(n0, _uniSwiperElement);
@@ -12490,7 +12579,7 @@ class UniSwiperItemElement extends UniViewElement {
   }
 }
 const t0$2 = Vue.template("<div uni-view class=uni-swiper-item-content>");
-const t1 = Vue.template('<div uni-swiper-item uni-view class=uni-swiper-item style="position: absolute; visibility: hidden;">', 1);
+const t1$1 = Vue.template('<div uni-swiper-item uni-view class=uni-swiper-item style="position: absolute; visibility: hidden;">', 1);
 const _uniSwiperItemElement = { value: "SWIPER-ITEM" };
 const _sfc_main$2 = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
@@ -12508,7 +12597,7 @@ const _sfc_main$2 = /* @__PURE__ */ Vue.defineVaporComponent({
     const autoHeight = Vue.inject("autoHeight", false);
     Vue.inject("handleSwiperItemMounted");
     Vue.inject("handleSwiperItemUnMounted");
-    const n0 = t1();
+    const n0 = t1$1();
     Vue.initUniElement(n0, _uniSwiperItemElement);
     Vue.setInsertionState(n0);
     Vue.createIf(
@@ -12668,6 +12757,7 @@ const _sfc_main$1 = /* @__PURE__ */ Vue.defineVaporComponent({
   }
 });
 const t0 = Vue.template('<div uni-view style="position: relative; overflow-anchor: none"><!><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
+const t1 = Vue.template('<div uni-view style="overflow-anchor: none">');
 const _uniWaterflowElement = { value: "WATERFLOW" };
 const defaultItemSize = 100;
 const _sfc_main = /* @__PURE__ */ Vue.defineVaporComponent({
@@ -12934,7 +13024,7 @@ const _sfc_main = /* @__PURE__ */ Vue.defineVaporComponent({
       }
     );
     __expose({ renderRange, updateList, updateListIds, updateRenderInfo });
-    const n7 = Vue.withComponentId("2edab972", () => Vue.createComponent(__syscom_0, {
+    const n8 = Vue.withComponentId("2edab972", () => Vue.createComponent(__syscom_0, {
       onScroll: () => onScroll,
       onScrollend: () => onScrollEnd
     }, {
@@ -12945,24 +13035,26 @@ const _sfc_main = /* @__PURE__ */ Vue.defineVaporComponent({
         _: 1
         /* NON_STABLE */
       }),
-      "default": (_slotProps1, _uniTextMode1) => {
+      "default": () => {
         const n3 = t0();
         const n2 = Vue.child(n3);
         const n1 = Vue.next(n2);
         Vue.setInsertionState(n3, n2);
         Vue.createSlot();
+        const n7 = t1();
         Vue.setStaticTemplateRef(n1, placeholderElement, null, "placeholderElement");
-        const n6 = Vue.createSlot("load-more", null, null, 0 | (_uniTextMode1 ? 256 : 0));
-        return [n3, n6];
+        Vue.setInsertionState(n7);
+        Vue.createSlot("load-more");
+        return [n3, n7];
       }
     }, true));
-    Vue.setStaticTemplateRef(n7, scrollElement, null, "scrollElement");
-    const _uniWaterflowRoot = Vue.getBlockFirstNode(n7);
+    Vue.setStaticTemplateRef(n8, scrollElement, null, "scrollElement");
+    const _uniWaterflowRoot = Vue.getBlockFirstNode(n8);
     if (_uniWaterflowRoot && _uniWaterflowRoot.nodeType === 1) {
       _uniWaterflowRoot.setAttribute("uni-waterflow", "");
       Vue.initUniElement(_uniWaterflowRoot, _uniWaterflowElement);
     }
-    return n7;
+    return n8;
   }
 });
 const _t0$5 = Vue.template("<div> <div class=uni-video-toast-draw></div>");

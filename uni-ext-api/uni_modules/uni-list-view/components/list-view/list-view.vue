@@ -237,7 +237,8 @@ defineExpose({
 <!-- #ifdef WEB -->
 <template>
     <scroll-view ref="scrollElement" @scroll="onScroll">
-        <view ref="headerElement">
+        <!-- 各插槽都退出浏览器自动锚定，由列表根据数据 key 统一补偿。 -->
+        <view ref="headerElement" style="overflow-anchor: none">
             <slot name="header" />
         </view>
         <view ref="bodyElement" style="position: relative; overflow: visible; overflow-anchor: none">
@@ -313,8 +314,9 @@ defineExpose({
     let destroyed = false
     let listDataStatus = 0
     let maintainInitialScrollBottom = true
-    let anchorKey : string | undefined
-    let anchorOffset = 0
+    // 首次贴底记录末项下沿；普通锚定记录旧可见行的上沿在视口中的位置。
+    let scrollAnchor : { key : string; edge : 'top' | 'bottom'; viewportOffset : number } | undefined
+    let internalScrollTop : number | undefined
     let scrollTarget : { key : string; section ?: SectionState } | undefined
     let pendingScrollId = props.scrollIntoView
     let targetOffset = -1
@@ -343,13 +345,20 @@ defineExpose({
     }
 
     function updateList(newList : string[]) {
+        const previousViewport = scrollOffset
+        const pendingBottom = scrollAnchor?.edge === 'bottom'
+        if (listDataStatus === 1) {
+            maintainInitialScrollBottom = false
+            if (pendingBottom && props.scrollAnchoring) scrollAnchor = undefined
+        }
         resetItemSizeChangeCompensation()
+        captureScrollAnchor(pendingBottom ? previousViewport : realScrollOffset)
         if (listDataStatus === 0 && newList.length) listDataStatus = 1
         else if (listDataStatus === 1) listDataStatus = 2
         keys = newList
         store.updateKeyList(newList)
         updateIdKeyMap()
-        queueLayout()
+        if (scrollElement.value) updateRenderList()
     }
 
     function updateListIds(ids : string[]) {
@@ -364,27 +373,34 @@ defineExpose({
         }
     }
 
+    function itemBaseOffset() {
+        const translation = scrollAnchor ? realScrollOffset - scrollOffset : 0
+        return fastScrollOffset - itemSizeChangedCompensation + translation
+    }
+
     function getItemOffset(key : string) {
         const item = store.keyItemMap.get(key)
         return item
-            ? item.offset + fastScrollOffset - itemSizeChangedCompensation
+            ? item.offset + itemBaseOffset()
             : -1
     }
 
     function updateItemSize(key : string, height : number) {
         const item = store.keyItemMap.get(key)
         if (!item || item.size === height) return
+        captureScrollAnchor(realScrollOffset)
         if (height > maxItemSize) {
             maxItemSize = height
             cachedSize = maxItemSize * cachedSizeMultiplier
         }
         item.size = height
         store.rebuildItemOffsetsFrom(item.index + 1)
-        if (sizeChangeAnchor && !scrollTarget && (scrolling || shouldAnchorToBottom())) {
+        if (sizeChangeAnchor && !scrollTarget && scrolling) {
             const anchor = store.keyItemMap.get(sizeChangeAnchor.key)
             if (anchor)
                 itemSizeChangedCompensation = anchor.offset - sizeChangeAnchor.offset
         }
+        // 同一轮可有多行上报尺寸。先按旧坐标捕获锚点，再合并写入行坐标和滚动位置。
         queueLayout()
     }
 
@@ -395,7 +411,20 @@ defineExpose({
 
     function shouldAnchorToBottom() {
         return props.initialScrollBottom && maintainInitialScrollBottom &&
-            listDataStatus === 1 && !sectionMap.size && !scrolling
+            listDataStatus === 1 && !sectionMap.size && !scrolling && !scrollTarget
+    }
+
+    function viewportStartItem(top : number) {
+        if (top < headerSize) return store.list[0]
+        const offset = Math.max(0, top - headerSize - fastScrollOffset)
+        return store.list[store.firstItemIndexAt(offset, false)]
+    }
+
+    function captureScrollAnchor(top : number) {
+        if (scrollAnchor || !props.scrollAnchoring || !scrollElement.value || top <= 0 ||
+            scrolling || scrollTarget || sectionMap.size || shouldAnchorToBottom()) return
+        const item = viewportStartItem(top)
+        if (item) scrollAnchor = { key: item.key, edge: 'top', viewportOffset: headerSize + item.offset - top }
     }
 
     function resetItemSizeChangeCompensation() {
@@ -451,6 +480,7 @@ defineExpose({
             }
         }
         if (scrollTarget) {
+            scrollAnchor = undefined
             resetItemSizeChangeCompensation()
             pendingScrollId = ''
             maintainInitialScrollBottom = false
@@ -477,6 +507,8 @@ defineExpose({
         realScrollOffset = element.scrollTop
         scrollOffset = realScrollOffset
         fastScrollOffset = 0
+        // 浏览器可能把多次 scrollTo 和一次布局限位合并成一个异步 scroll。
+        internalScrollTop = followScrollBehavior ? undefined : realScrollOffset
     }
 
     function updateRenderList() {
@@ -484,24 +516,29 @@ defineExpose({
         const sections = linkSection()
         resolveScrollTarget(sections)
         const anchorToBottom = shouldAnchorToBottom()
-        let compensatedScrollTop : number | undefined
-        if (anchorToBottom && headerSize + store.contentSize > size) {
-            // 内容超过一屏时，用末项承接分批测量的尺寸变化。
-            const last = store.list[store.list.length - 1]
-            if (sizeChangeAnchor?.key !== last.key) {
-                sizeChangeAnchor = { key: last.key, offset: last.offset - itemSizeChangedCompensation }
+        if (sectionMap.size && scrollAnchor) {
+            scrollAnchor = undefined
+            scrollOffset = realScrollOffset
+        }
+        if (anchorToBottom && size > 0 && store.list.length && scrollAnchor?.edge !== 'bottom') {
+            scrollAnchor = { key: store.list[store.list.length - 1].key, edge: 'bottom', viewportOffset: size }
+        }
+        const anchorItem = scrollAnchor && store.keyItemMap.get(scrollAnchor.key)
+        if (scrollAnchor) {
+            if (anchorItem) {
+                const edge = anchorItem.offset + (scrollAnchor.edge === 'bottom' ? store.realItemSize(anchorItem) : 0)
+                const maxTop = Math.max(0, headerSize + store.contentSize - size)
+                scrollOffset = Math.max(0, Math.min(maxTop, headerSize + edge - scrollAnchor.viewportOffset))
+            } else {
+                scrollAnchor = undefined
+                scrollOffset = realScrollOffset
             }
-        } else if (!scrolling && sizeChangeAnchor) {
-            if (itemSizeChangedCompensation !== 0)
-                compensatedScrollTop = Math.max(0, realScrollOffset + itemSizeChangedCompensation)
-            sizeChangeAnchor = undefined
-            itemSizeChangedCompensation = 0
         }
         const placeholderSize = sections.length ? 0 : store.contentSize - itemSizeChangedCompensation
         if (placeholderElement.value)
             placeholderElement.value.style.height = `${placeholderSize}px`
-        // 先更新占位和已挂载项，再根据浏览器实际可滚动范围定位。
-        store.updateItemOffset(fastScrollOffset - itemSizeChangedCompensation)
+        const baseOffset = itemBaseOffset()
+        store.updateItemOffset(baseOffset)
         if (scrollTarget) {
             const { key, section } = scrollTarget
             const item = store.keyItemMap.get(key)
@@ -513,19 +550,14 @@ defineExpose({
             if (offset >= 0 && targetOffset !== offset + headerSize) {
                 targetOffset = offset + headerSize
                 // 与 cpp setScrollIntoViewKey 一致，定位目标时遵循开发者 scroll-with-animation 设置。
+                const before = element.scrollTop
                 scrollToOffset(targetOffset, true)
+                const reachable = Math.min(targetOffset, Math.max(0, element.scrollHeight - element.clientHeight))
+                if (!scrolling && realScrollOffset === before && Math.abs(realScrollOffset - reachable) <= 1) {
+                    // 目标已经在当前位置（含末端限位），浏览器不会再发 scrollend。
+                    scrollTarget = undefined
+                }
             }
-        } else if (anchorToBottom) {
-            scrollToOffset(Math.max(0, element.scrollHeight - element.clientHeight))
-        } else if (compensatedScrollTop !== undefined) {
-            scrollToOffset(compensatedScrollTop)
-        } else if (!sections.length && !scrolling && props.scrollAnchoring && anchorKey) {
-            const anchor = store.keyItemMap.get(anchorKey)
-            if (anchor) {
-                const delta = anchor.offset - anchorOffset
-                if (delta !== 0) scrollToOffset(realScrollOffset + delta)
-                anchorOffset = anchor.offset
-            } else anchorKey = undefined
         }
         const min = Math.max(
             0,
@@ -551,37 +583,74 @@ defineExpose({
                 renderEndOffset: max + headerSize,
             })
         }
-        if (!scrolling) updateScrollAnchorItem()
+        if (anchorItem) commitScrollAnchor(anchorItem.index, baseOffset)
     }
 
-    function updateScrollAnchorItem() {
-        anchorKey = undefined
-        if (!props.scrollAnchoring || realScrollOffset <= 0 || sectionMap.size) return
-        const offset = realScrollOffset - headerSize + itemSizeChangedCompensation
-        const item = store.list[store.firstItemIndexAt(offset, true)]
-        if (item) {
-            anchorKey = item.key
-            anchorOffset = item.offset - itemSizeChangedCompensation
+    function commitScrollAnchor(anchorIndex : number, previousBaseOffset : number) {
+        if (!scrollAnchor) return
+        if (scrollAnchor.edge === 'top' && scrollAnchor.viewportOffset > 0) {
+            // header 可见时，原首项前新插入的行可能仍在使用估算高度。
+            const [start, length] = renderRange.value
+            for (let i = start; i < Math.min(anchorIndex, start + length); i++) {
+                if (store.list[i].size < 0) return
+            }
         }
+        const element = scrollElement.value!
+        const measuredMax = Math.max(0, element.scrollHeight - element.clientHeight)
+        if (scrollOffset > measuredMax + 1) return
+        const target = shouldAnchorToBottom() ? measuredMax : Math.min(scrollOffset, measuredMax)
+        const actual = Math.max(0, element.scrollTop)
+        if (Math.abs(target - actual) > 0.2) {
+            scrollToOffset(target)
+        } else {
+            // 占位缩小时浏览器可能已完成限位，随后派发的 scroll 属于本次布局。
+            if (actual !== realScrollOffset) internalScrollTop = actual
+            realScrollOffset = scrollOffset = actual
+        }
+        scrollAnchor = undefined
+        const baseOffset = itemBaseOffset()
+        if (baseOffset !== previousBaseOffset) store.updateItemOffset(baseOffset)
+    }
+
+    function updateHeaderSize(height : number) {
+        const element = scrollElement.value
+        if (!element || height === headerSize) return false
+        const top = Math.max(0, element.scrollTop)
+        // header 变矮可能先把原生位置限到新底部。保留变化前的可见行，
+        // 包括原来离底还有一小段、缩小后被限到新底部的情况。
+        const clamped = height < headerSize && top < realScrollOffset &&
+            Math.abs(top - Math.max(0, element.scrollHeight - element.clientHeight)) <= 1
+        captureScrollAnchor(clamped && top > 0 ? realScrollOffset : top)
+        headerSize = height
+        if (clamped && !scrolling && !scrollTarget) {
+            realScrollOffset = scrollOffset = top
+            internalScrollTop = top
+        }
+        return clamped
     }
 
     function onScroll() {
         const element = scrollElement.value!
         let offset = Math.max(0, element.scrollTop)
-        if (
-            offset < element.scrollHeight - size - 0.2 &&
-            Math.abs(offset - realScrollOffset) > 0.2
-        )
-            maintainInitialScrollBottom = false
-        if (!scrolling) {
-            scrolling = true
-            anchorKey = undefined
-            if (!sizeChangeAnchor && itemSizeChangedCompensation === 0) {
-                // 仅补偿视口上沿之前的尺寸变化，缓冲区内后续项的测量不应推动视口。
-                const start = Math.max(0, offset - headerSize - fastScrollOffset)
-                const item = store.list[store.firstItemIndexAt(start, false)]
-                if (item) sizeChangeAnchor = { key: item.key, offset: item.offset }
+        // scroll 可以先于 ResizeObserver 派发，在覆盖旧位置前识别布局限位。
+        if (!scrolling && !scrollTarget && offset < realScrollOffset && headerElement.value &&
+            Math.abs(offset - Math.max(0, element.scrollHeight - element.clientHeight)) <= 1) {
+            if (updateHeaderSize(headerElement.value.getBoundingClientRect().height)) {
+                updateRenderList()
+                return
             }
+        }
+        if (internalScrollTop !== undefined && offset === internalScrollTop) {
+            internalScrollTop = undefined
+            return
+        }
+        internalScrollTop = undefined
+        if (offset < element.scrollHeight - size - 1) maintainInitialScrollBottom = false
+        scrollAnchor = undefined
+        scrolling = true
+        if (offset > 0 && !scrollTarget && !sizeChangeAnchor && itemSizeChangedCompensation === 0) {
+            const item = viewportStartItem(offset)
+            if (item) sizeChangeAnchor = { key: item.key, offset: item.offset }
         }
         if (offset > 0 && offset + itemSizeChangedCompensation < 0) {
             scrollToOffset(0)
@@ -625,9 +694,17 @@ defineExpose({
         scrollOffset = realScrollOffset
         fastScrollOffset = 0
         lastScrollTimestamp = 0
-        updateRenderList()
+        const compensation = itemSizeChangedCompensation
+        sizeChangeAnchor = undefined
+        itemSizeChangedCompensation = 0
+        if (compensation !== 0) {
+            // 先还原占位高度，再将滚动期间累计的行位移结算到真实 scrollTop。
+            const top = Math.max(0, realScrollOffset + compensation)
+            updateRenderList()
+            scrollToOffset(top)
+        }
         scrollTarget = undefined
-        updateScrollAnchorItem()
+        updateRenderList()
     }
 
     const resizeObserver = new ResizeObserver(entries => {
@@ -636,13 +713,15 @@ defineExpose({
                 const height = entry.target.clientHeight
                 if (size > 0 && height !== size) {
                     maintainInitialScrollBottom = false
+                    if (scrollAnchor?.edge === 'bottom') scrollAnchor = undefined
                     resetItemSizeChangeCompensation()
                 }
                 size = height
-            } else if (entry.target === headerElement.value)
-                headerSize = getObservedBorderBoxHeight(entry)
+            } else if (entry.target === headerElement.value) {
+                updateHeaderSize(getObservedBorderBoxHeight(entry))
+            }
         }
-        queueLayout()
+        if (!destroyed && scrollElement.value) updateRenderList()
     })
     const sectionObserver = new MutationObserver(queueLayout)
     onMounted(() => {
@@ -663,8 +742,20 @@ defineExpose({
             queueLayout()
         },
     )
-    watch(() => props.scrollAnchoring, updateScrollAnchorItem)
-    watch(() => props.initialScrollBottom, queueLayout)
+    watch(() => props.scrollAnchoring, enabled => {
+        if (!enabled && scrollAnchor?.edge === 'top') {
+            scrollAnchor = undefined
+            scrollOffset = realScrollOffset
+            queueLayout()
+        }
+    })
+    watch(() => props.initialScrollBottom, enabled => {
+        if (!enabled && scrollAnchor?.edge === 'bottom') {
+            scrollAnchor = undefined
+            scrollOffset = realScrollOffset
+        }
+        queueLayout()
+    })
     onBeforeUnmount(() => {
         destroyed = true
         clearTimeout(scrollEndTimer)
