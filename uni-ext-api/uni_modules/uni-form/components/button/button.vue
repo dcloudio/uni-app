@@ -749,8 +749,8 @@
   }
 
   .uni-button-disabled.uni-button-type-primary_view {
-    color: rgba(255, 255, 255, .6);
-    background-color: rgba(0, 122, 255, .6);
+    color: var(--uni-primary-disabled-color);
+    background-color: var(--uni-primary-disabled-bg);
   }
 
   .uni-button-disabled.uni-button-type-warn_view {
@@ -775,7 +775,7 @@
   }
 
   .uni-button-type-default_view {
-    background-color: #f8f8f8;
+    background-color: var(--uni-button-fill);
   }
 
   .uni-button-type-primary_view {
@@ -787,7 +787,7 @@
   }
 
   .uni-button-type-default_text {
-    color: #000000;
+    color: var(--uni-text);
   }
 
   .uni-button-type-primary_text {
@@ -1037,7 +1037,7 @@
 
   @media (prefers-color-scheme: dark) {
     .uni-button-type-default_view {
-      background-color: #343434;
+      background-color: var(--uni-button-fill);
     }
 
     .uni-button-type-default_text {

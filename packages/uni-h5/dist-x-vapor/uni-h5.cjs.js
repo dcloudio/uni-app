@@ -135,7 +135,7 @@ function isUniNativeElement(value, tag, marker) {
 const NativeUniElement = UniElement2;
 class UniViewElement extends NativeUniElement {
   static [Symbol.hasInstance](value) {
-    return this === UniViewElement && (isUniNativeElement(value, "div", "uni-view") || isUniNativeElement(value, "input", "uni-view") && value.hasAttribute("uni-input")) || nativeHasInstance.call(this, value);
+    return this === UniViewElement && (isUniNativeElement(value, "div", "uni-view") || isUniNativeElement(value, "input", "uni-view") && value.hasAttribute("uni-input") || isUniNativeElement(value, "textarea", "uni-view") && value.hasAttribute("uni-textarea")) || nativeHasInstance.call(this, value);
   }
 }
 class UniTextElement extends NativeUniElement {
@@ -1739,13 +1739,13 @@ function createNodes(...values) {
 }
 const _t0$g = Vue.template("<input>", 1);
 const _t1$7 = Vue.template("<div> ", 1);
-const vaporProps = /* @__PURE__ */ shared.extend({}, props$8, {
+const vaporProps$1 = /* @__PURE__ */ shared.extend({}, props$8, {
   placeholderClass: String,
   placeholderStyle: String
 });
 const Input = /* @__PURE__ */ defineBuiltInComponent({
   name: "Input",
-  props: vaporProps,
+  props: vaporProps$1,
   externalClasses: ["placeholder-class"],
   inheritAttrs: false,
   // 原生 change 由 useField 拦截，避免在原生根节点上额外调用组件监听器。
@@ -1935,7 +1935,8 @@ const ResizeSensor = /* @__PURE__ */ defineBuiltInComponent({
 });
 class UniTextareaElement extends UniViewElement {
   static [Symbol.hasInstance](value) {
-    return this === UniTextareaElement && value instanceof UniViewElement && value.hasAttribute("uni-textarea") || Function.prototype[Symbol.hasInstance].call(this, value);
+    const el = value;
+    return this === UniTextareaElement && (el == null ? void 0 : el.nodeType) === 1 && el.hasAttribute("uni-textarea") && (el.localName === "textarea" || value instanceof UniViewElement) || Function.prototype[Symbol.hasInstance].call(this, value);
   }
   focus(options) {
     var _a;
@@ -1957,19 +1958,13 @@ function setValue(value) {
 }
 function initTextareaElement(root, state) {
   Vue.initUniElement(root, uniTagName$9);
+  if (root.localName === "textarea")
+    return;
   Object.defineProperties(root, descriptors);
   Object.defineProperty(root, "value", {
     get: () => state.value,
     set: setValue
   });
-}
-function useScopedAttrs() {
-  const state = Vue.reactive({
-    attrs: {}
-  });
-  return {
-    state
-  };
 }
 const props$7 = /* @__PURE__ */ shared.extend({}, props$9, {
   placeholderClass: {
@@ -1988,6 +1983,7 @@ const props$7 = /* @__PURE__ */ shared.extend({}, props$9, {
     }
   }
 });
+let fixMargin = false;
 const ConfirmTypes = ["done", "go", "next", "search", "send"];
 const emits$1 = ["confirm", "change", "linechange", ...emit];
 function useTextarea(props2, { emit: emit2, expose }) {
@@ -1998,7 +1994,6 @@ function useTextarea(props2, { emit: emit2, expose }) {
     rootRef,
     emit2
   );
-  const { state: scopedAttrsState } = useScopedAttrs();
   const valueCompute = Vue.computed(() => state.value.split(uniShared.LINEFEED));
   const isDone = Vue.computed(() => ConfirmTypes.includes(props2.confirmType));
   const heightRef = Vue.ref(0);
@@ -2009,6 +2004,8 @@ function useTextarea(props2, { emit: emit2, expose }) {
       const el = rootRef.value;
       const lineEl = lineRef.value;
       const wrapper = wrapperRef.value;
+      if (!height || !el || !lineEl || !wrapper)
+        return;
       let lineHeight = parseFloat(getComputedStyle(el).lineHeight);
       if (isNaN(lineHeight)) {
         lineHeight = lineEl.offsetHeight;
@@ -2028,6 +2025,8 @@ function useTextarea(props2, { emit: emit2, expose }) {
     () => props2.autoHeight,
     (autoHeight) => {
       const wrapper = wrapperRef.value;
+      if (!wrapper)
+        return;
       if (autoHeight) {
         wrapper.style.height = heightRef.value + "px";
       } else {
@@ -2080,7 +2079,6 @@ function useTextarea(props2, { emit: emit2, expose }) {
     wrapperRef,
     fieldRef,
     state,
-    scopedAttrsState,
     fixDisabledColor,
     valueCompute,
     lineRef,
@@ -2090,125 +2088,193 @@ function useTextarea(props2, { emit: emit2, expose }) {
     onKeyUpEnter
   };
 }
-const _t0$e = Vue.template("<textarea tabindex=-1>");
-const _t1$6 = Vue.template("<textarea>");
-const _t2$4 = Vue.template("<form action class=uni-input-form> ");
-const _t3$4 = Vue.template("<div uni-textarea uni-view><div class=uni-textarea-wrapper><div> </div><div class=uni-textarea-line> </div><div> </div>", 1);
-const _t4$4 = Vue.template("<div>", 1);
+const _t0$e = Vue.template("<textarea> ", 1);
+const _t1$6 = Vue.template("<div> ", 1);
+const _t2$4 = Vue.template("<div class=uni-textarea-line> ", 1);
+const _t3$4 = Vue.template("<div>", 1);
+const linechangeListener = Function;
+const vaporProps = /* @__PURE__ */ shared.extend({}, props$7, {
+  placeholderClass: String,
+  placeholderStyle: String,
+  // 监听器同时作为 prop 读取，按需保留行数测量层。
+  onLinechange: linechangeListener,
+  onLinechangeOnce: linechangeListener
+});
 const indexVapor$9 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Textarea",
-  props: props$7,
+  props: vaporProps,
   emits: emits$1,
+  externalClasses: ["placeholder-class"],
+  inheritAttrs: false,
   rootElement: {
     name: "uni-textarea",
     class: UniTextareaElement
   },
   setup(props2, context) {
-    const { rootRef, wrapperRef, fieldRef, state, scopedAttrsState, fixDisabledColor, valueCompute, lineRef, onResize: onResize2, onChange: onChange2, onKeyDownEnter, onKeyUpEnter } = useTextarea(props2, context);
-    const renderTextarea = () => (() => {
-      const _setTemplateRef = Vue.createTemplateRefSetter();
-      const _n0 = Vue.createIf(() => props2.disabled && fixDisabledColor, () => {
-        const _n2 = _t0$e();
-        Vue.setBlockKey(_n2, "disabled-textarea");
-        Vue.on(
-          _n2,
-          // fix: 禁止 readonly 状态获取焦点
-          "focus",
-          (event) => event.target.blur()
-        );
-        Vue.renderEffect(() => {
-          Vue.setValue(_n2, state.value);
-          Vue.setProp(_n2, "readonly", !!props2.disabled);
-          Vue.setProp(_n2, "maxlength", state.maxlength);
-          Vue.setClassName(_n2, 1 | 0, [" uni-textarea-textarea", " uni-textarea-textarea-fix-margin"]);
-          Vue.setStyle(_n2, {
-            overflowY: props2.autoHeight ? "hidden" : "auto",
-            /* eslint-disable no-restricted-syntax */
-            ...props2.cursorColor && { caretColor: props2.cursorColor }
-          });
-          _setTemplateRef(_n2, fieldRef);
+    const { rootRef, wrapperRef: heightTargetRef, fieldRef, state, fixDisabledColor, valueCompute, lineRef, onResize: onResize2, onChange: onChange2, onKeyDownEnter, onKeyUpEnter } = useTextarea(props2, context);
+    const customPlaceholder = !!(props2.placeholderClass || props2.placeholderStyle);
+    const measure = !!(props2.autoHeight || props2.onLinechange || props2.onLinechangeOnce);
+    const wrapped = customPlaceholder || measure;
+    const showPlaceholder = Vue.computed(() => !!props2.placeholder && !state.value.length);
+    const readonly = Vue.computed(() => !!props2.disabled && fixDisabledColor);
+    const isSearch = Vue.computed(() => props2.confirmType === "search");
+    if (fixDisabledColor) {
+      Vue.watch(readonly, (disabled) => {
+        var _a;
+        if (disabled)
+          (_a = fieldRef.value) == null ? void 0 : _a.blur();
+      }, { flush: "post" });
+    }
+    const nativeAttrs = Vue.computed(() => {
+      const attrs2 = shared.extend({}, context.attrs);
+      const protectedAttrs = {
+        disabled: !!props2.disabled,
+        form: isSearch.value,
+        readonly: readonly.value,
+        tabindex: readonly.value
+      };
+      for (const [key, value] of Object.entries(attrs2)) {
+        const name = key.replace(/^[.^]/, "").toLowerCase();
+        if (!shared.hasOwn(protectedAttrs, name))
+          continue;
+        delete attrs2[key];
+        if (!protectedAttrs[name] && !(name === "form" && key.startsWith("."))) {
+          attrs2[name] = value;
+        }
+      }
+      if (props2.cursorColor) {
+        const style = shared.normalizeStyle([attrs2.style]);
+        delete style["caret-color"];
+        style.caretColor = props2.cursorColor;
+        attrs2.style = style;
+      }
+      return attrs2;
+    });
+    function renderField() {
+      const field = (() => {
+        const _setTemplateRef = Vue.createTemplateRefSetter();
+        const _n0 = _t0$e();
+        Vue.on(_n0, "focus", (event) => {
+          if (readonly.value)
+            event.target.blur();
         });
-        return _n2;
-      }, () => {
-        const _n4 = _t1$6();
-        Vue.setBlockKey(_n4, "textarea");
-        Vue.on(_n4, "keydown", onKeyDownEnter);
-        Vue.on(_n4, "keyup", onKeyUpEnter);
-        Vue.on(_n4, "change", onChange2);
-        Vue.renderEffect(() => {
-          Vue.setValue(_n4, state.value);
-          Vue.setProp(_n4, "disabled", !!props2.disabled);
-          Vue.setProp(_n4, "maxlength", state.maxlength);
-          Vue.setProp(_n4, "enterkeyhint", props2.confirmType);
-          Vue.setProp(_n4, "inputmode", props2.inputmode);
-          Vue.setClassName(_n4, 1 | 0, [" uni-textarea-textarea", " uni-textarea-textarea-fix-margin"]);
-          Vue.setStyle(_n4, {
-            overflowY: props2.autoHeight ? "hidden" : "auto",
-            /* eslint-disable no-restricted-syntax */
-            ...props2.cursorColor && { caretColor: props2.cursorColor }
-          });
-          _setTemplateRef(_n4, fieldRef);
+        Vue.on(_n0, "keydown", (event) => {
+          if (!readonly.value)
+            onKeyDownEnter(event);
         });
-        return _n4;
-      }, 261);
-      return _n0;
-    })();
-    const root = (() => {
-      const _setTemplateRef = Vue.createTemplateRefSetter();
-      const _n11 = _t3$4();
-      const _n10 = Vue.child(_n11);
-      const _n0 = Vue.child(_n10);
-      const _n1 = Vue.next(_n0);
-      const _n4 = Vue.next(_n1);
-      const _n2 = Vue.child(_n4, true);
-      Vue.applyVShow(_n0, () => !state.value.length);
-      const _x0 = Vue.txt(_n0);
-      setNodes(_x0, () => props2.placeholder);
-      setNodes(_n2, () => valueCompute.value.map((item) => (() => {
-        const _n52 = _t4$4();
-        Vue.setInsertionState(_n52);
-        Vue.createIf(() => item.trim(), () => {
-          const _n22 = createNodes(() => item);
-          return _n22;
-        }, () => {
-          const _n42 = createNodes(".");
-          return _n42;
-        }, 266);
-        return _n52;
-      })()));
-      Vue.renderEffect(() => {
-        Vue.setAttr(_n11, "uni-disabled", props2.disabled ? "" : void 0);
-        Vue.setAttr(_n11, "auto-height", props2.autoHeight);
-        Vue.setDynamicProps(_n0, [scopedAttrsState.attrs, {
-          style: props2.placeholderStyle,
-          class: ["uni-textarea-placeholder", props2.placeholderClass]
-        }]);
-        _setTemplateRef(_n1, lineRef);
-        Vue.setClassName(_n4, 1 | (props2.autoHeight ? 2 : 0), [" uni-textarea-compute", " uni-textarea-compute-auto-height"]);
-      });
-      Vue.setInsertionState(_n4, 1);
-      createComponent(ResizeSensor, {
+        Vue.on(_n0, "keyup", (event) => {
+          if (!readonly.value)
+            onKeyUpEnter(event);
+        });
+        Vue.on(_n0, "change", (event) => {
+          if (!readonly.value)
+            onChange2(event);
+        });
+        const _x0 = Vue.txt(_n0);
+        setNodes(_x0, () => state.value);
+        Vue.renderEffect(() => {
+          Vue.setDynamicProps(_n0, [{
+            "uni-textarea": wrapped ? void 0 : "",
+            "uni-view": wrapped ? void 0 : "",
+            "uni-disabled": !wrapped && props2.disabled ? "" : void 0,
+            class: {
+              "uni-textarea-textarea": true,
+              "uni-textarea-textarea-fix-margin": fixMargin
+            },
+            style: wrapped ? {
+              overflowY: measure && props2.autoHeight ? "hidden" : "auto",
+              caretColor: props2.cursorColor || void 0
+            } : void 0,
+            placeholder: customPlaceholder ? void 0 : props2.placeholder,
+            form: isSearch.value ? "" : void 0,
+            disabled: !!props2.disabled && !readonly.value,
+            readonly: readonly.value,
+            tabindex: readonly.value ? -1 : void 0,
+            maxlength: state.maxlength,
+            enterkeyhint: readonly.value ? void 0 : props2.confirmType,
+            inputmode: props2.inputmode
+          }, wrapped ? {} : nativeAttrs.value]);
+          _setTemplateRef(_n0, fieldRef);
+        });
+        return _n0;
+      })();
+      return field;
+    }
+    function renderPlaceholder() {
+      return (() => {
+        const _n0 = _t1$6();
+        const _x0 = Vue.txt(_n0);
+        setNodes(_x0, () => props2.placeholder);
+        Vue.renderEffect(() => {
+          Vue.setStyle(_n0, props2.placeholderStyle);
+          Vue.setClass(_n0, ["uni-textarea-placeholder", props2.placeholderClass]);
+        });
+        return _n0;
+      })();
+    }
+    function renderLine() {
+      return (() => {
+        const _setTemplateRef = Vue.createTemplateRefSetter();
+        const _n0 = _t2$4();
+        Vue.renderEffect(() => _setTemplateRef(_n0, lineRef));
+        return _n0;
+      })();
+    }
+    function measureLine(value) {
+      return value.trim() ? value : ".";
+    }
+    function renderCompute() {
+      const compute = (() => {
+        const _n0 = _t3$4();
+        Vue.renderEffect(() => Vue.setClassName(_n0, 1 | (props2.autoHeight ? 2 : 0), [" uni-textarea-compute", " uni-textarea-compute-auto-height"]));
+        return _n0;
+      })();
+      Vue.setInsertionState(compute);
+      Vue.createFor(() => valueCompute.value, (item) => (() => {
+        const _n0 = _t1$6();
+        const _x0 = Vue.txt(_n0);
+        setNodes(_x0, () => measureLine(item.value));
+        return _n0;
+      })());
+      Vue.setInsertionState(compute, 1);
+      Vue.createComponent(ResizeSensor, {
         initial: true,
         onResize: () => onResize2
       });
-      Vue.setInsertionState(_n10, 3);
-      Vue.createIf(() => props2.confirmType === "search", () => {
-        const _n7 = _t2$4();
-        Vue.on(_n7, "submit", (event) => event.preventDefault());
-        const _x7 = Vue.txt(_n7);
-        setNodes(_x7, () => renderTextarea());
-        return _n7;
-      }, () => {
-        const _n9 = createNodes(() => renderTextarea());
-        return _n9;
-      }, 265);
-      Vue.renderEffect(() => {
-        _setTemplateRef(_n10, wrapperRef);
-        _setTemplateRef(_n11, rootRef);
-      });
-      return _n11;
-    })();
+      return compute;
+    }
+    function renderWrapper() {
+      const attrs2 = () => shared.extend({
+        "uni-textarea": "",
+        "uni-view": "",
+        "uni-disabled": props2.disabled ? "" : void 0,
+        "auto-height": measure ? props2.autoHeight : void 0
+      }, context.attrs);
+      return (() => {
+        const _n0 = _t3$4();
+        Vue.renderEffect(() => Vue.setDynamicProps(_n0, [attrs2()]));
+        return _n0;
+      })();
+    }
+    const root = wrapped ? renderWrapper() : renderField();
+    if (wrapped) {
+      Vue.setInsertionState(root);
+      const field = renderField();
+      Vue.insert(field, root);
+      if (measure) {
+        heightTargetRef.value = field;
+        Vue.setInsertionState(root, 1);
+        Vue.insert(renderLine(), root);
+        Vue.setInsertionState(root, 2);
+        Vue.insert(renderCompute(), root);
+      }
+      if (customPlaceholder) {
+        Vue.setInsertionState(root, measure ? 3 : 1);
+        Vue.createIf(() => showPlaceholder.value, renderPlaceholder);
+      }
+    }
     initTextareaElement(root, state);
+    rootRef.value = root;
     return root;
   }
 });

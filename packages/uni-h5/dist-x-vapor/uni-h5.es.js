@@ -1,7 +1,7 @@
 import { getGlobal, UTS as UTS$1, UTSJSONObject, UTSValueIterable, UniError as UniError$1, getUniElementPage, initVaporDataset, once, UNI_STORAGE_LOCALE, I18N_JSON_DELIMITERS, Emitter, passive, resolveComponentInstance, isComponentInternalInstance, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, removeLeadingSlash, ON_SHOW, ON_HIDE, ON_RESIZE, ON_APP_ENTER_FOREGROUND, ON_APP_ENTER_BACKGROUND, ON_PAGE_SCROLL, ON_REACH_BOTTOM, EventChannel, LINEFEED, parseQuery, NAVBAR_HEIGHT, ON_ERROR, callOptions, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, getLen, getCustomDataset, createUniDOMStringMap, parseUrl, decodedQuery, stringifyQuery as stringifyQuery$1, ON_THEME_CHANGE, ON_REACH_BOTTOM_DISTANCE, normalizeTitleColor, setUniElementPage, ON_UNLOAD, SCHEME_RE, DATA_RE, addFont, ON_NAVIGATION_BAR_CHANGE, RESPONSIVE_MIN_WIDTH, createUniAppMethodWarningProxy, debounce, WEB_INVOKE_APPSERVICE, ON_WEB_INVOKE_APP_SERVICE, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_PULL_DOWN_REFRESH, PRIMARY_COLOR, ON_LOAD, ON_READY, isUniLifecycleHook, invokeCreateErrorHandler, invokeCreateVueAppHook, ON_HOST_THEME_CHANGE, OFF_HOST_THEME_CHANGE, OFF_THEME_CHANGE, updateElementStyle, onCreateVueApp } from "@dcloudio/uni-shared";
 import { UTS as UTS2, UTSJSONObject as UTSJSONObject2, UTSValueIterable as UTSValueIterable2, UniError as UniError2, onCreateVueApp as onCreateVueApp2 } from "@dcloudio/uni-shared";
 import * as Vue from "vue";
-import { defineVaporComponent, createPlainElement, initUniElement, template, withModifiers, setAttr, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, Fragment, EffectScope, setInsertionState, insert, createIf, createTemplateRefSetter, on as on$1, renderEffect, setDynamicProps, setValue as setValue$1, txt, setStyle, setClass, onActivated, child, next, applyVShow, setClassName, setBlockKey, setProp, shallowRef, watchEffect, provide, injectHook, isReactive, onBeforeDeactivate, markRaw, onScopeDispose, querySelectorInComponent, querySelectorAllInComponent, createFor, extend as extend$1, VaporKeepAlive, unref, createDynamicComponent, setText, toDisplayString, initUniPageHooks, onBeforeActivate, createComponent as createComponent$1, setHtml, onUnmounted, toRaw, createKeyedFragment, createTextNode, remove as remove$1, effectScope, syncSelectValue, onDeactivated, initUniElementType, setHover, withComponentId, createComponentWithFallback, createSlot, setStaticTemplateRef, useAttrs as useAttrs$1, useSlots, normalizeUniText, getBlockFirstNode, isInSSRComponentSetup, queuePostFlushCb, logError, setUniPageHooksInitializer, setRealPathResolver, setNativeEventNormalizer, createVaporApp, VaporTransition, nthChild, setTextMaxLines, withImageEventDetail, setImageMode, setImageSrc } from "vue";
+import { defineVaporComponent, createPlainElement, initUniElement, template, withModifiers, setAttr, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, Fragment, EffectScope, setInsertionState, insert, createIf, createTemplateRefSetter, on as on$1, renderEffect, setDynamicProps, setValue as setValue$1, txt, setStyle, setClass, onActivated, child, next, setClassName, createFor, createComponent as createComponent$1, shallowRef, watchEffect, provide, injectHook, isReactive, onBeforeDeactivate, markRaw, onScopeDispose, querySelectorInComponent, querySelectorAllInComponent, setProp, extend as extend$1, applyVShow, VaporKeepAlive, unref, createDynamicComponent, setText, toDisplayString, initUniPageHooks, onBeforeActivate, setHtml, onUnmounted, toRaw, createKeyedFragment, createTextNode, remove as remove$1, effectScope, syncSelectValue, onDeactivated, initUniElementType, setHover, withComponentId, createComponentWithFallback, createSlot, setStaticTemplateRef, useAttrs as useAttrs$1, useSlots, normalizeUniText, getBlockFirstNode, isInSSRComponentSetup, queuePostFlushCb, logError, setUniPageHooksInitializer, setRealPathResolver, setNativeEventNormalizer, createVaporApp, VaporTransition, nthChild, setTextMaxLines, withImageEventDetail, setImageMode, setImageSrc } from "vue";
 import { capitalize, camelize, isArray, isString, extend, remove, isPlainObject, isFunction, hyphenate, hasOwn, normalizeStyle, isObject, toRawType, makeMap as makeMap$1, isPromise, invokeArrayFns as invokeArrayFns$1, EMPTY_OBJ, Namespaces } from "@vue/shared";
 import { useRoute, isNavigationFailure, VaporRouterView, useRouter, createRouter, createWebHistory, createWebHashHistory } from "vue-router";
 import { initVueI18n, isI18nStr, LOCALE_EN, LOCALE_ES, LOCALE_FR, LOCALE_ZH_HANS, LOCALE_ZH_HANT } from "@dcloudio/uni-i18n";
@@ -130,7 +130,7 @@ function isUniNativeElement(value, tag, marker) {
 const NativeUniElement = UniElement2;
 class UniViewElement extends NativeUniElement {
   static [Symbol.hasInstance](value) {
-    return this === UniViewElement && (isUniNativeElement(value, "div", "uni-view") || isUniNativeElement(value, "input", "uni-view") && value.hasAttribute("uni-input")) || nativeHasInstance.call(this, value);
+    return this === UniViewElement && (isUniNativeElement(value, "div", "uni-view") || isUniNativeElement(value, "input", "uni-view") && value.hasAttribute("uni-input") || isUniNativeElement(value, "textarea", "uni-view") && value.hasAttribute("uni-textarea")) || nativeHasInstance.call(this, value);
   }
 }
 class UniTextElement extends NativeUniElement {
@@ -179,6 +179,9 @@ function installWebVaporElements(realm) {
             case "input":
               marker = "uni-input";
               break;
+            case "textarea":
+              marker = "uni-textarea";
+              break;
           }
           if (marker && el.hasAttribute(marker))
             return true;
@@ -219,7 +222,8 @@ function installWebVaporElements(realm) {
     [hosts.HTMLImageElement, "uni-image", "IMAGE"],
     [hosts.HTMLCanvasElement, "uni-canvas", "CANVAS"],
     [hosts.HTMLIFrameElement, "uni-web-view", "WEB-VIEW"],
-    [hosts.HTMLInputElement, "uni-input", "INPUT"]
+    [hosts.HTMLInputElement, "uni-input", "INPUT"],
+    [hosts.HTMLTextAreaElement, "uni-textarea", "TEXTAREA"]
   ]) {
     const prototype = Host.prototype;
     if (!("uniTagName" in prototype)) {
@@ -2755,13 +2759,13 @@ function createNodes(...values) {
 const _t0$i = template("<input>", 1);
 const _t1$9 = template("<div> ", 1);
 const _t2$6 = template("<div>", 1);
-const vaporProps = /* @__PURE__ */ extend({}, props$9, {
+const vaporProps$1 = /* @__PURE__ */ extend({}, props$9, {
   placeholderClass: String,
   placeholderStyle: String
 });
 const __syscom_0$2 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Input",
-  props: vaporProps,
+  props: vaporProps$1,
   externalClasses: ["placeholder-class"],
   inheritAttrs: false,
   // 原生 change 由 useField 拦截，避免在原生根节点上额外调用组件监听器。
@@ -2979,7 +2983,8 @@ const ResizeSensor = /* @__PURE__ */ defineBuiltInComponent({
 });
 class UniTextareaElement extends UniViewElement {
   static [Symbol.hasInstance](value) {
-    return this === UniTextareaElement && value instanceof UniViewElement && value.hasAttribute("uni-textarea") || Function.prototype[Symbol.hasInstance].call(this, value);
+    const el = value;
+    return this === UniTextareaElement && (el == null ? void 0 : el.nodeType) === 1 && el.hasAttribute("uni-textarea") && (el.localName === "textarea" || value instanceof UniViewElement) || Function.prototype[Symbol.hasInstance].call(this, value);
   }
   focus(options) {
     var _a;
@@ -3001,29 +3006,13 @@ function setValue(value) {
 }
 function initTextareaElement(root, state) {
   initUniElement(root, uniTagName$a);
+  if (root.localName === "textarea")
+    return;
   Object.defineProperties(root, descriptors);
   Object.defineProperty(root, "value", {
     get: () => state.value,
     set: setValue
   });
-}
-function useScopedAttrs() {
-  const state = reactive({
-    attrs: {}
-  });
-  onMounted(() => {
-    let instance = getCurrentInstance();
-    while (instance) {
-      const scopeId = instance.type.__scopeId;
-      if (scopeId) {
-        state.attrs[scopeId] = "";
-      }
-      instance = instance.proxy && instance.proxy.$mpType === "page" ? null : instance.parent;
-    }
-  });
-  return {
-    state
-  };
 }
 const props$8 = /* @__PURE__ */ extend({}, props$a, {
   placeholderClass: {
@@ -3057,7 +3046,6 @@ function useTextarea(props2, { emit: emit2, expose }) {
     rootRef,
     emit2
   );
-  const { state: scopedAttrsState } = useScopedAttrs();
   const valueCompute = computed(() => state.value.split(LINEFEED));
   const isDone = computed(() => ConfirmTypes.includes(props2.confirmType));
   const heightRef = ref(0);
@@ -3068,6 +3056,8 @@ function useTextarea(props2, { emit: emit2, expose }) {
       const el = rootRef.value;
       const lineEl = lineRef.value;
       const wrapper = wrapperRef.value;
+      if (!height || !el || !lineEl || !wrapper)
+        return;
       let lineHeight = parseFloat(getComputedStyle(el).lineHeight);
       if (isNaN(lineHeight)) {
         lineHeight = lineEl.offsetHeight;
@@ -3087,6 +3077,8 @@ function useTextarea(props2, { emit: emit2, expose }) {
     () => props2.autoHeight,
     (autoHeight) => {
       const wrapper = wrapperRef.value;
+      if (!wrapper)
+        return;
       if (autoHeight) {
         wrapper.style.height = heightRef.value + "px";
       } else {
@@ -3142,7 +3134,6 @@ function useTextarea(props2, { emit: emit2, expose }) {
     wrapperRef,
     fieldRef,
     state,
-    scopedAttrsState,
     fixDisabledColor,
     valueCompute,
     lineRef,
@@ -3152,125 +3143,194 @@ function useTextarea(props2, { emit: emit2, expose }) {
     onKeyUpEnter
   };
 }
-const _t0$g = template("<textarea tabindex=-1>");
-const _t1$8 = template("<textarea>");
-const _t2$5 = template("<form action class=uni-input-form> ");
-const _t3$5 = template("<div uni-textarea uni-view><div class=uni-textarea-wrapper><div> </div><div class=uni-textarea-line> </div><div> </div>", 1);
-const _t4$5 = template("<div>", 1);
+const _t0$g = template("<textarea>", 1);
+const _t1$8 = template("<div> ", 1);
+const _t2$5 = template("<div class=uni-textarea-line> ", 1);
+const _t3$5 = template("<div>", 1);
+const linechangeListener = Function;
+const vaporProps = /* @__PURE__ */ extend({}, props$8, {
+  placeholderClass: String,
+  placeholderStyle: String,
+  // 监听器同时作为 prop 读取，按需保留行数测量层。
+  onLinechange: linechangeListener,
+  onLinechangeOnce: linechangeListener
+});
 const __syscom_0$1 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Textarea",
-  props: props$8,
+  props: vaporProps,
   emits: emits$1,
+  externalClasses: ["placeholder-class"],
+  inheritAttrs: false,
   rootElement: {
     name: "uni-textarea",
     class: UniTextareaElement
   },
   setup(props2, context) {
-    const { rootRef, wrapperRef, fieldRef, state, scopedAttrsState, fixDisabledColor, valueCompute, lineRef, onResize: onResize2, onChange: onChange2, onKeyDownEnter, onKeyUpEnter } = useTextarea(props2, context);
-    const renderTextarea = () => (() => {
-      const _setTemplateRef = createTemplateRefSetter();
-      const _n0 = createIf(() => props2.disabled && fixDisabledColor, () => {
-        const _n2 = _t0$g();
-        setBlockKey(_n2, "disabled-textarea");
-        on$1(
-          _n2,
-          // fix: 禁止 readonly 状态获取焦点
-          "focus",
-          (event) => event.target.blur()
-        );
-        renderEffect(() => {
-          setValue$1(_n2, state.value);
-          setProp(_n2, "readonly", !!props2.disabled);
-          setProp(_n2, "maxlength", state.maxlength);
-          setClassName(_n2, 1 | (fixMargin ? 2 : 0), [" uni-textarea-textarea", " uni-textarea-textarea-fix-margin"]);
-          setStyle(_n2, {
-            overflowY: props2.autoHeight ? "hidden" : "auto",
-            /* eslint-disable no-restricted-syntax */
-            ...props2.cursorColor && { caretColor: props2.cursorColor }
-          });
-          _setTemplateRef(_n2, fieldRef);
+    const { rootRef, wrapperRef: heightTargetRef, fieldRef, state, fixDisabledColor, valueCompute, lineRef, onResize: onResize2, onChange: onChange2, onKeyDownEnter, onKeyUpEnter } = useTextarea(props2, context);
+    const customPlaceholder = !!(props2.placeholderClass || props2.placeholderStyle);
+    const measure = !!(props2.autoHeight || props2.onLinechange || props2.onLinechangeOnce);
+    const wrapped = customPlaceholder || measure;
+    const showPlaceholder = computed(() => !!props2.placeholder && !state.value.length);
+    const readonly = computed(() => !!props2.disabled && fixDisabledColor);
+    const isSearch = computed(() => props2.confirmType === "search");
+    if (fixDisabledColor) {
+      watch(readonly, (disabled) => {
+        var _a;
+        if (disabled)
+          (_a = fieldRef.value) == null ? void 0 : _a.blur();
+      }, { flush: "post" });
+    }
+    const nativeAttrs = computed(() => {
+      const attrs2 = extend({}, context.attrs);
+      const protectedAttrs = {
+        disabled: !!props2.disabled,
+        form: isSearch.value,
+        readonly: readonly.value,
+        tabindex: readonly.value
+      };
+      for (const [key, value] of Object.entries(attrs2)) {
+        const name = key.replace(/^[.^]/, "").toLowerCase();
+        if (!hasOwn(protectedAttrs, name))
+          continue;
+        delete attrs2[key];
+        if (!protectedAttrs[name] && !(name === "form" && key.startsWith("."))) {
+          attrs2[name] = value;
+        }
+      }
+      if (props2.cursorColor) {
+        const style = normalizeStyle([attrs2.style]);
+        delete style["caret-color"];
+        style.caretColor = props2.cursorColor;
+        attrs2.style = style;
+      }
+      return attrs2;
+    });
+    function renderField() {
+      const field = (() => {
+        const _setTemplateRef = createTemplateRefSetter();
+        const _n0 = _t0$g();
+        on$1(_n0, "focus", (event) => {
+          if (readonly.value)
+            event.target.blur();
         });
-        return _n2;
-      }, () => {
-        const _n4 = _t1$8();
-        setBlockKey(_n4, "textarea");
-        on$1(_n4, "keydown", onKeyDownEnter);
-        on$1(_n4, "keyup", onKeyUpEnter);
-        on$1(_n4, "change", onChange2);
-        renderEffect(() => {
-          setValue$1(_n4, state.value);
-          setProp(_n4, "disabled", !!props2.disabled);
-          setProp(_n4, "maxlength", state.maxlength);
-          setProp(_n4, "enterkeyhint", props2.confirmType);
-          setProp(_n4, "inputmode", props2.inputmode);
-          setClassName(_n4, 1 | (fixMargin ? 2 : 0), [" uni-textarea-textarea", " uni-textarea-textarea-fix-margin"]);
-          setStyle(_n4, {
-            overflowY: props2.autoHeight ? "hidden" : "auto",
-            /* eslint-disable no-restricted-syntax */
-            ...props2.cursorColor && { caretColor: props2.cursorColor }
-          });
-          _setTemplateRef(_n4, fieldRef);
+        on$1(_n0, "keydown", (event) => {
+          if (!readonly.value)
+            onKeyDownEnter(event);
         });
-        return _n4;
-      }, 261);
-      return _n0;
-    })();
-    const root = (() => {
-      const _setTemplateRef = createTemplateRefSetter();
-      const _n11 = _t3$5();
-      const _n10 = child(_n11);
-      const _n0 = child(_n10);
-      const _n1 = next(_n0);
-      const _n4 = next(_n1);
-      const _n2 = child(_n4, true);
-      applyVShow(_n0, () => !state.value.length);
-      const _x0 = txt(_n0);
-      setNodes(_x0, () => props2.placeholder);
-      setNodes(_n2, () => valueCompute.value.map((item) => (() => {
-        const _n52 = _t4$5();
-        setInsertionState(_n52);
-        createIf(() => item.trim(), () => {
-          const _n22 = createNodes(() => item);
-          return _n22;
-        }, () => {
-          const _n42 = createNodes(".");
-          return _n42;
-        }, 266);
-        return _n52;
-      })()));
-      renderEffect(() => {
-        setAttr(_n11, "uni-disabled", props2.disabled ? "" : void 0);
-        setAttr(_n11, "auto-height", props2.autoHeight);
-        setDynamicProps(_n0, [scopedAttrsState.attrs, {
-          style: props2.placeholderStyle,
-          class: ["uni-textarea-placeholder", props2.placeholderClass]
-        }]);
-        _setTemplateRef(_n1, lineRef);
-        setClassName(_n4, 1 | (props2.autoHeight ? 2 : 0), [" uni-textarea-compute", " uni-textarea-compute-auto-height"]);
-      });
-      setInsertionState(_n4, 1);
-      createComponent(ResizeSensor, {
+        on$1(_n0, "keyup", (event) => {
+          if (!readonly.value)
+            onKeyUpEnter(event);
+        });
+        on$1(_n0, "change", (event) => {
+          if (!readonly.value)
+            onChange2(event);
+        });
+        renderEffect(() => {
+          setDynamicProps(_n0, [{
+            "uni-textarea": wrapped ? void 0 : "",
+            "uni-view": wrapped ? void 0 : "",
+            "uni-disabled": !wrapped && props2.disabled ? "" : void 0,
+            class: {
+              "uni-textarea-textarea": true,
+              "uni-textarea-textarea-fix-margin": fixMargin
+            },
+            style: wrapped ? {
+              overflowY: measure && props2.autoHeight ? "hidden" : "auto",
+              caretColor: props2.cursorColor || void 0
+            } : void 0,
+            placeholder: customPlaceholder ? void 0 : props2.placeholder,
+            form: isSearch.value ? "" : void 0,
+            disabled: !!props2.disabled && !readonly.value,
+            readonly: readonly.value,
+            tabindex: readonly.value ? -1 : void 0,
+            maxlength: state.maxlength,
+            enterkeyhint: readonly.value ? void 0 : props2.confirmType,
+            inputmode: props2.inputmode
+          }, wrapped ? {} : nativeAttrs.value]);
+          _setTemplateRef(_n0, fieldRef);
+        });
+        return _n0;
+      })();
+      {
+        renderEffect(() => setValue$1(field, state.value));
+      }
+      return field;
+    }
+    function renderPlaceholder() {
+      return (() => {
+        const _n0 = _t1$8();
+        const _x0 = txt(_n0);
+        setNodes(_x0, () => props2.placeholder);
+        renderEffect(() => {
+          setStyle(_n0, props2.placeholderStyle);
+          setClass(_n0, ["uni-textarea-placeholder", props2.placeholderClass]);
+        });
+        return _n0;
+      })();
+    }
+    function renderLine() {
+      return (() => {
+        const _setTemplateRef = createTemplateRefSetter();
+        const _n0 = _t2$5();
+        renderEffect(() => _setTemplateRef(_n0, lineRef));
+        return _n0;
+      })();
+    }
+    function measureLine(value) {
+      return value.trim() ? value : ".";
+    }
+    function renderCompute() {
+      const compute = (() => {
+        const _n0 = _t3$5();
+        renderEffect(() => setClassName(_n0, 1 | (props2.autoHeight ? 2 : 0), [" uni-textarea-compute", " uni-textarea-compute-auto-height"]));
+        return _n0;
+      })();
+      setInsertionState(compute);
+      createFor(() => valueCompute.value, (item) => (() => {
+        const _n0 = _t1$8();
+        const _x0 = txt(_n0);
+        setNodes(_x0, () => measureLine(item.value));
+        return _n0;
+      })());
+      setInsertionState(compute, 1);
+      createComponent$1(ResizeSensor, {
         initial: true,
         onResize: () => onResize2
       });
-      setInsertionState(_n10, 3);
-      createIf(() => props2.confirmType === "search", () => {
-        const _n7 = _t2$5();
-        on$1(_n7, "submit", (event) => event.preventDefault());
-        const _x7 = txt(_n7);
-        setNodes(_x7, () => renderTextarea());
-        return _n7;
-      }, () => {
-        const _n9 = createNodes(() => renderTextarea());
-        return _n9;
-      }, 265);
-      renderEffect(() => {
-        _setTemplateRef(_n10, wrapperRef);
-        _setTemplateRef(_n11, rootRef);
-      });
-      return _n11;
-    })();
+      return compute;
+    }
+    function renderWrapper() {
+      const attrs2 = () => extend({
+        "uni-textarea": "",
+        "uni-view": "",
+        "uni-disabled": props2.disabled ? "" : void 0,
+        "auto-height": measure ? props2.autoHeight : void 0
+      }, context.attrs);
+      return (() => {
+        const _n0 = _t3$5();
+        renderEffect(() => setDynamicProps(_n0, [attrs2()]));
+        return _n0;
+      })();
+    }
+    const root = wrapped ? renderWrapper() : renderField();
+    if (wrapped) {
+      setInsertionState(root);
+      const field = renderField();
+      insert(field, root);
+      if (measure) {
+        heightTargetRef.value = field;
+        setInsertionState(root, 1);
+        insert(renderLine(), root);
+        setInsertionState(root, 2);
+        insert(renderCompute(), root);
+      }
+      if (customPlaceholder) {
+        setInsertionState(root, measure ? 3 : 1);
+        createIf(() => showPlaceholder.value, renderPlaceholder);
+      }
+    }
     initTextareaElement(root, state);
+    rootRef.value = root;
     return root;
   }
 });
