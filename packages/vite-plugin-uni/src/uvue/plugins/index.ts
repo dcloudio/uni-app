@@ -7,11 +7,13 @@ import {
 import type { VitePluginUniResolvedOptions } from '../..'
 import { createDefine } from '../../config/define'
 import { createResolve } from '../../config/resolve'
-import { createCss } from '../../config/css'
+import { createCss, createCssHooks } from '../../config/css'
 import { initLogger } from '../../configResolved'
 export function uniUVuePlugin(options: VitePluginUniResolvedOptions): Plugin {
+  const cssHooks = createCssHooks(options.inputDir)
   return {
     name: 'uni:uvue',
+    ...cssHooks,
     config(config, env) {
       options.command = env.command
 
@@ -37,10 +39,11 @@ export function uniUVuePlugin(options: VitePluginUniResolvedOptions): Plugin {
           noDiscovery: true,
           include: [],
         },
-        css: createCss(options, config),
+        css: createCss(),
       }
     },
     configResolved(config) {
+      cssHooks.configResolved(config)
       initLogger(config)
     },
   }
