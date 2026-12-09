@@ -11,13 +11,6 @@ import type {
 } from '@dcloudio/uni-app-x/types/native'
 import type { UniDialogPage } from '@dcloudio/uni-app-x/types/page'
 
-import type { UniElement as MPUniElement } from './uni-mp-vue/src/dom/UniElement'
-
-interface MPUniElementOptions {
-  name: string
-  uniTagName?: string
-}
-
 declare module '@vue/runtime-core' {
   // 小程序
   interface ComponentCustomProperties {
@@ -95,11 +88,6 @@ declare module '@vue/runtime-core' {
     $dialogPages?: Ref<UniDialogPage[]>
     $systemDialogPages?: Ref<UniDialogPage[]>
     $dialogPage?: UniDialogPage
-    $uniElements: Map<
-      string,
-      { options?: MPUniElementOptions; element: MPUniElement }
-    >
-    $uniElementIds: Map<string, MPUniElementOptions>
     $templateUniElementRefs: {
       i: string // id
       r: VNodeRef
