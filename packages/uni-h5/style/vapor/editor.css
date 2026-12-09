@@ -1,0 +1,6 @@
+@import '../../../uni-components/style/editor.css';
+
+/* 只设置组件默认文字和光标颜色，编辑器内容及工具样式沿用原实现。 */
+:where([uni-editor]) {
+  color: var(--uni-text);
+}

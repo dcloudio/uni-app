@@ -427,6 +427,23 @@ describe('h5 easycom', () => {
     }
   )
 
+  test.each(['editor', 'icon'])('%s 仅 Vapor 使用变量样式', (name) => {
+    delete process.env.UNI_HX_VERSION_DEV
+    for (const vapor of [false, true]) {
+      if (vapor) process.env.UNI_APP_X_DOM2 = 'true'
+      else delete process.env.UNI_APP_X_DOM2
+      const code = transform(`_resolveComponent("v-uni-${name}")`)
+      const expected = vapor
+        ? `@dcloudio/uni-h5/style/vapor/${name}.css`
+        : `@dcloudio/uni-components/style/${name}.css`
+      const other = vapor
+        ? `@dcloudio/uni-components/style/${name}.css`
+        : `@dcloudio/uni-h5/style/vapor/${name}.css`
+      expect(code).toContain(expected)
+      expect(code).not.toContain(other)
+    }
+  })
+
   test.each([false, true])('loading 按模式选择样式（Vapor=%s）', (vapor) => {
     delete process.env.UNI_HX_VERSION_DEV
     if (vapor) process.env.UNI_APP_X_DOM2 = 'true'

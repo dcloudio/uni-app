@@ -26,12 +26,16 @@ export default /*#__PURE__*/ defineBuiltInComponent({
   setup(props) {
     const path = useIcon(props)
     const root = (
-      <div uni-icon="" uni-view="">
+      <div
+        uni-icon=""
+        uni-view=""
+        class={`uni-icon-${props.type}`}
+        style={props.color ? { color: props.color } : undefined}
+      >
         {path.value?.f ? (
           <i
             class="uni-icon-font"
             style={{
-              color: props.color || path.value.c,
               fontSize: rpx2px(props.size) + 'px',
             }}
           >
