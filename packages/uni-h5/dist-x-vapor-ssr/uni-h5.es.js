@@ -1,7 +1,6 @@
 import { getGlobal, UTS as UTS$1, UTSJSONObject, UTSValueIterable, UniError as UniError$1, getUniElementPage, once, getEnvLocale, I18N_JSON_DELIMITERS, Emitter, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, normalizeTarget, passive, LINEFEED, parseQuery, NAVBAR_HEIGHT, ON_THEME_CHANGE, removeLeadingSlash, ON_REACH_BOTTOM_DISTANCE, normalizeTitleColor, SCHEME_RE, DATA_RE, addFont, ON_NAVIGATION_BAR_CHANGE, createUniAppMethodWarningProxy, decodedQuery, UNI_SSR_TITLE, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, PRIMARY_COLOR, debounce, ON_LOAD, ON_READY, ON_UNLOAD, ON_RESIZE, ON_WEB_INVOKE_APP_SERVICE, callOptions, ON_ERROR, UniLifecycleHooks, invokeCreateErrorHandler, invokeCreateVueAppHook } from "@dcloudio/uni-shared";
 import { UTS as UTS2, UTSJSONObject as UTSJSONObject2, UTSValueIterable as UTSValueIterable2, UniError as UniError2 } from "@dcloudio/uni-shared";
 import { defineVaporComponent, createPlainElement, openBlock, createBlock, setAttr, template, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, isVNode, createElementBlock, Fragment, createElementVNode, Comment, Text, cloneVNode, renderList, createVNode, defineComponent as defineComponent$2, withModifiers, mergeProps, onActivated, initUniElement, withDirectives, vShow, shallowRef, watchEffect, provide, isReactive, onBeforeDeactivate, createFor, createCommentVNode, unref, VaporKeepAlive, createDynamicComponent, useSSRContext, ssrContextKey, markRaw, onUnmounted, toRaw, createKeyedFragment, createTextNode, renderEffect, setText, remove, setDynamicProps, effectScope, insert, syncSelectValue, onDeactivated, useAttrs as useAttrs$1, useSlots, withCtx, renderSlot, isInSSRComponentSetup, injectHook, toDisplayString, queuePostFlushCb, logError } from "vue";
-import { defineVaporComponent, createPlainElement, openBlock, createBlock, setAttr, template, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, isVNode, createElementBlock, Fragment, createElementVNode, Comment, Text, cloneVNode, renderList, createVNode, defineComponent as defineComponent$2, withModifiers, mergeProps, onActivated, initUniElement, withDirectives, vShow, shallowRef, watchEffect, provide, isReactive, onBeforeDeactivate, createFor, createCommentVNode, unref, VaporKeepAlive, createDynamicComponent, useSSRContext, ssrContextKey, markRaw, onUnmounted, toRaw, createKeyedFragment, createTextNode, renderEffect, setText, remove, setDynamicProps, effectScope, insert, syncSelectValue, onDeactivated, useAttrs as useAttrs$1, useSlots, withCtx, renderSlot, isInSSRComponentSetup, injectHook, toDisplayString, queuePostFlushCb, logError } from "vue";
 import { capitalize, camelize, isArray, isString, extend, isFunction, hyphenate, hasOwn, normalizeStyle, isPlainObject, isObject, toRawType, makeMap as makeMap$1, isPromise, EMPTY_OBJ, Namespaces } from "@vue/shared";
 import { useRoute, VaporRouterView, useRouter, createRouter, createMemoryHistory } from "vue-router";
 import { ssrRenderAttrs, ssrInterpolate, ssrRenderComponent, ssrRenderStyle, ssrRenderAttr, ssrRenderClass, ssrRenderSlot, ssrRenderList } from "vue/server-renderer";
@@ -1527,7 +1526,6 @@ const Input = /* @__PURE__ */ defineBuiltInComponent({
   setup(props2, context) {
     const { rootRef, fieldRef, state, fixDisabledColor, type, autocomplete, inputmode, cache, step, onKeyUpEnter, onInput } = useInput(props2, context);
     const wrapped = !!(props2.placeholderClass || props2.placeholderStyle);
-    const wrapped = !!(props2.placeholderClass || props2.placeholderStyle);
     const showPlaceholder = computed(() => !!props2.placeholder && !state.value.length && cache.value !== "-" && !cache.value.includes("."));
     const readonly = computed(() => !!props2.disabled && fixDisabledColor);
     const isSearch = computed(() => props2.confirmType === "search");
@@ -1570,14 +1568,9 @@ const Input = /* @__PURE__ */ defineBuiltInComponent({
         "uni-input": wrapped ? void 0 : "",
         "uni-view": wrapped ? void 0 : "",
         "uni-disabled": !wrapped && props2.disabled ? "" : void 0,
-        "uni-input": wrapped ? void 0 : "",
-        "uni-view": wrapped ? void 0 : "",
-        "uni-disabled": !wrapped && props2.disabled ? "" : void 0,
         ref: fieldRef
       }, serverValue, {
         class: "uni-input-input",
-        style: wrapped && props2.cursorColor ? { caretColor: props2.cursorColor } : void 0,
-        placeholder: wrapped ? void 0 : props2.placeholder,
         style: wrapped && props2.cursorColor ? { caretColor: props2.cursorColor } : void 0,
         placeholder: wrapped ? void 0 : props2.placeholder,
         form: isSearch.value ? "" : void 0,
@@ -1591,7 +1584,6 @@ const Input = /* @__PURE__ */ defineBuiltInComponent({
         pattern: !readonly.value && props2.type === "number" ? "[0-9]*" : void 0,
         autocomplete: readonly.value ? void 0 : autocomplete.value,
         inputmode: inputmode.value
-      }, wrapped ? {} : nativeAttrs.value), null, 16));
       }, wrapped ? {} : nativeAttrs.value), null, 16));
       return field;
     }
@@ -1608,10 +1600,7 @@ const Input = /* @__PURE__ */ defineBuiltInComponent({
         "uni-view": "",
         "uni-disabled": props2.disabled ? "" : void 0
       }, context.attrs), [normalizeVNode(() => renderField()), normalizeVNode(() => placeholder)], 16);
-      }, context.attrs), [normalizeVNode(() => renderField()), normalizeVNode(() => placeholder)], 16);
     }
-    const root = wrapped ? renderWrapper() : renderField();
-    return root;
     const root = wrapped ? renderWrapper() : renderField();
     return root;
   }
@@ -9498,8 +9487,6 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
     let maintainInitialScrollBottom = true;
     let scrollAnchor;
     let internalScrollTop;
-    let scrollAnchor;
-    let internalScrollTop;
     let scrollTarget;
     let pendingScrollId = props2.scrollIntoView;
     let targetOffset = -1;
@@ -9534,15 +9521,7 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
         if (pendingBottom && props2.scrollAnchoring)
           scrollAnchor = void 0;
       }
-      const previousViewport = scrollOffset;
-      const pendingBottom = (scrollAnchor == null ? void 0 : scrollAnchor.edge) === "bottom";
-      if (listDataStatus === 1) {
-        maintainInitialScrollBottom = false;
-        if (pendingBottom && props2.scrollAnchoring)
-          scrollAnchor = void 0;
-      }
       resetItemSizeChangeCompensation();
-      captureScrollAnchor(pendingBottom ? previousViewport : realScrollOffset);
       captureScrollAnchor(pendingBottom ? previousViewport : realScrollOffset);
       if (listDataStatus === 0 && newList.length)
         listDataStatus = 1;
@@ -9551,8 +9530,6 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
       keys = newList;
       store.updateKeyList(newList);
       updateIdKeyMap();
-      if (scrollElement.value)
-        updateRenderList();
       if (scrollElement.value)
         updateRenderList();
     }
@@ -9570,13 +9547,8 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
       const translation = scrollAnchor ? realScrollOffset - scrollOffset : 0;
       return fastScrollOffset - itemSizeChangedCompensation + translation;
     }
-    function itemBaseOffset() {
-      const translation = scrollAnchor ? realScrollOffset - scrollOffset : 0;
-      return fastScrollOffset - itemSizeChangedCompensation + translation;
-    }
     function getItemOffset(key) {
       const item = store.keyItemMap.get(key);
-      return item ? item.offset + itemBaseOffset() : -1;
       return item ? item.offset + itemBaseOffset() : -1;
     }
     function updateItemSize(key, height) {
@@ -9584,14 +9556,12 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
       if (!item || item.size === height)
         return;
       captureScrollAnchor(realScrollOffset);
-      captureScrollAnchor(realScrollOffset);
       if (height > maxItemSize) {
         maxItemSize = height;
         cachedSize = maxItemSize * cachedSizeMultiplier;
       }
       item.size = height;
       store.rebuildItemOffsetsFrom(item.index + 1);
-      if (sizeChangeAnchor && !scrollTarget && scrolling) {
       if (sizeChangeAnchor && !scrollTarget && scrolling) {
         const anchor = store.keyItemMap.get(sizeChangeAnchor.key);
         if (anchor)
@@ -9604,20 +9574,6 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
         sectionMap.forEach((section) => section.applyDefaultItemSize(height));
     }
     function shouldAnchorToBottom() {
-      return props2.initialScrollBottom && maintainInitialScrollBottom && listDataStatus === 1 && !sectionMap.size && !scrolling && !scrollTarget;
-    }
-    function viewportStartItem(top) {
-      if (top < headerSize)
-        return store.list[0];
-      const offset = Math.max(0, top - headerSize - fastScrollOffset);
-      return store.list[store.firstItemIndexAt(offset, false)];
-    }
-    function captureScrollAnchor(top) {
-      if (scrollAnchor || !props2.scrollAnchoring || !scrollElement.value || top <= 0 || scrolling || scrollTarget || sectionMap.size || shouldAnchorToBottom())
-        return;
-      const item = viewportStartItem(top);
-      if (item)
-        scrollAnchor = { key: item.key, edge: "top", viewportOffset: headerSize + item.offset - top };
       return props2.initialScrollBottom && maintainInitialScrollBottom && listDataStatus === 1 && !sectionMap.size && !scrolling && !scrollTarget;
     }
     function viewportStartItem(top) {
@@ -9685,7 +9641,6 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
       }
       if (scrollTarget) {
         scrollAnchor = void 0;
-        scrollAnchor = void 0;
         resetItemSizeChangeCompensation();
         pendingScrollId = "";
         maintainInitialScrollBottom = false;
@@ -9700,7 +9655,6 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
       realScrollOffset = element.scrollTop;
       scrollOffset = realScrollOffset;
       fastScrollOffset = 0;
-      internalScrollTop = followScrollBehavior ? void 0 : realScrollOffset;
       internalScrollTop = followScrollBehavior ? void 0 : realScrollOffset;
     }
     function updateRenderList() {
@@ -9725,29 +9679,10 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
           scrollAnchor = void 0;
           scrollOffset = realScrollOffset;
         }
-      if (sectionMap.size && scrollAnchor) {
-        scrollAnchor = void 0;
-        scrollOffset = realScrollOffset;
-      }
-      if (anchorToBottom && size > 0 && store.list.length && (scrollAnchor == null ? void 0 : scrollAnchor.edge) !== "bottom") {
-        scrollAnchor = { key: store.list[store.list.length - 1].key, edge: "bottom", viewportOffset: size };
-      }
-      const anchorItem = scrollAnchor && store.keyItemMap.get(scrollAnchor.key);
-      if (scrollAnchor) {
-        if (anchorItem) {
-          const edge = anchorItem.offset + (scrollAnchor.edge === "bottom" ? store.realItemSize(anchorItem) : 0);
-          const maxTop = Math.max(0, headerSize + store.contentSize - size);
-          scrollOffset = Math.max(0, Math.min(maxTop, headerSize + edge - scrollAnchor.viewportOffset));
-        } else {
-          scrollAnchor = void 0;
-          scrollOffset = realScrollOffset;
-        }
       }
       const placeholderSize = sections.length ? 0 : store.contentSize - itemSizeChangedCompensation;
       if (placeholderElement.value)
         placeholderElement.value.style.height = `${placeholderSize}px`;
-      const baseOffset = itemBaseOffset();
-      store.updateItemOffset(baseOffset);
       const baseOffset = itemBaseOffset();
       store.updateItemOffset(baseOffset);
       if (scrollTarget) {
@@ -9757,13 +9692,7 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
         if (offset >= 0 && targetOffset !== offset + headerSize) {
           targetOffset = offset + headerSize;
           const before = element.scrollTop;
-          const before = element.scrollTop;
           scrollToOffset(targetOffset, true);
-          const reachable = Math.min(targetOffset, Math.max(0, element.scrollHeight - element.clientHeight));
-          if (!scrolling && realScrollOffset === before && Math.abs(realScrollOffset - reachable) <= 1) {
-            scrollTarget = void 0;
-          }
-        }
           const reachable = Math.min(targetOffset, Math.max(0, element.scrollHeight - element.clientHeight));
           if (!scrolling && realScrollOffset === before && Math.abs(realScrollOffset - reachable) <= 1) {
             scrollTarget = void 0;
@@ -9786,11 +9715,7 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
       }
       if (anchorItem)
         commitScrollAnchor(anchorItem.index, baseOffset);
-      if (anchorItem)
-        commitScrollAnchor(anchorItem.index, baseOffset);
     }
-    function commitScrollAnchor(anchorIndex, previousBaseOffset) {
-      if (!scrollAnchor)
     function commitScrollAnchor(anchorIndex, previousBaseOffset) {
       if (!scrollAnchor)
         return;
@@ -9830,44 +9755,7 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
       if (clamped && !scrolling && !scrollTarget) {
         realScrollOffset = scrollOffset = top;
         internalScrollTop = top;
-      if (scrollAnchor.edge === "top" && scrollAnchor.viewportOffset > 0) {
-        const [start, length] = renderRange.value;
-        for (let i = start; i < Math.min(anchorIndex, start + length); i++) {
-          if (store.list[i].size < 0)
-            return;
-        }
       }
-      const element = scrollElement.value;
-      const measuredMax = Math.max(0, element.scrollHeight - element.clientHeight);
-      if (scrollOffset > measuredMax + 1)
-        return;
-      const target = shouldAnchorToBottom() ? measuredMax : Math.min(scrollOffset, measuredMax);
-      const actual = Math.max(0, element.scrollTop);
-      if (Math.abs(target - actual) > 0.2) {
-        scrollToOffset(target);
-      } else {
-        if (actual !== realScrollOffset)
-          internalScrollTop = actual;
-        realScrollOffset = scrollOffset = actual;
-      }
-      scrollAnchor = void 0;
-      const baseOffset = itemBaseOffset();
-      if (baseOffset !== previousBaseOffset)
-        store.updateItemOffset(baseOffset);
-    }
-    function updateHeaderSize(height) {
-      const element = scrollElement.value;
-      if (!element || height === headerSize)
-        return false;
-      const top = Math.max(0, element.scrollTop);
-      const clamped = height < headerSize && top < realScrollOffset && Math.abs(top - Math.max(0, element.scrollHeight - element.clientHeight)) <= 1;
-      captureScrollAnchor(clamped && top > 0 ? realScrollOffset : top);
-      headerSize = height;
-      if (clamped && !scrolling && !scrollTarget) {
-        realScrollOffset = scrollOffset = top;
-        internalScrollTop = top;
-      }
-      return clamped;
       return clamped;
     }
     function onScroll() {
@@ -9885,25 +9773,7 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
       }
       internalScrollTop = void 0;
       if (offset < element.scrollHeight - size - 1)
-      if (!scrolling && !scrollTarget && offset < realScrollOffset && headerElement.value && Math.abs(offset - Math.max(0, element.scrollHeight - element.clientHeight)) <= 1) {
-        if (updateHeaderSize(headerElement.value.getBoundingClientRect().height)) {
-          updateRenderList();
-          return;
-        }
-      }
-      if (internalScrollTop !== void 0 && offset === internalScrollTop) {
-        internalScrollTop = void 0;
-        return;
-      }
-      internalScrollTop = void 0;
-      if (offset < element.scrollHeight - size - 1)
         maintainInitialScrollBottom = false;
-      scrollAnchor = void 0;
-      scrolling = true;
-      if (offset > 0 && !scrollTarget && !sizeChangeAnchor && itemSizeChangedCompensation === 0) {
-        const item = viewportStartItem(offset);
-        if (item)
-          sizeChangeAnchor = { key: item.key, offset: item.offset };
       scrollAnchor = void 0;
       scrolling = true;
       if (offset > 0 && !scrollTarget && !sizeChangeAnchor && itemSizeChangedCompensation === 0) {
@@ -9953,16 +9823,7 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
         updateRenderList();
         scrollToOffset(top);
       }
-      const compensation = itemSizeChangedCompensation;
-      sizeChangeAnchor = void 0;
-      itemSizeChangedCompensation = 0;
-      if (compensation !== 0) {
-        const top = Math.max(0, realScrollOffset + compensation);
-        updateRenderList();
-        scrollToOffset(top);
-      }
       scrollTarget = void 0;
-      updateRenderList();
       updateRenderList();
     }
     const resizeObserver = new ResizeObserver((entries2) => {
@@ -9973,17 +9834,9 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
             maintainInitialScrollBottom = false;
             if ((scrollAnchor == null ? void 0 : scrollAnchor.edge) === "bottom")
               scrollAnchor = void 0;
-            if ((scrollAnchor == null ? void 0 : scrollAnchor.edge) === "bottom")
-              scrollAnchor = void 0;
             resetItemSizeChangeCompensation();
           }
           size = height;
-        } else if (entry.target === headerElement.value) {
-          updateHeaderSize(getObservedBorderBoxHeight(entry));
-        }
-      }
-      if (!destroyed && scrollElement.value)
-        updateRenderList();
         } else if (entry.target === headerElement.value) {
           updateHeaderSize(getObservedBorderBoxHeight(entry));
         }
@@ -10010,20 +9863,6 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
         queueLayout();
       }
     );
-    watch(() => props2.scrollAnchoring, (enabled) => {
-      if (!enabled && (scrollAnchor == null ? void 0 : scrollAnchor.edge) === "top") {
-        scrollAnchor = void 0;
-        scrollOffset = realScrollOffset;
-        queueLayout();
-      }
-    });
-    watch(() => props2.initialScrollBottom, (enabled) => {
-      if (!enabled && (scrollAnchor == null ? void 0 : scrollAnchor.edge) === "bottom") {
-        scrollAnchor = void 0;
-        scrollOffset = realScrollOffset;
-      }
-      queueLayout();
-    });
     watch(() => props2.scrollAnchoring, (enabled) => {
       if (!enabled && (scrollAnchor == null ? void 0 : scrollAnchor.edge) === "top") {
         scrollAnchor = void 0;
@@ -10066,7 +9905,6 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
         default: withCtx((_, _push2, _parent2, _scopeId, _slotAttrs) => {
           if (_push2) {
             _push2(`<div uni-view style="overflow-anchor:none;"${_scopeId}>`);
-            _push2(`<div uni-view style="overflow-anchor:none;"${_scopeId}>`);
             ssrRenderSlot(_ctx.$slots, "header", {}, null, _push2, _parent2, _scopeId);
             _push2(`</div><div uni-view style="position:relative;overflow:visible;overflow-anchor:none;"${_scopeId}><div uni-view style="width:1px;flex-shrink:0;"${_scopeId}></div>`);
             ssrRenderSlot(_ctx.$slots, "default", {}, null, _push2, _parent2, _scopeId);
@@ -10078,8 +9916,6 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent$2({
               createVNode("div", {
                 "uni-view": "",
                 ref_key: "headerElement",
-                ref: headerElement,
-                style: { "overflow-anchor": "none" }
                 ref: headerElement,
                 style: { "overflow-anchor": "none" }
               }, [
@@ -13108,7 +12944,6 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent$2({
       }, _attrs))}><div uni-view class="slider-track"><div uni-view class="${ssrRenderClass([props2.trackClass, "slider-track-bg"])}"><div uni-view class="${ssrRenderClass([[props2.disabled ? "slider-track-fill-disabled" : "", props2.trackActiveClass], "slider-track-fill"])}" style="${ssrRenderStyle({ transform: `scaleX(${unref(trackActiveScaleX)})` })}"></div></div><div uni-view class="slider-handle-wrapper" style="${ssrRenderStyle([{ "overflow": "visible", "align-self": "flex-start", "z-index": "2" }, { width: "100%", transform: `translateX(${unref(thumbTranslateX)}%)` }])}"><div uni-view${ssrRenderAttr("tabindex", props2.disabled ? -1 : 0)} role="slider"${ssrRenderAttr("aria-disabled", props2.disabled)} aria-orientation="horizontal"${ssrRenderAttr("aria-valuenow", unref(currentValue))}${ssrRenderAttr("aria-valuemin", Number.isFinite(props2.min) ? props2.min : 0)}${ssrRenderAttr("aria-valuemax", unref(effectiveMax))} class="${ssrRenderClass([props2.thumbClass, "slider-handle"])}" style="${ssrRenderStyle({ transform: `translateX(-${unref(thumbTranslateX)}%)` })}"></div></div></div>`);
       if (props2.showValue) {
         _push(`<span uni-text flatten class="slider-value" style="width:35px;font-size:14px;align-self:center;margin-left:5px;white-space:nowrap;">${ssrInterpolate(unref(currentValue), true)}</span>`);
-        _push(`<span uni-text flatten class="slider-value" style="width:35px;font-size:14px;align-self:center;margin-left:5px;white-space:nowrap;">${ssrInterpolate(unref(currentValue), true)}</span>`);
       } else {
         _push(`<!---->`);
       }
@@ -13415,9 +13250,6 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent$2({
     const animating = ref(false);
     const autoPlayTimer = ref(0);
     let resizeObserver = null;
-    let intersectionObserver = null;
-    let swiperVisible = true;
-    const swiperInstance = getCurrentInstance();
     let intersectionObserver = null;
     let swiperVisible = true;
     const swiperInstance = getCurrentInstance();
@@ -13833,9 +13665,6 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent$2({
       if (!swiperVisible)
         return;
       stopAutoPlay();
-      if (!swiperVisible)
-        return;
-      stopAutoPlay();
       autoPlayTimer.value = setInterval(() => {
         if (destroyFlag) {
           stopAutoPlay();
@@ -13849,30 +13678,6 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent$2({
       if (autoPlayTimer.value > 0) {
         clearInterval(autoPlayTimer.value);
         autoPlayTimer.value = 0;
-      }
-    }
-    function setupIntersectionObserver() {
-      if (intersectionObserver != null)
-        return;
-      if (swiperInstance == null || swiperInstance.proxy == null)
-        return;
-      intersectionObserver = uni.createIntersectionObserver(swiperInstance.proxy, { thresholds: [0] });
-      intersectionObserver.relativeToViewport().observe(".uni-swiper-container", (res) => {
-        const visible = res.intersectionRatio > 0;
-        if (visible == swiperVisible)
-          return;
-        swiperVisible = visible;
-        if (visible) {
-          startAutoPlay();
-        } else {
-          stopAutoPlay();
-        }
-      });
-    }
-    function destroyIntersectionObserver() {
-      if (intersectionObserver != null) {
-        intersectionObserver.disconnect();
-        intersectionObserver = null;
       }
     }
     function setupIntersectionObserver() {
@@ -14211,13 +14016,11 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent$2({
         resizeObserver.observe(wrapper.value);
       }
       setupIntersectionObserver();
-      setupIntersectionObserver();
     });
     onBeforeUnmount(() => {
       destroyFlag = true;
       stopAutoPlay();
       stopAnimationFrame();
-      destroyIntersectionObserver();
       destroyIntersectionObserver();
       if (resizeObserver != null) {
         resizeObserver.disconnect(wrapper);
@@ -14770,13 +14573,9 @@ const _sfc_main = /* @__PURE__ */ defineComponent$2({
           }
         }),
         default: withCtx((_, _push2, _parent2, _scopeId, _slotAttrs) => {
-        default: withCtx((_, _push2, _parent2, _scopeId, _slotAttrs) => {
           if (_push2) {
             _push2(`<div uni-view style="position:relative;overflow-anchor:none;"${_scopeId}>`);
             ssrRenderSlot(_ctx.$slots, "default", {}, null, _push2, _parent2, _scopeId);
-            _push2(`<div uni-view style="width:1px;flex-shrink:0;"${_scopeId}></div></div><div uni-view style="overflow-anchor:none;"${_scopeId}>`);
-            ssrRenderSlot(_ctx.$slots, "load-more", {}, null, _push2, _parent2, _scopeId);
-            _push2(`</div>`);
             _push2(`<div uni-view style="width:1px;flex-shrink:0;"${_scopeId}></div></div><div uni-view style="overflow-anchor:none;"${_scopeId}>`);
             ssrRenderSlot(_ctx.$slots, "load-more", {}, null, _push2, _parent2, _scopeId);
             _push2(`</div>`);
@@ -14794,12 +14593,6 @@ const _sfc_main = /* @__PURE__ */ defineComponent$2({
                   style: { "width": "1px", "flex-shrink": "0" }
                 }, null, 512)
               ]),
-              createVNode("div", {
-                "uni-view": "",
-                style: { "overflow-anchor": "none" }
-              }, [
-                renderSlot(_ctx.$slots, "load-more")
-              ])
               createVNode("div", {
                 "uni-view": "",
                 style: { "overflow-anchor": "none" }

@@ -393,7 +393,7 @@
     width: 22px;
     height: 22px;
     border: 1px solid #d1d1d1;
-    background-color: #ffffff;
+    background-color: var(--uni-field-fill);
     border-radius: 3px;
     /* #ifdef WEB */
     /* Web 蒸汽模式下 text 的 display 默认为 block，需设为 flex 使图标居中。 */
@@ -411,7 +411,7 @@
 
   .uni-checkbox-icon {
     font-size: 16px;
-    color: #007aff;
+    color: var(--uni-primary-color);
     font-family: uni-icon;
   }
 
@@ -420,7 +420,7 @@
     .uni-checkbox-view:not(.uni-checkbox-disabled):not(.uni-checkbox-active):hover,
     .uni-checkbox:hover > .uni-checkbox-view:not(.uni-checkbox-disabled):not(.uni-checkbox-active),
     .uni-checkbox-view.uni-checkbox-hover:not(.uni-checkbox-disabled):not(.uni-checkbox-active) {
-      border-color: #007aff;
+      border-color: var(--uni-primary-color);
     }
   }
 
@@ -428,7 +428,7 @@
     .uni-checkbox-view:not(.uni-checkbox-disabled):not(.uni-checkbox-active):hover,
     .uni-checkbox:hover > .uni-checkbox-view:not(.uni-checkbox-disabled):not(.uni-checkbox-active),
     .uni-checkbox-view.uni-checkbox-hover:not(.uni-checkbox-disabled):not(.uni-checkbox-active) {
-      border-color: #409cff;
+      border-color: var(--uni-primary-color);
     }
   }
   /* #endif */
@@ -441,7 +441,7 @@
 
   @media (prefers-color-scheme: dark) {
     .uni-checkbox-icon {
-      color: #409cff;
+      color: var(--uni-primary-color);
     }
 
     .uni-checkbox-view,
