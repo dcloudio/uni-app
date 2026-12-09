@@ -29,6 +29,7 @@ import {
 } from '@dcloudio/uni-cli-shared'
 
 import { createConfig } from './config'
+import { createCssHooks } from './config/css'
 import { createConfigResolved } from './configResolved'
 import { uniCopyPlugin } from './plugins/copy'
 import { uniMovePlugin } from './plugins/move'
@@ -185,10 +186,16 @@ function createPlugins(options: VitePluginUniResolvedOptions) {
     )
   }
 
+  const cssHooks = createCssHooks(options.inputDir)
+  const configResolved = createConfigResolved(options)
   plugins.push({
     name: 'uni',
+    ...cssHooks,
     config: createConfig(options, uniPlugins),
-    configResolved: createConfigResolved(options),
+    configResolved(config) {
+      cssHooks.configResolved(config)
+      configResolved(config)
+    },
   })
   plugins.push(...uniPlugins)
 

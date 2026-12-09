@@ -1,4 +1,4 @@
-import type { Logger, Plugin } from 'vite'
+import type { Logger, ResolvedConfig } from 'vite'
 import { extend, isString } from '@vue/shared'
 import {
   checkUpdate,
@@ -15,10 +15,8 @@ import { initOptions } from './options'
 import { initPlugins } from './plugins'
 import { customResolver } from '../config/resolve'
 
-export function createConfigResolved(
-  options: VitePluginUniResolvedOptions
-): Plugin['configResolved'] {
-  return (config) => {
+export function createConfigResolved(options: VitePluginUniResolvedOptions) {
+  return (config: ResolvedConfig) => {
     // 如果是混合编译且是 nvue 时，部分逻辑无需执行
     if (!isInHybridNVue(config)) {
       initEnv(config)
