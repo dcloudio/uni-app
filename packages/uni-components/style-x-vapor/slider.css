@@ -23,13 +23,13 @@ slider {
   height: 2px;
   position: absolute;
   z-index: 0;
-  background-color: #e9e9e9;
+  background-color: var(--uni-noborder-click-fill);
 }
 
 .slider-track-fill {
   width: 100%;
   height: 2px;
-  background-color: #007aff;
+  background-color: var(--uni-primary-color);
   position: absolute;
   transform-origin: left center;
   z-index: 1;
@@ -54,17 +54,15 @@ slider {
   background-color: #ccc;
 }
 
+.slider-value {
+  color: var(--uni-secondary-text);
+}
+
 .slider-handle-wrapper {
   pointer-events: none;
 }
 
 .slider-handle:focus-visible {
-  outline: 1px solid #007aff;
+  outline: 1px solid var(--uni-primary-focus);
   outline-offset: 1px;
-}
-
-@media (prefers-color-scheme: dark) {
-  .slider-track-bg {
-    background-color: #343434;
-  }
 }

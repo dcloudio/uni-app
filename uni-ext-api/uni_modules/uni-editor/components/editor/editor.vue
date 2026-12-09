@@ -990,9 +990,15 @@
     height: 100%;
     overflow: hidden;
     min-height: 200px;
+    /* #ifdef VUE3-VAPOR */
+    color: var(--uni-text);
+    /* #endif */
+    /* #ifndef VUE3-VAPOR */
     color: #000000;
+    /* #endif */
   }
 
+  /* #ifndef VUE3-VAPOR */
   @media (prefers-color-scheme: dark) {
     .container {
       color: #FFFFFF;
@@ -1006,4 +1012,5 @@
   .uni-editor-dark {
     color: #FFFFFF;
   }
+  /* #endif */
 </style>
