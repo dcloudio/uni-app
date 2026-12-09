@@ -5990,6 +5990,9 @@ class UniElement {
         this.tagName = name.toUpperCase();
         this.nodeName = this.tagName;
     }
+    get uniTagName() {
+        return this.tagName;
+    }
     get dataset() {
         return this._dataset;
     }
@@ -6177,10 +6180,10 @@ function stringify(styles) {
  */
 function pruneUniElements(ins) {
     // 如果 $uniElements 不在 $uniElementIds 中，则删除
-    ins.$uniElements.forEach((uniElement, id) => {
+    ins.$uniElements.forEach(({ element }, id) => {
         const options = ins.$uniElementIds.get(id);
         if (!options) {
-            uniElement.$destroy();
+            element.$destroy();
             ins.$uniElements.delete(id);
         }
     });
@@ -6190,8 +6193,8 @@ function pruneUniElements(ins) {
  * @param ins
  */
 function destroyUniElements(ins) {
-    ins.$uniElements.forEach((uniElement, id) => {
-        uniElement.$destroy();
+    ins.$uniElements.forEach(({ element }) => {
+        element.$destroy();
     });
     ins.$uniElements.clear();
     ins.$templateUniElementRefs = [];
@@ -6200,11 +6203,16 @@ const customElements = new Map();
 function registerCustomElement(tagName, elementClass) {
     customElements.set(tagName, elementClass);
 }
-function createUniElement(id, tagName, ins) {
+function createUniElement(id, tagName, ins, uniTagName) {
     if (!ins || !ins.proxy) {
         return null;
     }
     const uniElement = new (customElements.get(tagName) || UniElement)(id, tagName);
+    if (uniTagName && uniTagName !== uniElement.uniTagName) {
+        Object.defineProperty(uniElement, 'uniTagName', {
+            value: uniTagName,
+        });
+    }
     uniElement.$vm = ins.proxy;
     const mpPlatform = ins.proxy.$mpPlatform;
     if (mpPlatform === 'mp-weixin') {
@@ -6256,15 +6264,16 @@ function findUniElement(id, ins = getCurrentInstance()) {
         return null;
     }
     // 缓存
-    const element = ins.$uniElements.get(id);
-    if (element) {
-        return element;
+    const cached = ins.$uniElements.get(id);
+    if (cached) {
+        return cached.element;
     }
     const options = ins.$uniElementIds.get(id);
     if (options) {
-        const element = createUniElement(id, options.name, ins);
-        // @ts-expect-error
-        ins.$uniElements.set(id, element);
+        const element = createUniElement(id, options.name, ins, options.uniTagName);
+        if (element) {
+            ins.$uniElements.set(id, { options, element });
+        }
         return element;
     }
     // 递归查找
@@ -6290,7 +6299,7 @@ function createEventElement(id, ins) {
     if (!element) {
         return createDummyUniElement();
     }
-    return createUniElement(id, element.tagName, ins);
+    return createUniElement(id, element.tagName, ins, element.uniTagName);
 }
 function createEventTarget(target, ins) {
     const id = (target === null || target === void 0 ? void 0 : target.id) || '';
@@ -6715,24 +6724,27 @@ function withModelModifiers(fn, { number, trim }, isComponent = false) {
 function setUniElementId(id, options, ref, refOpts) {
     const ins = getCurrentInstance();
     if (ins) {
-        let tagName;
-        let tagType;
-        if (isString(options)) {
-            tagName = options;
-        }
-        else {
-            tagName = options.name;
-            tagType = options.type;
-        }
         const { $uniElementIds } = ins;
         id = toRaw(id);
         if (!id) {
             // id 可能为空
             return id;
         }
-        // 仅保留第一个，其他忽略
+        const registration = isString(options) ? { name: options } : options;
+        const { name: tagName, type: tagType } = registration;
+        // 同一轮仅登记首个 id，跨轮切换标签时释放旧缓存。
         if (!$uniElementIds.has(id)) {
-            $uniElementIds.set(id, { name: tagName });
+            const cached = ins.$uniElements.get(id);
+            if ((cached === null || cached === void 0 ? void 0 : cached.options) &&
+                (cached.options.name !== tagName ||
+                    cached.options.uniTagName !== registration.uniTagName)) {
+                // 子组件转交的根元素由子组件销毁。
+                if (cached.element.$vm === ins.proxy) {
+                    cached.element.$destroy();
+                }
+                ins.$uniElements.delete(id);
+            }
+            $uniElementIds.set(id, registration);
         }
         if (ref) {
             // 指定了ref，则需要存储ref，使得 this.$refs 和 setup 的 ref 生效
@@ -6748,7 +6760,11 @@ function setUniElementId(id, options, ref, refOpts) {
                 // 从当前实例中找到元素，并设置到父实例中
                 const uniElement = findUniElement(id, ins);
                 if (uniElement) {
-                    parent.$uniElements.set(ins.props.id, uniElement);
+                    const parentId = ins.props.id;
+                    parent.$uniElements.set(parentId, {
+                        options: parent.$uniElementIds.get(parentId),
+                        element: uniElement,
+                    });
                     const existTemplateRef = parent.$templateUniElementRefs.find((t) => t.i === ins.props.id);
                     if (existTemplateRef) {
                         existTemplateRef.v = uniElement;
@@ -6760,6 +6776,7 @@ function setUniElementId(id, options, ref, refOpts) {
     return id;
 }
 function setUniElementStyle(id, style = '') {
+    var _a;
     const ins = getCurrentInstance();
     if (!ins || !id) {
         return '';
@@ -6772,7 +6789,7 @@ function setUniElementStyle(id, style = '') {
     }
     // 当 patch 的时候，需要增加 $eS 的更新，而 element 的 style 是直接更新到 mp 的 $eS 上
     // 从缓存中获取元素，作用域插槽？
-    const el = ins.$uniElements.get(id);
+    const el = (_a = ins.$uniElements.get(id)) === null || _a === void 0 ? void 0 : _a.element;
     if (!el) {
         ins.$eS[id] = style;
     }

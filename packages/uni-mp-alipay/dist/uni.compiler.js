@@ -238,7 +238,7 @@ function transformLoading(node, context) {
      * 不使用uni-loading作为名称，是因为uni-ui有同名组件
      */
     if (node.tag === 'loading') {
-        node.tag = 'uniloading';
+        uniCliShared.renameMPElement(node, 'uniloading');
         node.tagType = compilerCore.ElementTypes.COMPONENT;
     }
 }

@@ -13,10 +13,10 @@ import { stringifyStyle } from '../helpers/style'
  */
 export function pruneUniElements(ins: ComponentInternalInstance) {
   // 如果 $uniElements 不在 $uniElementIds 中，则删除
-  ins.$uniElements.forEach((uniElement, id) => {
+  ins.$uniElements.forEach(({ element }, id) => {
     const options = ins.$uniElementIds.get(id)
     if (!options) {
-      ;(uniElement as unknown as UniElement).$destroy()
+      element.$destroy()
       ins.$uniElements.delete(id)
     }
   })
@@ -27,8 +27,8 @@ export function pruneUniElements(ins: ComponentInternalInstance) {
  * @param ins
  */
 export function destroyUniElements(ins: ComponentInternalInstance) {
-  ins.$uniElements.forEach((uniElement, id) => {
-    ;(uniElement as unknown as UniElement).$destroy()
+  ins.$uniElements.forEach(({ element }) => {
+    element.$destroy()
   })
   ins.$uniElements.clear()
   ins.$templateUniElementRefs = []
@@ -46,7 +46,8 @@ export function registerCustomElement(
 function createUniElement(
   id: string,
   tagName: string,
-  ins: ComponentInternalInstance
+  ins: ComponentInternalInstance,
+  uniTagName?: string
 ) {
   if (!ins || !ins.proxy) {
     return null
@@ -55,6 +56,11 @@ function createUniElement(
     id,
     tagName
   )
+  if (uniTagName && uniTagName !== uniElement.uniTagName) {
+    Object.defineProperty(uniElement, 'uniTagName', {
+      value: uniTagName,
+    })
+  }
   uniElement.$vm = ins.proxy
   const mpPlatform = (
     ins.proxy as ComponentPublicInstance & { $mpPlatform: string }
@@ -113,15 +119,16 @@ export function findUniElement(
     return null
   }
   // 缓存
-  const element = ins.$uniElements.get(id) as UniElement | undefined
-  if (element) {
-    return element
+  const cached = ins.$uniElements.get(id)
+  if (cached) {
+    return cached.element
   }
   const options = ins.$uniElementIds.get(id)
   if (options) {
-    const element = createUniElement(id, options.name, ins)
-    // @ts-expect-error
-    ins.$uniElements.set(id, element)
+    const element = createUniElement(id, options.name, ins, options.uniTagName)
+    if (element) {
+      ins.$uniElements.set(id, { options, element })
+    }
     return element
   }
   // 递归查找
@@ -151,7 +158,7 @@ function createEventElement(id: string, ins?: ComponentInternalInstance) {
   if (!element) {
     return createDummyUniElement()
   }
-  return createUniElement(id, element.tagName, ins)!
+  return createUniElement(id, element.tagName, ins, element.uniTagName)!
 }
 
 export function createEventTarget(

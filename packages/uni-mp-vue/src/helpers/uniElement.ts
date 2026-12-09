@@ -1,7 +1,6 @@
 import { type ComponentInternalInstance, getCurrentInstance, toRaw } from 'vue'
 import { SetUniElementIdTagType } from '@dcloudio/uni-shared'
 import { findUniElement } from '../dom/utils'
-import type { UniCSSStyleDeclaration } from '../dom/UniCSSStyleDeclaration'
 import type { VNodeRef } from './ref'
 import { stringifyStyle } from './style'
 import { isString } from '@vue/shared'
@@ -11,6 +10,7 @@ export function setUniElementId(
   options:
     | {
         name: string
+        uniTagName?: string
         type?: SetUniElementIdTagType
       }
     | string,
@@ -22,23 +22,29 @@ export function setUniElementId(
 ) {
   const ins = getCurrentInstance()
   if (ins) {
-    let tagName: string
-    let tagType: SetUniElementIdTagType | undefined
-    if (isString(options)) {
-      tagName = options
-    } else {
-      tagName = options.name
-      tagType = options.type
-    }
     const { $uniElementIds } = ins
     id = toRaw(id)
     if (!id) {
       // id 可能为空
       return id
     }
-    // 仅保留第一个，其他忽略
+    const registration = isString(options) ? { name: options } : options
+    const { name: tagName, type: tagType } = registration
+    // 同一轮仅登记首个 id，跨轮切换标签时释放旧缓存。
     if (!$uniElementIds.has(id)) {
-      $uniElementIds.set(id, { name: tagName })
+      const cached = ins.$uniElements.get(id)
+      if (
+        cached?.options &&
+        (cached.options.name !== tagName ||
+          cached.options.uniTagName !== registration.uniTagName)
+      ) {
+        // 子组件转交的根元素由子组件销毁。
+        if (cached.element.$vm === ins.proxy) {
+          cached.element.$destroy()
+        }
+        ins.$uniElements.delete(id)
+      }
+      $uniElementIds.set(id, registration)
     }
     if (ref) {
       // 指定了ref，则需要存储ref，使得 this.$refs 和 setup 的 ref 生效
@@ -60,7 +66,11 @@ export function setUniElementId(
         // 从当前实例中找到元素，并设置到父实例中
         const uniElement = findUniElement(id, ins)
         if (uniElement) {
-          parent.$uniElements.set(ins.props.id as string, uniElement as any)
+          const parentId = ins.props.id as string
+          parent.$uniElements.set(parentId, {
+            options: parent.$uniElementIds.get(parentId),
+            element: uniElement,
+          })
           const existTemplateRef = parent.$templateUniElementRefs.find(
             (t) => t.i === ins.props.id
           )
@@ -88,11 +98,11 @@ export function setUniElementStyle(id: string, style: unknown = '') {
   }
   // 当 patch 的时候，需要增加 $eS 的更新，而 element 的 style 是直接更新到 mp 的 $eS 上
   // 从缓存中获取元素，作用域插槽？
-  const el = ins.$uniElements.get(id)
+  const el = ins.$uniElements.get(id)?.element
   if (!el) {
     ins.$eS[id] = style as string
   } else {
-    const cssText = (el.style as unknown as UniCSSStyleDeclaration).cssText
+    const cssText = el.style.cssText
     ins.$eS[id] = style ? `${style};${cssText}` : cssText
   }
   return ''

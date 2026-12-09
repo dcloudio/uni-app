@@ -1,4 +1,4 @@
-import { isElementNode } from '@dcloudio/uni-cli-shared'
+import { isElementNode, renameMPElement } from '@dcloudio/uni-cli-shared'
 import {
   ElementTypes,
   type RootNode,
@@ -19,7 +19,7 @@ export function transformLoading(
    * 不使用uni-loading作为名称，是因为uni-ui有同名组件
    */
   if (node.tag === 'loading') {
-    node.tag = 'uniloading'
+    renameMPElement(node, 'uniloading')
     node.tagType = ElementTypes.COMPONENT
   }
 }

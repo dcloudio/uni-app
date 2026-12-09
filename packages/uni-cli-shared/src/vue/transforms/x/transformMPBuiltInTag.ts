@@ -7,6 +7,7 @@ import {
   renameProp,
 } from '../../utils'
 import {
+  type ElementNode,
   type RootNode,
   type TemplateChildNode,
   type TransformContext,
@@ -100,6 +101,14 @@ export const defaultTransformMPBuiltInTagOptions: TransformMPBuiltInTagOptions =
     },
   }
 
+export type MPElementNode = ElementNode & { uniTagName?: string }
+
+// 小程序渲染使用宿主标签，UniElement 保留模板中的组件名。
+export function renameMPElement(node: MPElementNode, tag: string) {
+  node.uniTagName ??= node.tag
+  node.tag = tag
+}
+
 export function createMPBuiltInTagTransform(
   options: TransformMPBuiltInTagOptions
 ) {
@@ -142,7 +151,7 @@ export function createMPBuiltInTagTransform(
       })
     }
     if (options.tagRename && node.tag in options.tagRename) {
-      node.tag = options.tagRename[node.tag]
+      renameMPElement(node, options.tagRename[node.tag])
     }
   }
 }

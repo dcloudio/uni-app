@@ -1,6 +1,18 @@
+import { getCurrentInstance } from 'vue'
+import { SetUniElementIdTagType } from '@dcloudio/uni-shared'
+import { setUniElementId } from '../src/helpers/uniElement'
 import { hyphenateCssProperty } from '../src/dom/UniCSSStyleDeclaration'
 import { UniElement } from '../src/dom/UniElement'
-import { createEventTarget } from '../src/dom/utils'
+import {
+  createEventTarget,
+  findUniElement,
+  registerCustomElement,
+} from '../src/dom/utils'
+
+jest.mock('vue', () => ({
+  ...jest.requireActual('vue'),
+  getCurrentInstance: jest.fn(),
+}))
 
 describe('uni-mp-vue: UniElement', () => {
   it('UniCSSStyleDeclaration', () => {
@@ -73,6 +85,103 @@ describe('uni-mp-vue: UniElement', () => {
     expect(second).not.toHaveProperty('left')
     expect(second.commandId).toBe(first.commandId + 1)
   })
+  it.each([
+    ['view', undefined, 'VIEW'],
+    ['scroll-view', 'LIST-VIEW', 'LIST-VIEW'],
+  ])('查询元素与事件目标保留相同的组件名 %s', (name, uniTagName, expected) => {
+    const ins = {
+      proxy: {},
+      $uniElementIds: new Map([['el', { name, uniTagName }]]),
+      $uniElements: new Map(),
+    } as any
+    const element = findUniElement('el', ins)!
+    const target = createEventTarget({ id: 'el' }, ins)
+    expect(target).not.toBe(element)
+    for (const el of [element, target]) {
+      expect(el.uniTagName).toBe(expected)
+      expect(el.tagName).toBe(name!.toUpperCase())
+      expect(Reflect.set(el, 'uniTagName', 'OTHER')).toBe(false)
+    }
+  })
+
+  it('同一 id 切换模板标签后，查询、ref 和事件均使用本轮的元素', () => {
+    const ins = {
+      proxy: {},
+      $uniElementIds: new Map(),
+      $uniElements: new Map(),
+      $templateUniElementRefs: [],
+    } as any
+    jest.mocked(getCurrentInstance).mockReturnValue(ins)
+    const list = { name: 'scroll-view', uniTagName: 'LIST-VIEW' }
+    function render(options: typeof list | string) {
+      ins.$uniElementIds = new Map()
+      setUniElementId('el', options, 'ref')
+      setUniElementId('el', 'view')
+      const element = findUniElement('el', ins)!
+      expect(ins.$templateUniElementRefs[0].v).toBe(element)
+      expect(createEventTarget({ id: 'el' }, ins).uniTagName).toBe(
+        element.uniTagName
+      )
+      return element
+    }
+    const first = render(list)
+    expect(render(list)).toBe(first)
+    expect(render('scroll-view').uniTagName).toBe('SCROLL-VIEW')
+    expect(first.style).toBeNull()
+    expect(render(list).uniTagName).toBe('LIST-VIEW')
+  })
+
+  it('自定义根元素的标签名可用于重建事件目标', () => {
+    class LoadingElement extends UniElement {
+      static $vm: UniElement['$vm']
+      get uniTagName() {
+        return 'LOADING'
+      }
+    }
+    registerCustomElement('uni-loading-element', LoadingElement)
+    const parent = {
+      proxy: {},
+      $uniElementIds: new Map(),
+      $uniElements: new Map(),
+      $templateUniElementRefs: [],
+    } as any
+    const ins = {
+      parent,
+      props: { id: 'loading' },
+      proxy: {},
+      $uniElementIds: new Map(),
+      $uniElements: new Map(),
+    } as any
+    const options = {
+      name: 'uniloading',
+      type: SetUniElementIdTagType.BuiltInComponent,
+      uniTagName: 'LOADING',
+    }
+    jest.mocked(getCurrentInstance).mockReturnValue(parent)
+    setUniElementId('loading', options, 'ref')
+    jest.mocked(getCurrentInstance).mockReturnValue(ins)
+    setUniElementId('root', {
+      name: 'uni-loading-element',
+      type: SetUniElementIdTagType.BuiltInRootElement,
+    })
+    const root = findUniElement('root', ins)!
+    expect(root).toBeInstanceOf(LoadingElement)
+    expect(parent.$templateUniElementRefs[0].v).toBe(root)
+
+    jest.mocked(getCurrentInstance).mockReturnValue(parent)
+    parent.$uniElementIds.clear()
+    setUniElementId('loading', options)
+    expect(findUniElement('loading', parent)).toBe(root)
+    const target = createEventTarget({ id: 'loading' }, parent)
+    expect(target.tagName).toBe('UNI-LOADING-ELEMENT')
+    expect(target.uniTagName).toBe('LOADING')
+
+    parent.$uniElementIds.clear()
+    setUniElementId('loading', 'view')
+    expect(findUniElement('loading', parent)!.uniTagName).toBe('VIEW')
+    expect(root.style).not.toBeNull()
+  })
+
   it('event target dataset', () => {
     const target = createEventTarget({
       dataset: {
@@ -81,6 +190,8 @@ describe('uni-mp-vue: UniElement', () => {
       },
     })
 
+    expect(target.tagName).toBe('')
+    expect(target.uniTagName).toBe(target.tagName)
     expect(target.dataset.get('foo')).toBe('foo')
     expect(target.dataset.foo).toBe('foo')
     expect(target.dataset.get('barBaz')).toBe('bar')

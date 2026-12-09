@@ -43,7 +43,7 @@ function transformLoading(node, context) {
      * 不使用uni-loading作为名称，是因为uni-ui有同名组件
      */
     if (node.tag === 'loading') {
-        node.tag = 'uniloading';
+        uniCliShared.renameMPElement(node, 'uniloading');
         node.tagType = compilerCore.ElementTypes.COMPONENT;
     }
 }
@@ -94,7 +94,7 @@ function transformChild(node) {
         transformWaterflowElement(node);
     }
     else if (node.tag === 'flow-item') {
-        node.tag = 'view';
+        uniCliShared.renameMPElement(node, 'view');
         node.tagType = compilerCore.ElementTypes.ELEMENT;
     }
     node.children.forEach(transformChild);
@@ -135,7 +135,7 @@ function transformWaterflowElement(node) {
     else {
         node.children.splice(index, 1, gridView);
     }
-    node.tag = 'scroll-view';
+    uniCliShared.renameMPElement(node, 'scroll-view');
     node.tagType = compilerCore.ElementTypes.ELEMENT;
     node.isSelfClosing = false;
     node.props.push(uniCliShared.createAttributeNode('type', 'custom'));
