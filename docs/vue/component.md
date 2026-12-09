@@ -464,6 +464,16 @@ app.config.globalProperties.globalPropertiesReactiveObj = reactive({
 } as UTSJSONObject)
 ```
 
+> `as UTSJSONObject` 仅在 script lang 为 `uts` 时可用。HBuilderX 5.31+ 蒸汽模式下入口文件可为 `main.ts`/`main.js`，这两种入口不再支持 `UTSJSONObject`（会变成普通 object），直接写成普通对象即可：
+```ts
+app.config.globalProperties.globalPropertiesReactiveObj = reactive({
+  str: 'default reactive string',
+  num: 0,
+  bool: false,
+})
+```
+详见 [lang 与编译策略](README.md#utstsjs)。
+
 示例 [详情](https://gitcode.com/dcloud/hello-uvue/blob/alpha/pages/app-instance/globalProperties/globalProperties-options.uvue)
 
 ::: preview https://hellouvue.dcloud.net.cn/#/pages/app-instance/globalProperties/globalProperties-options
