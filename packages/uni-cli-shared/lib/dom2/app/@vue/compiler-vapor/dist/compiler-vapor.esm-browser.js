@@ -1,12 +1,11 @@
 /**
-  * @vue/compiler-vapor v3.6.0-rc.17
+  * @vue/compiler-vapor v3.6.0-rc.18
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
-//#region \0rolldown/runtime.js
-var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod), cb = null), mod.exports);
-//#endregion
-//#region packages/shared/src/makeMap.ts
+// \0rolldown/runtime.js
+var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
+// packages/shared/src/makeMap.ts
 /**
 * Make a map and return a function for checking if a key
 * is in that map.
@@ -20,11 +19,9 @@ function makeMap(str) {
 	for (const key of str.split(",")) map[key] = 1;
 	return (val) => val in map;
 }
-//#endregion
-//#region \0polyfill-node.global.js
+// \0polyfill-node.global.js
 var _polyfill_node_global_default = typeof _polyfill_node_global_default !== "undefined" ? _polyfill_node_global_default : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {};
-//#endregion
-//#region packages/shared/src/general.ts
+// packages/shared/src/general.ts
 const EMPTY_OBJ = Object.freeze({});
 Object.freeze([]);
 const NOOP = () => {};
@@ -98,8 +95,7 @@ function canSetValueDirectly(tagName) {
 	return tagName !== "PROGRESS" && !tagName.includes("-");
 }
 const isGloballyAllowed = /*@__PURE__*/ makeMap("Infinity,undefined,NaN,isFinite,isNaN,parseFloat,parseInt,decodeURI,decodeURIComponent,encodeURI,encodeURIComponent,Math,Number,Date,Array,Object,Boolean,String,RegExp,Map,Set,JSON,Intl,BigInt,console,Error,Symbol");
-//#endregion
-//#region packages/shared/src/normalizeProp.ts
+// packages/shared/src/normalizeProp.ts
 function normalizeStyle(value) {
 	if (isArray$1(value)) {
 		const res = {};
@@ -148,6 +144,7 @@ function splitCssText(value, separator) {
 	parts.push(value.slice(start));
 	return parts;
 }
+const vendorPrefixRE = /^(?:webkit|moz|ms)-/;
 function stringifyStyle(styles) {
 	if (!styles) return "";
 	if (isString(styles)) return styles;
@@ -155,7 +152,8 @@ function stringifyStyle(styles) {
 	for (const key in styles) {
 		const value = styles[key];
 		if (isString(value) || typeof value === "number") {
-			const normalizedKey = key.startsWith(`--`) ? key : hyphenate(key);
+			let normalizedKey = key.startsWith(`--`) ? key : hyphenate(key);
+			if (vendorPrefixRE.test(normalizedKey)) normalizedKey = `-${normalizedKey}`;
 			ret += `${normalizedKey}:${value};`;
 		}
 	}
@@ -173,8 +171,7 @@ function normalizeClass(value) {
 	}
 	return res.trim();
 }
-//#endregion
-//#region packages/shared/src/domTagConfig.ts
+// packages/shared/src/domTagConfig.ts
 const HTML_TAGS = "html,body,base,head,link,meta,style,title,address,article,aside,footer,header,hgroup,h1,h2,h3,h4,h5,h6,nav,section,div,dd,dl,dt,figcaption,figure,picture,hr,img,li,main,ol,p,pre,ul,a,b,abbr,bdi,bdo,br,cite,code,data,dfn,em,i,kbd,mark,q,rp,rt,ruby,s,samp,small,span,strong,sub,sup,time,u,var,wbr,area,audio,map,track,video,embed,object,param,source,canvas,script,noscript,del,ins,caption,col,colgroup,table,thead,tbody,td,th,tr,button,datalist,fieldset,form,input,label,legend,meter,optgroup,option,output,progress,select,textarea,details,dialog,menu,summary,template,blockquote,iframe,tfoot";
 const SVG_TAGS = "svg,animate,animateMotion,animateTransform,circle,clipPath,color-profile,defs,desc,discard,ellipse,feBlend,feColorMatrix,feComponentTransfer,feComposite,feConvolveMatrix,feDiffuseLighting,feDisplacementMap,feDistantLight,feDropShadow,feFlood,feFuncA,feFuncB,feFuncG,feFuncR,feGaussianBlur,feImage,feMerge,feMergeNode,feMorphology,feOffset,fePointLight,feSpecularLighting,feSpotLight,feTile,feTurbulence,filter,foreignObject,g,hatch,hatchpath,image,line,linearGradient,marker,mask,mesh,meshgradient,meshpatch,meshrow,metadata,mpath,path,pattern,polygon,polyline,radialGradient,rect,set,solidcolor,stop,switch,symbol,text,textPath,title,tspan,unknown,use,view";
 const MATH_TAGS = "annotation,annotation-xml,maction,maligngroup,malignmark,math,menclose,merror,mfenced,mfrac,mfraction,mglyph,mi,mlabeledtr,mlongdiv,mmultiscripts,mn,mo,mover,mpadded,mphantom,mprescripts,mroot,mrow,ms,mscarries,mscarry,msgroup,msline,mspace,msqrt,msrow,mstack,mstyle,msub,msubsup,msup,mtable,mtd,mtext,mtr,munder,munderover,none,semantics";
@@ -215,7 +212,7 @@ const isSpecialBooleanAttr = /*@__PURE__*/ makeMap("itemscope,allowfullscreen,di
 /**
 * The full list is needed during SSR to produce the correct initial markup.
 */
-const isBooleanAttr = /*@__PURE__*/ makeMap("itemscope,allowfullscreen,disablepictureinpicture,disableremoteplayback,formnovalidate,ismap,nomodule,novalidate,playsinline,readonly,async,autofocus,autoplay,controls,default,defer,disabled,inert,loop,open,required,reversed,scoped,seamless,checked,muted,multiple,selected");
+const isBooleanAttr = /*@__PURE__*/ makeMap("itemscope,allowfullscreen,disablepictureinpicture,disableremoteplayback,formnovalidate,ismap,nomodule,novalidate,playsinline,readonly,async,autofocus,autoplay,controls,default,defer,disabled,inert,loop,open,required,reversed,scoped,seamless,checked,muted,multiple,selected,webkitdirectory");
 /**
 * Boolean attributes should be included if the value is truthy or ''.
 * e.g. `<select multiple>` compiles to `{ multiple: '' }`
@@ -239,8 +236,7 @@ function shouldSetAsAttr(tagName, key) {
 	if (key === "sandbox" && tagName === "IFRAME") return true;
 	return false;
 }
-//#endregion
-//#region packages/shared/src/escapeHtml.ts
+// packages/shared/src/escapeHtml.ts
 const escapeRE = /["'&<>]/;
 function escapeHtml(string) {
 	const str = "" + string;
@@ -275,8 +271,7 @@ function escapeHtml(string) {
 	}
 	return lastIndex !== index ? html + str.slice(lastIndex, index) : html;
 }
-//#endregion
-//#region packages/compiler-core/src/runtimeHelpers.ts
+// packages/compiler-core/src/runtimeHelpers.ts
 const FRAGMENT = Symbol(`Fragment`);
 const TELEPORT = Symbol(`Teleport`);
 const SUSPENSE = Symbol(`Suspense`);
@@ -369,8 +364,7 @@ function registerRuntimeHelpers(helpers) {
 		helperNameMap[s] = helpers[s];
 	});
 }
-//#endregion
-//#region packages/compiler-core/src/ast.ts
+// packages/compiler-core/src/ast.ts
 const locStub = {
 	start: {
 		line: 1,
@@ -409,8 +403,7 @@ function createSimpleExpression(content, isStatic = false, loc = locStub, constT
 		constType: isStatic ? 3 : constType
 	};
 }
-//#endregion
-//#region node_modules/.pnpm/entities@7.0.1/node_modules/entities/dist/esm/decode-codepoint.js
+// node_modules/.pnpm/entities@7.0.1/node_modules/entities/dist/esm/decode-codepoint.js
 var _a;
 const decodeMap = /* @__PURE__ */ new Map([
 	[0, 65533],
@@ -465,8 +458,7 @@ function replaceCodePoint(codePoint) {
 	if (codePoint >= 55296 && codePoint <= 57343 || codePoint > 1114111) return 65533;
 	return (_a = decodeMap.get(codePoint)) !== null && _a !== void 0 ? _a : codePoint;
 }
-//#endregion
-//#region \0polyfill-node.buffer.js
+// \0polyfill-node.buffer.js
 var lookup = [];
 var revLookup = [];
 var Arr = typeof Uint8Array !== "undefined" ? Uint8Array : Array;
@@ -561,7 +553,7 @@ function read(buffer, offset, isLE, mLen, nBytes) {
 	nBits += mLen;
 	for (; nBits > 0; m = m * 256 + buffer[offset + i], i += d, nBits -= 8);
 	if (e === 0) e = 1 - eBias;
-	else if (e === eMax) return m ? NaN : (s ? -1 : 1) * Infinity;
+	else if (e === eMax) return m ? NaN : (s ? -1 : 1) * 1e400;
 	else {
 		m = m + Math.pow(2, mLen);
 		e = e - eBias;
@@ -578,7 +570,7 @@ function write(buffer, value, offset, isLE, mLen, nBytes) {
 	var d = isLE ? 1 : -1;
 	var s = value < 0 || value === 0 && 1 / value < 0 ? 1 : 0;
 	value = Math.abs(value);
-	if (isNaN(value) || value === Infinity) {
+	if (isNaN(value) || value === 1e400) {
 		m = isNaN(value) ? 1 : 0;
 		e = eMax;
 	} else {
@@ -647,7 +639,7 @@ var isArray = Array.isArray || function(arr) {
 Buffer$1.TYPED_ARRAY_SUPPORT = _polyfill_node_global_default.TYPED_ARRAY_SUPPORT !== void 0 ? _polyfill_node_global_default.TYPED_ARRAY_SUPPORT : true;
 kMaxLength();
 function kMaxLength() {
-	return Buffer$1.TYPED_ARRAY_SUPPORT ? 2147483647 : 1073741823;
+	return Buffer$1.TYPED_ARRAY_SUPPORT ? 0x7fffffff : 0x3fffffff;
 }
 function createBuffer(that, length) {
 	if (kMaxLength() < length) throw new RangeError("Invalid typed array length");
@@ -981,8 +973,8 @@ function bidirectionalIndexOf(buffer, val, byteOffset, encoding, dir) {
 	if (typeof byteOffset === "string") {
 		encoding = byteOffset;
 		byteOffset = 0;
-	} else if (byteOffset > 2147483647) byteOffset = 2147483647;
-	else if (byteOffset < -2147483648) byteOffset = -2147483648;
+	} else if (byteOffset > 0x7fffffff) byteOffset = 0x7fffffff;
+	else if (byteOffset < -0x80000000) byteOffset = -0x80000000;
 	byteOffset = +byteOffset;
 	if (isNaN(byteOffset)) byteOffset = dir ? 0 : buffer.length - 1;
 	if (byteOffset < 0) byteOffset = buffer.length + byteOffset;
@@ -1328,12 +1320,12 @@ Buffer$1.prototype.readInt8 = function readInt8(offset, noAssert) {
 Buffer$1.prototype.readInt16LE = function readInt16LE(offset, noAssert) {
 	if (!noAssert) checkOffset(offset, 2, this.length);
 	var val = this[offset] | this[offset + 1] << 8;
-	return val & 32768 ? val | 4294901760 : val;
+	return val & 32768 ? val | 0xffff0000 : val;
 };
 Buffer$1.prototype.readInt16BE = function readInt16BE(offset, noAssert) {
 	if (!noAssert) checkOffset(offset, 2, this.length);
 	var val = this[offset + 1] | this[offset] << 8;
-	return val & 32768 ? val | 4294901760 : val;
+	return val & 32768 ? val | 0xffff0000 : val;
 };
 Buffer$1.prototype.readInt32LE = function readInt32LE(offset, noAssert) {
 	if (!noAssert) checkOffset(offset, 4, this.length);
@@ -1425,13 +1417,13 @@ Buffer$1.prototype.writeUInt16BE = function writeUInt16BE(value, offset, noAsser
 	return offset + 2;
 };
 function objectWriteUInt32(buf, value, offset, littleEndian) {
-	if (value < 0) value = 4294967295 + value + 1;
+	if (value < 0) value = 0xffffffff + value + 1;
 	for (var i = 0, j = Math.min(buf.length - offset, 4); i < j; ++i) buf[offset + i] = value >>> (littleEndian ? i : 3 - i) * 8 & 255;
 }
 Buffer$1.prototype.writeUInt32LE = function writeUInt32LE(value, offset, noAssert) {
 	value = +value;
 	offset = offset | 0;
-	if (!noAssert) checkInt(this, value, offset, 4, 4294967295, 0);
+	if (!noAssert) checkInt(this, value, offset, 4, 0xffffffff, 0);
 	if (Buffer$1.TYPED_ARRAY_SUPPORT) {
 		this[offset + 3] = value >>> 24;
 		this[offset + 2] = value >>> 16;
@@ -1443,7 +1435,7 @@ Buffer$1.prototype.writeUInt32LE = function writeUInt32LE(value, offset, noAsser
 Buffer$1.prototype.writeUInt32BE = function writeUInt32BE(value, offset, noAssert) {
 	value = +value;
 	offset = offset | 0;
-	if (!noAssert) checkInt(this, value, offset, 4, 4294967295, 0);
+	if (!noAssert) checkInt(this, value, offset, 4, 0xffffffff, 0);
 	if (Buffer$1.TYPED_ARRAY_SUPPORT) {
 		this[offset] = value >>> 24;
 		this[offset + 1] = value >>> 16;
@@ -1518,7 +1510,7 @@ Buffer$1.prototype.writeInt16BE = function writeInt16BE(value, offset, noAssert)
 Buffer$1.prototype.writeInt32LE = function writeInt32LE(value, offset, noAssert) {
 	value = +value;
 	offset = offset | 0;
-	if (!noAssert) checkInt(this, value, offset, 4, 2147483647, -2147483648);
+	if (!noAssert) checkInt(this, value, offset, 4, 0x7fffffff, -0x80000000);
 	if (Buffer$1.TYPED_ARRAY_SUPPORT) {
 		this[offset] = value & 255;
 		this[offset + 1] = value >>> 8;
@@ -1530,8 +1522,8 @@ Buffer$1.prototype.writeInt32LE = function writeInt32LE(value, offset, noAssert)
 Buffer$1.prototype.writeInt32BE = function writeInt32BE(value, offset, noAssert) {
 	value = +value;
 	offset = offset | 0;
-	if (!noAssert) checkInt(this, value, offset, 4, 2147483647, -2147483648);
-	if (value < 0) value = 4294967295 + value + 1;
+	if (!noAssert) checkInt(this, value, offset, 4, 0x7fffffff, -0x80000000);
+	if (value < 0) value = 0xffffffff + value + 1;
 	if (Buffer$1.TYPED_ARRAY_SUPPORT) {
 		this[offset] = value >>> 24;
 		this[offset + 1] = value >>> 16;
@@ -1633,7 +1625,7 @@ function toHex(n) {
 	return n.toString(16);
 }
 function utf8ToBytes(string, units) {
-	units = units || Infinity;
+	units = units || 1e400;
 	var codePoint;
 	var length = string.length;
 	var leadSurrogate = null;
@@ -1718,8 +1710,7 @@ function isFastBuffer(obj) {
 function isSlowBuffer(obj) {
 	return typeof obj.readFloatLE === "function" && typeof obj.slice === "function" && isFastBuffer(obj.slice(0, 0));
 }
-//#endregion
-//#region node_modules/.pnpm/entities@7.0.1/node_modules/entities/dist/esm/internal/decode-shared.js
+// node_modules/.pnpm/entities@7.0.1/node_modules/entities/dist/esm/internal/decode-shared.js
 function decodeBase64(input) {
 	const binary = typeof atob === "function" ? atob(input) : typeof Buffer$1.from === "function" ? Buffer$1.from(input, "base64").toString("binary") : new Buffer$1(input, "base64").toString("binary");
 	const evenLength = binary.length & -2;
@@ -1731,11 +1722,9 @@ function decodeBase64(input) {
 	}
 	return out;
 }
-//#endregion
-//#region node_modules/.pnpm/entities@7.0.1/node_modules/entities/dist/esm/generated/decode-data-html.js
+// node_modules/.pnpm/entities@7.0.1/node_modules/entities/dist/esm/generated/decode-data-html.js
 const htmlDecodeTree = /* #__PURE__ */ decodeBase64("QR08ALkAAgH6AYsDNQR2BO0EPgXZBQEGLAbdBxMISQrvCmQLfQurDKQNLw4fD4YPpA+6D/IPAAAAAAAAAAAAAAAAKhBMEY8TmxUWF2EYLBkxGuAa3RsJHDscWR8YIC8jSCSIJcMl6ie3Ku8rEC0CLjoupS7kLgAIRU1hYmNmZ2xtbm9wcnN0dVQAWgBeAGUAaQBzAHcAfgCBAIQAhwCSAJoAoACsALMAbABpAGcAO4DGAMZAUAA7gCYAJkBjAHUAdABlADuAwQDBQHIiZXZlAAJhAAFpeW0AcgByAGMAO4DCAMJAEGRyAADgNdgE3XIAYQB2AGUAO4DAAMBA8CFoYZFj4SFjcgBhZAAAoFMqAAFncIsAjgBvAG4ABGFmAADgNdg43fAlbHlGdW5jdGlvbgCgYSBpAG4AZwA7gMUAxUAAAWNzpACoAHIAAOA12Jzc6SFnbgCgVCJpAGwAZABlADuAwwDDQG0AbAA7gMQAxEAABGFjZWZvcnN1xQDYANoA7QDxAPYA+QD8AAABY3LJAM8AayNzbGFzaAAAoBYidgHTANUAAKDnKmUAZAAAoAYjeQARZIABY3J0AOAA5QDrAGEidXNlAACgNSLuI291bGxpcwCgLCFhAJJjcgAA4DXYBd1wAGYAAOA12Dnd5SF2ZdhiYwDyAOoAbSJwZXEAAKBOIgAHSE9hY2RlZmhpbG9yc3UXARoBHwE6AVIBVQFiAWQBZgGCAakB6QHtAfIBYwB5ACdkUABZADuAqQCpQIABY3B5ACUBKAE1AfUhdGUGYWmg0iJ0KGFsRGlmZmVyZW50aWFsRAAAoEUhbCJleXMAAKAtIQACYWVpb0EBRAFKAU0B8iFvbgxhZABpAGwAO4DHAMdAcgBjAAhhbiJpbnQAAKAwIm8AdAAKYQABZG5ZAV0BaSJsbGEAuGB0I2VyRG90ALdg8gA5AWkAp2NyImNsZQAAAkRNUFRwAXQBeQF9AW8AdAAAoJkiaSJudXMAAKCWIuwhdXMAoJUiaSJtZXMAAKCXIm8AAAFjc4cBlAFrKndpc2VDb250b3VySW50ZWdyYWwAAKAyImUjQ3VybHkAAAFEUZwBpAFvJXVibGVRdW90ZQAAoB0gdSJvdGUAAKAZIAACbG5wdbABtgHNAdgBbwBuAGWgNyIAoHQqgAFnaXQAvAHBAcUB8iJ1ZW50AKBhIm4AdAAAoC8i7yV1ckludGVncmFsAKAuIgABZnLRAdMBAKACIe8iZHVjdACgECJuLnRlckNsb2Nrd2lzZUNvbnRvdXJJbnRlZ3JhbAAAoDMi7yFzcwCgLypjAHIAAOA12J7ccABDoNMiYQBwAACgTSKABURKU1phY2VmaW9zAAsCEgIVAhgCGwIsAjQCOQI9AnMCfwNvoEUh9CJyYWhkAKARKWMAeQACZGMAeQAFZGMAeQAPZIABZ3JzACECJQIoAuchZXIAoCEgcgAAoKEhaAB2AACg5CoAAWF5MAIzAvIhb24OYRRkbAB0oAciYQCUY3IAAOA12AfdAAFhZkECawIAAWNtRQJnAvIjaXRpY2FsAAJBREdUUAJUAl8CYwJjInV0ZQC0YG8AdAFZAloC2WJiJGxlQWN1dGUA3WJyImF2ZQBgYGkibGRlANxi7yFuZACgxCJmJWVyZW50aWFsRAAAoEYhcAR9AgAAAAAAAIECjgIAABoDZgAA4DXYO91EoagAhQKJAm8AdAAAoNwgcSJ1YWwAAKBQIuIhbGUAA0NETFJVVpkCqAK1Au8C/wIRA28AbgB0AG8AdQByAEkAbgB0AGUAZwByAGEA7ADEAW8AdAKvAgAAAACwAqhgbiNBcnJvdwAAoNMhAAFlb7kC0AJmAHQAgAFBUlQAwQLGAs0CciJyb3cAAKDQIekkZ2h0QXJyb3cAoNQhZQDlACsCbgBnAAABTFLWAugC5SFmdAABQVLcAuECciJyb3cAAKD4J+kkZ2h0QXJyb3cAoPon6SRnaHRBcnJvdwCg+SdpImdodAAAAUFU9gL7AnIicm93AACg0iFlAGUAAKCoInAAQQIGAwAAAAALA3Iicm93AACg0SFvJHduQXJyb3cAAKDVIWUlcnRpY2FsQmFyAACgJSJuAAADQUJMUlRhJAM2AzoDWgNxA3oDciJyb3cAAKGTIUJVLAMwA2EAcgAAoBMpcCNBcnJvdwAAoPUhciJldmUAEWPlIWZ00gJDAwAASwMAAFIDaSVnaHRWZWN0b3IAAKBQKWUkZVZlY3RvcgAAoF4p5SJjdG9yQqC9IWEAcgAAoFYpaSJnaHQA1AFiAwAAaQNlJGVWZWN0b3IAAKBfKeUiY3RvckKgwSFhAHIAAKBXKWUAZQBBoKQiciJyb3cAAKCnIXIAcgBvAPcAtAIAAWN0gwOHA3IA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YwAAoN8i4SFycnCgtiEAoD0pgKIqImJjZG9zACsVMBU6FT4VQRVyImNhcAAAoEgqAAFhdTQVNxVwAACgRipwAACgSipvAHQAAKCNInIAAKBFKgDgKiIA/gACYWxydksVURVuFXMVcgByAG2gtyEAoDwpeQCAAWV2dwBYFWUVaRVxAHACXxUAAAAAYxVyAGUA4wAXFXUA4wAZFWUAZQAAoM4iZSJkZ2UAAKDPImUAbgA7gKQApEBlI2Fycm93AAABbHJ7FX8V5SFmdACgtiFpImdodAAAoLchZQDkAG0VAAFjaYsVkRVvAG4AaQBuAPQAkwFuAHQAAKAxImwiY3R5AACgLSOACUFIYWJjZGVmaGlqbG9yc3R1d3oAuBW7Fb8V1RXgFegV+RUKFhUWHxZUFlcWZRbFFtsW7xb7FgUXChdyAPIAtAJhAHIAAKBlKQACZ2xyc8YVyhXOFdAV5yFlcgCgICDlIXRoAKA4IfIA9QxoAHagECAAoKMiawHZFd4VYSJyb3cAAKAPKWEA4wBfAgABYXnkFecV8iFvbg9hNGQAoUYhYW/tFfQVAAFnciEC8RVyAACgyiF0InNlcQAAoHcqgAFnbG0A/xUCFgUWO4CwALBAdABhALRjcCJ0eXYAAKCxKQABaXIOFhIW8yFodACgfykA4DXYId1hAHIAAAFschsWHRYAoMMhAKDCIYACYWVnc3YAKBauAjYWOhY+Fm0AAKHEIm9zLhY0Fm4AZABzoMQi9SFpdACgZiZhIm1tYQDdY2kAbgAAoPIiAKH3AGlvQxZRFmQAZQAAgfcAO29KFksW90BuI3RpbWVzAACgxyJuAPgAUBZjAHkAUmRjAG8CXhYAAAAAYhZyAG4AAKAeI28AcAAAoA0jgAJscHR1dwBuFnEWdRaSFp4W7CFhciRgZgAA4DXYVd0AotkCZW1wc30WhBaJFo0WcQBkoFAibwB0AACgUSJpIm51cwAAoDgi7CF1cwCgFCLxInVhcmUAoKEiYgBsAGUAYgBhAHIAdwBlAGQAZwDlANcAbgCAAWFkaAClFqoWtBZyAHIAbwD3APUMbwB3AG4AYQByAHIAbwB3APMA8xVhI3Jwb29uAAABbHK8FsAWZQBmAPQAHBZpAGcAaAD0AB4WYgHJFs8WawBhAHIAbwD3AJILbwLUFgAAAADYFnIAbgAAoB8jbwBwAACgDCOAAWNvdADhFukW7BYAAXJ55RboFgDgNdi53FVkbAAAoPYp8iFvaxFhAAFkcvMW9xZvAHQAAKDxImkA5qC/JVsSAAFhaP8WAhdyAPIANQNhAPIA1wvhIm5nbGUAoKYpAAFjaQ4XEBd5AF9k5yJyYXJyAKD/JwAJRGFjZGVmZ2xtbm9wcXJzdHV4MRc4F0YXWxcyBF4XaRd5F40XrBe0F78X2RcVGCEYLRg1GEAYAAFEbzUXgRZvAPQA+BUAAWNzPBdCF3UAdABlADuA6QDpQPQhZXIAoG4qAAJhaW95TRdQF1YXWhfyIW9uG2FyAGOgViI7gOoA6kDsIW9uAKBVIk1kbwB0ABdhAAFEcmIXZhdvAHQAAKBSIgDgNdgi3XKhmipuF3QXYQB2AGUAO4DoAOhAZKCWKm8AdAAAoJgqgKGZKmlscwCAF4UXhxfuInRlcnMAoOcjAKATIWSglSpvAHQAAKCXKoABYXBzAJMXlheiF2MAcgATYXQAeQBzogUinxcAAAAAoRdlAHQAAKAFInAAMaADIDMBqRerFwCgBCAAoAUgAAFnc7AXsRdLYXAAAKACIAABZ3C4F7sXbwBuABlhZgAA4DXYVt2AAWFscwDFF8sXzxdyAHOg1SJsAACg4yl1AHMAAKBxKmkAAKG1A2x21RfYF28AbgC1Y/VjAAJjc3V24BfoF/0XEBgAAWlv5BdWF3IAYwAAoFYiaQLuFwAAAADwF+0ADQThIW50AAFnbPUX+Rd0AHIAAKCWKuUhc3MAoJUqgAFhZWkAAxgGGAoYbABzAD1gcwB0AACgXyJ2AESgYSJEAACgeCrwImFyc2wAoOUpAAFEYRkYHRhvAHQAAKBTInIAcgAAoHEpgAFjZGkAJxgqGO0XcgAAoC8hbwD0AIwCAAFhaDEYMhi3YzuA8ADwQAABbXI5GD0YbAA7gOsA60BvAACgrCCAAWNpcABGGEgYSxhsACFgcwD0ACwEAAFlb08YVxhjAHQAYQB0AGkAbwDuABoEbgBlAG4AdABpAGEAbADlADME4Ql1GAAAgRgAAIMYiBgAAAAAoRilGAAAqhgAALsYvhjRGAAA1xgnGWwAbABpAG4AZwBkAG8AdABzAGUA8QBlF3kARGRtImFsZQAAoEAmgAFpbHIAjRiRGJ0Y7CFpZwCgA/tpApcYAAAAAJoYZwAAoAD7aQBnAACgBPsA4DXYI93sIWlnAKAB++whaWcA4GYAagCAAWFsdACvGLIYthh0AACgbSZpAGcAAKAC+24AcwAAoLElbwBmAJJh8AHCGAAAxhhmAADgNdhX3QABYWvJGMwYbADsAGsEdqDUIgCg2SphI3J0aW50AACgDSoAAWFv2hgiGQABY3PeGB8ZsQPnGP0YBRkSGRUZAAAdGbID7xjyGPQY9xj5GAAA+xg7gL0AvUAAoFMhO4C8ALxAAKBVIQCgWSEAoFshswEBGQAAAxkAoFQhAKBWIbQCCxkOGQAAAAAQGTuAvgC+QACgVyEAoFwhNQAAoFghtgEZGQAAGxkAoFohAKBdITgAAKBeIWwAAKBEIHcAbgAAoCIjYwByAADgNdi73IAIRWFiY2RlZmdpamxub3JzdHYARhlKGVoZXhlmGWkZkhmWGZkZnRmgGa0ZxhnLGc8Z4BkjGmygZyIAoIwqgAFjbXAAUBlTGVgZ9SF0ZfVhbQBhAOSgswM6FgCghipyImV2ZQAfYQABaXliGWUZcgBjAB1hM2RvAHQAIWGAoWUibHFzAMYEcBl6GfGhZSLOBAAAdhlsAGEAbgD0AN8EgKF+KmNkbACBGYQZjBljAACgqSpvAHQAb6CAKmyggioAoIQqZeDbIgD+cwAAoJQqcgAA4DXYJN3noGsirATtIWVsAKA3IWMAeQBTZIChdyJFYWoApxmpGasZAKCSKgCgpSoAoKQqAAJFYWVztBm2Gb0ZwhkAoGkicABwoIoq8iFveACgiipxoIgq8aCIKrUZaQBtAACg5yJwAGYAAOA12FjdYQB2AOUAYwIAAWNp0xnWGXIAAKAKIW0AAKFzImVs3BneGQCgjioAoJAqAIM+ADtjZGxxco0E6xn0GfgZ/BkBGgABY2nvGfEZAKCnKnIAAKB6Km8AdAAAoNci0CFhcgCglSl1ImVzdAAAoHwqgAJhZGVscwAKGvQZFhrVBCAa8AEPGgAAFBpwAHIAbwD4AFkZcgAAoHgpcQAAAWxxxAQbGmwAZQBzAPMASRlpAO0A5AQAAWVuJxouGnIjdG5lcXEAAOBpIgD+xQAsGgAFQWFiY2Vma29zeUAaQxpmGmoabRqDGocalhrCGtMacgDyAMwCAAJpbG1yShpOGlAaVBpyAHMA8ABxD2YAvWBpAGwA9AASBQABZHJYGlsaYwB5AEpkAKGUIWN3YBpkGmkAcgAAoEgpAKCtIWEAcgAAoA8h6SFyYyVhgAFhbHIAcxp7Gn8a8iF0c3WgZSZpAHQAAKBlJuwhaXAAoCYg4yFvbgCguSJyAADgNdgl3XMAAAFld4wakRphInJvdwAAoCUpYSJyb3cAAKAmKYACYW1vcHIAnxqjGqcauhq+GnIAcgAAoP8h9CFodACgOyJrAAABbHKsGrMaZSRmdGFycm93AACgqSHpJGdodGFycm93AKCqIWYAAOA12Fnd4iFhcgCgFSCAAWNsdADIGswa0BpyAADgNdi93GEAcwDoAGka8iFvaydhAAFicNca2xr1IWxsAKBDIOghZW4AoBAg4Qr2GgAA/RoAAAgbExsaGwAAIRs7GwAAAAA+G2IbmRuVG6sbAACyG80b0htjAHUAdABlADuA7QDtQAChYyBpeQEbBhtyAGMAO4DuAO5AOGQAAWN4CxsNG3kANWRjAGwAO4ChAKFAAAFmcssCFhsA4DXYJt1yAGEAdgBlADuA7ADsQIChSCFpbm8AJxsyGzYbAAFpbisbLxtuAHQAAKAMKnQAAKAtIuYhaW4AoNwpdABhAACgKSHsIWlnM2GAAWFvcABDG1sbXhuAAWNndABJG0sbWRtyACthgAFlbHAAcQVRG1UbaQBuAOUAyAVhAHIA9AByBWgAMWFmAACgtyJlAGQAtWEAoggiY2ZvdGkbbRt1G3kb4SFyZQCgBSFpAG4AdKAeImkAZQAAoN0pZABvAPQAWxsAoisiY2VscIEbhRuPG5QbYQBsAACguiIAAWdyiRuNG2UAcgDzACMQ4wCCG2EicmhrAACgFyryIW9kAKA8KgACY2dwdJ8boRukG6gbeQBRZG8AbgAvYWYAAOA12FrdYQC5Y3UAZQBzAHQAO4C/AL9AAAFjabUbuRtyAADgNdi+3G4AAKIIIkVkc3bCG8QbyBvQAwCg+SJvAHQAAKD1Inag9CIAoPMiaaBiIOwhZGUpYesB1hsAANkbYwB5AFZkbAA7gO8A70AAA2NmbW9zdeYb7hvyG/Ub+hsFHAABaXnqG+0bcgBjADVhOWRyAADgNdgn3eEhdGg3YnAAZgAA4DXYW93jAf8bAAADHHIAAOA12L/c8iFjeVhk6yFjeVRkAARhY2ZnaGpvcxUcGhwiHCYcKhwtHDAcNRzwIXBhdqC6A/BjAAFleR4cIRzkIWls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ZmdobG1vcHJzdHV3CiwNLBEsHSwnLDEsQCxLLFIsYix6LIQsjyzLLOgs7Sz/LAotcgDyAAkDYQByAACgYykAAWNyFSwbLHUAdABlADuA+gD6QPIACQ1yAOMBIywAACUseQBeZHYAZQBtYQABaXkrLDAscgBjADuA+wD7QENkgAFhYmgANyw6LD0scgDyANEO7CFhY3FhYQDyAOAOAAFpckQsSCzzIWh0AKB+KQDgNdgy3XIAYQB2AGUAO4D5APlAYQFWLF8scgAAAWxyWixcLACgvyEAoL4hbABrAACggCUAAWN0Zix2LG8CbCwAAAAAcyxyAG4AZaAcI3IAAKAcI28AcAAAoA8jcgBpAACg+CUAAWFsfiyBLGMAcgBrYTuAqACoQAABZ3CILIssbwBuAHNhZgAA4DXYZt0AA2FkaGxzdZksniynLLgsuyzFLHIAcgBvAPcACQ1vAHcAbgBhAHIAcgBvAPcA2A5hI3Jwb29uAAABbHKvLLMsZQBmAPQAWyxpAGcAaAD0AF0sdQDzAKYOaQAAocUDaGzBLMIs0mNvAG4AxWPwI2Fycm93cwCgyCGAAWNpdADRLOEs5CxvAtcsAAAAAN4scgBuAGWgHSNyAACgHSNvAHAAAKAOI24AZwBvYXIAaQAAoPklYwByAADgNdjK3IABZGlyAPMs9yz6LG8AdAAAoPAi7CFkZWlhaQBmoLUlAKC0JQABYW0DLQYtcgDyAMosbAA7gPwA/EDhIm5nbGUAoKcpgAdBQkRhY2RlZmxub3Byc3oAJy0qLTAtNC2bLZ0toS2/LcMtxy3TLdgt3C3gLfwtcgDyABADYQByAHag6CoAoOkqYQBzAOgA/gIAAW5yOC08LechcnQAoJwpgANla25wcnN0AJkpSC1NLVQtXi1iLYItYQBwAHAA4QAaHG8AdABoAGkAbgDnAKEXgAFoaXIAoSmzJFotbwBwAPQAdCVooJUh7wD4JgABaXVmLWotZwBtAOEAuygAAWJwbi14LXMjZXRuZXEAceCKIgD+AODLKgD+cyNldG5lcQBx4IsiAP4A4MwqAP4AAWhyhi2KLWUAdADhABIraSNhbmdsZQAAAWxyki2WLeUhZnQAoLIiaSJnaHQAAKCzInkAMmThIXNoAKCiIoABZWxyAKcttC24LWKiKCKuLQAAAACyLWEAcgAAoLsicQAAoFoi7CFpcACg7iIAAWJ0vC1eD2EA8gBfD3IAAOA12DPddAByAOkAlS1zAHUAAAFicM0t0C0A4IIi0iAA4IMi0iBwAGYAAOA12GfdcgBvAPAAWQt0AHIA6QCaLQABY3XkLegtcgAA4DXYy9wAAWJw7C30LW4AAAFFZXUt8S0A4IoiAP5uAAABRWV/LfktAOCLIgD+6SJnemFnAKCaKYADY2Vmb3BycwANLhAuJS4pLiMuLi40LukhcmN1YQABZGkULiEuAAFiZxguHC5hAHIAAKBfKmUAcaAnIgCgWSLlIXJwAKAYIXIAAOA12DTdcABmAADgNdho3WWgQCJhAHQA6ABqD2MAcgAA4DXYzNzjCuQRUC4AAFQuAABYLmIuAAAAAGMubS5wLnQuAAAAAIguki4AAJouJxIqEnQAcgDpAB0ScgAA4DXYNd0AAUFhWy5eLnIA8gDnAnIA8gCTB75jAAFBYWYuaS5yAPIA4AJyAPIAjAdhAPAAeh5pAHMAAKD7IoABZHB0APgReS6DLgABZmx9LoAuAOA12GnddQDzAP8RaQBtAOUABBIAAUFhiy6OLnIA8gDuAnIA8gCaBwABY3GVLgoScgAA4DXYzdwAAXB0nS6hLmwAdQDzACUScgDpACASAARhY2VmaW9zdbEuvC7ELsguzC7PLtQu2S5jAAABdXm2LrsudABlADuA/QD9QE9kAAFpecAuwy5yAGMAd2FLZG4AO4ClAKVAcgAA4DXYNt1jAHkAV2RwAGYAAOA12GrdYwByAADgNdjO3AABY23dLt8ueQBOZGwAO4D/AP9AAAVhY2RlZmhpb3N38y73Lv8uAi8MLxAvEy8YLx0vIi9jInV0ZQB6YQABYXn7Lv4u8iFvbn5hN2RvAHQAfGEAAWV0Bi8KL3QAcgDmAB8QYQC2Y3IAAOA12DfdYwB5ADZk5yJyYXJyAKDdIXAAZgAA4DXYa91jAHIAAOA12M/cAAFqbiYvKC8AoA0gagAAoAwg");
-//#endregion
-//#region node_modules/.pnpm/entities@7.0.1/node_modules/entities/dist/esm/internal/bin-trie-flags.js
+// node_modules/.pnpm/entities@7.0.1/node_modules/entities/dist/esm/internal/bin-trie-flags.js
 /**
 * Bit flags & masks for the binary trie encoding used for entity decoding.
 *
@@ -1753,8 +1742,7 @@ var BinTrieFlags;
 	BinTrieFlags[BinTrieFlags["BRANCH_LENGTH"] = 8064] = "BRANCH_LENGTH";
 	BinTrieFlags[BinTrieFlags["JUMP_TABLE"] = 127] = "JUMP_TABLE";
 })(BinTrieFlags || (BinTrieFlags = {}));
-//#endregion
-//#region node_modules/.pnpm/entities@7.0.1/node_modules/entities/dist/esm/decode.js
+// node_modules/.pnpm/entities@7.0.1/node_modules/entities/dist/esm/decode.js
 var CharCodes;
 (function(CharCodes) {
 	CharCodes[CharCodes["NUM"] = 35] = "NUM";
@@ -2138,8 +2126,7 @@ const htmlDecoder = /* #__PURE__ */ getDecoder(htmlDecodeTree);
 function decodeHTML(htmlString, mode = DecodingMode.Legacy) {
 	return htmlDecoder(htmlString, mode);
 }
-//#endregion
-//#region packages/compiler-core/src/tokenizer.ts
+// packages/compiler-core/src/tokenizer.ts
 /**
 * Note: entities is a non-browser-build-only dependency.
 * In the browser, we use an HTML element to do the decoding.
@@ -2265,6 +2252,7 @@ var Tokenizer = class {
 		this.index = 0;
 		this.baseState = 1;
 		this.inRCDATA = false;
+		this.inVPre = false;
 		this.currentSequence = void 0;
 		this.newlines.length = 0;
 		this.delimiterOpen = defaultDelimitersOpen;
@@ -2887,8 +2875,7 @@ var Tokenizer = class {
 		}
 	}
 };
-//#endregion
-//#region packages/compiler-core/src/errors.ts
+// packages/compiler-core/src/errors.ts
 function defaultOnError(error) {
 	throw error;
 }
@@ -2959,8 +2946,7 @@ const errorMessages = {
 	[51]: `"scopeId" option is only supported in module mode.`,
 	[54]: ``
 };
-//#endregion
-//#region node_modules/.pnpm/estree-walker@2.0.2/node_modules/estree-walker/dist/esm/estree-walker.js
+// node_modules/.pnpm/estree-walker@2.0.2/node_modules/estree-walker/dist/esm/estree-walker.js
 var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	function _objectWithoutPropertiesLoose(r, e) {
@@ -3068,7 +3054,7 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 		DuplicateRegExpFlags: "Duplicate regular expression flag.",
 		ElementAfterRest: "Rest element must be last element.",
 		EscapedCharNotAnIdentifier: "Invalid Unicode escape.",
-		ExportBindingIsString: ({ localName, exportName, typeModifierIn }) => `A string literal cannot be used as an exported binding without \`from\`.\n- Did you mean \`export ${typeModifierIn === "declaration" ? "type " : ""}{ ${typeModifierIn === "specifier" ? "type " : ""}'${localName}' as '${exportName}' } from 'some-module'\`?`,
+		ExportBindingIsString: ({ localName, exportName }) => `A string literal cannot be used as an exported binding without \`from\`.\n- Did you mean \`export { '${localName}' as '${exportName}' } from 'some-module'\`?`,
 		ExportDefaultFromAsIdentifier: "'from' is not allowed as an identifier after 'export default'.",
 		ForInOfLoopInitializer: ({ type }) => `'${type === "ForInStatement" ? "for-in" : "for-of"}' loop variable declaration may not have an initializer.`,
 		ForInUsing: "For-in loop may not start with 'using' declaration.",
@@ -6350,24 +6336,29 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 			}
 			this.expect(17);
 			const state = this.state.clone();
+			const originalNoArrowAt = this.state.noArrowAt;
 			const node = this.startNodeAt(startLoc);
 			let { consequent, failed } = this.tryParseConditionalConsequent();
 			let [valid, invalid] = this.getArrowLikeExpressions(consequent);
 			if (failed || invalid.length > 0) {
+				const noArrowAt = [...originalNoArrowAt];
 				if (invalid.length > 0) {
 					this.state = state;
-					for (let i = 0; i < invalid.length; i++) this.noArrowAt.add(this.offsetToSourcePos(invalid[i].start));
+					this.state.noArrowAt = noArrowAt;
+					for (let i = 0; i < invalid.length; i++) noArrowAt.push(invalid[i].start);
 					({consequent, failed} = this.tryParseConditionalConsequent());
 					[valid, invalid] = this.getArrowLikeExpressions(consequent);
 				}
 				if (failed && valid.length > 1) this.raise(FlowErrors.AmbiguousConditionalArrow, state.startLoc);
 				if (failed && valid.length === 1) {
 					this.state = state;
-					this.noArrowAt.add(this.offsetToSourcePos(valid[0].start));
+					noArrowAt.push(valid[0].start);
+					this.state.noArrowAt = noArrowAt;
 					({consequent, failed} = this.tryParseConditionalConsequent());
 				}
 			}
 			this.getArrowLikeExpressions(consequent, true);
+			this.state.noArrowAt = originalNoArrowAt;
 			this.expect(14);
 			node.test = expr;
 			node.consequent = consequent;
@@ -6735,8 +6726,8 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 			}
 			return super.parseAsyncArrowFromCallExpression(node, call);
 		}
-		parseAsyncArrowHead(startLoc) {
-			return this.match(14) ? this.startNodeAt(startLoc) : super.parseAsyncArrowHead(startLoc);
+		shouldParseAsyncArrow() {
+			return this.match(14) || super.shouldParseAsyncArrow();
 		}
 		parseMaybeAssign(refExpressionErrors, afterLeftParse) {
 			var _jsx;
@@ -6822,10 +6813,10 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 			super.checkParams(node, allowDuplicates, isArrowFunction, strictModeChanged);
 		}
 		parseParenAndDistinguishExpression(canBeArrow) {
-			return super.parseParenAndDistinguishExpression(canBeArrow && !this.noArrowAt.has(this.state.start));
+			return super.parseParenAndDistinguishExpression(canBeArrow && !this.state.noArrowAt.includes(this.sourceToOffsetPos(this.state.start)));
 		}
 		parseSubscripts(base, startLoc, noCalls) {
-			if (base.type === "Identifier" && base.name === "async" && this.noArrowAt.has(this.offsetToSourcePos(startLoc.index))) {
+			if (base.type === "Identifier" && base.name === "async" && this.state.noArrowAt.includes(startLoc.index)) {
 				this.next();
 				const node = this.startNodeAt(startLoc);
 				node.callee = base;
@@ -7940,7 +7931,6 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 		constructor() {
 			this.sawUnambiguousESM = false;
 			this.ambiguousScriptDifferentAst = false;
-			this.noArrowAt = /* @__PURE__ */ new Set();
 		}
 		sourceToOffsetPos(sourcePos) {
 			return sourcePos + this.startIndex;
@@ -8104,7 +8094,7 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	var State = class State {
 		constructor() {
-			this.flags = 512;
+			this.flags = 1024;
 			this.startIndex = void 0;
 			this.curLine = void 0;
 			this.lineStart = void 0;
@@ -8112,8 +8102,8 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 			this.endLoc = void 0;
 			this.errors = [];
 			this.potentialArrowAt = -1;
+			this.noArrowAt = [];
 			this.noArrowParamsConversionAt = [];
-			this.tsArrowReturnTypeRestrictionAt = -1;
 			this.regExpAllowedAt = -1;
 			this.topicContext = {
 				maxNumOfResolvableTopics: 0,
@@ -8197,47 +8187,40 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 			if (v) this.flags |= 128;
 			else this.flags &= -129;
 		}
-		get soloAwait() {
+		get inConditionalConsequent() {
 			return (this.flags & 256) > 0;
 		}
-		set soloAwait(v) {
+		set inConditionalConsequent(v) {
 			if (v) this.flags |= 256;
 			else this.flags &= -257;
 		}
-		get canStartJSXElement() {
+		get soloAwait() {
 			return (this.flags & 512) > 0;
 		}
-		set canStartJSXElement(v) {
+		set soloAwait(v) {
 			if (v) this.flags |= 512;
 			else this.flags &= -513;
 		}
-		get containsEsc() {
+		get canStartJSXElement() {
 			return (this.flags & 1024) > 0;
 		}
-		set containsEsc(v) {
+		set canStartJSXElement(v) {
 			if (v) this.flags |= 1024;
 			else this.flags &= -1025;
 		}
-		get hasTopLevelAwait() {
+		get containsEsc() {
 			return (this.flags & 2048) > 0;
 		}
-		set hasTopLevelAwait(v) {
+		set containsEsc(v) {
 			if (v) this.flags |= 2048;
 			else this.flags &= -2049;
 		}
-		get tsArrowReturnTypeAllowed() {
+		get hasTopLevelAwait() {
 			return (this.flags & 4096) > 0;
 		}
-		set tsArrowReturnTypeAllowed(v) {
+		set hasTopLevelAwait(v) {
 			if (v) this.flags |= 4096;
 			else this.flags &= -4097;
-		}
-		get tsGenericArrowParams() {
-			return (this.flags & 8192) > 0;
-		}
-		set tsGenericArrowParams(v) {
-			if (v) this.flags |= 8192;
-			else this.flags &= -8193;
 		}
 		curPosition() {
 			return new Position(this.curLine, this.pos - this.lineStart, this.pos + this.startIndex);
@@ -8252,8 +8235,8 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 			state.endLoc = this.endLoc;
 			state.errors = this.errors.slice();
 			state.potentialArrowAt = this.potentialArrowAt;
+			state.noArrowAt = this.noArrowAt.slice();
 			state.noArrowParamsConversionAt = this.noArrowParamsConversionAt.slice();
-			state.tsArrowReturnTypeRestrictionAt = this.tsArrowReturnTypeRestrictionAt;
 			state.topicContext = this.topicContext;
 			state.regExpAllowedAt = this.regExpAllowedAt;
 			state.labels = this.labels.slice();
@@ -8434,7 +8417,7 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 		const isAllowedSibling = radix === 16 ? isAllowedNumericSeparatorSibling.hex : radix === 10 ? isAllowedNumericSeparatorSibling.dec : radix === 8 ? isAllowedNumericSeparatorSibling.oct : isAllowedNumericSeparatorSibling.bin;
 		let invalid = false;
 		let total = 0;
-		for (let i = 0, e = len == null ? Infinity : len; i < e; ++i) {
+		for (let i = 0, e = len == null ? 1e400 : len; i < e; ++i) {
 			const code = input.charCodeAt(pos);
 			let val;
 			if (code === 95 && allowNumSeparator !== "bail") {
@@ -8459,7 +8442,7 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 			if (code >= 97) val = code - 97 + 10;
 			else if (code >= 65) val = code - 65 + 10;
 			else if (_isDigit(code)) val = code - 48;
-			else val = Infinity;
+			else val = 1e400;
 			if (val >= radix) {
 				if (val <= 9) {
 					if (bailOnError) return {
@@ -8494,7 +8477,7 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 			++pos;
 			if (code !== null && code > 1114111) {
 				if (throwOnInvalid) errors.invalidCodePoint(pos, lineStart, curLine);
-				return {
+				else return {
 					code: null,
 					pos
 				};
@@ -10527,26 +10510,20 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 			if (optionalChainMember) node.optional = optional;
 			if (optional) node.arguments = this.parseCallExpressionArguments();
 			else node.arguments = this.parseCallExpressionArguments(base.type !== "Super", node, refExpressionErrors);
-			const finishedNode = this.finishCallExpression(node, optionalChainMember);
-			if (maybeAsyncArrow && !optional) {
-				const errorsLength = this.state.errors.length;
-				const asyncArrowHead = this.parseAsyncArrowHead(startLoc);
-				if (asyncArrowHead) {
-					const returnTypeErrors = this.state.errors.length > errorsLength ? this.state.errors.splice(errorsLength) : void 0;
-					state.stop = true;
-					this.checkDestructuringPrivate(refExpressionErrors);
-					this.expressionScope.validateAsPattern();
-					this.expressionScope.exit();
-					if (returnTypeErrors) this.state.errors.push(...returnTypeErrors);
-					this.state.maybeInArrowParameters = oldMaybeInArrowParameters;
-					return this.parseAsyncArrowFromCallExpression(asyncArrowHead, finishedNode);
-				}
-			}
-			if (maybeAsyncArrow) {
-				this.checkExpressionErrors(refExpressionErrors, true);
+			let finishedNode = this.finishCallExpression(node, optionalChainMember);
+			if (maybeAsyncArrow && this.shouldParseAsyncArrow() && !optional) {
+				state.stop = true;
+				this.checkDestructuringPrivate(refExpressionErrors);
+				this.expressionScope.validateAsPattern();
 				this.expressionScope.exit();
+				finishedNode = this.parseAsyncArrowFromCallExpression(this.startNodeAt(startLoc), finishedNode);
+			} else {
+				if (maybeAsyncArrow) {
+					this.checkExpressionErrors(refExpressionErrors, true);
+					this.expressionScope.exit();
+				}
+				this.toReferencedArguments(finishedNode);
 			}
-			this.toReferencedArguments(finishedNode);
 			this.state.maybeInArrowParameters = oldMaybeInArrowParameters;
 			return finishedNode;
 		}
@@ -10587,8 +10564,8 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 			}
 			return elts;
 		}
-		parseAsyncArrowHead(startLoc) {
-			return this.match(19) && !this.canInsertSemicolon() ? this.startNodeAt(startLoc) : void 0;
+		shouldParseAsyncArrow() {
+			return this.match(19) && !this.canInsertSemicolon();
 		}
 		parseAsyncArrowFromCallExpression(node, call) {
 			var _call$extra;
@@ -10769,11 +10746,9 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 			const oldLabels = this.state.labels;
 			this.state.labels = [];
 			if (isAsync) {
-				this.expressionScope.enter(sharedExpressionScope);
 				this.prodParam.enter(2);
 				node.body = this.parseBlock();
 				this.prodParam.exit();
-				this.expressionScope.exit();
 			} else node.body = this.parseBlock();
 			this.state.labels = oldLabels;
 			return this.finishNode(node, "DoExpression");
@@ -10822,7 +10797,7 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 		parseImportMetaPropertyOrPhaseCall(node) {
 			this.next();
 			if (this.isContextual(106) || this.isContextual(98)) {
-				const isSource = this.match(106);
+				const isSource = this.isContextual(106);
 				this.expectPlugin(isSource ? "sourcePhaseImports" : "deferredImportEvaluation");
 				this.next();
 				node.phase = isSource ? "source" : "defer";
@@ -11423,7 +11398,7 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 			return this.finishNode(node, "YieldExpression");
 		}
 		parseImportCall(node) {
-			this.expect(10);
+			this.next();
 			node.source = this.parseMaybeAssignAllowIn();
 			node.options = null;
 			if (this.eat(12)) {
@@ -11982,8 +11957,8 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 			return this.finishNode(node, isBreak ? "BreakStatement" : "ContinueStatement");
 		}
 		verifyBreakContinue(node, isBreak) {
-			let i;
-			for (i = 0; i < this.state.labels.length; ++i) {
+			let i = 0;
+			for (; i < this.state.labels.length; ++i) {
 				const lab = this.state.labels[i];
 				if (node.label == null || lab.name === node.label.name) {
 					if (lab.kind != null && (isBreak || lab.kind === 1)) break;
@@ -12362,7 +12337,7 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 			return this.finishNode(node, isStatement ? "ClassDeclaration" : "ClassExpression");
 		}
 		isClassProperty() {
-			return this.match(29) || this.match(13) || this.match(8) || this.match(26) && this.hasPrecedingLineBreak();
+			return this.match(29) || this.match(13) || this.match(8);
 		}
 		isClassMethod() {
 			return this.match(10);
@@ -12806,8 +12781,7 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 						const { local } = specifier;
 						if (local.type !== "Identifier") this.raise(Errors.ExportBindingIsString, specifier, {
 							localName: local.value,
-							exportName,
-							typeModifierIn: node.exportKind === "type" ? "declaration" : specifier.exportKind === "type" ? "specifier" : void 0
+							exportName
 						});
 						else {
 							this.checkReservedWord(local.name, local.loc.start, true, false);
@@ -13194,32 +13168,6 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 			default: return false;
 		}
 	}
-	function tsIsInvalidArrowParamsError(error, returnTypeStart) {
-		if (error.pos >= returnTypeStart) return false;
-		switch (error.reasonCode) {
-			case "AwaitBindingIdentifier":
-			case "AwaitExpressionFormalParameter":
-			case "IllegalLanguageModeDirective":
-			case "ParamDupe":
-			case "StrictEvalArgumentsBinding":
-			case "VarRedeclaration":
-			case "YieldInParameter": return false;
-			default: return true;
-		}
-	}
-	function tsHasUnambiguousArrowParams(params) {
-		var _first, _first2, _first3;
-		if (!(params != null && params.length)) return true;
-		let first = params[0];
-		if (((_first = first) == null ? void 0 : _first.type) === "AssignmentPattern" || ((_first2 = first) == null ? void 0 : _first2.type) === "AssignmentExpression") first = first.left;
-		switch ((_first3 = first) == null ? void 0 : _first3.type) {
-			case "RestElement":
-			case "SpreadElement": return true;
-			case "TSTypeCastExpression": return first.expression.type === "Identifier" || first.expression.type === "ThisExpression";
-			case "Identifier": return !!first.typeAnnotation || !!first.optional;
-			default: return false;
-		}
-	}
 	var typescript = (superClass) => class TypeScriptParserMixin extends superClass {
 		constructor(...args) {
 			super(...args);
@@ -13259,7 +13207,6 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 				],
 				errorTemplate: TSErrors.InvalidModifierOnTypeParameter
 			});
-			this.tsArrowReturnTypeAt = /* @__PURE__ */ new Map();
 		}
 		getScopeHandler() {
 			return TypeScriptScopeHandler;
@@ -14324,16 +14271,12 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 				node.typeParameters = this.tsParseTypeParameters(this.tsParseConstModifier);
 				super.parseFunctionParams(node);
 				node.returnType = this.tsTryParseTypeOrTypePredicateAnnotation();
-				const arrowStartPos = this.offsetToSourcePos(startLoc.index);
-				if (node.returnType && this.match(19) && this.tsIsArrowReturnTypeRestrictedAt(arrowStartPos)) this.tsArrowReturnTypeAt.set(arrowStartPos, node.returnType.start);
 				this.expect(19);
 				return node;
 			});
 			this.state.maybeInArrowParameters = oldMaybeInArrowParameters;
 			if (!res) return;
-			const startPos = this.offsetToSourcePos(startLoc.index);
-			const parse = () => res.returnType && this.tsIsArrowReturnTypeRestrictedAt(startPos) ? this.tsParseWithDeferredArrowErrors(() => super.parseArrowExpression(res, null, true)) : super.parseArrowExpression(res, null, true);
-			return this.tsIsArrowReturnTypeRestrictedAt(startPos) ? this.tsParseWithRestrictedArrowReturnType(parse, this.hasPlugin("jsx") || this.state.tsArrowReturnTypeAllowed) : parse();
+			return super.parseArrowExpression(res, null, true);
 		}
 		tsParseTypeArgumentsInExpression() {
 			if (this.reScan_lt() !== 47) return;
@@ -14445,8 +14388,7 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 			}
 			if (this.match(47) || this.match(51)) {
 				let missingParenErrorLoc;
-				let parsingAsyncArrow = true;
-				const parseAttempt = () => {
+				const result = this.tsTryParseAndCatch(() => {
 					if (!noCalls && this.atPossibleAsyncArrow(base)) {
 						const asyncArrowFn = this.tsTryParseGenericAsyncArrowFunction(startLoc);
 						if (asyncArrowFn) {
@@ -14454,7 +14396,6 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 							return asyncArrowFn;
 						}
 					}
-					parsingAsyncArrow = false;
 					const typeArguments = this.tsParseTypeArgumentsInExpression();
 					if (!typeArguments) return;
 					if (isOptionalCall && !this.match(10)) {
@@ -14481,11 +14422,7 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 					node.expression = base;
 					node.typeParameters = typeArguments;
 					return this.finishNode(node, "TSInstantiationExpression");
-				};
-				const attempt = this.tryParse((abort) => parseAttempt() || abort());
-				if (attempt.thrown && parsingAsyncArrow && this.tsShouldKeepArrowErrorAt(attempt.error, this.offsetToSourcePos(startLoc.index))) throw attempt.error;
-				const result = attempt.node;
-				if (result && attempt.error) this.state = attempt.failState;
+				});
 				if (missingParenErrorLoc) this.unexpected(missingParenErrorLoc, 10);
 				if (result) {
 					if (result.type === "TSInstantiationExpression") {
@@ -14754,35 +14691,16 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 					return expr;
 				}
 			}
-			const startPos = this.offsetToSourcePos(startLoc.index);
-			const isRestricted = this.tsIsArrowReturnTypeRestrictedAt(startPos);
-			const allowsReturnType = isRestricted && this.state.tsArrowReturnTypeAllowed;
 			this.next();
 			const node = this.startNodeAt(startLoc);
 			node.test = expr;
-			node.consequent = this.tsParseWithRestrictedArrowReturnType(() => this.parseMaybeAssignAllowIn());
+			const oldInConditionalConsequent = this.state.inConditionalConsequent;
+			this.state.inConditionalConsequent = true;
+			node.consequent = this.parseMaybeAssignAllowIn();
+			this.state.inConditionalConsequent = oldInConditionalConsequent;
 			this.expect(14);
-			node.alternate = isRestricted ? this.tsParseWithRestrictedArrowReturnType(() => this.parseMaybeAssign(), allowsReturnType) : this.parseMaybeAssign();
+			node.alternate = this.parseMaybeAssign();
 			return this.finishNode(node, "ConditionalExpression");
-		}
-		tsIsArrowReturnTypeRestrictedAt(sourcePos) {
-			return this.state.tsArrowReturnTypeRestrictionAt === sourcePos;
-		}
-		tsRestrictArrowReturnTypeAt(sourcePos, allowsReturnType, genericParams = false) {
-			this.state.tsArrowReturnTypeRestrictionAt = sourcePos;
-			this.state.tsArrowReturnTypeAllowed = allowsReturnType;
-			this.state.tsGenericArrowParams = genericParams;
-		}
-		tsParseWithRestrictedArrowReturnType(parse, allowsReturnType = false, genericParams = false) {
-			const oldAllowed = this.state.tsArrowReturnTypeAllowed;
-			const oldGeneric = this.state.tsGenericArrowParams;
-			const oldStart = this.state.tsArrowReturnTypeRestrictionAt;
-			this.tsRestrictArrowReturnTypeAt(this.state.start, allowsReturnType, genericParams);
-			const result = parse();
-			this.state.tsArrowReturnTypeRestrictionAt = oldStart;
-			this.state.tsArrowReturnTypeAllowed = oldAllowed;
-			this.state.tsGenericArrowParams = oldGeneric;
-			return result;
 		}
 		parseParenItem(node, startLoc) {
 			const newNode = super.parseParenItem(node, startLoc);
@@ -14898,72 +14816,11 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 				this.resetEndLocation(decl.id);
 			}
 		}
+		parseAsyncArrowFromCallExpression(node, call) {
+			if (this.match(14)) node.returnType = this.tsParseTypeAnnotation();
+			return super.parseAsyncArrowFromCallExpression(node, call);
+		}
 		parseMaybeAssign(refExpressionErrors, afterLeftParse) {
-			const startPos = this.state.start;
-			if (!this.tsIsArrowReturnTypeRestrictedAt(startPos)) return this.tsParseMaybeAssign(refExpressionErrors, afterLeftParse);
-			const oldStart = this.state.tsArrowReturnTypeRestrictionAt;
-			const oldAllowed = this.state.tsArrowReturnTypeAllowed;
-			const oldGeneric = this.state.tsGenericArrowParams;
-			const node = this.match(10) || this.match(47) || this.isContextual(96) ? this.tsParseMaybeArrowWithRestrictedReturnType(startPos, refExpressionErrors, afterLeftParse) : this.tsParseMaybeAssign(refExpressionErrors, afterLeftParse);
-			this.state.tsArrowReturnTypeRestrictionAt = oldStart;
-			this.state.tsArrowReturnTypeAllowed = oldAllowed;
-			this.state.tsGenericArrowParams = oldGeneric;
-			return node;
-		}
-		tsParseWithDeferredArrowErrors(parse) {
-			if (this.optionFlags & 2048) return parse();
-			this.optionFlags |= 2048;
-			try {
-				return parse();
-			} finally {
-				this.optionFlags &= -2049;
-			}
-		}
-		tsShouldKeepArrowErrorAt(error, startPos) {
-			if (!this.tsIsArrowReturnTypeRestrictedAt(startPos)) return false;
-			const returnTypeStart = this.tsArrowReturnTypeAt.get(startPos);
-			return returnTypeStart !== void 0 && !tsIsInvalidArrowParamsError(error, returnTypeStart);
-		}
-		tsParseMaybeArrowWithRestrictedReturnType(startPos, refExpressionErrors, afterLeftParse) {
-			if (!this.noArrowAt.has(startPos)) {
-				const allowsReturnType = this.state.tsArrowReturnTypeAllowed;
-				const parse = () => this.tsParseMaybeAssign(refExpressionErrors, afterLeftParse);
-				let state = this.state.clone();
-				const { tokensLength } = state;
-				this.tsArrowReturnTypeAt.delete(startPos);
-				let result = this.tryParse(parse, state);
-				const returnTypeStart = this.tsArrowReturnTypeAt.get(startPos);
-				if (result.thrown && returnTypeStart !== void 0 && !tsIsInvalidArrowParamsError(result.error, returnTypeStart) && !(this.optionFlags & 2048)) {
-					state = this.state.clone();
-					this.optionFlags |= 2048;
-					try {
-						result = this.tryParse(parse, state);
-					} finally {
-						this.optionFlags &= -2049;
-					}
-				}
-				if (result.thrown) {
-					if (!this.tsArrowReturnTypeAt.has(startPos)) throw result.error;
-				} else {
-					var _node$extra2;
-					if (result.error) this.state = result.failState;
-					const node = result.node;
-					if (node.type !== "ArrowFunctionExpression" || !node.returnType || (_node$extra2 = node.extra) != null && _node$extra2.parenthesized) return node;
-					const { start } = node.returnType;
-					const hasInvalidParams = result.error != null && this.state.errors.slice(state.errors.length).some((error) => tsIsInvalidArrowParamsError(error, start));
-					const isUnambiguous = node.typeParameters ? this.hasPlugin("jsx") : tsHasUnambiguousArrowParams(node.params);
-					if (!hasInvalidParams && (allowsReturnType || this.match(14)) || isUnambiguous && !(hasInvalidParams && node.async)) {
-						if (result.error && !(this.optionFlags & 2048)) throw result.error;
-						return node;
-					}
-				}
-				this.noArrowAt.add(startPos);
-				this.state = state;
-				this.state.tokensLength = tokensLength;
-			}
-			return this.tsParseMaybeAssign(refExpressionErrors, afterLeftParse);
-		}
-		tsParseMaybeAssign(refExpressionErrors, afterLeftParse) {
 			var _jsx, _jsx2, _typeCast, _jsx3, _typeCast2;
 			let state;
 			let jsx;
@@ -14981,34 +14838,13 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 			let typeParameters;
 			const arrow = this.tryParse((abort) => {
 				var _expr$extra, _typeParameters;
-				const startPos = this.state.start;
-				if (this.noArrowAt.has(startPos)) abort();
-				const allowsReturnType = !this.match(47) || this.state.tsArrowReturnTypeAllowed;
-				const isRestricted = this.tsIsArrowReturnTypeRestrictedAt(startPos);
 				typeParameters = this.tsParseTypeParameters(this.tsParseConstModifier);
-				let expr;
-				if (isRestricted) {
-					const paramsStartPos = this.state.start;
-					this.tsArrowReturnTypeAt.delete(paramsStartPos);
-					try {
-						expr = this.tsParseWithRestrictedArrowReturnType(() => super.parseMaybeAssign(refExpressionErrors, afterLeftParse), allowsReturnType, true);
-					} finally {
-						const returnTypeStart = this.tsArrowReturnTypeAt.get(paramsStartPos);
-						if (returnTypeStart !== void 0) this.tsArrowReturnTypeAt.set(startPos, returnTypeStart);
-					}
-				} else expr = super.parseMaybeAssign(refExpressionErrors, afterLeftParse);
+				const expr = super.parseMaybeAssign(refExpressionErrors, afterLeftParse);
 				if (expr.type !== "ArrowFunctionExpression" || (_expr$extra = expr.extra) != null && _expr$extra.parenthesized) abort();
 				if (((_typeParameters = typeParameters) == null ? void 0 : _typeParameters.params.length) !== 0) this.resetStartLocationFromNode(expr, typeParameters);
 				expr.typeParameters = typeParameters;
 				return expr;
 			}, state);
-			if (jsx && arrow.node && arrow.error && !(this.optionFlags & 2048)) throw arrow.error;
-			if (arrow.error && this.tsShouldKeepArrowErrorAt(arrow.error, state.start)) {
-				if (!arrow.node) throw arrow.error;
-				this.state = arrow.failState;
-				if (typeParameters) this.reportReservedArrowTypeParam(typeParameters);
-				return arrow.node;
-			}
 			if (!arrow.error && !arrow.aborted) {
 				if (typeParameters) this.reportReservedArrowTypeParam(typeParameters);
 				return arrow.node;
@@ -15034,8 +14870,8 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 			throw ((_jsx3 = jsx) == null ? void 0 : _jsx3.error) || arrow.error || ((_typeCast2 = typeCast) == null ? void 0 : _typeCast2.error);
 		}
 		reportReservedArrowTypeParam(node) {
-			var _node$extra3;
-			if (node.params.length === 1 && !node.params[0].constraint && !((_node$extra3 = node.extra) != null && _node$extra3.trailingComma) && this.getPluginOption("typescript", "disallowAmbiguousJSXLike")) this.raise(TSErrors.ReservedArrowTypeParam, node);
+			var _node$extra2;
+			if (node.params.length === 1 && !node.params[0].constraint && !((_node$extra2 = node.extra) != null && _node$extra2.trailingComma) && this.getPluginOption("typescript", "disallowAmbiguousJSXLike")) this.raise(TSErrors.ReservedArrowTypeParam, node);
 		}
 		parseMaybeUnary(refExpressionErrors, sawUnary) {
 			if (!this.hasPlugin("jsx") && this.match(47)) return this.tsParseTypeAssertion();
@@ -15043,9 +14879,6 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		parseArrow(node) {
 			if (this.match(14)) {
-				const startPos = this.offsetToSourcePos(node.start);
-				if (this.noArrowAt.has(startPos)) return;
-				const returnTypeStart = this.sourceToOffsetPos(this.state.start);
 				const result = this.tryParse((abort) => {
 					const returnType = this.tsParseTypeOrTypePredicateAnnotation(14);
 					if (this.canInsertSemicolon() || !this.match(19)) abort();
@@ -15055,7 +14888,6 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 				if (!result.thrown) {
 					if (result.error) this.state = result.failState;
 					node.returnType = result.node;
-					if (this.tsIsArrowReturnTypeRestrictedAt(startPos)) this.tsArrowReturnTypeAt.set(startPos, returnTypeStart);
 				}
 			}
 			return super.parseArrow(node);
@@ -15188,40 +15020,19 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 			if (this.match(14)) return params.every((expr) => this.isAssignable(expr, true));
 			return super.shouldParseArrow(params);
 		}
-		parseAsyncArrowHead(startLoc) {
-			if (!this.match(14)) return super.parseAsyncArrowHead(startLoc);
-			const returnTypeStart = this.sourceToOffsetPos(this.state.start);
-			const result = this.tryParse((abort) => {
-				const returnType = this.tsParseTypeAnnotation();
-				if (!this.match(19)) abort();
-				return returnType;
-			});
-			if (result.aborted || result.thrown) return void 0;
-			if (result.error) this.state = result.failState;
-			const startPos = this.offsetToSourcePos(startLoc.index);
-			if (this.tsIsArrowReturnTypeRestrictedAt(startPos)) this.tsArrowReturnTypeAt.set(startPos, returnTypeStart);
-			const node = this.startNodeAt(startLoc);
-			node.returnType = result.node;
-			return node;
-		}
-		atPossibleAsyncArrow(base) {
-			return super.atPossibleAsyncArrow(base) && !this.noArrowAt.has(this.offsetToSourcePos(base.start));
-		}
-		parseMaybeConditional(refExpressionErrors) {
-			if (!this.tsIsArrowReturnTypeRestrictedAt(this.state.start)) return super.parseMaybeConditional(refExpressionErrors);
-			const allowsReturnType = this.state.tsArrowReturnTypeAllowed;
-			const expr = super.parseMaybeConditional(refExpressionErrors);
-			if (tokenIsAssignment(this.state.type)) this.tsRestrictArrowReturnTypeAt(this.nextTokenStart(), allowsReturnType);
-			return expr;
-		}
-		parseArrowExpression(node, params, isAsync, trailingCommaLoc) {
-			const startPos = this.offsetToSourcePos(node.start);
-			if (this.tsIsArrowReturnTypeRestrictedAt(startPos)) {
-				const genericParams = this.state.tsGenericArrowParams;
-				const parse = () => super.parseArrowExpression(node, params, isAsync, trailingCommaLoc);
-				return this.tsParseWithRestrictedArrowReturnType(genericParams && node.returnType ? () => this.tsParseWithDeferredArrowErrors(parse) : parse, this.state.tsArrowReturnTypeAllowed || !genericParams && tsHasUnambiguousArrowParams(params));
+		shouldParseAsyncArrow() {
+			if (this.match(14)) {
+				if (this.state.inConditionalConsequent) return false;
+				return true;
 			}
-			return super.parseArrowExpression(node, params, isAsync, trailingCommaLoc);
+			return super.shouldParseAsyncArrow();
+		}
+		parseParenAndDistinguishExpression(canBeArrow) {
+			const oldInConditionalConsequent = this.state.inConditionalConsequent;
+			this.state.inConditionalConsequent = false;
+			const result = super.parseParenAndDistinguishExpression(canBeArrow);
+			this.state.inConditionalConsequent = oldInConditionalConsequent;
+			return result;
 		}
 		canHaveLeadingDecorator() {
 			return super.canHaveLeadingDecorator() || this.isAbstractClass();
@@ -15332,7 +15143,7 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 				const firstAs = this.parseIdentifier();
 				if (this.isContextual(94)) {
 					const secondAs = this.parseIdentifier();
-					if (isImport ? tokenIsKeywordOrIdentifier(this.state.type) : this.tsIsStartOfModuleExportName()) {
+					if (tokenIsKeywordOrIdentifier(this.state.type)) {
 						hasTypeSpecifier = true;
 						leftOfAs = firstAs;
 						rightOfAs = isImport ? this.parseIdentifier() : this.parseModuleExportName();
@@ -15341,16 +15152,16 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 						rightOfAs = secondAs;
 						canParseAsKeyword = false;
 					}
-				} else if (isImport ? tokenIsKeywordOrIdentifier(this.state.type) : this.tsIsStartOfModuleExportName()) {
+				} else if (tokenIsKeywordOrIdentifier(this.state.type)) {
 					canParseAsKeyword = false;
 					rightOfAs = isImport ? this.parseIdentifier() : this.parseModuleExportName();
 				} else {
 					hasTypeSpecifier = true;
 					leftOfAs = firstAs;
 				}
-			} else if (this.tsIsStartOfModuleExportName()) {
+			} else if (tokenIsKeywordOrIdentifier(this.state.type)) {
 				hasTypeSpecifier = true;
-				if (isImport && !this.match(135)) {
+				if (isImport) {
 					leftOfAs = this.parseIdentifier(true);
 					if (!this.isContextual(94)) this.checkReservedWord(leftOfAs.name, leftOfAs.loc.start, true, true);
 				} else leftOfAs = this.parseModuleExportName();
@@ -15361,14 +15172,8 @@ var import_lib = (/* @__PURE__ */ __commonJSMin(((exports) => {
 			const kindKey = isImport ? "importKind" : "exportKind";
 			node[kindKey] = hasTypeSpecifier ? "type" : "value";
 			if (canParseAsKeyword && this.eatContextual(94)) node[rightOfAsKey] = isImport ? this.parseIdentifier() : this.parseModuleExportName();
-			if (!node[rightOfAsKey]) {
-				if (isImport && node[leftOfAsKey].type !== "Identifier") throw this.raise(Errors.ImportBindingIsString, node, { importName: node[leftOfAsKey].value });
-				node[rightOfAsKey] = node[leftOfAsKey].type !== "Identifier" ? this.cloneStringLiteral(node[leftOfAsKey]) : this.cloneIdentifier(node[leftOfAsKey]);
-			}
+			if (!node[rightOfAsKey]) node[rightOfAsKey] = this.cloneIdentifier(node[leftOfAsKey]);
 			if (isImport) this.checkIdentifier(node[rightOfAsKey], hasTypeSpecifier ? 4098 : 4096);
-		}
-		tsIsStartOfModuleExportName() {
-			return tokenIsKeywordOrIdentifier(this.state.type) || this.match(135);
 		}
 		fillOptionalPropertiesForTSESLint(node) {
 			switch (node.type) {
@@ -16045,8 +15850,7 @@ var SyncWalker = class extends WalkerBase {
 function walk(ast, { enter, leave }) {
 	return new SyncWalker(enter, leave).visit(ast, null);
 }
-//#endregion
-//#region packages/compiler-core/src/babelUtils.ts
+// packages/compiler-core/src/babelUtils.ts
 /**
 * Return value indicates whether the AST walked can be a constant
 */
@@ -16298,8 +16102,7 @@ function isConstantNode(node, bindings) {
 	}
 	return false;
 }
-//#endregion
-//#region packages/compiler-core/src/utils.ts
+// packages/compiler-core/src/utils.ts
 const isStaticExp = (p) => p.type === 4 && p.isStatic;
 function isCoreComponent(tag) {
 	switch (tag) {
@@ -16323,7 +16126,7 @@ const isUnparsedIdentifier = (exp) => {
 	const content = getExpSource(exp);
 	return asciiIdentifierRE.test(content) && !isReservedWord(content);
 };
-const isMemberExpressionNode = (exp, context) => {
+const isMemberExpression$1 = (0, (exp, context) => {
 	if (isUnparsedIdentifier(exp)) return true;
 	try {
 		let ret = exp.ast || (0, import_lib.parseExpression)(getExpSource(exp), { plugins: context.expressionPlugins ? [...context.expressionPlugins, "typescript"] : ["typescript"] });
@@ -16332,9 +16135,8 @@ const isMemberExpressionNode = (exp, context) => {
 	} catch (e) {
 		return false;
 	}
-};
-const isMemberExpression$1 = isMemberExpressionNode;
-const isFnExpressionNode = (exp, context) => {
+});
+const isFnExpression = (0, (exp, context) => {
 	if (isUnparsedIdentifier(exp)) return false;
 	try {
 		let ret = exp.ast || (0, import_lib.parseExpression)(getExpSource(exp), { plugins: context.expressionPlugins ? [...context.expressionPlugins, "typescript"] : ["typescript"] });
@@ -16347,8 +16149,7 @@ const isFnExpressionNode = (exp, context) => {
 	} catch (e) {
 		return false;
 	}
-};
-const isFnExpression = isFnExpressionNode;
+});
 function advancePositionWithClone(pos, source, numberOfCharacters = source.length) {
 	return advancePositionWithMutation({
 		offset: pos.offset,
@@ -16415,8 +16216,7 @@ function isWhitespaceText(node) {
 function isCommentOrWhitespace(node) {
 	return node.type === 3 || isWhitespaceText(node);
 }
-//#endregion
-//#region packages/compiler-core/src/parser.ts
+// packages/compiler-core/src/parser.ts
 const defaultParserOptions = {
 	parseMode: "base",
 	ns: 0,
@@ -16898,6 +16698,9 @@ function reset() {
 	currentAttrValue = "";
 	currentAttrStartIndex = -1;
 	currentAttrEndIndex = -1;
+	inPre = 0;
+	inVPre = false;
+	currentVPreBoundary = null;
 	stack.length = 0;
 }
 function baseParse(input, options) {
@@ -16923,14 +16726,12 @@ function baseParse(input, options) {
 	currentRoot = null;
 	return root;
 }
-//#endregion
-//#region packages/compiler-core/src/transform.ts
+// packages/compiler-core/src/transform.ts
 function getSelfName(filename) {
 	const nameMatch = filename.replace(/\?.*$/, "").match(/([^/\\]+)\.\w+$/);
 	return nameMatch ? capitalize(camelize(nameMatch[1])) : null;
 }
-//#endregion
-//#region node_modules/.pnpm/source-map-js@1.2.4/node_modules/source-map-js/lib/base64.js
+// node_modules/.pnpm/source-map-js@1.3.0/node_modules/source-map-js/lib/base64.js
 var require_base64 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var intToCharMap = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".split("");
 	/**
@@ -16963,8 +16764,7 @@ var require_base64 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return -1;
 	};
 }));
-//#endregion
-//#region node_modules/.pnpm/source-map-js@1.2.4/node_modules/source-map-js/lib/base64-vlq.js
+// node_modules/.pnpm/source-map-js@1.3.0/node_modules/source-map-js/lib/base64-vlq.js
 var require_base64_vlq = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var base64 = require_base64();
 	var VLQ_BASE_SHIFT = 5;
@@ -16976,19 +16776,26 @@ var require_base64_vlq = /* @__PURE__ */ __commonJSMin(((exports) => {
 	* placed in the least significant bit.  For example, as decimals:
 	*   1 becomes 2 (10 binary), -1 becomes 3 (11 binary)
 	*   2 becomes 4 (100 binary), -2 becomes 5 (101 binary)
+	*
+	* From 2^30 on, `<< 1` overflows into bit 31, but the low 32 bits are right,
+	* and `encode` reads them as unsigned with `>>>=`.
 	*/
 	function toVLQSigned(aValue) {
-		return aValue < 0 ? (-aValue << 1) + 1 : (aValue << 1) + 0;
+		return aValue < 0 ? (-aValue << 1) + 1 : aValue << 1;
 	}
 	/**
 	* Converts to a two-complement value from a value where the sign bit is
 	* placed in the least significant bit.  For example, as decimals:
 	*   2 (10 binary) becomes 1, 3 (11 binary) becomes -1
 	*   4 (100 binary) becomes 2, 5 (101 binary) becomes -2
+	*
+	* For magnitudes from 2^30 on, aValue has bit 31 set, which makes it negative
+	* as a 32-bit integer. `>>>` reads it as unsigned before removing the sign
+	* bit.
 	*/
 	function fromVLQSigned(aValue) {
 		var isNegative = (aValue & 1) === 1;
-		var shifted = aValue >> 1;
+		var shifted = aValue >>> 1;
 		return isNegative ? -shifted : shifted;
 	}
 	/**
@@ -17028,8 +16835,7 @@ var require_base64_vlq = /* @__PURE__ */ __commonJSMin(((exports) => {
 		aOutParam.rest = aIndex;
 	};
 }));
-//#endregion
-//#region node_modules/.pnpm/source-map-js@1.2.4/node_modules/source-map-js/lib/util.js
+// node_modules/.pnpm/source-map-js@1.3.0/node_modules/source-map-js/lib/util.js
 var require_util = /* @__PURE__ */ __commonJSMin(((exports) => {
 	/**
 	* This is a helper function for getting values from parameter/options
@@ -17375,8 +17181,7 @@ var require_util = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}
 	exports.computeSourceURL = computeSourceURL;
 }));
-//#endregion
-//#region node_modules/.pnpm/source-map-js@1.2.4/node_modules/source-map-js/lib/array-set.js
+// node_modules/.pnpm/source-map-js@1.3.0/node_modules/source-map-js/lib/array-set.js
 var require_array_set = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var util = require_util();
 	var has = Object.prototype.hasOwnProperty;
@@ -17469,8 +17274,7 @@ var require_array_set = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.ArraySet = ArraySet;
 }));
-//#endregion
-//#region node_modules/.pnpm/source-map-js@1.2.4/node_modules/source-map-js/lib/mapping-list.js
+// node_modules/.pnpm/source-map-js@1.3.0/node_modules/source-map-js/lib/mapping-list.js
 var require_mapping_list = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var util = require_util();
 	/**
@@ -17538,8 +17342,7 @@ var require_mapping_list = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.MappingList = MappingList;
 }));
-//#endregion
-//#region node_modules/.pnpm/source-map-js@1.2.4/node_modules/source-map-js/lib/source-map-generator.js
+// node_modules/.pnpm/source-map-js@1.3.0/node_modules/source-map-js/lib/source-map-generator.js
 var require_source_map_generator = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var base64VLQ = require_base64_vlq();
 	var util = require_util();
@@ -17563,6 +17366,8 @@ var require_source_map_generator = /* @__PURE__ */ __commonJSMin(((exports) => {
 		this._names = new ArraySet();
 		this._mappings = new MappingList();
 		this._sourcesContents = null;
+		this._ignoredSources = null;
+		this._fromSourceMapContents = null;
 	}
 	SourceMapGenerator.prototype._version = 3;
 	/**
@@ -17592,13 +17397,24 @@ var require_source_map_generator = /* @__PURE__ */ __commonJSMin(((exports) => {
 			}
 			generator.addMapping(newMapping);
 		});
-		aSourceMapConsumer.sources.forEach(function(sourceFile) {
-			var sourceRelative = sourceFile;
-			if (sourceRoot !== null) sourceRelative = util.relative(sourceRoot, sourceFile);
-			if (!generator._sources.has(sourceRelative)) generator._sources.add(sourceRelative);
-			var content = aSourceMapConsumer.sourceContentFor(sourceFile);
-			if (content != null) generator.setSourceContent(sourceFile, content);
+		var isIgnored = [];
+		(aSourceMapConsumer.ignoreList || []).forEach(function(index) {
+			isIgnored[index] = true;
 		});
+		var contents = Object.create(null);
+		aSourceMapConsumer.sources.forEach(function(sourceFile, index) {
+			var sourceRelative = sourceFile;
+			if (sourceRoot != null) sourceRelative = util.relative(sourceRoot, sourceFile);
+			if (!generator._sources.has(sourceRelative)) generator._sources.add(sourceRelative);
+			var content = aSourceMapConsumer.sourceContentFor(sourceFile, true);
+			if (content != null) generator.setSourceContent(sourceFile, content);
+			if (isIgnored[index]) generator._setIgnored(sourceRelative);
+			if (sourceRoot != null) {
+				var key = util.toSetString(sourceRelative);
+				if (content != null || !Object.prototype.hasOwnProperty.call(contents, key)) contents[key] = content == null ? null : content;
+			}
+		});
+		if (sourceRoot != null) generator._fromSourceMapContents = contents;
 		return generator;
 	};
 	/**
@@ -17640,6 +17456,7 @@ var require_source_map_generator = /* @__PURE__ */ __commonJSMin(((exports) => {
 	* Set the source content for a source file.
 	*/
 	SourceMapGenerator.prototype.setSourceContent = function SourceMapGenerator_setSourceContent(aSourceFile, aSourceContent) {
+		this._fromSourceMapContents = null;
 		var source = aSourceFile;
 		if (this._sourceRoot != null) source = util.relative(this._sourceRoot, source);
 		if (aSourceContent != null) {
@@ -17649,6 +17466,16 @@ var require_source_map_generator = /* @__PURE__ */ __commonJSMin(((exports) => {
 			delete this._sourcesContents[util.toSetString(source)];
 			if (Object.keys(this._sourcesContents).length === 0) this._sourcesContents = null;
 		}
+	};
+	/**
+	* Mark a source as third-party code, for the `ignoreList` field. aSource is
+	* the name as the generator stores it in `sources`, already relative to the
+	* sourceRoot. Applying the sourceRoot again could turn it into another
+	* source's name.
+	*/
+	SourceMapGenerator.prototype._setIgnored = function SourceMapGenerator_setIgnored(aSource) {
+		if (!this._ignoredSources) this._ignoredSources = Object.create(null);
+		this._ignoredSources[util.toSetString(aSource)] = true;
 	};
 	/**
 	* Applies the mappings of a sub-source-map for a specific source file to the
@@ -17667,6 +17494,7 @@ var require_source_map_generator = /* @__PURE__ */ __commonJSMin(((exports) => {
 	*        relative to the SourceMapGenerator.
 	*/
 	SourceMapGenerator.prototype.applySourceMap = function SourceMapGenerator_applySourceMap(aSourceMapConsumer, aSourceFile, aSourceMapPath) {
+		this._fromSourceMapContents = null;
 		var sourceFile = aSourceFile;
 		if (aSourceFile == null) {
 			if (aSourceMapConsumer.file == null) throw new Error("SourceMapGenerator.prototype.applySourceMap requires either an explicit source file, or the source map's \"file\" property. Both were omitted.");
@@ -17699,7 +17527,7 @@ var require_source_map_generator = /* @__PURE__ */ __commonJSMin(((exports) => {
 		this._sources = newSources;
 		this._names = newNames;
 		aSourceMapConsumer.sources.forEach(function(sourceFile) {
-			var content = aSourceMapConsumer.sourceContentFor(sourceFile);
+			var content = aSourceMapConsumer.sourceContentFor(sourceFile, true);
 			if (content != null) {
 				if (aSourceMapPath != null) sourceFile = util.join(aSourceMapPath, sourceFile);
 				if (sourceRoot != null) sourceFile = util.relative(sourceRoot, sourceFile);
@@ -17793,10 +17621,25 @@ var require_source_map_generator = /* @__PURE__ */ __commonJSMin(((exports) => {
 	SourceMapGenerator.prototype._generateSourcesContent = function SourceMapGenerator_generateSourcesContent(aSources, aSourceRoot) {
 		return aSources.map(function(source) {
 			if (!this._sourcesContents) return null;
+			var exact = this._fromSourceMapContents;
+			if (exact) {
+				var exactKey = util.toSetString(source);
+				if (Object.prototype.hasOwnProperty.call(exact, exactKey)) return exact[exactKey];
+			}
 			if (aSourceRoot != null) source = util.relative(aSourceRoot, source);
 			var key = util.toSetString(source);
 			return Object.prototype.hasOwnProperty.call(this._sourcesContents, key) ? this._sourcesContents[key] : null;
 		}, this);
+	};
+	/**
+	* The indices of the ignored sources in aSources, the generator's `sources`,
+	* for the `ignoreList` field.
+	*/
+	SourceMapGenerator.prototype._generateIgnoreList = function SourceMapGenerator_generateIgnoreList(aSources) {
+		var ignoreList = [];
+		if (!this._ignoredSources) return ignoreList;
+		for (var i = 0; i < aSources.length; i++) if (util.toSetString(aSources[i]) in this._ignoredSources) ignoreList.push(i);
+		return ignoreList;
 	};
 	/**
 	* Externalize the source map.
@@ -17811,6 +17654,10 @@ var require_source_map_generator = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (this._file != null) map.file = this._file;
 		if (this._sourceRoot != null) map.sourceRoot = this._sourceRoot;
 		if (this._sourcesContents) map.sourcesContent = this._generateSourcesContent(map.sources, map.sourceRoot);
+		if (this._ignoredSources) {
+			var ignoreList = this._generateIgnoreList(map.sources);
+			if (ignoreList.length > 0) map.ignoreList = ignoreList;
+		}
 		return map;
 	};
 	/**
@@ -17821,8 +17668,7 @@ var require_source_map_generator = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.SourceMapGenerator = SourceMapGenerator;
 }));
-//#endregion
-//#region node_modules/.pnpm/source-map-js@1.2.4/node_modules/source-map-js/lib/binary-search.js
+// node_modules/.pnpm/source-map-js@1.3.0/node_modules/source-map-js/lib/binary-search.js
 var require_binary_search = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.GREATEST_LOWER_BOUND = 1;
 	exports.LEAST_UPPER_BOUND = 2;
@@ -17882,8 +17728,7 @@ var require_binary_search = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return index;
 	};
 }));
-//#endregion
-//#region node_modules/.pnpm/source-map-js@1.2.4/node_modules/source-map-js/lib/quick-sort.js
+// node_modules/.pnpm/source-map-js@1.3.0/node_modules/source-map-js/lib/quick-sort.js
 var require_quick_sort = /* @__PURE__ */ __commonJSMin(((exports) => {
 	/**
 	* Swap the elements indexed by `x` and `y` in the array `ary`.
@@ -18014,8 +17859,7 @@ var require_quick_sort = /* @__PURE__ */ __commonJSMin(((exports) => {
 		doQuickSort(ary, comparator, start, ary.length - 1);
 	};
 }));
-//#endregion
-//#region node_modules/.pnpm/source-map-js@1.2.4/node_modules/source-map-js/lib/source-map-consumer.js
+// node_modules/.pnpm/source-map-js@1.3.0/node_modules/source-map-js/lib/source-map-consumer.js
 var require_source_map_consumer = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var util = require_util();
 	var binarySearch = require_binary_search();
@@ -18193,6 +18037,9 @@ var require_source_map_consumer = /* @__PURE__ */ __commonJSMin(((exports) => {
 	*   - sourcesContent: Optional. An array of contents of the original source files.
 	*   - mappings: A string of base64 VLQs which contain the actual mappings.
 	*   - file: Optional. The generated file this source map is associated with.
+	*   - ignoreList: Optional. Indices of the sources that are third-party code,
+	*       which debuggers can skip. If it's missing, the deprecated
+	*       x_google_ignoreList is read instead.
 	*
 	* Here is an example source map, taken from the source map spec[0]:
 	*
@@ -18232,10 +18079,11 @@ var require_source_map_consumer = /* @__PURE__ */ __commonJSMin(((exports) => {
 			return util.computeSourceURL(sourceRoot, s, aSourceMapURL);
 		});
 		this.sourceRoot = sourceRoot;
-		this.sourcesContent = sourcesContent;
+		this.sourcesContent = readSourcesContent(sourcesContent);
 		this._mappings = mappings;
 		this._sourceMapURL = aSourceMapURL;
 		this.file = file;
+		this.ignoreList = readIgnoreList(sourceMap, sources.length);
 	}
 	BasicSourceMapConsumer.prototype = Object.create(SourceMapConsumer.prototype);
 	BasicSourceMapConsumer.prototype.consumer = SourceMapConsumer;
@@ -18247,8 +18095,8 @@ var require_source_map_consumer = /* @__PURE__ */ __commonJSMin(((exports) => {
 		var relativeSource = aSource;
 		if (this.sourceRoot != null) relativeSource = util.relative(this.sourceRoot, relativeSource);
 		if (this._sources.has(relativeSource)) return this._sources.indexOf(relativeSource);
-		var i;
-		for (i = 0; i < this._absoluteSources.length; ++i) if (this._absoluteSources[i] == aSource) return i;
+		var i = 0;
+		for (; i < this._absoluteSources.length; ++i) if (this._absoluteSources[i] == aSource) return i;
 		return -1;
 	};
 	/**
@@ -18265,8 +18113,9 @@ var require_source_map_consumer = /* @__PURE__ */ __commonJSMin(((exports) => {
 		var names = smc._names = ArraySet.fromArray(aSourceMap._names.toArray(), true);
 		var sources = smc._sources = ArraySet.fromArray(aSourceMap._sources.toArray(), true);
 		smc.sourceRoot = aSourceMap._sourceRoot;
-		smc.sourcesContent = aSourceMap._generateSourcesContent(smc._sources.toArray(), smc.sourceRoot);
+		smc.sourcesContent = readSourcesContent(aSourceMap._generateSourcesContent(smc._sources.toArray(), smc.sourceRoot));
 		smc.file = aSourceMap._file;
+		smc.ignoreList = typeof aSourceMap._generateIgnoreList === "function" ? aSourceMap._generateIgnoreList(smc._sources.toArray()) : [];
 		smc._sourceMapURL = aSourceMapURL;
 		smc._absoluteSources = smc._sources.toArray().map(function(s) {
 			return util.computeSourceURL(smc.sourceRoot, s, aSourceMapURL);
@@ -18301,6 +18150,48 @@ var require_source_map_consumer = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(BasicSourceMapConsumer.prototype, "sources", { get: function() {
 		return this._absoluteSources.slice();
 	} });
+	/**
+	* `sourcesContent` with each entry that isn't a string or null read as null,
+	* as ECMA-426 does:
+	* https://tc39.es/ecma426/#sec-GetOptionalListOfOptionalStrings
+	* Copies the array only when it has such an entry, so that the consumer of a
+	* valid map keeps the caller's array. Leaves undefined entries as they are.
+	* Calls none of the array's methods: the caller may pass any array.
+	*/
+	function readSourcesContent(aSourcesContent) {
+		if (!Array.isArray(aSourcesContent)) return aSourcesContent;
+		var copy = null;
+		for (var i = 0; i < aSourcesContent.length; i++) {
+			var content = aSourcesContent[i];
+			if (content != null && typeof content !== "string") {
+				if (copy === null) {
+					copy = new Array(aSourcesContent.length);
+					for (var j = 0; j < aSourcesContent.length; j++) if (j in aSourcesContent) copy[j] = aSourcesContent[j];
+				}
+				copy[i] = null;
+			}
+		}
+		return copy === null ? aSourcesContent : copy;
+	}
+	/**
+	* Reads `ignoreList`, or `x_google_ignoreList` when there's no `ignoreList`,
+	* as sorted indices into `sources`. Entries that aren't the index of a source
+	* are left out, and so is a list that isn't an array: the spec makes them
+	* optional errors (https://tc39.es/ecma426/#sec-DecodeSourceMapSources).
+	*/
+	function readIgnoreList(aSourceMap, aSourceCount) {
+		var list = aSourceMap.ignoreList;
+		if (list == null) list = aSourceMap.x_google_ignoreList;
+		if (!Array.isArray(list)) return [];
+		var indices = list.filter(function(index) {
+			return isValidOffset(index) && index < aSourceCount;
+		}).sort(function(a, b) {
+			return a - b;
+		});
+		return indices.filter(function(index, i) {
+			return i === 0 || index !== indices[i - 1];
+		});
+	}
 	/**
 	* Provide the JIT with a nice shape / hidden class.
 	*/
@@ -18382,11 +18273,17 @@ var require_source_map_consumer = /* @__PURE__ */ __commonJSMin(((exports) => {
 				mapping.originalLine += 1;
 				mapping.originalColumn = previousOriginalColumn + segment[3];
 				previousOriginalColumn = mapping.originalColumn;
+				if (previousOriginalLine < 0 || previousOriginalColumn < 0) {
+					mapping.source = null;
+					mapping.originalLine = null;
+					mapping.originalColumn = null;
+				}
 				if (segment.length > 4) {
 					mapping.name = previousName + segment[4];
 					previousName += segment[4];
 				}
 			}
+			if (mapping.generatedColumn < 0) continue;
 			generatedMappings.push(mapping);
 			if (typeof mapping.originalLine === "number") {
 				let currentSource = mapping.source;
@@ -18429,7 +18326,7 @@ var require_source_map_consumer = /* @__PURE__ */ __commonJSMin(((exports) => {
 					continue;
 				}
 			}
-			mapping.lastGeneratedColumn = Infinity;
+			mapping.lastGeneratedColumn = 1e400;
 		}
 	};
 	/**
@@ -18504,18 +18401,32 @@ var require_source_map_consumer = /* @__PURE__ */ __commonJSMin(((exports) => {
 	*/
 	BasicSourceMapConsumer.prototype.sourceContentFor = function SourceMapConsumer_sourceContentFor(aSource, nullOnMissing) {
 		if (!this.sourcesContent) return null;
-		var index = this._findSourceIndex(aSource);
+		var index = this._sourceContentIndex(aSource);
 		if (index >= 0) return this.sourcesContent[index];
+		if (nullOnMissing) return null;
+		else {
+			var relativeSource = aSource;
+			if (this.sourceRoot != null) relativeSource = util.relative(this.sourceRoot, relativeSource);
+			throw new Error("\"" + relativeSource + "\" is not in the SourceMap.");
+		}
+	};
+	/**
+	* The index in `sources` of the source that sourceContentFor() returns the
+	* content of for aSource, or -1. Besides the names _findSourceIndex()
+	* accepts, it accepts two more when the sourceRoot is a URL; see below.
+	*/
+	BasicSourceMapConsumer.prototype._sourceContentIndex = function(aSource) {
+		var index = this._findSourceIndex(aSource);
+		if (index >= 0) return index;
 		var relativeSource = aSource;
 		if (this.sourceRoot != null) relativeSource = util.relative(this.sourceRoot, relativeSource);
 		var url;
 		if (this.sourceRoot != null && (url = util.urlParse(this.sourceRoot))) {
 			var fileUriAbsPath = relativeSource.replace(/^file:\/\//, "");
-			if (url.scheme == "file" && this._sources.has(fileUriAbsPath)) return this.sourcesContent[this._sources.indexOf(fileUriAbsPath)];
-			if ((!url.path || url.path == "/") && this._sources.has("/" + relativeSource)) return this.sourcesContent[this._sources.indexOf("/" + relativeSource)];
+			if (url.scheme == "file" && this._sources.has(fileUriAbsPath)) return this._sources.indexOf(fileUriAbsPath);
+			if ((!url.path || url.path == "/") && this._sources.has("/" + relativeSource)) return this._sources.indexOf("/" + relativeSource);
 		}
-		if (nullOnMissing) return null;
-		else throw new Error("\"" + relativeSource + "\" is not in the SourceMap.");
+		return -1;
 	};
 	/**
 	* Returns the generated line and column information for the original source,
@@ -18590,9 +18501,10 @@ var require_source_map_consumer = /* @__PURE__ */ __commonJSMin(((exports) => {
 	*   - map: A source map definition. This source map could also be indexed,
 	*       but doesn't have to be.
 	*
-	* Instead of the "map" field, it's also possible to have a "url" field
-	* specifying a URL to retrieve a source map from, but that's currently
-	* unsupported.
+	* Older drafts of the spec allowed a "url" field, specifying a URL to retrieve
+	* a source map from, instead of the "map" field. Loading section maps from
+	* URLs is unsupported, so a section with a "url" and no "map" throws. A
+	* section's "map" is used even if it also has a "url".
 	*
 	* Here's an example source map, taken from the source map spec[0], but
 	* modified to omit a section which uses the "url" field.
@@ -18623,6 +18535,7 @@ var require_source_map_consumer = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (typeof aSourceMap === "string") sourceMap = util.parseSourceMapInput(aSourceMap);
 		var version = util.getArg(sourceMap, "version");
 		var sections = util.getArg(sourceMap, "sections");
+		var file = util.getArg(sourceMap, "file", void 0);
 		if (version != this._version) throw new Error("Unsupported version: " + version);
 		this._sources = new ArraySet();
 		this._names = new ArraySet();
@@ -18631,8 +18544,10 @@ var require_source_map_consumer = /* @__PURE__ */ __commonJSMin(((exports) => {
 			column: 0
 		};
 		var maxOffsetLine = 0;
+		var ignoreList = [];
+		var sourceCount = 0;
 		this._sections = sections.map(function(s) {
-			if (s.url) throw new Error("Support for url field in sections not implemented.");
+			if (s.url && s.map == null) throw new Error("Support for url field in sections not implemented.");
 			var offset = util.getArg(s, "offset");
 			var offsetLine = util.getArg(offset, "line");
 			var offsetColumn = util.getArg(offset, "column");
@@ -18644,6 +18559,8 @@ var require_source_map_consumer = /* @__PURE__ */ __commonJSMin(((exports) => {
 			var totalOffsetLine = offsetLine + (consumer._maxOffsetLine || 0);
 			if (totalOffsetLine > MAX_SECTION_OFFSET_LINE) throw new Error("Section offset line must not exceed " + MAX_SECTION_OFFSET_LINE + ", including offsets of nested sections.");
 			if (totalOffsetLine > maxOffsetLine) maxOffsetLine = totalOffsetLine;
+			for (var i = 0; i < consumer.ignoreList.length; i++) ignoreList.push(sourceCount + consumer.ignoreList[i]);
+			sourceCount += countSources(consumer);
 			return {
 				generatedOffset: {
 					generatedLine: offsetLine + 1,
@@ -18653,6 +18570,16 @@ var require_source_map_consumer = /* @__PURE__ */ __commonJSMin(((exports) => {
 			};
 		});
 		this._maxOffsetLine = maxOffsetLine;
+		this.ignoreList = ignoreList;
+		this._sourceCount = sourceCount;
+		if (file !== void 0) this.file = typeof file === "string" ? file : null;
+	}
+	/**
+	* The length of `aConsumer.sources`, without building that array: for a
+	* nested indexed map, that would copy every source at each level.
+	*/
+	function countSources(aConsumer) {
+		return aConsumer instanceof IndexedSourceMapConsumer ? aConsumer._sourceCount : aConsumer._absoluteSources.length;
 	}
 	/**
 	* Section offsets come from untrusted input and are used as line/column
@@ -18660,7 +18587,7 @@ var require_source_map_consumer = /* @__PURE__ */ __commonJSMin(((exports) => {
 	* strings, fractions, etc).
 	*/
 	function isValidOffset(aValue) {
-		return typeof aValue === "number" && aValue >= 0 && aValue <= 9007199254740991 && Math.floor(aValue) === aValue;
+		return typeof aValue === "number" && aValue >= 0 && aValue <= 0x1fffffffffffff && Math.floor(aValue) === aValue;
 	}
 	IndexedSourceMapConsumer.prototype = Object.create(SourceMapConsumer.prototype);
 	IndexedSourceMapConsumer.prototype.constructor = SourceMapConsumer;
@@ -18736,13 +18663,39 @@ var require_source_map_consumer = /* @__PURE__ */ __commonJSMin(((exports) => {
 	* available.
 	*/
 	IndexedSourceMapConsumer.prototype.sourceContentFor = function IndexedSourceMapConsumer_sourceContentFor(aSource, nullOnMissing) {
+		var error = null;
 		for (var i = 0; i < this._sections.length; i++) {
-			var content = this._sections[i].consumer.sourceContentFor(aSource, true);
+			var section = this._sections[i];
+			var content;
+			try {
+				content = section.consumer.sourceContentFor(aSource, true);
+			} catch (e) {
+				if (error === null) error = e;
+				continue;
+			}
 			if (content || content === "") return content;
 		}
-		if (nullOnMissing) return null;
-		else throw new Error("\"" + aSource + "\" is not in the SourceMap.");
+		if (error === null) {
+			if (nullOnMissing || hasSource(this, aSource)) return null;
+			throw new Error("\"" + aSource + "\" is not in the SourceMap.");
+		}
+		if (hasSource(this, aSource)) return null;
+		throw error;
 	};
+	/**
+	* Whether aSource is one of aConsumer's sources, under any name its
+	* sourceContentFor() accepts. Doesn't parse the mappings.
+	*/
+	function hasSource(aConsumer, aSource) {
+		if (aConsumer instanceof IndexedSourceMapConsumer) return aConsumer._sections.some(function(section) {
+			return hasSource(section.consumer, aSource);
+		});
+		try {
+			return aConsumer._sourceContentIndex(aSource) >= 0;
+		} catch (e) {
+			return false;
+		}
+	}
 	/**
 	* Returns the index of a source in this._sources, which holds the URLs of
 	* the sources that have mappings, or -1. Accepts any name a section
@@ -18773,14 +18726,17 @@ var require_source_map_consumer = /* @__PURE__ */ __commonJSMin(((exports) => {
 		for (var i = 0; i < this._sections.length; i++) {
 			var section = this._sections[i];
 			var sectionMappings = section.consumer._generatedMappings;
+			var sectionNameCount = section.consumer._names.toArray().length;
 			for (var j = 0; j < sectionMappings.length; j++) {
 				var mapping = sectionMappings[j];
-				var source = section.consumer._sources.at(mapping.source);
-				if (source !== null) source = util.computeSourceURL(section.consumer.sourceRoot, source, this._sourceMapURL);
-				this._sources.add(source);
-				source = this._sources.indexOf(source);
+				var source = null;
+				if (mapping.source !== null) {
+					source = util.computeSourceURL(section.consumer.sourceRoot, section.consumer._sources.at(mapping.source), this._sourceMapURL);
+					this._sources.add(source);
+					source = this._sources.indexOf(source);
+				}
 				var name = null;
-				if (mapping.name) {
+				if (mapping.name !== null && mapping.name >= 0 && mapping.name < sectionNameCount) {
 					name = section.consumer._names.at(mapping.name);
 					this._names.add(name);
 					name = this._names.indexOf(name);
@@ -18802,8 +18758,7 @@ var require_source_map_consumer = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.IndexedSourceMapConsumer = IndexedSourceMapConsumer;
 }));
-//#endregion
-//#region node_modules/.pnpm/source-map-js@1.2.4/node_modules/source-map-js/lib/source-node.js
+// node_modules/.pnpm/source-map-js@1.3.0/node_modules/source-map-js/lib/source-node.js
 var require_source_node = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var SourceMapGenerator = require_source_map_generator().SourceMapGenerator;
 	var util = require_util();
@@ -18889,7 +18844,7 @@ var require_source_node = /* @__PURE__ */ __commonJSMin(((exports) => {
 			node.add(remainingLines.splice(remainingLinesIndex).join(""));
 		}
 		aSourceMapConsumer.sources.forEach(function(sourceFile) {
-			var content = aSourceMapConsumer.sourceContentFor(sourceFile);
+			var content = aSourceMapConsumer.sourceContentFor(sourceFile, true);
 			if (content != null) {
 				if (aRelativePath != null) sourceFile = util.join(aRelativePath, sourceFile);
 				node.setSourceContent(sourceFile, content);
@@ -18899,7 +18854,7 @@ var require_source_node = /* @__PURE__ */ __commonJSMin(((exports) => {
 		function addMappingWithCode(mapping, code) {
 			if (mapping === null || mapping.source === void 0) node.add(code);
 			else {
-				var source = aRelativePath ? util.join(aRelativePath, mapping.source) : mapping.source;
+				var source = aRelativePath && mapping.source !== null ? util.join(aRelativePath, mapping.source) : mapping.source;
 				node.add(new SourceNode(mapping.originalLine, mapping.originalColumn, source, code, mapping.name));
 			}
 		}
@@ -19092,18 +19047,15 @@ var require_source_node = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.SourceNode = SourceNode;
 }));
-//#endregion
-//#region node_modules/.pnpm/source-map-js@1.2.4/node_modules/source-map-js/source-map.js
+// node_modules/.pnpm/source-map-js@1.3.0/node_modules/source-map-js/source-map.js
 var require_source_map = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.SourceMapGenerator = require_source_map_generator().SourceMapGenerator;
 	exports.SourceMapConsumer = require_source_map_consumer().SourceMapConsumer;
 	exports.SourceNode = require_source_node().SourceNode;
 }));
-//#endregion
-//#region packages/compiler-core/src/transforms/transformExpression.ts
+// packages/compiler-core/src/transforms/transformExpression.ts
 const isLiteralWhitelisted = /*@__PURE__*/ makeMap("true,false,null,this");
-//#endregion
-//#region packages/compiler-dom/src/runtimeHelpers.ts
+// packages/compiler-dom/src/runtimeHelpers.ts
 const V_MODEL_RADIO = Symbol(`vModelRadio`);
 const V_MODEL_CHECKBOX = Symbol(`vModelCheckbox`);
 const V_MODEL_TEXT = Symbol(`vModelText`);
@@ -19126,8 +19078,7 @@ registerRuntimeHelpers({
 	[TRANSITION]: `Transition`,
 	[TRANSITION_GROUP]: `TransitionGroup`
 });
-//#endregion
-//#region packages/compiler-dom/src/parserOptions.ts
+// packages/compiler-dom/src/parserOptions.ts
 const parserOptions = {
 	parseMode: "html",
 	isVoidTag,
@@ -19143,21 +19094,20 @@ const parserOptions = {
 		let ns = parent ? parent.ns : rootNamespace;
 		if (parent && ns === 2) {
 			if (parent.tag === "annotation-xml") {
-				if (isSVGTag(tag)) return 1;
+				if (isSVGTag(tag) && !isHTMLTag(tag)) return 1;
 				if (parent.props.some((a) => a.type === 6 && a.name === "encoding" && a.value != null && (a.value.content === "text/html" || a.value.content === "application/xhtml+xml"))) ns = 0;
 			} else if (/^m(?:[ions]|text)$/.test(parent.tag) && tag !== "mglyph" && tag !== "malignmark") ns = 0;
 		} else if (parent && ns === 1) {
 			if (parent.tag === "foreignObject" || parent.tag === "desc" || parent.tag === "title") ns = 0;
 		}
 		if (ns === 0) {
-			if (isSVGTag(tag)) return 1;
+			if (isSVGTag(tag) && !isHTMLTag(tag)) return 1;
 			if (isMathMLTag(tag)) return 2;
 		}
 		return ns;
 	}
 };
-//#endregion
-//#region packages/compiler-dom/src/errors.ts
+// packages/compiler-dom/src/errors.ts
 function createDOMCompilerError(code, loc) {
 	return createCompilerError(code, loc, DOMErrorMessages);
 }
@@ -19175,8 +19125,7 @@ const DOMErrorMessages = {
 	[64]: `Tags with side effect (<script> and <style>) are ignored in client component templates.`,
 	[65]: ``
 };
-//#endregion
-//#region packages/compiler-dom/src/transforms/vOn.ts
+// packages/compiler-dom/src/transforms/vOn.ts
 const isEventOptionModifier = /*@__PURE__*/ makeMap(`passive,once,capture`);
 const isNonKeyModifier = /*@__PURE__*/ makeMap("stop,prevent,self,ctrl,shift,alt,meta,exact,middle");
 const maybeKeyModifier = /*@__PURE__*/ makeMap("left,right");
@@ -19216,8 +19165,7 @@ const resolveModifiers = (key, modifiers, context, loc) => {
 		eventOptionModifiers
 	};
 };
-//#endregion
-//#region packages/compiler-dom/src/transforms/Transition.ts
+// packages/compiler-dom/src/transforms/Transition.ts
 function postTransformTransition(node, onError, hasMultipleChildren = defaultHasMultipleChildren) {
 	return () => {
 		if (!node.children.length) return;
@@ -19243,8 +19191,7 @@ function defaultHasMultipleChildren(node) {
 	const child = children[0];
 	return children.length !== 1 || child.type === 11 || child.type === 9 && child.branches.some(defaultHasMultipleChildren);
 }
-//#endregion
-//#region packages/compiler-dom/src/htmlNesting.ts
+// packages/compiler-dom/src/htmlNesting.ts
 /**
 * Copied from https://github.com/MananTank/validate-html-nesting
 * with ISC license
@@ -19433,13 +19380,11 @@ const knownInvalidParents = {
 	h5: headings,
 	h6: headings
 };
-//#endregion
-//#region packages/compiler-dom/src/index.ts
+// packages/compiler-dom/src/index.ts
 function parse(template, options = {}) {
 	return baseParse(template, extend({}, parserOptions, options));
 }
-//#endregion
-//#region packages/compiler-vapor/src/ir/component.ts
+// packages/compiler-vapor/src/ir/component.ts
 const IRDynamicPropsKind = {
 	"EXPRESSION": 0,
 	"0": "EXPRESSION",
@@ -19458,8 +19403,7 @@ const IRSlotType = {
 	"EXPRESSION": 4,
 	"4": "EXPRESSION"
 };
-//#endregion
-//#region packages/compiler-vapor/src/ir/index.ts
+// packages/compiler-vapor/src/ir/index.ts
 const IRNodeTypes = {
 	"ROOT": 0,
 	"0": "ROOT",
@@ -19557,8 +19501,7 @@ function isBlockOperation(op) {
 	const type = op.type;
 	return type === 12 || type === 13 || type === 15 || type === 17 || type === 16;
 }
-//#endregion
-//#region packages/compiler-vapor/src/transforms/utils.ts
+// packages/compiler-vapor/src/transforms/utils.ts
 const newDynamic = () => ({
 	flags: 1,
 	children: []
@@ -19616,8 +19559,7 @@ function wrapTemplate(node, dirs) {
 const EMPTY_EXPRESSION = createSimpleExpression("", true);
 const TEXT_PLACEHOLDER = "__vapor_dom2_text_placeholder__";
 const TEXT_NODE_PLACEHOLDER = "__vapor_dom2_text_node_placeholder__";
-//#endregion
-//#region packages/compiler-vapor/src/utils.ts
+// packages/compiler-vapor/src/utils.ts
 const findProp = findProp$1;
 /** find directive */
 const findDir = findDir$1;
@@ -19738,8 +19680,7 @@ function isVModelOperation(oper) {
 function isVModelListener(oper, modelElements) {
 	return (oper.type === 7 || oper.type === 8 || oper.type === 4 && oper.listeners || oper.type === 3 && !oper.prop.modifier && isOn(oper.prop.key.content)) && modelElements.has(oper.element);
 }
-//#endregion
-//#region \0@oxc-project+runtime@0.146.0/helpers/esm/typeof.js
+// \0@oxc-project+runtime@0.161.0/helpers/esm/typeof.js
 function _typeof(o) {
 	"@babel/helpers - typeof";
 	return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o) {
@@ -19748,26 +19689,23 @@ function _typeof(o) {
 		return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
 	}, _typeof(o);
 }
-//#endregion
-//#region \0@oxc-project+runtime@0.146.0/helpers/esm/toPrimitive.js
-function toPrimitive(t, r) {
+// \0@oxc-project+runtime@0.161.0/helpers/esm/toPrimitive.js
+function toPrimitive(t, e) {
 	if ("object" != _typeof(t) || !t) return t;
-	var e = t[Symbol.toPrimitive];
-	if (void 0 !== e) {
-		var i = e.call(t, r || "default");
+	var r;
+	if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+		var i = r.call(t, e || "default");
 		if ("object" != _typeof(i)) return i;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
-	return ("string" === r ? String : Number)(t);
+	return ("string" === e ? String : Number)(t);
 }
-//#endregion
-//#region \0@oxc-project+runtime@0.146.0/helpers/esm/toPropertyKey.js
+// \0@oxc-project+runtime@0.161.0/helpers/esm/toPropertyKey.js
 function toPropertyKey(t) {
 	var i = toPrimitive(t, "string");
 	return "symbol" == _typeof(i) ? i : i + "";
 }
-//#endregion
-//#region \0@oxc-project+runtime@0.146.0/helpers/esm/defineProperty.js
+// \0@oxc-project+runtime@0.161.0/helpers/esm/defineProperty.js
 function _defineProperty(e, r, t) {
 	return (r = toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
 		value: t,
@@ -19776,8 +19714,7 @@ function _defineProperty(e, r, t) {
 		writable: !0
 	}) : e[r] = t, e;
 }
-//#endregion
-//#region \0@oxc-project+runtime@0.146.0/helpers/esm/objectSpread2.js
+// \0@oxc-project+runtime@0.161.0/helpers/esm/objectSpread2.js
 function ownKeys(e, r) {
 	var t = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
@@ -19799,8 +19736,7 @@ function _objectSpread2(e) {
 	}
 	return e;
 }
-//#endregion
-//#region packages/compiler-vapor/src/transform.ts
+// packages/compiler-vapor/src/transform.ts
 const idWithTrailingDigitsRE = /^([A-Za-z_$][\w$]*?)(\d+)$/;
 function collectReservedNames(bindingMetadata) {
 	const names = new Set(bindingMetadata ? Object.keys(bindingMetadata) : []);
@@ -20241,8 +20177,7 @@ function getNextId(map, n) {
 function isComponentNode(node) {
 	return node.type === 1 && node.tagType === 1;
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/utils.ts
+// packages/compiler-vapor/src/generators/utils.ts
 var import_source_map = require_source_map();
 /**
 * Run a helper call inside the once ambient: a helper that creates its own
@@ -20423,15 +20358,13 @@ function codeFragmentToString(code, context) {
 function genFlags(flags, names) {
 	return `${flags} /* ${names.join(", ")} */`;
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/dom.ts
+// packages/compiler-vapor/src/generators/dom.ts
 function genInsertNode({ parent, elements, anchor }, { helper }) {
 	let element = elements.map((el) => `n${el}`).join(", ");
 	if (elements.length > 1) element = `[${element}]`;
 	return [NEWLINE, genCall(helper("insert"), element, `n${parent}`, anchor === void 0 ? void 0 : `n${anchor}`)];
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/expression.ts
+// packages/compiler-vapor/src/generators/expression.ts
 function genExpression(node, context, assignment, asParams = false) {
 	node = context.getExpressionReplacement(node);
 	const { content, ast, isStatic, loc } = node;
@@ -20546,7 +20479,7 @@ function genIdentifier(raw, context, loc, assignment, id, parent, parentStack, s
 	}
 	let prefix;
 	let type = bindingMetadata && bindingMetadata[raw];
-	if (inline && !type && raw[0] !== "$" && isSimpleIdentifier(raw) && canPrefix(raw)) type = "props";
+	if (inline && !type && raw[0] !== "$" && canPrefix(raw)) type = "props";
 	const isDestructureAssignment = parent && isInDestructureAssignment(parent, parentStack || []);
 	const isAssignmentLVal = parent && parent.type === "AssignmentExpression" && parent.left === id;
 	const isUpdateArg = parent && parent.type === "UpdateExpression" && parent.argument === id;
@@ -20627,17 +20560,18 @@ function canPrefix(name) {
 }
 function processExpressions(context, expressions, shouldDeclare) {
 	const expressionReplacements = /* @__PURE__ */ new Map();
-	const { seenVariable, variableToExpMap, expressionRecords, seenIdentifier, updatedVariable, eagerVariable } = analyzeExpressions(expressions);
-	const reservedNames = new Set(seenIdentifier);
+	const { seenVariable, variableToExpMap, expressionRecords, seenIdentifier, localNames, updatedVariable, eagerVariable } = analyzeExpressions(expressions);
+	const reservedNames = /* @__PURE__ */ new Set([...seenIdentifier, ...localNames]);
 	const varDeclarations = processRepeatedVariables(context, seenVariable, variableToExpMap, expressionRecords, seenIdentifier, updatedVariable, eagerVariable, reservedNames, expressionReplacements);
 	const expDeclarations = processRepeatedExpressions(context, expressions, varDeclarations, updatedVariable, expressionRecords, reservedNames, expressionReplacements);
-	return _objectSpread2(_objectSpread2({}, genDeclarations([...varDeclarations, ...expDeclarations], context, shouldDeclare)), {}, { expressionReplacements });
+	return _objectSpread2(_objectSpread2({}, genDeclarations([...varDeclarations, ...expDeclarations], context, shouldDeclare, localNames)), {}, { expressionReplacements });
 }
 function analyzeExpressions(expressions) {
 	const seenVariable = Object.create(null);
 	const variableToExpMap = /* @__PURE__ */ new Map();
 	const expressionRecords = /* @__PURE__ */ new Map();
 	const seenIdentifier = /* @__PURE__ */ new Set();
+	const localNames = /* @__PURE__ */ new Set();
 	const updatedVariable = /* @__PURE__ */ new Set();
 	const eagerVariable = /* @__PURE__ */ new Set();
 	const getRecord = (exp) => {
@@ -20662,17 +20596,32 @@ function analyzeExpressions(expressions) {
 			continue;
 		}
 		const seenParents = /* @__PURE__ */ new Set();
-		walkIdentifiers(exp.ast, (currentNode, parent, parentStack) => {
+		const seenIds = /* @__PURE__ */ new Set();
+		const knownIds = Object.create(null);
+		walkIdentifiers(exp.ast, (currentNode, parent, parentStack, isReference, isLocal) => {
+			if (isLocal || parent && (parent.type === "FunctionExpression" || parent.type === "ClassExpression") && parent.id === currentNode) {
+				localNames.add(currentNode.name);
+				return;
+			}
+			if (!isReference) return;
 			if (parent && isMemberExpression(parent) && !seenParents.has(parent)) {
 				var _parentStack$index;
 				seenParents.add(parent);
 				let hasGlobalIdentifier = false;
+				let hasLocalIdentifier = false;
 				const memberExp = extractMemberExpression(parent, (id) => {
-					registerVariable(id.name, exp, true, {
-						start: id.start,
-						end: id.end
-					});
+					if (knownIds[id.name] || id.name === "arguments") {
+						hasLocalIdentifier = true;
+						return;
+					}
 					if (isGloballyAllowed(id.name)) hasGlobalIdentifier = true;
+					if (!seenIds.has(id)) {
+						seenIds.add(id);
+						registerVariable(id.name, exp, true, {
+							start: id.start,
+							end: id.end
+						});
+					}
 				});
 				if (memberExp === void 0) return;
 				const parentOfMemberExp = parentStack[parentStack.length - 2];
@@ -20682,20 +20631,24 @@ function analyzeExpressions(expressions) {
 				while (((_parentStack$index = parentStack[index]) === null || _parentStack$index === void 0 ? void 0 : _parentStack$index.type) === "TSNonNullExpression") chainChild = parentStack[index--];
 				const chainParent = parentStack[index];
 				if (chainParent && chainParent.type === "OptionalMemberExpression" && !chainParent.optional && chainParent.object === chainChild) return;
-				if (hasGlobalIdentifier) return;
+				if (hasGlobalIdentifier || hasLocalIdentifier) return;
 				registerVariable(memberExp, exp, false, {
 					start: parent.start,
 					end: parent.end
 				}, parentStack);
-			} else if (!parentStack.some(isMemberExpression)) registerVariable(currentNode.name, exp, true, {
-				start: currentNode.start,
-				end: currentNode.end
-			}, parentStack);
-		});
+			} else if (!seenIds.has(currentNode)) {
+				seenIds.add(currentNode);
+				registerVariable(currentNode.name, exp, true, {
+					start: currentNode.start,
+					end: currentNode.end
+				}, parentStack);
+			}
+		}, true, [], knownIds);
 	}
 	return {
 		seenVariable,
 		seenIdentifier,
+		localNames,
 		variableToExpMap,
 		expressionRecords,
 		updatedVariable,
@@ -20947,20 +20900,23 @@ function applyContentReplacements(content, replacements) {
 	}
 	return result + content.slice(offset);
 }
-function genDeclarations(declarations, context, shouldDeclare) {
+function genDeclarations(declarations, context, shouldDeclare, localNames) {
 	const [frag, push] = buildCodeFragment();
 	const ids = Object.create(null);
-	const varNames = /* @__PURE__ */ new Set();
+	const varNames = [];
+	const scopeNames = new Set(localNames);
 	declarations.forEach(({ name, isIdentifier, value }) => {
 		if (isIdentifier) {
-			const varName = ids[name] = context.getUniqueLocalName(`_${name}`, varNames);
+			const varName = ids[name] = context.getUniqueLocalName(`_${name}`, scopeNames);
+			varNames.push(varName);
 			if (shouldDeclare) push(`const `);
 			push(`${varName} = `, genExpression(value, context), NEWLINE);
 		}
 	});
 	declarations.forEach(({ name, isIdentifier, value }) => {
 		if (!isIdentifier) {
-			const varName = context.getUniqueLocalName(`_${name}`, varNames);
+			const varName = context.getUniqueLocalName(`_${name}`, scopeNames);
+			varNames.push(varName);
 			if (shouldDeclare) push(`const `);
 			push(`${varName} = `, context.withId(() => genExpression(value, context), ids), NEWLINE);
 			ids[name] = varName;
@@ -20969,7 +20925,7 @@ function genDeclarations(declarations, context, shouldDeclare) {
 	return {
 		ids,
 		frag,
-		varNames: [...varNames]
+		varNames
 	};
 }
 function parseExp(context, content, loc) {
@@ -21042,8 +20998,7 @@ const isCallExpression = (node) => {
 const isMemberExpression = (node) => {
 	return node.type === "MemberExpression" || node.type === "OptionalMemberExpression" || node.type === "TSNonNullExpression";
 };
-//#endregion
-//#region packages/compiler-vapor/src/generators/event.ts
+// packages/compiler-vapor/src/generators/event.ts
 function genSetEvent(oper, context) {
 	const { helper } = context;
 	const { element, key, keyOverride, value, modifiers, delegate, effect } = oper;
@@ -21183,8 +21138,7 @@ function isConstantBinding(value, context) {
 		if (context.options.bindingMetadata[value.content] === "setup-const") return true;
 	}
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/for.ts
+// packages/compiler-vapor/src/generators/for.ts
 function genFor(oper, context) {
 	const { helper } = context;
 	const { source, value, key, index, render, keyProp, once, id, component, onlyChild, slotRoot, wrappedRows } = oper;
@@ -21413,7 +21367,7 @@ function matchPatterns(render, keyProp, idMap, context) {
 	const selectorPatterns = [];
 	const keyOnlyBindingPatterns = [];
 	let skippedEffectIndexes;
-	if (keyProp === void 0 || render.effect.some(isSelectValueEffect)) return {
+	if (keyProp === void 0 || keyProp.isStatic || render.effect.some(isSelectValueEffect)) return {
 		keyOnlyBindingPatterns,
 		selectorPatterns,
 		skippedEffectIndexes
@@ -21430,7 +21384,7 @@ function matchPatterns(render, keyProp, idMap, context) {
 		const effect = render.effect[index];
 		if (effect.once || effect.operations.some((operation) => {
 			var _lastOrderedProp$get;
-			return isVModelListener(operation, modelElements) || operation.type === 3 && index < ((_lastOrderedProp$get = lastOrderedProp.get(operation.element)) !== null && _lastOrderedProp$get !== void 0 ? _lastOrderedProp$get : -1);
+			return operation.type === 7 || isVModelListener(operation, modelElements) || operation.type === 3 && index < ((_lastOrderedProp$get = lastOrderedProp.get(operation.element)) !== null && _lastOrderedProp$get !== void 0 ? _lastOrderedProp$get : -1);
 		})) continue;
 		const selector = matchSelectorPattern(effect, keyProp.content, idMap, context);
 		if (selector) {
@@ -21519,15 +21473,13 @@ function isKeyOnlyBinding(expr, key, source) {
 	} });
 	return only;
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/html.ts
+// packages/compiler-vapor/src/generators/html.ts
 function genSetHtml(oper, context) {
 	const { helper } = context;
 	const { value, element } = oper;
 	return [NEWLINE, genCall(helper("setHtml"), `n${element}`, genExpression(value, context))];
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/if.ts
+// packages/compiler-vapor/src/generators/if.ts
 function genIf(oper, context, isNested = false) {
 	if (!isNested && isLongIfChain(oper)) return genIfChain(oper, context);
 	const { helper } = context;
@@ -21629,8 +21581,7 @@ function genIfChainFlags(once, slotRoot, index) {
 	}
 	return genFlags(flags, names);
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/prop.ts
+// packages/compiler-vapor/src/generators/prop.ts
 const helpers = {
 	setElementText: { name: "setElementText" },
 	setHtml: { name: "setHtml" },
@@ -21935,8 +21886,7 @@ function getSpecialHelper(keyName, tagName, isSVG) {
 	else if (keyName === "innerHTML") return helpers.setHtml;
 	else if (keyName === "textContent") return helpers.setElementText;
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/templateRef.ts
+// packages/compiler-vapor/src/generators/templateRef.ts
 const setTemplateRefIdent = `_setTemplateRef`;
 function genSetTemplateRef(oper, context) {
 	const [refValue, refKey] = genRefValue(oper.value, context);
@@ -21958,8 +21908,7 @@ function genRefValue(value, context) {
 	}
 	return [genExpression(value, context)];
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/text.ts
+// packages/compiler-vapor/src/generators/text.ts
 function genSetText(oper, context) {
 	const { helper } = context;
 	const { element, values, generated } = oper;
@@ -21977,13 +21926,11 @@ function combineValues(values, context) {
 function genGetTextChild(oper, context) {
 	return [NEWLINE, `const x${oper.parent} = ${context.helper("txt")}(n${oper.parent})`];
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/modifier.ts
+// packages/compiler-vapor/src/generators/modifier.ts
 function genDirectiveModifiers(modifiers) {
 	return modifiers.map((value) => `${isSimpleIdentifier(value) ? value : JSON.stringify(value)}: true`).join(", ");
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/vModel.ts
+// packages/compiler-vapor/src/generators/vModel.ts
 const helperMap = {
 	text: "applyTextModel",
 	radio: "applyRadioModel",
@@ -22006,8 +21953,7 @@ function genModelHandler(exp, context) {
 		")"
 	];
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/component.ts
+// packages/compiler-vapor/src/generators/component.ts
 function genStaticModifierPropKey(name) {
 	const key = getModifierPropName(name);
 	return [isSimpleIdentifier(key) ? key : JSON.stringify(key)];
@@ -22071,6 +22017,16 @@ function genCreateComponent(operation, context) {
 			if (builtInTag) {
 				helper(builtInTag);
 				return `_${builtInTag}`;
+			}
+			const dotIndex = tag.indexOf(".");
+			if (dotIndex > 0) {
+				const ns = tag.slice(0, dotIndex);
+				const { identifiers } = context;
+				const scoped = identifiers[ns];
+				identifiers[ns] = [];
+				const nsExp = genExpression(extend(createSimpleExpression(ns, false), { ast: null }), context);
+				identifiers[ns] = scoped;
+				return [nsExp, tag.slice(dotIndex)];
 			}
 			return genExpression(extend(createSimpleExpression(tag, false), { ast: null }), context);
 		}
@@ -22504,8 +22460,7 @@ function hasComponentOrSlotInIf(node) {
 	}
 	return false;
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/slotOutlet.ts
+// packages/compiler-vapor/src/generators/slotOutlet.ts
 function genSlotOutlet(oper, context) {
 	const { helper } = context;
 	const { id, name, fallback, flags } = oper;
@@ -22554,18 +22509,16 @@ function genSlotFlags(flags) {
 	if (flags & 4) names.push("FORWARDED");
 	return genFlags(flags, names);
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/vShow.ts
+// packages/compiler-vapor/src/generators/vShow.ts
 function genVShow(oper, context) {
-	const { element } = oper;
+	const { element, display } = oper;
 	return genCall(context.helper("applyVShow"), `n${element}`, [
 		`() => (`,
 		genExpression(oper.dir.exp, context),
 		`)`
-	]);
+	], display && JSON.stringify(display));
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/directive.ts
+// packages/compiler-vapor/src/generators/directive.ts
 function genBuiltinDirective(oper, context) {
 	let call;
 	switch (oper.name) {
@@ -22621,8 +22574,7 @@ function genElementDirectives(opers, context) {
 		return genMulti(DELIMITERS_ARRAY.concat("void 0"), directiveVar, value, argument, modifiers);
 	}
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/key.ts
+// packages/compiler-vapor/src/generators/key.ts
 function genKey(oper, context) {
 	const { id, value, block, slotRoot } = oper;
 	const [frag, push] = buildCodeFragment();
@@ -22637,8 +22589,7 @@ function genKey(oper, context) {
 function genSetBlockKey(oper, context) {
 	return [NEWLINE, genCall(context.helper("setBlockKey"), `n${oper.element}`, genExpression(oper.value, context))];
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/operation.ts
+// packages/compiler-vapor/src/generators/operation.ts
 function genOperations(opers, context) {
 	const [frag, push] = buildCodeFragment();
 	for (const operation of opers) push(genOperationWithInsertionState(operation, context));
@@ -22771,8 +22722,7 @@ function genInsertionState(operation, context) {
 	const { parent, anchor, appendIndex } = operation;
 	return [NEWLINE, genCall(context.helper("setInsertionState"), `n${parent}`, anchor != null ? `n${anchor}` : appendIndex ? String(appendIndex) : void 0)];
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/template.ts
+// packages/compiler-vapor/src/generators/template.ts
 function genTemplates(templates, context) {
 	const result = [];
 	templates.forEach(({ content, ns, root, static: isStatic }, i) => {
@@ -22851,8 +22801,7 @@ function genAccessPath({ helper }, from, { index, adjacent }, prev, isText) {
 	}
 	return genCall(helper("nthChild"), from, String(index), textHint);
 }
-//#endregion
-//#region packages/compiler-vapor/src/generators/block.ts
+// packages/compiler-vapor/src/generators/block.ts
 function genBlock(oper, context, args = [], root) {
 	return [
 		"(",
@@ -23059,8 +23008,7 @@ function collectSingleUseAssetComponents(block, assetComponents) {
 		}
 	}
 }
-//#endregion
-//#region packages/compiler-vapor/src/generate.ts
+// packages/compiler-vapor/src/generate.ts
 const helperNameAliases = {
 	withVaporKeys: "withKeys",
 	withVaporModifiers: "withModifiers"
@@ -23114,7 +23062,7 @@ var CodegenContext = class {
 	}
 	isNameAvailable(name, reservedNames) {
 		var _this$identifiers$nam;
-		if (name === "_ctx" || name === setTemplateRefIdent) return false;
+		if (name === "_ctx" || name === "_setTemplateRef") return false;
 		if (this.bindingNames.has(name) || reservedNames.has(name)) return false;
 		if ((_this$identifiers$nam = this.identifiers[name]) === null || _this$identifiers$nam === void 0 ? void 0 : _this$identifiers$nam.length) return false;
 		return !this.helperAliases.has(name);
@@ -23259,8 +23207,7 @@ function genAssetImports({ ir }) {
 	}
 	return imports;
 }
-//#endregion
-//#region packages/compiler-vapor/src/htmlNesting.ts
+// packages/compiler-vapor/src/htmlNesting.ts
 const isPClosingTag = /*@__PURE__*/ makeMap("address,article,aside,blockquote,dd,details,dialog,div,dl,dt,fieldset,figcaption,figure,footer,form,h1,h2,h3,h4,h5,h6,header,hgroup,hr,li,main,menu,nav,ol,p,pre,section,summary,table,ul");
 const isForeign = (ns) => ns !== 0;
 const isScopeBoundaryTag = /*@__PURE__*/ makeMap("caption,object,select,table,td,th");
@@ -23347,8 +23294,7 @@ function closesOpenAncestor(tag, ns, parentTag, scope) {
 	}
 	return false;
 }
-//#endregion
-//#region packages/compiler-vapor/src/transforms/vBind.ts
+// packages/compiler-vapor/src/transforms/vBind.ts
 function normalizeBindShorthand(arg, context) {
 	if (arg.type !== 4 || !arg.isStatic) {
 		context.options.onError(createCompilerError(53, arg.loc));
@@ -23385,8 +23331,7 @@ const transformVBind = (dir, node, context) => {
 		modifier: modifiersString.includes("prop") ? "." : modifiersString.includes("attr") ? "^" : void 0
 	};
 };
-//#endregion
-//#region packages/compiler-vapor/src/transforms/transformKey.ts
+// packages/compiler-vapor/src/transforms/transformKey.ts
 const dynamicComponentKeys = /* @__PURE__ */ new WeakMap();
 const transformKey = (node, context) => {
 	if (node.type !== 1 || context.inVOnce || findDir(node, "for") || node.tagType === 3 && findDir(node, /^(if|else-if|else|slot)$/, true)) return;
@@ -23419,8 +23364,7 @@ const transformKey = (node, context) => {
 		});
 	};
 };
-//#endregion
-//#region packages/compiler-vapor/src/transforms/vHtml.ts
+// packages/compiler-vapor/src/transforms/vHtml.ts
 function ignoreVHtmlChildren(node, context, clear) {
 	if (!node.children.length) return;
 	const dir = findDir$1(node, "html");
@@ -23447,8 +23391,292 @@ const transformVHtml = (dir, node, context) => {
 		value: exp
 	});
 };
-//#endregion
-//#region packages/compiler-vapor/src/errors.ts
+// packages/compiler-vapor/src/transforms/transformComment.ts
+const ignoredComments = /* @__PURE__ */ new WeakMap();
+function ignoreComment(node, context) {
+	let ignored = ignoredComments.get(context.root);
+	if (!ignored) ignoredComments.set(context.root, ignored = /* @__PURE__ */ new WeakSet());
+	ignored.add(node);
+}
+const transformComment = (node, context) => {
+	var _ignoredComments$get;
+	if (node.type !== 3) return;
+	if ((_ignoredComments$get = ignoredComments.get(context.root)) === null || _ignoredComments$get === void 0 ? void 0 : _ignoredComments$get.has(node)) context.dynamic.flags |= 2;
+	else if (getSiblingIf(context)) {
+		context.comment.push(node);
+		context.dynamic.flags |= 2;
+	} else context.template += `<!--${node.content}-->`;
+};
+function getSiblingIf(context, reverse) {
+	const parent = context.parent;
+	if (!parent) return;
+	const siblings = parent.node.children;
+	let sibling;
+	let i = context.index;
+	while (reverse ? --i >= 0 : ++i < siblings.length) {
+		sibling = siblings[i];
+		if (!isCommentOrWhitespace(sibling)) break;
+	}
+	if (sibling && sibling.type === 1 && !(sibling.tagType === 3 && sibling.props.some(isVSlot)) && sibling.props.some(({ type, name }) => type === 7 && ["else-if", reverse ? "if" : "else"].includes(name))) return sibling;
+}
+// packages/compiler-vapor/src/transforms/transformText.ts
+const seen = /* @__PURE__ */ new WeakMap();
+function markNonTemplate(node, context) {
+	let seenNodes = seen.get(context.root);
+	if (!seenNodes) {
+		seenNodes = /* @__PURE__ */ new WeakSet();
+		seen.set(context.root, seenNodes);
+	}
+	seenNodes.add(node);
+}
+const transformText = (node, context) => {
+	if (!seen.has(context.root)) seen.set(context.root, /* @__PURE__ */ new WeakSet());
+	if (seen.get(context.root).has(node)) {
+		context.dynamic.flags |= 2;
+		return;
+	}
+	const isFragment = node.type === 0 || node.type === 1 && (node.tagType === 3 || node.tagType === 1);
+	if ((isFragment || node.type === 1 && node.tagType === 0) && node.children.length) {
+		let hasInterp = false;
+		let isAllTextLike = true;
+		for (const c of node.children) if (c.type === 5) hasInterp = true;
+		else if (c.type !== 2) isAllTextLike = false;
+		if (!isFragment && isAllTextLike && hasInterp) {
+			const elementContext = context;
+			if (shouldUseCreateElement(node, elementContext)) processCreateElementTextContainer(node.children, elementContext);
+			else processTextContainer(node.children, elementContext);
+		} else if (hasInterp) for (let i = 0; i < node.children.length; i++) {
+			const c = node.children[i];
+			const prev = node.children[i - 1];
+			if (c.type === 5 && prev && prev.type === 2) markNonTemplate(prev, context);
+		}
+	} else if (node.type === 5) processInterpolation(context);
+	else if (node.type === 2) {
+		var _context$parent;
+		if (!node.content.trim() && getSiblingIf(context)) {
+			context.dynamic.flags |= 2;
+			return;
+		}
+		const parent = (_context$parent = context.parent) === null || _context$parent === void 0 ? void 0 : _context$parent.node;
+		const createElementParent = parent && parent.type === 1 && shouldUseCreateElement(parent, context.parent);
+		const isRootText = !parent || parent.type === 0 || parent.type === 1 && (parent.tagType === 3 || parent.tagType === 1);
+		const isRawText = createElementParent || isRootText;
+		if (needsTextNode(parent, node.content, isRawText)) {
+			materializeLiteralTextNode(createSimpleExpression(node.content, true, node.loc), context);
+			return;
+		}
+		context.template += isRawText ? node.content : escapeHtml(node.content);
+	}
+};
+function processInterpolation(context) {
+	const parentNode = context.parent.node;
+	const values = processTextLikeChildren(collectAdjacentText(context), context);
+	const isElementChild = parentNode.type === 1 && parentNode.tagType === 0;
+	if (values.length === 0) {
+		if (!isElementChild) context.dynamic.template = context.pushTemplate(context.options.platform ? TEXT_NODE_PLACEHOLDER : "");
+		return;
+	}
+	const literalValues = values.map((v) => getLiteralExpressionValue(v));
+	const text = literalValues.every((v) => v != null) ? literalValues.join("") : null;
+	if (text !== null && parentNode.type !== 0 && (isElementChild || text !== "")) {
+		const isRawText = !isElementChild || parentNode.type === 1 && shouldUseCreateElement(parentNode, context.parent);
+		if (needsTextNode(parentNode, text, isRawText)) {
+			materializeLiteralTextNode(createSimpleExpression(text, true, context.node.loc), context);
+			return;
+		}
+		context.template += isRawText ? text : escapeHtml(text);
+		return;
+	}
+	const isDom2 = !!context.options.platform;
+	let isTextNode = false;
+	let isInComponentSlot = false;
+	let shouldReuseParentText = false;
+	if (isDom2) {
+		const grandNode = context.parent.parent && context.parent.parent.node;
+		function isComponent(node) {
+			return !!(node && node.type === 1 && node.tagType === 1);
+		}
+		isInComponentSlot = parentNode.type === 1 && (parentNode.tagType === 1 || isTemplateNode(parentNode) && isComponent(grandNode));
+		shouldReuseParentText = !!(!isInComponentSlot && parentNode.loc.source.startsWith("<slot") && parentNode.type === 1 && parentNode.tag === "template" && grandNode && grandNode.tag === "text" && parentNode.children.every((child) => isTextLike(child)));
+		isTextNode = isInComponentSlot || shouldReuseParentText;
+	}
+	context.template += isDom2 ? isTextNode ? TEXT_NODE_PLACEHOLDER : TEXT_PLACEHOLDER : " ";
+	const id = context.reference();
+	context.dynamic.isText = isElementChild;
+	context.registerEffect(values, {
+		type: 6,
+		node: context.node,
+		element: id,
+		values
+	});
+}
+function collectAdjacentText(context) {
+	const children = context.parent.node.children;
+	const nodes = [];
+	const prev = children[context.index - 1];
+	let index = prev && prev.type === 2 ? context.index - 1 : context.index;
+	for (; index < children.length; index++) {
+		const child = children[index];
+		if (!isTextLike(child)) break;
+		nodes.push(child);
+	}
+	return nodes;
+}
+function processTextContainer(children, context) {
+	const values = processTextLikeChildren(children, context);
+	const literals = values.map((value) => getLiteralExpressionValue(value));
+	const text = literals.every((l) => l != null) ? literals.join("") : null;
+	if (text !== null && !needsTextNode(context.node, text, false)) context.childrenTemplate = [escapeHtml(text)];
+	else {
+		const textValues = text !== null ? [createSimpleExpression(text, true, context.node.loc)] : values;
+		context.childrenTemplate = [context.options.platform ? TEXT_PLACEHOLDER : " "];
+		context.registerOperation({
+			type: 18,
+			node: context.node,
+			parent: context.reference()
+		});
+		context.registerEffect(textValues, {
+			type: 6,
+			node: context.node,
+			element: context.reference(),
+			values: textValues,
+			generated: true
+		});
+	}
+}
+function registerSyntheticTextChild(context, template, values) {
+	const id = context.increaseId();
+	context.dynamic.children[context.node.children.length] = {
+		id,
+		flags: 6,
+		children: [],
+		template: context.pushTemplate(template)
+	};
+	context.dynamic.hasDynamicChild = true;
+	if (values && values.length) context.registerEffect(values, {
+		type: 6,
+		node: context.node,
+		element: id,
+		values
+	});
+	return id;
+}
+function processCreateElementTextContainer(children, context) {
+	registerSyntheticTextChild(context, "", processTextLikeChildren(children, context));
+}
+/**
+* Text that cannot be written into a template string and is created
+* imperatively instead: unescaped text starting with "<" (the runtime only
+* turns a template into a text node when it does not start with "<", see
+* `template()` in runtime-vapor), and text other than ascii whitespace in a
+* table part, which the parser would move in front of the table.
+*/
+function needsTextNode(parent, text, isRawText) {
+	return isRawText && text[0] === "<" || !!parent && parent.type === 1 && parent.ns === 0 && isFosterParentingTag(parent.tag) && !isAllWhitespace(text);
+}
+function materializeLiteralTextNode(value, context) {
+	const id = context.reference();
+	context.dynamic.flags |= 6;
+	context.dynamic.template = context.pushTemplate("");
+	context.registerEffect([value], {
+		type: 6,
+		node: context.node,
+		element: id,
+		values: [value]
+	});
+}
+function processTextLikeChildren(nodes, context) {
+	const exps = [];
+	for (const node of nodes) {
+		let exp;
+		markNonTemplate(node, context);
+		if (node.type === 2) exp = createSimpleExpression(node.content, true, node.loc);
+		else exp = node.content;
+		if (exp.content) exps.push(exp);
+	}
+	return exps;
+}
+function isTextLike(node) {
+	return node.type === 5 || node.type === 2;
+}
+// packages/compiler-vapor/src/transforms/vText.ts
+const isRawTextContainer = /*@__PURE__*/ makeMap("iframe,noembed,noframes,noscript,script,style,xmp");
+function ignoreVTextChildren(node, context, clear) {
+	if (!node.children.length) return;
+	const dir = findDir$1(node, "text", true);
+	if (!dir) return;
+	context.options.onError(createDOMCompilerError(57, dir.loc));
+	if (clear === "node") node.children.length = 0;
+	else context.childrenTemplate.length = 0;
+}
+const transformVText = (dir, node, context) => {
+	let { exp, loc } = dir;
+	if (!exp) {
+		context.options.onError(createDOMCompilerError(56, loc));
+		exp = EMPTY_EXPRESSION;
+	}
+	ignoreVTextChildren(node, context, "template");
+	if (isVoidTag(context.node.tag)) return;
+	if (node.tagType === 1) return {
+		key: createSimpleExpression("textContent", true),
+		value: exp,
+		toDisplayString: !isConstantVTextExpression(exp, context.options.bindingMetadata)
+	};
+	const literal = getLiteralExpressionValue(exp);
+	const useCreateElement = shouldUseCreateElement(context.node, context);
+	if (literal != null && !needsTextNode(node, literal, false)) {
+		if (useCreateElement || isRawTextContainer(node.tag)) {
+			const id = registerSyntheticTextChild(context, "", [exp]);
+			context.registerOperation({
+				type: 11,
+				node,
+				elements: [id],
+				parent: context.reference()
+			});
+		} else context.childrenTemplate = [escapeHtml(literal)];
+	} else {
+		const textExp = literal != null ? createSimpleExpression(literal, true, exp.loc) : exp;
+		let id;
+		if (useCreateElement) {
+			id = registerSyntheticTextChild(context, "");
+			context.registerOperation({
+				type: 11,
+				node,
+				elements: [id],
+				parent: context.reference()
+			});
+		} else {
+			context.childrenTemplate = [context.options.platform ? TEXT_PLACEHOLDER : " "];
+			context.registerOperation({
+				type: 18,
+				node,
+				parent: context.reference()
+			});
+		}
+		context.registerEffect([textExp], {
+			type: 6,
+			node,
+			element: useCreateElement ? id : context.reference(),
+			values: [textExp],
+			generated: !useCreateElement
+		});
+	}
+};
+function isConstantVTextExpression(exp, bindings) {
+	if (isConstantExpression(exp, bindings)) return true;
+	if (exp.ast === null) {
+		const type = bindings[exp.content];
+		return type === "setup-const" || type === "literal-const";
+	}
+	if (!exp.ast) return false;
+	let isConstant = true;
+	walkIdentifiers(exp.ast, (id, parent, _parentStack, isReferenced) => {
+		if (parent && isStaticPropertyKey(id, parent)) return;
+		if (isReferenced && (bindings[id.name] || !isGloballyAllowed(id.name) && id.name !== "require") || (parent === null || parent === void 0 ? void 0 : parent.type) === "CallExpression" || (parent === null || parent === void 0 ? void 0 : parent.type) === "NewExpression" || (parent === null || parent === void 0 ? void 0 : parent.type) === "MemberExpression") isConstant = false;
+	}, true);
+	return isConstant;
+}
+// packages/compiler-vapor/src/errors.ts
 function createVaporCompilerError(code, loc) {
 	return createCompilerError(code, loc, VaporErrorMessages);
 }
@@ -23471,8 +23699,7 @@ const VaporErrorMessages = {
 	[103]: "@vue:xxx per-element lifecycle events are not supported in Vapor mode and will be ignored.",
 	[104]: ``
 };
-//#endregion
-//#region packages/compiler-vapor/src/transforms/transformElement.ts
+// packages/compiler-vapor/src/transforms/transformElement.ts
 const isReservedProp = /*#__PURE__*/ makeMap(",key,ref,ref_for,ref_key,");
 /**
 * `true-value` / `false-value` are only read back by `v-model` on a checkbox,
@@ -23532,7 +23759,10 @@ const transformElement = (node, context) => {
 	const getEffectOrder = () => ++effectOrder;
 	let operationIndex = context.block.operation.length;
 	const getOperationIndex = () => operationIndex++;
-	if (node.type === 1 && node.children.length) ignoreVHtmlChildren(node, context, "node");
+	if (node.type === 1 && (node.tagType === 0 || node.tagType === 1) && node.children.length) {
+		ignoreVHtmlChildren(node, context, "node");
+		ignoreVTextChildren(node, context, "node");
+	}
 	let parentSlots;
 	if (node.type === 1 && (node.tagType === 1 || shouldUseCreateElement(node, context))) {
 		parentSlots = context.slots;
@@ -23840,6 +24070,7 @@ function transformNativeElement(node, propsResult, staticKey, singleRoot, contex
 		const datasetProps = [];
 		const appendTemplateProp = (key, value = "") => {
 			template += ` ${key}`;
+			if (key === "style" && !singleRoot) setVShowDisplay(node, value, context);
 			if (value) {
 				const escapedValue = escapeAttrValue(value);
 				template += NEEDS_QUOTES_RE.test(value) ? `="${escapedValue}"` : `=${escapedValue}`;
@@ -23999,6 +24230,14 @@ function foldStyleValues(values) {
 		evaluatedValues.push(evaluated.value);
 	}
 	return stringifyStyle(normalizeStyle(evaluatedValues.length === 1 ? evaluatedValues[0] : evaluatedValues));
+}
+function setVShowDisplay(node, style, context) {
+	const vShow = findDir(node, "show");
+	const display = vShow && parseStringStyle(style).display;
+	if (display) {
+		const oper = context.block.operation.find((oper) => oper.type === 14 && oper.dir === vShow);
+		if (oper) oper.display = display;
+	}
 }
 function isStaticStyleValue(value) {
 	if (typeof value === "string") return true;
@@ -24491,8 +24730,7 @@ function mergePropValues(existing, incoming) {
 function shouldUseCreateElement(node, context) {
 	return context.options.isCustomElement(node.tag) || node.tagType === 0 && (node.tag === "template" || node.ns !== 0 && isForeignBreakoutTag(node.tag));
 }
-//#endregion
-//#region packages/compiler-vapor/src/transforms/transformChildren.ts
+// packages/compiler-vapor/src/transforms/transformChildren.ts
 const transformChildren = (node, context) => {
 	const isFragment = node.type === 0 || node.type === 1 && (node.tagType === 3 || node.tagType === 1);
 	if (!isFragment && node.type !== 1) return;
@@ -24607,293 +24845,11 @@ function planAccess(children) {
 		index++;
 	}
 }
-//#endregion
-//#region packages/compiler-vapor/src/transforms/vOnce.ts
+// packages/compiler-vapor/src/transforms/vOnce.ts
 const transformVOnce = (node, context) => {
 	if (node.type === 1 && findDir$1(node, "once", true)) context.inVOnce = true;
 };
-//#endregion
-//#region packages/compiler-vapor/src/transforms/transformComment.ts
-const ignoredComments = /* @__PURE__ */ new WeakMap();
-function ignoreComment(node, context) {
-	let ignored = ignoredComments.get(context.root);
-	if (!ignored) ignoredComments.set(context.root, ignored = /* @__PURE__ */ new WeakSet());
-	ignored.add(node);
-}
-const transformComment = (node, context) => {
-	var _ignoredComments$get;
-	if (node.type !== 3) return;
-	if ((_ignoredComments$get = ignoredComments.get(context.root)) === null || _ignoredComments$get === void 0 ? void 0 : _ignoredComments$get.has(node)) context.dynamic.flags |= 2;
-	else if (getSiblingIf(context)) {
-		context.comment.push(node);
-		context.dynamic.flags |= 2;
-	} else context.template += `<!--${node.content}-->`;
-};
-function getSiblingIf(context, reverse) {
-	const parent = context.parent;
-	if (!parent) return;
-	const siblings = parent.node.children;
-	let sibling;
-	let i = context.index;
-	while (reverse ? --i >= 0 : ++i < siblings.length) {
-		sibling = siblings[i];
-		if (!isCommentOrWhitespace(sibling)) break;
-	}
-	if (sibling && sibling.type === 1 && !(sibling.tagType === 3 && sibling.props.some(isVSlot)) && sibling.props.some(({ type, name }) => type === 7 && ["else-if", reverse ? "if" : "else"].includes(name))) return sibling;
-}
-//#endregion
-//#region packages/compiler-vapor/src/transforms/transformText.ts
-const seen = /* @__PURE__ */ new WeakMap();
-function markNonTemplate(node, context) {
-	let seenNodes = seen.get(context.root);
-	if (!seenNodes) {
-		seenNodes = /* @__PURE__ */ new WeakSet();
-		seen.set(context.root, seenNodes);
-	}
-	seenNodes.add(node);
-}
-const transformText = (node, context) => {
-	if (!seen.has(context.root)) seen.set(context.root, /* @__PURE__ */ new WeakSet());
-	if (seen.get(context.root).has(node)) {
-		context.dynamic.flags |= 2;
-		return;
-	}
-	const isFragment = node.type === 0 || node.type === 1 && (node.tagType === 3 || node.tagType === 1);
-	if ((isFragment || node.type === 1 && node.tagType === 0) && node.children.length) {
-		let hasInterp = false;
-		let isAllTextLike = true;
-		for (const c of node.children) if (c.type === 5) hasInterp = true;
-		else if (c.type !== 2) isAllTextLike = false;
-		if (!isFragment && isAllTextLike && hasInterp) {
-			const elementContext = context;
-			if (shouldUseCreateElement(node, elementContext)) processCreateElementTextContainer(node.children, elementContext);
-			else processTextContainer(node.children, elementContext);
-		} else if (hasInterp) for (let i = 0; i < node.children.length; i++) {
-			const c = node.children[i];
-			const prev = node.children[i - 1];
-			if (c.type === 5 && prev && prev.type === 2) markNonTemplate(prev, context);
-		}
-	} else if (node.type === 5) processInterpolation(context);
-	else if (node.type === 2) {
-		var _context$parent;
-		if (!node.content.trim() && getSiblingIf(context)) {
-			context.dynamic.flags |= 2;
-			return;
-		}
-		const parent = (_context$parent = context.parent) === null || _context$parent === void 0 ? void 0 : _context$parent.node;
-		const createElementParent = parent && parent.type === 1 && shouldUseCreateElement(parent, context.parent);
-		const isRootText = !parent || parent.type === 0 || parent.type === 1 && (parent.tagType === 3 || parent.tagType === 1);
-		const isRawText = createElementParent || isRootText;
-		if (needsTextNode(parent, node.content, isRawText)) {
-			materializeLiteralTextNode(createSimpleExpression(node.content, true, node.loc), context);
-			return;
-		}
-		context.template += isRawText ? node.content : escapeHtml(node.content);
-	}
-};
-function processInterpolation(context) {
-	const parentNode = context.parent.node;
-	const values = processTextLikeChildren(collectAdjacentText(context), context);
-	if (values.length === 0 && parentNode.type !== 0) return;
-	const literalValues = values.map((v) => getLiteralExpressionValue(v));
-	const text = literalValues.every((v) => v != null) ? literalValues.join("") : null;
-	const isElementChild = parentNode.type === 1 && parentNode.tagType === 0;
-	if (text !== null && parentNode.type !== 0 && (isElementChild || text !== "")) {
-		const isRawText = !isElementChild || parentNode.type === 1 && shouldUseCreateElement(parentNode, context.parent);
-		if (needsTextNode(parentNode, text, isRawText)) {
-			materializeLiteralTextNode(createSimpleExpression(text, true, context.node.loc), context);
-			return;
-		}
-		context.template += isRawText ? text : escapeHtml(text);
-		return;
-	}
-	const isDom2 = !!context.options.platform;
-	let isTextNode = false;
-	let isInComponentSlot = false;
-	let shouldReuseParentText = false;
-	if (isDom2) {
-		const grandNode = context.parent.parent && context.parent.parent.node;
-		function isComponent(node) {
-			return !!(node && node.type === 1 && node.tagType === 1);
-		}
-		isInComponentSlot = parentNode.type === 1 && (parentNode.tagType === 1 || isTemplateNode(parentNode) && isComponent(grandNode));
-		shouldReuseParentText = !!(!isInComponentSlot && parentNode.loc.source.startsWith("<slot") && parentNode.type === 1 && parentNode.tag === "template" && grandNode && grandNode.tag === "text" && parentNode.children.every((child) => isTextLike(child)));
-		isTextNode = isInComponentSlot || shouldReuseParentText;
-	}
-	context.template += isDom2 ? isTextNode ? TEXT_NODE_PLACEHOLDER : TEXT_PLACEHOLDER : " ";
-	const id = context.reference();
-	context.dynamic.isText = isElementChild;
-	if (values.length === 0) return;
-	context.registerEffect(values, {
-		type: 6,
-		node: context.node,
-		element: id,
-		values
-	});
-}
-function collectAdjacentText(context) {
-	const children = context.parent.node.children;
-	const nodes = [];
-	const prev = children[context.index - 1];
-	let index = prev && prev.type === 2 ? context.index - 1 : context.index;
-	for (; index < children.length; index++) {
-		const child = children[index];
-		if (!isTextLike(child)) break;
-		nodes.push(child);
-	}
-	return nodes;
-}
-function processTextContainer(children, context) {
-	const values = processTextLikeChildren(children, context);
-	const literals = values.map((value) => getLiteralExpressionValue(value));
-	if (literals.every((l) => l != null)) context.childrenTemplate = literals.map((l) => escapeHtml(String(l)));
-	else {
-		context.childrenTemplate = [context.options.platform ? TEXT_PLACEHOLDER : " "];
-		context.registerOperation({
-			type: 18,
-			node: context.node,
-			parent: context.reference()
-		});
-		context.registerEffect(values, {
-			type: 6,
-			node: context.node,
-			element: context.reference(),
-			values,
-			generated: true
-		});
-	}
-}
-function registerSyntheticTextChild(context, template, values) {
-	const id = context.increaseId();
-	context.dynamic.children[context.node.children.length] = {
-		id,
-		flags: 6,
-		children: [],
-		template: context.pushTemplate(template)
-	};
-	context.dynamic.hasDynamicChild = true;
-	if (values && values.length) context.registerEffect(values, {
-		type: 6,
-		node: context.node,
-		element: id,
-		values
-	});
-	return id;
-}
-function processCreateElementTextContainer(children, context) {
-	registerSyntheticTextChild(context, "", processTextLikeChildren(children, context));
-}
-/**
-* Text that cannot be written into a template string and is created
-* imperatively instead: unescaped text starting with "<" (the runtime only
-* turns a template into a text node when it does not start with "<", see
-* `template()` in runtime-vapor), and text other than ascii whitespace in a
-* table part, which the parser would move in front of the table.
-*/
-function needsTextNode(parent, text, isRawText) {
-	return isRawText && text[0] === "<" || !!parent && parent.type === 1 && parent.ns === 0 && isFosterParentingTag(parent.tag) && !isAllWhitespace(text);
-}
-function materializeLiteralTextNode(value, context) {
-	const id = context.reference();
-	context.dynamic.flags |= 6;
-	context.dynamic.template = context.pushTemplate("");
-	context.registerEffect([value], {
-		type: 6,
-		node: context.node,
-		element: id,
-		values: [value]
-	});
-}
-function processTextLikeChildren(nodes, context) {
-	const exps = [];
-	for (const node of nodes) {
-		let exp;
-		markNonTemplate(node, context);
-		if (node.type === 2) exp = createSimpleExpression(node.content, true, node.loc);
-		else exp = node.content;
-		if (exp.content) exps.push(exp);
-	}
-	return exps;
-}
-function isTextLike(node) {
-	return node.type === 5 || node.type === 2;
-}
-//#endregion
-//#region packages/compiler-vapor/src/transforms/vText.ts
-const isRawTextContainer = /*@__PURE__*/ makeMap("iframe,noembed,noframes,noscript,script,style,xmp");
-const transformVText = (dir, node, context) => {
-	let { exp, loc } = dir;
-	if (!exp) {
-		context.options.onError(createDOMCompilerError(56, loc));
-		exp = EMPTY_EXPRESSION;
-	}
-	if (node.children.length) {
-		context.options.onError(createDOMCompilerError(57, loc));
-		context.childrenTemplate.length = 0;
-		for (const child of node.children) markNonTemplate(child, context);
-	}
-	if (isVoidTag(context.node.tag)) return;
-	const isComponent = node.tagType === 1;
-	if (isComponent) return {
-		key: createSimpleExpression("textContent", true),
-		value: exp,
-		toDisplayString: !isConstantVTextExpression(exp, context.options.bindingMetadata)
-	};
-	const literal = getLiteralExpressionValue(exp);
-	const useCreateElement = shouldUseCreateElement(context.node, context);
-	if (literal != null) {
-		if (useCreateElement || isRawTextContainer(node.tag)) {
-			const id = registerSyntheticTextChild(context, "", [exp]);
-			context.registerOperation({
-				type: 11,
-				node,
-				elements: [id],
-				parent: context.reference()
-			});
-		} else context.childrenTemplate = [escapeHtml(literal)];
-	} else {
-		let id;
-		if (useCreateElement) {
-			id = registerSyntheticTextChild(context, "");
-			context.registerOperation({
-				type: 11,
-				node,
-				elements: [id],
-				parent: context.reference()
-			});
-		} else {
-			context.childrenTemplate = [context.options.platform ? TEXT_PLACEHOLDER : " "];
-			if (!isComponent) context.registerOperation({
-				type: 18,
-				node,
-				parent: context.reference()
-			});
-		}
-		context.registerEffect([exp], {
-			type: 6,
-			node,
-			element: useCreateElement ? id : context.reference(),
-			values: [exp],
-			generated: !useCreateElement
-		});
-	}
-};
-function isConstantVTextExpression(exp, bindings) {
-	if (isConstantExpression(exp, bindings)) return true;
-	if (exp.ast === null) {
-		const type = bindings[exp.content];
-		return type === "setup-const" || type === "literal-const";
-	}
-	if (!exp.ast) return false;
-	let isConstant = true;
-	walkIdentifiers(exp.ast, (id, parent, _parentStack, isReferenced) => {
-		if (parent && isStaticPropertyKey(id, parent)) return;
-		if (isReferenced && (bindings[id.name] || !isGloballyAllowed(id.name) && id.name !== "require") || (parent === null || parent === void 0 ? void 0 : parent.type) === "CallExpression" || (parent === null || parent === void 0 ? void 0 : parent.type) === "NewExpression" || (parent === null || parent === void 0 ? void 0 : parent.type) === "MemberExpression") isConstant = false;
-	}, true);
-	return isConstant;
-}
-//#endregion
-//#region packages/compiler-vapor/src/transforms/vOn.ts
+// packages/compiler-vapor/src/transforms/vOn.ts
 const delegatedEvents = /*#__PURE__*/ makeMap("beforeinput,click,dblclick,contextmenu,focusin,focusout,input,keydown,keyup,mousedown,mousemove,mouseout,mouseover,mouseup,pointerdown,pointermove,pointerout,pointerover,pointerup,touchend,touchmove,touchstart");
 const transformVOn = (dir, node, context) => {
 	let { arg, exp, loc, modifiers } = dir;
@@ -24959,9 +24915,9 @@ const transformVOn = (dir, node, context) => {
 		},
 		keyOverride,
 		delegate,
-		effect: !arg.isStatic
+		effect: false
 	};
-	context.registerEffect([arg], operation);
+	operation.effect = context.registerEffect([arg], operation);
 };
 function normalizeStaticEventArg(arg, nonKeyModifiers) {
 	if (!arg.isStatic) return arg;
@@ -24985,8 +24941,7 @@ function warnDelegate(context, modifier, message) {
 	error.loc = modifier.loc;
 	context.options.onWarn(error);
 }
-//#endregion
-//#region packages/compiler-vapor/src/transforms/vShow.ts
+// packages/compiler-vapor/src/transforms/vShow.ts
 const transformVShow = (dir, node, context) => {
 	const { exp, loc } = dir;
 	if (!exp) {
@@ -25007,10 +24962,9 @@ const transformVShow = (dir, node, context) => {
 		once: context.inVOnce
 	});
 };
-//#endregion
-//#region packages/compiler-vapor/src/transforms/transformTemplateRef.ts
+// packages/compiler-vapor/src/transforms/transformTemplateRef.ts
 const transformTemplateRef = (node, context) => {
-	if (node.type !== 1) return;
+	if (node.type !== 1 || node.tagType === 3) return;
 	const dir = findProp(node, "ref", false, true);
 	if (!dir) return;
 	context.ir.hasTemplateRef = true;
@@ -25030,8 +24984,7 @@ const transformTemplateRef = (node, context) => {
 		});
 	};
 };
-//#endregion
-//#region packages/compiler-vapor/src/transforms/vModel.ts
+// packages/compiler-vapor/src/transforms/vModel.ts
 const transformVModel = (dir, node, context) => {
 	const { exp, arg } = dir;
 	if (!exp) {
@@ -25123,8 +25076,7 @@ function isScopeVariable(name, context) {
 	}
 	return false;
 }
-//#endregion
-//#region packages/compiler-vapor/src/transforms/vIf.ts
+// packages/compiler-vapor/src/transforms/vIf.ts
 const transformVIf = createStructuralDirectiveTransform([
 	"if",
 	"else",
@@ -25272,8 +25224,7 @@ function isSameKey(a, b) {
 	}
 	return true;
 }
-//#endregion
-//#region packages/compiler-vapor/src/transforms/vFor.ts
+// packages/compiler-vapor/src/transforms/vFor.ts
 const transformVFor = createStructuralDirectiveTransform("for", processFor);
 function processFor(node, dir, context) {
 	if (!dir.exp) {
@@ -25330,8 +25281,7 @@ function isTemplateWithSingleComponent(node) {
 	const nonCommentChildren = node.children.filter((c) => c.type !== 3);
 	return nonCommentChildren.length === 1 && nonCommentChildren[0].type === 1 && nonCommentChildren[0].tagType === 1;
 }
-//#endregion
-//#region packages/compiler-vapor/src/transforms/transformSlotOutlet.ts
+// packages/compiler-vapor/src/transforms/transformSlotOutlet.ts
 const transformSlotOutlet = (node, context) => {
 	if (node.type !== 1 || node.tag !== "slot") return;
 	const id = context.reference();
@@ -25403,8 +25353,7 @@ function createFallback(node, context) {
 	context.reference();
 	return [fallback, exitBlock];
 }
-//#endregion
-//#region packages/compiler-vapor/src/transforms/vSlot.ts
+// packages/compiler-vapor/src/transforms/vSlot.ts
 const transformVSlot = (node, context) => {
 	if (node.type !== 1) return;
 	const dir = findDir(node, "slot", true);
@@ -25547,8 +25496,7 @@ function isNonWhitespaceContent(node) {
 	if (node.type !== 2) return true;
 	return !isAllWhitespace(node.content);
 }
-//#endregion
-//#region packages/compiler-vapor/src/transforms/transformTransition.ts
+// packages/compiler-vapor/src/transforms/transformTransition.ts
 const transformTransition = (node, context) => {
 	if (node.type === 1 && node.tagType === 1) {
 		if (isTransitionTag(node.tag)) return postTransformTransition(node, context.options.onError, hasMultipleChildren);
@@ -25565,15 +25513,13 @@ function hasMultipleChildren(node) {
 	if (children.length > 0 && children.every((c, index) => c.type === 1 && (!isTemplateNode(c) || !hasMultipleChildren(c)) && !findDir(c, "for") && (index === 0 ? findDir(c, "if") : hasElse(c)))) return false;
 	return children.length !== 1;
 }
-//#endregion
-//#region packages/compiler-vapor/src/transforms/vMemo.ts
+// packages/compiler-vapor/src/transforms/vMemo.ts
 const transformVMemo = (node, context) => {
 	if (node.type !== 1) return;
 	const memo = findDir$1(node, "memo", true);
 	if (memo) context.options.onWarn(createVaporCompilerError(102, memo.loc));
 };
-//#endregion
-//#region packages/compiler-vapor/src/transforms/ignoreSideEffectTags.ts
+// packages/compiler-vapor/src/transforms/ignoreSideEffectTags.ts
 const ignoreSideEffectTags = (node, context) => {
 	if (node.type !== 0 && node.type !== 1) return;
 	const { children } = node;
@@ -25589,8 +25535,7 @@ const ignoreSideEffectTags = (node, context) => {
 		}
 	}
 };
-//#endregion
-//#region packages/compiler-vapor/src/compile.ts
+// packages/compiler-vapor/src/compile.ts
 function compile(source, options = {}) {
 	const resolvedOptions = extend({}, options);
 	const ast = isString(source) ? parse(source, resolvedOptions) : source;
@@ -25632,5 +25577,4 @@ function getBaseTransformPreset() {
 		model: transformVModel
 	}];
 }
-//#endregion
 export { CodegenContext, DELIMITERS_ARRAY, DELIMITERS_ARRAY_NEWLINE, DELIMITERS_OBJECT, DELIMITERS_OBJECT_NEWLINE, DynamicAccess, DynamicFlag, IMPORT_EXPR_RE, IMPORT_EXP_END, IMPORT_EXP_START, INDENT_END, INDENT_START, IRDynamicPropsKind, IRNodeTypes, IRSlotType, LF, NEWLINE, TEXT_NODE_PLACEHOLDER, TEXT_PLACEHOLDER, TemplateRegistry, VaporErrorCodes, VaporErrorMessages, analyzeExpressions, buildCodeFragment, buildDestructureIdMap, buildNextIdMap, codeFragmentToString, collectSingleUseAssetComponents, compile, createHandlerGroups, createStructuralDirectiveTransform, createVaporCompilerError, evaluateExpression, genCall, genDirectiveModifiers, genDynamicComponentFlags, genIfChainFlags, genMulti, genSlotFlags, generate, getBaseTransformPreset, getLiteralExpressionValue, getNextId, getParserOptions, getStaticPropKeyName, hasStableSlotRoot, isBlockOperation, isBuiltInComponent, isConstantExpression, isDirectStaticLiteralProp, isKeepAliveTag, isListenerProp, isLongIfChain, isStaticExpression, isTeleportTag, isTransitionGroupTag, isTransitionTag, isVModelListener, isVModelOperation, markSlotRootOperations, matchKeyOnlyBindingPattern, matchSelectorPattern, needsVaporCtx, parse, parseStaticAttrBooleanExpression, parseValueDestructure, propToExpression, transform, transformChildren, transformComment, transformElement, transformKey, transformSlotOutlet, transformTemplateRef, transformText, transformVBind, transformVFor, transformVHtml, transformVIf, transformVModel, transformVOn, transformVOnce, transformVShow, transformVSlot, transformVText, wrapTemplate };

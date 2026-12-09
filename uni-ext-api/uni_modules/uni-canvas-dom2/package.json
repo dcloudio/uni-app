@@ -56,7 +56,8 @@
         },
         "dependencies": [
           "uni-getElementById",
-          "app-ios:uni-canvas-component"
+          "app-ios:uni-canvas-component",
+          "app-android:uni-canvas-component"
         ],
         "platforms": {
             "cloud": {

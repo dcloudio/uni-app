@@ -244,7 +244,8 @@ defineExpose({
             <view ref="placeholderElement" style="width: 1px; flex-shrink: 0;" />
             <slot />
         </view>
-        <view>
+        <!-- 避免追加列表项时浏览器选中页脚容器作为锚点，跟随页脚滚到新底部。 -->
+        <view style="overflow-anchor: none">
             <slot name="footer" />
         </view>
         <template #refresher>

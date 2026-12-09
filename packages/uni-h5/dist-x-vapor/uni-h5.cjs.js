@@ -7610,7 +7610,7 @@ class UniCheckboxElement extends UniViewElement {
 }
 const t0$o = Vue.template("<span uni-checkbox uni-text role=checkbox> ", 1);
 const t1$a = Vue.template("<span uni-text>");
-const t2$2 = Vue.template("<div uni-checkbox uni-view class=uni-checkbox role=checkbox><span uni-text> </span>", 1);
+const t2$3 = Vue.template("<div uni-checkbox uni-view class=uni-checkbox role=checkbox><span uni-text> </span>", 1);
 const _uniCheckboxElement = { value: "CHECKBOX" };
 const fontUnicode$1 = "";
 const _sfc_main$o = /* @__PURE__ */ Vue.defineVaporComponent({
@@ -7714,7 +7714,7 @@ const _sfc_main$o = /* @__PURE__ */ Vue.defineVaporComponent({
         return n2;
       },
       () => {
-        const n4 = t2$2();
+        const n4 = t2$3();
         const n5 = Vue.child(n4);
         Vue.initUniElement(n4, _uniCheckboxElement);
         const x5 = Vue.txt(n5);
@@ -8402,6 +8402,7 @@ function getObservedBorderBoxHeight(entry) {
 }
 const t0$i = Vue.template("<div uni-view></div>");
 const t1$9 = Vue.template('<div uni-view style="position: relative; overflow: visible; overflow-anchor: none"><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
+const t2$2 = Vue.template('<div uni-view style="overflow-anchor: none"></div>');
 const _uniListViewElement = { value: "LIST-VIEW" };
 const cachedSizeMultiplier = 4;
 const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
@@ -8755,7 +8756,7 @@ const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
         Vue.setStaticTemplateRef(n2, placeholderElement, null, "placeholderElement");
         Vue.setInsertionState(n4, 1);
         Vue.createSlot();
-        const n6 = t0$i();
+        const n6 = t2$2();
         Vue.setStaticTemplateRef(n4, bodyElement, null, "bodyElement");
         Vue.setInsertionState(n6);
         Vue.createSlot("footer");
