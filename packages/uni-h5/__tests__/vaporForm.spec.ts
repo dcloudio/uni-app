@@ -562,6 +562,64 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
     }
   )
 
+  test.each([
+    ['input', '单节点', {}],
+    ['input', '自定义占位', { 'placeholder-style': () => 'color: red' }],
+    ['textarea', '单节点', {}],
+    ['textarea', '自定义占位', { 'placeholder-style': () => 'color: red' }],
+    ['textarea', 'auto-height', { 'auto-height': () => true }],
+    ['textarea', 'linechange', { onLinechange: () => jest.fn() }],
+  ] as const)(
+    '%s 根节点支持父组件转发页面外部类，模式=%s',
+    async (name, mode, attrs) => {
+      const inputClass = vue.ref('custom-input')
+      const Field = vue.defineVaporComponent({
+        __scopeId: 'data-v-field',
+        props: { inputClass: String },
+        externalClasses: ['input-class'],
+        setup(props: { inputClass: string }) {
+          const field = (getClass: () => string | string[]) =>
+            vue.createComponent(inputs[name], {
+              ...attrs,
+              class: getClass,
+            })
+          return [
+            field(() => ['uni-my-input', props.inputClass]),
+            field(() => props.inputClass),
+          ]
+        },
+      })
+      const Page = vue.defineVaporComponent({
+        __scopeId: 'data-v-page',
+        setup() {
+          const root = document.createElement('section')
+          vue.insert(
+            vue.createComponent(Field, {
+              'input-class': () => inputClass.value,
+            }),
+            root
+          )
+          return root
+        },
+      })
+      const { host } = mount(() => vue.createComponent(Page))
+      const roots = Array.from(host.querySelectorAll(`[uni-${name}]`))
+      expect(roots).toHaveLength(2)
+      for (const root of roots) {
+        expect(root.localName).toBe(mode === '单节点' ? name : 'div')
+        expect(root.matches('.custom-input[data-v-page]')).toBe(true)
+      }
+      expect(roots[0].matches('.uni-my-input[data-v-field]')).toBe(true)
+
+      inputClass.value = 'new-input'
+      await vue.nextTick()
+      for (const root of roots) {
+        expect(root.matches('.new-input[data-v-page]')).toBe(true)
+        expect(root.classList.contains('custom-input')).toBe(false)
+      }
+    }
+  )
+
   test('Input 占位节点只继承外部类来源的作用域', async () => {
     const Field = vue.defineVaporComponent({
       __scopeId: 'data-v-field',

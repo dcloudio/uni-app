@@ -40,7 +40,7 @@ const vaporProps = /*#__PURE__*/ extend({}, props, {
 export default /*#__PURE__*/ defineBuiltInComponent({
   name: 'Input',
   props: vaporProps,
-  externalClasses: ['placeholder-class'],
+  externalClasses: ['class', 'placeholder-class'],
   inheritAttrs: false,
   // 原生 change 由 useField 拦截，避免在原生根节点上额外调用组件监听器。
   emits: ['change', ...emits],

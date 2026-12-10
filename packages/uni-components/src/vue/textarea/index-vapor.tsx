@@ -52,7 +52,7 @@ export default /*#__PURE__*/ defineBuiltInComponent({
   name: 'Textarea',
   props: vaporProps,
   emits,
-  externalClasses: ['placeholder-class'],
+  externalClasses: ['class', 'placeholder-class'],
   inheritAttrs: false,
   rootElement: { name: 'uni-textarea', class: UniTextareaElement },
   //#if _X_VAPOR_SSR_
