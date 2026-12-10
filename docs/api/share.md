@@ -52,7 +52,7 @@
 | 0 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 图文 |
 | 1 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 纯文字 |
 | 2 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 纯图片 |
-| 3 | 运行环境: Vapor; Web: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; Android: x; iOS: x; HarmonyOS: x | 音乐 |
+| 3 | Web: x; Android: x; iOS: x; HarmonyOS: x | 音乐 |
 | 4 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 视频 |
 | 5 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 小程序 |
 
@@ -62,7 +62,7 @@
 | :- |  :-: | :- |
 | "WXSceneSession" | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 分享到聊天界面 |
 | "WXSceneTimeline" | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 分享到朋友圈 |
-| "WXSceneFavorite" | 运行环境: Vapor; Web: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; Android: x; iOS: x; HarmonyOS: x | 分享微信收藏 |
+| "WXSceneFavorite" | Web: x; Android: x; iOS: x; HarmonyOS: x | 分享微信收藏 |
 
 ##### miniProgram 的属性描述
 

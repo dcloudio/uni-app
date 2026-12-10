@@ -13,7 +13,7 @@
 本API是 [editor组件](../component/editor.md) 的上下文对象。
 
 ### createEditorContextAsync 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=createEditorContextAsync&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=createEditorContextAsync&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","5.08","5.08","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.21","5.11","5.08"],["VDOM","5.08","5.08","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.08","5.08","5.08"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[2,3]},{"group":0,"environment":"vdom","sharedColumns":[2,3]}],"status":"PARTIALLY_SUPPORTED"}' />
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=createEditorContextAsync&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=createEditorContextAsync&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","5.08","5.08","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.21","5.11","5.08"],["VDOM","5.08","5.08","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.08","5.08","5.08"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,6]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,6]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
@@ -38,7 +38,7 @@
 format
 修改样式
 ##### format 兼容性 <Help /> 
-运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
+Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
 
 ##### 参数 
 
@@ -53,7 +53,7 @@ format
 insertDivider
 插入分割线
 ##### insertDivider 兼容性 <Help /> 
-运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
+Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
 
 ##### 参数 
 
@@ -65,27 +65,27 @@ insertDivider
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| success | (res: [UniEditorElementOptionsSuccessRes](#unieditorelementoptionssuccessres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
+| success | (res: [UniEditorElementOptionsSuccessRes](#unieditorelementoptionssuccessres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
 
 ###### UniEditorElementOptionsSuccessRes 的属性值 @unieditorelementoptionssuccessres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsFailRes 的属性值 @unieditorelementoptionsfailres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsCompleteRes 的属性值 @unieditorelementoptionscompleteres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 
 
@@ -93,7 +93,7 @@ insertDivider
 insertImage
 插入图片
 ##### insertImage 兼容性 <Help /> 
-运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
+Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
 
 ##### 参数 
 
@@ -105,33 +105,33 @@ insertImage
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| src | string | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| alt | string | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| width | string | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| height | string | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| extClass | string | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| data | any | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| success | (res: [UniEditorElementOptionsSuccessRes](#unieditorelementoptionssuccessres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
+| src | string | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| alt | string | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| width | string | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| height | string | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| extClass | string | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| data | any | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| success | (res: [UniEditorElementOptionsSuccessRes](#unieditorelementoptionssuccessres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
 
 ###### UniEditorElementOptionsSuccessRes 的属性值 @unieditorelementoptionssuccessres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsFailRes 的属性值 @unieditorelementoptionsfailres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsCompleteRes 的属性值 @unieditorelementoptionscompleteres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 
 
@@ -139,7 +139,7 @@ insertImage
 insertText
 覆盖当前选区，设置一段文本
 ##### insertText 兼容性 <Help /> 
-运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
+Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
 
 ##### 参数 
 
@@ -151,28 +151,28 @@ insertText
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| text | string | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| success | (res: [UniEditorElementOptionsSuccessRes](#unieditorelementoptionssuccessres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
+| text | string | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| success | (res: [UniEditorElementOptionsSuccessRes](#unieditorelementoptionssuccessres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
 
 ###### UniEditorElementOptionsSuccessRes 的属性值 @unieditorelementoptionssuccessres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsFailRes 的属性值 @unieditorelementoptionsfailres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsCompleteRes 的属性值 @unieditorelementoptionscompleteres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 
 
@@ -180,7 +180,7 @@ insertText
 insertLink
 插入链接
 ##### insertLink 兼容性 <Help /> 
-运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
+Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
 
 ##### 参数 
 
@@ -192,29 +192,29 @@ insertLink
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| text | string | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| href | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| success | (res: [UniEditorElementOptionsSuccessRes](#unieditorelementoptionssuccessres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
+| text | string | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| href | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| success | (res: [UniEditorElementOptionsSuccessRes](#unieditorelementoptionssuccessres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
 
 ###### UniEditorElementOptionsSuccessRes 的属性值 @unieditorelementoptionssuccessres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsFailRes 的属性值 @unieditorelementoptionsfailres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsCompleteRes 的属性值 @unieditorelementoptionscompleteres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 
 
@@ -247,19 +247,19 @@ insertMention
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsFailRes 的属性值 @unieditorelementoptionsfailres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsCompleteRes 的属性值 @unieditorelementoptionscompleteres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 
 
@@ -267,7 +267,7 @@ insertMention
 setContents
 初始化编辑器内容，html和delta同时存在时仅delta生效
 ##### setContents 兼容性 <Help /> 
-运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
+Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
 
 ##### 参数 
 
@@ -279,29 +279,29 @@ setContents
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| delta | any | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| html | string | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| success | (res: [UniEditorElementOptionsSuccessRes](#unieditorelementoptionssuccessres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
+| delta | any | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| html | string | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| success | (res: [UniEditorElementOptionsSuccessRes](#unieditorelementoptionssuccessres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
 
 ###### UniEditorElementOptionsSuccessRes 的属性值 @unieditorelementoptionssuccessres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsFailRes 的属性值 @unieditorelementoptionsfailres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsCompleteRes 的属性值 @unieditorelementoptionscompleteres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 
 
@@ -309,7 +309,7 @@ setContents
 getContents
 获取编辑器内容
 ##### getContents 兼容性 <Help /> 
-运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
+Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
 
 ##### 参数 
 
@@ -321,30 +321,30 @@ getContents
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| success | (res: [UniEditorElementGetContentsOptionsRes](#unieditorelementgetcontentsoptionsres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
+| success | (res: [UniEditorElementGetContentsOptionsRes](#unieditorelementgetcontentsoptionsres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
 
 ###### UniEditorElementGetContentsOptionsRes 的属性值 @unieditorelementgetcontentsoptionsres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| delta | any | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| html | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| text | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| delta | any | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| html | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| text | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsFailRes 的属性值 @unieditorelementoptionsfailres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsCompleteRes 的属性值 @unieditorelementoptionscompleteres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 
 
@@ -352,7 +352,7 @@ getContents
 clear
 清空编辑器内容
 ##### clear 兼容性 <Help /> 
-运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
+Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
 
 ##### 参数 
 
@@ -364,27 +364,27 @@ clear
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| success | (res: [UniEditorElementOptionsSuccessRes](#unieditorelementoptionssuccessres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
+| success | (res: [UniEditorElementOptionsSuccessRes](#unieditorelementoptionssuccessres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
 
 ###### UniEditorElementOptionsSuccessRes 的属性值 @unieditorelementoptionssuccessres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsFailRes 的属性值 @unieditorelementoptionsfailres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsCompleteRes 的属性值 @unieditorelementoptionscompleteres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 
 
@@ -392,7 +392,7 @@ clear
 removeFormat
 清除当前选区的样式
 ##### removeFormat 兼容性 <Help /> 
-运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
+Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
 
 ##### 参数 
 
@@ -404,27 +404,27 @@ removeFormat
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| success | (res: [UniEditorElementOptionsSuccessRes](#unieditorelementoptionssuccessres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
+| success | (res: [UniEditorElementOptionsSuccessRes](#unieditorelementoptionssuccessres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
 
 ###### UniEditorElementOptionsSuccessRes 的属性值 @unieditorelementoptionssuccessres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsFailRes 的属性值 @unieditorelementoptionsfailres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsCompleteRes 的属性值 @unieditorelementoptionscompleteres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 
 
@@ -432,7 +432,7 @@ removeFormat
 undo
 撤销
 ##### undo 兼容性 <Help /> 
-运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
+Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
 
 ##### 参数 
 
@@ -444,27 +444,27 @@ undo
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| success | (res: [UniEditorElementOptionsSuccessRes](#unieditorelementoptionssuccessres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
+| success | (res: [UniEditorElementOptionsSuccessRes](#unieditorelementoptionssuccessres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
 
 ###### UniEditorElementOptionsSuccessRes 的属性值 @unieditorelementoptionssuccessres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsFailRes 的属性值 @unieditorelementoptionsfailres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsCompleteRes 的属性值 @unieditorelementoptionscompleteres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 
 
@@ -472,7 +472,7 @@ undo
 redo
 恢复
 ##### redo 兼容性 <Help /> 
-运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
+Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
 
 ##### 参数 
 
@@ -484,27 +484,27 @@ redo
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| success | (res: [UniEditorElementOptionsSuccessRes](#unieditorelementoptionssuccessres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
+| success | (res: [UniEditorElementOptionsSuccessRes](#unieditorelementoptionssuccessres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
 
 ###### UniEditorElementOptionsSuccessRes 的属性值 @unieditorelementoptionssuccessres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsFailRes 的属性值 @unieditorelementoptionsfailres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsCompleteRes 的属性值 @unieditorelementoptionscompleteres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 
 
@@ -512,7 +512,7 @@ redo
 getSelectionText
 获取编辑器已选区域内的纯文本内容。当编辑器失焦或未选中一段区间时，返回内容为空。
 ##### getSelectionText 兼容性 <Help /> 
-运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
+Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
 
 ##### 参数 
 
@@ -524,28 +524,28 @@ getSelectionText
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| success | (res: [UniEditorElementGetSelectionTextOptionsRes](#unieditorelementgetselectiontextoptionsres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
+| success | (res: [UniEditorElementGetSelectionTextOptionsRes](#unieditorelementgetselectiontextoptionsres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
 
 ###### UniEditorElementGetSelectionTextOptionsRes 的属性值 @unieditorelementgetselectiontextoptionsres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| text | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| text | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsFailRes 的属性值 @unieditorelementoptionsfailres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsCompleteRes 的属性值 @unieditorelementoptionscompleteres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 
 
@@ -553,7 +553,7 @@ getSelectionText
 scrollIntoView
 使得编辑器光标处滚动到窗口可视区域内。
 ##### scrollIntoView 兼容性 <Help /> 
-运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
+Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
 
 ##### 参数 
 
@@ -565,27 +565,27 @@ scrollIntoView
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| success | (res: [UniEditorElementOptionsSuccessRes](#unieditorelementoptionssuccessres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
+| success | (res: [UniEditorElementOptionsSuccessRes](#unieditorelementoptionssuccessres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
 
 ###### UniEditorElementOptionsSuccessRes 的属性值 @unieditorelementoptionssuccessres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsFailRes 的属性值 @unieditorelementoptionsfailres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsCompleteRes 的属性值 @unieditorelementoptionscompleteres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 
 
@@ -593,7 +593,7 @@ scrollIntoView
 blur
 编辑器失焦，同时收起键盘
 ##### blur 兼容性 <Help /> 
-运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
+Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08
 
 ##### 参数 
 
@@ -605,27 +605,27 @@ blur
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| success | (res: [UniEditorElementOptionsSuccessRes](#unieditorelementoptionssuccessres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
-| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
+| success | (res: [UniEditorElementOptionsSuccessRes](#unieditorelementoptionssuccessres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| fail | (res: [UniEditorElementOptionsFailRes](#unieditorelementoptionsfailres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| complete | (res: [UniEditorElementOptionsCompleteRes](#unieditorelementoptionscompleteres-values)) => void | 否 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 
 
 ###### UniEditorElementOptionsSuccessRes 的属性值 @unieditorelementoptionssuccessres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsFailRes 的属性值 @unieditorelementoptionsfailres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 ###### UniEditorElementOptionsCompleteRes 的属性值 @unieditorelementoptionscompleteres-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 是 | Web: 5.08; 微信小程序: 5.08; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 
 

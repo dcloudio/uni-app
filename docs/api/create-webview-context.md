@@ -31,7 +31,7 @@ let wv = uni.getElementById("wv1") as UniWebViewElement
 ```
 
 ### createWebViewContext 兼容性 <Help /> 
-运行环境: Vapor; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.08; 运行环境: VDOM; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.08
+支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.08
 
 
 ### 参数 
@@ -106,7 +106,7 @@ evalJS
 getContentHeight
 获取webview内容高度
 ##### getContentHeight 兼容性 <Help /> 
-运行环境: Vapor; Android: 4.63; iOS: 4.63; HarmonyOS: 5.08; 运行环境: VDOM; Android: 4.63; iOS: 4.63; HarmonyOS: 5.08
+Android: 4.63; iOS: 4.63; HarmonyOS: 5.08
 
 
 
@@ -244,7 +244,7 @@ evalJS
 getContentHeight
 获取webview内容高度
 ##### getContentHeight 兼容性 <Help /> 
-运行环境: Vapor; Web: x; Android: 4.63; iOS: 4.63; HarmonyOS: 5.08; 运行环境: VDOM; Web: x; Android: 4.63; iOS: 4.63; HarmonyOS: 5.08
+Web: x; Android: 4.63; iOS: 4.63; HarmonyOS: 5.08
 
 
 

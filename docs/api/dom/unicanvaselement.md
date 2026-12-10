@@ -56,14 +56,14 @@ UniCanvasElement -- Extends --> UniElement
 创造 Blob 对象
 
 ##### toBlob 兼容性 <Help /> 
-运行环境: Vapor; Web: 4.21; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.21; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: 
+运行环境: uni-app x; Web: 4.21; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: 
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| callback | BlobCallback | 是 | 运行环境: Vapor; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS:  | 
+| callback | BlobCallback | 是 | 运行环境: uni-app x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS:  | 
 
 
 

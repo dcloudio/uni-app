@@ -74,13 +74,13 @@ restart
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| options | **UniAppRestartOptions** | 否 | 运行环境: Vapor; Web: x; HarmonyOS: x; 运行环境: VDOM; Web: x; HarmonyOS: x |
+| options | **UniAppRestartOptions** | 否 | Web: x; HarmonyOS: x |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| url | string | 否 | 运行环境: Vapor; Web: x; HarmonyOS: x; 运行环境: VDOM; Web: x; HarmonyOS: x | 重启直达页面路径。路径后可以带参数，参数与路径之间使用 ? 分隔，参数键与参数值用 = 相连，不同参数用 & 分隔，如 'path?key=value&key2=value2' | 
+| url | string | 否 | Web: x; HarmonyOS: x | 重启直达页面路径。路径后可以带参数，参数与路径之间使用 ? 分隔，参数键与参数值用 = 相连，不同参数用 & 分隔，如 'path?key=value&key2=value2' | 
 
 
  

@@ -672,8 +672,8 @@ getFileInfo
 | :- |  :-: | :- |
 | "md5" | Web: x | md5 算法 |
 | "sha1" | Web: x | sha1 算法 |
-| "sha256" | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31 | sha256 算法 |
-| "none" | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31 | 不计算摘要，digest 字段返回空字符串 |
+| "sha256" | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31 | sha256 算法 |
+| "none" | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31 | 不计算摘要，digest 字段返回空字符串 |
 
 ###### GetFileInfoSuccessResult 的属性值 @getfileinfosuccessresult-values 
 
@@ -1605,7 +1605,7 @@ removeSavedFile
 readCompressedFile
 读取指定压缩类型的本地文件内容
 ##### readCompressedFile 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x
+Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x
 
 ##### 参数 
 
@@ -1617,17 +1617,17 @@ readCompressedFile
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x | 要读取的文件的路径 (本地用户文件或代码包文件)，app-android平台支持代码包文件目录 |
-| compressionAlgorithm | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x | 文件压缩类型，目前仅支持 'br'。 |
-| success | (res: [ReadCompressedFileResult](#readcompressedfileresult-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x | 接口调用的回调函数 |
-| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x | 通用的错误返回结果回调 |
-| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x | 通用的结束返回结果回调 | 
+| filePath | [string.URIString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x | 要读取的文件的路径 (本地用户文件或代码包文件)，app-android平台支持代码包文件目录 |
+| compressionAlgorithm | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x | 文件压缩类型，目前仅支持 'br'。 |
+| success | (res: [ReadCompressedFileResult](#readcompressedfileresult-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x | 接口调用的回调函数 |
+| fail | (res: [FileSystemManagerFail](#filesystemmanagerfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x | 通用的错误返回结果回调 |
+| complete | (res: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x | 通用的结束返回结果回调 | 
 
 ###### ReadCompressedFileResult 的属性值 @readcompressedfileresult-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| data | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x |
+| data | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x |
 
 ###### FileSystemManagerFail 的属性值 @filesystemmanagerfail-values 
 
@@ -1674,7 +1674,7 @@ readCompressedFile
 readCompressedFileSync
 同步读取指定压缩类型的本地文件内容
 ##### readCompressedFileSync 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x
+Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.13; iOS: 4.61; HarmonyOS: x
 
 ##### 参数 
 
@@ -2187,7 +2187,7 @@ unzip
 unzipSync
 解压文件
 ##### unzipSync 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: 系统版本; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: ; HarmonyOS: 7.0 (26.0.0)
+运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: 系统版本; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: ; HarmonyOS: 7.0 (26.0.0)
 
 ##### 参数 
 
@@ -2199,8 +2199,8 @@ unzipSync
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| zipFilePath | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: 系统版本; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: ; HarmonyOS: 7.0 (26.0.0) | 源文件路径，支持本地路径, 只可以是 zip 压缩文件 |
-| targetPath | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: 系统版本; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: ; HarmonyOS: 7.0 (26.0.0) | 目标目录路径, 支持本地路径 | 
+| zipFilePath | string | 是 | 运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: 系统版本; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: ; HarmonyOS: 7.0 (26.0.0) | 源文件路径，支持本地路径, 只可以是 zip 压缩文件 |
+| targetPath | string | 是 | 运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: 系统版本; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: ; HarmonyOS: 7.0 (26.0.0) | 目标目录路径, 支持本地路径 | 
 
 
 ##### 返回值 

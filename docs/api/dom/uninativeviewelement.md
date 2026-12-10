@@ -22,14 +22,14 @@ UniNativeViewElement -- Extends --> UniElement
 绑定安卓平台原生view
 
 ##### bindAndroidView 兼容性 <Help /> 
-运行环境: Vapor; Android: 4.31; iOS: x; HarmonyOS: x; 运行环境: VDOM; Android: 4.31; iOS: x; HarmonyOS: x
+Android: 4.31; iOS: x; HarmonyOS: x
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| view | View | 是 | 运行环境: Vapor; iOS: x; HarmonyOS: x; 运行环境: VDOM; iOS: x; HarmonyOS: x | 
+| view | View | 是 | iOS: x; HarmonyOS: x | 
 
 
 
@@ -41,14 +41,14 @@ UniNativeViewElement -- Extends --> UniElement
 绑定IOS平台原生view
 
 ##### bindIOSView 兼容性 <Help /> 
-运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Android: ; iOS: 4.31; HarmonyOS: 
+运行环境: uni-app x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Android: ; iOS: 4.31; HarmonyOS: 
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| view | UIView | 是 | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Android: ; iOS: 4.31; HarmonyOS:  | 
+| view | UIView | 是 | 运行环境: uni-app x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Android: ; iOS: 4.31; HarmonyOS:  | 
 
 
 
