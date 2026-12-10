@@ -153,21 +153,18 @@ onLaunch(() => {
 
 支付宝小程序不支持 `rewriteRoute`。微信小程序还受到基础库、客户端及运行环境限制，相关限制详见[平台差异](#app-route-open-type)。
 
-::: sourceCode
 ## uni.onAppRoute(callback) @onapproute
 
-> issues: https://issues.dcloud.net.cn/?mid=api.page.app-route.onAppRoute
+[issues](<https://issues.dcloud.net.cn/?mid=api.page.app-route.onAppRoute>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-route>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-route
-
-:::
 
 监听应用路由成功后的事件。
 
 
 ### onAppRoute 兼容性 <Help /> 
-Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-route/wx.onAppRoute.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onAppRoute&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 5.25 | 5.25 | 5.31 | 5.25 | 5.25 | 5.25 |
 
 
 ### 参数 
@@ -180,16 +177,16 @@ Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| path | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面路径，不包含开头的斜杠 |
-| query | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面参数 |
-| openType | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 应用路由类型。 |
-| notFound | boolean | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面是否不存在。支付宝小程序不提供该信息，固定为 false |
-| timeStamp | number | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 事件触发时的时间戳 |
-| routeEventId | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由事件唯一标识 |
-| page | IAnyObject | 否 | 微信小程序: 4.41 | 当前打开页面的相关配置<br/> |
-| pipMode | string | 否 | 微信小程序: 4.41 | 可选值：<br/>- 'min': 视频页面缩小为小窗;<br/>- 'max': 视频小窗还原为页面;<br/> |
-| renderer | string | 否 | 微信小程序: 4.41 | 渲染引擎<br/><br/>可选值：<br/>- 'webview': Webview 渲染引擎;<br/>- 'skyline': Skyline 渲染引擎;<br/>- 'xr-frame': xr-frame 解决方案;<br/> |
-| webviewId | number | 否 | 微信小程序: 4.41 | 当前页面 id<br/> |
+| path | string | 是 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面路径，不包含开头的斜杠 |
+| query | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面参数 |
+| openType | string | 是 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 应用路由类型。 |
+| notFound | boolean | 是 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面是否不存在。支付宝小程序不提供该信息，固定为 false |
+| timeStamp | number | 是 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 事件触发时的时间戳 |
+| routeEventId | string | 是 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由事件唯一标识 |
+| page | IAnyObject | 否 | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 当前打开页面的相关配置<br/> |
+| pipMode | string | 否 | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 可选值：<br/>- 'min': 视频页面缩小为小窗;<br/>- 'max': 视频小窗还原为页面;<br/> |
+| renderer | string | 否 | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 渲染引擎<br/><br/>可选值：<br/>- 'webview': Webview 渲染引擎;<br/>- 'skyline': Skyline 渲染引擎;<br/>- 'xr-frame': xr-frame 解决方案;<br/> |
+| webviewId | number | 否 | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 当前页面 id<br/> |
 
 #### openType 的属性描述
 
@@ -222,7 +219,7 @@ Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 
 
 
 
-<!-- UTSAPIJSON.onAppRoute.example -->
+
 
 
 
@@ -244,21 +241,18 @@ uni.onAppRoute(appRouteCallback)
 uni.offAppRoute(appRouteCallback)
 ```
 
-::: sourceCode
 ## uni.offAppRoute(callback?) @offapproute
 
-> issues: https://issues.dcloud.net.cn/?mid=api.page.app-route.offAppRoute
+[issues](<https://issues.dcloud.net.cn/?mid=api.page.app-route.offAppRoute>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-route>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-route
-
-:::
 
 取消监听应用路由事件。不传 callback 时移除全部监听器。
 
 
 ### offAppRoute 兼容性 <Help /> 
-Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-route/wx.offAppRoute.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offAppRoute&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 5.25 | 5.25 | 5.31 | 5.25 | 5.25 | 5.25 |
 
 
 ### 参数 
@@ -271,16 +265,16 @@ Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| path | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面路径，不包含开头的斜杠 |
-| query | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面参数 |
-| openType | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 应用路由类型。 |
-| notFound | boolean | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面是否不存在。支付宝小程序不提供该信息，固定为 false |
-| timeStamp | number | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 事件触发时的时间戳 |
-| routeEventId | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由事件唯一标识 |
-| page | IAnyObject | 否 | 微信小程序: 4.41 | 当前打开页面的相关配置<br/> |
-| pipMode | string | 否 | 微信小程序: 4.41 | 可选值：<br/>- 'min': 视频页面缩小为小窗;<br/>- 'max': 视频小窗还原为页面;<br/> |
-| renderer | string | 否 | 微信小程序: 4.41 | 渲染引擎<br/><br/>可选值：<br/>- 'webview': Webview 渲染引擎;<br/>- 'skyline': Skyline 渲染引擎;<br/>- 'xr-frame': xr-frame 解决方案;<br/> |
-| webviewId | number | 否 | 微信小程序: 4.41 | 当前页面 id<br/> |
+| path | string | 是 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面路径，不包含开头的斜杠 |
+| query | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面参数 |
+| openType | string | 是 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 应用路由类型。 |
+| notFound | boolean | 是 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面是否不存在。支付宝小程序不提供该信息，固定为 false |
+| timeStamp | number | 是 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 事件触发时的时间戳 |
+| routeEventId | string | 是 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由事件唯一标识 |
+| page | IAnyObject | 否 | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 当前打开页面的相关配置<br/> |
+| pipMode | string | 否 | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 可选值：<br/>- 'min': 视频页面缩小为小窗;<br/>- 'max': 视频小窗还原为页面;<br/> |
+| renderer | string | 否 | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 渲染引擎<br/><br/>可选值：<br/>- 'webview': Webview 渲染引擎;<br/>- 'skyline': Skyline 渲染引擎;<br/>- 'xr-frame': xr-frame 解决方案;<br/> |
+| webviewId | number | 否 | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 当前页面 id<br/> |
 
 #### openType 的属性描述
 
@@ -313,7 +307,7 @@ Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 
 
 
 
-<!-- UTSAPIJSON.offAppRoute.example -->
+
 
 
 
@@ -341,21 +335,18 @@ uni.offAppRoute()
 
 `onAppRoute` 和 `onBeforeAppRoute` 的监听器相互独立，清空其中一类不会影响另一类。
 
-::: sourceCode
 ## uni.onBeforeAppRoute(callback) @onbeforeapproute
 
-> issues: https://issues.dcloud.net.cn/?mid=api.page.app-route.onBeforeAppRoute
+[issues](<https://issues.dcloud.net.cn/?mid=api.page.app-route.onBeforeAppRoute>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-route>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-route
-
-:::
 
 监听应用路由发生前的事件。
 
 
 ### onBeforeAppRoute 兼容性 <Help /> 
-Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-route/wx.onBeforeAppRoute.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onBeforeAppRoute&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 5.25 | 5.25 | 5.31 | 5.25 | 5.25 | 5.25 |
 
 
 ### 参数 
@@ -368,15 +359,15 @@ Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| path | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面路径，不包含开头的斜杠 |
-| query | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面参数 |
-| openType | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 应用路由类型。 |
-| notFound | boolean | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面是否不存在。支付宝小程序不提供该信息，固定为 false |
-| routeEventId | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由事件唯一标识 |
-| page | IAnyObject | 否 | 微信小程序: 4.41 | 当前打开页面的相关配置<br/> |
-| pipMode | string | 否 | 微信小程序: 4.41 | 可选值：<br/>- 'min': 视频页面缩小为小窗;<br/>- 'max': 视频小窗还原为页面;<br/> |
-| renderer | string | 否 | 微信小程序: 4.41 | 渲染引擎<br/><br/>可选值：<br/>- 'webview': Webview 渲染引擎;<br/>- 'skyline': Skyline 渲染引擎;<br/>- 'xr-frame': xr-frame 解决方案;<br/> |
-| webviewId | number | 否 | 微信小程序: 4.41 | 当前页面 id<br/> |
+| path | string | 是 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面路径，不包含开头的斜杠 |
+| query | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面参数 |
+| openType | string | 是 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 应用路由类型。 |
+| notFound | boolean | 是 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面是否不存在。支付宝小程序不提供该信息，固定为 false |
+| routeEventId | string | 是 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由事件唯一标识 |
+| page | IAnyObject | 否 | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 当前打开页面的相关配置<br/> |
+| pipMode | string | 否 | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 可选值：<br/>- 'min': 视频页面缩小为小窗;<br/>- 'max': 视频小窗还原为页面;<br/> |
+| renderer | string | 否 | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 渲染引擎<br/><br/>可选值：<br/>- 'webview': Webview 渲染引擎;<br/>- 'skyline': Skyline 渲染引擎;<br/>- 'xr-frame': xr-frame 解决方案;<br/> |
+| webviewId | number | 否 | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 当前页面 id<br/> |
 
 #### openType 的属性描述
 
@@ -409,7 +400,7 @@ Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 
 
 
 
-<!-- UTSAPIJSON.onBeforeAppRoute.example -->
+
 
 
 
@@ -431,21 +422,18 @@ onLaunch(() => {
 
 同一个 `routeEventId` 对应的 `onBeforeAppRoute` 最多触发一次。重写后的目标会作为新一轮路由再次触发 `onBeforeAppRoute`，并使用新的 `routeEventId`。
 
-::: sourceCode
 ## uni.offBeforeAppRoute(callback?) @offbeforeapproute
 
-> issues: https://issues.dcloud.net.cn/?mid=api.page.app-route.offBeforeAppRoute
+[issues](<https://issues.dcloud.net.cn/?mid=api.page.app-route.offBeforeAppRoute>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-route>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-route
-
-:::
 
 取消监听应用路由前置事件。不传 callback 时移除全部监听器。
 
 
 ### offBeforeAppRoute 兼容性 <Help /> 
-Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-route/wx.offBeforeAppRoute.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offBeforeAppRoute&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 5.25 | 5.25 | 5.31 | 5.25 | 5.25 | 5.25 |
 
 
 ### 参数 
@@ -458,15 +446,15 @@ Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| path | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面路径，不包含开头的斜杠 |
-| query | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面参数 |
-| openType | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 应用路由类型。 |
-| notFound | boolean | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面是否不存在。支付宝小程序不提供该信息，固定为 false |
-| routeEventId | string | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由事件唯一标识 |
-| page | IAnyObject | 否 | 微信小程序: 4.41 | 当前打开页面的相关配置<br/> |
-| pipMode | string | 否 | 微信小程序: 4.41 | 可选值：<br/>- 'min': 视频页面缩小为小窗;<br/>- 'max': 视频小窗还原为页面;<br/> |
-| renderer | string | 否 | 微信小程序: 4.41 | 渲染引擎<br/><br/>可选值：<br/>- 'webview': Webview 渲染引擎;<br/>- 'skyline': Skyline 渲染引擎;<br/>- 'xr-frame': xr-frame 解决方案;<br/> |
-| webviewId | number | 否 | 微信小程序: 4.41 | 当前页面 id<br/> |
+| path | string | 是 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面路径，不包含开头的斜杠 |
+| query | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面参数 |
+| openType | string | 是 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 应用路由类型。 |
+| notFound | boolean | 是 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由页面是否不存在。支付宝小程序不提供该信息，固定为 false |
+| routeEventId | string | 是 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 路由事件唯一标识 |
+| page | IAnyObject | 否 | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 当前打开页面的相关配置<br/> |
+| pipMode | string | 否 | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 可选值：<br/>- 'min': 视频页面缩小为小窗;<br/>- 'max': 视频小窗还原为页面;<br/> |
+| renderer | string | 否 | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 渲染引擎<br/><br/>可选值：<br/>- 'webview': Webview 渲染引擎;<br/>- 'skyline': Skyline 渲染引擎;<br/>- 'xr-frame': xr-frame 解决方案;<br/> |
+| webviewId | number | 否 | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 当前页面 id<br/> |
 
 #### openType 的属性描述
 
@@ -499,7 +487,7 @@ Web: 5.25; 微信小程序: 5.25; 支付宝小程序: 5.31; Android: 5.25; iOS: 
 
 
 
-<!-- UTSAPIJSON.offBeforeAppRoute.example -->
+
 
 
 
@@ -519,67 +507,64 @@ uni.offBeforeAppRoute(beforeAppRouteCallback)
 uni.offBeforeAppRoute()
 ```
 
-::: sourceCode
 ## uni.rewriteRoute(options) @rewriteroute
 
-> issues: https://issues.dcloud.net.cn/?mid=api.page.app-route.rewriteRoute
+[issues](<https://issues.dcloud.net.cn/?mid=api.page.app-route.rewriteRoute>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-route>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-route
-
-:::
 
 在应用路由前置事件回调中重写当前路由。
 
 
 ### rewriteRoute 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/route/wx.rewriteRoute.html","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=rewriteRoute&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["5.25","5.25","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.25","5.25","5.25"]],"rowMetadata":[{"group":0,"environment":"page"}],"status":"PARTIALLY_SUPPORTED"}' />
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/route/wx.rewriteRoute.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=rewriteRoute&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 5.25 | 5.25 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 5.25 | 5.25 | 5.25 |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| options | **RewriteRouteOptions** | 是 | 支付宝小程序: x |
+| options | **RewriteRouteOptions** | 是 | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=rewriteRoute&pageIndex=1&pageSize=10&source=doc_top&type=all>): x |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| url | string ([string.PageURIString](/uts/data-type.md#ide-string)) | 是 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 重写后的页面路径 |
-| preserveQuery | boolean | 否 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 是否保留原路由参数，默认 false |
-| success | (result: [RewriteRouteSuccess](#rewriteroutesuccess-values)) => void | 否 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 接口调用成功的回调函数 |
-| fail | (result: [RewriteRouteFail](#rewriteroutefail-values)) => void | 否 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 接口调用失败的回调函数 |
-| complete | (result: [RewriteRouteComplete](#rewriteroutecomplete-values)) => void | 否 | Web: 5.25; 微信小程序: 5.25; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 接口调用结束的回调函数 | 
+| url | string ([string.PageURIString](/uts/data-type.md#ide-string)) | 是 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 重写后的页面路径 |
+| preserveQuery | boolean | 否 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 是否保留原路由参数，默认 false |
+| success | (result: [RewriteRouteSuccess](#rewriteroutesuccess-values)) => void | 否 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 接口调用成功的回调函数 |
+| fail | (result: [RewriteRouteFail](#rewriteroutefail-values)) => void | 否 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 接口调用失败的回调函数 |
+| complete | (result: [RewriteRouteComplete](#rewriteroutecomplete-values)) => void | 否 | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.25; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 接口调用结束的回调函数 | 
 
 #### RewriteRouteSuccess 的属性值 @rewriteroutesuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 支付宝小程序: x |
+| errMsg | string | 是 | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |
 
 #### RewriteRouteFail 的属性值 @rewriteroutefail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | 支付宝小程序: x | 路由错误码<br/>- 4: 框架内部异常 |
-| errSubject | string | 是 | 支付宝小程序: x | 统一错误主题（模块）名称 |
-| data | any | 否 | 支付宝小程序: x | 错误信息中包含的数据 |
+| errCode | number | 是 | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 路由错误码<br/>- 4: 框架内部异常 |
+| errSubject | string | 是 | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 统一错误主题（模块）名称 |
+| data | any | 否 | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 | 支付宝小程序: x |  |
+| errMsg | string | 是 | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |  |
 
 #### RewriteRouteComplete 的属性值 @rewriteroutecomplete-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 支付宝小程序: x |
+| errMsg | string | 是 | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |
 
 
 
 
 
 
-<!-- UTSAPIJSON.rewriteRoute.example -->
+
 
 
 
@@ -863,5 +848,5 @@ C -> onAppRoute(routeEventId=3)
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

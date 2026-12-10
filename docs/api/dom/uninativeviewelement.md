@@ -3,7 +3,10 @@
 native-view 元素对象
 
 ### UniNativeViewElement 兼容性 <Help /> 
- 运行环境: Vapor; Android: 4.31; iOS: 4.31; HarmonyOS: 5.0; 运行环境: VDOM; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61
+ | 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| Vapor | 4.31 | 4.31 | 5.0 |
+| VDOM |  |  | 4.61 |
 
 ```mermaid
 graph LR
@@ -22,7 +25,9 @@ UniNativeViewElement -- Extends --> UniElement
 绑定安卓平台原生view
 
 ##### bindAndroidView 兼容性 <Help /> 
-Android: 4.31; iOS: x; HarmonyOS: x
+| Android | iOS | HarmonyOS |
+| --- | --- | --- |
+| 4.31 | x | x |
 
 
 ##### 参数 
@@ -41,14 +46,17 @@ Android: 4.31; iOS: x; HarmonyOS: x
 绑定IOS平台原生view
 
 ##### bindIOSView 兼容性 <Help /> 
-运行环境: uni-app x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Android: ; iOS: 4.31; HarmonyOS: 
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| uni-app x | x | x | x |
+| VDOM UTS 插件 |  | 4.31 |  |
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| view | UIView | 是 | 运行环境: uni-app x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Android: ; iOS: 4.31; HarmonyOS:  | 
+| view | UIView | 是 | uni-app x: Android: x; iOS: x; HarmonyOS: x<br/>VDOM UTS 插件: Android: ; iOS: 4.31; HarmonyOS:  | 
 
 
 
@@ -60,7 +68,10 @@ Android: 4.31; iOS: x; HarmonyOS: x
 绑定鸿蒙 FrameNode
 
 ##### bindHarmonyFrameNode 兼容性 <Help /> 
-运行环境: Vapor; Android: x; iOS: x; HarmonyOS: 5.31; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: 4.61
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| Vapor | x | x | 5.31 |
+| VDOM |  |  | 4.61 |
 
 
 ##### 参数 
@@ -79,7 +90,10 @@ Android: 4.31; iOS: x; HarmonyOS: x
 绑定鸿蒙 wrapperBuilder
 
 ##### bindHarmonyWrappedBuilder 兼容性 <Help /> 
-运行环境: Vapor; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: 4.61
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| Vapor | x | x | 5.0 |
+| VDOM |  |  | 4.61 |
 
 
 ##### 参数 
@@ -105,7 +119,10 @@ Android: 4.31; iOS: x; HarmonyOS: x
 获取鸿蒙 FrameNode
 
 ##### getHarmonyFrameNode 兼容性 <Help /> 
-运行环境: Vapor; Android: x; iOS: x; HarmonyOS: 5.31; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: 4.61
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| Vapor | x | x | 5.31 |
+| VDOM |  |  | 4.61 |
 
 
 
@@ -125,7 +142,10 @@ Android: 4.31; iOS: x; HarmonyOS: x
 获取鸿蒙 BuilderNode
 
 ##### getHarmonyBuilderNode 兼容性 <Help /> 
-运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: 4.61
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| Vapor | x | x | x |
+| VDOM |  |  | 4.61 |
 
 
 
@@ -145,7 +165,10 @@ Android: 4.31; iOS: x; HarmonyOS: x
 获取鸿蒙 ComponentContent
 
 ##### getHarmonyComponentContent 兼容性 <Help /> 
-运行环境: Vapor; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: x
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| Vapor | x | x | 5.0 |
+| VDOM |  |  | x |
 
 
 
@@ -165,7 +188,10 @@ Android: 4.31; iOS: x; HarmonyOS: x
 绑定鸿蒙控制器
 
 ##### bindHarmonyController 兼容性 <Help /> 
-运行环境: Vapor; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: 4.61
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| Vapor | x | x | 5.0 |
+| VDOM |  |  | 4.61 |
 
 
 ##### 参数 

@@ -2,15 +2,10 @@
 source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-data-picker-x
 ---
 
-::: sourceCode
 ## uni-data-picker
 
-> issues: https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-data-picker
+[issues](<https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-data-picker>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-data-picker-x/components/uni-data-picker>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-data-picker-x/components/uni-data-picker
-
-:::
 
 通过本地数据或 datacom 数据的级联选择组件，支持单列和多列级联选择，列数没有限制，如果屏幕显示不全，顶部tab区域会左右滚动。
 
@@ -358,7 +353,10 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-data-pick
 
 
 ### 兼容性 <Help />
-运行环境: Vapor; Web: 5.33; Android: 5.33; iOS: 5.33; HarmonyOS: 5.33; 运行环境: VDOM; Web: 5.33; Android: 5.33; iOS: 5.33; HarmonyOS: 5.33
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| Vapor | 5.33 | 5.33 | 5.33 | 5.33 |
+| VDOM |  | 5.33 | 5.33 | 5.33 |
 
 
 ### 属性 
@@ -382,11 +380,11 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-data-pick
 | @update:modelValue | Event |
 | @inputclick | Event |
 
-<!-- UTSCOMJSON.uni-data-picker.fileFormates -->
 
 
 
-<!-- UTSCOMJSON.uni-data-picker.component_type -->
+
+
 
 
 
@@ -667,15 +665,10 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-data-pick
 
 
 
-::: sourceCode
 ## uni-data-picker-view
 
-> issues: https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-data-picker-view
+[issues](<https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-data-picker-view>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-data-picker-x/components/uni-data-picker-view>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-data-picker-x/components/uni-data-picker-view
-
-:::
 
 通过本地数据或 datacom 数据的级联选择组件，支持单列和多列级联选择，列数没有限制，如果屏幕显示不全，顶部tab区域会左右滚动。
 
@@ -684,7 +677,10 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-data-pick
 
 
 ### 兼容性 <Help />
-运行环境: Vapor; Web: 5.33; Android: 5.33; iOS: 5.33; HarmonyOS: 5.33; 运行环境: VDOM; Web: 5.33; Android: 5.33; iOS: 5.33; HarmonyOS: 5.33
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| Vapor | 5.33 | 5.33 | 5.33 | 5.33 |
+| VDOM |  | 5.33 | 5.33 | 5.33 |
 
 
 ### 属性 
@@ -703,11 +699,11 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-data-pick
 | @change | Event |
 | @update:modelValue | Event |
 
-<!-- UTSCOMJSON.uni-data-picker-view.fileFormates -->
 
 
 
-<!-- UTSCOMJSON.uni-data-picker-view.component_type -->
+
+
 
 
 

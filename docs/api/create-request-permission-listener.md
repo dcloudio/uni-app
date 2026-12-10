@@ -1,19 +1,16 @@
 <!-- ## uni.createRequestPermissionListener() @createrequestpermissionlistener -->
 
-::: sourceCode
 ## uni.createRequestPermissionListener() @createrequestpermissionlistener
 
-> issues: https://issues.dcloud.net.cn/?mid=api.device.createRequestPermissionListener
+[issues](<https://issues.dcloud.net.cn/?mid=api.device.createRequestPermissionListener>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-createRequestPermissionListener>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-createRequestPermissionListener
-
-:::
 
 创建一个监听权限申请的对象。
 
 ### createRequestPermissionListener 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"Web","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.0","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"rowMetadata":[{"group":0,"environment":"page"}],"status":"PARTIALLY_SUPPORTED"}' />
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.0 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
 
 
 app-android平台，可使用本API监听应用权限申请确认框的弹出和关闭。不管是哪处的业务代码在申请权限，当弹出和关闭权限申请确认框时均会触发本监听事件。
@@ -39,7 +36,9 @@ app-android平台，可使用本API监听应用权限申请确认框的弹出和
 onRequest
 监听申请系统权限
 ##### onRequest 兼容性 <Help /> 
-Web: x; Android: 4.0; iOS: x; HarmonyOS: x
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| x | 4.0 | x | x |
 
 ##### 参数 
 
@@ -53,7 +52,9 @@ Web: x; Android: 4.0; iOS: x; HarmonyOS: x
 onConfirm
 监听弹出系统权限授权框
 ##### onConfirm 兼容性 <Help /> 
-Web: x; Android: 4.0; iOS: x; HarmonyOS: x
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| x | 4.0 | x | x |
 
 ##### 参数 
 
@@ -67,7 +68,9 @@ Web: x; Android: 4.0; iOS: x; HarmonyOS: x
 onComplete
 监听权限申请完成
 ##### onComplete 兼容性 <Help /> 
-Web: x; Android: 4.0; iOS: x; HarmonyOS: x
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| x | 4.0 | x | x |
 
 ##### 参数 
 
@@ -81,7 +84,9 @@ Web: x; Android: 4.0; iOS: x; HarmonyOS: x
 stop
 取消所有监听
 ##### stop 兼容性 <Help /> 
-Web: x; Android: 4.0; iOS: x; HarmonyOS: x
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| x | 4.0 | x | x |
 
 
 
@@ -196,5 +201,5 @@ Web: x; Android: 4.0; iOS: x; HarmonyOS: x
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

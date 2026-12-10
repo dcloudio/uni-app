@@ -2,15 +2,10 @@
 source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-icons-x
 ---
 
-::: sourceCode
 ## uni-icons
 
-> issues: https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-icons
+[issues](<https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-icons>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-icons-x/components/uni-icons>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-icons-x/components/uni-icons
-
-:::
 
 
 
@@ -143,7 +138,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-icons-x
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| type | IconsType | "" | 运行环境: Vapor; Web: 5.36; 微信小程序: 5.36; 支付宝小程序: 5.36; Android: 5.21; iOS: 5.21; HarmonyOS: 5.21; 运行环境: VDOM; Web: 5.36; 微信小程序: 5.36; 支付宝小程序: 5.36; Android: ; iOS: ; HarmonyOS:  | 图标名称，取值范围见 icons.ts 导出的 IconsType，未传入或取值不存在时不显示图标 |
+| type | IconsType | "" | Web: 5.36; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-icons&sector=miniprogram>): 5.36; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-icons&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.36<br/>Vapor: Android: 5.21; iOS: 5.21; HarmonyOS: 5.21<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 图标名称，取值范围见 icons.ts 导出的 IconsType，未传入或取值不存在时不显示图标 |
 
 #### type 的属性描述
 
@@ -241,11 +236,11 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-icons-x
 | up |
 | weixin |
 
-<!-- UTSCOMJSON.uni-icons.fileFormates -->
 
 
 
-<!-- UTSCOMJSON.uni-icons.component_type -->
+
+
 
 
 

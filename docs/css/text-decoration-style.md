@@ -6,7 +6,10 @@ text-decoration-style 属性用于设置元素中文本的修饰线样式，线�
 
 
 ### uni-app x 兼容性 <Help />
-运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| Vapor | 4.0 | x | x | x |
+| VDOM |  |  |  |  |
 
 
 ### App平台拍平（flatten）兼容性 <Help /> @flatten_compatibility
@@ -32,10 +35,10 @@ text-decoration-style: solid | double | dotted | dashed | wavy;
 ### text-decoration-style 的属性值
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
-| solid | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 实线。 |
-| dashed | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 虚线。 |
-| dotted | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 点划线。 |
-| wavy | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 波浪线。 |
+| solid | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 实线。 |
+| dashed | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 虚线。 |
+| dotted | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 点划线。 |
+| wavy | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 波浪线。 |
 
 
 

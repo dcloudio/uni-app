@@ -16,19 +16,23 @@ TextEncoder 接受码位流作为输入，并提供 UTF-8 字节流作为输出�
 
 
 
-<!-- UTSJSON.TextEncoder.encoding.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: √; Android: 4.31; iOS: 4.71; HarmonyOS: 4.71
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| √ | 4.31 | 4.71 | 4.71 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | x | √ |
 
 
-<!-- UTSJSON.TextEncoder.encoding.tutorial -->
+
 
 
 ## 实例方法
@@ -64,11 +68,15 @@ TextEncoder.encode() 方法接受一个字符串作为输入，返回一个对�
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: √; Android: 4.31; iOS: 4.71; HarmonyOS: 4.71
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| √ | 4.31 | 4.71 | 4.71 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | x | √ |
 
 
-<!-- UTSJSON.TextEncoder.encode.tutorial -->
+

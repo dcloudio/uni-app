@@ -16,31 +16,31 @@ UniPage在App和Web平台较完善，在小程序端受小程序未开放，很�
 ### UniPage 的属性值 @unipage-values
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| route | string | 是 | 运行环境: uni-app x; Web: 4.31; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.31; HarmonyOS:  | 页面的路由地址 |
-| options | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | 运行环境: uni-app x; Web: 4.31; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.31; HarmonyOS:  | 页面的路由参数信息 |
-| vm | **VueComponent** | 否 | 运行环境: uni-app x; Web: 4.31; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS:  | UniPage vue 实例对象 |
-| pageBody | **UniPageBody** | 是 | Web: 4.51; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | UniPage 页面可使用区域信息，单位为px |
-| safeAreaInsets | **UniSafeAreaInsets** | 是 | Web: 4.51; 微信小程序: x; 支付宝小程序: x; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | UniPage 安全区域插入位置（与屏幕边界的距离）信息 |
-| fullscreenElement | [UniElement](/api/dom/unielement.md) | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.61; iOS: 4.61; HarmonyOS: 4.61 | 已经进入全屏状态的元素 |
-| width | number | 是 | 运行环境: uni-app x; Web: 4.63; 微信小程序: 4.63; 支付宝小程序: 5.31; Android: 4.61; iOS: 4.61; HarmonyOS: 4.63; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.61; HarmonyOS:  | 页面窗口宽度 |
-| height | number | 是 | 运行环境: uni-app x; Web: 4.63; 微信小程序: 4.63; 支付宝小程序: 5.31; Android: 4.61; iOS: 4.61; HarmonyOS: 4.63; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.61; HarmonyOS:  | 页面窗口高度 |
-| statusBarHeight | number | 是 | 运行环境: uni-app x; Web: 4.63; 微信小程序: 4.63; 支付宝小程序: 5.31; Android: 4.61; iOS: 4.61; HarmonyOS: 4.63; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.61; HarmonyOS:  | 页面状态栏高度 |
-| ~~$vm~~ | **VueComponent** | 否 | 运行环境: uni-app x; Web: 4.31; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS:  | UniPage vue 实例对象 |
+| route | string | 是 | uni-app x: Web: 4.31; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.31; HarmonyOS:  | 页面的路由地址 |
+| options | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | uni-app x: Web: 4.31; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.31; iOS: 4.31; HarmonyOS: x<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.31; HarmonyOS:  | 页面的路由参数信息 |
+| vm | **VueComponent** | 否 | uni-app x: Web: 4.31; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: x; HarmonyOS:  | UniPage vue 实例对象 |
+| pageBody | **UniPageBody** | 是 | Web: 4.51; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | UniPage 页面可使用区域信息，单位为px |
+| safeAreaInsets | **UniSafeAreaInsets** | 是 | Web: 4.51; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | UniPage 安全区域插入位置（与屏幕边界的距离）信息 |
+| fullscreenElement | [UniElement](/api/dom/unielement.md) | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.61; iOS: 4.61; HarmonyOS: 4.61 | 已经进入全屏状态的元素 |
+| width | number | 是 | uni-app x: Web: 4.63; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.63; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.61; iOS: 4.61; HarmonyOS: 4.63<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.61; HarmonyOS:  | 页面窗口宽度 |
+| height | number | 是 | uni-app x: Web: 4.63; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.63; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.61; iOS: 4.61; HarmonyOS: 4.63<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.61; HarmonyOS:  | 页面窗口高度 |
+| statusBarHeight | number | 是 | uni-app x: Web: 4.63; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.63; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.61; iOS: 4.61; HarmonyOS: 4.63<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.61; HarmonyOS:  | 页面状态栏高度 |
+| ~~$vm~~ | **VueComponent** | 否 | uni-app x: Web: 4.31; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: x; HarmonyOS:  | UniPage vue 实例对象 |
 
 #### vm 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| $data | Map\<string, any> | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
-| $props | Map\<string, any> | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
-| $attrs | Map\<string, any> | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
-| $slots | Map\<string, any> | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
-| $refs | Map\<string, any> | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
-| $parent | VueComponent | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
-| $root | VueComponent | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
-| $options | VueComponentOptions | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
-| $el | [UniElement](/api/dom/unielement.md) | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
-| $page | [UniPage](/api/unipage.md) | 是 | 运行环境: uni-app x; Web: 4.31; 微信小程序: √; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
+| $data | Map\<string, any> | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: ; iOS: x; HarmonyOS:  |
+| $props | Map\<string, any> | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: ; iOS: x; HarmonyOS:  |
+| $attrs | Map\<string, any> | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: ; iOS: x; HarmonyOS:  |
+| $slots | Map\<string, any> | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: ; iOS: x; HarmonyOS:  |
+| $refs | Map\<string, any> | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: ; iOS: x; HarmonyOS:  |
+| $parent | VueComponent | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: ; iOS: x; HarmonyOS:  |
+| $root | VueComponent | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: ; iOS: x; HarmonyOS:  |
+| $options | VueComponentOptions | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: ; iOS: x; HarmonyOS:  |
+| $el | [UniElement](/api/dom/unielement.md) | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: ; iOS: x; HarmonyOS:  |
+| $page | [UniPage](/api/unipage.md) | 是 | uni-app x: Web: 4.31; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: ; iOS: x; HarmonyOS:  |
 
 #### pageBody 的属性描述
 
@@ -66,16 +66,16 @@ UniPage在App和Web平台较完善，在小程序端受小程序未开放，很�
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| $data | Map\<string, any> | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
-| $props | Map\<string, any> | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
-| $attrs | Map\<string, any> | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
-| $slots | Map\<string, any> | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
-| $refs | Map\<string, any> | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
-| $parent | VueComponent | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
-| $root | VueComponent | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
-| $options | VueComponentOptions | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
-| $el | [UniElement](/api/dom/unielement.md) | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
-| $page | [UniPage](/api/unipage.md) | 是 | 运行环境: uni-app x; Web: 4.31; 微信小程序: √; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  |
+| $data | Map\<string, any> | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: ; iOS: x; HarmonyOS:  |
+| $props | Map\<string, any> | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: ; iOS: x; HarmonyOS:  |
+| $attrs | Map\<string, any> | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: ; iOS: x; HarmonyOS:  |
+| $slots | Map\<string, any> | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: ; iOS: x; HarmonyOS:  |
+| $refs | Map\<string, any> | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: ; iOS: x; HarmonyOS:  |
+| $parent | VueComponent | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: ; iOS: x; HarmonyOS:  |
+| $root | VueComponent | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: ; iOS: x; HarmonyOS:  |
+| $options | VueComponentOptions | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: ; iOS: x; HarmonyOS:  |
+| $el | [UniElement](/api/dom/unielement.md) | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: ; iOS: x; HarmonyOS:  |
+| $page | [UniPage](/api/unipage.md) | 是 | uni-app x: Web: 4.31; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: ; iOS: x; HarmonyOS:  |
 
 #### VueComponent 的方法 @vuecomponent-values 
 
@@ -83,7 +83,10 @@ UniPage在App和Web平台较完善，在小程序端受小程序未开放，很�
 $nextTick
 
 ##### $nextTick 兼容性 <Help /> 
-运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS: 
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=%24nextTick&sector=miniprogram>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 4.41 | √ | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  | x |  |
 
 ##### 参数 
 
@@ -103,7 +106,11 @@ $nextTick
 $forceUpdate
 
 ##### $forceUpdate 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: 4.41; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS: 
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=%24forceUpdate&sector=miniprogram>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| Vapor | x | 4.41 | x | x | x |
+| VDOM | 4.0 |  | √ | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  | x |  |
 
 
 
@@ -112,7 +119,10 @@ $forceUpdate
 $callMethod
 
 ##### $callMethod 兼容性 <Help /> 
-运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS: 
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=%24callMethod&sector=miniprogram>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 4.41 | √ | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  | x |  |
 
 ##### 参数 
 
@@ -133,7 +143,10 @@ $callMethod
 $emit
 
 ##### $emit 兼容性 <Help /> 
-运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS: 
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=%24emit&sector=miniprogram>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 4.41 | √ | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  | x |  |
 
 ##### 参数 
 
@@ -148,7 +161,10 @@ $emit
 $watch
 
 ##### $watch 兼容性 <Help /> 
-运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS: 
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=%24watch&sector=miniprogram>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 4.41 | √ | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  | x |  |
 
 ##### 参数 
 
@@ -182,7 +198,10 @@ $watch
 $nextTick
 
 ##### $nextTick 兼容性 <Help /> 
-运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS: 
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=%24nextTick&sector=miniprogram>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 4.41 | √ | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  | x |  |
 
 ##### 参数 
 
@@ -202,7 +221,11 @@ $nextTick
 $forceUpdate
 
 ##### $forceUpdate 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: 4.41; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS: 
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=%24forceUpdate&sector=miniprogram>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| Vapor | x | 4.41 | x | x | x |
+| VDOM | 4.0 |  | √ | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  | x |  |
 
 
 
@@ -211,7 +234,10 @@ $forceUpdate
 $callMethod
 
 ##### $callMethod 兼容性 <Help /> 
-运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS: 
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=%24callMethod&sector=miniprogram>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 4.41 | √ | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  | x |  |
 
 ##### 参数 
 
@@ -232,7 +258,10 @@ $callMethod
 $emit
 
 ##### $emit 兼容性 <Help /> 
-运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS: 
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=%24emit&sector=miniprogram>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 4.41 | √ | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  | x |  |
 
 ##### 参数 
 
@@ -247,7 +276,10 @@ $emit
 $watch
 
 ##### $watch 兼容性 <Help /> 
-运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS: 
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=%24watch&sector=miniprogram>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 4.41 | √ | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  | x |  |
 
 ##### 参数 
 
@@ -286,7 +318,10 @@ $watch
 pages.json里的页面配置，即page下的style节点的内容，可以通过本API获取。但注意这里获取的是UniPage上的最终生效值，不是pages.json里的原始配置。
 
 ##### getPageStyle 兼容性 <Help /> 
-运行环境: uni-app x; Web: 4.31; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.31; HarmonyOS: 
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getPageStyle&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getPageStyle&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| uni-app x | 4.31 | x | x | 4.31 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |  |  |
 
 
 
@@ -308,14 +343,17 @@ pages.json里的页面配置，即page下的style节点的内容，可以通过�
 pages.json里的内容是静态的，通过本API可以动态设置UniPage的Style，但并非所有页面样式都支持动态配置，具体见下PageStyle。
 
 ##### setPageStyle 兼容性 <Help /> 
-运行环境: uni-app x; Web: 4.31; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.31; HarmonyOS: 
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=setPageStyle&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=setPageStyle&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| uni-app x | 4.31 | x | x | 4.31 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |  |  |
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| style | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | 微信小程序: x; 支付宝小程序: x | 
+| style | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=setPageStyle&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=setPageStyle&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 
 
 
 
@@ -364,7 +402,10 @@ pages.json里的内容是静态的，通过本API可以动态设置UniPage的Sty
 用于 dialogPage 获取所属父页面
 
 ##### getParentPage 兼容性 <Help /> 
-运行环境: uni-app x; Web: 4.31; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.31; HarmonyOS: 
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getParentPage&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getParentPage&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| uni-app x | 4.31 | x | x | 4.31 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |  |  |
 
 
 
@@ -384,7 +425,10 @@ pages.json里的内容是静态的，通过本API可以动态设置UniPage的Sty
 获取当前页面的 dialog 子页面集合
 
 ##### getDialogPages 兼容性 <Help /> 
-运行环境: uni-app x; Web: 4.31; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.31; HarmonyOS: 
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getDialogPages&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getDialogPages&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| uni-app x | 4.31 | x | x | 4.31 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |  |  |
 
 
 
@@ -407,14 +451,16 @@ ID 区分大小写，且应该是唯一的。如果存在多个匹配的元素�
 
 
 ##### getElementById 兼容性 <Help /> 
-Web: 4.31; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getElementById&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getElementById&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.31 | x | x | 4.31 | 4.31 | 4.61 |
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| id | [string.IDString](/uts/data-type.md#ide-string) \| string | 是 | 微信小程序: x; 支付宝小程序: x | 
+| id | [string.IDString](/uts/data-type.md#ide-string) \| string | 是 | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getElementById&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getElementById&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 
 
 
 ##### 返回值 
@@ -433,7 +479,9 @@ Web: 4.31; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.31; 
 
 
 ##### getAndroidView 兼容性 <Help /> 
-Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: x; HarmonyOS: x
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getAndroidView&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getAndroidView&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| x | x | x | 4.31 | x | x |
 
 
 
@@ -454,7 +502,9 @@ Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: x; Harmon
 
 
 ##### getAndroidActivity 兼容性 <Help /> 
-Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.61; iOS: x; HarmonyOS: x
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getAndroidActivity&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getAndroidActivity&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| x | x | x | 4.61 | x | x |
 
 
 
@@ -475,7 +525,10 @@ Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.61; iOS: x; Harmon
 
 
 ##### getIOSView 兼容性 <Help /> 
-运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.33; HarmonyOS: 
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getIOSView&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getIOSView&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| uni-app x | x | x | x | x | x | x |
+| VDOM UTS 插件 |  |  |  |  | 4.33 |  |
 
 
 
@@ -496,7 +549,9 @@ Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.61; iOS: x; Harmon
 
 
 ##### getHTMLElement 兼容性 <Help /> 
-Web: 4.31; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getHTMLElement&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getHTMLElement&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.31 | x | x | x | x | x |
 
 
 
@@ -520,42 +575,44 @@ Web: 4.31; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; Harmon
 用于逆转先前调用 [UniElement.requestFullscreen](/dom/unielement.md#requestfullscreen) 的效果。
 
 ##### exitFullscreen 兼容性 <Help /> 
-Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.61; iOS: x; HarmonyOS: 4.61
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=exitFullscreen&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=exitFullscreen&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| x | x | x | 4.61 | x | 4.61 |
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| options | **ExitFullscreenOptions** | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x |
+| options | **ExitFullscreenOptions** | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=exitFullscreen&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=exitFullscreen&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; iOS: x |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| success | () => void | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x | 成功回调 |
-| fail | (error: [IFullscreenError](#ifullscreenerror-values)) => void | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x | 失败回调 |
-| complete | (result?: any) => void | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x | 完成回调 | 
+| success | () => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; iOS: x | 成功回调 |
+| fail | (error: [IFullscreenError](#ifullscreenerror-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; iOS: x | 失败回调 |
+| complete | (result?: any) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; iOS: x | 完成回调 | 
 
 ###### IFullscreenError 的属性值 @ifullscreenerror-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 错误码 |
-| errSubject | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 统一错误主题（模块）名称 |
-| data | any | 否 | Web: x; 微信小程序: x; 支付宝小程序: x | 错误信息中包含的数据 |
+| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 错误码 |
+| errSubject | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 统一错误主题（模块）名称 |
+| data | any | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x |  |
+| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |  |
 
 #### errCode 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 106600 | Web: x; 微信小程序: x; 支付宝小程序: x | 当前页面已经有element处于全屏状态 |
-| 106601 | Web: x; 微信小程序: x; 支付宝小程序: x | 当前element不支持全屏 |
-| 106602 | Web: x; 微信小程序: x; 支付宝小程序: x | 当前页面没有element处于全屏状态 |
-| 106603 | Web: x; 微信小程序: x; 支付宝小程序: x | 页面已销毁或者尚未就绪 |
-| 106604 | Web: x; 微信小程序: x; 支付宝小程序: x | 组件未就绪 |
+| 106600 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 当前页面已经有element处于全屏状态 |
+| 106601 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 当前element不支持全屏 |
+| 106602 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 当前页面没有element处于全屏状态 |
+| 106603 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 页面已销毁或者尚未就绪 |
+| 106604 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 组件未就绪 |
 
 
 
@@ -570,14 +627,17 @@ createElement
 
 
 ##### createElement 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: 4.63
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=createElement&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=createElement&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | x | x | x | x | x | x |
+| VDOM |  |  |  |  |  | 4.63 |
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| tagName | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x | 
+| tagName | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=createElement&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=createElement&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: x; iOS: x | 
 
 
 ##### 返回值 
@@ -597,7 +657,10 @@ onLayoutChange
 监听页面布局变化更新事件
 
 ##### onLayoutChange 兼容性 <Help /> 
-运行环境: Vapor; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: x
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| Vapor | x | x | 5.0 |
+| VDOM |  |  | x |
 
 
 ##### 参数 
@@ -630,7 +693,10 @@ offLayoutChange
 取消监听页面布局变化更新事件
 
 ##### offLayoutChange 兼容性 <Help /> 
-运行环境: Vapor; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: x
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| Vapor | x | x | 5.0 |
+| VDOM |  |  | x |
 
 
 ##### 参数 
@@ -651,7 +717,10 @@ onRenderChange
 监听页面渲染变化更新事件
 
 ##### onRenderChange 兼容性 <Help /> 
-运行环境: Vapor; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: x
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| Vapor | x | x | 5.0 |
+| VDOM |  |  | x |
 
 
 ##### 参数 
@@ -685,7 +754,10 @@ offRenderChange
 取消监听页面渲染变化更新事件
 
 ##### offRenderChange 兼容性 <Help /> 
-运行环境: Vapor; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: x
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| Vapor | x | x | 5.0 |
+| VDOM |  |  | x |
 
 
 ##### 参数 
@@ -706,7 +778,10 @@ onTouchStart
 监听页面触摸开始事件
 
 ##### onTouchStart 兼容性 <Help /> 
-运行环境: Vapor; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: x
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| Vapor | x | x | 5.0 |
+| VDOM |  |  | x |
 
 
 ##### 参数 
@@ -733,7 +808,10 @@ offTouchStart
 取消监听页面触摸开始事件
 
 ##### offTouchStart 兼容性 <Help /> 
-运行环境: Vapor; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: x
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| Vapor | x | x | 5.0 |
+| VDOM |  |  | x |
 
 
 ##### 参数 
@@ -754,7 +832,10 @@ onTouchEnd
 监听页面触摸结束事件
 
 ##### onTouchEnd 兼容性 <Help /> 
-运行环境: Vapor; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: x
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| Vapor | x | x | 5.0 |
+| VDOM |  |  | x |
 
 
 ##### 参数 
@@ -781,7 +862,10 @@ offTouchEnd
 取消监听页面触摸结束事件
 
 ##### offTouchEnd 兼容性 <Help /> 
-运行环境: Vapor; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: x
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| Vapor | x | x | 5.0 |
+| VDOM |  |  | x |
 
 
 ##### 参数 
@@ -802,14 +886,17 @@ querySelector
 返回页面中与指定选择器或选择器组匹配的第一个 Element对象。如果找不到匹配项，则返回null
 
 ##### querySelector 兼容性 <Help /> 
-运行环境: uni-app x; Web: 5.0; 微信小程序: x; 支付宝小程序: x; Android: 5.0; iOS: 5.0; HarmonyOS: 5.0; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 5.21; HarmonyOS: x
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=querySelector&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=querySelector&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| uni-app x | 5.0 | x | x | 5.0 | 5.0 | 5.0 |
+| VDOM UTS 插件 |  |  |  |  | 5.21 | x |
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| selector | [string.cssSelectorString](/uts/data-type.md#ide-string) | 是 | 微信小程序: x; 支付宝小程序: x | CSS 选择器字符串 | 
+| selector | [string.cssSelectorString](/uts/data-type.md#ide-string) | 是 | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=querySelector&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=querySelector&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | CSS 选择器字符串 | 
 
 
 ##### 返回值 
@@ -829,14 +916,17 @@ querySelectorAll
 返回页面中与指定选择器或选择器组匹配的元素列表。
 
 ##### querySelectorAll 兼容性 <Help /> 
-运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.0; iOS: 5.0; HarmonyOS: 5.0; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 5.21; HarmonyOS: x
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=querySelectorAll&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=querySelectorAll&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| uni-app x | x | x | x | 5.0 | 5.0 | 5.0 |
+| VDOM UTS 插件 |  |  |  |  | 5.21 | x |
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| selector | [string.cssSelectorString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | CSS 选择器字符串 | 
+| selector | [string.cssSelectorString](/uts/data-type.md#ide-string) | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=querySelectorAll&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=querySelectorAll&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | CSS 选择器字符串 | 
 
 
 ##### 返回值 
@@ -854,14 +944,16 @@ querySelectorAll
 设置当前页面样式。详细属性配置请参考PageStyle  **已废弃，仅为了向下兼容保留**
 
 ##### $setPageStyle 兼容性 <Help /> 
-Web: 4.13; 微信小程序: x; 支付宝小程序: x; Android: 4.13; iOS: 4.13; HarmonyOS: 4.61
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=%24setPageStyle&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=%24setPageStyle&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.13 | x | x | 4.13 | 4.13 | 4.61 |
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| style | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | 微信小程序: x; 支付宝小程序: x | 
+| style | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=%24setPageStyle&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=%24setPageStyle&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 
 
 
 
@@ -873,7 +965,9 @@ Web: 4.13; 微信小程序: x; 支付宝小程序: x; Android: 4.13; iOS: 4.13; 
 获取当前页面样式。详细属性配置请参考PageStyle  **已废弃，仅为了向下兼容保留**
 
 ##### $getPageStyle 兼容性 <Help /> 
-Web: 4.13; 微信小程序: x; 支付宝小程序: x; Android: 4.13; iOS: 4.13; HarmonyOS: 4.61
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=%24getPageStyle&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=%24getPageStyle&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.13 | x | x | 4.13 | 4.13 | 4.61 |
 
 
 
@@ -906,36 +1000,39 @@ Web: 4.13; 微信小程序: x; 支付宝小程序: x; Android: 4.13; iOS: 4.13; 
 > ② 截图高度固定为屏幕高度（不管内容多少都是一屏高）
 
 ##### takeSnapshot 兼容性 <Help /> 
-运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=takeSnapshot&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=takeSnapshot&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| uni-app x | x | x | x | 5.02 | 5.02 | 5.02 |
+| VDOM UTS 插件 |  |  |  |  | x | x |
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **TakeSnapshotOptions** | 是 | 运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 截图的参数对象 |
+| options | **TakeSnapshotOptions** | 是 | uni-app x: Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=takeSnapshot&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=takeSnapshot&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=takeSnapshot&sector=miniprogram>): ; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=takeSnapshot&pageIndex=1&pageSize=10&source=doc_top&type=all>): ; Android: ; iOS: x; HarmonyOS: x | 截图的参数对象 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| type | string | 否 | "file" | 运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 截图导出类型，目前仅支持 'file' 保存到临时文件目录 |
-| format | string | 否 | "png" | 运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 截图文件格式，目前仅支持 'png' |
-| success | (res: [TakeSnapshotSuccess](#takesnapshotsuccess-values)) => void | 否 |  | 运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 接口调用成功的回调函数 |
-| fail | (res: [TakeSnapshotFail](#takesnapshotfail-values)) => void | 否 |  | 运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 接口调用失败的回调函数 |
-| complete | (res: any) => void | 否 |  | 运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 接口调用结束的回调函数（调用成功、失败都会执行） | 
+| type | string | 否 | "file" | uni-app x: Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: x; HarmonyOS: x | 截图导出类型，目前仅支持 'file' 保存到临时文件目录 |
+| format | string | 否 | "png" | uni-app x: Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: x; HarmonyOS: x | 截图文件格式，目前仅支持 'png' |
+| success | (res: [TakeSnapshotSuccess](#takesnapshotsuccess-values)) => void | 否 |  | uni-app x: Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: x; HarmonyOS: x | 接口调用成功的回调函数 |
+| fail | (res: [TakeSnapshotFail](#takesnapshotfail-values)) => void | 否 |  | uni-app x: Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: x; HarmonyOS: x | 接口调用失败的回调函数 |
+| complete | (res: any) => void | 否 |  | uni-app x: Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: x; HarmonyOS: x | 接口调用结束的回调函数（调用成功、失败都会执行） | 
 
 ###### TakeSnapshotSuccess 的属性值 @takesnapshotsuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| tempFilePath | string | 是 | 运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 截图保存的临时文件路径 |
+| tempFilePath | string | 是 | uni-app x: Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: x; HarmonyOS: x | 截图保存的临时文件路径 |
 
 ###### TakeSnapshotFail 的属性值 @takesnapshotfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | 运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 截图失败时的错误描述信息 |
+| errMsg | string | 是 | uni-app x: Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: x; HarmonyOS: x | 截图失败时的错误描述信息 |
 
 
 

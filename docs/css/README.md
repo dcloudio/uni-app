@@ -431,23 +431,23 @@ app平台由于暂不支持伪元素，字体图标需使用unicode直显方式�
 
 | CSS 属性列表 | 兼容性 |
 | :- |  :-: |
-| [animation](animation.md) | 运行环境: Vapor; Android: 5.31; iOS: 5.31; HarmonyOS: x |
-| [animation-composition](animation-composition.md) | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x |
-| [animation-delay](animation-delay.md) | 运行环境: Vapor; Android: 5.31; iOS: 5.31; HarmonyOS: x |
-| [animation-direction](animation-direction.md) | 运行环境: Vapor; Android: 5.31; iOS: 5.31; HarmonyOS: x |
-| [animation-duration](animation-duration.md) | 运行环境: Vapor; Android: 5.31; iOS: 5.31; HarmonyOS: x |
-| [animation-fill-mode](animation-fill-mode.md) | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x |
-| [animation-iteration-count](animation-iteration-count.md) | 运行环境: Vapor; Android: 5.31; iOS: 5.31; HarmonyOS: x |
-| [animation-name](animation-name.md) | 运行环境: Vapor; Android: 5.31; iOS: 5.31; HarmonyOS: x |
-| [animation-play-state](animation-play-state.md) | 运行环境: Vapor; Android: 5.31; iOS: 5.31; HarmonyOS: x |
-| [animation-range](animation-range.md) | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x |
-| [animation-range-end](animation-range-end.md) | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x |
-| [animation-range-start](animation-range-start.md) | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x |
-| [animation-timeline](animation-timeline.md) | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x |
-| [animation-timing-function](animation-timing-function.md) | 运行环境: Vapor; Android: 5.31; iOS: 5.31; HarmonyOS: x |
+| [animation](animation.md) | Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: x |
+| [animation-composition](animation-composition.md) | Vapor: Android: x; iOS: x; HarmonyOS: x |
+| [animation-delay](animation-delay.md) | Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: x |
+| [animation-direction](animation-direction.md) | Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: x |
+| [animation-duration](animation-duration.md) | Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: x |
+| [animation-fill-mode](animation-fill-mode.md) | Vapor: Android: x; iOS: x; HarmonyOS: x |
+| [animation-iteration-count](animation-iteration-count.md) | Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: x |
+| [animation-name](animation-name.md) | Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: x |
+| [animation-play-state](animation-play-state.md) | Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: x |
+| [animation-range](animation-range.md) | Vapor: Android: x; iOS: x; HarmonyOS: x |
+| [animation-range-end](animation-range-end.md) | Vapor: Android: x; iOS: x; HarmonyOS: x |
+| [animation-range-start](animation-range-start.md) | Vapor: Android: x; iOS: x; HarmonyOS: x |
+| [animation-timeline](animation-timeline.md) | Vapor: Android: x; iOS: x; HarmonyOS: x |
+| [animation-timing-function](animation-timing-function.md) | Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: x |
 | [backdrop-filter](backdrop-filter.md) |   |
-| [background-clip](background-clip.md) | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x |
-| [background-image](background-image.md) | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x |
+| [background-clip](background-clip.md) | Vapor: Android: x; iOS: x; HarmonyOS: x |
+| [background-image](background-image.md) | Vapor: Android: x; iOS: x; HarmonyOS: x |
 | [caret-color](caret-color.md) |   |
 | [grid-auto-columns](grid-auto-columns.md) |   |
 | [grid-auto-flow](grid-auto-flow.md) |   |
@@ -464,20 +464,20 @@ app平台由于暂不支持伪元素，字体图标需使用unicode直显方式�
 | [grid-template-rows](grid-template-rows.md) |   |
 | [justify-items](justify-items.md) |   |
 | [justify-self](justify-self.md) |   |
-| [lines](lines.md) | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x |
+| [lines](lines.md) | Vapor: Android: x; iOS: x; HarmonyOS: x |
 | [order](order.md) |   |
-| [overflow](overflow.md) | 运行环境: Vapor; Android: x; iOS: 5.11; HarmonyOS: 5.0 |
-| [pointer-events](pointer-events.md) | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x |
-| [text-decoration](text-decoration.md) | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x |
-| [text-decoration-color](text-decoration-color.md) | 运行环境: Vapor; Android: x; iOS: 5.11; HarmonyOS: 5.0 |
-| [text-decoration-style](text-decoration-style.md) | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x |
-| [text-decoration-thickness](text-decoration-thickness.md) | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x |
-| [transition](transition.md) | 运行环境: Vapor; Android: 5.21; iOS: 5.11; HarmonyOS: x |
-| [transition-delay](transition-delay.md) | 运行环境: Vapor; Android: 5.21; iOS: 5.11; HarmonyOS: x |
-| [transition-duration](transition-duration.md) | 运行环境: Vapor; Android: 5.21; iOS: 5.11; HarmonyOS: x |
-| [transition-property](transition-property.md) | 运行环境: Vapor; Android: 5.21; iOS: 5.11; HarmonyOS: x |
-| [transition-timing-function](transition-timing-function.md) | 运行环境: Vapor; Android: 5.21; iOS: 5.11; HarmonyOS: x |
-| [z-index](z-index.md) | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x |
+| [overflow](overflow.md) | Vapor: Android: x; iOS: 5.11; HarmonyOS: 5.0 |
+| [pointer-events](pointer-events.md) | Vapor: Android: x; iOS: x; HarmonyOS: x |
+| [text-decoration](text-decoration.md) | Vapor: Android: x; iOS: x; HarmonyOS: x |
+| [text-decoration-color](text-decoration-color.md) | Vapor: Android: x; iOS: 5.11; HarmonyOS: 5.0 |
+| [text-decoration-style](text-decoration-style.md) | Vapor: Android: x; iOS: x; HarmonyOS: x |
+| [text-decoration-thickness](text-decoration-thickness.md) | Vapor: Android: x; iOS: x; HarmonyOS: x |
+| [transition](transition.md) | Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: x |
+| [transition-delay](transition-delay.md) | Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: x |
+| [transition-duration](transition-duration.md) | Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: x |
+| [transition-property](transition-property.md) | Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: x |
+| [transition-timing-function](transition-timing-function.md) | Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: x |
+| [z-index](z-index.md) | Vapor: Android: x; iOS: x; HarmonyOS: x |
 
 
 ## Bug

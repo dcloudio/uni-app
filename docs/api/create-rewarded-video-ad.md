@@ -1,9 +1,7 @@
-::: sourceCode
 ## uni.createRewardedVideoAd(option) @createrewardedvideoad
 
-> issues: https://issues.dcloud.net.cn/?mid=api.ad.createRewardedVideoAd
+[issues](<https://issues.dcloud.net.cn/?mid=api.ad.createRewardedVideoAd>)
 
-:::
 
 创建激励视频广告对象
 
@@ -43,31 +41,33 @@ App平台在manifest中配置添加三方广告SDK。具体配置可参考[文�
 由uniCloud服务器从各家广告平台接受到视频播放完毕后，通知业务服务进行奖励发放。[详见](https://uniapp.dcloud.net.cn/uni-ad/ad-rewarded-video.html#callback)
 
 ### createRewardedVideoAd 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/ad/RewardedVideoAd.html","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=createRewardedVideoAd&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.0","4.22"]],"rowMetadata":[{"group":0,"environment":"page"}],"status":"PARTIALLY_SUPPORTED"}' />
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/ad/RewardedVideoAd.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=createRewardedVideoAd&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS |
+| --- | --- | --- | --- | --- |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.0 | 4.22 |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| option | **CreateRewardedVideoAdOptions** | 是 | Web: x; 支付宝小程序: x |
+| option | **CreateRewardedVideoAdOptions** | 是 | Web: x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=createRewardedVideoAd&pageIndex=1&pageSize=10&source=doc_top&type=all>): x |
 
 #### option 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| adpid | string | 是 | Web: x; 支付宝小程序: x | 广告位 id |
-| urlCallback | **UrlCallbackOptions** | 否 | Web: x; 支付宝小程序: x | 服务器回调透传参数 |
-| adUnitId | string | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: x | 广告单元 id<br/> |
-| disableFallbackSharePage | boolean | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: x | 需要基础库： `3.7.7`<br/><br/>是否禁用分享页，默认为false<br/> |
-| multiton | boolean | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: x | 需要基础库： `2.8.0`<br/><br/>是否启用多例模式，默认为false<br/> | 
+| adpid | string | 是 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 广告位 id |
+| urlCallback | **UrlCallbackOptions** | 否 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 服务器回调透传参数 |
+| adUnitId | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 广告单元 id<br/> |
+| disableFallbackSharePage | boolean | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 需要基础库： `3.7.7`<br/><br/>是否禁用分享页，默认为false<br/> |
+| multiton | boolean | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 需要基础库： `2.8.0`<br/><br/>是否启用多例模式，默认为false<br/> | 
 
 ##### urlCallback 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| userId | string | 否 | Web: x; 支付宝小程序: x | 透传到服务器端的userId |
-| extra | string | 否 | Web: x; 支付宝小程序: x | 透传到服务器端的extra，不推荐设置过于复杂的字符串 |
+| userId | string | 否 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 透传到服务器端的userId |
+| extra | string | 否 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 透传到服务器端的extra，不推荐设置过于复杂的字符串 |
 
 
 ### 返回值 
@@ -82,7 +82,9 @@ App平台在manifest中配置添加三方广告SDK。具体配置可参考[文�
 show
 广告加载成功之后，调用此方法展示广告
 ##### show 兼容性 <Help /> 
-Web: x; 支付宝小程序: x; Android: 4.0; iOS: 4.22
+| Web | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=show&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS |
+| --- | --- | --- | --- |
+| x | x | 4.0 | 4.22 |
 
 
 
@@ -97,7 +99,9 @@ Web: x; 支付宝小程序: x; Android: 4.0; iOS: 4.22
 load
 加载广告
 ##### load 兼容性 <Help /> 
-Web: x; 支付宝小程序: x; Android: 4.0; iOS: 4.22
+| Web | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=load&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS |
+| --- | --- | --- | --- |
+| x | x | 4.0 | 4.22 |
 
 
 
@@ -112,7 +116,9 @@ Web: x; 支付宝小程序: x; Android: 4.0; iOS: 4.22
 destroy
 销毁广告
 ##### destroy 兼容性 <Help /> 
-Web: x; 支付宝小程序: x; Android: 4.0; iOS: 4.22
+| Web | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=destroy&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS |
+| --- | --- | --- | --- |
+| x | x | 4.0 | 4.22 |
 
 
 
@@ -121,13 +127,15 @@ Web: x; 支付宝小程序: x; Android: 4.0; iOS: 4.22
 onLoad
 绑定广告 load 事件的监听器
 ##### onLoad 兼容性 <Help /> 
-Web: x; 支付宝小程序: x; Android: 4.0; iOS: 4.22
+| Web | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onLoad&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS |
+| --- | --- | --- | --- |
+| x | x | 4.0 | 4.22 |
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| callback | (result: any) => void | 是 | Web: x; 支付宝小程序: x | 
+| callback | (result: any) => void | 是 | Web: x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onLoad&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 
 
 
 
@@ -135,13 +143,15 @@ Web: x; 支付宝小程序: x; Android: 4.0; iOS: 4.22
 offLoad
 解除绑定 load 事件的监听器
 ##### offLoad 兼容性 <Help /> 
-Web: x; 支付宝小程序: x; Android: 4.0; iOS: 4.22
+| Web | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offLoad&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS |
+| --- | --- | --- | --- |
+| x | x | 4.0 | 4.22 |
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| callback | (result: any) => void | 是 | Web: x; 支付宝小程序: x | 
+| callback | (result: any) => void | 是 | Web: x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offLoad&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 
 
 
 
@@ -149,23 +159,25 @@ Web: x; 支付宝小程序: x; Android: 4.0; iOS: 4.22
 onError
 绑定 error 事件的监听器
 ##### onError 兼容性 <Help /> 
-Web: x; 支付宝小程序: x; Android: 4.0; iOS: 4.22
+| Web | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onError&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS |
+| --- | --- | --- | --- |
+| x | x | 4.0 | 4.22 |
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| callback | (result: [IUniAdError](#iuniaderror-values)) => void | 是 | Web: x; 支付宝小程序: x | 
+| callback | (result: [IUniAdError](#iuniaderror-values)) => void | 是 | Web: x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onError&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 
 
 ##### IUniAdError 的属性值 @iuniaderror-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 支付宝小程序: x | 错误码<br/>- -5001 广告位标识adpid为空，请传入有效的adpid<br/>- -5002 无效的广告位标识adpid，请使用正确的adpid<br/>- -5003 广告位未开通广告，请在广告平台申请并确保已审核通过<br/>- -5004 无广告模块，打包时请配置要使用的广告模块<br/>- -5005 广告加载失败，请稍后重试<br/>- -5006 广告已经展示过了，请重新加载<br/>- -5007 广告不可用或已过期，请重新请求<br/>- -5008 广告不可用或已过期，请重新请求<br/>- -5009 广告类型不符，请检查后再试<br/>- -5011 打包或开通的渠道，不支持此类型广告<br/>- -5013 广告播放失败，请重新加载 |
-| errSubject | string | 是 | Web: x; 支付宝小程序: x | 统一错误主题（模块）名称 |
-| data | any | 否 | Web: x; 支付宝小程序: x | 错误信息中包含的数据 |
+| errCode | number | 是 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 错误码<br/>- -5001 广告位标识adpid为空，请传入有效的adpid<br/>- -5002 无效的广告位标识adpid，请使用正确的adpid<br/>- -5003 广告位未开通广告，请在广告平台申请并确保已审核通过<br/>- -5004 无广告模块，打包时请配置要使用的广告模块<br/>- -5005 广告加载失败，请稍后重试<br/>- -5006 广告已经展示过了，请重新加载<br/>- -5007 广告不可用或已过期，请重新请求<br/>- -5008 广告不可用或已过期，请重新请求<br/>- -5009 广告类型不符，请检查后再试<br/>- -5011 打包或开通的渠道，不支持此类型广告<br/>- -5013 广告播放失败，请重新加载 |
+| errSubject | string | 是 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 统一错误主题（模块）名称 |
+| data | any | 否 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 | Web: x; 支付宝小程序: x |  |
+| errMsg | string | 是 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |  |
 
 
 
@@ -173,23 +185,25 @@ Web: x; 支付宝小程序: x; Android: 4.0; iOS: 4.22
 offError
 解除绑定 error 事件的监听器
 ##### offError 兼容性 <Help /> 
-Web: x; 支付宝小程序: x; Android: 4.0; iOS: 4.22
+| Web | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offError&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS |
+| --- | --- | --- | --- |
+| x | x | 4.0 | 4.22 |
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| callback | (result: [IUniAdError](#iuniaderror-values)) => void | 是 | Web: x; 支付宝小程序: x | 
+| callback | (result: [IUniAdError](#iuniaderror-values)) => void | 是 | Web: x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offError&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 
 
 ##### IUniAdError 的属性值 @iuniaderror-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 支付宝小程序: x | 错误码<br/>- -5001 广告位标识adpid为空，请传入有效的adpid<br/>- -5002 无效的广告位标识adpid，请使用正确的adpid<br/>- -5003 广告位未开通广告，请在广告平台申请并确保已审核通过<br/>- -5004 无广告模块，打包时请配置要使用的广告模块<br/>- -5005 广告加载失败，请稍后重试<br/>- -5006 广告已经展示过了，请重新加载<br/>- -5007 广告不可用或已过期，请重新请求<br/>- -5008 广告不可用或已过期，请重新请求<br/>- -5009 广告类型不符，请检查后再试<br/>- -5011 打包或开通的渠道，不支持此类型广告<br/>- -5013 广告播放失败，请重新加载 |
-| errSubject | string | 是 | Web: x; 支付宝小程序: x | 统一错误主题（模块）名称 |
-| data | any | 否 | Web: x; 支付宝小程序: x | 错误信息中包含的数据 |
+| errCode | number | 是 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 错误码<br/>- -5001 广告位标识adpid为空，请传入有效的adpid<br/>- -5002 无效的广告位标识adpid，请使用正确的adpid<br/>- -5003 广告位未开通广告，请在广告平台申请并确保已审核通过<br/>- -5004 无广告模块，打包时请配置要使用的广告模块<br/>- -5005 广告加载失败，请稍后重试<br/>- -5006 广告已经展示过了，请重新加载<br/>- -5007 广告不可用或已过期，请重新请求<br/>- -5008 广告不可用或已过期，请重新请求<br/>- -5009 广告类型不符，请检查后再试<br/>- -5011 打包或开通的渠道，不支持此类型广告<br/>- -5013 广告播放失败，请重新加载 |
+| errSubject | string | 是 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 统一错误主题（模块）名称 |
+| data | any | 否 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 | Web: x; 支付宝小程序: x |  |
+| errMsg | string | 是 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |  |
 
 
 
@@ -197,19 +211,21 @@ Web: x; 支付宝小程序: x; Android: 4.0; iOS: 4.22
 onClose
 绑定 close 事件的监听器
 ##### onClose 兼容性 <Help /> 
-Web: x; 支付宝小程序: x; Android: 4.0; iOS: 4.22
+| Web | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onClose&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS |
+| --- | --- | --- | --- |
+| x | x | 4.0 | 4.22 |
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| callback | (result: [RewardedVideoAdClose](#rewardedvideoadclose-values)) => void | 是 | Web: x; 支付宝小程序: x | 
+| callback | (result: [RewardedVideoAdClose](#rewardedvideoadclose-values)) => void | 是 | Web: x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onClose&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 
 
 ##### RewardedVideoAdClose 的属性值 @rewardedvideoadclose-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| isEnded | boolean | 是 | Web: x; 支付宝小程序: x | true表示广告播放完毕或者达到发放奖励的条件 |
+| isEnded | boolean | 是 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | true表示广告播放完毕或者达到发放奖励的条件 |
 
 
 
@@ -217,19 +233,21 @@ Web: x; 支付宝小程序: x; Android: 4.0; iOS: 4.22
 offClose
 解除绑定 close 事件的监听器
 ##### offClose 兼容性 <Help /> 
-Web: x; 支付宝小程序: x; Android: 4.0; iOS: 4.22
+| Web | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offClose&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS |
+| --- | --- | --- | --- |
+| x | x | 4.0 | 4.22 |
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| callback | (result: [RewardedVideoAdClose](#rewardedvideoadclose-values)) => void | 是 | Web: x; 支付宝小程序: x | 
+| callback | (result: [RewardedVideoAdClose](#rewardedvideoadclose-values)) => void | 是 | Web: x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offClose&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 
 
 ##### RewardedVideoAdClose 的属性值 @rewardedvideoadclose-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| isEnded | boolean | 是 | Web: x; 支付宝小程序: x | true表示广告播放完毕或者达到发放奖励的条件 |
+| isEnded | boolean | 是 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | true表示广告播放完毕或者达到发放奖励的条件 |
 
 
 
@@ -237,13 +255,15 @@ Web: x; 支付宝小程序: x; Android: 4.0; iOS: 4.22
 onAdClicked
 绑定广告可点击屏幕区域事件的监听器
 ##### onAdClicked 兼容性 <Help /> 
-Web: x; 支付宝小程序: x; Android: 4.0; iOS: 4.22
+| Web | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onAdClicked&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS |
+| --- | --- | --- | --- |
+| x | x | 4.0 | 4.22 |
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| callback | (result: any) => void | 是 | Web: x; 支付宝小程序: x | 
+| callback | (result: any) => void | 是 | Web: x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onAdClicked&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 
 
 
 
@@ -251,13 +271,15 @@ Web: x; 支付宝小程序: x; Android: 4.0; iOS: 4.22
 onVerify
 绑定 verify 事件的监听器
 ##### onVerify 兼容性 <Help /> 
-Web: x; 支付宝小程序: x; Android: 4.0; iOS: 4.22
+| Web | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onVerify&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS |
+| --- | --- | --- | --- |
+| x | x | 4.0 | 4.22 |
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| callback | (result: [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md)) => void | 是 | Web: x; 支付宝小程序: x | 
+| callback | (result: [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md)) => void | 是 | Web: x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onVerify&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 
 
 
  
@@ -370,5 +392,5 @@ Web: x; 支付宝小程序: x; Android: 4.0; iOS: 4.22
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

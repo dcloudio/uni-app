@@ -1,12 +1,7 @@
-::: sourceCode
 ## uni.startWifi(option) @startwifi
 
-> issues: https://issues.dcloud.net.cn/?mid=api.device.wifi.startWifi
+[issues](<https://issues.dcloud.net.cn/?mid=api.device.wifi.startWifi>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-wifi>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-wifi
-
-:::
 
 初始化Wi-Fi模块
 
@@ -15,7 +10,10 @@
 
 
 ### startWifi 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["uni-app x","3.9.0","4.11","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"],["系统版本","","","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"rowMetadata":[{"group":0,"environment":"page"},{"group":0,"environment":"os"}],"status":"PARTIALLY_SUPPORTED"}' />
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| uni-app x | 3.9.0 | 4.11 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| 系统版本 |  |  | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
 
 
 ### 参数 
@@ -56,15 +54,10 @@
 
 
 
-::: sourceCode
 ## uni.stopWifi(option) @stopwifi
 
-> issues: https://issues.dcloud.net.cn/?mid=api.device.wifi.stopWifi
+[issues](<https://issues.dcloud.net.cn/?mid=api.device.wifi.stopWifi>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-wifi>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-wifi
-
-:::
 
 关闭 Wi-Fi 模块
 
@@ -73,7 +66,10 @@
 
 
 ### stopWifi 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["uni-app x","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.11","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"],["系统版本","","","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"rowMetadata":[{"group":0,"environment":"page"},{"group":0,"environment":"os"}],"status":"PARTIALLY_SUPPORTED"}' />
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| uni-app x | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.11 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| 系统版本 |  |  | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
 
 
 ### 参数 
@@ -114,20 +110,18 @@
 
 
 
-::: sourceCode
 ## uni.connectWifi(option) @connectwifi
 
-> issues: https://issues.dcloud.net.cn/?mid=api.device.wifi.connectWifi
+[issues](<https://issues.dcloud.net.cn/?mid=api.device.wifi.connectWifi>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-wifi>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-wifi
-
-:::
 
 
 
 ### connectWifi 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["uni-app x","3.9.0","4.11","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"],["系统版本","&amp;gt;=4.4 &amp;amp;&amp;amp; &amp;lt;10.0","","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"rowMetadata":[{"group":0,"environment":"page"},{"group":0,"environment":"os"}],"status":"PARTIALLY_SUPPORTED"}' />
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| uni-app x | 3.9.0 | 4.11 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| 系统版本 | &gt;=4.4 &amp;&amp; &lt;10.0 |  | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
 
 
 ### 参数 
@@ -173,15 +167,10 @@
 
 
 
-::: sourceCode
 ## uni.setWifiList(option) @setwifilist
 
-> issues: https://issues.dcloud.net.cn/?mid=api.device.wifi.setWifiList
+[issues](<https://issues.dcloud.net.cn/?mid=api.device.wifi.setWifiList>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-wifi>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-wifi
-
-:::
 
 SetWifiList  暂未实现
 
@@ -190,7 +179,10 @@ SetWifiList  暂未实现
 
 
 ### setWifiList 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["uni-app x","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"],["系统版本","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"rowMetadata":[{"group":0,"environment":"page"},{"group":0,"environment":"os"}],"status":"PARTIALLY_SUPPORTED"}' />
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| uni-app x | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| 系统版本 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
 
 
 ### 参数 
@@ -231,15 +223,10 @@ SetWifiList  暂未实现
 
 
 
-::: sourceCode
 ## uni.getWifiList(option) @getwifilist
 
-> issues: https://issues.dcloud.net.cn/?mid=api.device.wifi.getWifiList
+[issues](<https://issues.dcloud.net.cn/?mid=api.device.wifi.getWifiList>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-wifi>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-wifi
-
-:::
 
 请求获取 Wi-Fi 列表。wifiList 数据会在 onGetWifiList 注册的回调中返回。
 
@@ -247,7 +234,10 @@ SetWifiList  暂未实现
 
 
 ### getWifiList 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["uni-app x","3.9.0","4.11","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"],["系统版本","","","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"rowMetadata":[{"group":0,"environment":"page"},{"group":0,"environment":"os"}],"status":"PARTIALLY_SUPPORTED"}' />
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| uni-app x | 3.9.0 | 4.11 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| 系统版本 |  |  | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
 
 
 ### 参数 
@@ -288,15 +278,10 @@ SetWifiList  暂未实现
 
 
 
-::: sourceCode
 ## uni.onGetWifiList(callback) @ongetwifilist
 
-> issues: https://issues.dcloud.net.cn/?mid=api.device.wifi.onGetWifiList
+[issues](<https://issues.dcloud.net.cn/?mid=api.device.wifi.onGetWifiList>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-wifi>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-wifi
-
-:::
 
 监听获取到 Wi-Fi 列表数据事件。
 
@@ -305,7 +290,10 @@ SetWifiList  暂未实现
 
 
 ### onGetWifiList 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["uni-app x","3.9.0","4.11","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"],["系统版本","","","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"rowMetadata":[{"group":0,"environment":"page"},{"group":0,"environment":"os"}],"status":"PARTIALLY_SUPPORTED"}' />
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| uni-app x | 3.9.0 | 4.11 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| 系统版本 |  |  | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
 
 
 ### 参数 
@@ -319,15 +307,10 @@ SetWifiList  暂未实现
 
 
 
-::: sourceCode
 ## uni.offGetWifiList(callback) @offgetwifilist
 
-> issues: https://issues.dcloud.net.cn/?mid=api.device.wifi.offGetWifiList
+[issues](<https://issues.dcloud.net.cn/?mid=api.device.wifi.offGetWifiList>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-wifi>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-wifi
-
-:::
 
 移除获取到 Wi-Fi 列表数据事件的监听函数。
 
@@ -336,7 +319,10 @@ SetWifiList  暂未实现
 
 
 ### offGetWifiList 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["uni-app x","3.9.0","4.11","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"],["系统版本","","","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"rowMetadata":[{"group":0,"environment":"page"},{"group":0,"environment":"os"}],"status":"PARTIALLY_SUPPORTED"}' />
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| uni-app x | 3.9.0 | 4.11 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| 系统版本 |  |  | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
 
 
 ### 参数 
@@ -350,15 +336,10 @@ SetWifiList  暂未实现
 
 
 
-::: sourceCode
 ## uni.getConnectedWifi(option) @getconnectedwifi
 
-> issues: https://issues.dcloud.net.cn/?mid=api.device.wifi.getConnectedWifi
+[issues](<https://issues.dcloud.net.cn/?mid=api.device.wifi.getConnectedWifi>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-wifi>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-wifi
-
-:::
 
 获取已连接的 Wi-Fi 信息
 
@@ -367,7 +348,10 @@ SetWifiList  暂未实现
 
 
 ### getConnectedWifi 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["uni-app x","3.9.0","4.11","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"],["系统版本","","","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"rowMetadata":[{"group":0,"environment":"page"},{"group":0,"environment":"os"}],"status":"PARTIALLY_SUPPORTED"}' />
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| uni-app x | 3.9.0 | 4.11 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| 系统版本 |  |  | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
 
 
 ### 参数 
@@ -409,15 +393,10 @@ SetWifiList  暂未实现
 
 
 
-::: sourceCode
 ## uni.onWifiConnected(callback) @onwificonnected
 
-> issues: https://issues.dcloud.net.cn/?mid=api.device.wifi.onWifiConnected
+[issues](<https://issues.dcloud.net.cn/?mid=api.device.wifi.onWifiConnected>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-wifi>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-wifi
-
-:::
 
 监听连接上 Wi-Fi 的事件
 
@@ -426,7 +405,10 @@ SetWifiList  暂未实现
 
 
 ### onWifiConnected 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["uni-app x","3.9.0","4.11","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"],["系统版本","","","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"rowMetadata":[{"group":0,"environment":"page"},{"group":0,"environment":"os"}],"status":"PARTIALLY_SUPPORTED"}' />
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| uni-app x | 3.9.0 | 4.11 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| 系统版本 |  |  | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
 
 
 ### 参数 
@@ -459,15 +441,10 @@ SetWifiList  暂未实现
 
 
 
-::: sourceCode
 ## uni.onWifiConnectedWithPartialInfo(callback) @onwificonnectedwithpartialinfo
 
-> issues: https://issues.dcloud.net.cn/?mid=api.device.wifi.onWifiConnectedWithPartialInfo
+[issues](<https://issues.dcloud.net.cn/?mid=api.device.wifi.onWifiConnectedWithPartialInfo>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-wifi>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-wifi
-
-:::
 
 监听连接上 Wi-Fi 的事件。
 
@@ -476,7 +453,9 @@ SetWifiList  暂未实现
 
 
 ### onWifiConnectedWithPartialInfo 兼容性 <Help /> 
-Android: 3.9.0; iOS: 4.11
+| Android | iOS |
+| --- | --- |
+| 3.9.0 | 4.11 |
 
 
 ### 参数 
@@ -496,15 +475,10 @@ Android: 3.9.0; iOS: 4.11
 
 
 
-::: sourceCode
 ## uni.offWifiConnected(callback?) @offwificonnected
 
-> issues: https://issues.dcloud.net.cn/?mid=api.device.wifi.offWifiConnected
+[issues](<https://issues.dcloud.net.cn/?mid=api.device.wifi.offWifiConnected>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-wifi>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-wifi
-
-:::
 
 移除连接上 Wi-Fi 的事件的监听函数。
 
@@ -513,7 +487,10 @@ Android: 3.9.0; iOS: 4.11
 
 
 ### offWifiConnected 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["uni-app x","3.9.0","4.11","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"],["系统版本","","","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"rowMetadata":[{"group":0,"environment":"page"},{"group":0,"environment":"os"}],"status":"PARTIALLY_SUPPORTED"}' />
+| 运行环境 | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| uni-app x | 3.9.0 | 4.11 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| 系统版本 |  |  | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
 
 
 ### 参数 
@@ -527,17 +504,17 @@ Android: 3.9.0; iOS: 4.11
 
 
 
-<!-- UTSAPIJSON.offWifiConnectedWithPartialInfo.name -->
 
-<!-- UTSAPIJSON.offWifiConnectedWithPartialInfo.description -->
 
-<!-- UTSAPIJSON.offWifiConnectedWithPartialInfo.compatibility -->
 
-<!-- UTSAPIJSON.offWifiConnectedWithPartialInfo.param -->
 
-<!-- UTSAPIJSON.offWifiConnectedWithPartialInfo.returnValue -->
 
-<!-- UTSAPIJSON.offWifiConnectedWithPartialInfo.tutorial -->
+
+
+
+
+
+
 
 ## 通用类型
 
@@ -546,5 +523,5 @@ Android: 3.9.0; iOS: 4.11
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

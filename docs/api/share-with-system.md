@@ -1,21 +1,19 @@
 <!-- ## uni.shareWithSystem(options) @sharewithsystem -->
 
-::: sourceCode
 ## uni.shareWithSystem(options) @sharewithsystem
 
-> issues: https://issues.dcloud.net.cn/?mid=api.share.shareWithSystem
+[issues](<https://issues.dcloud.net.cn/?mid=api.share.shareWithSystem>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-shareWithSystem>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-shareWithSystem
-
-:::
 
 使用系统分享。
 
 系统分享不同于SDK分享。不需要配置三方SDK的key信息。手机上安装的、可接受分享的应用都会出现在列表中。
 
 ### shareWithSystem 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.33","4.33","5.0"],["VDOM","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.33","4.33","4.61"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3]}],"status":"PARTIALLY_SUPPORTED"}' />
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| Vapor | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.33 | 4.33 | 5.0 |
+| VDOM |  |  |  | 4.61 |
 
 
 ### 参数 
@@ -29,16 +27,16 @@
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
 | type | string | 否 | Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 分享类型,默认为text。 |
-| summary | string | 否 | 运行环境: Vapor; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 分享的文字内容 |
-| href | string | 否 | 运行环境: Vapor; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 分享链接 |
-| imageUrl | string | 否 | 运行环境: Vapor; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 分享单个图片，仅支持本地路径 |
-| imagePaths | Array&lt;string&gt; | 否 | 运行环境: Vapor; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 分享图片，仅支持本地路径 |
-| videoPaths | Array&lt;string&gt; | 否 | 运行环境: Vapor; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 分享video，仅支持本地路径 |
-| audioPaths | Array&lt;string&gt; | 否 | 运行环境: Vapor; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 分享audio，仅支持本地路径 |
-| filePaths | Array&lt;string&gt; | 否 | 运行环境: Vapor; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 分享文件，仅支持本地路径 |
-| success | (res: ShareWithSystemSuccess) => void | 否 | 运行环境: Vapor; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | uni.shareWithSystem成功回调函数定义 |
-| fail | (res: [ShareWithSystemFail](#sharewithsystemfail-values)) => void | 否 | 运行环境: Vapor; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | uni.shareWithSystem失败回调函数定义 |
-| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | uni.shareWithSystem完成回调函数定义 | 
+| summary | string | 否 | Web: x; Android: 4.33; iOS: 4.33<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 分享的文字内容 |
+| href | string | 否 | Web: x; Android: 4.33; iOS: 4.33<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 分享链接 |
+| imageUrl | string | 否 | Web: x; Android: 4.33; iOS: 4.33<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 分享单个图片，仅支持本地路径 |
+| imagePaths | Array&lt;string&gt; | 否 | Web: x; Android: 4.33; iOS: 4.33<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 分享图片，仅支持本地路径 |
+| videoPaths | Array&lt;string&gt; | 否 | Web: x; Android: 4.33; iOS: 4.33<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 分享video，仅支持本地路径 |
+| audioPaths | Array&lt;string&gt; | 否 | Web: x; Android: 4.33; iOS: 4.33<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 分享audio，仅支持本地路径 |
+| filePaths | Array&lt;string&gt; | 否 | Web: x; Android: 4.33; iOS: 4.33<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 分享文件，仅支持本地路径 |
+| success | (res: ShareWithSystemSuccess) => void | 否 | Web: x; Android: 4.33; iOS: 4.33<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | uni.shareWithSystem成功回调函数定义 |
+| fail | (res: [ShareWithSystemFail](#sharewithsystemfail-values)) => void | 否 | Web: x; Android: 4.33; iOS: 4.33<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | uni.shareWithSystem失败回调函数定义 |
+| complete | (res: any) => void | 否 | Web: x; Android: 4.33; iOS: 4.33<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | uni.shareWithSystem完成回调函数定义 | 
 
 ##### type 的属性描述
 
@@ -54,7 +52,7 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | 运行环境: Vapor; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | Web: x; Android: 4.33; iOS: 4.33<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -64,14 +62,14 @@
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1310600 | 运行环境: Vapor; Web: x; Android: 4.33; iOS: 5.08; HarmonyOS: x; 运行环境: VDOM; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: x | 取消分享 |
-| 1310601 | 运行环境: Vapor; Web: x; Android: 4.33; iOS: 5.08; HarmonyOS: x; 运行环境: VDOM; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: x | 分享内容不可以为空 |
-| 1310602 | 运行环境: Vapor; Web: x; Android: 4.33; iOS: 5.08; HarmonyOS: x; 运行环境: VDOM; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: x | 已经成功调用系统分享接口，系统分享出错 |
-| 1310603 | 运行环境: Vapor; Web: x; Android: 4.33; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | 图片路径无效 |
-| 1310604 | 运行环境: Vapor; Web: x; Android: 4.33; iOS: 5.08; HarmonyOS: x; 运行环境: VDOM; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: x | 无效的链接 |
-| 1310605 | 运行环境: Vapor; Web: x; Android: 4.33; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | video 路径无效 |
-| 1310606 | 运行环境: Vapor; Web: x; Android: 4.33; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | file 文件不存在 |
-| 1310607 | 运行环境: Vapor; Web: x; Android: 4.33; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.33; iOS: 4.33; HarmonyOS: 4.61 | audio 路径无效 |
+| 1310600 | Web: x; Android: 4.33; HarmonyOS: x<br/>Vapor: iOS: 5.08<br/>VDOM: iOS: 4.33 | 取消分享 |
+| 1310601 | Web: x; Android: 4.33; HarmonyOS: x<br/>Vapor: iOS: 5.08<br/>VDOM: iOS: 4.33 | 分享内容不可以为空 |
+| 1310602 | Web: x; Android: 4.33; HarmonyOS: x<br/>Vapor: iOS: 5.08<br/>VDOM: iOS: 4.33 | 已经成功调用系统分享接口，系统分享出错 |
+| 1310603 | Web: x; Android: 4.33<br/>Vapor: iOS: 5.08; HarmonyOS: 5.0<br/>VDOM: iOS: 4.33; HarmonyOS: 4.61 | 图片路径无效 |
+| 1310604 | Web: x; Android: 4.33; HarmonyOS: x<br/>Vapor: iOS: 5.08<br/>VDOM: iOS: 4.33 | 无效的链接 |
+| 1310605 | Web: x; Android: 4.33<br/>Vapor: iOS: 5.08; HarmonyOS: 5.0<br/>VDOM: iOS: 4.33; HarmonyOS: 4.61 | video 路径无效 |
+| 1310606 | Web: x; Android: 4.33<br/>Vapor: iOS: 5.08; HarmonyOS: 5.0<br/>VDOM: iOS: 4.33; HarmonyOS: 4.61 | file 文件不存在 |
+| 1310607 | Web: x; Android: 4.33<br/>Vapor: iOS: 5.08; HarmonyOS: 5.0<br/>VDOM: iOS: 4.33; HarmonyOS: 4.61 | audio 路径无效 |
 
 
 
@@ -623,7 +621,7 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 
 
 ## 注意

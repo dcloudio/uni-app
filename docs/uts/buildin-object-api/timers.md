@@ -23,11 +23,15 @@ setInterval() 方法重复调用一个函数或执行一个代码片段，在每
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11
+| Web | Android | iOS |
+| --- | --- | --- |
+| 4.0 | 3.90 | 4.11 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.90; iOS UTS 插件: 3.90
+| Android UTS 插件 | iOS UTS 插件 |
+| --- | --- |
+| 3.90 | 3.90 |
 
 
 
@@ -56,11 +60,15 @@ Android UTS 插件: 3.90; iOS UTS 插件: 3.90
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11
+| Web | Android | iOS |
+| --- | --- | --- |
+| 4.0 | 3.90 | 4.11 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.90; iOS UTS 插件: 3.90
+| Android UTS 插件 | iOS UTS 插件 |
+| --- | --- |
+| 3.90 | 3.90 |
 
 
 
@@ -87,11 +95,15 @@ clearInterval() 方法可取消先前通过 setInterval() 设置的重复定时�
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.90; iOS UTS 插件: 3.90; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.90 | 3.90 | √ |
 
 
 
@@ -118,11 +130,15 @@ clearTimeout() 方法取消了先前通过调用setTimeout()建立的定时器
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.90; iOS UTS 插件: 3.90; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.90 | 3.90 | √ |
 
 
 

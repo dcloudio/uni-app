@@ -1,12 +1,7 @@
-::: sourceCode
 ## uni-expandable-text
 
-> issues: https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-expandable-text
+[issues](<https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-expandable-text>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-expandable-text/components/uni-expandable-text>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-expandable-text/components/uni-expandable-text
-
-:::
 
 按指定行数截断文本，并在文本溢出时显示展开/收起触发器。
 
@@ -104,28 +99,31 @@
 
 
 ### 兼容性 <Help />
-运行环境: Vapor; Web: 5.41; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: ; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: ; iOS: ; HarmonyOS: 
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-expandable-text&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-expandable-text&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | 5.41 | 5.33 | 5.33 | 5.31 | 5.31 | 5.31 |
+| VDOM |  |  |  |  |  |  |
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| text | string | "" | 运行环境: Vapor; Web: x; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: ; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: ; iOS: ; HarmonyOS:  | 要显示的文本内容。 |
-| lines | number | 1 | 运行环境: Vapor; Web: x; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: ; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: ; iOS: ; HarmonyOS:  | 折叠状态下最多显示的行数。 |
-| inline | boolean | false | 运行环境: Vapor; Web: x; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: ; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: ; iOS: ; HarmonyOS:  | 是否以内联方式显示触发器。 |
-| expand-text | string | "根据应用语言，中文下为\"全文\"" | 运行环境: Vapor; Web: x; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: ; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: ; iOS: ; HarmonyOS:  | 展开状态下显示的文字，不传时根据应用语言使用默认文案。 |
-| collapse-text | string | "根据应用语言，中文下为\"收起\"" | 运行环境: Vapor; Web: x; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: ; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: ; iOS: ; HarmonyOS:  | 收起状态下显示的文字，不传时根据应用语言使用默认文案。 |
-| text-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 运行环境: Vapor; Web: x; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: ; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: ; iOS: ; HarmonyOS:  | 正文的 externalClass。 |
-| trigger-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 运行环境: Vapor; Web: x; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: ; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: ; iOS: ; HarmonyOS:  | 展开/收起触发器的 externalClass。 |
-| show-collapse | boolean | true | 运行环境: Vapor; Web: x; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: ; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: ; iOS: ; HarmonyOS:  | 是否在展开状态下显示收起触发器。 |
+| text | string | "" | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-expandable-text&sector=miniprogram>): 5.33; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-expandable-text&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.33<br/>Vapor: Web: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Web: ; Android: ; iOS: ; HarmonyOS:  | 要显示的文本内容。 |
+| lines | number | 1 | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-expandable-text&sector=miniprogram>): 5.33; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-expandable-text&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.33<br/>Vapor: Web: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Web: ; Android: ; iOS: ; HarmonyOS:  | 折叠状态下最多显示的行数。 |
+| inline | boolean | false | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-expandable-text&sector=miniprogram>): 5.33; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-expandable-text&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.33<br/>Vapor: Web: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Web: ; Android: ; iOS: ; HarmonyOS:  | 是否以内联方式显示触发器。 |
+| expand-text | string | "根据应用语言，中文下为\"全文\"" | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-expandable-text&sector=miniprogram>): 5.33; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-expandable-text&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.33<br/>Vapor: Web: x; Android: x; iOS: x; HarmonyOS: x<br/>VDOM: Web: ; Android: ; iOS: ; HarmonyOS:  | 展开状态下显示的文字，不传时根据应用语言使用默认文案。 |
+| collapse-text | string | "根据应用语言，中文下为\"收起\"" | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-expandable-text&sector=miniprogram>): 5.33; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-expandable-text&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.33<br/>Vapor: Web: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Web: ; Android: ; iOS: ; HarmonyOS:  | 收起状态下显示的文字，不传时根据应用语言使用默认文案。 |
+| text-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-expandable-text&sector=miniprogram>): 5.33; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-expandable-text&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.33<br/>Vapor: Web: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Web: ; Android: ; iOS: ; HarmonyOS:  | 正文的 externalClass。 |
+| trigger-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-expandable-text&sector=miniprogram>): 5.33; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-expandable-text&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.33<br/>Vapor: Web: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Web: ; Android: ; iOS: ; HarmonyOS:  | 展开/收起触发器的 externalClass。 |
+| show-collapse | boolean | true | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-expandable-text&sector=miniprogram>): 5.33; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-expandable-text&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.33<br/>Vapor: Web: x; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Web: ; Android: ; iOS: ; HarmonyOS:  | 是否在展开状态下显示收起触发器。 |
 | @change | Event |   |   | 展开或收起状态发生变化时触发 |
 | @update:expanded | Event |   |   | 展开状态的双向绑定更新事件，用于 v-model:expanded |
 
-<!-- UTSCOMJSON.uni-expandable-text.fileFormates -->
 
 
 
-<!-- UTSCOMJSON.uni-expandable-text.component_type -->
+
+
 
 
 

@@ -6,7 +6,10 @@ background-image 属性用于为一个元素设置一个或者多个背景图像
 
 
 ### uni-app x 兼容性 <Help />
-运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| Vapor | 4.0 | 5.21 | 5.11 | 5.0 |
+| VDOM |  | 3.9 | 4.11 | 4.61 |
 
 
 ### App平台拍平（flatten）兼容性 <Help /> @flatten_compatibility
@@ -32,8 +35,8 @@ background-image: <bg-image>#;
 ### background-image 的属性值
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
-| linear-gradient | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 使用由两种或多种颜色沿一条直线进行线性过渡的背景图像。 |
-| none | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 4.27; iOS: 4.27; HarmonyOS: 4.61 | 表示无背景图 |
+| linear-gradient | Web: 4.0<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 使用由两种或多种颜色沿一条直线进行线性过渡的背景图像。 |
+| none | Web: 4.0<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.27; iOS: 4.27; HarmonyOS: 4.61 | 表示无背景图 |
 
 
 

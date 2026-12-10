@@ -27,14 +27,18 @@ console.log(map.get('key1')) // 跨端用法
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
-<!-- UTSJSON.Map.Constructor.tutorial -->
+
 
 ### new \<K, V>(entries ?: readonly (readonly \[K, V])[]\| null) : Map\<K, V>;@Constructor(entries?)
 
@@ -55,14 +59,18 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
-<!-- UTSJSON.Map.Constructor_1.tutorial -->
+
 
 ## 实例属性
 
@@ -93,11 +101,15 @@ Map 对象的成员数量。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 
@@ -133,11 +145,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### delete(key)
@@ -175,11 +191,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### forEach(callbackfn, thisArg?)
@@ -218,11 +238,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 
@@ -262,14 +286,18 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
-<!-- UTSJSON.Map.forEach_1.tutorial -->
+
 
 ### forEach(callbackfn, thisArg?)
 
@@ -307,14 +335,18 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
-<!-- UTSJSON.Map.forEach_2.tutorial -->
+
 
 ### get(key)
 
@@ -347,11 +379,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### has(key)
@@ -388,11 +424,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### set(key, value)
@@ -430,11 +470,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 注意：由于Map的key是唯一的，给同一个key多次set值时，会用新值替换老值。

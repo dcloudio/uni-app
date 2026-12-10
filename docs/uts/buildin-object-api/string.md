@@ -53,11 +53,15 @@ String.fromCharCode() 静态方法返回由指定的 UTF-16 码元序列创建�
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: 3.9; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | 3.9 | √ |
 
 
 
@@ -92,11 +96,15 @@ Android UTS 插件: √; iOS UTS 插件: 3.9; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 
@@ -115,19 +123,23 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 | string | String 包装对象的字符串值。 | 
 
 
-<!-- UTSJSON.String.toString.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.String.toString.tutorial -->
+
 
 ### includes(searchString, position?)
 
@@ -160,11 +172,15 @@ Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### endsWith(searchString, endPosition?)
@@ -203,11 +219,15 @@ endsWith() 方法用于判断一个字符串是否以指定字符串结尾，如
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### repeat(count)
@@ -241,11 +261,15 @@ repeat() 构造并返回一个新字符串，该字符串包含被连接在一�
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### startsWith(searchString, position?)
@@ -278,11 +302,15 @@ startsWith() 方法用来判断当前字符串是否以另外一个给定的子�
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### at(index)
@@ -319,11 +347,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### charAt(pos)
@@ -366,11 +398,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### charCodeAt(index)
@@ -404,11 +440,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 
@@ -444,11 +484,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### indexOf(searchString, position?)
@@ -487,11 +531,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### lastIndexOf(searchString, position?)
@@ -523,11 +571,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### localeCompare(that)
@@ -546,19 +598,23 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 | number | 返回一个数字表示 referenceStr 在排序中是否位于 compareString 的前面、后面或二者相同。 | 
 
 
-<!-- UTSJSON.String.localeCompare.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.String.localeCompare.tutorial -->
+
 
 ### match(regexp : string | RegExp) : RegExpMatchArray | null;
 
@@ -590,11 +646,15 @@ match() 方法检索字符串与正则表达式进行匹配的结果。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### replace(searchValue, replaceValue)
@@ -634,11 +694,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 #### replaceValue 参数在 Kotlin/JVM 与 JavaScript 的差异
@@ -709,11 +773,15 @@ replaceValue 参数在包含一些特殊字符时在不同的平台被解释为�
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 
@@ -752,11 +820,15 @@ search() 方法执行正则表达式和 String 对象之间的一个搜索匹配
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### slice(start?, end?)
@@ -793,11 +865,15 @@ slice() 方法提取某个字符串的一部分，并返回一个新的字符串
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### split(separator, limit?)
@@ -836,11 +912,15 @@ split() 方法接受一个模式，通过搜索模式将字符串分割成一个
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### substring(start, end?)
@@ -863,11 +943,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 
@@ -914,11 +998,15 @@ toLowerCase() 会将调用该方法的字符串值转为小写形式，并返回
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### toLocaleLowerCase(locales?)
@@ -937,19 +1025,23 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 | string | 根据任何特定于语言环境的案例映射规则将被调用字串转换成小写格式的一个新字符串。 | 
 
 
-<!-- UTSJSON.String.toLocaleLowerCase.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.String.toLocaleLowerCase.tutorial -->
+
 
 ### toUpperCase()
 
@@ -977,11 +1069,15 @@ Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### toLocaleUpperCase(locales?)
@@ -1000,19 +1096,23 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 | string | 根据任何特定于语言环境的大小写映射，表示转换为大写的调用字符串的新字符串。 | 
 
 
-<!-- UTSJSON.String.toLocaleUpperCase.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.String.toLocaleUpperCase.tutorial -->
+
 
 ### trim()
 
@@ -1040,11 +1140,15 @@ Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### substr(from, length?)
@@ -1079,14 +1183,18 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.String.substr.tutorial -->
+
 
 ### padStart(targetLength, padString?)
 
@@ -1120,11 +1228,15 @@ Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 
@@ -1164,11 +1276,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 
@@ -1188,19 +1304,23 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 | number \| null | 返回值是在字符串中的给定索引的编码单元体现的数字，如果在索引处没找到元素则返回 null。 | 
 
 
-<!-- UTSJSON.String.codePointAt.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.String.codePointAt.tutorial -->
+
 
 ### normalize(form)
 
@@ -1218,19 +1338,23 @@ normalize() 方法会按照指定的一种 Unicode 正规形式将当前字符�
 | string | 含有给定字符串的 Unicode 规范化形式的字符串。 | 
 
 
-<!-- UTSJSON.String.normalize.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.String.normalize.tutorial -->
+
 
 ### normalize(form?)
 
@@ -1248,19 +1372,23 @@ normalize() 方法会按照指定的一种 Unicode 正规形式将当前字符�
 | string | 含有给定字符串的 Unicode 规范化形式的字符串。 | 
 
 
-<!-- UTSJSON.String.normalize_1.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.String.normalize_1.tutorial -->
+
 
 ### isWellFormed()
 
@@ -1287,11 +1415,15 @@ String 值的 isWellFormed() 方法返回一个表示该字符串是否包含单
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: √; Android: 4.25; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| √ | 4.25 | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 4.25; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 4.25 | x | √ |
 
 
 ### toWellFormed()
@@ -1319,11 +1451,15 @@ String 的 toWellFormed() 方法返回一个字符串，其中该字符串的所
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: √; Android: 4.25; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| √ | 4.25 | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 4.25; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 4.25 | x | √ |
 
 
 ### toCharArray()
@@ -1338,19 +1474,23 @@ Android UTS 插件: 4.25; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 | CharArray | 字符数组 | 
 
 
-<!-- UTSJSON.String.toCharArray.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: x; Android: 3.90; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| x | 3.90 | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | x | √ |
 
 
-<!-- UTSJSON.String.toCharArray.tutorial -->
+
 
 ### valueOf()
 
@@ -1364,19 +1504,23 @@ Android UTS 插件: √; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 | string | String 对象的原始值 | 
 
 
-<!-- UTSJSON.String.valueOf.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.String.valueOf.tutorial -->
+
 
 ### anchor(name)
 
@@ -1395,19 +1539,23 @@ anchor() 方法创建一个 \<a> HTML 锚元素，被用作超文本靶标（hyp
 | string | 包含 \<a> HTML 元素的一个字符串。 | 
 
 
-<!-- UTSJSON.String.anchor.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.String.anchor.tutorial -->
+
 
 ### big()
 
@@ -1422,19 +1570,23 @@ Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 | string | 带有 \<big>标签的字符串。 | 
 
 
-<!-- UTSJSON.String.big.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.String.big.tutorial -->
+
 
 ### blink()
 
@@ -1449,19 +1601,23 @@ blink() 方法创建一个字符串，其在 \<blink>str\</blink> 中嵌入字�
 | string | 包含 \<blink> HTML 元素的字符串。 | 
 
 
-<!-- UTSJSON.String.blink.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.String.blink.tutorial -->
+
 
 ### bold()
 
@@ -1476,19 +1632,23 @@ bold() 方法会创建 HTML 元素“b”，并将字符串加粗展示。
 | string | 包含 HTML 元素 \<b> 的字符串。 | 
 
 
-<!-- UTSJSON.String.bold.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.String.bold.tutorial -->
+
 
 ### fixed()
 
@@ -1503,19 +1663,23 @@ fixed() 方法创建了一个 \<tt> 标签元素将字符串包裹起来，从�
 | string | 返回一个表示 \<tt> HTML 元素的字符串。 | 
 
 
-<!-- UTSJSON.String.fixed.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.String.fixed.tutorial -->
+
 
 ### fontcolor(color)
 
@@ -1534,19 +1698,23 @@ Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 | string | 一个包含一个\<font> HTML 元素的字符串。 | 
 
 
-<!-- UTSJSON.String.fontcolor.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.String.fontcolor.tutorial -->
+
 
 ### fontsize(size)
 
@@ -1565,19 +1733,23 @@ Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 | string | 包含\<font> HTML元素的字符串。 | 
 
 
-<!-- UTSJSON.String.fontsize.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.String.fontsize.tutorial -->
+
 
 ### fontsize(size)
 
@@ -1596,19 +1768,23 @@ Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 | string | 包含\<font> HTML元素的字符串。 | 
 
 
-<!-- UTSJSON.String.fontsize_1.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.String.fontsize_1.tutorial -->
+
 
 ### italics()
 
@@ -1622,19 +1798,23 @@ italics()方法创建一个\<i> HTML元素，使字符串变为斜体。
 | string | 返回一个\<i> HTML元素，使字符串变为斜体。 | 
 
 
-<!-- UTSJSON.String.italics.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.String.italics.tutorial -->
+
 
 ### link(url)
 
@@ -1653,19 +1833,23 @@ link() 方法创建一个 HTML 元素 \<a> ，用该字符串作为超链接的�
 | string | 一个带有一个 HTML 元素 \<a> 的字符串。 | 
 
 
-<!-- UTSJSON.String.link.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.String.link.tutorial -->
+
 
 ### small()
 
@@ -1680,19 +1864,23 @@ small() 方法的作用是创建一个使字符串显示小号字体的 \<small>
 | string | 带有 \<small> 标签的字符串。 | 
 
 
-<!-- UTSJSON.String.small.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.String.small.tutorial -->
+
 
 ### strike()
 
@@ -1707,19 +1895,23 @@ strike()方法创建\<strike> HTML 元素，使字符串展示为被删除的文
 | string | 包含\<strike> HTML 元素的字符串。 | 
 
 
-<!-- UTSJSON.String.strike.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.String.strike.tutorial -->
+
 
 ### sub()
 
@@ -1734,19 +1926,23 @@ sub()方法创建一个 \<sub> HTML 元素，使字符串展示为下标。
 | string | 包含\<sub> HTML 元素的字符串。 | 
 
 
-<!-- UTSJSON.String.sub.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.String.sub.tutorial -->
+
 
 ### sup()
 
@@ -1761,19 +1957,23 @@ sup()方法创建 一个\<sup>HTML 元素，使字符串显示为上标。
 | string | 包含\<sup> HTML 元素的字符串。 | 
 
 
-<!-- UTSJSON.String.sup.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.String.sup.tutorial -->
+
 
 
 

@@ -23,11 +23,15 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### error(...data)
@@ -49,11 +53,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### info(...data)
@@ -75,11 +83,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### log(...data)
@@ -101,11 +113,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11
+| Web | Android | iOS |
+| --- | --- | --- |
+| 4.0 | 3.90 | 4.11 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 |
+| --- | --- |
+| √ | √ |
 
 
 ### warn(...data)
@@ -127,11 +143,15 @@ Android UTS 插件: √; iOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11
+| Web | Android | iOS |
+| --- | --- | --- |
+| 4.0 | 3.90 | 4.11 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 |
+| --- | --- |
+| √ | √ |
 
 
 ### assert(condition?, ...data)
@@ -154,11 +174,15 @@ Android UTS 插件: √; iOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
 ### clear()
@@ -176,11 +200,15 @@ console.clear() 方法清空控制台，但前提是该控制台允许清空。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
 ### count(label?)
@@ -202,11 +230,15 @@ console.count() 方法会记录调用 count() 的次数。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
 ### countReset(label?)
@@ -228,11 +260,15 @@ Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
 ### dir(item?, options?)
@@ -255,11 +291,15 @@ console.dir() 方法可以显示指定 JavaScript 对象的属性列表，并以
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
 ### dirxml(...data)
@@ -281,11 +321,15 @@ Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
 ### group(...data)
@@ -307,11 +351,15 @@ console.group() 方法在控制台上创建一个新的分组。随后输出到�
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
 ### groupCollapsed(...data)
@@ -333,11 +381,15 @@ console.groupCollapsed() 方法在控制台上创建一个新的分组。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
 ### groupEnd()
@@ -355,11 +407,15 @@ Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
 ### table(tabularData?, properties?)
@@ -382,11 +438,15 @@ Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
 ### time(label?)
@@ -408,11 +468,15 @@ Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
 ### timeEnd(label?)
@@ -434,11 +498,15 @@ Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
 ### timeLog(label?, ...data)
@@ -461,11 +529,15 @@ Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
 ### timeStamp(label?)
@@ -487,11 +559,15 @@ Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
 ### trace(...data)
@@ -513,11 +589,15 @@ Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
 

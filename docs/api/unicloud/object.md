@@ -1,14 +1,14 @@
-::: sourceCode
 ## importObject(objectName, options?) @importobject
 
-> issues: https://issues.dcloud.net.cn/?mid=api.unicloud.cloudObject.importObject
+[issues](<https://issues.dcloud.net.cn/?mid=api.unicloud.cloudObject.importObject>)
 
-:::
 
 引用云对象
 
 ### importObject 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 阿里云 3.9，腾讯云 3.91，支付宝云 3.98; iOS: 4.11; HarmonyOS: 4.61
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=importObject&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=importObject&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 阿里云 3.9，腾讯云 3.91，支付宝云 3.98 | 4.11 | 4.61 |
 
 
 ### 参数 
@@ -25,7 +25,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 阿里云 3.
 | customUI | boolean | 否 |   | 是否移除自动展示的ui |
 | loadingOptions | **UniCloudImportObjectLoadingOptions** | 否 |   | loading界面配置 |
 | errorOptions | **UniCloudImportObjectErrorOptions** | 否 |   | 错误提示配置 |
-| secretMethods | Record\<K, T> | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.71; iOS: 4.71; HarmonyOS: x | 指定方法的加密类型 | 
+| secretMethods | Record\<K, T> | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.71; iOS: 4.71; HarmonyOS: x | 指定方法的加密类型 | 
 
 ##### loadingOptions 的属性描述
 
@@ -120,7 +120,7 @@ export { // 上面的写法可以自己调整，仅需保证export内包含所�
 }
 ```
 
-<!-- UTSUNICLOUDAPIJSON.unicloud-import-object.example -->
+
 
 ### 调用云对象时传入泛型
 
