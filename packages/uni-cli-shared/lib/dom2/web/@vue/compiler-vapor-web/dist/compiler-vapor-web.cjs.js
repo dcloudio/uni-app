@@ -136,24 +136,53 @@ function transformMaxLines(node, prop) {
 		return prop;
 	}
 }
-function transformText(node) {
+function transformText(node, client = false) {
 	if (node.type !== 1 || node.tag !== "text" || node.ns !== 0) return;
 	node.tag = "span";
 	node.tagType = 0;
 	node.__uniText = true;
 	for (const child of node.children) if (child.type === 2) child.content = (0, _vue_shared.normalizeUniText)(child.content);
+	const dynamicProps = client && node.props.some((prop) => prop.type === 7 && prop.name === "bind" && (!prop.arg || prop.arg.type !== 4 || !prop.arg.isStatic));
 	let maxLines;
+	let overriddenMaxLines;
 	node.props = node.props.filter((prop) => {
 		var _prop$arg;
 		const name = prop.type === 6 ? prop.name : prop.name === "bind" && ((_prop$arg = prop.arg) === null || _prop$arg === void 0 ? void 0 : _prop$arg.type) === 4 && prop.arg.isStatic ? prop.arg.content : void 0;
 		if (name === "max-lines") {
 			var _prop$exp;
 			if (prop.type === 7 && ((_prop$exp = prop.exp) === null || _prop$exp === void 0 ? void 0 : _prop$exp.type) === 4 && !prop.exp.content.trim()) return true;
+			if (dynamicProps) {
+				if (maxLines) (overriddenMaxLines || (overriddenMaxLines = /* @__PURE__ */ new Set())).add(maxLines);
+				maxLines = prop;
+				if (prop.type === 7) prop.modifiers = prop.modifiers.filter((m) => ![
+					"prop",
+					"attr",
+					"camel"
+				].includes(m.content));
+				return true;
+			}
 			maxLines = prop;
 			return false;
 		}
 		return !name || !unsupportedProps.has(name);
 	});
+	if (overriddenMaxLines) node.props = node.props.filter((prop) => !overriddenMaxLines.has(prop));
+	if (dynamicProps) {
+		node.__uniDynamicTextProps = true;
+		node.props = node.props.map((prop) => {
+			var _prop$value2;
+			if (prop.type !== 6 || prop.name !== "max-lines") return prop;
+			const value = Number((_prop$value2 = prop.value) === null || _prop$value2 === void 0 ? void 0 : _prop$value2.content);
+			return {
+				type: 7,
+				name: "bind",
+				arg: (0, _vue_compiler_dom.createSimpleExpression)(prop.name, true, prop.loc),
+				exp: (0, _vue_compiler_dom.createSimpleExpression)(String(Number.isInteger(value) && value > 0 ? value : 0), false, prop.loc),
+				modifiers: [],
+				loc: prop.loc
+			};
+		});
+	}
 	if (!node.props.some((prop) => prop.type === 6 && prop.name === "uni-text")) node.props.unshift({
 		__uniTemplate: true,
 		type: 6,
@@ -163,7 +192,7 @@ function transformText(node) {
 		loc: node.loc
 	});
 	for (const child of node.children) if (child.type === 1 && child.tag === "slot") child.__uniTextSlot = true;
-	return maxLines && transformMaxLines(node, maxLines);
+	return !dynamicProps && maxLines ? transformMaxLines(node, maxLines) : void 0;
 }
 const isUniTextElement = (node) => node.type === 1 && node.tag === "span" && node.props.some((prop) => prop.type === 6 && prop.name === "uni-text");
 const transformSSRText = (node) => {
@@ -176,16 +205,41 @@ const transformSSRText = (node) => {
 };
 function createTextTransform() {
 	const textElements = /* @__PURE__ */ new Set();
+	const dynamicTextElements = /* @__PURE__ */ new Set();
 	return {
 		transform(node) {
-			const binding = transformText(node);
+			const binding = transformText(node, true);
 			if (binding) node.__uniMaxLines = binding;
 		},
-		transformElementProps(_props, node, context, getEffectOrder) {
+		transformElementProps(props, node, context, getEffectOrder) {
 			if (!isUniTextElement(node)) return;
 			const element = context.reference();
 			textElements.add(element);
-			const dir = node.__uniMaxLines;
+			if (props[0] && node.__uniDynamicTextProps) dynamicTextElements.add(element);
+			let dir = node.__uniMaxLines;
+			if (!props[0]) {
+				const lines = props[1].find((prop) => prop.key.content === "max-lines");
+				if (lines) {
+					if (props[1].length === 1) dir = {
+						type: 7,
+						name: "bind",
+						arg: lines.key,
+						exp: lines.values[0],
+						modifiers: [],
+						loc: lines.key.loc
+					};
+					else {
+						context.registerEffect(props[1].flatMap((prop) => prop.handler ? [] : prop.values), {
+							type: 4,
+							element,
+							props: [props[1]],
+							isSVG: false
+						}, getEffectOrder);
+						dynamicTextElements.add(element);
+					}
+					props[1] = [];
+				}
+			}
 			if (dir) context.registerEffect(dir.arg ? [dir.exp] : [], {
 				type: 14,
 				element,
@@ -195,6 +249,7 @@ function createTextTransform() {
 			}, getEffectOrder);
 		},
 		genOperation(operation, context) {
+			if (operation.type === 4 && !operation.listeners && dynamicTextElements.has(operation.element)) return (0, _vue_compiler_vapor.genDynamicProps)(operation, context, "setTextDynamicProps");
 			if (operation.type === 14 && operation.name === "uniTextMaxLines" && operation.builtin) return [_vue_compiler_vapor.NEWLINE, ...(0, _vue_compiler_vapor.genCall)(context.helper("setTextMaxLines"), `n${operation.element}`, [
 				"(",
 				(0, _vue_compiler_vapor.genExpression)(operation.dir.exp, context),
@@ -320,6 +375,7 @@ function createHoverTransform() {
 				hoverElements.add(context.reference());
 				return;
 			}
+			if (isUniTextElement(node) && props[1].some((prop) => prop.key.content === "max-lines")) return;
 			const values = [
 				"none",
 				"false",
@@ -485,6 +541,14 @@ function wrapTemplate(name, children) {
 		codegenNode: void 0
 	};
 }
+function warnConditionalItemTemplate(node, itemTag, onWarn) {
+	if (node.type !== 1 || node.tag !== "template" || !(0, _vue_compiler_dom.findDir)(node, "for") || (0, _vue_compiler_dom.findDir)(node, "slot", true) || !node.children.some((child) => child.type === 1 && child.tag === itemTag && (0, _vue_compiler_dom.findDir)(child, /^(if|else-if|else)$/, true))) return false;
+	onWarn(Object.assign(/* @__PURE__ */ new SyntaxError(`Conditional <${itemTag}> roots inside <template v-for> cannot be recycled and will be rendered as regular view elements.`), {
+		code: "X_CONDITIONAL_RECYCLE_ITEM",
+		loc: node.loc
+	}));
+	return true;
+}
 // packages/compiler-vapor-web/src/transforms/transformComponentId.ts
 function createComponentIdTransform(recycle) {
 	const positions = /* @__PURE__ */ new WeakMap();
@@ -522,7 +586,7 @@ function createComponentIdTransform(recycle) {
 	};
 }
 // packages/compiler-vapor-web/src/transforms/transformListView.ts
-function transformListView(node) {
+function transformListView(node, onWarn) {
 	if (node.type === 1 && node.tag === "list-item") {
 		if (!node.__recycleFor) toViewElement(node);
 		return;
@@ -532,7 +596,7 @@ function transformListView(node) {
 	if (container.__recycleForProcessed) return;
 	container.__recycleForProcessed = true;
 	if (node.tag === "sticky-section") {
-		const rowIndex = node.children.findIndex((child) => isListRow(child) && (0, _vue_compiler_dom.findDir)(child, "for") && !(0, _vue_compiler_dom.findDir)(child, "if"));
+		const rowIndex = findListRowIndex(node.children, onWarn);
 		if (rowIndex >= 0) markRecycleFor(node.children[rowIndex]);
 		return;
 	}
@@ -555,7 +619,7 @@ function transformListView(node) {
 		}
 		defaultChildren.push(child);
 	}
-	const rowIndex = defaultChildren.findIndex((child) => isListRow(child) && (0, _vue_compiler_dom.findDir)(child, "for") && !(0, _vue_compiler_dom.findDir)(child, "if"));
+	const rowIndex = findListRowIndex(defaultChildren, onWarn);
 	const sections = defaultChildren.filter((child) => child.type === 1 && child.tag === "sticky-section");
 	let start = rowIndex < 0 ? defaultChildren.length : rowIndex;
 	let end = start;
@@ -576,8 +640,17 @@ function transformListView(node) {
 function isListRow(node) {
 	return node.type === 1 && (node.tag === "list-item" || node.tag === "template" && node.children.length === 1 && node.children[0].type === 1 && node.children[0].tag === "list-item" && !(0, _vue_compiler_dom.findDir)(node.children[0], "for"));
 }
+function findListRowIndex(children, onWarn) {
+	let rowIndex = -1;
+	for (let i = 0; i < children.length; i++) {
+		const child = children[i];
+		if (warnConditionalItemTemplate(child, "list-item", onWarn)) continue;
+		if (rowIndex < 0 && isListRow(child) && (0, _vue_compiler_dom.findDir)(child, "for") && !(0, _vue_compiler_dom.findDir)(child, "if")) rowIndex = i;
+	}
+	return rowIndex;
+}
 // packages/compiler-vapor-web/src/transforms/transformWaterflow.ts
-function transformWaterflow(node) {
+function transformWaterflow(node, onWarn) {
 	if (node.type === 1 && node.tag === "flow-item") {
 		if (!node.__recycleFor) toViewElement(node);
 		return;
@@ -586,9 +659,17 @@ function transformWaterflow(node) {
 	const container = node;
 	if (container.__recycleForProcessed) return;
 	container.__recycleForProcessed = true;
-	const row = node.children.find((child) => isFlowRow(child) && (0, _vue_compiler_dom.findDir)(child, "for") && !(0, _vue_compiler_dom.findDir)(child, "if") && !(0, _vue_compiler_dom.findDir)(child, "slot", true) && !child.props.some((prop) => prop.type === 6 && prop.name === "slot" && prop.value && (prop.value.content === "refresher" || prop.value.content === "load-more")));
-	if (!row) return;
-	markRecycleFor(row);
+	let row;
+	let hasConditionalRows = false;
+	for (const child of node.children) {
+		if (warnConditionalItemTemplate(child, "flow-item", onWarn)) {
+			hasConditionalRows = true;
+			continue;
+		}
+		if (!row && isFlowRow(child) && (0, _vue_compiler_dom.findDir)(child, "for") && !(0, _vue_compiler_dom.findDir)(child, "if") && !(0, _vue_compiler_dom.findDir)(child, "slot", true) && !child.props.some((prop) => prop.type === 6 && prop.name === "slot" && prop.value && (prop.value.content === "refresher" || prop.value.content === "load-more"))) row = child;
+	}
+	if (!row && !hasConditionalRows) return;
+	if (row) markRecycleFor(row);
 	const defaultChildren = [];
 	const refresher = [];
 	const loadMore = [];
@@ -768,8 +849,8 @@ function createUniElementTransform() {
 function createUniAppXWebTransform(options = {}) {
 	if (options.ssr) {
 		const transform = (node, context) => {
-			transformListView(node);
-			transformWaterflow(node);
+			transformListView(node, context.onWarn);
+			transformWaterflow(node, context.onWarn);
 			transformView(node);
 			transformSSRText(node, context);
 			transformSSRImage(node, context);
@@ -787,8 +868,8 @@ function createUniAppXWebTransform(options = {}) {
 	const element = createUniElementTransform();
 	return {
 		transform: (node, context) => {
-			transformListView(node);
-			transformWaterflow(node);
+			transformListView(node, context.options.onWarn);
+			transformWaterflow(node, context.options.onWarn);
 			const exitRecycle = recycle.transform(node, context);
 			const exitComponentId = componentId.transform(node, context);
 			transformView(node);
@@ -805,9 +886,8 @@ function createUniAppXWebTransform(options = {}) {
 			text.transformElementProps(props, node, context, getEffectIndex);
 		},
 		genOperation: (operation, context) => {
-			var _hover$genOperation, _componentId$genOpera, _element$genOperation, _dataset$genOperation, _image$genOperation, _text$genOperation;
-			const hoverOperation = (_hover$genOperation = hover.genOperation) === null || _hover$genOperation === void 0 ? void 0 : _hover$genOperation.call(hover, operation, context);
-			return ((_componentId$genOpera = componentId.genOperation) === null || _componentId$genOpera === void 0 ? void 0 : _componentId$genOpera.call(componentId, operation, context)) || ((_element$genOperation = element.genOperation) === null || _element$genOperation === void 0 ? void 0 : _element$genOperation.call(element, operation, context)) || ((_dataset$genOperation = dataset.genOperation) === null || _dataset$genOperation === void 0 ? void 0 : _dataset$genOperation.call(dataset, operation, context)) || hoverOperation || ((_image$genOperation = image.genOperation) === null || _image$genOperation === void 0 ? void 0 : _image$genOperation.call(image, operation, context)) || ((_text$genOperation = text.genOperation) === null || _text$genOperation === void 0 ? void 0 : _text$genOperation.call(text, operation, context));
+			var _componentId$genOpera, _element$genOperation, _dataset$genOperation, _text$genOperation, _hover$genOperation, _image$genOperation;
+			return ((_componentId$genOpera = componentId.genOperation) === null || _componentId$genOpera === void 0 ? void 0 : _componentId$genOpera.call(componentId, operation, context)) || ((_element$genOperation = element.genOperation) === null || _element$genOperation === void 0 ? void 0 : _element$genOperation.call(element, operation, context)) || ((_dataset$genOperation = dataset.genOperation) === null || _dataset$genOperation === void 0 ? void 0 : _dataset$genOperation.call(dataset, operation, context)) || ((_text$genOperation = text.genOperation) === null || _text$genOperation === void 0 ? void 0 : _text$genOperation.call(text, operation, context)) || ((_hover$genOperation = hover.genOperation) === null || _hover$genOperation === void 0 ? void 0 : _hover$genOperation.call(hover, operation, context)) || ((_image$genOperation = image.genOperation) === null || _image$genOperation === void 0 ? void 0 : _image$genOperation.call(image, operation, context));
 		},
 		genEventHandler: image.genEventHandler
 	};

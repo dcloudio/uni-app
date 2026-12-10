@@ -23302,6 +23302,12 @@ const hoverProps = /* @__PURE__ */ new Set([
 	"flatten"
 ]);
 function setViewDynamicProps(el, args, staticKeys, isSVG) {
+	setBasicDynamicProps(el, args, staticKeys, isSVG, false);
+}
+function setTextDynamicProps(el, args, staticKeys, isSVG) {
+	setBasicDynamicProps(el, args, staticKeys, isSVG, true);
+}
+function setBasicDynamicProps(el, args, staticKeys, isSVG, isText) {
 	let hasViewProp = false;
 	let hoverClassKey;
 	let stopPropagationKey;
@@ -23333,14 +23339,21 @@ function setViewDynamicProps(el, args, staticKeys, isSVG) {
 			hasViewProp = true;
 		}
 	}
-	if (!hasViewProp) {
+	if (!hasViewProp && !isText) {
 		setDynamicProps(el, args, staticKeys, isSVG);
 		setHover(el, void 0);
 		return;
 	}
 	const props = args.length > 1 ? mergeProps(...args) : args[0] || _vue_shared.EMPTY_OBJ;
-	const normalProps = {};
-	for (const key of Object.keys(props)) if (!hoverProps.has(key)) normalProps[key] = props[key];
+	const keys = Object.keys(props);
+	let normalProps = props;
+	let lines;
+	if (hasViewProp || isText && keys.includes("max-lines")) {
+		normalProps = {};
+		for (const key of keys) if (isText && key === "max-lines") lines = props[key];
+		else if (!hoverProps.has(key)) normalProps[key] = props[key];
+	}
+	if (isText) setTextMaxLines(el, lines);
 	setDynamicProps(el, [normalProps], staticKeys, isSVG);
 	setHover(el, hoverClassKey === void 0 ? void 0 : props[hoverClassKey], stopPropagationKey === void 0 ? void 0 : props[stopPropagationKey], startTimeKey === void 0 ? void 0 : props[startTimeKey], stayTimeKey === void 0 ? void 0 : props[stayTimeKey]);
 }
@@ -24597,6 +24610,7 @@ exports.setStaticTemplateRef = setStaticTemplateRef;
 exports.setStyle = setStyle;
 exports.setTemplateRefBinding = setTemplateRefBinding;
 exports.setText = setText;
+exports.setTextDynamicProps = setTextDynamicProps;
 exports.setTextMaxLines = setTextMaxLines;
 exports.setTransitionHooks = setTransitionHooks;
 exports.setUniPageHooksInitializer = setUniPageHooksInitializer;

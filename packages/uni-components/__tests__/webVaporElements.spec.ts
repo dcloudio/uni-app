@@ -4,6 +4,29 @@ import jscc from 'rollup-plugin-jscc'
 import ts from 'typescript'
 import { hasOwn } from '@vue/shared'
 
+test('text 的 selectable=false 不启用文本选择样式', () => {
+  const { JSDOM } = jest.requireActual('jsdom')
+  const dom = new JSDOM('<!DOCTYPE html><body><span uni-text></span></body>')
+  try {
+    const style = dom.window.document.createElement('style')
+    style.textContent = fs.readFileSync(
+      path.resolve(__dirname, '../../uni-h5/style/framework/uvue-vapor.css'),
+      'utf8'
+    )
+    dom.window.document.head.appendChild(style)
+    const el = dom.window.document.querySelector('span')!
+    const initial = dom.window.getComputedStyle(el).userSelect
+    for (const value of ['', 'true']) {
+      el.setAttribute('selectable', value)
+      expect(dom.window.getComputedStyle(el).userSelect).toBe('text')
+      el.setAttribute('selectable', 'false')
+      expect(dom.window.getComputedStyle(el).userSelect).toBe(initial)
+    }
+  } finally {
+    dom.window.close()
+  }
+})
+
 // Vapor runtime 与测试模块必须使用同版本 shared，避免解析到工作区的 VDOM 版本。
 jest.mock('@vue/shared', () =>
   jest.requireActual(
