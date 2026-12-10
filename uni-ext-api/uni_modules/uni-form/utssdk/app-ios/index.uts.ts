@@ -308,11 +308,11 @@ class UniInputAdjustPositionHelper {
 			? this.createNativeScrollPlan(plan.rootTranslateY)
 			: new UniNativeScrollPlan()
 		let rootFallbackTranslateY = plan.rootTranslateY
-		// A scroll-view with no vertical range needs the page to provide the cursor gap.
-		const contentFits = parentSnapshots.length > 0
-			&& parentSnapshots.every((parent) => parent.scrollHeight <= parent.height)
-			&& this.nativeScrollParents.every((view) => view.contentSize.height + view.adjustedContentInset.top + view.adjustedContentInset.bottom <= view.bounds.height)
-		if (rootFallbackTranslateY > 0 && this.nativeScrollParents.length > 0 && !contentFits) {
+		// For short content in the nearest container, the page supplies any gap
+		// left after scrolling, even when an outer container is already at its end.
+		const innerContentFits = parentSnapshots.length > 0
+			&& parentSnapshots[0].scrollHeight <= parentSnapshots[0].height
+		if (rootFallbackTranslateY > 0 && this.nativeScrollParents.length > 0 && !innerContentFits) {
 			// When the page UIScrollView cannot satisfy a large cursor-spacing, only
 			// translate enough to keep the focused field visible above the keyboard.
 			const minimalRootPlan = createAdjustPositionPlan(
@@ -474,7 +474,8 @@ class UniInputAdjustPositionHelper {
 
 		for (let i = 0; i < this.nativeScrollParents.length; i++) {
 			const scrollView = this.nativeScrollParents[i]
-			let canMoreScrollDistance = scrollView.contentSize.height - scrollView.contentOffset.y - scrollView.bounds.height
+			const maxOffsetY = scrollView.contentSize.height + scrollView.adjustedContentInset.bottom - scrollView.bounds.height
+			const canMoreScrollDistance = maxOffsetY - scrollView.contentOffset.y
 			if (canMoreScrollDistance <= 0) {
 				continue
 			}
