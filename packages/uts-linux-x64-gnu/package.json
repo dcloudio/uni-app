@@ -1,6 +1,9 @@
 {
   "name": "@dcloudio/uts-linux-x64-gnu",
   "version": "3.0.0-alpha-4080120250820001",
+  "uni-app": {
+    "compilerVersion": "5.41"
+  },
   "os": [
     "linux"
   ],
