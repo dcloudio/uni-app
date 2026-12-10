@@ -1201,9 +1201,19 @@ function useCurrentPageId() {
   }
 }
 function getPageIdByVm(instance) {
+  var _a, _b;
   const vm = resolveComponentInstance(instance);
   if (vm.$page) {
-    return getPageProxyId(vm);
+    {
+      const pageId = getPageProxyId(vm);
+      if (pageId === void 0) {
+        const page = (_b = (_a = vm.$) == null ? void 0 : _a.$pageInstance) == null ? void 0 : _b.proxy;
+        if (page) {
+          return getPageProxyId(page);
+        }
+      }
+      return pageId;
+    }
   }
   if (!vm.$) {
     return;
@@ -8243,15 +8253,17 @@ function createDatasetSnapshot$1(el) {
   const dataset = getCustomDataset(el);
   return createUniDOMStringMap(dataset);
 }
-function rectifyIntersectionRatio(entrie) {
+function rectifyIntersectionRatio(entry) {
   const {
     intersectionRatio,
-    boundingClientRect: { height: overAllHeight, width: overAllWidth },
+    boundingClientRect: { height: targetHeight, width: targetWidth },
     intersectionRect: { height: intersectionHeight, width: intersectionWidth }
-  } = entrie;
+  } = entry;
   if (intersectionRatio !== 0)
     return intersectionRatio;
-  return intersectionHeight === overAllHeight ? intersectionWidth / overAllWidth : intersectionHeight / overAllHeight;
+  const targetArea = targetWidth * targetHeight;
+  const intersectionArea = intersectionWidth * intersectionHeight;
+  return targetArea > 0 ? intersectionArea / targetArea : 0;
 }
 function requestComponentObserver($el, options, callback) {
   initIntersectionObserverPolyfill();
@@ -16274,7 +16286,7 @@ const _sfc_main$x = /* @__PURE__ */ defineVaporComponent({
           const _buttonType = unref(buttonType);
           const _size = __props.size;
           const _plain = __props.plain;
-          setHover(n2, _disabled ? "none" : unref(hoverClasses), __props.hoverStopPropagation, __props.hoverStartTime, __props.hoverStayTime, "");
+          setHover(n2, _disabled ? "none" : unref(hoverClasses), __props.hoverStopPropagation, __props.hoverStartTime, __props.hoverStayTime, "", 15);
           setClass(n2, ["uni-button", unref(classes)(
             [_buttonType == "default", "uni-button-type-default_view"],
             [_buttonType == "primary", "uni-button-type-primary_view"],
@@ -16331,7 +16343,7 @@ const _sfc_main$x = /* @__PURE__ */ defineVaporComponent({
           const _buttonType = unref(buttonType);
           const _size = __props.size;
           const _plain = __props.plain;
-          setHover(n8, _disabled ? "none" : unref(hoverClasses), __props.hoverStopPropagation, __props.hoverStartTime, __props.hoverStayTime, "");
+          setHover(n8, _disabled ? "none" : unref(hoverClasses), __props.hoverStopPropagation, __props.hoverStartTime, __props.hoverStayTime, "", 15);
           setClass(n8, ["uni-button uni-button-text", unref(classes)(
             [_buttonType == "default", "uni-button-type-default_view"],
             [_buttonType == "primary", "uni-button-type-primary_view"],
@@ -30643,10 +30655,10 @@ function triggerFailCallback(options, errMsg) {
 const t0$7 = template("<div uni-view data-v-212d40c7><span uni-text data-v-212d40c7 class=uni-action-sheet_dialog__title__text> </div>");
 const t1$5 = template("<div uni-view data-v-212d40c7 class=divider>", 2);
 const t2$4 = template("<div uni-view data-v-212d40c7 class=divider>");
-const t3$2 = template("<div uni-view data-v-212d40c7><span uni-text data-v-212d40c7 class=uni-action-sheet_dialog__cell__text> ");
+const t3$2 = template("<div uni-view data-v-212d40c7 hover-class=uni-action-sheet_dialog__hover><span uni-text data-v-212d40c7 class=uni-action-sheet_dialog__cell__text> ");
 const t4$2 = template("<div uni-view data-v-212d40c7 class=uni-action-sheet_dialog__safe-area>");
 const t5$1 = template("<div uni-view data-v-212d40c7>");
-const t6$1 = template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7></div><div uni-view data-v-212d40c7><div uni-view data-v-212d40c7><!><div uni-view data-v-212d40c7></div></div><div uni-view data-v-212d40c7><span uni-text data-v-212d40c7 class=uni-action-sheet_dialog__action__text> </div>", 1);
+const t6$1 = template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7></div><div uni-view data-v-212d40c7><div uni-view data-v-212d40c7><!><div uni-view data-v-212d40c7></div></div><div uni-view data-v-212d40c7 hover-class=uni-action-sheet_dialog__hover><span uni-text data-v-212d40c7 class=uni-action-sheet_dialog__action__text> </div>", 1);
 const popoverWidth = 300;
 const arrowHeight = 6;
 const arrowInset = 12;
@@ -32285,11 +32297,11 @@ const chooseLocation = /* @__PURE__ */ defineAsyncApi(
     );
   }
 );
-const t0$5 = template("<span uni-text data-v-212d40c7 style=--uni-text-max-lines:2 uni-text-max-lines class=uni-modal-dialog__title> ");
+const t0$5 = template("<span uni-text data-v-212d40c7 style=--uni-text-max-lines:2 max-lines=2 class=uni-modal-dialog__title> ");
 const t1$3 = template("<span uni-text data-v-212d40c7 class=uni-modal-dialog__message> ");
-const t2$2 = template('<div uni-view data-v-212d40c7 class="uni-modal-dialog__action uni-modal-dialog__action--cancel"><span uni-text data-v-212d40c7 class=uni-modal-dialog__action-text> ');
+const t2$2 = template('<div uni-view data-v-212d40c7 class="uni-modal-dialog__action uni-modal-dialog__action--cancel" hover-class=uni-modal-dialog__action--hover><span uni-text data-v-212d40c7 class=uni-modal-dialog__action-text> ');
 const t3 = template("<div uni-view data-v-212d40c7 class=uni-modal-dialog__split>", 2);
-const t4 = template('<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7><div uni-view data-v-212d40c7 class=uni-modal-dialog__inner><div uni-view data-v-212d40c7 class=uni-modal-dialog__title__container></div><div uni-view data-v-212d40c7></div><div uni-view data-v-212d40c7 class=uni-modal-dialog__divider></div><div uni-view data-v-212d40c7 class=uni-modal-dialog__actions><!><!><div uni-view data-v-212d40c7 class="uni-modal-dialog__action uni-modal-dialog__action--confirm"><span uni-text data-v-212d40c7 class="uni-modal-dialog__action-text uni-modal-dialog__action-text--confirm"> ', 1);
+const t4 = template('<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7><div uni-view data-v-212d40c7 class=uni-modal-dialog__inner><div uni-view data-v-212d40c7 class=uni-modal-dialog__title__container></div><div uni-view data-v-212d40c7></div><div uni-view data-v-212d40c7 class=uni-modal-dialog__divider></div><div uni-view data-v-212d40c7 class=uni-modal-dialog__actions><!><!><div uni-view data-v-212d40c7 class="uni-modal-dialog__action uni-modal-dialog__action--confirm" hover-class=uni-modal-dialog__action--hover><span uni-text data-v-212d40c7 class="uni-modal-dialog__action-text uni-modal-dialog__action-text--confirm"> ', 1);
 const _sfc_main$5 = /* @__PURE__ */ defineVaporComponent({
   __name: "uniModal",
   setup(__props) {
@@ -32768,7 +32780,7 @@ const showModal = /* @__PURE__ */ defineAsyncApi(
     );
   }
 );
-const t0$4 = template("<span uni-text data-v-212d40c7 style=--uni-text-max-lines:1 uni-text-max-lines=1 class=uni-loading-dialog__title> ");
+const t0$4 = template("<span uni-text data-v-212d40c7 style=--uni-text-max-lines:1 max-lines=1 class=uni-loading-dialog__title> ");
 const t1$2 = template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7>", 1);
 const _sfc_main$4 = /* @__PURE__ */ defineVaporComponent({
   __name: "showLoading",

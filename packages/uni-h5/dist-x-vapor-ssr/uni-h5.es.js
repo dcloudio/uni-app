@@ -8567,6 +8567,10 @@ const _sfc_main$p = /* @__PURE__ */ defineComponent$2({
             unref(keyboardHoverClass)
           )],
           style: { "display": "flex", "justify-content": "center", "flex-direction": "row", "align-items": "center" },
+          "hover-class": __props.disabled ? "none" : unref(hoverClasses),
+          "hover-start-time": __props.hoverStartTime,
+          "hover-stay-time": __props.hoverStayTime,
+          "hover-stop-propagation": __props.hoverStopPropagation,
           ref_key: "loadingRootRef",
           ref: loadingRootRef,
           tabindex: __props.disabled ? -1 : 0,
@@ -8607,6 +8611,10 @@ const _sfc_main$p = /* @__PURE__ */ defineComponent$2({
             [__props.size == "default", "uni-button-text-size-default"],
             unref(keyboardHoverClass)
           )],
+          "hover-class": __props.disabled ? "none" : unref(hoverClasses),
+          "hover-start-time": __props.hoverStartTime,
+          "hover-stay-time": __props.hoverStayTime,
+          "hover-stop-propagation": __props.hoverStopPropagation,
           tabindex: __props.disabled ? -1 : 0,
           role: "button",
           "aria-disabled": __props.disabled,
