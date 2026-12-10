@@ -81,7 +81,7 @@ function transformView(node) {
 }
 // packages/compiler-vapor-web/src/transforms/transformText.ts
 const unsupportedProps = /* @__PURE__ */ new Set(["space", "decode"]);
-const maxLinesAttr = "uni-text-max-lines";
+const maxLinesAttr = "max-lines";
 const maxLinesVar = "--uni-text-max-lines";
 function transformMaxLines(node, prop) {
 	var _prop$value;
@@ -102,11 +102,11 @@ function transformMaxLines(node, prop) {
 			name: maxLinesAttr,
 			nameLoc: prop.loc,
 			loc: prop.loc,
-			value: literal === 1 ? {
+			value: {
 				type: 2,
-				content: "1",
+				content: String(literal),
 				loc: prop.loc
-			} : void 0
+			}
 		};
 		node.props.unshift(attr);
 		const style = node.props.find((p) => p.type === 6 && p.name === "style");
@@ -217,7 +217,7 @@ function createTextTransform() {
 			textElements.add(element);
 			if (props[0] && node.__uniDynamicTextProps) dynamicTextElements.add(element);
 			let dir = node.__uniMaxLines;
-			if (!props[0]) {
+			if (!props[0] && node.__uniDynamicTextProps) {
 				const lines = props[1].find((prop) => prop.key.content === "max-lines");
 				if (lines) {
 					if (props[1].length === 1) dir = {

@@ -399,14 +399,14 @@ span:where([uni-text]) > span:where([uni-text]) {
   display: inline;
 }
 
-span:where([uni-text-max-lines]) {
+span:where([uni-text][max-lines]) {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: var(--uni-text-max-lines);
 }
 
 /* 多行截断由 line-clamp 显示末行省略号，避免其他行横向溢出时也显示省略号。 */
-span:where([uni-text-max-lines='']) {
+span:where([uni-text][max-lines]:not([max-lines='1'])) {
   text-overflow: clip !important;
 }
 

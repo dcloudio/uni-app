@@ -1160,3 +1160,38 @@ describe('Web Vapor 原生宿主 Element', () => {
     }
   )
 })
+
+test('text 的公开 max-lines 驱动截断样式且不影响普通 span', () => {
+  const { JSDOM } = jest.requireActual('jsdom')
+  const dom = new JSDOM(
+    '<!DOCTYPE html><body><span uni-text></span><span></span></body>'
+  )
+  try {
+    const style = dom.window.document.createElement('style')
+    style.textContent = fs.readFileSync(
+      path.resolve(__dirname, '../../uni-h5/style/framework/uvue-vapor.css'),
+      'utf8'
+    )
+    dom.window.document.head.appendChild(style)
+    const [text, plain] = dom.window.document.querySelectorAll('span')
+    const initial = dom.window.getComputedStyle(text)
+    const initialDisplay = initial.display
+    const initialOverflow = initial.textOverflow
+    const plainDisplay = dom.window.getComputedStyle(plain).display
+    plain.setAttribute('max-lines', '2')
+    expect(dom.window.getComputedStyle(plain).display).toBe(plainDisplay)
+    for (const value of ['1', '2', '3']) {
+      text.setAttribute('max-lines', value)
+      const computed = dom.window.getComputedStyle(text)
+      expect(computed.display).toBe('-webkit-box')
+      expect(computed.textOverflow).toBe(
+        value === '1' ? initialOverflow : 'clip'
+      )
+    }
+    text.removeAttribute('max-lines')
+    expect(dom.window.getComputedStyle(text).display).toBe(initialDisplay)
+    expect(dom.window.getComputedStyle(text).textOverflow).toBe(initialOverflow)
+  } finally {
+    dom.window.close()
+  }
+})
