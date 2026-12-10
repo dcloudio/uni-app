@@ -1,5 +1,9 @@
 import type { ComponentInternalInstance, ComponentPublicInstance } from 'vue'
-import { getPageByComponent, initRouteMeta } from '../../src/helpers/page'
+import {
+  getPageByComponent,
+  getPageIdByVm,
+  initRouteMeta,
+} from '../../src/helpers/page'
 
 function initDefaultUniConfig() {
   return JSON.parse(
@@ -50,12 +54,14 @@ describe('page', () => {
   })
 })
 
-describe('getPageByComponent', () => {
+describe('组件所属页面', () => {
   // jest.config.js 通过 globals 注入 __X__，用例会临时切换它来覆盖两种模式。
   const originalIsX = global.__X__
+  const originalPlatform = global.__PLATFORM__
 
   afterEach(() => {
     global.__X__ = originalIsX
+    global.__PLATFORM__ = originalPlatform
   })
 
   function component(props: Partial<ComponentPublicInstance> = {}) {
@@ -82,6 +88,65 @@ describe('getPageByComponent', () => {
 
       expect(getPageByComponent(child.proxy!)).toBe(page.proxy)
       expect(getPageByComponent(page)).toBe(page.proxy)
+    }
+  )
+
+  test('uni-app x Web 子组件继承 UniPage，通过所属页面获取 ID', () => {
+    global.__X__ = true
+    global.__PLATFORM__ = 'h5'
+    const uniPage = { route: 'pages/shared-route' } as UniPage
+    const dialog = component({
+      $page: uniPage,
+      $basePage: { id: -100 } as Page.PageInstance['$page'],
+    })
+    const parentPage = component({
+      $basePage: { id: 2 } as Page.PageInstance['$page'],
+    })
+    const child = component({ $page: uniPage })
+    dialog.$pageInstance = dialog
+    child.$pageInstance = dialog
+    child.root = parentPage
+
+    expect(getPageIdByVm(dialog.proxy!)).toBe(-100)
+    expect(getPageIdByVm(child.proxy!)).toBe(-100)
+    expect(getPageIdByVm(child)).toBe(-100)
+  })
+
+  test('uni-app Web 保留显式页面 ID，并通过所属页面查询子组件 ID', () => {
+    global.__X__ = false
+    global.__PLATFORM__ = 'h5'
+    const page = component({
+      $page: { id: 3 } as Page.PageInstance['$page'],
+    })
+    const child = component()
+    const explicitPage = component({
+      $page: { id: 7 } as Page.PageInstance['$page'],
+    })
+    const pageWithoutId = component({ $page: {} as UniPage })
+    page.$pageInstance = page
+    child.$pageInstance = page
+    explicitPage.$pageInstance = page
+    pageWithoutId.$pageInstance = page
+
+    expect(getPageIdByVm(page.proxy!)).toBe(3)
+    expect(getPageIdByVm(child.proxy!)).toBe(3)
+    expect(getPageIdByVm(explicitPage.proxy!)).toBe(7)
+    expect(getPageIdByVm(pageWithoutId.proxy!)).toBeUndefined()
+  })
+
+  test.each(['h5', 'app', 'mp-weixin'] as const)(
+    '%s 保留原有的根实例 ID 回退条件',
+    (platform) => {
+      global.__X__ = true
+      global.__PLATFORM__ = platform
+      const root = component({ $page: { id: 2 } as Page.PageInstance['$page'] })
+      const child = component({ $page: {} as UniPage })
+      const childWithoutPage = component()
+      child.root = root
+      childWithoutPage.root = root
+
+      expect(getPageIdByVm(child)).toBeUndefined()
+      expect(getPageIdByVm(childWithoutPage)).toBe(2)
     }
   )
 

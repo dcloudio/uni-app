@@ -1,6 +1,7 @@
 import path from 'path'
 import ts from 'typescript'
 import jscc from 'rollup-plugin-jscc'
+import { getPageIdByVm } from '../../uni-core/src/helpers/page'
 
 // Vapor runtime 与测试模块使用同版本 shared。
 jest.mock('@vue/shared', () =>
@@ -17,6 +18,7 @@ describe('IntersectionObserver 组件范围查询', () => {
   let api: any
   let legacyApi: any
   let createIntersectionObserver: any
+  const getCurrentPageVm = jest.fn()
   const apps: any[] = []
   const observers: any[] = []
   const globals = new Map<string, any>()
@@ -40,6 +42,8 @@ describe('IntersectionObserver 组件范围查询', () => {
       globals.set(name, (global as any)[name])
       ;(global as any)[name] = name === '__X__' ? true : dom.window[name]
     }
+    globals.set('__PLATFORM__', global.__PLATFORM__)
+    global.__PLATFORM__ = 'h5'
     ;(global as any).IntersectionObserver = jest
       .fn()
       .mockImplementation((callback, options) => {
@@ -115,7 +119,7 @@ describe('IntersectionObserver 组件范围查询', () => {
           isFunction: (value: unknown) => typeof value === 'function',
         },
         '@dcloudio/uni-shared': jest.requireActual('@dcloudio/uni-shared'),
-        '@dcloudio/uni-core': { getPageIdByVm: () => 1 },
+        '@dcloudio/uni-core': { getCurrentPageVm, getPageIdByVm },
         '@dcloudio/uni-platform': api,
         '../../helpers/api': { defineSyncApi: (_name: string, fn: any) => fn },
       }
@@ -127,6 +131,7 @@ describe('IntersectionObserver 组件范围查询', () => {
     apps.length = 0
     observers.length = 0
     document.body.innerHTML = ''
+    getCurrentPageVm.mockReset()
     jest.restoreAllMocks()
   })
 
@@ -141,7 +146,15 @@ describe('IntersectionObserver 组件范围查询', () => {
   function mount(setup: () => any) {
     const host = document.createElement('div')
     document.body.appendChild(host)
-    const app = vue.createVaporApp({ __vapor: true, setup })
+    const app = vue.createVaporApp({
+      __vapor: true,
+      setup() {
+        const instance = vue.getCurrentInstance()
+        instance.$pageInstance = instance
+        instance.proxy.$basePage = { id: 1 }
+        return setup()
+      },
+    })
     app.mount(host)
     apps.push(app)
     return { vm: app._instance.proxy, host }
@@ -176,7 +189,6 @@ describe('IntersectionObserver 组件范围查询', () => {
     const teleported = document.createElement('aside')
     teleported.className = 'hit'
     body.appendChild(teleported)
-    vm.$.$pageInstance = vm.$
     vm.$.__pageBodyEl = body
     return { vm, body, target: nodes[0].firstElementChild, teleported }
   }
@@ -331,6 +343,62 @@ describe('IntersectionObserver 组件范围查询', () => {
     observer.disconnect()
     observer.disconnect()
     expect(nativeObserver.disconnect).toHaveBeenCalledTimes(1)
+  })
+
+  test('使用所属页面 ID 时，公共 API 观察传入的内层 swiper', () => {
+    const outer = document.createElement('div')
+    const inner = document.createElement('div')
+    outer.className = 'swiper'
+    inner.className = 'swiper'
+    let innerSwiper: any
+    const page = mount(() => {
+      vue.getCurrentInstance().page = { route: 'pages/swiper' }
+      const block = vue.createComponent({
+        __vapor: true,
+        setup() {
+          innerSwiper = vue.getCurrentInstance().proxy
+          return inner
+        },
+      })
+      vue.insert(block, outer)
+      return outer
+    })
+    getCurrentPageVm.mockReturnValue(page.vm)
+    const observer = createIntersectionObserver(innerSwiper, {
+      thresholds: [0, 0.5],
+    })
+    observer.relativeToViewport().observe('.swiper', jest.fn())
+    expect(observers[0].observe.mock.calls[0][0]).toBe(inner)
+    expect(observers[0].options.threshold).toEqual([0, 0.5])
+    observer.disconnect()
+    expect(observers[0].disconnect).toHaveBeenCalledTimes(1)
+  })
+
+  test('显式传入页面 proxy 时，公共 API 使用该页面作为查询范围', () => {
+    const currentPage = mountPage()
+    const dialog = mountPage()
+    dialog.body.dataset.type = 'dialog'
+    getCurrentPageVm.mockReturnValue(currentPage.vm)
+    const observer = createIntersectionObserver(dialog.vm, {
+      thresholds: [0, 0.5],
+    })
+    observer.relativeTo('page').observe('page .hit', jest.fn())
+    const nativeObserver = observers[0]
+    expect(nativeObserver.options.root).toBe(dialog.body)
+    expect(nativeObserver.options.threshold).toEqual([0, 0.5])
+    expect(nativeObserver.observe.mock.calls[0][0]).toBe(dialog.target)
+    expect(getCurrentPageVm).not.toHaveBeenCalled()
+    observer.disconnect()
+  })
+
+  test('公共 API 仅传 options 时使用当前页面的查询范围', () => {
+    const page = mountHtml('<div class="hit"></div>')
+    getCurrentPageVm.mockReturnValue(page.vm)
+    const observer = createIntersectionObserver({ thresholds: [0, 0.5] })
+    observer.relativeToViewport().observe('.hit', jest.fn())
+    expect(observers[0].observe.mock.calls[0][0]).toBe(page.nodes[0])
+    expect(observers[0].options.threshold).toEqual([0, 0.5])
+    observer.disconnect()
   })
 
   test('组件之间的查询和观察器互不影响', () => {

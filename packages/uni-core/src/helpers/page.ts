@@ -39,6 +39,17 @@ export function getPageIdByVm(
 ) {
   const vm = resolveComponentInstance(instance)!
   if (vm.$page) {
+    if (__PLATFORM__ === 'h5' && __X__) {
+      const pageId = getPageProxyId(vm)
+      // uni-app x Web 子组件继承的 $page 可能没有 ID，此时从所属页面读取。
+      if (pageId === undefined) {
+        const page = vm.$?.$pageInstance?.proxy
+        if (page) {
+          return getPageProxyId(page)
+        }
+      }
+      return pageId
+    }
     return getPageProxyId(vm)
   }
   if (!vm.$) {
