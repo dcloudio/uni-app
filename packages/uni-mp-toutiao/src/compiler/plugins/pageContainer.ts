@@ -34,8 +34,8 @@ export const uniPageContainerPlugin: Plugin = {
     )
     if (!hasTemplate) pageContainerTemplates.delete(id)
   },
-  buildEnd() {
-    if (!appJson) return
+  buildEnd(error) {
+    if (error || !appJson) return
     for (const id of pageContainerTemplates) {
       if (!this.getModuleInfo(id)) pageContainerTemplates.delete(id)
     }
