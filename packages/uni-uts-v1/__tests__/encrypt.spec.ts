@@ -143,7 +143,7 @@ describe('compileEncrypt', () => {
         )
         jest.mocked(utils.getKotlinCompilerServer).mockReturnValue(undefined)
         await expect(compileEncrypt(pluginDir, true)).rejects.toThrow(
-          '正在安装 uts Android 运行扩展'
+          '但未安装相应的编译器插件。'
         )
         expect(nativeCompile).not.toHaveBeenCalled()
       }

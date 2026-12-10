@@ -57,7 +57,7 @@ export default {
   'uts.ios.tips':
     '项目使用了uts插件，iOS平台uts插件代码修改后需要重新生成[自定义基座](https://uniapp.dcloud.net.cn/tutorial/run/run-app.html#customplayground)才能生效',
   'uts.android.compiler.server':
-    '项目使用了uts插件，正在安装 uts Android 运行扩展...',
+    '项目使用了uts插件，但未安装相应的编译器插件。',
   'uts.ios.windows.tips':
     'iOS手机在windows上使用标准基座真机运行无法使用uts插件，如需使用uts插件请提交云端打包自定义基座',
   'uts.ios.standard.tips':

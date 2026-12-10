@@ -52,7 +52,16 @@ export function formatErrMsg(msg: string, options?: LogErrorOptions) {
   initErrFormattersOnce()
   const formatter = errFormatters.find(({ test }) => test(msg, options))
   if (formatter) {
-    return formatter.format(msg, options)
+    const formatted = formatter.format(msg, options)
+    if (
+      formatter === moduleAliasFormatter &&
+      formatted.includes('\n%HXRunUniAPPPluginName%')
+    ) {
+      // 安装标记是发给 HBuilderX 的指令，需要绕过日志级别过滤。
+      console.error(formatted)
+      return ''
+    }
+    return formatted
   }
   return msg
 }

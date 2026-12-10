@@ -57,7 +57,7 @@ export default {
   'uts.ios.tips':
     'The project uses the uts plugin. After the uts plug-in code is modified, the [Custom playground native runner](https://uniapp.dcloud.net.cn/tutorial/run/run-app.html#customplayground) needs to be regenerated to take effect',
   'uts.android.compiler.server':
-    'The project uses the uts plugin, installing the uts Android runtime extension...',
+    'The project uses a UTS plugin, but the corresponding compiler plugin is not installed.',
   'uts.ios.windows.tips':
     'When running on Windows to iOS mobile phone, the modification of the uts plugin code needs to be submitted to the cloud to package the custom playground to take effect.',
   'uts.ios.standard.tips':

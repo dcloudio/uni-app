@@ -28,7 +28,7 @@ import {
   shouldAutoImportUniCloud,
   updateManifestModulesByCloud,
 } from './utils'
-import { parseJson } from './shared'
+import { createMissingCompilerPluginError, parseJson } from './shared'
 import type {
   UTSBundleOptions,
   UTSInputOptions,
@@ -177,7 +177,7 @@ export async function runSwiftDev(
   }
   const compilerServer = getSwiftCompilerServer()
   if (!compilerServer) {
-    throw new Error(`项目使用了uts插件，正在安装 uts iOS 运行扩展...`)
+    throw createMissingCompilerPluginError()
   }
   if (compilerServer.checkEnv) {
     const { code, msg } = compilerServer.checkEnv()

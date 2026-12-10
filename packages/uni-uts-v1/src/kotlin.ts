@@ -10,7 +10,12 @@ import type {
   UTSResult,
 } from '@dcloudio/uts'
 import { get } from 'android-versions'
-import { normalizePath, parseJson, resolveSourceMapPath } from './shared'
+import {
+  createMissingCompilerPluginError,
+  normalizePath,
+  parseJson,
+  resolveSourceMapPath,
+} from './shared'
 import {
   type RunDevOptions,
   type RunOptions,
@@ -310,7 +315,7 @@ export async function runKotlinDev(
   if (fs.existsSync(kotlinFile)) {
     const compilerServer = getKotlinCompilerServer()
     if (!compilerServer) {
-      throw new Error(`项目使用了uts插件，正在安装 uts Android 运行扩展...`)
+      throw createMissingCompilerPluginError()
     }
     const { checkDependencies, checkRResources } = compilerServer
     let deps: string[] = []

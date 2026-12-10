@@ -1,15 +1,15 @@
 import {
   DEFAULT_APPID,
   type UniVitePlugin,
+  exitWithPluginInstallMessage,
   parseManifestJsonOnce,
   resolveUTSCompiler,
 } from '@dcloudio/uni-cli-shared'
 
 export function uniAppXIOSEngineDevPlugin(): UniVitePlugin {
   const { getSwiftCompilerServer } = resolveUTSCompiler()
-  const compilerServer = getSwiftCompilerServer()
+  const compilerServer = getSwiftCompilerServer(exitWithPluginInstallMessage)
   if (!compilerServer) {
-    console.error(`项目使用了uts插件，正在安装 uts iOS 运行扩展...`)
     process.exit(0)
   }
   if (compilerServer.checkEnv) {

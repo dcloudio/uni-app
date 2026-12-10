@@ -29,6 +29,7 @@ import {
   hbuilderKotlinCompileErrorFormatter,
 } from '../stacktrace/kotlin'
 import type { CompileAppOptions } from '.'
+import { createMissingCompilerPluginError } from '../shared'
 
 let isFirst = true
 let checkConfigJsonDeps = true
@@ -68,7 +69,7 @@ export async function runUVueKotlinDev(
     } else {
       const compilerServer = getKotlinCompilerServer()
       if (!compilerServer) {
-        throw new Error(`项目使用了uts插件，正在安装 uts Android 运行扩展...`)
+        throw createMissingCompilerPluginError()
       }
       // 检查是否有缓存文件
       if (isFirst) {
