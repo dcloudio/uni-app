@@ -4748,7 +4748,15 @@ function flushCallbacks(instance) {
     }
   }
 }
+function cancelPendingNextTick(instance) {
+  pendingMPInstances.delete(instance);
+  instance.ctx.__next_tick_pending = false;
+  flushCallbacks(instance);
+}
 function nextTick(instance, fn) {
+  if (!instance.scope.active) {
+    return nextTick$1();
+  }
   const ctx = instance.ctx;
   if (!ctx.__next_tick_pending && !hasComponentEffect(instance)) {
     if (process.env.UNI_DEBUG) {
@@ -4757,7 +4765,13 @@ function nextTick(instance, fn) {
         "uni-app:[" + +/* @__PURE__ */ new Date() + "][" + (mpInstance.is || mpInstance.route) + "][" + instance.uid + "]:nextVueTick"
       );
     }
-    return nextTick$1(fn && fn.bind(instance.proxy));
+    return nextTick$1(
+      fn && (() => {
+        if (instance.scope.active) {
+          return fn.call(instance.proxy);
+        }
+      })
+    );
   }
   if (process.env.UNI_DEBUG) {
     const mpInstance = ctx.$scope;
@@ -4765,23 +4779,25 @@ function nextTick(instance, fn) {
       "uni-app:[" + +/* @__PURE__ */ new Date() + "][" + (mpInstance.is || mpInstance.route) + "][" + instance.uid + "]:nextMPTick"
     );
   }
-  let _resolve;
-  if (!ctx.__next_tick_callbacks) {
-    ctx.__next_tick_callbacks = [];
-  }
-  ctx.__next_tick_callbacks.push(() => {
-    if (fn) {
-      callWithErrorHandling(
-        fn.bind(instance.proxy),
-        instance,
-        14
-      );
-    } else if (_resolve) {
-      _resolve(instance.proxy);
-    }
-  });
+  const callbacks = ctx.__next_tick_callbacks || (ctx.__next_tick_callbacks = []);
   return new Promise((resolve) => {
-    _resolve = resolve;
+    callbacks.push(() => {
+      if (!fn) {
+        resolve(instance.proxy);
+        return;
+      }
+      try {
+        if (instance.scope.active) {
+          callWithErrorHandling(
+            fn.bind(instance.proxy),
+            instance,
+            14
+          );
+        }
+      } finally {
+        resolve();
+      }
+    });
   });
 }
 
@@ -4828,7 +4844,7 @@ function getMPInstanceData(instance, keys) {
   return ret;
 }
 function patch(instance, data, oldData) {
-  if (!data) {
+  if (!data || !instance.scope.active) {
     return;
   }
   data = deepCopy(data);
@@ -4852,11 +4868,14 @@ function patch(instance, data, oldData) {
       }
       ctx.__next_tick_pending = true;
       mpInstance.setData(diffData, () => {
+        if (!instance.scope.active) {
+          return;
+        }
         ctx.__next_tick_pending = false;
         pendingMPInstances.delete(instance);
         flushCallbacks(instance);
       });
-      if (ctx.__next_tick_pending) {
+      if (instance.scope.active && ctx.__next_tick_pending) {
         pendingMPInstances.add(instance);
       }
       flushPreFlushCbs();
@@ -5312,6 +5331,7 @@ function unmountComponent(instance) {
   if (update) {
     update.active = false;
   }
+  cancelPendingNextTick(instance);
   if (um) {
     queuePostRenderEffect(um);
   }
