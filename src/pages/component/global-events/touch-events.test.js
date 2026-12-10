@@ -34,7 +34,7 @@ describe('touch-events-test', () => {
   });
 
   // iPad 没点到
-  it('touchStart-tagName-touchCount', async () => {
+  it('touchStart-tagName-uniTagName-touchCount', async () => {
     const pageData = await page.data('data')
     let iconRect = pageData.iconRect
     let x = iconRect.x + iconRect.width / 2.0
@@ -49,12 +49,14 @@ describe('touch-events-test', () => {
 
     await page.waitFor(1500);
     const touchTargets = await page.data('data.touchTargets')
+    const touchUniTargets = await page.data('data.touchUniTargets')
     const touchTargetsCount = await page.data('data.touchTargetsCount')
 
     console.log('touchTargets', touchTargets)
     console.log('touchTargetsCount', touchTargetsCount)
 
     expect(touchTargets).toBe("IMAGEIMAGEIMAGEVIEW")
+    expect(touchUniTargets).toBe("IMAGEIMAGEIMAGEVIEW")
     expect(touchTargetsCount).toBe(2)
   })
 

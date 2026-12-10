@@ -96,6 +96,7 @@
     if (data.autoTest) {
       data.eventError = {
         "tagName": event.target?.tagName,
+        "uniTagName": event.target?.uniTagName,
         "type": event.type,
         // "errMsg": event.detail.errMsg
       };
@@ -107,6 +108,7 @@
     if (data.autoTest) {
       data.eventLoad = {
         "tagName": event.target?.tagName,
+        "uniTagName": event.target?.uniTagName,
         "type": event.type,
         "width": event.detail.width,
         "height": event.detail.height

@@ -77,8 +77,6 @@ namespace recycle_waterflow {
 
         std::shared_ptr<IRecycleWaterflow> getRecycleWaterflow();
 
-        void startObserve();
-
         bool isCurrentElementAttached();
 
         void initSize();

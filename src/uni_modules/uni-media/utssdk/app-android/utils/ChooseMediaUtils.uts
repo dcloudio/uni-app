@@ -162,7 +162,10 @@ function openCameraForImage(option : ChooseImageOptions, compressed : boolean) {
 
 		cropFunction = (requestCode : Int, resultCode : Int, data ?: Intent) => {
 			if (requestCode == IMAGE_CAPTURE_EDIT) {
-				UTSAndroid.offAppActivityResult(cropFunction!)
+				const listener = cropFunction
+				if (listener == null) return
+				UTSAndroid.offAppActivityResult(listener)
+				cropFunction = null
 				if (resultCode == -1) {
 					let success : ChooseImageSuccess = {
 						"errSubject": "uni-chooseImage",
@@ -177,17 +180,28 @@ function openCameraForImage(option : ChooseImageOptions, compressed : boolean) {
 					option.fail?.(error)
 					option.complete?.(error)
 				}
-				cropFunction = null
 			}
 		}
 
 		takeCameraFunction = (requestCode : Int, resultCode : Int, data ?: Intent) => {
 			if (cameraCode == requestCode) {
-				UTSAndroid.offAppActivityResult(takeCameraFunction!)
+				const listener = takeCameraFunction
+				if (listener == null) return
+				UTSAndroid.offAppActivityResult(listener)
+				takeCameraFunction = null
 				if (resultCode == Activity.RESULT_OK) {
+					const activity = getUniActivity()
+					const crop = option.crop
 					if (picFile.exists()) {
 						// 图片裁切， 宽高都存在，且都大于0
-						if (option.crop != null && option.crop!.height != null && option.crop!.width != null && option.crop!.height! > 0 && option.crop!.width > 0) {
+						if (crop != null && crop.height != null && crop.width != null && crop.height! > 0 && crop.width > 0) {
+							const cropListener = cropFunction
+							if (activity == null || cropListener == null) {
+								const error = new MediaErrorImpl(1101008, UniError_ChooseImage)
+								option.fail?.(error)
+								option.complete?.(error)
+								return
+							}
 							let media = new Media(cameraPath,
 								"",
 								System.currentTimeMillis(),
@@ -195,19 +209,26 @@ function openCameraForImage(option : ChooseImageOptions, compressed : boolean) {
 								1,
 								/* IMGEditActivity.CAMERA_SCENE, */ -1001,
 								picFile.getParent());
-							let cropIntent = new Intent(getUniActivity(), IMGEditActivity().javaClass)
+							let cropIntent = new Intent(activity, IMGEditActivity().javaClass)
 							let mUri = Uri.parse("file://" + media.path);
 							cropIntent.putExtra("IMAGE_URI", mUri);
 							cropIntent.putExtra("IMAGE_MEDIA_ID", media.id);
 							cropIntent.putExtra("IMAGE_INDEX", 0); // 传入当前的index，修改结束后方便替换
-							cropIntent.putExtra("IMAGE_CROP", JSON.stringify(option.crop!!));
-							UTSAndroid.onAppActivityResult(cropFunction!)
+							cropIntent.putExtra("IMAGE_CROP", JSON.stringify(crop));
+							UTSAndroid.onAppActivityResult(cropListener)
 							cropIntent.putExtra(/* IMGEditActivity.EXTRA_IMAGE_SAVE_PATH */"IMAGE_SAVE_PATH", media.path);
-							getUniActivity()!!.startActivityForResult(cropIntent, IMAGE_CAPTURE_EDIT.toInt());
-							getUniActivity()!!.overridePendingTransition(0, 0);
+							activity.startActivityForResult(cropIntent, IMAGE_CAPTURE_EDIT.toInt());
+							activity.overridePendingTransition(0, 0);
 						} else {
 							if (compressed) {
-								cameraPath = CompressUtil.compressImage(cameraPath, cameraPath, false, getUniActivity()!!)
+								const path : string | null = activity == null ? null : CompressUtil.compressImage(cameraPath, cameraPath, false, activity)
+								if (path == null) {
+									const error = new MediaErrorImpl(1101008, UniError_ChooseImage)
+									option.fail?.(error)
+									option.complete?.(error)
+									return
+								}
+								cameraPath = path
 								picFile = new File(cameraPath)
 							}
 							let success : ChooseImageSuccess = {
@@ -230,7 +251,6 @@ function openCameraForImage(option : ChooseImageOptions, compressed : boolean) {
 					option.fail?.(error)
 					option.complete?.(error)
 				}
-				takeCameraFunction = null
 			}
 		}
 		UTSAndroid.onAppActivityResult(takeCameraFunction!)

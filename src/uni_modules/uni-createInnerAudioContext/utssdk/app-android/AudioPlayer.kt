@@ -87,6 +87,7 @@ open class AudioPlayer : InnerAudioContext, Player.Listener {
             return this._src;
         }
         set(src: String) {
+            if (isDestroyed) return;
             if (this._src == src) {
                 return;
             }
@@ -100,6 +101,7 @@ open class AudioPlayer : InnerAudioContext, Player.Listener {
         }
 
     open fun changeSRC(src: String) {
+        if (isDestroyed) return;
         if (src.startsWith("http:") || src.startsWith("https:")) {
             this._src = src;
         } else {
@@ -151,6 +153,7 @@ open class AudioPlayer : InnerAudioContext, Player.Listener {
                 return;
             }
             this._startTime = startTime;
+            if (isDestroyed) return;
             if (this._src != "" && !this.player.isPlaying() && !this.isPausedByUser) {
                 this.player.seekTo((this._startTime * 1000).toLong());
             }
@@ -162,6 +165,7 @@ open class AudioPlayer : InnerAudioContext, Player.Listener {
         }
         set(autoplay) {
             this._autoplay = autoplay;
+            if (isDestroyed) return;
             if (this._src == "") {
                 return;
             }
@@ -176,6 +180,7 @@ open class AudioPlayer : InnerAudioContext, Player.Listener {
         }
         set(startTime: Boolean) {
             this._loop = startTime;
+            if (isDestroyed) return;
             if (this._loop) {
                 this.player.repeatMode = Player.REPEAT_MODE_ONE;
             } else {
@@ -192,7 +197,9 @@ open class AudioPlayer : InnerAudioContext, Player.Listener {
         }
     override var duration: Number
         get(): Number {
-            if (this.player.playbackState == Player.STATE_READY || this.player.playbackState == Player.STATE_ENDED) {
+            if (isDestroyed) return 0;
+            val state = this.player.playbackState
+            if (state == Player.STATE_READY || state == Player.STATE_ENDED) {
                 return this.player.duration.toDouble() / 1000;
             } else {
                 return 0;
@@ -203,28 +210,39 @@ open class AudioPlayer : InnerAudioContext, Player.Listener {
         }
     override var currentTime: Number
         get(): Number {
+            if (isDestroyed) return 0;
             if (this.player.isPlaying) {
                 return this.player.currentPosition.toDouble() / 1000;
             }
             return 0;
         }
         set(currentTime) {
+            if (isDestroyed) return;
             val positionInMillis = (currentTime.toDouble() * 1000).toLong()
             this.player.seekTo(positionInMillis)
         }
     override var paused: Boolean
         get(): Boolean {
+            if (isDestroyed) return true;
             return !this.player.isPlaying;
         }
         set(_) {}
     override var buffered: Number
         get(): Number {
-            return this.player.bufferedPosition / 1000f;
+            if (isDestroyed) return 0;
+            return try {
+                // bufferedPosition 在 stop→prepare 过渡期（STATE_BUFFERING）
+                // 经 R8 内联后可能 NPE，try/catch 是实际防护
+                this.player.bufferedPosition / 1000f
+            } catch (e: Exception) {
+                0f
+            }
         }
         set(_) {}
     open var _volume: Number = 0;
     override var volume: Number
         get(): Number {
+            if (isDestroyed) return this._volume;
             return this.player.volume;
         }
         set(volume) {
@@ -234,8 +252,9 @@ open class AudioPlayer : InnerAudioContext, Player.Listener {
             } else if (volume < 0) {
                 tVolume = 0;
             }
-            this.player.volume = tVolume.toFloat();
             this._volume = tVolume;
+            if (isDestroyed) return;
+            this.player.volume = tVolume.toFloat();
         }
     open var _playbackRate: Number? = 1.0;
     override var playbackRate: Number?
@@ -243,6 +262,8 @@ open class AudioPlayer : InnerAudioContext, Player.Listener {
             return this._playbackRate;
         }
         set(rate) {
+            this._playbackRate = rate;
+            if (isDestroyed) return;
             if (utsArrayOf(
                     0.5,
                     0.8,
@@ -259,6 +280,7 @@ open class AudioPlayer : InnerAudioContext, Player.Listener {
 	override var cache = true
 		set(cach) {
 			this._cache = cach
+			if (isDestroyed) return;
 			if(!this.player.isPlaying && !this.isPausedByUser && !this.player.isLoading) {
                 if(!TextUtils.isEmpty(this._src)) {
                     this.changeSRC(this._src)
@@ -266,6 +288,7 @@ open class AudioPlayer : InnerAudioContext, Player.Listener {
             }
 		}
     open lateinit var player: ExoPlayer;
+    open var isDestroyed: Boolean = false;
     open var callbacks = HashMap<String, UTSArray<EventCallback>>();
     private var errorCallBack: ((result: ICreateInnerAudioContextFail) -> Unit)? = null
     open var isPausedByUser: Boolean = false;
@@ -286,6 +309,7 @@ open class AudioPlayer : InnerAudioContext, Player.Listener {
 
     override fun play() {
         try {
+            if (isDestroyed) return;
             if (this._src == "") {
                 errorCallBack?.invoke(CreateInnerAudioContextFailImpl(1107609))
                 return;
@@ -325,6 +349,7 @@ open class AudioPlayer : InnerAudioContext, Player.Listener {
     }
 
     override fun pause() {
+        if (isDestroyed) return;
         this.isPausedByUser = true;
         this.player.playWhenReady = false;
         this.player.pause();
@@ -343,6 +368,7 @@ open class AudioPlayer : InnerAudioContext, Player.Listener {
     }
 
     override fun stop() {
+        if (isDestroyed) return;
         this.isPausedByUser = true;
         this.player.playWhenReady = false;
         this.player.stop();
@@ -351,6 +377,7 @@ open class AudioPlayer : InnerAudioContext, Player.Listener {
     }
 
     override fun seek(position: Number) {
+        if (isDestroyed) return;
         if (position >= 0) {
             this.isSeeking = true;
             this.player.seekTo((position * 1000).toLong());
@@ -359,6 +386,7 @@ open class AudioPlayer : InnerAudioContext, Player.Listener {
     }
 
     override fun destroy() {
+        isDestroyed = true
         this.callbacks.clear()
         this.errorCallBack = null
         stopTimeUpdate()
@@ -494,6 +522,7 @@ open class AudioPlayer : InnerAudioContext, Player.Listener {
         }
         this.isTriggerTimeUpdate = true;
         this.timeUpdateInterval = setInterval(fun() {
+            if (isDestroyed) return;
             if (this.player.isPlaying) {
                 invokeCallBack("timeUpdate")
             }
@@ -513,6 +542,7 @@ open class AudioPlayer : InnerAudioContext, Player.Listener {
     }
 
     override fun onPlayerError(error: PlaybackException) {
+        if (isDestroyed) return;
         var fail = CreateInnerAudioContextFailImpl(1107605)
         error.message?.let {
             fail.errMsg = it
@@ -545,6 +575,7 @@ open class AudioPlayer : InnerAudioContext, Player.Listener {
     }
 
     override fun onPlaybackStateChanged(playbackState: Int) {
+        if (isDestroyed) return;
         if (playbackState == Player.STATE_BUFFERING) {
             invokeCallBack("waiting")
         } else if (playbackState == Player.STATE_READY) {

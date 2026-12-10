@@ -43,6 +43,7 @@
 <script setup lang="ts">
 type DataType = {
   touchTargets: string,
+  touchUniTargets: string,
   touchTargetsCount: number,
   iconRect: DOMRect | null,
 }
@@ -158,12 +159,14 @@ function getBottomTouchEvents() : string[] {
 
 const data = reactive({
   touchTargets: "",
+  touchUniTargets: "",
   touchTargetsCount: 0,
   iconRect: null as DOMRect | null,
 } as DataType)
 
 function onViewTouchStart(e : TouchEvent) {
   data.touchTargets += e.target!.tagName + e.currentTarget!.tagName
+  data.touchUniTargets += e.target!.uniTagName + e.currentTarget!.uniTagName
   data.touchTargetsCount++
 }
 
@@ -180,6 +183,7 @@ function findTouchByIdentifier(touches : Touch[], identifier : number) : Touch |
 function onTouchStart(e : TouchEvent) {
   data.touchTargetsCount++
   data.touchTargets += e.target!.tagName + e.currentTarget!.tagName
+  data.touchUniTargets += e.target!.uniTagName + e.currentTarget!.uniTagName
 
   touchEvent.value = e
   if (!move.value) {

@@ -93,7 +93,7 @@
     data.clickCheckedValue = e.detail.value
     console.log('switch1 发生 change 事件，携带值为', e.detail.value)
     // 仅测试
-    data.testVerifyEvent = (e.type == 'change' && (e.target?.tagName ?? '') == "SWITCH")
+    data.testVerifyEvent = (e.type == 'change' && e.target?.uniTagName == "SWITCH")
   }
 
   const switch2Change = (e: UniSwitchChangeEvent) => {

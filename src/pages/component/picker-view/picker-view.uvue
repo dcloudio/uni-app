@@ -154,8 +154,8 @@
 
   const bindChange = (e : UniPickerViewChangeEvent) => {
     // 自动化测试 触发事件元素、type 类型
-    // console.log(e.target?.tagName, e.type);
-    if ((e.target?.tagName ?? '').includes('PICKER-VIEW')) {
+    // console.log(e.target?.uniTagName, e.type);
+    if (e.target?.uniTagName == 'PICKER-VIEW') {
       setEventCallbackNumTest(state.eventCallbackNum + 1)
     }
     if (e.type === 'change') {

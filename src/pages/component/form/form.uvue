@@ -252,7 +252,7 @@
     data.formData = e.detail.value
 
     // 仅测试
-    data.testVerifySubmit = (e.type == 'submit' && (e.target?.tagName ?? '') == "FORM")
+    data.testVerifySubmit = (e.type == 'submit' && e.target?.uniTagName == "FORM")
   }
 
   const onFormReset = (e: UniFormResetEvent) => {
@@ -260,7 +260,7 @@
     data.timeZoneIndex = 0
 
     // 仅测试
-    data.testVerifyReset = (e.type == 'reset' && (e.target?.tagName ?? '') == "FORM")
+    data.testVerifyReset = (e.type == 'reset' && e.target?.uniTagName == "FORM")
   }
 
   const onFormDisabledChange = (e: UniSwitchChangeEvent) => {

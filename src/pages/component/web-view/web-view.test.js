@@ -103,12 +103,14 @@ describe('component-native-web-view', () => {
       }
       expect(await page.data('data.eventLoading')).toEqual({
         "tagName": "WEB-VIEW",
+        "uniTagName": "WEB-VIEW",
         type: 'loading',
         src: 'https://www.dcloud.io/'
       });
     } else {
       expect(await page.data('data.eventLoading')).toEqual({
         tagName: 'WEB-VIEW',
+        uniTagName: 'WEB-VIEW',
         type: 'loading',
         src: 'https://www.dcloud.io/'
       });
@@ -119,6 +121,7 @@ describe('component-native-web-view', () => {
     });
     expect(await page.data('data.eventLoad')).toEqual({
       tagName: 'WEB-VIEW',
+      uniTagName: 'WEB-VIEW',
       type: 'load',
       src: 'https://www.dcloud.io/',
       url: 'https://www.dcloud.io/'
@@ -137,6 +140,7 @@ describe('component-native-web-view', () => {
     });
     expect(await page.data('data.eventContentHeightChange')).toEqual({
       tagName: 'WEB-VIEW',
+      uniTagName: 'WEB-VIEW',
       type: 'contentheightchange',
       isValidHeight: true
     });
@@ -155,6 +159,7 @@ describe('component-native-web-view', () => {
       });
       expect(await page.data('data.eventError')).toEqual({
         tagName: 'WEB-VIEW',
+        uniTagName: 'WEB-VIEW',
         type: 'error',
         errCode: 100002,
         errMsg: 'page error',

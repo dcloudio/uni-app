@@ -226,6 +226,7 @@
     if (data.autoTest) {
       data.eventError = {
         "tagName": event.target?.tagName,
+        "uniTagName": event.target?.uniTagName,
         "type": event.type,
         "errCode": event.detail.errCode,
         "errMsg": event.detail.errMsg,
@@ -245,6 +246,7 @@
       // #endif
       data.eventLoading = {
         "tagName": event.target?.tagName,
+        "uniTagName": event.target?.uniTagName,
         "type": event.type,
         "src": event.detail.src
       };
@@ -265,6 +267,7 @@
       // #endif
       data.eventLoad = {
         "tagName": event.target?.tagName,
+        "uniTagName": event.target?.uniTagName,
         "type": event.type,
         "src": event.detail.src,
         "url": event.detail.url,
@@ -286,6 +289,7 @@
     console.log(JSON.stringify(event.detail));
     data.eventContentHeightChange = {
       "tagName": event.target?.tagName,
+      "uniTagName": event.target?.uniTagName,
       "type": event.type,
       "isValidHeight": event.detail.height > 0
     };

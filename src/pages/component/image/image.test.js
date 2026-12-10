@@ -95,7 +95,8 @@ describe('component-native-image', () => {
       return (await page.data('data.eventLoad')) || (Date.now() - start > 1000);
     });
     expect(await page.data('data.eventLoad')).toEqual({
-      tagName: isMP ? '' : 'IMAGE',
+      tagName: (isWeb || isAppWebView) ? 'IMG' : 'IMAGE',
+      uniTagName: 'IMAGE',
       type: 'load',
       width: 10,
       height: 10
@@ -111,7 +112,8 @@ describe('component-native-image', () => {
       return (await page.data('data.eventError')) || (Date.now() - start > 1000);
     });
     expect(await page.data('data.eventError')).toEqual({
-      tagName: isMP ? '' : 'IMAGE',
+      tagName: (isWeb || isAppWebView) ? 'IMG' : 'IMAGE',
+      uniTagName: 'IMAGE',
       type: 'error'
     });
 

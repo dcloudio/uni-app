@@ -277,7 +277,7 @@
   const testNode = () => {
     uni.createSelectorQuery().select('#canvas1').node((ret) => {
       const isElement = (ret as NodeInfo).node instanceof UniElement
-      const isCanvasElement = ((ret as NodeInfo).node as UniCanvasElement).tagName == 'CANVAS'
+      const isCanvasElement = ((ret as NodeInfo).node as UniCanvasElement).uniTagName == 'CANVAS'
       if (isElement && isCanvasElement) {
         data.nodeResultContainNode = true
       } else {

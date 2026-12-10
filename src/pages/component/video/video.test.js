@@ -162,6 +162,7 @@ describe('component-native-video', () => {
     if (!isIOS) {
       expect(await page.data('data.eventPlay')).toEqual({
         tagName: 'VIDEO',
+        uniTagName: 'VIDEO',
         type: 'play'
       });
     }
@@ -177,6 +178,7 @@ describe('component-native-video', () => {
     if (!isIOS) {
       expect(await page.data('data.eventPause')).toEqual({
         tagName: 'VIDEO',
+        uniTagName: 'VIDEO',
         type: 'pause'
       });
     }
@@ -208,17 +210,23 @@ describe('component-native-video', () => {
     await page.waitFor(500);
     expect(await page.data('data.eventParentTouchstart')).toEqual({
       tagName: 'VIEW',
+      uniTagName: 'VIEW',
       currentTargetTagName: 'VIEW',
+      currentTargetUniTagName: 'VIEW',
       type: 'touchstart'
     });
     expect(await page.data('data.eventParentTouchmove')).toEqual({
       tagName: 'VIEW',
+      uniTagName: 'VIEW',
       currentTargetTagName: 'VIEW',
+      currentTargetUniTagName: 'VIEW',
       type: 'touchmove'
     });
     expect(await page.data('data.eventParentTouchend')).toEqual({
       tagName: 'VIEW',
+      uniTagName: 'VIEW',
       currentTargetTagName: 'VIEW',
+      currentTargetUniTagName: 'VIEW',
       type: 'touchend'
     });
   });
@@ -234,10 +242,12 @@ describe('component-native-video', () => {
         });
         expect(await page.data('data.eventWaiting')).toEqual({
           tagName: 'VIDEO',
+          uniTagName: 'VIDEO',
           type: 'waiting'
         });
         expect(await page.data('data.eventProgress')).toEqual({
           tagName: 'VIDEO',
+          uniTagName: 'VIDEO',
           type: 'progress',
           isBufferedValid: true
         });
@@ -255,6 +265,7 @@ describe('component-native-video', () => {
       });
       expect(await page.data('data.eventFullscreenchange')).toEqual({
         tagName: 'VIDEO',
+        uniTagName: 'VIDEO',
         type: 'fullscreenchange',
         fullScreen: true,
         direction: 'horizontal'
@@ -273,6 +284,7 @@ describe('component-native-video', () => {
         const scale = res2.data.split(' ').at(-1) / 160;
         expect(await page.data('data.eventFullscreenclick')).toEqual({
           tagName: 'VIDEO',
+          uniTagName: 'VIDEO',
           type: 'fullscreenclick',
           screenX: parseInt(height / 2 / scale),
           screenY: parseInt(width / 2 / scale),
@@ -285,6 +297,7 @@ describe('component-native-video', () => {
         });
         expect(await page.data('data.eventControlstoggle')).toEqual({
           tagName: 'VIDEO',
+          uniTagName: 'VIDEO',
           type: 'controlstoggle',
           show: true
         });
@@ -295,6 +308,7 @@ describe('component-native-video', () => {
       await page.waitFor(1000);
       expect(await page.data('data.eventFullscreenchange')).toEqual({
         tagName: 'VIDEO',
+        uniTagName: 'VIDEO',
         type: 'fullscreenchange',
         fullScreen: true,
         direction: 'vertical'
@@ -311,6 +325,7 @@ describe('component-native-video', () => {
         });
         expect(await page.data('data.eventEnded')).toEqual({
           tagName: 'VIDEO',
+          uniTagName: 'VIDEO',
           type: 'ended'
         });
       }
@@ -324,6 +339,7 @@ describe('component-native-video', () => {
         });
         expect(await page.data('data.eventTimeupdate')).toEqual({
           tagName: 'VIDEO',
+          uniTagName: 'VIDEO',
           type: 'timeupdate',
           currentTime,
           duration: 121
@@ -342,6 +358,7 @@ describe('component-native-video', () => {
       });
       const eventError = await page.data('data.eventError')
       expect(eventError.tagName).toEqual('VIDEO')
+      expect(eventError.uniTagName).toEqual('VIDEO')
       expect(eventError.type).toEqual('error')
       if (!isHarmony) {
         expect(eventError.errCode).toEqual(300001)

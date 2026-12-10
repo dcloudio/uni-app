@@ -79,10 +79,8 @@
 
   const radioChange = (e: UniRadioGroupChangeEvent) => {
     // 自动化测试
-    console.log('test: radio event detail', e.target?.tagName, e.type)
-    const target = e.target
-    const isGroup = target?.tagName == 'RADIO-GROUP' || target?.id == 'recommend-radio-group'
-    data.eventTest = e.type == 'change' && isGroup
+    console.log('test: radio event detail', e.target?.uniTagName, e.type)
+    data.eventTest = e.type == 'change' && e.target?.uniTagName == 'RADIO-GROUP'
 
     const selected = data.items.find((item): boolean => {
       return item.value == e.detail.value

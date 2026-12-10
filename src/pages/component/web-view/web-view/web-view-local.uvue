@@ -58,6 +58,7 @@
     if (data.autoTest) {
       data.eventMessage = {
         "tagName": event.target?.tagName,
+        "uniTagName": event.target?.uniTagName,
         "type": event.type,
         "data": event.detail.data
       };
@@ -84,6 +85,7 @@
       const arr = event.detail.userAgent.split(' ');
       data.eventDownload = {
         "tagName": event.target?.tagName,
+        "uniTagName": event.target?.uniTagName,
         "type": event.type,
         "url": event.detail.url,
         "userAgent": arr[arr.length - 1],

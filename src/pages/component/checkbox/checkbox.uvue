@@ -95,9 +95,7 @@
 
   const checkboxChange = (e: UniCheckboxGroupChangeEvent) => {
     // 自动化测试
-    const target = e.target
-    const isGroup = target?.tagName == 'CHECKBOX-GROUP' || target?.id == 'trigger-change'
-    data.testEvent = e.type == 'change' && isGroup
+    data.testEvent = e.type == 'change' && e.target?.uniTagName == 'CHECKBOX-GROUP'
 
     const selectedNames: string[] = []
     data.items.forEach((item) => {

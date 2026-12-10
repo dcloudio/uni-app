@@ -58,7 +58,7 @@ export const getSystemInfoSync : GetSystemInfoSync = function () : GetSystemInfo
 			const version = UTSAndroid.getInnerVersion();
 			const romName = DeviceUtil.getRomName();
 			const romVersion = DeviceUtil.getRomVersion();
-			const windowWidth = Math.ceil(UTSAndroid.getUniActivity()!!.findViewById<ViewGroup>(android.R.id.content).width / pixelRatio)
+			const windowWidth = Math.ceil(activity.findViewById<ViewGroup>(android.R.id.content).width / pixelRatio)
 			const windowHeight = UTSAndroid.getWindowHeight();
 			const windowTop = 0;
 			const windowBottom = 0;
@@ -109,7 +109,7 @@ export const getSystemInfoSync : GetSystemInfoSync = function () : GetSystemInfo
 				bottom: safeAreaInsetsBottom
 			}
 
-			let contentHeight = Math.ceil(UTSAndroid.getUniActivity()!!.findViewById<ViewGroup>(android.R.id.content).height / pixelRatio);
+			let contentHeight = Math.ceil(activity.findViewById<ViewGroup>(android.R.id.content).height / pixelRatio);
 			// #ifdef UNI-APP-X && !VUE3-VAPOR
 			if (!androidThreeButtonNavigationTranslucent && navigationMode == "button") {
 				contentHeight -= DeviceUtil.getNavigationBarHeight(activity);
@@ -237,7 +237,7 @@ export const getWindowInfo: GetWindowInfo = function(): GetWindowInfoResult {
 	const screenWidth = DeviceUtil.getScreenWidth();
 	const screenHeight = DeviceUtil.getScreenHeight();
 	const statusBarHeight = DeviceUtil.getStatusBarHeight();
-	const windowWidth = Math.ceil(UTSAndroid.getUniActivity()!!.findViewById<ViewGroup>(android.R.id.content).width / pixelRatio)
+	const windowWidth = Math.ceil(activity.findViewById<ViewGroup>(android.R.id.content).width / pixelRatio)
 	const windowHeight = UTSAndroid.getWindowHeight();
 	const windowTop = 0;
 	const windowBottom = 0;
@@ -288,7 +288,7 @@ export const getWindowInfo: GetWindowInfo = function(): GetWindowInfoResult {
 		bottom: safeAreaInsetsBottom
 	}
 	
-	let contentHeight = Math.ceil(UTSAndroid.getUniActivity()!!.findViewById<ViewGroup>(android.R.id.content).height / pixelRatio);
+	let contentHeight = Math.ceil(activity.findViewById<ViewGroup>(android.R.id.content).height / pixelRatio);
 	// #ifdef UNI-APP-X && !VUE3-VAPOR
 	if (!androidThreeButtonNavigationTranslucent && navigationMode == "button") {
 		contentHeight -= DeviceUtil.getNavigationBarHeight(activity);

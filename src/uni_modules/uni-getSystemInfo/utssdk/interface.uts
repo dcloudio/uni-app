@@ -994,8 +994,8 @@ export type IOSOcclusion = {
   top: number,
   right: number,
   bottom: number,
-  /** 侧边系统栏的横向对齐中心。系统栏横排或没有对齐位置时为 null。 */
-  alignmentCenterX: number | null
+  /** 供侧栏按钮居中的容器宽度，单位为逻辑 px。容器贴齐保留区靠正文的一边。系统栏横排或无可用对齐宽度时为 null。 */
+  alignedWidth: number | null
 }
 
 /** 窗口区域矩形，坐标和尺寸单位为逻辑 px。 */

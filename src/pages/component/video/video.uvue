@@ -735,6 +735,7 @@
     if (data.autoTest) {
       data.eventPlay = {
         "tagName": res.target?.tagName,
+        "uniTagName": res.target?.uniTagName,
         "type": res.type
       };
     }
@@ -747,6 +748,7 @@
     if (data.autoTest) {
       data.eventPause = {
         "tagName": res.target?.tagName,
+        "uniTagName": res.target?.uniTagName,
         "type": res.type
       };
     }
@@ -757,6 +759,7 @@
     if (data.autoTest) {
       data.eventEnded = {
         "tagName": res.target?.tagName,
+        "uniTagName": res.target?.uniTagName,
         "type": res.type
       };
     }
@@ -769,6 +772,7 @@
     if (data.autoTest) {
       data.eventTimeupdate = {
         "tagName": res.target?.tagName,
+        "uniTagName": res.target?.uniTagName,
         "type": res.type,
         "currentTime": Math.trunc(res.detail.currentTime),
         "duration": Math.trunc(res.detail.duration)
@@ -785,6 +789,7 @@
     if (data.autoTest) {
       data.eventFullscreenchange = {
         "tagName": res.target?.tagName,
+        "uniTagName": res.target?.uniTagName,
         "type": res.type,
         "fullScreen": res.detail.fullScreen,
         "direction": res.detail.direction
@@ -797,6 +802,7 @@
     if (data.autoTest) {
       data.eventWaiting = {
         "tagName": res.target?.tagName,
+        "uniTagName": res.target?.uniTagName,
         "type": res.type
       };
     }
@@ -808,6 +814,7 @@
     if (data.autoTest) {
       data.eventError = {
         "tagName": res.target?.tagName,
+        "uniTagName": res.target?.uniTagName,
         "type": res.type,
         "errCode": res.detail.errCode,
         "errMsg": res.detail.errMsg
@@ -820,6 +827,7 @@
     if (data.autoTest) {
       data.eventProgress = {
         "tagName": res.target?.tagName,
+        "uniTagName": res.target?.uniTagName,
         "type": res.type,
         "isBufferedValid": res.detail.buffered >= 0
       };
@@ -831,6 +839,7 @@
     if (data.autoTest) {
       data.eventFullscreenclick = {
         "tagName": res.target?.tagName,
+        "uniTagName": res.target?.uniTagName,
         "type": res.type,
         "screenX": Math.trunc(res.detail.screenX),
         "screenY": Math.trunc(res.detail.screenY),
@@ -845,6 +854,7 @@
     if (data.autoTest) {
       data.eventControlstoggle = {
         "tagName": res.target?.tagName,
+        "uniTagName": res.target?.uniTagName,
         "type": res.type,
         "show": res.detail.show
       };
@@ -855,7 +865,9 @@
     if (data.autoTest) {
       data.eventParentTouchstart = {
         "tagName": res.target?.tagName,
+        "uniTagName": res.target?.uniTagName,
         "currentTargetTagName": res.currentTarget?.tagName,
+        "currentTargetUniTagName": res.currentTarget?.uniTagName,
         "type": res.type
       };
     }
@@ -865,7 +877,9 @@
     if (data.autoTest) {
       data.eventParentTouchmove = {
         "tagName": res.target?.tagName,
+        "uniTagName": res.target?.uniTagName,
         "currentTargetTagName": res.currentTarget?.tagName,
+        "currentTargetUniTagName": res.currentTarget?.uniTagName,
         "type": res.type
       };
     }
@@ -875,7 +889,9 @@
     if (data.autoTest) {
       data.eventParentTouchend = {
         "tagName": res.target?.tagName,
+        "uniTagName": res.target?.uniTagName,
         "currentTargetTagName": res.currentTarget?.tagName,
+        "currentTargetUniTagName": res.currentTarget?.uniTagName,
         "type": res.type
       };
     }

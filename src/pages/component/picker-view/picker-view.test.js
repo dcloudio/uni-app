@@ -158,7 +158,7 @@ describe('PickerView.uvue', () => {
       await page.callMethod('setValue')
       await page.waitFor(1500)
       const eventCallbackNum = await page.callMethod('getEventCallbackNum')
-      // 年月日滚动三次，测试 e.tagName +1 和 e.type+2，正常为9
+      // 年月日滚动三次，测试 组件名 +1 和 e.type+2，正常为9
       expect(eventCallbackNum).toBe(9)
     })
   }

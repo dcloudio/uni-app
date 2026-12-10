@@ -94,7 +94,7 @@
   }
   const activeend = (e : UniProgressActiveendEvent) => {
     // 自动化测试
-    if ((e.target?.tagName ?? '').includes('PROGRESS')) {
+    if (e.target?.uniTagName == 'PROGRESS') {
       setEventCallbackNumTest(state.eventCallbackNum + 1)
     }
     if (e.type === 'activeend') {
