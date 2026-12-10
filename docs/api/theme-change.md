@@ -277,10 +277,15 @@ uni-app x的内置组件，在App和Web平台均支持css设置所有样式，�
 
 <!-- ## uni.setAppTheme(options) @setapptheme -->
 
+::: sourceCode
 ## uni.setAppTheme(options) @setapptheme
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.ui.themeChange.setAppTheme>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-theme>)
+> issues: https://issues.dcloud.net.cn/?mid=api.ui.themeChange.setAppTheme
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-theme
+
+:::
 
 设置应用主题
 
@@ -294,58 +299,54 @@ uni.setAppTheme用于设置App当前主题。开发者仍需为不同主题定�
 uni-app x的UI相关的API（比如showModal），也会响应setAppTheme。
 
 ### setAppTheme 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=setAppTheme&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=setAppTheme&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.18 | 4.18 | 5.0 |
-| VDOM |  |  |  |  |  | 4.71 |
-| VDOM UTS 插件 |  |  |  |  |  |  |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=setAppTheme&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=setAppTheme&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.18","4.18","5.0"],["VDOM","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.18","4.18","4.71"],["VDOM UTS 插件","","","","","4.18",""]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4,5]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4,5]},{"group":0,"environment":"vdomPlugin","sharedColumns":[5]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| options | **SetAppThemeOptions** | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=setAppTheme&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=setAppTheme&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 4.18; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=setAppTheme&sector=miniprogram>): ; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=setAppTheme&pageIndex=1&pageSize=10&source=doc_top&type=all>): ; Android: ; iOS: 4.18; HarmonyOS:  |
+| options | **SetAppThemeOptions** | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 4.71; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.18; HarmonyOS:  |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| theme | string | 是 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.18; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.18; HarmonyOS:  | 主题 |
-| success | (result: [SetAppThemeSuccessResult](#setappthemesuccessresult-values)) => void | 否 | null | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.18; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.18; HarmonyOS:  | 接口调用成功的回调函数 |
-| fail | (result: [AppThemeFail](#appthemefail-values)) => void | 否 | null | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.18; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.18; HarmonyOS:  | 接口调用失败的回调函数 |
-| complete | (result: any) => void | 否 | null | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.18; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.18; HarmonyOS:  | 接口调用结束的回调函数（调用成功、失败都会执行） | 
+| theme | string | 是 |  | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 4.71; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.18; HarmonyOS:  | 主题 |
+| success | (result: [SetAppThemeSuccessResult](#setappthemesuccessresult-values)) => void | 否 | null | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 4.71; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.18; HarmonyOS:  | 接口调用成功的回调函数 |
+| fail | (result: [AppThemeFail](#appthemefail-values)) => void | 否 | null | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 4.71; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.18; HarmonyOS:  | 接口调用失败的回调函数 |
+| complete | (result: any) => void | 否 | null | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 4.71; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.18; HarmonyOS:  | 接口调用结束的回调函数（调用成功、失败都会执行） | 
 
 ##### theme 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| "light" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 亮色模式 |
-| "dark" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 深色模式 |
-| "auto" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 跟随系统模式 |
+| "light" | Web: x; 微信小程序: x; 支付宝小程序: x | 亮色模式 |
+| "dark" | Web: x; 微信小程序: x; 支付宝小程序: x | 深色模式 |
+| "auto" | Web: x; 微信小程序: x; 支付宝小程序: x | 跟随系统模式 |
 
 #### SetAppThemeSuccessResult 的属性值 @setappthemesuccessresult-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| theme | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.18; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.18; HarmonyOS:  |
+| theme | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 4.71; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.18; HarmonyOS:  |
 
 #### AppThemeFail 的属性值 @appthemefail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.18; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.18; HarmonyOS:  | 错误码<br/>- 702001  参数错误<br/>- 2002000  未知错误 |
-| errSubject | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 统一错误主题（模块）名称 |
-| data | any | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 错误信息中包含的数据 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 4.71; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.18; HarmonyOS:  | 错误码<br/>- 702001  参数错误<br/>- 2002000  未知错误 |
+| errSubject | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 统一错误主题（模块）名称 |
+| data | any | 否 | Web: x; 微信小程序: x; 支付宝小程序: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |  |
+| errMsg | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x |  |
 
 #### errCode 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 702001 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 参数错误 |
-| 2002000 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 未知错误 |
+| 702001 | Web: x; 微信小程序: x; 支付宝小程序: x | 参数错误 |
+| 2002000 | Web: x; 微信小程序: x; 支付宝小程序: x | 未知错误 |
 
 
 
@@ -366,10 +367,15 @@ uni.setAppTheme({
 
 <!-- ## uni.onAppThemeChange(callback) @onappthemechange -->
 
+::: sourceCode
 ## uni.onAppThemeChange(callback) @onappthemechange
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.ui.themeChange.onAppThemeChange>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-theme>)
+> issues: https://issues.dcloud.net.cn/?mid=api.ui.themeChange.onAppThemeChange
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-theme
+
+:::
 
 开启监听应用主题变化
 
@@ -378,31 +384,27 @@ uni.setAppTheme({
 - HBuilderX 4.19版本调整为：应用的light/dark主题真正发生变化时触发监听回调。无论是手动设置setAppTheme还是跟随osTheme变化，只要真正变化了就会触发本监听。回调参数中的 appTheme 值只能是"light" | "dark"。
 
 ### onAppThemeChange 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=onAppThemeChange&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onAppThemeChange&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.18 | 4.18 | 5.0 |
-| VDOM |  |  |  |  |  | 4.71 |
-| VDOM UTS 插件 |  |  |  |  |  |  |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=onAppThemeChange&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=onAppThemeChange&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.18","4.18","5.0"],["VDOM","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.18","4.18","4.71"],["VDOM UTS 插件","","","","","4.18",""]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4,5]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4,5]},{"group":0,"environment":"vdomPlugin","sharedColumns":[5]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| callback | (res: [AppThemeChangeResult](#appthemechangeresult-values)) => void | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=onAppThemeChange&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onAppThemeChange&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 
+| callback | (res: [AppThemeChangeResult](#appthemechangeresult-values)) => void | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 
 
 ### AppThemeChangeResult 的属性值 @appthemechangeresult-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| appTheme | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.18; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.18; HarmonyOS:  | 应用主题 |
+| appTheme | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 4.71; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.18; HarmonyOS:  | 应用主题 |
 
 #### appTheme 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| "light" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 亮色模式 |
-| "dark" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 深色模式 |
+| "light" | Web: x; 微信小程序: x; 支付宝小程序: x | 亮色模式 |
+| "dark" | Web: x; 微信小程序: x; 支付宝小程序: x | 深色模式 |
 
 
 ### 返回值 
@@ -424,19 +426,20 @@ val callbackId = uni.onAppThemeChange((res: AppThemeChangeResult) => {
 
 <!-- ## uni.offAppThemeChange(id) @offappthemechange -->
 
+::: sourceCode
 ## uni.offAppThemeChange(id) @offappthemechange
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.ui.themeChange.offAppThemeChange>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-theme>)
+> issues: https://issues.dcloud.net.cn/?mid=api.ui.themeChange.offAppThemeChange
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-theme
+
+:::
 
 取消监听应用主题变化
 
 ### offAppThemeChange 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.18 | 4.18 | 5.0 |
-| VDOM |  |  |  | 4.71 |
-| VDOM UTS 插件 |  |  |  |  |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.18","4.18","5.0"],["VDOM","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.18","4.18","4.71"],["VDOM UTS 插件","","","4.18",""]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3]},{"group":0,"environment":"vdomPlugin","sharedColumns":[3]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
@@ -462,39 +465,40 @@ uni.offAppThemeChange(this.appThemeChangeId)
 
 <!-- ## uni.onOsThemeChange(callback) @onosthemechange -->
 
+::: sourceCode
 ## uni.onOsThemeChange(callback) @onosthemechange
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.ui.themeChange.onOsThemeChange>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-theme>)
+> issues: https://issues.dcloud.net.cn/?mid=api.ui.themeChange.onOsThemeChange
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-theme
+
+:::
 
 开启监听系统主题变化
 
 ### onOsThemeChange 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=onOsThemeChange&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onOsThemeChange&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.18 | 4.18 | 5.0 |
-| VDOM |  |  |  |  |  | 4.71 |
-| VDOM UTS 插件 |  |  |  |  |  |  |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=onOsThemeChange&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=onOsThemeChange&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.18","4.18","5.0"],["VDOM","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.18","4.18","4.71"],["VDOM UTS 插件","","","","","4.18",""]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4,5]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4,5]},{"group":0,"environment":"vdomPlugin","sharedColumns":[5]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| callback | (res: [OsThemeChangeResult](#osthemechangeresult-values)) => void | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=onOsThemeChange&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onOsThemeChange&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 
+| callback | (res: [OsThemeChangeResult](#osthemechangeresult-values)) => void | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 
 
 ### OsThemeChangeResult 的属性值 @osthemechangeresult-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| osTheme | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.18; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.18; HarmonyOS:  | 系统主题 |
+| osTheme | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 4.71; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.18; HarmonyOS:  | 系统主题 |
 
 #### osTheme 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| "light" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 亮色模式 |
-| "dark" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 深色模式 |
+| "light" | Web: x; 微信小程序: x; 支付宝小程序: x | 亮色模式 |
+| "dark" | Web: x; 微信小程序: x; 支付宝小程序: x | 深色模式 |
 
 
 ### 返回值 
@@ -520,26 +524,27 @@ val callbackId = uni.onOsThemeChange((res: OsThemeChangeResult)=> {
 
 <!-- ## uni.offOsThemeChange(id) @offosthemechange -->
 
+::: sourceCode
 ## uni.offOsThemeChange(id) @offosthemechange
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.ui.themeChange.offOsThemeChange>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-theme>)
+> issues: https://issues.dcloud.net.cn/?mid=api.ui.themeChange.offOsThemeChange
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-theme
+
+:::
 
 取消监听系统主题变化
 
 ### offOsThemeChange 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=offOsThemeChange&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offOsThemeChange&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.18 | 4.18 | 5.0 |
-| VDOM |  |  |  |  |  | 4.71 |
-| VDOM UTS 插件 |  |  |  |  |  |  |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=offOsThemeChange&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=offOsThemeChange&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.18","4.18","5.0"],["VDOM","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.18","4.18","4.71"],["VDOM UTS 插件","","","","","4.18",""]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4,5]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4,5]},{"group":0,"environment":"vdomPlugin","sharedColumns":[5]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| id | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=offOsThemeChange&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offOsThemeChange&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 
+| id | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 
 
 
 
@@ -556,22 +561,24 @@ uni.offOsThemeChange(callbackId)
 
 
 
-
+<!-- UTSAPIJSON.offOsThemeChange.example -->
 
 <!-- ## uni.onHostThemeChange(callback) @onhostthemechange -->
 
+::: sourceCode
 ## uni.onHostThemeChange(callback) @onhostthemechange
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.ui.themeChange.onHostThemeChange>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-theme>)
+> issues: https://issues.dcloud.net.cn/?mid=api.ui.themeChange.onHostThemeChange
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-theme
+
+:::
 
 监听宿主题状态变化。
 
 ### onHostThemeChange 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=onHostThemeChange&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onHostThemeChange&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.35 | 4.41 | 5.36 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 5.0 |
-| VDOM |  |  |  |  |  | 4.71 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=onHostThemeChange&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=onHostThemeChange&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","4.35","4.41","5.36","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.0"],["VDOM","4.35","4.41","5.36","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.71"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4,5]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4,5]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
@@ -584,7 +591,7 @@ uni.offOsThemeChange(callbackId)
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| hostTheme | string | 是 | Web: 4.35; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.36; Android: x; iOS: x<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 主题名称 |
+| hostTheme | string | 是 | 运行环境: Vapor; Web: 4.35; 微信小程序: 4.41; 支付宝小程序: 5.36; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.35; 微信小程序: 4.41; 支付宝小程序: 5.36; Android: x; iOS: x; HarmonyOS: 4.71 | 主题名称 |
 
 #### hostTheme 的属性描述
 
@@ -604,22 +611,24 @@ uni.offOsThemeChange(callbackId)
 
 
 
-
+<!-- UTSAPIJSON.onHostThemeChange.example -->
 
 <!-- ## uni.offHostThemeChange(id) @offhostthemechange -->
 
+::: sourceCode
 ## uni.offHostThemeChange(id) @offhostthemechange
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.ui.themeChange.offHostThemeChange>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-theme>)
+> issues: https://issues.dcloud.net.cn/?mid=api.ui.themeChange.offHostThemeChange
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-theme
+
+:::
 
 取消监听宿主题状态变化。
 
 ### offHostThemeChange 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=offHostThemeChange&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offHostThemeChange&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.35 | 4.41 | 5.36 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 5.0 |
-| VDOM |  |  |  |  |  | 4.71 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=offHostThemeChange&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=offHostThemeChange&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","4.35","4.41","5.36","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.0"],["VDOM","4.35","4.41","5.36","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.71"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4,5]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4,5]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
@@ -633,20 +642,22 @@ uni.offOsThemeChange(callbackId)
 
 
 
+<!-- UTSAPIJSON.offHostThemeChange.example -->
 
-
+::: sourceCode
 ## uni.~~onThemeChange(callback)~~ @onthemechange
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.ui.themeChange.onThemeChange>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-theme>)
+> issues: https://issues.dcloud.net.cn/?mid=api.ui.themeChange.onThemeChange
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-theme
+
+:::
 
 监听系统主题状态变化。  **已废弃，在web、小程序上推荐使用 onHostThemeChange**
 
 ### onThemeChange 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.onThemeChange.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onThemeChange&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 5.0 |
-| VDOM |  |  |  |  |  | 4.71 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.onThemeChange.html","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=onThemeChange&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","4.0","4.41","5.31","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.0"],["VDOM","4.0","4.41","5.31","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.71"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4,5]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4,5]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
@@ -659,7 +670,7 @@ uni.offOsThemeChange(callbackId)
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| theme | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: x<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 主题名称 |
+| theme | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: 4.71 | 主题名称 |
 
 #### theme 的属性描述
 
@@ -673,20 +684,22 @@ uni.offOsThemeChange(callbackId)
 
 
 
+<!-- UTSAPIJSON.onThemeChange.example -->
 
-
+::: sourceCode
 ## uni.~~offThemeChange(callback)~~ @offthemechange
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.ui.themeChange.offThemeChange>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-theme>)
+> issues: https://issues.dcloud.net.cn/?mid=api.ui.themeChange.offThemeChange
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-theme
+
+:::
 
 取消监听系统主题状态变化。  **已废弃，在web、小程序上推荐使用 offHostThemeChange**
 
 ### offThemeChange 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.offThemeChange.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offThemeChange&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 5.0 |
-| VDOM |  |  |  |  |  | 4.71 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.offThemeChange.html","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=offThemeChange&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","4.0","4.41","5.31","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.0"],["VDOM","4.0","4.41","5.31","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.71"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4,5]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4,5]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
@@ -699,7 +712,7 @@ uni.offOsThemeChange(callbackId)
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| theme | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: x<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 主题名称 |
+| theme | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: 4.71 | 主题名称 |
 
 #### theme 的属性描述
 
@@ -713,7 +726,7 @@ uni.offOsThemeChange(callbackId)
 
 
 
-
+<!-- UTSAPIJSON.offThemeChange.example -->
 
 ## 示例
 
@@ -1187,5 +1200,5 @@ uni.offOsThemeChange(callbackId)
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

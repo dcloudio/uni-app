@@ -6,10 +6,7 @@ text 组件专有样式，设置文本的最大行数。
 
 
 ### uni-app x 兼容性 <Help />
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | x | x | x | x |
-| VDOM |  | 3.9 | 4.11 | 4.61 |
+运行环境: Vapor; Web: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
 
 
 ### App平台拍平（flatten）兼容性 <Help /> @flatten_compatibility

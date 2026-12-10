@@ -9,39 +9,43 @@ uni实人认证是DCloud与合作伙伴共同推出的金融级实人认证服�
 
 uni-id-pages，已经内置实人认证，从云端到客户端均已开发好并开源，推荐使用。[详情](https://doc.dcloud.net.cn/uniCloud/uni-id/app-x.html)
 
+::: sourceCode
 ## uni.getFacialRecognitionMetaInfo() @getfacialrecognitionmetainfo
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.loginVerify.facialRecognitionMetaInfo.getFacialRecognitionMetaInfo>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-facialVerify>)
+> issues: https://issues.dcloud.net.cn/?mid=api.loginVerify.facialRecognitionMetaInfo.getFacialRecognitionMetaInfo
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-facialVerify
+
+:::
 
 获取阿里云实人认证meta info
 
 ### getFacialRecognitionMetaInfo 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | 4.84 | 3.9 | 4.11 | 5.0 |
-| VDOM |  |  |  | 4.61 |
+运行环境: Vapor; Web: 4.84; Android: 3.9; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.84; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
 
 
 
 
+<!-- UTSAPIJSON.getFacialRecognitionMetaInfo.example -->
 
 
 
 
-
+::: sourceCode
 ## uni.startFacialRecognitionVerify(faceStyle) @startfacialrecognitionverify
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.loginVerify.facialRecognitionMetaInfo.startFacialRecognitionVerify>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-facialVerify>)
+> issues: https://issues.dcloud.net.cn/?mid=api.loginVerify.facialRecognitionMetaInfo.startFacialRecognitionVerify
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-facialVerify
+
+:::
 
 启动人脸识别
 
 ### startFacialRecognitionVerify 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 3.9 | 4.11 | 5.0 |
-| VDOM |  |  |  | 4.61 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","3.9","4.11","5.0"],["VDOM","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","3.9","4.11","4.61"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
@@ -54,12 +58,12 @@ uni-id-pages，已经内置实人认证，从云端到客户端均已开发好�
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| certifyId | string | 是 |  | Web: x; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | certifyId 调用实人认证的id |
+| certifyId | string | 是 |  | 运行环境: Vapor; Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | certifyId 调用实人认证的id |
 | progressBarColor | string | 否 |  | Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: x | 活体检测页面的进度条颜色。<br/> |
 | screenOrientation | string | 否 | "port" | Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: x | 认证时屏幕方向 |
-| success | (res: [StartFacialRecognitionVerifySuccess](#startfacialrecognitionverifysuccess-values)) => void | 否 |  | Web: x; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 成功回调 |
-| fail | (res: [IFacialRecognitionVerifyError](#ifacialrecognitionverifyerror-values)) => void | 否 |  | Web: x; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 失败回调 |
-| complete | (res: any) => void | 否 |  | Web: x; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 完成回调 | 
+| success | (res: [StartFacialRecognitionVerifySuccess](#startfacialrecognitionverifysuccess-values)) => void | 否 |  | 运行环境: Vapor; Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 成功回调 |
+| fail | (res: [IFacialRecognitionVerifyError](#ifacialrecognitionverifyerror-values)) => void | 否 |  | 运行环境: Vapor; Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 失败回调 |
+| complete | (res: any) => void | 否 |  | 运行环境: Vapor; Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 完成回调 | 
 
 ##### screenOrientation 的属性描述
 
@@ -72,16 +76,16 @@ uni-id-pages，已经内置实人认证，从云端到客户端均已开发好�
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 错误码 |
-| errSubject | string | 是 | Web: x; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 调用API的名称 |
-| errMsg | string | 是 | Web: x; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 错误的详细信息 |
-| cause | [SourceError](/err-spec.md#sourceerror) | 否 | Web: x; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 错误来源 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
+| errSubject | string | 是 | 运行环境: Vapor; Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 调用API的名称 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 错误的详细信息 |
+| cause | [SourceError](/err-spec.md#sourceerror) | 否 | 运行环境: Vapor; Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 错误来源 |
 
 #### IFacialRecognitionVerifyError 的属性值 @ifacialrecognitionverifyerror-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -102,7 +106,7 @@ uni-id-pages，已经内置实人认证，从云端到客户端均已开发好�
 
 
 
-
+<!-- UTSAPIJSON.startFacialRecognitionVerify.example -->
 
 
 
@@ -204,7 +208,7 @@ uni-id-pages，已经内置实人认证，从云端到客户端均已开发好�
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 
 
 ## Tips

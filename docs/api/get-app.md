@@ -1,7 +1,9 @@
+::: sourceCode
 ## getApp() @getapp
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.global.getApp>)
+> issues: https://issues.dcloud.net.cn/?mid=api.global.getApp
 
+:::
 
 `getApp()` 函数用于获取当前应用实例，可通过应用实例调用 App.uvue methods 中定义的方法, [详见](#appmethods)。
 
@@ -12,12 +14,7 @@
 `UniApp` 对象可同时在 uts 插件和 uvue 页面中使用，但 `vm` 属性及其相关的 `globalData` 仍然只能在 uvue 页面中使用。
 
 ### getApp 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getApp&sector=miniprogram>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | √ | 5.21 | 5.11 | 5.0 |
-| VDOM |  |  | √ | √ | 4.61 |
-| Vapor UTS 插件 |  |  | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |  |
-| VDOM UTS 插件 |  |  |  | 4.31 |  |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=getApp&amp;sector=miniprogram","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","4.0","√","5.21","5.11","5.0"],["VDOM","4.0","√","√","√","4.61"],["Vapor UTS 插件","","","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;",""],["VDOM UTS 插件","","","","4.31",""]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2]},{"group":0,"environment":"vdom","sharedColumns":[1,2]},{"group":0,"environment":"vaporPlugin"},{"group":0,"environment":"vdomPlugin"}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 
@@ -32,19 +29,16 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| vm | [ComponentPublicInstance](/vue/options-api.md#component-instance) | 否 | Web: 4.31; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.31; iOS: 4.31; HarmonyOS: 4.61<br/>Vapor UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: x; iOS: x; HarmonyOS: <br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: ; iOS: x; HarmonyOS:  | App vue 实例对象 |
-| globalData | Record\<K, T> | 是 | Web: 4.31; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.31; iOS: 4.31; HarmonyOS: 4.61<br/>Vapor UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: x; iOS: x; HarmonyOS:  | 全局对象 |
-| ~~$vm~~ | [ComponentPublicInstance](/vue/options-api.md#component-instance) | 否 | Web: 4.31; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.31; iOS: 4.31; HarmonyOS: 4.61<br/>Vapor UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: x; iOS: x; HarmonyOS: <br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; Android: ; iOS: x; HarmonyOS:  | App vue 实例对象  **已废弃，仅为了向下兼容保留** |
+| vm | [ComponentPublicInstance](/vue/options-api.md#component-instance) | 否 | 运行环境: Vapor; Web: 4.31; 微信小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.31; 微信小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; Android: x; iOS: x; HarmonyOS: ; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  | App vue 实例对象 |
+| globalData | Record\<K, T> | 是 | 运行环境: Vapor; Web: 4.31; 微信小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.31; 微信小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; Android: x; iOS: x; HarmonyOS:  | 全局对象 |
+| ~~$vm~~ | [ComponentPublicInstance](/vue/options-api.md#component-instance) | 否 | 运行环境: Vapor; Web: 4.31; 微信小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.31; 微信小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; Android: x; iOS: x; HarmonyOS: ; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; Android: ; iOS: x; HarmonyOS:  | App vue 实例对象  **已废弃，仅为了向下兼容保留** |
 #### UniApp 的方法 @uniapp-values 
 
 #### getAndroidApplication(): Application @getandroidapplication
 getAndroidApplication
 获取 Android 应用 Application 上下文
 ##### getAndroidApplication 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getAndroidApplication&sector=miniprogram>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- |
-| Vapor | x | x | x | x | x |
-| VDOM |  |  | 4.31 |  |  |
+运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.31; iOS: x; HarmonyOS: x
 
 
 
@@ -59,10 +53,7 @@ getAndroidApplication
 getHarmonyAbility
 获取 鸿蒙应用 Ability 实例
 ##### getHarmonyAbility 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getHarmonyAbility&sector=miniprogram>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- |
-| Vapor | x | x | x | x | x |
-| VDOM |  |  |  |  | 4.61 |
+运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: 4.61
 
 
 
@@ -77,10 +68,7 @@ getHarmonyAbility
 restart
 重启应用
 ##### restart 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=restart&sector=miniprogram>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- |
-| Vapor | x | 5.36 | 5.31 | 5.31 | x |
-| VDOM |  |  | x | x |  |
+运行环境: Vapor; Web: x; 微信小程序: 5.36; Android: 5.31; iOS: 5.31; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 5.36; Android: x; iOS: x; HarmonyOS: x
 
 ##### 参数 
 
@@ -367,5 +355,5 @@ restart，并非真正的应用整体重启，而是前端wgt应用重启。js�
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

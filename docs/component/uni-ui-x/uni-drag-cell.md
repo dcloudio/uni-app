@@ -2,10 +2,15 @@
 source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 ---
 
+::: sourceCode
 ## uni-drag-cell
 
-[issues](<https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-drag-cell>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-drag-cell/components/uni-drag-cell>)
+> issues: https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-drag-cell
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-drag-cell/components/uni-drag-cell
+
+:::
 
 可拖拽单元格组件
 
@@ -337,28 +342,25 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 
 
 ### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-drag-cell&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-drag-cell&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 5.07 | 5.07 | 5.31 | 5.21 | 5.11 | 5.07 |
-| VDOM |  |  |  | 5.08 | 5.07 | 5.07 |
+运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.07; HarmonyOS: 5.07
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| model-value | Array |   | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-drag-cell&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-drag-cell&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.07<br/>VDOM: Android: 5.08; iOS: 5.07; HarmonyOS: 5.07 | 可拖拽排序的数据源，支持 v-model 双向绑定，内部会在拖拽结束后更新顺序 |
-| column | number | 0 | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-drag-cell&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-drag-cell&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.07<br/>VDOM: Android: 5.08; iOS: 5.07; HarmonyOS: 5.07 | 网格列数。大于 0 时按网格排布，等于 0 时按一行流式排布 |
-| show-close | boolean | false | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-drag-cell&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-drag-cell&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.07<br/>VDOM: Android: 5.08; iOS: 5.07; HarmonyOS: 5.07 | 是否显示拖拽到底部删除栏，开启后可将 item 拖入底部删除 |
-| show-append | boolean | true | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-drag-cell&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-drag-cell&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.07<br/>VDOM: Android: 5.08; iOS: 5.07; HarmonyOS: 5.07 | 是否显示末尾的 append 插槽（非拖拽状态下） |
-| handle-mode | boolean | false | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-drag-cell&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-drag-cell&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.07<br/>VDOM: Android: 5.08; iOS: 5.07; HarmonyOS: 5.07 | 是否启用拖拽手柄模式，仅点击 handle 插槽才能触发拖拽 |
+| model-value | Array |   | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.07; HarmonyOS: 5.07 | 可拖拽排序的数据源，支持 v-model 双向绑定，内部会在拖拽结束后更新顺序 |
+| column | number | 0 | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.07; HarmonyOS: 5.07 | 网格列数。大于 0 时按网格排布，等于 0 时按一行流式排布 |
+| show-close | boolean | false | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.07; HarmonyOS: 5.07 | 是否显示拖拽到底部删除栏，开启后可将 item 拖入底部删除 |
+| show-append | boolean | true | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.07; HarmonyOS: 5.07 | 是否显示末尾的 append 插槽（非拖拽状态下） |
+| handle-mode | boolean | false | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.08; iOS: 5.07; HarmonyOS: 5.07 | 是否启用拖拽手柄模式，仅点击 handle 插槽才能触发拖拽 |
 | @update:modelValue | Event |   |   | v-model 绑定值变化事件，参数为最新数组，类型为数组 |
 | @change | Event |   |   | 排序完成后、删除完成后触发，参数为最新数组，类型为数组 |
 
+<!-- UTSCOMJSON.uni-drag-cell.fileFormates -->
 
 
 
-
-
+<!-- UTSCOMJSON.uni-drag-cell.component_type -->
 
 
 

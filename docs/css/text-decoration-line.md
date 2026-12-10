@@ -6,10 +6,7 @@ text-decoration-line 属性用于设置元素中文本的修饰线类型。
 
 
 ### uni-app x 兼容性 <Help />
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 5.21 | 5.11 | 5.0 |
-| VDOM |  | 3.9 | 4.11 | 4.61 |
+运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
 
 
 ### App平台拍平（flatten）兼容性 <Help /> @flatten_compatibility
@@ -35,10 +32,10 @@ text-decoration-line: none | [ underline || overline || line-through || blink ] 
 ### text-decoration-line 的属性值
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
-| underline | Web: 4.0<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 在文本的下方有一条修饰线。 |
-| line-through | Web: 4.0<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 有一条贯穿文本中间的修饰线。 |
-| overline | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 在文本的上方有一条修饰线。 |
-| none | Web: 4.0<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 表示没有文本修饰效果。 |
+| underline | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 在文本的下方有一条修饰线。 |
+| line-through | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 有一条贯穿文本中间的修饰线。 |
+| overline | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 在文本的上方有一条修饰线。 |
+| none | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 表示没有文本修饰效果。 |
 
 
 ### 默认值 @default-value 

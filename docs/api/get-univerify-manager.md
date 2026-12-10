@@ -1,15 +1,17 @@
+::: sourceCode
 ## uni.getUniVerifyManager() @getuniverifymanager
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.loginVerify.getUniVerifyManager>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-verify>)
+> issues: https://issues.dcloud.net.cn/?mid=api.loginVerify.getUniVerifyManager
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-verify
+
+:::
 
 获取一键登录管理对象
 
 ### getUniVerifyManager 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.42 | 4.42 | 5.0 |
-| VDOM |  |  |  | 4.61 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.42","4.42","5.0"],["VDOM","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.42","4.42","4.61"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ::: info
@@ -84,10 +86,7 @@ uni-id-pages插件，已经内置一键登录，从云端到客户端均已开�
 preLogin
 预登录
 ##### preLogin 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | x | 3.99 | 4.18 | 5.0 |
-| VDOM |  |  |  | 4.61 |
+运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -99,24 +98,24 @@ preLogin
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| success | (res: [UniVerifyManagerPreLoginSuccess](#univerifymanagerpreloginsuccess-values)) => void | 否 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 |
-| fail | (err: [UniVerifyManagerPreLoginFail](#univerifymanagerpreloginfail-values)) => void | 否 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 |
-| complete | (res: any) => void | 否 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 
+| success | (res: [UniVerifyManagerPreLoginSuccess](#univerifymanagerpreloginsuccess-values)) => void | 否 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 |
+| fail | (err: [UniVerifyManagerPreLoginFail](#univerifymanagerpreloginfail-values)) => void | 否 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 
 
 ###### UniVerifyManagerPreLoginSuccess 的属性值 @univerifymanagerpreloginsuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| number | string | 是 | Web: x; Android: 4.41; iOS: 4.41<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 手机号（脱敏） |
-| slogan | string | 是 | Web: x; Android: 4.41; iOS: 4.41<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 运营商slogan，如移动：中国移动提供认证服务，联通：认证服务由联通统一认证提供，电信：天翼账号提供认证服务 |
-| privacyName | string | 是 | Web: x; Android: 4.41; iOS: 4.41<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 运营商隐私协议名称，如移动：中国移动认证服务条款，联通：联通统一认证服务条款，电信：天翼账号服务与隐私协议 |
-| privacyUrl | string | 是 | Web: x; Android: 4.41; iOS: 4.41<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 运营商隐私协议url地址 |
+| number | string | 是 | 运行环境: Vapor; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61 | 手机号（脱敏） |
+| slogan | string | 是 | 运行环境: Vapor; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61 | 运营商slogan，如移动：中国移动提供认证服务，联通：认证服务由联通统一认证提供，电信：天翼账号提供认证服务 |
+| privacyName | string | 是 | 运行环境: Vapor; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 | 运营商隐私协议名称，如移动：中国移动认证服务条款，联通：联通统一认证服务条款，电信：天翼账号服务与隐私协议 |
+| privacyUrl | string | 是 | 运行环境: Vapor; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 | 运营商隐私协议url地址 |
 
 ###### UniVerifyManagerPreLoginFail 的属性值 @univerifymanagerpreloginfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -126,19 +125,19 @@ preLogin
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1000 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 当前应用appid尚未开通uni一键登录 |
-| 1001 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 应用所有者账号信息异常，请检查账号一键登录服务是否正常 |
-| 1002 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 应用所有者账号信息异常，请检查账号余额是否充足 |
-| 1004 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | uni一键登录应用不存在 |
-| 4001 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 参数异常 |
-| 30001 | Web: x; Android: 4.51; iOS: 4.51<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 取消登录 |
-| 30004 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 其他错误 |
-| 30005 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 预登录失败 |
-| 30006 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 一键登录失败 |
-| 30007 | Web: x; Android: 3.99; iOS: 4.51<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 预登录失效 |
-| 30008 | Web: x; Android: 3.99; iOS: 4.51<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 上一个请求正在进行中，请稍后重试 |
-| 40001 | Web: x; Android: 4.41; iOS: 4.41<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 自定义授权页面未同意隐私条款 |
-| 40002 | Web: x; Android: 4.41; iOS: 4.41<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 自定义授权页不合规，请参考文档修改 |
+| 1000 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 当前应用appid尚未开通uni一键登录 |
+| 1001 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 应用所有者账号信息异常，请检查账号一键登录服务是否正常 |
+| 1002 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 应用所有者账号信息异常，请检查账号余额是否充足 |
+| 1004 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | uni一键登录应用不存在 |
+| 4001 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 参数异常 |
+| 30001 | 运行环境: Vapor; Web: x; Android: 4.51; iOS: 4.51; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | 取消登录 |
+| 30004 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 其他错误 |
+| 30005 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 预登录失败 |
+| 30006 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 一键登录失败 |
+| 30007 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.51; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.51; HarmonyOS: 4.61 | 预登录失效 |
+| 30008 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.51; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.51; HarmonyOS: 4.61 | 上一个请求正在进行中，请稍后重试 |
+| 40001 | 运行环境: Vapor; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 | 自定义授权页面未同意隐私条款 |
+| 40002 | 运行环境: Vapor; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 | 自定义授权页不合规，请参考文档修改 |
 
 
 
@@ -146,10 +145,7 @@ preLogin
 login
 标准登录
 ##### login 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | x | 3.99 | 4.18 | 5.0 |
-| VDOM |  |  |  | 4.61 |
+运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -161,11 +157,11 @@ login
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| uniVerifyStyle | **UniVerifyManagerLoginStyle** | 否 | Web: x; Android: 4.51; iOS: 4.51<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 登录页样式 |
-| success | (res: [UniVerifyManagerLoginSuccess](#univerifymanagerloginsuccess-values)) => void | 否 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 |  |
-| fail | (err: [UniVerifyManagerLoginFail](#univerifymanagerloginfail-values)) => void | 否 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 |  |
-| complete | (res: any) => void | 否 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 |  |
-| ~~univerifyStyle~~ | **UniVerifyManagerLoginStyle** | 否 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 登录页样式  **已废弃，建议使用 uniVerifyStyle** |
+| uniVerifyStyle | **UniVerifyManagerLoginStyle** | 否 | 运行环境: Vapor; Web: x; Android: 4.51; iOS: 4.51; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | 登录页样式 |
+| success | (res: [UniVerifyManagerLoginSuccess](#univerifymanagerloginsuccess-values)) => void | 否 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 |  |
+| fail | (err: [UniVerifyManagerLoginFail](#univerifymanagerloginfail-values)) => void | 否 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 |  |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 |  |
+| ~~univerifyStyle~~ | **UniVerifyManagerLoginStyle** | 否 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 登录页样式  **已废弃，建议使用 uniVerifyStyle** |
 
 ##### uniVerifyStyle 的属性描述
 
@@ -173,7 +169,7 @@ login
 | :- | :- | :- |  :-: | :- |
 | fullScreen | boolean | 否 | Web: x | 是否全屏 |
 | logoPath | string | 否 | Web: x | logo路径 |
-| backgroundColor | string | 否 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 登录页背景色 |
+| backgroundColor | string | 否 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.71 | 登录页背景色 |
 | loginBtnText | string | 否 | Web: x | 登录按钮文字 |
 
 ##### univerifyStyle 的属性描述
@@ -182,21 +178,21 @@ login
 | :- | :- | :- |  :-: | :- |
 | fullScreen | boolean | 否 | Web: x | 是否全屏 |
 | logoPath | string | 否 | Web: x | logo路径 |
-| backgroundColor | string | 否 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 登录页背景色 |
+| backgroundColor | string | 否 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.71 | 登录页背景色 |
 | loginBtnText | string | 否 | Web: x | 登录按钮文字 | 
 
 ###### UniVerifyManagerLoginSuccess 的属性值 @univerifymanagerloginsuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| openId | string | 是 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 登录授权唯一标识 |
-| accessToken | string | 是 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | token |
+| openId | string | 是 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 登录授权唯一标识 |
+| accessToken | string | 是 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | token |
 
 ###### UniVerifyManagerLoginFail 的属性值 @univerifymanagerloginfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -206,19 +202,19 @@ login
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1000 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 当前应用appid尚未开通uni一键登录 |
-| 1001 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 应用所有者账号信息异常，请检查账号一键登录服务是否正常 |
-| 1002 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 应用所有者账号信息异常，请检查账号余额是否充足 |
-| 1004 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | uni一键登录应用不存在 |
-| 4001 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 参数异常 |
-| 30001 | Web: x; Android: 4.51; iOS: 4.51<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 取消登录 |
-| 30004 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 其他错误 |
-| 30005 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 预登录失败 |
-| 30006 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 一键登录失败 |
-| 30007 | Web: x; Android: 3.99; iOS: 4.51<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 预登录失效 |
-| 30008 | Web: x; Android: 3.99; iOS: 4.51<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 上一个请求正在进行中，请稍后重试 |
-| 40001 | Web: x; Android: 4.41; iOS: 4.41<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 自定义授权页面未同意隐私条款 |
-| 40002 | Web: x; Android: 4.41; iOS: 4.41<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 自定义授权页不合规，请参考文档修改 |
+| 1000 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 当前应用appid尚未开通uni一键登录 |
+| 1001 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 应用所有者账号信息异常，请检查账号一键登录服务是否正常 |
+| 1002 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 应用所有者账号信息异常，请检查账号余额是否充足 |
+| 1004 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | uni一键登录应用不存在 |
+| 4001 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 参数异常 |
+| 30001 | 运行环境: Vapor; Web: x; Android: 4.51; iOS: 4.51; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | 取消登录 |
+| 30004 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 其他错误 |
+| 30005 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 预登录失败 |
+| 30006 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 一键登录失败 |
+| 30007 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.51; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.51; HarmonyOS: 4.61 | 预登录失效 |
+| 30008 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.51; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.51; HarmonyOS: 4.61 | 上一个请求正在进行中，请稍后重试 |
+| 40001 | 运行环境: Vapor; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 | 自定义授权页面未同意隐私条款 |
+| 40002 | 运行环境: Vapor; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 | 自定义授权页不合规，请参考文档修改 |
 
 
 
@@ -226,10 +222,7 @@ login
 customLogin
 自定义授权页登录
 ##### customLogin 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | x | 4.41 | 4.41 | 5.0 |
-| VDOM |  |  |  | 4.71 |
+运行环境: Vapor; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.71
 
 ##### 参数 
 
@@ -241,27 +234,27 @@ customLogin
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| numberTextElement | [UniElement](/api/dom/unielement.md) | 是 | Android: 4.41; iOS: 4.41<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 号码栏，仅支持使用text组件 |
-| sloganTextElement | [UniElement](/api/dom/unielement.md) | 是 | Android: 4.41; iOS: 4.41<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 品牌露出，仅支持使用text组件 |
-| loginButtonElement | [UniElement](/api/dom/unielement.md) | 是 | Android: 4.41; iOS: 4.41<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 登录按钮，仅支持使用button组件 |
-| privacyCheckBoxElement | [UniElement](/api/dom/unielement.md) | 是 | Android: 4.41; iOS: 4.41<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 隐私确认，仅支持使用checkbox组件 |
-| privacyTextElement | [UniElement](/api/dom/unielement.md) | 是 | Android: 4.41; iOS: 4.41<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 隐私标题，仅支持使用text组件 |
-| success | (res: [UniVerifyManagerLoginSuccess](#univerifymanagerloginsuccess-values)) => void | 否 | Web: x; Android: 4.41; iOS: 4.41<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 |  |
-| fail | (err: [UniVerifyManagerLoginFail](#univerifymanagerloginfail-values)) => void | 否 | Web: x; Android: 4.41; iOS: 4.41<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 |  |
-| complete | (res: any) => void | 否 | Web: x; Android: 4.41; iOS: 4.41<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 |  | 
+| numberTextElement | [UniElement](/api/dom/unielement.md) | 是 | 运行环境: Vapor; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 | 号码栏，仅支持使用text组件 |
+| sloganTextElement | [UniElement](/api/dom/unielement.md) | 是 | 运行环境: Vapor; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 | 品牌露出，仅支持使用text组件 |
+| loginButtonElement | [UniElement](/api/dom/unielement.md) | 是 | 运行环境: Vapor; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 | 登录按钮，仅支持使用button组件 |
+| privacyCheckBoxElement | [UniElement](/api/dom/unielement.md) | 是 | 运行环境: Vapor; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 | 隐私确认，仅支持使用checkbox组件 |
+| privacyTextElement | [UniElement](/api/dom/unielement.md) | 是 | 运行环境: Vapor; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 | 隐私标题，仅支持使用text组件 |
+| success | (res: [UniVerifyManagerLoginSuccess](#univerifymanagerloginsuccess-values)) => void | 否 | 运行环境: Vapor; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 |  |
+| fail | (err: [UniVerifyManagerLoginFail](#univerifymanagerloginfail-values)) => void | 否 | 运行环境: Vapor; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 |  |
+| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 |  | 
 
 ###### UniVerifyManagerLoginSuccess 的属性值 @univerifymanagerloginsuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| openId | string | 是 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 登录授权唯一标识 |
-| accessToken | string | 是 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | token |
+| openId | string | 是 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 登录授权唯一标识 |
+| accessToken | string | 是 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | token |
 
 ###### UniVerifyManagerLoginFail 的属性值 @univerifymanagerloginfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -271,19 +264,19 @@ customLogin
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1000 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 当前应用appid尚未开通uni一键登录 |
-| 1001 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 应用所有者账号信息异常，请检查账号一键登录服务是否正常 |
-| 1002 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 应用所有者账号信息异常，请检查账号余额是否充足 |
-| 1004 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | uni一键登录应用不存在 |
-| 4001 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 参数异常 |
-| 30001 | Web: x; Android: 4.51; iOS: 4.51<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 取消登录 |
-| 30004 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 其他错误 |
-| 30005 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 预登录失败 |
-| 30006 | Web: x; Android: 3.99; iOS: 4.18<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 一键登录失败 |
-| 30007 | Web: x; Android: 3.99; iOS: 4.51<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 预登录失效 |
-| 30008 | Web: x; Android: 3.99; iOS: 4.51<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 上一个请求正在进行中，请稍后重试 |
-| 40001 | Web: x; Android: 4.41; iOS: 4.41<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 自定义授权页面未同意隐私条款 |
-| 40002 | Web: x; Android: 4.41; iOS: 4.41<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 自定义授权页不合规，请参考文档修改 |
+| 1000 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 当前应用appid尚未开通uni一键登录 |
+| 1001 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 应用所有者账号信息异常，请检查账号一键登录服务是否正常 |
+| 1002 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 应用所有者账号信息异常，请检查账号余额是否充足 |
+| 1004 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | uni一键登录应用不存在 |
+| 4001 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 参数异常 |
+| 30001 | 运行环境: Vapor; Web: x; Android: 4.51; iOS: 4.51; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | 取消登录 |
+| 30004 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 其他错误 |
+| 30005 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 预登录失败 |
+| 30006 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61 | 一键登录失败 |
+| 30007 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.51; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.51; HarmonyOS: 4.61 | 预登录失效 |
+| 30008 | 运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.51; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.51; HarmonyOS: 4.61 | 上一个请求正在进行中，请稍后重试 |
+| 40001 | 运行环境: Vapor; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 | 自定义授权页面未同意隐私条款 |
+| 40002 | 运行环境: Vapor; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.71 | 自定义授权页不合规，请参考文档修改 |
 
 
 
@@ -291,10 +284,7 @@ customLogin
 close
 关闭授权页(仅支持标准登录)
 ##### close 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | x | 3.99 | 4.18 | 5.0 |
-| VDOM |  |  |  | 4.61 |
+运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61
 
 
 
@@ -303,10 +293,7 @@ close
 isPreLoginValid
 预登录是否有效
 ##### isPreLoginValid 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | x | 3.99 | 4.18 | 5.0 |
-| VDOM |  |  |  | 4.61 |
+运行环境: Vapor; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.99; iOS: 4.18; HarmonyOS: 4.61
 
 
 
@@ -763,5 +750,5 @@ hello uni-app x里有完整的自定义登录的示例代码，该示例中：
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

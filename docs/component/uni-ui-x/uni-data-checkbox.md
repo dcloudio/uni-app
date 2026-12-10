@@ -2,10 +2,15 @@
 source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-data-checkbox-x
 ---
 
+::: sourceCode
 ## uni-data-checkbox
 
-[issues](<https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-data-checkbox>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-data-checkbox-x/components/uni-data-checkbox>)
+> issues: https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-data-checkbox
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-data-checkbox-x/components/uni-data-checkbox
+
+:::
 
 通过本地数据或 datacom 数据渲染单选、多选选项
 
@@ -359,10 +364,7 @@ function onChange(event : any) {
 
 
 ### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-data-checkbox&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-data-checkbox&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 5.33 | 5.33 | 5.33 | 5.33 | 5.33 | 5.33 |
-| VDOM |  |  |  |  |  |  |
+运行环境: Vapor; Web: 5.33; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: 5.33; iOS: 5.33; HarmonyOS: 5.33; 运行环境: VDOM; Web: 5.33; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: ; iOS: ; HarmonyOS: 
 
 
 ### 属性 
@@ -438,11 +440,11 @@ function onChange(event : any) {
 | add | 追加到已有数据 |
 | replace | 替换已有数据 |
 
+<!-- UTSCOMJSON.uni-data-checkbox.fileFormates -->
 
 
 
-
-
+<!-- UTSCOMJSON.uni-data-checkbox.component_type -->
 
 
 

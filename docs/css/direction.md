@@ -6,10 +6,7 @@ direction CSS 属性用于设置文本水平溢出的方向。
 
 
 ### uni-app x 兼容性 <Help />
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 5.25 | 5.25 | 5.25 |
-| VDOM |  | x | x | x |
+运行环境: Vapor; Web: 4.0; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x
 
 
 ### App平台拍平（flatten）兼容性 <Help /> @flatten_compatibility
@@ -32,8 +29,8 @@ direction: ltr | rtl;
 ### direction 的属性值
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
-| ltr | Web: 4.0<br/>Vapor: Android: 5.25; iOS: 5.25; HarmonyOS: 5.25<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 默认属性。可设置文本和其他元素的默认方向是从左到右。 |
-| rtl | Web: 4.0<br/>Vapor: Android: 5.25; iOS: 5.25; HarmonyOS: 5.25<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 可设置文本和其他元素的默认方向是从右到左。 |
+| ltr | 运行环境: Vapor; Web: 4.0; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 默认属性。可设置文本和其他元素的默认方向是从左到右。 |
+| rtl | 运行环境: Vapor; Web: 4.0; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 可设置文本和其他元素的默认方向是从右到左。 |
 
 
 ### 默认值 @default-value 

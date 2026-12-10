@@ -1,9 +1,14 @@
 <!-- ## sticky-section -->
 
+::: sourceCode
 ## sticky-section
 
-[issues](<https://issues.dcloud.net.cn/?mid=component.view-container.sticky.sticky-section>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-list-view/components/sticky-section>)
+> issues: https://issues.dcloud.net.cn/?mid=component.view-container.sticky.sticky-section
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-list-view/components/sticky-section
+
+:::
 
 > 组件类型：UniStickySectionElement 
 
@@ -11,22 +16,19 @@
 
 
 ### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/sticky-section.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=sticky-section&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.02 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 3.98 | 5.11 | 5.08 |
-| VDOM |  |  |  |  | 4.11 | 4.71 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/component/sticky-section.html","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=sticky-section&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","4.02","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","3.98","5.11","5.08"],["VDOM","4.02","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","3.98","4.11","4.71"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| push-pinned-header | boolean | true | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/sticky-section.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=sticky-section&pageIndex=1&pageSize=10&source=doc_top&type=all>): x<br/>Vapor: Android: 5.21; iOS: 5.21; HarmonyOS: 5.21<br/>VDOM: Android: 3.98; iOS: 4.11; HarmonyOS: x | sticky-section元素重叠时是否继续上推 |
-| preload | boolean | false | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/sticky-section.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=sticky-section&pageIndex=1&pageSize=10&source=doc_top&type=all>): x<br/>Vapor: Android: 5.21; iOS: 5.21; HarmonyOS: 5.21<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | sticky-section即使在视图外也预加载内容 |
-| padding | Array\<number> | \[0,0,0,0\] | Web: 4.02; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/sticky-section.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=sticky-section&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; HarmonyOS: x<br/>Vapor: Android: x; iOS: x<br/>VDOM: Android: 3.98; iOS: 4.11 | 长度为 4 的数组，按 top、right、bottom、left 顺序指定内边距  |
+| push-pinned-header | boolean | true | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.21; HarmonyOS: 5.21; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.98; iOS: 4.11; HarmonyOS: x | sticky-section元素重叠时是否继续上推 |
+| preload | boolean | false | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.21; HarmonyOS: 5.21; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | sticky-section即使在视图外也预加载内容 |
+| padding | Array\<number> | \[0,0,0,0\] | 运行环境: Vapor; Web: 4.02; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.02; 微信小程序: x; 支付宝小程序: x; Android: 3.98; iOS: 4.11; HarmonyOS: x | 长度为 4 的数组，按 top、right、bottom、left 顺序指定内边距  |
 
 
 
-
+<!-- UTSCOMJSON.sticky-section.component_type-->
 
 ### sticky-section使用场景
 

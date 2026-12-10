@@ -6,10 +6,7 @@ margin-bottom 属性设置与元素相关联的盒子模型的下外边距。可
 
 
 ### uni-app x 兼容性 <Help />
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 5.21 | 5.11 | 5.0 |
-| VDOM |  | 3.9 | 4.11 | 4.61 |
+运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
 
 
 ### App平台拍平（flatten）兼容性 <Help /> @flatten_compatibility
@@ -36,7 +33,7 @@ margin-bottom: <length> | <percentage> | auto;
 ### margin-bottom 的属性值
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
-| auto | Web: 4.0<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 由浏览器自己选择一个合适的值。参见 margin。 |
+| auto | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 由浏览器自己选择一个合适的值。参见 margin。 |
 
 
 ### 默认值 @default-value 

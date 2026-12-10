@@ -1,19 +1,20 @@
 <!-- ## uni.onNetworkStatusChange(callback) @onnetworkstatuschange -->
 
+::: sourceCode
 ## uni.onNetworkStatusChange(listener) @onnetworkstatuschange
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.network.networkStatusChange.onNetworkStatusChange>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-getNetworkType>)
+> issues: https://issues.dcloud.net.cn/?mid=api.network.networkStatusChange.onNetworkStatusChange
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-getNetworkType
+
+:::
 
 监听网络状态变化
 
 
 ### onNetworkStatusChange 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/network/wx.onNetworkStatusChange.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onNetworkStatusChange&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 4.81 | 4.81 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
-| VDOM UTS 插件 |  |  |  |  |  |  |
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.81; HarmonyOS: 
 
 
 ### 参数 
@@ -26,8 +27,8 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| isConnected | boolean | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.81; iOS: 4.81<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: 4.81; iOS: 4.81; HarmonyOS:  | 当前是否有网络连接<br/> |
-| networkType | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.81; iOS: 4.81<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: 4.81; iOS: 4.81; HarmonyOS:  | 网络类型(wifi、2g、3g、4g、5g、unknown、none)<br/> |
+| isConnected | boolean | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 4.81; iOS: 4.81; HarmonyOS:  | 当前是否有网络连接<br/> |
+| networkType | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 4.81; iOS: 4.81; HarmonyOS:  | 网络类型(wifi、2g、3g、4g、5g、unknown、none)<br/> |
 
 
 ### 返回值 
@@ -38,7 +39,7 @@
  
 
 
-
+<!-- UTSAPIJSON.onNetworkStatusChange.example -->
 
 
 
@@ -48,20 +49,21 @@
 
 <!-- ## uni.offNetworkStatusChange(callback) @offnetworkstatuschange -->
 
+::: sourceCode
 ## uni.offNetworkStatusChange(listener?) @offnetworkstatuschange
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.network.networkStatusChange.offNetworkStatusChange>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-getNetworkType>)
+> issues: https://issues.dcloud.net.cn/?mid=api.network.networkStatusChange.offNetworkStatusChange
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-getNetworkType
+
+:::
 
 取消监听网络状态变化
 
 
 ### offNetworkStatusChange 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/network/wx.offNetworkStatusChange.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offNetworkStatusChange&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 4.81 | 4.81 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
-| VDOM UTS 插件 |  |  |  |  |  |  |
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.81; HarmonyOS: 
 
 
 ### 参数 
@@ -74,13 +76,13 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| isConnected | boolean | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.81; iOS: 4.81<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: 4.81; iOS: 4.81; HarmonyOS:  | 当前是否有网络连接<br/> |
-| networkType | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.81; iOS: 4.81<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: 4.81; iOS: 4.81; HarmonyOS:  | 网络类型(wifi、2g、3g、4g、5g、unknown、none)<br/> | 
+| isConnected | boolean | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 4.81; iOS: 4.81; HarmonyOS:  | 当前是否有网络连接<br/> |
+| networkType | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 4.81; iOS: 4.81; HarmonyOS:  | 网络类型(wifi、2g、3g、4g、5g、unknown、none)<br/> | 
 
 
 
 
-
+<!-- UTSAPIJSON.offNetworkStatusChange.example -->
 
 
 
@@ -197,5 +199,5 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

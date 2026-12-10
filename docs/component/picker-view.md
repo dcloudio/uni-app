@@ -1,9 +1,14 @@
 <!-- ## picker-view -->
 
+::: sourceCode
 ## picker-view
 
-[issues](<https://issues.dcloud.net.cn/?mid=component.form-component.picker-view.picker-view>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-form/components/picker-view>)
+> issues: https://issues.dcloud.net.cn/?mid=component.form-component.picker-view.picker-view
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-form/components/picker-view
+
+:::
 
 > 组件类型：UniPickerViewElement 
 
@@ -11,26 +16,23 @@
 
 
 ### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/picker-view.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=picker-view&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 5.21 | 5.11 | 5.0 |
-| VDOM |  |  |  | 3.9 | 4.11 | 4.61 |
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
 
 
 ### 属性 
 | 名称 | 类型 | 兼容性 | 描述 |
 | :- | :- |  :-: | :- |
-| name | string | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/picker-view.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=picker-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 表单的控件名称，作为键值对的一部分与表单(form组件)一同提交 |
-| value | number\[\] | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/picker-view.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=picker-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 表单的控件值，作为键值对的一部分与表单(form组件)一同提交 |
-| indicator-style | string([string.CSSString](/uts/data-type.md#ide-string)) | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/picker-view.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=picker-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 指示器样式 |
-| indicator-class | string([string.ClassString](/uts/data-type.md#ide-string)) | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/picker-view.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=picker-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.36; iOS: 5.36; HarmonyOS: 5.36<br/>VDOM: Android: x; iOS: x; HarmonyOS: 4.61 | 指示器类 |
-| mask-style | string([string.CSSString](/uts/data-type.md#ide-string)) | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/picker-view.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=picker-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: x; iOS: x; HarmonyOS: 4.61 | 设置蒙层的样式 |
-| mask-top-style | string([string.CSSString](/uts/data-type.md#ide-string)) | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/picker-view.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=picker-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 遮罩顶部类 |
-| mask-bottom-style | string([string.CSSString](/uts/data-type.md#ide-string)) | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/picker-view.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=picker-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 遮罩底部类 |
-| mask-class | string([string.ClassString](/uts/data-type.md#ide-string)) | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/picker-view.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=picker-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: x; iOS: x; HarmonyOS: 4.61 | 遮罩类 |
-| @change | (event: [UniPickerViewChangeEvent](#unipickerviewchangeevent)) => void | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/picker-view.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=picker-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 当滚动选择，value 改变时触发 change 事件，event.detail = {value: value}；value为数组，表示 picker-view 内的 picker-view-column 当前选择的是第几项（下标从 0<br/>		开始） |
-| @pickstart | eventhandle | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/picker-view.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=picker-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: x; iOS: x; HarmonyOS: x | *(eventhandle)*<br/>当滚动选择开始时候触发事件 |
-| @pickend | eventhandle | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/picker-view.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=picker-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: x; iOS: x; HarmonyOS: x | *(eventhandle)*<br/>当滚动选择结束时候触发事件 |
+| name | string | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 表单的控件名称，作为键值对的一部分与表单(form组件)一同提交 |
+| value | number\[\] | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 表单的控件值，作为键值对的一部分与表单(form组件)一同提交 |
+| indicator-style | string([string.CSSString](/uts/data-type.md#ide-string)) | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 指示器样式 |
+| indicator-class | string([string.ClassString](/uts/data-type.md#ide-string)) | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: 4.61 | 指示器类 |
+| mask-style | string([string.CSSString](/uts/data-type.md#ide-string)) | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: 4.61 | 设置蒙层的样式 |
+| mask-top-style | string([string.CSSString](/uts/data-type.md#ide-string)) | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 遮罩顶部类 |
+| mask-bottom-style | string([string.CSSString](/uts/data-type.md#ide-string)) | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 遮罩底部类 |
+| mask-class | string([string.ClassString](/uts/data-type.md#ide-string)) | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: 4.61 | 遮罩类 |
+| @change | (event: [UniPickerViewChangeEvent](#unipickerviewchangeevent)) => void | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 当滚动选择，value 改变时触发 change 事件，event.detail = {value: value}；value为数组，表示 picker-view 内的 picker-view-column 当前选择的是第几项（下标从 0<br/>		开始） |
+| @pickstart | eventhandle | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x | *(eventhandle)*<br/>当滚动选择开始时候触发事件 |
+| @pickend | eventhandle | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x | *(eventhandle)*<br/>当滚动选择结束时候触发事件 |
 | @update:value | Event |   |   |
 
 
@@ -54,12 +56,12 @@ UniPickerViewChangeEvent -- Extends --> UniCustomEvent&ltUniPickerViewChangeEven
 
 
 
-
+<!-- UTSCOMJSON.picker-view.component_type-->
 
 ### 子组件 @children-tags
 | 子组件 | 兼容性 |
 | :- | :- |
-| [picker-view-column](picker-view-column.md) | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 |
+| [picker-view-column](picker-view-column.md) | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 |
 
 ### Tips
 
@@ -307,29 +309,31 @@ UniPickerViewChangeEvent -- Extends --> UniCustomEvent&ltUniPickerViewChangeEven
 
 <!-- ## picker-view-column -->
 
+::: sourceCode
 ## picker-view-column
 
-[issues](<https://issues.dcloud.net.cn/?mid=component.form-component.picker-view.picker-view-column>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-form/components/picker-view-column>)
+> issues: https://issues.dcloud.net.cn/?mid=component.form-component.picker-view.picker-view-column
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-form/components/picker-view-column
+
+:::
 
 仅可放置于 picker-view 中，其子节点未继承 picker-view 的选中框的高度，需要自己设置高度并居中
 
 
 ### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/picker-view-column.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=picker-view-column&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 3.9 | 4.11 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
 
 
 ### 属性 
 | 名称 | 类型 | 兼容性 |
 | :- | :- |  :-: |
-| value | number | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/picker-view-column.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=picker-view-column&pageIndex=1&pageSize=10&source=doc_top&type=all>): x<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS:  |
+| value | number | 运行环境: Vapor; 微信小程序: x; 支付宝小程序: x; HarmonyOS: 5.0; 运行环境: VDOM; 微信小程序: x; 支付宝小程序: x; HarmonyOS:  |
 
 
 
-
+<!-- UTSCOMJSON.picker-view-column.component_type-->
 
 
 

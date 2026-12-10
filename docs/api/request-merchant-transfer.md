@@ -1,9 +1,14 @@
 <!-- ## uni.requestMerchantTransfer(options) @requestmerchanttransfer -->
 
+::: sourceCode
 ## uni.requestMerchantTransfer(options) @requestmerchanttransfer
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.payment.requestMerchantTransfer>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-requestMerchantTransfer>)
+> issues: https://issues.dcloud.net.cn/?mid=api.payment.requestMerchantTransfer
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-requestMerchantTransfer
+
+:::
 
 商家转账用户确认模式下，拉起页面请求用户确认收款
 
@@ -20,9 +25,7 @@ uni.requestMerchantTransfer 是​商家转账到用户零钱的API，适用于�
 :::
 
 ### requestMerchantTransfer 兼容性 <Help /> 
-| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/payment/wx.requestMerchantTransfer.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=requestMerchantTransfer&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 4.61 | 4.61 | 5.22 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/payment/wx.requestMerchantTransfer.html","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=requestMerchantTransfer&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","4.61","4.61","5.22"]],"rowMetadata":[{"group":0,"environment":"page"}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
@@ -35,21 +38,21 @@ uni.requestMerchantTransfer 是​商家转账到用户零钱的API，适用于�
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| mchId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.61; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.61; iOS: 4.61; HarmonyOS: 5.22 | 商户号 |
-| package | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.61; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.61; iOS: 4.61; HarmonyOS: 5.22 | 商家转账付款单跳转收款页 pkg 信息,商家转账付款单受理成功时返回给商户 |
-| appId | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.61; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.61; iOS: 4.61; HarmonyOS: 5.22 | 商户 appId（微信平台appid），普通模式下必填，服务商模式下，appId 和 subAppId 二选一填写 |
-| openId | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.61; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.61; iOS: 4.61; HarmonyOS: x | 收款用户 openId， 对应传入的商户 appId 下，某用户的 openId |
-| subAppId | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.61; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.61; iOS: 4.61; HarmonyOS: x | 子商户 appId（微信平台子appid)，服务商模式下，appId 和 subAppId 二选一填写 |
-| subMchId | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.61; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.61; iOS: 4.61; HarmonyOS: x | 子商户号，服务商模式下必填 |
-| success | (res: [RequestMerchantTransferGeneralCallbackResult](#requestmerchanttransfergeneralcallbackresult-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.61; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.61; iOS: 4.61; HarmonyOS: 5.22 | 接口调用成功的回调函数 |
-| fail | (res: [RequestMerchantTransferGeneralCallbackResult](#requestmerchanttransfergeneralcallbackresult-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.61; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.61; iOS: 4.61; HarmonyOS: 5.22 | 接口调用失败的回调函数 |
-| complete | (res: [RequestMerchantTransferGeneralCallbackResult](#requestmerchanttransfergeneralcallbackresult-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.61; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.61; iOS: 4.61; HarmonyOS: 5.22 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
+| mchId | string | 是 | Web: x; 微信小程序: 4.61; 支付宝小程序: x; Android: 4.61; iOS: 4.61; HarmonyOS: 5.22 | 商户号 |
+| package | string | 是 | Web: x; 微信小程序: 4.61; 支付宝小程序: x; Android: 4.61; iOS: 4.61; HarmonyOS: 5.22 | 商家转账付款单跳转收款页 pkg 信息,商家转账付款单受理成功时返回给商户 |
+| appId | string | 否 | Web: x; 微信小程序: 4.61; 支付宝小程序: x; Android: 4.61; iOS: 4.61; HarmonyOS: 5.22 | 商户 appId（微信平台appid），普通模式下必填，服务商模式下，appId 和 subAppId 二选一填写 |
+| openId | string | 否 | Web: x; 微信小程序: 4.61; 支付宝小程序: x; Android: 4.61; iOS: 4.61; HarmonyOS: x | 收款用户 openId， 对应传入的商户 appId 下，某用户的 openId |
+| subAppId | string | 否 | Web: x; 微信小程序: 4.61; 支付宝小程序: x; Android: 4.61; iOS: 4.61; HarmonyOS: x | 子商户 appId（微信平台子appid)，服务商模式下，appId 和 subAppId 二选一填写 |
+| subMchId | string | 否 | Web: x; 微信小程序: 4.61; 支付宝小程序: x; Android: 4.61; iOS: 4.61; HarmonyOS: x | 子商户号，服务商模式下必填 |
+| success | (res: [RequestMerchantTransferGeneralCallbackResult](#requestmerchanttransfergeneralcallbackresult-values)) => void | 否 | Web: x; 微信小程序: 4.61; 支付宝小程序: x; Android: 4.61; iOS: 4.61; HarmonyOS: 5.22 | 接口调用成功的回调函数 |
+| fail | (res: [RequestMerchantTransferGeneralCallbackResult](#requestmerchanttransfergeneralcallbackresult-values)) => void | 否 | Web: x; 微信小程序: 4.61; 支付宝小程序: x; Android: 4.61; iOS: 4.61; HarmonyOS: 5.22 | 接口调用失败的回调函数 |
+| complete | (res: [RequestMerchantTransferGeneralCallbackResult](#requestmerchanttransfergeneralcallbackresult-values)) => void | 否 | Web: x; 微信小程序: 4.61; 支付宝小程序: x; Android: 4.61; iOS: 4.61; HarmonyOS: 5.22 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
 
 #### RequestMerchantTransferGeneralCallbackResult 的属性值 @requestmerchanttransfergeneralcallbackresult-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.61; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.61; iOS: 4.61; HarmonyOS: 5.22 |
+| errMsg | string | 是 | Web: x; 微信小程序: 4.61; 支付宝小程序: x; Android: 4.61; iOS: 4.61; HarmonyOS: 5.22 |
 
 
 
@@ -326,5 +329,5 @@ uni.requestMerchantTransfer 是​商家转账到用户零钱的API，适用于�
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

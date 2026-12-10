@@ -1,9 +1,14 @@
 <!-- ## uni.connectEventSource(options) @connecteventsource -->
 
+::: sourceCode
 ## uni.connectEventSource(options) @connecteventsource
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.network.connectEventSource>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-sse>)
+> issues: https://issues.dcloud.net.cn/?mid=api.network.connectEventSource
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-sse
+
+:::
 
 连接 SSE
 
@@ -16,10 +21,7 @@ SSE，全称是Server-sent Events，一种服务器基于http向客户端推送�
 所以LLM流式接收数据的场景，应该使用uni.request的Chunk，而不是使用本API（uni.connectEventSource）。[详见](request.md)
 
 ### connectEventSource 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| uni-app x | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.51 | 4.63 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
-| VDOM UTS 插件 |  |  |  |  |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["uni-app x","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.51","4.63","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"],["VDOM UTS 插件","","","4.63",""]],"rowMetadata":[{"group":0,"environment":"page","sharedColumns":[3]},{"group":0,"environment":"vdomPlugin","sharedColumns":[3]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 Web端暂未兼容uni.connectEventSource API，请使用标准的Web API。
@@ -37,8 +39,8 @@ Web端暂未兼容uni.connectEventSource API，请使用标准的Web API。
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| url | string | 是 | uni-app x: Web: x; Android: 4.51; iOS: 4.63; HarmonyOS: x<br/>VDOM UTS 插件: Web: ; Android: ; iOS: 4.63; HarmonyOS:  | 服务器地址 |
-| header | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 否 | uni-app x: Web: x; Android: 4.61; iOS: 4.63; HarmonyOS: x<br/>VDOM UTS 插件: Web: ; Android: ; iOS: 4.63; HarmonyOS:  | 请求头 | 
+| url | string | 是 | 运行环境: uni-app x; Web: x; Android: 4.51; iOS: 4.63; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: ; iOS: 4.63; HarmonyOS:  | 服务器地址 |
+| header | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 否 | 运行环境: uni-app x; Web: x; Android: 4.61; iOS: 4.63; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: ; iOS: 4.63; HarmonyOS:  | 请求头 | 
 
 
 ### 返回值 
@@ -53,10 +55,7 @@ Web端暂未兼容uni.connectEventSource API，请使用标准的Web API。
 onMessage
 message 事件，会在通过事件源收到数据时触发。
 ##### onMessage 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| uni-app x | x | 4.51 | 4.63 | x |
-| VDOM UTS 插件 |  |  |  |  |
+运行环境: uni-app x; Web: x; Android: 4.51; iOS: 4.63; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: ; iOS: 4.63; HarmonyOS: 
 
 ##### 参数 
 
@@ -68,9 +67,9 @@ message 事件，会在通过事件源收到数据时触发。
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| type | string | 否 | null | uni-app x: Web: x; Android: 4.51; iOS: 4.63; HarmonyOS: x<br/>VDOM UTS 插件: Web: ; Android: ; iOS: 4.63; HarmonyOS:  | 事件类型。 |
-| data | any | 否 | null | uni-app x: Web: x; Android: 4.51; iOS: 4.63; HarmonyOS: x<br/>VDOM UTS 插件: Web: ; Android: ; iOS: 4.63; HarmonyOS:  | 消息发射器发出的数据。 |
-| lastEventId | string | 否 | null | uni-app x: Web: x; Android: 4.51; iOS: 4.63; HarmonyOS: x<br/>VDOM UTS 插件: Web: ; Android: ; iOS: 4.63; HarmonyOS:  | 一个字符串，表示事件的唯一 ID。 |
+| type | string | 否 | null | 运行环境: uni-app x; Web: x; Android: 4.51; iOS: 4.63; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: ; iOS: 4.63; HarmonyOS:  | 事件类型。 |
+| data | any | 否 | null | 运行环境: uni-app x; Web: x; Android: 4.51; iOS: 4.63; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: ; iOS: 4.63; HarmonyOS:  | 消息发射器发出的数据。 |
+| lastEventId | string | 否 | null | 运行环境: uni-app x; Web: x; Android: 4.51; iOS: 4.63; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: ; iOS: 4.63; HarmonyOS:  | 一个字符串，表示事件的唯一 ID。 |
 
 
 
@@ -78,10 +77,7 @@ message 事件，会在通过事件源收到数据时触发。
 onError
 onerror 是当发生错误且这个错误事件（error）被 UniEventSource 触发时调用的一个事件处理函数。
 ##### onError 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| uni-app x | x | 4.51 | 4.63 | x |
-| VDOM UTS 插件 |  |  |  |  |
+运行环境: uni-app x; Web: x; Android: 4.51; iOS: 4.63; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: ; iOS: 4.63; HarmonyOS: 
 
 ##### 参数 
 
@@ -95,10 +91,7 @@ onerror 是当发生错误且这个错误事件（error）被 UniEventSource 触
 onOpen
 一个事件处理器，它在收到 open 事件时被调用，在那时，连接刚被打开。
 ##### onOpen 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| uni-app x | x | 4.51 | 4.63 | x |
-| VDOM UTS 插件 |  |  |  |  |
+运行环境: uni-app x; Web: x; Android: 4.51; iOS: 4.63; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: ; iOS: 4.63; HarmonyOS: 
 
 ##### 参数 
 
@@ -110,9 +103,9 @@ onOpen
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| type | string | 否 | null | uni-app x: Web: x; Android: 4.51; iOS: 4.63; HarmonyOS: x<br/>VDOM UTS 插件: Web: ; Android: ; iOS: 4.63; HarmonyOS:  | 事件类型。 |
-| data | any | 否 | null | uni-app x: Web: x; Android: 4.51; iOS: 4.63; HarmonyOS: x<br/>VDOM UTS 插件: Web: ; Android: ; iOS: 4.63; HarmonyOS:  | 消息发射器发出的数据。 |
-| lastEventId | string | 否 | null | uni-app x: Web: x; Android: 4.51; iOS: 4.63; HarmonyOS: x<br/>VDOM UTS 插件: Web: ; Android: ; iOS: 4.63; HarmonyOS:  | 一个字符串，表示事件的唯一 ID。 |
+| type | string | 否 | null | 运行环境: uni-app x; Web: x; Android: 4.51; iOS: 4.63; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: ; iOS: 4.63; HarmonyOS:  | 事件类型。 |
+| data | any | 否 | null | 运行环境: uni-app x; Web: x; Android: 4.51; iOS: 4.63; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: ; iOS: 4.63; HarmonyOS:  | 消息发射器发出的数据。 |
+| lastEventId | string | 否 | null | 运行环境: uni-app x; Web: x; Android: 4.51; iOS: 4.63; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: ; iOS: 4.63; HarmonyOS:  | 一个字符串，表示事件的唯一 ID。 |
 
 
 
@@ -120,10 +113,7 @@ onOpen
 close
 关闭当前的连接
 ##### close 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| uni-app x | x | 4.51 | 4.63 | x |
-| VDOM UTS 插件 |  |  |  |  |
+运行环境: uni-app x; Web: x; Android: 4.51; iOS: 4.63; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: ; iOS: 4.63; HarmonyOS: 
 
 
 
@@ -359,5 +349,5 @@ close
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

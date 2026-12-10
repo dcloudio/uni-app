@@ -1,14 +1,17 @@
+::: sourceCode
 ## uni.convert2AbsFullPath(inputPath) @convert2absfullpath
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.file.convert2AbsFullPath>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-convert2AbsFullPath>)
+> issues: https://issues.dcloud.net.cn/?mid=api.file.convert2AbsFullPath
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-convert2AbsFullPath
+
+:::
 
 将文件的项目相对地址转换为 运行期对应的绝对地址
 
 ### convert2AbsFullPath 兼容性 <Help /> 
-| Android | iOS | HarmonyOS |
-| --- | --- | --- |
-| 5.32 | 5.32 | 5.32 |
+Android: 5.32; iOS: 5.32; HarmonyOS: 5.32
 
 
 ### 参数 
@@ -28,7 +31,7 @@
  
 
 
-
+<!-- UTSAPIJSON.convert2AbsFullPath.example -->
 
 以下为转换结果示例，实际路径因平台、系统版本不同而有所差异
 
@@ -53,5 +56,5 @@ uni.convert2AbsFullPath('/static/logo.png')
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

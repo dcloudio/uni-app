@@ -3,10 +3,7 @@
 滚动组件的上下文对象，用于控制滚动位置、滚动行为、下拉刷新和下拉二级面板。
 
 ### ScrollViewContext 兼容性 <Help /> 
- | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | x | √ | x | 5.36 | 5.36 | 5.36 |
-| VDOM |  |  |  | x | x | x |
+ 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x
 
 ### 适用组件
 
@@ -39,12 +36,12 @@ onReady(() => {
 ### ScrollViewContext 的属性值 @scrollviewcontext-values
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| bounces | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; HarmonyOS: x<br/>Vapor: iOS: 5.36<br/>VDOM: iOS: x | 设置滚动边界弹性 (仅在 iOS 下生效) |
-| showScrollbar | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.36; iOS: 5.36; HarmonyOS: 5.36<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 是否显示滚动条。 |
-| scrollEnabled | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.36; iOS: 5.36; HarmonyOS: 5.36<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 是否允许手势滚动；关闭后仍可调用滚动方法。 |
-| pagingEnabled | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.36; iOS: 5.36; HarmonyOS: 5.36<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 是否按页停靠。 |
-| fastDeceleration | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x; HarmonyOS: x | 设置滚动减速速率。仅微信小程序 iOS 下生效。 |
-| decelerationDisabled | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x; HarmonyOS: x | 取消滚动惯性。仅微信小程序 iOS 下生效。 |
+| bounces | boolean | 是 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: 5.36; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 设置滚动边界弹性 (仅在 iOS 下生效) |
+| showScrollbar | boolean | 是 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 是否显示滚动条。 |
+| scrollEnabled | boolean | 是 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 是否允许手势滚动；关闭后仍可调用滚动方法。 |
+| pagingEnabled | boolean | 是 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 是否按页停靠。 |
+| fastDeceleration | boolean | 是 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 设置滚动减速速率。仅微信小程序 iOS 下生效。 |
+| decelerationDisabled | boolean | 是 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 取消滚动惯性。仅微信小程序 iOS 下生效。 |
 
 
 
@@ -56,27 +53,24 @@ scrollTo
 滚动到指定位置，越界时钳制到可滚动范围。
 
 ##### scrollTo 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=scrollTo&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=scrollTo&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | x | √ | x | 5.36 | 5.36 | 5.36 |
-| VDOM |  |  |  | x | x | x |
+运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **ScrollViewScrollToOptions** | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=scrollTo&sector=miniprogram>): √; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=scrollTo&pageIndex=1&pageSize=10&source=doc_top&type=all>): x<br/>Vapor: Android: 5.36; iOS: 5.36; HarmonyOS: 5.36<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | scrollTo 的目标坐标和动画配置。未指定的坐标保持当前位置。 |
+| options | **ScrollViewScrollToOptions** | 是 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | scrollTo 的目标坐标和动画配置。未指定的坐标保持当前位置。 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| top | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.36; iOS: 5.36; HarmonyOS: 5.36<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 垂直滚动位置，单位 px。 |
-| left | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.36; iOS: 5.36; HarmonyOS: 5.36<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 水平滚动位置，单位 px。 |
-| animated | boolean | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.36; iOS: 5.36; HarmonyOS: 5.36<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 未指定且未传 duration、velocity 时，使用组件的 scroll-with-animation 配置。 |
-| duration | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.36; iOS: 5.36; HarmonyOS: 5.36<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 动画时长，单位 ms；显式启用动画时默认 300，小于或等于 0 时立即定位。<br/>微信小程序：WebView 仅 iOS，Skyline 需基础库 3.14.3+。 |
-| velocity | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.36; iOS: 5.36; HarmonyOS: 5.36<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 动画初始速度，单位 px/s；负值按 0 处理。<br/>微信小程序：WebView 仅 iOS，Skyline 需基础库 3.14.3+。 | 
+| top | number | 否 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 垂直滚动位置，单位 px。 |
+| left | number | 否 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 水平滚动位置，单位 px。 |
+| animated | boolean | 否 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 未指定且未传 duration、velocity 时，使用组件的 scroll-with-animation 配置。 |
+| duration | number | 否 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画时长，单位 ms；显式启用动画时默认 300，小于或等于 0 时立即定位。<br/>微信小程序：WebView 仅 iOS，Skyline 需基础库 3.14.3+。 |
+| velocity | number | 否 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画初始速度，单位 px/s；负值按 0 处理。<br/>微信小程序：WebView 仅 iOS，Skyline 需基础库 3.14.3+。 | 
 
 
 
@@ -93,36 +87,33 @@ scrollIntoView
 微信小程序 options 仅支持 Skyline（基础库 3.1.0+）。
 
 ##### scrollIntoView 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=scrollIntoView&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=scrollIntoView&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | x | √ | x | 5.36 | 5.36 | 5.36 |
-| VDOM |  |  |  | x | x | x |
+运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| selector | string | 是 | Web: x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=scrollIntoView&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 元素选择器 |
-| options | **ScrollViewScrollIntoViewOptions** | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=scrollIntoView&sector=miniprogram>): √; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=scrollIntoView&pageIndex=1&pageSize=10&source=doc_top&type=all>): x<br/>Vapor: Android: 5.36; iOS: 5.36; HarmonyOS: 5.36<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 滚动至容器内目标节点时的配置。 微信小程序仅支持 Skyline（基础库 3.1.0+）。 |
+| selector | string | 是 | Web: x; 支付宝小程序: x | 元素选择器 |
+| options | **ScrollViewScrollIntoViewOptions** | 否 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 滚动至容器内目标节点时的配置。 微信小程序仅支持 Skyline（基础库 3.1.0+）。 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| alignment | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.36; iOS: 5.36; HarmonyOS: 5.36<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 目标与容器视口的对齐方式；默认从起始位置对齐。<br/>微信小程序仅支持 Skyline（基础库 3.1.0+）。 |
-| offset | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.36; iOS: 5.36; HarmonyOS: 5.36<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 对齐位置的偏移量，单位 px，默认 0。<br/>微信小程序仅支持 Skyline（基础库 3.1.0+）。 |
-| animated | boolean | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.36; iOS: 5.36; HarmonyOS: 5.36<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 是否启用滚动动画，默认 true。<br/>微信小程序仅支持 Skyline（基础库 3.1.0+）。 |
-| withinExtent | boolean | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x; HarmonyOS: x | 是否仅跳转到 cacheExtent 范围内的目标节点，默认 false。<br/>仅微信小程序 Skyline 支持（基础库 3.1.0+）。 | 
+| alignment | string | 否 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 目标与容器视口的对齐方式；默认从起始位置对齐。<br/>微信小程序仅支持 Skyline（基础库 3.1.0+）。 |
+| offset | number | 否 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 对齐位置的偏移量，单位 px，默认 0。<br/>微信小程序仅支持 Skyline（基础库 3.1.0+）。 |
+| animated | boolean | 否 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 是否启用滚动动画，默认 true。<br/>微信小程序仅支持 Skyline（基础库 3.1.0+）。 |
+| withinExtent | boolean | 否 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 是否仅跳转到 cacheExtent 范围内的目标节点，默认 false。<br/>仅微信小程序 Skyline 支持（基础库 3.1.0+）。 | 
 
 ##### alignment 的属性描述
 
 | 合法值 | 兼容性 |
 | :- |  :-: |
-| "start" | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |
-| "center" | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |
-| "end" | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |
-| "nearest" | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |
+| "start" | Web: x; 支付宝小程序: x |
+| "center" | Web: x; 支付宝小程序: x |
+| "end" | Web: x; 支付宝小程序: x |
+| "nearest" | Web: x; 支付宝小程序: x |
 
 
 
@@ -138,34 +129,31 @@ triggerRefresh
 触发下拉刷新。
 
 ##### triggerRefresh 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=triggerRefresh&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=triggerRefresh&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | x | √ | x | 5.36 | 5.36 | 5.36 |
-| VDOM |  |  |  | x | x | x |
+运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **ScrollViewRefreshOptions** | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=triggerRefresh&sector=miniprogram>): √; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=triggerRefresh&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: x; iOS: x; HarmonyOS: x | 动画配置。 |
+| options | **ScrollViewRefreshOptions** | 否 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画配置。 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| duration | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x; HarmonyOS: x | 动画时长，单位 ms；刷新默认 300，二级面板默认 500。 |
-| easingFunction | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x; HarmonyOS: x | 动画曲线，默认 ease。 |
+| duration | number | 否 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画时长，单位 ms；刷新默认 300，二级面板默认 500。 |
+| easingFunction | string | 否 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画曲线，默认 ease。 |
 
 ##### easingFunction 的属性描述
 
 | 合法值 | 兼容性 |
 | :- |  :-: |
-| "linear" | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |
-| "ease" | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |
-| "ease-in" | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |
-| "ease-out" | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |
-| "ease-in-out" | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 
+| "linear" | Web: x; 支付宝小程序: x |
+| "ease" | Web: x; 支付宝小程序: x |
+| "ease-in" | Web: x; 支付宝小程序: x |
+| "ease-out" | Web: x; 支付宝小程序: x |
+| "ease-in-out" | Web: x; 支付宝小程序: x | 
 
 
 
@@ -181,10 +169,7 @@ closeRefresh
 关闭下拉刷新。
 
 ##### closeRefresh 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=closeRefresh&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=closeRefresh&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | x | √ | x | 5.36 | 5.36 | 5.36 |
-| VDOM |  |  |  | x | x | x |
+运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x
 
 
 
@@ -202,33 +187,31 @@ triggerTwoLevel
 打开下拉二级面板。
 
 ##### triggerTwoLevel 兼容性 <Help /> 
-| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=triggerTwoLevel&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=triggerTwoLevel&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- |
-| x | √ | x | x | x | x |
+Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **ScrollViewRefreshOptions** | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=triggerTwoLevel&sector=miniprogram>): √; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=triggerTwoLevel&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: x; iOS: x; HarmonyOS: x | 动画配置。 |
+| options | **ScrollViewRefreshOptions** | 否 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画配置。 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| duration | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x; HarmonyOS: x | 动画时长，单位 ms；刷新默认 300，二级面板默认 500。 |
-| easingFunction | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x; HarmonyOS: x | 动画曲线，默认 ease。 |
+| duration | number | 否 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画时长，单位 ms；刷新默认 300，二级面板默认 500。 |
+| easingFunction | string | 否 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画曲线，默认 ease。 |
 
 ##### easingFunction 的属性描述
 
 | 合法值 | 兼容性 |
 | :- |  :-: |
-| "linear" | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |
-| "ease" | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |
-| "ease-in" | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |
-| "ease-out" | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |
-| "ease-in-out" | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 
+| "linear" | Web: x; 支付宝小程序: x |
+| "ease" | Web: x; 支付宝小程序: x |
+| "ease-in" | Web: x; 支付宝小程序: x |
+| "ease-out" | Web: x; 支付宝小程序: x |
+| "ease-in-out" | Web: x; 支付宝小程序: x | 
 
 
 
@@ -244,33 +227,31 @@ closeTwoLevel
 关闭下拉二级面板。
 
 ##### closeTwoLevel 兼容性 <Help /> 
-| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=closeTwoLevel&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=closeTwoLevel&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- |
-| x | √ | x | x | x | x |
+Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **ScrollViewRefreshOptions** | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=closeTwoLevel&sector=miniprogram>): √; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=closeTwoLevel&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: x; iOS: x; HarmonyOS: x | 动画配置。 |
+| options | **ScrollViewRefreshOptions** | 否 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画配置。 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| duration | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x; HarmonyOS: x | 动画时长，单位 ms；刷新默认 300，二级面板默认 500。 |
-| easingFunction | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x; HarmonyOS: x | 动画曲线，默认 ease。 |
+| duration | number | 否 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画时长，单位 ms；刷新默认 300，二级面板默认 500。 |
+| easingFunction | string | 否 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画曲线，默认 ease。 |
 
 ##### easingFunction 的属性描述
 
 | 合法值 | 兼容性 |
 | :- |  :-: |
-| "linear" | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |
-| "ease" | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |
-| "ease-in" | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |
-| "ease-out" | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |
-| "ease-in-out" | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 
+| "linear" | Web: x; 支付宝小程序: x |
+| "ease" | Web: x; 支付宝小程序: x |
+| "ease-in" | Web: x; 支付宝小程序: x |
+| "ease-out" | Web: x; 支付宝小程序: x |
+| "ease-in-out" | Web: x; 支付宝小程序: x | 
 
 
 

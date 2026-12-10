@@ -22,10 +22,10 @@ uniCloud是基于serverless的云开发服务，它大幅降低开发者的开�
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
 | config | **UniCloudInitOptions** | 是 |   |  |
-| mixinDatacom | any | 是 | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Web: x; Android: x; iOS: x; HarmonyOS: x<br/>VDOM: Web: 4.0; Android: 阿里云 3.9，腾讯云 3.91，支付宝云 3.98; iOS: 4.11; HarmonyOS: 4.61 | datacom组件的mixin，包含unicloud-db组件的所有属性 |
-| datacomProps | **DatacomPropsType** | 是 | Web: 5.36; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.36; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.36<br/>Vapor: Android: 5.32; iOS: 5.32; HarmonyOS: 5.32<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | datacom 属性定义，供页面/组件 defineProps 展开使用 |
-| SSEChannel | [SSEChannel](#ssechannel-values) | 是 | Web: 4.71; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.71; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.71; iOS: 4.71; HarmonyOS: 4.71 | 服务端通知通道 |
-| useDatacom | (props: [DatacomProps](#datacomprops-values)) => [Datacom](#datacom-values) | 是 | Web: 5.36; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.36; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.36<br/>Vapor: Android: 5.32; iOS: 5.32; HarmonyOS: 5.32<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | datacom 组合式逻辑，替换原 mixinDatacom | 
+| mixinDatacom | any | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 阿里云 3.9，腾讯云 3.91，支付宝云 3.98; iOS: 4.11; HarmonyOS: 4.61 | datacom组件的mixin，包含unicloud-db组件的所有属性 |
+| datacomProps | **DatacomPropsType** | 是 | 运行环境: Vapor; Web: 5.36; 微信小程序: 5.36; 支付宝小程序: 5.36; Android: 5.32; iOS: 5.32; HarmonyOS: 5.32; 运行环境: VDOM; Web: 5.36; 微信小程序: 5.36; 支付宝小程序: 5.36; Android: x; iOS: x; HarmonyOS: x | datacom 属性定义，供页面/组件 defineProps 展开使用 |
+| SSEChannel | [SSEChannel](#ssechannel-values) | 是 | Web: 4.71; 微信小程序: 4.71; 支付宝小程序: 5.31; Android: 4.71; iOS: 4.71; HarmonyOS: 4.71 | 服务端通知通道 |
+| useDatacom | (props: [DatacomProps](#datacomprops-values)) => [Datacom](#datacom-values) | 是 | 运行环境: Vapor; Web: 5.36; 微信小程序: 5.36; 支付宝小程序: 5.36; Android: 5.32; iOS: 5.32; HarmonyOS: 5.32; 运行环境: VDOM; Web: 5.36; 微信小程序: 5.36; 支付宝小程序: 5.36; Android: x; iOS: x; HarmonyOS: x | datacom 组合式逻辑，替换原 mixinDatacom | 
 
 #### config 的属性描述
 

@@ -6,10 +6,7 @@ text-shadow 为文字添加阴影。可以为文字与 decoration 添加多个�
 
 
 ### uni-app x 兼容性 <Help />
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 5.21 | 5.11 | 5.0 |
-| VDOM |  | 4.61 | 4.61 | 4.61 |
+运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 4.61; iOS: 4.61; HarmonyOS: 4.61
 
 
 ### App平台拍平（flatten）兼容性 <Help /> @flatten_compatibility
@@ -38,7 +35,7 @@ text-shadow: none | [ <color>? && <length>{2,3} ]#;
 ### text-shadow 的属性值
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
-| none | Web: 4.0<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.61; iOS: 4.61; HarmonyOS: 4.61 | No shadow. |
+| none | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 4.61; iOS: 4.61; HarmonyOS: 4.61 | No shadow. |
 
 
 ### 默认值 @default-value 

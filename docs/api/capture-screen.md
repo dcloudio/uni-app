@@ -1,7 +1,12 @@
+::: sourceCode
 ## uni.onUserCaptureScreen(callback?) @onusercapturescreen
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.device.captureScreen.onUserCaptureScreen>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-usercapturescreen>)
+> issues: https://issues.dcloud.net.cn/?mid=api.device.captureScreen.onUserCaptureScreen
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-usercapturescreen
+
+:::
 
 开启截屏监听
 
@@ -10,22 +15,20 @@
 
 
 ### onUserCaptureScreen 兼容性 <Help /> 
-| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=onUserCaptureScreen&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onUserCaptureScreen&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.11 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 3.9.0 | 4.11 | 4.61 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=onUserCaptureScreen&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=onUserCaptureScreen&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.11","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","3.9.0","4.11","4.61"]],"rowMetadata":[{"group":0,"environment":"page"}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| callback | (res: [OnUserCaptureScreenCallbackResult](#onusercapturescreencallbackresult-values)) => void | 否 | Web: x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onUserCaptureScreen&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | uni.onUserCaptureScreen/uni.offUserCaptureScreen回调函数定义 | 
+| callback | (res: [OnUserCaptureScreenCallbackResult](#onusercapturescreencallbackresult-values)) => void | 否 | Web: x; 支付宝小程序: x | uni.onUserCaptureScreen/uni.offUserCaptureScreen回调函数定义 | 
 
 ### OnUserCaptureScreenCallbackResult 的属性值 @onusercapturescreencallbackresult-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| path | string | 否 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 截屏文件路径（仅Android返回） |
+| path | string | 否 | Web: x; 支付宝小程序: x | 截屏文件路径（仅Android返回） |
 
 
 
@@ -33,10 +36,15 @@
 
 
 
+::: sourceCode
 ## uni.offUserCaptureScreen(callback?) @offusercapturescreen
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.device.captureScreen.offUserCaptureScreen>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-usercapturescreen>)
+> issues: https://issues.dcloud.net.cn/?mid=api.device.captureScreen.offUserCaptureScreen
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-usercapturescreen
+
+:::
 
 关闭截屏监听
 
@@ -45,22 +53,20 @@
 
 
 ### offUserCaptureScreen 兼容性 <Help /> 
-| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=offUserCaptureScreen&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offUserCaptureScreen&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.11 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 3.9.0 | 4.11 | 4.61 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=offUserCaptureScreen&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=offUserCaptureScreen&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.11","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","3.9.0","4.11","4.61"]],"rowMetadata":[{"group":0,"environment":"page"}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| callback | (res: [OnUserCaptureScreenCallbackResult](#onusercapturescreencallbackresult-values)) => void | 否 | Web: x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offUserCaptureScreen&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | uni.onUserCaptureScreen/uni.offUserCaptureScreen回调函数定义 | 
+| callback | (res: [OnUserCaptureScreenCallbackResult](#onusercapturescreencallbackresult-values)) => void | 否 | Web: x; 支付宝小程序: x | uni.onUserCaptureScreen/uni.offUserCaptureScreen回调函数定义 | 
 
 ### OnUserCaptureScreenCallbackResult 的属性值 @onusercapturescreencallbackresult-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| path | string | 否 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 截屏文件路径（仅Android返回） |
+| path | string | 否 | Web: x; 支付宝小程序: x | 截屏文件路径（仅Android返回） |
 
 
 
@@ -68,10 +74,15 @@
 
 
 
+::: sourceCode
 ## uni.setUserCaptureScreen(options) @setusercapturescreen
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.device.captureScreen.setUserCaptureScreen>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-usercapturescreen>)
+> issues: https://issues.dcloud.net.cn/?mid=api.device.captureScreen.setUserCaptureScreen
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-usercapturescreen
+
+:::
 
 设置防截屏
 
@@ -80,40 +91,38 @@
 
 
 ### setUserCaptureScreen 兼容性 <Help /> 
-| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=setUserCaptureScreen&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=setUserCaptureScreen&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.11 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 3.9.0 | 4.11 | 4.61 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=setUserCaptureScreen&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=setUserCaptureScreen&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.11","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","3.9.0","4.11","4.61"]],"rowMetadata":[{"group":0,"environment":"page"}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| options | **SetUserCaptureScreenOptions** | 是 | Web: x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=setUserCaptureScreen&pageIndex=1&pageSize=10&source=doc_top&type=all>): x |
+| options | **SetUserCaptureScreenOptions** | 是 | Web: x; 支付宝小程序: x |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| enable | boolean | 是 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | true: 允许用户截屏 false: 不允许用户截屏，防止用户截屏到应用页面内容 |
-| success | (res: SetUserCaptureScreenSuccess) => void | 否 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | uni.setUserCaptureScreen成功回调函数定义 |
-| fail | (res: [IUniError](#iunierror-values)) => void | 否 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | uni.setUserCaptureScreen失败回调函数定义 |
-| complete | (res: any) => void | 否 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | uni.setUserCaptureScreen完成回调函数定义 | 
+| enable | boolean | 是 | Web: x; 支付宝小程序: x | true: 允许用户截屏 false: 不允许用户截屏，防止用户截屏到应用页面内容 |
+| success | (res: SetUserCaptureScreenSuccess) => void | 否 | Web: x; 支付宝小程序: x | uni.setUserCaptureScreen成功回调函数定义 |
+| fail | (res: [IUniError](#iunierror-values)) => void | 否 | Web: x; 支付宝小程序: x | uni.setUserCaptureScreen失败回调函数定义 |
+| complete | (res: any) => void | 否 | Web: x; 支付宝小程序: x | uni.setUserCaptureScreen完成回调函数定义 | 
 
 #### IUniError 的属性值 @iunierror-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 统一错误码 |
-| errSubject | string | 是 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 统一错误主题（模块）名称 |
-| data | any | 否 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 错误信息中包含的数据 |
+| errCode | number | 是 | Web: x; 支付宝小程序: x | 统一错误码 |
+| errSubject | string | 是 | Web: x; 支付宝小程序: x | 统一错误主题（模块）名称 |
+| data | any | 否 | Web: x; 支付宝小程序: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |  |
+| errMsg | string | 是 | Web: x; 支付宝小程序: x |  |
 
 
 
 
-
+<!-- UTSAPIJSON.setUserCaptureScreen.example -->
 
 
 
@@ -199,7 +208,7 @@ onUnmounted(() => {
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 
 
 ## tips

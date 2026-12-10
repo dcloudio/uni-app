@@ -1,9 +1,14 @@
 <!-- ## canvas -->
 
+::: sourceCode
 ## canvas
 
-[issues](<https://issues.dcloud.net.cn/?mid=component.canvas.canvas>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-canvas/components/canvas>)
+> issues: https://issues.dcloud.net.cn/?mid=component.canvas.canvas
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-canvas/components/canvas
+
+:::
 
 > 组件类型：[UniCanvasElement](/api/dom/unicanvaselement.md) 
 
@@ -11,10 +16,7 @@
 
 
 ### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/canvas.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=canvas&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.21 | 4.41 | 5.31 | 4.25 | 4.25 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
+运行环境: Vapor; Web: 4.21; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.25; iOS: 4.25; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.21; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61
 
 
 * 截图或海报需求，无需像webview那样通过canvas中转，app平台view直接提供截图API，[takesnapshot](../dom/unielement.html#takesnapshot)。
@@ -32,23 +34,23 @@
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| type | string |   | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/canvas.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=canvas&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31 | *(string)*<br/>指定 canvas 类型，支持 2d (2.9.0) 和 webgl (2.7.0) |
-| canvas-id | string |   | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/canvas.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=canvas&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; HarmonyOS: x | *(string)*<br/>canvas 组件的唯一标识符，若指定了 type 则无需再指定该属性 |
-| disable-scroll | boolean |   | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/canvas.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=canvas&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: x; iOS: x; HarmonyOS: x | *(boolean)*<br/>当在 canvas 中移动时且有绑定手势事件时，禁止屏幕滚动以及下拉刷新 |
-| width | number | 0 | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=canvas&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS:  | 画布宽度 |
-| height | number | 0 | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=canvas&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS:  | 画布高度 |
-| @touchstart | eventhandle |   | Web: 4.21; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/canvas.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=canvas&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61 | *(eventhandle)*<br/>手指触摸动作开始 |
-| @touchmove | eventhandle |   | Web: 4.21; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/canvas.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=canvas&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61 | *(eventhandle)*<br/>手指触摸后移动 |
-| @touchend | eventhandle |   | Web: 4.21; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/canvas.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=canvas&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61 | *(eventhandle)*<br/>手指触摸动作结束 |
-| @touchcancel | eventhandle |   | Web: 4.21; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/canvas.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=canvas&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61 | *(eventhandle)*<br/>手指触摸动作被打断，如来电提醒，弹窗 |
-| @longtap | eventhandle |   | Web: 4.21; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/canvas.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=canvas&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61 | *(eventhandle)*<br/>手指长按 500ms 之后触发，触发了长按事件后进行移动不会触发屏幕的滚动 |
-| @error | eventhandle |   | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/canvas.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=canvas&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: x; iOS: x; HarmonyOS: x | *(eventhandle)*<br/>当发生错误时触发 error 事件，detail = {errMsg} |
+| type | string |   | 微信小程序: 4.41; 支付宝小程序: 5.31 | *(string)*<br/>指定 canvas 类型，支持 2d (2.9.0) 和 webgl (2.7.0) |
+| canvas-id | string |   | 微信小程序: 4.41; 支付宝小程序: x; HarmonyOS: x | *(string)*<br/>canvas 组件的唯一标识符，若指定了 type 则无需再指定该属性 |
+| disable-scroll | boolean |   | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x | *(boolean)*<br/>当在 canvas 中移动时且有绑定手势事件时，禁止屏幕滚动以及下拉刷新 |
+| width | number | 0 | 运行环境: Vapor; 支付宝小程序: 5.31; HarmonyOS: 5.0; 运行环境: VDOM; 支付宝小程序: 5.31; HarmonyOS:  | 画布宽度 |
+| height | number | 0 | 运行环境: Vapor; 支付宝小程序: 5.31; HarmonyOS: 5.0; 运行环境: VDOM; 支付宝小程序: 5.31; HarmonyOS:  | 画布高度 |
+| @touchstart | eventhandle |   | Web: 4.21; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61 | *(eventhandle)*<br/>手指触摸动作开始 |
+| @touchmove | eventhandle |   | Web: 4.21; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61 | *(eventhandle)*<br/>手指触摸后移动 |
+| @touchend | eventhandle |   | Web: 4.21; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61 | *(eventhandle)*<br/>手指触摸动作结束 |
+| @touchcancel | eventhandle |   | Web: 4.21; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61 | *(eventhandle)*<br/>手指触摸动作被打断，如来电提醒，弹窗 |
+| @longtap | eventhandle |   | Web: 4.21; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61 | *(eventhandle)*<br/>手指长按 500ms 之后触发，触发了长按事件后进行移动不会触发屏幕的滚动 |
+| @error | eventhandle |   | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | *(eventhandle)*<br/>当发生错误时触发 error 事件，detail = {errMsg} |
 
 注意：Android平台默认会开启硬件加速无需额外设置
 
 
 
-
+<!-- UTSCOMJSON.canvas.component_type-->
 
 ### 子组件 @children-tags
 不可以嵌套组件

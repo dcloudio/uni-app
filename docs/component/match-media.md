@@ -1,9 +1,14 @@
 <!-- ## match-media -->
 
+::: sourceCode
 ## match-media
 
-[issues](<https://issues.dcloud.net.cn/?mid=component.view-container.match-media>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-match-media/components/match-media>)
+> issues: https://issues.dcloud.net.cn/?mid=component.view-container.match-media
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-match-media/components/match-media
+
+:::
 
 media query 匹配检测节点
 
@@ -11,33 +16,30 @@ media query 匹配检测节点
 
 
 ### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/match-media.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=match-media&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.71 | 4.41 | 5.31 | 5.21 | 5.11 | 5.0 |
-| VDOM |  |  |  | 4.71 | 5.0 | 4.71 |
+运行环境: Vapor; Web: 4.71; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.71; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.71; iOS: 5.0; HarmonyOS: 4.71
 
 
 ### 属性 
 | 名称 | 类型 | 兼容性 | 描述 |
 | :- | :- |  :-: | :- |
-| width | string \| number | Web: 4.71; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/match-media.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=match-media&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.71; iOS: 5.0; HarmonyOS: 4.71 | 页面宽度（px 为单位） |
-| min-width | string \| number | Web: 4.71; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/match-media.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=match-media&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.71; iOS: 5.0; HarmonyOS: 4.71 | 页面最小宽度（px 为单位） |
-| max-width | string \| number | Web: 4.71; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/match-media.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=match-media&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.71; iOS: 5.0; HarmonyOS: 4.71 | 页面最大宽度（px 为单位） |
-| height | string \| number | Web: 4.71; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/match-media.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=match-media&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.71; iOS: 5.0; HarmonyOS: 4.71 | 页面高度（px 为单位） |
-| min-height | string \| number | Web: 4.71; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/match-media.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=match-media&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.71; iOS: 5.0; HarmonyOS: 4.71 | 页面最小高度（px 为单位） |
-| max-height | string \| number | Web: 4.71; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/match-media.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=match-media&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.71; iOS: 5.0; HarmonyOS: 4.71 | 页面最大高度（px 为单位） |
-| orientation | portrait \| landscape | Web: 4.71; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/match-media.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=match-media&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.71; iOS: 5.0; HarmonyOS: 4.71 | 屏幕方向 |
+| width | string \| number | 运行环境: Vapor; Web: 4.71; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.71; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.71; iOS: 5.0; HarmonyOS: 4.71 | 页面宽度（px 为单位） |
+| min-width | string \| number | 运行环境: Vapor; Web: 4.71; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.71; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.71; iOS: 5.0; HarmonyOS: 4.71 | 页面最小宽度（px 为单位） |
+| max-width | string \| number | 运行环境: Vapor; Web: 4.71; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.71; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.71; iOS: 5.0; HarmonyOS: 4.71 | 页面最大宽度（px 为单位） |
+| height | string \| number | 运行环境: Vapor; Web: 4.71; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.71; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.71; iOS: 5.0; HarmonyOS: 4.71 | 页面高度（px 为单位） |
+| min-height | string \| number | 运行环境: Vapor; Web: 4.71; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.71; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.71; iOS: 5.0; HarmonyOS: 4.71 | 页面最小高度（px 为单位） |
+| max-height | string \| number | 运行环境: Vapor; Web: 4.71; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.71; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.71; iOS: 5.0; HarmonyOS: 4.71 | 页面最大高度（px 为单位） |
+| orientation | portrait \| landscape | 运行环境: Vapor; Web: 4.71; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.71; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.71; iOS: 5.0; HarmonyOS: 4.71 | 屏幕方向 |
 
 #### orientation 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| portrait | Web: 4.71; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.71; iOS: 5.0; HarmonyOS: 4.71 | 竖屏 |
-| landscape | Web: 4.71; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.71; iOS: 5.0; HarmonyOS: 4.71 | 横屏 |
+| portrait | 运行环境: Vapor; Web: 4.71; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.71; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.71; iOS: 5.0; HarmonyOS: 4.71 | 竖屏 |
+| landscape | 运行环境: Vapor; Web: 4.71; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.71; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.71; iOS: 5.0; HarmonyOS: 4.71 | 横屏 |
 
 
 
-
+<!-- UTSCOMJSON.match-media.component_type -->
 
 
 
