@@ -358,7 +358,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-data-pick
 
 
 ### 兼容性 <Help />
-运行环境: Vapor; Web: 5.33; Android: 5.33; iOS: 5.33; HarmonyOS: 5.33; 运行环境: VDOM; Web: 5.33; Android: 5.33; iOS: 5.33; HarmonyOS: 5.33
+Web: 5.33; Android: 5.33; iOS: 5.33; HarmonyOS: 5.33
 
 
 ### 属性 
@@ -684,7 +684,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-data-pick
 
 
 ### 兼容性 <Help />
-运行环境: Vapor; Web: 5.33; Android: 5.33; iOS: 5.33; HarmonyOS: 5.33; 运行环境: VDOM; Web: 5.33; Android: 5.33; iOS: 5.33; HarmonyOS: 5.33
+Web: 5.33; Android: 5.33; iOS: 5.33; HarmonyOS: 5.33
 
 
 ### 属性 

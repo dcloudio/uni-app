@@ -47,7 +47,7 @@ list-view和scroll-view都是滚动组件，list适用于长列表场景，其�
 | refresher-triggered | boolean \| string | false | 运行环境: Vapor; Web: 4.11; 微信小程序: 4.41; 支付宝小程序: x; Android: 3.9; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.11; 微信小程序: 4.41; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 设置当前下拉刷新状态，true 表示下拉刷新已经被触发，false 表示下拉刷新未被触发 |
 | enable-back-to-top | boolean \| string | false | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 5.11; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 4.11; HarmonyOS: x | iOS点击顶部状态栏滚动条返回顶部，只支持竖向 |
 | custom-nested-scroll | boolean \| string | false | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: x; HarmonyOS: x | 子元素是否开启嵌套滚动 将滚动事件与父元素协商处理 |
-| padding | Array |   | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | *(Array)*<br/>长度为 4 的数组，按 top、right、bottom、left 顺序指定内边距 |
+| padding | Array |   | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | *(Array)*<br/>长度为 4 的数组，按 top、right、bottom、left 顺序指定内边距 |
 | scroll-anchoring | boolean \| string |   | 运行环境: Vapor; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: x | 是否启用滚动锚定，默认不启用 |
 | initial-scroll-bottom | boolean \| string |   | 运行环境: Vapor; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: x | 是否在初始化时滚动到底部，默认不启用 |
 | @refresherpulling | (event: [UniRefresherEvent](#unirefresherevent)) => void |   | 运行环境: Vapor; Web: 4.11; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.11; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 下拉刷新控件被下拉 |

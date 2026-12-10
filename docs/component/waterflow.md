@@ -35,7 +35,7 @@
 | cross-axis-gap | number \| string | 0 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.11; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.81 | 交叉轴方向间隔 |
 | max-cross-axis-extent | number \| string | 0 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | flow-item交叉轴方向最大尺寸 |
 | padding | Array | \[0,0,0,0\] | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: 4.41; HarmonyOS: x | 长度为 4 的数组，按 top、right、bottom、left 顺序指定内边距。蒸汽模式已废弃此属性，推荐使用 css padding 属性 |
-| associative-container | string |   | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: 4.41; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: 4.41; HarmonyOS: x | 关联的滚动容器 |
+| associative-container | string |   | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: 4.41; HarmonyOS: x | 关联的滚动容器 |
 | bounces | boolean \| string | true | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.81 | 控制是否回弹效果 |
 | android-overscroll | boolean \| string | false | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | Android平台是否开启弹簧回弹效果，开启后默认下拉刷新使用圆弧loading样式（推动页面内容），否则默认下拉刷新使用Android系统悬浮圆环样式（不推动页面内容） |
 | android-refresher-color | string([string.ColorString](/uts/data-type.md#ide-string)) |   | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.33; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 设置 Android 平台 waterflow 默认下拉刷新样式的前景颜色，优先级高于 refresher-default-style  |
@@ -52,7 +52,7 @@
 | refresher-background | string([string.ColorString](/uts/data-type.md#ide-string)) | "transparent" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.81 | 设置下拉刷新区域背景颜色，默认透明。Android 平台下，当 android-overscroll=false 时，默认下拉刷新使用悬浮圆环样式，此时背景默认不再透明，而是由 refresher-default-style 决定 |
 | refresher-triggered | boolean \| string | false | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.81 | 设置当前下拉刷新状态，true 表示下拉刷新已经被触发，false 表示下拉刷新未被触发 |
 | enable-back-to-top | boolean \| string | false | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 4.41; HarmonyOS: x | 点击顶部状态栏滚动条返回顶部 |
-| custom-nested-scroll | boolean \| string | false | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: x; HarmonyOS: x | 子元素是否开启嵌套滚动 将滚动事件与父元素协商处理 |
+| custom-nested-scroll | boolean \| string | false | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: x; HarmonyOS: x | 子元素是否开启嵌套滚动 将滚动事件与父元素协商处理 |
 | @refresherpulling | (event: [UniRefresherEvent](#unirefresherevent)) => void |   | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.81 | 下拉刷新控件被下拉 |
 | @refresherrefresh | (event: [UniRefresherEvent](#unirefresherevent)) => void |   | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.81 | 下拉刷新被触发 |
 | @refresherrestore | (event: [UniRefresherEvent](#unirefresherevent)) => void |   | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.81 | 下拉刷新被复位 |
@@ -66,7 +66,7 @@
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| nested-scroll-view | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: 4.41; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: 4.41; HarmonyOS: x | 嵌套滚动 |
+| nested-scroll-view | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: 4.41; HarmonyOS: x | 嵌套滚动 |
 
 #### refresher-default-style 的属性描述
 
