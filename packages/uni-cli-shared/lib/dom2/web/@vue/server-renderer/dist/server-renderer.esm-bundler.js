@@ -16,7 +16,7 @@ function ssrRenderTextAttrs(props, lines, style) {
 		attrs = ssrRenderAttrs(rest);
 	}
 	const css = ssrRenderStyle(style);
-	if (typeof lines === "number" && Number.isInteger(lines) && lines > 0) return attrs + ` uni-text-max-lines${lines === 1 ? "=\"1\"" : ""} style="--uni-text-max-lines:${lines};${css}"`;
+	if (typeof lines === "number" && Number.isInteger(lines) && lines > 0) return attrs + ` max-lines="${lines}" style="--uni-text-max-lines:${lines};${css}"`;
 	return style == null ? attrs : attrs + ` style="${css}"`;
 }
 function ssrRenderAttrs(props, tag) {

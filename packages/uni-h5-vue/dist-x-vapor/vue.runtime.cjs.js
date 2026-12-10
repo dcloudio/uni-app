@@ -13222,7 +13222,7 @@ function setTextMaxLines(el, value) {
 	if (prev === lines) return;
 	if (!lines) {
 		if (prev || isHydrating$1) {
-			el.removeAttribute("uni-text-max-lines");
+			el.removeAttribute("max-lines");
 			el.style.removeProperty(textLinesVar);
 		}
 		if (prev) el.$textMaxLines = 0;
@@ -13243,8 +13243,9 @@ function setTextMaxLines(el, value) {
 		});
 	}
 	el.$textMaxLines = lines;
-	if (!prev || prev === 1 || lines === 1) el.setAttribute("uni-text-max-lines", lines === 1 ? "1" : "");
-	el.style.setProperty(textLinesVar, String(lines));
+	const lineValue = String(lines);
+	el.setAttribute("max-lines", lineValue);
+	el.style.setProperty(textLinesVar, lineValue);
 }
 function setStyle(el, value) {
 	if (isHydrating$1 && /* @__PURE__ */ isReactive(value)) for (const key in value) value[key];
