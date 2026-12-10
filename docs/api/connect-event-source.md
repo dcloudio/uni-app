@@ -21,7 +21,7 @@ SSE，全称是Server-sent Events，一种服务器基于http向客户端推送�
 所以LLM流式接收数据的场景，应该使用uni.request的Chunk，而不是使用本API（uni.connectEventSource）。[详见](request.md)
 
 ### connectEventSource 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["uni-app x","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.51","4.63","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"],["VDOM UTS 插件","","","4.63",""]],"rowMetadata":[{"group":0,"environment":"page"},{"group":0,"environment":"vdomPlugin"}],"status":"PARTIALLY_SUPPORTED"}' />
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["uni-app x","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.51","4.63","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"],["VDOM UTS 插件","","","4.63",""]],"rowMetadata":[{"group":0,"environment":"page","sharedColumns":[3]},{"group":0,"environment":"vdomPlugin","sharedColumns":[3]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 Web端暂未兼容uni.connectEventSource API，请使用标准的Web API。

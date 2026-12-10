@@ -20,7 +20,7 @@
 | :- |  :-: | :- |
 | "gb2312" | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 4.71; HarmonyOS: 4.71; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.71; HarmonyOS: 4.71; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.21; iOS: ; HarmonyOS: ; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 4.31; iOS: 4.71; HarmonyOS:  | GB2312字符集编码 |
 | "gbk" | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 4.71; HarmonyOS: 4.71; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.71; HarmonyOS: 4.71; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.21; iOS: ; HarmonyOS: ; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 4.31; iOS: 4.71; HarmonyOS:  | GBK字符集编码 |
-| "utf-8" | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 4.71; HarmonyOS: 4.71; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.71; HarmonyOS: 4.71; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 4.31; iOS: 4.71; HarmonyOS:  | UTF-8字符集编码 |
+| "utf-8" | 运行环境: Vapor; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 4.71; HarmonyOS: 4.71; 运行环境: VDOM; Web: √; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.71; HarmonyOS: 4.71; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.21; iOS: ; HarmonyOS: ; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 4.31; iOS: 4.71; HarmonyOS:  | UTF-8字符集编码 |
 
 ### TextDecoder 的属性值 @textdecoder-values
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |

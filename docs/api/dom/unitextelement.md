@@ -39,14 +39,14 @@ UniTextElement -- Extends --> UniElement
 设置文本内容
 
 ##### setTextLayout 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: 
+运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: 
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| layout | [UniTextLayout](#unitextlayout-values) | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 文本对象 | 
+| layout | [UniTextLayout](#unitextlayout-values) | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 文本对象 | 
 
 ##### UniTextLayout 的方法 @unitextlayout-values 
 
@@ -60,7 +60,7 @@ setText
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| text | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
+| text | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
 
 
 
@@ -74,7 +74,7 @@ setColor
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| color | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
+| color | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
 
 
 
@@ -88,7 +88,7 @@ setFontFamily
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| family | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
+| family | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
 
 
 
@@ -102,7 +102,7 @@ setFontSize
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| size | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
+| size | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
 
 
 
@@ -116,7 +116,7 @@ setFontStyle
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| style | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
+| style | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
 
 
 
@@ -130,7 +130,7 @@ setFontWeight
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| weight | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
+| weight | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
 
 
 
@@ -144,7 +144,7 @@ setLineHeight
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| height | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
+| height | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
 
 
 
@@ -158,7 +158,7 @@ setTextAlign
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| align | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
+| align | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
 
 
 
@@ -172,7 +172,7 @@ setTextOverflow
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| overflow | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
+| overflow | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
 
 
 
@@ -186,7 +186,7 @@ setTextShadow
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| shadow | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
+| shadow | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
 
 
 
@@ -200,7 +200,7 @@ setTextDecorationLine
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| decorationLine | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
+| decorationLine | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
 
 
 
@@ -214,7 +214,7 @@ setWhiteSpace
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| whiteSpace | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
+| whiteSpace | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 
 
 
 
@@ -228,7 +228,7 @@ append
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| layout | [UniTextLayout](#unitextlayout-values) | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 文本对象 | 
+| layout | [UniTextLayout](#unitextlayout-values) | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 文本对象 | 
 
 
 
@@ -242,7 +242,7 @@ measure
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| constraint | **UniLayoutConstraintSize** | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 布局约束大小 |
+| constraint | **UniLayoutConstraintSize** | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; iOS: x; HarmonyOS: x | 布局约束大小 |
 
 #### constraint 的属性描述
 
@@ -277,7 +277,7 @@ measure
 获取内容宽高
 
 ##### getContentSize 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: 
+运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: 
 
 
 

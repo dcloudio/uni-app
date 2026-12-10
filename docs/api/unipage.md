@@ -604,13 +604,13 @@ onLayoutChange
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| callback | (res: [UniPagePerformanceTiming](#unipageperformancetiming-values)) => void | 是 | 运行环境: Vapor; Android: x; iOS: x; 运行环境: VDOM; Android: x; iOS: x | 
+| callback | (res: [UniPagePerformanceTiming](#unipageperformancetiming-values)) => void | 是 | Android: x; iOS: x | 
 
 ##### UniPagePerformanceTiming 的属性值 @unipageperformancetiming-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| duration | number | 是 | 运行环境: Vapor; Android: x; iOS: x; 运行环境: VDOM; Android: x; iOS: x | 性能计时持续的时间，单位为ms |
+| duration | number | 是 | Android: x; iOS: x | 性能计时持续的时间，单位为ms |
 
 
 ##### 返回值 
@@ -637,7 +637,7 @@ offLayoutChange
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| id | number | 是 | 运行环境: Vapor; Android: x; iOS: x; 运行环境: VDOM; Android: x; iOS: x | 
+| id | number | 是 | Android: x; iOS: x | 
 
 
 
@@ -658,14 +658,14 @@ onRenderChange
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| callback | (res: [UniPagePerformanceRenderTiming](#unipageperformancerendertiming-values)) => void | 是 | 运行环境: Vapor; Android: x; iOS: x; 运行环境: VDOM; Android: x; iOS: x | 
+| callback | (res: [UniPagePerformanceRenderTiming](#unipageperformancerendertiming-values)) => void | 是 | Android: x; iOS: x | 
 
 ##### UniPagePerformanceRenderTiming 的属性值 @unipageperformancerendertiming-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| updateDuration | number | 是 | 运行环境: Vapor; Android: x; iOS: x; 运行环境: VDOM; Android: x; iOS: x | 更新渲染属性的总时间，单位为ms |
-| duration | number | 是 | 运行环境: Vapor; Android: x; iOS: x; 运行环境: VDOM; Android: x; iOS: x | 性能计时持续的时间，单位为ms |
+| updateDuration | number | 是 | Android: x; iOS: x | 更新渲染属性的总时间，单位为ms |
+| duration | number | 是 | Android: x; iOS: x | 性能计时持续的时间，单位为ms |
 
 
 ##### 返回值 
@@ -692,7 +692,7 @@ offRenderChange
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| id | number | 是 | 运行环境: Vapor; Android: x; iOS: x; 运行环境: VDOM; Android: x; iOS: x | 
+| id | number | 是 | Android: x; iOS: x | 
 
 
 
@@ -713,7 +713,7 @@ onTouchStart
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| callback | (event: [UniTouchEvent](/component/common.md#unitouchevent)) => void | 是 | 运行环境: Vapor; Android: x; iOS: x; 运行环境: VDOM; Android: x; iOS: x | 
+| callback | (event: [UniTouchEvent](/component/common.md#unitouchevent)) => void | 是 | Android: x; iOS: x | 
 
 
 ##### 返回值 
@@ -740,7 +740,7 @@ offTouchStart
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| id | number | 是 | 运行环境: Vapor; Android: x; iOS: x; 运行环境: VDOM; Android: x; iOS: x | 
+| id | number | 是 | Android: x; iOS: x | 
 
 
 
@@ -761,7 +761,7 @@ onTouchEnd
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| callback | (event: [UniTouchEvent](/component/common.md#unitouchevent)) => void | 是 | 运行环境: Vapor; Android: x; iOS: x; 运行环境: VDOM; Android: x; iOS: x | 
+| callback | (event: [UniTouchEvent](/component/common.md#unitouchevent)) => void | 是 | Android: x; iOS: x | 
 
 
 ##### 返回值 
@@ -788,7 +788,7 @@ offTouchEnd
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| id | number | 是 | 运行环境: Vapor; Android: x; iOS: x; 运行环境: VDOM; Android: x; iOS: x | 
+| id | number | 是 | Android: x; iOS: x | 
 
 
 
@@ -802,7 +802,7 @@ querySelector
 返回页面中与指定选择器或选择器组匹配的第一个 Element对象。如果找不到匹配项，则返回null
 
 ##### querySelector 兼容性 <Help /> 
-运行环境: Vapor; Web: 5.0; 微信小程序: x; 支付宝小程序: x; Android: 5.0; iOS: 5.0; HarmonyOS: 5.0; 运行环境: VDOM; Web: 5.0; 微信小程序: x; 支付宝小程序: x; Android: 5.0; iOS: 5.0; HarmonyOS: 5.0; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 5.21; HarmonyOS: x
+运行环境: uni-app x; Web: 5.0; 微信小程序: x; 支付宝小程序: x; Android: 5.0; iOS: 5.0; HarmonyOS: 5.0; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 5.21; HarmonyOS: x
 
 
 ##### 参数 
@@ -829,7 +829,7 @@ querySelectorAll
 返回页面中与指定选择器或选择器组匹配的元素列表。
 
 ##### querySelectorAll 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.0; iOS: 5.0; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.0; iOS: 5.0; HarmonyOS: 5.0; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 5.21; HarmonyOS: x
+运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.0; iOS: 5.0; HarmonyOS: 5.0; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 5.21; HarmonyOS: x
 
 
 ##### 参数 
@@ -906,36 +906,36 @@ Web: 4.13; 微信小程序: x; 支付宝小程序: x; Android: 4.13; iOS: 4.13; 
 > ② 截图高度固定为屏幕高度（不管内容多少都是一屏高）
 
 ##### takeSnapshot 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x
+运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **TakeSnapshotOptions** | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 截图的参数对象 |
+| options | **TakeSnapshotOptions** | 是 | 运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 截图的参数对象 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| type | string | 否 | "file" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 截图导出类型，目前仅支持 'file' 保存到临时文件目录 |
-| format | string | 否 | "png" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 截图文件格式，目前仅支持 'png' |
-| success | (res: [TakeSnapshotSuccess](#takesnapshotsuccess-values)) => void | 否 |  | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 接口调用成功的回调函数 |
-| fail | (res: [TakeSnapshotFail](#takesnapshotfail-values)) => void | 否 |  | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 接口调用失败的回调函数 |
-| complete | (res: any) => void | 否 |  | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 接口调用结束的回调函数（调用成功、失败都会执行） | 
+| type | string | 否 | "file" | 运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 截图导出类型，目前仅支持 'file' 保存到临时文件目录 |
+| format | string | 否 | "png" | 运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 截图文件格式，目前仅支持 'png' |
+| success | (res: [TakeSnapshotSuccess](#takesnapshotsuccess-values)) => void | 否 |  | 运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 接口调用成功的回调函数 |
+| fail | (res: [TakeSnapshotFail](#takesnapshotfail-values)) => void | 否 |  | 运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 接口调用失败的回调函数 |
+| complete | (res: any) => void | 否 |  | 运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 接口调用结束的回调函数（调用成功、失败都会执行） | 
 
 ###### TakeSnapshotSuccess 的属性值 @takesnapshotsuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| tempFilePath | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 截图保存的临时文件路径 |
+| tempFilePath | string | 是 | 运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 截图保存的临时文件路径 |
 
 ###### TakeSnapshotFail 的属性值 @takesnapshotfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 截图失败时的错误描述信息 |
+| errMsg | string | 是 | 运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS: x | 截图失败时的错误描述信息 |
 
 
 

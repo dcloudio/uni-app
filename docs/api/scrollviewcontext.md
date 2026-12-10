@@ -40,8 +40,8 @@ onReady(() => {
 | showScrollbar | boolean | 是 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 是否显示滚动条。 |
 | scrollEnabled | boolean | 是 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 是否允许手势滚动；关闭后仍可调用滚动方法。 |
 | pagingEnabled | boolean | 是 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 是否按页停靠。 |
-| fastDeceleration | boolean | 是 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 设置滚动减速速率。仅微信小程序 iOS 下生效。 |
-| decelerationDisabled | boolean | 是 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 取消滚动惯性。仅微信小程序 iOS 下生效。 |
+| fastDeceleration | boolean | 是 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 设置滚动减速速率。仅微信小程序 iOS 下生效。 |
+| decelerationDisabled | boolean | 是 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 取消滚动惯性。仅微信小程序 iOS 下生效。 |
 
 
 
@@ -104,7 +104,7 @@ scrollIntoView
 | alignment | string | 否 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 目标与容器视口的对齐方式；默认从起始位置对齐。<br/>微信小程序仅支持 Skyline（基础库 3.1.0+）。 |
 | offset | number | 否 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 对齐位置的偏移量，单位 px，默认 0。<br/>微信小程序仅支持 Skyline（基础库 3.1.0+）。 |
 | animated | boolean | 否 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 是否启用滚动动画，默认 true。<br/>微信小程序仅支持 Skyline（基础库 3.1.0+）。 |
-| withinExtent | boolean | 否 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 是否仅跳转到 cacheExtent 范围内的目标节点，默认 false。<br/>仅微信小程序 Skyline 支持（基础库 3.1.0+）。 | 
+| withinExtent | boolean | 否 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 是否仅跳转到 cacheExtent 范围内的目标节点，默认 false。<br/>仅微信小程序 Skyline 支持（基础库 3.1.0+）。 | 
 
 ##### alignment 的属性描述
 
@@ -136,14 +136,14 @@ triggerRefresh
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **ScrollViewRefreshOptions** | 否 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画配置。 |
+| options | **ScrollViewRefreshOptions** | 否 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画配置。 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| duration | number | 否 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画时长，单位 ms；刷新默认 300，二级面板默认 500。 |
-| easingFunction | string | 否 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画曲线，默认 ease。 |
+| duration | number | 否 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画时长，单位 ms；刷新默认 300，二级面板默认 500。 |
+| easingFunction | string | 否 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画曲线，默认 ease。 |
 
 ##### easingFunction 的属性描述
 
@@ -187,21 +187,21 @@ triggerTwoLevel
 打开下拉二级面板。
 
 ##### triggerTwoLevel 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x
+Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **ScrollViewRefreshOptions** | 否 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画配置。 |
+| options | **ScrollViewRefreshOptions** | 否 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画配置。 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| duration | number | 否 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画时长，单位 ms；刷新默认 300，二级面板默认 500。 |
-| easingFunction | string | 否 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画曲线，默认 ease。 |
+| duration | number | 否 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画时长，单位 ms；刷新默认 300，二级面板默认 500。 |
+| easingFunction | string | 否 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画曲线，默认 ease。 |
 
 ##### easingFunction 的属性描述
 
@@ -227,21 +227,21 @@ closeTwoLevel
 关闭下拉二级面板。
 
 ##### closeTwoLevel 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x
+Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **ScrollViewRefreshOptions** | 否 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画配置。 |
+| options | **ScrollViewRefreshOptions** | 否 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画配置。 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| duration | number | 否 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画时长，单位 ms；刷新默认 300，二级面板默认 500。 |
-| easingFunction | string | 否 | 运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画曲线，默认 ease。 |
+| duration | number | 否 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画时长，单位 ms；刷新默认 300，二级面板默认 500。 |
+| easingFunction | string | 否 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 动画曲线，默认 ease。 |
 
 ##### easingFunction 的属性描述
 

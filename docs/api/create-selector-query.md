@@ -155,7 +155,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.25; iOS: 4
 context
 添加节点的 Context 对象查询请求（uni-app x 暂仅支持获取 EditorContext）
 ###### context 兼容性 <Help /> 
-运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.04; iOS: 5.04; HarmonyOS: 5.04; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.04; iOS: 5.04; HarmonyOS: 5.04
+Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.04; iOS: 5.04; HarmonyOS: 5.04
 
 ##### 参数 
 

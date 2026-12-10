@@ -35,7 +35,7 @@ uni-app 的 wgt 是zip格式。uni-app x 的 wgt 是压缩率和解压速度更�
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **InstallWgtOptions** | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 参数 |
+| options | **InstallWgtOptions** | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 参数 |
 
 #### options 的属性描述
 
@@ -52,39 +52,39 @@ uni-app 的 wgt 是zip格式。uni-app x 的 wgt 是压缩率和解压速度更�
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
 | errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 安装应用错误码 |
-| errSubject | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 统一错误主题（模块）名称 |
-| data | any | 否 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 错误信息中包含的数据 |
+| errSubject | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 统一错误主题（模块）名称 |
+| data | any | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x |  |
+| errMsg | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x |  |
 
 #### errCode 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 103600 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 安装应用成功 |
-| 103602 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | staging 目录操作失败。 |
-| 103603 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT 资源目录结构不合法。 |
-| 103604 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT 资源放置到正式目录失败。 |
-| 103605 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT 资源安装失败。 |
-| 103606 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | Zstandard 解压失败。 |
-| 103607 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | ZIP 解压失败。 |
-| 103608 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | manifest 文件缺失。 |
-| 103609 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT 必需启动资源缺失。 |
-| 103610 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | manifest 字段不合法。 |
-| 103611 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 完整 WGT 版本低于或等于 Runtime 版本，或差量 WGT 目标版本低于当前版本。 |
-| 103612 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 内部错误。 |
-| 103613 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | manifest JSON 解析失败。 |
-| 103614 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT manifest appId 与 Runtime appId 不一致。 |
-| 103615 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT 要求的最低 Runtime 版本高于当前 Runtime 版本。 |
-| 103617 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | manifest 缺少 uni-app-x.minRuntimeVersion。 |
-| 103618 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | manifest 缺少 uni-app-x.compilerRuleVersion。 |
-| 103619 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT 与 Runtime 的 compilerRuleVersion 不一致。 |
-| 103620 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | app-wgtu 缺少 baseVersion。 |
-| 103621 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | app-wgtu 字段不合法。 |
-| 103622 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 差量升级基准版本与当前 WGT 版本不一致。 |
-| 103623 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 差量升级时 copy 当前 WGT 资源失败。 |
-| 103624 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 差量 WGT 资源合并失败。 |
-| 1030601 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | filePath 参数为空或对应文件不存在。 |
+| 103600 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 安装应用成功 |
+| 103602 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | staging 目录操作失败。 |
+| 103603 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT 资源目录结构不合法。 |
+| 103604 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT 资源放置到正式目录失败。 |
+| 103605 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT 资源安装失败。 |
+| 103606 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | Zstandard 解压失败。 |
+| 103607 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | ZIP 解压失败。 |
+| 103608 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | manifest 文件缺失。 |
+| 103609 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT 必需启动资源缺失。 |
+| 103610 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | manifest 字段不合法。 |
+| 103611 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 完整 WGT 版本低于或等于 Runtime 版本，或差量 WGT 目标版本低于当前版本。 |
+| 103612 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 内部错误。 |
+| 103613 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | manifest JSON 解析失败。 |
+| 103614 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT manifest appId 与 Runtime appId 不一致。 |
+| 103615 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT 要求的最低 Runtime 版本高于当前 Runtime 版本。 |
+| 103617 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | manifest 缺少 uni-app-x.minRuntimeVersion。 |
+| 103618 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | manifest 缺少 uni-app-x.compilerRuleVersion。 |
+| 103619 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT 与 Runtime 的 compilerRuleVersion 不一致。 |
+| 103620 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | app-wgtu 缺少 baseVersion。 |
+| 103621 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | app-wgtu 字段不合法。 |
+| 103622 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 差量升级基准版本与当前 WGT 版本不一致。 |
+| 103623 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 差量升级时 copy 当前 WGT 资源失败。 |
+| 103624 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 差量 WGT 资源合并失败。 |
+| 1030601 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | filePath 参数为空或对应文件不存在。 |
 
 
 

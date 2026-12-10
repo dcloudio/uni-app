@@ -43,7 +43,7 @@ CreateWorker
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| url | string | 是 | 运行环境: Vapor; iOS: x; 运行环境: VDOM; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | Worker脚本的URL | 
+| url | string | 是 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | Worker脚本的URL | 
 
 
 ### 返回值 
@@ -56,13 +56,13 @@ CreateWorker
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| env | **WorkerEnv** | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: x; iOS: 5.11; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: x; iOS: 4.81; HarmonyOS: x | worker内的环境变量 |
+| env | **WorkerEnv** | 否 | 运行环境: uni-app x; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: x; iOS: 5.11; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: x; iOS: 4.81; HarmonyOS: x | worker内的环境变量 |
 
 ##### env 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| USER_DATA_PATH | string | 否 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: x; iOS: 5.11; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: x; iOS: 4.81; HarmonyOS: x | 文件系统中的用户目录路径 (本地路径)<br/> |
+| USER_DATA_PATH | string | 否 | 运行环境: uni-app x; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: x; iOS: 5.11; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: x; iOS: 4.81; HarmonyOS: x | 文件系统中的用户目录路径 (本地路径)<br/> |
 #### Worker 的方法 @worker-values 
 
 #### onMessage(callback: WorkerOnMessageCallback): void; @onmessage
@@ -75,7 +75,7 @@ onMessage
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| callback | (message: any) => void | 是 | 运行环境: Vapor; iOS: x; 运行环境: VDOM; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | 监听消息Callback | 
+| callback | (message: any) => void | 是 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | 监听消息Callback | 
 
 
 
@@ -89,30 +89,30 @@ onError
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| callback | (result: [WorkerOnErrorCallbackResult](#workeronerrorcallbackresult-values)) => void | 是 | 运行环境: Vapor; iOS: x; 运行环境: VDOM; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | Worker错误callback | 
+| callback | (result: [WorkerOnErrorCallbackResult](#workeronerrorcallbackresult-values)) => void | 是 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | Worker错误callback | 
 
 ##### WorkerOnErrorCallbackResult 的属性值 @workeronerrorcallbackresult-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
 | errCode | number | 是 | 运行环境: Vapor; Web: 4.81; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.81; 微信小程序: 4.41; 支付宝小程序: x; Android: 4.81; iOS: x; HarmonyOS: 4.81; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.21; iOS: 5.11; HarmonyOS: ; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | Worker错误码 |
-| errSubject | string | 是 | 运行环境: Vapor; iOS: x; 运行环境: VDOM; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | 统一错误主题（模块）名称 |
-| data | any | 否 | 运行环境: Vapor; iOS: x; 运行环境: VDOM; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | 错误信息中包含的数据 |
+| errSubject | string | 是 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | 统一错误主题（模块）名称 |
+| data | any | 否 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 | 运行环境: Vapor; iOS: x; 运行环境: VDOM; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 |  |
+| errMsg | string | 是 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 |  |
 
 #### errCode 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 5000501 | 运行环境: Vapor; iOS: x; 运行环境: VDOM; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | worker 运行错误 |
-| 5000502 | 运行环境: Vapor; iOS: x; 运行环境: VDOM; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | worker 序列化失败 |
-| 5000503 | 运行环境: Vapor; iOS: x; 运行环境: VDOM; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | worker 实例未运行 |
-| 5000504 | 运行环境: Vapor; iOS: x; 运行环境: VDOM; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | worker 线程中不支持调用的API。 |
-| 5000505 | 运行环境: Vapor; iOS: x; 运行环境: VDOM; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | worker 线程初始化失败 |
-| 5000506 | 运行环境: Vapor; iOS: x; 运行环境: VDOM; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | worker 文件路径无效 |
-| 5000510 | 运行环境: Vapor; iOS: x; 运行环境: VDOM; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | 非主线程调用worker API |
-| 5000511 | 运行环境: Vapor; iOS: x; 运行环境: VDOM; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | worker 线程无效 |
+| 5000501 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | worker 运行错误 |
+| 5000502 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | worker 序列化失败 |
+| 5000503 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | worker 实例未运行 |
+| 5000504 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | worker 线程中不支持调用的API。 |
+| 5000505 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | worker 线程初始化失败 |
+| 5000506 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | worker 文件路径无效 |
+| 5000510 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | 非主线程调用worker API |
+| 5000511 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | worker 线程无效 |
 
 
 
@@ -126,8 +126,8 @@ postMessage
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| message | any | 是 | 运行环境: Vapor; iOS: x; 运行环境: VDOM; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | 发送的数据 |
-| options | **WorkerPostMessageOptions** | 否 | 运行环境: Vapor; iOS: x; 运行环境: VDOM; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | 主线程/Worker线程 发送消息的参数 |
+| message | any | 是 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | 发送的数据 |
+| options | **WorkerPostMessageOptions** | 否 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | 主线程/Worker线程 发送消息的参数 |
 
 #### options 的属性描述
 

@@ -5,7 +5,7 @@
 解码由encodeURI 创建或其他流程得到的统一资源标识符（URI）。
 
 ### decodeURI 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61
+运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61
 
 
 ### 参数 
@@ -32,7 +32,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4
 将完整的统一资源标识符（URI）字符串进行编码，保留 URI 语法中用于分隔各部分的字符。
 
 ### encodeURI 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61
+运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61
 
 
 ### 参数 
@@ -59,7 +59,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4
 解码由 encodeURIComponent 方法或者其他类似方法编码的部分统一资源标识符（URI）。
 
 ### decodeURIComponent 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61
+运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61
 
 
 ### 参数 
@@ -86,7 +86,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4
 对统一资源标识符（URI）中的单个组成部分字符串进行编码，保留非转义字符（A-Z a-z 0-9 - _ . ! ~ * ' ( )），与 encodeURI() 相比，此函数会编码更多的字符，包括 URI 语法的一部分。
 
 ### encodeURIComponent 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61
+运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61
 
 
 ### 参数 
