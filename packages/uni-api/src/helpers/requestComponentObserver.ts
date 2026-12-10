@@ -30,19 +30,20 @@ function createDatasetSnapshot(el: HTMLElement) {
   return __X__ ? createUniDOMStringMap(dataset) : dataset
 }
 
-// 在相交比很小的情况下，Chrome会返回相交为0
-function rectifyIntersectionRatio(entrie: IntersectionObserverEntry) {
+// Chrome 可能将极小的相交比例舍入为 0，此时用交集面积除以目标面积补偿。
+// 交集宽度为 0 时，高度仍可能大于 0，仅按高度补偿会把零面积交集误报为正的相交比例。
+function rectifyIntersectionRatio(entry: IntersectionObserverEntry) {
   const {
     intersectionRatio,
-    boundingClientRect: { height: overAllHeight, width: overAllWidth },
+    boundingClientRect: { height: targetHeight, width: targetWidth },
     intersectionRect: { height: intersectionHeight, width: intersectionWidth },
-  } = entrie
+  } = entry
 
   if (intersectionRatio !== 0) return intersectionRatio
 
-  return intersectionHeight === overAllHeight
-    ? intersectionWidth / overAllWidth
-    : intersectionHeight / overAllHeight
+  const targetArea = targetWidth * targetHeight
+  const intersectionArea = intersectionWidth * intersectionHeight
+  return targetArea > 0 ? intersectionArea / targetArea : 0
 }
 
 export function requestComponentObserver(
