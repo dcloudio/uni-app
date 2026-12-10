@@ -401,6 +401,46 @@ describe('IntersectionObserver 组件范围查询', () => {
     observer.disconnect()
   })
 
+  test('公共 API 仅对正面积交集补偿相交比例为 0 的情况', () => {
+    const { vm, nodes } = mountHtml('<div class="hit"></div>')
+    const callback = jest.fn()
+    const observer = createIntersectionObserver(vm)
+    observer.relativeToViewport().observe('.hit', callback)
+    const target = nodes[0]
+    const rect = (width: number, height: number) => ({ width, height })
+    const boundingClientRect = rect(200, 180)
+    observers[0].callback([
+      {
+        target,
+        boundingClientRect,
+        intersectionRatio: 0,
+        intersectionRect: rect(0, 30),
+      },
+      {
+        target,
+        boundingClientRect,
+        intersectionRatio: 0,
+        intersectionRect: rect(0.125, 0.125),
+      },
+      {
+        target,
+        boundingClientRect: rect(0, 180),
+        intersectionRatio: 0,
+        intersectionRect: rect(0, 0),
+      },
+      {
+        target,
+        boundingClientRect: rect(0, 180),
+        intersectionRatio: 1,
+        intersectionRect: rect(0, 180),
+      },
+    ])
+    expect(
+      callback.mock.calls.map(([result]) => result.intersectionRatio)
+    ).toEqual([0, (0.125 * 0.125) / (200 * 180), 0, 1])
+    observer.disconnect()
+  })
+
   test('组件之间的查询和观察器互不影响', () => {
     const firstComponent = mountHtml('<div class="hit"></div>')
     const secondComponent = mountHtml('<div class="hit"></div>')
