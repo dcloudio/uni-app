@@ -2,10 +2,15 @@
 source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-file-picker-x
 ---
 
+::: sourceCode
 ## uni-file-picker
 
-[issues](<https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-file-picker>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-file-picker-x/components/uni-file-picker>)
+> issues: https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-file-picker
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-file-picker-x/components/uni-file-picker
+
+:::
 
 文件选择上传组件，可以选择图片、视频等任意文件并上传到当前绑定的服务空间。根据 file-mediatype 自动匹配 uni.chooseImage / uni.chooseVideo / uni.chooseMedia / uni.chooseFile，App 平台默认打开系统相册。宫格和列表均基于 uni-drag-cell 支持拖拽排序
 
@@ -119,10 +124,7 @@ function upload() {
 
 
 ### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-file-picker&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-file-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 5.07 | 5.07 | 5.31 | 5.21 | 5.11 | 5.07 |
-| VDOM |  |  |  |  |  |  |
+运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: ; iOS: ; HarmonyOS: 
 
 
 ### 属性 
@@ -163,11 +165,11 @@ function upload() {
 | @delete | Function |   | 文件从列表移除时触发 |
 | @update:modelValue | Event |   | v-model 绑定值变化时触发 |
 
+<!-- UTSCOMJSON.uni-file-picker.fileFormates -->
 
 
 
-
-
+<!-- UTSCOMJSON.uni-file-picker.component_type -->
 
 
 

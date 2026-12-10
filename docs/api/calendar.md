@@ -1,163 +1,169 @@
+::: sourceCode
 ## uni.addPhoneRepeatCalendar(options) @addphonerepeatcalendar
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.device.calendar.addPhoneRepeatCalendar>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-calendar>)
+> issues: https://issues.dcloud.net.cn/?mid=api.device.calendar.addPhoneRepeatCalendar
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-calendar
+
+:::
 
 向系统日历添加重复事件
 
 ### addPhoneRepeatCalendar 兼容性 <Help /> 
-| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/calendar/wx.addPhoneRepeatCalendar.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=addPhoneRepeatCalendar&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 5.08 | 5.08 | 5.08 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/device/calendar/wx.addPhoneRepeatCalendar.html","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=addPhoneRepeatCalendar&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.08","5.08","5.08"]],"rowMetadata":[{"group":0,"environment":"page"}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **AddPhoneRepeatCalendarOptions** | 是 | Web: x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=addPhoneRepeatCalendar&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 向系统日历添加重复事件的参数 |
+| options | **AddPhoneRepeatCalendarOptions** | 是 | Web: x; 支付宝小程序: x | 向系统日历添加重复事件的参数 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| title | string | 是 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 日历事件标题 |
-| startTime | number | 是 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 开始时间的 unix 时间戳 (1970年1月1日开始所经过的秒数) |
-| allDay | boolean | 否 | false | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 是否全天事件，默认 false |
-| notes | string | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 事件说明 |
-| location | string | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 事件位置 |
-| endTime | number | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 结束时间的 unix 时间戳，默认与开始时间相同 |
-| alarm | boolean | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 是否提醒，默认 true |
-| alarmOffset | number | 否 | 0 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 提醒提前量，单位秒，默认 0 表示开始时提醒 |
-| path | string | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 跳转小程序路径，必须要和 signature 一起使用，填入后会自动生成跳转链接拼接在事件说明中 |
-| signature | string | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 仅微信小程序支持，App 平台保留该字段但不会使用，跳转小程序路径签名，必须要和 path 一起使用，用 session_key 对 path 签名得到的结果，即 hmac_sha256(session_key, path)。 |
-| repeatInterval | string | 是 | month | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 重复周期，默认 month 每月重复 |
-| repeatEndTime | number | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 重复周期结束时间的 unix 时间戳，不填表示一直重复 |
-| success | (res: [AddPhoneRepeatCalendarSuccess](#addphonerepeatcalendarsuccess-values)) => void | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 接口调用成功的回调函数 |
-| fail | (res: [AddPhoneRepeatCalendarFail](#addphonerepeatcalendarfail-values)) => void | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 接口调用失败的回调函数 |
-| complete | (res: [AddPhoneRepeatCalendarSuccess](#addphonerepeatcalendarsuccess-values) \| [AddPhoneRepeatCalendarFail](#addphonerepeatcalendarfail-values)) => void | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 接口调用结束的回调函数（调用成功、失败都会执行） |
-| description | string | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 事件说明<br/> | 
+| title | string | 是 |  | Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 日历事件标题 |
+| startTime | number | 是 |  | Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 开始时间的 unix 时间戳 (1970年1月1日开始所经过的秒数) |
+| allDay | boolean | 否 | false | Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 是否全天事件，默认 false |
+| notes | string | 否 |  | Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 事件说明 |
+| location | string | 否 |  | Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 事件位置 |
+| endTime | number | 否 |  | Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 结束时间的 unix 时间戳，默认与开始时间相同 |
+| alarm | boolean | 否 |  | Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 是否提醒，默认 true |
+| alarmOffset | number | 否 | 0 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 提醒提前量，单位秒，默认 0 表示开始时提醒 |
+| path | string | 否 |  | Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 跳转小程序路径，必须要和 signature 一起使用，填入后会自动生成跳转链接拼接在事件说明中 |
+| signature | string | 否 |  | Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 仅微信小程序支持，App 平台保留该字段但不会使用，跳转小程序路径签名，必须要和 path 一起使用，用 session_key 对 path 签名得到的结果，即 hmac_sha256(session_key, path)。 |
+| repeatInterval | string | 是 | month | Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 重复周期，默认 month 每月重复 |
+| repeatEndTime | number | 否 |  | Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 重复周期结束时间的 unix 时间戳，不填表示一直重复 |
+| success | (res: [AddPhoneRepeatCalendarSuccess](#addphonerepeatcalendarsuccess-values)) => void | 否 |  | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 接口调用成功的回调函数 |
+| fail | (res: [AddPhoneRepeatCalendarFail](#addphonerepeatcalendarfail-values)) => void | 否 |  | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 接口调用失败的回调函数 |
+| complete | (res: [AddPhoneRepeatCalendarSuccess](#addphonerepeatcalendarsuccess-values) \| [AddPhoneRepeatCalendarFail](#addphonerepeatcalendarfail-values)) => void | 否 |  | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 接口调用结束的回调函数（调用成功、失败都会执行） |
+| description | string | 否 |  | Web: x; 微信小程序: 4.41; 支付宝小程序: x | 事件说明<br/> | 
 
 ##### repeatInterval 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| "day" | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 每天重复 |
-| "week" | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 每周重复 |
-| "month" | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 每月重复。该模式日期不能大于 28 日 |
-| "year" | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 每年重复 |
+| "day" | Web: x; 支付宝小程序: x | 每天重复 |
+| "week" | Web: x; 支付宝小程序: x | 每周重复 |
+| "month" | Web: x; 支付宝小程序: x | 每月重复。该模式日期不能大于 28 日 |
+| "year" | Web: x; 支付宝小程序: x | 每年重复 |
 
 #### AddPhoneRepeatCalendarSuccess 的属性值 @addphonerepeatcalendarsuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 #### AddPhoneRepeatCalendarFail 的属性值 @addphonerepeatcalendarfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 错误码 |
-| errSubject | string | 是 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 统一错误主题（模块）名称 |
-| data | any | 否 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 错误信息中包含的数据 |
+| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 错误码 |
+| errSubject | string | 是 | Web: x; 支付宝小程序: x | 统一错误主题（模块）名称 |
+| data | any | 否 | Web: x; 支付宝小程序: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |  |
+| errMsg | string | 是 | Web: x; 支付宝小程序: x |  |
 
 #### errCode 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 601 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | title is required |
-| 602 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | startTime is invalid |
-| 603 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | endTime is invalid |
-| 604 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | alarmOffset requires alarm |
-| 606 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | repeat rule is invalid |
-| 607 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | calendar service is unavailable |
-| 608 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | add calendar event failed |
-| 609 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | calendar creation canceled |
+| 601 | Web: x; 支付宝小程序: x | title is required |
+| 602 | Web: x; 支付宝小程序: x | startTime is invalid |
+| 603 | Web: x; 支付宝小程序: x | endTime is invalid |
+| 604 | Web: x; 支付宝小程序: x | alarmOffset requires alarm |
+| 606 | Web: x; 支付宝小程序: x | repeat rule is invalid |
+| 607 | Web: x; 支付宝小程序: x | calendar service is unavailable |
+| 608 | Web: x; 支付宝小程序: x | add calendar event failed |
+| 609 | Web: x; 支付宝小程序: x | calendar creation canceled |
 
 
 
 
 
 
+<!-- UTSAPIJSON.addPhoneRepeatCalendar.example -->
 
 
 
-
+::: sourceCode
 ## uni.addPhoneCalendar(options) @addphonecalendar
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.device.calendar.addPhoneCalendar>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-calendar>)
+> issues: https://issues.dcloud.net.cn/?mid=api.device.calendar.addPhoneCalendar
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-calendar
+
+:::
 
 向系统日历添加事件
 
 ### addPhoneCalendar 兼容性 <Help /> 
-| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/calendar/wx.addPhoneCalendar.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=addPhoneCalendar&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 5.08 | 5.08 | 5.08 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/device/calendar/wx.addPhoneCalendar.html","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=addPhoneCalendar&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.08","5.08","5.08"]],"rowMetadata":[{"group":0,"environment":"page"}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **AddPhoneCalendarOptions** | 是 | Web: x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=addPhoneCalendar&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 向系统日历添加事件的参数 |
+| options | **AddPhoneCalendarOptions** | 是 | Web: x; 支付宝小程序: x | 向系统日历添加事件的参数 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| title | string | 是 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 日历事件标题 |
-| startTime | number | 是 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 开始时间的 unix 时间戳 |
-| allDay | boolean | 否 | false | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 是否全天事件，默认 false |
-| notes | string | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 事件说明 |
-| location | string | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 事件位置 |
-| endTime | number | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 结束时间的 unix 时间戳，默认与开始时间相同 |
-| alarm | boolean | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 结束时间的 unix 时间戳，默认与开始时间相同 |
-| alarmOffset | number | 否 | 0 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 提醒提前量，单位秒，默认 0 表示开始时提醒 |
-| path | string | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 跳转小程序路径，必须要和 signature 一起使用，填入后会自动生成跳转链接拼接在事件说明中 |
-| signature | string | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 仅微信小程序支持，App 平台保留该字段但不会使用，跳转小程序路径签名，必须要和 path 一起使用，用 session_key 对 path 签名得到的结果，即 hmac_sha256(session_key, path)。 |
-| success | (res: [AddPhoneCalendarSuccess](#addphonecalendarsuccess-values)) => void | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 接口调用成功的回调函数 |
-| fail | (res: [AddPhoneCalendarFail](#addphonecalendarfail-values)) => void | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 接口调用失败的回调函数 |
-| complete | (res: [AddPhoneCalendarSuccess](#addphonecalendarsuccess-values) \| [AddPhoneCalendarFail](#addphonecalendarfail-values)) => void | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 接口调用结束的回调函数（调用成功、失败都会执行） |
-| description | string | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 事件说明<br/> | 
+| title | string | 是 |  | Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 日历事件标题 |
+| startTime | number | 是 |  | Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 开始时间的 unix 时间戳 |
+| allDay | boolean | 否 | false | Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 是否全天事件，默认 false |
+| notes | string | 否 |  | Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 事件说明 |
+| location | string | 否 |  | Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 事件位置 |
+| endTime | number | 否 |  | Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 结束时间的 unix 时间戳，默认与开始时间相同 |
+| alarm | boolean | 否 |  | Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 结束时间的 unix 时间戳，默认与开始时间相同 |
+| alarmOffset | number | 否 | 0 | Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 提醒提前量，单位秒，默认 0 表示开始时提醒 |
+| path | string | 否 |  | Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 跳转小程序路径，必须要和 signature 一起使用，填入后会自动生成跳转链接拼接在事件说明中 |
+| signature | string | 否 |  | Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.09; iOS: 5.09; HarmonyOS: 5.09 | 仅微信小程序支持，App 平台保留该字段但不会使用，跳转小程序路径签名，必须要和 path 一起使用，用 session_key 对 path 签名得到的结果，即 hmac_sha256(session_key, path)。 |
+| success | (res: [AddPhoneCalendarSuccess](#addphonecalendarsuccess-values)) => void | 否 |  | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 接口调用成功的回调函数 |
+| fail | (res: [AddPhoneCalendarFail](#addphonecalendarfail-values)) => void | 否 |  | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 接口调用失败的回调函数 |
+| complete | (res: [AddPhoneCalendarSuccess](#addphonecalendarsuccess-values) \| [AddPhoneCalendarFail](#addphonecalendarfail-values)) => void | 否 |  | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 接口调用结束的回调函数（调用成功、失败都会执行） |
+| description | string | 否 |  | Web: x; 微信小程序: 4.41; 支付宝小程序: x | 事件说明<br/> | 
 
 #### AddPhoneCalendarSuccess 的属性值 @addphonecalendarsuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
+| errMsg | string | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 |
 
 #### AddPhoneCalendarFail 的属性值 @addphonecalendarfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 错误码 |
-| errSubject | string | 是 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 统一错误主题（模块）名称 |
-| data | any | 否 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 错误信息中包含的数据 |
+| errCode | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 错误码 |
+| errSubject | string | 是 | Web: x; 支付宝小程序: x | 统一错误主题（模块）名称 |
+| data | any | 否 | Web: x; 支付宝小程序: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |  |
+| errMsg | string | 是 | Web: x; 支付宝小程序: x |  |
 
 #### errCode 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 601 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | title is required |
-| 602 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | startTime is invalid |
-| 603 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | endTime is invalid |
-| 604 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | alarmOffset requires alarm |
-| 606 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | repeat rule is invalid |
-| 607 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | calendar service is unavailable |
-| 608 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | add calendar event failed |
-| 609 | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | calendar creation canceled |
+| 601 | Web: x; 支付宝小程序: x | title is required |
+| 602 | Web: x; 支付宝小程序: x | startTime is invalid |
+| 603 | Web: x; 支付宝小程序: x | endTime is invalid |
+| 604 | Web: x; 支付宝小程序: x | alarmOffset requires alarm |
+| 606 | Web: x; 支付宝小程序: x | repeat rule is invalid |
+| 607 | Web: x; 支付宝小程序: x | calendar service is unavailable |
+| 608 | Web: x; 支付宝小程序: x | add calendar event failed |
+| 609 | Web: x; 支付宝小程序: x | calendar creation canceled |
 
 
 
 
 
 
-
+<!-- UTSAPIJSON.addPhoneCalendar.example -->
 
 
 
@@ -728,7 +734,7 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 
 
 ### tips

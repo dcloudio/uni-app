@@ -2,10 +2,15 @@
 source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-index-bar
 ---
 
+::: sourceCode
 ## uni-index-bar
 
-[issues](<https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-index-bar>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-index-bar/components/uni-index-bar>)
+> issues: https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-index-bar
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-index-bar/components/uni-index-bar
+
+:::
 
 索引列表组件
 
@@ -114,25 +119,22 @@ const onSelect = (index: string) => {
 
 
 ### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-index-bar&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-index-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 5.07 | 5.08 | 5.31 | 5.21 | 5.11 | 5.07 |
-| VDOM |  |  |  | 5.07 | 5.07 | 5.07 |
+运行环境: Vapor; Web: 5.07; 微信小程序: 5.08; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.08; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| indexs | string | "A\nB\nC\nD\nE\nF\nG\nH\nI\nJ\nK\nL\nM\nN\nO\nP\nQ\nR\nS\nT\nU\nV\nW\nX\nY\nZ" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-index-bar&sector=miniprogram>): 5.08; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-index-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.07<br/>VDOM: Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 索引字符列表，使用换行符 \n 分隔，每行作为一个索引项 |
-| indicator-view-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-index-bar&sector=miniprogram>): 5.08; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-index-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.07<br/>VDOM: Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 指示器容器的自定义样式类，触摸时显示当前索引的气泡 |
-| indicator-text-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-index-bar&sector=miniprogram>): 5.08; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-index-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.07<br/>VDOM: Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 指示器内文字的自定义样式类 |
+| indexs | string | "A\nB\nC\nD\nE\nF\nG\nH\nI\nJ\nK\nL\nM\nN\nO\nP\nQ\nR\nS\nT\nU\nV\nW\nX\nY\nZ" | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.08; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.08; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 索引字符列表，使用换行符 \n 分隔，每行作为一个索引项 |
+| indicator-view-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.08; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.08; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 指示器容器的自定义样式类，触摸时显示当前索引的气泡 |
+| indicator-text-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.08; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.08; 支付宝小程序: 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 指示器内文字的自定义样式类 |
 | @select | Event |   |   | 选择索引时触发，参数为当前选择的索引字符，类型为 string |
 
+<!-- UTSCOMJSON.uni-index-bar.fileFormates -->
 
 
 
-
-
+<!-- UTSCOMJSON.uni-index-bar.component_type -->
 
 
 

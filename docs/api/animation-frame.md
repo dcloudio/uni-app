@@ -3,17 +3,14 @@
 在下一次重绘之前，调用用户提供的回调函数
 
 ### requestAnimationFrame 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=requestAnimationFrame&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=requestAnimationFrame&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| uni-app x | 4.0 | x | x | 4.25 | 4.25 | 4.61 |
-| VDOM UTS 插件 |  |  |  |  | x |  |
+运行环境: uni-app x; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 4.25; iOS: x; HarmonyOS: 
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| callback | (timestamp: number) => void | 是 | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=requestAnimationFrame&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=requestAnimationFrame&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 下一次重绘前执行的回调函数，timestamp 为时间戳。 | 
+| callback | (timestamp: number) => void | 是 | 微信小程序: x; 支付宝小程序: x | 下一次重绘前执行的回调函数，timestamp 为时间戳。 | 
 
 
 
@@ -34,17 +31,14 @@
 取消一个先前通过调用 requestAnimationFrame() 方法添加到计划中的动画帧请求
 
 ### cancelAnimationFrame 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=cancelAnimationFrame&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=cancelAnimationFrame&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| uni-app x | 4.0 | x | x | 4.25 | 4.25 | 4.61 |
-| VDOM UTS 插件 |  |  |  |  | x |  |
+运行环境: uni-app x; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 4.25; iOS: x; HarmonyOS: 
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| taskId | number | 是 | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=cancelAnimationFrame&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=cancelAnimationFrame&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | requestAnimationFrame 返回的请求 ID。 | 
+| taskId | number | 是 | 微信小程序: x; 支付宝小程序: x | requestAnimationFrame 返回的请求 ID。 | 
 
 
 

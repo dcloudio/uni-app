@@ -1,37 +1,37 @@
 <!-- ## custom-tab-bar -->
 
+::: sourceCode
 ## custom-tab-bar
 
-[issues](<https://issues.dcloud.net.cn/?mid=component.page-meta.custom-tab-bar>)
+> issues: https://issues.dcloud.net.cn/?mid=component.page-meta.custom-tab-bar
 
+:::
 
 自定义tabBar
 
 
 ### 兼容性 <Help />
-| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=custom-tab-bar&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=custom-tab-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- |
-| 4.24 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=custom-tab-bar&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=custom-tab-bar&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["4.24","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"rowMetadata":[{"group":0,"environment":"page"}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 属性 
 | 名称 | 类型 | 兼容性 | 描述 |
 | :- | :- |  :-: | :- |
-| direction | string | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=custom-tab-bar&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=custom-tab-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: x; iOS: x | 选项的排列方向 |
-| show-icon | boolean | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=custom-tab-bar&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=custom-tab-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: x; iOS: x | 是否显示icon |
-| selected | number | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=custom-tab-bar&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=custom-tab-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: x; iOS: x | 选中的tabBar选项索引值 |
-| @onTabItemTap | (event: [OnTabItemTapOption](#ontabitemtapoption)) => void | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=custom-tab-bar&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=custom-tab-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: x; iOS: x | 点击自定义 tabBar 触发事件，detail = {index, pagePath, text} |
+| direction | string | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x | 选项的排列方向 |
+| show-icon | boolean | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x | 是否显示icon |
+| selected | number | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x | 选中的tabBar选项索引值 |
+| @onTabItemTap | (event: [OnTabItemTapOption](#ontabitemtapoption)) => void | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x | 点击自定义 tabBar 触发事件，detail = {index, pagePath, text} |
 
 #### direction 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| horizontal | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x; HarmonyOS: x | 选项的排列方向水平 |
-| vertical | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x; HarmonyOS: x | 选项的排列方向垂直 |
+| horizontal | Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 选项的排列方向水平 |
+| vertical | Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 选项的排列方向垂直 |
 
 
 
-
+<!-- UTSCOMJSON.custom-tab-bar.component_type -->
 
 
 

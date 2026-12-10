@@ -43,10 +43,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -58,20 +58,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onPreAttachFragment.tutorial -->
 
 #### onAttachFragment(params, fragment)
 
@@ -87,10 +81,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -102,20 +96,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onAttachFragment.tutorial -->
 
 #### onPreUserInteraction(params)
 
@@ -130,10 +118,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -145,20 +133,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onPreUserInteraction.tutorial -->
 
 #### onUserInteraction(params)
 
@@ -173,10 +155,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -188,20 +170,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onUserInteraction.tutorial -->
 
 #### onPictureInPictureModeChanged(params)
 
@@ -216,10 +192,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -231,20 +207,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.82 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.82; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onPictureInPictureModeChanged.tutorial -->
 
 #### onPreUserLeaveHint(params)
 
@@ -259,10 +229,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -274,20 +244,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onPreUserLeaveHint.tutorial -->
 
 #### onUserLeaveHint(params)
 
@@ -302,10 +266,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -317,20 +281,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onUserLeaveHint.tutorial -->
 
 #### onPreActivityResult(params, requestCode, resultCode, data)
 
@@ -348,10 +306,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -363,20 +321,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onPreActivityResult.tutorial -->
 
 #### onActivityResult(params, requestCode, resultCode, data)
 
@@ -394,10 +346,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -409,20 +361,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onActivityResult.tutorial -->
 
 #### onPreRequestPermissionsResult(params, requestCode, permissions, grantResults)
 
@@ -440,10 +386,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -455,20 +401,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onPreRequestPermissionsResult.tutorial -->
 
 #### onRequestPermissionsResult(params, requestCode, permissions, grantResults)
 
@@ -486,10 +426,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -501,20 +441,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onRequestPermissionsResult.tutorial -->
 
 #### onPreApplyThemeResource(params, theme, resid, first)
 
@@ -532,10 +466,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -547,20 +481,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onPreApplyThemeResource.tutorial -->
 
 #### onApplyThemeResource(params, theme, resid, first)
 
@@ -578,10 +506,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -593,20 +521,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onApplyThemeResource.tutorial -->
 
 #### onPreCreateView(params, parent, name, context, attrs)
 
@@ -625,10 +547,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -640,20 +562,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onPreCreateView.tutorial -->
 
 #### onCreateView(params, parent, name, context, attrs)
 
@@ -672,10 +588,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -687,20 +603,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onCreateView.tutorial -->
 
 #### onPreTitleChanged(params, title, color)
 
@@ -717,10 +627,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -732,20 +642,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onPreTitleChanged.tutorial -->
 
 #### onTitleChanged(params, title, color)
 
@@ -762,10 +666,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -777,20 +681,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onTitleChanged.tutorial -->
 
 #### onPreChildTitleChanged(params, childActivity, title)
 
@@ -807,10 +705,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -822,20 +720,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onPreChildTitleChanged.tutorial -->
 
 #### onChildTitleChanged(params, childActivity, title)
 
@@ -852,10 +744,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -867,20 +759,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onChildTitleChanged.tutorial -->
 
 #### onPreContextMenuClosed(params, menu)
 
@@ -896,10 +782,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -911,20 +797,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onPreContextMenuClosed.tutorial -->
 
 #### onContextMenuClosed(params, menu)
 
@@ -940,10 +820,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -955,20 +835,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onContextMenuClosed.tutorial -->
 
 #### onPreCreateContextMenu(params, menu, v, menuInfo)
 
@@ -986,10 +860,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -1001,20 +875,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onPreCreateContextMenu.tutorial -->
 
 #### onCreateContextMenu(params, menu, v, menuInfo)
 
@@ -1032,10 +900,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -1047,20 +915,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onCreateContextMenu.tutorial -->
 
 #### onPreOptionsMenuClosed(params, menu)
 
@@ -1076,10 +938,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -1091,20 +953,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onPreOptionsMenuClosed.tutorial -->
 
 #### onOptionsMenuClosed(params, menu)
 
@@ -1120,10 +976,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -1135,20 +991,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onOptionsMenuClosed.tutorial -->
 
 #### onPrePrepareNavigateUpTaskStack(params, builder)
 
@@ -1164,10 +1014,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -1179,20 +1029,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onPrePrepareNavigateUpTaskStack.tutorial -->
 
 #### onPrepareNavigateUpTaskStack(params, builder)
 
@@ -1208,10 +1052,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -1223,20 +1067,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onPrepareNavigateUpTaskStack.tutorial -->
 
 #### onPreProvideAssistData(params, data)
 
@@ -1252,10 +1090,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -1267,20 +1105,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onPreProvideAssistData.tutorial -->
 
 #### onProvideAssistData(params, data)
 
@@ -1296,10 +1128,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -1311,20 +1143,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onProvideAssistData.tutorial -->
 
 #### onPreProvideAssistContent(params, outContent)
 
@@ -1340,10 +1166,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -1355,20 +1181,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onPreProvideAssistContent.tutorial -->
 
 #### onProvideAssistContent(params, outContent)
 
@@ -1384,10 +1204,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -1399,20 +1219,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityCallback.onProvideAssistContent.tutorial -->
 
 ## UniActivityComponentCallback
 
@@ -1434,10 +1248,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -1449,20 +1263,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityComponentCallback.onPreConfigurationChanged.tutorial -->
 
 #### onConfigurationChanged(params, newConfig)
 
@@ -1478,10 +1286,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -1493,20 +1301,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityComponentCallback.onConfigurationChanged.tutorial -->
 
 #### onPreLowMemory(params)
 
@@ -1521,10 +1323,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -1536,20 +1338,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityComponentCallback.onPreLowMemory.tutorial -->
 
 #### onLowMemory(params)
 
@@ -1564,10 +1360,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -1579,20 +1375,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityComponentCallback.onLowMemory.tutorial -->
 
 #### onPreTrimMemory(params, level)
 
@@ -1608,10 +1398,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -1623,20 +1413,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityComponentCallback.onPreTrimMemory.tutorial -->
 
 #### onTrimMemory(params, level)
 
@@ -1652,10 +1436,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -1667,20 +1451,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityComponentCallback.onTrimMemory.tutorial -->
 
 ## UniActivityKeyEventCallback
 
@@ -1703,10 +1481,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -1718,20 +1496,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityKeyEventCallback.onPreKeyDown.tutorial -->
 
 #### onKeyDown(params, keyCode, event)
 
@@ -1748,10 +1520,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -1763,20 +1535,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityKeyEventCallback.onKeyDown.tutorial -->
 
 #### onPreKeyLongPress(params, keyCode, event)
 
@@ -1793,10 +1559,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -1808,20 +1574,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityKeyEventCallback.onPreKeyLongPress.tutorial -->
 
 #### onKeyLongPress(params, keyCode, event)
 
@@ -1838,10 +1598,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -1853,20 +1613,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityKeyEventCallback.onKeyLongPress.tutorial -->
 
 #### onPreKeyUp(params, keyCode, event)
 
@@ -1883,10 +1637,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -1898,20 +1652,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityKeyEventCallback.onPreKeyUp.tutorial -->
 
 #### onKeyUp(params, keyCode, event)
 
@@ -1928,10 +1676,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -1943,20 +1691,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityKeyEventCallback.onKeyUp.tutorial -->
 
 #### onPreKeyMultiple(params, keyCode, repeatCount, event)
 
@@ -1974,10 +1716,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -1989,20 +1731,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityKeyEventCallback.onPreKeyMultiple.tutorial -->
 
 #### onKeyMultiple(params, keyCode, repeatCount, event)
 
@@ -2020,10 +1756,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -2035,20 +1771,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityKeyEventCallback.onKeyMultiple.tutorial -->
 
 ## UniActivityLifeCycleCallback
 
@@ -2070,10 +1800,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -2085,20 +1815,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityLifeCycleCallback.onPreCreate.tutorial -->
 
 #### onCreate(params, savedInstanceState)
 
@@ -2114,10 +1838,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -2129,20 +1853,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityLifeCycleCallback.onCreate.tutorial -->
 
 #### onPreStart(params)
 
@@ -2157,10 +1875,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -2172,20 +1890,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityLifeCycleCallback.onPreStart.tutorial -->
 
 #### onStart(params)
 
@@ -2200,10 +1912,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -2215,20 +1927,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityLifeCycleCallback.onStart.tutorial -->
 
 #### onPreRestart(params)
 
@@ -2243,10 +1949,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -2258,20 +1964,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityLifeCycleCallback.onPreRestart.tutorial -->
 
 #### onRestart(params)
 
@@ -2286,10 +1986,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -2301,20 +2001,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityLifeCycleCallback.onRestart.tutorial -->
 
 #### onPreResume(params)
 
@@ -2329,10 +2023,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -2344,20 +2038,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityLifeCycleCallback.onPreResume.tutorial -->
 
 #### onResume(params)
 
@@ -2372,10 +2060,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -2387,20 +2075,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityLifeCycleCallback.onResume.tutorial -->
 
 #### onPrePause(params)
 
@@ -2415,10 +2097,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -2430,20 +2112,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityLifeCycleCallback.onPrePause.tutorial -->
 
 #### onPause(params)
 
@@ -2458,10 +2134,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -2473,20 +2149,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityLifeCycleCallback.onPause.tutorial -->
 
 #### onPreStop(params)
 
@@ -2501,10 +2171,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -2516,20 +2186,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityLifeCycleCallback.onPreStop.tutorial -->
 
 #### onStop(params)
 
@@ -2544,10 +2208,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -2559,20 +2223,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityLifeCycleCallback.onStop.tutorial -->
 
 #### onPreDestroy(params)
 
@@ -2587,10 +2245,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -2602,20 +2260,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityLifeCycleCallback.onPreDestroy.tutorial -->
 
 #### onDestroy(params)
 
@@ -2630,10 +2282,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -2645,20 +2297,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityLifeCycleCallback.onDestroy.tutorial -->
 
 ## UniActivityWindowCallback
 
@@ -2679,10 +2325,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -2694,20 +2340,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onPreDetachedFromWindow.tutorial -->
 
 #### onDetachedFromWindow(params)
 
@@ -2722,10 +2362,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -2737,20 +2377,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onDetachedFromWindow.tutorial -->
 
 #### onPreContentChanged(params)
 
@@ -2765,10 +2399,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -2780,20 +2414,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onPreContentChanged.tutorial -->
 
 #### onContentChanged(params)
 
@@ -2808,10 +2436,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -2823,20 +2451,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onContentChanged.tutorial -->
 
 #### onPreWindowAttributesChanged(params, attrs)
 
@@ -2852,10 +2474,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -2867,20 +2489,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onPreWindowAttributesChanged.tutorial -->
 
 #### onWindowAttributesChanged(params, attrs)
 
@@ -2896,10 +2512,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -2911,20 +2527,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onWindowAttributesChanged.tutorial -->
 
 #### onPreWindowFocusChanged(params, hasFocus)
 
@@ -2940,10 +2550,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -2955,20 +2565,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onPreWindowFocusChanged.tutorial -->
 
 #### onWindowFocusChanged(params, hasFocus)
 
@@ -2984,10 +2588,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -2999,20 +2603,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onWindowFocusChanged.tutorial -->
 
 #### onPreAttachedToWindow(params)
 
@@ -3027,10 +2625,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -3042,20 +2640,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onPreAttachedToWindow.tutorial -->
 
 #### onAttachedToWindow(params)
 
@@ -3070,10 +2662,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -3085,20 +2677,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onAttachedToWindow.tutorial -->
 
 #### onPrePanelClosed(params, featureId, menu)
 
@@ -3115,10 +2701,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -3130,20 +2716,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onPrePanelClosed.tutorial -->
 
 #### onPanelClosed(params, featureId, menu)
 
@@ -3160,10 +2740,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -3175,20 +2755,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onPanelClosed.tutorial -->
 
 #### onPreSearchRequested(params)
 
@@ -3203,10 +2777,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -3218,20 +2792,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onPreSearchRequested.tutorial -->
 
 #### onSearchRequested(params)
 
@@ -3246,10 +2814,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） | 
 
 
 **返回值**
@@ -3261,20 +2829,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onSearchRequested.tutorial -->
 
 #### onPreWindowStartingActionMode(params, callback)
 
@@ -3290,10 +2852,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -3305,20 +2867,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onPreWindowStartingActionMode.tutorial -->
 
 #### onWindowStartingActionMode(params, callback)
 
@@ -3334,10 +2890,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -3349,20 +2905,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onWindowStartingActionMode.tutorial -->
 
 #### onPreWindowStartingActionMode(params, callback, type)_1
 
@@ -3378,10 +2928,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -3393,20 +2943,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onPreWindowStartingActionMode_1.tutorial -->
 
 #### onWindowStartingActionMode(params, callback, type)_1
 
@@ -3423,10 +2967,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -3438,20 +2982,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onWindowStartingActionMode_1.tutorial -->
 
 #### onPreActionModeFinished(params, mode)
 
@@ -3467,10 +3005,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -3482,20 +3020,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onPreActionModeFinished.tutorial -->
 
 #### onActionModeFinished(params, mode)
 
@@ -3511,10 +3043,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -3526,20 +3058,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onActionModeFinished.tutorial -->
 
 #### onPreActionModeStarted(params, mode)
 
@@ -3555,10 +3081,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -3570,20 +3096,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onPreActionModeStarted.tutorial -->
 
 #### onActionModeStarted(params, mode)
 
@@ -3599,10 +3119,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -3614,20 +3134,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onActionModeStarted.tutorial -->
 
 #### onPreProvideKeyboardShortcuts(params, data, menu, deviceId)
 
@@ -3645,10 +3159,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -3660,20 +3174,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onPreProvideKeyboardShortcuts.tutorial -->
 
 #### onProvideKeyboardShortcuts(params, data, menu, deviceId)
 
@@ -3691,10 +3199,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -3706,20 +3214,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onProvideKeyboardShortcuts.tutorial -->
 
 #### onPrePointerCaptureChanged(params, hasCapture)
 
@@ -3735,10 +3237,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -3750,20 +3252,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onPrePointerCaptureChanged.tutorial -->
 
 #### onPointerCaptureChanged(params, hasCapture)
 
@@ -3779,10 +3275,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -3794,20 +3290,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.onPointerCaptureChanged.tutorial -->
 
 #### dispatchPreKeyEvent(params, event)
 
@@ -3823,10 +3313,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -3838,20 +3328,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.dispatchPreKeyEvent.tutorial -->
 
 #### dispatchKeyEvent(params, event)
 
@@ -3867,10 +3351,10 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| activity | Activity | 是 | Vapor: Android: x<br/>VDOM: Android: 4.62 | 当前activity示例 |
-| pageRoute | string | 是 | Vapor: Android: x<br/>VDOM: Android: 4.18 | 页面路由地址 |
+| activity | Activity | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.62 | 当前activity示例 |
+| pageRoute | string | 是 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18 | 页面路由地址 |
 | result | any | 否 | Android: 4.18 | 如果对应的方法有返回值，会在on函数触发时将系统返回值赋给result，作为入参传递给开发者，但在onPreXXX里该值为null |
-| returnResult | any | 否 | Vapor: Android: x<br/>VDOM: Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
+| returnResult | any | 否 | 运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 5.01 | 如果对应的方法有返回值，开发者需要将返回值赋给returnResult，作为出参传递给系统，可用于按键事件拦截（阻止事件继续传递） |
 
 
 **返回值**
@@ -3882,20 +3366,14 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Android |
-| --- | --- |
-| Vapor | x |
-| VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+运行环境: Vapor; Android: x; 运行环境: VDOM; Android: 4.18; 运行环境: Vapor UTS 插件; Android: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 |
-| --- |
-| x |
+Android UTS 插件: x
 
 
-
+<!-- UTSJSON.UniActivityWindowCallback.dispatchKeyEvent.tutorial -->
 
 ## 示例
 

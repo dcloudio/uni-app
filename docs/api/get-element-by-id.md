@@ -1,9 +1,14 @@
 <!-- ## uni.getElementById(id) @getelementbyid -->
 
+::: sourceCode
 ## uni.getElementById(id) @getelementbyid
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.dom.getElementById>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-getElementById>)
+> issues: https://issues.dcloud.net.cn/?mid=api.dom.getElementById
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-getElementById
+
+:::
 
 返回一个匹配特定 ID 的元素， 如果不存在，返回 null。\
 如果需要获取指定的节点类型，需要使用 as 进行类型转换。\
@@ -11,11 +16,7 @@ ID 区分大小写，且应该是唯一的。如果存在多个匹配的元素�
 
 
 ### getElementById 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getElementById&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getElementById&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 5.21 | 5.11 | 5.0 |
-| VDOM |  |  |  | 3.91 | 4.11 | 4.61 |
-| VDOM UTS 插件 |  |  |  |  | 4.25 |  |
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.25; HarmonyOS: 4.61
 
 
 **注意：** \
@@ -186,5 +187,5 @@ uni是全局api，本方法获取的元素，是页面栈栈顶（不包括 dial
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

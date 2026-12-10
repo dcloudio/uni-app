@@ -80,18 +80,14 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| √ | √ | √ |
+Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.Constructor.tutorial -->
 
 ### new(value : number \| string) : Date;@Constructor(value)
 
@@ -122,18 +118,14 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| √ | √ | √ |
+Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.Constructor_1.tutorial -->
 
 ### new(year : number, monthIndex : number, date ?: number, hours ?: number, minutes ?: number, seconds ?: number, ms ?: number) : Date;@Constructor(year, monthIndex, date?, hours?, minutes?, seconds?, ms?)
 
@@ -170,18 +162,14 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| √ | √ | √ |
+Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.Constructor_2.tutorial -->
 
 
 ## 静态方法
@@ -218,15 +206,11 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| √ | √ | √ |
+Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
 ### UTC(year, monthIndex, date?, hours?, minutes?, seconds?, ms?)
@@ -251,23 +235,19 @@ let date = new Date("Hello World")
 | number | 一个数字，表示从 1970 年 1 月 1 日 00:00:00 UTC 到给定时间的毫秒数。 | 
 
 
-
+<!-- UTSJSON.Date.UTC.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 4.71 | x | 4.61 |
+Web: 4.0; Android: 4.71; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 4.71 | x | √ |
+Android UTS 插件: 4.71; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.UTC.tutorial -->
 
 ## 实例方法
 
@@ -298,15 +278,11 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 3.90 | √ | √ |
+Android UTS 插件: 3.90; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
 ### toDateString()
@@ -334,15 +310,11 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 3.90 | √ | √ |
+Android UTS 插件: 3.90; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
 ### toTimeString()
@@ -370,18 +342,14 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | x | 4.61 |
+Web: 4.0; Android: 3.90; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 3.90 | x | √ |
+Android UTS 插件: 3.90; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.toTimeString.tutorial -->
 
 ### toLocaleString()
 
@@ -395,23 +363,19 @@ let date = new Date("Hello World")
 | string | 
 
 
-
+<!-- UTSJSON.Date.toLocaleString.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 4.71 | x | 4.61 |
+Web: 4.0; Android: 4.71; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 4.71 | x | √ |
+Android UTS 插件: 4.71; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.toLocaleString.tutorial -->
 
 ### toLocaleDateString()
 
@@ -425,23 +389,19 @@ let date = new Date("Hello World")
 | string | 
 
 
-
+<!-- UTSJSON.Date.toLocaleDateString.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 4.71 | x | 4.61 |
+Web: 4.0; Android: 4.71; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 4.71 | x | √ |
+Android UTS 插件: 4.71; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.toLocaleDateString.tutorial -->
 
 ### toLocaleTimeString()
 
@@ -455,23 +415,19 @@ let date = new Date("Hello World")
 | string | 
 
 
-
+<!-- UTSJSON.Date.toLocaleTimeString.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 4.71 | x | 4.61 |
+Web: 4.0; Android: 4.71; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 4.71 | x | √ |
+Android UTS 插件: 4.71; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.toLocaleTimeString.tutorial -->
 
 ### valueOf()
 
@@ -498,18 +454,14 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 4.71 | x | 4.61 |
+Web: 4.0; Android: 4.71; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 4.71 | x | √ |
+Android UTS 插件: 4.71; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.valueOf.tutorial -->
 
 ### toISOString()
 
@@ -536,15 +488,11 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 4.11 | x | 4.61 |
+Web: 4.0; Android: 4.11; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 4.11 | x | √ |
+Android UTS 插件: 4.11; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
 ### toUTCString()
@@ -559,23 +507,19 @@ let date = new Date("Hello World")
 | string | 
 
 
-
+<!-- UTSJSON.Date.toUTCString.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 4.71 | x | 4.61 |
+Web: 4.0; Android: 4.71; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 4.71 | x | √ |
+Android UTS 插件: 4.71; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.toUTCString.tutorial -->
 
 ### toJSON()
 
@@ -606,15 +550,11 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 4.11 | x | 4.61 |
+Web: 4.0; Android: 4.11; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 4.11 | x | √ |
+Android UTS 插件: 4.11; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
 ### getTime()
@@ -648,15 +588,11 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 3.90 | √ | √ |
+Android UTS 插件: 3.90; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
 ### getFullYear()
@@ -695,15 +631,11 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| √ | √ | √ |
+Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
 ### getUTCFullYear()
@@ -718,23 +650,19 @@ let date = new Date("Hello World")
 | number | 
 
 
-
+<!-- UTSJSON.Date.getUTCFullYear.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 4.71 | x | 4.61 |
+Web: 4.0; Android: 4.71; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 4.71 | x | √ |
+Android UTS 插件: 4.71; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.getUTCFullYear.tutorial -->
 
 ### getMonth()
 
@@ -772,15 +700,11 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| √ | √ | √ |
+Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
 ### getUTCMonth()
@@ -795,23 +719,19 @@ let date = new Date("Hello World")
 | number | 返回一个 0 到 11 的整数，分别对应以下月份：0 代表一月，1 代表二月，2 代表三月，依次类推。 | 
 
 
-
+<!-- UTSJSON.Date.getUTCMonth.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 4.71 | x | 4.61 |
+Web: 4.0; Android: 4.71; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 4.71 | x | √ |
+Android UTS 插件: 4.71; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.getUTCMonth.tutorial -->
 
 ### getDate()
 
@@ -866,15 +786,11 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| √ | √ | √ |
+Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
 ### getUTCDate()
@@ -889,23 +805,19 @@ let date = new Date("Hello World")
 | number | 返回一个 1 到 31 的整数值 | 
 
 
-
+<!-- UTSJSON.Date.getUTCDate.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 4.71 | x | 4.61 |
+Web: 4.0; Android: 4.71; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 4.71 | x | √ |
+Android UTS 插件: 4.71; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.getUTCDate.tutorial -->
 
 ### getDay()
 
@@ -953,15 +865,11 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| √ | √ | √ |
+Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
 ### getUTCDay()
@@ -976,23 +884,19 @@ let date = new Date("Hello World")
 | number | 返回一个对应一星期中第几天的整数：0 代表星期天，1 代表星期一，2 代表星期二，依次类推。 | 
 
 
-
+<!-- UTSJSON.Date.getUTCDay.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 4.71 | x | 4.61 |
+Web: 4.0; Android: 4.71; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 4.71 | x | √ |
+Android UTS 插件: 4.71; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.getUTCDay.tutorial -->
 
 ### getHours()
 
@@ -1029,15 +933,11 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 3.90 | √ | √ |
+Android UTS 插件: 3.90; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
 ### getUTCHours()
@@ -1052,23 +952,19 @@ let date = new Date("Hello World")
 | number | 返回一个 0 到 23 的整数。 | 
 
 
-
+<!-- UTSJSON.Date.getUTCHours.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 4.71 | x | 4.61 |
+Web: 4.0; Android: 4.71; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 4.71 | x | √ |
+Android UTS 插件: 4.71; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.getUTCHours.tutorial -->
 
 ### getMinutes()
 
@@ -1105,15 +1001,11 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 3.90 | √ | √ |
+Android UTS 插件: 3.90; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
 ### getUTCMinutes()
@@ -1128,23 +1020,19 @@ let date = new Date("Hello World")
 | number | 返回一个 0 到 59 的整数。 | 
 
 
-
+<!-- UTSJSON.Date.getUTCMinutes.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 4.71 | x | 4.61 |
+Web: 4.0; Android: 4.71; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 4.71 | x | √ |
+Android UTS 插件: 4.71; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.getUTCMinutes.tutorial -->
 
 ### getSeconds()
 
@@ -1181,15 +1069,11 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 3.90 | √ | √ |
+Android UTS 插件: 3.90; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
 ### getUTCSeconds()
@@ -1204,23 +1088,19 @@ let date = new Date("Hello World")
 | number | 返回一个 0 到 59 的整数。 | 
 
 
-
+<!-- UTSJSON.Date.getUTCSeconds.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 4.71 | x | 4.61 |
+Web: 4.0; Android: 4.71; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 4.71 | x | √ |
+Android UTS 插件: 4.71; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.getUTCSeconds.tutorial -->
 
 ### setTime(time)
 
@@ -1254,15 +1134,11 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 3.90 | √ | √ |
+Android UTS 插件: 3.90; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
 ### setMilliseconds(ms)
@@ -1297,15 +1173,11 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 3.90 | √ | √ |
+Android UTS 插件: 3.90; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
 ### setUTCMilliseconds(ms)
@@ -1324,23 +1196,19 @@ let date = new Date("Hello World")
 | number | 返回更新后的时间距 1970 年 1 月 1 日 00:00:00 (UTC) 的毫秒数。 | 
 
 
-
+<!-- UTSJSON.Date.setUTCMilliseconds.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 4.71 | x | 4.61 |
+Web: 4.0; Android: 4.71; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 4.71 | x | √ |
+Android UTS 插件: 4.71; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.setUTCMilliseconds.tutorial -->
 
 ### setSeconds(sec)
 
@@ -1374,15 +1242,11 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 3.90 | √ | √ |
+Android UTS 插件: 3.90; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
 ### setUTCSeconds(sec)
@@ -1401,23 +1265,19 @@ let date = new Date("Hello World")
 | number | 
 
 
-
+<!-- UTSJSON.Date.setUTCSeconds.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 4.71 | x | 4.61 |
+Web: 4.0; Android: 4.71; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 4.71 | x | √ |
+Android UTS 插件: 4.71; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.setUTCSeconds.tutorial -->
 
 ### setMinutes(min)
 
@@ -1451,15 +1311,11 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 3.90 | √ | √ |
+Android UTS 插件: 3.90; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
 ### setUTCMinutes(min)
@@ -1478,23 +1334,19 @@ let date = new Date("Hello World")
 | number | 返回从 UTC 时间 1970 年 1 月 1 日 0 时 0 分 0 秒至设置后的时间的毫秒数。 | 
 
 
-
+<!-- UTSJSON.Date.setUTCMinutes.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 4.71 | x | 4.61 |
+Web: 4.0; Android: 4.71; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 4.71 | x | √ |
+Android UTS 插件: 4.71; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.setUTCMinutes.tutorial -->
 
 ### setHours(hours)
 
@@ -1528,15 +1380,11 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 3.90 | √ | √ |
+Android UTS 插件: 3.90; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
 ### setUTCHours(hours)
@@ -1555,23 +1403,19 @@ let date = new Date("Hello World")
 | number | 返回从 1970-01-01 00:00:00 UTC 到更新后的日期所表示时间的毫秒数。 | 
 
 
-
+<!-- UTSJSON.Date.setUTCHours.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 4.71 | x | 4.61 |
+Web: 4.0; Android: 4.71; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 4.71 | x | √ |
+Android UTS 插件: 4.71; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.setUTCHours.tutorial -->
 
 ### setDate(date)
 
@@ -1608,15 +1452,11 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 3.90 | √ | √ |
+Android UTS 插件: 3.90; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
 ### setUTCDate(date)
@@ -1635,23 +1475,19 @@ let date = new Date("Hello World")
 | number | 
 
 
-
+<!-- UTSJSON.Date.setUTCDate.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 4.71 | x | 4.61 |
+Web: 4.0; Android: 4.71; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 4.71 | x | √ |
+Android UTS 插件: 4.71; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.setUTCDate.tutorial -->
 
 ### setMonth(month)
 
@@ -1685,15 +1521,11 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 3.90 | √ | √ |
+Android UTS 插件: 3.90; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
 ### setUTCMonth(month)
@@ -1712,23 +1544,19 @@ let date = new Date("Hello World")
 | number | 这个数值是从 1970 年 1 月 1 号 00:00:00 到当前时间的毫秒数（国际通用时间） | 
 
 
-
+<!-- UTSJSON.Date.setUTCMonth.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 4.71 | x | 4.61 |
+Web: 4.0; Android: 4.71; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 4.71 | x | √ |
+Android UTS 插件: 4.71; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.setUTCMonth.tutorial -->
 
 ### setFullYear(year)
 
@@ -1762,15 +1590,11 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 3.90 | √ | √ |
+Android UTS 插件: 3.90; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
 
@@ -1790,24 +1614,19 @@ let date = new Date("Hello World")
 | number | 
 
 
-
+<!-- UTSJSON.Date.setUTCFullYear.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| uni-app x | 4.0 | 4.71 | x | 4.61 |
-| VDOM UTS 插件 |  | x | x | 4.61 |
+运行环境: uni-app x; Web: 4.0; Android: 4.71; iOS: x; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: x; iOS: x; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| 4.71 | x | √ |
+Android UTS 插件: 4.71; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
-
+<!-- UTSJSON.Date.setUTCFullYear.tutorial -->
 
 ### parse(s)
 
@@ -1841,15 +1660,11 @@ let date = new Date("Hello World")
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
-| --- | --- | --- |
-| √ | √ | √ |
+Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
 

@@ -1,9 +1,11 @@
 <!-- ## native-view -->
 
+::: sourceCode
 ## native-view
 
-[issues](<https://issues.dcloud.net.cn/?mid=component.basic-content.native-view>)
+> issues: https://issues.dcloud.net.cn/?mid=component.basic-content.native-view
 
+:::
 
 > 组件类型：[UniNativeViewElement](/api/dom/uninativeviewelement.md) 
 
@@ -15,16 +17,13 @@
 
 
 ### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=native-view&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=native-view&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.31 | 5.11 | 5.0 |
-| VDOM |  |  |  |  | 4.31 | 4.61 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=native-view&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=native-view&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.31","5.11","5.0"],["VDOM","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.31","4.31","4.61"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 属性 
 | 名称 | 类型 | 兼容性 | 描述 |
 | :- | :- |  :-: | :- |
-| @init | (event: [UniNativeViewInitEvent](#uninativeviewinitevent)) => void | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=native-view&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=native-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 4.31<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 4.31; HarmonyOS: 4.61 | native-view初始化时回调，event.detail = { element: 'native-view元素实例对象'} |
+| @init | (event: [UniNativeViewInitEvent](#uninativeviewinitevent)) => void | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | native-view初始化时回调，event.detail = { element: 'native-view元素实例对象'} |
 
 
 ### 事件
@@ -47,7 +46,7 @@ UniNativeViewInitEvent -- Extends --> UniCustomEvent&ltUniNativeViewInitEventDet
 
 
 
-
+<!-- UTSCOMJSON.native-view.component_type -->
 
 ### 使用场景
 

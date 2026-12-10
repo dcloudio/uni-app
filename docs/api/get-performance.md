@@ -4,10 +4,7 @@
 
 
 ### getPerformance 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getPerformance&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getPerformance&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
-| VDOM |  |  |  | 3.91 | 4.25 | 4.61 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=getPerformance&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=getPerformance&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"],["VDOM","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","3.91","4.25","4.61"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 
@@ -24,9 +21,7 @@
 createObserver
 创建全局性能事件监听器
 ##### createObserver 兼容性 <Help /> 
-| Web |
-| --- |
-| x |
+Web: x
 
 ##### 参数 
 
@@ -40,9 +35,7 @@ createObserver
 getEntries
 该方法返回当前列表中的所有性能数据
 ###### getEntries 兼容性 <Help /> 
-| Web |
-| --- |
-| x |
+Web: x
 
 
 
@@ -73,9 +66,7 @@ getEntries
 getEntriesByType
 获取当前列表中所有类型为 \[entryType] 的性能数据
 ###### getEntriesByType 兼容性 <Help /> 
-| Web |
-| --- |
-| x |
+Web: x
 
 ##### 参数 
 
@@ -111,9 +102,7 @@ getEntriesByType
 getEntriesByName
 获取当前列表中所有名称为 \[name] 且类型为 \[entryType] 的性能数据
 ###### getEntriesByName 兼容性 <Help /> 
-| Web |
-| --- |
-| x |
+Web: x
 
 ##### 参数 
 
@@ -159,15 +148,13 @@ getEntriesByName
 observe
 开始监听
 ###### observe 兼容性 <Help /> 
-| Web |
-| --- |
-| x |
+Web: x
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **PerformanceObserverOptions** | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=observe&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=observe&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: x; iOS: x; HarmonyOS: x<br/>VDOM: Android: 3.91; iOS: 4.25; HarmonyOS: 4.61 | 性能监听参数 |
+| options | **PerformanceObserverOptions** | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.25; HarmonyOS: 4.61 | 性能监听参数 |
 
 #### options 的属性描述
 
@@ -183,9 +170,7 @@ observe
 disconnect
 停止监听
 ###### disconnect 兼容性 <Help /> 
-| Web |
-| --- |
-| x |
+Web: x
 
 
 
@@ -195,9 +180,7 @@ disconnect
 getEntries
 该方法返回当前缓冲区中的所有性能数据
 ##### getEntries 兼容性 <Help /> 
-| Web |
-| --- |
-| x |
+Web: x
 
 
 
@@ -228,9 +211,7 @@ getEntries
 getEntriesByType
 获取当前缓冲区中所有类型为 \[entryType] 的性能数据
 ##### getEntriesByType 兼容性 <Help /> 
-| Web |
-| --- |
-| x |
+Web: x
 
 ##### 参数 
 
@@ -266,9 +247,7 @@ getEntriesByType
 getEntriesByName
 获取当前缓冲区中所有名称为 \[name] 且类型为 \[entryType] 的性能数据
 ##### getEntriesByName 兼容性 <Help /> 
-| Web |
-| --- |
-| x |
+Web: x
 
 ##### 参数 
 
@@ -305,9 +284,7 @@ getEntriesByName
 setBufferSize
 设置缓冲区大小，默认缓冲 30 条性能数据
 ##### setBufferSize 兼容性 <Help /> 
-| Web |
-| --- |
-| x |
+Web: x
 
 ##### 参数 
 
@@ -321,7 +298,7 @@ setBufferSize
 
 
 
-
+<!-- UTSAPIJSON.getPerformance.example -->
 
 ## 通用类型
 
@@ -330,5 +307,5 @@ setBufferSize
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

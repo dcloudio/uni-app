@@ -47,40 +47,42 @@ uni-app 通过 provider 机制来统一不同的SDK，屏蔽他们的差异。
 - 标准基座android需要在manifest.json中配置才能获取到对应的provider，ios不需要。自定义基座都需要配置
 - 自定义的provider不要在构造函数中写逻辑，因为现在provider会预先实例化，如果在构造函数中写逻辑，会导致代码在应用启动的时候就被执行
 
+::: sourceCode
 ## uni.getProviderSync(options) @getprovidersync
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.base.getProviderSync>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-getProvider>)
+> issues: https://issues.dcloud.net.cn/?mid=api.base.getProviderSync
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-getProvider
+
+:::
 
 getProvider的同步方法
 
 ### getProviderSync 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getProviderSync&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getProviderSync&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.25 | 5.11 | 5.0 |
-| VDOM |  |  |  |  | 4.25 | 4.61 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=getProviderSync&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=getProviderSync&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.25","5.11","5.0"],["VDOM","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.25","4.25","4.61"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| options | **GetProviderSyncOptions** | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getProviderSync&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getProviderSync&pageIndex=1&pageSize=10&source=doc_top&type=all>): x |
+| options | **GetProviderSyncOptions** | 是 | Web: x; 微信小程序: x; 支付宝小程序: x |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| service | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.25<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 4.25; HarmonyOS: 4.61 | 服务类型<br/> |
+| service | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61 | 服务类型<br/> |
 
 ##### service 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| "payment" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.25<br/>Vapor: iOS: 5.11<br/>VDOM: iOS: 4.25 | 支付 (alipay、wxpay) |
-| "location" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.25<br/>Vapor: iOS: 5.11<br/>VDOM: iOS: 4.25 | 定位 (system、tencent) |
-| "oauth" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.08<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 5.08; HarmonyOS: 4.61 | 授权登录 (weixin、apple(iOS HBuilderX 5.21+支持)) |
-| "share" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.08<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 5.08; HarmonyOS: 4.81 | 分享 (weixin) | 
+| "payment" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 5.11; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 4.25 | 支付 (alipay、wxpay) |
+| "location" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 5.11; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 4.25 | 定位 (system、tencent) |
+| "oauth" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.08; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.61 | 授权登录 (weixin、apple(iOS HBuilderX 5.21+支持)) |
+| "share" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.08; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 分享 (weixin) | 
 
 
 ### 返回值 
@@ -93,23 +95,23 @@ getProvider的同步方法
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| service | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.25<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 4.25; HarmonyOS: 4.61 | 服务类型<br/> |
-| providerIds | Array&lt;string&gt; | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.25<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 4.25; HarmonyOS: 4.61 | 得到的服务供应商 |
-| providerObjects | Array&lt;[UniProvider](/api/provider.md#uniprovider)&gt; | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.25<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 4.25; HarmonyOS: 4.61 | 得到的服务供应商服务对象 | 
+| service | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61 | 服务类型<br/> |
+| providerIds | Array&lt;string&gt; | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61 | 得到的服务供应商 |
+| providerObjects | Array&lt;[UniProvider](/api/provider.md#uniprovider)&gt; | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61 | 得到的服务供应商服务对象 | 
 
 ##### service 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| "payment" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.25<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 4.25; HarmonyOS: 4.61 | 支付 (alipay、wxpay) |
-| "location" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.25<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 4.25; HarmonyOS: 4.61 | 定位 (system、tencent) |
-| "oauth" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.08<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 5.08; HarmonyOS: 4.61 | 授权登录 （weixin、apple(iOS HBuilderX 5.21+支持)） |
-| "share" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.08<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 5.08; HarmonyOS: 4.61 | 分享（weixin） |
+| "payment" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61 | 支付 (alipay、wxpay) |
+| "location" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.25; iOS: 4.25; HarmonyOS: 4.61 | 定位 (system、tencent) |
+| "oauth" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.08; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.61 | 授权登录 （weixin、apple(iOS HBuilderX 5.21+支持)） |
+| "share" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.08; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.61 | 分享（weixin） |
 
 
 
 
-
+<!-- UTSAPIJSON.getProvider.example -->
 
 
 ### UniProvider说明文档链接
@@ -138,9 +140,7 @@ getProvider的同步方法
 
 
 ### UniProvider 兼容性 <Help /> 
- | Android | iOS |
-| --- | --- |
-| 4.18 | 4.18 |
+ Android: 4.18; iOS: 4.18
 
 
 
@@ -269,74 +269,76 @@ getProvider的同步方法
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 
 
 
+::: sourceCode
 ## uni.~~getProvider(options)~~ @getprovider
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.base.getProvider>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-getProvider>)
+> issues: https://issues.dcloud.net.cn/?mid=api.base.getProvider
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-getProvider
+
+:::
 
 获取服务供应商  **已废弃，4.25及以后版本请使用getProviderSync()方法代替**
 
 ### getProvider 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getProvider&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getProvider&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.11 | 5.11 | 5.0 |
-| VDOM |  |  |  |  | 4.18 | 4.61 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=getProvider&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=getProvider&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.11","5.11","5.0"],["VDOM","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.11","4.18","4.61"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| options | **GetProviderOptions** | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getProvider&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getProvider&pageIndex=1&pageSize=10&source=doc_top&type=all>): x |
+| options | **GetProviderOptions** | 是 | Web: x; 微信小程序: x; 支付宝小程序: x |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| service | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.18<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 4.18; HarmonyOS: 4.61 | 服务类型：支付 (payment)<br/> |
-| success | (result: [GetProviderSuccess](#getprovidersuccess-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.18<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 4.18; HarmonyOS: 4.61 | 接口调用成功的回调 |
-| fail | (result: [GetProviderFail](#getproviderfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.18<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 4.18; HarmonyOS: 4.61 | 接口调用失败的回调函数 |
-| complete | (result: any) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.18<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 4.18; HarmonyOS: 4.61 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
+| service | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 服务类型：支付 (payment)<br/> |
+| success | (result: [GetProviderSuccess](#getprovidersuccess-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 接口调用成功的回调 |
+| fail | (result: [GetProviderFail](#getproviderfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 接口调用失败的回调函数 |
+| complete | (result: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
 
 ##### service 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| "payment" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.11<br/>Vapor: iOS: 5.11<br/>VDOM: iOS: 4.18 | 支付 (alipay、wxpay) |
-| "location" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.11<br/>Vapor: iOS: 5.11<br/>VDOM: iOS: 4.18 | 定位 (system、tencent) |
-| "oauth" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.08<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 5.08; HarmonyOS: 4.61 | 授权登录 (weixin、apple(iOS HBuilderX 5.21+支持)) |
-| "share" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.08<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 5.08; HarmonyOS: 4.61 | 分享 (weixin) |
+| "payment" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.11; iOS: 5.11; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.11; iOS: 4.18 | 支付 (alipay、wxpay) |
+| "location" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.11; iOS: 5.11; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.11; iOS: 4.18 | 定位 (system、tencent) |
+| "oauth" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.08; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.61 | 授权登录 (weixin、apple(iOS HBuilderX 5.21+支持)) |
+| "share" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.08; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.61 | 分享 (weixin) |
 
 #### GetProviderSuccess 的属性值 @getprovidersuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| service | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.18<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 4.18; HarmonyOS: 4.61 | 服务类型：支付 (payment)<br/> |
-| provider | Array&lt;string&gt; | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.18<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 4.18; HarmonyOS: 4.61 | 得到的服务供应商 |
-| providers | Array&lt;[UniProvider](/api/provider.md#uniprovider)&gt; | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.18<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 4.18; HarmonyOS: 4.61 | 得到的服务供应商服务对象 |
+| service | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 服务类型：支付 (payment)<br/> |
+| provider | Array&lt;string&gt; | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 得到的服务供应商 |
+| providers | Array&lt;[UniProvider](/api/provider.md#uniprovider)&gt; | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 得到的服务供应商服务对象 |
 
 #### service 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| "payment" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.11<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 4.18; HarmonyOS: 4.61 | 支付 (alipay、wxpay) |
-| "location" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.11<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 4.18; HarmonyOS: 4.61 | 定位 (system、tencent) |
-| "oauth" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 5.08; HarmonyOS: 4.61 | 授权登录 |
-| "share" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.08<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 5.08; HarmonyOS: 4.66 | 分享 |
+| "payment" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.11; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.11; iOS: 4.18; HarmonyOS: 4.61 | 支付 (alipay、wxpay) |
+| "location" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.11; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.11; iOS: 4.18; HarmonyOS: 4.61 | 定位 (system、tencent) |
+| "oauth" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 5.08; HarmonyOS: 4.61 | 授权登录 |
+| "share" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.08; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.66 | 分享 |
 
 #### GetProviderFail 的属性值 @getproviderfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 错误码：<br/>110600：服务类型参数无效。 |
-| errSubject | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 统一错误主题（模块）名称 |
-| data | any | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 错误信息中包含的数据 |
+| errCode | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 错误码：<br/>110600：服务类型参数无效。 |
+| errSubject | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 统一错误主题（模块）名称 |
+| data | any | 否 | Web: x; 微信小程序: x; 支付宝小程序: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |  |
+| errMsg | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x |  |
 
 
 

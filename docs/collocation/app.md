@@ -24,10 +24,7 @@
 
 
 #### onLaunch 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=onLaunch&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onLaunch&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 5.21 | 5.11 | 5.0 |
-| VDOM |  |  |  | 3.9 | 4.0 | 4.61 |
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.0; HarmonyOS: 4.61
 
 
 #### 参数 
@@ -41,8 +38,8 @@
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
 | path | string | 是 |   | 应用启动页面路径 |
-| appScheme | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x<br/>Vapor: Android: 5.25; iOS: 5.25; HarmonyOS: 5.25<br/>VDOM: Android: 4.25; iOS: 4.25; HarmonyOS: 4.81 | 首次启动时的Scheme。返回值与App.onLaunch的回调参数一致<br/> |
-| appLink | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; Android: x<br/>Vapor: iOS: 5.25; HarmonyOS: 5.25<br/>VDOM: iOS: 4.25; HarmonyOS: 4.81 | 首次启动时的appLink。返回值与App.onLaunch的回调参数一致<br/> | 
+| appScheme | string | 否 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.25; iOS: 4.25; HarmonyOS: 4.81 | 首次启动时的Scheme。返回值与App.onLaunch的回调参数一致<br/> |
+| appLink | string | 否 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.25; HarmonyOS: 4.81 | 首次启动时的appLink。返回值与App.onLaunch的回调参数一致<br/> | 
 
 
 
@@ -62,10 +59,7 @@
 
 
 #### onShow 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=onShow&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onShow&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 5.21 | 5.11 | 5.0 |
-| VDOM |  |  |  | 3.9 | 4.0 | 4.61 |
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.0; HarmonyOS: 4.61
 
 
 #### 参数 
@@ -79,8 +73,8 @@
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
 | path | string | 是 |   | 应用启动页面路径 |
-| appScheme | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x<br/>Vapor: Android: 5.25; iOS: 5.25; HarmonyOS: 5.25<br/>VDOM: Android: 4.25; iOS: 4.25; HarmonyOS: 4.81 | 本次启动时的Scheme。返回值与App.onShow的回调参数一致<br/> |
-| appLink | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; Android: x<br/>Vapor: iOS: 5.25; HarmonyOS: 5.25<br/>VDOM: iOS: 4.25; HarmonyOS: 4.81 | 本次启动时的appLink。返回值与App.onShow的回调参数一致<br/> | 
+| appScheme | string | 否 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: x; 微信小程序: x; Android: 4.25; iOS: 4.25; HarmonyOS: 4.81 | 本次启动时的Scheme。返回值与App.onShow的回调参数一致<br/> |
+| appLink | string | 否 | 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: x; 微信小程序: x; Android: x; iOS: 4.25; HarmonyOS: 4.81 | 本次启动时的appLink。返回值与App.onShow的回调参数一致<br/> | 
 
 
 
@@ -111,10 +105,7 @@
 
 
 #### onHide 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=onHide&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onHide&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 5.21 | 5.11 | 5.0 |
-| VDOM |  |  |  | 3.9 | 4.0 | 4.61 |
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.0; HarmonyOS: 4.61
 
 
 
@@ -134,10 +125,7 @@
 
 
 #### onExit 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=onExit&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onExit&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | x | x | x | 5.21 | x | 5.0 |
-| VDOM |  |  |  | 3.9 |  | 4.72 |
+运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: x; HarmonyOS: 4.72
 
 
 
@@ -168,10 +156,7 @@
 
 :::
 #### onError 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=onError&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onError&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 5.21 | 5.11 | 5.0 |
-| VDOM |  |  |  | 4.21 | 4.21 | 4.61 |
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.21; iOS: 4.21; HarmonyOS: 4.61
 
 
 #### 参数 
@@ -195,10 +180,7 @@
 
 
 #### onLastPageBackPress 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=onLastPageBackPress&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onLastPageBackPress&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | x | x | x | 5.21 | x | 5.0 |
-| VDOM |  |  |  | 3.9 |  | 4.71 |
+运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: x; HarmonyOS: 4.71
 
 
 
@@ -223,25 +205,22 @@
 
 
 #### onPageNotFound 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=onPageNotFound&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onPageNotFound&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | x | x | x |
-| VDOM |  |  |  |  |  |  |
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x
 
 
 #### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| options | **OnPageNotFoundOption** | 是 | Android: x; iOS: x; HarmonyOS: x |
+| options | **OnPageNotFoundOption** | 是 | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: x |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| path | string | 是 | Android: x; iOS: x; HarmonyOS: x | 不存在页面的路径 |
-| query | AnyObject | 是 | Android: x; iOS: x; HarmonyOS: x | 打开不存在页面的 query |
-| isEntryPage | boolean | 是 | Android: x; iOS: x; HarmonyOS: x | 是否本次启动的首个页面（例如从分享等入口进来，首个页面是开发者配置的分享页面） | 
+| path | string | 是 | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: x | 不存在页面的路径 |
+| query | AnyObject | 是 | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: x | 打开不存在页面的 query |
+| isEntryPage | boolean | 是 | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Android: x; iOS: x; HarmonyOS: x | 是否本次启动的首个页面（例如从分享等入口进来，首个页面是开发者配置的分享页面） | 
 
 
 
@@ -258,10 +237,7 @@
 
 
 #### onUnhandledRejection 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=onUnhandledRejection&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onUnhandledRejection&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | x | x | x |
-| VDOM |  |  |  |  |  |  |
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x
 
 
 
@@ -280,10 +256,7 @@
 
 
 #### onThemeChange 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=onThemeChange&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onThemeChange&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | x | 4.41 | 5.31 | x | x | x |
-| VDOM |  |  |  |  |  |  |
+运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x
 
 
 监听主题变化一般不推荐这个生命周期。而是使用uni api方式。详见：[uni-app x主题适配](../api/theme-change.md)

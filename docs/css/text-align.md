@@ -6,10 +6,7 @@ text-align 属性设置元素中文本内容的水平对齐方式。
 
 
 ### uni-app x 兼容性 <Help />
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 5.21 | 5.11 | 5.0 |
-| VDOM |  | 3.9 | 4.11 | 4.61 |
+运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
 
 
 ### App平台拍平（flatten）兼容性 <Help /> @flatten_compatibility
@@ -35,10 +32,10 @@ text-align: start | end | left | right | center | justify | match-parent;
 ### text-align 的属性值
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
-| left | Web: 4.0<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 行内内容向左侧边对齐。 |
-| center | Web: 4.0<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 行内内容居中。 |
-| right | Web: 4.0<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 行内内容向右侧边对齐。 |
-| justify | Web: 4.0<br/>Vapor: Android: 5.25; iOS: 5.25; HarmonyOS: 5.25<br/>VDOM: Android: x; iOS: x; HarmonyOS: x<br/>系统版本: Web: ; Android: 8.0; iOS: ; HarmonyOS:  | 文字向两侧对齐，对最后一行无效。 |
+| left | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 行内内容向左侧边对齐。 |
+| center | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 行内内容居中。 |
+| right | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 行内内容向右侧边对齐。 |
+| justify | 运行环境: Vapor; Web: 4.0; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: 系统版本; Web: ; Android: 8.0; iOS: ; HarmonyOS:  | 文字向两侧对齐，对最后一行无效。 |
 
 
 ### 默认值 @default-value 

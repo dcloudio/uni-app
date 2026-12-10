@@ -1,28 +1,30 @@
+::: sourceCode
 ## loading
 
-[issues](<https://issues.dcloud.net.cn/?mid=component.basic-content.loading>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-loading/components/loading>)
+> issues: https://issues.dcloud.net.cn/?mid=component.basic-content.loading
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-loading/components/loading
+
+:::
 
 加载组件。利用系统GPU进行加速渲染，不受主线程繁忙影响。
 
 
 ### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=loading&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=loading&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 5.0 | 5.0 | 5.31 | 5.0 | 5.11 | 5.0 |
-| VDOM |  |  |  |  | 5.0 | 5.0 |
+运行环境: Vapor; Web: 5.0; 微信小程序: 5.0; 支付宝小程序: 5.31; Android: 5.0; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 5.0; 微信小程序: 5.0; 支付宝小程序: 5.31; Android: 5.0; iOS: 5.0; HarmonyOS: 5.0
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| paused | boolean | false | Web: 5.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=loading&sector=miniprogram>): 5.0; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=loading&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.0<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 5.0; HarmonyOS: 5.0 | 是否暂停动画 |
-| bold | boolean | false | Web: 5.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=loading&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=loading&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 5.0<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 5.0; HarmonyOS: 5.0 | 是否加粗线条 |
-| ios-spinner | boolean | false | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=loading&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=loading&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: x; HarmonyOS: x<br/>Vapor: iOS: 5.11<br/>VDOM: iOS: 5.0 | iOS是否采用系统雪花状样式 |
+| paused | boolean | false | 运行环境: Vapor; Web: 5.0; 微信小程序: 5.0; 支付宝小程序: 5.31; Android: 5.0; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 5.0; 微信小程序: 5.0; 支付宝小程序: 5.31; Android: 5.0; iOS: 5.0; HarmonyOS: 5.0 | 是否暂停动画 |
+| bold | boolean | false | 运行环境: Vapor; Web: 5.0; 微信小程序: x; 支付宝小程序: x; Android: 5.0; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 5.0; 微信小程序: x; 支付宝小程序: x; Android: 5.0; iOS: 5.0; HarmonyOS: 5.0 | 是否加粗线条 |
+| ios-spinner | boolean | false | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 5.11; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 5.0; HarmonyOS: x | iOS是否采用系统雪花状样式 |
 
 
 
-
+<!-- UTSCOMJSON.loading.component_type -->
 
 
 

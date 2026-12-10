@@ -17,90 +17,88 @@ uni-push是DCloud与合作伙伴个推共同推出的统一推送服务。用于
   ![](https://web-ext-storage.dcloud.net.cn/uni-app-x/uni-push/iOS/ios-profile-push-notification.jpg)
 * iOS平台可以通过[info.plist](https://uniapp.dcloud.net.cn/tutorial/app-nativeresource-ios.html#usagedescription)配置通知权限描述
 
+::: sourceCode
 ## uni.getPushClientId(options) @getpushclientid
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.push.uni-push.getPushClientId>)
+> issues: https://issues.dcloud.net.cn/?mid=api.push.uni-push.getPushClientId
 
+:::
 
 获取客户端唯一的推送标识
 
 > HBuilderX5.25及以上版本 Android平台 调整为不再主动申请通知权限，可调用 [uni.requestSystemPermission](../api/request-system-permission.md) 主动申请通知权限
 
 ### getPushClientId 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getPushClientId&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getPushClientId&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.27 | 4.41 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 3.98 | 4.18 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=getPushClientId&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=getPushClientId&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","4.27","4.41","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","3.98","4.18","5.0"],["VDOM","4.27","4.41","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","3.98","4.18","4.61"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4,5]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4,5]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| options | **GetPushClientIdOptions** | 是 | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getPushClientId&pageIndex=1&pageSize=10&source=doc_top&type=all>): x |
+| options | **GetPushClientIdOptions** | 是 | 支付宝小程序: x |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| success | (result: [GetPushClientIdSuccess](#getpushclientidsuccess-values)) => void | 否 | null | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 接口调用成功的回调函数 |
-| fail | (result: [UniError](/err-spec.md#unierror)) => void | 否 | null | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 接口调用失败的回调函数 |
-| complete | (result: any) => void | 否 | null | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 接口调用结束的回调函数（调用成功、失败都会执行） | 
+| success | (result: [GetPushClientIdSuccess](#getpushclientidsuccess-values)) => void | 否 | null | 支付宝小程序: x | 接口调用成功的回调函数 |
+| fail | (result: [UniError](/err-spec.md#unierror)) => void | 否 | null | 支付宝小程序: x | 接口调用失败的回调函数 |
+| complete | (result: any) => void | 否 | null | 支付宝小程序: x | 接口调用结束的回调函数（调用成功、失败都会执行） | 
 
 #### GetPushClientIdSuccess 的属性值 @getpushclientidsuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| cid | string | 是 | Web: 4.27; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.98; iOS: 4.18 | 个推客户端推送id，对应uni-id-device表的push_clientid<br/> |
-| errMsg | string | 是 | Web: 4.27; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.98; iOS: 4.18 | 错误描述<br/> |
+| cid | string | 是 | Web: 4.27; 支付宝小程序: x; Android: 3.98; iOS: 4.18 | 个推客户端推送id，对应uni-id-device表的push_clientid<br/> |
+| errMsg | string | 是 | Web: 4.27; 支付宝小程序: x; Android: 3.98; iOS: 4.18 | 错误描述<br/> |
 
 
 
 
 
 
+::: sourceCode
 ## uni.onPushMessage(callback, options?) @onpushmessage
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.push.uni-push.onPushMessage>)
+> issues: https://issues.dcloud.net.cn/?mid=api.push.uni-push.onPushMessage
 
+:::
 
 启动监听推送消息事件
 
 > Android平台 HBuilderX 5.25及以上版本、鸿蒙平台自 HBuilderX 5.31及以上版本，新增 options 参数（requestPermission 属性），配置是否主动申请通知权限。
 
 ### onPushMessage 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=onPushMessage&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onPushMessage&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.27 | 4.41 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 3.98 | 4.18 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=onPushMessage&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=onPushMessage&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","4.27","4.41","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","3.98","4.18","5.0"],["VDOM","4.27","4.41","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","3.98","4.18","4.61"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4,5]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4,5]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| callback | (result: [OnPushMessageCallbackResult](#onpushmessagecallbackresult-values)) => void | 是 | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onPushMessage&pageIndex=1&pageSize=10&source=doc_top&type=all>): x |  |
-| options | **OnPushMessageOptions** | 否 | Web: x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onPushMessage&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 5.25; iOS: x; HarmonyOS: x | onPushMessage参数 |
+| callback | (result: [OnPushMessageCallbackResult](#onpushmessagecallbackresult-values)) => void | 是 | 支付宝小程序: x |  |
+| options | **OnPushMessageOptions** | 否 | Web: x; 支付宝小程序: x; Android: 5.25; iOS: x; HarmonyOS: x | onPushMessage参数 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| requestPermission | boolean | 否 | false | Web: x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.25; iOS: x; HarmonyOS: 5.31 | 是否申请通知权限 | 
+| requestPermission | boolean | 否 | false | Web: x; 支付宝小程序: x; Android: 5.25; iOS: x; HarmonyOS: 5.31 | 是否申请通知权限 | 
 
 ### OnPushMessageCallbackResult 的属性值 @onpushmessagecallbackresult-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| type | string | 是 | Web: 4.27; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.98; iOS: 4.18 | 事件类型<br/>- click 从系统推送服务点击消息启动应用事件<br/>- receive 应用从推送服务器接收到推送消息事件 |
+| type | string | 是 | Web: 4.27; 支付宝小程序: x; Android: 3.98; iOS: 4.18 | 事件类型<br/>- click 从系统推送服务点击消息启动应用事件<br/>- receive 应用从推送服务器接收到推送消息事件 |
 | data | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | Web: 4.27; Android: 3.98; iOS: 4.18 | 消息内容<br/> |
 
 #### type 的属性描述
 
 | 合法值 | 兼容性 |
 | :- |  :-: |
-| "click" | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |
-| "receive" | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |
+| "click" | 支付宝小程序: x |
+| "receive" | 支付宝小程序: x |
 
 
 
@@ -111,39 +109,38 @@ uni-push是DCloud与合作伙伴个推共同推出的统一推送服务。用于
 
 * 如果多次监听`onPushMessage`，那么事件也会多次触发，所以当不需要监听的时候需要`offPushMessage`。
 
+::: sourceCode
 ## uni.offPushMessage(callback) @offpushmessage
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.push.uni-push.offPushMessage>)
+> issues: https://issues.dcloud.net.cn/?mid=api.push.uni-push.offPushMessage
 
+:::
 
 关闭推送消息监听事件，iOS端调用会关闭所有监听。
 
 ### offPushMessage 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=offPushMessage&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offPushMessage&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.27 | 4.41 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 3.98 | 4.18 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=offPushMessage&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=offPushMessage&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","4.27","4.41","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","3.98","4.18","5.0"],["VDOM","4.27","4.41","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","3.98","4.18","4.61"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4,5]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4,5]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| callback | (result: [OnPushMessageCallbackResult](#onpushmessagecallbackresult-values)) => void | 是 | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offPushMessage&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 
+| callback | (result: [OnPushMessageCallbackResult](#onpushmessagecallbackresult-values)) => void | 是 | 支付宝小程序: x | 
 
 ### OnPushMessageCallbackResult 的属性值 @onpushmessagecallbackresult-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| type | string | 是 | Web: 4.27; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.98; iOS: 4.18 | 事件类型<br/>- click 从系统推送服务点击消息启动应用事件<br/>- receive 应用从推送服务器接收到推送消息事件 |
+| type | string | 是 | Web: 4.27; 支付宝小程序: x; Android: 3.98; iOS: 4.18 | 事件类型<br/>- click 从系统推送服务点击消息启动应用事件<br/>- receive 应用从推送服务器接收到推送消息事件 |
 | data | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 是 | Web: 4.27; Android: 3.98; iOS: 4.18 | 消息内容<br/> |
 
 #### type 的属性描述
 
 | 合法值 | 兼容性 |
 | :- |  :-: |
-| "click" | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |
-| "receive" | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x |
+| "click" | 支付宝小程序: x |
+| "receive" | 支付宝小程序: x |
 
 
 
@@ -169,19 +166,18 @@ uni-push是DCloud与合作伙伴个推共同推出的统一推送服务。用于
 
 
 
+::: sourceCode
 ## uni.createPushMessage(options) @createpushmessage
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.push.uni-push.createPushMessage>)
+> issues: https://issues.dcloud.net.cn/?mid=api.push.uni-push.createPushMessage
 
+:::
 
 创建本地通知栏消息
 
 
 ### createPushMessage 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 3.98 | 4.18 | 5.0 |
-| VDOM |  |  |  | 4.61 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","3.98","4.18","5.0"],["VDOM","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","3.98","4.18","4.61"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
@@ -220,21 +216,21 @@ uni-push是DCloud与合作伙伴个推共同推出的统一推送服务。用于
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 
 
+::: sourceCode
 ## uni.getPushChannelManager() @getpushchannelmanager
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.push.uni-push.getPushChannelManager>)
+> issues: https://issues.dcloud.net.cn/?mid=api.push.uni-push.getPushChannelManager
 
+:::
 
 获取通知渠道管理器，Android 8系统以上才可以设置通知渠道，Android 8系统以下返回null，[通知渠道介绍](https://developer.android.com/develop/ui/views/notifications/channels?hl=zh-cn)，iOS不支持。
 
 
 ### getPushChannelManager 兼容性 <Help /> 
-| Web | Android | iOS |
-| --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.25 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"Web","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.25","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"rowMetadata":[{"group":0,"environment":"page"}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 
@@ -252,9 +248,7 @@ setPushChannel
 设置推送渠道
 
 ##### setPushChannel 兼容性 <Help /> 
-| Web | Android | iOS |
-| --- | --- | --- |
-| x | 3.98 | x |
+Web: x; Android: 3.98; iOS: x
 
 ##### 参数 
 
@@ -281,9 +275,7 @@ getAllChannels
 获取当前应用注册的所有的通知渠道。
 
 ##### getAllChannels 兼容性 <Help /> 
-| Web | Android | iOS |
-| --- | --- | --- |
-| x | 3.98 | x |
+Web: x; Android: 3.98; iOS: x
 
 
 
@@ -296,23 +288,22 @@ getAllChannels
  
 
 
+<!-- UTSAPIJSON.getPushChannelManager.example -->
 
 
 
-
+::: sourceCode
 ## uni.setAppBadgeNumber(num, options?) @setappbadgenumber
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.push.uni-push.setAppBadgeNumber>)
+> issues: https://issues.dcloud.net.cn/?mid=api.push.uni-push.setAppBadgeNumber
 
+:::
 
 设置应用图标上显示的角标数字，注意：不同手机厂商的角标显示规则不同，有部分设备的rom版本不支持显示角标，另有部分rom需要在应用的通知管理里开启`桌面角标`配置，才可以设置角标成功。
 
 
 ### setAppBadgeNumber 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.25 | 4.25 | 5.0 |
-| VDOM |  |  |  | 4.61 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.25","4.25","5.0"],["VDOM","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.25","4.25","4.61"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
@@ -332,22 +323,22 @@ getAllChannels
 
 
 
+<!-- UTSAPIJSON.setAppBadgeNumber.example -->
 
 
 
-
+::: sourceCode
 ## uni.~~getChannelManager()~~ @getchannelmanager
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.push.uni-push.getChannelManager>)
+> issues: https://issues.dcloud.net.cn/?mid=api.push.uni-push.getChannelManager
 
+:::
 
 获取通知渠道管理器，Android 8系统以上才可以设置通知渠道，Android 8系统以下返回null，[通知渠道介绍](https://developer.android.com/develop/ui/views/notifications/channels?hl=zh-cn) ，iOS不支持。
   **已废弃，仅为了向下兼容保留，建议使用`getPushChannelManager`。**
 
 ### getChannelManager 兼容性 <Help /> 
-| Web | Android | iOS |
-| --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 3.98 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"Web","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","3.98","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"rowMetadata":[{"group":0,"environment":"page"}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 
@@ -365,9 +356,7 @@ setPushChannel
 设置推送渠道
 
 ##### setPushChannel 兼容性 <Help /> 
-| Web | Android | iOS |
-| --- | --- | --- |
-| x | 3.98 | x |
+Web: x; Android: 3.98; iOS: x
 
 ##### 参数 
 
@@ -394,9 +383,7 @@ getAllChannels
 获取当前应用注册的所有的通知渠道。
 
 ##### getAllChannels 兼容性 <Help /> 
-| Web | Android | iOS |
-| --- | --- | --- |
-| x | 3.98 | x |
+Web: x; Android: 3.98; iOS: x
 
 
 
@@ -829,7 +816,7 @@ getAllChannels
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 
 
 

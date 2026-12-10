@@ -1,20 +1,21 @@
 <!-- ## uni.$on(eventName, callback) @$on -->
 
+::: sourceCode
 ## uni.$on(eventName, callback) @$on
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.base.eventBus.$on>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-event>)
+> issues: https://issues.dcloud.net.cn/?mid=api.base.eventBus.$on
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-event
+
+:::
 
 监听自定义事件。事件可以由 uni.$emit 触发。回调函数会接收 uni.$emit 传递的参数。
 4.31+ 开始支持返回事件监听器 id, 用于 off 事件监听器。
 
 
 ### $on 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=%24on&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=%24on&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 3.91 | 4.11 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
-| VDOM UTS 插件 |  |  |  |  | 4.31 |  |
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.31; HarmonyOS: 
 
 
 ### 参数 
@@ -33,27 +34,28 @@
  
 
 
-
+<!-- UTSAPIJSON.$on.example -->
 
 
 
 <!-- ## uni.$off(eventName, callback) @$off -->
 
+::: sourceCode
 ## uni.$off(eventName, callback?) @$off
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.base.eventBus.$off>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-event>)
+> issues: https://issues.dcloud.net.cn/?mid=api.base.eventBus.$off
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-event
+
+:::
 
 移除自定义事件监听器。如果提供了事件名和回调，则只移除这个回调的监听器。
 4.13+ 开始支持第二个参数为可选，如果仅提供事件名，则移除该事件的所有监听器。
 4.31+ 开始第二个参数的类型由 `Function | null` 调整为 `any | null`, 支持传入 `uni.$on`、`uni.$once` 返回的事件监听器 id, 移除指定事件监听器。
 
 ### $off 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=%24off&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=%24off&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 3.91 | 4.11 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
-| VDOM UTS 插件 |  |  |  |  | 4.31 |  |
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.31; HarmonyOS: 
 
 
 ### 参数 
@@ -66,27 +68,28 @@
 
 
 
-
+<!-- UTSAPIJSON.$off.example -->
 
 
 
 <!-- ## uni.$once(eventName, callback) @$once -->
 
+::: sourceCode
 ## uni.$once(eventName, callback) @$once
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.base.eventBus.$once>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-event>)
+> issues: https://issues.dcloud.net.cn/?mid=api.base.eventBus.$once
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-event
+
+:::
 
 监听一个自定义事件。事件只触发一次，在第一次触发之后移除事件监听器。
 4.31+ 开始支持返回事件监听器 id, 用于 off 事件监听器。
 
 
 ### $once 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=%24once&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=%24once&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 3.91 | 4.11 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
-| VDOM UTS 插件 |  |  |  |  | 4.31 |  |
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.31; HarmonyOS: 
 
 
 ### 参数 
@@ -105,26 +108,27 @@
  
 
 
-
+<!-- UTSAPIJSON.$once.example -->
 
 
 
 <!-- ## uni.$emit(eventName, args?) @$emit -->
 
+::: sourceCode
 ## uni.$emit(eventName, args?) @$emit
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.base.eventBus.$emit>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-event>)
+> issues: https://issues.dcloud.net.cn/?mid=api.base.eventBus.$emit
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-event
+
+:::
 
 触发自定义事件，附加的参数会传递给事件监听器。
 在iOS平台UTS环境下或者UTS和JS通信时参数仅支持基础类型、string、Array、UTSJSONObject,其中Array，UTSJSONObject也仅支持包含上述类型,on和emit类型需匹配否则会产生异常
 
 ### $emit 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=%24emit&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=%24emit&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 3.91 | 4.11 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
-| VDOM UTS 插件 |  |  |  |  | 4.31 |  |
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.31; HarmonyOS: 
 
 
 ### 参数 
@@ -146,7 +150,7 @@ uni.$emit('fn', {"a": 1})
 
 
 
-
+<!-- UTSAPIJSON.$emit.example -->
 
 
 
@@ -306,7 +310,7 @@ uni.$emit('fn', {"a": 1})
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 
 
 ## Tips

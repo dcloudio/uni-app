@@ -20,24 +20,19 @@
 | string | 
 
 
-
+<!-- UTSJSON.UTSHarmony.colorWithString.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | HarmonyOS |
-| --- | --- |
-| Vapor | 5.21 |
-| VDOM | 5.21 |
+运行环境: Vapor; HarmonyOS: 5.21; 运行环境: VDOM; HarmonyOS: 5.21
 
 
 **uni-app 兼容性 <Help />**
-| HarmonyOS UTS 插件 |
-| --- |
-| 5.21 |
+HarmonyOS UTS 插件: 5.21
 
 
-
+<!-- UTSJSON.UTSHarmony.colorWithString.tutorial -->
 
 
 ### convert2AbsFullPath(filePath)
@@ -56,23 +51,19 @@
 | string | 
 
 
-
+<!-- UTSJSON.UTSHarmony.convert2AbsFullPath.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| HarmonyOS |
-| --- |
-| 4.61 |
+HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| HarmonyOS UTS 插件 |
-| --- |
-| 4.61 |
+HarmonyOS UTS 插件: 4.61
 
 
-
+<!-- UTSJSON.UTSHarmony.convert2AbsFullPath.tutorial -->
 
 
 ### devicePX2px(px)
@@ -91,23 +82,19 @@
 | number | 
 
 
-
+<!-- UTSJSON.UTSHarmony.devicePX2px.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| HarmonyOS |
-| --- |
-| 4.61 |
+HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| HarmonyOS UTS 插件 |
-| --- |
-| 4.31 |
+HarmonyOS UTS 插件: 4.31
 
 
-
+<!-- UTSJSON.UTSHarmony.devicePX2px.tutorial -->
 
 
 ### exit()
@@ -122,23 +109,19 @@
 | void | 
 
 
-
+<!-- UTSJSON.UTSHarmony.exit.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| HarmonyOS |
-| --- |
-| x |
+HarmonyOS: x
 
 
 **uni-app 兼容性 <Help />**
-| HarmonyOS UTS 插件 |
-| --- |
-| 4.31 |
+HarmonyOS UTS 插件: 4.31
 
 
-
+<!-- UTSJSON.UTSHarmony.exit.tutorial -->
 
 
 ### getAppTheme()
@@ -153,24 +136,19 @@
 | AppTheme | 应用主题 | 
 
 
-
+<!-- UTSJSON.UTSHarmony.getAppTheme.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | HarmonyOS |
-| --- | --- |
-| uni-app x | 4.71 |
-| 系统版本 | 5.0.0 (12) |
+运行环境: uni-app x; HarmonyOS: 4.71; 运行环境: 系统版本; HarmonyOS: 5.0.0 (12)
 
 
 **uni-app 兼容性 <Help />**
-| HarmonyOS UTS 插件 |
-| --- |
-| 4.71 |
+HarmonyOS UTS 插件: 4.71
 
 
-
+<!-- UTSJSON.UTSHarmony.getAppTheme.tutorial -->
 
 
 ### getCurrentWindow()
@@ -185,23 +163,19 @@
 | _ohos_window.default.Window | 
 
 
-
+<!-- UTSJSON.UTSHarmony.getCurrentWindow.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| HarmonyOS |
-| --- |
-| 4.61 |
+HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| HarmonyOS UTS 插件 |
-| --- |
-| 4.31 |
+HarmonyOS UTS 插件: 4.31
 
 
-
+<!-- UTSJSON.UTSHarmony.getCurrentWindow.tutorial -->
 
 
 ### getOsTheme()
@@ -216,24 +190,19 @@
 | OsTheme | 系统主题 | 
 
 
-
+<!-- UTSJSON.UTSHarmony.getOsTheme.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | HarmonyOS |
-| --- | --- |
-| uni-app x | 4.71 |
-| 系统版本 | 5.0.0 (12) |
+运行环境: uni-app x; HarmonyOS: 4.71; 运行环境: 系统版本; HarmonyOS: 5.0.0 (12)
 
 
 **uni-app 兼容性 <Help />**
-| HarmonyOS UTS 插件 |
-| --- |
-| 4.71 |
+HarmonyOS UTS 插件: 4.71
 
 
-
+<!-- UTSJSON.UTSHarmony.getOsTheme.tutorial -->
 
 
 ### getResourcePath(filePath)
@@ -252,23 +221,19 @@
 | string | 
 
 
-
+<!-- UTSJSON.UTSHarmony.getResourcePath.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| HarmonyOS |
-| --- |
-| 4.61 |
+HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| HarmonyOS UTS 插件 |
-| --- |
-| 4.61 |
+HarmonyOS UTS 插件: 4.61
 
 
-
+<!-- UTSJSON.UTSHarmony.getResourcePath.tutorial -->
 
 
 ### getUIAbilityContext()
@@ -283,23 +248,19 @@
 | common.UIAbilityContext | 
 
 
-
+<!-- UTSJSON.UTSHarmony.getUIAbilityContext.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| HarmonyOS |
-| --- |
-| 4.61 |
+HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| HarmonyOS UTS 插件 |
-| --- |
-| 4.31 |
+HarmonyOS UTS 插件: 4.31
 
 
-
+<!-- UTSJSON.UTSHarmony.getUIAbilityContext.tutorial -->
 
 **关联文档**
 
@@ -322,23 +283,19 @@
 | void | 
 
 
-
+<!-- UTSJSON.UTSHarmony.onAppAbilityCreate.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| HarmonyOS |
-| --- |
-| 4.61 |
+HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| HarmonyOS UTS 插件 |
-| --- |
-| 4.31 |
+HarmonyOS UTS 插件: 4.31
 
 
-
+<!-- UTSJSON.UTSHarmony.onAppAbilityCreate.tutorial -->
 
 
 ### onAppAbilityNewWant(callback)
@@ -357,23 +314,19 @@
 | void | 
 
 
-
+<!-- UTSJSON.UTSHarmony.onAppAbilityNewWant.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| HarmonyOS |
-| --- |
-| 4.61 |
+HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| HarmonyOS UTS 插件 |
-| --- |
-| 4.31 |
+HarmonyOS UTS 插件: 4.31
 
 
-
+<!-- UTSJSON.UTSHarmony.onAppAbilityNewWant.tutorial -->
 
 
 ### onAppAbilityShare(callback)
@@ -392,23 +345,19 @@
 | void | 
 
 
-
+<!-- UTSJSON.UTSHarmony.onAppAbilityShare.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| HarmonyOS |
-| --- |
-| 4.61 |
+HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| HarmonyOS UTS 插件 |
-| --- |
-| 4.31 |
+HarmonyOS UTS 插件: 4.31
 
 
-
+<!-- UTSJSON.UTSHarmony.onAppAbilityShare.tutorial -->
 
 
 ### onAppAbilityWindowStageCreate(callback)
@@ -427,23 +376,19 @@
 | void | 
 
 
-
+<!-- UTSJSON.UTSHarmony.onAppAbilityWindowStageCreate.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| HarmonyOS |
-| --- |
-| 4.61 |
+HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| HarmonyOS UTS 插件 |
-| --- |
-| 4.31 |
+HarmonyOS UTS 插件: 4.31
 
 
-
+<!-- UTSJSON.UTSHarmony.onAppAbilityWindowStageCreate.tutorial -->
 
 
 ### requestSystemPermission(permissions, success?, fail?)
@@ -464,21 +409,17 @@
 | void | 
 
 
-
+<!-- UTSJSON.UTSHarmony.requestSystemPermission.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| HarmonyOS |
-| --- |
-| 4.61 |
+HarmonyOS: 4.61
 
 
 **uni-app 兼容性 <Help />**
-| HarmonyOS UTS 插件 |
-| --- |
-| 4.31 |
+HarmonyOS UTS 插件: 4.31
 
 
-
+<!-- UTSJSON.UTSHarmony.requestSystemPermission.tutorial -->
 

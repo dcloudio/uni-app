@@ -1,9 +1,14 @@
 <!-- ## uni.share(options) @share -->
 
+::: sourceCode
 ## uni.share(options) @share
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.share.share>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-share>)
+> issues: https://issues.dcloud.net.cn/?mid=api.share.share
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-share
+
+:::
 
 分享
 
@@ -11,10 +16,7 @@
 > Android、iOS平台从 HBuilderX5.08 版本开始支持微信分享  
 
 ### share 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 5.08 | 5.08 | 5.0 |
-| VDOM |  |  |  | 4.81 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.08","5.08","5.0"],["VDOM","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.08","5.08","4.81"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
@@ -27,63 +29,63 @@
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| provider | string | 否 | weixin | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 分享服务提供商，通过 [uni.getProvider](https://doc.dcloud.net.cn/uni-app-x/api/provider.html) 获取,如果不设置则默认 weixin |
-| type | number | 否 | 0 | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 分享类型。默认图文0 |
-| title | string | 否 |  | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 标题 |
-| scene | string | 否 |  | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 场景 |
-| summary | string | 否 |  | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 摘要 |
-| href | string | 否 |  | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 跳转链接 |
-| imageUrl | string | 否 |  | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 图片地址 |
-| mediaUrl | string | 否 |  | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 音视频地址 |
-| miniProgram | **ShareMiniProgramShareOptions** | 否 |  | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 分享小程序 |
+| provider | string | 否 | weixin | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 分享服务提供商，通过 [uni.getProvider](https://doc.dcloud.net.cn/uni-app-x/api/provider.html) 获取,如果不设置则默认 weixin |
+| type | number | 否 | 0 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 分享类型。默认图文0 |
+| title | string | 否 |  | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 标题 |
+| scene | string | 否 |  | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 场景 |
+| summary | string | 否 |  | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 摘要 |
+| href | string | 否 |  | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 跳转链接 |
+| imageUrl | string | 否 |  | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 图片地址 |
+| mediaUrl | string | 否 |  | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 音视频地址 |
+| miniProgram | **ShareMiniProgramShareOptions** | 否 |  | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 分享小程序 |
 | openCustomerServiceChat | boolean | 否 | false | Web: x; Android: x; iOS: x; HarmonyOS: 5.0 | 是否启用拉起客服功能，为 true 时除 `corpid`、`customerUrl` 外其他参数无效 |
 | corpid | string | 否 |  | Web: x; Android: x; iOS: x; HarmonyOS: 5.0 | 客服ID，`openCustomerServiceChat` 为 true 时必填<br/> |
 | customerUrl | string | 否 |  | Web: x; Android: x; iOS: x; HarmonyOS: 5.0 | 客服的页面路径，`openCustomerServiceChat` 为 true 时必填<br/> |
-| success | (result: ShareSuccess) => void | 否 |  | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 接口调用成功的回调函数 |
-| fail | (result: [ShareFail](#sharefail-values)) => void | 否 |  | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 接口调用失败的回调函数 |
-| complete | (result: any) => void | 否 |  | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
+| success | (result: ShareSuccess) => void | 否 |  | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 接口调用成功的回调函数 |
+| fail | (result: [ShareFail](#sharefail-values)) => void | 否 |  | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 接口调用失败的回调函数 |
+| complete | (result: any) => void | 否 |  | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
 
 ##### type 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 0 | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 图文 |
-| 1 | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 纯文字 |
-| 2 | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 纯图片 |
+| 0 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 图文 |
+| 1 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 纯文字 |
+| 2 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 纯图片 |
 | 3 | Web: x; Android: x; iOS: x; HarmonyOS: x | 音乐 |
-| 4 | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 视频 |
-| 5 | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 小程序 |
+| 4 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 视频 |
+| 5 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 小程序 |
 
 ##### scene 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| "WXSceneSession" | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 分享到聊天界面 |
-| "WXSceneTimeline" | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 分享到朋友圈 |
+| "WXSceneSession" | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 分享到聊天界面 |
+| "WXSceneTimeline" | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 分享到朋友圈 |
 | "WXSceneFavorite" | Web: x; Android: x; iOS: x; HarmonyOS: x | 分享微信收藏 |
 
 ##### miniProgram 的属性描述
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| id | string | 否 |  | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 微信小程序原始id |
-| path | string | 否 |  | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 点击链接进入的页面 |
-| type | number | 否 | 0 | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 微信小程序版本类型，默认为0。 |
-| webUrl | string | 否 |  | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 兼容低版本的网页链接 |
+| id | string | 否 |  | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 微信小程序原始id |
+| path | string | 否 |  | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 点击链接进入的页面 |
+| type | number | 否 | 0 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 微信小程序版本类型，默认为0。 |
+| webUrl | string | 否 |  | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 兼容低版本的网页链接 |
 
 ###### type 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 0 | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 正式版 |
-| 1 | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 测试版 |
-| 2 | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 体验版 |
+| 0 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 正式版 |
+| 1 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 测试版 |
+| 2 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 体验版 |
 
 #### ShareFail 的属性值 @sharefail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 错误码 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -93,18 +95,18 @@
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 4000500 | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 未找到微信APPID,请确认 manifest.json 中配置信息是否正确 |
-| 4000501 | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 该场景字段当前不支持 |
-| 4000502 | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 该场景字段未匹配到 |
-| 4000503 | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 分享类型不匹配，请确认类型是否正确 |
-| 4000504 | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 参数填写错误 |
-| 4000505 | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 请求微信接口失败 |
-| 4000506 | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 暂不支持该类型的分享 |
-| 4000507 | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 图片下载失败 |
-| 4000508 | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 加载本地文件失败 |
-| 4000509 | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 获取缩略图失败 |
-| 4000510 | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 微信可能未安装 |
-| 4000511 | Web: x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81 | 分享失败 |
+| 4000500 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 未找到微信APPID,请确认 manifest.json 中配置信息是否正确 |
+| 4000501 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 该场景字段当前不支持 |
+| 4000502 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 该场景字段未匹配到 |
+| 4000503 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 分享类型不匹配，请确认类型是否正确 |
+| 4000504 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 参数填写错误 |
+| 4000505 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 请求微信接口失败 |
+| 4000506 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 暂不支持该类型的分享 |
+| 4000507 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 图片下载失败 |
+| 4000508 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 加载本地文件失败 |
+| 4000509 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 获取缩略图失败 |
+| 4000510 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 微信可能未安装 |
+| 4000511 | 运行环境: Vapor; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 5.08; iOS: 5.08; HarmonyOS: 4.81 | 分享失败 |
 
 
 
@@ -292,7 +294,7 @@ UniShareWeixinProvider(微信分享)继承自 [UniProvider](./provider.md#unipro
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 
 ## 自定义分享provider接入到uni API @customprovider
 

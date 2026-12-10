@@ -2,22 +2,7 @@
 
 ## 渲染函数
 
-|  | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| h() | Vapor | 4.0 | x | x | x | x |
-|  | VDOM |  |  | 3.99 | 4.11 | 4.61 |
-| mergeProps() | Vapor | 4.0 | x | x | x | x |
-|  | VDOM |  |  | 4.0 | 4.11 | 4.61 |
-| cloneVNode() | Vapor | 4.0 | x | x | x | x |
-|  | VDOM |  |  | 4.0 |  |  |
-| isVNode() | Vapor | x | x | x | x | x |
-|  | VDOM | 4.0 |  | √ | 4.11 | 4.61 |
-| resolveComponent() | Vapor | 4.0 | x | x | x | x |
-|  | VDOM |  |  | √ | 4.11 | 4.61 |
-| withDirectives() | Vapor | 4.0 | 4.41 | x | x | x |
-|  | VDOM |  |  |  | 4.11 | 4.61 |
-| withModifiers() | Vapor | 4.0 | x | x | x | x |
-|  | VDOM |  |  | √ | 4.11 | 4.61 |
+: h(); 运行环境: Vapor; Web: 4.0; 微信小程序: x; Android: x; iOS: x; HarmonyOS: x; : h(); 运行环境: VDOM; Web: 4.0; 微信小程序: x; Android: 3.99; iOS: 4.11; HarmonyOS: 4.61; : mergeProps(); 运行环境: Vapor; Web: 4.0; 微信小程序: x; Android: x; iOS: x; HarmonyOS: x; : mergeProps(); 运行环境: VDOM; Web: 4.0; 微信小程序: x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61; : cloneVNode(); 运行环境: Vapor; Web: 4.0; 微信小程序: x; Android: x; iOS: x; HarmonyOS: x; : cloneVNode(); 运行环境: VDOM; Web: 4.0; 微信小程序: x; Android: 4.0; iOS: x; HarmonyOS: x; : isVNode(); 运行环境: Vapor; Web: x; 微信小程序: x; Android: x; iOS: x; HarmonyOS: x; : isVNode(); 运行环境: VDOM; Web: 4.0; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61; : resolveComponent(); 运行环境: Vapor; Web: 4.0; 微信小程序: x; Android: x; iOS: x; HarmonyOS: x; : resolveComponent(); 运行环境: VDOM; Web: 4.0; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61; : withDirectives(); 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; Android: x; iOS: x; HarmonyOS: x; : withDirectives(); 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; Android: x; iOS: 4.11; HarmonyOS: 4.61; : withModifiers(); 运行环境: Vapor; Web: 4.0; 微信小程序: x; Android: x; iOS: x; HarmonyOS: x; : withModifiers(); 运行环境: VDOM; Web: 4.0; 微信小程序: x; Android: √; iOS: 4.11; HarmonyOS: 4.61
 
 ### 示例代码 @example
 

@@ -1,7 +1,12 @@
+::: sourceCode
 ## uni.createWebViewContext(webviewId, component?) @createwebviewcontext
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.component.createWebViewContext>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-createWebviewContext>)
+> issues: https://issues.dcloud.net.cn/?mid=api.component.createWebViewContext
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-createWebviewContext
+
+:::
 
 创建 web-view 上下文 WebViewContext 对象。
 
@@ -26,9 +31,7 @@ let wv = uni.getElementById("wv1") as UniWebViewElement
 ```
 
 ### createWebViewContext 兼容性 <Help /> 
-| [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=createWebViewContext&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 5.31 | 3.9.0 | 4.11 | 5.08 |
+支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.08
 
 
 ### 参数 
@@ -53,10 +56,7 @@ let wv = uni.getElementById("wv1") as UniWebViewElement
 back
 后退到 web-view 组件网页加载历史的上一页，如果不存在上一页则没有任何效果。
 ##### back 兼容性 <Help /> 
-| 运行环境 | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| Vapor | 3.9.0 | 4.11 | 5.0 |
-| VDOM |  |  | 4.61 |
+运行环境: Vapor; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
 
 
 
@@ -65,10 +65,7 @@ back
 forward
 前进到 web-view 组件网页加载历史的下一页，如果不存在下一页则没有任何效果。
 ##### forward 兼容性 <Help /> 
-| 运行环境 | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| Vapor | 3.9.0 | 4.11 | 5.0 |
-| VDOM |  |  | 4.61 |
+运行环境: Vapor; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
 
 
 
@@ -77,10 +74,7 @@ forward
 reload
 重新加载 web-view 组件当前页面。
 ##### reload 兼容性 <Help /> 
-| 运行环境 | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| Vapor | 3.9.0 | 4.11 | 5.0 |
-| VDOM |  |  | 4.61 |
+运行环境: Vapor; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
 
 
 
@@ -89,10 +83,7 @@ reload
 stop
 停止加载 web-view 组件当前网页，该方法不能阻止已经加载的 html 文档，但是能够阻止未完成的图片及延迟加载的资源。
 ##### stop 兼容性 <Help /> 
-| 运行环境 | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| Vapor | 3.9.0 | 4.11 | 5.0 |
-| VDOM |  |  | 4.61 |
+运行环境: Vapor; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
 
 
 
@@ -101,10 +92,7 @@ stop
 evalJS
 在网页中执行指定的js脚本，在 uvue 页面中可通过此方法向 web-view 组件加载的页面发送数据
 ##### evalJS 兼容性 <Help /> 
-| 运行环境 | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| Vapor | 3.9.0 | 4.11 | 5.0 |
-| VDOM |  |  | 4.61 |
+运行环境: Vapor; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -118,9 +106,7 @@ evalJS
 getContentHeight
 获取webview内容高度
 ##### getContentHeight 兼容性 <Help /> 
-| Android | iOS | HarmonyOS |
-| --- | --- | --- |
-| 4.63 | 4.63 | 5.08 |
+Android: 4.63; iOS: 4.63; HarmonyOS: 5.08
 
 
 
@@ -135,10 +121,7 @@ getContentHeight
 loadData
 在web-view组件中加载页面内容
 ##### loadData 兼容性 <Help /> 
-| 运行环境 | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| Vapor | 4.71 | 4.71 | 5.0 |
-| VDOM |  |  | 4.71 |
+运行环境: Vapor; Android: 4.71; iOS: 4.71; HarmonyOS: 5.0; 运行环境: VDOM; Android: 4.71; iOS: 4.71; HarmonyOS: 4.71
 
 ##### 参数 
 
@@ -150,28 +133,33 @@ loadData
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| data | string | 是 | Android: 4.71; iOS: 4.71<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 要加载的内容，编码后的字符串 |
-| baseURL | string | 否 | Android: 4.71; iOS: 4.71<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 页面的基础URL |
-| mimeType | string | 否 | Android: 4.71; iOS: 4.71<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 加载的页面内容类型，默认值为"text/html" |
-| encoding | string | 否 | Android: 4.71; iOS: 4.71<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 页面内容的编码类型，默认值为"utf-8" | 
+| data | string | 是 | 运行环境: Vapor; Android: 4.71; iOS: 4.71; HarmonyOS: 5.0; 运行环境: VDOM; Android: 4.71; iOS: 4.71; HarmonyOS: 4.71 | 要加载的内容，编码后的字符串 |
+| baseURL | string | 否 | 运行环境: Vapor; Android: 4.71; iOS: 4.71; HarmonyOS: 5.0; 运行环境: VDOM; Android: 4.71; iOS: 4.71; HarmonyOS: 4.71 | 页面的基础URL |
+| mimeType | string | 否 | 运行环境: Vapor; Android: 4.71; iOS: 4.71; HarmonyOS: 5.0; 运行环境: VDOM; Android: 4.71; iOS: 4.71; HarmonyOS: 4.71 | 加载的页面内容类型，默认值为"text/html" |
+| encoding | string | 否 | 运行环境: Vapor; Android: 4.71; iOS: 4.71; HarmonyOS: 5.0; 运行环境: VDOM; Android: 4.71; iOS: 4.71; HarmonyOS: 4.71 | 页面内容的编码类型，默认值为"utf-8" | 
 
 
  
 
 
+<!-- UTSAPIJSON.createWebViewContext.example -->
 
 
 
-
-
+<!-- UTSAPIJSON.createWebViewContext.example -->
 
 
 <!-- ## uni.createWebviewContext(webviewId, component?) @createwebviewcontext -->
 
+::: sourceCode
 ## uni.~~createWebviewContext(webviewId, component?)~~ @createwebviewcontext
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.component.createWebviewContext>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-createWebviewContext>)
+> issues: https://issues.dcloud.net.cn/?mid=api.component.createWebviewContext
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-createWebviewContext
+
+:::
 
   **已废弃，仅为了向下兼容保留，建议使用`createWebViewContext`。
 创建 web-view 上下文 WebviewContext 对象。**
@@ -183,10 +171,7 @@ loadData
 - app-android 平台在蒸汽模式下仅支持`V`大写的方式 ，不再支持向下兼容写法。
 
 ### createWebviewContext 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 3.9.0 | 4.11 | 5.0 |
-| VDOM |  |  |  | 4.61 |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","3.9.0","4.11","5.0"],["VDOM","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","3.9.0","4.11","4.61"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
@@ -209,10 +194,7 @@ loadData
 back
 后退到 web-view 组件网页加载历史的上一页，如果不存在上一页则没有任何效果。
 ##### back 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | x | 3.9.0 | 4.11 | 5.0 |
-| VDOM |  |  |  | 4.61 |
+运行环境: Vapor; Web: x; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
 
 
 
@@ -221,10 +203,7 @@ back
 forward
 前进到 web-view 组件网页加载历史的下一页，如果不存在下一页则没有任何效果。
 ##### forward 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | x | 3.9.0 | 4.11 | 5.0 |
-| VDOM |  |  |  | 4.61 |
+运行环境: Vapor; Web: x; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
 
 
 
@@ -233,10 +212,7 @@ forward
 reload
 重新加载 web-view 组件当前页面。
 ##### reload 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | x | 3.9.0 | 4.11 | 5.0 |
-| VDOM |  |  |  | 4.61 |
+运行环境: Vapor; Web: x; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
 
 
 
@@ -245,10 +221,7 @@ reload
 stop
 停止加载 web-view 组件当前网页，该方法不能阻止已经加载的 html 文档，但是能够阻止未完成的图片及延迟加载的资源。
 ##### stop 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | x | 3.9.0 | 4.11 | 5.0 |
-| VDOM |  |  |  | 4.61 |
+运行环境: Vapor; Web: x; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
 
 
 
@@ -257,10 +230,7 @@ stop
 evalJS
 在网页中执行指定的js脚本，在 uvue 页面中可通过此方法向 web-view 组件加载的页面发送数据
 ##### evalJS 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | x | 3.9.0 | 4.11 | 5.0 |
-| VDOM |  |  |  | 4.61 |
+运行环境: Vapor; Web: x; Android: 3.9.0; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61
 
 ##### 参数 
 
@@ -274,9 +244,7 @@ evalJS
 getContentHeight
 获取webview内容高度
 ##### getContentHeight 兼容性 <Help /> 
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| x | 4.63 | 4.63 | 5.08 |
+Web: x; Android: 4.63; iOS: 4.63; HarmonyOS: 5.08
 
 
 
@@ -291,10 +259,7 @@ getContentHeight
 loadData
 在web-view组件中加载页面内容
 ##### loadData 兼容性 <Help /> 
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | x | 4.71 | 4.71 | 5.0 |
-| VDOM |  |  |  | 4.71 |
+运行环境: Vapor; Web: x; Android: 4.71; iOS: 4.71; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.71; iOS: 4.71; HarmonyOS: 4.71
 
 ##### 参数 
 
@@ -306,16 +271,16 @@ loadData
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| data | string | 是 | Web: x; Android: 4.71; iOS: 4.71<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 要加载的内容，编码后的字符串 |
-| baseURL | string | 否 | Web: x; Android: 4.71; iOS: 4.71<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 页面的基础URL |
-| mimeType | string | 否 | Web: x; Android: 4.71; iOS: 4.71<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 加载的页面内容类型，默认值为"text/html" |
-| encoding | string | 否 | Web: x; Android: 4.71; iOS: 4.71<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71 | 页面内容的编码类型，默认值为"utf-8" | 
+| data | string | 是 | 运行环境: Vapor; Web: x; Android: 4.71; iOS: 4.71; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.71; iOS: 4.71; HarmonyOS: 4.71 | 要加载的内容，编码后的字符串 |
+| baseURL | string | 否 | 运行环境: Vapor; Web: x; Android: 4.71; iOS: 4.71; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.71; iOS: 4.71; HarmonyOS: 4.71 | 页面的基础URL |
+| mimeType | string | 否 | 运行环境: Vapor; Web: x; Android: 4.71; iOS: 4.71; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.71; iOS: 4.71; HarmonyOS: 4.71 | 加载的页面内容类型，默认值为"text/html" |
+| encoding | string | 否 | 运行环境: Vapor; Web: x; Android: 4.71; iOS: 4.71; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.71; iOS: 4.71; HarmonyOS: 4.71 | 页面内容的编码类型，默认值为"utf-8" | 
 
 
  
 
 
-
+<!-- UTSAPIJSON.createWebviewContext.example -->
 
 
 
@@ -326,7 +291,7 @@ loadData
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 
 
 示例代码另见[web-view组件](../component/web-view.md)

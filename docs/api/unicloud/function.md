@@ -1,16 +1,16 @@
+::: sourceCode
 ## callFunction(options) @callfunction
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.unicloud.cloudFunction.callFunction>)
+> issues: https://issues.dcloud.net.cn/?mid=api.unicloud.cloudFunction.callFunction
 
+:::
 
 > 4.13版本起安卓端使用`UniCloudCallFunctionResult`必须传入泛型，比如`UniCloudCallFunctionResult<UTSJSONObject>`，其中泛型类型为其result属性的类型
 
 请求云函数
 
 ### callFunction 兼容性 <Help /> 
-| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=callFunction&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=callFunction&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- |
-| 4.0 | 4.41 | 5.31 | 阿里云 3.9，腾讯云 3.91，支付宝云 3.98 | 4.11 | 4.61 |
+Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 阿里云 3.9，腾讯云 3.91，支付宝云 3.98; iOS: 4.11; HarmonyOS: 4.61
 
 
 ### 参数 
@@ -25,7 +25,7 @@
 | :- | :- | :- |  :-: | :- |
 | name | string ([string.CloudFunctionString](/uts/data-type.md#ide-string)) | 是 |   | 云函数名 |
 | data | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 否 |   | 云函数参数 |
-| secretType | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.71; iOS: 4.71; HarmonyOS: x | 加密类型，指定加密请求、响应还是都加密 |
+| secretType | string | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.71; iOS: 4.71; HarmonyOS: x | 加密类型，指定加密请求、响应还是都加密 |
 
 ##### secretType 的属性描述
 
@@ -53,7 +53,7 @@
 
 
 
-
+<!-- UTSUNICLOUDAPIJSON.unicloud-call-function.example -->
 
 ### 调用云函数时传入泛型
 

@@ -1,7 +1,9 @@
+::: sourceCode
 ## ~~cover-view~~
 
-[issues](<https://issues.dcloud.net.cn/?mid=component.view-container.cover.cover-view>)
+> issues: https://issues.dcloud.net.cn/?mid=component.view-container.cover.cover-view
 
+:::
 
 覆盖在原生组件之上的文本视图，可覆盖的原生组件包括map、video、canvas、camera，只支持嵌套cover-view、cover-image
 
@@ -11,10 +13,7 @@ cover-view 在uni-app x的app、web、微信小程序上，已废弃，使用vie
 
 
 ### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/cover-view.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=cover-view&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 4.53 | 4.53 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.53; iOS: 4.53; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.53; iOS: 4.53; HarmonyOS: 4.61
 
 
 ::: warning 注意
@@ -24,11 +23,11 @@ app 端并不是在运行时实现了cover-view组件，仅仅是编译器把cov
 ### 属性 
 | 名称 | 类型 | 兼容性 | 描述 |
 | :- | :- |  :-: | :- |
-| scroll-top | number/string | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/cover-view.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=cover-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: x; iOS: x; HarmonyOS: x | *(number/string)*<br/>设置顶部滚动偏移量，仅在设置了 overflow-y: scroll 成为滚动元素后生效 |
+| scroll-top | number/string | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | *(number/string)*<br/>设置顶部滚动偏移量，仅在设置了 overflow-y: scroll 成为滚动元素后生效 |
 
 
 
-
+<!-- UTSCOMJSON.cover-view.component_type -->
 
 
 

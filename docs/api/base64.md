@@ -1,18 +1,20 @@
 <!-- ## uni.base64ToArrayBuffer(base64) @base64toarraybuffer -->
 
+::: sourceCode
 ## uni.base64ToArrayBuffer(base64) @base64toarraybuffer
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.base.base64.base64ToArrayBuffer>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-base64ToArrayBuffer>)
+> issues: https://issues.dcloud.net.cn/?mid=api.base.base64.base64ToArrayBuffer
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-base64ToArrayBuffer
+
+:::
 
 将 Base64 字符串转成 ArrayBuffer 对象
 
 
 ### base64ToArrayBuffer 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=base64ToArrayBuffer&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=base64ToArrayBuffer&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 4.51 | 4.61 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.61; HarmonyOS: 4.61
 
 
 ### 参数 
@@ -34,19 +36,21 @@
 
 <!-- ## uni.arrayBufferToBase64(arrayBuffer) @arraybuffertobase64 -->
 
+::: sourceCode
 ## uni.arrayBufferToBase64(arrayBuffer) @arraybuffertobase64
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.base.base64.arrayBufferToBase64>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-arrayBufferToBase64>)
+> issues: https://issues.dcloud.net.cn/?mid=api.base.base64.arrayBufferToBase64
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-arrayBufferToBase64
+
+:::
 
 将 ArrayBuffer 对象转成 Base64 字符串
 
 
 ### arrayBufferToBase64 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=arrayBufferToBase64&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=arrayBufferToBase64&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 4.51 | 4.61 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
+运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.61; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.61; HarmonyOS: 4.61
 
 
 ### 参数 
@@ -154,5 +158,5 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

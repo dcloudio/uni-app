@@ -14,15 +14,15 @@
 
 ### SSEChannel(options) @ssechannel
 
+<!-- UTSUNICLOUDAPIJSON.SSEChannel.description -->
 
+<!-- UTSUNICLOUDAPIJSON.SSEChannel.compatibility -->
 
+<!-- UTSUNICLOUDAPIJSON.SSEChannel.param -->
 
+<!-- UTSUNICLOUDAPIJSON.SSEChannel.returnValue -->
 
-
-
-
-
-
+<!-- UTSUNICLOUDAPIJSON.SSEChannel.tutorial -->
 
 
 ### 客户端代码示例

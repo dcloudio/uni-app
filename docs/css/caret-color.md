@@ -6,10 +6,7 @@ caret-color 属性用来定义插入光标（caret）的颜色，这里说的插
 
 
 ### uni-app x 兼容性 <Help />
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 5.36 | 5.36 | 5.36 |
-| VDOM |  | x | x | x |
+运行环境: Vapor; Web: 4.0; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x
 
 
 
@@ -26,7 +23,7 @@ caret-color: auto | <color>;
 ### caret-color 的属性值
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
-| auto | Web: 4.0<br/>Vapor: Android: 5.41; iOS: 5.41; HarmonyOS: 5.41<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 默认颜色，此时浏览器应该用 currentcolor 来作为插入光标的颜色，但浏览器可能还会根据当前的背景色、阴影色等来对该颜色进行适当的调整以确保该插入光标具有良好的可见性。<br/>    <br/>      备注： auto 属性值在 CSS transitions/animations 中是不支持颜色插补（interpolated）的 |
+| auto | 运行环境: Vapor; Web: 4.0; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 默认颜色，此时浏览器应该用 currentcolor 来作为插入光标的颜色，但浏览器可能还会根据当前的背景色、阴影色等来对该颜色进行适当的调整以确保该插入光标具有良好的可见性。<br/>    <br/>      备注： auto 属性值在 CSS transitions/animations 中是不支持颜色插补（interpolated）的 |
 
 
 

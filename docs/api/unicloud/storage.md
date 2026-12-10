@@ -1,14 +1,14 @@
+::: sourceCode
 ## uploadFile(options) @uploadfile
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.unicloud.cloudStorage.uploadFile>)
+> issues: https://issues.dcloud.net.cn/?mid=api.unicloud.cloudStorage.uploadFile
 
+:::
 
 上传文件到云存储
 
 ### uploadFile 兼容性 <Help /> 
-| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uploadFile&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uploadFile&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- |
-| 4.0 | 4.41 | 5.31 | 阿里云 3.9，腾讯云 3.91，支付宝云 3.98 | 4.11 | 4.61 |
+Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 阿里云 3.9，腾讯云 3.91，支付宝云 3.98; iOS: 4.11; HarmonyOS: 4.61
 
 
 ### 参数 
@@ -69,19 +69,19 @@ onUploadProgress
 
 
 
+<!-- UTSUNICLOUDAPIJSON.uploadFile.example -->
 
-
+::: sourceCode
 ## chooseAndUploadFile(options) @chooseanduploadfile
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.unicloud.cloudStorage.getTempFileURL>)
+> issues: https://issues.dcloud.net.cn/?mid=api.unicloud.cloudStorage.getTempFileURL
 
+:::
 
 选择并上传文件
 
 ### chooseAndUploadFile 兼容性 <Help /> 
-| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=chooseAndUploadFile&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=chooseAndUploadFile&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- |
-| 4.0 | 4.41 | 5.31 | 阿里云 3.9，腾讯云 3.91，支付宝云 3.98 | 4.11 | 4.61 |
+Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 阿里云 3.9，腾讯云 3.91，支付宝云 3.98; iOS: 4.11; HarmonyOS: 4.61
 
 
 ### 参数 
@@ -226,24 +226,24 @@ onUploadProgress
 
 
 
-
+<!-- UTSUNICLOUDAPIJSON.chooseAndUploadFile.example -->
 
 **注意**
 
 - 4.18之前uni-app-x在app端仅支持选择图片，即type参数仅能设为`image`。
 - 4.18及之后的版本uni-app-x在app端仅支持选择图片、视频，即type参数仅能设为`image`、`video`。
 
+::: sourceCode
 ## getTempFileURL(options) @gettempfileurl
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.unicloud.cloudStorage.chooseAndUploadFile>)
+> issues: https://issues.dcloud.net.cn/?mid=api.unicloud.cloudStorage.chooseAndUploadFile
 
+:::
 
 获取文件临时URL
 
 ### getTempFileURL 兼容性 <Help /> 
-| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getTempFileURL&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getTempFileURL&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- |
-| 4.0 | 4.41 | 5.31 | 阿里云 3.9，腾讯云 3.91，支付宝云 3.98 | 4.11 | 4.61 |
+Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 阿里云 3.9，腾讯云 3.91，支付宝云 3.98; iOS: 4.11; HarmonyOS: 4.61
 
 
 ### 参数 
@@ -281,4 +281,4 @@ onUploadProgress
 
 
 
-
+<!-- UTSUNICLOUDAPIJSON.unicloud-file-api.example -->

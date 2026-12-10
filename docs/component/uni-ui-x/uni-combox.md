@@ -2,10 +2,15 @@
 source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-combox-x
 ---
 
+::: sourceCode
 ## uni-combox
 
-[issues](<https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-combox>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-combox-x/components/uni-combox>)
+> issues: https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-combox
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-combox-x/components/uni-combox
+
+:::
 
 默认是单选选择框，通过 input 具名插槽切换为可输入、可选择的组合框。
 
@@ -160,35 +165,32 @@ uni-combox 组合框组件。
 
 
 ### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combox&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combox&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 5.31 | 5.31 | 5.31 | 5.31 | 5.31 | 5.31 |
-| VDOM |  |  |  | 5.31 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=uni-combox&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=uni-combox&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","5.31","5.31","5.31","5.31","5.31","5.31"],["VDOM","5.31","5.31","5.31","5.31","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | string\[\] | \[\] | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: 5.31; iOS: x; HarmonyOS: x | 候选字符串数组 |
-| model-value | string | "" | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: 5.31; iOS: x; HarmonyOS: x | 当前值，支持 v-model 双向绑定 |
-| placeholder | string | "" | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: 5.31; iOS: x; HarmonyOS: x | 占位文字 |
-| disabled | boolean | false | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: 5.31; iOS: x; HarmonyOS: x | 是否禁用 |
-| arrow-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: 5.31; iOS: x; HarmonyOS: x | 右侧箭头自定义样式类 |
+| options | string\[\] | \[\] | 运行环境: Vapor; Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS: x; HarmonyOS: x | 候选字符串数组 |
+| model-value | string | "" | 运行环境: Vapor; Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS: x; HarmonyOS: x | 当前值，支持 v-model 双向绑定 |
+| placeholder | string | "" | 运行环境: Vapor; Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS: x; HarmonyOS: x | 占位文字 |
+| disabled | boolean | false | 运行环境: Vapor; Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS: x; HarmonyOS: x | 是否禁用 |
+| arrow-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 运行环境: Vapor; Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS: x; HarmonyOS: x | 右侧箭头自定义样式类 |
 | field-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" |   | 非弹出区域自定义样式类 |
-| options-view-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: 5.31; iOS: x; HarmonyOS: x | 候选浮层外层自定义样式类 |
+| options-view-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 运行环境: Vapor; Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS: x; HarmonyOS: x | 候选浮层外层自定义样式类 |
 | options-content-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" |   | 候选浮层内容自定义样式类 |
-| option-text-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: 5.31; iOS: x; HarmonyOS: x | 候选项文字自定义样式类 |
-| option-text-highlight-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: 5.31; iOS: x; HarmonyOS: x | 候选项高亮自定义样式类 |
+| option-text-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 运行环境: Vapor; Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS: x; HarmonyOS: x | 候选项文字自定义样式类 |
+| option-text-highlight-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 运行环境: Vapor; Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS: x; HarmonyOS: x | 候选项高亮自定义样式类 |
 | option-row-highlight-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" |   | 候选项高亮行自定义样式类 |
-| result-text-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: 5.31; iOS: x; HarmonyOS: x | 单选模式结果文字自定义样式类 |
+| result-text-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 运行环境: Vapor; Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS: 5.31; HarmonyOS: 5.31; 运行环境: VDOM; Web: 5.31; 微信小程序: 5.31; 支付宝小程序: 5.31; Android: 5.31; iOS: x; HarmonyOS: x | 单选模式结果文字自定义样式类 |
 | @selectchange | Function |   |   | 从候选项选中时触发，参数为选中的值，类型为 string |
 | @update:modelValue | Event |   |   | 值更新时触发，参数为当前值，类型为 string |
 
+<!-- UTSCOMJSON.uni-combox.fileFormates -->
 
 
 
-
-
+<!-- UTSCOMJSON.uni-combox.component_type -->
 
 
 

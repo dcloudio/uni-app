@@ -1,7 +1,12 @@
+::: sourceCode
 ## uni.installWgt(options) @installwgt
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.base.installWgt>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-install-wgt>)
+> issues: https://issues.dcloud.net.cn/?mid=api.base.installWgt
 
+
+> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-install-wgt
+
+:::
 
 安装wgt包，HBuilderX 5.41 版本上新增支持 wgt 的差量更新功能
 
@@ -23,66 +28,63 @@ uni-app 的 wgt 是zip格式。uni-app x 的 wgt 是压缩率和解压速度更�
 - cdn成本更低
 
 ### installWgt 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=installWgt&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=installWgt&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 5.31 | 5.31 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
-| VDOM |  |  |  | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |  |
+<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=installWgt&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=installWgt&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.31","5.31","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"],["VDOM","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,6]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,6]}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **InstallWgtOptions** | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=installWgt&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=installWgt&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; HarmonyOS: x | 参数 |
+| options | **InstallWgtOptions** | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 参数 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| filePath | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x<br/>Vapor: Android: 5.31; iOS: 5.31<br/>VDOM: Android: x; iOS: x | 应用资源文件（wgt）路径 |
-| ignoreVersion | boolean | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x<br/>Vapor: Android: 5.31; iOS: 5.31<br/>VDOM: Android: x; iOS: x | 忽略 WGT version.name 高低校验，默认值为 false。<br/>为 false 时，完整包必须高于当前版本，差量包必须等于或高于当前版本。<br/>compilerRuleVersion 与差量 WGT 的 baseVersion 仍会校验。 |
-| success | (result: InstallWgtSuccess) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x<br/>Vapor: Android: 5.31; iOS: 5.31<br/>VDOM: Android: x; iOS: x | 应用资源文件安装成功回调 |
-| fail | (result: [InstallWgtFail](#installwgtfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x<br/>Vapor: Android: 5.31; iOS: 5.31<br/>VDOM: Android: x; iOS: x | 应用资源文件安装失败回调 |
-| complete | (result: any) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x<br/>Vapor: Android: 5.31; iOS: 5.31<br/>VDOM: Android: x; iOS: x | 应用资源文件安装完成回调 | 
+| filePath | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 应用资源文件（wgt）路径 |
+| ignoreVersion | boolean | 否 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 忽略 WGT version.name 高低校验，默认值为 false。<br/>为 false 时，完整包必须高于当前版本，差量包必须等于或高于当前版本。<br/>compilerRuleVersion 与差量 WGT 的 baseVersion 仍会校验。 |
+| success | (result: InstallWgtSuccess) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 应用资源文件安装成功回调 |
+| fail | (result: [InstallWgtFail](#installwgtfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 应用资源文件安装失败回调 |
+| complete | (result: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 应用资源文件安装完成回调 | 
 
 #### InstallWgtFail 的属性值 @installwgtfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x<br/>Vapor: Android: 5.31; iOS: 5.31<br/>VDOM: Android: x; iOS: x | 安装应用错误码 |
-| errSubject | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | 统一错误主题（模块）名称 |
-| data | any | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | 错误信息中包含的数据 |
+| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.31; iOS: 5.31; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 安装应用错误码 |
+| errSubject | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 统一错误主题（模块）名称 |
+| data | any | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x |  |
+| errMsg | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x |  |
 
 #### errCode 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 103600 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | 安装应用成功 |
-| 103602 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | staging 目录操作失败。 |
-| 103603 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | WGT 资源目录结构不合法。 |
-| 103604 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | WGT 资源放置到正式目录失败。 |
-| 103605 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | WGT 资源安装失败。 |
-| 103606 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | Zstandard 解压失败。 |
-| 103607 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | ZIP 解压失败。 |
-| 103608 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | manifest 文件缺失。 |
-| 103609 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | WGT 必需启动资源缺失。 |
-| 103610 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | manifest 字段不合法。 |
-| 103611 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | 完整 WGT 版本低于或等于 Runtime 版本，或差量 WGT 目标版本低于当前版本。 |
-| 103612 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | 内部错误。 |
-| 103613 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | manifest JSON 解析失败。 |
-| 103614 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | WGT manifest appId 与 Runtime appId 不一致。 |
-| 103615 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | WGT 要求的最低 Runtime 版本高于当前 Runtime 版本。 |
-| 103617 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | manifest 缺少 uni-app-x.minRuntimeVersion。 |
-| 103618 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | manifest 缺少 uni-app-x.compilerRuleVersion。 |
-| 103619 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | WGT 与 Runtime 的 compilerRuleVersion 不一致。 |
-| 103620 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | app-wgtu 缺少 baseVersion。 |
-| 103621 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | app-wgtu 字段不合法。 |
-| 103622 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | 差量升级基准版本与当前 WGT 版本不一致。 |
-| 103623 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | 差量升级时 copy 当前 WGT 资源失败。 |
-| 103624 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | 差量 WGT 资源合并失败。 |
-| 1030601 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; HarmonyOS: x | filePath 参数为空或对应文件不存在。 |
+| 103600 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 安装应用成功 |
+| 103602 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | staging 目录操作失败。 |
+| 103603 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT 资源目录结构不合法。 |
+| 103604 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT 资源放置到正式目录失败。 |
+| 103605 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT 资源安装失败。 |
+| 103606 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | Zstandard 解压失败。 |
+| 103607 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | ZIP 解压失败。 |
+| 103608 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | manifest 文件缺失。 |
+| 103609 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT 必需启动资源缺失。 |
+| 103610 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | manifest 字段不合法。 |
+| 103611 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 完整 WGT 版本低于或等于 Runtime 版本，或差量 WGT 目标版本低于当前版本。 |
+| 103612 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 内部错误。 |
+| 103613 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | manifest JSON 解析失败。 |
+| 103614 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT manifest appId 与 Runtime appId 不一致。 |
+| 103615 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT 要求的最低 Runtime 版本高于当前 Runtime 版本。 |
+| 103617 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | manifest 缺少 uni-app-x.minRuntimeVersion。 |
+| 103618 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | manifest 缺少 uni-app-x.compilerRuleVersion。 |
+| 103619 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | WGT 与 Runtime 的 compilerRuleVersion 不一致。 |
+| 103620 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | app-wgtu 缺少 baseVersion。 |
+| 103621 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | app-wgtu 字段不合法。 |
+| 103622 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 差量升级基准版本与当前 WGT 版本不一致。 |
+| 103623 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 差量升级时 copy 当前 WGT 资源失败。 |
+| 103624 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 差量 WGT 资源合并失败。 |
+| 1030601 | Web: x; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | filePath 参数为空或对应文件不存在。 |
 
 
 
@@ -193,5 +195,5 @@ wgt热更新，只能更新前端资源，不能热更新原生底座的原生�
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

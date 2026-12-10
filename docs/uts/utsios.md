@@ -21,22 +21,16 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | void | 
 
 
-
+<!-- UTSJSON.UTSiOS.destroyInstance.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | iOS |
-| --- | --- |
-| uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.25 |
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.25
 
 
 **uni-app 兼容性 <Help />**
-| iOS UTS 插件 |
-| --- |
-| √ |
+iOS UTS 插件: √
 
 
 
@@ -56,22 +50,16 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | UIColor | UIColor 实例对象，转换失败则返回黑色 | 
 
 
-
+<!-- UTSJSON.UTSiOS.colorWithString.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | iOS |
-| --- | --- |
-| uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
-| iOS UTS 插件 |
-| --- |
-| √ |
+iOS UTS 插件: √
 
 
 
@@ -91,22 +79,16 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | string | 转换后文件绝对路径 | 
 
 
-
+<!-- UTSJSON.UTSiOS.convert2AbsFullPath.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | iOS |
-| --- | --- |
-| uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
-| iOS UTS 插件 |
-| --- |
-| √ |
+iOS UTS 插件: √
 
 
 
@@ -122,25 +104,19 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | string | 当前运行的app的AppId。 | 
 
 
-
+<!-- UTSJSON.UTSiOS.getAppId.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | iOS |
-| --- | --- |
-| uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
-| iOS UTS 插件 |
-| --- |
-| √ |
+iOS UTS 插件: √
 
 
-
+<!-- UTSJSON.UTSiOS.getAppId.tutorial -->
 
 
 ### getAppName()
@@ -155,25 +131,19 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | string | 应用名称。 | 
 
 
-
+<!-- UTSJSON.UTSiOS.getAppName.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | iOS |
-| --- | --- |
-| uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
-| iOS UTS 插件 |
-| --- |
-| √ |
+iOS UTS 插件: √
 
 
-
+<!-- UTSJSON.UTSiOS.getAppName.tutorial -->
 
 
 ### getAppTheme()
@@ -188,25 +158,19 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | string | App当前主题信息。 | 
 
 
-
+<!-- UTSJSON.UTSiOS.getAppTheme.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | iOS |
-| --- | --- |
-| uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.18 |
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.18
 
 
 **uni-app 兼容性 <Help />**
-| iOS UTS 插件 |
-| --- |
-| √ |
+iOS UTS 插件: √
 
 
-
+<!-- UTSJSON.UTSiOS.getAppTheme.tutorial -->
 
 
 ### getAppVersion()
@@ -221,25 +185,19 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | string | 应用版本名称。 | 
 
 
-
+<!-- UTSJSON.UTSiOS.getAppVersion.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | iOS |
-| --- | --- |
-| uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
-| iOS UTS 插件 |
-| --- |
-| √ |
+iOS UTS 插件: √
 
 
-
+<!-- UTSJSON.UTSiOS.getAppVersion.tutorial -->
 
 
 ### getAppVersionCode()
@@ -254,25 +212,19 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | string | 应用版本号。 | 
 
 
-
+<!-- UTSJSON.UTSiOS.getAppVersionCode.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | iOS |
-| --- | --- |
-| uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
-| iOS UTS 插件 |
-| --- |
-| √ |
+iOS UTS 插件: √
 
 
-
+<!-- UTSJSON.UTSiOS.getAppVersionCode.tutorial -->
 
 
 ### getAppWgtVersion()
@@ -287,25 +239,19 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | string | 应用资源（wgt）的版本名称。 | 
 
 
-
+<!-- UTSJSON.UTSiOS.getAppWgtVersion.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | iOS |
-| --- | --- |
-| uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
-| iOS UTS 插件 |
-| --- |
-| √ |
+iOS UTS 插件: √
 
 
-
+<!-- UTSJSON.UTSiOS.getAppWgtVersion.tutorial -->
 
 
 ### getCurrentViewController()
@@ -320,22 +266,16 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | UIViewController | 当前 app 显示的 UIViewController | 
 
 
-
+<!-- UTSJSON.UTSiOS.getCurrentViewController.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | iOS |
-| --- | --- |
-| uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
-| iOS UTS 插件 |
-| --- |
-| √ |
+iOS UTS 插件: √
 
 
 
@@ -351,22 +291,16 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | string | 当前运行app的dataPath。 | 
 
 
-
+<!-- UTSJSON.UTSiOS.getDataPath.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | iOS |
-| --- | --- |
-| uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
-| iOS UTS 插件 |
-| --- |
-| √ |
+iOS UTS 插件: √
 
 
 
@@ -382,25 +316,19 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | string | 当前设备的 deviceId | 
 
 
-
+<!-- UTSJSON.UTSiOS.getDeviceId.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | iOS |
-| --- | --- |
-| uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
-| iOS UTS 插件 |
-| --- |
-| √ |
+iOS UTS 插件: √
 
 
-
+<!-- UTSJSON.UTSiOS.getDeviceId.tutorial -->
 
 
 ### getInnerVersion()
@@ -415,25 +343,19 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | string | 引擎版本号。 | 
 
 
-
+<!-- UTSJSON.UTSiOS.getInnerVersion.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | iOS |
-| --- | --- |
-| uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
-| iOS UTS 插件 |
-| --- |
-| √ |
+iOS UTS 插件: √
 
 
-
+<!-- UTSJSON.UTSiOS.getInnerVersion.tutorial -->
 
 
 ### getModel()
@@ -448,25 +370,19 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | string | 
 
 
-
+<!-- UTSJSON.UTSiOS.getModel.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | iOS |
-| --- | --- |
-| uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
-| iOS UTS 插件 |
-| --- |
-| √ |
+iOS UTS 插件: √
 
 
-
+<!-- UTSJSON.UTSiOS.getModel.tutorial -->
 
 
 ### getKeyWindow()
@@ -481,22 +397,16 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | UIWindow | 当前app的keyWindow. | 
 
 
-
+<!-- UTSJSON.UTSiOS.getKeyWindow.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | iOS |
-| --- | --- |
-| uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
-| iOS UTS 插件 |
-| --- |
-| √ |
+iOS UTS 插件: √
 
 
 
@@ -512,25 +422,19 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | string | os language。 | 
 
 
-
+<!-- UTSJSON.UTSiOS.getOsLanguage.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | iOS |
-| --- | --- |
-| uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
-| iOS UTS 插件 |
-| --- |
-| √ |
+iOS UTS 插件: √
 
 
-
+<!-- UTSJSON.UTSiOS.getOsLanguage.tutorial -->
 
 
 ### getResourcePath(resourceName)
@@ -549,22 +453,16 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | string | 该资源在原生平台的路径 | 
 
 
-
+<!-- UTSJSON.UTSiOS.getResourcePath.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | iOS |
-| --- | --- |
-| uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
-| iOS UTS 插件 |
-| --- |
-| √ |
+iOS UTS 插件: √
 
 
 
@@ -580,25 +478,19 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | Map\<string, any> | 系统设置信息。 | 
 
 
-
+<!-- UTSJSON.UTSiOS.getSystemSetting.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | iOS |
-| --- | --- |
-| uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
-| iOS UTS 插件 |
-| --- |
-| √ |
+iOS UTS 插件: √
 
 
-
+<!-- UTSJSON.UTSiOS.getSystemSetting.tutorial -->
 
 
 ### getUserAgent()
@@ -613,22 +505,16 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | string | 当前应用的 UserAgent。 | 
 
 
-
+<!-- UTSJSON.UTSiOS.getUserAgent.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | iOS |
-| --- | --- |
-| uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
-| iOS UTS 插件 |
-| --- |
-| √ |
+iOS UTS 插件: √
 
 
 
@@ -644,25 +530,19 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | boolean | 当前是模拟器 true, 当前是真机：false | 
 
 
-
+<!-- UTSJSON.UTSiOS.isSimulator.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | iOS |
-| --- | --- |
-| uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
-| iOS UTS 插件 |
-| --- |
-| √ |
+iOS UTS 插件: √
 
 
-
+<!-- UTSJSON.UTSiOS.isSimulator.tutorial -->
 
 
 ### isUniMp()
@@ -677,23 +557,17 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | boolean | 是否是unimp。 | 
 
 
-
+<!-- UTSJSON.UTSiOS.isUniMp.test -->
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| 运行环境 | iOS |
-| --- | --- |
-| uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
 
 
 **uni-app 兼容性 <Help />**
-| iOS UTS 插件 |
-| --- |
-| √ |
+iOS UTS 插件: √
 
 
-
+<!-- UTSJSON.UTSiOS.isUniMp.tutorial -->
 
