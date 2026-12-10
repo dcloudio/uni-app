@@ -352,18 +352,17 @@ function createImageTransform() {
 }
 // packages/compiler-vapor-web/src/transforms/transformHover.ts
 const hoverProps = [
-	"hoverClass",
-	"hoverStopPropagation",
-	"hoverStartTime",
-	"hoverStayTime"
+	"hover-class",
+	"hover-stop-propagation",
+	"hover-start-time",
+	"hover-stay-time"
 ];
 const transformSSRHover = (node) => {
 	if (node.type !== 1 || !isHoverElement(node)) return;
-	node.props = node.props.filter((prop) => {
+	for (const prop of node.props) {
 		var _prop$arg;
-		const name = prop.type === 6 ? prop.name : prop.name === "bind" && ((_prop$arg = prop.arg) === null || _prop$arg === void 0 ? void 0 : _prop$arg.type) === 4 && prop.arg.isStatic ? prop.arg.content : "";
-		return !hoverProps.includes((0, _vue_shared.camelize)(name));
-	});
+		if (prop.type === 7 && prop.name === "bind" && ((_prop$arg = prop.arg) === null || _prop$arg === void 0 ? void 0 : _prop$arg.type) === 4 && prop.arg.isStatic && hoverProps.includes(prop.arg.content)) prop.modifiers = prop.modifiers.filter((m) => m.content !== "prop");
+	}
 };
 function createHoverTransform() {
 	const operations = /* @__PURE__ */ new WeakMap();
@@ -387,14 +386,22 @@ function createHoverTransform() {
 				type: "NumericLiteral",
 				value: Number(values[i].content)
 			};
+			props[1] = props[1].filter((prop) => prop.key.content !== "flatten");
+			for (const prop of props[1]) {
+				const index = hoverProps.indexOf(prop.key.content);
+				if (index >= 0) {
+					values[index] = prop.values[0];
+					prop.modifier = void 0;
+				}
+			}
+			if (values[0].isStatic && (!values[0].content || values[0].content === "none")) return;
+			let attrMask = 0;
 			props[1] = props[1].filter((prop) => {
-				if (prop.key.content === "flatten") return false;
-				const index = hoverProps.indexOf((0, _vue_shared.camelize)(prop.key.content));
-				if (index < 0) return true;
-				values[index] = prop.values[0];
+				const index = hoverProps.indexOf(prop.key.content);
+				if (index < 0 || prop.values[0].isStatic) return true;
+				attrMask |= 1 << index;
 				return false;
 			});
-			if (values[0].isStatic && (!values[0].content || values[0].content === "none")) return;
 			const classes = [];
 			for (const prop of props[1]) if (prop.key.content === "class") classes.push(...prop.values);
 			const operation = {
@@ -407,13 +414,17 @@ function createHoverTransform() {
 					values
 				}
 			};
-			operations.set(operation, (0, _vue_compiler_vapor.foldClassValues)(classes) || "");
+			operations.set(operation, {
+				baseClass: (0, _vue_compiler_vapor.foldClassValues)(classes) || "",
+				attrMask
+			});
 			context.registerEffect(values, operation, getEffectIndex);
 		},
 		genOperation(operation, context) {
 			if (operation.type === 4 && hoverElements.has(operation.element)) return (0, _vue_compiler_vapor.genDynamicProps)(operation, context, "setViewDynamicProps");
 			if (operation.type !== 3 || !operations.has(operation)) return;
-			return [_vue_compiler_vapor.NEWLINE, ...(0, _vue_compiler_vapor.genCall)(context.helper("setHover"), `n${operation.element}`, ...operation.prop.values.map((value) => (0, _vue_compiler_vapor.genExpression)(value, context)), JSON.stringify(operations.get(operation)))];
+			const { baseClass, attrMask } = operations.get(operation);
+			return [_vue_compiler_vapor.NEWLINE, ...(0, _vue_compiler_vapor.genCall)(context.helper("setHover"), `n${operation.element}`, ...operation.prop.values.map((value) => (0, _vue_compiler_vapor.genExpression)(value, context)), JSON.stringify(baseClass), ...attrMask ? [String(attrMask)] : [])];
 		}
 	};
 }
