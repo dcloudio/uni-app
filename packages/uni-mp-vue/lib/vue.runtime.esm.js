@@ -3,7 +3,7 @@
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
-import { NOOP, extend, isArray, isSymbol, isMap, isIntegerKey, hasOwn, hasChanged, isObject, makeMap, capitalize, toRawType, def, isFunction, isString, isPromise, isOn, hyphenate, EMPTY_OBJ, toHandlerKey, looseToNumber, camelize, remove, isSet, isPlainObject, isBuiltInDirective, NO, isReservedProp, EMPTY_ARR, normalizeClass as normalizeClass$1, normalizeStyle, toTypeString, invokeArrayFns, isModelListener } from '@vue/shared';
+import { NOOP, extend, isMap, isArray, isIntegerKey, isSymbol, hasOwn, hasChanged, isObject, makeMap, toRawType, capitalize, def, isFunction, isString, isPromise, isOn, hyphenate, EMPTY_OBJ, toHandlerKey, looseToNumber, camelize, isSet, isPlainObject, remove, isBuiltInDirective, NO, isReservedProp, EMPTY_ARR, normalizeClass as normalizeClass$1, normalizeStyle, toTypeString, invokeArrayFns, isModelListener } from '@vue/shared';
 export { EMPTY_OBJ, camelize, normalizeClass, normalizeProps, normalizeStyle, toDisplayString, toHandlerKey } from '@vue/shared';
 import { isRootHook, normalizeClass, getValueByDataPath } from '@dcloudio/uni-shared';
 
@@ -1500,9 +1500,6 @@ function flushPreFlushCbs(instance, seen, i = isFlushing ? flushIndex + 1 : 0) {
   for (; i < queue.length; i++) {
     const cb = queue[i];
     if (cb && cb.pre) {
-      if (instance && cb.id !== instance.uid) {
-        continue;
-      }
       if (!!(process.env.NODE_ENV !== "production") && checkRecursiveUpdates(seen, cb)) {
         continue;
       }
@@ -1849,18 +1846,14 @@ function withCtx(fn, ctx = currentRenderingInstance, isNonScopedSlot) {
     return fn;
   }
   const renderFnWithContext = (...args) => {
-    if (renderFnWithContext._d) {
-      setBlockTracking(-1);
-    }
+    if (renderFnWithContext._d) ;
     const prevInstance = setCurrentRenderingInstance(ctx);
     let res;
     try {
       res = fn(...args);
     } finally {
       setCurrentRenderingInstance(prevInstance);
-      if (renderFnWithContext._d) {
-        setBlockTracking(1);
-      }
+      if (renderFnWithContext._d) ;
     }
     if (!!(process.env.NODE_ENV !== "production") || __VUE_PROD_DEVTOOLS__) {
       devtoolsComponentUpdated(ctx);
@@ -3864,11 +3857,6 @@ const Fragment = Symbol.for("v-fgt");
 const Text = Symbol.for("v-txt");
 const Comment = Symbol.for("v-cmt");
 const Static = Symbol.for("v-stc");
-let currentBlock = null;
-let isBlockTreeEnabled = 1;
-function setBlockTracking(value) {
-  isBlockTreeEnabled += value;
-}
 function isVNode(value) {
   return value ? value.__v_isVNode === true : false;
 }
@@ -3926,17 +3914,6 @@ function createBaseVNode(type, props = null, children = null, patchFlag = 0, dyn
   if (!!(process.env.NODE_ENV !== "production") && vnode.key !== vnode.key) {
     warn$1(`VNode created with invalid key (NaN). VNode type:`, vnode.type);
   }
-  if (isBlockTreeEnabled > 0 && // avoid a block node from tracking itself
-  !isBlockNode && // has current parent block
-  currentBlock && // presence of a patch flag indicates this node needs patching on updates.
-  // component nodes also should always be patched, because even if the
-  // component doesn't need to update, it needs to persist the instance on to
-  // the next vnode so that it can be properly unmounted later.
-  (vnode.patchFlag > 0 || shapeFlag & 6) && // the EVENTS flag is only for hydration and if it is the only flag, the
-  // vnode should not be considered dynamic due to handler caching.
-  vnode.patchFlag !== 32) {
-    currentBlock.push(vnode);
-  }
   return vnode;
 }
 const createVNode$1 = !!(process.env.NODE_ENV !== "production") ? createVNodeWithArgsTransform : _createVNode;
@@ -3956,13 +3933,6 @@ function _createVNode(type, props = null, children = null, patchFlag = 0, dynami
     );
     if (children) {
       normalizeChildren(cloned, children);
-    }
-    if (isBlockTreeEnabled > 0 && !isBlockNode && currentBlock) {
-      if (cloned.shapeFlag & 6) {
-        currentBlock[currentBlock.indexOf(type)] = cloned;
-      } else {
-        currentBlock.push(cloned);
-      }
     }
     cloned.patchFlag |= -2;
     return cloned;
@@ -4372,8 +4342,7 @@ function handleSetupResult(instance, setupResult, isSSR) {
   }
   finishComponentSetup(instance, isSSR);
 }
-let compile;
-const isRuntimeOnly = () => !compile;
+const isRuntimeOnly = () => true;
 function finishComponentSetup(instance, isSSR, skipOptions) {
   const Component = instance.type;
   if (!instance.render) {
