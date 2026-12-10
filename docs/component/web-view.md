@@ -43,11 +43,11 @@
 | horizontal-scroll-bar-access | boolean | true | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.11; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.11; iOS: 4.13; HarmonyOS: 4.61 | 设置是否显示横向滚动条 |
 | vertical-scroll-bar-access | boolean | true | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.11; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.11; iOS: 4.13; HarmonyOS: 4.61 | 设置是否显示纵向滚动条 |
 | bounces | boolean | true | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.61; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.61; iOS: 4.61; HarmonyOS: 4.63 | 设置是否开启回弹效果 |
-| android-nested-scroll | string | "all" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.61; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.61; iOS: x; HarmonyOS: x | 设置嵌套滚动方向 |
-| associative-container | string | "" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 关联的滚动容器 |
+| android-nested-scroll | string | "all" | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.61; iOS: x; HarmonyOS: x | 设置嵌套滚动方向 |
+| associative-container | string | "" | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 关联的滚动容器 |
 | disable-user-select-menu | boolean | false | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: 4.84; HarmonyOS: x | 设置是否禁用文本选择时弹出的系统菜单 |
-| ios-allows-inline-media-playback | boolean | false | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 5.08; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 5.08; HarmonyOS: x | 设置是否允许内联播放(禁止使用系统播放器全屏播放) |
-| ios-hide-input-accessory-view | boolean | false | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 5.41; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 5.41; HarmonyOS: x | 是否隐藏 iOS 网页输入时键盘上方的表单辅助栏，不影响键盘和候选词栏 |
+| ios-allows-inline-media-playback | boolean | false | Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 5.08; HarmonyOS: x | 设置是否允许内联播放(禁止使用系统播放器全屏播放) |
+| ios-hide-input-accessory-view | boolean | false | Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 5.41; HarmonyOS: x | 是否隐藏 iOS 网页输入时键盘上方的表单辅助栏，不影响键盘和候选词栏 |
 | @message | (event: [UniWebViewMessageEvent](#uniwebviewmessageevent)) => void |   | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 5.11; HarmonyOS: 4.61; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 网页向应用 postMessage 时触发。e.detail = { data } |
 | @error | (event: [UniWebViewErrorEvent](#uniwebviewerrorevent)) => void |   | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 5.11; HarmonyOS: 4.61; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 网页加载错误时触发。e.detail = { errSubject, errCode, errMsg, url, fullUrl, src } |
 | @load | (event: [UniWebViewLoadEvent](#uniwebviewloadevent)) => void |   | 运行环境: Vapor; Web: 4.72; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 5.11; HarmonyOS: 4.61; 运行环境: VDOM; Web: 4.72; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 网页加载完成后触发。e.detail = { url, src } |
@@ -70,7 +70,7 @@
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| nested-scroll-view | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 嵌套滚动 |
+| nested-scroll-view | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 嵌套滚动 |
 
 
 ### 事件

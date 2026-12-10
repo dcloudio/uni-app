@@ -72,7 +72,7 @@
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| auto | 运行环境: Vapor; 微信小程序: x; 支付宝小程序: x; HarmonyOS: 5.0; 运行环境: VDOM; 微信小程序: x; 支付宝小程序: x; HarmonyOS: 5.0 | 自动选择动画效果 |
+| auto | 微信小程序: x; 支付宝小程序: x; HarmonyOS: 5.0 | 自动选择动画效果 |
 | none | 运行环境: Vapor; 微信小程序: x; 支付宝小程序: x; HarmonyOS: 5.0; 运行环境: VDOM; 微信小程序: x; 支付宝小程序: x; HarmonyOS: 4.61 | 无动画效果 |
 | slide-in-right | 运行环境: Vapor; 微信小程序: x; 支付宝小程序: x; HarmonyOS: 5.0; 运行环境: VDOM; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 从右侧横向滑动效果 |
 | slide-in-left | 运行环境: Vapor; 微信小程序: x; 支付宝小程序: x; HarmonyOS: 5.0; 运行环境: VDOM; 微信小程序: x; 支付宝小程序: x; HarmonyOS: x | 左侧横向滑动效果 |

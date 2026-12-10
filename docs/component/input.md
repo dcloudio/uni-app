@@ -67,7 +67,7 @@
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| none | 运行环境: Vapor; Web: 5.0; 微信小程序: x; 支付宝小程序: x; Android: 4.73; iOS: 4.73; HarmonyOS: 5.08; 运行环境: VDOM; Web: 5.0; 微信小程序: x; 支付宝小程序: x; Android: 4.73; iOS: 4.73; HarmonyOS: 5.08 | 获取焦点时不显示软键盘 |
+| none | Web: 5.0; 微信小程序: x; 支付宝小程序: x; Android: 4.73; iOS: 4.73; HarmonyOS: 5.08 | 获取焦点时不显示软键盘 |
 | email | Web: 5.0; 微信小程序: x; 支付宝小程序: x; Android: 4.73; iOS: 4.73; HarmonyOS: 4.73 | 为邮件地址输入优化的虚拟键盘 |
 | search | Web: 5.41; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 为搜索输入优化的虚拟键盘 |
 | url | Web: 5.0; 微信小程序: x; 支付宝小程序: x; Android: 4.73; iOS: 4.73; HarmonyOS: 4.73 | 为网址输入优化的虚拟键盘 |
