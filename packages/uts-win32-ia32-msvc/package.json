@@ -1,6 +1,9 @@
 {
   "name": "@dcloudio/uts-win32-ia32-msvc",
   "version": "3.0.0-alpha-5030820261124002",
+  "uni-app": {
+    "compilerVersion": "5.41"
+  },
   "os": [
     "win32"
   ],
