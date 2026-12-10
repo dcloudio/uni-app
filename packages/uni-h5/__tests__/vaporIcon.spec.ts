@@ -49,13 +49,6 @@ describe('Web Vapor Icon 原生宿主', () => {
   const apps: any[] = []
   const globals = new Map<string, any>()
   const upx2px = jest.fn((value: number) => value / 2)
-  const toRgb = (color: string) => {
-    const value = color.slice(1)
-    return `rgb(${parseInt(value.slice(0, 2), 16)}, ${parseInt(
-      value.slice(2, 4),
-      16
-    )}, ${parseInt(value.slice(4), 16)})`
-  }
 
   beforeAll(async () => {
     const { JSDOM } = jest.requireActual('jsdom')
@@ -211,18 +204,40 @@ describe('Web Vapor Icon 原生宿主', () => {
   }
 
   test.each([
-    ['success_no_circle', 'SUCCESS_NO_CIRCLE', '#007aff'],
-    ['info', 'INFO', '#10aeff'],
-    ['warn', 'WARN', '#f76260'],
-    ['search', 'SEARCH', '#b2b2b2'],
-  ])('%s 使用内置字体、默认颜色与尺寸', (type, key, color) => {
+    ['success_no_circle', 'SUCCESS_NO_CIRCLE'],
+    ['info', 'INFO'],
+    ['warn', 'WARN'],
+    ['search', 'SEARCH'],
+  ])('%s 使用内置字体和尺寸，通过语义 class 设置默认颜色', (type, key) => {
     const { root } = mount({ type: () => type })
     const font = root.querySelector('i')!
     expect(root.querySelector('svg')).toBeNull()
-    expect(font.className).toContain('uni-icon-font')
+    expect(font.classList.contains('uni-icon-font')).toBe(true)
     expect(font.textContent).toBe(icons['ICON_FONT_' + key])
     expect(font.style.fontSize).toBe('23px')
-    expect(font.style.color).toBe(toRgb(color))
+    expect(root.classList.contains('uni-icon-' + type)).toBe(true)
+    expect(root.style.color).toBe('')
+    expect(font.style.color).toBe('')
+  })
+
+  test('字体图标允许通过 CSS color 设置和更新颜色，不生成子节点行内颜色', async () => {
+    const color = vue.ref('#123456')
+    const { root } = mount({
+      type: () => 'info',
+      style: () => ({ color: color.value }),
+    })
+    const font = root.querySelector('i')!
+    expect(root.style.color).toBe('rgb(18, 52, 86)')
+    expect(font.style.color).toBe('')
+    color.value = '#654321'
+    await vue.nextTick()
+    expect(root.style.color).toBe('rgb(101, 67, 33)')
+    expect(font.style.color).toBe('')
+    color.value = ''
+    await vue.nextTick()
+    expect(root.style.color).toBe('')
+    expect(root.classList.contains('uni-icon-info')).toBe(true)
+    expect(font.style.color).toBe('')
   })
 
   test.each([
@@ -233,6 +248,7 @@ describe('Web Vapor Icon 原生宿主', () => {
     ['clear', 'CLEAR', '#b2b2b2'],
   ])('%s 保留 SVG 路径、默认颜色与尺寸', (type, key, color) => {
     const { root } = mount({ type: () => type })
+    expect(root.classList.contains('uni-icon-' + type)).toBe(true)
     const svg = root.querySelector('svg')!
     expect(svg.namespaceURI).toBe('http://www.w3.org/2000/svg')
     expect(svg.getAttribute('viewBox')).toBe('0 0 32 32')
@@ -306,10 +322,13 @@ describe('Web Vapor Icon 原生宿主', () => {
     props.color = '#123456'
     await vue.nextTick()
     let font = root.querySelector('i')!
+    expect(root.classList.contains('uni-icon-warn')).toBe(true)
+    expect(root.classList.contains('uni-icon-success')).toBe(false)
     expect(root.querySelectorAll('svg')).toHaveLength(0)
     expect(font.textContent).toBe(icons.ICON_FONT_WARN)
     expect(font.style.fontSize).toBe('20px')
-    expect(font.style.color).toBe('rgb(18, 52, 86)')
+    expect(root.style.color).toBe('rgb(18, 52, 86)')
+    expect(font.style.color).toBe('')
     expect(upx2px).toHaveBeenCalledWith(40)
     for (const type of ['unknown', '', 'info']) {
       props.type = type
@@ -318,11 +337,16 @@ describe('Web Vapor Icon 原生宿主', () => {
       expect(root.querySelectorAll('i')).toHaveLength(type === 'info' ? 1 : 0)
       expect(node.value).toBe(root)
     }
+    expect(root.classList.contains('uni-icon-info')).toBe(true)
+    expect(root.classList.contains('uni-icon-warn')).toBe(false)
     props.color = ''
     props.type = 'waiting'
     props.size = '32px'
     await vue.nextTick()
     const svg = root.querySelector('svg')!
+    expect(root.style.color).toBe('')
+    expect(root.classList.contains('uni-icon-waiting')).toBe(true)
+    expect(root.classList.contains('uni-icon-info')).toBe(false)
     expect(svg.getAttribute('width')).toBe('32')
     expect(svg.querySelector('path')!.getAttribute('fill')).toBe('#10aeff')
     expect(Object.getOwnPropertyDescriptor(root, 'uniTagName')).toEqual(
