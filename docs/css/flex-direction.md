@@ -6,7 +6,10 @@ flex-direction 属性设置弹性容器中的子元素的布局方向，该方�
 
 
 ### uni-app x 兼容性 <Help />
-运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| Vapor | 4.0 | 5.21 | 5.11 | 5.0 |
+| VDOM |  | 3.9 | 4.11 | 4.61 |
 
 
 ### App平台拍平（flatten）兼容性 <Help /> @flatten_compatibility
@@ -32,10 +35,10 @@ flex-direction: row | row-reverse | column | column-reverse;
 ### flex-direction 的属性值
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
-| row | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | flex 容器的主轴被定义为与文本方向相同。主轴起点和主轴终点与内容方向相同。 |
-| row-reverse | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 表现和 row 相同，但是置换了主轴起点和主轴终点 |
-| column | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | flex 容器的主轴和块轴相同。主轴起点与主轴终点和书写模式的前后点相同 |
-| column-reverse | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 表现和column相同，但是置换了主轴起点和主轴终点 |
+| row | Web: 4.0<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | flex 容器的主轴被定义为与文本方向相同。主轴起点和主轴终点与内容方向相同。 |
+| row-reverse | Web: 4.0<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 表现和 row 相同，但是置换了主轴起点和主轴终点 |
+| column | Web: 4.0<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | flex 容器的主轴和块轴相同。主轴起点与主轴终点和书写模式的前后点相同 |
+| column-reverse | Web: 4.0<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 表现和column相同，但是置换了主轴起点和主轴终点 |
 
 
 ### 默认值 @default-value 

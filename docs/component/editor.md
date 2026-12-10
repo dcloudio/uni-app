@@ -1,38 +1,37 @@
 <!-- ## editor -->
 
-::: sourceCode
 ## editor
 
-> issues: https://issues.dcloud.net.cn/?mid=component.form-component.editor
+[issues](<https://issues.dcloud.net.cn/?mid=component.form-component.editor>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-editor/components/editor>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-editor/components/editor
-
-:::
 
 富文本编辑器，可以对图片、文字进行编辑。
 
 
 ### 兼容性 <Help />
-<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/component/editor.html","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=editor&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","4.0","4.41","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.08","5.11","5.08"],["VDOM","4.0","4.41","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.08","5.08","5.08"],["系统版本","","","","7.1.1","",""]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4]},{"group":0,"environment":"os"}],"status":"PARTIALLY_SUPPORTED"}' />
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/editor.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=editor&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | 4.0 | 4.41 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 5.08 | 5.11 | 5.08 |
+| VDOM |  |  |  |  | 5.08 | 5.08 |
+| 系统版本 |  |  |  | 7.1.1 |  |  |
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| read-only | boolean | false | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: 系统版本; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 7.1.1; iOS: ; HarmonyOS:  | 设置编辑器为只读 |
-| placeholder | string | "" | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: 系统版本; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 7.1.1; iOS: ; HarmonyOS:  | 提示信息 |
-| show-img-size | boolean | false | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: 系统版本; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 7.1.1; iOS: ; HarmonyOS:  | 点击图片时显示图片大小控件 |
-| show-img-toolbar | boolean | false | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: 系统版本; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 7.1.1; iOS: ; HarmonyOS:  | 点击图片时显示工具栏控件 |
-| show-img-resize | boolean | false | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: 系统版本; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 7.1.1; iOS: ; HarmonyOS:  | 点击图片时显示修改尺寸控件 |
-| enable-formats | Array.&lt;string&gt; |   | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | *(Array.&lt;string&gt;)*<br/>编辑器允许的名单内的格式 |
-| type | "none" | null | 运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 5.08; iOS: 5.11; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: 系统版本; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 8.0.0; iOS: ; HarmonyOS:  | 输入类型，暂只支持<br>  "none": 聚焦时不弹出键盘 |
-| name | string |   | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 表单的控件名称，作为键值对的一部分与表单(form组件)一同提交 |
-| @ready | (event: [UniEvent](/component/common.md#unievent)) => void |   | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 编辑器初始化完成时触发 |
-| @focus | (event: [UniEvent](/component/common.md#unievent)) => void |   | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 编辑器聚焦时触发 |
-| @blur | (event: [UniEvent](/component/common.md#unievent)) => void |   | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 编辑器失去焦点时触发 |
-| @input | (event: [UniEvent](/component/common.md#unievent)) => void |   | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 编辑器内容改变时触发 |
-| @statuschange | (event: [UniEvent](/component/common.md#unievent)) => void |   | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.08; iOS: 5.08; HarmonyOS: 5.08 | 通过 Context 方法改变编辑器内样式时触发，返回选区已设置的样式 |
+| read-only | boolean | false | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/editor.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=editor&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 5.08<br/>Vapor: iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: iOS: 5.08; HarmonyOS: 5.08<br/>系统版本: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/editor.html>): ; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=editor&pageIndex=1&pageSize=10&source=doc_top&type=all>): ; Android: 7.1.1; iOS: ; HarmonyOS:  | 设置编辑器为只读 |
+| placeholder | string | "" | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/editor.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=editor&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 5.08<br/>Vapor: iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: iOS: 5.08; HarmonyOS: 5.08<br/>系统版本: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/editor.html>): ; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=editor&pageIndex=1&pageSize=10&source=doc_top&type=all>): ; Android: 7.1.1; iOS: ; HarmonyOS:  | 提示信息 |
+| show-img-size | boolean | false | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/editor.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=editor&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 5.08<br/>Vapor: iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: iOS: 5.08; HarmonyOS: 5.08<br/>系统版本: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/editor.html>): ; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=editor&pageIndex=1&pageSize=10&source=doc_top&type=all>): ; Android: 7.1.1; iOS: ; HarmonyOS:  | 点击图片时显示图片大小控件 |
+| show-img-toolbar | boolean | false | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/editor.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=editor&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 5.08<br/>Vapor: iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: iOS: 5.08; HarmonyOS: 5.08<br/>系统版本: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/editor.html>): ; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=editor&pageIndex=1&pageSize=10&source=doc_top&type=all>): ; Android: 7.1.1; iOS: ; HarmonyOS:  | 点击图片时显示工具栏控件 |
+| show-img-resize | boolean | false | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/editor.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=editor&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 5.08<br/>Vapor: iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: iOS: 5.08; HarmonyOS: 5.08<br/>系统版本: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/editor.html>): ; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=editor&pageIndex=1&pageSize=10&source=doc_top&type=all>): ; Android: 7.1.1; iOS: ; HarmonyOS:  | 点击图片时显示修改尺寸控件 |
+| enable-formats | Array.&lt;string&gt; |   | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/editor.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=editor&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: x; iOS: x; HarmonyOS: x | *(Array.&lt;string&gt;)*<br/>编辑器允许的名单内的格式 |
+| type | "none" | null | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/editor.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=editor&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 5.08<br/>Vapor: iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: iOS: 5.08; HarmonyOS: 5.08<br/>系统版本: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/editor.html>): ; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=editor&pageIndex=1&pageSize=10&source=doc_top&type=all>): ; Android: 8.0.0; iOS: ; HarmonyOS:  | 输入类型，暂只支持<br>  "none": 聚焦时不弹出键盘 |
+| name | string |   | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/editor.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=editor&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: 5.08 | 表单的控件名称，作为键值对的一部分与表单(form组件)一同提交 |
+| @ready | (event: [UniEvent](/component/common.md#unievent)) => void |   | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/editor.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=editor&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: 5.08 | 编辑器初始化完成时触发 |
+| @focus | (event: [UniEvent](/component/common.md#unievent)) => void |   | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/editor.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=editor&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: 5.08 | 编辑器聚焦时触发 |
+| @blur | (event: [UniEvent](/component/common.md#unievent)) => void |   | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/editor.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=editor&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: 5.08 | 编辑器失去焦点时触发 |
+| @input | (event: [UniEvent](/component/common.md#unievent)) => void |   | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/editor.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=editor&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: 5.08 | 编辑器内容改变时触发 |
+| @statuschange | (event: [UniEvent](/component/common.md#unievent)) => void |   | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/editor.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=editor&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 5.08; iOS: 5.08<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: 5.08 | 通过 Context 方法改变编辑器内样式时触发，返回选区已设置的样式 |
 
 #### type 的属性描述
 
@@ -42,7 +41,7 @@
 
 
 
-<!-- UTSCOMJSON.editor.component_type -->
+
 
 
 

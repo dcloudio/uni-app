@@ -1,14 +1,9 @@
 <!-- ## web-view -->
 
-::: sourceCode
 ## web-view
 
-> issues: https://issues.dcloud.net.cn/?mid=component.web-view.web-view
+[issues](<https://issues.dcloud.net.cn/?mid=component.web-view.web-view>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-web-view/components/web-view>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-web-view/components/web-view
-
-:::
 
 > 组件类型：[UniWebViewElement](/api/dom/uniwebviewelement.md) 
 
@@ -16,17 +11,20 @@
 
 
 ### 兼容性 <Help />
-运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=web-view&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | 4.0 | 4.41 | 5.31 | 3.9 | 5.11 | 5.0 |
+| VDOM |  |  |  |  | 4.11 | 4.61 |
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| src | string \| null |   | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | webview 指向网页的链接 |
-| allow | string |   | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 用于为 [iframe](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/iframe) 指定其[特征策略](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/策略特征) |
-| sandbox | string |   | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 该属性对呈现在 [iframe](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/iframe) 框架中的内容启用一些额外的限制条件。 |
-| fullscreen | boolean |   | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 是否铺满整个页面，默认值：`true`。 |
-| webview-styles | **WebViewStyles** | {"progress":{"color":"#00FF00"}} | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 5.11; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: x | webview 网络地址页面加载进度条样式 |
+| src | string \| null |   | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=web-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.9<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 4.11; HarmonyOS: 4.61 | webview 指向网页的链接 |
+| allow | string |   | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=web-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: x; iOS: x; HarmonyOS: x | 用于为 [iframe](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/iframe) 指定其[特征策略](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/策略特征) |
+| sandbox | string |   | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=web-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: x; iOS: x; HarmonyOS: x | 该属性对呈现在 [iframe](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/iframe) 框架中的内容启用一些额外的限制条件。 |
+| fullscreen | boolean |   | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=web-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: x; iOS: x; HarmonyOS: x | 是否铺满整个页面，默认值：`true`。 |
+| webview-styles | **WebViewStyles** | {"progress":{"color":"#00FF00"}} | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=web-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 3.9; HarmonyOS: x<br/>Vapor: iOS: 5.11<br/>VDOM: iOS: 4.11 | webview 网络地址页面加载进度条样式 |
 
 #### webview-styles 的属性描述
 
@@ -40,37 +38,37 @@
 | :- | :- | :- | :- |
 | color | [string.ColorString](/uts/data-type.md#ide-string) | 是 | 网页加载进度条颜色，默认值为 #00FF00 。 |
 @
-| horizontal-scroll-bar-access | boolean | true | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.11; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.11; iOS: 4.13; HarmonyOS: 4.61 | 设置是否显示横向滚动条 |
-| vertical-scroll-bar-access | boolean | true | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.11; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.11; iOS: 4.13; HarmonyOS: 4.61 | 设置是否显示纵向滚动条 |
-| bounces | boolean | true | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.61; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.61; iOS: 4.61; HarmonyOS: 4.63 | 设置是否开启回弹效果 |
-| android-nested-scroll | string | "all" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.61; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.61; iOS: x; HarmonyOS: x | 设置嵌套滚动方向 |
-| associative-container | string | "" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 关联的滚动容器 |
-| disable-user-select-menu | boolean | false | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: 4.84; HarmonyOS: x | 设置是否禁用文本选择时弹出的系统菜单 |
-| ios-allows-inline-media-playback | boolean | false | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 5.08; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 5.08; HarmonyOS: x | 设置是否允许内联播放(禁止使用系统播放器全屏播放) |
-| ios-hide-input-accessory-view | boolean | false | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 5.41; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 5.41; HarmonyOS: x | 是否隐藏 iOS 网页输入时键盘上方的表单辅助栏，不影响键盘和候选词栏 |
-| @message | (event: [UniWebViewMessageEvent](#uniwebviewmessageevent)) => void |   | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 5.11; HarmonyOS: 4.61; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 网页向应用 postMessage 时触发。e.detail = { data } |
-| @error | (event: [UniWebViewErrorEvent](#uniwebviewerrorevent)) => void |   | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 5.11; HarmonyOS: 4.61; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 网页加载错误时触发。e.detail = { errSubject, errCode, errMsg, url, fullUrl, src } |
-| @load | (event: [UniWebViewLoadEvent](#uniwebviewloadevent)) => void |   | 运行环境: Vapor; Web: 4.72; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 5.11; HarmonyOS: 4.61; 运行环境: VDOM; Web: 4.72; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 网页加载完成后触发。e.detail = { url, src } |
-| @loading | (event: [UniWebViewLoadingEvent](#uniwebviewloadingevent)) => void |   | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 5.11; HarmonyOS: 4.61; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 网页开始加载时触发。e.detail = { url, src } |
-| @download | (event: [UniWebViewDownloadEvent](#uniwebviewdownloadevent)) => void |   | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 5.11; HarmonyOS: 4.61; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 点击网页中可下载链接时触发。e.detail = { url, userAgent, contentDisposition, mimetype, contentLength } |
-| @contentheightchange | (event: [UniWebViewContentHeightChangeEvent](#uniwebviewcontentheightchangeevent)) => void |   | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.63; iOS: 5.11; HarmonyOS: 4.63; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.63; iOS: 4.63; HarmonyOS: 4.63 | 网页内容高度变化时触发。e.detail = { height } |
-| @didterminate | (event: [UniWebViewDidTerminateEvent](#uniwebviewdidterminateevent)) => void |   | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 5.11; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 5.0; HarmonyOS: x | 检测到web-view压后台再回来出现白屏时触发 |
-| ~~@loaded~~ | (event: [UniWebViewLoadEvent](#uniwebviewloadevent)) => void |   | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 网页加载完成后触发。e.detail = { url, src }。已废弃，请改用load |
+| horizontal-scroll-bar-access | boolean | true | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=web-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 4.11<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 4.13; HarmonyOS: 4.61 | 设置是否显示横向滚动条 |
+| vertical-scroll-bar-access | boolean | true | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=web-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 4.11<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 4.13; HarmonyOS: 4.61 | 设置是否显示纵向滚动条 |
+| bounces | boolean | true | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=web-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 4.61<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 4.61; HarmonyOS: 4.63 | 设置是否开启回弹效果 |
+| android-nested-scroll | string | "all" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=web-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 4.61; iOS: x; HarmonyOS: x | 设置嵌套滚动方向 |
+| associative-container | string | "" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=web-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): x<br/>Vapor: Android: 5.25; iOS: 5.25; HarmonyOS: 5.25<br/>VDOM: Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 关联的滚动容器 |
+| disable-user-select-menu | boolean | false | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=web-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 4.81<br/>Vapor: iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: iOS: 4.84; HarmonyOS: x | 设置是否禁用文本选择时弹出的系统菜单 |
+| ios-allows-inline-media-playback | boolean | false | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=web-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: x; iOS: 5.08; HarmonyOS: x | 设置是否允许内联播放(禁止使用系统播放器全屏播放) |
+| ios-hide-input-accessory-view | boolean | false | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=web-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: x; iOS: 5.41; HarmonyOS: x | 是否隐藏 iOS 网页输入时键盘上方的表单辅助栏，不影响键盘和候选词栏 |
+| @message | (event: [UniWebViewMessageEvent](#uniwebviewmessageevent)) => void |   | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=web-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.9; HarmonyOS: 4.61<br/>Vapor: iOS: 5.11<br/>VDOM: iOS: 4.11 | 网页向应用 postMessage 时触发。e.detail = { data } |
+| @error | (event: [UniWebViewErrorEvent](#uniwebviewerrorevent)) => void |   | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=web-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.9; HarmonyOS: 4.61<br/>Vapor: iOS: 5.11<br/>VDOM: iOS: 4.11 | 网页加载错误时触发。e.detail = { errSubject, errCode, errMsg, url, fullUrl, src } |
+| @load | (event: [UniWebViewLoadEvent](#uniwebviewloadevent)) => void |   | Web: 4.72; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=web-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 4.0; HarmonyOS: 4.61<br/>Vapor: iOS: 5.11<br/>VDOM: iOS: 4.11 | 网页加载完成后触发。e.detail = { url, src } |
+| @loading | (event: [UniWebViewLoadingEvent](#uniwebviewloadingevent)) => void |   | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=web-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 3.9; HarmonyOS: 4.61<br/>Vapor: iOS: 5.11<br/>VDOM: iOS: 4.11 | 网页开始加载时触发。e.detail = { url, src } |
+| @download | (event: [UniWebViewDownloadEvent](#uniwebviewdownloadevent)) => void |   | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=web-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 3.9; HarmonyOS: 4.61<br/>Vapor: iOS: 5.11<br/>VDOM: iOS: 4.11 | 点击网页中可下载链接时触发。e.detail = { url, userAgent, contentDisposition, mimetype, contentLength } |
+| @contentheightchange | (event: [UniWebViewContentHeightChangeEvent](#uniwebviewcontentheightchangeevent)) => void |   | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=web-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 4.63; HarmonyOS: 4.63<br/>Vapor: iOS: 5.11<br/>VDOM: iOS: 4.63 | 网页内容高度变化时触发。e.detail = { height } |
+| @didterminate | (event: [UniWebViewDidTerminateEvent](#uniwebviewdidterminateevent)) => void |   | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=web-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: x; HarmonyOS: x<br/>Vapor: iOS: 5.11<br/>VDOM: iOS: 5.0 | 检测到web-view压后台再回来出现白屏时触发 |
+| ~~@loaded~~ | (event: [UniWebViewLoadEvent](#uniwebviewloadevent)) => void |   | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=web-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: x; iOS: x; HarmonyOS: x | 网页加载完成后触发。e.detail = { url, src }。已废弃，请改用load |
 
 #### android-nested-scroll 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| all | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.61; iOS: x; HarmonyOS: x | 横向竖向均可嵌套滚动 |
-| vertical | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.61; iOS: x; HarmonyOS: x | 竖向可嵌套滚动 |
-| horizontal | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.61; iOS: x; HarmonyOS: x | 横向均可嵌套滚动 |
-| none | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.61; iOS: x; HarmonyOS: x | 横向竖向均不可嵌套滚动 |
+| all | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.61; iOS: x; HarmonyOS: x | 横向竖向均可嵌套滚动 |
+| vertical | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.61; iOS: x; HarmonyOS: x | 竖向可嵌套滚动 |
+| horizontal | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.61; iOS: x; HarmonyOS: x | 横向均可嵌套滚动 |
+| none | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.61; iOS: x; HarmonyOS: x | 横向竖向均不可嵌套滚动 |
 
 #### associative-container 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| nested-scroll-view | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 嵌套滚动 |
+| nested-scroll-view | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.25; iOS: 5.25; HarmonyOS: 5.25<br/>VDOM: Android: 5.25; iOS: 5.25; HarmonyOS: 5.25 | 嵌套滚动 |
 
 
 ### 事件
@@ -238,7 +236,7 @@ UniWebViewContentHeightChangeEvent -- Extends --> UniCustomEvent&ltUniWebViewCon
 
 
 
-<!-- UTSCOMJSON.web-view.component_type -->
+
 
 ### ios-allows-inline-media-playback 初始化说明@ios-inline-init
 

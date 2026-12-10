@@ -1,14 +1,9 @@
 <!-- ## uni.createCameraContext() @createcameracontext -->
 
-::: sourceCode
 ## uni.createCameraContext() @createcameracontext
 
-> issues: https://issues.dcloud.net.cn/?mid=api.component.createCameraContext
+[issues](<https://issues.dcloud.net.cn/?mid=api.component.createCameraContext>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-camera>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-camera
-
-:::
 
 创建 camera 上下文 CameraContext 对象。
 
@@ -18,7 +13,9 @@
 - [camera组件文档](../component/camera.md)
 
 ### createCameraContext 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/media/camera/CameraContext.html","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["4.41","4.61","4.61","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"rowMetadata":[{"group":0,"environment":"page"}],"status":"PARTIALLY_SUPPORTED"}' />
+| [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/media/camera/CameraContext.html>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.41 | 4.61 | 4.61 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
 
 
 
@@ -36,7 +33,9 @@ onCameraFrame
 获取 Camera 实时帧数据
 
 ##### onCameraFrame 兼容性 <Help /> 
-Android: 4.61; iOS: 4.61; HarmonyOS: x
+| Android | iOS | HarmonyOS |
+| --- | --- | --- |
+| 4.61 | 4.61 | x |
 
 ##### 参数 
 
@@ -65,7 +64,9 @@ Android: 4.61; iOS: 4.61; HarmonyOS: x
 start
 开始监听帧数据
 ###### start 兼容性 <Help /> 
-Android: 4.61; iOS: 4.61; HarmonyOS: x
+| Android | iOS | HarmonyOS |
+| --- | --- | --- |
+| 4.61 | 4.61 | x |
 
 ##### 参数 
 
@@ -88,7 +89,9 @@ stop
 停止监听帧数据
 
 ###### stop 兼容性 <Help /> 
-Android: 4.61; iOS: 4.61; HarmonyOS: x
+| Android | iOS | HarmonyOS |
+| --- | --- | --- |
+| 4.61 | 4.61 | x |
 
 ##### 参数 
 
@@ -111,7 +114,9 @@ Android: 4.61; iOS: 4.61; HarmonyOS: x
 onAndroidCameraOriginalFrame
 获取Android平台的原始帧数据，**获取到了ImageProxy使用后一定要close，否则App会触发崩溃**
 ##### onAndroidCameraOriginalFrame 兼容性 <Help /> 
-HarmonyOS: x
+| HarmonyOS |
+| --- |
+| x |
 
 ##### 参数 
 
@@ -125,7 +130,9 @@ HarmonyOS: x
 offAndroidCameraOriginalFrame
 停止获取Android平台的原始帧数据
 ##### offAndroidCameraOriginalFrame 兼容性 <Help /> 
-HarmonyOS: x
+| HarmonyOS |
+| --- |
+| x |
 
 
 
@@ -134,7 +141,9 @@ HarmonyOS: x
 getCurrentZoom
 获取当前缩放级别
 ##### getCurrentZoom 兼容性 <Help /> 
-HarmonyOS: x
+| HarmonyOS |
+| --- |
+| x |
 
 
 
@@ -150,7 +159,9 @@ setZoom
 设置缩放级别
 
 ##### setZoom 兼容性 <Help /> 
-Android: 4.61; iOS: 4.61; HarmonyOS: x
+| Android | iOS | HarmonyOS |
+| --- | --- | --- |
+| 4.61 | 4.61 | x |
 
 ##### 参数 
 
@@ -174,7 +185,9 @@ takePhoto
 拍摄照片
 
 ##### takePhoto 兼容性 <Help /> 
-Android: 4.61; iOS: 4.61; HarmonyOS: x
+| Android | iOS | HarmonyOS |
+| --- | --- | --- |
+| 4.61 | 4.61 | x |
 
 ##### 参数 
 
@@ -239,7 +252,9 @@ startRecord
 开始录像
 
 ##### startRecord 兼容性 <Help /> 
-Android: 4.61; iOS: 4.61; HarmonyOS: x
+| Android | iOS | HarmonyOS |
+| --- | --- | --- |
+| 4.61 | 4.61 | x |
 
 ##### 参数 
 
@@ -263,7 +278,9 @@ Android: 4.61; iOS: 4.61; HarmonyOS: x
 timeoutCallback
 超过录制时长上限时会结束录像并触发此回调，录像异常退出时也会触发此回调
 ###### timeoutCallback 兼容性 <Help /> 
-Android: 4.61; iOS: 4.61; HarmonyOS: x
+| Android | iOS | HarmonyOS |
+| --- | --- | --- |
+| 4.61 | 4.61 | x |
 
 ##### 参数 
 
@@ -305,7 +322,9 @@ stopRecord
 结束录像
 
 ##### stopRecord 兼容性 <Help /> 
-Android: 4.61; iOS: 4.61; HarmonyOS: x
+| Android | iOS | HarmonyOS |
+| --- | --- | --- |
+| 4.61 | 4.61 | x |
 
 ##### 参数 
 
@@ -358,12 +377,12 @@ Android: 4.61; iOS: 4.61; HarmonyOS: x
  
 
 
-<!-- UTSAPIJSON.createCameraContext.example -->
+
 
 
 
 示例代码另见 [camera组件文档](../component/camera.md)
-<!-- UTSAPIJSON.createCameraContext.example -->
+
 
 ## 通用类型
 
@@ -372,5 +391,5 @@ Android: 4.61; iOS: 4.61; HarmonyOS: x
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

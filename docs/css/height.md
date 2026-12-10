@@ -6,7 +6,10 @@ height CSS 属性指定了一个元素的高度。默认情况下，这个属性
 
 
 ### uni-app x 兼容性 <Help />
-运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| Vapor | 4.0 | 5.21 | 5.11 | 5.0 |
+| VDOM |  | 3.9 | 4.11 | 4.61 |
 
 
 ### App平台拍平（flatten）兼容性 <Help /> @flatten_compatibility
@@ -34,9 +37,9 @@ height: <viewport-length>{1,2};
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
 | auto | Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 由浏览器为元素计算并选择一个高度。 |
-| fit-content | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 将 fill-content 公式中的可用位置替换为特定的参数以进行使用，如：min(max-content, max(min-content, )) |
-| max-content | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 设置为允许的最大高度。 |
-| min-content | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 设置为允许的最小高度。 |
+| fit-content | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 将 fill-content 公式中的可用位置替换为特定的参数以进行使用，如：min(max-content, max(min-content, )) |
+| max-content | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 设置为允许的最大高度。 |
+| min-content | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 设置为允许的最小高度。 |
 
 
 **注意**

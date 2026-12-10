@@ -1,14 +1,9 @@
 <!-- ## page-container -->
 
-::: sourceCode
 ## page-container
 
-> issues: https://issues.dcloud.net.cn/?mid=component.view-container.page-container
+[issues](<https://issues.dcloud.net.cn/?mid=component.view-container.page-container>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-page-container/components/page-container>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-page-container/components/page-container
-
-:::
 
 > 组件类型：UniPageContainerElement 
 
@@ -20,42 +15,45 @@ page-container 的特点：
 
 
 ### 兼容性 <Help />
-运行环境: Vapor; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/page-container.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=page-container&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | 5.02 | 4.41 | 5.31 | 5.21 | 5.11 | 5.02 |
+| VDOM |  |  |  | 5.02 | 5.02 | 5.02 |
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| show | boolean | false | 运行环境: Vapor; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 是否显示容器组件 |
-| duration | number | 300 | 运行环境: Vapor; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 动画时长，单位毫秒 |
-| z-index | number | 100 | 运行环境: Vapor; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | z-index 层级 |
-| overlay | boolean | true | 运行环境: Vapor; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 是否显示遮罩层 |
-| round | boolean | false | 运行环境: Vapor; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 是否显示圆角 |
-| position | top \| left \| bottom \| right \| center | "bottom" | 运行环境: Vapor; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 弹出位置 |
-| close-on-slide-down | boolean | false | 运行环境: Vapor; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 是否在下滑一段距离后关闭 |
-| overlay-style | string([string.CSSString](/uts/data-type.md#ide-string)) |   | 运行环境: Vapor; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 自定义遮罩层样式 |
-| custom-style | string([string.CSSString](/uts/data-type.md#ide-string)) |   | 运行环境: Vapor; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 自定义弹出层样式 |
-| @beforeenter | eventhandle |   | 运行环境: Vapor; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | *(eventhandle)*<br/>进入前触发 |
-| @enter | eventhandle |   | 运行环境: Vapor; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | *(eventhandle)*<br/>进入中触发 |
-| @afterenter | eventhandle |   | 运行环境: Vapor; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | *(eventhandle)*<br/>进入后触发 |
-| @beforeleave | eventhandle |   | 运行环境: Vapor; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | *(eventhandle)*<br/>离开前触发 |
-| @leave | eventhandle |   | 运行环境: Vapor; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | *(eventhandle)*<br/>离开中触发 |
-| @afterleave | eventhandle |   | 运行环境: Vapor; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | *(eventhandle)*<br/>离开后触发 |
-| @clickoverlay | (event: [UniPointerEvent](/component/common.md#unipointerevent)) => void |   | 运行环境: Vapor; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 点击遮罩层时触发 |
+| show | boolean | false | Web: 5.02; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/page-container.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=page-container&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.02<br/>VDOM: Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 是否显示容器组件 |
+| duration | number | 300 | Web: 5.02; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/page-container.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=page-container&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.02<br/>VDOM: Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 动画时长，单位毫秒 |
+| z-index | number | 100 | Web: 5.02; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/page-container.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=page-container&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.02<br/>VDOM: Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | z-index 层级 |
+| overlay | boolean | true | Web: 5.02; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/page-container.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=page-container&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.02<br/>VDOM: Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 是否显示遮罩层 |
+| round | boolean | false | Web: 5.02; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/page-container.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=page-container&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.02<br/>VDOM: Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 是否显示圆角 |
+| position | top \| left \| bottom \| right \| center | "bottom" | Web: 5.02; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/page-container.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=page-container&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.02<br/>VDOM: Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 弹出位置 |
+| close-on-slide-down | boolean | false | Web: 5.02; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/page-container.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=page-container&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.02<br/>VDOM: Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 是否在下滑一段距离后关闭 |
+| overlay-style | string([string.CSSString](/uts/data-type.md#ide-string)) |   | Web: 5.02; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/page-container.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=page-container&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.02<br/>VDOM: Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 自定义遮罩层样式 |
+| custom-style | string([string.CSSString](/uts/data-type.md#ide-string)) |   | Web: 5.02; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/page-container.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=page-container&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.02<br/>VDOM: Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 自定义弹出层样式 |
+| @beforeenter | eventhandle |   | Web: 5.02; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/page-container.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=page-container&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.02<br/>VDOM: Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | *(eventhandle)*<br/>进入前触发 |
+| @enter | eventhandle |   | Web: 5.02; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/page-container.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=page-container&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.02<br/>VDOM: Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | *(eventhandle)*<br/>进入中触发 |
+| @afterenter | eventhandle |   | Web: 5.02; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/page-container.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=page-container&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.02<br/>VDOM: Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | *(eventhandle)*<br/>进入后触发 |
+| @beforeleave | eventhandle |   | Web: 5.02; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/page-container.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=page-container&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.02<br/>VDOM: Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | *(eventhandle)*<br/>离开前触发 |
+| @leave | eventhandle |   | Web: 5.02; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/page-container.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=page-container&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.02<br/>VDOM: Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | *(eventhandle)*<br/>离开中触发 |
+| @afterleave | eventhandle |   | Web: 5.02; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/page-container.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=page-container&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.02<br/>VDOM: Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | *(eventhandle)*<br/>离开后触发 |
+| @clickoverlay | (event: [UniPointerEvent](/component/common.md#unipointerevent)) => void |   | Web: 5.02; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/page-container.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=page-container&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.02<br/>VDOM: Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 点击遮罩层时触发 |
 
 #### position 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| top | 运行环境: Vapor; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 顶部 |
-| left | 运行环境: Vapor; Web: 5.02; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: 5.02; 微信小程序: x; 支付宝小程序: x; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 左侧 |
-| bottom | 运行环境: Vapor; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 底部 |
-| right | 运行环境: Vapor; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 右侧 |
-| center | 运行环境: Vapor; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.02; 运行环境: VDOM; Web: 5.02; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 居中 |
+| top | Web: 5.02; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.02<br/>VDOM: Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 顶部 |
+| left | Web: 5.02; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.02<br/>VDOM: Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 左侧 |
+| bottom | Web: 5.02; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.02<br/>VDOM: Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 底部 |
+| right | Web: 5.02; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.02<br/>VDOM: Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 右侧 |
+| center | Web: 5.02; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.02<br/>VDOM: Android: 5.02; iOS: 5.02; HarmonyOS: 5.02 | 居中 |
 
 
 
-<!-- UTSCOMJSON.page-container.component_type -->
+
 
 ### Tips
 - uni ui组件库中曾广泛使用的uni-popup组件，在uni-app x中推荐改用 page-container 组件替代

@@ -26,7 +26,9 @@
 slice
 ArrayBuffer 实例的 slice() 方法返回一个新的 ArrayBuffer 实例，其包含原 ArrayBuffer 实例中从 begin 开始（包含）到 end 结束（不含）的所有字节的副本。
 ###### slice 兼容性 <Help /> 
-Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| √ | 4.25 | 4.11 | 4.61 |
 
 ##### 参数 
 
@@ -47,7 +49,9 @@ Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61
 toByteBuffer
 ArrayBuffer 实例的 toByteBuffer() 方法返回一个android原生ByteBuffer对象。
 ###### toByteBuffer 兼容性 <Help /> 
-Web: x; Android: 4.25; iOS: x; HarmonyOS: x
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| x | 4.25 | x | x |
 
 
 
@@ -62,7 +66,9 @@ Web: x; Android: 4.25; iOS: x; HarmonyOS: x
 toData
 ArrayBuffer 实例的 toData() 方法返回一个 iOS 原生 Data 对象。
 ###### toData 兼容性 <Help /> 
-Web: x; Android: x; iOS: x; HarmonyOS: x
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| x | x | x | x |
 
 
 
@@ -80,19 +86,24 @@ Web: x; Android: x; iOS: x; HarmonyOS: x
 | DataView | 实例对象 | 
 
 
-<!-- UTSJSON.DataView.Constructor.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.25; iOS: 4.51; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.25 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 4.25 | 4.51 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | 4.51 | √ |
 
 
-<!-- UTSJSON.DataView.Constructor.tutorial -->
+
 
 ## 实例属性
 
@@ -105,19 +116,24 @@ ArrayBuffer 是引用该缓冲区的视图。在构造时会被固定，因此�
 
 
 
-<!-- UTSJSON.DataView.buffer.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.25; iOS: 4.51; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.25 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 4.25 | 4.51 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | 4.51 | √ |
 
 
-<!-- UTSJSON.DataView.buffer.tutorial -->
+
 
 ### byteLength
 
@@ -127,19 +143,24 @@ Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
 
 
 
-<!-- UTSJSON.DataView.byteLength.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.25; iOS: 4.51; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.25 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 4.25 | 4.51 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | 4.51 | √ |
 
 
-<!-- UTSJSON.DataView.byteLength.tutorial -->
+
 
 ### byteOffset
 
@@ -149,19 +170,24 @@ Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
 
 
 
-<!-- UTSJSON.DataView.byteOffset.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.25; iOS: 4.51; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.25 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 4.25 | 4.51 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | 4.51 | √ |
 
 
-<!-- UTSJSON.DataView.byteOffset.tutorial -->
+
 
 
 ## 实例方法
@@ -201,14 +227,19 @@ Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.25; iOS: 4.51; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.25 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 4.25 | 4.51 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | 4.51 | √ |
 
 
-<!-- UTSJSON.DataView.getFloat32.tutorial -->
+
 
 ### getFloat64(byteOffset, littleEndian?)
 
@@ -244,14 +275,19 @@ Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.25; iOS: 4.51; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.25 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 4.25 | 4.51 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | 4.51 | √ |
 
 
-<!-- UTSJSON.DataView.getFloat64.tutorial -->
+
 
 ### getInt8(byteOffset)
 
@@ -286,14 +322,19 @@ Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.25; iOS: 4.51; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.25 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 4.25 | 4.51 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | 4.51 | √ |
 
 
-<!-- UTSJSON.DataView.getInt8.tutorial -->
+
 
 ### getInt16(byteOffset, littleEndian?)
 
@@ -329,14 +370,19 @@ Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.25; iOS: 4.51; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.25 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 4.25 | 4.51 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | 4.51 | √ |
 
 
-<!-- UTSJSON.DataView.getInt16.tutorial -->
+
 
 ### getInt32(byteOffset, littleEndian?)
 
@@ -372,14 +418,19 @@ Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.25; iOS: 4.51; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.25 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 4.25 | 4.51 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | 4.51 | √ |
 
 
-<!-- UTSJSON.DataView.getInt32.tutorial -->
+
 
 ### getUint8(byteOffset)
 
@@ -414,14 +465,19 @@ Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.25; iOS: 4.51; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.25 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 4.25 | 4.51 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | 4.51 | √ |
 
 
-<!-- UTSJSON.DataView.getUint8.tutorial -->
+
 
 ### getUint16(byteOffset, littleEndian?)
 
@@ -457,14 +513,19 @@ Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.25; iOS: 4.51; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.25 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 4.25 | 4.51 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | 4.51 | √ |
 
 
-<!-- UTSJSON.DataView.getUint16.tutorial -->
+
 
 ### getUint32(byteOffset, littleEndian?)
 
@@ -500,14 +561,19 @@ Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.25; iOS: 4.51; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.25 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 4.25 | 4.51 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | 4.51 | √ |
 
 
-<!-- UTSJSON.DataView.getUint32.tutorial -->
+
 
 ### setFloat32(byteOffset, value, littleEndian?)
 
@@ -544,14 +610,19 @@ Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.25; iOS: 4.51; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.25 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 4.25 | 4.51 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | 4.51 | √ |
 
 
-<!-- UTSJSON.DataView.setFloat32.tutorial -->
+
 
 ### setFloat64(byteOffset, value, littleEndian?)
 
@@ -588,14 +659,19 @@ Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.25; iOS: 4.51; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.25 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 4.25 | 4.51 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | 4.51 | √ |
 
 
-<!-- UTSJSON.DataView.setFloat64.tutorial -->
+
 
 ### setInt8(byteOffset, value)
 
@@ -631,14 +707,19 @@ Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.25; iOS: 4.51; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.25 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 4.25 | 4.51 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | 4.51 | √ |
 
 
-<!-- UTSJSON.DataView.setInt8.tutorial -->
+
 
 ### setInt16(byteOffset, value, littleEndian?)
 
@@ -675,14 +756,19 @@ Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.25; iOS: 4.51; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.25 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 4.25 | 4.51 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | 4.51 | √ |
 
 
-<!-- UTSJSON.DataView.setInt16.tutorial -->
+
 
 ### setInt32(byteOffset, value, littleEndian?)
 
@@ -719,14 +805,19 @@ Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.25; iOS: 4.51; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.25 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 4.25 | 4.51 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | 4.51 | √ |
 
 
-<!-- UTSJSON.DataView.setInt32.tutorial -->
+
 
 ### setUint8(byteOffset, value)
 
@@ -762,14 +853,19 @@ Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.25; iOS: 4.51; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.25 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 4.25 | 4.51 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | 4.51 | √ |
 
 
-<!-- UTSJSON.DataView.setUint8.tutorial -->
+
 
 ### setUint16(byteOffset, value, littleEndian?)
 
@@ -806,14 +902,19 @@ Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.25; iOS: 4.51; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.25 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 4.25 | 4.51 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | 4.51 | √ |
 
 
-<!-- UTSJSON.DataView.setUint16.tutorial -->
+
 
 ### setUint32(byteOffset, value, littleEndian?)
 
@@ -850,14 +951,19 @@ Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.25; iOS: 4.51; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.25 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 4.25 | 4.51 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | 4.51 | √ |
 
 
-<!-- UTSJSON.DataView.setUint32.tutorial -->
+
 
 ### Constructor(buffer, byteOffset?, byteLength?)
 
@@ -883,7 +989,9 @@ Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
 slice
 ArrayBuffer 实例的 slice() 方法返回一个新的 ArrayBuffer 实例，其包含原 ArrayBuffer 实例中从 begin 开始（包含）到 end 结束（不含）的所有字节的副本。
 ###### slice 兼容性 <Help /> 
-Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| √ | 4.25 | 4.11 | 4.61 |
 
 ##### 参数 
 
@@ -904,7 +1012,9 @@ Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61
 toByteBuffer
 ArrayBuffer 实例的 toByteBuffer() 方法返回一个android原生ByteBuffer对象。
 ###### toByteBuffer 兼容性 <Help /> 
-Web: x; Android: 4.25; iOS: x; HarmonyOS: x
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| x | 4.25 | x | x |
 
 
 
@@ -919,7 +1029,9 @@ Web: x; Android: 4.25; iOS: x; HarmonyOS: x
 toData
 ArrayBuffer 实例的 toData() 方法返回一个 iOS 原生 Data 对象。
 ###### toData 兼容性 <Help /> 
-Web: x; Android: x; iOS: x; HarmonyOS: x
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| x | x | x | x |
 
 
 
@@ -937,16 +1049,21 @@ Web: x; Android: x; iOS: x; HarmonyOS: x
 | DataView | 实例对象 | 
 
 
-<!-- UTSJSON.DataView.Constructor.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: √; Android: 4.25; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 4.25; iOS: 4.51; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.25 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 4.25 | 4.51 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: 4.51; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | 4.51 | √ |
 
 
-<!-- UTSJSON.DataView.Constructor.tutorial -->
+

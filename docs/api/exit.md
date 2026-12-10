@@ -1,19 +1,18 @@
 <!-- ## uni.exit(options?) @exit -->
 
-::: sourceCode
 ## uni.exit(options?) @exit
 
-> issues: https://issues.dcloud.net.cn/?mid=api.base.exit
+[issues](<https://issues.dcloud.net.cn/?mid=api.base.exit>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-exit>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-exit
-
-:::
 
 退出当前应用
 
 ### exit 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/doc/search?q=exit&amp;sector=miniprogram","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=exit&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.36","5.36","3.91","4.33","5.0"],["VDOM","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.36","5.36","3.91","4.33","4.71"],["VDOM UTS 插件","","","","","4.33",""]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4,5]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4,5]},{"group":0,"environment":"vdomPlugin","sharedColumns":[5]}],"status":"PARTIALLY_SUPPORTED"}' />
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=exit&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=exit&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 5.36 | 5.36 | 3.91 | 4.33 | 5.0 |
+| VDOM |  |  |  |  |  | 4.71 |
+| VDOM UTS 插件 |  |  |  |  |  |  |
 
 
 #### app平台差异
@@ -51,21 +50,21 @@ iOS系统自身并没有退出应用的API。
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| success | (res: [ExitSuccess](#exitsuccess-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 5.36; 支付宝小程序: x; Android: 3.91; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 5.36; 支付宝小程序: x; Android: 3.91; iOS: 4.33; HarmonyOS: 4.71; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.33; HarmonyOS:  | uni.exit成功回调函数定义 |
-| fail | (res: [ExitFail](#exitfail-values)) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 5.36; 支付宝小程序: x; Android: 3.91; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 5.36; 支付宝小程序: x; Android: 3.91; iOS: 4.33; HarmonyOS: 4.71; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.33; HarmonyOS:  | uni.exit失败回调函数定义 |
-| complete | (res: any) => void | 否 | 运行环境: Vapor; Web: x; 微信小程序: 5.36; 支付宝小程序: x; Android: 3.91; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 5.36; 支付宝小程序: x; Android: 3.91; iOS: 4.33; HarmonyOS: 4.71; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.33; HarmonyOS:  | uni.exit完成回调函数定义 | 
+| success | (res: [ExitSuccess](#exitsuccess-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.36; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.91; iOS: 4.33<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.33; HarmonyOS:  | uni.exit成功回调函数定义 |
+| fail | (res: [ExitFail](#exitfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.36; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.91; iOS: 4.33<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.33; HarmonyOS:  | uni.exit失败回调函数定义 |
+| complete | (res: any) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.36; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.91; iOS: 4.33<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.33; HarmonyOS:  | uni.exit完成回调函数定义 | 
 
 #### ExitSuccess 的属性值 @exitsuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| errMsg | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 5.36; 支付宝小程序: x; Android: 3.91; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 5.36; 支付宝小程序: x; Android: 3.91; iOS: 4.33; HarmonyOS: 4.71; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.33; HarmonyOS:  |
+| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.36; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.91; iOS: 4.33<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.33; HarmonyOS:  |
 
 #### ExitFail 的属性值 @exitfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 5.36; 支付宝小程序: x; Android: 3.91; iOS: 4.33; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 5.36; 支付宝小程序: x; Android: 3.91; iOS: 4.33; HarmonyOS: 4.71; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.33; HarmonyOS:  | 错误码 |
+| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.36; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.91; iOS: 4.33<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.71<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.33; HarmonyOS:  | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -153,5 +152,5 @@ UTSHarmony.getUIAbilityContext().moveAbilityToBackground()
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

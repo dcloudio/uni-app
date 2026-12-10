@@ -65,14 +65,18 @@ JSON.parse() 方法用来解析 JSON 字符串，构造由字符串描述的 Jav
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
-<!-- UTSJSON.JSON.parse.tutorial -->
+
 
 ### parse\<T\>(text: string)
 
@@ -110,11 +114,15 @@ JSON.parse支持传入[泛型](../generics.md)，parse结果可以直接返回�
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.90; iOS UTS 插件: 3.9; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.90 | 3.9 | √ |
 
 
 ### stringify(value, replacer?, space?)
@@ -194,11 +202,15 @@ JSON.parseObject() 方法用来解析 JSON 字符串，构造由字符串描述�
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.90; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.90 | √ | √ |
 
 
 ### parseObject\<T\>(text: string)
@@ -236,11 +248,15 @@ JSON.parseObject() 方法用来解析 JSON 字符串，构造由字符串描述�
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.90; iOS UTS 插件: 3.9; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.90 | 3.9 | √ |
 
 
 ### parseArray(text: string)
@@ -275,11 +291,15 @@ JSON.parseArray() 方法用来解析 JSON 字符串，构造由字符串描述�
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.90; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.90 | √ | √ |
 
 
 ### parseArray\<T\>(text: string)
@@ -314,11 +334,15 @@ JSON.parseArray() 方法用来解析 JSON 字符串，构造由字符串描述�
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.90; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.90 | √ | √ |
 
 
 
@@ -338,19 +362,23 @@ Android UTS 插件: 3.90; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 | any | 
 
 
-<!-- UTSJSON.IJSONStringify.toJSON.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: x; Android: 4.53; iOS: x
+| Web | Android | iOS |
+| --- | --- | --- |
+| x | 4.53 | x |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 4.53; iOS UTS 插件: x
+| Android UTS 插件 | iOS UTS 插件 |
+| --- | --- |
+| 4.53 | x |
 
 
-<!-- UTSJSON.IJSONStringify.toJSON.tutorial -->
+
 
 ## 自定义序列化规则说明
 

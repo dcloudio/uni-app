@@ -23,27 +23,27 @@ uni-app x的代码，默认都是在主线程执行的，主线程也称为UI线
 
 <!-- ## uni.createWorker(url) @createworker -->
 
-::: sourceCode
 ## uni.createWorker(url) @createworker
 
-> issues: https://issues.dcloud.net.cn/?mid=api.worker.createWorker
+[issues](<https://issues.dcloud.net.cn/?mid=api.worker.createWorker>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-createWorker>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-createWorker
-
-:::
 
 CreateWorker
 
 ### createWorker 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/worker/Worker.html","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=createWorker&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","4.81","4.41","5.31","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","5.0"],["VDOM","4.81","4.41","5.31","4.81","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.81"],["Vapor UTS 插件","","","","5.21","5.11",""],["VDOM UTS 插件","","","","4.81","4.81","4.81"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,5]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,5]},{"group":0,"environment":"vaporPlugin"},{"group":0,"environment":"vdomPlugin"}],"status":"PARTIALLY_SUPPORTED"}' />
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/worker/Worker.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=createWorker&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | 4.81 | 4.41 | 5.31 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 5.0 |
+| VDOM |  |  |  | 4.81 |  | 4.81 |
+| Vapor UTS 插件 |  |  |  | 5.21 | 5.11 |  |
+| VDOM UTS 插件 |  |  |  | 4.81 | 4.81 | 4.81 |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| url | string | 是 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | Worker脚本的URL | 
+| url | string | 是 | uni-app x: iOS: x<br/>Vapor UTS 插件: iOS: 5.11<br/>VDOM UTS 插件: iOS: 4.81 | Worker脚本的URL | 
 
 
 ### 返回值 
@@ -56,26 +56,31 @@ CreateWorker
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| env | **WorkerEnv** | 否 | 运行环境: uni-app x; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: x; iOS: 5.11; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: x; iOS: 4.81; HarmonyOS: x | worker内的环境变量 |
+| env | **WorkerEnv** | 否 | uni-app x: Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: x; HarmonyOS: x<br/>Vapor UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: x; iOS: 5.11; HarmonyOS: x<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: x; iOS: 4.81; HarmonyOS: x | worker内的环境变量 |
 
 ##### env 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| USER_DATA_PATH | string | 否 | 运行环境: uni-app x; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: x; iOS: 5.11; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: x; iOS: 4.81; HarmonyOS: x | 文件系统中的用户目录路径 (本地路径)<br/> |
+| USER_DATA_PATH | string | 否 | uni-app x: Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: x; HarmonyOS: x<br/>Vapor UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: x; iOS: 5.11; HarmonyOS: x<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: x; iOS: 4.81; HarmonyOS: x | 文件系统中的用户目录路径 (本地路径)<br/> |
 #### Worker 的方法 @worker-values 
 
 #### onMessage(callback: WorkerOnMessageCallback): void; @onmessage
 onMessage
 监听 主线程/Worker线程 向当前线程发送的消息的事件。
 ##### onMessage 兼容性 <Help /> 
-运行环境: Vapor; Web: 4.81; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.81; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: x; HarmonyOS: 4.81; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.21; iOS: 5.11; HarmonyOS: ; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=onMessage&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onMessage&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | 4.81 | 4.41 | 5.31 | x | x | 5.0 |
+| VDOM |  |  |  | 4.81 |  | 4.81 |
+| Vapor UTS 插件 |  |  |  | 5.21 | 5.11 |  |
+| VDOM UTS 插件 |  |  |  | 4.81 | 4.81 | 4.81 |
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| callback | (message: any) => void | 是 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | 监听消息Callback | 
+| callback | (message: any) => void | 是 | uni-app x: iOS: x<br/>Vapor UTS 插件: iOS: 5.11<br/>VDOM UTS 插件: iOS: 4.81 | 监听消息Callback | 
 
 
 
@@ -83,36 +88,41 @@ onMessage
 onError
 监听 Worker 线程错误事件。当 Worker 线程中发生脚本错误时会触发此事件。
 ##### onError 兼容性 <Help /> 
-运行环境: Vapor; Web: 4.81; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.81; 微信小程序: 4.41; 支付宝小程序: x; Android: 4.81; iOS: x; HarmonyOS: 4.81; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.21; iOS: 5.11; HarmonyOS: ; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=onError&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onError&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | 4.81 | 4.41 | x | x | x | 5.0 |
+| VDOM |  |  |  | 4.81 |  | 4.81 |
+| Vapor UTS 插件 |  |  |  | 5.21 | 5.11 |  |
+| VDOM UTS 插件 |  |  |  | 4.81 | 4.81 | 4.81 |
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| callback | (result: [WorkerOnErrorCallbackResult](#workeronerrorcallbackresult-values)) => void | 是 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | Worker错误callback | 
+| callback | (result: [WorkerOnErrorCallbackResult](#workeronerrorcallbackresult-values)) => void | 是 | uni-app x: iOS: x<br/>Vapor UTS 插件: iOS: 5.11<br/>VDOM UTS 插件: iOS: 4.81 | Worker错误callback | 
 
 ##### WorkerOnErrorCallbackResult 的属性值 @workeronerrorcallbackresult-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | 运行环境: Vapor; Web: 4.81; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.81; 微信小程序: 4.41; 支付宝小程序: x; Android: 4.81; iOS: x; HarmonyOS: 4.81; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.21; iOS: 5.11; HarmonyOS: ; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | Worker错误码 |
-| errSubject | string | 是 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | 统一错误主题（模块）名称 |
-| data | any | 否 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | 错误信息中包含的数据 |
+| errCode | number | 是 | Web: 4.81; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; iOS: x<br/>Vapor: Android: x; HarmonyOS: 5.0<br/>VDOM: Android: 4.81; HarmonyOS: 4.81<br/>Vapor UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: 5.21; iOS: 5.11; HarmonyOS: <br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | Worker错误码 |
+| errSubject | string | 是 | uni-app x: iOS: x<br/>Vapor UTS 插件: iOS: 5.11<br/>VDOM UTS 插件: iOS: 4.81 | 统一错误主题（模块）名称 |
+| data | any | 否 | uni-app x: iOS: x<br/>Vapor UTS 插件: iOS: 5.11<br/>VDOM UTS 插件: iOS: 4.81 | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 |  |
+| errMsg | string | 是 | uni-app x: iOS: x<br/>Vapor UTS 插件: iOS: 5.11<br/>VDOM UTS 插件: iOS: 4.81 |  |
 
 #### errCode 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 5000501 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | worker 运行错误 |
-| 5000502 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | worker 序列化失败 |
-| 5000503 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | worker 实例未运行 |
-| 5000504 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | worker 线程中不支持调用的API。 |
-| 5000505 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | worker 线程初始化失败 |
-| 5000506 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | worker 文件路径无效 |
-| 5000510 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | 非主线程调用worker API |
-| 5000511 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | worker 线程无效 |
+| 5000501 | uni-app x: iOS: x<br/>Vapor UTS 插件: iOS: 5.11<br/>VDOM UTS 插件: iOS: 4.81 | worker 运行错误 |
+| 5000502 | uni-app x: iOS: x<br/>Vapor UTS 插件: iOS: 5.11<br/>VDOM UTS 插件: iOS: 4.81 | worker 序列化失败 |
+| 5000503 | uni-app x: iOS: x<br/>Vapor UTS 插件: iOS: 5.11<br/>VDOM UTS 插件: iOS: 4.81 | worker 实例未运行 |
+| 5000504 | uni-app x: iOS: x<br/>Vapor UTS 插件: iOS: 5.11<br/>VDOM UTS 插件: iOS: 4.81 | worker 线程中不支持调用的API。 |
+| 5000505 | uni-app x: iOS: x<br/>Vapor UTS 插件: iOS: 5.11<br/>VDOM UTS 插件: iOS: 4.81 | worker 线程初始化失败 |
+| 5000506 | uni-app x: iOS: x<br/>Vapor UTS 插件: iOS: 5.11<br/>VDOM UTS 插件: iOS: 4.81 | worker 文件路径无效 |
+| 5000510 | uni-app x: iOS: x<br/>Vapor UTS 插件: iOS: 5.11<br/>VDOM UTS 插件: iOS: 4.81 | 非主线程调用worker API |
+| 5000511 | uni-app x: iOS: x<br/>Vapor UTS 插件: iOS: 5.11<br/>VDOM UTS 插件: iOS: 4.81 | worker 线程无效 |
 
 
 
@@ -120,21 +130,26 @@ onError
 postMessage
 向 主线程/Worker线程 发送的消息。
 ##### postMessage 兼容性 <Help /> 
-运行环境: Vapor; Web: 4.81; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.81; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: x; HarmonyOS: 4.81; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.21; iOS: 5.11; HarmonyOS: ; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=postMessage&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=postMessage&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | 4.81 | 4.41 | 5.31 | x | x | 5.0 |
+| VDOM |  |  |  | 4.81 |  | 4.81 |
+| Vapor UTS 插件 |  |  |  | 5.21 | 5.11 |  |
+| VDOM UTS 插件 |  |  |  | 4.81 | 4.81 | 4.81 |
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| message | any | 是 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | 发送的数据 |
-| options | **WorkerPostMessageOptions** | 否 | 运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.81 | 主线程/Worker线程 发送消息的参数 |
+| message | any | 是 | uni-app x: iOS: x<br/>Vapor UTS 插件: iOS: 5.11<br/>VDOM UTS 插件: iOS: 4.81 | 发送的数据 |
+| options | **WorkerPostMessageOptions** | 否 | uni-app x: iOS: x<br/>Vapor UTS 插件: iOS: 5.11<br/>VDOM UTS 插件: iOS: 4.81 | 主线程/Worker线程 发送消息的参数 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| harmonySendable | boolean | 否 | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: 4.81; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 5.11; HarmonyOS: ; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.81; HarmonyOS:  | 是否支持符合Sendable协议的对象作为共享变量发送，使用postMessageWithSharedSendable实现，默认值为false<br/>仅鸿蒙平台支持，参考：https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-sendable<br/> |
-| transfer | Array&lt;any&gt; | 否 | 运行环境: Vapor; Web: 4.81; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.81; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: 4.81; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 5.11; HarmonyOS: ; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.81; HarmonyOS:  | 可转移对象数组，默认值为空数组<br/>仅鸿蒙、web平台支持，参考：https://developer.mozilla.org/zh-CN/docs/Web/API/Web_Workers_API/Transferable_objects<br/> | 
+| harmonySendable | boolean | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81<br/>Vapor UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 5.11; HarmonyOS: <br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.81; HarmonyOS:  | 是否支持符合Sendable协议的对象作为共享变量发送，使用postMessageWithSharedSendable实现，默认值为false<br/>仅鸿蒙平台支持，参考：https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-sendable<br/> |
+| transfer | Array&lt;any&gt; | 否 | Web: 4.81; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.81<br/>Vapor UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 5.11; HarmonyOS: <br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.81; HarmonyOS:  | 可转移对象数组，默认值为空数组<br/>仅鸿蒙、web平台支持，参考：https://developer.mozilla.org/zh-CN/docs/Web/API/Web_Workers_API/Transferable_objects<br/> | 
 
 
 
@@ -143,7 +158,12 @@ terminate
 结束当前 Worker 线程。仅限在主线程 worker 对象上调用。
 
 ##### terminate 兼容性 <Help /> 
-运行环境: Vapor; Web: 4.81; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.81; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: x; HarmonyOS: 4.81; 运行环境: Vapor UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 5.21; iOS: 5.11; HarmonyOS: ; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=terminate&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=terminate&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | 4.81 | 4.41 | 5.31 | x | x | 5.0 |
+| VDOM |  |  |  | 4.81 |  | 4.81 |
+| Vapor UTS 插件 |  |  |  | 5.21 | 5.11 |  |
+| VDOM UTS 插件 |  |  |  | 4.81 | 4.81 | 4.81 |
 
 
 
@@ -509,7 +529,7 @@ terminate
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 
 
 

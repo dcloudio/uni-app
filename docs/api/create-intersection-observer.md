@@ -1,18 +1,15 @@
-::: sourceCode
 ## uni.createIntersectionObserver(component?, options?) @createintersectionobserver
 
-> issues: https://issues.dcloud.net.cn/?mid=api.ui.createIntersectionObserver
+[issues](<https://issues.dcloud.net.cn/?mid=api.ui.createIntersectionObserver>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-createIntersectionObserver>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-createIntersectionObserver
-
-:::
 
 创建并返回一个 IntersectionObserver 对象实例
 
 
 ### createIntersectionObserver 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/wxml/IntersectionObserver.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=createIntersectionObserver&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 5.41 | 5.41 | 5.41 |
 
 
 ### 参数 
@@ -26,10 +23,10 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.41; iOS: 5
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| thresholds | Array&lt;any&gt; | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41 | 所有阈值 |
-| initialRatio | number | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41 | 初始的相交比例 |
-| observeAll | boolean | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41 | 是否同时观测多个参照节点（而非一个） |
-| nativeMode | boolean | 否 | 微信小程序: 4.41 | 需要基础库： `3.5.7`<br/><br/>是否使用原生观察器模式。<br/> | 
+| thresholds | Array&lt;any&gt; | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41 | 所有阈值 |
+| initialRatio | number | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41 | 初始的相交比例 |
+| observeAll | boolean | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41 | 是否同时观测多个参照节点（而非一个） |
+| nativeMode | boolean | 否 | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 需要基础库： `3.5.7`<br/><br/>是否使用原生观察器模式。<br/> | 
 
 
 ### 返回值 
@@ -247,5 +244,5 @@ disconnect
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

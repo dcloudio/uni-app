@@ -2,15 +2,10 @@
 source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-data-v-marquee
 ---
 
-::: sourceCode
 ## uni-data-vertical-marquee
 
-> issues: https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-data-vertical-marquee
+[issues](<https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-data-vertical-marquee>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-data-v-marquee/components/uni-data-vertical-marquee>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-data-v-marquee/components/uni-data-vertical-marquee
-
-:::
 
 绑定数组数据，上下轮播；用于公告、搜索框推荐词等场景
 
@@ -189,7 +184,10 @@ function onChange(event : any) {
 
 
 ### 兼容性 <Help />
-运行环境: Vapor; Web: 5.41; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: 5.33; iOS: 5.33; HarmonyOS: 5.33; 运行环境: VDOM; Web: 5.33; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: ; iOS: ; HarmonyOS: 
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-data-vertical-marquee&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-data-vertical-marquee&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | 5.41 | 5.33 | 5.33 | 5.33 | 5.33 | 5.33 |
+| VDOM | 5.33 |  |  |  |  |  |
 
 
 ### 属性 
@@ -202,11 +200,11 @@ function onChange(event : any) {
 | @click | Function | 点击文字时触发；参数为 { index, data } |
 | @change | Function | 轮播切到新的一条时触发；参数为 { index, data }，仅回传索引与原始数据以降低高频开销 |
 
-<!-- UTSCOMJSON.uni-data-vertical-marquee.fileFormates -->
 
 
 
-<!-- UTSCOMJSON.uni-data-vertical-marquee.component_type -->
+
+
 
 
 

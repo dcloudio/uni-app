@@ -1,11 +1,9 @@
 <!-- ## unicloud-db -->
 
-::: sourceCode
 ## unicloud-db
 
-> issues: https://issues.dcloud.net.cn/?mid=component.unicloud.unicloud-db
+[issues](<https://issues.dcloud.net.cn/?mid=component.unicloud.unicloud-db>)
 
-:::
 
 > 组件类型：[UniCloudDBElement](#uniclouddbelement) 
 
@@ -13,44 +11,47 @@
 
 
 ### 兼容性 <Help />
-运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=unicloud-db&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unicloud-db&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | 4.0 | 4.41 | 5.31 | 3.93 | 5.11 | 5.0 |
+| VDOM |  |  |  |  | 4.11 | 4.61 |
 
 
 ### 属性 
 | 名称 | 类型 | 兼容性 | 描述 |
 | :- | :- |  :-: | :- |
-| id | string([string.IDString](/uts/data-type.md#ide-string)) | 运行环境: Vapor; 支付宝小程序: 5.31; HarmonyOS: 5.0; 运行环境: VDOM; 支付宝小程序: 5.31; HarmonyOS: 4.61 | 唯一标识 |
-| v-slot:default | string | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | {data, loading, hasMore, pagination, error} |
-| collection | string([string.DBCollectionString](/uts/data-type.md#ide-string)) | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 表名 |
-| field | string([string.DBFieldString](/uts/data-type.md#ide-string)) | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 查询字段，多个字段用 `,` 分割 |
-| where | string([string.JQLString](/uts/data-type.md#ide-string)) | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 查询条件 |
-| orderby | string | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 排序字段及正序倒序设置 |
-| groupby | string | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 对数据进行分组 |
-| group-field | string | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 对数据进行分组统计 |
-| distinct | boolean | Web: 4.0; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11 | 是否对数据查询结果中重复的记录进行去重 |
-| page-data | string | 运行环境: Vapor; Web: 4.0; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | add 多次查询的集合, replace 当前查询的集合 |
-| page-current | number | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 当前页 |
-| page-size | number | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 每页数据数量 |
-| getone | boolean | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x | 指定查询结果是否返回数组第一条数据，默认 false。在false情况下返回的是数组，即便只有一条结果，也需要\[0]的方式获取。在true下，直接返回结果数据，少一层数组 |
-| getcount | boolean | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 是否查询总数量 |
-| gettree | boolean | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 是否查询树状结构数据 |
-| startwith | string | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | gettree的第一层级条件，此初始条件可以省略，不传startWith时默认从最顶级开始查询 |
-| limitlevel | number | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | gettree查询返回的树的最大层级。超过设定层级的节点不会返回。默认10级，最大15，最小1 |
-| manual | boolean | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 是否手动加载数据，默认为 false，页面onLoad时自动联网加载数据 |
-| loadtime | string | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 加载数据时机，默认auto，可选值 auto\|onready\|manual |
-| @load | (data : Array\<UTSJSONObject>, ended : boolean, pagination : [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md)) => void | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 成功回调。如联网返回结果后，想修改下数据再渲染界面，则在本方法里对data进行修改 |
-| @error | (event: [UniEvent](/component/common.md#unievent)) => void | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 失败回调 |
-| ~~action~~ | string([string.ClientDBActionString](/uts/data-type.md#ide-string)) | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x | 云端执行数据库查询的前或后，触发某个action函数操作，进行预处理或后处理(推荐改用JQL触发器) |
+| id | string([string.IDString](/uts/data-type.md#ide-string)) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unicloud-db&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 唯一标识 |
+| v-slot:default | string | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=unicloud-db&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unicloud-db&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | {data, loading, hasMore, pagination, error} |
+| collection | string([string.DBCollectionString](/uts/data-type.md#ide-string)) | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=unicloud-db&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unicloud-db&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 表名 |
+| field | string([string.DBFieldString](/uts/data-type.md#ide-string)) | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=unicloud-db&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unicloud-db&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 查询字段，多个字段用 `,` 分割 |
+| where | string([string.JQLString](/uts/data-type.md#ide-string)) | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=unicloud-db&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unicloud-db&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 查询条件 |
+| orderby | string | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=unicloud-db&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unicloud-db&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 排序字段及正序倒序设置 |
+| groupby | string | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=unicloud-db&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unicloud-db&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 对数据进行分组 |
+| group-field | string | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=unicloud-db&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unicloud-db&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 对数据进行分组统计 |
+| distinct | boolean | Web: 4.0; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unicloud-db&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.93; iOS: 4.11 | 是否对数据查询结果中重复的记录进行去重 |
+| page-data | string | Web: 4.0; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unicloud-db&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | add 多次查询的集合, replace 当前查询的集合 |
+| page-current | number | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=unicloud-db&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unicloud-db&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 当前页 |
+| page-size | number | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=unicloud-db&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unicloud-db&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 每页数据数量 |
+| getone | boolean | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=unicloud-db&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unicloud-db&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: x; iOS: x<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: x | 指定查询结果是否返回数组第一条数据，默认 false。在false情况下返回的是数组，即便只有一条结果，也需要\[0]的方式获取。在true下，直接返回结果数据，少一层数组 |
+| getcount | boolean | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=unicloud-db&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unicloud-db&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 是否查询总数量 |
+| gettree | boolean | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=unicloud-db&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unicloud-db&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 是否查询树状结构数据 |
+| startwith | string | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=unicloud-db&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unicloud-db&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | gettree的第一层级条件，此初始条件可以省略，不传startWith时默认从最顶级开始查询 |
+| limitlevel | number | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=unicloud-db&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unicloud-db&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | gettree查询返回的树的最大层级。超过设定层级的节点不会返回。默认10级，最大15，最小1 |
+| manual | boolean | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=unicloud-db&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unicloud-db&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 是否手动加载数据，默认为 false，页面onLoad时自动联网加载数据 |
+| loadtime | string | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=unicloud-db&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unicloud-db&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 加载数据时机，默认auto，可选值 auto\|onready\|manual |
+| @load | (data : Array\<UTSJSONObject>, ended : boolean, pagination : [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md)) => void | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=unicloud-db&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unicloud-db&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 成功回调。如联网返回结果后，想修改下数据再渲染界面，则在本方法里对data进行修改 |
+| @error | (event: [UniEvent](/component/common.md#unievent)) => void | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=unicloud-db&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unicloud-db&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 失败回调 |
+| ~~action~~ | string([string.ClientDBActionString](/uts/data-type.md#ide-string)) | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=unicloud-db&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unicloud-db&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: x; iOS: x<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: x | 云端执行数据库查询的前或后，触发某个action函数操作，进行预处理或后处理(推荐改用JQL触发器) |
 
 #### v-slot:default 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| data | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 查询结果，类型为Array\<UTSJSONObject> |
-| loading | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 查询中的状态。可根据此状态，在template中通过v-if显示等待内容 |
-| hasMore | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 是否有更多数据。可根据此状态，在template中通过v-if显示没有更多数据了 |
-| error | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 查询错误。可根据此状态，在template中通过v-if显示等待内容 |
-| pagination | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 分页属性 |
+| data | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 查询结果，类型为Array\<UTSJSONObject> |
+| loading | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 查询中的状态。可根据此状态，在template中通过v-if显示等待内容 |
+| hasMore | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 是否有更多数据。可根据此状态，在template中通过v-if显示没有更多数据了 |
+| error | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 查询错误。可根据此状态，在template中通过v-if显示等待内容 |
+| pagination | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 分页属性 |
 
 ##### pagination 的属性描述
 
@@ -64,23 +65,23 @@
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| true | 运行环境: Vapor; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 去重 |
-| false | 运行环境: Vapor; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 不去重 |
+| true | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 去重 |
+| false | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 不去重 |
 
 #### page-data 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| add | 运行环境: Vapor; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 多次查询的集合 |
-| replace | 运行环境: Vapor; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 当前查询的集合 |
+| add | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 多次查询的集合 |
+| replace | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 当前查询的集合 |
 
 #### loadtime 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| auto | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 页面就绪后或属性变化后加载数据，默认为auto |
-| onready | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 页面就绪后不自动加载数据，属性变化后加载。适合在onLoad中接收上个页面的参数作为where条件时 |
-| manual | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | 手动模式，不自动加载数据。如果涉及到分页，需要先手动修改当前页，在调用加载数据 |
+| auto | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 页面就绪后或属性变化后加载数据，默认为auto |
+| onready | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 页面就绪后不自动加载数据，属性变化后加载。适合在onLoad中接收上个页面的参数作为where条件时 |
+| manual | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.93; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 手动模式，不自动加载数据。如果涉及到分页，需要先手动修改当前页，在调用加载数据 |
 
 
 

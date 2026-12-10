@@ -1,14 +1,9 @@
 <!-- ## rich-text -->
 
-::: sourceCode
 ## rich-text
 
-> issues: https://issues.dcloud.net.cn/?mid=component.basic-content.rich-text
+[issues](<https://issues.dcloud.net.cn/?mid=component.basic-content.rich-text>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-rich-text/components/rich-text>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-rich-text/components/rich-text
-
-:::
 
 > 组件类型：UniRichTextElement 
 
@@ -22,7 +17,10 @@ uni-app x 蒸汽模式的rich-text native，应该是业内最佳的富文本呈
 
 
 ### 兼容性 <Help />
-运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/rich-text.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=rich-text&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | 4.0 | 4.41 | 5.31 | 5.21 | 5.11 | 5.0 |
+| VDOM |  |  |  | 3.9 | 4.11 | 4.61 |
 
 
 ### 支持的HTML标签和属性
@@ -49,29 +47,29 @@ uni-app x 蒸汽模式的rich-text native，应该是业内最佳的富文本呈
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| nodes | any |   | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 节点列表/HTML String |
-| mode | string | "web" | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.71; iOS: 4.11; HarmonyOS: 4.61 | 渲染模式 |
-| space | string |   | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x | *(string)*<br/>显示连续空格 |
-| user-select | boolean | false | 运行环境: Vapor; Web: 5.25; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.25; iOS: 5.25; HarmonyOS: 5.25; 运行环境: VDOM; Web: 5.25; 微信小程序: 4.41; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 文本是否可选，该属性会使节点显示为 block |
-| selection-handle-color | string | "#4285F4FF" | 运行环境: Vapor; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.22; HarmonyOS: x; 运行环境: VDOM; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 选择区域高亮手柄颜色 |
-| selection-background-color | string | "#33B5E566" | 运行环境: Vapor; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.22; HarmonyOS: x; 运行环境: VDOM; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | 选择区域高亮背景颜色 |
-| @itemclick | (event: [UniRichTextItemClickEvent](#unirichtextitemclickevent)) => void |   | 运行环境: Vapor; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.71 | 内容点击事件 |
-| ~~selectable~~ | boolean | false | 运行环境: Vapor; Web: 5.24; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 5.24; 微信小程序: 4.41; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 文本是否可选。已废弃，请使用 user-select |
+| nodes | any |   | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/rich-text.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=rich-text&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 节点列表/HTML String |
+| mode | string | "web" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/rich-text.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=rich-text&pageIndex=1&pageSize=10&source=doc_top&type=all>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.71; iOS: 4.11; HarmonyOS: 4.61 | 渲染模式 |
+| space | string |   | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/rich-text.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=rich-text&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: x; iOS: x; HarmonyOS: x | *(string)*<br/>显示连续空格 |
+| user-select | boolean | false | Web: 5.25; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/rich-text.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=rich-text&pageIndex=1&pageSize=10&source=doc_top&type=all>): x<br/>Vapor: Android: 5.25; iOS: 5.25; HarmonyOS: 5.25<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 文本是否可选，该属性会使节点显示为 block |
+| selection-handle-color | string | "#4285F4FF" | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/rich-text.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=rich-text&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; HarmonyOS: x<br/>Vapor: Android: 5.21; iOS: 5.22<br/>VDOM: Android: x; iOS: x | 选择区域高亮手柄颜色 |
+| selection-background-color | string | "#33B5E566" | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/rich-text.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=rich-text&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; HarmonyOS: x<br/>Vapor: Android: 5.21; iOS: 5.22<br/>VDOM: Android: x; iOS: x | 选择区域高亮背景颜色 |
+| @itemclick | (event: [UniRichTextItemClickEvent](#unirichtextitemclickevent)) => void |   | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/rich-text.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=rich-text&pageIndex=1&pageSize=10&source=doc_top&type=all>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.71 | 内容点击事件 |
+| ~~selectable~~ | boolean | false | Web: 5.24; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/rich-text.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=rich-text&pageIndex=1&pageSize=10&source=doc_top&type=all>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 文本是否可选。已废弃，请使用 user-select |
 
 #### mode 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| web | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.71; iOS: 4.11; HarmonyOS: 4.61 | 使用webview渲染 |
-| native | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.21; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.71; iOS: x; HarmonyOS: x | 使用原生渲染 |
+| web | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.71; iOS: 4.11; HarmonyOS: 4.61 | 使用webview渲染 |
+| native | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.21; HarmonyOS: 5.0<br/>VDOM: Android: 4.71; iOS: x; HarmonyOS: x | 使用原生渲染 |
 
 #### space 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| ensp | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x | 中文字符空格一半大小 |
-| emsp | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x | 中文字符空格大小 |
-| nbsp | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x | 根据字体设置的空格大小 |
+| ensp | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: x; HarmonyOS: x | 中文字符空格一半大小 |
+| emsp | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: x; HarmonyOS: x | 中文字符空格大小 |
+| nbsp | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: x; HarmonyOS: x | 根据字体设置的空格大小 |
 
 ### 节点列表数据结构
 ``` json
@@ -127,7 +125,7 @@ UniRichTextItemClickEvent -- Extends --> UniEvent
 
 
 
-<!-- UTSCOMJSON.rich-text.component_type-->
+
 
 ### 子组件 @children-tags
 不可以嵌套组件
