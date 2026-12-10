@@ -23109,7 +23109,16 @@ function query(instance, selector, results) {
 // packages/runtime-vapor-web/src/hover.ts
 const states = /* @__PURE__ */ new WeakMap();
 const controllers = /* @__PURE__ */ new WeakMap();
-function setHover(el, hoverClass, stopPropagation = false, startTime = 50, stayTime = 400, baseClass) {
+function setHover(el, hoverClass, stopPropagation, startTime, stayTime, baseClass, attrMask = 0) {
+	if (attrMask) {
+		if (attrMask & 1) setAttr(el, "hover-class", hoverClass);
+		if (attrMask & 2) setAttr(el, "hover-stop-propagation", stopPropagation);
+		if (attrMask & 4) setAttr(el, "hover-start-time", startTime);
+		if (attrMask & 8) setAttr(el, "hover-stay-time", stayTime);
+	}
+	if (stopPropagation === void 0) stopPropagation = false;
+	if (startTime === void 0) startTime = 50;
+	if (stayTime === void 0) stayTime = 400;
 	let state = states.get(el);
 	if (state && state.cls === hoverClass && hoverClass !== "none" && state.stop === stopPropagation && state.start === startTime && state.stay === stayTime) return;
 	if ((0, _vue_shared.isArray)(hoverClass)) hoverClass = (0, _vue_shared.normalizeClass)(hoverClass);
@@ -23291,17 +23300,6 @@ function getController(doc) {
 	return current;
 }
 // packages/runtime-vapor-web/src/view.ts
-const hoverProps = /* @__PURE__ */ new Set([
-	"hoverClass",
-	"hover-class",
-	"hoverStopPropagation",
-	"hover-stop-propagation",
-	"hoverStartTime",
-	"hover-start-time",
-	"hoverStayTime",
-	"hover-stay-time",
-	"flatten"
-]);
 function setViewDynamicProps(el, args, staticKeys, isSVG) {
 	setBasicDynamicProps(el, args, staticKeys, isSVG, false);
 }
@@ -23309,54 +23307,21 @@ function setTextDynamicProps(el, args, staticKeys, isSVG) {
 	setBasicDynamicProps(el, args, staticKeys, isSVG, true);
 }
 function setBasicDynamicProps(el, args, staticKeys, isSVG, isText) {
-	let hasViewProp = false;
-	let hoverClassKey;
-	let stopPropagationKey;
-	let startTimeKey;
-	let stayTimeKey;
-	for (const source of args) {
-		if (!source) continue;
-		for (const key of Object.keys(source)) {
-			switch (key) {
-				case "hoverClass":
-				case "hover-class":
-					hoverClassKey = key;
-					break;
-				case "hoverStopPropagation":
-				case "hover-stop-propagation":
-					stopPropagationKey = key;
-					break;
-				case "hoverStartTime":
-				case "hover-start-time":
-					startTimeKey = key;
-					break;
-				case "hoverStayTime":
-				case "hover-stay-time":
-					stayTimeKey = key;
-					break;
-				case "flatten": break;
-				default: continue;
-			}
-			hasViewProp = true;
-		}
-	}
-	if (!hasViewProp && !isText) {
-		setDynamicProps(el, args, staticKeys, isSVG);
+	const source = args.length > 1 ? mergeProps(...args) : args[0] || _vue_shared.EMPTY_OBJ;
+	if (!isText && !(0, _vue_shared.hasOwn)(source, "hover-class") && !(0, _vue_shared.hasOwn)(source, "flatten")) {
+		setDynamicProps(el, [source], staticKeys, isSVG);
 		setHover(el, void 0);
 		return;
 	}
-	const props = args.length > 1 ? mergeProps(...args) : args[0] || _vue_shared.EMPTY_OBJ;
-	const keys = Object.keys(props);
-	let normalProps = props;
-	let lines;
-	if (hasViewProp || isText && keys.includes("max-lines")) {
-		normalProps = {};
-		for (const key of keys) if (isText && key === "max-lines") lines = props[key];
-		else if (!hoverProps.has(key)) normalProps[key] = props[key];
+	const props = args.length > 1 ? source : (0, _vue_shared.extend)({}, source);
+	delete props.flatten;
+	if (isText) {
+		const lines = props["max-lines"];
+		delete props["max-lines"];
+		setTextMaxLines(el, lines);
 	}
-	if (isText) setTextMaxLines(el, lines);
-	setDynamicProps(el, [normalProps], staticKeys, isSVG);
-	setHover(el, hoverClassKey === void 0 ? void 0 : props[hoverClassKey], stopPropagationKey === void 0 ? void 0 : props[stopPropagationKey], startTimeKey === void 0 ? void 0 : props[startTimeKey], stayTimeKey === void 0 ? void 0 : props[stayTimeKey]);
+	setDynamicProps(el, [props], staticKeys, isSVG);
+	setHover(el, props["hover-class"], props["hover-stop-propagation"], props["hover-start-time"], props["hover-stay-time"]);
 }
 // packages/runtime-vapor-web/src/dataset.ts
 function initUniDataset(el, data) {

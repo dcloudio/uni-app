@@ -9,7 +9,7 @@ export declare function setUniPageHooksInitializer(initialize?: (instance: Vapor
 export declare function initUniPageHooks(): void;
 export declare function querySelectorInComponent(instance: VaporComponentInstance, selector: string): Element | null;
 export declare function querySelectorAllInComponent(instance: VaporComponentInstance, selector: string): Element[];
-export declare function setHover(el: HTMLElement, hoverClass: unknown, stopPropagation?: unknown, startTime?: unknown, stayTime?: unknown, baseClass?: string): void;
+export declare function setHover(el: HTMLElement, hoverClass: unknown, stopPropagation?: unknown, startTime?: unknown, stayTime?: unknown, baseClass?: string, attrMask?: number): void;
 export declare function setViewDynamicProps(el: HTMLElement, args: any[], staticKeys?: string[], isSVG?: boolean): void;
 export declare function setTextDynamicProps(el: HTMLElement, args: any[], staticKeys?: string[], isSVG?: boolean): void;
 export declare function initUniDataset(el: HTMLElement, data: Readonly<Record<string, string>>): void;
