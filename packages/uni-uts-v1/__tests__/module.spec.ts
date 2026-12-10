@@ -2,7 +2,7 @@ import type { UTSBridge } from '@dcloudio/uts'
 import fs from 'fs-extra'
 import os from 'os'
 import { join } from 'path'
-import { genBridgeV3Cpp } from '../src/bridgeV3Native'
+import { genBridgeV3Cpp, genBridgeV3KeepRules } from '../src/bridgeV3Native'
 import { compile } from '../src/index'
 import { getCompiler } from '../src/compiler'
 import { runKotlinProd } from '../src/kotlin'
@@ -273,6 +273,15 @@ describe('uni_modules native module proxy', () => {
     expect(fs.existsSync(join(cppDir, 'UniUTSBridgeV3.pro'))).toBe(false)
   })
 
+  test('V3 没有需要保留的类型时生成空规则文件', () => {
+    expect(
+      genBridgeV3KeepRules(
+        { ...bridge, classes: [], interfaces: [], functions: [] },
+        'uts.example'
+      )
+    ).toBe('')
+  })
+
   test('V3 区分直接回调、递归 DTO、数组和动态值', () => {
     const cpp = genBridgeV3Cpp(
       {
@@ -299,7 +308,6 @@ describe('uni_modules native module proxy', () => {
               callback_inputs: {
                 0: 'function',
                 1: { function_or: { record: 'Options' } },
-                3: 'function',
               },
             },
           ],

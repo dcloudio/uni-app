@@ -125,14 +125,8 @@ function overload(
       read(field.wire, prop)
     })
   })
-  if (method.completion)
-    read(
-      method.callback_inputs?.[method.params.length] === 'function'
-        ? 'callback_id'
-        : 'object',
-      `info.Arg(${length - 1})`,
-      method.callback_inputs?.[method.params.length]
-    )
+  // Promise 完成回调始终按 Long ID 传入 Kotlin。
+  if (method.completion) read('callback_id', `info.Arg(${length - 1})`)
   const hasDirectCallback = wires.includes(descriptor.callback_id)
   if (method.flat_result) {
     lines.push(
@@ -476,5 +470,5 @@ export function genBridgeV3KeepRules(bridge: UTSBridge, kotlinPackage: string) {
       )
     }
   }
-  return Array.from(rules).join('\n') + '\n'
+  return Array.from(rules, (rule) => rule + '\n').join('')
 }
