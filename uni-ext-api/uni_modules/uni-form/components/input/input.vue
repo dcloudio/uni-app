@@ -594,8 +594,23 @@
 		}
 	}
 
+	// #ifdef APP-IOS || APP-HARMONY
+	// An onLoad update can arrive before the native render completes and onMounted runs.
+	watch(() => props.value, (newValue : string | number) => {
+		if (newValue == inputValue.value) return
+		const value = normalizeByMaxLength(newValue != null ? newValue.toString() : '')
+		inputValue.value = value
+		// #ifdef APP-IOS
+		inputView?.updateValue(value)
+		// #endif
+		// #ifdef APP-HARMONY
+		inputElement?.updateValue(value)
+		// #endif
+	})
+	// #endif
+
 	// #ifdef APP-HARMONY
-	// Placeholder visibility is derived entirely from existing reactive state.
+	// Derive placeholder visibility from the latest value, including before mount.
 	// Keeping it computed avoids creating an additional watcher for every input.
 	const showPlaceholder = computed(() : boolean => {
 		return inputValue.value == '' && props.placeholder != '' && !isComposing.value
@@ -603,6 +618,12 @@
 	// #endif
 	// #ifndef APP-HARMONY
 	const showPlaceholder = ref<boolean>(initialValue.value == '' && props.placeholder != '')
+	// #endif
+
+	// #ifdef APP-ANDROID || APP-IOS
+	watch(() => [inputValue.value, props.placeholder, isComposing.value], ([value, placeholder, composing] : [string, string, boolean]) => {
+		showPlaceholder.value = value == '' && placeholder != '' && !composing;
+	})
 	// #endif
 
 	// #ifdef APP-HARMONY
@@ -674,10 +695,6 @@
 		const value = newValue != null ? newValue : ''
 		inputValue.value = normalizeByMaxLength(value.toString())
 		inputView?.updateValue(inputValue.value)
-	})
-
-	watch(() => [inputValue.value, props.placeholder, isComposing.value], ([value, placeholder, composing] : [string, string, boolean]) => {
-		showPlaceholder.value = value == '' && placeholder != '' && !composing;
 	})
 
 	watch(() => [
@@ -769,6 +786,10 @@
 	// #ifdef APP-IOS
 	function onNativeViewReady() {
 		const rawProps = instance.rawProps
+		// Object v-bind can supply a value without a direct rawProps key.
+		if (inputValue.value !== '' && (rawProps == null || !('value' in rawProps))) {
+			inputView?.updateValue(inputValue.value)
+		}
 		for(const key in rawProps) {
 			switch (key) {
 				case 'value':
@@ -1380,24 +1401,6 @@
 		// #endif
 
 		// #ifndef APP-ANDROID
-		watch(() => props.value, (newValue : string) => {
-			if (newValue == inputValue.value) return
-			const value = newValue != null ? newValue : ''
-			inputValue.value = normalizeByMaxLength(value.toString())
-			// #ifdef APP-IOS
-			inputView?.updateValue(inputValue.value)
-			// #endif
-			// #ifdef APP-HARMONY
-			inputElement?.updateValue(inputValue.value);
-			// #endif
-		})
-
-		// #ifdef APP-IOS
-		watch(() => [inputValue.value, props.placeholder, isComposing.value], ([value, placeholder, composing] : [string, string, boolean]) => {
-			showPlaceholder.value = value == '' && placeholder != '' && !composing;
-		})
-		// #endif
-
 		// Harmony style and native properties are synchronized by the
 		// change:input-* bindings on native-view. These watchers are only
 		// required by the iOS NativeInputView implementation.

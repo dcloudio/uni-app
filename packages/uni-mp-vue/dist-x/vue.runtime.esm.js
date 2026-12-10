@@ -1847,18 +1847,14 @@ function withCtx(fn, ctx = currentRenderingInstance, isNonScopedSlot) {
     return fn;
   }
   const renderFnWithContext = (...args) => {
-    if (renderFnWithContext._d) {
-      setBlockTracking(-1);
-    }
+    if (renderFnWithContext._d) ;
     const prevInstance = setCurrentRenderingInstance(ctx);
     let res;
     try {
       res = fn(...args);
     } finally {
       setCurrentRenderingInstance(prevInstance);
-      if (renderFnWithContext._d) {
-        setBlockTracking(1);
-      }
+      if (renderFnWithContext._d) ;
     }
     if (!!(process.env.NODE_ENV !== "production") || __VUE_PROD_DEVTOOLS__) {
       devtoolsComponentUpdated(ctx);
@@ -3862,11 +3858,6 @@ const Fragment = Symbol.for("v-fgt");
 const Text = Symbol.for("v-txt");
 const Comment = Symbol.for("v-cmt");
 const Static = Symbol.for("v-stc");
-let currentBlock = null;
-let isBlockTreeEnabled = 1;
-function setBlockTracking(value) {
-  isBlockTreeEnabled += value;
-}
 function isVNode(value) {
   return value ? value.__v_isVNode === true : false;
 }
@@ -3924,17 +3915,6 @@ function createBaseVNode(type, props = null, children = null, patchFlag = 0, dyn
   if (!!(process.env.NODE_ENV !== "production") && vnode.key !== vnode.key) {
     warn$1(`VNode created with invalid key (NaN). VNode type:`, vnode.type);
   }
-  if (isBlockTreeEnabled > 0 && // avoid a block node from tracking itself
-  !isBlockNode && // has current parent block
-  currentBlock && // presence of a patch flag indicates this node needs patching on updates.
-  // component nodes also should always be patched, because even if the
-  // component doesn't need to update, it needs to persist the instance on to
-  // the next vnode so that it can be properly unmounted later.
-  (vnode.patchFlag > 0 || shapeFlag & 6) && // the EVENTS flag is only for hydration and if it is the only flag, the
-  // vnode should not be considered dynamic due to handler caching.
-  vnode.patchFlag !== 32) {
-    currentBlock.push(vnode);
-  }
   return vnode;
 }
 const createVNode$1 = !!(process.env.NODE_ENV !== "production") ? createVNodeWithArgsTransform : _createVNode;
@@ -3954,13 +3934,6 @@ function _createVNode(type, props = null, children = null, patchFlag = 0, dynami
     );
     if (children) {
       normalizeChildren(cloned, children);
-    }
-    if (isBlockTreeEnabled > 0 && !isBlockNode && currentBlock) {
-      if (cloned.shapeFlag & 6) {
-        currentBlock[currentBlock.indexOf(type)] = cloned;
-      } else {
-        currentBlock.push(cloned);
-      }
     }
     cloned.patchFlag |= -2;
     return cloned;
@@ -4370,8 +4343,7 @@ function handleSetupResult(instance, setupResult, isSSR) {
   }
   finishComponentSetup(instance, isSSR);
 }
-let compile;
-const isRuntimeOnly = () => !compile;
+const isRuntimeOnly = () => true;
 function finishComponentSetup(instance, isSSR, skipOptions) {
   const Component = instance.type;
   if (!instance.render) {
@@ -4746,7 +4718,15 @@ function flushCallbacks(instance) {
     }
   }
 }
+function cancelPendingNextTick(instance) {
+  pendingMPInstances.delete(instance);
+  instance.ctx.__next_tick_pending = false;
+  flushCallbacks(instance);
+}
 function nextTick(instance, fn) {
+  if (!instance.scope.active) {
+    return nextTick$1();
+  }
   const ctx = instance.ctx;
   if (!ctx.__next_tick_pending && !hasComponentEffect(instance)) {
     if (process.env.UNI_DEBUG) {
@@ -4755,7 +4735,13 @@ function nextTick(instance, fn) {
         "uni-app:[" + +/* @__PURE__ */ new Date() + "][" + (mpInstance.is || mpInstance.route) + "][" + instance.uid + "]:nextVueTick"
       );
     }
-    return nextTick$1(fn && fn.bind(instance.proxy));
+    return nextTick$1(
+      fn && (() => {
+        if (instance.scope.active) {
+          return fn.call(instance.proxy);
+        }
+      })
+    );
   }
   if (process.env.UNI_DEBUG) {
     const mpInstance = ctx.$scope;
@@ -4763,23 +4749,25 @@ function nextTick(instance, fn) {
       "uni-app:[" + +/* @__PURE__ */ new Date() + "][" + (mpInstance.is || mpInstance.route) + "][" + instance.uid + "]:nextMPTick"
     );
   }
-  let _resolve;
-  if (!ctx.__next_tick_callbacks) {
-    ctx.__next_tick_callbacks = [];
-  }
-  ctx.__next_tick_callbacks.push(() => {
-    if (fn) {
-      callWithErrorHandling(
-        fn.bind(instance.proxy),
-        instance,
-        14
-      );
-    } else if (_resolve) {
-      _resolve(instance.proxy);
-    }
-  });
+  const callbacks = ctx.__next_tick_callbacks || (ctx.__next_tick_callbacks = []);
   return new Promise((resolve) => {
-    _resolve = resolve;
+    callbacks.push(() => {
+      if (!fn) {
+        resolve(instance.proxy);
+        return;
+      }
+      try {
+        if (instance.scope.active) {
+          callWithErrorHandling(
+            fn.bind(instance.proxy),
+            instance,
+            14
+          );
+        }
+      } finally {
+        resolve();
+      }
+    });
   });
 }
 
@@ -4826,7 +4814,7 @@ function getMPInstanceData(instance, keys) {
   return ret;
 }
 function patch(instance, data, oldData) {
-  if (!data) {
+  if (!data || !instance.scope.active) {
     return;
   }
   data = deepCopy(data);
@@ -4850,11 +4838,14 @@ function patch(instance, data, oldData) {
       }
       ctx.__next_tick_pending = true;
       mpInstance.setData(diffData, () => {
+        if (!instance.scope.active) {
+          return;
+        }
         ctx.__next_tick_pending = false;
         pendingMPInstances.delete(instance);
         flushCallbacks(instance);
       });
-      if (ctx.__next_tick_pending) {
+      if (instance.scope.active && ctx.__next_tick_pending) {
         pendingMPInstances.add(instance);
       }
       flushPreFlushCbs();
@@ -5310,6 +5301,7 @@ function unmountComponent(instance) {
   if (update) {
     update.active = false;
   }
+  cancelPendingNextTick(instance);
   if (um) {
     queuePostRenderEffect(um);
   }

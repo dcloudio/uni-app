@@ -612,18 +612,24 @@
 
 	const showPlaceholder = ref<boolean>(initialValue.value == '' && props.placeholder != '')
 
-	// #ifdef APP-ANDROID
+	// #ifdef APP
+	// An onLoad update can arrive before onMounted.
 	watch(() => props.value, (newValue : string) => {
 		if (newValue == textareaValue.value) return
 		const value = newValue != null ? newValue : ''
 		textareaValue.value = normalizeByMaxLength(value.toString())
 		textareaView?.updateValue(textareaValue.value)
+		// #ifdef APP-HARMONY
+		textareaElement?.updateValue(textareaValue.value);
+		// #endif
 	})
 
 	watch(() => [textareaValue.value, props.placeholder, isComposing.value], ([value, placeholder, composing] : [string, string, boolean]) => {
 		showPlaceholder.value = value == '' && placeholder != '' && !composing;
 	})
+	// #endif
 
+	// #ifdef APP-ANDROID
 	watch(() => style.get('font-size'), (value : string) => {
 		textareaView?.updateFontSize(rpx2px(value))
 	})
@@ -742,6 +748,12 @@
 		// #endif
 
 		const rawProps = instance.rawProps
+		// #ifdef APP-IOS
+		// Object v-bind can supply a value without a direct rawProps key.
+		if (textareaValue.value !== '' && (rawProps == null || !('value' in rawProps))) {
+			textareaView.updateValue(textareaValue.value)
+		}
+		// #endif
 		for(const key in rawProps) {
 			switch (key) {
 				case 'value':
@@ -1069,20 +1081,6 @@
 		// #endif
 
 		// #ifndef APP-ANDROID
-		watch(() => props.value, (newValue : string) => {
-			if (newValue == textareaValue.value) return
-			const value = newValue != null ? newValue : ''
-			textareaValue.value = normalizeByMaxLength(value.toString())
-			textareaView?.updateValue(textareaValue.value)
-			// #ifdef APP-HARMONY
-			textareaElement?.updateValue(textareaValue.value);
-			// #endif
-		})
-
-		watch(() => [textareaValue.value, props.placeholder, isComposing.value], ([value, placeholder, composing] : [string, string, boolean]) => {
-			showPlaceholder.value = value == '' && placeholder != '' && !composing;
-		})
-
 		watch(() => style.get('font-size'), (value : string) => {
 			textareaView?.updateFontSize(rpx2px(value))
 		})
