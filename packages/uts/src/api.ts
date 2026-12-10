@@ -1,4 +1,4 @@
-import { resolve } from 'path'
+import bindings from './binding'
 import type {
   ToCppCodeOptions,
   UTSBundleOptions,
@@ -7,11 +7,6 @@ import type {
   UTSResult,
 } from './types'
 import { normalizePath } from './utils'
-
-const bindingsOverride = process.env['UTS_BINARY_PATH']
-const bindings = !!bindingsOverride
-  ? require(resolve(bindingsOverride))
-  : require('./binding').default
 
 function resolveOptions(options: UTSOptions) {
   const { input, output } = options
