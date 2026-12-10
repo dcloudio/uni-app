@@ -8,6 +8,7 @@ import {
   initCheckOptionsEnv,
   restoreDex,
 } from '../src/manifest'
+import { reportMissingCompilerPlugin } from '../src/shared'
 import {
   copyPlatformNativeLanguageFiles,
   getKotlinCompilerServer,
@@ -84,6 +85,16 @@ describe('UTS 插件编译提示', () => {
     })
     log = jest.spyOn(console, 'log').mockImplementation(() => {})
     error = jest.spyOn(console, 'error').mockImplementation(() => {})
+  })
+
+  test('普通编译将缺失提示和安装标记写入同一条日志', () => {
+    process.env.HX_Version = '5.0.0'
+    reportMissingCompilerPlugin('uts-development-ios')
+    expect(error).toHaveBeenCalledTimes(1)
+    expect(error).toHaveBeenCalledWith(
+      '项目使用了uts插件，但未安装相应的编译器插件。\n' +
+        '%HXRunUniAPPPluginName%uts-development-ios%HXRunUniAPPPluginName%'
+    )
   })
 
   afterEach(() => {
@@ -234,11 +245,7 @@ describe('UTS 插件编译提示', () => {
       })
       await expect(
         compile(pluginDir, { isX, isPlugin: true, isSingleThread: true })
-      ).rejects.toThrow(
-        platform === 'app-ios'
-          ? '项目使用了uts插件，正在安装 uts iOS 运行扩展...'
-          : '项目使用了uts插件，正在安装 uts Android 运行扩展...'
-      )
+      ).rejects.toThrow('项目使用了uts插件，但未安装相应的编译器插件。')
       expect(compileFramework).not.toHaveBeenCalled()
       expect(log).not.toHaveBeenCalledWith(complete)
     }
@@ -520,7 +527,7 @@ describe('UTS 插件编译提示', () => {
 
       process.env.HX_IS_CLEAN_CACHE = 'true'
       await expect(compile(pluginDir, options)).rejects.toThrow(
-        '正在安装 uts Android 运行扩展'
+        '但未安装相应的编译器插件。'
       )
       expect(
         fs.readFileSync(resolve(cachedPluginDir, 'manifest.json'))

@@ -3,6 +3,7 @@ import fs from 'fs-extra'
 import os from 'os'
 import type { APP_PLATFORM } from './manifest/utils'
 import {
+  createMissingCompilerPluginError,
   normalizePath,
   resolveHBuilderXPluginPath,
   resolveSourceMapPath,
@@ -311,7 +312,7 @@ async function compileEncryptByUniHelpers(pluginDir: string) {
 
     const compilerServer = getKotlinCompilerServer()
     if (!compilerServer) {
-      throw new Error(`项目使用了uts插件，正在安装 uts Android 运行扩展...`)
+      throw createMissingCompilerPluginError()
     }
     const { code, msg } = await compileAndroidDex(
       true,

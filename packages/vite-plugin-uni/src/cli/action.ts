@@ -338,8 +338,7 @@ export async function runBuild(options: CliOptions & BuildOptions) {
     } else {
       console.error(e.message || e)
     }
-    console.error(`Build failed with errors.`)
-    process.exit(1)
+    process.stderr.write('Build failed with errors.\n', () => process.exit(1))
   }
 }
 

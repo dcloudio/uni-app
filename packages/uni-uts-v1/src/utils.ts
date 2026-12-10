@@ -19,10 +19,10 @@ import {
 import glob, { sync } from 'fast-glob'
 import type { Module, ModuleItem } from '../types/types'
 import {
-  installHBuilderXPlugin,
   isInHBuilderX,
   normalizePath,
   parseJson,
+  reportMissingCompilerPlugin,
   resolveHBuilderXPluginPath,
   resolveSourceMapPath,
   runByHBuilderX,
@@ -455,21 +455,27 @@ export function createResolveTypeReferenceName(
   }
 }
 
-export function getKotlinCompilerServer(): KotlinCompilerServer | undefined {
-  return getCompilerServer('uniapp-runextension') as
+export function getKotlinCompilerServer(
+  reportMissing?: (message: string) => void
+): KotlinCompilerServer | undefined {
+  return getCompilerServer('uniapp-runextension', reportMissing) as
     | KotlinCompilerServer
     | undefined
 }
-export function getSwiftCompilerServer(): SwiftCompilerServer | undefined {
-  return getCompilerServer('uts-development-ios') as
+export function getSwiftCompilerServer(
+  reportMissing?: (message: string) => void
+): SwiftCompilerServer | undefined {
+  return getCompilerServer('uts-development-ios', reportMissing) as
     | SwiftCompilerServer
     | undefined
 }
 function getCompilerServer(
-  pluginName: 'uts-development-ios' | 'uniapp-runextension'
+  pluginName: 'uts-development-ios' | 'uniapp-runextension',
+  reportMissing?: (message: string) => void
 ): KotlinCompilerServer | SwiftCompilerServer | undefined {
   if (!process.env.HX_PLUGIN_PATHS && !process.env.UNI_HBUILDERX_PLUGINS) {
     console.error(`该项目必须在 HBuilder 中运行`)
+    reportMissingCompilerPlugin(undefined, reportMissing)
     return
   }
   const isAndroid = pluginName === 'uniapp-runextension'
@@ -496,11 +502,15 @@ function getCompilerServer(
     return require(compilerServerPath)
   }
   if (runByHBuilderX()) {
-    installHBuilderXPlugin(isAndroid ? 'uts-development-android' : pluginName)
+    reportMissingCompilerPlugin(
+      isAndroid ? 'uts-development-android' : pluginName,
+      reportMissing
+    )
   } else {
     console.error(
       `${compilerServerPath || `HBuilder plugin "${pluginName}"`} is not found`
     )
+    reportMissingCompilerPlugin(undefined, reportMissing)
   }
 }
 

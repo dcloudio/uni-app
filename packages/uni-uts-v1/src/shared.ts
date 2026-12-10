@@ -123,17 +123,24 @@ export function normalizePath(id: string): string {
   return isWindows ? id.replace(/\\/g, '/') : id
 }
 
-function supportAutoInstallPlugin() {
-  return !!process.env.HX_Version
+const missingCompilerPluginTip = '项目使用了uts插件，但未安装相应的编译器插件。'
+
+export function reportMissingCompilerPlugin(
+  plugin?: string,
+  report = console.error
+) {
+  report(
+    plugin && process.env.HX_Version
+      ? `${missingCompilerPluginTip}\n%HXRunUniAPPPluginName%${plugin}%HXRunUniAPPPluginName%`
+      : missingCompilerPluginTip
+  )
 }
 
-export function installHBuilderXPlugin(plugin: string) {
-  if (!supportAutoInstallPlugin()) {
-    return
-  }
-  return console.error(
-    `%HXRunUniAPPPluginName%${plugin}%HXRunUniAPPPluginName%`
-  )
+export function createMissingCompilerPluginError() {
+  // 查找编译器时已输出缺失提示。
+  return Object.assign(new Error(missingCompilerPluginTip), {
+    customPrint: () => {},
+  })
 }
 
 export function isUTSCloudCompiler() {

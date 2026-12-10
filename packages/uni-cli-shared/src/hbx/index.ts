@@ -14,6 +14,7 @@ export {
   normalizeUniAppXVaporEnv,
   installHBuilderXPlugin,
   formatInstallHBuilderXPluginTips,
+  exitWithPluginInstallMessage,
 } from './alias'
 
 export function uniHBuilderXConsolePlugin(method: string = '__f__') {

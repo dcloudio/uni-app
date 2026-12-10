@@ -1,4 +1,5 @@
 // 注意：该文件尽可能少依赖其他文件，否则可能会导致还没有alias的时候，就加载了目标模块
+import { writeSync } from 'fs'
 import path from 'path'
 import moduleAlias from 'module-alias'
 import { isInHBuilderX } from './utils'
@@ -279,8 +280,7 @@ export function initModuleAlias() {
             const msg = moduleAliasFormatter.format(
               `Preprocessor dependency "${lang}" not found. Did you install it?`
             )
-            console.error(msg)
-            process.exit(0)
+            exitWithPluginInstallMessage(msg)
           }
           return realPath
         }
@@ -329,17 +329,54 @@ export function initModuleAlias() {
   }
 }
 
-function supportAutoInstallPlugin() {
-  return !!process.env.HX_Version
+export function installHBuilderXPlugin(plugin: string) {
+  if (process.env.HX_Version) {
+    console.error(formatPluginInstallMarker(plugin))
+  }
 }
 
-export function installHBuilderXPlugin(plugin: string) {
-  if (!supportAutoInstallPlugin()) {
-    return
+function formatPluginInstallMarker(plugin: string) {
+  return `%HXRunUniAPPPluginName%${plugin}%HXRunUniAPPPluginName%`
+}
+
+/**
+ * 输出调用方拼好的缺失提示和安装标记，再终止本次编译。
+ * 模块别名解析等同步入口不能返回后继续编译，因此不能异步写入后再退出；
+ * console.error 后立即退出又可能截断管道中的异步输出，这里改用同步写入。
+ */
+export function exitWithPluginInstallMessage(message: string): never {
+  const buffer = Buffer.from(message + '\n')
+  let offset = 0
+  let retryDeadline: number | undefined
+  let wait: Int32Array | undefined
+  while (offset < buffer.length) {
+    try {
+      // 一次写入可能只完成部分字节，从已写入的位置继续，避免重复或遗漏。
+      offset += writeSync(process.stderr.fd, buffer, offset)
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException).code
+      if (code === 'EPIPE') {
+        // 接收端已关闭管道，继续写入也无法触发安装。
+        break
+      }
+      if (code !== 'EAGAIN' && code !== 'EWOULDBLOCK') {
+        throw error
+      }
+      // EAGAIN/EWOULDBLOCK 表示暂时写满；从首次失败起共用 100ms 等待预算，
+      // 用单调时钟计时，避免系统时间调整影响退出。
+      const now = performance.now()
+      retryDeadline ??= now + 100
+      const remaining = retryDeadline - now
+      if (remaining <= 0) {
+        break
+      }
+      // 同步等待父进程读取，避免忙循环；等待对象仅在写满时创建。
+      wait ??= new Int32Array(new SharedArrayBuffer(4))
+      Atomics.wait(wait, 0, 0, Math.min(10, remaining))
+    }
   }
-  return console.error(
-    `%HXRunUniAPPPluginName%${plugin}%HXRunUniAPPPluginName%`
-  )
+  // 管道关闭或等待超时时放弃剩余输出，仍按缺失插件的既有约定以 0 退出。
+  process.exit(0)
 }
 
 const installPreprocessorTips: Record<string, boolean> = {}
@@ -373,19 +410,15 @@ export const moduleAliasFormatter: Formatter = {
         return ''
       }
       installPreprocessorTips[lang] = true
-      installHBuilderXPlugin(preprocessor)
-      return formatInstallHBuilderXPluginTips(lang, preprocessor)
+      const tip = formatInstallHBuilderXPluginTips(lang)
+      return process.env.HX_Version
+        ? `${tip}\n${formatPluginInstallMarker(preprocessor)}`
+        : tip
     }
     return msg
   },
 }
 
-export function formatInstallHBuilderXPluginTips(
-  lang: string,
-  preprocessor: string
-) {
-  return `预编译器错误：代码使用了${lang}语言，但未安装相应的编译器插件，${
-    supportAutoInstallPlugin() ? '正在从' : '请前往'
-  }插件市场安装该插件:
-https://ext.dcloud.net.cn/plugin?name=${preprocessor}`
+export function formatInstallHBuilderXPluginTips(lang: string) {
+  return `预编译器错误：代码使用了${lang}语言，但未安装相应的编译器插件。`
 }

@@ -1,6 +1,7 @@
 import {
   DEFAULT_APPID,
   type UniVitePlugin,
+  exitWithPluginInstallMessage,
   parseManifestJsonOnce,
   requireUniHelpers,
   resolveUTSCompiler,
@@ -11,9 +12,8 @@ import fs from 'fs-extra'
 
 export function uniAppXAndroidEngineDevPlugin(): UniVitePlugin {
   const { compileVaporApp, getKotlinCompilerServer } = resolveUTSCompiler()
-  const compilerServer = getKotlinCompilerServer()
+  const compilerServer = getKotlinCompilerServer(exitWithPluginInstallMessage)
   if (!compilerServer) {
-    console.error(`项目使用了uts插件，正在安装 uts Android 运行扩展...`)
     process.exit(0)
   }
   const outputDir = process.env.UNI_OUTPUT_DIR

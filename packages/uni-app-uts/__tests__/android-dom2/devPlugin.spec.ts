@@ -5,13 +5,17 @@ import { uniAppXAndroidEngineDevPlugin } from '../../src/plugins/android-dom2/de
 
 const mockCompileVaporApp = jest.fn()
 const mockCompileCpp = jest.fn()
+const mockGetKotlinCompilerServer = jest.fn()
+const mockExitWithPluginInstallMessage = jest.fn()
 
 jest.mock('@dcloudio/uni-cli-shared', () => ({
+  exitWithPluginInstallMessage: (message: string) =>
+    mockExitWithPluginInstallMessage(message),
   parseManifestJsonOnce: () => ({ appid: '__UNI__TEST' }),
   requireUniHelpers: () => ({ UKF: () => ({ changed: [], files: [] }) }),
   resolveUTSCompiler: () => ({
     compileVaporApp: mockCompileVaporApp,
-    getKotlinCompilerServer: () => ({ compileCpp: mockCompileCpp }),
+    getKotlinCompilerServer: mockGetKotlinCompilerServer,
   }),
   uvueOutDir: () => process.env.UNI_OUTPUT_DIR,
 }))
@@ -21,6 +25,7 @@ describe('Android 蒸汽原生编译产物', () => {
   let root: string
 
   beforeEach(() => {
+    mockGetKotlinCompilerServer.mockReturnValue({ compileCpp: mockCompileCpp })
     root = fs.mkdtempSync(path.join(tmpdir(), 'uni-原生产物 [Android]-'))
     process.env = {
       ...originalEnv,
@@ -36,6 +41,21 @@ describe('Android 蒸汽原生编译产物', () => {
     process.env = originalEnv
     fs.removeSync(root)
     jest.resetAllMocks()
+  })
+
+  test('缺少编译器时将完整的安装提示交给退出函数', () => {
+    const message =
+      '项目使用了uts插件，但未安装相应的编译器插件。\n' +
+      '%HXRunUniAPPPluginName%uts-development-android%HXRunUniAPPPluginName%'
+    const stopped = new Error('已退出')
+    mockGetKotlinCompilerServer.mockImplementationOnce((report) =>
+      report(message)
+    )
+    mockExitWithPluginInstallMessage.mockImplementationOnce(() => {
+      throw stopped
+    })
+    expect(uniAppXAndroidEngineDevPlugin).toThrow(stopped)
+    expect(mockExitWithPluginInstallMessage).toHaveBeenCalledWith(message)
   })
 
   test.each([

@@ -2,6 +2,106 @@ import path from 'path'
 import fs from 'fs'
 import os from 'os'
 
+test('预处理器的安装标记在缺失提示之后', () => {
+  const env = jest.replaceProperty(process, 'env', {
+    ...process.env,
+    HX_Version: '5.0.0',
+  })
+  try {
+    jest.isolateModules(() => {
+      const { moduleAliasFormatter } = require('../src/hbx/alias')
+      expect(
+        moduleAliasFormatter.format('Preprocessor dependency "less" not found.')
+      ).toBe(
+        '预编译器错误：代码使用了less语言，但未安装相应的编译器插件。\n' +
+          '%HXRunUniAPPPluginName%compile-less%HXRunUniAPPPluginName%'
+      )
+    })
+  } finally {
+    env.restore()
+  }
+})
+
+test('静默日志仍会输出预处理器的安装指令', () => {
+  const env = jest.replaceProperty(process, 'env', {
+    ...process.env,
+    HX_Version: '5.0.0',
+    UNI_PROJECT_TYPE: 'hbuilder',
+  })
+  const error = jest.spyOn(console, 'error').mockImplementation(() => {})
+  try {
+    jest.isolateModules(() => {
+      const { formatErrMsg } = require('../src/logs/format')
+      expect(formatErrMsg('Preprocessor dependency "less" not found.')).toBe('')
+      expect(error).toHaveBeenCalledWith(
+        '预编译器错误：代码使用了less语言，但未安装相应的编译器插件。\n' +
+          '%HXRunUniAPPPluginName%compile-less%HXRunUniAPPPluginName%'
+      )
+    })
+  } finally {
+    error.mockRestore()
+    env.restore()
+  }
+})
+
+test.each([
+  ['EAGAIN', [10, 5]],
+  ['EPIPE', []],
+] as const)('stderr 持续写入失败（%s）时仍以 0 退出', (code, waits) => {
+  const { exitWithPluginInstallMessage } = require('../src/hbx/alias')
+  const stopped = new Error('已退出')
+  const exit = jest.spyOn(process, 'exit').mockImplementation(() => {
+    throw stopped
+  })
+  const write = jest.spyOn(fs, 'writeSync').mockImplementation(() => {
+    throw Object.assign(new Error('写入失败'), { code })
+  })
+  const now = jest
+    .spyOn(performance, 'now')
+    .mockReturnValueOnce(0)
+    .mockReturnValueOnce(95)
+    .mockReturnValue(100)
+  const wait = jest.spyOn(Atomics, 'wait').mockReturnValue('timed-out')
+  try {
+    expect(() => exitWithPluginInstallMessage('缺失插件')).toThrow(stopped)
+    expect(write).toHaveBeenCalledTimes(waits.length + 1)
+    expect(wait.mock.calls.map(([, , , timeout]) => timeout)).toEqual(waits)
+    expect(exit).toHaveBeenCalledWith(0)
+  } finally {
+    wait.mockRestore()
+    now.mockRestore()
+    write.mockRestore()
+    exit.mockRestore()
+  }
+})
+
+test('stderr 恢复可写后完整输出安装提示再退出', () => {
+  const { exitWithPluginInstallMessage } = require('../src/hbx/alias')
+  const message =
+    '项目使用了uts插件，但未安装相应的编译器插件。\n' +
+    '%HXRunUniAPPPluginName%uts-development-ios%HXRunUniAPPPluginName%'
+  const stopped = new Error('已退出')
+  const exit = jest.spyOn(process, 'exit').mockImplementation(() => {
+    throw stopped
+  })
+  const buffer = Buffer.from(message + '\n')
+  const write = jest
+    .spyOn(fs, 'writeSync')
+    .mockImplementationOnce(() => {
+      throw Object.assign(new Error('管道已满'), { code: 'EAGAIN' })
+    })
+    .mockReturnValue(buffer.length)
+  try {
+    expect(() => exitWithPluginInstallMessage(message)).toThrow(stopped)
+    expect(write).toHaveBeenCalledTimes(2)
+    expect(write).toHaveBeenLastCalledWith(process.stderr.fd, buffer, 0)
+    expect(exit).toHaveBeenCalledWith(0)
+  } finally {
+    exit.mockRestore()
+    write.mockRestore()
+  }
+})
+
 describe.each([
   [
     '本机',
