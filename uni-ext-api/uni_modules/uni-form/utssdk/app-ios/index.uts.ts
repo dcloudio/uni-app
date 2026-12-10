@@ -308,7 +308,11 @@ class UniInputAdjustPositionHelper {
 			? this.createNativeScrollPlan(plan.rootTranslateY)
 			: new UniNativeScrollPlan()
 		let rootFallbackTranslateY = plan.rootTranslateY
-		if (rootFallbackTranslateY > 0 && this.nativeScrollParents.length > 0) {
+		// A scroll-view with no vertical range needs the page to provide the cursor gap.
+		const contentFits = parentSnapshots.length > 0
+			&& parentSnapshots.every((parent) => parent.scrollHeight <= parent.height)
+			&& this.nativeScrollParents.every((view) => view.contentSize.height + view.adjustedContentInset.top + view.adjustedContentInset.bottom <= view.bounds.height)
+		if (rootFallbackTranslateY > 0 && this.nativeScrollParents.length > 0 && !contentFits) {
 			// When the page UIScrollView cannot satisfy a large cursor-spacing, only
 			// translate enough to keep the focused field visible above the keyboard.
 			const minimalRootPlan = createAdjustPositionPlan(
