@@ -11,6 +11,7 @@ export declare function querySelectorInComponent(instance: VaporComponentInstanc
 export declare function querySelectorAllInComponent(instance: VaporComponentInstance, selector: string): Element[];
 export declare function setHover(el: HTMLElement, hoverClass: unknown, stopPropagation?: unknown, startTime?: unknown, stayTime?: unknown, baseClass?: string): void;
 export declare function setViewDynamicProps(el: HTMLElement, args: any[], staticKeys?: string[], isSVG?: boolean): void;
+export declare function setTextDynamicProps(el: HTMLElement, args: any[], staticKeys?: string[], isSVG?: boolean): void;
 export declare function initUniDataset(el: HTMLElement, data: Readonly<Record<string, string>>): void;
 type ElementRoot = Element & {
   vm?: Record<string, any> | null;
