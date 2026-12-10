@@ -30877,6 +30877,9 @@ const _style_0$4 = `
 }
 .uni-choose-location-map-reset-icon {
     font-size: 26px;
+
+
+
     text-align: center;
     line-height: 40px;
 }
@@ -30902,7 +30905,12 @@ const _style_0$4 = `
     right: 5px;
 }
 .uni-choose-location-nav-confirm-text {
+
     background-color: #007aff;
+
+
+
+
     border-radius: 5px;
 }
 .uni-choose-location-nav-btn.uni-choose-location-nav-confirm-btn.active:active {
@@ -30965,7 +30973,12 @@ const _style_0$4 = `
 }
 .uni-choose-location-poi-search-cancel {
     margin-left: 5px;
+
     color: #007aff;
+
+
+
+
     font-size: 15px;
     text-align: center;
 }
@@ -31016,7 +31029,12 @@ const _style_0$4 = `
     width: 26px;
     height: 26px;
     margin-top: -13px;
+
     color: #007aff;
+
+
+
+
     font-size: 24px;
 }
 .uni-choose-location-poi-item-after {
@@ -31104,6 +31122,7 @@ const _style_0$4 = `
     border-bottom: 1px solid #1e1e1e;
 }
 .uni-choose-location-dark.uni-choose-location-map-reset-icon {
+
     color: #d1d1d1;
 }
 .uni-choose-location-dark.uni-choose-location-poi-search-error-text {

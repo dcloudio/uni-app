@@ -908,6 +908,9 @@
 
   .uni-choose-location-map-reset-icon {
     font-size: 26px;
+    /* #ifdef VUE3-VAPOR */
+    color: var(--uni-text, #000000);
+    /* #endif */
     text-align: center;
     line-height: 40px;
   }
@@ -937,7 +940,12 @@
   }
 
   .uni-choose-location-nav-confirm-text {
+    /* #ifndef VUE3-VAPOR */
     background-color: #007aff;
+    /* #endif */
+    /* #ifdef VUE3-VAPOR */
+    background-color: var(--uni-primary-color, #007aff);
+    /* #endif */
     border-radius: 5px;
   }
 
@@ -1012,7 +1020,12 @@
 
   .uni-choose-location-poi-search-cancel {
     margin-left: 5px;
+    /* #ifndef VUE3-VAPOR */
     color: #007aff;
+    /* #endif */
+    /* #ifdef VUE3-VAPOR */
+    color: var(--uni-primary-color, #007aff);
+    /* #endif */
     font-size: 15px;
     text-align: center;
   }
@@ -1072,7 +1085,12 @@
     width: 26px;
     height: 26px;
     margin-top: -13px;
+    /* #ifndef VUE3-VAPOR */
     color: #007aff;
+    /* #endif */
+    /* #ifdef VUE3-VAPOR */
+    color: var(--uni-primary-color, #007aff);
+    /* #endif */
     font-size: 24px;
   }
 
@@ -1179,7 +1197,12 @@
   }
 
   .uni-choose-location-dark.uni-choose-location-map-reset-icon {
+    /* #ifndef VUE3-VAPOR */
     color: #d1d1d1;
+    /* #endif */
+    /* #ifdef VUE3-VAPOR */
+    color: var(--uni-text, #d1d1d1);
+    /* #endif */
   }
 
   .uni-choose-location-dark.uni-choose-location-poi-search-error-text {

@@ -2766,7 +2766,7 @@ const vaporProps$1 = /* @__PURE__ */ extend({}, props$9, {
 const __syscom_0$2 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Input",
   props: vaporProps$1,
-  externalClasses: ["placeholder-class"],
+  externalClasses: ["class", "placeholder-class"],
   inheritAttrs: false,
   // 原生 change 由 useField 拦截，避免在原生根节点上额外调用组件监听器。
   emits: ["change", ...emits$2],
@@ -3159,7 +3159,7 @@ const __syscom_0$1 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Textarea",
   props: vaporProps,
   emits: emits$1,
-  externalClasses: ["placeholder-class"],
+  externalClasses: ["class", "placeholder-class"],
   inheritAttrs: false,
   rootElement: {
     name: "uni-textarea",
@@ -31965,6 +31965,9 @@ const _style_0$6 = `
 }
 .uni-choose-location-map-reset-icon {
     font-size: 26px;
+
+    color: var(--uni-text, #000000);
+
     text-align: center;
     line-height: 40px;
 }
@@ -31990,7 +31993,12 @@ const _style_0$6 = `
     right: 5px;
 }
 .uni-choose-location-nav-confirm-text {
-    background-color: #007aff;
+
+
+
+
+    background-color: var(--uni-primary-color, #007aff);
+
     border-radius: 5px;
 }
 .uni-choose-location-nav-btn.uni-choose-location-nav-confirm-btn.disable {
@@ -32050,7 +32058,12 @@ const _style_0$6 = `
 }
 .uni-choose-location-poi-search-cancel {
     margin-left: 5px;
-    color: #007aff;
+
+
+
+
+    color: var(--uni-primary-color, #007aff);
+
     font-size: 15px;
     text-align: center;
 }
@@ -32101,7 +32114,12 @@ const _style_0$6 = `
     width: 26px;
     height: 26px;
     margin-top: -13px;
-    color: #007aff;
+
+
+
+
+    color: var(--uni-primary-color, #007aff);
+
     font-size: 24px;
 }
 .uni-choose-location-poi-item-after {
@@ -32189,7 +32207,11 @@ const _style_0$6 = `
     border-bottom: 1px solid #1e1e1e;
 }
 .uni-choose-location-dark.uni-choose-location-map-reset-icon {
-    color: #d1d1d1;
+
+
+
+
+    color: var(--uni-text, #d1d1d1);
 }
 .uni-choose-location-dark.uni-choose-location-poi-search-error-text {
     color: #d1d1d1;

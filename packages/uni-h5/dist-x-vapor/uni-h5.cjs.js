@@ -1746,7 +1746,7 @@ const vaporProps$1 = /* @__PURE__ */ shared.extend({}, props$8, {
 const Input = /* @__PURE__ */ defineBuiltInComponent({
   name: "Input",
   props: vaporProps$1,
-  externalClasses: ["placeholder-class"],
+  externalClasses: ["class", "placeholder-class"],
   inheritAttrs: false,
   // 原生 change 由 useField 拦截，避免在原生根节点上额外调用组件监听器。
   emits: ["change", ...emits$2],
@@ -2104,7 +2104,7 @@ const indexVapor$9 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Textarea",
   props: vaporProps,
   emits: emits$1,
-  externalClasses: ["placeholder-class"],
+  externalClasses: ["class", "placeholder-class"],
   inheritAttrs: false,
   rootElement: {
     name: "uni-textarea",
