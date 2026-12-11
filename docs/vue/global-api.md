@@ -112,6 +112,8 @@ export default {
 
 ### app.config.globalProperties
 
+> 蒸汽模式不支持 `app.config.globalProperties`。共享数据和方法可通过模块导入、组合式函数或 `provide()` / `inject()` 使用。[详见蒸汽模式兼容性注意事项](./README.md#vapor-compatibility)。
+
 请注意，`globalProperties` 是一个保留关键字，因此在项目中请勿声明名为 `globalProperties` 的变量。
 
 在向 `globalProperties` 注册方法时，请使用直接函数表达式方式进行赋值。不支持先声明函数，再将其注册到 `globalProperties` 上的方式。同时，注册的函数一旦被赋值，不允许进行修改。
