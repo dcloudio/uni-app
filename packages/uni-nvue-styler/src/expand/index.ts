@@ -25,7 +25,7 @@ import { createTransformFlex } from './flex'
 import { createTransformAnimation } from './animation'
 import { transformGap } from './gap'
 
-function getDeclTransforms(
+export function getDeclTransforms(
   options: NormalizeOptions,
   dom2: boolean
 ): Record<string, TransformDecl> {
