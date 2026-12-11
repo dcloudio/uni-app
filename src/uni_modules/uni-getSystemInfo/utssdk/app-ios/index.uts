@@ -140,12 +140,16 @@ function getIOSOcclusion(window: Map<string, any>): IOSOcclusion | null {
 	const width = rect.get("alignedWidth")
 	const alignedWidth: number | null = width == null || UTSiOS.instanceof(width, NSNull.self)
 		? null : width as number
+	const height = rect.get("alignedHeight")
+	const alignedHeight: number | null = height == null || UTSiOS.instanceof(height, NSNull.self)
+		? null : height as number
 	const result: IOSOcclusion = {
 		left: getWindowInfoNumber(rect, "left"),
 		top: getWindowInfoNumber(rect, "top"),
 		right: getWindowInfoNumber(rect, "right"),
 		bottom: getWindowInfoNumber(rect, "bottom"),
-		alignedWidth: alignedWidth
+		alignedWidth: alignedWidth,
+		alignedHeight: alignedHeight
 	}
 	return result
 }

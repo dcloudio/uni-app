@@ -2068,7 +2068,7 @@ export type UploadFileOptions = {
      */
     name?: string | null,
     /**
-     * 需要上传的文件列表。
+     * 需要上传的文件列表。此字段优先级高于 filePath。
      * @defaultValue null
      * @uniPlatform
       {

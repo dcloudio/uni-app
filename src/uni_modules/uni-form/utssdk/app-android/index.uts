@@ -1450,17 +1450,15 @@ class UniAndroidAdjustPositionHelper {
 /**
  * 输入类型映射
  */
-const TEXT_INPUT_TYPE_NO_SUGGESTIONS: Int = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
-
 const INPUT_TYPES: Map<string, Int> = new Map([
-	['text', TEXT_INPUT_TYPE_NO_SUGGESTIONS | InputType.TYPE_TEXT_VARIATION_NORMAL],
+	['text', InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_NORMAL],
 	['number', InputType.TYPE_CLASS_NUMBER],
 	['digit', InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL],
 	['tel', InputType.TYPE_CLASS_PHONE],
-	['email', TEXT_INPUT_TYPE_NO_SUGGESTIONS | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS],
-	['url', TEXT_INPUT_TYPE_NO_SUGGESTIONS | InputType.TYPE_TEXT_VARIATION_URI],
-	['password', TEXT_INPUT_TYPE_NO_SUGGESTIONS | InputType.TYPE_TEXT_VARIATION_PASSWORD],
-	['safe-password', TEXT_INPUT_TYPE_NO_SUGGESTIONS | InputType.TYPE_TEXT_VARIATION_PASSWORD],
+	['email', InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS],
+	['url', InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI],
+	['password', InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD],
+	['safe-password', InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD],
 ])
 
 /**
@@ -2307,28 +2305,10 @@ export class NativeInputView implements UniAndroidKeyboardClient {
 		if (Build.VERSION.SDK_INT >= 21) {
 			this.editText!.setShowSoftInputOnFocus(value != 'none')
 		}
-		if (value == 'none') {
-			this.editText!.setInputType(TEXT_INPUT_TYPE_NO_SUGGESTIONS)
-			this.syncInputSingleLineState()
-			this.applyCursorColorIfNeeded()
-			return
-		}
-		
-		// 如果是密码类型，使用密码输入类型
-		if (this.isPassword) {
-			this.editText!.setInputType(TEXT_INPUT_TYPE_NO_SUGGESTIONS | InputType.TYPE_TEXT_VARIATION_PASSWORD)
-			this.syncInputSingleLineState()
-			this.applyCursorColorIfNeeded()
-			return
-		}
-		
-		const inputType = INPUT_TYPES.get(value)
-		if (inputType != null) {
-			this.editText!.setInputType(inputType)
-		} else {
-			// 默认使用文本类型
-			this.editText!.setInputType(TEXT_INPUT_TYPE_NO_SUGGESTIONS)
-		}
+		const inputType = this.isPasswordInputMode()
+			? InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD
+			: (INPUT_TYPES.get(value) ?? InputType.TYPE_CLASS_TEXT)
+		this.editText!.setInputType(inputType)
 		this.syncInputSingleLineState()
 		this.applyCursorColorIfNeeded()
 	}
@@ -2340,14 +2320,7 @@ export class NativeInputView implements UniAndroidKeyboardClient {
 		if (this.editText == null) return
 		
 		this.isPassword = toBoolean(value)
-		if (this.isPassword) {
-			this.editText!.setInputType(TEXT_INPUT_TYPE_NO_SUGGESTIONS | InputType.TYPE_TEXT_VARIATION_PASSWORD)
-			this.syncInputSingleLineState()
-			this.applyCursorColorIfNeeded()
-		} else {
-			// 恢复之前的类型
-			this.updateType(this.currentType)
-		}
+		this.updateType(this.currentType)
 	}
 
 	/**
@@ -3235,9 +3208,9 @@ export class NativeTextareaView implements UniAndroidKeyboardClient {
 		this.editText!.setMinLines(1)
 		this.editText!.setMaxLines(100)
 		this.editText!.setHorizontallyScrolling(false)
-		this.editText!.setInputType(TEXT_INPUT_TYPE_NO_SUGGESTIONS | InputType.TYPE_TEXT_FLAG_MULTI_LINE)
+		this.editText!.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE)
 		this.editText!.setImeOptions(EditorInfo.IME_ACTION_UNSPECIFIED)
-		this.editText!.setRawInputType(TEXT_INPUT_TYPE_NO_SUGGESTIONS)
+		this.editText!.setRawInputType(InputType.TYPE_CLASS_TEXT)
 		this.editText!.setVerticalScrollBarEnabled(true)
 		this.editText!.setOverScrollMode(View.OVER_SCROLL_IF_CONTENT_SCROLLS)
 		this.editText!.setScrollContainer(true)

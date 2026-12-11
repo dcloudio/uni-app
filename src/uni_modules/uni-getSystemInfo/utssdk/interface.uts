@@ -995,7 +995,9 @@ export type IOSOcclusion = {
   right: number,
   bottom: number,
   /** 供侧栏按钮居中的容器宽度，单位为逻辑 px。容器贴齐保留区靠正文的一边。系统栏横排或无可用对齐宽度时为 null。 */
-  alignedWidth: number | null
+  alignedWidth: number | null,
+  /** 供导航栏标题垂直居中的容器高度，单位为逻辑 px。容器贴齐导航栏下沿。没有可用对齐高度时为 null。 */
+  alignedHeight: number | null
 }
 
 /** 窗口区域矩形，坐标和尺寸单位为逻辑 px。 */

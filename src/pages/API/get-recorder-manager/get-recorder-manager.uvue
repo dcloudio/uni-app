@@ -354,10 +354,10 @@
       disablePauseBtn.value = false
       disableResumeBtn.value = false
       disableStartBtn.value = false
-      music.value!.src = res.tempFilePath
       clearInterval(recordTimeInterval.value)
       hasRecord.value = true;
       data.recording = false;
+      music.value!.src = res.tempFilePath
     });
     recorderManager.value!.onError((res) => {
       console.log('recorder onError', JSON.stringify(res));

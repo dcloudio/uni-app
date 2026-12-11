@@ -1018,7 +1018,7 @@ function setupIntersectionObserver() {
 
 	// 第一个参数传入组件实例，将查询范围限定在当前组件内
 	intersectionObserver = uni.createIntersectionObserver(swiperInstance.proxy!, { thresholds: [0] } as CreateIntersectionObserverOptions)
-	intersectionObserver!.relativeToViewport().observe('.uni-swiper-container', (res : ObserveResult) => {
+	intersectionObserver!.relativeToViewport().observe('.uni-swiper-wrapper', (res : ObserveResult) => {
 		const visible = res.intersectionRatio > 0
 		if (visible == swiperVisible) return
 		swiperVisible = visible

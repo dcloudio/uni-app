@@ -12,7 +12,8 @@
 	transform: rotate(-90deg);
 	font-weight: bold;
 	font-size: 18px;
-	color: var(--uni-text)
+	color: var(--uni-text);
+	margin-left: auto;
 }
 
 .uni-field-default {

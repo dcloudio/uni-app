@@ -92,6 +92,10 @@ uni.getLocation({
 
 3. 制作自定义基座运行后生效。
 
+## 注意事项
+
+- Android平台 uni-location-amap与uni-amap同时打包时会存在冲突，云打包时可以临时将uni-location-amap/utssdk/app-android/config.json中的`com.amap.api:location:11.3.101`替换为`com.amap.api:3dmap-location-search:11.2.100_loc11.2.100_sea9.8.1`；原生SDK删除build.gradle中的`com.amap.api:location:11.3.101`依赖即可。
+
 
 ## uts 语言介绍  
 uts，全称 uni type script，是一门跨平台的、高性能的、强类型的现代编程语言。

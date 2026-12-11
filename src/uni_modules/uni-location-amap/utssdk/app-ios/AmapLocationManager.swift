@@ -19,8 +19,6 @@ public final class AmapLocationManager: NSObject, CLLocationManagerDelegate {
     
     private final class SingleRequest {
         var manager: AMapLocationManager?
-        var timer: DispatchSourceTimer?
-        var deadline: DispatchTime?
         var success: SuccessCallback?
         var failure: FailureCallback?
         
@@ -29,15 +27,15 @@ public final class AmapLocationManager: NSObject, CLLocationManagerDelegate {
             self.failure = failure
         }
     }
-
+    
     private final class AMapDelegateProxy: NSObject, AMapLocationManagerDelegate {
         private weak var owner: AmapLocationManager?
-
+        
         init(owner: AmapLocationManager) {
             self.owner = owner
             super.init()
         }
-
+        
         func amapLocationManager(
             _ manager: AMapLocationManager!,
             didUpdate location: CLLocation!,
@@ -45,7 +43,7 @@ public final class AmapLocationManager: NSObject, CLLocationManagerDelegate {
         ) {
             owner?.handleLocationUpdate(manager: manager, location: location, reGeocode: reGeocode)
         }
-
+        
         func amapLocationManager(_ manager: AMapLocationManager!, didFailWithError error: Error!) {
             owner?.handleLocationFailure(manager: manager, error: error)
         }
@@ -103,7 +101,7 @@ public final class AmapLocationManager: NSObject, CLLocationManagerDelegate {
             if let error = initializeSDK() {
                 failure(NSNumber(value: error.0), error.1); return
             }
-            let seconds = highAccuracy ? timeout.doubleValue : 10
+            let seconds = highAccuracy ? timeout.doubleValue : (altitude ? 10 : 3)
             let requiresFullAccuracy = highAccuracy || altitude
             guard seconds.isFinite, seconds > 0, seconds < Double(Int.max / 2) else {
                 failure(NSNumber(value: 1505602), "单次定位 timeout 必须是有效的正数秒数"); return
@@ -116,28 +114,38 @@ public final class AmapLocationManager: NSObject, CLLocationManagerDelegate {
                     self.finishSingle(id: id, result: nil, error: error); return
                 }
                 
-                let deadline = DispatchTime.now() + seconds
-                request.deadline = deadline
                 let manager = AMapLocationManager()
                 request.manager = manager
                 self.configure(manager: manager, highAccuracy: requiresFullAccuracy,
-                               geocode: geocode, timeout: seconds)
-                let timer = DispatchSource.makeTimerSource(queue: .main)
-                request.timer = timer
-                timer.schedule(deadline: deadline, leeway: .nanoseconds(0))
-                timer.setEventHandler { [weak self] in
-                    self?.finishSingle(id: id, result: nil, error: (1505600, "单次定位超过总 deadline（\(seconds) 秒）"))
+                               geocode: geocode, locationTimeout: seconds,
+                               reGeocodeTimeout: requiresFullAccuracy ? 10 : 3)
+                if highAccuracy {
+                    manager.desiredAccuracy = 25.0
                 }
-                timer.resume()
                 let accepted = manager.requestLocation(withReGeocode: geocode) { [weak self] location, reGeocode, error in
                     Self.onMain { [weak self] in
                         guard let self = self, self.singles[id] != nil else { return }
-                        if let error = error {
-                            self.finishSingle(id: id, result: nil, error: Self.mapError(error))
-                        } else if let location = location {
+                        let mappedError = error.map(Self.mapError)
+                        if let location = location, Self.isValidLocation(location) {
+                            let canDegrade = mappedError == nil || mappedError?.0 == 1505600 ||
+                            (!geocode && mappedError?.0 == 1505603)
+                            if !canDegrade {
+                                self.finishSingle(id: id, result: nil, error: mappedError)
+                                return
+                            }
+                            if geocode {
+                                let address = (reGeocode?.formattedAddress ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+                                if address.isEmpty {
+                                    self.finishSingle(id: id, result: nil,
+                                                      error: (1505603, mappedError?.1 ?? "逆编码未返回有效地址"))
+                                    return
+                                }
+                            }
                             let result = self.makeResult(location: location, reGeocode: geocode ? reGeocode : nil,
                                                          includeAltitude: altitude)
                             self.finishSingle(id: id, result: result, error: nil)
+                        } else if let mappedError = mappedError {
+                            self.finishSingle(id: id, result: nil, error: mappedError)
                         } else {
                             self.finishSingle(id: id, result: nil, error: (1505602, "定位失败：SDK 未返回位置"))
                         }
@@ -152,22 +160,14 @@ public final class AmapLocationManager: NSObject, CLLocationManagerDelegate {
     
     private func finishSingle(id: UUID, result: LocationResult?, error: DriverError?) {
         guard let request = singles.removeValue(forKey: id) else { return }
-        var terminalError = error
-        if let deadline = request.deadline, DispatchTime.now() >= deadline {
-            let detail = error.map { "; \($0.1)" } ?? ""
-            terminalError = (1505600, "单次定位超过总 deadline\(detail)")
-        }
         let success = request.success
         let failure = request.failure
         request.success = nil
         request.failure = nil
-        request.timer?.setEventHandler {}
-        request.timer?.cancel()
-        request.timer = nil
         request.manager?.delegate = nil
         request.manager?.stopUpdatingLocation()
         request.manager = nil
-        if let error = terminalError { failure?(NSNumber(value: error.0), error.1) }
+        if let error = error { failure?(NSNumber(value: error.0), error.1) }
         else if let result = result { success?(result) }
     }
     
@@ -212,7 +212,8 @@ public final class AmapLocationManager: NSObject, CLLocationManagerDelegate {
                     startFailure(NSNumber(value: 1505602), "授权完成时应用已在后台，请回到前台重新启动"); return
                 }
                 let manager = AMapLocationManager()
-                self.configure(manager: manager, highAccuracy: highAccuracy || altitude, geocode: geocode, timeout: 10)
+                self.configure(manager: manager, highAccuracy: highAccuracy || altitude, geocode: geocode,
+                               locationTimeout: 10, reGeocodeTimeout: 10)
                 manager.allowsBackgroundLocationUpdates = background
                 manager.pausesLocationUpdatesAutomatically = !background
                 self.updateManager = manager
@@ -356,10 +357,16 @@ public final class AmapLocationManager: NSObject, CLLocationManagerDelegate {
         }
     }
     
-    private func configure(manager: AMapLocationManager, highAccuracy: Bool, geocode: Bool, timeout: Double) {
+    private func configure(
+        manager: AMapLocationManager,
+        highAccuracy: Bool,
+        geocode: Bool,
+        locationTimeout: Double,
+        reGeocodeTimeout: Double
+    ) {
         manager.desiredAccuracy = highAccuracy ? kCLLocationAccuracyBest : kCLLocationAccuracyHundredMeters
-        manager.locationTimeout = max(2, Int(ceil(timeout)))
-        manager.reGeocodeTimeout = max(2, Int(ceil(timeout)))
+        manager.locationTimeout = max(2, Int(ceil(locationTimeout)))
+        manager.reGeocodeTimeout = max(2, Int(ceil(reGeocodeTimeout)))
         manager.locatingWithReGeocode = geocode
         if #available(iOS 14.0, *) {
             manager.locationAccuracyMode = .reduceAccuracy
@@ -397,6 +404,13 @@ public final class AmapLocationManager: NSObject, CLLocationManagerDelegate {
         return "domain=\(error.domain), code=\(error.code), message=\(error.localizedDescription)"
     }
     
+    private static func isValidLocation(_ location: CLLocation) -> Bool {
+        let coordinate = location.coordinate
+        return CLLocationCoordinate2DIsValid(coordinate) &&
+        coordinate.latitude.isFinite && coordinate.longitude.isFinite &&
+        location.horizontalAccuracy.isFinite && location.horizontalAccuracy >= 0
+    }
+    
     private static func mapError(_ error: Error) -> DriverError {
         let nsError = error as NSError
         let message = errorMessage(error)
@@ -429,9 +443,6 @@ public final class AmapLocationManager: NSObject, CLLocationManagerDelegate {
             for request in requests {
                 request.success = nil
                 request.failure = nil
-                request.timer?.setEventHandler {}
-                request.timer?.cancel()
-                request.timer = nil
                 request.manager?.delegate = nil
                 request.manager?.stopUpdatingLocation()
                 request.manager = nil

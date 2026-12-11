@@ -51,7 +51,9 @@ describe('uni-movable', () => {
 
   async function touchGesture(id, start, end) {
     const element = await page.$('#' + id)
-    const touches = points => points.map(([clientX, clientY], index) => ({ identifier: index + 1, clientX, clientY }))
+    const touches = points => points.map(([x, y], index) => ({
+      identifier: index + 1, clientX: x, clientY: y, pageX: x, pageY: y
+    }))
     const startTouches = touches(start)
     const endTouches = touches(end)
     await element.touchstart({ touches: startTouches, changedTouches: startTouches })
@@ -223,8 +225,10 @@ describe('uni-movable', () => {
       const x = area.left + 20
       const y = area.top + 20
       await touchGesture('multi-area', [[x, y], [x + 40, y]], [[x, y], [x + 80, y]])
-      expect((await position('multi-first')).width).toBeCloseTo(128, 0)
-      expect((await position('multi-second')).width).toBeCloseTo(128, 0)
+      for (const id of ['multi-first', 'multi-second']) {
+        await page.waitFor(async () => Math.abs((await position(id)).width - 128) < 0.5)
+        expect((await position(id)).width).toBeCloseTo(128, 0)
+      }
     })
   }
 })

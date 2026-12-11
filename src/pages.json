@@ -707,7 +707,6 @@
 			}
 		},
 		// #endif
-		// #ifdef WEB || MP
 		{
 			"path": "pages/component/movable-view/movable-view",
 			"group": "0,1,6,1",
@@ -718,7 +717,6 @@
 				// #endif
 			}
 		},
-		// #endif
 		{
 			"path": "pages/component/label/label",
 			"group": "0,3,5",

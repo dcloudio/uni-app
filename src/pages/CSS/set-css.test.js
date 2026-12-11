@@ -742,29 +742,39 @@ describe('set css', () => {
           backgroundColorActualFlat: "rgba(0, 0, 255, 0.53)",
           backgroundColorActualTextFlat: "rgba(0, 0, 255, 0.53)",
           backgroundColorActualImageFlat: "rgba(0, 0, 255, 0.53)"
+        },
+        web: {
+          expectedValue: {
+            backgroundColorActual: "rgba(0, 0, 255, 0.533)",
+            backgroundColorActualText: "rgba(0, 0, 255, 0.533)",
+            backgroundColorActualImage: "rgba(0, 0, 255, 0.533)",
+            backgroundColorActualFlat: "rgba(0, 0, 255, 0.533)",
+            backgroundColorActualTextFlat: "rgba(0, 0, 255, 0.533)",
+            backgroundColorActualImageFlat: "rgba(0, 0, 255, 0.533)"
+          }
         }
       },
       expectdom1: {
         base: {
           expectedValue: {
-              backgroundColor: "#00f8",
-              backgroundColorActual: "#00f8",
-              backgroundColorActualText: "#00f8",
-              backgroundColorActualImage: "#00f8",
-              backgroundColorActualFlat: "#00f8",
-              backgroundColorActualTextFlat: "#00f8",
-              backgroundColorActualImageFlat: "#00f8"
+            backgroundColor: "#00f8",
+            backgroundColorActual: "#00f8",
+            backgroundColorActualText: "#00f8",
+            backgroundColorActualImage: "#00f8",
+            backgroundColorActualFlat: "#00f8",
+            backgroundColorActualTextFlat: "#00f8",
+            backgroundColorActualImageFlat: "#00f8"
           }
         },
         web: {
           expectedValue: {
-              backgroundColor: "#00f8",
-              backgroundColorActual: "rgba(0, 0, 255, 0.533)",
-              backgroundColorActualText: "rgba(0, 0, 255, 0.533)",
-              backgroundColorActualImage: "rgba(0, 0, 255, 0.533)",
-              backgroundColorActualFlat: "rgba(0, 0, 255, 0.533)",
-              backgroundColorActualTextFlat: "rgba(0, 0, 255, 0.533)",
-              backgroundColorActualImageFlat: "rgba(0, 0, 255, 0.533)"
+            backgroundColor: "#00f8",
+            backgroundColorActual: "rgba(0, 0, 255, 0.533)",
+            backgroundColorActualText: "rgba(0, 0, 255, 0.533)",
+            backgroundColorActualImage: "rgba(0, 0, 255, 0.533)",
+            backgroundColorActualFlat: "rgba(0, 0, 255, 0.533)",
+            backgroundColorActualTextFlat: "rgba(0, 0, 255, 0.533)",
+            backgroundColorActualImageFlat: "rgba(0, 0, 255, 0.533)"
           }
         }
       }
@@ -1380,9 +1390,14 @@ describe('set css', () => {
     }
     if (isVapor) {
       const dom2Config = testCase.expectdom2 ?? {}
+      // Web dom2 defaults to shared expectations; override only actual platform differences.
+      const webConfig = isWeb ? dom2Config.web : undefined
       return {
-        skipAssert: dom2Config.skipAssert ?? false,
-        expectedValue: dom2Config.expectedValue ?? {}
+        skipAssert: webConfig?.skipAssert ?? dom2Config.skipAssert ?? false,
+        expectedValue: {
+          ...(dom2Config.expectedValue ?? {}),
+          ...(webConfig?.expectedValue ?? {})
+        }
       }
     }
     return getDom1Config(testCase)
@@ -1427,7 +1442,15 @@ describe('set css', () => {
       ...override,
       expectdom2: {
         ...(testCase.expectdom2 ?? {}),
-        ...(override.expectdom2 ?? {})
+        ...(override.expectdom2 ?? {}),
+        web: {
+          ...(testCase.expectdom2?.web ?? {}),
+          ...(override.expectdom2?.web ?? {}),
+          expectedValue: {
+            ...(testCase.expectdom2?.web?.expectedValue ?? {}),
+            ...(override.expectdom2?.web?.expectedValue ?? {})
+          }
+        }
       },
       expectdom1: {
         ...(testCase.expectdom1 ?? {}),
