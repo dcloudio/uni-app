@@ -6,7 +6,7 @@ The animation-composition CSS property specifies the composite operation to use 
 
 
 ### uni-app x 兼容性 <Help />
-运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x
+Web: 4.0; Android: x; iOS: x; HarmonyOS: x
 
 
 ### App平台拍平（flatten）兼容性 <Help /> @flatten_compatibility

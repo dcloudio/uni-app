@@ -35,7 +35,7 @@ display: [ <display-outside> || <display-inside> ] | <display-listitem> | <displ
 | flex | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 该元素根据弹性盒模型布局。 |
 | none | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 使元素不再显示，其对布局不会有影响（页面渲染得好像此元素并不存在），所有的子元素也不会再显示。如需元素占据空间，但不渲染任何东西，应该使用 visibility 属性。 |
 | grid | 运行环境: Vapor; Web: 4.0; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 网格布局擅长于将一个页面划分为几个主要区域，以及定义这些区域的大小、位置、层次等关系 |
-| inline-grid | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 元素的行为类似于内联元素并且它的内容根据网格盒模型布局。<br/>        它等同于 inline grid。 |
+| inline-grid | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 元素的行为类似于内联元素并且它的内容根据网格盒模型布局。<br/>        它等同于 inline grid。 |
 
 
 **注意**

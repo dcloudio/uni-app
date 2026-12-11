@@ -34,9 +34,9 @@ width: <viewport-length>{1,2};
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
 | auto | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 浏览器将会为指定的元素计算并选择一个宽度。 |
-| fit-content | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 取以下两种值中的较大值：<br/>    <br/>      固有的最小宽度<br/>      固有首选宽度（max-content）和可用宽度（available）两者中的较小值<br/>    <br/>    可表示为：min(max-content, max(min-content, \<length-percentage>)) |
-| max-content | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 元素内容固有的（intrinsic）合适宽度。 |
-| min-content | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 元素内容固有的最小宽度。 |
+| fit-content | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 取以下两种值中的较大值：<br/>    <br/>      固有的最小宽度<br/>      固有首选宽度（max-content）和可用宽度（available）两者中的较小值<br/>    <br/>    可表示为：min(max-content, max(min-content, \<length-percentage>)) |
+| max-content | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 元素内容固有的（intrinsic）合适宽度。 |
+| min-content | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 元素内容固有的最小宽度。 |
 
 
 **注意**

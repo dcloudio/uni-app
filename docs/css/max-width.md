@@ -26,17 +26,18 @@ max-width: <viewport-length>;
 
 ### 值限制
 - length
+- percentage
 
 
 
 ### max-width 的属性值
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
-| fit-content | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 与 max-content 等价。 |
-| max-content | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 元素的最大宽度可以扩展到内容的最大宽度。 |
-| min-content | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 元素的最大宽度限制在内容的最小宽度之内。 |
-| auto | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 浏览器将通过计算为指定元素选择一个 max-width 值。 |
-| none | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 元素未设置最大值 |
+| fit-content | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 与 max-content 等价。 |
+| max-content | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 元素的最大宽度可以扩展到内容的最大宽度。 |
+| min-content | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 元素的最大宽度限制在内容的最小宽度之内。 |
+| auto | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 浏览器将通过计算为指定元素选择一个 max-width 值。 |
+| none | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 元素未设置最大值 |
 
 
 ### 默认值 @default-value 

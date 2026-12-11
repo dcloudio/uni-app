@@ -34,7 +34,7 @@ text-decoration-line: none | [ underline || overline || line-through || blink ] 
 | :- | :- | :- |
 | underline | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 在文本的下方有一条修饰线。 |
 | line-through | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 有一条贯穿文本中间的修饰线。 |
-| overline | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 在文本的上方有一条修饰线。 |
+| overline | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 在文本的上方有一条修饰线。 |
 | none | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 表示没有文本修饰效果。 |
 
 
