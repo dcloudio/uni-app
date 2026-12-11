@@ -26,17 +26,18 @@ min-height: <viewport-length>;
 
 ### 值限制
 - length
+- percentage
 
 
 
 ### min-height 的属性值
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
-| fit-content | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 元素的高度将自动调整为适应内容的大小，但不会小于内容的最小高度 `min-content` 值。 |
-| max-content | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 元素的最小高度不会小于内容的最大高度。 |
-| min-content | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 元素的最小高度不会小于内容的最小高度。 |
-| auto | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 浏览器将通过计算为指定元素选择一个 min-height 值。 |
-| none | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 不限制盒容器的尺寸。 |
+| fit-content | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 元素的高度将自动调整为适应内容的大小，但不会小于内容的最小高度 `min-content` 值。 |
+| max-content | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 元素的最小高度不会小于内容的最大高度。 |
+| min-content | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 元素的最小高度不会小于内容的最小高度。 |
+| auto | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 浏览器将通过计算为指定元素选择一个 min-height 值。 |
+| none | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 不限制盒容器的尺寸。 |
 
 
 ### 默认值 @default-value 

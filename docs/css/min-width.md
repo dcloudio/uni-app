@@ -26,17 +26,18 @@ min-width: <viewport-length>;
 
 ### 值限制
 - length
+- percentage
 
 
 
 ### min-width 的属性值
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
-| fit-content | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 等同于 min(max-content, max(min-content, fill-available). |
-| max-content | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 固有首选宽度。 |
-| min-content | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 固有最小宽度 |
-| auto | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 用于弹性元素的默认最小宽度。相比其他布局中以0为默认值，auto能为弹性布局指明更合理的默认表现。 |
-| none | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 元素未设置最小值 |
+| fit-content | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 等同于 min(max-content, max(min-content, fill-available). |
+| max-content | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 固有首选宽度。 |
+| min-content | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 固有最小宽度 |
+| auto | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 用于弹性元素的默认最小宽度。相比其他布局中以0为默认值，auto能为弹性布局指明更合理的默认表现。 |
+| none | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 元素未设置最小值 |
 
 
 ### 默认值 @default-value 

@@ -29,7 +29,7 @@ animation-duration: <time>#;
 ### animation-duration 的属性值
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
-| auto | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | For time-based animations, auto is equivalent to a value of 0s (see below). For CSS scroll-driven animations, auto fills the entire timeline with the animation. |
+| auto | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | For time-based animations, auto is equivalent to a value of 0s (see below). For CSS scroll-driven animations, auto fills the entire timeline with the animation. |
 
 
 ### 默认值 @default-value 

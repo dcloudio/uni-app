@@ -35,9 +35,9 @@ grid-template-columns: none | <track-list> | <auto-track-list> | subgrid <line-n
 | minmax() | 运行环境: Vapor; Web: 4.0; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 设置轨道的最小和最大尺寸，例如 minmax(80px, 1fr)。两端可用长度、百分比、calc()、auto 或 max-content，只有最大值可用 fr。 |
 | fit-content() | 运行环境: Vapor; Web: 4.0; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 按内容确定轨道尺寸，上限为所给的长度、百分比或 calc()，例如 fit-content(40%)。 |
 | repeat() | 运行环境: Vapor; Web: 4.0; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 固定次数重复轨道列表，例如 repeat(2, 80px minmax(0px, 1fr)) |
-| none | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 这个关键字表示不明确的网格。所有的列和其大小都将由grid-auto-columns 属性隐式的指定。 |
-| min-content | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 是一个用来表示以网格项的最大的最小内容来占据网格轨道的关键字。 |
-| subgrid | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | Indicates that the grid will align to its parent grid in that axis. |
+| none | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 这个关键字表示不明确的网格。所有的列和其大小都将由grid-auto-columns 属性隐式的指定。 |
+| min-content | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 是一个用来表示以网格项的最大的最小内容来占据网格轨道的关键字。 |
+| subgrid | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | Indicates that the grid will align to its parent grid in that axis. |
 
 
 ### 默认值 @default-value 

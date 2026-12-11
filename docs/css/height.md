@@ -34,9 +34,9 @@ height: <viewport-length>{1,2};
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
 | auto | Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 由浏览器为元素计算并选择一个高度。 |
-| fit-content | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 将 fill-content 公式中的可用位置替换为特定的参数以进行使用，如：min(max-content, max(min-content, )) |
-| max-content | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 设置为允许的最大高度。 |
-| min-content | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 设置为允许的最小高度。 |
+| fit-content | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 将 fill-content 公式中的可用位置替换为特定的参数以进行使用，如：min(max-content, max(min-content, )) |
+| max-content | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 设置为允许的最大高度。 |
+| min-content | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 设置为允许的最小高度。 |
 
 
 **注意**
