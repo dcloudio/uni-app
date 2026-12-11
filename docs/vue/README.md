@@ -242,6 +242,19 @@ vue3新增的组合式API，是纯编程的，解决了选项式不够灵活的�
 1. 如果新写页面和组件，建议直接使用组合式。
 2. 历史选项式页面和组件，强烈推荐通过[uni-agent](https://doc.dcloud.net.cn/uni-app-x/ai/)来转换选项式代码为组合式，其已经内置了转换相关的skill。如果使用其他AI，可以参考如下的提示词 [见下](#ai)
 
+### 蒸汽模式兼容性注意事项 @vapor-compatibility
+
+- 仅支持组合式 API，不支持选项式 API、`mixins` 或 `app.mixin()`。原有逻辑应改为组合式写法；多个组件共用的逻辑可以抽成组合式函数。
+- 不使用虚拟 DOM，不支持传统的 `render()`、`h()` 和返回 VNode 的 JSX/TSX 写法。页面和组件应使用 `<template>`；依赖 VNode 或 Vue 实例内部结构的组件库需要适配。
+- 不支持 `app.config.globalProperties`。共享数据和方法可通过模块导入、组合式函数或 `provide()` / `inject()` 使用。
+- 不支持 `$watch()`、`$forceUpdate()`。观察数据使用组合式 `watch()`；界面更新应通过响应式状态驱动。
+- 不支持用于缓存虚拟 DOM 子树的 `v-memo` 指令。[详见 v-memo](./built-in.md#v-memo)。
+- 插槽内容应通过 `<slot>` 渲染，不要调用 `slots.default()` 等插槽函数来判断内容是否为空或读取 VNode。Web 调用插槽函数会执行渲染逻辑，可能创建 DOM 和响应式副作用；App 的 `useSlots()` 仅支持判断插槽是否存在。[详见 useSlots()](./composition-api.md#useslots-和-useattrs)。
+- 自定义指令存在平台差异：App 暂不支持；Web 使用函数形式的 Vapor 指令接口，不支持原有包含 `mounted`、`updated` 等钩子的指令对象，指令的绑定值通过 getter 函数读取。
+- 第三方组件和插件仅声明支持 Vue 3，不代表支持蒸汽模式。Web 支持通过 `app.use()` 安装插件，但插件内部依赖的 API 和组件仍需适配。
+
+各平台的组件、CSS 和运行环境差异需另行核对。[Web 蒸汽模式注意事项](../web/README.md#vapor)。
+
 ### 组合式API
 组合式 API，也称 Composition API，或 setup函数。
 
