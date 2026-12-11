@@ -4,6 +4,8 @@ const path = require('path')
 const colors = require('picocolors')
 const semver = require('semver')
 const currentVersion = require('../package.json').version
+const currentCompilerVersion =
+  require('../packages/vite-plugin-uni/package.json')['uni-app'].compilerVersion
 const { prompt } = require('enquirer')
 const execa = require('execa')
 const { targets } = require('./utils')
@@ -21,6 +23,15 @@ const packages = fs
   .filter(
     (p) => !p.endsWith('.ts') && !p.startsWith('.') && !p.includes('playground')
   )
+const compilerVersionPackages = [
+  'vite-plugin-uni',
+  'uts-darwin-arm64',
+  'uts-darwin-x64',
+  'uts-linux-x64-gnu',
+  'uts-linux-x64-musl',
+  'uts-win32-ia32-msvc',
+  'uts-win32-x64-msvc',
+]
 
 const skippedPackages = []
 
@@ -34,6 +45,17 @@ const getPkgRoot = (pkg) => path.resolve(__dirname, '../packages/' + pkg)
 const step = (msg) => console.log(colors.cyan(msg))
 
 async function main() {
+  const { compilerVersion } = await prompt({
+    type: 'input',
+    name: 'compilerVersion',
+    message: 'Input compiler version',
+    initial: currentCompilerVersion,
+  })
+
+  if (!compilerVersion || !compilerVersion.trim()) {
+    throw new Error('invalid compiler version')
+  }
+
   const targetVersion = (
     await prompt({
       type: 'input',
@@ -83,7 +105,7 @@ async function main() {
 
   // update all package versions and inter-dependencies
   step('\nUpdating cross dependencies...')
-  updateVersions(targetVersion)
+  updateVersions(targetVersion, compilerVersion)
   if (!isDryRun) {
     await stageUpdatedPackageVersions()
   }
@@ -152,11 +174,29 @@ async function main() {
   console.log()
 }
 
-function updateVersions(version) {
+function updateVersions(version, compilerVersion) {
   // 1. update root package.json
   updatePackage(path.resolve(__dirname, '..'), version, true)
   // 2. update all packages
   packages.forEach((p) => updatePackage(getPkgRoot(p), version))
+  // 3. 更新编译器和 UTS 平台包使用的编译器版本
+  compilerVersionPackages.forEach((pkg) =>
+    updateCompilerVersion(getPkgRoot(pkg), compilerVersion)
+  )
+}
+
+function updateCompilerVersion(pkgRoot, compilerVersion) {
+  const pkgPath = path.resolve(pkgRoot, 'package.json')
+  if (!fs.existsSync(pkgPath)) {
+    console.log(colors.yellow(`Cannot find package.json in ${pkgRoot}`))
+    return
+  }
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf-8'))
+  pkg['uni-app'] = {
+    ...pkg['uni-app'],
+    compilerVersion,
+  }
+  fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + '\n')
 }
 
 async function stageUpdatedPackageVersions() {
