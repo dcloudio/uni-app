@@ -8,9 +8,40 @@
 
 web版默认有页面滚动；app平台vdom模式时没有页面滚动，但蒸汽模式时已经支持页面滚动了。所以从蒸汽开始，这点平台差异不再存在。
 
-- 与老uni-app x相比，uni-app x 编译到web平台时，有几处不同：
+- 与 uni-app Web 相比，uni-app x 编译到 Web 平台时，有几处不同：
 1. 如果使用uts代码，会走[uts2js](../uts/uts2js.md)逻辑，会注入UTSJSONObject。如果使用ts/js则无法使用UTSJSONObject。
 2. 重置了css，拉齐App布局引擎，比如统一使用flex布局。详见[css重置](../css/README.md#css-reset)
+
+## 蒸汽模式注意事项@vapor
+
+> Web 蒸汽模式新增于 HBuilderX 5.41。
+
+### Vue 与组件库
+
+- 页面、App 和自定义组件中的业务脚本需使用 `<script setup>` 组合式写法，不支持选项式 API 和 mixin。原有 `data`、`methods`、`computed`、`watch` 等选项需改为对应的组合式写法；纯模板组件无需额外添加脚本。
+- 第三方组件和插件需要确认是否兼容 Vapor。仅声明支持 Vue 3，不代表支持 Vapor；依赖 `render()`、`h()`、VNode 或 Vue 实例内部结构的实现需要单独适配。
+- Web 蒸汽模式目前暂不支持服务端渲染（SSR）。
+
+### DOM 与元素查询
+
+- 内置组件的 DOM 结构与非蒸汽模式不同。迁移时需要检查对 `uni-view`、`uni-text` 等旧 DOM 标签名、组件内部节点层级及 Custom Element 原型的依赖。业务元素建议通过 id、class、ref 或框架查询 API 获取，自动化测试和埋点中的 DOM 选择器也需要检查。
+
+### CSS 与布局
+
+- Web 蒸汽模式使用[样式隔离策略 2.0](../css/common/style-isolation.md)。组件内部默认不受全局和页面 class 影响；原有依赖外部 class 修改组件内部样式的代码，需要按该策略调整。
+- 项目样式中的 `view`、`text`、`image` 等标签选择器可以继续使用。依赖非蒸汽模式下 `uni-*` 旧 DOM 标签的选择器需要调整，业务样式建议优先使用 class。
+- `page` 的背景和 CSS 变量仅作用于页面容器，不再额外应用到 `body`。供多个页面或挂载到 `body` 的弹层、Teleport 内容使用的全局 CSS 变量，建议在 `App.uvue` 全局样式的 `:root` 中定义；页面局部变量仍可定义在 `page` 中。
+- 直接调用 UniElement 的 `style.setProperty()` 时，不再自动转换 rpx/upx。例如 `element.style.setProperty('width', '100rpx')`，需改为 `element.style.setProperty('width', uni.rpx2px(100) + 'px')`。样式表和模板 `:style` 中的 rpx/upx 仍会转换。
+- 浏览器版本要求高于非蒸汽模式，详见[运行与发行](#dev-and-build)。
+
+### dataset
+
+- uni 元素的 dataset 使用 [UniDOMStringMap](../api/dom/unielement.md#dataset)，并非浏览器普通元素的 DOMStringMap。Web 蒸汽模式下，`setAttribute('data-xxx', ...)`、`removeAttribute('data-xxx')` 与 dataset 不再联动。原有依赖这种联动的代码，需要改为通过模板绑定或 dataset API 维护数据。
+
+### 组件属性
+
+- Web 蒸汽模式不支持 text 的 `space`、`decode` 属性。原有页面如果依赖这些属性处理空格或实体解码，需要调整。
+- 内置组件的属性、事件和方法以各组件的兼容性说明为准，迁移时需核对实际使用的能力。
 
 ## web运行失败注意事项@faq
 
@@ -20,15 +51,19 @@ web版默认有页面滚动；app平台vdom模式时没有页面滚动，但蒸�
 
 ### 特性支持情况
 
-uni-app x编译到web端时遵循vue规范，目前有部分vue特性暂不支持。
+#### v-once
 
-不支持的特性如下
+Web VDOM 模式下，view、text 等内置组件通过 Vue 组件实现，其子内容通过插槽渲染。对组件使用 `v-once` 时，插槽内容仍可能随响应式数据变化而更新，因此不能依赖它冻结组件的子内容。
 
-- 指令：`v-once`、`v-memo`
+Web 蒸汽模式下，view、text 编译为原生节点，不经过上述组件插槽渲染路径，`v-once` 可以使其模板内容只渲染一次。
+
+#### v-memo
+
+Web 蒸汽模式不支持 `v-memo`，使用时会产生编译告警，该指令被忽略。`v-memo` 用于缓存 VNode、跳过虚拟 DOM 更新，不适用于 Vapor 的更新机制。
 
 ### refs@refs
 
-使用ref获取内置组件实例时会获取到对应的Element，而不是vue组件实例。
+使用 ref 获取内置组件时，得到的是对应的 Element，而不是 Vue 组件实例。从 uni-app Web 迁移时，原有通过 ref 调用组件方法的代码，需要按对应 Element API 调整。
 
 ```vue
 <template>
@@ -181,7 +216,7 @@ uni相关的异步api在web端不传回调时会返回promise（详情参考：[
 - [x] 国际化
 - [x] 地图
 - [x] uni-push2.0
-- [x] 服务端渲染 新增于HBuilderX 4.18
+- [x] [服务端渲染](ssr.md) 新增于HBuilderX 4.18，仅非蒸汽模式支持
 - [ ] [接口Promise化](https://uniapp.dcloud.net.cn/api/#api-promise-%E5%8C%96)
 
 ## 运行与发行@dev-and-build
@@ -273,5 +308,7 @@ export default defineConfig({
 证书文件路径请按项目实际情况调整。完成配置后，重新运行到 web 端即可使开发服务器使用指定证书。
 
 ## 其他注意事项
+
+以下为非蒸汽模式的历史说明，Web 蒸汽模式的 DOM 差异见[蒸汽模式注意事项](#vapor)。
 
 - 4.02之前的版本内置组件的tagName、nodeName与安卓端不同，web端和安卓端相比多了`UNI-`前缀，例如web端为`UNI-VIEW`、`UNI-IMAGE`，安卓端为`VIEW`、`IMAGE`。此问题已在HBuilderX 4.02版本修复，web端移除了UNI-前缀。
