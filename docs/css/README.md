@@ -469,7 +469,7 @@ app平台由于暂不支持伪元素，字体图标需使用unicode直显方式�
 | [overflow](overflow.md) | 运行环境: Vapor; Android: x; iOS: 5.11; HarmonyOS: 5.0 |
 | [pointer-events](pointer-events.md) | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x |
 | [text-decoration](text-decoration.md) | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x |
-| [text-decoration-color](text-decoration-color.md) | 运行环境: Vapor; Android: x; iOS: 5.11; HarmonyOS: 5.0 |
+| [text-decoration-color](text-decoration-color.md) | 运行环境: Vapor; Android: x; iOS: 5.41; HarmonyOS: 5.41 |
 | [text-decoration-style](text-decoration-style.md) | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x |
 | [text-decoration-thickness](text-decoration-thickness.md) | 运行环境: Vapor; Android: x; iOS: x; HarmonyOS: x |
 | [transition](transition.md) | 运行环境: Vapor; Android: 5.21; iOS: 5.11; HarmonyOS: x |

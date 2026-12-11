@@ -13,7 +13,7 @@ text-decoration-color 属性用于设置元素中文本的修饰线颜色。
 
 | Android(Vapor) | iOS(Vapor) | HarmonyOS(Vapor) |
 | :- | :- | :- |
-| x | 5.11 | 5.0 |
+| x | 5.41 | 5.41 |
 
 
 
