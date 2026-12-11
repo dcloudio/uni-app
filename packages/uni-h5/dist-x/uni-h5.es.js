@@ -905,9 +905,19 @@ function useCurrentPageId() {
   }
 }
 function getPageIdByVm(instance2) {
+  var _a, _b;
   const vm = resolveComponentInstance(instance2);
   if (vm.$page) {
-    return getPageProxyId(vm);
+    {
+      const pageId = getPageProxyId(vm);
+      if (pageId === void 0) {
+        const page = (_b = (_a = vm.$) == null ? void 0 : _a.$pageInstance) == null ? void 0 : _b.proxy;
+        if (page) {
+          return getPageProxyId(page);
+        }
+      }
+      return pageId;
+    }
   }
   if (!vm.$) {
     return;
@@ -7563,15 +7573,17 @@ function createDatasetSnapshot$1(el) {
   const dataset = getCustomDataset(el);
   return createUniDOMStringMap(dataset);
 }
-function rectifyIntersectionRatio(entrie) {
+function rectifyIntersectionRatio(entry) {
   const {
     intersectionRatio,
-    boundingClientRect: { height: overAllHeight, width: overAllWidth },
+    boundingClientRect: { height: targetHeight, width: targetWidth },
     intersectionRect: { height: intersectionHeight, width: intersectionWidth }
-  } = entrie;
+  } = entry;
   if (intersectionRatio !== 0)
     return intersectionRatio;
-  return intersectionHeight === overAllHeight ? intersectionWidth / overAllWidth : intersectionHeight / overAllHeight;
+  const targetArea = targetWidth * targetHeight;
+  const intersectionArea = intersectionWidth * intersectionHeight;
+  return targetArea > 0 ? intersectionArea / targetArea : 0;
 }
 function requestComponentObserver($el, options, callback) {
   initIntersectionObserverPolyfill();

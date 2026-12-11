@@ -7484,7 +7484,7 @@ const _sfc_main$p = /* @__PURE__ */ Vue.defineVaporComponent({
           const _buttonType = Vue.unref(buttonType);
           const _size = __props.size;
           const _plain = __props.plain;
-          Vue.setHover(n2, _disabled ? "none" : Vue.unref(hoverClasses), __props.hoverStopPropagation, __props.hoverStartTime, __props.hoverStayTime, "");
+          Vue.setHover(n2, _disabled ? "none" : Vue.unref(hoverClasses), __props.hoverStopPropagation, __props.hoverStartTime, __props.hoverStayTime, "", 15);
           Vue.setClass(n2, ["uni-button", Vue.unref(classes)(
             [_buttonType == "default", "uni-button-type-default_view"],
             [_buttonType == "primary", "uni-button-type-primary_view"],
@@ -7541,7 +7541,7 @@ const _sfc_main$p = /* @__PURE__ */ Vue.defineVaporComponent({
           const _buttonType = Vue.unref(buttonType);
           const _size = __props.size;
           const _plain = __props.plain;
-          Vue.setHover(n8, _disabled ? "none" : Vue.unref(hoverClasses), __props.hoverStopPropagation, __props.hoverStartTime, __props.hoverStayTime, "");
+          Vue.setHover(n8, _disabled ? "none" : Vue.unref(hoverClasses), __props.hoverStopPropagation, __props.hoverStartTime, __props.hoverStayTime, "", 15);
           Vue.setClass(n8, ["uni-button uni-button-text", Vue.unref(classes)(
             [_buttonType == "default", "uni-button-type-default_view"],
             [_buttonType == "primary", "uni-button-type-primary_view"],

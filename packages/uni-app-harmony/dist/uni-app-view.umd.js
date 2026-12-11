@@ -12486,21 +12486,23 @@
     var dataset = getCustomDataset(el);
     return dataset;
   }
-  function rectifyIntersectionRatio(entrie) {
+  function rectifyIntersectionRatio(entry) {
     var {
       intersectionRatio,
       boundingClientRect: {
-        height: overAllHeight,
-        width: overAllWidth
+        height: targetHeight,
+        width: targetWidth
       },
       intersectionRect: {
         height: intersectionHeight,
         width: intersectionWidth
       }
-    } = entrie;
+    } = entry;
     if (intersectionRatio !== 0)
       return intersectionRatio;
-    return intersectionHeight === overAllHeight ? intersectionWidth / overAllWidth : intersectionHeight / overAllHeight;
+    var targetArea = targetWidth * targetHeight;
+    var intersectionArea = intersectionWidth * intersectionHeight;
+    return targetArea > 0 ? intersectionArea / targetArea : 0;
   }
   function requestComponentObserver($el, options, callback) {
     initIntersectionObserverPolyfill();
