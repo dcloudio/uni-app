@@ -6,6 +6,7 @@ import {
   MANIFEST_JSON_UTS,
   isUniAppXAndroidJsEngine,
   parseJson,
+  parseUniExtApiNamespacesOnce,
   resolveUTSCompiler,
   validateThemeValue,
 } from '@dcloudio/uni-cli-shared'
@@ -150,7 +151,10 @@ export function uniAppManifestPlugin(
         ) {
           const modules = parseInjectModules(
             [...uniExtApis, ...pluginInjectApis],
-            {},
+            parseUniExtApiNamespacesOnce(
+              process.env.UNI_UTS_PLATFORM,
+              process.env.UNI_UTS_TARGET_LANGUAGE
+            ),
             [...extApiComponents, ...pluginInjectComponents]
           )
           if (modules.length) {
