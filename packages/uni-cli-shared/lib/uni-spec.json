@@ -54,7 +54,7 @@
     "--uni-field-icon-size": "30px",
     "--uni-dropdown-border-radius": "6px",
     "--uni-sheet-border-radius": "16px",
-    "--uni-tabbar-height": "51px"
+    "--uni-tabbar-height": "50px"
   },
   "dark": {
     "--uni-primary-color": "#409cff",
@@ -101,7 +101,6 @@
     "--uni-system-gray-3": "#606060",
     "--uni-system-gray-4": "#484848",
     "--uni-system-gray-5": "#353535",
-    "--uni-system-gray-6": "#252525",
-    "--uni-tabbar-height": "52px"
+    "--uni-system-gray-6": "#252525"
   }
 }
