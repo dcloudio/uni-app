@@ -289,17 +289,20 @@ function transformImage(node) {
 		value: void 0,
 		loc: node.loc
 	});
-	if (!node.props.some((prop) => prop.type === 6 && prop.name === "draggable")) node.props.push({
-		type: 6,
-		name: "draggable",
-		nameLoc: node.loc,
-		value: {
-			type: 2,
-			content: "false",
+	if (!(0, _vue_compiler_dom.findProp)(node, "draggable", false, true)) {
+		const dynamicIndex = node.props.findIndex((prop) => prop.type === 7 && prop.name === "bind" && (!prop.arg || prop.arg.type !== 4 || !prop.arg.isStatic));
+		node.props.splice(dynamicIndex < 0 ? node.props.length : dynamicIndex, 0, {
+			type: 6,
+			name: "draggable",
+			nameLoc: node.loc,
+			value: {
+				type: 2,
+				content: "false",
+				loc: node.loc
+			},
 			loc: node.loc
-		},
-		loc: node.loc
-	});
+		});
+	}
 }
 const transformSSRImage = (node) => {
 	transformImage(node);
