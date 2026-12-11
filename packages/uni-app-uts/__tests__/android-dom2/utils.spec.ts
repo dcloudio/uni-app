@@ -1,8 +1,12 @@
-import { genUniAppXJsEngineIndexKotlinCode } from '../../src/plugins/android-dom2/utils'
+import {
+  genUniAppXJsEngineIndexKotlinCode,
+  resolveUniAppXJsEngineIndexKotlinPath,
+} from '../../src/plugins/android-dom2/utils'
 
 describe('android-dom2 kotlin utils', () => {
   const originalEnv = {
     UNI_COMPILER_VERSION: process.env.UNI_COMPILER_VERSION,
+    UNI_APP_X_DOM2_KT_DIR: process.env.UNI_APP_X_DOM2_KT_DIR,
   }
 
   afterEach(() => {
@@ -65,5 +69,13 @@ describe('android-dom2 kotlin utils', () => {
     })
 
     expect(code).toMatchSnapshot()
+  })
+
+  test('reports a missing Android Kotlin runtime directory', () => {
+    delete process.env.UNI_APP_X_DOM2_KT_DIR
+
+    expect(resolveUniAppXJsEngineIndexKotlinPath).toThrow(
+      'The Android Kotlin runtime directory is not configured.'
+    )
   })
 })

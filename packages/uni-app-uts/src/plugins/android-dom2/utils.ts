@@ -25,7 +25,7 @@ ${configCode}
 export function resolveUniAppXJsEngineIndexKotlinPath() {
   const kotlinDir = process.env.UNI_APP_X_DOM2_KT_DIR
   if (!kotlinDir) {
-    throw new Error('UNI_APP_X_DOM2_KT_DIR is not set')
+    throw new Error('The Android Kotlin runtime directory is not configured.')
   }
   return path.resolve(kotlinDir, 'index.kt')
 }
