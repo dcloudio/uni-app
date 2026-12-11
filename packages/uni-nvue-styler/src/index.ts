@@ -1,4 +1,4 @@
-export { expand } from './expand'
+export { expand, getDeclTransforms } from './expand'
 export { normalize } from './normalize'
 export {
   objectifier,
