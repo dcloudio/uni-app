@@ -8415,12 +8415,12 @@
           "ios": {
             "uniVer": "√",
             "unixVer": "x",
-            "unixVaporVer": "5.11"
+            "unixVaporVer": "5.41"
           },
           "harmony": {
             "uniVer": "4.23",
             "unixVer": "x",
-            "unixVaporVer": "5.0"
+            "unixVaporVer": "5.41"
           }
         },
         "web": {
@@ -8434,10 +8434,10 @@
             "unixVaporVer": "x"
           },
           "ios": {
-            "unixVaporVer": "5.11"
+            "unixVaporVer": "5.41"
           },
           "harmony": {
-            "unixVaporVer": "5.0"
+            "unixVaporVer": "5.41"
           }
         }
       },
