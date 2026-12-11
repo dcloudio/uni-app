@@ -102,6 +102,9 @@ class UniNativeScrollPlan {
 
 type UniCursorBottomOffsetResolver = (elementHeight: number) => number
 
+// DOM scrollHeight may round a fractional layout height up to the next CSS pixel.
+const FITTING_SCROLL_TOLERANCE = 1
+
 function createAdjustPositionPlan(
 	windowHeight: number,
 	keyboardHeight: number,
@@ -246,7 +249,7 @@ class UniInputAdjustPositionHelper {
 		this.applyAdjustForKeyboardHeight(keyboardHeight, cursorSpacing, true, 0)
 	}
 
-	private applyAdjustForKeyboardHeight(keyboardHeight: number, cursorSpacing: number, resetBeforeApply: boolean, retryCount: number) {
+	private applyAdjustForKeyboardHeight(keyboardHeight: number, cursorSpacing: number, resetBeforeApply: boolean, retryCount: number, initialDistance: number | null = null) {
 		if (resetBeforeApply) {
 			this.resetElementPosition()
 		}
@@ -268,6 +271,9 @@ class UniInputAdjustPositionHelper {
 		// appear to move only a little even though more scroll distance is available.
 		const effectiveCursorSpacing = Math.min(Math.max(0, cursorSpacing), maxSafeSpacing)
 		const visibleBottom = windowHeight - keyboardHeight - effectiveCursorSpacing
+		// Retries measure the caret after a parent scroll. Keep the original demand
+		// for the page limit; the plan already accounts for the movement since then.
+		const requestedDistance = initialDistance ?? Math.max(0, cursorBottomY - visibleBottom)
 		const elementBottom = boundingClientRect.y + boundingClientRect.height
 		// Only move the whole page when the focused field already overlaps the viewport.
 		// Off-screen list items should be brought in by their scroll container instead of
@@ -287,13 +293,15 @@ class UniInputAdjustPositionHelper {
 			parentSnapshots.push(snapshot)
 		}
 
+		const innerRange = this.innerContentScrollRange(parentSnapshots)
+		const innerFits = innerRange <= FITTING_SCROLL_TOLERANCE
 		const plan = createAdjustPositionPlan(
 			windowHeight,
 			keyboardHeight,
 			boundingClientRect.y,
 			cursorBottomOffset,
 			effectiveCursorSpacing,
-			parentSnapshots,
+			innerFits ? parentSnapshots.slice(1) : parentSnapshots,
 			allowRootTranslate
 		)
 		if (!plan.shouldAdjust) {
@@ -305,33 +313,23 @@ class UniInputAdjustPositionHelper {
 			? this.editingParentSnapshots
 			: parentSnapshots
 		const nativeScrollPlan = plan.rootTranslateY > 0
-			? this.createNativeScrollPlan(plan.rootTranslateY)
+			? this.createNativeScrollPlan(plan.rootTranslateY, innerFits)
 			: new UniNativeScrollPlan()
-		let rootFallbackTranslateY = plan.rootTranslateY
-		// For short content in the nearest container, the page supplies any gap
-		// left after scrolling, even when an outer container is already at its end.
-		const innerContentFits = parentSnapshots.length > 0
-			&& parentSnapshots[0].scrollHeight <= parentSnapshots[0].height
-		if (rootFallbackTranslateY > 0 && this.nativeScrollParents.length > 0 && !innerContentFits) {
-			// When the page UIScrollView cannot satisfy a large cursor-spacing, only
-			// translate enough to keep the focused field visible above the keyboard.
-			const minimalRootPlan = createAdjustPositionPlan(
-				windowHeight,
-				keyboardHeight,
-				boundingClientRect.y,
-				cursorBottomOffset,
-				0,
-				[],
-				allowRootTranslate
-			)
-			if (minimalRootPlan.rootTranslateY < rootFallbackTranslateY) {
-				rootFallbackTranslateY = minimalRootPlan.rootTranslateY
-			}
+		let rootTranslateY = nativeScrollPlan.remainingDistance
+		if (rootTranslateY > 0 && this.nativeScrollParents.length > 0 && !innerFits) {
+			// Scrolling has already revealed part of the caret. Only lift the page
+			// for the remaining overlap and the gap the inner content cannot supply.
+			const overlap = CGFloat(Math.max(0, cursorBottomY - (windowHeight - keyboardHeight)))
+			const scrolled = CGFloat(plan.rootTranslateY) - nativeScrollPlan.remainingDistance
+			const remainingOverlap = overlap > scrolled ? overlap - scrolled : CGFloat(0)
+			const innerScrollTop = parentSnapshots.length > 0 ? parentSnapshots[0].scrollTop : 0
+			const innerRemainingRange = innerRange == Infinity
+				? Infinity
+				: Math.max(0, innerRange - innerScrollTop)
+			const distanceBeyondInnerRange = CGFloat(Math.max(0, requestedDistance - innerRemainingRange))
+			const maxPageLift = remainingOverlap > distanceBeyondInnerRange ? remainingOverlap : distanceBeyondInnerRange
+			if (maxPageLift < rootTranslateY) rootTranslateY = maxPageLift
 		}
-		const rootFallbackTranslateYValue = CGFloat(rootFallbackTranslateY)
-		const rootTranslateY: CGFloat = nativeScrollPlan.parentPlans.length > 0
-			? (nativeScrollPlan.remainingDistance < rootFallbackTranslateYValue ? nativeScrollPlan.remainingDistance : rootFallbackTranslateYValue)
-			: rootFallbackTranslateYValue
 
 		for (let i = 0; i < plan.parentPlans.length; i++) {
 			const parentPlan = plan.parentPlans[i]
@@ -387,7 +385,7 @@ class UniInputAdjustPositionHelper {
 		if (shouldRetryAfterScroll && retryCount < UniInputAdjustPositionHelper.MAX_REVEAL_RETRY_COUNT) {
 			this.pendingAdjustTimer = setTimeout(() => {
 				this.pendingAdjustTimer = null
-				this.applyAdjustForKeyboardHeight(keyboardHeight, cursorSpacing, false, retryCount + 1)
+				this.applyAdjustForKeyboardHeight(keyboardHeight, cursorSpacing, false, retryCount + 1, requestedDistance)
 			}, UniInputAdjustPositionHelper.REVEAL_RETRY_DELAY)
 		}
 	}
@@ -465,7 +463,27 @@ class UniInputAdjustPositionHelper {
 		}
 	}
 
-	private createNativeScrollPlan(distance: number): UniNativeScrollPlan {
+	private innerContentScrollRange(parents: UniAdjustPositionParentSnapshot[]): number {
+		if (parents.length == 0) return Infinity
+		let range = Math.max(0, parents[0].scrollHeight - parents[0].height)
+		const container = this.scrollAbleParents[0].getIOSView()
+		if (container == null) return Infinity
+
+		// The element may expose a wrapper. Only consider scroll ancestors of
+		// the editor inside that wrapper, never the enclosing page scroll view.
+		for (const scrollView of this.nativeScrollParents) {
+			if (scrollView === container || scrollView.isDescendant(of = container!)) {
+				const inset = scrollView.adjustedContentInset
+				const nativeRange = scrollView.contentSize.height - scrollView.bounds.height + inset.top + inset.bottom
+				// Insets supply native scrolling space; preserve the page's caret-only limit.
+				if (nativeRange > 0 && inset.top + inset.bottom > CGFloat(FITTING_SCROLL_TOLERANCE)) return Infinity
+				range = Math.max(range, Number.from(nativeRange))
+			}
+		}
+		return range
+	}
+
+	private createNativeScrollPlan(distance: number, innerFits: boolean): UniNativeScrollPlan {
 		const plan = new UniNativeScrollPlan()
 		plan.remainingDistance = distance > 0 ? CGFloat(distance) : 0.0
 		if (plan.remainingDistance <= 0) {
@@ -475,6 +493,7 @@ class UniInputAdjustPositionHelper {
 		for (let i = 0; i < this.nativeScrollParents.length; i++) {
 			const scrollView = this.nativeScrollParents[i]
 			const maxOffsetY = scrollView.contentSize.height + scrollView.adjustedContentInset.bottom - scrollView.bounds.height
+			if (innerFits && maxOffsetY + scrollView.adjustedContentInset.top <= CGFloat(FITTING_SCROLL_TOLERANCE)) continue
 			const canMoreScrollDistance = maxOffsetY - scrollView.contentOffset.y
 			if (canMoreScrollDistance <= 0) {
 				continue

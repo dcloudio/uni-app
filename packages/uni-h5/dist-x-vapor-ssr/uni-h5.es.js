@@ -13714,7 +13714,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent$2({
       if (swiperInstance == null || swiperInstance.proxy == null)
         return;
       intersectionObserver = uni.createIntersectionObserver(swiperInstance.proxy, { thresholds: [0] });
-      intersectionObserver.relativeToViewport().observe(".uni-swiper-container", (res) => {
+      intersectionObserver.relativeToViewport().observe(".uni-swiper-wrapper", (res) => {
         const visible = res.intersectionRatio > 0;
         if (visible == swiperVisible)
           return;
