@@ -15,7 +15,7 @@
   left: 0;
   right: 0;
   align-self: center;
-  color: rgba(60, 60, 67, 0.3);
+  color: var(--uni-placeholder-text);
   overflow: hidden;
   text-overflow: clip;
   white-space: pre;
@@ -65,7 +65,7 @@
 }
 
 :where(input[uni-input])::placeholder {
-  color: rgba(60, 60, 67, 0.3);
+  color: var(--uni-placeholder-text);
   opacity: 1;
 }
 
@@ -90,26 +90,11 @@
 }
 
 :is(div, input):where([uni-input]):where(:not([uni-disabled])) {
-  color: #000000;
+  color: var(--uni-text);
 }
 
 :where([uni-input][uni-disabled]) {
-  color: rgba(60, 60, 67, 0.3);
-}
-
-@media (prefers-color-scheme: dark) {
-  :is(div, input):where([uni-input]):where(:not([uni-disabled])) {
-    color: #d1d1d1;
-  }
-
-  :where([uni-input][uni-disabled]) {
-    color: rgba(255, 255, 255, 0.4);
-  }
-
-  :where(.uni-input-placeholder),
-  :where(input[uni-input])::placeholder {
-    color: rgba(255, 255, 255, 0.35);
-  }
+  color: var(--uni-disabled-text);
 }
 
 /* 内部原生输入框继承组件外部设置的光标样式。 */
