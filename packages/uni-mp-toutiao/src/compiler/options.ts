@@ -14,7 +14,9 @@ import {
   type UniMiniProgramPluginOptions,
   resolveMiniProgramRuntime,
 } from '@dcloudio/uni-mp-vite'
+import { setPageContainerAppConfig } from './plugins/pageContainer'
 import { transformMPBuiltInTag } from './transforms/transformMPBuiltInTag'
+import { transformPageContainer } from './transforms/transformPageContainer'
 
 import source from './project.config.json'
 
@@ -33,6 +35,7 @@ export const customElements = [
   'clue-order-form',
   'shop-follow-card',
   'match-media',
+  'page-container',
   'mask',
   'video-player',
   ...getNativeTags(process.env.UNI_INPUT_DIR, process.env.UNI_PLATFORM),
@@ -44,6 +47,7 @@ const nodeTransforms = [
   transformRef,
   // transformMatchMedia,
   transformComponentLink,
+  transformPageContainer,
 ]
 
 if (process.env.UNI_APP_X === 'true') {
@@ -96,6 +100,11 @@ export const options: UniMiniProgramPluginOptions = {
     },
   },
   global: 'tt',
+  json: {
+    formatAppJson(appJson) {
+      setPageContainerAppConfig(appJson)
+    },
+  },
   app: {
     darkmode: false,
     subpackages: true,
