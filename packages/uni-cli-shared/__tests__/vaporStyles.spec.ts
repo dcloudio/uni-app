@@ -4,6 +4,21 @@ import postcss from 'postcss'
 
 const styles = path.resolve(__dirname, '../../uni-h5/style')
 const read = (file: string) => fs.readFileSync(path.join(styles, file), 'utf8')
+const themeVariables: {
+  default: Record<string, string>
+  dark: Record<string, string>
+} = require('../lib/uni-spec.json')
+
+function resolveThemeColor(value: string, theme: 'default' | 'dark') {
+  const match = /^var\((--[\w-]+)\)$/.exec(value)
+  if (!match) return value
+
+  const color = themeVariables[theme][match[1]]
+  if (!color) {
+    throw new Error(`uni-spec.json 的 ${theme} 主题缺少变量 ${match[1]}`)
+  }
+  return color
+}
 
 function getThemeColors(code: string, selector: string) {
   const colors: Record<string, string> = {}
@@ -22,7 +37,18 @@ function getThemeColors(code: string, selector: string) {
       })
     }
   })
-  return colors
+  if (colors.light === undefined) return {}
+
+  const resolvedColors = {
+    light: resolveThemeColor(colors.light, 'default'),
+  } as Record<string, string>
+  if (colors.dark !== undefined) {
+    resolvedColors.dark = resolveThemeColor(colors.dark, 'dark')
+  } else if (colors.light.startsWith('var(')) {
+    // 独立组件样式只声明主题变量，暗色值由统一变量表提供。
+    resolvedColors.dark = resolveThemeColor(colors.light, 'dark')
+  }
+  return resolvedColors
 }
 
 describe('Web Vapor 独立组件样式', () => {
