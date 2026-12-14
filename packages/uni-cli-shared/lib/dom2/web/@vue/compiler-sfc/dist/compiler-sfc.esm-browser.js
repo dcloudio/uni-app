@@ -1,5 +1,5 @@
 /**
-  * @vue/compiler-sfc v3.6.0-rc.18
+  * @vue/compiler-sfc v3.6.0-rc.19
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -17181,7 +17181,8 @@ const tokenizer = new Tokenizer(stack, {
 		const name = getSlice(start, end);
 		if (!currentOptions.isVoidTag(name)) {
 			let found = false;
-			for (let i = 0; i < stack.length; i++) if (stack[i].tag.toLowerCase() === name.toLowerCase()) {
+			const lowerName = name.toLowerCase();
+			for (let i = 0; i < stack.length; i++) if (stack[i].tag.toLowerCase() === lowerName) {
 				found = true;
 				if (i > 0) emitError(24, stack[0].loc.start.offset);
 				for (let j = 0; j <= i; j++) onCloseTag(stack.shift(), end, j < i);
@@ -17354,7 +17355,7 @@ const tokenizer = new Tokenizer(stack, {
 		if ((stack[0] ? stack[0].ns : currentOptions.ns) === 0) emitError(21, start - 1);
 	}
 });
-const forIteratorRE = /,([^,\}\]]*)(?:,([^,\}\]]*))?$/;
+const forIteratorRE = /,([^,}\]]*)(?:,([^,}\]]*))?$/;
 const stripParensRE = /^\(|\)$/g;
 function parseForExpression(input) {
 	const loc = input.loc;
@@ -23165,9 +23166,10 @@ function isBlockOperation(op) {
 	return type === 12 || type === 13 || type === 15 || type === 17 || type === 16;
 }
 // packages/compiler-vapor/src/transforms/utils.ts
-const newDynamic = () => ({
+const newDynamic = (loc) => ({
 	flags: 1,
-	children: []
+	children: [],
+	loc
 });
 const newBlock = (node) => ({
 	type: 1,
@@ -23366,7 +23368,7 @@ var TransformContext = class TransformContext {
 			this.options = parent.options;
 			this.selfName = parent.selfName;
 			this.block = parent.block;
-			this.dynamic = newDynamic();
+			this.dynamic = newDynamic(node.loc);
 			this.imports = parent.imports;
 			this.inVOnce = parent.inVOnce && !isComponentNode(parent.node);
 			this.inVFor = parent.inVFor;
@@ -23794,6 +23796,7 @@ const NEWLINE = Symbol(`newline`);
 const LF = Symbol(`line feed`);
 const INDENT_START = Symbol(`indent start`);
 const INDENT_END = Symbol(`indent end`);
+const pointMapping = Symbol();
 function isNestedFragments(frag) {
 	return isArray$3(frag) && typeof frag[1] !== "number";
 }
@@ -23861,6 +23864,29 @@ const DELIMITERS_OBJECT_NEWLINE = [
 	],
 	[",", NEWLINE]
 ];
+function genPointMapping(code, position) {
+	return [
+		code,
+		-2,
+		{
+			start: position,
+			end: position,
+			source: "",
+			[pointMapping]: true
+		}
+	];
+}
+/**
+* Map the declaration once: its initializer starts on the same line and
+* inherits that mapping. Map the closing parenthesis separately so coverage
+* tools can resolve the end of a multiline call without guessing.
+*/
+function genDeclaration(id, loc, name, ...args) {
+	const declaration = `const n${id} = `;
+	const call = genCall(name, ...args);
+	if (!loc || loc === locStub) return [declaration, call];
+	return [genPointMapping(declaration, loc.start), mapCallEnd(call, loc)];
+}
 function genCall(name, ...frags) {
 	const hasPlaceholder = isArray$3(name);
 	const fnName = hasPlaceholder ? name[0] : name;
@@ -23869,6 +23895,10 @@ function genCall(name, ...frags) {
 	pushJoined(frag, frags, ", ", placeholder);
 	frag.push(")");
 	return frag;
+}
+function mapCallEnd(call, loc) {
+	if (loc && loc !== locStub) call[call.length - 1] = genPointMapping(")", loc.end);
+	return call;
 }
 function getParserOptions(plugins) {
 	return { plugins: plugins ? plugins.some((plugin) => plugin === "typescript") ? plugins : [...plugins, "typescript"] : ["typescript"] };
@@ -23925,7 +23955,7 @@ function codeFragmentToString(code, context) {
 			}
 			codegen += code;
 			if (map) {
-				if (loc) addMapping(loc.start, name);
+				if (loc && loc !== locStub) addMapping(loc.start, name);
 				if (newlineIndex === -3) advancePositionWithMutation(pos, code);
 				else {
 					pos.offset += code.length;
@@ -23936,7 +23966,7 @@ function codeFragmentToString(code, context) {
 						pos.column = code.length - newlineIndex;
 					}
 				}
-				if (loc && loc !== locStub) addMapping(loc.end);
+				if (loc && loc !== locStub && !(pointMapping in loc)) addMapping(loc.end);
 			}
 		}
 	}
@@ -24070,7 +24100,8 @@ function genIdentifier(raw, context, loc, assignment, id, parent, parentStack, s
 		}
 	}
 	let prefix;
-	let type = bindingMetadata && bindingMetadata[raw];
+	const binding = bindingMetadata && hasOwn(bindingMetadata, raw) ? bindingMetadata[raw] : void 0;
+	let type = isString$1(binding) ? binding : void 0;
 	if (inline && !type && raw[0] !== "$" && canPrefix(raw)) type = "props";
 	const isDestructureAssignment = parent && isInDestructureAssignment(parent, parentStack || []);
 	const isAssignmentLVal = parent && parent.type === "AssignmentExpression" && parent.left === id;
@@ -24127,7 +24158,7 @@ function genIdentifier(raw, context, loc, assignment, id, parent, parentStack, s
 	else {
 		if (type || canPrefix(raw)) {
 			if (type === "props-aliased") raw = `$props['${bindingMetadata.__propsAliases[raw]}']`;
-			else raw = `${type === "props" ? "$props" : "_ctx"}.${raw}`;
+			else raw = `${type === "props" ? "$props" : type && type.startsWith("setup") || type === "literal-const" ? "$setup" : "_ctx"}.${raw}`;
 		}
 		raw = withAssignment(raw);
 	}
@@ -24724,7 +24755,7 @@ function isConstantBinding(value, context) {
 	}
 }
 // packages/compiler-vapor/src/generators/for.ts
-function genFor(oper, context) {
+function genFor(oper, context, loc) {
 	const { helper } = context;
 	const { source, value, key, index, render, keyProp, once, id, component, onlyChild, slotRoot, wrappedRows } = oper;
 	const sourceExpr = [
@@ -24785,8 +24816,7 @@ function genFor(oper, context) {
 	return [
 		NEWLINE,
 		selectorDeclarations,
-		`const n${id} = `,
-		genCall([helper("createFor"), "undefined"], sourceExpr, blockFn, genCallback(keyProp), flags),
+		genDeclaration(id, loc, [helper("createFor"), "undefined"], sourceExpr, blockFn, genCallback(keyProp), flags),
 		onResetCalls
 	];
 	function genCallback(expr) {
@@ -25057,12 +25087,12 @@ function genSetHtml(oper, context) {
 	return [NEWLINE, genCall(helper("setHtml"), `n${element}`, genExpression(value, context))];
 }
 // packages/compiler-vapor/src/generators/if.ts
-function genIf(oper, context, isNested = false) {
-	if (!isNested && isLongIfChain(oper)) return genIfChain(oper, context);
+function genIf(oper, context, isNested = false, loc) {
+	if (!isNested && isLongIfChain(oper)) return genIfChain(oper, context, loc);
 	const { helper } = context;
 	const { condition, positive, negative, once, slotRoot, index, blockShape } = oper;
 	const [frag, push] = buildCodeFragment();
-	const flags = genIfFlags(blockShape, once, slotRoot, negative ? index : void 0);
+	const flags = genIfFlags(blockShape, once, slotRoot, negative || isNested ? index : void 0);
 	const conditionExpr = [
 		"() => (",
 		genExpression(condition, context),
@@ -25074,8 +25104,19 @@ function genIf(oper, context, isNested = false) {
 		if (negative.type === 1) negativeArg = genBlock(negative, context);
 		else negativeArg = ["() => ", genIf(negative, context, true)];
 	}
-	if (!isNested) push(NEWLINE, `const n${oper.id} = `);
-	push(genCall(helper("createIf"), conditionExpr, positiveArg, negativeArg, flags));
+	const createIf = helper("createIf");
+	const args = [
+		conditionExpr,
+		positiveArg,
+		negativeArg,
+		flags
+	];
+	if (isNested) {
+		const { elseIfLoc } = oper;
+		const call = genCall(createIf, ...args);
+		if (elseIfLoc && elseIfLoc !== locStub) call[0] = genPointMapping(createIf, elseIfLoc.start);
+		push(mapCallEnd(call, elseIfLoc));
+	} else push(NEWLINE, genDeclaration(oper.id, loc, createIf, ...args));
 	return frag;
 }
 function genIfFlags(blockShape, once, slotRoot, index) {
@@ -25107,7 +25148,7 @@ function genBlockShapeName(flags) {
 	}
 	return "UNKNOWN";
 }
-function genIfChain(oper, context) {
+function genIfChain(oper, context, loc) {
 	const { helper } = context;
 	const [frag, push] = buildCodeFragment();
 	const selector = ["() => ", INDENT_START];
@@ -25131,7 +25172,7 @@ function genIfChain(oper, context) {
 		branchFlags.push(node.blockShape >> 2 & 3 | (node.blockShape & 64 ? 32 : 0));
 		break;
 	}
-	push(NEWLINE, `const n${oper.id} = `, genCall(helper("createIfChain"), selector, genMulti(DELIMITERS_ARRAY, ...blocks), genIfChainBranchFlags(branchFlags, blocks.length), genIfChainFlags(oper.once, slotRoot, oper.index)));
+	push(NEWLINE, genDeclaration(oper.id, loc, helper("createIfChain"), selector, genMulti(DELIMITERS_ARRAY, ...blocks), genIfChainBranchFlags(branchFlags, blocks.length), genIfChainFlags(oper.once, slotRoot, oper.index)));
 	return frag;
 }
 function genIfChainBranchFlags(branchFlags, blockCount) {
@@ -25536,7 +25577,7 @@ function genStaticModifierPropKey(name) {
 	const key = getModifierPropName(name);
 	return [isSimpleIdentifier(key) ? key : JSON.stringify(key)];
 }
-function genCreateComponent(operation, context) {
+function genCreateComponent(operation, context, loc) {
 	const { helper } = context;
 	const singleUseAssetComponentNames = context.singleUseAssetComponentNames;
 	const useAssetComponentHelper = operation.asset && !operation.dynamic && context.block === context.ir.block && !!singleUseAssetComponentNames && singleUseAssetComponentNames.has(operation.tag);
@@ -25550,7 +25591,11 @@ function genCreateComponent(operation, context) {
 	const rawSlots = genRawSlots(slots, context, slotDeclarations);
 	const [ids, handlers] = processInlineHandlers(props, context);
 	const modelHandlers = [];
-	const rawProps = context.withId(() => genRawProps(props, context, true, modelHandlers), ids);
+	let rawProps = context.withId(() => genRawProps(props, context, true, modelHandlers), ids);
+	if (operation.wrapperNs && rawProps) {
+		const [ns, wrapperTag] = operation.wrapperNs;
+		rawProps = genCall(helper("setTagNs"), rawProps, String(ns), wrapperTag !== void 0 && JSON.stringify(wrapperTag));
+	}
 	const inlineHandlers = handlers.reduce((acc, { name, value }) => {
 		const handler = genEventHandler(context, [value]);
 		return [
@@ -25569,8 +25614,7 @@ function genCreateComponent(operation, context) {
 			NEWLINE,
 			", "
 		], ...slotDeclarations) : [],
-		`const n${operation.id} = `,
-		genCall(isRuntimeDynamicComponent ? helper("createDynamicComponent") : operation.useCreateElement ? helper("createPlainElement") : useAssetComponentHelper ? helper("createAssetComponent") : operation.asset ? helper("createComponentWithFallback") : helper("createComponent"), tag, rawProps, rawSlots, isRuntimeDynamicComponent ? dynamicComponentFlags : root && (root === true ? "true" : genFlags(root, [root === 2 ? "SLOT" : "WITH_COMMENTS"])), isRuntimeDynamicComponent ? operation.key && [
+		genDeclaration(operation.id, loc, isRuntimeDynamicComponent ? helper("createDynamicComponent") : operation.useCreateElement ? helper("createPlainElement") : useAssetComponentHelper ? helper("createAssetComponent") : operation.asset ? helper("createComponentWithFallback") : helper("createComponent"), tag, rawProps, rawSlots, isRuntimeDynamicComponent ? dynamicComponentFlags : root && (root === true ? "true" : genFlags(root, [root === 2 ? "SLOT" : "WITH_COMMENTS"])), isRuntimeDynamicComponent ? operation.key && [
 			"() => (",
 			genExpression(operation.key, context),
 			")"
@@ -26005,7 +26049,7 @@ function genSlotBlockWithProps(oper, context, emitNonStableFlag = true) {
 	return blockFn;
 }
 // packages/compiler-vapor/src/generators/slotOutlet.ts
-function genSlotOutlet(oper, context) {
+function genSlotOutlet(oper, context, loc) {
 	const { helper } = context;
 	const { id, name, fallback, flags } = oper;
 	const [frag, push] = buildCodeFragment();
@@ -26020,12 +26064,15 @@ function genSlotOutlet(oper, context) {
 	}
 	const createSlot = helper("createSlot");
 	const rawPropsArg = genSlotProps(oper.props, context);
-	const nameArg = name.isStatic && name.content === "default" && !rawPropsArg && !fallbackArg && !flags && !mode ? void 0 : name.isStatic ? genExpression(name, context) : [
+	const nameIsLast = !rawPropsArg && !fallbackArg && !flags && !mode;
+	const omitDefaultName = name.isStatic && name.content === "default" && nameIsLast;
+	const mappedName = context.getExpressionReplacement(name);
+	const nameArg = omitDefaultName ? void 0 : name.isStatic ? loc && nameIsLast && mappedName.isStatic ? [genPointMapping(JSON.stringify(mappedName.content), mappedName.loc.start)] : genExpression(name, context) : [
 		"() => (",
 		genExpression(name, context),
 		")"
 	];
-	push(NEWLINE, `const n${id} = `, genCall(createSlot, nameArg, rawPropsArg, fallbackArg, mode && mode !== "true" ? `(${flags} | (${mode} ? 256 : 0))` : genSlotFlags(flags)));
+	push(NEWLINE, genDeclaration(id, loc, createSlot, nameArg, rawPropsArg, fallbackArg, mode && mode !== "true" ? `(${flags} | (${mode} ? 256 : 0))` : genSlotFlags(flags)));
 	return frag;
 }
 function genSlotProps(props, context) {
@@ -26124,11 +26171,11 @@ function genElementDirectives(opers, context) {
 	}
 }
 // packages/compiler-vapor/src/generators/key.ts
-function genKey(oper, context) {
+function genKey(oper, context, loc) {
 	const { id, value, block, slotRoot } = oper;
 	const [frag, push] = buildCodeFragment();
 	const blockFn = genBlock(block, context);
-	push(NEWLINE, `const n${id} = `, genCall(context.helper("createKeyedFragment"), [
+	push(NEWLINE, genDeclaration(id, loc, context.helper("createKeyedFragment"), [
 		`() => (`,
 		genExpression(value, context),
 		")"
@@ -26144,21 +26191,21 @@ function genOperations(opers, context) {
 	for (const operation of opers) push(genOperationWithInsertionState(operation, context));
 	return frag;
 }
-function genOperationWithInsertionState(oper, context) {
+function genOperationWithInsertionState(oper, context, loc) {
 	const [frag, push] = buildCodeFragment();
 	const blockOperation = isBlockOperation(oper);
 	if (blockOperation && oper.parent !== void 0) push(genInsertionState(oper, context));
 	const previous = context.uniTextScope;
 	if (previous && blockOperation && !context.block.returns.includes(oper.id)) {
 		context.uniTextScope = void 0;
-		push(genOperation(oper, context));
+		push(genOperation(oper, context, loc));
 		context.uniTextScope = previous;
-	} else push(genOperation(oper, context));
+	} else push(genOperation(oper, context, loc));
 	return frag;
 }
-function genOperation(oper, context) {
+function genOperation(oper, context, loc) {
 	var _context$options$genO, _context$options;
-	const custom = (_context$options$genO = (_context$options = context.options).genOperation) === null || _context$options$genO === void 0 ? void 0 : _context$options$genO.call(_context$options, oper, context);
+	const custom = (_context$options$genO = (_context$options = context.options).genOperation) === null || _context$options$genO === void 0 ? void 0 : _context$options$genO.call(_context$options, oper, context, loc);
 	if (custom) return custom;
 	switch (oper.type) {
 		case 2: return genSetBlockKey(oper, context);
@@ -26171,11 +26218,11 @@ function genOperation(oper, context) {
 		case 9: return genSetHtml(oper, context);
 		case 10: return genSetTemplateRef(oper, context);
 		case 11: return genInsertNode(oper, context);
-		case 15: return genIf(oper, context);
-		case 16: return genFor(oper, context);
-		case 17: return genKey(oper, context);
-		case 12: return genCreateComponent(oper, context);
-		case 13: return genSlotOutlet(oper, context);
+		case 15: return genIf(oper, context, false, loc);
+		case 16: return genFor(oper, context, loc);
+		case 17: return genKey(oper, context, loc);
+		case 12: return genCreateComponent(oper, context, loc);
+		case 13: return genSlotOutlet(oper, context, loc);
 		case 14: return genBuiltinDirective(oper, context);
 		case 18: return genGetTextChild(oper, context);
 		default: throw new Error(`Unhandled operation type in genOperation: ${oper}`);
@@ -26296,9 +26343,9 @@ function genSelf(dynamic, context, flushBeforeDynamic) {
 	if (id !== void 0 && template !== void 0) {
 		if (operation && operation.type === 11 && operation.appendIndex !== void 0) push(genInsertionState(operation, context));
 		const mode = context.ir.template.entries[template].slotText ? context.getUniTextMode(id) : void 0;
-		push(NEWLINE, `const n${id} = `, genCall(context.tName(template), mode));
+		push(NEWLINE, genDeclaration(id, dynamic.loc, context.tName(template), mode));
 	}
-	if (operation) push(genOperationWithInsertionState(operation, context));
+	if (operation) push(genOperationWithInsertionState(operation, context, dynamic.loc));
 	if (hasDynamicChild) push(genChildren(dynamic, context, push, `n${id}`, flushBeforeDynamic));
 	return frag;
 }
@@ -26620,7 +26667,7 @@ var CodegenContext = class {
 	}
 	isNameAvailable(name, reservedNames) {
 		var _this$identifiers$nam;
-		if (name === "_ctx" || name === "_setTemplateRef") return false;
+		if (name === "_ctx" || name === "$setup" || name === "_setTemplateRef") return false;
 		if (this.bindingNames.has(name) || reservedNames.has(name)) return false;
 		if ((_this$identifiers$nam = this.identifiers[name]) === null || _this$identifiers$nam === void 0 ? void 0 : _this$identifiers$nam.length) return false;
 		return !this.helperAliases.has(name);
@@ -26714,7 +26761,7 @@ function generate(ir, options = {}) {
 	const { inline, bindingMetadata } = options;
 	const functionName = "render";
 	const args = ["_ctx"];
-	if (bindingMetadata && !inline) args.push("$props", "$emit", "$attrs", "$slots");
+	if (bindingMetadata && !inline) args.push("$props", "$emit", "$attrs", "$slots", "$setup");
 	const signature = (options.isTS ? args.map((arg) => `${arg}: any`) : args).join(", ");
 	if (!inline) push(NEWLINE, `export function ${functionName}(${signature}) {`);
 	push(INDENT_START);
@@ -27101,7 +27148,7 @@ const transformVBind = (dir, node, context) => {
 		if (arg.isStatic) arg = extend({}, arg, { content: camelize(arg.content) });
 		else camel = true;
 	}
-	const excludeNumber = node.tagType === 1 || node.tagType === 2 || !!context.options.isCustomElement(node.tag) || modifiersString.includes("prop") || !arg.isStatic || arg.content.toLowerCase().startsWith("data-") && isUniBasicElement(node) || isSpecialBooleanAttr(arg.content) || isCheckboxValueProp(node, arg.content) || !modifiersString.includes("attr") && (isFoldableBooleanAttr(arg.content) || isModelValueProp(node, arg.content) || isRuntimeOnlyProp(node, arg.content));
+	const excludeNumber = node.tagType === 1 || node.tagType === 2 || !!context.options.isCustomElement(node.tag) || modifiersString.includes("prop") || !arg.isStatic || arg.content.toLowerCase().startsWith("data-") && isUniBasicElement(node) || arg.content === "max-lines" && node.tag === "span" && isUniBasicElement(node) || isSpecialBooleanAttr(arg.content) || isCheckboxValueProp(node, arg.content) || !modifiersString.includes("attr") && (isFoldableBooleanAttr(arg.content) || isModelValueProp(node, arg.content) || isRuntimeOnlyProp(node, arg.content));
 	exp = resolveExpression(exp, excludeNumber);
 	if (arg.isStatic && isReservedProp(arg.content) && !(arg.content === "key" && node.tagType === 2)) return;
 	return {
@@ -27131,6 +27178,7 @@ const transformKey = (node, context) => {
 	if (isStaticExpression(value, context.options.bindingMetadata)) return;
 	let id = context.reference();
 	context.dynamic.flags |= 6;
+	context.dynamic.loc = dir.loc;
 	context.node = node = wrapTemplate$1(node, ["key"]);
 	const block = newBlock(node);
 	const exitBlock = context.enterBlock(block);
@@ -27200,6 +27248,7 @@ function getSiblingIf(context, reverse) {
 	if (sibling && sibling.type === 1 && !(sibling.tagType === 3 && sibling.props.some(isVSlot)) && sibling.props.some(({ type, name }) => type === 7 && ["else-if", reverse ? "if" : "else"].includes(name))) return sibling;
 }
 // packages/compiler-vapor/src/transforms/transformText.ts
+init_objectSpread2();
 const seen = /* @__PURE__ */ new WeakMap();
 function markNonTemplate(node, context) {
 	let seenNodes = seen.get(context.root);
@@ -27241,6 +27290,10 @@ const transformText$1 = (node, context) => {
 		const createElementParent = parent && parent.type === 1 && shouldUseCreateElement(parent, context.parent);
 		const isRootText = !parent || parent.type === 0 || parent.type === 1 && (parent.tagType === 3 || parent.tagType === 1);
 		const isRawText = createElementParent || isRootText;
+		const { loc } = node;
+		const newline = loc.source.indexOf("\n");
+		const textStart = newline < 0 ? -1 : loc.source.search(/[^\t\n\f\r ]/);
+		if (textStart > newline) context.dynamic.loc = _objectSpread2(_objectSpread2({}, loc), {}, { start: advancePositionWithClone(loc.start, loc.source, textStart) });
 		if (needsTextNode(parent, node.content, isRawText)) {
 			materializeLiteralTextNode(createSimpleExpression(node.content, true, node.loc), context);
 			return;
@@ -27559,6 +27612,7 @@ function transformComponentElement(node, propsResult, staticKey, root, context, 
 	let dynamicComponent = isDynamicComponent ? resolveDynamicComponent(node) : void 0;
 	let { tag } = node;
 	let asset = !useCreateElement;
+	let isTransitionGroup = false;
 	if (!dynamicComponent && !useCreateElement) {
 		var _isEasyComponent, _ref;
 		const isProp = findProp(node, "is");
@@ -27575,6 +27629,7 @@ function transformComponentElement(node, propsResult, staticKey, root, context, 
 			if (builtInTag) {
 				tag = builtInTag;
 				asset = false;
+				isTransitionGroup = builtInTag === "VaporTransitionGroup";
 			}
 			if (builtInTag === "VaporKeepAlive") {
 				const slots = context.slots.find((slots) => slots.slotType === 0);
@@ -27617,6 +27672,19 @@ function transformComponentElement(node, propsResult, staticKey, root, context, 
 		if (isArray$3(props[0])) props[0].push(keyProp);
 		else props.unshift([keyProp]);
 	}
+	let wrapperNs;
+	if (isTransitionGroup) {
+		const { getNamespace } = context.options;
+		if (node.ns) wrapperNs = [node.ns];
+		else if (!getNamespace || getNamespace === parserOptions.getNamespace) {
+			const tagProp = findProp(node, "tag");
+			if (tagProp && tagProp.type === 6) {
+				const wrapperTag = tagProp.value.content;
+				const ns = parserOptions.getNamespace(wrapperTag, void 0, node.ns);
+				if (ns) wrapperNs = [ns, wrapperTag];
+			}
+		}
+	}
 	context.dynamic.flags |= 6;
 	const id = context.reference();
 	context.dynamic.operation = _objectSpread2(_objectSpread2({
@@ -27632,6 +27700,7 @@ function transformComponentElement(node, propsResult, staticKey, root, context, 
 		dynamic: dynamicComponent,
 		useCreateElement,
 		ns: node.ns || void 0,
+		wrapperNs,
 		key: dynamicComponentKeys.get(node)
 	});
 	if (staticKey && (useCreateElement || dynamicComponent)) context.registerOperation(createSetBlockKey(id, staticKey));
@@ -28697,6 +28766,7 @@ function processIf(node, dir, context) {
 	const allowNoScope = context.block === context.root.block;
 	if (dir.name === "if") {
 		const id = context.reference();
+		context.dynamic.loc = dir.loc;
 		context.dynamic.flags |= 4;
 		const [branch, onExit] = createIfBranch(node, context);
 		return () => {
@@ -28744,6 +28814,7 @@ function processIf(node, dir, context) {
 			type: 15,
 			id: -1,
 			condition: dir.exp,
+			elseIfLoc: dir.loc,
 			positive: branch,
 			index: context.root.nextIfIndex(),
 			blockShape: 0,
@@ -28847,6 +28918,7 @@ function processFor(node, dir, context) {
 	const wrappedRows = node.tagType === 3 && !isInTransition(context) && (node.children.length !== 1 || node.children[0].type !== 1 || !!findDir(node.children[0], ROW_FRAGMENT_DIR_RE));
 	context.node = node = wrapTemplate$1(node, ["for", "key"]);
 	context.dynamic.flags |= 6;
+	context.dynamic.loc = dir.loc;
 	const id = context.reference();
 	const render = newBlock(node);
 	const exitBlock = context.enterBlock(render, true);
@@ -30233,7 +30305,7 @@ function transformView(node) {
 // packages/compiler-vapor-web/src/transforms/transformText.ts
 init_objectSpread2();
 const unsupportedProps = /* @__PURE__ */ new Set(["space", "decode"]);
-const maxLinesAttr = "uni-text-max-lines";
+const maxLinesAttr = "max-lines";
 const maxLinesVar = "--uni-text-max-lines";
 function transformMaxLines(node, prop) {
 	var _prop$value;
@@ -30254,11 +30326,11 @@ function transformMaxLines(node, prop) {
 			name: maxLinesAttr,
 			nameLoc: prop.loc,
 			loc: prop.loc,
-			value: literal === 1 ? {
+			value: {
 				type: 2,
-				content: "1",
+				content: String(literal),
 				loc: prop.loc
-			} : void 0
+			}
 		};
 		node.props.unshift(attr);
 		const style = node.props.find((p) => p.type === 6 && p.name === "style");
@@ -30287,24 +30359,53 @@ function transformMaxLines(node, prop) {
 		return prop;
 	}
 }
-function transformText(node) {
+function transformText(node, client = false) {
 	if (node.type !== 1 || node.tag !== "text" || node.ns !== 0) return;
 	node.tag = "span";
 	node.tagType = 0;
 	node.__uniText = true;
 	for (const child of node.children) if (child.type === 2) child.content = normalizeUniText(child.content);
+	const dynamicProps = client && node.props.some((prop) => prop.type === 7 && prop.name === "bind" && (!prop.arg || prop.arg.type !== 4 || !prop.arg.isStatic));
 	let maxLines;
+	let overriddenMaxLines;
 	node.props = node.props.filter((prop) => {
 		var _prop$arg;
 		const name = prop.type === 6 ? prop.name : prop.name === "bind" && ((_prop$arg = prop.arg) === null || _prop$arg === void 0 ? void 0 : _prop$arg.type) === 4 && prop.arg.isStatic ? prop.arg.content : void 0;
 		if (name === "max-lines") {
 			var _prop$exp;
 			if (prop.type === 7 && ((_prop$exp = prop.exp) === null || _prop$exp === void 0 ? void 0 : _prop$exp.type) === 4 && !prop.exp.content.trim()) return true;
+			if (dynamicProps) {
+				if (maxLines) (overriddenMaxLines || (overriddenMaxLines = /* @__PURE__ */ new Set())).add(maxLines);
+				maxLines = prop;
+				if (prop.type === 7) prop.modifiers = prop.modifiers.filter((m) => ![
+					"prop",
+					"attr",
+					"camel"
+				].includes(m.content));
+				return true;
+			}
 			maxLines = prop;
 			return false;
 		}
 		return !name || !unsupportedProps.has(name);
 	});
+	if (overriddenMaxLines) node.props = node.props.filter((prop) => !overriddenMaxLines.has(prop));
+	if (dynamicProps) {
+		node.__uniDynamicTextProps = true;
+		node.props = node.props.map((prop) => {
+			var _prop$value2;
+			if (prop.type !== 6 || prop.name !== "max-lines") return prop;
+			const value = Number((_prop$value2 = prop.value) === null || _prop$value2 === void 0 ? void 0 : _prop$value2.content);
+			return {
+				type: 7,
+				name: "bind",
+				arg: createSimpleExpression(prop.name, true, prop.loc),
+				exp: createSimpleExpression(String(Number.isInteger(value) && value > 0 ? value : 0), false, prop.loc),
+				modifiers: [],
+				loc: prop.loc
+			};
+		});
+	}
 	if (!node.props.some((prop) => prop.type === 6 && prop.name === "uni-text")) node.props.unshift({
 		__uniTemplate: true,
 		type: 6,
@@ -30314,7 +30415,7 @@ function transformText(node) {
 		loc: node.loc
 	});
 	for (const child of node.children) if (child.type === 1 && child.tag === "slot") child.__uniTextSlot = true;
-	return maxLines && transformMaxLines(node, maxLines);
+	return !dynamicProps && maxLines ? transformMaxLines(node, maxLines) : void 0;
 }
 const isUniTextElement = (node) => node.type === 1 && node.tag === "span" && node.props.some((prop) => prop.type === 6 && prop.name === "uni-text");
 const transformSSRText = (node) => {
@@ -30327,16 +30428,41 @@ const transformSSRText = (node) => {
 };
 function createTextTransform() {
 	const textElements = /* @__PURE__ */ new Set();
+	const dynamicTextElements = /* @__PURE__ */ new Set();
 	return {
 		transform(node) {
-			const binding = transformText(node);
+			const binding = transformText(node, true);
 			if (binding) node.__uniMaxLines = binding;
 		},
-		transformElementProps(_props, node, context, getEffectOrder) {
+		transformElementProps(props, node, context, getEffectOrder) {
 			if (!isUniTextElement(node)) return;
 			const element = context.reference();
 			textElements.add(element);
-			const dir = node.__uniMaxLines;
+			if (props[0] && node.__uniDynamicTextProps) dynamicTextElements.add(element);
+			let dir = node.__uniMaxLines;
+			if (!props[0] && node.__uniDynamicTextProps) {
+				const lines = props[1].find((prop) => prop.key.content === "max-lines");
+				if (lines) {
+					if (props[1].length === 1) dir = {
+						type: 7,
+						name: "bind",
+						arg: lines.key,
+						exp: lines.values[0],
+						modifiers: [],
+						loc: lines.key.loc
+					};
+					else {
+						context.registerEffect(props[1].flatMap((prop) => prop.handler ? [] : prop.values), {
+							type: 4,
+							element,
+							props: [props[1]],
+							isSVG: false
+						}, getEffectOrder);
+						dynamicTextElements.add(element);
+					}
+					props[1] = [];
+				}
+			}
 			if (dir) context.registerEffect(dir.arg ? [dir.exp] : [], {
 				type: 14,
 				element,
@@ -30346,6 +30472,7 @@ function createTextTransform() {
 			}, getEffectOrder);
 		},
 		genOperation(operation, context) {
+			if (operation.type === 4 && !operation.listeners && dynamicTextElements.has(operation.element)) return genDynamicProps$1(operation, context, "setTextDynamicProps");
 			if (operation.type === 14 && operation.name === "uniTextMaxLines" && operation.builtin) return [NEWLINE, ...genCall(context.helper("setTextMaxLines"), `n${operation.element}`, [
 				"(",
 				genExpression(operation.dir.exp, context),
@@ -30385,17 +30512,20 @@ function transformImage(node) {
 		value: void 0,
 		loc: node.loc
 	});
-	if (!node.props.some((prop) => prop.type === 6 && prop.name === "draggable")) node.props.push({
-		type: 6,
-		name: "draggable",
-		nameLoc: node.loc,
-		value: {
-			type: 2,
-			content: "false",
+	if (!findProp$1(node, "draggable", false, true)) {
+		const dynamicIndex = node.props.findIndex((prop) => prop.type === 7 && prop.name === "bind" && (!prop.arg || prop.arg.type !== 4 || !prop.arg.isStatic));
+		node.props.splice(dynamicIndex < 0 ? node.props.length : dynamicIndex, 0, {
+			type: 6,
+			name: "draggable",
+			nameLoc: node.loc,
+			value: {
+				type: 2,
+				content: "false",
+				loc: node.loc
+			},
 			loc: node.loc
-		},
-		loc: node.loc
-	});
+		});
+	}
 }
 const transformSSRImage = (node) => {
 	transformImage(node);
@@ -30448,18 +30578,17 @@ function createImageTransform() {
 }
 // packages/compiler-vapor-web/src/transforms/transformHover.ts
 const hoverProps = [
-	"hoverClass",
-	"hoverStopPropagation",
-	"hoverStartTime",
-	"hoverStayTime"
+	"hover-class",
+	"hover-stop-propagation",
+	"hover-start-time",
+	"hover-stay-time"
 ];
 const transformSSRHover = (node) => {
 	if (node.type !== 1 || !isHoverElement(node)) return;
-	node.props = node.props.filter((prop) => {
+	for (const prop of node.props) {
 		var _prop$arg;
-		const name = prop.type === 6 ? prop.name : prop.name === "bind" && ((_prop$arg = prop.arg) === null || _prop$arg === void 0 ? void 0 : _prop$arg.type) === 4 && prop.arg.isStatic ? prop.arg.content : "";
-		return !hoverProps.includes(camelize(name));
-	});
+		if (prop.type === 7 && prop.name === "bind" && ((_prop$arg = prop.arg) === null || _prop$arg === void 0 ? void 0 : _prop$arg.type) === 4 && prop.arg.isStatic && hoverProps.includes(prop.arg.content)) prop.modifiers = prop.modifiers.filter((m) => m.content !== "prop");
+	}
 };
 function createHoverTransform() {
 	const operations = /* @__PURE__ */ new WeakMap();
@@ -30471,6 +30600,7 @@ function createHoverTransform() {
 				hoverElements.add(context.reference());
 				return;
 			}
+			if (isUniTextElement(node) && props[1].some((prop) => prop.key.content === "max-lines")) return;
 			const values = [
 				"none",
 				"false",
@@ -30482,14 +30612,22 @@ function createHoverTransform() {
 				type: "NumericLiteral",
 				value: Number(values[i].content)
 			};
+			props[1] = props[1].filter((prop) => prop.key.content !== "flatten");
+			for (const prop of props[1]) {
+				const index = hoverProps.indexOf(prop.key.content);
+				if (index >= 0) {
+					values[index] = prop.values[0];
+					prop.modifier = void 0;
+				}
+			}
+			if (values[0].isStatic && (!values[0].content || values[0].content === "none")) return;
+			let attrMask = 0;
 			props[1] = props[1].filter((prop) => {
-				if (prop.key.content === "flatten") return false;
-				const index = hoverProps.indexOf(camelize(prop.key.content));
-				if (index < 0) return true;
-				values[index] = prop.values[0];
+				const index = hoverProps.indexOf(prop.key.content);
+				if (index < 0 || prop.values[0].isStatic) return true;
+				attrMask |= 1 << index;
 				return false;
 			});
-			if (values[0].isStatic && (!values[0].content || values[0].content === "none")) return;
 			const classes = [];
 			for (const prop of props[1]) if (prop.key.content === "class") classes.push(...prop.values);
 			const operation = {
@@ -30502,13 +30640,17 @@ function createHoverTransform() {
 					values
 				}
 			};
-			operations.set(operation, foldClassValues(classes) || "");
+			operations.set(operation, {
+				baseClass: foldClassValues(classes) || "",
+				attrMask
+			});
 			context.registerEffect(values, operation, getEffectIndex);
 		},
 		genOperation(operation, context) {
 			if (operation.type === 4 && hoverElements.has(operation.element)) return genDynamicProps$1(operation, context, "setViewDynamicProps");
 			if (operation.type !== 3 || !operations.has(operation)) return;
-			return [NEWLINE, ...genCall(context.helper("setHover"), `n${operation.element}`, ...operation.prop.values.map((value) => genExpression(value, context)), JSON.stringify(operations.get(operation)))];
+			const { baseClass, attrMask } = operations.get(operation);
+			return [NEWLINE, ...genCall(context.helper("setHover"), `n${operation.element}`, ...operation.prop.values.map((value) => genExpression(value, context)), JSON.stringify(baseClass), ...attrMask ? [String(attrMask)] : [])];
 		}
 	};
 }
@@ -30562,7 +30704,7 @@ function createRecycleForTransform() {
 	return {
 		transform,
 		isRecycleFor: (operation) => operation.type === 16 && operations.has(operation),
-		genOperation(operation, context) {
+		genOperation(operation, context, loc) {
 			if (operation.type !== 16 || !operations.has(operation)) return;
 			const { value, key, index, render, keyProp } = operation;
 			const valueIds = parseValueDestructure(value, context);
@@ -30603,11 +30745,7 @@ function createRecycleForTransform() {
 			exitScope();
 			const helper = (name) => context.helper(name);
 			const flags = (operation.slotRoot ? 32 : 0) | (operation.wrappedRows ? 64 : 0);
-			return [
-				NEWLINE,
-				`const n${operation.id} = `,
-				...genCall(helper("createRecycleFor"), genCall(helper("createRecycleContext")), genCall(helper("preCreateRecycleFor"), source, getKey, getId), block, getKey, getType, flags ? String(flags) : void 0)
-			];
+			return [NEWLINE, genDeclaration(operation.id, loc, helper("createRecycleFor"), genCall(helper("createRecycleContext")), genCall(helper("preCreateRecycleFor"), source, getKey, getId), block, getKey, getType, flags ? String(flags) : void 0)];
 		}
 	};
 }
@@ -30632,6 +30770,14 @@ function wrapTemplate(name, children) {
 		loc: children[0].loc,
 		codegenNode: void 0
 	};
+}
+function warnConditionalItemTemplate(node, itemTag, onWarn) {
+	if (node.type !== 1 || node.tag !== "template" || !findDir$1(node, "for") || findDir$1(node, "slot", true) || !node.children.some((child) => child.type === 1 && child.tag === itemTag && findDir$1(child, /^(if|else-if|else)$/, true))) return false;
+	onWarn(Object.assign(/* @__PURE__ */ new SyntaxError(`Conditional <${itemTag}> roots inside <template v-for> cannot be recycled and will be rendered as regular view elements.`), {
+		code: "X_CONDITIONAL_RECYCLE_ITEM",
+		loc: node.loc
+	}));
+	return true;
 }
 // packages/compiler-vapor-web/src/transforms/transformComponentId.ts
 var import_hash_sum = /* @__PURE__ */ __toESM((/* @__PURE__ */ __commonJSMin(((exports, module) => {
@@ -30693,12 +30839,12 @@ function createComponentIdTransform(recycle) {
 				if (operation && operation.type === 12) positions.set(operation, node.loc.start.offset);
 			};
 		},
-		genOperation(operation, context) {
+		genOperation(operation, context, loc) {
 			if (operation.type === 16) {
 				const prev = forKey;
 				forKey = recycle.isRecycleFor(operation) ? void 0 : operation.keyProp;
 				try {
-					return recycle.genOperation(operation, context) || genFor(operation, context);
+					return recycle.genOperation(operation, context, loc) || genFor(operation, context, loc);
 				} finally {
 					forKey = prev;
 				}
@@ -30711,14 +30857,15 @@ function createComponentIdTransform(recycle) {
 				...genExpression(forKey, context),
 				")"
 			] : [baseId];
-			const fragments = genCreateComponent(operation, context);
-			const callStart = fragments.indexOf(`const n${operation.id} = `) + 1;
-			return [...fragments.slice(0, callStart), ...genCall(context.helper("withComponentId"), cid, ["() => ", ...fragments.slice(callStart)], operation.tag === "list-item" || operation.tag === "flow-item" ? "true" : void 0)];
+			const fragments = genCreateComponent(operation, context, loc);
+			const declaration = fragments[fragments.length - 1];
+			declaration[1] = genCall(context.helper("withComponentId"), cid, ["() => ", declaration[1]], operation.tag === "list-item" || operation.tag === "flow-item" ? "true" : void 0);
+			return fragments;
 		}
 	};
 }
 // packages/compiler-vapor-web/src/transforms/transformListView.ts
-function transformListView(node) {
+function transformListView(node, onWarn) {
 	if (node.type === 1 && node.tag === "list-item") {
 		if (!node.__recycleFor) toViewElement(node);
 		return;
@@ -30728,7 +30875,7 @@ function transformListView(node) {
 	if (container.__recycleForProcessed) return;
 	container.__recycleForProcessed = true;
 	if (node.tag === "sticky-section") {
-		const rowIndex = node.children.findIndex((child) => isListRow(child) && findDir$1(child, "for") && !findDir$1(child, "if"));
+		const rowIndex = findListRowIndex(node.children, onWarn);
 		if (rowIndex >= 0) markRecycleFor(node.children[rowIndex]);
 		return;
 	}
@@ -30751,7 +30898,7 @@ function transformListView(node) {
 		}
 		defaultChildren.push(child);
 	}
-	const rowIndex = defaultChildren.findIndex((child) => isListRow(child) && findDir$1(child, "for") && !findDir$1(child, "if"));
+	const rowIndex = findListRowIndex(defaultChildren, onWarn);
 	const sections = defaultChildren.filter((child) => child.type === 1 && child.tag === "sticky-section");
 	let start = rowIndex < 0 ? defaultChildren.length : rowIndex;
 	let end = start;
@@ -30772,8 +30919,17 @@ function transformListView(node) {
 function isListRow(node) {
 	return node.type === 1 && (node.tag === "list-item" || node.tag === "template" && node.children.length === 1 && node.children[0].type === 1 && node.children[0].tag === "list-item" && !findDir$1(node.children[0], "for"));
 }
+function findListRowIndex(children, onWarn) {
+	let rowIndex = -1;
+	for (let i = 0; i < children.length; i++) {
+		const child = children[i];
+		if (warnConditionalItemTemplate(child, "list-item", onWarn)) continue;
+		if (rowIndex < 0 && isListRow(child) && findDir$1(child, "for") && !findDir$1(child, "if")) rowIndex = i;
+	}
+	return rowIndex;
+}
 // packages/compiler-vapor-web/src/transforms/transformWaterflow.ts
-function transformWaterflow(node) {
+function transformWaterflow(node, onWarn) {
 	if (node.type === 1 && node.tag === "flow-item") {
 		if (!node.__recycleFor) toViewElement(node);
 		return;
@@ -30782,9 +30938,17 @@ function transformWaterflow(node) {
 	const container = node;
 	if (container.__recycleForProcessed) return;
 	container.__recycleForProcessed = true;
-	const row = node.children.find((child) => isFlowRow(child) && findDir$1(child, "for") && !findDir$1(child, "if") && !findDir$1(child, "slot", true) && !child.props.some((prop) => prop.type === 6 && prop.name === "slot" && prop.value && (prop.value.content === "refresher" || prop.value.content === "load-more")));
-	if (!row) return;
-	markRecycleFor(row);
+	let row;
+	let hasConditionalRows = false;
+	for (const child of node.children) {
+		if (warnConditionalItemTemplate(child, "flow-item", onWarn)) {
+			hasConditionalRows = true;
+			continue;
+		}
+		if (!row && isFlowRow(child) && findDir$1(child, "for") && !findDir$1(child, "if") && !findDir$1(child, "slot", true) && !child.props.some((prop) => prop.type === 6 && prop.name === "slot" && prop.value && (prop.value.content === "refresher" || prop.value.content === "load-more"))) row = child;
+	}
+	if (!row && !hasConditionalRows) return;
+	if (row) markRecycleFor(row);
 	const defaultChildren = [];
 	const refresher = [];
 	const loadMore = [];
@@ -30964,8 +31128,8 @@ function createUniElementTransform() {
 function createUniAppXWebTransform(options = {}) {
 	if (options.ssr) {
 		const transform = (node, context) => {
-			transformListView(node);
-			transformWaterflow(node);
+			transformListView(node, context.onWarn);
+			transformWaterflow(node, context.onWarn);
 			transformView(node);
 			transformSSRText(node, context);
 			transformSSRImage(node, context);
@@ -30983,8 +31147,8 @@ function createUniAppXWebTransform(options = {}) {
 	const element = createUniElementTransform();
 	return {
 		transform: (node, context) => {
-			transformListView(node);
-			transformWaterflow(node);
+			transformListView(node, context.options.onWarn);
+			transformWaterflow(node, context.options.onWarn);
 			const exitRecycle = recycle.transform(node, context);
 			const exitComponentId = componentId.transform(node, context);
 			transformView(node);
@@ -31000,10 +31164,9 @@ function createUniAppXWebTransform(options = {}) {
 			image.transformElementProps(props, node, context, getEffectIndex);
 			text.transformElementProps(props, node, context, getEffectIndex);
 		},
-		genOperation: (operation, context) => {
-			var _hover$genOperation, _componentId$genOpera, _element$genOperation, _dataset$genOperation, _image$genOperation, _text$genOperation;
-			const hoverOperation = (_hover$genOperation = hover.genOperation) === null || _hover$genOperation === void 0 ? void 0 : _hover$genOperation.call(hover, operation, context);
-			return ((_componentId$genOpera = componentId.genOperation) === null || _componentId$genOpera === void 0 ? void 0 : _componentId$genOpera.call(componentId, operation, context)) || ((_element$genOperation = element.genOperation) === null || _element$genOperation === void 0 ? void 0 : _element$genOperation.call(element, operation, context)) || ((_dataset$genOperation = dataset.genOperation) === null || _dataset$genOperation === void 0 ? void 0 : _dataset$genOperation.call(dataset, operation, context)) || hoverOperation || ((_image$genOperation = image.genOperation) === null || _image$genOperation === void 0 ? void 0 : _image$genOperation.call(image, operation, context)) || ((_text$genOperation = text.genOperation) === null || _text$genOperation === void 0 ? void 0 : _text$genOperation.call(text, operation, context));
+		genOperation: (operation, context, loc) => {
+			var _componentId$genOpera, _element$genOperation, _dataset$genOperation, _text$genOperation, _hover$genOperation, _image$genOperation;
+			return ((_componentId$genOpera = componentId.genOperation) === null || _componentId$genOpera === void 0 ? void 0 : _componentId$genOpera.call(componentId, operation, context, loc)) || ((_element$genOperation = element.genOperation) === null || _element$genOperation === void 0 ? void 0 : _element$genOperation.call(element, operation, context)) || ((_dataset$genOperation = dataset.genOperation) === null || _dataset$genOperation === void 0 ? void 0 : _dataset$genOperation.call(dataset, operation, context)) || ((_text$genOperation = text.genOperation) === null || _text$genOperation === void 0 ? void 0 : _text$genOperation.call(text, operation, context)) || ((_hover$genOperation = hover.genOperation) === null || _hover$genOperation === void 0 ? void 0 : _hover$genOperation.call(hover, operation, context)) || ((_image$genOperation = image.genOperation) === null || _image$genOperation === void 0 ? void 0 : _image$genOperation.call(image, operation, context));
 		},
 		genEventHandler: image.genEventHandler
 	};
@@ -31047,6 +31210,7 @@ function compile(source, options = {}) {
 	resolvedOptions.templateFlags = !isPage && isolation === "app-and-page" ? 256 : 0;
 	if (options.isTS && !((_options$expressionPl = options.expressionPlugins) === null || _options$expressionPl === void 0 ? void 0 : _options$expressionPl.includes("typescript"))) resolvedOptions.expressionPlugins = [...options.expressionPlugins || [], "typescript"];
 	const ast = typeof source === "string" ? parse$6(source, resolvedOptions) : source;
+	resolvedOptions.getNamespace = options.getNamespace;
 	const [nodeTransforms, directiveTransforms] = getBaseTransformPreset();
 	const web = createUniAppXWebTransform();
 	nodeTransforms.splice(nodeTransforms.indexOf(transformChildren), 0, web.transformUniElement);
@@ -45984,7 +46148,7 @@ function mergeSourceMaps(scriptMap, templateMap, templateLineOffset) {
 }
 // packages/compiler-sfc/src/index.ts
 init_objectSpread2();
-const version = "3.6.0-rc.18";
+const version = "3.6.0-rc.19";
 const parseCache = parseCache$1;
 const errorMessages = _objectSpread2(_objectSpread2({}, errorMessages$1), DOMErrorMessages);
 const walk = walk$2;

@@ -1,5 +1,5 @@
 /**
-  * @vue/server-renderer v3.6.0-rc.18
+  * @vue/server-renderer v3.6.0-rc.19
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -1830,7 +1830,13 @@ var EffectScope = class {
 	stop() {
 		if (!this.active) return;
 		this.flags = 1024;
-		this.reset();
+		const prevScope = activeEffectScope;
+		activeEffectScope = this;
+		try {
+			this.reset();
+		} finally {
+			activeEffectScope = prevScope;
+		}
 		this.cleanups = void 0;
 		const sub = this.subs;
 		if (sub !== void 0) unlink(sub);
@@ -3402,7 +3408,7 @@ const onBeforeUpdate = /* @__PURE__ */ createHook("bu");
 const onUpdated = /* @__PURE__ */ createHook("u");
 const onBeforeUnmount = /* @__PURE__ */ createHook("bum");
 const onUnmounted = /* @__PURE__ */ createHook("um");
-const onServerPrefetch = /* @__PURE__ */ createHook("sp");
+const injectServerPrefetch = /* @__PURE__ */ createHook("sp");
 const onRenderTriggered = /* @__PURE__ */ createHook("rtg");
 const onRenderTracked = /* @__PURE__ */ createHook("rtc");
 function onErrorCaptured(hook, target = currentInstance) {
@@ -3823,7 +3829,7 @@ function applyOptions(instance) {
 	registerLifecycleHook(onRenderTriggered, renderTriggered);
 	registerLifecycleHook(onBeforeUnmount, beforeUnmount);
 	registerLifecycleHook(onUnmounted, unmounted);
-	registerLifecycleHook(onServerPrefetch, serverPrefetch);
+	registerLifecycleHook(injectServerPrefetch, serverPrefetch);
 	if (isArray(expose)) {
 		if (expose.length) {
 			const exposed = instance.exposed || (instance.exposed = {});
@@ -6469,7 +6475,7 @@ const computed = (getterOrOptions, debugOptions) => {
 	return /* @__PURE__ */ computed$1(getterOrOptions, debugOptions, isInSSRComponentSetup);
 };
 // packages/runtime-core/src/index.ts
-const version = "3.6.0-rc.18";
+const version = "3.6.0-rc.19";
 const warn = warn$1;
 /**
 * SSR utils for \@vue/server-renderer. Only exposed in ssr-possible builds.

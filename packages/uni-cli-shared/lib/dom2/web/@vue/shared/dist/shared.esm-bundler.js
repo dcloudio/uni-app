@@ -1,5 +1,5 @@
 /**
-  * @vue/shared v3.6.0-rc.18
+  * @vue/shared v3.6.0-rc.19
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
