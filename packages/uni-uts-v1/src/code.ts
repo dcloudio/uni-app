@@ -360,7 +360,8 @@ const moduleName = '${utsBridgeName}'\n`
   if (variables && variables.length) {
     variables.forEach(({ name, value }) => {
       const exportModifier = genExportModifier(options.format, name, false)
-      code += `${exportModifier}${JSON.stringify(value)}\n`
+      const initCode = Object.is(value, -0) ? '-0' : JSON.stringify(value)
+      code += `${exportModifier}${initCode}\n`
     })
   }
   if (isCJS) {
@@ -2169,8 +2170,15 @@ function genInitCode(expr: Expression) {
       return expr.value + ''
     case 'StringLiteral':
       return expr.value
+    case 'UnaryExpression':
+      if (
+        (expr.operator === '-' || expr.operator === '+') &&
+        expr.argument.type === 'NumericLiteral'
+      ) {
+        return `${expr.operator}${expr.argument.value}`
+      }
   }
-  return ''
+  return undefined
 }
 
 function genVariableDeclaration(
@@ -2178,23 +2186,12 @@ function genVariableDeclaration(
   decl: VariableDeclaration,
   resolveTypeReferenceName: ResolveTypeReferenceName
 ): VariableDeclaration | ProxyFunctionDeclaration | undefined {
-  // 目前仅支持 const 的 boolean,number,string
-  const lits = ['BooleanLiteral', 'NumericLiteral', 'StringLiteral']
   if (
     decl.kind === 'const' &&
-    !decl.declarations.find((d) => {
-      if (d.id.type !== 'Identifier') {
-        return true
-      }
-      if (!d.init) {
-        return true
-      }
-      const type = d.init.type
-      if (!lits.includes(type)) {
-        return true
-      }
-      return false
-    })
+    decl.declarations.every(
+      ({ id, init }) =>
+        id.type === 'Identifier' && init && genInitCode(init) !== undefined
+    )
   ) {
     return decl
   }

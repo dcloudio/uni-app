@@ -229,6 +229,24 @@ function defineGenProxyCodeV2Tests() {
       )
     })
 
+    test('preserves signed numeric constants in the Android DOM2 proxy', async () => {
+      const code = await genProxyCodeV2(
+        createUTSBridge({
+          variables: [
+            { name: 'POS', value: 2 },
+            { name: 'NEG', value: -1 },
+            { name: 'NEG_ZERO', value: -0 },
+          ],
+        }),
+        pluginElementProxyDir,
+        createGenProxyCodeOptions()
+      )
+
+      expect(code).toContain('export const POS = 2\n')
+      expect(code).toContain('export const NEG = -1\n')
+      expect(code).toContain('export const NEG_ZERO = -0\n')
+    })
+
     test('generates CommonJS exports and registers the UTS plugin', async () => {
       const options = createGenProxyCodeOptions({
         format: FORMATS.CJS,
@@ -458,6 +476,24 @@ describe('code', () => {
       () => genProxyCodeForTest(pluginDir, options)
     )
     expect(res.replace(ERR_MSG_PLACEHOLDER, '')).toMatchSnapshot()
+  })
+
+  test('generates signed numeric constants in the iOS proxy', async () => {
+    const module = resolve(inputDir, 'utssdk/test-signed-constants')
+    const options = createGenProxyCodeOptions({
+      platform: 'app-ios',
+      format: FORMATS.ES,
+      pluginRelativeDir: 'utssdk/test-signed-constants',
+    })
+    const code = await withUniAppXEnv({ x: 'true', platform: 'app-ios' }, () =>
+      genProxyCodeForTest(module, options)
+    )
+
+    expect(code).toContain('export const POS = 2\n')
+    expect(code).toContain('export const NEG = -1\n')
+    expect(code).toContain('export const SIGNED_POS = +2\n')
+    expect(code).toContain('export const NEG_ZERO = -0\n')
+    expect(code).not.toContain('export const INVERTED')
   })
 
   function genElementProxyCode(platform: UTSPlatform = 'app-android') {
