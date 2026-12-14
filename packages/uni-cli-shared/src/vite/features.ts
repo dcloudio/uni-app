@@ -91,8 +91,8 @@ function initPagesFeature({
 
   const { tabBar, pages, topWindow, leftWindow, rightWindow, globalStyle } =
     pagesJson
-  // ssr 时强制启用多页面（需要用到router）
-  if (!ssr && pages && pages.length === 1) {
+  // Web Vapor 和 SSR 即使只有一个页面也需要安装 Vue Router。
+  if (!ssr && pages?.length === 1 && !isUniAppXWebVapor()) {
     features.pages = false
   }
   if (!(tabBar && tabBar.list && tabBar.list.length)) {
@@ -275,7 +275,7 @@ export function initFeatures(options: InitFeaturesOptions) {
     __UNI_FEATURE_I18N_LOCALE__: i18nLocale, // 是否启用i18n
     __UNI_FEATURE_NVUE__: nvue, // 是否启用nvue
     __UNI_FEATURE_ROUTER_MODE__: routerMode, // 路由模式
-    __UNI_FEATURE_PAGES__: pages, // 是否多页面
+    __UNI_FEATURE_PAGES__: pages, // 是否启用 Vue Router
     __UNI_FEATURE_TABBAR__: tabBar, // 是否包含tabBar
     __UNI_FEATURE_TABBAR_MIDBUTTON__: tabBarMidButton, // 是否包含midButton
     __UNI_FEATURE_TOPWINDOW__: topWindow, // 是否包含topWindow
