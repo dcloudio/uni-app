@@ -48,6 +48,7 @@ describe('test: helpers/useField.ts', () => {
   const scopes: ReturnType<typeof effectScope>[] = []
 
   function createField(overrides: Record<string, unknown>) {
+    const emit = jest.fn()
     const props = reactive({
       ...Object.fromEntries(
         Object.entries(fieldProps).map(([key, prop]) => [
@@ -59,13 +60,41 @@ describe('test: helpers/useField.ts', () => {
     }) as Parameters<typeof useField>[0]
     const scope = effectScope()
     scopes.push(scope)
-    const field = scope.run(() => useField(props, ref(null), jest.fn()))!
-    return { props, ...field }
+    const field = scope.run(() => useField(props, ref(null), emit))!
+    return { props, emit, ...field }
+  }
+
+  function createInputElement(value: string) {
+    type FieldEvent = Pick<Event, 'type' | 'target' | 'stopPropagation'>
+    type Listener = (event: FieldEvent) => void
+    const handlers: Record<string, Listener> = {}
+    const input = {
+      value,
+      type: 'text',
+      selectionStart: 0,
+      selectionEnd: 0,
+      addEventListener: (name: string, handler: Listener) => {
+        const previous = handlers[name]
+        handlers[name] = (event) => {
+          previous?.(event)
+          handler(event)
+        }
+      },
+      focus: jest.fn(),
+      blur: jest.fn(),
+    } as unknown as HTMLInputElement
+    return {
+      input,
+      dispatch(type: string) {
+        handlers[type]({ type, target: input, stopPropagation: jest.fn() })
+      },
+    }
   }
 
   afterEach(() => {
     scopes.splice(0).forEach((scope) => scope.stop())
     global.__X__ = true
+    jest.useRealTimers()
   })
 
   test.each([false, true])('dynamic maxlength (__X__=%s)', async (isX) => {
@@ -207,5 +236,140 @@ describe('test: helpers/useField.ts', () => {
     mockProps.modelValue = undefined
     const { state: state5 } = useField(mockProps, mockRef, mockEmit)
     expect(state5.value).toBe('')
+  })
+
+  test.each([
+    { isX: false, maxlength: 140 },
+    { isX: true, maxlength: Infinity },
+    { isX: false, maxlength: -1 },
+    { isX: true, maxlength: -1 },
+  ])(
+    'modelModifiers.lazy 在 change 时提交 modelValue (__X__=$isX, maxlength=$maxlength)',
+    async ({ isX, maxlength }) => {
+      global.__X__ = isX
+      jest.useFakeTimers()
+      const { input, dispatch } = createInputElement('initial')
+      const { fieldRef, state, emit } = createField({
+        modelValue: 'initial',
+        modelModifiers: { lazy: true },
+        maxlength,
+      })
+      fieldRef.value = input
+      await nextTick()
+
+      input.value = 'edited'
+      dispatch('input')
+      jest.runOnlyPendingTimers()
+      expect(state.value).toBe('edited')
+      expect(emit).toHaveBeenCalledWith('update:value', 'edited')
+      expect(emit).not.toHaveBeenCalledWith('update:modelValue', 'edited')
+
+      dispatch('change')
+      expect(emit).toHaveBeenCalledWith('update:modelValue', 'edited')
+      expect(state.value).toBe('edited')
+    }
+  )
+
+  test.each([false, true])(
+    'modelModifiers.lazy 只有 change 时提交原生输入值 (__X__=%s)',
+    async (isX) => {
+      global.__X__ = isX
+      const { input, dispatch } = createInputElement('initial')
+      const { fieldRef, state, emit } = createField({
+        modelValue: 'initial',
+        modelModifiers: { lazy: true },
+      })
+      fieldRef.value = input
+      await nextTick()
+
+      input.value = 'autofilled'
+      dispatch('change')
+      expect(state.value).toBe('autofilled')
+      expect(emit).toHaveBeenCalledWith('update:modelValue', 'autofilled')
+    }
+  )
+
+  test.each([false, true])(
+    '未启用 lazy 时 change 不重复提交 modelValue (__X__=%s)',
+    async (isX) => {
+      global.__X__ = isX
+      jest.useFakeTimers()
+      const { input, dispatch } = createInputElement('initial')
+      const { fieldRef, emit } = createField({ modelValue: 'initial' })
+      fieldRef.value = input
+      await nextTick()
+
+      input.value = 'edited'
+      dispatch('input')
+      jest.runOnlyPendingTimers()
+      dispatch('change')
+      expect(
+        emit.mock.calls.filter(([name]) => name === 'update:modelValue')
+      ).toEqual([['update:modelValue', 'edited']])
+    }
+  )
+
+  test('modelModifiers.lazy 输入法组合期间不提交 modelValue', async () => {
+    jest.useFakeTimers()
+    const { input, dispatch } = createInputElement('initial')
+    const { fieldRef, state, emit } = createField({
+      modelValue: 'initial',
+      modelModifiers: { lazy: true },
+    })
+    fieldRef.value = input
+    await nextTick()
+
+    dispatch('compositionstart')
+    input.value = '组合输入'
+    dispatch('input')
+    dispatch('change')
+    jest.runOnlyPendingTimers()
+    expect(state.composing).toBe(true)
+    expect(emit).not.toHaveBeenCalledWith('update:modelValue', '组合输入')
+
+    dispatch('compositionend')
+    jest.runOnlyPendingTimers()
+    expect(state.composing).toBe(false)
+    expect(emit).not.toHaveBeenCalledWith('update:modelValue', '组合输入')
+
+    dispatch('change')
+    expect(emit).toHaveBeenCalledWith('update:modelValue', '组合输入')
+  })
+
+  test('modelModifiers.lazy 提交前执行挂起的输入回调', async () => {
+    global.__X__ = false
+    jest.useFakeTimers({ now: 1000 })
+    const originalDocument = (global as any).document
+    ;(global as any).document = { activeElement: null }
+    try {
+      const { input, dispatch } = createInputElement('initial')
+      const { props, fieldRef, state, emit } = createField({
+        modelValue: 'initial',
+        modelModifiers: { lazy: true },
+      })
+      emit.mockImplementation((name) => {
+        if (name === 'update:modelValue') {
+          props.modelValue = 'normalized'
+        }
+      })
+      fieldRef.value = input
+      await nextTick()
+
+      input.value = 'a'
+      dispatch('input')
+      jest.advanceTimersByTime(50)
+      input.value = 'ab'
+      dispatch('input')
+      dispatch('change')
+      await nextTick()
+      jest.advanceTimersByTime(200)
+      await nextTick()
+
+      expect(emit).toHaveBeenNthCalledWith(2, 'update:value', 'ab')
+      expect(emit).toHaveBeenNthCalledWith(3, 'update:modelValue', 'ab')
+      expect(state.value).toBe('normalized')
+    } finally {
+      ;(global as any).document = originalDocument
+    }
   })
 })

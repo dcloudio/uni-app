@@ -62,7 +62,7 @@ function getValueString(value: any, type: string, maxlength?: number) {
     value = ''
   }
   const valueStr = value === null || value === void 0 ? '' : String(value)
-  if (maxlength == void 0) {
+  if (maxlength == void 0 || maxlength < 0) {
     return valueStr
   }
   return valueStr.slice(0, maxlength)
@@ -70,6 +70,7 @@ function getValueString(value: any, type: string, maxlength?: number) {
 
 interface InputEventDetail {
   value: string
+  cursor: number | null
 }
 
 type HTMLFieldElement = HTMLInputElement | HTMLTextAreaElement
@@ -95,6 +96,9 @@ export const props = /*#__PURE__*/ extend(
     },
     modelValue: {
       type: [String, Number],
+    },
+    modelModifiers: {
+      type: Object,
     },
     value: {
       type: [String, Number],
@@ -294,7 +298,7 @@ function useBase(
 
 function useValueSync(
   props: Props,
-  state: { value: string; maxlength: number },
+  state: Pick<State, 'value' | 'maxlength' | 'composing'>,
   emit: SetupContext['emit'],
   trigger: CustomEventTrigger,
   fieldRef: Ref<HTMLFieldElement | null>
@@ -330,16 +334,19 @@ function useValueSync(
   }
   watch(() => props.modelValue, valueChangeFn!)
   watch(() => props.value, valueChangeFn!)
+  const isLazyModel = () => props.modelModifiers?.lazy === true
   const triggerInputFn = throttle((event: Event, detail: InputEventDetail) => {
     valueChangeFn!.cancel()
-    emit('update:modelValue', detail.value)
+    if (!isLazyModel()) {
+      emit('update:modelValue', detail.value)
+    }
     emit('update:value', detail.value)
     trigger('input', event, detail)
   }, 100)
   const triggerInput = (
     event: Event,
     detail: InputEventDetail,
-    force: boolean
+    force?: boolean
   ) => {
     valueChangeFn!.cancel()
     lastUserInputValue = detail.value
@@ -348,14 +355,21 @@ function useValueSync(
       triggerInputFn.flush()
     }
   }
+  const commitModelValue = () => {
+    if (state.composing || !isLazyModel()) return
+    const field = fieldRef.value
+    if (!field) return
+    // 先执行挂起的输入回调，避免其在父组件回写 modelValue 后取消同步。
+    triggerInputFn.flush()
+    const value = getValueString(field.value, props.type, state.maxlength)
+    state.value = value
+    emit('update:modelValue', value)
+  }
   onBeforeMount(() => {
     valueChangeFn!.cancel()
     triggerInputFn.cancel()
   })
-  return {
-    trigger,
-    triggerInput,
-  }
+  return { triggerInput, commitModelValue }
 }
 
 function useAutoFocus(props: Props, fieldRef: Ref<HTMLFieldElement | null>) {
@@ -431,7 +445,7 @@ function useEvent(
   state: State,
   props: Props,
   trigger: CustomEventTrigger,
-  triggerInput: Function,
+  { triggerInput, commitModelValue }: ReturnType<typeof useValueSync>,
   beforeInput?: (event: Event, state: State) => any
 ) {
   function checkSelection() {
@@ -508,7 +522,9 @@ function useEvent(
         cursor: getFieldSelectionEnd(event.target as HTMLInputElement),
       })
     }
-    // 避免触发父组件 change 事件
+    // 在捕获阶段提交 lazy 模型，让组件的 change 回调读到最新值。
+    field.addEventListener('change', commitModelValue, true)
+    // 在冒泡阶段阻止原生事件传给父节点，保留字段自身的 change 监听器。
     field.addEventListener('change', (event: Event) => event.stopPropagation())
     field.addEventListener('focus', onFocus)
     field.addEventListener('blur', onBlur)
@@ -549,7 +565,7 @@ export function useField(
 ) {
   UniViewJSBridgeSubscribe()
   const { fieldRef, state, trigger } = useBase(props, rootRef, emit)
-  const { triggerInput } = useValueSync(props, state, emit, trigger, fieldRef)
+  const valueSync = useValueSync(props, state, emit, trigger, fieldRef)
   useAutoFocus(props, fieldRef)
   useKeyboard(props, fieldRef, trigger)
   //#if _X_VAPOR_
@@ -557,7 +573,7 @@ export function useField(
   //#else
   useFormField('name', state)
   //#endif
-  useEvent(fieldRef, state, props, trigger, triggerInput, beforeInput)
+  useEvent(fieldRef, state, props, trigger, valueSync, beforeInput)
 
   // Safari 14 以上修正禁用状态颜色
   // TODO fixDisabledColor 可以调整到beforeMount或mounted做修正，确保不影响SSR

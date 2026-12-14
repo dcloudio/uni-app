@@ -461,6 +461,84 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
     }
   )
 
+  test.each(['input', 'textarea'])(
+    '%s 的 modelModifiers.lazy 仅在 change 时更新 modelValue',
+    async (name) => {
+      jest.useFakeTimers()
+      const value = vue.ref('initial')
+      const updateModel = jest.fn((next: string) => {
+        value.value = next
+      })
+      const updateValue = jest.fn()
+      const input = jest.fn()
+      const { host } = mount(() =>
+        vue.createComponent(inputs[name], {
+          modelValue: () => value.value,
+          modelModifiers: { lazy: true },
+          'onUpdate:modelValue': () => updateModel,
+          'onUpdate:value': () => updateValue,
+          onInput: () => input,
+        })
+      )
+      const field = host.querySelector(name) as HTMLInputElement
+      await vue.nextTick()
+
+      field.value = 'edited'
+      field.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
+      await vue.nextTick()
+      jest.advanceTimersByTime(100)
+      await vue.nextTick()
+      expect(updateModel).not.toHaveBeenCalled()
+      expect(updateValue).toHaveBeenCalledWith('edited')
+      expect(input).toHaveBeenCalledTimes(1)
+
+      field.dispatchEvent(new dom.window.Event('change', { bubbles: true }))
+      await vue.nextTick()
+      expect(updateModel).toHaveBeenCalledTimes(1)
+      expect(updateModel).toHaveBeenCalledWith('edited')
+      expect(value.value).toBe('edited')
+    }
+  )
+
+  test.each([true, false])(
+    'textarea 在 change 回调前提交 lazy 模型（先触发 input=%s）',
+    async (inputFirst) => {
+      const value = vue.ref('initial')
+      const change = jest.fn((event: { detail: { value: string } }) => ({
+        modelValue: value.value,
+        eventValue: event.detail.value,
+      }))
+      const parentChange = jest.fn()
+      const { host } = mount(() =>
+        vue.createComponent(inputs.textarea, {
+          modelValue: () => value.value,
+          modelModifiers: { lazy: true },
+          'onUpdate:modelValue': () => (next: string) => {
+            value.value = next
+          },
+          onChange: () => change,
+        })
+      )
+      const field = host.querySelector('textarea')!
+      host.addEventListener('change', parentChange)
+      await vue.nextTick()
+
+      field.value = 'edited'
+      if (inputFirst) {
+        field.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
+      }
+      expect(value.value).toBe('initial')
+
+      field.dispatchEvent(new dom.window.Event('change', { bubbles: true }))
+      expect(change).toHaveBeenCalledTimes(1)
+      expect(change).toHaveReturnedWith({
+        modelValue: 'edited',
+        eventValue: 'edited',
+      })
+      expect(parentChange).not.toHaveBeenCalled()
+    }
+  )
+
   test('Input 原生根节点首次 ref 可见即具备 Element 能力，更新不重新绑定', async () => {
     const node = vue.shallowRef()
     const value = vue.ref('initial')
