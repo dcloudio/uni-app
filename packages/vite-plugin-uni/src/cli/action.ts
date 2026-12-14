@@ -68,22 +68,30 @@ export async function runDev(options: CliOptions & ServerOptions) {
       let isFirstEnd = true
       let showCompileProgress = false
       let needsFullSyncAfterError = false
+      let pendingFiles: Set<string> | undefined
       const isVaporApp =
         options.platform === 'app' &&
         isUniAppXVapor() &&
         (isUniAppXAndroid() || isUniAppXIOS())
-      const onRenderStart =
+      const isHarmony =
+        options.platform === 'app-harmony' || options.platform === 'mp-harmony'
+      const isBytecodeApp =
         (options.platform === 'app' || options.platform === 'app-harmony') &&
         isUniAppXVapor() &&
         process.env.UNI_APP_X_DOM2_DYNAMIC === 'true' &&
         isNormalCompileTarget()
-          ? () => {
-              if (showCompileProgress) {
-                showCompileProgress = false
-                console.log(M['dev.watching.rendering'])
-              }
+      const isHarmonyJsvmBytecode =
+        isBytecodeApp &&
+        options.platform === 'app-harmony' &&
+        process.env.UNI_APP_X_HARMONY_SCRIPT_ENGINE === 'jsvm'
+      const onRenderStart = isBytecodeApp
+        ? () => {
+            if (showCompileProgress) {
+              showCompileProgress = false
+              console.log(M['dev.watching.rendering'])
             }
-          : undefined
+          }
+        : undefined
       const onBuildEvent = async (event: RollupWatcherEvent) => {
         if (event.code === 'BUNDLE_START') {
           // 首轮与重试共用 watcher 的构建开始事件判定。
@@ -98,32 +106,41 @@ export async function runDev(options: CliOptions & ServerOptions) {
             process.env.HX_IS_CLEAN_CACHE = 'false'
           }
           output('log', M['dev.watching.start'])
-        } else if (event.code === 'BUNDLE_END') {
-          const recoveringFromError = needsFullSyncAfterError
-          needsFullSyncAfterError = false
+        } else if (event.code === 'BUNDLE_END' || event.code === 'ERROR') {
+          const failed = event.code === 'ERROR'
+          if (failed) {
+            if (runByHBuilderX()) {
+              setTimeout(() => {
+                console.error(`Build failed with errors.`)
+              })
+            }
+            // 首次成功总是全量，机器码模式沿用原有的失败恢复逻辑。
+            if (isFirstEnd) return
+            if (!isBytecodeApp) {
+              needsFullSyncAfterError = isVaporApp
+              return
+            }
+          }
           const cppChanged =
-            isVaporApp && process.env.UNI_APP_X_DOM2_CPP_CHANGED === 'true'
+            (isVaporApp || isHarmony) &&
+            process.env.UNI_APP_X_DOM2_CPP_CHANGED === 'true'
           if (cppChanged) {
             process.env.UNI_APP_X_DOM2_CPP_CHANGED = ''
           }
           if (isFirstEnd) {
             // 首次全量同步
-            if (
-              options.platform === 'app' ||
-              options.platform === 'app-harmony' ||
-              options.platform === 'mp-harmony'
-            ) {
+            if (options.platform === 'app' || isHarmony) {
               process.env.UNI_APP_CHANGED_FILES = ''
               process.env.UNI_APP_UTS_CHANGED = ''
+              process.env.UNI_APP_CHANGED_PAGES = ''
             }
             if (options.platform === 'app') {
-              process.env.UNI_APP_CHANGED_PAGES = ''
               process.env.UNI_APP_UTS_CHANGED_FILES = ''
-              if (isVaporApp) {
-                process.env.UNI_APP_X_DOM2_PAGES_JSON_CHANGED = ''
-                if (process.env.UNI_APP_X_DOM2_DYNAMIC === 'true') {
-                  process.env.UNI_APP_X_DOM2_BYTES_CHANGED_FILES = ''
-                }
+            }
+            if (isVaporApp || isHarmony) {
+              process.env.UNI_APP_X_DOM2_PAGES_JSON_CHANGED = ''
+              if (process.env.UNI_APP_X_DOM2_DYNAMIC === 'true') {
+                process.env.UNI_APP_X_DOM2_BYTES_CHANGED_FILES = ''
               }
             }
             isFirstEnd = false
@@ -154,38 +171,43 @@ export async function runDev(options: CliOptions & ServerOptions) {
           const pagesJsonChanged =
             process.env.UNI_APP_X_DOM2_PAGES_JSON_CHANGED === 'true'
           process.env.UNI_APP_X_DOM2_PAGES_JSON_CHANGED = ''
-          let changedFiles = ''
-          let hasBytesFiles = false
-          if (options.platform === 'app') {
+          if (options.platform === 'app' || isHarmony) {
             const files = process.env.UNI_APP_CHANGED_FILES
-            const pages = process.env.UNI_APP_CHANGED_PAGES
-            const utsFiles = process.env.UNI_APP_UTS_CHANGED_FILES
+            const pages = isHarmony ? '' : process.env.UNI_APP_CHANGED_PAGES
+            const utsFiles = isHarmony
+              ? ''
+              : process.env.UNI_APP_UTS_CHANGED_FILES || ''
             const bytes = getReportedBytesFiles()
-            hasBytesFiles = !!bytes
-            changedFiles = pages || files
             process.env.UNI_APP_CHANGED_PAGES = ''
             process.env.UNI_APP_CHANGED_FILES = ''
-            process.env.UNI_APP_UTS_CHANGED_FILES = ''
+            if (!isHarmony) process.env.UNI_APP_UTS_CHANGED_FILES = ''
             if (process.env.UNI_APP_X_DOM2_DYNAMIC === 'true') {
               process.env.UNI_APP_X_DOM2_BYTES_CHANGED_FILES = ''
             }
-            // 修改 pages.json 可能移除页面产物，增量列表无法表达删除。
-            if (
-              recoveringFromError ||
+            // FILES 无法表达页面删除，也不能和 PAGES 同时下发。鸿蒙仅 JSVM 支持字节码增量。
+            const fullSync =
+              needsFullSyncAfterError ||
               pagesJsonChanged ||
               cppChanged ||
-              (hasBytesFiles && (!isVaporApp || pages))
-            ) {
-              return output('log', M['dev.watching.end'])
+              ((isHarmony || isBytecodeApp) && utsChanged) ||
+              (isBytecodeApp && utsFiles && utsFiles !== '[]') ||
+              (bytes && !(isVaporApp || isHarmonyJsvmBytecode)) ||
+              (pages && (bytes || pendingFiles || failed))
+            if (fullSync) {
+              pendingFiles = undefined
+              needsFullSyncAfterError = failed
+              if (!failed) return output('log', M['dev.watching.end'])
+              return
             }
 
             // iOS 原生渲染不报告 C++ 产物，应用入口变更时需要全量同步。
-            const hasAppService =
+            const changedFiles = pages || files
+            if (
+              !isBytecodeApp &&
+              !isHarmony &&
               changedFiles &&
               (changedFiles.includes(APP_CONFIG_SERVICE) ||
-                changedFiles.includes(APP_SERVICE_FILENAME))
-            if (
-              hasAppService &&
+                changedFiles.includes(APP_SERVICE_FILENAME)) &&
               (isVaporApp
                 ? isUniAppXIOS() &&
                   process.env.UNI_APP_X_DOM2_DYNAMIC !== 'true'
@@ -193,87 +215,56 @@ export async function runDev(options: CliOptions & ServerOptions) {
             ) {
               return output('log', M['dev.watching.end'])
             }
-            if (changedFiles || utsFiles || hasBytesFiles) {
-              if (pages) {
+            if (pages) {
+              return output(
+                'log',
+                M['dev.watching.end.pages'].replace('{pages}', () => pages)
+              )
+            }
+            if (files || utsFiles || bytes || pendingFiles) {
+              if (isHarmony && !isBytecodeApp) {
                 return output(
                   'log',
-                  M['dev.watching.end.pages'].replace('{pages}', changedFiles)
+                  M['dev.watching.end.files'].replace('{files}', () => files)
                 )
               }
-              const bytesFiles = bytes ? parseBytesFiles(bytes) : []
-              if (hasBytesFiles && !bytesFiles.length) {
-                return output('log', M['dev.watching.end'])
+              const changes = collectChangedFiles(files, utsFiles, bytes)
+              if (failed) {
+                // 失败前已写入的产物重试时可能命中缓存，留到下次成功时一起通知。
+                if (!changes) {
+                  needsFullSyncAfterError = true
+                } else if (changes.length) {
+                  pendingFiles ??= new Set()
+                  for (const file of changes) pendingFiles.add(file)
+                }
+                return
               }
-              const incrementalFiles: string[] = JSON.parse(
-                changedFiles || '[]'
-              ).concat(JSON.parse(utsFiles || '[]'), bytesFiles)
+              const pending = pendingFiles
+              pendingFiles = undefined
+              if (!changes) return output('log', M['dev.watching.end'])
+              if (pending) {
+                // 只补报仍为普通文件的产物，文件缺失或变成目录时回退全量。
+                for (const file of pending) {
+                  if (!isBuildOutputFile(file)) {
+                    return output('log', M['dev.watching.end'])
+                  }
+                }
+                for (const file of changes) pending.add(file)
+              }
               return publishChangedFiles(
-                incrementalFiles,
+                pending ? [...pending] : changes,
                 isVaporApp ? process.env.UNI_COMPILE_SNAPSHOT_DIR : undefined
               )
             }
-          } else if (
-            options.platform === 'app-harmony' ||
-            options.platform === 'mp-harmony'
-          ) {
-            hasBytesFiles = !!getReportedBytesFiles()
-            // 动态化且没有uts插件变更时，输出变更文件列表
-            if (
-              process.env.UNI_APP_X_DOM2_DYNAMIC === 'true' &&
-              !utsChanged &&
-              !hasBytesFiles
-            ) {
-              const changed: string[] = []
-              const files = process.env.UNI_APP_CHANGED_FILES
-              process.env.UNI_APP_CHANGED_PAGES = ''
-              if (files) {
-                try {
-                  changed.push(...JSON.parse(files))
-                } catch {}
-              }
-              // 鸿蒙平台暂不启用 bytes 文件热更新。
-              process.env.UNI_APP_X_DOM2_BYTES_CHANGED_FILES = ''
-              if (!pagesJsonChanged && changed.length) {
-                return output(
-                  'log',
-                  M['dev.watching.end.files'].replace(
-                    '{files}',
-                    JSON.stringify(changed)
-                  )
-                )
-              }
-            }
-            // 鸿蒙平台cpp/uts插件变更需要整体编译
-            if (
-              process.env.UNI_APP_X_DOM2_CPP_CHANGED !== 'true' &&
-              !utsChanged &&
-              !hasBytesFiles
-            ) {
-              const files = process.env.UNI_APP_CHANGED_FILES
-              process.env.UNI_APP_CHANGED_FILES = ''
-              if (!pagesJsonChanged && files) {
-                return output(
-                  'log',
-                  M['dev.watching.end.files'].replace('{files}', files)
-                )
-              }
-            }
           }
-          // dom2 下仅 cpp/uts插件 变更需要整体编译
-          // 如果有changedFiles就增量输出，否则就不要输出，而是打印无变更，静态资源走额外的全量同步
-          // 之前之所以没有增量就全量同步，是为了兼容性，怕出意外。
-          if (process.env.UNI_APP_X_DOM2 === 'true') {
-            if (
-              process.env.UNI_APP_X_DOM2_CPP_CHANGED === 'true' ||
-              utsChanged ||
-              pagesJsonChanged
-            ) {
-              return output('log', M['dev.watching.end'])
-            }
-            // 没有cpp/uts插件变更，且没有增量js/bytes文件变更，就输出无变更
-            if (!changedFiles && !hasBytesFiles) {
-              return output('log', M['uvue.dev.watching.end.empty'])
-            }
+          if (failed) return
+          if (
+            process.env.UNI_APP_X_DOM2 === 'true' &&
+            process.env.UNI_APP_X_DOM2_CPP_CHANGED !== 'true' &&
+            !utsChanged &&
+            !pagesJsonChanged
+          ) {
+            return output('log', M['uvue.dev.watching.end.empty'])
           }
           return output('log', M['dev.watching.end'])
         } else if (event.code === 'END') {
@@ -283,14 +274,6 @@ export async function runDev(options: CliOptions & ServerOptions) {
               output('log', M['build.failed'])
               process.exit(0)
             }, 2000)
-          }
-        } else if (event.code === 'ERROR') {
-          // 失败的编译可能已经写入产物，重试时这些文件可能命中缓存。
-          needsFullSyncAfterError = isVaporApp
-          if (runByHBuilderX()) {
-            setTimeout(() => {
-              console.error(`Build failed with errors.`)
-            })
           }
         }
       }
@@ -381,14 +364,38 @@ function getReportedBytesFiles() {
   return files === '[]' ? '' : files
 }
 
-function parseBytesFiles(files: string): string[] {
-  try {
-    const parsed = JSON.parse(files)
-    return Array.isArray(parsed) &&
-      parsed.every((file) => typeof file === 'string' && file.length > 0)
-      ? parsed
-      : []
-  } catch {
-    return []
+function isBuildOutputFile(file: string) {
+  // 产物清单只包含相对路径，兼容两种路径分隔符。
+  if (path.win32.parse(file).root || file.split(/[\\/]/).includes('..')) {
+    return false
   }
+  try {
+    return fs.statSync(path.join(process.env.UNI_OUTPUT_DIR, file)).isFile()
+  } catch {
+    return false
+  }
+}
+
+function collectChangedFiles(...lists: string[]): string[] | undefined {
+  let changes: string[] | undefined
+  for (const list of lists) {
+    if (!list || list === '[]') continue
+    try {
+      const files = JSON.parse(list)
+      if (
+        !Array.isArray(files) ||
+        !files.every((file) => typeof file === 'string' && file.length > 0)
+      ) {
+        return
+      }
+      if (changes) {
+        for (const file of files) changes.push(file)
+      } else {
+        changes = files
+      }
+    } catch {
+      return
+    }
+  }
+  return changes || []
 }

@@ -339,7 +339,16 @@ const handleCompileResult = (
   result: CompileResult,
   pluginContext?: PluginContext
 ) => {
-  process.env.UNI_APP_UTS_CHANGED = 'true'
+  // 字节码模式下原生编译失败会写入空清单，不能覆盖同轮其他插件的成功标记。
+  if (
+    !result.errMsg ||
+    process.env.UNI_APP_UTS_CHANGED_FILES !== '[]' ||
+    process.env.UNI_APP_X_DOM2_DYNAMIC !== 'true' ||
+    process.env.UNI_PLATFORM !== 'app' ||
+    !isNormalCompileTarget()
+  ) {
+    process.env.UNI_APP_UTS_CHANGED = 'true'
+  }
   if (pluginContext) {
     result.deps.forEach((dep) => {
       pluginContext.addWatchFile(dep)
