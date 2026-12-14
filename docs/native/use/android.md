@@ -58,6 +58,7 @@ uni-openAppAuthorizeSetting-release.aar，uni-prompt-release.aar，uni-rpx2px-re
 ![](https://web-ext-storage.dcloud.net.cn/native/doc/android/main_libs_vapor_v2.png)
 
 ::: warning 注意
+v8-inspector-release.aar 和 debug-server-release.aar 仅为开发调试阶段使用，正式包不应包含
 HBuilderX 5.36-alpha 起，如果应用启用了 v8-icu 模块，需要将 app-runtime-release.aar 替换为 app-runtime-withicu-release.aar。详情参考[启用包含ICU功能的JS引擎](../../collocation/manifest-android.md#v8icu)。
 :::
 
