@@ -1,13 +1,14 @@
 import fs from 'fs'
 import path from 'path'
 import ts from 'typescript'
+import type { EffectScope } from 'vue'
 import {
   createScrollListener,
   disableScrollListener,
 } from '../../uni-core/src/helpers/scroll'
 import { normalizePageSelector } from '../src/helpers/pageSelector'
 
-describe('Web Vapor 页面区域滚动', () => {
+describe('Web 页面滚动', () => {
   let dom: any
   const globals = new Map<string, any>()
   const callbacks = new Map<number, FrameRequestCallback>()
@@ -19,8 +20,10 @@ describe('Web Vapor 页面区域滚动', () => {
   let pageScrollTo: Function
   let legacyPageScrollTo: Function
   let initPageScrollListener: Function
+  let loadPageScrollListener: (vapor: boolean, x: boolean) => Function
   let vue: typeof import('vue')
   const publishHandler = jest.fn()
+  const pageScopes: EffectScope[] = []
 
   beforeAll(() => {
     const { JSDOM } = jest.requireActual('jsdom')
@@ -94,16 +97,19 @@ describe('Web Vapor 页面区域滚动', () => {
       '../../x/service/api/route/utils': {},
       '../../x/framework/setup/page': {},
     }
-    const exports = {} as any
-    new Function(
-      'require',
-      'exports',
-      '__VAPOR__',
-      '__X__',
-      'UniViewJSBridge',
-      pageCode
-    )((id: string) => imports[id], exports, true, true, { publishHandler })
-    initPageScrollListener = exports.initPageScrollListener
+    loadPageScrollListener = (vapor, x) => {
+      const exports = {} as any
+      new Function(
+        'require',
+        'exports',
+        '__VAPOR__',
+        '__X__',
+        'UniViewJSBridge',
+        pageCode
+      )((id: string) => imports[id], exports, vapor, x, { publishHandler })
+      return exports.initPageScrollListener
+    }
+    initPageScrollListener = loadPageScrollListener(true, true)
   })
 
   beforeEach(() => {
@@ -114,6 +120,8 @@ describe('Web Vapor 页面区域滚动', () => {
   })
 
   afterEach(() => {
+    pageScopes.splice(0).forEach((scope) => scope.stop())
+    Object.assign(window, { pageYOffset: 0, scrollY: 0 })
     jest.clearAllTimers()
     jest.useRealTimers()
   })
@@ -145,6 +153,25 @@ describe('Web Vapor 页面区域滚动', () => {
     }) as typeof body.scrollTo
     getCurrentPage.mockReturnValue({ vm: { $: { body } } })
     return body
+  }
+
+  function createLegacyPage(id: number, disableScroll = false) {
+    const scope = vue.effectScope()
+    pageScopes.push(scope)
+    return {
+      instance: {
+        scope,
+        proxy: { $page: { id }, $basePage: { id } },
+        onPageScroll: [() => {}],
+        onReachBottom: [() => {}],
+      },
+      meta: vue.reactive({ disableScroll, navigationBar: {} }),
+    }
+  }
+
+  function dispatchPageScroll(scrollTop: number) {
+    Object.assign(window, { pageYOffset: scrollTop, scrollY: scrollTop })
+    document.dispatchEvent(new dom.window.Event('scroll'))
   }
 
   test('pageScrollTo 即时定位当前页，并约束在有效滚动范围内', () => {
@@ -556,5 +583,86 @@ describe('Web Vapor 页面区域滚动', () => {
     frame()
     expect(publishHandler).toHaveBeenCalledWith('onReachBottom', {}, -2)
     scope.stop()
+  })
+
+  test.each([false, true])(
+    '非蒸汽禁滚页保留触摸默认行为并拦截页面回弹事件（uni-app x=%s）',
+    (x) => {
+      const init = loadPageScrollListener(false, x)
+      const scrollable = createLegacyPage(1)
+      const disabled = createLegacyPage(2, true)
+      init(scrollable.instance, scrollable.meta)
+      frame()
+      dispatchPageScroll(30)
+      frame()
+      expect(publishHandler).toHaveBeenCalledWith(
+        'onPageScroll',
+        { scrollTop: 30 },
+        1
+      )
+
+      publishHandler.mockClear()
+      dispatchPageScroll(60)
+      init(disabled.instance, disabled.meta)
+      const textarea = document.createElement('textarea')
+      createBody().appendChild(textarea)
+      const touch = new dom.window.Event('touchmove', {
+        cancelable: true,
+        bubbles: true,
+      })
+      textarea.dispatchEvent(touch)
+      expect(touch.defaultPrevented).toBe(false)
+
+      dispatchPageScroll(-20)
+      frame()
+      jest.advanceTimersByTime(300)
+      expect(publishHandler).not.toHaveBeenCalled()
+    }
+  )
+
+  test('非蒸汽页面动态禁滚后清理触底检查，恢复时重新监听页面滚动', async () => {
+    const init = loadPageScrollListener(false, true)
+    const { instance, meta } = createLegacyPage(1)
+    const scrollHeight = jest
+      .spyOn(document.documentElement, 'scrollHeight', 'get')
+      .mockReturnValue(window.innerHeight + 500)
+    try {
+      init(instance, meta)
+      frame()
+      dispatchPageScroll(30)
+      frame()
+      expect(publishHandler).toHaveBeenCalledWith(
+        'onPageScroll',
+        { scrollTop: 30 },
+        1
+      )
+
+      publishHandler.mockClear()
+      meta.disableScroll = true
+      await vue.nextTick()
+      Object.assign(window, { scrollY: 500 })
+      jest.advanceTimersByTime(300)
+      dispatchPageScroll(-20)
+      frame()
+      expect(publishHandler).not.toHaveBeenCalled()
+
+      meta.disableScroll = false
+      await vue.nextTick()
+      frame()
+      dispatchPageScroll(500)
+      frame()
+      expect(publishHandler.mock.calls).toEqual([
+        ['onPageScroll', { scrollTop: 500 }, 1],
+        ['onReachBottom', {}, 1],
+      ])
+
+      publishHandler.mockClear()
+      dispatchPageScroll(50)
+      instance.scope.stop()
+      frame()
+      expect(publishHandler).not.toHaveBeenCalled()
+    } finally {
+      scrollHeight.mockRestore()
+    }
   })
 })

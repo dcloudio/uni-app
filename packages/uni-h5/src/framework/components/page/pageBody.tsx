@@ -12,8 +12,7 @@ import { getSafeAreaInsets } from '../../../helpers/safeArea'
 export default /*#__PURE__*/ defineSystemComponent({
   name: 'PageBody',
   setup(props, ctx) {
-    const pageMeta = (__UNI_FEATURE_PULL_DOWN_REFRESH__ &&
-      usePageMeta()) as UniApp.PageRouteMeta
+    const pageMeta = usePageMeta()
 
     const refreshRef = (__UNI_FEATURE_PULL_DOWN_REFRESH__ &&
       ref(null)) as Ref<null>
@@ -66,7 +65,11 @@ export default /*#__PURE__*/ defineSystemComponent({
         <>
           {pageRefreshTsx}
           <uni-page-wrapper ref={wrapperRef} {...pageRefresh.value}>
-            <uni-page-body>{renderSlot(ctx.slots, 'default')}</uni-page-body>
+            <uni-page-body
+              data-disable-scroll={pageMeta.disableScroll ? '' : undefined}
+            >
+              {renderSlot(ctx.slots, 'default')}
+            </uni-page-body>
             {pageResizeSensor}
           </uni-page-wrapper>
         </>

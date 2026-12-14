@@ -2,8 +2,10 @@ import {
   type ComponentInternalInstance,
   type ComponentPublicInstance,
   type ConcreteComponent,
+  type EffectScope,
   type VNode,
   computed,
+  effectScope,
   nextTick,
   onScopeDispose,
   watch,
@@ -13,7 +15,6 @@ import { type RouteLocationNormalizedLoaded, useRoute } from 'vue-router'
 import {
   type CreateScrollListenerOptions,
   createScrollListener,
-  disableScrollListener,
   getPageInstanceByChild,
   initPageInternalInstance,
   initPageVm,
@@ -371,29 +372,7 @@ function updateBodyScopeId(instance: ComponentInternalInstance) {
   curScopeId = scopeId!
 }
 
-const supportsPassive = /*#__PURE__*/ (() => {
-  let supportsPassive = false
-  try {
-    const opts = {} as AddEventListenerOptions
-    Object.defineProperty(opts, 'passive', {
-      get() {
-        /* istanbul ignore next */
-        supportsPassive = true
-      },
-    })
-    // https://github.com/facebook/flow/issues/285
-    window.addEventListener('test-passive', () => {}, opts)
-  } catch (e) {}
-  return supportsPassive
-})()
-
-const passiveOptions = supportsPassive
-  ? {
-      passive: false,
-    }
-  : false
-
-let curScrollListener: (evt: Event) => any
+let documentScrollScope: EffectScope | undefined
 
 //#if _X_VAPOR_
 const pageScrollCleanups = new WeakMap<ComponentInternalInstance, () => void>()
@@ -482,17 +461,8 @@ export function initPageScrollListener(
     return initVaporPageScrollListener(instance, pageMeta)
   }
   //#endif
-  document.removeEventListener('touchmove', disableScrollListener)
-  if (curScrollListener) {
-    document.removeEventListener('scroll', curScrollListener)
-  }
-  if (pageMeta.disableScroll) {
-    return document.addEventListener(
-      'touchmove',
-      disableScrollListener,
-      passiveOptions
-    )
-  }
+  // 非蒸汽模式下各页共用 document，切页时清理上一页的监听和待派发回调。
+  documentScrollScope?.stop()
 
   const { onPageScroll, onReachBottom } = instance
   const navigationBarTransparent = pageMeta.navigationBar.type === 'transparent'
@@ -512,42 +482,48 @@ export function initPageScrollListener(
       navigationBarTransparent
     )
   }
-  if (onReachBottom?.length) {
-    opts.onReachBottomDistance =
-      pageMeta.onReachBottomDistance || ON_REACH_BOTTOM_DISTANCE
-    opts.onReachBottom = () =>
-      UniViewJSBridge.publishHandler(ON_REACH_BOTTOM, {}, pageId)
+  const scope = instance.scope.run(() => effectScope())
+  if (!scope) {
+    return
   }
-  curScrollListener = createScrollListener(opts)
-  // 避免监听太早，直接触发了 scroll
-  requestAnimationFrame(() =>
-    document.addEventListener('scroll', curScrollListener)
-  )
-
-  if (__X__) {
+  documentScrollScope = scope
+  scope.run(() => {
+    onScopeDispose(() => {
+      documentScrollScope = undefined
+    })
     watch(
-      () => pageMeta.onReachBottomDistance,
-      (onReachBottomDistance) => {
-        if (!onReachBottom) {
+      [() => pageMeta.disableScroll, () => pageMeta.onReachBottomDistance],
+      ([disableScroll, onReachBottomDistance], _, onCleanup) => {
+        // 禁止页面滚动时忽略浏览器仍可能派发的回弹滚动事件。
+        if (disableScroll) {
           return
         }
-        opts.onReachBottomDistance =
-          onReachBottomDistance || ON_REACH_BOTTOM_DISTANCE
-        document.removeEventListener('scroll', curScrollListener)
-        curScrollListener = createScrollListener(opts)
-        document.addEventListener('scroll', curScrollListener)
-      }
-    )
-    watch(
-      () => pageMeta.disableScroll,
-      (disableScroll) => {
-        document.removeEventListener('touchmove', disableScrollListener)
-        if (disableScroll) {
-          return document.addEventListener('touchmove', disableScrollListener)
+
+        let active = true
+        if (onReachBottom?.length) {
+          opts.onReachBottomDistance =
+            onReachBottomDistance || ON_REACH_BOTTOM_DISTANCE
+          opts.onReachBottom = () => {
+            if (active) {
+              UniViewJSBridge.publishHandler(ON_REACH_BOTTOM, {}, pageId)
+            }
+          }
         }
-      }
+        const listener = createScrollListener(opts)
+        // 等待切页的初始滚动位置恢复，再开始监听。
+        const frame = requestAnimationFrame(() => {
+          document.addEventListener('scroll', listener)
+        })
+        onCleanup(() => {
+          active = false
+          cancelAnimationFrame(frame)
+          document.removeEventListener('scroll', listener)
+          listener.dispose()
+        })
+      },
+      { immediate: true, flush: 'sync' }
     )
-  }
+  })
 }
 
 function createOnPageScroll(
