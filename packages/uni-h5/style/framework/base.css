@@ -41,6 +41,14 @@ uni-page-wrapper {
   height: 100%;
 }
 
+uni-app uni-page-body[data-disable-scroll] {
+  /* 正文沿用 wrapper 扣除导航栏和 tabBar 后的高度，避免溢出撑开文档。 */
+  position: relative;
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden !important;
+}
+
 /* toast,modal,actionSheet,picker,layout */
 .uni-mask {
   position: fixed;

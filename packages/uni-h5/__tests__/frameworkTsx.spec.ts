@@ -566,6 +566,49 @@ describe('框架 TSX 动态行为', () => {
     }
   )
 
+  test('非蒸汽页面关闭下拉刷新功能时，正文仍能响应禁滚配置', async () => {
+    vue = vdomVue
+    global.__VAPOR__ = false
+    global.__UNI_FEATURE_PULL_DOWN_REFRESH__ = false
+    const meta = vue.reactive({ disableScroll: true })
+    const usePageRefresh = jest.fn()
+    const Component = load('page/pageBody', false, {
+      '@dcloudio/uni-components': {
+        ResizeSensor: stub(false, 'resize-stub'),
+      },
+      '../../setup/provide': { usePageMeta: () => meta },
+      './page-refresh/component.vue': { default: stub(false, 'refresh-stub') },
+      './page-refresh': { usePageRefresh },
+      '../../../helpers/safeArea': {},
+    })
+    const style = document.createElement('style')
+    style.textContent = fs.readFileSync(
+      path.join(root, 'packages/uni-h5/style/framework/base.css'),
+      'utf8'
+    )
+    document.head.appendChild(style)
+    try {
+      const host = mount(
+        vue.defineComponent({
+          setup: () => () => vue.h('uni-app', null, [vue.h(Component)]),
+        }),
+        false
+      )
+      const body = host.querySelector('uni-page-body')!
+      expect(body.hasAttribute('data-disable-scroll')).toBe(true)
+      expect(window.getComputedStyle(body).overflow).toBe('hidden')
+      expect(usePageRefresh).not.toHaveBeenCalled()
+
+      meta.disableScroll = false
+      await vue.nextTick()
+      expect(body.hasAttribute('data-disable-scroll')).toBe(false)
+      expect(window.getComputedStyle(body).overflow).not.toBe('hidden')
+    } finally {
+      style.remove()
+      global.__UNI_FEATURE_PULL_DOWN_REFRESH__ = true
+    }
+  })
+
   test('页面背景按 bodyRef 隔离，挂载前和主题更新时不写共享 body', async () => {
     const previous = document.body.style.getPropertyValue(
       '--background-color-content'
