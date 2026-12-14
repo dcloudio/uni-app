@@ -12,6 +12,83 @@
 
 ### 预置的 CSS 变量 @preset-var
 
+#### 颜色值 @var-color
+
+| 名称 | 类型 | 浅色默认值 | 深色默认值 | 兼容性 | 描述 |
+| :- | :- | :- | :- | :- | :- |
+| --uni-primary-color | color | #007aff | #409cff | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 主色，用于主要按钮、高亮和选中态 |
+| --uni-primary-pressed | color | #005fcc | #3188e8 | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 主色按下态颜色 |
+| --uni-primary-focus | color | rgba(0, 122, 255, 0.35) | rgba(64, 156, 255, 0.45) | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 主色聚焦态边框颜色 |
+| --uni-primary-disabled-bg | color | rgba(0, 122, 255, 0.6) | rgba(0, 122, 255, 0.6) | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 主色按钮禁用态背景色 |
+| --uni-primary-disabled-color | color | rgba(255,255,255,0.6) | rgba(255,255,255,0.6) | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 主色按钮禁用态前景色 |
+| --uni-system-blue | color | #007aff | #409cff | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 系统蓝色 |
+| --uni-system-green | color | #34c759 | #40d878 | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 系统绿色，用于成功、完成和通过等状态 |
+| --uni-system-indigo | color | #5856d6 | #818cff | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 系统靛蓝色，用于分类、标签或次级强调 |
+| --uni-system-orange | color | #ff9500 | #ff9f45 | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 系统橙色，用于警告或次要强调 |
+| --uni-system-red | color | #ff3b30 | #ff5b5f | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 系统红色，用于错误、危险和删除等操作 |
+| --uni-system-red-light | color | #fa5151 | #fa5151 | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 系统浅红色 |
+| --uni-system-yellow | color | #ffcc00 | #ffd65a | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 系统黄色，用于评分、待办或需注意的提示 |
+| --uni-text | color | #000000 | #d1d1d1 | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 主要文字颜色，用于主标题、正文、常规文字及边框箭头 |
+| --uni-secondary-text | color | rgba(60, 60, 67, 0.8) | rgba(255, 255, 255, 0.6) | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 次级文字颜色，用于副标题、辅助信息等次要文字 |
+| --uni-tertiary-text | color | rgba(60, 60, 67, 0.6) | rgba(255, 255, 255, 0.4) | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 三级文字颜色，用于列表项备注等较弱提示 |
+| --uni-quaternary-text | color | rgba(60, 60, 67, 0.3) | rgba(255, 255, 255, 0.24) | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 四级文字颜色，用于最低权重的辅助说明 |
+| --uni-link | color | #007aff | #409cff | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 超链接文字颜色 |
+| --uni-placeholder-text | color | rgba(60, 60, 67, 0.3) | rgba(255, 255, 255, 0.35) | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 输入占位文字颜色 |
+| --uni-disabled-text | color | rgba(60, 60, 67, 0.3) | rgba(255, 255, 255, 0.4) | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 禁用文字颜色 |
+| --uni-field-fill | color | #ffffff | #232323 | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 填选类组件背景色，用于 checkbox、radio 未选中背景，以及非 bare 模式下 easyinput、combobox、data-picker、calendar-picker 的输入区域背景 |
+| --uni-button-fill | color | #f8f8f8 | #343434 | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 有边框可点击组件背景色，用于非 primary 且非 plain 的 button |
+| --uni-noborder-click-fill | color | #e9e9e9 | #343434 | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 无边框可点击组件背景色，用于 switch、slider 未选中区域及 number-box |
+| --uni-disabled-bg | color | rgba(0, 0, 0, 0.04) | rgba(255, 255, 255, 0.04) | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 禁用表单项背景色 |
+| --uni-tabbar-bg | color | #f7f7f7 | #222222 | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | tabBar 背景色 |
+| --uni-page-bg | color | #ffffff | #191919 | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 页面主背景色 |
+| --uni-secondary-bg | color | #f2f2f7 | #222222 | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 次级内容区域背景色，位于页面主背景之上 |
+| --uni-tertiary-bg | color | #ffffff | #2c2c2c | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 第三级内容区域背景色，位于次级内容区域内部 |
+| --uni-page-include-card-group-bg | color | #f2f2f7 | #191919 | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 包含卡片分组的页面背景色 |
+| --uni-card-group-bg | color | #ffffff | #222222 | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 卡片分组背景色 |
+| --uni-card-group-secondary-bg | color | #f2f2f7 | #2b2b2b | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 次级卡片分组背景色 |
+| --uni-hover-bg | color | rgba(0, 0, 0, 0.04) | rgba(255, 255, 255, 0.06) | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 鼠标悬停时的背景色 |
+| --uni-dropdown-bg | color | #ffffff | #252525 | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 下拉弹层背景色 |
+| --uni-modal-bg | color | #ffffff | #272727 | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 对话框、模态框和警告弹层的主背景色 |
+| --uni-sheet-bg | color | #ffffff | #2c2c2c | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 底部弹出面板主背景色 |
+| --uni-modal-secondary-bg | color | #f2f2f7 | #333333 | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 弹层内部次级区域背景色 |
+| --uni-modal-overlay | color | rgba(0, 0, 0, 0.3) | rgba(0, 0, 0, 0.55) | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 模态弹层后方的页面遮罩颜色 |
+| --uni-sheet-overlay | color | rgba(0, 0, 0, 0.3) | rgba(0, 0, 0, 0.55) | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 底部弹出面板后方的页面遮罩颜色 |
+| --uni-popover-shadow | color | rgba(0, 0, 0, 0.12) | rgba(0, 0, 0, 0.28) | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 浮动弹层阴影颜色 |
+| --uni-modal-shadow | color | rgba(0, 0, 0, 0.16) | rgba(0, 0, 0, 0.34) | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 模态弹层阴影颜色 |
+| --uni-separator | color | #e7e7e8 | #38383b | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 不透明分割线颜色 |
+| --uni-separator-glass | color | rgba(60, 60, 67, 0.29) | rgba(255, 255, 255, 0.1) | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 半透明分割线颜色，适用于玻璃材质效果 |
+| --uni-border | color | #e5e5e5 | #383838 | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 组件边框颜色 |
+| --uni-system-gray | color | #8e8e93 | #999999 | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 系统灰色，用于图标、边框或占位图形 |
+| --uni-system-gray-2 | color | #aeaeb2 | #777777 | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 系统二级灰色，用于图标、边框或占位图形 |
+| --uni-system-gray-3 | color | #c7c7cc | #606060 | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 系统三级灰色，用于图标、边框或占位图形 |
+| --uni-system-gray-4 | color | #d1d1d6 | #484848 | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 系统四级灰色，用于图标、边框或占位图形 |
+| --uni-system-gray-5 | color | #e5e5ea | #353535 | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 系统五级灰色，用于图标、边框或占位图形 |
+| --uni-system-gray-6 | color | #f2f2f7 | #252525 | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 系统六级灰色，用于图标、边框或占位图形 |
+
+#### 长度值 @var-length
+
+| 名称 | 类型 | 浅色默认值 | 深色默认值 | 兼容性 | 描述 |
+| :- | :- | :- | :- | :- | :- |
+| --uni-field-min-height | length | 32px | 32px | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 表单输入区域最小高度 |
+| --uni-field-padding-left | length | 8px | 8px | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 表单输入区域左内边距 |
+| --uni-field-border-radius | length | 5px | 5px | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 表单输入区域圆角半径 |
+| --uni-field-icon-size | length | 30px | 30px | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 表单输入区域图标尺寸 |
+| --uni-dropdown-border-radius | length | 6px | 6px | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 下拉弹层圆角半径 |
+| --uni-sheet-border-radius | length | 16px | 16px | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 底部弹出面板圆角半径 |
+| --uni-tabbar-height | length | 50px | 50px | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | tabBar 高度 |
+
+#### 安全区
+
+| 名称 | 兼容性 | 描述 |
+| :- | :- | :- |
+| --uni-safe-area-inset-top | 运行环境: Vapor; Web: 4.52; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.52; Android: 4.51; iOS: 4.51; HarmonyOS: x | 页面安全区域距离顶部边界距离，单位为px |
+| --uni-safe-area-inset-bottom | 运行环境: Vapor; Web: 4.52; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.52; Android: 4.51; iOS: 4.51; HarmonyOS: x | 页面安全区域距离底部边界距离，单位为px |
+| --uni-safe-area-inset-left | 运行环境: Vapor; Web: 4.52; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.52; Android: 4.51; iOS: 4.51; HarmonyOS: x | 页面安全区域距离左边边界距离，单位为px |
+| --uni-safe-area-inset-right | 运行环境: Vapor; Web: 4.52; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.52; Android: 4.51; iOS: 4.51; HarmonyOS: x | 页面安全区域距离右边边界距离，单位为px |
+| --status-bar-height | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 系统状态栏高度 |
+| ~~--window-top~~ | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 内容区域距离顶部的距离，已废弃，推荐使用 --uni-safe-area-inset-top |
+| ~~--window-bottom~~ | 运行环境: Vapor; Web: 4.0; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 内容区域距离底部的距离，已废弃，推荐使用 --uni-safe-area-inset-bottom |
+
 - `--status-bar-height`的使用场景：当设置pages.json中的 `"navigationStyle":"custom"` 取消原生导航栏后，由于窗体为沉浸式，占据了状态栏位置。此时可以使用一个高度为 `var(--status-bar-height)` 的 view 放在页面顶部，避免页面内容出现在状态栏上。App平台自4.61版本开始自动响应状态栏高度的变化动态调整页面布局
 - `--uni-safe-area-inset-xxx` 的使用场景：
   1. `--uni-safe-area-inset-xxx`为安全区域边界到`position: fixed;`定位相对的区域边界距离。其中安全区域已规避LeftWindow、TopWindow、RightWindow、NavigationBar、TabBar。
@@ -24,6 +101,151 @@
   2. 这2个css变量未包含left、right，宽屏适配和横屏时无法友好兼容
   3. 这2个css变量的命名未包含 `uni` 前缀，容易和开发者的代码中的自定义css变量命名冲突。
 - 小程序平台目前支持 `--status-bar-height` 和 `--uni-safe-area-inset-bottom`，其他css变量均为0px。
+
+### 示例 
+ 示例为[hello uni-app x alpha分支](https://gitcode.com/dcloud/hello-uni-app-x/blob/prod_alpha/pages/CSS/variable/variable.uvue)，与最新HBuilderX Alpha版同步。与最新正式版同步的master分支示例[另见](https://gitcode.com/dcloud/hello-uni-app-x/blob/master//pages/CSS/variable/variable.uvue) 
+::: preview https://hellouniappx.dcloud.net.cn/web/#/pages/CSS/variable/variable
+
+> appRedirect https://hellouniappx.dcloud.net.cn/appredirect.html?path=pages/CSS/variable/variable
+
+>示例
+```vue
+<template>
+  <view class="page">
+    <view class="status-bar-height">
+      <text class="light-label">通过var(--status-bar-height)获取状态栏高度</text>
+    </view>
+    <view class="status-bar-window" :style="{ height: statusBarHeight + 'px' }">
+      <text class="dark-label">通过uni.getWindowInfo获取状态栏高度</text>
+    </view>
+    <view class="status-bar-unipage" :style="{ height: statusBarHeight2 + 'px' }">
+      <text class="dark-label">通过this.$page.statusBarHeight获取状态栏高度</text>
+    </view>
+    <view class="window-top">
+      <text class="light-label">window top</text>
+    </view>
+    <view class="window-bottom">
+      <text class="light-label">window bottom</text>
+    </view>
+
+    <view class="uni-safe-area-inset-top">
+      <text class="dark-label">height:var(--uni-safe-area-inset-top)</text>
+    </view>
+    <view class="uni-safe-area-inset-left">
+      <text class="dark-label">height:var(--uni-safe-area-inset-left)</text>
+    </view>
+    <view class="uni-safe-area-inset-right">
+      <text class="light-label">height:var(--uni-safe-area-inset-right)</text>
+    </view>
+    <view class="uni-safe-area-inset-bottom">
+      <text class="dark-label">height:var(--uni-safe-area-inset-bottom)</text>
+    </view>
+    <view class="uni-fixed-bottom">
+      <text class="light-label">此区域应显示在安全区域内</text>
+    </view>
+  </view>
+</template>
+
+<script setup lang="ts">
+
+  const statusBarHeight = ref(0)
+  const statusBarHeight2 = ref(0)
+
+  const instance = getCurrentInstance()
+
+  onReady(() => {
+    statusBarHeight.value = uni.getWindowInfo().statusBarHeight
+    statusBarHeight2.value = instance?.proxy?.$page?.statusBarHeight ?? 0
+  })
+</script>
+
+<style>
+  .page {
+    flex: 1;
+  }
+
+  .dark-label {
+    color: #1a1a1a;
+  }
+
+  .light-label {
+    color: #ffffff;
+  }
+
+  .status-bar-height {
+    height: var(--status-bar-height);
+    align-items: center;
+    justify-content: center;
+    background-color: red;
+  }
+
+  .status-bar-window {
+    background-color: yellow;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .status-bar-unipage {
+    align-items: center;
+    justify-content: center;
+    background-color: greenyellow;
+  }
+
+  .window-top {
+    height: var(--window-top);
+    align-items: center;
+    background-color: green;
+    margin: 2px 0px;
+  }
+
+  .window-bottom {
+    height: var(--window-bottom);
+    align-items: center;
+    background-color: blue;
+    margin: 2px 0px;
+  }
+
+  .uni-safe-area-inset-top {
+    height: var(--uni-safe-area-inset-top);
+    align-items: center;
+    background-color: yellow;
+    margin: 2px 0px;
+  }
+
+  .uni-safe-area-inset-left {
+    height: var(--uni-safe-area-inset-left);
+    align-items: center;
+    background-color: greenyellow;
+    margin: 2px 0px;
+  }
+
+  .uni-safe-area-inset-right {
+    height: var(--uni-safe-area-inset-right, 60px);
+    align-items: center;
+    background-color: saddlebrown;
+    margin: 2px 0px;
+  }
+
+  .uni-safe-area-inset-bottom {
+    height: var(--uni-safe-area-inset-bottom);
+    align-items: center;
+    background-color: salmon;
+    margin: 2px 0px;
+  }
+
+  .uni-fixed-bottom {
+    position: fixed;
+    left: var(--uni-safe-area-inset-left);
+    right: var(--uni-safe-area-inset-right);
+    bottom: var(--uni-safe-area-inset-bottom);
+    align-items: center;
+    background-color: blueviolet;
+  }
+</style>
+
+```
+
+:::
 
 ### 自定义 CSS 变量 @customvar
 > HBuilderX4.71起 App平台支持自定义变量
