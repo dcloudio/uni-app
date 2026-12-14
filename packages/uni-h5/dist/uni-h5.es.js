@@ -1,4 +1,4 @@
-import { withModifiers, createVNode, getCurrentInstance, ref, openBlock, createElementBlock, defineComponent, provide, computed, watch, onUnmounted, inject, onBeforeUnmount, mergeProps, reactive, injectHook, isReactive, nextTick, onActivated, onMounted, onBeforeMount, withDirectives, vShow, shallowRef, watchEffect, isVNode, Fragment, markRaw, Comment, createTextVNode, h, renderSlot, logError, createElementVNode, toDisplayString, unref, onBeforeActivate, onBeforeDeactivate, createBlock, onDeactivated, createApp, Transition, effectScope, renderList, withCtx, KeepAlive, resolveDynamicComponent, normalizeStyle } from "vue";
+import { withModifiers, createVNode, getCurrentInstance, ref, openBlock, createElementBlock, defineComponent, provide, computed, watch, onUnmounted, inject, onBeforeUnmount, mergeProps, reactive, injectHook, isReactive, nextTick, effectScope, onScopeDispose, onActivated, onMounted, onBeforeMount, withDirectives, vShow, shallowRef, watchEffect, isVNode, Fragment, markRaw, Comment, createTextVNode, h, renderSlot, logError, createElementVNode, toDisplayString, unref, onBeforeActivate, onBeforeDeactivate, createBlock, onDeactivated, createApp, Transition, renderList, withCtx, KeepAlive, resolveDynamicComponent, normalizeStyle } from "vue";
 import { isArray, isString, extend, remove, stringifyStyle, parseStringStyle, isPlainObject, isFunction, capitalize, camelize, hasOwn, isObject, toRawType, makeMap as makeMap$1, isPromise, hyphenate, invokeArrayFns as invokeArrayFns$1 } from "@vue/shared";
 import { once, UNI_STORAGE_LOCALE, I18N_JSON_DELIMITERS, Emitter, resolveComponentInstance, isComponentInternalInstance, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, removeLeadingSlash, passive, initCustomDatasetOnce, resolveOwnerVm, resolveOwnerEl, ON_WXS_INVOKE_CALL_METHOD, normalizeTarget, ON_RESIZE, ON_APP_ENTER_FOREGROUND, ON_APP_ENTER_BACKGROUND, ON_SHOW, ON_HIDE, ON_PAGE_SCROLL, ON_REACH_BOTTOM, EventChannel, createRpx2Unit, defaultRpx2Unit, parseQuery, NAVBAR_HEIGHT, ON_ERROR, callOptions, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, PRIMARY_COLOR, getLen, getCustomDataset, parseUrl, ON_THEME_CHANGE, ON_UNLOAD, ON_REACH_BOTTOM_DISTANCE, SCHEME_RE, DATA_RE, LINEFEED, debounce, isUniLifecycleHook, decodedQuery, UTSJSONObject, ON_LOAD, UniLifecycleHooks, invokeCreateErrorHandler, invokeCreateVueAppHook, WEB_INVOKE_APPSERVICE, ON_WEB_INVOKE_APP_SERVICE, updateElementStyle, OFF_THEME_CHANGE, addFont, ON_NAVIGATION_BAR_CHANGE, scrollTo, onCreateVueApp, formatDateTime, RESPONSIVE_MIN_WIDTH, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_PULL_DOWN_REFRESH } from "@dcloudio/uni-shared";
 import { onCreateVueApp as onCreateVueApp2 } from "@dcloudio/uni-shared";
@@ -1142,9 +1142,6 @@ function invokeHook(vm, name, args) {
   }
   return hooks && invokeArrayFns(hooks, args);
 }
-function disableScrollListener(evt) {
-  evt.preventDefault();
-}
 let testReachBottomTimer;
 let lastScrollHeight = 0;
 function createScrollListener({
@@ -1297,7 +1294,7 @@ function getPageInstanceByChild(child) {
 }
 const LONGPRESS_TIMEOUT = 350;
 const LONGPRESS_THRESHOLD = 10;
-const passiveOptions$4 = /* @__PURE__ */ passive(true);
+const passiveOptions$3 = /* @__PURE__ */ passive(true);
 let longPressTimer;
 function clearLongPressTimer() {
   if (longPressTimer) {
@@ -1341,10 +1338,10 @@ function touchmove(evt) {
   }
 }
 function initLongPress() {
-  window.addEventListener("touchstart", touchstart, passiveOptions$4);
-  window.addEventListener("touchmove", touchmove, passiveOptions$4);
-  window.addEventListener("touchend", clearLongPressTimer, passiveOptions$4);
-  window.addEventListener("touchcancel", clearLongPressTimer, passiveOptions$4);
+  window.addEventListener("touchstart", touchstart, passiveOptions$3);
+  window.addEventListener("touchmove", touchmove, passiveOptions$3);
+  window.addEventListener("touchend", clearLongPressTimer, passiveOptions$3);
+  window.addEventListener("touchcancel", clearLongPressTimer, passiveOptions$3);
 }
 function checkValue$1(value, defaultValue) {
   const newValue = Number(value);
@@ -7723,37 +7720,9 @@ function updateBodyScopeId(instance2) {
   scopeId && body.setAttribute(scopeId, "");
   curScopeId = scopeId;
 }
-const supportsPassive = /* @__PURE__ */ (() => {
-  let supportsPassive2 = false;
-  try {
-    const opts = {};
-    Object.defineProperty(opts, "passive", {
-      get() {
-        supportsPassive2 = true;
-      }
-    });
-    window.addEventListener("test-passive", () => {
-    }, opts);
-  } catch (e2) {
-  }
-  return supportsPassive2;
-})();
-const passiveOptions$3 = supportsPassive ? {
-  passive: false
-} : false;
-let curScrollListener;
+let documentScrollScope;
 function initPageScrollListener(instance2, pageMeta) {
-  document.removeEventListener("touchmove", disableScrollListener);
-  if (curScrollListener) {
-    document.removeEventListener("scroll", curScrollListener);
-  }
-  if (pageMeta.disableScroll) {
-    return document.addEventListener(
-      "touchmove",
-      disableScrollListener,
-      passiveOptions$3
-    );
-  }
+  documentScrollScope == null ? void 0 : documentScrollScope.stop();
   const { onPageScroll, onReachBottom } = instance2;
   const navigationBarTransparent = pageMeta.navigationBar.type === "transparent";
   if (!(onPageScroll == null ? void 0 : onPageScroll.length) && !(onReachBottom == null ? void 0 : onReachBottom.length) && !navigationBarTransparent) {
@@ -7768,14 +7737,44 @@ function initPageScrollListener(instance2, pageMeta) {
       navigationBarTransparent
     );
   }
-  if (onReachBottom == null ? void 0 : onReachBottom.length) {
-    opts.onReachBottomDistance = pageMeta.onReachBottomDistance || ON_REACH_BOTTOM_DISTANCE;
-    opts.onReachBottom = () => UniViewJSBridge.publishHandler(ON_REACH_BOTTOM, {}, pageId);
+  const scope2 = instance2.scope.run(() => effectScope());
+  if (!scope2) {
+    return;
   }
-  curScrollListener = createScrollListener(opts);
-  requestAnimationFrame(
-    () => document.addEventListener("scroll", curScrollListener)
-  );
+  documentScrollScope = scope2;
+  scope2.run(() => {
+    onScopeDispose(() => {
+      documentScrollScope = void 0;
+    });
+    watch(
+      [() => pageMeta.disableScroll, () => pageMeta.onReachBottomDistance],
+      ([disableScroll, onReachBottomDistance], _, onCleanup) => {
+        if (disableScroll) {
+          return;
+        }
+        let active = true;
+        if (onReachBottom == null ? void 0 : onReachBottom.length) {
+          opts.onReachBottomDistance = onReachBottomDistance || ON_REACH_BOTTOM_DISTANCE;
+          opts.onReachBottom = () => {
+            if (active) {
+              UniViewJSBridge.publishHandler(ON_REACH_BOTTOM, {}, pageId);
+            }
+          };
+        }
+        const listener2 = createScrollListener(opts);
+        const frame = requestAnimationFrame(() => {
+          document.addEventListener("scroll", listener2);
+        });
+        onCleanup(() => {
+          active = false;
+          cancelAnimationFrame(frame);
+          document.removeEventListener("scroll", listener2);
+          listener2.dispose();
+        });
+      },
+      { immediate: true, flush: "sync" }
+    );
+  });
 }
 function createOnPageScroll(pageId, onPageScroll, navigationBarTransparent) {
   return (scrollTop) => {
@@ -28583,7 +28582,7 @@ function usePageRefresh(refreshRef, pageMeta = usePageMeta()) {
 const PageBody = /* @__PURE__ */ defineSystemComponent({
   name: "PageBody",
   setup(props2, ctx) {
-    const pageMeta = __UNI_FEATURE_PULL_DOWN_REFRESH__ && usePageMeta();
+    const pageMeta = usePageMeta();
     const refreshRef = __UNI_FEATURE_PULL_DOWN_REFRESH__ && ref(null);
     const wrapperRef = ref(null);
     const _pageRefresh = __UNI_FEATURE_PULL_DOWN_REFRESH__ && (pageMeta.enablePullDownRefresh || false) ? usePageRefresh(refreshRef) : null;
@@ -28600,7 +28599,9 @@ const PageBody = /* @__PURE__ */ defineSystemComponent({
       const pageResizeSensor = null;
       return createVNode(Fragment, null, [pageRefreshTsx, createVNode("uni-page-wrapper", mergeProps({
         "ref": wrapperRef
-      }, pageRefresh.value), [createVNode("uni-page-body", null, [renderSlot(ctx.slots, "default")]), pageResizeSensor], 16)]);
+      }, pageRefresh.value), [createVNode("uni-page-body", {
+        "data-disable-scroll": pageMeta.disableScroll ? "" : void 0
+      }, [renderSlot(ctx.slots, "default")], 8, ["data-disable-scroll"]), pageResizeSensor], 16)]);
     };
   }
 });
