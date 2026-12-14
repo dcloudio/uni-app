@@ -66,7 +66,7 @@ describe('mp-alipay: conditional externalClass 2.0', () => {
     restoreEnv('UNI_INPUT_DIR', originalInputDir)
   })
 
-  test('使用条件编译后的 script 分析 externalClasses', () => {
+  test('父页面无 script 时能识别 UTS 子组件条件编译后的 externalClasses', () => {
     assert(
       '<external-class-conditional alipay-class="foo" weixin-class="bar"/>',
       '<external-class-conditional alipay-class="-a-foo -p-foo" u-i="10a73a5e-0" u-p="{{a||\'\'}}"/>',
@@ -77,7 +77,7 @@ describe('mp-alipay: conditional externalClass 2.0', () => {
       {
         filename,
         isX: true,
-        expressionPlugins: ['typescript'],
+        expressionPlugins: [],
         nodeTransforms: [resolveExternalClassComponent],
       }
     )
