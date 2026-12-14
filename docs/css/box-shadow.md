@@ -6,7 +6,10 @@ CSS box-shadow 属性用于在元素的框架上添加阴影效果。你可以�
 
 
 ### uni-app x 兼容性 <Help />
-运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| Vapor | 4.0 | 5.21 | 5.11 | 5.0 |
+| VDOM |  | 3.9 | 4.11 | 4.61 |
 
 
 ### App平台拍平（flatten）兼容性 <Help /> @flatten_compatibility
@@ -34,8 +37,8 @@ box-shadow: none | <shadow>#;
 ### box-shadow 的属性值
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
-| inset | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: x | 如果没有指定inset，默认阴影在边框外，即阴影向外扩散。<br/>      使用 inset 关键字会使得阴影落在盒子内部，这样看起来就像是内容被压低了。此时阴影会在边框之内 (即使是透明边框）、背景之上、内容之下。 |
-| none | 运行环境: Vapor; Web: 4.0; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | No shadow. |
+| inset | Web: 4.0<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: x | 如果没有指定inset，默认阴影在边框外，即阴影向外扩散。<br/>      使用 inset 关键字会使得阴影落在盒子内部，这样看起来就像是内容被压低了。此时阴影会在边框之内 (即使是透明边框）、背景之上、内容之下。 |
+| none | Web: 4.0<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | No shadow. |
 
 
 

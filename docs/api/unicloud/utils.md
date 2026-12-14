@@ -1,14 +1,14 @@
-::: sourceCode
 ## onResponse(callback) @onresponse
 
-> issues: https://issues.dcloud.net.cn/?mid=api.unicloud.utils.onResponse
+[issues](<https://issues.dcloud.net.cn/?mid=api.unicloud.utils.onResponse>)
 
-:::
 
 监听响应事件
 
 ### onResponse 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 阿里云 3.9，腾讯云 3.91，支付宝云 3.98; iOS: 4.11; HarmonyOS: 4.61
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=onResponse&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onResponse&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 阿里云 3.9，腾讯云 3.91，支付宝云 3.98 | 4.11 | 4.61 |
 
 
 ### 参数 
@@ -30,17 +30,17 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 阿里云 3.
 
 
 
-::: sourceCode
 ## offResponse(callback) @offresponse
 
-> issues: https://issues.dcloud.net.cn/?mid=api.unicloud.utils.offResponse
+[issues](<https://issues.dcloud.net.cn/?mid=api.unicloud.utils.offResponse>)
 
-:::
 
 移除响应事件监听
 
 ### offResponse 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 阿里云 3.9，腾讯云 3.91，支付宝云 3.98; iOS: 4.11; HarmonyOS: 4.61
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=offResponse&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offResponse&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 阿里云 3.9，腾讯云 3.91，支付宝云 3.98 | 4.11 | 4.61 |
 
 
 ### 参数 
@@ -62,17 +62,17 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 阿里云 3.
 
 
 
-::: sourceCode
 ## onRefreshToken(callback) @onrefreshtoken
 
-> issues: https://issues.dcloud.net.cn/?mid=api.unicloud.utils.onRefreshToken
+[issues](<https://issues.dcloud.net.cn/?mid=api.unicloud.utils.onRefreshToken>)
 
-:::
 
 监听token刷新事件
 
 ### onRefreshToken 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 阿里云 3.9，腾讯云 3.91，支付宝云 3.98; iOS: 4.11; HarmonyOS: 4.61
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=onRefreshToken&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onRefreshToken&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 阿里云 3.9，腾讯云 3.91，支付宝云 3.98 | 4.11 | 4.61 |
 
 
 ### 参数 
@@ -93,17 +93,17 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 阿里云 3.
 
 
 
-::: sourceCode
 ## offRefreshToken(callback) @offrefreshtoken
 
-> issues: https://issues.dcloud.net.cn/?mid=api.unicloud.utils.offRefreshToken
+[issues](<https://issues.dcloud.net.cn/?mid=api.unicloud.utils.offRefreshToken>)
 
-:::
 
 移除token刷新事件监听
 
 ### offRefreshToken 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 阿里云 3.9，腾讯云 3.91，支付宝云 3.98; iOS: 4.11; HarmonyOS: 4.61
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=offRefreshToken&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offRefreshToken&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 阿里云 3.9，腾讯云 3.91，支付宝云 3.98 | 4.11 | 4.61 |
 
 
 ### 参数 
@@ -124,17 +124,17 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 阿里云 3.
 
 
 
-::: sourceCode
 ## getCurrentUserInfo() @getcurrentuserinfo
 
-> issues: https://issues.dcloud.net.cn/?mid=api.unicloud.utils.getCurrentUserInfo
+[issues](<https://issues.dcloud.net.cn/?mid=api.unicloud.utils.getCurrentUserInfo>)
 
-:::
 
 获取token内缓存的用户信息
 
 ### getCurrentUserInfo 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 阿里云 3.9，腾讯云 3.91，支付宝云 3.98; iOS: 4.11; HarmonyOS: 4.61
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getCurrentUserInfo&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getCurrentUserInfo&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 阿里云 3.9，腾讯云 3.91，支付宝云 3.98 | 4.11 | 4.61 |
 
 
 
@@ -157,17 +157,17 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 阿里云 3.
 
 
 
-::: sourceCode
 ## connectWebSocket(options) @connectwebsocket
 
-> issues: https://issues.dcloud.net.cn/?mid=api.unicloud.utils.connectWebSocket
+[issues](<https://issues.dcloud.net.cn/?mid=api.unicloud.utils.connectWebSocket>)
 
-:::
 
 连接 WebSocket
 
 ### connectWebSocket 兼容性 <Help /> 
-Web: 4.24; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.28; iOS: 4.24; HarmonyOS: 4.61
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=connectWebSocket&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=connectWebSocket&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.24 | 4.41 | 5.31 | 4.28 | 4.24 | 4.61 |
 
 
 ### 参数 

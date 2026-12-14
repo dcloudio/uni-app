@@ -61,11 +61,16 @@ Promise 对象表示异步操作最终的完成（或失败）以及其结果值
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 3.9; iOS: 4.31; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | 4.31 | √ |
 
 
 ### Constructor(fn)
@@ -127,11 +132,16 @@ Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 3.9; iOS: 4.31; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | 4.31 | √ |
 
 
 ## 实例方法
@@ -204,11 +214,16 @@ Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 3.9; iOS: 4.31; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | 4.31 | √ |
 
 
 ### then(onFulfilled, onRejected?)
@@ -283,11 +298,16 @@ Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 3.9; iOS: 4.31; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | 4.31 | √ |
 
 
 ### then(onFulfilled, onRejected?)
@@ -362,11 +382,16 @@ Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 3.9; iOS: 4.31; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | 4.31 | √ |
 
 
 ### then(onFulfilled, onRejected?)
@@ -441,11 +466,16 @@ Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 3.9; iOS: 4.31; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | 4.31 | √ |
 
 
 ### then(onFulfilled, onRejected?)
@@ -520,11 +550,16 @@ Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 3.9; iOS: 4.31; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | 4.31 | √ |
 
 
 ### catch()
@@ -588,11 +623,16 @@ Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 3.9; iOS: 4.31; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | 4.31 | √ |
 
 
 ### catch(onRejected)
@@ -660,11 +700,16 @@ Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 3.9; iOS: 4.31; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | 4.31 | √ |
 
 
 ### catch(onRejected)
@@ -732,11 +777,16 @@ Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 3.9; iOS: 4.31; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | 4.31 | √ |
 
 
 ### catch(onRejected)
@@ -804,11 +854,16 @@ Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 3.9; iOS: 4.31; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | 4.31 | √ |
 
 
 ### catch(onRejected)
@@ -876,11 +931,16 @@ Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 3.9; iOS: 4.31; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | 4.31 | √ |
 
 
 ### finally(callback)
@@ -953,11 +1013,16 @@ Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 3.9; iOS: 4.31; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | 4.31 | √ |
 
 
 ### resolve()
@@ -1009,11 +1074,16 @@ Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 3.9; iOS: 4.31; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | 4.31 | √ |
 
 
 ### resolve(value)
@@ -1069,11 +1139,16 @@ Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 3.9; iOS: 4.31; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | 4.31 | √ |
 
 
 ### resolve(value)
@@ -1129,11 +1204,16 @@ Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 3.9; iOS: 4.31; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | 4.31 | √ |
 
 
 ### reject(value?)
@@ -1188,11 +1268,16 @@ Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 3.9; iOS: 4.31; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | 4.31 | √ |
 
 
 ### all(arr)
@@ -1259,11 +1344,16 @@ Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 3.9; iOS: 4.31; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | 4.31 | √ |
 
 
 ### race(arr)
@@ -1325,11 +1415,16 @@ Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 3.9; iOS: 4.31; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | 4.31 | √ |
 
 
 ### any(arr)
@@ -1408,11 +1503,16 @@ Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 3.9; iOS: 4.31; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | 4.31 | √ |
 
 
 ### allSettled(arr)
@@ -1476,11 +1576,16 @@ Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 3.9; iOS: 4.31; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: 4.31; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | 4.31 | √ |
 
 
 

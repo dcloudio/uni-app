@@ -1,17 +1,14 @@
-::: sourceCode
 ## uni.addInterceptor(name, interceptor) @addinterceptor
 
-> issues: https://issues.dcloud.net.cn/?mid=api.base.interceptor.addInterceptor
+[issues](<https://issues.dcloud.net.cn/?mid=api.base.interceptor.addInterceptor>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-interceptor>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-interceptor
-
-:::
 
 添加拦截器
 
 ### addInterceptor 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.97; iOS: 4.11; HarmonyOS: 4.61
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=addInterceptor&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=addInterceptor&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 3.97 | 4.11 | 4.61 |
 
 
 ### 参数 
@@ -27,20 +24,17 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.97; iOS: 4
 
 
 
-::: sourceCode
 ## uni.removeInterceptor(name, interceptor?) @removeinterceptor
 
-> issues: https://issues.dcloud.net.cn/?mid=api.base.interceptor.removeInterceptor
+[issues](<https://issues.dcloud.net.cn/?mid=api.base.interceptor.removeInterceptor>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-interceptor>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-interceptor
-
-:::
 
 删除拦截器
 
 ### removeInterceptor 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.97; iOS: 4.11; HarmonyOS: 4.61
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=removeInterceptor&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=removeInterceptor&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 3.97 | 4.11 | 4.61 |
 
 
 ### 参数 
@@ -219,7 +213,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.97; iOS: 4
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 
 
 ## 蒸汽模式常见API拦截器支持情况

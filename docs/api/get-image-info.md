@@ -1,30 +1,27 @@
-::: sourceCode
 ## uni.getImageInfo(options) @getimageinfo
 
-> issues: https://issues.dcloud.net.cn/?mid=api.media.getImageInfo
+[issues](<https://issues.dcloud.net.cn/?mid=api.media.getImageInfo>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-media>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-media
-
-:::
 
 获取图片信息
 
 ### getImageInfo 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/media/image/wx.getImageInfo.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getImageInfo&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 4.18 | 4.25 | 4.61 |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| options | **GetImageInfoOptions** | 是 | 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 |
+| options | **GetImageInfoOptions** | 是 | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/media/image/wx.getImageInfo.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getImageInfo&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| src | [string.ImageURIString](/uts/data-type.md#ide-string) | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 图片的路径，可以是相对路径，临时文件路径，存储文件路径，网络图片路径 |
+| src | [string.ImageURIString](/uts/data-type.md#ide-string) | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 图片的路径，可以是相对路径，临时文件路径，存储文件路径，网络图片路径 |
 | success | (callback: [GetImageInfoSuccess](#getimageinfosuccess-values)) => void | 否 | Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 接口调用成功的回调函数 |
 | fail | (callback: [GetImageInfoFail](#getimageinfofail-values)) => void | 否 | Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 接口调用失败的回调函数 |
 | complete | (callback: any) => void | 否 | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
@@ -33,11 +30,11 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| width | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 图片宽度，单位px |
-| height | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 图片高度，单位px |
-| path | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 返回图片的本地路径 |
+| width | number | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 图片宽度，单位px |
+| height | number | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 图片高度，单位px |
+| path | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 返回图片的本地路径 |
 | orientation | string | 否 | Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 |  |
-| type | string | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 返回图片的格式 |
+| type | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 返回图片的格式 |
 
 #### orientation 的属性描述
 
@@ -236,5 +233,5 @@ web平台读取图片的exif信息，需要引入三方库。考虑到影响web 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

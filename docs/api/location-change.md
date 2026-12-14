@@ -1,19 +1,16 @@
 > HBuilder5.41及以上版本app-android/app-ios/app-harmony平台uni-app x项目内置高德（后台）持续定位及监听功能，HBuilder5.41以下版本需下载插件：[uni-location-amap](https://ext.dcloud.net.cn/plugin?name=uni-location-amap)
 
-::: sourceCode
 ## uni.onLocationChange(listener) @onlocationchange
 
-> issues: https://issues.dcloud.net.cn/?mid=api.location.onLocationChange
+[issues](<https://issues.dcloud.net.cn/?mid=api.location.onLocationChange>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-location>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-location
-
-:::
 
 监听实时地理位置变化事件
 
 ### onLocationChange 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/location/wx.onLocationChange.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onLocationChange&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 4.81 | 4.81 | 4.81 |
 
 
 ### 参数 
@@ -26,14 +23,14 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| latitude | number | 是 | 0 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 纬度，浮点数，范围为-90~90，负数表示南纬 |
-| longitude | number | 是 | 0 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 经度，范围为-180~180，负数表示西经 |
-| speed | number | 是 | 0 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 速度，浮点数，单位m/s |
-| accuracy | number | 是 |  | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 位置的精确度 |
-| altitude | number | 是 | 0 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 高度，单位 m |
-| verticalAccuracy | number | 是 | 0 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.81 | 垂直精度，单位 m（Android 无法获取，返回 0） |
-| horizontalAccuracy | number | 是 | 0 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: x | 水平精度，单位 m（Android、HarmonyOS 无法获取，返回 0） |
-| address | string | 否 | null | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9.0; iOS: 4.11; HarmonyOS: x | 地址信息 |
+| latitude | number | 是 | 0 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 纬度，浮点数，范围为-90~90，负数表示南纬 |
+| longitude | number | 是 | 0 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 经度，范围为-180~180，负数表示西经 |
+| speed | number | 是 | 0 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 速度，浮点数，单位m/s |
+| accuracy | number | 是 |  | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 位置的精确度 |
+| altitude | number | 是 | 0 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 高度，单位 m |
+| verticalAccuracy | number | 是 | 0 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.81 | 垂直精度，单位 m（Android 无法获取，返回 0） |
+| horizontalAccuracy | number | 是 | 0 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: x | 水平精度，单位 m（Android、HarmonyOS 无法获取，返回 0） |
+| address | string | 否 | null | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.9.0; iOS: 4.11; HarmonyOS: x | 地址信息 |
 
 
 ### 返回值 
@@ -44,24 +41,21 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4
  
 
 
-<!-- UTSAPIJSON.onLocationChange.example -->
 
 
 
-::: sourceCode
+
 ## uni.offLocationChange(listener?) @offlocationchange
 
-> issues: https://issues.dcloud.net.cn/?mid=api.location.offLocationChange
+[issues](<https://issues.dcloud.net.cn/?mid=api.location.offLocationChange>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-location>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-location
-
-:::
 
 移除实时地理位置变化事件。
 
 ### offLocationChange 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/location/wx.offLocationChange.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offLocationChange&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 4.81 | 4.81 | 4.81 |
 
 
 ### 参数 
@@ -74,36 +68,33 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| latitude | number | 是 | 0 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 纬度，浮点数，范围为-90~90，负数表示南纬 |
-| longitude | number | 是 | 0 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 经度，范围为-180~180，负数表示西经 |
-| speed | number | 是 | 0 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 速度，浮点数，单位m/s |
-| accuracy | number | 是 |  | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 位置的精确度 |
-| altitude | number | 是 | 0 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 高度，单位 m |
-| verticalAccuracy | number | 是 | 0 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.81 | 垂直精度，单位 m（Android 无法获取，返回 0） |
-| horizontalAccuracy | number | 是 | 0 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: x | 水平精度，单位 m（Android、HarmonyOS 无法获取，返回 0） |
-| address | string | 否 | null | Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9.0; iOS: 4.11; HarmonyOS: x | 地址信息 | 
+| latitude | number | 是 | 0 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 纬度，浮点数，范围为-90~90，负数表示南纬 |
+| longitude | number | 是 | 0 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 经度，范围为-180~180，负数表示西经 |
+| speed | number | 是 | 0 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 速度，浮点数，单位m/s |
+| accuracy | number | 是 |  | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 位置的精确度 |
+| altitude | number | 是 | 0 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.61 | 高度，单位 m |
+| verticalAccuracy | number | 是 | 0 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.81 | 垂直精度，单位 m（Android 无法获取，返回 0） |
+| horizontalAccuracy | number | 是 | 0 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: x | 水平精度，单位 m（Android、HarmonyOS 无法获取，返回 0） |
+| address | string | 否 | null | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.9.0; iOS: 4.11; HarmonyOS: x | 地址信息 | 
 
 
 
 
-<!-- UTSAPIJSON.offLocationChange.example -->
 
 
 
-::: sourceCode
+
 ## uni.onLocationChangeError(listener) @onlocationchangeerror
 
-> issues: https://issues.dcloud.net.cn/?mid=api.location.onLocationChangeError
+[issues](<https://issues.dcloud.net.cn/?mid=api.location.onLocationChangeError>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-location>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-location
-
-:::
 
 监听持续定位接口返回失败时触发。
 
 ### onLocationChangeError 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/location/wx.onLocationChangeError.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onLocationChangeError&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 4.81 | 4.81 | 4.81 |
 
 
 ### 参数 
@@ -116,7 +107,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.81 | 错误码 |
+| errCode | number | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.81 | 错误码 |
 | errSubject | string | 是 |   | 统一错误主题（模块）名称 |
 | data | any | 否 |   | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -157,24 +148,21 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4
  
 
 
-<!-- UTSAPIJSON.onLocationChangeError.example -->
 
 
 
-::: sourceCode
+
 ## uni.offLocationChangeError(listener?) @offlocationchangeerror
 
-> issues: https://issues.dcloud.net.cn/?mid=api.location.offLocationChangeError
+[issues](<https://issues.dcloud.net.cn/?mid=api.location.offLocationChangeError>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-location>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-location
-
-:::
 
 移除监听持续定位接口返回失败事件。
 
 ### offLocationChangeError 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/location/wx.offLocationChangeError.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offLocationChangeError&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 4.81 | 4.81 | 4.81 |
 
 
 ### 参数 
@@ -187,7 +175,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.81 | 错误码 |
+| errCode | number | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.81 | 错误码 |
 | errSubject | string | 是 |   | 统一错误主题（模块）名称 |
 | data | any | 否 |   | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -222,24 +210,21 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4
 
 
 
-<!-- UTSAPIJSON.offLocationChangeError.example -->
 
 
 
-::: sourceCode
+
 ## uni.startLocationUpdate(options) @startlocationupdate
 
-> issues: https://issues.dcloud.net.cn/?mid=api.location.startLocationUpdate
+[issues](<https://issues.dcloud.net.cn/?mid=api.location.startLocationUpdate>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-location>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-location
-
-:::
 
 开启应用进入前台时接收位置消息。
 
 ### startLocationUpdate 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/location/wx.startLocationUpdate.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=startLocationUpdate&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 4.81 | 4.81 | 4.81 |
 
 
 ### 参数 
@@ -252,24 +237,24 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| provider | string | 否 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | 定位服务提供商，通过 uni.getProvider 获取,目前支持系统定位(system)、腾讯定位(tencent)、高德定位(amap), web端暂不支持provider机制。 |
-| type | string | 否 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | 默认为 wgs84 返回 gps 坐标，gcj02 返回可用于uni.openLocation的坐标，web端需配置定位 SDK 信息才可支持 gcj02； |
-| success | (result: StartLocationUpdateSuccess) => void | 否 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | 接口调用成功的回调函数 |
-| fail | (result: [IGetLocationFail](#igetlocationfail-values)) => void | 否 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | 接口调用失败的回调函数 |
-| complete | (result: any) => void | 否 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
+| provider | string | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | 定位服务提供商，通过 uni.getProvider 获取,目前支持系统定位(system)、腾讯定位(tencent)、高德定位(amap), web端暂不支持provider机制。 |
+| type | string | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | 默认为 wgs84 返回 gps 坐标，gcj02 返回可用于uni.openLocation的坐标，web端需配置定位 SDK 信息才可支持 gcj02； |
+| success | (result: StartLocationUpdateSuccess) => void | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | 接口调用成功的回调函数 |
+| fail | (result: [IGetLocationFail](#igetlocationfail-values)) => void | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | 接口调用失败的回调函数 |
+| complete | (result: any) => void | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
 
 ##### type 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| "wgs84" | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | wgs84坐标系，系统定位默认取值wgs84，系统定位仅支持wgs84坐标系  |
-| "gcj02" | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | gcj02坐标系，腾讯定位、高德定位默认取值gcj02，腾讯定位、高德定位仅支持gcj02坐标系  |
+| "wgs84" | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | wgs84坐标系，系统定位默认取值wgs84，系统定位仅支持wgs84坐标系  |
+| "gcj02" | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | gcj02坐标系，腾讯定位、高德定位默认取值gcj02，腾讯定位、高德定位仅支持gcj02坐标系  |
 
 #### IGetLocationFail 的属性值 @igetlocationfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.81 | 错误码 |
+| errCode | number | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.81 | 错误码 |
 | errSubject | string | 是 |   | 统一错误主题（模块）名称 |
 | data | any | 否 |   | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -304,7 +289,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4
 
 
 
-<!-- UTSAPIJSON.startLocationUpdate.example -->
+
 
 
 
@@ -312,20 +297,17 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4
 
 <md-hperm :permissions="['ohos.permission.APPROXIMATELY_LOCATION', 'ohos.permission.LOCATION', { name: 'ohos.permission.LOCATION_IN_BACKGROUND', desc: '自身只启动前台持续定位；但如果后续调用 uni.startLocationUpdateBackground 且已有 watchId，会额外检查后台定位权限。' }]" />
 
-::: sourceCode
 ## uni.stopLocationUpdate(options) @stoplocationupdate
 
-> issues: https://issues.dcloud.net.cn/?mid=api.location.stopLocationUpdate
+[issues](<https://issues.dcloud.net.cn/?mid=api.location.stopLocationUpdate>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-location>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-location
-
-:::
 
 关闭监听实时位置变化，前后台都停止消息接收。
 
 ### stopLocationUpdate 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/location/wx.stopLocationUpdate.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=stopLocationUpdate&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 4.81 | 4.81 | 4.81 |
 
 
 ### 参数 
@@ -338,15 +320,15 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4
 
 | 名称 | 类型 | 必备 | 兼容性 |
 | :- | :- | :- |  :-: |
-| success | (result: StopLocationUpdateSuccess) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 |
-| fail | (result: [IGetLocationFail](#igetlocationfail-values)) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 |
-| complete | (result: any) => void | 否 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | 
+| success | (result: StopLocationUpdateSuccess) => void | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 |
+| fail | (result: [IGetLocationFail](#igetlocationfail-values)) => void | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 |
+| complete | (result: any) => void | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | 
 
 #### IGetLocationFail 的属性值 @igetlocationfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.81 | 错误码 |
+| errCode | number | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.81 | 错误码 |
 | errSubject | string | 是 |   | 统一错误主题（模块）名称 |
 | data | any | 否 |   | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -381,19 +363,14 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4
 
 
 
-<!-- UTSAPIJSON.stopLocationUpdate.example -->
 
 
 
-::: sourceCode
+
 ## uni.startLocationUpdateBackground(options) @startlocationupdatebackground
 
-> issues: https://issues.dcloud.net.cn/?mid=api.location.startLocationUpdateBackground
+[issues](<https://issues.dcloud.net.cn/?mid=api.location.startLocationUpdateBackground>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-location>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-location
-
-:::
 ### 注意
 - iOS平台：如果应用需要后台定位能力，需要在 info.plist 中配置 UIBackgroundModes 的 location，注意需在Xcode工程中添加相对应 Capabilities 中的 Background Modes，并且勾选 Location updates。
 ```xml
@@ -414,7 +391,9 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4
 开始监听实时地理位置信息变化事件，应用进入前后台时均接收实时地理位置信息。
 
 ### startLocationUpdateBackground 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/location/wx.startLocationUpdateBackground.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=startLocationUpdateBackground&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 4.81 | 4.81 | 4.81 |
 
 
 ### 参数 
@@ -427,24 +406,24 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| provider | string | 否 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | 定位服务提供商，通过 uni.getProvider 获取,目前支持系统定位(system)、腾讯定位(tencent)、高德定位(amap), web端暂不支持provider机制。 |
-| type | string | 否 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | 默认为 wgs84 返回 gps 坐标，gcj02 返回可用于uni.openLocation的坐标，web端需配置定位 SDK 信息才可支持 gcj02； |
-| success | (result: StartLocationUpdateBackgroundSuccess) => void | 否 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | 接口调用成功的回调函数 |
-| fail | (result: [IGetLocationFail](#igetlocationfail-values)) => void | 否 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | 接口调用失败的回调函数 |
-| complete | (result: any) => void | 否 | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
+| provider | string | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | 定位服务提供商，通过 uni.getProvider 获取,目前支持系统定位(system)、腾讯定位(tencent)、高德定位(amap), web端暂不支持provider机制。 |
+| type | string | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | 默认为 wgs84 返回 gps 坐标，gcj02 返回可用于uni.openLocation的坐标，web端需配置定位 SDK 信息才可支持 gcj02； |
+| success | (result: StartLocationUpdateBackgroundSuccess) => void | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | 接口调用成功的回调函数 |
+| fail | (result: [IGetLocationFail](#igetlocationfail-values)) => void | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | 接口调用失败的回调函数 |
+| complete | (result: any) => void | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
 
 ##### type 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| "wgs84" | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | wgs84坐标系，系统定位默认取值wgs84，系统定位仅支持wgs84坐标系  |
-| "gcj02" | Web: 4.0; 微信小程序: x; 支付宝小程序: x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | gcj02坐标系，腾讯定位、高德定位默认取值gcj02，腾讯定位、高德定位仅支持gcj02坐标系  |
+| "wgs84" | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | wgs84坐标系，系统定位默认取值wgs84，系统定位仅支持wgs84坐标系  |
+| "gcj02" | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.81; iOS: 4.81; HarmonyOS: 4.81 | gcj02坐标系，腾讯定位、高德定位默认取值gcj02，腾讯定位、高德定位仅支持gcj02坐标系  |
 
 #### IGetLocationFail 的属性值 @igetlocationfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.81 | 错误码 |
+| errCode | number | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9.0; iOS: 4.11; HarmonyOS: 4.81 | 错误码 |
 | errSubject | string | 是 |   | 统一错误主题（模块）名称 |
 | data | any | 否 |   | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -479,7 +458,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4
 
 
 
-<!-- UTSAPIJSON.startLocationUpdateBackground.example -->
+
 
 
 
@@ -808,5 +787,5 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.81; iOS: 4
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 

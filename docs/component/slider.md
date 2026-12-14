@@ -1,14 +1,9 @@
 <!-- ## slider -->
 
-::: sourceCode
 ## slider
 
-> issues: https://issues.dcloud.net.cn/?mid=component.form-component.slider
+[issues](<https://issues.dcloud.net.cn/?mid=component.form-component.slider>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-form/components/slider>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-form/components/slider
-
-:::
 
 > 组件类型：UniSliderElement 
 
@@ -16,33 +11,36 @@
 
 
 ### 兼容性 <Help />
-运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/slider.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=slider&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | 4.0 | 4.41 | 5.31 | 3.9 | 5.11 | 5.0 |
+| VDOM |  |  |  |  | 4.11 | 4.61 |
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| name | string |   | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 表单的控件名称，作为键值对的一部分与表单(form组件)一同提交 |
-| disabled | boolean | false | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 是否禁用 |
-| min | number | 0 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | slider 最小值 |
-| max | number | 100 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | slider 最大值 |
-| step | number | 1 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | slider 步长，取值必须大于 0，并且可被(max - min)整除 |
-| value | number | 0 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | slider 当前取值 |
-| active-background-color | string([string.ColorString](/uts/data-type.md#ide-string)) | "#007aff" | 运行环境: Vapor; Web: 4.18; 微信小程序: x; 支付宝小程序: x; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.18; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 滑块左侧已选择部分的线条颜色，优先级高于 activeColor |
-| background-color | string([string.ColorString](/uts/data-type.md#ide-string)) | "#e9e9e9" | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 背景条的颜色 |
-| block-size | number \| null | 28 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 滑块的大小，取值范围为 12 到 28，单位为 px；未设置时使用 thumbClass 或默认样式 |
-| fore-color | string([string.ColorString](/uts/data-type.md#ide-string)) | "#ffffff" | 运行环境: Vapor; Web: 4.18; 微信小程序: x; 支付宝小程序: x; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.18; 微信小程序: x; 支付宝小程序: x; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 滑块的颜色 |
-| show-value | boolean | false | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 是否显示当前 value |
-| track-class | string([string.ClassString](/uts/data-type.md#ide-string)) |   | 运行环境: Vapor; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; 微信小程序: x; 支付宝小程序: x; Android: ; iOS: x; HarmonyOS:  | slider 背景条样式类名 |
-| track-active-class | string([string.ClassString](/uts/data-type.md#ide-string)) |   | 运行环境: Vapor; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; 微信小程序: x; 支付宝小程序: x; Android: ; iOS: x; HarmonyOS:  | slider 滑块左侧已选择部分的线条样式类名 |
-| thumb-class | string([string.ClassString](/uts/data-type.md#ide-string)) |   | 运行环境: Vapor; 微信小程序: x; 支付宝小程序: x; Android: 5.21; iOS: 5.11; HarmonyOS: 5.0; 运行环境: VDOM; 微信小程序: x; 支付宝小程序: x; Android: ; iOS: x; HarmonyOS:  | slider 滑块样式类名 |
-| @change | (event: [UniSliderChangeEvent](#unisliderchangeevent)) => void |   | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 完成一次拖动后触发的事件，event.detail = {value: value} |
-| @changing | (event: [UniSliderChangeEvent](#unisliderchangeevent)) => void |   | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 拖动过程中触发的事件，event.detail = {value: value} |
+| name | string |   | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/slider.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=slider&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 表单的控件名称，作为键值对的一部分与表单(form组件)一同提交 |
+| disabled | boolean | false | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/slider.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=slider&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 是否禁用 |
+| min | number | 0 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/slider.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=slider&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | slider 最小值 |
+| max | number | 100 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/slider.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=slider&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | slider 最大值 |
+| step | number | 1 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/slider.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=slider&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | slider 步长，取值必须大于 0，并且可被(max - min)整除 |
+| value | number | 0 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/slider.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=slider&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | slider 当前取值 |
+| active-background-color | string([string.ColorString](/uts/data-type.md#ide-string)) | "#007aff" | Web: 4.18; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/slider.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=slider&pageIndex=1&pageSize=10&source=doc_top&type=all>): x<br/>Vapor: Android: 5.41; iOS: 5.41; HarmonyOS: 5.41<br/>VDOM: Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 滑块左侧已选择部分的线条颜色，优先级高于 activeColor |
+| background-color | string([string.ColorString](/uts/data-type.md#ide-string)) | "#e9e9e9" | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/slider.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=slider&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.41; iOS: 5.41; HarmonyOS: 5.41<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 背景条的颜色 |
+| block-size | number \| null | 28 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/slider.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=slider&pageIndex=1&pageSize=10&source=doc_top&type=all>): x<br/>Vapor: Android: 5.41; iOS: 5.41; HarmonyOS: 5.41<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 滑块的大小，取值范围为 12 到 28，单位为 px；未设置时使用 thumbClass 或默认样式 |
+| fore-color | string([string.ColorString](/uts/data-type.md#ide-string)) | "#ffffff" | Web: 4.18; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/slider.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=slider&pageIndex=1&pageSize=10&source=doc_top&type=all>): x<br/>Vapor: Android: 5.41; iOS: 5.41; HarmonyOS: 5.41<br/>VDOM: Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 滑块的颜色 |
+| show-value | boolean | false | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/slider.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=slider&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 是否显示当前 value |
+| track-class | string([string.ClassString](/uts/data-type.md#ide-string)) |   | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/slider.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=slider&pageIndex=1&pageSize=10&source=doc_top&type=all>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: ; iOS: x; HarmonyOS:  | slider 背景条样式类名 |
+| track-active-class | string([string.ClassString](/uts/data-type.md#ide-string)) |   | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/slider.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=slider&pageIndex=1&pageSize=10&source=doc_top&type=all>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: ; iOS: x; HarmonyOS:  | slider 滑块左侧已选择部分的线条样式类名 |
+| thumb-class | string([string.ClassString](/uts/data-type.md#ide-string)) |   | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/slider.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=slider&pageIndex=1&pageSize=10&source=doc_top&type=all>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: ; iOS: x; HarmonyOS:  | slider 滑块样式类名 |
+| @change | (event: [UniSliderChangeEvent](#unisliderchangeevent)) => void |   | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/slider.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=slider&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 完成一次拖动后触发的事件，event.detail = {value: value} |
+| @changing | (event: [UniSliderChangeEvent](#unisliderchangeevent)) => void |   | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/slider.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=slider&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 拖动过程中触发的事件，event.detail = {value: value} |
 | @update:value | Event |   |   |   |
-| ~~active-color~~ | string([string.ColorString](/uts/data-type.md#ide-string)) | "#007aff" | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 滑块左侧已选择部分的线条颜色 |
-| ~~block-color~~ | string([string.ColorString](/uts/data-type.md#ide-string)) | "#ffffff" | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 滑块的颜色 (使用foreColor替代) |
-| ~~color~~ | color |   | 微信小程序: 4.41; 支付宝小程序: x | *(color)*<br/>背景条的颜色（请使用 backgroundColor） |
-| ~~selected-color~~ | color |   | 微信小程序: 4.41; 支付宝小程序: x | *(color)*<br/>已选择的颜色（请使用 activeBackgroundColor） |
+| ~~active-color~~ | string([string.ColorString](/uts/data-type.md#ide-string)) | "#007aff" | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/slider.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=slider&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: x; iOS: x; HarmonyOS: x<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 滑块左侧已选择部分的线条颜色 |
+| ~~block-color~~ | string([string.ColorString](/uts/data-type.md#ide-string)) | "#ffffff" | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/slider.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=slider&pageIndex=1&pageSize=10&source=doc_top&type=all>): x<br/>Vapor: Android: x; iOS: x; HarmonyOS: x<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 滑块的颜色 (使用foreColor替代) |
+| ~~color~~ | color |   | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/slider.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=slider&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | *(color)*<br/>背景条的颜色（请使用 backgroundColor） |
+| ~~selected-color~~ | color |   | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/slider.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=slider&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | *(color)*<br/>已选择的颜色（请使用 activeBackgroundColor） |
 
 
 ### 事件
@@ -65,7 +63,7 @@ UniSliderChangeEvent -- Extends --> UniCustomEvent&ltUniSliderChangeEventDetail&
 
 
 
-<!-- UTSCOMJSON.slider.component_type-->
+
 
 ## tips
 show-value属性设为true后，会在横条右侧显示一个数字。

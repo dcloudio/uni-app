@@ -1,11 +1,9 @@
 <!-- ## ad -->
 
-::: sourceCode
 ## ad
 
-> issues: https://issues.dcloud.net.cn/?mid=component.ad.ad
+[issues](<https://issues.dcloud.net.cn/?mid=component.ad.ad>)
 
-:::
 
 广告
 
@@ -31,21 +29,23 @@ App平台在manifest中配置添加三方广告SDK。具体配置可参考[文�
 
 
 ### 兼容性 <Help />
-<CompatibilityTable mode="table" table='{"headers":[{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/component/ad.html","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=ad&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.31","4.31","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"rowMetadata":[{"group":0,"environment":"page"}],"status":"PARTIALLY_SUPPORTED"}' />
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/ad.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=ad&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.31 | 4.31 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| adpid | string |   | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: x | 广告位id，在uniAD官网申请广告位 |
-| unit-id | string |   | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | *(string)*<br/>广告单元id，可在[小程序管理后台](https://mp.weixin.qq.com)的流量主模块新建 |
-| ad-intervals | number |   | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | *(number)*<br/>广告自动刷新的间隔时间，单位为秒，参数值必须大于等于30（该参数不传入时 Banner 广告不会自动刷新） |
-| ad-type | string |   | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | *(string)*<br/>广告类型，默认为展示banner，可通过设置该属性为`video`展示视频广告, `grid`为格子广告 |
-| ad-theme | string |   | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x | *(string)*<br/> |
+| adpid | string |   | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/ad.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=ad&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 4.31; iOS: 4.31; HarmonyOS: x | 广告位id，在uniAD官网申请广告位 |
+| unit-id | string |   | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/ad.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=ad&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: x; iOS: x; HarmonyOS: x | *(string)*<br/>广告单元id，可在[小程序管理后台](https://mp.weixin.qq.com)的流量主模块新建 |
+| ad-intervals | number |   | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/ad.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=ad&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: x; iOS: x; HarmonyOS: x | *(number)*<br/>广告自动刷新的间隔时间，单位为秒，参数值必须大于等于30（该参数不传入时 Banner 广告不会自动刷新） |
+| ad-type | string |   | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/ad.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=ad&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: x; iOS: x; HarmonyOS: x | *(string)*<br/>广告类型，默认为展示banner，可通过设置该属性为`video`展示视频广告, `grid`为格子广告 |
+| ad-theme | string |   | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/ad.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=ad&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: x; iOS: x; HarmonyOS: x | *(string)*<br/> |
 | index | number | -1 |   | 所在列表行的索引，供回收和复用事件使用。 |
-| @load | (event: [UniEvent](/component/common.md#unievent)) => void |   | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: x | 广告加载成功的回调 |
-| @close | (event: [UniEvent](/component/common.md#unievent)) => void |   | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: x | 广告关闭的回调 |
-| @error | (e:[UniAdErrorEvent](#uniaderrorevent)) => void |   | Web: x; 微信小程序: 4.41; 支付宝小程序: x; Android: 4.31; iOS: 4.31; HarmonyOS: x | 广告加载失败的回调 |
+| @load | (event: [UniEvent](/component/common.md#unievent)) => void |   | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/ad.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=ad&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 4.31; iOS: 4.31; HarmonyOS: x | 广告加载成功的回调 |
+| @close | (event: [UniEvent](/component/common.md#unievent)) => void |   | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/ad.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=ad&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 4.31; iOS: 4.31; HarmonyOS: x | 广告关闭的回调 |
+| @error | (e:[UniAdErrorEvent](#uniaderrorevent)) => void |   | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/ad.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=ad&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; Android: 4.31; iOS: 4.31; HarmonyOS: x | 广告加载失败的回调 |
 | @clicked | Event |   |   |   |
 | @recycle | Event |   |   | 组件回收时的生命周期钩子 |
 | @reuse | Event |   |   | 组件复用时的生命周期钩子 |
@@ -84,7 +84,7 @@ App平台在manifest中配置添加三方广告SDK。具体配置可参考[文�
 | preventDefault | () => void | 是 | 阻止当前事件的默认行为 |
 
 
-<!-- UTSCOMJSON.ad.component_type -->
+
 
 ### 子组件 @children-tags
 不可以嵌套组件

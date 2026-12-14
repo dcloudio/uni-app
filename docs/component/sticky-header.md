@@ -1,14 +1,9 @@
 <!-- ## sticky-header -->
 
-::: sourceCode
 ## sticky-header
 
-> issues: https://issues.dcloud.net.cn/?mid=component.view-container.sticky.sticky-header
+[issues](<https://issues.dcloud.net.cn/?mid=component.view-container.sticky.sticky-header>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-list-view/components/sticky-header>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-list-view/components/sticky-header
-
-:::
 
 > 组件类型：UniStickyHeaderElement 
 
@@ -16,18 +11,21 @@
 
 
 ### 兼容性 <Help />
-<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/component/sticky-header.html","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=sticky-header&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","4.02","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","3.93","5.11","5.08"],["VDOM","4.02","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","3.93","4.11","4.71"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4]}],"status":"PARTIALLY_SUPPORTED"}' />
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/sticky-header.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=sticky-header&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | 4.02 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 3.93 | 5.11 | 5.08 |
+| VDOM |  |  |  |  | 4.11 | 4.71 |
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| padding | Array\<number> | \[0,0,0,0\] | 运行环境: Vapor; Web: 4.02; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: 4.02; 微信小程序: x; 支付宝小程序: x; Android: 3.98; iOS: 4.11; HarmonyOS: x | 长度为 4 的数组，按 top、right、bottom、left 顺序指定内边距  |
-| offset-top | number |   | 微信小程序: x; 支付宝小程序: x | *(number)*<br/>吸顶时与顶部的距(px) |
+| padding | Array\<number> | \[0,0,0,0\] | Web: 4.02; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/sticky-header.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=sticky-header&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; HarmonyOS: x<br/>Vapor: Android: x; iOS: x<br/>VDOM: Android: 3.98; iOS: 4.11 | 长度为 4 的数组，按 top、right、bottom、left 顺序指定内边距  |
+| offset-top | number |   | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/sticky-header.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=sticky-header&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | *(number)*<br/>吸顶时与顶部的距(px) |
 
 
 
-<!-- UTSCOMJSON.sticky-header.component_type-->
+
 
 ### 使用场景
 

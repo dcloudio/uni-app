@@ -28,20 +28,17 @@
 
 <!-- ## uni.requestVirtualPayment(options) @requestvirtualpayment -->
 
-::: sourceCode
 ## uni.requestVirtualPayment(options) @requestvirtualpayment
 
-> issues: https://issues.dcloud.net.cn/?mid=api.payment.virtualPayment.requestVirtualPayment
+[issues](<https://issues.dcloud.net.cn/?mid=api.payment.virtualPayment.requestVirtualPayment>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-virtualPayment>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-virtualPayment
-
-:::
 
 请求支付
 
 ### requestVirtualPayment 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/payment/wx.requestVirtualPayment.html","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=requestVirtualPayment&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.25"]],"rowMetadata":[{"group":0,"environment":"page"}],"status":"PARTIALLY_SUPPORTED"}' />
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/payment/wx.requestVirtualPayment.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=requestVirtualPayment&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS |
+| --- | --- | --- | --- | --- |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.25 |
 
 
 uni.requestVirtualPayment是一个统一各平台虚拟支付客户端API。
@@ -58,14 +55,14 @@ uni.requestVirtualPayment是一个统一各平台虚拟支付客户端API。
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| apple | **AppleIAPOptions** | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 4.25 | 苹果IAP的参数 |
-| success | (result: [RequestVirtualPaymentSuccess](#requestvirtualpaymentsuccess-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: 4.25 | 接口调用成功的回调函数 |
-| fail | (result: [RequestVirtualPaymentFail](#requestvirtualpaymentfail-values)) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: 4.25 | 接口调用失败的回调函数 |
-| complete | (result: any) => void | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: 4.25 | 接口调用结束的回调函数（调用成功、失败都会执行） |
-| mode | string | 否 | Web: x; 微信小程序: 4.41; Android: x | 支付的类型, 不同的支付类型有各自额外要传的附加参数<br/><br/>可选值：<br/>- 'short_series_goods': 道具直购;<br/>- 'short_series_coin': 代币充值;<br/> |
-| paySig | string | 否 | Web: x; 微信小程序: 4.41; Android: x | 支付签名, 详见<br/> |
-| signData | **RequestVirtualPaymentOptionsSignData** | 否 | Web: x; 微信小程序: 4.41; Android: x | 具体支付参数见signData, 该参数需以string形式传递, 例如signData: '{"offerId":"123","buyQuantity":1,"env":0,"currencyType":"CNY","productId":"testproductId","goodsPrice":10,"outTradeNo":"xxxxxx","attach":"testdata"}'<br/> |
-| signature | string | 否 | Web: x; 微信小程序: 4.41; Android: x | 用户态签名, 详见<br/> | 
+| apple | **AppleIAPOptions** | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: 4.25 | 苹果IAP的参数 |
+| success | (result: [RequestVirtualPaymentSuccess](#requestvirtualpaymentsuccess-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 4.25 | 接口调用成功的回调函数 |
+| fail | (result: [RequestVirtualPaymentFail](#requestvirtualpaymentfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 4.25 | 接口调用失败的回调函数 |
+| complete | (result: any) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 4.25 | 接口调用结束的回调函数（调用成功、失败都会执行） |
+| mode | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: x | 支付的类型, 不同的支付类型有各自额外要传的附加参数<br/><br/>可选值：<br/>- 'short_series_goods': 道具直购;<br/>- 'short_series_coin': 代币充值;<br/> |
+| paySig | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/industry/virtual-payment.html>): 4.41; Android: x | 支付签名, 详见<br/> |
+| signData | **RequestVirtualPaymentOptionsSignData** | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: x | 具体支付参数见signData, 该参数需以string形式传递, 例如signData: '{"offerId":"123","buyQuantity":1,"env":0,"currencyType":"CNY","productId":"testproductId","goodsPrice":10,"outTradeNo":"xxxxxx","attach":"testdata"}'<br/> |
+| signature | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/industry/virtual-payment.html>): 4.41; Android: x | 用户态签名, 详见<br/> | 
 
 ##### apple 的属性描述
 
@@ -97,21 +94,21 @@ uni.requestVirtualPayment是一个统一各平台虚拟支付客户端API。
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| attach | string | 否 | Web: x; 微信小程序: 4.41; Android: x | 透传数据, 发货通知时会透传给开发者<br/> |
-| buyQuantity | number | 否 | Web: x; 微信小程序: 4.41; Android: x | 购买数量<br/> |
-| currencyType | string | 否 | Web: x; 微信小程序: 4.41; Android: x | 币种<br/><br/>可选值：<br/>- 'CNY': 人民币;<br/> |
-| offerId | string | 否 | Web: x; 微信小程序: 4.41; Android: x | mp-支付基础配置中的offerid<br/> |
-| outTradeNo | string | 否 | Web: x; 微信小程序: 4.41; Android: x | 业务订单号, 每个订单号只能使用一次, 重复使用会失败(极端情况不保证唯一, 不建议业务强依赖唯一性).  要求8-32个字符内, 只能是数字、大小写字母、符号 _-\|*@组成, 不能以下划线(_)开头<br/> |
-| activitySellingPrice | number | 否 | Web: x; 微信小程序: 4.41; Android: x | 道具优惠价格（分），**非必填，该字段需与goodsPrice一起传入**。如用户使用优惠券、积分等，需要以低于道具价格下单时可传入，传入后该价格即为实际下单价格。<br/> |
-| env | number | 否 | Web: x; 微信小程序: 4.41; Android: x | 环境配置, 0 正式环境, 1 沙箱环境, 默认为 0<br/> |
-| goodsPrice | number | 否 | Web: x; 微信小程序: 4.41; Android: x | 道具单价(分), **该字段仅mode=short_series_goods时需要必填**, 用来校验价格与后台道具价格是否一致, 避免用户在业务商城页看到的价格与实际价格不一致导致投诉<br/> |
-| productId | string | 否 | Web: x; 微信小程序: 4.41; Android: x | 道具ID, **该字段仅mode=short_series_goods时需要必填**<br/> |
+| attach | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: x | 透传数据, 发货通知时会透传给开发者<br/> |
+| buyQuantity | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: x | 购买数量<br/> |
+| currencyType | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: x | 币种<br/><br/>可选值：<br/>- 'CNY': 人民币;<br/> |
+| offerId | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: x | mp-支付基础配置中的offerid<br/> |
+| outTradeNo | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: x | 业务订单号, 每个订单号只能使用一次, 重复使用会失败(极端情况不保证唯一, 不建议业务强依赖唯一性).  要求8-32个字符内, 只能是数字、大小写字母、符号 _-\|*@组成, 不能以下划线(_)开头<br/> |
+| activitySellingPrice | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: x | 道具优惠价格（分），**非必填，该字段需与goodsPrice一起传入**。如用户使用优惠券、积分等，需要以低于道具价格下单时可传入，传入后该价格即为实际下单价格。<br/> |
+| env | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: x | 环境配置, 0 正式环境, 1 沙箱环境, 默认为 0<br/> |
+| goodsPrice | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: x | 道具单价(分), **该字段仅mode=short_series_goods时需要必填**, 用来校验价格与后台道具价格是否一致, 避免用户在业务商城页看到的价格与实际价格不一致导致投诉<br/> |
+| productId | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: x | 道具ID, **该字段仅mode=short_series_goods时需要必填**<br/> |
 
 #### RequestVirtualPaymentSuccess 的属性值 @requestvirtualpaymentsuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| apple | **AppleIAPTransactionOptions** | 否 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 4.25 | 支付成功返回结果 |
+| apple | **AppleIAPTransactionOptions** | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: 4.25 | 支付成功返回结果 |
 
 #### apple 的属性描述
 
@@ -130,7 +127,7 @@ uni.requestVirtualPayment是一个统一各平台虚拟支付客户端API。
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 4.25 | 错误码 |
+| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: 4.25 | 错误码 |
 | errSubject | string | 是 | Web: x; Android: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x; Android: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -179,7 +176,7 @@ uni.requestVirtualPayment api 适用于消耗性类型、非消耗性类型、�
 :::
 
 
-<!-- UTSAPIJSON.requestVirtualPayment.example -->
+
 
 ```ts
 uni.requestVirtualPayment({
@@ -214,20 +211,17 @@ uni.requestVirtualPayment({
 
 
 
-::: sourceCode
 ## uni.getVirtualPaymentManager() @getvirtualpaymentmanager
 
-> issues: https://issues.dcloud.net.cn/?mid=api.payment.virtualPayment.getVirtualPaymentManager
+[issues](<https://issues.dcloud.net.cn/?mid=api.payment.virtualPayment.getVirtualPaymentManager>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-virtualPayment>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-virtualPayment
-
-:::
 
 获取各平台虚拟支付的管理类，用于操作各平台专有的API。
 
 ### getVirtualPaymentManager 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"Web","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.25","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;"]],"rowMetadata":[{"group":0,"environment":"page"}],"status":"PARTIALLY_SUPPORTED"}' />
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.25 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
 
 
 
@@ -252,7 +246,9 @@ uni.getVirtualPaymentManager(): 用来创建各个平台虚拟支付的管理类
 restoreTransactions
 恢复苹果服务器已支付的交易列表
 ##### restoreTransactions 兼容性 <Help /> 
-Web: x; Android: x; iOS: 4.25; HarmonyOS: x
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| x | x | 4.25 | x |
 
 ##### 参数 
 
@@ -312,7 +308,9 @@ Web: x; Android: x; iOS: 4.25; HarmonyOS: x
 getUnfinishedTransactions
 获取苹果服务器已支付且未关闭的交易列表
 ##### getUnfinishedTransactions 兼容性 <Help /> 
-Web: x; Android: x; iOS: 4.25; HarmonyOS: x
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| x | x | 4.25 | x |
 
 ##### 参数 
 
@@ -363,7 +361,9 @@ Web: x; Android: x; iOS: 4.25; HarmonyOS: x
 finishTransaction
 关闭苹果服务器订单
 ##### finishTransaction 兼容性 <Help /> 
-Web: x; Android: x; iOS: 4.25; HarmonyOS: x
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| x | x | 4.25 | x |
 
 ##### 参数 
 
@@ -443,7 +443,7 @@ getUnfinishedTransactions api 适用于获取未完成的各种类型产品的�
 finishTransaction api 适用于各种类型产品的购买经自己服务器验证成功后，用来关闭苹果服务器对应订单。
 :::
 
-<!-- UTSAPIJSON.getVirtualPaymentManager.example -->
+
 
 ```ts
 //创建虚拟支付管理类

@@ -1,42 +1,39 @@
 <!-- ## uni.chooseMedia(options) @choosemedia -->
 
-::: sourceCode
 ## uni.chooseMedia(options) @choosemedia
 
-> issues: https://issues.dcloud.net.cn/?mid=api.media.chooseMedia
+[issues](<https://issues.dcloud.net.cn/?mid=api.media.chooseMedia>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-chooseMedia>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-chooseMedia
-
-:::
 
 拍摄或从手机相册中选择图片或视频。
 
 
 ### chooseMedia 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/media/video/wx.chooseMedia.html","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=chooseMedia&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","4.51","4.51","4.61"]],"rowMetadata":[{"group":0,"environment":"page"}],"status":"PARTIALLY_SUPPORTED"}' />
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/media/video/wx.chooseMedia.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=chooseMedia&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 4.51 | 4.51 | 4.61 |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| options | **ChooseMediaOptions** | 是 | Web: x; 微信小程序: 4.41; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 |
+| options | **ChooseMediaOptions** | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/media/video/wx.chooseMedia.html>): 4.41; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
 | pageOrientation | string | 否 |  | Web: x; Android: 4.51; iOS: x; HarmonyOS: 4.61 | 屏幕方向。默认为pages.json中的pageOrientation。 |
-| count | number | 否 | 9 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | 最多可以选择的文件个数 |
-| mediaType | Array&lt;string&gt; | 否 | \['image', 'video'\] | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | image 只能拍摄图片或从相册选择图片，video 只能拍摄视频或从相册选择视频，mix 可同时选择图片和视频，合法值：'image'、'video'、'mix' |
-| sourceType | Array&lt;string&gt; | 否 | \['album', 'camera'\] | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | album 从相册选择，camera 使用相机拍摄 |
-| maxDuration | number | 否 | 10 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | 拍摄视频最长拍摄时间，单位秒。时间范围为 3s 至 30s 之间 |
-| camera | string | 否 |  | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | 仅在 sourceType 为 camera 时生效，使用前置或后置摄像头<br/> |
+| count | number | 否 | 9 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | 最多可以选择的文件个数 |
+| mediaType | Array&lt;string&gt; | 否 | \['image', 'video'\] | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | image 只能拍摄图片或从相册选择图片，video 只能拍摄视频或从相册选择视频，mix 可同时选择图片和视频，合法值：'image'、'video'、'mix' |
+| sourceType | Array&lt;string&gt; | 否 | \['album', 'camera'\] | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | album 从相册选择，camera 使用相机拍摄 |
+| maxDuration | number | 否 | 10 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | 拍摄视频最长拍摄时间，单位秒。时间范围为 3s 至 30s 之间 |
+| camera | string | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | 仅在 sourceType 为 camera 时生效，使用前置或后置摄像头<br/> |
 | success | (callback: [ChooseMediaSuccess](#choosemediasuccess-values)) => void | 否 |  | Web: x; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | 接口调用成功，返回视频文件的临时文件路径，详见返回参数说明 |
 | fail | (callback: [ChooseMediaFail](#choosemediafail-values)) => void | 否 |  | Web: x; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | 接口调用失败的回调函数 |
 | complete | (callback: any) => void | 否 |  | Web: x; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | 接口调用结束的回调函数（调用成功、失败都会执行） |
-| sizeType | Array&lt;string&gt; | 否 |  | Web: x; 微信小程序: 4.41 | 是否压缩所选文件，基础库2.25.0前仅对 mediaType 为 image 时有效，2.25.0及以后对全量 mediaType 有效<br/> | 
+| sizeType | Array&lt;string&gt; | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 是否压缩所选文件，基础库2.25.0前仅对 mediaType 为 image 时有效，2.25.0及以后对全量 mediaType 有效<br/> | 
 
 ##### pageOrientation 的属性描述
 
@@ -57,8 +54,8 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| tempFiles | Array&lt;**ChooseMediaTempFile**&gt; | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | 选中的图片或视频文件列表 |
-| type | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | 选择的文件类型 |
+| tempFiles | Array&lt;**ChooseMediaTempFile**&gt; | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | 选中的图片或视频文件列表 |
+| type | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.51; HarmonyOS: 4.61 | 选择的文件类型 |
 
 #### tempFiles 的属性描述
 
@@ -470,7 +467,7 @@ Android端返回的路径是content协议。
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 
 
 
