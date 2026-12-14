@@ -1,0 +1,5 @@
+export const POS: Int = 2
+export const NEG: Int = -1
+export const SIGNED_POS: Int = +2
+export const NEG_ZERO: Double = -0.0
+export const INVERTED = !false
