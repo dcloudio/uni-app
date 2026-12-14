@@ -46,7 +46,7 @@
 - App 平台会将应用的Cookie与UA信息自动带入到请求链接
 
 ### getBackgroundAudioManager 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"运行环境","role":"environment"},{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/media/background-audio/BackgroundAudioManager.html","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=getBackgroundAudioManager&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["Vapor","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","4.41","4.41","5.0"],["VDOM","&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","4.41","4.41","4.61"]],"rowMetadata":[{"group":0,"environment":"vapor","sharedColumns":[1,2,3,4,5]},{"group":0,"environment":"vdom","sharedColumns":[1,2,3,4,5]}],"status":"PARTIALLY_SUPPORTED"}' />
+<CompatibilityTable mode="table" table='{"headers":[{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/media/background-audio/BackgroundAudioManager.html","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=getBackgroundAudioManager&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","4.41","4.41","4.61"]],"rowMetadata":[{"group":0,"environment":"page"}],"status":"PARTIALLY_SUPPORTED"}' />
 
 
 
@@ -61,16 +61,16 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| duration | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS:  | 当前音频的长度（单位：s），只有在当前有合法的 src 时返回 |
-| currentTime | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS:  | 当前音频的播放位置（单位：s），只有在当前有合法的 src 时返回 |
-| paused | boolean | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS:  | 当前是否处于暂停或停止状态，true 表示暂停或停止，false 表示正在播放 |
-| src | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS:  | 音频的数据源，默认为空字符串，当设置了新的 src 时，会自动开始播放 ，目前支持的格式有 m4a, aac, mp3, wav |
-| startTime | number | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS:  | 音频开始播放的位置（单位：s） |
+| duration | number | 是 | 运行环境: uni-app x; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS:  | 当前音频的长度（单位：s），只有在当前有合法的 src 时返回 |
+| currentTime | number | 是 | 运行环境: uni-app x; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS:  | 当前音频的播放位置（单位：s），只有在当前有合法的 src 时返回 |
+| paused | boolean | 是 | 运行环境: uni-app x; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS:  | 当前是否处于暂停或停止状态，true 表示暂停或停止，false 表示正在播放 |
+| src | string | 是 | 运行环境: uni-app x; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS:  | 音频的数据源，默认为空字符串，当设置了新的 src 时，会自动开始播放 ，目前支持的格式有 m4a, aac, mp3, wav |
+| startTime | number | 是 | 运行环境: uni-app x; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS:  | 音频开始播放的位置（单位：s） |
 | buffered | number | 是 | 运行环境: uni-app x; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS:  | 音频缓冲的时间点，仅保证当前播放时间点到此时间点内容已缓冲 |
-| title | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS:  | 音频标题，用于做原生音频播放器音频标题。原生音频播放器中的分享功能，分享出去的卡片标题，也将使用该值。 |
-| epname | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS:  | 专辑名，原生音频播放器中的分享功能，分享出去的卡片简介，也将使用该值 |
-| singer | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS:  | 歌手名，原生音频播放器中的分享功能，分享出去的卡片简介，也将使用该值 |
-| coverImgUrl | string | 是 | 运行环境: Vapor; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS:  | 封面图url，用于做原生音频播放器背景图。原生音频播放器中的分享功能，分享出去的卡片配图及背景也将使用该图。 |
+| title | string | 是 | 运行环境: uni-app x; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS:  | 音频标题，用于做原生音频播放器音频标题。原生音频播放器中的分享功能，分享出去的卡片标题，也将使用该值。 |
+| epname | string | 是 | 运行环境: uni-app x; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS:  | 专辑名，原生音频播放器中的分享功能，分享出去的卡片简介，也将使用该值 |
+| singer | string | 是 | 运行环境: uni-app x; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS:  | 歌手名，原生音频播放器中的分享功能，分享出去的卡片简介，也将使用该值 |
+| coverImgUrl | string | 是 | 运行环境: uni-app x; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS:  | 封面图url，用于做原生音频播放器背景图。原生音频播放器中的分享功能，分享出去的卡片配图及背景也将使用该图。 |
 | webUrl | string | 是 | 运行环境: uni-app x; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS:  | 页面链接，原生音频播放器中的分享功能，分享出去的卡片简介，也将使用该值 |
 | protocol | string | 是 | 运行环境: uni-app x; Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: x; HarmonyOS:  | 音频协议。默认值为 'http'，设置 'hls' 可以支持播放 HLS 协议的直播音频 |
 | playbackRate | number | 否 | 运行环境: uni-app x; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 4.41; iOS: 4.41; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS:  | 播放的倍率。可取值： 0.5/0.8/1.0/1.25/1.5/2.0，默认值为1.0。（仅 App 支持） |
@@ -84,7 +84,7 @@
 play
 播放
 ##### play 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
+运行环境: uni-app x; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
 
 
 
@@ -93,7 +93,7 @@ play
 pause
 暂停
 ##### pause 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
+运行环境: uni-app x; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
 
 
 
@@ -102,7 +102,7 @@ pause
 seek
 跳转到指定位置，单位 s
 ##### seek 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
+运行环境: uni-app x; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
 
 ##### 参数 
 
@@ -116,7 +116,7 @@ seek
 stop
 停止
 ##### stop 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
+运行环境: uni-app x; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
 
 
 
@@ -125,7 +125,7 @@ stop
 onCanplay
 背景音频进入可以播放状态，但不保证后面可以流畅播放
 ##### onCanplay 兼容性 <Help /> 
-运行环境: Vapor; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: ; iOS: 4.41; HarmonyOS: 
+运行环境: uni-app x; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: ; iOS: 4.41; HarmonyOS: 
 
 ##### 参数 
 
@@ -139,7 +139,7 @@ onCanplay
 onPlay
 背景音频播放事件
 ##### onPlay 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
+运行环境: uni-app x; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
 
 ##### 参数 
 
@@ -153,7 +153,7 @@ onPlay
 onPause
 背景音频暂停事件
 ##### onPause 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
+运行环境: uni-app x; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
 
 ##### 参数 
 
@@ -167,7 +167,7 @@ onPause
 onStop
 背景音频停止事件
 ##### onStop 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
+运行环境: uni-app x; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
 
 ##### 参数 
 
@@ -181,7 +181,7 @@ onStop
 onEnded
 背景音频自然播放结束事件
 ##### onEnded 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
+运行环境: uni-app x; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
 
 ##### 参数 
 
@@ -195,7 +195,7 @@ onEnded
 onSeeking
 音频进行 seek 操作事件
 ##### onSeeking 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
+运行环境: uni-app x; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
 
 ##### 参数 
 
@@ -209,7 +209,7 @@ onSeeking
 onSeeked
 音频完成 seek 操作事件
 ##### onSeeked 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
+运行环境: uni-app x; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
 
 ##### 参数 
 
@@ -223,7 +223,7 @@ onSeeked
 onTimeUpdate
 背景音频播放进度更新事件
 ##### onTimeUpdate 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
+运行环境: uni-app x; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
 
 ##### 参数 
 
@@ -237,7 +237,7 @@ onTimeUpdate
 onPrev
 用户在系统音乐播放面板点击上一曲事件
 ##### onPrev 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
+运行环境: uni-app x; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
 
 ##### 参数 
 
@@ -251,7 +251,7 @@ onPrev
 onNext
 用户在系统音乐播放面板点击下一曲事件
 ##### onNext 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
+运行环境: uni-app x; Web: x; 支付宝小程序: 5.31; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 支付宝小程序: ; Android: ; iOS: 4.41; HarmonyOS: 
 
 ##### 参数 
 
@@ -265,7 +265,7 @@ onNext
 onError
 背景音频播放错误事件
 ##### onError 兼容性 <Help /> 
-运行环境: Vapor; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: ; iOS: 4.41; HarmonyOS: 
+运行环境: uni-app x; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: ; iOS: 4.41; HarmonyOS: 
 
 ##### 参数 
 
@@ -277,7 +277,7 @@ onError
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | 运行环境: Vapor; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 5.0; 运行环境: VDOM; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: ; iOS: 4.41; HarmonyOS:  | 错误码 |
+| errCode | number | 是 | 运行环境: uni-app x; Web: x; Android: 4.41; iOS: 4.41; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: ; iOS: 4.41; HarmonyOS:  | 错误码 |
 | errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
 | data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
@@ -687,7 +687,7 @@ offWaiting
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | 运行环境: Vapor; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 5.0; 运行环境: VDOM; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 
 
 ## 注意
