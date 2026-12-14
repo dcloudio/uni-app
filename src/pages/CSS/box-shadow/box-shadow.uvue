@@ -24,12 +24,12 @@
         <view class="row-container">
           <view class="row-item">
             <view class="backgroundview">
-              <view class="common" style="box-shadow: -5px 0px red, 5px 0px blue"></view>
+              <view class="common" :style="{ boxShadow: doubleBoxShadow }"></view>
             </view>
           </view>
           <view class="row-item">
             <view class="backgroundview">
-              <view class="common" style="box-shadow: -5px 0px red, 5px 0px blue" flatten></view>
+              <view class="common" :style="{ boxShadow: doubleBoxShadow }" flatten></view>
             </view>
           </view>
         </view>
@@ -671,6 +671,8 @@
 
 <script setup lang="ts">
   import { ItemType } from '@/components/enum-data-checkbox/enum-data-checkbox-types'
+
+  const doubleBoxShadow = '-5px 0px red, 5px 0px blue'
 
   const data = reactive({
     boxShadow: '5px 5px black',

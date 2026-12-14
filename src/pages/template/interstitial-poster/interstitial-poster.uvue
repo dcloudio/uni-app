@@ -1,75 +1,65 @@
 <template>
-  <!-- #ifdef APP -->
-  <scroll-view class="page-scroll">
-  <!-- #endif -->
-    <view class="page">
-      <view class="hero-panel">
-        <text class="hero-title">插屏海报示例</text>
-        <text class="hero-desc">使用 page-container 实现一个居中的插屏海报。</text>
-        <button class="hero-button" type="primary" @click="openPoster">打开插屏海报</button>
-      </view>
+  <text class="uni-h2">插屏海报示例</text>
+  <text >使用 page-container 实现一个居中的插屏海报。</text>
+  <button class="hero-button" type="primary" @click="openPoster">打开插屏海报</button>
 
-      <page-container
-        <!-- #ifdef MP -->
-        v-if="showPoster"
-        <!-- #endif -->
-        :show="showPoster"
-        position="center"
-        :overlay="true"
-        overlay-style="background-color: rgba(14, 20, 34, 0.68);"
-        :custom-style="alignContainerStyle"
-        @clickoverlay="closePoster"
-        @afterenter="onPosterAfterEnterTest"
-        @afterleave="onPosterAfterLeave">
-        <scroll-view class="poster-scroll" :style="posterScrollStyle" @click="closePoster">
-          <view class="poster-dialog" :style="posterDialogStyle">
-            <!-- 阻止海报内部点击冒泡到透明区域，避免误触关闭弹层 -->
-            <view class="poster-card" @click.stop>
-              <view class="poster-top-strip"></view>
+  <page-container
+    <!-- #ifdef MP -->
+    v-if="showPoster"
+    <!-- #endif -->
+    :show="showPoster"
+    position="center"
+    :overlay="true"
+    overlay-style="background-color: rgba(14, 20, 34, 0.68);"
+    :custom-style="alignContainerStyle"
+    @clickoverlay="closePoster"
+    @afterenter="onPosterAfterEnterTest"
+    @afterleave="onPosterAfterLeave">
+    <scroll-view class="poster-scroll" :style="posterScrollStyle" @click="closePoster">
+      <view class="poster-dialog" :style="posterDialogStyle">
+        <!-- 阻止海报内部点击冒泡到透明区域，避免误触关闭弹层 -->
+        <view class="poster-card" @click.stop>
+          <view class="poster-top-strip"></view>
 
-              <view class="poster-head">
-                <text class="poster-badge">活动海报</text>
-                <text class="poster-tag">INTERSTITIAL</text>
-              </view>
+          <view class="poster-head">
+            <text class="poster-badge">活动海报</text>
+            <text class="poster-tag">INTERSTITIAL</text>
+          </view>
 
-              <view class="poster-body">
-                <text class="poster-title">插屏海报</text>
-                <text class="poster-subtitle">海报主体和底部关闭按钮都由多个 view 组合而成，其中关闭按钮的 X 使用两条旋转的 view 实现。</text>
+          <view class="poster-body">
+            <text class="poster-title">插屏海报</text>
+            <text class="poster-subtitle">海报主体和底部关闭按钮都由多个 view 组合而成，其中关闭按钮的 X 使用两条旋转的 view 实现。</text>
 
-                <view class="poster-highlight">
-                  <text class="poster-highlight-label">示例内容</text>
-                  <text class="poster-highlight-main">新人立减 X 元</text>
-                  <text class="poster-highlight-note">支持标题、说明、主按钮与关闭交互组合展示</text>
-                </view>
-
-                <view class="poster-mock-art">
-                  <view class="mock-card mock-card-main">
-                    <text class="mock-card-title">POSTER</text>
-                  </view>
-                  <view class="mock-card mock-card-side"></view>
-                  <view class="mock-line"></view>
-                </view>
-
-                <view class="poster-footer">
-                  <button class="poster-action" type="primary" @click="closePoster">立即查看</button>
-                  <text class="poster-footnote">活动说明：示例仅用于演示插屏布局与关闭交互</text>
-                </view>
-              </view>
+            <view class="poster-highlight">
+              <text class="poster-highlight-label">示例内容</text>
+              <text class="poster-highlight-main">新人立减 X 元</text>
+              <text class="poster-highlight-note">支持标题、说明、主按钮与关闭交互组合展示</text>
             </view>
 
-            <view class="poster-close-wrap" @click.stop="closePoster">
-              <view class="poster-close-circle">
-                <view class="poster-close-line poster-close-line-a"></view>
-                <view class="poster-close-line poster-close-line-b"></view>
+            <view class="poster-mock-art">
+              <view class="mock-card mock-card-main">
+                <text class="mock-card-title">POSTER</text>
               </view>
+              <view class="mock-card mock-card-side"></view>
+              <view class="mock-line"></view>
+            </view>
+
+            <view class="poster-footer">
+              <button class="poster-action" type="primary" @click="closePoster">立即查看</button>
+              <text class="poster-footnote">活动说明：示例仅用于演示插屏布局与关闭交互</text>
             </view>
           </view>
-        </scroll-view>
-      </page-container>
-    </view>
-  <!-- #ifdef APP -->
-  </scroll-view>
-  <!-- #endif -->
+        </view>
+
+        <view class="poster-close-wrap" @click.stop="closePoster">
+          <view class="poster-close-circle">
+            <view class="poster-close-line poster-close-line-a"></view>
+            <view class="poster-close-line poster-close-line-b"></view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </page-container>
 </template>
 
 <script setup lang="ts">
@@ -140,34 +130,8 @@
 </script>
 
 <style>
-  .page-scroll {
-    flex: 1;
-  }
-
-  .page {
+  page {
     padding: 24px;
-  }
-
-  .hero-panel {
-    display: flex;
-    flex-direction: column;
-    padding: 24px;
-    border-radius: 12px;
-    background-color: var(--list-background-color, #ffffff);
-  }
-
-  .hero-title {
-    color: var(--text-color, #333333);
-    font-size: 24px;
-    font-weight: 700;
-  }
-
-  .hero-desc {
-    margin-top: 12px;
-    color: var(--text-color, #666666);
-    opacity: 0.75;
-    font-size: 14px;
-    line-height: 20px;
   }
 
   .hero-button {

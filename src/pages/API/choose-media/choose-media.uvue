@@ -66,9 +66,9 @@
           <view v-for="(file,index) in mediaList" :key="index" class="uni-uploader__input-box" style="border: 0;">
             <image style="width: 104px; height: 104px;" :src="file.imagePath" @tap="previewMedia(index)">
             </image>
-            <image src="/static/plus.png" class="image-remove" @click="removeMedia(index)"></image>
+            <text class="image-remove" @click="removeMedia(index)">{{ "\uE650" }}</text>
           </view>
-          <image class="uni-uploader__input-box" @tap="chooseMedia" src="/static/plus.png"></image>
+          <view class="add-image uni-uploader__input-box" @tap="chooseMedia"><text class="add-image-icon">{{ "\uE650" }}</text></view>
         </view>
       </view>
     </view>
@@ -273,6 +273,19 @@
 </script>
 
 <style>
+  .add-image {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .add-image-icon {
+    font-family: uni-icon;
+    font-size: 60px;
+    line-height: 60px;
+    color: #cccccc;
+    transform: rotate(45deg);
+  }
+
   .cell-pd {
     padding: 11px 15px;
   }
@@ -317,7 +330,11 @@
   }
 
   .image-remove {
-    transform: rotate(45deg);
+    font-family: uni-icon;
+    font-size: 16px;
+    line-height: 25px;
+    text-align: center;
+    color: #cccccc;
     width: 25px;
     height: 25px;
     position: absolute;

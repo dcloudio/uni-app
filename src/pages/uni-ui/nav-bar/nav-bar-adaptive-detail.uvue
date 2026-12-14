@@ -19,14 +19,16 @@
   <scroll-view class="detail-scroll" style="position: absolute;left: 0;right: 0;top: 0;bottom: 0;z-index: 0;"
     :style="{ paddingLeft: contentInsets.left + 'px', paddingRight: contentInsets.right + 'px', paddingTop: contentInsets.top }">
     <text class="uni-h4">二级页面跳转与返回</text>
-    <text class="description">本页使用独立的 uni-nav-bar 实例。观察页面打开动画、返回动画，以及前后两个页面的导航栏是否重叠或残留。</text>
-    <text class="description">可在本页折叠、展开或旋转设备后再返回，检查上一级页面是否恢复正确的导航布局。</text>
-    <text class="description">滚动正文，观察导航栏标题和按钮是否始终可见。</text>
-    <text class="description">本页已显示 {{ showCount }} 次；onResize {{ resizeCount }} 次。</text>
-    <text class="description">{{ result }}</text>
+    <text class="uni-info">本页使用独立的 uni-nav-bar 实例。观察页面打开动画、返回动画，以及前后两个页面的导航栏是否重叠或残留。</text>
+    <text class="uni-info">可在本页折叠、展开或旋转设备后再返回，检查上一级页面是否恢复正确的导航布局。</text>
+    <text class="uni-info">滚动正文，观察导航栏标题和按钮是否始终可见。</text>
+    <text class="uni-info">本页已显示 {{ showCount }} 次；onResize {{ resizeCount }} 次。</text>
+    <text class="uni-log">{{ result }}</text>
     <button @click="goBack">返回上一级自适应页面</button>
     <text class="uni-h4">当前窗口</text>
-    <text class="snapshot">{{ snapshot }}</text>
+    <text class="uni-info">侧栏对齐宽度（alignedWidth）{{ alignedWidth == null ? '未提供' : alignedWidth + 'px' }}。</text>
+    <text class="uni-info">标题对齐高度（alignedHeight）{{ alignedHeight == null ? '未提供' : alignedHeight + 'px' }}。</text>
+    <text class="uni-log">{{ snapshot }}</text>
     <view v-for="item in 8" :key="item" class="scroll-row">
       <text class="uni-h4" flatten>二级页面内容 {{ item }}</text>
       <button @click="recordAction('正文按钮 ' + item)">点击验证正文交互</button>
@@ -39,6 +41,8 @@
   import { resolveNavLayout } from '@/uni_modules/uni-nav-bar-x/components/uni-nav-bar/nav-layout'
 
   const windowInfo = shallowRef<NavWindow | null>(null)
+  const alignedWidth = computed(() => windowInfo.value?.iosOcclusion?.alignedWidth ?? null)
+  const alignedHeight = computed(() => windowInfo.value?.iosOcclusion?.alignedHeight ?? null)
   const showCount = ref(0)
   const resizeCount = ref(0)
   const result = ref('尚未点击本页操作按钮')
@@ -74,7 +78,8 @@
     const info = uni.getWindowInfo() as unknown as NavWindow
     windowInfo.value = info
     snapshot.value = JSON.stringify({ windowWidth: info.windowWidth, windowHeight: info.windowHeight,
-      safeAreaInsets: info.safeAreaInsets, reservedRegions: info.reservedRegions ?? [] })
+      safeAreaInsets: info.safeAreaInsets, cutoutArea: info.cutoutArea ?? [],
+      iosOcclusion: info.iosOcclusion ?? null, division: info.division ?? [] })
   }
   function recordAction(name: string) {
     clicks++
@@ -102,18 +107,12 @@
 
 <style>
   page { height: 100%; padding: 0; }
-  .opaque-navbar { background-color: #efeff4; }
+  .opaque-navbar { background-color: var(--uni-page-bg); }
   .adaptive-actions { width: auto; }
-  .detail-scroll { padding-bottom: calc(var(--uni-safe-area-inset-bottom, 0px) + 16px); background-color: #e7effb; }
+  .detail-scroll { padding-bottom: calc(var(--uni-safe-area-inset-bottom, 0px) + 16px); }
   .action { width: 44px; height: 44px; align-items: center; justify-content: center; }
   .action-text { font-size: 24px; }
-  .description { margin-bottom: 12px; line-height: 22px; }
-  .snapshot { font-size: 12px; line-height: 18px; margin-bottom: 16px; }
   .scroll-row { min-height: 160px; justify-content: center; padding-bottom: 16px; }
-  @media (prefers-color-scheme: dark) {
-    .opaque-navbar { background-color: #1a1a1a; }
-    .detail-scroll { background-color: #172537; }
-  }
   /* #ifdef WEB */
   .action { cursor: pointer; }
   .action:focus-visible { outline: 2px solid #007aff; outline-offset: 2px; }

@@ -94,12 +94,11 @@ function focus() {
       @input="input" @blur="blur"
       @focus="focus" />
     <!-- #ifdef WEB || MP -->
-    <image class="input-wrapper_image" src="/static/icons/clear.png" v-if="showClearIcon && !disabled" @touchstart="clearIcon" @mousedown="clearIcon">
+    <icon class="input-wrapper_icon" type="clear" :size="22" color="#999999" v-if="showClearIcon && !disabled" @touchstart="clearIcon" @mousedown="clearIcon" />
     <!-- #endif -->
     <!-- #ifndef WEB || MP -->
-    <image class="input-wrapper_image" src="/static/icons/clear.png" v-if="showClearIcon && !disabled" @touchstart="clearIcon">
+    <text class="input-wrapper_icon" v-if="showClearIcon && !disabled" @touchstart="clearIcon">{{ "\uEA0B" }}</text>
     <!-- #endif -->
-    </image>
   </view>
 </template>
 
@@ -115,7 +114,11 @@ function focus() {
     background-color: var(--input-data-background-color, #ffffff);
   }
 
-  .input-wrapper_image {
+  .input-wrapper_icon {
+    font-family: uni-icon;
+    font-size: 22px;
+    line-height: 22px;
+    color: #999999;
     width: 22px;
     height: 22px;
     align-self: center;

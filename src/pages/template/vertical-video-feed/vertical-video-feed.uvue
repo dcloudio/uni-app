@@ -16,7 +16,7 @@
           <!-- #endif -->
           @play="onPlay(i)" @pause="onPause(i)" :http-cache="true"></video>
         <view class="video-cover" @click="changeState(i)">
-          <image v-if="stateList[i] === 'pause'" class="play-btn" src="/static/template/swiper-vertical-video/play.png"
+          <image v-if="stateList[i] === 'pause'" class="play-btn" src="/static/test-audio/play.png"
             mode="widthFix"></image>
         </view>
         <view class="video-info" v-if="showDebugInfo">

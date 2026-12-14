@@ -12,7 +12,10 @@
 				<uni-tab-content v-for="tab in tabs" :key="tab.title">
 					<scroll-view class="tab-demo-scroll">
 						<view class="tab-demo-content" :style="{ paddingLeft: (12 + sideInsetLeft) + 'px', paddingRight: (12 + sideInsetRight) + 'px' }">
-							<text class="demo-heading">{{ tab.title }}</text>
+							<text class="uni-h4">{{ tab.title }}</text>
+							<text class="uni-info">在 iPhone Duo 上，系统栏移到侧边且空间足够时，TabBar 会在同侧竖排。其他设备使用默认的底部 TabBar 样式。</text>
+							<text class="uni-info">侧栏对齐宽度（alignedWidth）{{ alignedWidth == null ? '未提供' : alignedWidth + 'px' }}。</text>
+							<text v-if="alignedWidth != null && placement == 'auto' && !showMidButton" class="uni-info">按住侧栏图标后可立即上下滑动，在目标标签上松手切换。持续按住时，侧栏会展开显示标题。</text>
 							<button @click="placement = placement == 'auto' ? 'bottom' : 'auto'">{{ placement == 'auto' ? '固定底栏' : '恢复自适应' }}</button>
 							<button v-if="tabs.length == 4" @click="showMidButton = !showMidButton">{{ showMidButton ? '移除中间按钮' : '添加中间按钮' }}</button>
 							<button @click="overlay = !overlay">{{ overlay ? '给 TabBar 留出内容空间' : '内容延伸到玻璃背后' }}</button>
@@ -42,7 +45,10 @@
 </template>
 
 <script setup lang="ts">
+import type { TabWindow } from '@/uni_modules/uni-tab-bar/components/uni-tab-bar/tab-layout'
+
 const activeIndex = ref(0)
+const alignedWidth = ref<number | null>(null)
 const placement = ref<'auto' | 'bottom'>('auto')
 const overlay = ref(false)
 const showMidButton = ref(false)
@@ -57,6 +63,15 @@ function removeLastTab(): void {
 	if (activeIndex.value == tabs.value.length - 1) activeIndex.value = 0
 	tabs.value.pop()
 }
+
+function readWindow(): void {
+	const info = uni.getWindowInfo() as unknown as TabWindow
+	alignedWidth.value = info.iosOcclusion?.alignedWidth ?? null
+}
+
+onReady(readWindow)
+onShow(readWindow)
+onResize(readWindow)
 </script>
 
 <style>
@@ -65,9 +80,8 @@ page { height: 100%; padding: 0; }
 .nav-action { width: 44px; height: 44px; justify-content: center; align-items: center; }
 .tab-demo-scroll { flex: 1; }
 .tab-demo-content { padding: 12px; }
-.demo-heading { font-size: 19px; font-weight: 600; margin-bottom: 12px; }
 .demo-row { padding: 12px; }
 .tab-demo-icon { width: 24px; height: 24px; }
-.tab-demo-label { font-size: 10px; color: rgb(122, 126, 131); }
-.tab-demo-active { color: #007aff; }
+.tab-demo-label { font-size: 10px; }
+.tab-demo-active { color: var(--uni-primary-color, #007aff); }
 </style>

@@ -112,7 +112,9 @@ pages.json中的导航栏仅支持有限配置，灵活的设置需通过自定�
 
 - 全屏适配页面时，把正文内边距设在滚动容器内，将页面根部的 `padding` 设为 `0`。导航栏放在页面根部，并避开带 `transform` 的容器，以便控件位置与窗口坐标对齐。
 - 侧边按钮出现时，按实际操作区给正文留出侧边空间。正文如果铺在玻璃标题后方，还需给首屏内容预留顶部空间。完整示例包含顶部和侧边留白的写法。[窗口自适应导航栏示例](../../pages/uni-ui/nav-bar/nav-bar-adaptive.uvue)
-- 在 Duo 上始终显示顶部布局时，先检查当前页面的 `iosVerticalBarBehavior`、组件的 `placement`，以及 iOS 当前是否把系统栏放在侧边。使用自定义基座时，确认基座支持新版 `uni.getWindowInfo()` 的 `reservedRegions` 字段。
+- 系统栏竖排时，组件以系统保留区靠正文的一边定位，使用 `iosOcclusion.alignedWidth` 作为按钮容器的宽度，容器内的按钮横向居中。
+- iPhone Duo 自适应导航栏可用 `82px` 作为从窗口顶边到导航栏下沿的总占位，控件行计入该高度。基座提供 `iosOcclusion.alignedHeight` 时，外屏和内屏的标题都按导航栏下沿向上的对齐范围垂直居中。完全自绘的页面可以将高度设为 `alignedHeight` 的标题容器贴在导航栏底部，用 Flex 垂直居中。字段为 `null` 或旧基座未提供时，组件沿用原有标题位置。
+- 在 Duo 上始终显示顶部布局时，先检查当前页面的 `iosVerticalBarBehavior`、组件的 `placement`，以及 iOS 当前是否把系统栏放在侧边。使用自定义基座时，确认基座支持 `uni.getWindowInfo()` 的 `iosOcclusion.alignedWidth`。
 
 ## 注意事项
 

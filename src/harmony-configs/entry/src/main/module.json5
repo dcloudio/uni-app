@@ -151,6 +151,9 @@
         "name": "ohos.permission.GYROSCOPE"
       },
       {
+        "name": "ohos.permission.VIBRATE"
+      },
+      {
         "name": "ohos.permission.WRITE_CALENDAR",
         "reason": "$string:write_calendar_reason",
         "usedScene": {

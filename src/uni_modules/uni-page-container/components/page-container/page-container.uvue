@@ -15,9 +15,7 @@
 
 <script setup lang="ts">
     import { UniPageContainerElement } from './global'
-    // #ifndef WEB
     import { pageContainerManager } from './manager'
-    // #endif
 
     defineOptions({
         name: 'page-container',
@@ -210,9 +208,7 @@
     const isAnimating = ref(false)
     const transitionTimer = ref<number | null>(null)
     const isEntered = ref(false)
-    // #ifndef WEB
     const instanceId = ref<number>(0)
-    // #endif
     type TransitionType = 'enter' | 'leave'
     const transitionType = ref<TransitionType | null>(null)
     // 每次切换递增，令已经排队的 RAF/定时器失效，避免旧动画覆盖新状态。
@@ -378,9 +374,11 @@
         } else if (type == 'leave') {
             showPageContainer.value = false
             isEntered.value = false
-            // #ifndef WEB
-            instanceId.value = 0
+            // #ifdef WEB
+            // Web 会依次调用页面上的所有返回钩子，退出完成后再出栈，避免一次返回关闭多层。
+            pageContainerManager.unregister(instanceId.value)
             // #endif
+            instanceId.value = 0
             resetDragState()
             emits('afterleave')
         }
@@ -465,11 +463,9 @@
         updateSwipeBack(true)
         // #endif
 
-        // #ifndef WEB
         if (instanceId.value == 0) {
             instanceId.value = pageContainerManager.register()
         }
-        // #endif
         // 重置拖动状态
         resetDragState()
         nextTick(() => {
@@ -670,23 +666,20 @@
         }
     }
 
-    // #ifndef WEB
-    onBackPress(() => {
+    function closeTopContainer() {
         if (showPageContainer.value && pageContainerManager.isTop(instanceId.value)) {
             closeContainer()
             return true
         }
         return false
-    })
-    // #endif
+    }
+
+    onBackPress(() => closeTopContainer())
 
     // #ifdef WEB
     function onKeydown(event : KeyboardEvent) {
-        if (
-            showPageContainer.value &&
-            (event.key == 'Escape' || event.key == 'Esc')
-        ) {
-            closeContainer()
+        if (event.key == 'Escape' || event.key == 'Esc') {
+            closeTopContainer()
         }
     }
     // #endif
@@ -707,11 +700,9 @@
         // #endif
         transitionVersion++
         clearTransitionTimer()
-        // #ifndef WEB
         if (instanceId.value > 0) {
             pageContainerManager.unregister(instanceId.value)
         }
-        // #endif
     })
 </script>
 

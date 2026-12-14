@@ -1,6 +1,8 @@
 const BUTTON_PAGE_PATH = '/pages/component/button/button';
 const PAGE_CONTAINER_PAGE_PATH = '/pages/component/page-container/page-container';
-const isMpAlipay = process.env.uniTestPlatformInfo.toLocaleLowerCase() === 'mp-alipay';
+const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase();
+const isMP = platformInfo.startsWith('mp');
+const isMpAlipay = platformInfo === 'mp-alipay';
 
 describe('page-container.uvue', () => {
   if (isMpAlipay) {
@@ -76,18 +78,21 @@ describe('page-container.uvue', () => {
       await page.waitFor('#duration-slider');
     });
 
-    it.each([100, 300])('z-index：A=200、B=%i 重叠截图', async (initialValue) => {
-      await page.callMethod('openZIndexExample', initialValue);
-      // A 进入后自动打开 B，等待 B 的真实 afterenter，避免截到动画中间帧。
-      await page.waitFor(async () => (await page.data('exampleData.zIndexBReady')) === true);
-      await page.waitFor(200);
-      try {
-        const image = await program.screenshot({ fullPage: false });
-        expect(image).toSaveImageSnapshot();
-      } finally {
-        await page.callMethod('closeZIndexExample');
-      }
-    });
+    // 与页面的 #ifndef MP 保持一致，小程序不渲染重叠弹层。
+    if (!isMP) {
+      it.each([100, 300])('z-index：A=200、B=%i 重叠截图', async (initialValue) => {
+        await page.callMethod('openZIndexExample', initialValue);
+        // A 进入后自动打开 B，等待 B 的真实 afterenter，避免截到动画中间帧。
+        await page.waitFor(async () => (await page.data('exampleData.zIndexBReady')) === true);
+        await page.waitFor(200);
+        try {
+          const image = await program.screenshot({ fullPage: false });
+          expect(image).toSaveImageSnapshot();
+        } finally {
+          await page.callMethod('closeZIndexExample');
+        }
+      });
+    }
 
     it('生命周期：进入、退出顺序与次数，重新打开清空记录', async () => {
       const enterEvents = ['beforeenter', 'enter', 'afterenter'];

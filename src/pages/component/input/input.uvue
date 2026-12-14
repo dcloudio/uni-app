@@ -290,8 +290,12 @@
         </view>
         <view class="input-wrapper">
           <input class="uni-input" placeholder="带清除按钮的输入框" :value="data.inputClearValue" @input="clearInput" />
-          <image class="uni-icon" src="/static/icons/clear.png" v-if="data.showClearIcon" @click="clearIcon">
-          </image>
+          <!-- #ifdef WEB || MP -->
+          <icon class="uni-icon" type="clear" :size="24" color="#999999" v-if="data.showClearIcon" @click="clearIcon" />
+          <!-- #endif -->
+          <!-- #ifndef WEB || MP -->
+          <text class="uni-icon clear-icon" v-if="data.showClearIcon" @click="clearIcon">{{ "\uEA0B" }}</text>
+          <!-- #endif -->
         </view>
       </view>
 
@@ -301,11 +305,8 @@
         </view>
         <view class="input-wrapper">
           <input class="uni-input" placeholder="请输入密码" :password="data.showPassword" />
-          <image class="uni-icon" :src="
-              !data.showPassword
-                ? '/static/icons/eye-active.png'
-                : '/static/icons/eye.png'
-            " @click="changePassword"></image>
+          <uni-icons class="uni-icon" type="eye" :style="{ color: !data.showPassword ? '#007aff' : '#999999' }"
+            @click="changePassword"></uni-icons>
         </view>
       </view>
       <view>
@@ -803,8 +804,15 @@
   }
 
   .uni-icon {
+    font-size: 24px;
+    line-height: 24px;
     width: 24px;
     height: 24px;
+  }
+
+  .clear-icon {
+    font-family: uni-icon;
+    color: #999999;
   }
 
   .uni-input-placeholder-class {

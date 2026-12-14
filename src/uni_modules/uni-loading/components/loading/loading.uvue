@@ -205,7 +205,7 @@ const loadingColor = ref<string>('#FF000000')
 const loadingBold = ref<boolean>(false)
 const instance = getCurrentInstance()
 const loadingElementId = `uni-loading-${instance!.uid}`
-const loadingAnimation = ref<UniAnimation | null>(null)
+const loadingAnimation = shallowRef<UniAnimation | null>(null)
 
 function getPage(): UniPage {
   return instance!.proxy!.$page

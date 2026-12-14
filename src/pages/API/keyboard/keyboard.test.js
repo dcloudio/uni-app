@@ -1,9 +1,9 @@
 const PAGE_PATH = '/pages/API/keyboard/keyboard'
-const isHarmony = process.env.uniTestPlatformInfo.toLocaleLowerCase().startsWith('harmony')
+const isApp = /^(android|ios|harmony)/i.test(process.env.uniTestPlatformInfo)
 
 describe('keyboard', () => {
   let page
-  if (!isHarmony) {
+  if (!isApp) {
     it('not support', () => {
       expect(1).toBe(1)
     })
@@ -53,17 +53,27 @@ describe('keyboard', () => {
     return false
   }
 
-  it('Check keyboard animation lifecycle', async () => {
+  async function tapInputArea(selector) {
+    const element = await page.$(selector)
+    const { left, top } = await element.offset()
+    const { width, height } = await element.size()
+    expect(height).toBeGreaterThan(0)
+    const { safeAreaInsets } = await program.callUniMethod('getWindowInfo')
+    // offset 相对页面内容，设备点击坐标还需计入状态栏和原生导航栏。
+    await program.device.tap(Math.round(left + width / 2), Math.round(safeAreaInsets.top + 44 + top + height / 2))
+  }
+
+  async function checkKeyboardAnimation(open, focusKey, rounds = 1) {
     const initialBottom = await page.callMethod('getKeyboardPanelBottom')
     expect(initialBottom).toBeGreaterThan(0)
     const safeAreaBottom = await page.data('keyboardBottomSafeArea')
     // 每轮操作前记录计数，避免使用上一轮的 end 事件通过断言。
-    for (let index = 0; index < 3; index++) {
+    for (let index = 0; index < rounds; index++) {
       const hiddenEventCount = await page.data('keyboardAnimationData.keyboardAnimationEventCount')
-      const hint = await page.$('#keyboard-composer-hint')
-      await hint.tap()
+      await open()
       expect(await waitForKeyboardState(true, hiddenEventCount)).toBe(true)
-      expect(await page.data('data.isFocus')).toBe(true)
+      expect(await page.data('data.isFocus')).toBe(focusKey === 'isFocus')
+      expect(await page.data('data.textareaFocus')).toBe(focusKey === 'textareaFocus')
       expect(await page.data('data.keyboardStatus')).toBe('显示中')
       const height = await page.data('keyboardAnimationData.keyboardAnimationHeight')
       const offset = Math.max(0, height - safeAreaBottom)
@@ -74,8 +84,25 @@ describe('keyboard', () => {
       await dismiss.tap()
       expect(await waitForKeyboardState(false, openedEventCount)).toBe(true)
       expect(await page.data('data.isFocus')).toBe(false)
+      expect(await page.data('data.textareaFocus')).toBe(false)
       expect(await page.data('data.keyboardStatus')).toBe('已隐藏')
       expect(await waitForPanelBottom(initialBottom)).toBe(true)
     }
+  }
+
+  it('Check keyboard animation lifecycle', async () => {
+    await checkKeyboardAnimation(async () => {
+      const hint = await page.$('#keyboard-composer-hint')
+      await hint.tap()
+    }, 'isFocus', 3)
+  })
+
+  it('Check textarea keyboard animation lifecycle', async () => {
+    await checkKeyboardAnimation(() => tapInputArea('#uni-textarea-box'), 'textareaFocus')
+  })
+
+  it('Check web-view keyboard animation lifecycle', async () => {
+    await page.waitFor(async () => await page.data('data.webViewReady'))
+    await checkKeyboardAnimation(() => tapInputArea('#keyboard-webview'), null)
   })
 })

@@ -206,11 +206,12 @@
   }
 
   // #ifdef APP-HARMONY || APP-ANDROID || WEB
-  let title1 = '系统toast'
-  let title2 = '原生toast'
+  let text = 'uni-app x，是下一代 uni-app，是一个基于vue、js/ts/uts、css和原生渲染的跨平台开发框架。uni-app x 四年磨一剑，在2026年推出蒸汽模式后，终于实现了跨平台框架的终极愿景：即跨平台，又做到了比原生更快的渲染速度'
+  let title1 = '系统toast' + text
+  let title2 = '原生toast' + text
   // #ifdef WEB
-  title1 = '页面toast；uni-app x，是下一代 uni-app，是一个基于vue、js/ts/uts、css和原生渲染的跨平台开发框架。uni-app x 四年磨一剑，在2026年推出蒸汽模式后，终于实现了跨平台框架的终极愿景：即跨平台，又做到了比原生更快的渲染速度'
-  title2 = '应用toast；uni-app x，是下一代 uni-app，是一个基于vue、js/ts/uts、css和原生渲染的跨平台开发框架。uni-app x 四年磨一剑，在2026年推出蒸汽模式后，终于实现了跨平台框架的终极愿景：即跨平台，又做到了比原生更快的渲染速度'
+  title1 = '页面toast；' + text
+  title2 = '应用toast；' + text
   // #endif
   const toast4Tap = () => {
     uni.showToast({

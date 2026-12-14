@@ -29,29 +29,31 @@
 			<input class="form-input" name="nickname" v-model="data.nickname" placeholder="请输入姓名" :maxlength="-1"
 				:disabled="isDisabled" />
 		</view>
-		<view class="uni-form-item">
-			<text class="title">性别</text>
-			<radio-group name="gender" class="flex-row">
-				<view class="group-item">
-					<radio value="0" :checked="data.gender == '0'" :disabled="isDisabled" /><text class="form-text">男</text>
-				</view>
-				<view class="group-item">
-					<radio value="1" :checked="data.gender == '1'" :disabled="isDisabled" /><text class="form-text">女</text>
-				</view>
-			</radio-group>
-		</view>
-		<view class="uni-form-item">
-			<text class="title">爱好</text>
-			<checkbox-group name="loves" class="flex-row">
-				<view class="group-item">
-					<checkbox value="0" :checked="data.loves.indexOf('0') > -1" :disabled="isDisabled" /><text
-						class="form-text">读书</text>
-				</view>
-				<view class="group-item">
-					<checkbox value="1" :checked="data.loves.indexOf('1') > -1" :disabled="isDisabled" /><text
-						class="form-text">写字</text>
-				</view>
-			</checkbox-group>
+		<view class="choice-fields">
+			<view class="choice-field">
+				<text class="title">性别</text>
+				<radio-group name="gender" class="choice-group">
+					<view class="group-item">
+						<radio value="0" :checked="data.gender == '0'" :disabled="isDisabled" /><text class="form-text">男</text>
+					</view>
+					<view class="group-item">
+						<radio value="1" :checked="data.gender == '1'" :disabled="isDisabled" /><text class="form-text">女</text>
+					</view>
+				</radio-group>
+			</view>
+			<view class="choice-field">
+				<text class="title">爱好</text>
+				<checkbox-group name="loves" class="choice-group">
+					<view class="group-item">
+						<checkbox value="0" :checked="data.loves.indexOf('0') > -1" :disabled="isDisabled" /><text
+							class="form-text">读书</text>
+					</view>
+					<view class="group-item">
+						<checkbox value="1" :checked="data.loves.indexOf('1') > -1" :disabled="isDisabled" /><text
+							class="form-text">写字</text>
+					</view>
+				</checkbox-group>
+			</view>
 		</view>
 		<view class="uni-form-item">
 			<text class="title">年龄</text>
@@ -517,6 +519,10 @@
 
 	.uni-form-item {
 		width: 100%;
+	}
+
+	.uni-form-item,
+	.choice-field {
 		padding-top: 8px;
 		padding-bottom: 8px;
 		box-sizing: border-box;
@@ -529,11 +535,22 @@
 		flex-wrap: wrap;
 	}
 
+	.choice-fields {
+		display: grid;
+		grid-template-columns: minmax(0px, max-content);
+		justify-content: flex-start;
+	}
+
+	.choice-group {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		column-gap: 16px;
+	}
+
 	.group-item {
 		display: flex;
 		flex-direction: row;
 		align-items: center;
-		margin-right: 16px;
 	}
 
 	.title {

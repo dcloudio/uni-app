@@ -14,7 +14,7 @@
       <view style="flex-wrap: wrap;" >
         <image style="width: 104px; height: 104px;" v-if="imageURL != null"  :src="imageURL">
         </image>
-        <image v-else class="uni-uploader__input-box" @tap="chooseImage" src="/static/plus.png"></image>
+        <view v-else class="add-image uni-uploader__input-box" @tap="chooseImage"><text class="add-image-icon">{{ "\uE650" }}</text></view>
       </view>
     </view>
     <view class="uni-list-cell-padding status-box">
@@ -173,6 +173,19 @@
 </script>
 
 <style>
+  .add-image {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .add-image-icon {
+    font-family: uni-icon;
+    font-size: 60px;
+    line-height: 60px;
+    color: #cccccc;
+    transform: rotate(45deg);
+  }
+
   .share-field {
     margin-top: 10px;
     padding: 10px;

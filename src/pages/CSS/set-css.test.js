@@ -793,6 +793,16 @@ describe('set css', () => {
           borderActualFlat: "2px dashed rgb(0, 0, 255)",
           borderActualTextFlat: "2px dashed rgb(0, 0, 255)",
           borderActualImageFlat: "2px dashed rgb(0, 0, 255)"
+        },
+        web: {
+          expectedValue: {
+            borderActual: "2px dashed blue",
+            borderActualText: "2px dashed blue",
+            borderActualImage: "2px dashed blue",
+            borderActualFlat: "2px dashed blue",
+            borderActualTextFlat: "2px dashed blue",
+            borderActualImageFlat: "2px dashed blue"
+          }
         }
       },
       expectdom1: {
@@ -898,6 +908,16 @@ describe('set css', () => {
           borderTopActualFlat: "2px dashed rgb(0, 0, 255)",
           borderTopActualTextFlat: "2px dashed rgb(0, 0, 255)",
           borderTopActualImageFlat: "2px dashed rgb(0, 0, 255)"
+        },
+        web: {
+          expectedValue: {
+            borderTopActual: "2px dashed blue",
+            borderTopActualText: "2px dashed blue",
+            borderTopActualImage: "2px dashed blue",
+            borderTopActualFlat: "2px dashed blue",
+            borderTopActualTextFlat: "2px dashed blue",
+            borderTopActualImageFlat: "2px dashed blue"
+          }
         }
       },
       expectdom1: {
@@ -931,6 +951,16 @@ describe('set css', () => {
           borderBottomActualFlat: "2px dashed rgb(0, 0, 255)",
           borderBottomActualTextFlat: "2px dashed rgb(0, 0, 255)",
           borderBottomActualImageFlat: "2px dashed rgb(0, 0, 255)"
+        },
+        web: {
+          expectedValue: {
+            borderBottomActual: "2px dashed blue",
+            borderBottomActualText: "2px dashed blue",
+            borderBottomActualImage: "2px dashed blue",
+            borderBottomActualFlat: "2px dashed blue",
+            borderBottomActualTextFlat: "2px dashed blue",
+            borderBottomActualImageFlat: "2px dashed blue"
+          }
         }
       },
       expectdom1: {
@@ -964,6 +994,16 @@ describe('set css', () => {
           borderLeftActualFlat: "2px dashed rgb(0, 0, 255)",
           borderLeftActualTextFlat: "2px dashed rgb(0, 0, 255)",
           borderLeftActualImageFlat: "2px dashed rgb(0, 0, 255)"
+        },
+        web: {
+          expectedValue: {
+            borderLeftActual: "2px dashed blue",
+            borderLeftActualText: "2px dashed blue",
+            borderLeftActualImage: "2px dashed blue",
+            borderLeftActualFlat: "2px dashed blue",
+            borderLeftActualTextFlat: "2px dashed blue",
+            borderLeftActualImageFlat: "2px dashed blue"
+          }
         }
       },
       expectdom1: {
@@ -997,6 +1037,16 @@ describe('set css', () => {
           borderRightActualFlat: "2px dashed rgb(0, 0, 255)",
           borderRightActualTextFlat: "2px dashed rgb(0, 0, 255)",
           borderRightActualImageFlat: "2px dashed rgb(0, 0, 255)"
+        },
+        web: {
+          expectedValue: {
+            borderRightActual: "2px dashed blue",
+            borderRightActualText: "2px dashed blue",
+            borderRightActualImage: "2px dashed blue",
+            borderRightActualFlat: "2px dashed blue",
+            borderRightActualTextFlat: "2px dashed blue",
+            borderRightActualImageFlat: "2px dashed blue"
+          }
         }
       },
       expectdom1: {
@@ -1030,6 +1080,16 @@ describe('set css', () => {
           boxShadowActualFlat: "5px 5px 5px rgb(0, 0, 0)",
           boxShadowActualTextFlat: "5px 5px 5px rgb(0, 0, 0)",
           boxShadowActualImageFlat: "5px 5px 5px rgb(0, 0, 0)"
+        },
+        web: {
+          expectedValue: {
+            boxShadowActual: "black 5px 5px 5px",
+            boxShadowActualText: "black 5px 5px 5px",
+            boxShadowActualImage: "black 5px 5px 5px",
+            boxShadowActualFlat: "black 5px 5px 5px",
+            boxShadowActualTextFlat: "black 5px 5px 5px",
+            boxShadowActualImageFlat: "black 5px 5px 5px"
+          }
         }
       },
       expectdom1: {
@@ -1067,6 +1127,12 @@ describe('set css', () => {
           flexFlow: "row wrap",
           flexFlowActual: "row wrap",
           flexFlowActualFlat: "row wrap"
+        },
+        web: {
+          expectedValue: {
+            flexFlowActual: "wrap",
+            flexFlowActualFlat: "wrap",
+          }
         }
       },
       expectdom1: {
@@ -1272,6 +1338,12 @@ describe('set css', () => {
           textShadow: "5px 5px #558abb",
           textShadowActual: "5px 5px 0px rgb(85, 138, 187)",
           textShadowActualFlat: "5px 5px 0px rgb(85, 138, 187)"
+        },
+        web: {
+          expectedValue: {
+            textShadowActual: "rgb(85, 138, 187) 5px 5px",
+            textShadowActualFlat: "rgb(85, 138, 187) 5px 5px",
+          }
         }
       },
       expectdom1: {

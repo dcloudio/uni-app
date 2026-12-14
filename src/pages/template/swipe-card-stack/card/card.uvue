@@ -3,10 +3,10 @@
     @touchmove="touchmove($event as TouchEvent)" @touchend="touchend" @touchcancel="touchend">
     <view class="card-content" ref="cardContent" :style="{ backgroundColor: color }"></view>
     <view class="state">
-      <image class="state-icon like" ref="stateIconLike" src="/static/template/drop-card/like.png" mode="widthFix">
-      </image>
-      <image class="state-icon dislike" ref="stateIconDislike" src="/static/dislike.png"
-        mode="widthFix"></image>
+      <view class="state-icon like" ref="stateIconLike">
+        <uni-icons type="heart-filled" class="like-icon"></uni-icons>
+      </view>
+      <text class="state-icon dislike" ref="stateIconDislike">{{ "\uE650" }}</text>
       <!-- cardIndex:{{cardIndex}} -->
     </view>
   </view>
@@ -327,6 +327,25 @@ defineOptions({
     position: absolute;
     flex-direction: row;
     justify-content: space-between;
+  }
+
+  .like {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .like-icon {
+    font-size: 22px;
+    line-height: 22px;
+    color: #ff0040;
+  }
+
+  .dislike {
+    font-family: uni-icon;
+    font-size: 22px;
+    line-height: 22px;
+    text-align: center;
+    color: #ffcc00;
   }
 
   .state-icon {

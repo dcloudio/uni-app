@@ -292,7 +292,7 @@ function makeToast(style : ShowToastOptions, type : string, errMsg : string) {
 				 */
 				const context = UTSAndroid.getTopPageActivity();
 				if (context != null) {
-					const alert = new WaitingView(context, options,UTSAndroid.getTopPageView())
+					const alert = new WaitingView(context, options, context?.getWindow()?.getDecorView())
 					toast = alert
 					alert?.showWaiting();
 

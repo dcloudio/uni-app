@@ -16,7 +16,7 @@
 		</view>
 
 		<text class="uni-h3">移动视窗</text>
-		<text class="margin-v">将手机朝左或朝右缓慢转动，观察画面边缘不断切换的色块与文字。</text>
+		<text class="margin-v">手机竖屏时，朝左或朝右缓慢转动，观察画面边缘不断切换的颜色与文字。</text>
 		<view id="panoramaViewport" class="viewport">
 			<view class="panorama-strip" :style="panoramaStyle">
 				<view class="gradient-content">

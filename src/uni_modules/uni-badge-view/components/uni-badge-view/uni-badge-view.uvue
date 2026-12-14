@@ -149,6 +149,7 @@
 	/* 有包裹内容，才定位在右上角。所以这个样式是一个单独的class，在slot有内容时才生效 */
 	.position {
 		position: absolute;
+		z-index: 1;
 		top: 0px; /* 定位在顶部*/
 		right: 0px; /* 定位在右边*/
 		transform: translate(50%, -50%); /* 中心向右上角偏移，保证中心在元素右上角顶点*/

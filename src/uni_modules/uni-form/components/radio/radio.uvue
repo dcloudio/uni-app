@@ -441,25 +441,12 @@
       border-color: var(--uni-primary-color);
     }
   }
-
-  @media (hover: hover) and (prefers-color-scheme: dark) {
-    .uni-radio-view:not(.uni-radio-disabled):not(.uni-radio-active):hover,
-    .uni-radio:hover > .uni-radio-view:not(.uni-radio-disabled):not(.uni-radio-active),
-    .uni-radio-view.uni-radio-hover:not(.uni-radio-disabled):not(.uni-radio-active) {
-      border-color: var(--uni-primary-color);
-    }
-  }
   /* #endif */
 
   .uni-radio-disabled {
     background-color: #e1e1e1;
     border-color: #d1d1d1;
     color: #adadad;
-  }
-
-  .uni-radio-active {
-    background-color: var(--uni-primary-color);
-    border-color: var(--uni-primary-color);
   }
 
   @media (prefers-color-scheme: dark) {
@@ -473,11 +460,10 @@
       border-color: #373737;
       color: #656565;
     }
+  }
 
-    .uni-radio-active {
-      background-color: var(--uni-primary-color);
-      border-color: var(--uni-primary-color);
-      color: #ffffff;
-    }
+  .uni-radio-active {
+    background-color: var(--uni-primary-color);
+    border-color: var(--uni-primary-color);
   }
 </style>

@@ -25,11 +25,11 @@
     <!-- #ifdef WEB || MP-WEIXIN || APP -->
     <boolean-data :value="false" title="设置选择器中间选中框的类名" @change="setIndicatorClass"></boolean-data>
     <!-- #endif -->
-    <!-- #ifdef WEB || MP-WEIXIN -->
+    <!-- #ifdef (WEB && !VUE3-VAPOR) || MP-WEIXIN -->
     <boolean-data :value="false" title="设置蒙层的样式" @change="setMaskStyle"></boolean-data>
     <boolean-data :value="false" title="设置蒙层的类名" @change="setMaskClass"></boolean-data>
     <!-- #endif -->
-    <!-- #ifdef APP -->
+    <!-- #ifdef APP || WEB -->
     <boolean-data :value="false" title="设置蒙层上半部分的样式" @change="setMaskTopStyle"></boolean-data>
     <boolean-data :value="false" title="设置蒙层下半部分的样式" @change="setMaskBottomStyle"></boolean-data>
     <!-- #endif -->

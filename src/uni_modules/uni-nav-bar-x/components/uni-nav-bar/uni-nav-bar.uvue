@@ -292,7 +292,8 @@
       return 'position:absolute;top:' + top.headerTop + 'px;left:' + top.titleLeft + 'px;right:' + top.titleRight + 'px;'
     }
     if (windowState.value != null && l.titleLeft + l.titleRight >= windowState.value.windowWidth) return 'display:none;'
-    return 'position:fixed;z-index:10;top:' + contentTop.value + ';left:' + l.titleLeft + 'px;right:' + l.titleRight + 'px;'
+    const titleTop = l.titleTop == null ? contentTop.value : l.titleTop + 'px'
+    return 'position:fixed;z-index:10;top:' + titleTop + ';left:' + l.titleLeft + 'px;right:' + l.titleRight + 'px;'
   })
   const actionsStyle = computed(() => {
     const l = adaptiveLayout.value
@@ -316,7 +317,7 @@
         return
       }
       if (isPhone == null) {
-        if (!Array.isArray(info.reservedRegions) || info.reservedRegions.length == 0) return
+        if (!(info.iosOcclusion != null || info.cutoutArea?.length || info.division?.length)) return
         isPhone = uni.getDeviceInfo({ filter: ['deviceType'] }).deviceType == 'phone'
         if (!isPhone) return
       }

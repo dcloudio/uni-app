@@ -1,5 +1,6 @@
 #pragma once
 
+#include <atomic>
 #include <cstdint>
 #include <functional>
 #include <tuple>
@@ -18,6 +19,7 @@
 #include "util/helper.h"
 #include "interface/UniCSSProperty.h"
 #include "interface/UniCSSTransform.h"
+#include "recycle_lifecycle.h"
 
 namespace recycle_waterflow {
     using namespace uniappx;
@@ -68,15 +70,18 @@ namespace recycle_waterflow {
     private:
         float offsetX = -1.0f;
         float offsetY = -1.0f;
-        uniappx::UniViewElement *viewElement = nullptr;
+        friend struct recycle::ItemBinding;
+        recycle::ItemBinding viewBinding;
         UniResizeObserver *resizeObserver = nullptr;
 
-        void setInstance(std::string key);
+        void setInstance(const std::string &key);
 
-        void removeInstance(std::string key);
+        void removeInstance(const std::string &key);
 
         std::shared_ptr<IRecycleWaterflow> getRecycleWaterflow();
 
+        void clearViewElement();
+        uniappx::UniViewElement *getBoundElement() const;
         bool isCurrentElementAttached();
 
         void initSize();
@@ -100,7 +105,7 @@ namespace recycle_waterflow {
 
         void setElement(Element *element);
 
-        void updateKey(std::string key);
+        void updateKey(const std::string &key);
 
         void updateItemSize();
 
@@ -121,10 +126,9 @@ namespace recycle_waterflow {
             public UniVueComponent,
             public IRecycleWaterflow {
     private:
-        uniappx::UniScrollViewElement *scrollElement = nullptr;
-        uniappx::UniViewElement *placeholderElement = nullptr;
-        std::shared_ptr<EventListener> scrollListener = nullptr;
-        std::shared_ptr<EventListener> scrollEndListener = nullptr;
+        friend struct recycle::ScrollBinding;
+        recycle::ScrollBinding scrollBinding;
+        recycle::ViewBinding placeholder;
         UniResizeObserver *resizeObserver = nullptr;
         // Keys for items
         std::vector<std::string> keyList;
@@ -237,14 +241,6 @@ namespace recycle_waterflow {
     
         void setDestroyed(bool destroyed);
 
-        void startRootObserve();
-
-        void stopRootObserve();
-
-        void addScrollListener();
-
-        void removeScrollListener();
-
         void onScroll(const UniScrollEvent &event);
 
         void onScrollEnd();
@@ -290,6 +286,10 @@ namespace recycle_waterflow {
         }
 
     private:
+        uniappx::UniScrollViewElement *getScrollElement() const;
+
+        void clearScrollElement();
+
         // helpers
         inline float realItemSize(float size) const {
             return size < 0 ? defaultItemSize : size;

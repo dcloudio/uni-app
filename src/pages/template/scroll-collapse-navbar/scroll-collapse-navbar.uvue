@@ -24,7 +24,7 @@
         <text ref="titleRef" class="title">DCloud 为开发者而生</text>
       </view>
       <view :style="inputWidthStyle" ref="searchbarRef" class="searchbar" @tap="search">
-        <image class="searchimg" src="/static/template/scroll-fold-nav/search.png" mode="widthFix"></image>
+        <text class="searchimg">{{ "\uEA23" }}</text>
         <text class="searchinput">请输入你要搜索的内容</text>
         <text class="searchbutton">搜索</text>
       </view>
@@ -222,6 +222,10 @@ defineExpose({
   justify-content: center;
 }
 .searchimg {
+  font-family: uni-icon;
+  font-size: 15px;
+  line-height: 15px;
+  color: #666666;
   width: 15px;
 }
 .searchinput {

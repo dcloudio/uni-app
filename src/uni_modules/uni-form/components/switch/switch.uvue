@@ -410,14 +410,4 @@
   .uni-switch-active-thumb {
     transform: translateX(20px);
   }
-
-  @media (prefers-color-scheme: dark) {
-    .uni-switch {
-      background-color: var(--uni-noborder-click-fill);
-    }
-
-    .uni-switch-active {
-      background-color: var(--uni-primary-color);
-    }
-  }
 </style>

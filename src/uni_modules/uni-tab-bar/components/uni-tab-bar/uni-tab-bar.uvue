@@ -2,7 +2,7 @@
 	<view ref="tabListRoot" class="uni-tab-list-root" :class="tabBarRootClass" :style="sideStyle">
 		<!-- #ifdef APP-IOS -->
 		<glass-effect-view v-if="sideLayout != null" class="uni-tab-side-glass" glass-style="regular" />
-		<glass-effect-view v-if="sideLayout != null && glassIndex >= 0 && glassIndex < sideRows.length"
+		<glass-effect-view v-if="sideLayout != null && (dragOffset != null || (glassIndex >= 0 && glassIndex < sideRows.length))"
 			class="uni-tab-side-selection" :class="{ 'uni-tab-side-selection-dragging': dragOffset != null }"
 			:style="selectionStyle" glass-style="clear" />
 		<!-- #endif -->
@@ -120,13 +120,15 @@ let updatePending = false
 let isDuo: boolean | null = null
 let layoutKey = ''
 const pressDelay = 180
-const pressCancelDistance = 10
+const dragHitTolerance = 10
 const dragStartDistance = 8
 type SidePress = {
 	id: number
-	x: number
 	y: number
+	row: number
 	top: number
+	left: number
+	right: number
 	expandedLeft: number
 	expandedRight: number
 	rows: number[]
@@ -137,17 +139,17 @@ let pressTouch: SidePress | null = null
 let ignoreClickUntil = 0
 let removeSideListeners: (() => void) | null = null
 
-function finishPress(): void {
+function finishPress(dragged = false): void {
 	if (pressTimer != null) {
 		clearTimeout(pressTimer)
 		pressTimer = null
 	}
 	pressTouch = null
-	if (pressedIndex.value >= 0) {
+	if (dragged || sideExpanded.value || dragOffset.value != null) {
 		ignoreClickUntil = Date.now() + 300
-		pressedIndex.value = -1
-		dragOffset.value = null
 	}
+	pressedIndex.value = -1
+	dragOffset.value = null
 }
 
 function refreshSideRows(): number[] {
@@ -191,8 +193,9 @@ function beginPress(event: TouchEvent): void {
 	ignoreClickUntil = 0
 	if (!Number.isInteger(index) || index < 0 || index >= rows.length) return
 
+	const left = frame.left + side.left
 	const expandedLeft = frame.left + side.expandedLeft
-	pressTouch = { id: touch.identifier, x: touch.clientX, y: touch.clientY, top,
+	pressTouch = { id: touch.identifier, y: touch.clientY, row: index, top, left, right: left + side.width,
 		expandedLeft, expandedRight: expandedLeft + side.expandedWidth, rows }
 	pressTimer = setTimeout(() => {
 		pressTimer = null
@@ -201,8 +204,10 @@ function beginPress(event: TouchEvent): void {
 }
 
 function sideIndexAt(x: number, y: number, start: SidePress, tolerance: number): number {
+	const left = sideExpanded.value ? start.expandedLeft : start.left
+	const right = sideExpanded.value ? start.expandedRight : start.right
 	const index = Math.floor((y - start.top) / tabItemHeight)
-	return x >= start.expandedLeft - tolerance && x < start.expandedRight + tolerance &&
+	return x >= left - tolerance && x < right + tolerance &&
 		index >= 0 && index < start.rows.length ? index : -1
 }
 
@@ -216,17 +221,11 @@ function movePress(event: TouchEvent): void {
 	}
 
 	const dy = touch.clientY - start.y
-	if (!sideExpanded.value) {
-		const dx = touch.clientX - start.x
-		if (dx * dx + dy * dy > pressCancelDistance * pressCancelDistance) finishPress()
-		return
-	}
-
 	if (dragOffset.value == null && Math.abs(dy) < dragStartDistance) return
-	if (sideIndexAt(touch.clientX, touch.clientY, start, pressCancelDistance) < 0) return
+	if (sideIndexAt(touch.clientX, touch.clientY, start, dragHitTolerance) < 0) return
 
 	// 保留按住时手指在选中框内的位置，拖动开始时选中框不会突然跳到手指中心。
-	const offset = pressedIndex.value * tabItemHeight + dy
+	const offset = start.row * tabItemHeight + dy
 	dragOffset.value = Math.max(0, Math.min((start.rows.length - 1) * tabItemHeight, offset))
 }
 
@@ -235,9 +234,10 @@ function endPress(event: TouchEvent): void {
 	if (start == null || event.touches.some(touch => touch.identifier == start.id)) return
 
 	const touch = event.changedTouches.find(touch => touch.identifier == start.id)
-	const row = dragOffset.value != null && touch != null && refreshSideRows() == start.rows
+	const dragged = dragOffset.value != null || (touch != null && Math.abs(touch.clientY - start.y) >= dragStartDistance)
+	const row = dragged && touch != null && refreshSideRows() == start.rows
 		? sideIndexAt(touch.clientX, touch.clientY, start, 0) : -1
-	finishPress()
+	finishPress(dragged)
 	if (row >= 0) changeTab(start.rows[row])
 }
 
@@ -253,7 +253,7 @@ function syncPressListeners(): void {
 	const start = element.addEventListener('touchstart', (event: UniEvent) => beginPress(event as TouchEvent))
 	const move = element.addEventListener('touchmove', (event: UniEvent) => movePress(event as TouchEvent))
 	const end = element.addEventListener('touchend', (event: UniEvent) => endPress(event as TouchEvent))
-	const cancel = element.addEventListener('touchcancel', finishPress)
+	const cancel = element.addEventListener('touchcancel', () => finishPress())
 	removeSideListeners = () => {
 		element.removeEventListener('touchstart', start)
 		element.removeEventListener('touchmove', move)
@@ -311,7 +311,7 @@ function updateSideLayout(): void {
 onMounted(() => { mounted = true; updateSideLayout() })
 onReady(updateSideLayout)
 onShow(updateSideLayout)
-onHide(finishPress)
+onHide(() => finishPress())
 onResize(() => {
 	finishPress()
 	updateSideLayout()

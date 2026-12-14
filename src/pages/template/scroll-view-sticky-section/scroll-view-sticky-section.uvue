@@ -9,7 +9,7 @@
 
     <view ref="sticky" class="search">
       <view style="flex-direction: row;">
-        <image src="/static/template/scroll-fold-nav/search.png" style="width: 15px;" mode="widthFix"></image>
+        <text class="search-icon">{{ "\uEA23" }}</text>
         <text class="search-tip-text">请输入你要搜索的内容</text>
       </view>
       <text class="search-btn">搜索</text>
@@ -82,6 +82,14 @@
 </script>
 
 <style>
+.search-icon {
+  font-family: uni-icon;
+  font-size: 15px;
+  line-height: 15px;
+  width: 15px;
+  color: #666666;
+}
+
   .page {
     flex: 1;
     padding: 0 15px;

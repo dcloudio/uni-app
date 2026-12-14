@@ -21,11 +21,12 @@
   <scroll-view class="test-scroll" style="position: absolute;left: 0;right: 0;top: 0;bottom: 0;z-index: 0;"
     :style="{ paddingLeft: contentLeft + 'px', paddingRight: contentRight + 'px', paddingTop: contentTop }">
     <text class="uni-h4">布局与交互</text>
-    <text class="description">折叠、展开、旋转或切换前后台，观察顶部标题和侧边按钮。普通设备和不支持区域数据的平台应保持顶部导航。</text>
-    <text class="description">按钮之间的空白应可滑动下方内容；返回箭头应正常返回。右侧两个操作会随布局横排或竖排。</text>
-    <text class="result">{{ result }}</text>
+    <text class="uni-info">在 iPhone Duo 上，导航按钮会随系统栏布局切换到顶部或侧边。其他设备使用默认的顶部导航栏样式。</text>
+    <text class="uni-info">折叠、展开或旋转设备，观察顶部标题和导航按钮的位置变化。</text>
+    <text class="uni-info">按钮之间的空白应可滑动下方内容；返回箭头应正常返回。右侧两个操作会随布局横排或竖排。</text>
+    <text class="uni-log">{{ result }}</text>
     <button @click="openDetail">打开二级自适应导航栏页面</button>
-    <text class="description">当前页已显示 {{ showCount }} 次。进入二级页面后，使用导航返回按钮或正文返回按钮，检查本页导航栏及滚动位置是否正常。</text>
+    <text class="uni-info">当前页已显示 {{ showCount }} 次。进入二级页面后，使用导航返回按钮或正文返回按钮，检查本页导航栏及滚动位置是否正常。</text>
     <view class="setting"><text>强制顶部布局</text><switch :checked="forceTop" @change="forceTop = $event.detail.value" /></view>
     <view class="setting"><text>两个操作按钮</text><switch :checked="twoActions" @change="twoActions = $event.detail.value" /></view>
     <view class="setting"><text>长标题</text><switch :checked="longTitle" @change="longTitle = $event.detail.value" /></view>
@@ -33,12 +34,13 @@
     <view class="setting"><text>标记系统保留区域</text><switch :checked="showRegions" @change="showRegions = $event.detail.value" /></view>
     <button @click="readWindow()">重新读取窗口信息</button>
     <text class="uni-h4">窗口数据</text>
-    <text class="description">窗口 {{ windowWidth }} × {{ windowHeight }}；保留区域 {{ regions.length }} 个；onResize {{ resizeCount }} 次。</text>
-    <text class="description">若已展开但没有保留区域，请核对当前 Runtime 与 getWindowInfo 插件是否已恢复字段透传。</text>
-    <text class="snapshot">{{ snapshot }}</text>
+    <text class="uni-info">窗口 {{ windowWidth }} × {{ windowHeight }}；保留区域 {{ regions.length }} 个；onResize {{ resizeCount }} 次。</text>
+    <text class="uni-info">侧栏对齐宽度（alignedWidth）{{ alignedWidth == null ? '未提供' : alignedWidth + 'px' }}。</text>
+    <text class="uni-info">标题对齐高度（alignedHeight）{{ alignedHeight == null ? '未提供' : alignedHeight + 'px' }}。</text>
+    <text class="uni-log">{{ snapshot }}</text>
     <text class="uni-h4">滚动时的导航栏效果</text>
-    <view v-for="item in 8" :key="item" class="scroll-row" :style="{ backgroundColor: item % 2 == 0 ? '#b2dbc4' : '#dbe9fc' }">
-      <text class="row-text" flatten>滚动内容 {{ item }}</text>
+    <view v-for="item in 8" :key="item" class="scroll-row">
+      <text class="uni-h4" flatten>滚动内容 {{ item }}</text>
       <button @click="countAction('正文按钮 ' + item)">点击验证正文交互</button>
     </view>
   </scroll-view>
@@ -51,7 +53,7 @@
 </template>
 
 <script setup lang="ts">
-  import type { NavWindow, NavRegion } from '@/uni_modules/uni-nav-bar-x/components/uni-nav-bar/nav-layout'
+  import type { NavWindow, NavRect } from '@/uni_modules/uni-nav-bar-x/components/uni-nav-bar/nav-layout'
   import { resolveNavLayout } from '@/uni_modules/uni-nav-bar-x/components/uni-nav-bar/nav-layout'
   const forceTop = ref(false)
   const twoActions = ref(true)
@@ -59,13 +61,15 @@
   const hideBack = ref(false)
   const showRegions = ref(false)
   const result = ref('尚未点击操作按钮')
-  const regions = ref<NavRegion[]>([])
+  const regions = ref<{ type: string; rect: NavRect }[]>([])
   const snapshot = ref('')
   const windowWidth = ref(0)
   const windowHeight = ref(0)
   const resizeCount = ref(0)
   const showCount = ref(0)
   const windowInfo = shallowRef<NavWindow | null>(null)
+  const alignedWidth = computed(() => windowInfo.value?.iosOcclusion?.alignedWidth ?? null)
+  const alignedHeight = computed(() => windowInfo.value?.iosOcclusion?.alignedHeight ?? null)
   const defaultContentTop = 'calc(var(--status-bar-height, 0px) + 44px)'
   const contentInsets = computed(() => {
     const info = windowInfo.value
@@ -104,11 +108,21 @@
     windowInfo.value = info
     windowWidth.value = info.windowWidth
     windowHeight.value = info.windowHeight
-    regions.value = Array.isArray(info.reservedRegions) ? info.reservedRegions : []
+    const cutouts = info.cutoutArea ?? []
+    const divisions = info.division ?? []
+    const occlusion = info.iosOcclusion ?? null
+    regions.value = cutouts.map(rect => ({
+      type: 'cutoutArea',
+      rect: { left: rect.left, top: rect.top, width: rect.right - rect.left, height: rect.bottom - rect.top }
+    })).concat(divisions.map(rect => ({ type: 'division', rect })))
+    if (occlusion != null) {
+      regions.value.push({ type: 'iosOcclusion', rect: { left: occlusion.left, top: occlusion.top,
+        width: occlusion.right - occlusion.left, height: occlusion.bottom - occlusion.top } })
+    }
     contentOffsetY.value = info.windowTop ?? 0
     const data = { windowWidth: info.windowWidth, windowHeight: info.windowHeight,
       windowTop: info.windowTop, statusBarHeight: info.statusBarHeight, safeAreaInsets: info.safeAreaInsets,
-      reservedRegions: regions.value, screenCornerMetrics: info.screenCornerMetrics ?? null }
+      cutoutArea: cutouts, iosOcclusion: occlusion, division: divisions, screenCornerMetrics: info.screenCornerMetrics ?? null }
     snapshot.value = JSON.stringify(data)
   }
   function countAction(name: string) {
@@ -139,27 +153,19 @@
 
 <style>
   page { height: 100%; padding: 0; }
-  .opaque-navbar { background-color: #efeff4; }
+  .opaque-navbar { background-color: var(--uni-page-bg); }
   .adaptive-actions { width: auto; }
   .test-scroll {
     flex: 1;
     padding-bottom: calc(var(--uni-safe-area-inset-bottom, 0px) + 16px);
-    background-color: #e7f3d4;
   }
   .action { width: 44px; height: 44px; align-items: center; justify-content: center; }
   .action-text { font-size: 24px; }
-  .description { margin-bottom: 12px; line-height: 22px; }
-  .result { margin-bottom: 12px; }
   .setting { flex-direction: row; align-items: center; justify-content: space-between; min-height: 52px; }
-  .snapshot { font-size: 12px; line-height: 18px; margin-bottom: 16px; }
-  .scroll-row { min-height: 160px; justify-content: center; padding: 12px; }
-  .row-text { color: #163e2a; margin-bottom: 12px; }
+  .scroll-row { min-height: 160px; justify-content: center; padding-bottom: 16px; }
   .region-marker { border: 1px solid #ff5500; z-index: 30; }
   .marker-label { font-size: 10px; color: #b83300; }
   @media (prefers-color-scheme: dark) {
-    .opaque-navbar { background-color: #1a1a1a; }
-    .test-scroll { background-color: #15291b; }
-    .row-text { color: #163e2a; }
     .marker-label { color: #ffb08a; }
   }
   /* #ifdef WEB */
