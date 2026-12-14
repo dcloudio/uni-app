@@ -1,5 +1,5 @@
 /**
-  * @dcloudio/compiler-vapor-web v3.6.0-rc.18
+  * @dcloudio/compiler-vapor-web v3.6.0-rc.19
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -480,7 +480,7 @@ function createRecycleForTransform() {
 	return {
 		transform,
 		isRecycleFor: (operation) => operation.type === 16 && operations.has(operation),
-		genOperation(operation, context) {
+		genOperation(operation, context, loc) {
 			if (operation.type !== 16 || !operations.has(operation)) return;
 			const { value, key, index, render, keyProp } = operation;
 			const valueIds = (0, _vue_compiler_vapor.parseValueDestructure)(value, context);
@@ -525,11 +525,7 @@ function createRecycleForTransform() {
 			exitScope();
 			const helper = (name) => context.helper(name);
 			const flags = (operation.slotRoot ? 32 : 0) | (operation.wrappedRows ? 64 : 0);
-			return [
-				_vue_compiler_vapor.NEWLINE,
-				`const n${operation.id} = `,
-				...(0, _vue_compiler_vapor.genCall)(helper("createRecycleFor"), (0, _vue_compiler_vapor.genCall)(helper("createRecycleContext")), (0, _vue_compiler_vapor.genCall)(helper("preCreateRecycleFor"), source, getKey, getId), block, getKey, getType, flags ? String(flags) : void 0)
-			];
+			return [_vue_compiler_vapor.NEWLINE, (0, _vue_compiler_vapor.genDeclaration)(operation.id, loc, helper("createRecycleFor"), (0, _vue_compiler_vapor.genCall)(helper("createRecycleContext")), (0, _vue_compiler_vapor.genCall)(helper("preCreateRecycleFor"), source, getKey, getId), block, getKey, getType, flags ? String(flags) : void 0)];
 		}
 	};
 }
@@ -575,12 +571,12 @@ function createComponentIdTransform(recycle) {
 				if (operation && operation.type === 12) positions.set(operation, node.loc.start.offset);
 			};
 		},
-		genOperation(operation, context) {
+		genOperation(operation, context, loc) {
 			if (operation.type === 16) {
 				const prev = forKey;
 				forKey = recycle.isRecycleFor(operation) ? void 0 : operation.keyProp;
 				try {
-					return recycle.genOperation(operation, context) || (0, _vue_compiler_vapor.genFor)(operation, context);
+					return recycle.genOperation(operation, context, loc) || (0, _vue_compiler_vapor.genFor)(operation, context, loc);
 				} finally {
 					forKey = prev;
 				}
@@ -593,9 +589,10 @@ function createComponentIdTransform(recycle) {
 				...(0, _vue_compiler_vapor.genExpression)(forKey, context),
 				")"
 			] : [baseId];
-			const fragments = (0, _vue_compiler_vapor.genCreateComponent)(operation, context);
-			const callStart = fragments.indexOf(`const n${operation.id} = `) + 1;
-			return [...fragments.slice(0, callStart), ...(0, _vue_compiler_vapor.genCall)(context.helper("withComponentId"), cid, ["() => ", ...fragments.slice(callStart)], operation.tag === "list-item" || operation.tag === "flow-item" ? "true" : void 0)];
+			const fragments = (0, _vue_compiler_vapor.genCreateComponent)(operation, context, loc);
+			const declaration = fragments[fragments.length - 1];
+			declaration[1] = (0, _vue_compiler_vapor.genCall)(context.helper("withComponentId"), cid, ["() => ", declaration[1]], operation.tag === "list-item" || operation.tag === "flow-item" ? "true" : void 0);
+			return fragments;
 		}
 	};
 }
@@ -899,9 +896,9 @@ function createUniAppXWebTransform(options = {}) {
 			image.transformElementProps(props, node, context, getEffectIndex);
 			text.transformElementProps(props, node, context, getEffectIndex);
 		},
-		genOperation: (operation, context) => {
+		genOperation: (operation, context, loc) => {
 			var _componentId$genOpera, _element$genOperation, _dataset$genOperation, _text$genOperation, _hover$genOperation, _image$genOperation;
-			return ((_componentId$genOpera = componentId.genOperation) === null || _componentId$genOpera === void 0 ? void 0 : _componentId$genOpera.call(componentId, operation, context)) || ((_element$genOperation = element.genOperation) === null || _element$genOperation === void 0 ? void 0 : _element$genOperation.call(element, operation, context)) || ((_dataset$genOperation = dataset.genOperation) === null || _dataset$genOperation === void 0 ? void 0 : _dataset$genOperation.call(dataset, operation, context)) || ((_text$genOperation = text.genOperation) === null || _text$genOperation === void 0 ? void 0 : _text$genOperation.call(text, operation, context)) || ((_hover$genOperation = hover.genOperation) === null || _hover$genOperation === void 0 ? void 0 : _hover$genOperation.call(hover, operation, context)) || ((_image$genOperation = image.genOperation) === null || _image$genOperation === void 0 ? void 0 : _image$genOperation.call(image, operation, context));
+			return ((_componentId$genOpera = componentId.genOperation) === null || _componentId$genOpera === void 0 ? void 0 : _componentId$genOpera.call(componentId, operation, context, loc)) || ((_element$genOperation = element.genOperation) === null || _element$genOperation === void 0 ? void 0 : _element$genOperation.call(element, operation, context)) || ((_dataset$genOperation = dataset.genOperation) === null || _dataset$genOperation === void 0 ? void 0 : _dataset$genOperation.call(dataset, operation, context)) || ((_text$genOperation = text.genOperation) === null || _text$genOperation === void 0 ? void 0 : _text$genOperation.call(text, operation, context)) || ((_hover$genOperation = hover.genOperation) === null || _hover$genOperation === void 0 ? void 0 : _hover$genOperation.call(hover, operation, context)) || ((_image$genOperation = image.genOperation) === null || _image$genOperation === void 0 ? void 0 : _image$genOperation.call(image, operation, context));
 		},
 		genEventHandler: image.genEventHandler
 	};
@@ -925,6 +922,7 @@ function compile(source, options = {}) {
 	resolvedOptions.templateFlags = !isPage && isolation === "app-and-page" ? 256 : 0;
 	if (options.isTS && !((_options$expressionPl = options.expressionPlugins) === null || _options$expressionPl === void 0 ? void 0 : _options$expressionPl.includes("typescript"))) resolvedOptions.expressionPlugins = [...options.expressionPlugins || [], "typescript"];
 	const ast = typeof source === "string" ? (0, _vue_compiler_dom.parse)(source, resolvedOptions) : source;
+	resolvedOptions.getNamespace = options.getNamespace;
 	const [nodeTransforms, directiveTransforms] = (0, _vue_compiler_vapor.getBaseTransformPreset)();
 	const web = createUniAppXWebTransform();
 	nodeTransforms.splice(nodeTransforms.indexOf(_vue_compiler_vapor.transformChildren), 0, web.transformUniElement);

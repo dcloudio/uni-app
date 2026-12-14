@@ -1,5 +1,5 @@
 /**
-  * @vue/compiler-sfc v3.6.0-rc.18
+  * @vue/compiler-sfc v3.6.0-rc.19
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -16555,7 +16555,7 @@ function mergeSourceMaps(scriptMap, templateMap, templateLineOffset) {
 	return generator.toJSON();
 }
 // packages/compiler-sfc/src/index.ts
-const version = "3.6.0-rc.18";
+const version = "3.6.0-rc.19";
 const parseCache = parseCache$1;
 const errorMessages = {
 	..._vue_compiler_dom.errorMessages,
