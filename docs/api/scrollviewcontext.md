@@ -1,6 +1,6 @@
 ## ScrollViewContext
 
-滚动组件的上下文对象，用于控制滚动位置、滚动行为、下拉刷新和下拉二级面板。
+滚动组件的上下文对象，用于控制滚动位置、滚动行为和下拉刷新。
 
 ### ScrollViewContext 兼容性 <Help /> 
  运行环境: Vapor; Web: x; 微信小程序: √; 支付宝小程序: x; Android: 5.36; iOS: 5.36; HarmonyOS: 5.36; 运行环境: VDOM; Web: x; 微信小程序: √; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x
