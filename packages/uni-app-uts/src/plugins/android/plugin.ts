@@ -21,6 +21,7 @@ import {
   initUTSKotlinAutoImportsOnce,
   initUasmTransformerCreator,
   initUts2jsSharedDataOptions,
+  isLocalExtApiModule,
   isNormalCompileTarget,
   normalizeEmitAssetFileName,
   normalizePath,
@@ -405,7 +406,9 @@ export function uniAppPlugin(): UniVitePlugin {
           ])
         } else {
           // 生产环境，记录使用到的modules
-          const modules = res.inject_modules
+          const modules = res.inject_modules?.filter(
+            (name) => !isLocalExtApiModule(name)
+          )
           const manifest = getOutputManifestJson()!
           if (manifest) {
             // 执行了摇树逻辑，就需要设置 modules 节点
