@@ -17957,6 +17957,27 @@ class UniPageContainerElement extends UniVueElement {
     return {};
   }
 }
+class PageContainerManager {
+  constructor() {
+    this.stack = [];
+    this.idCounter = 0;
+  }
+  register() {
+    const id2 = ++this.idCounter;
+    this.stack.push(id2);
+    return id2;
+  }
+  unregister(id2) {
+    const index2 = this.stack.indexOf(id2);
+    if (index2 > -1) {
+      this.stack.splice(index2, 1);
+    }
+  }
+  isTop(id2) {
+    return this.stack.length > 0 && this.stack[this.stack.length - 1] == id2;
+  }
+}
+const pageContainerManager = new PageContainerManager();
 const t0$m = template("<div uni-view class=uni-page-container-overlay>");
 const t1$e = template("<div uni-view>");
 const MAX_SLIDER_DISTANCE = 100;
@@ -17988,6 +18009,7 @@ const _sfc_main$m = /* @__PURE__ */ defineVaporComponent({
     const isAnimating = ref(false);
     const transitionTimer = ref(null);
     const isEntered = ref(false);
+    const instanceId = ref(0);
     const transitionType = ref(null);
     let transitionVersion = 0;
     let touchStartX = 0;
@@ -18094,6 +18116,8 @@ const _sfc_main$m = /* @__PURE__ */ defineVaporComponent({
       } else if (type == "leave") {
         showPageContainer.value = false;
         isEntered.value = false;
+        pageContainerManager.unregister(instanceId.value);
+        instanceId.value = 0;
         resetDragState();
         emits2("afterleave");
       }
@@ -18139,6 +18163,9 @@ const _sfc_main$m = /* @__PURE__ */ defineVaporComponent({
       transitionType.value = "enter";
       transitionVersion++;
       const version = transitionVersion;
+      if (instanceId.value == 0) {
+        instanceId.value = pageContainerManager.register();
+      }
       resetDragState();
       nextTick(() => {
         if (version != transitionVersion || transitionType.value != "enter") {
@@ -18261,9 +18288,17 @@ const _sfc_main$m = /* @__PURE__ */ defineVaporComponent({
         resetDragState();
       }
     }
-    function onKeydown(event) {
-      if (showPageContainer.value && (event.key == "Escape" || event.key == "Esc")) {
+    function closeTopContainer() {
+      if (showPageContainer.value && pageContainerManager.isTop(instanceId.value)) {
         closeContainer();
+        return true;
+      }
+      return false;
+    }
+    onBackPress(() => closeTopContainer());
+    function onKeydown(event) {
+      if (event.key == "Escape" || event.key == "Esc") {
+        closeTopContainer();
       }
     }
     onMounted(() => {
@@ -18276,6 +18311,9 @@ const _sfc_main$m = /* @__PURE__ */ defineVaporComponent({
       document.removeEventListener("keydown", onKeydown);
       transitionVersion++;
       clearTransitionTimer();
+      if (instanceId.value > 0) {
+        pageContainerManager.unregister(instanceId.value);
+      }
     });
     const n0 = createIf(() => __props.overlay && unref(showPageContainer), () => {
       const n2 = t0$m();

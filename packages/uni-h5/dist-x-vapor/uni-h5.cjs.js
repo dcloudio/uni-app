@@ -8940,6 +8940,11 @@ const onResize = /* @__PURE__ */ createLifeCycleHook(
   2
   /* HookFlags.PAGE */
 );
+const onBackPress = /* @__PURE__ */ createLifeCycleHook(
+  uniShared.ON_BACK_PRESS,
+  2
+  /* HookFlags.PAGE */
+);
 const t0$g = Vue.template("<div uni-match-media uni-view>", 1);
 const _uniMatchMediaElement = { value: "MATCH-MEDIA" };
 const _sfc_main$g = /* @__PURE__ */ Vue.defineVaporComponent({
@@ -9141,6 +9146,27 @@ class UniPageContainerElement extends UniVueElement {
     return {};
   }
 }
+class PageContainerManager {
+  constructor() {
+    this.stack = [];
+    this.idCounter = 0;
+  }
+  register() {
+    const id = ++this.idCounter;
+    this.stack.push(id);
+    return id;
+  }
+  unregister(id) {
+    const index2 = this.stack.indexOf(id);
+    if (index2 > -1) {
+      this.stack.splice(index2, 1);
+    }
+  }
+  isTop(id) {
+    return this.stack.length > 0 && this.stack[this.stack.length - 1] == id;
+  }
+}
+const pageContainerManager = new PageContainerManager();
 const t0$e = Vue.template("<div uni-view class=uni-page-container-overlay>");
 const t1$8 = Vue.template("<div uni-view>");
 const MAX_SLIDER_DISTANCE = 100;
@@ -9172,6 +9198,7 @@ const _sfc_main$e = /* @__PURE__ */ Vue.defineVaporComponent({
     const isAnimating = Vue.ref(false);
     const transitionTimer = Vue.ref(null);
     const isEntered = Vue.ref(false);
+    const instanceId = Vue.ref(0);
     const transitionType = Vue.ref(null);
     let transitionVersion = 0;
     let touchStartX = 0;
@@ -9278,6 +9305,8 @@ const _sfc_main$e = /* @__PURE__ */ Vue.defineVaporComponent({
       } else if (type == "leave") {
         showPageContainer.value = false;
         isEntered.value = false;
+        pageContainerManager.unregister(instanceId.value);
+        instanceId.value = 0;
         resetDragState();
         emits2("afterleave");
       }
@@ -9323,6 +9352,9 @@ const _sfc_main$e = /* @__PURE__ */ Vue.defineVaporComponent({
       transitionType.value = "enter";
       transitionVersion++;
       const version = transitionVersion;
+      if (instanceId.value == 0) {
+        instanceId.value = pageContainerManager.register();
+      }
       resetDragState();
       Vue.nextTick(() => {
         if (version != transitionVersion || transitionType.value != "enter") {
@@ -9445,6 +9477,14 @@ const _sfc_main$e = /* @__PURE__ */ Vue.defineVaporComponent({
         resetDragState();
       }
     }
+    function closeTopContainer() {
+      if (showPageContainer.value && pageContainerManager.isTop(instanceId.value)) {
+        closeContainer();
+        return true;
+      }
+      return false;
+    }
+    onBackPress(() => closeTopContainer());
     const n0 = Vue.createIf(() => __props.overlay && Vue.unref(showPageContainer), () => {
       const n2 = t0$e();
       Vue.on(n2, "click", onClickOverlay);
