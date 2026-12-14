@@ -77,7 +77,7 @@
 | --uni-sheet-border-radius | length | 16px | 16px | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | 底部弹出面板圆角半径 |
 | --uni-tabbar-height | length | 50px | 50px | 运行环境: Vapor; Web: 5.41; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: x; 微信小程序: 5.41; 支付宝小程序: 5.41; Android: x; iOS: x; HarmonyOS: x | tabBar 高度 |
 
-#### 安全区
+#### 安全区 @safe-area
 
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
