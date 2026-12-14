@@ -4,6 +4,7 @@ import type { Plugin } from 'vite'
 import {
   M,
   MANIFEST_JSON_UTS,
+  isLocalExtApiModule,
   isUniAppXAndroidJsEngine,
   parseJson,
   parseUniExtApiNamespacesOnce,
@@ -149,7 +150,7 @@ export function uniAppManifestPlugin(
           pluginInjectApis.length ||
           pluginInjectComponents.length
         ) {
-          const modules = parseInjectModules(
+          let modules = parseInjectModules(
             [...uniExtApis, ...pluginInjectApis],
             parseUniExtApiNamespacesOnce(
               process.env.UNI_UTS_PLATFORM,
@@ -158,13 +159,16 @@ export function uniAppManifestPlugin(
             [...extApiComponents, ...pluginInjectComponents]
           )
           if (modules.length) {
-            // 执行了摇树逻辑，就需要设置 modules 节点
             if (isXHarmony) {
               updateHarmonyManifestModules(manifest, modules)
             } else {
+              // 同名模块全部排除后仍需写入 modules 节点，标记已执行摇树。
+              if (platform === 'app-android' || platform === 'app-ios') {
+                modules = modules.filter((name) => !isLocalExtApiModule(name))
+              }
               updateManifestModules(platform, manifest, modules)
               // 仅发行模式才会走摇树逻辑，蒸汽模式安卓、iOS平台需要打印摇树结果
-              if (process.env.UNI_APP_X_VAPOR === 'true') {
+              if (modules.length && process.env.UNI_APP_X_VAPOR === 'true') {
                 // treeShaking 为 false 的模块始终会被编译，不在摇树结果中提示
                 const nonTreeShakingModules = new Set(
                   typeof parseNonTreeShakingModules === 'function'

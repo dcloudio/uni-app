@@ -37,6 +37,7 @@ export {
   DefineOptions,
   Defines,
   getUniExtApiProviderRegisters,
+  isLocalExtApiModule,
   formatExtApiProviderName,
 } from './uni_modules'
 export {

@@ -134,6 +134,33 @@ export function getUniExtApiPlugins() {
   })
 }
 
+/**
+ * Android 和 iOS 发行摇树时，判断是否应排除同名内置模块，避免与本地原生插件重复打包。
+ * JS 构建在 buildEnd 生成 manifest，早于 writeBundle 的兜底编译，因此按当前平台或公共入口判断。
+ */
+export function isLocalExtApiModule(id: string) {
+  if (!extApiPlugins.has(id)) {
+    return false
+  }
+  const platform = process.env.UNI_UTS_PLATFORM
+  const dir = path.resolve(
+    process.env.UNI_INPUT_DIR,
+    'uni_modules',
+    id,
+    'utssdk'
+  )
+  // JS 引擎优先使用 app-js，buildUniExtApis 会跳过原生入口，故保留同名内置模块。
+  // 若双入口插件配置了 treeShaking: false 或被其他 UTS 插件显式依赖，
+  // 原生入口仍可能参与编译，此处未覆盖这两种重复打包场景。
+  if (isUniAppXJsEngine() && resolveUTSAppJsEntry(path.join(dir, 'app-js'))) {
+    return false
+  }
+  return (
+    fs.existsSync(path.join(dir, platform, 'index.uts')) ||
+    fs.existsSync(path.join(dir, 'index.uts'))
+  )
+}
+
 export function formatExtApiProviderName(service: string, name: string) {
   if (service === 'oauth') {
     service = 'OAuth'

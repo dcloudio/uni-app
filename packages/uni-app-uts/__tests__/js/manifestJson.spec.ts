@@ -53,22 +53,101 @@ describe.each(['app-android', 'app-ios', 'app-harmony'] as const)(
       fs.removeSync(projectDir)
     })
 
-    function buildManifest() {
+    function buildManifest(
+      manifest?: Record<string, unknown>,
+      uniExtApis = ['uni.openBluetoothAdapter', 'uni.getSystemInfo']
+    ) {
       const {
         uniAppManifestPlugin,
       } = require('../../src/plugins/js/manifestJson')
       const plugin = uniAppManifestPlugin(platform)
+      if (manifest) {
+        plugin.transform.call(
+          { addWatchFile: jest.fn() },
+          JSON.stringify(manifest),
+          plugin.resolveId('manifest-json-uts')
+        )
+      }
       plugin.buildEnd.call({
         getModuleIds: () => ['main.uts'],
         getModuleInfo: () => ({
-          meta: {
-            uniExtApis: ['uni.openBluetoothAdapter', 'uni.getSystemInfo'],
-          },
+          meta: { uniExtApis },
         }),
       })
       return fs.readJsonSync(
         path.join(process.env.UNI_OUTPUT_DIR, 'manifest.json')
       )
+    }
+
+    function addLocalModule(entry: string) {
+      const dir = path.join(projectDir, 'uni_modules', 'uni-bluetooth')
+      fs.outputJsonSync(path.join(dir, 'package.json'), {
+        uni_modules: { 'uni-ext-api': { uni: ['openBluetoothAdapter'] } },
+      })
+      fs.outputFileSync(path.join(dir, 'utssdk', entry, 'index.uts'), '')
+      mockParseUniExtApiNamespaces.mockImplementation(
+        jest.requireActual('@dcloudio/uni-cli-shared')
+          .parseUniExtApiNamespacesOnce
+      )
+    }
+
+    if (platform === 'app-harmony') {
+      test('keeps modules required by other APIs even for a compiled same-ID plugin', () => {
+        addLocalModule(platform)
+        const shared = jest.requireActual('@dcloudio/uni-cli-shared')
+        shared.getCurrentCompiledUTSPlugins().add('uni-bluetooth')
+        expect(buildManifest()[platform].distribute.modules).toHaveProperty(
+          'uni-bluetooth'
+        )
+      })
+    } else {
+      test('excludes a same-ID module even when another API is used', () => {
+        addLocalModule(platform)
+        expect(buildManifest()[platform].distribute.modules).toEqual({
+          'uni-getSystemInfo': {},
+          'uni-clipboard': {},
+        })
+      })
+
+      test('writes an empty modules object when the only module is local', () => {
+        addLocalModule(platform)
+        mockGetPluginInjectApis.mockReturnValueOnce([])
+        const manifest = buildManifest(undefined, ['uni.closeBluetoothAdapter'])
+        expect(manifest[platform]?.distribute?.modules).toEqual({})
+      })
+
+      test('keeps modules available locally only on another platform', () => {
+        addLocalModule(platform === 'app-ios' ? 'app-android' : 'app-ios')
+        expect(buildManifest()[platform].distribute.modules).toHaveProperty(
+          'uni-bluetooth'
+        )
+      })
+
+      test('keeps the native module when only app-js is available locally', () => {
+        process.env.UNI_APP_X_UVUE_SCRIPT_ENGINE = 'js'
+        addLocalModule('app-js')
+        expect(buildManifest()[platform].distribute.modules).toHaveProperty(
+          'uni-bluetooth'
+        )
+      })
+
+      test('preserves explicitly configured modules', () => {
+        addLocalModule(platform)
+        const modules = { 'uni-bluetooth': { enabled: true } }
+        const manifest = buildManifest({
+          [platform]: { distribute: { modules } },
+        })
+        expect(manifest[platform].distribute.modules).toMatchObject(modules)
+      })
+
+      test('keeps the native module when app-js takes precedence over a native entry', () => {
+        process.env.UNI_APP_X_UVUE_SCRIPT_ENGINE = 'js'
+        addLocalModule(platform)
+        addLocalModule('app-js')
+        expect(buildManifest()[platform].distribute.modules).toHaveProperty(
+          'uni-bluetooth'
+        )
+      })
     }
 
     test('excludes locally provided APIs from app and plugin dependencies', () => {
