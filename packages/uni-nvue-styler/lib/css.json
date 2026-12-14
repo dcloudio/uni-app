@@ -4896,7 +4896,7 @@
           "android": {
             "uniVer": "√",
             "unixVer": "3.9+",
-            "unixVaporVer": "5.21"
+            "unixVaporVer": "x"
           },
           "ios": {
             "uniVer": "√",
