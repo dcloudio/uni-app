@@ -1,41 +1,38 @@
 <!-- ## uni.chooseVideo(options) @choosevideo -->
 
-::: sourceCode
 ## uni.chooseVideo(options) @choosevideo
 
-> issues: https://issues.dcloud.net.cn/?mid=api.media.chooseVideo
+[issues](<https://issues.dcloud.net.cn/?mid=api.media.chooseVideo>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-media>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-media
-
-:::
 
 拍摄视频或从手机相册中选视频，返回视频的临时文件路径。
 
 ### chooseVideo 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/media/video/wx.chooseVideo.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=chooseVideo&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 4.18 | 4.18 | 4.61 |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| options | **ChooseVideoOptions** | 是 | 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 |
+| options | **ChooseVideoOptions** | 是 | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/media/video/wx.chooseVideo.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=chooseVideo&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
 | pageOrientation | string | 否 |  | Android: 4.33; iOS: 4.33; HarmonyOS: x | 屏幕方向。默认为pages.json中的pageOrientation。 |
-| sourceType | Array&lt;string&gt; | 否 |  | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | album 从相册选视频，camera 使用相机拍摄，默认为：\['album', 'camera'\] |
-| maxDuration | number | 否 |  | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 拍摄视频最长拍摄时间，单位秒。最长支持 60 秒 |
-| camera | string | 否 |  | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 摄像切换<br/> |
-| extension | Array&lt;string&gt; | 否 |  | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: x; HarmonyOS: x | 根据文件拓展名过滤，每一项都不能是空字符串。默认不过滤。 |
+| sourceType | Array&lt;string&gt; | 否 |  | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | album 从相册选视频，camera 使用相机拍摄，默认为：\['album', 'camera'\] |
+| maxDuration | number | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 拍摄视频最长拍摄时间，单位秒。最长支持 60 秒 |
+| camera | string | 否 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 摄像切换<br/> |
+| extension | Array&lt;string&gt; | 否 |  | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: x; HarmonyOS: x | 根据文件拓展名过滤，每一项都不能是空字符串。默认不过滤。 |
 | success | (callback: [ChooseVideoSuccess](#choosevideosuccess-values)) => void | 否 |  | Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 接口调用成功，返回视频文件的临时文件路径，详见返回参数说明 |
 | fail | (callback: [ChooseVideoFail](#choosevideofail-values)) => void | 否 |  | Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 接口调用失败的回调函数 |
 | complete | (callback: any) => void | 否 |  | Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 接口调用结束的回调函数（调用成功、失败都会执行） |
 | ~~albumMode~~ | string | 否 | "custom" | Android: 4.33; iOS: x; HarmonyOS: x | 视频选择模式  **已废弃，仅为了向下兼容保留** |
-| ~~compressed~~ | boolean | 否 | true | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: x | 是否压缩所选的视频源文件，默认值为true，需要压缩  **已废弃，仅为了向下兼容保留** | 
+| ~~compressed~~ | boolean | 否 | true | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: x | 是否压缩所选的视频源文件，默认值为true，需要压缩  **已废弃，仅为了向下兼容保留** | 
 
 ##### pageOrientation 的属性描述
 
@@ -63,11 +60,11 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| tempFilePath | string | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 选定视频的临时文件路径 |
-| duration | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 选定视频的时间长度 |
-| size | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 选定视频的数据量大小 |
-| height | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 返回选定视频的长 |
-| width | number | 是 | Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 返回选定视频的宽 |
+| tempFilePath | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 选定视频的临时文件路径 |
+| duration | number | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 选定视频的时间长度 |
+| size | number | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 选定视频的数据量大小 |
+| height | number | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 返回选定视频的长 |
+| width | number | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.18; iOS: 4.18; HarmonyOS: 4.61 | 返回选定视频的宽 |
 
 #### ChooseVideoFail 的属性值 @choosevideofail-values 
 
@@ -245,7 +242,7 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 
 
 

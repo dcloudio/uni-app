@@ -52,14 +52,18 @@ HBuilder X 4.72及之后版本 Android端正则引擎完全遵循`ECMAScript`标
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
-<!-- UTSJSON.RegExp.Constructor.tutorial -->
+
 
 ### new(pattern : string, flags ?: string) : RegExp;@Constructor(pattern, flags?)
 
@@ -81,14 +85,18 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
-<!-- UTSJSON.RegExp.Constructor_1.tutorial -->
+
 
 ## 实例属性
 
@@ -123,11 +131,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### dotAll
@@ -156,14 +168,18 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | √ | √ |
 
 
-<!-- UTSJSON.RegExp.dotAll.tutorial -->
+
 
 ### hasIndices
 
@@ -191,14 +207,18 @@ Android UTS 插件: x; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | √ | √ |
 
 
-<!-- UTSJSON.RegExp.hasIndices.tutorial -->
+
 
 ### sticky
 
@@ -231,14 +251,18 @@ Android UTS 插件: x; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | √ | √ |
 
 
-<!-- UTSJSON.RegExp.sticky.tutorial -->
+
 
 ### unicode
 
@@ -248,19 +272,23 @@ Android UTS 插件: x; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 
 
 
-<!-- UTSJSON.RegExp.unicode.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | √ | √ |
 
 
-<!-- UTSJSON.RegExp.unicode.tutorial -->
+
 
 ### source
 
@@ -296,11 +324,15 @@ Android UTS 插件: x; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### global
@@ -329,11 +361,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### ignoreCase
@@ -362,11 +398,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### multiline
@@ -395,11 +435,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### lastIndex
@@ -448,11 +492,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 
@@ -490,11 +538,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### test(string)
@@ -543,11 +595,15 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 

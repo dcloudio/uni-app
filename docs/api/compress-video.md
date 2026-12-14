@@ -1,34 +1,31 @@
-::: sourceCode
 ## uni.compressVideo(options) @compressvideo
 
-> issues: https://issues.dcloud.net.cn/?mid=api.media.compressVideo
+[issues](<https://issues.dcloud.net.cn/?mid=api.media.compressVideo>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-media>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-media
-
-:::
 
 压缩视频
 
 ### compressVideo 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"Web","role":"platform"},{"title":"微信小程序","href":"https://developers.weixin.qq.com/miniprogram/dev/api/media/video/wx.compressVideo.html","role":"platform"},{"title":"支付宝小程序","href":"https://open.alipay.com/portal/zhichi/search?keyword=compressVideo&amp;pageIndex=1&amp;pageSize=10&amp;source=doc_top&amp;type=all","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","4.41","5.31","4.18","4.25","4.61"]],"rowMetadata":[{"group":0,"environment":"page"}],"status":"PARTIALLY_SUPPORTED"}' />
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/media/video/wx.compressVideo.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=compressVideo&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 4.18 | 4.25 | 4.61 |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| options | **CompressVideoOptions** | 是 | Web: x; 微信小程序: 4.41; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 |
+| options | **CompressVideoOptions** | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/media/video/wx.compressVideo.html>): 4.41; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| src | [string.VideoURIString](/uts/data-type.md#ide-string) | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 视频文件路径，可以是临时文件路径也可以是永久文件路径 |
-| quality | string | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 压缩质量<br/> |
-| bitrate | number | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: 4.25; HarmonyOS: 4.61 | 码率，单位 kbps |
-| fps | number | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: x; iOS: 4.25; HarmonyOS: 4.61 | 帧率 |
-| resolution | number | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 相对于原视频的分辨率比例，取值范围(0, 1\] |
+| src | [string.VideoURIString](/uts/data-type.md#ide-string) | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 视频文件路径，可以是临时文件路径也可以是永久文件路径 |
+| quality | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 压缩质量<br/> |
+| bitrate | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 4.25; HarmonyOS: 4.61 | 码率，单位 kbps |
+| fps | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 4.25; HarmonyOS: 4.61 | 帧率 |
+| resolution | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 相对于原视频的分辨率比例，取值范围(0, 1\] |
 | success | (callback: [CompressVideoSuccess](#compressvideosuccess-values)) => void | 否 | Web: x; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 接口调用成功的回调函数 |
 | fail | (callback: [CompressVideoFail](#compressvideofail-values)) => void | 否 | Web: x; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 接口调用失败的回调函数 |
 | complete | (callback: any) => void | 否 | Web: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 接口调用结束的回调函数（调用成功、失败都会执行） | 
@@ -37,9 +34,9 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| tempFilePath | string | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 压缩后的临时文件地址 |
-| size | number | 是 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 压缩后的大小，单位 kB |
-| byteSize | number | 否 | Web: x; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.61; iOS: 4.61; HarmonyOS: x | 视频文件的字节大小 |
+| tempFilePath | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 压缩后的临时文件地址 |
+| size | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.18; iOS: 4.25; HarmonyOS: 4.61 | 压缩后的大小，单位 kB |
+| byteSize | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.61; iOS: 4.61; HarmonyOS: x | 视频文件的字节大小 |
 
 #### CompressVideoFail 的属性值 @compressvideofail-values 
 
@@ -283,7 +280,7 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 
 
 

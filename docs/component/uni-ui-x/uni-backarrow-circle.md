@@ -2,15 +2,10 @@
 source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-backarrow-circle
 ---
 
-::: sourceCode
 ## uni-backarrow-circle
 
-> issues: https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-backarrow-circle
+[issues](<https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-backarrow-circle>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-backarrow-circle/components/uni-backarrow-circle>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-backarrow-circle/components/uni-backarrow-circle
-
-:::
 
 带圆形背景的返回箭头组件，使用内置字体图标；默认只触发 click，开启 autoBack 后自动返回上一页。
 
@@ -106,22 +101,25 @@ App 端使用一个 `flatten` 子 text 显示内置字体箭头并拍平到圆�
 
 
 ### 兼容性 <Help />
-运行环境: Vapor; Web: 5.33; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: 5.33; iOS: 5.33; HarmonyOS: 5.33; 运行环境: VDOM; Web: 5.33; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: ; iOS: ; HarmonyOS: 
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-backarrow-circle&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-backarrow-circle&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | 5.33 | 5.33 | 5.33 | 5.33 | 5.33 | 5.33 |
+| VDOM |  |  |  |  |  |  |
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| auto-back | boolean | false | 运行环境: Vapor; Web: 5.33; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: 5.33; iOS: 5.33; HarmonyOS: 5.33; 运行环境: VDOM; Web: 5.33; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: ; iOS: ; HarmonyOS:  | 点击后是否自动调用 uni.navigateBack({}) 返回上一页 |
-| ios-glass | boolean | false | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: 5.33; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: ; iOS: ; HarmonyOS:  | 仅 iOS 使用 glass-effect-view 液态玻璃背景，并启用按下交互效果 |
-| arrow-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 运行环境: Vapor; Web: 5.33; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: 5.33; iOS: 5.33; HarmonyOS: 5.33; 运行环境: VDOM; Web: 5.33; 微信小程序: 5.33; 支付宝小程序: 5.33; Android: ; iOS: ; HarmonyOS:  | 箭头颜色的外部样式类，通过 color 自定义；默认白色 |
+| auto-back | boolean | false | Web: 5.33; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-backarrow-circle&sector=miniprogram>): 5.33; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-backarrow-circle&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.33<br/>Vapor: Android: 5.33; iOS: 5.33; HarmonyOS: 5.33<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 点击后是否自动调用 uni.navigateBack({}) 返回上一页 |
+| ios-glass | boolean | false | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-backarrow-circle&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-backarrow-circle&pageIndex=1&pageSize=10&source=doc_top&type=all>): x<br/>Vapor: Android: x; iOS: 5.33; HarmonyOS: x<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 仅 iOS 使用 glass-effect-view 液态玻璃背景，并启用按下交互效果 |
+| arrow-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.33; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-backarrow-circle&sector=miniprogram>): 5.33; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-backarrow-circle&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.33<br/>Vapor: Android: 5.33; iOS: 5.33; HarmonyOS: 5.33<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 箭头颜色的外部样式类，通过 color 自定义；默认白色 |
 | @click | Function |   |   | 点击时触发，无参数；当 autoBack 为 true 时随后返回上一页 |
 
-<!-- UTSCOMJSON.uni-backarrow-circle.fileFormates -->
 
 
 
-<!-- UTSCOMJSON.uni-backarrow-circle.component_type -->
+
+
 
 
 

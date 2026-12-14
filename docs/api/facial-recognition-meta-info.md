@@ -9,43 +9,37 @@ uni实人认证是DCloud与合作伙伴共同推出的金融级实人认证服�
 
 uni-id-pages，已经内置实人认证，从云端到客户端均已开发好并开源，推荐使用。[详情](https://doc.dcloud.net.cn/uniCloud/uni-id/app-x.html)
 
-::: sourceCode
 ## uni.getFacialRecognitionMetaInfo() @getfacialrecognitionmetainfo
 
-> issues: https://issues.dcloud.net.cn/?mid=api.loginVerify.facialRecognitionMetaInfo.getFacialRecognitionMetaInfo
+[issues](<https://issues.dcloud.net.cn/?mid=api.loginVerify.facialRecognitionMetaInfo.getFacialRecognitionMetaInfo>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-facialVerify>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-facialVerify
-
-:::
 
 获取阿里云实人认证meta info
 
 ### getFacialRecognitionMetaInfo 兼容性 <Help /> 
-Web: 4.84; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.84 | 3.9 | 4.11 | 4.61 |
 
 
 
 
-<!-- UTSAPIJSON.getFacialRecognitionMetaInfo.example -->
 
 
 
 
-::: sourceCode
+
 ## uni.startFacialRecognitionVerify(faceStyle) @startfacialrecognitionverify
 
-> issues: https://issues.dcloud.net.cn/?mid=api.loginVerify.facialRecognitionMetaInfo.startFacialRecognitionVerify
+[issues](<https://issues.dcloud.net.cn/?mid=api.loginVerify.facialRecognitionMetaInfo.startFacialRecognitionVerify>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-facialVerify>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-facialVerify
-
-:::
 
 启动人脸识别
 
 ### startFacialRecognitionVerify 兼容性 <Help /> 
-<CompatibilityTable mode="table" table='{"headers":[{"title":"Web","role":"platform"},{"title":"Android","role":"platform"},{"title":"iOS","role":"platform"},{"title":"HarmonyOS","role":"platform"}],"rows":[["&lt;a style=\"color:unset;\" href=\"https://vote.dcloud.net.cn/#/?name=uni-app%20x\"&gt;x&lt;/a&gt;","3.9","4.11","4.61"]],"rowMetadata":[{"group":0,"environment":"page"}],"status":"PARTIALLY_SUPPORTED"}' />
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 3.9 | 4.11 | 4.61 |
 
 
 ### 参数 
@@ -106,7 +100,7 @@ Web: 4.84; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
 
 
 
-<!-- UTSAPIJSON.startFacialRecognitionVerify.example -->
+
 
 
 
@@ -208,7 +202,7 @@ Web: 4.84; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | 运行环境: uni-app x; Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; 微信小程序: ; 支付宝小程序: ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
+| errMsg | string | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.91; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.11; HarmonyOS:  | 错误信息 |
 
 
 ## Tips

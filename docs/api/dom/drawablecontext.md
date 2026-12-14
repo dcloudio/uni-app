@@ -3,7 +3,10 @@
 
 
 ### DrawableContext 兼容性 <Help /> 
- 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+ | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | x | x | x | x | x | x |
+| VDOM |  |  |  | 3.9 | 4.11 | 4.61 |
 
 
 
@@ -11,14 +14,14 @@
 ### DrawableContext 的属性值 @drawablecontext-values
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| font | string | 是 | 10px | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 设置字体大小 |
-| fillStyle | [string.ColorString](/uts/data-type.md#ide-string) | 是 | #000 (黑色) | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 设置填充颜色 |
-| lineCap | string | 是 | butt | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 指定如何绘制每一条线条末端的属性，可选值：`butt`线段末端以方形结束；`round`线段末端以圆形结束；`square`线段末端以方形结束，但是会增加一个一半宽度的矩形区域。 |
-| lineDashOffset | number | 是 |  | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 设置虚线偏移量 |
-| lineJoin | string | 是 | miter | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 设置 2 个长度不为 0 的线条相连部分如何连接在一起的属性，可选值：`bevel`斜角；`round`圆角；`miter`尖角。 |
-| lineWidth | number | 是 | 1px | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 设置线条的宽度 |
-| strokeStyle | [string.ColorString](/uts/data-type.md#ide-string) | 是 | #000 (黑色) | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 设置边框的颜色 |
-| textAlign | string | 是 | left | 运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 设置文本的对齐方式，可取值：`left`左对齐；`center`居中对齐；`right`右对齐。 |
+| font | string | 是 | 10px | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: x; iOS: x; HarmonyOS: x<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 设置字体大小 |
+| fillStyle | [string.ColorString](/uts/data-type.md#ide-string) | 是 | #000 (黑色) | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: x; iOS: x; HarmonyOS: x<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 设置填充颜色 |
+| lineCap | string | 是 | butt | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: x; iOS: x; HarmonyOS: x<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 指定如何绘制每一条线条末端的属性，可选值：`butt`线段末端以方形结束；`round`线段末端以圆形结束；`square`线段末端以方形结束，但是会增加一个一半宽度的矩形区域。 |
+| lineDashOffset | number | 是 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: x; iOS: x; HarmonyOS: x<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 设置虚线偏移量 |
+| lineJoin | string | 是 | miter | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: x; iOS: x; HarmonyOS: x<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 设置 2 个长度不为 0 的线条相连部分如何连接在一起的属性，可选值：`bevel`斜角；`round`圆角；`miter`尖角。 |
+| lineWidth | number | 是 | 1px | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: x; iOS: x; HarmonyOS: x<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 设置线条的宽度 |
+| strokeStyle | [string.ColorString](/uts/data-type.md#ide-string) | 是 | #000 (黑色) | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: x; iOS: x; HarmonyOS: x<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 设置边框的颜色 |
+| textAlign | string | 是 | left | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: x; iOS: x; HarmonyOS: x<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 设置文本的对齐方式，可取值：`left`左对齐；`center`居中对齐；`right`右对齐。 |
 
 
 ### DrawableContext 的方法 @drawablecontext-methods
@@ -28,7 +31,10 @@
 创建一个新的空路径
 
 ##### beginPath 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=beginPath&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=beginPath&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | x | x | x | x | x | x |
+| VDOM |  |  |  | 3.9 | 4.11 | 4.61 |
 
 
 
@@ -42,19 +48,22 @@
 绘制一段弧线
 
 ##### arc 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=arc&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=arc&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | x | x | x | x | x | x |
+| VDOM |  |  |  | 3.9 | 4.11 | 4.61 |
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| x | number | 是 |  | Web: x; 微信小程序: x; 支付宝小程序: x | 圆心的X轴坐标 |
-| y | number | 是 |  | Web: x; 微信小程序: x; 支付宝小程序: x | 圆心的Y轴坐标 |
-| radius | number | 是 |  | Web: x; 微信小程序: x; 支付宝小程序: x | 圆弧的半径 |
-| startAngle | number | 是 |  | Web: x; 微信小程序: x; 支付宝小程序: x | 圆弧的起始点，x 轴方向开始计算，单位为弧度 |
-| endAngle | number | 是 |  | Web: x; 微信小程序: x; 支付宝小程序: x | 圆弧的终点，单位为弧度 |
-| anticlockwise | boolean | 否 | true | Web: x; 微信小程序: x; 支付宝小程序: x | 圆弧绘制方向，true：逆时针绘制，false：顺时针绘制。 | 
+| x | number | 是 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=arc&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=arc&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 圆心的X轴坐标 |
+| y | number | 是 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=arc&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=arc&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 圆心的Y轴坐标 |
+| radius | number | 是 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=arc&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=arc&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 圆弧的半径 |
+| startAngle | number | 是 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=arc&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=arc&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 圆弧的起始点，x 轴方向开始计算，单位为弧度 |
+| endAngle | number | 是 |  | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=arc&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=arc&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 圆弧的终点，单位为弧度 |
+| anticlockwise | boolean | 否 | true | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=arc&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=arc&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 圆弧绘制方向，true：逆时针绘制，false：顺时针绘制。 | 
 
 
 
@@ -66,15 +75,18 @@
 将一个新的路径的起始点移动到 (x，y) 坐标
 
 ##### moveTo 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=moveTo&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=moveTo&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | x | x | x | x | x | x |
+| VDOM |  |  |  | 3.9 | 4.11 | 4.61 |
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| x | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 点的X轴坐标 |
-| y | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 点的Y轴坐标 | 
+| x | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=moveTo&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=moveTo&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 点的X轴坐标 |
+| y | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=moveTo&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=moveTo&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 点的Y轴坐标 | 
 
 
 
@@ -86,17 +98,20 @@
 创建一个矩形路径
 
 ##### rect 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=rect&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=rect&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | x | x | x | x | x | x |
+| VDOM |  |  |  | 3.9 | 4.11 | 4.61 |
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| x | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 矩形起点的X轴坐标 |
-| y | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 矩形起点的Y轴坐标 |
-| width | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 矩形宽度 |
-| height | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 矩形高度 | 
+| x | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=rect&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=rect&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 矩形起点的X轴坐标 |
+| y | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=rect&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=rect&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 矩形起点的Y轴坐标 |
+| width | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=rect&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=rect&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 矩形宽度 |
+| height | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=rect&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=rect&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 矩形高度 | 
 
 
 
@@ -108,15 +123,18 @@
 将路径的最后一个点连接到 (x，y) 坐标
 
 ##### lineTo 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=lineTo&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=lineTo&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | x | x | x | x | x | x |
+| VDOM |  |  |  | 3.9 | 4.11 | 4.61 |
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| x | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 线终点的X轴坐标 |
-| y | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 线终点的Y轴坐标 | 
+| x | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=lineTo&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=lineTo&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 线终点的X轴坐标 |
+| y | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=lineTo&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=lineTo&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 线终点的Y轴坐标 | 
 
 
 
@@ -128,7 +146,10 @@
 闭合路径，将最后一个点与起点连接起来。如果图形已经封闭，或者只有一个点，那么此方法不会产生任何效果。
 
 ##### closePath 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=closePath&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=closePath&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | x | x | x | x | x | x |
+| VDOM |  |  |  | 3.9 | 4.11 | 4.61 |
 
 
 
@@ -142,7 +163,10 @@
 绘制当前或已经存在的路径的边框。
 
 ##### stroke 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=stroke&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=stroke&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | x | x | x | x | x | x |
+| VDOM |  |  |  | 3.9 | 4.11 | 4.61 |
 
 
 
@@ -156,17 +180,20 @@
 绘制一个矩形框
 
 ##### strokeRect 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=strokeRect&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=strokeRect&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | x | x | x | x | x | x |
+| VDOM |  |  |  | 3.9 | 4.11 | 4.61 |
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| x | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 矩形起点的X轴坐标 |
-| y | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 矩形起点的Y轴坐标 |
-| width | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 矩形宽度 |
-| height | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 矩形高度 | 
+| x | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=strokeRect&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=strokeRect&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 矩形起点的X轴坐标 |
+| y | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=strokeRect&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=strokeRect&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 矩形起点的Y轴坐标 |
+| width | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=strokeRect&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=strokeRect&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 矩形宽度 |
+| height | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=strokeRect&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=strokeRect&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 矩形高度 | 
 
 
 
@@ -178,16 +205,19 @@
 绘制空心字符
 
 ##### strokeText 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=strokeText&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=strokeText&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | x | x | x | x | x | x |
+| VDOM |  |  |  | 3.9 | 4.11 | 4.61 |
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| text | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 要绘制的字符 |
-| x | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 字符开始绘制的X轴坐标 |
-| y | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 字符开始绘制的Y轴坐标 | 
+| text | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=strokeText&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=strokeText&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 要绘制的字符 |
+| x | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=strokeText&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=strokeText&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 字符开始绘制的X轴坐标 |
+| y | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=strokeText&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=strokeText&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 字符开始绘制的Y轴坐标 | 
 
 
 
@@ -199,14 +229,17 @@
 填充当前或已存在的路径
 
 ##### fill 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=fill&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=fill&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | x | x | x | x | x | x |
+| VDOM |  |  |  | 3.9 | 4.11 | 4.61 |
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| fillRule | string | 否 | nonzero | Web: x; 微信小程序: x; 支付宝小程序: x | 填充规则。可取值：`nonzero`非零环绕规则；`evenodd`奇偶环绕规则。 | 
+| fillRule | string | 否 | nonzero | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=fill&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=fill&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 填充规则。可取值：`nonzero`非零环绕规则；`evenodd`奇偶环绕规则。 | 
 
 
 
@@ -218,17 +251,20 @@
 绘制一个实心矩形
 
 ##### fillRect 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=fillRect&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=fillRect&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | x | x | x | x | x | x |
+| VDOM |  |  |  | 3.9 | 4.11 | 4.61 |
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| x | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 矩形起点的X轴坐标 |
-| y | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 矩形起点的Y轴坐标 |
-| width | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 矩形宽度 |
-| height | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 矩形高度 | 
+| x | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=fillRect&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=fillRect&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 矩形起点的X轴坐标 |
+| y | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=fillRect&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=fillRect&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 矩形起点的Y轴坐标 |
+| width | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=fillRect&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=fillRect&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 矩形宽度 |
+| height | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=fillRect&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=fillRect&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 矩形高度 | 
 
 
 
@@ -240,16 +276,19 @@
 绘制实心字符
 
 ##### fillText 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=fillText&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=fillText&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | x | x | x | x | x | x |
+| VDOM |  |  |  | 3.9 | 4.11 | 4.61 |
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| text | string | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 要绘制的字符 |
-| x | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 字符开始绘制的X轴坐标 |
-| y | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 字符开始绘制的Y轴坐标 | 
+| text | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=fillText&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=fillText&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 要绘制的字符 |
+| x | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=fillText&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=fillText&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 字符开始绘制的X轴坐标 |
+| y | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=fillText&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=fillText&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 字符开始绘制的Y轴坐标 | 
 
 
 
@@ -261,7 +300,10 @@
 清空绘制数据
 
 ##### reset 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=reset&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=reset&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | x | x | x | x | x | x |
+| VDOM |  |  |  | 3.9 | 4.11 | 4.61 |
 
 
 
@@ -275,7 +317,10 @@
 将所有绘制内容更新到画布上
 
 ##### update 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=update&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=update&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | x | x | x | x | x | x |
+| VDOM |  |  |  | 3.9 | 4.11 | 4.61 |
 
 
 
@@ -289,14 +334,17 @@
 设置虚线样式
 
 ##### setLineDash 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=setLineDash&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=setLineDash&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | x | x | x | x | x | x |
+| VDOM |  |  |  | 3.9 | 4.11 | 4.61 |
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| segments | Array&lt;number&gt; | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 一组描述交替绘制线段和间距长度的数字。 | 
+| segments | Array&lt;number&gt; | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=setLineDash&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=setLineDash&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 一组描述交替绘制线段和间距长度的数字。 | 
 
 
 
@@ -308,19 +356,22 @@
 创建三次方贝塞尔曲线路径
 
 ##### bezierCurveTo 兼容性 <Help /> 
-运行环境: Vapor; Web: x; 微信小程序: x; 支付宝小程序: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM; Web: x; 微信小程序: x; 支付宝小程序: x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=bezierCurveTo&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=bezierCurveTo&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | x | x | x | x | x | x |
+| VDOM |  |  |  | 3.9 | 4.11 | 4.61 |
 
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| cp1x | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 第一个贝塞尔控制点的 x 坐标 |
-| cp1y | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 第一个贝塞尔控制点的 y 坐标 |
-| cp2x | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 第二个贝塞尔控制点的 x 坐标 |
-| cp2y | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 第二个贝塞尔控制点的 y 坐标 |
-| x | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 结束点的 x 坐标 |
-| y | number | 是 | Web: x; 微信小程序: x; 支付宝小程序: x | 结束点的 y 坐标 | 
+| cp1x | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=bezierCurveTo&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=bezierCurveTo&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 第一个贝塞尔控制点的 x 坐标 |
+| cp1y | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=bezierCurveTo&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=bezierCurveTo&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 第一个贝塞尔控制点的 y 坐标 |
+| cp2x | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=bezierCurveTo&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=bezierCurveTo&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 第二个贝塞尔控制点的 x 坐标 |
+| cp2y | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=bezierCurveTo&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=bezierCurveTo&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 第二个贝塞尔控制点的 y 坐标 |
+| x | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=bezierCurveTo&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=bezierCurveTo&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 结束点的 x 坐标 |
+| y | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=bezierCurveTo&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=bezierCurveTo&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 结束点的 y 坐标 | 
 
 
 

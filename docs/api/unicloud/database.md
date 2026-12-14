@@ -1,9 +1,7 @@
-::: sourceCode
 ## databaseForJQL() @databaseforjql
 
-> issues: https://issues.dcloud.net.cn/?mid=api.unicloud.database.databaseForJQL
+[issues](<https://issues.dcloud.net.cn/?mid=api.unicloud.database.databaseForJQL>)
 
-:::
 
 uniCloud.databaseForJQL()是客户端访问云数据库的API，即[clientDB](https://doc.dcloud.net.cn/uniCloud/clientdb.html)。
 
@@ -22,7 +20,9 @@ VDOM模式安卓平台有如下限制：
 获取数据库操作实例
 
 ### databaseForJQL 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 阿里云 3.91，腾讯云 3.91，支付宝云 3.98; iOS: 4.11; HarmonyOS: 4.61
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=databaseForJQL&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=databaseForJQL&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 阿里云 3.91，腾讯云 3.91，支付宝云 3.98 | 4.11 | 4.61 |
 
 
 
@@ -1144,7 +1144,9 @@ orderBy
 multiSend
 合并查询请求
 ##### multiSend 兼容性 <Help /> 
-Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.16; iOS: 4.11; HarmonyOS: 4.61
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=multiSend&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=multiSend&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 4.16 | 4.11 | 4.61 |
 
 ##### 参数 
 
@@ -1178,4 +1180,4 @@ Web: 4.0; 微信小程序: 4.41; 支付宝小程序: 5.31; Android: 4.16; iOS: 4
 
 
 
-<!-- UTSUNICLOUDAPIJSON.unicloud-database.example -->
+

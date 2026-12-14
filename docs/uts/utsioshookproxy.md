@@ -20,11 +20,17 @@ uts 插件创建时的回调。<br/>此回调的准确时机对应于 OC 类的 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
+| 运行环境 | iOS |
+| --- | --- |
+| uni-app x | x |
+| Vapor UTS 插件 | 5.11 |
+| VDOM UTS 插件 | 4.11 |
 
 
 **uni-app 兼容性 <Help />**
-iOS UTS 插件: 3.97
+| iOS UTS 插件 |
+| --- |
+| 3.97 |
 
 
 ### applicationDidFinishLaunchingWithOptions(application, launchOptions)
@@ -47,11 +53,17 @@ iOS UTS 插件: 3.97
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
+| 运行环境 | iOS |
+| --- | --- |
+| uni-app x | x |
+| Vapor UTS 插件 | 5.11 |
+| VDOM UTS 插件 | 4.11 |
 
 
 **uni-app 兼容性 <Help />**
-iOS UTS 插件: 3.97
+| iOS UTS 插件 |
+| --- |
+| 3.97 |
 
 
 ### didRegisterForRemoteNotifications(deviceToken)
@@ -73,11 +85,17 @@ iOS UTS 插件: 3.97
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
+| 运行环境 | iOS |
+| --- | --- |
+| uni-app x | x |
+| Vapor UTS 插件 | 5.11 |
+| VDOM UTS 插件 | 4.11 |
 
 
 **uni-app 兼容性 <Help />**
-iOS UTS 插件: 3.97
+| iOS UTS 插件 |
+| --- |
+| 3.97 |
 
 
 ### didFailToRegisterForRemoteNotifications(error)
@@ -99,11 +117,17 @@ iOS UTS 插件: 3.97
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.18
+| 运行环境 | iOS |
+| --- | --- |
+| uni-app x | x |
+| Vapor UTS 插件 | 5.11 |
+| VDOM UTS 插件 | 4.18 |
 
 
 **uni-app 兼容性 <Help />**
-iOS UTS 插件: 3.97
+| iOS UTS 插件 |
+| --- |
+| 3.97 |
 
 
 ### didReceiveRemoteNotification(userInfo)
@@ -125,11 +149,17 @@ iOS UTS 插件: 3.97
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.18
+| 运行环境 | iOS |
+| --- | --- |
+| uni-app x | x |
+| Vapor UTS 插件 | 5.11 |
+| VDOM UTS 插件 | 4.18 |
 
 
 **uni-app 兼容性 <Help />**
-iOS UTS 插件: 3.97
+| iOS UTS 插件 |
+| --- |
+| 3.97 |
 
 
 ### didReceiveLocalNotification(notification)
@@ -151,11 +181,17 @@ iOS UTS 插件: 3.97
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.18
+| 运行环境 | iOS |
+| --- | --- |
+| uni-app x | x |
+| Vapor UTS 插件 | 5.11 |
+| VDOM UTS 插件 | 4.18 |
 
 
 **uni-app 兼容性 <Help />**
-iOS UTS 插件: 3.97
+| iOS UTS 插件 |
+| --- |
+| 3.97 |
 
 
 ### applicationHandleOpenURL(application, url)
@@ -178,11 +214,17 @@ iOS UTS 插件: 3.97
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
+| 运行环境 | iOS |
+| --- | --- |
+| uni-app x | x |
+| Vapor UTS 插件 | 5.11 |
+| VDOM UTS 插件 | 4.11 |
 
 
 **uni-app 兼容性 <Help />**
-iOS UTS 插件: 3.97
+| iOS UTS 插件 |
+| --- |
+| 3.97 |
 
 
 ### applicationOpenURLOptions(app, url, options)
@@ -206,11 +248,17 @@ iOS UTS 插件: 3.97
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
+| 运行环境 | iOS |
+| --- | --- |
+| uni-app x | x |
+| Vapor UTS 插件 | 5.11 |
+| VDOM UTS 插件 | 4.11 |
 
 
 **uni-app 兼容性 <Help />**
-iOS UTS 插件: 3.97
+| iOS UTS 插件 |
+| --- |
+| 3.97 |
 
 
 ### applicationWillResignActive(application)
@@ -232,11 +280,17 @@ iOS UTS 插件: 3.97
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
+| 运行环境 | iOS |
+| --- | --- |
+| uni-app x | x |
+| Vapor UTS 插件 | 5.11 |
+| VDOM UTS 插件 | 4.11 |
 
 
 **uni-app 兼容性 <Help />**
-iOS UTS 插件: 3.97
+| iOS UTS 插件 |
+| --- |
+| 3.97 |
 
 
 ### applicationDidBecomeActive(application)
@@ -258,11 +312,17 @@ iOS UTS 插件: 3.97
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
+| 运行环境 | iOS |
+| --- | --- |
+| uni-app x | x |
+| Vapor UTS 插件 | 5.11 |
+| VDOM UTS 插件 | 4.11 |
 
 
 **uni-app 兼容性 <Help />**
-iOS UTS 插件: 3.97
+| iOS UTS 插件 |
+| --- |
+| 3.97 |
 
 
 ### applicationDidEnterBackground(application)
@@ -284,11 +344,17 @@ iOS UTS 插件: 3.97
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
+| 运行环境 | iOS |
+| --- | --- |
+| uni-app x | x |
+| Vapor UTS 插件 | 5.11 |
+| VDOM UTS 插件 | 4.11 |
 
 
 **uni-app 兼容性 <Help />**
-iOS UTS 插件: 3.97
+| iOS UTS 插件 |
+| --- |
+| 3.97 |
 
 
 ### applicationWillEnterForeground(application)
@@ -310,11 +376,17 @@ iOS UTS 插件: 3.97
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
+| 运行环境 | iOS |
+| --- | --- |
+| uni-app x | x |
+| Vapor UTS 插件 | 5.11 |
+| VDOM UTS 插件 | 4.11 |
 
 
 **uni-app 兼容性 <Help />**
-iOS UTS 插件: 3.97
+| iOS UTS 插件 |
+| --- |
+| 3.97 |
 
 
 ### applicationMain(argc, argv)
@@ -337,11 +409,17 @@ iOS UTS 插件: 3.97
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
+| 运行环境 | iOS |
+| --- | --- |
+| uni-app x | x |
+| Vapor UTS 插件 | 5.11 |
+| VDOM UTS 插件 | 4.11 |
 
 
 **uni-app 兼容性 <Help />**
-iOS UTS 插件: 3.97
+| iOS UTS 插件 |
+| --- |
+| 3.97 |
 
 
 ### applicationContinueUserActivityRestorationHandler(application, userActivity, restorationHandler)
@@ -365,11 +443,17 @@ iOS UTS 插件: 3.97
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; iOS: x; 运行环境: Vapor UTS 插件; iOS: 5.11; 运行环境: VDOM UTS 插件; iOS: 4.11
+| 运行环境 | iOS |
+| --- | --- |
+| uni-app x | x |
+| Vapor UTS 插件 | 5.11 |
+| VDOM UTS 插件 | 4.11 |
 
 
 **uni-app 兼容性 <Help />**
-iOS UTS 插件: 3.97
+| iOS UTS 插件 |
+| --- |
+| 3.97 |
 
 
 

@@ -2,15 +2,10 @@
 source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-sidebar
 ---
 
-::: sourceCode
 ## uni-sidebar
 
-> issues: https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-sidebar
+[issues](<https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-sidebar>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-sidebar/components/uni-sidebar>)
 
-
-> 源码: https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-sidebar/components/uni-sidebar
-
-:::
 
 侧边导航组件，基于 list-view / list-item 实现，仅负责渲染导航项与抛出交互事件。
 
@@ -122,14 +117,17 @@ item为插槽内容，样式由使用者决定。
 
 
 ### 兼容性 <Help />
-运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: ; iOS: ; HarmonyOS: 
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-sidebar&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-sidebar&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | 5.07 | 5.07 | 5.31 | 5.21 | 5.11 | 5.07 |
+| VDOM |  |  |  |  |  |  |
 
 
 ### 属性 
 | 名称 | 类型 | 兼容性 | 描述 |
 | :- | :- |  :-: | :- |
-| list | string\[\] | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: ; iOS: ; HarmonyOS:  | 导航数据，数组每一项与目标列表中的分段按索引一一对应 |
-| current-index | number | 运行环境: Vapor; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: 5.21; iOS: 5.11; HarmonyOS: 5.07; 运行环境: VDOM; Web: 5.07; 微信小程序: 5.07; 支付宝小程序: 5.31; Android: ; iOS: ; HarmonyOS:  | 当前高亮索引。传入时为受控模式（推荐搭配 v-model:current-index），<br>点击只抛出变更请求，高亮由绑定值决定；不传时为非受控模式，点击后组件内部维护高亮。 |
+| list | string\[\] | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-sidebar&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-sidebar&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.07<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 导航数据，数组每一项与目标列表中的分段按索引一一对应 |
+| current-index | number | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-sidebar&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-sidebar&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.07<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 当前高亮索引。传入时为受控模式（推荐搭配 v-model:current-index），<br>点击只抛出变更请求，高亮由绑定值决定；不传时为非受控模式，点击后组件内部维护高亮。 |
 | @select | Event |   | 点击导航项时触发，页面据此滚动目标列表 |
 | @update:currentIndex | Event |   | 高亮索引更新事件，用于 v-model:current-index |
 

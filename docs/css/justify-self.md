@@ -6,7 +6,10 @@
 
 
 ### uni-app x 兼容性 <Help />
-运行环境: Vapor; Web: 4.0; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| Vapor | 4.0 | 5.41 | 5.41 | 5.41 |
+| VDOM |  | x | x | x |
 
 
 
@@ -23,11 +26,11 @@ justify-self: auto | normal | stretch | <baseline-position> | <overflow-position
 ### justify-self 的属性值
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
-| auto | 运行环境: Vapor; Web: 4.0; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 沿用容器的 justify-items。 |
-| start | 运行环境: Vapor; Web: 4.0; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 向网格区域的行内起点对齐。 |
-| end | 运行环境: Vapor; Web: 4.0; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 向网格区域的行内终点对齐。 |
-| center | 运行环境: Vapor; Web: 4.0; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 在网格区域内沿行内轴居中。 |
-| stretch | 运行环境: Vapor; Web: 4.0; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41; 运行环境: VDOM; Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 拉伸项目以填充网格区域的可用行内空间。 |
+| auto | Web: 4.0<br/>Vapor: Android: 5.41; iOS: 5.41; HarmonyOS: 5.41<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 沿用容器的 justify-items。 |
+| start | Web: 4.0<br/>Vapor: Android: 5.41; iOS: 5.41; HarmonyOS: 5.41<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 向网格区域的行内起点对齐。 |
+| end | Web: 4.0<br/>Vapor: Android: 5.41; iOS: 5.41; HarmonyOS: 5.41<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 向网格区域的行内终点对齐。 |
+| center | Web: 4.0<br/>Vapor: Android: 5.41; iOS: 5.41; HarmonyOS: 5.41<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 在网格区域内沿行内轴居中。 |
+| stretch | Web: 4.0<br/>Vapor: Android: 5.41; iOS: 5.41; HarmonyOS: 5.41<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 拉伸项目以填充网格区域的可用行内空间。 |
 | normal | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 这个效果取决于我们所处的布局模式：<br/>    <br/>      在块级布局中，这个关键字是 start 的同义词。<br/>      在绝对定位的布局中，在可置换绝对定位的盒子中，这个关键字表现的与 start 相似，在其他绝对定位的盒子中，其表现得与 stretch 相似。<br/>      在表格布局中，由于这个属性被忽略所以这个关键字没有作用。<br/>      在弹性布局中，由于这个属性被忽略所以这个关键字没有作用。<br/>      在栅格布局中，这个关键字会导致类似于 stretch 的行为，除了具有高宽比或固有大小的盒子，它的行为类似于 start 。 |
 | flex-end | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 对于非弹性容器子元素的项目，这个值被视为 end. |
 | flex-start | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 对于非弹性容器子元素的项目，这个值被视为 start 。 |

@@ -24,14 +24,18 @@ Number 对象是经过封装的能让你处理数字值的对象。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x
+| Web | Android | iOS |
+| --- | --- | --- |
+| 4.0 | x | x |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x
+| Android UTS 插件 | iOS UTS 插件 |
+| --- | --- |
+| x | x |
 
 
-<!-- UTSJSON.Number.Constructor.tutorial -->
+
 
 
 注意：通过构造器函数创建`Number`对象的语法，目前仅支持web平台。 在app 平台，需要使用字面量定义或者`Number.from()`进行数字变量的创建 [文档](https://doc.dcloud.net.cn/uni-app-x/uts/data-type.html#%E6%95%B0%E5%AD%97-number)
@@ -47,19 +51,23 @@ Android UTS 插件: x; iOS UTS 插件: x
 
 
 
-<!-- UTSJSON.Number.MAX_VALUE.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.9; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.9 | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | x | √ |
 
 
-<!-- UTSJSON.Number.MAX_VALUE.tutorial -->
+
 
 ### MIN_VALUE
 
@@ -69,19 +77,23 @@ Android UTS 插件: 3.9; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
 
-<!-- UTSJSON.Number.MIN_VALUE.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.9; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.9 | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | x | √ |
 
 
-<!-- UTSJSON.Number.MIN_VALUE.tutorial -->
+
 
 ### NaN
 
@@ -91,19 +103,23 @@ Android UTS 插件: 3.9; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
 
-<!-- UTSJSON.Number.NaN.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.9; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.9 | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | x | √ |
 
 
-<!-- UTSJSON.Number.NaN.tutorial -->
+
 
 ### NEGATIVE_INFINITY
 
@@ -113,19 +129,23 @@ Android UTS 插件: 3.9; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 
 
 
-<!-- UTSJSON.Number.NEGATIVE_INFINITY.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.9; iOS: x
+| Web | Android | iOS |
+| --- | --- | --- |
+| 4.0 | 3.9 | x |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: x
+| Android UTS 插件 | iOS UTS 插件 |
+| --- | --- |
+| 3.9 | x |
 
 
-<!-- UTSJSON.Number.NEGATIVE_INFINITY.tutorial -->
+
 
 ### POSITIVE_INFINITY
 
@@ -135,19 +155,23 @@ Android UTS 插件: 3.9; iOS UTS 插件: x
 
 
 
-<!-- UTSJSON.Number.POSITIVE_INFINITY.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.9; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.9 | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.9; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.9 | x | √ |
 
 
-<!-- UTSJSON.Number.POSITIVE_INFINITY.tutorial -->
+
 
 
 ## 静态方法
@@ -171,11 +195,16 @@ Android UTS 插件: 3.9; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: x; Android: 3.90; iOS: x; HarmonyOS: 4.61; 运行环境: VDOM UTS 插件; Web: ; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | x | 3.90 | x | 4.61 |
+| VDOM UTS 插件 |  | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.90; iOS UTS 插件: 3.9; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.90 | 3.9 | √ |
 
 
 ::: preview 
@@ -260,11 +289,15 @@ Android UTS 插件: 3.90; iOS UTS 插件: 3.9; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.90; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.90 | √ | √ |
 
 
 ### toString(radix?)
@@ -341,14 +374,18 @@ Android UTS 插件: 3.90; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: 3.90; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| 3.90 | √ | √ |
 
 
-<!-- UTSJSON.Number.toString.tutorial -->
+
 
 ### toExponential(fractionDigits?)
 
@@ -366,19 +403,23 @@ Android UTS 插件: 3.90; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 | string | 一个用幂的形式 (科学记数法) 来表示Number 对象的字符串。小数点后以 fractionDigits 提供的值来四舍五入。如果 fractionDigits 参数被忽略了，小数点后的将尽可能用最多的位数来表示该数值。 | 
 
 
-<!-- UTSJSON.Number.toExponential.test -->
+
 
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.Number.toExponential.tutorial -->
+
 
 ### toPrecision(precision?)
 
@@ -424,14 +465,18 @@ Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: x; iOS: x; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | x | x | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | x | √ |
 
 
-<!-- UTSJSON.Number.toPrecision.tutorial -->
+
 
 ### valueOf()
 
@@ -477,11 +522,15 @@ Android UTS 插件: x; iOS UTS 插件: x; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: 4.0; Android: 3.90; iOS: 4.11; HarmonyOS: 4.61
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.90 | 4.11 | 4.61 |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | √ |
 
 
 ### toInt()
@@ -546,11 +595,16 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: √
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: x; Android: 3.90; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: 3.90; iOS: 4.11; HarmonyOS: x
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | x | 3.90 | x | x |
+| VDOM UTS 插件 |  | 3.90 | 4.11 | x |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: x
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | x |
 
 
 ### toFloat()
@@ -568,11 +622,16 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: x
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: x; Android: 3.90; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: 3.90; iOS: 4.11; HarmonyOS: x
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | x | 3.90 | x | x |
+| VDOM UTS 插件 |  | 3.90 | 4.11 | x |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: x
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | x |
 
 
 ### toDouble()
@@ -590,11 +649,16 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: x
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: x; Android: 3.90; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: 3.90; iOS: 4.11; HarmonyOS: x 
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | x | 3.90 | x | x |
+| VDOM UTS 插件 |  | 3.90 | 4.11 | x  |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: x
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | √ | x |
 
 
 ### toUInt()
@@ -612,11 +676,16 @@ Android UTS 插件: √; iOS UTS 插件: √; HarmonyOS UTS 插件: x
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: x; Android: 3.90; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: 3.90; iOS: 4.11; HarmonyOS: x
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | x | 3.90 | x | x |
+| VDOM UTS 插件 |  | 3.90 | 4.11 | x |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: 3.9; HarmonyOS UTS 插件: x
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | 3.9 | x |
 
 
 ### toByte()
@@ -647,11 +716,15 @@ Android UTS 插件: √; iOS UTS 插件: 3.9; HarmonyOS UTS 插件: x
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: x; Android: 3.90; iOS: x
+| Web | Android | iOS |
+| --- | --- | --- |
+| x | 3.90 | x |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: x
+| Android UTS 插件 | iOS UTS 插件 |
+| --- | --- |
+| √ | x |
 
 
 ### toLong()
@@ -680,11 +753,15 @@ Android UTS 插件: √; iOS UTS 插件: x
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: x; Android: 3.90; iOS: x; HarmonyOS: x
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| x | 3.90 | x | x |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: x; HarmonyOS UTS 插件: x
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | x | x |
 
 
 ### toShort()
@@ -702,11 +779,15 @@ Android UTS 插件: √; iOS UTS 插件: x; HarmonyOS UTS 插件: x
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: x; Android: 3.90; iOS: x; HarmonyOS: x
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| x | 3.90 | x | x |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: x; HarmonyOS UTS 插件: x
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | x | x |
 
 
 ### toUShort()
@@ -724,11 +805,15 @@ Android UTS 插件: √; iOS UTS 插件: x; HarmonyOS UTS 插件: x
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: x; Android: 3.90; iOS: x; HarmonyOS: x
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| x | 3.90 | x | x |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: x; HarmonyOS UTS 插件: x
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | x | x |
 
 
 ### toULong()
@@ -746,11 +831,15 @@ Android UTS 插件: √; iOS UTS 插件: x; HarmonyOS UTS 插件: x
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-Web: x; Android: 3.90; iOS: x; HarmonyOS: x
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| x | 3.90 | x | x |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: √; iOS UTS 插件: x; HarmonyOS UTS 插件: x
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| √ | x | x |
 
 
 ### toInt64()
@@ -768,11 +857,16 @@ Android UTS 插件: √; iOS UTS 插件: x; HarmonyOS UTS 插件: x
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: x; iOS: 4.11; HarmonyOS: x
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | x | x | x | x |
+| VDOM UTS 插件 |  | x | 4.11 | x |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: 3.9; HarmonyOS UTS 插件: x
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | 3.9 | x |
 
 
 ### toInt32()
@@ -790,11 +884,16 @@ Android UTS 插件: x; iOS UTS 插件: 3.9; HarmonyOS UTS 插件: x
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: x; iOS: 4.11; HarmonyOS: x
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | x | x | x | x |
+| VDOM UTS 插件 |  | x | 4.11 | x |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: 3.9; HarmonyOS UTS 插件: x
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | 3.9 | x |
 
 
 ### toInt16()
@@ -812,11 +911,16 @@ Android UTS 插件: x; iOS UTS 插件: 3.9; HarmonyOS UTS 插件: x
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: x; iOS: 4.11; HarmonyOS: x
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | x | x | x | x |
+| VDOM UTS 插件 |  | x | 4.11 | x |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: 3.9; HarmonyOS UTS 插件: x
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | 3.9 | x |
 
 
 ### toInt8()
@@ -834,11 +938,16 @@ Android UTS 插件: x; iOS UTS 插件: 3.9; HarmonyOS UTS 插件: x
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: x; iOS: 4.11; HarmonyOS: x
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | x | x | x | x |
+| VDOM UTS 插件 |  | x | 4.11 | x |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: 3.9; HarmonyOS UTS 插件: x
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | 3.9 | x |
 
 
 
@@ -857,11 +966,16 @@ Android UTS 插件: x; iOS UTS 插件: 3.9; HarmonyOS UTS 插件: x
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: x; iOS: 4.11; HarmonyOS: x
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | x | x | x | x |
+| VDOM UTS 插件 |  | x | 4.11 | x |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: 3.9; HarmonyOS UTS 插件: x
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | 3.9 | x |
 
 
 ### toUInt32()
@@ -879,11 +993,16 @@ Android UTS 插件: x; iOS UTS 插件: 3.9; HarmonyOS UTS 插件: x
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: x; iOS: 4.11; HarmonyOS: x
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | x | x | x | x |
+| VDOM UTS 插件 |  | x | 4.11 | x |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: 3.9; HarmonyOS UTS 插件: x
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | 3.9 | x |
 
 
 ### toUInt16()
@@ -901,11 +1020,16 @@ Android UTS 插件: x; iOS UTS 插件: 3.9; HarmonyOS UTS 插件: x
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: x; iOS: 4.11; HarmonyOS: x
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | x | x | x | x |
+| VDOM UTS 插件 |  | x | 4.11 | x |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: 3.9; HarmonyOS UTS 插件: x
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | 3.9 | x |
 
 
 ### toUInt8()
@@ -923,11 +1047,16 @@ Android UTS 插件: x; iOS UTS 插件: 3.9; HarmonyOS UTS 插件: x
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-运行环境: uni-app x; Web: x; Android: x; iOS: x; HarmonyOS: x; 运行环境: VDOM UTS 插件; Web: ; Android: x; iOS: 4.11; HarmonyOS: x
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | x | x | x | x |
+| VDOM UTS 插件 |  | x | 4.11 | x |
 
 
 **uni-app 兼容性 <Help />**
-Android UTS 插件: x; iOS UTS 插件: 3.9; HarmonyOS UTS 插件: x
+| Android UTS 插件 | iOS UTS 插件 | HarmonyOS UTS 插件 |
+| --- | --- | --- |
+| x | 3.9 | x |
 
 
 ## Android 平台方法
