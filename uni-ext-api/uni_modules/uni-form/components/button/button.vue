@@ -1036,10 +1036,6 @@
   /* #endif */
 
   @media (prefers-color-scheme: dark) {
-    .uni-button-type-default_view {
-      background-color: var(--uni-button-fill);
-    }
-
     .uni-button-type-default_text {
       color: #d6d6d6;
     }

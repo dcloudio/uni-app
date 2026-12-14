@@ -45050,6 +45050,7 @@ function compileScript(sfc, options) {
 	const scriptSetupLang = scriptSetup && scriptSetup.lang;
 	const vapor = sfc.vapor || options.vapor;
 	const ssr = (_options$templateOpti = options.templateOptions) === null || _options$templateOpti === void 0 ? void 0 : _options$templateOpti.ssr;
+	const isDom2 = vapor && !ssr && !!options.className;
 	const setupPreambleLines = [];
 	const cssModuleBindings = [];
 	let cssModuleHelper = "_useCssModule";
@@ -45273,6 +45274,7 @@ function compileScript(sfc, options) {
 					if (isFunctionType(child)) this.skip();
 					if (child.type === "BlockStatement") scope.push(child.body);
 					else if (child.type === "SwitchCase") scope.push(child.consequent);
+					if (isDom2 && (child.type === "AwaitExpression" || child.type === "ForOfStatement" && child.await)) ctx.error("蒸汽模式下 <script setup> 中不支持顶层 await，请将异步操作放到 async 函数中。", child);
 					if (child.type === "AwaitExpression") {
 						hasAwait = true;
 						const needsSemi = scope[scope.length - 1].some((n, i) => {

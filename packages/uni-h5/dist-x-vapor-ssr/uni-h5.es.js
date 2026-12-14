@@ -10097,6 +10097,11 @@ const onResize = /* @__PURE__ */ createLifeCycleHook(
   2
   /* HookFlags.PAGE */
 );
+const onBackPress = /* @__PURE__ */ createLifeCycleHook(
+  ON_BACK_PRESS,
+  2
+  /* HookFlags.PAGE */
+);
 const _sfc_main$g = /* @__PURE__ */ defineComponent$2({
   ...{
     name: "match-media",
@@ -10240,6 +10245,27 @@ class UniVueElement extends Object {
 }
 class UniPageContainerElement extends UniVueElement {
 }
+class PageContainerManager {
+  constructor() {
+    this.stack = [];
+    this.idCounter = 0;
+  }
+  register() {
+    const id = ++this.idCounter;
+    this.stack.push(id);
+    return id;
+  }
+  unregister(id) {
+    const index2 = this.stack.indexOf(id);
+    if (index2 > -1) {
+      this.stack.splice(index2, 1);
+    }
+  }
+  isTop(id) {
+    return this.stack.length > 0 && this.stack[this.stack.length - 1] == id;
+  }
+}
+const pageContainerManager = new PageContainerManager();
 const _sfc_main$e = /* @__PURE__ */ defineComponent$2({
   ...{
     name: "page-container",
@@ -10269,6 +10295,7 @@ const _sfc_main$e = /* @__PURE__ */ defineComponent$2({
     const isAnimating = ref(false);
     const transitionTimer = ref(null);
     const isEntered = ref(false);
+    const instanceId = ref(0);
     const transitionType = ref(null);
     let transitionVersion = 0;
     let isDragging = false;
@@ -10372,6 +10399,8 @@ const _sfc_main$e = /* @__PURE__ */ defineComponent$2({
       } else if (type == "leave") {
         showPageContainer.value = false;
         isEntered.value = false;
+        pageContainerManager.unregister(instanceId.value);
+        instanceId.value = 0;
         resetDragState();
         emits2("afterleave");
       }
@@ -10417,6 +10446,9 @@ const _sfc_main$e = /* @__PURE__ */ defineComponent$2({
       transitionType.value = "enter";
       transitionVersion++;
       const version = transitionVersion;
+      if (instanceId.value == 0) {
+        instanceId.value = pageContainerManager.register();
+      }
       resetDragState();
       nextTick(() => {
         if (version != transitionVersion || transitionType.value != "enter") {
@@ -10448,9 +10480,17 @@ const _sfc_main$e = /* @__PURE__ */ defineComponent$2({
         closeContainer();
       }
     });
-    function onKeydown(event) {
-      if (showPageContainer.value && (event.key == "Escape" || event.key == "Esc")) {
+    function closeTopContainer() {
+      if (showPageContainer.value && pageContainerManager.isTop(instanceId.value)) {
         closeContainer();
+        return true;
+      }
+      return false;
+    }
+    onBackPress(() => closeTopContainer());
+    function onKeydown(event) {
+      if (event.key == "Escape" || event.key == "Esc") {
+        closeTopContainer();
       }
     }
     onMounted(() => {
@@ -10463,6 +10503,9 @@ const _sfc_main$e = /* @__PURE__ */ defineComponent$2({
       document.removeEventListener("keydown", onKeydown);
       transitionVersion++;
       clearTransitionTimer();
+      if (instanceId.value > 0) {
+        pageContainerManager.unregister(instanceId.value);
+      }
     });
     return (_ctx, _push, _parent, _attrs) => {
       _push(`<!--[$-->`);
