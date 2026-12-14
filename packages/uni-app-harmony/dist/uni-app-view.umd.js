@@ -16201,9 +16201,10 @@
       value = "";
     }
     var valueStr = value === null || value === void 0 ? "" : String(value);
-    {
+    if (maxlength == void 0 || maxlength < 0) {
       return valueStr;
     }
+    return valueStr.slice(0, maxlength);
   }
   var INPUT_MODES = ["none", "text", "decimal", "numeric", "tel", "search", "email", "url"];
   var props$n = /* @__PURE__ */ extend({}, {
@@ -16213,6 +16214,9 @@
     },
     modelValue: {
       type: [String, Number]
+    },
+    modelModifiers: {
+      type: Object
     },
     value: {
       type: [String, Number]
@@ -16362,9 +16366,15 @@
     }
     watch(() => props2.modelValue, valueChangeFn);
     watch(() => props2.value, valueChangeFn);
+    var isLazyModel = () => {
+      var _a;
+      return ((_a = props2.modelModifiers) == null ? void 0 : _a.lazy) === true;
+    };
     var triggerInputFn = throttle((event, detail) => {
       valueChangeFn.cancel();
-      emit2("update:modelValue", detail.value);
+      if (!isLazyModel()) {
+        emit2("update:modelValue", detail.value);
+      }
       emit2("update:value", detail.value);
       trigger2("input", event, detail);
     }, 100);
@@ -16376,13 +16386,24 @@
         triggerInputFn.flush();
       }
     };
+    var commitModelValue = () => {
+      if (state.composing || !isLazyModel())
+        return;
+      var field = fieldRef.value;
+      if (!field)
+        return;
+      triggerInputFn.flush();
+      var value = getValueString(field.value, props2.type, state.maxlength);
+      state.value = value;
+      emit2("update:modelValue", value);
+    };
     onBeforeMount(() => {
       valueChangeFn.cancel();
       triggerInputFn.cancel();
     });
     return {
-      trigger: trigger2,
-      triggerInput
+      triggerInput,
+      commitModelValue
     };
   }
   function useAutoFocus(props2, fieldRef) {
@@ -16438,7 +16459,11 @@
       }
     });
   }
-  function useEvent(fieldRef, state, props2, trigger2, triggerInput, beforeInput) {
+  function useEvent(fieldRef, state, props2, trigger2, _ref, beforeInput) {
+    var {
+      triggerInput,
+      commitModelValue
+    } = _ref;
     function checkSelection() {
       var field = fieldRef.value;
       if (field && state.focus && state.selectionStart > -1 && state.selectionEnd > -1 && typeof field.selectionStart === "number") {
@@ -16495,6 +16520,7 @@
           cursor: getFieldSelectionEnd(event.target)
         });
       };
+      field.addEventListener("change", commitModelValue, true);
       field.addEventListener("change", (event) => event.stopPropagation());
       field.addEventListener("focus", onFocus);
       field.addEventListener("blur", onBlur);
@@ -16532,13 +16558,11 @@
       state,
       trigger: trigger2
     } = useBase(props2, rootRef, emit2);
-    var {
-      triggerInput
-    } = useValueSync(props2, state, emit2, trigger2, fieldRef);
+    var valueSync = useValueSync(props2, state, emit2, trigger2, fieldRef);
     useAutoFocus(props2, fieldRef);
     useKeyboard(props2, fieldRef, trigger2);
     useFormField("name", state);
-    useEvent(fieldRef, state, props2, trigger2, triggerInput, beforeInput);
+    useEvent(fieldRef, state, props2, trigger2, valueSync, beforeInput);
     var fixDisabledColor = String(navigator.vendor).indexOf("Apple") === 0 && CSS.supports("image-orientation:from-image");
     return {
       fieldRef,
