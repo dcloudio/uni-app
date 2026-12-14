@@ -7,14 +7,15 @@ describe('Web Vapor 的 Vue 功能开关', () => {
   })
 
   test.each([
-    ['h5', true, true, false, false],
-    ['web', true, true, false, false],
-    ['h5', true, false, false, true],
-    ['h5', false, true, false, true],
-    ['app', true, true, false, true],
-    ['h5', true, true, true, true],
+    ['h5', true, true, false, { optionsApi: false, router: true }],
+    ['web', true, true, false, { optionsApi: false, router: true }],
+    ['h5', true, false, false, { optionsApi: true, router: false }],
+    ['h5', false, true, false, { optionsApi: true, router: false }],
+    ['app', true, true, false, { optionsApi: true, router: false }],
+    ['h5', true, true, true, { optionsApi: true, router: true }],
+    ['h5', true, false, true, { optionsApi: true, router: true }],
   ] as const)(
-    '%s x=%s vapor=%s ssr=%s 的 Options API 开关为 %s',
+    '%s x=%s vapor=%s ssr=%s 单页项目的 Options API 和路由开关',
     (platform, isX, vapor, ssr, expected) => {
       process.env = {
         ...originalEnv,
@@ -34,8 +35,11 @@ describe('Web Vapor 的 Vue 功能开关', () => {
               pages: [{ path: 'index', style: { navigationBar: {} } }],
               globalStyle: { navigationBar: {} },
             },
-          }).__VUE_OPTIONS_API__
-        ).toBe(expected)
+          })
+        ).toMatchObject({
+          __VUE_OPTIONS_API__: expected.optionsApi,
+          __UNI_FEATURE_PAGES__: expected.router,
+        })
       }
     }
   )
