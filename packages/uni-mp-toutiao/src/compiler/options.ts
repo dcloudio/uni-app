@@ -33,6 +33,7 @@ export const customElements = [
   'clue-order-form',
   'shop-follow-card',
   'match-media',
+  'page-container',
   'mask',
   'video-player',
   ...getNativeTags(process.env.UNI_INPUT_DIR, process.env.UNI_PLATFORM),
@@ -96,6 +97,16 @@ export const options: UniMiniProgramPluginOptions = {
     },
   },
   global: 'tt',
+  json: {
+    formatAppJson(appJson) {
+      const { enableComponents } = appJson
+      if (!Array.isArray(enableComponents)) {
+        appJson.enableComponents = ['page-container']
+      } else if (!enableComponents.includes('page-container')) {
+        appJson.enableComponents = [...enableComponents, 'page-container']
+      }
+    },
+  },
   app: {
     darkmode: false,
     subpackages: true,
