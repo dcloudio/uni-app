@@ -131,6 +131,26 @@ describe.each(['app-android', 'app-ios', 'app-harmony'] as const)(
       expect(compile).toHaveBeenCalledTimes(3)
     })
 
+    test.each([true, false])(
+      '字节码模式同轮插件失败不能覆盖成功标记（先失败=%s）',
+      async (failFirst) => {
+        if (platform === 'app-harmony') return
+        process.env.UNI_APP_X_DOM2 = 'true'
+        process.env.UNI_APP_X_DOM2_DYNAMIC = 'true'
+        process.env.UNI_APP_X_UVUE_SCRIPT_ENGINE = 'js'
+        process.env.UNI_APP_UTS_CHANGED = ''
+        compile.mockImplementation(async (dir: string) => {
+          const failed = (path.basename(dir) === 'first') === failFirst
+          if (failed) process.env.UNI_APP_UTS_CHANGED_FILES = '[]'
+          return { code: '', deps: [], errMsg: failed ? '编译失败' : '' }
+        })
+        await transform('first')
+        expect(process.env.UNI_APP_UTS_CHANGED).toBe(failFirst ? '' : 'true')
+        await transform('second')
+        expect(process.env.UNI_APP_UTS_CHANGED).toBe('true')
+      }
+    )
+
     test('原生插件首编和热更失败都允许构建完成，源码变更才重编', async () => {
       if (platform === 'app-harmony') return
       process.env.UNI_APP_X_DOM2 = 'true'

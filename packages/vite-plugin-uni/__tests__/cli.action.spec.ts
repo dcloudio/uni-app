@@ -131,7 +131,9 @@ describe('增量编译快照', () => {
     }
   })
 
-  async function startWatcher(platform: 'app' | 'app-harmony' = 'app') {
+  async function startWatcher(
+    platform: 'app' | 'app-harmony' | 'mp-harmony' = 'app'
+  ) {
     await runDev({ platform })
     const [, onBuildEvent] = jest.mocked(build).mock.calls[0]
     finishBuild = async () => {
@@ -153,6 +155,7 @@ describe('增量编译快照', () => {
 
   afterEach(() => {
     process.env = originalEnv
+    jest.mocked(hasUTSPluginCompileErrors).mockReturnValue(false)
     jest.restoreAllMocks()
     jest.clearAllMocks()
     fs.rmSync(root, { recursive: true, force: true })
@@ -293,6 +296,261 @@ describe('增量编译快照', () => {
     }
   )
 
+  async function startHarmony(
+    runtime: 'jsvm' | 'arkts',
+    platform: 'app-harmony' | 'mp-harmony' = 'app-harmony'
+  ) {
+    process.env.UNI_UTS_PLATFORM = 'app-harmony'
+    process.env.UNI_APP_X_HARMONY_SCRIPT_ENGINE = runtime
+    process.env.UNI_APP_X_DOM2_DYNAMIC = 'true'
+    await startWatcher(platform)
+  }
+
+  test('鸿蒙 JSVM 同轮上报 JS 和模板字节码，下一轮仅上报样式字节码', async () => {
+    process.env.UNI_APP_X_DOM2_BYTES_CHANGED_FILES = '["bytes/first.bytes"]'
+    await startHarmony('jsvm')
+    expect(process.env.UNI_APP_X_DOM2_BYTES_CHANGED_FILES).toBe('')
+    const file = 'bytes/详情 [1] (A) $&.bytes'
+    process.env.UNI_APP_CHANGED_FILES = '["app-service.js"]'
+    process.env.UNI_APP_X_DOM2_BYTES_CHANGED_FILES = JSON.stringify([file])
+    await finishBuild()
+    const style = 'bytes/GenAppSharedData.style.bytes'
+    process.env.UNI_APP_CHANGED_FILES = '[]'
+    process.env.UNI_APP_X_DOM2_BYTES_CHANGED_FILES = JSON.stringify([style])
+    await finishBuild()
+    await finishBuild()
+    expect(jest.mocked(output).mock.calls).toEqual([
+      [
+        'log',
+        'DONE  Build complete. FILES:' +
+          JSON.stringify(['app-service.js', file]),
+      ],
+      ['log', 'DONE  Build complete. FILES:' + JSON.stringify([style])],
+      ['log', M['uvue.dev.watching.end.empty']],
+    ])
+    expect(fs.existsSync(snapshotRoot)).toBe(false)
+  })
+
+  describe.each(['app-android', 'app-ios', 'app-harmony'] as const)(
+    '%s 蒸汽模式字节码增量恢复',
+    (platform) => {
+      beforeEach(async () => {
+        delete process.env.UNI_COMPILE_SNAPSHOT_DIR
+        if (platform === 'app-harmony') {
+          await startHarmony('jsvm')
+        } else {
+          process.env.UNI_UTS_PLATFORM = platform
+          process.env.UNI_APP_X_DOM2_DYNAMIC = 'true'
+          await startWatcher()
+        }
+      })
+
+      test('编译失败后按本轮 JS 或字节码变更增量同步', async () => {
+        await failBuild()
+        process.env.UNI_APP_CHANGED_FILES = '["app-service.js"]'
+        await finishBuild()
+        await failBuild()
+        const file = path.win32.join('bytes', '详情 [1] (A).bytes')
+        process.env.UNI_APP_X_DOM2_BYTES_CHANGED_FILES = JSON.stringify([file])
+        await finishBuild()
+        expect(jest.mocked(output).mock.calls).toEqual([
+          ['log', 'DONE  Build complete. FILES:["app-service.js"]'],
+          ['log', 'DONE  Build complete. FILES:' + JSON.stringify([file])],
+        ])
+      })
+
+      test('连续失败的产物在下次成功时合并去重，只通知一次', async () => {
+        writeOutput('app-service.js', '脚本')
+        writeOutput('bytes/index.bytes', '模板')
+        writeOutput('bytes/app.style.bytes', '样式')
+        process.env.UNI_APP_CHANGED_FILES = '["app-service.js"]'
+        process.env.UNI_APP_X_DOM2_BYTES_CHANGED_FILES = '["bytes/index.bytes"]'
+        await failBuild()
+        process.env.UNI_APP_CHANGED_FILES = ''
+        process.env.UNI_APP_X_DOM2_BYTES_CHANGED_FILES =
+          '["bytes/app.style.bytes"]'
+        await failBuild()
+        expect(output).not.toHaveBeenCalled()
+        process.env.UNI_APP_CHANGED_FILES = '["app-service.js"]'
+        process.env.UNI_APP_X_DOM2_BYTES_CHANGED_FILES = '[]'
+        await finishBuild()
+        await finishBuild()
+        expect(jest.mocked(output).mock.calls).toEqual([
+          [
+            'log',
+            'DONE  Build complete. FILES:["app-service.js","bytes/index.bytes","bytes/app.style.bytes"]',
+          ],
+          ['log', M['uvue.dev.watching.end.empty']],
+        ])
+      })
+
+      test('重试全部命中缓存仍上报失败轮次的字节码', async () => {
+        writeOutput('bytes/index.bytes', '模板')
+        process.env.UNI_APP_X_DOM2_BYTES_CHANGED_FILES = '["bytes/index.bytes"]'
+        await failBuild()
+        process.env.UNI_APP_X_DOM2_BYTES_CHANGED_FILES = '[]'
+        await finishBuild()
+        expect(output).toHaveBeenCalledWith(
+          'log',
+          'DONE  Build complete. FILES:["bytes/index.bytes"]'
+        )
+      })
+
+      test.each(['bytes/removed.bytes', 'bytes', 'bytes/index.bytes'])(
+        '补报路径 %s 缺失、是目录或是绝对路径时只全量一次',
+        async (file) => {
+          writeOutput('bytes/index.bytes', '模板')
+          const reported =
+            file === 'bytes/index.bytes' ? path.join(outputDir, file) : file
+          process.env.UNI_APP_X_DOM2_BYTES_CHANGED_FILES = JSON.stringify([
+            reported,
+          ])
+          await failBuild()
+          process.env.UNI_APP_X_DOM2_BYTES_CHANGED_FILES = '[]'
+          await finishBuild()
+          process.env.UNI_APP_CHANGED_FILES = '["app-service.js"]'
+          await finishBuild()
+          expect(jest.mocked(output).mock.calls).toEqual([
+            ['log', M['dev.watching.end']],
+            ['log', 'DONE  Build complete. FILES:["app-service.js"]'],
+          ])
+        }
+      )
+
+      test.each([
+        ['UNI_APP_X_DOM2_PAGES_JSON_CHANGED', 'true'],
+        ['UNI_APP_X_DOM2_CPP_CHANGED', 'true'],
+        ['UNI_APP_UTS_CHANGED', 'true'],
+        ['UNI_APP_X_DOM2_BYTES_CHANGED_FILES', '[null]'],
+        ['UNI_APP_CHANGED_FILES', 'invalid'],
+      ])('%s 同轮变更或连续失败均只全量一次', async (key, value) => {
+        for (const retry of [false, true]) {
+          process.env.UNI_APP_CHANGED_FILES = '["app-service.js"]'
+          process.env[key] = value
+          if (retry) {
+            await failBuild()
+            process.env[key] = ''
+            await failBuild()
+            process.env.UNI_APP_CHANGED_FILES = '["app-service.js"]'
+          }
+          await finishBuild()
+          await finishBuild()
+          expect(jest.mocked(output).mock.calls).toEqual([
+            ['log', M['dev.watching.end']],
+            ['log', M['uvue.dev.watching.end.empty']],
+          ])
+          jest.mocked(output).mockClear()
+        }
+      })
+    }
+  )
+
+  test.each(['app-android', 'app-ios'] as const)(
+    '%s 恢复快照合并失败轮次的字节码与当前最新脚本',
+    async (platform) => {
+      process.env.UNI_UTS_PLATFORM = platform
+      process.env.UNI_APP_X_DOM2_DYNAMIC = 'true'
+      await startWatcher()
+      const file = path.join('bytes', '详情 [1] (A).bytes')
+      writeOutput(file, '模板')
+      writeOutput('app-service.js', '失败轮次')
+      process.env.UNI_APP_CHANGED_FILES = '["app-service.js"]'
+      process.env.UNI_APP_X_DOM2_BYTES_CHANGED_FILES = JSON.stringify([file])
+      await failBuild()
+      process.env.UNI_APP_X_DOM2_BYTES_CHANGED_FILES = '[]'
+      writeOutput('app-service.js', '成功轮次')
+      await finishBuild()
+      expectSnapshot({ [file]: '模板', 'app-service.js': '成功轮次' })
+    }
+  )
+
+  test.each([true, false])(
+    'Android 字节码模式插件 DEX 变更时全量（失败重试=%s）',
+    async (retry) => {
+      process.env.UNI_APP_X_DOM2_DYNAMIC = 'true'
+      await startWatcher()
+      process.env.UNI_APP_UTS_CHANGED_FILES = '["uni_modules/demo/classes.dex"]'
+      jest.mocked(hasUTSPluginCompileErrors).mockReturnValue(true)
+      if (retry) {
+        await failBuild()
+        process.env.UNI_APP_UTS_CHANGED_FILES = ''
+      }
+      process.env.UNI_APP_CHANGED_FILES = '["app-service.js"]'
+      await finishBuild()
+      expect(jest.mocked(output).mock.calls).toEqual([
+        ['log', M['dev.watching.end']],
+      ])
+      expect(fs.existsSync(snapshotRoot)).toBe(false)
+    }
+  )
+
+  test('鸿蒙 ArkTS 失败轮次的字节码变更要求全量', async () => {
+    await startHarmony('arkts')
+    process.env.UNI_APP_X_DOM2_BYTES_CHANGED_FILES = '["bytes/index.bytes"]'
+    await failBuild()
+    process.env.UNI_APP_X_DOM2_BYTES_CHANGED_FILES = '[]'
+    process.env.UNI_APP_CHANGED_FILES = '["app-service.js"]'
+    await finishBuild()
+    expect(output).toHaveBeenCalledWith('log', M['dev.watching.end'])
+  })
+
+  test.each([
+    ['arkts', 'app-harmony', undefined],
+    ['jsvm', 'mp-harmony', undefined],
+    ['jsvm', 'app-harmony', 'ext-api'],
+    ['jsvm', 'app-harmony', 'uni_modules'],
+  ] as const)(
+    '%s %s 目标 %s 字节码变化仍全量，后续 JS 可增量',
+    async (runtime, platform, target) => {
+      if (target) process.env.UNI_COMPILE_TARGET = target
+      await startHarmony(runtime, platform)
+      process.env.UNI_APP_CHANGED_FILES = '["index.js"]'
+      process.env.UNI_APP_X_DOM2_BYTES_CHANGED_FILES = '["bytes/index.bytes"]'
+      await finishBuild()
+      process.env.UNI_APP_CHANGED_FILES = '["other$&.js"]'
+      await finishBuild()
+      expect(jest.mocked(output).mock.calls).toEqual([
+        ['log', M['dev.watching.end']],
+        ['log', 'DONE  Build complete. FILES:["other$&.js"]'],
+      ])
+    }
+  )
+
+  test.each(['jsvm', 'arkts'] as const)(
+    '鸿蒙 %s 仅 C++ 与 JS 同轮变化时全量，下一轮 JS 恢复增量',
+    async (runtime) => {
+      await startHarmony(runtime)
+      process.env.UNI_APP_X_DOM2_CPP_CHANGED = 'true'
+      process.env.UNI_APP_CHANGED_FILES = '["index.js"]'
+      await finishBuild()
+      process.env.UNI_APP_CHANGED_FILES = '["next.js"]'
+      await finishBuild()
+      expect(jest.mocked(output).mock.calls).toEqual([
+        ['log', M['dev.watching.end']],
+        ['log', 'DONE  Build complete. FILES:["next.js"]'],
+      ])
+    }
+  )
+
+  test.each([
+    ['UNI_APP_X_DOM2_CPP_CHANGED', 'true'],
+    ['UNI_APP_UTS_CHANGED', 'true'],
+    ['UNI_APP_X_DOM2_PAGES_JSON_CHANGED', 'true'],
+    ['UNI_APP_X_DOM2_BYTES_CHANGED_FILES', '[null]'],
+    ['UNI_APP_CHANGED_FILES', 'invalid'],
+  ])('鸿蒙 JSVM 遇到 %s 需要全量时不发送部分文件', async (key, value) => {
+    await startHarmony('jsvm')
+    process.env.UNI_APP_CHANGED_FILES = '["app-service.js"]'
+    process.env.UNI_APP_X_DOM2_BYTES_CHANGED_FILES = '["bytes/index.bytes"]'
+    process.env[key] = value
+    await finishBuild()
+    await finishBuild()
+    expect(jest.mocked(output).mock.calls).toEqual([
+      ['log', M['dev.watching.end']],
+      ['log', M['uvue.dev.watching.end.empty']],
+    ])
+  })
+
   test('首轮全量同步消耗当轮的 bytes 变更', async () => {
     process.env.UNI_APP_X_DOM2_DYNAMIC = 'true'
     process.env.UNI_APP_X_DOM2_BYTES_CHANGED_FILES =
@@ -340,7 +598,7 @@ describe('增量编译快照', () => {
   )
 
   test.each([true, false])(
-    '编译失败后的首轮成功通知（快照=%s）',
+    'Android 机器码模式编译失败后仍全量一次（快照=%s）',
     async (snapshotEnabled) => {
       if (!snapshotEnabled) {
         delete process.env.UNI_COMPILE_SNAPSHOT_DIR
@@ -430,30 +688,51 @@ describe('增量编译快照', () => {
     }
   )
 
-  test('iOS 原生 UTS 编译失败时保留空 FILES 通知', async () => {
+  test('iOS 同轮有成功和失败的插件时，空清单不能掩盖成功的原生变更', async () => {
     process.env.UNI_UTS_PLATFORM = 'app-ios'
+    process.env.UNI_APP_X_DOM2_DYNAMIC = 'true'
     await startWatcher()
+    jest.mocked(hasUTSPluginCompileErrors).mockReturnValue(true)
     process.env.UNI_APP_UTS_CHANGED = 'true'
     process.env.UNI_APP_UTS_CHANGED_FILES = '[]'
-
+    process.env.UNI_APP_CHANGED_FILES = '["app-service.js"]'
     await finishBuild()
-
     expect(jest.mocked(output).mock.calls).toEqual([
-      ['log', 'DONE  Build complete. FILES:[]'],
+      ['log', M['dev.watching.end']],
     ])
-    expect(fs.existsSync(snapshotRoot)).toBe(false)
   })
 
-  test('iOS UTS 失败时仍快照同轮的 JS 产物', async () => {
-    process.env.UNI_UTS_PLATFORM = 'app-ios'
-    await startWatcher()
-    writeOutput('pages/index.js', 'JS 产物')
-    process.env.UNI_APP_CHANGED_FILES = '["pages/index.js"]'
-    process.env.UNI_APP_UTS_CHANGED_FILES = '[]'
-    await finishBuild()
+  test.each([
+    ['app-ios', false],
+    ['app-ios', true],
+    ['app-android', true],
+  ] as const)(
+    '%s 原生 UTS 编译失败时保留空 FILES 通知（字节码=%s）',
+    async (platform, dynamic) => {
+      process.env.UNI_UTS_PLATFORM = platform
+      if (dynamic) process.env.UNI_APP_X_DOM2_DYNAMIC = 'true'
+      else delete process.env.UNI_APP_X_DOM2_DYNAMIC
+      await startWatcher()
+      jest.mocked(hasUTSPluginCompileErrors).mockReturnValue(true)
+      if (!dynamic) process.env.UNI_APP_UTS_CHANGED = 'true'
+      process.env.UNI_APP_UTS_CHANGED_FILES = '[]'
 
-    expectSnapshot({ 'pages/index.js': 'JS 产物' })
-  })
+      await finishBuild()
+
+      expect(jest.mocked(output).mock.calls).toEqual([
+        ['log', 'DONE  Build complete. FILES:[]'],
+      ])
+      expect(fs.existsSync(snapshotRoot)).toBe(false)
+      jest.mocked(output).mockClear()
+      writeOutput('pages/index.js', 'JS 产物')
+      process.env.UNI_APP_CHANGED_FILES = '["pages/index.js"]'
+      if (!dynamic) process.env.UNI_APP_UTS_CHANGED = 'true'
+      process.env.UNI_APP_UTS_CHANGED_FILES = '[]'
+      await finishBuild()
+
+      expectSnapshot({ 'pages/index.js': 'JS 产物' })
+    }
+  )
 
   test.each([false, true])(
     '目录外的 DEX 回退到 FILES（绝对路径=%s）',
@@ -561,9 +840,14 @@ describe('增量编译快照', () => {
   test.each([
     ['uni-app', 'app', 'app-ios', false, false],
     ['uni-app x 非蒸汽模式', 'app', 'app-ios', true, false],
+    ['鸿蒙非蒸汽模式', 'app-harmony', 'app-harmony', true, false],
     ['uni-app x 鸿蒙蒸汽模式', 'app-harmony', 'app-harmony', true, true],
   ] as const)('%s 继续使用 FILES 通知', async (_, cli, uts, appX, vapor) => {
     process.env.UNI_APP_X = appX ? 'true' : 'false'
+    if (cli === 'app-harmony') {
+      process.env.UNI_APP_X_HARMONY_SCRIPT_ENGINE = 'jsvm'
+      delete process.env.UNI_APP_X_DOM2_DYNAMIC
+    }
     if (!vapor) {
       delete process.env.UNI_APP_X_DOM2
     }
