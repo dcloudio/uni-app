@@ -694,8 +694,13 @@ function getComponentExternalClasses(
   let scriptContent: string
   if (source) {
     const { descriptor } = sfcParse(code, { filename: source })
-    scriptContent =
-      descriptor.scriptSetup?.content || descriptor.script?.content || ''
+    const script = descriptor.scriptSetup || descriptor.script
+    scriptContent = script?.content || ''
+    // 父页面可能没有 script，按子组件自身的语言解析，未声明时兼容 TS。
+    const lang = script?.lang
+    if (!lang || lang === 'ts' || lang === 'uts') {
+      babelParserPlugins = [...new Set(babelParserPlugins).add('typescript')]
+    }
   } else {
     scriptContent = code
   }
