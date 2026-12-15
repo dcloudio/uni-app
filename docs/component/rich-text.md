@@ -15,6 +15,8 @@
 
 uni-app x 蒸汽模式的rich-text native，应该是业内最佳的富文本呈现的解决方案。可以瞬间加载5万字长文、多图混排，流畅的快速滚动，不白屏、不掉帧。[详见评测](../app-vapor.md#rich-text)。
 
+注意 rich-text 是一种大型富文本组件。并不适合当 text 组件使用，界面上不应该出现过多 rich-text 组件。text 组件也支持嵌套，为不同 text 设置不同字体样式，能用 text 组件解决的，不应该使用 rich-text。
+
 
 ### 兼容性 <Help />
 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/rich-text.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=rich-text&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
@@ -405,13 +407,13 @@ rich-text组件的style或class中，支持如下几个css属性，用于设置�
 - font-size
 - font-family
 - line-height
-- color App平台需HBuilderX5.21+
+- color App平台需HBuilder 5.21+
 
 ## 调整历史@change
 
-在4.7版以前，Android是kotlin实现的rich-text，但与web规范拉齐度较低；iOS使用的是web-view；鸿蒙使用的是系统的rich-text，但该rich-text也是基于web-view实现且有细节问题。
+在uni-app x 4.7版以前，Android是kotlin实现的rich-text，但与web规范拉齐度较低；iOS使用的是web-view；鸿蒙使用的是系统的rich-text，但该rich-text也是基于web-view实现且有细节问题。
 
-从uni-app x4.7+，3个App平台统一使用web-view实现。鸿蒙平台直接替换了之前的实现，而Android平台则新增了mode属性配置，默认是web-view实现，但也可以通过mode=native继续使用之前的原生kotlin方式。
+从uni-app x 4.7+，3个App平台统一使用web-view实现。鸿蒙平台直接替换了之前的实现，而Android平台则新增了mode属性配置，默认是web-view实现，但也可以通过mode=native继续使用之前的原生kotlin方式。
 
 App平台从蒸汽模式开始，新增了c语言实现的 rich-text。3个App平台均支持 mode 属性配置，默认是 `web-view` 实现，可以通过设置 `mode=native` 使用原生方式。Android蒸汽模式的rich-text mode native，也从kotlin实现统一改为更快的c语言实现。
 
