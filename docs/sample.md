@@ -54,6 +54,8 @@ uni-app x 的组件和API，大多是uvue、uts开发的。和开发者做的uts
 - pushplus：[Android](https://sj.qq.com/appdetail/com.perk.pushplus.app)、[iOS](https://apps.apple.com/cn/app/pushplus/id6755597125)、[鸿蒙](https://appgallery.huawei.com/app/detail?id=com.perk.pushplus.app.hw)
 - 槟购跨境：[Android](https://appgallery.huawei.com/app/C102415561)、[iOS](https://apps.apple.com/cn/app/%E6%A7%9F%E8%B4%AD%E8%B7%A8%E5%A2%83/id1463306856?uo=4)
 - 原木计算器：[Android](https://appgallery.huawei.com/app/C103823161)、[iOS](https://apps.apple.com/cn/app/%E5%8E%9F%E6%9C%A8%E8%AE%A1%E7%AE%97%E5%99%A8/id1552185367?uo=4)
+- 赢商网：[Android](https://appgallery.huawei.com/app/C104250739)、[iOS](https://apps.apple.com/cn/app/%E8%B5%A2%E5%95%86%E7%BD%91-%E9%9B%B6%E5%94%AE%E5%95%86%E4%B8%9A%E4%B8%80%E7%AB%99%E5%BC%8F%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0/id1562611835?uo=4)
+- 终吉律师工作台：[Andoird](https://appgallery.huawei.com/app/C108211623)、[iOS](https://apps.apple.com/cn/app/%E7%BB%88%E5%90%89%E5%BE%8B%E5%B8%88%E5%B7%A5%E4%BD%9C%E5%8F%B0/id6449351200?uo=4)
 ### 其他
 - 黔警通：[Android](https://sj.qq.com/appdetail/com.qxnga.qjt)、[鸿蒙](https://appgallery.huawei.com/app/detail?id=hmos.com.qxnga.qjt)
 - 发票匣：[Android](https://sj.qq.com/appdetail/com.juxiang.fapiaoxia)、[iOS](https://apps.apple.com/cn/app/%E5%8F%91%E7%A5%A8%E5%8C%A3/id6593679748)、[鸿蒙](https://appgallery.huawei.com/app/detail?id=com.juxiang.hfapiaoxia&amp;channelId=SHARE&amp;source=appshare)
@@ -260,7 +262,21 @@ uni-app x 的组件和API，大多是uvue、uts开发的。和开发者做的uts
 - AI门店Claw：[iOS](https://apps.apple.com/cn/app/ai%E9%97%A8%E5%BA%97claw/id6798097409?uo=4)
 - 赢商网：[Android](https://appgallery.huawei.com/app/C104250739)、[iOS](https://apps.apple.com/cn/app/%E8%B5%A2%E5%95%86%E7%BD%91-%E9%9B%B6%E5%94%AE%E5%95%86%E4%B8%9A%E4%B8%80%E7%AB%99%E5%BC%8F%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0/id1562611835?uo=4)
 - UCPOS CLOUD：[iOS](https://apps.apple.com/cn/app/ucpos-cloud/id6786121495?uo=4)
-
+- 超级档案：[Android](https://sj.qq.com/appdetail/com.guodun.superarchives)、[iOS](https://apps.apple.com/cn/app/%E8%B6%85%E7%BA%A7%E6%A1%A3%E6%A1%88/id1549484146?uo=4)
+- 智考典题库：[Android](https://sj.qq.com/appdetail/com.zhikaodian.tk)
+- 收起来：[Android](https://sj.qq.com/appdetail/cn.shouqilai)、[iOS](https://apps.apple.com/cn/app/%E6%94%B6%E8%B5%B7%E6%9D%A5-%E6%89%AB%E7%A0%81%E5%BD%95%E5%85%A5%E4%BF%9D%E8%B4%A8%E6%9C%9F%E6%8F%90%E9%86%92%E5%BA%93%E5%AD%98%E6%B8%85%E5%8D%95%E7%AE%A1%E7%90%86/id1669206548?uo=4)、[鸿蒙](https://appgallery.huawei.com/app/detail?id=io.dcloud.uniappx)
+- 传话助手：[Android](https://sj.qq.com/appdetail/top.opnb.nmdx)、[iOS](https://apps.apple.com/cn/app/%E4%BC%A0%E8%AF%9D%E5%8A%A9%E6%89%8B-%E4%BB%A3%E5%8F%91%E4%BC%A0%E8%AF%9D-%E6%97%A0%E6%83%A7%E6%8B%89%E9%BB%91/id6450052911?uo=4)
+- 友福利：[Android](https://sj.qq.com/appdetail/com.android.yfl)、[iOS](https://apps.apple.com/cn/app/%E5%8F%8B%E7%A6%8F%E5%88%A9/id6737090117?uo=4)
+- 毛搭子：[Android](https://appgallery.huawei.com/app/C118924383)、[iOS](https://apps.apple.com/cn/app/%E6%AF%9B%E6%90%AD%E5%AD%90-%E5%AE%A0%E7%89%A9%E7%A4%BE%E4%BA%A4%E9%81%9B%E7%8B%97%E6%9C%89%E6%90%AD%E5%AD%90/id6806257443?uo=4)、[鸿蒙](https://appgallery.huawei.com/app/detail?id=cn.furmate.hmos)
+- 修仙助手：[Android](https://appgallery.huawei.com/app/C119483729)
+- 拍闪闪：[Android](https://appgallery.huawei.com/app/C117264091)、[iOS](https://apps.apple.com/cn/app/%E6%8B%8D%E9%97%AA%E9%97%AA-%E6%91%84%E5%BD%B1%E5%B8%88-%E6%A8%A1%E7%89%B9-%E5%8C%96%E5%A6%86-%E4%BF%AE%E5%9B%BE-%E5%89%AA%E8%BE%91-%E4%B8%80%E7%AB%99%E5%BC%8F%E5%B9%B3%E5%8F%B0/id6761602208?uo=4)
+- 就好办公：[Android](https://sj.qq.com/appdetail/com.ltykg.oa)、[iOS](https://apps.apple.com/cn/app/%E5%B0%B1%E5%A5%BD%E5%8A%9E%E5%85%AC/id6751612423?uo=4)
+- 爱勤管：[Android](https://sj.qq.com/appdetail/com.aoveeeiot.app)
+- 金考题：[Android](https://sj.qq.com/appdetail/com.jinkaoti.app)
+- 衡管家：[Android](https://appgallery.huawei.com/app/C109955953)、[iOS](https://apps.apple.com/cn/app/%E8%A1%A1%E7%AE%A1%E5%AE%B6/id1210548205?uo=4)
+- 车熊熊：[iOS](https://apps.apple.com/cn/app/%E8%BD%A6%E7%86%8A%E7%86%8A/id6824820880?uo=4)
+- 数字恒坤：[Android](https://app.mi.com/details?id=digital.hk.oa.system)、[iOS](https://apps.apple.com/cn/app/%E6%95%B0%E5%AD%97%E6%81%92%E5%9D%A4/id6839932299?uo=4)
+- 腾云商旅AI：[iOS](https://apps.apple.com/cn/app/%E8%85%BE%E4%BA%91%E5%95%86%E6%97%85ai/id6759696594?uo=4)
 
 
 由于 uni-app x 没有运行时数据采集，所以DCloud并不知道哪些开发者在真实使用uni-app x。\
