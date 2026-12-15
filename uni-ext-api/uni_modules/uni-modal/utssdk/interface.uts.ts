@@ -14,7 +14,6 @@ export interface ShowModalSuccess {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -73,7 +72,6 @@ export interface ShowModalSuccess {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -132,7 +130,6 @@ export interface ShowModalSuccess {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -191,7 +188,6 @@ export interface ShowModalSuccess {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -244,7 +240,7 @@ export interface ShowModalFail extends IUniError {
 	 * @uniPlatform {
 	 *   "app": {
 	 *     "android": { "uniVer": "x", "uniUtsPlugin": "x", "unixVer": "4.61", "unixVaporVer": "5.21" },
-	 *     "ios": { "uniVer": "x", "uniUtsPlugin": "x", "unixVer": "4.61", "unixUtsPlugin": "4.61", "unixVaporVer": "5.11" },
+	 *     "ios": { "uniVer": "x", "uniUtsPlugin": "x", "unixVer": "4.61", "unixVaporVer": "5.11" },
 	 *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   },
 	 *   "mp": {
@@ -303,7 +299,6 @@ export type ShowModalOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -362,7 +357,6 @@ export type ShowModalOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -423,7 +417,6 @@ export type ShowModalOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -482,7 +475,6 @@ export type ShowModalOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -541,7 +533,6 @@ export type ShowModalOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -600,7 +591,6 @@ export type ShowModalOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -659,7 +649,6 @@ export type ShowModalOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -718,7 +707,6 @@ export type ShowModalOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -778,7 +766,6 @@ export type ShowModalOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -837,7 +824,6 @@ export type ShowModalOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -896,7 +882,6 @@ export type ShowModalOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -955,7 +940,6 @@ export type ShowModalOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -1010,7 +994,7 @@ export interface HideModalSuccess {
 	 * @uniPlatform {
 	 *   "app": {
 	 *     "android": { "uniVer": "x", "uniUtsPlugin": "x", "unixVer": "4.61", "unixVaporVer": "5.21" },
-	 *     "ios": { "uniVer": "x", "uniUtsPlugin": "x", "unixVer": "4.61", "unixUtsPlugin": "4.61", "unixVaporVer": "5.11" },
+	 *     "ios": { "uniVer": "x", "uniUtsPlugin": "x", "unixVer": "4.61", "unixVaporVer": "5.11" },
 	 *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   },
 	 *   "mp": {
@@ -1030,7 +1014,7 @@ export interface HideModalFail extends IUniError {
 	 * @uniPlatform {
 	 *   "app": {
 	 *     "android": { "uniVer": "x", "uniUtsPlugin": "x", "unixVer": "4.61", "unixVaporVer": "5.21" },
-	 *     "ios": { "uniVer": "x", "uniUtsPlugin": "x", "unixVer": "4.61", "unixUtsPlugin": "4.61", "unixVaporVer": "5.11" },
+	 *     "ios": { "uniVer": "x", "uniUtsPlugin": "x", "unixVer": "4.61", "unixVaporVer": "5.11" },
 	 *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   },
 	 *   "mp": {
@@ -1082,7 +1066,6 @@ export type HideModalOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -1148,7 +1131,6 @@ export type HideModalOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -1214,7 +1196,6 @@ export type HideModalOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -1280,7 +1261,6 @@ export type HideModalOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -1367,7 +1347,6 @@ export interface Uni {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -1436,7 +1415,6 @@ export interface Uni {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
