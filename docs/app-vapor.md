@@ -321,7 +321,9 @@ uni-app x 蒸汽模式 提供了应该是业内最好的rich-text组件。
 
 - uni-app x 的App平台到底是自渲染还是原生渲染？
 
-答案是原生渲染。uni-app x 选择原生渲染是为了更好的和原生生态无缝融合、以及降低内存占用（无需2套渲染管线）。自渲染在冷启动和原生混合渲染时劣势明显，参考[《一文讲透原生渲染和自渲染》](./select/native-render-and-self-render.md)
+如果套用传统观点，可以理解为原生渲染。但准确的答案是在原生渲染管线上开发自己的排版和组件系统。\
+uni-app x 选择原生渲染管线是为了更好的和原生生态无缝融合、以及降低内存占用（无需2套渲染管线）。\
+自渲染在冷启动和原生混合渲染时劣势明显，参考[《一文讲透原生渲染和自渲染》](./select/native-render-and-self-render.md)
 
 - 为什么都是原生渲染，uni-app x的蒸汽模式比原生渲染更快？
 
@@ -356,7 +358,7 @@ uni-app x 做的，是在原生渲染管线上新增了一套原生UI框架，�
 - 蒸汽模式快是因为拍平吗？对于不能拍平的场景，uni-app x 会比原生慢吗？
 
 uni-app x 蒸汽模式，在不拍平时一样是原生的数倍，注意仔细看前述测试数据表格中的“非拍平”数据。并且注意视频对比中，Android平台开启了显示布局边界后，每个格子外面都有框，这是未拍平的铁证。\
-uni-app x 组件众多，支持拍平的仅view、text、image，其他组件如rich-text、canvas性能高更和拍平无关。
+uni-app x 组件众多，支持拍平的仅view、text、image，其他组件如list、rich-text、canvas性能高和拍平无关。
 
 - 基于原生渲染，是否涉及跨平台的不一致问题？
 
@@ -388,7 +390,7 @@ uni-app x 蒸汽模式只是使用了原生渲染管线，但几乎没有使用�
 比如4050个view套text示例中假使把宽高定死，不走测量和排版，在一个自定义view上自绘，肯定比用原生view和text更快。但这反而是原生为测试例更好看而搞的定向优化了\
 4050这个例子，对比的是 uni-app x 提供的UI组件系统，和OS原生提供的UI组件系统。它不是定宽高的，大小是由文字撑开的，要完整的测试排版、测量和绘制的性能。\
 uni-app x 自然也可以跳过排版和测量自绘。但注意 uni-app x 中拍平，并不是跳过排版、测量的自绘，它仍然要走排版、测量和绘制。\
-跳过排版测量的自绘，不具备通用性，没有比较的意义。
+跳过排版测量的自绘，不具备业务通用性，实际业务中无法外推，没有比较的意义。
 
 - uni-app x 的css是web的子集，是否够用？以及后续功能增加是否会导致性能一路下降到没有原生快？即 uni-app x 的快是否是因为没有原生的功能多？
 
@@ -431,7 +433,6 @@ js和c，这对组合，在Android和鸿蒙上都具备动态更新的能力，�
 过去老的uni-app，以及react native、flutter，在js和原生通信时搭建通用通信桥，都使用了序列化方案。\
 react native已经改用了turboModules架构，通过codegen方式避免序列化。\
 uni-app x 蒸汽在Android平台也是codegen的（HBuilderX 5.25+），没有序列化，而且也不需要像react native的turboModules那样要求开发者编译c++代码。\
-目前仅flutter的原生插件仍然在序列化，原生通信性能较低。
 
 另外 uni-app x 中 arraybuffer 是跨语言共享内存的，此数据类型的传递无需跨语言通信。\
 比如高频调用蓝牙数据，从原生传递到js，使用的是共享内存的arraybuffer，原生通过系统蓝牙API获取到arraybuffer，js层可直接读取arraybuffer，不存在跨语言通信折损。\
@@ -439,6 +440,23 @@ uni-app x 蒸汽在Android平台也是codegen的（HBuilderX 5.25+），没有�
 
 所以虽然uni-app x 蒸汽模式改用了js引擎，但开发者无需像过去那样忧虑跨语言通信问题。
 
+- 实验数据，是否可以外推为真实业务的表现？
+
+有些怀疑观点，觉得实验数据未必能外推到真实业务中。其实是能外推的，这取决于实验是否合理。
+
+如果是定向优化做几个实验，那么外推到真实业务中就会出问题。
+
+如果是为了测试view、text、list的性能，并且实验证明了确实性能好，那真实业务中也一样好。
+
+在真实业务中，性能卡点其实就是view、text、list这3个关键组件，再加一个rich-text。
+
+uni-app x 保证了关键组件的性能更好，排版系统更快，同时也保证了其他原生组件使用时性能不会变慢，比如video，其实就是系统video组件。
+
+这样就在渲染引擎层面上保证了实际业务整体渲染性能肯定超过使用原生组件。
+
+在实际案例中，基于 uni-app x 的 uni-ai，在AI流式渲染markdown时，帧率也大幅超过ChatGPT、Gemini、豆包、deepseek等原生开发的客户端。详见 [uni-ai x 和ChatGPT、Gemini、豆包、DeepSeek的横评测试报告](https://doc.dcloud.net.cn/uniCloud/uni-ai-x-report.html)
+
+另外提醒开发者，uni-app x 不要自行封装 view、text 的替代组件，这2个太高频了。
 
 本章节主要是围绕性能的FAQ。整个 uni-app x 的FAQ，另见[概述](./readme.md#FAQ)
 

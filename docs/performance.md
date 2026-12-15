@@ -4,7 +4,7 @@ uni-app x ，尤其是蒸汽模式，拥有快过原生的渲染引擎。[评测
 
 但使用不当，也会卡顿。
 
-## 控制好dom的数量和嵌套层数
+## 控制好dom的数量和嵌套层数，善用拍平
 
 dom数量越多，渲染越慢。
 
@@ -20,27 +20,46 @@ Android上为了避免view数量过多，提供了原始的draw api，把线条�
 
 - 在 vdom 模式下，也提供了Drawable方法，允许开发者调用绘制API。
 
-hello uni-app x 示例中，有一个日历的模板页面，vdom模式下就是通过draw api来绘制的，性能很高。[源码详见](https://gitcode.com/dcloud/hello-uni-app-x/blob/master/pages/template/calendar/calendar.uvue)
+hello uni-app x 示例中，有一个日历的模板页面，vdom模式下就是通过draw api来绘制的，避免了大量view创建。[源码详见](https://gitcode.com/dcloud/hello-uni-app-x/blob/master/pages/template/calendar/calendar.uvue)
 
 - 在蒸汽模式下，支持了view、text、image的拍平。
 
-Draw API使用复杂，且无法跨端到web和小程序。
+VDOM 的 Draw API使用复杂，且无法跨端到web和小程序。
 
 uni-app x 蒸汽模式提供了拍平（flatten），允许开发者编写跨平台的view、text、image代码，只需给这些组件加上flatten属性。
 
 被拍平的view、text、image，将被绘制在父上，在审查元素边界时看不到边界。其性能远超原生的view、text、image。实现了跨平台和性能兼得。
 
-hello uni-app x 示例中，有一个蒸汽模式下的日历的模板页面，渲染非常快。[源码详见](https://gitcode.com/dcloud/hello-uni-app-x/blob/master/pages/template/calendar-vapor/calendar-vapor.uvue)
+hello uni-app x 示例中，有一个蒸汽模式下的日历的模板页面，元素都拍平了，渲染非常快。[源码详见](https://gitcode.com/dcloud/hello-uni-app-x/blob/master/pages/template/calendar-vapor/calendar-vapor.uvue)
 
 尤其是组件作者，更需要关注dom数量的问题。
 
-uni-app x 的 vdom 模式在Android上还提供了工具帮助开发者监控页面的dom数量。
+**一个AI提升性能的技巧**，告诉AI：所有符合拍平条件的 view、text、image 组件都拍平，拍平条件[详见](./component/common.md#flatten)。这样应用发布后整体性能都会提升。
 
-HBuilderX真机运行到Android时，每个页面进入时会都打印页面初始化的数据：dom数量、排版次数、渲染耗时等。
+## 不要自行封装 view、text 的替代组件
 
-![](./static/hxconsolepageperformance.png)
+这2个组件太高频了。封装替代组件将失去 uni-app x 的关键性能优化。
 
-当然耗时数据不能以真机运行为准，调试基座因为热更新和sourcemap追踪等很多调试功能，导致性能比真实打包差很多。正式打包后性能更优。
+除非仅在很窄的范围内使用。否则页面中创建大量封装后的vue组件，会拖慢性能。
+
+## 动态样式修改用 Element API 跳过 vue diff @skipvuediff
+
+组件上的样式，如果绑定了Vue变量，甚至使用计算属性，那么修改样式的时候，需要先经历Vue的diff算法，然后才能修改样式。
+
+对于高频操作样式，尤其是动画相关的，推荐直接用Element API。不管是通过 ID 还是 ref 拿到了一个元素的 UNIElement 后，使用 .style.setProperty() 来修改元素的样式。
+
+比如 hello uni-app x 中的 [左右滑动分页标签栏](https://gitcode.com/dcloud/hello-uni-app-x/blob/alpha/pages/template/swipe-tabs-underline/swipe-tabs-underline.uvue)，在 touchmove 中不停修改元素样式，此时都推荐使用 Element API。
+
+## 优化排版效率
+
+dom数量优化前文已经讲了，那么如何优化排版效率？
+
+1. 首先还是dom元素数量和层级，直接影响排版
+2. 给dom元素指定明确的宽高，而不是很多自适应计算，可以提高排版效率。比如父节点未指定宽高，需要等所有子节点计算好宽高后把父节点撑开，这样就会比较低效。
+3. 指定主轴方向的尺寸可以减少递归的深度
+4. 文字测量属于耗时操作，给text组件指定宽高可以提升排版效率
+5. 指定图片的尺寸信息可以减少排版次数
+6. css单位尺寸性能比较，px > rpx > 百分比，使用百分比时父节点有明确宽高或者不依赖子节点确定宽高可以提升排版效率
 
 ## Android蒸汽模式选择so库不压缩
 
@@ -54,7 +73,7 @@ Android蒸汽模式的manifest的Android配置中有一个选项“压缩so库�
 
 动画，有2种，预定义不可编程动画、可编程动画。
 
-预定义不可编程动画，包括css transition动画、以及 [animation-view组件](https://ext.dcloud.net.cn/plugin?id=10674)，这个组件本质是lottie动画。
+预定义不可编程动画，包括css动画、以及 [animation-view组件](https://ext.dcloud.net.cn/plugin?id=10674)，这个组件本质是lottie动画。
 
 可编程动画，包括 [UniElement.animate](./api/dom/unielement.md)帧动画方法，或者监听手势、滚动、帧回调[requestAnimationFrame](./api/animation-frame.md)，在回调中操作元素的transform。
 
@@ -91,6 +110,15 @@ uni-app x 中，没有通信阻塞，可以直接监听touch和滚动事件。�
 页面dom元素过多的话，也会影响进入动画，所以尽量节省dom数量。
 
 复杂计算逻辑，可以使用[worker](./api/create-worker.md)
+
+## 控制vue的更新范围
+
+vue的data更新时，会自动触发页面渲染更新。
+
+更新是差量的，但计算差量也是耗费时间的。所以应减少对大data的修改。如果大data里有可能动态更新的小data，不如单独再存放一个小data数据。
+
+另外更新ui时，如果vue框架能找到最小化组件，则会只更新该组件的渲染。所以尽量避免更新data引发大量ui重绘。\
+比如长列表里有可点击的收藏按钮，点击后会动态更新收藏状态的数据，此时建议把收藏做一个单独的组件，这样某个item的收藏状态的更新，就不会触发整个列表的重绘。
 
 ## 长列表
 
@@ -154,28 +182,3 @@ uni-recycle-view组件内部通过计算决定哪些数据需要在界面展示�
 所以在列表中，尽量不使用层层封装的组件，直接使用内置组件更高效。
 
 在蒸汽模式中，由于去掉了组件的vnode，即vue的虚拟dom，所以使用组件的压力小多了。但和高度优化的引擎内置view、text、image相比，开发者自己封装的组件肯定性能有折损。
-
-## 优化排版效率
-
-HBuilderX真机运行到Android vdom时，每个页面进入时会都打印页面初始化的数据：dom数量、排版次数、渲染耗时等。
-
-![](./static/hxconsolepageperformance.png)
-
-但这个数值是调试模式的数值，发布打包后比这个数字更快。所以这个数字是用于开发期间的参考，而不能用于release包的性能评估。
-
-dom数量优化前文已经讲了，那么如何优化排版效率？
-
-1. 首先还是dom元素数量和层级，直接影响排版
-2. 给dom元素指定明确的宽高，而不是很多自适应计算，可以提高排版效率。比如父节点未指定宽高，需要等所有子节点计算好宽高后把父节点撑开，这样就会比较低效。
-3. 指定主轴方向的尺寸可以减少递归的深度
-4. 文字测量属于耗时操作，给text组件指定宽高可以提升排版效率
-5. 指定图片的尺寸信息可以减少排版次数
-6. css单位尺寸性能比较，px > rpx > 百分比，使用百分比时父节点有明确宽高或者不依赖子节点确定宽高可以提升排版效率
-
-## 控制vue的更新范围
-vue的data更新时，会自动触发页面渲染更新。
-
-更新是差量的，但计算差量也是耗费时间的。所以应减少对大data的修改。如果大data里有可能动态更新的小data，不如单独再存放一个小data数据。
-
-另外更新ui时，如果vue框架能找到最小化组件，则会只更新该组件的渲染。所以尽量避免更新data引发大量ui重绘。\
-比如长列表里有可点击的收藏按钮，点击后会动态更新收藏状态的数据，此时建议把收藏做一个单独的组件，这样某个item的收藏状态的更新，就不会触发整个列表的重绘。

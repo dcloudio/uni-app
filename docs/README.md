@@ -9,7 +9,7 @@ uni-app x 的特点：
 2. AI熟悉：语法使用vue、js/ts、css，组件和API命名沿袭自老uni-app及小程序规范，AI对这些规范非常熟悉。配套 [uni-agent](https://doc.dcloud.net.cn/uni-app-x/ai/)，专为uni产品优化的AI Coding Agent
 3. 性能高：uni-app x 蒸汽模式的渲染性能超过原生及其他跨平台框架数倍 [见下](#pk)
 4. 内置组件和API丰富：数百个跨平台的内置组件和API，无需插件满足大多数应用开发场景
-5. 生态丰富：兼容npm库，独立插件市场有3千款插件
+5. 生态丰富：兼容npm库；兼容适配node的c库；独立插件市场有3千款插件
 
 可以体验打包后的[hello uni-app x](https://hellouniappx.dcloud.net.cn)，访问地址或扫描二维码后获取：
 
@@ -29,7 +29,17 @@ hello uni-app x 的源码见：[https://gitcode.com/dcloud/hello-uni-app-x](http
 
 ## 性能对比@pk
 
-以渲染4050个view和text的测试例为例，需在同一屏幕内渲染，在不同平台原生的耗时和`uni-app x蒸汽模式`的耗时如下：
+做渲染引擎的性能分析，首先需要找准关键指标：渲染速度和帧率。
+
+我们不可能去评测每个组件的渲染速度，但需要测试核心组件和排版系统的性能。在一个渲染引擎中，最核心的组件是view、text和list。
+
+先来看view和text的渲染速度。
+
+其实创建多少个view、text、怎么排布，相对不重要，只要够多、屏幕放的下就行。
+但需要保持一致性，即在 uni-app x 中和原生中均使用相同的组件数量和排布方式。
+同时各平台编写测试代码时，均需确保测试代码是为了测试view和text的性能，不是为了实现某种固定排布方式的定向优化而不用view和text组件。
+
+以下以同屏渲染4050个view和text为例，2000个view里每个嵌套一个text组件，在不同平台原生的耗时和`uni-app x蒸汽模式`的耗时如下：
 
 |平台		|原生		|uni-app x|差距倍数	|对比视频																																									|
 |--			|--			|--				|--				|--																																												|
@@ -43,7 +53,7 @@ hello uni-app x 的源码见：[https://gitcode.com/dcloud/hello-uni-app-x](http
 - iOS测试设备：iPhoneSE(iOS26.5)
 - 鸿蒙测试设备：鸿蒙nova12(api21)
 
-可见，uni-app x蒸汽模式，在每个平台，均比原生渲染快2、3倍。
+可见，uni-app x蒸汽模式，在渲染view、text核心组件时，每个平台，均比原生渲染快2、3倍。
 
 **重现方式：**
 
@@ -61,32 +71,12 @@ uni-app x 的长列表，帧率也是原生长列表的2~4倍。[详见](./app-v
 
 uni-app x 未对测试例做定向优化，也未故意让原生对比写法劣化。所有测试方法和源码都已在报告中公开。
 
+这些 benchmark 都是公开可重现的，任何人都可以重现实验。
+如果你没有时间做实验，那可以用反证法，去网上查反例。这些报告已经发布数月，查阅人数众多，如果仍然没有人做出有效的相反报告，那就可以直接采信报告结论。
+
 除了测试例，在实际的复杂项目中，如AI对话应用，基于蒸汽模式的 uni-ai x 的渲染帧率也超过了原生开发的ChatGPT、Gemini等App数倍。详见：[uni-ai x 和ChatGPT、Gemini、豆包、DeepSeek的横评测试报告](https://doc.dcloud.net.cn/uniCloud/uni-ai-x-report.html)
 
-## VDOM模式和蒸汽模式
-
-uni-app x 的第一代是VDOM模式，该模式的编程语言是uts，一种可以编译为kotlin、swift、ets、js的跨平台强类型语言。
-* `web/小程序`平台，编译为JavaScript
-* `Android`平台，编译为Kotlin
-* `iOS`平台，编译Swift
-* `鸿蒙next`平台，编译为ArkTS
-
-虽然跨语言调用障碍抹平，但由于VDOM的存在以及渲染引擎不够强大，实际渲染速度比原生慢。
-
-2026年，uni-app x 推出了新一代的[蒸汽模式](./app-vapor.md)，由于新版的渲染引擎性能远超原生数倍，改成js也还是快于原生数倍。
-
-考虑到AI熟悉度、易用性、生态、动态化、以及老uni用户的升级，在蒸汽模式下改用普通的ts/js。
-
-如果写成uts，Android和iOS也会通过[uts2js](./uts/uts2js.md)运行在js引擎上。鸿蒙目前运行在arkts引擎上，未来为了热更新，也会提供运行在js引擎上的选项。
-
-在蒸汽模式后，uts语言的主要作用是开发uts原生插件。仅uts插件（utssdk目录）继续保留uts向kotlin、Swift、ets的编译能力。
-
-也就是uni-app x 蒸汽模式，不依赖uts的原生编译能力，拥有js的动态性、拥有非常强的AI友好度，渲染性能又超过原生。
-
-从2026年起，新的[蒸汽模式](./app-vapor.md)将逐渐替代老的VDOM模式。
-- harmonyOS版于5.0上线
-- iOS版于5.11上线
-- Android版于5.21上线
+如果想了解为什么 uni-app x 蒸汽模式这么快？请阅读[蒸汽模式介绍](./app-vapor.md)。
 
 ## 开发技术
 
@@ -319,6 +309,25 @@ uni-app x 毕竟是原生应用，内嵌flutter、rn这些没有任何问题，�
 
 至于把 uni-app x 作为一个sdk内嵌到其他原生应用中，请参考[uni-app x原生SDK](native/README.md)。
 
+## VDOM模式和蒸汽模式
+
+uni-app x 的第一代是VDOM模式，该模式的编程语言是uts，一种可以编译为kotlin、swift、ets、js的跨平台强类型语言。
+* `web/小程序`平台，编译为JavaScript
+* `Android`平台，编译为Kotlin
+* `iOS`平台，编译Swift
+* `鸿蒙next`平台，编译为ArkTS
+
+虽然跨语言调用障碍抹平，但由于VDOM的存在以及渲染引擎不够强大，实际渲染速度比原生慢。
+
+2026年，uni-app x 推出了新一代的[蒸汽模式](./app-vapor.md)，由于新版的渲染引擎性能远超原生数倍，改成js也还是快于原生数倍。
+
+考虑到AI熟悉度、易用性、生态、动态化、以及老uni用户的升级，在蒸汽模式下改用普通的ts/js。
+
+如果写成uts，Android和iOS也会通过[uts2js](./uts/uts2js.md)运行在js引擎上。鸿蒙目前运行在arkts引擎上，未来为了热更新，也会提供运行在js引擎上的选项。
+
+在蒸汽模式后，uts语言的主要作用是开发uts原生插件。仅uts插件（utssdk目录）继续保留uts向kotlin、Swift、ets的编译能力。
+
+也就是uni-app x 蒸汽模式，不依赖uts的原生编译能力，拥有js的动态性、拥有非常强的AI友好度，渲染性能又超过原生。
 
 ## FAQ
 - AI时代，跨平台工具的价值还明显吗？\
@@ -368,18 +377,21 @@ uni-app x 毕竟是原生应用，内嵌flutter、rn这些没有任何问题，�
 
 - 原生已经够快了，还需要更好的渲染性能吗？\
 	当然还需要。\
+	原生开发，并不是天然高性能，需要理解很多概念，有经验才能做好性能优化。\
+	以AI流式渲染markdown为例，原生编写的 ChatGPT、Gemini、豆包、deepseek客户端，渲染帧率都比 uni-app x 编写的 uni-ai 低很多。
+	详见 [uni-ai x 和ChatGPT、Gemini、豆包、DeepSeek的横评测试报告](https://doc.dcloud.net.cn/uniCloud/uni-ai-x-report.html)
+	
 	传统应用的转场动画是300ms。\
 	但 uni-app x 推荐的转场动画是 150ms，让用户少等一半时间。如果你的服务器够快，这个时间还能更短。\
 	谁愿意多等呢？人都是用过好的就会嫌弃差的。用过retina屏幕才开始嫌弃标清屏幕；用过高刷屏就回不去普刷了。\
 	性能比更多功能更值得重视，你可能辛辛苦苦给App做了100个功能，但用户会因为10个他常用功能竞品更流畅，就流失掉。
 	
-	原生开发，并不是天然高性能，需要理解很多概念，有经验才能做好性能优化。\
 	在 AI Coding 时代，一不小心 AI 就会写出满足功能需求但降低性能的代码，还需投入经验丰富的原生工程师来review。\
 	而 uni-app x 提供了性能优秀的声明式框架，可以显著降低让应用性能优秀的人力门槛和人月代价。\
 	优秀的底层框架留给了上层“造”的空间，让业务代码可以快速生成上线，免除原生开发中投入高级原生工程师打磨性能的投入。
 
 - uni-app x 支持uvue页面和vue页面混写吗？\
-  不支持混写。但蒸汽模式下的uvue可以写js/ts/uts（不要指定script的lang，外部脚本文件后缀保持uts，但里面可以写js/ts代码）。如需升级详见：[uni-app 升级 uni-app x](./uniapptox.md)
+  不支持混写。但蒸汽模式下的uvue可以写js/ts/uts。如需升级详见：[uni-app 升级 uni-app x](./uniapptox.md)
 
 - uni-app x 的app端能离线打包吗？\
   鸿蒙平台和小程序类似，本身就是本地打包。而iOS和Android的离线打包文档[详见](./native/README.md)

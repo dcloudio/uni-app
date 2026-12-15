@@ -8,7 +8,7 @@ uni-app迁移到uni-app x，是一个大型工程。
 
 ### 1. 改造flex布局
 
-通过[uni-agent](https://doc.dcloud.net.cn/uni-app-x/ai/)，把`uni-app`项目全部改造成`flex`布局，不使用`block`布局和`grid`布局。如果你的页面已经全都是`nvue`，那么可以跳过这个步骤。
+通过[uni-agent](https://doc.dcloud.net.cn/uni-app-x/ai/)，把`uni-app`项目全部改造成`flex`布局，不使用`block`布局和`grid`布局。并且显式设置flex-direct，不依赖默认方向。如果你的页面已经全都是`nvue`，那么可以跳过这个步骤。
 
 做完后先在`uni-app`项目下检查是否正常。
 
