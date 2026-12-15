@@ -6,10 +6,9 @@ CSS 属性 padding-bottom 是指一个元素在内边距区域（padding area）
 
 
 ### uni-app x 兼容性 <Help />
-| 运行环境 | Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 5.21 | 5.11 | 5.0 |
-| VDOM |  | 3.9 | 4.11 | 4.61 |
+| Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- |
+| 4.0 | 3.9 | 4.11 | 4.61 |
 
 
 ### App平台拍平（flatten）兼容性 <Help /> @flatten_compatibility

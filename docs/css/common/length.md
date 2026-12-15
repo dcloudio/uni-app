@@ -20,9 +20,9 @@ CSS 长度数据类型 `<percentage>` 表述一个百分比值。许多 CSS 属�
 ### 兼容性
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
-| px | Web: 4.0<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 像素，屏幕上最常用的绝对长度单位 |
-| rpx | Web: 4.0<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 响应式像素，用于某些框架中根据屏幕密度动态缩放的单位 |
-| % | Web: 4.0<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | app平台仅width、height、padding(-*)、margin(-*)、top、left、right、bottom、flex-basis等属性支持 |
+| px | Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 像素，屏幕上最常用的绝对长度单位 |
+| rpx | Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 响应式像素，用于某些框架中根据屏幕密度动态缩放的单位 |
+| % | Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | app平台仅width、height、padding(-*)、margin(-*)、top、left、right、bottom、flex-basis等属性支持 |
 | em | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 相对于当前元素字体大小的相对单位 |
 | rem | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 相对于根元素（html）字体大小的相对单位 |
 | cap | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 基于字体大写字母高度的排版单位（用于排版相关度量） |
@@ -135,8 +135,8 @@ rpx仅适用于需要根据屏幕宽度变化的view或image的宽度width设置
 
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
-| px | Web: 4.0<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 像素，屏幕上最常用的绝对长度单位 |
-| rpx | Web: 4.0<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 响应式像素，用于某些框架中根据屏幕密度动态缩放的单位 |
+| px | Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 像素，屏幕上最常用的绝对长度单位 |
+| rpx | Web: 4.0; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 响应式像素，用于某些框架中根据屏幕密度动态缩放的单位 |
 | em | Web: 4.0<br/>Vapor: Android: x; iOS: x; HarmonyOS: x<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | app平台仅line-height属性支持 |
 | rem | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 相对于根元素（html）字体大小的相对单位 |
 | cap | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 基于字体大写字母高度的排版单位（用于排版相关度量） |
