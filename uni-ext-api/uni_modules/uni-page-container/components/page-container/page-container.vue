@@ -708,7 +708,7 @@
 
 <style>
     .uni-page-container-popup {
-        background-color: var(--uni-page-bg);
+        background-color: #fff;
         box-sizing: border-box;
         overflow: hidden;
         position: fixed;
@@ -782,7 +782,6 @@
     }
 
     .uni-page-container-popup-bottom {
-        background-color: var(--uni-sheet-bg);
         bottom: 0;
         transform: translateY(100%);
         /* #ifdef WEB */
@@ -804,7 +803,6 @@
     }
 
     .uni-page-container-popup-top {
-        background-color: var(--uni-sheet-bg);
         transform: translateY(-100%);
         /* #ifdef WEB */
         left: var(--window-left, 0px);
