@@ -17,7 +17,13 @@ import {
 } from '@dcloudio/uni-components'
 import type {} from '@amap/amap-jsapi-types'
 import { callOptions } from '@dcloudio/uni-shared'
-import { type Point, getIsAMap, getIsBMap } from '../../../helpers/location'
+import {
+  type Point,
+  getBMapLocation,
+  getBMapPoint,
+  getIsAMap,
+  getIsBMap,
+} from '../../../helpers/location'
 import {
   type GoogleMap,
   type LatLng,
@@ -133,9 +139,6 @@ function getAMapPosition(
 ) {
   return new maps.LngLat(longitude, latitude)
 }
-function getBMapPosition(maps: any, latitude: number, longitude: number) {
-  return new maps.Point(longitude, latitude)
-}
 function getGoogleOrQQMapPosition(
   maps: QQMaps | GoogleMaps,
   latitude: number,
@@ -146,7 +149,7 @@ function getGoogleOrQQMapPosition(
 
 function getMapPosition(maps: Maps, latitude: number, longitude: number) {
   if (getIsBMap()) {
-    return getBMapPosition(maps as any, latitude, longitude)
+    return getBMapPoint(maps, latitude, longitude)
   } else if (getIsAMap()) {
     return getAMapPosition(maps as AMap.NameSpace, latitude, longitude)
   } else {
@@ -166,7 +169,7 @@ function getLat(latLng: LatLng) {
     return latLng.getLat()
   } else {
     if (getIsBMap()) {
-      return latLng.lat
+      return getBMapLocation(latLng as any).latitude
     }
     return latLng.lat()
   }
@@ -177,7 +180,7 @@ function getLng(latLng: LatLng) {
     return latLng.getLng()
   } else {
     if (getIsBMap()) {
-      return latLng.lng
+      return getBMapLocation(latLng as any).longitude
     }
     return latLng.lng()
   }
@@ -285,6 +288,7 @@ export function useMap(
     const centerPosition = getMapPosition(maps, state.latitude, state.longitude)
     map.setCenter(centerPosition as any)
   }
+  let includePadding: number[] | undefined
   function updateBounds() {
     if (getIsAMap()) {
       const points: [number, number][] = []
@@ -294,6 +298,16 @@ export function useMap(
       const bounds = new (maps as AMap.NameSpace).Bounds(...points)
       ;(map as AMap.Map).setBounds(bounds)
     } else if (getIsBMap()) {
+      const points = state.includePoints.map(({ latitude, longitude }) =>
+        getBMapPoint(maps, latitude, longitude)
+      )
+      const padding = includePadding || []
+      // @ts-expect-error
+      map.setViewport(points, {
+        enableAnimation: false,
+        // uni 的 padding 与百度 margins 顺序一致：上、右、下、左
+        margins: [0, 1, 2, 3].map((i) => Number(padding[i]) || 0),
+      })
     } else {
       const bounds = new (maps as QQMaps | GoogleMaps).LatLngBounds()
       state.includePoints.forEach(({ latitude, longitude }) => {
@@ -329,6 +343,9 @@ export function useMap(
       draggable: true,
     })
     if (getIsBMap()) {
+      // gl 版本地图内部有 z-index: 9 的遮罩层，容器建立层叠上下文，
+      // 避免盖住 slot、chooseLocation/openLocation 的导航按钮
+      mapEl.style.zIndex = '0'
       // @ts-expect-error
       map.centerAndZoom(center, Number(props.scale))
       // @ts-expect-error
@@ -352,7 +369,11 @@ export function useMap(
     // 需在 bounds_changed 后触发 BoundsReady
     if (getIsBMap()) {
       // @ts-expect-error
-      map.addEventListener('click', () => {
+      map.addEventListener('click', (e: any) => {
+        // 点击 marker 只触发 markertap，与其他地图保持一致
+        if (e.overlay instanceof maps.Marker) {
+          return
+        }
         trigger('tap', {} as Event, {})
         trigger('click', {} as Event, {})
       })
@@ -377,6 +398,41 @@ export function useMap(
           )
         )
       })
+      let lastZoom = map.getZoom()
+      // @ts-expect-error
+      map.addEventListener('zoomend', () => {
+        // setCenter 等平移操作也会派发 zoomend，级别没变时不算缩放
+        const zoom = map.getZoom()
+        if (zoom === lastZoom) {
+          return
+        }
+        lastZoom = zoom
+        emit('update:scale', zoom)
+        trigger(
+          'regionchange',
+          {} as Event,
+          extend(
+            {
+              type: 'end',
+              causedBy: 'scale',
+            },
+            getMapInfo()
+          )
+        )
+      })
+      // @ts-expect-error
+      map.addEventListener('moveend', () => {
+        const center = map.getCenter()!
+        const latitude = getLat(center as LatLng)
+        const longitude = getLng(center as LatLng)
+        // 先同步 state，避免 v-model 回写后再次 setCenter，坐标转换的误差会让地图来回抖动
+        state.latitude = latitude
+        state.longitude = longitude
+        emit('update:latitude', latitude)
+        emit('update:longitude', longitude)
+      })
+      // centerAndZoom 后即可取到 bounds，百度没有 bounds_changed 事件
+      emitBoundsReady()
     } else {
       const boundsChangedEvent = event.addListener(
         map,
@@ -500,17 +556,21 @@ export function useMap(
               if (context) {
                 try {
                   context.translate(data)
+                  callOptions(data, `${type}:ok`)
                 } catch (error: any) {
                   callOptions(data, `${type}:fail ${error.message}`)
                 }
-                callOptions(data, `${type}:ok`)
               } else {
                 callOptions(data, `${type}:fail not found`)
               }
             })
             break
           case 'includePoints':
-            state.includePoints = getPoints(data.includePoints as Point[])
+            // 文档参数名为 points，保留 includePoints 兼容旧写法
+            state.includePoints = getPoints(
+              (data.points || data.includePoints) as Point[]
+            )
+            includePadding = data.padding
             if (isBoundsReady || getIsAMap()) {
               updateBounds()
             }

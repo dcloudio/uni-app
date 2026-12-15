@@ -18,7 +18,7 @@ export const enum MapType {
   QQ = 'qq',
   GOOGLE = 'google',
   AMAP = 'AMap',
-  BMAP = 'BMapGL',
+  BMAP = 'BMap',
   UNKNOWN = '',
 }
 
@@ -35,6 +35,7 @@ export function getMapInfo() {
     return {
       type: MapType.BMAP,
       key: __uniConfig.bMapKey,
+      version: getBMapVersion(),
     }
   }
   if (__uniConfig.qqMapKey) {
@@ -76,6 +77,154 @@ export const getIsAMap = () => {
 
 export const getIsBMap = () => {
   return getMapInfo().type === MapType.BMAP
+}
+
+// 百度 JSAPI 可用的版本，默认 4.0
+const BMAP_VERSIONS = ['3.0', '4.0', 'gl']
+let hasWarnBMapVersion = false
+function getBMapVersion() {
+  const version = __uniConfig.bMapVersion
+  if (!version) {
+    return '4.0'
+  }
+  if (BMAP_VERSIONS.includes(version)) {
+    return version
+  }
+  if (!hasWarnBMapVersion) {
+    hasWarnBMapVersion = true
+    console.warn(
+      `h5.sdkConfigs.maps.bmap.version 仅支持 ${BMAP_VERSIONS.join(
+        '、'
+      )}，已使用 4.0`
+    )
+  }
+  return '4.0'
+}
+
+/**
+ * 百度 JSAPI 的全局命名空间：3.0、4.0 为 BMap，gl 为 BMapGL
+ */
+export function getBMapGlobalName() {
+  return getMapInfo().version === 'gl' ? 'BMapGL' : 'BMap'
+}
+
+export function getBMapNamespace(): any {
+  return (window as any)[getBMapGlobalName()]
+}
+
+// uni-app 接口统一使用 gcj02，百度地图使用 bd09，进出百度地图时互相转换
+const X_PI = (Math.PI * 3000) / 180
+
+export function gcj02ToBd09(longitude: number, latitude: number) {
+  const z =
+    Math.sqrt(longitude * longitude + latitude * latitude) +
+    0.00002 * Math.sin(latitude * X_PI)
+  const theta =
+    Math.atan2(latitude, longitude) + 0.000003 * Math.cos(longitude * X_PI)
+  return {
+    longitude: z * Math.cos(theta) + 0.0065,
+    latitude: z * Math.sin(theta) + 0.006,
+  }
+}
+
+export function bd09ToGcj02(longitude: number, latitude: number) {
+  const x = longitude - 0.0065
+  const y = latitude - 0.006
+  const z = Math.sqrt(x * x + y * y) - 0.00002 * Math.sin(y * X_PI)
+  const theta = Math.atan2(y, x) - 0.000003 * Math.cos(x * X_PI)
+  return {
+    longitude: z * Math.cos(theta),
+    latitude: z * Math.sin(theta),
+  }
+}
+
+function transformLat(x: number, y: number) {
+  let ret =
+    -100.0 +
+    2.0 * x +
+    3.0 * y +
+    0.2 * y * y +
+    0.1 * x * y +
+    0.2 * Math.sqrt(Math.abs(x))
+  ret +=
+    ((20.0 * Math.sin(6.0 * x * Math.PI) + 20.0 * Math.sin(2.0 * x * Math.PI)) *
+      2.0) /
+    3.0
+  ret +=
+    ((20.0 * Math.sin(y * Math.PI) + 40.0 * Math.sin((y / 3.0) * Math.PI)) *
+      2.0) /
+    3.0
+  ret +=
+    ((160.0 * Math.sin((y / 12.0) * Math.PI) +
+      320 * Math.sin((y * Math.PI) / 30.0)) *
+      2.0) /
+    3.0
+  return ret
+}
+
+function transformLng(x: number, y: number) {
+  let ret =
+    300.0 +
+    x +
+    2.0 * y +
+    0.1 * x * x +
+    0.1 * x * y +
+    0.1 * Math.sqrt(Math.abs(x))
+  ret +=
+    ((20.0 * Math.sin(6.0 * x * Math.PI) + 20.0 * Math.sin(2.0 * x * Math.PI)) *
+      2.0) /
+    3.0
+  ret +=
+    ((20.0 * Math.sin(x * Math.PI) + 40.0 * Math.sin((x / 3.0) * Math.PI)) *
+      2.0) /
+    3.0
+  ret +=
+    ((150.0 * Math.sin((x / 12.0) * Math.PI) +
+      300.0 * Math.sin((x / 30.0) * Math.PI)) *
+      2.0) /
+    3.0
+  return ret
+}
+
+export function wgs84ToGcj02(longitude: number, latitude: number) {
+  // 中国境外 gcj02 与 wgs84 相同
+  if (
+    longitude < 72.004 ||
+    longitude > 137.8347 ||
+    latitude < 0.8293 ||
+    latitude > 55.8271
+  ) {
+    return { longitude, latitude }
+  }
+  const a = 6378245.0
+  const ee = 0.00669342162296594323
+  let dLat = transformLat(longitude - 105.0, latitude - 35.0)
+  let dLng = transformLng(longitude - 105.0, latitude - 35.0)
+  const radLat = (latitude / 180.0) * Math.PI
+  let magic = Math.sin(radLat)
+  magic = 1 - ee * magic * magic
+  const sqrtMagic = Math.sqrt(magic)
+  dLat = (dLat * 180.0) / (((a * (1 - ee)) / (magic * sqrtMagic)) * Math.PI)
+  dLng = (dLng * 180.0) / ((a / sqrtMagic) * Math.cos(radLat) * Math.PI)
+  return {
+    longitude: longitude + dLng,
+    latitude: latitude + dLat,
+  }
+}
+
+/**
+ * 用 gcj02 坐标创建百度地图的 Point
+ */
+export function getBMapPoint(maps: any, latitude: number, longitude: number) {
+  const point = gcj02ToBd09(Number(longitude), Number(latitude))
+  return new maps.Point(point.longitude, point.latitude)
+}
+
+/**
+ * 把百度地图返回的 bd09 Point 转为 gcj02
+ */
+export function getBMapLocation(point: { lng: number; lat: number }): Point {
+  return bd09ToGcj02(point.lng, point.lat)
 }
 
 export function translateCoordinateSystem(
@@ -143,6 +292,21 @@ export function translateCoordinateSystem(
           }
         )
       })
+    })
+  }
+  if (mapInfo.type === MapType.BMAP) {
+    const { longitude, latitude } = wgs84ToGcj02(
+      coords.longitude,
+      coords.latitude
+    )
+    return Promise.resolve({
+      longitude,
+      latitude,
+      altitude: coords.altitude,
+      accuracy: coords.accuracy,
+      altitudeAccuracy: coords.altitudeAccuracy,
+      heading: coords.heading,
+      speed: coords.speed,
     })
   }
   return Promise.reject(
