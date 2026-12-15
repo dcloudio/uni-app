@@ -43,7 +43,8 @@ export function flatOutputMethods(native: Native) {
     }
     const params = ['JNIEnv* jni', 'jclass', 'jlong id']
     const descriptors = ['J']
-    let slots = 2
+    // Companion 实例接收者和 Long ID 共同占用三个 JVM 参数槽。
+    let slots = 3
     function parameter(type: string, descriptor: string, arg: string) {
       params.push(type + ' ' + arg)
       descriptors.push(descriptor)
@@ -73,6 +74,7 @@ export function flatOutputMethods(native: Native) {
             typeof field.name !== 'string' ||
             field.name.includes('\0') ||
             keys.has(field.name) ||
+            'record' in field ||
             !['string', 'double', 'boolean'].includes(field.wire) ||
             typeof field.nullable !== 'boolean'
           ) {

@@ -187,6 +187,14 @@ export type UTSBridgeCallbackInput =
   | { array: UTSBridgeCallbackInput }
   | { record: string }
 
+type UTSBridgeValueShape =
+  | 'number'
+  | 'boolean'
+  | 'string'
+  | 'dynamic'
+  | { record: string }
+  | { array: UTSBridgeValueShape }
+
 interface UTSBridgeNativeMethod {
   method_id: number
   receiver: boolean
@@ -205,6 +213,7 @@ interface UTSBridgeNativeMethod {
   )[]
   result: UTSBridgeWireType
   flat_result?: boolean
+  typed_result?: Exclude<UTSBridgeValueShape, string>
   result_record?: {
     name: string
     fields: { name: string; descriptor: string }[]
@@ -232,6 +241,7 @@ export interface UTSBridge {
       )[]
     }[]
     callback_records?: Record<string, Record<string, UTSBridgeCallbackInput>>
+    result_records?: Record<string, Record<string, UTSBridgeValueShape>>
   }
   classes: UTSBridgeClass[]
   interfaces: UTSBridgeInterface[]

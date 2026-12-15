@@ -5,6 +5,7 @@ import { collectBridgeTypes, isAndroidElementClass } from './bridgeV3Types'
 type Native = NonNullable<UTSBridge['native']>
 type Method = Native['methods'][number]
 type CallbackInput = NonNullable<Method['callback_inputs']>[number]
+type ValueShape = NonNullable<Native['result_records']>[string][string]
 type WireType = Method['result']
 
 const descriptor: Record<WireType | 'callback_id', string> = {
@@ -81,10 +82,95 @@ function callbackShapes(native: Native) {
   return { shape, source: () => [...declarations, ...definitions].join('\n') }
 }
 
+// 同步返回原始对象。先声明再填充字段，递归 type 和重复元素共用一个描述。
+function resultShapes(native: Native, prefix: string) {
+  const names = new Map<string, string>()
+  const declarations: string[] = []
+  const definitions: string[] = []
+  const scalars = {
+    number: 'Number',
+    boolean: 'Boolean',
+    string: 'String',
+    dynamic: 'Dynamic',
+  }
+  function shape(value: ValueShape): string {
+    const key = JSON.stringify(value)
+    const existing = names.get(key)
+    if (existing) return existing
+    const id = names.size
+    const name = `resultShape${id}`
+    names.set(key, name)
+    declarations.push(`extern const ResultShape ${name};`)
+    let kind: string
+    let clazz = 'nullptr'
+    let fields = 'nullptr'
+    let count = '0'
+    let element = 'nullptr'
+    if (
+      typeof value === 'string' &&
+      Object.prototype.hasOwnProperty.call(scalars, value)
+    ) {
+      kind = scalars[value]
+    } else if (value && typeof value === 'object' && 'array' in value) {
+      kind = 'Array'
+      element = '&' + shape(value.array)
+    } else if (value && typeof value === 'object' && 'record' in value) {
+      kind = 'Record'
+      const record = native.result_records?.[value.record]
+      if (
+        !record ||
+        !Object.prototype.hasOwnProperty.call(
+          native.result_records,
+          value.record
+        )
+      ) {
+        throw new Error(`Missing V3 result record for ${value.record}`)
+      }
+      clazz = JSON.stringify(prefix + value.record)
+      const pairs = Object.entries(record).map(([key, child]) => {
+        if (key.includes('\0'))
+          throw new Error(`Invalid V3 result field in ${value.record}`)
+        return `  {u${JSON.stringify(key)}, &${shape(child)}},`
+      })
+      if (pairs.length) {
+        fields = `resultFields${id}`
+        count = `std::size(${fields})`
+        definitions.push(
+          `const ResultField ${fields}[] = {\n${pairs.join('\n')}\n};`
+        )
+      }
+    } else {
+      throw new Error(`Invalid V3 result shape: ${key}`)
+    }
+    definitions.push(
+      `const ResultShape ${name}{ResultKind::${kind}, ${clazz}, ${fields}, ${count}, ${element}};`
+    )
+    return name
+  }
+  function forMethod(method: Method) {
+    if (method.typed_result === undefined) return
+    if (
+      method.result !== 'object' ||
+      method.completion ||
+      method.flat_result ||
+      method.result_record ||
+      typeof method.typed_result !== 'object'
+    ) {
+      throw new Error(`Invalid V3 typed result for method ${method.method_id}`)
+    }
+    return shape(method.typed_result)
+  }
+  return {
+    forMethod,
+    source: () => [...declarations, ...definitions].join('\n'),
+  }
+}
+
 function overload(
   method: Method,
   argc: number,
   callbacks: ReturnType<typeof callbackShapes>,
+  resultShape?: string,
   recordId?: number
 ) {
   const shape = layouts(method)
@@ -158,10 +244,11 @@ function overload(
     double: 'return info.ReturnDouble(result);',
     string:
       'return info.Return(WriteString(context, jni, static_cast<jstring>(result)));',
-    object:
-      recordId === undefined
-        ? 'return info.Return(ToJS(env, jni, result));'
-        : `return info.Return(Result${recordId}(context, jni, result, *layouts.values[${shape.output}]));`,
+    object: resultShape
+      ? `return info.Return(WriteTypedResult(context, jni, result, ${resultShape}));`
+      : recordId === undefined
+      ? 'return info.Return(ToJS(env, jni, result));'
+      : `return info.Return(Result${recordId}(context, jni, result, *layouts.values[${shape.output}]));`,
   }
   lines.push(`      ${returns[method.result]}`)
   return {
@@ -273,7 +360,9 @@ export function genBridgeV3Cpp(
   const records: ResultRecord[] = []
   const flat = flatOutputMethods(native)
   const callbacks = callbackShapes(native)
+  const results = resultShapes(native, prefix)
   const accessors = native.methods.map((method) => {
+    const resultShape = results.forMethod(method)
     let recordId: number | undefined
     if (method.result_record) {
       const name = method.result_record.name
@@ -282,7 +371,7 @@ export function genBridgeV3Cpp(
     }
     const arms: ReturnType<typeof overload>[] = []
     for (let argc = method.required; argc <= method.params.length; argc++) {
-      arms.push(overload(method, argc, callbacks, recordId))
+      arms.push(overload(method, argc, callbacks, resultShape, recordId))
     }
     const keys = layouts(method).keys
     const body = `void Call${method.method_id}(fast::CallbackInfo& info) {
@@ -393,7 +482,7 @@ ${flat.registration}  clazz = static_cast<jclass>(jni->NewGlobalRef(local));
 
 namespace {
 using namespace uniappx::uts::v3;
-${cache}${callbacks.source() ? '\n' + callbacks.source() : ''}
+${[cache, callbacks.source(), results.source()].filter(Boolean).join('\n')}
 ${members.join('\n')}
 
 ${records.map(resultReader).join('\n\n')}
@@ -459,6 +548,9 @@ export function genBridgeV3KeepRules(bridge: UTSBridge, kotlinPackage: string) {
     rules.add(`-keepclassmembers class ${kotlinPackage}.UniUTSBridgeV3 {
     native <methods>;
 }`)
+  }
+  for (const name of Object.keys(bridge.native?.result_records || {})) {
+    rules.add(`-keep class ${kotlinPackage}.${name} { <fields>; }`)
   }
   for (const method of bridge.native?.methods || []) {
     const record = method.result_record

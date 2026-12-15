@@ -407,6 +407,125 @@ describe('uni_modules native module proxy', () => {
     )
   })
 
+  test('V3 同步返回原始对象时按类复用字段描述，支持宽对象、递归和嵌套数组', () => {
+    const method = {
+      method_id: 0,
+      receiver: false,
+      completion: false,
+      required: 0,
+      params: [],
+      result: 'object' as const,
+      typed_result: { record: 'Info' },
+    }
+    const info = {
+      ...Object.fromEntries(
+        Array.from(
+          { length: 16 },
+          (_, i) => ['n' + i, 'number' as const] as const
+        )
+      ),
+      ok: 'boolean' as const,
+      label: 'string' as const,
+      dynamic: 'dynamic' as const,
+      nested: { record: 'Empty' },
+      children: { array: { array: { record: 'Info' } } },
+    }
+    const typed: UTSBridge = {
+      uts_bridge_name: '_info',
+      functions: [],
+      classes: [],
+      interfaces: [],
+      native: {
+        version: 3,
+        result_records: { Info: info, Empty: {} },
+        methods: [
+          method,
+          { ...method, method_id: 1, typed_result: info.children },
+        ],
+      },
+    }
+    const cpp = genBridgeV3Cpp(typed, 'uts.info')
+    expect(cpp).toContain('"m0_0", "()Ljava/lang/Object;"')
+    expect(cpp).toContain(
+      'WriteTypedResult(context, jni, result, resultShape0)'
+    )
+    expect(cpp).toContain(
+      'WriteTypedResult(context, jni, result, resultShape6)'
+    )
+    expect(cpp).toContain('extern const ResultShape resultShape0;')
+    expect(cpp).toContain(
+      'const ResultShape resultShape0{ResultKind::Record, "uts/info/Info", resultFields0, std::size(resultFields0), nullptr};'
+    )
+    expect(cpp).toContain('{u"n15", &resultShape1}')
+    expect(cpp).toContain(
+      'ResultKind::Record, "uts/info/Empty", nullptr, 0, nullptr'
+    )
+    expect(cpp).toContain(
+      'ResultKind::Array, nullptr, nullptr, 0, &resultShape0'
+    )
+    expect(cpp).toContain(
+      'ResultKind::Array, nullptr, nullptr, 0, &resultShape7'
+    )
+    expect(cpp.match(/ResultKind::Number/g)).toHaveLength(1)
+    expect(cpp.match(/ResultKind::Array/g)).toHaveLength(2)
+    expect(cpp).not.toContain('FlatResultScope')
+    expect(cpp).not.toContain('RegisterNatives')
+    expect(genBridgeV3KeepRules(typed, 'uts.info')).toContain(
+      '-keep class uts.info.Info { <fields>; }'
+    )
+    method.typed_result.record = 'Unknown'
+    expect(() => genBridgeV3Cpp(typed, 'uts.info')).toThrow(
+      /Missing V3 result record/
+    )
+    method.completion = true
+    expect(() => genBridgeV3Cpp(typed, 'uts.info')).toThrow(
+      /Invalid V3 typed result/
+    )
+  })
+
+  test('V3 拒绝拍平复杂字段及超过 JVM 参数槽上限的签名', () => {
+    const record = {
+      name: 'Info',
+      fields: [{ name: 'inner', wire: 'double' as const, nullable: false }],
+    }
+    const typed: UTSBridge = {
+      uts_bridge_name: '_info',
+      functions: [],
+      classes: [],
+      interfaces: [],
+      native: {
+        version: 3,
+        methods: [
+          {
+            method_id: 0,
+            receiver: false,
+            completion: false,
+            required: 1,
+            params: ['callback_id'],
+            result: 'void',
+          },
+        ],
+        flat_outputs: [{ name: 'flat0', args: [record] }],
+      },
+    }
+    Object.assign(record.fields[0], {
+      wire: 'object',
+      record: { name: 'Leaf', fields: [] },
+    })
+    expect(() => genBridgeV3Cpp(typed, 'uts.info')).toThrow(
+      /Invalid V3 flat field/
+    )
+    record.fields[0] = { name: 'value', wire: 'double', nullable: false }
+    // 固定占 3 个槽，每个实参一个对象和一个 double 占 3 个槽，84 个实参达到 255。
+    const args = typed.native!.flat_outputs![0].args
+    args.push(...Array(83).fill(record))
+    expect(genBridgeV3Cpp(typed, 'uts.info')).toContain('DeliverFlat<84>')
+    args.push('value')
+    expect(() => genBridgeV3Cpp(typed, 'uts.info')).toThrow(
+      /Too many JVM parameter slots/
+    )
+  })
+
   test('V3 注册迁移保留配置值和 V2 的序列化格式', () => {
     const rootDir = join(root, 'bridge-config')
     const rel = 'uni_modules/test-uts'
