@@ -245,6 +245,10 @@ UniStopNestedScrollEvent -- Extends --> UniEvent
 
 scroll-view组件的上下文对象为[ScrollViewContext](../api/scrollviewcontext.md)，可通过该对象调用滚动、下拉刷新等方法。
 
+### Web 蒸汽模式下拉刷新
+
+在 Web 蒸汽模式（Vapor）下，`scroll-view` 不支持下拉刷新。
+
 ### Android的overscroll、bounce、下拉刷新说明@overscroll
 
 overscroll，中文译为过度滚动。
