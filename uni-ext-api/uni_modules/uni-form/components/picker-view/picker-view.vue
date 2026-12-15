@@ -61,18 +61,18 @@
        },
        "web": {
          "uniVer": "x",
-         "unixVer": "x"
+         "unixVer": "4.0"
        },
        "mp": {
          "weixin": {
            "hostVer": "x",
            "uniVer": "x",
-           "unixVer": "x"
+           "unixVer": "4.41"
          },
          "alipay": {
            "hostVer": "x",
            "uniVer": "x",
-           "unixVer": "x"
+           "unixVer": "5.31"
          }
        }
      }

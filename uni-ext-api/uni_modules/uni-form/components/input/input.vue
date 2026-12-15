@@ -1660,12 +1660,7 @@
 		transform: translateY(-50%);
 		left: 0;
 		right: 0;
-		color: rgba(60, 60, 67, 0.30);
+		color: var(--uni-placeholder-text);
 		white-space: nowrap;
-	}
-	@media (prefers-color-scheme: dark) {
-		.uni-input-placeholder {
-			color: rgba(255, 255, 255, 0.35);
-		}
 	}
 </style>

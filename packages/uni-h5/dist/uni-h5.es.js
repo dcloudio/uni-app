@@ -10457,6 +10457,24 @@ function useImageSize(rootRef, props2, state2) {
     resetSize
   };
 }
+function useScopedAttrs() {
+  const state2 = reactive({
+    attrs: {}
+  });
+  onMounted(() => {
+    let instance2 = getCurrentInstance();
+    while (instance2) {
+      const scopeId = instance2.type.__scopeId;
+      if (scopeId) {
+        state2.attrs[scopeId] = "";
+      }
+      instance2 = instance2.proxy && instance2.proxy.$mpType === "page" ? null : instance2.parent;
+    }
+  });
+  return {
+    state: state2
+  };
+}
 function throttle(fn, wait) {
   let last = 0;
   let timeout;
@@ -10540,24 +10558,6 @@ function useUserAction() {
     state: state2
   };
 }
-function useScopedAttrs() {
-  const state2 = reactive({
-    attrs: {}
-  });
-  onMounted(() => {
-    let instance2 = getCurrentInstance();
-    while (instance2) {
-      const scopeId = instance2.type.__scopeId;
-      if (scopeId) {
-        state2.attrs[scopeId] = "";
-      }
-      instance2 = instance2.proxy && instance2.proxy.$mpType === "page" ? null : instance2.parent;
-    }
-  });
-  return {
-    state: state2
-  };
-}
 function useFormField(nameKey, value) {
   const uniForm = inject(
     uniFormKey,
@@ -10613,9 +10613,10 @@ function getValueString(value, type, maxlength) {
     value = "";
   }
   const valueStr = value === null || value === void 0 ? "" : String(value);
-  {
+  if (maxlength == void 0 || maxlength < 0) {
     return valueStr;
   }
+  return valueStr.slice(0, maxlength);
 }
 const INPUT_MODES = [
   "none",
@@ -10636,6 +10637,9 @@ const props$p = /* @__PURE__ */ extend(
     },
     modelValue: {
       type: [String, Number]
+    },
+    modelModifiers: {
+      type: Object
     },
     value: {
       type: [String, Number]
@@ -10806,9 +10810,15 @@ function useValueSync(props2, state2, emit2, trigger, fieldRef) {
   }
   watch(() => props2.modelValue, valueChangeFn);
   watch(() => props2.value, valueChangeFn);
+  const isLazyModel = () => {
+    var _a;
+    return ((_a = props2.modelModifiers) == null ? void 0 : _a.lazy) === true;
+  };
   const triggerInputFn = throttle((event, detail) => {
     valueChangeFn.cancel();
-    emit2("update:modelValue", detail.value);
+    if (!isLazyModel()) {
+      emit2("update:modelValue", detail.value);
+    }
     emit2("update:value", detail.value);
     trigger("input", event, detail);
   }, 100);
@@ -10820,14 +10830,22 @@ function useValueSync(props2, state2, emit2, trigger, fieldRef) {
       triggerInputFn.flush();
     }
   };
+  const commitModelValue = () => {
+    if (state2.composing || !isLazyModel())
+      return;
+    const field = fieldRef.value;
+    if (!field)
+      return;
+    triggerInputFn.flush();
+    const value = getValueString(field.value, props2.type, state2.maxlength);
+    state2.value = value;
+    emit2("update:modelValue", value);
+  };
   onBeforeMount(() => {
     valueChangeFn.cancel();
     triggerInputFn.cancel();
   });
-  return {
-    trigger,
-    triggerInput
-  };
+  return { triggerInput, commitModelValue };
 }
 function useAutoFocus(props2, fieldRef) {
   useUserAction();
@@ -10867,7 +10885,7 @@ function useAutoFocus(props2, fieldRef) {
     }
   });
 }
-function useEvent(fieldRef, state2, props2, trigger, triggerInput, beforeInput) {
+function useEvent(fieldRef, state2, props2, trigger, { triggerInput, commitModelValue }, beforeInput) {
   function checkSelection() {
     const field = fieldRef.value;
     if (field && state2.focus && state2.selectionStart > -1 && state2.selectionEnd > -1 && typeof field.selectionStart === "number") {
@@ -10928,6 +10946,7 @@ function useEvent(fieldRef, state2, props2, trigger, triggerInput, beforeInput) 
         cursor: getFieldSelectionEnd(event.target)
       });
     };
+    field.addEventListener("change", commitModelValue, true);
     field.addEventListener("change", (event) => event.stopPropagation());
     field.addEventListener("focus", onFocus);
     field.addEventListener("blur", onBlur);
@@ -10961,17 +10980,15 @@ function useEvent(fieldRef, state2, props2, trigger, triggerInput, beforeInput) 
 function useField(props2, rootRef, emit2, beforeInput) {
   UniViewJSBridgeSubscribe();
   const { fieldRef, state: state2, trigger } = useBase(props2, rootRef, emit2);
-  const { triggerInput } = useValueSync(props2, state2, emit2, trigger, fieldRef);
+  const valueSync = useValueSync(props2, state2, emit2, trigger, fieldRef);
   useAutoFocus(props2, fieldRef);
   useKeyboard$1(props2, fieldRef);
-  const { state: scopedAttrsState } = useScopedAttrs();
   useFormField("name", state2);
-  useEvent(fieldRef, state2, props2, trigger, triggerInput, beforeInput);
+  useEvent(fieldRef, state2, props2, trigger, valueSync, beforeInput);
   const fixDisabledColor = String(navigator.vendor).indexOf("Apple") === 0 && CSS.supports("image-orientation:from-image");
   return {
     fieldRef,
     state: state2,
-    scopedAttrsState,
     fixDisabledColor,
     trigger
   };
@@ -11119,52 +11136,57 @@ function useInput(props2, { emit: emit2, expose }) {
   let cache = useCache(props2, type);
   let resetCache = { fn: null };
   const rootRef = ref(null);
-  const { fieldRef, state: state2, scopedAttrsState, fixDisabledColor, trigger } = useField(props2, rootRef, emit2, (event, state22) => {
-    const input = event.target;
-    if (type.value === "number") {
-      if (resetCache.fn) {
-        input.removeEventListener("blur", resetCache.fn);
-        resetCache.fn = null;
-      }
-      if (input.validity && !input.validity.valid) {
-        if ((!cache.value || !input.value) && event.data === "-" || cache.value[0] === "-" && event.inputType === "deleteContentBackward") {
-          cache.value = "-";
-          state22.value = "";
-          resetCache.fn = () => {
-            cache.value = input.value = "";
-          };
-          input.addEventListener("blur", resetCache.fn);
+  const { fieldRef, state: state2, fixDisabledColor, trigger } = useField(
+    props2,
+    rootRef,
+    emit2,
+    (event, state22) => {
+      const input = event.target;
+      if (type.value === "number") {
+        if (resetCache.fn) {
+          input.removeEventListener("blur", resetCache.fn);
+          resetCache.fn = null;
+        }
+        if (input.validity && !input.validity.valid) {
+          if ((!cache.value || !input.value) && event.data === "-" || cache.value[0] === "-" && event.inputType === "deleteContentBackward") {
+            cache.value = "-";
+            state22.value = "";
+            resetCache.fn = () => {
+              cache.value = input.value = "";
+            };
+            input.addEventListener("blur", resetCache.fn);
+            return false;
+          }
+          const res = resolveDigitDecimalPoint(
+            event,
+            cache,
+            state22,
+            input,
+            resetCache
+          );
+          if (typeof res === "boolean")
+            return res;
+          cache.value = state22.value = input.value = cache.value === "-" ? "" : cache.value;
+          return false;
+        } else {
+          const res = resolveDigitDecimalPoint(
+            event,
+            cache,
+            state22,
+            input,
+            resetCache
+          );
+          if (typeof res === "boolean")
+            return res;
+          cache.value = input.value;
+        }
+        if (state22.maxlength > 0 && input.value.length > state22.maxlength && !isPaste(event)) {
+          input.value = cache.value = state22.value;
           return false;
         }
-        const res = resolveDigitDecimalPoint(
-          event,
-          cache,
-          state22,
-          input,
-          resetCache
-        );
-        if (typeof res === "boolean")
-          return res;
-        cache.value = state22.value = input.value = cache.value === "-" ? "" : cache.value;
-        return false;
-      } else {
-        const res = resolveDigitDecimalPoint(
-          event,
-          cache,
-          state22,
-          input,
-          resetCache
-        );
-        if (typeof res === "boolean")
-          return res;
-        cache.value = input.value;
-      }
-      if (state22.maxlength > 0 && input.value.length > state22.maxlength && !isPaste(event)) {
-        input.value = cache.value = state22.value;
-        return false;
       }
     }
-  });
+  );
   watch(
     () => state2.value,
     (value) => {
@@ -11223,7 +11245,6 @@ function useInput(props2, { emit: emit2, expose }) {
     rootRef,
     fieldRef,
     state: state2,
-    scopedAttrsState,
     fixDisabledColor,
     type,
     autocomplete,
@@ -11243,7 +11264,6 @@ const Input = /* @__PURE__ */ defineBuiltInComponent({
       rootRef,
       fieldRef,
       state: state2,
-      scopedAttrsState,
       fixDisabledColor,
       type,
       autocomplete,
@@ -11253,6 +11273,9 @@ const Input = /* @__PURE__ */ defineBuiltInComponent({
       onKeyUpEnter,
       onInput
     } = useInput(props2, context);
+    const {
+      state: scopedAttrsState
+    } = useScopedAttrs();
     return () => {
       let inputNode = props2.disabled && fixDisabledColor ? createVNode("input", {
         "key": "disabled-input",
@@ -16842,7 +16865,12 @@ const emits = ["confirm", "change", "linechange", ...emit];
 function useTextarea(props2, { emit: emit2, expose }) {
   const rootRef = ref(null);
   const wrapperRef = ref(null);
-  const { fieldRef, state: state2, scopedAttrsState, fixDisabledColor, trigger } = useField(props2, rootRef, emit2);
+  const { fieldRef, state: state2, fixDisabledColor, trigger } = useField(
+    props2,
+    rootRef,
+    emit2
+  );
+  const { state: scopedAttrsState } = useScopedAttrs();
   const valueCompute = computed(() => state2.value.split(LINEFEED));
   const isDone = computed(() => ConfirmTypes.includes(props2.confirmType));
   const heightRef = ref(0);

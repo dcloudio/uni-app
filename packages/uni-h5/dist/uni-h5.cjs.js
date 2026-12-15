@@ -3479,6 +3479,14 @@ function useImageSize(rootRef, props2, state) {
     resetSize
   };
 }
+function useScopedAttrs() {
+  const state = vue.reactive({
+    attrs: {}
+  });
+  return {
+    state
+  };
+}
 function throttle(fn, wait) {
   let last = 0;
   let timeout;
@@ -3513,14 +3521,6 @@ function useUserAction() {
      * 是否用户激活
      */
     userAction: false
-  });
-  return {
-    state
-  };
-}
-function useScopedAttrs() {
-  const state = vue.reactive({
-    attrs: {}
   });
   return {
     state
@@ -3578,9 +3578,10 @@ function getValueString(value, type, maxlength) {
     value = "";
   }
   const valueStr = value === null || value === void 0 ? "" : String(value);
-  {
+  if (maxlength == void 0 || maxlength < 0) {
     return valueStr;
   }
+  return valueStr.slice(0, maxlength);
 }
 const INPUT_MODES = [
   "none",
@@ -3601,6 +3602,9 @@ const props$i = /* @__PURE__ */ shared.extend(
     },
     modelValue: {
       type: [String, Number]
+    },
+    modelModifiers: {
+      type: Object
     },
     value: {
       type: [String, Number]
@@ -3771,9 +3775,15 @@ function useValueSync(props2, state, emit2, trigger, fieldRef) {
   }
   vue.watch(() => props2.modelValue, valueChangeFn);
   vue.watch(() => props2.value, valueChangeFn);
+  const isLazyModel = () => {
+    var _a;
+    return ((_a = props2.modelModifiers) == null ? void 0 : _a.lazy) === true;
+  };
   const triggerInputFn = throttle((event, detail) => {
     valueChangeFn.cancel();
-    emit2("update:modelValue", detail.value);
+    if (!isLazyModel()) {
+      emit2("update:modelValue", detail.value);
+    }
     emit2("update:value", detail.value);
     trigger("input", event, detail);
   }, 100);
@@ -3785,10 +3795,18 @@ function useValueSync(props2, state, emit2, trigger, fieldRef) {
       triggerInputFn.flush();
     }
   };
-  return {
-    trigger,
-    triggerInput
+  const commitModelValue = () => {
+    if (state.composing || !isLazyModel())
+      return;
+    const field = fieldRef.value;
+    if (!field)
+      return;
+    triggerInputFn.flush();
+    const value = getValueString(field.value, props2.type, state.maxlength);
+    state.value = value;
+    emit2("update:modelValue", value);
   };
+  return { triggerInput, commitModelValue };
 }
 function useAutoFocus(props2, fieldRef) {
   useUserAction();
@@ -3823,7 +3841,7 @@ function useAutoFocus(props2, fieldRef) {
     }
   );
 }
-function useEvent(fieldRef, state, props2, trigger, triggerInput, beforeInput) {
+function useEvent(fieldRef, state, props2, trigger, { triggerInput, commitModelValue }, beforeInput) {
   function checkSelection() {
     const field = fieldRef.value;
     if (field && state.focus && state.selectionStart > -1 && state.selectionEnd > -1 && typeof field.selectionStart === "number") {
@@ -3884,6 +3902,7 @@ function useEvent(fieldRef, state, props2, trigger, triggerInput, beforeInput) {
         cursor: getFieldSelectionEnd(event.target)
       });
     };
+    field.addEventListener("change", commitModelValue, true);
     field.addEventListener("change", (event) => event.stopPropagation());
     field.addEventListener("focus", onFocus);
     field.addEventListener("blur", onBlur);
@@ -3917,17 +3936,15 @@ function useEvent(fieldRef, state, props2, trigger, triggerInput, beforeInput) {
 function useField(props2, rootRef, emit2, beforeInput) {
   UniViewJSBridgeSubscribe();
   const { fieldRef, state, trigger } = useBase(props2, rootRef, emit2);
-  const { triggerInput } = useValueSync(props2, state, emit2, trigger, fieldRef);
+  const valueSync = useValueSync(props2, state, emit2, trigger, fieldRef);
   useAutoFocus(props2, fieldRef);
   useKeyboard$1(props2, fieldRef);
-  const { state: scopedAttrsState } = useScopedAttrs();
   useFormField("name", state);
-  useEvent(fieldRef, state, props2, trigger, triggerInput, beforeInput);
+  useEvent(fieldRef, state, props2, trigger, valueSync, beforeInput);
   const fixDisabledColor = false;
   return {
     fieldRef,
     state,
-    scopedAttrsState,
     fixDisabledColor,
     trigger
   };
@@ -4061,52 +4078,57 @@ function useInput(props2, { emit: emit2, expose }) {
   let cache = useCache(props2, type);
   let resetCache = { fn: null };
   const rootRef = vue.ref(null);
-  const { fieldRef, state, scopedAttrsState, fixDisabledColor, trigger } = useField(props2, rootRef, emit2, (event, state2) => {
-    const input = event.target;
-    if (type.value === "number") {
-      if (resetCache.fn) {
-        input.removeEventListener("blur", resetCache.fn);
-        resetCache.fn = null;
-      }
-      if (input.validity && !input.validity.valid) {
-        if ((!cache.value || !input.value) && event.data === "-" || cache.value[0] === "-" && event.inputType === "deleteContentBackward") {
-          cache.value = "-";
-          state2.value = "";
-          resetCache.fn = () => {
-            cache.value = input.value = "";
-          };
-          input.addEventListener("blur", resetCache.fn);
+  const { fieldRef, state, fixDisabledColor, trigger } = useField(
+    props2,
+    rootRef,
+    emit2,
+    (event, state2) => {
+      const input = event.target;
+      if (type.value === "number") {
+        if (resetCache.fn) {
+          input.removeEventListener("blur", resetCache.fn);
+          resetCache.fn = null;
+        }
+        if (input.validity && !input.validity.valid) {
+          if ((!cache.value || !input.value) && event.data === "-" || cache.value[0] === "-" && event.inputType === "deleteContentBackward") {
+            cache.value = "-";
+            state2.value = "";
+            resetCache.fn = () => {
+              cache.value = input.value = "";
+            };
+            input.addEventListener("blur", resetCache.fn);
+            return false;
+          }
+          const res = resolveDigitDecimalPoint(
+            event,
+            cache,
+            state2,
+            input,
+            resetCache
+          );
+          if (typeof res === "boolean")
+            return res;
+          cache.value = state2.value = input.value = cache.value === "-" ? "" : cache.value;
+          return false;
+        } else {
+          const res = resolveDigitDecimalPoint(
+            event,
+            cache,
+            state2,
+            input,
+            resetCache
+          );
+          if (typeof res === "boolean")
+            return res;
+          cache.value = input.value;
+        }
+        if (state2.maxlength > 0 && input.value.length > state2.maxlength && !isPaste(event)) {
+          input.value = cache.value = state2.value;
           return false;
         }
-        const res = resolveDigitDecimalPoint(
-          event,
-          cache,
-          state2,
-          input,
-          resetCache
-        );
-        if (typeof res === "boolean")
-          return res;
-        cache.value = state2.value = input.value = cache.value === "-" ? "" : cache.value;
-        return false;
-      } else {
-        const res = resolveDigitDecimalPoint(
-          event,
-          cache,
-          state2,
-          input,
-          resetCache
-        );
-        if (typeof res === "boolean")
-          return res;
-        cache.value = input.value;
-      }
-      if (state2.maxlength > 0 && input.value.length > state2.maxlength && !isPaste(event)) {
-        input.value = cache.value = state2.value;
-        return false;
       }
     }
-  });
+  );
   vue.watch(
     () => state.value,
     (value) => {
@@ -4165,7 +4187,6 @@ function useInput(props2, { emit: emit2, expose }) {
     rootRef,
     fieldRef,
     state,
-    scopedAttrsState,
     fixDisabledColor,
     type,
     autocomplete,
@@ -4185,7 +4206,6 @@ const Input = /* @__PURE__ */ defineBuiltInComponent({
       rootRef,
       fieldRef,
       state,
-      scopedAttrsState,
       fixDisabledColor,
       type,
       autocomplete,
@@ -4195,6 +4215,9 @@ const Input = /* @__PURE__ */ defineBuiltInComponent({
       onKeyUpEnter,
       onInput
     } = useInput(props2, context);
+    const {
+      state: scopedAttrsState
+    } = useScopedAttrs();
     return () => {
       let inputNode = props2.disabled && fixDisabledColor ? vue.createVNode("input", {
         "key": "disabled-input",
@@ -8199,7 +8222,12 @@ const emits = ["confirm", "change", "linechange", ...emit];
 function useTextarea(props2, { emit: emit2, expose }) {
   const rootRef = vue.ref(null);
   const wrapperRef = vue.ref(null);
-  const { fieldRef, state, scopedAttrsState, fixDisabledColor, trigger } = useField(props2, rootRef, emit2);
+  const { fieldRef, state, fixDisabledColor, trigger } = useField(
+    props2,
+    rootRef,
+    emit2
+  );
+  const { state: scopedAttrsState } = useScopedAttrs();
   const valueCompute = vue.computed(() => state.value.split(uniShared.LINEFEED));
   const isDone = vue.computed(() => ConfirmTypes.includes(props2.confirmType));
   const heightRef = vue.ref(0);

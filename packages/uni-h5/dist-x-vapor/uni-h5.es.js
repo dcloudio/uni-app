@@ -1,8 +1,8 @@
 import { getGlobal, UTS as UTS$1, UTSJSONObject, UTSValueIterable, UniError as UniError$1, getUniElementPage, initVaporDataset, once, UNI_STORAGE_LOCALE, I18N_JSON_DELIMITERS, Emitter, passive, resolveComponentInstance, isComponentInternalInstance, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, removeLeadingSlash, ON_SHOW, ON_HIDE, ON_RESIZE, ON_APP_ENTER_FOREGROUND, ON_APP_ENTER_BACKGROUND, ON_PAGE_SCROLL, ON_REACH_BOTTOM, EventChannel, LINEFEED, parseQuery, NAVBAR_HEIGHT, ON_ERROR, callOptions, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, getLen, getCustomDataset, createUniDOMStringMap, parseUrl, decodedQuery, stringifyQuery as stringifyQuery$1, ON_THEME_CHANGE, ON_REACH_BOTTOM_DISTANCE, normalizeTitleColor, setUniElementPage, ON_UNLOAD, SCHEME_RE, DATA_RE, addFont, ON_NAVIGATION_BAR_CHANGE, RESPONSIVE_MIN_WIDTH, createUniAppMethodWarningProxy, debounce, WEB_INVOKE_APPSERVICE, ON_WEB_INVOKE_APP_SERVICE, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_PULL_DOWN_REFRESH, PRIMARY_COLOR, ON_LOAD, ON_READY, isUniLifecycleHook, invokeCreateErrorHandler, invokeCreateVueAppHook, ON_HOST_THEME_CHANGE, OFF_HOST_THEME_CHANGE, OFF_THEME_CHANGE, updateElementStyle, onCreateVueApp } from "@dcloudio/uni-shared";
 import { UTS as UTS2, UTSJSONObject as UTSJSONObject2, UTSValueIterable as UTSValueIterable2, UniError as UniError2, onCreateVueApp as onCreateVueApp2 } from "@dcloudio/uni-shared";
 import * as Vue from "vue";
-import { defineVaporComponent, createPlainElement, initUniElement, template, withModifiers, setAttr, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, Fragment, EffectScope, createTemplateRefSetter, child, applyVShow, txt, renderEffect, setDynamicProps, setInsertionState, createIf, on as on$1, setBlockKey, setValue as setValue$1, setProp, setStyle, onActivated, next, setClassName, shallowRef, watchEffect, provide, injectHook, isReactive, onBeforeDeactivate, markRaw, onScopeDispose, querySelectorInComponent, querySelectorAllInComponent, createFor, setClass, extend as extend$1, VaporKeepAlive, unref, createDynamicComponent, setText, toDisplayString, initUniPageHooks, onBeforeActivate, createComponent as createComponent$1, setHtml, onUnmounted, toRaw, createKeyedFragment, createTextNode, remove as remove$1, effectScope, insert, syncSelectValue, onDeactivated, initUniElementType, setHover, withComponentId, createComponentWithFallback, createSlot, setStaticTemplateRef, useAttrs as useAttrs$1, useSlots, normalizeUniText, getBlockFirstNode, isInSSRComponentSetup, queuePostFlushCb, logError, setUniPageHooksInitializer, setRealPathResolver, setNativeEventNormalizer, createVaporApp, VaporTransition, nthChild, setTextMaxLines, withImageEventDetail, setImageMode, setImageSrc } from "vue";
-import { capitalize, camelize, isArray, isString, extend, remove, isPlainObject, isFunction, hyphenate, hasOwn, isObject, toRawType, makeMap as makeMap$1, isPromise, invokeArrayFns as invokeArrayFns$1, EMPTY_OBJ, Namespaces } from "@vue/shared";
+import { defineVaporComponent, createPlainElement, initUniElement, template, withModifiers, setAttr, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, Fragment, EffectScope, setInsertionState, insert, createIf, createTemplateRefSetter, on as on$1, renderEffect, setDynamicProps, setValue as setValue$1, txt, setStyle, setClass, onActivated, child, next, setClassName, createFor, createComponent as createComponent$1, shallowRef, watchEffect, provide, injectHook, isReactive, onBeforeDeactivate, markRaw, onScopeDispose, querySelectorInComponent, querySelectorAllInComponent, setProp, extend as extend$1, applyVShow, VaporKeepAlive, unref, createDynamicComponent, setText, toDisplayString, initUniPageHooks, onBeforeActivate, setHtml, onUnmounted, toRaw, createKeyedFragment, createTextNode, remove as remove$1, effectScope, syncSelectValue, onDeactivated, initUniElementType, setHover, withComponentId, createComponentWithFallback, createSlot, setStaticTemplateRef, useAttrs as useAttrs$1, useSlots, normalizeUniText, getBlockFirstNode, isInSSRComponentSetup, queuePostFlushCb, logError, setUniPageHooksInitializer, setRealPathResolver, setNativeEventNormalizer, createVaporApp, VaporTransition, nthChild, setTextMaxLines, withImageEventDetail, setImageMode, setImageSrc } from "vue";
+import { capitalize, camelize, isArray, isString, extend, remove, isPlainObject, isFunction, hyphenate, hasOwn, normalizeStyle, isObject, toRawType, makeMap as makeMap$1, isPromise, invokeArrayFns as invokeArrayFns$1, EMPTY_OBJ, Namespaces } from "@vue/shared";
 import { useRoute, isNavigationFailure, VaporRouterView, useRouter, createRouter, createWebHistory, createWebHashHistory } from "vue-router";
 import { initVueI18n, isI18nStr, LOCALE_EN, LOCALE_ES, LOCALE_FR, LOCALE_ZH_HANS, LOCALE_ZH_HANT } from "@dcloudio/uni-i18n";
 const realGlobal = getGlobal();
@@ -130,7 +130,7 @@ function isUniNativeElement(value, tag, marker) {
 const NativeUniElement = UniElement2;
 class UniViewElement extends NativeUniElement {
   static [Symbol.hasInstance](value) {
-    return this === UniViewElement && isUniNativeElement(value, "div", "uni-view") || nativeHasInstance.call(this, value);
+    return this === UniViewElement && (isUniNativeElement(value, "div", "uni-view") || isUniNativeElement(value, "input", "uni-view") && value.hasAttribute("uni-input") || isUniNativeElement(value, "textarea", "uni-view") && value.hasAttribute("uni-textarea")) || nativeHasInstance.call(this, value);
   }
 }
 class UniTextElement extends NativeUniElement {
@@ -176,6 +176,12 @@ function installWebVaporElements(realm) {
             case "iframe":
               marker = "uni-web-view";
               break;
+            case "input":
+              marker = "uni-input";
+              break;
+            case "textarea":
+              marker = "uni-textarea";
+              break;
           }
           if (marker && el.hasAttribute(marker))
             return true;
@@ -215,7 +221,9 @@ function installWebVaporElements(realm) {
     [hosts.HTMLSpanElement, "uni-text", "TEXT"],
     [hosts.HTMLImageElement, "uni-image", "IMAGE"],
     [hosts.HTMLCanvasElement, "uni-canvas", "CANVAS"],
-    [hosts.HTMLIFrameElement, "uni-web-view", "WEB-VIEW"]
+    [hosts.HTMLIFrameElement, "uni-web-view", "WEB-VIEW"],
+    [hosts.HTMLInputElement, "uni-input", "INPUT"],
+    [hosts.HTMLTextAreaElement, "uni-textarea", "TEXTAREA"]
   ]) {
     const prototype = Host.prototype;
     if (!("uniTagName" in prototype)) {
@@ -240,7 +248,8 @@ function installWebVaporElements(realm) {
 }
 class UniInputElement extends UniViewElement {
   static [Symbol.hasInstance](value) {
-    return this === UniInputElement && value instanceof UniViewElement && value.hasAttribute("uni-input") || Function.prototype[Symbol.hasInstance].call(this, value);
+    const el = value;
+    return this === UniInputElement && (el == null ? void 0 : el.nodeType) === 1 && el.hasAttribute("uni-input") && (el.localName === "input" || value instanceof UniViewElement) || Function.prototype[Symbol.hasInstance].call(this, value);
   }
   focus(options) {
     var _a;
@@ -263,7 +272,8 @@ const descriptors$1 = /* @__PURE__ */ (() => ({
 }))();
 function initInputElement(root) {
   initUniElement(root, uniTagName$b);
-  Object.defineProperties(root, descriptors$1);
+  if (root.localName !== "input")
+    Object.defineProperties(root, descriptors$1);
 }
 const isEnableLocale = /* @__PURE__ */ once(
   () => typeof __uniConfig !== "undefined" && __uniConfig.locales && !!Object.keys(__uniConfig.locales).length
@@ -2029,24 +2039,6 @@ function useKeyboard$1(props2, elRef, trigger) {
     (el) => el && initKeyboard(el)
   );
 }
-function useScopedAttrs() {
-  const state = reactive({
-    attrs: {}
-  });
-  onMounted(() => {
-    let instance = getCurrentInstance();
-    while (instance) {
-      const scopeId = instance.type.__scopeId;
-      if (scopeId) {
-        state.attrs[scopeId] = "";
-      }
-      instance = instance.proxy && instance.proxy.$mpType === "page" ? null : instance.parent;
-    }
-  });
-  return {
-    state
-  };
-}
 function useVaporFormField(props2, state) {
   const form = inject("UNI_FORM_CTX", null);
   if (!form)
@@ -2095,7 +2087,7 @@ function getValueString(value, type, maxlength) {
     value = "";
   }
   const valueStr = value === null || value === void 0 ? "" : String(value);
-  if (maxlength == void 0) {
+  if (maxlength == void 0 || maxlength < 0) {
     return valueStr;
   }
   return valueStr.slice(0, maxlength);
@@ -2119,6 +2111,9 @@ const props$a = /* @__PURE__ */ extend(
     },
     modelValue: {
       type: [String, Number]
+    },
+    modelModifiers: {
+      type: Object
     },
     value: {
       type: [String, Number]
@@ -2285,9 +2280,15 @@ function useValueSync(props2, state, emit2, trigger, fieldRef) {
   }
   watch(() => props2.modelValue, valueChangeFn);
   watch(() => props2.value, valueChangeFn);
+  const isLazyModel = () => {
+    var _a;
+    return ((_a = props2.modelModifiers) == null ? void 0 : _a.lazy) === true;
+  };
   const triggerInputFn = throttle((event, detail) => {
     valueChangeFn.cancel();
-    emit2("update:modelValue", detail.value);
+    if (!isLazyModel()) {
+      emit2("update:modelValue", detail.value);
+    }
     emit2("update:value", detail.value);
     trigger("input", event, detail);
   }, 100);
@@ -2299,14 +2300,22 @@ function useValueSync(props2, state, emit2, trigger, fieldRef) {
       triggerInputFn.flush();
     }
   };
+  const commitModelValue = () => {
+    if (state.composing || !isLazyModel())
+      return;
+    const field = fieldRef.value;
+    if (!field)
+      return;
+    triggerInputFn.flush();
+    const value = getValueString(field.value, props2.type, state.maxlength);
+    state.value = value;
+    emit2("update:modelValue", value);
+  };
   onBeforeMount(() => {
     valueChangeFn.cancel();
     triggerInputFn.cancel();
   });
-  return {
-    trigger,
-    triggerInput
-  };
+  return { triggerInput, commitModelValue };
 }
 function useAutoFocus(props2, fieldRef) {
   useUserAction();
@@ -2346,7 +2355,7 @@ function useAutoFocus(props2, fieldRef) {
     }
   });
 }
-function useEvent(fieldRef, state, props2, trigger, triggerInput, beforeInput) {
+function useEvent(fieldRef, state, props2, trigger, { triggerInput, commitModelValue }, beforeInput) {
   function checkSelection() {
     const field = fieldRef.value;
     if (field && state.focus && state.selectionStart > -1 && state.selectionEnd > -1 && typeof field.selectionStart === "number") {
@@ -2407,6 +2416,7 @@ function useEvent(fieldRef, state, props2, trigger, triggerInput, beforeInput) {
         cursor: getFieldSelectionEnd(event.target)
       });
     };
+    field.addEventListener("change", commitModelValue, true);
     field.addEventListener("change", (event) => event.stopPropagation());
     field.addEventListener("focus", onFocus);
     field.addEventListener("blur", onBlur);
@@ -2440,17 +2450,15 @@ function useEvent(fieldRef, state, props2, trigger, triggerInput, beforeInput) {
 function useField(props2, rootRef, emit2, beforeInput) {
   UniViewJSBridgeSubscribe();
   const { fieldRef, state, trigger } = useBase(props2, rootRef, emit2);
-  const { triggerInput } = useValueSync(props2, state, emit2, trigger);
+  const valueSync = useValueSync(props2, state, emit2, trigger, fieldRef);
   useAutoFocus(props2, fieldRef);
   useKeyboard$1(props2, fieldRef);
-  const { state: scopedAttrsState } = useScopedAttrs();
   useVaporFormField(props2, state);
-  useEvent(fieldRef, state, props2, trigger, triggerInput, beforeInput);
+  useEvent(fieldRef, state, props2, trigger, valueSync, beforeInput);
   const fixDisabledColor = String(navigator.vendor).indexOf("Apple") === 0 && CSS.supports("image-orientation:from-image");
   return {
     fieldRef,
     state,
-    scopedAttrsState,
     fixDisabledColor,
     trigger
   };
@@ -2571,11 +2579,16 @@ function useInput(props2, { emit: emit2, expose }) {
   });
   let cache = useCache(props2, type);
   const rootRef = ref(null);
-  const { fieldRef, state, scopedAttrsState, fixDisabledColor, trigger } = useField(props2, rootRef, emit2, (event, state2) => {
-    {
-      return;
+  const { fieldRef, state, fixDisabledColor, trigger } = useField(
+    props2,
+    rootRef,
+    emit2,
+    (event, state2) => {
+      {
+        return;
+      }
     }
-  });
+  );
   watch(
     () => state.value,
     (value) => {
@@ -2634,7 +2647,6 @@ function useInput(props2, { emit: emit2, expose }) {
     rootRef,
     fieldRef,
     state,
-    scopedAttrsState,
     fixDisabledColor,
     type,
     autocomplete,
@@ -2772,94 +2784,154 @@ function setNodes(anchor, ...values) {
 function createNodes(...values) {
   return resolveValues(values);
 }
-const _t0$i = template("<input tabindex=-1 class=uni-input-input>");
-const _t1$9 = template("<input class=uni-input-input>");
-const _t2$6 = template("<form action novalidate class=uni-input-form> ");
-const _t3$6 = template("<div uni-input uni-view><div class=uni-input-wrapper><div> </div>", 1);
+const _t0$i = template("<input>", 1);
+const _t1$9 = template("<div> ", 1);
+const _t2$6 = template("<div>", 1);
+const vaporProps$1 = /* @__PURE__ */ extend({}, props$9, {
+  placeholderClass: String,
+  placeholderStyle: String
+});
 const __syscom_0$2 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Input",
-  props: props$9,
-  emits: emits$2,
+  props: vaporProps$1,
+  externalClasses: ["class", "placeholder-class"],
+  inheritAttrs: false,
+  // 原生 change 由 useField 拦截，避免在原生根节点上额外调用组件监听器。
+  emits: ["change", ...emits$2],
   rootElement: {
     name: "uni-input",
     class: UniInputElement
   },
   setup(props2, context) {
-    const { rootRef, fieldRef, state, scopedAttrsState, fixDisabledColor, type, autocomplete, inputmode, cache, step, onKeyUpEnter, onInput } = useInput(props2, context);
-    const renderInput = () => (() => {
-      const _setTemplateRef = createTemplateRefSetter();
-      const _n0 = createIf(() => props2.disabled && fixDisabledColor, () => {
-        const _n2 = _t0$i();
-        setBlockKey(_n2, "disabled-input");
-        on$1(
-          _n2,
-          // fix: 禁止 readonly 状态获取焦点
-          "focus",
-          (event) => event.target.blur()
-        );
-        renderEffect(() => {
-          setValue$1(_n2, state.value);
-          setProp(_n2, "readonly", !!props2.disabled);
-          setProp(_n2, "type", type.value);
-          setProp(_n2, "maxlength", state.maxlength);
-          setProp(_n2, "step", step.value);
-          setStyle(_n2, props2.cursorColor ? { caretColor: props2.cursorColor } : {});
-          setProp(_n2, "inputmode", inputmode.value);
-          _setTemplateRef(_n2, fieldRef);
+    const { rootRef, fieldRef, state, fixDisabledColor, type, autocomplete, inputmode, cache, step, onKeyUpEnter, onInput } = useInput(props2, context);
+    const wrapped = !!(props2.placeholderClass || props2.placeholderStyle);
+    const showPlaceholder = computed(() => !!props2.placeholder && !state.value.length && cache.value !== "-" && !cache.value.includes("."));
+    const readonly = computed(() => !!props2.disabled && fixDisabledColor);
+    const isSearch = computed(() => props2.confirmType === "search");
+    const onFieldInput = withModifiers(onInput, ["stop"]);
+    if (fixDisabledColor) {
+      watch(readonly, (disabled) => {
+        var _a;
+        if (disabled)
+          (_a = fieldRef.value) == null ? void 0 : _a.blur();
+      }, { flush: "post" });
+    }
+    const nativeAttrs = computed(() => {
+      const attrs2 = extend({}, context.attrs);
+      const protectedAttrs = {
+        disabled: !!props2.disabled,
+        form: isSearch.value,
+        readonly: readonly.value,
+        tabindex: readonly.value
+      };
+      for (const [key, value] of Object.entries(attrs2)) {
+        const name = key.replace(/^[.^]/, "").toLowerCase();
+        if (!hasOwn(protectedAttrs, name))
+          continue;
+        delete attrs2[key];
+        if (!protectedAttrs[name] && !(name === "form" && key.startsWith("."))) {
+          attrs2[name] = value;
+        }
+      }
+      if (props2.cursorColor) {
+        const style = normalizeStyle([attrs2.style]);
+        delete style["caret-color"];
+        style.caretColor = props2.cursorColor;
+        attrs2.style = style;
+      }
+      return attrs2;
+    });
+    const serverValue = {};
+    function renderField() {
+      const field = (() => {
+        const _setTemplateRef = createTemplateRefSetter();
+        const _n0 = _t0$i();
+        on$1(_n0, "input", (event) => {
+          if (!readonly.value)
+            onFieldInput(event);
         });
-        return _n2;
-      }, () => {
-        const _n4 = _t1$9();
-        setBlockKey(_n4, "input");
-        on$1(_n4, "input", withModifiers(onInput, ["stop"]));
-        on$1(_n4, "keyup", onKeyUpEnter);
-        renderEffect(() => {
-          setValue$1(_n4, state.value);
-          setProp(_n4, "disabled", !!props2.disabled);
-          setProp(_n4, "type", type.value);
-          setProp(_n4, "maxlength", state.maxlength);
-          setProp(_n4, "step", step.value);
-          setProp(_n4, "enterkeyhint", props2.confirmType);
-          setProp(_n4, "pattern", props2.type === "number" ? "[0-9]*" : void 0);
-          setStyle(_n4, props2.cursorColor ? { caretColor: props2.cursorColor } : {});
-          setProp(_n4, "autocomplete", autocomplete.value);
-          setProp(_n4, "inputmode", inputmode.value);
-          _setTemplateRef(_n4, fieldRef);
+        on$1(_n0, "focus", (event) => {
+          if (readonly.value)
+            event.target.blur();
         });
-        return _n4;
-      }, 261);
-      return _n0;
-    })();
-    const root = (() => {
-      const _setTemplateRef = createTemplateRefSetter();
-      const _n7 = _t3$6();
-      const _n6 = child(_n7);
-      const _n0 = child(_n6);
-      applyVShow(_n0, () => !(state.value.length || cache.value === "-" || cache.value.includes(".")));
-      const _x0 = txt(_n0);
-      setNodes(_x0, () => props2.placeholder);
-      renderEffect(() => {
-        setAttr(_n7, "uni-disabled", props2.disabled ? "" : void 0);
-        setDynamicProps(_n0, [scopedAttrsState.attrs, {
-          style: props2.placeholderStyle,
-          class: ["uni-input-placeholder", props2.placeholderClass]
-        }]);
-      });
-      setInsertionState(_n6, 1);
-      createIf(() => props2.confirmType === "search", () => {
-        const _n3 = _t2$6();
-        on$1(_n3, "submit", (event) => event.preventDefault());
-        const _x3 = txt(_n3);
-        setNodes(_x3, () => renderInput());
-        return _n3;
-      }, () => {
-        const _n5 = createNodes(() => renderInput());
-        return _n5;
-      }, 265);
-      renderEffect(() => _setTemplateRef(_n7, rootRef));
-      return _n7;
-    })();
+        on$1(_n0, "keyup", (event) => {
+          if (readonly.value)
+            return;
+          if (!wrapped && event.key === "Enter") {
+            event.stopImmediatePropagation();
+          }
+          onKeyUpEnter(event);
+        });
+        renderEffect(() => {
+          setDynamicProps(_n0, [
+            {
+              "uni-input": wrapped ? void 0 : "",
+              "uni-view": wrapped ? void 0 : "",
+              "uni-disabled": !wrapped && props2.disabled ? "" : void 0
+            },
+            serverValue,
+            {
+              class: "uni-input-input",
+              style: wrapped && props2.cursorColor ? { caretColor: props2.cursorColor } : void 0,
+              placeholder: wrapped ? void 0 : props2.placeholder,
+              form: isSearch.value ? "" : void 0,
+              disabled: !!props2.disabled && !readonly.value,
+              readonly: readonly.value,
+              tabindex: readonly.value ? -1 : void 0,
+              type: type.value,
+              maxlength: state.maxlength,
+              step: step.value,
+              enterkeyhint: readonly.value ? void 0 : props2.confirmType,
+              pattern: !readonly.value && props2.type === "number" ? "[0-9]*" : void 0,
+              autocomplete: readonly.value ? void 0 : autocomplete.value,
+              inputmode: inputmode.value
+            },
+            wrapped ? {} : nativeAttrs.value
+          ]);
+          _setTemplateRef(_n0, fieldRef);
+        });
+        return _n0;
+      })();
+      {
+        renderEffect(() => {
+          void type.value;
+          setValue$1(field, state.value);
+        });
+      }
+      return field;
+    }
+    function renderPlaceholder() {
+      return (() => {
+        const _n0 = _t1$9();
+        const _x0 = txt(_n0);
+        setNodes(_x0, () => props2.placeholder);
+        renderEffect(() => {
+          setStyle(_n0, props2.placeholderStyle);
+          setClass(_n0, ["uni-input-placeholder", props2.placeholderClass]);
+        });
+        return _n0;
+      })();
+    }
+    function renderWrapper() {
+      return (() => {
+        const _n0 = _t2$6();
+        renderEffect(() => setDynamicProps(_n0, [{
+          "uni-input": "",
+          "uni-view": "",
+          "uni-disabled": props2.disabled ? "" : void 0
+        }, context.attrs]));
+        return _n0;
+      })();
+    }
+    const root = wrapped ? renderWrapper() : renderField();
+    if (wrapped) {
+      setInsertionState(root);
+      insert(renderField(), root);
+      setInsertionState(root, 1);
+      createIf(() => showPlaceholder.value, renderPlaceholder);
+    }
     initInputElement(root);
+    rootRef.value = root;
     return root;
   }
 });
@@ -2939,7 +3011,8 @@ const ResizeSensor = /* @__PURE__ */ defineBuiltInComponent({
 });
 class UniTextareaElement extends UniViewElement {
   static [Symbol.hasInstance](value) {
-    return this === UniTextareaElement && value instanceof UniViewElement && value.hasAttribute("uni-textarea") || Function.prototype[Symbol.hasInstance].call(this, value);
+    const el = value;
+    return this === UniTextareaElement && (el == null ? void 0 : el.nodeType) === 1 && el.hasAttribute("uni-textarea") && (el.localName === "textarea" || value instanceof UniViewElement) || Function.prototype[Symbol.hasInstance].call(this, value);
   }
   focus(options) {
     var _a;
@@ -2961,6 +3034,8 @@ function setValue(value) {
 }
 function initTextareaElement(root, state) {
   initUniElement(root, uniTagName$a);
+  if (root.localName === "textarea")
+    return;
   Object.defineProperties(root, descriptors);
   Object.defineProperty(root, "value", {
     get: () => state.value,
@@ -2994,7 +3069,11 @@ const emits$1 = ["confirm", "change", "linechange", ...emit];
 function useTextarea(props2, { emit: emit2, expose }) {
   const rootRef = ref(null);
   const wrapperRef = ref(null);
-  const { fieldRef, state, scopedAttrsState, fixDisabledColor, trigger } = useField(props2, rootRef, emit2);
+  const { fieldRef, state, fixDisabledColor, trigger } = useField(
+    props2,
+    rootRef,
+    emit2
+  );
   const valueCompute = computed(() => state.value.split(LINEFEED));
   const isDone = computed(() => ConfirmTypes.includes(props2.confirmType));
   const heightRef = ref(0);
@@ -3005,6 +3084,8 @@ function useTextarea(props2, { emit: emit2, expose }) {
       const el = rootRef.value;
       const lineEl = lineRef.value;
       const wrapper = wrapperRef.value;
+      if (!height || !el || !lineEl || !wrapper)
+        return;
       let lineHeight = parseFloat(getComputedStyle(el).lineHeight);
       if (isNaN(lineHeight)) {
         lineHeight = lineEl.offsetHeight;
@@ -3024,6 +3105,8 @@ function useTextarea(props2, { emit: emit2, expose }) {
     () => props2.autoHeight,
     (autoHeight) => {
       const wrapper = wrapperRef.value;
+      if (!wrapper)
+        return;
       if (autoHeight) {
         wrapper.style.height = heightRef.value + "px";
       } else {
@@ -3079,7 +3162,6 @@ function useTextarea(props2, { emit: emit2, expose }) {
     wrapperRef,
     fieldRef,
     state,
-    scopedAttrsState,
     fixDisabledColor,
     valueCompute,
     lineRef,
@@ -3089,125 +3171,194 @@ function useTextarea(props2, { emit: emit2, expose }) {
     onKeyUpEnter
   };
 }
-const _t0$g = template("<textarea tabindex=-1>");
-const _t1$8 = template("<textarea>");
-const _t2$5 = template("<form action class=uni-input-form> ");
-const _t3$5 = template("<div uni-textarea uni-view><div class=uni-textarea-wrapper><div> </div><div class=uni-textarea-line> </div><div> </div>", 1);
-const _t4$5 = template("<div>", 1);
+const _t0$g = template("<textarea>", 1);
+const _t1$8 = template("<div> ", 1);
+const _t2$5 = template("<div class=uni-textarea-line> ", 1);
+const _t3$5 = template("<div>", 1);
+const linechangeListener = Function;
+const vaporProps = /* @__PURE__ */ extend({}, props$8, {
+  placeholderClass: String,
+  placeholderStyle: String,
+  // 监听器同时作为 prop 读取，按需保留行数测量层。
+  onLinechange: linechangeListener,
+  onLinechangeOnce: linechangeListener
+});
 const __syscom_0$1 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Textarea",
-  props: props$8,
+  props: vaporProps,
   emits: emits$1,
+  externalClasses: ["class", "placeholder-class"],
+  inheritAttrs: false,
   rootElement: {
     name: "uni-textarea",
     class: UniTextareaElement
   },
   setup(props2, context) {
-    const { rootRef, wrapperRef, fieldRef, state, scopedAttrsState, fixDisabledColor, valueCompute, lineRef, onResize: onResize2, onChange: onChange2, onKeyDownEnter, onKeyUpEnter } = useTextarea(props2, context);
-    const renderTextarea = () => (() => {
-      const _setTemplateRef = createTemplateRefSetter();
-      const _n0 = createIf(() => props2.disabled && fixDisabledColor, () => {
-        const _n2 = _t0$g();
-        setBlockKey(_n2, "disabled-textarea");
-        on$1(
-          _n2,
-          // fix: 禁止 readonly 状态获取焦点
-          "focus",
-          (event) => event.target.blur()
-        );
-        renderEffect(() => {
-          setValue$1(_n2, state.value);
-          setProp(_n2, "readonly", !!props2.disabled);
-          setProp(_n2, "maxlength", state.maxlength);
-          setClassName(_n2, 1 | (fixMargin ? 2 : 0), [" uni-textarea-textarea", " uni-textarea-textarea-fix-margin"]);
-          setStyle(_n2, {
-            overflowY: props2.autoHeight ? "hidden" : "auto",
-            /* eslint-disable no-restricted-syntax */
-            ...props2.cursorColor && { caretColor: props2.cursorColor }
-          });
-          _setTemplateRef(_n2, fieldRef);
+    const { rootRef, wrapperRef: heightTargetRef, fieldRef, state, fixDisabledColor, valueCompute, lineRef, onResize: onResize2, onChange: onChange2, onKeyDownEnter, onKeyUpEnter } = useTextarea(props2, context);
+    const customPlaceholder = !!(props2.placeholderClass || props2.placeholderStyle);
+    const measure = !!(props2.autoHeight || props2.onLinechange || props2.onLinechangeOnce);
+    const wrapped = customPlaceholder || measure;
+    const showPlaceholder = computed(() => !!props2.placeholder && !state.value.length);
+    const readonly = computed(() => !!props2.disabled && fixDisabledColor);
+    const isSearch = computed(() => props2.confirmType === "search");
+    if (fixDisabledColor) {
+      watch(readonly, (disabled) => {
+        var _a;
+        if (disabled)
+          (_a = fieldRef.value) == null ? void 0 : _a.blur();
+      }, { flush: "post" });
+    }
+    const nativeAttrs = computed(() => {
+      const attrs2 = extend({}, context.attrs);
+      const protectedAttrs = {
+        disabled: !!props2.disabled,
+        form: isSearch.value,
+        readonly: readonly.value,
+        tabindex: readonly.value
+      };
+      for (const [key, value] of Object.entries(attrs2)) {
+        const name = key.replace(/^[.^]/, "").toLowerCase();
+        if (!hasOwn(protectedAttrs, name))
+          continue;
+        delete attrs2[key];
+        if (!protectedAttrs[name] && !(name === "form" && key.startsWith("."))) {
+          attrs2[name] = value;
+        }
+      }
+      if (props2.cursorColor) {
+        const style = normalizeStyle([attrs2.style]);
+        delete style["caret-color"];
+        style.caretColor = props2.cursorColor;
+        attrs2.style = style;
+      }
+      return attrs2;
+    });
+    function renderField() {
+      const field = (() => {
+        const _setTemplateRef = createTemplateRefSetter();
+        const _n0 = _t0$g();
+        on$1(_n0, "focus", (event) => {
+          if (readonly.value)
+            event.target.blur();
         });
-        return _n2;
-      }, () => {
-        const _n4 = _t1$8();
-        setBlockKey(_n4, "textarea");
-        on$1(_n4, "keydown", onKeyDownEnter);
-        on$1(_n4, "keyup", onKeyUpEnter);
-        on$1(_n4, "change", onChange2);
-        renderEffect(() => {
-          setValue$1(_n4, state.value);
-          setProp(_n4, "disabled", !!props2.disabled);
-          setProp(_n4, "maxlength", state.maxlength);
-          setProp(_n4, "enterkeyhint", props2.confirmType);
-          setProp(_n4, "inputmode", props2.inputmode);
-          setClassName(_n4, 1 | (fixMargin ? 2 : 0), [" uni-textarea-textarea", " uni-textarea-textarea-fix-margin"]);
-          setStyle(_n4, {
-            overflowY: props2.autoHeight ? "hidden" : "auto",
-            /* eslint-disable no-restricted-syntax */
-            ...props2.cursorColor && { caretColor: props2.cursorColor }
-          });
-          _setTemplateRef(_n4, fieldRef);
+        on$1(_n0, "keydown", (event) => {
+          if (!readonly.value)
+            onKeyDownEnter(event);
         });
-        return _n4;
-      }, 261);
-      return _n0;
-    })();
-    const root = (() => {
-      const _setTemplateRef = createTemplateRefSetter();
-      const _n11 = _t3$5();
-      const _n10 = child(_n11);
-      const _n0 = child(_n10);
-      const _n1 = next(_n0);
-      const _n4 = next(_n1);
-      const _n2 = child(_n4, true);
-      applyVShow(_n0, () => !state.value.length);
-      const _x0 = txt(_n0);
-      setNodes(_x0, () => props2.placeholder);
-      setNodes(_n2, () => valueCompute.value.map((item) => (() => {
-        const _n52 = _t4$5();
-        setInsertionState(_n52);
-        createIf(() => item.trim(), () => {
-          const _n22 = createNodes(() => item);
-          return _n22;
-        }, () => {
-          const _n42 = createNodes(".");
-          return _n42;
-        }, 266);
-        return _n52;
-      })()));
-      renderEffect(() => {
-        setAttr(_n11, "uni-disabled", props2.disabled ? "" : void 0);
-        setAttr(_n11, "auto-height", props2.autoHeight);
-        setDynamicProps(_n0, [scopedAttrsState.attrs, {
-          style: props2.placeholderStyle,
-          class: ["uni-textarea-placeholder", props2.placeholderClass]
-        }]);
-        _setTemplateRef(_n1, lineRef);
-        setClassName(_n4, 1 | (props2.autoHeight ? 2 : 0), [" uni-textarea-compute", " uni-textarea-compute-auto-height"]);
-      });
-      setInsertionState(_n4, 1);
-      createComponent(ResizeSensor, {
+        on$1(_n0, "keyup", (event) => {
+          if (!readonly.value)
+            onKeyUpEnter(event);
+        });
+        on$1(_n0, "change", (event) => {
+          if (!readonly.value)
+            onChange2(event);
+        });
+        renderEffect(() => {
+          setDynamicProps(_n0, [{
+            "uni-textarea": wrapped ? void 0 : "",
+            "uni-view": wrapped ? void 0 : "",
+            "uni-disabled": !wrapped && props2.disabled ? "" : void 0,
+            class: {
+              "uni-textarea-textarea": true,
+              "uni-textarea-textarea-fix-margin": fixMargin
+            },
+            style: wrapped ? {
+              overflowY: measure && props2.autoHeight ? "hidden" : "auto",
+              caretColor: props2.cursorColor || void 0
+            } : void 0,
+            placeholder: customPlaceholder ? void 0 : props2.placeholder,
+            form: isSearch.value ? "" : void 0,
+            disabled: !!props2.disabled && !readonly.value,
+            readonly: readonly.value,
+            tabindex: readonly.value ? -1 : void 0,
+            maxlength: state.maxlength,
+            enterkeyhint: readonly.value ? void 0 : props2.confirmType,
+            inputmode: props2.inputmode
+          }, wrapped ? {} : nativeAttrs.value]);
+          _setTemplateRef(_n0, fieldRef);
+        });
+        return _n0;
+      })();
+      {
+        renderEffect(() => setValue$1(field, state.value));
+      }
+      return field;
+    }
+    function renderPlaceholder() {
+      return (() => {
+        const _n0 = _t1$8();
+        const _x0 = txt(_n0);
+        setNodes(_x0, () => props2.placeholder);
+        renderEffect(() => {
+          setStyle(_n0, props2.placeholderStyle);
+          setClass(_n0, ["uni-textarea-placeholder", props2.placeholderClass]);
+        });
+        return _n0;
+      })();
+    }
+    function renderLine() {
+      return (() => {
+        const _setTemplateRef = createTemplateRefSetter();
+        const _n0 = _t2$5();
+        renderEffect(() => _setTemplateRef(_n0, lineRef));
+        return _n0;
+      })();
+    }
+    function measureLine(value) {
+      return value.trim() ? value : ".";
+    }
+    function renderCompute() {
+      const compute = (() => {
+        const _n0 = _t3$5();
+        renderEffect(() => setClassName(_n0, 1 | (props2.autoHeight ? 2 : 0), [" uni-textarea-compute", " uni-textarea-compute-auto-height"]));
+        return _n0;
+      })();
+      setInsertionState(compute);
+      createFor(() => valueCompute.value, (item) => (() => {
+        const _n0 = _t1$8();
+        const _x0 = txt(_n0);
+        setNodes(_x0, () => measureLine(item.value));
+        return _n0;
+      })());
+      setInsertionState(compute, 1);
+      createComponent$1(ResizeSensor, {
         initial: true,
         onResize: () => onResize2
       });
-      setInsertionState(_n10, 3);
-      createIf(() => props2.confirmType === "search", () => {
-        const _n7 = _t2$5();
-        on$1(_n7, "submit", (event) => event.preventDefault());
-        const _x7 = txt(_n7);
-        setNodes(_x7, () => renderTextarea());
-        return _n7;
-      }, () => {
-        const _n9 = createNodes(() => renderTextarea());
-        return _n9;
-      }, 265);
-      renderEffect(() => {
-        _setTemplateRef(_n10, wrapperRef);
-        _setTemplateRef(_n11, rootRef);
-      });
-      return _n11;
-    })();
+      return compute;
+    }
+    function renderWrapper() {
+      const attrs2 = () => extend({
+        "uni-textarea": "",
+        "uni-view": "",
+        "uni-disabled": props2.disabled ? "" : void 0,
+        "auto-height": measure ? props2.autoHeight : void 0
+      }, context.attrs);
+      return (() => {
+        const _n0 = _t3$5();
+        renderEffect(() => setDynamicProps(_n0, [attrs2()]));
+        return _n0;
+      })();
+    }
+    const root = wrapped ? renderWrapper() : renderField();
+    if (wrapped) {
+      setInsertionState(root);
+      const field = renderField();
+      insert(field, root);
+      if (measure) {
+        heightTargetRef.value = field;
+        setInsertionState(root, 1);
+        insert(renderLine(), root);
+        setInsertionState(root, 2);
+        insert(renderCompute(), root);
+      }
+      if (customPlaceholder) {
+        setInsertionState(root, measure ? 3 : 1);
+        createIf(() => showPlaceholder.value, renderPlaceholder);
+      }
+    }
     initTextareaElement(root, state);
+    rootRef.value = root;
     return root;
   }
 });
@@ -30861,7 +31012,7 @@ const _sfc_main$7 = /* @__PURE__ */ defineVaporComponent({
     return n25;
   }
 });
-const _style_0$7 = "\n.uni-action-sheet_dialog__mask {\n    position: fixed;\n    z-index: 999;\n    top: 0;\n    right: 0;\n    left: 0;\n    bottom: 0;\n    opacity: 0;\n    background-color: rgba(0, 0, 0, 0.55);\n}\n.uni-action-sheet_dialog__mask__hide {\n    animation: uni-action-sheet-mask-fade-out 0.15s ease-in forwards;\n}\n.uni-action-sheet_dialog__mask__show {\n    animation: uni-action-sheet-mask-fade-in 0.15s ease-out forwards;\n}\n.uni-action-sheet_dialog__container {\n    position: fixed;\n    width: 100%;\n    left: 0;\n    bottom: 0;\n    z-index: 999;\n    transform: translate(0, 100%);\n\n\n\n\n    background-color: #f7f7f7;\n    border-top-left-radius: 12px;\n    border-top-right-radius: 12px;\n}\n.uni-action-sheet_dialog__menu {\n    border-top-left-radius: 12px;\n    border-top-right-radius: 12px;\n    overflow: hidden;\n}\n.uni-action-sheet_dialog__container.uni-action-sheet_dialog__show {\n    animation: uni-action-sheet-slide-in 0.15s ease-out forwards;\n}\n.uni-action-sheet_dialog__container.uni-action-sheet_dialog__hide {\n    animation: uni-action-sheet-slide-out 0.15s ease-in forwards;\n}\n.uni-action-sheet_dialog__title,\n  .uni-action-sheet_dialog__cell,\n  .uni-action-sheet_dialog__action {\n    padding: 16px;\n}\n.uni-action-sheet_dialog__title__text,\n  .uni-action-sheet_dialog__cell__text,\n  .uni-action-sheet_dialog__action__text {\n    line-height: 1.4;\n    text-align: center;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n.uni-action-sheet_dialog__action {\n    margin-top: 8px;\n}\n.uni-action-sheet_dialog__title__text {\n    color: #666666;\n}\n.uni-action-sheet_dialog__cell__text,\n  .uni-action-sheet_dialog__action__text {\n    color: #000000;\n}\n.uni-action-sheet_dialog__menu,\n  .uni-action-sheet_dialog__action,\n  .uni-action-sheet_dialog__safe-area {\n    background-color: #ffffff;\n}\n.uni-action-sheet_dialog__cell__container {\n    max-height: 330px;\n\n    display: block;\n    overflow-y: auto;\n    scrollbar-width: none;\n}\n.uni-action-sheet_dialog__hover {\n		background-color: #efefef;\n}\n.divider{\n    height: 1px;\n    background-color: #e5e5e5;\n    transform: scaleY(0.5);\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  /* landscape mode */\n.uni-action-sheet_dialog__container.uni-action-sheet_landscape__mode {\n    width: 300px;\n    position: fixed;\n    left: 50%;\n    right: auto;\n    top: 50%;\n    bottom: auto;\n    z-index: 999;\n    transform: translate(-50%, -50%);\n    border-top-left-radius: 5px;\n    border-top-right-radius: 5px;\n    border-bottom-left-radius: 5px;\n    border-bottom-right-radius: 5px;\n\n    animation: none;\n}\n.uni-action-sheet_dialog__menu.uni-action-sheet_landscape__mode {\n    border-top-left-radius: 5px;\n    border-top-right-radius: 5px;\n    border-bottom-left-radius: 5px;\n    border-bottom-right-radius: 5px;\n    box-shadow: 0 0 20px 5px rgba(0, 0, 0, 0.3);\n}\n.uni-action-sheet_dialog__action.uni-action-sheet_landscape__mode {\n    display: none;\n}\n.uni-action-sheet_dialog__cell__container.uni-action-sheet_landscape__mode {\n    max-height: 260px;\n}\n.uni-action-sheet_dialog__title.uni-action-sheet_landscape__mode,\n  .uni-action-sheet_dialog__cell.uni-action-sheet_landscape__mode,\n  .uni-action-sheet_dialog__action.uni-action-sheet_landscape__mode {\n    padding: 10px 6px;\n}\n.uni-action-sheet_dialog__menu {\n    display: block;\n}\n.uni-action-sheet_dialog__title,\n  .uni-action-sheet_dialog__cell,\n  .uni-action-sheet_dialog__action {\n    display: block;\n    text-align: center;\n    line-height: 1.4;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n.uni-action-sheet_dialog__cell,\n  .uni-action-sheet_dialog__action {\n    cursor: pointer;\n}\n.uni-action-sheet_dialog__triangle {\n    position: absolute;\n    width: 0;\n    height: 0;\n    margin-left: -6px;\n    border-style: solid;\n}\n.uni-action-sheet_dialog__triangle--bottom {\n    bottom: -6px;\n    border-width: 6px 6px 0;\n    border-color: #fcfcfd transparent transparent transparent;\n}\n.uni-action-sheet_dialog__triangle--top {\n    top: -6px;\n    border-width: 0 6px 6px;\n    border-color: transparent transparent #fcfcfd transparent;\n}\n  /* web wide screen */\n@media screen and (min-width: 500px) and (min-height: 500px) {\n.uni-action-sheet_dialog__mask {\n      background: none;\n}\n.uni-action-sheet_dialog__container {\n      width: 300px;\n      position: fixed;\n      left: 50%;\n      right: auto;\n      top: 50%;\n      bottom: auto;\n      z-index: 999;\n      border-radius: 5px;\n      transform: translate(-50%, -50%);\n      box-shadow: 0 0 20px 5px rgba(0, 0, 0, 0.3);\n}\n.uni-action-sheet_dialog__container.uni-action-sheet_dialog__show,\n    .uni-action-sheet_dialog__container.uni-action-sheet_dialog__hide {\n      transform: translate(-50%, -50%);\n      animation: none;\n}\n.uni-action-sheet_dialog__show {\n      transform: translate(-50%, -50%) !important;\n}\n.uni-action-sheet_dialog__menu {\n      display: flex;\n      flex-direction: column;\n      max-height: var(--uni-action-sheet-popover-height, none);\n      border-radius: 5px;\n}\n.uni-action-sheet_dialog__cell__container {\n      flex-shrink: 1;\n      min-height: 0;\n      max-height: 260px;\n}\n.uni-action-sheet_dialog__action {\n      display: none;\n}\n.uni-action-sheet_dialog__title {\n      font-size: 15px;\n}\n.uni-action-sheet_dialog__title,\n    .uni-action-sheet_dialog__menu > .divider {\n      flex-shrink: 0;\n}\n.uni-action-sheet_dialog__title,\n    .uni-action-sheet_dialog__cell,\n    .uni-action-sheet_dialog__action {\n      padding: 10px 6px;\n}\n}\n@media (prefers-color-scheme: dark) {\n.uni-action-sheet_dialog__container {\n      background-color: #1D1E1E;\n}\n.uni-action-sheet_dialog__menu,\n    .uni-action-sheet_dialog__action,\n    .uni-action-sheet_dialog__safe-area {\n      background-color: #2C2C2C;\n}\n.uni-action-sheet_dialog__title__text {\n      color: #999999;\n}\n.uni-action-sheet_dialog__cell__text,\n    .uni-action-sheet_dialog__action__text {\n      color: #ffffff;\n}\n.uni-action-sheet_dialog__hover {\n      background-color: #414141;\n}\n.divider {\n      background-color: #2F3131;\n}\n.uni-action-sheet_dialog__triangle--bottom {\n      border-color: #2C2C2C transparent transparent transparent;\n}\n.uni-action-sheet_dialog__triangle--top {\n      border-color: transparent transparent #2C2C2C transparent;\n}\n}\n@keyframes uni-action-sheet-mask-fade-in {\nfrom {\n      opacity: 0;\n}\nto {\n      opacity: 1;\n}\n}\n@keyframes uni-action-sheet-mask-fade-out {\nfrom {\n      opacity: 1;\n}\nto {\n      opacity: 0;\n}\n}\n@keyframes uni-action-sheet-slide-in {\nfrom {\n      transform: translate(0, 100%);\n}\nto {\n      transform: translate(0, 0);\n}\n}\n@keyframes uni-action-sheet-slide-out {\nfrom {\n      transform: translate(0, 0);\n}\nto {\n      transform: translate(0, 100%);\n}\n}\n\n";
+const _style_0$7 = "\n.uni-action-sheet_dialog__mask {\n    position: fixed;\n    z-index: 999;\n    top: 0;\n    right: 0;\n    left: 0;\n    bottom: 0;\n    opacity: 0;\n\n    background-color: var(--uni-sheet-overlay);\n}\n.uni-action-sheet_dialog__mask__hide {\n    animation: uni-action-sheet-mask-fade-out 0.15s ease-in forwards;\n}\n.uni-action-sheet_dialog__mask__show {\n    animation: uni-action-sheet-mask-fade-in 0.15s ease-out forwards;\n}\n.uni-action-sheet_dialog__container {\n    position: fixed;\n    width: 100%;\n    left: 0;\n    bottom: 0;\n    z-index: 999;\n    transform: translate(0, 100%);\n\n\n\n\n    background-color: #f7f7f7;\n    border-top-left-radius: 12px;\n    border-top-right-radius: 12px;\n}\n.uni-action-sheet_dialog__menu {\n    border-top-left-radius: 12px;\n    border-top-right-radius: 12px;\n    overflow: hidden;\n}\n.uni-action-sheet_dialog__container.uni-action-sheet_dialog__show {\n    animation: uni-action-sheet-slide-in 0.15s ease-out forwards;\n}\n.uni-action-sheet_dialog__container.uni-action-sheet_dialog__hide {\n    animation: uni-action-sheet-slide-out 0.15s ease-in forwards;\n}\n.uni-action-sheet_dialog__title,\n  .uni-action-sheet_dialog__cell,\n  .uni-action-sheet_dialog__action {\n    padding: 16px;\n}\n.uni-action-sheet_dialog__title__text,\n  .uni-action-sheet_dialog__cell__text,\n  .uni-action-sheet_dialog__action__text {\n    line-height: 1.4;\n    text-align: center;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n.uni-action-sheet_dialog__action {\n    margin-top: 8px;\n}\n.uni-action-sheet_dialog__title__text {\n    color: #666666;\n}\n.uni-action-sheet_dialog__cell__text,\n  .uni-action-sheet_dialog__action__text {\n\n    color: var(--uni-text);\n}\n.uni-action-sheet_dialog__menu,\n  .uni-action-sheet_dialog__action,\n  .uni-action-sheet_dialog__safe-area {\n\n    background-color: var(--uni-sheet-bg);\n}\n.uni-action-sheet_dialog__cell__container {\n    max-height: 330px;\n\n    display: block;\n    overflow-y: auto;\n    scrollbar-width: none;\n}\n.uni-action-sheet_dialog__hover {\n		background-color: #efefef;\n}\n.divider{\n    height: 1px;\n\n    background-color: var(--uni-border);\n\n\n\n\n    transform: scaleY(0.5);\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  /* landscape mode */\n.uni-action-sheet_dialog__container.uni-action-sheet_landscape__mode {\n    width: 300px;\n    position: fixed;\n    left: 50%;\n    right: auto;\n    top: 50%;\n    bottom: auto;\n    z-index: 999;\n    transform: translate(-50%, -50%);\n    border-top-left-radius: 5px;\n    border-top-right-radius: 5px;\n    border-bottom-left-radius: 5px;\n    border-bottom-right-radius: 5px;\n\n    animation: none;\n}\n.uni-action-sheet_dialog__menu.uni-action-sheet_landscape__mode {\n    border-top-left-radius: 5px;\n    border-top-right-radius: 5px;\n    border-bottom-left-radius: 5px;\n    border-bottom-right-radius: 5px;\n    box-shadow: 0 0 20px 5px rgba(0, 0, 0, 0.3);\n}\n.uni-action-sheet_dialog__action.uni-action-sheet_landscape__mode {\n    display: none;\n}\n.uni-action-sheet_dialog__cell__container.uni-action-sheet_landscape__mode {\n    max-height: 260px;\n}\n.uni-action-sheet_dialog__title.uni-action-sheet_landscape__mode,\n  .uni-action-sheet_dialog__cell.uni-action-sheet_landscape__mode,\n  .uni-action-sheet_dialog__action.uni-action-sheet_landscape__mode {\n    padding: 10px 6px;\n}\n.uni-action-sheet_dialog__menu {\n    display: block;\n}\n.uni-action-sheet_dialog__title,\n  .uni-action-sheet_dialog__cell,\n  .uni-action-sheet_dialog__action {\n    display: block;\n    text-align: center;\n    line-height: 1.4;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n.uni-action-sheet_dialog__cell,\n  .uni-action-sheet_dialog__action {\n    cursor: pointer;\n}\n.uni-action-sheet_dialog__triangle {\n    position: absolute;\n    width: 0;\n    height: 0;\n    margin-left: -6px;\n    border-style: solid;\n}\n.uni-action-sheet_dialog__triangle--bottom {\n    bottom: -6px;\n    border-width: 6px 6px 0;\n    border-color: #fcfcfd transparent transparent transparent;\n}\n.uni-action-sheet_dialog__triangle--top {\n    top: -6px;\n    border-width: 0 6px 6px;\n    border-color: transparent transparent #fcfcfd transparent;\n}\n  /* web wide screen */\n@media screen and (min-width: 500px) and (min-height: 500px) {\n.uni-action-sheet_dialog__mask {\n      background: none;\n}\n.uni-action-sheet_dialog__container {\n      width: 300px;\n      position: fixed;\n      left: 50%;\n      right: auto;\n      top: 50%;\n      bottom: auto;\n      z-index: 999;\n      border-radius: 5px;\n      transform: translate(-50%, -50%);\n      box-shadow: 0 0 20px 5px rgba(0, 0, 0, 0.3);\n}\n.uni-action-sheet_dialog__container.uni-action-sheet_dialog__show,\n    .uni-action-sheet_dialog__container.uni-action-sheet_dialog__hide {\n      transform: translate(-50%, -50%);\n      animation: none;\n}\n.uni-action-sheet_dialog__show {\n      transform: translate(-50%, -50%) !important;\n}\n.uni-action-sheet_dialog__menu {\n      display: flex;\n      flex-direction: column;\n      max-height: var(--uni-action-sheet-popover-height, none);\n      border-radius: 5px;\n}\n.uni-action-sheet_dialog__cell__container {\n      flex-shrink: 1;\n      min-height: 0;\n      max-height: 260px;\n}\n.uni-action-sheet_dialog__action {\n      display: none;\n}\n.uni-action-sheet_dialog__title {\n      font-size: 15px;\n}\n.uni-action-sheet_dialog__title,\n    .uni-action-sheet_dialog__menu > .divider {\n      flex-shrink: 0;\n}\n.uni-action-sheet_dialog__title,\n    .uni-action-sheet_dialog__cell,\n    .uni-action-sheet_dialog__action {\n      padding: 10px 6px;\n}\n}\n@media (prefers-color-scheme: dark) {\n.uni-action-sheet_dialog__container {\n      background-color: #1D1E1E;\n}\n.uni-action-sheet_dialog__title__text {\n      color: var(--uni-system-gray);\n}\n.uni-action-sheet_dialog__cell__text,\n    .uni-action-sheet_dialog__action__text {\n      color: #ffffff;\n}\n.uni-action-sheet_dialog__hover {\n      background-color: #414141;\n}\n.divider {\n      background-color: #2F3131;\n}\n.uni-action-sheet_dialog__triangle--bottom {\n      border-color: var(--uni-sheet-bg) transparent transparent transparent;\n}\n.uni-action-sheet_dialog__triangle--top {\n      border-color: transparent transparent var(--uni-sheet-bg) transparent;\n}\n}\n@keyframes uni-action-sheet-mask-fade-in {\nfrom {\n      opacity: 0;\n}\nto {\n      opacity: 1;\n}\n}\n@keyframes uni-action-sheet-mask-fade-out {\nfrom {\n      opacity: 1;\n}\nto {\n      opacity: 0;\n}\n}\n@keyframes uni-action-sheet-slide-in {\nfrom {\n      transform: translate(0, 100%);\n}\nto {\n      transform: translate(0, 0);\n}\n}\n@keyframes uni-action-sheet-slide-out {\nfrom {\n      transform: translate(0, 0);\n}\nto {\n      transform: translate(0, 100%);\n}\n}\n\n";
 const UniActionSheetPage = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["styles", [_style_0$7]]]);
 class ShowActionSheetSuccessImpl {
   constructor(tapIndex, errMsg = "showActionSheet:ok") {
@@ -32475,7 +32626,7 @@ const _sfc_main$5 = /* @__PURE__ */ defineVaporComponent({
     return n24;
   }
 });
-const _style_0$5 = "\n	/**\n	 * 透明背景\n	 */\n.uni-modal-mask {\n		display: flex;\n		height: 100%;\n		width: 100%;\n		justify-content: center;\n		align-items: center;\n		background-color: rgba(0, 0, 0, 0.55);\n\n\n\n\n		opacity: 0;\n}\n.uni-modal-mask--hide {\n		animation: uni-modal-mask-fade-out 0.15s ease-in forwards;\n}\n.uni-modal-mask--show {\n		animation: uni-modal-mask-fade-in 0.15s ease-out forwards;\n}\n@keyframes uni-modal-mask-fade-in {\nfrom {\n			opacity: 0;\n}\nto {\n			opacity: 1;\n}\n}\n@keyframes uni-modal-mask-fade-out {\nfrom {\n			opacity: 1;\n}\nto {\n			opacity: 0;\n}\n}\n\n\n	/**\n	 * 居中的内容展示区域\n	 */\n.uni-modal-dialog {\n		width: 80%;\n		max-width: 90%;\n		max-height: 90%;\n		background-color: #ffffff;\n		box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n		border-radius: 16px;\n		opacity: 0;\n		transform: scale(0.9);\n}\n@media screen and (min-width: 768px) {\n.uni-modal-dialog {\n			max-width: 556px;\n}\n}\n.uni-modal-dialog--show {\n		animation: uni-modal-dialog-scale-in 0.15s ease-out forwards;\n}\n.uni-modal-dialog--hide {\n		animation: uni-modal-dialog-scale-out 0.15s ease-in forwards;\n}\n@keyframes uni-modal-dialog-scale-in {\nfrom {\n			opacity: 0;\n			transform: scale(0.9);\n}\nto {\n			opacity: 1;\n			transform: scale(1);\n}\n}\n@keyframes uni-modal-dialog-scale-out {\nfrom {\n			opacity: 1;\n			transform: scale(1);\n}\nto {\n			opacity: 0;\n			transform: scale(0.9);\n}\n}\n.uni-modal-dialog__inner {\n		width: 100%;\n		height: 100%;\n		background-color: #ffffff;\n		border-radius: 8px;\n}\n.uni-modal-dialog__title__container {\n		padding: 33px 24px 18px;\n}\n.uni-modal-dialog__title {\n		font-size: 17px;\n		font-weight: 600;\n		text-align: center;\n		text-overflow: ellipsis;\n\n\n\n		line-height: 22px;\n\n		display: -webkit-box;\n		-webkit-line-clamp: 2;\n		-webkit-box-orient: vertical;\n		overflow: hidden;\n}\n.uni-modal-dialog__body {\n		justify-content: center;\n		align-items: center;\n		padding: 0 22px;\n		margin-bottom: 13px;\n}\n.uni-modal-dialog__body.no-title {\n		margin-top: -10px;\n		margin-bottom: 20px;\n}\n.uni-modal-dialog__scroll {\n		max-height: 192px;\n		margin: 2px;\n		width: 100%;\n}\n.uni-modal-dialog__message {\n		font-size: 17px;\n		font-weight: normal;\n		text-align: center;\n		color: #7f7f7f;\n		line-height: 1.5em;\n		width: 100%;\n		padding-bottom: 10px;\n}\n.uni-modal-dialog__textarea {\n		font-size: 17px;\n		background-color: #f6f6f6;\n		color: #000000;\n		width: 96%;\n		padding: 5px;\n		margin-top: 2px;\n		margin-bottom: 7px;\n		max-height: 192px;\n\n		word-break: break-word;\n}\n.uni-modal-dialog__textarea-placeholder {\n		color: #808080;\n}\n.uni-modal-dialog__divider {\n		width: 100%;\n		height: 1px;\n		transform: scaleY(0.5);\n		background-color: #e3e3e3;\n}\n.uni-modal-dialog__actions {\n		display: flex;\n		width: 100%;\n		height: 56px;\n		flex-direction: row;\n		overflow: hidden;\n}\n.uni-modal-dialog__action {\n		width: 50%;\n		justify-content: center;\n		flex-grow: 1;\n}\n.uni-modal-dialog__action--cancel{\n		padding: 0 4px 0 10px;\n}\n.uni-modal-dialog__action--confirm{\n		padding: 0 10px 0 4px;\n}\n.uni-modal-dialog__action--hover {\n		background-color: #efefef;\n}\n.uni-modal-dialog__action-text {\n		color: #000000;\n		letter-spacing: 1px;\n		font-size: 17px;\n		text-align: center;\n\n\n\n		overflow: hidden;\n		text-overflow: ellipsis;\n		white-space: nowrap;\n		font-weight: 600;\n}\n.uni-modal-dialog__action-text--confirm {\n		color: #4A5E86;\n}\n.uni-modal-dialog__split {\n		width: 1px;\n		height: 100%;\n		transform: scaleX(0.5);\n		background-color: #e3e3e3;\n}\n.uni-textarea-wrapper {\n		min-height: 18px !important;\n}\n@media (prefers-color-scheme: dark) {\n.uni-modal-dialog,\n		.uni-modal-dialog__inner {\n			background-color: #272727;\n}\n.uni-modal-dialog__title {\n			color: #cfcfcf;\n}\n.uni-modal-dialog__textarea {\n			background-color: #3d3d3d;\n			color: #cfcfcf;\n}\n.uni-modal-dialog__divider,\n		.uni-modal-dialog__split {\n			background-color: #303030;\n}\n.uni-modal-dialog__action--hover {\n			background-color: #414141;\n}\n.uni-modal-dialog__action-text {\n			color: #a5a5a5;\n}\n.uni-modal-dialog__action-text--confirm {\n			color: #7388a2;\n}\n}\n\n";
+const _style_0$5 = "\n	/**\n	 * 透明背景\n	 */\n.uni-modal-mask {\n		display: flex;\n		height: 100%;\n		width: 100%;\n		justify-content: center;\n		align-items: center;\n\n    background-color: var(--uni-modal-overlay);\n\n\n\n\n\n\n\n\n		opacity: 0;\n}\n.uni-modal-mask--hide {\n		animation: uni-modal-mask-fade-out 0.15s ease-in forwards;\n}\n.uni-modal-mask--show {\n		animation: uni-modal-mask-fade-in 0.15s ease-out forwards;\n}\n@keyframes uni-modal-mask-fade-in {\nfrom {\n			opacity: 0;\n}\nto {\n			opacity: 1;\n}\n}\n@keyframes uni-modal-mask-fade-out {\nfrom {\n			opacity: 1;\n}\nto {\n			opacity: 0;\n}\n}\n\n\n	/**\n	 * 居中的内容展示区域\n	 */\n.uni-modal-dialog {\n		width: 80%;\n		max-width: 90%;\n		max-height: 90%;\n\n		background-color: var(--uni-modal-bg);\n\n\n\n\n		box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n		border-radius: 16px;\n		opacity: 0;\n		transform: scale(0.9);\n}\n@media screen and (min-width: 768px) {\n.uni-modal-dialog {\n			max-width: 556px;\n}\n}\n.uni-modal-dialog--show {\n		animation: uni-modal-dialog-scale-in 0.15s ease-out forwards;\n}\n.uni-modal-dialog--hide {\n		animation: uni-modal-dialog-scale-out 0.15s ease-in forwards;\n}\n@keyframes uni-modal-dialog-scale-in {\nfrom {\n			opacity: 0;\n			transform: scale(0.9);\n}\nto {\n			opacity: 1;\n			transform: scale(1);\n}\n}\n@keyframes uni-modal-dialog-scale-out {\nfrom {\n			opacity: 1;\n			transform: scale(1);\n}\nto {\n			opacity: 0;\n			transform: scale(0.9);\n}\n}\n.uni-modal-dialog__inner {\n		width: 100%;\n		height: 100%;\n\n		background-color: var(--uni-modal-bg);\n\n\n\n\n		border-radius: 8px;\n}\n.uni-modal-dialog__title__container {\n		padding: 33px 24px 18px;\n}\n.uni-modal-dialog__title {\n		font-size: 17px;\n		font-weight: 600;\n		text-align: center;\n		text-overflow: ellipsis;\n\n\n\n		line-height: 22px;\n\n		display: -webkit-box;\n		-webkit-line-clamp: 2;\n		-webkit-box-orient: vertical;\n		overflow: hidden;\n}\n.uni-modal-dialog__body {\n		justify-content: center;\n		align-items: center;\n		padding: 0 22px;\n		margin-bottom: 13px;\n}\n.uni-modal-dialog__body.no-title {\n		margin-top: -10px;\n		margin-bottom: 20px;\n}\n.uni-modal-dialog__scroll {\n		max-height: 192px;\n		margin: 2px;\n		width: 100%;\n}\n.uni-modal-dialog__message {\n		font-size: 17px;\n		font-weight: normal;\n		text-align: center;\n		color: #7f7f7f;\n		line-height: 1.5em;\n		width: 100%;\n		padding-bottom: 10px;\n}\n.uni-modal-dialog__textarea {\n		font-size: 17px;\n		background-color: #f6f6f6;\n\n		color: var(--uni-text);\n\n\n\n\n		width: 96%;\n		padding: 5px;\n		margin-top: 2px;\n		margin-bottom: 7px;\n		max-height: 192px;\n\n		word-break: break-word;\n}\n.uni-modal-dialog__textarea-placeholder {\n		color: #808080;\n}\n.uni-modal-dialog__divider {\n		width: 100%;\n		height: 1px;\n		transform: scaleY(0.5);\n		background-color: #e3e3e3;\n}\n.uni-modal-dialog__actions {\n		display: flex;\n		width: 100%;\n		height: 56px;\n		flex-direction: row;\n		overflow: hidden;\n}\n.uni-modal-dialog__action {\n		width: 50%;\n		justify-content: center;\n		flex-grow: 1;\n}\n.uni-modal-dialog__action--cancel{\n		padding: 0 4px 0 10px;\n}\n.uni-modal-dialog__action--confirm{\n		padding: 0 10px 0 4px;\n}\n.uni-modal-dialog__action--hover {\n		background-color: #efefef;\n}\n.uni-modal-dialog__action-text {\n\n		color: var(--uni-text);\n\n\n\n\n		letter-spacing: 1px;\n		font-size: 17px;\n		text-align: center;\n\n\n\n		overflow: hidden;\n		text-overflow: ellipsis;\n		white-space: nowrap;\n		font-weight: 600;\n}\n.uni-modal-dialog__action-text--confirm {\n		color: #4A5E86;\n}\n.uni-modal-dialog__split {\n		width: 1px;\n		height: 100%;\n		transform: scaleX(0.5);\n		background-color: #e3e3e3;\n}\n.uni-textarea-wrapper {\n		min-height: 18px !important;\n}\n@media (prefers-color-scheme: dark) {\n.uni-modal-dialog__title {\n			color: #cfcfcf;\n}\n.uni-modal-dialog__textarea {\n			background-color: #3d3d3d;\n			color: #cfcfcf;\n}\n.uni-modal-dialog__divider,\n		.uni-modal-dialog__split {\n			background-color: #303030;\n}\n.uni-modal-dialog__action--hover {\n			background-color: #414141;\n}\n.uni-modal-dialog__action-text {\n			color: #a5a5a5;\n}\n.uni-modal-dialog__action-text--confirm {\n			color: #7388a2;\n}\n}\n\n";
 const UniModalPage = /* @__PURE__ */ _export_sfc(_sfc_main$5, [["styles", [_style_0$5]]]);
 class ShowModalSuccessImpl {
   constructor(cancel, confirm, content = null, errMsg = "showModal:ok") {

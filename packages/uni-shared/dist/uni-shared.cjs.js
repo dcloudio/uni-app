@@ -2037,6 +2037,8 @@ function initVaporDataset(window) {
         [realm.HTMLImageElement, 'uni-image'],
         [realm.HTMLCanvasElement, 'uni-canvas'],
         [realm.HTMLIFrameElement, 'uni-web-view'],
+        [realm.HTMLInputElement, 'uni-input'],
+        [realm.HTMLTextAreaElement, 'uni-textarea'],
     ]) {
         if (Object.getOwnPropertyDescriptor(Host.prototype, 'dataset'))
             continue;

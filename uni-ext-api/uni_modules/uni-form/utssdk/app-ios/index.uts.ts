@@ -237,6 +237,22 @@ class UniInputAdjustPositionHelper {
 		}, delayMs)
 	}
 
+	getKeyboardHeight(notification: NSNotification): number {
+		const endFrameValue = notification.userInfo?.[UIResponder.keyboardFrameEndUserInfoKey]
+		if (endFrameValue == null) {
+			return 0
+		}
+		const endFrame = (endFrameValue as NSValue).cgRectValue
+		// Duo 展开后主屏幕可能仍指向外屏，键盘坐标需转换到编辑控件所在窗口。
+		const window = this.element.getIOSView()?.window
+		if (window == null) {
+			return 0
+		}
+		const localFrame = window!.convert(endFrame, from = window!.screen.coordinateSpace)
+		const overlap = window!.bounds.intersection(localFrame)
+		return overlap.isEmpty ? 0 : NSNumber(value = Double(overlap.size.height))
+	}
+
 	adjustForKeyboardHeight(keyboardHeight: number, cursorSpacing: number) {
 		this.prepareForKeyboardAdjust()
 		if (UniInputAdjustPositionHelper.activeHelper != null && UniInputAdjustPositionHelper.activeHelper !== this) {
@@ -660,7 +676,7 @@ class UniEditKeyboardController {
 	}
 
 	handleKeyboardFrameWillChange(notification: NSNotification, onKeyboardHeightChange: (height: number, duration: number) => void) {
-		const keyboardHeight = this.getKeyboardHeight(notification)
+		const keyboardHeight = this.positionHelper.getKeyboardHeight(notification)
 		if (!this.state.isFocusing && !(this.state.keyboardHeight > 0 && keyboardHeight <= 0)) {
 			return
 		}
@@ -693,21 +709,6 @@ class UniEditKeyboardController {
 
 	resetPosition() {
 		this.positionHelper.resetElementPosition()
-	}
-
-	private getKeyboardHeight(notification: NSNotification): number {
-		const endFrameValue = notification.userInfo?.[UIResponder.keyboardFrameEndUserInfoKey]
-		if (endFrameValue == null) {
-			return 0
-		}
-		const endFrame = (endFrameValue as NSValue).cgRectValue
-		// keyboardFrameEndUserInfoKey reports the full keyboard frame size even when it is
-		// moving off-screen, so derive the visible overlap with the screen bottom instead.
-		const screenHeight = NSNumber(value = Double(UIScreen.main.bounds.size.height))
-		const keyboardTop = NSNumber(value = Double(endFrame.origin.y))
-		const keyboardHeight = NSNumber(value = Double(endFrame.size.height))
-		const visibleHeight = Math.max(0, Math.min(keyboardHeight, screenHeight - keyboardTop))
-		return visibleHeight
 	}
 
 	private getKeyboardAnimationDuration(notification: NSNotification): number {
