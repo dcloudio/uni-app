@@ -9,16 +9,25 @@
         <view>
             <view>4:{{ logo }}</view>
             <image style="width: 50px;height: 50px;" src="../../static/static_logo.png" />
+            <!-- #ifndef APP-ANDROID -->
+            <image style="width: 50px;height: 50px;" :src="versionedLogo" />
+            <!-- #endif -->
         </view>
     </scroll-view>
 </template>
 <script>
 import invalidStatic from './static/pages-index-static_invalid-static.jpg'
 import logo from '../../static/static_logo.png'
+// #ifndef APP-ANDROID
+import versionedLogo from '../../static/static_logo.png?v=123'
+// #endif
 export default {
     data() {
         return {
             invalidStatic,
+            // #ifndef APP-ANDROID
+            versionedLogo,
+            // #endif
             logo
         }
     }

@@ -14,6 +14,7 @@ import { isFunction, isString } from '@vue/shared'
 import type { Plugin } from '../plugin'
 import type { ResolvedConfig } from '../config'
 import { cleanUrl, isWindows, normalizePath } from '../utils'
+import { rawQueryRE, removeUrlQuery, urlQueryRE } from '../../../utils/url'
 import { withSourcemap } from '../../../../vite/utils/utils'
 import {
   normalizeEmitAssetFileName,
@@ -27,9 +28,6 @@ import { type IsStaticFile, getIsStaticFile } from './static'
 
 export const assetUrlRE = /__VITE_ASSET__([a-z\d]{8})__(?:\$_(.*?)__)?/g
 const assetUrlMarker = '__VITE_ASSET__'
-
-const rawRE = /(\?|&)raw(?:&|$)/
-const urlRE = /(\?|&)url(?:&|$)/
 
 export const chunkToEmittedAssetsMap = new WeakMap<RenderedChunk, Set<string>>()
 
@@ -81,7 +79,7 @@ export function assetPlugin(
       }
 
       // raw requests, read from disk
-      if (rawRE.test(id)) {
+      if (rawQueryRE.test(id)) {
         const file = checkPublicFile(id, config) || cleanUrl(id)
         // raw query, read file and return as string
         return `export default ${JSON.stringify(
@@ -89,11 +87,11 @@ export function assetPlugin(
         )}`
       }
 
-      if (!config.assetsInclude(cleanUrl(id)) && !urlRE.test(id)) {
+      if (!config.assetsInclude(cleanUrl(id)) && !urlQueryRE.test(id)) {
         return
       }
 
-      id = id.replace(urlRE, '$1').replace(/[\?&]$/, '')
+      id = removeUrlQuery(id)
       const url = await fileToUrl(
         id,
         config,

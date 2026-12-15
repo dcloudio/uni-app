@@ -4,8 +4,7 @@ import { normalizePath } from '../utils'
 import { parseJson } from '../../../../json/json'
 
 const uniModulesStaticRe = /^uni_modules\/[^/]+\/static\//
-export function createIsStaticFile() {
-  let subPackageStatics: string[] = []
+function readSubpackageRoots() {
   const pagesFilename = path.join(process.env.UNI_INPUT_DIR, 'pages.json')
   if (fs.existsSync(pagesFilename)) {
     const pagesJson = parseJson(
@@ -13,12 +12,17 @@ export function createIsStaticFile() {
       true,
       pagesFilename
     ) as UniApp.PagesJson
-    subPackageStatics = (pagesJson.subPackages || pagesJson.subpackages || [])
+    return (pagesJson.subPackages || pagesJson.subpackages || [])
       .filter((subPackage) => subPackage.root)
-      .map((subPackage) => {
-        return normalizePath(path.join(subPackage.root, 'static')) + '/'
-      })
+      .map((subPackage) => subPackage.root)
   }
+  return []
+}
+
+export function createIsStaticFile(subpackages = readSubpackageRoots()) {
+  const subPackageStatics = subpackages.map(
+    (root) => normalizePath(path.join(root, 'static')) + '/'
+  )
   return function isStaticFile(
     relativeFile: string,
     onlySubPackages = false // 是否只判断子包 static 下的文件

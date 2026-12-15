@@ -65,13 +65,31 @@ describe('copy', () => {
     }
   })
 
-  test('copy static files when project path contains glob symbols', async () => {
+  test('filter platform directories only inside the project, including paths with glob symbols', async () => {
     tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'uni-copy-'))
-    const inputDir = path.join(tempDir, '【已支】(插件)-sample')
+    const inputDir = path.join(
+      tempDir,
+      'static/app-ios',
+      '【已支】(插件)-sample'
+    )
     const outputDir = path.join(tempDir, 'output')
     const staticFile = path.join(inputDir, 'static', 'logo.png')
     fs.outputFileSync(staticFile, 'logo')
-    fs.outputJsonSync(path.join(inputDir, 'pages.json'), { pages: [] })
+    const root = 'pages/中文 [shop](1)'
+    const subFiles = [
+      'static/logo.png',
+      'static/app-android/icon.png',
+      'uni_modules/demo/static/icon.png',
+    ]
+    const ignored = 'static/app-ios/icon.png'
+    fs.outputFileSync(path.join(inputDir, root, ignored), 'ios')
+    for (const file of subFiles) {
+      fs.outputFileSync(path.join(inputDir, root, file), file)
+    }
+    fs.outputJsonSync(path.join(inputDir, 'pages.json'), {
+      pages: [],
+      subPackages: [{ root, pages: [{ path: 'index' }] }],
+    })
 
     process.env.NODE_ENV = 'production'
     process.env.UNI_INPUT_DIR = inputDir
@@ -92,5 +110,11 @@ describe('copy', () => {
     expect(
       fs.readFileSync(path.join(outputDir, 'static', 'logo.png'), 'utf8')
     ).toBe('logo')
+    for (const file of subFiles) {
+      expect(fs.readFileSync(path.join(outputDir, root, file), 'utf8')).toBe(
+        file
+      )
+    }
+    expect(fs.existsSync(path.join(outputDir, root, ignored))).toBe(false)
   }, 10000)
 })
