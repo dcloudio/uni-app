@@ -903,6 +903,44 @@
     "customElements": [],
     "treeShaking": true
   },
+  "uni-foldState": {
+    "uni": {
+      "getHingeStatus": {
+        "name": "getHingeStatus",
+        "app": {
+          "js": false,
+          "x-js": false,
+          "kotlin": false,
+          "swift": "dom2",
+          "arkts": false
+        }
+      },
+      "onFoldStateChange": {
+        "name": "onFoldStateChange",
+        "app": {
+          "js": false,
+          "x-js": false,
+          "kotlin": false,
+          "swift": "dom2",
+          "arkts": false
+        }
+      },
+      "offFoldStateChange": {
+        "name": "offFoldStateChange",
+        "app": {
+          "js": false,
+          "x-js": false,
+          "kotlin": false,
+          "swift": "dom2",
+          "arkts": false
+        }
+      }
+    },
+    "components": [],
+    "easycom": [],
+    "customElements": [],
+    "treeShaking": false
+  },
   "uni-form": {
     "components": [],
     "easycom": [
