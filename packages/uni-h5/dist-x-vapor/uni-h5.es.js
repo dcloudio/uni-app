@@ -32629,18 +32629,24 @@ const _sfc_main$5 = /* @__PURE__ */ defineVaporComponent({
         }));
         return n6;
       },
-      () => createIf(() => content.value.length > 0, () => {
-        const n9 = withComponentId("876dbf60", () => createComponentWithFallback(_component_scroll_view, {
-          class: "uni-modal-dialog__scroll",
-          style: () => ({ maxHeight: maxScrollHeight.value })
-        }, () => {
-          const n8 = t1$3();
-          const x8 = txt(n8);
-          renderEffect(() => setText(x8, normalizeUniText(toDisplayString(content.value))));
-          return n8;
-        }));
-        return n9;
-      }),
+      () => createIf(
+        () => content.value.length > 0,
+        () => {
+          const n9 = withComponentId("876dbf60", () => createComponentWithFallback(_component_scroll_view, {
+            class: "uni-modal-dialog__scroll",
+            style: () => ({ maxHeight: maxScrollHeight.value })
+          }, () => {
+            const n8 = t1$3();
+            const x8 = txt(n8);
+            renderEffect(() => setText(x8, normalizeUniText(toDisplayString(content.value))));
+            return n8;
+          }));
+          return n9;
+        },
+        null,
+        769
+        /* TRUE_SINGLE_ROOT, KEYED_INDEX_2 */
+      ),
       525
       /* TRUE_SINGLE_ROOT, FALSE_ELSE_IF, KEYED_INDEX_1 */
     );

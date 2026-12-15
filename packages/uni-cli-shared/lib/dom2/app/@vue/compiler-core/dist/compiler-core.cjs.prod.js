@@ -1,5 +1,5 @@
 /**
-  * @vue/compiler-core v3.6.0-rc.18
+  * @vue/compiler-core v3.6.0-rc.19
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -2468,7 +2468,8 @@ const tokenizer = new Tokenizer(stack, {
 		const name = getSlice(start, end);
 		if (!currentOptions.isVoidTag(name)) {
 			let found = false;
-			for (let i = 0; i < stack.length; i++) if (stack[i].tag.toLowerCase() === name.toLowerCase()) {
+			const lowerName = name.toLowerCase();
+			for (let i = 0; i < stack.length; i++) if (stack[i].tag.toLowerCase() === lowerName) {
 				found = true;
 				if (i > 0) emitError(24, stack[0].loc.start.offset);
 				for (let j = 0; j <= i; j++) onCloseTag(stack.shift(), end, j < i);
@@ -2646,7 +2647,7 @@ const tokenizer = new Tokenizer(stack, {
 		if ((stack[0] ? stack[0].ns : currentOptions.ns) === 0) emitError(21, start - 1);
 	}
 });
-const forIteratorRE = /,([^,\}\]]*)(?:,([^,\}\]]*))?$/;
+const forIteratorRE = /,([^,}\]]*)(?:,([^,}\]]*))?$/;
 const stripParensRE = /^\(|\)$/g;
 function parseForExpression(input) {
 	const loc = input.loc;
