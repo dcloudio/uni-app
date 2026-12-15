@@ -13,7 +13,6 @@ export type Popover = {
    *      "uniVer": "√",
    *      "uniUtsPlugin": "x",
    *      "unixVer": "x",
-   *      "unixUtsPlugin": "x",
    *      "unixVaporVer": "x"
    *    },
    *    "harmony": {
@@ -71,7 +70,6 @@ export type Popover = {
    *      "uniVer": "√",
    *      "uniUtsPlugin": "x",
    *      "unixVer": "x",
-   *      "unixUtsPlugin": "x",
    *      "unixVaporVer": "x"
    *    },
    *    "harmony": {
@@ -129,7 +127,6 @@ export type Popover = {
    *      "uniVer": "√",
    *      "uniUtsPlugin": "x",
    *      "unixVer": "x",
-   *      "unixUtsPlugin": "x",
    *      "unixVaporVer": "x"
    *    },
    *    "harmony": {
@@ -187,7 +184,6 @@ export type Popover = {
    *      "uniVer": "√",
    *      "uniUtsPlugin": "x",
    *      "unixVer": "x",
-   *      "unixUtsPlugin": "x",
    *      "unixVaporVer": "x"
    *    },
    *    "harmony": {
@@ -253,7 +249,6 @@ export interface ShowActionSheetSuccess {
    *      "uniVer": "√",
    *      "uniUtsPlugin": "x",
    *      "unixVer": "4.11",
-   *      "unixUtsPlugin": "4.11",
    *      "unixVaporVer": "5.11"
    *    },
    *    "harmony": {
@@ -311,7 +306,6 @@ export interface ShowActionSheetSuccess {
    *      "uniVer": "√",
    *      "uniUtsPlugin": "x",
    *      "unixVer": "4.11",
-   *      "unixUtsPlugin": "4.11",
    *      "unixVaporVer": "5.11"
    *    },
    *    "harmony": {
@@ -373,7 +367,6 @@ export interface ShowActionSheetFail extends IUniError {
    *      "uniVer": "√",
    *      "uniUtsPlugin": "x",
    *      "unixVer": "4.11",
-   *      "unixUtsPlugin": "4.11",
    *      "unixVaporVer": "5.11"
    *    },
    *    "harmony": {
@@ -437,7 +430,6 @@ type ShowActionSheetCompleteCallback = (result: ShowActionSheetComplete) => void
  *      "uniVer": "√",
  *      "uniUtsPlugin": "x",
  *      "unixVer": "4.11",
- *      "unixUtsPlugin": "4.11",
  *      "unixVaporVer": "5.11"
  *    },
  *    "harmony": {
@@ -495,7 +487,6 @@ export type ShowActionSheetOptions = {
    *      "uniVer": "√",
    *      "uniUtsPlugin": "x",
    *      "unixVer": "4.51",
-   *      "unixUtsPlugin": "4.51",
    *      "unixVaporVer": "5.11"
    *    },
    *    "harmony": {
@@ -553,7 +544,6 @@ export type ShowActionSheetOptions = {
    *      "uniVer": "√",
    *      "uniUtsPlugin": "x",
    *      "unixVer": "4.11",
-   *      "unixUtsPlugin": "4.11",
    *      "unixVaporVer": "5.11"
    *    },
    *    "harmony": {
@@ -611,7 +601,6 @@ export type ShowActionSheetOptions = {
    *      "uniVer": "√",
    *      "uniUtsPlugin": "x",
    *      "unixVer": "4.11",
-   *      "unixUtsPlugin": "4.11",
    *      "unixVaporVer": "5.11"
    *    },
    *    "harmony": {
@@ -669,7 +658,6 @@ export type ShowActionSheetOptions = {
    *      "uniVer": "√",
    *      "uniUtsPlugin": "x",
    *      "unixVer": "x",
-   *      "unixUtsPlugin": "x",
    *      "unixVaporVer": "x"
    *    },
    *    "harmony": {
@@ -727,7 +715,6 @@ export type ShowActionSheetOptions = {
    *      "uniVer": "√",
    *      "uniUtsPlugin": "x",
    *      "unixVer": "4.11",
-   *      "unixUtsPlugin": "4.11",
    *      "unixVaporVer": "5.11"
    *    },
    *    "harmony": {
@@ -785,7 +772,6 @@ export type ShowActionSheetOptions = {
    *      "uniVer": "√",
    *      "uniUtsPlugin": "x",
    *      "unixVer": "4.11",
-   *      "unixUtsPlugin": "4.11",
    *      "unixVaporVer": "5.11"
    *    },
    *    "harmony": {
@@ -843,7 +829,6 @@ export type ShowActionSheetOptions = {
    *      "uniVer": "√",
    *      "uniUtsPlugin": "x",
    *      "unixVer": "4.11",
-   *      "unixUtsPlugin": "4.11",
    *      "unixVaporVer": "5.11"
    *    },
    *    "harmony": {
@@ -901,7 +886,6 @@ export type ShowActionSheetOptions = {
    *      "uniVer": "√",
    *      "uniUtsPlugin": "x",
    *      "unixVer": "4.11",
-   *      "unixUtsPlugin": "4.11",
    *      "unixVaporVer": "5.11"
    *    },
    *    "harmony": {
@@ -959,7 +943,6 @@ export type ShowActionSheetOptions = {
    *      "uniVer": "√",
    *      "uniUtsPlugin": "x",
    *      "unixVer": "4.11",
-   *      "unixUtsPlugin": "4.11",
    *      "unixVaporVer": "5.11"
    *    },
    *    "harmony": {
@@ -1017,7 +1000,6 @@ export type ShowActionSheetOptions = {
    *      "uniVer": "√",
    *      "uniUtsPlugin": "x",
    *      "unixVer": "4.11",
-   *      "unixUtsPlugin": "4.11",
    *      "unixVaporVer": "5.11"
    *    },
    *    "harmony": {
@@ -1075,7 +1057,6 @@ export type ShowActionSheetOptions = {
    *      "uniVer": "√",
    *      "uniUtsPlugin": "x",
    *      "unixVer": "4.11",
-   *      "unixUtsPlugin": "4.11",
    *      "unixVaporVer": "5.11"
    *    },
    *    "harmony": {
@@ -1151,7 +1132,6 @@ export interface Uni {
    *      "uniVer": "√",
    *      "uniUtsPlugin": "x",
    *      "unixVer": "4.11",
-   *      "unixUtsPlugin": "4.11",
    *      "unixVaporVer": "5.11"
    *    },
    *    "harmony": {
@@ -1215,7 +1195,6 @@ export interface Uni {
    *      "uniVer": "√",
    *      "uniUtsPlugin": "x",
    *      "unixVer": "4.11",
-   *      "unixUtsPlugin": "4.11",
    *      "unixVaporVer": "5.11"
    *    },
    *    "harmony": {
