@@ -708,7 +708,7 @@
 
 <style>
     .uni-page-container-popup {
-        background-color: #fff;
+        background-color: var(--uni-page-bg);
         box-sizing: border-box;
         overflow: hidden;
         position: fixed;
@@ -717,7 +717,7 @@
     }
 
     .uni-page-container-overlay {
-        background-color: rgba(0, 0, 0, 0.7);
+        background-color: var(--uni-sheet-overlay);
         position: fixed;
         transition-property: opacity;
         transition-timing-function: ease;
@@ -782,6 +782,7 @@
     }
 
     .uni-page-container-popup-bottom {
+        background-color: var(--uni-sheet-bg);
         bottom: 0;
         transform: translateY(100%);
         /* #ifdef WEB */
@@ -803,6 +804,7 @@
     }
 
     .uni-page-container-popup-top {
+        background-color: var(--uni-sheet-bg);
         transform: translateY(-100%);
         /* #ifdef WEB */
         left: var(--window-left, 0px);
