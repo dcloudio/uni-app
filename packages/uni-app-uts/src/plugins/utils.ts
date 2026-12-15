@@ -1,4 +1,5 @@
 import path from 'node:path'
+import { sync } from 'fast-glob'
 import {
   isAppHarmonyUVueNativeTag,
   isAppIOSUVueNativeTag,
@@ -15,6 +16,7 @@ import {
   initI18n,
   initI18nOptions,
   injectAssetPlugin,
+  isNormalCompileTarget,
   isUTSCustomElement,
   matchUTSComponent,
   normalizeNodeModules,
@@ -30,6 +32,7 @@ import {
 import { compileI18nJsonStr } from '@dcloudio/uni-i18n'
 import type { ResolvedConfig } from 'vite'
 import { ElementTypes, NodeTypes } from '@vue/compiler-core'
+import { checkAndroidUasmCopy } from './android/uasm'
 import { MIN_RUNTIME_VERSION } from './minRuntimeVersion'
 import { getUniCompilerRuleVersion } from './compilerRuleVersion'
 
@@ -73,11 +76,29 @@ export function createUniOptions(platform: AppPlatform): UniVitePlugin['uni'] {
           })
         }
       }
+      const uasmAssets = resolveUasmCopyAssets(platform, production)
+      if (
+        platform === 'app-android' &&
+        uasmAssets.length &&
+        isNormalCompileTarget()
+      ) {
+        const patterns = uasmAssets.map((asset) => asset + '.so')
+        // 与复制插件使用的 chokidar 一致，包含隐藏文件和目录。
+        for (const file of sync(patterns, { cwd: inputDir, dot: true })) {
+          // uni_modules/<插件ID>/uasm/app-android/libs/...
+          const pluginId = file.split('/', 2)[1]
+          checkAndroidUasmCopy(
+            pluginId,
+            path.resolve(inputDir, file),
+            production
+          )
+        }
+      }
       return {
         assets: [
           'hybrid/html/**/*',
           'uni_modules/*/hybrid/html/**/*',
-          ...resolveUasmCopyAssets(platform, production),
+          ...uasmAssets,
         ],
         targets,
       }
