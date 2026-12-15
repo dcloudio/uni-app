@@ -27,11 +27,10 @@ uni-toast .uni-sample-toast {
 }
 
 uni-toast .uni-simple-toast__text {
-  display: inline-block;
+  display: block;
   margin: 0;
   color: #ffffff;
   font-size: 16px;
-  line-height: 1.4;
   text-align: center;
   max-width: 100%;
   word-break: break-word;
@@ -117,8 +116,14 @@ uni-toast .uni-toast__content {
   padding: 0 8px;
   max-width: 100%;
   font-size: 16px;
-  line-height: 1.4;
   color: #ffffff;
   word-break: break-word;
   white-space: normal;
+}
+
+uni-toast .uni-simple-toast__text,
+uni-toast .uni-toast__content {
+  line-height: 1.4;
+  max-height: 2.8em;
+  overflow: hidden;
 }
