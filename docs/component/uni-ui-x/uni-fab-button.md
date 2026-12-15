@@ -30,16 +30,15 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-fab-butto
 
 
 ### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-fab-button&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-fab-button&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 5.07 | 5.07 | 5.31 | 5.21 | 5.11 | 5.07 |
-| VDOM |  |  |  | 5.07 | 5.07 |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-fab-button&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-fab-button&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 5.07 | 5.07 | 5.31 | 5.07 | 5.07 | 5.07 |
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| plus-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-fab-button&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-fab-button&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; HarmonyOS: 5.07<br/>Vapor: Android: 5.21; iOS: 5.11<br/>VDOM: Android: 5.07; iOS: 5.07 | 加号图标的自定义样式类，用于调整加号颜色、尺寸等样式 |
+| plus-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-fab-button&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-fab-button&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 加号图标的自定义样式类，用于调整加号颜色、尺寸等样式 |
 | @click | Event |   |   | 点击事件，参数为事件对象，类型为 UniPointerEvent |
 
 

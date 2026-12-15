@@ -25,18 +25,18 @@ uni-app x的app平台，页面不再由webview渲染，其实不需要原生提�
 
 | 属性 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- |
-| globalStyle | [globalStyle 配置项列表](#pages-globalstyle) | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 默认页面的窗口表现 |
-| pages | Array\<[PagesOptionsPage](#pagesoptionspage)> | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 页面路径及窗口表现 |
+| globalStyle | [globalStyle 配置项列表](#pages-globalstyle) | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 默认页面的窗口表现 |
+| pages | Array\<[PagesOptionsPage](#pagesoptionspage)> | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 页面路径及窗口表现 |
 | tabBar | [tabBar 配置项列表](#pages-tabbar) | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.22; iOS: 5.14; HarmonyOS: 5.11<br/>VDOM: Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 底部 tab 的表现 |
 | topWindow | [topWindow 配置项列表](#pages-topwindow) | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x; HarmonyOS: x | 上窗体 |
 | leftWindow | [leftWindow 配置项列表](#pages-leftwindow) | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x; HarmonyOS: x | 左窗体 |
 | rightWindow | [rightWindow 配置项列表](#pages-rightwindow) | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x; HarmonyOS: x | 右窗体 |
-| condition | [condition 配置项列表](#pages-condition) | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 启动模式 |
+| condition | [condition 配置项列表](#pages-condition) | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 启动模式 |
 | subPackages | Array\<[PagesSubPackages](#pagessubpackages)> | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: x; HarmonyOS: x | 分包加载配置 |
 | preloadRule | [preloadRule 配置项列表](#pages-preloadrule) | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: x; HarmonyOS: x | 声明分包预下载的规则 |
 | workers | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: x; HarmonyOS: x | 使用 Worker 处理多线程任务时，设置 Worker 代码放置的目录 |
-| easycom | [easycom 配置项列表](#pages-easycom) | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 组件自动引入规则 |
-| uniIdRouter | [uniIdRouter 配置项列表](#pages-uniidrouter) | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.99; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 根据用户登录状态、页面是否要求登录、以及接口返回的用户token验证状态自动跳转登录页面。详细教程：[详见](https://doc.dcloud.net.cn/uniCloud/uni-id/summary.html#uni-id-router) |
+| easycom | [easycom 配置项列表](#pages-easycom) | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 组件自动引入规则 |
+| uniIdRouter | [uniIdRouter 配置项列表](#pages-uniidrouter) | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.99; iOS: 4.11; HarmonyOS: 4.61 | 根据用户登录状态、页面是否要求登录、以及接口返回的用户token验证状态自动跳转登录页面。详细教程：[详见](https://doc.dcloud.net.cn/uniCloud/uni-id/summary.html#uni-id-router) |
 | entryPagePath | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: x; HarmonyOS: x | 默认启动首页 |
 
 ### globalStyle 配置项列表 @pages-globalstyle
@@ -45,21 +45,20 @@ globalStyle节点里是所有页面都生效的全局样式配置。它的配置
 
 默认页面的窗口表现
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 3.9 | 4.11 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 3.9 | 4.11 | 4.61 |
 
 | 属性 | 类型 | 默认值 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- | :- |
-| navigationBarBackgroundColor | string ([string.ColorString](/uts/data-type.md#ide-string)) | `app`: #F8F8F8<br/>`web`: #F8F8F8<br/>`mp-weixin、mp-qq、mp-baidu、mp-toutiao、mp-lark、mp-jd`: #000000<br/>`mp-alipay、mp-kuaishou`: #ffffff | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 导航栏背景颜色（同状态栏背景色） |
-| navigationBarTextStyle | string ([string.ThemeJsonString](/uts/data-type.md#ide-string)) | "black" | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 导航栏标题颜色，仅支持 black/white |
-| navigationBarTitleText | string |  | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 导航栏标题文字内容 |
-| navigationStyle | 'default' \| 'custom' | "default" | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 导航栏样式，仅支持 default/custom。custom即取消默认的原生导航栏，需看[使用注意](https://uniapp.dcloud.net.cn/collocation/pages.html#customnav)。 |
+| navigationBarBackgroundColor | string ([string.ColorString](/uts/data-type.md#ide-string)) | `app`: #F8F8F8<br/>`web`: #F8F8F8<br/>`mp-weixin、mp-qq、mp-baidu、mp-toutiao、mp-lark、mp-jd`: #000000<br/>`mp-alipay、mp-kuaishou`: #ffffff | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 导航栏背景颜色（同状态栏背景色） |
+| navigationBarTextStyle | string ([string.ThemeJsonString](/uts/data-type.md#ide-string)) | "black" | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 导航栏标题颜色，仅支持 black/white |
+| navigationBarTitleText | string |  | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 导航栏标题文字内容 |
+| navigationStyle | 'default' \| 'custom' | "default" | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 导航栏样式，仅支持 default/custom。custom即取消默认的原生导航栏，需看[使用注意](https://uniapp.dcloud.net.cn/collocation/pages.html#customnav)。 |
 | backgroundColor | string ([string.ColorString](/uts/data-type.md#ide-string)) | "#ffffff" | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.25; iOS: 5.25; HarmonyOS: 5.31<br/>VDOM: Android: 3.99; iOS: 4.18; HarmonyOS: x | 下拉刷新显示出来的窗口的背景色（无下拉刷新时，此颜色无效果） |
-| backgroundColorContent | string ([string.ColorString](/uts/data-type.md#ide-string)) | "#ffffff" | 否 | Web: 4.11; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.0; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 页面容器背景色。微信小程序端在模拟器中不生效，建议使用真机调试验证 |
+| backgroundColorContent | string ([string.ColorString](/uts/data-type.md#ide-string)) | "#ffffff" | 否 | Web: 4.11; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 页面容器背景色。微信小程序端在模拟器中不生效，建议使用真机调试验证 |
 | backgroundTextStyle | string ([string.ThemeJsonString](/uts/data-type.md#ide-string)) | "dark" | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 下拉 loading 的样式，仅支持 dark / light |
-| enablePullDownRefresh | boolean | false | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 是否开启下拉刷新，详见[页面生命周期](https://doc.dcloud.net.cn/uni-app-x/page.html)。 |
+| enablePullDownRefresh | boolean | false | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 是否开启下拉刷新，详见[页面生命周期](https://doc.dcloud.net.cn/uni-app-x/page.html)。 |
 | onReachBottomDistance | number | 50 | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.21; HarmonyOS: 5.08<br/>VDOM: Android: x; iOS: x; HarmonyOS: 4.61 | 页面上拉触底事件触发时距页面底部距离，单位只支持px，详见[页面生命周期](https://doc.dcloud.net.cn/uni-app-x/page.html)。 |
 | backgroundColorTop | string ([string.ColorString](/uts/data-type.md#ide-string)) | "#ffffff" | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x; HarmonyOS: x | 顶部窗口的背景色(bounce回弹区域), 仅 iOS 平台 |
 | backgroundColorBottom | string ([string.ColorString](/uts/data-type.md#ide-string)) | "#ffffff" | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x; HarmonyOS: x | 底部窗口的背景色(bounce回弹区域), 仅 iOS 平台 |
@@ -105,10 +104,9 @@ globalStyle节点里是所有页面都生效的全局样式配置。它的配置
 
 H5 特有配置
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | x | x | x | x | x |
-| VDOM |  |  |  |  |  |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | x | x | x | x | x |
 
 | 属性 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- |
@@ -119,10 +117,9 @@ H5 特有配置
 
 导航栏设置
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | x | x | x | x | x |
-| VDOM |  |  |  |  |  |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | x | x | x | x | x |
 
 | 属性 | 类型 | 默认值 | 必填 | 描述 |
 | :- | :- | :- | :- | :- |
@@ -138,10 +135,9 @@ H5 特有配置
 
 下拉刷新
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | x | x | x | x | x |
-| VDOM |  |  |  |  |  |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | x | x | x | x | x |
 
 | 属性 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- |
@@ -160,10 +156,9 @@ H5 特有配置
 
 在下拉可刷新状态时下拉刷新控件显示的内容
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | x | x | x | x | x |
-| VDOM |  |  |  |  |  |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | x | x | x | x | x |
 
 | 属性 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- |
@@ -174,10 +169,9 @@ H5 特有配置
 
 在释放可刷新状态时下拉刷新控件显示的内容
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | x | x | x | x | x |
-| VDOM |  |  |  |  |  |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | x | x | x | x | x |
 
 | 属性 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- |
@@ -187,10 +181,9 @@ H5 特有配置
 
 在正在刷新状态时下拉刷新控件显示的内容
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | x | x | x | x | x |
-| VDOM |  |  |  |  |  |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | x | x | x | x | x |
 
 | 属性 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- |
@@ -201,10 +194,9 @@ H5 特有配置
 
 支付宝小程序特有配置
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | x | x | 5.31 | x | x | x |
-| VDOM |  |  |  |  |  |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| x | x | 5.31 | x | x | x |
 
 | 属性 | 类型 | 默认值 | 必填 | 描述 |
 | :- | :- | :- | :- | :- |
@@ -225,10 +217,9 @@ H5 特有配置
 
 微信小程序特有配置
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | x | 4.41 | x | x | x | x |
-| VDOM |  |  |  |  |  |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| x | 4.41 | x | x | x | x |
 
 | 属性 | 类型 | 默认值 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- | :- |
@@ -251,9 +242,9 @@ pages节点里注册页面，数据格式是数组，数组每个项都是一个
 
 | 属性 | 类型 | 默认值 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- | :- |
-| path | string ([string.PageURIString](/uts/data-type.md#ide-string)) |  | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 配置页面路径 |
-| style | [style 配置项列表](#pagesoptionspage-style) |  | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 配置页面窗口表现，配置项参考下方 [pageStyle](https://doc.dcloud.net.cn/uni-app-x/collocation/pagesjson.html#pagesoptionspage-style)。 |
-| needLogin | boolean | false | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.99; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 是否需要登录才可访问 |
+| path | string ([string.PageURIString](/uts/data-type.md#ide-string)) |  | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 配置页面路径 |
+| style | [style 配置项列表](#pagesoptionspage-style) |  | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 配置页面窗口表现，配置项参考下方 [pageStyle](https://doc.dcloud.net.cn/uni-app-x/collocation/pagesjson.html#pagesoptionspage-style)。 |
+| needLogin | boolean | false | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.99; iOS: 4.11; HarmonyOS: 4.61 | 是否需要登录才可访问 |
 
 **Tips：**
 
@@ -306,26 +297,25 @@ pages节点里注册页面，数据格式是数组，数组每个项都是一个
 
 配置页面窗口表现，配置项参考下方 [pageStyle](https://doc.dcloud.net.cn/uni-app-x/collocation/pagesjson.html#pagesoptionspage-style)。
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 3.9 | 4.11 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 3.9 | 4.11 | 4.61 |
 
 | 属性 | 类型 | 默认值 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- | :- |
-| navigationBarBackgroundColor | string ([string.ColorString](/uts/data-type.md#ide-string)) | `app`: #F8F8F8<br/>`web`: #F8F8F8<br/>`mp-weixin、mp-qq、mp-baidu、mp-toutiao、mp-lark、mp-jd`: #000000<br/>`mp-alipay、mp-kuaishou`: #ffffff | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 导航栏背景颜色（同状态栏背景色） |
-| navigationBarTextStyle | 'white' \| 'black' | "black" | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 导航栏标题颜色，仅支持 black/white |
-| navigationBarTitleText | string |  | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 导航栏标题文字内容 |
+| navigationBarBackgroundColor | string ([string.ColorString](/uts/data-type.md#ide-string)) | `app`: #F8F8F8<br/>`web`: #F8F8F8<br/>`mp-weixin、mp-qq、mp-baidu、mp-toutiao、mp-lark、mp-jd`: #000000<br/>`mp-alipay、mp-kuaishou`: #ffffff | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 导航栏背景颜色（同状态栏背景色） |
+| navigationBarTextStyle | 'white' \| 'black' | "black" | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 导航栏标题颜色，仅支持 black/white |
+| navigationBarTitleText | string |  | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 导航栏标题文字内容 |
 | navigationBarShadow | [navigationBarShadow 配置项列表](#style-navigationbarshadow) |  | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x; HarmonyOS: x | 导航栏阴影，配置参考下方 [导航栏阴影](https://doc.dcloud.net.cn/uni-app-x/collocation/pagesjson.html#pagesoptionspage-style) |
-| navigationStyle | 'default' \| 'custom' | "default" | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 导航栏样式，仅支持 default/custom。custom即取消默认的原生导航栏，需看[使用注意](https://uniapp.dcloud.net.cn/collocation/pages.html#customnav)。 |
+| navigationStyle | 'default' \| 'custom' | "default" | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 导航栏样式，仅支持 default/custom。custom即取消默认的原生导航栏，需看[使用注意](https://uniapp.dcloud.net.cn/collocation/pages.html#customnav)。 |
 | disableScroll | boolean | false | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.12; HarmonyOS: 5.12<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 设置为 true 则页面整体不能上下滚动（无bounce效果）。只在页面配置中有效，在 globalStyle 中设置无效。注意：disableScroll 设置为 true 时 enablePullDownRefresh:true 无效 |
 | backgroundColor | string ([string.ColorString](/uts/data-type.md#ide-string)) | "#ffffff" | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.25; iOS: 5.25; HarmonyOS: 5.31<br/>VDOM: Android: 3.99; iOS: 4.18; HarmonyOS: x | 下拉刷新显示出来的窗口的背景色（无下拉刷新时，此颜色无效果） |
-| backgroundColorContent | string ([string.ColorString](/uts/data-type.md#ide-string)) | "#ffffff" | 否 | Web: 4.11; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.0; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 页面容器背景色。微信小程序端在模拟器中不生效，建议使用真机调试验证 |
+| backgroundColorContent | string ([string.ColorString](/uts/data-type.md#ide-string)) | "#ffffff" | 否 | Web: 4.11; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 页面容器背景色。微信小程序端在模拟器中不生效，建议使用真机调试验证 |
 | backgroundTextStyle | 'dark' \| 'light' | "dark" | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 下拉 loading 的样式，仅支持 dark/light |
-| enablePullDownRefresh | boolean | false | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 是否开启下拉刷新，详见[页面生命周期](https://doc.dcloud.net.cn/uni-app-x/page.html)。 |
+| enablePullDownRefresh | boolean | false | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 是否开启下拉刷新，详见[页面生命周期](https://doc.dcloud.net.cn/uni-app-x/page.html)。 |
 | onReachBottomDistance | number | 50 | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.21; HarmonyOS: 5.08<br/>VDOM: Android: x; iOS: x; HarmonyOS: 4.61 | 页面上拉触底事件触发时距页面底部距离，单位只支持px，详见[页面生命周期](https://doc.dcloud.net.cn/uni-app-x/page.html)。 |
-| pageOrientation | 'auto' \| 'portrait' \| 'landscape' | "portrait" | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.13; iOS: 4.25<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 页面旋转设置，支持 auto 设备自适应 / portrait 竖向 / landscape 横向 |
-| hideStatusBar | boolean | false | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.31; iOS: 4.33<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 是否隐藏系统顶部状态栏 |
+| pageOrientation | 'auto' \| 'portrait' \| 'landscape' | "portrait" | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.13; iOS: 4.25; HarmonyOS: 4.61 | 页面旋转设置，支持 auto 设备自适应 / portrait 竖向 / landscape 横向 |
+| hideStatusBar | boolean | false | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.31; iOS: 4.33; HarmonyOS: 4.61 | 是否隐藏系统顶部状态栏 |
 | enableBackToTop | boolean | false | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x<br/>Vapor: iOS: 5.25; HarmonyOS: 5.25<br/>VDOM: iOS: x; HarmonyOS: x | 点击系统状态栏滚动条返回顶部 |
 | bounces | boolean | false | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.25; iOS: 5.25; HarmonyOS: 5.25<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 是否开启回弹效果，优先级高于 allowsBounceVertical |
 | androidOverscroll | boolean | false | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; iOS: x; HarmonyOS: x<br/>Vapor: Android: 5.25<br/>VDOM: Android: x | Android平台是否开启弹簧回弹效果 |
@@ -401,10 +391,9 @@ pages节点里注册页面，数据格式是数组，数组每个项都是一个
 
 导航栏阴影，配置参考下方 [导航栏阴影](https://doc.dcloud.net.cn/uni-app-x/collocation/pagesjson.html#pagesoptionspage-style)
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | x | x | x | x | x |
-| VDOM |  |  |  |  |  |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | x | x | x | x | x |
 
 | 属性 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- |
@@ -430,10 +419,9 @@ pages节点里注册页面，数据格式是数组，数组每个项都是一个
 
 支付宝小程序特有配置
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | x | x | 5.31 | x | x | x |
-| VDOM |  |  |  |  |  |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| x | x | 5.31 | x | x | x |
 
 | 属性 | 类型 | 默认值 | 必填 | 描述 |
 | :- | :- | :- | :- | :- |
@@ -452,10 +440,9 @@ pages节点里注册页面，数据格式是数组，数组每个项都是一个
 
 微信小程序特有配置
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | x | 4.41 | x | x | x | x |
-| VDOM |  |  |  |  |  |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| x | 4.41 | x | x | x | x |
 
 | 属性 | 类型 | 默认值 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- | :- |
@@ -604,10 +591,9 @@ tabbar节点用于配置应用的tabbar，仅支持配置一个。如需在更�
 
 上窗体
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | x | x | x | x | x |
-| VDOM |  |  |  |  |  |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | x | x | x | x | x |
 
 | 属性 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- |
@@ -619,10 +605,9 @@ tabbar节点用于配置应用的tabbar，仅支持配置一个。如需在更�
 
 配置显示该窗口的规则，配置项参考下方 [matchMedia](https://uniapp.dcloud.net.cn/collocation/pages.html?id=matchmedia)
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | x | x | x | x | x |
-| VDOM |  |  |  |  |  |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | x | x | x | x | x |
 
 | 属性 | 类型 | 默认值 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- | :- |
@@ -632,10 +617,9 @@ tabbar节点用于配置应用的tabbar，仅支持配置一个。如需在更�
 
 左窗体
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | x | x | x | x | x |
-| VDOM |  |  |  |  |  |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | x | x | x | x | x |
 
 | 属性 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- |
@@ -647,10 +631,9 @@ tabbar节点用于配置应用的tabbar，仅支持配置一个。如需在更�
 
 配置显示该窗口的规则，配置项参考下方 [matchMedia](https://uniapp.dcloud.net.cn/collocation/pages.html?id=matchmedia)
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | x | x | x | x | x |
-| VDOM |  |  |  |  |  |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | x | x | x | x | x |
 
 | 属性 | 类型 | 默认值 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- | :- |
@@ -660,10 +643,9 @@ tabbar节点用于配置应用的tabbar，仅支持配置一个。如需在更�
 
 右窗体
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | x | x | x | x | x |
-| VDOM |  |  |  |  |  |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | x | x | x | x | x |
 
 | 属性 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- |
@@ -675,10 +657,9 @@ tabbar节点用于配置应用的tabbar，仅支持配置一个。如需在更�
 
 配置显示该窗口的规则，配置项参考下方 [matchMedia](https://uniapp.dcloud.net.cn/collocation/pages.html?id=matchmedia)
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | x | x | x | x | x |
-| VDOM |  |  |  |  |  |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | x | x | x | x | x |
 
 | 属性 | 类型 | 默认值 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- | :- |
@@ -690,15 +671,14 @@ tabbar节点用于配置应用的tabbar，仅支持配置一个。如需在更�
 
 启动模式
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 3.9 | 4.11 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 3.9 | 4.11 | 4.61 |
 
 | 属性 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- |
-| current | number | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 当前激活的模式，list节点的索引值。 |
-| list | Array\<[PagesConditionItem](#pagesconditionitem)> | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 启动模式列表 |
+| current | number | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 当前激活的模式，list节点的索引值。 |
+| list | Array\<[PagesConditionItem](#pagesconditionitem)> | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 启动模式列表 |
 
 #### PagesConditionItem 配置项列表 @pagesconditionitem
 
@@ -708,9 +688,9 @@ tabbar节点用于配置应用的tabbar，仅支持配置一个。如需在更�
 
 | 属性 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- |
-| name | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 启动模式名称 |
-| path | string ([string.PageURIString](/uts/data-type.md#ide-string)) | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 启动页面路径 |
-| query | string | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 启动参数，可在页面的 onLoad 函数里获得 |
+| name | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 启动模式名称 |
+| path | string ([string.PageURIString](/uts/data-type.md#ide-string)) | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 启动页面路径 |
+| query | string | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 启动参数，可在页面的 onLoad 函数里获得 |
 
 
 
@@ -724,30 +704,28 @@ easycom是uni-app提供的一种简化组件使用的方式。一般情况下组
 
 组件自动引入规则
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | √ | 5.31 | 3.9 | 4.11 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | √ | 5.31 | 3.9 | 4.11 | 4.61 |
 
 | 属性 | 类型 | 默认值 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- | :- |
-| autoscan | boolean | true | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 是否开启自动扫描，开启后将会自动扫描符合components/组件名称/组件名称.vue/uvue目录结构的组件 |
-| custom | object |  | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 以正则方式自定义组件匹配规则。如果autoscan不能满足需求，可以使用custom自定义匹配规则 |
+| autoscan | boolean | true | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 是否开启自动扫描，开启后将会自动扫描符合components/组件名称/组件名称.vue/uvue目录结构的组件 |
+| custom | object |  | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 以正则方式自定义组件匹配规则。如果autoscan不能满足需求，可以使用custom自定义匹配规则 |
 
 ### uniIdRouter 配置项列表 @pages-uniidrouter
 
 根据用户登录状态、页面是否要求登录、以及接口返回的用户token验证状态自动跳转登录页面。详细教程：[详见](https://doc.dcloud.net.cn/uniCloud/uni-id/summary.html#uni-id-router)
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 3.99 | 4.11 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 3.99 | 4.11 | 4.61 |
 
 | 属性 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- |
-| loginPage | string ([string.PageURIString](/uts/data-type.md#ide-string)) | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.99; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 登录页面路径 |
-| resToLogin | boolean | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.99; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 是否开启自动根据响应体判断跳转登录页面，默认true（开启） |
-| needLogin | Array\<string,[string.PageURIString](/uts/data-type.md#ide-string)> | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.99; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 |   |
+| loginPage | string ([string.PageURIString](/uts/data-type.md#ide-string)) | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.99; iOS: 4.11; HarmonyOS: 4.61 | 登录页面路径 |
+| resToLogin | boolean | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.99; iOS: 4.11; HarmonyOS: 4.61 | 是否开启自动根据响应体判断跳转登录页面，默认true（开启） |
+| needLogin | Array\<string,[string.PageURIString](/uts/data-type.md#ide-string)> | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.99; iOS: 4.11; HarmonyOS: 4.61 |   |
 
 
 ### subPackages 配置项列表 @pagessubpackages
@@ -782,26 +760,25 @@ subPackages 节点接收一个数组，数组每一项都是应用的子包，�
 
 配置页面窗口表现，配置项参考下方 [pageStyle](https://doc.dcloud.net.cn/uni-app-x/collocation/pagesjson.html#pagesoptionspage-style)。
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | x | 4.41 | 5.31 | x | x | x |
-| VDOM |  |  |  |  |  |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| x | 4.41 | 5.31 | x | x | x |
 
 | 属性 | 类型 | 默认值 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- | :- |
-| navigationBarBackgroundColor | string ([string.ColorString](/uts/data-type.md#ide-string)) | `app`: #F8F8F8<br/>`web`: #F8F8F8<br/>`mp-weixin、mp-qq、mp-baidu、mp-toutiao、mp-lark、mp-jd`: #000000<br/>`mp-alipay、mp-kuaishou`: #ffffff | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 导航栏背景颜色（同状态栏背景色） |
-| navigationBarTextStyle | 'white' \| 'black' | "black" | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 导航栏标题颜色，仅支持 black/white |
-| navigationBarTitleText | string |  | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 导航栏标题文字内容 |
+| navigationBarBackgroundColor | string ([string.ColorString](/uts/data-type.md#ide-string)) | `app`: #F8F8F8<br/>`web`: #F8F8F8<br/>`mp-weixin、mp-qq、mp-baidu、mp-toutiao、mp-lark、mp-jd`: #000000<br/>`mp-alipay、mp-kuaishou`: #ffffff | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 导航栏背景颜色（同状态栏背景色） |
+| navigationBarTextStyle | 'white' \| 'black' | "black" | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 导航栏标题颜色，仅支持 black/white |
+| navigationBarTitleText | string |  | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 导航栏标题文字内容 |
 | navigationBarShadow | [navigationBarShadow 配置项列表](#style-navigationbarshadow) |  | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x; HarmonyOS: x | 导航栏阴影，配置参考下方 [导航栏阴影](https://doc.dcloud.net.cn/uni-app-x/collocation/pagesjson.html#pagesoptionspage-style) |
-| navigationStyle | 'default' \| 'custom' | "default" | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 导航栏样式，仅支持 default/custom。custom即取消默认的原生导航栏，需看[使用注意](https://uniapp.dcloud.net.cn/collocation/pages.html#customnav)。 |
+| navigationStyle | 'default' \| 'custom' | "default" | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 导航栏样式，仅支持 default/custom。custom即取消默认的原生导航栏，需看[使用注意](https://uniapp.dcloud.net.cn/collocation/pages.html#customnav)。 |
 | disableScroll | boolean | false | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.12; HarmonyOS: 5.12<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 设置为 true 则页面整体不能上下滚动（无bounce效果）。只在页面配置中有效，在 globalStyle 中设置无效。注意：disableScroll 设置为 true 时 enablePullDownRefresh:true 无效 |
 | backgroundColor | string ([string.ColorString](/uts/data-type.md#ide-string)) | "#ffffff" | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.25; iOS: 5.25; HarmonyOS: 5.31<br/>VDOM: Android: 3.99; iOS: 4.18; HarmonyOS: x | 下拉刷新显示出来的窗口的背景色（无下拉刷新时，此颜色无效果） |
-| backgroundColorContent | string ([string.ColorString](/uts/data-type.md#ide-string)) | "#ffffff" | 否 | Web: 4.11; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.0; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 页面容器背景色。微信小程序端在模拟器中不生效，建议使用真机调试验证 |
+| backgroundColorContent | string ([string.ColorString](/uts/data-type.md#ide-string)) | "#ffffff" | 否 | Web: 4.11; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 页面容器背景色。微信小程序端在模拟器中不生效，建议使用真机调试验证 |
 | backgroundTextStyle | 'dark' \| 'light' | "dark" | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: 4.31; iOS: 4.31; HarmonyOS: 4.61 | 下拉 loading 的样式，仅支持 dark/light |
-| enablePullDownRefresh | boolean | false | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 是否开启下拉刷新，详见[页面生命周期](https://doc.dcloud.net.cn/uni-app-x/page.html)。 |
+| enablePullDownRefresh | boolean | false | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 是否开启下拉刷新，详见[页面生命周期](https://doc.dcloud.net.cn/uni-app-x/page.html)。 |
 | onReachBottomDistance | number | 50 | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.21; HarmonyOS: 5.08<br/>VDOM: Android: x; iOS: x; HarmonyOS: 4.61 | 页面上拉触底事件触发时距页面底部距离，单位只支持px，详见[页面生命周期](https://doc.dcloud.net.cn/uni-app-x/page.html)。 |
-| pageOrientation | 'auto' \| 'portrait' \| 'landscape' | "portrait" | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.13; iOS: 4.25<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 页面旋转设置，支持 auto 设备自适应 / portrait 竖向 / landscape 横向 |
-| hideStatusBar | boolean | false | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.31; iOS: 4.33<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 是否隐藏系统顶部状态栏 |
+| pageOrientation | 'auto' \| 'portrait' \| 'landscape' | "portrait" | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.13; iOS: 4.25; HarmonyOS: 4.61 | 页面旋转设置，支持 auto 设备自适应 / portrait 竖向 / landscape 横向 |
+| hideStatusBar | boolean | false | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.31; iOS: 4.33; HarmonyOS: 4.61 | 是否隐藏系统顶部状态栏 |
 | enableBackToTop | boolean | false | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x<br/>Vapor: iOS: 5.25; HarmonyOS: 5.25<br/>VDOM: iOS: x; HarmonyOS: x | 点击系统状态栏滚动条返回顶部 |
 | bounces | boolean | false | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.25; iOS: 5.25; HarmonyOS: 5.25<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 是否开启回弹效果，优先级高于 allowsBounceVertical |
 | androidOverscroll | boolean | false | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; iOS: x; HarmonyOS: x<br/>Vapor: Android: 5.25<br/>VDOM: Android: x | Android平台是否开启弹簧回弹效果 |
@@ -844,10 +821,9 @@ preloadRule 中，key 是页面路径，value 是进入此页面的预下载配�
 
 声明分包预下载的规则
 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | x | 4.41 | 5.31 | x | x | x |
-| VDOM |  |  |  |  |  |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html#pages>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| x | 4.41 | 5.31 | x | x | x |
 
 | 属性 | 类型 | 默认值 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- | :- |

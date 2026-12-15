@@ -13,8 +13,8 @@
 ### 兼容性 <Help />
 | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/sticky-header.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=sticky-header&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.02 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 3.93 | 5.11 | 5.08 |
-| VDOM |  |  |  |  | 4.11 | 4.71 |
+| Vapor | 4.02 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 3.93 | 4.11 | 5.08 |
+| VDOM |  |  |  |  |  | 4.71 |
 
 
 ### 属性 

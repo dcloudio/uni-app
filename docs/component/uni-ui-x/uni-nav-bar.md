@@ -79,21 +79,20 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-nav-bar-x
 
 
 ### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-nav-bar&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-nav-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 5.07 | 5.07 | 5.31 | 5.21 | 5.11 | 5.07 |
-| VDOM |  |  |  | 5.07 | 5.07 |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-nav-bar&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-nav-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 5.07 | 5.07 | 5.31 | 5.07 | 5.07 | 5.07 |
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| hide-default-back | boolean | false | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-nav-bar&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-nav-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; HarmonyOS: 5.07<br/>Vapor: Android: 5.21; iOS: 5.11<br/>VDOM: Android: 5.07; iOS: 5.07 | 是否隐藏默认的返回箭头。为 true 时需要通过 left 插槽自定义返回按钮 |
-| title | string | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-nav-bar&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-nav-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; HarmonyOS: 5.07<br/>Vapor: Android: 5.21; iOS: 5.11<br/>VDOM: Android: 5.07; iOS: 5.07 | 导航栏中间显示的标题文字，若使用 mid 插槽则该属性无效 |
-| navigation-bar-text-style | String as PropType\<"white" \| "black" \| ""> | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-nav-bar&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-nav-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; HarmonyOS: 5.07<br/>Vapor: Android: 5.21; iOS: 5.11<br/>VDOM: Android: 5.07; iOS: 5.07 | 导航栏前景色（文字和返回箭头颜色）。非小程序端未传入时会自动读取 pageStyle 的 navigationBarTextStyle |
-| left-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-nav-bar&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-nav-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; HarmonyOS: 5.07<br/>Vapor: Android: 5.21; iOS: 5.11<br/>VDOM: Android: 5.07; iOS: 5.07 | 左侧区域的自定义样式类 |
-| mid-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-nav-bar&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-nav-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; HarmonyOS: 5.07<br/>Vapor: Android: 5.21; iOS: 5.11<br/>VDOM: Android: 5.07; iOS: 5.07 | 中间区域的自定义样式类 |
-| right-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-nav-bar&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-nav-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; HarmonyOS: 5.07<br/>Vapor: Android: 5.21; iOS: 5.11<br/>VDOM: Android: 5.07; iOS: 5.07 | 右侧区域的自定义样式类 |
+| hide-default-back | boolean | false | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-nav-bar&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-nav-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 是否隐藏默认的返回箭头。为 true 时需要通过 left 插槽自定义返回按钮 |
+| title | string | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-nav-bar&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-nav-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 导航栏中间显示的标题文字，若使用 mid 插槽则该属性无效 |
+| navigation-bar-text-style | String as PropType\<"white" \| "black" \| ""> | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-nav-bar&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-nav-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 导航栏前景色（文字和返回箭头颜色）。非小程序端未传入时会自动读取 pageStyle 的 navigationBarTextStyle |
+| left-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-nav-bar&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-nav-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 左侧区域的自定义样式类 |
+| mid-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-nav-bar&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-nav-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 中间区域的自定义样式类 |
+| right-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-nav-bar&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-nav-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 右侧区域的自定义样式类 |
 
 
 

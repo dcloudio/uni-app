@@ -11,10 +11,9 @@ cover-view 在uni-app x的app、web、微信小程序上，已废弃，使用vie
 
 
 ### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/cover-view.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=cover-view&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 4.53 | 4.53 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/cover-view.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=cover-view&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 4.53 | 4.53 | 4.61 |
 
 
 ::: warning 注意
