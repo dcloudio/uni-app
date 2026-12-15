@@ -35,8 +35,8 @@ export function uniCopyPlugin({
     process.env.UNI_PLATFORM
   )
   subpackages.forEach((root) => {
-    assets.push(normalizePath(path.join(root, staticDir)))
-    assets.push(normalizePath(path.join(root, uniModulesStaticDir)))
+    assets.push(pathToGlob(root, staticDir))
+    assets.push(pathToGlob(root, uniModulesStaticDir))
     if (uniModulesCppDir) {
       cppAssets.push(normalizePath(path.join(root, uniModulesCppDir)))
     }
@@ -44,7 +44,8 @@ export function uniCopyPlugin({
   copyOptions!.assets.forEach((asset) => {
     assets.push(asset)
   })
-  const inputDir = normalizePath(process.env.UNI_INPUT_DIR)
+  const inputDir = normalizePath(path.resolve(process.env.UNI_INPUT_DIR))
+  const inputPrefix = inputDir.endsWith('/') ? inputDir : inputDir + '/'
   const inputDirGlob = pathToGlob(inputDir, '')
   const platform = process.env.UNI_PLATFORM
   const utsPlatform = process.env.UNI_UTS_PLATFORM
@@ -67,17 +68,16 @@ export function uniCopyPlugin({
         readyTimeout: getReadyTimeout(),
         ignored(path: string) {
           const normalizedPath = normalizePath(path)
-          if (
-            ignorePlatformStaticDirs.find((dir) =>
-              // dir都是以 / 结尾，所以这里也要以 / 结尾
-              (normalizedPath + '/').includes(dir)
+          if (normalizedPath.startsWith(inputPrefix)) {
+            // 只匹配工程内的目录，避免上级路径中的 static/app-ios 等误伤整个工程。
+            const relative = normalizedPath.slice(inputPrefix.length - 1) + '/'
+            return (
+              ignorePlatformStaticDirs.some((dir) => relative.includes(dir)) &&
+              fs.statSync(normalizedPath).isDirectory()
             )
-          ) {
-            return fs.statSync(normalizedPath).isDirectory()
           }
           // 应该是软链
           if (
-            !isSameOrSubPath(normalizedPath, inputDir) &&
             !isSameOrSubPath(normalizedPath, inputDirGlob) &&
             // glob 转义会使 chokidar 从项目上级目录开始遍历，不能忽略这些目录
             !isSameOrSubPath(inputDir, normalizedPath)
@@ -167,7 +167,7 @@ function getReadyTimeout() {
   return 4000
 }
 
-function createIgnorePlatformDirs(
+export function createIgnorePlatformDirs(
   dir: string,
   platform: UniApp.PLATFORM,
   utsPlatform: UniApp.PLATFORM

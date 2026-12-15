@@ -39,6 +39,13 @@ export function parseVueRequest(id: string) {
 const importQueryRE = /(\?|&)import=?(?:&|$)/
 export const isImportRequest = (url: string) => importQueryRE.test(url)
 
+export const rawQueryRE = /(\?|&)raw(?:&|$)/
+export const urlQueryRE = /(\?|&)url(?:&|$)/
+
+export function removeUrlQuery(id: string) {
+  return id.replace(urlQueryRE, '$1').replace(/[?&]$/, '')
+}
+
 /**
  * Prefix for resolved fs paths, since windows paths may not be valid as URLs.
  */
