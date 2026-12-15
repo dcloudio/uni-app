@@ -286,7 +286,7 @@
       null,
       "null"
     ],
-    "offHingeChange": [
+    "offFoldStateChange": [
       "null"
     ],
     "removeInterceptor": [
