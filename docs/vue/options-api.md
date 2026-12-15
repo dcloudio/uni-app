@@ -20,8 +20,7 @@
 |  | VDOM |  |  | 3.9 | 4.11 | 4.61 |
 | emits | Vapor | 4.0 | 4.41 | x | x | x |
 |  | VDOM |  |  | 3.9 | 4.11 | 4.61 |
-| expose | Vapor | 4.0 | 4.41 | x | x | x |
-|  | VDOM |  |  |  |  |  |
+| expose | uni-app x | 4.0 | 4.41 | x | x | x |
 
 ### 示例代码 @example
 
@@ -566,8 +565,7 @@ export default {
 |  | VDOM | 4.0 |  | 3.9 | 4.11 | 4.61 |
 | compilerOptions | Vapor | x | x | x | x | x |
 |  | VDOM |  |  |  |  | 4.61 |
-| slots | Vapor | 4.0 | 4.41 | 5.21 | 5.11 | 5.0 |
-|  | VDOM |  |  | 3.9 | 4.11 | 4.61 |
+| slots | uni-app x | 4.0 | 4.41 | 3.9 | 4.11 | 4.61 |
 
 ### 示例代码 @example
 
@@ -1109,10 +1107,8 @@ export default {
 
 |  | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- | --- |
-| provide | Vapor | 4.0 | 4.41 | 5.21 | 5.11 | 5.0 |
-|  | VDOM |  |  | 3.99 | 4.11 | 4.61 |
-| inject | Vapor | 4.0 | 4.41 | 5.21 | 5.11 | 5.0 |
-|  | VDOM |  |  | 3.99 | 4.11 | 4.61 |
+| provide | uni-app x | 4.0 | 4.41 | 3.99 | 4.11 | 4.61 |
+| inject | uni-app x | 4.0 | 4.41 | 3.99 | 4.11 | 4.61 |
 | mixins | Vapor | x | 4.41 | x | x | x |
 |  | VDOM | 4.0 |  | 3.99 | 4.11 | 4.61 |
 
@@ -1968,8 +1964,7 @@ export default {
 | --- | --- | --- | --- | --- | --- | --- |
 | name | Vapor | 4.0 | 4.41 | x | x | x |
 |  | VDOM |  |  | 3.9 | 4.11 | 4.61 |
-| inheritAttrs | Vapor | 4.0 | √ | 5.21 | 5.11 | 5.0 |
-|  | VDOM |  |  | 3.9 | 4.11 | 4.61 |
+| inheritAttrs | uni-app x | 4.0 | √ | 3.9 | 4.11 | 4.61 |
 | components | Vapor | 4.0 | 4.41 | x | x | x |
 |  | VDOM |  |  | 3.9 | 4.11 | 4.61 |
 

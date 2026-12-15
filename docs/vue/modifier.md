@@ -18,8 +18,8 @@
 **兼容性 <Help />** 
  | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | √ | 5.31 | 5.21 | 5.11 | 5.0 |
-| VDOM |  |  |  | 4.51 | 4.51 | x |
+| Vapor | 4.0 | √ | 5.31 | 4.51 | 4.51 | 5.0 |
+| VDOM |  |  |  |  |  | x |
 
 `android & ios 4.51 +` 支持 `touch` 事件通过 `preventDefault` 阻止滚动与点击事件
 
@@ -258,7 +258,7 @@
 **兼容性 <Help />** 
  | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- | --- |
-| Vapor | x | 5.41 | x | 5.36 | 5.36 | 5.36 |
+| Vapor | 5.41 | 5.41 | x | 5.36 | 5.36 | 5.36 |
 | VDOM |  |  |  | 3.9 | x | x |
 
 ### number
@@ -269,8 +269,8 @@
 **兼容性 <Help />** 
  | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | √ | 5.31 | 5.21 | 5.11 | 5.0 |
-| VDOM |  |  |  | 3.9 | x | x |
+| Vapor | 4.0 | √ | 5.31 | 3.9 | 5.11 | 5.0 |
+| VDOM |  |  |  |  | x | x |
 
 ### trim
 
@@ -280,5 +280,5 @@
 **兼容性 <Help />** 
  | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | √ | 5.31 | 5.21 | 5.11 | 5.0 |
-| VDOM |  |  |  | 3.9 | x | x |
+| Vapor | 4.0 | √ | 5.31 | 3.9 | 5.11 | 5.0 |
+| VDOM |  |  |  |  | x | x |

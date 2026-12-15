@@ -6,25 +6,25 @@
 
 |  | 兼容性 |
 | :- | :- |
-| createApp() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: √; iOS: 4.11; HarmonyOS: 4.61 |
-| createSSRApp() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: √; iOS: 4.11; HarmonyOS: 4.61 |
-| app.mount() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: √; iOS: 4.11; HarmonyOS: 4.61 |
-| app.unmount() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: √; iOS: 4.11; HarmonyOS: 4.61 |
-| app.component() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: √; iOS: 4.11; HarmonyOS: 4.61 |
-| app.use() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.99; iOS: 4.11; HarmonyOS: 4.61 |
+| createApp() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61 |
+| createSSRApp() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61 |
+| app.mount() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61 |
+| app.unmount() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61 |
+| app.component() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61 |
+| app.use() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: 3.99; iOS: 4.11; HarmonyOS: 4.61 |
 | app.mixin() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41<br/>Vapor: Android: x; iOS: x; HarmonyOS: x<br/>VDOM: Android: 3.99; iOS: 4.11; HarmonyOS: 4.61 |
-| app.provide() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.99; iOS: 4.11; HarmonyOS: 4.61 |
-| app.version | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: √; iOS: 4.11; HarmonyOS: 4.61 |
+| app.provide() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: 3.99; iOS: 4.11; HarmonyOS: 4.61 |
+| app.version | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61 |
 | app.config | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; Android: √; iOS: 4.11; HarmonyOS: 4.61 |
-| app.config.errorHandler | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: x; iOS: 4.11; HarmonyOS: 4.61 |
+| app.config.errorHandler | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; iOS: 4.11; HarmonyOS: 4.61<br/>Vapor: Android: 5.21<br/>VDOM: Android: x |
 | app.config.globalProperties | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41<br/>Vapor: Web: x; Android: x; iOS: x; HarmonyOS: x<br/>VDOM: Web: 4.0; Android: 3.99; iOS: 4.11; HarmonyOS: 4.61 |
-| globalData | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.0; HarmonyOS: 4.61 |
-| onLaunch() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.0; HarmonyOS: 4.61 |
-| onShow() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.0; HarmonyOS: 4.61 |
-| onHide() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; iOS: 4.0; HarmonyOS: 4.61 |
-| onLastPageBackPress() | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; iOS: x<br/>Vapor: Android: 5.21; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; HarmonyOS: 4.71 |
-| onExit() | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; iOS: x<br/>Vapor: Android: 5.21; HarmonyOS: 5.0<br/>VDOM: Android: 3.9; HarmonyOS: 4.72 |
-| onError() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.21; iOS: 4.21; HarmonyOS: 4.61 |
+| globalData | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.0; HarmonyOS: 4.61 |
+| onLaunch() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.0; HarmonyOS: 4.61 |
+| onShow() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.0; HarmonyOS: 4.61 |
+| onHide() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.0; HarmonyOS: 4.61 |
+| onLastPageBackPress() | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.9; iOS: x; HarmonyOS: 4.71 |
+| onExit() | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.9; iOS: x; HarmonyOS: 4.72 |
+| onError() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.21; iOS: 4.21; HarmonyOS: 4.61 |
 | onPageNotFound() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: x; HarmonyOS: x |
 | onUniNViewMessage() | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x; HarmonyOS: x |
 | onThemeChange() | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: x; HarmonyOS: x |
@@ -561,14 +561,11 @@ uni-app x 新增了 [onLastPageBackPress](../collocation/App.md#applifecycle) �
 
 ## 通用 @general
 
-|  | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| version | Vapor | 4.0 | 4.41 | 5.21 | 5.11 | 5.0 |
-|  | VDOM |  |  | √ | 4.11 | 4.61 |
-| nextTick() | Vapor | 4.0 | 4.41 | 5.21 | 5.11 | 5.0 |
-|  | VDOM |  |  | √ | 4.11 | 4.61 |
-| defineComponent() | Vapor | 4.0 | 4.41 | x | x | x |
-|  | VDOM |  |  |  |  |  |
+|  | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| version | 4.0 | 4.41 | √ | 4.11 | 4.61 |
+| nextTick() | 4.0 | 4.41 | √ | 4.11 | 4.61 |
+| defineComponent() | 4.0 | 4.41 | x | x | x |
 
 
 
