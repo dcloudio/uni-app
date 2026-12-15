@@ -195,6 +195,8 @@ type UTSBridgeValueShape =
   | { record: string }
   | { array: UTSBridgeValueShape }
 
+type UTSBridgeTypedResult = Exclude<UTSBridgeValueShape, string>
+
 interface UTSBridgeNativeMethod {
   method_id: number
   receiver: boolean
@@ -213,7 +215,7 @@ interface UTSBridgeNativeMethod {
   )[]
   result: UTSBridgeWireType
   flat_result?: boolean
-  typed_result?: Exclude<UTSBridgeValueShape, string>
+  typed_result?: UTSBridgeTypedResult
   result_record?: {
     name: string
     fields: { name: string; descriptor: string }[]
@@ -230,6 +232,7 @@ export interface UTSBridge {
       name: string
       args: (
         | 'value'
+        | { typed: UTSBridgeTypedResult }
         | {
             name: string
             fields: {

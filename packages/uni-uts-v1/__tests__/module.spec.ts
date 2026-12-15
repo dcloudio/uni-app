@@ -483,6 +483,193 @@ describe('uni_modules native module proxy', () => {
     )
   })
 
+  test('V3 回调的原始对象、拍平对象和普通值按实参顺序转换，复用同步返回的类型描述', () => {
+    const typed = { record: 'Info' }
+    const method = {
+      method_id: 0,
+      receiver: false,
+      completion: false,
+      required: 0,
+      params: [],
+      result: 'object' as const,
+      typed_result: typed,
+    }
+    const info: UTSBridge = {
+      uts_bridge_name: '_info',
+      functions: [],
+      classes: [],
+      interfaces: [],
+      native: {
+        version: 3,
+        result_records: {
+          Info: { children: { array: { record: 'Info' } } },
+          Event: { data: { record: 'Info' } },
+        },
+        methods: [
+          method,
+          {
+            method_id: 1,
+            receiver: false,
+            completion: false,
+            required: 1,
+            params: ['callback_id'],
+            callback_inputs: { 0: 'function' },
+            result: 'void',
+          },
+        ],
+        flat_outputs: [
+          { name: 'flat0', args: [{ typed }] },
+          {
+            name: 'flat1',
+            args: [
+              {
+                name: 'Point',
+                fields: [{ name: 'x', wire: 'double', nullable: false }],
+              },
+              { typed: { record: 'Event' } },
+              'value',
+              { typed },
+            ],
+          },
+        ],
+      },
+    }
+    const cpp = genBridgeV3Cpp(info, 'uts.info')
+    expect(cpp).toContain('{"flat0", "(JLjava/lang/Object;)Ljava/lang/Object;"')
+    expect(cpp).toContain(
+      'args[0] = WriteTypedResult(context, jni, v0, resultShape0);'
+    )
+    expect(cpp).toContain(
+      'return info.Return(WriteTypedResult(context, jni, result, resultShape0));'
+    )
+    expect(cpp).toContain(
+      '{"flat1", "(JLjava/lang/Object;DLjava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"'
+    )
+    expect(cpp).toContain(
+      'args[0] = WriteFlatRecord(context, jni, v0, shape0, fields0);'
+    )
+    expect(cpp).toContain(
+      'args[1] = WriteTypedResult(context, jni, v1, resultShape2);'
+    )
+    expect(cpp).toContain('args[2] = ToJS(context.Env(), jni, v2);')
+    expect(cpp).toContain(
+      'args[3] = WriteTypedResult(context, jni, v3, resultShape0);'
+    )
+    expect(cpp.match(/"uts\/info\/Info"/g)).toHaveLength(1)
+    expect(cpp.indexOf('const ResultShape resultShape0{')).toBeLessThan(
+      cpp.indexOf('Native_flat0(')
+    )
+    expect(genBridgeV3KeepRules(info, 'uts.info')).toContain(
+      '-keep class uts.info.Event { <fields>; }'
+    )
+  })
+
+  test('V3 泛型返回与回调保留各自的字段描述，共用擦除后的 JVM 类名和保留规则', () => {
+    const info: UTSBridge = {
+      uts_bridge_name: '_generic',
+      functions: [],
+      classes: [],
+      interfaces: [],
+      native: {
+        version: 3,
+        result_records: {
+          'Wrapper<Array<Point>>': { value: { array: { record: 'Point' } } },
+          'Wrapper<Detail>': { value: { record: 'Detail' } },
+          'Wrapper<any>': { value: 'dynamic' },
+          Point: { x: 'number' },
+          Detail: { label: 'string', next: { record: 'Wrapper<any>' } },
+        },
+        methods: [
+          {
+            method_id: 0,
+            receiver: false,
+            completion: false,
+            required: 1,
+            params: ['callback_id'],
+            callback_inputs: { 0: 'function' },
+            result: 'object',
+            typed_result: { record: 'Wrapper<Detail>' },
+          },
+        ],
+        flat_outputs: [
+          {
+            name: 'flat0',
+            args: [{ typed: { record: 'Wrapper<Array<Point>>' } }],
+          },
+        ],
+      },
+    }
+    const cpp = genBridgeV3Cpp(info, 'uts.generic')
+    expect(cpp).not.toContain('Wrapper<')
+    expect(
+      cpp.match(/ResultKind::Record, "uts\/generic\/Wrapper"/g)
+    ).toHaveLength(3)
+    expect(cpp).toContain(
+      'args[0] = WriteTypedResult(context, jni, v0, resultShape0);'
+    )
+    expect(cpp).toContain(
+      'WriteTypedResult(context, jni, result, resultShape4)'
+    )
+    expect(cpp).toContain(
+      'resultShape1{ResultKind::Array, nullptr, nullptr, 0, &resultShape2}'
+    )
+    expect(cpp).toContain(
+      'resultShape5{ResultKind::Record, "uts/generic/Detail"'
+    )
+    expect(cpp).toContain('ResultKind::Dynamic')
+    const rules = genBridgeV3KeepRules(info, 'uts.generic')
+    expect(rules).not.toContain('Wrapper<')
+    expect(rules.match(/-keep class uts\.generic\.Wrapper /g)).toHaveLength(1)
+  })
+
+  test('V3 Promise 的完成回调只传原始数组与普通值，按元素描述转换', () => {
+    const array = { typed: { array: { record: 'Item' } } }
+    const info: UTSBridge = {
+      uts_bridge_name: '_items',
+      functions: [],
+      classes: [],
+      interfaces: [],
+      native: {
+        version: 3,
+        result_records: { Item: { nested: 'dynamic' } },
+        methods: [
+          {
+            method_id: 0,
+            receiver: false,
+            completion: true,
+            required: 0,
+            params: [],
+            callback_inputs: { 0: 'function' },
+            result: 'void',
+          },
+        ],
+        flat_outputs: [{ name: 'flat0', args: [array, 'value'] }],
+      },
+    }
+    const cpp = genBridgeV3Cpp(info, 'uts.items')
+    expect(cpp).toContain('"m0_0", "(J)V"')
+    expect(cpp).toContain(
+      '{"flat0", "(JLjava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"'
+    )
+    expect(cpp).toContain(
+      'ResultKind::Array, nullptr, nullptr, 0, &resultShape1'
+    )
+    expect(cpp).toContain(
+      'args[0] = WriteTypedResult(context, jni, v0, resultShape0);'
+    )
+    expect(cpp).toContain('args[1] = ToJS(context.Env(), jni, v1);')
+    expect(cpp).not.toContain('FlatResultScope')
+    expect(cpp).not.toContain('WriteFlatRecord(')
+    expect(cpp).toContain('CallbackArgumentScope callbacks{env, jni};')
+    expect(genBridgeV3KeepRules(info, 'uts.items')).toContain(
+      '-keep class uts.items.Item { <fields>; }'
+    )
+    Object.assign(array, { typed: 'number' })
+    expect(() => genBridgeV3Cpp(info, 'uts.items')).toThrow(
+      /Invalid V3 typed output/
+    )
+  })
+
   test('V3 拒绝拍平复杂字段及超过 JVM 参数槽上限的签名', () => {
     const record = {
       name: 'Info',

@@ -2,7 +2,11 @@ import type { UTSBridge } from '@dcloudio/uts'
 
 type Native = NonNullable<UTSBridge['native']>
 type Output = NonNullable<Native['flat_outputs']>[number]
-type Field = Exclude<Output['args'][number], string>['fields'][number]
+type Field = Extract<
+  Output['args'][number],
+  { fields: unknown }
+>['fields'][number]
+type TypedResult = NonNullable<Native['methods'][number]['typed_result']>
 
 function fieldWire(field: Field) {
   if (field.wire === 'string') return ['jstring', 'Ljava/lang/String;']
@@ -25,7 +29,10 @@ function writeField(field: Field, value: string) {
   return `${value} ? context.${convert}(jni->Call${convert}Method(${value}, ${unbox})) : context.Null()`
 }
 
-export function flatOutputMethods(native: Native) {
+export function flatOutputMethods(
+  native: Native,
+  resultShape: (value: TypedResult) => string
+) {
   const outputs = native.flat_outputs || []
   const bodies: string[] = []
   const registrations: string[] = []
@@ -53,9 +60,18 @@ export function flatOutputMethods(native: Native) {
     const body: string[] = []
     args.forEach((arg, i) => {
       const v = 'v' + i
+      parameter('jobject', 'Ljava/lang/Object;', v)
       if (arg === 'value') {
-        parameter('jobject', 'Ljava/lang/Object;', v)
         body.push(`    args[${i}] = ToJS(context.Env(), jni, ${v});`)
+      } else if (arg && typeof arg === 'object' && 'typed' in arg) {
+        if (!arg.typed || typeof arg.typed !== 'object' || 'fields' in arg) {
+          throw new Error(`Invalid V3 typed output in ${name} argument ${i}`)
+        }
+        body.push(
+          `    args[${i}] = WriteTypedResult(context, jni, ${v}, ${resultShape(
+            arg.typed
+          )});`
+        )
       } else {
         if (
           !arg ||
@@ -65,7 +81,6 @@ export function flatOutputMethods(native: Native) {
         ) {
           throw new Error(`Invalid V3 flat record in ${name} argument ${i}`)
         }
-        parameter('jobject', 'Ljava/lang/Object;', v)
         const keys = new Set<string>()
         const dest = `fields${i}`
         body.push(`    std::array<napi_value, ${arg.fields.length}> ${dest}{};`)

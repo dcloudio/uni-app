@@ -82,7 +82,12 @@ function callbackShapes(native: Native) {
   return { shape, source: () => [...declarations, ...definitions].join('\n') }
 }
 
-// 同步返回原始对象。先声明再填充字段，递归 type 和重复元素共用一个描述。
+// 字段描述按完整泛型实参区分，只有 JVM 类名和 R8 保留规则需要擦除泛型。
+function resultClassName(record: string) {
+  return record.split('<', 1)[0]
+}
+
+// 同步返回、回调和 Promise 共用类型描述。先声明再填充字段，以支持递归 type。
 function resultShapes(native: Native, prefix: string) {
   const names = new Map<string, string>()
   const declarations: string[] = []
@@ -126,7 +131,7 @@ function resultShapes(native: Native, prefix: string) {
       ) {
         throw new Error(`Missing V3 result record for ${value.record}`)
       }
-      clazz = JSON.stringify(prefix + value.record)
+      clazz = JSON.stringify(prefix + resultClassName(value.record))
       const pairs = Object.entries(record).map(([key, child]) => {
         if (key.includes('\0'))
           throw new Error(`Invalid V3 result field in ${value.record}`)
@@ -161,6 +166,7 @@ function resultShapes(native: Native, prefix: string) {
     return shape(method.typed_result)
   }
   return {
+    shape,
     forMethod,
     source: () => [...declarations, ...definitions].join('\n'),
   }
@@ -358,9 +364,9 @@ export function genBridgeV3Cpp(
     )
   }
   const records: ResultRecord[] = []
-  const flat = flatOutputMethods(native)
-  const callbacks = callbackShapes(native)
   const results = resultShapes(native, prefix)
+  const flat = flatOutputMethods(native, results.shape)
+  const callbacks = callbackShapes(native)
   const accessors = native.methods.map((method) => {
     const resultShape = results.forMethod(method)
     let recordId: number | undefined
@@ -482,7 +488,7 @@ ${flat.registration}  clazz = static_cast<jclass>(jni->NewGlobalRef(local));
 
 namespace {
 using namespace uniappx::uts::v3;
-${[cache, callbacks.source(), results.source()].filter(Boolean).join('\n')}
+${[results.source(), cache, callbacks.source()].filter(Boolean).join('\n')}
 ${members.join('\n')}
 
 ${records.map(resultReader).join('\n\n')}
@@ -550,7 +556,9 @@ export function genBridgeV3KeepRules(bridge: UTSBridge, kotlinPackage: string) {
 }`)
   }
   for (const name of Object.keys(bridge.native?.result_records || {})) {
-    rules.add(`-keep class ${kotlinPackage}.${name} { <fields>; }`)
+    rules.add(
+      `-keep class ${kotlinPackage}.${resultClassName(name)} { <fields>; }`
+    )
   }
   for (const method of bridge.native?.methods || []) {
     const record = method.result_record
