@@ -21,7 +21,7 @@ uni-app迁移到uni-app x，是一个大型工程。
 ### 3. 收敛css用法
 
 * 把复杂的选择器写法，都改成简单的class写法。[详见](./css/common/selector.md)
-* 单位只使用px、rpx、%，其他单位都改成这几种支持的单位。特别的是line-height可以使用em。[详见](./css/common/length.md)
+* 单位只使用px、%，其他单位都改成这几种支持的单位。特别的是line-height可以使用em。[详见](./css/common/length.md)。强调，别在用 rpx ，因为从2027年4月起，Apple 和 Google 强制要求适配宽屏，否则无法上架。
 * 不使用不支持的@rule。[详见](./css/common/at-rules.md)
 * app平台由于暂不支持伪元素，字体图标需使用unicode直显方式。[详见](./css/common/at-rules.md#iconfont)
 * 不支持的css方法。[详见](./css/common/function.md)
