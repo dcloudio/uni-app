@@ -1,4 +1,4 @@
-import { AppContext, ComponentInternalOptions, ComponentPropsOptions, ComponentPublicInstance, CreateAppFunction, EffectScope, EmitFn, EmitsOptions, GenericAppContext, GenericComponentInstance, LifecycleHook, NormalizedPropsOptions, ObjectEmitsOptions, RendererElement, SuspenseBoundary, defineComponent, defineComponent as defineVaporSharedDataComponent, ref, shallowRef } from "@vue/runtime-core";
+import { AppContext, ComponentInternalOptions, ComponentPropsOptions, ComponentPublicInstance, CreateAppFunction, EffectScope, EmitFn, EmitsOptions, GenericAppContext, GenericComponentInstance, LifecycleHook, NormalizedPropsOptions, ObjectEmitsOptions, RendererElement, defineComponent, defineComponent as defineVaporSharedDataComponent, ref, shallowRef } from "@vue/runtime-core";
 import { VaporSlotStability, extend, hyphenate } from "@vue/shared";
 import { Dep, EffectScope as EffectScope$1, Reactive, Ref, ShallowRef } from "@vue/reactivity";
 import "@vue/compiler-dom";
@@ -192,13 +192,8 @@ declare class VaporSharedDataComponentInstance<SharedData extends string = strin
   refs: Record<string, any>;
   provides: Record<string, any>;
   ids: [string, number, number];
-  suspense: SuspenseBoundary | null;
-  suspenseId: number;
-  asyncDep: Promise<any> | null;
-  asyncResolved: boolean;
   pendingMountNativeRender: (() => void) | null;
   hasFallthrough: boolean;
-  shapeFlag?: number;
   isOnce: boolean;
   isMounted: boolean;
   isUnmounted: boolean;
@@ -238,13 +233,6 @@ declare class VaporSharedDataComponentInstance<SharedData extends string = strin
   hmrReload?: (newComp: VaporSharedDataComponent) => void;
   propsOptions?: NormalizedPropsOptions;
   emitsOptions?: ObjectEmitsOptions | null;
-  isSingleRoot?: boolean;
-  /**
-   * dev only flag to track whether $attrs was used during render.
-   * If $attrs was used during render then the warning for failed attrs
-   * fallthrough can be suppressed.
-   */
-  accessedAttrs: boolean;
   renderer: "app" | "page" | "component";
   componentFlags: number;
   private rawCid;
@@ -256,7 +244,6 @@ declare class VaporSharedDataComponentInstance<SharedData extends string = strin
    */
   rawKeys(): string[];
   rootEls(roots: RendererElement[]): void;
-  hydrating(): boolean;
   $waitNativeRender(fn: () => void): void;
   get cid(): string;
 }

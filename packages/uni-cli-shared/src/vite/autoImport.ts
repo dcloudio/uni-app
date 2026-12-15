@@ -11,7 +11,12 @@ import type { Unimport, UnimportOptions } from 'unimport'
 import { getUTSCustomElementsExports } from '../uts'
 import { resolveWorkersDir } from '../workers'
 import { normalizePath } from '../utils'
-import { isUniAppXAndroidJsEngine, isUniAppXAndroidNative } from '../x'
+import {
+  isUniAppXAndroidJsEngine,
+  isUniAppXAndroidNative,
+  isUniAppXAppPlatform,
+  isUniAppXVapor,
+} from '../x'
 
 export type AutoImportOptions = Options
 
@@ -359,12 +364,31 @@ const vuePreset = {
   ],
 }
 
+// App DOM2 只提供 SharedData 运行时，Web Vapor 仍沿用完整的 Vue 预设。
+const appDom2VuePreset = {
+  ...vuePreset,
+  imports: vuePreset.imports.filter(
+    (name) =>
+      ![
+        'defineAsyncComponent',
+        'h',
+        'cloneVNode',
+        'isVNode',
+        'withDirectives',
+      ].includes(name)
+  ),
+}
+
 export function initAutoImportOptions(
   platform: typeof process.env.UNI_UTS_PLATFORM,
   { imports = [], ...userOptions }: AutoImportOptions
 ): AutoImportOptions {
   rewriteAutoImportOnce()
-  const autoImport = [vuePreset]
+  const autoImport = [
+    isUniAppXVapor() && isUniAppXAppPlatform(platform)
+      ? appDom2VuePreset
+      : vuePreset,
+  ]
   // JS 引擎的 App 平台统一走 vue 生命周期导入
   if (
     platform === 'app-ios' ||
