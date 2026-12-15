@@ -50,19 +50,18 @@ badge组件的badge-class和badge-style属性，直接作用在角标view上，�
 
 
 ### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-badge-view&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-badge-view&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 5.07 | 5.08 | 5.31 | 5.21 | 5.11 | 5.07 |
-| VDOM |  |  |  | 5.07 | 5.07 |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-badge-view&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-badge-view&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 5.07 | 5.08 | 5.31 | 5.07 | 5.07 | 5.07 |
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| text | string | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-badge-view&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-badge-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; HarmonyOS: 5.07<br/>Vapor: Android: 5.21; iOS: 5.11<br/>VDOM: Android: 5.07; iOS: 5.07 | badge 的内容。为 "0" 时不显示 badge；为空字符串时显示圆点；有文字则显示文字 |
-| badge-style | string | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-badge-view&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-badge-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; HarmonyOS: 5.07<br/>Vapor: Android: 5.21; iOS: 5.11<br/>VDOM: Android: 5.07; iOS: 5.07 | badge 的内联样式，用于覆盖内置 style |
-| badge-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-badge-view&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-badge-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; HarmonyOS: 5.07<br/>Vapor: Android: 5.21; iOS: 5.11<br/>VDOM: Android: 5.07; iOS: 5.07 | badge 的样式类，用于覆盖内置 class |
-| always-wrap-with-content | boolean | false | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-badge-view&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-badge-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; HarmonyOS: 5.07<br/>Vapor: Android: 5.21; iOS: 5.11<br/>VDOM: Android: 5.07; iOS: 5.07 | 当有 slot 内容时，即使 text 为 "0" 也保留包裹层（badge-wrap），避免多个子 slot 时 flex 方向错乱 |
+| text | string | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-badge-view&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-badge-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | badge 的内容。为 "0" 时不显示 badge；为空字符串时显示圆点；有文字则显示文字 |
+| badge-style | string | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-badge-view&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-badge-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | badge 的内联样式，用于覆盖内置 style |
+| badge-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-badge-view&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-badge-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | badge 的样式类，用于覆盖内置 class |
+| always-wrap-with-content | boolean | false | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-badge-view&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-badge-view&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 当有 slot 内容时，即使 text 为 "0" 也保留包裹层（badge-wrap），避免多个子 slot 时 flex 方向错乱 |
 
 
 

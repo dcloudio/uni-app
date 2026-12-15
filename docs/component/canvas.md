@@ -11,10 +11,9 @@
 
 
 ### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/canvas.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=canvas&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.21 | 4.41 | 5.31 | 4.25 | 4.25 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
+| Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/canvas.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=canvas&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.21 | 4.41 | 5.31 | 4.25 | 4.25 | 4.61 |
 
 
 * 截图或海报需求，无需像webview那样通过canvas中转，app平台view直接提供截图API，[takesnapshot](../dom/unielement.html#takesnapshot)。

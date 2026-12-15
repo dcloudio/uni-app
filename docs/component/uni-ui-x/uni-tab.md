@@ -111,17 +111,16 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 
 
 ### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-tab&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-tab&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 5.07 | 5.07 | 5.31 | 5.21 | 5.11 | 5.07 |
-| VDOM |  |  |  | 5.07 | 5.07 |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-tab&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-tab&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 5.07 | 5.07 | 5.31 | 5.07 | 5.07 | 5.07 |
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| active-index | number |   | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-tab&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-tab&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; HarmonyOS: 5.07<br/>Vapor: Android: 5.21; iOS: 5.11<br/>VDOM: Android: 5.07; iOS: 5.07 | 当前激活的选项卡索引 |
-| tab-content-height-full | boolean | false | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-tab&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-tab&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; HarmonyOS: 5.07<br/>Vapor: Android: 5.21; iOS: 5.11<br/>VDOM: Android: 5.07; iOS: 5.07 | tab-content 的高度是否通到tab-bar下面 |
+| active-index | number |   | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-tab&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-tab&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 当前激活的选项卡索引 |
+| tab-content-height-full | boolean | false | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-tab&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-tab&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | tab-content 的高度是否通到tab-bar下面 |
 | @change | Event |   |   | 选项卡变化时触发，参数为当前激活的选项卡索引，类型为 number |
 
 
@@ -149,10 +148,9 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 
 
 ### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-tab-bar&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-tab-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 5.07 | 5.07 | 5.31 | 5.21 | 5.11 | 5.07 |
-| VDOM |  |  |  | 5.07 | 5.07 |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-tab-bar&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-tab-bar&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 5.07 | 5.07 | 5.31 | 5.07 | 5.07 | 5.07 |
 
 
 
@@ -1225,17 +1223,16 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 
 
 ### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-tab-item&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-tab-item&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 5.07 | 5.07 | 5.31 | 5.21 | 5.11 | 5.07 |
-| VDOM |  |  |  | 5.07 | 5.07 |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-tab-item&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-tab-item&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 5.07 | 5.07 | 5.31 | 5.07 | 5.07 | 5.07 |
 
 
 ### 属性 
 | 名称 | 类型 | 兼容性 | 描述 |
 | :- | :- |  :-: | :- |
-| badge-text | string | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-tab-item&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-tab-item&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; HarmonyOS: 5.07<br/>Vapor: Android: 5.21; iOS: 5.11<br/>VDOM: Android: 5.07; iOS: 5.07 | badge 的内容 |
-| badge-class | string([string.ClassString](/uts/data-type.md#ide-string)) | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-tab-item&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-tab-item&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; HarmonyOS: 5.07<br/>Vapor: Android: 5.21; iOS: 5.11<br/>VDOM: Android: 5.07; iOS: 5.07 | badge 的样式类 |
+| badge-text | string | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-tab-item&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-tab-item&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | badge 的内容 |
+| badge-class | string([string.ClassString](/uts/data-type.md#ide-string)) | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-tab-item&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-tab-item&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | badge 的样式类 |
 
 
 
@@ -1262,10 +1259,9 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 
 
 ### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-tab-content&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-tab-content&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 5.07 | 5.07 | 5.31 | 5.21 | 5.11 | 5.07 |
-| VDOM |  |  |  | 5.07 | 5.07 |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-tab-content&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-tab-content&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 5.07 | 5.07 | 5.31 | 5.07 | 5.07 | 5.07 |
 
 
 
@@ -1295,17 +1291,16 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 
 
 ### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-tab-midbutton&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-tab-midbutton&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 5.07 | 5.07 | 5.31 | 5.21 | 5.11 | 5.07 |
-| VDOM |  |  |  | 5.07 | 5.07 |  |
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-tab-midbutton&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-tab-midbutton&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 5.07 | 5.07 | 5.31 | 5.07 | 5.07 | 5.07 |
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| width | number | 90 | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-tab-midbutton&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-tab-midbutton&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; HarmonyOS: 5.07<br/>Vapor: Android: 5.21; iOS: 5.11<br/>VDOM: Android: 5.07; iOS: 5.07 | 中间按钮宽度，单位 px |
-| height | number | 90 | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-tab-midbutton&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-tab-midbutton&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; HarmonyOS: 5.07<br/>Vapor: Android: 5.21; iOS: 5.11<br/>VDOM: Android: 5.07; iOS: 5.07 | 中间按钮高度，单位 px |
+| width | number | 90 | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-tab-midbutton&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-tab-midbutton&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 中间按钮宽度，单位 px |
+| height | number | 90 | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-tab-midbutton&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-tab-midbutton&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 中间按钮高度，单位 px |
 
 
 

@@ -11,8 +11,8 @@
 ### 兼容性 <Help />
 | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/label.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=label&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 5.21 | 5.11 | 5.0 |
-| VDOM |  |  |  | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.71 |
+| Vapor | 4.0 | 4.41 | 5.31 | 5.21 | 5.11 | 4.71 |
+| VDOM |  |  |  | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |  |
 
 
 App平台VDOM模式可以用view加事件来替代label。
@@ -20,8 +20,8 @@ App平台VDOM模式可以用view加事件来替代label。
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| disabled | boolean | false | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/label.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=label&pageIndex=1&pageSize=10&source=doc_top&type=all>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: x; iOS: x; HarmonyOS: 4.71 | 是否禁用 |
-| for | string |   | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/label.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=label&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: x; iOS: x; HarmonyOS: 4.71 | 绑定控件的 id |
+| disabled | boolean | false | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/label.html>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=label&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; HarmonyOS: 4.71<br/>Vapor: Android: 5.21; iOS: 5.11<br/>VDOM: Android: x; iOS: x | 是否禁用 |
+| for | string |   | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/component/label.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=label&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; HarmonyOS: 4.71<br/>Vapor: Android: 5.21; iOS: 5.11<br/>VDOM: Android: x; iOS: x | 绑定控件的 id |
 
 
 
