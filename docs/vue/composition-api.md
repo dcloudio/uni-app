@@ -358,10 +358,11 @@ const watchCountCleanupRes = ref('')
 const watchCountTrackNum = ref(0)
 
 const stopWatchCount = watch(count, (count : number, prevCount : number, onCleanup : OnCleanup) => {
-  // #ifdef APP
+  console.log('watch count triggered');
+  // #ifdef (VUE3-VAPOR && WEB) || APP
   watchCountRes.value = `count: ${count}, prevCount: ${prevCount}, count ref text (flush sync): ${countRef.value!.value}`
   // #endif
-  // #ifdef WEB
+  // #ifdef WEB && !VUE3-VAPOR
   watchCountRes.value = `count: ${count}, prevCount: ${prevCount}, count ref text (flush sync): ${(countRef.value!.childNodes[0] as HTMLElement).innerText}`
   // #endif
   const cancel = () => {
@@ -407,10 +408,10 @@ const objStrRef = ref<UniTextElement | null>(null)
 const watchObjStrRes = ref('')
 const watchObjStrTriggerNum = ref(0)
 watch(() : string => obj.str, (str : string, prevStr : string) => {
-  // #ifdef APP
+  // #ifdef (VUE3-VAPOR && WEB) || APP
   watchObjStrRes.value = `str: ${str}, prevStr: ${prevStr}, obj.str ref text (flush pre): ${objStrRef.value!.value}`
   // #endif
-  // #ifdef WEB
+  // #ifdef WEB && !VUE3-VAPOR
   watchObjStrRes.value = `str: ${str}, prevStr: ${prevStr}, obj.str ref text (flush pre): ${(objStrRef.value!.childNodes[0] as HTMLElement).innerText}`
   // #endif
 }, {
@@ -427,10 +428,10 @@ watch(() : string => obj.str, (str : string, prevStr : string) => {
 const objBoolRef = ref<UniTextElement | null>(null)
 const watchObjBoolRes = ref('')
 watch(() : boolean => obj.bool, (bool : boolean, prevBool : boolean) => {
-  // #ifdef APP
+  // #ifdef (VUE3-VAPOR && WEB) || APP
   watchObjBoolRes.value = `bool: ${bool}, prevBool: ${prevBool}, obj.bool ref text (flush post): ${objBoolRef.value!.value}`
   // #endif
-  // #ifdef WEB
+  // #ifdef WEB && !VUE3-VAPOR
   watchObjBoolRes.value = `bool: ${bool}, prevBool: ${prevBool}, obj.bool ref text (flush post): ${(objBoolRef.value!.childNodes[0] as HTMLElement).innerText}`
   // #endif
 }, {
@@ -1356,10 +1357,10 @@ const updateReadonlyData = () => {
 
   const stopWatchCount = watchEffect((onCleanup : OnCleanup) => {
     if (countRef.value !== null) {
-      // #ifdef APP
+      // #ifdef (VUE3-VAPOR && WEB) || APP
       watchCountRes.value = `count: ${count.value}, count ref text (flush sync): ${countRef.value!.value}`
       // #endif
-      // #ifdef WEB
+      // #ifdef WEB && !VUE3-VAPOR
       watchCountRes.value = `count: ${count.value}, count ref text (flush sync): ${(countRef.value!.childNodes[0] as HTMLElement).innerText}`
       // #endif 
     } else {
@@ -1406,10 +1407,10 @@ const updateReadonlyData = () => {
   
   watchEffect(() => {
     if (objStrRef.value !== null) {
-      // #ifdef APP
+      // #ifdef (VUE3-VAPOR && WEB) || APP
       watchObjStrRes.value = `str: ${obj.str}, obj.str ref text (flush pre): ${objStrRef.value!.value}`
       // #endif
-      // #ifdef WEB
+      // #ifdef WEB && !VUE3-VAPOR
       watchObjStrRes.value = `str: ${obj.str}, obj.str ref text (flush pre): ${(objStrRef.value!.childNodes[0] as HTMLElement).innerText}`
       // #endif 
     } else {
@@ -1430,10 +1431,10 @@ const updateReadonlyData = () => {
   const watchObjBoolRes = ref('')
   watchEffect(() => {
     if (objBoolRef.value !== null) {
-      // #ifdef APP
+      // #ifdef (VUE3-VAPOR && WEB) || APP
       watchObjBoolRes.value = `bool: ${obj.bool}, obj.bool ref text (flush post): ${objBoolRef.value!.value}`
       // #endif
-      // #ifdef WEB
+      // #ifdef WEB && !VUE3-VAPOR
       watchObjBoolRes.value = `bool: ${obj.bool}, obj.bool ref text (flush post): ${(objBoolRef.value!.childNodes[0] as HTMLElement).innerText}`
       // #endif 
     } else {
@@ -1565,10 +1566,10 @@ const updateReadonlyData = () => {
 
   const stopWatchCount = watchPostEffect((onCleanup : OnCleanup) => {
     if (countRef.value !== null) {
-      // #ifdef APP
+      // #ifdef (VUE3-VAPOR && WEB) || APP
       watchCountRes.value = `count: ${count.value}, count ref text: ${countRef.value!.value}`
       // #endif
-      // #ifdef WEB
+      // #ifdef WEB && !VUE3-VAPOR
       watchCountRes.value = `count: ${count.value}, count ref text: ${(countRef.value!.childNodes[0] as HTMLElement).innerText}`
       // #endif 
     } else {
@@ -1615,10 +1616,10 @@ const updateReadonlyData = () => {
   
   watchPostEffect(() => {
     if (objStrRef.value !== null) {
-      // #ifdef APP
+      // #ifdef (VUE3-VAPOR && WEB) || APP
       watchObjStrRes.value = `str: ${obj.str}, obj.str ref text: ${objStrRef.value!.value}`
       // #endif
-      // #ifdef WEB
+      // #ifdef WEB && !VUE3-VAPOR
       watchObjStrRes.value = `str: ${obj.str}, obj.str ref text: ${(objStrRef.value!.childNodes[0] as HTMLElement).innerText}`
       // #endif 
     } else {
@@ -1753,10 +1754,10 @@ const updateReadonlyData = () => {
 
   const stopWatchCount = watchSyncEffect((onCleanup : OnCleanup) => {
     if (countRef.value !== null) {
-      // #ifdef APP
+      // #ifdef (VUE3-VAPOR && WEB) || APP
       watchCountRes.value = `count: ${count.value}, count ref text: ${countRef.value!.value}`
       // #endif
-      // #ifdef WEB
+      // #ifdef WEB && !VUE3-VAPOR
       watchCountRes.value = `count: ${count.value}, count ref text: ${(countRef.value!.childNodes[0] as HTMLElement).innerText}`
       // #endif 
     } else {
@@ -1803,10 +1804,10 @@ const updateReadonlyData = () => {
   
   watchSyncEffect(() => {
     if (objStrRef.value !== null) {
-      // #ifdef APP
+      // #ifdef (VUE3-VAPOR && WEB) || APP
       watchObjStrRes.value = `str: ${obj.str}, obj.str ref text: ${objStrRef.value!.value}`
       // #endif
-      // #ifdef WEB
+      // #ifdef WEB && !VUE3-VAPOR
       watchObjStrRes.value = `str: ${obj.str}, obj.str ref text: ${(objStrRef.value!.childNodes[0] as HTMLElement).innerText}`
       // #endif 
     } else {

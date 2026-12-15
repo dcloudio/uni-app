@@ -3,10 +3,9 @@
 native-view 元素对象
 
 ### UniNativeViewElement 兼容性 <Help /> 
- | 运行环境 | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| Vapor | 4.31 | 4.31 | 5.0 |
-| VDOM |  |  | 4.61 |
+ | Android | iOS | HarmonyOS |
+| --- | --- | --- |
+| 4.31 | 4.31 | 4.61 |
 
 ```mermaid
 graph LR
@@ -90,10 +89,9 @@ UniNativeViewElement -- Extends --> UniElement
 绑定鸿蒙 wrapperBuilder
 
 ##### bindHarmonyWrappedBuilder 兼容性 <Help /> 
-| 运行环境 | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| Vapor | x | x | 5.0 |
-| VDOM |  |  | 4.61 |
+| Android | iOS | HarmonyOS |
+| --- | --- | --- |
+| x | x | 4.61 |
 
 
 ##### 参数 
@@ -188,10 +186,9 @@ UniNativeViewElement -- Extends --> UniElement
 绑定鸿蒙控制器
 
 ##### bindHarmonyController 兼容性 <Help /> 
-| 运行环境 | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| Vapor | x | x | 5.0 |
-| VDOM |  |  | 4.61 |
+| Android | iOS | HarmonyOS |
+| --- | --- | --- |
+| x | x | 4.61 |
 
 
 ##### 参数 

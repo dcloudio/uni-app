@@ -3,10 +3,9 @@
 所有组件的 DOM 元素对象基类,描述了 UVUE DOM 元素所普通具有的属性和方法。
 
 ### UniElement 兼容性 <Help /> 
- | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 4.0 | 4.11 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
+ | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 4.0 | 4.11 | 4.61 |
 
 
 
@@ -14,26 +13,26 @@
 ### UniElement 的属性值 @unielement-values
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| id | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.0; iOS: 4.11; HarmonyOS: x<br/>Vapor UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: x; HarmonyOS: <br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素的标识符 |
-| isConnected | boolean | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>Vapor UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: x; HarmonyOS: <br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素是否与 DOM 树连接 |
+| id | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.0; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: x<br/>Vapor UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: x; HarmonyOS: <br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素的标识符 |
+| isConnected | boolean | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>Vapor UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: x; HarmonyOS: <br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素是否与 DOM 树连接 |
 | attributes | Map\<string, any> | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: x; iOS: x; HarmonyOS: x<br/>VDOM: Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素上所有属性元素的集合 |
-| classList | Array&lt;string&gt; | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: x; HarmonyOS:  | 只读属性,当前元素 class 属性的动态集合 |
-| dataset | any | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 仅在event对象内的target上可用; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: x; HarmonyOS:  | 只读属性,当前元素上自定义数据属性（data-*）的集合 |
-| children | Array&lt;[UniElement](/api/dom/unielement.md)&gt; | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素包含的子元素的集合 |
-| firstChild | [UniElement](/api/dom/unielement.md) | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素的第一个子元素,如果元素是无子元素,则返回 null |
-| lastChild | [UniElement](/api/dom/unielement.md) | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素的最后一个子元素,如果没有子元素,则返回 null |
-| parentElement | [UniElement](/api/dom/unielement.md) | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.0<br/>VDOM: Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素在 DOM 树中的父元素,如果没有父元素（如未添加到DOM树中）,则返回null。 |
+| classList | Array&lt;string&gt; | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: x; HarmonyOS:  | 只读属性,当前元素 class 属性的动态集合 |
+| dataset | any | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 仅在event对象内的target上可用; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: x; HarmonyOS:  | 只读属性,当前元素上自定义数据属性（data-*）的集合 |
+| children | Array&lt;[UniElement](/api/dom/unielement.md)&gt; | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素包含的子元素的集合 |
+| firstChild | [UniElement](/api/dom/unielement.md) | 否 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素的第一个子元素,如果元素是无子元素,则返回 null |
+| lastChild | [UniElement](/api/dom/unielement.md) | 否 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素的最后一个子元素,如果没有子元素,则返回 null |
+| parentElement | [UniElement](/api/dom/unielement.md) | 否 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素在 DOM 树中的父元素,如果没有父元素（如未添加到DOM树中）,则返回null。 |
 | nextElementSibling | [UniElement](/api/dom/unielement.md) | 否 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素在 DOM 树中紧跟在其后面的同级元素,如果当前元素为最后一个元素,则返回 null |
 | offsetLeft | number | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 仅在event对象内的target上可用; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素左上角相对于其定位父元素内边框（Border内侧）左边缘的逻辑像素值 |
 | offsetTop | number | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 仅在event对象内的target上可用; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素外边框左上角相对于其定位父元素内边框（Border内侧）顶部边缘的逻辑像素值 |
 | offsetWidth | number | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素的布局宽度逻辑像素值,包含border、padding区域 |
 | offsetHeight | number | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素的布局高度逻辑像素值,包含border、padding区域 |
-| style | [CSSStyleDeclaration](/api/dom/cssstyledeclaration.md) | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.0; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素的CSS样式对象 |
+| style | [CSSStyleDeclaration](/api/dom/cssstyledeclaration.md) | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素的CSS样式对象 |
 | scrollWidth | number | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.13; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素的可滚动内容总宽度,仅scroll-view、list-view、waterflow等可滚动组件支持,其他组件返回视图宽度 |
 | scrollHeight | number | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.13; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,当前元素可滚动内容的总高度,仅scroll-view、list-view、waterflow等可滚动组件支持,其他组件返回视图高度 |
 | scrollLeft | number | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.13; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 获取或修改当前元素横向滚动的逻辑像素值,仅scroll-view、list-view等可滚动组件支持,其他组件修改无效、获取时返回 0 |
 | scrollTop | number | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.13; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 获取或修改当前元素竖向滚动逻辑像素值,仅scroll-view、list-view、waterflow等可滚动组件支持,其他组件修改无效、获取时返回 0 |
-| tagName | string | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.0; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,获取当前元素的标签名 |
+| tagName | string | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: 4.25; HarmonyOS:  | 只读属性,获取当前元素的标签名 |
 | uniTagName | string | 是 | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.41<br/>Vapor: Web: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41<br/>VDOM: Web: x; Android: x; iOS: x; HarmonyOS: x<br/>Vapor UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: x; iOS: x; HarmonyOS: x<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: x; iOS: x; HarmonyOS: x | 返回内置组件在模板中的大写标签名，保留连字符，例如 LIST-VIEW。 |
 | uniPage | [UniPage](/api/unipage.md) | 是 | uni-app x: Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.61; iOS: 4.61; HarmonyOS: 4.61<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: x; HarmonyOS:  | 只读属性,当前元素所属的页面对象 |
 | innerHTML | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; iOS: x; HarmonyOS: x<br/>Vapor: Android: x<br/>VDOM: Android: 4.84<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: x; HarmonyOS:  | 只读属性,当前元素内部所有子元素（不包括注释节点）的 HTML 内容 |
@@ -72,7 +71,7 @@
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| aChild | [UniElement](/api/dom/unielement.md) | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=appendChild&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=appendChild&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 4.0; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 插入子元素对象 | 
+| aChild | [UniElement](/api/dom/unielement.md) | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=appendChild&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=appendChild&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 插入子元素对象 | 
 
 
 
@@ -96,8 +95,8 @@
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| newChild | [UniElement](/api/dom/unielement.md) | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=insertBefore&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=insertBefore&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 4.0; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 插入子元素对象 |
-| refChild | [UniElement](/api/dom/unielement.md) | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=insertBefore&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=insertBefore&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 4.0; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 已存在父元素的子元素对象 | 
+| newChild | [UniElement](/api/dom/unielement.md) | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=insertBefore&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=insertBefore&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 插入子元素对象 |
+| refChild | [UniElement](/api/dom/unielement.md) | 否 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=insertBefore&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=insertBefore&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 已存在父元素的子元素对象 | 
 
 
 ##### 返回值 
@@ -126,7 +125,7 @@
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| newChild | [UniElement](/api/dom/unielement.md) | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=insertBefore&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=insertBefore&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 4.0; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 插入子元素对象 | 
+| newChild | [UniElement](/api/dom/unielement.md) | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=insertBefore&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=insertBefore&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 插入子元素对象 | 
 
 
 ##### 返回值 
@@ -146,10 +145,10 @@
 ##### setAttribute 兼容性 <Help /> 
 | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=setAttribute&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=setAttribute&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | x | x | 5.21 | x | x |
-| VDOM |  |  |  | 4.0 | 4.11 | 4.61 |
-| Vapor UTS 插件 |  |  |  | 5.21 | x | x |
-| VDOM UTS 插件 |  |  |  | 5.23 | 4.25 | 5.23 |
+| Vapor | 4.0 | x | x | 4.0 | x | x |
+| VDOM |  |  |  |  | 4.11 | 4.61 |
+| Vapor UTS 插件 |  |  |  | 5.23 | x | x |
+| VDOM UTS 插件 |  |  |  |  | 4.25 | 5.23 |
 
 
 **注意**
@@ -178,10 +177,10 @@ app平台 setAttribute 不支持设置 class、style 属性，设置了也不会
 ##### setAnyAttribute 兼容性 <Help /> 
 | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=setAnyAttribute&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=setAnyAttribute&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- | --- |
-| Vapor | x | x | x | 5.21 | x | x |
-| VDOM |  |  |  | 4.0 | 4.11 | 4.61 |
-| Vapor UTS 插件 |  |  |  | 5.21 | x | x |
-| VDOM UTS 插件 |  |  |  | 5.23 | 4.25 | 5.23 |
+| Vapor | x | x | x | 4.0 | x | x |
+| VDOM |  |  |  |  | 4.11 | 4.61 |
+| Vapor UTS 插件 |  |  |  | 5.23 | x | x |
+| VDOM UTS 插件 |  |  |  |  | 4.25 | 5.23 |
 
 
 ##### 参数 
@@ -205,8 +204,8 @@ app平台 setAttribute 不支持设置 class、style 属性，设置了也不会
 | --- | --- | --- | --- | --- | --- | --- |
 | Vapor | 4.0 | 4.41 | 5.31 | 5.23 | x | x |
 | VDOM |  |  |  | 4.0 | 4.11 | 4.61 |
-| Vapor UTS 插件 |  |  |  | 5.21 | x | x |
-| VDOM UTS 插件 |  |  |  | 5.23 | 4.25 | 5.23 |
+| Vapor UTS 插件 |  |  |  | 5.23 | x | x |
+| VDOM UTS 插件 |  |  |  |  | 4.25 | 5.23 |
 
 
 **注意**
@@ -536,10 +535,10 @@ app平台 getAttribute 不支持获取 class、style 属性， uvue/vue 页面�
 ##### getAnyAttribute 兼容性 <Help /> 
 | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getAnyAttribute&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getAnyAttribute&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- | --- |
-| Vapor | x | x | x | 5.21 | x | x |
-| VDOM |  |  |  | 4.0 | 4.11 | 4.61 |
-| Vapor UTS 插件 |  |  |  | 5.21 | x | x |
-| VDOM UTS 插件 |  |  |  | 5.23 | 4.25 | 5.23 |
+| Vapor | x | x | x | 4.0 | x | x |
+| VDOM |  |  |  |  | 4.11 | 4.61 |
+| Vapor UTS 插件 |  |  |  | 5.23 | x | x |
+| VDOM UTS 插件 |  |  |  |  | 4.25 | 5.23 |
 
 
 ##### 参数 
@@ -596,8 +595,8 @@ app平台 getAttribute 不支持获取 class、style 属性， uvue/vue 页面�
 ##### removeAttribute 兼容性 <Help /> 
 | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=removeAttribute&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=removeAttribute&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | x | x | 5.21 | 5.21 | 5.21 |
-| VDOM |  |  |  | 4.0 | 4.11 | 4.61 |
+| Vapor | 4.0 | x | x | 4.0 | 5.21 | 5.21 |
+| VDOM |  |  |  |  | 4.11 | 4.61 |
 | Vapor UTS 插件 |  |  |  | 5.21 | 5.21 | 5.21 |
 | VDOM UTS 插件 |  |  |  | x | 4.25 | 5.23 |
 
@@ -622,8 +621,8 @@ app平台 getAttribute 不支持获取 class、style 属性， uvue/vue 页面�
 | --- | --- | --- | --- | --- | --- | --- |
 | Vapor | x | x | x | x | x | x |
 | VDOM |  |  |  | 4.25 |  |  |
-| Vapor UTS 插件 |  |  |  | 5.21 |  |  |
-| VDOM UTS 插件 |  |  |  | 5.23 |  |  |
+| Vapor UTS 插件 |  |  |  | 5.23 |  |  |
+| VDOM UTS 插件 |  |  |  |  |  |  |
 
 
 
@@ -720,8 +719,8 @@ if(webViewElement != null) {
 | --- | --- | --- | --- | --- | --- | --- |
 | Vapor | x | x | x | x | x | x |
 | VDOM |  |  |  | 4.25 |  |  |
-| Vapor UTS 插件 |  |  |  | 5.21 |  |  |
-| VDOM UTS 插件 |  |  |  | 5.23 | x |  |
+| Vapor UTS 插件 |  |  |  | 5.23 |  |  |
+| VDOM UTS 插件 |  |  |  |  | x |  |
 
 
 
@@ -745,8 +744,8 @@ if(webViewElement != null) {
 | --- | --- | --- | --- | --- | --- | --- |
 | Vapor | 4.0 | x | x | 5.23 | 5.23 | 5.23 |
 | VDOM |  |  |  | 4.0 | 4.11 | 4.61 |
-| Vapor UTS 插件 |  |  |  | 5.21 | 5.23 | 5.23 |
-| VDOM UTS 插件 |  |  |  | 5.23 | 4.25 |  |
+| Vapor UTS 插件 |  |  |  | 5.23 | 5.23 | 5.23 |
+| VDOM UTS 插件 |  |  |  |  | 4.25 |  |
 
 
 
@@ -768,8 +767,7 @@ if(webViewElement != null) {
 ##### getBoundingClientRectAsync 兼容性 <Help /> 
 | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getBoundingClientRectAsync&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getBoundingClientRectAsync&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.41 | 4.41 | 5.31 | 5.21 | 5.11 | 5.0 |
-| VDOM |  |  |  | 4.41 | 4.41 | 4.61 |
+| uni-app x | 4.41 | 4.41 | 5.31 | 4.41 | 4.41 | 4.61 |
 | Vapor UTS 插件 |  |  |  | x | x | 5.23 |
 | VDOM UTS 插件 |  |  |  | 5.23 |  |  |
 
@@ -1475,8 +1473,8 @@ if(webViewElement != null) {
 | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getIOSView&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getIOSView&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- | --- |
 | uni-app x | x | x | x | x | x | x |
-| Vapor UTS 插件 |  |  |  |  | 5.11 |  |
-| VDOM UTS 插件 |  |  |  |  | 4.25 |  |
+| Vapor UTS 插件 |  |  |  |  | 4.25 |  |
+| VDOM UTS 插件 |  |  |  |  |  |  |
 
 
 
@@ -1533,8 +1531,7 @@ if (view != null && view instanceof WKWebView) {
 ##### addEventListener 兼容性 <Help /> 
 | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=addEventListener&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=addEventListener&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | x | x | 5.21 | 5.11 | 5.0 |
-| VDOM |  |  |  | 4.0 | 4.11 | 5.23 |
+| uni-app x | 4.0 | x | x | 4.0 | 4.11 | 5.23 |
 | Vapor UTS 插件 |  |  |  | x | x | x |
 
 
@@ -1563,8 +1560,7 @@ if (view != null && view instanceof WKWebView) {
 ##### removeEventListener 兼容性 <Help /> 
 | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=removeEventListener&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=removeEventListener&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | x | x | 5.21 | 5.11 | 5.0 |
-| VDOM |  |  |  | 4.0 | 4.11 | 5.23 |
+| uni-app x | 4.0 | x | x | 4.0 | 4.11 | 5.23 |
 | Vapor UTS 插件 |  |  |  | x | x | x |
 | VDOM UTS 插件 |  |  |  | 5.23 |  | 5.23 |
 
@@ -1598,7 +1594,7 @@ if (view != null && view instanceof WKWebView) {
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| aChild | [UniElement](/api/dom/unielement.md) | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=removeChild&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=removeChild&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 4.0; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 被删除子元素对象 | 
+| aChild | [UniElement](/api/dom/unielement.md) | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=removeChild&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=removeChild&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 被删除子元素对象 | 
 
 
 ##### 返回值 
@@ -1777,8 +1773,8 @@ if (view != null && view instanceof WKWebView) {
 | --- | --- | --- | --- | --- | --- | --- |
 | Vapor | 4.0 | x | x | 5.23 | 5.23 | x |
 | VDOM |  |  |  | 4.0 | 4.11 | 4.81 |
-| Vapor UTS 插件 |  |  |  | 5.21 | 5.23 | x |
-| VDOM UTS 插件 |  |  |  | 5.23 | 4.25 | 5.23 |
+| Vapor UTS 插件 |  |  |  | 5.23 | 5.23 | x |
+| VDOM UTS 插件 |  |  |  |  | 4.25 | 5.23 |
 
 
 
@@ -1796,8 +1792,8 @@ if (view != null && view instanceof WKWebView) {
 | --- | --- | --- | --- | --- | --- | --- |
 | Vapor | 4.0 | x | x | 5.23 | 5.23 | x |
 | VDOM |  |  |  | 4.0 | 4.11 | 4.81 |
-| Vapor UTS 插件 |  |  |  | 5.21 | 5.23 | x |
-| VDOM UTS 插件 |  |  |  | 5.23 | 4.25 | 5.23 |
+| Vapor UTS 插件 |  |  |  | 5.23 | 5.23 | x |
+| VDOM UTS 插件 |  |  |  |  | 4.25 | 5.23 |
 
 
 
@@ -1815,10 +1811,9 @@ if (view != null && view instanceof WKWebView) {
 ##### takeSnapshot 兼容性 <Help /> 
 | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=takeSnapshot&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=takeSnapshot&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- | --- |
-| Vapor | x | x | x | 5.21 | 5.11 | 5.0 |
-| VDOM |  |  |  | 3.93 | 4.11 | 4.61 |
-| Vapor UTS 插件 |  |  |  | 5.21 | 5.11 | x |
-| VDOM UTS 插件 |  |  |  | 5.23 | 4.25 |  |
+| uni-app x | x | x | x | 3.93 | 4.11 | 4.61 |
+| Vapor UTS 插件 |  |  |  | 5.23 | 4.25 | x |
+| VDOM UTS 插件 |  |  |  |  |  |  |
 
 
 ##### 参数 
@@ -2300,8 +2295,8 @@ if (view != null && view instanceof WKWebView) {
 ##### animate 兼容性 <Help /> 
 | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=animate&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=animate&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- | --- |
-| Vapor | √ | 4.53 | 5.31 | 5.21 | 5.11 | 5.08 |
-| VDOM |  |  |  | 4.51 | 4.53 | 4.61 |
+| Vapor | √ | 4.53 | 5.31 | 4.51 | 4.53 | 5.08 |
+| VDOM |  |  |  |  |  | 4.61 |
 | Vapor UTS 插件 |  |  |  | x | x | 5.23 |
 | VDOM UTS 插件 |  |  |  | 5.23 |  | x |
 
@@ -2317,51 +2312,51 @@ if (view != null && view instanceof WKWebView) {
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| width | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制宽度属性的过渡效果 |
-| height | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制高度属性的过渡效果 |
-| margin | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制外边距属性的过渡效果 |
-| marginTop | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制上外边距属性的过渡效果 |
-| marginBottom | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制下外边距属性的过渡效果 |
-| marginLeft | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制左外边距属性的过渡效果 |
-| marginRight | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制右外边距属性的过渡效果 |
-| left | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制左侧位置属性的过渡效果 |
-| right | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制右侧位置属性的过渡效果 |
-| top | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制顶部位置属性的过渡效果 |
-| bottom | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制底部位置属性的过渡效果 |
-| padding | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制内边距属性的过渡效果 |
-| paddingLeft | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制左内边距属性的过渡效果 |
-| paddingRight | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制右内边距属性的过渡效果 |
-| paddingTop | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制上内边距属性的过渡效果 |
-| paddingBottom | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制下内边距属性的过渡效果 |
-| opacity | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制透明度属性的过渡效果 |
-| backgroundColor | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制背景颜色属性的过渡效果 |
-| borderColor | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制边框颜色属性的过渡效果 |
-| borderTopColor | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制上边框颜色属性的过渡效果 |
-| borderBottomColor | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制下边框颜色属性的过渡效果 |
-| borderLeftColor | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制左边框颜色属性的过渡效果 |
-| borderRightColor | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制右边框颜色属性的过渡效果 |
-| transform | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制变换属性的过渡效果 |
-| transformOrigin | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 控制元素变形的原点的过渡效果 |
-| offset | number | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 关键帧的偏移量。为0.0和1.0之间的数字。如果此值缺失,则关键帧将在相邻关键帧之间均匀分布。 |
+| width | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制宽度属性的过渡效果 |
+| height | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制高度属性的过渡效果 |
+| margin | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制外边距属性的过渡效果 |
+| marginTop | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制上外边距属性的过渡效果 |
+| marginBottom | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制下外边距属性的过渡效果 |
+| marginLeft | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制左外边距属性的过渡效果 |
+| marginRight | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制右外边距属性的过渡效果 |
+| left | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制左侧位置属性的过渡效果 |
+| right | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制右侧位置属性的过渡效果 |
+| top | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制顶部位置属性的过渡效果 |
+| bottom | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制底部位置属性的过渡效果 |
+| padding | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制内边距属性的过渡效果 |
+| paddingLeft | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制左内边距属性的过渡效果 |
+| paddingRight | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制右内边距属性的过渡效果 |
+| paddingTop | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制上内边距属性的过渡效果 |
+| paddingBottom | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制下内边距属性的过渡效果 |
+| opacity | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制透明度属性的过渡效果 |
+| backgroundColor | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制背景颜色属性的过渡效果 |
+| borderColor | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制边框颜色属性的过渡效果 |
+| borderTopColor | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制上边框颜色属性的过渡效果 |
+| borderBottomColor | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制下边框颜色属性的过渡效果 |
+| borderLeftColor | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制左边框颜色属性的过渡效果 |
+| borderRightColor | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制右边框颜色属性的过渡效果 |
+| transform | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制变换属性的过渡效果 |
+| transformOrigin | Array&lt;any&gt; | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 控制元素变形的原点的过渡效果 |
+| offset | number | 否 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 关键帧的偏移量。为0.0和1.0之间的数字。如果此值缺失,则关键帧将在相邻关键帧之间均匀分布。 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- |  :-: | :- |
-| delay | number | 否 | 0 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: 4.61 | 动画延迟的毫秒数 |
-| direction | string | 否 | normal | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 动画运行方向 |
-| duration | number | 否 | 0 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: 4.61 | 动画时长 |
-| easing | string | 否 | linear | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: 4.61 | 动画曲线。 |
-| fill | string | 否 |  | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 决定动画效果是否应在播放前反映在元素中 |
-| iterations | number | 否 | 1 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: 4.61 | 动画重复的次数。当设置为`Infinity`时,动画将一直重复执行。 | 
+| delay | number | 否 | 0 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: 4.61 | 动画延迟的毫秒数 |
+| direction | string | 否 | normal | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 动画运行方向 |
+| duration | number | 否 | 0 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: 4.61 | 动画时长 |
+| easing | string | 否 | linear | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: 4.61 | 动画曲线。 |
+| fill | string | 否 |  | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 决定动画效果是否应在播放前反映在元素中 |
+| iterations | number | 否 | 1 | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): √; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: 4.61 | 动画重复的次数。当设置为`Infinity`时,动画将一直重复执行。 | 
 
 ##### direction 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| "normal" | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 正向运行 |
+| "normal" | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 正向运行 |
 | "reverse" | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 反向运行 |
-| "alternate" | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 每次迭代后切换方向 |
+| "alternate" | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 每次迭代后切换方向 |
 | "alternate-reverse" | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 反向运行并在每次迭代后切换方向 |
 
 ##### easing 的属性描述
@@ -2380,7 +2375,7 @@ if (view != null && view instanceof WKWebView) {
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
 | "backwards" | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x; HarmonyOS: x | 动画播放完毕后恢复初始状态 |
-| "forwards" | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.08<br/>VDOM: Android: 4.51; iOS: 4.53; HarmonyOS: x | 动画播放完毕后保留状态 |
+| "forwards" | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.51; iOS: 4.53<br/>Vapor: HarmonyOS: 5.08<br/>VDOM: HarmonyOS: x | 动画播放完毕后保留状态 |
 | "both" | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x; HarmonyOS: x | 动画播放完毕后保留状态 |
 | "none" | Web: √; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x; HarmonyOS: x | 动画播放完毕后恢复初始状态 |
 
@@ -3060,10 +3055,9 @@ play
 ##### requestFullscreen 兼容性 <Help /> 
 | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=requestFullscreen&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=requestFullscreen&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- | --- |
-| Vapor | x | x | x | 5.21 | 5.11 | 5.0 |
-| VDOM |  |  |  | 4.61 | 4.61 | 4.61 |
-| Vapor UTS 插件 |  |  |  | 5.21 | 5.11 | x |
-| VDOM UTS 插件 |  |  |  | 5.23 | x |  |
+| uni-app x | x | x | x | 4.61 | 4.61 | 4.61 |
+| Vapor UTS 插件 |  |  |  | 5.23 | 5.11 | x |
+| VDOM UTS 插件 |  |  |  |  | x |  |
 
 
 ##### 参数 

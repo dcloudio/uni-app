@@ -3,10 +3,9 @@
 用于监视 UniElement 元素的大小变化。它可以观察一个或多个
 
 ### UniResizeObserver 兼容性 <Help /> 
- | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.16 | x | x | 4.13 | 4.18 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
+ | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.16 | x | x | 4.13 | 4.18 | 4.61 |
 
 小程序自身未提供ResizeObserver。社区有三方库可模拟实现，虽性能不及原生ResizeObserver，但在需要时也可以使用。参考[lime-resize](https://ext.dcloud.net.cn/plugin?id=14117)
 
@@ -88,7 +87,7 @@ UniResizeObserver 构造函数
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| target | [UniElement](/api/dom/unielement.md) | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=observe&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=observe&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 4.0; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 被监视的 UniElement | 
+| target | [UniElement](/api/dom/unielement.md) | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=observe&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=observe&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 被监视的 UniElement | 
 
 
 
@@ -109,7 +108,7 @@ UniResizeObserver 构造函数
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| target | [UniElement](/api/dom/unielement.md) | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=unobserve&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unobserve&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 4.0; iOS: 4.11<br/>Vapor: HarmonyOS: 5.0<br/>VDOM: HarmonyOS: 4.61 | 取消监视的 UniElement | 
+| target | [UniElement](/api/dom/unielement.md) | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=unobserve&sector=miniprogram>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=unobserve&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 4.0; iOS: 4.11; HarmonyOS: 4.61 | 取消监视的 UniElement | 
 
 
 

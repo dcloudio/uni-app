@@ -377,10 +377,12 @@
 	}
   // #ifndef APP-ANDROID || VUE3-VAPOR
   const checkAppMixin = () : boolean => {
-    if(getApp()?.vm?.globalMixinDataMsg1 != '通过 defineMixin 定义全局 mixin data') {
+    // defineExpose 未暴露 mixin 的数据字段，通过实例的 $data 校验全局和局部 mixin。
+    const data = getApp()?.vm?.$data
+    if (data?.['globalMixinDataMsg1'] != '通过 defineMixin 定义全局 mixin data') {
       return false
     }
-    if(getApp()?.vm?.appMixinDataMsg != 'App.uvue mixin data msg') {
+    if (data?.['appMixinDataMsg'] != 'App.uvue mixin data msg') {
       return false
     }
     return true
