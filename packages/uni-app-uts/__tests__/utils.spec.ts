@@ -1,8 +1,10 @@
 import fs from 'fs-extra'
+import glob from 'fast-glob'
 import os from 'node:os'
 import path from 'node:path'
 import { type CopyOptions, initUasmModules } from '@dcloudio/uni-cli-shared'
 import type { ResolvedConfig } from 'vite'
+import * as androidUasm from '../src/plugins/android/uasm'
 import { configResolved, createUniOptions } from '../src/plugins/utils'
 
 type AppPlatform = 'app-android' | 'app-ios' | 'app-harmony'
@@ -21,6 +23,7 @@ describe('createUniOptions', () => {
   const originalEnv = {
     NODE_ENV: process.env.NODE_ENV,
     UNI_NODE_ENV: process.env.UNI_NODE_ENV,
+    UNI_COMPILE_TARGET: process.env.UNI_COMPILE_TARGET,
     UNI_APP_X_DOM2: process.env.UNI_APP_X_DOM2,
     UNI_APP_X_TARGET_ARCHS: process.env.UNI_APP_X_TARGET_ARCHS,
     UNI_INPUT_DIR: process.env.UNI_INPUT_DIR,
@@ -33,6 +36,7 @@ describe('createUniOptions', () => {
     inputDir = fs.mkdtempSync(path.join(os.tmpdir(), 'uni-app-uts-utils-'))
     process.env.NODE_ENV = 'development'
     process.env.UNI_NODE_ENV = 'development'
+    delete process.env.UNI_COMPILE_TARGET
     process.env.UNI_INPUT_DIR = inputDir
     process.env.UNI_OUTPUT_DIR = path.join(inputDir, 'output')
     delete process.env.UNI_APP_X_TARGET_ARCHS
@@ -40,6 +44,7 @@ describe('createUniOptions', () => {
   })
 
   afterEach(() => {
+    jest.restoreAllMocks()
     fs.removeSync(inputDir)
     Object.entries(originalEnv).forEach(([key, value]) => {
       if (value === undefined) {
@@ -110,6 +115,57 @@ describe('createUniOptions', () => {
     }
   )
 
+  test.each([false, true])(
+    'checks Android UASM libraries before copy (isProd=%s)',
+    (isProd) => {
+      const root = path.join(inputDir, '中文 项目[测试](lite)')
+      process.env.UNI_INPUT_DIR = root
+      process.env.NODE_ENV = 'production'
+      process.env.UNI_NODE_ENV = isProd ? 'production' : 'development'
+      process.env.UNI_APP_X_TARGET_ARCHS = JSON.stringify(['arm64-v8a'])
+      const libs = path.join(root, 'uni_modules/module-a/uasm/app-android/libs')
+      const arm64 = [
+        'arm64-v8a/libUasmModuleA.so',
+        'arm64-v8a/dependency.so',
+        'arm64-v8a/.hidden.so',
+        'arm64-v8a/.libs/dependency.so',
+      ]
+      const files = [...arm64, 'x86_64/libUasmModuleA.so']
+      for (const file of [...files, 'arm64-v8a/readme.txt']) {
+        fs.outputFileSync(path.join(libs, file), '')
+      }
+      initUasmModules(root)
+      const check = jest.spyOn(androidUasm, 'checkAndroidUasmCopy')
+      resolveCopyOptions('app-harmony')
+      expect(check).not.toHaveBeenCalled()
+      resolveCopyOptions('app-android')
+      const expected = isProd ? files : arm64
+      expect(check).toHaveBeenCalledTimes(expected.length)
+      for (const file of expected) {
+        expect(check).toHaveBeenCalledWith(
+          'module-a',
+          path.join(libs, file),
+          isProd
+        )
+      }
+      check.mockImplementationOnce(() => {
+        throw new Error('copy denied')
+      })
+      expect(() => resolveCopyOptions('app-android')).toThrow('copy denied')
+    }
+  )
+
+  test.each(['uni_modules', 'ext-api'] as const)(
+    'skips Android UASM checks for %s',
+    (target) => {
+      process.env.UNI_NODE_ENV = 'production'
+      process.env.UNI_COMPILE_TARGET = target
+      const scan = jest.spyOn(glob, 'sync').mockReturnValue([])
+      resolveCopyOptions('app-android')
+      expect(scan).not.toHaveBeenCalled()
+    }
+  )
+
   test('does not copy app-ios uasm frameworks', () => {
     process.env.UNI_APP_X_TARGET_ARCHS = JSON.stringify(['arm64'])
 
@@ -155,6 +211,7 @@ describe('createUniOptions', () => {
       process.env.HX_IS_LITE_MODE = 'true'
       process.env.UNI_INPUT_DIR = root
       process.env.UNI_OUTPUT_DIR = path.win32.join(root, 'output')
+      const scan = jest.spyOn(glob, 'sync').mockReturnValue([])
 
       for (const platform of [
         'app-android',
@@ -168,6 +225,11 @@ describe('createUniOptions', () => {
           `uni_modules/*/uasm/${platform}/${resourceDir}/**/*`,
         ])
       }
+      expect(scan).toHaveBeenCalledTimes(1)
+      expect(scan).toHaveBeenCalledWith(
+        ['uni_modules/*/uasm/app-android/libs/**/*.so'],
+        { cwd: root, dot: true }
+      )
     }
   )
 
