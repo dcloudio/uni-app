@@ -13,10 +13,9 @@ CSSStyleDeclaration表示一个CSS 声明块对象，它是一个 CSS 属性键�
 对CSS指定样式设置一个新值，如有此样式已存在则更新。
 
 ##### setProperty 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=setProperty&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=setProperty&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 4.51 | 4.51 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=setProperty&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=setProperty&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 4.51 | 4.51 | 4.61 |
 
 
 ##### 参数 
@@ -60,10 +59,9 @@ CSSStyleDeclaration表示一个CSS 声明块对象，它是一个 CSS 属性键�
 获取CSS指定的样式值，如果指定的样式不存在则返回空字符串。
 
 ##### getPropertyValue 兼容性 <Help /> 
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getPropertyValue&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getPropertyValue&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 4.0 | 4.41 | 5.31 | 4.51 | 4.51 | 5.0 |
-| VDOM |  |  |  |  |  | 4.61 |
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getPropertyValue&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getPropertyValue&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| 4.0 | 4.41 | 5.31 | 4.51 | 4.51 | 4.61 |
 
 
 ##### 参数 

@@ -1319,10 +1319,11 @@ export default {
 ```vue
 <template>
   <view class="p-15">
-    <!-- #ifdef APP && VUE3-VAPOR -->
+    <!-- #ifdef (APP && VUE3-VAPOR) || WEB -->
     <view id="model-modifiers-outside" class="mb-10">
       <text>v-model modifiers</text>
     </view>
+    <!-- #ifdef APP -->
     <input class="mb-10 h-40 border-1 border-solid border-ccc radius-4 pt-0 pr-10 pb-0 pl-10" id="model-num" v-model.number="num" type="text" placeholder="v-model.number" />
     <view class="mb-10 flex justify-between flex-row">
       <text>typeof num:</text>
@@ -1341,6 +1342,7 @@ export default {
       <text>str for trim length:</text>
       <text id="str-length">{{ strForTrim.length }}</text>
     </view>
+    <!-- #endif -->
     <input class="mb-10 h-40 border-1 border-solid border-ccc radius-4 pt-0 pr-10 pb-0 pl-10" id="model-str-lazy" v-model.lazy="strForLazy" type="text" placeholder="v-model.lazy" />
     <view class="mb-10 flex justify-between flex-row">
       <text>str for lazy:</text>
@@ -1392,6 +1394,8 @@ const value = ref("nested");
 // #ifdef APP && VUE3-VAPOR
 const num = ref<number | string>('')
 const strForTrim = ref('')
+// #endif
+// #ifdef (APP && VUE3-VAPOR) || WEB
 const strForLazy = ref('')
 // #endif
 const arrayValue = reactive({
@@ -2575,12 +2579,31 @@ export default {
         <view class="footer">{{ text }}</view>
       </template>
     </child>
+    <view class="mt-20">
+      <text>动态插槽：每行“预期”和“实际”应一致</text>
+      <dynamic-slots :name="slotName">
+        <template #header><text>header</text></template>
+        <template #footer><text>footer</text></template>
+        <template #item-first="{ item, index }"><text>{{ item }} {{ index }}</text></template>
+        <template #item-second="{ item, index }"><text>{{ item }} {{ index }}</text></template>
+      </dynamic-slots>
+    </view>
   </view>
 </template>
 
 <script setup lang="uts">
 import child from './child-composition.uvue'
+import dynamicSlots from './dynamic-slots-composition.uvue'
+
+const slotName = ref('header')
+
+const setSlotName = (name: string) => {
+  slotName.value = name
+}
+
+defineExpose({ setSlotName })
 </script>
+
 ```
 
 >选项式 API
