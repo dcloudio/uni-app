@@ -1,6 +1,7 @@
 import path from 'path'
 import fs from 'fs-extra'
 import type { UTSBundleOptions } from '@dcloudio/uts'
+import { hasOwn, isArray, isObject, isPlainObject } from '@vue/shared'
 import {
   addPluginInjectApis,
   getUTSCompiler,
@@ -33,6 +34,63 @@ interface ArkTSCompilerOptions {
     uniExtApiProviderService?: string
     uniExtApiProviderServicePlugin?: string
   }
+}
+
+/**
+ * 合并配置项
+ * - 深度合并
+ * - 数组内基础类型去重合并
+ * - arrayKeys 按 [数组字段名, 对象唯一键] 配置，缺少唯一键的对象独立保留
+ */
+function mergeConfig<T>(
+  baseConfig: T,
+  overrideConfig?: Partial<T>,
+  arrayKeys: [string, string][] = []
+): T {
+  const keys = new Map(arrayKeys)
+
+  function merge(base: unknown, value: unknown, field?: string): unknown {
+    if (isArray(value)) {
+      const key = field && keys.get(field)
+      const result: unknown[] = []
+      const seen = new Set<unknown>()
+      const indices = new Map<unknown, number>()
+      for (const item of isArray(base) ? base.concat(value) : value) {
+        if (!isObject(item)) {
+          if (!seen.has(item)) {
+            seen.add(item)
+            result.push(item)
+          }
+          continue
+        }
+        const id =
+          key && isPlainObject(item) && hasOwn(item, key)
+            ? item[key]
+            : undefined
+        if (id != null) {
+          const index = indices.get(id)
+          if (index !== undefined) {
+            result[index] = merge(result[index], item)
+            continue
+          }
+          indices.set(id, result.length)
+        }
+        result.push(merge(undefined, item))
+      }
+      return result
+    }
+    if (isPlainObject(value)) {
+      const defaults = isPlainObject(base) ? base : {}
+      const result = { ...defaults, ...value }
+      for (const key of Object.keys(value)) {
+        result[key] = merge(defaults[key], value[key], key)
+      }
+      return result
+    }
+    return value === undefined ? base : value
+  }
+
+  return merge(baseConfig, overrideConfig) as T
 }
 
 /**
@@ -167,12 +225,12 @@ export async function compileArkTSExtApi(
       cwd: pluginDir,
     }
   )
-  const depEtsFiles: string[] = []
+  const deps: string[] = [filename]
   for (const harmonyRawFile of harmonyRawFiles) {
     const srcFile = path.resolve(pluginDir, harmonyRawFile)
     const destFile = path.resolve(outputUniModuleDir, harmonyRawFile)
     if (/\.(ets|js)$/.test(harmonyRawFile)) {
-      depEtsFiles.push(srcFile)
+      deps.push(srcFile)
       if (rewriteConsoleExpr) {
         const content = fs.readFileSync(srcFile, 'utf8')
         const newContent = rewriteConsoleExpr(srcFile, content)
@@ -242,74 +300,57 @@ export async function compileArkTSExtApi(
     )
   }
 
-  // TODO 以下文件用户可定制
-  // src/main/module.json5
-  const moduleJson5Path = path.resolve(
-    pluginDir,
-    'utssdk/app-harmony/module.json5'
-  )
-  const defaultModuleJson5Module = {
-    name: harmonyModuleName,
-    type: 'har',
-    deviceTypes: ['default', 'tablet', '2in1'],
-  }
-  if (fs.existsSync(moduleJson5Path)) {
-    // merge module.json5
-    const moduleJson5 = parseJson(
-      fs.readFileSync(moduleJson5Path).toString('utf8')
-    )
-    if (!moduleJson5.module) {
-      moduleJson5.module = defaultModuleJson5Module
+  // 插件的 .json5 配置统一按 JSONC 解析
+  function readConfig(fileName: string) {
+    const file = path.resolve(pluginDir, 'utssdk/app-harmony', fileName)
+    if (fs.existsSync(file)) {
+      deps.push(file)
+      return parseJson(fs.readFileSync(file, 'utf8'))
     }
-    moduleJson5.module = Object.assign(
-      {},
-      defaultModuleJson5Module,
-      moduleJson5.module
-    )
-    fs.outputJSONSync(
-      path.resolve(outputUniModuleDir, 'src/main/module.json5'),
-      moduleJson5,
-      {
-        spaces: 2,
-      }
-    )
-  } else {
-    fs.outputJSONSync(
-      path.resolve(outputUniModuleDir, 'src/main/module.json5'),
-      {
-        module: defaultModuleJson5Module,
-      },
-      {
-        spaces: 2,
-      }
-    )
   }
 
-  // build-profile.json5
   fs.outputJSONSync(
-    path.resolve(outputUniModuleDir, 'build-profile.json5'),
-    {
-      apiType: 'stageMode',
-      buildOption: {},
-      buildOptionSet: [],
-      targets: [
-        {
-          name: 'default',
-          config: {
-            buildOption: {
-              arkOptions: {
-                runtimeOnly: {
-                  packages: [runtimePackageName],
-                },
+    path.resolve(outputUniModuleDir, 'src/main/module.json5'),
+    mergeConfig(
+      {
+        module: {
+          name: harmonyModuleName,
+          type: 'har',
+          deviceTypes: ['default', 'tablet', '2in1'],
+        },
+      },
+      readConfig('module.json5')
+    ),
+    { spaces: 2 }
+  )
+
+  // build-profile.json5
+  const defaultBuildProfile = {
+    apiType: 'stageMode',
+    buildOption: {},
+    buildOptionSet: [],
+    targets: [
+      {
+        name: 'default',
+        config: {
+          buildOption: {
+            arkOptions: {
+              runtimeOnly: {
+                packages: [runtimePackageName],
               },
             },
           },
         },
-      ],
-    },
-    {
-      spaces: 2,
-    }
+      },
+    ],
+  }
+  fs.outputJSONSync(
+    path.resolve(outputUniModuleDir, 'build-profile.json5'),
+    mergeConfig(defaultBuildProfile, readConfig('build-profile.json5'), [
+      ['targets', 'name'],
+      ['buildOptionSet', 'name'],
+    ]),
+    { spaces: 2 }
   )
 
   // hvigorfile.ts
@@ -333,7 +374,6 @@ export default {
     throw parseUTSSyntaxError(result.error, process.env.UNI_INPUT_DIR)
   }
   normalizeUTSResult('app-harmony', result)
-  const deps: string[] = [filename, ...depEtsFiles]
   if (process.env.NODE_ENV === 'development') {
     if (result.deps) {
       deps.push(...result.deps)
