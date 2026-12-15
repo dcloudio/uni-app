@@ -1,6 +1,6 @@
 import { normalizeStyles as normalizeStyles$1, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, ON_HIDE, ON_SHOW, parseQuery, EventChannel, once, parseUrl, Emitter, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, ON_ERROR, removeLeadingSlash, getLen, decodedQuery, stringifyQuery, ON_TAB_ITEM_TAP, ON_UNLOAD, ON_READY, ON_PAGE_SCROLL, ON_PULL_DOWN_REFRESH, ON_REACH_BOTTOM, ON_RESIZE, ON_LAUNCH, ON_EXIT, ON_LAST_PAGE_BACK_PRESS, createUniDOMStringMap } from "@dcloudio/uni-shared";
 import { extend, isString, isPlainObject, isFunction, isArray, isPromise, hasOwn, remove, invokeArrayFns as invokeArrayFns$1, capitalize } from "@vue/shared";
-import { createMountPage, unmountPage, ref, getCurrentGenericInstance, injectHook, nextTick, markRaw, defineComponent, getCurrentInstance, onMounted, camelize, createVNode, renderSlot } from "vue";
+import { createMountPage, unmountPage, ref, getCurrentGenericInstance, injectHook, nextTick, markRaw } from "vue";
 function get$pageByPage(page) {
   return page.vm.$basePage;
 }
@@ -1708,16 +1708,16 @@ var FRONT_COLORS = ["#ffffff", "#000000"];
 var API_SET_NAVIGATION_BAR_COLOR = "setNavigationBarColor";
 var SetNavigationBarColorOptions = {
   formatArgs: {
-    animation(animation2, params) {
-      if (!animation2) {
-        animation2 = {
+    animation(animation, params) {
+      if (!animation) {
+        animation = {
           duration: 0,
           timingFunc: "linear"
         };
       }
       params.animation = {
-        duration: animation2.duration || 0,
-        timingFunc: animation2.timingFunc || "linear"
+        duration: animation.duration || 0,
+        timingFunc: animation.timingFunc || "linear"
       };
     }
   }
@@ -4093,12 +4093,12 @@ var showTabBar = /* @__PURE__ */ defineAsyncApi(API_SHOW_TAB_BAR, (args, _ref) =
     reject
   } = _ref;
   var tabBar = getTabBar();
-  var animation2 = args && args.animation;
+  var animation = args && args.animation;
   if (tabBar === null) {
     reject("tabBar is not exist");
     return;
   }
-  tabBar.showTabBar(/* @__PURE__ */ new Map([["animation", animation2]]));
+  tabBar.showTabBar(/* @__PURE__ */ new Map([["animation", animation]]));
   resolve();
 });
 var showTabBarRedDot = /* @__PURE__ */ defineAsyncApi(API_SHOW_TAB_BAR_RED_DOT, (_ref, _ref2) => {
@@ -5560,268 +5560,8 @@ const index$1 = /* @__PURE__ */ Object.defineProperty({
   showTabBarRedDot,
   switchTab
 }, Symbol.toStringTag, { value: "Module" });
-function converPx(value) {
-  if (/^-?\d+[ur]px$/i.test(value)) {
-    return value.replace(/(^-?\d+)[ur]px$/i, (text, num) => {
-      return "".concat(uni.upx2px(parseFloat(num)), "px");
-    });
-  } else if (/^-?[\d\.]+$/.test(value)) {
-    return "".concat(value, "px");
-  }
-  return value || "";
-}
-function converType(type) {
-  return type.replace(/[A-Z]/g, (text) => {
-    return "-".concat(text.toLowerCase());
-  }).replace("webkit", "-webkit");
-}
-function getStyle(action) {
-  var animateTypes1 = ["matrix", "matrix3d", "scale", "scale3d", "rotate3d", "skew", "translate", "translate3d"];
-  var animateTypes2 = ["scaleX", "scaleY", "scaleZ", "rotate", "rotateX", "rotateY", "rotateZ", "skewX", "skewY", "translateX", "translateY", "translateZ"];
-  var animateTypes3 = ["opacity", "background-color"];
-  var animateTypes4 = ["width", "height", "left", "right", "top", "bottom"];
-  var animates = action.animates;
-  var option = action.option;
-  var transition = option.transition;
-  var style = {};
-  var transform = [];
-  animates.forEach((animate) => {
-    var type = animate.type;
-    var args = [...animate.args];
-    if (animateTypes1.concat(animateTypes2).includes(type)) {
-      if (type.startsWith("rotate") || type.startsWith("skew")) {
-        args = args.map((value2) => parseFloat(value2) + "deg");
-      } else if (type.startsWith("translate")) {
-        args = args.map(converPx);
-      }
-      if (animateTypes2.indexOf(type) >= 0) {
-        args.length = 1;
-      }
-      transform.push("".concat(type, "(").concat(args.join(","), ")"));
-    } else if (animateTypes3.concat(animateTypes4).includes(args[0])) {
-      type = args[0];
-      var value = args[1];
-      style[type] = animateTypes4.includes(type) ? converPx(value) : value;
-    }
-  });
-  style.transform = style.webkitTransform = transform.join(" ");
-  style.transition = style.webkitTransition = Object.keys(style).map((type) => "".concat(converType(type), " ").concat(transition.duration, "ms ").concat(transition.timingFunction, " ").concat(transition.delay, "ms")).join(",");
-  style.transformOrigin = style.webkitTransformOrigin = option.transformOrigin;
-  return style;
-}
-function startAnimation(context) {
-  var animation2 = context.animation;
-  if (!animation2 || !animation2.actions || !animation2.actions.length) {
-    return;
-  }
-  var index2 = 0;
-  var actions = animation2.actions;
-  var length = animation2.actions.length;
-  function animate() {
-    var action = actions[index2];
-    var transition = action.option.transition;
-    var style = getStyle(action);
-    Object.keys(style).forEach((key) => {
-      context.$el.style[key] = style[key];
-    });
-    index2 += 1;
-    if (index2 < length) {
-      setTimeout(animate, transition.duration + transition.delay);
-    }
-  }
-  setTimeout(() => {
-    animate();
-  }, 0);
-}
-const animation = {
-  props: ["animation"],
-  watch: {
-    animation: {
-      deep: true,
-      handler() {
-        startAnimation(this);
-      }
-    }
-  },
-  mounted() {
-    startAnimation(this);
-  }
-};
-var defineRuntimeComponent = defineComponent;
-var defineBuiltInComponent = (options) => {
-  options.__reserved = true;
-  var {
-    props,
-    mixins
-  } = options;
-  if (!props || !props.animation) {
-    (mixins || (options.mixins = [])).push(animation);
-  }
-  {
-    var rootElement = options.rootElement;
-    if (rootElement) {
-      customElements.define(rootElement.name, rootElement.class, rootElement.options);
-    }
-  }
-  return defineSystemComponent(options);
-};
-var defineSystemComponent = (options) => {
-  options.__reserved = true;
-  options.compatConfig = {
-    MODE: 3
-    // 标记为vue3
-  };
-  return defineRuntimeComponent(options);
-};
-var UniNavigatorElement = /* @__PURE__ */ (() => class extends UniElementImpl {
-  constructor(data, pageNode) {
-    super(data, pageNode);
-    this.tagName = "NAVIGATOR";
-    this.nodeName = this.tagName;
-    this._getAttribute = (key) => {
-      return null;
-    };
-  }
-  getAnyAttribute(key) {
-    var value = this._getAttribute(key);
-    if (value != null) {
-      return value;
-    }
-    return super.getAnyAttribute(key);
-  }
-})();
-var navigatorProps = {
-  url: {
-    type: String,
-    default: ""
-  },
-  openType: {
-    type: String,
-    default: "navigate"
-  },
-  delta: {
-    type: Number,
-    default: 1
-  },
-  animationType: {
-    type: String,
-    default: ""
-  },
-  animationDuration: {
-    type: Number,
-    default: 300
-  },
-  hoverClass: {
-    type: String,
-    default: "navigator-hover"
-  },
-  hoverStopPropagation: {
-    type: Boolean,
-    default: false
-  },
-  hoverStartTime: {
-    type: Number,
-    default: 50
-  },
-  hoverStayTime: {
-    type: Number,
-    default: 600
-  }
-};
-const navigator = /* @__PURE__ */ defineBuiltInComponent({
-  name: "Navigator",
-  rootElement: {
-    name: "uni-navigator-element",
-    // @ts-expect-error not web element
-    class: UniNavigatorElement
-  },
-  props: navigatorProps,
-  emits: ["click"],
-  setup(props, _ref) {
-    var {
-      emit,
-      slots
-    } = _ref;
-    var $uniNavigatorElement = ref();
-    var instance = getCurrentInstance();
-    onMounted(() => {
-      instance === null || instance === void 0 || instance.$waitNativeRender(() => {
-        if (!instance)
-          return;
-        $uniNavigatorElement.value._getAttribute = (key) => {
-          var _props$keyString$toSt, _props$keyString;
-          var keyString = camelize(key);
-          return props[keyString] !== null ? (_props$keyString$toSt = (_props$keyString = props[keyString]) === null || _props$keyString === void 0 ? void 0 : _props$keyString.toString()) !== null && _props$keyString$toSt !== void 0 ? _props$keyString$toSt : null : null;
-        };
-      });
-    });
-    var _onClick = ($event) => {
-      var url = props.url;
-      emit("click", $event);
-      var animationDuration = props.animationDuration;
-      var onFail = (res) => {
-        console.error(res.errMsg);
-      };
-      switch (props.openType) {
-        case "navigate":
-          uni.navigateTo({
-            url,
-            animationType: props.animationType.length > 0 ? props.animationType : "pop-in",
-            animationDuration,
-            fail: onFail
-          });
-          break;
-        case "redirect":
-          uni.redirectTo({
-            url,
-            fail: onFail
-          });
-          break;
-        case "switchTab":
-          uni.switchTab({
-            url,
-            fail: onFail
-          });
-          break;
-        case "reLaunch":
-          uni.reLaunch({
-            url,
-            fail: onFail
-          });
-          break;
-        case "navigateBack":
-          uni.navigateBack({
-            delta: props.delta,
-            animationType: props.animationType.length > 0 ? props.animationType : "pop-out",
-            animationDuration,
-            fail: onFail
-          });
-          break;
-        default:
-          console.log("<navigator/> openType attribute invalid");
-          break;
-      }
-    };
-    return () => {
-      return createVNode("uni-navigator-element", {
-        "ref": $uniNavigatorElement,
-        "onClick": _onClick,
-        "hoverClass": props.hoverClass,
-        "hoverStopPropagation": props.hoverStopPropagation,
-        "hoverStartTime": props.hoverStartTime,
-        "hoverStayTime": props.hoverStayTime
-      }, [renderSlot(slots, "default")], 8, ["onClick", "hoverClass", "hoverStopPropagation", "hoverStartTime", "hoverStayTime"]);
-    };
-  }
-});
-const navigator$1 = /* @__PURE__ */ Object.defineProperty({
-  __proto__: null,
-  UniNavigatorElement,
-  default: navigator
-}, Symbol.toStringTag, { value: "Module" });
 const index = /* @__PURE__ */ Object.defineProperty({
-  __proto__: null,
-  Navigator: navigator$1
+  __proto__: null
 }, Symbol.toStringTag, { value: "Module" });
 export {
   definePage as __definePage,

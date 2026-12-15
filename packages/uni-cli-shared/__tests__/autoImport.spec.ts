@@ -125,4 +125,42 @@ describe('autoImport', () => {
       )
     ).toBeUndefined()
   })
+
+  test.each(['app-android', 'app-ios', 'app-harmony'] as const)(
+    '%s DOM2 自动导入仅包含运行时支持的 Vue API',
+    (platform) => {
+      Reflect.set(process.env, 'UNI_APP_X_DOM2', 'true')
+      process.env.UNI_APP_X_UVUE_SCRIPT_ENGINE = 'js'
+      const options = initAutoImportOptions(platform, {})
+      const presets = options.imports as { from: string; imports: string[] }[]
+      const names = presets
+        .filter((preset) => preset.from === 'vue')
+        .flatMap((preset) => preset.imports)
+      expect(names).toContain('mergeProps')
+      for (const name of [
+        'isVNode',
+        'cloneVNode',
+        'h',
+        'withDirectives',
+        'defineAsyncComponent',
+      ]) {
+        expect(names).not.toContain(name)
+      }
+    }
+  )
+
+  test('App DOM2 不影响 Web Vapor 和普通 App 的自动导入', async () => {
+    Reflect.set(process.env, 'UNI_APP_X_DOM2', 'true')
+    const source = 'export const check = value => isVNode(value)'
+    const id = '/src/check.js'
+    const dom2 = AutoImport(initAutoImportOptions('app-ios', {}))
+    expect(await (dom2.transform as Function)(source, id)).toBeUndefined()
+    const web = AutoImport(initAutoImportOptions('web', {}))
+    Reflect.set(process.env, 'UNI_APP_X_DOM2', 'false')
+    const app = AutoImport(initAutoImportOptions('app-ios', {}))
+    for (const plugin of [web, app]) {
+      const result = await (plugin.transform as Function)(source, id)
+      expect(result.code).toContain("import { isVNode } from 'vue';")
+    }
+  })
 })
