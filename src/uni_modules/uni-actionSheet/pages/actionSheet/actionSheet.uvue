@@ -501,7 +501,12 @@
     left: 0;
     bottom: 0;
     opacity: 0;
+    /* #ifdef VUE3-VAPOR */
+    background-color: var(--uni-sheet-overlay);
+		/* #endif */
+		/* #ifndef VUE3-VAPOR */
     background-color: rgba(0, 0, 0, 0.55);
+		/* #endif */
     /* #ifndef VUE3-VAPOR */
     transition: opacity 0.1s;
     /* #endif */
@@ -568,7 +573,12 @@
 	
   /* #ifdef APP */
 	.border-t{
+		/* #ifdef VUE3-VAPOR */
+		border-top: 1rpx solid var(--uni-border);
+		/* #endif */
+		/* #ifndef VUE3-VAPOR */
 		border-top: 1rpx solid #e5e5e5;
+		/* #endif */
 	}
   /* #ifndef VUE3-VAPOR */
   .border-t.uni-action-sheet_dark__mode {
@@ -576,7 +586,12 @@
   }
   /* #endif */
   .border-b{
+    /* #ifdef VUE3-VAPOR */
+    border-bottom: 1rpx solid var(--uni-border);
+    /* #endif */
+    /* #ifndef VUE3-VAPOR */
     border-bottom: 1rpx solid #e5e5e5;
+    /* #endif */
   }
   /* #ifndef VUE3-VAPOR */
   .border-b.uni-action-sheet_dark__mode {
@@ -604,12 +619,22 @@
   }
   .uni-action-sheet_dialog__cell__text,
   .uni-action-sheet_dialog__action__text {
+    /* #ifdef VUE3-VAPOR */
+    color: var(--uni-text);
+    /* #endif */
+    /* #ifndef VUE3-VAPOR */
     color: #000000;
+    /* #endif */
   }
   .uni-action-sheet_dialog__menu,
   .uni-action-sheet_dialog__action,
   .uni-action-sheet_dialog__safe-area {
+    /* #ifdef VUE3-VAPOR */
+    background-color: var(--uni-sheet-bg);
+    /* #endif */
+    /* #ifndef VUE3-VAPOR */
     background-color: #ffffff;
+    /* #endif */
   }
 
   .uni-action-sheet_dialog__cell__container {
@@ -632,7 +657,12 @@
   /* #ifdef WEB */
   .divider{
     height: 1px;
+    /* #ifdef VUE3-VAPOR */
+    background-color: var(--uni-border);
+    /* #endif */
+    /* #ifndef VUE3-VAPOR */
     background-color: #e5e5e5;
+    /* #endif */
     transform: scaleY(0.5);
   }
   /* #ifndef VUE3-VAPOR */
@@ -805,13 +835,8 @@
     .uni-action-sheet_dialog__container {
       background-color: #1D1E1E;
     }
-    .uni-action-sheet_dialog__menu,
-    .uni-action-sheet_dialog__action,
-    .uni-action-sheet_dialog__safe-area {
-      background-color: #2C2C2C;
-    }
     .uni-action-sheet_dialog__title__text {
-      color: #999999;
+      color: var(--uni-system-gray);
     }
     .uni-action-sheet_dialog__cell__text,
     .uni-action-sheet_dialog__action__text {
@@ -833,10 +858,10 @@
       background-color: #2F3131;
     }
     .uni-action-sheet_dialog__triangle--bottom {
-      border-color: #2C2C2C transparent transparent transparent;
+      border-color: var(--uni-sheet-bg) transparent transparent transparent;
     }
     .uni-action-sheet_dialog__triangle--top {
-      border-color: transparent transparent #2C2C2C transparent;
+      border-color: transparent transparent var(--uni-sheet-bg) transparent;
     }
     /* #endif */
   }

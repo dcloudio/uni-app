@@ -132,7 +132,7 @@ const appThemeChangeId = uni.onAppThemeChange((result: AppThemeChangeResult) => 
   effectiveTheme.value = result.appTheme
 })
 const defaultLoadingColor = computed<string>(() => {
-  return effectiveTheme.value == 'dark' ? '#FFFFFFFF' : '#000000FF'
+  return effectiveTheme.value == 'dark' ? '#D1D1D1FF' : '#000000FF'
 })
 onUnmounted(() => {
   uni.offAppThemeChange(appThemeChangeId)
@@ -328,9 +328,14 @@ onUnmounted(() => {
 .default {
   width: 16px;
   height: 16px;
-  /* #ifdef (WEB || MP) && VUE3-VAPOR */
+  /* #ifdef WEB || MP */
+  /* #ifdef VUE3-VAPOR */
   color: var(--uni-text);
   border-color: currentColor;
+  /* #endif */
+  /* #ifndef VUE3-VAPOR */
+  color: #000;
+  /* #endif */
   /* #endif */
 }
 .defaultNativeView {
@@ -383,8 +388,9 @@ onUnmounted(() => {
 
 /* #ifdef (WEB || MP) && !VUE3-VAPOR */
 @media (prefers-color-scheme: dark) {
+  /* VDOM 不内置 --uni-text */
   .default {
-    color: #fff;
+    color: #d1d1d1;
   }
 }
 /* #endif */

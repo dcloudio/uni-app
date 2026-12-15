@@ -1,0 +1,56 @@
+/** Hinge state. (铰链状态。) */
+export type UniHingeStatus =
+  | 'unknown'
+  | 'closed'
+  | 'partially-open'
+  | 'fully-open'
+
+export type OnFoldStateChangeCallbackResult = {
+  /**
+   * 当前设备的折叠状态。folded 为折叠，unfolded 为展开，partiallyFolded 为半折叠，
+   * unknown 表示状态未知或无法获取。
+   */
+  foldState: string
+}
+
+export type OnFoldStateChangeCallback = (res: OnFoldStateChangeCallbackResult) => void
+
+export type GetHingeStatus = () => UniHingeStatus | null
+export type OnFoldStateChange = (listener: OnFoldStateChangeCallback) => number
+export type OffFoldStateChange = (id?: number | null) => void
+
+export interface Uni {
+  /**
+   * Gets the current window's hinge state. (同步获取当前窗口的铰链状态。)
+   * @return {UniHingeStatus | null} 普通设备、系统不支持或窗口未提供铰链信息时返回 null。
+   * @uniPlatform {
+   *   "app": {
+   *     "ios": { "uniVer": "x", "unixVer": "x", "unixVaporVer": "5.35" }
+   *   }
+   * }
+   */
+  getHingeStatus(): UniHingeStatus | null
+
+  /**
+   * Listens for fold state changes. (监听手机折叠状态变化事件。)
+   * @param {OnFoldStateChangeCallback} listener 折叠状态变化事件的监听函数。
+   * @return {number} 用于注销的监听编号，Runtime 尚未就绪时返回 0。
+   * @uniPlatform {
+   *   "app": {
+   *     "ios": { "uniVer": "x", "unixVer": "x", "unixVaporVer": "5.35" }
+   *   }
+   * }
+   */
+  onFoldStateChange(listener: OnFoldStateChangeCallback): number
+
+  /**
+   * Removes fold state listeners. (注销手机折叠状态变化监听。)
+   * @param {number | null} id 指定要注销的监听编号。省略或为 null 时注销全部监听。
+   * @uniPlatform {
+   *   "app": {
+   *     "ios": { "uniVer": "x", "unixVer": "x", "unixVaporVer": "5.35" }
+   *   }
+   * }
+   */
+  offFoldStateChange(id?: number | null): void
+}

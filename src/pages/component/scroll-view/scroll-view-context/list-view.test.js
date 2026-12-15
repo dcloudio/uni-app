@@ -1,27 +1,28 @@
 const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase()
 const isAndroid = platformInfo.startsWith('android')
 const isIos = platformInfo.startsWith('ios')
-const isHarmony = platformInfo.startsWith('harmony')
-const isApp = isAndroid || isIos || isHarmony
-const isMPWeiXin = platformInfo.startsWith('mp-weixin')
+const isMP = platformInfo.startsWith('mp')
 const isAppWebView = process.env.UNI_AUTOMATOR_APP_WEBVIEW == 'true'
+const isWeb = platformInfo.startsWith('web')
 
 const properties = [
   ['showScrollbar', 'changeShowScrollbar', true],
   ['scrollEnabled', 'changeScrollEnabled', true],
   ['pagingEnabled', 'changePagingEnabled', false]
 ]
-if (isIos || isMPWeiXin) properties.unshift(['bounces', 'changeBounces', true])
+if (isIos || isMP) properties.unshift(['bounces', 'changeBounces', true])
 const methodIds = [
   ['scroll-to', ['scroll-to']],
-  ['scroll-into-view', ['scroll-into-view']],
-  ['refresh-scroll', ['trigger-refresh', 'close-refresh']],
+  ['scroll-into-view', ['scroll-into-view']]
 ]
+if (!isWeb) {
+  methodIds.push(['refresh-scroll', ['trigger-refresh', 'close-refresh']])
+}
 
 jest.setTimeout(30000)
 
 describe(`ScrollViewContext/list-view`, () => {
-  if (!isApp || isAppWebView) {
+  if (isMP || isAppWebView) {
     it('skip', () => {
       expect(1).toBe(1)
     })
@@ -95,7 +96,7 @@ describe(`ScrollViewContext/list-view`, () => {
     return pixels > Math.max(6, ratio * ratio * 3)
   }
 
-  it('属性开关测试顶部容器，刷新和二级面板分别共用容器', async () => {
+  it('属性开关测试顶部容器', async () => {
     expect((await page.$$('switch')).length).toBe(properties.length)
     expect(await page.$('#property-scroll')).not.toBeNull()
     for (const [id, buttons] of methodIds) {
@@ -134,20 +135,21 @@ describe(`ScrollViewContext/list-view`, () => {
     expect(await scrollTop('scroll-to')).toBe(0)
     expect(await scrollTop('property-scroll')).toBe(0)
   })
+  if (!isWeb) {
+    it('triggerRefresh 显示自己的刷新区域', async () => {
+      await showContainer('refresh-scroll')
+      expect(await refreshing()).toBe(false)
+      await (await page.$('#call-trigger-refresh')).tap()
+      await waitFor(refreshing, (active) => active)
+      expect(await scrollTop('property-scroll')).toBe(0)
+    })
 
-  it('triggerRefresh 显示自己的刷新区域', async () => {
-    await showContainer('refresh-scroll')
-    expect(await refreshing()).toBe(false)
-    await (await page.$('#call-trigger-refresh')).tap()
-    await waitFor(refreshing, (active) => active)
-    expect(await scrollTop('property-scroll')).toBe(0)
-  })
-
-  it('closeRefresh 关闭本区域预先启动的刷新', async () => {
-    await showContainer('refresh-scroll')
-    await (await page.$('#call-trigger-refresh')).tap()
-    await waitFor(refreshing, (active) => active)
-    await (await page.$('#call-close-refresh')).tap()
-    await waitFor(refreshing, (active) => !active)
-  })
+    it('closeRefresh 关闭本区域预先启动的刷新', async () => {
+      await showContainer('refresh-scroll')
+      await (await page.$('#call-trigger-refresh')).tap()
+      await waitFor(refreshing, (active) => active)
+      await (await page.$('#call-close-refresh')).tap()
+      await waitFor(refreshing, (active) => !active)
+    })
+  }
 })

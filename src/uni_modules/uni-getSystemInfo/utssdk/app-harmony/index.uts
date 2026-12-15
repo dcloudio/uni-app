@@ -55,6 +55,8 @@ export const getWindowInfo: GetWindowInfo = defineSyncApi<GetWindowInfoResult>(
         result.iosOcclusion = null
         result.division = []
         result.screenCornerMetrics = null
+        result.navigationBarHeight = 44
+        result.foldState = 'unknown'
         // #endif
         return result
     }

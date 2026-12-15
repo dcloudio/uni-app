@@ -1,5 +1,5 @@
 import { UIImage } from 'UIKit';
-import { URL , Data , FileManager, Date } from 'Foundation';
+import { URL , Data , FileManager, UUID } from 'Foundation';
 import { UInt8 , Range } from 'Swift';
 import { UTSiOS } from "DCloudUTSFoundation";
 
@@ -120,8 +120,7 @@ export function saveImage(imageData: Data,type: string) : string{
 		suffix = "." + type.lowercased();
 	}
 	
-	const currentTime = Int(Date().timeIntervalSince1970)
-	const fileName = currentTime.toString() + suffix;
+	const fileName = new UUID().uuidString + suffix;
 	const path = createFilePath(fileName);
 	if (path.length == 0){
 		return "";

@@ -16,7 +16,7 @@ export interface IPromptError extends IUniError {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11"},
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -71,7 +71,6 @@ export type Icon =
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
           "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
         },
         "harmony": {
           "uniVer": "x",
@@ -128,7 +127,6 @@ export type Icon =
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
           "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
         },
         "harmony": {
           "uniVer": "x",
@@ -313,7 +311,6 @@ export type Icon =
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
           "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
         },
         "harmony": {
           "uniVer": "x",
@@ -370,7 +367,6 @@ export type Icon =
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
           "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
         },
         "harmony": {
           "uniVer": "x",
@@ -432,7 +428,6 @@ export type ShowToastPosition =
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
           "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -497,7 +492,6 @@ export type ShowToastPosition =
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
           "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -562,7 +556,6 @@ export type ShowToastPosition =
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
           "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -632,7 +625,6 @@ export type ShowToastOptions = {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
           "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -690,7 +682,6 @@ export type ShowToastOptions = {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
           "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
         },
         "harmony": {
           "uniVer": "x",
@@ -747,7 +738,6 @@ export type ShowToastOptions = {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
           "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
         },
         "harmony": {
           "uniVer": "x",
@@ -805,7 +795,6 @@ export type ShowToastOptions = {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
           "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
         },
         "harmony": {
           "uniVer": "x",
@@ -863,7 +852,6 @@ export type ShowToastOptions = {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
           "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -920,7 +908,6 @@ export type ShowToastOptions = {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
           "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -985,7 +972,6 @@ export type ShowToastOptions = {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
           "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -1042,7 +1028,6 @@ export type ShowToastOptions = {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
           "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -1099,7 +1084,6 @@ export type ShowToastOptions = {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
           "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -1162,7 +1146,6 @@ export type ShowToastOptions = {
         "uniVer": "√",
         "uniUtsPlugin": "4.11",
         "unixVer": "4.11",
-        "unixUtsPlugin": "4.11"
       },
       "harmony": {
         "uniVer": "4.23",
@@ -1223,7 +1206,6 @@ export type ShowToast = (options: ShowToastOptions) => void
         "uniVer": "√",
         "uniUtsPlugin": "4.11",
         "unixVer": "4.11",
-        "unixUtsPlugin": "4.11"
       },
       "harmony": {
         "uniVer": "4.83",
@@ -1570,7 +1552,7 @@ export type ShowLoadingOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -1586,7 +1568,7 @@ export type ShowLoadingOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -1602,7 +1584,7 @@ export type ShowLoadingOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -1618,7 +1600,7 @@ export type ShowLoadingOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -1634,7 +1616,7 @@ export type ShowLoadingOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -1665,7 +1647,6 @@ export type ShowLoadingOptions = {
         "uniVer": "√",
         "uniUtsPlugin": "4.11",
         "unixVer": "4.11",
-        "unixUtsPlugin": "4.11"
       },
       "harmony": {
         "uniVer": "4.23",
@@ -1725,7 +1706,6 @@ export type ShowLoading = (options: ShowLoadingOptions) => void
         "uniVer": "√",
         "uniUtsPlugin": "4.11",
         "unixVer": "4.11",
-        "unixUtsPlugin": "4.11"
       },
       "harmony": {
         "uniVer": "4.23",
@@ -1778,7 +1758,7 @@ export type ShowModalSuccess = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -1794,7 +1774,7 @@ export type ShowModalSuccess = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -1810,7 +1790,7 @@ export type ShowModalSuccess = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -1849,7 +1829,7 @@ export type ShowModalOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -1865,7 +1845,7 @@ export type ShowModalOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -1882,7 +1862,7 @@ export type ShowModalOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -1898,7 +1878,7 @@ export type ShowModalOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -1914,7 +1894,7 @@ export type ShowModalOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -1930,7 +1910,7 @@ export type ShowModalOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -1946,7 +1926,7 @@ export type ShowModalOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -1963,7 +1943,7 @@ export type ShowModalOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -1979,7 +1959,7 @@ export type ShowModalOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -1995,7 +1975,7 @@ export type ShowModalOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -2011,7 +1991,7 @@ export type ShowModalOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -2027,7 +2007,7 @@ export type ShowModalOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -2059,7 +2039,6 @@ export type ShowModalOptions = {
         "uniVer": "√",
         "uniUtsPlugin": "x",
         "unixVer": "4.11",
-        "unixUtsPlugin": "4.11"
       },
       "harmony": {
         "uniVer": "4.23",
@@ -2114,7 +2093,7 @@ export type ShowActionSheetSuccess = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -2173,7 +2152,7 @@ export type ShowActionSheetOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -2189,7 +2168,7 @@ export type ShowActionSheetOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -2205,7 +2184,7 @@ export type ShowActionSheetOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -2221,7 +2200,7 @@ export type ShowActionSheetOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -2237,7 +2216,7 @@ export type ShowActionSheetOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -2253,7 +2232,7 @@ export type ShowActionSheetOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -2269,7 +2248,7 @@ export type ShowActionSheetOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -2285,7 +2264,7 @@ export type ShowActionSheetOptions = {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -2317,7 +2296,6 @@ export type ShowActionSheetOptions = {
         "uniVer": "√",
         "uniUtsPlugin": "x",
         "unixVer": "4.11",
-        "unixUtsPlugin": "4.11"
       },
       "harmony": {
         "uniVer": "4.23",
@@ -2389,7 +2367,6 @@ export interface Uni {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
           "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -2452,7 +2429,6 @@ export interface Uni {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
           "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -2520,7 +2496,6 @@ export interface Uni {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
           "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -2589,7 +2564,6 @@ export interface Uni {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
           "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -2662,7 +2636,6 @@ export interface Uni {
           "uniVer": "√",
           "uniUtsPlugin": "x",
           "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -2734,7 +2707,6 @@ export interface Uni {
           "uniVer": "√",
           "uniUtsPlugin": "x",
           "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",

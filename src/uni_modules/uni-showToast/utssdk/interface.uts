@@ -16,7 +16,7 @@ export interface IPromptError extends IUniError {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -37,7 +37,7 @@ export interface ShowToastSuccess {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
-   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -92,8 +92,7 @@ export type Icon =
         "ios": {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
-          "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
+          "unixVer": "4.11"
         },
         "harmony": {
           "uniVer": "x",
@@ -149,8 +148,7 @@ export type Icon =
         "ios": {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
-          "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
+          "unixVer": "4.11"
         },
         "harmony": {
           "uniVer": "x",
@@ -206,8 +204,7 @@ export type Icon =
         "ios": {
           "uniVer": "√",
           "uniUtsPlugin": "x",
-          "unixVer": "x",
-          "unixUtsPlugin": "x"
+          "unixVer": "x"
         },
         "harmony": {
           "uniVer": "x",
@@ -270,8 +267,7 @@ export type Icon =
         "ios": {
           "uniVer": "x",
           "uniUtsPlugin": "x",
-          "unixVer": "x",
-          "unixUtsPlugin": "x"
+          "unixVer": "x"
         },
         "harmony": {
           "uniVer": "x",
@@ -334,8 +330,7 @@ export type Icon =
         "ios": {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
-          "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
+          "unixVer": "4.11"
         },
         "harmony": {
           "uniVer": "x",
@@ -391,8 +386,7 @@ export type Icon =
         "ios": {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
-          "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
+          "unixVer": "4.11"
         },
         "harmony": {
           "uniVer": "x",
@@ -453,8 +447,7 @@ export type ShowToastPosition =
         "ios": {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
-          "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
+          "unixVer": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -518,8 +511,7 @@ export type ShowToastPosition =
         "ios": {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
-          "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
+          "unixVer": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -583,8 +575,7 @@ export type ShowToastPosition =
         "ios": {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
-          "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
+          "unixVer": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -653,8 +644,7 @@ export type ShowToastOptions = {
         "ios": {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
-          "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
+          "unixVer": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -711,8 +701,7 @@ export type ShowToastOptions = {
         "ios": {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
-          "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
+          "unixVer": "4.11"
         },
         "harmony": {
           "uniVer": "x",
@@ -768,8 +757,7 @@ export type ShowToastOptions = {
         "ios": {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
-          "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
+          "unixVer": "4.11"
         },
         "harmony": {
           "uniVer": "x",
@@ -826,8 +814,7 @@ export type ShowToastOptions = {
         "ios": {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
-          "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
+          "unixVer": "4.11"
         },
         "harmony": {
           "uniVer": "x",
@@ -884,8 +871,7 @@ export type ShowToastOptions = {
         "ios": {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
-          "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
+          "unixVer": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -941,8 +927,7 @@ export type ShowToastOptions = {
         "ios": {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
-          "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
+          "unixVer": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -1006,8 +991,7 @@ export type ShowToastOptions = {
         "ios": {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
-          "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
+          "unixVer": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -1063,8 +1047,7 @@ export type ShowToastOptions = {
         "ios": {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
-          "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
+          "unixVer": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -1120,8 +1103,7 @@ export type ShowToastOptions = {
         "ios": {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
-          "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
+          "unixVer": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -1183,8 +1165,7 @@ export type ShowToastOptions = {
       "ios": {
         "uniVer": "√",
         "uniUtsPlugin": "4.11",
-        "unixVer": "4.11",
-        "unixUtsPlugin": "4.11"
+        "unixVer": "4.11"
       },
       "harmony": {
         "uniVer": "4.23",
@@ -1242,8 +1223,7 @@ export type ShowToast = (options: ShowToastOptions) => void
       "ios": {
         "uniVer": "√",
         "uniUtsPlugin": "4.11",
-        "unixVer": "4.11",
-        "unixUtsPlugin": "4.11"
+        "unixVer": "4.11"
       },
       "harmony": {
         "uniVer": "4.83",
@@ -1581,8 +1561,7 @@ export interface Uni {
         "ios": {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
-          "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
+          "unixVer": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",
@@ -1644,8 +1623,7 @@ export interface Uni {
         "ios": {
           "uniVer": "√",
           "uniUtsPlugin": "4.11",
-          "unixVer": "4.11",
-          "unixUtsPlugin": "4.11"
+          "unixVer": "4.11"
         },
         "harmony": {
           "uniVer": "4.23",

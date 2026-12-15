@@ -1,8 +1,5 @@
 <template>
     <uni-nav-bar :navigationBarTextStyle="navigationBarTextColor">
-      <template #left>
-        <uni-backarrow-circle auto-back class="back-arrow"></uni-backarrow-circle>
-      </template>
       <template #mid>
         <text class="nav-title">{{ title }}</text>
       </template>
@@ -187,11 +184,6 @@
   align-items: center;
 }
 
-
-  /* 导航栏已处理顶部安全区，按钮无需重复偏移。 */
-  .back-arrow {
-    margin-top: 0;
-  }
 
   .content {
     display: flex;

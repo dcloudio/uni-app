@@ -17,7 +17,6 @@ export interface ShowLoadingSuccess {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -73,7 +72,7 @@ export interface ShowLoadingFail extends IUniError {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "x", "uniUtsPlugin": "x", "unixVer": "4.61", "unixVaporVer": "5.21" },
-   *     "ios": { "uniVer": "x", "uniUtsPlugin": "x", "unixVer": "4.61", "unixUtsPlugin": "4.61", "unixVaporVer": "5.11" },
+   *     "ios": { "uniVer": "x", "uniUtsPlugin": "x", "unixVer": "4.61", "unixVaporVer": "5.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -136,7 +135,6 @@ export type ShowLoadingOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -318,7 +316,6 @@ export type ShowLoadingOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -377,7 +374,6 @@ export type ShowLoadingOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -436,7 +432,6 @@ export type ShowLoadingOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -503,7 +498,6 @@ export interface HideLoadingSuccess {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -561,7 +555,7 @@ export interface HideLoadingFail extends IUniError {
    * @uniPlatform {
    *   "app": {
    *     "android": { "uniVer": "x", "uniUtsPlugin": "x", "unixVer": "4.61", "unixVaporVer": "5.21" },
-   *     "ios": { "uniVer": "x", "uniUtsPlugin": "x", "unixVer": "4.61", "unixUtsPlugin": "4.61", "unixVaporVer": "5.11" },
+   *     "ios": { "uniVer": "x", "uniUtsPlugin": "x", "unixVer": "4.61", "unixVaporVer": "5.11" },
    *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
    *   },
    *   "mp": {
@@ -623,7 +617,6 @@ export type HideLoadingOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -690,7 +683,6 @@ export type HideLoadingOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -749,7 +741,6 @@ export type HideLoadingOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -808,7 +799,6 @@ export type HideLoadingOptions = {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -884,7 +874,6 @@ export interface Uni {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {
@@ -955,7 +944,6 @@ export interface Uni {
 	        "uniVer": "x",
 	        "uniUtsPlugin": "x",
 	        "unixVer": "4.61",
-	        "unixUtsPlugin": "4.61",
 	        "unixVaporVer": "5.11"
 	      },
 	      "harmony": {

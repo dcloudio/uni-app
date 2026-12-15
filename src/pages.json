@@ -2434,7 +2434,7 @@
 					}
 				},
 				// #endif
-				// #ifdef APP-IOS || APP-ANDROID
+				// #ifdef APP-IOS || APP-ANDROID || APP-HARMONY
 				{
 					"path": "bluetooth-general/bluetooth-general",
 					"group": "1,6,27,0",

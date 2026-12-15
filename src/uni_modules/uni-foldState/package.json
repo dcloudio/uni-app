@@ -1,13 +1,13 @@
 {
-  "id": "uni-hinge",
-  "displayName": "uni-hinge",
+  "id": "uni-foldState",
+  "displayName": "uni-foldState",
   "version": "1.0.0",
-  "description": "Hinge state APIs for uni-app x Vapor (蒸汽模式铰链状态 API)",
+  "description": "Fold state APIs for uni-app x Vapor (蒸汽模式折叠状态 API)",
   "keywords": [
-    "uni-hinge",
+    "uni-foldState",
     "getHingeStatus",
-    "onHingeChange",
-    "offHingeChange"
+    "onFoldStateChange",
+    "offFoldStateChange"
   ],
   "repository": "",
   "engines": {
@@ -108,8 +108,8 @@
             "arkts": false
           }
         },
-        "onHingeChange": {
-          "name": "onHingeChange",
+        "onFoldStateChange": {
+          "name": "onFoldStateChange",
           "app": {
             "js": false,
             "x-js": false,
@@ -118,8 +118,8 @@
             "arkts": false
           }
         },
-        "offHingeChange": {
-          "name": "offHingeChange",
+        "offFoldStateChange": {
+          "name": "offFoldStateChange",
           "app": {
             "js": false,
             "x-js": false,

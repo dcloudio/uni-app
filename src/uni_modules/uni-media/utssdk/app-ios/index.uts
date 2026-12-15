@@ -234,16 +234,10 @@ export const saveVideoToPhotosAlbum : SaveVideoToPhotosAlbum = function (options
 export const getImageInfo : GetImageInfo = function (options : GetImageInfoOptions) {
 	if (options.src.length > 0) {
 		if (isNetUrl(options.src)) {
-			UTSiOS.loadImage(options.src, (image, data) => {
-				if (image != null) {
-					let imageData : Data | null = null;
-					if (data != null) {
-						imageData = data;
-					} else {
-						imageData = image!.jpegData(compressionQuality = 1.0);
-					}
-					const type = getImageFormat(imageData!);
-					const path = saveImage(imageData!, type);
+			UTSiOS.loadImage(options.src, true, (image, data) => {
+				if (image != null && data != null) {
+					const type = getImageFormat(data!);
+					const path = saveImage(data!, type);
 					if (path.count > 0) {
 						DispatchQueue.main.async(execute = () : void => {
 							let successCallback : GetImageInfoSuccess = {

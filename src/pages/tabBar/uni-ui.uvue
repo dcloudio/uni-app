@@ -80,6 +80,20 @@
       pages: [] as Page[]
     },
     {
+      id: 'calendar-view',
+      name: 'uni-calendar-view 日期视图',
+      open: false,
+      url: '/pages/uni-ui/calendar-view/calendar-view',
+      pages: [] as Page[]
+    },
+    {
+      id: 'calendar-picker',
+      name: 'uni-calendar-picker 日期选择器',
+      open: false,
+      url: '/pages/uni-ui/calendar-picker/calendar-picker',
+      pages: [] as Page[]
+    },
+    {
       id: 'collapse',
       name: 'uni-collapse 折叠面板',
       open: false,

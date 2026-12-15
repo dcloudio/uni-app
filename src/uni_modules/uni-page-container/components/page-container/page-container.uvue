@@ -717,7 +717,7 @@
     }
 
     .uni-page-container-overlay {
-        background-color: rgba(0, 0, 0, 0.7);
+        background-color: var(--uni-sheet-overlay);
         position: fixed;
         transition-property: opacity;
         transition-timing-function: ease;

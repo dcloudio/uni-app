@@ -162,9 +162,11 @@
   </page-container>
 
   <!-- #ifndef MP -->
+  <!-- 每层的遮罩和内容各占一个 z-index，让新遮罩覆盖上一层内容。 -->
   <!-- 多层堆叠弹层 - 第1层 -->
-  <page-container v-if="showStackedPop1" :show="showStackedPop1" position="center" @afterleave="closeStackedLayer1">
-    <view class="stacked-container stacked-container-level-1" style="width: 360px;">
+  <page-container v-if="showStackedPop1" :show="showStackedPop1" position="center" :z-index="100"
+    :custom-style="stackedContainerStyle" :overlay-style="stackedOverlayStyle" @afterleave="closeStackedLayer1">
+    <view class="stacked-container" style="width: 360px;">
       <text class="container-title">第1层弹层</text>
       <text class="container-content">这是第1层弹层,点击下方按钮可以打开第2层</text>
       <view style="flex-direction: row; justify-content: space-around;">
@@ -175,8 +177,9 @@
   </page-container>
 
   <!-- 多层堆叠弹层 - 第2层 -->
-  <page-container v-if="showStackedPop2" :show="showStackedPop2" position="center" @afterleave="closeStackedLayer2">
-    <view class="stacked-container stacked-container-level-2" style="width: 340px;">
+  <page-container v-if="showStackedPop2" :show="showStackedPop2" position="center" :z-index="102"
+    :custom-style="stackedContainerStyle" :overlay-style="stackedOverlayStyle" @afterleave="closeStackedLayer2">
+    <view class="stacked-container" style="width: 340px;">
       <text class="container-title">第2层弹层</text>
       <text class="container-content">这是第2层弹层,点击下方按钮可以打开第3层</text>
       <view style="flex-direction: row; justify-content: space-around;">
@@ -187,15 +190,16 @@
   </page-container>
 
   <!-- 多层堆叠弹层 - 第3层 -->
-  <page-container v-if="showStackedPop3" :show="showStackedPop3" position="center" @afterleave="closeStackedLayer3">
-    <view class="stacked-container stacked-container-level-3" style="width: 300px;">
+  <page-container v-if="showStackedPop3" :show="showStackedPop3" position="center" :z-index="104"
+    :custom-style="stackedContainerStyle" :overlay-style="stackedOverlayStyle" @afterleave="closeStackedLayer3">
+    <view class="stacked-container" style="width: 300px;">
       <text class="container-title">第3层弹层</text>
       <text class="container-content">这是第3层弹层,最顶层的弹层</text>
       <button @click="closeStackedLayer3" size="default">关闭本层</button>
     </view>
   </page-container>
 
-  <page-container id="z-index-layer-a" :show="exampleData.zIndexAShow" position="bottom" :overlay="false" :z-index="200"
+  <page-container :show="exampleData.zIndexAShow" position="bottom" :overlay="false" :z-index="200"
     custom-style="width: 85%; left: 0; right: auto;" @afterenter="openZIndexLayerB" @afterleave="closeZIndexExample">
     <view class="uni-container z-index-card-a" @click="exampleData.zIndexHit = 'A（蓝色）'">
       <text class="uni-h3 z-index-card-text">A（蓝色）z-index=200</text>
@@ -205,7 +209,7 @@
       <button class="mt-5" size="mini" @click.stop="closeZIndexExample">关闭两层</button>
     </view>
   </page-container>
-  <page-container id="z-index-layer-b" :show="exampleData.zIndexBShow" position="bottom" :overlay="false" :z-index="exampleData.zIndexBValue"
+  <page-container :show="exampleData.zIndexBShow" position="bottom" :overlay="false" :z-index="exampleData.zIndexBValue"
     custom-style="width: 85%; left: auto; right: 0;" @afterenter="exampleData.zIndexBReady = true" @afterleave="closeZIndexExample">
     <view class="uni-container z-index-card-b" @click="exampleData.zIndexHit = 'B（橙色）'">
       <text class="uni-h3 z-index-card-text">B（橙色）z-index={{ exampleData.zIndexBValue }}</text>
@@ -240,11 +244,11 @@
       </view>
     </view>
   </page-container>
-  <page-container id="duration-test-container"
+  <page-container
     <!-- #ifdef MP -->
     v-if="durationContainerMounted"
     <!-- #endif -->
-    :show="exampleData.durationContainerShow" position="bottom"
+    :show="exampleData.durationContainerShow" position="bottom" :custom-style="sheetStyle"
     :duration="exampleData.containerDuration" @afterleave="onDurationContainerAfterLeave">
     <view class="container">
       <text class="container-title">动画时长测试</text>
@@ -253,11 +257,11 @@
     </view>
   </page-container>
 
-  <page-container id="event-test-container"
+  <page-container
     <!-- #ifdef MP -->
     v-if="eventContainerMounted"
     <!-- #endif -->
-    :show="exampleData.eventContainerShow" position="bottom" :duration="500"
+    :show="exampleData.eventContainerShow" position="bottom" :custom-style="sheetStyle" :duration="500"
     @clickoverlay="recordContainerEvent('clickoverlay')"
     @beforeenter="recordContainerEvent('beforeenter')"
     @enter="recordContainerEvent('enter')"
@@ -280,12 +284,15 @@
   const containerOverlay = ref<boolean>(true)
   const containerTitle = ref<string>('Page-Container')
   const containerOverlayStyle = ref<string>('')
-  const containerCustomStyle = ref<string>('')
+  const sheetStyle = 'background-color: var(--uni-sheet-bg);'
+  const containerCustomStyle = ref<string>(sheetStyle)
   const containerContent = ref<string>('这是一个 page-container 容器')
   const containerCloseOnSlideDown = ref<boolean>(false)
   const enableScrollThrough = ref<boolean>(false)
 
   // 多层堆叠弹层状态
+  const stackedContainerStyle = 'background-color: transparent; align-items: center; justify-content: center;'
+  const stackedOverlayStyle = 'background-color: var(--uni-modal-overlay);'
   const showStackedPop1 = ref<boolean>(false)
   const showStackedPop2 = ref<boolean>(false)
   const showStackedPop3 = ref<boolean>(false)
@@ -312,13 +319,16 @@
     // #ifdef MP-ALIPAY
     containerOverlayStyle.value = 'z-index: 0;'
     // #endif
-    containerCustomStyle.value = ''
+    containerCustomStyle.value = sheetStyle
     enableScrollThrough.value = false
   }
 
   function showContainer(position : string, text : string) {
     resetConfig()
     containerPosition.value = position
+    if (position == 'center' || position == 'left' || position == 'right') {
+      containerCustomStyle.value = 'background-color: var(--uni-page-bg);'
+    }
     containerShow.value = true
     containerTitle.value = `Position: ${position}`
     containerContent.value = `容器从 ${text} 弹出`
@@ -377,7 +387,7 @@
     resetConfig()
     containerOverlay.value = true
     containerPosition.value = 'bottom'
-    containerOverlayStyle.value = 'background-color: rgba(0, 0, 0, 0.3); pointer-events: none;'
+    containerOverlayStyle.value = 'pointer-events: none;'
     // #ifdef MP-ALIPAY
     containerOverlayStyle.value += ' z-index: 0;'
     // #endif
@@ -401,15 +411,15 @@
     containerPosition.value = position
 
     if (position == 'left') {
-      containerCustomStyle.value = 'width: 300px; height: 100%; right: auto;'
+      containerCustomStyle.value += ' width: 300px; height: 100%; right: auto;'
       containerTitle.value = '左滑关闭'
       containerContent.value = '左侧弹出: 从内容区域向左滑动可关闭容器'
     } else if (position == 'right') {
-      containerCustomStyle.value = 'width: 300px; height: 100%; left: auto; right: 0;'
+      containerCustomStyle.value += ' width: 300px; height: 100%; left: auto; right: 0;'
       containerTitle.value = '右滑关闭'
       containerContent.value = '右侧弹出: 从内容区域向右滑动可关闭容器'
     } else if (position == 'top') {
-      containerCustomStyle.value = 'height: 300px;'
+      containerCustomStyle.value += ' height: 300px;'
       containerTitle.value = '上滑关闭'
       containerContent.value = '顶部弹出: 从内容区域向上滑动可关闭容器'
     }
@@ -642,9 +652,12 @@
 </script>
 
 <style scoped>
+  page {
+    background-color: var(--uni-page-bg);
+  }
+
   .container {
     padding: 20px;
-    background-color: var(--list-background-color, #ffffff);
     min-height: 300px;
     min-width: 300px;
   }
@@ -652,13 +665,13 @@
   .container-title {
     font-size: 18px;
     font-weight: bold;
-    color: var(--text-color, #333);
+    color: var(--uni-text);
     margin-bottom: 10px;
   }
 
   .container-content {
     font-size: 14px;
-    color: var(--active-color, #666);
+    color: var(--uni-secondary-text);
     margin-bottom: 15px;
   }
 
@@ -666,9 +679,13 @@
     margin-top: 5px;
   }
 
+  .uni-info,
+  .slider-down-info {
+    color: var(--uni-tertiary-text);
+  }
+
   .slider-down-info {
     font-size: 12px;
-    color: var(--active-color, #999);
     margin-top: 5px;
     margin-bottom: 20px;
   }
@@ -677,24 +694,13 @@
     padding: 10px;
     border-radius: 8px;
     min-height: 150px;
-  }
-
-  .stacked-container-level-1 {
-    background-color: #ffffff;
-  }
-
-  .stacked-container-level-2 {
-    background-color: #f0f0f0;
-  }
-
-  .stacked-container-level-3 {
-    background-color: #e0e0e0;
+    background-color: var(--uni-modal-bg);
   }
 
   .align-container {
-    background-color: var(--list-background-color, #ffffff);
+    background-color: var(--uni-dropdown-bg);
     width: 200px;
-    border-radius: 8px;
+    border-radius: var(--uni-dropdown-border-radius);
     margin-top: -1px;
   }
 
@@ -702,7 +708,7 @@
     padding: 12px;
     border-bottom-width: 1px;
     border-bottom-style: solid;
-    border-bottom-color: var(--border-color, #eeeeee);
+    border-bottom-color: var(--uni-separator);
   }
 
   .align-menu-item-last {
@@ -711,11 +717,11 @@
 
   .align-menu-text {
     font-size: 14px;
-    color: var(--text-color, #333333);
+    color: var(--uni-text);
   }
 
   .align-menu-item-hover {
-    background-color: var(--active-background-color, #f5f5f5);
+    background-color: var(--uni-hover-bg);
   }
 
   .align-shell {
@@ -732,31 +738,11 @@
     height: 0;
     border-left: 8px solid transparent;
     border-right: 8px solid transparent;
-    border-bottom: 8px solid #ffffff;
+    border-bottom-width: 8px;
+    border-bottom-style: solid;
+    border-bottom-color: var(--uni-dropdown-bg);
   }
 
-  @media (prefers-color-scheme: dark) {
-    .container-content,
-    .slider-down-info {
-      color: #d0d0d0;
-    }
-
-    .stacked-container-level-1 {
-      background-color: #2d2d2d;
-    }
-
-    .stacked-container-level-2 {
-      background-color: #353535;
-    }
-
-    .stacked-container-level-3 {
-      background-color: #3b3b3b;
-    }
-
-    .align-arrow {
-      border-bottom-color: #2d2d2d;
-    }
-  }
   .z-index-card-a {
     height: 320px;
     background-color: #cce5ff;

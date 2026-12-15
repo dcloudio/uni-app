@@ -162,6 +162,19 @@ function getScreenCornerMetrics(window: Map<string, any>): UTSJSONObject | null 
 	return new UTSJSONObject(metrics as Map<string, any>)
 }
 
+function getFoldState(): string {
+	switch (UTSiOS.getHingeStatus() ?? "unknown") {
+		case "closed":
+			return "folded"
+		case "fully-open":
+			return "unfolded"
+		case "partially-open":
+			return "partiallyFolded"
+		default:
+			return "unknown"
+	}
+}
+
 function getWindowInfoResult(): GetWindowInfoResult {
 	// 尺寸、安全区和折叠区域必须来自同一个 Runtime 窗口快照。
 	const window = UTSiOS.getWindowInfo()
@@ -196,7 +209,9 @@ function getWindowInfoResult(): GetWindowInfoResult {
 		cutoutArea: getCutoutArea(window),
 		iosOcclusion: getIOSOcclusion(window),
 		division: getDivision(window),
-		screenCornerMetrics: getScreenCornerMetrics(window)
+		screenCornerMetrics: getScreenCornerMetrics(window),
+		navigationBarHeight: getWindowInfoNumber(window, "navigationBarHeight", 44),
+		foldState: "unknown"
 	}
 	return result
 }
@@ -270,7 +285,9 @@ function getWindowInfoResult() : GetWindowInfoResult {
 		cutoutArea: null,
 		iosOcclusion: null,
 		division: [],
-		screenCornerMetrics: null
+		screenCornerMetrics: null,
+		navigationBarHeight: 44,
+		foldState: "unknown"
 		// #endif
 	};
 	
@@ -279,6 +296,9 @@ function getWindowInfoResult() : GetWindowInfoResult {
 // #endif
 
 export const getWindowInfo: GetWindowInfo = function(): GetWindowInfoResult {
-	
-	return getWindowInfoResult();
+	const result = getWindowInfoResult()
+	// #ifdef VUE3-VAPOR
+	result.foldState = getFoldState()
+	// #endif
+	return result
 }

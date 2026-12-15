@@ -48,19 +48,22 @@ class UniCanvasContext implements CanvasContext {
   }
 }
 
-function queryCanvasElement(id : string, component : ComponentPublicInstance | null,
-  page : UniPage | null, dialogPage : UniPage | null) : UniCanvasElement | null {
-  let element : UniElement | null = null
-  if (component != null && component !== (page as UniPageImpl | null)?.vm) {
-    const root: ESObject = component.$el as ESObject;
-    element = root?.id === id ? root : (root?.querySelector?.('#' + id) ?? null)
-  } else {
-    element = page?.getElementById(id) ?? null
-    if (!(element instanceof UniCanvasElement)) {
-      element = dialogPage?.getElementById(id) ?? null
-    }
-  }
+function toCanvasElement(element : UniElement | null) : UniCanvasElement | null {
   return element instanceof UniCanvasElement ? element : null
+}
+
+function queryCanvasElement(root : ESObject, id : string) : UniCanvasElement | null {
+  if (root == null) {
+    return null
+  }
+  if (root.id === id) {
+    return toCanvasElement(root)
+  }
+  return toCanvasElement(root.querySelector?.('#' + id) ?? null)
+}
+
+function queryCanvasElementInPage(page : UniPage | null, id : string) : UniCanvasElement | null {
+  return toCanvasElement(page?.getElementById(id) ?? null)
 }
 
 export const createCanvasContextAsync : CreateCanvasContextAsync =
@@ -90,24 +93,35 @@ export const createCanvasContextAsync : CreateCanvasContextAsync =
       element.onViewReady((ready : boolean): void => finish(element, ready))
     }
 
+    let element : UniCanvasElement | null = null
     let page = ((component as ESObject)?.$page as UniPage | null) ?? null
-    let dialogPage : UniPage | null = null
-    if (component == null) {
+    if (component == null || page == null) {
       const pages = getCurrentPages()
-      page = pages[pages.length - 1] ?? null
-      const dialogPages = page?.getDialogPages() ?? []
-      dialogPage = dialogPages[dialogPages.length - 1] ?? null
+      if (pages.length > 0) {
+        page = pages[pages.length - 1]
+        element = queryCanvasElementInPage(page, id)
+        if (element == null) {
+          const dialogPages = page.getDialogPages()
+          if (dialogPages.length > 0) {
+            page = dialogPages[dialogPages.length - 1]
+            element = queryCanvasElementInPage(page, id)
+          }
+        }
+      }
+    } else {
+      element = queryCanvasElement(component.$el as ESObject, id)
     }
-
-    const lookup = () => queryCanvasElement(id, component, page, dialogPage)
-    const element = lookup()
+    // 多根组件的 $el 可能无法覆盖所有根节点，继续在页面中查找。
+    if (component != null && page != null && element == null) {
+      element = queryCanvasElementInPage(page, id)
+    }
     if (element != null) {
       resolve(element)
       return
     }
 
     // #ifdef VUE3-VAPOR
-    const renderPage = dialogPage ?? page
+    const renderPage = page
     if (renderPage != null) {
       let renderChangeId = -1
       renderChangeId = renderPage.onRenderChange(() => {
@@ -117,7 +131,7 @@ export const createCanvasContextAsync : CreateCanvasContextAsync =
         }
         renderChangeId = -1
         renderPage.offRenderChange(listenerId)
-        resolve(lookup())
+        resolve(queryCanvasElementInPage(renderPage, id))
       })
       if (renderChangeId >= 0) {
         return

@@ -363,7 +363,9 @@ export const getWindowInfo: GetWindowInfo = function(): GetWindowInfoResult {
 		cutoutArea: cutoutArea,
 		iosOcclusion: null,
 		division: [],
-		screenCornerMetrics: null
+		screenCornerMetrics: null,
+		navigationBarHeight: 44,
+		foldState: "unknown"
 		// #endif
 	} as GetWindowInfoResult;
 	return result;

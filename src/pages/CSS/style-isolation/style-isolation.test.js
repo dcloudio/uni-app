@@ -53,6 +53,10 @@ describe('style-isolation', () => {
 
   it('自定义组件hover-class透传', async () => {
     const childHoverEl = await page.$('.view-class')
+    const initialHoverStyle = await childHoverEl.style('background-color')
+    if (isHarmony) {
+      expect(initialHoverStyle).toBe(isVapor ? 'rgb(232, 245, 233)' : '#e8f5e9')
+    }
     // 设置较长的 hover-stay-time，确保在 waitFor(1000) 时 hover 状态仍然激活
     await page.setData({
       data:{
@@ -80,7 +84,7 @@ describe('style-isolation', () => {
     console.log('getHoverStyle', getHoverStyle)
     // TODO: Android/iOS/Web 平台，在 hover 激活期间 style.getPropertyValue 读取样式还是之前的样式
     if(isHarmony){
-        expect(getHoverStyle).toBe(isVapor ? 'rgb(232, 245, 233)' : '#00aaff')
+        expect(getHoverStyle).toBe(isVapor ? 'rgb(0, 170, 255)' : '#00aaff')
     }
   })
 

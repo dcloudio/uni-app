@@ -1,0 +1,37 @@
+import {
+  UniHingeStatus,
+  OnFoldStateChangeCallback,
+  OnFoldStateChangeCallbackResult,
+  GetHingeStatus,
+  OnFoldStateChange
+} from '../interface.uts'
+
+export const getHingeStatus: GetHingeStatus = function(): UniHingeStatus | null {
+  return UTSiOS.getHingeStatus() as UniHingeStatus | null
+}
+
+function toFoldState(status: string | null): string {
+  switch (status ?? 'unknown') {
+    case 'closed':
+      return 'folded'
+    case 'fully-open':
+      return 'unfolded'
+    case 'partially-open':
+      return 'partiallyFolded'
+    default:
+      return 'unknown'
+  }
+}
+
+export const onFoldStateChange: OnFoldStateChange = function(listener: OnFoldStateChangeCallback): number {
+  return UTSiOS.onHingeChange((status: string | null): void => {
+    const res: OnFoldStateChangeCallbackResult = {
+      foldState: toFoldState(status)
+    }
+    listener(res)
+  })
+}
+
+export function offFoldStateChange(id: number | null = null): void {
+  UTSiOS.offHingeChange(id)
+}

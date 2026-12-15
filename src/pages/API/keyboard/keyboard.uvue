@@ -144,7 +144,6 @@ defineExpose({
   margin-bottom: 20px;
 }
 .test-description {
-  display: block;
   margin-bottom: 20px;
   font-size: 13px;
   line-height: 20px;
