@@ -104,6 +104,60 @@
 | --uni-sheet-border-radius | length | 16px | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.41<br/>Vapor: Web: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41<br/>VDOM: Web: x; Android: x; iOS: x; HarmonyOS: x | 底部弹出面板圆角半径 |
 | --uni-tabbar-height | length | 50px | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.41<br/>Vapor: Web: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41<br/>VDOM: Web: x; Android: x; iOS: x; HarmonyOS: x | tabBar 高度 |
 
+### 定制预置变量 @customize-preset-var
+
+HBuilderX 5.41+，App 蒸汽模式、Web 蒸汽模式和小程序内置了上述颜色、长度变量，无需手动声明即可通过 `var()` 使用。
+
+可以在项目根目录的 `uni.css` 中，通过 [`:root`](./selector.md#root) 定制变量，供所有页面和组件使用。推荐将全局变量集中在该文件中维护。已有变量可以直接修改，也可以只声明要修改的变量，其余继续使用内置值。项目中没有该文件时，可以自行创建。
+
+```css
+/* uni.css */
+:root {
+  --uni-primary-color: #6750a4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --uni-primary-color: #d0bcff;
+  }
+}
+```
+
+`uni.css` 需要在 `App.uvue` 的 `<style>` 中引入；已引入的项目无需重复添加：
+
+```vue
+<!-- App.uvue -->
+<style>
+@import "./uni.css";
+</style>
+```
+
+页面或组件中通过 `var()` 引用：
+
+```css
+.title {
+  color: var(--uni-primary-color);
+}
+```
+
+无条件 `:root` 声明在浅色、深色主题下均生效；如需不同值，在其后补充对应的主题媒体查询。只在深色条件下覆盖时，浅色仍使用内置默认值。
+
+若只想调整某个页面，在该页面的样式中使用 `page`；若只想调整部分内容，在对应父节点的 class 中声明变量，后代节点即可使用局部值：
+
+```css
+/* 页面样式：仅覆盖当前页面 */
+page {
+  --uni-primary-color: #c2410c;
+}
+
+/* 此 class 所在节点及其后代使用更局部的值 */
+.special-area {
+  --uni-primary-color: #15803d;
+}
+```
+
+暗黑模式配置见[暗黑主题适配教程](../../api/theme-change.md)。
+
 ### 自定义 CSS 变量 @customvar
 > HBuilderX4.71起 App平台支持自定义变量
 
@@ -114,7 +168,7 @@ App平台相比web平台，有以下差异：
 - 定义变量时不支持值为var(--*) ex: --color: var(--color)
 - 回退值不支持var(--*) ex: --height: var(--height1 , var(--height2))
 - App平台蒸汽模式的部分组件使用了useComputedStyle，这类组件的样式支持CSS变量需HBuilderX 5.25+，包括input、textarea、loading组件的class。
-- App平台不支持:root伪类。蒸汽模式可以使用page选择器替代。vdom模式需要自行在页面根元素或合适的父级元素的class中定义css变量，以便在子元素生效。
+- HBuilderX 5.41+，App 蒸汽模式支持在 `App.uvue` 全局样式及其导入的 CSS 中使用 [`:root`](./selector.md#root) 定义全局默认变量。
 
 App平台 VDOM模式注意事项：
 - App平台 VDOM模式简写属性(如padding、margin等)不支持使用var，比如：--padding: 10px 20px; padding: var(--padding);。需展开后使用，比如展开成padding-left。

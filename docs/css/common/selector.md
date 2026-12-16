@@ -26,15 +26,67 @@ uni-app x 额外引入了 `page` 选择器，该选择器是小程序规范，un
 | 伪类选择器 | :active {} | uni-app x | 4.0 | x | x | x |  |
 | 伪元素选择器 | ::before {} | uni-app x | 4.0 | x | x | x |  |
 
+## :root @root
+
+`:root` 用于在全局样式中声明应用级 CSS 默认变量。Web 支持该用法；HBuilderX 5.41+，App 蒸汽模式和小程序也支持。
+
+### 使用位置
+
+仅允许在 `App.uvue` 的全局样式及其导入的 CSS 中使用，不允许在页面、组件样式及它们导入的 CSS 中使用。位置不合法时，编译器告警并忽略对应的 `:root` 选择器分支。
+
+```vue
+<!-- App.uvue -->
+<style>
+:root {
+  --app-color: #007aff;
+}
+</style>
+```
+
+### App 蒸汽模式限制
+
+- 仅允许声明 CSS 变量，不支持 `color`、`background-color` 等普通样式属性。
+- `:root` 必须作为独立选择器分支，可以出现在选择器列表中，例如 `:root, page`；不支持 `:root.active`、`:root .title` 等复合或关系写法。
+- 支持无条件声明，以及只包含 `prefers-color-scheme` 的媒体条件。不支持尺寸、方向等其他媒体条件，也不支持与主题条件混合或嵌套使用。相关非法用法会告警并忽略，不影响其余合法样式。
+
+```css
+/* 全局默认值 */
+:root {
+  --app-color: #007aff;
+}
+
+/* 随应用主题变化 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --app-color: #409cff;
+  }
+}
+```
+
+Web、小程序同样受上述使用位置限制，支持的样式和媒体查询以对应平台为准。跨平台代码建议遵守上述 App 蒸汽模式限制。
+
+### 与 page 的区别
+
+App 蒸汽模式中的 `:root` 默认变量由应用共享，随应用主题更新，不随页面切换或页面尺寸变化。`page` 定义的是页面根节点上的变量，可覆盖同名全局默认值；页面相关媒体条件应使用 `page`：
+
+```css
+/* 页面样式 */
+@media (min-width: 600px) {
+  page {
+    --app-color: #0055cc;
+  }
+}
+
+.title {
+  color: var(--app-color);
+}
+```
+
+内置变量列表及定制示例见 [CSS 变量](./function.md#customize-preset-var)。
+
 ## App平台不支持情况的替代方案
 ### 伪类
 - 通过`:active`伪类来实现点击态，很容易触发，并且滚动或滑动时点击态不会消失。小程序平台均给view组件引入了`hover-class`，考虑到跨端兼容和体验，需使用 `hover-class` 属性来实现点击态效果。[详见](../../component/view.md#hover-class)
-- :root ，改用 page选择器。
-~~~css
-page{
-  /*可以在这里设置css变量*/
-}
-~~~
 - :first-child / :last-child / :nth-child()，需改用动态class方式，示例代码[详见](https://gitcode.com/dcloud/hello-uni-app-x/blob/alpha/pages/CSS/border/dynamic-border.uvue)
 
 
