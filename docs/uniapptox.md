@@ -21,16 +21,16 @@ uni-app迁移到uni-app x，是一个大型工程。
 ### 3. 收敛css用法
 
 * 把复杂的选择器写法，都改成简单的class写法。[详见](./css/common/selector.md)
-* 单位只使用px、%，其他单位都改成这几种支持的单位。特别的是line-height可以使用em。[详见](./css/common/length.md)。强调，别在用 rpx ，因为从2027年4月起，Apple 和 Google 强制要求适配宽屏，否则无法上架。
+* 单位只使用px、%，其他单位都改成这几种支持的单位。特别的是line-height可以使用em。[详见](./css/common/length.md)。强调，别再用 rpx ，因为从2027年4月起，Apple 和 Google 强制要求适配宽屏，否则无法上架。
 * 不使用不支持的@rule。[详见](./css/common/at-rules.md)
 * app平台由于暂不支持伪元素，字体图标需使用unicode直显方式。[详见](./css/common/at-rules.md#iconfont)
 * 不支持的css方法。[详见](./css/common/function.md)
 * 把不支持的css属性和属性值，改成uni-app x支持的。[详见](./css/README.md)
-	
+
 	暂不处理样式重置。
 
 ### 4. 将vue2或vue3的选项式，升级为vue3组合式
-	
+
 `uni-app x `不支持`vue2`，`uni-app x`的蒸汽模式不支持`vue3`的选项式（这是vue官方的限制），所以推荐开发者都在`uni-agent`的帮助下统一迁移到`vue3`组合式。
 
 注意：
@@ -67,11 +67,11 @@ manifest的结构，在uni-app x中与uni-app略有不同。需要把原来manif
 常见的比如`index.html`里可能有网站图标、PWA设置，需要复制到新的`index.html`里。`main.js`可能有全局方法，也需要复制。
 
 uni-app x 的app.uvue对比老 uni-app 有2个变化：
-	
+
 #### 5.1 应用退出方式
 
 老uni的应用退出是固化的，想改动需要劫持。uni-app x提供了[onLastPageBackPress](https://doc.dcloud.net.cn/uni-app-x/collocation/app.html#onlastpagebackpress)生命周期，可以方便的控制如何退出应用，是连续back弹toast退出，还是弹确认框退出，都可以自己编程控制。
-	
+
 #### 5.2 隐私协议
 
 老uni的隐私弹框是原生的，UI很难自定义。而uni-app x未提供原生的隐私弹框，开发者自己做一个uvue页面来显示隐私协议。
@@ -113,7 +113,7 @@ uni-app x不支持plus。
 另外如果项目使用了subNVue，需要改成[dialogPage](./api/dialog-page.md)
 
 页面中如果有 app-plus 的条件编译，建议改为 app 。uni-app x 中也支持独立的 app-android、app-ios、app-harmony 的条件编译。
-	
+
 ### 9. 内置组件变化
 
 uni-app x多了一批内置组件。loading、list-view、waterflow、sticky-header和sticky-section、page-container。
@@ -150,7 +150,7 @@ uni-app x的app平台不再支持wxs和renderjs。
 uni-app x 提供了全端统一的UNIElement API，它在编译到微信/支付宝小程序时会自动编译成wxs/ajs。写法跨端且高性能。[详见](./api/dom/README.md)
 
 包括moveable组件的使用，也推荐改成UNIElement的操作。
-	
+
 ### 12. mock掉App原生插件（非uts原生插件）的输入输出
 
 如果你使用了老的App原生插件，先让uni-agent把App原生插件的输入输出mock掉，后续步骤再处理原生插件，先对前几步的工作进行验证。
@@ -158,7 +158,7 @@ uni-app x 提供了全端统一的UNIElement API，它在编译到微信/支付�
 这一步要再处理一件事，检查组件库是否适配了[样式隔离策略2.0](./css/common/style-isolation.md)。uni-app x 的蒸汽模式，仅支持[样式隔离策略2.0](./css/common/style-isolation.md)。
 
 ### 13. 替换App原生插件和uts兼容模式组件
-	
+
 如果你之前使用了uts API插件，那么可以在uni-app x下直接复用。
 
 如果你使用了App原生插件，那么需要在插件市场寻找uts插件来替代。因为uni-app x不再支持app原生插件。
@@ -187,7 +187,7 @@ uni-app 的 Android平台整个应用只有一个activity，每个page是view。
 从 5.31+ ，蒸汽模式下支持独立设置uts/js/ts。[详见](./vue/README.md#lang)。
 
 推荐uni-app的老应用升级时选择5.31+。这样就可以跳过本步骤。
-	
+
 ### 小结
 
 整个升级过程，不可能在`uni-agent`的一个会话内完成，前文太长会超过上下文限制，并且让AI迷失重点。
