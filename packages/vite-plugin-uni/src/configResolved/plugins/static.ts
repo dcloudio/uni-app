@@ -1,4 +1,5 @@
 import debug from 'debug'
+import fs from 'fs'
 import path from 'path'
 import type { Plugin, ResolvedConfig } from 'vite'
 
@@ -40,7 +41,9 @@ export function createStaticAssetResolver(
 
 export function uniStaticPlugin(
   { platform, inputDir }: UniPluginFilterOptions,
-  config: ResolvedConfig
+  config: ResolvedConfig & {
+    __uniResolveCssPublicUrl?: (id: string, url: string) => string | undefined
+  }
 ): Plugin {
   const filter = createPublicFileFilter()
   let resolveAsset: ReturnType<typeof createStaticAssetResolver> | undefined
@@ -61,6 +64,26 @@ export function uniStaticPlugin(
         process.env.UNI_UTS_PLATFORM
       )
     )
+    const verified = config.build.watch ? undefined : new Set<string>()
+    config.__uniResolveCssPublicUrl = (id, url) => {
+      const file = cleanUrl(id)
+      const asset = resolveAsset?.(file)
+      if (!asset) return
+
+      // 别名未命中时 Vite 也可能返回绝对路径，缺失文件交回 Vite 报错。
+      if (!verified?.has(file)) {
+        if (!fs.statSync(file, { throwIfNoEntry: false })?.isFile()) return
+        verified?.add(file)
+      }
+
+      // 仅在解析结果保留原始后缀时恢复其 URL 编码。
+      let suffix = id.slice(file.length)
+      if (suffix && url.includes('%')) {
+        const raw = url.slice(cleanUrl(url).length)
+        if (decodeURI(raw) === suffix) suffix = raw
+      }
+      return '/' + asset + suffix
+    }
   }
   return {
     name: 'uni:static',
