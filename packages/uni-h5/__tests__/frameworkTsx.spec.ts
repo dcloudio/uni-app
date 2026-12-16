@@ -385,10 +385,26 @@ describe('框架 TSX 动态行为', () => {
       await vue.nextTick()
       expect(host.querySelectorAll('.uni-tabbar__item')).toHaveLength(3)
       expect(host.querySelector('.uni-tabbar__item')).toBe(first)
-      tabBar.list[0].badge = '2'
-      tabBar.list[0].redDot = true
-      await vue.nextTick()
-      expect(first!.querySelector('.uni-tabbar__badge')!.textContent).toBe('2')
+      const style = document.createElement('style')
+      style.textContent = fs.readFileSync(
+        path.join(__dirname, '../style/framework/tabBar.css'),
+        'utf8'
+      )
+      document.head.appendChild(style)
+      try {
+        const color = 'rgb(250, 81, 81)'
+        tabBar.list[0].redDot = true
+        await vue.nextTick()
+        const dot = first!.querySelector('.uni-tabbar__reddot')!
+        expect(window.getComputedStyle(dot).backgroundColor).toBe(color)
+        tabBar.list[0].badge = '2'
+        await vue.nextTick()
+        const badge = first!.querySelector('.uni-tabbar__badge')!
+        expect(badge.textContent).toBe('2')
+        expect(window.getComputedStyle(badge).backgroundColor).toBe(color)
+      } finally {
+        style.remove()
+      }
       tabBar.list.pop()
       tabBar.midButton = { text: '中间按钮' }
       await vue.nextTick()
