@@ -23,9 +23,10 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.90 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -53,9 +54,10 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.90 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -83,9 +85,10 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.90 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -113,9 +116,10 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS |
-| --- | --- | --- |
-| 4.0 | 3.90 | 4.11 |
+| 运行环境 | Web | Android | iOS |
+| --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.90 | 4.11 |
+| VDOM UTS 插件 |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -143,9 +147,10 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS |
-| --- | --- | --- |
-| 4.0 | 3.90 | 4.11 |
+| 运行环境 | Web | Android | iOS |
+| --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.90 | 4.11 |
+| VDOM UTS 插件 |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -174,9 +179,10 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | x | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | x | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -200,9 +206,10 @@ console.clear() 方法清空控制台，但前提是该控制台允许清空。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | x | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | x | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -230,9 +237,10 @@ console.count() 方法会记录调用 count() 的次数。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | x | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | x | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -260,9 +268,10 @@ console.count() 方法会记录调用 count() 的次数。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | x | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | x | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -291,9 +300,10 @@ console.dir() 方法可以显示指定 JavaScript 对象的属性列表，并以
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | x | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | x | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -321,9 +331,10 @@ console.dir() 方法可以显示指定 JavaScript 对象的属性列表，并以
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | x | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | x | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -351,9 +362,10 @@ console.group() 方法在控制台上创建一个新的分组。随后输出到�
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | x | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | x | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -381,9 +393,10 @@ console.groupCollapsed() 方法在控制台上创建一个新的分组。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | x | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | x | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -407,9 +420,10 @@ console.groupCollapsed() 方法在控制台上创建一个新的分组。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | x | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | x | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -438,9 +452,10 @@ console.groupCollapsed() 方法在控制台上创建一个新的分组。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | x | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | x | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -468,9 +483,10 @@ console.groupCollapsed() 方法在控制台上创建一个新的分组。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | x | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | x | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -498,9 +514,10 @@ console.groupCollapsed() 方法在控制台上创建一个新的分组。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | x | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | x | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -529,9 +546,10 @@ console.groupCollapsed() 方法在控制台上创建一个新的分组。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | x | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | x | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -559,9 +577,10 @@ console.groupCollapsed() 方法在控制台上创建一个新的分组。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | x | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | x | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -589,9 +608,10 @@ console.groupCollapsed() 方法在控制台上创建一个新的分组。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | x | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | x | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**

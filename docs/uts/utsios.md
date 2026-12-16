@@ -29,8 +29,8 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.25 |
+| Vapor UTS 插件 | 4.25 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -64,8 +64,8 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -99,8 +99,8 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -130,8 +130,8 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -163,8 +163,8 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -196,8 +196,8 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.18 |
+| Vapor UTS 插件 | 4.18 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -229,8 +229,8 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -262,8 +262,8 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -295,8 +295,8 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -328,8 +328,8 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -359,8 +359,8 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -390,8 +390,8 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -423,8 +423,8 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -456,8 +456,8 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -489,8 +489,8 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -520,8 +520,8 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -557,8 +557,8 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -588,8 +588,8 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -621,8 +621,8 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -652,8 +652,8 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -685,8 +685,8 @@ app-iOS平台专有内置对象。在uni-app和uni-app x的uts环境中均可使
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**

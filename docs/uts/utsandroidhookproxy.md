@@ -27,7 +27,8 @@ uts 插件创建时的回调。<br/>     对应原生 Application onCreate 函�
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.97 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**

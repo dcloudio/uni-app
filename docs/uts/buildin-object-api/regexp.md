@@ -52,9 +52,10 @@ HBuilder X 4.72及之后版本 Android端正则引擎完全遵循`ECMAScript`标
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.90 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -85,9 +86,10 @@ HBuilder X 4.72及之后版本 Android端正则引擎完全遵循`ECMAScript`标
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.90 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -131,9 +133,10 @@ HBuilder X 4.72及之后版本 Android端正则引擎完全遵循`ECMAScript`标
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.90 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -168,9 +171,10 @@ HBuilder X 4.72及之后版本 Android端正则引擎完全遵循`ECMAScript`标
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | x | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | x | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -207,9 +211,10 @@ HBuilder X 4.72及之后版本 Android端正则引擎完全遵循`ECMAScript`标
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | x | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | x | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -251,9 +256,10 @@ HBuilder X 4.72及之后版本 Android端正则引擎完全遵循`ECMAScript`标
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | x | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | x | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -277,9 +283,10 @@ HBuilder X 4.72及之后版本 Android端正则引擎完全遵循`ECMAScript`标
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | x | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | x | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -324,9 +331,10 @@ HBuilder X 4.72及之后版本 Android端正则引擎完全遵循`ECMAScript`标
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.90 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -361,9 +369,10 @@ HBuilder X 4.72及之后版本 Android端正则引擎完全遵循`ECMAScript`标
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.90 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -398,9 +407,10 @@ HBuilder X 4.72及之后版本 Android端正则引擎完全遵循`ECMAScript`标
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.90 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -435,9 +445,10 @@ HBuilder X 4.72及之后版本 Android端正则引擎完全遵循`ECMAScript`标
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.90 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -492,9 +503,10 @@ HBuilder X 4.72及之后版本 Android端正则引擎完全遵循`ECMAScript`标
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.90 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -538,9 +550,10 @@ HBuilder X 4.72及之后版本 Android端正则引擎完全遵循`ECMAScript`标
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.90 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -595,9 +608,10 @@ HBuilder X 4.72及之后版本 Android端正则引擎完全遵循`ECMAScript`标
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.90 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**

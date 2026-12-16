@@ -24,9 +24,10 @@ Number 对象是经过封装的能让你处理数字值的对象。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS |
-| --- | --- | --- |
-| 4.0 | x | x |
+| 运行环境 | Web | Android | iOS |
+| --- | --- | --- | --- |
+| uni-app x | 4.0 | x | x |
+| VDOM UTS 插件 |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -56,9 +57,10 @@ Number 对象是经过封装的能让你处理数字值的对象。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.9 | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -82,9 +84,10 @@ Number 对象是经过封装的能让你处理数字值的对象。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.9 | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -108,9 +111,10 @@ Number 对象是经过封装的能让你处理数字值的对象。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.9 | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -134,9 +138,10 @@ Number 对象是经过封装的能让你处理数字值的对象。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS |
-| --- | --- | --- |
-| 4.0 | 3.9 | x |
+| 运行环境 | Web | Android | iOS |
+| --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | x |
+| VDOM UTS 插件 |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -160,9 +165,10 @@ Number 对象是经过封装的能让你处理数字值的对象。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.9 | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.9 | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -198,7 +204,7 @@ Number 对象是经过封装的能让你处理数字值的对象。
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | x | 3.90 | x | 4.61 |
-| VDOM UTS 插件 |  | 3.90 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  | 4.11 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -289,9 +295,10 @@ Number 对象是经过封装的能让你处理数字值的对象。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.90 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -374,9 +381,10 @@ Number 对象是经过封装的能让你处理数字值的对象。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.90 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -408,9 +416,10 @@ Number 对象是经过封装的能让你处理数字值的对象。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | x | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | x | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -465,9 +474,10 @@ Number 对象是经过封装的能让你处理数字值的对象。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | x | x | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | x | x | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -522,9 +532,10 @@ Number 对象是经过封装的能让你处理数字值的对象。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.90 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -598,7 +609,7 @@ Number 对象是经过封装的能让你处理数字值的对象。
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | x | 3.90 | x | x |
-| VDOM UTS 插件 |  | 3.90 | 4.11 | x |
+| VDOM UTS 插件 |  |  | 4.11 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -625,7 +636,7 @@ Number 对象是经过封装的能让你处理数字值的对象。
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | x | 3.90 | x | x |
-| VDOM UTS 插件 |  | 3.90 | 4.11 | x |
+| VDOM UTS 插件 |  |  | 4.11 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -652,7 +663,7 @@ Number 对象是经过封装的能让你处理数字值的对象。
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | x | 3.90 | x | x |
-| VDOM UTS 插件 |  | 3.90 | 4.11 | x  |
+| VDOM UTS 插件 |  |  | 4.11 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -679,7 +690,7 @@ Number 对象是经过封装的能让你处理数字值的对象。
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | x | 3.90 | x | x |
-| VDOM UTS 插件 |  | 3.90 | 4.11 | x |
+| VDOM UTS 插件 |  |  | 4.11 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -716,9 +727,10 @@ Number 对象是经过封装的能让你处理数字值的对象。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS |
-| --- | --- | --- |
-| x | 3.90 | x |
+| 运行环境 | Web | Android | iOS |
+| --- | --- | --- | --- |
+| uni-app x | x | 3.90 | x |
+| VDOM UTS 插件 |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -753,9 +765,10 @@ Number 对象是经过封装的能让你处理数字值的对象。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| x | 3.90 | x | x |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | x | 3.90 | x | x |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -779,9 +792,10 @@ Number 对象是经过封装的能让你处理数字值的对象。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| x | 3.90 | x | x |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | x | 3.90 | x | x |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -805,9 +819,10 @@ Number 对象是经过封装的能让你处理数字值的对象。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| x | 3.90 | x | x |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | x | 3.90 | x | x |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -831,9 +846,10 @@ Number 对象是经过封装的能让你处理数字值的对象。
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| x | 3.90 | x | x |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | x | 3.90 | x | x |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -860,7 +876,7 @@ Number 对象是经过封装的能让你处理数字值的对象。
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | x | x | x | x |
-| VDOM UTS 插件 |  | x | 4.11 | x |
+| VDOM UTS 插件 |  |  | 4.11 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -887,7 +903,7 @@ Number 对象是经过封装的能让你处理数字值的对象。
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | x | x | x | x |
-| VDOM UTS 插件 |  | x | 4.11 | x |
+| VDOM UTS 插件 |  |  | 4.11 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -914,7 +930,7 @@ Number 对象是经过封装的能让你处理数字值的对象。
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | x | x | x | x |
-| VDOM UTS 插件 |  | x | 4.11 | x |
+| VDOM UTS 插件 |  |  | 4.11 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -941,7 +957,7 @@ Number 对象是经过封装的能让你处理数字值的对象。
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | x | x | x | x |
-| VDOM UTS 插件 |  | x | 4.11 | x |
+| VDOM UTS 插件 |  |  | 4.11 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -969,7 +985,7 @@ Number 对象是经过封装的能让你处理数字值的对象。
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | x | x | x | x |
-| VDOM UTS 插件 |  | x | 4.11 | x |
+| VDOM UTS 插件 |  |  | 4.11 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -996,7 +1012,7 @@ Number 对象是经过封装的能让你处理数字值的对象。
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | x | x | x | x |
-| VDOM UTS 插件 |  | x | 4.11 | x |
+| VDOM UTS 插件 |  |  | 4.11 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1023,7 +1039,7 @@ Number 对象是经过封装的能让你处理数字值的对象。
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | x | x | x | x |
-| VDOM UTS 插件 |  | x | 4.11 | x |
+| VDOM UTS 插件 |  |  | 4.11 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1050,7 +1066,7 @@ Number 对象是经过封装的能让你处理数字值的对象。
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | x | x | x | x |
-| VDOM UTS 插件 |  | x | 4.11 | x |
+| VDOM UTS 插件 |  |  | 4.11 |  |
 
 
 **uni-app 兼容性 <Help />**

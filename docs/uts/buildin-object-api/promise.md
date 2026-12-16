@@ -64,7 +64,7 @@ Promise 对象表示异步操作最终的完成（或失败）以及其结果值
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
-| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  | 4.31 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -135,7 +135,7 @@ Promise 对象表示异步操作最终的完成（或失败）以及其结果值
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
-| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  | 4.31 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -217,7 +217,7 @@ Promise 对象表示异步操作最终的完成（或失败）以及其结果值
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
-| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  | 4.31 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -301,7 +301,7 @@ Promise 对象表示异步操作最终的完成（或失败）以及其结果值
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
-| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  | 4.31 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -385,7 +385,7 @@ Promise 对象表示异步操作最终的完成（或失败）以及其结果值
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
-| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  | 4.31 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -469,7 +469,7 @@ Promise 对象表示异步操作最终的完成（或失败）以及其结果值
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
-| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  | 4.31 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -553,7 +553,7 @@ Promise 对象表示异步操作最终的完成（或失败）以及其结果值
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
-| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  | 4.31 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -626,7 +626,7 @@ Promise 对象表示异步操作最终的完成（或失败）以及其结果值
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
-| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  | 4.31 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -703,7 +703,7 @@ Promise 对象表示异步操作最终的完成（或失败）以及其结果值
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
-| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  | 4.31 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -780,7 +780,7 @@ Promise 对象表示异步操作最终的完成（或失败）以及其结果值
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
-| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  | 4.31 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -857,7 +857,7 @@ Promise 对象表示异步操作最终的完成（或失败）以及其结果值
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
-| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  | 4.31 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -934,7 +934,7 @@ Promise 对象表示异步操作最终的完成（或失败）以及其结果值
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
-| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  | 4.31 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1016,7 +1016,7 @@ Promise 对象表示异步操作最终的完成（或失败）以及其结果值
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
-| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  | 4.31 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1077,7 +1077,7 @@ Promise 对象表示异步操作最终的完成（或失败）以及其结果值
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
-| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  | 4.31 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1142,7 +1142,7 @@ Promise 对象表示异步操作最终的完成（或失败）以及其结果值
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
-| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  | 4.31 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1207,7 +1207,7 @@ Promise 对象表示异步操作最终的完成（或失败）以及其结果值
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
-| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  | 4.31 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1271,7 +1271,7 @@ Promise 对象表示异步操作最终的完成（或失败）以及其结果值
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
-| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  | 4.31 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1347,7 +1347,7 @@ Promise 对象表示异步操作最终的完成（或失败）以及其结果值
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
-| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  | 4.31 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1418,7 +1418,7 @@ Promise 对象表示异步操作最终的完成（或失败）以及其结果值
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
-| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  | 4.31 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1506,7 +1506,7 @@ Promise 对象表示异步操作最终的完成（或失败）以及其结果值
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
-| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  | 4.31 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1579,7 +1579,7 @@ Promise 对象表示异步操作最终的完成（或失败）以及其结果值
 | 运行环境 | Web | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- |
 | uni-app x | 4.0 | 3.9 | 4.11 | 4.61 |
-| VDOM UTS 插件 |  | 3.9 | 4.31 | 4.61 |
+| VDOM UTS 插件 |  |  | 4.31 |  |
 
 
 **uni-app 兼容性 <Help />**

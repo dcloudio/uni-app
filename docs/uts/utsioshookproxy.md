@@ -23,8 +23,8 @@ uts 插件创建时的回调。<br/>此回调的准确时机对应于 OC 类的 
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -56,8 +56,8 @@ uts 插件创建时的回调。<br/>此回调的准确时机对应于 OC 类的 
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -88,8 +88,8 @@ uts 插件创建时的回调。<br/>此回调的准确时机对应于 OC 类的 
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -120,8 +120,8 @@ uts 插件创建时的回调。<br/>此回调的准确时机对应于 OC 类的 
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.18 |
+| Vapor UTS 插件 | 4.18 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -152,8 +152,8 @@ uts 插件创建时的回调。<br/>此回调的准确时机对应于 OC 类的 
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.18 |
+| Vapor UTS 插件 | 4.18 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -184,8 +184,8 @@ uts 插件创建时的回调。<br/>此回调的准确时机对应于 OC 类的 
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.18 |
+| Vapor UTS 插件 | 4.18 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -217,8 +217,8 @@ uts 插件创建时的回调。<br/>此回调的准确时机对应于 OC 类的 
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -251,8 +251,8 @@ uts 插件创建时的回调。<br/>此回调的准确时机对应于 OC 类的 
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -283,8 +283,8 @@ uts 插件创建时的回调。<br/>此回调的准确时机对应于 OC 类的 
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -315,8 +315,8 @@ uts 插件创建时的回调。<br/>此回调的准确时机对应于 OC 类的 
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -347,8 +347,8 @@ uts 插件创建时的回调。<br/>此回调的准确时机对应于 OC 类的 
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -379,8 +379,8 @@ uts 插件创建时的回调。<br/>此回调的准确时机对应于 OC 类的 
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -412,8 +412,8 @@ uts 插件创建时的回调。<br/>此回调的准确时机对应于 OC 类的 
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -446,8 +446,8 @@ uts 插件创建时的回调。<br/>此回调的准确时机对应于 OC 类的 
 | 运行环境 | iOS |
 | --- | --- |
 | uni-app x | x |
-| Vapor UTS 插件 | 5.11 |
-| VDOM UTS 插件 | 4.11 |
+| Vapor UTS 插件 | 4.11 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**

@@ -22,9 +22,10 @@ TextDecoder 接口表示一个文本解码器，一个解码器只支持一种�
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| √ | 4.31 | 4.71 | 4.71 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.31 | 4.71 | 4.71 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -88,9 +89,10 @@ TextDecoder.decode() 方法返回一个字符串，其包含作为参数传递�
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| √ | 4.31 | 4.71 | 4.71 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.31 | 4.71 | 4.71 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -122,9 +124,10 @@ TextDecoder.decode() 方法返回一个字符串，其包含作为参数传递�
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| √ | 4.31 | x | 4.71 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.31 | x | 4.71 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -156,9 +159,10 @@ TextDecoder.decode() 方法返回一个字符串，其包含作为参数传递�
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| √ | 4.31 | 4.71 | 4.71 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | √ | 4.31 | 4.71 | 4.71 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
