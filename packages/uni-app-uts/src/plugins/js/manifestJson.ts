@@ -12,6 +12,7 @@ import {
   validateThemeValue,
 } from '@dcloudio/uni-cli-shared'
 import {
+  componentModes,
   getExtApiComponents,
   isManifest,
   normalizeManifestJson,
@@ -166,7 +167,23 @@ export function uniAppManifestPlugin(
               if (platform === 'app-android' || platform === 'app-ios') {
                 modules = modules.filter((name) => !isLocalExtApiModule(name))
               }
+              if (
+                componentModes.cameraScanCode &&
+                modules.includes('uni-camera') &&
+                !modules.includes('uni-barcode-scanning') &&
+                !isLocalExtApiModule('uni-barcode-scanning')
+              ) {
+                modules.push('uni-barcode-scanning')
+              }
               updateManifestModules(platform, manifest, modules)
+              if (
+                componentModes.richTextNative &&
+                modules.includes('uni-rich-text')
+              ) {
+                const richText =
+                  manifest[platform].distribute.modules['uni-rich-text']
+                richText.native ??= {}
+              }
               // 仅发行模式才会走摇树逻辑，蒸汽模式安卓、iOS平台需要打印摇树结果
               if (modules.length && process.env.UNI_APP_X_VAPOR === 'true') {
                 // treeShaking 为 false 的模块始终会被编译，不在摇树结果中提示

@@ -79,8 +79,35 @@ describe.each(['app-android', 'app-ios', 'app-harmony'] as const)(
       )
     }
 
-    function addLocalModule(entry: string) {
-      const dir = path.join(projectDir, 'uni_modules', 'uni-bluetooth')
+    function buildComponents(template: string, modules = {}) {
+      const { createComponentCollector } = require('../../src/plugins/utils')
+      const { baseParse, NodeTypes } = require('@vue/compiler-core')
+      const collect = createComponentCollector(platform)
+      for (const node of baseParse(template).children) {
+        if (node.type === NodeTypes.ELEMENT) collect(node)
+      }
+      mockGetPluginInjectApis.mockReturnValueOnce([])
+      const manifest = buildManifest(
+        { [platform]: { distribute: { modules } } },
+        []
+      )
+      return manifest[platform].distribute.modules
+    }
+
+    const defaults = { 'uni-rich-text': {}, 'uni-camera': {} }
+    const withScanning = { ...defaults, 'uni-barcode-scanning': {} }
+    const withBoth = { ...withScanning, 'uni-rich-text': { native: {} } }
+    const mixed =
+      '<rich-text mode="native"/><rich-text mode="web"/><camera :mode="data.mode"/><camera/>'
+
+    test('仅 Android 和 iOS 蒸汽模式追加组件依赖，多个实例取并集', () => {
+      expect(buildComponents(mixed)).toEqual(
+        platform === 'app-harmony' ? defaults : withBoth
+      )
+    })
+
+    function addLocalModule(entry: string, name = 'uni-bluetooth') {
+      const dir = path.join(projectDir, 'uni_modules', name)
       fs.outputJsonSync(path.join(dir, 'package.json'), {
         uni_modules: { 'uni-ext-api': { uni: ['openBluetoothAdapter'] } },
       })
@@ -101,6 +128,57 @@ describe.each(['app-android', 'app-ios', 'app-harmony'] as const)(
         )
       })
     } else {
+      test('VDOM 保留原有摇树结果', () => {
+        delete process.env.UNI_APP_X_DOM2
+        delete process.env.UNI_APP_X_VAPOR
+        expect(buildComponents(mixed)).toEqual(defaults)
+      })
+
+      test.each([
+        ['', '', defaults],
+        ['mode="web"', 'mode="normal"', defaults],
+        [`:mode="'web'"`, `:mode="'normal'"`, defaults],
+        [':mode="`web`"', ':mode="`normal`"', defaults],
+        [`:mode="'web' as const"`, `:mode="'normal' as const"`, defaults],
+        [':nodes="nodes"', '@scancode="handler"', defaults],
+        ['v-model="nodes"', 'v-model:other="other"', defaults],
+        ['mode="web"', 'mode="scanCode"', withScanning],
+        [
+          'mode="native"',
+          'mode="normal"',
+          { ...defaults, 'uni-rich-text': { native: {} } },
+        ],
+        [`:mode="'native'"`, `:mode="'scanCode'"`, withBoth],
+        [':mode="mode"', ':mode="data.mode"', withBoth],
+        ['v-model:mode="mode"', 'v-model:mode="mode"', withBoth],
+        ['v-bind="props"', 'v-bind="props"', withBoth],
+        [':[key]="value"', ':[key]="value"', withBoth],
+      ])('组件依赖 %s / %s', (rich, camera, expected) => {
+        const template = `<rich-text ${rich}/><camera ${camera}/>`
+        expect(buildComponents(template)).toEqual(expected)
+      })
+
+      test('保留手写模块配置', () => {
+        const modules = {
+          'uni-rich-text': { native: { custom: true } },
+          'uni-barcode-scanning': { custom: true },
+        }
+        expect(buildComponents(mixed, modules)).toMatchObject(modules)
+      })
+
+      test.each([
+        ['uni-camera', '<camera mode="scanCode"/>', {}],
+        [
+          'uni-barcode-scanning',
+          '<camera mode="scanCode"/>',
+          { 'uni-camera': {} },
+        ],
+        ['uni-rich-text', '<rich-text mode="native"/>', {}],
+      ] as const)('本地 %s 不重复引入内置依赖', (name, template, expected) => {
+        addLocalModule(platform, name)
+        expect(buildComponents(template)).toEqual(expected)
+      })
+
       test('excludes a same-ID module even when another API is used', () => {
         addLocalModule(platform)
         expect(buildManifest()[platform].distribute.modules).toEqual({
