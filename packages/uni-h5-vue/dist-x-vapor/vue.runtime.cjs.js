@@ -23059,6 +23059,7 @@ function initUniElement(root, tagName) {
 	const instance = getCurrentInstance();
 	if (!instance) return;
 	if (instance.type.props) {
+		if (root.__uniProps && root.__uniProps !== instance.props) root.__uniInnerProps = root.__uniProps;
 		root.__uniProps = instance.props;
 		root.getAttribute = getUniAttribute;
 	}
@@ -23072,6 +23073,9 @@ function getUniAttribute(name) {
 		const key = (0, _vue_shared.camelize)(name);
 		if ((0, _vue_shared.hasOwn)(props, key)) {
 			const value = props[key];
+			if (value != null) return value + "";
+		} else if (this.__uniInnerProps && (0, _vue_shared.hasOwn)(this.__uniInnerProps, key)) {
+			const value = this.__uniInnerProps[key];
 			if (value != null) return value + "";
 		}
 	}

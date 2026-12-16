@@ -16,6 +16,7 @@ export declare function initUniDataset(el: HTMLElement, data: Readonly<Record<st
 type ElementRoot = Element & {
   vm?: Record<string, any> | null;
   __uniProps?: Record<string, any>;
+  __uniInnerProps?: Record<string, any>;
 };
 export declare function initUniElementType<T extends Function>(Type: T, name: string): T;
 export declare function initUniElement(root: ElementRoot, tagName: PropertyDescriptor): void;
