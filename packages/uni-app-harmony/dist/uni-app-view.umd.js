@@ -7091,35 +7091,41 @@
       onPageScroll,
       onReachBottom,
       onReachBottomDistance,
-      scrollElement
+      scrollElement,
+      reachBottomState = {
+        hasReachBottom: false,
+        lastScrollHeight: 0
+      }
     } = _ref;
     var ticking = false;
-    var hasReachBottom = false;
     var reachBottomLocking = true;
-    var elementLastScrollHeight = 0;
     var elementTestReachBottomTimer;
     var unlockTimer;
     var frame;
     var disposed = false;
+    var isInReachBottomRange = (scrollTop, viewportHeight, scrollHeight) => scrollTop > 0 && scrollHeight > viewportHeight && scrollTop + viewportHeight + onReachBottomDistance >= scrollHeight;
+    if ((scrollElement == null ? void 0 : scrollElement.isConnected) && reachBottomState.hasReachBottom && !isInReachBottomRange(scrollElement.scrollTop, scrollElement.clientHeight, scrollElement.scrollHeight)) {
+      reachBottomState.hasReachBottom = false;
+    }
     var isReachBottom = () => {
       var {
         scrollHeight
       } = scrollElement || document.documentElement;
       var windowHeight = scrollElement ? scrollElement.clientHeight : window.innerHeight;
       var scrollY = scrollElement ? scrollElement.scrollTop : window.scrollY;
-      var isBottom = scrollY > 0 && scrollHeight > windowHeight && scrollY + windowHeight + onReachBottomDistance >= scrollHeight;
-      var heightChanged = Math.abs(scrollHeight - (scrollElement ? elementLastScrollHeight : lastScrollHeight)) > onReachBottomDistance;
-      if (isBottom && (!hasReachBottom || heightChanged)) {
+      var isBottom = isInReachBottomRange(scrollY, windowHeight, scrollHeight);
+      var heightChanged = Math.abs(scrollHeight - (scrollElement ? reachBottomState.lastScrollHeight : lastScrollHeight)) > onReachBottomDistance;
+      if (isBottom && (!reachBottomState.hasReachBottom || heightChanged)) {
         if (scrollElement) {
-          elementLastScrollHeight = scrollHeight;
+          reachBottomState.lastScrollHeight = scrollHeight;
         } else {
           lastScrollHeight = scrollHeight;
         }
-        hasReachBottom = true;
+        reachBottomState.hasReachBottom = true;
         return true;
       }
-      if (!isBottom && hasReachBottom) {
-        hasReachBottom = false;
+      if (!isBottom) {
+        reachBottomState.hasReachBottom = false;
       }
       return false;
     };
@@ -7129,24 +7135,23 @@
       }
       onPageScroll && onPageScroll(scrollElement ? scrollElement.scrollTop : window.pageYOffset);
       function testReachBottom() {
-        if (isReachBottom()) {
-          onReachBottom && onReachBottom();
+        if (disposed || !isReachBottom()) {
+          return;
+        }
+        onReachBottom && onReachBottom();
+        if (!disposed) {
           reachBottomLocking = false;
           unlockTimer = setTimeout(function() {
             reachBottomLocking = true;
           }, 350);
-          return true;
         }
+        return true;
       }
-      if (onReachBottom && reachBottomLocking) {
-        if (testReachBottom())
-          ;
-        else {
-          if (scrollElement) {
-            elementTestReachBottomTimer = setTimeout(testReachBottom, 300);
-          } else {
-            testReachBottomTimer = setTimeout(testReachBottom, 300);
-          }
+      if (!disposed && onReachBottom && reachBottomLocking && !testReachBottom()) {
+        if (scrollElement) {
+          elementTestReachBottomTimer = setTimeout(testReachBottom, 300);
+        } else {
+          testReachBottomTimer = setTimeout(testReachBottom, 300);
         }
       }
       ticking = false;

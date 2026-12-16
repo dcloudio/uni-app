@@ -1363,35 +1363,42 @@ function createScrollListener({
   onPageScroll,
   onReachBottom,
   onReachBottomDistance,
-  scrollElement
+  scrollElement,
+  reachBottomState = { hasReachBottom: false, lastScrollHeight: 0 }
 }) {
   let ticking = false;
-  let hasReachBottom = false;
   let reachBottomLocking = true;
-  let elementLastScrollHeight = 0;
   let elementTestReachBottomTimer;
   let unlockTimer;
   let frame;
   let disposed = false;
+  const isInReachBottomRange = (scrollTop, viewportHeight, scrollHeight) => scrollTop > 0 && scrollHeight > viewportHeight && scrollTop + viewportHeight + onReachBottomDistance >= scrollHeight;
+  if ((scrollElement == null ? void 0 : scrollElement.isConnected) && reachBottomState.hasReachBottom && !isInReachBottomRange(
+    scrollElement.scrollTop,
+    scrollElement.clientHeight,
+    scrollElement.scrollHeight
+  )) {
+    reachBottomState.hasReachBottom = false;
+  }
   const isReachBottom = () => {
     const { scrollHeight } = scrollElement || document.documentElement;
     const windowHeight = scrollElement ? scrollElement.clientHeight : window.innerHeight;
     const scrollY = scrollElement ? scrollElement.scrollTop : window.scrollY;
-    const isBottom = scrollY > 0 && scrollHeight > windowHeight && scrollY + windowHeight + onReachBottomDistance >= scrollHeight;
+    const isBottom = isInReachBottomRange(scrollY, windowHeight, scrollHeight);
     const heightChanged = Math.abs(
-      scrollHeight - (scrollElement ? elementLastScrollHeight : lastScrollHeight)
+      scrollHeight - (scrollElement ? reachBottomState.lastScrollHeight : lastScrollHeight)
     ) > onReachBottomDistance;
-    if (isBottom && (!hasReachBottom || heightChanged)) {
+    if (isBottom && (!reachBottomState.hasReachBottom || heightChanged)) {
       if (scrollElement) {
-        elementLastScrollHeight = scrollHeight;
+        reachBottomState.lastScrollHeight = scrollHeight;
       } else {
         lastScrollHeight = scrollHeight;
       }
-      hasReachBottom = true;
+      reachBottomState.hasReachBottom = true;
       return true;
     }
-    if (!isBottom && hasReachBottom) {
-      hasReachBottom = false;
+    if (!isBottom) {
+      reachBottomState.hasReachBottom = false;
     }
     return false;
   };
@@ -1401,24 +1408,23 @@ function createScrollListener({
     }
     onPageScroll && onPageScroll(scrollElement ? scrollElement.scrollTop : window.pageYOffset);
     function testReachBottom() {
-      if (isReachBottom()) {
-        onReachBottom && onReachBottom();
+      if (disposed || !isReachBottom()) {
+        return;
+      }
+      onReachBottom && onReachBottom();
+      if (!disposed) {
         reachBottomLocking = false;
         unlockTimer = setTimeout(function() {
           reachBottomLocking = true;
         }, 350);
-        return true;
       }
+      return true;
     }
-    if (onReachBottom && reachBottomLocking) {
-      if (testReachBottom())
-        ;
-      else {
-        if (scrollElement) {
-          elementTestReachBottomTimer = setTimeout(testReachBottom, 300);
-        } else {
-          testReachBottomTimer = setTimeout(testReachBottom, 300);
-        }
+    if (!disposed && onReachBottom && reachBottomLocking && !testReachBottom()) {
+      if (scrollElement) {
+        elementTestReachBottomTimer = setTimeout(testReachBottom, 300);
+      } else {
+        testReachBottomTimer = setTimeout(testReachBottom, 300);
       }
     }
     ticking = false;
@@ -9897,12 +9903,20 @@ function updateCurPageBodyScopeId(instance) {
   return true;
 }
 const pageScrollCleanups = /* @__PURE__ */ new WeakMap();
+const pageReachBottomStates = /* @__PURE__ */ new WeakMap();
+function disposeVaporPageScrollListener(instance) {
+  var _a;
+  (_a = pageScrollCleanups.get(instance)) == null ? void 0 : _a();
+}
 function initVaporPageScrollListener(instance, pageMeta) {
   const previousCleanup = pageScrollCleanups.get(instance);
   previousCleanup == null ? void 0 : previousCleanup();
   let disposed = false;
   let removeListeners;
   const cleanup = () => {
+    if (disposed) {
+      return;
+    }
     disposed = true;
     removeListeners == null ? void 0 : removeListeners();
   };
@@ -9910,8 +9924,7 @@ function initVaporPageScrollListener(instance, pageMeta) {
   if (!previousCleanup) {
     instance.scope.run(
       () => onScopeDispose(() => {
-        var _a;
-        (_a = pageScrollCleanups.get(instance)) == null ? void 0 : _a();
+        disposeVaporPageScrollListener(instance);
         pageScrollCleanups.delete(instance);
       })
     );
@@ -9921,7 +9934,7 @@ function initVaporPageScrollListener(instance, pageMeta) {
       return;
     }
     const pageBody = getPageBody(instance);
-    if (!pageBody) {
+    if (!(pageBody == null ? void 0 : pageBody.isConnected)) {
       return;
     }
     const { onPageScroll, onReachBottom } = instance;
@@ -9936,7 +9949,15 @@ function initVaporPageScrollListener(instance, pageMeta) {
       );
     }
     if (onReachBottom == null ? void 0 : onReachBottom.length) {
+      let reachBottomState = pageReachBottomStates.get(pageBody);
+      if (!reachBottomState) {
+        reachBottomState = { hasReachBottom: false, lastScrollHeight: 0 };
+        pageReachBottomStates.set(pageBody, reachBottomState);
+      }
+      opts.reachBottomState = reachBottomState;
       opts.onReachBottom = () => UniViewJSBridge.publishHandler(ON_REACH_BOTTOM, {}, pageId);
+    } else {
+      pageReachBottomStates.delete(pageBody);
     }
     let listener2;
     const stopWatch = watch(
@@ -9945,6 +9966,7 @@ function initVaporPageScrollListener(instance, pageMeta) {
         if (listener2) {
           pageBody.removeEventListener("scroll", listener2);
           listener2.dispose();
+          listener2 = void 0;
         }
         if (!disableScroll && (opts.onPageScroll || opts.onReachBottom)) {
           opts.onReachBottomDistance = onReachBottomDistance || ON_REACH_BOTTOM_DISTANCE;
@@ -9952,7 +9974,7 @@ function initVaporPageScrollListener(instance, pageMeta) {
           pageBody.addEventListener("scroll", listener2);
         }
       },
-      { immediate: true }
+      { immediate: true, flush: "sync" }
     );
     removeListeners = () => {
       stopWatch();
@@ -11336,6 +11358,9 @@ function setupPage(comp, path) {
       });
       onBeforeDeactivate(() => {
         var _a;
+        {
+          disposeVaporPageScrollListener(instance);
+        }
         if (instance.__isVisible && !instance.__isUnload) {
           instance.__isVisible = false;
           {
@@ -22197,17 +22222,8 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
       const isFirstInit = !initd;
       if (isFirstInit) {
         initd = true;
-        const wrapperHeight = wrapper.value.style.getPropertyValue("height");
-        if (wrapperHeight.length > 0 && wrapperHeight !== "auto") {
-          initHasFixedHeight = true;
-          if (containerHeight <= 0) {
-            containerHeight = parsePxRpx(wrapperHeight);
-          }
-        }
-        if (!initHasFixedHeight && containerHeight <= 0) {
-          containerHeight = 0;
-        }
       }
+      initHasFixedHeight = containerHeight > 0;
       initSliders();
       if (sliders == null)
         return;

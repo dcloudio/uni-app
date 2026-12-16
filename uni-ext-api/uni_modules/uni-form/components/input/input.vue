@@ -594,13 +594,19 @@
 		}
 	}
 
-	// #ifdef APP-IOS || APP-HARMONY
+	// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
 	// An onLoad update can arrive before the native render completes and onMounted runs.
 	watch(() => props.value, (newValue : string | number) => {
-		if (newValue == inputValue.value) return
+		const currentText = inputValue.value
+		// Compare before truncating so the write can resync the native text.
+		if (newValue === currentText) return
+		// Preserve editable text such as "1.20" when v-model.number echoes 1.2.
+		if (typeof newValue === 'number' && currentText.trim() !== '' && Number(currentText) === newValue) {
+			return
+		}
 		const value = normalizeByMaxLength(newValue != null ? newValue.toString() : '')
 		inputValue.value = value
-		// #ifdef APP-IOS
+		// #ifdef APP-ANDROID || APP-IOS
 		inputView?.updateValue(value)
 		// #endif
 		// #ifdef APP-HARMONY
@@ -690,13 +696,6 @@
 	// #endif
 
 	// #ifdef APP-ANDROID
-	watch(() => props.value, (newValue : string) => {
-		if (newValue == inputValue.value) return
-		const value = newValue != null ? newValue : ''
-		inputValue.value = normalizeByMaxLength(value.toString())
-		inputView?.updateValue(inputValue.value)
-	})
-
 	watch(() => [
 		style.get('font-size'),
 		style.get('color'),
