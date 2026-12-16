@@ -38,6 +38,14 @@
 | innerHTML | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; iOS: x; HarmonyOS: x<br/>Vapor: Android: x<br/>VDOM: Android: 4.84<br/>VDOM UTS 插件: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: ; iOS: x; HarmonyOS:  | 只读属性,当前元素内部所有子元素（不包括注释节点）的 HTML 内容 |
 
 
+#### uniTagName@unitagname
+
+当需要跨平台判断元素对应的内置组件名称时，推荐使用 `uniTagName`。该属性从 HBuilderX 5.41 起支持 App/Web 蒸汽模式及微信、支付宝小程序的页面 JS 环境，返回模板标签名的大写形式，保留连字符，例如 `IMAGE`、`LIST-VIEW`。
+
+Web 蒸汽模式使用浏览器原生元素，`tagName` 返回实际 DOM 标签名，与组件名称不一定相同。例如 `<image>` 对应元素的 `tagName` 为 `IMG`，`uniTagName` 为 `IMAGE`，因此不应使用 `tagName` 跨平台判断组件名称。
+
+微信、支付宝小程序中，事件目标无法定位到具体元素时会返回占位 UniElement，其 `tagName` 和 `uniTagName` 均为空字符串。需要判断事件目标的组件名称时，建议为目标元素设置 `id`。
+
 #### dataset@dataset
 
 从 5.21 起全平台 dataset 调整为 UniDOMStringMap 类型。[详情](https://doc.dcloud.net.cn/uni-app-x/component/common.html#dataset)
