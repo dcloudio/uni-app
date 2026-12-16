@@ -1,8 +1,14 @@
+export interface ScrollReachBottomState {
+  hasReachBottom: boolean
+  lastScrollHeight: number
+}
+
 export interface CreateScrollListenerOptions {
   onPageScroll?: (scrollTop: number) => void
   onReachBottom?: () => void
   onReachBottomDistance?: number
   scrollElement?: HTMLElement
+  reachBottomState?: ScrollReachBottomState
 }
 export function disableScrollListener(evt: Event) {
   evt.preventDefault()
@@ -15,15 +21,36 @@ export function createScrollListener({
   onReachBottom,
   onReachBottomDistance,
   scrollElement,
+  reachBottomState = { hasReachBottom: false, lastScrollHeight: 0 },
 }: CreateScrollListenerOptions) {
   let ticking = false
-  let hasReachBottom = false
   let reachBottomLocking = true
-  let elementLastScrollHeight = 0
   let elementTestReachBottomTimer: ReturnType<typeof setTimeout>
   let unlockTimer: ReturnType<typeof setTimeout>
   let frame: number | undefined
   let disposed = false
+  const isInReachBottomRange = (
+    scrollTop: number,
+    viewportHeight: number,
+    scrollHeight: number
+  ) =>
+    scrollTop > 0 &&
+    scrollHeight > viewportHeight &&
+    scrollTop + viewportHeight + onReachBottomDistance! >= scrollHeight
+
+  // 重绑时按当前阈值校正旧状态，由后续滚动派发触底事件。
+  if (
+    scrollElement?.isConnected &&
+    reachBottomState.hasReachBottom &&
+    !isInReachBottomRange(
+      scrollElement.scrollTop,
+      scrollElement.clientHeight,
+      scrollElement.scrollHeight
+    )
+  ) {
+    reachBottomState.hasReachBottom = false
+  }
+
   const isReachBottom = () => {
     const { scrollHeight } = scrollElement || document.documentElement
     // 部分浏览器窗口高度变化后document.documentelement.clientheight不会变化，采用window.innerHeight
@@ -31,28 +58,25 @@ export function createScrollListener({
       ? scrollElement.clientHeight
       : window.innerHeight
     const scrollY = scrollElement ? scrollElement.scrollTop : window.scrollY
-    const isBottom =
-      scrollY > 0 &&
-      scrollHeight > windowHeight &&
-      scrollY + windowHeight + onReachBottomDistance! >= scrollHeight
+    const isBottom = isInReachBottomRange(scrollY, windowHeight, scrollHeight)
     // 兼容部分浏览器滚动时scroll事件不触发
     const heightChanged =
       Math.abs(
         scrollHeight -
-          (scrollElement ? elementLastScrollHeight : lastScrollHeight)
+          (scrollElement ? reachBottomState.lastScrollHeight : lastScrollHeight)
       ) > onReachBottomDistance!
-    if (isBottom && (!hasReachBottom || heightChanged)) {
+    if (isBottom && (!reachBottomState.hasReachBottom || heightChanged)) {
       if (scrollElement) {
-        elementLastScrollHeight = scrollHeight
+        reachBottomState.lastScrollHeight = scrollHeight
       } else {
         lastScrollHeight = scrollHeight
       }
-      hasReachBottom = true
+      reachBottomState.hasReachBottom = true
       return true
     }
 
-    if (!isBottom && hasReachBottom) {
-      hasReachBottom = false
+    if (!isBottom) {
+      reachBottomState.hasReachBottom = false
     }
     return false
   }
@@ -63,24 +87,30 @@ export function createScrollListener({
     onPageScroll &&
       onPageScroll(scrollElement ? scrollElement.scrollTop : window.pageYOffset)
     function testReachBottom() {
-      if (isReachBottom()) {
-        onReachBottom && onReachBottom()
+      if (disposed || !isReachBottom()) {
+        return
+      }
+      onReachBottom && onReachBottom()
+      if (!disposed) {
         reachBottomLocking = false
         unlockTimer = setTimeout(function () {
           reachBottomLocking = true
         }, 350)
-        return true
       }
+      return true
     }
-    if (onReachBottom && reachBottomLocking) {
-      if (testReachBottom()) {
+    // onPageScroll 中修改页面配置时，旧监听可能已被同步清理。
+    if (
+      !disposed &&
+      onReachBottom &&
+      reachBottomLocking &&
+      !testReachBottom()
+    ) {
+      // 解决部分浏览器滚动中js获取窗口高度不准确导致的问题
+      if (scrollElement) {
+        elementTestReachBottomTimer = setTimeout(testReachBottom, 300)
       } else {
-        // 解决部分浏览器滚动中js获取窗口高度不准确导致的问题
-        if (scrollElement) {
-          elementTestReachBottomTimer = setTimeout(testReachBottom, 300)
-        } else {
-          testReachBottomTimer = setTimeout(testReachBottom, 300)
-        }
+        testReachBottomTimer = setTimeout(testReachBottom, 300)
       }
     }
     ticking = false

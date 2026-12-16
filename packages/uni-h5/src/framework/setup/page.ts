@@ -14,6 +14,7 @@ import { ShapeFlags } from '@vue/shared'
 import { type RouteLocationNormalizedLoaded, useRoute } from 'vue-router'
 import {
   type CreateScrollListenerOptions,
+  type ScrollReachBottomState,
   createScrollListener,
   getPageInstanceByChild,
   initPageInternalInstance,
@@ -376,6 +377,13 @@ let documentScrollScope: EffectScope | undefined
 
 //#if _X_VAPOR_
 const pageScrollCleanups = new WeakMap<ComponentInternalInstance, () => void>()
+const pageReachBottomStates = new WeakMap<HTMLElement, ScrollReachBottomState>()
+
+export function disposeVaporPageScrollListener(
+  instance: ComponentInternalInstance
+) {
+  pageScrollCleanups.get(instance)?.()
+}
 
 function initVaporPageScrollListener(
   instance: ComponentInternalInstance,
@@ -386,6 +394,9 @@ function initVaporPageScrollListener(
   let disposed = false
   let removeListeners: (() => void) | undefined
   const cleanup = () => {
+    if (disposed) {
+      return
+    }
     disposed = true
     removeListeners?.()
   }
@@ -393,7 +404,7 @@ function initVaporPageScrollListener(
   if (!previousCleanup) {
     instance.scope.run(() =>
       onScopeDispose(() => {
-        pageScrollCleanups.get(instance)?.()
+        disposeVaporPageScrollListener(instance)
         pageScrollCleanups.delete(instance)
       })
     )
@@ -405,7 +416,7 @@ function initVaporPageScrollListener(
       return
     }
     const pageBody = getPageBody(instance)
-    if (!pageBody) {
+    if (!pageBody?.isConnected) {
       return
     }
     const { onPageScroll, onReachBottom } = instance
@@ -421,16 +432,27 @@ function initVaporPageScrollListener(
       )
     }
     if (onReachBottom?.length) {
+      // 缓存页恢复滚动位置会派发 scroll，重绑监听时沿用同一正文的触底状态。
+      let reachBottomState = pageReachBottomStates.get(pageBody)
+      if (!reachBottomState) {
+        reachBottomState = { hasReachBottom: false, lastScrollHeight: 0 }
+        pageReachBottomStates.set(pageBody, reachBottomState)
+      }
+      opts.reachBottomState = reachBottomState
       opts.onReachBottom = () =>
         UniViewJSBridge.publishHandler(ON_REACH_BOTTOM, {}, pageId)
+    } else {
+      pageReachBottomStates.delete(pageBody)
     }
     let listener: ReturnType<typeof createScrollListener> | undefined
+    // 同步重绑以使用修改阈值时的滚动位置校正触底状态。
     const stopWatch = watch(
       [() => pageMeta.disableScroll, () => pageMeta.onReachBottomDistance],
       ([disableScroll, onReachBottomDistance]) => {
         if (listener) {
           pageBody.removeEventListener('scroll', listener)
           listener.dispose()
+          listener = undefined
         }
         if (!disableScroll && (opts.onPageScroll || opts.onReachBottom)) {
           opts.onReachBottomDistance =
@@ -439,7 +461,7 @@ function initVaporPageScrollListener(
           pageBody.addEventListener('scroll', listener)
         }
       },
-      { immediate: true }
+      { immediate: true, flush: 'sync' }
     )
     removeListeners = () => {
       stopWatch()

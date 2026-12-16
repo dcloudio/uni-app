@@ -20,7 +20,14 @@ describe('Web 页面滚动', () => {
   let pageScrollTo: Function
   let legacyPageScrollTo: Function
   let initPageScrollListener: Function
-  let loadPageScrollListener: (vapor: boolean, x: boolean) => Function
+  let disposeVaporPageScrollListener: Function
+  let loadPageScrollSetup: (
+    vapor: boolean,
+    x: boolean
+  ) => {
+    initPageScrollListener: Function
+    disposeVaporPageScrollListener: Function
+  }
   let vue: typeof import('vue')
   const publishHandler = jest.fn()
   const pageScopes: EffectScope[] = []
@@ -97,7 +104,7 @@ describe('Web 页面滚动', () => {
       '../../x/service/api/route/utils': {},
       '../../x/framework/setup/page': {},
     }
-    loadPageScrollListener = (vapor, x) => {
+    loadPageScrollSetup = (vapor, x) => {
       const exports = {} as any
       new Function(
         'require',
@@ -107,9 +114,11 @@ describe('Web 页面滚动', () => {
         'UniViewJSBridge',
         pageCode
       )((id: string) => imports[id], exports, vapor, x, { publishHandler })
-      return exports.initPageScrollListener
+      return exports
     }
-    initPageScrollListener = loadPageScrollListener(true, true)
+    const pageSetup = loadPageScrollSetup(true, true)
+    initPageScrollListener = pageSetup.initPageScrollListener
+    disposeVaporPageScrollListener = pageSetup.disposeVaporPageScrollListener
   })
 
   beforeEach(() => {
@@ -488,6 +497,137 @@ describe('Web 页面滚动', () => {
     expect(publishHandler).not.toHaveBeenCalled()
   })
 
+  test('缓存页返回时恢复已触底的滚动位置，滚离后再次触底才派发事件', async () => {
+    const body = createBody()
+    const scope = vue.effectScope()
+    pageScopes.push(scope)
+    const instance = {
+      body,
+      scope,
+      proxy: { $basePage: { id: 1 } },
+      onPageScroll: [() => {}],
+      onReachBottom: [() => {}],
+    }
+    const meta = vue.reactive({ navigationBar: {} })
+    const scroll = (top: number) => {
+      body.scrollTop = top
+      body.dispatchEvent(new dom.window.Event('scroll'))
+      frame()
+    }
+
+    initPageScrollListener(instance, meta)
+    await vue.nextTick()
+    scroll(760)
+    expect(publishHandler.mock.calls).toEqual([
+      ['onPageScroll', { scrollTop: 760 }, 1],
+      ['onReachBottom', {}, 1],
+    ])
+    jest.advanceTimersByTime(350)
+    scroll(800)
+    expect(jest.getTimerCount()).toBe(1)
+    publishHandler.mockClear()
+
+    // 触底区内滚动后立即切页，模拟正文脱离文档后丢失滚动位置和尺寸。
+    Object.defineProperties(body, {
+      clientHeight: { get: () => (body.isConnected ? 200 : 0) },
+      scrollHeight: { get: () => (body.isConnected ? 1000 : 0) },
+    })
+    disposeVaporPageScrollListener(instance)
+    body.remove()
+    body.scrollTop = 0
+    jest.advanceTimersByTime(300)
+
+    // 缓存期间动态注册滚动 hook 时，脱离文档的正文不重新绑定。
+    initPageScrollListener(instance, meta)
+    await vue.nextTick()
+    scroll(0)
+    expect(publishHandler).not.toHaveBeenCalled()
+
+    // 缓存页激活时重绑监听，浏览器恢复滚动位置后派发 scroll。
+    document.body.appendChild(body)
+    body.scrollTop = 800
+    initPageScrollListener(instance, meta)
+    await vue.nextTick()
+    scroll(800)
+    jest.advanceTimersByTime(350)
+    expect(publishHandler.mock.calls).toEqual([
+      ['onPageScroll', { scrollTop: 800 }, 1],
+    ])
+
+    publishHandler.mockClear()
+    scroll(400)
+    scroll(800)
+    expect(publishHandler.mock.calls).toEqual([
+      ['onPageScroll', { scrollTop: 400 }, 1],
+      ['onPageScroll', { scrollTop: 800 }, 1],
+      ['onReachBottom', {}, 1],
+    ])
+  })
+
+  test.each([
+    [720, 760, 1],
+    [760, 780, 0],
+  ])(
+    '缩小触底阈值时按当前位置校正状态（原滚动位置 %i）',
+    async (top, nextTop, calls) => {
+      const body = createBody()
+      const scope = vue.effectScope()
+      pageScopes.push(scope)
+      const instance = {
+        body,
+        scope,
+        proxy: { $basePage: { id: 1 } },
+        onReachBottom: [() => {}],
+      }
+      const meta = vue.reactive({
+        navigationBar: {},
+        onReachBottomDistance: 100,
+      })
+      initPageScrollListener(instance, meta)
+      await vue.nextTick()
+      body.scrollTop = top
+      body.dispatchEvent(new dom.window.Event('scroll'))
+      frame()
+      expect(publishHandler.mock.calls).toEqual([['onReachBottom', {}, 1]])
+      jest.advanceTimersByTime(350)
+      publishHandler.mockClear()
+
+      meta.onReachBottomDistance = 50
+      pageScrollTo({ scrollTop: nextTop, duration: 0 }, { resolve })
+      await vue.nextTick()
+      body.dispatchEvent(new dom.window.Event('scroll'))
+      frame()
+      jest.advanceTimersByTime(300)
+      expect(publishHandler).toHaveBeenCalledTimes(calls)
+    }
+  )
+
+  test('滚动回调同步缩小阈值后，旧监听停止触底检查', async () => {
+    const body = createBody()
+    const scope = vue.effectScope()
+    pageScopes.push(scope)
+    const instance = {
+      body,
+      scope,
+      proxy: { $basePage: { id: 1 } },
+      onPageScroll: [() => {}],
+      onReachBottom: [() => {}],
+    }
+    const meta = vue.reactive({ navigationBar: {}, onReachBottomDistance: 100 })
+    initPageScrollListener(instance, meta)
+    await vue.nextTick()
+    publishHandler.mockImplementationOnce(() => {
+      meta.onReachBottomDistance = 50
+    })
+    body.scrollTop = 720
+    body.dispatchEvent(new dom.window.Event('scroll'))
+    frame()
+    jest.advanceTimersByTime(300)
+    expect(publishHandler.mock.calls).toEqual([
+      ['onPageScroll', { scrollTop: 720 }, 1],
+    ])
+  })
+
   test('弹页子组件后续注册的滚动与触底 hook 持续更新本页监听', async () => {
     const body = createBody()
     const scope = vue.effectScope()
@@ -499,11 +639,14 @@ describe('Web 页面滚动', () => {
       type: {},
       attrs: {},
     } as any
+    let beforeDeactivate: (() => void) | undefined
     const lifecycle = {
       onBeforeMount: () => {},
       onMounted: () => {},
       onBeforeActivate: () => {},
-      onBeforeDeactivate: () => {},
+      onBeforeDeactivate: (hook: () => void) => {
+        beforeDeactivate = hook
+      },
       onBeforeUnmount: () => {},
     }
     const imports: Record<string, any> = {
@@ -529,6 +672,7 @@ describe('Web 页面滚动', () => {
         initPage: () => {},
         getPage$BasePage: () => instance.proxy.$basePage,
         initPageScrollListener,
+        disposeVaporPageScrollListener,
       },
       './provide': {
         usePageRoute: () => ({ query: {} }),
@@ -582,13 +726,18 @@ describe('Web 页面滚动', () => {
     body.dispatchEvent(new dom.window.Event('scroll'))
     frame()
     expect(publishHandler).toHaveBeenCalledWith('onReachBottom', {}, -2)
+    publishHandler.mockClear()
+    beforeDeactivate!()
+    body.dispatchEvent(new dom.window.Event('scroll'))
+    frame()
+    expect(publishHandler).not.toHaveBeenCalled()
     scope.stop()
   })
 
   test.each([false, true])(
     '非蒸汽禁滚页保留触摸默认行为并拦截页面回弹事件（uni-app x=%s）',
     (x) => {
-      const init = loadPageScrollListener(false, x)
+      const { initPageScrollListener: init } = loadPageScrollSetup(false, x)
       const scrollable = createLegacyPage(1)
       const disabled = createLegacyPage(2, true)
       init(scrollable.instance, scrollable.meta)
@@ -621,7 +770,7 @@ describe('Web 页面滚动', () => {
   )
 
   test('非蒸汽页面动态禁滚后清理触底检查，恢复时重新监听页面滚动', async () => {
-    const init = loadPageScrollListener(false, true)
+    const { initPageScrollListener: init } = loadPageScrollSetup(false, true)
     const { instance, meta } = createLegacyPage(1)
     const scrollHeight = jest
       .spyOn(document.documentElement, 'scrollHeight', 'get')
