@@ -23376,6 +23376,7 @@ function initUniElement(root, tagName) {
 	const instance = getCurrentInstance();
 	if (!instance) return;
 	if (instance.type.props) {
+		if (root.__uniProps && root.__uniProps !== instance.props) root.__uniInnerProps = root.__uniProps;
 		root.__uniProps = instance.props;
 		root.getAttribute = getUniAttribute;
 	}
@@ -23389,6 +23390,9 @@ function getUniAttribute(name) {
 		const key = camelize$1(name);
 		if (hasOwn(props, key)) {
 			const value = props[key];
+			if (value != null) return value + "";
+		} else if (this.__uniInnerProps && hasOwn(this.__uniInnerProps, key)) {
+			const value = this.__uniInnerProps[key];
 			if (value != null) return value + "";
 		}
 	}
