@@ -425,6 +425,10 @@
 		return false
 		// #endif
 	})
+	// 页面尺寸变化（横竖屏切换）时通知各图片复位缩放并按新尺寸重算展示效果
+	onResize((options : OnResizeOptions) => {
+		uni.$emit("__UNIPREVIEWIMAGERESIZE")
+	})
 	// #endif
 	// #ifndef VUE3-VAPOR
 	onUnload(() => {
@@ -459,6 +463,10 @@
 		// #ifndef APP-ANDROID
 		return false
 		// #endif
+	})
+	// 页面尺寸变化（横竖屏切换）时通知各图片复位缩放并按新尺寸重算展示效果
+	onResize((options : OnResizeOptions) => {
+		uni.$emit("__UNIPREVIEWIMAGERESIZE")
 	})
 	// #endif
 </script>

@@ -20,7 +20,7 @@
 </template>
 
 <script setup lang="ts">
-	import { ref, watch, onMounted } from 'vue'
+	import { ref, watch, onMounted, onUnmounted } from 'vue'
 	import { Friction } from './Friction'
 	// #ifdef APP-ANDROID
 	// import View from "android.view.View"
@@ -126,7 +126,9 @@
 	const imageLeft = ref<number>(0)
 	/* 是否需要动画 */
 	const withAnimation = ref(false)
+	const imageWidth = ref<number>(0)
 	const imageHeight = ref<number>(0)
+	let imageRatio = 0
 	const historyX = ref<Array<number>>([0, 0])
 	const historyY = ref<Array<number>>([0, 0])
 	const historyT = ref<Array<number>>([0, 0])
@@ -147,7 +149,6 @@
 	const clickTimeoutId = ref<number>(-1)
 	const transformOrigin = ref<Array<number>>([0, 0])
 	const loadingFinished = ref(false)
-	const devicePixelRatio = ref<number>(0)
 	const loadError = ref(false)
 	const language = ref("zh-Hans")
 	const isPreviewImaqeClosed = ref(false)
@@ -161,18 +162,16 @@
 	const getSrcLocalPath = (url : string) => {
 		srcPath.value = url
 	}
-	const resetImageState = () => {
+	// 仅复位缩放、位移等手势相关状态，保留加载状态，供横竖屏切换复用。
+	const resetTransformState = () => {
 		cancelAnimationFrame(requestId.value)
 		clearTimeout(clickTimeoutId.value)
 		clearTimeout(longPressActionTimeoutId.value)
-		loadingFinished.value = false
-		loadError.value = false
 		imageMode.value = "aspectFit"
 		scaleSize.value = 1
 		imageTop.value = 0
 		imageMarginTop.value = 0
 		imageLeft.value = 0
-		imageHeight.value = 0
 		withAnimation.value = false
 		historyX.value = [0, 0]
 		historyY.value = [0, 0]
@@ -197,8 +196,16 @@
 		imageView.value?.style.setProperty("transform-origin", "0px 0px")
 		imageView.value?.style.setProperty("transform", "translate(0px,0px) scale(1)")
 	}
+	const resetImageState = () => {
+		loadingFinished.value = false
+		loadError.value = false
+		imageWidth.value = 0
+		imageHeight.value = 0
+		resetTransformState()
+	}
 	// Watch
 	watch(() : string => props.src, (newValue : string, oldValue : string) => {
+		imageRatio = 0
 		if (props.resetOnSrcChange) {
 			resetImageState()
 		}
@@ -233,18 +240,48 @@
 		// #ifdef APP-ANDROID
 		// androidView.value = (mask.value as UniElement | null)?.getAndroidView() as View | null
 		// #endif
-		var dpr = uni.getDeviceInfo({ filter: ["devicePixelRatio"] }).devicePixelRatio
-		if (dpr == null) {
-			devicePixelRatio.value = 1
-		} else {
-			devicePixelRatio.value = dpr
-		}
 		const systemInfo = uni.getSystemInfoSync()
 		language.value = systemInfo.appLanguage
 		// #ifdef WEB
 		language.value = uni.getLocale()
 		// #endif
+		uni.$on("__UNIPREVIEWIMAGERESIZE", onPreviewImageResize)
 	})
+
+	onUnmounted(() => {
+		uni.$off("__UNIPREVIEWIMAGERESIZE", onPreviewImageResize)
+	})
+
+	// 横竖屏切换：先复位缩放/位移，再按新的屏幕尺寸重算默认展示效果。
+	const onPreviewImageResize = () => {
+		if (isPreviewImaqeClosed.value) return
+		resetTransformState()
+		requestAnimationFrame(() => {
+			if (isPreviewImaqeClosed.value) return
+			refreshImageLayout()
+		})
+	}
+
+	const refreshImageLayout = () => {
+		if (imageRatio <= 0) {
+			return
+		}
+		const rect = (mask.value as UniElement | null)?.getBoundingClientRect()
+		if (rect == null || rect.width <= 0 || rect.height <= 0) {
+			return
+		}
+		screenWidth.value = rect.width
+		screenHeight.value = rect.height
+		// 按原图高宽比判定长图，铺满宽度后超出视口的部分可竖向滑动。
+		const threshold = rect.height >= rect.width ? 2.2 : 2.5
+		const fittedHeight = rect.width * imageRatio
+		const scrollable = imageRatio > threshold && fittedHeight > rect.height
+		imageWidth.value = scrollable || fittedHeight <= rect.height ? rect.width : rect.height / imageRatio
+		imageHeight.value = scrollable ? fittedHeight : Math.min(fittedHeight, rect.height)
+		imageMarginTop.value = (rect.height - imageHeight.value) / 2
+		imageMode.value = scrollable ? "aspectFill" : "aspectFit"
+		imageView.value?.style.setProperty("height", scrollable ? fittedHeight + "px" : "100%")
+	}
 
 	// Methods
 	const previewImageError = (e : UniImageErrorEvent) => {
@@ -374,25 +411,16 @@
 		// #endif
 	}
 
-	const shouldDelegateMoveToParent = (slideX : number, slideY : number) => {
-		if (scaleSize.value <= 1 || screenWidth.value <= 0) {
-			return false
-		}
-		if (Math.abs(slideX) <= Math.abs(slideY)) {
-			return false
-		}
-		var maxLeft = transformOrigin.value[0] * (scaleSize.value - 1)
-		var minLeft = screenWidth.value - (transformOrigin.value[0] + (screenWidth.value - transformOrigin.value[0]) * scaleSize.value)
-		return (imageLeft.value >= maxLeft && slideX > 0) || (imageLeft.value <= minLeft && slideX < 0)
+	const getHorizontalBounds = () => {
+		// 补偿缩放原点偏移，再按图片实际超出视口的宽度向两侧平分拖动范围。
+		const center = (transformOrigin.value[0] - screenWidth.value / 2) * (scaleSize.value - 1)
+		const range = Math.max(0, imageWidth.value * scaleSize.value - screenWidth.value) / 2
+		return { min: center - range, max: center + range }
 	}
 
-	const isAtHorizontalBoundary = () : boolean => {
-		if (scaleSize.value <= 1 || screenWidth.value <= 0) {
-			return false
-		}
-		var maxLeft = transformOrigin.value[0] * (scaleSize.value - 1)
-		var minLeft = screenWidth.value - (transformOrigin.value[0] + (screenWidth.value - transformOrigin.value[0]) * scaleSize.value)
-		return imageLeft.value >= maxLeft || imageLeft.value <= minLeft
+	const isAtHorizontalBoundary = (slideX : number = 0) : boolean => {
+		const bounds = getHorizontalBounds()
+		return (slideX >= 0 && imageLeft.value >= bounds.max) || (slideX <= 0 && imageLeft.value <= bounds.min)
 	}
 
 	const delegateCurrentMoveToParent = (e : PreviewPointerEvent, currentSlideTouch : PreviewTouch) => {
@@ -420,6 +448,9 @@
 				var point1 = e.touches[0]
 				var point2 = e.touches[1]
 				originalCenterX = (point1.clientX + point2.clientX) / 2
+				if (imageWidth.value * scaleSize.value <= screenWidth.value) {
+					originalCenterX = screenWidth.value / 2
+				}
 				originalCenterY = (point1.clientY + point2.clientY) / 2
 				if ((scaleSize.value * imageHeight.value) < screenHeight.value) {
 					originalCenterY = screenHeight.value / 2
@@ -436,7 +467,7 @@
 				}
 			} else if (e.type == "touchend") {
 				if (inDoubleTapMode.value && scaleSize.value == 2 && lastSlideTouch.value != null && lastSlideTouch.value!.length == 1) {
-					originalCenterX = lastSlideTouch.value![0].clientX
+					originalCenterX = imageWidth.value * scaleSize.value <= screenWidth.value ? screenWidth.value / 2 : lastSlideTouch.value![0].clientX
 					originalCenterY = lastSlideTouch.value![0].clientY
 					if ((scaleSize.value * imageHeight.value) < screenHeight.value) {
 						originalCenterY = screenHeight.value / 2
@@ -453,13 +484,15 @@
 	const updateStyle = (e : PreviewPointerEvent | null, xDistance : number, yDistance : number) => {
 		caculatorTransformOrigin(e)
 		if (1 < scaleSize.value) {
-			var minLeft = screenWidth.value - (transformOrigin.value[0] + (screenWidth.value - transformOrigin.value[0]) * scaleSize.value)
-			var maxLeft = transformOrigin.value[0] * (scaleSize.value - 1)
-			if (imageLeft.value > maxLeft) {
-				imageLeft.value = maxLeft
+			const bounds = getHorizontalBounds()
+			if (bounds.min == bounds.max) {
+				imageLeft.value = bounds.min
+				preventDefaultScall(e)
+			} else if (imageLeft.value > bounds.max) {
+				imageLeft.value = bounds.max
 				onInterceptTouchEvent(e)
-			} else if (imageLeft.value < minLeft) {
-				imageLeft.value = minLeft
+			} else if (imageLeft.value < bounds.min) {
+				imageLeft.value = bounds.min
 				onInterceptTouchEvent(e)
 			} else {
 				preventDefaultScall(e)
@@ -582,7 +615,7 @@
 	}
 
 	const handleMove = (e : PreviewPointerEvent) => {
-		if (isPreviewImaqeClosed.value) return
+		if (isPreviewImaqeClosed.value || downPoint.value == null) return
 		if (e.touches.length == 1) {
 			var currentSlideTouch = e.touches[0]
 			if (delegateMoveToParent.value) {
@@ -612,11 +645,6 @@
 			if (lastSlideTouch.value != null) {
 				var slideX = (currentSlideTouch.clientX - lastSlideTouch.value![0].clientX)
 				var slideY = (currentSlideTouch.clientY - lastSlideTouch.value![0].clientY)
-				if (shouldDelegateMoveToParent(slideX, slideY)) {
-					// 放大图到达横向边界后，继续向外滑动需要交给 swiper 翻页。
-					delegateCurrentMoveToParent(e, currentSlideTouch)
-					return
-				}
 				var downX = Math.abs(currentSlideTouch.clientX - downPoint.value!.x)
 				var downY = Math.abs(currentSlideTouch.clientY - downPoint.value!.y)
 				if (downX > DEFAULT_DISTANCE || downY > DEFAULT_DISTANCE) {
@@ -624,6 +652,13 @@
 					clearTimeout(longPressActionTimeoutId.value)
 					var handledByImage = false
 					if (scaleSize.value > 1) {
+						const fitsWidth = imageWidth.value * scaleSize.value <= screenWidth.value
+						const turnPage = fitsWidth ? downX > downY && !swiperTouchDisabled.value
+							: Math.abs(slideX) > Math.abs(slideY) && isAtHorizontalBoundary(slideX)
+						if (turnPage && !scaleGestureInProgress.value) {
+							delegateCurrentMoveToParent(e, currentSlideTouch)
+							return
+						}
 						setSwiperTouchDisabled(true)
 						imageLeft.value = imageLeft.value + slideX
 						imageTop.value = imageTop.value + slideY;
@@ -688,8 +723,14 @@
 	}
 
 	const handleEnd = (e : PreviewPointerEvent) => {
-		if (isPreviewImaqeClosed.value) return
-
+		if (isPreviewImaqeClosed.value || downPoint.value == null) return
+		// 已交给 swiper 的滑动不再触发图片的单击、双击或惯性动画。
+		if (delegateMoveToParent.value) {
+			delegateMoveToParent.value = false
+			lastSlideTouch.value = null
+			lastTouchEndTime.value = 0
+			return
+		}
 
 		const wasScaleMode = inScaleMode.value || scaleGestureActive.value || scaleGestureInProgress.value
 		if (wasScaleMode) {
@@ -910,37 +951,11 @@
 	}
 	// #endif
 
-	const caculatorImageSize = (imgWidth : number, imgHeight : number) => {
-		var scaleImageSize = (imgHeight / (imgWidth / screenWidth.value))
-		if (scaleImageSize > screenHeight.value) {
-			imageHeight.value = scaleImageSize
-			imageMode.value = "aspectFill"
-			imageView.value?.style.setProperty("height", scaleImageSize + "px")
-		} else {
-			imageMode.value = "aspectFit"
-			imageView.value?.style.setProperty("height", "100%")
-		}
-		imageMarginTop.value = (screenHeight.value - scaleImageSize) / 2
-		imageHeight.value = scaleImageSize
-	}
-
 	const onImageLoad = (e : UniImageLoadEvent) => {
+		imageRatio = e.detail.width > 0 ? e.detail.height / e.detail.width : 0
 		(mask.value as UniElement | null)?.style.setProperty("point-events", "none")
 		uni.createSelectorQuery().in(instance).select('.uni-preview-image-patch').boundingClientRect().exec((ret) => {
-			if (ret.length == 1) {
-				var rect = mask.value!.getBoundingClientRect()
-				screenHeight.value = rect.height
-				screenWidth.value = rect.width
-				if(devicePixelRatio.value == 0) {
-					var dpr = uni.getDeviceInfo({ filter: ["devicePixelRatio"] }).devicePixelRatio
-					if (dpr == null) {
-						devicePixelRatio.value = 1
-					} else {
-						devicePixelRatio.value = dpr
-					}
-				}
-				caculatorImageSize(e.detail.width / devicePixelRatio.value, e.detail.height / devicePixelRatio.value)
-			}
+			if (ret.length == 1) refreshImageLayout()
 		})
 		loadingFinished.value = true
 	}
