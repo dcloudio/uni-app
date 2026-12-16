@@ -88,6 +88,24 @@
           "swift": false,
           "arkts": false
         }
+      },
+      "setSplashAd": {
+        "name": "setSplashAd",
+        "app": {
+          "js": false,
+          "kotlin": true,
+          "swift": true,
+          "arkts": false
+        }
+      },
+      "getSplashAd": {
+        "name": "getSplashAd",
+        "app": {
+          "js": false,
+          "kotlin": true,
+          "swift": true,
+          "arkts": false
+        }
       }
     },
     "components": [
