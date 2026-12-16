@@ -31,7 +31,15 @@ import {
 } from '@dcloudio/uni-cli-shared'
 import { compileI18nJsonStr } from '@dcloudio/uni-i18n'
 import type { ResolvedConfig } from 'vite'
-import { ElementTypes, NodeTypes } from '@vue/compiler-core'
+import { parseExpression } from '@babel/parser'
+import {
+  type ElementNode,
+  ElementTypes,
+  type ExpressionNode,
+  NodeTypes,
+  isStaticExp,
+  unwrapTSNode,
+} from '@vue/compiler-core'
 import { checkAndroidUasmCopy } from './android/uasm'
 import { MIN_RUNTIME_VERSION } from './minRuntimeVersion'
 import { getUniCompilerRuleVersion } from './compilerRuleVersion'
@@ -48,6 +56,7 @@ function isProduction() {
 
 export function createUniOptions(platform: AppPlatform): UniVitePlugin['uni'] {
   const isDom2 = process.env.UNI_APP_X_DOM2 === 'true'
+  const collectComponent = createComponentCollector(platform)
   return {
     compiler: isDom2 ? require('@dcloudio/compiler-vapor-dom2') : undefined,
     copyOptions() {
@@ -142,7 +151,7 @@ export function createUniOptions(platform: AppPlatform): UniVitePlugin['uni'] {
                       platform === 'app-android' ? 'kotlin' : 'swift'
                     )
                   ) {
-                    addExtApiComponents([node.tag])
+                    collectComponent(node)
                   }
                 }
               },
@@ -346,6 +355,61 @@ export function getGlobalPageOrientation() {
 }
 
 const extApiComponents: Set<string> = new Set()
+// 和组件名一起收集，一次发行中任一实例需要额外依赖即可。
+export const componentModes = { richTextNative: false, cameraScanCode: false }
+
+export function createComponentCollector(platform: AppPlatform) {
+  const collectModes =
+    platform !== 'app-harmony' &&
+    process.env.UNI_APP_X_DOM2 === 'true' &&
+    process.env.NODE_ENV === 'production'
+  return (node: ElementNode) => {
+    extApiComponents.add(node.tag)
+    if (!collectModes) return
+    if (node.tag === 'rich-text') {
+      componentModes.richTextNative ||= mayUseNonDefaultMode(node, 'web')
+    } else if (node.tag === 'camera') {
+      componentModes.cameraScanCode ||= mayUseNonDefaultMode(node, 'normal')
+    }
+  }
+}
+
+function getStringLiteral(exp?: ExpressionNode) {
+  if (exp?.type !== NodeTypes.SIMPLE_EXPRESSION) return
+  if (exp.isStatic) return exp.content
+  // 复用 Vue 的 AST，未解析的普通字符串和变量无需进入 Babel。
+  if (!exp.ast) {
+    if (!/^\s*['"`(/<]/.test(exp.content)) return
+    const literal = /^\s*(['"`])(\w+)\1\s*$/.exec(exp.content)
+    if (literal) return literal[2]
+  }
+  try {
+    const ast = unwrapTSNode(
+      exp.ast || parseExpression(exp.content, { plugins: ['typescript'] })
+    )
+    if (ast.type === 'StringLiteral') return ast.value
+    if (ast.type === 'TemplateLiteral' && !ast.expressions.length) {
+      return ast.quasis[0].value.cooked
+    }
+  } catch {
+    // 无法静态解析时保留依赖，表达式错误由模板编译器处理。
+  }
+}
+
+function mayUseNonDefaultMode(node: ElementNode, defaultMode: string) {
+  return node.props.some((prop) => {
+    if (prop.type === NodeTypes.ATTRIBUTE) {
+      return prop.name === 'mode' && prop.value?.content !== defaultMode
+    }
+    const { name, arg, exp } = prop
+    // v-model:mode 也会传入 mode，无参数的 v-model 仅绑定 modelValue。
+    if (name !== 'bind' && !(name === 'model' && arg)) return false
+    // 对象绑定和动态参数都可能在运行时传入 mode。
+    if (!arg || !isStaticExp(arg)) return true
+    return arg.content === 'mode' && getStringLiteral(exp) !== defaultMode
+  })
+}
+
 export function addExtApiComponents(components: string[]) {
   components.forEach((component) => {
     extApiComponents.add(component)
