@@ -10,10 +10,22 @@ import {
 } from '@dcloudio/uni-cli-shared'
 import type { CliOptions } from '.'
 import { addConfigFile, cleanOptions } from './utils'
+import { installViteCssPatch } from './viteCssPatch'
 import type { RollupWatcher, RollupWatcherEvent } from 'rollup'
 
 export async function buildByVite(inlineConfig: InlineConfig) {
-  return import('vite').then(({ build }) => build(inlineConfig))
+  const platform = process.env.UNI_PLATFORM
+  const hook =
+    (platform === 'h5' || platform === 'web') && isNormalCompileTarget()
+      ? installViteCssPatch()
+      : undefined
+  try {
+    const { build } = await import('vite')
+    return await build(inlineConfig)
+  } finally {
+    // Vite 已提前加载或构建失败时，清理未命中的加载钩子。
+    hook?.deregister()
+  }
 }
 
 function onBuildEvent(
