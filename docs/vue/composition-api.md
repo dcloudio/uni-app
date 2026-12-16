@@ -2495,8 +2495,20 @@ const stopEffectScope = () => scope.stop()
 <template>
   <view class="p-15">
     <view class="flex justify-between flex-row mb-10">
-      <text>hasCurrentScope:</text>
-      <text id="has-current-scope">{{ hasCurrentScope }}</text>
+      <text>isCurrentScope:</text>
+      <text id="is-current-scope">{{ isCurrentScope }}</text>
+    </view>
+    <view class="flex justify-between flex-row mb-10">
+      <text>restoredAfterRun:</text>
+      <text id="restored-after-run">{{ restoredAfterRun }}</text>
+    </view>
+    <view class="flex justify-between flex-row mb-10">
+      <text>scopeDuringDispose:</text>
+      <text id="scope-during-dispose">{{ scopeDuringDispose }}</text>
+    </view>
+    <view class="flex justify-between flex-row mb-10">
+      <text>restoredAfterStop:</text>
+      <text id="restored-after-stop">{{ restoredAfterStop }}</text>
     </view>
     <button id="create-scope-btn" class="mt-10" @click="createScope">
       create scope
@@ -2505,14 +2517,34 @@ const stopEffectScope = () => scope.stop()
 </template>
 
 <script setup lang="uts">
-const hasCurrentScope = ref(false);
+const isCurrentScope = ref(false)
+const restoredAfterRun = ref(false)
+const scopeDuringDispose = ref('')
+const restoredAfterStop = ref(false)
 
 const createScope = () => {
-  const scope = effectScope();
-  scope.run(() => {
-    hasCurrentScope.value = getCurrentScope() !== null;
-  });
-};
+  const outerScope = effectScope()
+  outerScope.run(() => {
+    const innerScope = effectScope()
+    innerScope.run(() => {
+      isCurrentScope.value = getCurrentScope() === innerScope
+      onScopeDispose(() => {
+        const currentScope = getCurrentScope()
+        if (currentScope === innerScope) {
+          scopeDuringDispose.value = 'stopping'
+        } else if (currentScope === outerScope) {
+          scopeDuringDispose.value = 'previous'
+        } else {
+          scopeDuringDispose.value = 'unexpected'
+        }
+      })
+    })
+    restoredAfterRun.value = getCurrentScope() === outerScope
+    innerScope.stop()
+    restoredAfterStop.value = getCurrentScope() === outerScope
+  })
+  outerScope.stop()
+}
 </script>
 
 ```
@@ -2533,8 +2565,8 @@ const createScope = () => {
 <template>
   <view class="p-15">
     <view class="flex justify-between flex-row mb-10">
-      <text>hasCurrentScope:</text>
-      <text id="has-current-scope">{{ hasCurrentScope }}</text>
+      <text>disposeCount:</text>
+      <text id="dispose-count">{{ disposeCount }}</text>
     </view>
     <button id="create-scope-btn" class="mt-10" @click="createScope">
       create scope
@@ -2546,16 +2578,15 @@ const createScope = () => {
 </template>
 
 <script setup lang="uts">
-const hasCurrentScope = ref(false)
+const disposeCount = ref(0)
 
 let scope = null as EffectScope | null
 
 const createScope = () => {
   scope = effectScope();
   (scope as EffectScope).run(() => {
-    hasCurrentScope.value = getCurrentScope() != null
     onScopeDispose(() => {
-      hasCurrentScope.value = getCurrentScope() != null
+      disposeCount.value++
     })
   })
 }
