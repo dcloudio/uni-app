@@ -1224,6 +1224,7 @@ function init(){
 	const isFirstInit = !initd
 	if(isFirstInit){
 		initd = true
+		// #ifndef WEB
 		const wrapperHeight = wrapper.value!.style.getPropertyValue('height')
 		if (wrapperHeight.length > 0 && wrapperHeight !== 'auto') {
 			initHasFixedHeight = true
@@ -1234,7 +1235,12 @@ function init(){
 		if (!initHasFixedHeight && containerHeight <= 0) {
 			containerHeight = 0
 		}
+		// #endif
 	}
+	// #ifdef WEB
+	// 行内样式不包含 CSS 类设置的高度，首次显示和尺寸变化时都以实测高度为准。
+	initHasFixedHeight = containerHeight > 0
+	// #endif
 
 	initSliders()
 	if (sliders == null) return

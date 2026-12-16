@@ -22167,17 +22167,8 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
       const isFirstInit = !initd;
       if (isFirstInit) {
         initd = true;
-        const wrapperHeight = wrapper.value.style.getPropertyValue("height");
-        if (wrapperHeight.length > 0 && wrapperHeight !== "auto") {
-          initHasFixedHeight = true;
-          if (containerHeight <= 0) {
-            containerHeight = parsePxRpx(wrapperHeight);
-          }
-        }
-        if (!initHasFixedHeight && containerHeight <= 0) {
-          containerHeight = 0;
-        }
       }
+      initHasFixedHeight = containerHeight > 0;
       initSliders();
       if (sliders == null)
         return;
