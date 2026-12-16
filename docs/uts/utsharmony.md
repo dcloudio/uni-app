@@ -27,8 +27,9 @@
 **uni-app x 兼容性 <Help />**
 | 运行环境 | HarmonyOS |
 | --- | --- |
-| Vapor | 5.21 |
-| VDOM | 5.21 |
+| uni-app x | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -61,9 +62,10 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| HarmonyOS |
-| --- |
-| 4.61 |
+| 运行环境 | HarmonyOS |
+| --- | --- |
+| uni-app x | 4.61 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -96,9 +98,10 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| HarmonyOS |
-| --- |
-| 4.61 |
+| 运行环境 | HarmonyOS |
+| --- | --- |
+| uni-app x | 4.61 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -127,9 +130,10 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| HarmonyOS |
-| --- |
-| x |
+| 运行环境 | HarmonyOS |
+| --- | --- |
+| uni-app x | x |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -161,6 +165,7 @@
 | 运行环境 | HarmonyOS |
 | --- | --- |
 | uni-app x | 4.71 |
+| VDOM UTS 插件 |  |
 | 系统版本 | 5.0.0 (12) |
 
 
@@ -190,9 +195,10 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| HarmonyOS |
-| --- |
-| 4.61 |
+| 运行环境 | HarmonyOS |
+| --- | --- |
+| uni-app x | 4.61 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -224,6 +230,7 @@
 | 运行环境 | HarmonyOS |
 | --- | --- |
 | uni-app x | 4.71 |
+| VDOM UTS 插件 |  |
 | 系统版本 | 5.0.0 (12) |
 
 
@@ -257,9 +264,10 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| HarmonyOS |
-| --- |
-| 4.61 |
+| 运行环境 | HarmonyOS |
+| --- | --- |
+| uni-app x | 4.61 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -288,9 +296,10 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| HarmonyOS |
-| --- |
-| 4.61 |
+| 运行环境 | HarmonyOS |
+| --- | --- |
+| uni-app x | 4.61 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -327,9 +336,10 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| HarmonyOS |
-| --- |
-| 4.61 |
+| 运行环境 | HarmonyOS |
+| --- | --- |
+| uni-app x | 4.61 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -362,9 +372,10 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| HarmonyOS |
-| --- |
-| 4.61 |
+| 运行环境 | HarmonyOS |
+| --- | --- |
+| uni-app x | 4.61 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -397,9 +408,10 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| HarmonyOS |
-| --- |
-| 4.61 |
+| 运行环境 | HarmonyOS |
+| --- | --- |
+| uni-app x | 4.61 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -432,9 +444,10 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| HarmonyOS |
-| --- |
-| 4.61 |
+| 运行环境 | HarmonyOS |
+| --- | --- |
+| uni-app x | 4.61 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -469,9 +482,10 @@
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| HarmonyOS |
-| --- |
-| 4.61 |
+| 运行环境 | HarmonyOS |
+| --- | --- |
+| uni-app x | 4.61 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**

@@ -28,7 +28,8 @@ app-android平台专有内置对象。在uni-app和uni-app x的uts环境中均�
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -73,7 +74,8 @@ if (UTSAndroid.checkSystemPermissionGranted(UTSAndroid.getUniActivity()!, permis
 | --- | --- |
 | Vapor | x |
 | VDOM | 5.21 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -106,7 +108,8 @@ if (UTSAndroid.checkSystemPermissionGranted(UTSAndroid.getUniActivity()!, permis
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -186,7 +189,8 @@ console.log(UTSAndroid.convert2AbsFullPath('../../../io.dcloud.HBuilder/apps/HBu
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.95 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -224,7 +228,8 @@ console.log("pagePX",pagePX)
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -257,7 +262,8 @@ console.log("pagePX",pagePX)
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.99 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -290,7 +296,8 @@ console.log("pagePX",pagePX)
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -328,7 +335,8 @@ console.log("packageName",packageName)
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -361,7 +369,8 @@ console.log("packageName",packageName)
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -394,7 +403,8 @@ console.log("packageName",packageName)
 | --- | --- |
 | Vapor | x |
 | VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -427,7 +437,8 @@ console.log("packageName",packageName)
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -482,7 +493,8 @@ async
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -538,7 +550,8 @@ UTSAndroid.getDispatcher("io").async(function(_){
 | --- | --- |
 | Vapor | x |
 | VDOM | 4.14 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -657,7 +670,8 @@ text
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.99 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -697,7 +711,8 @@ context.startActivity(intent);
 | --- | --- |
 | Vapor | x |
 | VDOM | 4.02 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -726,7 +741,8 @@ context.startActivity(intent);
 | --- | --- |
 | Vapor | x |
 | VDOM | 4.02 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -759,7 +775,8 @@ context.startActivity(intent);
 | --- | --- |
 | Vapor | x |
 | VDOM | 4.65 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -792,7 +809,8 @@ context.startActivity(intent);
 | --- | --- |
 | Vapor | x |
 | VDOM | 4.0 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -844,7 +862,8 @@ export function getJavaClassTest() : boolean {
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -877,7 +896,8 @@ export function getJavaClassTest() : boolean {
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -912,7 +932,8 @@ export function getJavaClassTest() : boolean {
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -984,7 +1005,8 @@ console.log(UTSAndroid.getResourcePath('/storage/emulated/0/Android/data/io.dclo
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1021,7 +1043,8 @@ console.log(UTSAndroid.getResourcePath('/storage/emulated/0/Android/data/io.dclo
 | --- | --- |
 | Vapor | x |
 | VDOM | 4.0 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1057,7 +1080,8 @@ console.log(UTSAndroid.getTopPageActivity())
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1101,7 +1125,8 @@ if (takePictureIntent.resolveActivity(UTSAndroid.getUniActivity()!.getPackageMan
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1138,7 +1163,8 @@ UTSAndroid.gotoSystemPermissionActivity(UTSAndroid.getUniActivity()!,permissionN
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1170,7 +1196,8 @@ UTSAndroid.gotoSystemPermissionActivity(UTSAndroid.getUniActivity()!,permissionN
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1208,7 +1235,8 @@ UTSAndroid.gotoSystemPermissionActivity(UTSAndroid.getUniActivity()!,permissionN
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1267,7 +1295,8 @@ UTSAndroid.gotoSystemPermissionActivity(UTSAndroid.getUniActivity()!,permissionN
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1308,7 +1337,8 @@ UTSAndroid.onAppActivityBack(() => {
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1349,7 +1379,8 @@ UTSAndroid.offAppActivityBack(() => {
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1389,7 +1420,8 @@ onAppActivityDestroy 对应的反注册函数。
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1431,7 +1463,8 @@ UTSAndroid.offAppActivityDestroy(() => {
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1471,7 +1504,8 @@ onAppActivityPause 对应的反注册函数
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1512,7 +1546,8 @@ UTSAndroid.offAppActivityPause(() => {
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1553,7 +1588,8 @@ onAppActivityResume 对应的反注册函数
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1595,7 +1631,8 @@ UTSAndroid.onAppActivityResume(() => {
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1648,7 +1685,8 @@ onAppActivityResult 对应的反注册函数。
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1689,7 +1727,8 @@ UTSAndroid.offAppActivityResult(() => {
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1722,7 +1761,8 @@ onAppConfigChange 对应的反注册函数
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1755,7 +1795,8 @@ onAppConfigChange 对应的反注册函数
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1788,7 +1829,8 @@ onAppTrimMemory 对应的反注册函数。
 | --- | --- |
 | Vapor | x |
 | VDOM | 3.90 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1822,7 +1864,8 @@ onAppTrimMemory 对应的反注册函数。
 | --- | --- |
 | Vapor | x |
 | VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1855,7 +1898,8 @@ onActivityCallback对应的反注册函数。
 | --- | --- |
 | Vapor | x |
 | VDOM | 4.18 |
-| Vapor UTS 插件 | 5.21 |
+| Vapor UTS 插件 |  |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -1886,10 +1930,9 @@ onActivityCallback对应的反注册函数。
 **uni-app x 兼容性 <Help />**
 | 运行环境 | Android |
 | --- | --- |
-| Vapor | x |
-| VDOM |  |
+| uni-app x | x |
 | Vapor UTS 插件 | 5.25 |
-| VDOM UTS 插件 | 5.25 |
+| VDOM UTS 插件 |  |
 
 
 **uni-app 兼容性 <Help />**

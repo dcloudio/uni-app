@@ -23,9 +23,10 @@ setInterval() 方法重复调用一个函数或执行一个代码片段，在每
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS |
-| --- | --- | --- |
-| 4.0 | 3.90 | 4.11 |
+| 运行环境 | Web | Android | iOS |
+| --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.90 | 4.11 |
+| VDOM UTS 插件 |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -60,9 +61,10 @@ setInterval() 方法重复调用一个函数或执行一个代码片段，在每
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS |
-| --- | --- | --- |
-| 4.0 | 3.90 | 4.11 |
+| 运行环境 | Web | Android | iOS |
+| --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.90 | 4.11 |
+| VDOM UTS 插件 |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -95,9 +97,10 @@ clearInterval() 方法可取消先前通过 setInterval() 设置的重复定时�
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.90 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
@@ -130,9 +133,10 @@ clearTimeout() 方法取消了先前通过调用setTimeout()建立的定时器
 **兼容性 <Help />**
 
 **uni-app x 兼容性 <Help />**
-| Web | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- |
-| 4.0 | 3.90 | 4.11 | 4.61 |
+| 运行环境 | Web | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- |
+| uni-app x | 4.0 | 3.90 | 4.11 | 4.61 |
+| VDOM UTS 插件 |  |  |  |  |
 
 
 **uni-app 兼容性 <Help />**
