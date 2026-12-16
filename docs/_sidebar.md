@@ -17,6 +17,8 @@
   * 云端打包
     * [概述](tutorial/app-package.md)
     * [云端打包环境](tutorial/app-env.md)
+    * [Android开启R8混淆与优化](tutorial/app-r8.md)
+    * [iOS生成符号表(dsym)文件](tutorial/app-ios-dsym.md)
 	* uni-app x 原生SDK
 		* [概述](native/README.md)
 		* Android平台
