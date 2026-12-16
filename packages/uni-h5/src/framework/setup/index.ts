@@ -73,6 +73,9 @@ import { LayoutComponent } from '../..'
 //#endif
 import { initApp } from './app'
 import {
+  //#if _X_VAPOR_
+  disposeVaporPageScrollListener,
+  //#endif
   getPage$BasePage,
   initPage,
   initPageScrollListener,
@@ -310,6 +313,11 @@ export function setupPage(comp: any, path: string) {
         }
       })
       onBeforeDeactivate(() => {
+        //#if _X_VAPOR_
+        if (__VAPOR__) {
+          disposeVaporPageScrollListener(instance)
+        }
+        //#endif
         if (instance.__isVisible && !instance.__isUnload) {
           instance.__isVisible = false
           if (__X__) {
