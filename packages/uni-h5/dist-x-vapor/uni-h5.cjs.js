@@ -10701,6 +10701,7 @@ const _sfc_main$b = /* @__PURE__ */ Vue.defineVaporComponent({
     maskClass: { default: "", type: null },
     maskTopStyle: { default: "", type: String },
     maskBottomStyle: { default: "", type: String },
+    maskStyle: { default: "", type: String },
     name: { default: "", type: String },
     value: { default: () => [], type: Array }
   },
@@ -10729,9 +10730,6 @@ const _sfc_main$b = /* @__PURE__ */ Vue.defineVaporComponent({
     const pickViewRef = Vue.ref(null);
     const offsetHeight = Vue.ref(100);
     const containerPaddingPx = Vue.computed(() => (offsetHeight.value - itemHeight.value) / 2 + "px");
-    const maskTopInlineStyle = Vue.computed(() => props2.maskTopStyle ? props2.maskTopStyle : {});
-    const maskBottomInlineStyle = Vue.computed(() => props2.maskBottomStyle ? props2.maskBottomStyle : {});
-    const indicatorInlineStyle = Vue.computed(() => props2.indicatorStyle ? props2.indicatorStyle : {});
     const innerValue = Vue.ref([]);
     const columns = [];
     function normalizeValue2(value) {
@@ -10802,9 +10800,10 @@ const _sfc_main$b = /* @__PURE__ */ Vue.defineVaporComponent({
       containerPaddingPx: () => containerPaddingPx.value,
       maskClass: () => props2.maskClass,
       indicatorClass: () => props2.indicatorClass,
-      maskTopStyle: () => maskTopInlineStyle.value,
-      maskBottomStyle: () => maskBottomInlineStyle.value,
-      indicatorStyle: () => indicatorInlineStyle.value,
+      maskTopStyle: () => props2.maskTopStyle,
+      maskBottomStyle: () => props2.maskBottomStyle,
+      maskStyle: () => props2.maskStyle,
+      indicatorStyle: () => props2.indicatorStyle,
       registerColumn,
       unregisterColumn,
       onColumnIndexChange
@@ -10842,9 +10841,10 @@ const _sfc_main$a = /* @__PURE__ */ Vue.defineVaporComponent({
     const containerPaddingPx = Vue.computed(() => ctx ? ctx.containerPaddingPx() : "50%");
     const maskClass = Vue.computed(() => ctx ? ctx.maskClass() : "");
     const indicatorClass = Vue.computed(() => ctx ? ctx.indicatorClass() : "");
-    const maskTopInlineStyle = Vue.computed(() => ctx ? ctx.maskTopStyle() : {});
-    const maskBottomInlineStyle = Vue.computed(() => ctx ? ctx.maskBottomStyle() : {});
-    const indicatorInlineStyle = Vue.computed(() => ctx ? ctx.indicatorStyle() : {});
+    const maskTopStyle = Vue.computed(() => (ctx == null ? void 0 : ctx.maskTopStyle()) ?? "");
+    const maskBottomStyle = Vue.computed(() => (ctx == null ? void 0 : ctx.maskBottomStyle()) ?? "");
+    const maskStyle = Vue.computed(() => (ctx == null ? void 0 : ctx.maskStyle()) ?? "");
+    const indicatorStyle = Vue.computed(() => (ctx == null ? void 0 : ctx.indicatorStyle()) ?? "");
     const selectedIndex = Vue.ref(0);
     const isScrolling = Vue.ref(false);
     const scrollViewRef = Vue.ref(null);
@@ -10985,12 +10985,13 @@ const _sfc_main$a = /* @__PURE__ */ Vue.defineVaporComponent({
     Vue.setStaticTemplateRef(n0, rootRef, null, "rootRef");
     Vue.renderEffect(() => {
       const _maskClass = Vue.unref(maskClass);
+      const _maskStyle = Vue.unref(maskStyle);
       Vue.setClass(n4, ["uni-picker-view-mask uni-picker-view-mask-top", _maskClass]);
-      Vue.setStyle(n4, Vue.unref(maskTopInlineStyle));
+      Vue.setStyle(n4, [_maskStyle, Vue.unref(maskTopStyle)]);
       Vue.setClass(n5, ["uni-picker-view-indicator", Vue.unref(indicatorClass)]);
-      Vue.setStyle(n5, Vue.unref(indicatorInlineStyle));
+      Vue.setStyle(n5, Vue.unref(indicatorStyle));
       Vue.setClass(n6, ["uni-picker-view-mask uni-picker-view-mask-bottom", _maskClass]);
-      Vue.setStyle(n6, Vue.unref(maskBottomInlineStyle));
+      Vue.setStyle(n6, [_maskStyle, Vue.unref(maskBottomStyle)]);
     });
     return n0;
   }
@@ -11019,7 +11020,7 @@ const _sfc_main$9 = /* @__PURE__ */ Vue.defineVaporComponent({
     activeMode: { default: "backwards", type: String },
     backgroundColor: { default: "#ebebeb", type: String },
     strokeWidth: { default: 3, type: Number },
-    activeColor: { default: "#007aff", type: String },
+    activeColor: { default: "", type: String },
     showInfo: { type: Boolean, default: false },
     borderRadius: { default: 0, type: Number },
     fontSize: { default: 12, type: Number }
@@ -11051,9 +11052,10 @@ const _sfc_main$9 = /* @__PURE__ */ Vue.defineVaporComponent({
       };
     });
     const foregroundStyle = Vue.computed(() => {
-      return {
-        "background-color": props2.activeColor
-      };
+      if (props2.activeColor) {
+        return { "background-color": props2.activeColor };
+      }
+      return {};
     });
     const fontStyle = Vue.computed(() => {
       return {

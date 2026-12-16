@@ -411,7 +411,7 @@
   .uni-radio-view {
     width: 24px;
     height: 24px;
-    border: 1px solid #d1d1d1;
+    border: 1px solid var(--uni-border);
     background-color: var(--uni-field-fill);
     border-radius: 50%;
     /* #ifdef WEB */
@@ -450,13 +450,8 @@
   }
 
   @media (prefers-color-scheme: dark) {
-    .uni-radio-view,
     .uni-radio-disabled {
       background-color: #2c2c2c;
-      border-color: #656565;
-    }
-
-    .uni-radio-disabled {
       border-color: #373737;
       color: #656565;
     }
