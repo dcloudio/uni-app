@@ -32,6 +32,7 @@ export function createStaticAssetResolver(
   const isStaticFile = createIsStaticFile(subpackages)
   return (file: string) => {
     if (!paths.isAbsolute(file) || !slash(file).includes('/static/')) return
+    // uni:copy 按原文件名复制，引用路径的大小写须与实际路径一致，否则部署到区分大小写的服务器后可能返回 404。
     const relative = slash(paths.relative(inputDir, file))
     if (!isStaticFile(relative)) return
     const url = '/' + relative
