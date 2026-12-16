@@ -2,6 +2,8 @@
 
 > HBuilder5.41 及以上版本 uni-app x 蒸汽模式项目支持开启 R8 混淆与优化
 
+**开启 R8 混淆与优化后可减少安装包体积约 3.5~8M （应用使用的模块差异会影响减少的包体积）**
+
 ## 什么是 R8
 
 R8 是 Android 构建工具中的代码压缩、优化和混淆工具，可以移除未使用的代码、优化代码，并缩短类名、方法名和字段名，有助于减小安装包体积，增加原生代码的阅读难度。
@@ -27,7 +29,7 @@ R8 会分析代码的调用关系。通过反射、JNI 等方式访问的类、�
 
 混淆保留规则使用 [ProGuard规则语法](https://developer.android.com/topic/performance/app-optimization/add-keep-rules)。应根据 uts 插件实现及其依赖的原生 SDK 文档，保留需要的类、方法、字段和属性。
 
-### uts 插件配置混淆保留规则
+### uts 插件配置混淆保留规则@utsr8
 
 在 uts 插件中添加 `utssdk/app-android/proguard-rules.pro` 文件，并在其中配置混淆保留规则。例如，项目中的 uni_modules 插件目录结构如下：
 
@@ -74,6 +76,10 @@ uni-app x项目根目录/
 ![云端打包勾选生成 Java/Kotlin 混淆映射表（mapping.txt）文件](https://web-ext-storage.dcloud.net.cn/doc/tutorial/app/android-r8-mapping.png)
 
 **仅在开启 R8 混淆与优化后，App打包界面才提供生成映射表的配置项。**
+
+云端打包成功后会在HBuilderX控制台输出 dsym 文件下载地址：
+
+![下载 Java/Kotlin 混淆映射表（mapping.txt）文件](https://web-ext-storage.dcloud.net.cn/doc/tutorial/app/android-r8-mapping-download.png)
 
 请将映射表与本次打包生成的安装包一起保存。不同构建的混淆结果可能不同，分析异常时应使用对应构建的映射表，不能仅根据应用名称或版本号选择文件。
 
