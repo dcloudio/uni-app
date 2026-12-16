@@ -71,7 +71,8 @@
     "darkmode": "x",
     "i18n": "x",
     "widescreen": "x",
-    "npmurl": ""
+    "npmurl": "",
+    "vapor": "√"
   },
   "uni_modules": {
     "dependencies": [],
@@ -94,7 +95,8 @@
             "harmony": "√"
           },
           "mp": {
-            "weixin": "√"
+            "weixin": "√",
+            "alipay": "√"
           }
         }
       }

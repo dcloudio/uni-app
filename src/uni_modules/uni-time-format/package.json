@@ -10,7 +10,7 @@
     "uniui",
     "time-format",
     "uni-app-x"
-  ],
+],
   "engines": {
     "HBuilderX": "^5.07",
     "uni-app-x": "^5.07",
@@ -41,7 +41,8 @@
     "darkmode": "x",
     "i18n": "x",
     "widescreen": "x",
-    "npmurl": ""
+    "npmurl": "",
+    "vapor": "√"
   },
   "uni_modules": {
     "encrypt": [],
@@ -64,7 +65,8 @@
             "harmony": "√"
           },
           "mp": {
-            "weixin": "√"
+            "weixin": "√",
+            "alipay": "√"
           }
         }
       }

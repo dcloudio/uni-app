@@ -24,9 +24,9 @@
     {
       property: 'order',
       cell: 1,
-      note: '预先给 B 设置 -0.5，其余项目保持 0。修改 A 的 order，比较 A、B 和同值子项的放置顺序。',
-      setup: [{ property: 'order', value: '-0.5', cell: 2 }],
-      values: ['0', '-1', '-0.5', '0.5', '2', 'unset'],
+      note: '预先给 B 设置 -1，其余项目保持 0。修改 A 的 order，比较 A、B 和同值子项的放置顺序。',
+      setup: [{ property: 'order', value: '-1', cell: 2 }],
+      values: ['0', '-2', '-1', '1', '2', 'unset'],
       invalid: ['NaN', 'Infinity', '1e40']
     }
   ]

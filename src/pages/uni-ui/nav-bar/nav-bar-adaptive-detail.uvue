@@ -26,6 +26,7 @@
     <text class="uni-log">{{ result }}</text>
     <button @click="goBack">返回上一级自适应页面</button>
     <text class="uni-h4">当前窗口</text>
+    <text class="uni-info">导航栏附加高度（navigationBarHeight）{{ navigationBarHeight == null ? '未提供' : navigationBarHeight + 'px' }}。</text>
     <text class="uni-info">侧栏对齐宽度（alignedWidth）{{ alignedWidth == null ? '未提供' : alignedWidth + 'px' }}。</text>
     <text class="uni-info">标题对齐高度（alignedHeight）{{ alignedHeight == null ? '未提供' : alignedHeight + 'px' }}。</text>
     <text class="uni-log">{{ snapshot }}</text>
@@ -41,6 +42,7 @@
   import { resolveNavLayout } from '@/uni_modules/uni-nav-bar-x/components/uni-nav-bar/nav-layout'
 
   const windowInfo = shallowRef<NavWindow | null>(null)
+  const navigationBarHeight = computed(() => windowInfo.value?.navigationBarHeight ?? null)
   const alignedWidth = computed(() => windowInfo.value?.iosOcclusion?.alignedWidth ?? null)
   const alignedHeight = computed(() => windowInfo.value?.iosOcclusion?.alignedHeight ?? null)
   const showCount = ref(0)
@@ -60,10 +62,12 @@
     if (info == null) return { left: 16, right: 16, top: defaultContentTop, adaptive: false }
     const left = (info.safeAreaInsets?.left ?? 0) + 16
     const right = (info.safeAreaInsets?.right ?? 0) + 16
-    const layout = resolveNavLayout(info, isIOSPhone, 44, 88)
+    const backWidth = 48
+    const actionsWidth = 88
+    const layout = resolveNavLayout(info, isIOSPhone, backWidth, actionsWidth)
     if ((layout.placement == 'top' && !layout.sharedTopRow) ||
-        (layout.placement != 'top' && layout.railBottom - layout.railTop < 144)) {
-      const topLayout = layout.hasDuoLayout ? resolveNavLayout(info, false, 44, 88) : null
+        (layout.placement != 'top' && layout.railBottom - layout.railTop < backWidth + 12 + actionsWidth)) {
+      const topLayout = layout.hasDuoLayout ? resolveNavLayout(info, false, 44, actionsWidth) : null
       return { left, right, top: topLayout == null ? defaultContentTop : (topLayout.headerTop + 44) + 'px', adaptive: false }
     }
     return {
@@ -78,7 +82,8 @@
     const info = uni.getWindowInfo() as unknown as NavWindow
     windowInfo.value = info
     snapshot.value = JSON.stringify({ windowWidth: info.windowWidth, windowHeight: info.windowHeight,
-      safeAreaInsets: info.safeAreaInsets, cutoutArea: info.cutoutArea ?? [],
+      safeAreaInsets: info.safeAreaInsets, navigationBarHeight: info.navigationBarHeight ?? null,
+      cutoutArea: info.cutoutArea ?? [],
       iosOcclusion: info.iosOcclusion ?? null, division: info.division ?? [] })
   }
   function recordAction(name: string) {

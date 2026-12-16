@@ -170,29 +170,24 @@ describe('Progress component-template', () => {
   beforeEach(reset)
   afterEach(reset)
 
-  async function findPropertyNode(id, { control = false, property = null } = {}) {
+  async function findPropertyNode(id, property = null) {
     if (isAlipay) {
       const template = await page.$('#progress-template')
       expect(template).not.toBeNull()
-      const scope = control ? await template.$('.' + id + '-form-item') : template
-      return (await scope?.$('#' + id)) ?? null
+      return (await template.$('#' + id)) ?? null
     }
     if (!isWeixin) return await page.$('#' + id)
-    return await program.evaluate((id, control, property) => {
+    return await program.evaluate((id, property) => {
       const pages = getCurrentPages()
       const template = pages[pages.length - 1].selectComponent('#progress-template')
       if (!template) throw new Error('Missing progress-template component')
-      const scope = control ? template.selectComponent('.' + id + '-form-item') : template
-      if (!scope) return null
-      // 组合框的 ID 在自定义组件上，原生控件的 ID 在渲染节点上。
-      const selector = '#' + id
-      if (control && !property && scope.selectComponent(selector)) return { id }
+      // 原生控件和组合框外层 view 都在 component-template 的查询范围内。
       return new Promise(resolve => {
-        wx.createSelectorQuery().in(scope).select(selector)
+        wx.createSelectorQuery().in(template).select('#' + id)
           .fields({ id: true, properties: property ? [property] : [] })
           .exec(result => resolve(result[0] ?? null))
       })
-    }, id, control, property)
+    }, id, property)
   }
 
   async function read(preview, name) {
@@ -207,7 +202,7 @@ describe('Progress component-template', () => {
     for (const attribute of attributes) {
       const id = 'progress-' + attribute.name
       expect(await findPropertyNode(id + '-example')).not.toBeNull()
-      expect({ id, control: await findPropertyNode(id, { control: true }) })
+      expect({ id, control: await findPropertyNode(id) })
         .toEqual({ id, control: expect.anything() })
       expect(await findPropertyNode(id + '-preview')).toBeNull()
     }
@@ -227,14 +222,14 @@ describe('Progress component-template', () => {
   it('does not generate deprecated attribute controls', async () => {
     for (const attribute of syntax.attributes.filter(item => Object.keys(item).includes('deprecated'))) {
       const id = 'progress-' + attribute.name
-      expect(await findPropertyNode(id, { control: true })).toBeNull()
+      expect(await findPropertyNode(id)).toBeNull()
       expect(await findPropertyNode(id + '-example')).toBeNull()
     }
   })
 
   it('excludes attributes unsupported on every declared target', async () => {
     for (const attribute of syntax.attributes.filter(item => !item.name.startsWith('[event]') && !supportedOnAnyTarget(item))) {
-      expect(await findPropertyNode('progress-' + attribute.name, { control: true })).toBeNull()
+      expect(await findPropertyNode('progress-' + attribute.name)).toBeNull()
     }
   })
 
@@ -271,7 +266,7 @@ describe('Progress component-template', () => {
     await (await page.$('#progress-event-activeend-run')).tap()
     const preview = await page.$('#progress-preview')
     const readValue = async () => {
-      const percent = await findPropertyNode('progress-percent', { control: true, property: 'value' })
+      const percent = await findPropertyNode('progress-percent', 'value')
       expect(percent).not.toBeNull()
       if (isWeixin) return String(percent.value)
       return String(isAlipay ? await percent.property('value') : await percent.attribute('value'))

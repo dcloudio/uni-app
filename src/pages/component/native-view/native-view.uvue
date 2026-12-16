@@ -95,6 +95,12 @@ function getButtonTapValueTest():string {
   return buttonTapValue
 }
 
+function getNativeButtonRectTest(id: string) {
+  const rect = uni.getElementById(id)?.getBoundingClientRect()
+  if (rect == null) return null
+  return { left: rect.left, top: rect.top, width: rect.width, height: rect.height }
+}
+
 function testCallMethod() {
   let context = createNativeButtonContext("helloView")
   context?.updateText("test code")
@@ -141,6 +147,7 @@ defineExpose({
   getNativeViewInitHasElementTest,
   getIsLoadTest,
   getButtonTapValueTest,
+  getNativeButtonRectTest,
   showFixedTestNativeView,
   toggleFixedTestNativeView,
   // #ifdef APP-HARMONY

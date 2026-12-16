@@ -48,12 +48,11 @@ describe('native-view.uvue', () => {
     page = await program.reLaunch('/pages/component/native-view/native-view')
     await page.waitFor('view')
 
-    const nativeButton = await page.$('#helloView')
-    const rect = await nativeButton.offset()
-    const size = await nativeButton.size()
+    const rect = await page.callMethod('getNativeButtonRectTest', 'helloView')
+    expect(rect).not.toBeNull()
     const windowInfo = await program.callUniMethod('getWindowInfo')
-    const x = Math.round(rect.left + size.width / 2)
-    const y = Math.round(rect.top + size.height / 2 + windowInfo.safeAreaInsets.top + NAV_BAR_HEIGHT)
+    const x = Math.round(rect.left + rect.width / 2)
+    const y = Math.round(rect.top + rect.height / 2 + windowInfo.safeAreaInsets.top + NAV_BAR_HEIGHT)
     await program.device.tap(x, y + 30)
     await page.waitFor(100)
 
@@ -74,12 +73,11 @@ describe('native-view.uvue', () => {
       page = await program.reLaunch('/pages/component/native-view/native-view')
       await page.waitFor('view')
 
-      const nativeButton = await page.$('#helloFrameNodeView')
-      const rect = await nativeButton.offset()
-      const size = await nativeButton.size()
+      const rect = await page.callMethod('getNativeButtonRectTest', 'helloFrameNodeView')
+      expect(rect).not.toBeNull()
       const windowInfo = await program.callUniMethod('getWindowInfo')
-      const x = Math.round(rect.left + size.width / 2)
-      const y = Math.round(rect.top + size.height / 2 + windowInfo.safeAreaInsets.top + NAV_BAR_HEIGHT)
+      const x = Math.round(rect.left + rect.width / 2)
+      const y = Math.round(rect.top + rect.height / 2 + windowInfo.safeAreaInsets.top + NAV_BAR_HEIGHT)
       await program.device.tap(x, y + 30)
       await page.waitFor(100)
 

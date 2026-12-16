@@ -316,9 +316,9 @@
 </script>
 
 <style>
-    page {
-      background-color: #000000;
-    }
+  page {
+    background-color: #000000;
+  }
 
   .page {
     flex: 1;
@@ -331,8 +331,6 @@
     width: 100%;
     height: 100%;
   }
-
-
 
   /* #ifndef MP-ALIPAY */
   .video-box {
@@ -386,12 +384,8 @@
     position: absolute;
     /* 由uni-backarrow-circle组件适配安全区 */
     top: 0;
-    /* #ifdef WEB */
-    top: 10px;
-    /* #endif */
     z-index: 10;
   }
-
 
   /* 评论按钮 */
   .comment-btn {

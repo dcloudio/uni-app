@@ -9,6 +9,7 @@ export type NavWindow = {
   screenHeight?: number
   windowTop?: number
   statusBarHeight?: number
+  navigationBarHeight?: number
   safeAreaInsets?: { top?: number; right?: number; bottom?: number; left?: number }
   cutoutArea?: NavCutout[] | null
   iosOcclusion?: (NavCutout & { alignedWidth: number | null; alignedHeight?: number | null }) | null
@@ -204,8 +205,9 @@ export function resolveNavLayout(info: NavWindow, allowSide: boolean, leftWidth:
     if (railBottom - railTop < 100) return fitTitle(layout, regions, width, offsetY)
     layout.placement = isLeft ? 'left' : 'right'
     layout.headerTop = 12
-    // 和 Duo 横排状态栏的共用行对齐，避免页面转场时顶部区域出现高度差。
-    layout.minHeaderHeight = Math.max(top, 82)
+    const windowHeaderHeight = positive(insets.top) + positive(info.navigationBarHeight) - offsetY
+    // 旧基座可能没有该字段，或返回通用的 44px，侧边模式保留 82px 顶部占位。
+    layout.minHeaderHeight = Math.max(top, 82, windowHeaderHeight)
     layout.titleTop = alignedTitleTop(layout.minHeaderHeight, alignedHeight)
     layout.railLeft = railLeft
     layout.railWidth = railWidth

@@ -24,8 +24,7 @@ describe('component-native-list-view', () => {
   it('check_scroll_top', async () => {
     await page.callMethod('confirm_scroll_top_input', 600)
     await page.waitFor(600)
-    const listElement = await page.$('#listview')
-    const scrollTop = await listElement.attribute("scrollTop")
+    const scrollTop = await page.callMethod('get_scroll_top')
     console.log("check_scroll_top---"+scrollTop)
     expect(scrollTop-600).toBeGreaterThanOrEqual(0)
     await page.callMethod('confirm_scroll_top_input', 0)
@@ -43,8 +42,7 @@ describe('component-native-list-view', () => {
       }
       await page.callMethod('confirm_scroll_left_input', 600)
       await page.waitFor(600)
-      const listElement = await page.$('#listview')
-      const scrollLeft = await listElement.attribute("scrollLeft")
+      const scrollLeft = await page.callMethod('get_scroll_left')
       console.log("check_scroll_left---"+scrollLeft)
       expect(scrollLeft-600).toBeGreaterThanOrEqual(0)
       await page.callMethod('confirm_scroll_left_input', 0)
@@ -177,8 +175,7 @@ describe('component-native-list-view', () => {
       }
       await page.callMethod('item_change_size_enum', 3)
       await page.waitFor(600)
-      const listElement = await page.$('#listview')
-      const scrollTop = await listElement.attribute("scrollTop")
+      const scrollTop = await page.callMethod('get_scroll_top')
       console.log("check_scroll_into_view_top--"+scrollTop)
       await page.callMethod('item_change_size_enum', 0)
       expect(scrollTop-690).toBeGreaterThanOrEqual(0)
@@ -193,8 +190,7 @@ describe('component-native-list-view', () => {
       }
       await page.callMethod('setScrollIntoView', "item---3")
       await page.waitFor(600)
-      const listElement = await page.$('#listview')
-      const scrollLeft = await listElement.attribute("scrollLeft")
+      const scrollLeft = await page.callMethod('get_scroll_left')
       console.log("check_scroll_into_view_left--"+scrollLeft)
       await page.callMethod('setScrollIntoView', "item---0")
       expect(scrollLeft-1080).toBeGreaterThanOrEqual(0)

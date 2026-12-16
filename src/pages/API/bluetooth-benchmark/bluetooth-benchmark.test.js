@@ -1,16 +1,17 @@
 //
-// 平台策略：当前套件暂时只覆盖 Android 11 及以上。
+// 平台策略：覆盖 Android 11 及以上和 HarmonyOS。
 //
-// 前置：在下方配置 DEVICE_IDS；env.js + jest.config.js 配好 App 基座。
-// Android 蓝牙系统权限在根套件 beforeAll 中、页面启动前静默预授权。
+// 前置：配置 DEVICE_NAMES，名称为空时使用 DEVICE_IDS；
+// Android 蓝牙系统权限在根套件 beforeAll 中、页面启动前静默预授权；HarmonyOS 需提前手动授权。
 //
 
 jest.setTimeout(120000)
 
-const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase()
+const platformInfo = (process.env.uniTestPlatformInfo || '').toLocaleLowerCase()
 const isAndroid = platformInfo.startsWith('android')
+const isHarmony = platformInfo.startsWith('harmony')
 const version = parseInt(platformInfo.split(' ')[1], 10)
-const skipPlatform = !isAndroid
+const skipPlatform = !isAndroid && !isHarmony
 
 async function grantAndroidPermissions() {
 	const packageName = 'io.dcloud.uniappx'
@@ -30,12 +31,16 @@ async function grantAndroidPermissions() {
 	}
 }
 
-// 配置一个或多个真实 BLE 外设 deviceId；多设备并发用例至少需要两个。
+// 两个平台按名称扫描；未配置名称时使用固定 deviceId。
 const DEVICE_IDS = [
 	// 'AA:BB:CC:DD:EE:FF'
 ]
+const DEVICE_NAMES = [
+	// '设备名称'
+]
+const DEVICE_SCAN_TIMEOUT = 15000
 
-const PLACEHOLDER_DEVICE_ID = '00000000-0000-0000-0000-000000000000'
+const PLACEHOLDER_DEVICE_ID = isHarmony ? 'AA:BB:CC:DD:EE:FF' : '00000000-0000-0000-0000-000000000000'
 const PLACEHOLDER_SERVICE_ID = '180F'
 const PLACEHOLDER_CHARACTERISTIC_ID = '2A19'
 
@@ -65,9 +70,27 @@ const UNINITIALIZED_EXPECTATION = {
 	notifyBLECharacteristicValueChange: 1500101
 }
 
+if (isHarmony) UNINITIALIZED_EXPECTATION.stopBluetoothDevicesDiscovery = 1500101
+
 const ASYNC_APIS = Object.keys(UNINITIALIZED_EXPECTATION)
-const itWithDevice = DEVICE_IDS.length > 0 ? it : it.skip
-const itWithMultipleDevices = DEVICE_IDS.length >= 2 ? it : it.skip
+const configuredDeviceCount = DEVICE_NAMES.length > 0 ? DEVICE_NAMES.length : DEVICE_IDS.length
+function deviceTest(minimum) {
+	return (title, run) => {
+		const register = configuredDeviceCount >= minimum ? it : it.skip
+		register(title, () => {
+			if (deviceIds.length < minimum) {
+				console.warn(`${title} 未执行：扫描到 ${deviceIds.length} 台设备，至少需要 ${minimum} 台`)
+				return
+			}
+			return run()
+		})
+	}
+}
+const itWithDevice = deviceTest(1)
+const itWithMultipleDevices = deviceTest(2)
+// HarmonyOS 不向仅按名称匹配的外设试写或订阅；需先明确业务特征与数据协议。
+const itWithWrite = isHarmony ? it.skip : itWithDevice
+const itWithNotify = isHarmony ? it.skip : itWithDevice
 
 // 正常调用（打开适配器后）返回 success 的 API。
 const NORMAL_SUCCESS_APIS = [
@@ -76,6 +99,7 @@ const NORMAL_SUCCESS_APIS = [
 ]
 
 let page = null
+let deviceIds = []
 
 function sampleOptions(name) {
 	if (name === 'startBluetoothDevicesDiscovery') return {
@@ -217,6 +241,7 @@ async function callUni(name, options) {
 async function resetAdapter() {
 	if (page == null) return
 	await callUni('closeBluetoothAdapter')
+	deviceIds = []
 }
 
 async function expectSuccess(name, options) {
@@ -234,20 +259,52 @@ async function expectFail(name, options, code) {
 	return r
 }
 
-describe('uni-bluetooth 真机接口自动化（未初始化/正常/连接/负向/并发/无效参数）', () => {
-	// 当前套件只覆盖 Android App 真机；其他平台使用独立用例。
-	if (skipPlatform) {
-		it.skip(`当前平台不支持 Android BLE 真机用例: ${platformInfo || 'unknown'}`, () => {})
+async function resolveDeviceIds() {
+	if (DEVICE_NAMES.length === 0) {
+		deviceIds = DEVICE_IDS.slice()
 		return
 	}
-	if (version <= 10) {
+
+	await expectSuccess('startBluetoothDevicesDiscovery', {
+		allowDuplicatesKey: false,
+		interval: 0
+	})
+	try {
+		const deadline = Date.now() + DEVICE_SCAN_TIMEOUT
+		const found = new Map()
+		while (Date.now() < deadline) {
+			const result = await expectSuccess('getBluetoothDevices')
+			const devices = result.res && Array.isArray(result.res.devices) ? result.res.devices : []
+			for (const name of DEVICE_NAMES) {
+				const matches = devices.filter(device => device.name === name || device.localName === name)
+				if (matches.length > 1) throw new Error(`外设名称 ${name} 匹配到 ${matches.length} 台，请使用唯一名称`)
+				if (matches.length === 1) found.set(name, matches[0].deviceId)
+			}
+			if (found.size === DEVICE_NAMES.length) break
+			await wait(250)
+		}
+		deviceIds = DEVICE_NAMES.filter(name => found.has(name)).map(name => found.get(name))
+		if (new Set(deviceIds).size !== deviceIds.length) throw new Error('多个设备名称匹配到同一外设')
+		const missing = DEVICE_NAMES.filter(name => !found.has(name))
+		if (missing.length > 0) console.warn(`未扫描到外设: ${missing.join(', ')}；相关用例将跳过`)
+	} finally {
+		await callUni('stopBluetoothDevicesDiscovery')
+	}
+}
+
+describe('uni-bluetooth 真机接口自动化（未初始化/正常/连接/负向/并发/无效参数）', () => {
+	if (skipPlatform) {
+		it.skip(`当前平台不支持 BLE 真机用例: ${platformInfo || 'unknown'}`, () => {})
+		return
+	}
+	if (isAndroid && version <= 10) {
 		it.skip(`Android ${version} 暂不执行 BLE 测试`, () => {})
 		return
 	}
 
 	beforeAll(async () => {
-		await grantAndroidPermissions()
-	page = await program.reLaunch('/pages/API/bluetooth-benchmark/bluetooth-benchmark')
+		if (isAndroid) await grantAndroidPermissions()
+		page = await program.reLaunch('/pages/API/bluetooth-benchmark/bluetooth-benchmark' + (isHarmony ? '?bleAutomation=1' : ''))
 		await page.waitFor(3000)
 	})
 
@@ -266,7 +323,7 @@ describe('uni-bluetooth 真机接口自动化（未初始化/正常/连接/负�
 					await expectSuccess(name, sampleOptions(name))
 				})
 			} else if (expected === 'platform') {
-				it(`${name} · 未初始化 → Android 1500101`, async () => {
+				it(`${name} · 未初始化 → 1500101`, async () => {
 					await expectFail(name, sampleOptions(name), 1500101)
 				})
 			} else {
@@ -299,9 +356,9 @@ describe('uni-bluetooth 真机接口自动化（未初始化/正常/连接/负�
 	})
 
 	// -------------------------------------------------------------------
-	// 场景三：连接链路（DEVICE_IDS；每个 API 一条用例，共用一条连接）
+	// 场景三：连接链路（配置设备；每个 API 一条用例，共用一条连接）
 	// -------------------------------------------------------------------
-	describe('连接链路（DEVICE_IDS）', () => {
+	describe('连接链路（配置设备）', () => {
 		let deviceId = ''
 		let serviceId = ''
 		const charIds = {
@@ -312,9 +369,11 @@ describe('uni-bluetooth 真机接口自动化（未初始化/正常/连接/负�
 		}
 
 		beforeAll(async () => {
-			if (DEVICE_IDS.length === 0) return
+			if (configuredDeviceCount === 0) return
 			await expectSuccess('openBluetoothAdapter')
-			deviceId = DEVICE_IDS[0]
+			await resolveDeviceIds()
+			if (deviceIds.length === 0) return
+			deviceId = deviceIds[0]
 			const conn = await callUni('createBLEConnection', {
 				deviceId
 			})
@@ -391,7 +450,7 @@ describe('uni-bluetooth 真机接口自动化（未初始化/正常/连接/负�
 				characteristicId: charIds.read
 			})
 		})
-		itWithDevice('writeBLECharacteristicValue · 可写特征 → success', async () => {
+		itWithWrite('writeBLECharacteristicValue · 可写特征 → success', async () => {
 			expect(charIds.write.length).toBeGreaterThan(0)
 			// 注意：value 为 ArrayBuffer，跨桥序列化以真机实测为准。
 			await expectSuccess('writeBLECharacteristicValue', {
@@ -401,7 +460,7 @@ describe('uni-bluetooth 真机接口自动化（未初始化/正常/连接/负�
 				value: new ArrayBuffer(1)
 			})
 		})
-		itWithDevice('notifyBLECharacteristicValueChange · 订阅开/关 → success', async () => {
+		itWithNotify('notifyBLECharacteristicValueChange · 订阅开/关 → success', async () => {
 			expect(charIds.notify.length).toBeGreaterThan(0)
 			await expectSuccess('notifyBLECharacteristicValueChange', {
 				deviceId,
@@ -434,6 +493,7 @@ describe('uni-bluetooth 真机接口自动化（未初始化/正常/连接/负�
 	describe('负向错误码（可自动化子集）', () => {
 		beforeAll(async () => {
 			await expectSuccess('openBluetoothAdapter')
+			if (configuredDeviceCount > 0) await resolveDeviceIds()
 		})
 		afterAll(async () => {
 			await resetAdapter()
@@ -441,12 +501,12 @@ describe('uni-bluetooth 真机接口自动化（未初始化/正常/连接/负�
 
 		itWithDevice('getBLEDeviceServices · 有效 ID 但未连接 → 1509003', async () => {
 			await expectFail('getBLEDeviceServices', {
-				deviceId: DEVICE_IDS[0]
+				deviceId: deviceIds[0]
 			}, 1509003)
 		})
 		itWithDevice('readBLECharacteristicValue · 未连接 → 1509003', async () => {
 			await expectFail('readBLECharacteristicValue', {
-				deviceId: DEVICE_IDS[0],
+				deviceId: deviceIds[0],
 				serviceId: PLACEHOLDER_SERVICE_ID,
 				characteristicId: PLACEHOLDER_CHARACTERISTIC_ID
 			}, 1509003)
@@ -459,43 +519,44 @@ describe('uni-bluetooth 真机接口自动化（未初始化/正常/连接/负�
 	})
 
 	// -------------------------------------------------------------------
-	// 场景五：多设备并发（需 DEVICE_IDS ≥ 2）
+	// 场景五：多设备并发（需配置至少两台设备）
 	// -------------------------------------------------------------------
-	describe('多设备并发（DEVICE_IDS ≥ 2）', () => {
-		const hasMulti = DEVICE_IDS.length >= 2
+	describe('多设备并发（配置设备 ≥ 2）', () => {
+		const hasMulti = configuredDeviceCount >= 2
 
 		beforeAll(async () => {
 			if (!hasMulti) return
 			await expectSuccess('openBluetoothAdapter')
+			await resolveDeviceIds()
 		})
 		afterAll(async () => {
 			if (!hasMulti) return
-			await Promise.all(DEVICE_IDS.map(deviceId => callUni('closeBLEConnection', {
+			await Promise.all(deviceIds.map(deviceId => callUni('closeBLEConnection', {
 				deviceId
 			})))
 			await resetAdapter()
 		})
 
 		itWithMultipleDevices('并发 createBLEConnection → 全部 success', async () => {
-			const results = await Promise.all(DEVICE_IDS.map(deviceId => callUni('createBLEConnection', {
+			const results = await Promise.all(deviceIds.map(deviceId => callUni('createBLEConnection', {
 				deviceId
 			})))
 			results.forEach((result, index) => {
 				if (result.ok !== true) {
-					throw new Error(`设备 ${DEVICE_IDS[index]} 连接失败: ${result.errMsg || JSON.stringify(result.error || result)}`)
+					throw new Error(`设备 ${deviceIds[index]} 连接失败: ${result.errMsg || JSON.stringify(result.error || result)}`)
 				}
 			})
 		})
 
 		itWithMultipleDevices('跨设备查询服务和 RSSI（单设备内串行）→ 全部 success', async () => {
-			await Promise.all(DEVICE_IDS.map(async deviceId => {
+			await Promise.all(deviceIds.map(async deviceId => {
 				await expectSuccess('getBLEDeviceServices', { deviceId })
 				await expectSuccess('getBLEDeviceRSSI', { deviceId })
 			}))
 		})
 
-		itWithMultipleDevices('跨设备读写（设备间并行、单设备内串行）→ 全部 success', async () => {
-			await Promise.all(DEVICE_IDS.map(async deviceId => {
+		itWithMultipleDevices('跨设备读写（设备间并行、单设备内串行）→ 全部 success', () => {
+			return Promise.all(deviceIds.map(async deviceId => {
 				const services = await expectSuccess('getBLEDeviceServices', { deviceId })
 				const serviceList = services.res && Array.isArray(services.res.services) ? services.res.services : []
 				const primary = serviceList.find(s => s.isPrimary) || serviceList[0]
@@ -506,16 +567,16 @@ describe('uni-bluetooth 真机接口自动化（未初始化/正常/连接/负�
 					serviceId: primary.uuid
 				})
 				const list = chars.res && Array.isArray(chars.res.characteristics) ? chars.res.characteristics : []
-					const readable = list.find(c => c.uuid && c.properties && c.properties.read)
-					const writable = list.find(c => c.uuid && c.properties && (c.properties.write || c.properties.writeNoResponse))
-				if (readable == null && writable == null) throw new Error(`设备 ${deviceId} 没有可读或可写特征`)
+				const readable = list.find(c => c.uuid && c.properties && c.properties.read)
+				const writable = list.find(c => c.uuid && c.properties && (c.properties.write || c.properties.writeNoResponse))
+				if (readable == null && (!isHarmony && writable == null)) throw new Error(`设备 ${deviceId} 没有可测试特征`)
 
 				if (readable != null) await expectSuccess('readBLECharacteristicValue', {
 					deviceId,
 					serviceId: primary.uuid,
 					characteristicId: readable.uuid
 				})
-				if (writable != null) await expectSuccess('writeBLECharacteristicValue', {
+				if (!isHarmony && writable != null) await expectSuccess('writeBLECharacteristicValue', {
 					deviceId,
 					serviceId: primary.uuid,
 					characteristicId: writable.uuid,
@@ -525,21 +586,38 @@ describe('uni-bluetooth 真机接口自动化（未初始化/正常/连接/负�
 		})
 
 		itWithMultipleDevices('并发 closeBLEConnection → 全部 success', async () => {
-			await Promise.all(DEVICE_IDS.map(deviceId => expectSuccess('closeBLEConnection', {
+			await Promise.all(deviceIds.map(deviceId => expectSuccess('closeBLEConnection', {
 				deviceId
 			})))
 		})
 	})
 
+	if (isAndroid) {
+		describe('setBLEMTU 参数边界', () => {
+			const disconnectedDeviceId = '02:00:00:00:00:01'
+			const mtuCases = [[22, 1509601], [23, 1509003], [512, 1509003], [517, 1509003], [518, 1509601]]
+
+			beforeAll(() => expectSuccess('openBluetoothAdapter'))
+			afterAll(resetAdapter)
+
+			for (const [mtu, expectedErrCode] of mtuCases) {
+				it(`setBLEMTU · mtu=${mtu} 未连接 → ${expectedErrCode}`, async () => {
+					await expectFail('setBLEMTU', { deviceId: disconnectedDeviceId, mtu }, expectedErrCode)
+				})
+			}
+		})
+	}
+
 	// -------------------------------------------------------------------
 	// 场景六：无效参数 / ID（构造的非法/不存在输入）
-	//   期望值以 Android 真机实测校对。
+	//   期望值以 Android / HarmonyOS 真机实测校对。
 	//   说明：对 GATT 类接口传“不存在但格式合法”的 deviceId，实现多返回“未连接 1509003”
 	//         （按 session 查找失败），故此处只覆盖能稳定区分“参数错误/路径缺失”的输入。
 	// -------------------------------------------------------------------
 	describe('无效参数 / ID（构造）', () => {
 		beforeAll(async () => {
 			await expectSuccess('openBluetoothAdapter')
+			if (configuredDeviceCount > 0) await resolveDeviceIds()
 		})
 		afterAll(async () => {
 			await resetAdapter()
@@ -564,7 +642,7 @@ describe('uni-bluetooth 真机接口自动化（未初始化/正常/连接/负�
 		})
 
 		itWithDevice('getBLEDeviceCharacteristics · serviceId 格式非法 → 1509601（需已连接）', async () => {
-			const deviceId = DEVICE_IDS[0]
+			const deviceId = deviceIds[0]
 			const conn = await callUni('createBLEConnection', {
 				deviceId
 			})
@@ -579,7 +657,7 @@ describe('uni-bluetooth 真机接口自动化（未初始化/正常/连接/负�
 			}
 		})
 		itWithDevice('getBLEDeviceCharacteristics · serviceId 合法但不存在 → 1500103（需已连接）', async () => {
-			const deviceId = DEVICE_IDS[0]
+			const deviceId = deviceIds[0]
 			const conn = await callUni('createBLEConnection', {
 				deviceId
 			})
@@ -594,7 +672,7 @@ describe('uni-bluetooth 真机接口自动化（未初始化/正常/连接/负�
 			}
 		})
 		itWithDevice('readBLECharacteristicValue · characteristicId 合法但不存在 → 1509002（需已连接）', async () => {
-			const deviceId = DEVICE_IDS[0]
+			const deviceId = deviceIds[0]
 			const conn = await callUni('createBLEConnection', {
 				deviceId
 			})

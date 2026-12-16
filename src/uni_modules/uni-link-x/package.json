@@ -3,7 +3,7 @@
   "displayName": "uni-link 链接",
   "version": "1.0.0",
   "description": "Link 链接组件，可自定义链接的打开方式。",
-	"isExt": true,
+  "isExt": true,
   "extUrl": "https://ext.dcloud.net.cn/plugin?id=27898",
   "keywords": [
     "uni-ui",
@@ -42,7 +42,8 @@
     "darkmode": "x",
     "i18n": "x",
     "widescreen": "x",
-    "npmurl": ""
+    "npmurl": "",
+    "vapor": "√"
   },
   "uni_modules": {
     "dependencies": [
@@ -67,7 +68,8 @@
             "harmony": "√"
           },
           "mp": {
-            "weixin": "√"
+            "weixin": "√",
+            "alipay": "√"
           }
         }
       }

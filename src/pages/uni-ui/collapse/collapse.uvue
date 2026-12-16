@@ -255,7 +255,6 @@
   }
 
   .category-list-item {
-    overflow: visible;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
@@ -280,6 +279,8 @@
     width: 8px;
     height: 8px;
     margin-left: 12px;
+    /* 给旋转后超出原始方框的箭头尖留出空间。 */
+    margin-right: 4px;
     transform: rotate(-45deg);
     border-right-width: 1px;
     border-right-style: solid;

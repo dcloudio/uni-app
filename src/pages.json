@@ -3239,6 +3239,9 @@
 				{
 					"path": "backarrow-circle/backarrow-circle",
 					"style": {
+						// #ifdef APP-IOS
+						"iosVerticalBarBehavior": "automatic",
+						// #endif
 						// #ifndef MP-ALIPAY
 						"navigationStyle": "custom",
 						// #endif
@@ -3248,7 +3251,7 @@
 						"titlePenetrate": "YES",
 						"allowsBounceVertical": "NO",
 						// #endif
-						"navigationBarTextStyle": "black"
+						"navigationBarTextStyle":"black"
 					}
 				},
 				{
@@ -3380,14 +3383,14 @@
 					"style": {
 						"navigationBarTitleText": "Icons 图标"
 					}
-				},
-				{
+				}
+				,{
 					"path": "easyinput/easyinput",
 					"style": {
 						"navigationBarTitleText": "Easyinput 增强输入框"
 					}
-				},
-				{
+				}
+				,{
 					"path": "forms/forms",
 					"style": {
 						"navigationBarTitleText": "uni-forms 表单"

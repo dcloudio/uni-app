@@ -83,7 +83,8 @@
             "weixin": {
                 "extVersion": "1.0.2",
                 "minVersion": ""
-            }
+            },
+            "alipay": "√"
           }
         }
       }

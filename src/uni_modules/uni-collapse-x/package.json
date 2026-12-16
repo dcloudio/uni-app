@@ -39,10 +39,11 @@
       "permissions": "无"
     },
     "type": "component-vue",
-    "darkmode": "x",
+    "darkmode": "√",
     "i18n": "x",
     "widescreen": "x",
-    "npmurl": ""
+    "npmurl": "",
+    "vapor": "√"
   },
   "uni_modules": {
     "encrypt": [],
@@ -65,7 +66,8 @@
             "harmony": "√"
           },
           "mp": {
-            "weixin": "√"
+            "weixin": "√",
+            "alipay": "√"
           }
         }
       }

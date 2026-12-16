@@ -3,18 +3,9 @@
     <view ref="leftRef" class="uni-left-class-builtin"
       :class="[leftClass, usesAdaptiveLayout ? 'uni-nav-adaptive-left' : 'uni-nav-top-left']" :style="leftStyle">
       <slot v-if="slots['left'] != null" name="left" :placement="actualPlacement" :direction="direction"></slot>
-      <template v-else-if="!hideDefaultBack">
-        <NavSurface v-if="usesAdaptiveLayout" class="uni-nav-back" :interactive="true" @click="back">
-          <text flatten class="uni-nav-back-icon" :style="foregroundStyle">{{ '\uE601' }}</text>
-        </NavSurface>
-        <view v-else class="uni-nav-back" style="justify-content: center;align-items: center;" @click="back"
-          <!-- #ifdef WEB -->
-          tabindex="0" @keydown="onBackKeydown"
-          <!-- #endif -->
-        >
-          <text flatten class="uni-nav-back-icon" :style="foregroundStyle">{{ '\uE601' }}</text>
-        </view>
-      </template>
+      <uni-backarrow-circle v-else-if="!hideDefaultBack" class="uni-nav-back" placement="inline" auto-back
+        :class="{ 'uni-nav-back--top': !usesAdaptiveLayout }"
+        :ios-glass="usesAdaptiveLayout ? undefined : false" :arrow-class="backArrowClass" />
     </view>
     <NavHeading :adaptive="usesAdaptiveLayout"
       :title="title" :has-mid-slot="slots['mid'] != null" :mid-class="midClass" :mid-style="midStyle"
@@ -210,12 +201,14 @@
   const sideTooSmall = ref(false)
   const leftHeight = ref(44)
   const rightHeight = ref(44)
+  const duoBackSize = 48
   let isIOS = false
   // #ifdef APP-IOS
   isIOS = true
   // #endif
   const hasLeftControl = computed(() => !props.hideDefaultBack || slots['left'] != null)
-  const leftControlWidth = computed(() => hasLeftControl.value ? leftWidth.value : 0)
+  const leftControlWidth = computed(() => slots['left'] != null ? leftWidth.value : props.hideDefaultBack ? 0 : duoBackSize)
+  const adaptiveLeftHeight = computed(() => slots['left'] != null ? leftHeight.value : duoBackSize)
   const rightControlWidth = computed(() => slots['right'] == null ? 0 : rightWidth.value)
   const windowLayout = computed<NavLayout | null>(() => {
     const info = windowState.value
@@ -229,7 +222,8 @@
   const topLayout = computed<NavLayout | null>(() => {
     const info = windowState.value
     if (info == null || windowLayout.value?.hasDuoLayout != true || adaptiveLayout.value != null) return null
-    return resolveNavLayout(info, false, leftControlWidth.value, rightControlWidth.value)
+    const width = slots['left'] != null ? leftWidth.value : props.hideDefaultBack ? 0 : 44
+    return resolveNavLayout(info, false, width, rightControlWidth.value)
   })
   const usesAdaptiveLayout = computed(() => adaptiveLayout.value != null)
   const actualPlacement = computed(() => adaptiveLayout.value?.placement ?? 'top')
@@ -262,7 +256,10 @@
       return top == null ? '' : 'margin-left:' + top.leftInset + 'px;'
     }
     if (!hasLeftControl.value) return 'display:none;'
-    if (l.sharedTopRow) return 'position:fixed;z-index:11;top:' + contentTop.value + ';left:' + l.leftInset + 'px;margin-left:0;'
+    if (l.sharedTopRow) {
+      const top = slots['left'] != null ? l.headerTop : Math.max(0, l.headerTop - (duoBackSize - 44) / 2)
+      return 'position:fixed;z-index:11;top:' + top + 'px;left:' + l.leftInset + 'px;margin-left:0;'
+    }
     return 'position:fixed;z-index:10;left:' + l.railLeft + 'px;top:' + l.railTop + 'px;width:' + l.railWidth + 'px;margin-left:0;'
   })
   const rightStyle = computed(() => {
@@ -277,7 +274,7 @@
       return top == null ? '' : 'top:' + top.headerTop + 'px;margin-right:' + top.rightInset + 'px;'
     }
     if (l.sharedTopRow) return 'position:fixed;z-index:11;top:' + contentTop.value + ';right:' + l.rightInset + 'px;margin-right:0;'
-    const gap = hasLeftControl.value ? leftHeight.value + 12 : 0
+    const gap = hasLeftControl.value ? adaptiveLeftHeight.value + 12 : 0
     return 'position:fixed;z-index:10;left:' + l.railLeft + 'px;top:' + (l.railTop + gap) + 'px;width:' + l.railWidth + 'px;margin-right:0;'
   })
   const midStyle = computed(() => {
@@ -302,6 +299,10 @@
     return 'flex-direction:' + direction.value + ';' + (width == null ? '' : 'max-width:' + width + 'px;')
   })
   const foregroundStyle = computed(() => props.navigationBarTextStyle == '' ? '' : 'color:' + props.navigationBarTextStyle + ';')
+  const backArrowClass = computed(() => {
+    const colorClass = 'uni-nav-back-arrow-' + (props.navigationBarTextStyle || 'default')
+    return usesAdaptiveLayout.value ? colorClass : colorClass + ' uni-nav-back-arrow--top'
+  })
 
   let mounted = false
   let measurementPending = false
@@ -351,7 +352,7 @@
         rightHeight.value = Math.max(44, right.height)
         if (measureTopWidths) rightWidth.value = Math.max(44, right.width)
       }
-      const needed = (hasLeftControl.value ? leftHeight.value + 12 : 0) +
+      const needed = (hasLeftControl.value ? adaptiveLeftHeight.value + 12 : 0) +
         (slots['right'] == null ? 0 : rightHeight.value)
       if (l != null && l.placement != 'top' && needed > l.railBottom - l.railTop) sideTooSmall.value = true
     })
@@ -367,15 +368,6 @@
   onResize(readWindow)
   onUnmounted(() => { mounted = false })
 
-  const back = () => { uni.navigateBack({}) }
-  // #ifdef WEB
-  function onBackKeydown(event: KeyboardEvent) {
-    if (event.key == 'Enter' || event.key == ' ') {
-      event.preventDefault()
-      back()
-    }
-  }
-  // #endif
 </script>
 
 <style>
@@ -409,17 +401,21 @@
   .uni-nav-actions-content { position: relative; z-index: 1; align-items: center; justify-content: center; }
   .uni-nav-actions-pressed { transform: scale(1.08); }
   .uni-nav-back {
+    margin: 0;
+    overflow: visible;
+  }
+  .uni-nav-back--top {
     width: 44px;
     height: 44px;
+    background-color: transparent;
   }
-  .uni-nav-back-icon {
-    font-family: uni-icon;
-    font-size: 18px;
-    line-height: 18px;
+  .uni-nav-back-arrow--top {
+    transform: translateX(0px);
   }
-  /* #ifdef WEB */
-  .uni-nav-back {
-    cursor: pointer;
+  .uni-nav-back-arrow-default,
+  .uni-nav-back-arrow-black { color: #000000; }
+  .uni-nav-back-arrow-white { color: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    .uni-nav-back-arrow-default { color: #ffffff; }
   }
-  /* #endif */
 </style>

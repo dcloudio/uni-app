@@ -530,12 +530,12 @@
         <view class="row-container">
           <view class="row-item">
             <view class="backgroundview">
-              <image class="image-shadow" style="box-shadow: 5px 5px black;" src="/static/logo_square.jpeg"></image>
+              <image class="image-shadow" style="box-shadow: 5px 5px black;" src="/static/test-image/logo.jpg"></image>
             </view>
           </view>
           <view class="row-item">
             <view class="backgroundview">
-              <image class="image-shadow" style="box-shadow: 5px 5px black;" src="/static/logo_square.jpeg" flatten></image>
+              <image class="image-shadow" style="box-shadow: 5px 5px black;" src="/static/test-image/logo.jpg" flatten></image>
             </view>
           </view>
         </view>
@@ -545,12 +545,12 @@
         <view class="row-container">
           <view class="row-item">
             <view class="backgroundview-rect">
-              <image class="image-shadow-rect" style="box-shadow: 5px 5px 5px #00FF00;" src="/static/logo_square.jpeg"></image>
+              <image class="image-shadow-rect" style="box-shadow: 5px 5px 5px #00FF00;" src="/static/test-image/logo.jpg"></image>
             </view>
           </view>
           <view class="row-item">
             <view class="backgroundview-rect">
-              <image class="image-shadow-rect" style="box-shadow: 5px 5px 5px #00FF00;" src="/static/logo_square.jpeg" flatten></image>
+              <image class="image-shadow-rect" style="box-shadow: 5px 5px 5px #00FF00;" src="/static/test-image/logo.jpg" flatten></image>
             </view>
           </view>
         </view>
@@ -560,12 +560,12 @@
         <view class="row-container">
           <view class="row-item">
             <view class="backgroundview">
-              <image class="image-shadow-circle" style="border-radius: 31px; box-shadow: 5px 5px black;" src="/static/logo_square.jpeg"></image>
+              <image class="image-shadow-circle" style="border-radius: 31px; box-shadow: 5px 5px black;" src="/static/test-image/logo.jpg"></image>
             </view>
           </view>
           <view class="row-item">
             <view class="backgroundview">
-              <image class="image-shadow-circle" style="border-radius: 31px; box-shadow: 5px 5px black;" src="/static/logo_square.jpeg" flatten></image>
+              <image class="image-shadow-circle" style="border-radius: 31px; box-shadow: 5px 5px black;" src="/static/test-image/logo.jpg" flatten></image>
             </view>
           </view>
         </view>

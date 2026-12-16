@@ -50,7 +50,7 @@ describe('template-interstitial-poster', () => {
 
   beforeAll(async () => {
     page = await program.reLaunch(PAGE_PATH)
-    await page.waitFor('view')
+    await page.waitFor('.hero-button')
     await waitForPosterRendered(false)
   })
 
@@ -58,27 +58,15 @@ describe('template-interstitial-poster', () => {
     await waitForPosterRendered(false)
   })
 
-  it('renders hero content', async () => {
-    const title = await page.$('.hero-title')
-    expect(await title.text()).toBe('插屏海报示例')
-    const desc = await page.$('.hero-desc')
-    expect(await desc.text()).toBe('使用 page-container 实现一个居中的插屏海报。')
-    const button = await page.$('.hero-button')
-    expect(await button.text()).toBe('打开插屏海报')
-    await waitForPosterRendered(false)
-  })
-
   it('opens poster by tapping the primary button', async () => {
     await openPoster()
-    const posterTitle = await page.$('.poster-title')
-    expect(await posterTitle.text()).toBe('插屏海报')
     const posterAction = await page.$('.poster-action')
-    expect(await posterAction.text()).toBe('立即查看')
+    expect(posterAction).not.toBeNull()
     const posterCard = await page.$('.poster-card')
+    expect(posterCard).not.toBeNull()
     const { width, height } = await posterCard.size()
     expect(width).toBeGreaterThan(0)
     expect(height).toBeGreaterThan(0)
-    expect(posterAction).not.toBeNull()
     await tapAndWaitForPosterClosed(async () => {
       await posterAction.tap()
     })

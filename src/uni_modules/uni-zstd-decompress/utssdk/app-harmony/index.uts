@@ -6,6 +6,7 @@ import {
 } from "../unierror"
 import { DecompressFileResult } from "../interface"
 export { DecompressFileResult, DecompressFileFail, DecompressFileErrorCode } from "../interface"
+export { UniZstdDecompress } from './UniZstdDecompress.ets'
 
 const DEFAULT_MAX_DECOMPRESSED_SIZE = 1 * 1024 * 1024 * 1024 * 1024
 
@@ -16,8 +17,7 @@ export function __zstdDecompressFile(fromPath : string, toPath : string, maximum
 
   try {
     const libZstd = uni.loadUasmSync("uni_modules/uni-zstd-decompress")
-
-    const result = libZstd.decompress(fromPath, toPath, maximumOutputSize ? maximumOutputSize : DEFAULT_MAX_DECOMPRESSED_SIZE)
+    const result = libZstd!.decompress(fromPath, toPath, maximumOutputSize ? maximumOutputSize : DEFAULT_MAX_DECOMPRESSED_SIZE)
     if (result != 0) {
       return createDecompressFileFailure(DECOMPRESS_FILE_FAILED, toPath)
     }

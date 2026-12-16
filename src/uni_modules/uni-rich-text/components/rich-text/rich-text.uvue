@@ -21,6 +21,7 @@
    :selectable="isSelectable"
    :selection-handle-color="selectionHandleColor"
    :selection-background-color="selectionBackgroundColor"
+   :selection-text-color="selectionColor"
    :disable-split-screen-render="isInRecycleContainer"
    @selectionchange="onSelectionChange"
   <!-- #endif -->

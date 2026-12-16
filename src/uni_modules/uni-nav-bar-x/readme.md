@@ -12,7 +12,7 @@ pages.json中的导航栏仅支持有限配置，灵活的设置需通过自定�
 
 ## 组件说明
 
-本组件自动适配顶部安全区。用padding-top让出顶部状态栏的高度。除去状态栏高度后，本组件的高度为44px。
+普通顶部布局通过 `padding-top` 适配状态栏，导航内容区高度为 `44px`。iPhone Duo 自适应布局的顶部占位取决于当前窗口信息。
 
 本组件左右两边默认各让出了6px的边距。也可以在left-class和right-class中自定义边距。
 
@@ -25,7 +25,7 @@ pages.json中的导航栏仅支持有限配置，灵活的设置需通过自定�
 ## 使用方式（职责分工）
 
 - 组件内部负责：默认在顶部渲染 44px 高的导航内容并适配顶部安全区，布局分为 left、mid、right 三个区域。iPhone Duo 自适应布局根据系统保留区域放置按钮，标题保留在顶部。
-  - left 区域默认显示一个返回箭头，大小为 44*44px，可通过属性 `hideDefaultBack` 隐藏，也可以传入 `slot name="left"` 替代，可通过 `left-class` 修饰样式；返回箭头在 web 端支持鼠标点击与键盘 Enter/Space 触发返回。
+  - left 区域默认使用 `uni-backarrow-circle`。普通顶部布局的点击区域为 44px × 44px，iPhone Duo 自适应布局使用 48px × 48px 的玻璃按钮。可通过 `hideDefaultBack` 隐藏按钮，通过 `left` 插槽替换按钮，或通过 `left-class` 修饰左侧区域。Web 支持点击、Enter 和 Space 返回上一页。
   - mid 区域默认显示 `title` 属性设置的标题，也可以传入 `slot name="mid"` 替代，其默认宽度为屏幕宽度减去两边默认边距与 left、right 区域默认宽度，可通过 `mid-class` 修饰样式。
   - right 区域默认不显示内容，可以传入 `slot name="right"` 显示自定义内容，默认宽度也是 44px，可通过 `right-class` 修饰样式。
   - 左右两边默认各让出 6px 边距，可通过 `left-class`、`right-class` 自定义。
@@ -93,7 +93,7 @@ pages.json中的导航栏仅支持有限配置，灵活的设置需通过自定�
 
 ### 多按钮插槽
 
-侧边布局会移动整个操作区。插槽里有多个按钮时，使用插槽参数 `direction` 设置 `flexDirection`，让按钮在顶部横排、在侧边竖排。单个按钮可保留 `44px × 44px` 的点击区域。
+侧边布局会移动整个操作区。插槽里有多个按钮时，使用插槽参数 `direction` 设置 `flexDirection`，让按钮在顶部横排、在侧边竖排。单个自定义操作按钮可使用 `44px × 44px` 的点击区域。自行把 `uni-backarrow-circle` 放进左侧插槽时，设置 `placement="inline"`，由导航栏定位。
 
 ```vue
 <uni-nav-bar title="详情" right-class="nav-actions">
@@ -113,7 +113,8 @@ pages.json中的导航栏仅支持有限配置，灵活的设置需通过自定�
 - 全屏适配页面时，把正文内边距设在滚动容器内，将页面根部的 `padding` 设为 `0`。导航栏放在页面根部，并避开带 `transform` 的容器，以便控件位置与窗口坐标对齐。
 - 侧边按钮出现时，按实际操作区给正文留出侧边空间。正文如果铺在玻璃标题后方，还需给首屏内容预留顶部空间。完整示例包含顶部和侧边留白的写法。[窗口自适应导航栏示例](../../pages/uni-ui/nav-bar/nav-bar-adaptive.uvue)
 - 系统栏竖排时，组件以系统保留区靠正文的一边定位，使用 `iosOcclusion.alignedWidth` 作为按钮容器的宽度，容器内的按钮横向居中。
-- iPhone Duo 自适应导航栏可用 `82px` 作为从窗口顶边到导航栏下沿的总占位，控件行计入该高度。基座提供 `iosOcclusion.alignedHeight` 时，外屏和内屏的标题都按导航栏下沿向上的对齐范围垂直居中。完全自绘的页面可以将高度设为 `alignedHeight` 的标题容器贴在导航栏底部，用 Flex 垂直居中。字段为 `null` 或旧基座未提供时，组件沿用原有标题位置。
+- 贴窗口顶边自绘导航栏时，用 `safeAreaInsets.top + navigationBarHeight` 计算总占位。Duo 顶部共用行和系统栏侧边布局的典型总占位都是 `82px`。`uni-nav-bar` 在顶部共用行直接使用顶部安全区，在侧边布局读取该总占位，并为旧基座保留 `82px` 的最小占位。
+- 基座提供 `iosOcclusion.alignedHeight` 时，Duo 外屏和内屏的标题都按导航栏下沿向上的对齐范围垂直居中。完全自绘页面可将高度为 `alignedHeight` 的标题容器贴在导航栏底部，用 Flex 垂直居中。字段为 `null` 或旧基座未提供时，组件沿用原有标题位置。
 - 在 Duo 上始终显示顶部布局时，先检查当前页面的 `iosVerticalBarBehavior`、组件的 `placement`，以及 iOS 当前是否把系统栏放在侧边。使用自定义基座时，确认基座支持 `uni.getWindowInfo()` 的 `iosOcclusion.alignedWidth`。
 
 ## 注意事项

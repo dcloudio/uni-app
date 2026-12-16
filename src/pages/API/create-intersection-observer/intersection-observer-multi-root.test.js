@@ -2,11 +2,13 @@ const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase()
 const isApp = platformInfo.startsWith('android') || platformInfo.startsWith('ios') || platformInfo.startsWith('harmony')
 const isSafari = platformInfo.indexOf('safari') > -1
 const isMP = platformInfo.startsWith('mp')
+const isWeb = platformInfo.startsWith('web')
 const isVapor = process.env.UNI_APP_X_DOM2 === "true"
 
 describe('API-intersection-observer-multi-root', () => {
-	// App 端仅在蒸汽模式运行，Safari 和小程序跳过
-	if ((isApp && !isVapor) || isSafari || isMP) {
+	// App 端仅在蒸汽模式运行，web和小程序跳过
+  // 2026年12月16日调整为web和小程序跳过，此前为Safari和小程序跳过，web不支持nested-scroll-body无法正常进行此测试
+	if ((isApp && !isVapor) || isWeb || isMP) {
 		it('not support', () => {
 			expect(1).toBe(1)
 		})

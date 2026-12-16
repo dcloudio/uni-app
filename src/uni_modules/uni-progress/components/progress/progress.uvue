@@ -192,7 +192,7 @@
     activeMode: 'backwards',
     backgroundColor: '#ebebeb',
     strokeWidth: 3,
-    activeColor: '#007aff',
+    activeColor: '',
     showInfo: false,
     borderRadius: 0,
     fontSize: 12,
@@ -245,9 +245,10 @@
   })
 
   const foregroundStyle = computed(() => {
-    return {
-      'background-color': props.activeColor
+    if (props.activeColor) {
+      return { 'background-color': props.activeColor }
     }
+    return {}
   })
 
   const fontStyle = computed(() => {
@@ -351,6 +352,7 @@
   }
 
   .uni-progress-fill {
+    background-color: var(--uni-primary-color);
     width: 100%;
     height: 100%;
     transform: scaleX(0);

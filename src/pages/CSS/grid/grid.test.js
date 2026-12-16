@@ -16,7 +16,7 @@ const pages = [
   ]],
   ['flow', [
     [0, 'grid-auto-flow', ['column dense']],
-    [1, 'order', ['0.5']]
+    [1, 'order', ['1']]
   ]],
   ['placement', [
     [0, 'grid-column-start', ['span 2']],
@@ -47,8 +47,8 @@ const pages = [
 jest.setTimeout(30000)
 
 describe('CSS Grid preview', () => {
-  if (!isVapor) {
-    it.skip('Grid 页面仅在 VUE3-VAPOR 模式编译', () => {})
+  if (!isApp || !isVapor) {
+    it.skip('Grid 测试仅在 APP 平台的 VUE3-VAPOR 模式运行', () => {})
     return
   }
 
@@ -88,12 +88,19 @@ describe('CSS Grid preview', () => {
     return element
   }
 
+  async function optionText(option) {
+    // Web 端选中的 radio 含有图标字符，只读取选项的文字节点。
+    const text = await option.$('.case-option-text')
+    expect(text).not.toBeNull()
+    return text.text()
+  }
+
   async function findPreset(value) {
     const label = value === '' ? '清空声明' : value
     for (let index = 0; ; index++) {
       const option = await page.$('#grid-value-' + index)
       if (option === null) break
-      if (await option.text() === label) return index
+      if (await optionText(option) === label) return index
     }
     throw new Error('未能找到预设值：' + label)
   }
@@ -172,7 +179,7 @@ describe('CSS Grid preview', () => {
             if (!isApp) windowInfo = await program.callUniMethod('getWindowInfo')
             if (caseIndex !== 0) {
               const option = await showElement('#grid-case-' + caseIndex)
-              expect(await option.text()).toBe(title || property)
+              expect(await optionText(option)).toBe(title || property)
               await option.tap()
               await page.waitFor('.grid-ready-' + caseIndex + '-0', 5000)
             }

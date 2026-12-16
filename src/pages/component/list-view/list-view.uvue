@@ -247,6 +247,20 @@
     return false
   }
 
+  //自动化测试例专用
+  const get_scroll_top = (): number => {
+    const listElement = uni.getElementById("listview") as UniElement
+    console.log("get_scroll_top--" + listElement.scrollTop)
+    return listElement.scrollTop
+  }
+
+  //自动化测试例专用
+  const get_scroll_left = (): number => {
+    const listElement = uni.getElementById("listview") as UniElement
+    console.log("get_scroll_left--" + listElement.scrollLeft)
+    return listElement.scrollLeft
+  }
+
   const change_refresher_style_boolean = (checked: boolean) => {
     if (checked) {
       data.refresher_default_style_input = "none"
@@ -263,6 +277,8 @@
     confirm_scroll_left_input,
     check_scroll_height,
     check_scroll_width,
+    get_scroll_top,
+    get_scroll_left,
     item_change_size_enum,
     setScrollIntoView
   })

@@ -200,7 +200,7 @@
   </page-container>
 
   <page-container :show="exampleData.zIndexAShow" position="bottom" :overlay="false" :z-index="200"
-    custom-style="width: 85%; left: 0; right: auto;" @afterenter="openZIndexLayerB" @afterleave="closeZIndexExample">
+    :custom-style="zIndexLayerAStyle" @afterenter="openZIndexLayerB" @afterleave="closeZIndexExample">
     <view class="uni-container z-index-card-a" @click="exampleData.zIndexHit = 'A（蓝色）'">
       <text class="uni-h3 z-index-card-text">A（蓝色）z-index=200</text>
       <text class="uni-common-mb z-index-card-text">点击两层重叠空白区域，测试弹层响应</text>
@@ -210,7 +210,7 @@
     </view>
   </page-container>
   <page-container :show="exampleData.zIndexBShow" position="bottom" :overlay="false" :z-index="exampleData.zIndexBValue"
-    custom-style="width: 85%; left: auto; right: 0;" @afterenter="exampleData.zIndexBReady = true" @afterleave="closeZIndexExample">
+    :custom-style="zIndexLayerBStyle" @afterenter="exampleData.zIndexBReady = true" @afterleave="closeZIndexExample">
     <view class="uni-container z-index-card-b" @click="exampleData.zIndexHit = 'B（橙色）'">
       <text class="uni-h3 z-index-card-text">B（橙色）z-index={{ exampleData.zIndexBValue }}</text>
       <text class="uni-common-mb z-index-card-text">点击两层重叠空白区域，测试弹层响应</text>
@@ -564,6 +564,17 @@
   function closeStackedLayer3() {
     showStackedPop3.value = false
   }
+
+  // #ifndef MP
+  let zIndexLayerAStyle = 'width: 80%; left: 0; right: auto;'
+  let zIndexLayerBStyle = 'width: 80%; left: auto; right: 0;'
+  // #ifdef WEB
+  // 复用组件的宽屏窗口偏移，两层各占主页面宽度的 80%。
+  const zIndexLayerWidth = 'calc((100% - var(--window-left, 0px) - var(--window-right, 0px)) * 0.8)'
+  zIndexLayerAStyle = `width: ${zIndexLayerWidth}; right: auto;`
+  zIndexLayerBStyle = `width: ${zIndexLayerWidth}; left: auto; right: var(--window-right, 0px);`
+  // #endif
+  // #endif
 
   // zIndex、duration属性与事件示例
   // 自动化读取使用 reactive，避免 ref 状态无法访问。

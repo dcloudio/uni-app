@@ -43,7 +43,7 @@
     "i18n": "x",
     "widescreen": "x",
     "npmurl": "",
-    "vapor": "x"
+    "vapor": "√"
   },
   "uni_modules": {
     "dependencies": [],
@@ -84,7 +84,8 @@
             "weixin": {
                 "extVersion": "1.0.3",
                 "minVersion": ""
-            }
+            },
+            "alipay": "√"
           }
         }
       }

@@ -19,23 +19,28 @@
     title?: string;
   }
 
+  interface Field extends TemplateAttribute {
+    inputType: TemplateInputType;
+  }
+
   const props = withDefaults(defineProps<Props>(), {
     controlPrefix: 'component-template', title: '', controls: () => ({}), colorOptions: () => []
   })
   const emit = defineEmits<{ change: [change: TemplateChange] }>()
-  const filteredSyntax = computed(() => filterSyntaxAttributes(props.syntax))
-  const unsupportedProperties = computed(() => (filteredSyntax.value.attributes ?? [])
-    .filter((attribute) => isEditableAttribute(attribute) && getTemplateInputType(attribute) == null))
-  const properties = computed(() => {
-    const attributes = (filteredSyntax.value.attributes ?? [])
-      .filter((attribute) => isEditableAttribute(attribute) && getTemplateInputType(attribute) != null)
-    const grouped: TemplateAttribute[] = []
-    for (const type of ['switch', 'slider', 'combobox', 'input']) {
-      for (const attribute of attributes) {
-        if (typeOf(attribute) == type) grouped.push(attribute)
+
+  const fields = computed(() => {
+    const groups: Record<TemplateInputType, Field[]> = { switch: [], slider: [], combobox: [], input: [] }
+    const custom: TemplateAttribute[] = []
+    for (const attribute of filterSyntaxAttributes(props.syntax).attributes ?? []) {
+      if (!isEditableAttribute(attribute)) continue
+      const inputType = getTemplateInputType(attribute)
+      if (inputType == null) {
+        custom.push(attribute)
+      } else {
+        groups[inputType].push({ ...attribute, inputType })
       }
     }
-    return grouped
+    return { controls: [...groups.switch, ...groups.slider, ...groups.combobox, ...groups.input], custom }
   })
 
   function description(value: TemplateDescription | undefined): string {
@@ -50,18 +55,10 @@
     return props.modelValue[attribute.name] ?? ''
   }
 
-  function typeOf(attribute: TemplateAttribute): TemplateInputType {
-    return getTemplateInputType(attribute) ?? 'input'
-  }
-
   function optionsOf(attribute: TemplateAttribute): string[] {
     if (attribute.values != null && attribute.values.length > 0) return attribute.values.map((item) => item.name)
     const current = String(valueOf(attribute))
     return current == '' || props.colorOptions.includes(current) ? props.colorOptions : [current].concat(props.colorOptions)
-  }
-
-  function controlOf(attribute: TemplateAttribute): TemplateControl {
-    return props.controls[attribute.name] ?? {}
   }
 
   function unsupportedOf(attribute: TemplateAttribute): string {
@@ -71,49 +68,129 @@
   function updateValue(name: string, value: TemplateValue) {
     emit('change', { name, value })
   }
+
+  function onSliderChanging(name: string, event: UniSliderChangeEvent) {
+    if (props.controls[name]?.live) updateValue(name, event.detail.value)
+  }
 </script>
 
 <template>
-  <text class="uni-h4">{{ title || syntax.name }}</text>
-  <text v-if="description(syntax.description) != ''" class="uni-comment">{{ description(syntax.description) }}</text>
+  <text class="uni-h4 component-template-title">{{ title || syntax.name }}</text>
+  <text v-if="description(syntax.description) != ''" class="uni-comment component-template-note">{{ description(syntax.description) }}</text>
   <slot name="preview"></slot>
   <slot name="actions"></slot>
-  <view v-if="properties.length > 0" :id="id('properties')" class="component-template-card">
-    <view v-for="(attribute, index) in properties" :key="attribute.name" :id="id(attribute.name + '-example')"
-      class="component-template-field" :class="index == properties.length - 1 ? 'component-template-field-last' : ''">
-      <text v-if="description(attribute.description) != ''" class="uni-h4">{{ description(attribute.description) }}</text>
-      <text v-if="unsupportedOf(attribute) != ''" class="uni-comment">不支持的平台：{{ unsupportedOf(attribute) }}</text>
-      <form-item :class="id(attribute.name + '-form-item')" :type="typeOf(attribute)" :control-id="id(attribute.name)" :label="attribute.name"
-        :model-value="valueOf(attribute)" :options="optionsOf(attribute)" :min="controlOf(attribute).min"
-        :max="controlOf(attribute).max" :step="controlOf(attribute).step" :live="controlOf(attribute).live"
-        @update:modelValue="updateValue(attribute.name, $event)" />
+  <view v-if="fields.controls.length > 0" :id="id('properties')" class="component-template-card">
+    <view v-for="(attribute, index) in fields.controls" :key="attribute.name" :id="id(attribute.name + '-example')"
+      class="component-template-field" :class="index == fields.controls.length - 1 ? 'component-template-field-last' : ''">
+      <text v-if="description(attribute.description) != ''" class="uni-h4 component-template-title">{{ description(attribute.description) }}</text>
+      <text v-if="unsupportedOf(attribute) != ''" class="uni-comment component-template-note">不支持的平台：{{ unsupportedOf(attribute) }}</text>
+      <template v-if="attribute.inputType == 'slider'">
+        <text class="component-template-slider-label">{{ attribute.name }}</text>
+        <slider :id="id(attribute.name)" class="component-template-slider" :value="Number(valueOf(attribute))"
+          :min="controls[attribute.name]?.min ?? 0" :max="controls[attribute.name]?.max ?? 100"
+          :step="controls[attribute.name]?.step ?? 1" :show-value="true"
+          @changing="onSliderChanging(attribute.name, $event)" @change="updateValue(attribute.name, $event.detail.value)" />
+      </template>
+      <view v-else class="component-template-row">
+        <text class="component-template-label">{{ attribute.name }}</text>
+        <switch v-if="attribute.inputType == 'switch'" :id="id(attribute.name)" :checked="valueOf(attribute) == true"
+          @change="updateValue(attribute.name, $event.detail.value)" />
+        <view v-else-if="attribute.inputType == 'combobox'" :id="id(attribute.name)" class="component-template-combobox">
+          <uni-combobox :model-value="String(valueOf(attribute))" :options="optionsOf(attribute)"
+            @update:modelValue="updateValue(attribute.name, $event)" />
+        </view>
+        <input v-else :id="id(attribute.name)" class="component-template-input" :value="String(valueOf(attribute))"
+          @input="updateValue(attribute.name, $event.detail.value)" />
+      </view>
     </view>
   </view>
-  <view v-for="attribute in unsupportedProperties" :key="attribute.name" class="component-template-unsupported">
-    <text class="uni-comment">
+  <view v-for="attribute in fields.custom" :key="attribute.name" class="component-template-unsupported">
+    <text class="uni-comment component-template-note">
       {{ attribute.name }}（{{ attribute.docType ?? attribute.type ?? '未声明类型' }}）需要页面提供专用控件。
     </text>
-    <text v-if="unsupportedOf(attribute) != ''" class="uni-comment">不支持的平台：{{ unsupportedOf(attribute) }}</text>
+    <text v-if="unsupportedOf(attribute) != ''" class="uni-comment component-template-note">不支持的平台：{{ unsupportedOf(attribute) }}</text>
   </view>
   <slot name="properties"></slot>
   <slot name="events"></slot>
 </template>
 
 <style>
+  .component-template-title {
+    color: var(--uni-text);
+  }
+
+  .component-template-note {
+    color: var(--uni-secondary-text);
+  }
+
   .component-template-card {
     padding: 10px 14px;
     margin-bottom: 8px;
     margin-top: 8px;
-    border-radius: 5px;
-    background-color: var(--list-background-color, #ffffff);
+    border-radius: var(--uni-field-border-radius);
+    background-color: var(--uni-card-group-bg);
   }
 
   .component-template-field {
     padding: 2px 0 6px;
-    border-bottom: 1px solid var(--border-color, rgba(0, 0, 0, 0.06));
+    border-bottom: 1px solid var(--uni-separator);
   }
 
   .component-template-field-last {
     border-bottom-width: 0;
+  }
+
+  .component-template-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--uni-field-min-height);
+    padding: 2px 0;
+  }
+
+  .component-template-label {
+    width: 104px;
+    padding-right: var(--uni-field-padding-left);
+    color: var(--uni-secondary-text);
+    word-break: break-all;
+  }
+
+  .component-template-combobox {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .component-template-input {
+    flex: 1;
+    min-width: 0;
+    height: var(--uni-field-min-height);
+    padding-left: var(--uni-field-padding-left);
+    padding-right: var(--uni-field-padding-left);
+    border-bottom: 1px solid var(--uni-border);
+    color: var(--uni-text);
+    text-align: right;
+  }
+
+  /* #ifdef WEB */
+  .component-template-input:focus-within {
+    border-bottom-color: var(--uni-primary-color);
+  }
+  /* #endif */
+
+  .component-template-slider-label {
+    margin: 4px 0;
+    color: var(--uni-secondary-text);
+  }
+
+  .component-template-slider {
+    width: 100%;
+    margin: 0 0 6px 4px;
+    /* #ifdef MP-WEIXIN */
+    padding-left: 14px;
+    /* #endif */
+    /* #ifdef MP-ALIPAY */
+    box-sizing: border-box;
+    padding: 0 11px;
+    /* #endif */
   }
 </style>

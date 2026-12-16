@@ -392,7 +392,7 @@
   .uni-checkbox-view {
     width: 22px;
     height: 22px;
-    border: 1px solid #d1d1d1;
+    border: 1px solid var(--uni-border);
     background-color: var(--uni-field-fill);
     border-radius: 3px;
     /* #ifdef WEB */
@@ -432,13 +432,8 @@
   }
 
   @media (prefers-color-scheme: dark) {
-    .uni-checkbox-view,
     .uni-checkbox-disabled {
       background-color: #2c2c2c;
-      border-color: #656565;
-    }
-
-    .uni-checkbox-disabled {
       border-color: #373737;
       color: #656565;
     }
