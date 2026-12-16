@@ -1,6 +1,6 @@
-# iOS 符号表（dSYM）
+# iOS平台云端打包生成符号表（dSYM）文件
 
-本文介绍 uni-app x 蒸汽模式应用的 iOS 符号表及云端打包时的获取方式。
+> HBuilder5.41 及以上版本支持生成 iOS 符号表（dSYM）文件
 
 ## 什么是符号表
 
@@ -31,10 +31,12 @@ uni-app x 蒸汽模式的页面逻辑使用 JS 驱动，dSYM 仅用于`uts插件
 ## 云端打包时生成符号表
 
 在 HBuilderX 中打开 uni-app x 项目，通过 "发行" -> "App-Android/iOS云端打包" 打开 `App打包` 界面，切换到 "iOS" 平台，勾选 **生成iOS符号表（dsym）文件**，然后提交云端打包。
+
 ![云端打包勾选生成iOS符号表（dsym）文件](https://web-ext-storage.dcloud.net.cn/doc/tutorial/app/ios-dsyms-config.png)
 
 
 云端打包成功后会在HBuilderX控制台输出 dsym 文件下载地址：
+
 ![下载iOS符号表（dsym）文件](https://web-ext-storage.dcloud.net.cn/doc/tutorial/app/ios-dsyms-download.png)
 
 
