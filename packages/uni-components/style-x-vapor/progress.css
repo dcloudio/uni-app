@@ -9,6 +9,7 @@
 }
 
 .uni-progress-fill {
+  background-color: var(--uni-primary-color);
   width: 100%;
   height: 100%;
   transform: scaleX(0);

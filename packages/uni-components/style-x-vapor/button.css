@@ -224,7 +224,7 @@ uni-app div:where(.uni-button) {
 
 .uni-button-view_primary_hover {
   color: rgba(255, 255, 255, 0.6);
-  background-color: #0062cc;
+  background-color: var(--uni-primary-pressed);
 }
 .transition-enabled.uni-button-view_primary_hover {
   transition: background-color 0.1s, color 0.1s;

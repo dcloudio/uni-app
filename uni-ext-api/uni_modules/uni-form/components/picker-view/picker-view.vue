@@ -46,7 +46,7 @@
      */
     indicatorClass?: string.ClassString;
     /**
-     * 遮罩类
+     * 蒙层类
      * @uniPlatform {
        "app": {
          "ios": {
@@ -79,7 +79,7 @@
      */
     maskClass?: string.ClassString;
     /**
-     * 遮罩顶部类
+     * 蒙层顶部样式
      * @uniPlatform {
        "app": {
          "ios": {
@@ -96,7 +96,7 @@
      */
     maskTopStyle?: string;
     /**
-     * 遮罩底部类
+     * 蒙层底部样式
      * @uniPlatform {
        "app": {
          "ios": {
@@ -112,6 +112,23 @@
      }
      */
     maskBottomStyle?: string;
+    /**
+     * 蒙层的样式
+     * @uniPlatform {
+       "app": {
+         "ios": {
+           "unixVaporVer": "5.41"
+         },
+         "android": {
+           "unixVaporVer": "5.41"
+         },
+         "harmony": {
+           "unixVaporVer": "5.41"
+         }
+       }
+     }
+     */
+    maskStyle?: string;
     /**
      * 表单的控件名称，作为键值对的一部分与表单(form组件)一同提交
      * @uniPlatform {
@@ -154,6 +171,7 @@
     maskClass: '',
     maskTopStyle: '',
     maskBottomStyle: '',
+    maskStyle: '',
     name: '',
     value: () => []
   })
@@ -200,11 +218,6 @@
   const pickViewRef = ref<UniElement | null>(null)
   const offsetHeight = ref(100)
   const containerPaddingPx = computed<string>(() => (offsetHeight.value - itemHeight.value) / 2 + 'px')
-
-  // mask styles will be applied in each column now
-  const maskTopInlineStyle = computed<any>(() => props.maskTopStyle ? props.maskTopStyle : {})
-  const maskBottomInlineStyle = computed<any>(() => props.maskBottomStyle ? props.maskBottomStyle : {})
-  const indicatorInlineStyle = computed<any>(() => props.indicatorStyle ? props.indicatorStyle : {})
 
   // internal value state synced with prop
   const innerValue = ref<number[]>([])
@@ -287,9 +300,10 @@
     containerPaddingPx: () => containerPaddingPx.value,
     maskClass: () => props.maskClass,
     indicatorClass: () => props.indicatorClass,
-    maskTopStyle: () => maskTopInlineStyle.value,
-    maskBottomStyle: () => maskBottomInlineStyle.value,
-    indicatorStyle: () => indicatorInlineStyle.value,
+    maskTopStyle: () => props.maskTopStyle,
+    maskBottomStyle: () => props.maskBottomStyle,
+    maskStyle: () => props.maskStyle,
+    indicatorStyle: () => props.indicatorStyle,
     registerColumn,
     unregisterColumn,
     onColumnIndexChange,

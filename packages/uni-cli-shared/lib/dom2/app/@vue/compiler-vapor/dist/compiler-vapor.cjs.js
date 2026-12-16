@@ -1,5 +1,5 @@
 /**
-  * @vue/compiler-vapor v3.6.0-rc.18
+  * @vue/compiler-vapor v3.6.0-rc.19
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -130,9 +130,10 @@ function isBlockOperation(op) {
 	return type === 12 || type === 13 || type === 15 || type === 17 || type === 16;
 }
 // packages/compiler-vapor/src/transforms/utils.ts
-const newDynamic = () => ({
+const newDynamic = (loc) => ({
 	flags: 1,
-	children: []
+	children: [],
+	loc
 });
 const newBlock = (node) => ({
 	type: 1,
@@ -338,7 +339,7 @@ var TransformContext = class TransformContext {
 			this.options = parent.options;
 			this.selfName = parent.selfName;
 			this.block = parent.block;
-			this.dynamic = newDynamic();
+			this.dynamic = newDynamic(node.loc);
 			this.imports = parent.imports;
 			this.inVOnce = parent.inVOnce && !isComponentNode(parent.node);
 			this.inVFor = parent.inVFor;
@@ -767,6 +768,7 @@ const NEWLINE = Symbol(`newline`);
 const LF = Symbol(`line feed`);
 const INDENT_START = Symbol(`indent start`);
 const INDENT_END = Symbol(`indent end`);
+const pointMapping = Symbol();
 function isNestedFragments(frag) {
 	return (0, _vue_shared.isArray)(frag) && typeof frag[1] !== "number";
 }
@@ -834,6 +836,29 @@ const DELIMITERS_OBJECT_NEWLINE = [
 	],
 	[",", NEWLINE]
 ];
+function genPointMapping(code, position) {
+	return [
+		code,
+		-2,
+		{
+			start: position,
+			end: position,
+			source: "",
+			[pointMapping]: true
+		}
+	];
+}
+/**
+* Map the declaration once: its initializer starts on the same line and
+* inherits that mapping. Map the closing parenthesis separately so coverage
+* tools can resolve the end of a multiline call without guessing.
+*/
+function genDeclaration(id, loc, name, ...args) {
+	const declaration = `const n${id} = `;
+	const call = genCall(name, ...args);
+	if (!loc || loc === _vue_compiler_dom.locStub) return [declaration, call];
+	return [genPointMapping(declaration, loc.start), mapCallEnd(call, loc)];
+}
 function genCall(name, ...frags) {
 	const hasPlaceholder = (0, _vue_shared.isArray)(name);
 	const fnName = hasPlaceholder ? name[0] : name;
@@ -842,6 +867,10 @@ function genCall(name, ...frags) {
 	pushJoined(frag, frags, ", ", placeholder);
 	frag.push(")");
 	return frag;
+}
+function mapCallEnd(call, loc) {
+	if (loc && loc !== _vue_compiler_dom.locStub) call[call.length - 1] = genPointMapping(")", loc.end);
+	return call;
 }
 function getParserOptions(plugins) {
 	return { plugins: plugins ? plugins.some((plugin) => plugin === "typescript") ? plugins : [...plugins, "typescript"] : ["typescript"] };
@@ -899,7 +928,7 @@ function codeFragmentToString(code, context) {
 			}
 			codegen += code;
 			if (map) {
-				if (loc) addMapping(loc.start, name);
+				if (loc && loc !== _vue_compiler_dom.locStub) addMapping(loc.start, name);
 				if (newlineIndex === -3) (0, _vue_compiler_dom.advancePositionWithMutation)(pos, code);
 				else {
 					pos.offset += code.length;
@@ -910,7 +939,7 @@ function codeFragmentToString(code, context) {
 						pos.column = code.length - newlineIndex;
 					}
 				}
-				if (loc && loc !== _vue_compiler_dom.locStub) addMapping(loc.end);
+				if (loc && loc !== _vue_compiler_dom.locStub && !(pointMapping in loc)) addMapping(loc.end);
 			}
 		}
 	}
@@ -1051,7 +1080,8 @@ function genIdentifier(raw, context, loc, assignment, id, parent, parentStack, s
 		}
 	}
 	let prefix;
-	let type = bindingMetadata && bindingMetadata[raw];
+	const binding = bindingMetadata && (0, _vue_shared.hasOwn)(bindingMetadata, raw) ? bindingMetadata[raw] : void 0;
+	let type = (0, _vue_shared.isString)(binding) ? binding : void 0;
 	if (inline && !type && raw[0] !== "$" && canPrefix(raw)) type = "props";
 	const isDestructureAssignment = parent && (0, _vue_compiler_dom.isInDestructureAssignment)(parent, parentStack || []);
 	const isAssignmentLVal = parent && parent.type === "AssignmentExpression" && parent.left === id;
@@ -1111,7 +1141,7 @@ function genIdentifier(raw, context, loc, assignment, id, parent, parentStack, s
 	else {
 		if (type || canPrefix(raw)) {
 			if (type === "props-aliased") raw = `$props['${bindingMetadata.__propsAliases[raw]}']`;
-			else raw = `${type === "props" ? "$props" : "_ctx"}.${raw}`;
+			else raw = `${type === "props" ? "$props" : type && type.startsWith("setup") || type === "literal-const" ? "$setup" : "_ctx"}.${raw}`;
 		}
 		raw = withAssignment(raw);
 	}
@@ -1718,7 +1748,7 @@ function isConstantBinding(value, context) {
 	}
 }
 // packages/compiler-vapor/src/generators/for.ts
-function genFor(oper, context) {
+function genFor(oper, context, loc) {
 	const { helper } = context;
 	const { source, value, key, index, render, keyProp, once, id, component, onlyChild, slotRoot, wrappedRows } = oper;
 	const sourceExpr = [
@@ -1779,8 +1809,7 @@ function genFor(oper, context) {
 	return [
 		NEWLINE,
 		selectorDeclarations,
-		`const n${id} = `,
-		genCall([helper("createFor"), "undefined"], sourceExpr, blockFn, genCallback(keyProp), flags),
+		genDeclaration(id, loc, [helper("createFor"), "undefined"], sourceExpr, blockFn, genCallback(keyProp), flags),
 		onResetCalls
 	];
 	function genCallback(expr) {
@@ -2059,12 +2088,12 @@ function genSetHtml(oper, context) {
 	return [NEWLINE, genCall(helper("setHtml"), `n${element}`, genExpression(value, context))];
 }
 // packages/compiler-vapor/src/generators/if.ts
-function genIf(oper, context, isNested = false) {
-	if (!isNested && isLongIfChain(oper)) return genIfChain(oper, context);
+function genIf(oper, context, isNested = false, loc) {
+	if (!isNested && isLongIfChain(oper)) return genIfChain(oper, context, loc);
 	const { helper } = context;
 	const { condition, positive, negative, once, slotRoot, index, blockShape } = oper;
 	const [frag, push] = buildCodeFragment();
-	const flags = genIfFlags(blockShape, once, slotRoot, negative ? index : void 0);
+	const flags = genIfFlags(blockShape, once, slotRoot, negative || isNested ? index : void 0);
 	const conditionExpr = [
 		"() => (",
 		genExpression(condition, context),
@@ -2076,8 +2105,19 @@ function genIf(oper, context, isNested = false) {
 		if (negative.type === 1) negativeArg = genBlock(negative, context);
 		else negativeArg = ["() => ", genIf(negative, context, true)];
 	}
-	if (!isNested) push(NEWLINE, `const n${oper.id} = `);
-	push(genCall(helper("createIf"), conditionExpr, positiveArg, negativeArg, flags));
+	const createIf = helper("createIf");
+	const args = [
+		conditionExpr,
+		positiveArg,
+		negativeArg,
+		flags
+	];
+	if (isNested) {
+		const { elseIfLoc } = oper;
+		const call = genCall(createIf, ...args);
+		if (elseIfLoc && elseIfLoc !== _vue_compiler_dom.locStub) call[0] = genPointMapping(createIf, elseIfLoc.start);
+		push(mapCallEnd(call, elseIfLoc));
+	} else push(NEWLINE, genDeclaration(oper.id, loc, createIf, ...args));
 	return frag;
 }
 function genIfFlags(blockShape, once, slotRoot, index) {
@@ -2109,7 +2149,7 @@ function genBlockShapeName(flags) {
 	}
 	return "UNKNOWN";
 }
-function genIfChain(oper, context) {
+function genIfChain(oper, context, loc) {
 	const { helper } = context;
 	const [frag, push] = buildCodeFragment();
 	const selector = ["() => ", INDENT_START];
@@ -2133,7 +2173,7 @@ function genIfChain(oper, context) {
 		branchFlags.push(node.blockShape >> 2 & 3 | (node.blockShape & 64 ? 32 : 0));
 		break;
 	}
-	push(NEWLINE, `const n${oper.id} = `, genCall(helper("createIfChain"), selector, genMulti(DELIMITERS_ARRAY, ...blocks), genIfChainBranchFlags(branchFlags, blocks.length), genIfChainFlags(oper.once, slotRoot, oper.index)));
+	push(NEWLINE, genDeclaration(oper.id, loc, helper("createIfChain"), selector, genMulti(DELIMITERS_ARRAY, ...blocks), genIfChainBranchFlags(branchFlags, blocks.length), genIfChainFlags(oper.once, slotRoot, oper.index)));
 	return frag;
 }
 function genIfChainBranchFlags(branchFlags, blockCount) {
@@ -2537,7 +2577,7 @@ function genStaticModifierPropKey(name) {
 	const key = (0, _vue_shared.getModifierPropName)(name);
 	return [(0, _vue_compiler_dom.isSimpleIdentifier)(key) ? key : JSON.stringify(key)];
 }
-function genCreateComponent(operation, context) {
+function genCreateComponent(operation, context, loc) {
 	const { helper } = context;
 	const singleUseAssetComponentNames = context.singleUseAssetComponentNames;
 	const useAssetComponentHelper = operation.asset && !operation.dynamic && context.block === context.ir.block && !!singleUseAssetComponentNames && singleUseAssetComponentNames.has(operation.tag);
@@ -2551,7 +2591,11 @@ function genCreateComponent(operation, context) {
 	const rawSlots = genRawSlots(slots, context, slotDeclarations);
 	const [ids, handlers] = processInlineHandlers(props, context);
 	const modelHandlers = [];
-	const rawProps = context.withId(() => genRawProps(props, context, true, modelHandlers), ids);
+	let rawProps = context.withId(() => genRawProps(props, context, true, modelHandlers), ids);
+	if (operation.wrapperNs && rawProps) {
+		const [ns, wrapperTag] = operation.wrapperNs;
+		rawProps = genCall(helper("setTagNs"), rawProps, String(ns), wrapperTag !== void 0 && JSON.stringify(wrapperTag));
+	}
 	const inlineHandlers = handlers.reduce((acc, { name, value }) => {
 		const handler = genEventHandler(context, [value]);
 		return [
@@ -2570,8 +2614,7 @@ function genCreateComponent(operation, context) {
 			NEWLINE,
 			", "
 		], ...slotDeclarations) : [],
-		`const n${operation.id} = `,
-		genCall(isRuntimeDynamicComponent ? helper("createDynamicComponent") : operation.useCreateElement ? helper("createPlainElement") : useAssetComponentHelper ? helper("createAssetComponent") : operation.asset ? helper("createComponentWithFallback") : helper("createComponent"), tag, rawProps, rawSlots, isRuntimeDynamicComponent ? dynamicComponentFlags : root && (root === true ? "true" : genFlags(root, [root === 2 ? "SLOT" : "WITH_COMMENTS"])), isRuntimeDynamicComponent ? operation.key && [
+		genDeclaration(operation.id, loc, isRuntimeDynamicComponent ? helper("createDynamicComponent") : operation.useCreateElement ? helper("createPlainElement") : useAssetComponentHelper ? helper("createAssetComponent") : operation.asset ? helper("createComponentWithFallback") : helper("createComponent"), tag, rawProps, rawSlots, isRuntimeDynamicComponent ? dynamicComponentFlags : root && (root === true ? "true" : genFlags(root, [root === 2 ? "SLOT" : "WITH_COMMENTS"])), isRuntimeDynamicComponent ? operation.key && [
 			"() => (",
 			genExpression(operation.key, context),
 			")"
@@ -3040,7 +3083,7 @@ function hasComponentOrSlotInIf(node) {
 	return false;
 }
 // packages/compiler-vapor/src/generators/slotOutlet.ts
-function genSlotOutlet(oper, context) {
+function genSlotOutlet(oper, context, loc) {
 	const { helper } = context;
 	const { id, name, fallback, flags } = oper;
 	const [frag, push] = buildCodeFragment();
@@ -3051,12 +3094,15 @@ function genSlotOutlet(oper, context) {
 	}
 	const createSlot = helper("createSlot");
 	const rawPropsArg = genSlotProps(oper.props, context);
-	const nameArg = name.isStatic && name.content === "default" && !rawPropsArg && !fallbackArg && !flags ? void 0 : name.isStatic ? genExpression(name, context) : [
+	const nameIsLast = !rawPropsArg && !fallbackArg && !flags;
+	const omitDefaultName = name.isStatic && name.content === "default" && nameIsLast;
+	const mappedName = context.getExpressionReplacement(name);
+	const nameArg = omitDefaultName ? void 0 : name.isStatic ? loc && nameIsLast && mappedName.isStatic ? [genPointMapping(JSON.stringify(mappedName.content), mappedName.loc.start)] : genExpression(name, context) : [
 		"() => (",
 		genExpression(name, context),
 		")"
 	];
-	push(NEWLINE, `const n${id} = `, genCall(createSlot, nameArg, rawPropsArg, fallbackArg, genSlotFlags(flags)));
+	push(NEWLINE, genDeclaration(id, loc, createSlot, nameArg, rawPropsArg, fallbackArg, genSlotFlags(flags)));
 	return frag;
 }
 function genSlotProps(props, context) {
@@ -3154,11 +3200,11 @@ function genElementDirectives(opers, context) {
 	}
 }
 // packages/compiler-vapor/src/generators/key.ts
-function genKey(oper, context) {
+function genKey(oper, context, loc) {
 	const { id, value, block, slotRoot } = oper;
 	const [frag, push] = buildCodeFragment();
 	const blockFn = genBlock(block, context);
-	push(NEWLINE, `const n${id} = `, genCall(context.helper("createKeyedFragment"), [
+	push(NEWLINE, genDeclaration(id, loc, context.helper("createKeyedFragment"), [
 		`() => (`,
 		genExpression(value, context),
 		")"
@@ -3174,13 +3220,13 @@ function genOperations(opers, context) {
 	for (const operation of opers) push(genOperationWithInsertionState(operation, context));
 	return frag;
 }
-function genOperationWithInsertionState(oper, context) {
+function genOperationWithInsertionState(oper, context, loc) {
 	const [frag, push] = buildCodeFragment();
 	if (isBlockOperation(oper) && oper.parent) push(genInsertionState(oper, context));
-	push(genOperation(oper, context));
+	push(genOperation(oper, context, loc));
 	return frag;
 }
-function genOperation(oper, context) {
+function genOperation(oper, context, loc) {
 	switch (oper.type) {
 		case 2: return genSetBlockKey(oper, context);
 		case 3: return genSetProp(oper, context);
@@ -3192,11 +3238,11 @@ function genOperation(oper, context) {
 		case 9: return genSetHtml(oper, context);
 		case 10: return genSetTemplateRef(oper, context);
 		case 11: return genInsertNode(oper, context);
-		case 15: return genIf(oper, context);
-		case 16: return genFor(oper, context);
-		case 17: return genKey(oper, context);
-		case 12: return genCreateComponent(oper, context);
-		case 13: return genSlotOutlet(oper, context);
+		case 15: return genIf(oper, context, false, loc);
+		case 16: return genFor(oper, context, loc);
+		case 17: return genKey(oper, context, loc);
+		case 12: return genCreateComponent(oper, context, loc);
+		case 13: return genSlotOutlet(oper, context, loc);
 		case 14: return genBuiltinDirective(oper, context);
 		case 18: return genGetTextChild(oper, context);
 		case 19: return [];
@@ -3318,9 +3364,9 @@ function genSelf(dynamic, context, flushBeforeDynamic) {
 	const { id, template, operation, hasDynamicChild } = dynamic;
 	if (id !== void 0 && template !== void 0) {
 		if (operation && operation.type === 11 && operation.appendIndex !== void 0) push(genInsertionState(operation, context));
-		push(NEWLINE, `const n${id} = ${context.tName(template)}()`);
+		push(NEWLINE, genDeclaration(id, dynamic.loc, context.tName(template)));
 	}
-	if (operation) push(genOperationWithInsertionState(operation, context));
+	if (operation) push(genOperationWithInsertionState(operation, context, dynamic.loc));
 	if (hasDynamicChild) push(genChildren(dynamic, context, push, `n${id}`, flushBeforeDynamic));
 	return frag;
 }
@@ -3641,7 +3687,7 @@ var CodegenContext = class {
 	}
 	isNameAvailable(name, reservedNames) {
 		var _this$identifiers$nam;
-		if (name === "_ctx" || name === "_setTemplateRef") return false;
+		if (name === "_ctx" || name === "$setup" || name === "_setTemplateRef") return false;
 		if (this.bindingNames.has(name) || reservedNames.has(name)) return false;
 		if ((_this$identifiers$nam = this.identifiers[name]) === null || _this$identifiers$nam === void 0 ? void 0 : _this$identifiers$nam.length) return false;
 		return !this.helperAliases.has(name);
@@ -3732,7 +3778,7 @@ function generate(ir, options = {}) {
 	const { inline, bindingMetadata } = options;
 	const functionName = "render";
 	const args = ["_ctx"];
-	if (bindingMetadata && !inline) args.push("$props", "$emit", "$attrs", "$slots");
+	if (bindingMetadata && !inline) args.push("$props", "$emit", "$attrs", "$slots", "$setup");
 	const signature = (options.isTS ? args.map((arg) => `${arg}: any`) : args).join(", ");
 	if (!inline) push(NEWLINE, `export function ${functionName}(${signature}) {`);
 	push(INDENT_START);
@@ -3929,6 +3975,7 @@ const transformKey = (node, context) => {
 	if (isStaticExpression(value, context.options.bindingMetadata)) return;
 	let id = context.reference();
 	context.dynamic.flags |= 6;
+	context.dynamic.loc = dir.loc;
 	context.node = node = wrapTemplate(node, ["key"]);
 	const block = newBlock(node);
 	const exitBlock = context.enterBlock(block);
@@ -4041,6 +4088,13 @@ const transformText = (node, context) => {
 		const createElementParent = parent && parent.type === 1 && shouldUseCreateElement(parent, context.parent);
 		const isRootText = !parent || parent.type === 0 || parent.type === 1 && (parent.tagType === 3 || parent.tagType === 1);
 		const isRawText = createElementParent || isRootText;
+		const { loc } = node;
+		const newline = loc.source.indexOf("\n");
+		const textStart = newline < 0 ? -1 : loc.source.search(/[^\t\n\f\r ]/);
+		if (textStart > newline) context.dynamic.loc = {
+			...loc,
+			start: (0, _vue_compiler_dom.advancePositionWithClone)(loc.start, loc.source, textStart)
+		};
 		if (needsTextNode(parent, node.content, isRawText)) {
 			materializeLiteralTextNode((0, _vue_compiler_dom.createSimpleExpression)(node.content, true, node.loc), context);
 			return;
@@ -4401,6 +4455,7 @@ function transformComponentElement(node, propsResult, staticKey, root, context, 
 	let dynamicComponent = isDynamicComponent ? resolveDynamicComponent(node) : void 0;
 	let { tag } = node;
 	let asset = !useCreateElement;
+	let isTransitionGroup = false;
 	if (!dynamicComponent && !useCreateElement) {
 		const { isEasyComponent } = context.options;
 		const isProp = findProp$1(node, "is");
@@ -4417,6 +4472,7 @@ function transformComponentElement(node, propsResult, staticKey, root, context, 
 			if (builtInTag) {
 				tag = builtInTag;
 				asset = false;
+				isTransitionGroup = builtInTag === "VaporTransitionGroup";
 			}
 			if (builtInTag === "VaporKeepAlive") {
 				const slots = context.slots.find((slots) => slots.slotType === 0);
@@ -4459,6 +4515,19 @@ function transformComponentElement(node, propsResult, staticKey, root, context, 
 		if ((0, _vue_shared.isArray)(props[0])) props[0].push(keyProp);
 		else props.unshift([keyProp]);
 	}
+	let wrapperNs;
+	if (isTransitionGroup) {
+		const { getNamespace } = context.options;
+		if (node.ns) wrapperNs = [node.ns];
+		else if (!getNamespace || getNamespace === _vue_compiler_dom.parserOptions.getNamespace) {
+			const tagProp = findProp$1(node, "tag");
+			if (tagProp && tagProp.type === 6) {
+				const wrapperTag = tagProp.value.content;
+				const ns = _vue_compiler_dom.parserOptions.getNamespace(wrapperTag, void 0, node.ns);
+				if (ns) wrapperNs = [ns, wrapperTag];
+			}
+		}
+	}
 	context.dynamic.flags |= 6;
 	const id = context.reference();
 	const flatten = extractElementFlatten(node, propsResult, context);
@@ -4477,6 +4546,7 @@ function transformComponentElement(node, propsResult, staticKey, root, context, 
 		useCreateElement,
 		flatten,
 		ns: node.ns || void 0,
+		wrapperNs,
 		key: dynamicComponentKeys.get(node)
 	};
 	if (staticKey && (context.options.platform || useCreateElement || dynamicComponent)) context.registerOperation(createSetBlockKey(id, staticKey, node));
@@ -5676,6 +5746,7 @@ function processIf(node, dir, context) {
 	const allowNoScope = context.block === context.root.block;
 	if (dir.name === "if") {
 		const id = context.reference();
+		context.dynamic.loc = dir.loc;
 		context.dynamic.flags |= 4;
 		const [branch, onExit] = createIfBranch(node, context);
 		return () => {
@@ -5725,6 +5796,7 @@ function processIf(node, dir, context) {
 			node,
 			id: -1,
 			condition: dir.exp,
+			elseIfLoc: dir.loc,
 			positive: branch,
 			index: context.root.nextIfIndex(),
 			blockShape: 0,
@@ -5831,6 +5903,7 @@ function processFor(node, dir, context) {
 	const wrappedRows = node.tagType === 3 && !isInTransition(context) && (node.children.length !== 1 || node.children[0].type !== 1 || !!findDir$7(node.children[0], ROW_FRAGMENT_DIR_RE));
 	context.node = node = wrapTemplate(node, ["for", "key"]);
 	context.dynamic.flags |= 6;
+	context.dynamic.loc = dir.loc;
 	const id = context.reference();
 	const render = newBlock(node);
 	const exitBlock = context.enterBlock(render, true);
@@ -6195,10 +6268,12 @@ exports.createStructuralDirectiveTransform = createStructuralDirectiveTransform;
 exports.createVaporCompilerError = createVaporCompilerError;
 exports.evaluateExpression = evaluateExpression;
 exports.genCall = genCall;
+exports.genDeclaration = genDeclaration;
 exports.genDirectiveModifiers = genDirectiveModifiers;
 exports.genDynamicComponentFlags = genDynamicComponentFlags;
 exports.genIfChainFlags = genIfChainFlags;
 exports.genMulti = genMulti;
+exports.genPointMapping = genPointMapping;
 exports.genSlotFlags = genSlotFlags;
 exports.generate = generate;
 exports.getBaseTransformPreset = getBaseTransformPreset;
@@ -6220,6 +6295,7 @@ exports.isTransitionGroupTag = isTransitionGroupTag;
 exports.isTransitionTag = isTransitionTag;
 exports.isVModelListener = isVModelListener;
 exports.isVModelOperation = isVModelOperation;
+exports.mapCallEnd = mapCallEnd;
 exports.markSlotRootOperations = markSlotRootOperations;
 exports.matchKeyOnlyBindingPattern = matchKeyOnlyBindingPattern;
 exports.matchSelectorPattern = matchSelectorPattern;

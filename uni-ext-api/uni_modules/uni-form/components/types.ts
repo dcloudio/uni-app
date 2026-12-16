@@ -52,7 +52,8 @@ export type PickerViewContext = {
   onColumnIndexChange: (col: number, index: number) => void,
   maskClass: () => string,
   indicatorClass: () => string,
-  maskTopStyle: () => any,
-  maskBottomStyle: () => any,
-  indicatorStyle: () => any,
+  maskTopStyle: () => string,
+  maskBottomStyle: () => string,
+  maskStyle: () => string,
+  indicatorStyle: () => string,
 }

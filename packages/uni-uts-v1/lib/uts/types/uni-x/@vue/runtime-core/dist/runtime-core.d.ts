@@ -1332,7 +1332,7 @@ export declare function createStaticVNode(content: string, numberOfNodes: number
 export declare function createCommentVNode(text?: string, asBlock?: boolean): VNode;
 export declare function mergeProps(...args: (Data & VNodeProps)[]): Data;
 /**
- * fixed by uts 移除 internal 注解
+ * fixed by uts：对外提供当前实例，DOM2 无需回退到 VDOM 渲染实例。
  */
 export declare const getCurrentGenericInstance: () => GenericComponentInstance | null;
 /**
