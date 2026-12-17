@@ -3,180 +3,160 @@
 [issues](<https://issues.dcloud.net.cn/?mid=uni-ui-x.uni-combobox>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-combobox/components/uni-combobox>)
 
 
-默认是单选选择框，通过 input 具名插槽切换为可输入、可选择的组合框。
+
 
 > 本 Component 是 uni ext component，需下载插件：[uni-combobox](https://ext.dcloud.net.cn/plugin?id=30347)
 
 
-uni-combobox 组合框组件。
+# uni-combobox 组合框组件
 
-默认为单选模式，类似 select 组件，只能选择不能输入。通过具名插槽 `input` 传入 input 组件后，切换为可输入、可选择的组合模式。
+## 用途和场景
 
-### 基本用法
+uni-combobox 是可输入可选择的组合组件。其弹出层悬浮在组件下方，区域有限，适合等选项数量较少、可输入的场景。
+
+默认是单选模式，只能选择不能输入。此时交互形态类似HTML的select标签。
+
+通过 `input` 具名插槽传入 input 组件后，切换为可输入、可选择的组合模式。
+通过插槽传入 input，可以避免在本组件中封装太多 input 的属性、事件，方便使用者使用所有 input 功能。
+
+## 使用方式（职责分工）
+
+- 组件内部负责：
+  - 渲染选择框、单选模式的占位文字、右侧箭头与候选浮层。
+  - 计算浮层位置，下方空间不足且上方更充足时自动向上展开；浮层通过 `teleport` 渲染到页面层，不受组件尺寸裁剪。
+  - 默认只读选择；组合模式下按输入内容过滤候选并高亮匹配项。
+  - 同一页面最多展开一个组合框。打开另一个组合框时，当前浮层会自动关闭。
+  - 点击浮层和触发器以外的区域会关闭浮层。Web 端键盘焦点移到组件外时也会关闭。
+  - 小程序点击另一个组合框的触发器可直接切换，点击空白处由透明遮罩关闭浮层。
+  - Web 端页面或祖先容器滚动时，浮层保持展开并跟随触发器，窗口尺寸变化时也会重新定位。支持 CSS 锚点定位的浏览器使用原生滚动跟随；旧浏览器回退到 JavaScript 坐标定位，快速滚动时可能有跟随延迟。App 端页面滚动会关闭浮层。
+  - 按 Esc（Web）、返回键（App/MP）也会关闭浮层。
+  - web 端键盘交互：`Tab` 聚焦后可用 `ArrowUp`/`ArrowDown` 移动高亮项、`Enter` 选中、`Esc` 关闭。
+  - 候选项为空时的提示文案跟随应用语言（简体中文、繁体中文、英文、法文、拉丁文）。
+- 使用者负责：
+  - 传入候选字符串数组 `options`，并用 `v-model` 绑定当前值。
+  - 组合模式下自行提供 input（或其它输入组件）作为 `input` 插槽内容，并把插槽提供的 `value`、`input`、`focus`、`disabled` 接到输入组件上。占位文字和样式需在输入组件上设置。
+  - 通过外部样式类定制各区域外观。
+  - 通过组件 ref 调用对外方法。
+
+## 基本用法
 
 ```html
 <uni-combobox :options="options" placeholder="请选择" v-model="value" />
 ```
 
-### options
-
-```html
-<uni-combobox :options="gradeOptions" placeholder="请选择年级" v-model="grade" />
+```ts
+const options : string[] = ['一年级', '二年级', '三年级']
+const value = ref('')
 ```
 
-### modelValue / v-model
+普通单选模式下点击主体或右侧箭头打开完整候选列表，再次点击关闭浮层；点击候选项即选中并关闭浮层。
+
+## 组合模式（可输入、可选择）
 
 ```html
-<uni-combobox :options="cityOptions" v-model="city" placeholder="请选择城市" />
-```
-
-### placeholder
-
-```html
-<uni-combobox :options="cityOptions" placeholder="这里展示 placeholder" v-model="value" />
-```
-
-### disabled
-
-```html
-<uni-combobox :options="cityOptions" v-model="city" disabled />
-```
-
-禁用后不可输入、展开或选择候选项。
-
-### 组合模式
-
-```html
-<uni-combobox :options="options" v-model="city">
-  <template #input="{ value, input, disabled }">
+<uni-combobox :options="cities" v-model="city">
+  <template #input="{ value, input, focus, disabled }">
     <input
       :value="value"
       :disabled="disabled"
+      :confirm-hold="true"
       placeholder="选择或输入城市"
       @input="input"
+      @focus="focus"
     />
   </template>
 </uni-combobox>
 ```
 
-输入时会打开候选浮层，并按 startsWith 规则过滤候选项。点击右侧箭头打开时展示完整候选列表，并高亮当前输入匹配项。
+组件的 `placeholder` 和 `placeholder-class` 仅在单选模式下生效。使用 `input` 插槽时，请在插槽内的输入组件上设置 `placeholder` 和 `placeholder-class`；即使输入组件未设置占位文字，也不会使用组件的 `placeholder`。
 
-### 自定义样式
+点击输入框时打开候选浮层，已展开时再次点击保持展开，方便调整光标。输入时按包含关系过滤候选项。点击右侧箭头切换浮层开关，打开时展示完整候选列表，并高亮当前输入匹配项。禁用后不可输入、展开或选择候选项。
+
+组合模式下的输入组件需设置 `confirm-hold`（Web 端 `confirm-hold`、App 端 `confirm-hold`）。Web 端内置 input 组件默认 `confirm-hold` 为 `false`，会在按回车时触发确认并主动失焦（`input.blur()`）；开启后回车不再失焦，用键盘选中候选后焦点仍保留在输入框中。该行为在输入组件内部于 `keyup` 阶段执行，`keydown` 中的 `preventDefault()` 无法阻止，因此必须由输入组件自身开启。
+
+## 自定义样式
+
+选择框、箭头、浮层与候选文字均通过外部样式类定制，组件不通过属性传递内联 css，也不对外暴露 css 变量：
 
 ```html
 <uni-combobox
   :options="options"
   v-model="value"
-  arrow-class="demo-arrow"
   field-class="demo-field"
-  options-view-class="demo-options-view"
-  options-content-class="demo-options-content"
+  arrow-class="demo-arrow"
+  dropdown-class="demo-dropdown"
   option-text-class="demo-option-text"
   option-text-highlight-class="demo-option-highlight"
-  option-row-highlight-class="demo-option-row-highlight"
-  result-text-class="demo-result-text"
+  value-class="demo-result-text"
+  placeholder-class="demo-placeholder-text"
 />
 ```
 
-也可以单独传入任意一个样式类属性。
+- `field-class`：非弹出区域（选择框本体）。
+- `arrow-class`：右侧箭头。
+- `dropdown-class`：下拉浮层（滚动容器）。
+- `option-text-class`：候选项文字；也应用于空列表提示。
+- `option-text-highlight-class`：同时作用于高亮选项行和文字，可设置文字颜色、字重和整行背景；文字节点保持透明背景，避免重复叠加背景色。
+- `value-class`：单选模式的结果文字和占位文字。
+- `placeholder-class`：仅在单选模式未选中任何值时应用于占位文字。使用 `input` 插槽时，在插槽内的输入组件上设置 `placeholder-class`。
+
+候选项保留行容器，文字超出时省略，选中对勾独立显示在右侧。浮层的定位、最大高度以及候选项的布局由组件内部控制，外部样式类不应覆盖这些属性。
+
+## 事件与组件方法
+
+`update:modelValue` 在值更新时触发，`selectChange` 仅在从候选项中选中时触发。
 
 ```html
-<uni-combobox :options="options" v-model="value" arrow-class="demo-arrow" />
-<uni-combobox :options="options" v-model="value" options-view-class="demo-options-view" />
-<uni-combobox :options="options" v-model="value" option-text-class="demo-option-text" />
-<uni-combobox :options="options" v-model="value" option-text-highlight-class="demo-option-highlight" />
-<uni-combobox :options="options" v-model="value" option-row-highlight-class="demo-option-row-highlight" />
-<uni-combobox :options="options" v-model="value" result-text-class="demo-result-text" />
+<uni-combobox ref="comboboxRef" :options="options" v-model="value" @selectChange="onSelectChange" />
+<button @click="open">打开候选</button>
+<button @click="close">关闭候选</button>
+<button @click="setValue">设置值并过滤</button>
 ```
 
-### 事件
+```ts
+const comboboxRef = ref<CallEasyMethodComponentPublicInstance | null>(null)
 
-```html
-<uni-combobox
-  :options="options"
-  v-model="value"
-  @update:modelValue="onUpdateModelValue"
-  @selectchange="onSelectChange"
-/>
+function open() {
+  comboboxRef.value?.openOptions()
+}
+
+function close() {
+  comboboxRef.value?.closeOptions()
+}
+
+function setValue() {
+  comboboxRef.value?.setInputValue('杭州')
+}
 ```
 
-### 浮层
+## 注意事项
 
-候选浮层通过 `teleport` 渲染到页面层，不受组件自身尺寸裁剪。下方空间不足且上方空间更充足时，会自动向上展开。默认最大高度为 200px。
-
-候选浮层内部使用 `scroll-view`。
-
-### External Classes
-
-| 类名 | 说明 |
-| --- | --- |
-| arrow-class | 右侧箭头样式 |
-| field-class | 非弹出区域样式 |
-| options-view-class | 候选浮层外层样式 |
-| options-content-class | 候选浮层内容样式 |
-| option-text-class | 候选项文字样式 |
-| option-text-highlight-class | 候选项高亮样式 |
-| option-row-highlight-class | 候选项高亮行样式 |
-| result-text-class | 单选模式结果文字样式 |
-
-### Props
-
-| 属性名 | 类型 | 默认值 | 说明 |
-| --- | --- | --- | --- |
-| options | Array\<String\> | [] | 候选字符串数组 |
-| modelValue | String | '' | 当前值，支持 v-model |
-| placeholder | String | '' | 占位文字 |
-| disabled | Boolean | false | 是否禁用 |
-| arrowClass | String | '' | 右侧箭头自定义样式类 |
-| fieldClass | String | '' | 非弹出区域自定义样式类 |
-| optionsViewClass | String | '' | 候选浮层外层自定义样式类 |
-| optionsContentClass | String | '' | 候选浮层内容自定义样式类 |
-| optionTextClass | String | '' | 候选项文字自定义样式类 |
-| optionTextHighlightClass | String | '' | 候选项高亮自定义样式类 |
-| optionRowHighlightClass | String | '' | 候选项高亮行自定义样式类 |
-| resultTextClass | String | '' | 单选模式结果文字自定义样式类 |
-
-### Events
-
-| 事件名 | 说明 | 回调参数 |
-| --- | --- | --- |
-| update:modelValue | 值更新时触发 | value: string |
-| selectchange | 从候选项选中时触发 | value: string |
-
-### Expose
-
-| 方法名 | 说明 |
-| --- | --- |
-| setInputValue(value: string) | 设置当前值并打开过滤候选 |
-| openOptions() | 打开候选浮层 |
-| closeOptions() | 关闭候选浮层 |
+- 候选项数组变化后需整体替换数组才会刷新过滤结果，原地修改数组元素不会触发。
+- 浮层默认最大高度为 200px，候选较多时内部使用 `scroll-view` 滚动。
+- 组件已做暗黑适配；通过外部样式类自定义颜色时，请同步考虑暗黑下的可读性。
+- 示例页面路径：`/pages/uni-ui/combobox/combobox.uvue`。
 
 
-
-### 兼容性 <Help />
-| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combobox&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combobox&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- | --- |
-| Vapor | 5.31 | 5.31 | 5.31 | 5.31 | 5.31 | 5.31 |
-| VDOM |  |  |  |  | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | string\[\] | \[\] | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combobox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combobox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.31<br/>Vapor: iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: iOS: x; HarmonyOS: x | 候选字符串数组 |
-| model-value | string | "" | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combobox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combobox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.31<br/>Vapor: iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: iOS: x; HarmonyOS: x | 当前值，支持 v-model 双向绑定 |
-| placeholder | string | "" | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combobox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combobox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.31<br/>Vapor: iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: iOS: x; HarmonyOS: x | 占位文字 |
-| disabled | boolean | false | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combobox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combobox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.31<br/>Vapor: iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: iOS: x; HarmonyOS: x | 是否禁用 |
-| arrow-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combobox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combobox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.31<br/>Vapor: iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: iOS: x; HarmonyOS: x | 右侧箭头自定义样式类 |
-| field-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" |   | 非弹出区域自定义样式类 |
-| options-view-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combobox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combobox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.31<br/>Vapor: iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: iOS: x; HarmonyOS: x | 候选浮层外层自定义样式类 |
-| options-content-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" |   | 候选浮层内容自定义样式类 |
-| option-text-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combobox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combobox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.31<br/>Vapor: iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: iOS: x; HarmonyOS: x | 候选项文字自定义样式类 |
-| option-text-highlight-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combobox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combobox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.31<br/>Vapor: iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: iOS: x; HarmonyOS: x | 候选项高亮自定义样式类 |
-| option-row-highlight-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" |   | 候选项高亮行自定义样式类 |
-| result-text-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combobox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combobox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.31<br/>Vapor: iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: iOS: x; HarmonyOS: x | 单选模式结果文字自定义样式类 |
-| @selectchange | Function |   |   | 从候选项选中时触发，参数为选中的值，类型为 string |
-| @update:modelValue | Event |   |   | 值更新时触发，参数为当前值，类型为 string |
+| options | string\[\] | \[\] | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combobox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combobox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 候选字符串数组 |
+| model-value | string | "" | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combobox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combobox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 当前值，支持 v-model 双向绑定 |
+| placeholder | string | "" | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combobox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combobox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 单选模式下无选中值时的占位文字；使用 input 插槽时请在输入组件上设置 |
+| placeholder-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combobox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combobox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 单选模式下无选中值时，占位文字的自定义样式类 |
+| disabled | boolean | false | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combobox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combobox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 是否禁用 |
+| bare | boolean | false | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combobox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combobox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 是否让选择框使用透明背景，并去掉边框和聚焦样式 |
+| field-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combobox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combobox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 非弹出区域自定义样式类 |
+| arrow-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combobox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combobox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 右侧箭头自定义样式类 |
+| dropdown-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combobox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combobox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 下拉浮层自定义样式类 |
+| option-text-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combobox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combobox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 候选项文字自定义样式类 |
+| option-text-highlight-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combobox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combobox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 候选项高亮自定义样式类，同时作用于选项行和文字，可设置整行背景和文字样式 |
+| value-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.31; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-combobox&sector=miniprogram>): 5.31; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-combobox&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.31; iOS: 5.31; HarmonyOS: 5.31<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 单选模式结果文字自定义样式类 |
+| @update:modelValue | Event |   |   | 值更新时触发 |
+| @selectChange | Event |   |   | 从候选项选中时触发 |
+| @selectchange | Event |   |   |   |
 
 
 

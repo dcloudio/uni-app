@@ -12,9 +12,18 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-time-form
 > 本 Component 是 uni ext component，需下载插件：[uni-time-format](https://ext.dcloud.net.cn/plugin?id=27851)
 
 
-时间格式化展示组件，支持绝对时间与相对时间。
+# uni-time-format 时间格式化
 
-### 基本用法
+## 用途和场景
+
+时间格式化展示组件，支持绝对时间与相对时间，用于列表中展示消息时间、评论时间、动态发布时间等。
+
+## 使用方式（职责分工）
+
+- 组件内部负责：把 `timestamp` 归一化为毫秒时间戳、按 `format` 输出文本、按系统语言输出相对时间文案。
+- 使用者负责：传入时间戳，按需指定 `format`；相对时间依赖当前时刻，需要刷新时自行更新 `timestamp`。
+
+## 基本用法
 
 ```html
 <uni-time-format :timestamp="Date.now()" format="datetime"></uni-time-format>
@@ -46,26 +55,30 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-time-form
 
 当 `timestamp` 非法时，组件返回空字符串。
 
-### 示例页面
+### 默认样式
+```css
+{
+font-size: 12px;
+color: #999;
+}
+```
 
-`/pages/uni-ui/time-format/time-format`
-示例页面包含两组相对时间演示：
-- 输入框动态演示：输入 `yyyy-mm-dd hh:mm:ss`，实时展示对应相对时间
-- 固定分支演示：展示“刚刚 / 分钟前 / 小时前 / 昨天 HH:mm / 超过昨天”五种分支，且不随输入变化
+组件根为text组件，在组件class上设置文本样式，可修改默认样式。
 
 
 
 ### 兼容性 <Help />
-| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-time-format&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-time-format&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- |
-| 5.07 | 5.07 | 5.31 | 5.07 | 5.07 | 5.07 |
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-time-format&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-time-format&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | 5.07 | 5.07 | 5.31 | 5.21 | 5.11 | 5.07 |
+| VDOM |  |  |  |  |  |  |
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| timestamp | number |   | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-time-format&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-time-format&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 需要格式化的时间戳，支持秒级（10 位）或毫秒级（13 位），秒级会自动换算成毫秒 |
-| format | string | "datetime" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-time-format&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-time-format&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.07; iOS: 5.07; HarmonyOS: 5.07 | 输出格式。"datetime" 输出 YYYY-MM-DD HH:mm；"date" 输出 YYYY-MM-DD；"time" 输出 HH:mm:ss；"relative" 输出相对时间（刚刚 / N 分钟前 / N 小时前 / 昨天 HH:mm / 完整日期） |
+| timestamp | number |   | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-time-format&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-time-format&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.07<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 需要格式化的时间戳，支持秒级（10 位）或毫秒级（13 位），秒级会自动换算成毫秒 |
+| format | string | "datetime" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-time-format&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-time-format&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.07<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 输出格式。"datetime" 输出 YYYY-MM-DD HH:mm；"date" 输出 YYYY-MM-DD；"time" 输出 HH:mm:ss；"relative" 输出相对时间（刚刚 / N 分钟前 / N 小时前 / 昨天 HH:mm / 完整日期） |
 
 
 

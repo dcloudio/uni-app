@@ -140,11 +140,14 @@ uni-forms 是 uni-app x 的增强表单组件。相比内置的 form 组件，�
 
 ## 表单校验
 
+uni-forms 提供了2种表单校验规范。
+
+- 一种是老 uni ui 的 uni-forms 也支持的 rules。它是沿袭自 uniCloud DB Schema 的校验规范。
+- 一种是社区流行的校验库 Valibot，其校验规则可以直接在 uni-forms 组件中生效。[见下](#Schema)
+
 `rules` 的键与 `uni-forms-item` 的 `name` 一致。每个字段一组规则，数组中的每一项只配置一种校验。
 
 规则写在 `uni-forms` 上时作用于整张表。写在 `uni-forms-item` 上时，覆盖表单中同名字段的规则列表，表单规则组里的 `label` 仍然保留。`setRules` 在运行时按字段合并，同名字段以新规则为准；传入 `null` 恢复为属性上的 `rules`。表单项的 `setRules` 只替换当前项，传入 `null` 恢复为该项属性上的 `rules`。
-
-也可通过 `schema` 接入校验库，见「Schema」。
 
 ### 校验规则
 
@@ -278,7 +281,7 @@ formRef.value.validate(['id'])
 
 ## Schema
 
-`schema` 为实验性属性，后续可能改名，用法也会继续完善。除 `rules` 外，可通过它接入 Valibot、Zod 等校验库。字段名与 `uni-forms-item` 的 `name` 一致。
+除 `rules` 外，可通过它接入 Valibot、Zod 等校验库。字段名与 `uni-forms-item` 的 `name` 一致。
 
 ```vue
 <script setup lang="ts">
@@ -319,7 +322,16 @@ function onBlur(value : string) {
 
 ## 自定义样式
 
-`uni-forms`、`uni-forms-item` 的 `class` 和 `style` 作用在组件根节点上。`uni-forms-item` 还提供 external class，用于调整标签、说明、必填标记、控件区域和错误状态的样式。
+`uni-forms`、`uni-forms-item` 的 `class` 和 `style` 作用在组件根节点上。`uni-forms-item` 通过 `label-class`、`description-class`、`required-class`、`content-class` 和 `arrow-class` 自定义标签、说明、必填标记、左侧布局的控件区域和箭头。默认文字、分割线和错误颜色使用 uni-spec 的 `--uni-text`、`--uni-secondary-text`、`--uni-separator`、`--uni-system-red` 等变量。
+
+开启 `show-arrow` 后显示箭头，默认由两侧边框旋转绘制，边框颜色使用 `--uni-text`，可通过 `arrow-class` 定制。
+
+错误样式也通过 `uni-forms-item` 的 external class 自定义：
+
+- `error-message-class`：作用于错误文字，包括 `undertext` 模式的校验信息和通过 `error-message` 显式指定的文字。
+- `error-class`：仅在 `toast` 模式校验失败时作用于表单项根节点，可调整错误边框、背景、圆角等。
+
+这些样式类应写在 `uni-forms-item` 上。嵌套的 `uni-easyinput` 使用自身的 `class`、`field-class`、`value-class` 等定制输入框样式。
 
 ```vue
 <uni-forms class="form-card" v-model="formData">
@@ -332,7 +344,7 @@ function onBlur(value : string) {
 ```css
 .form-card {
  padding: 12px;
- background-color: #ffffff;
+ background-color: var(--uni-card-group-bg, #ffffff);
 }
 
 .name-label {
@@ -352,16 +364,6 @@ function onBlur(value : string) {
 - 带函数的规则（`validateFunction`、`validateExpr`）在微信小程序中需在页面就绪后通过 `setRules` 设置。
 - `schema` 为实验性属性，后续可能改名，用法也会继续完善。
 - 组件内部用于提示和兜底的文案已内置简体中文、繁体中文、英文、法文和拉丁文，按 `uni.getAppBaseInfo().appLanguage` 切换。
-
-## 示例页面
-
-- `/pages/uni-ui/forms/forms`：功能索引与基础用法
-- `/pages/uni-ui/forms/validation`：完整校验
-- `/pages/uni-ui/forms/valibot`：Standard Schema（Valibot）
-- `/pages/uni-ui/forms/controls`：控件接入
-- `/pages/uni-ui/forms/styles`：样式与属性
-- `/pages/uni-ui/forms/form-item`：表单项布局
-
 
 
 
@@ -952,11 +954,14 @@ uni-forms 是 uni-app x 的增强表单组件。相比内置的 form 组件，�
 
 ## 表单校验
 
+uni-forms 提供了2种表单校验规范。
+
+- 一种是老 uni ui 的 uni-forms 也支持的 rules。它是沿袭自 uniCloud DB Schema 的校验规范。
+- 一种是社区流行的校验库 Valibot，其校验规则可以直接在 uni-forms 组件中生效。[见下](#Schema)
+
 `rules` 的键与 `uni-forms-item` 的 `name` 一致。每个字段一组规则，数组中的每一项只配置一种校验。
 
 规则写在 `uni-forms` 上时作用于整张表。写在 `uni-forms-item` 上时，覆盖表单中同名字段的规则列表，表单规则组里的 `label` 仍然保留。`setRules` 在运行时按字段合并，同名字段以新规则为准；传入 `null` 恢复为属性上的 `rules`。表单项的 `setRules` 只替换当前项，传入 `null` 恢复为该项属性上的 `rules`。
-
-也可通过 `schema` 接入校验库，见「Schema」。
 
 ### 校验规则
 
@@ -1090,7 +1095,7 @@ formRef.value.validate(['id'])
 
 ## Schema
 
-`schema` 为实验性属性，后续可能改名，用法也会继续完善。除 `rules` 外，可通过它接入 Valibot、Zod 等校验库。字段名与 `uni-forms-item` 的 `name` 一致。
+除 `rules` 外，可通过它接入 Valibot、Zod 等校验库。字段名与 `uni-forms-item` 的 `name` 一致。
 
 ```vue
 <script setup lang="ts">
@@ -1131,7 +1136,16 @@ function onBlur(value : string) {
 
 ## 自定义样式
 
-`uni-forms`、`uni-forms-item` 的 `class` 和 `style` 作用在组件根节点上。`uni-forms-item` 还提供 external class，用于调整标签、说明、必填标记、控件区域和错误状态的样式。
+`uni-forms`、`uni-forms-item` 的 `class` 和 `style` 作用在组件根节点上。`uni-forms-item` 通过 `label-class`、`description-class`、`required-class`、`content-class` 和 `arrow-class` 自定义标签、说明、必填标记、左侧布局的控件区域和箭头。默认文字、分割线和错误颜色使用 uni-spec 的 `--uni-text`、`--uni-secondary-text`、`--uni-separator`、`--uni-system-red` 等变量。
+
+开启 `show-arrow` 后显示箭头，默认由两侧边框旋转绘制，边框颜色使用 `--uni-text`，可通过 `arrow-class` 定制。
+
+错误样式也通过 `uni-forms-item` 的 external class 自定义：
+
+- `error-message-class`：作用于错误文字，包括 `undertext` 模式的校验信息和通过 `error-message` 显式指定的文字。
+- `error-class`：仅在 `toast` 模式校验失败时作用于表单项根节点，可调整错误边框、背景、圆角等。
+
+这些样式类应写在 `uni-forms-item` 上。嵌套的 `uni-easyinput` 使用自身的 `class`、`field-class`、`value-class` 等定制输入框样式。
 
 ```vue
 <uni-forms class="form-card" v-model="formData">
@@ -1144,7 +1158,7 @@ function onBlur(value : string) {
 ```css
 .form-card {
  padding: 12px;
- background-color: #ffffff;
+ background-color: var(--uni-card-group-bg, #ffffff);
 }
 
 .name-label {
@@ -1164,16 +1178,6 @@ function onBlur(value : string) {
 - 带函数的规则（`validateFunction`、`validateExpr`）在微信小程序中需在页面就绪后通过 `setRules` 设置。
 - `schema` 为实验性属性，后续可能改名，用法也会继续完善。
 - 组件内部用于提示和兜底的文案已内置简体中文、繁体中文、英文、法文和拉丁文，按 `uni.getAppBaseInfo().appLanguage` 切换。
-
-## 示例页面
-
-- `/pages/uni-ui/forms/forms`：功能索引与基础用法
-- `/pages/uni-ui/forms/validation`：完整校验
-- `/pages/uni-ui/forms/valibot`：Standard Schema（Valibot）
-- `/pages/uni-ui/forms/controls`：控件接入
-- `/pages/uni-ui/forms/styles`：样式与属性
-- `/pages/uni-ui/forms/form-item`：表单项布局
-
 
 
 
@@ -1202,6 +1206,7 @@ function onBlur(value : string) {
 | description-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-forms-item&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-forms-item&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.07<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 标签辅助说明的自定义样式类 |
 | required-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-forms-item&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-forms-item&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.07<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 必填标记的自定义样式类 |
 | content-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-forms-item&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-forms-item&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.07<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 单行横排布局中控件区域的自定义样式类，顶部布局不使用 |
+| arrow-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-forms-item&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-forms-item&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.07<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 箭头的自定义样式类 |
 | error-message-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-forms-item&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-forms-item&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.07<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 控件下方错误文字的自定义样式类 |
 | error-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-forms-item&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-forms-item&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.07<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | toast 错误提示方式下表单项错误边框的自定义样式类 |
 
