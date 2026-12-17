@@ -54,7 +54,7 @@ function getAppId(): string {
  * 任何异常一律返回 `null`，由调用方决定 noop。
  */
 function readLegacyAggregate(): Record<string, unknown> | null {
-  const u = resolveUniRuntime() as
+  const u = resolveUniRuntime(['getStorageSync']) as
     | { getStorageSync?: (k: string) => unknown }
     | undefined
   if (!u || typeof u.getStorageSync !== 'function') return null

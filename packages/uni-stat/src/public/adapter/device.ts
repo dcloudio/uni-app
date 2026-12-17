@@ -55,7 +55,7 @@ function preferGetDeviceInfoDeviceIdFirst(): boolean {
  * 公有版默认不暴露在 `SystemInfoStatic` 中，仅在本 adapter 内部使用。
  */
 function readSysDeviceId(): string {
-  const root = resolveUniRuntime()
+  const root = resolveUniRuntime(['getSystemInfoSync'])
   const u =
     root != null && typeof root === 'object'
       ? (root as { getSystemInfoSync?: () => { deviceId?: string } })
@@ -70,7 +70,7 @@ function readSysDeviceId(): string {
  * API 不存在或抛错时返回空串，由 `getUuid` 继续走 `getSystemInfoSync` / storage 兜底。
  */
 function readGetDeviceInfoDeviceId(): string {
-  const root = resolveUniRuntime()
+  const root = resolveUniRuntime(['getDeviceInfo'])
   const u =
     root != null && typeof root === 'object'
       ? (root as { getDeviceInfo?: () => { deviceId?: string } })

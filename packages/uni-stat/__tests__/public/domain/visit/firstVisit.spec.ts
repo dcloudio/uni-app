@@ -291,6 +291,24 @@ describe('domain/visit/firstVisit（缺陷 #5 修复矩阵 T1~T9）', () => {
   })
 
   describe('T8 setStorageSync 抛错（commit 阶段）', () => {
+    test('首次基线只写失败一次，ack 恢复后仍保留唯一的首次访问信号', () => {
+      loadVisitSnapshot()
+      handle.storage.__failNext({ set: new Error('一次性写入失败') })
+      const first = buildVisitFields(T1)
+      commitVisitOnAck(T1)
+
+      __resetState()
+      storage.__resetCache()
+      loadVisitSnapshot()
+      const second = buildVisitFields(T2)
+
+      expect(first).toEqual({ fvts: T1, lvts: 0, tvc: 1 })
+      expect(second).toEqual({ fvts: T1, lvts: T1, tvc: 2 })
+      expect([first, second].filter((visit) => visit.lvts === 0)).toHaveLength(
+        1
+      )
+    })
+
     test('storage 写失败：内存 committed=T2，但持久化仍是旧值；下次启动仍按老用户', () => {
       handle.storage.setStorageSync(KFV, T1)
       handle.storage.setStorageSync(KLV, T1)

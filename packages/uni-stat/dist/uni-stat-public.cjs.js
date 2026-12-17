@@ -207,13 +207,16 @@ function isVaporStatRuntime() {
 /**
  * 判断候选 `uni` 是否具备统计 SDK 可用的最小 API 集合（排除 H5 摇树空桩 `{}`）。
  *
- * 任一核心 API 存在即视为可用；与具体平台无关，微信/QQ/抖音/支付宝/百度等
- * 完整 runtime 均满足，仅「占位空对象」会被过滤。
+ * 指定所需 API 时，必须全部具备，避免只有 request 的全局对象遮蔽完整的注入 API。
+ * 未指定时保持原有的最小可用判定，供生命周期、请求等通用探测使用。
  */
-function isUsableUniRuntime(candidate) {
+function isUsableUniRuntime(candidate, requiredApis = []) {
     if (candidate == null || typeof candidate !== 'object')
         return false;
     const u = candidate;
+    if (requiredApis.length > 0) {
+        return requiredApis.every((api) => typeof u[api] === 'function');
+    }
     return (typeof u.getStorageSync === 'function' ||
         typeof u.onCreateVueApp === 'function' ||
         typeof u.request === 'function' ||
@@ -273,8 +276,8 @@ function getGlobalObject() {
  * 这里对所需 API 逐个写字面量 `uni.方法`，使其被注入后收敛为一个对象供下游适配器使用。
  * Push 使用动态键访问：仅在宿主已经提供 API 时透传，避免统计包触发 uni-push 依赖扫描。
  *
- * 仅在 `globalThis.uni` 与模块 `uni` 均不可用时作为兜底（典型：H5 发行摇树后 `window.uni`
- * 为 `{}` 空桩）。未经注入的环境下 `uni.方法` 读到空桩 / 未声明，拼不出方法时返回 undefined。
+ * 全局或模块对象缺少调用方所需 API 时，继续尝试注入来源。未经注入的环境下
+ * `uni.方法` 读到空桩 / 未声明，拼不出方法时返回 undefined。
  */
 function buildInjectedUniRuntime() {
     try {
@@ -322,15 +325,15 @@ function buildInjectedUniRuntime() {
 /**
  * 探测 `uni` 解析路径（不改变 `resolveUniRuntime` 行为，仅用于 debug 诊断）。
  */
-function probeUniRuntime() {
+function probeUniRuntime(requiredApis = []) {
     const globalThisAvailable = typeof globalThis !== 'undefined';
     const g = getGlobalObject();
     const globalUni = g.uni;
     const globalThisHasUni = globalUni != null && typeof globalUni === 'object';
-    const globalThisUniStub = globalThisHasUni && !isUsableUniRuntime(globalUni);
+    const globalThisUniStub = globalThisHasUni && !isUsableUniRuntime(globalUni, requiredApis);
     const moduleUni = getModuleUniCandidate();
     const moduleUniDefined = moduleUni != null;
-    if (isUsableUniRuntime(globalUni)) {
+    if (isUsableUniRuntime(globalUni, requiredApis)) {
         return {
             resolved: true,
             source: 'globalThis',
@@ -341,7 +344,7 @@ function probeUniRuntime() {
             uni: globalUni,
         };
     }
-    if (isUsableUniRuntime(moduleUni)) {
+    if (isUsableUniRuntime(moduleUni, requiredApis)) {
         return {
             resolved: true,
             source: 'module',
@@ -352,9 +355,9 @@ function probeUniRuntime() {
             uni: moduleUni,
         };
     }
-    // globalThis / 模块 uni 均不可用（典型 H5 发行空桩）时，用注入 facade 兜底。
+    // 全局 / 模块对象缺少所需 API 时，继续使用编译器注入的函数。
     const injectedUni = buildInjectedUniRuntime();
-    if (isUsableUniRuntime(injectedUni)) {
+    if (isUsableUniRuntime(injectedUni, requiredApis)) {
         return {
             resolved: true,
             source: 'injected',
@@ -378,8 +381,8 @@ function probeUniRuntime() {
 /**
  * 返回与业务侧一致的 `uni` 运行时根对象；均不可用时返回 `undefined`。
  */
-function resolveUniRuntime() {
-    const probe = probeUniRuntime();
+function resolveUniRuntime(requiredApis = []) {
+    const probe = probeUniRuntime(requiredApis);
     return probe.resolved ? probe.uni : undefined;
 }
 
@@ -626,11 +629,12 @@ function fullKey(key) {
  * 取真实 uni 对象。剥离到函数里，便于测试用 mockUni 替换后立即生效。
  */
 function getUni$a() {
-    const raw = resolveUniRuntime();
-    const u = raw != null && typeof raw === 'object'
-        ? raw
-        : undefined;
-    if (!u || typeof u.getStorageSync !== 'function') {
+    const u = resolveUniRuntime([
+        'getStorageSync',
+        'setStorageSync',
+        'removeStorageSync',
+    ]);
+    if (!u) {
         throw new Error('[uni统计 2.0] uni storage API is not available');
     }
     return u;
@@ -1598,7 +1602,7 @@ function preferGetDeviceInfoDeviceIdFirst() {
  * 公有版默认不暴露在 `SystemInfoStatic` 中，仅在本 adapter 内部使用。
  */
 function readSysDeviceId() {
-    const root = resolveUniRuntime();
+    const root = resolveUniRuntime(['getSystemInfoSync']);
     const u = root != null && typeof root === 'object'
         ? root
         : undefined;
@@ -1612,7 +1616,7 @@ function readSysDeviceId() {
  * API 不存在或抛错时返回空串，由 `getUuid` 继续走 `getSystemInfoSync` / storage 兜底。
  */
 function readGetDeviceInfoDeviceId() {
-    const root = resolveUniRuntime();
+    const root = resolveUniRuntime(['getDeviceInfo']);
     const u = root != null && typeof root === 'object'
         ? root
         : undefined;
@@ -2304,8 +2308,8 @@ let cachedStatic = null;
  *
  * @see `infra/uniRuntime.ts` 说明（小程序上仅读 globalThis 会静默失败）。
  */
-function getUni$7() {
-    const u = resolveUniRuntime();
+function getUni$7(api) {
+    const u = resolveUniRuntime([api]);
     return u != null && typeof u === 'object' ? u : undefined;
 }
 /**
@@ -2359,19 +2363,10 @@ function mergeSystemSnapshots(...parts) {
  * 各 API 均经 `tryRun` 包裹，任一失败不影响其余来源。
  */
 function mergedSystemInfo() {
-    const u = getUni$7();
-    const sync = u && typeof u.getSystemInfoSync === 'function'
-        ? tryRun(() => u.getSystemInfoSync(), null)
-        : null;
-    const device = u && typeof u.getDeviceInfo === 'function'
-        ? tryRun(() => u.getDeviceInfo(), null)
-        : null;
-    const appBase = u && typeof u.getAppBaseInfo === 'function'
-        ? tryRun(() => u.getAppBaseInfo(), null)
-        : null;
-    const windowInfo = u && typeof u.getWindowInfo === 'function'
-        ? tryRun(() => u.getWindowInfo(), null)
-        : null;
+    const sync = tryRun(() => { var _a, _b; return (_b = (_a = getUni$7('getSystemInfoSync')) === null || _a === void 0 ? void 0 : _a.getSystemInfoSync) === null || _b === void 0 ? void 0 : _b.call(_a); }, null);
+    const device = tryRun(() => { var _a, _b; return (_b = (_a = getUni$7('getDeviceInfo')) === null || _a === void 0 ? void 0 : _a.getDeviceInfo) === null || _b === void 0 ? void 0 : _b.call(_a); }, null);
+    const appBase = tryRun(() => { var _a, _b; return (_b = (_a = getUni$7('getAppBaseInfo')) === null || _a === void 0 ? void 0 : _a.getAppBaseInfo) === null || _b === void 0 ? void 0 : _b.call(_a); }, null);
+    const windowInfo = tryRun(() => { var _a, _b; return (_b = (_a = getUni$7('getWindowInfo')) === null || _a === void 0 ? void 0 : _a.getWindowInfo) === null || _b === void 0 ? void 0 : _b.call(_a); }, null);
     const fromUni = mergeSystemSnapshots(sync, device, appBase, windowInfo);
     const fromWx = mergeWxHostSnapshots();
     const merged = fromWx ? mergeSystemSnapshots(fromUni, fromWx) : fromUni;
@@ -2613,15 +2608,15 @@ function onChange(cb) {
  *   - `an`：应用展示名（App = plus.runtime.appname；小程序/H5 = `process.env.UNI_APP_NAME` 等）。
  */
 let cached$1 = null;
-function getUni$5() {
-    const u = resolveUniRuntime();
+function getUni$5(api) {
+    const u = resolveUniRuntime([api]);
     return u != null && typeof u === 'object' ? u : undefined;
 }
 function getPlus() {
     return getGlobalObject().plus;
 }
 function getAppBaseInfo() {
-    return tryRun(() => { var _a, _b, _c; return (_c = (_b = (_a = getUni$5()) === null || _a === void 0 ? void 0 : _a.getAppBaseInfo) === null || _b === void 0 ? void 0 : _b.call(_a)) !== null && _c !== void 0 ? _c : {}; }, {});
+    return tryRun(() => { var _a, _b, _c; return (_c = (_b = (_a = getUni$5('getAppBaseInfo')) === null || _a === void 0 ? void 0 : _a.getAppBaseInfo) === null || _b === void 0 ? void 0 : _b.call(_a)) !== null && _c !== void 0 ? _c : {}; }, {});
 }
 /**
  * 取小程序系列的 tdaid。各端 API 不同：
@@ -2634,7 +2629,7 @@ function getAppBaseInfo() {
  * 任何分支抛错都返回 ''。
  */
 function getMpTdaid(platform) {
-    const u = getUni$5();
+    const u = getUni$5('getAccountInfoSync');
     switch (platform) {
         case 'wx':
         case 'qq': {
@@ -6051,7 +6046,7 @@ function getAppId() {
  * 任何异常一律返回 `null`，由调用方决定 noop。
  */
 function readLegacyAggregate() {
-    const u = resolveUniRuntime();
+    const u = resolveUniRuntime(['getStorageSync']);
     if (!u || typeof u.getStorageSync !== 'function')
         return null;
     const key = `${LEGACY_NAMESPACE_ROOT}:${getAppId()}`;

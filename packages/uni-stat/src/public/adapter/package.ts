@@ -63,8 +63,10 @@ interface UniWithCanIUse {
   getAppBaseInfo?: () => AppBaseInfoLike
 }
 
-function getUni(): UniWithCanIUse | undefined {
-  const u = resolveUniRuntime()
+function getUni(
+  api: 'getAppBaseInfo' | 'getAccountInfoSync'
+): UniWithCanIUse | undefined {
+  const u = resolveUniRuntime([api])
   return u != null && typeof u === 'object' ? (u as UniWithCanIUse) : undefined
 }
 
@@ -73,7 +75,7 @@ function getPlus(): PlusLike | undefined {
 }
 
 function getAppBaseInfo(): AppBaseInfoLike {
-  return tryRun(() => getUni()?.getAppBaseInfo?.() ?? {}, {})
+  return tryRun(() => getUni('getAppBaseInfo')?.getAppBaseInfo?.() ?? {}, {})
 }
 
 /**
@@ -87,7 +89,7 @@ function getAppBaseInfo(): AppBaseInfoLike {
  * 任何分支抛错都返回 ''。
  */
 function getMpTdaid(platform: string): string {
-  const u = getUni() as
+  const u = getUni('getAccountInfoSync') as
     | (UniWithCanIUse & {
         canIUse?: (k: string) => boolean
         getAccountInfoSync?: () => { miniProgram?: { appId?: string } }

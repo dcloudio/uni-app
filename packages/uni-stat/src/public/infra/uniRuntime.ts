@@ -37,12 +37,18 @@ export interface UniRuntimeProbe {
 /**
  * 判断候选 `uni` 是否具备统计 SDK 可用的最小 API 集合（排除 H5 摇树空桩 `{}`）。
  *
- * 任一核心 API 存在即视为可用；与具体平台无关，微信/QQ/抖音/支付宝/百度等
- * 完整 runtime 均满足，仅「占位空对象」会被过滤。
+ * 指定所需 API 时，必须全部具备，避免只有 request 的全局对象遮蔽完整的注入 API。
+ * 未指定时保持原有的最小可用判定，供生命周期、请求等通用探测使用。
  */
-export function isUsableUniRuntime(candidate: unknown): boolean {
+export function isUsableUniRuntime(
+  candidate: unknown,
+  requiredApis: readonly (keyof UniRuntimeApis)[] = []
+): boolean {
   if (candidate == null || typeof candidate !== 'object') return false
   const u = candidate as Record<string, unknown>
+  if (requiredApis.length > 0) {
+    return requiredApis.every((api) => typeof u[api] === 'function')
+  }
   return (
     typeof u.getStorageSync === 'function' ||
     typeof u.onCreateVueApp === 'function' ||
@@ -141,8 +147,8 @@ interface UniRuntimeApis {
  * 这里对所需 API 逐个写字面量 `uni.方法`，使其被注入后收敛为一个对象供下游适配器使用。
  * Push 使用动态键访问：仅在宿主已经提供 API 时透传，避免统计包触发 uni-push 依赖扫描。
  *
- * 仅在 `globalThis.uni` 与模块 `uni` 均不可用时作为兜底（典型：H5 发行摇树后 `window.uni`
- * 为 `{}` 空桩）。未经注入的环境下 `uni.方法` 读到空桩 / 未声明，拼不出方法时返回 undefined。
+ * 全局或模块对象缺少调用方所需 API 时，继续尝试注入来源。未经注入的环境下
+ * `uni.方法` 读到空桩 / 未声明，拼不出方法时返回 undefined。
  */
 function buildInjectedUniRuntime(): Record<string, unknown> | undefined {
   try {
@@ -189,16 +195,19 @@ function buildInjectedUniRuntime(): Record<string, unknown> | undefined {
 /**
  * 探测 `uni` 解析路径（不改变 `resolveUniRuntime` 行为，仅用于 debug 诊断）。
  */
-export function probeUniRuntime(): UniRuntimeProbe {
+export function probeUniRuntime(
+  requiredApis: readonly (keyof UniRuntimeApis)[] = []
+): UniRuntimeProbe {
   const globalThisAvailable = typeof globalThis !== 'undefined'
   const g = getGlobalObject()
   const globalUni = g.uni
   const globalThisHasUni = globalUni != null && typeof globalUni === 'object'
-  const globalThisUniStub = globalThisHasUni && !isUsableUniRuntime(globalUni)
+  const globalThisUniStub =
+    globalThisHasUni && !isUsableUniRuntime(globalUni, requiredApis)
   const moduleUni = getModuleUniCandidate()
   const moduleUniDefined = moduleUni != null
 
-  if (isUsableUniRuntime(globalUni)) {
+  if (isUsableUniRuntime(globalUni, requiredApis)) {
     return {
       resolved: true,
       source: 'globalThis',
@@ -209,7 +218,7 @@ export function probeUniRuntime(): UniRuntimeProbe {
       uni: globalUni,
     }
   }
-  if (isUsableUniRuntime(moduleUni)) {
+  if (isUsableUniRuntime(moduleUni, requiredApis)) {
     return {
       resolved: true,
       source: 'module',
@@ -220,9 +229,9 @@ export function probeUniRuntime(): UniRuntimeProbe {
       uni: moduleUni,
     }
   }
-  // globalThis / 模块 uni 均不可用（典型 H5 发行空桩）时，用注入 facade 兜底。
+  // 全局 / 模块对象缺少所需 API 时，继续使用编译器注入的函数。
   const injectedUni = buildInjectedUniRuntime()
-  if (isUsableUniRuntime(injectedUni)) {
+  if (isUsableUniRuntime(injectedUni, requiredApis)) {
     return {
       resolved: true,
       source: 'injected',
@@ -247,7 +256,9 @@ export function probeUniRuntime(): UniRuntimeProbe {
 /**
  * 返回与业务侧一致的 `uni` 运行时根对象；均不可用时返回 `undefined`。
  */
-export function resolveUniRuntime(): unknown {
-  const probe = probeUniRuntime()
+export function resolveUniRuntime(
+  requiredApis: readonly (keyof UniRuntimeApis)[] = []
+): unknown {
+  const probe = probeUniRuntime(requiredApis)
   return probe.resolved ? probe.uni : undefined
 }
