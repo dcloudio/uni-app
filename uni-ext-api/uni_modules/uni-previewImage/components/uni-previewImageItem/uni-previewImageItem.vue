@@ -235,30 +235,6 @@
 		}
 	}
 
-	// Lifecycle
-	onMounted(() => {
-		// #ifdef APP-ANDROID
-		// androidView.value = (mask.value as UniElement | null)?.getAndroidView() as View | null
-		// #endif
-		const systemInfo = uni.getSystemInfoSync()
-		language.value = systemInfo.appLanguage
-		// #ifdef WEB
-		language.value = uni.getLocale()
-		// #endif
-		uni.$on("__UNIPREVIEWIMAGERESIZE", onPreviewImageResize)
-	})
-
-	onUnmounted(() => {
-		uni.$off("__UNIPREVIEWIMAGERESIZE", onPreviewImageResize)
-	})
-
-	// 横竖屏切换：先复位缩放/位移，再按新的屏幕尺寸重算默认展示效果。
-	const onPreviewImageResize = (size : OnResizeSize) => {
-		if (isPreviewImaqeClosed.value) return
-		resetTransformState()
-		refreshImageLayout(size.windowWidth, size.windowHeight)
-	}
-
 	// 忽略刚好铺满视口时的微小溢出，避免缩放期间误开启拖动。
 	const fitsViewport = (size : number, viewport : number) : boolean => {
 		return size <= viewport + SCALE_BOUNDARY_BUFFER
@@ -278,6 +254,30 @@
 		imageMode.value = scrollable ? "aspectFill" : "aspectFit"
 		imageView.value?.style.setProperty("height", scrollable ? fittedHeight + "px" : "100%")
 	}
+
+	// 横竖屏切换：先复位缩放/位移，再按新的屏幕尺寸重算默认展示效果。
+	const onPreviewImageResize = (size : OnResizeSize) => {
+		if (isPreviewImaqeClosed.value) return
+		resetTransformState()
+		refreshImageLayout(size.windowWidth, size.windowHeight)
+	}
+
+	// Lifecycle
+	onMounted(() => {
+		// #ifdef APP-ANDROID
+		// androidView.value = (mask.value as UniElement | null)?.getAndroidView() as View | null
+		// #endif
+		const systemInfo = uni.getSystemInfoSync()
+		language.value = systemInfo.appLanguage
+		// #ifdef WEB
+		language.value = uni.getLocale()
+		// #endif
+		uni.$on("__UNIPREVIEWIMAGERESIZE", onPreviewImageResize)
+	})
+
+	onUnmounted(() => {
+		uni.$off("__UNIPREVIEWIMAGERESIZE", onPreviewImageResize)
+	})
 
 	// Methods
 	const previewImageError = (e : UniImageErrorEvent) => {
@@ -379,11 +379,12 @@
 	}
 
 	const applyPinch = (targetScale : number, touches : PreviewTouch[]) => {
-		if (pinchAnchor == null || touches.length < 2) return
+		const anchor = pinchAnchor
+		if (anchor == null || touches.length < 2) return
 		const centerX = (touches[0].clientX + touches[1].clientX) / 2
 		const centerY = (touches[0].clientY + touches[1].clientY) / 2
-		imageLeft.value = centerX - transformOrigin.value[0] - pinchAnchor.x * targetScale
-		imageTop.value = centerY - transformOrigin.value[1] - pinchAnchor.y * targetScale
+		imageLeft.value = centerX - transformOrigin.value[0] - anchor.x * targetScale
+		imageTop.value = centerY - transformOrigin.value[1] - anchor.y * targetScale
 		scaleSize.value = targetScale
 	}
 
@@ -403,15 +404,20 @@
 		// #endif
 	}
 
-	const getHorizontalBounds = () => {
+	type HorizontalBounds = {
+		min : number,
+		max : number
+	}
+
+	const getHorizontalBounds = () : HorizontalBounds => {
 		// 补偿缩放原点偏移，再按图片实际超出视口的宽度向两侧平分拖动范围。
 		const center = (transformOrigin.value[0] - screenWidth.value / 2) * (scaleSize.value - 1)
 		const width = imageWidth.value * scaleSize.value
 		const range = fitsViewport(width, screenWidth.value) ? 0 : (width - screenWidth.value) / 2
-		return { min: center - range, max: center + range }
+		return { min: center - range, max: center + range } as HorizontalBounds
 	}
 
-	const isAtHorizontalBoundary = (slideX : number = 0) : boolean => {
+	const isAtHorizontalBoundary = (slideX : number) : boolean => {
 		const bounds = getHorizontalBounds()
 		return (slideX >= 0 && imageLeft.value >= bounds.max) || (slideX <= 0 && imageLeft.value <= bounds.min)
 	}
@@ -522,7 +528,7 @@
 			markScaleGesture()
 			setSwiperTouchDisabled(true)
 		} else {
-			setSwiperTouchDisabled(scaleSize.value > 1 && !isAtHorizontalBoundary())
+			setSwiperTouchDisabled(scaleSize.value > 1 && !isAtHorizontalBoundary(0))
 		}
 		withAnimation.value = false
 		cancelAnimationFrame(requestId.value)
@@ -886,7 +892,7 @@
 
 	const onImageLoad = (e : UniImageLoadEvent) => {
 		imageRatio = e.detail.width > 0 ? e.detail.height / e.detail.width : 0
-		(mask.value as UniElement | null)?.style.setProperty("point-events", "none")
+		mask.value?.style.setProperty("point-events", "none")
 		uni.createSelectorQuery().in(instance).select('.uni-preview-image-patch').boundingClientRect().exec((ret) => {
 			const rect = mask.value?.getBoundingClientRect()
 			if (ret.length == 1 && rect != null) refreshImageLayout(rect.width, rect.height)
