@@ -3389,6 +3389,9 @@
     ],
     [
       "ZipFileItem"
+    ],
+    [
+      "ZstdDecompressFile"
     ]
   ]
 }
