@@ -23,6 +23,35 @@ R8 处理的是 Android 原生代码，包括 uts 插件编译生成的代码及
 ![云端打包勾选开启 R8 混淆与优化](https://web-ext-storage.dcloud.net.cn/doc/tutorial/app/android-r8-config.png)
 
 
+## Google Play 应用优化提示@googleplay
+
+向 Google Play 提交应用时，如果 Play Console 提示“DEX 代码优化程度未达阈值”或建议开启代码压缩与优化，可以先检查发行包是否开启了 R8。Android 官方建议对发布版本开启 R8，以移除未使用的代码、优化代码并缩小安装包体积。
+
+对于 uni-app x 蒸汽模式项目，建议使用 HBuilderX 5.41 及以上版本，在 Android 云端打包时勾选 **开启 R8 混淆与优化**，完成插件适配和安装包测试后，重新提交生成的发行包。
+
+### DEX 代码优化要求
+
+根据 [Android Vitals 的 DEX 代码优化说明](https://developer.android.com/google/play/vitals?hl=zh-cn#dex_code_optimization)，Google Play 对以下应用和游戏列出了代码优化、混淆处理和缩减的最低阈值：
+
+| 适用条件 | 要求 | 最低阈值 |
+| --- | --- | --- |
+| DEX 代码超过 10 MB 的应用 | 优化、混淆处理和缩减 | 25% |
+| DEX 代码超过 50 MB 的游戏 | 优化、混淆处理和缩减 | 25% |
+
+上述大小指 **DEX 代码大小**，不是 APK 或 AAB 的整体大小；25% 是该指标的最低阈值，不能直接理解为安装包体积必须减少 25%。具体检测结果以 Play Console 为准。
+
+Android 官方建议保持在这些阈值以上，以尽可能提高应用或游戏在 Google Play 上的曝光度。未达到相关质量阈值时，Google Play 可能降低曝光度；这类质量要求不应直接等同于禁止上传或发布的硬性条件。
+
+开启 R8 是 uni-app x 蒸汽模式项目进行 DEX 代码优化、混淆处理和缩减的方式，但最终优化程度还会受到原生代码、依赖库和混淆保留规则的影响，需重新打包后在 Play Console 中确认是否达到要求。
+
+### 优化排查与映射表
+
+如果开启 R8 后仍有相关提示，应检查应用或 uts 插件的混淆保留规则，避免使用保留全部类和成员的宽泛规则。这些配置可能影响 R8 的优化效果；调整规则时仍需保留反射、JNI 等场景依赖的代码，并进行功能验证。
+
+**开启 R8 不代表一定满足 Google Play 的全部优化检查。** 具体检查项目、阈值及是否影响发布，应以当前 Play Console 中的提示和对应政策说明为准，不能将所有优化建议都视为强制上架条件。如果提示涉及资源、安装包大小或其他性能指标，还需要根据提示分别处理。
+
+建议同时勾选 **生成 Java/Kotlin 混淆映射表（mapping.txt）文件**，保存本次构建的映射表，并按 Play Console 的要求上传，用于分析混淆后的异常堆栈。映射表用于还原堆栈，上传映射表本身不会提高应用的优化程度，详见[生成混淆映射表](#mapping)。
+
 ## 应用适配 R8 混淆与优化
 
 R8 会分析代码的调用关系。通过反射、JNI 等方式访问的类、方法或字段，可能无法被静态分析识别，导致被移除或重命名。此类代码需要配置混淆保留规则，避免开启混淆后出现类找不到、方法找不到等运行异常。
@@ -31,27 +60,11 @@ R8 会分析代码的调用关系。通过反射、JNI 等方式访问的类、�
 
 ### uts 插件配置混淆保留规则@utsr8
 
-在 uts 插件中添加 `utssdk/app-android/proguard-rules.pro` 文件，并在其中配置混淆保留规则。例如，项目中的 uni_modules 插件目录结构如下：
-
-```text
-uni_modules/
-└── 插件目录/
-    └── utssdk/
-        └── app-android/
-            └── proguard-rules.pro
-```
-
-以下示例保留指定类及其全部成员，实际使用时需将类名替换为插件中需要保留的完整类名：
-
-```proguard
--keep class com.example.sdk.ReflectEntry { *; }
-```
-
-如果插件依赖第三方 SDK，还需要按该 SDK 的要求补充混淆规则。
+在 uts 插件中添加 `utssdk/app-android/proguard-rules.pro` 文件，并在其中配置混淆保留规则。详情参考[uts插件适配开启R8混淆与优化](https://doc.dcloud.net.cn/uni-app-x/plugin/uts-plugin.html#r8)
 
 ### 应用全局配置混淆保留规则
 
-如果使用的 uts 插件无法修改源码，例如使用插件市场中的付费 uts 插件，可以在uni-app x项目下添加 `nativeResources/android/proguard-rules.pro` 文件，在其中配置所需的混淆保留规则：
+如果使用的 uts 插件无法修改源码添加混淆保留规则，例如使用插件市场中的付费 uts 插件，可以在uni-app x项目下添加 `nativeResources/android/proguard-rules.pro` 文件，在其中配置所需的混淆保留规则：
 
 ```text
 uni-app x项目根目录/
