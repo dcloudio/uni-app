@@ -182,11 +182,13 @@ web的默认值preline，虽然支持\n换行，同时会合并\n以外的其他
 text组件在web浏览器渲染（含浏览器、小程序webview渲染模式、app-vue）和uvue中，可以并只能嵌套text组件。
 
 app平台 text 组件虽然支持嵌套，但注意限制：
-1. 子组件不继承父组件样式。这样使用会在编译到web渲染的平台时产生差异。
-2. 子组件设置的排版相关样式（如display、flex、position、width、max-width、min-width、height、max-height、min-height、margin、padding、top、left、right、bottom等），渲染样式（如box-shadow、transform、transition、visibility、z-index等）以及部分text独有样式（如text-align、lines、line-height、white-space、text-overflow、word-break等）不生效
-3. 嵌套时建议将文本写在`<text></text>`标签之间，例如：`<text><text>嵌套文本1</text><text>嵌套文本2</text></text>`，避免出现预期外的效果。
+- text组件下只能嵌套子text组件，不支持嵌套其它组件
+- 子text组件不支持 flatten 属性
+- 子text组件仅支持 tap/click 事件（需HBuilderX4.51+），不支持 touch、transition 等事件
+- 子text组件不继承父组件样式，这样使用会在编译到web渲染的平台时产生差异
+- 子text组件设置的排版相关样式（如display、flex、position、width、max-width、min-width、height、max-height、min-height、margin、padding、top、left、right、bottom等），渲染样式（如box-shadow、transform、transition、visibility、z-index等）以及部分text独有样式（如text-align、lines、line-height、white-space、text-overflow、word-break等）不生效
+- text组件嵌套时应将文本写在`<text></text>`标签之间，例如：`<text><text>嵌套文本1</text><text>嵌套文本2</text></text>`，避免出现预期外的效果
 
-HBuilderX 4.51版本+ text组件嵌套时，子组件支持点击事件响应。
 
 ### 示例
 示例为[hello uni-app x alpha分支](https://gitcode.com/dcloud/hello-uni-app-x/blob/prod_alpha/pages/component/text/text.uvue)，与最新HBuilderX Alpha版同步。与最新正式版同步的master分支示例[另见](https://gitcode.com/dcloud/hello-uni-app-x/blob/master//pages/component/text/text.uvue) 
