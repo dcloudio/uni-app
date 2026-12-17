@@ -77,7 +77,11 @@ UniSwitchChangeEvent -- Extends --> UniCustomEvent&ltUniSwitchChangeEventDetail&
 
 ### 暗黑模式
 
-App平台蒸汽模式从 5.25+ 起内置适配 switch 默认样式的暗黑模式。暗黑模式下，switch 未选中时轨道背景色为 `#3b3b3f`；选中时轨道背景色为 `#007aff`。
+HBuilderX 5.25 起，App 蒸汽模式下的 `switch` 默认样式支持暗黑模式。
+
+HBuilderX 5.41 起，App 和 Web 蒸汽模式下，`switch` 轨道的默认背景色随主题变化。选中时使用 `--uni-primary-color`，未选中时使用 `--uni-noborder-click-fill`。可以在 [uni.css](../collocation/uni-css.md) 中定制这两个变量。
+
+如果只想修改某个 `switch` 的选中颜色，可以设置该组件的 `color` 属性。
 
 ### 示例
 示例为[hello uni-app x alpha分支](https://gitcode.com/dcloud/hello-uni-app-x/blob/prod_alpha/pages/component/switch/switch.uvue)，与最新HBuilderX Alpha版同步。与最新正式版同步的master分支示例[另见](https://gitcode.com/dcloud/hello-uni-app-x/blob/master//pages/component/switch/switch.uvue) 

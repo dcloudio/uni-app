@@ -37,7 +37,7 @@
   1. 这2个css变量仅处理了导航栏和tabbar，未处理LeftWindow等Window、未处理手机屏幕的底部手势横条和摄像头挖孔区等内容。
   2. 这2个css变量未包含left、right，宽屏适配和横屏时无法友好兼容
   3. 这2个css变量的命名未包含 `uni` 前缀，容易和开发者的代码中的自定义css变量命名冲突。
-- 小程序平台目前支持 `--status-bar-height` 和 `--uni-safe-area-inset-bottom`，其他css变量均为0px。
+- 小程序平台目前支持 `--status-bar-height` 和 `--uni-safe-area-inset-bottom`，其他安全区相关 CSS 变量均为 `0px`。
 
 #### 颜色值 @var-color
 
@@ -106,57 +106,27 @@
 
 ### 定制预置变量 @customize-preset-var
 
-HBuilderX 5.41+，App 蒸汽模式、Web 蒸汽模式和小程序内置了上述颜色、长度变量，无需手动声明即可通过 `var()` 使用。
+HBuilderX 5.41+，App 蒸汽模式、Web 蒸汽模式和小程序可以直接通过 `var()` 引用上述预置的颜色和长度变量。全局定制方法及平台差异见 [uni.css](../../collocation/uni-css.md#scope)。
 
-可以在项目根目录的 `uni.css` 中，通过 [`:root`](./selector.md#root) 定制变量，供所有页面和组件使用。推荐将全局变量集中在该文件中维护。已有变量可以直接修改，也可以只声明要修改的变量，其余继续使用内置值。项目中没有该文件时，可以自行创建。
-
-```css
-/* uni.css */
-:root {
-  --uni-primary-color: #6750a4;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --uni-primary-color: #d0bcff;
-  }
-}
-```
-
-`uni.css` 需要在 `App.uvue` 的 `<style>` 中引入；已引入的项目无需重复添加：
-
-```vue
-<!-- App.uvue -->
-<style>
-@import "./uni.css";
-</style>
-```
-
-页面或组件中通过 `var()` 引用：
+要局部修改主色，可以在页面样式中用 `page` 覆盖当前页面的主色，再用 class 为特定区域设置不同的主色。
 
 ```css
+/* 当前页面使用橙色 */
+page {
+  --uni-primary-color: #c2410c;
+}
+
+/* 该区域及其后代使用绿色 */
+.special-area {
+  --uni-primary-color: #15803d;
+}
+
 .title {
   color: var(--uni-primary-color);
 }
 ```
 
-无条件 `:root` 声明在浅色、深色主题下均生效；如需不同值，在其后补充对应的主题媒体查询。只在深色条件下覆盖时，浅色仍使用内置默认值。
-
-若只想调整某个页面，在该页面的样式中使用 `page`；若只想调整部分内容，在对应父节点的 class 中声明变量，后代节点即可使用局部值：
-
-```css
-/* 页面样式：仅覆盖当前页面 */
-page {
-  --uni-primary-color: #c2410c;
-}
-
-/* 此 class 所在节点及其后代使用更局部的值 */
-.special-area {
-  --uni-primary-color: #15803d;
-}
-```
-
-暗黑模式配置见[暗黑主题适配教程](../../api/theme-change.md)。
+上例中，`.special-area` 内的标题为绿色，页面中其他使用 `.title` 的标题为橙色。
 
 ### 自定义 CSS 变量 @customvar
 > HBuilderX4.71起 App平台支持自定义变量

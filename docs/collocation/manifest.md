@@ -1055,8 +1055,7 @@ Skyline 渲染配置
 | subPackageBuildType | 'shared' | 编译器固定在 app.json 中写入 shared，使主包与分包共享 JS 模块 |
 | lazyCodeLoading | string | 写入 app.json 的代码按需执行配置 |
 | workers | Array\<string> | 支付宝原生 Worker 脚本路径数组，写入 app.json。uni-app x 收集到 Worker 时会用去重后的编译产物路径替换此数组 |
-| darkmode | boolean | 是否开启暗黑模式，编译为 app.json 中的 darkMode，并覆盖同名原生配置 |
-| darkMode | boolean | 透传到 app.json 的支付宝原生暗黑模式配置，优先使用 uni-app x 的 darkmode 配置 |
+| darkmode | boolean | 是否开启暗黑模式 |
 | themeLocation | string | 写入 app.json 的主题配置文件路径 |
 | sitemapLocation | string | 透传到 app.json 的页面收录配置文件路径 |
 | debug | boolean | 写入 app.json 的调试模式配置，覆盖 manifest.json 顶层的 debug |
