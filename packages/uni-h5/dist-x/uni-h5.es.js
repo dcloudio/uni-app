@@ -32181,21 +32181,6 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
         loadError.value = true;
       }
     }, { immediate: true });
-    onMounted(() => {
-      const systemInfo = uni.getSystemInfoSync();
-      language.value = systemInfo.appLanguage;
-      language.value = uni.getLocale();
-      uni.$on("__UNIPREVIEWIMAGERESIZE", onPreviewImageResize);
-    });
-    onUnmounted(() => {
-      uni.$off("__UNIPREVIEWIMAGERESIZE", onPreviewImageResize);
-    });
-    const onPreviewImageResize = (size) => {
-      if (isPreviewImaqeClosed.value)
-        return;
-      resetTransformState();
-      refreshImageLayout(size.windowWidth, size.windowHeight);
-    };
     const fitsViewport = (size, viewport) => {
       return size <= viewport + SCALE_BOUNDARY_BUFFER;
     };
@@ -32214,6 +32199,21 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
       imageMode.value = scrollable ? "aspectFill" : "aspectFit";
       (_a = imageView.value) == null ? void 0 : _a.style.setProperty("height", scrollable ? fittedHeight + "px" : "100%");
     };
+    const onPreviewImageResize = (size) => {
+      if (isPreviewImaqeClosed.value)
+        return;
+      resetTransformState();
+      refreshImageLayout(size.windowWidth, size.windowHeight);
+    };
+    onMounted(() => {
+      const systemInfo = uni.getSystemInfoSync();
+      language.value = systemInfo.appLanguage;
+      language.value = uni.getLocale();
+      uni.$on("__UNIPREVIEWIMAGERESIZE", onPreviewImageResize);
+    });
+    onUnmounted(() => {
+      uni.$off("__UNIPREVIEWIMAGERESIZE", onPreviewImageResize);
+    });
     const previewImageError = (e2) => {
       var _a;
       (_a = mask.value) == null ? void 0 : _a.style.setProperty("point-events", "none");
@@ -32257,12 +32257,13 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
       return Date.now() < ignoreClickUntil.value;
     };
     const applyPinch = (targetScale, touches) => {
-      if (pinchAnchor == null || touches.length < 2)
+      const anchor = pinchAnchor;
+      if (anchor == null || touches.length < 2)
         return;
       const centerX = (touches[0].clientX + touches[1].clientX) / 2;
       const centerY = (touches[0].clientY + touches[1].clientY) / 2;
-      imageLeft.value = centerX - transformOrigin.value[0] - pinchAnchor.x * targetScale;
-      imageTop.value = centerY - transformOrigin.value[1] - pinchAnchor.y * targetScale;
+      imageLeft.value = centerX - transformOrigin.value[0] - anchor.x * targetScale;
+      imageTop.value = centerY - transformOrigin.value[1] - anchor.y * targetScale;
       scaleSize.value = targetScale;
     };
     const protectBounceTransition = () => {
@@ -32282,7 +32283,7 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
       const range = fitsViewport(width, screenWidth.value) ? 0 : (width - screenWidth.value) / 2;
       return { min: center - range, max: center + range };
     };
-    const isAtHorizontalBoundary = (slideX = 0) => {
+    const isAtHorizontalBoundary = (slideX) => {
       const bounds = getHorizontalBounds();
       return slideX >= 0 && imageLeft.value >= bounds.max || slideX <= 0 && imageLeft.value <= bounds.min;
     };
@@ -32384,7 +32385,7 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
         markScaleGesture();
         setSwiperTouchDisabled(true);
       } else {
-        setSwiperTouchDisabled(scaleSize.value > 1 && !isAtHorizontalBoundary());
+        setSwiperTouchDisabled(scaleSize.value > 1 && !isAtHorizontalBoundary(0));
       }
       withAnimation.value = false;
       cancelAnimationFrame(requestId.value);
@@ -32726,7 +32727,8 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
     };
     const onImageLoad = (e2) => {
       var _a;
-      imageRatio = e2.detail.width > 0 ? e2.detail.height / e2.detail.width : (_a = 0(mask.value)) == null ? void 0 : _a.style.setProperty("point-events", "none");
+      imageRatio = e2.detail.width > 0 ? e2.detail.height / e2.detail.width : 0;
+      (_a = mask.value) == null ? void 0 : _a.style.setProperty("point-events", "none");
       uni.createSelectorQuery().in(instance2).select(".uni-preview-image-patch").boundingClientRect().exec((ret) => {
         var _a2;
         const rect = (_a2 = mask.value) == null ? void 0 : _a2.getBoundingClientRect();
