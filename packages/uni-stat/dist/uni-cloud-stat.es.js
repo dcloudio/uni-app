@@ -133,12 +133,7 @@ function safeStringify(value, max = DEFAULT_MAX_LENGTH) {
  * 第二路依赖宿主构建对 `uni` 的注入（与业务页面同一套解析规则），
  * 类型兜底见 `packages/uni-stat/src/uni-global.d.ts`。
  */
-/**
- * 判断候选 `uni` 是否具备统计 SDK 可用的最小 API 集合（排除 H5 摇树空桩 `{}`）。
- *
- * 任一核心 API 存在即视为可用；与具体平台无关，微信/QQ/抖音/支付宝/百度等
- * 完整 runtime 均满足，仅「占位空对象」会被过滤。
- */
+/** 当前构建是否启用了 uni-app x Vapor 统计适配。 */
 /**
  * H5 兜底：在 `globalThis` / `self` 不可用时尝试读取 `window`。
  *
@@ -196,6 +191,8 @@ function getGlobalObject() {
  */
 const TAG = '[uni统计 2.0]';
 let runtimeDebug;
+/** 服务端统计开关未确认或已关闭时，屏蔽 SDK 自身全部日志。 */
+let reportingEnabled = true;
 /**
  * 是否屏蔽 info / warn / error。
  * `undefined`：自动——`NODE_ENV === 'test'` 时默认屏蔽，避免 Jest 用例预期失败路径刷屏。
@@ -301,6 +298,8 @@ function setMuteNonDebug(value) {
  * 输出到 console：Android/iOS 真机整行单参；其余平台 `TAG` + 多参。
  */
 function emitConsole(method, args) {
+    if (!reportingEnabled)
+        return;
     if (method !== 'log' && isNonDebugMuted())
         return;
     const fn = console[method];
@@ -325,6 +324,8 @@ function emitConsole(method, args) {
  *      （历史插件兼容路径）。
  */
 function isDebug() {
+    if (!reportingEnabled)
+        return false;
     if (runtimeDebug !== undefined)
         return runtimeDebug;
     const v = process.env.UNI_STAT_DEBUG;
@@ -335,6 +336,9 @@ function isDebug() {
  */
 function setDebug(value) {
     runtimeDebug = value;
+}
+function setReportingEnabled(value) {
+    reportingEnabled = value;
 }
 const logger = {
     debug(...args) {
@@ -358,6 +362,7 @@ const logger = {
     setDebug,
     isDebug,
     setMuteNonDebug,
+    setReportingEnabled,
 };
 
 /**
@@ -495,6 +500,22 @@ const is_mp_scene_platform = (platformName) => {
     MP_SCENE_PLATFORMS.indexOf(platformName) !== -1
   )
 };
+
+const get_plus_runtime = () => {
+  if (typeof plus === 'undefined' || !plus) return
+  return plus.runtime
+};
+
+const get_app_base_info = () => {
+  if (typeof uni === 'undefined' || typeof uni.getAppBaseInfo !== 'function') {
+    return {}
+  }
+  try {
+    return uni.getAppBaseInfo() || {}
+  } catch (e) {
+    return {}
+  }
+};
 // #ifdef VUE3
 titleJsons = process.env.UNI_STAT_TITLE_JSON;
 // #endif
@@ -527,7 +548,8 @@ function getUuid() {
   let uuid = '';
   if (get_platform_name() === 'n') {
     try {
-      uuid = plus.runtime.getDCloudId();
+      const runtime = get_plus_runtime();
+      uuid = runtime && runtime.getDCloudId ? runtime.getDCloudId() : '';
     } catch (e) {
       uuid = '';
     }
@@ -558,14 +580,16 @@ const get_uuid = (statData) => {
 
 /**
  * 获取老版的 deviceid ,兼容以前的错误 deviceid
- * @param {*} statData 
- * @returns 
+ * @param {*} statData
+ * @returns
  */
 const get_odid = (statData) => {
   let odid  = '';
   if (get_platform_name() === 'n') {
     try {
-      odid = plus.device.uuid;
+      odid = typeof plus !== 'undefined' && plus && plus.device
+        ? plus.device.uuid
+        : sys.deviceId || '';
     } catch (e) {
       odid = '';
     }
@@ -664,7 +688,10 @@ const get_pack_name = () => {
       packName = uni.getAccountInfoSync().miniProgram.appId || '';
     }
   }
-  if (get_platform_name() === 'n') ;
+  if (get_platform_name() === 'n') {
+    const baseInfo = get_app_base_info();
+    packName = baseInfo.packageName || sys.packageName || '';
+  }
   return packName
 };
 
@@ -672,7 +699,11 @@ const get_pack_name = () => {
  * 应用版本
  */
 const get_version = () => {
-  return get_platform_name() === 'n' ? plus.runtime.version : ''
+  if (get_platform_name() !== 'n') return ''
+  const runtime = get_plus_runtime();
+  if (runtime && runtime.version) return runtime.version
+  const baseInfo = get_app_base_info();
+  return baseInfo.appVersion || sys.appVersion || ''
 };
 
 /**
@@ -682,7 +713,12 @@ const get_channel = () => {
   const platformName = get_platform_name();
   let channel = '';
   if (platformName === 'n') {
-    channel = plus.runtime.channel;
+    const runtime = get_plus_runtime();
+    if (runtime) channel = runtime.channel || '';
+    if (!channel) {
+      const baseInfo = get_app_base_info();
+      channel = baseInfo.channel || sys.channel || '';
+    }
   }
   return channel
 };
@@ -947,7 +983,19 @@ const requestData = (done) => {
  * @returns {Object}
  */
 const uni_cloud_config = () => {
-  return process.env.UNI_STAT_UNI_CLOUD || {}
+  const config = process.env.UNI_STAT_UNI_CLOUD;
+  if (config && typeof config === 'object' && !Array.isArray(config)) {
+    return config
+  }
+  if (typeof config === 'string' && config) {
+    try {
+      const parsed = JSON.parse(config);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        return parsed
+      }
+    } catch (e) {}
+  }
+  return {}
 };
 
 /**
@@ -1026,7 +1074,7 @@ const is_push_clientid = () => {
 
 /**
  * 是否上报页面数据
- * @returns 
+ * @returns
  */
 const is_page_report = ()=>{
   if(uniStatisticsConfig.collectItems){
@@ -1205,6 +1253,8 @@ const META_KEYS = ['_pendingId', '_netAttempts', '_inflight', '_httpRetry'];
 
 let watcherInstalled = false;
 let flushing = false;
+let networkState = null;
+let appForeground = true;
 /** @type {null | ((optionsData: any) => void)} */
 let dispatchSend = null;
 
@@ -1214,6 +1264,40 @@ let dispatchSend = null;
 function isOffline(networkType, isConnected) {
   if (isConnected === false) return true
   return networkType === 'none'
+}
+
+/**
+ * 记录其它统计链路或网络变化回调已经取得的网络状态，避免发送前重复查询。
+ */
+function updateReportNetworkState(res) {
+  if (!res || typeof res !== 'object') return
+  networkState = {
+    networkType: res.networkType,
+    isConnected: res.isConnected,
+  };
+}
+
+/**
+ * 同步 App 前后台状态；前台恢复时只清理离线快照，让下一次主动冲刷安全重探。
+ * @returns {boolean} 是否需要在前台主动恢复待发数据
+ */
+function setReportNetworkForeground(foreground, manageAppLifecycle = true) {
+  if (!manageAppLifecycle) {
+    appForeground = true;
+    return false
+  }
+  const wasForeground = appForeground;
+  appForeground = foreground;
+  let clearedOffline = false;
+  if (
+    foreground &&
+    networkState &&
+    isOffline(networkState.networkType, networkState.isConnected)
+  ) {
+    networkState = null;
+    clearedOffline = true;
+  }
+  return foreground && (!wasForeground || clearedOffline)
 }
 
 /**
@@ -1331,6 +1415,7 @@ function installWatcher() {
   }
   watcherInstalled = true;
   uni.onNetworkStatusChange(function onNetworkStatusChangePrivate(res) {
+    updateReportNetworkState(res);
     if (isOffline(res && res.networkType, res && res.isConnected)) return
     flushPending();
   });
@@ -1373,13 +1458,31 @@ function flushPending() {
 /**
  * 先 getNetworkType，有网再冲刷；无网则继续等待监听。
  */
-function tryFlushWhenOnline() {
+function tryFlushWhenOnline(forceProbe) {
+  if (!readPending().length) return
+  if (!forceProbe && networkState) {
+    if (isOffline(networkState.networkType, networkState.isConnected)) return
+    flushPending();
+    return
+  }
+  // 后台没有可复用状态时不主动查询原生网络；直接交给既有发送/失败回写处理。
+  if (!appForeground) {
+    if (
+      networkState &&
+      isOffline(networkState.networkType, networkState.isConnected)
+    ) {
+      return
+    }
+    flushPending();
+    return
+  }
   if (typeof uni === 'undefined' || typeof uni.getNetworkType !== 'function') {
     flushPending();
     return
   }
   uni.getNetworkType({
     success: function (res) {
+      updateReportNetworkState(res);
       if (isOffline(res && res.networkType, res && res.isConnected)) return
       flushPending();
     },
@@ -1408,7 +1511,7 @@ function initReportNetwork(sendFn, opts) {
  * 服务空间就绪后 / 需要主动冲刷时调用。
  */
 function resumeReportNetwork() {
-  tryFlushWhenOnline();
+  tryFlushWhenOnline(true);
 }
 
 /**
@@ -1419,12 +1522,25 @@ function resumeReportNetwork() {
  */
 function gateSend(optionsData, sendFn) {
   installWatcher();
+  if (networkState) {
+    if (isOffline(networkState.networkType, networkState.isConnected)) {
+      persistPending(optionsData);
+      return
+    }
+    sendFn(optionsData);
+    return
+  }
+  if (!appForeground) {
+    sendFn(optionsData);
+    return
+  }
   if (typeof uni === 'undefined' || typeof uni.getNetworkType !== 'function') {
     sendFn(optionsData);
     return
   }
   uni.getNetworkType({
     success: function (res) {
+      updateReportNetworkState(res);
       if (isOffline(res && res.networkType, res && res.isConnected)) {
         persistPending(optionsData);
         return
@@ -1476,7 +1592,7 @@ if(sys.platform){
     case 'ios':
       statData.p = 'i';
       break
-    case 'harmonyos': 
+    case 'harmonyos':
       statData.p = 'h';
       break
   }
@@ -1603,6 +1719,9 @@ class Report {
    * 进入应用触发
    */
   applicationShow(appShowOptions = {}) {
+    if (setReportNetworkForeground(true, get_platform_name() === 'n')) {
+      resumeReportNetwork();
+    }
     // 通过 __licationHide 判断保证是进入后台后在次进入应用，避免重复上报数据
     if (this.__licationHide) {
       const scene = get_scene(appShowOptions && appShowOptions.scene);
@@ -1640,6 +1759,7 @@ class Report {
    * @param {Object} type
    */
   applicationHide(self, type) {
+    setReportNetworkForeground(false, get_platform_name() === 'n');
     if (!self) {
       // 表示应用切换到后台 ，此时需要从页面栈获取页面实例
       self = get_page_vm();
@@ -1882,7 +2002,15 @@ class Report {
    * 获取wgt资源版本
    */
   getProperty(type) {
-    plus.runtime.getProperty(plus.runtime.appid, (wgtinfo) => {
+    const runtime =
+      typeof plus !== 'undefined' && plus && plus.runtime
+        ? plus.runtime
+        : undefined;
+    if (!runtime || typeof runtime.getProperty !== 'function') {
+      this.getNetworkInfo(type);
+      return
+    }
+    runtime.getProperty(runtime.appid, (wgtinfo) => {
       this.statData.v = wgtinfo.version || '';
       this.getNetworkInfo(type);
     });
@@ -1894,6 +2022,7 @@ class Report {
   getNetworkInfo(type) {
     uni.getNetworkType({
       success: (result) => {
+        updateReportNetworkState(result);
         this.statData.net = result.networkType;
         this.statData.lat = 0;
         this.statData.lng = 0;
@@ -2093,7 +2222,11 @@ class Stat extends Report {
 
     // 2.0 init 服务空间
     {
-      let space = get_space(uniCloud.config);
+      const uniCloudConfig =
+        typeof uniCloud !== 'undefined' && uniCloud
+          ? uniCloud.config
+          : undefined;
+      let space = get_space(uniCloudConfig);
       let spaceJustReady = false;
       if (!uni.__stat_uniCloud_space) {
         //   判断不为空对象
@@ -2103,7 +2236,7 @@ class Stat extends Report {
             spaceId: space.spaceId,
             clientSecret: space.clientSecret,
           };
-          
+
           if (space.endpoint) {
             spaceData.endpoint = space.endpoint;
           }
@@ -2231,7 +2364,7 @@ class Stat extends Report {
     // #endif
   }
 
-  error(em) {
+  error(em, self) {
     // 开发工具内不上报错误
     // if (this._platform === 'devtools') {
     //   if (process.env.NODE_ENV === 'development') {
@@ -2248,7 +2381,7 @@ class Stat extends Report {
 
     let route = '';
     try {
-      route = get_route();
+      route = get_route(self);
     } catch (e) {
       // 未获取到页面路径
       route = '';
@@ -2273,7 +2406,7 @@ class Stat extends Report {
   }
 }
 
-const stat = Stat.getInstance();
+let stat;
 
 // 用于判断是隐藏页面还是卸载页面
 let isHide = false;
@@ -2323,6 +2456,7 @@ const lifecycle = {
 
 // 加载统计代码
 function load_stat() {
+  stat = Stat.getInstance();
   // #ifdef VUE3
   uni.onCreateVueApp((app) => {
     app.mixin(lifecycle);

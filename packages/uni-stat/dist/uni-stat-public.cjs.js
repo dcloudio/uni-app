@@ -1,5 +1,7 @@
 'use strict';
 
+var uniApp = require('@dcloudio/uni-app');
+
 /**
  * 事件类型与会话创建类型常量。
  *
@@ -198,20 +200,28 @@ function defaultSleep(ms) {
  * 第二路依赖宿主构建对 `uni` 的注入（与业务页面同一套解析规则），
  * 类型兜底见 `packages/uni-stat/src/uni-global.d.ts`。
  */
+/** 当前构建是否启用了 uni-app x Vapor 统计适配。 */
+function isVaporStatRuntime() {
+    return process.env.UNI_STAT_VAPOR === 'true';
+}
 /**
  * 判断候选 `uni` 是否具备统计 SDK 可用的最小 API 集合（排除 H5 摇树空桩 `{}`）。
  *
- * 任一核心 API 存在即视为可用；与具体平台无关，微信/QQ/抖音/支付宝/百度等
- * 完整 runtime 均满足，仅「占位空对象」会被过滤。
+ * 指定所需 API 时，必须全部具备，避免只有 request 的全局对象遮蔽完整的注入 API。
+ * 未指定时保持原有的最小可用判定，供生命周期、请求等通用探测使用。
  */
-function isUsableUniRuntime(candidate) {
+function isUsableUniRuntime(candidate, requiredApis = []) {
     if (candidate == null || typeof candidate !== 'object')
         return false;
     const u = candidate;
+    if (requiredApis.length > 0) {
+        return requiredApis.every((api) => typeof u[api] === 'function');
+    }
     return (typeof u.getStorageSync === 'function' ||
         typeof u.onCreateVueApp === 'function' ||
         typeof u.request === 'function' ||
-        typeof u.onAppShow === 'function');
+        typeof u.onAppShow === 'function' ||
+        typeof u.onAppRoute === 'function');
 }
 /**
  * 读取宿主向当前模块注入的 `uni`（小程序等）；不可用时返回 `undefined`。
@@ -266,8 +276,8 @@ function getGlobalObject() {
  * 这里对所需 API 逐个写字面量 `uni.方法`，使其被注入后收敛为一个对象供下游适配器使用。
  * Push 使用动态键访问：仅在宿主已经提供 API 时透传，避免统计包触发 uni-push 依赖扫描。
  *
- * 仅在 `globalThis.uni` 与模块 `uni` 均不可用时作为兜底（典型：H5 发行摇树后 `window.uni`
- * 为 `{}` 空桩）。未经注入的环境下 `uni.方法` 读到空桩 / 未声明，拼不出方法时返回 undefined。
+ * 全局或模块对象缺少调用方所需 API 时，继续尝试注入来源。未经注入的环境下
+ * `uni.方法` 读到空桩 / 未声明，拼不出方法时返回 undefined。
  */
 function buildInjectedUniRuntime() {
     try {
@@ -294,6 +304,10 @@ function buildInjectedUniRuntime() {
         pick('offAppHide', uni.offAppHide);
         pick('onAppLaunch', uni.onAppLaunch);
         pick('offAppLaunch', uni.offAppLaunch);
+        pick('onAppRoute', uni.onAppRoute);
+        pick('offAppRoute', uni.offAppRoute);
+        pick('onBeforeAppRoute', uni.onBeforeAppRoute);
+        pick('offBeforeAppRoute', uni.offBeforeAppRoute);
         pick('getLaunchOptionsSync', uni.getLaunchOptionsSync);
         pick('addInterceptor', uni.addInterceptor);
         pick('removeInterceptor', uni.removeInterceptor);
@@ -311,15 +325,15 @@ function buildInjectedUniRuntime() {
 /**
  * 探测 `uni` 解析路径（不改变 `resolveUniRuntime` 行为，仅用于 debug 诊断）。
  */
-function probeUniRuntime() {
+function probeUniRuntime(requiredApis = []) {
     const globalThisAvailable = typeof globalThis !== 'undefined';
     const g = getGlobalObject();
     const globalUni = g.uni;
     const globalThisHasUni = globalUni != null && typeof globalUni === 'object';
-    const globalThisUniStub = globalThisHasUni && !isUsableUniRuntime(globalUni);
+    const globalThisUniStub = globalThisHasUni && !isUsableUniRuntime(globalUni, requiredApis);
     const moduleUni = getModuleUniCandidate();
     const moduleUniDefined = moduleUni != null;
-    if (isUsableUniRuntime(globalUni)) {
+    if (isUsableUniRuntime(globalUni, requiredApis)) {
         return {
             resolved: true,
             source: 'globalThis',
@@ -330,7 +344,7 @@ function probeUniRuntime() {
             uni: globalUni,
         };
     }
-    if (isUsableUniRuntime(moduleUni)) {
+    if (isUsableUniRuntime(moduleUni, requiredApis)) {
         return {
             resolved: true,
             source: 'module',
@@ -341,9 +355,9 @@ function probeUniRuntime() {
             uni: moduleUni,
         };
     }
-    // globalThis / 模块 uni 均不可用（典型 H5 发行空桩）时，用注入 facade 兜底。
+    // 全局 / 模块对象缺少所需 API 时，继续使用编译器注入的函数。
     const injectedUni = buildInjectedUniRuntime();
-    if (isUsableUniRuntime(injectedUni)) {
+    if (isUsableUniRuntime(injectedUni, requiredApis)) {
         return {
             resolved: true,
             source: 'injected',
@@ -367,8 +381,8 @@ function probeUniRuntime() {
 /**
  * 返回与业务侧一致的 `uni` 运行时根对象；均不可用时返回 `undefined`。
  */
-function resolveUniRuntime() {
-    const probe = probeUniRuntime();
+function resolveUniRuntime(requiredApis = []) {
+    const probe = probeUniRuntime(requiredApis);
     return probe.resolved ? probe.uni : undefined;
 }
 
@@ -392,6 +406,8 @@ function resolveUniRuntime() {
  */
 const TAG = '[uni统计 2.0]';
 let runtimeDebug;
+/** 服务端统计开关未确认或已关闭时，屏蔽 SDK 自身全部日志。 */
+let reportingEnabled = true;
 /**
  * 是否屏蔽 info / warn / error。
  * `undefined`：自动——`NODE_ENV === 'test'` 时默认屏蔽，避免 Jest 用例预期失败路径刷屏。
@@ -497,6 +513,8 @@ function setMuteNonDebug(value) {
  * 输出到 console：Android/iOS 真机整行单参；其余平台 `TAG` + 多参。
  */
 function emitConsole(method, args) {
+    if (!reportingEnabled)
+        return;
     if (method !== 'log' && isNonDebugMuted())
         return;
     const fn = console[method];
@@ -521,6 +539,8 @@ function emitConsole(method, args) {
  *      （历史插件兼容路径）。
  */
 function isDebug() {
+    if (!reportingEnabled)
+        return false;
     if (runtimeDebug !== undefined)
         return runtimeDebug;
     const v = process.env.UNI_STAT_DEBUG;
@@ -531,6 +551,9 @@ function isDebug() {
  */
 function setDebug(value) {
     runtimeDebug = value;
+}
+function setReportingEnabled(value) {
+    reportingEnabled = value;
 }
 const logger = {
     debug(...args) {
@@ -554,6 +577,7 @@ const logger = {
     setDebug,
     isDebug,
     setMuteNonDebug,
+    setReportingEnabled,
 };
 
 /**
@@ -605,11 +629,12 @@ function fullKey(key) {
  * 取真实 uni 对象。剥离到函数里，便于测试用 mockUni 替换后立即生效。
  */
 function getUni$a() {
-    const raw = resolveUniRuntime();
-    const u = raw != null && typeof raw === 'object'
-        ? raw
-        : undefined;
-    if (!u || typeof u.getStorageSync !== 'function') {
+    const u = resolveUniRuntime([
+        'getStorageSync',
+        'setStorageSync',
+        'removeStorageSync',
+    ]);
+    if (!u) {
         throw new Error('[uni统计 2.0] uni storage API is not available');
     }
     return u;
@@ -847,6 +872,10 @@ function isLikelyFreshDevice(snap) {
  */
 function isTrustworthyNewUser(snap) {
     if (!snap.isNewUser)
+        return false;
+    // Vapor 接入前可能只留下 fvts/tvc。仅在 Vapor 下把这种残缺历史视为老用户，
+    // 避免改变现有公有版以 lvts 为唯一新用户信号的既有口径。
+    if (isVaporStatRuntime() && !isLikelyFreshDevice(snap))
         return false;
     return !snap.degraded || isLikelyFreshDevice(snap);
 }
@@ -1173,7 +1202,7 @@ function clearEntry() {
  *   - VUE2：`require('uni-pages?{"type":"style"}')` 在应用打包阶段解析 pages.json（公有版 dist
  *     拷贝进 Vue2 工程后无法依赖 define 注入，须与私有版同路径）。
  *
- * 运行时 `getPagesJsonNavigationTitle` 等价私有版 `get_page_name`。
+ * 运行时 `getPagesJsonNavigationTitle` 为公有上报提供 pages.json 配置标题。
  */
 /** VUE3 懒加载缓存；`undefined` 表示尚未解析。 */
 let titleMapCache;
@@ -1186,18 +1215,43 @@ function buildVue2TitleMapFromUniPages() {
     try {
         // eslint-disable-next-line no-restricted-globals
         const pagesTitle = require('uni-pages?{"type":"style"}').default;
-        const pagesData = pagesTitle === null || pagesTitle === void 0 ? void 0 : pagesTitle.pages;
-        if (!pagesData || typeof pagesData !== 'object')
+        if (!pagesTitle || typeof pagesTitle !== 'object')
             return titleMap;
-        for (const path in pagesData) {
-            const style = pagesData[path];
+        const globalStyle = pagesTitle.globalStyle || {};
+        const globalNavigationBar = globalStyle.navigationBar;
+        const globalTitle = globalStyle.navigationBarTitleText ||
+            globalStyle.defaultTitle ||
+            (globalNavigationBar === null || globalNavigationBar === void 0 ? void 0 : globalNavigationBar.titleText) ||
+            '';
+        const addPage = (path, pageStyle, root = '') => {
+            if (typeof path !== 'string' || !path)
+                return;
+            const style = pageStyle || {};
             const navigationBar = style.navigationBar;
             const titleText = style.navigationBarTitleText ||
                 style.defaultTitle ||
                 (navigationBar === null || navigationBar === void 0 ? void 0 : navigationBar.titleText) ||
-                '';
-            if (titleText) {
-                titleMap[path] = titleText;
+                globalTitle;
+            if (typeof titleText === 'string' && titleText) {
+                const route = root
+                    ? `${root.replace(/^\/|\/$/g, '')}/${path.replace(/^\//, '')}`
+                    : path.replace(/^\//, '');
+                titleMap[route] = titleText;
+            }
+        };
+        const pagesData = pagesTitle.pages;
+        if (Array.isArray(pagesData)) {
+            for (const page of pagesData)
+                addPage(page.path, page.style);
+        }
+        else if (pagesData && typeof pagesData === 'object') {
+            // 兼容以 path 为键的 style 映射。
+            for (const path in pagesData)
+                addPage(path, pagesData[path]);
+        }
+        for (const subPackage of pagesTitle.subPackages || []) {
+            for (const page of subPackage.pages || []) {
+                addPage(page.path, page.style, subPackage.root);
             }
         }
     }
@@ -1252,6 +1306,7 @@ function getTitleMap() {
  * @returns 未配置或查找不到时返回空串（与私有版 `get_page_name` 一致）。
  */
 function getPagesJsonNavigationTitle(routePath) {
+    var _a;
     if (!routePath || typeof routePath !== 'string')
         return '';
     const pathOnly = routePath.split('?')[0].trim();
@@ -1260,7 +1315,7 @@ function getPagesJsonNavigationTitle(routePath) {
     const map = getTitleMap();
     let result = '';
     // #ifndef VUE3
-    const direct = map[pathOnly];
+    const direct = (_a = map[pathOnly]) !== null && _a !== void 0 ? _a : map[pathOnly.replace(/^\//, '')];
     result = typeof direct === 'string' && direct.length > 0 ? direct : '';
     // #endif
     // #ifdef VUE3
@@ -1573,7 +1628,7 @@ function preferGetDeviceInfoDeviceIdFirst() {
  * 公有版默认不暴露在 `SystemInfoStatic` 中，仅在本 adapter 内部使用。
  */
 function readSysDeviceId() {
-    const root = resolveUniRuntime();
+    const root = resolveUniRuntime(['getSystemInfoSync']);
     const u = root != null && typeof root === 'object'
         ? root
         : undefined;
@@ -1587,7 +1642,7 @@ function readSysDeviceId() {
  * API 不存在或抛错时返回空串，由 `getUuid` 继续走 `getSystemInfoSync` / storage 兜底。
  */
 function readGetDeviceInfoDeviceId() {
-    const root = resolveUniRuntime();
+    const root = resolveUniRuntime(['getDeviceInfo']);
     const u = root != null && typeof root === 'object'
         ? root
         : undefined;
@@ -2251,6 +2306,696 @@ function getPushClientId(opts = {}) {
 }
 
 /**
+ * 系统信息适配。
+ *
+ * 私有版的痛点（参考缺陷清单 #14、#18）：
+ *   - `utils/util.js` 顶层 `export const sys = uni.getSystemInfoSync()`：模块加载即执行
+ *     `uni.getSystemInfoSync`，SSR / 单测 / nvue 早期阶段会直接抛错。
+ *   - `lang / ww / wh` 等"可变"字段被一同缓存，用户切换系统语言或旋转屏幕后字段失真。
+ *
+ * 公有版职责：
+ *   1. `getSystemInfo()` 懒加载 + 缓存（不可变字段：brand/md/sv/v/ut/on …）。
+ *   2. `getLocaleAndScreen()` 实时取（lang + ww/wh + sw/sh + pr）—— 修复缺陷 #18。
+ *   3. SSR/单测：任一 API 不存在或抛错时，返回安全空对象，绝不抛。
+ *   4. `__resetCache()`：仅供测试，重置缓存。
+ *
+ * 小程序新基础库对 `getSystemInfoSync` 做了能力拆分，部分字段为空或恒为 0。
+ * 因此优先通过 `uni.getDeviceInfo / getAppBaseInfo / getWindowInfo` 取对应信息，
+ * 再以 `uni.getSystemInfoSync` 合并兜底（与 uni-app 运行时、uni-api 侧实践一致）。
+ *
+ * **小程序注意**：`uni` 常由构建注入在模块作用域，仅读 `globalThis.uni` 会取不到
+ * 任何 API；必须通过 `resolveUniRuntime()` 与 `package.ts` 等 adapter 对齐。
+ * 微信系再叠一层 `wx.getDeviceInfo / getAppBaseInfo / getWindowInfo`（与 `uni-api`
+ * `upx2px` 一致），避免 `uni` 代理未就绪时宽高全 0。
+ */
+let cachedStatic = null;
+/**
+ * 解析 `uni` 根对象：优先 `globalThis.uni`，再回退宿主注入的模块级 `uni`。
+ *
+ * @see `infra/uniRuntime.ts` 说明（小程序上仅读 globalThis 会静默失败）。
+ */
+function getUni$7(api) {
+    const u = resolveUniRuntime([api]);
+    return u != null && typeof u === 'object' ? u : undefined;
+}
+/**
+ * 微信系宿主上再取一层原生拆分 API，与 `uni` 合并结果再叠加以补全字段。
+ *
+ * @returns 已按 sync→device→app→window 合并过的一条快照；非微信系返回 `null`。
+ */
+function mergeWxHostSnapshots() {
+    const raw = getRawPlatform();
+    if (raw !== 'mp-weixin' && raw !== 'mp-qq')
+        return null;
+    const wxHost = getGlobalObject().wx;
+    if (!wxHost)
+        return null;
+    const sync = typeof wxHost.getSystemInfoSync === 'function'
+        ? tryRun(() => wxHost.getSystemInfoSync(), null)
+        : null;
+    const device = typeof wxHost.getDeviceInfo === 'function'
+        ? tryRun(() => wxHost.getDeviceInfo(), null)
+        : null;
+    const appBase = typeof wxHost.getAppBaseInfo === 'function'
+        ? tryRun(() => wxHost.getAppBaseInfo(), null)
+        : null;
+    const windowInfo = typeof wxHost.getWindowInfo === 'function'
+        ? tryRun(() => wxHost.getWindowInfo(), null)
+        : null;
+    return mergeSystemSnapshots(sync, device, appBase, windowInfo);
+}
+/**
+ * 从左到右浅合并多个快照：后者非 `undefined` / `null` 的键覆盖前者。
+ *
+ * 合并顺序为「sync → device → appBase → window」，使拆分 API 覆盖宿主裁剪后的
+ * `getSystemInfoSync` 残缺字段。
+ */
+function mergeSystemSnapshots(...parts) {
+    const out = {};
+    for (const p of parts) {
+        if (!p)
+            continue;
+        for (const k of Object.keys(p)) {
+            const v = p[k];
+            if (v !== undefined && v !== null)
+                out[k] = v;
+        }
+    }
+    return out;
+}
+/**
+ * 聚合当前运行时的系统信息：先 `getSystemInfoSync` 打底，再叠拆分 API。
+ *
+ * 各 API 均经 `tryRun` 包裹，任一失败不影响其余来源。
+ */
+function mergedSystemInfo() {
+    const sync = tryRun(() => { var _a, _b; return (_b = (_a = getUni$7('getSystemInfoSync')) === null || _a === void 0 ? void 0 : _a.getSystemInfoSync) === null || _b === void 0 ? void 0 : _b.call(_a); }, null);
+    const device = tryRun(() => { var _a, _b; return (_b = (_a = getUni$7('getDeviceInfo')) === null || _a === void 0 ? void 0 : _a.getDeviceInfo) === null || _b === void 0 ? void 0 : _b.call(_a); }, null);
+    const appBase = tryRun(() => { var _a, _b; return (_b = (_a = getUni$7('getAppBaseInfo')) === null || _a === void 0 ? void 0 : _a.getAppBaseInfo) === null || _b === void 0 ? void 0 : _b.call(_a); }, null);
+    const windowInfo = tryRun(() => { var _a, _b; return (_b = (_a = getUni$7('getWindowInfo')) === null || _a === void 0 ? void 0 : _a.getWindowInfo) === null || _b === void 0 ? void 0 : _b.call(_a); }, null);
+    const fromUni = mergeSystemSnapshots(sync, device, appBase, windowInfo);
+    const fromWx = mergeWxHostSnapshots();
+    const merged = fromWx ? mergeSystemSnapshots(fromUni, fromWx) : fromUni;
+    return merged;
+}
+/**
+ * 读取 H5 运行时 `__uniConfig.appVersion`（manifest.versionName）。
+ *
+ * H5 发行摇树时模块加载期 `window.uni` 可能仍是 `{}` 空桩，`resolveUniRuntime`
+ * 无法调用 `getAppBaseInfo`；此时 `__uniConfig` 仍已由构建注入，可作为应用版本兜底。
+ */
+function resolveUniConfigAppVersion() {
+    return tryRun(() => {
+        const cfg = getGlobalObject().__uniConfig;
+        return typeof (cfg === null || cfg === void 0 ? void 0 : cfg.appVersion) === 'string' ? cfg.appVersion : '';
+    }, '');
+}
+/**
+ * 读取构建期注入的 `UNI_APP_VERSION_NAME`（manifest.versionName）。
+ *
+ * 须**直接**访问 `process.env.UNI_APP_VERSION_NAME`，以便 Vite define 静态替换；
+ * 经中间变量读取会导致发行包内始终为空（与 `install.ts#parseInjectedUniStatistics` 同理）。
+ */
+function resolveBuildTimeAppVersion() {
+    const raw = process.env.UNI_APP_VERSION_NAME;
+    return typeof raw === 'string' ? raw : '';
+}
+/**
+ * 解析上行用的应用版本 `appVersion`（对应 statData 字段 `v` 的主要回退来源）。
+ *
+ * 优先级：App 原生 `plus.runtime.version` → uni 拆分 API → H5 `__uniConfig` → 构建期 env。
+ */
+function resolveAppVersionForStat(plus, sys) {
+    var _a;
+    const fromPlus = (_a = plus === null || plus === void 0 ? void 0 : plus.runtime) === null || _a === void 0 ? void 0 : _a.version;
+    if (typeof fromPlus === 'string' && fromPlus)
+        return fromPlus;
+    const fromSys = sys.appVersion;
+    if (typeof fromSys === 'string' && fromSys)
+        return fromSys;
+    const fromUniConfig = resolveUniConfigAppVersion();
+    if (fromUniConfig)
+        return fromUniConfig;
+    return resolveBuildTimeAppVersion();
+}
+/**
+ * 组装上行 `on`：优先厂商定制系统名（ROM），否则退回操作系统名 `osName`。
+ *
+ * App 端 `uni.getDeviceInfo` 会带出 `romName`/`romVersion`（见 uni-app-plus 原生 systemInfo）；
+ * 微信等小程序沙箱通常无 ROM 字段，此时与仅 `osName` 一致。
+ *
+ * @param sys `mergedSystemInfo()` 合并结果
+ * @returns 去首尾空白后的展示串；均无则空串
+ */
+function buildOnForStat(sys) {
+    const rom = typeof sys.romName === 'string' ? sys.romName.trim() : '';
+    if (rom) {
+        const romVer = typeof sys.romVersion === 'string' ? sys.romVersion.trim() : '';
+        return romVer ? `${rom} ${romVer}`.trim() : rom;
+    }
+    return typeof sys.osName === 'string' ? sys.osName.trim() : '';
+}
+/**
+ * 取静态系统信息（懒加载 + 缓存）。
+ *
+ * 字段映射策略：
+ *   - `brand / md`：优先 `deviceBrand`/`deviceModel`（拆分 API），再退化 `brand`/`model`。
+ *   - `sv / v / sdkVersion`：优先 `osVersion`、`hostVersion`、`hostSDKVersion`，兼容旧字段。
+ *   - `osP`：由 `platform` / `osName` / `system` 经 `normalizeStatOsP` 得到，供上行 `p`。
+ *   - `mpvHostVersion`：`hostVersion ?? version`，与私有版 `sys.version` 同源。
+ *   - `on`：`buildOnForStat`（优先 `romName`/`romVersion`，否则 `osName`），供上行 `on`。
+ *   - `appVersion`：见 `resolveAppVersionForStat`（H5 发行空桩时回退 `__uniConfig` / 构建 env）。
+ *   - 缺失统一空字符串或 0，避免上行 JSON 丢字段语义。
+ */
+function getSystemInfo() {
+    var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t;
+    if (cachedStatic)
+        return cachedStatic;
+    const sys = mergedSystemInfo();
+    const plus = getGlobalObject().plus;
+    const appVersion = resolveAppVersionForStat(plus, sys);
+    cachedStatic = {
+        brand: (_b = (_a = sys.deviceBrand) !== null && _a !== void 0 ? _a : sys.brand) !== null && _b !== void 0 ? _b : '',
+        md: (_d = (_c = sys.deviceModel) !== null && _c !== void 0 ? _c : sys.model) !== null && _d !== void 0 ? _d : '',
+        sv: (_f = (_e = sys.osVersion) !== null && _e !== void 0 ? _e : sys.system) !== null && _f !== void 0 ? _f : '',
+        v: (_h = (_g = sys.hostVersion) !== null && _g !== void 0 ? _g : sys.version) !== null && _h !== void 0 ? _h : '',
+        ut: ((_j = sys.deviceType) !== null && _j !== void 0 ? _j : 'unknown'),
+        appVersion,
+        appWgtVersion: (_p = (_o = (_l = (_k = plus === null || plus === void 0 ? void 0 : plus.runtime) === null || _k === void 0 ? void 0 : _k.appWgtVersion) !== null && _l !== void 0 ? _l : (_m = plus === null || plus === void 0 ? void 0 : plus.runtime) === null || _m === void 0 ? void 0 : _m.appWgtRevision) !== null && _o !== void 0 ? _o : sys.appWgtVersion) !== null && _p !== void 0 ? _p : '',
+        mpvHostVersion: ((_r = (_q = sys.hostVersion) !== null && _q !== void 0 ? _q : sys.version) !== null && _r !== void 0 ? _r : '').trim(),
+        on: buildOnForStat(sys),
+        sdkVersion: (_t = (_s = sys.hostSDKVersion) !== null && _s !== void 0 ? _s : sys.SDKVersion) !== null && _t !== void 0 ? _t : '',
+        statusBarHeight: typeof sys.statusBarHeight === 'number' ? sys.statusBarHeight : 0,
+        osP: normalizeStatOsP({
+            platform: sys.platform,
+            osName: sys.osName,
+            system: sys.system,
+        }),
+    };
+    return cachedStatic;
+}
+/**
+ * 取实时字段（lang / 窗口尺寸 / 屏幕尺寸 / dpr）。
+ *
+ * 每次调用重新走拆分 API + sync 合并，不复用缓存，避免旋转屏、改语言后失真。
+ */
+function getLocaleAndScreen() {
+    var _a, _b;
+    const sys = mergedSystemInfo();
+    const prRaw = typeof sys.pixelRatio === 'number'
+        ? sys.pixelRatio
+        : typeof sys.devicePixelRatio === 'number'
+            ? sys.devicePixelRatio
+            : 1;
+    return {
+        lang: ((_b = (_a = sys.hostLanguage) !== null && _a !== void 0 ? _a : sys.language) !== null && _b !== void 0 ? _b : '').replace(/_/g, '-'),
+        ww: typeof sys.windowWidth === 'number' ? sys.windowWidth : 0,
+        wh: typeof sys.windowHeight === 'number' ? sys.windowHeight : 0,
+        sw: typeof sys.screenWidth === 'number' ? sys.screenWidth : 0,
+        sh: typeof sys.screenHeight === 'number' ? sys.screenHeight : 0,
+        pr: prRaw > 0 ? prRaw : 1,
+    };
+}
+
+/**
+ * 网络类型适配。
+ *
+ * 公有版要求（`03-公有版架构设计.md` §5.9）：
+ *   - 返回 `Promise<NetResult>`，失败一律给默认值，**绝不**中断上报链路（修复缺陷 #10）。
+ *   - 提供 `onChange` 订阅，便于会话上下文里"网络切换 → 触发一次 sessionDirty"。
+ *
+ * 字段映射：上行字段 `net`，与私有版字段保持一致；可选值：
+ *   `wifi | 2g | 3g | 4g | 5g | ethernet | unknown | none`。
+ */
+const DEFAULT_RESULT = { net: 'unknown', raw: '' };
+/** 已知映射；命中外的统一归 unknown。 */
+const NET_MAP = {
+    wifi: 'wifi',
+    '2g': '2g',
+    '3g': '3g',
+    '4g': '4g',
+    '5g': '5g',
+    ethernet: 'ethernet',
+    none: 'none',
+    unknown: 'unknown',
+};
+function getUni$6() {
+    const u = resolveUniRuntime();
+    return u != null && typeof u === 'object' ? u : undefined;
+}
+/**
+ * 把 uni 原始 networkType 字符串归一化为 `NetType`。
+ *
+ * 抽出独立函数，便于上层直接复用（例如 `onChange` 回调里也要做归一）。
+ */
+function normalizeNet(raw) {
+    var _a;
+    if (typeof raw !== 'string' || raw.length === 0)
+        return 'unknown';
+    return (_a = NET_MAP[raw.toLowerCase()]) !== null && _a !== void 0 ? _a : 'unknown';
+}
+/**
+ * 异步取当前网络类型。
+ *
+ * 一律 resolve（永不 reject）：
+ *   - uni 缺失 / 调用抛错 / fail 回调 / 超时 → resolve(`{ net: 'unknown', raw: '' }`）。
+ *   - 默认 1500ms 超时；防止 H5 端 navigator.connection 卡住采集链路。
+ */
+function getNet(timeoutMs = 1500) {
+    return new Promise((resolve) => {
+        const u = getUni$6();
+        if (!u || typeof u.getNetworkType !== 'function') {
+            resolve(DEFAULT_RESULT);
+            return;
+        }
+        let settled = false;
+        const finish = (r) => {
+            if (settled)
+                return;
+            settled = true;
+            resolve(r);
+        };
+        const timer = setTimeout(() => finish(DEFAULT_RESULT), timeoutMs);
+        tryRun(() => u.getNetworkType({
+            success: (res) => {
+                var _a;
+                clearTimeout(timer);
+                const raw = (_a = res === null || res === void 0 ? void 0 : res.networkType) !== null && _a !== void 0 ? _a : '';
+                finish({ net: normalizeNet(raw), raw });
+            },
+            fail: () => {
+                clearTimeout(timer);
+                finish(DEFAULT_RESULT);
+            },
+        }), undefined);
+    });
+}
+/**
+ * 订阅网络变化。返回 unsubscribe 函数，方便测试与运行时解绑。
+ *
+ * 注意：私有版直接调 `uni.onNetworkStatusChange` 但没有解绑，导致 nvue 多次 install 时
+ * 会注册多个回调（缺陷 #16）。公有版返回 unsubscribe 强制调用方持有；
+ * `runtime/install.ts` 会保证 install 多次时复用单实例。
+ */
+function onChange(cb) {
+    const u = getUni$6();
+    if (!u || typeof u.onNetworkStatusChange !== 'function') {
+        return () => {
+            /* noop */
+        };
+    }
+    const wrapped = (res) => {
+        var _a;
+        const raw = (_a = res === null || res === void 0 ? void 0 : res.networkType) !== null && _a !== void 0 ? _a : '';
+        const net = (res === null || res === void 0 ? void 0 : res.isConnected) === false ? 'none' : normalizeNet(raw);
+        tryRun(() => cb({ net, raw }), undefined);
+    };
+    // 注册本身也兜底：个别端 onNetworkStatusChange 同步抛错不应冒泡到调用方（与解绑对称）。
+    tryRun(() => u.onNetworkStatusChange(wrapped), undefined);
+    return () => {
+        if (typeof u.offNetworkStatusChange === 'function') {
+            tryRun(() => u.offNetworkStatusChange(wrapped), undefined);
+        }
+    };
+}
+
+/**
+ * 包信息适配（公有版新增字段 `tdaid / pkn / an`）。
+ *
+ * 详细矩阵参考 `04-字段字典与平台获取矩阵.md` §3。本模块职责：
+ *   - 启动时调用一次 `getPackageInfo()`，结果常驻内存；不入 storage。
+ *   - 每端分支独立函数，便于单测精准 mock。
+ *   - 任意端、任意 API 抛错 → 一律降级为 `''`，**绝不**抛出。
+ *
+ * 字段语义提示：
+ *   - `mpn`：兼容字段；各端「原生包名或小程序 appid」的统一口径（与文档 `mpn` 对齐）。
+ *   - `tdaid`：第三方平台 appid（如微信小程序 appid）。
+ *   - `pkn`：原生包名 / bundleId（App）；小程序无独立包名时为空串，**不与** tdaid 混填。
+ *   - `an`：应用展示名（App = plus.runtime.appname；小程序/H5 = `process.env.UNI_APP_NAME` 等）。
+ */
+let cached$1 = null;
+function getUni$5(api) {
+    const u = resolveUniRuntime([api]);
+    return u != null && typeof u === 'object' ? u : undefined;
+}
+function getPlus() {
+    return getGlobalObject().plus;
+}
+function getAppBaseInfo() {
+    return tryRun(() => { var _a, _b, _c; return (_c = (_b = (_a = getUni$5('getAppBaseInfo')) === null || _a === void 0 ? void 0 : _a.getAppBaseInfo) === null || _b === void 0 ? void 0 : _b.call(_a)) !== null && _c !== void 0 ? _c : {}; }, {});
+}
+/**
+ * 取小程序系列的 tdaid。各端 API 不同：
+ *   - 微信/QQ：`uni.getAccountInfoSync().miniProgram.appId`（基础库 ≥ 1.10.0）。
+ *   - 支付宝：`my.getAppIdSync()`（部分版本可用）。
+ *   - 头条/飞书：`tt.getEnvInfoSync().microapp.appId`。
+ *   - 百度：`swan.getEnvInfoSync().common.appKey` 兜底。
+ *   - 其他端：暂时返回 ''；后续真机探测后再补。
+ *
+ * 任何分支抛错都返回 ''。
+ */
+function getMpTdaid(platform) {
+    const u = getUni$5('getAccountInfoSync');
+    switch (platform) {
+        case 'wx':
+        case 'qq': {
+            if (typeof (u === null || u === void 0 ? void 0 : u.getAccountInfoSync) === 'function') {
+                const id = tryRun(() => { var _a, _b; return (_b = (_a = u.getAccountInfoSync().miniProgram) === null || _a === void 0 ? void 0 : _a.appId) !== null && _b !== void 0 ? _b : ''; }, '');
+                if (id)
+                    return id;
+            }
+            const wxHost = getGlobalObject().wx;
+            if (typeof (wxHost === null || wxHost === void 0 ? void 0 : wxHost.getAccountInfoSync) === 'function') {
+                const id2 = tryRun(() => { var _a, _b; return (_b = (_a = wxHost.getAccountInfoSync().miniProgram) === null || _a === void 0 ? void 0 : _a.appId) !== null && _b !== void 0 ? _b : ''; }, '');
+                if (id2)
+                    return id2;
+            }
+            const envId = process.env.UNI_APP_ID;
+            return typeof envId === 'string' ? envId : '';
+        }
+        case 'ali':
+        case 'dt': {
+            const my = getGlobalObject().my;
+            if (!my)
+                return '';
+            const v1 = tryRun(() => { var _a, _b; return (_b = (_a = my.getAppIdSync) === null || _a === void 0 ? void 0 : _a.call(my)) !== null && _b !== void 0 ? _b : ''; }, '');
+            if (v1)
+                return v1;
+            return tryRun(() => { var _a, _b, _c; return (_c = (_b = (_a = my.getAccountInfoSync) === null || _a === void 0 ? void 0 : _a.call(my).miniProgram) === null || _b === void 0 ? void 0 : _b.appId) !== null && _c !== void 0 ? _c : ''; }, '');
+        }
+        case 'tt':
+        case 'lark': {
+            const tt = getGlobalObject().tt;
+            return tryRun(() => { var _a, _b, _c; return (_c = (_b = (_a = tt === null || tt === void 0 ? void 0 : tt.getEnvInfoSync) === null || _a === void 0 ? void 0 : _a.call(tt).microapp) === null || _b === void 0 ? void 0 : _b.appId) !== null && _c !== void 0 ? _c : ''; }, '');
+        }
+        case 'bd': {
+            const swan = getGlobalObject().swan;
+            return tryRun(() => { var _a, _b, _c; return (_c = (_b = (_a = swan === null || swan === void 0 ? void 0 : swan.getEnvInfoSync) === null || _a === void 0 ? void 0 : _a.call(swan).common) === null || _b === void 0 ? void 0 : _b.appKey) !== null && _c !== void 0 ? _c : ''; }, '');
+        }
+        default:
+            return '';
+    }
+}
+/**
+ * App 端 packageName / bundleId。
+ *
+ * Android 走 `plus.android.runtimeMainActivity().getPackageName()`；
+ * iOS 走 `plus.ios.bundleId`，缺失时退化 `plus.runtime.appid`；
+ * HarmonyOS 暂时取 `plus.runtime.appid` 兜底（待 OS API 稳定后扩展）。
+ */
+function getAppPkn() {
+    var _a, _b, _c;
+    const plus = getPlus();
+    if (!plus)
+        return '';
+    const osName = (_c = (_b = (_a = plus.os) === null || _a === void 0 ? void 0 : _a.name) === null || _b === void 0 ? void 0 : _b.toLowerCase()) !== null && _c !== void 0 ? _c : '';
+    if (osName.includes('android')) {
+        return tryRun(() => { var _a, _b, _c, _d, _e; return (_e = (_d = (_c = (_b = (_a = plus.android) === null || _a === void 0 ? void 0 : _a.runtimeMainActivity) === null || _b === void 0 ? void 0 : _b.call(_a)) === null || _c === void 0 ? void 0 : _c.getPackageName) === null || _d === void 0 ? void 0 : _d.call(_c)) !== null && _e !== void 0 ? _e : ''; }, '');
+    }
+    if (osName === 'ios' || osName === 'iphone os') {
+        const v = tryRun(() => { var _a, _b; return (_b = (_a = plus.ios) === null || _a === void 0 ? void 0 : _a.bundleId) !== null && _b !== void 0 ? _b : ''; }, '');
+        return v || tryRun(() => { var _a, _b; return (_b = (_a = plus.runtime) === null || _a === void 0 ? void 0 : _a.appid) !== null && _b !== void 0 ? _b : ''; }, '');
+    }
+    return tryRun(() => { var _a, _b; return (_b = (_a = plus.runtime) === null || _a === void 0 ? void 0 : _a.appid) !== null && _b !== void 0 ? _b : ''; }, '');
+}
+/**
+ * 取 plus.runtime.appname / plus.runtime.name。
+ *
+ * 旧版本 plus 上字段名不一致，两个都试一次。
+ */
+function getAppName() {
+    const plus = getPlus();
+    if (!plus)
+        return '';
+    return (tryRun(() => { var _a, _b; return (_b = (_a = plus.runtime) === null || _a === void 0 ? void 0 : _a.appname) !== null && _b !== void 0 ? _b : ''; }, '') ||
+        tryRun(() => { var _a, _b; return (_b = (_a = plus.runtime) === null || _a === void 0 ? void 0 : _a.name) !== null && _b !== void 0 ? _b : ''; }, ''));
+}
+/**
+ * 取编译期注入的 UNI_APP_NAME。
+ *
+ * `plugin/index.ts` 后续会读取 `manifest.json#name` 注入此字段；当前若未注入返回 ''。
+ */
+function getEnvAppName() {
+    var _a;
+    return (_a = process.env.UNI_APP_NAME) !== null && _a !== void 0 ? _a : '';
+}
+/**
+ * 取 H5 端应用名：优先编译期注入，回退 `document.title`。
+ */
+function getH5AppName() {
+    const env = getEnvAppName();
+    if (env)
+        return env;
+    return tryRun(() => {
+        var _a, _b;
+        return (_b = (_a = getGlobalObject().document) === null || _a === void 0 ? void 0 : _a.title) !== null && _b !== void 0 ? _b : '';
+    }, '');
+}
+/**
+ * 启动时获取一次包信息；结果缓存于内存。
+ *
+ * 所有字段保证返回 `string`；缺失统一为 `''`，符合 `domain/statData.ts` 的字段处理约定。
+ */
+function getPackageInfo() {
+    if (cached$1)
+        return cached$1;
+    const platform = getPlatform();
+    let mpn = '';
+    let tdaid = '';
+    let pkn = '';
+    let an = '';
+    if (isApp()) {
+        const base = getAppBaseInfo();
+        if (isVaporStatRuntime()) {
+            // uni-app x Vapor 不提供 plus，只读取当前已公开的 getAppBaseInfo 字段。
+            tdaid = base.appId || '';
+            pkn =
+                base.packageName ||
+                    base.bundleId ||
+                    base.bundleName ||
+                    base.hostPackageName ||
+                    '';
+            an = base.appName || getEnvAppName();
+        }
+        else {
+            tdaid =
+                tryRun(() => { var _a, _b, _c; return (_c = (_b = (_a = getPlus()) === null || _a === void 0 ? void 0 : _a.runtime) === null || _b === void 0 ? void 0 : _b.appid) !== null && _c !== void 0 ? _c : ''; }, '') || base.appId || '';
+            pkn = getAppPkn() || base.hostPackageName || tdaid;
+            an = getAppName() || base.appName || getEnvAppName();
+        }
+        mpn = pkn || tdaid;
+    }
+    else if (isMp()) {
+        tdaid = getMpTdaid(platform);
+        pkn = '';
+        an = getEnvAppName();
+        mpn =
+            tdaid ||
+                (typeof process.env.UNI_APP_ID === 'string' ? process.env.UNI_APP_ID : '');
+    }
+    else if (isH5()) {
+        tdaid = '';
+        pkn = '';
+        an = getH5AppName();
+        mpn = '';
+    }
+    else {
+        // unknown / 快应用等：尝试 env 注入即可
+        tdaid = '';
+        pkn = '';
+        an = getEnvAppName();
+        mpn = '';
+    }
+    cached$1 = { mpn, tdaid, pkn, an };
+    return cached$1;
+}
+
+/**
+ * App 渠道包标识适配（对齐私有版 `utils/pageInfo.js#get_channel`）。
+ *
+ * VDOM App 读取 `plus.runtime.channel`；Vapor App 不提供 plus，改读
+ * `uni.getAppBaseInfo().channel`。
+ *
+ * 职责：
+ *   - App 端按 VDOM / Vapor 选择对应渠道 API。
+ *   - 若构建期平台变量缺失但运行时已存在 `plus.runtime`，也信任原生运行时作为 App 信号。
+ *   - 任意 API 缺失 / 抛错 → 降级 `''`，不阻断 install。
+ *   - 返回值统一为 `string`（原生偶发返回数字时转为字符串）。
+ */
+/**
+ * 将原生渠道值规范为上行用的字符串。
+ *
+ * @param value `plus.runtime.channel` 原值。
+ * @returns 非空字符串；无法识别时返回 `''`。
+ */
+function normalizeChannelValue(value) {
+    if (typeof value === 'string')
+        return value;
+    if (typeof value === 'number' && Number.isFinite(value))
+        return String(value);
+    return '';
+}
+/**
+ * 读取 App 渠道包标识。
+ *
+ * 与私有版 `get_channel()` 对齐：仅原生 App 有意义；小程序 / H5 恒为 `''`。
+ *
+ * @returns 渠道字符串；未配置或读取失败时为 `''`。
+ */
+function getAppChannel() {
+    if (isVaporStatRuntime()) {
+        if (!isApp())
+            return '';
+        const u = resolveUniRuntime();
+        return normalizeChannelValue(tryRun(() => { var _a; return (_a = u === null || u === void 0 ? void 0 : u.getAppBaseInfo) === null || _a === void 0 ? void 0 : _a.call(u).channel; }, undefined));
+    }
+    const plus = getGlobalObject().plus;
+    if (!isApp() && !(plus === null || plus === void 0 ? void 0 : plus.runtime))
+        return '';
+    const raw = tryRun(() => { var _a; return (_a = plus === null || plus === void 0 ? void 0 : plus.runtime) === null || _a === void 0 ? void 0 : _a.channel; }, undefined);
+    return normalizeChannelValue(raw);
+}
+
+/**
+ * H5 / Web 平台适配。
+ *
+ * 职责：采集仅 Web 端有意义的上行字段原料（如含协议的页面域名 `domain`）。
+ * 非 H5 或运行时无 `window.location` 时一律返回空串，不抛错。
+ */
+const EMPTY_WEB_INFO = { domain: '' };
+let cached = null;
+/**
+ * 从 `location` 解析上行 `domain`（`https://host` / `http://host` 形式）。
+ *
+ * 仅 `http:` / `https:` 协议有效；`file:` 等返回空串。
+ */
+function readWebDomainFromLocation(loc) {
+    const protocol = typeof loc.protocol === 'string' ? loc.protocol.toLowerCase() : '';
+    if (protocol !== 'http:' && protocol !== 'https:')
+        return '';
+    if (typeof loc.origin === 'string' && loc.origin.trim()) {
+        return loc.origin.trim();
+    }
+    const host = typeof loc.host === 'string' && loc.host.trim()
+        ? loc.host.trim()
+        : typeof loc.hostname === 'string'
+            ? loc.hostname.trim()
+            : '';
+    if (!host)
+        return '';
+    return `${protocol}//${host}`;
+}
+/**
+ * 读取 H5 页面 Web 信息。
+ *
+ * 非 H5、SSR 或无 `location` 时 `domain` 为空串。
+ * 结果在进程内缓存（SPA 内 origin 通常不变）。
+ */
+function getWebInfo() {
+    if (!isH5())
+        return EMPTY_WEB_INFO;
+    if (cached !== null)
+        return cached;
+    cached = tryRun(() => {
+        const win = getGlobalObject();
+        const loc = win.location;
+        if (!loc)
+            return EMPTY_WEB_INFO;
+        return { domain: readWebDomainFromLocation(loc) };
+    }, EMPTY_WEB_INFO);
+    return cached;
+}
+
+/**
+ * 公有版网络门闸（仅 `src/public` 使用，不与私有版 core 共用）。
+ *
+ * 能力：
+ *   1. `isNetworkOffline()`：基于 `uni.getNetworkType` 判断当前是否无网；
+ *   2. `onNetworkOnline(cb)`：基于 `uni.onNetworkStatusChange`，在恢复有网时回调。
+ *
+ * 判定：`net === 'none'` 为无网；`unknown` **不**当无网（避免误挂起）。
+ */
+let observedNetwork;
+let probingNetwork;
+let appForeground = true;
+/**
+ * 根据 NetResult 判断是否无网。
+ */
+function isOfflineNetResult(r) {
+    return r.net === 'none';
+}
+/**
+ * 先检查当前网络是否不可用。
+ */
+function isNetworkOffline() {
+    return __awaiter(this, void 0, void 0, function* () {
+        if (observedNetwork)
+            return isOfflineNetResult(observedNetwork);
+        // App 已进入后台且没有可复用快照时，不主动触发原生网络查询。按 unknown/有网
+        // 继续走通道自身的失败重试，避免后台 getNetworkType 引发宿主崩溃。
+        if (isApp() && !appForeground && !probingNetwork)
+            return false;
+        if (!probingNetwork) {
+            const current = getNet();
+            probingNetwork = current;
+            const clear = () => {
+                if (probingNetwork === current)
+                    probingNetwork = undefined;
+            };
+            void current.then(clear, clear);
+        }
+        const r = yield probingNetwork;
+        // App 端原生 getNetworkType 在后台频繁调用可能不稳定。首次主动探测后复用快照，
+        // 后续网络切换由 onNetworkStatusChange 覆盖；非 App 端保持按需探测的旧语义。
+        if (isApp() && !observedNetwork)
+            observedNetwork = r;
+        return isOfflineNetResult(r);
+    });
+}
+/**
+ * 同步 App 前后台状态。
+ *
+ * 前台恢复时仅让离线快照失效：下一次 flush 会在前台安全地重新探测并恢复积压；
+ * 在线/unknown 快照继续复用，正常前后台切换不会增加 getNetworkType 调用。
+ *
+ * @returns 是否需要在前台主动补一次 flush / retry 恢复。
+ */
+function setNetworkForeground(foreground) {
+    if (!isApp())
+        return false;
+    const wasForeground = appForeground;
+    appForeground = foreground;
+    let clearedOffline = false;
+    if (foreground && observedNetwork && isOfflineNetResult(observedNetwork)) {
+        observedNetwork = undefined;
+        clearedOffline = true;
+    }
+    return foreground && (!wasForeground || clearedOffline);
+}
+/**
+ * 监听网络恢复为可用。返回 unsubscribe。
+ *
+ * @param cb 变为有网时触发（wifi/4g/...）；无网变化不触发。
+ */
+function onNetworkOnline(cb) {
+    // 新一轮订阅不能沿用上次 install 遗留的状态；首次 flush 会主动探测一次。
+    observedNetwork = undefined;
+    appForeground = true;
+    const off = onChange((r) => {
+        // 变化事件已经携带完整网络状态，后续 flush 直接复用，避免回调内再次
+        // getNetworkType，尤其避免 App 进入后台后的原生网络查询风暴。
+        observedNetwork = r;
+        if (isOfflineNetResult(r))
+            return;
+        cb();
+    });
+    return () => {
+        off();
+        observedNetwork = undefined;
+    };
+}
+
+/**
  * 生命周期 → collector 调度桥。
  *
  * 把 vue mixin / `uni.onAppShow|onAppHide` / push clientId 这些"运行时事件源"
@@ -2275,6 +3020,11 @@ function getPushClientId(opts = {}) {
  * adapter 调用全部走 `tryRun` 兜底，单端缺失不影响调度。
  */
 const EMPTY_TITLE_SNAP = { ttn: '', ttpj: '', ttc: '' };
+function resolveEventTimeSec(value) {
+    return typeof value === 'number' && Number.isFinite(value)
+        ? Math.floor(value)
+        : nowSec();
+}
 /** 模块级状态。`bindLifecycle` 返回的 unbind 仅断订阅，不重置 state。 */
 const state$1 = {
     lastRoute: '',
@@ -2292,6 +3042,13 @@ const state$1 = {
     suppressNextPageLogAfterResume: false,
     backgroundResumeLt1At: 0,
 };
+/** 当前可见页上下文，供 lt=21 / lt=31 与页面生命周期复用同一份路由和标题状态。 */
+function getCurrentStatPageContext() {
+    const url = state$1.lastRouteFull || state$1.lastRoute;
+    if (!url)
+        return {};
+    return Object.assign({ url, iey: state$1.lastIey }, getCurrentTitle());
+}
 /** Vue2 H5 hide 过程中偶发 page onShow（间隔≈0s），低于此阈值不消费 pending。 */
 const BACKGROUND_RESUME_DEBOUNCE_SEC = 1;
 /** 同一次回前台多 hook 重复 lt=1 的去重窗口（秒）。 */
@@ -2482,11 +3239,12 @@ function scheduleDeferredTitleSnapshot() {
  *   3. 异步抓 push CID，成功后发 lt=101。
  *   4. 兜底 onLaunch options 可能携带 scene / path（小程序）；path 透传成 lt=1 的 url。
  */
-function handleLaunch(app, options = {}, opts = {}) {
+function handleLaunch(app, options = {}, opts = {}, eventTimeSec) {
+    setNetworkForeground(true);
     const c = safeCollector(app);
     if (!c)
         return;
-    const now = nowSec();
+    const now = resolveEventTimeSec(eventTimeSec);
     const scene = tryRun(() => getLaunchScene(options.scene), '');
     const result = tryRun(() => ensureSession('cold_launch', { now, scene }), null);
     if (!result)
@@ -2518,7 +3276,7 @@ function handleLaunch(app, options = {}, opts = {}) {
  * Vue2：Page onShow 常早于 App onShow，且 hide 过程中可能误触发一次 page onShow，
  * 若在那时清空 pending/wasBackgrounded，App onShow 将看不到后台标记（用户截图现象）。
  */
-function tryConsumeBackgroundResume(app, options = {}, _opts = {}, _from = 'unknown') {
+function tryConsumeBackgroundResume(app, options = {}, _opts = {}, _from = 'unknown', eventTimeSec, trustedAppShow = false) {
     if (!state$1.pendingBackgroundResume) {
         return false;
     }
@@ -2530,9 +3288,9 @@ function tryConsumeBackgroundResume(app, options = {}, _opts = {}, _from = 'unkn
     if (!c) {
         return false;
     }
-    const now = nowSec();
+    const now = resolveEventTimeSec(eventTimeSec);
     const elapsed = now - bgEnterAt;
-    if (elapsed < BACKGROUND_RESUME_DEBOUNCE_SEC) {
+    if (elapsed < BACKGROUND_RESUME_DEBOUNCE_SEC && !trustedAppShow) {
         state$1.suppressNextPageLogAfterResume = true;
         return true;
     }
@@ -2571,13 +3329,24 @@ function tryConsumeBackgroundResume(app, options = {}, _opts = {}, _from = 'unkn
  *   2. isNew=true 时发一条 lt=1，并 **flush(true)**。
  *   3. 无 pending 时仅处理 scene 变化等（少见）。
  */
-function handleAppShow(app, options = {}, opts = {}) {
-    if (tryConsumeBackgroundResume(app, options, opts, 'handleAppShow'))
+function handleAppShow(app, options = {}, opts = {}, eventTimeSec, trustedAppShow = false) {
+    if (setNetworkForeground(true)) {
+        const c = safeCollector(app);
+        if (c) {
+            void c
+                .recoverRetry()
+                .catch((e) => logger.warn('[uni统计 2.0] retry after foreground failed', e));
+            void c
+                .flush(true)
+                .catch((e) => logger.warn('[uni统计 2.0] flush after network recheck failed', e));
+        }
+    }
+    if (tryConsumeBackgroundResume(app, options, opts, 'handleAppShow', eventTimeSec, trustedAppShow))
         return;
     const c = safeCollector(app);
     if (!c)
         return;
-    const now = nowSec();
+    const now = resolveEventTimeSec(eventTimeSec);
     const scene = tryRun(() => getLaunchScene(options.scene), '');
     if (shouldSkipDuplicateBackgroundResumeLt1(now)) {
         tryRun(() => syncLastScene(scene), undefined);
@@ -2608,13 +3377,14 @@ function handleAppShow(app, options = {}, opts = {}) {
  *   3. 再发 lt=3：保留"应用进入后台"语义（urlref=urlref_ts 指向后台前最后可见页）。
  *   4. 进入后台后强制 flush（force=true），尽量在被 kill 前送出。
  */
-function handleAppHide(app, opts = {}) {
+function handleAppHide(app, opts = {}, eventTimeSec) {
+    setNetworkForeground(false);
     if (state$1.pendingBackgroundResume)
         return;
     const c = safeCollector(app);
     if (!c)
         return;
-    const now = nowSec();
+    const now = resolveEventTimeSec(eventTimeSec);
     state$1.wasBackgrounded = true;
     state$1.pendingBackgroundResume = true;
     state$1.backgroundEnteredAt = now;
@@ -2672,15 +3442,15 @@ function handleAppHide(app, opts = {}) {
  *
  * 首次应用内 onShow（无前序页面）不发 `lt=11`。`enablePageLog=false` 时跳过整段 `lt=11`。
  */
-function handlePageShow(app, vm, opts = {}) {
+function handlePageShow(app, vm, opts = {}, eventTimeSec) {
     const c = safeCollector(app);
     if (!c)
         return;
     if (state$1.pendingBackgroundResume &&
         shouldEarlyConsumeBackgroundResumeInMixin()) {
-        tryConsumeBackgroundResume(app, {}, opts, 'handlePageShow');
+        tryConsumeBackgroundResume(app, {}, opts, 'handlePageShow', eventTimeSec);
     }
-    const now = nowSec();
+    const now = resolveEventTimeSec(eventTimeSec);
     const route = tryRun(() => getCurrentRoute(vm), '');
     const url = tryRun(() => getCurrentRouteWithQuery(vm), '') || route;
     /**
@@ -2692,12 +3462,8 @@ function handlePageShow(app, vm, opts = {}) {
     const result = tryRun(() => ensureSession('page_show', { now }), null);
     if (!result)
         return;
-    // 每页重置「自定义上报标题」维（ttc）；注入 pages.json 导航标题 → `ttpj`。
-    //
-    // **禁止**在此处调用 `clearPageTitle()`：uni-app 页面 `onLoad` 早于统计 mixin 的 `onShow`，
-    // 业务常在 `onLoad` 里 `uni.setNavigationBarTitle`，拦截器已写入 `ttn`；若此处再清 page，
-    // 会把刚设好的 ttn 抹掉。**跨页**时由 `handlePageHide` 在快照后 `clearPageTitle` 即可。
-    tryRun(() => setReportTitle(''), undefined);
+    // 注入 pages.json 导航标题 → `ttpj`。ttn / ttc 已在上一页 hide 快照后清空；
+    // 不能在 show 再清，否则会抹掉新页面 onLoad 中已设置的标题。
     tryRun(() => setConfigTitle(getPagesJsonNavigationTitle(route)), undefined);
     if (result.isNew) {
         // 新会话：清 entry → 先登记当前页为会话入口（与 lt=1「落地即入口」一致）→ 再发 lt=1。
@@ -2770,7 +3536,7 @@ function handlePageShow(app, vm, opts = {}) {
  *
  * 公有版调整（与 `docs/uni统计上报参数.md` 对齐）：
  *   - `lt=11` 不在 onHide 上报；页面离开闭环由「下一次 `handlePageShow` 或 `handleAppHide`」触发。
- *   - onHide 仅做收尾：标记 isHide、清掉自定义 title，避免下次新页空标题。
+ *   - onHide 仅做收尾：标记 isHide、快照并清掉页面级 title，避免串入下一页。
  *   - lastRoute / lastRouteEnterTime / lastIey 保持不变，由 `handlePageShow` 统一切换。
  */
 function handlePageHide(app, _vm) {
@@ -2778,10 +3544,11 @@ function handlePageHide(app, _vm) {
     if (!c)
         return;
     state$1.isHide = true;
-    // 离开前快照：此时仍保留「本页」ttpj/ttn/ttc；清空 page 维后仅丢 ttn，故必须先快照
+    // 离开前快照：此时仍保留「本页」ttpj/ttn/ttc，必须先快照再清空页面级标题。
     titleSnapGeneration++;
     state$1.lastPageTitleSnap = Object.assign({}, getCurrentTitle());
     tryRun(() => clearPageTitle(), undefined);
+    tryRun(() => setReportTitle(''), undefined);
 }
 /**
  * 已经被本模块"异步重抛"过的错误实例，用于阻断 `onError → 重抛 → onError` 死循环。
@@ -2853,19 +3620,19 @@ const rethrownErrors = typeof WeakSet === 'function'
  * 外层 `try/catch` 仅兜底 `reportError` 自身抛错（与私有版一致）；`tryRun` 兜底
  * `setTimeout` 在极端环境（如 SSR / 被 mock 的 timer）下不可用的情况。
  */
-function handleError(app, e) {
+function handleError(app, e, eventTimeSec, rethrow = true) {
     const isObj = typeof e === 'object' && e !== null;
     if (isObj && rethrownErrors.has(e))
         return;
     if (isObj)
         rethrownErrors.add(e);
     try {
-        app.reportError(e);
+        app.reportError(e, eventTimeSec);
     }
     catch (err) {
         logger.warn('[uni统计 2.0] handleError failed', err);
     }
-    if (isMp()) {
+    if (!rethrow || isMp()) {
         return;
     }
     tryRun(() => {
@@ -2874,7 +3641,7 @@ function handleError(app, e) {
         }, 0);
     }, undefined);
 }
-function getUni$7() {
+function getUni$4() {
     const u = resolveUniRuntime();
     return u != null && typeof u === 'object' ? u : undefined;
 }
@@ -2926,7 +3693,7 @@ const uniAppHookRegistry = {
 function tryBindUniAppLifecycle(app, opts = {}) {
     if (!shouldBindUniAppLifecycle())
         return false;
-    const u = getUni$7();
+    const u = getUni$4();
     if (!u)
         return false;
     if (!uniAppHookRegistry.showBound && typeof u.onAppShow === 'function') {
@@ -2945,7 +3712,7 @@ function tryBindUniAppLifecycle(app, opts = {}) {
 function unbindUniAppLifecycle() {
     if (!uniAppHookRegistry.showBound && !uniAppHookRegistry.hideBound)
         return;
-    const cur = getUni$7();
+    const cur = getUni$4();
     if (uniAppHookRegistry.showBound &&
         uniAppHookRegistry.appShowCb &&
         (cur === null || cur === void 0 ? void 0 : cur.offAppShow)) {
@@ -3157,6 +3924,17 @@ const IMAGE_REPORT_DEFAULTS = {
     // projectId: '9fad19a2-b7f1-47f5-87ff-8621f545ab61',
     // topicId: '99b55c91-ed80-406e-b205-e9d18aca744d',
 };
+/**
+ * 服务端上报开关查询地址；返回 `{ ret: 0, enable: 0 | 1 }`。
+ *
+ * 开关仍由旧统计服务维护，不能复用 image 采集域名：采集域名的同路径接口不会
+ * 返回控制台配置的实时状态。
+ */
+const REPORT_CONTROL_URL = STAT_URL;
+/** 服务端上报开关本地缓存时长（与旧公有版保持一致：24 小时）。 */
+const REPORT_CONTROL_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+/** 服务端上报开关单次查询超时。查询失败时按旧逻辑默认允许上报。 */
+const REPORT_CONTROL_TIMEOUT_MS = 10000;
 /**
  * uni-app appid。优先取构建期 `process.env.UNI_APP_ID`；未注入时返回 `''`，
  * 由调用方决定是否上报为 `'default'`。
@@ -3734,6 +4512,23 @@ function createCollector(deps) {
     let firstFlushDone = false;
     /** 已安排的延迟 flush 定时器，避免重复 schedule。 */
     let deferredFlushTimer = null;
+    /** 合并冷启动与网络恢复同时触发的续传，避免同一 payload 重复发送。 */
+    let recoveringRetry;
+    /** 合并自动 flush / app hide / 网络恢复等并发入口。 */
+    let flushing;
+    /** flush 进行中又收到任意 flush 请求时，完成后再检查一次队列。 */
+    let flushAfterCurrent = false;
+    /** flush 进行中又收到强制 flush 时，完成后再检查一次新入队数据。 */
+    let forceFlushAfterCurrent = false;
+    /** 服务端开关尚未返回时暂存已构建事件；不打印、不落盘。 */
+    let pendingReports = [];
+    /** undefined 表示首次服务端开关查询尚未完成。 */
+    let reportEnabled = deps.isReportEnabled
+        ? undefined
+        : true;
+    /** 合并采集、flush、续传并发触发的服务端开关查询。 */
+    let checkingReportGate;
+    let destroyed = false;
     /** 取消已安排的延迟首 flush（`flush(true)` 等显式调用前使用）。 */
     function cancelDeferredFlush() {
         if (deferredFlushTimer == null)
@@ -3753,12 +4548,12 @@ function createCollector(deps) {
             deferredFlushTimer = setTimeout(() => {
                 deferredFlushTimer = null;
                 firstFlushDone = true;
-                void flushImpl(false).catch((e) => logger.warn('[uni统计 2.0] auto-flush failed', e));
+                void runFlush(false).catch((e) => logger.warn('[uni统计 2.0] auto-flush failed', e));
             }, deferMs);
             return;
         }
         firstFlushDone = true;
-        void flushImpl(false).catch((e) => logger.warn('[uni统计 2.0] auto-flush failed', e));
+        void runFlush(false).catch((e) => logger.warn('[uni统计 2.0] auto-flush failed', e));
     }
     /**
      * 构造 EventContext 并入队。
@@ -3766,8 +4561,8 @@ function createCollector(deps) {
      * 不再附加 pid（上一会话 sid）：参数文档无该字段，新会话信息由 lt=1 自身的
      * `sid / cst / fvts / lvts / tvc` 表达。
      */
-    function report(input) {
-        tryRun(() => {
+    function prepareReport(input) {
+        return tryRun(() => {
             const t = typeof input.t === 'number' ? input.t : deps.nowSec();
             const snap = deps.session.getSnapshot();
             let sessionForCtx;
@@ -3785,7 +4580,11 @@ function createCollector(deps) {
                 t,
                 session: sessionForCtx,
             });
-            const data = deps.builder.build(ctx);
+            return deps.builder.build(ctx);
+        }, undefined);
+    }
+    function enqueueReport(data) {
+        tryRun(() => {
             // 调试日志打印完整对象（含空串）；入队发送侧去掉 '' 键以缩短 image URL
             logCollect(data);
             deps.queue.enqueue(omitEmptyStringFieldsForUpload(data));
@@ -3793,6 +4592,64 @@ function createCollector(deps) {
                 triggerAutoFlush();
             }
         }, undefined);
+    }
+    function applyReportEnabled(enabled) {
+        reportEnabled = enabled;
+        if (!enabled || destroyed) {
+            pendingReports = [];
+            return enabled;
+        }
+        const pending = pendingReports;
+        pendingReports = [];
+        for (const data of pending)
+            enqueueReport(data);
+        return enabled;
+    }
+    /** 服务端开关查询异常时 fail-open，避免控制接口故障阻断统计上报。 */
+    function checkReportEnabled() {
+        if (!deps.isReportEnabled)
+            return true;
+        if (checkingReportGate)
+            return checkingReportGate;
+        let result;
+        try {
+            result = deps.isReportEnabled();
+        }
+        catch (_a) {
+            return applyReportEnabled(true);
+        }
+        if (result === true || result === false) {
+            return applyReportEnabled(result);
+        }
+        const current = Promise.resolve(result)
+            .then((value) => value !== false, () => true)
+            .then(applyReportEnabled);
+        checkingReportGate = current;
+        const clear = () => {
+            if (checkingReportGate === current)
+                checkingReportGate = undefined;
+        };
+        void current.then(clear, clear);
+        return current;
+    }
+    function report(input) {
+        if (destroyed)
+            return;
+        if (reportEnabled === true) {
+            const data = prepareReport(input);
+            if (data)
+                enqueueReport(data);
+            return;
+        }
+        // 首次未知或当前关闭时，只在内存里暂存到本轮开关判断结束：仍关闭则静默
+        // 丢弃；缓存刷新后已开启则保留当前触发事件，避免重新开启后的首条数据丢失。
+        const data = prepareReport(input);
+        if (data) {
+            if (pendingReports.length >= QUEUE_MAX_EVENTS)
+                pendingReports.shift();
+            pendingReports.push(data);
+        }
+        void checkReportEnabled();
     }
     /**
      * flush 前补运行时字段。
@@ -3872,6 +4729,17 @@ function createCollector(deps) {
         return __awaiter(this, arguments, void 0, function* (force = false) {
             var _a, _b, _c, _d, _e;
             if (!deps.queue.shouldFlush(force))
+                return;
+            // 显式 flush 可能紧跟首次 report；先等开关结果，让允许上报时的内存暂存
+            // 完成入队，也确保关闭态不会继续触发网络探测。
+            if (checkingReportGate && !(yield checkingReportGate))
+                return;
+            // force=true 时 shouldFlush 恒为 true；先判空可避免网络恢复、重复 hide 等入口
+            // 在没有任何待发事件时仍调用 getNetworkType。
+            if (deps.queue.size && deps.queue.size() === 0)
+                return;
+            const enabled = checkReportEnabled();
+            if (enabled !== true && (enabled === false || !(yield enabled)))
                 return;
             // 无网：不摘队列，等网络恢复后再 flush（公有版门闸）
             if (deps.isNetworkOffline) {
@@ -4006,8 +4874,14 @@ function createCollector(deps) {
      *
      * 串行执行，失败的条目保留在队列里（不动 _id），调用方会在下次冷启再次重放。
      */
-    function recoverRetry() {
+    function recoverRetryImpl() {
         return __awaiter(this, void 0, void 0, function* () {
+            const enabled = checkReportEnabled();
+            if (enabled !== true && (enabled === false || !(yield enabled)))
+                return;
+            const items = deps.retry.loadAll();
+            if (items.length === 0)
+                return;
             if (deps.isNetworkOffline) {
                 let offline = false;
                 try {
@@ -4021,9 +4895,6 @@ function createCollector(deps) {
                     return;
                 }
             }
-            const items = deps.retry.loadAll();
-            if (items.length === 0)
-                return;
             const channel = deps.selectChannel();
             if (!channel) {
                 logger.warn('[uni统计 2.0] 续传重试跳过：当前无可用上报线路');
@@ -4076,18 +4947,54 @@ function createCollector(deps) {
             }
         });
     }
+    function recoverRetry() {
+        if (recoveringRetry)
+            return recoveringRetry;
+        const current = recoverRetryImpl();
+        recoveringRetry = current;
+        const clear = () => {
+            if (recoveringRetry === current)
+                recoveringRetry = undefined;
+        };
+        void current.then(clear, clear);
+        return current;
+    }
+    function runFlush(force = false) {
+        if (flushing) {
+            flushAfterCurrent = true;
+            if (force)
+                forceFlushAfterCurrent = true;
+            return flushing;
+        }
+        const current = (() => __awaiter(this, void 0, void 0, function* () {
+            let nextForce = force;
+            do {
+                flushAfterCurrent = false;
+                forceFlushAfterCurrent = false;
+                yield flushImpl(nextForce);
+                nextForce = forceFlushAfterCurrent;
+            } while (flushAfterCurrent);
+        }))();
+        flushing = current;
+        const clear = () => {
+            if (flushing === current)
+                flushing = undefined;
+        };
+        void current.then(clear, clear);
+        return current;
+    }
     /**
      * 对外 flush：显式调用（含 `flush(true)`）立即发送，并取消尚未触发的延迟首 flush。
      */
-    function flush() {
-        return __awaiter(this, arguments, void 0, function* (force = false) {
-            cancelDeferredFlush();
-            firstFlushDone = true;
-            return flushImpl(force);
-        });
+    function flush(force = false) {
+        cancelDeferredFlush();
+        firstFlushDone = true;
+        return runFlush(force);
     }
     /** 取消延迟首 flush 定时器，防止 collector 被弃后仍触发幽灵 flush。 */
     function destroy() {
+        destroyed = true;
+        pendingReports = [];
         cancelDeferredFlush();
         // 置为「已完成首 flush」，即便有残留闭包再次调用 triggerAutoFlush 也不会重排定时器。
         firstFlushDone = true;
@@ -4108,7 +5015,7 @@ function createCollector(deps) {
  *   - `send(payload)`：成功 resolve；3 次重试全失败抛错（供 retry.persist 落盘）。
  *   - 不缓存任何状态；每次 `send` 是无状态的。
  */
-function getUni$6() {
+function getUni$3() {
     const u = resolveUniRuntime();
     return u != null && typeof u === 'object' ? u : undefined;
 }
@@ -4154,7 +5061,7 @@ function createHttpChannel(opts = {}) {
             if (tryImageRequest(payload, h5Url))
                 return Promise.resolve();
         }
-        const u = getUni$6();
+        const u = getUni$3();
         if (!u || typeof u.request !== 'function') {
             return Promise.reject(new Error('uni.request unavailable'));
         }
@@ -4196,7 +5103,7 @@ function createHttpChannel(opts = {}) {
     return {
         name: '1.0',
         available() {
-            const u = getUni$6();
+            const u = getUni$3();
             return !!(u && typeof u.request === 'function');
         },
         send(payload) {
@@ -4238,7 +5145,7 @@ const WEBTRACK_BEACON_PATH = '/WebTrack.gif';
 /**
  * 解析运行时 `uni.request` API。
  */
-function getUni$5() {
+function getUni$2() {
     const u = resolveUniRuntime();
     return u != null && typeof u === 'object' ? u : undefined;
 }
@@ -4519,7 +5426,7 @@ function createImageChannel(opts = {}) {
      * `uni.request` GET `/WebTrack`（官方普通 GET，非信标）。
      */
     function webTrackGetViaRequest(url) {
-        const u = getUni$5();
+        const u = getUni$2();
         if (!u || typeof u.request !== 'function') {
             return Promise.reject(new PermanentChannelError('当前环境无法完成统计上报'));
         }
@@ -4534,6 +5441,7 @@ function createImageChannel(opts = {}) {
             u.request({
                 url,
                 method: 'GET',
+                dataType: 'text',
                 timeout: timeoutMs,
                 success: (res) => {
                     var _a;
@@ -4554,7 +5462,9 @@ function createImageChannel(opts = {}) {
                         return;
                     settled = true;
                     clearTimeout(timer);
-                    reject(e instanceof Error ? e : new Error(String(e)));
+                    reject(e instanceof Error
+                        ? e
+                        : new Error(summarizeHttpErrorBody(e) || String(e)));
                 },
             });
         });
@@ -4570,7 +5480,7 @@ function createImageChannel(opts = {}) {
      */
     function onceH5(payload) {
         const g = getGlobalObject();
-        const u = getUni$5();
+        const u = getUni$2();
         const hasRequest = !!(u && typeof u.request === 'function');
         if (preferBeacon && typeof g.fetch === 'function') {
             return fetchBeaconAwait(preflightUrl(payload, WEBTRACK_BEACON_PATH), timeoutMs);
@@ -4704,7 +5614,8 @@ function createStatDataBuilder(deps) {
      */
     function baseFields() {
         var _a, _b, _c;
-        const { config, platform, system, locale, device, net, pkg, legacy, web, } = deps;
+        const { config, platform, system, device, net, pkg, legacy, web } = deps;
+        const locale = deps.resolveLocale ? deps.resolveLocale() : deps.locale;
         return {
             ak: s(config.ak),
             usv: s(config.usv),
@@ -4766,15 +5677,16 @@ function createStatDataBuilder(deps) {
             out.ttc = s(ctx.ttc);
         return out;
     }
-    /**
-     * 入口标记：**仅 lt=11** 携带 iey + ppiey（缺省按 0）；lt=1 / lt=3 等不参与入口字段。
-     */
+    /** 入口标记：lt=11 携带 iey + ppiey；lt=21 只携带当前页 iey。 */
     function entryFields(ctx) {
         if (ctx.lt === '11') {
             return {
                 iey: toIey(ctx.iey !== undefined ? ctx.iey : false),
                 ppiey: toIey(ctx.ppiey !== undefined ? ctx.ppiey : false),
             };
+        }
+        if (ctx.lt === '21' && ctx.iey !== undefined) {
+            return { iey: toIey(ctx.iey) };
         }
         return {};
     }
@@ -4861,490 +5773,6 @@ function createStatDataBuilder(deps) {
     return { build };
 }
 
-/**
- * App 渠道包标识适配（对齐私有版 `utils/pageInfo.js#get_channel`）。
- *
- * HBuilderX 云打包会为每个渠道包写入 `plus.runtime.channel`（如 huawei、oppo），
- * 统计上行字段 `ch` 应优先读取该运行时值，而非 manifest 静态配置。
- *
- * 职责：
- *   - App 端（`isApp()`）尝试读取 `plus.runtime.channel`。
- *   - 若构建期平台变量缺失但运行时已存在 `plus.runtime`，也信任原生运行时作为 App 信号。
- *   - 任意 API 缺失 / 抛错 → 降级 `''`，不阻断 install。
- *   - 返回值统一为 `string`（原生偶发返回数字时转为字符串）。
- */
-/**
- * 将原生渠道值规范为上行用的字符串。
- *
- * @param value `plus.runtime.channel` 原值。
- * @returns 非空字符串；无法识别时返回 `''`。
- */
-function normalizeChannelValue(value) {
-    if (typeof value === 'string')
-        return value;
-    if (typeof value === 'number' && Number.isFinite(value))
-        return String(value);
-    return '';
-}
-/**
- * 读取 App 渠道包标识（`plus.runtime.channel`）。
- *
- * 与私有版 `get_channel()` 对齐：仅原生 App 有意义；小程序 / H5 恒为 `''`。
- *
- * @returns 渠道字符串；未配置或读取失败时为 `''`。
- */
-function getAppChannel() {
-    const plus = getGlobalObject().plus;
-    if (!isApp() && !(plus === null || plus === void 0 ? void 0 : plus.runtime))
-        return '';
-    const raw = tryRun(() => { var _a; return (_a = plus === null || plus === void 0 ? void 0 : plus.runtime) === null || _a === void 0 ? void 0 : _a.channel; }, undefined);
-    return normalizeChannelValue(raw);
-}
-
-/**
- * 系统信息适配。
- *
- * 私有版的痛点（参考缺陷清单 #14、#18）：
- *   - `utils/util.js` 顶层 `export const sys = uni.getSystemInfoSync()`：模块加载即执行
- *     `uni.getSystemInfoSync`，SSR / 单测 / nvue 早期阶段会直接抛错。
- *   - `lang / ww / wh` 等"可变"字段被一同缓存，用户切换系统语言或旋转屏幕后字段失真。
- *
- * 公有版职责：
- *   1. `getSystemInfo()` 懒加载 + 缓存（不可变字段：brand/md/sv/v/ut/on …）。
- *   2. `getLocaleAndScreen()` 实时取（lang + ww/wh + sw/sh + pr）—— 修复缺陷 #18。
- *   3. SSR/单测：任一 API 不存在或抛错时，返回安全空对象，绝不抛。
- *   4. `__resetCache()`：仅供测试，重置缓存。
- *
- * 小程序新基础库对 `getSystemInfoSync` 做了能力拆分，部分字段为空或恒为 0。
- * 因此优先通过 `uni.getDeviceInfo / getAppBaseInfo / getWindowInfo` 取对应信息，
- * 再以 `uni.getSystemInfoSync` 合并兜底（与 uni-app 运行时、uni-api 侧实践一致）。
- *
- * **小程序注意**：`uni` 常由构建注入在模块作用域，仅读 `globalThis.uni` 会取不到
- * 任何 API；必须通过 `resolveUniRuntime()` 与 `package.ts` 等 adapter 对齐。
- * 微信系再叠一层 `wx.getDeviceInfo / getAppBaseInfo / getWindowInfo`（与 `uni-api`
- * `upx2px` 一致），避免 `uni` 代理未就绪时宽高全 0。
- */
-let cachedStatic = null;
-/**
- * 解析 `uni` 根对象：优先 `globalThis.uni`，再回退宿主注入的模块级 `uni`。
- *
- * @see `infra/uniRuntime.ts` 说明（小程序上仅读 globalThis 会静默失败）。
- */
-function getUni$4() {
-    const u = resolveUniRuntime();
-    return u != null && typeof u === 'object' ? u : undefined;
-}
-/**
- * 微信系宿主上再取一层原生拆分 API，与 `uni` 合并结果再叠加以补全字段。
- *
- * @returns 已按 sync→device→app→window 合并过的一条快照；非微信系返回 `null`。
- */
-function mergeWxHostSnapshots() {
-    const raw = getRawPlatform();
-    if (raw !== 'mp-weixin' && raw !== 'mp-qq')
-        return null;
-    const wxHost = getGlobalObject().wx;
-    if (!wxHost)
-        return null;
-    const sync = typeof wxHost.getSystemInfoSync === 'function'
-        ? tryRun(() => wxHost.getSystemInfoSync(), null)
-        : null;
-    const device = typeof wxHost.getDeviceInfo === 'function'
-        ? tryRun(() => wxHost.getDeviceInfo(), null)
-        : null;
-    const appBase = typeof wxHost.getAppBaseInfo === 'function'
-        ? tryRun(() => wxHost.getAppBaseInfo(), null)
-        : null;
-    const windowInfo = typeof wxHost.getWindowInfo === 'function'
-        ? tryRun(() => wxHost.getWindowInfo(), null)
-        : null;
-    return mergeSystemSnapshots(sync, device, appBase, windowInfo);
-}
-/**
- * 从左到右浅合并多个快照：后者非 `undefined` / `null` 的键覆盖前者。
- *
- * 合并顺序为「sync → device → appBase → window」，使拆分 API 覆盖宿主裁剪后的
- * `getSystemInfoSync` 残缺字段。
- */
-function mergeSystemSnapshots(...parts) {
-    const out = {};
-    for (const p of parts) {
-        if (!p)
-            continue;
-        for (const k of Object.keys(p)) {
-            const v = p[k];
-            if (v !== undefined && v !== null)
-                out[k] = v;
-        }
-    }
-    return out;
-}
-/**
- * 聚合当前运行时的系统信息：先 `getSystemInfoSync` 打底，再叠拆分 API。
- *
- * 各 API 均经 `tryRun` 包裹，任一失败不影响其余来源。
- */
-function mergedSystemInfo() {
-    const u = getUni$4();
-    const sync = u && typeof u.getSystemInfoSync === 'function'
-        ? tryRun(() => u.getSystemInfoSync(), null)
-        : null;
-    const device = u && typeof u.getDeviceInfo === 'function'
-        ? tryRun(() => u.getDeviceInfo(), null)
-        : null;
-    const appBase = u && typeof u.getAppBaseInfo === 'function'
-        ? tryRun(() => u.getAppBaseInfo(), null)
-        : null;
-    const windowInfo = u && typeof u.getWindowInfo === 'function'
-        ? tryRun(() => u.getWindowInfo(), null)
-        : null;
-    const fromUni = mergeSystemSnapshots(sync, device, appBase, windowInfo);
-    const fromWx = mergeWxHostSnapshots();
-    const merged = fromWx ? mergeSystemSnapshots(fromUni, fromWx) : fromUni;
-    return merged;
-}
-/**
- * 读取 H5 运行时 `__uniConfig.appVersion`（manifest.versionName）。
- *
- * H5 发行摇树时模块加载期 `window.uni` 可能仍是 `{}` 空桩，`resolveUniRuntime`
- * 无法调用 `getAppBaseInfo`；此时 `__uniConfig` 仍已由构建注入，可作为应用版本兜底。
- */
-function resolveUniConfigAppVersion() {
-    return tryRun(() => {
-        const cfg = getGlobalObject().__uniConfig;
-        return typeof (cfg === null || cfg === void 0 ? void 0 : cfg.appVersion) === 'string' ? cfg.appVersion : '';
-    }, '');
-}
-/**
- * 读取构建期注入的 `UNI_APP_VERSION_NAME`（manifest.versionName）。
- *
- * 须**直接**访问 `process.env.UNI_APP_VERSION_NAME`，以便 Vite define 静态替换；
- * 经中间变量读取会导致发行包内始终为空（与 `install.ts#parseInjectedUniStatistics` 同理）。
- */
-function resolveBuildTimeAppVersion() {
-    const raw = process.env.UNI_APP_VERSION_NAME;
-    return typeof raw === 'string' ? raw : '';
-}
-/**
- * 解析上行用的应用版本 `appVersion`（对应 statData 字段 `v` 的主要回退来源）。
- *
- * 优先级：App 原生 `plus.runtime.version` → uni 拆分 API → H5 `__uniConfig` → 构建期 env。
- */
-function resolveAppVersionForStat(plus, sys) {
-    var _a;
-    const fromPlus = (_a = plus === null || plus === void 0 ? void 0 : plus.runtime) === null || _a === void 0 ? void 0 : _a.version;
-    if (typeof fromPlus === 'string' && fromPlus)
-        return fromPlus;
-    const fromSys = sys.appVersion;
-    if (typeof fromSys === 'string' && fromSys)
-        return fromSys;
-    const fromUniConfig = resolveUniConfigAppVersion();
-    if (fromUniConfig)
-        return fromUniConfig;
-    return resolveBuildTimeAppVersion();
-}
-/**
- * 组装上行 `on`：优先厂商定制系统名（ROM），否则退回操作系统名 `osName`。
- *
- * App 端 `uni.getDeviceInfo` 会带出 `romName`/`romVersion`（见 uni-app-plus 原生 systemInfo）；
- * 微信等小程序沙箱通常无 ROM 字段，此时与仅 `osName` 一致。
- *
- * @param sys `mergedSystemInfo()` 合并结果
- * @returns 去首尾空白后的展示串；均无则空串
- */
-function buildOnForStat(sys) {
-    const rom = typeof sys.romName === 'string' ? sys.romName.trim() : '';
-    if (rom) {
-        const romVer = typeof sys.romVersion === 'string' ? sys.romVersion.trim() : '';
-        return romVer ? `${rom} ${romVer}`.trim() : rom;
-    }
-    return typeof sys.osName === 'string' ? sys.osName.trim() : '';
-}
-/**
- * 取静态系统信息（懒加载 + 缓存）。
- *
- * 字段映射策略：
- *   - `brand / md`：优先 `deviceBrand`/`deviceModel`（拆分 API），再退化 `brand`/`model`。
- *   - `sv / v / sdkVersion`：优先 `osVersion`、`hostVersion`、`hostSDKVersion`，兼容旧字段。
- *   - `osP`：由 `platform` / `osName` / `system` 经 `normalizeStatOsP` 得到，供上行 `p`。
- *   - `mpvHostVersion`：`hostVersion ?? version`，与私有版 `sys.version` 同源。
- *   - `on`：`buildOnForStat`（优先 `romName`/`romVersion`，否则 `osName`），供上行 `on`。
- *   - `appVersion`：见 `resolveAppVersionForStat`（H5 发行空桩时回退 `__uniConfig` / 构建 env）。
- *   - 缺失统一空字符串或 0，避免上行 JSON 丢字段语义。
- */
-function getSystemInfo() {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t;
-    if (cachedStatic)
-        return cachedStatic;
-    const sys = mergedSystemInfo();
-    const plus = getGlobalObject().plus;
-    const appVersion = resolveAppVersionForStat(plus, sys);
-    cachedStatic = {
-        brand: (_b = (_a = sys.deviceBrand) !== null && _a !== void 0 ? _a : sys.brand) !== null && _b !== void 0 ? _b : '',
-        md: (_d = (_c = sys.deviceModel) !== null && _c !== void 0 ? _c : sys.model) !== null && _d !== void 0 ? _d : '',
-        sv: (_f = (_e = sys.osVersion) !== null && _e !== void 0 ? _e : sys.system) !== null && _f !== void 0 ? _f : '',
-        v: (_h = (_g = sys.hostVersion) !== null && _g !== void 0 ? _g : sys.version) !== null && _h !== void 0 ? _h : '',
-        ut: ((_j = sys.deviceType) !== null && _j !== void 0 ? _j : 'unknown'),
-        appVersion,
-        appWgtVersion: (_p = (_o = (_l = (_k = plus === null || plus === void 0 ? void 0 : plus.runtime) === null || _k === void 0 ? void 0 : _k.appWgtVersion) !== null && _l !== void 0 ? _l : (_m = plus === null || plus === void 0 ? void 0 : plus.runtime) === null || _m === void 0 ? void 0 : _m.appWgtRevision) !== null && _o !== void 0 ? _o : sys.appWgtVersion) !== null && _p !== void 0 ? _p : '',
-        mpvHostVersion: ((_r = (_q = sys.hostVersion) !== null && _q !== void 0 ? _q : sys.version) !== null && _r !== void 0 ? _r : '').trim(),
-        on: buildOnForStat(sys),
-        sdkVersion: (_t = (_s = sys.hostSDKVersion) !== null && _s !== void 0 ? _s : sys.SDKVersion) !== null && _t !== void 0 ? _t : '',
-        statusBarHeight: typeof sys.statusBarHeight === 'number' ? sys.statusBarHeight : 0,
-        osP: normalizeStatOsP({
-            platform: sys.platform,
-            osName: sys.osName,
-            system: sys.system,
-        }),
-    };
-    return cachedStatic;
-}
-/**
- * 取实时字段（lang / 窗口尺寸 / 屏幕尺寸 / dpr）。
- *
- * 每次调用重新走拆分 API + sync 合并，不复用缓存，避免旋转屏、改语言后失真。
- */
-function getLocaleAndScreen() {
-    var _a, _b;
-    const sys = mergedSystemInfo();
-    const prRaw = typeof sys.pixelRatio === 'number'
-        ? sys.pixelRatio
-        : typeof sys.devicePixelRatio === 'number'
-            ? sys.devicePixelRatio
-            : 1;
-    return {
-        lang: ((_b = (_a = sys.hostLanguage) !== null && _a !== void 0 ? _a : sys.language) !== null && _b !== void 0 ? _b : '').replace(/_/g, '-'),
-        ww: typeof sys.windowWidth === 'number' ? sys.windowWidth : 0,
-        wh: typeof sys.windowHeight === 'number' ? sys.windowHeight : 0,
-        sw: typeof sys.screenWidth === 'number' ? sys.screenWidth : 0,
-        sh: typeof sys.screenHeight === 'number' ? sys.screenHeight : 0,
-        pr: prRaw > 0 ? prRaw : 1,
-    };
-}
-
-/**
- * 包信息适配（公有版新增字段 `tdaid / pkn / an`）。
- *
- * 详细矩阵参考 `04-字段字典与平台获取矩阵.md` §3。本模块职责：
- *   - 启动时调用一次 `getPackageInfo()`，结果常驻内存；不入 storage。
- *   - 每端分支独立函数，便于单测精准 mock。
- *   - 任意端、任意 API 抛错 → 一律降级为 `''`，**绝不**抛出。
- *
- * 字段语义提示：
- *   - `mpn`：兼容字段；各端「原生包名或小程序 appid」的统一口径（与文档 `mpn` 对齐）。
- *   - `tdaid`：第三方平台 appid（如微信小程序 appid）。
- *   - `pkn`：原生包名 / bundleId（App）；小程序无独立包名时为空串，**不与** tdaid 混填。
- *   - `an`：应用展示名（App = plus.runtime.appname；小程序/H5 = `process.env.UNI_APP_NAME` 等）。
- */
-let cached$1 = null;
-function getUni$3() {
-    const u = resolveUniRuntime();
-    return u != null && typeof u === 'object' ? u : undefined;
-}
-function getPlus() {
-    return getGlobalObject().plus;
-}
-/**
- * 取小程序系列的 tdaid。各端 API 不同：
- *   - 微信/QQ：`uni.getAccountInfoSync().miniProgram.appId`（基础库 ≥ 1.10.0）。
- *   - 支付宝：`my.getAppIdSync()`（部分版本可用）。
- *   - 头条/飞书：`tt.getEnvInfoSync().microapp.appId`。
- *   - 百度：`swan.getEnvInfoSync().common.appKey` 兜底。
- *   - 其他端：暂时返回 ''；后续真机探测后再补。
- *
- * 任何分支抛错都返回 ''。
- */
-function getMpTdaid(platform) {
-    const u = getUni$3();
-    switch (platform) {
-        case 'wx':
-        case 'qq': {
-            if (typeof (u === null || u === void 0 ? void 0 : u.getAccountInfoSync) === 'function') {
-                const id = tryRun(() => { var _a, _b; return (_b = (_a = u.getAccountInfoSync().miniProgram) === null || _a === void 0 ? void 0 : _a.appId) !== null && _b !== void 0 ? _b : ''; }, '');
-                if (id)
-                    return id;
-            }
-            const wxHost = getGlobalObject().wx;
-            if (typeof (wxHost === null || wxHost === void 0 ? void 0 : wxHost.getAccountInfoSync) === 'function') {
-                const id2 = tryRun(() => { var _a, _b; return (_b = (_a = wxHost.getAccountInfoSync().miniProgram) === null || _a === void 0 ? void 0 : _a.appId) !== null && _b !== void 0 ? _b : ''; }, '');
-                if (id2)
-                    return id2;
-            }
-            const envId = process.env.UNI_APP_ID;
-            return typeof envId === 'string' ? envId : '';
-        }
-        case 'ali':
-        case 'dt': {
-            const my = getGlobalObject().my;
-            if (!my)
-                return '';
-            const v1 = tryRun(() => { var _a, _b; return (_b = (_a = my.getAppIdSync) === null || _a === void 0 ? void 0 : _a.call(my)) !== null && _b !== void 0 ? _b : ''; }, '');
-            if (v1)
-                return v1;
-            return tryRun(() => { var _a, _b, _c; return (_c = (_b = (_a = my.getAccountInfoSync) === null || _a === void 0 ? void 0 : _a.call(my).miniProgram) === null || _b === void 0 ? void 0 : _b.appId) !== null && _c !== void 0 ? _c : ''; }, '');
-        }
-        case 'tt':
-        case 'lark': {
-            const tt = getGlobalObject().tt;
-            return tryRun(() => { var _a, _b, _c; return (_c = (_b = (_a = tt === null || tt === void 0 ? void 0 : tt.getEnvInfoSync) === null || _a === void 0 ? void 0 : _a.call(tt).microapp) === null || _b === void 0 ? void 0 : _b.appId) !== null && _c !== void 0 ? _c : ''; }, '');
-        }
-        case 'bd': {
-            const swan = getGlobalObject().swan;
-            return tryRun(() => { var _a, _b, _c; return (_c = (_b = (_a = swan === null || swan === void 0 ? void 0 : swan.getEnvInfoSync) === null || _a === void 0 ? void 0 : _a.call(swan).common) === null || _b === void 0 ? void 0 : _b.appKey) !== null && _c !== void 0 ? _c : ''; }, '');
-        }
-        default:
-            return '';
-    }
-}
-/**
- * App 端 packageName / bundleId。
- *
- * Android 走 `plus.android.runtimeMainActivity().getPackageName()`；
- * iOS 走 `plus.ios.bundleId`，缺失时退化 `plus.runtime.appid`；
- * HarmonyOS 暂时取 `plus.runtime.appid` 兜底（待 OS API 稳定后扩展）。
- */
-function getAppPkn() {
-    var _a, _b, _c;
-    const plus = getPlus();
-    if (!plus)
-        return '';
-    const osName = (_c = (_b = (_a = plus.os) === null || _a === void 0 ? void 0 : _a.name) === null || _b === void 0 ? void 0 : _b.toLowerCase()) !== null && _c !== void 0 ? _c : '';
-    if (osName.includes('android')) {
-        return tryRun(() => { var _a, _b, _c, _d, _e; return (_e = (_d = (_c = (_b = (_a = plus.android) === null || _a === void 0 ? void 0 : _a.runtimeMainActivity) === null || _b === void 0 ? void 0 : _b.call(_a)) === null || _c === void 0 ? void 0 : _c.getPackageName) === null || _d === void 0 ? void 0 : _d.call(_c)) !== null && _e !== void 0 ? _e : ''; }, '');
-    }
-    if (osName === 'ios' || osName === 'iphone os') {
-        const v = tryRun(() => { var _a, _b; return (_b = (_a = plus.ios) === null || _a === void 0 ? void 0 : _a.bundleId) !== null && _b !== void 0 ? _b : ''; }, '');
-        return v || tryRun(() => { var _a, _b; return (_b = (_a = plus.runtime) === null || _a === void 0 ? void 0 : _a.appid) !== null && _b !== void 0 ? _b : ''; }, '');
-    }
-    return tryRun(() => { var _a, _b; return (_b = (_a = plus.runtime) === null || _a === void 0 ? void 0 : _a.appid) !== null && _b !== void 0 ? _b : ''; }, '');
-}
-/**
- * 取 plus.runtime.appname / plus.runtime.name。
- *
- * 旧版本 plus 上字段名不一致，两个都试一次。
- */
-function getAppName() {
-    const plus = getPlus();
-    if (!plus)
-        return '';
-    return (tryRun(() => { var _a, _b; return (_b = (_a = plus.runtime) === null || _a === void 0 ? void 0 : _a.appname) !== null && _b !== void 0 ? _b : ''; }, '') ||
-        tryRun(() => { var _a, _b; return (_b = (_a = plus.runtime) === null || _a === void 0 ? void 0 : _a.name) !== null && _b !== void 0 ? _b : ''; }, ''));
-}
-/**
- * 取编译期注入的 UNI_APP_NAME。
- *
- * `plugin/index.ts` 后续会读取 `manifest.json#name` 注入此字段；当前若未注入返回 ''。
- */
-function getEnvAppName() {
-    var _a;
-    return (_a = process.env.UNI_APP_NAME) !== null && _a !== void 0 ? _a : '';
-}
-/**
- * 取 H5 端应用名：优先编译期注入，回退 `document.title`。
- */
-function getH5AppName() {
-    const env = getEnvAppName();
-    if (env)
-        return env;
-    return tryRun(() => {
-        var _a, _b;
-        return (_b = (_a = getGlobalObject().document) === null || _a === void 0 ? void 0 : _a.title) !== null && _b !== void 0 ? _b : '';
-    }, '');
-}
-/**
- * 启动时获取一次包信息；结果缓存于内存。
- *
- * 所有字段保证返回 `string`；缺失统一为 `''`，符合 `domain/statData.ts` 的字段处理约定。
- */
-function getPackageInfo() {
-    if (cached$1)
-        return cached$1;
-    const platform = getPlatform();
-    let mpn = '';
-    let tdaid = '';
-    let pkn = '';
-    let an = '';
-    if (isApp()) {
-        tdaid = tryRun(() => { var _a, _b, _c; return (_c = (_b = (_a = getPlus()) === null || _a === void 0 ? void 0 : _a.runtime) === null || _b === void 0 ? void 0 : _b.appid) !== null && _c !== void 0 ? _c : ''; }, '');
-        pkn = getAppPkn() || tdaid;
-        an = getAppName() || getEnvAppName();
-        mpn = pkn || tdaid;
-    }
-    else if (isMp()) {
-        tdaid = getMpTdaid(platform);
-        pkn = '';
-        an = getEnvAppName();
-        mpn =
-            tdaid ||
-                (typeof process.env.UNI_APP_ID === 'string' ? process.env.UNI_APP_ID : '');
-    }
-    else if (isH5()) {
-        tdaid = '';
-        pkn = '';
-        an = getH5AppName();
-        mpn = '';
-    }
-    else {
-        // unknown / 快应用等：尝试 env 注入即可
-        tdaid = '';
-        pkn = '';
-        an = getEnvAppName();
-        mpn = '';
-    }
-    cached$1 = { mpn, tdaid, pkn, an };
-    return cached$1;
-}
-
-/**
- * H5 / Web 平台适配。
- *
- * 职责：采集仅 Web 端有意义的上行字段原料（如含协议的页面域名 `domain`）。
- * 非 H5 或运行时无 `window.location` 时一律返回空串，不抛错。
- */
-const EMPTY_WEB_INFO = { domain: '' };
-let cached = null;
-/**
- * 从 `location` 解析上行 `domain`（`https://host` / `http://host` 形式）。
- *
- * 仅 `http:` / `https:` 协议有效；`file:` 等返回空串。
- */
-function readWebDomainFromLocation(loc) {
-    const protocol = typeof loc.protocol === 'string' ? loc.protocol.toLowerCase() : '';
-    if (protocol !== 'http:' && protocol !== 'https:')
-        return '';
-    if (typeof loc.origin === 'string' && loc.origin.trim()) {
-        return loc.origin.trim();
-    }
-    const host = typeof loc.host === 'string' && loc.host.trim()
-        ? loc.host.trim()
-        : typeof loc.hostname === 'string'
-            ? loc.hostname.trim()
-            : '';
-    if (!host)
-        return '';
-    return `${protocol}//${host}`;
-}
-/**
- * 读取 H5 页面 Web 信息。
- *
- * 非 H5、SSR 或无 `location` 时 `domain` 为空串。
- * 结果在进程内缓存（SPA 内 origin 通常不变）。
- */
-function getWebInfo() {
-    if (!isH5())
-        return EMPTY_WEB_INFO;
-    if (cached !== null)
-        return cached;
-    cached = tryRun(() => {
-        const win = getGlobalObject();
-        const loc = win.location;
-        if (!loc)
-            return EMPTY_WEB_INFO;
-        return { domain: readWebDomainFromLocation(loc) };
-    }, EMPTY_WEB_INFO);
-    return cached;
-}
-
 const registry = new Map();
 /**
  * 本模块每个 api 最近一次装入 uni 的 fanout 引用。
@@ -5374,7 +5802,7 @@ function add(api, handlers) {
             if (prev) {
                 try {
                     // 精准移除本模块的 fanout，保留第三方在同一 api 上的拦截器。
-                    getUni$2().removeInterceptor(api, prev);
+                    getUni$1().removeInterceptor(api, prev);
                 }
                 catch (_a) {
                     // 即使解绑失败也应保证下次重装时不带本次 handlers
@@ -5443,7 +5871,7 @@ function reinstall(api) {
         return;
     const fanout = buildFanout(set);
     try {
-        const uni = getUni$2();
+        const uni = getUni$1();
         const prev = installedFanout.get(api);
         if (prev) {
             try {
@@ -5460,7 +5888,7 @@ function reinstall(api) {
         // uni 不可用（例如 nvue 早期阶段）：保留 registry 与 installedFanout，等下次 reinstall 再试
     }
 }
-function getUni$2() {
+function getUni$1() {
     const raw = resolveUniRuntime();
     const u = raw != null && typeof raw === 'object'
         ? raw
@@ -5644,7 +6072,7 @@ function getAppId() {
  * 任何异常一律返回 `null`，由调用方决定 noop。
  */
 function readLegacyAggregate() {
-    const u = resolveUniRuntime();
+    const u = resolveUniRuntime(['getStorageSync']);
     if (!u || typeof u.getStorageSync !== 'function')
         return null;
     const key = `${LEGACY_NAMESPACE_ROOT}:${getAppId()}`;
@@ -5759,141 +6187,146 @@ function selectChannel(opts) {
 }
 
 /**
- * 网络类型适配。
+ * 公有版服务端上报门闸。
  *
- * 公有版要求（`03-公有版架构设计.md` §5.9）：
- *   - 返回 `Promise<NetResult>`，失败一律给默认值，**绝不**中断上报链路（修复缺陷 #10）。
- *   - 提供 `onChange` 订阅，便于会话上下文里"网络切换 → 触发一次 sessionDirty"。
+ * 与旧公有版 `is_report_data` 保持相同语义：
+ *   - 首次发送前按 appid 查询服务端 `{ ret, enable }`；
+ *   - 查询结果缓存 24 小时；缓存过期时先沿用旧值，并在后台刷新；
+ *   - 接口失败、超时或响应非法时 fail-open，默认允许上报。
  *
- * 字段映射：上行字段 `net`，与私有版字段保持一致；可选值：
- *   `wifi | 2g | 3g | 4g | 5g | ethernet | unknown | none`。
+ * 与旧实现的差异仅在控制流：`enable=0` 明确返回 `false`，不再通过永不结束的
+ * Promise 阻塞调用链，避免 collector 的 flush 状态永久悬挂。
  */
-const DEFAULT_RESULT = { net: 'unknown', raw: '' };
-/** 已知映射；命中外的统一归 unknown。 */
-const NET_MAP = {
-    wifi: 'wifi',
-    '2g': '2g',
-    '3g': '3g',
-    '4g': '4g',
-    '5g': '5g',
-    ethernet: 'ethernet',
-    none: 'none',
-    unknown: 'unknown',
-};
-function getUni$1() {
-    const u = resolveUniRuntime();
-    return u != null && typeof u === 'object' ? u : undefined;
-}
-/**
- * 把 uni 原始 networkType 字符串归一化为 `NetType`。
- *
- * 抽出独立函数，便于上层直接复用（例如 `onChange` 回调里也要做归一）。
- */
-function normalizeNet(raw) {
+const REPORT_STATUS_KEY = 'report:control-status';
+const REPORT_STATUS_TIME_KEY = 'report:control-checked-at';
+/** 不同 appid / 控制地址之间不得共享正在进行的请求结果。 */
+const refreshing = new Map();
+function refreshKey(opts) {
     var _a;
-    if (typeof raw !== 'string' || raw.length === 0)
-        return 'unknown';
-    return (_a = NET_MAP[raw.toLowerCase()]) !== null && _a !== void 0 ? _a : 'unknown';
+    return `${(_a = opts.url) !== null && _a !== void 0 ? _a : REPORT_CONTROL_URL}\n${opts.appId}\n${opts.usv}`;
 }
-/**
- * 异步取当前网络类型。
- *
- * 一律 resolve（永不 reject）：
- *   - uni 缺失 / 调用抛错 / fail 回调 / 超时 → resolve(`{ net: 'unknown', raw: '' }`）。
- *   - 默认 1500ms 超时；防止 H5 端 navigator.connection 卡住采集链路。
- */
-function getNet(timeoutMs = 1500) {
-    return new Promise((resolve) => {
-        const u = getUni$1();
-        if (!u || typeof u.getNetworkType !== 'function') {
-            resolve(DEFAULT_RESULT);
-            return;
+function getRequest() {
+    const raw = resolveUniRuntime();
+    const u = raw != null && typeof raw === 'object' ? raw : undefined;
+    return typeof (u === null || u === void 0 ? void 0 : u.request) === 'function' ? u.request : undefined;
+}
+function normalizeStatus(value) {
+    if (value === 0 || value === '0')
+        return 0;
+    if (value === 1 || value === '1')
+        return 1;
+    return undefined;
+}
+function normalizeTime(value) {
+    const n = typeof value === 'number' ? value : Number(value);
+    return Number.isFinite(n) && n > 0 ? n : undefined;
+}
+function parseResponse(data) {
+    let value = data;
+    if (typeof value === 'string') {
+        try {
+            value = JSON.parse(value);
         }
+        catch (_a) {
+            return undefined;
+        }
+    }
+    if (!value || typeof value !== 'object' || Array.isArray(value)) {
+        return undefined;
+    }
+    const response = value;
+    if (response.ret !== 0)
+        return undefined;
+    return normalizeStatus(response.enable);
+}
+function requestStatus(opts, requestedAt) {
+    var _a, _b;
+    const request = (_a = opts.request) !== null && _a !== void 0 ? _a : getRequest();
+    if (!request)
+        return Promise.resolve(undefined);
+    const timeoutMs = (_b = opts.timeoutMs) !== null && _b !== void 0 ? _b : REPORT_CONTROL_TIMEOUT_MS;
+    return new Promise((resolve) => {
+        var _a;
         let settled = false;
-        const finish = (r) => {
+        const finish = (status) => {
             if (settled)
                 return;
             settled = true;
-            resolve(r);
+            clearTimeout(timer);
+            resolve(status);
         };
-        const timer = setTimeout(() => finish(DEFAULT_RESULT), timeoutMs);
-        tryRun(() => u.getNetworkType({
-            success: (res) => {
-                var _a;
-                clearTimeout(timer);
-                const raw = (_a = res === null || res === void 0 ? void 0 : res.networkType) !== null && _a !== void 0 ? _a : '';
-                finish({ net: normalizeNet(raw), raw });
-            },
-            fail: () => {
-                clearTimeout(timer);
-                finish(DEFAULT_RESULT);
-            },
-        }), undefined);
-    });
-}
-/**
- * 订阅网络变化。返回 unsubscribe 函数，方便测试与运行时解绑。
- *
- * 注意：私有版直接调 `uni.onNetworkStatusChange` 但没有解绑，导致 nvue 多次 install 时
- * 会注册多个回调（缺陷 #16）。公有版返回 unsubscribe 强制调用方持有；
- * `runtime/install.ts` 会保证 install 多次时复用单实例。
- */
-function onChange(cb) {
-    const u = getUni$1();
-    if (!u || typeof u.onNetworkStatusChange !== 'function') {
-        return () => {
-            /* noop */
-        };
-    }
-    const wrapped = (res) => {
-        var _a;
-        const raw = (_a = res === null || res === void 0 ? void 0 : res.networkType) !== null && _a !== void 0 ? _a : '';
-        const net = (res === null || res === void 0 ? void 0 : res.isConnected) === false ? 'none' : normalizeNet(raw);
-        tryRun(() => cb({ net, raw }), undefined);
-    };
-    // 注册本身也兜底：个别端 onNetworkStatusChange 同步抛错不应冒泡到调用方（与解绑对称）。
-    tryRun(() => u.onNetworkStatusChange(wrapped), undefined);
-    return () => {
-        if (typeof u.offNetworkStatusChange === 'function') {
-            tryRun(() => u.offNetworkStatusChange(wrapped), undefined);
+        const timer = setTimeout(() => finish(undefined), timeoutMs);
+        try {
+            request({
+                url: (_a = opts.url) !== null && _a !== void 0 ? _a : REPORT_CONTROL_URL,
+                method: 'GET',
+                data: {
+                    usv: opts.usv,
+                    conf: JSON.stringify({ ak: opts.appId }),
+                    // 控制接口链路存在按完整 URL 缓存的中间层；固定查询串会在控制台
+                    // 切换后继续命中旧值。时间戳只用于去缓存，不参与服务端判定。
+                    t: String(requestedAt),
+                },
+                timeout: timeoutMs,
+                success: (res) => {
+                    const statusCode = res === null || res === void 0 ? void 0 : res.statusCode;
+                    if (typeof statusCode === 'number' &&
+                        (statusCode < 200 || statusCode >= 300)) {
+                        finish(undefined);
+                        return;
+                    }
+                    finish(parseResponse(res === null || res === void 0 ? void 0 : res.data));
+                },
+                fail: () => finish(undefined),
+            });
         }
-    };
-}
-
-/**
- * 公有版网络门闸（仅 `src/public` 使用，不与私有版 core 共用）。
- *
- * 能力：
- *   1. `isNetworkOffline()`：基于 `uni.getNetworkType` 判断当前是否无网；
- *   2. `onNetworkOnline(cb)`：基于 `uni.onNetworkStatusChange`，在恢复有网时回调。
- *
- * 判定：`net === 'none'` 为无网；`unknown` **不**当无网（避免误挂起）。
- */
-/**
- * 根据 NetResult 判断是否无网。
- */
-function isOfflineNetResult(r) {
-    return r.net === 'none';
-}
-/**
- * 先检查当前网络是否不可用。
- */
-function isNetworkOffline() {
-    return __awaiter(this, void 0, void 0, function* () {
-        const r = yield getNet();
-        return isOfflineNetResult(r);
+        catch (_b) {
+            finish(undefined);
+        }
     });
 }
+function refreshStatus(opts, checkedAt) {
+    const key = refreshKey(opts);
+    const inFlight = refreshing.get(key);
+    if (inFlight)
+        return inFlight;
+    const current = requestStatus(opts, checkedAt).then((status) => {
+        if (status === undefined)
+            return true;
+        storage.batchSet({
+            [REPORT_STATUS_KEY]: status,
+            [REPORT_STATUS_TIME_KEY]: checkedAt,
+        });
+        return status === 1;
+    });
+    refreshing.set(key, current);
+    const clear = () => {
+        if (refreshing.get(key) === current)
+            refreshing.delete(key);
+    };
+    void current.then(clear, clear);
+    return current;
+}
 /**
- * 监听网络恢复为可用。返回 unsubscribe。
+ * 判断服务端当前是否允许上报。
  *
- * @param cb 变为有网时触发（wifi/4g/...）；无网变化不触发。
+ * 有缓存时立即使用缓存；缓存超过 24 小时则后台刷新，刷新结果从下一次发送开始生效。
+ * 无缓存时等待首次查询完成，确保服务端关闭可以在第一批数据发送前生效。
  */
-function onNetworkOnline(cb) {
-    return onChange((r) => {
-        if (isOfflineNetResult(r))
-            return;
-        cb();
+function isReportEnabled(opts) {
+    return __awaiter(this, void 0, void 0, function* () {
+        var _a, _b;
+        const now = ((_a = opts.nowMs) !== null && _a !== void 0 ? _a : Date.now)();
+        const status = normalizeStatus(storage.get(REPORT_STATUS_KEY));
+        const checkedAt = normalizeTime(storage.get(REPORT_STATUS_TIME_KEY));
+        if (status === undefined) {
+            return refreshStatus(opts, now);
+        }
+        const ttl = (_b = opts.cacheTtlMs) !== null && _b !== void 0 ? _b : REPORT_CONTROL_CACHE_TTL_MS;
+        if (checkedAt === undefined || now - checkedAt > ttl) {
+            void refreshStatus(opts, now);
+        }
+        return status === 1;
     });
 }
 
@@ -6119,6 +6552,9 @@ function rollback(snapshot) {
  * 当前桶内事件总数（按 lt 加总）。
  */
 function size() {
+    // 冷启时 collector 会先用 size() 判空，再决定是否执行 flush()。这里必须
+    // 与 flush/enqueue 一样先恢复持久化镜像，否则 storage 中有数据也会被误判为空。
+    restoreOnce();
     let n = 0;
     for (const lt of Object.keys(state.bucket)) {
         n += state.bucket[lt].length;
@@ -6294,12 +6730,17 @@ function markAttempt(id) {
  *   - 单例：`StatApp.getInstance()` 全局唯一；`__resetStatApp()` 仅供测试。
  */
 let instance = null;
+const MAX_DEFERRED_REPORTS = 100;
 class StatApp {
     constructor() {
         /** install 幂等哨兵。 */
         this.installed = false;
         /** 已生效的协议版本（'1' / '2' / 'image'）。 */
         this.statVersion = 'image';
+        /** Vapor setup 早于 onLaunch 时的短暂内存队列。 */
+        this.deferredReports = [];
+        this.deferReportsUntilSession = false;
+        this.deferredReportsWarningShown = false;
     }
     static getInstance() {
         if (!instance)
@@ -6319,6 +6760,7 @@ class StatApp {
         const cfg = this.normalizeConfig(config);
         this.config = cfg;
         this.statVersion = cfg.version;
+        this.deferReportsUntilSession = overrides.deferReportsUntilSession === true;
         tryRun(() => configure$1({
             backgroundTimeoutSec: cfg.backgroundTimeoutSec,
             pageInactiveTimeoutSec: cfg.pageInactiveTimeoutSec,
@@ -6363,8 +6805,7 @@ class StatApp {
         this.collectorDeps = this.buildCollectorDeps(cfg, (_e = overrides.collectorDepsPatch) !== null && _e !== void 0 ? _e : {});
         this.collector = createCollector(this.collectorDeps);
         if (!overrides.skipInterceptors) {
-            const c = this.collector;
-            this.uninstallInterceptors = tryRun(() => installAllInterceptors({ report: (i) => c.report(i) }), undefined);
+            this.uninstallInterceptors = tryRun(() => installAllInterceptors({ report: (i) => this.reportInput(i) }), undefined);
         }
         if (!overrides.skipRecoverRetry) {
             void this.collector
@@ -6405,13 +6846,13 @@ class StatApp {
             : value === undefined
                 ? ''
                 : String(value);
-        this.collector.report({
+        this.reportInput({
             lt: LT.Event,
             custom: { e_n: type, e_v: ev },
         });
     }
     /** 上报 onError 捕获的错误。 */
-    reportError(err) {
+    reportError(err, eventTimeSec) {
         var _a;
         if (!this.installed || !this.collector)
             return;
@@ -6420,7 +6861,39 @@ class StatApp {
             : typeof err === 'string'
                 ? err
                 : tryRun(() => JSON.stringify(err), '');
-        this.collector.report({ lt: LT.Error, errMsg });
+        this.reportInput({ lt: LT.Error, errMsg, t: eventTimeSec });
+    }
+    /** 首个 session 前统一暂存事件；非 Vapor 直接透传 collector。 */
+    reportInput(input) {
+        if (!this.collector)
+            return;
+        const pageContext = input.lt === LT.Event || input.lt === LT.Error
+            ? getCurrentStatPageContext()
+            : undefined;
+        const item = Object.assign({}, pageContext, input, input.t === undefined ? { t: nowSec() } : undefined);
+        // Vapor setup 可能读到上次进程持久化的 session；在本次 onLaunch 明确释放前
+        // 必须无条件暂存，否则 setup 事件会带旧 sid，与同批 lt=1 的新 sid 不一致。
+        if (this.deferReportsUntilSession) {
+            if (this.deferredReports.length >= MAX_DEFERRED_REPORTS) {
+                if (!this.deferredReportsWarningShown) {
+                    this.deferredReportsWarningShown = true;
+                    logger.warn('[vapor] 启动前事件暂存超过上限，后续事件已丢弃，请检查 uni.onBeforeAppRoute 是否可用', 'limit=' + MAX_DEFERRED_REPORTS);
+                }
+                return;
+            }
+            this.deferredReports.push(item);
+            return;
+        }
+        this.collector.report(item);
+    }
+    /** onLaunch 建立 session 后释放 setup 阶段暂存的事件。 */
+    releaseDeferredReports() {
+        if (!this.collector || !getSnapshot())
+            return;
+        this.deferReportsUntilSession = false;
+        const pending = this.deferredReports.splice(0);
+        for (const input of pending)
+            this.collector.report(input);
     }
     /** 取 collector，供 lifecycleHooks 调度生命周期事件。 */
     getCollector() {
@@ -6467,7 +6940,11 @@ class StatApp {
         this.cloudChannel = undefined;
         this.imageChannel = undefined;
         this.config = undefined;
+        this.deferredReports = [];
+        this.deferReportsUntilSession = false;
+        this.deferredReportsWarningShown = false;
         this.installed = false;
+        logger.setReportingEnabled(true);
     }
     /**
      * 解析上行渠道字段 `ch`。
@@ -6486,7 +6963,8 @@ class StatApp {
         return '';
     }
     resolveFirstFlushDeferMs() {
-        if (getRawPlatform() === 'mp-weixin' && MP_WEIXIN_USE_PRELOAD_ASSETS_REPORT) {
+        if (getRawPlatform() === 'mp-weixin' &&
+            MP_WEIXIN_USE_PRELOAD_ASSETS_REPORT) {
             return MP_WEIXIN_PRELOAD_FIRST_FLUSH_DELAY_MS;
         }
         if (isApp() && !getAppChannel()) {
@@ -6517,6 +6995,14 @@ class StatApp {
      */
     buildCollectorDeps(cfg, patch) {
         const platformShort = getPlatform();
+        const initialLocale = tryRun(() => getLocaleAndScreen(), {
+            lang: '',
+            ww: 0,
+            wh: 0,
+            sw: 0,
+            sh: 0,
+            pr: 1,
+        });
         const builder = createStatDataBuilder({
             config: {
                 ak: cfg.ak,
@@ -6543,14 +7029,17 @@ class StatApp {
                 statusBarHeight: 0,
                 osP: '',
             }),
-            locale: tryRun(() => getLocaleAndScreen(), {
-                lang: '',
-                ww: 0,
-                wh: 0,
-                sw: 0,
-                sh: 0,
-                pr: 1,
-            }),
+            locale: initialLocale,
+            resolveLocale: isVaporStatRuntime()
+                ? () => {
+                    const current = tryRun(() => getLocaleAndScreen(), initialLocale);
+                    if (current.ww <= 0)
+                        current.ww = current.sw;
+                    if (current.wh <= 0)
+                        current.wh = current.sh;
+                    return current;
+                }
+                : undefined,
             device: {
                 // 惰性解析：每次 build 时再调 getUuid()，避免 install 过早（uni 运行时未就绪）冻结临时值。
                 get uuid() {
@@ -6573,6 +7062,7 @@ class StatApp {
                 flush: flush,
                 rollback: rollback,
                 shouldFlush: shouldFlush,
+                size: size,
             },
             serializer: { handleData },
             selectChannel: () => selectChannel({
@@ -6605,6 +7095,15 @@ class StatApp {
             nowSec,
             firstFlushDeferMs: this.resolveFirstFlushDeferMs(),
             isNetworkOffline,
+            isReportEnabled: () => isReportEnabled({
+                appId: cfg.ak,
+                usv: STAT_VERSION_PUBLIC,
+                nowMs,
+            }).then((enabled) => {
+                if (this.installed)
+                    logger.setReportingEnabled(enabled);
+                return enabled;
+            }),
         };
         return Object.assign(base, patch);
     }
@@ -6841,6 +7340,8 @@ let vueMixinMounted = false;
 let vueMixinRetryTimer;
 /** install 是否已经触发过（不论成功失败）。 */
 let bootstrapped = false;
+/** 使 reset / 热重载前发出的异步开关结果失效。 */
+let bootstrapGeneration = 0;
 /** 已注册到全局的 unbind，便于 __reset。 */
 let lastUnbind;
 /** 晚就绪时重试 `uni.onAppShow` 的定时器。 */
@@ -6851,9 +7352,13 @@ let uniHookRetryTimer;
  * 失败任意子步骤都吞掉日志，不抛回。
  */
 function installPublicStat(opts = {}) {
+    var _a;
     if (bootstrapped)
         return;
     bootstrapped = true;
+    const generation = ++bootstrapGeneration;
+    // 服务端开关确认前保持 SDK 自身静默；fail-open / enable=1 后恢复。
+    logger.setReportingEnabled(false);
     // 优先级：opts.config（手动覆盖） > manifest.uniStatistics（plugin 注入） > 默认值。
     // 这样业务/灰度同学既能在 manifest 里改超时阈值（生产路径），
     // 也能用 installPublicStat({ config: {...} }) 在测试环境强行覆盖（接入调试）。
@@ -6861,39 +7366,56 @@ function installPublicStat(opts = {}) {
     const fromManifest = readManifestStatConfig();
     const finalConfig = Object.assign({}, fromManifest, opts.config);
     const app = getStatApp();
-    tryRun(() => app.install(finalConfig, opts.overrides), undefined);
-    // 启动摘要：与生命周期解耦，保证 StatApp.install 完成后立刻可打印（不依赖 uni 是否已挂载）。
-    tryRun(() => {
-        var _a, _b, _c;
-        const cfgBoot = app.getConfig();
-        const appName = process.env.UNI_APP_NAME || '';
-        const injected = parseInjectedUniStatistics();
-        const bootBase = {
-            channel: (_a = cfgBoot === null || cfgBoot === void 0 ? void 0 : cfgBoot.version) !== null && _a !== void 0 ? _a : 'image',
-            reportIntervalSec: (_b = cfgBoot === null || cfgBoot === void 0 ? void 0 : cfgBoot.reportIntervalSec) !== null && _b !== void 0 ? _b : 0,
-            ak: (_c = cfgBoot === null || cfgBoot === void 0 ? void 0 : cfgBoot.ak) !== null && _c !== void 0 ? _c : '',
-            appName,
-            debugFromManifest: process.env.UNI_STAT_DEBUG === 'true' ||
-                process.env.UNI_STAT_DEBUG === true,
-        };
-        // 仅当 manifest 显式配置了超时项时才在 debug 启动摘要中展示（默认值 300/1800 不刷屏）。
-        if (injected != null) {
-            if (injected.backgroundTimeout != null ||
-                injected.backgroundTimeoutSec != null) {
-                bootBase.backgroundTimeoutSec = cfgBoot === null || cfgBoot === void 0 ? void 0 : cfgBoot.backgroundTimeoutSec;
+    tryRun(() => app.install(finalConfig, Object.assign({}, opts.overrides, {
+        deferReportsUntilSession: opts.vapor === true,
+    })), undefined);
+    // 启动摘要必须等待服务端开关：关闭态对用户应完全静默。
+    const cfgBoot = app.getConfig();
+    void isReportEnabled({
+        appId: (_a = cfgBoot === null || cfgBoot === void 0 ? void 0 : cfgBoot.ak) !== null && _a !== void 0 ? _a : '',
+        usv: STAT_VERSION_PUBLIC,
+        nowMs,
+    })
+        .catch(() => true)
+        .then((enabled) => {
+        if (!bootstrapped || generation !== bootstrapGeneration)
+            return;
+        logger.setReportingEnabled(enabled);
+        if (!enabled)
+            return;
+        tryRun(() => {
+            var _a, _b, _c;
+            const appName = process.env.UNI_APP_NAME || '';
+            const injected = parseInjectedUniStatistics();
+            const bootBase = {
+                channel: (_a = cfgBoot === null || cfgBoot === void 0 ? void 0 : cfgBoot.version) !== null && _a !== void 0 ? _a : 'image',
+                reportIntervalSec: (_b = cfgBoot === null || cfgBoot === void 0 ? void 0 : cfgBoot.reportIntervalSec) !== null && _b !== void 0 ? _b : 0,
+                ak: (_c = cfgBoot === null || cfgBoot === void 0 ? void 0 : cfgBoot.ak) !== null && _c !== void 0 ? _c : '',
+                appName,
+                debugFromManifest: process.env.UNI_STAT_DEBUG === 'true' ||
+                    process.env.UNI_STAT_DEBUG === true,
+            };
+            // 仅当 manifest 显式配置了超时项时才在 debug 启动摘要中展示（默认值 300/1800 不刷屏）。
+            if (injected != null) {
+                if (injected.backgroundTimeout != null ||
+                    injected.backgroundTimeoutSec != null) {
+                    bootBase.backgroundTimeoutSec = cfgBoot === null || cfgBoot === void 0 ? void 0 : cfgBoot.backgroundTimeoutSec;
+                }
+                if (injected.pageInactiveTimeout != null ||
+                    injected.pageInactiveTimeoutSec != null) {
+                    bootBase.pageInactiveTimeoutSec = cfgBoot === null || cfgBoot === void 0 ? void 0 : cfgBoot.pageInactiveTimeoutSec;
+                }
             }
-            if (injected.pageInactiveTimeout != null ||
-                injected.pageInactiveTimeoutSec != null) {
-                bootBase.pageInactiveTimeoutSec = cfgBoot === null || cfgBoot === void 0 ? void 0 : cfgBoot.pageInactiveTimeoutSec;
-            }
-        }
-        // #ifndef VUE3
-        logBoot(Object.assign({}, bootBase, { vueMode: 'Vue2' }));
-        // #endif
-        // #ifdef VUE3
-        logBoot(Object.assign({}, bootBase, { vueMode: 'Vue3' }));
-        // #endif
-    }, undefined);
+            // #ifndef VUE3
+            logBoot(Object.assign({}, bootBase, { vueMode: 'Vue2' }));
+            // #endif
+            // #ifdef VUE3
+            logBoot(Object.assign({}, bootBase, {
+                vueMode: opts.vapor ? 'Vapor' : 'Vue3',
+            }));
+            // #endif
+        }, undefined);
+    });
     /**
      * 装配 vue mixin 与 uni 生命周期；与 logBoot 解耦，便于在 uni 晚就绪时延后执行。
      */
@@ -6923,7 +7445,14 @@ function installPublicStat(opts = {}) {
             scheduleUniAppHookRetry(() => tryBindUniAppLifecycle(app, lifecycleOpts));
         }
     };
-    finishLifecycleInstall();
+    if (opts.vapor) {
+        if (!opts.skipUniReport) {
+            tryRun(() => mountUniReport(app), undefined);
+        }
+    }
+    else {
+        finishLifecycleInstall();
+    }
 }
 /**
  * 仅 Vue3 小程序等重试 `uni.onAppShow` / `onAppHide`；Vue2 不调用。
@@ -7034,6 +7563,7 @@ function scheduleVueAppMixinRetry(mixin) {
  *
  * @returns 是否注入成功
  */
+// #ifndef VUE3
 function mountVue2GlobalMixin(mixin) {
     var _a;
     // eslint-disable-next-line no-restricted-globals
@@ -7046,6 +7576,7 @@ function mountVue2GlobalMixin(mixin) {
     logger.warn('[uni统计 2.0] Vue2: vue.mixin 不可用，请检查是否已安装 vue 依赖');
     return false;
 }
+// #endif
 /**
  * 把 `uni.report` 桥到 StatApp.report。
  *
@@ -7054,16 +7585,24 @@ function mountVue2GlobalMixin(mixin) {
  */
 function mountUniReport(app) {
     var _a;
+    const report = (type, value) => {
+        app.report(type, value);
+    };
+    // App-Plus 的模块级 `uni` 与 globalThis.uni 可能不是同一引用，必须字面量挂载。
+    tryRun(() => {
+        if (typeof uni === 'object' && uni)
+            uni.report = report;
+    }, undefined);
     const g = getGlobalObject();
     const u = ((_a = getUni()) !== null && _a !== void 0 ? _a : g.uni);
     if (!u || typeof u !== 'object')
         return;
-    u.report = (type, value) => {
-        app.report(type, value);
-    };
+    u.report = report;
 }
 /** 仅供测试：重置 install 哨兵；调用方应同时调 `__resetStatApp()`。 */
 function __resetInstall() {
+    bootstrapGeneration++;
+    logger.setReportingEnabled(true);
     if (uniHookRetryTimer) {
         clearTimeout(uniHookRetryTimer);
         uniHookRetryTimer = undefined;
@@ -7079,18 +7618,362 @@ function __resetInstall() {
     bootstrapped = false;
 }
 
+const SHARED_KEY = '__UNI_STAT_VAPOR_BRIDGE__';
+const MAX_ROUTE_EVENT_IDS = 100;
+const MAX_PRE_LAUNCH_EVENTS = 100;
+const ROUTE_OPEN_TYPES = new Set([
+    'appLaunch',
+    'navigateTo',
+    'navigateBack',
+    'redirectTo',
+    'reLaunch',
+    'switchTab',
+]);
+let fallbackSharedState;
+function createSharedState() {
+    return {
+        beforeRouteBound: false,
+        routeBound: false,
+        beforeRouteWarningShown: false,
+        routeWarningShown: false,
+        lifecycleWarningShown: false,
+        lifecycleStarted: false,
+    };
+}
+function getSharedState() {
+    const globalObject = getGlobalObject();
+    const current = globalObject[SHARED_KEY];
+    if (current)
+        return current;
+    if (fallbackSharedState)
+        return fallbackSharedState;
+    const created = createSharedState();
+    fallbackSharedState = created;
+    try {
+        Object.defineProperty(globalObject, SHARED_KEY, {
+            configurable: true,
+            value: created,
+        });
+        return created;
+    }
+    catch (_error) {
+        return created;
+    }
+}
+function eventTimeSec(timeMs) {
+    return Math.floor(timeMs / 1000);
+}
+function normalizePath(path) {
+    return path.startsWith('/') ? path.slice(1) : path;
+}
+function queryEntries(query) {
+    return Object.keys(query).map((key) => { var _a; return [key, String((_a = query[key]) !== null && _a !== void 0 ? _a : '')]; });
+}
+function encodeRouteQuery(value, isH5) {
+    const encoded = encodeURIComponent(value);
+    return isH5 ? encodeURIComponent(encoded) : encoded;
+}
+function toRouteSnapshot(event) {
+    var _a;
+    if (event.notFound === true ||
+        !ROUTE_OPEN_TYPES.has(event.openType) ||
+        typeof event.path !== 'string' ||
+        event.path.length === 0) {
+        return;
+    }
+    const path = normalizePath(event.path);
+    const platform = getPlatform();
+    const isH5 = platform === 'h5';
+    // 公有版 Web / 微信小程序的页面路径均以 `/` 开头；App 保持无前导斜杠。
+    const pathPrefix = isH5 || platform === 'wx' ? '/' : '';
+    const entries = queryEntries((_a = event.query) !== null && _a !== void 0 ? _a : {});
+    const query = entries
+        .map(([key, value]) => `${encodeRouteQuery(key, isH5)}=${encodeRouteQuery(value, isH5)}`)
+        .join('&');
+    const sortedEntries = entries
+        .slice()
+        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    const key = `${path}?${JSON.stringify(sortedEntries)}`;
+    return {
+        path,
+        fullPath: `${pathPrefix}${path}${query ? `?${query}` : ''}`,
+        key,
+        timeMs: typeof event.timeStamp === 'number' && Number.isFinite(event.timeStamp)
+            ? event.timeStamp
+            : Date.now(),
+    };
+}
+function pageVm(route) {
+    return {
+        mpType: 'page',
+        route: route.path,
+        $page: { route: route.path, fullPath: route.fullPath },
+    };
+}
+function lifecycleOptions(app) {
+    var _a, _b;
+    const config = app.getConfig();
+    return {
+        enablePush: (_a = config === null || config === void 0 ? void 0 : config.enablePush) !== null && _a !== void 0 ? _a : false,
+        enablePageLog: (_b = config === null || config === void 0 ? void 0 : config.enablePageLog) !== null && _b !== void 0 ? _b : true,
+    };
+}
+function createVaporSink(app) {
+    const opts = lifecycleOptions(app);
+    const pending = [];
+    const seenRouteIds = new Set();
+    const routeIdOrder = [];
+    let launched = false;
+    let foreground = false;
+    let backgrounded = false;
+    let activeRoute;
+    let routePrepared = false;
+    let pendingRoute;
+    let resumeRouteKey;
+    const rememberRouteId = (id) => {
+        if (!id)
+            return true;
+        if (seenRouteIds.has(id))
+            return false;
+        seenRouteIds.add(id);
+        routeIdOrder.push(id);
+        if (routeIdOrder.length > MAX_ROUTE_EVENT_IDS) {
+            seenRouteIds.delete(routeIdOrder.shift());
+        }
+        return true;
+    };
+    const startPage = (route, timeMs) => {
+        if (activeRoute && !routePrepared)
+            handlePageHide(app, pageVm(activeRoute));
+        handlePageShow(app, pageVm(route), opts, eventTimeSec(timeMs));
+        activeRoute = route;
+        routePrepared = false;
+    };
+    const prepareRoute = (event) => {
+        if (routePrepared ||
+            !foreground ||
+            !activeRoute ||
+            !toRouteSnapshot(event)) {
+            return;
+        }
+        handlePageHide(app, pageVm(activeRoute));
+        routePrepared = true;
+    };
+    const processRoute = (event, fallbackTimeMs) => {
+        if (!rememberRouteId(event.routeEventId))
+            return;
+        const route = toRouteSnapshot(event);
+        if (!route)
+            return;
+        if (!foreground) {
+            pendingRoute = route;
+            return;
+        }
+        if (resumeRouteKey) {
+            const isSameResume = !routePrepared && resumeRouteKey === route.key;
+            resumeRouteKey = undefined;
+            if (isSameResume) {
+                activeRoute = route;
+                routePrepared = false;
+                return;
+            }
+        }
+        startPage(route, route.timeMs || fallbackTimeMs);
+    };
+    const processShow = (value, timeMs) => {
+        var _a;
+        if (foreground)
+            return;
+        const resumed = backgrounded;
+        const route = pendingRoute !== null && pendingRoute !== void 0 ? pendingRoute : activeRoute;
+        handleAppShow(app, { scene: value.scene, path: (_a = route === null || route === void 0 ? void 0 : route.path) !== null && _a !== void 0 ? _a : value.path }, opts, eventTimeSec(timeMs), true);
+        foreground = true;
+        backgrounded = false;
+        if (route && (resumed || pendingRoute)) {
+            startPage(route, timeMs);
+        }
+        if (resumed && route) {
+            resumeRouteKey = route.key;
+        }
+        pendingRoute = undefined;
+    };
+    const processHide = (timeMs) => {
+        if (!foreground)
+            return;
+        if (activeRoute && !routePrepared)
+            handlePageHide(app, pageVm(activeRoute));
+        handleAppHide(app, opts, eventTimeSec(timeMs));
+        foreground = false;
+        backgrounded = true;
+        resumeRouteKey = undefined;
+        // 后台前旧页已经收尾；恢复同页或采用后台最终路由时只需重新 show。
+        routePrepared = !!activeRoute;
+    };
+    const process = (event) => {
+        if (event.type === 'show')
+            processShow(event.value, event.timeMs);
+        else if (event.type === 'hide')
+            processHide(event.timeMs);
+        else if (event.type === 'error') {
+            // uni-app x 会先把原始异常送入原生异常通路；SDK 再异步重抛会被
+            // onError 包装成新对象反复回调，造成 lt=31 上报死循环。
+            handleError(app, event.value, eventTimeSec(event.timeMs), false);
+        }
+        else
+            processRoute(event.value, event.timeMs);
+    };
+    const enqueueOrProcess = (event) => {
+        if (!launched) {
+            if (pending.length < MAX_PRE_LAUNCH_EVENTS)
+                pending.push(event);
+            return;
+        }
+        process(event);
+    };
+    return {
+        launch(value, timeMs) {
+            if (launched)
+                return;
+            handleLaunch(app, value, opts, eventTimeSec(timeMs));
+            app.releaseDeferredReports();
+            launched = true;
+            pending.splice(0).forEach(process);
+        },
+        show(value, timeMs) {
+            enqueueOrProcess({ type: 'show', value, timeMs });
+        },
+        hide(timeMs) {
+            enqueueOrProcess({ type: 'hide', timeMs });
+        },
+        error(value, timeMs) {
+            enqueueOrProcess({ type: 'error', value, timeMs });
+        },
+        beforeRoute(value) {
+            if (launched)
+                prepareRoute(value);
+        },
+        route(value) {
+            enqueueOrProcess({
+                type: 'route',
+                value,
+                timeMs: typeof value.timeStamp === 'number' ? value.timeStamp : Date.now(),
+            });
+        },
+    };
+}
+function bindRoute(shared) {
+    const runtime = resolveUniRuntime();
+    if (!shared.beforeRouteBound) {
+        if (typeof (runtime === null || runtime === void 0 ? void 0 : runtime.onBeforeAppRoute) !== 'function') {
+            if (!shared.beforeRouteWarningShown) {
+                shared.beforeRouteWarningShown = true;
+                logger.warn('[vapor] uni.onBeforeAppRoute 不可用，应用启动统计未启用');
+            }
+        }
+        else {
+            shared.beforeRouteCallback = (event) => {
+                var _a, _b, _c, _d, _e;
+                const current = getSharedState();
+                (_a = current.sink) === null || _a === void 0 ? void 0 : _a.beforeRoute(event);
+                if (current.lifecycleStarted)
+                    return;
+                current.lifecycleStarted = true;
+                try {
+                    const options = (_c = (_b = runtime.getLaunchOptionsSync) === null || _b === void 0 ? void 0 : _b.call(runtime)) !== null && _c !== void 0 ? _c : {};
+                    (_d = current.sink) === null || _d === void 0 ? void 0 : _d.launch(options, Date.now());
+                    (_e = current.sink) === null || _e === void 0 ? void 0 : _e.show(options, Date.now());
+                    uniApp.onAppShow((value) => { var _a; return (_a = getSharedState().sink) === null || _a === void 0 ? void 0 : _a.show(value !== null && value !== void 0 ? value : {}, Date.now()); });
+                    uniApp.onAppHide(() => { var _a; return (_a = getSharedState().sink) === null || _a === void 0 ? void 0 : _a.hide(Date.now()); });
+                    uniApp.onError((value) => { var _a; return (_a = getSharedState().sink) === null || _a === void 0 ? void 0 : _a.error(value, Date.now()); });
+                }
+                catch (error) {
+                    if (!current.lifecycleWarningShown) {
+                        current.lifecycleWarningShown = true;
+                        logger.warn('[vapor] 应用生命周期初始化失败，部分统计可能缺失', error);
+                    }
+                }
+            };
+            try {
+                runtime.onBeforeAppRoute(shared.beforeRouteCallback);
+                shared.beforeRouteBound = true;
+            }
+            catch (error) {
+                shared.beforeRouteCallback = undefined;
+                if (!shared.beforeRouteWarningShown) {
+                    shared.beforeRouteWarningShown = true;
+                    logger.warn('[vapor] uni.onBeforeAppRoute 注册失败，应用启动统计未启用', error);
+                }
+            }
+        }
+    }
+    if (shared.routeBound)
+        return;
+    if (!runtime || typeof runtime.onAppRoute !== 'function') {
+        if (!shared.routeWarningShown) {
+            shared.routeWarningShown = true;
+            logger.warn('[vapor] uni.onAppRoute 不可用，页面统计已停用');
+        }
+        return;
+    }
+    shared.routeCallback = (event) => { var _a; return (_a = getSharedState().sink) === null || _a === void 0 ? void 0 : _a.route(event); };
+    try {
+        runtime.onAppRoute(shared.routeCallback);
+        shared.routeBound = true;
+    }
+    catch (error) {
+        shared.routeCallback = undefined;
+        if (!shared.routeWarningShown) {
+            shared.routeWarningShown = true;
+            logger.warn('[vapor] uni.onAppRoute 注册失败，页面统计已停用', error);
+        }
+    }
+}
+const vaporStat = {
+    install() {
+        var _a;
+        const shared = getSharedState();
+        shared.sink = (_a = shared.sink) !== null && _a !== void 0 ? _a : createVaporSink(getStatApp());
+        bindRoute(shared);
+    },
+};
+/** 单测用：解绑 route 并清空进程级桥接。 */
+function __resetVaporStat() {
+    const shared = getSharedState();
+    const runtime = resolveUniRuntime();
+    if (shared.beforeRouteCallback &&
+        typeof (runtime === null || runtime === void 0 ? void 0 : runtime.offBeforeAppRoute) === 'function') {
+        tryRun(() => runtime.offBeforeAppRoute(shared.beforeRouteCallback), undefined);
+    }
+    if (shared.routeCallback && typeof (runtime === null || runtime === void 0 ? void 0 : runtime.offAppRoute) === 'function') {
+        tryRun(() => runtime.offAppRoute(shared.routeCallback), undefined);
+    }
+    const globalObject = getGlobalObject();
+    tryRun(() => Reflect.deleteProperty(globalObject, SHARED_KEY), false);
+    fallbackSharedState = undefined;
+}
+
 /**
  * 公有版统计入口。
  *
- * 与私有版 `src/index.js#main()` 等价：模块加载即触发安装。宿主无需手动调用，
- * 只需 `import '@dcloudio/uni-stat-public'`（或对应 dist 路径）即可。
+ * 与私有版 `src/index.js#main()` 等价：发行模式或本地 debug 模式下，模块加载即触发
+ * 安装。宿主无需手动调用，只需 import 对应运行时即可。
  *
  * 也对外导出 `installPublicStat / getStatApp` 以便调试或自定义场景手动重装。
  */
-// 自动安装：与私有版行为一致，加载即触发。
-installPublicStat();
+// 本地运行仅在 manifest 显式开启 debug 时安装；发行模式保持原行为。
+const shouldInstall = process.env.NODE_ENV !== 'development' ||
+    process.env.UNI_STAT_DEBUG === 'true' ||
+    process.env.UNI_STAT_DEBUG === true;
+if (shouldInstall) {
+    const vapor = process.env.UNI_STAT_VAPOR === 'true';
+    installPublicStat({ vapor });
+    if (vapor)
+        vaporStat.install();
+}
 
 exports.__resetInstall = __resetInstall;
 exports.__resetStatApp = __resetStatApp;
+exports.__resetVaporStat = __resetVaporStat;
 exports.getStatApp = getStatApp;
 exports.installPublicStat = installPublicStat;
+exports.vaporStat = vaporStat;
