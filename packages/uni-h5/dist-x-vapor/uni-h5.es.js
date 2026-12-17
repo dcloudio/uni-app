@@ -832,44 +832,7 @@ function initLongPress() {
   window.addEventListener("touchend", clearLongPressTimer, passiveOptions$2);
   window.addEventListener("touchcancel", clearLongPressTimer, passiveOptions$2);
 }
-function checkValue$1(value, defaultValue) {
-  const newValue = Number(value);
-  return isNaN(newValue) ? defaultValue : newValue;
-}
-const isApple$1 = () => /^Apple/.test(navigator.vendor);
-function getWindowWidth$1() {
-  const isApple2 = /^Apple/.test(navigator.vendor);
-  const screenFix = isApple2 && window.matchMedia("(orientation:landscape)").matches;
-  var screenWidth = screenFix ? Math.max(screen.width, screen.height) : screen.width;
-  var windowWidth = isApple2 ? Math.min(
-    window.innerWidth,
-    document.documentElement.clientWidth,
-    screenWidth
-  ) || screenWidth : Math.min(window.innerWidth, document.documentElement.clientWidth);
-  return windowWidth;
-}
-function useRem() {
-  const config = __uniConfig.globalStyle || {};
-  const maxWidth2 = checkValue$1(config.rpxCalcMaxDeviceWidth, 960);
-  const baseWidth2 = checkValue$1(config.rpxCalcBaseDeviceWidth, 375);
-  function updateRem() {
-    let width = getWindowWidth$1();
-    width = width <= maxWidth2 ? width : baseWidth2;
-    document.documentElement.style.fontSize = width / 23.4375 + "px";
-  }
-  updateRem();
-  document.addEventListener("DOMContentLoaded", updateRem);
-  window.addEventListener("load", updateRem);
-  window.addEventListener("resize", updateRem);
-  if (isApple$1()) {
-    window.addEventListener("orientationchange", () => {
-      updateRem();
-      setTimeout(updateRem, 50);
-    });
-  }
-}
 function initView() {
-  useRem();
   if (__UNI_FEATURE_LONGPRESS__) {
     initLongPress();
   }
@@ -4494,9 +4457,6 @@ const BASE_DEVICE_WIDTH = 750;
 let isIOS$1 = false;
 let deviceWidth = 0;
 let deviceDPR = 0;
-let maxWidth = 960;
-let baseWidth = 375;
-let includeWidth = 750;
 function checkDeviceWidth() {
   let windowWidth, pixelRatio, platform;
   {
@@ -4509,33 +4469,17 @@ function checkDeviceWidth() {
   deviceDPR = pixelRatio;
   isIOS$1 = platform === "ios";
 }
-function checkValue(value, defaultValue) {
-  const newValue = Number(value);
-  return isNaN(newValue) ? defaultValue : newValue;
-}
-function checkMaxWidth() {
-  const config = __uniConfig.globalStyle || {};
-  maxWidth = checkValue(config.rpxCalcMaxDeviceWidth, 960);
-  baseWidth = checkValue(config.rpxCalcBaseDeviceWidth, 375);
-  includeWidth = checkValue(config.rpxCalcBaseDeviceWidth, 750);
-}
 const upx2px = /* @__PURE__ */ defineSyncApi(
   API_UPX2PX,
   (number, newDeviceWidth) => {
     if (deviceWidth === 0) {
       checkDeviceWidth();
-      {
-        checkMaxWidth();
-      }
     }
     number = Number(number);
     if (number === 0) {
       return 0;
     }
-    let width = newDeviceWidth || deviceWidth;
-    {
-      width = number === includeWidth || width <= maxWidth ? width : baseWidth;
-    }
+    let width = newDeviceWidth || window.innerWidth;
     let result = number / BASE_DEVICE_WIDTH * width;
     if (result < 0) {
       result = -result;
@@ -5330,7 +5274,7 @@ class CanvasContext {
   setFontSize(fontSize) {
     console.log("initCanvasContextProperty implemented.");
   }
-  fillText(text2, x, y, maxWidth2) {
+  fillText(text2, x, y, maxWidth) {
     console.log("initCanvasContextProperty implemented.");
   }
   setTextAlign(align2) {
@@ -5345,7 +5289,7 @@ class CanvasContext {
   setGlobalAlpha(alpha) {
     console.log("initCanvasContextProperty implemented.");
   }
-  strokeText(text2, x, y, maxWidth2) {
+  strokeText(text2, x, y, maxWidth) {
     console.log("initCanvasContextProperty implemented.");
   }
   setTransform(scaleX, skewX, skewY, scaleY, translateX, translateY) {
@@ -5693,10 +5637,10 @@ const initCanvasContextProperty = /* @__PURE__ */ once(() => {
           };
         case "fillText":
         case "strokeText":
-          return function(text2, x, y, maxWidth2) {
+          return function(text2, x, y, maxWidth) {
             var data = [text2.toString(), x, y];
-            if (typeof maxWidth2 === "number") {
-              data.push(maxWidth2);
+            if (typeof maxWidth === "number") {
+              data.push(maxWidth);
             }
             this.actions.push({
               method: method2,
@@ -10897,7 +10841,7 @@ function initMediaQuery(minWidth, callback) {
 }
 function useMaxWidth(layoutState, rootRef) {
   const route = usePageRoute();
-  function checkMaxWidth2() {
+  function checkMaxWidth() {
     const windowWidth = document.body.clientWidth;
     const pages = getCurrentBasePages();
     let meta = {};
@@ -10910,19 +10854,19 @@ function useMaxWidth(layoutState, rootRef) {
         meta = routeOptions.meta;
       }
     }
-    const maxWidth2 = parseInt(String((hasOwn(meta, "maxWidth") ? meta.maxWidth : __uniConfig.globalStyle.maxWidth) || Number.MAX_SAFE_INTEGER));
+    const maxWidth = parseInt(String((hasOwn(meta, "maxWidth") ? meta.maxWidth : __uniConfig.globalStyle.maxWidth) || Number.MAX_SAFE_INTEGER));
     let showMaxWidth = false;
-    if (windowWidth > maxWidth2) {
+    if (windowWidth > maxWidth) {
       showMaxWidth = true;
     } else {
       showMaxWidth = false;
     }
-    if (showMaxWidth && maxWidth2) {
-      layoutState.marginWidth = (windowWidth - maxWidth2) / 2;
+    if (showMaxWidth && maxWidth) {
+      layoutState.marginWidth = (windowWidth - maxWidth) / 2;
       nextTick(() => {
         const rootEl = rootRef.value;
         if (rootEl) {
-          rootEl.setAttribute("style", "max-width:" + maxWidth2 + "px;margin:0 auto;");
+          rootEl.setAttribute("style", "max-width:" + maxWidth + "px;margin:0 auto;");
         }
       });
     } else {
@@ -10935,10 +10879,10 @@ function useMaxWidth(layoutState, rootRef) {
       });
     }
   }
-  watch([() => route.path], checkMaxWidth2);
+  watch([() => route.path], checkMaxWidth);
   onMounted(() => {
-    checkMaxWidth2();
-    window.addEventListener("resize", checkMaxWidth2);
+    checkMaxWidth();
+    window.addEventListener("resize", checkMaxWidth);
   });
 }
 function useState() {

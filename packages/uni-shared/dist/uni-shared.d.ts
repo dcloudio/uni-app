@@ -193,6 +193,12 @@ export declare const defaultRpx2Unit: {
     unitPrecision: number;
 };
 
+export declare const defaultWebVaporRpx2Unit: {
+    unit: string;
+    unitRatio: number;
+    unitPrecision: number;
+};
+
 declare type DictArray = [number, number][];
 
 export declare function dynamicSlotName(name: string): string;

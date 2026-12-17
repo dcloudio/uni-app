@@ -8751,7 +8751,8 @@ const upx2px = defineSyncApi(API_UPX2PX, (number, newDeviceWidth) => {
     if (number === 0) {
         return 0;
     }
-    let width = newDeviceWidth || deviceWidth;
+    // Web Vapor 跟随当前视口宽度，与 CSS 的 100vw 保持一致。
+    let width = newDeviceWidth || (deviceWidth);
     {
         width = number === includeWidth || width <= maxWidth ? width : baseWidth;
     }

@@ -2057,7 +2057,8 @@ function initVaporDataset(window) {
     }
 }
 
-const unitRE = /*#__PURE__*/ new RegExp(`"[^"]+"|'[^']+'|url\\([^)]+\\)|(\\d*\\.?\\d+)[r|u]px`, 'g');
+// 兼容完整的 cssText，跳过字符串、URL、自定义属性名及 var() 引用（含非 ASCII 和 CSS 转义）。
+const unitRE = /"[^"]+"|'[^']+'|url\([^)]+\)|--(?:[\w-]|[^\x00-\x7f]|\\(?:[\da-fA-F]{1,6}(?:\r\n|[ \t\r\n\f])?|[^\r\n\f]))+|(\d*\.?\d+)[ru]px/g;
 function toFixed(number, precision) {
     const multiplier = Math.pow(10, precision + 1);
     const wholeNumber = Math.floor(number * multiplier);
@@ -2066,6 +2067,11 @@ function toFixed(number, precision) {
 const defaultRpx2Unit = {
     unit: 'rem',
     unitRatio: 10 / 320,
+    unitPrecision: 5,
+};
+const defaultWebVaporRpx2Unit = {
+    unit: 'vw',
+    unitRatio: 100 / 750,
     unitPrecision: 5,
 };
 const defaultMiniProgramRpx2Unit = {
@@ -2180,21 +2186,12 @@ function scrollTo(scrollTop, duration, isH5) {
     scrollTo(duration);
 }
 
-// Web 样式转换沿用 createRpx2Unit 默认的 rem 比例和五位精度。
-// 跳过字符串、URL、自定义属性名及 var() 引用（含非 ASCII 和 CSS 转义），
-// 直接替换以保留 cssText 的重复声明与回退值，不解析或重建样式对象。
-const rpxRE = /"[^"]+"|'[^']+'|url\([^)]+\)|--(?:[\w-]|[^\x00-\x7f]|\\(?:[\da-fA-F]{1,6}(?:\r\n|[ \t\r\n\f])?|[^\r\n\f]))+|(\d*\.?\d+)[ru]px/g;
+const { unit, unitRatio, unitPrecision } = defaultWebVaporRpx2Unit;
+const rpx2unit = /*#__PURE__*/ createRpx2Unit(unit, unitRatio, unitPrecision);
 const hasRpxRE = /[ru]px/;
+// Web Vapor 模板、动态样式和 SSR 与样式表使用相同的换算规则。
 function normalizeRpx(value) {
-    if (!hasRpxRE.test(value))
-        return value;
-    return value.replace(rpxRE, (match, number) => {
-        if (!number)
-            return match;
-        const whole = Math.floor(parseFloat(number) * (10 / 320) * 1000000);
-        const result = (Math.round(whole / 10) * 10) / 1000000;
-        return result === 0 ? '0' : `${result}rem`;
-    });
+    return hasRpxRE.test(value) ? rpx2unit(value) : value;
 }
 
 const encode = encodeURIComponent;
@@ -3538,6 +3535,7 @@ exports.decodedQuery = decodedQuery;
 exports.defaultMiniProgramRpx2Unit = defaultMiniProgramRpx2Unit;
 exports.defaultNVueRpx2Unit = defaultNVueRpx2Unit;
 exports.defaultRpx2Unit = defaultRpx2Unit;
+exports.defaultWebVaporRpx2Unit = defaultWebVaporRpx2Unit;
 exports.dynamicSlotName = dynamicSlotName;
 exports.forcePatchProp = forcePatchProp;
 exports.formatConsoleArgs = formatConsoleArgs;
