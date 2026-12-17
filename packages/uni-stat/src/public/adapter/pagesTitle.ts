@@ -6,11 +6,16 @@
  *   - VUE2：`require('uni-pages?{"type":"style"}')` 在应用打包阶段解析 pages.json（公有版 dist
  *     拷贝进 Vue2 工程后无法依赖 define 注入，须与私有版同路径）。
  *
- * 运行时 `getPagesJsonNavigationTitle` 等价私有版 `get_page_name`。
+ * 运行时 `getPagesJsonNavigationTitle` 为公有上报提供 pages.json 配置标题。
  */
 
 /** VUE3 懒加载缓存；`undefined` 表示尚未解析。 */
 let titleMapCache: Record<string, string> | undefined
+
+interface Vue2Page {
+  path?: string
+  style?: Record<string, unknown>
+}
 
 /**
  * VUE2 构建期：由 `uni-pages` 虚拟模块解析出的 path → title 表（模块加载时即确定）。
@@ -21,12 +26,27 @@ function buildVue2TitleMapFromUniPages(): Record<string, string> {
   try {
     // eslint-disable-next-line no-restricted-globals
     const pagesTitle = require('uni-pages?{"type":"style"}').default as {
-      pages?: Record<string, Record<string, unknown>>
+      pages?: Vue2Page[] | Record<string, Record<string, unknown>>
+      globalStyle?: Record<string, unknown>
+      subPackages?: { root?: string; pages?: Vue2Page[] }[]
     }
-    const pagesData = pagesTitle?.pages
-    if (!pagesData || typeof pagesData !== 'object') return titleMap
-    for (const path in pagesData) {
-      const style = pagesData[path]
+    if (!pagesTitle || typeof pagesTitle !== 'object') return titleMap
+    const globalStyle = pagesTitle.globalStyle || {}
+    const globalNavigationBar = globalStyle.navigationBar as
+      | Record<string, unknown>
+      | undefined
+    const globalTitle =
+      globalStyle.navigationBarTitleText ||
+      globalStyle.defaultTitle ||
+      globalNavigationBar?.titleText ||
+      ''
+    const addPage = (
+      path: unknown,
+      pageStyle?: Record<string, unknown>,
+      root = ''
+    ): void => {
+      if (typeof path !== 'string' || !path) return
+      const style = pageStyle || {}
       const navigationBar = style.navigationBar as
         | Record<string, unknown>
         | undefined
@@ -34,9 +54,24 @@ function buildVue2TitleMapFromUniPages(): Record<string, string> {
         (style.navigationBarTitleText as string) ||
         (style.defaultTitle as string) ||
         (navigationBar?.titleText as string) ||
-        ''
-      if (titleText) {
-        titleMap[path] = titleText
+        globalTitle
+      if (typeof titleText === 'string' && titleText) {
+        const route = root
+          ? `${root.replace(/^\/|\/$/g, '')}/${path.replace(/^\//, '')}`
+          : path.replace(/^\//, '')
+        titleMap[route] = titleText
+      }
+    }
+    const pagesData = pagesTitle.pages
+    if (Array.isArray(pagesData)) {
+      for (const page of pagesData) addPage(page.path, page.style)
+    } else if (pagesData && typeof pagesData === 'object') {
+      // 兼容以 path 为键的 style 映射。
+      for (const path in pagesData) addPage(path, pagesData[path])
+    }
+    for (const subPackage of pagesTitle.subPackages || []) {
+      for (const page of subPackage.pages || []) {
+        addPage(page.path, page.style, subPackage.root)
       }
     }
   } catch {
@@ -99,7 +134,7 @@ export function getPagesJsonNavigationTitle(routePath: string): string {
   let result = ''
 
   // #ifndef VUE3
-  const direct = map[pathOnly]
+  const direct = map[pathOnly] ?? map[pathOnly.replace(/^\//, '')]
   result = typeof direct === 'string' && direct.length > 0 ? direct : ''
   // #endif
 
