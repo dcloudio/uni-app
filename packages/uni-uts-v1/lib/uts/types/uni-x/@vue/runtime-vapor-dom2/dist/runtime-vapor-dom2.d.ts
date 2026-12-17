@@ -1,4 +1,4 @@
-import { AppContext, ComponentInternalOptions, ComponentPropsOptions, ComponentPublicInstance, CreateAppFunction, EffectScope, EmitFn, EmitsOptions, GenericAppContext, GenericComponentInstance, LifecycleHook, NormalizedPropsOptions, ObjectEmitsOptions, RendererElement, defineComponent, defineComponent as defineVaporSharedDataComponent, ref, shallowRef } from "@vue/runtime-core";
+import { AppContext, ComponentInternalOptions, ComponentPropsOptions, ComponentPublicInstance, CreateAppFunction, EffectScope, EmitFn, EmitsOptions, GenericAppContext, GenericComponentInstance, LifecycleHook, NormalizedPropsOptions, ObjectEmitsOptions, RendererElement, VNodeTypes, defineComponent, defineComponent as defineVaporSharedDataComponent, ref, shallowRef } from "@vue/runtime-core";
 import { VaporSlotStability, extend, hyphenate } from "@vue/shared";
 import { Dep, EffectScope as EffectScope$1, Reactive, Ref, ShallowRef } from "@vue/reactivity";
 import "@vue/compiler-dom";
@@ -30,7 +30,7 @@ declare class VaporFragment {
   constructor(nodes: Block, flags?: number);
 }
 declare class RenderContextFragment extends VaporFragment {
-  readonly renderInstance;
+  readonly renderInstance: GenericComponentInstance | null;
   ctx: RenderContext;
   get slotBoundary(): SlotBoundaryContext | null;
   protected runWithRenderCtx<R>(fn: () => R, scope?: EffectScope$1): R;
@@ -86,7 +86,7 @@ declare class SlotSourceCell extends Dep {
 }
 export declare function withSharedDataVaporCtx(fn: (...args: any[]) => any, type?: "string"): BlockFn;
 export declare function mergeSharedDataSlotProps(...sources: (Record<string, any> | null | undefined)[]): Record<string, any>;
-export declare function guardSharedDataSlotProps(props: Record<string, any> | null | undefined);
+export declare function guardSharedDataSlotProps(props: Record<string, any> | null | undefined): Record<string, any> | null;
 export declare function normalizeSharedDataSlotProps(result: Record<string, any> | null): Record<string, any> | null;
 export declare function createSharedDataSlot(name?: string | (() => string), rawProps?: LooseRawProps | null, setSharedDataSlotProps?: ((data: UniSharedData) => void) | null, fallback?: VaporSlot | null, flags?: number): DynamicFragment;
 export declare function createSharedDataScopedSlot<S extends UniSharedData>(sharedDataVFor: UniSharedDataVFor<S>, fn: VaporScopedSlot<S>): VaporScopedSlot<S>;
@@ -313,7 +313,7 @@ export declare const onRecycle: typeof onBeforeRecycle;
 export declare const onReuse: typeof onReused;
 export declare function resolveBuiltInComponent(name: string): VaporSharedDataComponent;
 export declare function createSharedDataDynamicComponent(getter: () => any, setter: (ins: VaporSharedDataComponentInstance | null, isEmpty: boolean) => any, rawCid?: string, rawProps?: RawProps | null, rawSlots?: RawSlots | null, flags?: number, key?: () => any): Block;
-export declare function resolveSharedDataOwnerComponent(name: string);
+export declare function resolveSharedDataOwnerComponent(name: string): VNodeTypes;
 /**
  * Create a dynamic fragment keyed by a reactive value for Vapor transitions.
  * The fragment is re-rendered when the key changes to trigger enter/leave
