@@ -155,6 +155,7 @@ interface ImportBinding {
 export declare function compileScript(sfc: SFCDescriptor, options: SFCScriptCompileOptions): SFCScriptBlock;
 export interface SFCParseOptions {
   filename?: string;
+  componentType?: SFCScriptCompileOptions["componentType"];
   /** fixed by uts: 未声明 lang 的脚本默认语言；参与解析缓存键，不改写源文本。 */
   defaultScriptLang?: "js" | "ts" | "uts";
   sourceMap?: boolean;

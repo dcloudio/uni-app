@@ -464,8 +464,13 @@ export function initPluginVueOptions(
     vueOptions.compiler = {
       ...compiler,
       parse(source, parseOptions) {
-        const result = compiler.parse(source, parseOptions)
-        const appStyle = normalizePath(result.descriptor.filename) === appVue
+        const appStyle = normalizePath(parseOptions?.filename || '') === appVue
+        const result = compiler.parse(
+          source,
+          isWebVapor && appStyle
+            ? { ...parseOptions, componentType: 'app' }
+            : parseOptions
+        )
         // 即使 App 没有样式，也需要通过样式编译输出内置变量。
         if (
           appStyle &&

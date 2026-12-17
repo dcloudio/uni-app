@@ -1450,11 +1450,13 @@ function parse(source, options = {}) {
 		}
 	});
 	let emptyScriptSetup;
+	let emptyScript;
 	ast.children.forEach((node) => {
 		if (node.type !== 1) return;
 		if (ignoreEmpty && node.tag !== "template" && isEmpty(node) && !hasAttr(node, "src")) {
 			descriptor.vapor ||= hasAttr(node, "vapor");
 			if (node.tag === "script" && (hasAttr(node, "setup") || hasAttr(node, "vapor"))) emptyScriptSetup = node;
+			else if (node.tag === "script") emptyScript = node;
 			return;
 		}
 		switch (node.tag) {
@@ -1500,7 +1502,14 @@ function parse(source, options = {}) {
 			errors.push(err);
 		}
 	}
-	if (!descriptor.template && !descriptor.script && !descriptor.scriptSetup) errors.push(/* @__PURE__ */ new SyntaxError(`At least one <template> or <script> is required in a single file component. ${descriptor.filename}`));
+	if (!descriptor.template && !descriptor.script && !descriptor.scriptSetup) {
+		const node = emptyScriptSetup || emptyScript;
+		if (options.componentType === "app" && node) {
+			const script = createBlock(node, source, pad);
+			script.setup = script.attrs.setup = true;
+			descriptor.scriptSetup = script;
+		} else errors.push(/* @__PURE__ */ new SyntaxError(`At least one <template> or <script> is required in a single file component. ${descriptor.filename}`));
+	}
 	if (defaultScriptLang) {
 		for (const script of [descriptor.script, descriptor.scriptSetup]) if (script && !(0, _vue_shared.hasOwn)(script.attrs, "lang")) {
 			script.lang = defaultScriptLang;

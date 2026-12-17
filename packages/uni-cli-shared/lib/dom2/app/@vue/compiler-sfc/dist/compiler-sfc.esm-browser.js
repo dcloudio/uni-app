@@ -23795,6 +23795,7 @@ function parse(source, options = {}) {
 	}, templateParseOptions), {}, { onError: (e) => {
 		errors.push(e);
 	} }));
+	let hasScript = false;
 	let emptyScriptSetup;
 	ast.children.forEach((node) => {
 		if (node.type !== 1) return;
@@ -23809,6 +23810,7 @@ function parse(source, options = {}) {
 				descriptor.scriptCppBlocks.push(cppBlock);
 				return;
 			}
+			hasScript = true;
 		}
 		if (ignoreEmpty && node.tag !== "template" && isEmpty(node) && !hasAttr(node, "src")) {
 			descriptor.vapor || (descriptor.vapor = hasAttr(node, "vapor"));
@@ -23858,7 +23860,8 @@ function parse(source, options = {}) {
 			errors.push(err);
 		}
 	}
-	if (!descriptor.template && !descriptor.script && !descriptor.scriptSetup) {
+	const appUVue = templateParseOptions.dom2 && templateParseOptions.root && filename.endsWith("App.uvue") && normalizePath(filename) === normalizePath(templateParseOptions.root + "/App.uvue");
+	if (!descriptor.template && !descriptor.script && !descriptor.scriptSetup && !(appUVue && hasScript)) {
 		const err = /* @__PURE__ */ new SyntaxError(`At least one <template> or <script> is required in a single file component. `);
 		err.loc = ast.loc;
 		errors.push(err);
@@ -23902,10 +23905,6 @@ function parse(source, options = {}) {
 	const slottedRE = /(?:::v-|:)slotted\(/;
 	descriptor.slotted = descriptor.styles.some((s) => s.scoped && slottedRE.test(s.content));
 	if (templateParseOptions.dom2) {
-		function isAppUVue() {
-			if (templateParseOptions.root && descriptor.filename) return normalizePath(descriptor.filename) === normalizePath(templateParseOptions.root + "/App.uvue");
-			return false;
-		}
 		function createDefaultScriptSetup() {
 			return {
 				type: "script",
@@ -23937,7 +23936,6 @@ function parse(source, options = {}) {
 				ast: void 0
 			};
 		}
-		const appUVue = isAppUVue();
 		if (appUVue) descriptor.template = createDefaultTemplate();
 		if (!descriptor.script && !descriptor.scriptSetup) {
 			descriptor.vapor = true;
