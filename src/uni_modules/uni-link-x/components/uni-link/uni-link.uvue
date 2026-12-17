@@ -30,7 +30,6 @@
   // #endif
 
   defineOptions({
-    name: 'UniLink',
     styleIsolation: 'app'
   })
 

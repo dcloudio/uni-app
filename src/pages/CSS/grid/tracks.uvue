@@ -18,6 +18,9 @@
   const invalidTracks = ['none', 'min-content', 'subgrid', '[main] 1fr', '-1px', '1em', 'minmax(1fr, 2fr)',
     'repeat(auto-fit, 40px)', 'repeat(2, repeat(2, 40px))']
   const combinedTracks = '24px 48rpx 10% calc(10% + 4px) repeat(2, minmax(0, 1fr))'
+  const combinedAutoTracks = '24px 48rpx 10% calc(10% + 4px) minmax(0, 1fr) minmax(0, 1fr)'
+  const invalidAutoTracks = [...invalidTracks, 'repeat(2, 40px)',
+    'repeat(2, 26px 36px)', 'repeat(2, 20px 30px)', combinedTracks]
 
   const cases: GridCase[] = [
     {
@@ -37,26 +40,26 @@
     },
     {
       property: 'grid-auto-columns',
-      note: '按列放置。A 在显式列，B–F 在隐式列，可观察不同单位、计算表达式与弹性列宽。',
+      note: '按列放置。A 在显式列，B–F 在隐式列，可观察不同单位、计算表达式与弹性列宽。轨道尺寸列表循环应用于隐式轨道，不支持 repeat()。',
       setup: [
         { property: 'grid-template-columns', value: '38px' },
         { property: 'grid-template-rows', value: '38px' },
         { property: 'grid-auto-flow', value: 'column' }
       ],
       values: ['32px 44px', '64rpx 12%', 'calc(10% + 4px) minmax(24px, 1fr)',
-        'repeat(2, 26px 36px)', 'initial', combinedTracks],
-      invalid: invalidTracks
+        '26px 36px 26px 36px', 'initial', combinedAutoTracks],
+      invalid: invalidAutoTracks
     },
     {
       property: 'grid-auto-rows',
-      note: '按行放置。A 在显式行，B–F 在隐式行，可观察不同单位、计算表达式与弹性行高。',
+      note: '按行放置。A 在显式行，B–F 在隐式行，可观察不同单位、计算表达式与弹性行高。轨道尺寸列表循环应用于隐式轨道，不支持 repeat()。',
       setup: [
         { property: 'grid-template-columns', value: '64px' },
         { property: 'grid-template-rows', value: '24px' }
       ],
       values: ['22px 34px', '40rpx 13%', 'calc(8% + 4px) minmax(18px, 1fr)',
-        'repeat(2, 20px 30px)', 'unset', combinedTracks],
-      invalid: invalidTracks
+        '20px 30px 20px 30px', 'unset', combinedAutoTracks],
+      invalid: invalidAutoTracks
     }
   ]
 </script>

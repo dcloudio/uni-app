@@ -59,10 +59,11 @@ uni-ui x 没有写死的颜色和文字:
 | --- | --- |
 | uni-badge-view | [数字角标](https://ext.dcloud.net.cn/plugin?name=uni-badge-view) |
 | uni-collapse | [折叠面板](https://ext.dcloud.net.cn/plugin?name=uni-collapse-x) |
-| uni-combox | [组合框](https://ext.dcloud.net.cn/plugin?name=uni-combox-x) |
+| uni-combobox | [组合框](https://ext.dcloud.net.cn/plugin?name=uni-combobox) |
 | uni-data-checkbox | [数据选择器](https://ext.dcloud.net.cn/plugin?name=uni-data-checkbox-x) |
 | uni-drag-cell | [可拖拽排序组件](https://ext.dcloud.net.cn/plugin?name=uni-drag-cell) |
 | uni-easyinput | [增强输入框](https://ext.dcloud.net.cn/plugin?name=uni-easyinput-x) |
+| uni-expandable-text | [可折叠文本](https://ext.dcloud.net.cn/plugin?name=uni-expandable-text) |
 | uni-fab-button | [uni-fab-button](https://ext.dcloud.net.cn/plugin?name=uni-fab-button) |
 | uni-index-bar | [uni-index-bar](https://ext.dcloud.net.cn/plugin?name=uni-index-bar) |
 | uni-forms | [表单](https://ext.dcloud.net.cn/plugin?name=uni-forms-x) |
@@ -88,7 +89,7 @@ uni-ui x 没有写死的颜色和文字:
 |uni-calendar					|日历										|见hello uni-app x里的模板中的日历页面								|
 |uni-card							|卡片										|无																									|
 |uni-collapse					|折叠面板								|改用uni-collapse																		|
-|uni-combox						|组合框									|改用uni-combox														|
+|uni-combox						|组合框									|改用[uni-combobox](https://ext.dcloud.net.cn/plugin?name=uni-combobox)														|
 |uni-countdown				|倒计时									|无																									|
 |uni-data-checkbox		|数据选择器							|改用[uni-data-checkbox](https://ext.dcloud.net.cn/plugin?name=uni-data-checkbox-x)	|
 |uni-data-picker			|数据驱动的picker选择器	|组件本身支持uni-app x																|

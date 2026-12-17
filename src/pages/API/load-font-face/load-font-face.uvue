@@ -3,7 +3,7 @@
   <page-intro content="本页演示 uni.loadFontFace：全局与非全局加载字体（本地、base64、网络），展示各字体效果；可跳转子页测试字体生效范围。"></page-intro>
   <view class="uni-padding-wrap">
     <text class="font-size-20">全局加载字体：</text>
-    <text class="font-size-20 line-height-40" style="font-family: UniFontFamily">font-family: uni.ttf</text>
+    <text class="font-size-20 line-height-40" style="font-family: UniFontFamily">font-family: uniicons.ttf</text>
     <view style="flex-direction: row;">
       <!-- 微信小程序只支持加载网络字体 -->
       <!-- #ifdef MP -->
@@ -12,9 +12,9 @@
       <!-- #endif -->
       <!-- #ifndef MP -->
       <text class="font-size-20" style="font-family: UniFontFamily;">{{data.uniIcon1}}</text>
-      <text class="icon-text">\ue100</text>
+      <text class="icon-text">\ue693</text>
       <text class="font-size-20" style="font-family: UniFontFamily;">{{data.uniIcon2}}</text>
-      <text style="margin-left:5px;line-height:22px;">\ue101</text>
+      <text style="margin-left:5px;line-height:22px;">\ue699</text>
       <!-- #endif -->
     </view>
     <!-- #ifndef MP-ALIPAY -->
@@ -24,15 +24,15 @@
       <text class="font-size-20" style="font-family: UniFontFamily2;">&#xe102; &amp;#xe102;</text>
       <!-- #endif -->
       <!-- #ifndef MP-WEIXIN -->
-      <text class="font-size-20" style="font-family: UniFontFamily;">&#xe100; &amp;#xe100;</text>
-      <text class="font-size-20" style="font-family: UniFontFamily; margin-left: 5px;">&#xe101; &amp;#xe101;</text>
+      <text class="font-size-20" style="font-family: UniFontFamily;">&#xe693; &amp;#xe693;</text>
+      <text class="font-size-20" style="font-family: UniFontFamily; margin-left: 5px;">&#xe699; &amp;#xe699;</text>
       <!-- #endif -->
     </view>
     <!-- #endif -->
     <!-- #ifndef APP-HARMONY -->
     <text class="uni-common-mt font-size-20">非全局加载字体：</text>
     <!-- #endif -->
-    <text class="font-size-20 line-height-40">font-family: uni.ttf(base64格式)</text>
+    <text class="font-size-20 line-height-40">font-family: uniiconsSingle（base64格式）</text>
     <view style="flex-direction: row;">
       <text class="font-size-20" style="font-family: UniFontFamily2;">{{data.uniIcon3}}</text>
       <text class="icon-text">\ue102</text>
@@ -59,8 +59,8 @@
   }
 
   const data = reactive({
-    uniIcon1: '\ue100',
-    uniIcon2: '\ue101',
+    uniIcon1: '\ue693',
+    uniIcon2: '\ue699',
     uniIcon3: '\ue102',
     successTriggeredNum: 0,
     // 字体加载状态数组
@@ -78,13 +78,13 @@
     uni.loadFontFace({
       global: true,
       family: 'UniFontFamily',
-      source: "url('/static/font/uni.ttf')",
+      source: "url('/uni_modules/uni-icons-x/static/uniicons.ttf')",
       success() {
         data.successTriggeredNum++;
         status1 = true;
       },
       fail(error) {
-        console.warn('global loadFontFace uni.ttf fail', error.errMsg)
+        console.warn('global loadFontFace uniicons.ttf fail', error.errMsg)
         status1 = false;
       },
       complete: () => {
@@ -102,11 +102,11 @@
       success() {
         data.successTriggeredNum++;
         status2 = true;
-        console.log('loadFontFace uni.ttf(base64 format) success')
+        console.log('loadFontFace uniiconsSingle(base64 format) success')
       },
       fail(error) {
         status2 = false;
-        console.warn('loadFontFace uni.ttf(base64 format) fail', error.errMsg)
+        console.warn('loadFontFace uniiconsSingle(base64 format) fail', error.errMsg)
       },
       complete:()=> {
         // 在complete中检查状态，如果都为true则认为测试通过

@@ -780,7 +780,7 @@
 
 	.uni-picker__mask {
 		flex: 1;
-		background-color: rgba(0, 0, 0, .55);
+		background-color: var(--uni-sheet-overlay);
 		opacity: 0;
 		transition-property: opacity;
 		transition-duration: 0.3s;
@@ -820,7 +820,7 @@
 	.uni-picker__header-btn-ok {
 		font-size: 14px;
 		padding: 15px;
-		color: #007aff;
+		color: var(--uni-primary-color);
 	}
 
 	.uni-picker__view {
@@ -931,7 +931,7 @@
 	}
 
 	.uni-picker__select-item.uni-picker__select-item--selected {
-		color: #007aff;
+		color: var(--uni-primary-color);
 	}
 	/* #endif */
 </style>

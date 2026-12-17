@@ -1037,7 +1037,6 @@ defineSlots<{
 }>()
 
 defineOptions({
-	name: 'uni-calendar-picker',
 	externalClasses: [
 		'pop-class',
 		'mask-class',

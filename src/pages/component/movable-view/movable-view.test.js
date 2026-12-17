@@ -11,12 +11,9 @@ describe('uni-movable', () => {
 
   let page
   beforeEach(async () => {
+    page = await program.reLaunch(PAGE)
     if (isWeb) {
-      // Web 单页面工程不启用路由，直接复用启动后的首页。
-      page = await program.currentPage()
       await page.callMethod('restorePreview')
-    } else {
-      page = await program.reLaunch(PAGE)
     }
     await page.waitFor('#movable')
     await page.waitFor(200)

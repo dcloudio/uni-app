@@ -117,10 +117,6 @@
 		default(props : { item : string, index : number, active : boolean }) : any
 	}>()
 
-	defineOptions({
-		name: 'uni-sidebar'
-	})
-
 	// 非受控模式下由组件内部维护的高亮索引
 	const internalIndex = ref(0)
 

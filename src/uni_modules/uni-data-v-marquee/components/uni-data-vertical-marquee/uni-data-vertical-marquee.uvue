@@ -52,7 +52,6 @@
  * @event {Function} change 轮播切到新的一条时触发，参数为 { index, data }
  */
 defineOptions({
-  name: 'UniDataVerticalMarquee',
   externalClasses: ['text-class']
 })
 

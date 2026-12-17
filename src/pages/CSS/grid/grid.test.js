@@ -4,6 +4,7 @@ const isApp = isAndroid || platformInfo.startsWith('ios') || platformInfo.starts
 const isVapor = process.env.UNI_APP_X_DOM2 === 'true'
 
 const combinedTracks = '24px 48rpx 10% calc(10% + 4px) repeat(2, minmax(0, 1fr))'
+const combinedAutoTracks = '24px 48rpx 10% calc(10% + 4px) minmax(0, 1fr) minmax(0, 1fr)'
 
 // 每项指定页面中的 case 索引、属性、要截图的预设值列表和可选标题。
 // 长属性的起点与 setup 中的终点共同验证，声明顺序及清空场景分别保留。
@@ -11,8 +12,8 @@ const pages = [
   ['tracks', [
     [0, 'grid-template-columns', [combinedTracks]],
     [1, 'grid-template-rows', [combinedTracks]],
-    [2, 'grid-auto-columns', [combinedTracks]],
-    [3, 'grid-auto-rows', [combinedTracks]]
+    [2, 'grid-auto-columns', [combinedAutoTracks]],
+    [3, 'grid-auto-rows', [combinedAutoTracks]]
   ]],
   ['flow', [
     [0, 'grid-auto-flow', ['column dense']],

@@ -28,10 +28,6 @@
     UNI_COLLAPSE_CHILD_TOGGLE
   } from '../common.ts'
 
-  defineOptions({
-    name: 'UniCollapse'
-  })
-
   type Props = {
     /**
      * @description 是否开启手风琴模式，开启后同一时间仅允许一个子项展开

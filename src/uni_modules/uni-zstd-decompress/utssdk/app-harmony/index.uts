@@ -26,3 +26,7 @@ export function __zstdDecompressFile(fromPath : string, toPath : string, maximum
     return createDecompressFileFailure(DECOMPRESS_FILE_FAILED, toPath)
   }
 }
+
+export {
+  ZstdDecompressFile
+} from '../interface'

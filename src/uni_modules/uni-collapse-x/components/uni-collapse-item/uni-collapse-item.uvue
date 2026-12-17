@@ -53,7 +53,6 @@
   } from '../common.ts'
 
   defineOptions({
-    name: 'UniCollapseItem',
     styleIsolation: 'app',
     externalClasses: ['title-wrap-class', 'title-class', 'title-open-class', 'title-disabled-class', 'content-wrap-class', 'arrow-class', 'arrow-open-class', 'arrow-disabled-class']
   })

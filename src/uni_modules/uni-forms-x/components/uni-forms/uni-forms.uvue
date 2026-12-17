@@ -85,10 +85,6 @@
 	import type { StandardSchemaRun } from '../validation'
 	import { getUniFormLocaleMessages } from '../locale'
 
-	defineOptions({
-		name: 'UniForms'
-	})
-
 	type Props = {
 		/**
 		 * @description [已废弃] 旧版表单数据属性，推荐使用 modelValue

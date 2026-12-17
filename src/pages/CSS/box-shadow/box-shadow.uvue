@@ -291,6 +291,27 @@
       </view>
 
       <view>
+        <text class="box-shadow-label">圆角外阴影与 overflow: hidden</text>
+        <text class="box-shadow-label">按住圆形缩小，松开恢复。阴影应始终可见，内部方块不露出四角。</text>
+        <view class="row-container">
+          <view class="row-item">
+            <view class="backgroundview">
+              <view class="common clipped-shadow" hover-class="clipped-shadow-pressed">
+                <view class="common"></view>
+              </view>
+            </view>
+          </view>
+          <view class="row-item">
+            <view class="backgroundview">
+              <view class="common clipped-shadow" hover-class="clipped-shadow-pressed" flatten>
+                <view class="common" flatten></view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view>
         <text class="box-shadow-label">circle: box-shadow: 5px 5px 5px black（椭圆）</text>
         <view class="row-container">
           <view class="row-item">
@@ -820,6 +841,17 @@
     width: 48px;
     height: 24px;
     background-color: brown;
+  }
+
+  .clipped-shadow {
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.6);
+  }
+
+  .clipped-shadow-pressed {
+    transform: scale(0.85);
+    box-shadow: 0px 2px 3px rgba(0, 0, 0, 0.6);
   }
 
   .backgroundview {

@@ -108,7 +108,6 @@
  * @event {Function} change 用户选择变化时触发，参数为 { detail: { value, data } }
  */
 defineOptions({
-	name: 'UniDataCheckbox',
 	externalClasses: [
 		'label-class', 'text-class', 'checkbox-class',
 		'label-selected-class', 'text-selected-class', 'checkbox-selected-class',

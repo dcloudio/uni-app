@@ -3,12 +3,12 @@
   <view class="uni-padding-wrap">
     <!-- #ifndef MP-WEIXIN -->
     <text class="font-size-20">上一页全局加载字体：</text>
-    <text class="font-size-20 line-height-40" style="font-family: UniFontFamily">font-family: uni.ttf</text>
+    <text class="font-size-20 line-height-40" style="font-family: UniFontFamily">font-family: uniicons.ttf</text>
     <view style="flex-direction: row;">
       <text style="font-family: UniFontFamily;font-size:20px;">{{uniIcon1}}</text>
-      <text style="margin-left:5px;margin-right: 20px;line-height:22px;">\ue100</text>
+      <text style="margin-left:5px;margin-right: 20px;line-height:22px;">\ue693</text>
       <text style="font-family: UniFontFamily;font-size:20px;">{{uniIcon2}}</text>
-      <text style="margin-left:5px;line-height:22px;">\ue101</text>
+      <text style="margin-left:5px;line-height:22px;">\ue699</text>
     </view>
     <!-- #endif -->
     <!-- #ifndef APP-HARMONY -->
@@ -28,8 +28,8 @@
 <script setup lang="ts">
 
 
-const uniIcon1 = ref('\ue100')
-const uniIcon2 = ref('\ue101')
+const uniIcon1 = ref('\ue693')
+const uniIcon2 = ref('\ue699')
 </script>
 
 <style>

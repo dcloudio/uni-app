@@ -34,7 +34,6 @@
         v-if="fullscreenState.fullscreen && useControlsReturn.controlsShow.value"
         ref="titleBarRef"
         class="uni-video-bar_outside uni-video-title-bar_outside"
-        :style="titleBarStyle ?? {}"
         @click="eventWrapper"
       >
         <view class="uni-video-bar_container">
@@ -71,7 +70,15 @@
                 </text>
               </view>
               <!-- 播放 进度条 -->
-              <view v-if="props.showProgress" class="uni-video-progress-container" ref="progressRef" @click="useControlsReturn.clickProgress">
+              <view
+                v-if="props.showProgress"
+                <!-- #ifdef APP-IOS && VUE3-VAPOR -->
+                :key="progressRevision"
+                <!-- #endif -->
+                class="uni-video-progress-container"
+                ref="progressRef"
+                @click="useControlsReturn.clickProgress"
+              >
                 <view
                   ref="progressBarRef"
                   :class="{
@@ -1109,6 +1116,9 @@
   }
   const useFullScreenReturn = useFullscreen();
   const fullscreenState = useFullScreenReturn.state;
+  // #ifdef APP-IOS && VUE3-VAPOR
+  const progressRevision = ref(0);
+  // #endif
   // #ifdef APP-IOS
   watch(
     () : boolean => fullscreenState.fullscreen,
@@ -1130,15 +1140,6 @@
     }
   );
   // #endif
-  const titleBarStyle = computed(() : UTSJSONObject | null => {
-    // #ifdef APP-IOS
-    return {
-      top: `${safeTop.value}px`,
-      paddingTop: '0px'
-    };
-    // #endif
-    return null;
-  });
   // #endregion useFullscreen
 
   // #region useVolume
@@ -1568,7 +1569,7 @@
     }
     const onTouchmove = (event: UniTouchEvent) => {
       if (!videoState.start) return;
-
+			
       function stop() {
         if (!fullscreenState.fullscreen) {
           // #ifndef APP-IOS
@@ -2050,6 +2051,9 @@
               orientation: options['orientation'] as string,
               success: () => {
 									fullscreenState.fullscreen = true;
+                // #ifdef APP-IOS && VUE3-VAPOR
+                progressRevision.value++;
+                // #endif
               },
               fail: (err) => {
 								if (err.errCode == 106600) {
@@ -2079,6 +2083,9 @@
     page?.exitFullscreen({
       success: () => {
         fullscreenState.fullscreen = false
+        // #ifdef APP-IOS && VUE3-VAPOR
+        progressRevision.value++;
+        // #endif
       }
     })
   };
@@ -2282,10 +2289,8 @@
   }
 
   .uni-video-title-bar_outside {
-    /* #ifndef APP-IOS */
     top: 0;
     padding-top: var(--uni-safe-area-inset-top);
-    /* #endif */
     padding-bottom: 15px;
     background-image: linear-gradient(to top, transparent, rgba(0, 0, 0, 0.5));
   }

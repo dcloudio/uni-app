@@ -4,8 +4,13 @@ import { http } from '@kit.NetworkKit'
 import { bundleManager } from '@kit.AbilityKit'
 import { image } from '@kit.ImageKit'
 import { ShareWeixinErrorCode, SHARE_WEIXIN_UNI_ERROR_CODES } from '../unierror.uts'
-import { BusinessError } from '@kit.BasicServicesKit';
+import { BusinessError, deviceInfo } from '@kit.BasicServicesKit';
 import { getRealPath, uni, DownloadFileSuccess, DownloadFileFail, DownloadFileOptions } from "@dcloudio/uni-runtime";
+
+// 微信鸿蒙分享文档规定 WXMediaMessage.thumbData 不超过 64K。
+// https://developers.weixin.qq.com/doc/oplatform/Mobile_App/Share_and_Favorites/ohos.html
+// 发送前按原始字节数处理超限缩略图，网页、视频和小程序共用。
+const THUMB_MAX_BYTES = 64 * 1024
 
 class Helper {
 
@@ -18,29 +23,45 @@ class Helper {
     return base64Helper.encodeToStringSync(new Uint8Array(array))
   }
 
-  public static getLocalFile(path : string) : ArrayBuffer {
+  public static async getLocalFile(path : string) : Promise<ArrayBuffer> {
     try {
-      let file = fileIo.openSync(path, fileIo.OpenMode.READ_ONLY)
-      let statInfo = fileIo.statSync(file.fd)
-      let array = new ArrayBuffer(statInfo.size)
-      fileIo.readSync(file.fd, array)
-      fileIo.closeSync(file)
-      return array
+      const file = await fileIo.open(path, fileIo.OpenMode.READ_ONLY)
+      try {
+        const stat = await fileIo.stat(file.fd)
+        const buffer = new ArrayBuffer(stat.size)
+        if (stat.size === 0 || await fileIo.read(file.fd, buffer) !== stat.size) {
+          throw new Error('图片为空或读取不完整')
+        }
+        return buffer
+      } finally {
+        await fileIo.close(file)
+      }
     } catch (err) {
       throw Helper.getError(ShareWeixinErrorCode.LOAD_LOCAL_FILEPATH_ERROR, (err as BusinessError).message)
     }
   }
 
-  public static downloadImage(url : string) : Promise<ArrayBuffer> {
-    return new Promise(async (resolve, reject) => {
+  public static async downloadImage(url : string) : Promise<ArrayBuffer> {
+    try {
+      const request = http.createHttp()
       try {
-        let httpRequest = http.createHttp();
-        let data = await httpRequest.request(url, { method: http.RequestMethod.GET } as http.HttpRequestOptions)
-        resolve(data.result as ArrayBuffer);
-      } catch (err) {
-        reject(Helper.getError(ShareWeixinErrorCode.DOWNLOAD_IMAGE_ERROR, (err as BusinessError).message))
+        const data = await request.request(url, {
+          method: http.RequestMethod.GET,
+          expectDataType: http.HttpDataType.ARRAY_BUFFER
+        } as http.HttpRequestOptions)
+        if (data.responseCode < 200 || data.responseCode >= 300) {
+          throw new Error(`HTTP ${data.responseCode}`)
+        }
+        if (!(data.result instanceof ArrayBuffer) || data.result.byteLength === 0) {
+          throw new Error('图片数据无效')
+        }
+        return data.result
+      } finally {
+        request.destroy()
       }
-    })
+    } catch (err) {
+      throw Helper.getError(ShareWeixinErrorCode.DOWNLOAD_IMAGE_ERROR, (err as BusinessError).message)
+    }
   }
 
   public static async uniDownloadImage(url : string) : Promise<string> {
@@ -49,6 +70,11 @@ class Helper {
         uni.downloadFile({
           url,
           success: (res: DownloadFileSuccess) => {
+            // HTTP 404 等响应也可能触发 success，避免把错误页作为图片分享。
+            if (res.statusCode < 200 || res.statusCode >= 300 || !res.tempFilePath) {
+              reject(Helper.getError(ShareWeixinErrorCode.DOWNLOAD_IMAGE_ERROR, `HTTP ${res.statusCode}`))
+              return
+            }
             resolve(res.tempFilePath);
           },
           fail: (err: DownloadFileFail) => {
@@ -63,8 +89,7 @@ class Helper {
 
   public static async getImageBuffer(imageUrl : string) : Promise<ArrayBuffer> {
     const imageRealPath = getRealPath(imageUrl);
-    const isNetworkImage = Helper.isNetworkPath(imageRealPath);
-    return isNetworkImage ? await Helper.downloadImage(imageRealPath) : Helper.getLocalFile(imageRealPath)
+    return Helper.isNetworkPath(imageRealPath) ? Helper.downloadImage(imageRealPath) : Helper.getLocalFile(imageRealPath)
   }
 
   public static getMetadata(data : string) : string | undefined {
@@ -74,24 +99,48 @@ class Helper {
     if (!bundleInfo || !bundleInfo.appInfo.metadataArray) {
       return undefined;
     }
+    // metadata 按模块分组，WX_APPID 可能配置在后续模块中。
     for (const item of bundleInfo.appInfo.metadataArray) {
-      if (item.metadata) {
-        return item.metadata.find(meta => meta.name === data)?.value
-      }
+      const value = item.metadata?.find(meta => meta.name === data && !!meta.value)?.value
+      if (value) return value
     }
     return undefined;
   }
 
-  public static thumbImage(arrayBuffer : ArrayBuffer) : Promise<ArrayBuffer> {
-    return new Promise(async (resolve, reject) => {
-      try {
-        const thumbPixel = image.createImageSource(arrayBuffer).createPixelMapSync()
-        const imageBuffer = await image.createImagePacker().packToData(thumbPixel, { format: "image/png", quality: 100 } as image.PackingOption)
-        resolve(imageBuffer);
-      } catch (err) {
-        reject(Helper.getError(ShareWeixinErrorCode.GET_THUMB_IMAGE_ERROR, (err as BusinessError).message))
+  public static async thumbImage(imageUrl : string) : Promise<ArrayBuffer> {
+    const buffer = await Helper.getImageBuffer(imageUrl)
+
+    let source: image.ImageSource | undefined
+    let pixelMap: image.PixelMap | undefined
+    let packer: image.ImagePacker | undefined
+    try {
+      source = image.createImageSource(buffer)
+      // 确认响应是可识别的图片，再按大小决定是否需要重新编码。
+      const size = (await source.getImageInfo()).size
+      if (buffer.byteLength <= THUMB_MAX_BYTES) return buffer
+
+      // 解码时等比缩小以减少内存占用，编码后仍需检查实际字节数。
+      const scale = Math.min(1, 256 / Math.max(size.width, size.height))
+      pixelMap = await source.createPixelMap({
+        desiredSize: {
+          width: Math.max(1, Math.round(size.width * scale)),
+          height: Math.max(1, Math.round(size.height * scale))
+        }
+      } as image.DecodingOptions)
+      packer = image.createImagePacker()
+      const options: image.PackingOption = { format: 'image/jpeg', quality: 80 }
+      const thumb = deviceInfo.sdkApiVersion >= 13
+        ? await packer.packToData(pixelMap, options)
+        : await packer.packing(pixelMap, options)
+      if (thumb.byteLength === 0 || thumb.byteLength > THUMB_MAX_BYTES) {
+        throw new Error('缩略图为空或超过 64 KB')
       }
-    })
+      return thumb
+    } catch (err) {
+      throw Helper.getError(ShareWeixinErrorCode.GET_THUMB_IMAGE_ERROR, (err as BusinessError).message)
+    } finally {
+      await Promise.allSettled([packer?.release(), pixelMap?.release(), source?.release()])
+    }
   }
 
   public static len(str : string) : number {

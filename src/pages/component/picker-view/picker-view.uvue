@@ -20,18 +20,14 @@
       </picker-view-column>
     </picker-view>
     <!-- #ifndef MP-ALIPAY -->
-    <boolean-data :value="false" title="设置选择器中间选中框的样式" @change="setIndicatorStyle"></boolean-data>
-    <!-- #endif -->
-    <!-- #ifdef WEB || MP-WEIXIN || APP -->
-    <boolean-data :value="false" title="设置选择器中间选中框的类名" @change="setIndicatorClass"></boolean-data>
-    <!-- #endif -->
-    <!-- #ifdef (WEB && !VUE3-VAPOR) || MP-WEIXIN -->
-    <boolean-data :value="false" title="设置蒙层的样式" @change="setMaskStyle"></boolean-data>
-    <boolean-data :value="false" title="设置蒙层的类名" @change="setMaskClass"></boolean-data>
+    <boolean-data :value="data.indicatorStyle == activeIndicatorStyle" title="设置选择器中间选中框的样式" @change="setIndicatorStyle"></boolean-data>
+    <boolean-data :value="data.indicatorClass != ''" title="设置选择器中间选中框的类名" @change="setIndicatorClass"></boolean-data>
+    <boolean-data :value="data.maskStyle != ''" title="设置蒙层的样式" @change="setMaskStyle"></boolean-data>
+    <boolean-data :value="data.maskClass != ''" title="设置蒙层的类名" @change="setMaskClass"></boolean-data>
     <!-- #endif -->
     <!-- #ifdef APP || WEB -->
-    <boolean-data :value="false" title="设置蒙层上半部分的样式" @change="setMaskTopStyle"></boolean-data>
-    <boolean-data :value="false" title="设置蒙层下半部分的样式" @change="setMaskBottomStyle"></boolean-data>
+    <boolean-data :value="data.maskTopStyle != ''" title="设置蒙层上半部分的样式" @change="setMaskTopStyle"></boolean-data>
+    <boolean-data :value="data.maskBottomStyle != ''" title="设置蒙层下半部分的样式" @change="setMaskBottomStyle"></boolean-data>
     <!-- #endif -->
 </template>
 
@@ -93,14 +89,9 @@
     maskBottomStyle: ''
   } as DataType)
 
+  const activeIndicatorStyle = 'height: 50px;border:#ff5500 solid 1px;background:rgba(182, 179, 255, 0.4);'
   const setIndicatorStyle = (checked : boolean) => {
-    const extraStyle = 'height: 50px;border:#ff5500 solid 1px;background:rgba(182, 179, 255, 0.4);';
-    // #ifdef APP-HARMONY
-    data.indicatorStyle = checked ? extraStyle : "height: 50px;border:none;background:transparent;";
-    // #endif
-    // #ifndef APP-HARMONY
-    data.indicatorStyle = checked ? extraStyle : "height: 50px;";
-    // #endif
+    data.indicatorStyle = checked ? activeIndicatorStyle : "height: 50px;"
   }
 
   const setIndicatorClass = (checked : boolean) => {
@@ -118,28 +109,12 @@
 
   const setMaskTopStyle = (checked : boolean) => {
     const linearToTop = "background-image: linear-gradient(to bottom, #f4ff73, rgba(216, 229, 255, 0));"
-    // #ifdef APP-HARMONY && !VUE3-VAPOR
-    data.maskTopStyle = checked ? linearToTop : "background-image: linear-gradient(to bottom, transparent, transparent);"
-    // #endif
-    // #ifdef APP-HARMONY && VUE3-VAPOR
     data.maskTopStyle = checked ? linearToTop : ""
-    // #endif
-    // #ifndef APP-HARMONY
-    data.maskTopStyle = checked ? linearToTop : ""
-    // #endif
   }
 
   const setMaskBottomStyle = (checked : boolean) => {
     const linearToBottom = "background-image: linear-gradient(to top, #f4ff73, rgba(216, 229, 255, 0));"
-    // #ifdef APP-HARMONY && !VUE3-VAPOR
-    data.maskBottomStyle = checked ? linearToBottom : "background-image: linear-gradient(to bottom, transparent, transparent);"
-    // #endif
-    // #ifdef APP-HARMONY && VUE3-VAPOR
     data.maskBottomStyle = checked ? linearToBottom : ""
-    // #endif
-    // #ifndef APP-HARMONY
-    data.maskBottomStyle = checked ? linearToBottom : ""
-    // #endif
   }
 
   // 自动化测试

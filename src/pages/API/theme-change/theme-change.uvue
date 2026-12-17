@@ -55,13 +55,8 @@
     </view>
 
     <view class="theme-section">
-      <text class="uni-title-text">combox / uni-combobox 组合框</text>
+      <text class="uni-title-text">uni-combobox 组合框</text>
       <text class="theme-hint">观察输入区域、文字、箭头和候选浮层；暗黑表单背景预期为 #3B3B3B，placeholder 在两种主题下均为 #757575。</text>
-      <text class="theme-hint">uni-combox（兼容组件）</text>
-      <view id="theme-combox-placeholder" class="mt-10">
-        <uni-combox v-model="preview.comboxPlaceholder" :options="preview.options" placeholder="uni-combox 默认 placeholder" />
-      </view>
-      <text class="theme-hint">uni-combobox</text>
       <view id="theme-combobox-placeholder" class="mt-10">
         <uni-combobox v-model="preview.comboboxPlaceholder" :options="preview.options" placeholder="请选择，观察默认 placeholder" />
       </view>
@@ -236,7 +231,6 @@
     defaultInputValue: 'input 默认文字颜色',
     defaultTextareaValue: 'textarea 默认文字颜色',
     options: ['选项一', '选项二', '选项三', '选项四', '选项五'],
-    comboxPlaceholder: '',
     comboboxPlaceholder: '',
     comboboxValue: '选项二',
     pickerIndex: 0,

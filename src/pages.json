@@ -3182,15 +3182,6 @@
 				},
 				// #ifndef (APP-IOS || APP-HARMONY) && !VUE3-VAPOR
 				{
-					"path": "combox/combox",
-					"style": {
-						"navigationBarTitleText": "uni-combox（已废弃）"
-						// #ifdef MP-ALIPAY
-						,"allowsBounceVertical": "NO"
-						// #endif
-					}
-				},
-				{
 					"path": "combobox/combobox",
 					"style": {
 						"navigationBarTitleText": "uni-combobox"

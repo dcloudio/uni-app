@@ -89,6 +89,15 @@
       </view>
 
       <view class="uni-common-mt">
+        <text>圆角 button 在不同 overflow 下均应显示白色文字</text>
+        <view class="demo-box">
+          <button size="mini" class="rounded-button" style="overflow: visible;">visible</button>
+          <button size="mini" class="rounded-button">默认</button>
+          <button size="mini" class="rounded-button" style="overflow: hidden;">hidden</button>
+        </view>
+      </view>
+
+      <view class="uni-common-mt">
         <text class="uni-title-text">setProperty 设置与 getPropertyValue 获取</text>
       </view>
 
@@ -260,6 +269,12 @@
     flex-direction: row;
     margin-top: 10px;
     justify-content: space-between;
+  }
+
+  .rounded-button {
+    background-color: #0081ff;
+    color: #ffffff;
+    border-radius: 6px;
   }
 
   .multi-times-border {

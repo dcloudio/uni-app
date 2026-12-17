@@ -655,6 +655,7 @@
 	const cancelPendingPress = () => {
 		clearLongPressTimer()
 		pendingIndex.value = -1
+		touchVersion++
 	}
 
 	const setDragContext = (index : number, clientX : number, clientY : number) => {
@@ -875,6 +876,8 @@
 			if (index != activeIndex.value) {
 				return
 			}
+			moveDrag(touch.clientX, touch.clientY)
+		} else if (pendingIndex.value == index) {
 			moveDrag(touch.clientX, touch.clientY)
 		}
 	}

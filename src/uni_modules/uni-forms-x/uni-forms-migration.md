@@ -2,7 +2,7 @@
 
 > 状态：迁移备忘。正式说明已写到 [表单使用说明](../../docs/表单使用说明.md) 和 [表单设计说明](../../docs/表单设计说明.md)。下文里的 DOM、externalClasses 描述若与这两份文档不一致，以这两份为准。
 
-当前实现已经建立 `uni-forms`、`uni-forms-item`、原版 DB Schema `validate.js` 兼容层和 Standard Schema 接口；`uni-easyinput` 已接入字段上下文，`uni-combox` 可通过 `v-model` 参与字段收集和 submit 校验。本轮已在 HBuilder 完成 Web 编译/交互回归，并完成 iOS 模拟器基座的编译启动；Android 基座可识别并重新运行，Harmony、微信和支付宝仍需在对应工具链中单独验收。
+当前实现已经建立 `uni-forms`、`uni-forms-item`、原版 DB Schema `validate.js` 兼容层和 Standard Schema 接口；`uni-easyinput` 已接入字段上下文，`uni-combobox` 可通过 `v-model` 参与字段收集和 submit 校验。本轮已在 HBuilder 完成 Web 编译/交互回归，并完成 iOS 模拟器基座的编译启动；Android 基座可识别并重新运行，Harmony、微信和支付宝仍需在对应工具链中单独验收。
 
 ## 0. 本轮方案冻结
 
@@ -49,8 +49,8 @@
 
 X 版现状：
 
-- `uni-combox` 已发出 `update:modelValue`，可通过普通 `v-model` 参与基本表单流程。
-- `uni-combox` 当前没有标准 `blur` 事件，也没有表单字段上下文。
+- `uni-combobox` 已发出 `update:modelValue`，可通过普通 `v-model` 参与基本表单流程。
+- `uni-combobox` 当前没有标准 `blur` 事件，也没有表单字段上下文。
 - X 版 `uni-easyinput` 已接入 `uni-forms-item` 上下文。
 
 因此，表单控件应分为两个接入等级：
@@ -373,7 +373,7 @@ X 版样式原则：组件根节点直接接受调用处的 `class/style`，内�
 ### 阶段四：控件接入
 
 - 接入 X 版 `uni-easyinput`。
-- 接入 X 版 `uni-combox`。
+- 接入 X 版 `uni-combobox`。
 - 验证原生 `input`、`textarea`、`picker`、`switch`。
 - 验证只使用 `v-model` 的第三方控件。
 - 验证注入字段上下文的第三方控件。
@@ -409,7 +409,7 @@ X 版样式原则：组件根节点直接接受调用处的 `class/style`，内�
 - [x] `validate` Promise 和 callback 调用。
 - [x] `validateField`、`clearValidate`、`resetFields`。
 - [x] `setValue` 兼容调用。
-- [x] `uni-combox` 只使用 `v-model`。
+- [x] `uni-combobox` 只使用 `v-model`。
 - [x] 第三方控件只使用 `v-model`。
 - [x] 第三方控件注入字段上下文。
 - [x] externalClasses 覆盖颜色、字号、字重、间距和背景的代码路径。

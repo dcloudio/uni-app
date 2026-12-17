@@ -92,6 +92,7 @@ class UniPaymentWxpayProviderImpl implements UniPaymentWxpayProvider {
         req.packageValue = params['package'];
         req.sign = params['sign'];
         WXApi = wxopensdk.WXAPIFactory.createWXAPI(req.appId);
+        WXApi.handleWant({} as Want, WXEventHandler);
         const finished = WXApi.sendReq(getContext() as common.UIAbilityContext, req);
         const successHandle = () => {
             const onWXResp : OnWXResp = (resp: wxopensdk.BaseResp) => {
