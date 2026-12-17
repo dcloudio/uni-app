@@ -189,6 +189,8 @@ const values = ref([0, 2])
 />
 ```
 
+`icon="right"` 仅对 `default`、`list` 模式有效；`button`、`tag` 模式不支持右侧选中标记，仍按左侧控件或按钮/标签样式展示。
+
 ## 禁用状态
 
 通过组件的 `disabled` 禁用全部选项：
@@ -309,6 +311,8 @@ function onChange(event : any) {
 
 组件通过 external class 开放选项样式。样式类写在使用组件的页面中。
 
+`icon="right"` 的选中标记使用内置 `uni-icon` 字体，不加载扩展字体，也不再使用边框绘制对勾；Web / 小程序需使用支持内置字体的 HBuilderX 5.36+。
+
 ```vue
 <uni-data-checkbox
   v-model="values"
@@ -333,12 +337,12 @@ function onChange(event : any) {
 }
 
 .choice-text-selected {
-  color: #007aff;
+  color: var(--uni-primary-color, #007aff);
 }
 
 @media (prefers-color-scheme: dark) {
   .choice-text-selected {
-    color: #91caff;
+    color: var(--uni-primary-color, #409cff);
   }
 }
 ```
@@ -353,6 +357,7 @@ function onChange(event : any) {
 - `multiple` 为 `true` 时，绑定值应始终使用数组，包括没有选中项时的空数组 `[]`。
 - 多选数据项设置 `selected: true` 时，空数组会按 `selected` 初始化；需要保持空选状态时，不要设置该字段。
 - 建议保证 `0 <= min <= max`，并确保初始值数量符合限制。
+- `emptyText` 在无可选数据时显示，本地空数据和云端空数据都适用；为空时使用跟随系统语言的内置文案。
 - `localdata` 使用响应式数组时，更新选项文字、禁用状态或字段映射会同步刷新展示。
 - 自定义选中态颜色时，需要同时检查禁用项，避免禁用项呈现为可操作状态。
 
@@ -429,7 +434,7 @@ function onChange(event : any) {
 | 合法值 | 描述 |
 | :- | :- |
 | left | 在选项左侧显示原生选择控件 |
-| right | 隐藏左侧选择控件，在选项右侧显示选中标记 |
+| right | 隐藏左侧选择控件，在选项右侧显示选中标记（仅 default、list 模式） |
 
 #### page-data 的属性描述
 

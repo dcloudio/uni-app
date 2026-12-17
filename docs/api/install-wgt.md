@@ -3,7 +3,7 @@
 [issues](<https://issues.dcloud.net.cn/?mid=api.base.installWgt>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-install-wgt>)
 
 
-安装wgt包，HBuilderX 5.41 版本上新增支持 wgt 的差量更新功能
+安装wgt包
 
 wgt，是 uni-app x 蒸汽模式的前端资源包。包括uvue、脚本、静态资源。不包括原生插件。
 
@@ -177,12 +177,43 @@ wgt热更新，只能更新前端资源，不能热更新原生底座的原生�
 
 开发者可以提前预置一些暂时未使用的模块。也可以在遇到需要更新原生模块的时候，请求用户升级完整包（可以在热更新的时候，也可以在报缺少模块错误的时候）。
 
+## wgt包差量更新
+
+- **HBuilder 5.41+**:  开始支持 wgt 包的差量更新。
+- 在wgt包中的maniest.json文件扩展app-wgtu字段描述差量更新信息，复用uni.installWgt方法实现差量安装包的更新。
+- 当manifest.json中存在app-wgtu字段时则认为是差量更新，示例如下：
+
+```json
+{
+  "app-wgtu": {
+    "baseVersion": "1.1",
+    "deleteFiles": [
+      "/static/logo.png",
+      "/bytes/GenPagesAPIDialogPageNextPageSharedData.cpp.bytes"
+    ]
+  }
+}
+```
+
+- **字段说明**
+	- baseVersion
+	  基准版本，差量升级包的基准版本名称，必须存在此字段，如果不存在则认为此差量升级包无效返回升级失败。
+	  必须与升级前使用的应用资源manifest.json中的versionName完全一致，如果不一致则返回升级失败。
+	- deleteFiles
+	  差量升级需要删除基准版本中的应用资源列表，其中的路径为相对应用资源根目录。
+
+
+- **注意事项**  
+	- 安装差量升级包时需要先从基准版本中拷贝应用资源，过滤deleteFiles字段中的文件列表。需要兼容应用资源在安装包的场景。
+	
+
 ## tips
 
 - **真机运行环境：** 调用 `uni.installWgt` 成功后会直接替换当前运行资源。为了避免出现资源不同步，必须在安装成功的回调中调用 `getApp().restart()` 重启应用或手动关闭重新打开应用。
 - **正式包环境：** 调用 `uni.installWgt` 成功后不会直接替换当前应用资源，新资源仅在重启应用或主动调用 `getApp().restart()` 后生效，不会影响当前正在运行的版本。
 - **测试建议：** wgt包升级测试务必在打包后的正式包环境中进行，不建议仅凭真机运行环境测试。
 - **HBuilder 5.38+**:  Android 平台开始支持 armeabi-v7a
+
 
 
 

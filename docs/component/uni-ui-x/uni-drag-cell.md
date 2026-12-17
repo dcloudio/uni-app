@@ -12,9 +12,9 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 > 本 Component 是 uni ext component，需下载插件：[uni-drag-cell](https://ext.dcloud.net.cn/plugin?id=27845)
 
 
-`uni-drag-cell` 是一个基于 `uni-app x + uvue + UTS` 实现的可拖拽排序组件。
+# uni-drag-cell 可拖拽排序组件
 
-它适合这些场景：
+## 用途和场景
 - 标签排序
 - 宫格排序
 - 单列列表排序
@@ -26,37 +26,19 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 
 组件通过 v-model 绑定了一个数组，通过插槽渲染绑定数组的内容，通过拖拽调整数组项的顺序。
 
-组件还提供了show-close属性，显示底部删除条，拖到删除条即可删除。
+组件提供了show-close属性，显示底部删除条，拖到删除条即可删除。
 
-组件还提供了show-append属性，显示尾部的添加插槽。该插槽不参与拖拽排序，始终在最后一个。（添加数组项的逻辑需自行实现）
+组件提供了show-append属性，显示尾部的添加插槽。该插槽不参与拖拽排序，始终在最后一个。（添加数组项的逻辑需自行实现）
 
 通过这些能力，本组件具备对数组数据排序、添加、删除的能力。
 
 但本组件不适合超长虚拟列表。不具备拖动到顶部或底部后自动滚动列表的功能。
 
-### 设计目标
-
-这个组件的设计不是“拖一下就立刻改数组”，而是分成两个阶段：
-
-1. **拖拽预览阶段**
-   - 拖动过程中，通过 `transform` 动态调整视觉顺序
-   - 其他 item 会根据碰撞结果做位移动画
-   - 此时外部 `v-model` 还不会被正式改写
-
-2. **拖拽提交阶段**
-   - 松手后，才正式修改内部数组顺序
-   - 然后通过 `update:modelValue` 和 `change` 把最终结果抛给外部
-
-这样做的好处是：
-- 拖动过程更平滑
-- 外部响应式更新次数更少
-- 更容易支持删除条、追加入口、手柄拖拽等扩展能力
-
-### 交互模式
+## 交互模式
 
 组件目前支持两种进入拖拽态的方式：长按拖拽和手柄拖拽。
 
-#### 1. 长按拖拽
+### 1. 长按拖拽
 
 默认模式。
 
@@ -73,7 +55,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 - 宫格排序
 - 图片排序
 
-#### 2. 手柄拖拽
+### 2. 手柄拖拽
 
 当 `handleMode` 为 `true`，且同时提供 `handle` 插槽时，会启用手柄模式。
 
@@ -86,7 +68,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 - 表单项排序
 - 内容区本身还有点击行为的列表
 
-### 插槽
+## 插槽
 
 | 插槽名 | 插槽参数 | 说明 |
 | --- | --- | --- |
@@ -94,15 +76,23 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 | `append` | - | 列表末尾的固定入口。不参与拖拽排序，不会写入 `v-model`，不会被删除，适合放“新增按钮”“上传入口”“更多入口”等内容。 |
 | `handle` | `{ item, index }` | 拖拽手柄插槽，仅在 `handleMode` 开启时生效。手柄由组件放在每个 item 的右上角，建议给内容区预留右侧空间，避免手柄遮挡正文。 |
 
-### 事件
+## 职责分工
 
-| 事件名 | 回调参数 | 触发时机 | 说明 |
-| --- | --- | --- | --- |
-| `change` | 最新数组 | 排序完成后、删除完成后 | 最终结果事件。拖动中的视觉预览不会频繁触发 `change`。 |
+组件负责：
 
-### 使用方式
+- 维护内部预览顺序，拖动过程只改视觉，不改外部数组
+- 松手后通过 `update:modelValue` 和 `change` 回传最终数组
+- 处理删除条命中判定、追加项定位、手柄拖拽
 
-#### 1. 基础标签排序
+使用者负责：
+
+- 用 `v-model` 绑定数组
+- 通过 `default` 插槽渲染每一项，通过 `append` 插槽渲染固定入口，通过 `handle` 插槽渲染拖拽手柄
+- 在收到 `change` 后按需更新自己的数据源
+
+## 使用方式
+
+### 1. 基础标签排序
 
 ```vue
 <uni-drag-cell v-model="tagList">
@@ -122,7 +112,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 - 默认使用长按触发拖拽
 - 当前长按触发时间为 `350ms`
 
-#### 2. 宫格排序
+### 2. 宫格排序
 
 ```vue
 <uni-drag-cell v-model="gridList" :column="3">
@@ -139,7 +129,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 - 功能入口宫格
 - 九宫格类布局
 
-#### 3. 带删除条的拖拽
+### 3. 带删除条的拖拽
 
 ```vue
 <uni-drag-cell v-model="list" :show-close="true">
@@ -156,7 +146,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 - 拖到屏幕底部删除条
 - 删除条高亮后松手即删除
 
-#### 4. 尾部追加一个固定入口
+### 4. 尾部追加一个固定入口
 
 ```vue
 <uni-drag-cell v-model="tagList" :show-append="true">
@@ -177,7 +167,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 - `append` 是通用设计，不局限于图片场景
 - 拖拽排序时，`append` 不参与位置计算
 
-#### 5. 九宫格图片选择
+### 5. 九宫格图片选择
 
 ```vue
 <uni-drag-cell
@@ -203,7 +193,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 - `append` 用来放“添加图片”入口
 - 当达到上限时，把 `showAppend` 设为 `false`
 
-#### 6. 手柄拖拽排序
+### 6. 手柄拖拽排序
 
 ```vue
 <uni-drag-cell v-model="list" :column="1" :handle-mode="true">
@@ -225,9 +215,9 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 - 当前实现中，手柄模式不会再把整个 item 放大
 - 这样可以避免单列场景下被父容器裁剪
 
-### 组件内部设计说明
+## 组件内部设计说明
 
-#### 1. 排序预览不是直接改数组
+### 1. 排序预览不是直接改数组
 
 拖动过程中，组件内部维护的是“预览顺序”。
 
@@ -242,7 +232,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 - 频繁触发父组件重渲染
 - item 身份丢失导致动画错乱
 
-#### 2. 删除判定基于拖动内容区域
+### 2. 删除判定基于拖动内容区域
 
 删除命中不是简单按手指坐标判断，而是优先按“拖动内容的真实边界”和“删除条边界”是否接触来判断。
 
@@ -251,14 +241,14 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 - 不同高度 item 在删除区表现不一致
 - web 与 app 坐标系不一致时出现明显偏移
 
-#### 3. 追加项与删除条互不干扰
+### 3. 追加项与删除条互不干扰
 
 `append` 项的设计目标是“固定入口”，因此：
 - 不参与碰撞排序
 - 不参与删除
 - 不写入绑定数组
 
-#### 4. 手柄模式与长按模式共用同一套拖拽链路
+### 4. 手柄模式与长按模式共用同一套拖拽链路
 
 也就是说：
 - 排序逻辑相同
@@ -267,11 +257,29 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 
 这样可以减少两套逻辑分叉导致的维护成本。
 
-### 性能注意
+## 设计目标
+
+这个组件的设计不是“拖一下就立刻改数组”，而是分成两个阶段：
+
+1. **拖拽预览阶段**
+   - 拖动过程中，通过 `transform` 动态调整视觉顺序
+   - 其他 item 会根据碰撞结果做位移动画
+   - 此时外部 `v-model` 还不会被正式改写
+
+2. **拖拽提交阶段**
+   - 松手后，才正式修改内部数组顺序
+   - 然后通过 `update:modelValue` 和 `change` 把最终结果抛给外部
+
+这样做的好处是：
+- 拖动过程更平滑
+- 外部响应式更新次数更少
+- 更容易支持删除条、追加入口、手柄拖拽等扩展能力
+
+## 性能注意
 
 拖拽时耗费性能的点主要有两个：
 
-#### 1. 拖动中的碰撞检测
+### 1. 拖动中的碰撞检测
 
 每次 move 都会更新：
 - 当前拖动偏移
@@ -280,15 +288,15 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 
 这是拖拽组件的必要开销，当前实现已经把重测布局的频率控制在较低水平，只在必要时重新测量。
 
-#### 2. 删除条命中时的实时矩形读取
+### 2. 删除条命中时的实时矩形读取
 
 当启用 `showClose` 时，拖动中会优先读取当前拖动内容的实时矩形，以保证删除命中准确。
 
 这部分是“精度优先”的设计，开销可接受，但不建议把它用于超大数量、超复杂 item 的高频拖拽场景。
 
-### 使用注意事项
+## 注意事项
 
-#### 1. 建议 item 尺寸稳定
+### 1. 建议 item 尺寸稳定
 
 尤其是宫格模式下，建议每个 item 的宽高尽量稳定。
 
@@ -296,7 +304,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 - 拖动命中感不一致
 - 排序预览观感不稳定
 
-#### 2. 手柄模式下给内容区预留右侧空间
+### 2. 手柄模式下给内容区预留右侧空间
 
 因为手柄是覆盖在 item 右上角的。
 
@@ -304,7 +312,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 - 内容区右侧留白
 - 或者把手柄区域设计成视觉上独立的一块
 
-#### 3. `append` 只是入口，不是数据项
+### 3. `append` 只是入口，不是数据项
 
 这点非常重要。
 
@@ -315,7 +323,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 
 如果你需要“真正的数据项”，请直接写进 `modelValue`。
 
-#### 4. 外部不要在拖拽过程中频繁整体替换列表
+### 4. 外部不要在拖拽过程中频繁整体替换列表
 
 建议：
 - 由组件在松手后统一回传结果
@@ -324,7 +332,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 不建议：
 - 拖动过程中再由父组件持续重建整个数组
 
-#### 5. 不建议用于超大列表或虚拟列表场景
+### 5. 不建议用于超大列表或虚拟列表场景
 
 这个组件当前更适合：
 - 小中型标签列表
@@ -337,19 +345,20 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 
 
 ### 兼容性 <Help />
-| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-drag-cell&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-drag-cell&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
-| --- | --- | --- | --- | --- | --- |
-| 5.07 | 5.07 | 5.31 | 5.08 | 5.07 | 5.07 |
+| 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-drag-cell&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-drag-cell&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vapor | 5.07 | 5.07 | 5.31 | 5.21 | 5.11 | 5.07 |
+| VDOM |  |  |  |  |  |  |
 
 
 ### 属性 
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| model-value | Array |   | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-drag-cell&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-drag-cell&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.08; iOS: 5.07; HarmonyOS: 5.07 | 可拖拽排序的数据源，支持 v-model 双向绑定，内部会在拖拽结束后更新顺序 |
-| column | number | 0 | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-drag-cell&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-drag-cell&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.08; iOS: 5.07; HarmonyOS: 5.07 | 网格列数。大于 0 时按网格排布，等于 0 时按一行流式排布 |
-| show-close | boolean | false | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-drag-cell&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-drag-cell&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.08; iOS: 5.07; HarmonyOS: 5.07 | 是否显示拖拽到底部删除栏，开启后可将 item 拖入底部删除 |
-| show-append | boolean | true | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-drag-cell&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-drag-cell&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.08; iOS: 5.07; HarmonyOS: 5.07 | 是否显示末尾的 append 插槽（非拖拽状态下） |
-| handle-mode | boolean | false | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-drag-cell&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-drag-cell&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.08; iOS: 5.07; HarmonyOS: 5.07 | 是否启用拖拽手柄模式，仅点击 handle 插槽才能触发拖拽 |
+| model-value | Array | \[\] | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-drag-cell&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-drag-cell&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.07<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 可拖拽排序的数据源，支持 v-model 双向绑定，内部会在拖拽结束后更新顺序 |
+| column | number | 0 | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-drag-cell&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-drag-cell&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.07<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 网格列数。大于 0 时按网格排布，等于 0 时按一行流式排布 |
+| show-close | boolean | false | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-drag-cell&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-drag-cell&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.07<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 是否显示拖拽到底部删除栏，开启后可将 item 拖入底部删除 |
+| show-append | boolean | true | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-drag-cell&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-drag-cell&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.07<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 是否显示末尾的 append 插槽（非拖拽状态下） |
+| handle-mode | boolean | false | Web: 5.07; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-drag-cell&sector=miniprogram>): 5.07; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-drag-cell&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31<br/>Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: 5.07<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 是否启用拖拽手柄模式，仅点击 handle 插槽才能触发拖拽 |
 | @update:modelValue | Event |   |   | v-model 绑定值变化事件，参数为最新数组，类型为数组 |
 | @change | Event |   |   | 排序完成后、删除完成后触发，参数为最新数组，类型为数组 |
 

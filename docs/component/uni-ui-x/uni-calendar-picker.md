@@ -104,6 +104,44 @@ function onRangeChange(value : any) {
 - 两个日历的年月互不联动，可以各自翻月；切换月份不会改变已选区间。
 - `change` 只在开始与结束日期同时存在时触发，参数为 `{ start, end }`；选完结束日期后自动关闭。开启 `confirm` 后改为点击确定才提交并关闭。
 
+## 返回值类型
+
+`returnType` 控制 `v-model`、`update` 事件与 `change` 事件中的日期值格式：
+
+- `string`（默认）：返回 `YYYY-MM-DD` 字符串。
+- `timestamp`：返回当天零点的毫秒时间戳。
+
+```html
+<uni-calendar-picker
+  v-model="selectedTimestamp"
+  returnType="timestamp"
+  placeholder="请选择日期"
+  @change="onChange" />
+```
+
+```ts
+const selectedTimestamp = ref(0)
+
+function onChange(value : any) {
+  console.log('选中时间戳：', value as number)
+}
+```
+
+组件传入值同时支持 `YYYY-MM-DD` 字符串和毫秒时间戳；清空时始终返回空字符串。
+
+## 范围分隔文字
+
+范围模式下触发区默认按语言自动适配首尾日期分隔文字（简体/繁体中文为 `至`、英文为 `to`、法文为 `à`、拉丁文为 `ad`，其余语言回退英文），可通过 `rangeSeparator` 自定义分隔文字，并通过 `range-separator-class` 定制分隔文字的样式。
+
+```html
+<uni-calendar-picker
+  range
+  v-model:range-start="rangeStart"
+  v-model:range-end="rangeEnd"
+  range-separator="至"
+  range-separator-class="my-range-separator" />
+```
+
 ## 确认模式
 
 `confirm` 为 `true` 时弹层不会在选择后立即关闭，适合需要"预览 + 确定"两步操作的场景：
@@ -194,7 +232,11 @@ function onRangeChange(value : any) {
 
 | 区域 | 外部样式类 |
 | --- | --- |
-| 触发区（含触发文字与箭头容器） | `input-class` |
+| 触发区（含触发文字与箭头容器） | `field-class` |
+| 触发区结果文字 | `result-text-class` |
+| 触发区占位文字 | `placeholder-class` |
+| 触发区右侧箭头 | `arrow-class` |
+| 范围首尾日期分隔文字 | `range-separator-class` |
 | 弹层面板 | `pop-class` |
 | 遮罩 | `mask-class` |
 | 关闭按钮（确认模式下为取消文字） | `cancel-class` |
@@ -237,10 +279,13 @@ function onRangeChange(value : any) {
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
 | range | boolean | false | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 是否开启日期范围选择 |
-| model-value | string | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 单选值，格式 YYYY-MM-DD，支持 v-model；range 为 true 时忽略 |
-| range-start | string | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 范围开始日期，格式 YYYY-MM-DD，支持 v-model:range-start |
-| range-end | string | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 范围结束日期，格式 YYYY-MM-DD，支持 v-model:range-end |
+| return-type | string | "string" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 返回值类型。string 返回 YYYY-MM-DD 字符串；timestamp 返回毫秒时间戳 |
+| range-separator | string | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 范围模式下首尾日期之间的分隔文字，未设置时按语言自动适配 |
+| model-value | string \| number | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 单选值，格式 YYYY-MM-DD 或毫秒时间戳，支持 v-model；range 为 true 时忽略 |
+| range-start | string \| number | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 范围开始日期，格式 YYYY-MM-DD 或毫秒时间戳，支持 v-model:range-start |
+| range-end | string \| number | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 范围结束日期，格式 YYYY-MM-DD 或毫秒时间戳，支持 v-model:range-end |
 | placeholder | string | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 未选择日期时的占位文字，组件不提供内置文案 |
+| placeholder-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 未选择日期时占位文字的自定义样式类 |
 | title | string | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 弹层标题文字，组件不提供内置文案 |
 | locale | string | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 语言标识，透传给日历视图 |
 | week-start | number | -1 | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 一周起始日，透传给日历视图；-1 表示按语言自动适配 |
@@ -254,7 +299,10 @@ function onRangeChange(value : any) {
 | disabled | boolean | false | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 是否禁用触发区 |
 | pop-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 弹层容器的样式类，作用于弹层根节点 |
 | mask-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 遮罩层的样式类 |
-| input-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 默认触发区的样式类，仅在使用默认触发区时生效 |
+| field-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 默认触发区的样式类，仅在使用默认触发区时生效 |
+| result-text-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 触发区结果文字的自定义样式类，仅在使用默认触发区时生效 |
+| arrow-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 触发区右侧箭头的自定义样式类，仅在使用默认触发区时生效 |
+| range-separator-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 范围模式首尾日期分隔文字的自定义样式类，仅在使用默认触发区时生效 |
 | cancel-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 弹层关闭按钮的样式类 |
 | preview-result-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 确认模式底部预览结果区域的样式类，仅 confirm 为 true 时生效 |
 | preview-result-text-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 确认模式底部预览结果文字的样式类，仅 confirm 为 true 时生效 |
@@ -267,9 +315,9 @@ function onRangeChange(value : any) {
 | range-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 范围内中间日期的样式类，透传给日历视图 |
 | range-label-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 范围首尾标签容器的样式类，透传给日历视图 |
 | @update:modelValue | Event |   |   | 单选值变化时触发，用于 v-model 双向绑定 |
-| @update:rangeStart | Event |   |   | 范围开始日期变化时触发，用于 v-model:range-start 双向绑定 |
+| @update:rangeStart | Event |   |   | 范围开始日期变���时触发，用于 v-model:range-start 双向绑定 |
 | @update:rangeEnd | Event |   |   | 范围结束日期变化时触发，用于 v-model:range-end 双向绑定 |
-| @change | Event |   |   | 选择完成时触发；单选模式参数为日期字符串，范围模式参数为包含 start、end 的对象 |
+| @change | Event |   |   | 选择完成时触发；单选模式参数为日期值，范围模式参数为包含 start、end 的对象 |
 | @popupopened | Event |   |   | 弹层打开时触发 |
 | @popupclosed | Event |   |   | 弹层关闭时触发 |
 
