@@ -116,9 +116,11 @@ web的样式继承，主要是文字样式继承。web的css属性众多，规�
 
 在uni-app x中也是，文本必须使用`<text>`组件，`<view>`组件就是容器组件，`<view>`的style里不应使用与文本修饰相关的样式，比如文字颜色、大小等。
 
-如下代码，在web浏览器渲染时，父view的style会影响子text，所以123是红色。
+如下代码，在 Web VDOM 模式下，父view的style会影响子text，所以123是红色。
 
-但是在app-uvue中，样式不继承，123的颜色仍然是默认颜色黑色。
+但是在app-uvue中，样式不继承，123的颜色仍然是默认颜色。
+
+HBuilder 5.41+，Web 蒸汽模式下的子 text 也默认不继承父 view 的颜色，详见 [text 的默认文字颜色](../component/text.md#text-color)。
 ```html
 <template>
 	<view style="color:red">

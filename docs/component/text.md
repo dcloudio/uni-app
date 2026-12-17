@@ -46,6 +46,13 @@
 
 
 
+### 默认文字颜色 @text-color
+
+HBuilder 5.41+，App 和 Web 蒸汽模式下，`text` 默认不继承父节点的 `color`，嵌套的子 `text` 也是如此。
+
+- **App 蒸汽模式**下，默认文字颜色随应用主题变化，浅色为 `#000000`，深色为 `#d1d1d1`。修改 `--uni-text` 不影响默认文字颜色。
+- **Web 蒸汽模式**下，默认文字颜色使用 `var(--uni-text)`。该变量的预置值与 App 默认文字颜色相同，可通过 [uni.css](../collocation/uni-css.md#scope) 定制。
+
 ### hover-class
 App平台蒸汽模式（Vapor） `text` 组件新增支持 `hover-class` 实现点击态效果。
 
