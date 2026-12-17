@@ -110,9 +110,11 @@ VDOM 模式，考虑到向下兼容问题，目前没有废弃老版样式隔离
 #### isolated配置是否隔离
 虽然有默认策略，但页面和组件，均支持通过配置样式隔离策略，单独声明自己是否允许被外部影响。
 
-在`<script setup>`中使用 defineOptions 定义 styleIsolation，取值值域有 isolated | app | app-and-page。
+在 `<script setup>` 中通过 `defineOptions` 设置 `styleIsolation`，可选值为 `isolated`、`app` 和 `app-and-page`。
 
-页面的默认值是 app，组件的默认值是 isolated。（注意一个uvue页面，也可以同时被当做组件使用，此时默认值也变成了 isolated）
+页面默认使用 `app`，普通组件默认使用 `isolated`。[将页面作为组件使用](../../page.md#page-as-component)时，默认使用 `isolated`，但在 **Web 蒸汽模式** 下仍默认使用 `app`，全局 class 仍可能影响页面内部的样式。
+
+如需隔离全局样式，建议将复用内容抽成普通组件。也可以在页面文件中设置 `styleIsolation: 'isolated'`，但这样单独打开该页面时也会隔离全局样式。
 
 - isolated：表示隔离，不受外部影响
 	* 配置为isolated的页面，不能引用全局class，页面中出现与全局class中同名的class，也不会和全局class合并。
