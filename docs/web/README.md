@@ -58,6 +58,7 @@ Vue API 和第三方插件的兼容性，参见[蒸汽模式兼容性注意事�
 - 项目样式中的 `view`、`text`、`image` 等标签选择器可以继续使用。依赖非蒸汽模式下 `uni-*` 旧 DOM 标签的选择器需要调整，业务样式建议优先使用 class。
 - `page` 的背景和 CSS 变量仅作用于页面容器，不再额外应用到 `body`。供多个页面或挂载到 `body` 的弹层、Teleport 内容使用的全局 CSS 变量，建议在 `App.uvue` 全局样式的 `:root` 中定义；页面局部变量仍可定义在 `page` 中。
 - 直接调用 UniElement 的 `style.setProperty()` 时，不再自动转换 rpx/upx。例如 `element.style.setProperty('width', '100rpx')`，需改为 `element.style.setProperty('width', uni.rpx2px(100) + 'px')`。样式表和模板 `:style` 中的 rpx/upx 仍会转换。
+- pages.json内的rpxCalcMaxDeviceWidth、rpxCalcBaseDeviceWidth、rpxCalcIncludeWidth选项不再支持，rpx在web蒸汽模式下被转化为vw单位。
 - 浏览器版本要求高于非蒸汽模式，详见[运行与发行](#dev-and-build)。
 
 ### dataset
