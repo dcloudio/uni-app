@@ -32111,17 +32111,17 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
     const scaleGestureActive = ref(false);
     const scaleGestureInProgress = ref(false);
     const delegateMoveToParent = ref(false);
-    const inDoubleTapMode = ref(false);
+    let verticalDrag = false;
     const startTimestamp = ref(0);
     const clickTimeoutId = ref(-1);
     const transformOrigin = ref([0, 0]);
+    let pinchAnchor = null;
     const loadingFinished = ref(false);
     const loadError = ref(false);
     const language = ref("zh-Hans");
     const isPreviewImaqeClosed = ref(false);
     const swiperTouchDisabled = ref(false);
     const ignoreClickUntil = ref(0);
-    const inScaleBounceBack = ref(false);
     const bounceTransitionUntil = ref(0);
     const instance2 = getCurrentInstance().proxy;
     const getSrcLocalPath = (url) => {
@@ -32144,13 +32144,13 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
       lastSlideTouch.value = null;
       needExecLongPress.value = false;
       downPoint.value = null;
+      verticalDrag = false;
       inScaleMode.value = false;
       scaleGestureActive.value = false;
       scaleGestureInProgress.value = false;
       delegateMoveToParent.value = false;
-      inDoubleTapMode.value = false;
       transformOrigin.value = [0, 0];
-      inScaleBounceBack.value = false;
+      pinchAnchor = null;
       bounceTransitionUntil.value = 0;
       if (swiperTouchDisabled.value) {
         swiperTouchDisabled.value = false;
@@ -32190,35 +32190,29 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
     onUnmounted(() => {
       uni.$off("__UNIPREVIEWIMAGERESIZE", onPreviewImageResize);
     });
-    const onPreviewImageResize = () => {
+    const onPreviewImageResize = (size) => {
       if (isPreviewImaqeClosed.value)
         return;
       resetTransformState();
-      requestAnimationFrame(() => {
-        if (isPreviewImaqeClosed.value)
-          return;
-        refreshImageLayout();
-      });
+      refreshImageLayout(size.windowWidth, size.windowHeight);
     };
-    const refreshImageLayout = () => {
-      var _a, _b;
-      if (imageRatio <= 0) {
+    const fitsViewport = (size, viewport) => {
+      return size <= viewport + SCALE_BOUNDARY_BUFFER;
+    };
+    const refreshImageLayout = (width, height) => {
+      var _a;
+      if (imageRatio <= 0 || width <= 0 || height <= 0)
         return;
-      }
-      const rect = (_a = mask.value) == null ? void 0 : _a.getBoundingClientRect();
-      if (rect == null || rect.width <= 0 || rect.height <= 0) {
-        return;
-      }
-      screenWidth.value = rect.width;
-      screenHeight.value = rect.height;
-      const threshold = rect.height >= rect.width ? 2.2 : 2.5;
-      const fittedHeight = rect.width * imageRatio;
-      const scrollable = imageRatio > threshold && fittedHeight > rect.height;
-      imageWidth.value = scrollable || fittedHeight <= rect.height ? rect.width : rect.height / imageRatio;
-      imageHeight.value = scrollable ? fittedHeight : Math.min(fittedHeight, rect.height);
-      imageMarginTop.value = (rect.height - imageHeight.value) / 2;
+      screenWidth.value = width;
+      screenHeight.value = height;
+      const threshold = width / height < 1.1 ? 2.2 : 2.5;
+      const fittedHeight = width * imageRatio;
+      const scrollable = imageRatio > threshold && !fitsViewport(fittedHeight, height);
+      imageWidth.value = scrollable || fittedHeight <= height ? width : height / imageRatio;
+      imageHeight.value = scrollable ? fittedHeight : Math.min(fittedHeight, height);
+      imageMarginTop.value = (height - imageHeight.value) / 2;
       imageMode.value = scrollable ? "aspectFill" : "aspectFit";
-      (_b = imageView.value) == null ? void 0 : _b.style.setProperty("height", scrollable ? fittedHeight + "px" : "100%");
+      (_a = imageView.value) == null ? void 0 : _a.style.setProperty("height", scrollable ? fittedHeight + "px" : "100%");
     };
     const previewImageError = (e2) => {
       var _a;
@@ -32262,16 +32256,13 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
     const shouldIgnoreClick = () => {
       return Date.now() < ignoreClickUntil.value;
     };
-    const setScaleKeepingViewportCenter = (targetScale) => {
-      if (scaleSize.value <= 0 || screenWidth.value <= 0 || screenHeight.value <= 0) {
-        scaleSize.value = targetScale;
+    const applyPinch = (targetScale, touches) => {
+      if (pinchAnchor == null || touches.length < 2)
         return;
-      }
-      var ratio = targetScale / scaleSize.value;
-      var centerX = screenWidth.value / 2;
-      var centerY = screenHeight.value / 2;
-      imageLeft.value = centerX - transformOrigin.value[0] - (centerX - imageLeft.value - transformOrigin.value[0]) * ratio;
-      imageTop.value = centerY - transformOrigin.value[1] - (centerY - imageTop.value - transformOrigin.value[1]) * ratio;
+      const centerX = (touches[0].clientX + touches[1].clientX) / 2;
+      const centerY = (touches[0].clientY + touches[1].clientY) / 2;
+      imageLeft.value = centerX - transformOrigin.value[0] - pinchAnchor.x * targetScale;
+      imageTop.value = centerY - transformOrigin.value[1] - pinchAnchor.y * targetScale;
       scaleSize.value = targetScale;
     };
     const protectBounceTransition = () => {
@@ -32287,7 +32278,8 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
     };
     const getHorizontalBounds = () => {
       const center = (transformOrigin.value[0] - screenWidth.value / 2) * (scaleSize.value - 1);
-      const range = Math.max(0, imageWidth.value * scaleSize.value - screenWidth.value) / 2;
+      const width = imageWidth.value * scaleSize.value;
+      const range = fitsViewport(width, screenWidth.value) ? 0 : (width - screenWidth.value) / 2;
       return { min: center - range, max: center + range };
     };
     const isAtHorizontalBoundary = (slideX = 0) => {
@@ -32309,48 +32301,8 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
       historyT.value = [e2.timeStamp, e2.timeStamp];
       onInterceptTouchEvent(e2);
     };
-    const caculatorTransformOrigin = (e2) => {
-      var originalCenterX;
-      var originalCenterY;
-      if (e2 != null) {
-        if (e2.touches.length >= 2) {
-          var point1 = e2.touches[0];
-          var point2 = e2.touches[1];
-          originalCenterX = (point1.clientX + point2.clientX) / 2;
-          if (imageWidth.value * scaleSize.value <= screenWidth.value) {
-            originalCenterX = screenWidth.value / 2;
-          }
-          originalCenterY = (point1.clientY + point2.clientY) / 2;
-          if (scaleSize.value * imageHeight.value < screenHeight.value) {
-            originalCenterY = screenHeight.value / 2;
-          }
-          if (imageHeight.value > screenHeight.value && scaleSize.value >= 1) {
-            originalCenterY = originalCenterY - imageTop.value / scaleSize.value;
-          }
-          var oldTransformOrigin = [transformOrigin.value[0], transformOrigin.value[1]];
-          transformOrigin.value = [originalCenterX, originalCenterY];
-          if (oldTransformOrigin[0] != 0 && oldTransformOrigin[1] != 1) {
-            imageLeft.value = imageLeft.value + (scaleSize.value - 1) * (originalCenterX - oldTransformOrigin[0]);
-            imageTop.value = imageTop.value + (scaleSize.value - 1) * (originalCenterY - oldTransformOrigin[1]);
-          }
-        } else if (e2.type == "touchend") {
-          if (inDoubleTapMode.value && scaleSize.value == 2 && lastSlideTouch.value != null && lastSlideTouch.value.length == 1) {
-            originalCenterX = imageWidth.value * scaleSize.value <= screenWidth.value ? screenWidth.value / 2 : lastSlideTouch.value[0].clientX;
-            originalCenterY = lastSlideTouch.value[0].clientY;
-            if (scaleSize.value * imageHeight.value < screenHeight.value) {
-              originalCenterY = screenHeight.value / 2;
-            }
-            if (imageHeight.value > screenHeight.value) {
-              originalCenterY = originalCenterY - imageTop.value;
-            }
-            transformOrigin.value = [originalCenterX, originalCenterY];
-          }
-        }
-      }
-    };
     const updateStyle2 = (e2, xDistance, yDistance) => {
       var _a, _b, _c;
-      caculatorTransformOrigin(e2);
       if (1 < scaleSize.value) {
         const bounds = getHorizontalBounds();
         if (bounds.min == bounds.max) {
@@ -32366,46 +32318,27 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
           preventDefaultScall(e2);
         }
       } else {
-        imageLeft.value = 0;
+        imageLeft.value = getHorizontalBounds().min;
         onInterceptTouchEvent(e2);
       }
       var imageContentTop = imageMarginTop.value > 0 ? imageMarginTop.value : 0;
       var imageContentBottom = imageContentTop + imageHeight.value;
       var scaledContentHeight = imageHeight.value * scaleSize.value;
-      if (scaleSize.value <= 1 && imageHeight.value > screenHeight.value) {
-        var minTop = screenHeight.value - imageHeight.value;
-        if (imageTop.value > 0) {
-          imageTop.value = 0;
-        } else if (imageTop.value < minTop) {
-          imageTop.value = minTop;
-        }
-        if (!Number.isNaN(yDistance) && Math.abs(yDistance - downPoint.value.y) > DEFAULT_DISTANCE) {
-          preventDefaultScall(e2);
-        }
-      } else if (screenHeight.value + SCALE_BOUNDARY_BUFFER < scaledContentHeight) {
-        var scaledTopWithoutTranslate = transformOrigin.value[1] + (imageContentTop - transformOrigin.value[1]) * scaleSize.value;
+      var scaledTopWithoutTranslate = transformOrigin.value[1] + (imageContentTop - transformOrigin.value[1]) * scaleSize.value;
+      if (fitsViewport(scaledContentHeight, screenHeight.value)) {
+        imageTop.value = (screenHeight.value - scaledContentHeight) / 2 - scaledTopWithoutTranslate;
+      } else {
         var scaledBottomWithoutTranslate = transformOrigin.value[1] + (imageContentBottom - transformOrigin.value[1]) * scaleSize.value;
         var visualTop = scaledTopWithoutTranslate + imageTop.value;
         var visualBottom = scaledBottomWithoutTranslate + imageTop.value;
         if (visualBottom < screenHeight.value) {
           imageTop.value = imageTop.value + (screenHeight.value - visualBottom);
-        } else if (visualTop > 0 && !inScaleBounceBack.value) {
+        } else if (visualTop > 0) {
           imageTop.value = imageTop.value - visualTop;
         }
-        if (!Number.isNaN(yDistance) && Math.abs(yDistance - downPoint.value.y) > DEFAULT_DISTANCE) {
-          preventDefaultScall(e2);
-        }
-      } else {
-        if (!inScaleMode.value) {
-          var scaledTopWithoutTranslate = transformOrigin.value[1] + (imageContentTop - transformOrigin.value[1]) * scaleSize.value;
-          var centeredTop = (screenHeight.value - scaledContentHeight) / 2;
-          imageTop.value = centeredTop - scaledTopWithoutTranslate;
-          if (!Number.isNaN(yDistance) && Math.abs(yDistance - downPoint.value.y) > DEFAULT_DISTANCE) {
-            preventDefaultScall(e2);
-          }
-        } else {
-          preventDefaultScall(e2);
-        }
+      }
+      if (!Number.isNaN(yDistance) && Math.abs(yDistance - downPoint.value.y) > DEFAULT_DISTANCE) {
+        preventDefaultScall(e2);
       }
       var shouldAnimate = withAnimation.value || Date.now() < bounceTransitionUntil.value;
       (_a = imageView.value) == null ? void 0 : _a.style.setProperty("transition-duration", shouldAnimate ? ANIMATION_DURATION + "ms" : "0ms");
@@ -32441,7 +32374,9 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
       scaleGestureActive.value = false;
       scaleGestureInProgress.value = false;
       delegateMoveToParent.value = false;
+      verticalDrag = false;
       bounceTransitionUntil.value = 0;
+      pinchAnchor = null;
       if (e2.touches.length >= 2) {
         inScaleMode.value = true;
         scaleGestureActive.value = true;
@@ -32459,7 +32394,6 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
       historyY.value = [0, 0];
       historyT.value = [0, 0];
       downPoint.value = { x: e2.touches[0].clientX, y: e2.touches[0].clientY };
-      inDoubleTapMode.value = false;
       startTimestamp.value = e2.timeStamp;
       e2.preventDefault();
       needExecLongPress.value = e2.touches.length < 2;
@@ -32505,13 +32439,15 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
           var slideY = currentSlideTouch.clientY - lastSlideTouch.value[0].clientY;
           var downX = Math.abs(currentSlideTouch.clientX - downPoint.value.x);
           var downY = Math.abs(currentSlideTouch.clientY - downPoint.value.y);
-          if (downX > DEFAULT_DISTANCE || downY > DEFAULT_DISTANCE) {
+          if (verticalDrag || downX > DEFAULT_DISTANCE || downY > DEFAULT_DISTANCE) {
             needExecLongPress.value = false;
             clearTimeout(longPressActionTimeoutId.value);
+            if (downY > downX && !fitsViewport(imageHeight.value * scaleSize.value, screenHeight.value)) {
+              verticalDrag = true;
+            }
             var handledByImage = false;
             if (scaleSize.value > 1) {
-              const fitsWidth = imageWidth.value * scaleSize.value <= screenWidth.value;
-              const turnPage = fitsWidth ? downX > downY && !swiperTouchDisabled.value : Math.abs(slideX) > Math.abs(slideY) && isAtHorizontalBoundary(slideX);
+              const turnPage = !verticalDrag && downX > downY && Math.abs(slideX) > Math.abs(slideY) && isAtHorizontalBoundary(slideX);
               if (turnPage && !scaleGestureInProgress.value) {
                 delegateCurrentMoveToParent(e2, currentSlideTouch);
                 return;
@@ -32521,7 +32457,7 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
               imageTop.value = imageTop.value + slideY;
               updateStyle2(e2, currentSlideTouch.clientX, currentSlideTouch.clientY);
               handledByImage = true;
-            } else if (imageHeight.value > screenHeight.value && downY > downX) {
+            } else if (verticalDrag) {
               setSwiperTouchDisabled(true);
               imageTop.value = imageTop.value + slideY;
               updateStyle2(e2, currentSlideTouch.clientX, currentSlideTouch.clientY);
@@ -32566,8 +32502,14 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
           var lastXSlideLength = lastFirstTouch.clientX - lastSecondTouch.clientX;
           var lastYSlideLength = lastFirstTouch.clientY - lastSecondTouch.clientY;
           var lastLongSideLength = Math.sqrt(lastXSlideLength * lastXSlideLength + lastYSlideLength * lastYSlideLength);
-          if (currentLongSideLength != lastLongSideLength) {
-            scaleSize.value = scaleSize.value * (currentLongSideLength / lastLongSideLength);
+          if (lastLongSideLength > 0 && currentLongSideLength > 0) {
+            if (pinchAnchor == null) {
+              pinchAnchor = {
+                x: ((lastFirstTouch.clientX + lastSecondTouch.clientX) / 2 - imageLeft.value - transformOrigin.value[0]) / scaleSize.value,
+                y: ((lastFirstTouch.clientY + lastSecondTouch.clientY) / 2 - imageTop.value - transformOrigin.value[1]) / scaleSize.value
+              };
+            }
+            applyPinch(scaleSize.value * currentLongSideLength / lastLongSideLength, e2.touches);
             updateStyle2(e2, NaN, NaN);
           }
         }
@@ -32594,26 +32536,14 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
       clearTimeout(longPressActionTimeoutId.value);
       var current = Date.now();
       if (wasScaleMode) {
-        if (scaleSize.value > MAX_SCALE) {
-          withAnimation.value = true;
+        const targetScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, scaleSize.value));
+        withAnimation.value = targetScale != scaleSize.value;
+        if (withAnimation.value && lastSlideTouch.value != null) {
           protectBounceTransition();
-          setScaleKeepingViewportCenter(MAX_SCALE);
-          inScaleBounceBack.value = true;
-          updateStyle2(e2, NaN, NaN);
-          inScaleBounceBack.value = false;
-        } else if (scaleSize.value < MIN_SCALE) {
-          withAnimation.value = true;
-          protectBounceTransition();
-          setScaleKeepingViewportCenter(MIN_SCALE);
-          imageLeft.value = 0;
-          imageTop.value = 0;
-          inScaleBounceBack.value = true;
-          updateStyle2(e2, NaN, NaN);
-          inScaleBounceBack.value = false;
-        } else {
-          withAnimation.value = false;
-          updateStyle2(e2, NaN, NaN);
+          applyPinch(targetScale, lastSlideTouch.value);
         }
+        pinchAnchor = null;
+        updateStyle2(e2, NaN, NaN);
         lastTouchEndTime.value = current;
         lastSlideTouch.value = null;
         scaleGestureActive.value = false;
@@ -32644,7 +32574,12 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
             updateStyle2(e2, NaN, NaN);
           } else if (scaleSize.value == 1) {
             scaleSize.value = 2;
-            inDoubleTapMode.value = true;
+            if (lastSlideTouch.value != null && lastSlideTouch.value.length == 1) {
+              const tap = lastSlideTouch.value[0];
+              const x2 = fitsViewport(imageWidth.value * 2, screenWidth.value) ? screenWidth.value / 2 : tap.clientX;
+              const y2 = fitsViewport(imageHeight.value * 2, screenHeight.value) ? screenHeight.value / 2 : tap.clientY - imageTop.value;
+              transformOrigin.value = [x2, y2];
+            }
             updateStyle2(e2, NaN, NaN);
           }
         } else if (e2.touches.length == 0) {
@@ -32793,8 +32728,10 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
       var _a;
       imageRatio = e2.detail.width > 0 ? e2.detail.height / e2.detail.width : (_a = 0(mask.value)) == null ? void 0 : _a.style.setProperty("point-events", "none");
       uni.createSelectorQuery().in(instance2).select(".uni-preview-image-patch").boundingClientRect().exec((ret) => {
-        if (ret.length == 1)
-          refreshImageLayout();
+        var _a2;
+        const rect = (_a2 = mask.value) == null ? void 0 : _a2.getBoundingClientRect();
+        if (ret.length == 1 && rect != null)
+          refreshImageLayout(rect.width, rect.height);
       });
       loadingFinished.value = true;
     };
@@ -33120,7 +33057,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
       return false;
     });
     onResize((options) => {
-      uni.$emit("__UNIPREVIEWIMAGERESIZE");
+      uni.$emit("__UNIPREVIEWIMAGERESIZE", options.size);
     });
     return (_ctx, _cache) => {
       return openBlock(), createBlock(UniPreviewImageNonVapor, {

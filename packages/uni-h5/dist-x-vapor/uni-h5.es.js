@@ -33240,17 +33240,17 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
     const scaleGestureActive = ref(false);
     const scaleGestureInProgress = ref(false);
     const delegateMoveToParent = ref(false);
-    const inDoubleTapMode = ref(false);
+    let verticalDrag = false;
     const startTimestamp = ref(0);
     const clickTimeoutId = ref(-1);
     const transformOrigin = ref([0, 0]);
+    let pinchAnchor = null;
     const loadingFinished = ref(false);
     const loadError = ref(false);
     const language = ref("zh-Hans");
     const isPreviewImaqeClosed = ref(false);
     const swiperTouchDisabled = ref(false);
     const ignoreClickUntil = ref(0);
-    const inScaleBounceBack = ref(false);
     const bounceTransitionUntil = ref(0);
     const instance = getCurrentInstance().proxy;
     const getSrcLocalPath = (url) => {
@@ -33273,13 +33273,13 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
       lastSlideTouch.value = null;
       needExecLongPress.value = false;
       downPoint.value = null;
+      verticalDrag = false;
       inScaleMode.value = false;
       scaleGestureActive.value = false;
       scaleGestureInProgress.value = false;
       delegateMoveToParent.value = false;
-      inDoubleTapMode.value = false;
       transformOrigin.value = [0, 0];
-      inScaleBounceBack.value = false;
+      pinchAnchor = null;
       bounceTransitionUntil.value = 0;
       if (swiperTouchDisabled.value) {
         swiperTouchDisabled.value = false;
@@ -33319,35 +33319,29 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
     onUnmounted(() => {
       uni.$off("__UNIPREVIEWIMAGERESIZE", onPreviewImageResize);
     });
-    const onPreviewImageResize = () => {
+    const onPreviewImageResize = (size) => {
       if (isPreviewImaqeClosed.value)
         return;
       resetTransformState();
-      requestAnimationFrame(() => {
-        if (isPreviewImaqeClosed.value)
-          return;
-        refreshImageLayout();
-      });
+      refreshImageLayout(size.windowWidth, size.windowHeight);
     };
-    const refreshImageLayout = () => {
-      var _a, _b;
-      if (imageRatio <= 0) {
+    const fitsViewport = (size, viewport) => {
+      return size <= viewport + SCALE_BOUNDARY_BUFFER;
+    };
+    const refreshImageLayout = (width, height) => {
+      var _a;
+      if (imageRatio <= 0 || width <= 0 || height <= 0)
         return;
-      }
-      const rect = (_a = mask.value) == null ? void 0 : _a.getBoundingClientRect();
-      if (rect == null || rect.width <= 0 || rect.height <= 0) {
-        return;
-      }
-      screenWidth.value = rect.width;
-      screenHeight.value = rect.height;
-      const threshold2 = rect.height >= rect.width ? 2.2 : 2.5;
-      const fittedHeight = rect.width * imageRatio;
-      const scrollable = imageRatio > threshold2 && fittedHeight > rect.height;
-      imageWidth.value = scrollable || fittedHeight <= rect.height ? rect.width : rect.height / imageRatio;
-      imageHeight.value = scrollable ? fittedHeight : Math.min(fittedHeight, rect.height);
-      imageMarginTop.value = (rect.height - imageHeight.value) / 2;
+      screenWidth.value = width;
+      screenHeight.value = height;
+      const threshold2 = width / height < 1.1 ? 2.2 : 2.5;
+      const fittedHeight = width * imageRatio;
+      const scrollable = imageRatio > threshold2 && !fitsViewport(fittedHeight, height);
+      imageWidth.value = scrollable || fittedHeight <= height ? width : height / imageRatio;
+      imageHeight.value = scrollable ? fittedHeight : Math.min(fittedHeight, height);
+      imageMarginTop.value = (height - imageHeight.value) / 2;
       imageMode.value = scrollable ? "aspectFill" : "aspectFit";
-      (_b = imageView.value) == null ? void 0 : _b.style.setProperty("height", scrollable ? fittedHeight + "px" : "100%");
+      (_a = imageView.value) == null ? void 0 : _a.style.setProperty("height", scrollable ? fittedHeight + "px" : "100%");
     };
     const previewImageError = (e2) => {
       var _a;
@@ -33391,16 +33385,13 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
     const shouldIgnoreClick = () => {
       return Date.now() < ignoreClickUntil.value;
     };
-    const setScaleKeepingViewportCenter = (targetScale) => {
-      if (scaleSize.value <= 0 || screenWidth.value <= 0 || screenHeight.value <= 0) {
-        scaleSize.value = targetScale;
+    const applyPinch = (targetScale, touches) => {
+      if (pinchAnchor == null || touches.length < 2)
         return;
-      }
-      var ratio = targetScale / scaleSize.value;
-      var centerX = screenWidth.value / 2;
-      var centerY = screenHeight.value / 2;
-      imageLeft.value = centerX - transformOrigin.value[0] - (centerX - imageLeft.value - transformOrigin.value[0]) * ratio;
-      imageTop.value = centerY - transformOrigin.value[1] - (centerY - imageTop.value - transformOrigin.value[1]) * ratio;
+      const centerX = (touches[0].clientX + touches[1].clientX) / 2;
+      const centerY = (touches[0].clientY + touches[1].clientY) / 2;
+      imageLeft.value = centerX - transformOrigin.value[0] - pinchAnchor.x * targetScale;
+      imageTop.value = centerY - transformOrigin.value[1] - pinchAnchor.y * targetScale;
       scaleSize.value = targetScale;
     };
     const protectBounceTransition = () => {
@@ -33416,7 +33407,8 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
     };
     const getHorizontalBounds = () => {
       const center = (transformOrigin.value[0] - screenWidth.value / 2) * (scaleSize.value - 1);
-      const range = Math.max(0, imageWidth.value * scaleSize.value - screenWidth.value) / 2;
+      const width = imageWidth.value * scaleSize.value;
+      const range = fitsViewport(width, screenWidth.value) ? 0 : (width - screenWidth.value) / 2;
       return { min: center - range, max: center + range };
     };
     const isAtHorizontalBoundary = (slideX = 0) => {
@@ -33438,48 +33430,8 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
       historyT.value = [e2.timeStamp, e2.timeStamp];
       onInterceptTouchEvent(e2);
     };
-    const caculatorTransformOrigin = (e2) => {
-      var originalCenterX;
-      var originalCenterY;
-      if (e2 != null) {
-        if (e2.touches.length >= 2) {
-          var point1 = e2.touches[0];
-          var point2 = e2.touches[1];
-          originalCenterX = (point1.clientX + point2.clientX) / 2;
-          if (imageWidth.value * scaleSize.value <= screenWidth.value) {
-            originalCenterX = screenWidth.value / 2;
-          }
-          originalCenterY = (point1.clientY + point2.clientY) / 2;
-          if (scaleSize.value * imageHeight.value < screenHeight.value) {
-            originalCenterY = screenHeight.value / 2;
-          }
-          if (imageHeight.value > screenHeight.value && scaleSize.value >= 1) {
-            originalCenterY = originalCenterY - imageTop.value / scaleSize.value;
-          }
-          var oldTransformOrigin = [transformOrigin.value[0], transformOrigin.value[1]];
-          transformOrigin.value = [originalCenterX, originalCenterY];
-          if (oldTransformOrigin[0] != 0 && oldTransformOrigin[1] != 1) {
-            imageLeft.value = imageLeft.value + (scaleSize.value - 1) * (originalCenterX - oldTransformOrigin[0]);
-            imageTop.value = imageTop.value + (scaleSize.value - 1) * (originalCenterY - oldTransformOrigin[1]);
-          }
-        } else if (e2.type == "touchend") {
-          if (inDoubleTapMode.value && scaleSize.value == 2 && lastSlideTouch.value != null && lastSlideTouch.value.length == 1) {
-            originalCenterX = imageWidth.value * scaleSize.value <= screenWidth.value ? screenWidth.value / 2 : lastSlideTouch.value[0].clientX;
-            originalCenterY = lastSlideTouch.value[0].clientY;
-            if (scaleSize.value * imageHeight.value < screenHeight.value) {
-              originalCenterY = screenHeight.value / 2;
-            }
-            if (imageHeight.value > screenHeight.value) {
-              originalCenterY = originalCenterY - imageTop.value;
-            }
-            transformOrigin.value = [originalCenterX, originalCenterY];
-          }
-        }
-      }
-    };
     const updateStyle2 = (e2, xDistance, yDistance) => {
       var _a, _b, _c;
-      caculatorTransformOrigin(e2);
       if (1 < scaleSize.value) {
         const bounds = getHorizontalBounds();
         if (bounds.min == bounds.max) {
@@ -33495,46 +33447,27 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
           preventDefaultScall(e2);
         }
       } else {
-        imageLeft.value = 0;
+        imageLeft.value = getHorizontalBounds().min;
         onInterceptTouchEvent(e2);
       }
       var imageContentTop = imageMarginTop.value > 0 ? imageMarginTop.value : 0;
       var imageContentBottom = imageContentTop + imageHeight.value;
       var scaledContentHeight = imageHeight.value * scaleSize.value;
-      if (scaleSize.value <= 1 && imageHeight.value > screenHeight.value) {
-        var minTop = screenHeight.value - imageHeight.value;
-        if (imageTop.value > 0) {
-          imageTop.value = 0;
-        } else if (imageTop.value < minTop) {
-          imageTop.value = minTop;
-        }
-        if (!Number.isNaN(yDistance) && Math.abs(yDistance - downPoint.value.y) > DEFAULT_DISTANCE) {
-          preventDefaultScall(e2);
-        }
-      } else if (screenHeight.value + SCALE_BOUNDARY_BUFFER < scaledContentHeight) {
-        var scaledTopWithoutTranslate = transformOrigin.value[1] + (imageContentTop - transformOrigin.value[1]) * scaleSize.value;
+      var scaledTopWithoutTranslate = transformOrigin.value[1] + (imageContentTop - transformOrigin.value[1]) * scaleSize.value;
+      if (fitsViewport(scaledContentHeight, screenHeight.value)) {
+        imageTop.value = (screenHeight.value - scaledContentHeight) / 2 - scaledTopWithoutTranslate;
+      } else {
         var scaledBottomWithoutTranslate = transformOrigin.value[1] + (imageContentBottom - transformOrigin.value[1]) * scaleSize.value;
         var visualTop = scaledTopWithoutTranslate + imageTop.value;
         var visualBottom = scaledBottomWithoutTranslate + imageTop.value;
         if (visualBottom < screenHeight.value) {
           imageTop.value = imageTop.value + (screenHeight.value - visualBottom);
-        } else if (visualTop > 0 && !inScaleBounceBack.value) {
+        } else if (visualTop > 0) {
           imageTop.value = imageTop.value - visualTop;
         }
-        if (!Number.isNaN(yDistance) && Math.abs(yDistance - downPoint.value.y) > DEFAULT_DISTANCE) {
-          preventDefaultScall(e2);
-        }
-      } else {
-        if (!inScaleMode.value) {
-          var scaledTopWithoutTranslate = transformOrigin.value[1] + (imageContentTop - transformOrigin.value[1]) * scaleSize.value;
-          var centeredTop = (screenHeight.value - scaledContentHeight) / 2;
-          imageTop.value = centeredTop - scaledTopWithoutTranslate;
-          if (!Number.isNaN(yDistance) && Math.abs(yDistance - downPoint.value.y) > DEFAULT_DISTANCE) {
-            preventDefaultScall(e2);
-          }
-        } else {
-          preventDefaultScall(e2);
-        }
+      }
+      if (!Number.isNaN(yDistance) && Math.abs(yDistance - downPoint.value.y) > DEFAULT_DISTANCE) {
+        preventDefaultScall(e2);
       }
       var shouldAnimate = withAnimation.value || Date.now() < bounceTransitionUntil.value;
       (_a = imageView.value) == null ? void 0 : _a.style.setProperty("transition-duration", shouldAnimate ? ANIMATION_DURATION + "ms" : "0ms");
@@ -33570,7 +33503,9 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
       scaleGestureActive.value = false;
       scaleGestureInProgress.value = false;
       delegateMoveToParent.value = false;
+      verticalDrag = false;
       bounceTransitionUntil.value = 0;
+      pinchAnchor = null;
       if (e2.touches.length >= 2) {
         inScaleMode.value = true;
         scaleGestureActive.value = true;
@@ -33588,7 +33523,6 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
       historyY.value = [0, 0];
       historyT.value = [0, 0];
       downPoint.value = { x: e2.touches[0].clientX, y: e2.touches[0].clientY };
-      inDoubleTapMode.value = false;
       startTimestamp.value = e2.timeStamp;
       e2.preventDefault();
       needExecLongPress.value = e2.touches.length < 2;
@@ -33634,13 +33568,15 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
           var slideY = currentSlideTouch.clientY - lastSlideTouch.value[0].clientY;
           var downX = Math.abs(currentSlideTouch.clientX - downPoint.value.x);
           var downY = Math.abs(currentSlideTouch.clientY - downPoint.value.y);
-          if (downX > DEFAULT_DISTANCE || downY > DEFAULT_DISTANCE) {
+          if (verticalDrag || downX > DEFAULT_DISTANCE || downY > DEFAULT_DISTANCE) {
             needExecLongPress.value = false;
             clearTimeout(longPressActionTimeoutId.value);
+            if (downY > downX && !fitsViewport(imageHeight.value * scaleSize.value, screenHeight.value)) {
+              verticalDrag = true;
+            }
             var handledByImage = false;
             if (scaleSize.value > 1) {
-              const fitsWidth = imageWidth.value * scaleSize.value <= screenWidth.value;
-              const turnPage = fitsWidth ? downX > downY && !swiperTouchDisabled.value : Math.abs(slideX) > Math.abs(slideY) && isAtHorizontalBoundary(slideX);
+              const turnPage = !verticalDrag && downX > downY && Math.abs(slideX) > Math.abs(slideY) && isAtHorizontalBoundary(slideX);
               if (turnPage && !scaleGestureInProgress.value) {
                 delegateCurrentMoveToParent(e2, currentSlideTouch);
                 return;
@@ -33650,7 +33586,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
               imageTop.value = imageTop.value + slideY;
               updateStyle2(e2, currentSlideTouch.clientX, currentSlideTouch.clientY);
               handledByImage = true;
-            } else if (imageHeight.value > screenHeight.value && downY > downX) {
+            } else if (verticalDrag) {
               setSwiperTouchDisabled(true);
               imageTop.value = imageTop.value + slideY;
               updateStyle2(e2, currentSlideTouch.clientX, currentSlideTouch.clientY);
@@ -33695,8 +33631,14 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
           var lastXSlideLength = lastFirstTouch.clientX - lastSecondTouch.clientX;
           var lastYSlideLength = lastFirstTouch.clientY - lastSecondTouch.clientY;
           var lastLongSideLength = Math.sqrt(lastXSlideLength * lastXSlideLength + lastYSlideLength * lastYSlideLength);
-          if (currentLongSideLength != lastLongSideLength) {
-            scaleSize.value = scaleSize.value * (currentLongSideLength / lastLongSideLength);
+          if (lastLongSideLength > 0 && currentLongSideLength > 0) {
+            if (pinchAnchor == null) {
+              pinchAnchor = {
+                x: ((lastFirstTouch.clientX + lastSecondTouch.clientX) / 2 - imageLeft.value - transformOrigin.value[0]) / scaleSize.value,
+                y: ((lastFirstTouch.clientY + lastSecondTouch.clientY) / 2 - imageTop.value - transformOrigin.value[1]) / scaleSize.value
+              };
+            }
+            applyPinch(scaleSize.value * currentLongSideLength / lastLongSideLength, e2.touches);
             updateStyle2(e2, NaN, NaN);
           }
         }
@@ -33723,26 +33665,14 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
       clearTimeout(longPressActionTimeoutId.value);
       var current = Date.now();
       if (wasScaleMode) {
-        if (scaleSize.value > MAX_SCALE) {
-          withAnimation.value = true;
+        const targetScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, scaleSize.value));
+        withAnimation.value = targetScale != scaleSize.value;
+        if (withAnimation.value && lastSlideTouch.value != null) {
           protectBounceTransition();
-          setScaleKeepingViewportCenter(MAX_SCALE);
-          inScaleBounceBack.value = true;
-          updateStyle2(e2, NaN, NaN);
-          inScaleBounceBack.value = false;
-        } else if (scaleSize.value < MIN_SCALE) {
-          withAnimation.value = true;
-          protectBounceTransition();
-          setScaleKeepingViewportCenter(MIN_SCALE);
-          imageLeft.value = 0;
-          imageTop.value = 0;
-          inScaleBounceBack.value = true;
-          updateStyle2(e2, NaN, NaN);
-          inScaleBounceBack.value = false;
-        } else {
-          withAnimation.value = false;
-          updateStyle2(e2, NaN, NaN);
+          applyPinch(targetScale, lastSlideTouch.value);
         }
+        pinchAnchor = null;
+        updateStyle2(e2, NaN, NaN);
         lastTouchEndTime.value = current;
         lastSlideTouch.value = null;
         scaleGestureActive.value = false;
@@ -33773,7 +33703,12 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
             updateStyle2(e2, NaN, NaN);
           } else if (scaleSize.value == 1) {
             scaleSize.value = 2;
-            inDoubleTapMode.value = true;
+            if (lastSlideTouch.value != null && lastSlideTouch.value.length == 1) {
+              const tap = lastSlideTouch.value[0];
+              const x2 = fitsViewport(imageWidth.value * 2, screenWidth.value) ? screenWidth.value / 2 : tap.clientX;
+              const y2 = fitsViewport(imageHeight.value * 2, screenHeight.value) ? screenHeight.value / 2 : tap.clientY - imageTop.value;
+              transformOrigin.value = [x2, y2];
+            }
             updateStyle2(e2, NaN, NaN);
           }
         } else if (e2.touches.length == 0) {
@@ -33922,8 +33857,10 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
       var _a;
       imageRatio = e2.detail.width > 0 ? e2.detail.height / e2.detail.width : (_a = 0(mask.value)) == null ? void 0 : _a.style.setProperty("point-events", "none");
       uni.createSelectorQuery().in(instance).select(".uni-preview-image-patch").boundingClientRect().exec((ret) => {
-        if (ret.length == 1)
-          refreshImageLayout();
+        var _a2;
+        const rect = (_a2 = mask.value) == null ? void 0 : _a2.getBoundingClientRect();
+        if (ret.length == 1 && rect != null)
+          refreshImageLayout(rect.width, rect.height);
       });
       loadingFinished.value = true;
     };
@@ -34239,7 +34176,7 @@ const _sfc_main$2 = /* @__PURE__ */ defineVaporComponent({
       return false;
     });
     onResize((options) => {
-      uni.$emit("__UNIPREVIEWIMAGERESIZE");
+      uni.$emit("__UNIPREVIEWIMAGERESIZE", options.size);
     });
     initUniPageHooks();
     const _component_swiper_item = _sfc_main$a;
@@ -34771,7 +34708,7 @@ const _sfc_main = /* @__PURE__ */ defineVaporComponent({
     return n15;
   }
 });
-const _style_0 = "\n@font-face {\n    font-family: UniOpenLocationFontFamily;\n    \n\n    src: url('data:font/woff2;base64,d09GMgABAAAAAAOIAAsAAAAACFwAAAM8AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHFQGYACDBgqCZIJlATYCJAMMCwgABCAFhjMHOxuSBxEVnDPIfhy4sdOwnpu/XCQX6p+Dh3+9r/uQzJ9kYYxdEdgKdrWnlztI1VYMAN93akFQAGXB0t7c9LK+HdVDfoq6/rif/Ot8oLt7tnb7q6CgqKRqsPmA51Fls4lOkwYkU1Cv3gUoo65BABYuBCEjoqKTGVZd0FzLJDRWvYA0XlRXlBXg0JTolniBA4GJTtWIDRggV8o7wPrw8eIrbsIBEkNhrRJfGlnMhQ8hH5JU//9+UM/w6xDQ7hIwAAUs2Zha5LZr0lGxZwkKq06mWbiJRiAntf//H/J0hbnlP54EYWLFDgFgAZXKi+K7NAj4kMSlcq5fC6YWQwtwjhFjxgiU9vBw7qovyOi6l2xz0r/l2DYhHqRyWqu27d5u2w/TOMXA9tVb4X5KrL19684tltXIB8l+yCr+FALO5yRHjvL43QtXnRo4vfpk/wnvt/wO9F/R44//zFKjyifbKyPDK8u72nS3f4R8t92rzGzvDC+vDO9so8rD/qle2B5GtXcWwJLtU2V4WD/HUj2rjSyf1j5ZRrX7gR/6p122y+p4A2uXkesatzw2dnmcS6650/4+9oe1M8eMd4lZ7hLrEmfk7iCmnUaOS1kS47XMMXbY/0Ke2ztyjbjm6ctjXOPbI8bdWXx38fPFz8jH6qn6FPC/X6MGfth3WLXr6fH/4QG/HLYG4KPj8p1QgOnAcScaAb9Hng3W1LoVlK7juUkIQNFwly4JWLYK/kciwCheDFeMhl0gmJjjK5A4sQQUE3FHNBENBjYlYDKRerBYzMrZNqM5j0JoZ2Ae1wkI3PgOkmFiOijcxFJEE3lgME5slJh1xHGwSBWPl7OZJ33L94rRsNB0JZ4lO2e4/WZ+L8gvMo/Gku/Ik9ndmDhev+CPcdS2wipNf9Ct0Bh1ddvuv0eGrqP9dvK9mSOnkojuhhiFisoBs9WrWdk1jau7ST1LqvaK0bDQdCWeJTufYr+T+L0gv8iMy7hNcQf83ndj4nj9gj/GUYeWGI79g26tzU1d3U4hu4e40+S8kMO3k+/NHDmVRLwTYhQq9Z0OmK1eB7jKrrFrOVRWX7Ui/cIGwMIaqoQUSmicikdZx+xDMXvuM7iqAA==') format('woff2');\n}\n.uni-open-location-icons {\n    font-family: 'UniOpenLocationFontFamily';\n    font-size: 16px;\n    font-style: normal;\n}\n.uni-open-location {\n    position: relative;\n    left: 0;\n    top: 0;\n    width: 100%;\n    height: 100%;\n    background: #f8f8f8;\n    z-index: 999;\n    display: flex;\n    flex-direction: column;\n}\n.uni-open-location-map-box {\n    width: 100%;\n    flex: 1;\n}\n.uni-open-location-map {\n    width: 100%;\n    height: 100%;\n}\n.uni-open-location-map-reset {\n    position: absolute;\n    left: 20px;\n    bottom: 40px;\n    width: 40px;\n    height: 40px;\n    box-sizing: border-box;\n    background-color: #ffffff;\n    border-radius: 20px;\n    pointer-events: auto;\n    box-shadow: 0px 0px 20px 2px rgba(0, 0, 0, 0.3);\n    z-index: 9;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n}\n.uni-open-location-map-reset-icon {\n    font-size: 26px;\n    text-align: center;\n    line-height: 40px;\n}\n.uni-open-location-nav {\n    position: absolute;\n    top: 0;\n    left: 0;\n    width: 100%;\n    height: 60px;\n    background-color: rgba(0, 0, 0, 0);\n    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0));\n}\n.uni-open-location-nav-btn {\n    position: absolute;\n    top: 5px;\n    left: 5px;\n    width: 44px;\n    height: 44px;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n}\n.uni-open-location-back-circle {\n    --back-arrow-color: #cacbc6;\n    --back-arrow-width: 2px;\n    background-color: #ffffff;\n}\n.uni-open-location-footer {\n    height: 150px;\n    border-radius: 10px 10px 0px 0px;\n    overflow: hidden;\n    background-color: #ffffff;\n    display: flex;\n    flex-direction: row;\n    align-items: center;\n    justify-content: space-between;\n    padding: 0px 20px;\n}\n.uni-open-location-address {\n    display: flex;\n    flex-direction: column;\n    flex: 1;\n}\n.uni-open-location-name-text {\n    font-size: 18px;\n    font-weight: bold;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n.uni-open-location-address-text {\n    font-size: 16px;\n    margin-top: 10px;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n.uni-open-location-footer-icon-btns {\n    width: 100px;\n    display: flex;\n    flex-direction: row;\n    justify-content: flex-end;\n}\n.uni-open-location-footer-icon-btns-item {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n}\n.uni-open-location-footer-icon-box {\n    background-color: #f8f8f8;\n    width: 40px;\n    height: 40px;\n    border-radius: 6px;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    margin-bottom: 6px;\n}\n.uni-open-location-navigation.uni-open-location-icons {\n    color: #007aff;\n    font-size: 24px;\n}\n.uni-open-location-footer-btn-text {\n    font-size: 12px;\n    text-align: center;\n}\n.uni-open-location-dark.uni-open-location-back-circle {\n    --back-arrow-color: #000000;\n}\n.uni-open-location-dark.uni-open-location-map-reset {\n    background-color: #111111;\n}\n.uni-open-location-dark.uni-open-location-map-reset-icon {\n    color: #d1d1d1;\n}\n.uni-open-location-dark.uni-open-location-footer {\n    background-color: #181818;\n}\n.uni-open-location-dark.uni-open-location-name-text {\n    color: #fafafa;\n}\n.uni-open-location-dark.uni-open-location-address-text {\n    color: #fafafa;\n}\n.uni-open-location-dark.uni-open-location-footer-icon-box {\n    background-color: #393939;\n}\n.uni-open-location-dark.uni-open-location-footer-btn-text {\n    color: #909090;\n}\n";
+const _style_0 = "\n@font-face {\n    font-family: UniOpenLocationFontFamily;\n\n\n    src: url('data:font/woff2;base64,d09GMgABAAAAAAOIAAsAAAAACFwAAAM8AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHFQGYACDBgqCZIJlATYCJAMMCwgABCAFhjMHOxuSBxEVnDPIfhy4sdOwnpu/XCQX6p+Dh3+9r/uQzJ9kYYxdEdgKdrWnlztI1VYMAN93akFQAGXB0t7c9LK+HdVDfoq6/rif/Ot8oLt7tnb7q6CgqKRqsPmA51Fls4lOkwYkU1Cv3gUoo65BABYuBCEjoqKTGVZd0FzLJDRWvYA0XlRXlBXg0JTolniBA4GJTtWIDRggV8o7wPrw8eIrbsIBEkNhrRJfGlnMhQ8hH5JU//9+UM/w6xDQ7hIwAAUs2Zha5LZr0lGxZwkKq06mWbiJRiAntf//H/J0hbnlP54EYWLFDgFgAZXKi+K7NAj4kMSlcq5fC6YWQwtwjhFjxgiU9vBw7qovyOi6l2xz0r/l2DYhHqRyWqu27d5u2w/TOMXA9tVb4X5KrL19684tltXIB8l+yCr+FALO5yRHjvL43QtXnRo4vfpk/wnvt/wO9F/R44//zFKjyifbKyPDK8u72nS3f4R8t92rzGzvDC+vDO9so8rD/qle2B5GtXcWwJLtU2V4WD/HUj2rjSyf1j5ZRrX7gR/6p122y+p4A2uXkesatzw2dnmcS6650/4+9oe1M8eMd4lZ7hLrEmfk7iCmnUaOS1kS47XMMXbY/0Ke2ztyjbjm6ctjXOPbI8bdWXx38fPFz8jH6qn6FPC/X6MGfth3WLXr6fH/4QG/HLYG4KPj8p1QgOnAcScaAb9Hng3W1LoVlK7juUkIQNFwly4JWLYK/kciwCheDFeMhl0gmJjjK5A4sQQUE3FHNBENBjYlYDKRerBYzMrZNqM5j0JoZ2Ae1wkI3PgOkmFiOijcxFJEE3lgME5slJh1xHGwSBWPl7OZJ33L94rRsNB0JZ4lO2e4/WZ+L8gvMo/Gku/Ik9ndmDhev+CPcdS2wipNf9Ct0Bh1ddvuv0eGrqP9dvK9mSOnkojuhhiFisoBs9WrWdk1jau7ST1LqvaK0bDQdCWeJTufYr+T+L0gv8iMy7hNcQf83ndj4nj9gj/GUYeWGI79g26tzU1d3U4hu4e40+S8kMO3k+/NHDmVRLwTYhQq9Z0OmK1eB7jKrrFrOVRWX7Ui/cIGwMIaqoQUSmicikdZx+xDMXvuM7iqAA==') format('woff2');\n}\n.uni-open-location-icons {\n    font-family: 'UniOpenLocationFontFamily';\n    font-size: 16px;\n    font-style: normal;\n}\n.uni-open-location {\n    position: relative;\n    left: 0;\n    top: 0;\n    width: 100%;\n    height: 100%;\n    background: #f8f8f8;\n    z-index: 999;\n    display: flex;\n    flex-direction: column;\n}\n.uni-open-location-map-box {\n    width: 100%;\n    flex: 1;\n}\n.uni-open-location-map {\n    width: 100%;\n    height: 100%;\n}\n.uni-open-location-map-reset {\n    position: absolute;\n    left: 20px;\n    bottom: 40px;\n    width: 40px;\n    height: 40px;\n    box-sizing: border-box;\n    background-color: #ffffff;\n    border-radius: 20px;\n    pointer-events: auto;\n    box-shadow: 0px 0px 20px 2px rgba(0, 0, 0, 0.3);\n    z-index: 9;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n}\n.uni-open-location-map-reset-icon {\n\n    color: var(--uni-text, #000000);\n\n    font-size: 26px;\n    text-align: center;\n    line-height: 40px;\n}\n.uni-open-location-nav {\n    position: absolute;\n    top: 0;\n    left: 0;\n    width: 100%;\n    height: 60px;\n    background-color: rgba(0, 0, 0, 0);\n    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0));\n}\n.uni-open-location-nav-btn {\n    position: absolute;\n    top: 5px;\n    left: 5px;\n    width: 44px;\n    height: 44px;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n}\n.uni-open-location-back-circle {\n    --back-arrow-color: #cacbc6;\n    --back-arrow-width: 2px;\n    background-color: #ffffff !important;\n}\n.uni-open-location-footer {\n    height: 150px;\n    border-radius: 10px 10px 0px 0px;\n    overflow: hidden;\n    background-color: #ffffff;\n    display: flex;\n    flex-direction: row;\n    align-items: center;\n    justify-content: space-between;\n    padding: 0px 20px;\n}\n.uni-open-location-address {\n    display: flex;\n    flex-direction: column;\n    flex: 1;\n}\n.uni-open-location-name-text {\n    font-size: 18px;\n    font-weight: bold;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n.uni-open-location-address-text {\n    font-size: 16px;\n    margin-top: 10px;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n.uni-open-location-footer-icon-btns {\n    width: 100px;\n    display: flex;\n    flex-direction: row;\n    justify-content: flex-end;\n}\n.uni-open-location-footer-icon-btns-item {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n}\n.uni-open-location-footer-icon-box {\n    background-color: #f8f8f8;\n    width: 40px;\n    height: 40px;\n    border-radius: 6px;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    margin-bottom: 6px;\n}\n.uni-open-location-navigation.uni-open-location-icons {\n\n    color: var(--uni-primary-color, #007aff);\n\n\n\n\n    font-size: 24px;\n}\n.uni-open-location-footer-btn-text {\n    font-size: 12px;\n    text-align: center;\n}\n.uni-open-location-dark.uni-open-location-back-circle {\n    --back-arrow-color: #000000;\n}\n.uni-open-location-dark.uni-open-location-map-reset {\n    background-color: #111111;\n}\n.uni-open-location-dark.uni-open-location-map-reset-icon {\n\n    color: var(--uni-text, #d1d1d1);\n}\n.uni-open-location-dark.uni-open-location-footer {\n    background-color: #181818;\n}\n.uni-open-location-dark.uni-open-location-name-text {\n    color: #fafafa;\n}\n.uni-open-location-dark.uni-open-location-address-text {\n    color: #fafafa;\n}\n.uni-open-location-dark.uni-open-location-footer-icon-box {\n    background-color: #393939;\n}\n.uni-open-location-dark.uni-open-location-footer-btn-text {\n    color: #909090;\n}\n";
 const UniOpenLocationPage = /* @__PURE__ */ _export_sfc(_sfc_main, [["styles", [_style_0]]]);
 class OpenLocationSuccessImpl {
   constructor(errMsg = "openLocation:ok") {

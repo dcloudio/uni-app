@@ -425,10 +425,6 @@
 		return false
 		// #endif
 	})
-	// 页面尺寸变化（横竖屏切换）时通知各图片复位缩放并按新尺寸重算展示效果
-	onResize((options : OnResizeOptions) => {
-		uni.$emit("__UNIPREVIEWIMAGERESIZE")
-	})
 	// #endif
 	// #ifndef VUE3-VAPOR
 	onUnload(() => {
@@ -464,11 +460,11 @@
 		return false
 		// #endif
 	})
-	// 页面尺寸变化（横竖屏切换）时通知各图片复位缩放并按新尺寸重算展示效果
-	onResize((options : OnResizeOptions) => {
-		uni.$emit("__UNIPREVIEWIMAGERESIZE")
-	})
 	// #endif
+	// 全屏预览直接使用新窗口尺寸，避免旋转期间测到 swiper 的中间布局。
+	onResize((options : OnResizeOptions) => {
+		uni.$emit("__UNIPREVIEWIMAGERESIZE", options.size)
+	})
 </script>
 <style>
 	/* #ifdef VUE3-VAPOR */
