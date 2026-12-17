@@ -27403,6 +27403,92 @@ declare class RenderEffect extends ReactiveEffect {
   notify(): void;
 }
 declare function renderEffect(fn: () => void, noLifecycle?: boolean): void;
+type EventHandler = ((...args: any[]) => any) & {
+  __wwe?: boolean;
+};
+type EventHandlerValue = EventHandler | EventHandler[];
+type MaybeEventHandlerValue = EventHandlerValue | null | undefined;
+declare function setNativeEventNormalizer(normalize?: (event: Event) => Event): void;
+declare function on(el: Element, event: string, handler: EventHandlerValue, options?: AddEventListenerOptions): void;
+declare function onBinding(el: Element, event: string, handler: EventHandlerValue, options?: AddEventListenerOptions): void;
+interface Invoker {
+  own: MaybeEventHandlerValue;
+  attrs: MaybeEventHandlerValue;
+  handlers: EventHandler[];
+  remove: (() => void) | undefined;
+  fired: boolean;
+}
+/**
+ * A dynamic listener keeps one native listener per key across effect re-runs,
+ * like a vdom invoker. A root's own `on*` binding and the fallthrough one are
+ * two layers of it: the own handlers run first, then the fallthrough ones not
+ * already among them, so re-binding either layer keeps that order. #15635
+ */
+declare function setListener(el: Element & {
+  $vei?: Record<string, Invoker>;
+}, key: string, value: MaybeEventHandlerValue): void;
+declare function delegate(el: any, event: string, handler: EventHandler): void;
+declare const delegateEvents: (...names: string[]) => void;
+declare function withVaporModifiers<T extends (event: Event, ...args: unknown[]) => any>(fn: T | null | undefined, modifiers: string[], native?: boolean): T;
+declare function withVaporKeys<T extends (event: KeyboardEvent) => any>(fn: T | null | undefined, modifiers: string[], native?: boolean): T;
+declare function createInvoker(handler: MaybeEventHandlerValue, native?: boolean): EventHandler;
+type RootMeta = {
+  readonly cls?: string;
+  readonly sty?: NormalizedStyle;
+};
+declare function template(html: string, flags?: number, ns?: Namespace): () => Node & {
+  $root?: () => RootMeta;
+};
+type TargetElement = Element & {
+  $root?: () => RootMeta;
+  $html?: string;
+  $cls?: string | null;
+  $textMaxLines?: number;
+  $hoverUpdateClass?: () => void;
+  $clsFlags?: number;
+  $clsi?: string;
+  $clsi$?: string;
+  $styi?: NormalizedStyle;
+  $styi$?: NormalizedStyle;
+  $sty?: NormalizedStyle | string | undefined;
+  value?: string;
+  _value?: any;
+  $valueBound?: boolean;
+  $dprops?: Record<string, any>;
+  /**
+   * @internal
+   */
+  _valueDep?: Dep;
+};
+declare const shouldSkipFallthroughKey: (el: TargetElement, key: string) => boolean;
+declare function setProp(el: any, key: string, value: any): void;
+declare function setAttr(el: any, key: string, value: any, isSVG?: boolean, forceHydrate?: boolean, removed?: boolean): void;
+declare function setDOMProp(el: any, key: string, value: any, forceHydrate?: boolean, attrName?: string): void;
+declare function setClass(el: TargetElement, value: any, isSVG?: boolean, isNormalized?: boolean): void;
+declare function setClassName(el: TargetElement, flags: number, cls: string | string[], prefix?: string, suffix?: string): void;
+declare function setTextMaxLines(el: HTMLElement & TargetElement, value: unknown): void;
+declare function setStyle(el: TargetElement, value: any): void;
+declare function setValue(el: TargetElement, value: any, forceHydrate?: boolean): void;
+/**
+ * Only called on text nodes!
+ * Compiler should also ensure value passed here is already converted by
+ * `toDisplayString`
+ */
+declare function setText(el: Text & {
+  $txt?: string;
+}, value: string): void;
+/**
+ * Used by setDynamicProps and `textContent` bindings. Like vdom, the value is
+ * assigned as it is: the dom property turns it into a string.
+ */
+declare function setElementText(el: Node & {
+  $txt?: unknown;
+}, value: unknown, forceHydrate?: boolean): void;
+declare function setHtml(el: TargetElement, value: any, forceHydrate?: boolean): void;
+declare function setDynamicProps(el: any, args: any[], staticKeys?: string[], isSVG?: boolean): void;
+declare function syncSelectValue(el: TargetElement, staticKeys?: string[]): void;
+declare function setDynamicEvents(el: HTMLElement, events: Record<string, EventHandlerValue>): void;
+declare function patchDynamicProps(el: any, props: Record<string, any>, isSVG?: boolean, staticKeys?: string[]): void;
 type VaporPublicProps = ReservedProps & AllowedComponentProps & ComponentCustomProps;
 type VaporRenderResult<T = Block$1> = VNode | T | VaporRenderResult<T>[];
 type VaporComponentInstanceConstructor<T extends VaporComponentInstance> = {
@@ -27555,6 +27641,8 @@ interface FallthroughOwner {
   instance?: GenericComponentInstance | null;
 }
 declare function createComponent(component: VaporComponent, rawProps?: RawProps | null, rawSlots?: LooseRawSlots | null, isSingleRoot?: boolean | VaporSingleRoot, once?: boolean, appContext?: GenericAppContext, managedMount?: boolean, ce?: (instance: VaporComponentInstance) => void): VaporComponentInstance | VaporFragment;
+type FallthroughResolver = (root: Element, fixedKeys: RawProps | undefined) => typeof patchDynamicProps | undefined;
+declare function setFallthroughResolver(resolve: FallthroughResolver): void;
 declare class VaporComponentInstance<Props extends Record<string, any> = {}, Emits extends EmitsOptions = {}, Slots extends StaticSlots = StaticSlots, Exposed extends Record<string, any> = Record<string, any>, TypeBlock extends Block$1 = Block$1, TypeRefs extends Record<string, any> = Record<string, any>> implements GenericComponentInstance {
   vapor: true;
   propsValues: Record<string, any>;
@@ -27785,13 +27873,6 @@ declare let insertionIndex: number | undefined;
 declare function setInsertionState(parent: ParentNode, anchor?: Node | number): void;
 declare function resetInsertionState(): void;
 declare function withOnce<T>(fn: () => T, value?: boolean): T;
-type RootMeta = {
-  readonly cls?: string;
-  readonly sty?: NormalizedStyle;
-};
-declare function template(html: string, flags?: number, ns?: Namespace): () => Node & {
-  $root?: () => RootMeta;
-};
 type SlotText = Text & {
   $uniText?: boolean;
   $txt?: string;
@@ -27805,83 +27886,6 @@ declare function child(node: InsertionParent, isText?: boolean): Node;
 declare function nthChild(node: InsertionParent, i: number, isText?: boolean): Node;
 declare function next(node: Node, isText?: boolean): Node;
 declare function setLastLocatedLogicalChild(parent: InsertionParent, child: Node, logicalIndex: number): void;
-type EventHandler = ((...args: any[]) => any) & {
-  __wwe?: boolean;
-};
-type EventHandlerValue = EventHandler | EventHandler[];
-type MaybeEventHandlerValue = EventHandlerValue | null | undefined;
-declare function setNativeEventNormalizer(normalize?: (event: Event) => Event): void;
-declare function on(el: Element, event: string, handler: EventHandlerValue, options?: AddEventListenerOptions): void;
-declare function onBinding(el: Element, event: string, handler: EventHandlerValue, options?: AddEventListenerOptions): void;
-interface Invoker {
-  own: MaybeEventHandlerValue;
-  attrs: MaybeEventHandlerValue;
-  handlers: EventHandler[];
-  remove: (() => void) | undefined;
-  fired: boolean;
-}
-/**
- * A dynamic listener keeps one native listener per key across effect re-runs,
- * like a vdom invoker. A root's own `on*` binding and the fallthrough one are
- * two layers of it: the own handlers run first, then the fallthrough ones not
- * already among them, so re-binding either layer keeps that order. #15635
- */
-declare function setListener(el: Element & {
-  $vei?: Record<string, Invoker>;
-}, key: string, value: MaybeEventHandlerValue): void;
-declare function delegate(el: any, event: string, handler: EventHandler): void;
-declare const delegateEvents: (...names: string[]) => void;
-declare function withVaporModifiers<T extends (event: Event, ...args: unknown[]) => any>(fn: T | null | undefined, modifiers: string[], native?: boolean): T;
-declare function withVaporKeys<T extends (event: KeyboardEvent) => any>(fn: T | null | undefined, modifiers: string[], native?: boolean): T;
-declare function createInvoker(handler: MaybeEventHandlerValue, native?: boolean): EventHandler;
-type TargetElement = Element & {
-  $root?: () => RootMeta;
-  $html?: string;
-  $cls?: string | null;
-  $textMaxLines?: number;
-  $hoverUpdateClass?: () => void;
-  $clsFlags?: number;
-  $clsi?: string;
-  $clsi$?: string;
-  $styi?: NormalizedStyle;
-  $styi$?: NormalizedStyle;
-  $sty?: NormalizedStyle | string | undefined;
-  value?: string;
-  _value?: any;
-  $valueBound?: boolean;
-  $dprops?: Record<string, any>;
-  /**
-   * @internal
-   */
-  _valueDep?: Dep;
-};
-declare function setProp(el: any, key: string, value: any): void;
-declare function setAttr(el: any, key: string, value: any, isSVG?: boolean, forceHydrate?: boolean, removed?: boolean): void;
-declare function setDOMProp(el: any, key: string, value: any, forceHydrate?: boolean, attrName?: string): void;
-declare function setClass(el: TargetElement, value: any, isSVG?: boolean, isNormalized?: boolean): void;
-declare function setClassName(el: TargetElement, flags: number, cls: string | string[], prefix?: string, suffix?: string): void;
-declare function setTextMaxLines(el: HTMLElement & TargetElement, value: unknown): void;
-declare function setStyle(el: TargetElement, value: any): void;
-declare function setValue(el: TargetElement, value: any, forceHydrate?: boolean): void;
-/**
- * Only called on text nodes!
- * Compiler should also ensure value passed here is already converted by
- * `toDisplayString`
- */
-declare function setText(el: Text & {
-  $txt?: string;
-}, value: string): void;
-/**
- * Used by setDynamicProps and `textContent` bindings. Like vdom, the value is
- * assigned as it is: the dom property turns it into a string.
- */
-declare function setElementText(el: Node & {
-  $txt?: unknown;
-}, value: unknown, forceHydrate?: boolean): void;
-declare function setHtml(el: TargetElement, value: any, forceHydrate?: boolean): void;
-declare function setDynamicProps(el: any, args: any[], staticKeys?: string[], isSVG?: boolean): void;
-declare function syncSelectValue(el: TargetElement, staticKeys?: string[]): void;
-declare function setDynamicEvents(el: HTMLElement, events: Record<string, EventHandlerValue>): void;
 declare function createIf(condition: () => any, b1: BlockFn, b2?: BlockFn, flags?: number): Block$1;
 /**
  * A long `v-if` / `v-else-if` chain as one fragment: `select` returns the
@@ -27978,7 +27982,7 @@ type ExternalClassElement = Element & {
 };
 declare function resolveExternalClass(el: ExternalClassElement, value: string): string;
 declare namespace index_d_exports {
-  export { Block$1 as Block, CommentAnchor, DefineVaporComponent, DefineVaporSetupFnComponent, DynamicFragment, ForBlock, ForFragment, FragmentClaim, FunctionalVaporComponent, HydrationCursor, VaporComponent, VaporComponentInstance, VaporComponentOptions, VaporDirective, VaporElement, VaporElementConstructor, VaporFragment, VaporKeepAlive, VaporKeepAliveCache, VaporKeepAliveContext, VaporPublicProps, VaporRenderResult, VaporSlot, VaporTeleport, VaporTransition, VaporTransitionGroup, VaporTransitionHooks, advanceHydrationNode, applyCheckboxModel, applyDynamicModel, applyRadioModel, applySelectModel, applyTextModel, applyTransitionHooks, applyVShow, child, claimAnchor, claimFragmentStart, createAssetComponent, createComment, createComponent, createComponentWithFallback, createDynamicComponent, createFor, createForSlots, createFragmentClaim, createIf, createIfChain, createInvoker, createItemRef, createKeyedFragment, createPlainElement, createSelector, createSlot, createTemplateRefSetter, createTextNode, createVaporApp, createVaporSSRApp, currentHydrationNode, currentRenderContext, defineVaporAsyncComponent, defineVaporComponent, defineVaporCustomElement, defineVaporSSRCustomElement, delegate, delegateEvents, enterHydrationCursor, extend, findBlockBoundary, finishBlockCreation, getBlockFirstNode, getDefaultValue, getRestElement, hydrateBlock, insert, insertFragment, insertMissingRange, insertNode, insertionAnchor, insertionIndex, insertionParent, installVaporComponentTransform, isComment, isFragment, isTransitionEnabled, isValidSlot, isVaporComponent, isHydrating as isVaporHydrating, locateClaimedEnd, move, nestedContentContext, next, nextLogicalSibling, nthChild, on, onBinding, remove, removeNode, renderEffect, resetInsertionState, resolveExternalClass, resolveFragmentAnchor, resolveOwnerComponent, setAttr, setBlockKey, setClass, setClassName, setCurrentHydrationNode, setDOMProp, setDynamicEvents, setDynamicProps, setElementText, setHtml, setInsertionState, setLastLocatedLogicalChild, setListener, setNativeEventNormalizer, setProp, setSlotText, setStaticTemplateRef, setStyle, setTagNs, setTemplateRefBinding, setText, setTextMaxLines, setValue, slotTextTemplate, syncSelectValue, template, trimHydrationBoundary, txt, useVaporCssVars, vaporInteropPlugin, withOnce, withRenderContext, withVaporDirectives, withVaporKeys, withVaporModifiers };
+  export { Block$1 as Block, CommentAnchor, DefineVaporComponent, DefineVaporSetupFnComponent, DynamicFragment, ForBlock, ForFragment, FragmentClaim, FunctionalVaporComponent, HydrationCursor, VaporComponent, VaporComponentInstance, VaporComponentOptions, VaporDirective, VaporElement, VaporElementConstructor, VaporFragment, VaporKeepAlive, VaporKeepAliveCache, VaporKeepAliveContext, VaporPublicProps, VaporRenderResult, VaporSlot, VaporTeleport, VaporTransition, VaporTransitionGroup, VaporTransitionHooks, advanceHydrationNode, applyCheckboxModel, applyDynamicModel, applyRadioModel, applySelectModel, applyTextModel, applyTransitionHooks, applyVShow, child, claimAnchor, claimFragmentStart, createAssetComponent, createComment, createComponent, createComponentWithFallback, createDynamicComponent, createFor, createForSlots, createFragmentClaim, createIf, createIfChain, createInvoker, createItemRef, createKeyedFragment, createPlainElement, createSelector, createSlot, createTemplateRefSetter, createTextNode, createVaporApp, createVaporSSRApp, currentHydrationNode, currentRenderContext, defineVaporAsyncComponent, defineVaporComponent, defineVaporCustomElement, defineVaporSSRCustomElement, delegate, delegateEvents, enterHydrationCursor, extend, findBlockBoundary, finishBlockCreation, getBlockFirstNode, getDefaultValue, getRestElement, hydrateBlock, insert, insertFragment, insertMissingRange, insertNode, insertionAnchor, insertionIndex, insertionParent, installVaporComponentTransform, isComment, isFragment, isTransitionEnabled, isValidSlot, isVaporComponent, isHydrating as isVaporHydrating, locateClaimedEnd, move, nestedContentContext, next, nextLogicalSibling, nthChild, on, onBinding, patchDynamicProps, remove, removeNode, renderEffect, resetInsertionState, resolveExternalClass, resolveFragmentAnchor, resolveOwnerComponent, setAttr, setBlockKey, setClass, setClassName, setCurrentHydrationNode, setDOMProp, setDynamicEvents, setDynamicProps, setElementText, setFallthroughResolver, setHtml, setInsertionState, setLastLocatedLogicalChild, setListener, setNativeEventNormalizer, setProp, setSlotText, setStaticTemplateRef, setStyle, setTagNs, setTemplateRefBinding, setText, setTextMaxLines, setValue, shouldSkipFallthroughKey, slotTextTemplate, syncSelectValue, template, trimHydrationBoundary, txt, useVaporCssVars, vaporInteropPlugin, withOnce, withRenderContext, withVaporDirectives, withVaporKeys, withVaporModifiers };
 }
 export interface IRProp extends Omit<DirectiveTransformResult$1, "value"> {
   values: SimpleExpressionNode$1[];

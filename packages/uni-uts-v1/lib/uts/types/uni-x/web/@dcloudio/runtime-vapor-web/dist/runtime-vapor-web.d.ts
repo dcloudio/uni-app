@@ -1,4 +1,5 @@
-import { Block, ForFragment, VaporComponentInstance, VaporSlot, isTransitionEnabled } from "@vue/runtime-vapor";
+import "@vue/runtime-dom";
+import { Block, ForFragment, VaporComponentInstance, VaporSlot, createVaporApp as createVaporApp$1, createVaporSSRApp as createVaporSSRApp$1, isTransitionEnabled } from "@vue/runtime-vapor";
 import { withAsyncContext } from "@vue/runtime-core";
 import { normalizeUniText } from "@vue/shared";
 import { Ref, ShallowRef } from "@vue/reactivity";
@@ -10,6 +11,8 @@ export declare function initUniPageHooks(): void;
 export declare function querySelectorInComponent(instance: VaporComponentInstance, selector: string): Element | null;
 export declare function querySelectorAllInComponent(instance: VaporComponentInstance, selector: string): Element[];
 export declare function setHover(el: HTMLElement, hoverClass: unknown, stopPropagation?: unknown, startTime?: unknown, stayTime?: unknown, baseClass?: string, attrMask?: number): void;
+export declare const createVaporApp: typeof createVaporApp$1;
+export declare const createVaporSSRApp: typeof createVaporSSRApp$1;
 export declare function setViewDynamicProps(el: HTMLElement, args: any[], staticKeys?: string[], isSVG?: boolean): void;
 export declare function setTextDynamicProps(el: HTMLElement, args: any[], staticKeys?: string[], isSVG?: boolean): void;
 export declare function initUniDataset(el: HTMLElement, data: Readonly<Record<string, string>>): void;
@@ -39,6 +42,8 @@ export declare const onRecycle: typeof onBeforeRecycle;
 export declare const onReuse: typeof onReused;
 export declare function useRecycleState<T>(getState: () => T): Ref<T>;
 type ImageElement = HTMLImageElement & {
+  $hasSrcAttr?: boolean;
+  $hasModeAttr?: boolean;
   $imageMode?: string;
   $imageModeDynamic?: boolean;
   $imageSrcValue?: unknown;
