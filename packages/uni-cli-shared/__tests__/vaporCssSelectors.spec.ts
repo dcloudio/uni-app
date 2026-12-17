@@ -1,5 +1,7 @@
+import path from 'path'
 import postcss from 'postcss'
 import { compileStyle } from '@vue/compiler-sfc'
+import { parseRpx2UnitOnce } from '../src/json/manifest'
 import uniappPlugin from '../src/postcss/plugins/uniapp'
 
 describe('Web Vapor 标签选择器', () => {
@@ -179,7 +181,26 @@ describe('Web Vapor 标签选择器', () => {
     const rules = postcss.parse(output).nodes as postcss.Rule[]
     expect(rules.map((rule) => rule.selector)).toEqual(['uni-page-body'])
     expect(output).toContain('background: red; --color:blue')
-    expect(output).not.toContain('10rpx')
+    expect(output).toContain('width:1.33333vw')
+  })
+
+  test('Web Vapor 的样式表和 SSR 默认按 750rpx 换算视口宽度', async () => {
+    const options = parseRpx2UnitOnce(
+      path.resolve(__dirname, 'examples/without-appid'),
+      'h5'
+    )
+    expect(options).toEqual({
+      unit: 'vw',
+      unitRatio: 100 / 750,
+      unitPrecision: 5,
+    })
+    const result = await postcss([uniappPlugin(options)]).process(
+      '.box { --gap15rpx:15upx; width:calc(750rpx - var(--gap15rpx)); margin:-375rpx 0rpx }',
+      { from: undefined }
+    )
+    expect(result.css).toBe(
+      '.box { --gap15rpx:2vw; width:calc(100vw - var(--gap15rpx)); margin:-50vw 0 }'
+    )
   })
 
   test('嵌套规则和组合选择器中的 page 样式也不提升到 body', async () => {
@@ -204,6 +225,7 @@ describe('Web Vapor 标签选择器', () => {
       expect(await css('page { background: red; --color:blue }')).toBe(
         'uni-page-body { background: red; --color:blue }\nbody { background: red; --color:blue }'
       )
+      expect(await css('.box { width:32rpx }')).toBe('.box { width:1rem }')
     }
   )
 

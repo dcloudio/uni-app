@@ -4,11 +4,13 @@ import { extend, hasOwn } from '@vue/shared'
 import {
   defaultMiniProgramRpx2Unit,
   defaultRpx2Unit,
+  defaultWebVaporRpx2Unit,
   once,
 } from '@dcloudio/uni-shared'
 
 import { parseJson } from './json'
 import { isNormalCompileTarget } from '../utils'
+import { isUniAppXWebVapor } from '../x'
 
 export const parseManifestJson = (inputDir: string) => {
   const manifestFilename = path.join(inputDir, 'manifest.json')
@@ -47,7 +49,9 @@ export function getUniAppXVaporScriptLang(
 export const parseRpx2UnitOnce = once(
   (inputDir: string, platform: UniApp.PLATFORM = 'h5') => {
     const rpx2unit =
-      platform === 'h5' || platform === 'app' || platform === 'app-harmony'
+      (platform === 'h5' || platform === 'web') && isUniAppXWebVapor()
+        ? defaultWebVaporRpx2Unit
+        : platform === 'h5' || platform === 'app' || platform === 'app-harmony'
         ? defaultRpx2Unit
         : defaultMiniProgramRpx2Unit
     const manifestJson = parseManifestJsonOnce(inputDir)
