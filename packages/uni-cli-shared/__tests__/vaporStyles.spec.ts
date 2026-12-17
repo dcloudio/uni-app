@@ -75,6 +75,14 @@ describe('Web Vapor 独立组件样式', () => {
     expect(code).toContain('img:where([uni-image])')
   })
 
+  test('Text 默认颜色使用 --uni-text', () => {
+    const code = read('framework/uvue-vapor.css')
+    expect(getThemeColors(code, 'span:where([uni-text])')).toEqual({
+      light: themeVariables.default['--uni-text'],
+      dark: themeVariables.dark['--uni-text'],
+    })
+  })
+
   test('页面通过 flex 占满导航栏和 tabBar 剩余空间，dialogPage 覆盖窗口', () => {
     const code = read('framework/uvue-vapor.css')
     const rules = new Map<string, Record<string, string>>()

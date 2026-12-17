@@ -391,6 +391,7 @@ div:where([uni-input]) {
 
 span:where([uni-text]) {
   display: block;
+  color: var(--uni-text);
   letter-spacing: 0;
   white-space: pre-line;
 }
