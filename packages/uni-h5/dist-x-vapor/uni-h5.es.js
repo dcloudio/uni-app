@@ -1363,35 +1363,42 @@ function createScrollListener({
   onPageScroll,
   onReachBottom,
   onReachBottomDistance,
-  scrollElement
+  scrollElement,
+  reachBottomState = { hasReachBottom: false, lastScrollHeight: 0 }
 }) {
   let ticking = false;
-  let hasReachBottom = false;
   let reachBottomLocking = true;
-  let elementLastScrollHeight = 0;
   let elementTestReachBottomTimer;
   let unlockTimer;
   let frame;
   let disposed = false;
+  const isInReachBottomRange = (scrollTop, viewportHeight, scrollHeight) => scrollTop > 0 && scrollHeight > viewportHeight && scrollTop + viewportHeight + onReachBottomDistance >= scrollHeight;
+  if ((scrollElement == null ? void 0 : scrollElement.isConnected) && reachBottomState.hasReachBottom && !isInReachBottomRange(
+    scrollElement.scrollTop,
+    scrollElement.clientHeight,
+    scrollElement.scrollHeight
+  )) {
+    reachBottomState.hasReachBottom = false;
+  }
   const isReachBottom = () => {
     const { scrollHeight } = scrollElement || document.documentElement;
     const windowHeight = scrollElement ? scrollElement.clientHeight : window.innerHeight;
     const scrollY = scrollElement ? scrollElement.scrollTop : window.scrollY;
-    const isBottom = scrollY > 0 && scrollHeight > windowHeight && scrollY + windowHeight + onReachBottomDistance >= scrollHeight;
+    const isBottom = isInReachBottomRange(scrollY, windowHeight, scrollHeight);
     const heightChanged = Math.abs(
-      scrollHeight - (scrollElement ? elementLastScrollHeight : lastScrollHeight)
+      scrollHeight - (scrollElement ? reachBottomState.lastScrollHeight : lastScrollHeight)
     ) > onReachBottomDistance;
-    if (isBottom && (!hasReachBottom || heightChanged)) {
+    if (isBottom && (!reachBottomState.hasReachBottom || heightChanged)) {
       if (scrollElement) {
-        elementLastScrollHeight = scrollHeight;
+        reachBottomState.lastScrollHeight = scrollHeight;
       } else {
         lastScrollHeight = scrollHeight;
       }
-      hasReachBottom = true;
+      reachBottomState.hasReachBottom = true;
       return true;
     }
-    if (!isBottom && hasReachBottom) {
-      hasReachBottom = false;
+    if (!isBottom) {
+      reachBottomState.hasReachBottom = false;
     }
     return false;
   };
@@ -1401,24 +1408,23 @@ function createScrollListener({
     }
     onPageScroll && onPageScroll(scrollElement ? scrollElement.scrollTop : window.pageYOffset);
     function testReachBottom() {
-      if (isReachBottom()) {
-        onReachBottom && onReachBottom();
+      if (disposed || !isReachBottom()) {
+        return;
+      }
+      onReachBottom && onReachBottom();
+      if (!disposed) {
         reachBottomLocking = false;
         unlockTimer = setTimeout(function() {
           reachBottomLocking = true;
         }, 350);
-        return true;
       }
+      return true;
     }
-    if (onReachBottom && reachBottomLocking) {
-      if (testReachBottom())
-        ;
-      else {
-        if (scrollElement) {
-          elementTestReachBottomTimer = setTimeout(testReachBottom, 300);
-        } else {
-          testReachBottomTimer = setTimeout(testReachBottom, 300);
-        }
+    if (!disposed && onReachBottom && reachBottomLocking && !testReachBottom()) {
+      if (scrollElement) {
+        elementTestReachBottomTimer = setTimeout(testReachBottom, 300);
+      } else {
+        testReachBottomTimer = setTimeout(testReachBottom, 300);
       }
     }
     ticking = false;
@@ -9897,12 +9903,20 @@ function updateCurPageBodyScopeId(instance) {
   return true;
 }
 const pageScrollCleanups = /* @__PURE__ */ new WeakMap();
+const pageReachBottomStates = /* @__PURE__ */ new WeakMap();
+function disposeVaporPageScrollListener(instance) {
+  var _a;
+  (_a = pageScrollCleanups.get(instance)) == null ? void 0 : _a();
+}
 function initVaporPageScrollListener(instance, pageMeta) {
   const previousCleanup = pageScrollCleanups.get(instance);
   previousCleanup == null ? void 0 : previousCleanup();
   let disposed = false;
   let removeListeners;
   const cleanup = () => {
+    if (disposed) {
+      return;
+    }
     disposed = true;
     removeListeners == null ? void 0 : removeListeners();
   };
@@ -9910,8 +9924,7 @@ function initVaporPageScrollListener(instance, pageMeta) {
   if (!previousCleanup) {
     instance.scope.run(
       () => onScopeDispose(() => {
-        var _a;
-        (_a = pageScrollCleanups.get(instance)) == null ? void 0 : _a();
+        disposeVaporPageScrollListener(instance);
         pageScrollCleanups.delete(instance);
       })
     );
@@ -9921,7 +9934,7 @@ function initVaporPageScrollListener(instance, pageMeta) {
       return;
     }
     const pageBody = getPageBody(instance);
-    if (!pageBody) {
+    if (!(pageBody == null ? void 0 : pageBody.isConnected)) {
       return;
     }
     const { onPageScroll, onReachBottom } = instance;
@@ -9936,7 +9949,15 @@ function initVaporPageScrollListener(instance, pageMeta) {
       );
     }
     if (onReachBottom == null ? void 0 : onReachBottom.length) {
+      let reachBottomState = pageReachBottomStates.get(pageBody);
+      if (!reachBottomState) {
+        reachBottomState = { hasReachBottom: false, lastScrollHeight: 0 };
+        pageReachBottomStates.set(pageBody, reachBottomState);
+      }
+      opts.reachBottomState = reachBottomState;
       opts.onReachBottom = () => UniViewJSBridge.publishHandler(ON_REACH_BOTTOM, {}, pageId);
+    } else {
+      pageReachBottomStates.delete(pageBody);
     }
     let listener2;
     const stopWatch = watch(
@@ -9945,6 +9966,7 @@ function initVaporPageScrollListener(instance, pageMeta) {
         if (listener2) {
           pageBody.removeEventListener("scroll", listener2);
           listener2.dispose();
+          listener2 = void 0;
         }
         if (!disableScroll && (opts.onPageScroll || opts.onReachBottom)) {
           opts.onReachBottomDistance = onReachBottomDistance || ON_REACH_BOTTOM_DISTANCE;
@@ -9952,7 +9974,7 @@ function initVaporPageScrollListener(instance, pageMeta) {
           pageBody.addEventListener("scroll", listener2);
         }
       },
-      { immediate: true }
+      { immediate: true, flush: "sync" }
     );
     removeListeners = () => {
       stopWatch();
@@ -11336,6 +11358,9 @@ function setupPage(comp, path) {
       });
       onBeforeDeactivate(() => {
         var _a;
+        {
+          disposeVaporPageScrollListener(instance);
+        }
         if (instance.__isVisible && !instance.__isUnload) {
           instance.__isVisible = false;
           {
@@ -34700,7 +34725,7 @@ const _sfc_main = /* @__PURE__ */ defineVaporComponent({
     return n15;
   }
 });
-const _style_0 = "\n@font-face {\n    font-family: UniOpenLocationFontFamily;\n    \n\n    src: url('data:font/woff2;base64,d09GMgABAAAAAAOIAAsAAAAACFwAAAM8AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHFQGYACDBgqCZIJlATYCJAMMCwgABCAFhjMHOxuSBxEVnDPIfhy4sdOwnpu/XCQX6p+Dh3+9r/uQzJ9kYYxdEdgKdrWnlztI1VYMAN93akFQAGXB0t7c9LK+HdVDfoq6/rif/Ot8oLt7tnb7q6CgqKRqsPmA51Fls4lOkwYkU1Cv3gUoo65BABYuBCEjoqKTGVZd0FzLJDRWvYA0XlRXlBXg0JTolniBA4GJTtWIDRggV8o7wPrw8eIrbsIBEkNhrRJfGlnMhQ8hH5JU//9+UM/w6xDQ7hIwAAUs2Zha5LZr0lGxZwkKq06mWbiJRiAntf//H/J0hbnlP54EYWLFDgFgAZXKi+K7NAj4kMSlcq5fC6YWQwtwjhFjxgiU9vBw7qovyOi6l2xz0r/l2DYhHqRyWqu27d5u2w/TOMXA9tVb4X5KrL19684tltXIB8l+yCr+FALO5yRHjvL43QtXnRo4vfpk/wnvt/wO9F/R44//zFKjyifbKyPDK8u72nS3f4R8t92rzGzvDC+vDO9so8rD/qle2B5GtXcWwJLtU2V4WD/HUj2rjSyf1j5ZRrX7gR/6p122y+p4A2uXkesatzw2dnmcS6650/4+9oe1M8eMd4lZ7hLrEmfk7iCmnUaOS1kS47XMMXbY/0Ke2ztyjbjm6ctjXOPbI8bdWXx38fPFz8jH6qn6FPC/X6MGfth3WLXr6fH/4QG/HLYG4KPj8p1QgOnAcScaAb9Hng3W1LoVlK7juUkIQNFwly4JWLYK/kciwCheDFeMhl0gmJjjK5A4sQQUE3FHNBENBjYlYDKRerBYzMrZNqM5j0JoZ2Ae1wkI3PgOkmFiOijcxFJEE3lgME5slJh1xHGwSBWPl7OZJ33L94rRsNB0JZ4lO2e4/WZ+L8gvMo/Gku/Ik9ndmDhev+CPcdS2wipNf9Ct0Bh1ddvuv0eGrqP9dvK9mSOnkojuhhiFisoBs9WrWdk1jau7ST1LqvaK0bDQdCWeJTufYr+T+L0gv8iMy7hNcQf83ndj4nj9gj/GUYeWGI79g26tzU1d3U4hu4e40+S8kMO3k+/NHDmVRLwTYhQq9Z0OmK1eB7jKrrFrOVRWX7Ui/cIGwMIaqoQUSmicikdZx+xDMXvuM7iqAA==') format('woff2');\n}\n.uni-open-location-icons {\n    font-family: 'UniOpenLocationFontFamily';\n    font-size: 16px;\n    font-style: normal;\n}\n.uni-open-location {\n    position: relative;\n    left: 0;\n    top: 0;\n    width: 100%;\n    height: 100%;\n    background: #f8f8f8;\n    z-index: 999;\n    display: flex;\n    flex-direction: column;\n}\n.uni-open-location-map-box {\n    width: 100%;\n    flex: 1;\n}\n.uni-open-location-map {\n    width: 100%;\n    height: 100%;\n}\n.uni-open-location-map-reset {\n    position: absolute;\n    left: 20px;\n    bottom: 40px;\n    width: 40px;\n    height: 40px;\n    box-sizing: border-box;\n    background-color: #ffffff;\n    border-radius: 20px;\n    pointer-events: auto;\n    box-shadow: 0px 0px 20px 2px rgba(0, 0, 0, 0.3);\n    z-index: 9;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n}\n.uni-open-location-map-reset-icon {\n    font-size: 26px;\n    text-align: center;\n    line-height: 40px;\n}\n.uni-open-location-nav {\n    position: absolute;\n    top: 0;\n    left: 0;\n    width: 100%;\n    height: 60px;\n    background-color: rgba(0, 0, 0, 0);\n    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0));\n}\n.uni-open-location-nav-btn {\n    position: absolute;\n    top: 5px;\n    left: 5px;\n    width: 44px;\n    height: 44px;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n}\n.uni-open-location-back-circle {\n    --back-arrow-color: #cacbc6;\n    --back-arrow-width: 2px;\n    background-color: #ffffff;\n}\n.uni-open-location-footer {\n    height: 150px;\n    border-radius: 10px 10px 0px 0px;\n    overflow: hidden;\n    background-color: #ffffff;\n    display: flex;\n    flex-direction: row;\n    align-items: center;\n    justify-content: space-between;\n    padding: 0px 20px;\n}\n.uni-open-location-address {\n    display: flex;\n    flex-direction: column;\n    flex: 1;\n}\n.uni-open-location-name-text {\n    font-size: 18px;\n    font-weight: bold;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n.uni-open-location-address-text {\n    font-size: 16px;\n    margin-top: 10px;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n.uni-open-location-footer-icon-btns {\n    width: 100px;\n    display: flex;\n    flex-direction: row;\n    justify-content: flex-end;\n}\n.uni-open-location-footer-icon-btns-item {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n}\n.uni-open-location-footer-icon-box {\n    background-color: #f8f8f8;\n    width: 40px;\n    height: 40px;\n    border-radius: 6px;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    margin-bottom: 6px;\n}\n.uni-open-location-navigation.uni-open-location-icons {\n    color: #007aff;\n    font-size: 24px;\n}\n.uni-open-location-footer-btn-text {\n    font-size: 12px;\n    text-align: center;\n}\n.uni-open-location-dark.uni-open-location-back-circle {\n    --back-arrow-color: #000000;\n}\n.uni-open-location-dark.uni-open-location-map-reset {\n    background-color: #111111;\n}\n.uni-open-location-dark.uni-open-location-map-reset-icon {\n    color: #d1d1d1;\n}\n.uni-open-location-dark.uni-open-location-footer {\n    background-color: #181818;\n}\n.uni-open-location-dark.uni-open-location-name-text {\n    color: #fafafa;\n}\n.uni-open-location-dark.uni-open-location-address-text {\n    color: #fafafa;\n}\n.uni-open-location-dark.uni-open-location-footer-icon-box {\n    background-color: #393939;\n}\n.uni-open-location-dark.uni-open-location-footer-btn-text {\n    color: #909090;\n}\n";
+const _style_0 = "\n@font-face {\n    font-family: UniOpenLocationFontFamily;\n\n\n    src: url('data:font/woff2;base64,d09GMgABAAAAAAOIAAsAAAAACFwAAAM8AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHFQGYACDBgqCZIJlATYCJAMMCwgABCAFhjMHOxuSBxEVnDPIfhy4sdOwnpu/XCQX6p+Dh3+9r/uQzJ9kYYxdEdgKdrWnlztI1VYMAN93akFQAGXB0t7c9LK+HdVDfoq6/rif/Ot8oLt7tnb7q6CgqKRqsPmA51Fls4lOkwYkU1Cv3gUoo65BABYuBCEjoqKTGVZd0FzLJDRWvYA0XlRXlBXg0JTolniBA4GJTtWIDRggV8o7wPrw8eIrbsIBEkNhrRJfGlnMhQ8hH5JU//9+UM/w6xDQ7hIwAAUs2Zha5LZr0lGxZwkKq06mWbiJRiAntf//H/J0hbnlP54EYWLFDgFgAZXKi+K7NAj4kMSlcq5fC6YWQwtwjhFjxgiU9vBw7qovyOi6l2xz0r/l2DYhHqRyWqu27d5u2w/TOMXA9tVb4X5KrL19684tltXIB8l+yCr+FALO5yRHjvL43QtXnRo4vfpk/wnvt/wO9F/R44//zFKjyifbKyPDK8u72nS3f4R8t92rzGzvDC+vDO9so8rD/qle2B5GtXcWwJLtU2V4WD/HUj2rjSyf1j5ZRrX7gR/6p122y+p4A2uXkesatzw2dnmcS6650/4+9oe1M8eMd4lZ7hLrEmfk7iCmnUaOS1kS47XMMXbY/0Ke2ztyjbjm6ctjXOPbI8bdWXx38fPFz8jH6qn6FPC/X6MGfth3WLXr6fH/4QG/HLYG4KPj8p1QgOnAcScaAb9Hng3W1LoVlK7juUkIQNFwly4JWLYK/kciwCheDFeMhl0gmJjjK5A4sQQUE3FHNBENBjYlYDKRerBYzMrZNqM5j0JoZ2Ae1wkI3PgOkmFiOijcxFJEE3lgME5slJh1xHGwSBWPl7OZJ33L94rRsNB0JZ4lO2e4/WZ+L8gvMo/Gku/Ik9ndmDhev+CPcdS2wipNf9Ct0Bh1ddvuv0eGrqP9dvK9mSOnkojuhhiFisoBs9WrWdk1jau7ST1LqvaK0bDQdCWeJTufYr+T+L0gv8iMy7hNcQf83ndj4nj9gj/GUYeWGI79g26tzU1d3U4hu4e40+S8kMO3k+/NHDmVRLwTYhQq9Z0OmK1eB7jKrrFrOVRWX7Ui/cIGwMIaqoQUSmicikdZx+xDMXvuM7iqAA==') format('woff2');\n}\n.uni-open-location-icons {\n    font-family: 'UniOpenLocationFontFamily';\n    font-size: 16px;\n    font-style: normal;\n}\n.uni-open-location {\n    position: relative;\n    left: 0;\n    top: 0;\n    width: 100%;\n    height: 100%;\n    background: #f8f8f8;\n    z-index: 999;\n    display: flex;\n    flex-direction: column;\n}\n.uni-open-location-map-box {\n    width: 100%;\n    flex: 1;\n}\n.uni-open-location-map {\n    width: 100%;\n    height: 100%;\n}\n.uni-open-location-map-reset {\n    position: absolute;\n    left: 20px;\n    bottom: 40px;\n    width: 40px;\n    height: 40px;\n    box-sizing: border-box;\n    background-color: #ffffff;\n    border-radius: 20px;\n    pointer-events: auto;\n    box-shadow: 0px 0px 20px 2px rgba(0, 0, 0, 0.3);\n    z-index: 9;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n}\n.uni-open-location-map-reset-icon {\n\n    color: var(--uni-text, #000000);\n\n    font-size: 26px;\n    text-align: center;\n    line-height: 40px;\n}\n.uni-open-location-nav {\n    position: absolute;\n    top: 0;\n    left: 0;\n    width: 100%;\n    height: 60px;\n    background-color: rgba(0, 0, 0, 0);\n    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0));\n}\n.uni-open-location-nav-btn {\n    position: absolute;\n    top: 5px;\n    left: 5px;\n    width: 44px;\n    height: 44px;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n}\n.uni-open-location-back-circle {\n    --back-arrow-color: #cacbc6;\n    --back-arrow-width: 2px;\n    background-color: #ffffff !important;\n}\n.uni-open-location-footer {\n    height: 150px;\n    border-radius: 10px 10px 0px 0px;\n    overflow: hidden;\n    background-color: #ffffff;\n    display: flex;\n    flex-direction: row;\n    align-items: center;\n    justify-content: space-between;\n    padding: 0px 20px;\n}\n.uni-open-location-address {\n    display: flex;\n    flex-direction: column;\n    flex: 1;\n}\n.uni-open-location-name-text {\n    font-size: 18px;\n    font-weight: bold;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n.uni-open-location-address-text {\n    font-size: 16px;\n    margin-top: 10px;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n.uni-open-location-footer-icon-btns {\n    width: 100px;\n    display: flex;\n    flex-direction: row;\n    justify-content: flex-end;\n}\n.uni-open-location-footer-icon-btns-item {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n}\n.uni-open-location-footer-icon-box {\n    background-color: #f8f8f8;\n    width: 40px;\n    height: 40px;\n    border-radius: 6px;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    margin-bottom: 6px;\n}\n.uni-open-location-navigation.uni-open-location-icons {\n\n    color: var(--uni-primary-color, #007aff);\n\n\n\n\n    font-size: 24px;\n}\n.uni-open-location-footer-btn-text {\n    font-size: 12px;\n    text-align: center;\n}\n.uni-open-location-dark.uni-open-location-back-circle {\n    --back-arrow-color: #000000;\n}\n.uni-open-location-dark.uni-open-location-map-reset {\n    background-color: #111111;\n}\n.uni-open-location-dark.uni-open-location-map-reset-icon {\n\n    color: var(--uni-text, #d1d1d1);\n}\n.uni-open-location-dark.uni-open-location-footer {\n    background-color: #181818;\n}\n.uni-open-location-dark.uni-open-location-name-text {\n    color: #fafafa;\n}\n.uni-open-location-dark.uni-open-location-address-text {\n    color: #fafafa;\n}\n.uni-open-location-dark.uni-open-location-footer-icon-box {\n    background-color: #393939;\n}\n.uni-open-location-dark.uni-open-location-footer-btn-text {\n    color: #909090;\n}\n";
 const UniOpenLocationPage = /* @__PURE__ */ _export_sfc(_sfc_main, [["styles", [_style_0]]]);
 class OpenLocationSuccessImpl {
   constructor(errMsg = "openLocation:ok") {
