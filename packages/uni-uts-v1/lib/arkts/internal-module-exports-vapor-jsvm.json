@@ -1441,6 +1441,9 @@
       "IMediaError"
     ],
     [
+      "IOSOcclusion"
+    ],
+    [
       "IOauthFail"
     ],
     [
@@ -3125,9 +3128,6 @@
     ],
     [
       "UniRect"
-    ],
-    [
-      "UniReservedRegion"
     ],
     [
       "UniShareProvider"
