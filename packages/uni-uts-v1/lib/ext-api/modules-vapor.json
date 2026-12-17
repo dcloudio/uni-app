@@ -93,7 +93,7 @@
         "name": "setSplashAd",
         "app": {
           "js": false,
-          "kotlin": "dom2",
+          "kotlin": false,
           "swift": "dom2",
           "arkts": false
         }
@@ -102,7 +102,7 @@
         "name": "getSplashAd",
         "app": {
           "js": false,
-          "kotlin": "dom2",
+          "kotlin": false,
           "swift": "dom2",
           "arkts": false
         }
