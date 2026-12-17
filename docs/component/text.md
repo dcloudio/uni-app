@@ -194,9 +194,11 @@ app平台 text 组件虽然支持嵌套，但注意限制：
 - 子text组件仅支持 tap/click 事件（需HBuilderX4.51+），不支持 touch、transition 事件
 - 子text组件不继承父组件样式，这样使用会在编译到web渲染的平台时产生差异
 - 子text组件设置的排版相关样式（如display、flex、position、width、max-width、min-width、height、max-height、min-height、margin、padding、top、left、right、bottom），渲染样式（如box-shadow、transform、transition、visibility、z-index）以及部分text独有样式（如text-align、lines、line-height、white-space、text-overflow、word-break）不生效
-- text组件内部嵌套子text时，同级裸露的纯文本最多只能有一段（不能把子text组件夹在两段纯文本中间）。如果超过一段，多出来的文本需要用子text组件包裹起来。示例对比：
-  + **错误写法**：`<text>a<text>b</text>c</text>`，a 和 c 被子text组件隔开，属于两段独立的文本，超出了最多一段的限制
-  + **正确写法**：`<text>a<text>b</text><text>c</text></text>`，保留第一段文本 a，把后面的 c 用子text组件包裹
+- text组件内部嵌套子text时，裸露的纯文本**最多只能有一段，且必须放在最前面**。任何出现在子text组件后面的文本，都必须用子text组件包裹。示例对比：
+  | 场景 | 错误写法 | 错误原因 | 正确写法 |
+  | --- | --- | --- | --- |
+  | **多段纯文本** | `<text>a<text>b</text>c</text>` | `a` 和 `c` 被子 `<text>` 隔开，属于两段独立文本，超出限制。 | `<text>a<text>b</text><text>c</text></text>` <br><br>（保留开头的 `a`，用 `<text>` 包裹 `c`） |
+  | **纯文本不在开头** | `<text><text>d</text>e</text>` | `e` 位于子 `<text>` 之后，渲染时会错位成 `ed`，与期望顺序 `de` 不符。 | `<text><text>d</text><text>e</text></text>` <br><br>（用 `<text>` 包裹 `e`，保证顺序为 `de`） |
 
 ::: warning 注意
 App VDOM 模式不支持 `text` 组件中渲染多段文本，如果 `text` 组件中的文本是动态的，可以将计算后的结果通过数据给到 `text` 组件, 而不是在模板中通过 `template` 拼接多段文本, 以免出现渲染异常。
