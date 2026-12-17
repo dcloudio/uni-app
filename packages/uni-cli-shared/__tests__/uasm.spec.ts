@@ -484,9 +484,45 @@ describe('uasm', () => {
     }
   })
 
-  test('resolve Harmony UASM type imports across plugins', () => {
+  test('skip UASM type resolution for explicit generics', () => {
+    const resolveType = jest.fn()
+    const output = ts.transpileModule(
+      `uni.loadUasmSync<Bridge>('uni_modules/plugin-b')`,
+      {
+        transformers: {
+          before: [
+            createLoadUasmTransformer({
+              typescript: ts,
+              resolve: () => 'libUasmPluginB.so',
+              resolveType,
+              reportDiagnostic: jest.fn(),
+            }),
+          ],
+        },
+      }
+    ).outputText
+    expect(output).toContain('uni.loadUasmSync("libUasmPluginB.so")')
+    expect(resolveType).not.toHaveBeenCalled()
+  })
+
+  test.each([
+    [
+      'uni_modules/plugin-a/utssdk/app-harmony/index.uts.ts',
+      '@/uni_modules/plugin-b',
+    ],
+    ['uni_modules/plugin-b/utssdk/app-harmony/index.uts.ts', './PluginB.ets'],
+    ['uni_modules/plugin-b/utssdk/index.uts', './app-harmony/PluginB.ets'],
+    [
+      'C:\\项目 [demo] (1)\\uni_modules\\plugin-b\\utssdk\\app-harmony\\lib\\load.uts.ts',
+      '../PluginB.ets',
+    ],
+    [
+      '\\\\server\\share\\uni_modules\\plugin-b\\utssdk\\utils\\load.uts.ts',
+      '../app-harmony/PluginB.ets',
+    ],
+  ])('Harmony UASM %s -> %s', (fileName, source) => {
     const originalDom2 = process.env.UNI_APP_X_DOM2
-    process.env.UNI_APP_X_DOM2 = 'true'
+    const originalInputDir = process.env.UNI_INPUT_DIR
     fs.outputFileSync(
       path.join(
         inputDir,
@@ -494,32 +530,42 @@ describe('uasm', () => {
       ),
       ''
     )
+    const dir = path.join(inputDir, 'uni_modules/plugin-b/utssdk/app-harmony')
+    const legacy = path.join(dir, 'bridge.ets')
+    const standard = path.join(dir, 'PluginB.ets')
+    fs.outputFileSync(legacy, 'export interface PluginB {}')
     initUasmModules(inputDir)
 
     try {
-      const creator = initUasmTransformerCreator('app-harmony')!
-      const output = ts.transpileModule(
-        `uni.loadUasmSync('uni_modules/plugin-b')`,
-        {
-          fileName: path.join(
-            inputDir,
-            'uni_modules/plugin-a/utssdk/app-harmony/index.uts.ts'
-          ),
-          transformers: {
-            before: [creator(ts).before],
-          },
-        }
-      ).outputText
-
-      expect(output).toContain(
-        `import { PluginB } from "@/uni_modules/plugin-b";`
+      process.env.UNI_APP_X_DOM2 = 'true'
+      process.env.UNI_INPUT_DIR = inputDir
+      const { before } = initUasmTransformerCreator('app-harmony')!(ts)
+      const file = ts.createSourceFile(
+        fileName,
+        `uni.loadUasmSync('uni_modules/plugin-b')
+         uni.loadUasm('@/uni_modules/plugin-b')`,
+        ts.ScriptTarget.Latest
       )
-    } finally {
-      if (originalDom2 === undefined) {
-        Reflect.deleteProperty(process.env, 'UNI_APP_X_DOM2')
-      } else {
-        process.env.UNI_APP_X_DOM2 = originalDom2
+      function transform() {
+        const result = ts.transform(file, [before])
+        const output = ts.createPrinter().printFile(result.transformed[0])
+        result.dispose()
+        return output
       }
+
+      const entry = 'import { PluginB } from "@/uni_modules/plugin-b";'
+      expect(transform()).toContain(entry)
+      fs.renameSync(legacy, standard)
+      const output = transform()
+      expect(output).toContain(`import { PluginB } from "${source}";`)
+      expect(output.match(/import /g)).toHaveLength(1)
+      expect(output).toContain('uni.loadUasmSync<PluginB>("libUasmPluginB.so")')
+      expect(output).toContain('uni.loadUasm<PluginB>("libUasmPluginB.so")')
+      fs.renameSync(standard, legacy)
+      expect(transform()).toContain(entry)
+    } finally {
+      restoreEnv('UNI_INPUT_DIR', originalInputDir)
+      restoreEnv('UNI_APP_X_DOM2', originalDom2)
     }
   })
 
