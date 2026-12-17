@@ -263,7 +263,7 @@
     border-bottom-width: 0.5px;
     border-top-style: solid;
     border-bottom-style: solid;
-    border-color: #ddd;
+    border-color: var(--uni-separator);
     background-color: #efeff480;
     z-index: 1;
   }
@@ -278,7 +278,6 @@
     }
 
     .uni-picker-view-indicator {
-      border-color: rgba(255, 255, 255, 0.05);
       background-color: transparent;
     }
   }
