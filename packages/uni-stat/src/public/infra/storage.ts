@@ -59,16 +59,12 @@ function getUni(): {
   setStorageSync(k: string, v: unknown): void
   removeStorageSync(k: string): void
 } {
-  const raw = resolveUniRuntime()
-  const u =
-    raw != null && typeof raw === 'object'
-      ? (raw as {
-          getStorageSync(k: string): unknown
-          setStorageSync(k: string, v: unknown): void
-          removeStorageSync(k: string): void
-        })
-      : undefined
-  if (!u || typeof u.getStorageSync !== 'function') {
+  const u = resolveUniRuntime([
+    'getStorageSync',
+    'setStorageSync',
+    'removeStorageSync',
+  ]) as ReturnType<typeof getUni> | undefined
+  if (!u) {
     throw new Error('[uni统计 2.0] uni storage API is not available')
   }
   return u

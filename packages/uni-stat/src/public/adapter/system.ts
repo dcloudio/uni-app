@@ -117,8 +117,8 @@ interface UniSysApis {
  *
  * @see `infra/uniRuntime.ts` 说明（小程序上仅读 globalThis 会静默失败）。
  */
-function getUni(): UniSysApis | undefined {
-  const u = resolveUniRuntime()
+function getUni(api: keyof UniSysApis): UniSysApis | undefined {
+  const u = resolveUniRuntime([api])
   return u != null && typeof u === 'object' ? (u as UniSysApis) : undefined
 }
 
@@ -185,23 +185,19 @@ function mergeSystemSnapshots(
  * 各 API 均经 `tryRun` 包裹，任一失败不影响其余来源。
  */
 function mergedSystemInfo(): UniSystemInfoLike {
-  const u = getUni()
-  const sync =
-    u && typeof u.getSystemInfoSync === 'function'
-      ? tryRun(() => u.getSystemInfoSync!(), null)
-      : null
-  const device =
-    u && typeof u.getDeviceInfo === 'function'
-      ? tryRun(() => u.getDeviceInfo!(), null)
-      : null
-  const appBase =
-    u && typeof u.getAppBaseInfo === 'function'
-      ? tryRun(() => u.getAppBaseInfo!(), null)
-      : null
-  const windowInfo =
-    u && typeof u.getWindowInfo === 'function'
-      ? tryRun(() => u.getWindowInfo!(), null)
-      : null
+  const sync = tryRun(
+    () => getUni('getSystemInfoSync')?.getSystemInfoSync?.(),
+    null
+  )
+  const device = tryRun(() => getUni('getDeviceInfo')?.getDeviceInfo?.(), null)
+  const appBase = tryRun(
+    () => getUni('getAppBaseInfo')?.getAppBaseInfo?.(),
+    null
+  )
+  const windowInfo = tryRun(
+    () => getUni('getWindowInfo')?.getWindowInfo?.(),
+    null
+  )
   const fromUni = mergeSystemSnapshots(sync, device, appBase, windowInfo)
   const fromWx = mergeWxHostSnapshots()
   const merged = fromWx ? mergeSystemSnapshots(fromUni, fromWx) : fromUni
