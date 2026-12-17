@@ -88,6 +88,24 @@
           "swift": "dom2",
           "arkts": false
         }
+      },
+      "setSplashAd": {
+        "name": "setSplashAd",
+        "app": {
+          "js": false,
+          "kotlin": false,
+          "swift": "dom2",
+          "arkts": false
+        }
+      },
+      "getSplashAd": {
+        "name": "getSplashAd",
+        "app": {
+          "js": false,
+          "kotlin": false,
+          "swift": "dom2",
+          "arkts": false
+        }
       }
     },
     "components": [],
@@ -2971,7 +2989,7 @@
           "js": false,
           "kotlin": "dom2",
           "swift": "dom2",
-          "arkts": false
+          "arkts": "dom2"
         }
       }
     },

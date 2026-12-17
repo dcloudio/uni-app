@@ -661,6 +661,18 @@
       "Danmu"
     ],
     [
+      "DecompressFile"
+    ],
+    [
+      "DecompressFileErrorCode"
+    ],
+    [
+      "DecompressFileFail"
+    ],
+    [
+      "DecompressFileResult"
+    ],
+    [
       "DeleteAppCrashInfo"
     ],
     [
@@ -3377,6 +3389,9 @@
     ],
     [
       "ZipFileItem"
+    ],
+    [
+      "ZstdDecompressFile"
     ]
   ]
 }
