@@ -1202,7 +1202,7 @@ function clearEntry() {
  *   - VUE2：`require('uni-pages?{"type":"style"}')` 在应用打包阶段解析 pages.json（公有版 dist
  *     拷贝进 Vue2 工程后无法依赖 define 注入，须与私有版同路径）。
  *
- * 运行时 `getPagesJsonNavigationTitle` 等价私有版 `get_page_name`。
+ * 运行时 `getPagesJsonNavigationTitle` 为公有上报提供 pages.json 配置标题。
  */
 /** VUE3 懒加载缓存；`undefined` 表示尚未解析。 */
 let titleMapCache;
@@ -1215,18 +1215,43 @@ function buildVue2TitleMapFromUniPages() {
     try {
         // eslint-disable-next-line no-restricted-globals
         const pagesTitle = require('uni-pages?{"type":"style"}').default;
-        const pagesData = pagesTitle === null || pagesTitle === void 0 ? void 0 : pagesTitle.pages;
-        if (!pagesData || typeof pagesData !== 'object')
+        if (!pagesTitle || typeof pagesTitle !== 'object')
             return titleMap;
-        for (const path in pagesData) {
-            const style = pagesData[path];
+        const globalStyle = pagesTitle.globalStyle || {};
+        const globalNavigationBar = globalStyle.navigationBar;
+        const globalTitle = globalStyle.navigationBarTitleText ||
+            globalStyle.defaultTitle ||
+            (globalNavigationBar === null || globalNavigationBar === void 0 ? void 0 : globalNavigationBar.titleText) ||
+            '';
+        const addPage = (path, pageStyle, root = '') => {
+            if (typeof path !== 'string' || !path)
+                return;
+            const style = pageStyle || {};
             const navigationBar = style.navigationBar;
             const titleText = style.navigationBarTitleText ||
                 style.defaultTitle ||
                 (navigationBar === null || navigationBar === void 0 ? void 0 : navigationBar.titleText) ||
-                '';
-            if (titleText) {
-                titleMap[path] = titleText;
+                globalTitle;
+            if (typeof titleText === 'string' && titleText) {
+                const route = root
+                    ? `${root.replace(/^\/|\/$/g, '')}/${path.replace(/^\//, '')}`
+                    : path.replace(/^\//, '');
+                titleMap[route] = titleText;
+            }
+        };
+        const pagesData = pagesTitle.pages;
+        if (Array.isArray(pagesData)) {
+            for (const page of pagesData)
+                addPage(page.path, page.style);
+        }
+        else if (pagesData && typeof pagesData === 'object') {
+            // 兼容以 path 为键的 style 映射。
+            for (const path in pagesData)
+                addPage(path, pagesData[path]);
+        }
+        for (const subPackage of pagesTitle.subPackages || []) {
+            for (const page of subPackage.pages || []) {
+                addPage(page.path, page.style, subPackage.root);
             }
         }
     }
@@ -1281,6 +1306,7 @@ function getTitleMap() {
  * @returns 未配置或查找不到时返回空串（与私有版 `get_page_name` 一致）。
  */
 function getPagesJsonNavigationTitle(routePath) {
+    var _a;
     if (!routePath || typeof routePath !== 'string')
         return '';
     const pathOnly = routePath.split('?')[0].trim();
@@ -1289,7 +1315,7 @@ function getPagesJsonNavigationTitle(routePath) {
     const map = getTitleMap();
     let result = '';
     // #ifndef VUE3
-    const direct = map[pathOnly];
+    const direct = (_a = map[pathOnly]) !== null && _a !== void 0 ? _a : map[pathOnly.replace(/^\//, '')];
     result = typeof direct === 'string' && direct.length > 0 ? direct : '';
     // #endif
     // #ifdef VUE3
