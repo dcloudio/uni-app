@@ -155,6 +155,30 @@ describe('createUniOptions', () => {
     }
   )
 
+  test('Android UASM 版本过旧时显示项目相对路径', () => {
+    const root = path.join(inputDir, '中文 项目[测试](lite)')
+    process.env.UNI_INPUT_DIR = root
+    const file = 'uni_modules/module-a/uasm/app-android/libs/arm64-v8a/libA.so'
+    const soFilePath = path.join(root, file)
+    // 最小的 64 位 ELF，动态段只有 DT_NULL，不依赖 libuniappx.so。
+    const elf = Buffer.alloc(64 + 56 + 16)
+    elf.write('\x7fELF\x02\x01')
+    elf.writeUInt32LE(64, 32) // e_phoff
+    elf.writeUInt16LE(56, 54) // e_phentsize
+    elf.writeUInt16LE(1, 56) // e_phnum
+    elf.writeUInt32LE(2, 64) // PT_DYNAMIC
+    elf.writeUInt32LE(120, 72) // p_offset
+    elf.writeUInt32LE(16, 96) // p_filesz
+    fs.outputFileSync(soFilePath, elf)
+
+    const log = jest.spyOn(console, 'error').mockImplementation(() => {})
+    androidUasm.checkAndroidUasmCopy('module-a', soFilePath, false)
+    expect(log).toHaveBeenCalledWith(expect.stringContaining(`（${file}）`))
+    expect(() =>
+      androidUasm.checkAndroidUasmCopy('module-a', soFilePath, true)
+    ).toThrow(`（${file}）`)
+  })
+
   test.each(['uni_modules', 'ext-api'] as const)(
     'skips Android UASM checks for %s',
     (target) => {
