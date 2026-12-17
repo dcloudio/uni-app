@@ -1,4 +1,5 @@
-import { EventChannel, parseUrl } from '@dcloudio/uni-shared'
+import { isArray } from '@vue/shared'
+import { EventChannel, decode, parseUrl } from '@dcloudio/uni-shared'
 import { type Router, isNavigationFailure } from 'vue-router'
 //#if _X_VAPOR_
 import { getRouterInstance } from '../../../framework/plugin/routerInstance'
@@ -34,6 +35,26 @@ export interface NavigateOptions {
   tabBarText?: string
   events?: Record<string, any>
   isAutomatedTesting?: boolean
+}
+
+// The route protocol wraps each value with encodeURIComponent. parseUrl
+// removes that wrapper, leaving the caller's URL escapes for us to decode
+// before Vue Router serializes the query into the address bar.
+function decodeNavigationQuery(query: Record<string, any>) {
+  Object.keys(query).forEach((key) => {
+    const value = query[key]
+    query[key] = isArray(value) ? value.map(decode) : decode(value)
+  })
+}
+
+// Vue Router and the single-page parser already decoded the outer query.
+// Keep the lifecycle hooks' string values without decoding nested URLs.
+export function normalizePageQuery(query: Record<string, any>) {
+  const options: Record<string, string> = {}
+  Object.keys(query).forEach((key) => {
+    options[key] = String(query[key])
+  })
+  return options
 }
 
 function isCurrentTabBarPage(url: string) {
@@ -94,6 +115,9 @@ export function navigate(
       )
     }
     const { path, query } = parseUrl(routeUrl)
+    if (!__X__) {
+      decodeNavigationQuery(query)
+    }
     const tabBarPageId =
       __X__ && type === 'switchTab' ? findTabBarPageId(routeUrl) : __id__
     const state = createPageState(type, tabBarPageId)

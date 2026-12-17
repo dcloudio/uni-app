@@ -86,7 +86,10 @@ import { usePageMeta, usePageRoute } from './provide'
 import { getEnterOptions, initLaunchOptions } from './utils'
 import type { RouteLocationNormalizedLoaded } from 'vue-router'
 import { useRouter } from 'vue-router'
-import { handleBeforeEntryPageRoutes } from '../../service/api/route/utils'
+import {
+  handleBeforeEntryPageRoutes,
+  normalizePageQuery,
+} from '../../service/api/route/utils'
 import { updateCurPageCssVar } from '../../helpers/cssVar'
 //#if _X_
 import {
@@ -205,7 +208,9 @@ export function setupPage(comp: any, path: string) {
       const router = __UNI_FEATURE_PAGES__ ? useRouter() : undefined
       //#endif
       // 存储参数，让 initHooks 中执行 onLoad 时，可以访问到
-      const query = decodedQuery(route.query)
+      const query = __X__
+        ? decodedQuery(route.query)
+        : normalizePageQuery(route.query)
       //#if _X_VAPOR_
       ;(instance as any).__pageQuery = query
       //#else
@@ -366,7 +371,9 @@ export function setupApp(comp: any) {
         const path = launchRoute.path.slice(1)
         const launchOptions = initLaunchOptions({
           path: path || __uniRoutes[0].meta.route,
-          query: decodedQuery(launchRoute.query),
+          query: __X__
+            ? decodedQuery(launchRoute.query)
+            : normalizePageQuery(launchRoute.query),
         })
         onLaunch && invokeArrayFns(onLaunch, launchOptions)
         onShow && invokeArrayFns(onShow, launchOptions)
@@ -390,7 +397,7 @@ export function setupApp(comp: any) {
               notFound: true,
               openType: 'appLaunch',
               path: launchRoute.path,
-              query: decodedQuery(launchRoute.query),
+              query: normalizePageQuery(launchRoute.query),
               scene: 1001,
             }
             handleBeforeEntryPageRoutes()
