@@ -45,16 +45,19 @@
 * 拍平的元素无法支持事件（如click、touch）
 * 拍平的元素不支持截图API：takeSnapshot
 * 拍平时如下css不支持：
-  + 不支持 [z-index](../css/z-index.md)
-  + 不支持 [background-image](../css/background-image.md)、[background-clip](../css/background-clip.md)
+  + 不支持 [background-image](../css/background-image.md)
   + 不支持 [pointer-events](../css/pointer-events.md)
   + [box-shadow](../css/box-shadow.md) 不支持设置 inset 及 spreadRadius
   + [position](../css/position.md) 为 fixed 时显示存在缺陷，无法覆盖其它非 fixed 的元素
   + [transition](../css/transition.md) 动画不支持渲染相关（如background-color）的样式
+* 拍平时css样式[z-index](../css/z-index.md)存在差异
+  + app-android平台z-index支持拍平
+  + app-ios平台z-index支持拍平
+  + app-harmony平台z-index不支持拍平，在同一层级中非拍平元素覆盖拍平元素；同一层级中的拍平元素之间也不支持z-index，后面的拍平元素总是覆盖前面的拍平元素
 * 拍平时css样式[visibility](../css/visibility.md)存在差异
   + app-android平台visibility支持拍平。view组件visibility设置为hidden时拍平存在缺陷，view的子元素默认仍然会显示，子元素的显示状态由其自身的visibility决定
   + app-ios平台visibility支持拍平。view组件visibility设置为hidden时拍平存在缺陷，view的非拍平子元素默认仍然会显示，非拍平子元素的显示状态由其自身的visibility决定，而拍平子元素会跟随此view不可见
-  + app-harmony 平台自 HBuilderX 5.36 起 visibility 支持拍平，其表现与 app-ios 一致：拍平子元素会跟随设置为 hidden 的父元素隐藏；非拍平子元素默认仍会显示，其显示状态由自身的 visibility 决定。
+  + app-harmony平台自 HBuilderX 5.36 起 visibility 支持拍平，其表现与 app-ios 一致：拍平子元素会跟随设置为 hidden 的父元素隐藏；非拍平子元素默认仍会显示，其显示状态由自身的 visibility 决定。
 * view组件拍平后存在以下缺陷：
   + css样式transform、overflow、display、opacity，如果view存在子元素，这些样式不会对非拍平的子元素产生效果
   + hover-class、hover-stop-propagation、hover-start-time、hover-stay-time属性在拍平时无效
