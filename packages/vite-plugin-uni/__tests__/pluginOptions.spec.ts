@@ -649,6 +649,33 @@ describe('initPluginVueOptions', () => {
     }
   )
 
+  test('Web Vapor 仅向根 App 的解析器传递 app 类型', () => {
+    process.env.UNI_APP_X = 'true'
+    process.env.UNI_APP_X_DOM2 = 'true'
+    process.env.UNI_APP_X_VAPOR = 'true'
+    process.env.UNI_PLATFORM = 'h5'
+    process.env.UNI_UTS_PLATFORM = 'web'
+    process.env.UNI_INPUT_DIR = inputDir
+    const parse = jest.spyOn(require('vue/compiler-sfc'), 'parse')
+    try {
+      const options = initPluginVueOptions(
+        { inputDir, platform: 'h5' } as any,
+        initPluginUniOptions([])
+      )
+      for (const file of ['App.uvue', 'components/App.uvue']) {
+        const filename = path.join(inputDir, file)
+        options.compiler!.parse('<script setup></script>', { filename })
+        expect(parse.mock.calls.at(-1)?.[1]).toEqual(
+          file === 'App.uvue'
+            ? { filename, componentType: 'app' }
+            : { filename }
+        )
+      }
+    } finally {
+      parse.mockRestore()
+    }
+  })
+
   test.each([
     ['mp-weixin', true, '2', false],
     ['mp-alipay', true, '2', false],
