@@ -17,6 +17,7 @@ interface ScopedSlotInvoker {
   slots: {
     [slotName: string]: {
       fn: ScopedSlotFn
+      indexes: Map<string, number>
     }
   }
 }
@@ -43,6 +44,7 @@ export function withScopedSlot(
   if (!invoker.slots[name]) {
     invoker.slots[name] = {
       fn,
+      indexes: new Map(),
     }
   } else {
     invoker.slots[name].fn = fn
@@ -61,16 +63,21 @@ function createScopedSlotInvoker(instance: ComponentInternalInstance) {
       // slot 可能不存在 https://github.com/dcloudio/uni-app/issues/3346
       return
     }
-    const hasIndex = typeof index !== 'undefined'
-    index = index || 0
+    const name = index === undefined ? slotName : slotName + '-' + index
+    // 循环外出口和循环第 0 项同名时，按实际出口名分配独立的数据下标。
+    let dataIndex = slot.indexes.get(name)
+    if (dataIndex === undefined) {
+      dataIndex = slot.indexes.size
+      slot.indexes.set(name, dataIndex)
+    }
     // 确保当前 slot 的上下文，类似 withCtx
     const prevInstance = setCurrentRenderingInstance(instance)
-    const data = slot.fn(args, slotName + (hasIndex ? '-' + index : ''), index)
+    const data = slot.fn(args, name, dataIndex)
     const path = slot.fn.path
     setCurrentRenderingInstance(prevInstance)
     ;(instance.$scopedSlotsData || (instance.$scopedSlotsData = [])).push({
       path,
-      index,
+      index: dataIndex,
       data,
     })
     instance.$updateScopedSlots()
