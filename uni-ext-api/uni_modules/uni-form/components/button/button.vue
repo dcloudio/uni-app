@@ -704,7 +704,7 @@
   }
 
   .uni-loading-plain-primary {
-    border-color: #007aff;
+    border-color: var(--uni-primary-color);
   }
 
   .uni-loading-plain-warn {
@@ -779,7 +779,7 @@
   }
 
   .uni-button-type-primary_view {
-    background-color: #007aff;
+    background-color: var(--uni-primary-color);
   }
 
   .uni-button-type-warn_view {
@@ -830,23 +830,23 @@
   }
 
   .uni-button.uni-button-view-plain.uni-button-has-type.uni-button-type-primary_view {
-    border-color: #007aff;
+    border-color: var(--uni-primary-color);
     /* #ifdef WEB */
-    border-color: var(--uni-button-plain-hover-color, #007aff);
+    border-color: var(--uni-button-plain-hover-color, var(--uni-primary-color));
     /* #endif */
   }
 
   .uni-button.uni-button-view-plain.uni-button-has-type.uni-button-type-primary_text {
-    color: #007aff;
+    color: var(--uni-primary-color);
     /* #ifdef WEB */
-    color: var(--uni-button-plain-hover-color, #007aff);
+    color: var(--uni-button-plain-hover-color, var(--uni-primary-color));
     /* #endif */
   }
 
   .uni-button-text-plain.uni-button-type-primary_text {
-    color: #007aff;
+    color: var(--uni-primary-color);
     /* #ifdef WEB */
-    color: var(--uni-button-plain-hover-color, #007aff);
+    color: var(--uni-button-plain-hover-color, var(--uni-primary-color));
     /* #endif */
   }
 

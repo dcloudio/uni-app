@@ -909,7 +909,7 @@
   .uni-choose-location-map-reset-icon {
     font-size: 26px;
     /* #ifdef VUE3-VAPOR */
-    color: var(--uni-text, #000000);
+    color: var(--uni-text);
     /* #endif */
     text-align: center;
     line-height: 40px;
@@ -944,7 +944,7 @@
     background-color: #007aff;
     /* #endif */
     /* #ifdef VUE3-VAPOR */
-    background-color: var(--uni-primary-color, #007aff);
+    background-color: var(--uni-primary-color);
     /* #endif */
     border-radius: 5px;
   }
@@ -1024,7 +1024,7 @@
     color: #007aff;
     /* #endif */
     /* #ifdef VUE3-VAPOR */
-    color: var(--uni-primary-color, #007aff);
+    color: var(--uni-primary-color);
     /* #endif */
     font-size: 15px;
     text-align: center;
@@ -1089,7 +1089,7 @@
     color: #007aff;
     /* #endif */
     /* #ifdef VUE3-VAPOR */
-    color: var(--uni-primary-color, #007aff);
+    color: var(--uni-primary-color);
     /* #endif */
     font-size: 24px;
   }
@@ -1201,7 +1201,7 @@
     color: #d1d1d1;
     /* #endif */
     /* #ifdef VUE3-VAPOR */
-    color: var(--uni-text, #d1d1d1);
+    color: var(--uni-text);
     /* #endif */
   }
 

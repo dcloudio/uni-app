@@ -47,7 +47,7 @@ uni-app div:where(.uni-button) {
 }
 
 .uni-loading-plain-primary {
-  border-color: #007aff;
+  border-color: var(--uni-primary-color);
 }
 
 .uni-loading-plain-warn {
@@ -120,7 +120,7 @@ uni-app div:where(.uni-button) {
 }
 
 .uni-button-type-primary_view {
-  background-color: #007aff;
+  background-color: var(--uni-primary-color);
 }
 
 .uni-button-type-warn_view {
@@ -169,21 +169,21 @@ uni-app div:where(.uni-button) {
 }
 
 .uni-button.uni-button-view-plain.uni-button-has-type.uni-button-type-primary_view {
-  border-color: #007aff;
+  border-color: var(--uni-primary-color);
 
-  border-color: var(--uni-button-plain-hover-color, #007aff);
+  border-color: var(--uni-button-plain-hover-color, var(--uni-primary-color));
 }
 
 .uni-button.uni-button-view-plain.uni-button-has-type.uni-button-type-primary_text {
-  color: #007aff;
+  color: var(--uni-primary-color);
 
-  color: var(--uni-button-plain-hover-color, #007aff);
+  color: var(--uni-button-plain-hover-color, var(--uni-primary-color));
 }
 
 .uni-button-text-plain.uni-button-type-primary_text {
-  color: #007aff;
+  color: var(--uni-primary-color);
 
-  color: var(--uni-button-plain-hover-color, #007aff);
+  color: var(--uni-button-plain-hover-color, var(--uni-primary-color));
 }
 
 .uni-button.uni-button-view-plain.uni-button-has-type.uni-button-type-warn_view {
