@@ -27062,16 +27062,30 @@ var init__polyfill_node_process = __esmMin((() => {
 		uptime
 	};
 }));
-const rpxRE = /"[^"]+"|'[^']+'|url\([^)]+\)|--(?:[\w-]|[^\x00-\x7f]|\\(?:[\da-fA-F]{1,6}(?:\r\n|[ \t\r\n\f])?|[^\r\n\f]))+|(\d*\.?\d+)[ru]px/g;
+const unitRE = /"[^"]+"|'[^']+'|url\([^)]+\)|--(?:[\w-]|[^\x00-\x7f]|\\(?:[\da-fA-F]{1,6}(?:\r\n|[ \t\r\n\f])?|[^\r\n\f]))+|(\d*\.?\d+)[ru]px/g;
+function toFixed(number, precision) {
+	const multiplier = Math.pow(10, precision + 1);
+	const wholeNumber = Math.floor(number * multiplier);
+	return Math.round(wholeNumber / 10) * 10 / multiplier;
+}
+const defaultWebVaporRpx2Unit = {
+	unit: "vw",
+	unitRatio: 100 / 750,
+	unitPrecision: 5
+};
+function createRpx2Unit(unit, unitRatio, unitPrecision) {
+	return (val) => val.replace(unitRE, (m, $1) => {
+		if (!$1) return m;
+		if (unitRatio === 1) return `${$1}${unit}`;
+		const value = toFixed(parseFloat($1) * unitRatio, unitPrecision);
+		return value === 0 ? "0" : `${value}${unit}`;
+	});
+}
+const { unit, unitRatio, unitPrecision } = defaultWebVaporRpx2Unit;
+const rpx2unit = /*#__PURE__*/ createRpx2Unit(unit, unitRatio, unitPrecision);
 const hasRpxRE = /[ru]px/;
 function normalizeRpx(value) {
-	if (!hasRpxRE.test(value)) return value;
-	return value.replace(rpxRE, (match, number) => {
-		if (!number) return match;
-		const whole = Math.floor(parseFloat(number) * .03125 * 1e6);
-		const result = Math.round(whole / 10) * 10 / 1e6;
-		return result === 0 ? "0" : `${result}rem`;
-	});
+	return hasRpxRE.test(value) ? rpx2unit(value) : value;
 }
 const UVUE_VAPOR_WEB_EASYCOMS = [
 	"ad",
@@ -30600,7 +30614,7 @@ function createHoverTransform() {
 				hoverElements.add(context.reference());
 				return;
 			}
-			if (isUniTextElement(node) && props[1].some((prop) => prop.key.content === "max-lines")) return;
+			if (isUniTextElement(node) && props[1].some((prop) => prop.key.content === "max-lines" && !prop.values[0].isStatic)) return;
 			const values = [
 				"none",
 				"false",
@@ -30613,21 +30627,17 @@ function createHoverTransform() {
 				value: Number(values[i].content)
 			};
 			props[1] = props[1].filter((prop) => prop.key.content !== "flatten");
+			let attrMask = 0;
 			for (const prop of props[1]) {
 				const index = hoverProps.indexOf(prop.key.content);
 				if (index >= 0) {
 					values[index] = prop.values[0];
+					if (!prop.values[0].isStatic) attrMask |= 1 << index;
 					prop.modifier = void 0;
 				}
 			}
-			if (values[0].isStatic && (!values[0].content || values[0].content === "none")) return;
-			let attrMask = 0;
-			props[1] = props[1].filter((prop) => {
-				const index = hoverProps.indexOf(prop.key.content);
-				if (index < 0 || prop.values[0].isStatic) return true;
-				attrMask |= 1 << index;
-				return false;
-			});
+			if (!attrMask && (!values[0].content || values[0].content === "none")) return;
+			if (attrMask) props[1] = props[1].filter((prop) => prop.values[0].isStatic || !hoverProps.includes(prop.key.content));
 			const classes = [];
 			for (const prop of props[1]) if (prop.key.content === "class") classes.push(...prop.values);
 			const operation = {

@@ -377,7 +377,7 @@ function createHoverTransform() {
 				hoverElements.add(context.reference());
 				return;
 			}
-			if (isUniTextElement(node) && props[1].some((prop) => prop.key.content === "max-lines")) return;
+			if (isUniTextElement(node) && props[1].some((prop) => prop.key.content === "max-lines" && !prop.values[0].isStatic)) return;
 			const values = [
 				"none",
 				"false",
@@ -390,21 +390,17 @@ function createHoverTransform() {
 				value: Number(values[i].content)
 			};
 			props[1] = props[1].filter((prop) => prop.key.content !== "flatten");
+			let attrMask = 0;
 			for (const prop of props[1]) {
 				const index = hoverProps.indexOf(prop.key.content);
 				if (index >= 0) {
 					values[index] = prop.values[0];
+					if (!prop.values[0].isStatic) attrMask |= 1 << index;
 					prop.modifier = void 0;
 				}
 			}
-			if (values[0].isStatic && (!values[0].content || values[0].content === "none")) return;
-			let attrMask = 0;
-			props[1] = props[1].filter((prop) => {
-				const index = hoverProps.indexOf(prop.key.content);
-				if (index < 0 || prop.values[0].isStatic) return true;
-				attrMask |= 1 << index;
-				return false;
-			});
+			if (!attrMask && (!values[0].content || values[0].content === "none")) return;
+			if (attrMask) props[1] = props[1].filter((prop) => prop.values[0].isStatic || !hoverProps.includes(prop.key.content));
 			const classes = [];
 			for (const prop of props[1]) if (prop.key.content === "class") classes.push(...prop.values);
 			const operation = {

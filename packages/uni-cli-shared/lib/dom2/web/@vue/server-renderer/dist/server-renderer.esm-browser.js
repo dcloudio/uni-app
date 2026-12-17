@@ -3082,16 +3082,30 @@ const ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED = "onNavigationBarSearchInputClicke
 const ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED = "onNavigationBarSearchInputChanged";
 const ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED = "onNavigationBarSearchInputConfirmed";
 const ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED = "onNavigationBarSearchInputFocusChanged";
-const rpxRE = /"[^"]+"|'[^']+'|url\([^)]+\)|--(?:[\w-]|[^\x00-\x7f]|\\(?:[\da-fA-F]{1,6}(?:\r\n|[ \t\r\n\f])?|[^\r\n\f]))+|(\d*\.?\d+)[ru]px/g;
+const unitRE = /"[^"]+"|'[^']+'|url\([^)]+\)|--(?:[\w-]|[^\x00-\x7f]|\\(?:[\da-fA-F]{1,6}(?:\r\n|[ \t\r\n\f])?|[^\r\n\f]))+|(\d*\.?\d+)[ru]px/g;
+function toFixed(number, precision) {
+	const multiplier = Math.pow(10, precision + 1);
+	const wholeNumber = Math.floor(number * multiplier);
+	return Math.round(wholeNumber / 10) * 10 / multiplier;
+}
+const defaultWebVaporRpx2Unit = {
+	unit: "vw",
+	unitRatio: 100 / 750,
+	unitPrecision: 5
+};
+function createRpx2Unit(unit, unitRatio, unitPrecision) {
+	return (val) => val.replace(unitRE, (m, $1) => {
+		if (!$1) return m;
+		if (unitRatio === 1) return `${$1}${unit}`;
+		const value = toFixed(parseFloat($1) * unitRatio, unitPrecision);
+		return value === 0 ? "0" : `${value}${unit}`;
+	});
+}
+const { unit, unitRatio, unitPrecision } = defaultWebVaporRpx2Unit;
+const rpx2unit = /*#__PURE__*/ createRpx2Unit(unit, unitRatio, unitPrecision);
 const hasRpxRE = /[ru]px/;
 function normalizeRpx(value) {
-	if (!hasRpxRE.test(value)) return value;
-	return value.replace(rpxRE, (match, number) => {
-		if (!number) return match;
-		const whole = Math.floor(parseFloat(number) * .03125 * 1e6);
-		const result = Math.round(whole / 10) * 10 / 1e6;
-		return result === 0 ? "0" : `${result}rem`;
-	});
+	return hasRpxRE.test(value) ? rpx2unit(value) : value;
 }
 const PAGE_HOOKS = [
 	ON_INIT,

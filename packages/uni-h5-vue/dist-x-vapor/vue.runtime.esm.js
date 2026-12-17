@@ -13359,7 +13359,7 @@ function connectTeleports(node, parent) {
 const shouldSkipFallthroughKey = (el, key) => {
 	if (isApplyingFallthroughProps || !el.$root) return false;
 	const instance = currentInstance;
-	return instance.hasFallthrough && key in instance.attrs && (!shouldUseFunctionalFallthrough(instance.type) || isFunctionalFallthroughKey(key));
+	return !!instance.hasFallthrough && key in instance.attrs && (!shouldUseFunctionalFallthrough(instance.type) || isFunctionalFallthroughKey(key));
 };
 function setProp(el, key, value) {
 	if (key in el) setDOMProp(el, key, value);
@@ -13534,11 +13534,12 @@ function checkHydrationStyleMismatch(el, value, normalizedValue, isIncremental) 
 }
 const textLinesVar = "--uni-text-max-lines";
 function setTextMaxLines(el, value) {
+	if (shouldSkipFallthroughKey(el, "max-lines")) return;
 	const lines = typeof value === "number" && Number.isInteger(value) && value > 0 ? value : 0;
 	const prev = el.$textMaxLines;
-	if (prev === lines) return;
+	if (prev === lines && !isApplyingFallthroughProps) return;
 	if (!lines) {
-		if (prev || isHydrating) {
+		if (prev || isHydrating || isApplyingFallthroughProps) {
 			el.removeAttribute("max-lines");
 			el.style.removeProperty(textLinesVar);
 		}
@@ -13561,8 +13562,8 @@ function setTextMaxLines(el, value) {
 	}
 	el.$textMaxLines = lines;
 	const lineValue = String(lines);
-	el.setAttribute("max-lines", lineValue);
-	el.style.setProperty(textLinesVar, lineValue);
+	if (prev !== lines) el.setAttribute("max-lines", lineValue);
+	if (prev !== lines || el.style.getPropertyValue(textLinesVar) !== lineValue) el.style.setProperty(textLinesVar, lineValue);
 }
 function setStyle(el, value) {
 	if (isHydrating && /* @__PURE__ */ isReactive(value)) for (const key in value) value[key];
@@ -15833,10 +15834,14 @@ function resolveFallthroughAttrs(owner) {
 	const attrs = isVaporComponent(owner) ? readFallthroughAttrs(owner) : owner.attrs;
 	return shouldUseFunctionalFallthrough(owner.type) ? getFunctionalFallthrough(attrs) || EMPTY_OBJ : attrs;
 }
-function applyFallthroughProps(el, attrs, isSVG) {
+let resolveFallthroughPatch;
+function setFallthroughResolver(resolve) {
+	resolveFallthroughPatch = resolve;
+}
+function applyFallthroughProps(el, attrs, isSVG, patch = patchDynamicProps) {
 	isApplyingFallthroughProps = true;
 	try {
-		patchDynamicProps(el, attrs, isSVG);
+		patch(el, attrs, isSVG);
 	} finally {
 		isApplyingFallthroughProps = false;
 	}
@@ -16401,7 +16406,8 @@ function applyFallthroughAttrs(block, owner, scope) {
 		if (isInteropEnabled && !isVaporComponent(owner)) adoptRoot(root, owner.attrs);
 		else if (isTransitionEnabled && isVaporTransition(owner.type)) adoptRoot(root);
 		const isSVG = root.namespaceURI === svgNS;
-		const apply = () => applyFallthroughProps(root, resolveFallthroughAttrs(owner), isSVG);
+		const patch = resolveFallthroughPatch && !isSVG && isVaporComponent(owner) && resolveFallthroughPatch(root, owner.rawProps.$ || owner.inputScope ? void 0 : owner.rawProps) || patchDynamicProps;
+		const apply = () => applyFallthroughProps(root, resolveFallthroughAttrs(owner), isSVG, patch);
 		const run = owner.hasFallthrough === 1 ? apply : () => renderEffect(apply);
 		scope ? scope.run(run) : run();
 	} else if (!!(process.env.NODE_ENV !== "production")) {
@@ -16593,14 +16599,14 @@ function postPrepareApp(app) {
 		return proxy;
 	};
 }
-const createVaporApp = (comp, props) => {
+const createVaporApp$1 = (comp, props) => {
 	prepareApp();
 	if (!_createApp) _createApp = createAppAPI(mountApp, unmountApp, getExposed);
 	const app = _createApp(comp, props);
 	postPrepareApp(app);
 	return app;
 };
-const createVaporSSRApp = (comp, props) => {
+const createVaporSSRApp$1 = (comp, props) => {
 	setIsHydratingEnabled$1(true);
 	prepareApp();
 	if (!_hydrateApp) _hydrateApp = createAppAPI(hydrateApp, unmountApp, getExposed);
@@ -21306,10 +21312,10 @@ function defineVaporCustomElement(options, extraOptions, _createApp, _hydrate) {
 	return VaporCustomElement;
 }
 const defineVaporSSRCustomElement = /* @__NO_SIDE_EFFECTS__ */ ((options, extraOptions) => {
-	return /* @__PURE__ */ defineVaporCustomElement(options, extraOptions, createVaporSSRApp, withHydration);
+	return /* @__PURE__ */ defineVaporCustomElement(options, extraOptions, createVaporSSRApp$1, withHydration);
 });
 var VaporElement = class extends VueElementBase {
-	constructor(def, props = {}, createAppFn = createVaporApp) {
+	constructor(def, props = {}, createAppFn = createVaporApp$1) {
 		super(def, /* @__PURE__ */ shallowReactive(props), createAppFn);
 	}
 	_needsHydration() {
@@ -21411,8 +21417,10 @@ function template(html, flags = 0, ns) {
 				advanceHydrationNode(adopted);
 				if (!!(process.env.NODE_ENV !== "production")) setElementOwner(adopted);
 			} else adopted = adoptTemplate(currentHydrationNode, html, ns, !!hydrationCursor, adoptTarget || (adoptTarget = parseAdoptTarget(html, isStatic)));
-			if (root) adopted.$root = getRootMeta;
-			else if (isInteropEnabled && html) {
+			if (root) {
+				getRootMeta.getAttr || (getRootMeta.getAttr = (key) => html.includes(" " + key) ? (node || (node = parseTemplate(html, ns))).getAttribute(key) : null);
+				adopted.$root = getRootMeta;
+			} else if (isInteropEnabled && html) {
 				const boundary = currentRenderContext.slotBoundary;
 				if (boundary && boundary.fallthroughOwner) adopted.$tpl = getRootMeta;
 			}
@@ -23101,13 +23109,52 @@ function query(instance, selector, results) {
 // packages/runtime-vapor-web/src/hover.ts
 const states = /* @__PURE__ */ new WeakMap();
 const controllers = /* @__PURE__ */ new WeakMap();
+const hoverKeys = [
+	"hover-class",
+	"hover-stop-propagation",
+	"hover-start-time",
+	"hover-stay-time"
+];
+function hasHoverProps(attrs) {
+	return "hover-class" in attrs || "hover-stop-propagation" in attrs || "hover-start-time" in attrs || "hover-stay-time" in attrs;
+}
+function setHoverAttr(el, key, value) {
+	if (el.$hoverOwn && key in el.$hoverOwn || shouldSkipFallthroughKey(el, key)) (el.$hoverOwn || (el.$hoverOwn = {}))[key] = value;
+	else setAttr(el, key, value);
+}
+function hoverValue(el, key) {
+	const cache = el.$attrCache;
+	return cache && key in cache ? cache[key] : el.getAttribute(key);
+}
+function patchHoverProps(el, attrs) {
+	const active = hasHoverProps(attrs);
+	if (!active && !el.$hoverOwn) return patchDynamicProps(el, attrs);
+	const own = el.$hoverOwn || (el.$hoverOwn = {});
+	const getAttr = isHydrating && el.$root.getAttr;
+	for (const key of hoverKeys) if (key in attrs && !(key in own)) own[key] = el.$dprops && key in el.$dprops ? void 0 : getAttr ? getAttr(key) : hoverValue(el, key);
+	patchDynamicProps(el, attrs);
+	for (const key of hoverKeys) if (key in own && !(key in attrs)) {
+		const value = el.$dprops && key in el.$dprops ? el.$dprops[key] : own[key];
+		if (value != null) setAttr(el, key, value);
+		if (active) delete own[key];
+	}
+	if (!active) el.$hoverOwn = void 0;
+	syncHover(el);
+}
+function syncHover(el) {
+	applyHover(el, hoverValue(el, "hover-class"), hoverValue(el, "hover-stop-propagation"), hoverValue(el, "hover-start-time"), hoverValue(el, "hover-stay-time"), el.$root().cls || "");
+}
 function setHover(el, hoverClass, stopPropagation, startTime, stayTime, baseClass, attrMask = 0) {
 	if (attrMask) {
-		if (attrMask & 1) setAttr(el, "hover-class", hoverClass);
-		if (attrMask & 2) setAttr(el, "hover-stop-propagation", stopPropagation);
-		if (attrMask & 4) setAttr(el, "hover-start-time", startTime);
-		if (attrMask & 8) setAttr(el, "hover-stay-time", stayTime);
+		if (attrMask & 1) setHoverAttr(el, "hover-class", hoverClass);
+		if (attrMask & 2) setHoverAttr(el, "hover-stop-propagation", stopPropagation);
+		if (attrMask & 4) setHoverAttr(el, "hover-start-time", startTime);
+		if (attrMask & 8) setHoverAttr(el, "hover-stay-time", stayTime);
 	}
+	if (el.$hoverOwn) return syncHover(el);
+	applyHover(el, hoverClass, stopPropagation, startTime, stayTime, baseClass);
+}
+function applyHover(el, hoverClass, stopPropagation, startTime, stayTime, baseClass) {
 	if (stopPropagation === void 0) stopPropagation = false;
 	if (startTime === void 0) startTime = 50;
 	if (stayTime === void 0) stayTime = 400;
@@ -23162,7 +23209,7 @@ function updateClass(state) {
 	const hasBinding = hasOwn(el, el.$root ? "$clsi" : "$cls");
 	const ownClass = el.$root ? el.$clsi : el.$cls;
 	let value = hasBinding ? ownClass || "" : state.base;
-	if (el.$root && el.$clsi$) value += " " + el.$clsi$;
+	if (el.$root && el.$clsi$ && el.$clsi$ !== value) value += " " + el.$clsi$;
 	if (el.$hoverCls) value += " " + el.$hoverCls;
 	const transition = el[vtcKey];
 	if (transition) for (const cls of transition) value += " " + cls;
@@ -23290,6 +23337,247 @@ function getController(doc) {
 		for (const remove of listeners) remove();
 	};
 	return current;
+}
+// packages/runtime-vapor-web/src/image.ts
+const imageStates = /* @__PURE__ */ new WeakMap();
+const imageObservers = /* @__PURE__ */ new WeakMap();
+const identity = (src) => src;
+let realPathResolver = identity;
+function setRealPathResolver(resolver) {
+	realPathResolver = resolver || identity;
+}
+function setImageSrc(el, value, forceHydrate = true) {
+	if (shouldSkipFallthroughKey(el, "src")) return;
+	const image = el;
+	if ("$imageSrcValue" in image && image.$imageSrcValue === value) return;
+	image.$imageSrcValue = value;
+	const src = value == null ? value : realPathResolver(String(value));
+	if (isHydrating && image.$hasSrcAttr && typeof src === "string" && src !== value && el.getAttribute("src") === value) el.setAttribute("src", src);
+	setDOMProp(el, "src", src, forceHydrate);
+}
+/**
+* 为 image 的用户事件补充旧组件的 detail，保持原生 Event 对象和方法不变。
+*/
+function withImageEventDetail(handler, name) {
+	if (isArray(handler)) return handler.map((value) => withImageEventDetail(value, name));
+	if (typeof handler !== "function") return handler;
+	const wrapped = (event) => {
+		const image = event.currentTarget || event.target;
+		event.detail = name === "load" ? {
+			width: image.naturalWidth,
+			height: image.naturalHeight
+		} : { errMsg: `GET ${image.getAttribute("src") || image.src} 404 (Not Found)` };
+		return handler(event);
+	};
+	if (handler.__wwe) wrapped.__wwe = true;
+	return wrapped;
+}
+function getImageEventName(key, dynamicEvent = false) {
+	if (dynamicEvent) {
+		const first = key.charCodeAt(0);
+		if (first !== 108 && first !== 101 && first !== 76 && first !== 69) return;
+	} else if (key.charCodeAt(0) !== 111 || key.charCodeAt(1) !== 110) return;
+	const lower = key.toLowerCase();
+	if (dynamicEvent) {
+		if (!lower.startsWith("load") && !lower.startsWith("error")) return;
+	} else if (!lower.startsWith("onload") && !lower.startsWith("onerror") && !lower.startsWith("on:load") && !lower.startsWith("on:error")) return;
+	const [event] = parseEventName(dynamicEvent ? `on:${key}` : key);
+	return event === "load" || event === "error" ? event : void 0;
+}
+function setImageMode(el, value) {
+	if (shouldSkipFallthroughKey(el, "mode")) return;
+	const mode = typeof value === "string" ? value : "";
+	if (el.$imageMode === mode) return;
+	el.$imageMode = mode;
+	if (mode) el.setAttribute("mode", mode);
+	else el.removeAttribute("mode");
+	if (mode === "widthFix" || mode === "heightFix") {
+		let state = imageStates.get(el);
+		if (!state) {
+			const onLoad = () => updateImageSize(el);
+			state = {
+				mode,
+				width: el.style.width,
+				height: el.style.height,
+				onLoad
+			};
+			imageStates.set(el, state);
+			el.addEventListener("load", onLoad, { passive: true });
+			if (getCurrentScope()) onScopeDispose(() => disposeImageState(el));
+		} else state.mode = mode;
+		if (mode === "widthFix") {
+			el.style.width = state.width;
+			el.style.height = "auto";
+		} else {
+			el.style.height = state.height;
+			el.style.width = "auto";
+		}
+		const win = el.ownerDocument.defaultView;
+		if (win && "ResizeObserver" in win) {
+			let observer = imageObservers.get(win);
+			if (!observer) {
+				observer = new win.ResizeObserver((entries) => {
+					for (const entry of entries) {
+						const image = entry.target;
+						if (!image.isConnected) disposeImageState(image);
+						else {
+							const state = imageStates.get(image);
+							if (state && state.frame == null) {
+								const win = image.ownerDocument.defaultView;
+								if (win) state.frame = win.requestAnimationFrame(() => {
+									state.frame = void 0;
+									updateImageSize(image, entry);
+								});
+							}
+						}
+					}
+				});
+				imageObservers.set(win, observer);
+			}
+			observer.observe(el);
+		}
+		updateImageSize(el);
+	} else if (imageStates.has(el)) {
+		const state = imageStates.get(el);
+		imageStates.delete(el);
+		el.removeEventListener("load", state.onLoad);
+		const win = el.ownerDocument.defaultView;
+		const observer = win && imageObservers.get(win);
+		if (observer) observer.unobserve(el);
+		el.style.width = state.width;
+		el.style.height = state.height;
+	}
+}
+function disposeImageState(el) {
+	const state = imageStates.get(el);
+	if (!state) return;
+	const win = el.ownerDocument.defaultView;
+	if (state.frame != null && win) win.cancelAnimationFrame(state.frame);
+	imageStates.delete(el);
+	el.removeEventListener("load", state.onLoad);
+	const observer = win && imageObservers.get(win);
+	if (observer) observer.unobserve(el);
+}
+function updateImageSize(el, rect) {
+	const state = imageStates.get(el);
+	if (!state || !el.naturalWidth || !el.naturalHeight) return;
+	const ratio = el.naturalHeight / el.naturalWidth;
+	let width;
+	let height;
+	if (rect && "contentRect" in rect) {
+		const borderBox = rect.borderBoxSize;
+		const size = Array.isArray(borderBox) ? borderBox[0] : borderBox;
+		width = size ? size.inlineSize : rect.contentRect.width;
+		height = size ? size.blockSize : rect.contentRect.height;
+	} else {
+		const measured = rect || el.getBoundingClientRect();
+		width = measured.width;
+		height = measured.height;
+	}
+	if (state.mode === "widthFix" && width) {
+		const value = `${width * ratio}px`;
+		if (el.style.height !== value) el.style.height = value;
+	} else if (state.mode === "heightFix" && height) {
+		const value = `${height / ratio}px`;
+		if (el.style.width !== value) el.style.width = value;
+	}
+}
+function hasImageProps(props) {
+	for (const key in props) if (key === "src" || key === "mode" || getImageEventName(key)) return true;
+	return false;
+}
+function patchImageAttrs(image, attrs) {
+	const src = "src" in attrs;
+	const mode = "mode" in attrs;
+	patchDynamicProps(image, src || mode || hasImageProps(attrs) ? imageDOMProps(attrs) : attrs);
+	if (src || image.$hasSrcAttr) {
+		image.$hasSrcAttr = src;
+		setImageSrc(image, attrs.src, false);
+	}
+	if (mode || image.$hasModeAttr) {
+		image.$hasModeAttr = mode;
+		setImageMode(image, attrs.mode);
+	}
+}
+function setImageDynamicProps(el, args, staticKeys, isSVG) {
+	if (!("$imageSrcValue" in el) && !("$imageModeDynamic" in el) && !args.some(hasImageProps)) return setDynamicProps(el, args, staticKeys, isSVG);
+	const props = args.length > 1 ? mergeProps(...args) : args[0] || EMPTY_OBJ;
+	patchDynamicProps(el, imageDOMProps(props), isSVG, staticKeys);
+	if (hasOwn(props, "src") || "$imageSrcValue" in el) setImageSrc(el, props.src, isHydrating && !!staticKeys && staticKeys.includes("src"));
+	if (hasOwn(props, "mode") || "$imageModeDynamic" in el) {
+		setImageMode(el, props.mode);
+		if (hasOwn(props, "mode")) el.$imageModeDynamic = true;
+		else delete el.$imageModeDynamic;
+	}
+}
+function imageDOMProps(props) {
+	const normalProps = {};
+	for (const key of Object.keys(props)) {
+		if (key === "src" || key === "mode") continue;
+		const event = getImageEventName(key);
+		normalProps[key] = event ? withImageEventDetail(props[key], event) : props[key];
+	}
+	return normalProps;
+}
+function setImageDynamicEvents(el, events) {
+	let hasImageEvents = false;
+	for (const key in events) if (getImageEventName(key, true)) {
+		hasImageEvents = true;
+		break;
+	}
+	if (!hasImageEvents) {
+		setDynamicEvents(el, events);
+		return;
+	}
+	const normalized = Object.create(null);
+	for (const key in events) {
+		const event = getImageEventName(key, true);
+		normalized[key] = event ? withImageEventDetail(events[key], event) : events[key];
+	}
+	setDynamicEvents(el, normalized);
+}
+// \0@oxc-project+runtime@0.161.0/helpers/esm/objectWithoutPropertiesLoose.js
+function _objectWithoutPropertiesLoose(r, e) {
+	if (null == r) return {};
+	var t = {};
+	for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
+		if (-1 !== e.indexOf(n)) continue;
+		t[n] = r[n];
+	}
+	return t;
+}
+// \0@oxc-project+runtime@0.161.0/helpers/esm/objectWithoutProperties.js
+function _objectWithoutProperties(e, t) {
+	if (null == e) return {};
+	var o, r, i = _objectWithoutPropertiesLoose(e, t);
+	if (Object.getOwnPropertySymbols) {
+		var n = Object.getOwnPropertySymbols(e);
+		for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
+	}
+	return i;
+}
+// packages/runtime-vapor-web/src/fallthrough.ts
+const _excluded = ["max-lines"];
+const createVaporApp = createVaporApp$1;
+const createVaporSSRApp = createVaporSSRApp$1;
+setFallthroughResolver((root, keys) => {
+	switch (root.localName) {
+		case "div":
+			if ((!keys || hasHoverProps(keys)) && root.hasAttribute("uni-view")) return patchHoverProps;
+			break;
+		case "span":
+			if ((!keys || "max-lines" in keys || hasHoverProps(keys)) && root.hasAttribute("uni-text")) return patchTextAttrs;
+			break;
+		case "img": if ((!keys || hasImageProps(keys)) && root.hasAttribute("uni-image")) return patchImageAttrs;
+	}
+});
+function patchTextAttrs(el, attrs) {
+	const lines = "max-lines" in attrs;
+	if (!lines && !el.$hasLinesAttr) return patchHoverProps(el, attrs);
+	const { "max-lines": value } = attrs, props = _objectWithoutProperties(attrs, _excluded);
+	el.$hasLinesAttr = lines;
+	patchHoverProps(el, props);
+	setTextMaxLines(el, typeof value === "string" ? Number(value) : value);
 }
 // packages/runtime-vapor-web/src/view.ts
 function setViewDynamicProps(el, args, staticKeys, isSVG) {
@@ -23941,191 +24229,4 @@ function useRecycleState(getState) {
 		}
 	});
 }
-// packages/runtime-vapor-web/src/image.ts
-const imageStates = /* @__PURE__ */ new WeakMap();
-const imageObservers = /* @__PURE__ */ new WeakMap();
-const identity = (src) => src;
-let realPathResolver = identity;
-function setRealPathResolver(resolver) {
-	realPathResolver = resolver || identity;
-}
-function setImageSrc(el, value, forceHydrate = true) {
-	const image = el;
-	if ("$imageSrcValue" in image && image.$imageSrcValue === value) return;
-	image.$imageSrcValue = value;
-	setDOMProp(el, "src", value == null ? value : realPathResolver(String(value)), forceHydrate);
-}
-/**
-* 为 image 的用户事件补充旧组件的 detail，保持原生 Event 对象和方法不变。
-*/
-function withImageEventDetail(handler, name) {
-	if (isArray(handler)) return handler.map((value) => withImageEventDetail(value, name));
-	if (typeof handler !== "function") return handler;
-	const wrapped = (event) => {
-		const image = event.currentTarget || event.target;
-		event.detail = name === "load" ? {
-			width: image.naturalWidth,
-			height: image.naturalHeight
-		} : { errMsg: `GET ${image.getAttribute("src") || image.src} 404 (Not Found)` };
-		return handler(event);
-	};
-	if (handler.__wwe) wrapped.__wwe = true;
-	return wrapped;
-}
-function getImageEventName(key, dynamicEvent = false) {
-	if (dynamicEvent) {
-		const first = key.charCodeAt(0);
-		if (first !== 108 && first !== 101 && first !== 76 && first !== 69) return;
-	} else if (key.charCodeAt(0) !== 111 || key.charCodeAt(1) !== 110) return;
-	const lower = key.toLowerCase();
-	if (dynamicEvent) {
-		if (!lower.startsWith("load") && !lower.startsWith("error")) return;
-	} else if (!lower.startsWith("onload") && !lower.startsWith("onerror") && !lower.startsWith("on:load") && !lower.startsWith("on:error")) return;
-	const [event] = parseEventName(dynamicEvent ? `on:${key}` : key);
-	return event === "load" || event === "error" ? event : void 0;
-}
-function setImageMode(el, value) {
-	const mode = typeof value === "string" ? value : "";
-	if (el.$imageMode === mode) return;
-	el.$imageMode = mode;
-	if (mode) el.setAttribute("mode", mode);
-	else el.removeAttribute("mode");
-	if (mode === "widthFix" || mode === "heightFix") {
-		let state = imageStates.get(el);
-		if (!state) {
-			const onLoad = () => updateImageSize(el);
-			state = {
-				mode,
-				width: el.style.width,
-				height: el.style.height,
-				onLoad
-			};
-			imageStates.set(el, state);
-			el.addEventListener("load", onLoad, { passive: true });
-			if (getCurrentScope()) onScopeDispose(() => disposeImageState(el));
-		} else state.mode = mode;
-		if (mode === "widthFix") {
-			el.style.width = state.width;
-			el.style.height = "auto";
-		} else {
-			el.style.height = state.height;
-			el.style.width = "auto";
-		}
-		const win = el.ownerDocument.defaultView;
-		if (win && "ResizeObserver" in win) {
-			let observer = imageObservers.get(win);
-			if (!observer) {
-				observer = new win.ResizeObserver((entries) => {
-					for (const entry of entries) {
-						const image = entry.target;
-						if (!image.isConnected) disposeImageState(image);
-						else {
-							const state = imageStates.get(image);
-							if (state && state.frame == null) {
-								const win = image.ownerDocument.defaultView;
-								if (win) state.frame = win.requestAnimationFrame(() => {
-									state.frame = void 0;
-									updateImageSize(image, entry);
-								});
-							}
-						}
-					}
-				});
-				imageObservers.set(win, observer);
-			}
-			observer.observe(el);
-		}
-		updateImageSize(el);
-	} else if (imageStates.has(el)) {
-		const state = imageStates.get(el);
-		imageStates.delete(el);
-		el.removeEventListener("load", state.onLoad);
-		const win = el.ownerDocument.defaultView;
-		const observer = win && imageObservers.get(win);
-		if (observer) observer.unobserve(el);
-		el.style.width = state.width;
-		el.style.height = state.height;
-	}
-}
-function disposeImageState(el) {
-	const state = imageStates.get(el);
-	if (!state) return;
-	const win = el.ownerDocument.defaultView;
-	if (state.frame != null && win) win.cancelAnimationFrame(state.frame);
-	imageStates.delete(el);
-	el.removeEventListener("load", state.onLoad);
-	const observer = win && imageObservers.get(win);
-	if (observer) observer.unobserve(el);
-}
-function updateImageSize(el, rect) {
-	const state = imageStates.get(el);
-	if (!state || !el.naturalWidth || !el.naturalHeight) return;
-	const ratio = el.naturalHeight / el.naturalWidth;
-	let width;
-	let height;
-	if (rect && "contentRect" in rect) {
-		const borderBox = rect.borderBoxSize;
-		const size = Array.isArray(borderBox) ? borderBox[0] : borderBox;
-		width = size ? size.inlineSize : rect.contentRect.width;
-		height = size ? size.blockSize : rect.contentRect.height;
-	} else {
-		const measured = rect || el.getBoundingClientRect();
-		width = measured.width;
-		height = measured.height;
-	}
-	if (state.mode === "widthFix" && width) {
-		const value = `${width * ratio}px`;
-		if (el.style.height !== value) el.style.height = value;
-	} else if (state.mode === "heightFix" && height) {
-		const value = `${height / ratio}px`;
-		if (el.style.width !== value) el.style.width = value;
-	}
-}
-function setImageDynamicProps(el, args, staticKeys, isSVG) {
-	let hasSrc = "$imageSrcValue" in el;
-	let hasMode = "$imageModeDynamic" in el;
-	let hasImageEvents = false;
-	if (!hasSrc || !hasMode) for (const source of args) {
-		if (source) for (const key in source) {
-			if (key === "src") hasSrc = true;
-			if (key === "mode") hasMode = true;
-			if (getImageEventName(key)) hasImageEvents = true;
-		}
-		if (hasSrc && hasMode && hasImageEvents) break;
-	}
-	if (!hasSrc && !hasMode && !hasImageEvents) {
-		setDynamicProps(el, args, staticKeys, isSVG);
-		return;
-	}
-	const props = args.length > 1 ? mergeProps(...args) : args[0] || EMPTY_OBJ;
-	const normalProps = {};
-	for (const key of Object.keys(props)) if (key !== "src" && key !== "mode") {
-		const event = getImageEventName(key);
-		normalProps[key] = event ? withImageEventDetail(props[key], event) : props[key];
-	}
-	setDynamicProps(el, [normalProps], staticKeys, isSVG);
-	if (hasOwn(props, "src") || "$imageSrcValue" in el) setImageSrc(el, props.src, isHydrating && !!staticKeys && staticKeys.includes("src"));
-	if (hasOwn(props, "mode") || "$imageModeDynamic" in el) {
-		setImageMode(el, props.mode);
-		if (hasOwn(props, "mode")) el.$imageModeDynamic = true;
-		else delete el.$imageModeDynamic;
-	}
-}
-function setImageDynamicEvents(el, events) {
-	let hasImageEvents = false;
-	for (const key in events) if (getImageEventName(key, true)) {
-		hasImageEvents = true;
-		break;
-	}
-	if (!hasImageEvents) {
-		setDynamicEvents(el, events);
-		return;
-	}
-	const normalized = Object.create(null);
-	for (const key in events) {
-		const event = getImageEventName(key, true);
-		normalized[key] = event ? withImageEventDetail(events[key], event) : events[key];
-	}
-	setDynamicEvents(el, normalized);
-}
-export { BaseTransition, BaseTransitionPropsValidators, CSS_VAR_TEXT, Comment$1 as Comment, DeprecationTypes, DynamicFragment, EffectScope, ErrorCodes, ErrorTypeStrings, ForBlock, ForFragment, Fragment, KeepAlive, MismatchTypes, MoveType, NULL_DYNAMIC_COMPONENT, PublicInstanceProxyHandlers, ReactiveEffect, RecycleContext, SchedulerJobFlags, Static, Suspense, Teleport, Text$1 as Text, TrackOpTypes, Transition, TransitionGroup, TransitionPropsValidators, TriggerOpTypes, VaporElement, VaporFragment, VaporKeepAlive, VaporSlot, VaporTeleport, VaporTransition, VaporTransitionGroup, VueElement, VueElementBase, activate, advanceHydrationNode, applyCheckboxModel, applyDynamicModel, applyRadioModel, applySelectModel, applyTextModel, applyTransitionHooks, applyVShow, assertNumber, baseApplyTranslation, baseEmit, baseNormalizePropsOptions, baseResolveTransitionHooks, callPendingCbs, callWithAsyncErrorHandling, callWithErrorHandling, callWithErrorHandlingOnce, camelize, capitalize, checkTransitionMode, child, claimAnchor, claimFragmentStart, cloneVNode, collectDeferredEnters, collectHydrationElements, compatUtils, compile, computed, createApp, createAppAPI, createAssetComponent, createAsyncComponentContext, createBlock, createCanSetSetupRefChecker, createComment, createCommentVNode, createComponent, createComponentWithFallback, createDynamicComponent, createElementBlock, createBaseVNode as createElementVNode, createFor, createForSlots, createFragmentClaim, createHydrationRenderer, createIf, createIfChain, createInternalObject, createInvoker, createItemRef, createKeyedFragment, createPlainElement, createPropsRestProxy, createRecycleContext, createRecycleFor, createRenderer, createSSRApp, createSelector, createSlot, createSlots, createStaticVNode, createTemplateRefSetter, createTextNode, createTextVNode, createVNode, createVaporApp, createVaporSSRApp, currentHydrationNode, currentInstance, currentRenderContext, customRef, deactivate, defaultPropGetter, defineAsyncComponent, defineComponent, defineCustomElement, defineEmits, defineExpose, defineModel, defineOptions, defineProps, defineSSRCustomElement, defineSlots, defineVaporAsyncComponent, defineVaporComponent, defineVaporCustomElement, defineVaporSSRCustomElement, delegate, delegateEvents, devtools, devtoolsComponentAdded, devtoolsComponentRemoved, effect, effectScope, endMeasure, ensureHydrationRenderer, ensureRenderer, ensureValidVNode, enterCbKey, enterHydrationCursor, expose, extend, filterSingleRoot, findBlockBoundary, finishBlockCreation, flushOnAppMount, forceReflow, getAttributeMismatch, getBlockFirstNode, getComponentName, getComponentPublicInstance, getContainerType, getCurrentApp, getCurrentInstance, getCurrentScope, getCurrentWatcher, getDefaultValue, getFunctionalFallthrough, getInheritedScopeIds, getNextUid, getPublicPropertiesMap, getRestElement, getOrigins as getTransitionGroupOrigins, getPosition as getTransitionGroupPosition, getOriginShift as getTransitionGroupShift, getTransitionRawChildren, guardReactiveProps, h, handleError, handleMovedChildren, hasCSSTransform, hasInjectionContext, hasServerPrefetch, hydrate, hydrateBlock, hydrateOnIdle, hydrateOnInteraction, hydrateOnMediaQuery, hydrateOnVisible, initCustomFormatter, initDirectivesForSSR, initFeatureFlags, initUniDataset, initUniElement, initUniElementType, initUniPageHooks, inject, injectHook, insert, insertFragment, insertMissingRange, insertNode, insertionAnchor, insertionIndex, insertionParent, installVaporComponentTransform, invalidateMount, invokeDirectiveHook, invokeKeepAliveHooks, invokeSlotFallback, invokeVNodeHook, isAsyncWrapper, isComment, isEmitListener, isFragment, isFunctionalFallthroughKey, isHydratingEnabled, isInSSRComponentSetup, isKeepAlive, isKeepAliveEnabled, isMapEqual, isMemoSame, isMismatchAllowed, isProxy, isReactive, isReadonly, isRef, isRuntimeOnly, isSetEqual, isShallow, isSuspenseEnabled, isTeleportDeferred, isTeleportDisabled, isTemplateNode, isTemplateRefKey, isTransitionEnabled, isUnchangedResourceProp, isVNode, isValidHtmlOrSvgAttribute, isValidSlot, isVaporComponent, isHydrating as isVaporHydrating, isVaporInteropEnabled, knownTemplateRefs, leaveCbKey, locateClaimedEnd, logError, logMismatchError, markAsyncBoundary, markRaw, matches, mergeDefaults, mergeModels, mergeProps, move, nestedContentContext, next, nextLogicalSibling, nextTick, nextUid, nodeOps, normalizeClass, normalizeContainer, normalizeProps, normalizeRef, normalizeStyle, normalizeUniText, normalizeVNode, nthChild, on, onActivated, onBeforeActivate, onBeforeDeactivate, onBeforeMount, onBeforeRecycle, onBeforeReuse, onBeforeUnmount, onBeforeUpdate, onBinding, onDeactivated, onErrorCaptured, onMounted, onRecycle, onRecycled, onRenderTracked, onRenderTriggered, onReuse, onReused, onScopeDispose, onServerPrefetch, onUnmounted, onUpdated, onWatcherCleanup, openBlock, parseEventName, patchClass, patchProp, patchStyle, pendingGroups as pendingTransitionGroups, performAsyncHydrate, performTransitionEnter, performTransitionLeave, popScopeId, popWarningContext, preCreateRecycleFor, prepareTransitionLeave, prepareTransitionSwitch, provide, proxyRefs, pushScopeId, pushWarningContext, querySelectorAllInComponent, querySelectorInComponent, queueJob, queuePostFlushCb, queuePostRenderEffect, rawVaporSlotKey, reactive, readonly, ref, registerHMR, registerRuntimeCompiler, remove, removeNode, render, renderEffect, renderList, renderSlot, resetInsertionState, resetKeepAliveHookState, resetShapeFlag, resolveComponent, resolveCssVars, resolveDirective, resolveDynamicComponent, resolveExternalClass, resolveFilter, resolveFragmentAnchor, resolveOriginalDisplay, resolveOwnerComponent, resolvePropValue, resolveTarget as resolveTeleportTarget, resolveTransitionChild, resolveTransitionHooks, resolveTransitionProps, restoreCurrentInstance, setAttr, setBlockKey, setBlockTracking, setClass, setClassName, setCurrentHydrationNode, setCurrentInstance, setCurrentRenderingInstance, setDOMProp, setDevtoolsHook, setDynamicEvents, setDynamicProps, setElementText, setHover, setHtml, setImageDynamicEvents, setImageDynamicProps, setImageMode, setImageSrc, setInsertionState, setIsHydratingEnabled, setLastLocatedLogicalChild, setListener, setNativeEventNormalizer, setProp, setRealPathResolver, setRef, setSlotText, setStaticTemplateRef, setStyle, setTagNs, setTemplateRefBinding, setText, setTextDynamicProps, setTextMaxLines, setTransitionHooks, setUniPageHooksInitializer, setValue, setVaporInteropEnabled, setVarsOnNode, setViewDynamicProps, shallowReactive, shallowReadonly, shallowRef, shouldSetAsProp, shouldSetAsPropForVueCE, shouldUpdateComponent, simpleSetCurrentInstance, slotTextTemplate, ssrContextKey, ssrUtils, startMeasure, stop, svgNS, syncSelectValue, template, toClassSet, toDisplayString, toHandlerKey, toHandlers, toRaw, toRef, toRefs, toStyleMap, toValue, transformVNodeArgs, triggerRef, trimHydrationBoundary, txt, unref, unregisterHMR, unsafeToTrustedHTML, updateHOCHostEl, useAsyncComponentState, useAttrs, useCssModule, useCssVars, useHost, useId, useInstanceInfo, useModel, useRecycleState, useSSRContext, useShadowRoot, useSlots, useTemplateRef, useTransitionState, useVaporCssVars, vModelCheckbox, vModelCheckboxInit, vModelCheckboxUpdate, vModelDynamic, getValue as vModelGetValue, vModelRadio, vModelSelect, vModelSelectInit, vModelSetSelected, vModelText, vModelTextInit, vModelTextUpdate, vShow, vShowHidden, vShowOriginalDisplay, validateComponentName, validateProps, vaporInteropPlugin, version, vtcKey, warn, warnExtraneousAttributes, warnPropMismatch, watch, watchEffect, watchPostEffect, watchSyncEffect, withAsyncContext, withComponentId, withCtx, withDefaults, withDirectives, withImageEventDetail, withKeepAliveEnabled, withKeys, withMemo, withModifiers, withOnce, withRenderContext, withScopeId, withSuspenseEnabled, withTransitionEnabled, withVaporDirectives, withVaporKeys, withVaporModifiers, xlinkNS };
+export { BaseTransition, BaseTransitionPropsValidators, CSS_VAR_TEXT, Comment$1 as Comment, DeprecationTypes, DynamicFragment, EffectScope, ErrorCodes, ErrorTypeStrings, ForBlock, ForFragment, Fragment, KeepAlive, MismatchTypes, MoveType, NULL_DYNAMIC_COMPONENT, PublicInstanceProxyHandlers, ReactiveEffect, RecycleContext, SchedulerJobFlags, Static, Suspense, Teleport, Text$1 as Text, TrackOpTypes, Transition, TransitionGroup, TransitionPropsValidators, TriggerOpTypes, VaporElement, VaporFragment, VaporKeepAlive, VaporSlot, VaporTeleport, VaporTransition, VaporTransitionGroup, VueElement, VueElementBase, activate, advanceHydrationNode, applyCheckboxModel, applyDynamicModel, applyRadioModel, applySelectModel, applyTextModel, applyTransitionHooks, applyVShow, assertNumber, baseApplyTranslation, baseEmit, baseNormalizePropsOptions, baseResolveTransitionHooks, callPendingCbs, callWithAsyncErrorHandling, callWithErrorHandling, callWithErrorHandlingOnce, camelize, capitalize, checkTransitionMode, child, claimAnchor, claimFragmentStart, cloneVNode, collectDeferredEnters, collectHydrationElements, compatUtils, compile, computed, createApp, createAppAPI, createAssetComponent, createAsyncComponentContext, createBlock, createCanSetSetupRefChecker, createComment, createCommentVNode, createComponent, createComponentWithFallback, createDynamicComponent, createElementBlock, createBaseVNode as createElementVNode, createFor, createForSlots, createFragmentClaim, createHydrationRenderer, createIf, createIfChain, createInternalObject, createInvoker, createItemRef, createKeyedFragment, createPlainElement, createPropsRestProxy, createRecycleContext, createRecycleFor, createRenderer, createSSRApp, createSelector, createSlot, createSlots, createStaticVNode, createTemplateRefSetter, createTextNode, createTextVNode, createVNode, createVaporApp, createVaporSSRApp, currentHydrationNode, currentInstance, currentRenderContext, customRef, deactivate, defaultPropGetter, defineAsyncComponent, defineComponent, defineCustomElement, defineEmits, defineExpose, defineModel, defineOptions, defineProps, defineSSRCustomElement, defineSlots, defineVaporAsyncComponent, defineVaporComponent, defineVaporCustomElement, defineVaporSSRCustomElement, delegate, delegateEvents, devtools, devtoolsComponentAdded, devtoolsComponentRemoved, effect, effectScope, endMeasure, ensureHydrationRenderer, ensureRenderer, ensureValidVNode, enterCbKey, enterHydrationCursor, expose, extend, filterSingleRoot, findBlockBoundary, finishBlockCreation, flushOnAppMount, forceReflow, getAttributeMismatch, getBlockFirstNode, getComponentName, getComponentPublicInstance, getContainerType, getCurrentApp, getCurrentInstance, getCurrentScope, getCurrentWatcher, getDefaultValue, getFunctionalFallthrough, getInheritedScopeIds, getNextUid, getPublicPropertiesMap, getRestElement, getOrigins as getTransitionGroupOrigins, getPosition as getTransitionGroupPosition, getOriginShift as getTransitionGroupShift, getTransitionRawChildren, guardReactiveProps, h, handleError, handleMovedChildren, hasCSSTransform, hasInjectionContext, hasServerPrefetch, hydrate, hydrateBlock, hydrateOnIdle, hydrateOnInteraction, hydrateOnMediaQuery, hydrateOnVisible, initCustomFormatter, initDirectivesForSSR, initFeatureFlags, initUniDataset, initUniElement, initUniElementType, initUniPageHooks, inject, injectHook, insert, insertFragment, insertMissingRange, insertNode, insertionAnchor, insertionIndex, insertionParent, installVaporComponentTransform, invalidateMount, invokeDirectiveHook, invokeKeepAliveHooks, invokeSlotFallback, invokeVNodeHook, isAsyncWrapper, isComment, isEmitListener, isFragment, isFunctionalFallthroughKey, isHydratingEnabled, isInSSRComponentSetup, isKeepAlive, isKeepAliveEnabled, isMapEqual, isMemoSame, isMismatchAllowed, isProxy, isReactive, isReadonly, isRef, isRuntimeOnly, isSetEqual, isShallow, isSuspenseEnabled, isTeleportDeferred, isTeleportDisabled, isTemplateNode, isTemplateRefKey, isTransitionEnabled, isUnchangedResourceProp, isVNode, isValidHtmlOrSvgAttribute, isValidSlot, isVaporComponent, isHydrating as isVaporHydrating, isVaporInteropEnabled, knownTemplateRefs, leaveCbKey, locateClaimedEnd, logError, logMismatchError, markAsyncBoundary, markRaw, matches, mergeDefaults, mergeModels, mergeProps, move, nestedContentContext, next, nextLogicalSibling, nextTick, nextUid, nodeOps, normalizeClass, normalizeContainer, normalizeProps, normalizeRef, normalizeStyle, normalizeUniText, normalizeVNode, nthChild, on, onActivated, onBeforeActivate, onBeforeDeactivate, onBeforeMount, onBeforeRecycle, onBeforeReuse, onBeforeUnmount, onBeforeUpdate, onBinding, onDeactivated, onErrorCaptured, onMounted, onRecycle, onRecycled, onRenderTracked, onRenderTriggered, onReuse, onReused, onScopeDispose, onServerPrefetch, onUnmounted, onUpdated, onWatcherCleanup, openBlock, parseEventName, patchClass, patchDynamicProps, patchProp, patchStyle, pendingGroups as pendingTransitionGroups, performAsyncHydrate, performTransitionEnter, performTransitionLeave, popScopeId, popWarningContext, preCreateRecycleFor, prepareTransitionLeave, prepareTransitionSwitch, provide, proxyRefs, pushScopeId, pushWarningContext, querySelectorAllInComponent, querySelectorInComponent, queueJob, queuePostFlushCb, queuePostRenderEffect, rawVaporSlotKey, reactive, readonly, ref, registerHMR, registerRuntimeCompiler, remove, removeNode, render, renderEffect, renderList, renderSlot, resetInsertionState, resetKeepAliveHookState, resetShapeFlag, resolveComponent, resolveCssVars, resolveDirective, resolveDynamicComponent, resolveExternalClass, resolveFilter, resolveFragmentAnchor, resolveOriginalDisplay, resolveOwnerComponent, resolvePropValue, resolveTarget as resolveTeleportTarget, resolveTransitionChild, resolveTransitionHooks, resolveTransitionProps, restoreCurrentInstance, setAttr, setBlockKey, setBlockTracking, setClass, setClassName, setCurrentHydrationNode, setCurrentInstance, setCurrentRenderingInstance, setDOMProp, setDevtoolsHook, setDynamicEvents, setDynamicProps, setElementText, setFallthroughResolver, setHover, setHtml, setImageDynamicEvents, setImageDynamicProps, setImageMode, setImageSrc, setInsertionState, setIsHydratingEnabled, setLastLocatedLogicalChild, setListener, setNativeEventNormalizer, setProp, setRealPathResolver, setRef, setSlotText, setStaticTemplateRef, setStyle, setTagNs, setTemplateRefBinding, setText, setTextDynamicProps, setTextMaxLines, setTransitionHooks, setUniPageHooksInitializer, setValue, setVaporInteropEnabled, setVarsOnNode, setViewDynamicProps, shallowReactive, shallowReadonly, shallowRef, shouldSetAsProp, shouldSetAsPropForVueCE, shouldSkipFallthroughKey, shouldUpdateComponent, simpleSetCurrentInstance, slotTextTemplate, ssrContextKey, ssrUtils, startMeasure, stop, svgNS, syncSelectValue, template, toClassSet, toDisplayString, toHandlerKey, toHandlers, toRaw, toRef, toRefs, toStyleMap, toValue, transformVNodeArgs, triggerRef, trimHydrationBoundary, txt, unref, unregisterHMR, unsafeToTrustedHTML, updateHOCHostEl, useAsyncComponentState, useAttrs, useCssModule, useCssVars, useHost, useId, useInstanceInfo, useModel, useRecycleState, useSSRContext, useShadowRoot, useSlots, useTemplateRef, useTransitionState, useVaporCssVars, vModelCheckbox, vModelCheckboxInit, vModelCheckboxUpdate, vModelDynamic, getValue as vModelGetValue, vModelRadio, vModelSelect, vModelSelectInit, vModelSetSelected, vModelText, vModelTextInit, vModelTextUpdate, vShow, vShowHidden, vShowOriginalDisplay, validateComponentName, validateProps, vaporInteropPlugin, version, vtcKey, warn, warnExtraneousAttributes, warnPropMismatch, watch, watchEffect, watchPostEffect, watchSyncEffect, withAsyncContext, withComponentId, withCtx, withDefaults, withDirectives, withImageEventDetail, withKeepAliveEnabled, withKeys, withMemo, withModifiers, withOnce, withRenderContext, withScopeId, withSuspenseEnabled, withTransitionEnabled, withVaporDirectives, withVaporKeys, withVaporModifiers, xlinkNS };
