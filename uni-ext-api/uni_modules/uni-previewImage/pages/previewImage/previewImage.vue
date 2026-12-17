@@ -461,6 +461,10 @@
 		// #endif
 	})
 	// #endif
+	// 全屏预览直接使用新窗口尺寸，避免旋转期间测到 swiper 的中间布局。
+	onResize((options : OnResizeOptions) => {
+		uni.$emit("__UNIPREVIEWIMAGERESIZE", options.size)
+	})
 </script>
 <style>
 	/* #ifdef VUE3-VAPOR */
