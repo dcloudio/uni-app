@@ -36,7 +36,10 @@ export interface LoadUasmTransformerOptions extends LoadUasmTransformOptions {
   typescript: TypeScriptCompiler
   methodNames?: readonly string[]
   resolveLoader?: (modulePath: string) => ResolvedUasmLoader | undefined
-  resolveType?: (modulePath: string) => UasmTypeDescriptor | undefined
+  resolveType?: (
+    modulePath: string,
+    fileName?: string
+  ) => UasmTypeDescriptor | undefined
   onSourceEdit?: (edit: UasmSourceEdit) => void
   resolveError?: (modulePath: string) => string
   reportDiagnostic(
@@ -316,8 +319,10 @@ export function createLoadUasmTransformer(
             loader.imports?.forEach((module) => imports.add(module))
           }
 
-          const type = options.resolveType?.(firstArg.text)
-          if (type && !node.typeArguments?.length) {
+          const type = node.typeArguments?.length
+            ? undefined
+            : options.resolveType?.(firstArg.text, sourceFile.fileName)
+          if (type) {
             typeImports.set(type.source, type.name)
           }
 
@@ -329,7 +334,7 @@ export function createLoadUasmTransformer(
           return factory.updateCallExpression(
             node,
             node.expression,
-            type && !node.typeArguments?.length
+            type
               ? [factory.createTypeReferenceNode(type.name)]
               : node.typeArguments,
             [
@@ -464,17 +469,50 @@ function resolveUasmIOSLoader(modulePath: string) {
 }
 
 function resolveUasmHarmonyType(
-  modulePath: string
+  modulePath: string,
+  fileName?: string
 ): UasmTypeDescriptor | undefined {
   const moduleName = parseUasmModuleName(modulePath)
   if (!moduleName) {
     return
   }
-  const typeName = capitalize(camelize(moduleName))
-  return {
-    name: typeName,
+  const type = {
+    name: capitalize(camelize(moduleName)),
     source: `@/uni_modules/${moduleName}`,
   }
+  const inputDir = process.env.UNI_INPUT_DIR
+  if (!fileName || !inputDir) {
+    return type
+  }
+  const paths = fileName.includes('\\') ? path.win32 : path.posix
+  const fileParts = paths.dirname(paths.normalize(fileName)).split(paths.sep)
+  const uniModulesIndex = fileParts.lastIndexOf('uni_modules')
+  if (
+    uniModulesIndex !== -1 &&
+    fileParts[uniModulesIndex + 1] === moduleName &&
+    fileParts[uniModulesIndex + 2] === 'utssdk'
+  ) {
+    // 源文件可能位于 .tsc 目录，接口文件需从原项目查找。
+    const typeFile = `app-harmony/${type.name}.ets`
+    const file = path.join(
+      inputDir,
+      'uni_modules',
+      moduleName,
+      'utssdk',
+      typeFile
+    )
+    if (!fs.existsSync(file)) {
+      return type
+    }
+    const relativePath = path.posix.relative(
+      '/' + fileParts.slice(uniModulesIndex + 3).join('/'),
+      '/' + typeFile
+    )
+    type.source = relativePath.startsWith('../')
+      ? relativePath
+      : `./${relativePath}`
+  }
+  return type
 }
 
 function createUasmLoader(
