@@ -198,6 +198,71 @@ app平台 text 组件虽然支持嵌套，但注意限制：
   + **错误写法**：`<text>a<text>b</text>c</text>`，a 和 c 被子text组件隔开，属于两段独立的文本，超出了最多一段的限制
   + **正确写法**：`<text>a<text>b</text><text>c</text></text>`，保留第一段文本 a，把后面的 c 用子text组件包裹
 
+::: warning 注意
+App VDOM 模式不支持 `text` 组件中渲染多段文本，如果 `text` 组件中的文本是动态的，可以将计算后的结果通过数据给到 `text` 组件, 而不是在模板中通过 `template` 拼接多段文本, 以免出现渲染异常。
+
+错误写法：
+```vue
+<template>
+  <view>
+    <text>
+      <template v-for="item in list">
+        <template v-if="item['show']">{{item['text']}}</template>
+      </template>
+    </text>
+  </view>
+</template>
+
+<script setup>
+  const list = ref([
+    {
+      show: true,
+      text: 'a'
+    },{
+      show: false,
+      text: 'b'
+    },{
+      show: true,
+      text: 'c'
+    }
+  ])
+
+</script>
+```
+
+正确写法：
+```vue
+<template>
+  <view>
+    <text>{{textValue}}</text>
+  </view>
+</template>
+
+<script setup lang="ts">
+  const list = ref([
+    {
+      show: true,
+      text: 'a'
+    }, {
+      show: false,
+      text: 'b'
+    }, {
+      show: true,
+      text: 'c'
+    }
+  ])
+  const textValue = computed((): string => {
+    let res = ''
+    list.value.forEach(item => {
+      if (item['show'] === true) {
+        res += item['text']
+      }
+    })
+    return res
+  })
+</script>
+```
+:::
 
 ### 示例
 示例为[hello uni-app x alpha分支](https://gitcode.com/dcloud/hello-uni-app-x/blob/prod_alpha/pages/component/text/text.uvue)，与最新HBuilderX Alpha版同步。与最新正式版同步的master分支示例[另见](https://gitcode.com/dcloud/hello-uni-app-x/blob/master//pages/component/text/text.uvue) 
@@ -1273,72 +1338,6 @@ defineExpose({
 </style>
 
 ```
-
-::: warning 注意
-App 端不支持 `text` 组件中渲染多段文本，如果 `text` 组件中的文本是动态的，可以将计算后的结果通过数据给到 `text` 组件, 而不是在模板中通过 `template` 拼接多段文本, 以免出现渲染异常。
-
-错误写法：
-```vue
-<template>
-  <view>
-    <text>
-      <template v-for="item in list">
-        <template v-if="item['show']">{{item['text']}}</template>
-      </template>
-    </text>
-  </view>
-</template>
-
-<script setup>
-  const list = ref([
-    {
-      show: true,
-      text: 'a'
-    },{
-      show: false,
-      text: 'b'
-    },{
-      show: true,
-      text: 'c'
-    }
-  ])
-
-</script>
-```
-
-正确写法：
-```vue
-<template>
-  <view>
-    <text>{{textValue}}</text>
-  </view>
-</template>
-
-<script setup lang="ts">
-  const list = ref([
-    {
-      show: true,
-      text: 'a'
-    }, {
-      show: false,
-      text: 'b'
-    }, {
-      show: true,
-      text: 'c'
-    }
-  ])
-  const textValue = computed((): string => {
-    let res = ''
-    list.value.forEach(item => {
-      if (item['show'] === true) {
-        res += item['text']
-      }
-    })
-    return res
-  })
-</script>
-```
-:::
 
 ### 参见
 - [参见uni-app相关文档](https://uniapp.dcloud.io/component/text.html)
