@@ -5,6 +5,7 @@ import {
   COMPONENT_SELECTOR_PREFIX,
   createRpx2Unit,
   defaultRpx2Unit,
+  defaultWebVaporRpx2Unit,
   isBuiltInComponent,
   isDom2WebVueComponentTag,
 } from '@dcloudio/uni-shared'
@@ -15,13 +16,11 @@ import { parseVueRequest } from '../../vite/utils/url'
 import { createUniCSSVariables } from '../uniCSSVariables'
 
 export interface UniAppCssProcessorOptions {
-  unit?: string // 目标单位，默认rem
-  unitRatio?: number // 单位转换比例，默认10/320
+  unit?: string // 目标单位，Web Vapor 默认 vw，其他默认 rem
+  unitRatio?: number // 单位转换比例
   unitPrecision?: number // 单位精度，默认5
   transformRoot?: boolean
 }
-
-const defaultUniAppCssProcessorOptions = extend({}, defaultRpx2Unit)
 
 function transform(
   selector: selectorParser.Node,
@@ -257,7 +256,7 @@ const uniapp = (opts?: UniAppCssProcessorOptions) => {
   const platform = process.env.UNI_PLATFORM
   const { unit, unitRatio, unitPrecision } = extend(
     {},
-    defaultUniAppCssProcessorOptions,
+    isUniAppXWebVapor() ? defaultWebVaporRpx2Unit : defaultRpx2Unit,
     opts
   )
   const rpx2unit = createRpx2Unit(unit, unitRatio, unitPrecision)

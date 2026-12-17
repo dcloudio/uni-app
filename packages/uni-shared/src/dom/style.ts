@@ -1,7 +1,6 @@
-const unitRE = /*#__PURE__*/ new RegExp(
-  `"[^"]+"|'[^']+'|url\\([^)]+\\)|(\\d*\\.?\\d+)[r|u]px`,
-  'g'
-)
+// 兼容完整的 cssText，跳过字符串、URL、自定义属性名及 var() 引用（含非 ASCII 和 CSS 转义）。
+const unitRE =
+  /"[^"]+"|'[^']+'|url\([^)]+\)|--(?:[\w-]|[^\x00-\x7f]|\\(?:[\da-fA-F]{1,6}(?:\r\n|[ \t\r\n\f])?|[^\r\n\f]))+|(\d*\.?\d+)[ru]px/g
 
 function toFixed(number: number, precision: number) {
   const multiplier = Math.pow(10, precision + 1)
@@ -12,6 +11,12 @@ function toFixed(number: number, precision: number) {
 export const defaultRpx2Unit = {
   unit: 'rem',
   unitRatio: 10 / 320,
+  unitPrecision: 5,
+}
+
+export const defaultWebVaporRpx2Unit = {
+  unit: 'vw',
+  unitRatio: 100 / 750,
   unitPrecision: 5,
 }
 

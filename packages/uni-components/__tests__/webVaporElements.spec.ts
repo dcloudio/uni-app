@@ -961,19 +961,21 @@ describe('Web Vapor 原生宿主 Element', () => {
             '../utils': elementImports['@dcloudio/uni-shared'],
           }
         )
+        const useRem = jest.fn()
         const { initView } = await loadForMode(
           'uni-core/src/view/init/index.ts',
           vapor,
           {
             '@dcloudio/uni-shared': datasetApi,
             './longPress': { initLongPress: jest.fn() },
-            './rem': { useRem: jest.fn() },
+            './rem': { useRem },
             '../../helpers': {
               isBuiltInElement: (el: any) => !!el.__isUniElement,
             },
           }
         )
         initView()
+        expect(useRem).toHaveBeenCalledTimes(vapor ? 0 : 1)
         const initializedSet = prototype.setAttribute
         const initializedRemove = prototype.removeAttribute
         initView()

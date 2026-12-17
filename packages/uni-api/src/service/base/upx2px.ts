@@ -57,9 +57,12 @@ export const upx2px = defineSyncApi<API_TYPE_UPX2PX>(
     if (__NODE_JS__) {
       return number
     }
+    const webVapor = __PLATFORM__ === 'h5' && __VAPOR__
+    const useMaxWidth =
+      __PLATFORM__ === 'app' || (__PLATFORM__ === 'h5' && !webVapor)
     if (deviceWidth === 0) {
       checkDeviceWidth()
-      if (__PLATFORM__ === 'app' || __PLATFORM__ === 'h5') {
+      if (useMaxWidth) {
         checkMaxWidth()
       }
     }
@@ -68,8 +71,9 @@ export const upx2px = defineSyncApi<API_TYPE_UPX2PX>(
     if (number === 0) {
       return 0
     }
-    let width = newDeviceWidth || deviceWidth
-    if (__PLATFORM__ === 'app' || __PLATFORM__ === 'h5') {
+    // Web Vapor 跟随当前视口宽度，与 CSS 的 100vw 保持一致。
+    let width = newDeviceWidth || (webVapor ? window.innerWidth : deviceWidth)
+    if (useMaxWidth) {
       width = number === includeWidth || width <= maxWidth ? width : baseWidth
     }
     let result = (number / BASE_DEVICE_WIDTH) * width
