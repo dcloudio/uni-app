@@ -82,6 +82,10 @@ https://developers.weixin.qq.com/doc/search?q=getCurrentPage&sector=miniprogram
 
 VDOM 已标注支持，且 Vapor 版本为平台的默认起始版本时，表格用 VDOM 版本合并展示。默认起始版本为 Android `5.21`、iOS `5.11`、HarmonyOS `5.0` 或 `5.01`。例如，Android 的 VDOM 为 `4.25`、Vapor 为 `5.21` 时，合并后的单元格显示 `4.25`。VDOM 为 `x` 或未标注时，已填写的 Vapor 版本单独显示。
 
+### HarmonyOS Vapor 的运行时差异
+
+HarmonyOS 的 Vapor 模式可以分别标注 ArkTS 和 JSVM 的兼容性。两个运行时版本相同时，只显示一个版本，并沿用上述合并规则；版本不同时，在同一个 HarmonyOS 单元格内分行显示。例如 `ArkTS: 5.36`、`JSVM: x`，表示 ArkTS 从 `5.36` 开始支持，而 JSVM 不支持。未标注的运行时版本留空。两个运行时分别参与总体支持状态判断。
+
 ### UTS 插件
 
 页面环境与 UTS 插件 `utssdk` 原生运行环境可能不同，需要分别说明时会增加插件行：
