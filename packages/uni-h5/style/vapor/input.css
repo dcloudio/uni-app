@@ -93,7 +93,7 @@
   color: var(--uni-text);
 }
 
-:where([uni-input][uni-disabled]) {
+:is(div, input):where([uni-input][uni-disabled]) {
   color: var(--uni-disabled-text);
 }
 

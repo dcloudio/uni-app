@@ -110,7 +110,7 @@
   color: var(--uni-text);
 }
 
-:where([uni-textarea][uni-disabled]) {
+:is(div, textarea):where([uni-textarea][uni-disabled]) {
   color: var(--uni-disabled-text);
 }
 

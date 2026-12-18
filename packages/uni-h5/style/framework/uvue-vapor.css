@@ -381,6 +381,11 @@ img:where([uni-image]) {
   text-align: left;
 }
 
+/* 默认文字颜色使用零权重，复用 view 或 text 的组件可用标签权重覆盖。 */
+:where(div[uni-view], span[uni-text]) {
+  color: var(--uni-text);
+}
+
 div:where([uni-view]) {
   display: flex;
   flex-direction: column;
@@ -397,7 +402,6 @@ div:where([uni-input]) {
 
 span:where([uni-text]) {
   display: block;
-  color: var(--uni-text);
   letter-spacing: 0;
   white-space: pre-line;
 }
