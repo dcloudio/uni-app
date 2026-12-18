@@ -361,6 +361,7 @@
           }
         },
         // #ifdef WEB
+        canShowPointer: () => !props.disabled && !isChecked.value,
         setLabelHovered,
         // #endif
         getDisabled: () => props.disabled
@@ -434,6 +435,10 @@
   }
 
   /* #ifdef WEB */
+  :is(.uni-radio, .uni-radio-view)[aria-disabled="false"][aria-checked="false"] {
+    cursor: pointer;
+  }
+
   @media (hover: hover) {
     .uni-radio-view:not(.uni-radio-disabled):not(.uni-radio-active):hover,
     .uni-radio:hover > .uni-radio-view:not(.uni-radio-disabled):not(.uni-radio-active),

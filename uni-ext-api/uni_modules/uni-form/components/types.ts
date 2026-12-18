@@ -2,6 +2,7 @@ export type ActivatableChild = {
   id?: string,
   activate: (event: UniPointerEvent) => void,
   // #ifdef WEB
+  canShowPointer?: () => boolean,
   setLabelHovered?: (source: object, hovered: boolean) => void,
   // #endif
   getDisabled?: () => boolean
