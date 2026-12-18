@@ -75,12 +75,25 @@ describe('Web Vapor 独立组件样式', () => {
     expect(code).toContain('img:where([uni-image])')
   })
 
-  test('Text 默认颜色使用 --uni-text', () => {
+  test('View 和 Text 使用零权重的 --uni-text 默认颜色', () => {
     const code = read('framework/uvue-vapor.css')
-    expect(getThemeColors(code, 'span:where([uni-text])')).toEqual({
+    expect(
+      getThemeColors(code, ':where(div[uni-view], span[uni-text])')
+    ).toEqual({
       light: themeVariables.default['--uni-text'],
       dark: themeVariables.dark['--uni-text'],
     })
+  })
+
+  test('Icon 颜色使用标签权重，优先于 View 默认颜色', () => {
+    const selectors: string[] = []
+    postcss.parse(read('vapor/icon.css')).walkDecls('color', (decl) => {
+      if (decl.parent?.type === 'rule') selectors.push(decl.parent.selector)
+    })
+    expect(selectors).toContain('div:where([uni-icon])')
+    for (const selector of selectors) {
+      expect(selector).toMatch(/^div:where\(.*\)$/)
+    }
   })
 
   test('页面通过 flex 占满导航栏和 tabBar 剩余空间，dialogPage 覆盖窗口', () => {
@@ -402,7 +415,7 @@ describe('Web Vapor 独立组件样式', () => {
     '%s 禁用态的默认颜色由根节点提供',
     (name) => {
       const code = read(`vapor/${name}.css`)
-      const disabledRoot = `:where([uni-${name}][uni-disabled])`
+      const disabledRoot = `:is(div, ${name}):where([uni-${name}][uni-disabled])`
       expect(getThemeColors(code, disabledRoot)).toEqual({
         light: 'rgba(60, 60, 67, 0.3)',
         dark: 'rgba(255, 255, 255, 0.4)',
