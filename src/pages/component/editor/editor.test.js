@@ -6,7 +6,9 @@ const isWeb = platformInfo.startsWith('web') || platformInfo.startsWith('h5')
 const isMP = platformInfo.startsWith('mp')
 const isiOS = platformInfo.startsWith('ios')
 const isAndroid = platformInfo.startsWith('android')
+const isHarmony = platformInfo.startsWith('harmony')
 const isMpAlipay = platformInfo === 'mp-alipay'
+const isAppWebView = process.env.UNI_AUTOMATOR_APP_WEBVIEW == 'true'
 
 describe('editor.uvue', () => {
   const infos = process.env.uniTestPlatformInfo.split(' ');
@@ -152,6 +154,51 @@ describe('editor.uvue', () => {
     await loadPage()
     const windowInfo = await program.callUniMethod('getWindowInfo');
     deviceShotOptions.area.y =  windowInfo.safeAreaInsets.top + 44
+    if (isAppWebView) {
+      // 与 action-sheet.test.js 使用相同的 app-webview 设备安全区修正。
+      let topSafeArea = windowInfo.safeAreaInsets.top
+      if (isiOS) {
+        topSafeArea = 59
+        if (platformInfo.includes('26')) {
+          topSafeArea = 62
+        }
+      } else if (isAndroid) {
+        topSafeArea = 24
+        windowInfo.safeArea.bottom = 867
+        if (platformInfo.startsWith('android 5')) {
+          topSafeArea = 25
+        }
+        if (platformInfo.startsWith('android 6')) {
+          windowInfo.safeArea.bottom = 592
+        }
+        if (platformInfo.startsWith('android 8')) {
+          windowInfo.safeArea.bottom = 534
+        } else if (platformInfo.startsWith('android 11')) {
+          topSafeArea = 52
+        } else if (platformInfo.startsWith('android 12')) {
+          topSafeArea = 24
+          windowInfo.safeArea.bottom = 716
+        } else if (platformInfo.startsWith('android 13') || platformInfo.startsWith('android 14') || platformInfo.startsWith('android 15')) {
+          topSafeArea = 49
+          windowInfo.safeArea.bottom = 891
+        }
+      } else if (isHarmony) {
+        topSafeArea = 39
+        if (platformInfo.includes('nova_12')) {
+          topSafeArea = 35
+        }
+      }
+      const top = topSafeArea + 44
+      const bottom = windowInfo.safeArea.bottom
+      const left = windowInfo.safeArea.left
+      const right = windowInfo.safeArea.right
+      deviceShotOptions.area = {
+        x: left,
+        y: top,
+        width: right - left,
+        height: bottom - top
+      }
+    }
   })
 
   beforeEach(async () => {

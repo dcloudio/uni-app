@@ -4810,14 +4810,55 @@ export type GetWindowInfoResult = {
    */
   screenCornerMetrics: UTSJSONObject | null,
   /**
-   * 当前设备的折叠状态。folded 为折叠，unfolded 为展开，partiallyFolded 为半折叠，
-   * unknown 表示状态未知或平台无法获取。
+   * 当前设备的折叠状态。folded 为折叠，unfolded 为展开，partiallyFolded 为半折叠。
+   * 在 iOS 上，仅运行 iOS 27.1 及以上版本的折叠设备可提供实际折叠状态。
+   * 普通 iPhone、较低版本的 iOS 或其他无法获取状态的情况均返回 unknown。
+   *
+   * @uniPlatform
+   * {
+   *   "app": {
+   *     "android": {
+   *       "uniVer": "x",
+   *       "unixVer": "x"
+   *     },
+   *     "ios": {
+   *       "uniVer": "x",
+   *       "unixVer": "x",
+   *       "unixVaporVer": "5.41"
+   *     },
+   *     "harmony": {
+   *       "uniVer": "x",
+   *       "unixVer": "x",
+   *       "unixVaporVer": "x"
+   *     }
+   *   }
+   * }
    */
   foldState: string,
   /**
    * 默认导航栏在顶部安全区之外增加的高度，单位为逻辑 px。
    * 默认导航栏总高度为 safeAreaInsets.top + navigationBarHeight。
    * iPhone Duo 的系统栏移到侧边时，按 Duo 自适应顶部占位计算。
+   *
+   * @uniPlatform
+   * {
+   *   "app": {
+   *     "android": {
+   *       "uniVer": "x",
+   *       "unixVer": "x"
+   *     },
+   *     "ios": {
+   *       "uniVer": "x",
+   *       "unixVer": "x",
+   *       "unixVaporVer": "5.41"
+   *     },
+   *     "harmony": {
+   *       "uniVer": "x",
+   *       "unixVer": "x",
+   *       "unixVaporVer": "x"
+   *     }
+   *   }
+   * }
    */
   navigationBarHeight: number
   // #endif

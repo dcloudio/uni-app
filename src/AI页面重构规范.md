@@ -16,7 +16,7 @@
 | `uni-combobox` | `uni_modules/uni-combobox` |
 
 - `form-item` 是统一的业务表单组件，通过 `type="input|switch|slider|combobox"` 切换控件，不再创建多个 `uni-data-*` 组件。
-- `component-template` 只根据 syntaxdoc 语法生成属性控制项，不包含任何原生组件、动画、事件日志或组件名分支。真实组件由页面通过 preview 插槽提供，属性值及控制配置均由页面持有。
+- `component-template` 根据 syntaxdoc 语法直接渲染 `input`、`switch`、`slider` 和 `uni-combobox`，无需 `form-item` 或 `uni-forms-item`。页面通过 `preview` 插槽提供被测组件，并持有属性值、控制配置和事件日志。
 - `enum-data-checkbox` 保留为项目组件，不迁移到 `uni_modules`。普通枚举配置继续使用它。
 - 不新增与 `uni_modules/uni-data-checkbox-x` 中底层 `uni-data-checkbox` 同名的表单封装。
 - `uni-card` 统一外置分组标题和内容卡片。通过 `title` 设置标题，默认插槽放页面内容，`title` 插槽可替换标题；组件不管理页面的数据和事件。已有页面自己的 `.uni-card` 可保留，按需迁移。
@@ -46,7 +46,7 @@
 
 ## 控件选择
 
-- 普通参数配置使用 `form-item`。它内部组合 `uni-forms-item` 和实际控件，页面通过 `type`、`label` 与 `v-model` 使用，不再重复组合相同结构。
+- 手写的普通参数配置使用 `form-item`。它内部组合 `uni-forms-item` 和实际控件，页面通过 `type`、`label` 与 `v-model` 使用，不再重复组合相同结构。
 
   | 场景 | 组件 | v-model 类型 | 默认布局 |
   | --- | --- | --- | --- |
@@ -204,6 +204,8 @@ preview 插槽中的真实组件完全由页面定义和显式绑定，多个属
 - `progress-activeColor-example`：该属性的控制区域。
 - `progress-activeColor`：该属性的控制项。
 - `progress-preview`：页面 preview 插槽中，所有属性共同驱动的真实 progress。
+
+小程序自动化在 `component-template` 内按 ID 查询原生控件或 `uni-combobox` 外层的 `view`。模板样式直接使用 `uni-spec.css` 对应的内置 `--uni-*` 变量，无需导入样式表或重复定义变量。
 
 事件能力通过兼容性过滤后，页面才生成相应按钮和日志。例如 activeend 可用时使用 progress-event-activeend-run、progress-event-activeend-log；component-template 不认识具体事件，也不转发原生事件。
 

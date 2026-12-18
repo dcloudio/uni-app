@@ -36,7 +36,7 @@
 			<uni-combobox placeholder="仅选择，不可输入" 	field-class="uni-bare" placeholder-class="text-right" value-class="text-right" :options="refOptions"></uni-combobox>
 		</uni-forms-item>
 		<uni-forms-item class="forms-item" >
-			<view class="uni-row row" style="height: 32px;">
+			<view class="uni-row row">
 				<uni-icons type="sound-slash" style="font-size: 20px;" ></uni-icons>
 				<slider style="flex: 1;" :value="5" :min="0" :max="10"></slider>
 				<uni-icons type="sound" style="font-size: 20px;"></uni-icons>

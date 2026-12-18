@@ -101,8 +101,22 @@ export class InstallWgtFailImpl extends UniError implements InstallWgtFail {
     this.errMsg = message.length > 0
       ? message
       : InstallWgtErrors.get(this.errCode) ?? ''
+    // #ifdef APP-HARMONY
+    if (cause.length > 0 && this.errCode == 103612) {
+      this.errMsg += '; ' + cause
+    }
+    // Error.message and inherited errMsg may be omitted by JSVM object
+    // serialization. Keep a plain diagnostic alongside the typed cause.
+    this.data = { message: this.errMsg, causeMessage: cause }
+    // #endif
     if ((this.errCode == 103602 || this.errCode == 103612 || this.errCode == 103623 || this.errCode == 103624) && cause.length > 0) {
+      // #ifdef APP-HARMONY
+      // Explicitly use the SDK cause type across ArkTS declaration boundaries.
+      this.cause = new SourceError(cause) as Error
+      // #endif
+      // #ifndef APP-HARMONY
       this.cause = new SourceError(cause)
+      // #endif
     }
   }
 }
@@ -229,7 +243,10 @@ export interface Uni {
    *    "harmony": {
    *      "uniVer": "x",
    *      "unixVer": "x",
-   *      "unixvVer": "x"
+   *      "unixVaporVer": {
+                  "ArkTS": "x",
+                  "JSVM":"5.41"
+            }
    *    }
    * 	},
    *   "web": {

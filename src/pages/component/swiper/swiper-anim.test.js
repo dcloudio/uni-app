@@ -3,6 +3,7 @@ const PAGE_PATH = '/pages/component/swiper/swiper-anim'
 describe('swiper-touch-test', () => {
   const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase()
   const isAndroid = platformInfo.startsWith('android')
+  const isAppWebView = process.env.UNI_AUTOMATOR_APP_WEBVIEW == 'true'
   // 仅测试Android平台
   if (!isAndroid) {
     it('other platform', () => {
@@ -25,14 +26,47 @@ describe('swiper-touch-test', () => {
     const windowHeight = res.windowHeight * res.pixelRatio;
     const windowWidth = res.windowWidth * res.pixelRatio;
 
+    let area = {
+      x: 0,
+      y: 60,
+      height: windowHeight - 60,
+      width: windowWidth
+    }
+    if (isAppWebView) {
+      // 与 action-sheet.test.js 使用相同的 app-webview 设备安全区修正。
+      let topSafeArea = 24
+      res.safeArea.bottom = 867
+      if (platformInfo.startsWith('android 5')) {
+        topSafeArea = 25
+      }
+      if (platformInfo.startsWith('android 6')) {
+        res.safeArea.bottom = 592
+      }
+      if (platformInfo.startsWith('android 8')) {
+        res.safeArea.bottom = 534
+      } else if (platformInfo.startsWith('android 11')) {
+        topSafeArea = 52
+      } else if (platformInfo.startsWith('android 12')) {
+        topSafeArea = 24
+        res.safeArea.bottom = 716
+      } else if (platformInfo.startsWith('android 13') || platformInfo.startsWith('android 14') || platformInfo.startsWith('android 15')) {
+        topSafeArea = 49
+        res.safeArea.bottom = 891
+      }
+      const top = topSafeArea + 44
+      const bottom = res.safeArea.bottom
+      const left = res.safeArea.left
+      const right = res.safeArea.right
+      area = {
+        x: left,
+        y: top,
+        width: right - left,
+        height: bottom - top
+      }
+    }
     const image = await program.screenshot({
       deviceShot: true,
-      area: {
-        x: 0,
-        y: 60,
-        height: windowHeight - 60,
-        width:windowWidth
-      },
+      area,
     });
     expect(image).toSaveImageSnapshot();
 

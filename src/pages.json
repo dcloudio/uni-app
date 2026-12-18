@@ -690,7 +690,8 @@
 			"path": "pages/component/nested-scroll-body/nested-scroll-body",
 			"group": "0,1,11,1",
 			"style": {
-				"navigationBarTitleText": "nested-scroll-body"
+				"navigationBarTitleText": "nested-scroll-body",
+				"disableScroll": true
 			}
 		},
 		// #endif
@@ -1796,10 +1797,20 @@
 					}
 				},
 				// #endif
+				// #ifdef APP-ANDROID || APP-IOS
+				{
+					"path": "splash-ad/splash-ad",
+					"group": "1,13,0",
+					"style": {
+						"navigationBarTitleText": "splashAd | 开屏广告",
+						"enablePullDownRefresh": false
+					}
+				},
+				// #endif
 				// #ifdef APP-ANDROID || APP-IOS || MP-WEIXIN
 				{
 					"path": "create-rewarded-video-ad/create-rewarded-video-ad",
-					"group": "1,13,0",
+					"group": "1,13,1",
 					"style": {
 						"navigationBarTitleText": "uni.createRewardedVideoAd | 激励视频广告",
 						"enablePullDownRefresh": false
@@ -2126,7 +2137,7 @@
 				// #ifdef APP-ANDROID || APP-IOS || MP-WEIXIN
 				{
 					"path": "create-interstitial-ad/create-interstitial-ad",
-					"group": "1,13,1",
+					"group": "1,13,2",
 					"style": {
 						"navigationBarTitleText": "uni.createInterstitialAd | 插屏广告",
 						"enablePullDownRefresh": false
@@ -5133,6 +5144,10 @@
 					"id": "api.ad",
 					"name": "广告",
 					"children": [
+						{
+							"id": "api.ad.splashAd",
+							"name": "splashAd"
+						},
 						{
 							"id": "api.ad.createRewardedVideoAd",
 							"name": "uni.createRewardedVideoAd"

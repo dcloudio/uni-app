@@ -115,10 +115,6 @@
 </template>
 
 <style>
-  .component-template-title {
-    color: var(--uni-text);
-  }
-
   .component-template-note {
     color: var(--uni-secondary-text);
   }
@@ -167,13 +163,12 @@
     padding-left: var(--uni-field-padding-left);
     padding-right: var(--uni-field-padding-left);
     border-bottom: 1px solid var(--uni-border);
-    color: var(--uni-text);
     text-align: right;
   }
 
   /* #ifdef WEB */
   .component-template-input:focus-within {
-    border-bottom-color: var(--uni-primary-color);
+    border-bottom-color: var(--uni-primary-focus);
   }
   /* #endif */
 

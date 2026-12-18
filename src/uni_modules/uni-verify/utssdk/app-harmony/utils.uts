@@ -1,6 +1,6 @@
 import { UniVerifyManagerCustomLoginOptions, UniVerifyManagerPreLoginSuccess } from '../interface.uts';
 
-export function verifyOptions(options : UniVerifyManagerCustomLoginOptions, preLoginSuccess : UniVerifyManagerPreLoginSuccess): number {
+export function verifyOptions(options: UniVerifyManagerCustomLoginOptions, preLoginSuccess: UniVerifyManagerPreLoginSuccess): number {
   // 1. 验证有没有弹窗
   // @ts-ignore
   /* const pages = globalThis.getCurrentPages() as UniPageImpl[];
@@ -29,14 +29,14 @@ export function verifyOptions(options : UniVerifyManagerCustomLoginOptions, preL
     verifyNumberTextElement(options.numberTextElement, preLoginSuccess.number) ??
     verifySloganTextElement(options.sloganTextElement, preLoginSuccess.slogan) ??
     verifyLoginButtonElement(options.loginButtonElement) ??
-    verifyPrivacyCheckBoxElement(options.privacyCheckBoxElement) ??
+    verifyPrivacyCheckBoxElement(options.privacyCheckBoxElement, options.privacyCheckBoxElementChecked) ??
     verifyPrivacyTextElement(options.privacyTextElement, preLoginSuccess.privacyName, preLoginSuccess.privacyUrl)
   if (typeof res == 'number') return res
 
   return 0
 }
 
-function verifyUniElementFrameNode(element : UniElement): number | null {
+function verifyUniElementFrameNode(element: UniElement): number | null {
   if (element.isConnected === false) {
     return 40002
   }
@@ -60,7 +60,7 @@ function verifyUniElementFrameNode(element : UniElement): number | null {
   return null
 }
 
-function verifyNumberTextElement(element : UniElement, number : string): number | null {
+function verifyNumberTextElement(element: UniElement, number: string): number | null {
   if (element.tagName !== 'TEXT') {
     return 40002
   }
@@ -70,7 +70,7 @@ function verifyNumberTextElement(element : UniElement, number : string): number 
   return verifyUniElementFrameNode(element)
 }
 
-function verifySloganTextElement(element : UniElement, slogan : string): number | null {
+function verifySloganTextElement(element: UniElement, slogan: string): number | null {
   if (element.tagName !== 'TEXT') {
     return 40002
   }
@@ -80,7 +80,7 @@ function verifySloganTextElement(element : UniElement, slogan : string): number 
   return verifyUniElementFrameNode(element)
 }
 
-function verifyLoginButtonElement(element : UniElement): number | null {
+function verifyLoginButtonElement(element: UniElement): number | null {
   if (element.tagName !== 'BUTTON') {
     return 40002
   }
@@ -102,12 +102,18 @@ function verifyLoginButtonElement(element : UniElement): number | null {
   return verifyUniElementFrameNode(element)
 }
 
-function verifyPrivacyCheckBoxElement(element : UniElement): number | null {
+function verifyPrivacyCheckBoxElement(element: UniElement, privacyCheckBoxElementChecked: boolean | null = false): number | null {
   if (element.tagName !== 'CHECKBOX') {
     return 40002
   }
 
-  // #ifdef VUE3-VAPOR
+  // #ifdef VUE3-VAPOR && APP-HARMONY-JSVM
+  if (privacyCheckBoxElementChecked !== true) {
+    return 40001
+  }
+  // #endif
+
+  // #ifdef VUE3-VAPOR && !APP-HARMONY-JSVM
   if ((element as ESObject).checked !== true) {
     return 40001
   }
@@ -132,7 +138,7 @@ function verifyPrivacyCheckBoxElement(element : UniElement): number | null {
   return verifyUniElementFrameNode(element)
 }
 
-function verifyPrivacyTextElement(element : UniElement, privacyName : string, privacyUrl : string): number | null {
+function verifyPrivacyTextElement(element: UniElement, privacyName: string, privacyUrl: string): number | null {
   if (element.tagName !== 'TEXT') {
     return 40002
   }

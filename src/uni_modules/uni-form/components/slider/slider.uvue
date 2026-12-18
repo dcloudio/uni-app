@@ -5,6 +5,7 @@
       @touchstart="handleTouchStart" @touchmove="handleTouchMove" @touchend="handleTouchEnd" @touchcancel="handleTouchCancel"
       <!-- #endif -->
       <!-- #ifdef WEB -->
+      :class="{ 'slider-track-disabled': props.disabled }"
       @pointerdown="handlePointerDown" @pointermove="handlePointerMove" @pointerup="handlePointerUp"
       @pointercancel="handlePointerCancel" @lostpointercapture="handleLostPointerCapture"
       @touchstart="handleWebTouchStart" @touchmove="handleWebTouchMove" @touchend="handleWebTouchEnd"
@@ -1172,6 +1173,11 @@
   }
 
   /* #ifdef WEB */
+  .slider-track-disabled,
+  .slider-track-disabled .slider-handle {
+    cursor: not-allowed;
+  }
+
   .slider-handle-wrapper {
     pointer-events: none;
   }

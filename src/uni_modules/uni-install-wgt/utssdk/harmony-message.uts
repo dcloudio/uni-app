@@ -1,0 +1,7 @@
+// ThreadWorker structured cloning does not preserve UTSJSONObject prototypes.
+export function normalizeHarmonyMessage(message: any): UTSJSONObject | null {
+	if (message == null || typeof message != 'object' || Array.isArray(message)) {
+		return null
+	}
+	return new UTSJSONObject(message)
+}

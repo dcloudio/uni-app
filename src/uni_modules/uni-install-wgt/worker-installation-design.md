@@ -4,7 +4,7 @@
 
 `uni.installWgt` 的 Zstandard 二进制读取、解压为 ZIP、ZIP 解压前处理和解压后处理运行在 Worker 子线程中。主线程只负责生成 Runtime 快照、Worker 生命周期、Runtime 激活和 API 回调。解压后的 `manifest.json` 包含 `app-wgtu` 字段时，Worker 还负责从当前激活资源构造完整候选目录；不包含该字段时沿用完整包安装流程。
 
-ZIP 使用 `uni-fileSystemManager.unzipSync` 在 Worker 中同步解压，返回成功后才继续安装流程。
+iOS、Android 使用 `uni-fileSystemManager.unzipSync` 在 Worker 中同步解压。Harmony Vapor + JSVM 使用当前 Worker 内的异步 `unzip`，成功回调后才继续安装流程；Zstandard 仍使用相同文件到文件 API。
 
 ## 2. 目录与职责
 
@@ -66,7 +66,7 @@ Worker 读取并解压 zstd
    - `ignoreVersion`
    - `isSyncDebug`
    - Runtime appId、appVersion、compilerRuleVersion、正式资源根目录和当前激活资源根目录
-3. 收到 Worker 安装成功消息后，真机直接触发 API 成功回调；非真机调用 `setAppPath`，仅在 Runtime 接受资源后触发成功回调。
+3. 收到 Worker 安装成功消息后，主线程根据 `requiresAppPathRegistration` 完成资源交接。版本化目录在 Runtime 的 `setAppPath` 接受后触发成功回调，固定 `www` 放置完成后直接触发成功回调。
 4. 处理 Runtime 返回结果，触发 `success`、`fail`、`complete`，终止 Worker，并启动下一条排队请求。
 
 Runtime 配置在每条排队请求真正开始时读取，因此后一条请求能看到前一条 `setAppPath` 完成后的最新 appVersion。当前激活资源根目录在 iOS 通过 `UTSiOS.getResourcePath("")`、Android 通过 `UTSAndroid.getResourcePath("")` 获取；参数必须是空字符串，返回值已经是当前使用的 `www` 路径，不允许再取父目录。非真机的 `setAppPath` 保留在主线程，因为 Runtime 可能在该调用中触发资源切换或重载；真机资源交接完成后不调用该接口。
@@ -81,7 +81,7 @@ Worker 使用实例字段保存单次任务状态。该状态只在 Worker 中�
 | `unzip-success` | Worker | `unzipSync` 返回 true 后定位资源根、读取 manifest，并按 `app-wgtu` 字段是否存在选择完整包或差量包流程 |
 | `delta-merge` | Worker | 校验差量元数据和基准版本，在 txn 内复制当前资源、过滤删除项、覆盖差量文件并校验合并结果 |
 | `unzip-failure` | Worker | `unzipSync` 返回 false 后删除本次 txn，返回终态失败 |
-| `terminal-success` | 主线程 | 真机直接成功回调；非真机调用 Runtime、成功回调；终止 Worker |
+| `terminal-success` | 主线程 | 终止 Worker。Worker 通过 `requiresAppPathRegistration` 标明资源是否放入版本化目录，主线程据此调用 Runtime `setAppPath`。固定 `www` 放置完成后直接回调成功。 |
 | `terminal-failure` | 主线程 | 失败回调、终止 Worker |
 
 Worker 只发送一次终态消息。
@@ -159,3 +159,9 @@ Worker 延续既有的生产 WGT 格式：
 11. 差量文件组合：分别验证纯新增、纯修改、纯删除及三者组合；覆盖文件与目录互换、重复删除、不存在文件删除，以及同一路径先删除后由差量包重新加入。
 12. 只读基准资源：iOS 应用包资源、Android APK `android_asset` 资源分别完成递归拷贝、过滤和覆盖；确认 `getResourcePath("")` 返回值直接作为 `www` 根使用。Android 本地源覆盖零字节与普通文件长度比较，asset 流覆盖缓冲区边界附近文件并核对累计写入字节数与目标文件长度。
 13. 差量合并失败注入：当前资源读取、普通文件长度校验或 asset 写入字节数校验失败返回 `103623`，删除、覆盖或对应复制校验失败返回 `103624`，均携带 `cause`，且当前激活资源与正式目录保持不变。
+
+## 9. Harmony Vapor + JSVM 接入
+
+Harmony 的 Runtime 接口、目录、消息归一化、连续安装和验证范围以 [Harmony 接入说明](./harmony-platform-api-requirements.md) 为准。staging 与 iOS、Android 一致，使用应用 `CACHE_PATH` 下的 `uni-app-x-wgt/staging` 并转换为绝对路径；Harmony ArkTS 通过 Runtime 的 `getEnv().CACHE_PATH` 获取缓存路径，Runtime 当前的 `isSyncDebug` 恒为 `false`；插件不因该标记为 `true` 拒绝安装，当前资源交接仍使用版本化目录及 `setAppPath`。ThreadWorker 消息接收端重新构造 `UTSJSONObject`；ZIP 的异步回调在安装 Worker 内推进状态机。主线程记录本实例最近成功 `setAppPath` 的版本与路径，供未重启连续安装使用。安装器不改动 Runtime 或 Zstandard provider。
+
+共享协调器在用户回调异常时仍执行 `complete` 并推进队列，在 Worker 创建、消息发送失败时释放活动 Worker。事务清理仅针对本次已取得所有权的目录，避免错误消息或迟到回调清理其他事务。

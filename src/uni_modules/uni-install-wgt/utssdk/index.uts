@@ -4,6 +4,10 @@ import {
 	InstallWgtSuccessImpl,
 	InstallWgtFailImpl,
 } from './interface.uts'
+// #ifdef APP-HARMONY
+import { normalizeHarmonyMessage } from './harmony-message.uts'
+import { getEnv } from '@dcloudio/uni-runtime'
+// #endif
 
 class ActiveInstall {
 	options: InstallWgtOptions
@@ -22,6 +26,14 @@ let transactionId: number = 0
 let pending: InstallWgtOptions[] = []
 let activeInstall: ActiveInstall | null = null
 
+// #ifdef APP-HARMONY
+// Runtime getters describe the executing app. Keep successful, not-yet-restarted
+// installs as the next request's base without changing the executing resources.
+let harmonyExecutingIdentity: string = ''
+let harmonyInstalledVersion: string = ''
+let harmonyInstalledResourcePath: string = ''
+// #endif
+
 function completeInstall(): void {
 	installing = false
 	if (pending.length > 0) {
@@ -34,20 +46,32 @@ function completeInstall(): void {
 
 function succeed(options: InstallWgtOptions): void {
 	const result = new InstallWgtSuccessImpl()
-	options.success?.(result)
-	options.complete?.(result)
-	completeInstall()
+	try {
+		options.success?.(result)
+	} finally {
+		try {
+			options.complete?.(result)
+		} finally {
+			completeInstall()
+		}
+	}
 }
 
 function fail(options: InstallWgtOptions, code: number, message: string, cause: string = ''): void {
 	const result = new InstallWgtFailImpl(code, message, cause)
-	options.fail?.(result)
-	options.complete?.(result)
-	completeInstall()
+	try {
+		options.fail?.(result)
+	} finally {
+		try {
+			options.complete?.(result)
+		} finally {
+			completeInstall()
+		}
+	}
 }
 
 function isInteger(value: number): boolean {
-	return value.toInt() == value
+	return Math.abs(value % 1) <= 0
 }
 
 function isInstallWgtFailureCode(code: number): boolean {
@@ -55,6 +79,9 @@ function isInstallWgtFailureCode(code: number): boolean {
 }
 
 function resolveWgtPath(filePath: string): string {
+	// #ifdef APP-HARMONY
+	return UTSHarmony.convert2AbsFullPath(filePath)
+	// #endif
 	// #ifdef APP-IOS
 	return UTSiOS.convert2AbsFullPath(filePath)
 	// #endif
@@ -65,17 +92,19 @@ function resolveWgtPath(filePath: string): string {
 }
 
 function resolveStagingRoot(): string {
-	const stagingRoot = uni.env.CACHE_PATH + '/uni-app-x-wgt/staging'
-	// #ifdef APP-IOS
-	return UTSiOS.convert2AbsFullPath(stagingRoot)
+	// #ifdef APP-HARMONY
+	// ArkTS exposes the same app cache through Runtime, not uni.env.
+	const cachePath = getEnv().CACHE_PATH
 	// #endif
-
-	// #ifdef APP-ANDROID
-	return UTSAndroid.convert2AbsFullPath(stagingRoot)
+	// #ifndef APP-HARMONY
+	const cachePath = uni.env.CACHE_PATH
 	// #endif
+	return resolveWgtPath(cachePath + '/uni-app-x-wgt/staging')
 }
 
+// #ifdef APP-IOS
 @UTSiOS.keyword("private")
+// #endif
 function getActiveInstall(expectedTransactionId: number): ActiveInstall | null {
 	const active = activeInstall
 	if (active == null || active.transactionId != expectedTransactionId) {
@@ -84,14 +113,21 @@ function getActiveInstall(expectedTransactionId: number): ActiveInstall | null {
 	return active
 }
 
+// #ifdef APP-IOS
 @UTSiOS.keyword("private")
+// #endif
 function terminateActiveWorker(expectedTransactionId: number): ActiveInstall | null {
 	const active = getActiveInstall(expectedTransactionId)
 	if (active == null) {
 		return null
 	}
 	activeInstall = null
-	active.worker.terminate()
+	try {
+		active.worker.terminate()
+	} catch (error) {
+		// A crashed/already terminated Worker must not prevent queue completion.
+		console.warn('installWgt: unable to terminate Worker', error)
+	}
 	return active
 }
 
@@ -108,11 +144,20 @@ function handleWorkerMessage(message: any, expectedTransactionId: number): void 
 		return
 	}
 
+	// #ifdef APP-HARMONY
+	const payload = normalizeHarmonyMessage(message)
+	if (payload == null) {
+		failActiveInstall(expectedTransactionId, 103612, '', 'Worker response must be an object')
+		return
+	}
+	// #endif
+	// #ifndef APP-HARMONY
 	if (!(message instanceof UTSJSONObject)) {
 		failActiveInstall(expectedTransactionId, 103612, '', 'Worker response must be a UTSJSONObject')
 		return
 	}
 	const payload = message
+	// #endif
 	const messageTransactionId = payload.getNumber('transactionId')
 	const type = payload.getString('type')
 	if (messageTransactionId == null || type == null) {
@@ -128,16 +173,16 @@ function handleWorkerMessage(message: any, expectedTransactionId: number): void 
 		const appId = payload.getString('appId')
 		const versionName = payload.getString('versionName')
 		const resourcePath = payload.getString('resourcePath')
-		const isSyncDebug = payload.getBoolean('isSyncDebug')
-		if (appId == null || versionName == null || resourcePath == null || isSyncDebug == null) {
+		const requiresAppPathRegistration = payload.getBoolean('requiresAppPathRegistration')
+		if (appId == null || versionName == null || resourcePath == null || requiresAppPathRegistration == null) {
 			failActiveInstall(expectedTransactionId, 103612, '', 'Worker success response contains invalid fields')
 			return
 		}
-		const completed = terminateActiveWorker(expectedTransactionId)  
+		const completed = terminateActiveWorker(expectedTransactionId)
 		if (completed == null) {
 			return
 		}
-		if (isSyncDebug) {
+		if (requiresAppPathRegistration == false) {
 			succeed(completed.options)
 			return
 		}
@@ -146,7 +191,20 @@ function handleWorkerMessage(message: any, expectedTransactionId: number): void 
 		// #endif
 
 		// #ifdef APP-ANDROID
-		const setAppPathResult = UTSAndroid.setAppPath(appId, versionName, resourcePath)
+		let setAppPathResult: number
+		try {
+			setAppPathResult = UTSAndroid.setAppPath(appId, versionName, resourcePath)
+		} catch (error) {
+			fail(completed.options, 103612, '', 'phase=set-app-path; ' + (error.message ?? 'unable to register resources'))
+			return
+		}
+		// #endif
+		// #ifdef APP-HARMONY
+		const setAppPathResult = UTSHarmony.setAppPath(appId, versionName, resourcePath)
+		if (setAppPathResult == 0) {
+			harmonyInstalledVersion = versionName
+			harmonyInstalledResourcePath = resourcePath
+		}
 		// #endif
 		if (setAppPathResult == 0) {
 			succeed(completed.options)
@@ -202,46 +260,93 @@ function startInstall(options: InstallWgtOptions): void {
 	}
 
 	const activeTransactionId = ++transactionId
+	// Runtime/Worker setup can throw before onError is registered. Keep user
+	// callbacks outside this try block so their exceptions cannot finish twice.
+	let setupError: string | null = null
+	let setupPhase = 'runtime-snapshot'
+	let invalidInput = false
+	try {
 
-	// #ifdef APP-IOS
-	const runtimeAppId = UTSiOS.getAppId()
-	const runtimeAppVersion = UTSiOS.getAppWgtVersion()
-	const runtimeCompilerRuleVersion = UTSiOS.getUniCompilerRuleVersion()
-	const isSyncDebug = UTSiOS.isSyncDebug()
-	const rootPath = UTSiOS.getAppRootPath(appId = runtimeAppId)
-	const currentResourcePath = UTSiOS.getResourcePath("")
-	// #endif
+		// #ifdef APP-IOS
+		const runtimeAppId = UTSiOS.getAppId()
+		const runtimeAppVersion = UTSiOS.getAppWgtVersion()
+		const runtimeCompilerRuleVersion = UTSiOS.getUniCompilerRuleVersion()
+		const isSyncDebug = UTSiOS.isSyncDebug()
+		const rootPath = UTSiOS.getAppRootPath(appId = runtimeAppId)
+		const currentResourcePath = UTSiOS.getResourcePath("")
+		// #endif
 
-	// #ifdef APP-ANDROID
-	const runtimeAppId = UTSAndroid.getAppId()
-	const runtimeAppVersion = UTSAndroid.getAppWgtVersion()
-	const runtimeCompilerRuleVersion = UTSAndroid.getUniCompilerRuleVersion()
-	const isSyncDebug = UTSAndroid.isSyncDebug()
-	const rootPath = UTSAndroid.getAppRootPath(runtimeAppId)
-	const currentResourcePath = UTSAndroid.getResourcePath('')
-	// #endif
+		// #ifdef APP-ANDROID
+		const runtimeAppId = UTSAndroid.getAppId()
+		const runtimeAppVersion = UTSAndroid.getAppWgtVersion()
+		const runtimeCompilerRuleVersion = UTSAndroid.getUniCompilerRuleVersion()
+		const isSyncDebug = UTSAndroid.isSyncDebug()
+		const rootPath = UTSAndroid.getAppRootPath(runtimeAppId)
+		const currentResourcePath = UTSAndroid.getResourcePath('')
+		// #endif
 
-	const worker = uni.createWorker('uni_modules/uni-install-wgt/workers/install-wgt-worker.uts')
-	activeInstall = new ActiveInstall(options, worker, activeTransactionId)
-	worker.onMessage((message: any) => {
-		handleWorkerMessage(message, activeTransactionId)
-	})
-	worker.onError((error) => {
-		handleWorkerError(error.message, activeTransactionId)
-	})
-	worker.postMessage({
-		type: 'start',
-		transactionId: activeTransactionId,
-		zipFilePath: resolveWgtPath(options.filePath),
-		stagingRoot: resolveStagingRoot(),
-		ignoreVersion: options.ignoreVersion == true,
-		runtimeAppId,
-		runtimeAppVersion,
-		runtimeCompilerRuleVersion,
-		isSyncDebug,
-		rootPath,
-		currentResourcePath,
-	}, null)
+		// #ifdef APP-HARMONY
+		const runtimeAppId = UTSHarmony.getAppId()
+		const executingVersion = UTSHarmony.getAppWgtVersion()
+		const executingResourcePath = UTSHarmony.getSelectedWgtResourcePath()
+		const runtimeCompilerRuleVersion = UTSHarmony.getUniCompilerRuleVersion()
+		const isSyncDebug = UTSHarmony.isSyncDebug()
+		const rootPath = UTSHarmony.getAppRootPath(runtimeAppId)
+		const executingIdentity = runtimeAppId + '\n' + rootPath + '\n' + executingVersion + '\n' + executingResourcePath
+		if (executingIdentity != harmonyExecutingIdentity) {
+			harmonyExecutingIdentity = executingIdentity
+			harmonyInstalledVersion = executingVersion
+			harmonyInstalledResourcePath = executingResourcePath
+		}
+		const runtimeAppVersion = harmonyInstalledVersion
+		const currentResourcePath = harmonyInstalledResourcePath
+		// #endif
+
+		setupPhase = 'resolve-input-path'
+		const zipFilePath = resolveWgtPath(options.filePath)
+		const stagingRoot = resolveStagingRoot()
+		if (zipFilePath.length == 0) {
+			invalidInput = true
+		} else {
+			setupPhase = 'create-worker'
+			const worker = uni.createWorker('uni_modules/uni-install-wgt/workers/install-wgt-worker.uts')
+			activeInstall = new ActiveInstall(options, worker, activeTransactionId)
+			worker.onMessage((message: any) => {
+				handleWorkerMessage(message, activeTransactionId)
+			})
+			worker.onError((error) => {
+				// #ifdef APP-HARMONY
+				const cause = 'phase=worker-runtime; ' + (error.errMsg ?? 'Worker error without errMsg')
+				// #endif
+				// #ifndef APP-HARMONY
+				const cause = error.message
+				// #endif
+				handleWorkerError(cause, activeTransactionId)
+			})
+			setupPhase = 'post-start-message'
+			worker.postMessage({
+				type: 'start',
+				transactionId: activeTransactionId,
+				zipFilePath,
+				stagingRoot,
+				ignoreVersion: options.ignoreVersion == true,
+				runtimeAppId,
+				runtimeAppVersion,
+				runtimeCompilerRuleVersion,
+				isSyncDebug,
+				rootPath,
+				currentResourcePath,
+			}, null)
+		}
+	} catch (error) {
+		setupError = 'phase=' + setupPhase + '; ' + (error.message ?? 'unable to start installation Worker')
+	}
+	if (invalidInput) {
+		fail(options, 1030601, '')
+	} else if (setupError != null) {
+		terminateActiveWorker(activeTransactionId)
+		fail(options, 103612, '', setupError!)
+	}
 }
 
 export const installWgt: InstallWgt = (options: InstallWgtOptions) => {

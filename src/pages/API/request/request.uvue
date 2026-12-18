@@ -138,6 +138,12 @@
 
       <!-- #ifndef MP-ALIPAY -->
       <view style="padding: 20px;">
+        <text>HTTP/2.0 测试</text>
+        <view class="uni-common-pb"></view>
+        <button type="primary" @click="sendH2Request">http2请求</button>
+      </view>
+
+      <view style="padding: 20px;">
         <text>enableQuic 测试</text>
         <view class="uni-common-pb"></view>
         <button type="primary" @click="sendH3Request">http3请求</button>
@@ -268,6 +274,28 @@
   const sendChunkRequest = () => {
     uni.navigateTo({
       url: "/pages/API/request/requestTask"
+    })
+  }
+
+  const sendH2Request = () => {
+    uni.showLoading({ title: '请求中...' })
+    uni.request<string>({
+      url: h3url,
+      dataType: 'text',
+      success: (res) => {
+        data.res = JSON.stringify(res)
+        uni.hideLoading()
+        uni.showToast({
+          title: '请求成功',
+          icon: 'success',
+          duration: duration
+        })
+      },
+      fail: (e) => {
+        data.res = e.errMsg
+        uni.hideLoading()
+        uni.showToast({ title: '请求失败', icon: 'error', duration: duration })
+      }
     })
   }
 
@@ -898,6 +926,7 @@
     jest_issue_19687,
     jest_test_issue21823_crash,
     jest_check_header_lowercase,
+    sendH2Request,
     sendGzipRequest,
     checkQuery,
     checkHeaderLowerCase

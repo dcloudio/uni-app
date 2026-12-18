@@ -8,6 +8,7 @@
     @mouseenter="handleMouseenter"
     @mouseleave="handleMouseleave"
     class="uni-label"
+    :class="showPointer ? 'uni-label-pointer' : ''"
     :aria-disabled="disabled"
     <!-- #endif -->
     @click="handleTap"
@@ -140,14 +141,16 @@
   // #ifdef WEB
   const hoverSource = {}
   let mouseInside = false
-  let hoverTarget: ActivatableChild | null = null
+  const hoverTarget = shallowRef<ActivatableChild | null>(null)
+  // 鼠标停在文字上时，控件的选中或禁用状态也可能变化。
+  const showPointer = computed(() => hoverTarget.value?.canShowPointer?.() ?? false)
 
   function syncLabelHover() {
     const next = mouseInside && !props.disabled ? findTarget() : null
-    if (next === hoverTarget) return
-    hoverTarget?.setLabelHovered?.(hoverSource, false)
-    hoverTarget = next
-    hoverTarget?.setLabelHovered?.(hoverSource, true)
+    if (next === hoverTarget.value) return
+    hoverTarget.value?.setLabelHovered?.(hoverSource, false)
+    hoverTarget.value = next
+    next?.setLabelHovered?.(hoverSource, true)
   }
 
   function handleMouseenter() {
@@ -198,3 +201,11 @@
     target.activate(event)
   }
 </script>
+
+<style>
+  /* #ifdef WEB */
+  .uni-label-pointer {
+    cursor: pointer;
+  }
+  /* #endif */
+</style>

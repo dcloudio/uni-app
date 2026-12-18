@@ -299,6 +299,16 @@
   }
   // #endif
 
+  // 自动化测试专用，首次触发前先让白色样式和蓝色背景生效。
+  function prepareWhiteRefresherForTest() {
+    // #ifdef APP-ANDROID && VUE3-VAPOR
+    // 清除优先级更高的 Android 前景色，使用默认样式指定的白色。
+    androidRefresherColor.value = null
+    // #endif
+    refresherDefaultStyle.value = "white"
+    refresherBackground.value = "#0000ff"
+  }
+
   // 自动化测试专用
   function setRefresherEnabledForTest(value : boolean) {
     refresherTriggered.value = false
@@ -343,6 +353,8 @@
     getRefresherRefreshCountForTest,
     resetAndroidOverscrollForTest,
     setRefresherEnabledForTest,
+    prepareWhiteRefresherForTest,
+    handleRefresherTriggeredChange,
     // #ifdef APP-ANDROID && VUE3-VAPOR
     getAndroidRefresherColorForTest,
     getAndroidOverscrollForTest,

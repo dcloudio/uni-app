@@ -1,8 +1,6 @@
 import { RequestOptions, RequestTask, UploadTask, UploadFileOptions, OnProgressUpdateResult, UploadFileProgressUpdateCallback, OnProgressDownloadResult, DownloadTask, DownloadFileOptions, DownloadFileProgressUpdateCallback, RequestTaskOnHeadersReceivedCallback, RequestTaskOnHeadersReceivedListenerResult, RequestTaskOnChunkReceivedCallback, RequestTaskOnChunkReceivedListenerResult } from '../../interface.uts'
 import OkHttpClient from 'okhttp3.OkHttpClient';
-import Protocol from 'okhttp3.Protocol';
 import TimeUnit from 'java.util.concurrent.TimeUnit';
-import Collections from 'java.util.Collections';
 import { OKDns } from './OKDns.uts';
 import Uri from 'android.net.Uri';
 import ConnectionPool from 'okhttp3.ConnectionPool';
@@ -221,7 +219,6 @@ class NetworkManager {
 		clientBuilder.connectTimeout(timeout, TimeUnit.MILLISECONDS);
 		clientBuilder.readTimeout(timeout, TimeUnit.MILLISECONDS);
 		clientBuilder.writeTimeout(timeout, TimeUnit.MILLISECONDS);
-		clientBuilder.protocols(Collections.singletonList(Protocol.HTTP_1_1));
 
 		clientBuilder.addInterceptor(new CookieInterceptor());
 

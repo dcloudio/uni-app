@@ -1,22 +1,6 @@
 <template>
-    <page-head :title="title"></page-head>
-    <view class="uni-list-cell-padding status-box">
-      <view class="uni-title uni-common-mt">
-        <text class="uni-title-text share-text">分享内容：</text>
-      </view>
-      <textarea class="share-content"
-        :auto-height=" true" :value="shareContent"></textarea>
-    </view>
-    <view class="uni-list-cell-padding status-box">
-      <view class="uni-title uni-common-mt">
-        <text class="uni-title-text share-text">分享图片：</text>
-      </view>
-      <view style="flex-wrap: wrap;" >
-        <image style="width: 104px; height: 104px;" v-if="imageURL != null"  :src="imageURL">
-        </image>
-        <view v-else class="add-image uni-uploader__input-box" @tap="chooseImage"><text class="add-image-icon">{{ "\uE650" }}</text></view>
-      </view>
-    </view>
+  <scroll-view style="flex: 1" direction="vertical">
+    <page-head title="share"></page-head>
     <view class="uni-list-cell-padding status-box">
       <view class="uni-title uni-common-mt">
         <text class="uni-title-text share-text">分享类型：</text>
@@ -42,70 +26,118 @@
       />
     </view>
 
+    <view v-if="type != 2" class="uni-list-cell-padding status-box">
+      <text class="uni-title-text share-text">{{ type == 1 ? '分享正文' : '分享摘要' }}</text>
+      <textarea v-if="type == 1" id="share-content" class="share-field share-content" v-model="textContent"
+        :maxlength="-1" placeholder="请输入分享内容" />
+      <textarea v-else id="share-summary" class="share-field share-content" v-model="shareSummary"
+        :maxlength="-1" placeholder="请输入分享摘要" />
+      <!-- #ifdef APP-HARMONY -->
+      <view v-if="type == 1" class="share-actions">
+        <button size="mini" @click="setTextLength(2048)">2 KB 正文</button>
+        <button size="mini" @click="setTextLength(10241)">10 KB + 1 字节</button>
+        <button size="mini" @click="setTextLength(0)">重置内容</button>
+      </view>
+      <!-- #endif -->
+    </view>
+
+    <view v-if="type == 0 || type == 4" class="uni-list-cell-padding status-box">
+      <text class="uni-title-text share-text">{{ type == 0 ? '网页链接' : '网络视频链接' }}</text>
+      <input v-if="type == 0" class="share-field" v-model="webURL" :maxlength="-1" placeholder="https://" />
+      <input v-else class="share-field" v-model="videoURL" :maxlength="-1" placeholder="https://" />
+    </view>
+
+    <view v-if="type == 0 || type == 2 || type == 4 || type == 5" class="uni-list-cell-padding status-box">
+      <text class="uni-title-text share-text">{{ type == 2 ? '分享图片' : '分享缩略图' }}</text>
+      <image v-if="imageURL.length > 0" class="share-image" :src="imageURL" mode="aspectFit" />
+      <input class="share-field" v-model="imageURL" :maxlength="-1" placeholder="本地图片路径或网络 URL" />
+      <view class="share-actions">
+        <button size="mini" :disabled="sharePending" @click="chooseImage">选择图片</button>
+        <button size="mini" @click="imageURL = defaultImageURL">示例图片</button>
+        <!-- #ifdef APP-HARMONY -->
+        <button size="mini" @click="imageURL = largeImageURL">超 64 KB 图片</button>
+        <!-- #endif -->
+      </view>
+    </view>
+
     <view v-if="type == 5" class="uni-list-cell-padding status-box">
-      <text class="uni-title-text share-text">小程序（仅支持聊天分享）：</text>
+      <text class="uni-title-text share-text">小程序</text>
       <input class="share-field" v-model="miniProgramId" placeholder="小程序原始 ID（gh_ 开头）" />
-      <input class="share-field" v-model="miniProgramPath" placeholder="页面路径，如 pages/index/index" />
-      <input class="share-field" v-model="miniProgramWebURL" placeholder="兼容低版本的网页链接" />
-      <text class="share-text">使用正式版小程序，请先选择分享图片。</text>
+      <input class="share-field" v-model="miniProgramPath" :maxlength="-1" placeholder="页面路径，如 pages/index/index" />
+      <input class="share-field" v-model="miniProgramWebURL" :maxlength="-1" placeholder="兼容低版本的网页链接" />
     </view>
 
     <view class="uni-padding-wrap uni-common-mt">
-      <button type="primary" :disabled="sharePending" @click="share">分享</button>
+      <button id="share-submit" type="primary" :loading="sharePending" :disabled="sharePending" @click="share">分享到微信</button>
     </view>
+    <view v-if="shareResult.length > 0" class="uni-list-cell-padding status-box">
+      <text class="uni-title-text share-text">请求结果</text>
+      <text id="share-result" class="share-result share-text" user-select>{{ shareResult }}</text>
+    </view>
+  </scroll-view>
 </template>
 
 <script setup lang="ts">
   const typeOptions = [
     { value: '0', text: '图文' }, { value: '1', text: '纯文字' }, { value: '2', text: '纯图片' },
-    { value: '3', text: '音频' }, { value: '4', text: '视频' }, { value: '5', text: '小程序' },
+    // #ifndef APP-HARMONY
+    { value: '3', text: '音频' },
+    // #endif
+    { value: '4', text: '网络视频' }, { value: '5', text: '小程序' },
   ]
   const audioURL = 'https://web-ext-storage.dcloud.net.cn/uni-app/ForElise.mp3'
-  const mediaURL = 'https://web-ext-storage.dcloud.net.cn/video/sample/2minute-demo.mp4'
+  const webURL = ref('https://uniapp.dcloud.net.cn/api/plugins/share.html')
+  const videoURL = ref('https://web-ext-storage.dcloud.net.cn/video/sample/2minute-demo.mp4')
+  const defaultImageURL = '/static/test-image/logo.png'
+  // #ifdef APP-HARMONY
+  const largeImageURL = '/static/test-image/longPath.jpg'
+  // #endif
+  const defaultContent = 'uni-app x 可以分享内容到微信了！'
   const miniProgramId = ref('')
   const miniProgramPath = ref('')
   const miniProgramWebURL = ref('https://uniapp.dcloud.net.cn/')
-  const sceneOptions = [{ value: 'WXSceneSession', text: '聊天界面' }, { value: 'WXSceneTimeline', text: '朋友圈' }, { value: 'WXSceneFavorite', text: '微信收藏（暂不支持）', disabled: true }]
-
   const scene = ref('WXSceneSession')
   const type = ref(0)
+  const sceneOptions = computed(() => [
+    { value: 'WXSceneSession', text: '聊天界面' },
+    { value: 'WXSceneTimeline', text: '朋友圈', disabled: type.value == 5 },
+    { value: 'WXSceneFavorite', text: '微信收藏（暂不支持）', disabled: true }
+  ])
 
   const typeChange = (value : string) => {
     type.value = parseInt(value)
+    if (type.value == 5) scene.value = 'WXSceneSession'
   }
   const sceneChange = (value : string) => {
     scene.value = value
   }
 
-  const title = ref('share')
-  const shareContent = ref('uni-app x 可以分享内容到微信了！')
-  const imageURL = ref<string | null>(null)
+  const textContent = ref(defaultContent)
+  const shareSummary = ref(defaultContent)
+  const imageURL = ref(defaultImageURL)
   const sharePending = ref(false)
+  const shareResult = ref('')
   let shareSequence = 0
-  let loadingRequestId : number | null = null
-  let shareLoadingPage : any | null = null
-
-  function hideShareLoading(requestId : number) {
-    if (loadingRequestId != requestId) return
-    const loadingPage = shareLoadingPage
-    loadingRequestId = null
-    shareLoadingPage = null
-    sharePending.value = false
-    if (loadingPage != null) {
-      uni.hideLoading({ loadingPage })
-    }
-  }
 
   onShow(() => {
-    // 微信未返回业务回调时，页面重新显示也需要主动恢复交互状态。
-    if (loadingRequestId != null) hideShareLoading(loadingRequestId!)
+    // 从微信直接返回时恢复按钮。旧请求的回调不能覆盖下一次请求的结果。
+    sharePending.value = false
   })
+  onUnload(() => {
+    shareSequence++
+  })
+
+  // #ifdef APP-HARMONY
+  function setTextLength(length : number) {
+    textContent.value = length > 0 ? 'A'.repeat(length) : defaultContent
+  }
+  // #endif
 
   function chooseImage() {
     uni.chooseImage({
       count: 1,
       success: (res) => {
-        imageURL.value = res.tempFilePaths[0]
+        if (res.tempFilePaths.length > 0) imageURL.value = res.tempFilePaths[0]
       },
       fail: (err) => {
         console.log("err: ", JSON.stringify(err));
@@ -119,33 +151,25 @@
 
   function share() {
     if (sharePending.value) return
-    if (type.value == 5) {
-      if (scene.value != 'WXSceneSession') {
-        uni.showToast({ title: '小程序仅支持聊天分享', icon: 'none' })
-        return
-      }
-      if (miniProgramId.value.trim().length == 0 || miniProgramWebURL.value.trim().length == 0 || imageURL.value == null) {
-        uni.showToast({ title: '请填写小程序 ID、网页链接并选择图片', icon: 'none' })
-        return
-      }
+    if (type.value == 5 && miniProgramId.value.trim().length == 0) {
+      uni.showToast({ title: '请填写小程序原始 ID', icon: 'none' })
+      return
     }
     shareSequence = shareSequence + 1
     const requestId = shareSequence
-    loadingRequestId = requestId
     sharePending.value = true
-    shareLoadingPage = uni.showLoading({
-      title: '正在分享...'
-    })
-    console.log('[SHARE] call, requestId:', requestId, 'scene:', scene.value, 'type:', type.value)
+    shareResult.value = '等待请求结果…'
+    const imagePath = imageURL.value.trim()
+    const summary = type.value == 1 ? textContent.value : shareSummary.value
     uni.share({
       provider: 'weixin',
       title: '微信分享',
       scene: scene.value,
       type: type.value,
-      href: "https://uniapp.dcloud.net.cn/api/plugins/share.html",
-      summary: shareContent.value,
-      imageUrl: imageURL.value,
-      mediaUrl: type.value == 3 ? audioURL : (type.value == 4 ? mediaURL : null),
+      href: type.value == 0 ? webURL.value.trim() : null,
+      summary: type.value == 2 ? null : summary,
+      imageUrl: type.value != 1 && type.value != 3 && imagePath.length > 0 ? imagePath : null,
+      mediaUrl: type.value == 3 ? audioURL : (type.value == 4 ? videoURL.value.trim() : null),
       miniProgram: type.value == 5 ? {
         id: miniProgramId.value.trim(),
         path: miniProgramPath.value.trim(),
@@ -153,50 +177,35 @@
         webUrl: miniProgramWebURL.value.trim()
       } : null,
       success(res) {
-        console.log('[SHARE] success, requestId:', requestId)
+        console.log('res: ',res);
         if (requestId != shareSequence) return
-        hideShareLoading(requestId)
-        uni.showToast({ title: '分享成功' })
+        shareResult.value = 'success · 请求已发起\n' + JSON.stringify(res)
       },
       fail(e) {
-        console.log('[SHARE] fail, requestId:', requestId, 'errCode:', e.errCode, 'errMsg:', e.errMsg)
         if (requestId != shareSequence) return
-        hideShareLoading(requestId)
-        uni.showToast({ title: e.errMsg, icon: 'none' })
+        shareResult.value = 'fail · ' + e.errMsg + '\nerrCode ' + e.errCode
       },
-      complete() {
-        console.log('[SHARE] complete, requestId:', requestId)
-        hideShareLoading(requestId)
+      complete(res) {
+        if (requestId != shareSequence) return
+        shareResult.value += '\ncomplete · ' + JSON.stringify(res)
+        sharePending.value = false
       }
     })
   }
 </script>
 
 <style>
-  .add-image {
-    align-items: center;
-    justify-content: center;
-  }
-
-  .add-image-icon {
-    font-family: uni-icon;
-    font-size: 60px;
-    line-height: 60px;
-    color: #cccccc;
-    transform: rotate(45deg);
-  }
-
   .share-field {
     margin-top: 10px;
     padding: 10px;
-    border: 1px solid #D9D9D9;
+    border: 1px solid var(--border-color, #d9d9d9);
+    color: var(--text-color, #333333);
   }
 
-  .uni-uploader__input-box {
-    margin: 5px;
+  .share-image {
+    margin-top: 10px;
     width: 104px;
     height: 104px;
-    border: 1px solid #D9D9D9;
   }
 
   .status-box {
@@ -204,34 +213,28 @@
     margin: 0 20px;
   }
 
-  .share-text,
-  .share-radio {
+  .share-text {
     color: var(--text-color, #333333);
   }
 
-  .share-radio {
-    display: flex;
+  .share-actions {
     flex-direction: row;
-    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .share-actions button {
+    margin: 8px 8px 0 0;
   }
 
   .share-content {
-    max-height: 100px;
-    padding: 10px;
-    color: #333333;
-    background-color: aliceblue;
-    border: 1px solid black;
+    height: 100px;
+    background-color: var(--background-color, #f5f5f5);
   }
 
-  @media (prefers-color-scheme: dark) {
-    .share-content {
-      color: var(--text-color, #ffffff);
-      background-color: var(--list-background-color, #2d2d2d);
-      border-color: var(--border-color, rgba(255, 255, 255, 0.1));
-    }
-
-    .uni-uploader__input-box {
-      border-color: var(--border-color, rgba(255, 255, 255, 0.1));
-    }
+  .share-result {
+    margin-top: 8px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    word-break: break-all;
   }
 </style>

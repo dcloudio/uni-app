@@ -1,6 +1,6 @@
 # uni-install-wgt
 
-Harmony 平台接入所需的 Runtime API、Worker/文件系统能力、资源路由契约及验收清单，见 [Harmony `uni.installWgt` 平台接口与接入说明](./harmony-platform-api-requirements.md)。
+Harmony 已补充蒸汽模式 + JSVM 的完整包和差量包安装实现。Runtime 接入、连续安装行为和设备联调说明，见 [Harmony `uni.installWgt` 平台接口与接入说明](./harmony-platform-api-requirements.md)。
 
 `uni.installWgt` 将本地 Zstandard 二进制解压为 ZIP，再解压并交接给 Runtime。调用方传入待处理文件路径，文件后缀不参与判断；该 API 不接收、不计算也不校验 SHA-256。解压所得 `manifest.json` 包含 `app-wgtu` 时按差量包处理，否则按完整 WGT 包处理，调用方式不变。
 
@@ -15,8 +15,8 @@ uni.installWgt({
 
 安装由 `workers/install-wgt-worker.uts` 执行，主线程只负责创建、销毁 Worker，调用 Runtime，并触发 API 回调。Worker 和主线程之间只传递由字符串、数字、布尔值组成的新建 `UTSJSONObject` 消息，不跨线程传递自定义业务对象。
 
-1. Worker 在 `uni.env.CACHE_PATH/uni-app-x-wgt/staging` 对应的本地绝对目录下，使用事务序号和 UUID 创建本次安装独占的 `txn-*` 目录，不会清理其他事务目录，iOS 和 Android 在进入 Worker 前分别使用 `UTSiOS.convert2AbsFullPath`、`UTSAndroid.convert2AbsFullPath` 转换输入路径和 staging 根。真实磁盘文件直接交给 `uni-zstd-decompress`，不产生输入副本；Android APK asset、`content://` 等不能由 `java.io.File` 直接打开、但可由 `uni-fileSystemManager` 读取的输入，才会通过 `copyFileSync` 流式复制一次到本次事务的 `input.wgt`。随后 `decompressFile` 将本地输入生成到本次事务唯一的 `payload.zip`。文件后缀不参与判断，流程不读取或构造完整文件的 `ArrayBuffer`。
-2. Worker 使用 `unzipSync` 在当前 Worker 中完成 ZIP 解压；返回成功后继续校验，返回失败后清理本次事务并结束。
+1. Worker 在 `uni.env.CACHE_PATH/uni-app-x-wgt/staging` 对应的本地绝对目录下，使用事务序号和 UUID 创建本次安装独占的 `txn-*` 目录，不会清理其他事务目录，iOS、Android、Harmony 在进入 Worker 前分别使用 `UTSiOS.convert2AbsFullPath`、`UTSAndroid.convert2AbsFullPath`、`UTSHarmony.convert2AbsFullPath` 转换输入路径和 staging 根。真实磁盘文件直接交给 `uni-zstd-decompress`，不产生输入副本；Android APK asset、`content://` 等不能由 `java.io.File` 直接打开、但可由 `uni-fileSystemManager` 读取的输入，才会通过 `copyFileSync` 流式复制一次到本次事务的 `input.wgt`。随后 `decompressFile` 将本地输入生成到本次事务唯一的 `payload.zip`。文件后缀不参与判断，流程不读取或构造完整文件的 `ArrayBuffer`。
+2. iOS、Android Worker 使用 `unzipSync` 完成 ZIP 解压；Harmony Worker 使用异步 `unzip`，在成功回调后继续校验。两种流程都在安装 Worker 中处理，失败后清理本次事务并结束。
 3. Worker 将 ZIP 解压到本次事务的 `unzip` 目录，并递归定位 `manifest.json` 所在的资源目录，因此支持资源直接位于解压根目录、`www/<resource>`、`appid/<resource>` 和 `appid/www/<resource>` 等布局。完整包目录必须直接包含 `manifest.json`、`app-config.js` 和 `app-service.js`；差量包只保证直接包含 `manifest.json`，必需启动资源在合并后校验。
 4. 每条排队请求真正开始时，主线程一次性取得 Runtime appId、appVersion、compilerRuleVersion、`isSyncDebug`、正式资源根目录与当前激活资源根目录，并随 Worker 的 `start` 消息发送不可变快照。iOS 和 Android 分别通过 `UTSiOS.getResourcePath("")` 与 `UTSAndroid.getResourcePath("")` 获取当前激活资源；必须传入空字符串，返回值本身就是当前 `www` 根目录，不再取父目录。
 5. Worker 对完整包和差量包执行相同的 manifest 字段校验：读取 `id`、`version.name`、`version.code` 和 `uni-app-x.compilerRuleVersion`；`compilerRuleVersion` 接受数值类型或仅含十进制数字的字符串类型，字符串会先转换为数值，缺少或格式不合法时安装失败。Worker 严格比较 manifest.id 与 Runtime appId，并要求 WGT 与 Runtime 的 `compilerRuleVersion` 完全一致。完整包在 `ignoreVersion` 为 `false` 时要求 `version.name` 严格高于 Runtime appVersion，低于或等于 Runtime 版本的完整包以 `103611` 拒绝；`ignoreVersion: true` 跳过完整包和差量包的版本高低判断，不跳过其他 manifest 校验。`version.code` 不参与版本升降级比较。
@@ -42,3 +42,7 @@ public class func setAppPath(_ appId: String, _ versionName: String, _ path: Str
 | `103622` | `baseVersion` 与升级前使用的 WGT 版本不一致 |
 | `103623` | 当前激活 WGT 资源读取或拷贝失败，底层原因保存在 `cause` |
 | `103624` | 差量资源删除、覆盖或合并失败，底层原因保存在 `cause` |
+
+Harmony 使用 `UTSHarmony` 的现有平台接口，staging 与 iOS、Android 一致，使用应用 `CACHE_PATH` 下的 `uni-app-x-wgt/staging` 并转换为绝对路径（Harmony ArkTS 通过 Runtime 的 `getEnv().CACHE_PATH` 读取缓存目录）；候选目录通过 rename 交接到版本化资源目录，要求两者位于同一文件系统。初始差量基准读取 `getSelectedWgtResourcePath()`；未重启连续安装时，插件使用本实例最近成功登记的版本和资源路径。安装成功不自动重启，调用方可在回调后调用 `getApp().restart()` 生效。Harmony 不执行固定目录替换或 Android DEX 保留逻辑。
+
+Harmony 与 iOS、Android 使用相同的 ZIP + Zstandard WGT 格式。Worker 调用 `uni.__zstdDecompressFile` 后继续 ZIP 解压、校验、合并和登记；临时普通 ZIP 绕过开关及相关消息字段已删除。使用根目录脚本重新生成全量、差量测试包后，需重新编译安装基座。

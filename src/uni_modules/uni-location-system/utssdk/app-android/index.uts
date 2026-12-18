@@ -148,7 +148,11 @@ export class UniLocationSystemProviderImpl implements UniLocationSystemProvider,
 	override onProviderDisabled(param0 : string) : void {
 		this.locationUpdateErrorCallback?.(new GetLocationFailImpl(1505003))
 	}
-	override onLocationChanged(param0 : List<Location>) : void {
+	// Android 12+ 即使只有一个位置也可能通过列表回调下发。
+	override onLocationChanged(locations : List<Location>) : void {
+		locations.forEach((location : Location) => {
+			this.onLocationChanged(location)
+		})
 	}
 	override onLocationChanged(location : Location) : void {
 		let ret = {

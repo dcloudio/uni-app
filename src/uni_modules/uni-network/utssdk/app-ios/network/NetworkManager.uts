@@ -23,6 +23,7 @@ import { Int } from 'Swift';
 import { NetworkUtil } from './utils/NetworkUtil.uts';
 
 class NetworkRequestListener {
+	public enableChunked: boolean = false;
 	@UTSiOS.keyword("weak")
 	public task: AnyObject | null = null;
 
@@ -66,14 +67,10 @@ class NetworkRequestTaskImpl implements RequestTask {
 	private requestTaskOnChunkReceivedCallbackCount: number = 0
 	private semaphore = DispatchSemaphore(value = 1)
 
-	private task : URLSessionDataTask | null = null;
-	constructor(task : URLSessionDataTask | null) {
-		this.task = task;
-		super();
-	}
+	public handle : RequestHandle | null = null;
 
 	public abort() {
-		this.task?.cancel()
+		this.handle?.cancel()
 		UTSiOS.destroyInstance(this)
 	}
 
@@ -113,41 +110,32 @@ class NetworkRequestTaskImpl implements RequestTask {
 }
 
 class NetworkManager implements URLSessionDataDelegate {
-	private static instance : NetworkManager | null = null;
-	private enableChunked: boolean = false;
-	private enableQuic: boolean = false;
-	private lastQuicState: boolean | null  = null;
+	private static instance = new NetworkManager();
+	private retrier = new RequestRetrier();
+	// 未收到响应时服务端也可能已经处理了 POST。
+	private readonly retryOnConnectionFailure : boolean = true;
+	private sessionLock = DispatchSemaphore(value = 1);
 	private session : URLSession | null = null;
 
-	private taskMap : Map<URLSessionTask, NetworkRequestListener> = new Map<URLSessionDataTask, NetworkRequestListener>();
-
 	public static getInstance() : NetworkManager {
-		if (this.instance == null) {
-			this.instance = new NetworkManager();
-		}
-		return this.instance!;
+		return this.instance;
 	}
 
 
 	public request<T>(param : RequestOptions<T>, listener : NetworkRequestListener) : RequestTask {
-		let currentQuicState = param.enableQuic ?? false
-		this.enableQuic = currentQuicState
-		this.lastQuicState = currentQuicState
-
 		let request = this.createRequest(param);
-		this.enableChunked = param.enableChunked ?? false
+		const requestTask = new NetworkRequestTaskImpl();
 		if (request == null) {
 			let error = new NSError(domain = "invalid URL", code = 600009);
 			listener.onFail(error);
-			let task = new NetworkRequestTaskImpl(null);
-			listener.task = task;
-			return task;
+			return requestTask;
 		}
 
+		this.sessionLock.wait();
 		if (this.session == null) {
 
 			let urlSessionConfig = URLSessionConfiguration.default;
-			if (this.enableQuic) {
+			if (param.enableQuic == true) {
 				urlSessionConfig.requestCachePolicy = NSURLRequest.CachePolicy.reloadIgnoringLocalCacheData
 				urlSessionConfig.waitsForConnectivity = true
 				urlSessionConfig.httpShouldSetCookies = false
@@ -155,13 +143,11 @@ class NetworkManager implements URLSessionDataDelegate {
 
 			this.session = new URLSession(configuration = urlSessionConfig, delegate = this, delegateQueue = OperationQueue.current);
 		}
-		let task = this.session?.dataTask(with = request!);
-		task?.resume();
-		if (task != null) {
-			this.taskMap.set(task!, listener);
-		}
-		let requestTask = new NetworkRequestTaskImpl(task);
+		const session = this.session!;
+		this.sessionLock.signal();
+		listener.enableChunked = param.enableChunked ?? false;
 		listener.task = requestTask;
+		requestTask.handle = this.retrier.start(session, request!, listener, this.retryOnConnectionFailure);
 		return requestTask;
 	}
 
@@ -293,7 +279,7 @@ class NetworkManager implements URLSessionDataDelegate {
 		}
 
 		if (UTSiOS.available("iOS 15.0, *")) {
-			request.assumesHTTP3Capable = this.enableQuic
+			request.assumesHTTP3Capable = param.enableQuic ?? false
 		}
 		return request;
 	}
@@ -359,13 +345,16 @@ class NetworkManager implements URLSessionDataDelegate {
 
 
 	//mark --- URLSessionDataDelegate
+	urlSession(session : URLSession, @argumentLabel("") task : URLSessionTask, @argumentLabel("didFinishCollecting") metrics : URLSessionTaskMetrics) {
+		this.retrier.record(task, metrics);
+	}
 
 	urlSession(session : URLSession, @argumentLabel("") task : URLSessionTask, @argumentLabel("didSendBodyData") bytesSent : Int64, @argumentLabel("") totalBytesSent : Int64, @argumentLabel("") totalBytesExpectedToSend : Int64) {
 		//todo 原生的onDataSent貌似没实现 ，考虑删掉这个回调。
 	}
 	urlSession(session : URLSession, @argumentLabel("") dataTask : URLSessionDataTask, @argumentLabel("didReceive") response : URLResponse, @argumentLabel("") @escaping completionHandler : (dis : URLSession.ResponseDisposition) => void) {
 		// response开始的时候的header回调
-		let listener = this.taskMap.get(dataTask);
+		const listener = this.retrier.response(dataTask) as NetworkRequestListener | null;
 		if (listener != null) {
 			let httpResponse : HTTPURLResponse = response as HTTPURLResponse;
 			let statusCode = new NSNumber(value = httpResponse.statusCode);
@@ -389,9 +378,9 @@ class NetworkManager implements URLSessionDataDelegate {
 	}
 
 	urlSession(session : URLSession, @argumentLabel("") dataTask : URLSessionDataTask, @argumentLabel("didReceive") data : Data) {
-		let listener = this.taskMap.get(dataTask);
+		const listener = this.retrier.response(dataTask) as NetworkRequestListener | null;
 		listener?.onDataReceived(data);
-		if (this.enableChunked && listener != null) {
+		if (listener != null && listener!.enableChunked) {
 		    if (listener!.task != null && listener!.task instanceof NetworkRequestTaskImpl) {
 				const task = listener!.task! as NetworkRequestTaskImpl
 				task.chunkReceivedListeners.forEach((value : RequestTaskOnChunkReceivedCallback, key : number) => {
@@ -405,14 +394,15 @@ class NetworkManager implements URLSessionDataDelegate {
 	}
 
 	urlSession(session : URLSession, @argumentLabel("") task : URLSessionTask, @argumentLabel("didCompleteWithError") error : NSError | null) {
-		let listener = this.taskMap.get(task);
-
-		if (error != null) {
-			listener?.onFail(error as NSError);
+		const result = this.retrier.complete(session, task, error);
+		if (result == null) return;
+		const listener = result!.listener as NetworkRequestListener;
+		const failure = result!.error;
+		if (failure != null) {
+			listener.onFail(failure!);
 		} else {
-			listener?.onFinished(task.response as HTTPURLResponse);
+			listener.onFinished(task.response as HTTPURLResponse);
 		}
-		this.taskMap.delete(task);
 	}
 	//todo 暂时证书验证先不实现。
 	// urlSession( session: URLSession, @argumentLabel("didReceive") challenge: URLAuthenticationChallenge, @escaping completionHandler:(dis:URLSession.AuthChallengeDisposition, credentiual:URLCredential)=>void) {

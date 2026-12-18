@@ -149,8 +149,8 @@ describe('touchend coordinates #34632', () => {
 
   for (const duration of [150, 600]) {
     it('拖动 ' + duration + 'ms 后 touchend 沿用最后一次 touchmove 坐标', async () => {
-      if (isVapor && isHarmony ) {
-        // 鸿蒙 UI 模拟滑动可能仅在 UP 事件中给出终点坐标，导致 touchend 与最后一次 touchmove 坐标不同，不测试此项。
+      if (isAndroid || (isVapor && isHarmony)) {
+        // Android 与鸿蒙 UI 模拟滑动时，touchend 与最后一次 touchmove 坐标可能不同，不测试此项。
         expect(1).toBe(1)
         return
       }

@@ -33,6 +33,16 @@ describe("pull-down-refresh", () => {
   });
 
   if (!isWeb) {
+    it("首次主动下拉刷新加载列表后应停在页面顶部 #36217", async () => {
+      await page.waitFor(async () => (await page.$$('.text')).length >= 20)
+      expect(await page.data('data.startPullDownRefreshStaus')).toBe(true)
+      expect(await page.data('data.pulldownRefreshTriggered')).toBe(true)
+
+      // 列表变长时偏移可能短暂归零，等刷新收起动画结束后再检查最终位置。
+      await page.waitFor(500)
+      expect(Math.abs(await page.scrollTop())).toBeLessThanOrEqual(1)
+    })
+
     it("trigger pulldown refresh by swipe", async () => {
       await page.waitFor('view')
       await page.waitFor(4000)

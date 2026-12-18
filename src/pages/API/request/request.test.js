@@ -244,6 +244,14 @@ describe('ExtApi-Request', () => {
     })
   }
 
+  it('Check HTTP/2.0', async () => {
+    await setPageData({ res: '' })
+    await page.callMethod('sendH2Request')
+    await page.waitFor(async () => (await page.data('data.res')) !== '')
+    const response = JSON.parse(await page.data('data.res'))
+    expect(response.data.split('\n', 1)[0].trim()).toBe('HTTP/2.0')
+  })
+
   it('gzip-test', async () => {
     res = await page.callMethod('sendGzipRequest')
     await page.waitFor(2000);

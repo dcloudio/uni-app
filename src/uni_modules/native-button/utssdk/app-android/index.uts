@@ -1,3 +1,4 @@
+import WeakReference from "java.lang.ref.WeakReference"
 import Button  from "android.widget.Button"
 import { INativeButtonContext, CreateNativeButtonContext } from "../interface.uts"
 
@@ -44,13 +45,13 @@ export class NativeButton {
 
 
 class NativeButtonContext implements INativeButtonContext {
-  private element : UniElement | null = null
+  private elementRef : WeakReference<UniElement> | null = null
 
 	constructor(element : UniElement) {
-		this.element = element
+		this.elementRef = new WeakReference(element)
 	}
 	updateText(text : string) {
-    let button = this.element?.getAndroidView()
+    let button = this.elementRef?.get()?.getAndroidView()
     if(null != button){
       (button as Button).setText(text)
     }

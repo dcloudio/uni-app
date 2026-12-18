@@ -100,8 +100,10 @@ class SimpleNetworkListener<T> extends NetworkRequestListener {
 			errCode = 602001;
 		}
 
+		const sourceError = new SourceError(cause);
+		sourceError.code = Number.from(code);
 		let failResult = new RequestFailImpl(getErrcode(Number.from(errCode)));
-		failResult.cause = new SourceError(cause);
+		failResult.cause = sourceError;
 
 		let fail = kParam?.fail;
 		let complete = kParam?.complete;

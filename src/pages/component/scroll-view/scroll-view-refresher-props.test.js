@@ -5,6 +5,7 @@ const PAGE_PATH = '/pages/component/scroll-view/scroll-view-refresher-props'
 const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase()
 const isMP = platformInfo.startsWith('mp')
 const isAndroid = platformInfo.startsWith('android')
+const isApp = isAndroid || platformInfo.startsWith('ios') || platformInfo.startsWith('harmony')
 const isVapor = process.env.UNI_APP_X_DOM2 === 'true'
 
 describe('scroll-view-refresher-props', () => {
@@ -81,4 +82,18 @@ describe('scroll-view-refresher-props', () => {
     })
   }
 
+  if (isApp) {
+    it('首次主动下拉刷新时的白色指示器截图 #35348', async () => {
+      // 重新进入页面，确保这是当前控件的首次刷新。
+      page = await program.reLaunch(PAGE_PATH)
+      await page.waitFor('#refresher-scroll-view')
+      await page.callMethod('prepareWhiteRefresherForTest')
+      await page.waitFor(100)
+      await page.callMethod('handleRefresherTriggeredChange', true)
+      // 展开后、自动收起前截取可视区，供人工审核指示器颜色。
+      await page.waitFor(500)
+      const image = await program.screenshot()
+      expect(image).toSaveImageSnapshot()
+    })
+  }
 })

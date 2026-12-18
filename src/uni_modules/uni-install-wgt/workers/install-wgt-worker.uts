@@ -8,6 +8,14 @@ import MessageDigest from 'java.security.MessageDigest'
 import UUID from 'java.util.UUID'
 // #endif
 
+// #ifdef APP-HARMONY
+import fs from '@ohos.file.fs'
+import util from '@ohos.util'
+import cryptoFramework from '@ohos.security.cryptoFramework'
+import { normalizeHarmonyMessage } from '../utssdk/harmony-message.uts'
+
+// #endif
+
 export class InstallWgtWorker extends WorkerTaskImpl {
 	private transactionId: number = 0
 	private zipFilePath: string = ''
@@ -30,6 +38,7 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 	private differentialBaseVersion: string = ''
 	private differentialDeleteFiles: string[] = []
 	private finished: boolean = false
+	private ownsTxn: boolean = false
 	private lastFileSystemErrorMessage: string = ''
 
 	constructor() {
@@ -40,11 +49,20 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 	}
 
 	override onMessage(message: any): void {
+		// #ifdef APP-HARMONY
+		const payload = normalizeHarmonyMessage(message)
+		if (payload == null) {
+			this.failInvalidMessage('Worker start message must be an object')
+			return
+		}
+		// #endif
+		// #ifndef APP-HARMONY
 		if (!(message instanceof UTSJSONObject)) {
 			this.failInvalidMessage('Worker start message must be a UTSJSONObject')
 			return
 		}
 		const payload = message
+		// #endif
 		const type = payload.getString('type')
 		const messageTransactionId = payload.getNumber('transactionId')
 		if (type == null || messageTransactionId == null) {
@@ -61,7 +79,24 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 				this.failInvalidMessage('Worker received a duplicate start message')
 				return
 			}
+			// #ifndef APP-IOS
+			try {
+				this.start(payload, messageTransactionId)
+			} catch (error) {
+				const cause: string = error.message ?? 'Installation Worker failed'
+				// #ifdef APP-ANDROID
+				// The transaction can hold the previous www during sync-debug placement.
+				if (this.isSyncDebug && this.ownsTxn && this.resourcePathExists(this.txnPath + '/old-www')) {
+					this.terminalFailure(103612, '', cause)
+					return
+				}
+				// #endif
+				this.cleanupAndFail(103612, '', cause)
+			}
+			// #endif
+			// #ifdef APP-IOS
 			this.start(payload, messageTransactionId)
+			// #endif
 			return
 		}
 		this.failInvalidMessage('Worker start message type is invalid')
@@ -106,7 +141,7 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 		this.unzipPath = this.txnPath + '/unzip'
 		this.decompressedZipPath = this.txnPath + '/payload.zip'
 		const inputIsLocalFile = this.isFile(this.zipFilePath)
-		// #ifdef APP-IOS
+		// #ifndef APP-ANDROID
 		if (!inputIsLocalFile) {
 			this.terminalFailure(1030601, '')
 			return
@@ -128,8 +163,9 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 			)
 			return
 		}
+		this.ownsTxn = true
 		if (!this.ensureDirectory(this.txnPath)) {
-			this.terminalFailure(
+			this.cleanupAndFail(
 				103602,
 				'installWgt:fail unable to create the staging transaction directory',
 				this.fileSystemFailureCause(this.txnPath)
@@ -151,13 +187,53 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 			return
 		}
 
+		// #ifdef APP-HARMONY
+		let decompressResult: DecompressFileResult
+		try {
+			// Provider failures normally use the result below. Only unexpected
+			// synchronous exceptions take this catch path.
+			decompressResult = this.decompressWgt()
+		} catch (error) {
+			this.cleanupAndFail(103606, error.message ?? '')
+			return
+		}
+		// #endif
+		// #ifndef APP-HARMONY
 		const decompressResult = this.decompressWgt()
+		// #endif
 		if (decompressResult.success != true) {
 			this.cleanupAndFail(103606, decompressResult.errMsg)
 			return
 		}
 		this.decompressedZipPath = decompressResult.outputPath
 
+		// #ifdef APP-HARMONY
+		// Keep extraction in this Worker, using the API available before API 26.
+		try {
+			const unzipOptions: UnzipFileOptions = {
+				zipFilePath: this.decompressedZipPath,
+				targetPath: this.unzipPath,
+				success: (_) => {
+					if (this.finished) {
+						return
+					}
+					try {
+						this.validateAndInstall()
+					} catch (error) {
+						this.cleanupAndFail(103612, '', error.message ?? 'Harmony resource validation failed')
+					}
+				},
+				fail: (error) => {
+					this.cleanupAndFail(103607, error.errMsg ?? '')
+				},
+				complete: null
+			}
+			uni.getFileSystemManager().unzip(unzipOptions)
+		} catch (error) {
+			this.cleanupAndFail(103607, error.message ?? '')
+		}
+		// #endif
+		// #ifndef APP-HARMONY
 		const unzipOption: UnzipSyncOptions = {
 			zipFilePath: this.decompressedZipPath,
 			targetPath: this.unzipPath
@@ -168,6 +244,16 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 			return
 		}
 		this.validateAndInstall()
+		// #endif
+	}
+
+	private parseManifest(content: string): UTSJSONObject | null {
+		// #ifdef APP-HARMONY
+		return UTS.JSON.parseObject<UTSJSONObject>(content)
+		// #endif
+		// #ifndef APP-HARMONY
+		return JSON.parseObject(content)
+		// #endif
 	}
 
 	private validateAndInstall(): void {
@@ -182,7 +268,7 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 			this.cleanupAndFail(103608, '')
 			return
 		}
-		const manifest = JSON.parseObject(manifestContent)
+		const manifest = this.parseManifest(manifestContent)
 		if (manifest == null) {
 			this.cleanupAndFail(103613, '')
 			return
@@ -283,7 +369,8 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 
 		const deleteFiles: string[] = []
 		if (appWgtuKeys.indexOf('deleteFiles') >= 0) {
-			const rawDeleteFiles = appWgtu.getArray('deleteFiles')
+			// UTS emits Object for ArkTS and Any for Kotlin. Check each entry below.
+			const rawDeleteFiles = appWgtu.getArray<any>('deleteFiles')
 			if (rawDeleteFiles == null) {
 				this.cleanupAndFail(103621, '')
 				return false
@@ -328,7 +415,7 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 			)
 			return null
 		}
-		const currentManifest = JSON.parseObject(currentManifestContent)
+		const currentManifest = this.parseManifest(currentManifestContent)
 		const currentVersion = currentManifest?.getJSON('version')
 		const currentVersionName = currentVersion?.getString('name')
 		const currentVersionCode = currentVersion != null
@@ -384,7 +471,7 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 		}
 		const mergedManifestPath = this.appendPath(mergedResourcePath, 'manifest.json')
 		const mergedManifestContent = this.readUtf8File(mergedManifestPath)
-		if (mergedManifestContent == null || JSON.parseObject(mergedManifestContent) == null) {
+		if (mergedManifestContent == null || this.parseManifest(mergedManifestContent) == null) {
 			this.cleanupAndFail(
 				103624,
 				'',
@@ -436,6 +523,9 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 			this.cleanupAndFail(103604, '')
 			return
 		}
+		// The fixed-www placement below is implemented for iOS/Android only.
+		// Harmony keeps its versioned placement and Runtime registration.
+		// #ifndef APP-HARMONY
 		if (this.isSyncDebug) {
 			const stagingWwwPath = this.txnPath + '/www'
 			if (!this.renameResource(this.unzippedResourcePath, stagingWwwPath) || !this.isDirectory(stagingWwwPath) || this.isDirectory(this.unzippedResourcePath)) {
@@ -491,10 +581,11 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 
 			this.removeDirectoryIfPresent(oldWwwBackupPath)
 			this.removeDirectoryIfPresent(this.txnPath)
-			this.terminalSuccess(finalWwwPath)
+			this.terminalSuccess(finalWwwPath, false)
 			return
 			// #endif
 		}
+		// #endif
 
 		const resourceId = this.createUnusedResourceId(this.rootPath)
 		const candidatePath = this.txnPath + '/' + resourceId
@@ -517,26 +608,37 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 		}
 
 		this.removeDirectoryIfPresent(this.txnPath)
-		this.terminalSuccess(finalPath + '/www')
+		this.terminalSuccess(finalPath + '/www', true)
 	}
 
-	private terminalSuccess(resourcePath: string): void {
+	private terminalSuccess(resourcePath: string, requiresAppPathRegistration: boolean): void {
 		if (this.finished) {
 			return
 		}
 		this.finished = true
-		this.postMessage({
+		const terminalPayload = {
 			type: 'terminal-success',
 			transactionId: this.transactionId,
 			appId: this.appId,
 			versionName: this.versionName,
 			resourcePath,
-			isSyncDebug: this.isSyncDebug,
-		}, options = null)
+			requiresAppPathRegistration,
+		}
+		// #ifdef APP-IOS
+		this.postMessage(terminalPayload, options = null)
+		// #endif
+		// #ifndef APP-IOS
+		this.postMessage(terminalPayload, null)
+		// #endif
 	}
 
 	private cleanupAndFail(code: number, message: string, cause: string = ''): void {
-		this.removeDirectoryIfPresent(this.txnPath)
+		if (this.finished) {
+			return
+		}
+		if (this.ownsTxn) {
+			this.removeDirectoryIfPresent(this.txnPath)
+		}
 		this.terminalFailure(code, message, cause)
 	}
 
@@ -545,13 +647,19 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 			return
 		}
 		this.finished = true
-		this.postMessage({
+		const terminalPayload = {
 			type: 'terminal-failure',
 			transactionId: this.transactionId,
 			code,
 			message,
 			cause,
-		}, options = null)
+		}
+		// #ifdef APP-IOS
+		this.postMessage(terminalPayload, options = null)
+		// #endif
+		// #ifndef APP-IOS
+		this.postMessage(terminalPayload, null)
+		// #endif
 	}
 
 	private failInvalidMessage(cause: string): void {
@@ -564,6 +672,21 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 
 	private ensureDirectory(path: string): boolean {
 		this.lastFileSystemErrorMessage = ''
+		// #ifdef APP-HARMONY
+		try {
+			if (!fs.accessSync(path)) {
+				fs.mkdirSync(path, true)
+			}
+			if (this.isDirectory(path)) {
+				return true
+			}
+			this.lastFileSystemErrorMessage = 'path is not a directory: ' + path
+		} catch (error) {
+			this.lastFileSystemErrorMessage = error.message ?? 'mkdir failed'
+		}
+		return false
+		// #endif
+		// #ifndef APP-HARMONY
 		if (this.isDirectory(path)) {
 			return true
 		}
@@ -603,10 +726,23 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 			return false
 		}
 		// #endif
+		// #endif
 	}
 
 	private removeDirectoryIfPresent(path: string): boolean {
 		this.lastFileSystemErrorMessage = ''
+		// #ifdef APP-HARMONY
+		try {
+			if (fs.accessSync(path)) {
+				uni.getFileSystemManager().rmdirSync(path, true)
+			}
+			return !fs.accessSync(path)
+		} catch (error) {
+			this.lastFileSystemErrorMessage = error.message ?? 'rmdir failed'
+			return false
+		}
+		// #endif
+		// #ifndef APP-HARMONY
 		if (!this.isDirectory(path)) {
 			return true
 		}
@@ -642,6 +778,7 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 			return false
 		}
 		// #endif
+		// #endif
 	}
 
 	private fileSystemFailureCause(path: string): string {
@@ -652,6 +789,14 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 
 	/** Checks only local filesystem paths; Android APK assets are handled separately. */
 	private isDirectory(path: string): boolean {
+		// #ifdef APP-HARMONY
+		try {
+			return fs.lstatSync(path).isDirectory()
+		} catch (error) {
+			return false
+		}
+		// #endif
+
 		// #ifdef APP-ANDROID
 		return new File(path).isDirectory() == true
 		// #endif
@@ -666,6 +811,14 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 	}
 
 	private isFile(path: string): boolean {
+		// #ifdef APP-HARMONY
+		try {
+			return fs.lstatSync(path).isFile()
+		} catch (error) {
+			return false
+		}
+		// #endif
+
 		// #ifdef APP-ANDROID
 		return new File(path).isFile() == true
 		// #endif
@@ -750,6 +903,15 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 	// #endif
 
 	private readDirectory(path: string): string[] | null {
+		// #ifdef APP-HARMONY
+		try {
+			return fs.listFileSync(path)
+		} catch (error) {
+			this.lastFileSystemErrorMessage = error.message ?? 'list directory failed'
+			return null
+		}
+		// #endif
+
 		// #ifdef APP-ANDROID
 		try {
 			return uni.getFileSystemManager().readdirSync(path)
@@ -805,7 +967,7 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 			return null
 		}
 		try {
-			return uni.getFileSystemManager().readdirSync(path)
+			return this.readDirectory(path)
 		} catch (error) {
 			return null
 		}
@@ -883,37 +1045,52 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 
 	private isResourceSourceDirectoryEntry(rootPath: string, relativePath: string): boolean {
 		const entryPath = this.appendPath(rootPath, relativePath)
-		// #ifdef APP-IOS
-		return this.isDirectory(entryPath)
-		// #endif
-
 		// #ifdef APP-ANDROID
-		if (this.androidAssetRelativePath(entryPath) == null) {
-			return this.isDirectory(entryPath)
+		if (this.androidAssetRelativePath(entryPath) != null) {
+			// AssetManager.list cannot distinguish an empty directory from a missing
+			// path. Confirm the entry exists in its parent before checking its type.
+			const separatorIndex = relativePath.lastIndexOf('/')
+			const parentRelativePath = separatorIndex >= 0
+				? relativePath.substring(0, separatorIndex.toInt())
+				: ''
+			const entry = separatorIndex >= 0
+				? relativePath.substring((separatorIndex + 1).toInt())
+				: relativePath
+			const parentPath = parentRelativePath.length > 0
+				? this.appendPath(rootPath, parentRelativePath)
+				: rootPath
+			const parentEntries = this.readResourceSourceDirectory(parentPath)
+			return parentEntries != null && parentEntries.indexOf(entry) >= 0
+				&& this.readResourceSourceDirectory(entryPath) != null
 		}
-
-		// AssetManager.list cannot distinguish an empty directory from a missing
-		// path. Confirm the entry exists in its parent before checking its type.
-		const separatorIndex = relativePath.lastIndexOf('/')
-		const parentRelativePath = separatorIndex >= 0
-			? relativePath.substring(0, separatorIndex.toInt())
-			: ''
-		const entry = separatorIndex >= 0
-			? relativePath.substring((separatorIndex + 1).toInt())
-			: relativePath
-		const parentPath = parentRelativePath.length > 0
-			? this.appendPath(rootPath, parentRelativePath)
-			: rootPath
-		const parentEntries = this.readResourceSourceDirectory(parentPath)
-		if (parentEntries == null || parentEntries.indexOf(entry) < 0) {
-			return false
-		}
-		return this.readResourceSourceDirectory(this.appendPath(parentPath, entry)) != null
 		// #endif
+		return this.isDirectory(entryPath)
 	}
 
 	private copyResourceFileReplacing(sourcePath: string, targetPath: string): boolean {
 		this.lastFileSystemErrorMessage = ''
+		// #ifdef APP-HARMONY
+		try {
+			if (!this.isFile(sourcePath)) {
+				this.lastFileSystemErrorMessage = 'copy source is not a regular file: ' + sourcePath
+				return false
+			}
+			const expectedSize = fs.statSync(sourcePath).size
+			if (!this.removeResourceItemIfPresent(targetPath)
+				|| !this.ensureDirectory(this.resourceParentPath(targetPath))) {
+				return false
+			}
+			fs.copyFileSync(sourcePath, targetPath)
+			if (this.isFile(targetPath) && fs.statSync(targetPath).size == expectedSize) {
+				return true
+			}
+			this.lastFileSystemErrorMessage = 'copy length verification failed: ' + targetPath
+		} catch (error) {
+			this.lastFileSystemErrorMessage = error.message ?? 'copy resource failed'
+		}
+		return false
+		// #endif
+		// #ifndef APP-HARMONY
 		if (!this.removeResourceItemIfPresent(targetPath)) {
 			return false
 		}
@@ -971,13 +1148,32 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 		}
 		// #endif
 		return true
+		// #endif
 	}
 
 	private removeResourceItemIfPresent(path: string): boolean {
 		this.lastFileSystemErrorMessage = ''
+		// #ifdef APP-HARMONY
+		try {
+			if (fs.accessSync(path)) {
+				if (this.isDirectory(path)) {
+					uni.getFileSystemManager().rmdirSync(path, true)
+				} else {
+					fs.unlinkSync(path)
+				}
+			}
+			return !fs.accessSync(path)
+		} catch (error) {
+			this.lastFileSystemErrorMessage = error.message ?? 'remove resource failed'
+			return false
+		}
+		// #endif
+
+		// #ifndef APP-HARMONY
 		if (!this.resourcePathExists(path)) {
 			return true
 		}
+		// #endif
 
 		// #ifdef APP-ANDROID
 		try {
@@ -1017,6 +1213,14 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 	}
 
 	private resourcePathExists(path: string): boolean {
+		// #ifdef APP-HARMONY
+		try {
+			return fs.accessSync(path)
+		} catch (error) {
+			return false
+		}
+		// #endif
+
 		// #ifdef APP-ANDROID
 		return new File(path).exists() == true
 		// #endif
@@ -1028,7 +1232,7 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 
 	private resourceParentPath(path: string): string {
 		const separatorIndex = path.lastIndexOf('/')
-		return separatorIndex > 0 ? path.substring(0, separatorIndex.toInt()) : path
+		return separatorIndex > 0 ? path.substring(0, separatorIndex) : path
 	}
 
 	// #ifdef APP-IOS
@@ -1117,23 +1321,17 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 	}
 
 	private readUtf8File(path: string): string | null {
-		// #ifdef APP-ANDROID
 		try {
+			// #ifdef APP-HARMONY
+			return this.isFile(path) ? fs.readTextSync(path) : null
+			// #endif
+			// #ifndef APP-HARMONY
 			const content = uni.getFileSystemManager().readFileSync(path, 'utf-8')
 			return typeof content == 'string' ? content : null
+			// #endif
 		} catch (error) {
 			return null
 		}
-		// #endif
-
-		// #ifdef APP-IOS
-		try {
-			const content = uni.getFileSystemManager().readFileSync(path, 'utf-8')
-			return typeof content == 'string' ? content : null
-		} catch (error) {
-			return null
-		}
-		// #endif
 	}
 
 	// #ifdef APP-ANDROID
@@ -1281,7 +1479,7 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 		// The new tree is committed. Cleanup is best-effort and must not undo it.
 		this.removeDirectoryIfPresent(oldWwwBackupPath)
 		this.removeDirectoryIfPresent(this.txnPath)
-		this.terminalSuccess(finalWwwPath)
+		this.terminalSuccess(finalWwwPath, false)
 	}
 
 	private collectAndroidSyncDebugResourcePaths(
@@ -1671,8 +1869,22 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 	// #endif
 
 	private renameResource(sourcePath: string, targetPath: string): boolean {
-		// #ifdef APP-ANDROID
 		this.lastFileSystemErrorMessage = ''
+		// #ifdef APP-HARMONY
+		try {
+			if (fs.accessSync(targetPath)) {
+				this.lastFileSystemErrorMessage = 'rename target already exists: ' + targetPath
+				return false
+			}
+			fs.renameSync(sourcePath, targetPath)
+			return true
+		} catch (error) {
+			this.lastFileSystemErrorMessage = error.message ?? 'rename failed'
+			return false
+		}
+		// #endif
+
+		// #ifdef APP-ANDROID
 		try {
 			uni.getFileSystemManager().renameSync(sourcePath, targetPath)
 			return true
@@ -1687,7 +1899,6 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 		// #endif
 
 		// #ifdef APP-IOS
-		this.lastFileSystemErrorMessage = ''
 		try {
 			UTSiOS.try(FileManager.default.moveItem(atPath = sourcePath, toPath = targetPath))
 			return true
@@ -1703,7 +1914,7 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 	}
 
 	private isInteger(value: number): boolean {
-		return value.toInt() == value
+		return Math.abs(value % 1) <= 0
 	}
 
 	private isSafeAppId(value: string): boolean {
@@ -1727,10 +1938,16 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 			return stringValue
 		}
 		const numberValue = version.getNumber('code')
-		if (numberValue == null || numberValue < 0 || !this.isInteger(numberValue)) {
+		if (numberValue == null || numberValue < 0) {
 			return null
 		}
-		return numberValue.toInt().toString()
+		// #ifdef APP-HARMONY
+		return this.isInteger(numberValue) ? numberValue.toString() : null
+		// #endif
+		// #ifndef APP-HARMONY
+		const intValue = numberValue.toInt()
+		return intValue == numberValue! ? intValue.toString() : null
+		// #endif
 	}
 
 	private normalizeCompilerRuleVersion(uniAppX: UTSJSONObject): number | null {
@@ -1766,6 +1983,10 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 	}
 
 	private createInstallNonce(): string {
+		// #ifdef APP-HARMONY
+		return util.generateRandomUUID().toLowerCase()
+		// #endif
+
 		// #ifdef APP-IOS
 		return new UUID().uuidString.lowercased()
 		// #endif
@@ -1776,6 +1997,19 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 	}
 
 	private md5(value: string): string {
+		// #ifdef APP-HARMONY
+		const md = cryptoFramework.createMd('MD5')
+		const input: cryptoFramework.DataBlob = { data: new util.TextEncoder().encodeInto(value) }
+		md.updateSync(input)
+		const digest = md.digestSync().data
+		let result = ''
+		for (const byte of digest) {
+			const hex = byte.toString(16)
+			result += hex.length == 1 ? '0' + hex : hex
+		}
+		return result
+		// #endif
+
 		// #ifdef APP-IOS
 		const data = value.data(using = String.Encoding.utf8)!
 		const digest = new Array<UInt8>(repeating = 0, count = new Int(CC_MD5_DIGEST_LENGTH))
@@ -1830,8 +2064,9 @@ export class InstallWgtWorker extends WorkerTaskImpl {
 		const rightParts = right.split('.')
 		const length = leftParts.length > rightParts.length ? leftParts.length : rightParts.length
 		for (let i = 0; i < length; i++) {
-			const leftPart = this.normalizeVersionPart(leftParts[i] ?? '0')
-			const rightPart = this.normalizeVersionPart(rightParts[i] ?? '0')
+			// A native array can throw on an out-of-bounds read.
+			const leftPart = i < leftParts.length ? this.normalizeVersionPart(leftParts[i]) : '0'
+			const rightPart = i < rightParts.length ? this.normalizeVersionPart(rightParts[i]) : '0'
 			if (leftPart.length != rightPart.length) {
 				return leftPart.length < rightPart.length ? -1 : 1
 			}

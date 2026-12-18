@@ -40,9 +40,9 @@ function compileWorker(platform) {
   const active = [true];
   const lines = [];
   for (const line of workerSource.split('\n')) {
-    const conditional = line.match(/^\s*\/\/ #ifdef (\S+)/);
+    const conditional = line.match(/^\s*\/\/ #(ifdef|ifndef) (\S+)/);
     if (conditional) {
-      active.push(active[active.length - 1] && conditional[1] === platform);
+      active.push(active[active.length - 1] && ((conditional[2] === platform) === (conditional[1] === 'ifdef')));
     } else if (/^\s*\/\/ #endif/.test(line)) {
       assert.ok(active.length > 1, 'balanced platform directives');
       active.pop();
@@ -55,7 +55,12 @@ function compileWorker(platform) {
     lines.join('\n').replace('export class InstallWgtWorker', 'class InstallWgtWorker'),
   );
   const context = vm.createContext({
+    traceHarmonyInstall() {},
+    traceHarmonyResource() {},
     UTSJSONObject: JSONObject,
+    UTS: { JSON: { parseObject(source) {
+      try { return new JSONObject(JSON.parse(source)); } catch { return null; }
+    } } },
     WorkerTaskImpl: class {},
     options: null,
     JSON: {
@@ -65,7 +70,29 @@ function compileWorker(platform) {
     },
   });
   vm.runInContext('Number.prototype.toInt = function () { return Math.trunc(this); };', context);
-  return vm.runInContext(`${javascript}\nInstallWgtWorker`, context);
+  if (platform === 'APP-ANDROID') {
+    // Android's UTSArray indexes throw before a nullish fallback is evaluated.
+    vm.runInContext(`
+      const split = String.prototype.split;
+      String.prototype.split = function (separator, limit) {
+        const parts = split.call(this, separator, limit);
+        if (separator !== '.') return parts;
+        return new Proxy(parts, {
+          get(target, key, receiver) {
+            if (typeof key === 'string' && /^[0-9]+$/.test(key) && Number(key) >= target.length) {
+              throw new RangeError('Version segment index out of bounds');
+            }
+            return Reflect.get(target, key, receiver);
+          },
+        });
+      };
+    `, context);
+  }
+  const Worker = vm.runInContext(`${javascript}\nInstallWgtWorker`, context);
+  // These tests isolate manifest/version rules from diagnostic transport.
+  Worker.prototype.traceHarmony = () => {};
+  Worker.prototype.traceResource = () => {};
+  return Worker;
 }
 
 function manifest(name = '2.1.7', code = '217', extra = {}) {
@@ -121,7 +148,7 @@ function createInstallHarness(Worker, {
   };
   worker.installValidatedResource = (differential) => {
     activations.push({ differential, path: worker.unzippedResourcePath });
-    worker.terminalSuccess(worker.unzippedResourcePath);
+    worker.terminalSuccess(worker.unzippedResourcePath, true);
   };
   worker.postMessage = (message) => messages.push(message);
   return { worker, files, messages, copies, activations, run: () => worker.validateAndInstall() };
@@ -139,7 +166,7 @@ function expectFailure(harness, code, expectedMessage) {
 
 const downgradeMessage = 'differential WGT version must not be lower than the current WGT version';
 
-for (const platform of ['APP-IOS', 'APP-ANDROID']) {
+for (const platform of ['APP-IOS', 'APP-ANDROID', 'APP-HARMONY']) {
   const Worker = compileWorker(platform);
   for (const [name, code] of [['2.1.7', '217'], ['2.1.6', '216'], ['2.1.6', '217'],
     ['2.1.6', '1'], ['2.1.7', '1']]) {
@@ -210,7 +237,10 @@ for (const platform of ['APP-IOS', 'APP-ANDROID']) {
   }
 
   for (const [metadata, code] of [[{}, 103620], [{ baseVersion: '' }, 103621],
-    [{ baseVersion: 'bad' }, 103621], [{ baseVersion: 216 }, 103621]]) {
+    [{ baseVersion: 'bad' }, 103621], [{ baseVersion: 216 }, 103621],
+    [{ baseVersion: '2.1.6', deleteFiles: '/static/logo.png' }, 103621],
+    [{ baseVersion: '2.1.6', deleteFiles: [null] }, 103621],
+    [{ baseVersion: '2.1.6', deleteFiles: ['/static/logo.png', 1] }, 103621]]) {
     test(`${platform}: rejects invalid base metadata ${JSON.stringify(metadata)}`, () => {
       expectFailure(createInstallHarness(Worker, {
         target: manifest('2.1.7', '217', { 'app-wgtu': metadata }),
@@ -254,6 +284,10 @@ for (const platform of ['APP-IOS', 'APP-ANDROID']) {
   }
 
   for (const [base, targetName, comparison] of [
+    ['1.8', '1.8.1', 1],
+    ['1.8.1', '1.8', -1],
+    ['1.8', '1.8.0', 0],
+    ['1.8.0', '1.8', 0],
     ['2.1.9', '2.1.10', 1],
     ['2.1.10', '2.1.9', -1],
     ['2.1.6', '02.01.006', 0],
@@ -279,6 +313,34 @@ for (const platform of ['APP-IOS', 'APP-ANDROID']) {
         }
       }
     });
+  }
+
+  if (platform === 'APP-ANDROID') {
+    for (const hasBackup of [false, true]) {
+      test(`Android: unexpected Worker exception posts failure, old www backup=${hasBackup}`, () => {
+        const worker = new Worker();
+        const messages = [];
+        const removed = [];
+        worker.start = (_, transactionId) => {
+          worker.transactionId = transactionId;
+          worker.txnPath = '/txn';
+          worker.ownsTxn = true;
+          worker.isSyncDebug = hasBackup;
+          throw new Error('unexpected install exception');
+        };
+        worker.resourcePathExists = (file) => hasBackup && file === '/txn/old-www';
+        worker.removeDirectoryIfPresent = (file) => removed.push(file);
+        worker.postMessage = (message) => messages.push(message);
+
+        worker.onMessage(new JSONObject({ type: 'start', transactionId: 1 }));
+        assert.equal(messages.length, 1);
+        assert.equal(messages[0].type, 'terminal-failure');
+        assert.equal(messages[0].transactionId, 1);
+        assert.equal(messages[0].code, 103612);
+        assert.equal(messages[0].cause, 'unexpected install exception');
+        assert.deepEqual(removed, hasBackup ? [] : ['/txn']);
+      });
+    }
   }
 }
 

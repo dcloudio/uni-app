@@ -188,7 +188,13 @@ class Scanner {
                         }
                     }
                     
-                    let rawValue = barcode.rawValue ?? ""
+                    var rawValue = barcode.rawValue ?? ""
+                    if rawValue.isEmpty, let data = rawData {
+                        rawValue = String(data: data, encoding: .utf8) ?? ""
+                        while rawValue.last == "\0" {
+                            rawValue.removeLast()
+                        }
+                    }
                     let format = getBarcodeFormatStr(barcode.format) ?? ""
                     let scanArea = [Int(barcode.frame.origin.x), Int(barcode.frame.origin.y), Int(barcode.frame.width), Int(barcode.frame.height)]
                     if let rawData = barcode.rawData, let rawDataBase64 = barcode.rawData?.base64EncodedString() {

@@ -799,7 +799,7 @@
 			nextList.splice(currentActiveIndex, 1)
 			resetDragState()
 			innerList.value = nextList
-			itemIds.value = itemIds.value.splice(currentActiveIndex, 1)
+			itemIds.value.splice(currentActiveIndex, 1)
 			emitChange()
 			return
 		}
@@ -815,8 +815,6 @@
 
 		resetDragState()
 		innerList.value = nextList
-		const movedId = itemIds.value.splice(currentActiveIndex, 1)[0]
-		itemIds.value.splice(targetIndex, 0, movedId)
 		emitChange()
 	}
 

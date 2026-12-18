@@ -41,6 +41,10 @@
         </view>
       </view>
 
+      <!-- 白底上渐变区域应为纯白色，中间无灰带 -->
+      <text>background-image: linear-gradient(to bottom, #fff, transparent)</text>
+      <view class="common" style="background-color: #fff; background-image: linear-gradient(to bottom, #fff, transparent);"></view>
+
       <!-- 测试控制区域 -->
       <view class="uni-common-mt uni-common-mb">
         <text class="uni-tips">第一个枚举值，'' (空字符串) - 空值情况</text>

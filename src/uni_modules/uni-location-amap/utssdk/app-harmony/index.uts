@@ -6,7 +6,7 @@ import {
   OnLocationChangeCallback, OnLocationChangeErrorCallback,
   StartLocationUpdateOptions, StartLocationUpdateBackgroundOptions, StartLocationUpdateSuccess,
   StopLocationUpdateOptions, StopLocationUpdateSuccess
-} from '@dcloudio/uni-app-x-vapor-runtime'
+} from '@dcloudio/uni-runtime'
 
 class LocationFailure extends UniError implements IGetLocationFail {
   override errCode : LocationErrorCode

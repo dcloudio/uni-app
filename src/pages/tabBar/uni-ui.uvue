@@ -255,6 +255,10 @@
         {
           name: '中间按钮镂空',
           url: '/pages/uni-ui/tab-bar/tab-bar-midbutton-notch'
+        },
+        {
+          name: '窗口自适应(iPhone Duo 风格)',
+          url: '/pages/uni-ui/tab-bar/tab-bar-adaptive'
         }
       ] as Page[]
     },
