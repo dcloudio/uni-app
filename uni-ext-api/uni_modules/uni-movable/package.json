@@ -1,0 +1,28 @@
+{
+  "id": "uni-movable",
+  "displayName": "uni-movable",
+  "version": "1.0.0",
+  "description": "可移动区域和可移动视图",
+  "keywords": ["movable-area", "movable-view"],
+  "engines": { "HBuilderX": "^5.0.0" },
+  "dcloudext": {
+    "type": "uts-vue-component",
+    "sale": { "regular": { "price": "0.00" }, "sourcecode": { "price": "0.00" } },
+    "contact": { "qq": "" },
+    "declaration": { "ads": "无", "data": "不采集数据", "permissions": "无" }
+  },
+  "uni_modules": {
+    "components": { "app-android": "dom2", "app-ios": "dom2", "app-harmony": "dom2", "web": "dom2" },
+    "dependencies": [],
+    "encrypt": [],
+    "platforms": {
+      "client": {
+        "Vue": { "vue2": "n", "vue3": "y" },
+        "App": { "app-android": "y", "app-ios": "y", "app-harmony": "y" },
+        "H5-mobile": { "Safari": "y", "Android Browser": "y" },
+        "H5-pc": { "Chrome": "y", "Edge": "y", "Firefox": "y", "Safari": "y" },
+        "小程序": { "微信": "n", "阿里": "n" }
+      }
+    }
+  }
+}

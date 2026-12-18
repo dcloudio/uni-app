@@ -1093,16 +1093,12 @@
     }
     /* #endif */
 
-    /* 与内置 button 保持一致：暗色 plain 仅显式 default/primary 使用白色禁用边框和文字。 */
+    .uni-button.uni-button-disabled.uni-button-view-plain.uni-button-has-type.uni-button-type-warn_view,
     .uni-button.uni-button-disabled.uni-button-view-plain.uni-button-has-type.uni-button-type-default_view,
     .uni-button.uni-button-disabled.uni-button-view-plain.uni-button-has-type.uni-button-type-primary_view {
       color: rgba(255, 255, 255, 0.2);
       border-color: rgba(255, 255, 255, 0.2);
       background-color: transparent;
-    }
-
-    .uni-button.uni-button-disabled.uni-button-view-plain.uni-button-has-type.uni-button-type-default_view {
-      background-color: rgba(255, 255, 255, .08);
     }
 
     .uni-button.uni-button-disabled.uni-button-view-plain.uni-button-no-type {
