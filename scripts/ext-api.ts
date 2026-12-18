@@ -2,7 +2,6 @@ import fs from 'fs-extra'
 import path from 'path'
 import type { Plugin } from 'vite'
 import execa from 'execa'
-import { sync } from 'fast-glob'
 import { camelize, capitalize } from '@vue/shared'
 import type { OutputChunk } from 'rollup'
 import { syncExtApiDir } from './syncExtComponentFile'
@@ -189,30 +188,43 @@ async function resolveExtComponent(
 
 const extApiChecked = new Set<string>()
 
+function hasExtApiModule(dir: string) {
+  return fs
+    .statSync(path.join(dir, 'package.json'), { throwIfNoEntry: false })
+    ?.isFile()
+}
+
+function isSameExtApiDir(source: string, output: string) {
+  return (
+    source === output ||
+    (fs.existsSync(output) &&
+      fs.realpathSync.native(source) === fs.realpathSync.native(output))
+  )
+}
+
 async function checkExtApiDir(target: Target, name: string) {
-  if (!process.env.UNI_APP_EXT_API_DIR) {
+  const primary = process.env.UNI_APP_EXT_API_DIR
+  if (!primary || extApiChecked.has(name)) return
+
+  const currentExtApiDir = path.resolve(resolveExtApiTempDir(target), name)
+  let sourceDir = path.resolve(primary, name)
+  // 残留空目录或 .DS_Store 不代表模块仍存在，仅未配置备用目录时允许复用副本。
+  if (!hasExtApiModule(sourceDir)) {
+    const backup = process.env.UNI_APP_EXT_API_DCLOUD_DIR
+    sourceDir = backup ? path.resolve(backup, name) : currentExtApiDir
+    if (!hasExtApiModule(sourceDir)) {
+      throw new Error(
+        `找不到扩展 API 模块：${path.join(sourceDir, 'package.json')}`
+      )
+    }
+  }
+  // 同步会先清空目标目录，避免通过软链接复制到自身。
+  if (isSameExtApiDir(sourceDir, currentExtApiDir)) {
+    extApiChecked.add(name)
     return
   }
-  const extApiTempDir = resolveExtApiTempDir(target)
-  if (extApiChecked.has(name)) {
-    return
-  }
+  syncExtApiDir(sourceDir, currentExtApiDir)
   extApiChecked.add(name)
-  const currentExtApiDir = path.resolve(extApiTempDir, name)
-  let extApiDir = path.resolve(process.env.UNI_APP_EXT_API_DIR!)
-  // if (
-  //   process.env.UNI_APP_EXT_COMPONENT_DIR &&
-  //   !fs.existsSync(path.resolve(extApiDir, name))
-  // ) {
-  //   extApiDir = path.resolve(process.env.UNI_APP_EXT_COMPONENT_DIR!)
-  // }
-  if (
-    process.env.UNI_APP_EXT_API_DCLOUD_DIR &&
-    !fs.existsSync(path.resolve(extApiDir, name))
-  ) {
-    extApiDir = path.resolve(process.env.UNI_APP_EXT_API_DCLOUD_DIR!)
-  }
-  syncExtApiDir(path.resolve(extApiDir, name), currentExtApiDir)
 
   await checkExtApiTypes(target)
 }
@@ -227,13 +239,33 @@ async function checkExtApiTypes(target: Target) {
 export function syncPagesFile(apiDirs: string[], platform: 'web') {
   const systemPagePaths: Record<string, string> = {}
   const webExportCodes: string[] = []
-  apiDirs.forEach((apiDir) => {
+  const copyDir = resolveExtApiTempDir('uni-h5')
+  const dirs = process.env.UNI_APP_EXT_API_DCLOUD_DIR
+    ? apiDirs
+    : apiDirs.concat(copyDir)
+  dirs.forEach((apiDir, index) => {
+    const previousDirs = dirs.slice(0, index)
     if (apiDir && fs.existsSync(apiDir)) {
       fs.readdirSync(apiDir).forEach((module) => {
-        const pagesDir = path.resolve(apiDir, module, 'pages')
+        const moduleDir = path.resolve(apiDir, module)
+        const pagesDir = path.join(moduleDir, 'pages')
         if (fs.existsSync(pagesDir)) {
+          // 页面与源码使用相同优先级，避免补回主模块已删除的页面。
+          if (
+            !hasExtApiModule(moduleDir) ||
+            previousDirs.some((dir) =>
+              hasExtApiModule(path.resolve(dir, module))
+            )
+          )
+            return
+          const extension = isSameExtApiDir(
+            moduleDir,
+            path.join(copyDir, module)
+          )
+            ? '.vue'
+            : '.uvue'
           fs.readdirSync(pagesDir).forEach((page) => {
-            if (fs.existsSync(path.resolve(pagesDir, page, page + '.uvue'))) {
+            if (fs.existsSync(path.resolve(pagesDir, page, page + extension))) {
               const utssdkDir = path.resolve(apiDir, module, 'utssdk')
               const hasRootIndex = fs.existsSync(
                 path.resolve(utssdkDir, 'index.uts')
@@ -340,7 +372,6 @@ export function syncCustomElementsFile(apiDirs: string[]) {
                     `// @ts-expect-error
 import { ${identElement} } from '@dcloudio/uni-ext-api/${module}/customElements/${component}/${component}.uts.ts'`
                   )
-                  const tagName = component.replace(/^uni-/, '')
                   customElementsExportCodes.push(
                     `export const ${capitalize(
                       camelize(component.replace('uni-', ''))
