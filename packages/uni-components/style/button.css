@@ -282,6 +282,7 @@ uni-button[loading][native]:before {
     background-color: rgba(255, 255, 255, 0.08);
   }
 
+  uni-button[type='warn'][plain][disabled],
   uni-button[type='primary'][plain][disabled] {
     color: rgba(255, 255, 255, 0.2);
     border-color: rgba(255, 255, 255, 0.2);
@@ -299,6 +300,7 @@ uni-button[loading][native]:before {
   }
 
   uni-button[type='default'][plain][disabled] {
+    background-color: transparent;
     border-color: hsla(0, 0%, 100%, 0.2);
     color: hsla(0, 0%, 100%, 0.2);
   }
