@@ -19,6 +19,7 @@ jobs:
         continue-on-error: true
         with:
           retries: 3
+          result-encoding: string
           script: |
             const run = context.payload.workflow_run
             const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
@@ -29,9 +30,8 @@ jobs:
             const prefix = `size-${run.run_attempt}-`
             const results = artifacts.filter(a => a.name.startsWith(prefix))
             const result = results.length === 1 ? results[0].name.slice(prefix.length) : ''
-            if (result === 'exceeded' || result === 'passed') {
-              core.setOutput('result', result)
-            }
+            // github-script 自动将返回值写入 result，避免同名输出被覆盖。
+            return result === 'exceeded' || result === 'passed' ? result : ''
 
       - name: Link build report
         continue-on-error: true
