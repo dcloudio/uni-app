@@ -31,13 +31,15 @@ function valueWatcher(platform) {
 for (const platform of ['APP-ANDROID', 'APP-IOS', 'APP-HARMONY']) {
   const watcher = valueWatcher(platform)
   const nativeReceiver = platform === 'APP-HARMONY' ? 'inputElement' : 'inputView'
+  const numberModel = { valueModifiers: { number: true } }
 
-  function update(currentText, newValue, maxlength = -1) {
+  function update(currentText, newValue, { maxlength = -1, valueModifiers } = {}) {
     const inputValue = { value: currentText }
     const writes = []
     watcher.runInNewContext({
       newValue,
       inputValue,
+      props: { valueModifiers },
       normalizeByMaxLength: value => maxlength < 0 ? value : value.substring(0, maxlength),
       [nativeReceiver]: {
         updateValue(value) {
@@ -51,18 +53,27 @@ for (const platform of ['APP-ANDROID', 'APP-IOS', 'APP-HARMONY']) {
   test(`${platform} input applies numeric zero after the text is cleared`, () => {
     assert.deepEqual(update('', 0), { text: '0', writes: ['0'] })
     assert.deepEqual(update(' ', 0), { text: '0', writes: ['0'] })
+    assert.deepEqual(update('', 0, numberModel), { text: '0', writes: ['0'] })
+    assert.deepEqual(update(' ', 0, numberModel), { text: '0', writes: ['0'] })
     assert.deepEqual(update('0', 0), { text: '0', writes: [] })
   })
 
-  test(`${platform} input preserves decimal formatting when v-model.number echoes an equivalent value`, () => {
-    assert.deepEqual(update('1.20', 1.2), { text: '1.20', writes: [] })
-    assert.deepEqual(update('0.00', 0), { text: '0.00', writes: [] })
-    assert.deepEqual(update('1.20', '1.2'), { text: '1.2', writes: ['1.2'] })
-    assert.deepEqual(update('1.20x', 1.2), { text: '1.2', writes: ['1.2'] })
+  test(`${platform} input applies equivalent numbers from bindings without .number`, () => {
+    assert.deepEqual(update('001', 1), { text: '1', writes: ['1'] })
+    assert.deepEqual(update('1.20', 1.2), { text: '1.2', writes: ['1.2'] })
+    assert.deepEqual(update('0.00', 0, { valueModifiers: { lazy: true } }), { text: '0', writes: ['0'] })
+  })
+
+  test(`${platform} input preserves numerically equivalent text with v-model.number`, () => {
+    assert.deepEqual(update('001', 1, numberModel), { text: '001', writes: [] })
+    assert.deepEqual(update('1.20', 1.2, numberModel), { text: '1.20', writes: [] })
+    assert.deepEqual(update('0.00', 0, numberModel), { text: '0.00', writes: [] })
+    assert.deepEqual(update('1.20', '1.2', numberModel), { text: '1.2', writes: ['1.2'] })
+    assert.deepEqual(update('1.20x', 1.2, numberModel), { text: '1.2', writes: ['1.2'] })
   })
 
   test(`${platform} input writes the truncated value even when it matches the cached text`, () => {
-    assert.deepEqual(update('1', '11', 1), { text: '1', writes: ['1'] })
+    assert.deepEqual(update('1', '11', { maxlength: 1 }), { text: '1', writes: ['1'] })
   })
 
   test(`${platform} input writes an empty string for a null value even when the cache is empty`, () => {

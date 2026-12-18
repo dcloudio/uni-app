@@ -598,13 +598,19 @@
 	// An onLoad update can arrive before the native render completes and onMounted runs.
 	watch(() => props.value, (newValue : string | number) => {
 		const currentText = inputValue.value
-		// Compare before truncating so the write can resync the native text.
-		if (newValue === currentText) return
-		// Preserve editable text such as "1.20" when v-model.number echoes 1.2.
-		if (typeof newValue === 'number' && currentText.trim() !== '' && Number(currentText) === newValue) {
+		const newText = newValue?.toString()
+		// Compare before truncating and keep a nullish clear distinct from empty text.
+		if (newText === currentText) return
+		// Preserve numerically equivalent text such as "1.20" for v-model.number.
+		if (
+			typeof newValue === 'number' &&
+			props.valueModifiers?.number === true &&
+			currentText.trim() !== '' &&
+			Number(currentText) === newValue
+		) {
 			return
 		}
-		const value = normalizeByMaxLength(newValue != null ? newValue.toString() : '')
+		const value = normalizeByMaxLength(newText ?? '')
 		inputValue.value = value
 		// #ifdef APP-ANDROID || APP-IOS
 		inputView?.updateValue(value)
