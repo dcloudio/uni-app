@@ -81,7 +81,7 @@ describe('preprocess context', () => {
     })
   })
 
-  test('keeps APP-HARMONY-JSVM false in scoped contexts', () => {
+  test('enables APP-HARMONY-JSVM only in the scoped uvue context', () => {
     process.env.UNI_APP_X_HARMONY_SCRIPT_ENGINE = 'jsvm'
     process.env.UNI_APP_X_DOM2 = 'true'
 
@@ -92,12 +92,12 @@ describe('preprocess context', () => {
       true
     )
 
-    Object.values(contexts).forEach((context) => {
-      expect(context.APP_HARMONY_JSVM).toBe(false)
-    })
+    expect(contexts.preVueContext.APP_HARMONY_JSVM).toBe(false)
+    expect(contexts.preNVueContext.APP_HARMONY_JSVM).toBe(false)
+    expect(contexts.preUVueContext.APP_HARMONY_JSVM).toBe(true)
   })
 
-  test('keeps APP-HARMONY-JSVM false in uni_modules files', async () => {
+  test('enables APP-HARMONY-JSVM in Vapor JSVM uni_modules files', async () => {
     process.env.UNI_APP_X_HARMONY_SCRIPT_ENGINE = 'jsvm'
     process.env.UNI_APP_X_DOM2 = 'true'
     const preprocessor =
@@ -113,8 +113,8 @@ const isHarmonyJsvm = false
       '/project/uni_modules/test/utssdk/index.uts'
     )
 
-    expect(code).not.toContain('const isHarmonyJsvm = true')
-    expect(code).toContain('const isHarmonyJsvm = false')
+    expect(code).toContain('const isHarmonyJsvm = true')
+    expect(code).not.toContain('const isHarmonyJsvm = false')
   })
 
   test.each([
