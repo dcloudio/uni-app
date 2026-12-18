@@ -5,20 +5,20 @@ const Vue = require("vue");
 const shared = require("@vue/shared");
 const vueRouter = require("vue-router");
 const uniI18n = require("@dcloudio/uni-i18n");
-function _interopNamespaceDefault(e2) {
+function _interopNamespaceDefault(e) {
   const n = Object.create(null, { [Symbol.toStringTag]: { value: "Module" } });
-  if (e2) {
-    for (const k in e2) {
+  if (e) {
+    for (const k in e) {
       if (k !== "default") {
-        const d = Object.getOwnPropertyDescriptor(e2, k);
+        const d = Object.getOwnPropertyDescriptor(e, k);
         Object.defineProperty(n, k, d.get ? d : {
           enumerable: true,
-          get: () => e2[k]
+          get: () => e[k]
         });
       }
     }
   }
-  n.default = e2;
+  n.default = e;
   return n;
 }
 const Vue__namespace = /* @__PURE__ */ _interopNamespaceDefault(Vue);
@@ -111,8 +111,8 @@ const canvasProps = {
     default: false
   }
 };
-const _t0$h = Vue.template("<canvas uni-canvas class=uni-canvas-canvas>", 3);
-const indexVapor$a = /* @__PURE__ */ defineBuiltInComponent({
+const _t0$f = Vue.template("<canvas uni-canvas class=uni-canvas-canvas>", 3);
+const indexVapor$8 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Canvas",
   props: canvasProps,
   rootElement: {
@@ -121,7 +121,7 @@ const indexVapor$a = /* @__PURE__ */ defineBuiltInComponent({
   },
   setup() {
     const root = (() => {
-      const _n0 = _t0$h();
+      const _n0 = _t0$f();
       return _n0;
     })();
     return root;
@@ -223,8 +223,8 @@ function defineI18nProperty(obj, names) {
       get() {
         return formatI18n(value);
       },
-      set(v2) {
-        value = v2;
+      set(v) {
+        value = v;
       }
     });
   }
@@ -464,7 +464,7 @@ function init() {
       }
     });
     window.addEventListener("test", null, opts);
-  } catch (e2) {
+  } catch (e) {
   }
   function addChild(parent, attr2) {
     var a1 = document.createElement("div");
@@ -896,8 +896,8 @@ function initAppVm(appVm2) {
     get() {
       return locale.value;
     },
-    set(v2) {
-      locale.value = v2;
+    set(v) {
+      locale.value = v;
     }
   });
 }
@@ -953,9 +953,6 @@ function throttle(fn, wait) {
     waitCallback && waitCallback();
   };
   return newFn;
-}
-function withWebEvent(fn) {
-  return fn.__wwe = true, fn;
 }
 function useCustomEvent(ref, emit2) {
   return (name, evt, detail) => {
@@ -1653,9 +1650,9 @@ function createProxyComponent(type, normalizeNode2) {
         const node = Reflect.apply(target, ctx, args);
         return node;
       },
-      get(target, p2, receiver) {
-        const result = Reflect.get(target, p2, receiver);
-        if (p2 === "__vapor" && result === void 0 && i && i.appContext.vapor) {
+      get(target, p, receiver) {
+        const result = Reflect.get(target, p, receiver);
+        if (p === "__vapor" && result === void 0 && i && i.appContext.vapor) {
           return true;
         }
         return result;
@@ -1755,7 +1752,7 @@ function setNodes(anchor, ...values) {
 function createNodes(...values) {
   return resolveValues(values);
 }
-const _t0$g = Vue.template("<input>", 1);
+const _t0$e = Vue.template("<input>", 1);
 const _t1$7 = Vue.template("<div> ", 1);
 const vaporProps$1 = /* @__PURE__ */ shared.extend({}, props$8, {
   placeholderClass: String,
@@ -1815,7 +1812,7 @@ const Input = /* @__PURE__ */ defineBuiltInComponent({
     function renderField() {
       const field = (() => {
         const _setTemplateRef = Vue.createTemplateRefSetter();
-        const _n0 = _t0$g();
+        const _n0 = _t0$e();
         Vue.on(_n0, "input", (event) => {
           if (!readonly.value)
             onFieldInput(event);
@@ -1931,7 +1928,7 @@ function useResizeSensorReset(rootRef) {
     lastElementChild.scrollTop = 1e5;
   };
 }
-const _t0$f = Vue.template("<div uni-resize-sensor><div><div></div></div><div><div>", 1);
+const _t0$d = Vue.template("<div uni-resize-sensor><div><div></div></div><div><div>", 1);
 const ResizeSensor = /* @__PURE__ */ defineBuiltInComponent({
   name: "ResizeSensor",
   props: resizeSensorProps,
@@ -1940,7 +1937,7 @@ const ResizeSensor = /* @__PURE__ */ defineBuiltInComponent({
     const { rootRef, update } = useResizeSensor(props2, emit2);
     const root = (() => {
       const _setTemplateRef = Vue.createTemplateRefSetter();
-      const _n2 = _t0$f();
+      const _n2 = _t0$d();
       const _n0 = Vue.child(_n2);
       const _n1 = Vue.next(_n0);
       Vue.on(_n0, "scroll", update);
@@ -1964,7 +1961,7 @@ class UniTextareaElement extends UniViewElement {
     return {};
   }
 }
-const uniTagName$9 = { value: "TEXTAREA" };
+const uniTagName$7 = { value: "TEXTAREA" };
 const descriptors = /* @__PURE__ */ (() => ({
   focus: Object.getOwnPropertyDescriptor(
     UniTextareaElement.prototype,
@@ -1975,7 +1972,7 @@ function setValue(value) {
   this.querySelector("textarea").value = value;
 }
 function initTextareaElement(root, state) {
-  Vue.initUniElement(root, uniTagName$9);
+  Vue.initUniElement(root, uniTagName$7);
   if (root.localName === "textarea")
     return;
   Object.defineProperties(root, descriptors);
@@ -2106,7 +2103,7 @@ function useTextarea(props2, { emit: emit2, expose }) {
     onKeyUpEnter
   };
 }
-const _t0$e = Vue.template("<textarea> ", 1);
+const _t0$c = Vue.template("<textarea> ", 1);
 const _t1$6 = Vue.template("<div> ", 1);
 const _t2$4 = Vue.template("<div class=uni-textarea-line> ", 1);
 const _t3$4 = Vue.template("<div>", 1);
@@ -2118,7 +2115,7 @@ const vaporProps = /* @__PURE__ */ shared.extend({}, props$7, {
   onLinechange: linechangeListener,
   onLinechangeOnce: linechangeListener
 });
-const indexVapor$9 = /* @__PURE__ */ defineBuiltInComponent({
+const indexVapor$7 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Textarea",
   props: vaporProps,
   emits: emits$1,
@@ -2171,7 +2168,7 @@ const indexVapor$9 = /* @__PURE__ */ defineBuiltInComponent({
     function renderField() {
       const field = (() => {
         const _setTemplateRef = Vue.createTemplateRefSetter();
-        const _n0 = _t0$e();
+        const _n0 = _t0$c();
         Vue.on(_n0, "focus", (event) => {
           if (readonly.value)
             event.target.blur();
@@ -2539,9 +2536,9 @@ function assertType(value, type) {
   let valid;
   const expectedType = getType(type);
   if (isSimpleType(expectedType)) {
-    const t4 = typeof value;
-    valid = t4 === expectedType.toLowerCase();
-    if (!valid && t4 === "object") {
+    const t = typeof value;
+    valid = t === expectedType.toLowerCase();
+    if (!valid && t === "object") {
       valid = value instanceof type;
     }
   } else if (expectedType === "Object") {
@@ -2597,8 +2594,8 @@ function tryCatch(fn) {
   return function() {
     try {
       return fn.apply(fn, arguments);
-    } catch (e2) {
-      console.error(e2);
+    } catch (e) {
+      console.error(e);
     }
   };
 }
@@ -3010,13 +3007,13 @@ function stringifyQuery(url, data) {
   });
   for (const key in data) {
     if (shared.hasOwn(data, key)) {
-      let v2 = data[key];
-      if (typeof v2 === "undefined" || v2 === null) {
-        v2 = "";
-      } else if (shared.isPlainObject(v2)) {
-        v2 = JSON.stringify(v2);
+      let v = data[key];
+      if (typeof v === "undefined" || v === null) {
+        v = "";
+      } else if (shared.isPlainObject(v)) {
+        v = JSON.stringify(v);
       }
-      params[encode(key)] = encode(v2);
+      params[encode(key)] = encode(v);
     }
   }
   query = Object.keys(params).map((item) => `${item}=${params[item]}`).join("&");
@@ -3593,7 +3590,7 @@ function getRealPath(filePath) {
   }
   return filePath;
 }
-const _t0$d = Vue.template("<div class=uni-tabbar><div class=uni-tabbar-border></div> </div>");
+const _t0$b = Vue.template("<div class=uni-tabbar><div class=uni-tabbar-border></div> </div>");
 const _t1$5 = Vue.template("<div class=uni-placeholder>");
 const _t2$3 = Vue.template("<div class=uni-tabbar__iconfont> ");
 const _t3$3 = Vue.template("<div>");
@@ -3672,7 +3669,7 @@ const TabBar = /* @__PURE__ */ defineSystemComponent({
     }
     return () => (() => {
       const _n4 = Vue.createPlainElement("uni-tabbar", { class: () => "uni-tabbar-" + tabBar.position }, () => {
-        const _n2 = _t0$d();
+        const _n2 = _t0$b();
         const _n0 = Vue.child(_n2);
         const _n1 = Vue.next(_n0, true);
         const _n3 = _t1$5();
@@ -3899,7 +3896,7 @@ function getMidButtonStyle(item) {
 function getIconClass(item) {
   return "uni-tabbar__icon" + (item.text ? " uni-tabbar__icon__diff" : "");
 }
-const _t0$c = Vue.template("<div class=uni-top-window></div>");
+const _t0$a = Vue.template("<div class=uni-top-window></div>");
 const _t1$4 = Vue.template("<div class=uni-top-window--placeholder>");
 const _t2$2 = Vue.template("<div class=uni-mask>");
 const _t3$2 = Vue.template("<div class=uni-left-window>");
@@ -3963,7 +3960,7 @@ const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
           const _n0 = createNodes(() => __UNI_FEATURE_TOPWINDOW__ && TopWindow && (() => {
             const _setTemplateRef = Vue.createTemplateRefSetter();
             const _n02 = Vue.createPlainElement("uni-top-window", null, () => {
-              const _n2 = _t0$c();
+              const _n2 = _t0$a();
               Vue.renderEffect(() => Vue.setStyle(_n2, layoutState.topWindowStyle));
               Vue.setInsertionState(_n2);
               const _n1 = createComponent(TopWindow, {
@@ -4287,8 +4284,8 @@ function useRightWindow(layoutState) {
     windowRef
   };
 }
-const t0$s = Vue.template("<div class=uni-async-loading><i class=uni-loading>", 3);
-const _sfc_main$s = /* @__PURE__ */ Vue.defineVaporComponent({
+const t0$u = Vue.template("<div class=uni-async-loading><i class=uni-loading>", 3);
+const _sfc_main$u = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "AsyncLoading",
     __reserved: true,
@@ -4296,12 +4293,12 @@ const _sfc_main$s = /* @__PURE__ */ Vue.defineVaporComponent({
   },
   __name: "asyncLoading",
   setup(__props) {
-    const n0 = t0$s();
+    const n0 = t0$u();
     return n0;
   }
 });
-const t0$r = Vue.template("<div class=uni-async-error> ", 1);
-const _sfc_main$r = /* @__PURE__ */ Vue.defineVaporComponent({
+const t0$t = Vue.template("<div class=uni-async-error> ", 1);
+const _sfc_main$t = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "AsyncError",
     __reserved: true,
@@ -4311,14 +4308,14 @@ const _sfc_main$r = /* @__PURE__ */ Vue.defineVaporComponent({
   props: ["error"],
   setup(__props) {
     initI18nAsyncMsgsOnce();
-    const { t: t4 } = useI18n();
+    const { t } = useI18n();
     function reload() {
       window.location.reload();
     }
-    const n0 = t0$r();
+    const n0 = t0$t();
     const x0 = Vue.txt(n0);
     Vue.on(n0, "click", reload);
-    Vue.renderEffect(() => Vue.setText(x0, Vue.toDisplayString(Vue.unref(t4)("uni.async.error"))));
+    Vue.renderEffect(() => Vue.setText(x0, Vue.toDisplayString(Vue.unref(t)("uni.async.error"))));
     return n0;
   }
 });
@@ -4358,11 +4355,11 @@ function initApp$1(vm) {
     }
   });
   const app = appVm.$.appContext.app;
-  if (!app.component(_sfc_main$s.name)) {
-    app.component(_sfc_main$s.name, _sfc_main$s);
+  if (!app.component(_sfc_main$u.name)) {
+    app.component(_sfc_main$u.name, _sfc_main$u);
   }
-  if (!app.component(_sfc_main$r.name)) {
-    app.component(_sfc_main$r.name, _sfc_main$r);
+  if (!app.component(_sfc_main$t.name)) {
+    app.component(_sfc_main$t.name, _sfc_main$t);
   }
   initAppVm(appVm);
   defineGlobalData(appVm);
@@ -4518,20 +4515,20 @@ function hexToRgba(hex) {
     tmpHex = tmpHex.replace(/(\w{1})/g, "$1$1");
   }
   let [sr, sg, sb, sa] = tmpHex.match(/(\w{2})/g);
-  const r = parseInt(sr, 16), g2 = parseInt(sg, 16), b = parseInt(sb, 16);
+  const r = parseInt(sr, 16), g = parseInt(sg, 16), b = parseInt(sb, 16);
   if (!sa) {
-    return { r, g: g2, b, a: 1 };
+    return { r, g, b, a: 1 };
   }
   return {
     r,
-    g: g2,
+    g,
     b,
     a: (`0x100${sa}` - 65536) / 255
   };
 }
 function usePageHeadTransparentBackgroundColor(backgroundColor) {
-  const { r, g: g2, b } = hexToRgba(backgroundColor);
-  return `rgba(${r},${g2},${b},0)`;
+  const { r, g, b } = hexToRgba(backgroundColor);
+  return `rgba(${r},${g},${b},0)`;
 }
 function usePageHeadTransparent(headRef, {
   id,
@@ -4540,7 +4537,7 @@ function usePageHeadTransparent(headRef, {
   Vue.computed(() => hexToRgba(backgroundColor));
 }
 let NavigationBarLoading;
-const _t0$b = Vue.template("<i class=uni-icon-font> ", 1);
+const _t0$9 = Vue.template("<i class=uni-icon-font> ", 1);
 const _t1$3 = Vue.template("<img class=uni-page-head__title_image>");
 const _t2$1 = Vue.template("<div class=uni-page-head-bd><div class=uni-page-head__title>", 1);
 const _t3$1 = Vue.template("<div class=uni-page-head-search><div><div class=uni-page-head-search-icon> </div> </div>", 1);
@@ -4571,7 +4568,7 @@ const ICON_FONTS = {
 function createPageHeadIconTsx(type, color, size) {
   const font = ICON_FONTS[type];
   return font ? (() => {
-    const _n0 = _t0$b();
+    const _n0 = _t0$9();
     const _x0 = Vue.txt(_n0);
     setNodes(_x0, () => font);
     Vue.renderEffect(() => Vue.setStyle(_n0, {
@@ -4955,15 +4952,15 @@ function usePageHeadSearchInput({ id, navigationBar: { searchInput } }) {
     onConfirm
   };
 }
-const t0$q = Vue.template('<uni-page-refresh><div class=uni-page-refresh><div class=uni-page-refresh-inner><svg class=uni-page-refresh__icon width=24 height=24 viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"></path><path d="M0 0h24v24H0z" fill=none></svg><svg class=uni-page-refresh__spinner width=24 height=24 viewBox="25 25 50 50"><circle class=uni-page-refresh__path cx=50 cy=50 r=20 fill=none stroke-width=4 stroke-miterlimit=10>', 1);
-const _sfc_main$q = /* @__PURE__ */ Vue.defineVaporComponent({
+const t0$s = Vue.template('<uni-page-refresh><div class=uni-page-refresh><div class=uni-page-refresh-inner><svg class=uni-page-refresh__icon width=24 height=24 viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"></path><path d="M0 0h24v24H0z" fill=none></svg><svg class=uni-page-refresh__spinner width=24 height=24 viewBox="25 25 50 50"><circle class=uni-page-refresh__path cx=50 cy=50 r=20 fill=none stroke-width=4 stroke-miterlimit=10>', 1);
+const _sfc_main$s = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{ name: "PageRefresh" },
   __name: "component",
   setup(__props) {
     const { pullToRefresh } = usePageMeta();
     const offset = pullToRefresh.offset;
     const color = pullToRefresh.color;
-    const n3 = t0$q();
+    const n3 = t0$s();
     const n2 = Vue.child(n3);
     const n0 = Vue.child(Vue.child(n2));
     const n1 = Vue.child(Vue.next(n0));
@@ -5004,7 +5001,7 @@ function usePageBody(meta, renderPage, options = {}) {
     const _setTemplateRef = Vue.createTemplateRefSetter();
     const _n0 = createNodes(() => __UNI_FEATURE_PULL_DOWN_REFRESH__ && !!pageMeta && !!pageMeta.enablePullDownRefresh && (() => {
       const _setTemplateRef2 = Vue.createTemplateRefSetter();
-      const _n02 = createComponent(_sfc_main$q, {
+      const _n02 = createComponent(_sfc_main$s, {
         "data-type": () => {
           var _a;
           return (_a = options.attrs) == null ? void 0 : _a["data-type"];
@@ -5374,14 +5371,14 @@ function useEditor(props2, emit2) {
   useKeyboard(props2, rootRef);
   return rootRef;
 }
-const _t0$a = Vue.template("<div uni-editor uni-view class=ql-container>", 1);
+const _t0$8 = Vue.template("<div uni-editor uni-view class=ql-container>", 1);
 class UniEditorElement extends UniViewElement {
   static [Symbol.hasInstance](value) {
     return this === UniEditorElement && value instanceof UniViewElement && value.hasAttribute("uni-editor") || Function.prototype[Symbol.hasInstance].call(this, value);
   }
 }
-const uniTagName$8 = { value: "EDITOR" };
-const indexVapor$8 = /* @__PURE__ */ defineBuiltInComponent({
+const uniTagName$6 = { value: "EDITOR" };
+const indexVapor$6 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Editor",
   props: editorProps,
   emits: editorEmit,
@@ -5393,14 +5390,14 @@ const indexVapor$8 = /* @__PURE__ */ defineBuiltInComponent({
     const rootRef = useEditor(props2);
     const root = (() => {
       const _setTemplateRef = Vue.createTemplateRefSetter();
-      const _n0 = _t0$a();
+      const _n0 = _t0$8();
       Vue.renderEffect(() => {
         Vue.setProp(_n0, "id", props2.id);
         _setTemplateRef(_n0, rootRef);
       });
       return _n0;
     })();
-    Vue.initUniElement(root, uniTagName$8);
+    Vue.initUniElement(root, uniTagName$6);
     return root;
   }
 });
@@ -5466,15 +5463,15 @@ function useIcon(props2) {
     () => ICONS[props2.type]
   );
 }
-const _t0$9 = Vue.template("<i class=uni-icon-font> ");
+const _t0$7 = Vue.template("<i class=uni-icon-font> ");
 const _t1$2 = Vue.template("<div uni-icon uni-view>", 1);
 class UniIconElement extends UniViewElement {
   static [Symbol.hasInstance](value) {
     return this === UniIconElement && value instanceof UniViewElement && value.hasAttribute("uni-icon") || Function.prototype[Symbol.hasInstance].call(this, value);
   }
 }
-const uniTagName$7 = { value: "ICON" };
-const indexVapor$7 = /* @__PURE__ */ defineBuiltInComponent({
+const uniTagName$5 = { value: "ICON" };
+const indexVapor$5 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Icon",
   props: iconProps,
   rootElement: {
@@ -5494,7 +5491,7 @@ const indexVapor$7 = /* @__PURE__ */ defineBuiltInComponent({
         var _a;
         return (_a = path.value) == null ? void 0 : _a.f;
       }, () => {
-        const _n2 = _t0$9();
+        const _n2 = _t0$7();
         const _x2 = Vue.txt(_n2);
         setNodes(_x2, () => path.value.f);
         Vue.renderEffect(() => Vue.setStyle(_n2, { fontSize: rpx2px(props2.size) + "px" }));
@@ -5510,1221 +5507,6 @@ const indexVapor$7 = /* @__PURE__ */ defineBuiltInComponent({
         return _n6;
       }, 514), 261);
       return _n7;
-    })();
-    Vue.initUniElement(root, uniTagName$7);
-    return root;
-  }
-});
-const movableAreaProps = {
-  scaleArea: {
-    type: Boolean,
-    default: false
-  }
-};
-function useMovableAreaChildren$1(rootRef, slots, setContexts) {
-  const contexts = [];
-  setContexts(contexts);
-  const add = (context) => {
-    var _a;
-    if (((_a = context.rootRef.value) == null ? void 0 : _a.parentElement) === rootRef.value) {
-      contexts.push(Vue.markRaw(context));
-    }
-  };
-  const remove = (context) => {
-    const index2 = contexts.indexOf(context);
-    if (index2 >= 0) {
-      contexts.splice(index2, 1);
-    }
-  };
-  Vue.provide("addMovableViewContext", add);
-  Vue.provide("removeMovableViewContext", remove);
-  return () => slots.default && slots.default();
-}
-const useMovableAreaChildren = useMovableAreaChildren$1;
-function useMovableArea(props2, slots) {
-  const rootRef = Vue.ref(null);
-  const _isMounted = Vue.ref(false);
-  let { setContexts, events: movableAreaEvents } = useMovableAreaState(
-    props2,
-    rootRef
-  );
-  const { $listeners, $attrs, $excludeAttrs } = useAttrs();
-  const _listeners = $listeners.value;
-  let events = ["onTouchstart", "onTouchmove", "onTouchend"];
-  events.forEach((event) => {
-    let existing = _listeners[event];
-    let ours = movableAreaEvents[`_${event}`];
-    _listeners[event] = existing ? [].concat(existing, ours) : ours;
-  });
-  const renderChildren = useMovableAreaChildren(rootRef, slots, setContexts);
-  Vue.provide("_isMounted", _isMounted);
-  Vue.provide("movableAreaRootRef", rootRef);
-  return {
-    rootRef,
-    renderChildren,
-    movableAreaEvents,
-    $attrs,
-    $excludeAttrs,
-    _listeners
-  };
-}
-function calc(e2) {
-  return Math.sqrt(e2.x * e2.x + e2.y * e2.y);
-}
-function useMovableAreaState(props2, rootRef) {
-  const width = Vue.ref(0);
-  const height = Vue.ref(0);
-  const gapV = Vue.reactive({
-    x: null,
-    y: null
-  });
-  const pinchStartLen = Vue.ref(null);
-  let _scaleMovableView = null;
-  let movableViewContexts = [];
-  function _updateScale(e2) {
-    if (e2 && e2 !== 1) {
-      if (props2.scaleArea) {
-        movableViewContexts.forEach(function(item) {
-          item._setScale(e2);
-        });
-      } else {
-        if (_scaleMovableView) {
-          _scaleMovableView._setScale(e2);
-        }
-      }
-    }
-  }
-  function _find(target, items = movableViewContexts) {
-    let root = rootRef.value;
-    function get(node) {
-      for (let i = 0; i < items.length; i++) {
-        const item = items[i];
-        if (node === item.rootRef.value) {
-          return item;
-        }
-      }
-      if (node === root || node === document.body || node === document) {
-        return null;
-      }
-      return get(node.parentNode);
-    }
-    return get(target);
-  }
-  const _onTouchstart = withWebEvent((t4) => {
-    let i = t4.touches;
-    if (i) {
-      if (i.length > 1) {
-        let r = {
-          x: i[1].pageX - i[0].pageX,
-          y: i[1].pageY - i[0].pageY
-        };
-        pinchStartLen.value = calc(r);
-        gapV.x = r.x;
-        gapV.y = r.y;
-        if (!props2.scaleArea) {
-          let touch0 = _find(i[0].target);
-          let touch1 = _find(i[1].target);
-          _scaleMovableView = touch0 && touch0 === touch1 ? touch0 : null;
-        }
-      }
-    }
-  });
-  const _onTouchmove = withWebEvent((t4) => {
-    let n = t4.touches;
-    if (n) {
-      if (n.length > 1) {
-        t4.preventDefault();
-        let i = {
-          x: n[1].pageX - n[0].pageX,
-          y: n[1].pageY - n[0].pageY
-        };
-        if (gapV.x !== null && pinchStartLen.value && pinchStartLen.value > 0) {
-          let r = calc(i) / pinchStartLen.value;
-          _updateScale(r);
-        }
-        gapV.x = i.x;
-        gapV.y = i.y;
-      }
-    }
-  });
-  const _onTouchend = withWebEvent((e2) => {
-    let t4 = e2.touches;
-    if (!(t4 && t4.length)) {
-      if (e2.changedTouches) {
-        gapV.x = 0;
-        gapV.y = 0;
-        pinchStartLen.value = null;
-        if (props2.scaleArea) {
-          movableViewContexts.forEach(function(item) {
-            item._endScale();
-          });
-        } else {
-          if (_scaleMovableView) {
-            _scaleMovableView._endScale();
-          }
-        }
-      }
-    }
-  });
-  function _resize() {
-    _getWH();
-    movableViewContexts.forEach(function(item, index2) {
-      item.setParent();
-    });
-  }
-  function _getWH() {
-    let style = window.getComputedStyle(rootRef.value);
-    let rect = rootRef.value.getBoundingClientRect();
-    width.value = rect.width - ["Left", "Right"].reduce(function(all, item) {
-      const LEFT = "border" + item + "Width";
-      const RIGHT = "padding" + item;
-      return all + parseFloat(style[LEFT]) + parseFloat(style[RIGHT]);
-    }, 0);
-    height.value = rect.height - ["Top", "Bottom"].reduce(function(all, item) {
-      const TOP = "border" + item + "Width";
-      const BOTTOM = "padding" + item;
-      return all + parseFloat(style[TOP]) + parseFloat(style[BOTTOM]);
-    }, 0);
-  }
-  Vue.provide("movableAreaWidth", width);
-  Vue.provide("movableAreaHeight", height);
-  return {
-    setContexts(contexts) {
-      movableViewContexts = contexts;
-    },
-    events: {
-      _onTouchstart,
-      _onTouchmove,
-      _onTouchend,
-      _resize
-    }
-  };
-}
-const _t0$8 = Vue.template("<div><!> ", 1);
-class UniMovableAreaElement extends UniViewElement {
-  static [Symbol.hasInstance](value) {
-    return this === UniMovableAreaElement && value instanceof UniViewElement && value.hasAttribute("uni-movable-area") || Function.prototype[Symbol.hasInstance].call(this, value);
-  }
-}
-const uniTagName$6 = { value: "MOVABLE-AREA" };
-const indexVapor$6 = /* @__PURE__ */ defineBuiltInComponent({
-  inheritAttrs: false,
-  name: "MovableArea",
-  props: movableAreaProps,
-  rootElement: {
-    name: "uni-movable-area",
-    class: UniMovableAreaElement
-  },
-  setup(props2, { slots }) {
-    const { rootRef, renderChildren, movableAreaEvents, $attrs, $excludeAttrs, _listeners } = useMovableArea(props2, slots);
-    const movableViewItems = renderChildren();
-    const root = (() => {
-      const _setTemplateRef = Vue.createTemplateRefSetter();
-      const _n3 = _t0$8();
-      const _n2 = Vue.child(_n3);
-      const _n1 = Vue.next(_n2, true);
-      Vue.renderEffect(() => Vue.setDynamicProps(_n3, [
-        {
-          "uni-movable-area": "",
-          "uni-view": ""
-        },
-        $attrs.value,
-        $excludeAttrs.value,
-        _listeners
-      ]));
-      Vue.setInsertionState(_n3, _n2);
-      createComponent(ResizeSensor, { onResize: () => movableAreaEvents._resize });
-      setNodes(_n1, () => movableViewItems);
-      Vue.renderEffect(() => _setTemplateRef(_n3, rootRef));
-      return _n3;
-    })();
-    Vue.initUniElement(root, uniTagName$6);
-    return root;
-  }
-});
-function e(e2, t4, n) {
-  return e2 > t4 - n && e2 < t4 + n;
-}
-function t(t4, n) {
-  return e(t4, 0, n);
-}
-function Friction(e2, t4) {
-  this._m = e2;
-  this._f = 1e3 * t4;
-  this._startTime = 0;
-  this._v = 0;
-}
-Friction.prototype.setV = function(x, y) {
-  const n = Math.pow(Math.pow(x, 2) + Math.pow(y, 2), 0.5);
-  this._x_v = x;
-  this._y_v = y;
-  this._x_a = -this._f * this._x_v / n;
-  this._y_a = -this._f * this._y_v / n;
-  this._t = Math.abs(x / this._x_a) || Math.abs(y / this._y_a);
-  this._lastDt = null;
-  this._startTime = (/* @__PURE__ */ new Date()).getTime();
-};
-Friction.prototype.setS = function(x, y) {
-  this._x_s = x;
-  this._y_s = y;
-};
-Friction.prototype.s = function(t4) {
-  if (void 0 === t4) {
-    t4 = ((/* @__PURE__ */ new Date()).getTime() - this._startTime) / 1e3;
-  }
-  if (t4 > this._t) {
-    t4 = this._t;
-    this._lastDt = t4;
-  }
-  let x = this._x_v * t4 + 0.5 * this._x_a * Math.pow(t4, 2) + this._x_s;
-  let y = this._y_v * t4 + 0.5 * this._y_a * Math.pow(t4, 2) + this._y_s;
-  if (this._x_a > 0 && x < this._endPositionX || this._x_a < 0 && x > this._endPositionX) {
-    x = this._endPositionX;
-  }
-  if (this._y_a > 0 && y < this._endPositionY || this._y_a < 0 && y > this._endPositionY) {
-    y = this._endPositionY;
-  }
-  return {
-    x,
-    y
-  };
-};
-Friction.prototype.ds = function(t4) {
-  if (void 0 === t4) {
-    t4 = ((/* @__PURE__ */ new Date()).getTime() - this._startTime) / 1e3;
-  }
-  if (t4 > this._t) {
-    t4 = this._t;
-  }
-  return {
-    dx: this._x_v + this._x_a * t4,
-    dy: this._y_v + this._y_a * t4
-  };
-};
-Friction.prototype.delta = function() {
-  return {
-    x: -1.5 * Math.pow(this._x_v, 2) / this._x_a || 0,
-    y: -1.5 * Math.pow(this._y_v, 2) / this._y_a || 0
-  };
-};
-Friction.prototype.dt = function() {
-  return -this._x_v / this._x_a;
-};
-Friction.prototype.done = function() {
-  const t4 = e(this.s().x, this._endPositionX) || e(this.s().y, this._endPositionY) || this._lastDt === this._t;
-  this._lastDt = null;
-  return t4;
-};
-Friction.prototype.setEnd = function(x, y) {
-  this._endPositionX = x;
-  this._endPositionY = y;
-};
-Friction.prototype.reconfigure = function(m, f2) {
-  this._m = m;
-  this._f = 1e3 * f2;
-};
-function Spring(m, k, c) {
-  this._m = m;
-  this._k = k;
-  this._c = c;
-  this._solution = null;
-  this._endPosition = 0;
-  this._startTime = 0;
-}
-Spring.prototype._solve = function(e2, t4) {
-  const n = this._c;
-  const i = this._m;
-  const r = this._k;
-  const o = n * n - 4 * i * r;
-  if (o === 0) {
-    const a = -n / (2 * i);
-    const s = e2;
-    const l = t4 / (a * e2);
-    return {
-      x: function(e3) {
-        return (s + l * e3) * Math.pow(Math.E, a * e3);
-      },
-      dx: function(e3) {
-        const t5 = Math.pow(Math.E, a * e3);
-        return a * (s + l * e3) * t5 + l * t5;
-      }
-    };
-  }
-  if (o > 0) {
-    const c = (-n - Math.sqrt(o)) / (2 * i);
-    const u = (-n + Math.sqrt(o)) / (2 * i);
-    const d = (t4 - c * e2) / (u - c);
-    const h = e2 - d;
-    return {
-      x: function(e3) {
-        let t5;
-        let n2;
-        if (e3 === this._t) {
-          t5 = this._powER1T;
-          n2 = this._powER2T;
-        }
-        this._t = e3;
-        if (!t5) {
-          t5 = this._powER1T = Math.pow(Math.E, c * e3);
-        }
-        if (!n2) {
-          n2 = this._powER2T = Math.pow(Math.E, u * e3);
-        }
-        return h * t5 + d * n2;
-      },
-      dx: function(e3) {
-        let t5;
-        let n2;
-        if (e3 === this._t) {
-          t5 = this._powER1T;
-          n2 = this._powER2T;
-        }
-        this._t = e3;
-        if (!t5) {
-          t5 = this._powER1T = Math.pow(Math.E, c * e3);
-        }
-        if (!n2) {
-          n2 = this._powER2T = Math.pow(Math.E, u * e3);
-        }
-        return h * c * t5 + d * u * n2;
-      }
-    };
-  }
-  const p2 = Math.sqrt(4 * i * r - n * n) / (2 * i);
-  const f2 = -n / 2 * i;
-  const v2 = e2;
-  const g2 = (t4 - f2 * e2) / p2;
-  return {
-    x: function(e3) {
-      return Math.pow(Math.E, f2 * e3) * (v2 * Math.cos(p2 * e3) + g2 * Math.sin(p2 * e3));
-    },
-    dx: function(e3) {
-      const t5 = Math.pow(Math.E, f2 * e3);
-      const n2 = Math.cos(p2 * e3);
-      const i2 = Math.sin(p2 * e3);
-      return t5 * (g2 * p2 * n2 - v2 * p2 * i2) + f2 * t5 * (g2 * i2 + v2 * n2);
-    }
-  };
-};
-Spring.prototype.x = function(e2) {
-  if (void 0 === e2) {
-    e2 = ((/* @__PURE__ */ new Date()).getTime() - this._startTime) / 1e3;
-  }
-  return this._solution ? this._endPosition + this._solution.x(e2) : 0;
-};
-Spring.prototype.dx = function(e2) {
-  if (void 0 === e2) {
-    e2 = ((/* @__PURE__ */ new Date()).getTime() - this._startTime) / 1e3;
-  }
-  return this._solution ? this._solution.dx(e2) : 0;
-};
-Spring.prototype.setEnd = function(e2, n, i) {
-  if (!i) {
-    i = (/* @__PURE__ */ new Date()).getTime();
-  }
-  if (e2 !== this._endPosition || !t(n, 0.1)) {
-    n = n || 0;
-    let r = this._endPosition;
-    if (this._solution) {
-      if (t(n, 0.1)) {
-        n = this._solution.dx((i - this._startTime) / 1e3);
-      }
-      r = this._solution.x((i - this._startTime) / 1e3);
-      if (t(n, 0.1)) {
-        n = 0;
-      }
-      if (t(r, 0.1)) {
-        r = 0;
-      }
-      r += this._endPosition;
-    }
-    if (!(this._solution && t(r - e2, 0.1) && t(n, 0.1))) {
-      this._endPosition = e2;
-      this._solution = this._solve(r - this._endPosition, n);
-      this._startTime = i;
-    }
-  }
-};
-Spring.prototype.snap = function(e2) {
-  this._startTime = (/* @__PURE__ */ new Date()).getTime();
-  this._endPosition = e2;
-  this._solution = {
-    x: function() {
-      return 0;
-    },
-    dx: function() {
-      return 0;
-    }
-  };
-};
-Spring.prototype.done = function(n) {
-  if (!n) {
-    n = (/* @__PURE__ */ new Date()).getTime();
-  }
-  return e(this.x(), this._endPosition, 0.1) && t(this.dx(), 0.1);
-};
-Spring.prototype.reconfigure = function(m, t4, c) {
-  this._m = m;
-  this._k = t4;
-  this._c = c;
-  if (!this.done()) {
-    this._solution = this._solve(this.x() - this._endPosition, this.dx());
-    this._startTime = (/* @__PURE__ */ new Date()).getTime();
-  }
-};
-Spring.prototype.springConstant = function() {
-  return this._k;
-};
-Spring.prototype.damping = function() {
-  return this._c;
-};
-Spring.prototype.configuration = function() {
-  function e2(e3, t5) {
-    e3.reconfigure(1, t5, e3.damping());
-  }
-  function t4(e3, t5) {
-    e3.reconfigure(1, e3.springConstant(), t5);
-  }
-  return [
-    {
-      label: "Spring Constant",
-      read: this.springConstant.bind(this),
-      write: e2.bind(this, this),
-      min: 100,
-      max: 1e3
-    },
-    {
-      label: "Damping",
-      read: this.damping.bind(this),
-      write: t4.bind(this, this),
-      min: 1,
-      max: 500
-    }
-  ];
-};
-function STD(e2, t4, n) {
-  this._springX = new Spring(e2, t4, n);
-  this._springY = new Spring(e2, t4, n);
-  this._springScale = new Spring(e2, t4, n);
-  this._startTime = 0;
-}
-STD.prototype.setEnd = function(e2, t4, n, i) {
-  const r = (/* @__PURE__ */ new Date()).getTime();
-  this._springX.setEnd(e2, i, r);
-  this._springY.setEnd(t4, i, r);
-  this._springScale.setEnd(n, i, r);
-  this._startTime = r;
-};
-STD.prototype.x = function() {
-  const e2 = ((/* @__PURE__ */ new Date()).getTime() - this._startTime) / 1e3;
-  return {
-    x: this._springX.x(e2),
-    y: this._springY.x(e2),
-    scale: this._springScale.x(e2)
-  };
-};
-STD.prototype.done = function() {
-  const e2 = (/* @__PURE__ */ new Date()).getTime();
-  return this._springX.done(e2) && this._springY.done(e2) && this._springScale.done(e2);
-};
-STD.prototype.reconfigure = function(e2, t4, n) {
-  this._springX.reconfigure(e2, t4, n);
-  this._springY.reconfigure(e2, t4, n);
-  this._springScale.reconfigure(e2, t4, n);
-};
-const movableViewProps = {
-  direction: {
-    type: String,
-    default: "none"
-  },
-  inertia: {
-    type: [Boolean, String],
-    default: false
-  },
-  outOfBounds: {
-    type: [Boolean, String],
-    default: false
-  },
-  x: {
-    type: [Number, String],
-    default: 0
-  },
-  y: {
-    type: [Number, String],
-    default: 0
-  },
-  damping: {
-    type: [Number, String],
-    default: 20
-  },
-  friction: {
-    type: [Number, String],
-    default: 2
-  },
-  disabled: {
-    type: [Boolean, String],
-    default: false
-  },
-  scale: {
-    type: [Boolean, String],
-    default: false
-  },
-  scaleMin: {
-    type: [Number, String],
-    default: 0.1
-  },
-  scaleMax: {
-    type: [Number, String],
-    default: 10
-  },
-  scaleValue: {
-    type: [Number, String],
-    default: 1
-  },
-  animation: {
-    type: [Boolean, String],
-    default: true
-  }
-};
-function v(a, b) {
-  return +((1e3 * a - 1e3 * b) / 1e3).toFixed(1);
-}
-function useMovableViewFrame() {
-  let frame;
-  let pending;
-  function run() {
-    const callback = pending;
-    frame = void 0;
-    pending = void 0;
-    callback == null ? void 0 : callback();
-  }
-  function cancel() {
-    if (frame !== void 0)
-      cancelAnimationFrame(frame);
-    frame = void 0;
-    pending = void 0;
-  }
-  function flush() {
-    if (frame !== void 0)
-      cancelAnimationFrame(frame);
-    run();
-  }
-  return {
-    request(callback) {
-      pending = callback;
-      if (frame === void 0)
-        frame = requestAnimationFrame(run);
-    },
-    flush,
-    cancel
-  };
-}
-function useMovableView(props2, emit2) {
-  const rootRef = Vue.ref(null);
-  const trigger = useCustomEvent(rootRef, emit2);
-  const { setParent } = useMovableViewState(props2, trigger, rootRef);
-  return { rootRef, setParent };
-}
-function p(t4, n) {
-  if (t4 === n) {
-    return 0;
-  }
-  let i = t4.offsetLeft;
-  return t4.offsetParent ? i += p(t4.offsetParent, n) : 0;
-}
-function f(t4, n) {
-  if (t4 === n) {
-    return 0;
-  }
-  let i = t4.offsetTop;
-  return t4.offsetParent ? i += f(t4.offsetParent, n) : 0;
-}
-function g(friction, execute, endCallback) {
-  let record = {
-    id: 0,
-    cancelled: false
-  };
-  let cancel = function(record2) {
-    if (record2 && record2.id) {
-      cancelAnimationFrame(record2.id);
-    }
-    if (record2) {
-      record2.cancelled = true;
-    }
-  };
-  function fn(record2, friction2, execute2, endCallback2) {
-    if (!record2 || !record2.cancelled) {
-      execute2(friction2);
-      let isDone = friction2.done();
-      if (!isDone) {
-        if (!record2.cancelled) {
-          record2.id = requestAnimationFrame(
-            fn.bind(null, record2, friction2, execute2, endCallback2)
-          );
-        }
-      }
-      if (isDone && endCallback2) {
-        endCallback2(friction2);
-      }
-    }
-  }
-  fn(record, friction, execute, endCallback);
-  return {
-    cancel: cancel.bind(null, record),
-    model: friction
-  };
-}
-function _getPx(val) {
-  if (/\d+[ur]px$/i.test(val)) {
-    return uni.upx2px(parseFloat(val));
-  }
-  return Number(val) || 0;
-}
-function useMovableViewLayout(rootRef, _scale, _adjustScale) {
-  const movableAreaWidth = Vue.inject("movableAreaWidth", Vue.ref(0));
-  const movableAreaHeight = Vue.inject("movableAreaHeight", Vue.ref(0));
-  const movableAreaRootRef = Vue.inject("movableAreaRootRef");
-  const _offset = {
-    x: 0,
-    y: 0
-  };
-  const _scaleOffset = {
-    x: 0,
-    y: 0
-  };
-  const width = Vue.ref(0);
-  const height = Vue.ref(0);
-  const minX = Vue.ref(0);
-  const minY = Vue.ref(0);
-  const maxX = Vue.ref(0);
-  const maxY = Vue.ref(0);
-  function _updateBoundary() {
-    let x = 0 - _offset.x + _scaleOffset.x;
-    let _width = movableAreaWidth.value - width.value - _offset.x - _scaleOffset.x;
-    minX.value = Math.min(x, _width);
-    maxX.value = Math.max(x, _width);
-    let y = 0 - _offset.y + _scaleOffset.y;
-    let _height = movableAreaHeight.value - height.value - _offset.y - _scaleOffset.y;
-    minY.value = Math.min(y, _height);
-    maxY.value = Math.max(y, _height);
-  }
-  function _updateOffset() {
-    _offset.x = p(rootRef.value, movableAreaRootRef.value);
-    _offset.y = f(rootRef.value, movableAreaRootRef.value);
-  }
-  function _updateWH(scale) {
-    scale = scale || _scale.value;
-    scale = _adjustScale(scale);
-    let rect = rootRef.value.getBoundingClientRect();
-    height.value = rect.height / _scale.value;
-    width.value = rect.width / _scale.value;
-    let _height = height.value * scale;
-    let _width = width.value * scale;
-    _scaleOffset.x = (_width - width.value) / 2;
-    _scaleOffset.y = (_height - height.value) / 2;
-  }
-  return {
-    _updateBoundary,
-    _updateOffset,
-    _updateWH,
-    _scaleOffset,
-    minX,
-    minY,
-    maxX,
-    maxY
-  };
-}
-function useMovableViewTransform(rootRef, props2, _scaleOffset, _scale, maxX, maxY, minX, minY, _translateX, _translateY, _SFA, _FA, _adjustScale, trigger) {
-  const frame = useMovableViewFrame();
-  const dampingNumber = Vue.computed(() => {
-    let val = Number(props2.damping);
-    return isNaN(val) ? 20 : val;
-  });
-  const xMove = Vue.computed(
-    () => props2.direction === "all" || props2.direction === "horizontal"
-  );
-  const yMove = Vue.computed(
-    () => props2.direction === "all" || props2.direction === "vertical"
-  );
-  const xSync = Vue.ref(_getPx(props2.x));
-  const ySync = Vue.ref(_getPx(props2.y));
-  Vue.watch(
-    () => props2.x,
-    (val) => {
-      xSync.value = _getPx(val);
-    }
-  );
-  Vue.watch(
-    () => props2.y,
-    (val) => {
-      ySync.value = _getPx(val);
-    }
-  );
-  Vue.watch(xSync, (val) => {
-    _setX(val);
-  });
-  Vue.watch(ySync, (val) => {
-    _setY(val);
-  });
-  const _STD = new STD(
-    1,
-    9 * Math.pow(dampingNumber.value, 2) / 40,
-    dampingNumber.value
-  );
-  function _getLimitXY(x, y) {
-    let outOfBounds = false;
-    if (x > maxX.value) {
-      x = maxX.value;
-      outOfBounds = true;
-    } else {
-      if (x < minX.value) {
-        x = minX.value;
-        outOfBounds = true;
-      }
-    }
-    if (y > maxY.value) {
-      y = maxY.value;
-      outOfBounds = true;
-    } else {
-      if (y < minY.value) {
-        y = minY.value;
-        outOfBounds = true;
-      }
-    }
-    return {
-      x,
-      y,
-      outOfBounds
-    };
-  }
-  function FAandSFACancel() {
-    frame.cancel();
-    if (_SFA) {
-      _SFA.cancel();
-    }
-  }
-  function _animationTo(x, y, scale, source, r, o) {
-    FAandSFACancel();
-    if (!xMove.value) {
-      x = _translateX.value;
-    }
-    if (!yMove.value) {
-      y = _translateY.value;
-    }
-    if (!props2.scale) {
-      scale = _scale.value;
-    }
-    let limitXY = _getLimitXY(x, y);
-    x = limitXY.x;
-    y = limitXY.y;
-    if (!props2.animation) {
-      _setTransform(x, y, scale, source, r, o);
-      return;
-    }
-    _STD._springX._solution = null;
-    _STD._springY._solution = null;
-    _STD._springScale._solution = null;
-    _STD._springX._endPosition = _translateX.value;
-    _STD._springY._endPosition = _translateY.value;
-    _STD._springScale._endPosition = _scale.value;
-    _STD.setEnd(x, y, scale, 1);
-    _SFA = g(
-      _STD,
-      function() {
-        let data = _STD.x();
-        let x2 = data.x;
-        let y2 = data.y;
-        let scale2 = data.scale;
-        _setTransform(x2, y2, scale2, source, r, o);
-      },
-      function() {
-        _SFA.cancel();
-      }
-    );
-  }
-  function _setTransform(x, y, scale, source = "", r, o) {
-    if (!(x !== null && x.toString() !== "NaN" && typeof x === "number")) {
-      x = _translateX.value || 0;
-    }
-    if (!(y !== null && y.toString() !== "NaN" && typeof y === "number")) {
-      y = _translateY.value || 0;
-    }
-    x = Number(x.toFixed(1));
-    y = Number(y.toFixed(1));
-    scale = Number(scale.toFixed(1));
-    if (!(_translateX.value === x && _translateY.value === y)) {
-      if (!r) {
-        trigger("change", {}, {
-          x: v(x, _scaleOffset.x),
-          y: v(y, _scaleOffset.y),
-          source
-        });
-      }
-    }
-    if (!props2.scale) {
-      scale = _scale.value;
-    }
-    scale = _adjustScale(scale);
-    scale = +scale.toFixed(3);
-    if (o && scale !== _scale.value) {
-      trigger("scale", {}, {
-        x,
-        y,
-        scale
-      });
-    }
-    let transform = "translateX(" + x + "px) translateY(" + y + "px) translateZ(0px) scale(" + scale + ")";
-    if (rootRef.value) {
-      rootRef.value.style.transform = transform;
-      rootRef.value.style.webkitTransform = transform;
-      _translateX.value = x;
-      _translateY.value = y;
-      _scale.value = scale;
-    }
-  }
-  function _revise(source) {
-    let limitXY = _getLimitXY(_translateX.value, _translateY.value);
-    let x = limitXY.x;
-    let y = limitXY.y;
-    let outOfBounds = limitXY.outOfBounds;
-    if (outOfBounds) {
-      _animationTo(x, y, _scale.value, source);
-    }
-    return outOfBounds;
-  }
-  function _setX(val) {
-    if (xMove.value) {
-      if (val + _scaleOffset.x === _translateX.value) {
-        return _translateX;
-      } else {
-        if (_SFA) {
-          _SFA.cancel();
-        }
-        _animationTo(
-          val + _scaleOffset.x,
-          ySync.value + _scaleOffset.y,
-          _scale.value
-        );
-      }
-    }
-    return val;
-  }
-  function _setY(val) {
-    if (yMove.value) {
-      if (val + _scaleOffset.y === _translateY.value) {
-        return _translateY;
-      } else {
-        if (_SFA) {
-          _SFA.cancel();
-        }
-        _animationTo(
-          xSync.value + _scaleOffset.x,
-          val + _scaleOffset.y,
-          _scale.value
-        );
-      }
-    }
-    return val;
-  }
-  return {
-    frame,
-    FAandSFACancel,
-    _getLimitXY,
-    _animationTo,
-    _setTransform,
-    _revise,
-    dampingNumber,
-    xMove,
-    yMove,
-    xSync,
-    ySync,
-    _STD
-  };
-}
-function useMovableViewInit(props2, rootRef, trigger, _scale, _oldScale, _isScaling, _translateX, _translateY, _SFA, _FA) {
-  const scaleMinNumber = Vue.computed(() => {
-    let val = Number(props2.scaleMin);
-    return isNaN(val) ? 0.1 : val;
-  });
-  const scaleMaxNumber = Vue.computed(() => {
-    let val = Number(props2.scaleMax);
-    return isNaN(val) ? 10 : val;
-  });
-  const scaleValueSync = Vue.ref(Number(props2.scaleValue) || 1);
-  Vue.watch(scaleValueSync, (val) => {
-    _setScaleValue(val);
-  });
-  Vue.watch(scaleMinNumber, () => {
-    _setScaleMinOrMax();
-  });
-  Vue.watch(scaleMaxNumber, () => {
-    _setScaleMinOrMax();
-  });
-  Vue.watch(
-    () => props2.scaleValue,
-    (val) => {
-      scaleValueSync.value = Number(val) || 0;
-    }
-  );
-  const {
-    _updateBoundary,
-    _updateOffset,
-    _updateWH,
-    _scaleOffset,
-    minX,
-    minY,
-    maxX,
-    maxY
-  } = useMovableViewLayout(rootRef, _scale, _adjustScale);
-  const {
-    frame,
-    FAandSFACancel,
-    _getLimitXY,
-    _animationTo,
-    _setTransform,
-    _revise,
-    dampingNumber,
-    xMove,
-    yMove,
-    xSync,
-    ySync,
-    _STD
-  } = useMovableViewTransform(
-    rootRef,
-    props2,
-    _scaleOffset,
-    _scale,
-    maxX,
-    maxY,
-    minX,
-    minY,
-    _translateX,
-    _translateY,
-    _SFA,
-    _FA,
-    _adjustScale,
-    trigger
-  );
-  const _requestAnimationFrame2 = frame.request;
-  function _updateScale(scale, animat) {
-    if (props2.scale) {
-      scale = _adjustScale(scale);
-      _updateWH(scale);
-      _updateBoundary();
-      const limitXY = _getLimitXY(_translateX.value, _translateY.value);
-      const x = limitXY.x;
-      const y = limitXY.y;
-      if (animat) {
-        _animationTo(x, y, scale, "", true, true);
-      } else {
-        _requestAnimationFrame2(function() {
-          _setTransform(x, y, scale, "", true, true);
-        });
-      }
-    }
-  }
-  function _beginScale() {
-    _isScaling.value = true;
-  }
-  function _updateOldScale(scale) {
-    _oldScale.value = scale;
-  }
-  function _adjustScale(scale) {
-    scale = Math.max(0.1, scaleMinNumber.value, scale);
-    scale = Math.min(10, scaleMaxNumber.value, scale);
-    return scale;
-  }
-  function _setScaleMinOrMax() {
-    if (!props2.scale) {
-      return false;
-    }
-    _updateScale(_scale.value, true);
-    _updateOldScale(_scale.value);
-  }
-  function _setScaleValue(scale) {
-    if (!props2.scale) {
-      return false;
-    }
-    scale = _adjustScale(scale);
-    _updateScale(scale, true);
-    _updateOldScale(scale);
-    return scale;
-  }
-  function _endScale() {
-    frame.flush();
-    _isScaling.value = false;
-    _updateOldScale(_scale.value);
-  }
-  function _setScale(scale) {
-    if (scale) {
-      scale = _oldScale.value * scale;
-      _beginScale();
-      _updateScale(scale);
-    }
-  }
-  return {
-    // scale
-    _updateOldScale,
-    _endScale,
-    _setScale,
-    scaleValueSync,
-    frame,
-    // layout
-    _updateBoundary,
-    _updateOffset,
-    _updateWH,
-    _scaleOffset,
-    minX,
-    minY,
-    maxX,
-    maxY,
-    // transform
-    FAandSFACancel,
-    _getLimitXY,
-    _animationTo,
-    _setTransform,
-    _revise,
-    dampingNumber,
-    xMove,
-    yMove,
-    xSync,
-    ySync,
-    _STD
-  };
-}
-function useMovableViewState(props2, trigger, rootRef) {
-  const _isMounted = Vue.inject("_isMounted", Vue.ref(false));
-  Vue.inject(
-    "addMovableViewContext",
-    () => {
-    }
-  );
-  Vue.inject(
-    "removeMovableViewContext",
-    () => {
-    }
-  );
-  let _scale = Vue.ref(1);
-  let _oldScale = Vue.ref(1);
-  let _isScaling = Vue.ref(false);
-  let _translateX = Vue.ref(0);
-  let _translateY = Vue.ref(0);
-  let _SFA = null;
-  let _FA = null;
-  const frictionNumber = Vue.computed(() => {
-    let val = Number(props2.friction);
-    return isNaN(val) || val <= 0 ? 2 : val;
-  });
-  new Friction(1, frictionNumber.value);
-  Vue.watch(
-    () => props2.disabled,
-    () => {
-      __handleTouchStart();
-    }
-  );
-  const {
-    // scale
-    _updateOldScale,
-    _endScale,
-    _setScale,
-    scaleValueSync,
-    frame,
-    // layout
-    _updateBoundary,
-    _updateOffset,
-    _updateWH,
-    _scaleOffset,
-    minX,
-    minY,
-    maxX,
-    maxY,
-    // transform
-    FAandSFACancel,
-    _getLimitXY,
-    _setTransform,
-    _revise,
-    dampingNumber,
-    xMove,
-    yMove,
-    xSync,
-    ySync,
-    _STD
-  } = useMovableViewInit(
-    props2,
-    rootRef,
-    trigger,
-    _scale,
-    _oldScale,
-    _isScaling,
-    _translateX,
-    _translateY,
-    _SFA,
-    _FA
-  );
-  frame.request;
-  function __handleTouchStart() {
-    if (!_isScaling.value) {
-      if (!props2.disabled) {
-        FAandSFACancel();
-        if (xMove.value) {
-          _translateX.value;
-        }
-        if (yMove.value) {
-          _translateY.value;
-        }
-        rootRef.value.style.willChange = "transform";
-      }
-    }
-  }
-  function setParent() {
-    if (!_isMounted.value) {
-      return;
-    }
-    FAandSFACancel();
-    let scale = props2.scale ? scaleValueSync.value : 1;
-    _updateOffset();
-    _updateWH(scale);
-    _updateBoundary();
-    let limitXY = _getLimitXY(
-      xSync.value + _scaleOffset.x,
-      ySync.value + _scaleOffset.y
-    );
-    let x = limitXY.x;
-    let y = limitXY.y;
-    _setTransform(x, y, scale, "", true);
-    _updateOldScale(scale);
-  }
-  return {
-    setParent
-  };
-}
-const _t0$7 = Vue.template("<div uni-movable-view uni-view><!> ", 1);
-class UniMovableViewElement extends UniViewElement {
-  static [Symbol.hasInstance](value) {
-    return this === UniMovableViewElement && value instanceof UniViewElement && value.hasAttribute("uni-movable-view") || Function.prototype[Symbol.hasInstance].call(this, value);
-  }
-}
-const uniTagName$5 = { value: "MOVABLE-VIEW" };
-const indexVapor$5 = /* @__PURE__ */ defineBuiltInComponent({
-  name: "MovableView",
-  props: movableViewProps,
-  emits: ["change", "scale"],
-  rootElement: {
-    name: "uni-movable-view",
-    class: UniMovableViewElement
-  },
-  setup(props2, { slots, emit: emit2 }) {
-    const { rootRef, setParent } = useMovableView(props2, emit2);
-    const root = (() => {
-      const _setTemplateRef = Vue.createTemplateRefSetter();
-      const _n3 = _t0$7();
-      const _n2 = Vue.child(_n3);
-      const _n1 = Vue.next(_n2, true);
-      Vue.setInsertionState(_n3, _n2);
-      createComponent(ResizeSensor, { onResize: () => setParent });
-      setNodes(_n1, () => slots.default && slots.default());
-      Vue.renderEffect(() => _setTemplateRef(_n3, rootRef));
-      return _n3;
     })();
     Vue.initUniElement(root, uniTagName$5);
     return root;
@@ -6876,15 +5658,15 @@ function decodeEntities(htmlString) {
 function processClickEvent(node, triggerItemClick) {
   if (node.name && ["a", "img"].includes(node.name) && triggerItemClick) {
     return {
-      onClickCapture: (e2) => {
+      onClickCapture: (e) => {
         if (node.name === "a") {
-          triggerItemClick(e2, { href: (node.attrs || {}).href });
+          triggerItemClick(e, { href: (node.attrs || {}).href });
         } else {
-          triggerItemClick(e2, { src: (node.attrs || {}).src });
+          triggerItemClick(e, { src: (node.attrs || {}).src });
         }
-        e2.stopPropagation();
-        e2.preventDefault();
-        e2.returnValue = false;
+        e.stopPropagation();
+        e.preventDefault();
+        e.returnValue = false;
       }
     };
   }
@@ -7117,8 +5899,8 @@ const indexVapor$4 = /* @__PURE__ */ defineBuiltInComponent({
   setup(props2, { emit: emit2 }) {
     const rootRef = Vue.ref(null);
     const trigger = useCustomEvent(rootRef, emit2);
-    function triggerItemClick(e2, detail = {}) {
-      trigger("itemclick", e2, detail);
+    function triggerItemClick(e, detail = {}) {
+      trigger("itemclick", e, detail);
     }
     const result = renderRichText(props2, rootRef, triggerItemClick);
     Vue.initUniElement(result, uniTagName$4);
@@ -7413,11 +6195,11 @@ class UniButtonElement extends UniTextElement {
     } };
   }
 }
-const t0$p = Vue.template('<div uni-button uni-view style="display: flex;justify-content: center;flex-direction: row;align-items: center" role=button><!><span uni-text>', 1);
+const t0$r = Vue.template('<div uni-button uni-view style="display: flex;justify-content: center;flex-direction: row;align-items: center" role=button><!><span uni-text>', 1);
 const t1$c = Vue.template("<span uni-button uni-text role=button>", 1);
 const _uniButtonElement = { value: "BUTTON" };
 const DEFAULT_BUTTON_HOVER_CLASS_NAME = "button-hover";
-const _sfc_main$p = /* @__PURE__ */ Vue.defineVaporComponent({
+const _sfc_main$r = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "button",
     // @ts-ignore
@@ -7602,11 +6384,11 @@ const _sfc_main$p = /* @__PURE__ */ Vue.defineVaporComponent({
         return props2.loading && !props2.disabled;
       }
     });
-    const _component_loading = _sfc_main$h;
+    const _component_loading = _sfc_main$j;
     const n0 = Vue.createIf(
       () => __props.loading && !__props.disabled,
       () => {
-        const n2 = t0$p();
+        const n2 = t0$r();
         const n6 = Vue.child(n2);
         const n5 = Vue.next(n6);
         Vue.initUniElement(n2, _uniButtonElement);
@@ -7740,12 +6522,12 @@ class UniCheckboxElement extends UniViewElement {
     } };
   }
 }
-const t0$o = Vue.template("<span uni-checkbox uni-text role=checkbox> ", 1);
+const t0$q = Vue.template("<span uni-checkbox uni-text role=checkbox> ", 1);
 const t1$b = Vue.template("<span uni-text>");
 const t2$2 = Vue.template("<div uni-checkbox uni-view class=uni-checkbox role=checkbox><span uni-text> </span>", 1);
 const _uniCheckboxElement = { value: "CHECKBOX" };
 const fontUnicode$1 = "";
-const _sfc_main$o = /* @__PURE__ */ Vue.defineVaporComponent({
+const _sfc_main$q = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "checkbox",
     // @ts-ignore
@@ -7819,12 +6601,12 @@ const _sfc_main$o = /* @__PURE__ */ Vue.defineVaporComponent({
     const n0 = Vue.createIf(
       () => !hasDefaultSlot,
       () => {
-        const n2 = t0$o();
+        const n2 = t0$q();
         const x2 = Vue.txt(n2);
         Vue.initUniElement(n2, _uniCheckboxElement);
-        Vue.on(n2, "keydown", (e2) => Vue.unref(handleKeydown)(e2));
-        Vue.on(n2, "keyup", (e2) => Vue.unref(handleKeyup)(e2));
-        Vue.on(n2, "blur", (e2) => Vue.unref(handleBlur)(e2));
+        Vue.on(n2, "keydown", (e) => Vue.unref(handleKeydown)(e));
+        Vue.on(n2, "keyup", (e) => Vue.unref(handleKeyup)(e));
+        Vue.on(n2, "blur", (e) => Vue.unref(handleBlur)(e));
         Vue.on(n2, "click", Vue.withModifiers(handleTap, ["stop"]));
         Vue.renderEffect(() => {
           const _isChecked = Vue.unref(isChecked);
@@ -7889,9 +6671,9 @@ const _sfc_main$o = /* @__PURE__ */ Vue.defineVaporComponent({
           517
           /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_1 */
         );
-        Vue.on(n4, "keydown", (e2) => Vue.unref(handleKeydown)(e2));
-        Vue.on(n4, "keyup", (e2) => Vue.unref(handleKeyup)(e2));
-        Vue.on(n4, "blur", (e2) => Vue.unref(handleBlur)(e2));
+        Vue.on(n4, "keydown", (e) => Vue.unref(handleKeydown)(e));
+        Vue.on(n4, "keyup", (e) => Vue.unref(handleKeyup)(e));
+        Vue.on(n4, "blur", (e) => Vue.unref(handleBlur)(e));
         Vue.on(n4, "click", Vue.withModifiers(handleTap, ["stop"]));
         return n4;
       },
@@ -7906,9 +6688,9 @@ class UniCheckboxGroupElement extends UniViewElement {
     return {};
   }
 }
-const t0$n = Vue.template("<div uni-checkbox-group uni-view>", 1);
+const t0$p = Vue.template("<div uni-checkbox-group uni-view>", 1);
 const _uniCheckboxGroupElement = { value: "CHECKBOX-GROUP" };
-const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
+const _sfc_main$p = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "checkbox-group",
     // @ts-ignore
@@ -8022,7 +6804,7 @@ const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
     };
     Vue.provide(CHECKBOX_GROUP_KEY, ctx);
     Vue.inject(FORM_KEY, null);
-    const n0 = t0$n();
+    const n0 = t0$p();
     Vue.initUniElement(n0, _uniCheckboxGroupElement);
     Vue.setInsertionState(n0);
     Vue.createSlot();
@@ -8039,9 +6821,9 @@ class UniWaterflowElement extends UniScrollViewElement {
     return {};
   }
 }
-const t0$m = Vue.template('<div uni-flow-item uni-view class=uni-flow-item style="position: absolute; top: 0; left: 0; width: 0px">', 1);
+const t0$o = Vue.template('<div uni-flow-item uni-view class=uni-flow-item style="position: absolute; top: 0; left: 0; width: 0px">', 1);
 const _uniFlowItemElement = { value: "FLOW-ITEM" };
-const _sfc_main$m = /* @__PURE__ */ Vue.defineVaporComponent({
+const _sfc_main$o = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "flow-item",
     rootElement: {
@@ -8128,7 +6910,7 @@ const _sfc_main$m = /* @__PURE__ */ Vue.defineVaporComponent({
       { flush: "post" }
     );
     __expose({ recycleHooks });
-    const n0 = t0$m();
+    const n0 = t0$o();
     Vue.initUniElement(n0, _uniFlowItemElement);
     Vue.setInsertionState(n0);
     Vue.createSlot();
@@ -8141,9 +6923,9 @@ class UniFormElement extends UniViewElement {
     return {};
   }
 }
-const t0$l = Vue.template("<div uni-form uni-view class=uni-form>", 1);
+const t0$n = Vue.template("<div uni-form uni-view class=uni-form>", 1);
 const _uniFormElement = { value: "FORM" };
-const _sfc_main$l = /* @__PURE__ */ Vue.defineVaporComponent({
+const _sfc_main$n = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "form",
     // @ts-ignore
@@ -8208,7 +6990,7 @@ const _sfc_main$l = /* @__PURE__ */ Vue.defineVaporComponent({
     const ctx = { registerField, unregisterField, submit, reset };
     Vue.provide(FORM_KEY, ctx);
     __expose({ submit, reset });
-    const n0 = t0$l();
+    const n0 = t0$n();
     Vue.initUniElement(n0, _uniFormElement);
     Vue.setInsertionState(n0);
     Vue.createSlot();
@@ -8220,9 +7002,9 @@ class UniLabelElement extends UniViewElement {
     return {};
   }
 }
-const t0$k = Vue.template("<div uni-label uni-view class=uni-label>", 1);
+const t0$m = Vue.template("<div uni-label uni-view class=uni-label>", 1);
 const _uniLabelElement = { value: "LABEL" };
-const _sfc_main$k = /* @__PURE__ */ Vue.defineVaporComponent({
+const _sfc_main$m = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "label",
     // @ts-ignore
@@ -8322,7 +7104,7 @@ const _sfc_main$k = /* @__PURE__ */ Vue.defineVaporComponent({
         return;
       target.activate(event);
     };
-    const n0 = t0$k();
+    const n0 = t0$m();
     Vue.initUniElement(n0, _uniLabelElement);
     Vue.renderEffect(() => {
       const _disabled = __props.disabled;
@@ -8331,9 +7113,9 @@ const _sfc_main$k = /* @__PURE__ */ Vue.defineVaporComponent({
     });
     Vue.setInsertionState(n0);
     Vue.createSlot();
-    Vue.on(n0, "keydown", (e2) => Vue.unref(handleKeydown)(e2));
-    Vue.on(n0, "keyup", (e2) => Vue.unref(handleKeyup)(e2));
-    Vue.on(n0, "blur", (e2) => Vue.unref(handleBlur)(e2));
+    Vue.on(n0, "keydown", (e) => Vue.unref(handleKeydown)(e));
+    Vue.on(n0, "keyup", (e) => Vue.unref(handleKeyup)(e));
+    Vue.on(n0, "blur", (e) => Vue.unref(handleBlur)(e));
     Vue.on(n0, "mouseenter", handleMouseenter);
     Vue.on(n0, "mouseleave", handleMouseleave);
     Vue.on(n0, "click", handleTap);
@@ -8360,9 +7142,9 @@ class UniListViewElement extends UniScrollViewElement {
     return {};
   }
 }
-const t0$j = Vue.template('<div uni-list-item uni-view class=uni-list-item style="position: absolute; top: 0; left: 0; width: 100%">', 1);
+const t0$l = Vue.template('<div uni-list-item uni-view class=uni-list-item style="position: absolute; top: 0; left: 0; width: 100%">', 1);
 const _uniListItemElement = { value: "LIST-ITEM" };
-const _sfc_main$j = /* @__PURE__ */ Vue.defineVaporComponent({
+const _sfc_main$l = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "list-item",
     rootElement: {
@@ -8441,7 +7223,7 @@ const _sfc_main$j = /* @__PURE__ */ Vue.defineVaporComponent({
       { flush: "post" }
     );
     __expose({ recycleHooks });
-    const n0 = t0$j();
+    const n0 = t0$l();
     Vue.initUniElement(n0, _uniListItemElement);
     Vue.setInsertionState(n0);
     Vue.createSlot();
@@ -8532,11 +7314,11 @@ function getObservedBorderBoxHeight(entry) {
   const style = getComputedStyle(entry.target);
   return height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
 }
-const t0$i = Vue.template('<div uni-view style="overflow-anchor: none"></div>');
+const t0$k = Vue.template('<div uni-view style="overflow-anchor: none"></div>');
 const t1$a = Vue.template('<div uni-view style="position: relative; overflow: visible; overflow-anchor: none"><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
 const _uniListViewElement = { value: "LIST-VIEW" };
 const cachedSizeMultiplier = 4;
-const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
+const _sfc_main$k = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "list-view",
     rootElement: {
@@ -8968,7 +7750,7 @@ const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
         /* NON_STABLE */
       }),
       "default": () => {
-        const n1 = t0$i();
+        const n1 = t0$k();
         Vue.setInsertionState(n1);
         Vue.createSlot("header");
         const n4 = t1$a();
@@ -8977,7 +7759,7 @@ const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
         Vue.setStaticTemplateRef(n2, placeholderElement, null, "placeholderElement");
         Vue.setInsertionState(n4, 1);
         Vue.createSlot();
-        const n6 = t0$i();
+        const n6 = t0$k();
         Vue.setStaticTemplateRef(n4, bodyElement, null, "bodyElement");
         Vue.setInsertionState(n6);
         Vue.createSlot("footer");
@@ -9009,9 +7791,9 @@ function useLoadingStyle(targetElement, bold) {
     // borderRadius: loadingBorderRadius,
   };
 }
-const t0$h = Vue.template('<div uni-loading uni-view data-v-212d40c7 class="default __uni_loading_container__" style="display: flex;"><div uni-view data-v-212d40c7>', 257);
+const t0$j = Vue.template('<div uni-loading uni-view data-v-212d40c7 class="default __uni_loading_container__" style="display: flex;"><div uni-view data-v-212d40c7>', 257);
 const _uniLoadingElement = { value: "LOADING" };
-const _sfc_main$h = /* @__PURE__ */ Vue.defineVaporComponent({
+const _sfc_main$j = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "loading",
     styleIsolation: "app-and-page",
@@ -9030,7 +7812,7 @@ const _sfc_main$h = /* @__PURE__ */ Vue.defineVaporComponent({
     const props2 = __props;
     const LoadingRef = Vue.ref(null);
     const loadingStyle = Vue.reactive(useLoadingStyle(LoadingRef, Vue.computed(() => props2.bold)));
-    const n0 = t0$h();
+    const n0 = t0$j();
     const n1 = Vue.child(n0);
     Vue.initUniElement(n0, _uniLoadingElement);
     Vue.setStaticTemplateRef(n0, LoadingRef, null, "LoadingRef");
@@ -9076,9 +7858,9 @@ const onBackPress = /* @__PURE__ */ createLifeCycleHook(
   2
   /* HookFlags.PAGE */
 );
-const t0$g = Vue.template("<div uni-match-media uni-view>", 1);
+const t0$i = Vue.template("<div uni-match-media uni-view>", 1);
 const _uniMatchMediaElement = { value: "MATCH-MEDIA" };
-const _sfc_main$g = /* @__PURE__ */ Vue.defineVaporComponent({
+const _sfc_main$i = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "match-media",
     // @ts-ignore
@@ -9157,11 +7939,767 @@ const _sfc_main$g = /* @__PURE__ */ Vue.defineVaporComponent({
         }
       });
     }
-    const n0 = t0$g();
+    const n0 = t0$i();
     Vue.initUniElement(n0, _uniMatchMediaElement);
     Vue.setInsertionState(n0);
     Vue.createSlot();
     Vue.applyVShow(n0, () => Vue.unref(show));
+    return n0;
+  }
+});
+const MOVABLE_AREA_KEY = "UNI_MOVABLE_AREA";
+class UniMovableAreaElement extends UniViewElement {
+  constructor() {
+    super(...arguments);
+    this.tagName = "MOVABLE-AREA";
+    this.nodeName = "MOVABLE-AREA";
+  }
+  static get __uniElement() {
+    return {};
+  }
+}
+const t0$h = Vue.template("<div uni-movable-area uni-view class=uni-movable-area>", 1);
+const _uniMovableAreaElement = { value: "MOVABLE-AREA" };
+const _sfc_main$h = /* @__PURE__ */ Vue.defineVaporComponent({
+  ...{
+    name: "movable-area",
+    rootElement: {
+      name: "uni-movable-area-element",
+      class: /* @__PURE__ */ Vue.initUniElementType(UniMovableAreaElement, "movable-area")
+    }
+  },
+  __name: "movable-area",
+  props: {
+    scaleArea: { type: Boolean, default: false }
+  },
+  setup(__props) {
+    const props2 = __props;
+    const rootRef = Vue.ref(null);
+    const children = [];
+    let width = 0;
+    let height = 0;
+    let pinchDistance = 0;
+    let firstId = -1;
+    let secondId = -1;
+    let scalingChildren = [];
+    let disposed = false;
+    function resize() {
+      const element = rootRef.value;
+      if (element == null || disposed)
+        return;
+      width = element.offsetWidth;
+      height = element.offsetHeight;
+      for (let i = 0; i < children.length; i++)
+        children[i].resize();
+    }
+    function register(child) {
+      if (children.indexOf(child) < 0)
+        children.push(child);
+      resize();
+    }
+    function unregister(child) {
+      const index2 = children.indexOf(child);
+      if (index2 >= 0)
+        children.splice(index2, 1);
+      const scalingIndex = scalingChildren.indexOf(child);
+      if (scalingIndex >= 0)
+        scalingChildren.splice(scalingIndex, 1);
+    }
+    function findChild(target) {
+      let node = target;
+      while (node != null && node != rootRef.value) {
+        for (let i = 0; i < children.length; i++) {
+          if (children[i].element() == node)
+            return children[i];
+        }
+        node = node.parentElement;
+      }
+      return null;
+    }
+    function endScale() {
+      for (let i = 0; i < scalingChildren.length; i++)
+        scalingChildren[i].endScale();
+      scalingChildren = [];
+      pinchDistance = 0;
+      firstId = -1;
+      secondId = -1;
+    }
+    function onTouchStart(event) {
+      if (event.touches.length != 2 || pinchDistance > 0)
+        return;
+      const first = event.touches[0];
+      const second = event.touches[1];
+      const dx = first.clientX - second.clientX;
+      const dy = first.clientY - second.clientY;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      if (distance <= 0)
+        return;
+      let candidates = [];
+      if (props2.scaleArea) {
+        candidates = children.slice();
+      } else {
+        const child = findChild(first.target);
+        if (child != null && child == findChild(second.target))
+          candidates.push(child);
+      }
+      for (let i = 0; i < candidates.length; i++) {
+        if (candidates[i].beginScale())
+          scalingChildren.push(candidates[i]);
+      }
+      if (scalingChildren.length == 0)
+        return;
+      firstId = first.identifier;
+      secondId = second.identifier;
+      pinchDistance = distance;
+      event.stopPropagation();
+    }
+    function onTouchMove(event) {
+      if (pinchDistance <= 0)
+        return;
+      let x1 = 0;
+      let y1 = 0;
+      let x2 = 0;
+      let y2 = 0;
+      let found = 0;
+      for (let i = 0; i < event.touches.length; i++) {
+        const touch = event.touches[i];
+        if (touch.identifier == firstId) {
+          x1 = touch.clientX;
+          y1 = touch.clientY;
+          found++;
+        }
+        if (touch.identifier == secondId) {
+          x2 = touch.clientX;
+          y2 = touch.clientY;
+          found++;
+        }
+      }
+      if (found != 2)
+        return;
+      event.stopPropagation();
+      event.preventDefault();
+      const dx = x1 - x2;
+      const dy = y1 - y2;
+      const ratio = Math.sqrt(dx * dx + dy * dy) / pinchDistance;
+      for (let i = 0; i < scalingChildren.length; i++)
+        scalingChildren[i].setScale(ratio);
+    }
+    function onTouchEnd(event) {
+      if (pinchDistance <= 0)
+        return;
+      for (let i = 0; i < event.changedTouches.length; i++) {
+        const id = event.changedTouches[i].identifier;
+        if (id == firstId || id == secondId) {
+          endScale();
+          return;
+        }
+      }
+    }
+    function onTouchCancel() {
+      endScale();
+    }
+    const context = {
+      element: () => rootRef.value,
+      size: () => ({ width, height }),
+      register,
+      unregister
+    };
+    Vue.provide(MOVABLE_AREA_KEY, context);
+    Vue.watch(() => props2.scaleArea, () => {
+      endScale();
+    });
+    const n0 = t0$h();
+    Vue.initUniElement(n0, _uniMovableAreaElement);
+    Vue.renderEffect(() => Vue.setStyle(n0, { touchAction: props2.scaleArea ? "none" : "auto" }));
+    Vue.setInsertionState(n0);
+    Vue.createSlot();
+    Vue.on(n0, "touchstart", onTouchStart);
+    Vue.on(n0, "touchmove", onTouchMove);
+    Vue.on(n0, "touchend", onTouchEnd);
+    Vue.on(n0, "touchcancel", onTouchCancel);
+    Vue.setStaticTemplateRef(n0, rootRef, null, "rootRef");
+    return n0;
+  }
+});
+class Spring {
+  constructor() {
+    this.start = 0;
+    this.end = 0;
+    this.damping = 20;
+    this.r1 = 0;
+    this.r2 = 0;
+    this.a = 0;
+    this.b = 0;
+  }
+  reset(start, end, damping) {
+    this.start = start;
+    this.end = end;
+    this.damping = damping;
+    const root = Math.sqrt(damping * damping - 4 * 9 * damping * damping / 40);
+    this.r1 = (-damping - root) / 2;
+    this.r2 = (-damping + root) / 2;
+    const offset = start - end;
+    this.b = -this.r1 * offset / (this.r2 - this.r1);
+    this.a = offset - this.b;
+  }
+  value(seconds) {
+    return this.end + this.a * Math.exp(this.r1 * seconds) + this.b * Math.exp(this.r2 * seconds);
+  }
+}
+class Friction {
+  constructor() {
+    this.vx = 0;
+    this.vy = 0;
+    this.duration = 0;
+  }
+  reset(vx, vy, friction) {
+    this.vx = Number.isFinite(vx) ? vx : 0;
+    this.vy = Number.isFinite(vy) ? vy : 0;
+    this.duration = Math.sqrt(this.vx * this.vx + this.vy * this.vy) / (1e3 * friction);
+  }
+  distance(seconds) {
+    if (this.duration <= 0)
+      return 0;
+    const time = Math.min(seconds, this.duration);
+    return time - time * time / (2 * this.duration);
+  }
+}
+function finite(value, fallback) {
+  return Number.isFinite(value) ? value : fallback;
+}
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+class MovableController {
+  constructor(options, update) {
+    this.x = 0;
+    this.y = 0;
+    this.scale = 1;
+    this.width = 0;
+    this.height = 0;
+    this.areaWidth = 0;
+    this.areaHeight = 0;
+    this.ready = false;
+    this.dragging = false;
+    this.scaling = false;
+    this.frame = 0;
+    this.destroyed = false;
+    this.targetX = 0;
+    this.targetY = 0;
+    this.targetScale = 1;
+    this.revision = 0;
+    this.originX = 0;
+    this.originY = 0;
+    this.startX = 0;
+    this.startY = 0;
+    this.lastX = 0;
+    this.lastY = 0;
+    this.lastTime = 0;
+    this.vx = 0;
+    this.vy = 0;
+    this.axis = "";
+    this.pinchScale = 1;
+    this.animationTime = 0;
+    this.mode = "";
+    this.source = "";
+    this.pending = false;
+    this.pendingX = 0;
+    this.pendingY = 0;
+    this.springX = new Spring();
+    this.springY = new Spring();
+    this.springScale = new Spring();
+    this.friction = new Friction();
+    this.options = options;
+    this.update = update;
+  }
+  canX() {
+    return this.options.direction == "all" || this.options.direction == "horizontal";
+  }
+  canY() {
+    return this.options.direction == "all" || this.options.direction == "vertical";
+  }
+  adjustScale(value) {
+    if (!this.options.scale)
+      return this.scale;
+    const min = clamp(finite(this.options.scaleMin, 0.1), 0.1, 10);
+    const max = clamp(finite(this.options.scaleMax, 10), min, 10);
+    return clamp(finite(value, 1), min, max);
+  }
+  limitX(value, scale) {
+    const bound = this.areaWidth - this.width * scale;
+    return clamp(value, Math.min(0, bound), Math.max(0, bound));
+  }
+  limitY(value, scale) {
+    const bound = this.areaHeight - this.height * scale;
+    return clamp(value, Math.min(0, bound), Math.max(0, bound));
+  }
+  apply(x, y, scale, source, notify = true) {
+    if (this.destroyed)
+      return;
+    x = finite(x, this.x);
+    y = finite(y, this.y);
+    scale = this.adjustScale(scale);
+    const moved = Math.abs(x - this.x) > 1e-3 || Math.abs(y - this.y) > 1e-3;
+    const scaled = Math.abs(scale - this.scale) > 1e-5;
+    this.x = x;
+    this.y = y;
+    this.scale = scale;
+    this.targetX = x;
+    this.targetY = y;
+    this.targetScale = scale;
+    this.update(x, y, scale, source, notify && moved, notify && scaled);
+  }
+  cancel() {
+    this.revision++;
+    if (this.frame != 0)
+      cancelAnimationFrame(this.frame);
+    this.frame = 0;
+    this.mode = "";
+    this.pending = false;
+  }
+  resize(areaWidth, areaHeight, width, height) {
+    if (this.ready && this.areaWidth == areaWidth && this.areaHeight == areaHeight && this.width == width && this.height == height)
+      return;
+    this.cancel();
+    this.dragging = false;
+    this.scaling = false;
+    this.areaWidth = Math.max(0, finite(areaWidth, 0));
+    this.areaHeight = Math.max(0, finite(areaHeight, 0));
+    this.width = Math.max(0, finite(width, 0));
+    this.height = Math.max(0, finite(height, 0));
+    this.apply(this.limitX(this.x, this.scale), this.limitY(this.y, this.scale), this.scale, "", this.ready);
+    this.ready = true;
+  }
+  schedule() {
+    if (!this.destroyed && this.frame == 0)
+      this.frame = requestAnimationFrame(() => {
+        this.tick();
+      });
+  }
+  flush() {
+    if (!this.pending)
+      return;
+    const x = this.pendingX;
+    const y = this.pendingY;
+    this.pending = false;
+    this.apply(x, y, this.scale, this.source);
+  }
+  tick() {
+    this.frame = 0;
+    if (this.destroyed)
+      return;
+    if (this.mode == "drag") {
+      this.flush();
+      return;
+    }
+    const seconds = Math.max(0, Date.now() - this.animationTime) / 1e3;
+    if (this.mode == "spring") {
+      const x = this.springX.value(seconds);
+      const y = this.springY.value(seconds);
+      const scale = this.springScale.value(seconds);
+      const done = Math.abs(x - this.springX.end) < 0.05 && Math.abs(y - this.springY.end) < 0.05 && Math.abs(scale - this.springScale.end) < 1e-4 || seconds > 5;
+      if (done) {
+        this.mode = "";
+        this.apply(this.springX.end, this.springY.end, this.springScale.end, this.source);
+        return;
+      }
+      const targetX = this.springX.end;
+      const targetY = this.springY.end;
+      const targetScale = this.springScale.end;
+      const revision = this.revision;
+      this.apply(x, y, scale, this.source);
+      if (revision == this.revision) {
+        this.targetX = targetX;
+        this.targetY = targetY;
+        this.targetScale = targetScale;
+      }
+    } else if (this.mode == "friction") {
+      if (!this.options.inertia || this.options.disabled) {
+        this.cancel();
+        return;
+      }
+      const distance = this.friction.distance(seconds);
+      const x = this.limitX(this.startX + this.friction.vx * distance, this.scale);
+      const y = this.limitY(this.startY + this.friction.vy * distance, this.scale);
+      const done = seconds >= this.friction.duration || x == this.x && y == this.y;
+      if (done)
+        this.mode = "";
+      this.apply(x, y, this.scale, "friction");
+      if (done)
+        return;
+    } else {
+      return;
+    }
+    if (this.mode == "spring" || this.mode == "friction")
+      this.schedule();
+  }
+  moveTo(x, y, scale, source = "", animate = true) {
+    this.cancel();
+    this.dragging = false;
+    this.scaling = false;
+    scale = this.adjustScale(scale);
+    x = this.limitX(finite(x, this.x), scale);
+    y = this.limitY(finite(y, this.y), scale);
+    if (!animate || !this.options.animation || !this.ready) {
+      this.apply(x, y, scale, source);
+      return;
+    }
+    const damping = clamp(finite(this.options.damping, 20), 1, 1e3);
+    this.springX.reset(this.x, x, damping);
+    this.springY.reset(this.y, y, damping);
+    this.springScale.reset(this.scale, scale, damping);
+    this.source = source;
+    this.animationTime = Date.now();
+    this.mode = "spring";
+    this.targetX = x;
+    this.targetY = y;
+    this.targetScale = scale;
+    this.schedule();
+  }
+  begin(x, y, time) {
+    if (!this.ready || this.destroyed || this.options.disabled || this.scaling || !this.canX() && !this.canY())
+      return false;
+    this.cancel();
+    this.targetX = this.x;
+    this.targetY = this.y;
+    this.targetScale = this.scale;
+    this.dragging = true;
+    this.originX = x;
+    this.originY = y;
+    this.startX = this.x;
+    this.startY = this.y;
+    this.lastX = this.x;
+    this.lastY = this.y;
+    this.lastTime = time;
+    this.vx = 0;
+    this.vy = 0;
+    this.axis = "";
+    return true;
+  }
+  drag(x, y, time) {
+    if (!this.dragging || this.options.disabled || this.scaling)
+      return false;
+    const dx = x - this.originX;
+    const dy = y - this.originY;
+    if (this.axis == "" && Math.max(Math.abs(dx), Math.abs(dy)) >= 3)
+      this.axis = Math.abs(dx) >= Math.abs(dy) ? "horizontal" : "vertical";
+    if (this.axis == "" || this.options.direction != "all" && this.options.direction != this.axis)
+      return false;
+    let nextX = this.canX() ? this.startX + dx : this.x;
+    let nextY = this.canY() ? this.startY + dy : this.y;
+    const boundX = this.limitX(nextX, this.scale);
+    const boundY = this.limitY(nextY, this.scale);
+    this.source = "touch";
+    if (nextX != boundX || nextY != boundY) {
+      if (this.options.outOfBounds) {
+        this.source = "touch-out-of-bounds";
+        nextX = boundX + Math.sign(nextX - boundX) * Math.sqrt(Math.abs(nextX - boundX));
+        nextY = boundY + Math.sign(nextY - boundY) * Math.sqrt(Math.abs(nextY - boundY));
+      } else {
+        nextX = boundX;
+        nextY = boundY;
+      }
+    }
+    const dt = time - this.lastTime;
+    if (dt > 0 && (nextX != this.lastX || nextY != this.lastY)) {
+      this.vx = (nextX - this.lastX) * 1e3 / dt;
+      this.vy = (nextY - this.lastY) * 1e3 / dt;
+      this.lastTime = time;
+      this.lastX = nextX;
+      this.lastY = nextY;
+    }
+    this.pendingX = nextX;
+    this.pendingY = nextY;
+    this.pending = true;
+    this.mode = "drag";
+    this.schedule();
+    return true;
+  }
+  end(time, cancelled = false) {
+    if (!this.dragging)
+      return;
+    const revision = this.revision;
+    this.flush();
+    if (this.destroyed || revision != this.revision)
+      return;
+    this.cancel();
+    this.dragging = false;
+    const x = this.limitX(this.x, this.scale);
+    const y = this.limitY(this.y, this.scale);
+    if (x != this.x || y != this.y) {
+      this.moveTo(x, y, this.scale, "out-of-bounds");
+    } else if (!cancelled && this.options.inertia && time - this.lastTime < 100 && (this.vx != 0 || this.vy != 0)) {
+      const friction = finite(this.options.friction, 2);
+      this.friction.reset(this.vx, this.vy, friction > 0 ? friction : 2);
+      this.startX = this.x;
+      this.startY = this.y;
+      this.animationTime = Date.now();
+      this.mode = "friction";
+      this.schedule();
+    }
+  }
+  beginScale() {
+    if (!this.ready || this.options.disabled || !this.options.scale || this.destroyed)
+      return false;
+    const revision = this.revision;
+    this.flush();
+    if (this.destroyed || revision != this.revision)
+      return false;
+    this.cancel();
+    this.dragging = false;
+    this.scaling = true;
+    this.pinchScale = this.scale;
+    return true;
+  }
+  setScale(ratio) {
+    if (!this.scaling || this.options.disabled || !this.options.scale)
+      return;
+    const scale = this.adjustScale(this.pinchScale * ratio);
+    const x = this.x + this.width * (this.scale - scale) / 2;
+    const y = this.y + this.height * (this.scale - scale) / 2;
+    this.apply(this.limitX(x, scale), this.limitY(y, scale), scale, "");
+  }
+  endScale() {
+    this.scaling = false;
+  }
+  destroy() {
+    this.cancel();
+    this.dragging = false;
+    this.scaling = false;
+    this.destroyed = true;
+  }
+}
+class MovableEvent extends UniCustomEvent$1 {
+  constructor(type, detail) {
+    super(type, { detail });
+  }
+}
+class UniMovableChangeEvent extends MovableEvent {
+  constructor(x, y, source) {
+    super("change", { x, y, source });
+  }
+}
+class UniMovableScaleEvent extends MovableEvent {
+  constructor(x, y, scale) {
+    super("scale", { x, y, scale });
+  }
+}
+class UniMovableViewElement extends UniViewElement {
+  constructor() {
+    super(...arguments);
+    this.tagName = "MOVABLE-VIEW";
+    this.nodeName = "MOVABLE-VIEW";
+  }
+  static get __uniElement() {
+    return {};
+  }
+}
+const t0$g = Vue.template("<div uni-movable-view uni-view class=uni-movable-view>", 1);
+const _uniMovableViewElement = { value: "MOVABLE-VIEW" };
+const _sfc_main$g = /* @__PURE__ */ Vue.defineVaporComponent({
+  ...{
+    name: "movable-view",
+    rootElement: {
+      name: "uni-movable-view-element",
+      class: /* @__PURE__ */ Vue.initUniElementType(UniMovableViewElement, "movable-view")
+    }
+  },
+  __name: "movable-view",
+  props: {
+    direction: { default: "none", type: String },
+    inertia: { type: Boolean, default: false },
+    outOfBounds: { type: Boolean, default: false },
+    x: { default: 0, type: [Number, String] },
+    y: { default: 0, type: [Number, String] },
+    damping: { default: 20, type: Number },
+    friction: { default: 2, type: Number },
+    disabled: { type: Boolean, default: false },
+    scale: { type: Boolean, default: false },
+    scaleMin: { default: 0.1, type: Number },
+    scaleMax: { default: 10, type: Number },
+    scaleValue: { default: 1, type: Number },
+    animation: { type: Boolean, default: true }
+  },
+  emits: ["change", "scale"],
+  setup(__props, { emit: __emit }) {
+    const props2 = __props;
+    const emit2 = __emit;
+    const rootRef = Vue.ref(null);
+    Vue.inject(MOVABLE_AREA_KEY, null);
+    let touchId = -1;
+    let pointerId = -1;
+    const touchAction = Vue.computed(() => {
+      if (props2.disabled)
+        return "auto";
+      if (props2.scale || props2.direction == "all")
+        return "none";
+      if (props2.direction == "horizontal")
+        return "pan-y";
+      if (props2.direction == "vertical")
+        return "pan-x";
+      return "auto";
+    });
+    function getOptions() {
+      return {
+        direction: props2.direction,
+        inertia: props2.inertia,
+        outOfBounds: props2.outOfBounds,
+        damping: props2.damping,
+        friction: props2.friction,
+        disabled: props2.disabled,
+        scale: props2.scale,
+        scaleMin: props2.scaleMin,
+        scaleMax: props2.scaleMax,
+        animation: props2.animation
+      };
+    }
+    function render(x, y, scale, source, moved, scaled) {
+      const element = rootRef.value;
+      if (element == null)
+        return;
+      const translateX = x + controller.width * (scale - 1) / 2;
+      const translateY = y + controller.height * (scale - 1) / 2;
+      element.style.setProperty("transform", `translateX(${translateX}px) translateY(${translateY}px) scale(${scale})`);
+      if (moved)
+        emit2("change", new UniMovableChangeEvent(x, y, source));
+      if (scaled)
+        emit2("scale", new UniMovableScaleEvent(x, y, scale));
+    }
+    const controller = new MovableController(getOptions(), render);
+    function onTouchStart(event) {
+      if (event.touches.length != 1) {
+        controller.end(Date.now(), true);
+        touchId = -1;
+        return;
+      }
+      const touch = event.touches[0];
+      if (controller.begin(touch.clientX, touch.clientY, Date.now()))
+        touchId = touch.identifier;
+    }
+    function onTouchMove(event) {
+      if (controller.scaling || event.touches.length != 1)
+        return;
+      for (let i = 0; i < event.touches.length; i++) {
+        const touch = event.touches[i];
+        if (touch.identifier == touchId && controller.drag(touch.clientX, touch.clientY, Date.now())) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      }
+    }
+    function onTouchEnd(event) {
+      for (let i = 0; i < event.changedTouches.length; i++) {
+        const touch = event.changedTouches[i];
+        if (touch.identifier == touchId) {
+          controller.drag(touch.clientX, touch.clientY, Date.now());
+          controller.end(Date.now());
+          touchId = -1;
+          return;
+        }
+      }
+    }
+    function onTouchCancel() {
+      controller.end(Date.now(), true);
+      touchId = -1;
+    }
+    function releasePointer() {
+      const id = pointerId;
+      pointerId = -1;
+      window.removeEventListener("blur", onPointerCancel);
+      const element = rootRef.value;
+      if (id >= 0 && (element == null ? void 0 : element.hasPointerCapture(id)))
+        element.releasePointerCapture(id);
+    }
+    function onPointerDown(event) {
+      if (event.pointerType != "mouse" || event.button != 0 || pointerId >= 0)
+        return;
+      if (!controller.begin(event.clientX, event.clientY, Date.now()))
+        return;
+      pointerId = event.pointerId;
+      rootRef.value.setPointerCapture(pointerId);
+      window.addEventListener("blur", onPointerCancel);
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    function onPointerMove(event) {
+      if (event.pointerId != pointerId)
+        return;
+      if (controller.drag(event.clientX, event.clientY, Date.now())) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }
+    function onPointerUp(event) {
+      if (event.pointerId != pointerId)
+        return;
+      controller.drag(event.clientX, event.clientY, Date.now());
+      releasePointer();
+      controller.end(Date.now());
+      event.stopPropagation();
+    }
+    function onPointerCancel() {
+      if (pointerId < 0)
+        return;
+      releasePointer();
+      controller.end(Date.now(), true);
+    }
+    function updateOptions() {
+      controller.options = getOptions();
+      onTouchCancel();
+      onPointerCancel();
+      controller.endScale();
+      controller.moveTo(controller.targetX, controller.targetY, controller.adjustScale(controller.targetScale), "", false);
+    }
+    Vue.watch(() => props2.direction, () => {
+      updateOptions();
+    });
+    Vue.watch(() => props2.disabled, () => {
+      updateOptions();
+    });
+    Vue.watch(() => props2.inertia, () => {
+      controller.options = getOptions();
+    });
+    Vue.watch(() => props2.outOfBounds, () => {
+      updateOptions();
+    });
+    Vue.watch(() => props2.animation, () => {
+      updateOptions();
+    });
+    Vue.watch(() => props2.damping, () => {
+      controller.options = getOptions();
+    });
+    Vue.watch(() => props2.friction, () => {
+      controller.options = getOptions();
+    });
+    Vue.watch(() => props2.scale, () => {
+      updateOptions();
+    });
+    Vue.watch(() => props2.scaleMin, () => {
+      updateOptions();
+    });
+    Vue.watch(() => props2.scaleMax, () => {
+      updateOptions();
+    });
+    Vue.watch(() => [props2.x, props2.y, props2.scaleValue], (values, previous) => {
+      return;
+    });
+    const n0 = t0$g();
+    Vue.initUniElement(n0, _uniMovableViewElement);
+    Vue.renderEffect(() => Vue.setStyle(n0, { touchAction: Vue.unref(touchAction) }));
+    Vue.setInsertionState(n0);
+    Vue.createSlot();
+    Vue.on(n0, "touchstart", onTouchStart);
+    Vue.on(n0, "touchmove", onTouchMove);
+    Vue.on(n0, "touchend", onTouchEnd);
+    Vue.on(n0, "touchcancel", onTouchCancel);
+    Vue.on(n0, "pointerdown", onPointerDown);
+    Vue.on(n0, "pointermove", onPointerMove);
+    Vue.on(n0, "pointerup", onPointerUp);
+    Vue.on(n0, "pointercancel", onPointerCancel);
+    Vue.on(n0, "lostpointercapture", onPointerCancel);
+    Vue.on(n0, "dragstart", Vue.withModifiers(() => {
+    }, ["prevent"]));
+    Vue.setStaticTemplateRef(n0, rootRef, null, "rootRef");
     return n0;
   }
 });
@@ -9526,26 +9064,26 @@ const _sfc_main$e = /* @__PURE__ */ Vue.defineVaporComponent({
         closeContainer();
       });
     }
-    function onTouchStart(e2) {
+    function onTouchStart(e) {
       if (!props2.closeOnSlideDown) {
         return;
       }
-      if (e2.touches.length > 0) {
-        const { clientX, clientY } = e2.touches[0];
+      if (e.touches.length > 0) {
+        const { clientX, clientY } = e.touches[0];
         touchStartX = clientX;
         touchStartY = clientY;
         touchStartTime = Date.now();
         isDragging = false;
       }
     }
-    function onTouchMove(e2) {
+    function onTouchMove(e) {
       if (!props2.closeOnSlideDown) {
-        e2.preventDefault();
-        e2.stopPropagation();
+        e.preventDefault();
+        e.stopPropagation();
         return;
       }
-      if (e2.touches.length > 0) {
-        const { clientX, clientY } = e2.touches[0];
+      if (e.touches.length > 0) {
+        const { clientX, clientY } = e.touches[0];
         const deltaX = clientX - touchStartX;
         const deltaY = clientY - touchStartY;
         let shouldDrag = false;
@@ -9579,8 +9117,8 @@ const _sfc_main$e = /* @__PURE__ */ Vue.defineVaporComponent({
         if (shouldDrag) {
           isDragging = true;
           translateValue.value = dragValue;
-          e2.preventDefault();
-          e2.stopPropagation();
+          e.preventDefault();
+          e.stopPropagation();
         }
       }
     }
@@ -9957,8 +9495,8 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
       let monthsList = months.value;
       let i18months = i18nHandle("months", i18nText["zh-Hans"]["months"]);
       let arr = [];
-      monthsList.forEach((v2) => {
-        let index2 = v2 - 1;
+      monthsList.forEach((v) => {
+        let index2 = v - 1;
         arr.push(i18months[index2].toString().padStart(2, "0"));
       });
       return arr;
@@ -10013,8 +9551,8 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
         });
       }, 250);
     };
-    const handleChange = (e2) => {
-      const val = e2.detail.value;
+    const handleChange = (e) => {
+      const val = e.detail.value;
       if (mode.value == "date") {
         let yIdx = val[0];
         let mIdx = val[1] ?? 0;
@@ -10085,8 +9623,8 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
         m = adjusted.m;
         const hStr = h.toString().padStart(2, "0");
         const mStr = m.toString().padStart(2, "0");
-        const newHIdx = hours.value.findIndex((e22) => e22 == hStr);
-        let newMIdx = minutes.value.findIndex((e22) => e22 == mStr);
+        const newHIdx = hours.value.findIndex((e2) => e2 == hStr);
+        let newMIdx = minutes.value.findIndex((e2) => e2 == mStr);
         if (h == sh || h == eh) {
           const newMinutes = getMinutes(h);
           if (minutes.value.length !== newMinutes.length) {
@@ -10108,9 +9646,9 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
       } else if (mode.value == "multiSelector") {
         const newValue = val;
         const oldValue = prevMultiValue.value;
-        newValue.forEach((v2, column) => {
-          if (oldValue[column] !== v2) {
-            uni.$emit(columnChangeEventName.value, column, v2);
+        newValue.forEach((v, column) => {
+          if (oldValue[column] !== v) {
+            uni.$emit(columnChangeEventName.value, column, v);
           }
         });
         prevMultiValue.value = [...newValue];
@@ -10219,8 +9757,8 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
       const hStr = adjusted.h.toString().padStart(2, "0");
       const mStr = adjusted.m.toString().padStart(2, "0");
       return [
-        hours.value.findIndex((e2) => e2 == hStr),
-        minutes.value.findIndex((e2) => e2 == mStr)
+        hours.value.findIndex((e) => e == hStr),
+        minutes.value.findIndex((e) => e == mStr)
       ];
     };
     const formatSingle = (num) => {
@@ -10893,13 +10431,13 @@ const _sfc_main$a = /* @__PURE__ */ Vue.defineVaporComponent({
         isScrolling.value = true;
       }
     }
-    function onScrollEnd(e2) {
+    function onScrollEnd(e) {
       var _a;
       isScrolling.value = false;
       if (isAdjusting) {
         return;
       }
-      const top = Math.max(e2.detail.scrollTop, 0);
+      const top = Math.max(e.detail.scrollTop, 0);
       if (keyboardTargetIndex != null) {
         const itemCount = ((_a = contentRef.value) == null ? void 0 : _a.children.length) ?? 0;
         if (keyboardTargetIndex < itemCount) {
@@ -10927,13 +10465,13 @@ const _sfc_main$a = /* @__PURE__ */ Vue.defineVaporComponent({
         ctx == null ? void 0 : ctx.onColumnIndexChange(columnIndex, idx);
       }
     }
-    function handleClick(e2) {
+    function handleClick(e) {
       var _a, _b;
       if (!rootRef.value || !scrollViewRef.value || isScrolling.value) {
         return;
       }
       const { top, height } = rootRef.value.getBoundingClientRect();
-      const y = e2.clientY - top;
+      const y = e.clientY - top;
       let containerPadding = 0;
       const paddingStr = containerPaddingPx.value;
       if (paddingStr.includes("%")) {
@@ -11254,9 +10792,9 @@ const _sfc_main$8 = /* @__PURE__ */ Vue.defineVaporComponent({
         const n2 = t0$8();
         const x2 = Vue.txt(n2);
         Vue.initUniElement(n2, _uniRadioElement);
-        Vue.on(n2, "keydown", (e2) => Vue.unref(handleKeydown)(e2));
-        Vue.on(n2, "keyup", (e2) => Vue.unref(handleKeyup)(e2));
-        Vue.on(n2, "blur", (e2) => Vue.unref(handleBlur)(e2));
+        Vue.on(n2, "keydown", (e) => Vue.unref(handleKeydown)(e));
+        Vue.on(n2, "keyup", (e) => Vue.unref(handleKeyup)(e));
+        Vue.on(n2, "blur", (e) => Vue.unref(handleBlur)(e));
         Vue.on(n2, "click", Vue.withModifiers(handleTap, ["stop"]));
         Vue.renderEffect(() => {
           const _disabled = __props.disabled;
@@ -11321,9 +10859,9 @@ const _sfc_main$8 = /* @__PURE__ */ Vue.defineVaporComponent({
           517
           /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_1 */
         );
-        Vue.on(n4, "keydown", (e2) => Vue.unref(handleKeydown)(e2));
-        Vue.on(n4, "keyup", (e2) => Vue.unref(handleKeyup)(e2));
-        Vue.on(n4, "blur", (e2) => Vue.unref(handleBlur)(e2));
+        Vue.on(n4, "keydown", (e) => Vue.unref(handleKeydown)(e));
+        Vue.on(n4, "keyup", (e) => Vue.unref(handleKeyup)(e));
+        Vue.on(n4, "blur", (e) => Vue.unref(handleBlur)(e));
         Vue.on(n4, "click", Vue.withModifiers(handleTap, ["stop"]));
         return n4;
       },
@@ -11617,8 +11155,8 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
       lastValue = currentValue.value;
       releasePointerCapture();
     }
-    function lerp(start, end, t4) {
-      const clampedT = Math.max(0, Math.min(1, t4));
+    function lerp(start, end, t) {
+      const clampedT = Math.max(0, Math.min(1, t));
       return start * (1 - clampedT) + end * clampedT;
     }
     function getDecimalPlaces(num) {
@@ -11719,8 +11257,8 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
       if (element != null && element.ownerDocument.activeElement !== element)
         element.focus({ preventScroll: true });
     }
-    function handleThumbClick(e2) {
-      if (e2.detail == 0)
+    function handleThumbClick(e) {
+      if (e.detail == 0)
         focusThumb();
     }
     function finishPointerInteraction(clientX) {
@@ -11745,28 +11283,28 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
       if (changed)
         emit2("change", new UniSliderChangeEvent(value));
     }
-    function handlePointerMove(e2) {
-      if (e2.pointerId != activePointerId || props2.disabled == true) {
+    function handlePointerMove(e) {
+      if (e.pointerId != activePointerId || props2.disabled == true) {
         return;
       }
-      if (e2.pointerType == "mouse" && (e2.buttons & 1) == 0) {
-        finishPointerInteraction(e2.clientX);
+      if (e.pointerType == "mouse" && (e.buttons & 1) == 0) {
+        finishPointerInteraction(e.clientX);
         return;
       }
       if (_activeStatus == 0) {
-        const deltaX = Math.abs(e2.clientX - touchStartX);
-        const deltaY = Math.abs(e2.clientY - touchStartY);
+        const deltaX = Math.abs(e.clientX - touchStartX);
+        const deltaY = Math.abs(e.clientY - touchStartY);
         if (deltaX <= TOUCH_THRESHOLD && deltaY <= TOUCH_THRESHOLD)
           return;
         _activeStatus = deltaX > deltaY ? 1 : -1;
       }
       if (_activeStatus != 1)
         return;
-      if (e2.cancelable) {
-        e2.preventDefault();
+      if (e.cancelable) {
+        e.preventDefault();
       }
-      e2.stopPropagation();
-      pointerClientX = e2.clientX;
+      e.stopPropagation();
+      pointerClientX = e.clientX;
       if (ticking == false) {
         ticking = true;
         const pointerId = activePointerId;
@@ -11786,61 +11324,61 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
         rafId = frameId;
       }
     }
-    function handlePointerDown(e2) {
-      if (props2.disabled == true || activePointerId != -1 || !e2.isPrimary || e2.button != 0) {
+    function handlePointerDown(e) {
+      if (props2.disabled == true || activePointerId != -1 || !e.isPrimary || e.button != 0) {
         return;
       }
-      e2.stopPropagation();
+      e.stopPropagation();
       lastValue = currentValue.value;
       isDragging.value = true;
-      touchStartX = e2.clientX;
-      touchStartY = e2.clientY;
-      pointerClientX = e2.clientX;
-      _activeStatus = e2.pointerType == "mouse" ? 1 : 0;
-      activePointerId = e2.pointerId;
+      touchStartX = e.clientX;
+      touchStartY = e.clientY;
+      pointerClientX = e.clientX;
+      _activeStatus = e.pointerType == "mouse" ? 1 : 0;
+      activePointerId = e.pointerId;
       const thumbEl = thumbRef.value;
       pointerStartFocus = (thumbEl == null ? void 0 : thumbEl.ownerDocument.activeElement) ?? null;
-      pointerTarget = e2.currentTarget;
-      pointerTarget.setPointerCapture(e2.pointerId);
+      pointerTarget = e.currentTarget;
+      pointerTarget.setPointerCapture(e.pointerId);
       window.addEventListener("blur", handleWindowBlur);
-      cacheTrackGeometry(e2.clientX, e2.clientY);
-      if (e2.pointerType == "mouse") {
-        e2.preventDefault();
+      cacheTrackGeometry(e.clientX, e.clientY);
+      if (e.pointerType == "mouse") {
+        e.preventDefault();
         focusThumb();
       }
     }
-    function handlePointerUp(e2) {
-      if (e2.pointerId != activePointerId || e2.button != 0) {
+    function handlePointerUp(e) {
+      if (e.pointerId != activePointerId || e.button != 0) {
         return;
       }
-      e2.stopPropagation();
-      finishPointerInteraction(e2.clientX);
+      e.stopPropagation();
+      finishPointerInteraction(e.clientX);
     }
-    function handlePointerCancel(e2) {
-      if (e2.pointerId == activePointerId) {
-        e2.stopPropagation();
+    function handlePointerCancel(e) {
+      if (e.pointerId == activePointerId) {
+        e.stopPropagation();
         resetInteractionState();
       }
     }
-    function handleLostPointerCapture(e2) {
-      if (e2.pointerId == activePointerId) {
-        e2.stopPropagation();
+    function handleLostPointerCapture(e) {
+      if (e.pointerId == activePointerId) {
+        e.stopPropagation();
         window.addEventListener("pointermove", handlePointerMove, true);
         window.addEventListener("pointerup", handlePointerUp, true);
         window.addEventListener("pointercancel", handlePointerCancel, true);
       }
     }
-    function handleWebTouchStart(e2) {
-      e2.stopPropagation();
+    function handleWebTouchStart(e) {
+      e.stopPropagation();
     }
-    function handleWebTouchMove(e2) {
-      e2.stopPropagation();
+    function handleWebTouchMove(e) {
+      e.stopPropagation();
     }
-    function handleWebTouchEnd(e2) {
-      e2.stopPropagation();
+    function handleWebTouchEnd(e) {
+      e.stopPropagation();
     }
-    function handleWebTouchCancel(e2) {
-      e2.stopPropagation();
+    function handleWebTouchCancel(e) {
+      e.stopPropagation();
     }
     const sliderKeys = ["ArrowLeft", "ArrowDown", "ArrowRight", "ArrowUp", "Home", "End", "PageUp", "PageDown"];
     const pressedSliderKeys = /* @__PURE__ */ new Set();
@@ -11858,37 +11396,37 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
       const fraction = parts[0].split(".")[1] ?? "";
       return Math.max(0, fraction.length - Number(parts[1] ?? "0"));
     }
-    function ownsKeyboardEvent(e2) {
+    function ownsKeyboardEvent(e) {
       const element = thumbRef.value;
-      return !props2.disabled && element != null && e2.target === element && e2.currentTarget === element && element.ownerDocument.activeElement === element && !e2.defaultPrevented && !e2.isComposing && !e2.altKey && !e2.ctrlKey && !e2.metaKey && sliderKeys.includes(e2.key);
+      return !props2.disabled && element != null && e.target === element && e.currentTarget === element && element.ownerDocument.activeElement === element && !e.defaultPrevented && !e.isComposing && !e.altKey && !e.ctrlKey && !e.metaKey && sliderKeys.includes(e.key);
     }
-    function handleKeyUp(e2) {
-      const handled = pressedSliderKeys.delete(e2.key);
+    function handleKeyUp(e) {
+      const handled = pressedSliderKeys.delete(e.key);
       const element = thumbRef.value;
-      if (handled && element != null && e2.target === element && e2.currentTarget === element)
-        e2.stopPropagation();
+      if (handled && element != null && e.target === element && e.currentTarget === element)
+        e.stopPropagation();
     }
-    function handleKeyDown(e2) {
-      if (!ownsKeyboardEvent(e2))
+    function handleKeyDown(e) {
+      if (!ownsKeyboardEvent(e))
         return;
-      pressedSliderKeys.add(e2.key);
-      e2.preventDefault();
-      e2.stopPropagation();
+      pressedSliderKeys.add(e.key);
+      e.preventDefault();
+      e.stopPropagation();
       if (isDragging.value || !Number.isFinite(props2.step) || props2.step <= 0)
         return;
       const min = Number.isFinite(props2.min) ? props2.min : 0;
       let newValue = currentValue.value;
-      if (e2.key == "ArrowLeft" || e2.key == "ArrowDown") {
+      if (e.key == "ArrowLeft" || e.key == "ArrowDown") {
         newValue -= props2.step;
-      } else if (e2.key == "ArrowRight" || e2.key == "ArrowUp") {
+      } else if (e.key == "ArrowRight" || e.key == "ArrowUp") {
         newValue += props2.step;
-      } else if (e2.key == "PageUp") {
+      } else if (e.key == "PageUp") {
         newValue += props2.step * 10;
-      } else if (e2.key == "PageDown") {
+      } else if (e.key == "PageDown") {
         newValue -= props2.step * 10;
-      } else if (e2.key == "Home") {
+      } else if (e.key == "Home") {
         newValue = min;
-      } else if (e2.key == "End") {
+      } else if (e.key == "End") {
         newValue = effectiveMax.value;
       }
       newValue = min + Math.round((newValue - min) / props2.step) * props2.step;
@@ -12261,24 +11799,24 @@ const _sfc_main$3 = /* @__PURE__ */ Vue.defineVaporComponent({
       }
       return null;
     }
-    function getStartTouch(e2) {
-      if (e2.changedTouches.length > 0) {
-        return e2.changedTouches[0];
+    function getStartTouch(e) {
+      if (e.changedTouches.length > 0) {
+        return e.changedTouches[0];
       }
-      if (e2.touches.length > 0) {
-        return e2.touches[0];
+      if (e.touches.length > 0) {
+        return e.touches[0];
       }
       return null;
     }
-    function getActiveTouch(e2) {
+    function getActiveTouch(e) {
       if (activeTouchId < 0) {
         return null;
       }
-      let touch = findTouchByIdentifier(e2.changedTouches, activeTouchId);
+      let touch = findTouchByIdentifier(e.changedTouches, activeTouchId);
       if (touch != null) {
         return touch;
       }
-      return findTouchByIdentifier(e2.touches, activeTouchId);
+      return findTouchByIdentifier(e.touches, activeTouchId);
     }
     function handoffActiveTouch(touch) {
       activeTouchId = touch.identifier;
@@ -12458,14 +11996,14 @@ const _sfc_main$3 = /* @__PURE__ */ Vue.defineVaporComponent({
       const backward = (current - targetIndex + count) % count;
       return forward <= backward ? 1 : -1;
     }
-    const onTouchStart = (e2) => {
+    const onTouchStart = (e) => {
       if (props2.disableTouch)
         return;
-      e2.stopPropagation();
-      const startTouch = getStartTouch(e2);
+      e.stopPropagation();
+      const startTouch = getStartTouch(e);
       if (startTouch == null)
         return;
-      if (dragging && activeTouchId >= 0 && findTouchByIdentifier(e2.touches, activeTouchId) != null) {
+      if (dragging && activeTouchId >= 0 && findTouchByIdentifier(e.touches, activeTouchId) != null) {
         return;
       }
       stopAutoPlay();
@@ -12498,18 +12036,18 @@ const _sfc_main$3 = /* @__PURE__ */ Vue.defineVaporComponent({
         sequenceStartTranslate += translateDelta;
       }
     };
-    const onTouchMove = (e2) => {
+    const onTouchMove = (e) => {
       if (props2.disableTouch)
         return;
-      e2.stopPropagation();
+      e.stopPropagation();
       if (!dragging)
         return;
-      const t4 = getActiveTouch(e2);
-      if (t4 == null)
+      const t = getActiveTouch(e);
+      if (t == null)
         return;
       touchMoving = true;
-      const dx = t4.pageX - touchStartX;
-      const dy = t4.pageY - touchStartY;
+      const dx = t.pageX - touchStartX;
+      const dy = t.pageY - touchStartY;
       const delta = props2.vertical ? dy : dx;
       const currentTranslate = touchStartTranslate + delta;
       const overallDelta = currentTranslate - touchStartTranslate;
@@ -12543,7 +12081,7 @@ const _sfc_main$3 = /* @__PURE__ */ Vue.defineVaporComponent({
       if (touchDirectionLocked) {
         if (!props2.vertical) {
           if (touchDirection === "horizontal") {
-            e2.preventDefault();
+            e.preventDefault();
           } else {
             return;
           }
@@ -12569,7 +12107,7 @@ const _sfc_main$3 = /* @__PURE__ */ Vue.defineVaporComponent({
       const touchMoveMinTranslate = getTouchMoveMinTranslate();
       const atBoundary = !props2.circular && props2.disableBounce && sliderCount.value > 0 && (currentTranslate > maxTranslate && delta > 0 || currentTranslate < minTranslate && delta < 0);
       if (!atBoundary) {
-        e2.preventDefault();
+        e.preventDefault();
       }
       if (delta != 0) {
         const totalTranslateChange = currentTranslate - sequenceStartTranslate;
@@ -12598,18 +12136,18 @@ const _sfc_main$3 = /* @__PURE__ */ Vue.defineVaporComponent({
       }
       translate_value = currentTranslate;
     };
-    const onTouchEnd = (e2) => {
+    const onTouchEnd = (e) => {
       if (props2.disableTouch)
         return;
-      e2.stopPropagation();
+      e.stopPropagation();
       if (!dragging)
         return;
-      const activeChangedTouch = activeTouchId >= 0 ? findTouchByIdentifier(e2.changedTouches, activeTouchId) : null;
+      const activeChangedTouch = activeTouchId >= 0 ? findTouchByIdentifier(e.changedTouches, activeTouchId) : null;
       if (activeChangedTouch == null) {
         return;
       }
-      if (e2.touches.length > 0) {
-        handoffActiveTouch(e2.touches[0]);
+      if (e.touches.length > 0) {
+        handoffActiveTouch(e.touches[0]);
         return;
       }
       dragging = false;
@@ -12703,18 +12241,18 @@ const _sfc_main$3 = /* @__PURE__ */ Vue.defineVaporComponent({
         () => Vue.unref(sliderCount),
         (_for_item0) => {
           const n8 = t0$3();
-          Vue.on(n8, "touchstart", (e2) => {
-            e2.stopPropagation();
+          Vue.on(n8, "touchstart", (e) => {
+            e.stopPropagation();
           });
-          Vue.on(n8, "touchmove", (e2) => {
-            e2.stopPropagation();
-            e2.preventDefault();
+          Vue.on(n8, "touchmove", (e) => {
+            e.stopPropagation();
+            e.preventDefault();
           });
-          Vue.on(n8, "touchend", (e2) => {
-            e2.stopPropagation();
+          Vue.on(n8, "touchend", (e) => {
+            e.stopPropagation();
           });
-          Vue.on(n8, "touchcancel", (e2) => {
-            e2.stopPropagation();
+          Vue.on(n8, "touchcancel", (e) => {
+            e.stopPropagation();
           });
           Vue.on(n8, "click", () => handleIndicatorClick(_for_item0.value - 1));
           Vue.renderEffect(() => {
@@ -12904,9 +12442,9 @@ const _sfc_main$1 = /* @__PURE__ */ Vue.defineVaporComponent({
     const n0 = t0$1();
     const n1 = Vue.child(n0);
     Vue.initUniElement(n0, _uniSwitchElement);
-    Vue.on(n0, "keydown", (e2) => Vue.unref(handleKeydown)(e2));
-    Vue.on(n0, "keyup", (e2) => Vue.unref(handleKeyup)(e2));
-    Vue.on(n0, "blur", (e2) => Vue.unref(handleBlur)(e2));
+    Vue.on(n0, "keydown", (e) => Vue.unref(handleKeydown)(e));
+    Vue.on(n0, "keyup", (e) => Vue.unref(handleKeyup)(e));
+    Vue.on(n0, "blur", (e) => Vue.unref(handleBlur)(e));
     Vue.on(n0, "click", Vue.withModifiers(handleTap, ["stop"]));
     Vue.renderEffect(() => {
       const _classes = Vue.unref(classes);
@@ -13723,18 +13261,18 @@ function useDanmu(props2, videoState) {
     danmuIndex = newDanmuIndex;
   }
   function playDanmu(danmu) {
-    const p2 = document.createElement("p");
-    p2.className = "uni-video-danmu-item";
-    p2.innerText = danmu.text;
+    const p = document.createElement("p");
+    p.className = "uni-video-danmu-item";
+    p.innerText = danmu.text;
     let style = `bottom: ${Math.random() * 100}%;color: ${danmu.color};`;
-    p2.setAttribute("style", style);
+    p.setAttribute("style", style);
     const danmuEl = danmuRef.value;
-    danmuEl.appendChild(p2);
+    danmuEl.appendChild(p);
     setTimeout(function() {
       style += "left: 0;-webkit-transform: translateX(-100%);transform: translateX(-100%);";
-      p2.setAttribute("style", style);
+      p.setAttribute("style", style);
       setTimeout(function() {
-        p2.remove();
+        p.remove();
       }, 4e3);
     }, 17);
   }
@@ -14589,8 +14127,8 @@ const MapMarker = /* @__PURE__ */ defineSystemComponent({
             const time = (typeof duration === "number" ? duration : 1e3) / (1e3 * 60 * 60);
             const speed = distance / time;
             const MapsEvent = maps.event || maps.Event;
-            const movingEvent = MapsEvent.addListener(marker, "moving", (e2) => {
-              const latLng = e2.latLng;
+            const movingEvent = MapsEvent.addListener(marker, "moving", (e) => {
+              const latLng = e.latLng;
               const label = marker.label;
               if (label) {
                 label.setPosition(latLng);
@@ -16965,29 +16503,29 @@ Object.defineProperty(exports, "UniError", {
 exports.Ad = indexVapor;
 exports.AdContentPage = index$5;
 exports.AdDraw = index$4;
-exports.AsyncErrorComponent = _sfc_main$r;
-exports.AsyncLoadingComponent = _sfc_main$s;
-exports.Button = _sfc_main$p;
+exports.AsyncErrorComponent = _sfc_main$t;
+exports.AsyncLoadingComponent = _sfc_main$u;
+exports.Button = _sfc_main$r;
 exports.Camera = index$3;
-exports.Canvas = indexVapor$a;
-exports.Checkbox = _sfc_main$o;
-exports.CheckboxGroup = _sfc_main$n;
-exports.Editor = indexVapor$8;
-exports.FlowItem = _sfc_main$m;
-exports.Form = _sfc_main$l;
-exports.Icon = indexVapor$7;
+exports.Canvas = indexVapor$8;
+exports.Checkbox = _sfc_main$q;
+exports.CheckboxGroup = _sfc_main$p;
+exports.Editor = indexVapor$6;
+exports.FlowItem = _sfc_main$o;
+exports.Form = _sfc_main$n;
+exports.Icon = indexVapor$5;
 exports.Input = Input;
-exports.Label = _sfc_main$k;
+exports.Label = _sfc_main$m;
 exports.LayoutComponent = LayoutComponent;
-exports.ListItem = _sfc_main$j;
-exports.ListView = _sfc_main$i;
+exports.ListItem = _sfc_main$l;
+exports.ListView = _sfc_main$k;
 exports.LivePlayer = index$2;
 exports.LivePusher = index$1;
-exports.Loading = _sfc_main$h;
+exports.Loading = _sfc_main$j;
 exports.Map = indexVapor$1;
-exports.MatchMedia = _sfc_main$g;
-exports.MovableArea = indexVapor$6;
-exports.MovableView = indexVapor$5;
+exports.MatchMedia = _sfc_main$i;
+exports.MovableArea = _sfc_main$h;
+exports.MovableView = _sfc_main$g;
 exports.Navigator = _sfc_main$f;
 exports.PageComponent = PageComponent;
 exports.PageContainer = _sfc_main$e;
@@ -17006,7 +16544,7 @@ exports.StickySection = _sfc_main$4;
 exports.Swiper = _sfc_main$3;
 exports.SwiperItem = _sfc_main$2;
 exports.Switch = _sfc_main$1;
-exports.Textarea = indexVapor$9;
+exports.Textarea = indexVapor$7;
 exports.UniButtonElement = UniButtonElement;
 exports.UniButtonElementImpl = UniButtonElement;
 exports.UniCanvasElement = UniCanvasElement;

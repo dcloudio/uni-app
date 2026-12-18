@@ -1,7 +1,7 @@
 import { getGlobal, UTS as UTS$1, UTSJSONObject, UTSValueIterable, UniError as UniError$1, getUniElementPage, initVaporDataset, once, UNI_STORAGE_LOCALE, I18N_JSON_DELIMITERS, Emitter, passive, resolveComponentInstance, isComponentInternalInstance, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, removeLeadingSlash, ON_SHOW, ON_HIDE, ON_RESIZE, ON_APP_ENTER_FOREGROUND, ON_APP_ENTER_BACKGROUND, ON_PAGE_SCROLL, ON_REACH_BOTTOM, EventChannel, LINEFEED, parseQuery, NAVBAR_HEIGHT, ON_ERROR, callOptions, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, getLen, getCustomDataset, createUniDOMStringMap, parseUrl, decodedQuery, stringifyQuery as stringifyQuery$1, ON_THEME_CHANGE, ON_REACH_BOTTOM_DISTANCE, normalizeTitleColor, setUniElementPage, ON_UNLOAD, SCHEME_RE, DATA_RE, addFont, ON_NAVIGATION_BAR_CHANGE, RESPONSIVE_MIN_WIDTH, createUniAppMethodWarningProxy, debounce, WEB_INVOKE_APPSERVICE, ON_WEB_INVOKE_APP_SERVICE, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_PULL_DOWN_REFRESH, PRIMARY_COLOR, ON_LOAD, ON_READY, isUniLifecycleHook, invokeCreateErrorHandler, invokeCreateVueAppHook, ON_HOST_THEME_CHANGE, OFF_HOST_THEME_CHANGE, OFF_THEME_CHANGE, updateElementStyle, onCreateVueApp } from "@dcloudio/uni-shared";
 import { UTS as UTS2, UTSJSONObject as UTSJSONObject2, UTSValueIterable as UTSValueIterable2, UniError as UniError2, onCreateVueApp as onCreateVueApp2 } from "@dcloudio/uni-shared";
 import * as Vue from "vue";
-import { defineVaporComponent, createPlainElement, initUniElement, template, withModifiers, setAttr, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, Fragment, EffectScope, setInsertionState, insert, createIf, createTemplateRefSetter, on as on$1, renderEffect, setDynamicProps, setValue as setValue$1, txt, setStyle, setClass, onActivated, child, next, setClassName, createFor, createComponent as createComponent$1, shallowRef, watchEffect, provide, injectHook, isReactive, onBeforeDeactivate, markRaw, onScopeDispose, querySelectorInComponent, querySelectorAllInComponent, setProp, extend as extend$1, applyVShow, VaporKeepAlive, unref, createDynamicComponent, setText, toDisplayString, initUniPageHooks, onBeforeActivate, setHtml, onUnmounted, toRaw, createKeyedFragment, createTextNode, remove as remove$1, effectScope, syncSelectValue, onDeactivated, initUniElementType, setHover, withComponentId, createComponentWithFallback, createSlot, setStaticTemplateRef, useAttrs as useAttrs$1, useSlots, normalizeUniText, getBlockFirstNode, isInSSRComponentSetup, queuePostFlushCb, logError, setUniPageHooksInitializer, setRealPathResolver, setNativeEventNormalizer, createVaporApp, VaporTransition, nthChild, setTextMaxLines, withImageEventDetail, setImageMode, setImageSrc } from "vue";
+import { defineVaporComponent, createPlainElement, initUniElement, template, withModifiers, setAttr, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, Fragment, EffectScope, setInsertionState, insert, createIf, createTemplateRefSetter, on as on$1, renderEffect, setDynamicProps, setValue as setValue$1, txt, setStyle, setClass, onActivated, child, next, setClassName, createFor, createComponent as createComponent$1, shallowRef, watchEffect, provide, injectHook, isReactive, onBeforeDeactivate, markRaw, onScopeDispose, querySelectorInComponent, querySelectorAllInComponent, setProp, extend as extend$1, applyVShow, VaporKeepAlive, unref, createDynamicComponent, setText, toDisplayString, initUniPageHooks, onBeforeActivate, setHtml, toRaw, createKeyedFragment, createTextNode, remove as remove$1, effectScope, syncSelectValue, onDeactivated, initUniElementType, setHover, withComponentId, createComponentWithFallback, createSlot, setStaticTemplateRef, useAttrs as useAttrs$1, useSlots, onUnmounted, normalizeUniText, getBlockFirstNode, isInSSRComponentSetup, queuePostFlushCb, logError, setUniPageHooksInitializer, setRealPathResolver, setNativeEventNormalizer, createVaporApp, VaporTransition, nthChild, setTextMaxLines, withImageEventDetail, setImageMode, setImageSrc } from "vue";
 import { capitalize, camelize, isArray, isString, extend, remove, isPlainObject, isFunction, hyphenate, hasOwn, normalizeStyle, isObject, toRawType, makeMap as makeMap$1, isPromise, invokeArrayFns as invokeArrayFns$1, EMPTY_OBJ, Namespaces } from "@vue/shared";
 import { useRoute, isNavigationFailure, VaporRouterView, useRouter, createRouter, createWebHistory, createWebHashHistory } from "vue-router";
 import { initVueI18n, isI18nStr, LOCALE_EN, LOCALE_ES, LOCALE_FR, LOCALE_ZH_HANS, LOCALE_ZH_HANT } from "@dcloudio/uni-i18n";
@@ -88,9 +88,9 @@ class UniCanvasElement extends UniElement2 {
     return {};
   }
 }
-const uniTagName$c = { value: "CANVAS" };
+const uniTagName$a = { value: "CANVAS" };
 function initCanvasElement(root) {
-  initUniElement(root, uniTagName$c);
+  initUniElement(root, uniTagName$a);
   const canvas = root;
   Object.defineProperties(root, {
     // 方法只绑定一次，保留原生参数、返回值和异常行为。
@@ -105,8 +105,8 @@ const canvasProps = {
     default: false
   }
 };
-const _t0$j = template("<canvas uni-canvas class=uni-canvas-canvas>", 3);
-const indexVapor$8 = /* @__PURE__ */ defineBuiltInComponent({
+const _t0$h = template("<canvas uni-canvas class=uni-canvas-canvas>", 3);
+const indexVapor$6 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Canvas",
   props: canvasProps,
   rootElement: {
@@ -115,7 +115,7 @@ const indexVapor$8 = /* @__PURE__ */ defineBuiltInComponent({
   },
   setup() {
     const root = (() => {
-      const _n0 = _t0$j();
+      const _n0 = _t0$h();
       return _n0;
     })();
     initCanvasElement(root);
@@ -265,13 +265,13 @@ class UniInputElement extends UniViewElement {
     return {};
   }
 }
-const uniTagName$b = { value: "INPUT" };
+const uniTagName$9 = { value: "INPUT" };
 const descriptors$1 = /* @__PURE__ */ (() => ({
   focus: Object.getOwnPropertyDescriptor(UniInputElement.prototype, "focus"),
   value: Object.getOwnPropertyDescriptor(UniInputElement.prototype, "value")
 }))();
 function initInputElement(root) {
-  initUniElement(root, uniTagName$b);
+  initUniElement(root, uniTagName$9);
   if (root.localName !== "input")
     Object.defineProperties(root, descriptors$1);
 }
@@ -326,8 +326,8 @@ function defineI18nProperty(obj, names) {
       get() {
         return formatI18n(value);
       },
-      set(v2) {
-        value = v2;
+      set(v) {
+        value = v;
       }
     });
   }
@@ -889,7 +889,7 @@ function init() {
       }
     });
     window.addEventListener("test", null, opts);
-  } catch (e2) {
+  } catch (e) {
   }
   function addChild(parent, attr2) {
     var a1 = document.createElement("div");
@@ -1757,8 +1757,8 @@ function initAppVm(appVm2) {
     get() {
       return locale.value;
     },
-    set(v2) {
-      locale.value = v2;
+    set(v) {
+      locale.value = v;
     }
   });
 }
@@ -2651,9 +2651,9 @@ function createProxyComponent(type, normalizeNode2) {
         const node = Reflect.apply(target, ctx, args);
         return node;
       },
-      get(target, p2, receiver) {
-        const result = Reflect.get(target, p2, receiver);
-        if (p2 === "__vapor" && result === void 0 && i && i.appContext.vapor) {
+      get(target, p, receiver) {
+        const result = Reflect.get(target, p, receiver);
+        if (p === "__vapor" && result === void 0 && i && i.appContext.vapor) {
           return true;
         }
         return result;
@@ -2753,7 +2753,7 @@ function setNodes(anchor, ...values) {
 function createNodes(...values) {
   return resolveValues(values);
 }
-const _t0$i = template("<input>", 1);
+const _t0$g = template("<input>", 1);
 const _t1$9 = template("<div> ", 1);
 const _t2$6 = template("<div>", 1);
 const vaporProps$1 = /* @__PURE__ */ extend({}, props$9, {
@@ -2814,7 +2814,7 @@ const __syscom_0$2 = /* @__PURE__ */ defineBuiltInComponent({
     function renderField() {
       const field = (() => {
         const _setTemplateRef = createTemplateRefSetter();
-        const _n0 = _t0$i();
+        const _n0 = _t0$g();
         on$1(_n0, "input", (event) => {
           if (!readonly.value)
             onFieldInput(event);
@@ -2957,7 +2957,7 @@ function useResizeSensorLifecycle(rootRef, props2, update, reset) {
     }
   });
 }
-const _t0$h = template("<div uni-resize-sensor><div><div></div></div><div><div>", 1);
+const _t0$f = template("<div uni-resize-sensor><div><div></div></div><div><div>", 1);
 const ResizeSensor = /* @__PURE__ */ defineBuiltInComponent({
   name: "ResizeSensor",
   props: resizeSensorProps,
@@ -2966,7 +2966,7 @@ const ResizeSensor = /* @__PURE__ */ defineBuiltInComponent({
     const { rootRef, update } = useResizeSensor(props2, emit2);
     const root = (() => {
       const _setTemplateRef = createTemplateRefSetter();
-      const _n2 = _t0$h();
+      const _n2 = _t0$f();
       const _n0 = child(_n2);
       const _n1 = next(_n0);
       on$1(_n0, "scroll", update);
@@ -2991,7 +2991,7 @@ class UniTextareaElement extends UniViewElement {
     return {};
   }
 }
-const uniTagName$a = { value: "TEXTAREA" };
+const uniTagName$8 = { value: "TEXTAREA" };
 const descriptors = /* @__PURE__ */ (() => ({
   focus: Object.getOwnPropertyDescriptor(
     UniTextareaElement.prototype,
@@ -3002,7 +3002,7 @@ function setValue(value) {
   this.querySelector("textarea").value = value;
 }
 function initTextareaElement(root, state) {
-  initUniElement(root, uniTagName$a);
+  initUniElement(root, uniTagName$8);
   if (root.localName === "textarea")
     return;
   Object.defineProperties(root, descriptors);
@@ -3140,7 +3140,7 @@ function useTextarea(props2, { emit: emit2, expose }) {
     onKeyUpEnter
   };
 }
-const _t0$g = template("<textarea>", 1);
+const _t0$e = template("<textarea>", 1);
 const _t1$8 = template("<div> ", 1);
 const _t2$5 = template("<div class=uni-textarea-line> ", 1);
 const _t3$5 = template("<div>", 1);
@@ -3205,7 +3205,7 @@ const __syscom_0$1 = /* @__PURE__ */ defineBuiltInComponent({
     function renderField() {
       const field = (() => {
         const _setTemplateRef = createTemplateRefSetter();
-        const _n0 = _t0$g();
+        const _n0 = _t0$e();
         on$1(_n0, "focus", (event) => {
           if (readonly.value)
             event.target.blur();
@@ -3507,136 +3507,6 @@ const useAttrs = (params = {}) => {
   });
   return { $attrs: attrs2, $listeners: listeners2, $excludeAttrs: excludeAttrs };
 };
-const addListenerToElement = function(element, type, callback, capture) {
-  element.addEventListener(
-    type,
-    ($event) => {
-      if (isFunction(callback)) {
-        if (callback($event) === false) {
-          if (typeof $event.cancelable !== "undefined" ? $event.cancelable : true) {
-            $event.preventDefault();
-          }
-          $event.stopPropagation();
-        }
-      }
-    },
-    {
-      passive: false
-    }
-  );
-};
-let __mouseMoveEventListener;
-let __mouseUpEventListener;
-function useTouchtrack(element, method, useCancel) {
-  onBeforeUnmount(() => {
-    document.removeEventListener("mousemove", __mouseMoveEventListener);
-    document.removeEventListener("mouseup", __mouseUpEventListener);
-  });
-  let x0 = 0;
-  let y0 = 0;
-  let x1 = 0;
-  let y1 = 0;
-  const fn = function($event, state, x, y) {
-    if (method({
-      // @ts-expect-error
-      cancelable: $event.cancelable,
-      target: $event.target,
-      currentTarget: $event.currentTarget,
-      preventDefault: $event.preventDefault.bind($event),
-      stopPropagation: $event.stopPropagation.bind($event),
-      touches: $event.touches,
-      changedTouches: $event.changedTouches,
-      detail: {
-        state,
-        x,
-        y,
-        dx: x - x0,
-        dy: y - y0,
-        ddx: x - x1,
-        ddy: y - y1,
-        timeStamp: $event.timeStamp
-      }
-    }) === false) {
-      return false;
-    }
-  };
-  let $eventOld = null;
-  let hasTouchStart;
-  let hasMouseDown;
-  addListenerToElement(element, "touchstart", function($event) {
-    hasTouchStart = true;
-    if ($event.touches.length === 1 && !$eventOld) {
-      $eventOld = $event;
-      x0 = x1 = $event.touches[0].pageX;
-      y0 = y1 = $event.touches[0].pageY;
-      return fn($event, "start", x0, y0);
-    }
-  });
-  addListenerToElement(element, "mousedown", function($event) {
-    hasMouseDown = true;
-    if (!hasTouchStart && !$eventOld) {
-      $eventOld = $event;
-      x0 = x1 = $event.pageX;
-      y0 = y1 = $event.pageY;
-      return fn($event, "start", x0, y0);
-    }
-  });
-  addListenerToElement(element, "touchmove", function($event) {
-    if ($event.touches.length === 1 && $eventOld) {
-      const res = fn(
-        $event,
-        "move",
-        $event.touches[0].pageX,
-        $event.touches[0].pageY
-      );
-      x1 = $event.touches[0].pageX;
-      y1 = $event.touches[0].pageY;
-      return res;
-    }
-  });
-  const mouseMoveEventListener = __mouseMoveEventListener = function($event) {
-    if (!hasTouchStart && hasMouseDown && $eventOld) {
-      const res = fn($event, "move", $event.pageX, $event.pageY);
-      x1 = $event.pageX;
-      y1 = $event.pageY;
-      return res;
-    }
-  };
-  document.addEventListener("mousemove", mouseMoveEventListener);
-  addListenerToElement(element, "touchend", function($event) {
-    if ($event.touches.length === 0 && $eventOld) {
-      hasTouchStart = false;
-      $eventOld = null;
-      return fn(
-        $event,
-        "end",
-        $event.changedTouches[0].pageX,
-        $event.changedTouches[0].pageY
-      );
-    }
-  });
-  const mouseUpEventListener = __mouseUpEventListener = function($event) {
-    hasMouseDown = false;
-    if (!hasTouchStart && $eventOld) {
-      $eventOld = null;
-      return fn($event, "end", $event.pageX, $event.pageY);
-    }
-  };
-  document.addEventListener("mouseup", mouseUpEventListener);
-  addListenerToElement(element, "touchcancel", function($event) {
-    if ($eventOld) {
-      hasTouchStart = false;
-      const $eventTemp = $eventOld;
-      $eventOld = null;
-      return fn(
-        $event,
-        "end",
-        $eventTemp.touches[0].pageX,
-        $eventTemp.touches[0].pageY
-      );
-    }
-  });
-}
 let UniCustomEvent$1 = class UniCustomEvent extends CustomEvent {
 };
 const TEMP_PATH = "";
@@ -3782,7 +3652,7 @@ function encode$1(arraybuffer) {
   return base64;
 }
 function decode(base64) {
-  var bufferLength = base64.length * 0.75, len = base64.length, i, p2 = 0, encoded1, encoded2, encoded3, encoded4;
+  var bufferLength = base64.length * 0.75, len = base64.length, i, p = 0, encoded1, encoded2, encoded3, encoded4;
   if (base64[base64.length - 1] === "=") {
     bufferLength--;
     if (base64[base64.length - 2] === "=") {
@@ -3795,9 +3665,9 @@ function decode(base64) {
     encoded2 = lookup[base64.charCodeAt(i + 1)];
     encoded3 = lookup[base64.charCodeAt(i + 2)];
     encoded4 = lookup[base64.charCodeAt(i + 3)];
-    bytes[p2++] = encoded1 << 2 | encoded2 >> 4;
-    bytes[p2++] = (encoded2 & 15) << 4 | encoded3 >> 2;
-    bytes[p2++] = (encoded3 & 3) << 6 | encoded4 & 63;
+    bytes[p++] = encoded1 << 2 | encoded2 >> 4;
+    bytes[p++] = (encoded2 & 15) << 4 | encoded3 >> 2;
+    bytes[p++] = (encoded3 & 3) << 6 | encoded4 & 63;
   }
   return arraybuffer;
 }
@@ -3903,9 +3773,9 @@ function assertType(value, type) {
   let valid;
   const expectedType = getType(type);
   if (isSimpleType(expectedType)) {
-    const t8 = typeof value;
-    valid = t8 === expectedType.toLowerCase();
-    if (!valid && t8 === "object") {
+    const t = typeof value;
+    valid = t === expectedType.toLowerCase();
+    if (!valid && t === "object") {
       valid = value instanceof type;
     }
   } else if (expectedType === "Object") {
@@ -3961,8 +3831,8 @@ function tryCatch(fn) {
   return function() {
     try {
       return fn.apply(fn, arguments);
-    } catch (e2) {
-      console.error(e2);
+    } catch (e) {
+      console.error(e);
     }
   };
 }
@@ -4460,9 +4330,9 @@ let deviceDPR = 0;
 function checkDeviceWidth() {
   let windowWidth, pixelRatio, platform;
   {
-    const { windowWidth: w, pixelRatio: p2, platform: pf } = getBaseSystemInfo();
+    const { windowWidth: w, pixelRatio: p, platform: pf } = getBaseSystemInfo();
     windowWidth = w;
-    pixelRatio = p2;
+    pixelRatio = p;
     platform = pf;
   }
   deviceWidth = windowWidth;
@@ -5132,45 +5002,45 @@ const predefinedColor = {
   yellowgreen: "#9acd32",
   transparent: "#00000000"
 };
-function checkColor(e2) {
-  e2 = e2 || "#000000";
-  let t8 = null;
-  if ((t8 = /^#([0-9|A-F|a-f]{6})$/.exec(e2)) != null) {
-    const n = parseInt(t8[1].slice(0, 2), 16);
-    const o = parseInt(t8[1].slice(2, 4), 16);
-    const r = parseInt(t8[1].slice(4), 16);
+function checkColor(e) {
+  e = e || "#000000";
+  let t = null;
+  if ((t = /^#([0-9|A-F|a-f]{6})$/.exec(e)) != null) {
+    const n = parseInt(t[1].slice(0, 2), 16);
+    const o = parseInt(t[1].slice(2, 4), 16);
+    const r = parseInt(t[1].slice(4), 16);
     return [n, o, r, 255];
   }
-  if ((t8 = /^#([0-9|A-F|a-f]{3})$/.exec(e2)) != null) {
-    let n = t8[1].slice(0, 1);
-    let o = t8[1].slice(1, 2);
-    let r = t8[1].slice(2, 3);
+  if ((t = /^#([0-9|A-F|a-f]{3})$/.exec(e)) != null) {
+    let n = t[1].slice(0, 1);
+    let o = t[1].slice(1, 2);
+    let r = t[1].slice(2, 3);
     n = parseInt(n + n, 16);
     o = parseInt(o + o, 16);
     r = parseInt(r + r, 16);
     return [n, o, r, 255];
   }
-  if ((t8 = /^rgb\((.+)\)$/.exec(e2)) != null) {
-    return t8[1].split(",").map(function(e22) {
-      return Math.min(255, parseInt(e22.trim()));
+  if ((t = /^rgb\((.+)\)$/.exec(e)) != null) {
+    return t[1].split(",").map(function(e2) {
+      return Math.min(255, parseInt(e2.trim()));
     }).concat(255);
   }
-  if ((t8 = /^rgba\((.+)\)$/.exec(e2)) != null) {
-    return t8[1].split(",").map(function(e22, t22) {
-      return t22 === 3 ? Math.floor(255 * parseFloat(e22.trim())) : Math.min(255, parseInt(e22.trim()));
+  if ((t = /^rgba\((.+)\)$/.exec(e)) != null) {
+    return t[1].split(",").map(function(e2, t22) {
+      return t22 === 3 ? Math.floor(255 * parseFloat(e2.trim())) : Math.min(255, parseInt(e2.trim()));
     });
   }
-  var i = e2.toLowerCase();
+  var i = e.toLowerCase();
   if (hasOwn(predefinedColor, i)) {
-    t8 = /^#([0-9|A-F|a-f]{6,8})$/.exec(predefinedColor[i]);
-    const n = parseInt(t8[1].slice(0, 2), 16);
-    const o = parseInt(t8[1].slice(2, 4), 16);
-    const r = parseInt(t8[1].slice(4, 6), 16);
-    let a = parseInt(t8[1].slice(6, 8), 16);
+    t = /^#([0-9|A-F|a-f]{6,8})$/.exec(predefinedColor[i]);
+    const n = parseInt(t[1].slice(0, 2), 16);
+    const o = parseInt(t[1].slice(2, 4), 16);
+    const r = parseInt(t[1].slice(4, 6), 16);
+    let a = parseInt(t[1].slice(6, 8), 16);
     a = a >= 0 ? a : 255;
     return [n, o, r, a];
   }
-  console.error("unsupported color:" + e2);
+  console.error("unsupported color:" + e);
   return [0, 0, 0, 255];
 }
 class CanvasGradient {
@@ -5660,8 +5530,8 @@ const initCanvasContextProperty = /* @__PURE__ */ once(() => {
               dHeight = void 0;
             }
             var data;
-            function isNumber(e2) {
-              return typeof e2 === "number";
+            function isNumber(e) {
+              return typeof e === "number";
             }
             data = isNumber(dx) && isNumber(dy) && isNumber(dWidth) && isNumber(dHeight) ? [
               imageResource,
@@ -6699,7 +6569,7 @@ let enabled;
 function normalizePushMessage(message) {
   try {
     return JSON.parse(message);
-  } catch (e2) {
+  } catch (e) {
   }
   return message;
 }
@@ -6801,8 +6671,8 @@ const SetClipboardDataOptions = {
   beforeSuccess(res, params) {
     if (!params.showToast)
       return;
-    const { t: t8 } = useI18n();
-    const title = t8("uni.setClipboardData.success");
+    const { t } = useI18n();
+    const title = t("uni.setClipboardData.success");
     if (title) {
       uni.showToast({
         title,
@@ -7111,13 +6981,13 @@ function stringifyQuery(url, data) {
   });
   for (const key in data) {
     if (hasOwn(data, key)) {
-      let v2 = data[key];
-      if (typeof v2 === "undefined" || v2 === null) {
-        v2 = "";
-      } else if (isPlainObject(v2)) {
-        v2 = JSON.stringify(v2);
+      let v = data[key];
+      if (typeof v === "undefined" || v === null) {
+        v = "";
+      } else if (isPlainObject(v)) {
+        v = JSON.stringify(v);
       }
-      params[encode(key)] = encode(v2);
+      params[encode(key)] = encode(v);
     }
   }
   query = Object.keys(params).map((item) => `${item}=${params[item]}`).join("&");
@@ -7683,7 +7553,7 @@ const initIntersectionObserverPolyfill = function() {
   function getFrameElement(doc) {
     try {
       return doc.defaultView && doc.defaultView.frameElement || null;
-    } catch (e2) {
+    } catch (e) {
       return null;
     }
   }
@@ -7807,13 +7677,13 @@ const initIntersectionObserverPolyfill = function() {
     var threshold2 = opt_threshold || [0];
     if (!Array.isArray(threshold2))
       threshold2 = [threshold2];
-    return threshold2.sort().filter(function(t8, i, a) {
-      if (typeof t8 != "number" || isNaN(t8) || t8 < 0 || t8 > 1) {
+    return threshold2.sort().filter(function(t, i, a) {
+      if (typeof t != "number" || isNaN(t) || t < 0 || t > 1) {
         throw new Error(
           "threshold must be a number between 0 and 1 inclusively"
         );
       }
-      return t8 !== a[i - 1];
+      return t !== a[i - 1];
     });
   };
   IntersectionObserver2.prototype._parseRootMargin = function(opt_rootMargin) {
@@ -10067,8 +9937,8 @@ function getNodeInfo(el, fields) {
   }
   if (isArray(fields.properties)) {
     fields.properties.forEach((prop) => {
-      prop = prop.replace(/-([a-z])/g, function(e2, t8) {
-        return t8.toUpperCase();
+      prop = prop.replace(/-([a-z])/g, function(e, t) {
+        return t.toUpperCase();
       });
     });
   }
@@ -10333,7 +10203,7 @@ const loadFontFace = /* @__PURE__ */ defineAsyncApi(
   },
   LoadFontFaceProtocol
 );
-const _t0$f = template("<div class=uni-tabbar><div class=uni-tabbar-border></div> </div>");
+const _t0$d = template("<div class=uni-tabbar><div class=uni-tabbar-border></div> </div>");
 const _t1$7 = template("<div class=uni-placeholder>");
 const _t2$4 = template("<div class=uni-tabbar__iconfont> ");
 const _t3$4 = template("<div>");
@@ -10421,7 +10291,7 @@ const TabBar = /* @__PURE__ */ defineSystemComponent({
     }
     return () => (() => {
       const _n4 = createPlainElement("uni-tabbar", { class: () => "uni-tabbar-" + tabBar.position }, () => {
-        const _n2 = _t0$f();
+        const _n2 = _t0$d();
         const _n0 = child(_n2);
         const _n1 = next(_n0, true);
         const _n3 = _t1$7();
@@ -10655,7 +10525,7 @@ function getLayoutState() {
 function setLayoutState(state) {
   globalLayoutState = state;
 }
-const _t0$e = template("<div class=uni-top-window></div>");
+const _t0$c = template("<div class=uni-top-window></div>");
 const _t1$6 = template("<div class=uni-top-window--placeholder>");
 const _t2$3 = template("<div class=uni-mask>");
 const _t3$3 = template("<div class=uni-left-window>");
@@ -10722,7 +10592,7 @@ const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
           const _n0 = createNodes(() => __UNI_FEATURE_TOPWINDOW__ && TopWindow && (() => {
             const _setTemplateRef = createTemplateRefSetter();
             const _n02 = createPlainElement("uni-top-window", null, () => {
-              const _n2 = _t0$e();
+              const _n2 = _t0$c();
               renderEffect(() => setStyle(_n2, layoutState.topWindowStyle));
               setInsertionState(_n2);
               const _n1 = createComponent(TopWindow, {
@@ -11069,8 +10939,8 @@ function useRightWindow(layoutState) {
     windowRef
   };
 }
-const t0$A = template("<div class=uni-async-loading><i class=uni-loading>", 3);
-const _sfc_main$A = /* @__PURE__ */ defineVaporComponent({
+const t0$C = template("<div class=uni-async-loading><i class=uni-loading>", 3);
+const _sfc_main$C = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "AsyncLoading",
     __reserved: true,
@@ -11078,12 +10948,12 @@ const _sfc_main$A = /* @__PURE__ */ defineVaporComponent({
   },
   __name: "asyncLoading",
   setup(__props) {
-    const n0 = t0$A();
+    const n0 = t0$C();
     return n0;
   }
 });
-const t0$z = template("<div class=uni-async-error> ", 1);
-const _sfc_main$z = /* @__PURE__ */ defineVaporComponent({
+const t0$B = template("<div class=uni-async-error> ", 1);
+const _sfc_main$B = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "AsyncError",
     __reserved: true,
@@ -11093,14 +10963,14 @@ const _sfc_main$z = /* @__PURE__ */ defineVaporComponent({
   props: ["error"],
   setup(__props) {
     initI18nAsyncMsgsOnce();
-    const { t: t8 } = useI18n();
+    const { t } = useI18n();
     function reload() {
       window.location.reload();
     }
-    const n0 = t0$z();
+    const n0 = t0$B();
     const x0 = txt(n0);
     on$1(n0, "click", reload);
-    renderEffect(() => setText(x0, toDisplayString(unref(t8)("uni.async.error"))));
+    renderEffect(() => setText(x0, toDisplayString(unref(t)("uni.async.error"))));
     return n0;
   }
 });
@@ -11140,11 +11010,11 @@ function initApp$1(vm) {
     }
   });
   const app = appVm.$.appContext.app;
-  if (!app.component(_sfc_main$A.name)) {
-    app.component(_sfc_main$A.name, _sfc_main$A);
+  if (!app.component(_sfc_main$C.name)) {
+    app.component(_sfc_main$C.name, _sfc_main$C);
   }
-  if (!app.component(_sfc_main$z.name)) {
-    app.component(_sfc_main$z.name, _sfc_main$z);
+  if (!app.component(_sfc_main$B.name)) {
+    app.component(_sfc_main$B.name, _sfc_main$B);
   }
   initAppVm(appVm);
   defineGlobalData(appVm);
@@ -11432,9 +11302,9 @@ function onThemeChange$1() {
   } catch (error) {
   }
   if (mediaQueryList) {
-    let callback = (e2) => {
+    let callback = (e) => {
       UniServiceJSBridge.emit(ON_THEME_CHANGE, {
-        theme: e2.matches ? "dark" : "light"
+        theme: e.matches ? "dark" : "light"
       });
     };
     if (mediaQueryList.addEventListener) {
@@ -11491,20 +11361,20 @@ function hexToRgba(hex) {
     tmpHex = tmpHex.replace(/(\w{1})/g, "$1$1");
   }
   let [sr, sg, sb, sa] = tmpHex.match(/(\w{2})/g);
-  const r = parseInt(sr, 16), g2 = parseInt(sg, 16), b = parseInt(sb, 16);
+  const r = parseInt(sr, 16), g = parseInt(sg, 16), b = parseInt(sb, 16);
   if (!sa) {
-    return { r, g: g2, b, a: 1 };
+    return { r, g, b, a: 1 };
   }
   return {
     r,
-    g: g2,
+    g,
     b,
     a: (`0x100${sa}` - 65536) / 255
   };
 }
 function usePageHeadTransparentBackgroundColor(backgroundColor) {
-  const { r, g: g2, b } = hexToRgba(backgroundColor);
-  return `rgba(${r},${g2},${b},0)`;
+  const { r, g, b } = hexToRgba(backgroundColor);
+  return `rgba(${r},${g},${b},0)`;
 }
 function usePageHeadTransparent(headRef, {
   id: id2,
@@ -11575,7 +11445,7 @@ let NavigationBarLoading;
 function setNavigationBarLoadingComponent(component) {
   NavigationBarLoading = component;
 }
-const _t0$d = template("<i class=uni-icon-font> ", 1);
+const _t0$b = template("<i class=uni-icon-font> ", 1);
 const _t1$5 = template("<img class=uni-page-head__title_image>");
 const _t2$2 = template("<div class=uni-page-head-bd><div class=uni-page-head__title>", 1);
 const _t3$2 = template("<div class=uni-page-head-search><div><div class=uni-page-head-search-icon> </div> </div>", 1);
@@ -11606,7 +11476,7 @@ const ICON_FONTS = {
 function createPageHeadIconTsx(type, color, size) {
   const font2 = ICON_FONTS[type];
   return font2 ? (() => {
-    const _n0 = _t0$d();
+    const _n0 = _t0$b();
     const _x0 = txt(_n0);
     setNodes(_x0, () => font2);
     renderEffect(() => setStyle(_n0, {
@@ -11991,15 +11861,15 @@ function usePageHeadSearchInput({ id: id2, navigationBar: { searchInput } }) {
     onConfirm
   };
 }
-const t0$y = template('<uni-page-refresh><div class=uni-page-refresh><div class=uni-page-refresh-inner><svg class=uni-page-refresh__icon width=24 height=24 viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"></path><path d="M0 0h24v24H0z" fill=none></svg><svg class=uni-page-refresh__spinner width=24 height=24 viewBox="25 25 50 50"><circle class=uni-page-refresh__path cx=50 cy=50 r=20 fill=none stroke-width=4 stroke-miterlimit=10>', 1);
-const _sfc_main$y = /* @__PURE__ */ defineVaporComponent({
+const t0$A = template('<uni-page-refresh><div class=uni-page-refresh><div class=uni-page-refresh-inner><svg class=uni-page-refresh__icon width=24 height=24 viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"></path><path d="M0 0h24v24H0z" fill=none></svg><svg class=uni-page-refresh__spinner width=24 height=24 viewBox="25 25 50 50"><circle class=uni-page-refresh__path cx=50 cy=50 r=20 fill=none stroke-width=4 stroke-miterlimit=10>', 1);
+const _sfc_main$A = /* @__PURE__ */ defineVaporComponent({
   ...{ name: "PageRefresh" },
   __name: "component",
   setup(__props) {
     const { pullToRefresh } = usePageMeta();
     const offset = pullToRefresh.offset;
     const color = pullToRefresh.color;
-    const n3 = t0$y();
+    const n3 = t0$A();
     const n2 = child(n3);
     const n0 = child(child(n2));
     const n1 = child(next(n0));
@@ -12350,7 +12220,7 @@ function usePageBody(meta, renderPage, options = {}) {
     const _setTemplateRef = createTemplateRefSetter();
     const _n0 = createNodes(() => __UNI_FEATURE_PULL_DOWN_REFRESH__ && !!pageMeta && !!pageMeta.enablePullDownRefresh && (() => {
       const _setTemplateRef2 = createTemplateRefSetter();
-      const _n02 = createComponent(_sfc_main$y, {
+      const _n02 = createComponent(_sfc_main$A, {
         "data-type": () => {
           var _a;
           return (_a = options.attrs) == null ? void 0 : _a["data-type"];
@@ -12747,11 +12617,11 @@ function list(Quill) {
     }
     constructor(domNode) {
       super(domNode);
-      const listEventHandler = (e2) => {
-        if (e2.target.parentNode !== domNode)
+      const listEventHandler = (e) => {
+        if (e.target.parentNode !== domNode)
           return;
         const format = this.statics.formats(domNode);
-        const blot = Parchment.find(e2.target);
+        const blot = Parchment.find(e.target);
         if (format === "checked") {
           blot.format("list", "unchecked");
         } else if (format === "unchecked") {
@@ -13483,14 +13353,14 @@ function useEditor(props2, emit2) {
   useKeyboard$1(props2, rootRef);
   return rootRef;
 }
-const _t0$c = template("<div uni-editor uni-view class=ql-container>", 1);
+const _t0$a = template("<div uni-editor uni-view class=ql-container>", 1);
 class UniEditorElement extends UniViewElement {
   static [Symbol.hasInstance](value) {
     return this === UniEditorElement && value instanceof UniViewElement && value.hasAttribute("uni-editor") || Function.prototype[Symbol.hasInstance].call(this, value);
   }
 }
-const uniTagName$9 = { value: "EDITOR" };
-const indexVapor$7 = /* @__PURE__ */ defineBuiltInComponent({
+const uniTagName$7 = { value: "EDITOR" };
+const indexVapor$5 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Editor",
   props: editorProps,
   emits: editorEmit,
@@ -13502,14 +13372,14 @@ const indexVapor$7 = /* @__PURE__ */ defineBuiltInComponent({
     const rootRef = useEditor(props2, emit2);
     const root = (() => {
       const _setTemplateRef = createTemplateRefSetter();
-      const _n0 = _t0$c();
+      const _n0 = _t0$a();
       renderEffect(() => {
         setProp(_n0, "id", props2.id);
         _setTemplateRef(_n0, rootRef);
       });
       return _n0;
     })();
-    initUniElement(root, uniTagName$9);
+    initUniElement(root, uniTagName$7);
     return root;
   }
 });
@@ -13575,15 +13445,15 @@ function useIcon(props2) {
     () => ICONS[props2.type]
   );
 }
-const _t0$b = template("<i class=uni-icon-font> ");
+const _t0$9 = template("<i class=uni-icon-font> ");
 const _t1$4 = template("<div uni-icon uni-view>", 1);
 class UniIconElement extends UniViewElement {
   static [Symbol.hasInstance](value) {
     return this === UniIconElement && value instanceof UniViewElement && value.hasAttribute("uni-icon") || Function.prototype[Symbol.hasInstance].call(this, value);
   }
 }
-const uniTagName$8 = { value: "ICON" };
-const indexVapor$6 = /* @__PURE__ */ defineBuiltInComponent({
+const uniTagName$6 = { value: "ICON" };
+const indexVapor$4 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Icon",
   props: iconProps,
   rootElement: {
@@ -13603,7 +13473,7 @@ const indexVapor$6 = /* @__PURE__ */ defineBuiltInComponent({
         var _a;
         return (_a = path.value) == null ? void 0 : _a.f;
       }, () => {
-        const _n2 = _t0$b();
+        const _n2 = _t0$9();
         const _x2 = txt(_n2);
         setNodes(_x2, () => path.value.f);
         renderEffect(() => setStyle(_n2, { fontSize: rpx2px(props2.size) + "px" }));
@@ -13619,1406 +13489,6 @@ const indexVapor$6 = /* @__PURE__ */ defineBuiltInComponent({
         return _n6;
       }, 514), 261);
       return _n7;
-    })();
-    initUniElement(root, uniTagName$8);
-    return root;
-  }
-});
-const movableAreaProps = {
-  scaleArea: {
-    type: Boolean,
-    default: false
-  }
-};
-function useMovableAreaChildren$1(rootRef, slots, setContexts) {
-  const contexts = [];
-  setContexts(contexts);
-  const add = (context) => {
-    var _a;
-    if (((_a = context.rootRef.value) == null ? void 0 : _a.parentElement) === rootRef.value) {
-      contexts.push(markRaw(context));
-    }
-  };
-  const remove2 = (context) => {
-    const index2 = contexts.indexOf(context);
-    if (index2 >= 0) {
-      contexts.splice(index2, 1);
-    }
-  };
-  provide("addMovableViewContext", add);
-  provide("removeMovableViewContext", remove2);
-  return () => slots.default && slots.default();
-}
-const useMovableAreaChildren = useMovableAreaChildren$1;
-function useMovableArea(props2, slots) {
-  const rootRef = ref(null);
-  const _isMounted = ref(false);
-  let { setContexts, events: movableAreaEvents } = useMovableAreaState(
-    props2,
-    rootRef
-  );
-  const { $listeners, $attrs, $excludeAttrs } = useAttrs();
-  const _listeners = $listeners.value;
-  let events = ["onTouchstart", "onTouchmove", "onTouchend"];
-  events.forEach((event) => {
-    let existing = _listeners[event];
-    let ours = movableAreaEvents[`_${event}`];
-    _listeners[event] = existing ? [].concat(existing, ours) : ours;
-  });
-  onMounted(() => {
-    movableAreaEvents._resize();
-    _isMounted.value = true;
-  });
-  const renderChildren = useMovableAreaChildren(rootRef, slots, setContexts);
-  provide("_isMounted", _isMounted);
-  provide("movableAreaRootRef", rootRef);
-  return {
-    rootRef,
-    renderChildren,
-    movableAreaEvents,
-    $attrs,
-    $excludeAttrs,
-    _listeners
-  };
-}
-function calc(e2) {
-  return Math.sqrt(e2.x * e2.x + e2.y * e2.y);
-}
-function useMovableAreaState(props2, rootRef) {
-  const width = ref(0);
-  const height = ref(0);
-  const gapV = reactive({
-    x: null,
-    y: null
-  });
-  const pinchStartLen = ref(null);
-  let _scaleMovableView = null;
-  let movableViewContexts = [];
-  function _updateScale(e2) {
-    if (e2 && e2 !== 1) {
-      if (props2.scaleArea) {
-        movableViewContexts.forEach(function(item) {
-          item._setScale(e2);
-        });
-      } else {
-        if (_scaleMovableView) {
-          _scaleMovableView._setScale(e2);
-        }
-      }
-    }
-  }
-  function _find(target, items = movableViewContexts) {
-    let root = rootRef.value;
-    function get(node) {
-      for (let i = 0; i < items.length; i++) {
-        const item = items[i];
-        if (node === item.rootRef.value) {
-          return item;
-        }
-      }
-      if (node === root || node === document.body || node === document) {
-        return null;
-      }
-      return get(node.parentNode);
-    }
-    return get(target);
-  }
-  const _onTouchstart = withWebEvent((t8) => {
-    let i = t8.touches;
-    if (i) {
-      if (i.length > 1) {
-        let r = {
-          x: i[1].pageX - i[0].pageX,
-          y: i[1].pageY - i[0].pageY
-        };
-        pinchStartLen.value = calc(r);
-        gapV.x = r.x;
-        gapV.y = r.y;
-        if (!props2.scaleArea) {
-          let touch0 = _find(i[0].target);
-          let touch1 = _find(i[1].target);
-          _scaleMovableView = touch0 && touch0 === touch1 ? touch0 : null;
-        }
-      }
-    }
-  });
-  const _onTouchmove = withWebEvent((t8) => {
-    let n = t8.touches;
-    if (n) {
-      if (n.length > 1) {
-        t8.preventDefault();
-        let i = {
-          x: n[1].pageX - n[0].pageX,
-          y: n[1].pageY - n[0].pageY
-        };
-        if (gapV.x !== null && pinchStartLen.value && pinchStartLen.value > 0) {
-          let r = calc(i) / pinchStartLen.value;
-          _updateScale(r);
-        }
-        gapV.x = i.x;
-        gapV.y = i.y;
-      }
-    }
-  });
-  const _onTouchend = withWebEvent((e2) => {
-    let t8 = e2.touches;
-    if (!(t8 && t8.length)) {
-      if (e2.changedTouches) {
-        gapV.x = 0;
-        gapV.y = 0;
-        pinchStartLen.value = null;
-        if (props2.scaleArea) {
-          movableViewContexts.forEach(function(item) {
-            item._endScale();
-          });
-        } else {
-          if (_scaleMovableView) {
-            _scaleMovableView._endScale();
-          }
-        }
-      }
-    }
-  });
-  function _resize() {
-    _getWH();
-    movableViewContexts.forEach(function(item, index2) {
-      item.setParent();
-    });
-  }
-  function _getWH() {
-    let style = window.getComputedStyle(rootRef.value);
-    let rect = rootRef.value.getBoundingClientRect();
-    width.value = rect.width - ["Left", "Right"].reduce(function(all, item) {
-      const LEFT = "border" + item + "Width";
-      const RIGHT = "padding" + item;
-      return all + parseFloat(style[LEFT]) + parseFloat(style[RIGHT]);
-    }, 0);
-    height.value = rect.height - ["Top", "Bottom"].reduce(function(all, item) {
-      const TOP = "border" + item + "Width";
-      const BOTTOM = "padding" + item;
-      return all + parseFloat(style[TOP]) + parseFloat(style[BOTTOM]);
-    }, 0);
-  }
-  provide("movableAreaWidth", width);
-  provide("movableAreaHeight", height);
-  return {
-    setContexts(contexts) {
-      movableViewContexts = contexts;
-    },
-    events: {
-      _onTouchstart,
-      _onTouchmove,
-      _onTouchend,
-      _resize
-    }
-  };
-}
-const _t0$a = template("<div><!> ", 1);
-class UniMovableAreaElement extends UniViewElement {
-  static [Symbol.hasInstance](value) {
-    return this === UniMovableAreaElement && value instanceof UniViewElement && value.hasAttribute("uni-movable-area") || Function.prototype[Symbol.hasInstance].call(this, value);
-  }
-}
-const uniTagName$7 = { value: "MOVABLE-AREA" };
-const indexVapor$5 = /* @__PURE__ */ defineBuiltInComponent({
-  inheritAttrs: false,
-  name: "MovableArea",
-  props: movableAreaProps,
-  rootElement: {
-    name: "uni-movable-area",
-    class: UniMovableAreaElement
-  },
-  setup(props2, { slots }) {
-    const { rootRef, renderChildren, movableAreaEvents, $attrs, $excludeAttrs, _listeners } = useMovableArea(props2, slots);
-    const movableViewItems = renderChildren();
-    const root = (() => {
-      const _setTemplateRef = createTemplateRefSetter();
-      const _n3 = _t0$a();
-      const _n2 = child(_n3);
-      const _n1 = next(_n2, true);
-      renderEffect(() => setDynamicProps(_n3, [
-        {
-          "uni-movable-area": "",
-          "uni-view": ""
-        },
-        $attrs.value,
-        $excludeAttrs.value,
-        _listeners
-      ]));
-      setInsertionState(_n3, _n2);
-      createComponent(ResizeSensor, { onResize: () => movableAreaEvents._resize });
-      setNodes(_n1, () => movableViewItems);
-      renderEffect(() => _setTemplateRef(_n3, rootRef));
-      return _n3;
-    })();
-    initUniElement(root, uniTagName$7);
-    return root;
-  }
-});
-function e(e2, t8, n) {
-  return e2 > t8 - n && e2 < t8 + n;
-}
-function t(t8, n) {
-  return e(t8, 0, n);
-}
-function Decline() {
-}
-Decline.prototype.x = function(e2) {
-  return Math.sqrt(e2);
-};
-function Friction$1(e2, t8) {
-  this._m = e2;
-  this._f = 1e3 * t8;
-  this._startTime = 0;
-  this._v = 0;
-}
-Friction$1.prototype.setV = function(x, y) {
-  const n = Math.pow(Math.pow(x, 2) + Math.pow(y, 2), 0.5);
-  this._x_v = x;
-  this._y_v = y;
-  this._x_a = -this._f * this._x_v / n;
-  this._y_a = -this._f * this._y_v / n;
-  this._t = Math.abs(x / this._x_a) || Math.abs(y / this._y_a);
-  this._lastDt = null;
-  this._startTime = (/* @__PURE__ */ new Date()).getTime();
-};
-Friction$1.prototype.setS = function(x, y) {
-  this._x_s = x;
-  this._y_s = y;
-};
-Friction$1.prototype.s = function(t8) {
-  if (void 0 === t8) {
-    t8 = ((/* @__PURE__ */ new Date()).getTime() - this._startTime) / 1e3;
-  }
-  if (t8 > this._t) {
-    t8 = this._t;
-    this._lastDt = t8;
-  }
-  let x = this._x_v * t8 + 0.5 * this._x_a * Math.pow(t8, 2) + this._x_s;
-  let y = this._y_v * t8 + 0.5 * this._y_a * Math.pow(t8, 2) + this._y_s;
-  if (this._x_a > 0 && x < this._endPositionX || this._x_a < 0 && x > this._endPositionX) {
-    x = this._endPositionX;
-  }
-  if (this._y_a > 0 && y < this._endPositionY || this._y_a < 0 && y > this._endPositionY) {
-    y = this._endPositionY;
-  }
-  return {
-    x,
-    y
-  };
-};
-Friction$1.prototype.ds = function(t8) {
-  if (void 0 === t8) {
-    t8 = ((/* @__PURE__ */ new Date()).getTime() - this._startTime) / 1e3;
-  }
-  if (t8 > this._t) {
-    t8 = this._t;
-  }
-  return {
-    dx: this._x_v + this._x_a * t8,
-    dy: this._y_v + this._y_a * t8
-  };
-};
-Friction$1.prototype.delta = function() {
-  return {
-    x: -1.5 * Math.pow(this._x_v, 2) / this._x_a || 0,
-    y: -1.5 * Math.pow(this._y_v, 2) / this._y_a || 0
-  };
-};
-Friction$1.prototype.dt = function() {
-  return -this._x_v / this._x_a;
-};
-Friction$1.prototype.done = function() {
-  const t8 = e(this.s().x, this._endPositionX) || e(this.s().y, this._endPositionY) || this._lastDt === this._t;
-  this._lastDt = null;
-  return t8;
-};
-Friction$1.prototype.setEnd = function(x, y) {
-  this._endPositionX = x;
-  this._endPositionY = y;
-};
-Friction$1.prototype.reconfigure = function(m, f2) {
-  this._m = m;
-  this._f = 1e3 * f2;
-};
-function Spring(m, k, c) {
-  this._m = m;
-  this._k = k;
-  this._c = c;
-  this._solution = null;
-  this._endPosition = 0;
-  this._startTime = 0;
-}
-Spring.prototype._solve = function(e2, t8) {
-  const n = this._c;
-  const i = this._m;
-  const r = this._k;
-  const o = n * n - 4 * i * r;
-  if (o === 0) {
-    const a = -n / (2 * i);
-    const s = e2;
-    const l = t8 / (a * e2);
-    return {
-      x: function(e3) {
-        return (s + l * e3) * Math.pow(Math.E, a * e3);
-      },
-      dx: function(e3) {
-        const t9 = Math.pow(Math.E, a * e3);
-        return a * (s + l * e3) * t9 + l * t9;
-      }
-    };
-  }
-  if (o > 0) {
-    const c = (-n - Math.sqrt(o)) / (2 * i);
-    const u = (-n + Math.sqrt(o)) / (2 * i);
-    const d = (t8 - c * e2) / (u - c);
-    const h = e2 - d;
-    return {
-      x: function(e3) {
-        let t9;
-        let n2;
-        if (e3 === this._t) {
-          t9 = this._powER1T;
-          n2 = this._powER2T;
-        }
-        this._t = e3;
-        if (!t9) {
-          t9 = this._powER1T = Math.pow(Math.E, c * e3);
-        }
-        if (!n2) {
-          n2 = this._powER2T = Math.pow(Math.E, u * e3);
-        }
-        return h * t9 + d * n2;
-      },
-      dx: function(e3) {
-        let t9;
-        let n2;
-        if (e3 === this._t) {
-          t9 = this._powER1T;
-          n2 = this._powER2T;
-        }
-        this._t = e3;
-        if (!t9) {
-          t9 = this._powER1T = Math.pow(Math.E, c * e3);
-        }
-        if (!n2) {
-          n2 = this._powER2T = Math.pow(Math.E, u * e3);
-        }
-        return h * c * t9 + d * u * n2;
-      }
-    };
-  }
-  const p2 = Math.sqrt(4 * i * r - n * n) / (2 * i);
-  const f2 = -n / 2 * i;
-  const v2 = e2;
-  const g2 = (t8 - f2 * e2) / p2;
-  return {
-    x: function(e3) {
-      return Math.pow(Math.E, f2 * e3) * (v2 * Math.cos(p2 * e3) + g2 * Math.sin(p2 * e3));
-    },
-    dx: function(e3) {
-      const t9 = Math.pow(Math.E, f2 * e3);
-      const n2 = Math.cos(p2 * e3);
-      const i2 = Math.sin(p2 * e3);
-      return t9 * (g2 * p2 * n2 - v2 * p2 * i2) + f2 * t9 * (g2 * i2 + v2 * n2);
-    }
-  };
-};
-Spring.prototype.x = function(e2) {
-  if (void 0 === e2) {
-    e2 = ((/* @__PURE__ */ new Date()).getTime() - this._startTime) / 1e3;
-  }
-  return this._solution ? this._endPosition + this._solution.x(e2) : 0;
-};
-Spring.prototype.dx = function(e2) {
-  if (void 0 === e2) {
-    e2 = ((/* @__PURE__ */ new Date()).getTime() - this._startTime) / 1e3;
-  }
-  return this._solution ? this._solution.dx(e2) : 0;
-};
-Spring.prototype.setEnd = function(e2, n, i) {
-  if (!i) {
-    i = (/* @__PURE__ */ new Date()).getTime();
-  }
-  if (e2 !== this._endPosition || !t(n, 0.1)) {
-    n = n || 0;
-    let r = this._endPosition;
-    if (this._solution) {
-      if (t(n, 0.1)) {
-        n = this._solution.dx((i - this._startTime) / 1e3);
-      }
-      r = this._solution.x((i - this._startTime) / 1e3);
-      if (t(n, 0.1)) {
-        n = 0;
-      }
-      if (t(r, 0.1)) {
-        r = 0;
-      }
-      r += this._endPosition;
-    }
-    if (!(this._solution && t(r - e2, 0.1) && t(n, 0.1))) {
-      this._endPosition = e2;
-      this._solution = this._solve(r - this._endPosition, n);
-      this._startTime = i;
-    }
-  }
-};
-Spring.prototype.snap = function(e2) {
-  this._startTime = (/* @__PURE__ */ new Date()).getTime();
-  this._endPosition = e2;
-  this._solution = {
-    x: function() {
-      return 0;
-    },
-    dx: function() {
-      return 0;
-    }
-  };
-};
-Spring.prototype.done = function(n) {
-  if (!n) {
-    n = (/* @__PURE__ */ new Date()).getTime();
-  }
-  return e(this.x(), this._endPosition, 0.1) && t(this.dx(), 0.1);
-};
-Spring.prototype.reconfigure = function(m, t8, c) {
-  this._m = m;
-  this._k = t8;
-  this._c = c;
-  if (!this.done()) {
-    this._solution = this._solve(this.x() - this._endPosition, this.dx());
-    this._startTime = (/* @__PURE__ */ new Date()).getTime();
-  }
-};
-Spring.prototype.springConstant = function() {
-  return this._k;
-};
-Spring.prototype.damping = function() {
-  return this._c;
-};
-Spring.prototype.configuration = function() {
-  function e2(e3, t9) {
-    e3.reconfigure(1, t9, e3.damping());
-  }
-  function t8(e3, t9) {
-    e3.reconfigure(1, e3.springConstant(), t9);
-  }
-  return [
-    {
-      label: "Spring Constant",
-      read: this.springConstant.bind(this),
-      write: e2.bind(this, this),
-      min: 100,
-      max: 1e3
-    },
-    {
-      label: "Damping",
-      read: this.damping.bind(this),
-      write: t8.bind(this, this),
-      min: 1,
-      max: 500
-    }
-  ];
-};
-function STD(e2, t8, n) {
-  this._springX = new Spring(e2, t8, n);
-  this._springY = new Spring(e2, t8, n);
-  this._springScale = new Spring(e2, t8, n);
-  this._startTime = 0;
-}
-STD.prototype.setEnd = function(e2, t8, n, i) {
-  const r = (/* @__PURE__ */ new Date()).getTime();
-  this._springX.setEnd(e2, i, r);
-  this._springY.setEnd(t8, i, r);
-  this._springScale.setEnd(n, i, r);
-  this._startTime = r;
-};
-STD.prototype.x = function() {
-  const e2 = ((/* @__PURE__ */ new Date()).getTime() - this._startTime) / 1e3;
-  return {
-    x: this._springX.x(e2),
-    y: this._springY.x(e2),
-    scale: this._springScale.x(e2)
-  };
-};
-STD.prototype.done = function() {
-  const e2 = (/* @__PURE__ */ new Date()).getTime();
-  return this._springX.done(e2) && this._springY.done(e2) && this._springScale.done(e2);
-};
-STD.prototype.reconfigure = function(e2, t8, n) {
-  this._springX.reconfigure(e2, t8, n);
-  this._springY.reconfigure(e2, t8, n);
-  this._springScale.reconfigure(e2, t8, n);
-};
-const movableViewProps = {
-  direction: {
-    type: String,
-    default: "none"
-  },
-  inertia: {
-    type: [Boolean, String],
-    default: false
-  },
-  outOfBounds: {
-    type: [Boolean, String],
-    default: false
-  },
-  x: {
-    type: [Number, String],
-    default: 0
-  },
-  y: {
-    type: [Number, String],
-    default: 0
-  },
-  damping: {
-    type: [Number, String],
-    default: 20
-  },
-  friction: {
-    type: [Number, String],
-    default: 2
-  },
-  disabled: {
-    type: [Boolean, String],
-    default: false
-  },
-  scale: {
-    type: [Boolean, String],
-    default: false
-  },
-  scaleMin: {
-    type: [Number, String],
-    default: 0.1
-  },
-  scaleMax: {
-    type: [Number, String],
-    default: 10
-  },
-  scaleValue: {
-    type: [Number, String],
-    default: 1
-  },
-  animation: {
-    type: [Boolean, String],
-    default: true
-  }
-};
-function v(a, b) {
-  return +((1e3 * a - 1e3 * b) / 1e3).toFixed(1);
-}
-function useMovableViewFrame() {
-  let frame;
-  let pending;
-  function run() {
-    const callback = pending;
-    frame = void 0;
-    pending = void 0;
-    callback == null ? void 0 : callback();
-  }
-  function cancel() {
-    if (frame !== void 0)
-      cancelAnimationFrame(frame);
-    frame = void 0;
-    pending = void 0;
-  }
-  function flush() {
-    if (frame !== void 0)
-      cancelAnimationFrame(frame);
-    run();
-  }
-  onBeforeUnmount(cancel);
-  return {
-    request(callback) {
-      pending = callback;
-      if (frame === void 0)
-        frame = requestAnimationFrame(run);
-    },
-    flush,
-    cancel
-  };
-}
-function useMovableView(props2, emit2) {
-  const rootRef = ref(null);
-  const trigger = useCustomEvent(rootRef, emit2);
-  const { setParent } = useMovableViewState(props2, trigger, rootRef);
-  return { rootRef, setParent };
-}
-function p(t8, n) {
-  if (t8 === n) {
-    return 0;
-  }
-  let i = t8.offsetLeft;
-  return t8.offsetParent ? i += p(t8.offsetParent, n) : 0;
-}
-function f(t8, n) {
-  if (t8 === n) {
-    return 0;
-  }
-  let i = t8.offsetTop;
-  return t8.offsetParent ? i += f(t8.offsetParent, n) : 0;
-}
-function g(friction, execute, endCallback) {
-  let record = {
-    id: 0,
-    cancelled: false
-  };
-  let cancel = function(record2) {
-    if (record2 && record2.id) {
-      cancelAnimationFrame(record2.id);
-    }
-    if (record2) {
-      record2.cancelled = true;
-    }
-  };
-  function fn(record2, friction2, execute2, endCallback2) {
-    if (!record2 || !record2.cancelled) {
-      execute2(friction2);
-      let isDone = friction2.done();
-      if (!isDone) {
-        if (!record2.cancelled) {
-          record2.id = requestAnimationFrame(
-            fn.bind(null, record2, friction2, execute2, endCallback2)
-          );
-        }
-      }
-      if (isDone && endCallback2) {
-        endCallback2(friction2);
-      }
-    }
-  }
-  fn(record, friction, execute, endCallback);
-  return {
-    cancel: cancel.bind(null, record),
-    model: friction
-  };
-}
-function _getPx(val) {
-  if (/\d+[ur]px$/i.test(val)) {
-    return uni.upx2px(parseFloat(val));
-  }
-  return Number(val) || 0;
-}
-function useMovableViewLayout(rootRef, _scale, _adjustScale) {
-  const movableAreaWidth = inject("movableAreaWidth", ref(0));
-  const movableAreaHeight = inject("movableAreaHeight", ref(0));
-  const movableAreaRootRef = inject("movableAreaRootRef");
-  const _offset = {
-    x: 0,
-    y: 0
-  };
-  const _scaleOffset = {
-    x: 0,
-    y: 0
-  };
-  const width = ref(0);
-  const height = ref(0);
-  const minX = ref(0);
-  const minY = ref(0);
-  const maxX = ref(0);
-  const maxY = ref(0);
-  function _updateBoundary() {
-    let x = 0 - _offset.x + _scaleOffset.x;
-    let _width = movableAreaWidth.value - width.value - _offset.x - _scaleOffset.x;
-    minX.value = Math.min(x, _width);
-    maxX.value = Math.max(x, _width);
-    let y = 0 - _offset.y + _scaleOffset.y;
-    let _height = movableAreaHeight.value - height.value - _offset.y - _scaleOffset.y;
-    minY.value = Math.min(y, _height);
-    maxY.value = Math.max(y, _height);
-  }
-  function _updateOffset() {
-    _offset.x = p(rootRef.value, movableAreaRootRef.value);
-    _offset.y = f(rootRef.value, movableAreaRootRef.value);
-  }
-  function _updateWH(scale) {
-    scale = scale || _scale.value;
-    scale = _adjustScale(scale);
-    let rect = rootRef.value.getBoundingClientRect();
-    height.value = rect.height / _scale.value;
-    width.value = rect.width / _scale.value;
-    let _height = height.value * scale;
-    let _width = width.value * scale;
-    _scaleOffset.x = (_width - width.value) / 2;
-    _scaleOffset.y = (_height - height.value) / 2;
-  }
-  return {
-    _updateBoundary,
-    _updateOffset,
-    _updateWH,
-    _scaleOffset,
-    minX,
-    minY,
-    maxX,
-    maxY
-  };
-}
-function useMovableViewTransform(rootRef, props2, _scaleOffset, _scale, maxX, maxY, minX, minY, _translateX, _translateY, _SFA, _FA, _adjustScale, trigger) {
-  const frame = useMovableViewFrame();
-  const dampingNumber = computed(() => {
-    let val = Number(props2.damping);
-    return isNaN(val) ? 20 : val;
-  });
-  const xMove = computed(
-    () => props2.direction === "all" || props2.direction === "horizontal"
-  );
-  const yMove = computed(
-    () => props2.direction === "all" || props2.direction === "vertical"
-  );
-  const xSync = ref(_getPx(props2.x));
-  const ySync = ref(_getPx(props2.y));
-  watch(
-    () => props2.x,
-    (val) => {
-      xSync.value = _getPx(val);
-    }
-  );
-  watch(
-    () => props2.y,
-    (val) => {
-      ySync.value = _getPx(val);
-    }
-  );
-  watch(xSync, (val) => {
-    _setX(val);
-  });
-  watch(ySync, (val) => {
-    _setY(val);
-  });
-  const _STD = new STD(
-    1,
-    9 * Math.pow(dampingNumber.value, 2) / 40,
-    dampingNumber.value
-  );
-  function _getLimitXY(x, y) {
-    let outOfBounds = false;
-    if (x > maxX.value) {
-      x = maxX.value;
-      outOfBounds = true;
-    } else {
-      if (x < minX.value) {
-        x = minX.value;
-        outOfBounds = true;
-      }
-    }
-    if (y > maxY.value) {
-      y = maxY.value;
-      outOfBounds = true;
-    } else {
-      if (y < minY.value) {
-        y = minY.value;
-        outOfBounds = true;
-      }
-    }
-    return {
-      x,
-      y,
-      outOfBounds
-    };
-  }
-  function FAandSFACancel() {
-    frame.cancel();
-    if (_FA) {
-      _FA.cancel();
-    }
-    if (_SFA) {
-      _SFA.cancel();
-    }
-  }
-  function _animationTo(x, y, scale, source, r, o) {
-    FAandSFACancel();
-    if (!xMove.value) {
-      x = _translateX.value;
-    }
-    if (!yMove.value) {
-      y = _translateY.value;
-    }
-    if (!props2.scale) {
-      scale = _scale.value;
-    }
-    let limitXY = _getLimitXY(x, y);
-    x = limitXY.x;
-    y = limitXY.y;
-    if (!props2.animation) {
-      _setTransform(x, y, scale, source, r, o);
-      return;
-    }
-    _STD._springX._solution = null;
-    _STD._springY._solution = null;
-    _STD._springScale._solution = null;
-    _STD._springX._endPosition = _translateX.value;
-    _STD._springY._endPosition = _translateY.value;
-    _STD._springScale._endPosition = _scale.value;
-    _STD.setEnd(x, y, scale, 1);
-    _SFA = g(
-      _STD,
-      function() {
-        let data = _STD.x();
-        let x2 = data.x;
-        let y2 = data.y;
-        let scale2 = data.scale;
-        _setTransform(x2, y2, scale2, source, r, o);
-      },
-      function() {
-        _SFA.cancel();
-      }
-    );
-  }
-  function _setTransform(x, y, scale, source = "", r, o) {
-    if (!(x !== null && x.toString() !== "NaN" && typeof x === "number")) {
-      x = _translateX.value || 0;
-    }
-    if (!(y !== null && y.toString() !== "NaN" && typeof y === "number")) {
-      y = _translateY.value || 0;
-    }
-    x = Number(x.toFixed(1));
-    y = Number(y.toFixed(1));
-    scale = Number(scale.toFixed(1));
-    if (!(_translateX.value === x && _translateY.value === y)) {
-      if (!r) {
-        trigger("change", {}, {
-          x: v(x, _scaleOffset.x),
-          y: v(y, _scaleOffset.y),
-          source
-        });
-      }
-    }
-    if (!props2.scale) {
-      scale = _scale.value;
-    }
-    scale = _adjustScale(scale);
-    scale = +scale.toFixed(3);
-    if (o && scale !== _scale.value) {
-      trigger("scale", {}, {
-        x,
-        y,
-        scale
-      });
-    }
-    let transform = "translateX(" + x + "px) translateY(" + y + "px) translateZ(0px) scale(" + scale + ")";
-    if (rootRef.value) {
-      rootRef.value.style.transform = transform;
-      rootRef.value.style.webkitTransform = transform;
-      _translateX.value = x;
-      _translateY.value = y;
-      _scale.value = scale;
-    }
-  }
-  function _revise(source) {
-    let limitXY = _getLimitXY(_translateX.value, _translateY.value);
-    let x = limitXY.x;
-    let y = limitXY.y;
-    let outOfBounds = limitXY.outOfBounds;
-    if (outOfBounds) {
-      _animationTo(x, y, _scale.value, source);
-    }
-    return outOfBounds;
-  }
-  function _setX(val) {
-    if (xMove.value) {
-      if (val + _scaleOffset.x === _translateX.value) {
-        return _translateX;
-      } else {
-        if (_SFA) {
-          _SFA.cancel();
-        }
-        _animationTo(
-          val + _scaleOffset.x,
-          ySync.value + _scaleOffset.y,
-          _scale.value
-        );
-      }
-    }
-    return val;
-  }
-  function _setY(val) {
-    if (yMove.value) {
-      if (val + _scaleOffset.y === _translateY.value) {
-        return _translateY;
-      } else {
-        if (_SFA) {
-          _SFA.cancel();
-        }
-        _animationTo(
-          xSync.value + _scaleOffset.x,
-          val + _scaleOffset.y,
-          _scale.value
-        );
-      }
-    }
-    return val;
-  }
-  return {
-    frame,
-    FAandSFACancel,
-    _getLimitXY,
-    _animationTo,
-    _setTransform,
-    _revise,
-    dampingNumber,
-    xMove,
-    yMove,
-    xSync,
-    ySync,
-    _STD
-  };
-}
-function useMovableViewInit(props2, rootRef, trigger, _scale, _oldScale, _isScaling, _translateX, _translateY, _SFA, _FA) {
-  const scaleMinNumber = computed(() => {
-    let val = Number(props2.scaleMin);
-    return isNaN(val) ? 0.1 : val;
-  });
-  const scaleMaxNumber = computed(() => {
-    let val = Number(props2.scaleMax);
-    return isNaN(val) ? 10 : val;
-  });
-  const scaleValueSync = ref(Number(props2.scaleValue) || 1);
-  watch(scaleValueSync, (val) => {
-    _setScaleValue(val);
-  });
-  watch(scaleMinNumber, () => {
-    _setScaleMinOrMax();
-  });
-  watch(scaleMaxNumber, () => {
-    _setScaleMinOrMax();
-  });
-  watch(
-    () => props2.scaleValue,
-    (val) => {
-      scaleValueSync.value = Number(val) || 0;
-    }
-  );
-  const {
-    _updateBoundary,
-    _updateOffset,
-    _updateWH,
-    _scaleOffset,
-    minX,
-    minY,
-    maxX,
-    maxY
-  } = useMovableViewLayout(rootRef, _scale, _adjustScale);
-  const {
-    frame,
-    FAandSFACancel,
-    _getLimitXY,
-    _animationTo,
-    _setTransform,
-    _revise,
-    dampingNumber,
-    xMove,
-    yMove,
-    xSync,
-    ySync,
-    _STD
-  } = useMovableViewTransform(
-    rootRef,
-    props2,
-    _scaleOffset,
-    _scale,
-    maxX,
-    maxY,
-    minX,
-    minY,
-    _translateX,
-    _translateY,
-    _SFA,
-    _FA,
-    _adjustScale,
-    trigger
-  );
-  const _requestAnimationFrame2 = frame.request;
-  function _updateScale(scale, animat) {
-    if (props2.scale) {
-      scale = _adjustScale(scale);
-      _updateWH(scale);
-      _updateBoundary();
-      const limitXY = _getLimitXY(_translateX.value, _translateY.value);
-      const x = limitXY.x;
-      const y = limitXY.y;
-      if (animat) {
-        _animationTo(x, y, scale, "", true, true);
-      } else {
-        _requestAnimationFrame2(function() {
-          _setTransform(x, y, scale, "", true, true);
-        });
-      }
-    }
-  }
-  function _beginScale() {
-    _isScaling.value = true;
-  }
-  function _updateOldScale(scale) {
-    _oldScale.value = scale;
-  }
-  function _adjustScale(scale) {
-    scale = Math.max(0.1, scaleMinNumber.value, scale);
-    scale = Math.min(10, scaleMaxNumber.value, scale);
-    return scale;
-  }
-  function _setScaleMinOrMax() {
-    if (!props2.scale) {
-      return false;
-    }
-    _updateScale(_scale.value, true);
-    _updateOldScale(_scale.value);
-  }
-  function _setScaleValue(scale) {
-    if (!props2.scale) {
-      return false;
-    }
-    scale = _adjustScale(scale);
-    _updateScale(scale, true);
-    _updateOldScale(scale);
-    return scale;
-  }
-  function _endScale() {
-    frame.flush();
-    _isScaling.value = false;
-    _updateOldScale(_scale.value);
-  }
-  function _setScale(scale) {
-    if (scale) {
-      scale = _oldScale.value * scale;
-      _beginScale();
-      _updateScale(scale);
-    }
-  }
-  return {
-    // scale
-    _updateOldScale,
-    _endScale,
-    _setScale,
-    scaleValueSync,
-    frame,
-    // layout
-    _updateBoundary,
-    _updateOffset,
-    _updateWH,
-    _scaleOffset,
-    minX,
-    minY,
-    maxX,
-    maxY,
-    // transform
-    FAandSFACancel,
-    _getLimitXY,
-    _animationTo,
-    _setTransform,
-    _revise,
-    dampingNumber,
-    xMove,
-    yMove,
-    xSync,
-    ySync,
-    _STD
-  };
-}
-function useMovableViewState(props2, trigger, rootRef) {
-  const _isMounted = inject("_isMounted", ref(false));
-  const addMovableViewContext = inject(
-    "addMovableViewContext",
-    () => {
-    }
-  );
-  const removeMovableViewContext = inject(
-    "removeMovableViewContext",
-    () => {
-    }
-  );
-  let _scale = ref(1);
-  let _oldScale = ref(1);
-  let _isScaling = ref(false);
-  let _translateX = ref(0);
-  let _translateY = ref(0);
-  let _SFA = null;
-  let _FA = null;
-  let _isTouching = false;
-  let __baseX;
-  let __baseY;
-  let _checkCanMove = null;
-  let _firstMoveDirection = null;
-  const _declineX = new Decline();
-  const _declineY = new Decline();
-  const __touchInfo = {
-    historyX: [0, 0],
-    historyY: [0, 0],
-    historyT: [0, 0]
-  };
-  const frictionNumber = computed(() => {
-    let val = Number(props2.friction);
-    return isNaN(val) || val <= 0 ? 2 : val;
-  });
-  const _friction = new Friction$1(1, frictionNumber.value);
-  watch(
-    () => props2.disabled,
-    () => {
-      __handleTouchStart();
-    }
-  );
-  const {
-    // scale
-    _updateOldScale,
-    _endScale,
-    _setScale,
-    scaleValueSync,
-    frame,
-    // layout
-    _updateBoundary,
-    _updateOffset,
-    _updateWH,
-    _scaleOffset,
-    minX,
-    minY,
-    maxX,
-    maxY,
-    // transform
-    FAandSFACancel,
-    _getLimitXY,
-    _setTransform,
-    _revise,
-    dampingNumber,
-    xMove,
-    yMove,
-    xSync,
-    ySync,
-    _STD
-  } = useMovableViewInit(
-    props2,
-    rootRef,
-    trigger,
-    _scale,
-    _oldScale,
-    _isScaling,
-    _translateX,
-    _translateY,
-    _SFA,
-    _FA
-  );
-  const _requestAnimationFrame2 = frame.request;
-  function __handleTouchStart() {
-    if (!_isScaling.value) {
-      if (!props2.disabled) {
-        FAandSFACancel();
-        __touchInfo.historyX = [0, 0];
-        __touchInfo.historyY = [0, 0];
-        __touchInfo.historyT = [0, 0];
-        if (xMove.value) {
-          __baseX = _translateX.value;
-        }
-        if (yMove.value) {
-          __baseY = _translateY.value;
-        }
-        rootRef.value.style.willChange = "transform";
-        _checkCanMove = null;
-        _firstMoveDirection = null;
-        _isTouching = true;
-      }
-    }
-  }
-  function __handleTouchMove(event) {
-    if (!_isScaling.value && !props2.disabled && _isTouching) {
-      let x = _translateX.value;
-      let y = _translateY.value;
-      if (_firstMoveDirection === null) {
-        _firstMoveDirection = Math.abs(event.detail.dx / event.detail.dy) > 1 ? "htouchmove" : "vtouchmove";
-      }
-      if (xMove.value) {
-        x = event.detail.dx + __baseX;
-        __touchInfo.historyX.shift();
-        __touchInfo.historyX.push(x);
-        if (!yMove.value && _checkCanMove === null) {
-          _checkCanMove = Math.abs(event.detail.dx / event.detail.dy) < 1;
-        }
-      }
-      if (yMove.value) {
-        y = event.detail.dy + __baseY;
-        __touchInfo.historyY.shift();
-        __touchInfo.historyY.push(y);
-        if (!xMove.value && _checkCanMove === null) {
-          _checkCanMove = Math.abs(event.detail.dy / event.detail.dx) < 1;
-        }
-      }
-      __touchInfo.historyT.shift();
-      __touchInfo.historyT.push(event.detail.timeStamp);
-      if (!_checkCanMove) {
-        event.preventDefault();
-        let source = "touch";
-        if (x < minX.value) {
-          if (props2.outOfBounds) {
-            source = "touch-out-of-bounds";
-            x = minX.value - _declineX.x(minX.value - x);
-          } else {
-            x = minX.value;
-          }
-        } else if (x > maxX.value) {
-          if (props2.outOfBounds) {
-            source = "touch-out-of-bounds";
-            x = maxX.value + _declineX.x(x - maxX.value);
-          } else {
-            x = maxX.value;
-          }
-        }
-        if (y < minY.value) {
-          if (props2.outOfBounds) {
-            source = "touch-out-of-bounds";
-            y = minY.value - _declineY.x(minY.value - y);
-          } else {
-            y = minY.value;
-          }
-        } else {
-          if (y > maxY.value) {
-            if (props2.outOfBounds) {
-              source = "touch-out-of-bounds";
-              y = maxY.value + _declineY.x(y - maxY.value);
-            } else {
-              y = maxY.value;
-            }
-          }
-        }
-        _requestAnimationFrame2(function() {
-          _setTransform(x, y, _scale.value, source);
-        });
-      }
-    }
-  }
-  function __handleTouchEnd() {
-    frame.flush();
-    if (!_isScaling.value && !props2.disabled && _isTouching) {
-      rootRef.value.style.willChange = "auto";
-      _isTouching = false;
-      if (!_checkCanMove && !_revise("out-of-bounds") && props2.inertia) {
-        const xv = 1e3 * (__touchInfo.historyX[1] - __touchInfo.historyX[0]) / (__touchInfo.historyT[1] - __touchInfo.historyT[0]);
-        const yv = 1e3 * (__touchInfo.historyY[1] - __touchInfo.historyY[0]) / (__touchInfo.historyT[1] - __touchInfo.historyT[0]);
-        const __translateX = _translateX.value;
-        const __translateY = _translateY.value;
-        _friction.setV(xv, yv);
-        _friction.setS(__translateX, __translateY);
-        const x0 = _friction.delta().x;
-        const y0 = _friction.delta().y;
-        let x = x0 + __translateX;
-        let y = y0 + __translateY;
-        if (x < minX.value) {
-          x = minX.value;
-          y = __translateY + (minX.value - __translateX) * y0 / x0;
-        } else {
-          if (x > maxX.value) {
-            x = maxX.value;
-            y = __translateY + (maxX.value - __translateX) * y0 / x0;
-          }
-        }
-        if (y < minY.value) {
-          y = minY.value;
-          x = __translateX + (minY.value - __translateY) * x0 / y0;
-        } else {
-          if (y > maxY.value) {
-            y = maxY.value;
-            x = __translateX + (maxY.value - __translateY) * x0 / y0;
-          }
-        }
-        _friction.setEnd(x, y);
-        _FA = g(
-          _friction,
-          function() {
-            let t8 = _friction.s();
-            let x2 = t8.x;
-            let y2 = t8.y;
-            _setTransform(x2, y2, _scale.value, "friction");
-          },
-          function() {
-            _FA.cancel();
-          }
-        );
-      }
-    }
-    if (!props2.outOfBounds && !props2.inertia) {
-      FAandSFACancel();
-    }
-  }
-  function setParent() {
-    if (!_isMounted.value) {
-      return;
-    }
-    FAandSFACancel();
-    let scale = props2.scale ? scaleValueSync.value : 1;
-    _updateOffset();
-    _updateWH(scale);
-    _updateBoundary();
-    let limitXY = _getLimitXY(
-      xSync.value + _scaleOffset.x,
-      ySync.value + _scaleOffset.y
-    );
-    let x = limitXY.x;
-    let y = limitXY.y;
-    _setTransform(x, y, scale, "", true);
-    _updateOldScale(scale);
-  }
-  onMounted(() => {
-    useTouchtrack(rootRef.value, (event) => {
-      switch (event.detail.state) {
-        case "start":
-          __handleTouchStart();
-          break;
-        case "move":
-          __handleTouchMove(event);
-          break;
-        case "end":
-          __handleTouchEnd();
-      }
-    });
-    setParent();
-    _friction.reconfigure(1, frictionNumber.value);
-    _STD.reconfigure(
-      1,
-      9 * Math.pow(dampingNumber.value, 2) / 40,
-      dampingNumber.value
-    );
-    rootRef.value.style.transformOrigin = "center";
-    const context = {
-      rootRef,
-      setParent,
-      _endScale,
-      _setScale
-    };
-    addMovableViewContext(context);
-    onUnmounted(() => {
-      removeMovableViewContext(context);
-    });
-  });
-  onUnmounted(() => {
-    FAandSFACancel();
-  });
-  return {
-    setParent
-  };
-}
-const _t0$9 = template("<div uni-movable-view uni-view><!> ", 1);
-class UniMovableViewElement extends UniViewElement {
-  static [Symbol.hasInstance](value) {
-    return this === UniMovableViewElement && value instanceof UniViewElement && value.hasAttribute("uni-movable-view") || Function.prototype[Symbol.hasInstance].call(this, value);
-  }
-}
-const uniTagName$6 = { value: "MOVABLE-VIEW" };
-const indexVapor$4 = /* @__PURE__ */ defineBuiltInComponent({
-  name: "MovableView",
-  props: movableViewProps,
-  emits: ["change", "scale"],
-  rootElement: {
-    name: "uni-movable-view",
-    class: UniMovableViewElement
-  },
-  setup(props2, { slots, emit: emit2 }) {
-    const { rootRef, setParent } = useMovableView(props2, emit2);
-    const root = (() => {
-      const _setTemplateRef = createTemplateRefSetter();
-      const _n3 = _t0$9();
-      const _n2 = child(_n3);
-      const _n1 = next(_n2, true);
-      setInsertionState(_n3, _n2);
-      createComponent(ResizeSensor, { onResize: () => setParent });
-      setNodes(_n1, () => slots.default && slots.default());
-      renderEffect(() => _setTemplateRef(_n3, rootRef));
-      return _n3;
     })();
     initUniElement(root, uniTagName$6);
     return root;
@@ -15170,15 +13640,15 @@ function decodeEntities(htmlString) {
 function processClickEvent(node, triggerItemClick) {
   if (node.name && ["a", "img"].includes(node.name) && triggerItemClick) {
     return {
-      onClickCapture: (e2) => {
+      onClickCapture: (e) => {
         if (node.name === "a") {
-          triggerItemClick(e2, { href: (node.attrs || {}).href });
+          triggerItemClick(e, { href: (node.attrs || {}).href });
         } else {
-          triggerItemClick(e2, { src: (node.attrs || {}).src });
+          triggerItemClick(e, { src: (node.attrs || {}).src });
         }
-        e2.stopPropagation();
-        e2.preventDefault();
-        e2.returnValue = false;
+        e.stopPropagation();
+        e.preventDefault();
+        e.returnValue = false;
       }
     };
   }
@@ -15411,8 +13881,8 @@ const indexVapor$3 = /* @__PURE__ */ defineBuiltInComponent({
   setup(props2, { emit: emit2 }) {
     const rootRef = ref(null);
     const trigger = useCustomEvent(rootRef, emit2);
-    function triggerItemClick(e2, detail = {}) {
-      trigger("itemclick", e2, detail);
+    function triggerItemClick(e, detail = {}) {
+      trigger("itemclick", e, detail);
     }
     const result = renderRichText(props2, rootRef, triggerItemClick);
     initUniElement(result, uniTagName$5);
@@ -16068,11 +14538,11 @@ class UniButtonElement extends UniTextElement {
     } };
   }
 }
-const t0$x = template('<div uni-button uni-view style="display: flex;justify-content: center;flex-direction: row;align-items: center" role=button><!><span uni-text>', 1);
+const t0$z = template('<div uni-button uni-view style="display: flex;justify-content: center;flex-direction: row;align-items: center" role=button><!><span uni-text>', 1);
 const t1$i = template("<span uni-button uni-text role=button>", 1);
 const _uniButtonElement = { value: "BUTTON" };
 const DEFAULT_BUTTON_HOVER_CLASS_NAME = "button-hover";
-const _sfc_main$x = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$z = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "button",
     // @ts-ignore
@@ -16260,11 +14730,11 @@ const _sfc_main$x = /* @__PURE__ */ defineVaporComponent({
         return props2.loading && !props2.disabled;
       }
     });
-    const _component_loading = _sfc_main$p;
+    const _component_loading = _sfc_main$r;
     const n0 = createIf(
       () => __props.loading && !__props.disabled,
       () => {
-        const n2 = t0$x();
+        const n2 = t0$z();
         const n6 = child(n2);
         const n5 = next(n6);
         initUniElement(n2, _uniButtonElement);
@@ -16398,12 +14868,12 @@ class UniCheckboxElement extends UniViewElement {
     } };
   }
 }
-const t0$w = template("<span uni-checkbox uni-text role=checkbox> ", 1);
+const t0$y = template("<span uni-checkbox uni-text role=checkbox> ", 1);
 const t1$h = template("<span uni-text>");
 const t2$7 = template("<div uni-checkbox uni-view class=uni-checkbox role=checkbox><span uni-text> </span>", 1);
 const _uniCheckboxElement = { value: "CHECKBOX" };
 const fontUnicode$1 = "";
-const _sfc_main$w = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$y = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "checkbox",
     // @ts-ignore
@@ -16520,12 +14990,12 @@ const _sfc_main$w = /* @__PURE__ */ defineVaporComponent({
     const n0 = createIf(
       () => !hasDefaultSlot,
       () => {
-        const n2 = t0$w();
+        const n2 = t0$y();
         const x2 = txt(n2);
         initUniElement(n2, _uniCheckboxElement);
-        on$1(n2, "keydown", (e2) => unref(handleKeydown)(e2));
-        on$1(n2, "keyup", (e2) => unref(handleKeyup)(e2));
-        on$1(n2, "blur", (e2) => unref(handleBlur)(e2));
+        on$1(n2, "keydown", (e) => unref(handleKeydown)(e));
+        on$1(n2, "keyup", (e) => unref(handleKeyup)(e));
+        on$1(n2, "blur", (e) => unref(handleBlur)(e));
         on$1(n2, "click", withModifiers(handleTap, ["stop"]));
         renderEffect(() => {
           const _isChecked = unref(isChecked);
@@ -16590,9 +15060,9 @@ const _sfc_main$w = /* @__PURE__ */ defineVaporComponent({
           517
           /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_1 */
         );
-        on$1(n4, "keydown", (e2) => unref(handleKeydown)(e2));
-        on$1(n4, "keyup", (e2) => unref(handleKeyup)(e2));
-        on$1(n4, "blur", (e2) => unref(handleBlur)(e2));
+        on$1(n4, "keydown", (e) => unref(handleKeydown)(e));
+        on$1(n4, "keyup", (e) => unref(handleKeyup)(e));
+        on$1(n4, "blur", (e) => unref(handleBlur)(e));
         on$1(n4, "click", withModifiers(handleTap, ["stop"]));
         return n4;
       },
@@ -16607,9 +15077,9 @@ class UniCheckboxGroupElement extends UniViewElement {
     return {};
   }
 }
-const t0$v = template("<div uni-checkbox-group uni-view>", 1);
+const t0$x = template("<div uni-checkbox-group uni-view>", 1);
 const _uniCheckboxGroupElement = { value: "CHECKBOX-GROUP" };
-const _sfc_main$v = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$x = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "checkbox-group",
     // @ts-ignore
@@ -16750,7 +15220,7 @@ const _sfc_main$v = /* @__PURE__ */ defineVaporComponent({
       elementOrderMap.clear();
       elementOrderCounter = 0;
     });
-    const n0 = t0$v();
+    const n0 = t0$x();
     initUniElement(n0, _uniCheckboxGroupElement);
     setInsertionState(n0);
     createSlot();
@@ -16767,9 +15237,9 @@ class UniWaterflowElement extends UniScrollViewElement {
     return {};
   }
 }
-const t0$u = template('<div uni-flow-item uni-view class=uni-flow-item style="position: absolute; top: 0; left: 0; width: 0px">', 1);
+const t0$w = template('<div uni-flow-item uni-view class=uni-flow-item style="position: absolute; top: 0; left: 0; width: 0px">', 1);
 const _uniFlowItemElement = { value: "FLOW-ITEM" };
-const _sfc_main$u = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$w = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "flow-item",
     rootElement: {
@@ -16863,7 +15333,7 @@ const _sfc_main$u = /* @__PURE__ */ defineVaporComponent({
       unregister();
     });
     __expose({ recycleHooks });
-    const n0 = t0$u();
+    const n0 = t0$w();
     initUniElement(n0, _uniFlowItemElement);
     setInsertionState(n0);
     createSlot();
@@ -16876,9 +15346,9 @@ class UniFormElement extends UniViewElement {
     return {};
   }
 }
-const t0$t = template("<div uni-form uni-view class=uni-form>", 1);
+const t0$v = template("<div uni-form uni-view class=uni-form>", 1);
 const _uniFormElement = { value: "FORM" };
-const _sfc_main$t = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$v = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "form",
     // @ts-ignore
@@ -16943,7 +15413,7 @@ const _sfc_main$t = /* @__PURE__ */ defineVaporComponent({
     const ctx = { registerField, unregisterField, submit, reset };
     provide(FORM_KEY, ctx);
     __expose({ submit, reset });
-    const n0 = t0$t();
+    const n0 = t0$v();
     initUniElement(n0, _uniFormElement);
     setInsertionState(n0);
     createSlot();
@@ -16955,9 +15425,9 @@ class UniLabelElement extends UniViewElement {
     return {};
   }
 }
-const t0$s = template("<div uni-label uni-view class=uni-label>", 1);
+const t0$u = template("<div uni-label uni-view class=uni-label>", 1);
 const _uniLabelElement = { value: "LABEL" };
-const _sfc_main$s = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$u = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "label",
     // @ts-ignore
@@ -17061,7 +15531,7 @@ const _sfc_main$s = /* @__PURE__ */ defineVaporComponent({
         return;
       target.activate(event);
     };
-    const n0 = t0$s();
+    const n0 = t0$u();
     initUniElement(n0, _uniLabelElement);
     renderEffect(() => {
       const _disabled = __props.disabled;
@@ -17070,9 +15540,9 @@ const _sfc_main$s = /* @__PURE__ */ defineVaporComponent({
     });
     setInsertionState(n0);
     createSlot();
-    on$1(n0, "keydown", (e2) => unref(handleKeydown)(e2));
-    on$1(n0, "keyup", (e2) => unref(handleKeyup)(e2));
-    on$1(n0, "blur", (e2) => unref(handleBlur)(e2));
+    on$1(n0, "keydown", (e) => unref(handleKeydown)(e));
+    on$1(n0, "keyup", (e) => unref(handleKeyup)(e));
+    on$1(n0, "blur", (e) => unref(handleBlur)(e));
     on$1(n0, "mouseenter", handleMouseenter);
     on$1(n0, "mouseleave", handleMouseleave);
     on$1(n0, "click", handleTap);
@@ -17099,9 +15569,9 @@ class UniListViewElement extends UniScrollViewElement {
     return {};
   }
 }
-const t0$r = template('<div uni-list-item uni-view class=uni-list-item style="position: absolute; top: 0; left: 0; width: 100%">', 1);
+const t0$t = template('<div uni-list-item uni-view class=uni-list-item style="position: absolute; top: 0; left: 0; width: 100%">', 1);
 const _uniListItemElement = { value: "LIST-ITEM" };
-const _sfc_main$r = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$t = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "list-item",
     rootElement: {
@@ -17187,7 +15657,7 @@ const _sfc_main$r = /* @__PURE__ */ defineVaporComponent({
       unregister();
     });
     __expose({ recycleHooks });
-    const n0 = t0$r();
+    const n0 = t0$t();
     initUniElement(n0, _uniListItemElement);
     setInsertionState(n0);
     createSlot();
@@ -17278,11 +15748,11 @@ function getObservedBorderBoxHeight(entry) {
   const style = getComputedStyle(entry.target);
   return height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
 }
-const t0$q = template('<div uni-view style="overflow-anchor: none"></div>');
+const t0$s = template('<div uni-view style="overflow-anchor: none"></div>');
 const t1$g = template('<div uni-view style="position: relative; overflow: visible; overflow-anchor: none"><div uni-view style="width: 1px; flex-shrink: 0;"></div></div>');
 const _uniListViewElement = { value: "LIST-VIEW" };
 const cachedSizeMultiplier = 4;
-const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$s = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "list-view",
     rootElement: {
@@ -17732,7 +16202,7 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
         /* NON_STABLE */
       }),
       "default": () => {
-        const n1 = t0$q();
+        const n1 = t0$s();
         setInsertionState(n1);
         createSlot("header");
         const n4 = t1$g();
@@ -17741,7 +16211,7 @@ const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
         setStaticTemplateRef(n2, placeholderElement, null, "placeholderElement");
         setInsertionState(n4, 1);
         createSlot();
-        const n6 = t0$q();
+        const n6 = t0$s();
         setStaticTemplateRef(n4, bodyElement, null, "bodyElement");
         setInsertionState(n6);
         createSlot("footer");
@@ -17809,9 +16279,9 @@ function useLoadingStyle(targetElement, bold) {
     // borderRadius: loadingBorderRadius,
   };
 }
-const t0$p = template('<div uni-loading uni-view data-v-212d40c7 class="default __uni_loading_container__" style="display: flex;"><div uni-view data-v-212d40c7>', 257);
+const t0$r = template('<div uni-loading uni-view data-v-212d40c7 class="default __uni_loading_container__" style="display: flex;"><div uni-view data-v-212d40c7>', 257);
 const _uniLoadingElement = { value: "LOADING" };
-const _sfc_main$p = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$r = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "loading",
     styleIsolation: "app-and-page",
@@ -17830,7 +16300,7 @@ const _sfc_main$p = /* @__PURE__ */ defineVaporComponent({
     const props2 = __props;
     const LoadingRef = ref(null);
     const loadingStyle = reactive(useLoadingStyle(LoadingRef, computed(() => props2.bold)));
-    const n0 = t0$p();
+    const n0 = t0$r();
     const n1 = child(n0);
     initUniElement(n0, _uniLoadingElement);
     setStaticTemplateRef(n0, LoadingRef, null, "LoadingRef");
@@ -17876,9 +16346,9 @@ const onBackPress = /* @__PURE__ */ createLifeCycleHook(
   2
   /* HookFlags.PAGE */
 );
-const t0$o = template("<div uni-match-media uni-view>", 1);
+const t0$q = template("<div uni-match-media uni-view>", 1);
 const _uniMatchMediaElement = { value: "MATCH-MEDIA" };
-const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
+const _sfc_main$q = /* @__PURE__ */ defineVaporComponent({
   ...{
     name: "match-media",
     // @ts-ignore
@@ -17957,11 +16427,852 @@ const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
         }
       });
     }
-    const n0 = t0$o();
+    const n0 = t0$q();
     initUniElement(n0, _uniMatchMediaElement);
     setInsertionState(n0);
     createSlot();
     applyVShow(n0, () => unref(show));
+    return n0;
+  }
+});
+const MOVABLE_AREA_KEY = "UNI_MOVABLE_AREA";
+class UniMovableAreaElement extends UniViewElement {
+  constructor() {
+    super(...arguments);
+    this.tagName = "MOVABLE-AREA";
+    this.nodeName = "MOVABLE-AREA";
+  }
+  static get __uniElement() {
+    return {};
+  }
+}
+const t0$p = template("<div uni-movable-area uni-view class=uni-movable-area>", 1);
+const _uniMovableAreaElement = { value: "MOVABLE-AREA" };
+const _sfc_main$p = /* @__PURE__ */ defineVaporComponent({
+  ...{
+    name: "movable-area",
+    rootElement: {
+      name: "uni-movable-area-element",
+      class: /* @__PURE__ */ initUniElementType(UniMovableAreaElement, "movable-area")
+    }
+  },
+  __name: "movable-area",
+  props: {
+    scaleArea: { type: Boolean, default: false }
+  },
+  setup(__props) {
+    const props2 = __props;
+    const rootRef = ref(null);
+    const children = [];
+    let width = 0;
+    let height = 0;
+    let pinchDistance = 0;
+    let firstId = -1;
+    let secondId = -1;
+    let scalingChildren = [];
+    let disposed = false;
+    let observer = null;
+    function resize() {
+      const element = rootRef.value;
+      if (element == null || disposed)
+        return;
+      width = element.offsetWidth;
+      height = element.offsetHeight;
+      for (let i = 0; i < children.length; i++)
+        children[i].resize();
+    }
+    function register2(child2) {
+      if (children.indexOf(child2) < 0)
+        children.push(child2);
+      resize();
+    }
+    function unregister(child2) {
+      const index2 = children.indexOf(child2);
+      if (index2 >= 0)
+        children.splice(index2, 1);
+      const scalingIndex = scalingChildren.indexOf(child2);
+      if (scalingIndex >= 0)
+        scalingChildren.splice(scalingIndex, 1);
+    }
+    function findChild(target) {
+      let node = target;
+      while (node != null && node != rootRef.value) {
+        for (let i = 0; i < children.length; i++) {
+          if (children[i].element() == node)
+            return children[i];
+        }
+        node = node.parentElement;
+      }
+      return null;
+    }
+    function endScale() {
+      for (let i = 0; i < scalingChildren.length; i++)
+        scalingChildren[i].endScale();
+      scalingChildren = [];
+      pinchDistance = 0;
+      firstId = -1;
+      secondId = -1;
+    }
+    function onTouchStart(event) {
+      if (event.touches.length != 2 || pinchDistance > 0)
+        return;
+      const first = event.touches[0];
+      const second = event.touches[1];
+      const dx = first.clientX - second.clientX;
+      const dy = first.clientY - second.clientY;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      if (distance <= 0)
+        return;
+      let candidates = [];
+      if (props2.scaleArea) {
+        candidates = children.slice();
+      } else {
+        const child2 = findChild(first.target);
+        if (child2 != null && child2 == findChild(second.target))
+          candidates.push(child2);
+      }
+      for (let i = 0; i < candidates.length; i++) {
+        if (candidates[i].beginScale())
+          scalingChildren.push(candidates[i]);
+      }
+      if (scalingChildren.length == 0)
+        return;
+      firstId = first.identifier;
+      secondId = second.identifier;
+      pinchDistance = distance;
+      event.stopPropagation();
+    }
+    function onTouchMove(event) {
+      if (pinchDistance <= 0)
+        return;
+      let x1 = 0;
+      let y1 = 0;
+      let x2 = 0;
+      let y2 = 0;
+      let found = 0;
+      for (let i = 0; i < event.touches.length; i++) {
+        const touch = event.touches[i];
+        if (touch.identifier == firstId) {
+          x1 = touch.clientX;
+          y1 = touch.clientY;
+          found++;
+        }
+        if (touch.identifier == secondId) {
+          x2 = touch.clientX;
+          y2 = touch.clientY;
+          found++;
+        }
+      }
+      if (found != 2)
+        return;
+      event.stopPropagation();
+      event.preventDefault();
+      const dx = x1 - x2;
+      const dy = y1 - y2;
+      const ratio = Math.sqrt(dx * dx + dy * dy) / pinchDistance;
+      for (let i = 0; i < scalingChildren.length; i++)
+        scalingChildren[i].setScale(ratio);
+    }
+    function onTouchEnd(event) {
+      if (pinchDistance <= 0)
+        return;
+      for (let i = 0; i < event.changedTouches.length; i++) {
+        const id2 = event.changedTouches[i].identifier;
+        if (id2 == firstId || id2 == secondId) {
+          endScale();
+          return;
+        }
+      }
+    }
+    function onTouchCancel() {
+      endScale();
+    }
+    const context = {
+      element: () => rootRef.value,
+      size: () => ({ width, height }),
+      register: register2,
+      unregister
+    };
+    provide(MOVABLE_AREA_KEY, context);
+    watch(() => props2.scaleArea, () => {
+      endScale();
+    });
+    onMounted(() => {
+      resize();
+      observer = new ResizeObserver(() => {
+        resize();
+      });
+      observer.observe(rootRef.value);
+    });
+    onBeforeUnmount(() => {
+      disposed = true;
+      endScale();
+      observer == null ? void 0 : observer.disconnect();
+      observer = null;
+      children.splice(0, children.length);
+    });
+    const n0 = t0$p();
+    initUniElement(n0, _uniMovableAreaElement);
+    renderEffect(() => setStyle(n0, { touchAction: props2.scaleArea ? "none" : "auto" }));
+    setInsertionState(n0);
+    createSlot();
+    on$1(n0, "touchstart", onTouchStart);
+    on$1(n0, "touchmove", onTouchMove);
+    on$1(n0, "touchend", onTouchEnd);
+    on$1(n0, "touchcancel", onTouchCancel);
+    setStaticTemplateRef(n0, rootRef, null, "rootRef");
+    return n0;
+  }
+});
+class Spring {
+  constructor() {
+    this.start = 0;
+    this.end = 0;
+    this.damping = 20;
+    this.r1 = 0;
+    this.r2 = 0;
+    this.a = 0;
+    this.b = 0;
+  }
+  reset(start, end, damping) {
+    this.start = start;
+    this.end = end;
+    this.damping = damping;
+    const root = Math.sqrt(damping * damping - 4 * 9 * damping * damping / 40);
+    this.r1 = (-damping - root) / 2;
+    this.r2 = (-damping + root) / 2;
+    const offset = start - end;
+    this.b = -this.r1 * offset / (this.r2 - this.r1);
+    this.a = offset - this.b;
+  }
+  value(seconds) {
+    return this.end + this.a * Math.exp(this.r1 * seconds) + this.b * Math.exp(this.r2 * seconds);
+  }
+}
+let Friction$1 = class Friction {
+  constructor() {
+    this.vx = 0;
+    this.vy = 0;
+    this.duration = 0;
+  }
+  reset(vx, vy, friction) {
+    this.vx = Number.isFinite(vx) ? vx : 0;
+    this.vy = Number.isFinite(vy) ? vy : 0;
+    this.duration = Math.sqrt(this.vx * this.vx + this.vy * this.vy) / (1e3 * friction);
+  }
+  distance(seconds) {
+    if (this.duration <= 0)
+      return 0;
+    const time = Math.min(seconds, this.duration);
+    return time - time * time / (2 * this.duration);
+  }
+};
+function finite(value, fallback) {
+  return Number.isFinite(value) ? value : fallback;
+}
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+function toPixels(value, rpxRatio) {
+  if (typeof value == "number")
+    return finite(value, 0);
+  const text2 = value.trim().toLowerCase();
+  if (text2.endsWith("rpx") || text2.endsWith("upx"))
+    return finite(parseFloat(text2), 0) * rpxRatio;
+  if (text2.endsWith("px"))
+    return finite(parseFloat(text2), 0);
+  return finite(Number(text2), 0);
+}
+class MovableController {
+  constructor(options, update) {
+    this.x = 0;
+    this.y = 0;
+    this.scale = 1;
+    this.width = 0;
+    this.height = 0;
+    this.areaWidth = 0;
+    this.areaHeight = 0;
+    this.ready = false;
+    this.dragging = false;
+    this.scaling = false;
+    this.frame = 0;
+    this.destroyed = false;
+    this.targetX = 0;
+    this.targetY = 0;
+    this.targetScale = 1;
+    this.revision = 0;
+    this.originX = 0;
+    this.originY = 0;
+    this.startX = 0;
+    this.startY = 0;
+    this.lastX = 0;
+    this.lastY = 0;
+    this.lastTime = 0;
+    this.vx = 0;
+    this.vy = 0;
+    this.axis = "";
+    this.pinchScale = 1;
+    this.animationTime = 0;
+    this.mode = "";
+    this.source = "";
+    this.pending = false;
+    this.pendingX = 0;
+    this.pendingY = 0;
+    this.springX = new Spring();
+    this.springY = new Spring();
+    this.springScale = new Spring();
+    this.friction = new Friction$1();
+    this.options = options;
+    this.update = update;
+  }
+  canX() {
+    return this.options.direction == "all" || this.options.direction == "horizontal";
+  }
+  canY() {
+    return this.options.direction == "all" || this.options.direction == "vertical";
+  }
+  adjustScale(value) {
+    if (!this.options.scale)
+      return this.scale;
+    const min = clamp(finite(this.options.scaleMin, 0.1), 0.1, 10);
+    const max = clamp(finite(this.options.scaleMax, 10), min, 10);
+    return clamp(finite(value, 1), min, max);
+  }
+  limitX(value, scale) {
+    const bound = this.areaWidth - this.width * scale;
+    return clamp(value, Math.min(0, bound), Math.max(0, bound));
+  }
+  limitY(value, scale) {
+    const bound = this.areaHeight - this.height * scale;
+    return clamp(value, Math.min(0, bound), Math.max(0, bound));
+  }
+  apply(x, y, scale, source, notify = true) {
+    if (this.destroyed)
+      return;
+    x = finite(x, this.x);
+    y = finite(y, this.y);
+    scale = this.adjustScale(scale);
+    const moved = Math.abs(x - this.x) > 1e-3 || Math.abs(y - this.y) > 1e-3;
+    const scaled = Math.abs(scale - this.scale) > 1e-5;
+    this.x = x;
+    this.y = y;
+    this.scale = scale;
+    this.targetX = x;
+    this.targetY = y;
+    this.targetScale = scale;
+    this.update(x, y, scale, source, notify && moved, notify && scaled);
+  }
+  cancel() {
+    this.revision++;
+    if (this.frame != 0)
+      cancelAnimationFrame(this.frame);
+    this.frame = 0;
+    this.mode = "";
+    this.pending = false;
+  }
+  resize(areaWidth, areaHeight, width, height) {
+    if (this.ready && this.areaWidth == areaWidth && this.areaHeight == areaHeight && this.width == width && this.height == height)
+      return;
+    this.cancel();
+    this.dragging = false;
+    this.scaling = false;
+    this.areaWidth = Math.max(0, finite(areaWidth, 0));
+    this.areaHeight = Math.max(0, finite(areaHeight, 0));
+    this.width = Math.max(0, finite(width, 0));
+    this.height = Math.max(0, finite(height, 0));
+    this.apply(this.limitX(this.x, this.scale), this.limitY(this.y, this.scale), this.scale, "", this.ready);
+    this.ready = true;
+  }
+  schedule() {
+    if (!this.destroyed && this.frame == 0)
+      this.frame = requestAnimationFrame(() => {
+        this.tick();
+      });
+  }
+  flush() {
+    if (!this.pending)
+      return;
+    const x = this.pendingX;
+    const y = this.pendingY;
+    this.pending = false;
+    this.apply(x, y, this.scale, this.source);
+  }
+  tick() {
+    this.frame = 0;
+    if (this.destroyed)
+      return;
+    if (this.mode == "drag") {
+      this.flush();
+      return;
+    }
+    const seconds = Math.max(0, Date.now() - this.animationTime) / 1e3;
+    if (this.mode == "spring") {
+      const x = this.springX.value(seconds);
+      const y = this.springY.value(seconds);
+      const scale = this.springScale.value(seconds);
+      const done = Math.abs(x - this.springX.end) < 0.05 && Math.abs(y - this.springY.end) < 0.05 && Math.abs(scale - this.springScale.end) < 1e-4 || seconds > 5;
+      if (done) {
+        this.mode = "";
+        this.apply(this.springX.end, this.springY.end, this.springScale.end, this.source);
+        return;
+      }
+      const targetX = this.springX.end;
+      const targetY = this.springY.end;
+      const targetScale = this.springScale.end;
+      const revision = this.revision;
+      this.apply(x, y, scale, this.source);
+      if (revision == this.revision) {
+        this.targetX = targetX;
+        this.targetY = targetY;
+        this.targetScale = targetScale;
+      }
+    } else if (this.mode == "friction") {
+      if (!this.options.inertia || this.options.disabled) {
+        this.cancel();
+        return;
+      }
+      const distance = this.friction.distance(seconds);
+      const x = this.limitX(this.startX + this.friction.vx * distance, this.scale);
+      const y = this.limitY(this.startY + this.friction.vy * distance, this.scale);
+      const done = seconds >= this.friction.duration || x == this.x && y == this.y;
+      if (done)
+        this.mode = "";
+      this.apply(x, y, this.scale, "friction");
+      if (done)
+        return;
+    } else {
+      return;
+    }
+    if (this.mode == "spring" || this.mode == "friction")
+      this.schedule();
+  }
+  moveTo(x, y, scale, source = "", animate = true) {
+    this.cancel();
+    this.dragging = false;
+    this.scaling = false;
+    scale = this.adjustScale(scale);
+    x = this.limitX(finite(x, this.x), scale);
+    y = this.limitY(finite(y, this.y), scale);
+    if (!animate || !this.options.animation || !this.ready) {
+      this.apply(x, y, scale, source);
+      return;
+    }
+    const damping = clamp(finite(this.options.damping, 20), 1, 1e3);
+    this.springX.reset(this.x, x, damping);
+    this.springY.reset(this.y, y, damping);
+    this.springScale.reset(this.scale, scale, damping);
+    this.source = source;
+    this.animationTime = Date.now();
+    this.mode = "spring";
+    this.targetX = x;
+    this.targetY = y;
+    this.targetScale = scale;
+    this.schedule();
+  }
+  begin(x, y, time) {
+    if (!this.ready || this.destroyed || this.options.disabled || this.scaling || !this.canX() && !this.canY())
+      return false;
+    this.cancel();
+    this.targetX = this.x;
+    this.targetY = this.y;
+    this.targetScale = this.scale;
+    this.dragging = true;
+    this.originX = x;
+    this.originY = y;
+    this.startX = this.x;
+    this.startY = this.y;
+    this.lastX = this.x;
+    this.lastY = this.y;
+    this.lastTime = time;
+    this.vx = 0;
+    this.vy = 0;
+    this.axis = "";
+    return true;
+  }
+  drag(x, y, time) {
+    if (!this.dragging || this.options.disabled || this.scaling)
+      return false;
+    const dx = x - this.originX;
+    const dy = y - this.originY;
+    if (this.axis == "" && Math.max(Math.abs(dx), Math.abs(dy)) >= 3)
+      this.axis = Math.abs(dx) >= Math.abs(dy) ? "horizontal" : "vertical";
+    if (this.axis == "" || this.options.direction != "all" && this.options.direction != this.axis)
+      return false;
+    let nextX = this.canX() ? this.startX + dx : this.x;
+    let nextY = this.canY() ? this.startY + dy : this.y;
+    const boundX = this.limitX(nextX, this.scale);
+    const boundY = this.limitY(nextY, this.scale);
+    this.source = "touch";
+    if (nextX != boundX || nextY != boundY) {
+      if (this.options.outOfBounds) {
+        this.source = "touch-out-of-bounds";
+        nextX = boundX + Math.sign(nextX - boundX) * Math.sqrt(Math.abs(nextX - boundX));
+        nextY = boundY + Math.sign(nextY - boundY) * Math.sqrt(Math.abs(nextY - boundY));
+      } else {
+        nextX = boundX;
+        nextY = boundY;
+      }
+    }
+    const dt = time - this.lastTime;
+    if (dt > 0 && (nextX != this.lastX || nextY != this.lastY)) {
+      this.vx = (nextX - this.lastX) * 1e3 / dt;
+      this.vy = (nextY - this.lastY) * 1e3 / dt;
+      this.lastTime = time;
+      this.lastX = nextX;
+      this.lastY = nextY;
+    }
+    this.pendingX = nextX;
+    this.pendingY = nextY;
+    this.pending = true;
+    this.mode = "drag";
+    this.schedule();
+    return true;
+  }
+  end(time, cancelled = false) {
+    if (!this.dragging)
+      return;
+    const revision = this.revision;
+    this.flush();
+    if (this.destroyed || revision != this.revision)
+      return;
+    this.cancel();
+    this.dragging = false;
+    const x = this.limitX(this.x, this.scale);
+    const y = this.limitY(this.y, this.scale);
+    if (x != this.x || y != this.y) {
+      this.moveTo(x, y, this.scale, "out-of-bounds");
+    } else if (!cancelled && this.options.inertia && time - this.lastTime < 100 && (this.vx != 0 || this.vy != 0)) {
+      const friction = finite(this.options.friction, 2);
+      this.friction.reset(this.vx, this.vy, friction > 0 ? friction : 2);
+      this.startX = this.x;
+      this.startY = this.y;
+      this.animationTime = Date.now();
+      this.mode = "friction";
+      this.schedule();
+    }
+  }
+  beginScale() {
+    if (!this.ready || this.options.disabled || !this.options.scale || this.destroyed)
+      return false;
+    const revision = this.revision;
+    this.flush();
+    if (this.destroyed || revision != this.revision)
+      return false;
+    this.cancel();
+    this.dragging = false;
+    this.scaling = true;
+    this.pinchScale = this.scale;
+    return true;
+  }
+  setScale(ratio) {
+    if (!this.scaling || this.options.disabled || !this.options.scale)
+      return;
+    const scale = this.adjustScale(this.pinchScale * ratio);
+    const x = this.x + this.width * (this.scale - scale) / 2;
+    const y = this.y + this.height * (this.scale - scale) / 2;
+    this.apply(this.limitX(x, scale), this.limitY(y, scale), scale, "");
+  }
+  endScale() {
+    this.scaling = false;
+  }
+  destroy() {
+    this.cancel();
+    this.dragging = false;
+    this.scaling = false;
+    this.destroyed = true;
+  }
+}
+class MovableEvent extends UniCustomEvent$1 {
+  constructor(type, detail) {
+    super(type, { detail });
+  }
+}
+class UniMovableChangeEvent extends MovableEvent {
+  constructor(x, y, source) {
+    super("change", { x, y, source });
+  }
+}
+class UniMovableScaleEvent extends MovableEvent {
+  constructor(x, y, scale) {
+    super("scale", { x, y, scale });
+  }
+}
+class UniMovableViewElement extends UniViewElement {
+  constructor() {
+    super(...arguments);
+    this.tagName = "MOVABLE-VIEW";
+    this.nodeName = "MOVABLE-VIEW";
+  }
+  static get __uniElement() {
+    return {};
+  }
+}
+const t0$o = template("<div uni-movable-view uni-view class=uni-movable-view>", 1);
+const _uniMovableViewElement = { value: "MOVABLE-VIEW" };
+const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
+  ...{
+    name: "movable-view",
+    rootElement: {
+      name: "uni-movable-view-element",
+      class: /* @__PURE__ */ initUniElementType(UniMovableViewElement, "movable-view")
+    }
+  },
+  __name: "movable-view",
+  props: {
+    direction: { default: "none", type: String },
+    inertia: { type: Boolean, default: false },
+    outOfBounds: { type: Boolean, default: false },
+    x: { default: 0, type: [Number, String] },
+    y: { default: 0, type: [Number, String] },
+    damping: { default: 20, type: Number },
+    friction: { default: 2, type: Number },
+    disabled: { type: Boolean, default: false },
+    scale: { type: Boolean, default: false },
+    scaleMin: { default: 0.1, type: Number },
+    scaleMax: { default: 10, type: Number },
+    scaleValue: { default: 1, type: Number },
+    animation: { type: Boolean, default: true }
+  },
+  emits: ["change", "scale"],
+  setup(__props, { emit: __emit }) {
+    const props2 = __props;
+    const emit2 = __emit;
+    const rootRef = ref(null);
+    const area = inject(MOVABLE_AREA_KEY, null);
+    let touchId = -1;
+    let initialised = false;
+    let observer = null;
+    let pointerId = -1;
+    const touchAction = computed(() => {
+      if (props2.disabled)
+        return "auto";
+      if (props2.scale || props2.direction == "all")
+        return "none";
+      if (props2.direction == "horizontal")
+        return "pan-y";
+      if (props2.direction == "vertical")
+        return "pan-x";
+      return "auto";
+    });
+    function getOptions() {
+      return {
+        direction: props2.direction,
+        inertia: props2.inertia,
+        outOfBounds: props2.outOfBounds,
+        damping: props2.damping,
+        friction: props2.friction,
+        disabled: props2.disabled,
+        scale: props2.scale,
+        scaleMin: props2.scaleMin,
+        scaleMax: props2.scaleMax,
+        animation: props2.animation
+      };
+    }
+    function render(x, y, scale, source, moved, scaled) {
+      const element = rootRef.value;
+      if (element == null)
+        return;
+      const translateX = x + controller.width * (scale - 1) / 2;
+      const translateY = y + controller.height * (scale - 1) / 2;
+      element.style.setProperty("transform", `translateX(${translateX}px) translateY(${translateY}px) scale(${scale})`);
+      if (moved)
+        emit2("change", new UniMovableChangeEvent(x, y, source));
+      if (scaled)
+        emit2("scale", new UniMovableScaleEvent(x, y, scale));
+    }
+    const controller = new MovableController(getOptions(), render);
+    function resize() {
+      const element = rootRef.value;
+      if (element == null || area == null || controller.destroyed)
+        return;
+      const size = area.size();
+      if (size.width <= 0 || size.height <= 0 || element.offsetWidth <= 0 || element.offsetHeight <= 0)
+        return;
+      controller.resize(size.width, size.height, element.offsetWidth, element.offsetHeight);
+      if (!initialised) {
+        initialised = true;
+        const ratio = uni.rpx2px(100) / 100;
+        const scale = controller.adjustScale(props2.scaleValue);
+        controller.apply(controller.limitX(toPixels(props2.x, ratio), scale), controller.limitY(toPixels(props2.y, ratio), scale), scale, "", false);
+      }
+    }
+    function beginScale() {
+      touchId = -1;
+      return controller.beginScale();
+    }
+    const child2 = {
+      element: () => rootRef.value,
+      resize,
+      beginScale,
+      setScale: (ratio) => {
+        controller.setScale(ratio);
+      },
+      endScale: () => {
+        controller.endScale();
+      }
+    };
+    function onTouchStart(event) {
+      if (event.touches.length != 1) {
+        controller.end(Date.now(), true);
+        touchId = -1;
+        return;
+      }
+      const touch = event.touches[0];
+      if (controller.begin(touch.clientX, touch.clientY, Date.now()))
+        touchId = touch.identifier;
+    }
+    function onTouchMove(event) {
+      if (controller.scaling || event.touches.length != 1)
+        return;
+      for (let i = 0; i < event.touches.length; i++) {
+        const touch = event.touches[i];
+        if (touch.identifier == touchId && controller.drag(touch.clientX, touch.clientY, Date.now())) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      }
+    }
+    function onTouchEnd(event) {
+      for (let i = 0; i < event.changedTouches.length; i++) {
+        const touch = event.changedTouches[i];
+        if (touch.identifier == touchId) {
+          controller.drag(touch.clientX, touch.clientY, Date.now());
+          controller.end(Date.now());
+          touchId = -1;
+          return;
+        }
+      }
+    }
+    function onTouchCancel() {
+      controller.end(Date.now(), true);
+      touchId = -1;
+    }
+    function releasePointer() {
+      const id2 = pointerId;
+      pointerId = -1;
+      window.removeEventListener("blur", onPointerCancel);
+      const element = rootRef.value;
+      if (id2 >= 0 && (element == null ? void 0 : element.hasPointerCapture(id2)))
+        element.releasePointerCapture(id2);
+    }
+    function onPointerDown(event) {
+      if (event.pointerType != "mouse" || event.button != 0 || pointerId >= 0)
+        return;
+      if (!controller.begin(event.clientX, event.clientY, Date.now()))
+        return;
+      pointerId = event.pointerId;
+      rootRef.value.setPointerCapture(pointerId);
+      window.addEventListener("blur", onPointerCancel);
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    function onPointerMove(event) {
+      if (event.pointerId != pointerId)
+        return;
+      if (controller.drag(event.clientX, event.clientY, Date.now())) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }
+    function onPointerUp(event) {
+      if (event.pointerId != pointerId)
+        return;
+      controller.drag(event.clientX, event.clientY, Date.now());
+      releasePointer();
+      controller.end(Date.now());
+      event.stopPropagation();
+    }
+    function onPointerCancel() {
+      if (pointerId < 0)
+        return;
+      releasePointer();
+      controller.end(Date.now(), true);
+    }
+    function updateOptions() {
+      controller.options = getOptions();
+      onTouchCancel();
+      onPointerCancel();
+      controller.endScale();
+      controller.moveTo(controller.targetX, controller.targetY, controller.adjustScale(controller.targetScale), "", false);
+    }
+    watch(() => props2.direction, () => {
+      updateOptions();
+    });
+    watch(() => props2.disabled, () => {
+      updateOptions();
+    });
+    watch(() => props2.inertia, () => {
+      controller.options = getOptions();
+    });
+    watch(() => props2.outOfBounds, () => {
+      updateOptions();
+    });
+    watch(() => props2.animation, () => {
+      updateOptions();
+    });
+    watch(() => props2.damping, () => {
+      controller.options = getOptions();
+    });
+    watch(() => props2.friction, () => {
+      controller.options = getOptions();
+    });
+    watch(() => props2.scale, () => {
+      updateOptions();
+    });
+    watch(() => props2.scaleMin, () => {
+      updateOptions();
+    });
+    watch(() => props2.scaleMax, () => {
+      updateOptions();
+    });
+    watch(() => [props2.x, props2.y, props2.scaleValue], (values, previous) => {
+      if (!initialised)
+        return;
+      controller.options = getOptions();
+      const ratio = uni.rpx2px(100) / 100;
+      const x = controller.canX() && values[0] != previous[0] ? toPixels(props2.x, ratio) : controller.targetX;
+      const y = controller.canY() && values[1] != previous[1] ? toPixels(props2.y, ratio) : controller.targetY;
+      const scale = props2.scale && values[2] != previous[2] ? props2.scaleValue : controller.targetScale;
+      controller.moveTo(x, y, scale);
+    });
+    onMounted(() => {
+      if (area == null) {
+        console.warn("movable-view 必须在 movable-area 中使用");
+        return;
+      }
+      nextTick(() => {
+        if (!controller.destroyed)
+          area.register(child2);
+      });
+      observer = new ResizeObserver(() => {
+        resize();
+      });
+      observer.observe(rootRef.value);
+    });
+    onBeforeUnmount(() => {
+      releasePointer();
+      observer == null ? void 0 : observer.disconnect();
+      observer = null;
+      controller.destroy();
+      area == null ? void 0 : area.unregister(child2);
+    });
+    const n0 = t0$o();
+    initUniElement(n0, _uniMovableViewElement);
+    renderEffect(() => setStyle(n0, { touchAction: unref(touchAction) }));
+    setInsertionState(n0);
+    createSlot();
+    on$1(n0, "touchstart", onTouchStart);
+    on$1(n0, "touchmove", onTouchMove);
+    on$1(n0, "touchend", onTouchEnd);
+    on$1(n0, "touchcancel", onTouchCancel);
+    on$1(n0, "pointerdown", onPointerDown);
+    on$1(n0, "pointermove", onPointerMove);
+    on$1(n0, "pointerup", onPointerUp);
+    on$1(n0, "pointercancel", onPointerCancel);
+    on$1(n0, "lostpointercapture", onPointerCancel);
+    on$1(n0, "dragstart", withModifiers(() => {
+    }, ["prevent"]));
+    setStaticTemplateRef(n0, rootRef, null, "rootRef");
     return n0;
   }
 });
@@ -18326,26 +17637,26 @@ const _sfc_main$m = /* @__PURE__ */ defineVaporComponent({
         closeContainer();
       });
     }
-    function onTouchStart(e2) {
+    function onTouchStart(e) {
       if (!props2.closeOnSlideDown) {
         return;
       }
-      if (e2.touches.length > 0) {
-        const { clientX, clientY } = e2.touches[0];
+      if (e.touches.length > 0) {
+        const { clientX, clientY } = e.touches[0];
         touchStartX = clientX;
         touchStartY = clientY;
         touchStartTime = Date.now();
         isDragging = false;
       }
     }
-    function onTouchMove(e2) {
+    function onTouchMove(e) {
       if (!props2.closeOnSlideDown) {
-        e2.preventDefault();
-        e2.stopPropagation();
+        e.preventDefault();
+        e.stopPropagation();
         return;
       }
-      if (e2.touches.length > 0) {
-        const { clientX, clientY } = e2.touches[0];
+      if (e.touches.length > 0) {
+        const { clientX, clientY } = e.touches[0];
         const deltaX = clientX - touchStartX;
         const deltaY = clientY - touchStartY;
         let shouldDrag = false;
@@ -18379,8 +17690,8 @@ const _sfc_main$m = /* @__PURE__ */ defineVaporComponent({
         if (shouldDrag) {
           isDragging = true;
           translateValue.value = dragValue;
-          e2.preventDefault();
-          e2.stopPropagation();
+          e.preventDefault();
+          e.stopPropagation();
         }
       }
     }
@@ -19005,8 +18316,8 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
       let monthsList = months.value;
       let i18months = i18nHandle("months", i18nText["zh-Hans"]["months"]);
       let arr = [];
-      monthsList.forEach((v2) => {
-        let index2 = v2 - 1;
+      monthsList.forEach((v) => {
+        let index2 = v - 1;
         arr.push(i18months[index2].toString().padStart(2, "0"));
       });
       return arr;
@@ -19061,8 +18372,8 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
         });
       }, 250);
     };
-    const handleChange = (e2) => {
-      const val = e2.detail.value;
+    const handleChange = (e) => {
+      const val = e.detail.value;
       if (mode.value == "date") {
         let yIdx = val[0];
         let mIdx = val[1] ?? 0;
@@ -19133,8 +18444,8 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
         m = adjusted.m;
         const hStr = h.toString().padStart(2, "0");
         const mStr = m.toString().padStart(2, "0");
-        const newHIdx = hours.value.findIndex((e22) => e22 == hStr);
-        let newMIdx = minutes.value.findIndex((e22) => e22 == mStr);
+        const newHIdx = hours.value.findIndex((e2) => e2 == hStr);
+        let newMIdx = minutes.value.findIndex((e2) => e2 == mStr);
         if (h == sh || h == eh) {
           const newMinutes = getMinutes(h);
           if (minutes.value.length !== newMinutes.length) {
@@ -19156,9 +18467,9 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
       } else if (mode.value == "multiSelector") {
         const newValue = val;
         const oldValue = prevMultiValue.value;
-        newValue.forEach((v2, column) => {
-          if (oldValue[column] !== v2) {
-            uni.$emit(columnChangeEventName.value, column, v2);
+        newValue.forEach((v, column) => {
+          if (oldValue[column] !== v) {
+            uni.$emit(columnChangeEventName.value, column, v);
           }
         });
         prevMultiValue.value = [...newValue];
@@ -19267,8 +18578,8 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
       const hStr = adjusted.h.toString().padStart(2, "0");
       const mStr = adjusted.m.toString().padStart(2, "0");
       return [
-        hours.value.findIndex((e2) => e2 == hStr),
-        minutes.value.findIndex((e2) => e2 == mStr)
+        hours.value.findIndex((e) => e == hStr),
+        minutes.value.findIndex((e) => e == mStr)
       ];
     };
     const formatSingle = (num) => {
@@ -19981,13 +19292,13 @@ const _sfc_main$i = /* @__PURE__ */ defineVaporComponent({
         isScrolling.value = true;
       }
     }
-    function onScrollEnd(e2) {
+    function onScrollEnd(e) {
       var _a;
       isScrolling.value = false;
       if (isAdjusting) {
         return;
       }
-      const top = Math.max(e2.detail.scrollTop, 0);
+      const top = Math.max(e.detail.scrollTop, 0);
       if (keyboardTargetIndex != null) {
         const itemCount = ((_a = contentRef.value) == null ? void 0 : _a.children.length) ?? 0;
         if (keyboardTargetIndex < itemCount) {
@@ -20015,13 +19326,13 @@ const _sfc_main$i = /* @__PURE__ */ defineVaporComponent({
         ctx == null ? void 0 : ctx.onColumnIndexChange(columnIndex, idx);
       }
     }
-    function handleClick(e2) {
+    function handleClick(e) {
       var _a, _b;
       if (!rootRef.value || !scrollViewRef.value || isScrolling.value) {
         return;
       }
       const { top, height } = rootRef.value.getBoundingClientRect();
-      const y = e2.clientY - top;
+      const y = e.clientY - top;
       let containerPadding = 0;
       const paddingStr = containerPaddingPx.value;
       if (paddingStr.includes("%")) {
@@ -20380,9 +19691,9 @@ const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
         const n2 = t0$g();
         const x2 = txt(n2);
         initUniElement(n2, _uniRadioElement);
-        on$1(n2, "keydown", (e2) => unref(handleKeydown)(e2));
-        on$1(n2, "keyup", (e2) => unref(handleKeyup)(e2));
-        on$1(n2, "blur", (e2) => unref(handleBlur)(e2));
+        on$1(n2, "keydown", (e) => unref(handleKeydown)(e));
+        on$1(n2, "keyup", (e) => unref(handleKeyup)(e));
+        on$1(n2, "blur", (e) => unref(handleBlur)(e));
         on$1(n2, "click", withModifiers(handleTap, ["stop"]));
         renderEffect(() => {
           const _disabled = __props.disabled;
@@ -20447,9 +19758,9 @@ const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
           517
           /* TRUE_SINGLE_ROOT, FALSE_SINGLE_ROOT, KEYED_INDEX_1 */
         );
-        on$1(n4, "keydown", (e2) => unref(handleKeydown)(e2));
-        on$1(n4, "keyup", (e2) => unref(handleKeyup)(e2));
-        on$1(n4, "blur", (e2) => unref(handleBlur)(e2));
+        on$1(n4, "keydown", (e) => unref(handleKeydown)(e));
+        on$1(n4, "keyup", (e) => unref(handleKeyup)(e));
+        on$1(n4, "blur", (e) => unref(handleBlur)(e));
         on$1(n4, "click", withModifiers(handleTap, ["stop"]));
         return n4;
       },
@@ -20761,8 +20072,8 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
       lastValue = currentValue.value;
       releasePointerCapture();
     }
-    function lerp(start, end, t8) {
-      const clampedT = Math.max(0, Math.min(1, t8));
+    function lerp(start, end, t) {
+      const clampedT = Math.max(0, Math.min(1, t));
       return start * (1 - clampedT) + end * clampedT;
     }
     function getDecimalPlaces(num) {
@@ -20863,8 +20174,8 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
       if (element != null && element.ownerDocument.activeElement !== element)
         element.focus({ preventScroll: true });
     }
-    function handleThumbClick(e2) {
-      if (e2.detail == 0)
+    function handleThumbClick(e) {
+      if (e.detail == 0)
         focusThumb();
     }
     function finishPointerInteraction(clientX) {
@@ -20889,28 +20200,28 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
       if (changed)
         emit2("change", new UniSliderChangeEvent(value));
     }
-    function handlePointerMove(e2) {
-      if (e2.pointerId != activePointerId || props2.disabled == true) {
+    function handlePointerMove(e) {
+      if (e.pointerId != activePointerId || props2.disabled == true) {
         return;
       }
-      if (e2.pointerType == "mouse" && (e2.buttons & 1) == 0) {
-        finishPointerInteraction(e2.clientX);
+      if (e.pointerType == "mouse" && (e.buttons & 1) == 0) {
+        finishPointerInteraction(e.clientX);
         return;
       }
       if (_activeStatus == 0) {
-        const deltaX = Math.abs(e2.clientX - touchStartX);
-        const deltaY = Math.abs(e2.clientY - touchStartY);
+        const deltaX = Math.abs(e.clientX - touchStartX);
+        const deltaY = Math.abs(e.clientY - touchStartY);
         if (deltaX <= TOUCH_THRESHOLD && deltaY <= TOUCH_THRESHOLD)
           return;
         _activeStatus = deltaX > deltaY ? 1 : -1;
       }
       if (_activeStatus != 1)
         return;
-      if (e2.cancelable) {
-        e2.preventDefault();
+      if (e.cancelable) {
+        e.preventDefault();
       }
-      e2.stopPropagation();
-      pointerClientX = e2.clientX;
+      e.stopPropagation();
+      pointerClientX = e.clientX;
       if (ticking == false) {
         ticking = true;
         const pointerId = activePointerId;
@@ -20930,61 +20241,61 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
         rafId = frameId;
       }
     }
-    function handlePointerDown(e2) {
-      if (props2.disabled == true || activePointerId != -1 || !e2.isPrimary || e2.button != 0) {
+    function handlePointerDown(e) {
+      if (props2.disabled == true || activePointerId != -1 || !e.isPrimary || e.button != 0) {
         return;
       }
-      e2.stopPropagation();
+      e.stopPropagation();
       lastValue = currentValue.value;
       isDragging.value = true;
-      touchStartX = e2.clientX;
-      touchStartY = e2.clientY;
-      pointerClientX = e2.clientX;
-      _activeStatus = e2.pointerType == "mouse" ? 1 : 0;
-      activePointerId = e2.pointerId;
+      touchStartX = e.clientX;
+      touchStartY = e.clientY;
+      pointerClientX = e.clientX;
+      _activeStatus = e.pointerType == "mouse" ? 1 : 0;
+      activePointerId = e.pointerId;
       const thumbEl = thumbRef.value;
       pointerStartFocus = (thumbEl == null ? void 0 : thumbEl.ownerDocument.activeElement) ?? null;
-      pointerTarget = e2.currentTarget;
-      pointerTarget.setPointerCapture(e2.pointerId);
+      pointerTarget = e.currentTarget;
+      pointerTarget.setPointerCapture(e.pointerId);
       window.addEventListener("blur", handleWindowBlur);
-      cacheTrackGeometry(e2.clientX, e2.clientY);
-      if (e2.pointerType == "mouse") {
-        e2.preventDefault();
+      cacheTrackGeometry(e.clientX, e.clientY);
+      if (e.pointerType == "mouse") {
+        e.preventDefault();
         focusThumb();
       }
     }
-    function handlePointerUp(e2) {
-      if (e2.pointerId != activePointerId || e2.button != 0) {
+    function handlePointerUp(e) {
+      if (e.pointerId != activePointerId || e.button != 0) {
         return;
       }
-      e2.stopPropagation();
-      finishPointerInteraction(e2.clientX);
+      e.stopPropagation();
+      finishPointerInteraction(e.clientX);
     }
-    function handlePointerCancel(e2) {
-      if (e2.pointerId == activePointerId) {
-        e2.stopPropagation();
+    function handlePointerCancel(e) {
+      if (e.pointerId == activePointerId) {
+        e.stopPropagation();
         resetInteractionState();
       }
     }
-    function handleLostPointerCapture(e2) {
-      if (e2.pointerId == activePointerId) {
-        e2.stopPropagation();
+    function handleLostPointerCapture(e) {
+      if (e.pointerId == activePointerId) {
+        e.stopPropagation();
         window.addEventListener("pointermove", handlePointerMove, true);
         window.addEventListener("pointerup", handlePointerUp, true);
         window.addEventListener("pointercancel", handlePointerCancel, true);
       }
     }
-    function handleWebTouchStart(e2) {
-      e2.stopPropagation();
+    function handleWebTouchStart(e) {
+      e.stopPropagation();
     }
-    function handleWebTouchMove(e2) {
-      e2.stopPropagation();
+    function handleWebTouchMove(e) {
+      e.stopPropagation();
     }
-    function handleWebTouchEnd(e2) {
-      e2.stopPropagation();
+    function handleWebTouchEnd(e) {
+      e.stopPropagation();
     }
-    function handleWebTouchCancel(e2) {
-      e2.stopPropagation();
+    function handleWebTouchCancel(e) {
+      e.stopPropagation();
     }
     const sliderKeys = ["ArrowLeft", "ArrowDown", "ArrowRight", "ArrowUp", "Home", "End", "PageUp", "PageDown"];
     const pressedSliderKeys = /* @__PURE__ */ new Set();
@@ -21002,37 +20313,37 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
       const fraction = parts[0].split(".")[1] ?? "";
       return Math.max(0, fraction.length - Number(parts[1] ?? "0"));
     }
-    function ownsKeyboardEvent(e2) {
+    function ownsKeyboardEvent(e) {
       const element = thumbRef.value;
-      return !props2.disabled && element != null && e2.target === element && e2.currentTarget === element && element.ownerDocument.activeElement === element && !e2.defaultPrevented && !e2.isComposing && !e2.altKey && !e2.ctrlKey && !e2.metaKey && sliderKeys.includes(e2.key);
+      return !props2.disabled && element != null && e.target === element && e.currentTarget === element && element.ownerDocument.activeElement === element && !e.defaultPrevented && !e.isComposing && !e.altKey && !e.ctrlKey && !e.metaKey && sliderKeys.includes(e.key);
     }
-    function handleKeyUp(e2) {
-      const handled = pressedSliderKeys.delete(e2.key);
+    function handleKeyUp(e) {
+      const handled = pressedSliderKeys.delete(e.key);
       const element = thumbRef.value;
-      if (handled && element != null && e2.target === element && e2.currentTarget === element)
-        e2.stopPropagation();
+      if (handled && element != null && e.target === element && e.currentTarget === element)
+        e.stopPropagation();
     }
-    function handleKeyDown(e2) {
-      if (!ownsKeyboardEvent(e2))
+    function handleKeyDown(e) {
+      if (!ownsKeyboardEvent(e))
         return;
-      pressedSliderKeys.add(e2.key);
-      e2.preventDefault();
-      e2.stopPropagation();
+      pressedSliderKeys.add(e.key);
+      e.preventDefault();
+      e.stopPropagation();
       if (isDragging.value || !Number.isFinite(props2.step) || props2.step <= 0)
         return;
       const min = Number.isFinite(props2.min) ? props2.min : 0;
       let newValue = currentValue.value;
-      if (e2.key == "ArrowLeft" || e2.key == "ArrowDown") {
+      if (e.key == "ArrowLeft" || e.key == "ArrowDown") {
         newValue -= props2.step;
-      } else if (e2.key == "ArrowRight" || e2.key == "ArrowUp") {
+      } else if (e.key == "ArrowRight" || e.key == "ArrowUp") {
         newValue += props2.step;
-      } else if (e2.key == "PageUp") {
+      } else if (e.key == "PageUp") {
         newValue += props2.step * 10;
-      } else if (e2.key == "PageDown") {
+      } else if (e.key == "PageDown") {
         newValue -= props2.step * 10;
-      } else if (e2.key == "Home") {
+      } else if (e.key == "Home") {
         newValue = min;
-      } else if (e2.key == "End") {
+      } else if (e.key == "End") {
         newValue = effectiveMax.value;
       }
       newValue = min + Math.round((newValue - min) / props2.step) * props2.step;
@@ -21553,24 +20864,24 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
       }
       return null;
     }
-    function getStartTouch(e2) {
-      if (e2.changedTouches.length > 0) {
-        return e2.changedTouches[0];
+    function getStartTouch(e) {
+      if (e.changedTouches.length > 0) {
+        return e.changedTouches[0];
       }
-      if (e2.touches.length > 0) {
-        return e2.touches[0];
+      if (e.touches.length > 0) {
+        return e.touches[0];
       }
       return null;
     }
-    function getActiveTouch(e2) {
+    function getActiveTouch(e) {
       if (activeTouchId < 0) {
         return null;
       }
-      let touch = findTouchByIdentifier(e2.changedTouches, activeTouchId);
+      let touch = findTouchByIdentifier(e.changedTouches, activeTouchId);
       if (touch != null) {
         return touch;
       }
-      return findTouchByIdentifier(e2.touches, activeTouchId);
+      return findTouchByIdentifier(e.touches, activeTouchId);
     }
     function handoffActiveTouch(touch) {
       activeTouchId = touch.identifier;
@@ -22231,16 +21542,16 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
       updateWrapperHeight(currentIndex.value);
       startAutoPlay();
     }
-    const onTouchStart = (e2) => {
+    const onTouchStart = (e) => {
       if (destroyFlag)
         return;
       if (props2.disableTouch)
         return;
-      e2.stopPropagation();
-      const startTouch = getStartTouch(e2);
+      e.stopPropagation();
+      const startTouch = getStartTouch(e);
       if (startTouch == null)
         return;
-      if (dragging && activeTouchId >= 0 && findTouchByIdentifier(e2.touches, activeTouchId) != null) {
+      if (dragging && activeTouchId >= 0 && findTouchByIdentifier(e.touches, activeTouchId) != null) {
         return;
       }
       stopAutoPlay();
@@ -22275,20 +21586,20 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
         sequenceStartTranslate += translateDelta;
       }
     };
-    const onTouchMove = (e2) => {
+    const onTouchMove = (e) => {
       if (destroyFlag)
         return;
       if (props2.disableTouch)
         return;
-      e2.stopPropagation();
+      e.stopPropagation();
       if (!dragging)
         return;
-      const t8 = getActiveTouch(e2);
-      if (t8 == null)
+      const t = getActiveTouch(e);
+      if (t == null)
         return;
       touchMoving = true;
-      const dx = t8.pageX - touchStartX;
-      const dy = t8.pageY - touchStartY;
+      const dx = t.pageX - touchStartX;
+      const dy = t.pageY - touchStartY;
       const delta = props2.vertical ? dy : dx;
       const currentTranslate = touchStartTranslate + delta;
       const overallDelta = currentTranslate - touchStartTranslate;
@@ -22322,7 +21633,7 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
       if (touchDirectionLocked) {
         if (!props2.vertical) {
           if (touchDirection === "horizontal") {
-            e2.preventDefault();
+            e.preventDefault();
           } else {
             return;
           }
@@ -22348,7 +21659,7 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
       const touchMoveMinTranslate = getTouchMoveMinTranslate();
       const atBoundary = !props2.circular && props2.disableBounce && sliderCount.value > 0 && (currentTranslate > maxTranslate && delta > 0 || currentTranslate < minTranslate && delta < 0);
       if (!atBoundary) {
-        e2.preventDefault();
+        e.preventDefault();
       }
       if (delta != 0) {
         const totalTranslateChange = currentTranslate - sequenceStartTranslate;
@@ -22382,20 +21693,20 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
       translate_value = currentTranslate;
       updateContainerTransform();
     };
-    const onTouchEnd = (e2) => {
+    const onTouchEnd = (e) => {
       if (destroyFlag)
         return;
       if (props2.disableTouch)
         return;
-      e2.stopPropagation();
+      e.stopPropagation();
       if (!dragging)
         return;
-      const activeChangedTouch = activeTouchId >= 0 ? findTouchByIdentifier(e2.changedTouches, activeTouchId) : null;
+      const activeChangedTouch = activeTouchId >= 0 ? findTouchByIdentifier(e.changedTouches, activeTouchId) : null;
       if (activeChangedTouch == null) {
         return;
       }
-      if (e2.touches.length > 0) {
-        handoffActiveTouch(e2.touches[0]);
+      if (e.touches.length > 0) {
+        handoffActiveTouch(e.touches[0]);
         return;
       }
       dragging = false;
@@ -22556,18 +21867,18 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
         () => unref(sliderCount),
         (_for_item0) => {
           const n8 = t0$b();
-          on$1(n8, "touchstart", (e2) => {
-            e2.stopPropagation();
+          on$1(n8, "touchstart", (e) => {
+            e.stopPropagation();
           });
-          on$1(n8, "touchmove", (e2) => {
-            e2.stopPropagation();
-            e2.preventDefault();
+          on$1(n8, "touchmove", (e) => {
+            e.stopPropagation();
+            e.preventDefault();
           });
-          on$1(n8, "touchend", (e2) => {
-            e2.stopPropagation();
+          on$1(n8, "touchend", (e) => {
+            e.stopPropagation();
           });
-          on$1(n8, "touchcancel", (e2) => {
-            e2.stopPropagation();
+          on$1(n8, "touchcancel", (e) => {
+            e.stopPropagation();
           });
           on$1(n8, "click", () => handleIndicatorClick(_for_item0.value - 1));
           renderEffect(() => {
@@ -22807,9 +22118,9 @@ const _sfc_main$9 = /* @__PURE__ */ defineVaporComponent({
     const n0 = t0$9();
     const n1 = child(n0);
     initUniElement(n0, _uniSwitchElement);
-    on$1(n0, "keydown", (e2) => unref(handleKeydown)(e2));
-    on$1(n0, "keyup", (e2) => unref(handleKeyup)(e2));
-    on$1(n0, "blur", (e2) => unref(handleBlur)(e2));
+    on$1(n0, "keydown", (e) => unref(handleKeydown)(e));
+    on$1(n0, "keyup", (e) => unref(handleKeyup)(e));
+    on$1(n0, "blur", (e) => unref(handleBlur)(e));
     on$1(n0, "click", withModifiers(handleTap, ["stop"]));
     renderEffect(() => {
       const _classes = unref(classes);
@@ -23836,18 +23147,18 @@ function useDanmu(props2, videoState) {
     danmuIndex = newDanmuIndex;
   }
   function playDanmu(danmu) {
-    const p2 = document.createElement("p");
-    p2.className = "uni-video-danmu-item";
-    p2.innerText = danmu.text;
+    const p = document.createElement("p");
+    p.className = "uni-video-danmu-item";
+    p.innerText = danmu.text;
     let style = `bottom: ${Math.random() * 100}%;color: ${danmu.color};`;
-    p2.setAttribute("style", style);
+    p.setAttribute("style", style);
     const danmuEl = danmuRef.value;
-    danmuEl.appendChild(p2);
+    danmuEl.appendChild(p);
     setTimeout(function() {
       style += "left: 0;-webkit-transform: translateX(-100%);transform: translateX(-100%);";
-      p2.setAttribute("style", style);
+      p.setAttribute("style", style);
       setTimeout(function() {
-        p2.remove();
+        p.remove();
       }, 4e3);
     }, 17);
   }
@@ -25086,8 +24397,8 @@ const MapMarker = /* @__PURE__ */ defineSystemComponent({
             const time = (typeof duration === "number" ? duration : 1e3) / (1e3 * 60 * 60);
             const speed = distance / time;
             const MapsEvent = maps2.event || maps2.Event;
-            const movingEvent = MapsEvent.addListener(marker, "moving", (e2) => {
-              const latLng = e2.latLng;
+            const movingEvent = MapsEvent.addListener(marker, "moving", (e) => {
+              const latLng = e.latLng;
               const label = marker.label;
               if (label) {
                 label.setPosition(latLng);
@@ -27405,8 +26716,8 @@ function initHooks(options, instance, publicThis) {
           }
         }
       }
-    } catch (e2) {
-      console.error(e2.message + LINEFEED + e2.stack);
+    } catch (e) {
+      console.error(e.message + LINEFEED + e.stack);
     }
   }
 }
@@ -28189,13 +27500,13 @@ const getClipboardData = /* @__PURE__ */ defineAsyncApi(
   API_GET_CLIPBOARD_DATA,
   async (_, { resolve, reject }) => {
     initI18nGetClipboardDataMsgsOnce();
-    const { t: t8 } = useI18n();
+    const { t } = useI18n();
     try {
       const data = await navigator.clipboard.readText();
       resolve({ data });
     } catch (error) {
       _getClipboardData(resolve, () => {
-        reject(`${error} ${t8("uni.getClipboardData.fail")}`);
+        reject(`${error} ${t("uni.getClipboardData.fail")}`);
       });
     }
   }
@@ -28639,7 +27950,7 @@ const chooseFile = /* @__PURE__ */ defineAsyncApi(
     extension
   }, { resolve, reject }) => {
     initI18nChooseFileMsgsOnce();
-    const { t: t8 } = useI18n();
+    const { t } = useI18n();
     if (fileInput) {
       document.body.removeChild(fileInput);
       fileInput = null;
@@ -28682,7 +27993,7 @@ const chooseFile = /* @__PURE__ */ defineAsyncApi(
     });
     fileInput.click();
     if (!getInteractStatus()) {
-      console.warn(t8("uni.chooseFile.notUserActivation"));
+      console.warn(t("uni.chooseFile.notUserActivation"));
     }
   },
   ChooseFileProtocol,
@@ -28698,7 +28009,7 @@ const chooseImage = /* @__PURE__ */ defineAsyncApi(
     extension
   }, { resolve, reject }) => {
     initI18nChooseFileMsgsOnce();
-    const { t: t8 } = useI18n();
+    const { t } = useI18n();
     if (imageInput) {
       document.body.removeChild(imageInput);
       imageInput = null;
@@ -28741,7 +28052,7 @@ const chooseImage = /* @__PURE__ */ defineAsyncApi(
     });
     imageInput.click();
     if (!getInteractStatus()) {
-      console.warn(t8("uni.chooseFile.notUserActivation"));
+      console.warn(t("uni.chooseFile.notUserActivation"));
     }
   },
   ChooseImageProtocol,
@@ -28752,7 +28063,7 @@ const chooseVideo = /* @__PURE__ */ defineAsyncApi(
   API_CHOOSE_VIDEO,
   ({ sourceType, extension }, { resolve, reject }) => {
     initI18nChooseFileMsgsOnce();
-    const { t: t8 } = useI18n();
+    const { t } = useI18n();
     if (videoInput) {
       document.body.removeChild(videoInput);
       videoInput = null;
@@ -28810,7 +28121,7 @@ const chooseVideo = /* @__PURE__ */ defineAsyncApi(
     });
     videoInput.click();
     if (!getInteractStatus()) {
-      console.warn(t8("uni.chooseFile.notUserActivation"));
+      console.warn(t("uni.chooseFile.notUserActivation"));
     }
   },
   ChooseVideoProtocol,
@@ -29097,14 +28408,14 @@ class SocketTask {
           this._callbacks[name].forEach((callback2) => {
             try {
               callback2(res);
-            } catch (e2) {
+            } catch (e) {
               console.error(
                 `thirdScriptError
-${e2};at socketTask.on${capitalize(
+${e};at socketTask.on${capitalize(
                   name
                 )} callback function
 `,
-                e2
+                e
               );
             }
           });
@@ -29133,8 +28444,8 @@ ${e2};at socketTask.on${capitalize(
           }
         });
       });
-    } catch (e2) {
-      error = e2;
+    } catch (e) {
+      error = e;
     }
     callback && callback(error, this);
   }
@@ -29715,15 +29026,15 @@ const hideToast = /* @__PURE__ */ defineAsyncApi(
   HideToastOptions
 );
 function hidePopup(type, controller) {
-  const { t: t8 } = useI18n();
+  const { t } = useI18n();
   if (!controller.type) {
     return;
   }
   let warnMsg = "";
   if (type === "onHideToast" && controller.type !== "onShowToast") {
-    warnMsg = t8("uni.showToast.unpaired");
+    warnMsg = t("uni.showToast.unpaired");
   } else if (type === "onHideLoading" && controller.type !== "onShowLoading") {
-    warnMsg = t8("uni.showLoading.unpaired");
+    warnMsg = t("uni.showLoading.unpaired");
   }
   if (warnMsg) {
     return console.warn(warnMsg);
@@ -29789,7 +29100,7 @@ const showNavigationBarLoading = /* @__PURE__ */ defineAsyncApi(
   (args, { resolve, reject }) => {
     const pageMeta = getCurrentPageMeta();
     if (pageMeta) {
-      setNavigationBarLoadingComponent(_sfc_main$p);
+      setNavigationBarLoadingComponent(_sfc_main$r);
     }
     setNavigationBar(
       pageMeta,
@@ -31481,12 +30792,12 @@ const _sfc_main$6 = /* @__PURE__ */ defineVaporComponent({
     const getMapContext = () => {
       return uni.createMapContext(mapId.value, currentInstance);
     };
-    const regionchange = (e2) => {
-      let causedBy = e2.causedBy;
+    const regionchange = (e) => {
+      let causedBy = e.causedBy;
       if (!causedBy) {
-        causedBy = e2.detail.causedBy;
+        causedBy = e.detail.causedBy;
       }
-      if (e2.type !== "end" || causedBy != "drag" || locationComplete.value == false) {
+      if (e.type !== "end" || causedBy != "drag" || locationComplete.value == false) {
         return;
       }
       const mapContext = getMapContext();
@@ -31537,7 +30848,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineVaporComponent({
       selected.value = -1;
       getPoi(type);
     };
-    const searchValueChange = (e2) => {
+    const searchValueChange = (e) => {
       clearSearchValueChangeTimer();
       searchValueChangeTimer.value = setTimeout(() => {
         poiSearch("searchValueChange");
@@ -31706,7 +31017,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineVaporComponent({
     });
     initUniPageHooks();
     const _component_input = __syscom_0$2;
-    const _component_loading = _sfc_main$p;
+    const _component_loading = _sfc_main$r;
     const _component_scroll_view = __syscom_1;
     const n51 = t7();
     const n6 = child(n51);
@@ -32414,13 +31725,13 @@ const _sfc_main$5 = /* @__PURE__ */ defineVaporComponent({
       }
       return "确定";
     });
-    const onInputBlur = (e2) => {
+    const onInputBlur = (e) => {
       setTimeout(() => {
         inputBottom.value = "0px";
       }, 220);
     };
-    const onInputKeyboardChange = (e2) => {
-      const keyBoardHeight = e2.detail.height;
+    const onInputKeyboardChange = (e) => {
+      const keyBoardHeight = e.detail.height;
       if (keyBoardHeight > 0) {
         inputBottom.value = `${keyBoardHeight / 2}px`;
       }
@@ -32852,7 +32163,7 @@ const _sfc_main$4 = /* @__PURE__ */ defineVaporComponent({
       setClassName(n4, _showAnim ? 1 : 0, " uni-loading-dialog--show", "uni-loading-dialog");
     });
     setInsertionState(n4);
-    withComponentId("9a8ccad6", () => createComponent$1(_sfc_main$p, {
+    withComponentId("9a8ccad6", () => createComponent$1(_sfc_main$r, {
       class: "uni-loading-dialog__spinner",
       "ios-spinner": () => iosSpinner.value
     }));
@@ -33014,7 +32325,7 @@ const showLoading = /* @__PURE__ */ defineAsyncApi(
     );
   }
 );
-class Friction {
+class Friction2 {
   // 构造函数，初始化物体的质量（m）、摩擦力大小（f，这里假设是牛顿单位的力，但乘以1000可能是为了转换为某种特定单位）
   constructor(mass, frictionForce) {
     this.endPosition = null;
@@ -33056,16 +32367,16 @@ class Friction {
     this.endPosition = { x, y };
   }
   // 计算并返回物体在时间 t 时的位置
-  positionAtTime(t8) {
-    if (t8 == null) {
-      t8 = (Date.now() - this.startTime) / 1e3;
+  positionAtTime(t) {
+    if (t == null) {
+      t = (Date.now() - this.startTime) / 1e3;
     }
-    if (t8 > this.totalTimeToStop) {
-      t8 = this.totalTimeToStop;
-      this.lastTimeElapsed = t8;
+    if (t > this.totalTimeToStop) {
+      t = this.totalTimeToStop;
+      this.lastTimeElapsed = t;
     }
-    var x = this.velocity.x * t8 + 0.5 * this.acceleration.x * t8 * t8 + this.startPosition.x;
-    var y = this.velocity.y * t8 + 0.5 * this.acceleration.y * t8 * t8 + this.startPosition.y;
+    var x = this.velocity.x * t + 0.5 * this.acceleration.x * t * t + this.startPosition.x;
+    var y = this.velocity.y * t + 0.5 * this.acceleration.y * t * t + this.startPosition.y;
     if (this.acceleration.x > 0 && x < this.endPosition.x || this.acceleration.x < 0 && x > this.endPosition.x) {
       x = this.endPosition.x;
     }
@@ -33075,16 +32386,16 @@ class Friction {
     return { x, y };
   }
   // 计算并返回物体在时间 t 时的速度
-  velocityAtTime(t8) {
-    if (t8 == null) {
-      t8 = (Date.now() - this.startTime) / 1e3;
+  velocityAtTime(t) {
+    if (t == null) {
+      t = (Date.now() - this.startTime) / 1e3;
     }
-    if (t8 > this.totalTimeToStop) {
-      t8 = this.totalTimeToStop;
+    if (t > this.totalTimeToStop) {
+      t = this.totalTimeToStop;
     }
     return {
-      dx: this.velocity.x + this.acceleration.x * t8,
-      dy: this.velocity.y + this.acceleration.y * t8
+      dx: this.velocity.x + this.acceleration.x * t,
+      dy: this.velocity.y + this.acceleration.y * t
     };
   }
   // 计算物体停止前的位移量（这里的方法名可能不准确，因为 delta 通常表示变化量）
@@ -33175,7 +32486,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
     const historyX = ref([0, 0]);
     const historyY = ref([0, 0]);
     const historyT = ref([0, 0]);
-    const _friction = ref(new Friction(1, 2));
+    const _friction = ref(new Friction2(1, 2));
     const requestId = ref(-1);
     const needExecLongPress = ref(false);
     const downPoint = ref(null);
@@ -33287,7 +32598,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
     onUnmounted(() => {
       uni.$off("__UNIPREVIEWIMAGERESIZE", onPreviewImageResize);
     });
-    const previewImageError = (e2) => {
+    const previewImageError = (e) => {
       var _a;
       (_a = mask.value) == null ? void 0 : _a.style.setProperty("point-events", "none");
       loadingFinished.value = true;
@@ -33299,10 +32610,10 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
         uni.showActionSheet({
           itemList: longPressAction.itemList,
           itemColor: longPressAction.itemColor,
-          success: (e2) => {
+          success: (e) => {
             var _a;
-            (_a = longPressAction.success) == null ? void 0 : _a.call(longPressAction, { tapIndex: e2.tapIndex, index: props2.index });
-            uni.$emit("__UNIPREVIEWLONGPRESS", { type: "success", tapIndex: e2.tapIndex, index: props2.index });
+            (_a = longPressAction.success) == null ? void 0 : _a.call(longPressAction, { tapIndex: e.tapIndex, index: props2.index });
+            uni.$emit("__UNIPREVIEWLONGPRESS", { type: "success", tapIndex: e.tapIndex, index: props2.index });
           },
           fail() {
             var _a;
@@ -33312,9 +32623,9 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
         });
       }
     };
-    const preventDefaultScall = (e2) => {
-      e2 == null ? void 0 : e2.preventDefault();
-      e2 == null ? void 0 : e2.stopPropagation();
+    const preventDefaultScall = (e) => {
+      e == null ? void 0 : e.preventDefault();
+      e == null ? void 0 : e.stopPropagation();
     };
     const setSwiperTouchDisabled = (disabled) => {
       if (swiperTouchDisabled.value == disabled) {
@@ -33342,10 +32653,10 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
     const protectBounceTransition = () => {
       bounceTransitionUntil.value = Date.now() + ANIMATION_DURATION;
     };
-    const onInterceptTouchEvent = (e2) => {
+    const onInterceptTouchEvent = (e) => {
       if (inScaleMode.value || scaleGestureActive.value) {
         setSwiperTouchDisabled(true);
-        preventDefaultScall(e2);
+        preventDefaultScall(e);
         return;
       }
       clearTimeout(clickTimeoutId.value);
@@ -33360,7 +32671,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
       const bounds = getHorizontalBounds();
       return slideX >= 0 && imageLeft.value >= bounds.max || slideX <= 0 && imageLeft.value <= bounds.min;
     };
-    const delegateCurrentMoveToParent = (e2, currentSlideTouch) => {
+    const delegateCurrentMoveToParent = (e, currentSlideTouch) => {
       inScaleMode.value = false;
       scaleGestureActive.value = false;
       scaleGestureInProgress.value = false;
@@ -33368,32 +32679,32 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
       setSwiperTouchDisabled(false);
       needExecLongPress.value = false;
       clearTimeout(longPressActionTimeoutId.value);
-      lastSlideTouch.value = e2.touches;
+      lastSlideTouch.value = e.touches;
       downPoint.value = { x: currentSlideTouch.clientX, y: currentSlideTouch.clientY };
       historyX.value = [imageLeft.value, imageLeft.value];
       historyY.value = [imageTop.value, imageTop.value];
-      historyT.value = [e2.timeStamp, e2.timeStamp];
-      onInterceptTouchEvent(e2);
+      historyT.value = [e.timeStamp, e.timeStamp];
+      onInterceptTouchEvent(e);
     };
-    const updateStyle2 = (e2, xDistance, yDistance) => {
+    const updateStyle2 = (e, xDistance, yDistance) => {
       var _a, _b, _c;
       if (1 < scaleSize.value) {
         const bounds = getHorizontalBounds();
         if (bounds.min == bounds.max) {
           imageLeft.value = bounds.min;
-          preventDefaultScall(e2);
+          preventDefaultScall(e);
         } else if (imageLeft.value > bounds.max) {
           imageLeft.value = bounds.max;
-          onInterceptTouchEvent(e2);
+          onInterceptTouchEvent(e);
         } else if (imageLeft.value < bounds.min) {
           imageLeft.value = bounds.min;
-          onInterceptTouchEvent(e2);
+          onInterceptTouchEvent(e);
         } else {
-          preventDefaultScall(e2);
+          preventDefaultScall(e);
         }
       } else {
         imageLeft.value = getHorizontalBounds().min;
-        onInterceptTouchEvent(e2);
+        onInterceptTouchEvent(e);
       }
       var imageContentTop = imageMarginTop.value > 0 ? imageMarginTop.value : 0;
       var imageContentBottom = imageContentTop + imageHeight.value;
@@ -33412,7 +32723,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
         }
       }
       if (!Number.isNaN(yDistance) && Math.abs(yDistance - downPoint.value.y) > DEFAULT_DISTANCE) {
-        preventDefaultScall(e2);
+        preventDefaultScall(e);
       }
       var shouldAnimate = withAnimation.value || Date.now() < bounceTransitionUntil.value;
       (_a = imageView.value) == null ? void 0 : _a.style.setProperty("transition-duration", shouldAnimate ? ANIMATION_DURATION + "ms" : "0ms");
@@ -33441,7 +32752,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
       isPreviewImaqeClosed.value = true;
       uni.$emit("__UNIPREVIEWIMAGECLOSE");
     }
-    const handleStart = (e2) => {
+    const handleStart = (e) => {
       if (isPreviewImaqeClosed.value)
         return;
       inScaleMode.value = false;
@@ -33451,7 +32762,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
       verticalDrag = false;
       bounceTransitionUntil.value = 0;
       pinchAnchor = null;
-      if (e2.touches.length >= 2) {
+      if (e.touches.length >= 2) {
         inScaleMode.value = true;
         scaleGestureActive.value = true;
         scaleGestureInProgress.value = true;
@@ -33463,14 +32774,14 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
       withAnimation.value = false;
       cancelAnimationFrame(requestId.value);
       clearTimeout(clickTimeoutId.value);
-      lastSlideTouch.value = e2.touches;
+      lastSlideTouch.value = e.touches;
       historyX.value = [0, 0];
       historyY.value = [0, 0];
       historyT.value = [0, 0];
-      downPoint.value = { x: e2.touches[0].clientX, y: e2.touches[0].clientY };
-      startTimestamp.value = e2.timeStamp;
-      e2.preventDefault();
-      needExecLongPress.value = e2.touches.length < 2;
+      downPoint.value = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      startTimestamp.value = e.timeStamp;
+      e.preventDefault();
+      needExecLongPress.value = e.touches.length < 2;
       if (needExecLongPress.value) {
         longPressActionTimeoutId.value = setTimeout(() => {
           if (needExecLongPress.value) {
@@ -33479,32 +32790,32 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
         }, 350);
       }
     };
-    const handleMove = (e2) => {
+    const handleMove = (e) => {
       if (isPreviewImaqeClosed.value || downPoint.value == null)
         return;
-      if (e2.touches.length == 1) {
-        var currentSlideTouch = e2.touches[0];
+      if (e.touches.length == 1) {
+        var currentSlideTouch = e.touches[0];
         if (delegateMoveToParent.value) {
           needExecLongPress.value = false;
           clearTimeout(longPressActionTimeoutId.value);
-          lastSlideTouch.value = e2.touches;
+          lastSlideTouch.value = e.touches;
           downPoint.value = { x: currentSlideTouch.clientX, y: currentSlideTouch.clientY };
           historyX.value = [imageLeft.value, imageLeft.value];
           historyY.value = [imageTop.value, imageTop.value];
-          historyT.value = [e2.timeStamp, e2.timeStamp];
-          onInterceptTouchEvent(e2);
+          historyT.value = [e.timeStamp, e.timeStamp];
+          onInterceptTouchEvent(e);
           return;
         }
         if (lastSlideTouch.value != null && lastSlideTouch.value.length != 1) {
-          lastSlideTouch.value = e2.touches;
+          lastSlideTouch.value = e.touches;
           downPoint.value = { x: currentSlideTouch.clientX, y: currentSlideTouch.clientY };
           historyX.value = [imageLeft.value, imageLeft.value];
           historyY.value = [imageTop.value, imageTop.value];
-          historyT.value = [e2.timeStamp, e2.timeStamp];
+          historyT.value = [e.timeStamp, e.timeStamp];
           if (scaleSize.value > 1 || inScaleMode.value || scaleGestureActive.value) {
-            preventDefaultScall(e2);
+            preventDefaultScall(e);
           } else {
-            onInterceptTouchEvent(e2);
+            onInterceptTouchEvent(e);
           }
           return;
         }
@@ -33523,23 +32834,23 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
             if (scaleSize.value > 1) {
               const turnPage = !verticalDrag && downX > downY && Math.abs(slideX) > Math.abs(slideY) && isAtHorizontalBoundary(slideX);
               if (turnPage && !scaleGestureInProgress.value) {
-                delegateCurrentMoveToParent(e2, currentSlideTouch);
+                delegateCurrentMoveToParent(e, currentSlideTouch);
                 return;
               }
               setSwiperTouchDisabled(true);
               imageLeft.value = imageLeft.value + slideX;
               imageTop.value = imageTop.value + slideY;
-              updateStyle2(e2, currentSlideTouch.clientX, currentSlideTouch.clientY);
+              updateStyle2(e, currentSlideTouch.clientX, currentSlideTouch.clientY);
               handledByImage = true;
             } else if (verticalDrag) {
               setSwiperTouchDisabled(true);
               imageTop.value = imageTop.value + slideY;
-              updateStyle2(e2, currentSlideTouch.clientX, currentSlideTouch.clientY);
-              preventDefaultScall(e2);
+              updateStyle2(e, currentSlideTouch.clientX, currentSlideTouch.clientY);
+              preventDefaultScall(e);
               handledByImage = true;
             } else {
               setSwiperTouchDisabled(false);
-              onInterceptTouchEvent(e2);
+              onInterceptTouchEvent(e);
             }
             if (handledByImage) {
               historyX.value.shift();
@@ -33547,17 +32858,17 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
               historyY.value.shift();
               historyY.value.push(imageTop.value);
               historyT.value.shift();
-              historyT.value.push(e2.timeStamp);
+              historyT.value.push(e.timeStamp);
             }
-            lastSlideTouch.value = e2.touches;
+            lastSlideTouch.value = e.touches;
             needExecLongPress.value = false;
           } else {
             needExecLongPress.value = true;
           }
         } else {
-          lastSlideTouch.value = e2.touches;
+          lastSlideTouch.value = e.touches;
         }
-      } else if (e2.touches.length >= 2) {
+      } else if (e.touches.length >= 2) {
         inScaleMode.value = true;
         scaleGestureActive.value = true;
         scaleGestureInProgress.value = true;
@@ -33565,8 +32876,8 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
         markScaleGesture();
         needExecLongPress.value = false;
         clearTimeout(longPressActionTimeoutId.value);
-        var currentFirstTouch = e2.touches[0];
-        var currentSecondTouch = e2.touches[1];
+        var currentFirstTouch = e.touches[0];
+        var currentSecondTouch = e.touches[1];
         var currentXSlideLength = currentFirstTouch.clientX - currentSecondTouch.clientX;
         var currentYSlideLength = currentFirstTouch.clientY - currentSecondTouch.clientY;
         var currentLongSideLength = Math.sqrt(currentXSlideLength * currentXSlideLength + currentYSlideLength * currentYSlideLength);
@@ -33583,16 +32894,16 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
                 y: ((lastFirstTouch.clientY + lastSecondTouch.clientY) / 2 - imageTop.value - transformOrigin.value[1]) / scaleSize.value
               };
             }
-            applyPinch(scaleSize.value * currentLongSideLength / lastLongSideLength, e2.touches);
-            updateStyle2(e2, NaN, NaN);
+            applyPinch(scaleSize.value * currentLongSideLength / lastLongSideLength, e.touches);
+            updateStyle2(e, NaN, NaN);
           }
         }
-        preventDefaultScall(e2);
+        preventDefaultScall(e);
         needExecLongPress.value = false;
-        lastSlideTouch.value = e2.touches;
+        lastSlideTouch.value = e.touches;
       }
     };
-    const handleEnd = (e2) => {
+    const handleEnd = (e) => {
       if (isPreviewImaqeClosed.value || downPoint.value == null)
         return;
       if (delegateMoveToParent.value) {
@@ -33617,11 +32928,11 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
           applyPinch(targetScale, lastSlideTouch.value);
         }
         pinchAnchor = null;
-        updateStyle2(e2, NaN, NaN);
+        updateStyle2(e, NaN, NaN);
         lastTouchEndTime.value = current;
         lastSlideTouch.value = null;
         scaleGestureActive.value = false;
-        if (e2.touches.length == 0) {
+        if (e.touches.length == 0) {
           scaleGestureInProgress.value = false;
         }
         delegateMoveToParent.value = false;
@@ -33645,7 +32956,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
           if (scaleSize.value > 1) {
             scaleSize.value = 1;
             imageLeft.value = 0;
-            updateStyle2(e2, NaN, NaN);
+            updateStyle2(e, NaN, NaN);
           } else if (scaleSize.value == 1) {
             scaleSize.value = 2;
             if (lastSlideTouch.value != null && lastSlideTouch.value.length == 1) {
@@ -33654,10 +32965,10 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
               const y2 = fitsViewport(imageHeight.value * 2, screenHeight.value) ? screenHeight.value / 2 : tap.clientY - imageTop.value;
               transformOrigin.value = [x2, y2];
             }
-            updateStyle2(e2, NaN, NaN);
+            updateStyle2(e, NaN, NaN);
           }
-        } else if (e2.touches.length == 0) {
-          if (lastSlideTouch.value != null && lastSlideTouch.value.length == 1 && e2.timeStamp - startTimestamp.value < 160) {
+        } else if (e.touches.length == 0) {
+          if (lastSlideTouch.value != null && lastSlideTouch.value.length == 1 && e.timeStamp - startTimestamp.value < 160) {
             var downX = Math.abs(lastSlideTouch.value[0].clientX - downPoint.value.x);
             var downY = Math.abs(lastSlideTouch.value[0].clientY - downPoint.value.y);
             if (downX < FAST_SLIDE_LENGTH && downY < FAST_SLIDE_LENGTH && !shouldIgnoreClick()) {
@@ -33694,27 +33005,27 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
           y = y0 + imageTop.value;
         _friction.value.setEndPosition(x, y);
         doTransform(() => {
-          var p2 = _friction.value.positionAtTime(null);
-          if (Number.isNaN(p2.x) && Number.isNaN(p2.y)) {
+          var p = _friction.value.positionAtTime(null);
+          if (Number.isNaN(p.x) && Number.isNaN(p.y)) {
             cancelAnimationFrame(requestId.value);
           }
-          if (!Number.isNaN(p2.x))
-            imageLeft.value = p2.x;
-          if (!Number.isNaN(p2.y))
-            imageTop.value = p2.y;
-          updateStyle2(e2, NaN, NaN);
+          if (!Number.isNaN(p.x))
+            imageLeft.value = p.x;
+          if (!Number.isNaN(p.y))
+            imageTop.value = p.y;
+          updateStyle2(e, NaN, NaN);
         });
       }
       lastSlideTouch.value = null;
       scaleGestureActive.value = false;
-      if (e2.touches.length == 0) {
+      if (e.touches.length == 0) {
         scaleGestureInProgress.value = false;
       }
       delegateMoveToParent.value = false;
       setSwiperTouchDisabled(false);
     };
-    const handleCancel = (e2) => {
-      handleEnd(e2);
+    const handleCancel = (e) => {
+      handleEnd(e);
       clearTimeout(clickTimeoutId.value);
       inScaleMode.value = false;
       scaleGestureActive.value = false;
@@ -33722,85 +33033,85 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
       delegateMoveToParent.value = false;
       setSwiperTouchDisabled(false);
     };
-    const toPreviewEvent = (e2) => {
+    const toPreviewEvent = (e) => {
       const points = [];
-      for (var i = 0; i < e2.touches.length; i++) {
-        const touch = e2.touches[i];
+      for (var i = 0; i < e.touches.length; i++) {
+        const touch = e.touches[i];
         points.push({ clientX: touch.clientX, clientY: touch.clientY });
       }
       const event = {
-        type: e2.type,
-        timeStamp: e2.timeStamp,
+        type: e.type,
+        timeStamp: e.timeStamp,
         touches: points,
         preventDefault: () => {
-          e2.preventDefault();
+          e.preventDefault();
         },
         stopPropagation: () => {
-          e2.stopPropagation();
+          e.stopPropagation();
         }
       };
       return event;
     };
-    const onstart = (e2) => {
+    const onstart = (e) => {
       lastTouchPointerTime.value = Date.now();
-      handleStart(toPreviewEvent(e2));
+      handleStart(toPreviewEvent(e));
     };
-    const onmove = (e2) => {
+    const onmove = (e) => {
       lastTouchPointerTime.value = Date.now();
-      handleMove(toPreviewEvent(e2));
+      handleMove(toPreviewEvent(e));
     };
-    const onend = (e2) => {
+    const onend = (e) => {
       lastTouchPointerTime.value = Date.now();
-      handleEnd(toPreviewEvent(e2));
+      handleEnd(toPreviewEvent(e));
     };
-    const oncancel = (e2) => {
+    const oncancel = (e) => {
       lastTouchPointerTime.value = Date.now();
-      handleCancel(toPreviewEvent(e2));
+      handleCancel(toPreviewEvent(e));
     };
     const mousePressed = ref(false);
     const isSimulatedMouseEvent = () => {
       return Date.now() - lastTouchPointerTime.value < 600;
     };
-    const toPreviewEventFromMouse = (e2, type) => {
+    const toPreviewEventFromMouse = (e, type) => {
       const points = [];
       if (type != "touchend") {
-        points.push({ clientX: e2.clientX, clientY: e2.clientY });
+        points.push({ clientX: e.clientX, clientY: e.clientY });
       }
       const event = {
         type,
-        timeStamp: e2.timeStamp,
+        timeStamp: e.timeStamp,
         touches: points,
         preventDefault: () => {
-          e2.preventDefault();
+          e.preventDefault();
         },
         stopPropagation: () => {
-          e2.stopPropagation();
+          e.stopPropagation();
         }
       };
       return event;
     };
-    const onMouseStart = (e2) => {
+    const onMouseStart = (e) => {
       if (isSimulatedMouseEvent())
         return;
       mousePressed.value = true;
-      handleStart(toPreviewEventFromMouse(e2, "touchstart"));
+      handleStart(toPreviewEventFromMouse(e, "touchstart"));
     };
-    const onMouseMove = (e2) => {
+    const onMouseMove = (e) => {
       if (!mousePressed.value)
         return;
       if (isSimulatedMouseEvent())
         return;
-      handleMove(toPreviewEventFromMouse(e2, "touchmove"));
+      handleMove(toPreviewEventFromMouse(e, "touchmove"));
     };
-    const onMouseEnd = (e2) => {
+    const onMouseEnd = (e) => {
       mousePressed.value = false;
       if (isSimulatedMouseEvent())
         return;
-      handleEnd(toPreviewEventFromMouse(e2, "touchend"));
+      handleEnd(toPreviewEventFromMouse(e, "touchend"));
     };
-    const onImageLoad = (e2) => {
+    const onImageLoad = (e) => {
       var _a;
-      imageRatio = e2.detail.width > 0 ? e2.detail.height / e2.detail.width : 0;
+      imageRatio = e.detail.width > 0 ? e.detail.height / e.detail.width : 0;
       (_a = mask.value) == null ? void 0 : _a.style.setProperty("point-events", "none");
       uni.createSelectorQuery().in(instance).select(".uni-preview-image-patch").boundingClientRect().exec((ret) => {
         var _a2;
@@ -33810,7 +33121,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
       });
       loadingFinished.value = true;
     };
-    const reloadImage = (e2) => {
+    const reloadImage = (e) => {
       var _a;
       if (srcPath.value == "") {
         loadingFinished.value = false;
@@ -33819,7 +33130,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
           loadError.value = true;
           loadingFinished.value = true;
         }, 1e3);
-        e2.stopPropagation();
+        e.stopPropagation();
         return;
       }
       (_a = mask.value) == null ? void 0 : _a.style.setProperty("point-events", "none");
@@ -33830,9 +33141,9 @@ const _sfc_main$3 = /* @__PURE__ */ defineVaporComponent({
       setTimeout(() => {
         srcPath.value = tempPath;
       }, 100);
-      e2.stopPropagation();
+      e.stopPropagation();
     };
-    const _component_loading = _sfc_main$p;
+    const _component_loading = _sfc_main$r;
     const n10 = t2$1();
     const n0 = child(n10);
     const n1 = next(n0);
@@ -34078,8 +33389,8 @@ const _sfc_main$2 = /* @__PURE__ */ defineVaporComponent({
       initSwiperItems();
       updateIndicator(current.value);
     };
-    const onPreviewImageChanged = (e2) => {
-      const itemIndex = e2.detail.current;
+    const onPreviewImageChanged = (e) => {
+      const itemIndex = e.detail.current;
       swiperCurrent.value = itemIndex;
       if (!loop.value) {
         current.value = itemIndex;
@@ -34097,7 +33408,7 @@ const _sfc_main$2 = /* @__PURE__ */ defineVaporComponent({
       }
       switchToPreviewIndex(item.index, itemIndex);
     };
-    function onPreviewImageFinish(e2) {
+    function onPreviewImageFinish(e) {
       resetCurrent.value = current.value;
     }
     const setDisableTouch = (isDisable) => {
@@ -35026,29 +34337,29 @@ export {
   indexVapor as Ad,
   index$5 as AdContentPage,
   index$4 as AdDraw,
-  _sfc_main$z as AsyncErrorComponent,
-  _sfc_main$A as AsyncLoadingComponent,
-  _sfc_main$x as Button,
+  _sfc_main$B as AsyncErrorComponent,
+  _sfc_main$C as AsyncLoadingComponent,
+  _sfc_main$z as Button,
   index$3 as Camera,
-  indexVapor$8 as Canvas,
-  _sfc_main$w as Checkbox,
-  _sfc_main$v as CheckboxGroup,
-  indexVapor$7 as Editor,
-  _sfc_main$u as FlowItem,
-  _sfc_main$t as Form,
-  indexVapor$6 as Icon,
+  indexVapor$6 as Canvas,
+  _sfc_main$y as Checkbox,
+  _sfc_main$x as CheckboxGroup,
+  indexVapor$5 as Editor,
+  _sfc_main$w as FlowItem,
+  _sfc_main$v as Form,
+  indexVapor$4 as Icon,
   __syscom_0$2 as Input,
-  _sfc_main$s as Label,
+  _sfc_main$u as Label,
   LayoutComponent,
-  _sfc_main$r as ListItem,
-  _sfc_main$q as ListView,
+  _sfc_main$t as ListItem,
+  _sfc_main$s as ListView,
   index$2 as LivePlayer,
   index$1 as LivePusher,
-  _sfc_main$p as Loading,
+  _sfc_main$r as Loading,
   __syscom_0 as Map,
-  _sfc_main$o as MatchMedia,
-  indexVapor$5 as MovableArea,
-  indexVapor$4 as MovableView,
+  _sfc_main$q as MatchMedia,
+  _sfc_main$p as MovableArea,
+  _sfc_main$o as MovableView,
   _sfc_main$n as Navigator,
   PageComponent,
   _sfc_main$m as PageContainer,
