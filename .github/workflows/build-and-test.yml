@@ -1,4 +1,4 @@
-name: 'size'
+name: 'build-and-test'
 on:
   push:
     branches:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  size:
+  build-and-test:
     runs-on: windows-latest
     env:
       CI_JOB_NUMBER: 1
@@ -20,6 +20,7 @@ jobs:
         working-directory: current
     outputs:
       report: ${{ steps.compare.outputs.report }}
+      result: ${{ steps.compare.outputs.result }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,22 +61,43 @@ jobs:
         id: compare
         run: node scripts/sizeCheck.js ../base
 
+      # 在测试前保存结果，测试失败时仍能独立追溯体积变化。
+      - uses: actions/upload-artifact@v4
+        with:
+          name: size-${{ github.run_attempt }}-${{ steps.compare.outputs.result }}
+          path: ${{ runner.temp }}/size-report.md
+          if-no-files-found: error
+
       - run: npm run test
         if: "!cancelled() && steps.build.outcome == 'success'"
 
+  # workflow_run 关联默认分支，PR 上保留原来的 size 检查。
+  size:
+    needs: build-and-test
+    if: >-
+      !cancelled() && github.event_name == 'pull_request' &&
+      needs.build-and-test.outputs.result != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check gzip limit
+        if: needs.build-and-test.outputs.result == 'exceeded'
+        run: |
+          echo "::error::JS Gzip 增长超限，详见本次运行的 Size report"
+          exit 1
+
   comment:
-    needs: size
+    needs: build-and-test
     if: >-
       !cancelled() && github.event_name == 'pull_request' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      needs.size.outputs.report != ''
+      needs.build-and-test.outputs.report != ''
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write
     steps:
       - uses: actions/github-script@v7
         env:
-          REPORT: ${{ needs.size.outputs.report }}
+          REPORT: ${{ needs.build-and-test.outputs.report }}
         with:
           script: |
             const { issues, pulls } = github.rest

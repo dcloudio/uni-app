@@ -67,17 +67,23 @@ describe('Gzip 体积对比', () => {
     expect(compare(base, current, { 'a.js': 4999 })[0].status).toBe('超限')
   })
 
-  test('超限的 CI 仍写入完整摘要和 PR 报告，使用稳定的相对路径', () => {
+  test.each([
+    ['超限', 5000, 'exceeded'],
+    ['警告', 1500, 'passed'],
+    ['正常', 100, 'passed'],
+    ['产物为空', 0, ''],
+  ] as const)('CI %s时区分测量失败与体积判定', (scenario, length, verdict) => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), '体积 [size] (CI) '))
     try {
       const env = {
         ...process.env,
         BASE_SHA: 'a'.repeat(40),
+        RUNNER_TEMP: root,
         GITHUB_STEP_SUMMARY: path.join(root, 'summary'),
         GITHUB_OUTPUT: path.join(root, 'output'),
       }
       const file = 'packages/size-check/dist-vapor/size-check.es.js'
-      const content = randomBytes(5000)
+      const content = randomBytes(length)
       for (const dir of ['base', 'current']) {
         for (const name of ciFiles) {
           const target = path.join(root, dir, name)
@@ -97,14 +103,29 @@ describe('Gzip 体积对比', () => {
           encoding: 'utf8',
         }
       )
-      expect(result.status).toBe(1)
-      expect(result.stdout).toContain(`::error::${file}`)
-      expect(result.stdout).toContain(`${gzipSync(content).length} 字节`)
+      const artifact = path.join(root, 'size-report.md')
+      if (!verdict) {
+        expect(result.status).toBe(1)
+        expect(result.stderr).toContain(`体积检查产物为空：${file}`)
+        expect(fs.existsSync(artifact)).toBe(false)
+        expect(fs.existsSync(env.GITHUB_OUTPUT)).toBe(false)
+        return
+      }
+      expect(result.status).toBe(0)
+      expect(result.stdout).not.toContain('::error::')
+      if (scenario !== '正常') {
+        expect(result.stdout).toContain(`::warning::${file}`)
+        expect(result.stdout).toContain(
+          `${gzipSync(content).length} 字节（${scenario}）`
+        )
+      }
       const summary = fs.readFileSync(env.GITHUB_STEP_SUMMARY, 'utf8')
-      expect(summary).toContain('超限')
+      expect(fs.readFileSync(artifact, 'utf8')).toBe(summary)
       expect(summary).toContain('packages/size-check/dist/style.css')
       expect(summary).not.toContain(root)
-      expect(fs.readFileSync(env.GITHUB_OUTPUT, 'utf8')).toContain(summary)
+      expect(fs.readFileSync(env.GITHUB_OUTPUT, 'utf8')).toBe(
+        `report<<SIZE_END\n${summary}SIZE_END\nresult=${verdict}\n`
+      )
     } finally {
       fs.rmSync(root, { recursive: true, force: true })
     }
