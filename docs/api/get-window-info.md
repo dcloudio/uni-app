@@ -36,9 +36,12 @@
 | safeArea | **SafeArea** | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 安全区域在屏幕中的位置信息<br/> |
 | safeAreaInsets | **SafeAreaInsets** | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 安全区域插入位置（与屏幕边界的距离）信息<br/> |
 | screenTop | number | 是 | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 窗口上边缘的 y 值，单位为px<br/> |
-| cutoutArea | Array&lt;**CutoutRect**&gt; | 否 | uni-app x: Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.31; iOS: x; HarmonyOS: x<br/>系统版本: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: 9.0; iOS: ; HarmonyOS:  | 挖孔、刘海区域在屏幕中的位置信息<br/> |
-| reservedRegions | Array&lt;**UniReservedRegion**&gt; | 是 | Android: x; HarmonyOS: x<br/>Vapor: iOS: 5.35<br/>VDOM: iOS: x | 当前窗口内需要避让或用于分区的系统保留区域。<br/> |
-| screenCornerMetrics | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 否 | Android: x; HarmonyOS: x<br/>Vapor: iOS: 5.35<br/>VDOM: iOS: x | 当前屏幕四个圆角的几何信息，系统无法提供时为 null。<br/> | 
+| cutoutArea | Array&lt;**CutoutRect**&gt; | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.31; HarmonyOS: x<br/>Vapor: iOS: 5.41<br/>VDOM: iOS: x<br/>系统版本: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: 9.0; iOS: 27.1; HarmonyOS:  | 屏幕挖孔区域列表。Android 返回屏幕挖孔和刘海的位置。iOS 蒸汽模式从 iOS 27.1 起返回系统单独提供的摄像头挖孔矩形，坐标相对窗口左上角，单位为逻辑 px。没有可识别的摄像头挖孔矩形时返回空数组。<br/> |
+| iosOcclusion | **IOSOcclusion** | 否 | Vapor: iOS: 5.41<br/>VDOM: iOS: x<br/>系统版本: iOS: 27.1 | iOS 系统保留区，坐标相对窗口左上角，单位为逻辑 px。 |
+| division | Array&lt;**UniRect**&gt; | 是 | Android: x; HarmonyOS: x<br/>Vapor: iOS: 5.41<br/>VDOM: iOS: x<br/>系统版本: Android: ; iOS: 27.1; HarmonyOS:  | 当前窗口内生效的分隔区域，例如折痕或铰链。坐标相对窗口左上角，单位为逻辑 px，范围包含系统要求的交互避让边距。没有有效分隔区域或平台不支持时返回空数组。<br/> |
+| screenCornerMetrics | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 否 | Android: x; HarmonyOS: x<br/>Vapor: iOS: 5.41<br/>VDOM: iOS: x | 当前屏幕四个圆角的几何信息，系统无法提供时为 null。<br/> |
+| foldState | string | 是 |   | 当前设备的折叠状态。folded 为折叠，unfolded 为展开，partiallyFolded 为半折叠，<br/>unknown 表示状态未知或平台无法获取。 |
+| navigationBarHeight | number | 是 |   | 默认导航栏在顶部安全区之外增加的高度，单位为逻辑 px。<br/>默认导航栏总高度为 safeAreaInsets.top + navigationBarHeight。<br/>iPhone Duo 的系统栏移到侧边时，按 Duo 自适应顶部占位计算。 | 
 
 ##### safeArea 的属性描述
 
@@ -64,26 +67,23 @@
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| left | number | 是 | uni-app x: Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.31; iOS: x; HarmonyOS: x<br/>系统版本: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: 9.0; iOS: ; HarmonyOS:  | 挖孔、刘海区域左上角横坐标，单位为px<br/> |
-| right | number | 是 | uni-app x: Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.31; iOS: x; HarmonyOS: x<br/>系统版本: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: 9.0; iOS: ; HarmonyOS:  | 挖孔、刘海区域右下角横坐标，单位为px<br/> |
-| top | number | 是 | uni-app x: Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.31; iOS: x; HarmonyOS: x<br/>系统版本: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: 9.0; iOS: ; HarmonyOS:  | 挖孔、刘海区域左上角纵坐标，单位为px<br/> |
-| bottom | number | 是 | uni-app x: Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.31; iOS: x; HarmonyOS: x<br/>系统版本: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: 9.0; iOS: ; HarmonyOS:  | 挖孔、刘海区域右下角纵坐标，单位为px<br/> |
+| left | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.31; HarmonyOS: x<br/>Vapor: iOS: 5.41<br/>VDOM: iOS: x<br/>系统版本: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: 9.0; iOS: 27.1; HarmonyOS:  | 遮挡区域左上角横坐标，单位为px<br/> |
+| right | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.31; HarmonyOS: x<br/>Vapor: iOS: 5.41<br/>VDOM: iOS: x<br/>系统版本: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: 9.0; iOS: 27.1; HarmonyOS:  | 遮挡区域右下角横坐标，单位为px<br/> |
+| top | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.31; HarmonyOS: x<br/>Vapor: iOS: 5.41<br/>VDOM: iOS: x<br/>系统版本: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: 9.0; iOS: 27.1; HarmonyOS:  | 遮挡区域左上角纵坐标，单位为px<br/> |
+| bottom | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.31; HarmonyOS: x<br/>Vapor: iOS: 5.41<br/>VDOM: iOS: x<br/>系统版本: Web: ; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): ; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): ; Android: 9.0; iOS: 27.1; HarmonyOS:  | 遮挡区域右下角纵坐标，单位为px<br/> |
 
-##### reservedRegions 的属性描述
+##### iosOcclusion 的属性描述
 
 | 名称 | 类型 | 必备 | 描述 |
 | :- | :- | :- | :- |
-| type | string | 是 |  |
-| rect | **UniRect** | 是 | 窗口区域矩形，坐标和尺寸单位为逻辑 px。 |
+| left | number | 是 |  |
+| top | number | 是 |  |
+| right | number | 是 |  |
+| bottom | number | 是 |  |
+| alignedWidth | number | 否 | 供侧栏按钮居中的容器宽度，单位为逻辑 px。容器贴齐保留区靠正文的一边。系统栏横排或无可用对齐宽度时为 null。 |
+| alignedHeight | number | 否 | 供导航栏标题垂直居中的容器高度，单位为逻辑 px。容器贴齐导航栏下沿。没有可用对齐高度时为 null。 |
 
-###### type 的属性描述
-
-| 合法值 |
-| :- |
-| "division" |
-| "occlusion" |
-
-###### rect 的属性描述
+##### division 的属性描述
 
 | 名称 | 类型 | 必备 |
 | :- | :- | :- |
