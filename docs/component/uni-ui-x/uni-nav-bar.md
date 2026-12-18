@@ -16,7 +16,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-nav-bar-x
 
 pages.json中的导航栏仅支持有限配置，灵活的设置需通过自定义导航栏实现。
 
-在 iPhone Duo 上，自定义导航栏可以把按钮移到系统栏所在的一侧。[iPhone Duo 窗口自适应](#iphone-duo-窗口自适应)
+从 1.1.0 版起，`uni-nav-bar` 可在 iPhone Duo 上自动将导航按钮移到系统栏所在的一侧。[iPhone Duo 窗口自适应](#iphone-duo-窗口自适应)
 
 ## 使用前提
 
@@ -83,7 +83,7 @@ pages.json中的导航栏仅支持有限配置，灵活的设置需通过自定�
 
 ## iPhone Duo 窗口自适应
 
-从 **HBuilderX 5.41** 起，`uni-nav-bar` 支持 iPhone Duo 的侧边导航布局，适用于运行 iOS 27.1 及以上的 uni-app x App iOS 蒸汽模式项目。
+`uni-nav-bar` 从 **1.1.0** 版起支持 iPhone Duo 自动适配。使用此功能需要 HBuilderX 5.41 及以上版本，项目需启用 uni-app x App iOS 蒸汽模式，设备需运行 iOS 27.1 及以上版本。
 
 当 iOS 把系统栏移到侧边且空间足够时，返回按钮和操作区会移到同侧，标题留在顶部。当系统栏横排在顶部且同一行有足够空间时，导航内容可以和系统图标共用一行。两种布局都由组件提供液态玻璃效果，页面可以继续使用原有的标题和插槽。
 
