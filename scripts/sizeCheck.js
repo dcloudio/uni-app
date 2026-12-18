@@ -102,7 +102,8 @@ function runLocal(root) {
 }
 
 function runCI(root, baseRoot) {
-  const { BASE_SHA, GITHUB_STEP_SUMMARY, GITHUB_OUTPUT } = process.env
+  const { BASE_SHA, GITHUB_STEP_SUMMARY, GITHUB_OUTPUT, RUNNER_TEMP } =
+    process.env
   if (!BASE_SHA) throw new Error('缺少体积对比基准提交')
   const firstPush = /^0{40}$/.test(BASE_SHA)
   const limitsFile = 'packages/size-check/accepted-sizes.json'
@@ -115,14 +116,19 @@ function runCI(root, baseRoot) {
   const markdown = report(rows, !firstPush && BASE_SHA)
   console.log(markdown)
   fs.appendFileSync(GITHUB_STEP_SUMMARY, markdown)
-  fs.appendFileSync(GITHUB_OUTPUT, `report<<SIZE_END\n${markdown}SIZE_END\n`)
+  fs.writeFileSync(path.join(RUNNER_TEMP, 'size-report.md'), markdown)
+  const exceeded = rows.some(({ status }) => status === '超限')
+  fs.appendFileSync(
+    GITHUB_OUTPUT,
+    `report<<SIZE_END\n${markdown}SIZE_END\nresult=${
+      exceeded ? 'exceeded' : 'passed'
+    }\n`
+  )
   for (const { file, delta, after, status } of rows) {
     if (status !== '超限' && status !== '警告') continue
-    const level = status === '超限' ? 'error' : 'warning'
     console.log(
-      `::${level}::${file} Gzip 增长 ${delta} 字节，当前 ${after} 字节`
+      `::warning::${file} Gzip 增长 ${delta} 字节，当前 ${after} 字节（${status}）`
     )
-    if (level === 'error') process.exitCode = 1
   }
 }
 

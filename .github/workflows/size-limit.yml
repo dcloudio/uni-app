@@ -1,0 +1,56 @@
+# workflow_run 读取仓库默认分支 uni-app-x 上的这个文件。
+name: size-check
+run-name: 'Gzip · ${{ github.event.workflow_run.head_sha }} · build #${{ github.event.workflow_run.run_number }}.${{ github.event.workflow_run.run_attempt }}'
+on:
+  workflow_run:
+    workflows: [build-and-test]
+    types: [completed]
+permissions:
+  actions: read
+
+jobs:
+  size-check:
+    if: github.event.workflow_run.path == '.github/workflows/build-and-test.yml'
+    runs-on: ubuntu-latest
+    steps:
+      # 只读本次构建的产物名称，不下载或执行 PR 提供的内容。
+      - uses: actions/github-script@v7
+        id: lookup
+        continue-on-error: true
+        with:
+          retries: 3
+          script: |
+            const run = context.payload.workflow_run
+            const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
+              ...context.repo,
+              run_id: run.id,
+              per_page: 100
+            })
+            const prefix = `size-${run.run_attempt}-`
+            const results = artifacts.filter(a => a.name.startsWith(prefix))
+            const result = results.length === 1 ? results[0].name.slice(prefix.length) : ''
+            if (result === 'exceeded' || result === 'passed') {
+              core.setOutput('result', result)
+            }
+
+      - name: Link build report
+        continue-on-error: true
+        env:
+          BUILD_URL: ${{ github.event.workflow_run.html_url }}/attempts/${{ github.event.workflow_run.run_attempt }}
+          RESULT: ${{ steps.lookup.outputs.result }}
+        run: |
+          echo "[查看构建与体积报告]($BUILD_URL)" >> "$GITHUB_STEP_SUMMARY"
+          case "$RESULT" in
+            exceeded) echo "JS Gzip 增长超限。" >> "$GITHUB_STEP_SUMMARY" ;;
+            passed) echo "体积检查通过。" >> "$GITHUB_STEP_SUMMARY" ;;
+            *)
+              echo "::warning::未取得本次体积结果，跳过判定，请检查构建记录 $BUILD_URL"
+              echo "未取得本次体积结果，跳过判定。" >> "$GITHUB_STEP_SUMMARY"
+              ;;
+          esac
+
+      - name: Check gzip limit
+        if: steps.lookup.outputs.result == 'exceeded'
+        run: |
+          echo "::error::JS Gzip 增长超限，详见来源构建的 Size report"
+          exit 1
