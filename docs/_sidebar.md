@@ -51,6 +51,7 @@
     * [应用合规指南](tutorial/compliance.md)
     * [Android 16KB页面大小适配](tutorial/android-16kb.md)
 		* [iOS Appstore上架](tutorial/ios-app-store.md)
+		* [iPhone Duo 适配指南](tutorial/iphone-duo-adaptation-guide.md)
     * [iOS平台隐私清单](tutorial/app-ios-privacyinfo.md)
 * 鸿蒙next平台专题指南
   * [概述](app-harmony/README.md)

@@ -76,7 +76,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 
 ## iPhone Duo 自适应
 
-从 **HBuilderX 5.41** 起，`uni-tab-bar` 支持 iPhone Duo 的侧边布局，适用于运行 iOS 27.1 及以上的 uni-app x App iOS 蒸汽模式项目。
+`uni-tab-bar` 从 **1.1.0** 版起支持 iPhone Duo 自动适配。使用此功能需要 HBuilderX 5.41 及以上版本，项目需启用 uni-app x App iOS 蒸汽模式，设备需运行 iOS 27.1 及以上版本。
 
 当 iOS 把系统栏移到侧边且空间足够时，选项卡会在同侧靠下竖排。窗口形态变化时，组件会重新选择布局，并保留当前选中的选项卡和已加载的内容。
 
@@ -93,7 +93,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 
 - `disableScroll: true` 关闭页面整体滚动。需要滚动的正文放在各自 `uni-tab-content` 内的 `scroll-view` 中。
 - `iosVerticalBarBehavior: "automatic"` 让 iOS 根据窗口形态决定系统栏横排还是竖排。省略此配置时，系统栏默认横排。页面需要随设备旋转时，可另外设置 `pageOrientation: "auto"`。
-- 页面同时使用 `uni-nav-bar` 时，在同一个 `style` 中设置 `navigationStyle: "custom"`，关闭内置导航栏。[iPhone Duo 导航栏适配](../uni-nav-bar-x/readme.md)
+- 如需导航栏也自动适配 iPhone Duo，请使用 1.1.0 及以上版本的 `uni-nav-bar`，并在同一个 `style` 中设置 `navigationStyle: "custom"`，关闭内置导航栏。[iPhone Duo 导航栏适配](../uni-nav-bar-x/readme.md)
 
 沿用上面的基本用法，将 `uni-tab-bar` 放在 `uni-tab` 内。组件的 `placement` 默认为 `"auto"`。使用 `pages.json` 配置的内置 `tabBar` 会继续显示在底部。需要侧边选项卡时，在页面内使用这里的 `uni-tab-bar` 组件。
 
