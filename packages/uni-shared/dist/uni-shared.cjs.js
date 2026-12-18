@@ -3239,8 +3239,6 @@ const UVUE_VAPOR_WEB_STYLE_COMPONENTS = [
     'list-view',
     'loading',
     'match-media',
-    'movable-area',
-    'movable-view',
     'navigator',
     'page-container',
     'picker',
