@@ -2,7 +2,10 @@
 
 iPhone Duo，和普通的宽屏手机、pad不同。
 
-适配好iPhone Duo，首先要适配好宽屏。很多开发者首先面临的问题是改掉rpx。另见 [宽屏适配指南](https://doc.dcloud.net.cn/uni-app-x/adapt.html)
+适配好iPhone Duo，首先要适配好宽屏，做好这2件事。
+
+1. 放弃rpx，这种单位无法适配宽屏。另见 [不推荐使用rpx](../css/common/length.md#rpx)
+2. 宽屏下按需使用组件级左右分栏。另见 [宽屏适配指南](../adapt.md)
 
 在适配宽屏的基础之上，进一步了解 iPhone Duo的差异。
 
