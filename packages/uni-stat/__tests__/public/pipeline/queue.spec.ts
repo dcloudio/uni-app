@@ -5,6 +5,7 @@ import {
   enqueue,
   flush,
   rollback,
+  settlePendingReportGate,
   shouldFlush,
   size,
 } from '../../../src/public/pipeline/queue'
@@ -143,6 +144,84 @@ describe('pipeline/queue', () => {
       const snap2 = flush()!
       expect(snap2['1']).toHaveLength(1)
       expect((snap2['1'][0] as { e: string }).e).toBe('b')
+    })
+  })
+
+  describe('控制结果未知时的事件', () => {
+    test('待判定持久数据不超过一条事件的大小预算，也不裁剪历史队列', () => {
+      configure({ maxEvents: 3, singleEventMaxBytes: 200 })
+      const history = Array.from({ length: 3 }, () =>
+        makeEvt('21', { e_v: 'a'.repeat(150) })
+      )
+      for (const event of history) enqueue(event)
+      for (let i = 0; i < 3; i++)
+        enqueue(makeEvt('1', { e_v: 'b'.repeat(150) }), true)
+      const persisted = storage.get<Record<string, StatData[]>>('queue')!
+      expect(
+        JSON.stringify(persisted.__pending_report_gate__).length
+      ).toBeLessThanOrEqual(202)
+      expect(persisted['21']).toEqual(history)
+    })
+
+    test('待判定事件超限不裁剪历史队列，确认关闭后历史事件完整保留', () => {
+      configure({ maxEvents: 3 })
+      const history = ['a', 'b', 'c'].map((e) => makeEvt('21', { e }))
+      for (const event of history) enqueue(event)
+      for (let i = 0; i < 4; i++) enqueue(makeEvt('1', { e: String(i) }), true)
+      settlePendingReportGate(false)
+      expect(flush()!['21']).toEqual(history)
+    })
+
+    test('待判定事件不参与 flush，确认开启后只转入一次', () => {
+      enqueue(makeEvt('1'), true)
+      expect(size()).toBe(0)
+      expect(flush()).toBeUndefined()
+      expect(settlePendingReportGate(true)).toHaveLength(1)
+      expect(settlePendingReportGate(true)).toEqual([])
+      expect(flush()!['1']).toHaveLength(1)
+      expect(flush()).toBeUndefined()
+    })
+
+    test('普通 flush 保留待判定事件，确认关闭仅清理待判定部分', () => {
+      enqueue(makeEvt('1'), true)
+      enqueue(makeEvt('21', { e_n: 'accepted' }))
+      const snapshot = flush()!
+      expect(snapshot['21']).toHaveLength(1)
+      expect(snapshot['1']).toBeUndefined()
+      rollback(snapshot)
+      expect(settlePendingReportGate(false)).toEqual([])
+      expect(flush()).toEqual(snapshot)
+    })
+
+    test('待判定事件同样遵守队列容量与单条大小限制', () => {
+      configure({ maxEvents: 2, singleEventMaxBytes: 200 })
+      enqueue(makeEvt('1'), true)
+      enqueue(makeEvt('21'), true)
+      enqueue(makeEvt('21'), true)
+      enqueue(makeEvt('21', { payload: 'a'.repeat(1000) }), true)
+      expect(settlePendingReportGate(true)).toHaveLength(2)
+      expect(size()).toBe(2)
+    })
+
+    test('确认开启合入历史队列后仍遵守原容量上限', () => {
+      configure({ maxEvents: 3 })
+      for (let i = 0; i < 3; i++) enqueue(makeEvt('21'))
+      for (let i = 0; i < 3; i++) enqueue(makeEvt('1'), true)
+      expect(size()).toBe(3)
+      settlePendingReportGate(true)
+      expect(size()).toBe(3)
+      expect(Object.values(flush()!).flat()).toHaveLength(3)
+    })
+
+    test('控制结果只处理当前统计 appid 的待判定事件', () => {
+      enqueue(makeEvt('1', { ak: 'app-a' }), true)
+      enqueue(makeEvt('1', { ak: 'app-b' }), true)
+      expect(settlePendingReportGate(false, 'app-a')).toEqual([])
+      expect(size()).toBe(0)
+      expect(settlePendingReportGate(true, 'app-b')).toEqual([
+        makeEvt('1', { ak: 'app-b' }),
+      ])
+      expect(flush()!['1']).toEqual([makeEvt('1', { ak: 'app-b' })])
     })
   })
 

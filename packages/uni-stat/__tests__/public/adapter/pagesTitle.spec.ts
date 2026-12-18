@@ -68,6 +68,8 @@ function loadVue2PagesTitle(pagesJson: unknown): {
     exports: {},
     require: (id: string) => {
       if (id === 'uni-pages?{"type":"style"}') return { default: pagesJson }
+      if (id === '../domain/pagesTitle')
+        return require('../../../src/public/domain/pagesTitle')
       throw new Error(`未提供虚拟模块：${id}`)
     },
   }

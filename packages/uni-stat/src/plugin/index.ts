@@ -19,6 +19,7 @@ import {
   shouldRunStatRuntime,
 } from './runtimeEnable'
 import { resolvePublicStatImportPath } from './statRuntime'
+import { resolvePagesTitle } from '../public/domain/pagesTitle'
 
 type StatType = 'public' | 'private'
 
@@ -45,6 +46,9 @@ const uniStatLog = once((text: string) => {
 
 /** 与 `public/config.ts#MP_WEIXIN_USE_PRELOAD_ASSETS_REPORT` 保持一致。 */
 const MP_WEIXIN_USE_PRELOAD_ASSETS_REPORT = true
+
+/** 仅替换统计模块中的可选 API 占位，避免 Vite 开发客户端提前求值 uni。 */
+const PUSH_CLIENT_ID_API = 'process.env.UNI_STAT_GET_PUSH_CLIENT_ID'
 
 /** 公有版小程序 GET 上报域名（与 `public/config.ts#IMAGE_REPORT_DEFAULTS.host` 一致）。 */
 const STAT_MP_REQUEST_DOMAIN = 'tongji-collector.dcloud.net.cn'
@@ -110,6 +114,7 @@ export default () => [
     let isEnable = false
     let shouldImportRuntime = false
     let vaporLifecycleEnabled = false
+    let pushClientIdApi = 'undefined'
     let currentPlatform = process.env.UNI_PLATFORM || ''
     const stats: Record<string, string> = {
       '@dcloudio/uni-stat': resolveBuiltIn(
@@ -141,24 +146,15 @@ export default () => [
         const platform = process.env.UNI_PLATFORM!
         currentPlatform = platform
         const titlesJson = Object.create(null)
-        parsePagesJson(inputDir, platform).pages.forEach((page: any) => {
-          const style = page.style || {}
-          const titleText =
-            // MP
-            style.navigationBarTitleText ||
-            // H5 || App
-            style.navigationBar?.titleText ||
-            ''
-          if (titleText) {
-            titlesJson[page.path] = titleText
-          }
-        })
+        const pagesJson = parsePagesJson(inputDir, platform)
+        const ssr = isSsr(env.command, config)
+        pushClientIdApi = 'undefined'
         // 注意：勿在此对 mp- + UNI_APP_X 提前 return。
         // 提前 return 会导致后续未执行 getUniStatistics / UNI_STATISTICS_CONFIG，
         // 小程序公有版运行时 manifest（backgroundTimeout / reportInterval 等）全部丢失，仍走默认值；
         // H5 不走 mp- 分支故无此问题。标题 JSON 与统计配置在同一套 define 末尾统一注入。
         // ssr 时不开启
-        if (!isSsr(env.command, config)) {
+        if (!ssr) {
           const statConfig = getUniStatistics(inputDir, platform)
           // 始终注入完整 manifest.uniStatistics（与 enable 无关）。
           // enable 仅控制是否注入完整统计入口或 Vapor 桥接；业务手动 import 或
@@ -166,6 +162,12 @@ export default () => [
           process.env.UNI_STATISTICS_CONFIG = JSON.stringify(statConfig)
           process.env.UNI_STAT_DEBUG = statConfig.debug ? 'true' : 'false'
           statType = resolveUniStatisticsType(statConfig)
+          if (
+            statType === 'public' &&
+            statConfig.collectItems?.uniPushClientID === true
+          ) {
+            pushClientIdApi = 'uni.getPushClientId'
+          }
           // Web / 微信小程序和 Vapor App 走 route bridge；VDOM App 保持关闭。
           shouldImportRuntime = shouldAutoImportStatRuntime(inputDir, platform)
           vaporLifecycleEnabled = shouldBootstrapVaporRuntime(
@@ -214,6 +216,15 @@ export default () => [
           debug('uni:stat')('isEnable', isEnable, 'type', statType)
         }
 
+        pagesJson.pages.forEach((page: any) => {
+          const titleText =
+            !ssr && statType === 'public'
+              ? resolvePagesTitle(page.style, pagesJson.globalStyle)
+              : page.style?.navigationBarTitleText ||
+                page.style?.navigationBar?.titleText ||
+                ''
+          if (titleText) titlesJson[page.path] = titleText
+        })
         process.env.UNI_STAT_TITLE_JSON = JSON.stringify(titlesJson)
         return {
           define: {
@@ -250,26 +261,23 @@ export default () => [
         return stats[id] || null
       },
       transform(code: string, id: string) {
-        if (isEnable && vaporLifecycleEnabled && opts.filter(id)) {
-          const importPath =
-            statType === 'private'
-              ? '@dcloudio/uni-cloud-stat-vapor'
-              : resolvePublicStatImportPath(currentPlatform)
+        // 自动和手动引入均会处理实际加载的统计模块；默认关闭时不引用 Push API。
+        if (code.includes(PUSH_CLIENT_ID_API)) {
           return {
-            code: code + `;import '${importPath}';`,
+            code: code.replaceAll(PUSH_CLIENT_ID_API, pushClientIdApi),
             map: null,
           }
         }
-        if (isEnable && shouldImportRuntime && opts.filter(id)) {
-          // 新编译器只保留类型分流：
-          //   public  → @dcloudio/uni-stat-public
-          //   private → @dcloudio/uni-cloud-stat
-          //
-          // 兼容旧配置：
-          //   type 缺失时回退 version（2=private，其余=public）
+        if (
+          isEnable &&
+          (vaporLifecycleEnabled || shouldImportRuntime) &&
+          opts.filter(id)
+        ) {
           const importPath =
             statType === 'private'
-              ? '@dcloudio/uni-cloud-stat'
+              ? vaporLifecycleEnabled
+                ? '@dcloudio/uni-cloud-stat-vapor'
+                : '@dcloudio/uni-cloud-stat'
               : resolvePublicStatImportPath(currentPlatform)
           return {
             code: code + `;import '${importPath}';`,

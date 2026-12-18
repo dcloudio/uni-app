@@ -171,4 +171,43 @@ describe('public/runtime/reportGate', () => {
     expect([off, on]).toEqual([false, true])
     expect(request).toHaveBeenCalledTimes(2)
   })
+
+  test.each([
+    [0, 1],
+    [1, 0],
+  ] as const)(
+    '不同 appid 的顺序查询分别缓存：%s → %s',
+    async (first, second) => {
+      const request = jest.fn(({ data, success }) => {
+        const { ak } = JSON.parse(data.conf)
+        success({
+          statusCode: 200,
+          data: { ret: 0, enable: ak === 'app-a' ? first : second },
+        })
+      })
+      const query = (appId: string) =>
+        isReportEnabled({ appId, usv: '5.42', request, nowMs: () => NOW })
+      await expect(query('app-a')).resolves.toBe(first === 1)
+      await expect(query('app-b')).resolves.toBe(second === 1)
+      await expect(query('app-a')).resolves.toBe(first === 1)
+      await expect(query('app-b')).resolves.toBe(second === 1)
+      expect(request).toHaveBeenCalledTimes(2)
+    }
+  )
+
+  test('同一 appid 的不同控制地址不复用缓存', async () => {
+    const request = jest.fn(({ url, success }) => {
+      success({
+        statusCode: 200,
+        data: { ret: 0, enable: url.endsWith('/other') ? 1 : 0 },
+      })
+    })
+    const opts = { appId: APP_ID, usv: '5.42', request, nowMs: () => NOW }
+    await expect(isReportEnabled(opts)).resolves.toBe(false)
+    await expect(
+      isReportEnabled({ ...opts, url: 'https://example.com/other' })
+    ).resolves.toBe(true)
+    await expect(isReportEnabled(opts)).resolves.toBe(false)
+    expect(request).toHaveBeenCalledTimes(2)
+  })
 })

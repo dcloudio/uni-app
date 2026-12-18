@@ -286,6 +286,8 @@ describe('runtime/StatApp', () => {
   })
 
   test('服务端开关关闭时不入队；缓存刷新并重新开启后恢复发送', async () => {
+    const startedAt = Date.now()
+    const clock = jest.spyOn(Date, 'now').mockReturnValue(startedAt)
     let enabled: 0 | 1 = 0
     const request = jest.fn(
       (opts: {
@@ -321,14 +323,10 @@ describe('runtime/StatApp', () => {
       expect(storage.get('queue')).toBeUndefined()
 
       enabled = 1
-      storage.set(
-        'report:control-checked-at',
-        Date.now() - REPORT_CONTROL_CACHE_TTL_MS - 1
-      )
+      clock.mockReturnValue(startedAt + REPORT_CONTROL_CACHE_TTL_MS + 1)
       app.report('gate_probe', 'refresh-switch')
       await new Promise<void>((resolve) => setTimeout(resolve, 0))
       expect(request).toHaveBeenCalledTimes(2)
-      expect(storage.get('report:control-status')).toBe(1)
       expect(http.send).not.toHaveBeenCalled()
       expect(queueMod.size()).toBe(0)
 
@@ -338,6 +336,7 @@ describe('runtime/StatApp', () => {
       expect(queueMod.size()).toBe(0)
       expect(storage.get('queue')).toBeUndefined()
     } finally {
+      clock.mockRestore()
       restoreMockUni()
     }
   })

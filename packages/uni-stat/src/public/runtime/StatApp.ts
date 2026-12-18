@@ -535,6 +535,8 @@ export class StatApp {
         rollback: queue.rollback,
         shouldFlush: queue.shouldFlush,
         size: queue.size,
+        settlePendingReportGate: (enabled) =>
+          queue.settlePendingReportGate(enabled, cfg.ak),
       },
       serializer: { handleData },
       selectChannel: () =>
