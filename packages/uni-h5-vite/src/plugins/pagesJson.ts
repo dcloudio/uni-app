@@ -149,6 +149,10 @@ ${name}.__setupPage = (com)=>setupPage(com)
 function generateCssCode(config: ResolvedConfig) {
   const define = config.define! as FEATURE_DEFINES
   const cssFiles = [H5_FRAMEWORK_STYLE_PATH + 'base.css']
+  const isWebVapor = isUniAppXWebVapor()
+  if (!isWebVapor) {
+    cssFiles.push(H5_FRAMEWORK_STYLE_PATH + 'theme-vdom.css')
+  }
   if (config.isProduction) {
     cssFiles.push(H5_FRAMEWORK_STYLE_PATH + 'shadow.css')
   }
@@ -166,7 +170,7 @@ function generateCssCode(config: ResolvedConfig) {
   }
   // x 项目按渲染模式加载唯一一份框架基础样式
   if (process.env.UNI_APP_X === 'true') {
-    if (isUniAppXWebVapor()) {
+    if (isWebVapor) {
       cssFiles.push(H5_FRAMEWORK_STYLE_PATH + 'uvue-vapor.css')
     } else {
       cssFiles.push(H5_FRAMEWORK_STYLE_PATH + 'uvue.css')
@@ -182,7 +186,7 @@ function generateCssCode(config: ResolvedConfig) {
   }
   if (define.__UNI_FEATURE_NAVIGATIONBAR_SEARCHINPUT__) {
     cssFiles.push(
-      isUniAppXWebVapor()
+      isWebVapor
         ? resolveWebVaporComponentStyle('input')!
         : BASE_COMPONENTS_STYLE_PATH + 'input.css'
     )

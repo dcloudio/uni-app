@@ -113,6 +113,12 @@ describe('Web Vapor 独立组件样式', () => {
       'overscroll-behavior': 'none',
       overflow: 'hidden',
     })
+    expect(rules.get(':where(html)')).toMatchObject({
+      'background-color': 'var(--uni-page-bg)',
+      color: 'var(--uni-text)',
+    })
+    expect(rules.get('body')).not.toHaveProperty('background-color')
+    expect(rules.get('body')).not.toHaveProperty('color')
     expect(rules.get('body')).toMatchObject({
       display: 'flex',
       'flex-direction': 'column',
