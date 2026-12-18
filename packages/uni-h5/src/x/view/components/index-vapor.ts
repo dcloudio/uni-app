@@ -44,6 +44,16 @@ export {
   UniMatchMediaElement,
   UniMatchMediaElement as UniMatchMediaElementImpl,
 } from '@dcloudio/uni-ext-component/uni-match-media/components/match-media/global.ts'
+export { default as MovableArea } from '@dcloudio/uni-ext-component/uni-movable/components/movable-area/movable-area.uvue'
+export {
+  UniMovableAreaElement,
+  UniMovableAreaElement as UniMovableAreaElementImpl,
+} from '@dcloudio/uni-ext-component/uni-movable/components/movable-area/global.ts'
+export { default as MovableView } from '@dcloudio/uni-ext-component/uni-movable/components/movable-view/movable-view.uvue'
+export {
+  UniMovableViewElement,
+  UniMovableViewElement as UniMovableViewElementImpl,
+} from '@dcloudio/uni-ext-component/uni-movable/components/movable-view/global.ts'
 export { default as Navigator } from '@dcloudio/uni-ext-component/uni-navigator/components/navigator/navigator.uvue'
 export {
   UniNavigatorElement,

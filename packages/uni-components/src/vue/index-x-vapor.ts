@@ -4,8 +4,6 @@ import Input, { UniInputElement } from './input/index-vapor'
 import Textarea, { UniTextareaElement } from './textarea/index-vapor'
 import Editor, { UniEditorElement } from './editor/index-vapor'
 import Icon, { UniIconElement } from './icon/index-vapor'
-import MovableArea, { UniMovableAreaElement } from './movable-area/index-vapor'
-import MovableView, { UniMovableViewElement } from './movable-view/index-vapor'
 import ResizeSensor from './resize-sensor/index-vapor'
 import RichText, { UniRichTextElement } from './rich-text/index-vapor'
 import ScrollView, { UniScrollViewElement } from './scroll-view/index-vapor'
@@ -26,8 +24,6 @@ export {
   Canvas,
   Editor,
   Icon,
-  MovableArea,
-  MovableView,
   ResizeSensor,
   RichText,
   ScrollView,
@@ -39,10 +35,6 @@ export {
   UniIconElement as UniIconElementImpl,
   UniImageElement,
   UniImageElement as UniImageElementImpl,
-  UniMovableAreaElement,
-  UniMovableAreaElement as UniMovableAreaElementImpl,
-  UniMovableViewElement,
-  UniMovableViewElement as UniMovableViewElementImpl,
   UniRichTextElement,
   UniRichTextElement as UniRichTextElementImpl,
   UniScrollViewElement,
