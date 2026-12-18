@@ -1513,6 +1513,30 @@
       "InnerAudioContext"
     ],
     [
+      "InstallWgt"
+    ],
+    [
+      "InstallWgtComplete"
+    ],
+    [
+      "InstallWgtErrorCode"
+    ],
+    [
+      "InstallWgtFail"
+    ],
+    [
+      "InstallWgtFailImpl"
+    ],
+    [
+      "InstallWgtOptions"
+    ],
+    [
+      "InstallWgtSuccess"
+    ],
+    [
+      "InstallWgtSuccessImpl"
+    ],
+    [
       "LegacyGetFileInfoCompleteCallback"
     ],
     [
