@@ -7002,7 +7002,7 @@ class UniLabelElement extends UniViewElement {
     return {};
   }
 }
-const t0$m = Vue.template("<div uni-label uni-view class=uni-label>", 1);
+const t0$m = Vue.template("<div uni-label uni-view>", 1);
 const _uniLabelElement = { value: "LABEL" };
 const _sfc_main$m = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
@@ -7061,15 +7061,19 @@ const _sfc_main$m = /* @__PURE__ */ Vue.defineVaporComponent({
     }
     const hoverSource = {};
     let mouseInside = false;
-    let hoverTarget = null;
-    function syncLabelHover() {
+    const hoverTarget = Vue.shallowRef(null);
+    const showPointer = Vue.computed(() => {
       var _a, _b;
+      return ((_b = (_a = hoverTarget.value) == null ? void 0 : _a.canShowPointer) == null ? void 0 : _b.call(_a)) ?? false;
+    });
+    function syncLabelHover() {
+      var _a, _b, _c;
       const next = mouseInside && !props2.disabled ? findTarget() : null;
-      if (next === hoverTarget)
+      if (next === hoverTarget.value)
         return;
-      (_a = hoverTarget == null ? void 0 : hoverTarget.setLabelHovered) == null ? void 0 : _a.call(hoverTarget, hoverSource, false);
-      hoverTarget = next;
-      (_b = hoverTarget == null ? void 0 : hoverTarget.setLabelHovered) == null ? void 0 : _b.call(hoverTarget, hoverSource, true);
+      (_b = (_a = hoverTarget.value) == null ? void 0 : _a.setLabelHovered) == null ? void 0 : _b.call(_a, hoverSource, false);
+      hoverTarget.value = next;
+      (_c = next == null ? void 0 : next.setLabelHovered) == null ? void 0 : _c.call(next, hoverSource, true);
     }
     function handleMouseenter() {
       mouseInside = true;
@@ -7109,6 +7113,7 @@ const _sfc_main$m = /* @__PURE__ */ Vue.defineVaporComponent({
     Vue.renderEffect(() => {
       const _disabled = __props.disabled;
       Vue.setProp(n0, "tabindex", _disabled ? -1 : 0);
+      Vue.setClassName(n0, Vue.unref(showPointer) ? 1 : 0, " uni-label-pointer", "uni-label");
       Vue.setAttr(n0, "aria-disabled", _disabled);
     });
     Vue.setInsertionState(n0);
@@ -11022,7 +11027,7 @@ class UniSliderElement extends UniViewElement {
   }
 }
 const t0$6 = Vue.template('<span uni-text class=slider-value style="width: 35px;font-size: 14px;align-self: center;margin-left: 5px;white-space: nowrap;"> ');
-const t1$3 = Vue.template("<div uni-slider uni-view class=container><div uni-view class=slider-track><div uni-view><div uni-view></div></div><div uni-view class=slider-handle-wrapper><div uni-view role=slider aria-orientation=horizontal></div></div></div>", 1);
+const t1$3 = Vue.template("<div uni-slider uni-view class=container><div uni-view><div uni-view><div uni-view></div></div><div uni-view class=slider-handle-wrapper><div uni-view role=slider aria-orientation=horizontal></div></div></div>", 1);
 const _uniSliderElement = { value: "SLIDER" };
 const TOUCH_THRESHOLD = 4;
 const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
@@ -11492,6 +11497,7 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
       const _props = props2;
       const _thumbTranslateX = Vue.unref(thumbTranslateX);
       const _props_disabled = _props.disabled;
+      Vue.setClassName(n5, _props_disabled ? 1 : 0, " slider-track-disabled", "slider-track");
       Vue.setClass(n2, ["slider-track-bg", _props.trackClass]);
       Vue.setClass(n1, ["slider-track-fill", [_props_disabled ? "slider-track-fill-disabled" : "", _props.trackActiveClass]]);
       Vue.setStyle(n1, { transform: `scaleX(${Vue.unref(trackActiveScaleX)})` });
@@ -12382,6 +12388,7 @@ const _sfc_main$1 = /* @__PURE__ */ Vue.defineVaporComponent({
     var _a;
     const props2 = __props;
     const { handleKeydown, handleKeyup, handleBlur } = createSpaceKeyHandlers(() => props2.disabled);
+    const { isLabelHovered, setLabelHovered } = createLabelHoverState();
     const attrs2 = Vue.useAttrs();
     attrs2.id;
     (_a = Vue.getCurrentInstance()) == null ? void 0 : _a.proxy;
@@ -12454,6 +12461,7 @@ const _sfc_main$1 = /* @__PURE__ */ Vue.defineVaporComponent({
       Vue.setClass(n0, ["uni-switch", _classes(
         [_enableTransition, "transition-enabled"],
         [_disabled, "uni-switch-disabled"],
+        [Vue.unref(isLabelHovered), "uni-switch-hover"],
         [_isChecked, "uni-switch-active"],
         [_isChecked, __props.switchActiveClass]
       )]);

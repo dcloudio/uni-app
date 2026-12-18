@@ -4,6 +4,7 @@
     :class="classes(
       [enableTransition, 'transition-enabled'],
       [disabled, 'uni-switch-disabled'],
+      [isLabelHovered, 'uni-switch-hover'],
       [isChecked, 'uni-switch-active'],
       [isChecked, switchActiveClass]
     )"
@@ -32,7 +33,7 @@
 
 <script lang="ts" setup>
   // #ifdef WEB
-  import { createSpaceKeyHandlers } from '../common.ts'
+  import { createSpaceKeyHandlers, createLabelHoverState } from '../common.ts'
   // #endif
   import { FORM_KEY, LABEL_KEY, dispatchLabelClick, registerLabelTarget, classes } from '../common.ts'
   import { UniSwitchElement } from './global.ts'
@@ -222,6 +223,11 @@
 
   // #ifdef WEB
   const { handleKeydown, handleKeyup, handleBlur } = createSpaceKeyHandlers(() => props.disabled)
+  const { isLabelHovered, setLabelHovered } = createLabelHoverState()
+  let unregisterLabelChild: (() => void) | null = null
+  // #endif
+  // #ifndef WEB
+  const isLabelHovered = false
   // #endif
 
   defineOptions({
@@ -305,10 +311,19 @@
             dispatchLabelClick(element, event)
           }
         },
+        // #ifdef WEB
+        canShowPointer: () => !props.disabled,
+        setLabelHovered,
+        // #endif
         getDisabled: () => props.disabled
     }
     if (labelCtx != null) {
+      // #ifdef WEB
+      unregisterLabelChild = labelCtx.register(target)
+      // #endif
+      // #ifndef WEB
       labelCtx.register(target)
+      // #endif
     }
     if (id != null && id.length > 0) {
       unregisterLabelTarget = registerLabelTarget(id, target)
@@ -321,9 +336,15 @@
     if (formCtx && props.name) {
       formCtx.unregisterField(props.name)
     }
+    // #ifdef WEB
+    unregisterLabelChild?.()
+    unregisterLabelChild = null
+    // #endif
+    // #ifndef WEB
     if (labelCtx != null) {
       labelCtx.unregister(id || props.name)
     }
+    // #endif
     unregisterLabelTarget?.()
     unregisterLabelTarget = null
   })
@@ -364,16 +385,20 @@
   }
 
   /* #ifdef WEB */
+  .uni-switch:not(.uni-switch-disabled) {
+    cursor: pointer;
+  }
+
   @media (hover: hover) {
     .uni-switch.transition-enabled {
       transition-property: background-color, box-shadow;
     }
 
-    :where(.uni-switch:not(.uni-switch-disabled):hover) {
+    :where(.uni-switch:not(.uni-switch-disabled):is(:hover, .uni-switch-hover)) {
       box-shadow: inset 0 0 0 999px var(--uni-hover-bg);
     }
 
-    :where(.uni-switch.uni-switch-active:not(.uni-switch-disabled):hover) {
+    :where(.uni-switch.uni-switch-active:not(.uni-switch-disabled):is(:hover, .uni-switch-hover)) {
       box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.2);
     }
   }

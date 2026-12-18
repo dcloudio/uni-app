@@ -7239,6 +7239,7 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent$2({
             dispatchLabelClick(element, event);
           }
         },
+        canShowPointer: () => !props2.disabled,
         setLabelHovered,
         getDisabled: () => props2.disabled
       };
@@ -7742,15 +7743,19 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent$2({
     }
     const hoverSource = {};
     let mouseInside = false;
-    let hoverTarget = null;
-    function syncLabelHover() {
+    const hoverTarget = shallowRef(null);
+    const showPointer = computed(() => {
       var _a, _b;
+      return ((_b = (_a = hoverTarget.value) == null ? void 0 : _a.canShowPointer) == null ? void 0 : _b.call(_a)) ?? false;
+    });
+    function syncLabelHover() {
+      var _a, _b, _c;
       const next = mouseInside && !props2.disabled ? findTarget() : null;
-      if (next === hoverTarget)
+      if (next === hoverTarget.value)
         return;
-      (_a = hoverTarget == null ? void 0 : hoverTarget.setLabelHovered) == null ? void 0 : _a.call(hoverTarget, hoverSource, false);
-      hoverTarget = next;
-      (_b = hoverTarget == null ? void 0 : hoverTarget.setLabelHovered) == null ? void 0 : _b.call(hoverTarget, hoverSource, true);
+      (_b = (_a = hoverTarget.value) == null ? void 0 : _a.setLabelHovered) == null ? void 0 : _b.call(_a, hoverSource, false);
+      hoverTarget.value = next;
+      (_c = next == null ? void 0 : next.setLabelHovered) == null ? void 0 : _c.call(next, hoverSource, true);
     }
     function handleMouseleave() {
       mouseInside = false;
@@ -7766,7 +7771,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent$2({
       _push(`<div${ssrRenderAttrs(mergeProps({
         "uni-view": "",
         tabindex: __props.disabled ? -1 : 0,
-        class: "uni-label",
+        class: ["uni-label", unref(showPointer) ? "uni-label-pointer" : ""],
         "aria-disabled": __props.disabled
       }, _attrs))}>`);
       ssrRenderSlot(_ctx.$slots, "default", {}, null, _push, _parent);
@@ -11578,6 +11583,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent$2({
             dispatchLabelClick(element, event);
           }
         },
+        canShowPointer: () => !props2.disabled && !isChecked.value,
         setLabelHovered,
         getDisabled: () => props2.disabled
       };
@@ -12208,7 +12214,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent$2({
       _push(`<div${ssrRenderAttrs(mergeProps({
         "uni-view": "",
         class: "container"
-      }, _attrs))}><div uni-view class="slider-track"><div uni-view class="${ssrRenderClass([props2.trackClass, "slider-track-bg"])}"><div uni-view class="${ssrRenderClass([[props2.disabled ? "slider-track-fill-disabled" : "", props2.trackActiveClass], "slider-track-fill"])}" style="${ssrRenderStyle({ transform: `scaleX(${unref(trackActiveScaleX)})` })}"></div></div><div uni-view class="slider-handle-wrapper" style="${ssrRenderStyle([{ "overflow": "visible", "align-self": "flex-start", "z-index": "2" }, { width: "100%", transform: `translateX(${unref(thumbTranslateX)}%)` }])}"><div uni-view${ssrRenderAttr("tabindex", props2.disabled ? -1 : 0)} role="slider"${ssrRenderAttr("aria-disabled", props2.disabled)} aria-orientation="horizontal"${ssrRenderAttr("aria-valuenow", unref(currentValue))}${ssrRenderAttr("aria-valuemin", Number.isFinite(props2.min) ? props2.min : 0)}${ssrRenderAttr("aria-valuemax", unref(effectiveMax))} class="${ssrRenderClass([props2.thumbClass, "slider-handle"])}" style="${ssrRenderStyle({ transform: `translateX(-${unref(thumbTranslateX)}%)` })}"></div></div></div>`);
+      }, _attrs))}><div uni-view class="${ssrRenderClass([{ "slider-track-disabled": props2.disabled }, "slider-track"])}"><div uni-view class="${ssrRenderClass([props2.trackClass, "slider-track-bg"])}"><div uni-view class="${ssrRenderClass([[props2.disabled ? "slider-track-fill-disabled" : "", props2.trackActiveClass], "slider-track-fill"])}" style="${ssrRenderStyle({ transform: `scaleX(${unref(trackActiveScaleX)})` })}"></div></div><div uni-view class="slider-handle-wrapper" style="${ssrRenderStyle([{ "overflow": "visible", "align-self": "flex-start", "z-index": "2" }, { width: "100%", transform: `translateX(${unref(thumbTranslateX)}%)` }])}"><div uni-view${ssrRenderAttr("tabindex", props2.disabled ? -1 : 0)} role="slider"${ssrRenderAttr("aria-disabled", props2.disabled)} aria-orientation="horizontal"${ssrRenderAttr("aria-valuenow", unref(currentValue))}${ssrRenderAttr("aria-valuemin", Number.isFinite(props2.min) ? props2.min : 0)}${ssrRenderAttr("aria-valuemax", unref(effectiveMax))} class="${ssrRenderClass([props2.thumbClass, "slider-handle"])}" style="${ssrRenderStyle({ transform: `translateX(-${unref(thumbTranslateX)}%)` })}"></div></div></div>`);
       if (props2.showValue) {
         _push(`<span uni-text flatten class="slider-value" style="width:35px;font-size:14px;align-self:center;margin-left:5px;white-space:nowrap;">${ssrInterpolate(unref(currentValue), true)}</span>`);
       } else {
@@ -13424,6 +13430,8 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent$2({
   setup(__props, { expose: __expose, emit: __emit }) {
     var _a;
     const props2 = __props;
+    const { isLabelHovered, setLabelHovered } = createLabelHoverState();
+    let unregisterLabelChild = null;
     const attrs = useAttrs$1();
     const id = attrs.id;
     const proxy = (_a = getCurrentInstance()) == null ? void 0 : _a.proxy;
@@ -13475,10 +13483,12 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent$2({
             dispatchLabelClick(element, event);
           }
         },
+        canShowPointer: () => !props2.disabled,
+        setLabelHovered,
         getDisabled: () => props2.disabled
       };
       if (labelCtx != null) {
-        labelCtx.register(target);
+        unregisterLabelChild = labelCtx.register(target);
       }
       if (id != null && id.length > 0) {
         unregisterLabelTarget = registerLabelTarget(id, target);
@@ -13489,9 +13499,8 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent$2({
       if (formCtx && props2.name) {
         formCtx.unregisterField(props2.name);
       }
-      if (labelCtx != null) {
-        labelCtx.unregister(id || props2.name);
-      }
+      unregisterLabelChild == null ? void 0 : unregisterLabelChild();
+      unregisterLabelChild = null;
       unregisterLabelTarget == null ? void 0 : unregisterLabelTarget();
       unregisterLabelTarget = null;
     });
@@ -13509,6 +13518,7 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent$2({
         class: ["uni-switch", unref(classes)(
           [unref(enableTransition), "transition-enabled"],
           [__props.disabled, "uni-switch-disabled"],
+          [unref(isLabelHovered), "uni-switch-hover"],
           [unref(isChecked), "uni-switch-active"],
           [unref(isChecked), __props.switchActiveClass]
         )],

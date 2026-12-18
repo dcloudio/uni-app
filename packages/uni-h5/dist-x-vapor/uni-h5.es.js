@@ -14950,6 +14950,7 @@ const _sfc_main$y = /* @__PURE__ */ defineVaporComponent({
             dispatchLabelClick(element, event);
           }
         },
+        canShowPointer: () => !props2.disabled,
         setLabelHovered,
         getDisabled: () => props2.disabled
       };
@@ -15425,7 +15426,7 @@ class UniLabelElement extends UniViewElement {
     return {};
   }
 }
-const t0$u = template("<div uni-label uni-view class=uni-label>", 1);
+const t0$u = template("<div uni-label uni-view>", 1);
 const _uniLabelElement = { value: "LABEL" };
 const _sfc_main$u = /* @__PURE__ */ defineVaporComponent({
   ...{
@@ -15484,15 +15485,19 @@ const _sfc_main$u = /* @__PURE__ */ defineVaporComponent({
     }
     const hoverSource = {};
     let mouseInside = false;
-    let hoverTarget = null;
-    function syncLabelHover() {
+    const hoverTarget = shallowRef(null);
+    const showPointer = computed(() => {
       var _a, _b;
+      return ((_b = (_a = hoverTarget.value) == null ? void 0 : _a.canShowPointer) == null ? void 0 : _b.call(_a)) ?? false;
+    });
+    function syncLabelHover() {
+      var _a, _b, _c;
       const next2 = mouseInside && !props2.disabled ? findTarget() : null;
-      if (next2 === hoverTarget)
+      if (next2 === hoverTarget.value)
         return;
-      (_a = hoverTarget == null ? void 0 : hoverTarget.setLabelHovered) == null ? void 0 : _a.call(hoverTarget, hoverSource, false);
-      hoverTarget = next2;
-      (_b = hoverTarget == null ? void 0 : hoverTarget.setLabelHovered) == null ? void 0 : _b.call(hoverTarget, hoverSource, true);
+      (_b = (_a = hoverTarget.value) == null ? void 0 : _a.setLabelHovered) == null ? void 0 : _b.call(_a, hoverSource, false);
+      hoverTarget.value = next2;
+      (_c = next2 == null ? void 0 : next2.setLabelHovered) == null ? void 0 : _c.call(next2, hoverSource, true);
     }
     function handleMouseenter() {
       mouseInside = true;
@@ -15536,6 +15541,7 @@ const _sfc_main$u = /* @__PURE__ */ defineVaporComponent({
     renderEffect(() => {
       const _disabled = __props.disabled;
       setProp(n0, "tabindex", _disabled ? -1 : 0);
+      setClassName(n0, unref(showPointer) ? 1 : 0, " uni-label-pointer", "uni-label");
       setAttr(n0, "aria-disabled", _disabled);
     });
     setInsertionState(n0);
@@ -19661,6 +19667,7 @@ const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
             dispatchLabelClick(element, event);
           }
         },
+        canShowPointer: () => !props2.disabled && !isChecked.value,
         setLabelHovered,
         getDisabled: () => props2.disabled
       };
@@ -19938,7 +19945,7 @@ class UniSliderElement extends UniViewElement {
   }
 }
 const t0$e = template('<span uni-text class=slider-value style="width: 35px;font-size: 14px;align-self: center;margin-left: 5px;white-space: nowrap;"> ');
-const t1$9 = template("<div uni-slider uni-view class=container><div uni-view class=slider-track><div uni-view><div uni-view></div></div><div uni-view class=slider-handle-wrapper><div uni-view role=slider aria-orientation=horizontal></div></div></div>", 1);
+const t1$9 = template("<div uni-slider uni-view class=container><div uni-view><div uni-view><div uni-view></div></div><div uni-view class=slider-handle-wrapper><div uni-view role=slider aria-orientation=horizontal></div></div></div>", 1);
 const _uniSliderElement = { value: "SLIDER" };
 const TOUCH_THRESHOLD = 4;
 const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
@@ -20488,6 +20495,7 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
       const _props = props2;
       const _thumbTranslateX = unref(thumbTranslateX);
       const _props_disabled = _props.disabled;
+      setClassName(n5, _props_disabled ? 1 : 0, " slider-track-disabled", "slider-track");
       setClass(n2, ["slider-track-bg", _props.trackClass]);
       setClass(n1, ["slider-track-fill", [_props_disabled ? "slider-track-fill-disabled" : "", _props.trackActiveClass]]);
       setStyle(n1, { transform: `scaleX(${unref(trackActiveScaleX)})` });
@@ -22018,6 +22026,8 @@ const _sfc_main$9 = /* @__PURE__ */ defineVaporComponent({
     var _a;
     const props2 = __props;
     const { handleKeydown, handleKeyup, handleBlur } = createSpaceKeyHandlers(() => props2.disabled);
+    const { isLabelHovered, setLabelHovered } = createLabelHoverState();
+    let unregisterLabelChild = null;
     const attrs2 = useAttrs$1();
     const id2 = attrs2.id;
     const proxy = (_a = getCurrentInstance()) == null ? void 0 : _a.proxy;
@@ -22076,10 +22086,12 @@ const _sfc_main$9 = /* @__PURE__ */ defineVaporComponent({
             dispatchLabelClick(element, event);
           }
         },
+        canShowPointer: () => !props2.disabled,
+        setLabelHovered,
         getDisabled: () => props2.disabled
       };
       if (labelCtx != null) {
-        labelCtx.register(target);
+        unregisterLabelChild = labelCtx.register(target);
       }
       if (id2 != null && id2.length > 0) {
         unregisterLabelTarget = registerLabelTarget(id2, target);
@@ -22090,9 +22102,8 @@ const _sfc_main$9 = /* @__PURE__ */ defineVaporComponent({
       if (formCtx && props2.name) {
         formCtx.unregisterField(props2.name);
       }
-      if (labelCtx != null) {
-        labelCtx.unregister(id2 || props2.name);
-      }
+      unregisterLabelChild == null ? void 0 : unregisterLabelChild();
+      unregisterLabelChild = null;
       unregisterLabelTarget == null ? void 0 : unregisterLabelTarget();
       unregisterLabelTarget = null;
     });
@@ -22130,6 +22141,7 @@ const _sfc_main$9 = /* @__PURE__ */ defineVaporComponent({
       setClass(n0, ["uni-switch", _classes(
         [_enableTransition, "transition-enabled"],
         [_disabled, "uni-switch-disabled"],
+        [unref(isLabelHovered), "uni-switch-hover"],
         [_isChecked, "uni-switch-active"],
         [_isChecked, __props.switchActiveClass]
       )]);

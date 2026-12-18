@@ -58,6 +58,11 @@ slider {
   color: var(--uni-secondary-text);
 }
 
+.slider-track-disabled,
+.slider-track-disabled .slider-handle {
+  cursor: not-allowed;
+}
+
 .slider-handle-wrapper {
   pointer-events: none;
 }

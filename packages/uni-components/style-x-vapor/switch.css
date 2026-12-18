@@ -11,16 +11,25 @@
   transition-property: background-color;
 }
 
+.uni-switch:not(.uni-switch-disabled) {
+  cursor: pointer;
+}
+
 @media (hover: hover) {
   .uni-switch.transition-enabled {
     transition-property: background-color, box-shadow;
   }
 
-  :where(.uni-switch:not(.uni-switch-disabled):hover) {
+  :where(.uni-switch:not(.uni-switch-disabled):is(:hover, .uni-switch-hover)) {
     box-shadow: inset 0 0 0 999px var(--uni-hover-bg);
   }
 
-  :where(.uni-switch.uni-switch-active:not(.uni-switch-disabled):hover) {
+  :where(
+      .uni-switch.uni-switch-active:not(.uni-switch-disabled):is(
+          :hover,
+          .uni-switch-hover
+        )
+    ) {
     box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.2);
   }
 }
