@@ -84,6 +84,23 @@ describe('h5 pages.json page route', () => {
     { name: 'uni-app x VDOM', uniAppX: true, vapor: false },
     { name: 'uni-app x Vapor', uniAppX: true, vapor: true },
   ])('$name 窗口显隐配置', ({ uniAppX, vapor }) => {
+    test('按渲染模式加载页面主题，蒸汽不引入旧变量', () => {
+      if (!uniAppX) delete process.env.UNI_APP_X
+      const code = transform(vapor)
+      const css = Array.from(
+        code.matchAll(/import '@dcloudio\/(uni-[^']+\.css)'/g),
+        ([, file]) =>
+          fs.readFileSync(path.resolve(__dirname, '../..', file), 'utf8')
+      ).join('\n')
+      if (vapor) {
+        expect(css).not.toMatch(/--UI-|--primary-color/)
+        expect(code).not.toContain('framework/theme-vdom.css')
+      } else {
+        expect(css).toContain('--UI-BG-0: #191919')
+        expect(css).toContain('color: var(--UI-FG-0)')
+      }
+    })
+
     test.each([
       [undefined, undefined, undefined],
       [false, undefined, false],

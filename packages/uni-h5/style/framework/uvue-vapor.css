@@ -11,6 +11,12 @@ body {
   overflow: hidden;
 }
 
+/* 默认主题放在根节点，避免 body 遮住业务在 :root 设置的背景或阻断文字颜色继承。 */
+:where(html) {
+  background-color: var(--uni-page-bg);
+  color: var(--uni-text);
+}
+
 body {
   display: flex;
   flex-direction: column;
