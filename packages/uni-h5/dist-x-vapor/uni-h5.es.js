@@ -20634,7 +20634,7 @@ class UniSliderElement extends UniViewElement {
   }
 }
 const t0$e = template('<span uni-text class=slider-value style="width: 35px;font-size: 14px;align-self: center;margin-left: 5px;white-space: nowrap;"> ');
-const t1$9 = template("<div uni-slider uni-view class=container><div uni-view class=slider-track><div uni-view><div uni-view></div></div><div uni-view class=slider-handle-wrapper><div uni-view role=slider aria-orientation=horizontal></div></div></div>", 1);
+const t1$9 = template("<div uni-slider uni-view class=container><div uni-view><div uni-view><div uni-view></div></div><div uni-view class=slider-handle-wrapper><div uni-view role=slider aria-orientation=horizontal></div></div></div>", 1);
 const _uniSliderElement = { value: "SLIDER" };
 const TOUCH_THRESHOLD = 4;
 const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
@@ -21184,6 +21184,7 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
       const _props = props2;
       const _thumbTranslateX = unref(thumbTranslateX);
       const _props_disabled = _props.disabled;
+      setClassName(n5, _props_disabled ? 1 : 0, " slider-track-disabled", "slider-track");
       setClass(n2, ["slider-track-bg", _props.trackClass]);
       setClass(n1, ["slider-track-fill", [_props_disabled ? "slider-track-fill-disabled" : "", _props.trackActiveClass]]);
       setStyle(n1, { transform: `scaleX(${unref(trackActiveScaleX)})` });
