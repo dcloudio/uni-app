@@ -9,7 +9,7 @@ HBuilderX 5.41+，App 蒸汽模式、Web 蒸汽模式和小程序内置了[颜�
 - 在 **App 和 Web 蒸汽模式**下，部分内置组件和 API 的默认样式会随预置 CSS 变量变化。例如，`--uni-primary-color` 控制 [switch](../component/switch.md) 的默认选中颜色，`--uni-modal-bg` 控制 [uni.showModal](../api/modal.md) 弹窗的默认背景色。
 - 在**小程序**中，页面和自定义组件可以使用预置 CSS 变量，但修改这些变量不会自动改变小程序原生组件和原生 API 的默认样式。
 
-修改 `--uni-text` 会改变 **Web 蒸汽模式**下 [text](../component/text.md#text-color) 组件的默认文字颜色。**App 蒸汽模式**和**小程序**的 `text` 默认文字颜色不受该变量影响。如需各端文字都随该变量变化，可以在 `text` 上显式设置 `color: var(--uni-text)`。
+修改 `--uni-text` 会改变 **Web 蒸汽模式**下 [view](../component/view.md#text-color) 和 [text](../component/text.md#text-color) 组件的默认文字颜色。**App 蒸汽模式**和**小程序**的 `text` 默认文字颜色不受该变量影响。如需各端文字都随该变量变化，可以在 `text` 上显式设置 `color: var(--uni-text)`。
 
 ## 引入 uni.css
 

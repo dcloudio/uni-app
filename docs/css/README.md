@@ -140,7 +140,7 @@ HBuilder 5.41+，Web 蒸汽模式下的子 text 也默认不继承父 view 的�
 
 uvue中文字都是要使用text组件的。
 
-虽然把文字直接写在view的text区也能运行，其实是因为编译器自动套了一层text组件。
+在 App 平台，虽然把文字直接写在view的text区也能运行，其实是因为编译器自动套了一层text组件。
 ```html
 <template>
 	<view>123</view>
@@ -164,6 +164,8 @@ uvue中文字都是要使用text组件的。
 	<view style="color:red">123</view> <!-- 文字颜色不会变，因为被套了一层text组件后，父view的样式并不能被新套的text组件继承-->
 </template>
 ```
+
+在 Web 蒸汽模式下，直接写在 `view` 中的文字使用该 `view` 的 `color`，所以上例中的 123 显示为红色。HBuilder 5.41+，`view` 的默认文字颜色为 `var(--uni-text)`。
 
 app-uvue的css的“样式不继承”规则，虽然与web有差异，其实只是更严谨。而且排错也更容易，继承样式方案经常出现子非预期的被某个父干扰样式。
 
