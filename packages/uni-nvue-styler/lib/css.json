@@ -16043,5 +16043,43 @@
         }
       }
     }
+  ],
+  "pseudoClasses": [
+    {
+      "name": ":root",
+      "uniPlatform": {
+        "app": {
+          "android": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "ios": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          },
+          "harmony": {
+            "uniVer": "√",
+            "unixVer": "x",
+            "unixVaporVer": "5.41"
+          }
+        },
+        "mp": {
+          "weixin": {
+            "uniVer": "x",
+            "unixVer": "5.41"
+          },
+          "alipay": {
+            "uniVer": "x",
+            "unixVer": "5.41"
+          }
+        },
+        "web": {
+          "uniVer": "√",
+          "unixVer": "4.0"
+        }
+      }
+    }
   ]
 }
