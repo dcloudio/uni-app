@@ -83,6 +83,11 @@ export function initScopedPreContext(
   uvueContext.VUE3 = true
 
   uvueContext.VUE3_VAPOR = process.env.UNI_APP_X_DOM2 === 'true'
+  uvueContext.APP_HARMONY_JSVM =
+    platform === 'app-harmony' &&
+    isX === true &&
+    uvueContext.VUE3_VAPOR &&
+    process.env.UNI_APP_X_HARMONY_SCRIPT_ENGINE === 'jsvm'
 
   if (isX) {
     vueContext.UNI_APP_X = true
@@ -154,12 +159,6 @@ export function initPreContext(
     preNVueContext: scopedPreNVueContext,
     preUVueContext: scopedPreUVueContext,
   } = initScopedPreContext(platform, userPreContext, utsPlatform, isX)
-  const isAppHarmonyJsvm =
-    platform === 'app-harmony' &&
-    isX === true &&
-    process.env.UNI_APP_X_DOM2 === 'true' &&
-    process.env.UNI_APP_X_HARMONY_SCRIPT_ENGINE === 'jsvm'
-  scopedPreUVueContext.APP_HARMONY_JSVM = isAppHarmonyJsvm
   extend(preVueContext, scopedPreVueContext)
   extend(preNVueContext, scopedPreNVueContext)
   extend(preUVueContext, scopedPreUVueContext)
