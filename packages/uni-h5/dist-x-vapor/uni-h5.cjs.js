@@ -8220,7 +8220,7 @@ class UniLabelElement extends UniViewElement {
     return {};
   }
 }
-const t0$k = Vue.template("<div uni-label uni-view class=uni-label>", 1);
+const t0$k = Vue.template("<div uni-label uni-view>", 1);
 const _uniLabelElement = { value: "LABEL" };
 const _sfc_main$k = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
@@ -8279,15 +8279,19 @@ const _sfc_main$k = /* @__PURE__ */ Vue.defineVaporComponent({
     }
     const hoverSource = {};
     let mouseInside = false;
-    let hoverTarget = null;
-    function syncLabelHover() {
+    const hoverTarget = Vue.shallowRef(null);
+    const showPointer = Vue.computed(() => {
       var _a, _b;
+      return ((_b = (_a = hoverTarget.value) == null ? void 0 : _a.canShowPointer) == null ? void 0 : _b.call(_a)) ?? false;
+    });
+    function syncLabelHover() {
+      var _a, _b, _c;
       const next = mouseInside && !props2.disabled ? findTarget() : null;
-      if (next === hoverTarget)
+      if (next === hoverTarget.value)
         return;
-      (_a = hoverTarget == null ? void 0 : hoverTarget.setLabelHovered) == null ? void 0 : _a.call(hoverTarget, hoverSource, false);
-      hoverTarget = next;
-      (_b = hoverTarget == null ? void 0 : hoverTarget.setLabelHovered) == null ? void 0 : _b.call(hoverTarget, hoverSource, true);
+      (_b = (_a = hoverTarget.value) == null ? void 0 : _a.setLabelHovered) == null ? void 0 : _b.call(_a, hoverSource, false);
+      hoverTarget.value = next;
+      (_c = next == null ? void 0 : next.setLabelHovered) == null ? void 0 : _c.call(next, hoverSource, true);
     }
     function handleMouseenter() {
       mouseInside = true;
@@ -8327,6 +8331,7 @@ const _sfc_main$k = /* @__PURE__ */ Vue.defineVaporComponent({
     Vue.renderEffect(() => {
       const _disabled = __props.disabled;
       Vue.setProp(n0, "tabindex", _disabled ? -1 : 0);
+      Vue.setClassName(n0, Vue.unref(showPointer) ? 1 : 0, " uni-label-pointer", "uni-label");
       Vue.setAttr(n0, "aria-disabled", _disabled);
     });
     Vue.setInsertionState(n0);
@@ -12842,6 +12847,7 @@ const _sfc_main$1 = /* @__PURE__ */ Vue.defineVaporComponent({
     var _a;
     const props2 = __props;
     const { handleKeydown, handleKeyup, handleBlur } = createSpaceKeyHandlers(() => props2.disabled);
+    const { isLabelHovered, setLabelHovered } = createLabelHoverState();
     const attrs2 = Vue.useAttrs();
     attrs2.id;
     (_a = Vue.getCurrentInstance()) == null ? void 0 : _a.proxy;
@@ -12914,6 +12920,7 @@ const _sfc_main$1 = /* @__PURE__ */ Vue.defineVaporComponent({
       Vue.setClass(n0, ["uni-switch", _classes(
         [_enableTransition, "transition-enabled"],
         [_disabled, "uni-switch-disabled"],
+        [Vue.unref(isLabelHovered), "uni-switch-hover"],
         [_isChecked, "uni-switch-active"],
         [_isChecked, __props.switchActiveClass]
       )]);

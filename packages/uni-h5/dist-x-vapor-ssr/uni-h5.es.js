@@ -8749,6 +8749,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent$2({
             dispatchLabelClick(element, event);
           }
         },
+        canShowPointer: () => !props2.disabled,
         setLabelHovered,
         getDisabled: () => props2.disabled
       };
@@ -9252,15 +9253,19 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent$2({
     }
     const hoverSource = {};
     let mouseInside = false;
-    let hoverTarget = null;
-    function syncLabelHover() {
+    const hoverTarget = shallowRef(null);
+    const showPointer = computed(() => {
       var _a, _b;
+      return ((_b = (_a = hoverTarget.value) == null ? void 0 : _a.canShowPointer) == null ? void 0 : _b.call(_a)) ?? false;
+    });
+    function syncLabelHover() {
+      var _a, _b, _c;
       const next = mouseInside && !props2.disabled ? findTarget() : null;
-      if (next === hoverTarget)
+      if (next === hoverTarget.value)
         return;
-      (_a = hoverTarget == null ? void 0 : hoverTarget.setLabelHovered) == null ? void 0 : _a.call(hoverTarget, hoverSource, false);
-      hoverTarget = next;
-      (_b = hoverTarget == null ? void 0 : hoverTarget.setLabelHovered) == null ? void 0 : _b.call(hoverTarget, hoverSource, true);
+      (_b = (_a = hoverTarget.value) == null ? void 0 : _a.setLabelHovered) == null ? void 0 : _b.call(_a, hoverSource, false);
+      hoverTarget.value = next;
+      (_c = next == null ? void 0 : next.setLabelHovered) == null ? void 0 : _c.call(next, hoverSource, true);
     }
     function handleMouseleave() {
       mouseInside = false;
@@ -9276,7 +9281,7 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent$2({
       _push(`<div${ssrRenderAttrs(mergeProps({
         "uni-view": "",
         tabindex: __props.disabled ? -1 : 0,
-        class: "uni-label",
+        class: ["uni-label", unref(showPointer) ? "uni-label-pointer" : ""],
         "aria-disabled": __props.disabled
       }, _attrs))}>`);
       ssrRenderSlot(_ctx.$slots, "default", {}, null, _push, _parent);
@@ -12401,6 +12406,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent$2({
             dispatchLabelClick(element, event);
           }
         },
+        canShowPointer: () => !props2.disabled && !isChecked.value,
         setLabelHovered,
         getDisabled: () => props2.disabled
       };
@@ -14215,6 +14221,8 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent$2({
   setup(__props, { expose: __expose, emit: __emit }) {
     var _a;
     const props2 = __props;
+    const { isLabelHovered, setLabelHovered } = createLabelHoverState();
+    let unregisterLabelChild = null;
     const attrs = useAttrs$1();
     const id = attrs.id;
     const proxy = (_a = getCurrentInstance()) == null ? void 0 : _a.proxy;
@@ -14266,10 +14274,12 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent$2({
             dispatchLabelClick(element, event);
           }
         },
+        canShowPointer: () => !props2.disabled,
+        setLabelHovered,
         getDisabled: () => props2.disabled
       };
       if (labelCtx != null) {
-        labelCtx.register(target);
+        unregisterLabelChild = labelCtx.register(target);
       }
       if (id != null && id.length > 0) {
         unregisterLabelTarget = registerLabelTarget(id, target);
@@ -14280,9 +14290,8 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent$2({
       if (formCtx && props2.name) {
         formCtx.unregisterField(props2.name);
       }
-      if (labelCtx != null) {
-        labelCtx.unregister(id || props2.name);
-      }
+      unregisterLabelChild == null ? void 0 : unregisterLabelChild();
+      unregisterLabelChild = null;
       unregisterLabelTarget == null ? void 0 : unregisterLabelTarget();
       unregisterLabelTarget = null;
     });
@@ -14300,6 +14309,7 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent$2({
         class: ["uni-switch", unref(classes)(
           [unref(enableTransition), "transition-enabled"],
           [__props.disabled, "uni-switch-disabled"],
+          [unref(isLabelHovered), "uni-switch-hover"],
           [unref(isChecked), "uni-switch-active"],
           [unref(isChecked), __props.switchActiveClass]
         )],

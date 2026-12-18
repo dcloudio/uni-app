@@ -25,15 +25,15 @@
   font-family: uni-icon;
 }
 
+:is(.uni-checkbox, .uni-checkbox-view)[aria-disabled='false'] {
+  cursor: pointer;
+}
+
 @media (hover: hover) {
-  .uni-checkbox-view:not(.uni-checkbox-disabled):not(
-      .uni-checkbox-active
-    ):hover,
-  .uni-checkbox:hover
-    > .uni-checkbox-view:not(.uni-checkbox-disabled):not(.uni-checkbox-active),
-  .uni-checkbox-view.uni-checkbox-hover:not(.uni-checkbox-disabled):not(
-      .uni-checkbox-active
-    ) {
+  /* 选中后仍可取消勾选，悬停样式保持单类优先级，允许外部类自定义边框。 */
+  .uni-checkbox-view:where(:not(.uni-checkbox-disabled):hover),
+  :where(.uni-checkbox[aria-disabled='false']:hover) > .uni-checkbox-view,
+  .uni-checkbox-view:where(.uni-checkbox-hover:not(.uni-checkbox-disabled)) {
     border-color: var(--uni-primary-color);
   }
 }
