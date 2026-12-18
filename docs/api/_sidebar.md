@@ -69,6 +69,7 @@
   * [判断是否为模拟器](is-simulator.md)
   * [获取无障碍服务信息](get-accessibility-info.md)
   * [获取电池电量信息](get-battery-info.md)
+  * [获取折叠屏信息](fold-state.md)
   * [剪切板](clipboard.md)
   * [打电话](make-phone-call.md)
   * [手机联系人](contact.md)
