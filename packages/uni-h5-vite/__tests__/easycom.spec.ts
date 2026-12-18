@@ -573,7 +573,7 @@ describe('h5 easycom', () => {
     )
   })
 
-  test.each(['swiper', 'swiper-item'])(
+  test.each(['swiper', 'swiper-item', 'movable-area', 'movable-view'])(
     'Web Vapor 为 %s 加载新组件样式',
     (name) => {
       delete process.env.UNI_HX_VERSION_DEV

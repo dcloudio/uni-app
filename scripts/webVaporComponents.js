@@ -140,8 +140,7 @@ async function prepareWebVaporComponents({
 
 async function syncWebVaporComponents() {
   const extApiDir = resolveWebVaporSourceDir(path.resolve(__dirname, '..'))
-  // 没有外部源码时沿用仓库中的生成文件，普通包构建不强制依赖外部仓库。
-  if (!fs.existsSync(extApiDir)) return
+  if (!extApiDir) return
   const {
     initScopedPreContext,
   } = require('../packages/uni-cli-shared/dist/preprocess/context')

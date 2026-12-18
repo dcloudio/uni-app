@@ -6,6 +6,7 @@ import ts from 'typescript'
 import {
   resolveWebVaporComponents,
   resolveWebVaporFrameworkComponents,
+  resolveWebVaporSourceDir,
 } from '../webVaporComponentConfig'
 import {
   UVUE_VAPOR_WEB_EASYCOMS,
@@ -765,5 +766,50 @@ test.each([true, false])('swiper 的事件 JSON 兼容 Web Vapor=%s', (vapor) =>
   for (const [event, type, detail] of events) {
     expect(event instanceof CustomEvent).toBe(true)
     expect(JSON.parse(JSON.stringify(event))).toEqual({ type, detail })
+  }
+})
+
+test.each([
+  ['movable-area', 'MovableArea'],
+  ['movable-view', 'MovableView'],
+])('Web Vapor 从 uni-movable 导出 %s 和 Element', (name, component) => {
+  const root = path.resolve(__dirname, '../..')
+  const entry = fs.readFileSync(
+    path.join(root, 'packages/uni-h5/src/x/view/components/index-vapor.ts'),
+    'utf8'
+  )
+  const dir = `@dcloudio/uni-ext-component/uni-movable/components/${name}`
+  expect(resolveWebVaporFrameworkComponents(root)).not.toContain(name)
+  expect(entry).toContain(
+    `default as ${component} } from '${dir}/${name}.uvue'`
+  )
+  expect(entry).toContain(
+    `Uni${component}Element as Uni${component}ElementImpl`
+  )
+  expect(entry).toContain(`from '${dir}/global.ts'`)
+  expect(UVUE_VAPOR_WEB_EASYCOMS).toContain(name)
+  expect(UVUE_VAPOR_WEB_STYLE_COMPONENTS).toContain(name)
+})
+
+test('仅显式配置 Web 组件目录时同步，忽略相邻仓库和 API 目录', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'web [组件] (ci)-'))
+  const next = path.join(root, 'uni-app-next')
+  const env = process.env
+  try {
+    process.env = { ...env }
+    delete process.env.UNI_APP_WEB_COMPONENTS_DIR
+    delete process.env.UNI_APP_EXT_API_DIR
+    const source = path.join(root, 'uni-app/src/uni_modules')
+    fs.ensureDirSync(source)
+    expect(resolveWebVaporSourceDir(next)).toBeUndefined()
+    process.env.UNI_APP_EXT_API_DIR = source
+    expect(resolveWebVaporSourceDir(next)).toBeUndefined()
+    const merged = path.join(root, 'dcloud-uts/uni_modules')
+    fs.ensureDirSync(merged)
+    process.env.UNI_APP_WEB_COMPONENTS_DIR = merged
+    expect(resolveWebVaporSourceDir(next)).toBe(merged)
+  } finally {
+    process.env = env
+    fs.removeSync(root)
   }
 })

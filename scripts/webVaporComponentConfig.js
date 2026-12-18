@@ -6,26 +6,26 @@ const { hyphenate } = require('@vue/shared')
 
 // 两阶段可能从不同仓库启动；统一读取 next 的配置，并以 next 为相对路径基准。
 function resolveWebVaporSourceDir(nextDir) {
+  let configuredDir = process.env.UNI_APP_WEB_COMPONENTS_DIR
   const envFile = path.resolve(nextDir, '.env')
-  const env = fs.existsSync(envFile)
-    ? require('dotenv').parse(fs.readFileSync(envFile))
-    : {}
-  // 专用配置优先，保留原有 Web 同步变量；原生 UNI_EXT_API_DIR 不参与选择。
-  const configuredDir =
-    (process.env.UNI_APP_WEB_COMPONENTS_DIR ??
-      env.UNI_APP_WEB_COMPONENTS_DIR) ||
-    (process.env.UNI_APP_EXT_API_DIR ?? env.UNI_APP_EXT_API_DIR)
-  const sourceDir = path.resolve(
-    nextDir,
-    configuredDir || '../uni-app/src/uni_modules'
-  )
-  // 仅默认源码缺失时允许沿用已提交产物，显式配置错误不能静默回退。
-  if (
-    configuredDir &&
-    !fs.statSync(sourceDir, { throwIfNoEntry: false })?.isDirectory()
-  ) {
+  if (configuredDir === undefined && fs.existsSync(envFile)) {
+    configuredDir = require('dotenv').parse(
+      fs.readFileSync(envFile)
+    ).UNI_APP_WEB_COMPONENTS_DIR
+  }
+  // 只有显式指定的完整源码才允许覆盖已提交的组件和名单。
+  if (!configuredDir) return
+  const sourceDir = path.resolve(nextDir, configuredDir)
+  if (!fs.statSync(sourceDir, { throwIfNoEntry: false })?.isDirectory()) {
     throw new Error(`Web 组件源码目录不存在或不是目录：${sourceDir}`)
   }
+  // 配置指向已同步副本时，两阶段都保留现有产物，避免自拷贝清空源码。
+  const outputDir = path.resolve(nextDir, 'uni-ext-api/uni_modules')
+  if (
+    fs.existsSync(outputDir) &&
+    fs.realpathSync.native(sourceDir) === fs.realpathSync.native(outputDir)
+  )
+    return
   return sourceDir
 }
 
