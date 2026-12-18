@@ -487,17 +487,7 @@ describe('ordinary subpackage dependency chunks', () => {
       modules['node_modules/runtime/index.js'] =
         'export class UTSJSONObject { constructor(obj) { Object.assign(this, obj) } }'
       const { chunks } = await build()
-      for (const chunk of chunks) {
-        const file = path.join(inputDir, chunk.fileName)
-        fs.mkdirSync(path.dirname(file), { recursive: true })
-        fs.writeFileSync(file, chunk.code)
-      }
-      expect(
-        execFileSync(process.execPath, ['-p', "require('./app.js').answer"], {
-          cwd: inputDir,
-          encoding: 'utf8',
-        }).trim()
-      ).toBe('42')
+      expect(evaluateChunks(chunks, "require('./app.js').answer")).toBe('42')
     }
   )
 
@@ -559,7 +549,12 @@ describe('ordinary subpackage dependency chunks', () => {
     return execFileSync(
       process.execPath,
       ['-p', `globalThis.registerMiniProgram = () => {}; ${expression}`],
-      { cwd: inputDir, encoding: 'utf8' }
+      // node -p 会在强制彩色输出时给数字和布尔值添加 ANSI 转义序列。
+      {
+        cwd: inputDir,
+        encoding: 'utf8',
+        env: { ...process.env, FORCE_COLOR: '0' },
+      }
     ).trim()
   }
 
