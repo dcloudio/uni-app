@@ -205,7 +205,7 @@ class ElfDynamicParser {
 
       const value = is64 ? this.u64(p + 8) : BigInt(this.u32(p + 4))
 
-      if (tag === 0n) {
+      if (tag === BigInt(DT.NULL)) {
         terminated = true
         break
       }
