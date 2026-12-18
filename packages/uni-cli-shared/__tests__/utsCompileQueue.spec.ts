@@ -170,7 +170,8 @@ describe.each(['app-android', 'app-ios', 'app-harmony'] as const)(
       const changes = [entry, source, entry, source]
       const counts: number[] = []
       const errors: boolean[] = []
-      let timer: ReturnType<typeof setInterval> | undefined
+      let pendingFile: string | undefined
+      let timer: ReturnType<typeof setTimeout> | undefined
       let timeout: ReturnType<typeof setTimeout> | undefined
       const watcher = watch({
         input: entry,
@@ -178,7 +179,12 @@ describe.each(['app-android', 'app-ios', 'app-harmony'] as const)(
         output: { dir: path.join(inputDir, 'dist'), format: 'es' },
         watch: { chokidar: { usePolling: true, interval: 10 } },
       })
-      watcher.on('change', () => clearInterval(timer))
+      watcher.on('change', (id) => {
+        if (pendingFile === normalizePath(id)) {
+          clearTimeout(timer)
+          pendingFile = undefined
+        }
+      })
       try {
         await new Promise<void>((resolve, reject) => {
           timeout = setTimeout(() => reject(new Error('插件热更超时')), 3000)
@@ -188,12 +194,20 @@ describe.each(['app-android', 'app-ios', 'app-harmony'] as const)(
               reject(event.error)
             } else if (event.code === 'BUNDLE_END') {
               await event.result.close()
+              // 同一文件可能触发多次通知，只有收到预期文件的变更才推进下一轮。
+              if (pendingFile) return
               counts.push(compile.mock.calls.length)
               errors.push(hasUTSPluginCompileErrors())
               const file = changes.shift()
               if (file) {
+                pendingFile = normalizePath(file)
                 const text = changes.length ? '\n' : '\n// fixed'
-                timer = setInterval(() => fs.appendFileSync(file, text), 20)
+                const write = () => {
+                  fs.appendFileSync(file, text)
+                  // 首次写入可能早于监听就绪，未收到通知时再重试。
+                  timer = setTimeout(write, 500)
+                }
+                timer = setTimeout(write, 20)
               } else {
                 resolve()
               }
@@ -206,7 +220,7 @@ describe.each(['app-android', 'app-ios', 'app-harmony'] as const)(
           errMsg: '',
         })
       } finally {
-        clearInterval(timer)
+        clearTimeout(timer)
         clearTimeout(timeout)
         await watcher.close()
       }
