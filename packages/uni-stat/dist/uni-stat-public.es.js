@@ -1192,6 +1192,19 @@ function clearEntry() {
     storage.remove(KEY_ENTRY);
 }
 
+/** Vue2 虚拟模块与 Vue3 编译插件共用的标题优先级：页面配置优先，再回退全局配置。 */
+function resolvePagesTitle(style, globalStyle) {
+    var _a;
+    for (const item of [style, globalStyle]) {
+        const title = (item === null || item === void 0 ? void 0 : item.navigationBarTitleText) ||
+            (item === null || item === void 0 ? void 0 : item.defaultTitle) ||
+            ((_a = item === null || item === void 0 ? void 0 : item.navigationBar) === null || _a === void 0 ? void 0 : _a.titleText);
+        if (typeof title === 'string' && title)
+            return title;
+    }
+    return '';
+}
+
 /**
  * pages.json 导航栏标题解析（ttpj 数据源）。
  *
@@ -1216,20 +1229,10 @@ function buildVue2TitleMapFromUniPages() {
         if (!pagesTitle || typeof pagesTitle !== 'object')
             return titleMap;
         const globalStyle = pagesTitle.globalStyle || {};
-        const globalNavigationBar = globalStyle.navigationBar;
-        const globalTitle = globalStyle.navigationBarTitleText ||
-            globalStyle.defaultTitle ||
-            (globalNavigationBar === null || globalNavigationBar === void 0 ? void 0 : globalNavigationBar.titleText) ||
-            '';
         const addPage = (path, pageStyle, root = '') => {
             if (typeof path !== 'string' || !path)
                 return;
-            const style = pageStyle || {};
-            const navigationBar = style.navigationBar;
-            const titleText = style.navigationBarTitleText ||
-                style.defaultTitle ||
-                (navigationBar === null || navigationBar === void 0 ? void 0 : navigationBar.titleText) ||
-                globalTitle;
+            const titleText = resolvePagesTitle(pageStyle, globalStyle);
             if (typeof titleText === 'string' && titleText) {
                 const route = root
                     ? `${root.replace(/^\/|\/$/g, '')}/${path.replace(/^\//, '')}`
@@ -2273,7 +2276,12 @@ function getPushClientId(opts = {}) {
             return;
         }
         const u = getUni$8();
-        if (!u || typeof u.getPushClientId !== 'function') {
+        const request = typeof (u === null || u === void 0 ? void 0 : u.getPushClientId) === 'function'
+            ? u.getPushClientId
+            : tryRun(
+            // Vue3 编译器仅在显式开启 CID 时替换为 API；Vue2 继续使用宿主 API。
+            () => process.env.UNI_STAT_GET_PUSH_CLIENT_ID, undefined);
+        if (typeof request !== 'function') {
             resolve({ ok: false, cid: '', reason: 'unsupported' });
             return;
         }
@@ -2285,7 +2293,7 @@ function getPushClientId(opts = {}) {
             resolve(r);
         };
         const timer = setTimeout(() => finish({ ok: false, cid: '', reason: 'timeout' }), timeoutMs);
-        tryRun(() => u.getPushClientId({
+        tryRun(() => request.call(u, {
             success: (res) => {
                 clearTimeout(timer);
                 const cid = typeof (res === null || res === void 0 ? void 0 : res.cid) === 'string' ? res.cid : '';
@@ -4518,7 +4526,7 @@ function createCollector(deps) {
     let flushAfterCurrent = false;
     /** flush 进行中又收到强制 flush 时，完成后再检查一次新入队数据。 */
     let forceFlushAfterCurrent = false;
-    /** 服务端开关尚未返回时暂存已构建事件；不打印、不落盘。 */
+    /** 等待开关结果时的内存暂存；首次访问信号另由生产队列持久化。 */
     let pendingReports = [];
     /** undefined 表示首次服务端开关查询尚未完成。 */
     let reportEnabled = deps.isReportEnabled
@@ -4592,11 +4600,19 @@ function createCollector(deps) {
         }, undefined);
     }
     function applyReportEnabled(enabled) {
+        var _a, _b, _c, _d, _e;
         reportEnabled = enabled;
         if (!enabled || destroyed) {
             pendingReports = [];
+            if (!destroyed)
+                (_b = (_a = deps.queue).settlePendingReportGate) === null || _b === void 0 ? void 0 : _b.call(_a, false);
             return enabled;
         }
+        const persisted = (_e = (_d = (_c = deps.queue).settlePendingReportGate) === null || _d === void 0 ? void 0 : _d.call(_c, true)) !== null && _e !== void 0 ? _e : [];
+        for (const data of persisted)
+            logCollect(data);
+        if (persisted.length && deps.queue.shouldFlush())
+            triggerAutoFlush();
         const pending = pendingReports;
         pendingReports = [];
         for (const data of pending)
@@ -4639,13 +4655,21 @@ function createCollector(deps) {
                 enqueueReport(data);
             return;
         }
-        // 首次未知或当前关闭时，只在内存里暂存到本轮开关判断结束：仍关闭则静默
-        // 丢弃；缓存刷新后已开启则保留当前触发事件，避免重新开启后的首条数据丢失。
+        // 仅未知状态的首次访问信号需要持久化，避免基线已落库后丢失唯一的新增事件。
+        // 其余事件沿用内存暂存，已知关闭时不写队列，仍查询开关以支持后续重新开启。
         const data = prepareReport(input);
         if (data) {
-            if (pendingReports.length >= QUEUE_MAX_EVENTS)
-                pendingReports.shift();
-            pendingReports.push(data);
+            if (reportEnabled === undefined &&
+                data.lt === LT.Launch &&
+                data.lvts === 0 &&
+                deps.queue.settlePendingReportGate) {
+                deps.queue.enqueue(omitEmptyStringFieldsForUpload(data), true);
+            }
+            else {
+                if (pendingReports.length >= QUEUE_MAX_EVENTS)
+                    pendingReports.shift();
+                pendingReports.push(data);
+            }
         }
         void checkReportEnabled();
     }
@@ -4726,9 +4750,11 @@ function createCollector(deps) {
     function flushImpl() {
         return __awaiter(this, arguments, void 0, function* (force = false) {
             var _a, _b, _c, _d, _e;
+            if (destroyed)
+                return;
             if (!deps.queue.shouldFlush(force))
                 return;
-            // 显式 flush 可能紧跟首次 report；先等开关结果，让允许上报时的内存暂存
+            // 显式 flush 可能紧跟首次 report；先等开关结果，让允许上报时的待判定事件
             // 完成入队，也确保关闭态不会继续触发网络探测。
             if (checkingReportGate && !(yield checkingReportGate))
                 return;
@@ -4753,6 +4779,8 @@ function createCollector(deps) {
                     return;
                 }
             }
+            if (destroyed)
+                return;
             const snapshot = deps.queue.flush();
             if (!snapshot)
                 return;
@@ -4874,8 +4902,12 @@ function createCollector(deps) {
      */
     function recoverRetryImpl() {
         return __awaiter(this, void 0, void 0, function* () {
+            if (destroyed)
+                return;
             const enabled = checkReportEnabled();
             if (enabled !== true && (enabled === false || !(yield enabled)))
+                return;
+            if (destroyed)
                 return;
             const items = deps.retry.loadAll();
             if (items.length === 0)
@@ -6199,6 +6231,14 @@ const REPORT_STATUS_KEY = 'report:control-status';
 const REPORT_STATUS_TIME_KEY = 'report:control-checked-at';
 /** 不同 appid / 控制地址之间不得共享正在进行的请求结果。 */
 const refreshing = new Map();
+/** 常规接入沿用旧缓存；手动指定 appid 或控制地址时分别存储，避免串用。 */
+function cacheSuffix(opts) {
+    var _a;
+    const url = (_a = opts.url) !== null && _a !== void 0 ? _a : REPORT_CONTROL_URL;
+    return opts.appId === getAppId$1() && url === REPORT_CONTROL_URL
+        ? ''
+        : `:${JSON.stringify([url, opts.appId])}`;
+}
 function refreshKey(opts) {
     var _a;
     return `${(_a = opts.url) !== null && _a !== void 0 ? _a : REPORT_CONTROL_URL}\n${opts.appId}\n${opts.usv}`;
@@ -6291,9 +6331,10 @@ function refreshStatus(opts, checkedAt) {
     const current = requestStatus(opts, checkedAt).then((status) => {
         if (status === undefined)
             return true;
+        const suffix = cacheSuffix(opts);
         storage.batchSet({
-            [REPORT_STATUS_KEY]: status,
-            [REPORT_STATUS_TIME_KEY]: checkedAt,
+            [REPORT_STATUS_KEY + suffix]: status,
+            [REPORT_STATUS_TIME_KEY + suffix]: checkedAt,
         });
         return status === 1;
     });
@@ -6315,8 +6356,9 @@ function isReportEnabled(opts) {
     return __awaiter(this, void 0, void 0, function* () {
         var _a, _b;
         const now = ((_a = opts.nowMs) !== null && _a !== void 0 ? _a : Date.now)();
-        const status = normalizeStatus(storage.get(REPORT_STATUS_KEY));
-        const checkedAt = normalizeTime(storage.get(REPORT_STATUS_TIME_KEY));
+        const suffix = cacheSuffix(opts);
+        const status = normalizeStatus(storage.get(REPORT_STATUS_KEY + suffix));
+        const checkedAt = normalizeTime(storage.get(REPORT_STATUS_TIME_KEY + suffix));
         if (status === undefined) {
             return refreshStatus(opts, now);
         }
@@ -6357,9 +6399,11 @@ function isReportEnabled(opts) {
  *   - 持久化 key：`UNI_STAT_DATA:<appid>:queue`。
  */
 const STORAGE_KEY$1 = 'queue';
+const PENDING_REPORT_GATE = '__pending_report_gate__';
 const DEFAULT_SINGLE_EVENT_MAX_BYTES = SINGLE_EVENT_MAX_BYTES;
 const state = {
     bucket: {},
+    pendingReportGate: [],
     lastFlushAt: 0,
 };
 let intervalSec = REPORT_INTERVAL_SEC;
@@ -6425,12 +6469,17 @@ function enforceCapacity() {
  * 持久化当前内存桶。失败仅打日志，不影响主流程。
  */
 function persistBucket() {
-    if (Object.keys(state.bucket).length === 0) {
+    if (Object.keys(state.bucket).length === 0 &&
+        state.pendingReportGate.length === 0) {
         storage.remove(STORAGE_KEY$1);
         return;
     }
     try {
-        storage.set(STORAGE_KEY$1, state.bucket);
+        storage.set(STORAGE_KEY$1, state.pendingReportGate.length
+            ? Object.assign({}, state.bucket, {
+                [PENDING_REPORT_GATE]: state.pendingReportGate,
+            })
+            : state.bucket);
     }
     catch (e) {
         logger.warn('[uni统计 2.0] queue persist failed', e);
@@ -6454,6 +6503,10 @@ function restoreOnce() {
         const arr = persisted[lt];
         if (!Array.isArray(arr) || arr.length === 0)
             continue;
+        if (lt === PENDING_REPORT_GATE) {
+            state.pendingReportGate.push(...arr);
+            continue;
+        }
         if (!state.bucket[lt])
             state.bucket[lt] = [];
         state.bucket[lt].push(...arr);
@@ -6468,13 +6521,14 @@ function restoreOnce() {
  * 进了桶最终一定打不出去（无论怎么切片都会顶满 GET URL），还会污染 retry 队列。
  * 典型源头：业务方在 `key/value` 里塞了 base64 图片 / 大段 JSON / 长 stack 等。
  */
-function enqueue(data) {
+function enqueue(data, pendingReportGate = false) {
     var _a;
     if (!data || typeof data !== 'object')
         return;
     const lt = String((_a = data.lt) !== null && _a !== void 0 ? _a : '');
     if (!lt) {
-        logger.warn('[uni统计 2.0] enqueue dropped: missing lt', data);
+        if (!pendingReportGate)
+            logger.warn('[uni统计 2.0] enqueue dropped: missing lt', data);
         return;
     }
     let serialized = '';
@@ -6482,19 +6536,51 @@ function enqueue(data) {
         serialized = JSON.stringify(data);
     }
     catch (e) {
-        logger.warn('[uni统计 2.0] enqueue dropped: stringify failed', e);
+        if (!pendingReportGate)
+            logger.warn('[uni统计 2.0] enqueue dropped: stringify failed', e);
         return;
     }
     if (serialized.length > singleEventMaxBytes) {
-        logger.warn('[uni统计 2.0] enqueue dropped: single event too large', 'lt=' + lt, 'bytes=' + serialized.length, 'limit=' + singleEventMaxBytes);
+        if (!pendingReportGate)
+            logger.warn('[uni统计 2.0] enqueue dropped: single event too large', 'lt=' + lt, 'bytes=' + serialized.length, 'limit=' + singleEventMaxBytes);
         return;
     }
     restoreOnce();
-    if (!state.bucket[lt])
-        state.bucket[lt] = [];
-    state.bucket[lt].push(data);
-    enforceCapacity();
+    if (pendingReportGate) {
+        state.pendingReportGate.push(data);
+        // 待确认的首次访问信号至多增加一条事件大小的存储预算，不挤占历史队列。
+        while (state.pendingReportGate.length > maxEvents ||
+            JSON.stringify(state.pendingReportGate).length > singleEventMaxBytes + 2) {
+            state.pendingReportGate.shift();
+        }
+    }
+    else {
+        if (!state.bucket[lt])
+            state.bucket[lt] = [];
+        state.bucket[lt].push(data);
+        enforceCapacity();
+    }
     persistBucket();
+}
+/** 同一份镜像内确认待判定事件，避免转存时重复持久化或遗漏；关闭只清除此部分。 */
+function settlePendingReportGate(enabled, appId) {
+    restoreOnce();
+    const matches = (data) => { var _a; return appId === undefined || ((_a = data.ak) !== null && _a !== void 0 ? _a : '') === appId; };
+    const pending = state.pendingReportGate.filter(matches);
+    if (pending.length === 0)
+        return [];
+    state.pendingReportGate = state.pendingReportGate.filter((data) => !matches(data));
+    if (enabled) {
+        for (const data of pending) {
+            const lt = String(data.lt);
+            if (!state.bucket[lt])
+                state.bucket[lt] = [];
+            state.bucket[lt].push(data);
+        }
+        enforceCapacity();
+    }
+    persistBucket();
+    return enabled ? pending : [];
 }
 /**
  * 是否到达 flush 阈值。
@@ -6524,7 +6610,7 @@ function flush() {
     const snapshot = state.bucket;
     state.bucket = {};
     state.lastFlushAt = nowMs();
-    storage.remove(STORAGE_KEY$1);
+    persistBucket();
     return snapshot;
 }
 /**
@@ -7061,6 +7147,7 @@ class StatApp {
                 rollback: rollback,
                 shouldFlush: shouldFlush,
                 size: size,
+                settlePendingReportGate: (enabled) => settlePendingReportGate(enabled, cfg.ak),
             },
             serializer: { handleData },
             selectChannel: () => selectChannel({

@@ -39,6 +39,7 @@ import { storage } from '../infra/storage'
 import type { StatData } from '../domain/statData'
 
 const STORAGE_KEY = 'queue'
+const PENDING_REPORT_GATE = '__pending_report_gate__'
 const DEFAULT_SINGLE_EVENT_MAX_BYTES = SINGLE_EVENT_MAX_BYTES
 
 /** 入队桶：与私有版 uniStatData 同形。 */
@@ -46,12 +47,15 @@ export type Bucket = Record<string, StatData[]>
 
 interface QueueState {
   bucket: Bucket
+  /** 控制结果未知时保存在同一持久化镜像中，暂不参与 flush。 */
+  pendingReportGate: StatData[]
   /** 上次 flush 的时间戳（ms），用于 shouldFlush 节流判断。 */
   lastFlushAt: number
 }
 
 const state: QueueState = {
   bucket: {},
+  pendingReportGate: [],
   lastFlushAt: 0,
 }
 
@@ -129,12 +133,22 @@ function enforceCapacity(): void {
  * 持久化当前内存桶。失败仅打日志，不影响主流程。
  */
 function persistBucket(): void {
-  if (Object.keys(state.bucket).length === 0) {
+  if (
+    Object.keys(state.bucket).length === 0 &&
+    state.pendingReportGate.length === 0
+  ) {
     storage.remove(STORAGE_KEY)
     return
   }
   try {
-    storage.set(STORAGE_KEY, state.bucket)
+    storage.set(
+      STORAGE_KEY,
+      state.pendingReportGate.length
+        ? Object.assign({}, state.bucket, {
+            [PENDING_REPORT_GATE]: state.pendingReportGate,
+          })
+        : state.bucket
+    )
   } catch (e) {
     logger.warn('[uni统计 2.0] queue persist failed', e)
   }
@@ -155,6 +169,10 @@ function restoreOnce(): void {
   for (const lt of Object.keys(persisted)) {
     const arr = persisted[lt]
     if (!Array.isArray(arr) || arr.length === 0) continue
+    if (lt === PENDING_REPORT_GATE) {
+      state.pendingReportGate.push(...arr)
+      continue
+    }
     if (!state.bucket[lt]) state.bucket[lt] = []
     state.bucket[lt].push(...arr)
   }
@@ -169,34 +187,73 @@ function restoreOnce(): void {
  * 进了桶最终一定打不出去（无论怎么切片都会顶满 GET URL），还会污染 retry 队列。
  * 典型源头：业务方在 `key/value` 里塞了 base64 图片 / 大段 JSON / 长 stack 等。
  */
-export function enqueue(data: StatData): void {
+export function enqueue(data: StatData, pendingReportGate = false): void {
   if (!data || typeof data !== 'object') return
   const lt = String(data.lt ?? '')
   if (!lt) {
-    logger.warn('[uni统计 2.0] enqueue dropped: missing lt', data)
+    if (!pendingReportGate)
+      logger.warn('[uni统计 2.0] enqueue dropped: missing lt', data)
     return
   }
   let serialized = ''
   try {
     serialized = JSON.stringify(data)
   } catch (e) {
-    logger.warn('[uni统计 2.0] enqueue dropped: stringify failed', e)
+    if (!pendingReportGate)
+      logger.warn('[uni统计 2.0] enqueue dropped: stringify failed', e)
     return
   }
   if (serialized.length > singleEventMaxBytes) {
-    logger.warn(
-      '[uni统计 2.0] enqueue dropped: single event too large',
-      'lt=' + lt,
-      'bytes=' + serialized.length,
-      'limit=' + singleEventMaxBytes
-    )
+    if (!pendingReportGate)
+      logger.warn(
+        '[uni统计 2.0] enqueue dropped: single event too large',
+        'lt=' + lt,
+        'bytes=' + serialized.length,
+        'limit=' + singleEventMaxBytes
+      )
     return
   }
   restoreOnce()
-  if (!state.bucket[lt]) state.bucket[lt] = []
-  state.bucket[lt].push(data)
-  enforceCapacity()
+  if (pendingReportGate) {
+    state.pendingReportGate.push(data)
+    // 待确认的首次访问信号至多增加一条事件大小的存储预算，不挤占历史队列。
+    while (
+      state.pendingReportGate.length > maxEvents ||
+      JSON.stringify(state.pendingReportGate).length > singleEventMaxBytes + 2
+    ) {
+      state.pendingReportGate.shift()
+    }
+  } else {
+    if (!state.bucket[lt]) state.bucket[lt] = []
+    state.bucket[lt].push(data)
+    enforceCapacity()
+  }
   persistBucket()
+}
+
+/** 同一份镜像内确认待判定事件，避免转存时重复持久化或遗漏；关闭只清除此部分。 */
+export function settlePendingReportGate(
+  enabled: boolean,
+  appId?: string
+): StatData[] {
+  restoreOnce()
+  const matches = (data: StatData) =>
+    appId === undefined || (data.ak ?? '') === appId
+  const pending = state.pendingReportGate.filter(matches)
+  if (pending.length === 0) return []
+  state.pendingReportGate = state.pendingReportGate.filter(
+    (data) => !matches(data)
+  )
+  if (enabled) {
+    for (const data of pending) {
+      const lt = String(data.lt)
+      if (!state.bucket[lt]) state.bucket[lt] = []
+      state.bucket[lt].push(data)
+    }
+    enforceCapacity()
+  }
+  persistBucket()
+  return enabled ? pending : []
 }
 
 /**
@@ -225,7 +282,7 @@ export function flush(): Bucket | undefined {
   const snapshot = state.bucket
   state.bucket = {}
   state.lastFlushAt = nowMs()
-  storage.remove(STORAGE_KEY)
+  persistBucket()
   return snapshot
 }
 
@@ -265,6 +322,7 @@ export function size(): number {
  */
 export function __reset(): void {
   state.bucket = {}
+  state.pendingReportGate = []
   state.lastFlushAt = 0
   intervalSec = REPORT_INTERVAL_SEC
   singleEventMaxBytes = DEFAULT_SINGLE_EVENT_MAX_BYTES

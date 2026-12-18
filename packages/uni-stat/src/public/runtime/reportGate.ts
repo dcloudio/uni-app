@@ -14,6 +14,7 @@ import {
   REPORT_CONTROL_CACHE_TTL_MS,
   REPORT_CONTROL_TIMEOUT_MS,
   REPORT_CONTROL_URL,
+  getAppId,
 } from '../config'
 import { storage } from '../infra/storage'
 import { resolveUniRuntime } from '../infra/uniRuntime'
@@ -52,6 +53,14 @@ export interface ReportGateOptions {
 
 /** 不同 appid / 控制地址之间不得共享正在进行的请求结果。 */
 const refreshing = new Map<string, Promise<boolean>>()
+
+/** 常规接入沿用旧缓存；手动指定 appid 或控制地址时分别存储，避免串用。 */
+function cacheSuffix(opts: ReportGateOptions): string {
+  const url = opts.url ?? REPORT_CONTROL_URL
+  return opts.appId === getAppId() && url === REPORT_CONTROL_URL
+    ? ''
+    : `:${JSON.stringify([url, opts.appId])}`
+}
 
 function refreshKey(opts: ReportGateOptions): string {
   return `${opts.url ?? REPORT_CONTROL_URL}\n${opts.appId}\n${opts.usv}`
@@ -150,9 +159,10 @@ function refreshStatus(
   if (inFlight) return inFlight
   const current = requestStatus(opts, checkedAt).then((status) => {
     if (status === undefined) return true
+    const suffix = cacheSuffix(opts)
     storage.batchSet({
-      [REPORT_STATUS_KEY]: status,
-      [REPORT_STATUS_TIME_KEY]: checkedAt,
+      [REPORT_STATUS_KEY + suffix]: status,
+      [REPORT_STATUS_TIME_KEY + suffix]: checkedAt,
     })
     return status === 1
   })
@@ -174,8 +184,9 @@ export async function isReportEnabled(
   opts: ReportGateOptions
 ): Promise<boolean> {
   const now = (opts.nowMs ?? Date.now)()
-  const status = normalizeStatus(storage.get(REPORT_STATUS_KEY))
-  const checkedAt = normalizeTime(storage.get(REPORT_STATUS_TIME_KEY))
+  const suffix = cacheSuffix(opts)
+  const status = normalizeStatus(storage.get(REPORT_STATUS_KEY + suffix))
+  const checkedAt = normalizeTime(storage.get(REPORT_STATUS_TIME_KEY + suffix))
 
   if (status === undefined) {
     return refreshStatus(opts, now)

@@ -9,6 +9,8 @@
  * 运行时 `getPagesJsonNavigationTitle` 为公有上报提供 pages.json 配置标题。
  */
 
+import { resolvePagesTitle } from '../domain/pagesTitle'
+
 /** VUE3 懒加载缓存；`undefined` 表示尚未解析。 */
 let titleMapCache: Record<string, string> | undefined
 
@@ -32,29 +34,13 @@ function buildVue2TitleMapFromUniPages(): Record<string, string> {
     }
     if (!pagesTitle || typeof pagesTitle !== 'object') return titleMap
     const globalStyle = pagesTitle.globalStyle || {}
-    const globalNavigationBar = globalStyle.navigationBar as
-      | Record<string, unknown>
-      | undefined
-    const globalTitle =
-      globalStyle.navigationBarTitleText ||
-      globalStyle.defaultTitle ||
-      globalNavigationBar?.titleText ||
-      ''
     const addPage = (
       path: unknown,
       pageStyle?: Record<string, unknown>,
       root = ''
     ): void => {
       if (typeof path !== 'string' || !path) return
-      const style = pageStyle || {}
-      const navigationBar = style.navigationBar as
-        | Record<string, unknown>
-        | undefined
-      const titleText =
-        (style.navigationBarTitleText as string) ||
-        (style.defaultTitle as string) ||
-        (navigationBar?.titleText as string) ||
-        globalTitle
+      const titleText = resolvePagesTitle(pageStyle, globalStyle)
       if (typeof titleText === 'string' && titleText) {
         const route = root
           ? `${root.replace(/^\/|\/$/g, '')}/${path.replace(/^\//, '')}`

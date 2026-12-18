@@ -61,7 +61,15 @@ export function getPushClientId(
       return
     }
     const u = getUni()
-    if (!u || typeof u.getPushClientId !== 'function') {
+    const request =
+      typeof u?.getPushClientId === 'function'
+        ? u.getPushClientId
+        : (tryRun(
+            // Vue3 编译器仅在显式开启 CID 时替换为 API；Vue2 继续使用宿主 API。
+            () => process.env.UNI_STAT_GET_PUSH_CLIENT_ID,
+            undefined
+          ) as unknown as UniPushApi['getPushClientId'])
+    if (typeof request !== 'function') {
       resolve({ ok: false, cid: '', reason: 'unsupported' })
       return
     }
@@ -77,7 +85,7 @@ export function getPushClientId(
     )
     tryRun(
       () =>
-        u.getPushClientId!({
+        request.call(u, {
           success: (res) => {
             clearTimeout(timer)
             const cid = typeof res?.cid === 'string' ? res.cid : ''

@@ -166,6 +166,19 @@ function resolvePublicStatImportPath(platform) {
         : PUBLIC_STAT_RUNTIME;
 }
 
+/** Vue2 虚拟模块与 Vue3 编译插件共用的标题优先级：页面配置优先，再回退全局配置。 */
+function resolvePagesTitle(style, globalStyle) {
+    var _a;
+    for (const item of [style, globalStyle]) {
+        const title = (item === null || item === void 0 ? void 0 : item.navigationBarTitleText) ||
+            (item === null || item === void 0 ? void 0 : item.defaultTitle) ||
+            ((_a = item === null || item === void 0 ? void 0 : item.navigationBar) === null || _a === void 0 ? void 0 : _a.titleText);
+        if (typeof title === 'string' && title)
+            return title;
+    }
+    return '';
+}
+
 /**
  * 解析统计版本类型（公有版 / 私有版）。
  * - 优先 `type`；缺失时回退旧版 `version`（2=private，其余=public）。
@@ -186,6 +199,8 @@ const uniStatLog = once((text) => {
 });
 /** 与 `public/config.ts#MP_WEIXIN_USE_PRELOAD_ASSETS_REPORT` 保持一致。 */
 const MP_WEIXIN_USE_PRELOAD_ASSETS_REPORT = true;
+/** 仅替换统计模块中的可选 API 占位，避免 Vite 开发客户端提前求值 uni。 */
+const PUSH_CLIENT_ID_API = 'process.env.UNI_STAT_GET_PUSH_CLIENT_ID';
 /** 公有版小程序 GET 上报域名（与 `public/config.ts#IMAGE_REPORT_DEFAULTS.host` 一致）。 */
 const STAT_MP_REQUEST_DOMAIN = 'tongji-collector.dcloud.net.cn';
 const STAT_MP_DOMAIN_DOC_URL = 'https://uniapp.dcloud.net.cn/uni-stat-public.html';
@@ -243,6 +258,7 @@ var index = () => [
         let isEnable = false;
         let shouldImportRuntime = false;
         let vaporLifecycleEnabled = false;
+        let pushClientIdApi = 'undefined';
         let currentPlatform = process.env.UNI_PLATFORM || '';
         const stats = {
             '@dcloudio/uni-stat': uniCliShared.resolveBuiltIn('@dcloudio/uni-stat/dist/uni-stat.es.js'),
@@ -255,7 +271,7 @@ var index = () => [
             name: 'uni:stat',
             enforce: 'pre',
             config(config, env) {
-                var _a, _b, _c, _d, _e;
+                var _a, _b, _c, _d, _e, _f;
                 if (!uniCliShared.isNormalCompileTarget()) {
                     // 不需要统计
                     return;
@@ -264,26 +280,15 @@ var index = () => [
                 const platform = process.env.UNI_PLATFORM;
                 currentPlatform = platform;
                 const titlesJson = Object.create(null);
-                uniCliShared.parsePagesJson(inputDir, platform).pages.forEach((page) => {
-                    var _a;
-                    const style = page.style || {};
-                    const titleText = 
-                    // MP
-                    style.navigationBarTitleText ||
-                        (
-                        // H5 || App
-                        (_a = style.navigationBar) === null || _a === void 0 ? void 0 : _a.titleText) ||
-                        '';
-                    if (titleText) {
-                        titlesJson[page.path] = titleText;
-                    }
-                });
+                const pagesJson = uniCliShared.parsePagesJson(inputDir, platform);
+                const ssr = uniCliShared.isSsr(env.command, config);
+                pushClientIdApi = 'undefined';
                 // 注意：勿在此对 mp- + UNI_APP_X 提前 return。
                 // 提前 return 会导致后续未执行 getUniStatistics / UNI_STATISTICS_CONFIG，
                 // 小程序公有版运行时 manifest（backgroundTimeout / reportInterval 等）全部丢失，仍走默认值；
                 // H5 不走 mp- 分支故无此问题。标题 JSON 与统计配置在同一套 define 末尾统一注入。
                 // ssr 时不开启
-                if (!uniCliShared.isSsr(env.command, config)) {
+                if (!ssr) {
                     const statConfig = uniCliShared.getUniStatistics(inputDir, platform);
                     // 始终注入完整 manifest.uniStatistics（与 enable 无关）。
                     // enable 仅控制是否注入完整统计入口或 Vapor 桥接；业务手动 import 或
@@ -291,6 +296,10 @@ var index = () => [
                     process.env.UNI_STATISTICS_CONFIG = JSON.stringify(statConfig);
                     process.env.UNI_STAT_DEBUG = statConfig.debug ? 'true' : 'false';
                     statType = resolveUniStatisticsType(statConfig);
+                    if (statType === 'public' &&
+                        ((_a = statConfig.collectItems) === null || _a === void 0 ? void 0 : _a.uniPushClientID) === true) {
+                        pushClientIdApi = 'uni.getPushClientId';
+                    }
                     // Web / 微信小程序和 Vapor App 走 route bridge；VDOM App 保持关闭。
                     shouldImportRuntime = shouldAutoImportStatRuntime(inputDir, platform);
                     vaporLifecycleEnabled = shouldBootstrapVaporRuntime(inputDir, platform);
@@ -333,22 +342,32 @@ var index = () => [
                     }
                     debug__default.default('uni:stat')('isEnable', isEnable, 'type', statType);
                 }
+                pagesJson.pages.forEach((page) => {
+                    var _a, _b, _c;
+                    const titleText = !ssr && statType === 'public'
+                        ? resolvePagesTitle(page.style, pagesJson.globalStyle)
+                        : ((_a = page.style) === null || _a === void 0 ? void 0 : _a.navigationBarTitleText) ||
+                            ((_c = (_b = page.style) === null || _b === void 0 ? void 0 : _b.navigationBar) === null || _c === void 0 ? void 0 : _c.titleText) ||
+                            '';
+                    if (titleText)
+                        titlesJson[page.path] = titleText;
+                });
                 process.env.UNI_STAT_TITLE_JSON = JSON.stringify(titlesJson);
                 return {
                     define: {
                         // 与 UNI_APP_NAME 同理：外层 JSON.stringify 才能得到合法的内联字符串字面量
-                        'process.env.UNI_STAT_TITLE_JSON': JSON.stringify((_a = process.env.UNI_STAT_TITLE_JSON) !== null && _a !== void 0 ? _a : '{}'),
-                        'process.env.UNI_STAT_UNI_CLOUD': JSON.stringify((_b = process.env.UNI_STAT_UNI_CLOUD) !== null && _b !== void 0 ? _b : '{}'),
+                        'process.env.UNI_STAT_TITLE_JSON': JSON.stringify((_b = process.env.UNI_STAT_TITLE_JSON) !== null && _b !== void 0 ? _b : '{}'),
+                        'process.env.UNI_STAT_UNI_CLOUD': JSON.stringify((_c = process.env.UNI_STAT_UNI_CLOUD) !== null && _c !== void 0 ? _c : '{}'),
                         // 注意：define 的 value 是「替换后的源码字面量」，必须 JSON.stringify 一次，
                         // 否则 'true' / 'false' 字符串会被当成布尔字面量替换进源码，导致
                         // dist 中 `process.env.UNI_STAT_DEBUG === 'true'` 永远等于 false（公有版调试日志失效根因）。
-                        'process.env.UNI_STAT_DEBUG': JSON.stringify((_c = process.env.UNI_STAT_DEBUG) !== null && _c !== void 0 ? _c : 'false'),
+                        'process.env.UNI_STAT_DEBUG': JSON.stringify((_d = process.env.UNI_STAT_DEBUG) !== null && _d !== void 0 ? _d : 'false'),
                         // 与 UNI_STAT_TITLE_JSON 同理：`statConfig` 已是 JSON 字符串，若不经
                         // JSON.stringify 再包一层，esbuild/vite define 会把串内 `"` 当成源码边界，
                         // 运行时替换结果残缺 → JSON.parse 失败 → readManifestStatConfig 静默回退，
                         // manifest 里的 backgroundTimeout / pageInactiveTimeout 等全部丢失（表现为默认 300/1800）。
-                        'process.env.UNI_STATISTICS_CONFIG': JSON.stringify((_d = process.env.UNI_STATISTICS_CONFIG) !== null && _d !== void 0 ? _d : '{}'),
-                        'process.env.UNI_APP_NAME': JSON.stringify((_e = process.env.UNI_APP_NAME) !== null && _e !== void 0 ? _e : ''),
+                        'process.env.UNI_STATISTICS_CONFIG': JSON.stringify((_e = process.env.UNI_STATISTICS_CONFIG) !== null && _e !== void 0 ? _e : '{}'),
+                        'process.env.UNI_APP_NAME': JSON.stringify((_f = process.env.UNI_APP_NAME) !== null && _f !== void 0 ? _f : ''),
                         'process.env.UNI_STAT_VAPOR': JSON.stringify(vaporLifecycleEnabled ? 'true' : 'false'),
                     },
                 };
@@ -357,24 +376,20 @@ var index = () => [
                 return stats[id] || null;
             },
             transform(code, id) {
-                if (isEnable && vaporLifecycleEnabled && opts.filter(id)) {
-                    const importPath = statType === 'private'
-                        ? '@dcloudio/uni-cloud-stat-vapor'
-                        : resolvePublicStatImportPath(currentPlatform);
+                // 自动和手动引入均会处理实际加载的统计模块；默认关闭时不引用 Push API。
+                if (code.includes(PUSH_CLIENT_ID_API)) {
                     return {
-                        code: code + `;import '${importPath}';`,
+                        code: code.replaceAll(PUSH_CLIENT_ID_API, pushClientIdApi),
                         map: null,
                     };
                 }
-                if (isEnable && shouldImportRuntime && opts.filter(id)) {
-                    // 新编译器只保留类型分流：
-                    //   public  → @dcloudio/uni-stat-public
-                    //   private → @dcloudio/uni-cloud-stat
-                    //
-                    // 兼容旧配置：
-                    //   type 缺失时回退 version（2=private，其余=public）
+                if (isEnable &&
+                    (vaporLifecycleEnabled || shouldImportRuntime) &&
+                    opts.filter(id)) {
                     const importPath = statType === 'private'
-                        ? '@dcloudio/uni-cloud-stat'
+                        ? vaporLifecycleEnabled
+                            ? '@dcloudio/uni-cloud-stat-vapor'
+                            : '@dcloudio/uni-cloud-stat'
                         : resolvePublicStatImportPath(currentPlatform);
                     return {
                         code: code + `;import '${importPath}';`,

@@ -55,7 +55,9 @@ export interface CollectorDeps {
   builder: { build: (ctx: EventContext) => StatData }
   /** 队列。 */
   queue: {
-    enqueue: (data: StatData) => void
+    enqueue: (data: StatData, pendingReportGate?: boolean) => void
+    /** 确认持久化的待判定事件；自定义队列未实现时沿用旧的内存暂存。 */
+    settlePendingReportGate?: (enabled: boolean) => StatData[]
     flush: () => Bucket | undefined
     rollback: (snapshot: Bucket) => void
     shouldFlush: (force?: boolean) => boolean
@@ -157,7 +159,7 @@ export function createCollector(deps: CollectorDeps): CollectorAPI {
   let flushAfterCurrent = false
   /** flush 进行中又收到强制 flush 时，完成后再检查一次新入队数据。 */
   let forceFlushAfterCurrent = false
-  /** 服务端开关尚未返回时暂存已构建事件；不打印、不落盘。 */
+  /** 等待开关结果时的内存暂存；首次访问信号另由生产队列持久化。 */
   let pendingReports: StatData[] = []
   /** undefined 表示首次服务端开关查询尚未完成。 */
   let reportEnabled: boolean | undefined = deps.isReportEnabled
@@ -241,8 +243,12 @@ export function createCollector(deps: CollectorDeps): CollectorAPI {
     reportEnabled = enabled
     if (!enabled || destroyed) {
       pendingReports = []
+      if (!destroyed) deps.queue.settlePendingReportGate?.(false)
       return enabled
     }
+    const persisted = deps.queue.settlePendingReportGate?.(true) ?? []
+    for (const data of persisted) logCollect(data)
+    if (persisted.length && deps.queue.shouldFlush()) triggerAutoFlush()
     const pending = pendingReports
     pendingReports = []
     for (const data of pending) enqueueReport(data)
@@ -284,12 +290,21 @@ export function createCollector(deps: CollectorDeps): CollectorAPI {
       if (data) enqueueReport(data)
       return
     }
-    // 首次未知或当前关闭时，只在内存里暂存到本轮开关判断结束：仍关闭则静默
-    // 丢弃；缓存刷新后已开启则保留当前触发事件，避免重新开启后的首条数据丢失。
+    // 仅未知状态的首次访问信号需要持久化，避免基线已落库后丢失唯一的新增事件。
+    // 其余事件沿用内存暂存，已知关闭时不写队列，仍查询开关以支持后续重新开启。
     const data = prepareReport(input)
     if (data) {
-      if (pendingReports.length >= QUEUE_MAX_EVENTS) pendingReports.shift()
-      pendingReports.push(data)
+      if (
+        reportEnabled === undefined &&
+        data.lt === LT.Launch &&
+        data.lvts === 0 &&
+        deps.queue.settlePendingReportGate
+      ) {
+        deps.queue.enqueue(omitEmptyStringFieldsForUpload(data), true)
+      } else {
+        if (pendingReports.length >= QUEUE_MAX_EVENTS) pendingReports.shift()
+        pendingReports.push(data)
+      }
     }
     void checkReportEnabled()
   }
@@ -365,8 +380,9 @@ export function createCollector(deps: CollectorDeps): CollectorAPI {
    * @param force 强制 flush（忽略节流阈值）。
    */
   async function flushImpl(force = false): Promise<void> {
+    if (destroyed) return
     if (!deps.queue.shouldFlush(force)) return
-    // 显式 flush 可能紧跟首次 report；先等开关结果，让允许上报时的内存暂存
+    // 显式 flush 可能紧跟首次 report；先等开关结果，让允许上报时的待判定事件
     // 完成入队，也确保关闭态不会继续触发网络探测。
     if (checkingReportGate && !(await checkingReportGate)) return
     // force=true 时 shouldFlush 恒为 true；先判空可避免网络恢复、重复 hide 等入口
@@ -387,6 +403,7 @@ export function createCollector(deps: CollectorDeps): CollectorAPI {
         return
       }
     }
+    if (destroyed) return
     const snapshot = deps.queue.flush()
     if (!snapshot) return
 
@@ -520,8 +537,10 @@ export function createCollector(deps: CollectorDeps): CollectorAPI {
    * 串行执行，失败的条目保留在队列里（不动 _id），调用方会在下次冷启再次重放。
    */
   async function recoverRetryImpl(): Promise<void> {
+    if (destroyed) return
     const enabled = checkReportEnabled()
     if (enabled !== true && (enabled === false || !(await enabled))) return
+    if (destroyed) return
     const items = deps.retry.loadAll()
     if (items.length === 0) return
     if (deps.isNetworkOffline) {
