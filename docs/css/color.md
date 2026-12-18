@@ -224,7 +224,7 @@ App端 color 样式不支持继承，
 所有元素都支持设置 color 样式，并支持继承。
 同时会设置 `currentcolor` 值，`currentcolor` 可以用作其他属性的间接值，且为其他颜色属性（如 border-color）的默认值。
 
-HBuilder 5.41+，Web 蒸汽模式下的 [text](../component/text.md#text-color) 组件默认使用 `color: var(--uni-text)`，不会自动继承父节点的文字颜色。
+HBuilder 5.41+，Web 蒸汽模式下的 [view](../component/view.md#text-color) 和 [text](../component/text.md#text-color) 组件默认使用 `color: var(--uni-text)`，不会自动继承父节点的文字颜色。
 
 
 ### 参见

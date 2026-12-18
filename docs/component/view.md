@@ -37,6 +37,12 @@ view组件是 uni-app x 最基本的视图容器，它的作用类似于HTML中�
 
 
 
+#### 默认文字颜色 @text-color
+
+HBuilder 5.41+，Web 蒸汽模式下，`view` 默认使用 `color: var(--uni-text)`，不会继承父节点的文字颜色。直接写在 `view` 中的文字（如 `<view>你好</view>`）使用该 `view` 的文字颜色。
+
+如需跨平台设置文字颜色，建议使用 [text](./text.md#text-color) 组件并在其上设置 `color`。详见[样式不继承](../css/README.md#stylenoextends)。
+
 #### App平台@app
 - HBuilder4.0以下版本`hover-class`属性App端与微信小程序效果一样，手指按下进入`hover-class`状态后，手指移动就会取消`hover-class`状态
 - HBuilder4.0及以上版本App端调整为手指在view范围内移动不会取消`hover-class`状态，手指移动到view范围之外才会取消`hover-class`状态
