@@ -386,6 +386,7 @@ const animating = ref(false)
 const autoPlayTimer = ref(0)
 
 let resizeObserver: UniResizeObserver | null = null
+let observedContent: UniElement | null = null
 let intersectionObserver: IntersectionObserver | null = null
 let swiperVisible = true
 // 在 setup 顶层捕获组件实例，供 createIntersectionObserver 限定查询范围
@@ -1042,16 +1043,28 @@ const handleIndicatorClick = (index : number) => {
 	slideTo(index, 'click', direction)
 }
 
-function updateWrapperHeight(index : number) {
-	if (sliders == null) return
+// swiper-item 绝对定位，插槽内容变高或变矮时不会自动改变外层尺寸。
+function observeContent(content : UniElement | null) {
+	if (content == observedContent) return
+	if (observedContent != null) resizeObserver?.unobserve(observedContent)
+	observedContent = content
+	if (content != null) resizeObserver?.observe(content)
+}
 
-	const currentSlider : UniElement | null = sliders[index]
-	if (currentSlider == null) return
-
-	const sliderContent = currentSlider.querySelector('.uni-swiper-item-content')
-	if(sliderContent){
-		wrapper.value!.style.setProperty('height', `${sliderContent.offsetHeight}px`)
+function syncContentHeight(content : UniElement) {
+	const el = wrapper.value
+	if (el == null) return
+	const height = `${content.offsetHeight}px`
+	if (el.style.getPropertyValue('height') != height) {
+		el.style.setProperty('height', height)
 	}
+}
+
+function updateWrapperHeight(index : number) {
+	if (destroyFlag || !props.autoHeight) return
+	const content = sliders?.[index]?.querySelector('.uni-swiper-item-content') ?? null
+	observeContent(content)
+	if (content != null) syncContentHeight(content)
 }
 
 function initSliders(){
@@ -1276,7 +1289,10 @@ function init(){
 	// #endif
 
 	initSliders()
-	if (sliders == null) return
+	if (sliders == null) {
+		observeContent(null)
+		return
+	}
 
 	calculateSliderItemSize(initHasFixedHeight, containerWidth, containerHeight)
 
@@ -1718,14 +1734,19 @@ onMounted(() => {
 		init()
 	})
 
+	resizeObserver = new UniResizeObserver((entries : Array<UniResizeObserverEntry>) => {
+		if (destroyFlag) return
+		for (const entry of entries) {
+			if (entry.target == wrapper.value) {
+				init()
+				return
+			}
+			// 翻页后忽略上一页已排队的尺寸通知。
+			if (entry.target == observedContent) syncContentHeight(entry.target)
+		}
+	})
+	resizeObserver.observe(wrapper.value!)
 	init()
-
-	if (resizeObserver == null) {
-		resizeObserver = new UniResizeObserver((entries : Array<UniResizeObserverEntry>) => {
-			init()
-		})
-		resizeObserver!.observe(wrapper!.value)
-	}
 
 	setupIntersectionObserver()
 })
@@ -1735,9 +1756,9 @@ onBeforeUnmount(() => {
 	stopAutoPlay()
 	stopAnimationFrame()
 	destroyIntersectionObserver()
-	if (resizeObserver != null) {
-		resizeObserver!.disconnect(wrapper!)
-	}
+	resizeObserver?.disconnect()
+	resizeObserver = null
+	observedContent = null
 })
 </script>
 

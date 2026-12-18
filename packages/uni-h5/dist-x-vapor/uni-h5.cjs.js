@@ -7980,51 +7980,63 @@ const _sfc_main$h = /* @__PURE__ */ Vue.defineVaporComponent({
   setup(__props) {
     const props2 = __props;
     const rootRef = Vue.ref(null);
-    const children = [];
+    const children = /* @__PURE__ */ new Map();
+    let measuredThisBatch = false;
     let width = 0;
     let height = 0;
     let pinchDistance = 0;
     let firstId = -1;
     let secondId = -1;
-    let scalingChildren = [];
+    const scalingChildren = /* @__PURE__ */ new Set();
     let disposed = false;
     function resize() {
       const element = rootRef.value;
       if (element == null || disposed)
         return;
-      width = element.offsetWidth;
-      height = element.offsetHeight;
-      for (let i = 0; i < children.length; i++)
-        children[i].resize();
+      const nextWidth = element.offsetWidth;
+      const nextHeight = element.offsetHeight;
+      if (width == nextWidth && height == nextHeight)
+        return;
+      width = nextWidth;
+      height = nextHeight;
+      for (const child of children.values())
+        child.resize();
     }
     function register(child) {
-      if (children.indexOf(child) < 0)
-        children.push(child);
-      resize();
+      const element = child.element;
+      if (element == null || children.has(element))
+        return;
+      if (!measuredThisBatch) {
+        measuredThisBatch = true;
+        Vue.nextTick(() => {
+          measuredThisBatch = false;
+        });
+        resize();
+      }
+      children.set(element, child);
+      child.resize();
     }
     function unregister(child) {
-      const index2 = children.indexOf(child);
-      if (index2 >= 0)
-        children.splice(index2, 1);
-      const scalingIndex = scalingChildren.indexOf(child);
-      if (scalingIndex >= 0)
-        scalingChildren.splice(scalingIndex, 1);
+      const element = child.element;
+      if (element != null && children.get(element) == child)
+        children.delete(element);
+      if (scalingChildren.delete(child) && scalingChildren.size == 0)
+        endScale();
     }
     function findChild(target) {
       let node = target;
       while (node != null && node != rootRef.value) {
-        for (let i = 0; i < children.length; i++) {
-          if (children[i].element() == node)
-            return children[i];
-        }
+        const child = children.get(node);
+        if (child != null)
+          return child;
         node = node.parentElement;
       }
       return null;
     }
     function endScale() {
-      for (let i = 0; i < scalingChildren.length; i++)
-        scalingChildren[i].endScale();
-      scalingChildren = [];
+      for (const child of scalingChildren)
+        child.endScale();
+      scalingChildren.clear();
       pinchDistance = 0;
       firstId = -1;
       secondId = -1;
@@ -8039,19 +8051,19 @@ const _sfc_main$h = /* @__PURE__ */ Vue.defineVaporComponent({
       const distance = Math.sqrt(dx * dx + dy * dy);
       if (distance <= 0)
         return;
-      let candidates = [];
       if (props2.scaleArea) {
-        candidates = children.slice();
+        for (const child of children.values()) {
+          if (child.beginScale())
+            scalingChildren.add(child);
+        }
       } else {
         const child = findChild(first.target);
-        if (child != null && child == findChild(second.target))
-          candidates.push(child);
+        if (child == null || child != findChild(second.target))
+          return;
+        if (child.beginScale())
+          scalingChildren.add(child);
       }
-      for (let i = 0; i < candidates.length; i++) {
-        if (candidates[i].beginScale())
-          scalingChildren.push(candidates[i]);
-      }
-      if (scalingChildren.length == 0)
+      if (scalingChildren.size == 0)
         return;
       firstId = first.identifier;
       secondId = second.identifier;
@@ -8086,8 +8098,8 @@ const _sfc_main$h = /* @__PURE__ */ Vue.defineVaporComponent({
       const dx = x1 - x2;
       const dy = y1 - y2;
       const ratio = Math.sqrt(dx * dx + dy * dy) / pinchDistance;
-      for (let i = 0; i < scalingChildren.length; i++)
-        scalingChildren[i].setScale(ratio);
+      for (const child of scalingChildren)
+        child.setScale(ratio);
     }
     function onTouchEnd(event) {
       if (pinchDistance <= 0)
@@ -8174,6 +8186,16 @@ function finite(value, fallback) {
 }
 function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
+}
+function toPixels(value, rpxRatio) {
+  if (typeof value == "number")
+    return finite(value, 0);
+  const text = value.trim().toLowerCase();
+  if (text.endsWith("rpx") || text.endsWith("upx"))
+    return finite(parseFloat(text), 0) * rpxRatio;
+  if (text.endsWith("px"))
+    return finite(parseFloat(text), 0);
+  return finite(Number(text), 0);
 }
 class MovableController {
   constructor(options, update) {
@@ -8272,7 +8294,8 @@ class MovableController {
     this.areaHeight = Math.max(0, finite(areaHeight, 0));
     this.width = Math.max(0, finite(width, 0));
     this.height = Math.max(0, finite(height, 0));
-    this.apply(this.limitX(this.x, this.scale), this.limitY(this.y, this.scale), this.scale, "", this.ready);
+    if (this.ready)
+      this.apply(this.limitX(this.x, this.scale), this.limitY(this.y, this.scale), this.scale, "");
     this.ready = true;
   }
   schedule() {
@@ -8345,6 +8368,11 @@ class MovableController {
     scale = this.adjustScale(scale);
     x = this.limitX(finite(x, this.x), scale);
     y = this.limitY(finite(y, this.y), scale);
+    this.targetX = x;
+    this.targetY = y;
+    this.targetScale = scale;
+    if (x == this.x && y == this.y && scale == this.scale)
+      return;
     if (!animate || !this.options.animation || !this.ready) {
       this.apply(x, y, scale, source);
       return;
@@ -8356,9 +8384,6 @@ class MovableController {
     this.source = source;
     this.animationTime = Date.now();
     this.mode = "spring";
-    this.targetX = x;
-    this.targetY = y;
-    this.targetScale = scale;
     this.schedule();
   }
   begin(x, y, time) {
@@ -8413,6 +8438,8 @@ class MovableController {
       this.lastX = nextX;
       this.lastY = nextY;
     }
+    if (!this.pending && nextX == this.x && nextY == this.y)
+      return true;
     this.pendingX = nextX;
     this.pendingY = nextY;
     this.pending = true;
@@ -8460,9 +8487,10 @@ class MovableController {
     if (!this.scaling || this.options.disabled || !this.options.scale)
       return;
     const scale = this.adjustScale(this.pinchScale * ratio);
-    const x = this.x + this.width * (this.scale - scale) / 2;
-    const y = this.y + this.height * (this.scale - scale) / 2;
-    this.apply(this.limitX(x, scale), this.limitY(y, scale), scale, "");
+    const x = this.limitX(this.x + this.width * (this.scale - scale) / 2, scale);
+    const y = this.limitY(this.y + this.height * (this.scale - scale) / 2, scale);
+    if (scale != this.scale || x != this.x || y != this.y)
+      this.apply(x, y, scale, "");
   }
   endScale() {
     this.scaling = false;
@@ -8516,13 +8544,13 @@ const _sfc_main$g = /* @__PURE__ */ Vue.defineVaporComponent({
     outOfBounds: { type: Boolean, default: false },
     x: { default: 0, type: [Number, String] },
     y: { default: 0, type: [Number, String] },
-    damping: { default: 20, type: Number },
-    friction: { default: 2, type: Number },
+    damping: { default: 20, type: [Number, String] },
+    friction: { default: 2, type: [Number, String] },
     disabled: { type: Boolean, default: false },
     scale: { type: Boolean, default: false },
-    scaleMin: { default: 0.1, type: Number },
-    scaleMax: { default: 10, type: Number },
-    scaleValue: { default: 1, type: Number },
+    scaleMin: { default: 0.1, type: [Number, String] },
+    scaleMax: { default: 10, type: [Number, String] },
+    scaleValue: { default: 1, type: [Number, String] },
     animation: { type: Boolean, default: true }
   },
   emits: ["change", "scale"],
@@ -8549,12 +8577,12 @@ const _sfc_main$g = /* @__PURE__ */ Vue.defineVaporComponent({
         direction: props2.direction,
         inertia: props2.inertia,
         outOfBounds: props2.outOfBounds,
-        damping: props2.damping,
-        friction: props2.friction,
+        damping: Number(props2.damping),
+        friction: Number(props2.friction),
         disabled: props2.disabled,
         scale: props2.scale,
-        scaleMin: props2.scaleMin,
-        scaleMax: props2.scaleMax,
+        scaleMin: Number(props2.scaleMin),
+        scaleMax: Number(props2.scaleMax),
         animation: props2.animation
       };
     }
@@ -8571,6 +8599,9 @@ const _sfc_main$g = /* @__PURE__ */ Vue.defineVaporComponent({
         emit2("scale", new UniMovableScaleEvent(x, y, scale));
     }
     const controller = new MovableController(getOptions(), render);
+    function getRpxRatio() {
+      return typeof props2.x == "number" && typeof props2.y == "number" ? 1 : uni.rpx2px(100) / 100;
+    }
     function onTouchStart(event) {
       if (event.touches.length != 1) {
         controller.end(Date.now(), true);
@@ -8650,43 +8681,36 @@ const _sfc_main$g = /* @__PURE__ */ Vue.defineVaporComponent({
     }
     function updateOptions() {
       controller.options = getOptions();
+      if (!controller.ready)
+        return;
       onTouchCancel();
       onPointerCancel();
       controller.endScale();
       controller.moveTo(controller.targetX, controller.targetY, controller.adjustScale(controller.targetScale), "", false);
     }
-    Vue.watch(() => props2.direction, () => {
+    Vue.watch(() => [
+      props2.direction,
+      props2.disabled,
+      props2.outOfBounds,
+      props2.animation,
+      props2.scale,
+      props2.scaleMin,
+      props2.scaleMax
+    ], () => {
       updateOptions();
     });
-    Vue.watch(() => props2.disabled, () => {
-      updateOptions();
-    });
-    Vue.watch(() => props2.inertia, () => {
+    Vue.watch(() => [props2.inertia, props2.damping, props2.friction], () => {
       controller.options = getOptions();
-    });
-    Vue.watch(() => props2.outOfBounds, () => {
-      updateOptions();
-    });
-    Vue.watch(() => props2.animation, () => {
-      updateOptions();
-    });
-    Vue.watch(() => props2.damping, () => {
-      controller.options = getOptions();
-    });
-    Vue.watch(() => props2.friction, () => {
-      controller.options = getOptions();
-    });
-    Vue.watch(() => props2.scale, () => {
-      updateOptions();
-    });
-    Vue.watch(() => props2.scaleMin, () => {
-      updateOptions();
-    });
-    Vue.watch(() => props2.scaleMax, () => {
-      updateOptions();
     });
     Vue.watch(() => [props2.x, props2.y, props2.scaleValue], (values, previous) => {
-      return;
+      if (!controller.ready)
+        return;
+      controller.options = getOptions();
+      const ratio = getRpxRatio();
+      const x = controller.canX() && values[0] != previous[0] ? toPixels(props2.x, ratio) : controller.targetX;
+      const y = controller.canY() && values[1] != previous[1] ? toPixels(props2.y, ratio) : controller.targetY;
+      const scale = props2.scale && values[2] != previous[2] ? Number(props2.scaleValue) : controller.targetScale;
+      controller.moveTo(x, y, scale);
     });
     const n0 = t0$g();
     Vue.initUniElement(n0, _uniMovableViewElement);

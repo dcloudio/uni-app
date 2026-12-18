@@ -16469,52 +16469,64 @@ const _sfc_main$p = /* @__PURE__ */ defineVaporComponent({
   setup(__props) {
     const props2 = __props;
     const rootRef = ref(null);
-    const children = [];
+    const children = /* @__PURE__ */ new Map();
+    let measuredThisBatch = false;
     let width = 0;
     let height = 0;
     let pinchDistance = 0;
     let firstId = -1;
     let secondId = -1;
-    let scalingChildren = [];
+    const scalingChildren = /* @__PURE__ */ new Set();
     let disposed = false;
     let observer = null;
     function resize() {
       const element = rootRef.value;
       if (element == null || disposed)
         return;
-      width = element.offsetWidth;
-      height = element.offsetHeight;
-      for (let i = 0; i < children.length; i++)
-        children[i].resize();
+      const nextWidth = element.offsetWidth;
+      const nextHeight = element.offsetHeight;
+      if (width == nextWidth && height == nextHeight)
+        return;
+      width = nextWidth;
+      height = nextHeight;
+      for (const child2 of children.values())
+        child2.resize();
     }
     function register2(child2) {
-      if (children.indexOf(child2) < 0)
-        children.push(child2);
-      resize();
+      const element = child2.element;
+      if (disposed || element == null || children.has(element))
+        return;
+      if (!measuredThisBatch) {
+        measuredThisBatch = true;
+        nextTick(() => {
+          measuredThisBatch = false;
+        });
+        resize();
+      }
+      children.set(element, child2);
+      child2.resize();
     }
     function unregister(child2) {
-      const index2 = children.indexOf(child2);
-      if (index2 >= 0)
-        children.splice(index2, 1);
-      const scalingIndex = scalingChildren.indexOf(child2);
-      if (scalingIndex >= 0)
-        scalingChildren.splice(scalingIndex, 1);
+      const element = child2.element;
+      if (element != null && children.get(element) == child2)
+        children.delete(element);
+      if (scalingChildren.delete(child2) && scalingChildren.size == 0)
+        endScale();
     }
     function findChild(target) {
       let node = target;
       while (node != null && node != rootRef.value) {
-        for (let i = 0; i < children.length; i++) {
-          if (children[i].element() == node)
-            return children[i];
-        }
+        const child2 = children.get(node);
+        if (child2 != null)
+          return child2;
         node = node.parentElement;
       }
       return null;
     }
     function endScale() {
-      for (let i = 0; i < scalingChildren.length; i++)
-        scalingChildren[i].endScale();
-      scalingChildren = [];
+      for (const child2 of scalingChildren)
+        child2.endScale();
+      scalingChildren.clear();
       pinchDistance = 0;
       firstId = -1;
       secondId = -1;
@@ -16529,19 +16541,19 @@ const _sfc_main$p = /* @__PURE__ */ defineVaporComponent({
       const distance = Math.sqrt(dx * dx + dy * dy);
       if (distance <= 0)
         return;
-      let candidates = [];
       if (props2.scaleArea) {
-        candidates = children.slice();
+        for (const child2 of children.values()) {
+          if (child2.beginScale())
+            scalingChildren.add(child2);
+        }
       } else {
         const child2 = findChild(first.target);
-        if (child2 != null && child2 == findChild(second.target))
-          candidates.push(child2);
+        if (child2 == null || child2 != findChild(second.target))
+          return;
+        if (child2.beginScale())
+          scalingChildren.add(child2);
       }
-      for (let i = 0; i < candidates.length; i++) {
-        if (candidates[i].beginScale())
-          scalingChildren.push(candidates[i]);
-      }
-      if (scalingChildren.length == 0)
+      if (scalingChildren.size == 0)
         return;
       firstId = first.identifier;
       secondId = second.identifier;
@@ -16576,8 +16588,8 @@ const _sfc_main$p = /* @__PURE__ */ defineVaporComponent({
       const dx = x1 - x2;
       const dy = y1 - y2;
       const ratio = Math.sqrt(dx * dx + dy * dy) / pinchDistance;
-      for (let i = 0; i < scalingChildren.length; i++)
-        scalingChildren[i].setScale(ratio);
+      for (const child2 of scalingChildren)
+        child2.setScale(ratio);
     }
     function onTouchEnd(event) {
       if (pinchDistance <= 0)
@@ -16604,7 +16616,6 @@ const _sfc_main$p = /* @__PURE__ */ defineVaporComponent({
       endScale();
     });
     onMounted(() => {
-      resize();
       observer = new ResizeObserver(() => {
         resize();
       });
@@ -16615,7 +16626,7 @@ const _sfc_main$p = /* @__PURE__ */ defineVaporComponent({
       endScale();
       observer == null ? void 0 : observer.disconnect();
       observer = null;
-      children.splice(0, children.length);
+      children.clear();
     });
     const n0 = t0$p();
     initUniElement(n0, _uniMovableAreaElement);
@@ -16786,7 +16797,8 @@ class MovableController {
     this.areaHeight = Math.max(0, finite(areaHeight, 0));
     this.width = Math.max(0, finite(width, 0));
     this.height = Math.max(0, finite(height, 0));
-    this.apply(this.limitX(this.x, this.scale), this.limitY(this.y, this.scale), this.scale, "", this.ready);
+    if (this.ready)
+      this.apply(this.limitX(this.x, this.scale), this.limitY(this.y, this.scale), this.scale, "");
     this.ready = true;
   }
   schedule() {
@@ -16859,6 +16871,11 @@ class MovableController {
     scale = this.adjustScale(scale);
     x = this.limitX(finite(x, this.x), scale);
     y = this.limitY(finite(y, this.y), scale);
+    this.targetX = x;
+    this.targetY = y;
+    this.targetScale = scale;
+    if (x == this.x && y == this.y && scale == this.scale)
+      return;
     if (!animate || !this.options.animation || !this.ready) {
       this.apply(x, y, scale, source);
       return;
@@ -16870,9 +16887,6 @@ class MovableController {
     this.source = source;
     this.animationTime = Date.now();
     this.mode = "spring";
-    this.targetX = x;
-    this.targetY = y;
-    this.targetScale = scale;
     this.schedule();
   }
   begin(x, y, time) {
@@ -16927,6 +16941,8 @@ class MovableController {
       this.lastX = nextX;
       this.lastY = nextY;
     }
+    if (!this.pending && nextX == this.x && nextY == this.y)
+      return true;
     this.pendingX = nextX;
     this.pendingY = nextY;
     this.pending = true;
@@ -16974,9 +16990,10 @@ class MovableController {
     if (!this.scaling || this.options.disabled || !this.options.scale)
       return;
     const scale = this.adjustScale(this.pinchScale * ratio);
-    const x = this.x + this.width * (this.scale - scale) / 2;
-    const y = this.y + this.height * (this.scale - scale) / 2;
-    this.apply(this.limitX(x, scale), this.limitY(y, scale), scale, "");
+    const x = this.limitX(this.x + this.width * (this.scale - scale) / 2, scale);
+    const y = this.limitY(this.y + this.height * (this.scale - scale) / 2, scale);
+    if (scale != this.scale || x != this.x || y != this.y)
+      this.apply(x, y, scale, "");
   }
   endScale() {
     this.scaling = false;
@@ -17030,13 +17047,13 @@ const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
     outOfBounds: { type: Boolean, default: false },
     x: { default: 0, type: [Number, String] },
     y: { default: 0, type: [Number, String] },
-    damping: { default: 20, type: Number },
-    friction: { default: 2, type: Number },
+    damping: { default: 20, type: [Number, String] },
+    friction: { default: 2, type: [Number, String] },
     disabled: { type: Boolean, default: false },
     scale: { type: Boolean, default: false },
-    scaleMin: { default: 0.1, type: Number },
-    scaleMax: { default: 10, type: Number },
-    scaleValue: { default: 1, type: Number },
+    scaleMin: { default: 0.1, type: [Number, String] },
+    scaleMax: { default: 10, type: [Number, String] },
+    scaleValue: { default: 1, type: [Number, String] },
     animation: { type: Boolean, default: true }
   },
   emits: ["change", "scale"],
@@ -17046,7 +17063,6 @@ const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
     const rootRef = ref(null);
     const area = inject(MOVABLE_AREA_KEY, null);
     let touchId = -1;
-    let initialised = false;
     let observer = null;
     let pointerId = -1;
     const touchAction = computed(() => {
@@ -17065,12 +17081,12 @@ const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
         direction: props2.direction,
         inertia: props2.inertia,
         outOfBounds: props2.outOfBounds,
-        damping: props2.damping,
-        friction: props2.friction,
+        damping: Number(props2.damping),
+        friction: Number(props2.friction),
         disabled: props2.disabled,
         scale: props2.scale,
-        scaleMin: props2.scaleMin,
-        scaleMax: props2.scaleMax,
+        scaleMin: Number(props2.scaleMin),
+        scaleMax: Number(props2.scaleMax),
         animation: props2.animation
       };
     }
@@ -17087,18 +17103,25 @@ const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
         emit2("scale", new UniMovableScaleEvent(x, y, scale));
     }
     const controller = new MovableController(getOptions(), render);
+    function getRpxRatio() {
+      return typeof props2.x == "number" && typeof props2.y == "number" ? 1 : uni.rpx2px(100) / 100;
+    }
     function resize() {
       const element = rootRef.value;
       if (element == null || area == null || controller.destroyed)
         return;
       const size = area.size();
-      if (size.width <= 0 || size.height <= 0 || element.offsetWidth <= 0 || element.offsetHeight <= 0)
+      if (size.width <= 0 || size.height <= 0)
         return;
-      controller.resize(size.width, size.height, element.offsetWidth, element.offsetHeight);
-      if (!initialised) {
-        initialised = true;
-        const ratio = uni.rpx2px(100) / 100;
-        const scale = controller.adjustScale(props2.scaleValue);
+      const width = element.offsetWidth;
+      const height = element.offsetHeight;
+      if (width <= 0 || height <= 0)
+        return;
+      const initial = !controller.ready;
+      controller.resize(size.width, size.height, width, height);
+      if (initial) {
+        const ratio = getRpxRatio();
+        const scale = controller.adjustScale(Number(props2.scaleValue));
         controller.apply(controller.limitX(toPixels(props2.x, ratio), scale), controller.limitY(toPixels(props2.y, ratio), scale), scale, "", false);
       }
     }
@@ -17107,7 +17130,7 @@ const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
       return controller.beginScale();
     }
     const child2 = {
-      element: () => rootRef.value,
+      element: null,
       resize,
       beginScale,
       setScale: (ratio) => {
@@ -17196,49 +17219,35 @@ const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
     }
     function updateOptions() {
       controller.options = getOptions();
+      if (!controller.ready)
+        return;
       onTouchCancel();
       onPointerCancel();
       controller.endScale();
       controller.moveTo(controller.targetX, controller.targetY, controller.adjustScale(controller.targetScale), "", false);
     }
-    watch(() => props2.direction, () => {
+    watch(() => [
+      props2.direction,
+      props2.disabled,
+      props2.outOfBounds,
+      props2.animation,
+      props2.scale,
+      props2.scaleMin,
+      props2.scaleMax
+    ], () => {
       updateOptions();
     });
-    watch(() => props2.disabled, () => {
-      updateOptions();
-    });
-    watch(() => props2.inertia, () => {
+    watch(() => [props2.inertia, props2.damping, props2.friction], () => {
       controller.options = getOptions();
-    });
-    watch(() => props2.outOfBounds, () => {
-      updateOptions();
-    });
-    watch(() => props2.animation, () => {
-      updateOptions();
-    });
-    watch(() => props2.damping, () => {
-      controller.options = getOptions();
-    });
-    watch(() => props2.friction, () => {
-      controller.options = getOptions();
-    });
-    watch(() => props2.scale, () => {
-      updateOptions();
-    });
-    watch(() => props2.scaleMin, () => {
-      updateOptions();
-    });
-    watch(() => props2.scaleMax, () => {
-      updateOptions();
     });
     watch(() => [props2.x, props2.y, props2.scaleValue], (values, previous) => {
-      if (!initialised)
+      if (!controller.ready)
         return;
       controller.options = getOptions();
-      const ratio = uni.rpx2px(100) / 100;
+      const ratio = getRpxRatio();
       const x = controller.canX() && values[0] != previous[0] ? toPixels(props2.x, ratio) : controller.targetX;
       const y = controller.canY() && values[1] != previous[1] ? toPixels(props2.y, ratio) : controller.targetY;
-      const scale = props2.scale && values[2] != previous[2] ? props2.scaleValue : controller.targetScale;
+      const scale = props2.scale && values[2] != previous[2] ? Number(props2.scaleValue) : controller.targetScale;
       controller.moveTo(x, y, scale);
     });
     onMounted(() => {
@@ -17246,14 +17255,17 @@ const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
         console.warn("movable-view 必须在 movable-area 中使用");
         return;
       }
-      nextTick(() => {
-        if (!controller.destroyed)
-          area.register(child2);
-      });
       observer = new ResizeObserver(() => {
         resize();
       });
-      observer.observe(rootRef.value);
+      nextTick(() => {
+        const element = rootRef.value;
+        if (controller.destroyed || element == null)
+          return;
+        child2.element = element;
+        area.register(child2);
+        observer == null ? void 0 : observer.observe(element);
+      });
     });
     onBeforeUnmount(() => {
       releasePointer();
@@ -17261,6 +17273,7 @@ const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
       observer = null;
       controller.destroy();
       area == null ? void 0 : area.unregister(child2);
+      child2.element = null;
     });
     const n0 = t0$o();
     initUniElement(n0, _uniMovableViewElement);
@@ -20797,6 +20810,7 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
     const animating = ref(false);
     const autoPlayTimer = ref(0);
     let resizeObserver = null;
+    let observedContent = null;
     let intersectionObserver = null;
     let swiperVisible = true;
     const swiperInstance = getCurrentInstance();
@@ -21293,16 +21307,32 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
       const direction2 = getSlideDirection(index2);
       slideTo(index2, "click", direction2);
     };
-    function updateWrapperHeight(index2) {
-      if (sliders == null)
+    function observeContent(content) {
+      if (content == observedContent)
         return;
-      const currentSlider = sliders[index2];
-      if (currentSlider == null)
+      if (observedContent != null)
+        resizeObserver == null ? void 0 : resizeObserver.unobserve(observedContent);
+      observedContent = content;
+      if (content != null)
+        resizeObserver == null ? void 0 : resizeObserver.observe(content);
+    }
+    function syncContentHeight(content) {
+      const el = wrapper.value;
+      if (el == null)
         return;
-      const sliderContent = currentSlider.querySelector(".uni-swiper-item-content");
-      if (sliderContent) {
-        wrapper.value.style.setProperty("height", `${sliderContent.offsetHeight}px`);
+      const height = `${content.offsetHeight}px`;
+      if (el.style.getPropertyValue("height") != height) {
+        el.style.setProperty("height", height);
       }
+    }
+    function updateWrapperHeight(index2) {
+      var _a;
+      if (destroyFlag || !props2.autoHeight)
+        return;
+      const content = ((_a = sliders == null ? void 0 : sliders[index2]) == null ? void 0 : _a.querySelector(".uni-swiper-item-content")) ?? null;
+      observeContent(content);
+      if (content != null)
+        syncContentHeight(content);
     }
     function initSliders() {
       sliders = getSliders();
@@ -21488,8 +21518,10 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
       }
       initHasFixedHeight = containerHeight > 0;
       initSliders();
-      if (sliders == null)
+      if (sliders == null) {
+        observeContent(null);
         return;
+      }
       calculateSliderItemSize(initHasFixedHeight, containerWidth, containerHeight);
       updateContainerSize(containerWidth, containerHeight, initHasFixedHeight);
       updateSlidersSize(containerWidth, sliderItemSize, initHasFixedHeight);
@@ -21838,13 +21870,20 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
       watch(() => props2.vertical, (newVal) => {
         init2();
       });
+      resizeObserver = new UniResizeObserver((entries2) => {
+        if (destroyFlag)
+          return;
+        for (const entry of entries2) {
+          if (entry.target == wrapper.value) {
+            init2();
+            return;
+          }
+          if (entry.target == observedContent)
+            syncContentHeight(entry.target);
+        }
+      });
+      resizeObserver.observe(wrapper.value);
       init2();
-      if (resizeObserver == null) {
-        resizeObserver = new UniResizeObserver((entries2) => {
-          init2();
-        });
-        resizeObserver.observe(wrapper.value);
-      }
       setupIntersectionObserver();
     });
     onBeforeUnmount(() => {
@@ -21852,9 +21891,9 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
       stopAutoPlay();
       stopAnimationFrame();
       destroyIntersectionObserver();
-      if (resizeObserver != null) {
-        resizeObserver.disconnect(wrapper);
-      }
+      resizeObserver == null ? void 0 : resizeObserver.disconnect();
+      resizeObserver = null;
+      observedContent = null;
     });
     const n0 = t1$8();
     const n2 = child(n0);
@@ -33977,7 +34016,7 @@ const _sfc_main = /* @__PURE__ */ defineVaporComponent({
     return n15;
   }
 });
-const _style_0 = "\n@font-face {\n    font-family: UniOpenLocationFontFamily;\n    \n\n    src: url('data:font/woff2;base64,d09GMgABAAAAAAOIAAsAAAAACFwAAAM8AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHFQGYACDBgqCZIJlATYCJAMMCwgABCAFhjMHOxuSBxEVnDPIfhy4sdOwnpu/XCQX6p+Dh3+9r/uQzJ9kYYxdEdgKdrWnlztI1VYMAN93akFQAGXB0t7c9LK+HdVDfoq6/rif/Ot8oLt7tnb7q6CgqKRqsPmA51Fls4lOkwYkU1Cv3gUoo65BABYuBCEjoqKTGVZd0FzLJDRWvYA0XlRXlBXg0JTolniBA4GJTtWIDRggV8o7wPrw8eIrbsIBEkNhrRJfGlnMhQ8hH5JU//9+UM/w6xDQ7hIwAAUs2Zha5LZr0lGxZwkKq06mWbiJRiAntf//H/J0hbnlP54EYWLFDgFgAZXKi+K7NAj4kMSlcq5fC6YWQwtwjhFjxgiU9vBw7qovyOi6l2xz0r/l2DYhHqRyWqu27d5u2w/TOMXA9tVb4X5KrL19684tltXIB8l+yCr+FALO5yRHjvL43QtXnRo4vfpk/wnvt/wO9F/R44//zFKjyifbKyPDK8u72nS3f4R8t92rzGzvDC+vDO9so8rD/qle2B5GtXcWwJLtU2V4WD/HUj2rjSyf1j5ZRrX7gR/6p122y+p4A2uXkesatzw2dnmcS6650/4+9oe1M8eMd4lZ7hLrEmfk7iCmnUaOS1kS47XMMXbY/0Ke2ztyjbjm6ctjXOPbI8bdWXx38fPFz8jH6qn6FPC/X6MGfth3WLXr6fH/4QG/HLYG4KPj8p1QgOnAcScaAb9Hng3W1LoVlK7juUkIQNFwly4JWLYK/kciwCheDFeMhl0gmJjjK5A4sQQUE3FHNBENBjYlYDKRerBYzMrZNqM5j0JoZ2Ae1wkI3PgOkmFiOijcxFJEE3lgME5slJh1xHGwSBWPl7OZJ33L94rRsNB0JZ4lO2e4/WZ+L8gvMo/Gku/Ik9ndmDhev+CPcdS2wipNf9Ct0Bh1ddvuv0eGrqP9dvK9mSOnkojuhhiFisoBs9WrWdk1jau7ST1LqvaK0bDQdCWeJTufYr+T+L0gv8iMy7hNcQf83ndj4nj9gj/GUYeWGI79g26tzU1d3U4hu4e40+S8kMO3k+/NHDmVRLwTYhQq9Z0OmK1eB7jKrrFrOVRWX7Ui/cIGwMIaqoQUSmicikdZx+xDMXvuM7iqAA==') format('woff2');\n}\n.uni-open-location-icons {\n    font-family: 'UniOpenLocationFontFamily';\n    font-size: 16px;\n    font-style: normal;\n}\n.uni-open-location {\n    position: relative;\n    left: 0;\n    top: 0;\n    width: 100%;\n    height: 100%;\n    background: #f8f8f8;\n    z-index: 999;\n    display: flex;\n    flex-direction: column;\n}\n.uni-open-location-map-box {\n    width: 100%;\n    flex: 1;\n}\n.uni-open-location-map {\n    width: 100%;\n    height: 100%;\n}\n.uni-open-location-map-reset {\n    position: absolute;\n    left: 20px;\n    bottom: 40px;\n    width: 40px;\n    height: 40px;\n    box-sizing: border-box;\n    background-color: #ffffff;\n    border-radius: 20px;\n    pointer-events: auto;\n    box-shadow: 0px 0px 20px 2px rgba(0, 0, 0, 0.3);\n    z-index: 9;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n}\n.uni-open-location-map-reset-icon {\n    font-size: 26px;\n    text-align: center;\n    line-height: 40px;\n}\n.uni-open-location-nav {\n    position: absolute;\n    top: 0;\n    left: 0;\n    width: 100%;\n    height: 60px;\n    background-color: rgba(0, 0, 0, 0);\n    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0));\n}\n.uni-open-location-nav-btn {\n    position: absolute;\n    top: 5px;\n    left: 5px;\n    width: 44px;\n    height: 44px;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n}\n.uni-open-location-back-circle {\n    --back-arrow-color: #cacbc6;\n    --back-arrow-width: 2px;\n    background-color: #ffffff;\n}\n.uni-open-location-footer {\n    height: 150px;\n    border-radius: 10px 10px 0px 0px;\n    overflow: hidden;\n    background-color: #ffffff;\n    display: flex;\n    flex-direction: row;\n    align-items: center;\n    justify-content: space-between;\n    padding: 0px 20px;\n}\n.uni-open-location-address {\n    display: flex;\n    flex-direction: column;\n    flex: 1;\n}\n.uni-open-location-name-text {\n    font-size: 18px;\n    font-weight: bold;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n.uni-open-location-address-text {\n    font-size: 16px;\n    margin-top: 10px;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n.uni-open-location-footer-icon-btns {\n    width: 100px;\n    display: flex;\n    flex-direction: row;\n    justify-content: flex-end;\n}\n.uni-open-location-footer-icon-btns-item {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n}\n.uni-open-location-footer-icon-box {\n    background-color: #f8f8f8;\n    width: 40px;\n    height: 40px;\n    border-radius: 6px;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    margin-bottom: 6px;\n}\n.uni-open-location-navigation.uni-open-location-icons {\n    color: #007aff;\n    font-size: 24px;\n}\n.uni-open-location-footer-btn-text {\n    font-size: 12px;\n    text-align: center;\n}\n.uni-open-location-dark.uni-open-location-back-circle {\n    --back-arrow-color: #000000;\n}\n.uni-open-location-dark.uni-open-location-map-reset {\n    background-color: #111111;\n}\n.uni-open-location-dark.uni-open-location-map-reset-icon {\n    color: #d1d1d1;\n}\n.uni-open-location-dark.uni-open-location-footer {\n    background-color: #181818;\n}\n.uni-open-location-dark.uni-open-location-name-text {\n    color: #fafafa;\n}\n.uni-open-location-dark.uni-open-location-address-text {\n    color: #fafafa;\n}\n.uni-open-location-dark.uni-open-location-footer-icon-box {\n    background-color: #393939;\n}\n.uni-open-location-dark.uni-open-location-footer-btn-text {\n    color: #909090;\n}\n";
+const _style_0 = "\n@font-face {\n    font-family: UniOpenLocationFontFamily;\n\n\n    src: url('data:font/woff2;base64,d09GMgABAAAAAAOIAAsAAAAACFwAAAM8AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHFQGYACDBgqCZIJlATYCJAMMCwgABCAFhjMHOxuSBxEVnDPIfhy4sdOwnpu/XCQX6p+Dh3+9r/uQzJ9kYYxdEdgKdrWnlztI1VYMAN93akFQAGXB0t7c9LK+HdVDfoq6/rif/Ot8oLt7tnb7q6CgqKRqsPmA51Fls4lOkwYkU1Cv3gUoo65BABYuBCEjoqKTGVZd0FzLJDRWvYA0XlRXlBXg0JTolniBA4GJTtWIDRggV8o7wPrw8eIrbsIBEkNhrRJfGlnMhQ8hH5JU//9+UM/w6xDQ7hIwAAUs2Zha5LZr0lGxZwkKq06mWbiJRiAntf//H/J0hbnlP54EYWLFDgFgAZXKi+K7NAj4kMSlcq5fC6YWQwtwjhFjxgiU9vBw7qovyOi6l2xz0r/l2DYhHqRyWqu27d5u2w/TOMXA9tVb4X5KrL19684tltXIB8l+yCr+FALO5yRHjvL43QtXnRo4vfpk/wnvt/wO9F/R44//zFKjyifbKyPDK8u72nS3f4R8t92rzGzvDC+vDO9so8rD/qle2B5GtXcWwJLtU2V4WD/HUj2rjSyf1j5ZRrX7gR/6p122y+p4A2uXkesatzw2dnmcS6650/4+9oe1M8eMd4lZ7hLrEmfk7iCmnUaOS1kS47XMMXbY/0Ke2ztyjbjm6ctjXOPbI8bdWXx38fPFz8jH6qn6FPC/X6MGfth3WLXr6fH/4QG/HLYG4KPj8p1QgOnAcScaAb9Hng3W1LoVlK7juUkIQNFwly4JWLYK/kciwCheDFeMhl0gmJjjK5A4sQQUE3FHNBENBjYlYDKRerBYzMrZNqM5j0JoZ2Ae1wkI3PgOkmFiOijcxFJEE3lgME5slJh1xHGwSBWPl7OZJ33L94rRsNB0JZ4lO2e4/WZ+L8gvMo/Gku/Ik9ndmDhev+CPcdS2wipNf9Ct0Bh1ddvuv0eGrqP9dvK9mSOnkojuhhiFisoBs9WrWdk1jau7ST1LqvaK0bDQdCWeJTufYr+T+L0gv8iMy7hNcQf83ndj4nj9gj/GUYeWGI79g26tzU1d3U4hu4e40+S8kMO3k+/NHDmVRLwTYhQq9Z0OmK1eB7jKrrFrOVRWX7Ui/cIGwMIaqoQUSmicikdZx+xDMXvuM7iqAA==') format('woff2');\n}\n.uni-open-location-icons {\n    font-family: 'UniOpenLocationFontFamily';\n    font-size: 16px;\n    font-style: normal;\n}\n.uni-open-location {\n    position: relative;\n    left: 0;\n    top: 0;\n    width: 100%;\n    height: 100%;\n    background: #f8f8f8;\n    z-index: 999;\n    display: flex;\n    flex-direction: column;\n}\n.uni-open-location-map-box {\n    width: 100%;\n    flex: 1;\n}\n.uni-open-location-map {\n    width: 100%;\n    height: 100%;\n}\n.uni-open-location-map-reset {\n    position: absolute;\n    left: 20px;\n    bottom: 40px;\n    width: 40px;\n    height: 40px;\n    box-sizing: border-box;\n    background-color: #ffffff;\n    border-radius: 20px;\n    pointer-events: auto;\n    box-shadow: 0px 0px 20px 2px rgba(0, 0, 0, 0.3);\n    z-index: 9;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n}\n.uni-open-location-map-reset-icon {\n\n    color: var(--uni-text);\n\n    font-size: 26px;\n    text-align: center;\n    line-height: 40px;\n}\n.uni-open-location-nav {\n    position: absolute;\n    top: 0;\n    left: 0;\n    width: 100%;\n    height: 60px;\n    background-color: rgba(0, 0, 0, 0);\n    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0));\n}\n.uni-open-location-nav-btn {\n    position: absolute;\n    top: 5px;\n    left: 5px;\n    width: 44px;\n    height: 44px;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n}\n.uni-open-location-back-circle {\n    --back-arrow-color: #cacbc6;\n    --back-arrow-width: 2px;\n    background-color: #ffffff !important;\n}\n.uni-open-location-footer {\n    height: 150px;\n    border-radius: 10px 10px 0px 0px;\n    overflow: hidden;\n    background-color: #ffffff;\n    display: flex;\n    flex-direction: row;\n    align-items: center;\n    justify-content: space-between;\n    padding: 0px 20px;\n}\n.uni-open-location-address {\n    display: flex;\n    flex-direction: column;\n    flex: 1;\n}\n.uni-open-location-name-text {\n    font-size: 18px;\n    font-weight: bold;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n.uni-open-location-address-text {\n    font-size: 16px;\n    margin-top: 10px;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n.uni-open-location-footer-icon-btns {\n    width: 100px;\n    display: flex;\n    flex-direction: row;\n    justify-content: flex-end;\n}\n.uni-open-location-footer-icon-btns-item {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n}\n.uni-open-location-footer-icon-box {\n    background-color: #f8f8f8;\n    width: 40px;\n    height: 40px;\n    border-radius: 6px;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    margin-bottom: 6px;\n}\n.uni-open-location-navigation.uni-open-location-icons {\n\n    color: var(--uni-primary-color);\n\n\n\n\n    font-size: 24px;\n}\n.uni-open-location-footer-btn-text {\n    font-size: 12px;\n    text-align: center;\n}\n.uni-open-location-dark.uni-open-location-back-circle {\n    --back-arrow-color: #000000;\n}\n.uni-open-location-dark.uni-open-location-map-reset {\n    background-color: #111111;\n}\n.uni-open-location-dark.uni-open-location-map-reset-icon {\n\n    color: var(--uni-text);\n}\n.uni-open-location-dark.uni-open-location-footer {\n    background-color: #181818;\n}\n.uni-open-location-dark.uni-open-location-name-text {\n    color: #fafafa;\n}\n.uni-open-location-dark.uni-open-location-address-text {\n    color: #fafafa;\n}\n.uni-open-location-dark.uni-open-location-footer-icon-box {\n    background-color: #393939;\n}\n.uni-open-location-dark.uni-open-location-footer-btn-text {\n    color: #909090;\n}\n";
 const UniOpenLocationPage = /* @__PURE__ */ _export_sfc(_sfc_main, [["styles", [_style_0]]]);
 class OpenLocationSuccessImpl {
   constructor(errMsg = "openLocation:ok") {

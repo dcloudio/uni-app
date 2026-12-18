@@ -21,13 +21,14 @@
   })
   const props = withDefaults(defineProps<{ scaleArea ?: boolean }>(), { scaleArea: false })
   const rootRef = ref<MovableElement | null>(null)
-  const children : MovableChild[] = []
+  const children = new Map<MovableElement, MovableChild>()
+  let measuredThisBatch = false
   let width = 0
   let height = 0
   let pinchDistance = 0
   let firstId = -1
   let secondId = -1
-  let scalingChildren : MovableChild[] = []
+  const scalingChildren = new Set<MovableChild>()
   let disposed = false
   // #ifndef WEB
   let firstTouchChild : MovableChild | null = null
@@ -43,40 +44,48 @@
     const element = rootRef.value
     if (element == null || disposed) return
     // offset 尺寸不包含 transform，避免祖先或子节点缩放改变活动边界。
-    width = element.offsetWidth
-    height = element.offsetHeight
-    for (let i = 0; i < children.length; i++) children[i].resize()
+    const nextWidth = element.offsetWidth
+    const nextHeight = element.offsetHeight
+    if (width == nextWidth && height == nextHeight) return
+    width = nextWidth
+    height = nextHeight
+    for (const child of children.values()) child.resize()
   }
 
   function register(child : MovableChild) {
-    if (children.indexOf(child) < 0) children.push(child)
-    resize()
+    const element = child.element
+    if (disposed || element == null || children.has(element)) return
+    if (!measuredThisBatch) {
+      measuredThisBatch = true
+      nextTick(() => { measuredThisBatch = false })
+      resize()
+    }
+    children.set(element, child)
+    child.resize()
   }
 
   function unregister(child : MovableChild) {
     // #ifndef WEB
     if (firstTouchChild == child) firstTouchChild = null
     // #endif
-    const index = children.indexOf(child)
-    if (index >= 0) children.splice(index, 1)
-    const scalingIndex = scalingChildren.indexOf(child)
-    if (scalingIndex >= 0) scalingChildren.splice(scalingIndex, 1)
+    const element = child.element
+    if (element != null && children.get(element) == child) children.delete(element)
+    if (scalingChildren.delete(child) && scalingChildren.size == 0) endScale()
   }
 
   function findChild(target : MovableElement | null) : MovableChild | null {
     let node = target
     while (node != null && node != rootRef.value) {
-      for (let i = 0; i < children.length; i++) {
-        if (children[i].element() == node) return children[i]
-      }
+      const child = children.get(node)
+      if (child != null) return child
       node = node.parentElement
     }
     return null
   }
 
   function endScale() {
-    for (let i = 0; i < scalingChildren.length; i++) scalingChildren[i].endScale()
-    scalingChildren = []
+    for (const child of scalingChildren) child.endScale()
+    scalingChildren.clear()
     pinchDistance = 0
     firstId = -1
     secondId = -1
@@ -91,7 +100,7 @@
     // #ifndef WEB
     function onTouchStart(event : UniTouchEvent) {
       // App 的 UniTouch 没有 target，需要从首次 touchstart 的事件目标记录所属视图。
-      if (event.touches.length == 1) firstTouchChild = findChild(event.target as MovableElement | null)
+      if (!props.scaleArea && event.touches.length == 1) firstTouchChild = findChild(event.target as MovableElement | null)
       // #endif
       if (event.touches.length != 2 || pinchDistance > 0) return
       const first = event.touches[0]
@@ -100,23 +109,22 @@
       const dy = first.clientY - second.clientY
       const distance = Math.sqrt(dx * dx + dy * dy)
       if (distance <= 0) return
-      let candidates : MovableChild[] = []
       if (props.scaleArea) {
-        candidates = children.slice()
+        for (const child of children.values()) {
+          if (child.beginScale()) scalingChildren.add(child)
+        }
       } else {
         // #ifdef WEB
         const child = findChild(first.target as MovableElement | null)
-        if (child != null && child == findChild(second.target as MovableElement | null)) candidates.push(child)
+        if (child == null || child != findChild(second.target as MovableElement | null)) return
         // #endif
         // #ifndef WEB
         const child = findChild(event.target as MovableElement | null)
-        if (child != null && child == firstTouchChild) candidates.push(child)
+        if (child == null || child != firstTouchChild) return
         // #endif
+        if (child.beginScale()) scalingChildren.add(child)
       }
-      for (let i = 0; i < candidates.length; i++) {
-        if (candidates[i].beginScale()) scalingChildren.push(candidates[i])
-      }
-      if (scalingChildren.length == 0) return
+      if (scalingChildren.size == 0) return
       firstId = first.identifier
       secondId = second.identifier
       pinchDistance = distance
@@ -146,7 +154,7 @@
         const dx = x1 - x2
         const dy = y1 - y2
         const ratio = Math.sqrt(dx * dx + dy * dy) / pinchDistance
-        for (let i = 0; i < scalingChildren.length; i++) scalingChildren[i].setScale(ratio)
+        for (const child of scalingChildren) child.setScale(ratio)
       }
 
       // #ifdef WEB
@@ -176,7 +184,6 @@
         watch(() : boolean => props.scaleArea, () => { endScale() })
 
         onMounted(() => {
-          resize()
           // #ifdef WEB
           observer = new ResizeObserver(() => { resize() })
           // #endif
@@ -191,7 +198,7 @@
           endScale()
           observer?.disconnect()
           observer = null
-          children.splice(0, children.length)
+          children.clear()
         })
 </script>
 

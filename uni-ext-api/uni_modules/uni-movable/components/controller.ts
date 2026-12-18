@@ -114,7 +114,7 @@ export class MovableController {
     this.areaHeight = Math.max(0, finite(areaHeight, 0))
     this.width = Math.max(0, finite(width, 0))
     this.height = Math.max(0, finite(height, 0))
-    this.apply(this.limitX(this.x, this.scale), this.limitY(this.y, this.scale), this.scale, '', this.ready)
+    if (this.ready) this.apply(this.limitX(this.x, this.scale), this.limitY(this.y, this.scale), this.scale, '')
     this.ready = true
   }
 
@@ -177,6 +177,10 @@ export class MovableController {
     scale = this.adjustScale(scale)
     x = this.limitX(finite(x, this.x), scale)
     y = this.limitY(finite(y, this.y), scale)
+    this.targetX = x
+    this.targetY = y
+    this.targetScale = scale
+    if (x == this.x && y == this.y && scale == this.scale) return
     if (!animate || !this.options.animation || !this.ready) {
       this.apply(x, y, scale, source)
       return
@@ -188,9 +192,6 @@ export class MovableController {
     this.source = source
     this.animationTime = Date.now()
     this.mode = 'spring'
-    this.targetX = x
-    this.targetY = y
-    this.targetScale = scale
     this.schedule()
   }
 
@@ -243,6 +244,7 @@ export class MovableController {
       this.lastX = nextX
       this.lastY = nextY
     }
+    if (!this.pending && nextX == this.x && nextY == this.y) return true
     this.pendingX = nextX
     this.pendingY = nextY
     this.pending = true
@@ -288,9 +290,9 @@ export class MovableController {
   setScale(ratio: number) {
     if (!this.scaling || this.options.disabled || !this.options.scale) return
     const scale = this.adjustScale(this.pinchScale * ratio)
-    const x = this.x + this.width * (this.scale - scale) / 2
-    const y = this.y + this.height * (this.scale - scale) / 2
-    this.apply(this.limitX(x, scale), this.limitY(y, scale), scale, '')
+    const x = this.limitX(this.x + this.width * (this.scale - scale) / 2, scale)
+    const y = this.limitY(this.y + this.height * (this.scale - scale) / 2, scale)
+    if (scale != this.scale || x != this.x || y != this.y) this.apply(x, y, scale, '')
   }
 
   endScale() { this.scaling = false }
