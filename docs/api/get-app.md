@@ -78,20 +78,20 @@ restart
 ##### restart 兼容性 <Help /> 
 | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=restart&sector=miniprogram>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- |
-| Vapor | x | 5.36 | 5.31 | 5.31 | x |
-| VDOM |  |  | x | x |  |
+| Vapor | x | 5.36 | 5.31 | 5.31 | ArkTS: x<br/>JSVM: 5.41 |
+| VDOM |  |  | x | x | x |
 
 ##### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 |
 | :- | :- | :- |  :-: |
-| options | **UniAppRestartOptions** | 否 | Web: x; HarmonyOS: x |
+| options | **UniAppRestartOptions** | 否 | Web: x |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| url | string | 否 | Web: x; HarmonyOS: x | 重启直达页面路径。路径后可以带参数，参数与路径之间使用 ? 分隔，参数键与参数值用 = 相连，不同参数用 & 分隔，如 'path?key=value&key2=value2' | 
+| url | string | 否 | Web: x | 重启直达页面路径。路径后可以带参数，参数与路径之间使用 ? 分隔，参数键与参数值用 = 相连，不同参数用 & 分隔，如 'path?key=value&key2=value2' | 
 
 
  
