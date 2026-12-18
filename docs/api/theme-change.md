@@ -106,6 +106,8 @@ theme.json 里的变量仅能用于 pages.json。uvue页面不能引用。
 
 如果应用为用户提供主题切换功能，可以在运行时通过[uni.setAppTheme](#setapptheme)设置light、dark或auto。
 
+从 HBuilderX 5.41 开始，App 平台未显式设置页面背景色时，默认背景色会跟随应用主题变化。暗黑模式（`dark`）下为 `#191919`，浅色模式（`light`）下为 `#ffffff`。
+
 完成上述基础配置后，页面和组件的主题样式可以根据平台及版本选择以下一种方案。
 
 #### 3. 使用媒体查询适配主题（推荐）
