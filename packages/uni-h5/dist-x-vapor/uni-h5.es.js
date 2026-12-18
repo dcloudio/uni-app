@@ -16471,52 +16471,64 @@ const _sfc_main$p = /* @__PURE__ */ defineVaporComponent({
   setup(__props) {
     const props2 = __props;
     const rootRef = ref(null);
-    const children = [];
+    const children = /* @__PURE__ */ new Map();
+    let measuredThisBatch = false;
     let width = 0;
     let height = 0;
     let pinchDistance = 0;
     let firstId = -1;
     let secondId = -1;
-    let scalingChildren = [];
+    const scalingChildren = /* @__PURE__ */ new Set();
     let disposed = false;
     let observer = null;
     function resize() {
       const element = rootRef.value;
       if (element == null || disposed)
         return;
-      width = element.offsetWidth;
-      height = element.offsetHeight;
-      for (let i = 0; i < children.length; i++)
-        children[i].resize();
+      const nextWidth = element.offsetWidth;
+      const nextHeight = element.offsetHeight;
+      if (width == nextWidth && height == nextHeight)
+        return;
+      width = nextWidth;
+      height = nextHeight;
+      for (const child2 of children.values())
+        child2.resize();
     }
     function register2(child2) {
-      if (children.indexOf(child2) < 0)
-        children.push(child2);
-      resize();
+      const element = child2.element;
+      if (disposed || element == null || children.has(element))
+        return;
+      if (!measuredThisBatch) {
+        measuredThisBatch = true;
+        nextTick(() => {
+          measuredThisBatch = false;
+        });
+        resize();
+      }
+      children.set(element, child2);
+      child2.resize();
     }
     function unregister(child2) {
-      const index2 = children.indexOf(child2);
-      if (index2 >= 0)
-        children.splice(index2, 1);
-      const scalingIndex = scalingChildren.indexOf(child2);
-      if (scalingIndex >= 0)
-        scalingChildren.splice(scalingIndex, 1);
+      const element = child2.element;
+      if (element != null && children.get(element) == child2)
+        children.delete(element);
+      if (scalingChildren.delete(child2) && scalingChildren.size == 0)
+        endScale();
     }
     function findChild(target) {
       let node = target;
       while (node != null && node != rootRef.value) {
-        for (let i = 0; i < children.length; i++) {
-          if (children[i].element() == node)
-            return children[i];
-        }
+        const child2 = children.get(node);
+        if (child2 != null)
+          return child2;
         node = node.parentElement;
       }
       return null;
     }
     function endScale() {
-      for (let i = 0; i < scalingChildren.length; i++)
-        scalingChildren[i].endScale();
-      scalingChildren = [];
+      for (const child2 of scalingChildren)
+        child2.endScale();
+      scalingChildren.clear();
       pinchDistance = 0;
       firstId = -1;
       secondId = -1;
@@ -16531,19 +16543,19 @@ const _sfc_main$p = /* @__PURE__ */ defineVaporComponent({
       const distance = Math.sqrt(dx * dx + dy * dy);
       if (distance <= 0)
         return;
-      let candidates = [];
       if (props2.scaleArea) {
-        candidates = children.slice();
+        for (const child2 of children.values()) {
+          if (child2.beginScale())
+            scalingChildren.add(child2);
+        }
       } else {
         const child2 = findChild(first.target);
-        if (child2 != null && child2 == findChild(second.target))
-          candidates.push(child2);
+        if (child2 == null || child2 != findChild(second.target))
+          return;
+        if (child2.beginScale())
+          scalingChildren.add(child2);
       }
-      for (let i = 0; i < candidates.length; i++) {
-        if (candidates[i].beginScale())
-          scalingChildren.push(candidates[i]);
-      }
-      if (scalingChildren.length == 0)
+      if (scalingChildren.size == 0)
         return;
       firstId = first.identifier;
       secondId = second.identifier;
@@ -16578,8 +16590,8 @@ const _sfc_main$p = /* @__PURE__ */ defineVaporComponent({
       const dx = x1 - x2;
       const dy = y1 - y2;
       const ratio = Math.sqrt(dx * dx + dy * dy) / pinchDistance;
-      for (let i = 0; i < scalingChildren.length; i++)
-        scalingChildren[i].setScale(ratio);
+      for (const child2 of scalingChildren)
+        child2.setScale(ratio);
     }
     function onTouchEnd(event) {
       if (pinchDistance <= 0)
@@ -16606,7 +16618,6 @@ const _sfc_main$p = /* @__PURE__ */ defineVaporComponent({
       endScale();
     });
     onMounted(() => {
-      resize();
       observer = new ResizeObserver(() => {
         resize();
       });
@@ -16617,7 +16628,7 @@ const _sfc_main$p = /* @__PURE__ */ defineVaporComponent({
       endScale();
       observer == null ? void 0 : observer.disconnect();
       observer = null;
-      children.splice(0, children.length);
+      children.clear();
     });
     const n0 = t0$p();
     initUniElement(n0, _uniMovableAreaElement);
@@ -16788,7 +16799,8 @@ class MovableController {
     this.areaHeight = Math.max(0, finite(areaHeight, 0));
     this.width = Math.max(0, finite(width, 0));
     this.height = Math.max(0, finite(height, 0));
-    this.apply(this.limitX(this.x, this.scale), this.limitY(this.y, this.scale), this.scale, "", this.ready);
+    if (this.ready)
+      this.apply(this.limitX(this.x, this.scale), this.limitY(this.y, this.scale), this.scale, "");
     this.ready = true;
   }
   schedule() {
@@ -16861,6 +16873,11 @@ class MovableController {
     scale = this.adjustScale(scale);
     x = this.limitX(finite(x, this.x), scale);
     y = this.limitY(finite(y, this.y), scale);
+    this.targetX = x;
+    this.targetY = y;
+    this.targetScale = scale;
+    if (x == this.x && y == this.y && scale == this.scale)
+      return;
     if (!animate || !this.options.animation || !this.ready) {
       this.apply(x, y, scale, source);
       return;
@@ -16872,9 +16889,6 @@ class MovableController {
     this.source = source;
     this.animationTime = Date.now();
     this.mode = "spring";
-    this.targetX = x;
-    this.targetY = y;
-    this.targetScale = scale;
     this.schedule();
   }
   begin(x, y, time) {
@@ -16929,6 +16943,8 @@ class MovableController {
       this.lastX = nextX;
       this.lastY = nextY;
     }
+    if (!this.pending && nextX == this.x && nextY == this.y)
+      return true;
     this.pendingX = nextX;
     this.pendingY = nextY;
     this.pending = true;
@@ -16976,9 +16992,10 @@ class MovableController {
     if (!this.scaling || this.options.disabled || !this.options.scale)
       return;
     const scale = this.adjustScale(this.pinchScale * ratio);
-    const x = this.x + this.width * (this.scale - scale) / 2;
-    const y = this.y + this.height * (this.scale - scale) / 2;
-    this.apply(this.limitX(x, scale), this.limitY(y, scale), scale, "");
+    const x = this.limitX(this.x + this.width * (this.scale - scale) / 2, scale);
+    const y = this.limitY(this.y + this.height * (this.scale - scale) / 2, scale);
+    if (scale != this.scale || x != this.x || y != this.y)
+      this.apply(x, y, scale, "");
   }
   endScale() {
     this.scaling = false;
@@ -17032,13 +17049,13 @@ const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
     outOfBounds: { type: Boolean, default: false },
     x: { default: 0, type: [Number, String] },
     y: { default: 0, type: [Number, String] },
-    damping: { default: 20, type: Number },
-    friction: { default: 2, type: Number },
+    damping: { default: 20, type: [Number, String] },
+    friction: { default: 2, type: [Number, String] },
     disabled: { type: Boolean, default: false },
     scale: { type: Boolean, default: false },
-    scaleMin: { default: 0.1, type: Number },
-    scaleMax: { default: 10, type: Number },
-    scaleValue: { default: 1, type: Number },
+    scaleMin: { default: 0.1, type: [Number, String] },
+    scaleMax: { default: 10, type: [Number, String] },
+    scaleValue: { default: 1, type: [Number, String] },
     animation: { type: Boolean, default: true }
   },
   emits: ["change", "scale"],
@@ -17048,7 +17065,6 @@ const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
     const rootRef = ref(null);
     const area = inject(MOVABLE_AREA_KEY, null);
     let touchId = -1;
-    let initialised = false;
     let observer = null;
     let pointerId = -1;
     const touchAction = computed(() => {
@@ -17067,12 +17083,12 @@ const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
         direction: props2.direction,
         inertia: props2.inertia,
         outOfBounds: props2.outOfBounds,
-        damping: props2.damping,
-        friction: props2.friction,
+        damping: Number(props2.damping),
+        friction: Number(props2.friction),
         disabled: props2.disabled,
         scale: props2.scale,
-        scaleMin: props2.scaleMin,
-        scaleMax: props2.scaleMax,
+        scaleMin: Number(props2.scaleMin),
+        scaleMax: Number(props2.scaleMax),
         animation: props2.animation
       };
     }
@@ -17089,18 +17105,25 @@ const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
         emit2("scale", new UniMovableScaleEvent(x, y, scale));
     }
     const controller = new MovableController(getOptions(), render);
+    function getRpxRatio() {
+      return typeof props2.x == "number" && typeof props2.y == "number" ? 1 : uni.rpx2px(100) / 100;
+    }
     function resize() {
       const element = rootRef.value;
       if (element == null || area == null || controller.destroyed)
         return;
       const size = area.size();
-      if (size.width <= 0 || size.height <= 0 || element.offsetWidth <= 0 || element.offsetHeight <= 0)
+      if (size.width <= 0 || size.height <= 0)
         return;
-      controller.resize(size.width, size.height, element.offsetWidth, element.offsetHeight);
-      if (!initialised) {
-        initialised = true;
-        const ratio = uni.rpx2px(100) / 100;
-        const scale = controller.adjustScale(props2.scaleValue);
+      const width = element.offsetWidth;
+      const height = element.offsetHeight;
+      if (width <= 0 || height <= 0)
+        return;
+      const initial = !controller.ready;
+      controller.resize(size.width, size.height, width, height);
+      if (initial) {
+        const ratio = getRpxRatio();
+        const scale = controller.adjustScale(Number(props2.scaleValue));
         controller.apply(controller.limitX(toPixels(props2.x, ratio), scale), controller.limitY(toPixels(props2.y, ratio), scale), scale, "", false);
       }
     }
@@ -17109,7 +17132,7 @@ const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
       return controller.beginScale();
     }
     const child2 = {
-      element: () => rootRef.value,
+      element: null,
       resize,
       beginScale,
       setScale: (ratio) => {
@@ -17198,49 +17221,35 @@ const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
     }
     function updateOptions() {
       controller.options = getOptions();
+      if (!controller.ready)
+        return;
       onTouchCancel();
       onPointerCancel();
       controller.endScale();
       controller.moveTo(controller.targetX, controller.targetY, controller.adjustScale(controller.targetScale), "", false);
     }
-    watch(() => props2.direction, () => {
+    watch(() => [
+      props2.direction,
+      props2.disabled,
+      props2.outOfBounds,
+      props2.animation,
+      props2.scale,
+      props2.scaleMin,
+      props2.scaleMax
+    ], () => {
       updateOptions();
     });
-    watch(() => props2.disabled, () => {
-      updateOptions();
-    });
-    watch(() => props2.inertia, () => {
+    watch(() => [props2.inertia, props2.damping, props2.friction], () => {
       controller.options = getOptions();
-    });
-    watch(() => props2.outOfBounds, () => {
-      updateOptions();
-    });
-    watch(() => props2.animation, () => {
-      updateOptions();
-    });
-    watch(() => props2.damping, () => {
-      controller.options = getOptions();
-    });
-    watch(() => props2.friction, () => {
-      controller.options = getOptions();
-    });
-    watch(() => props2.scale, () => {
-      updateOptions();
-    });
-    watch(() => props2.scaleMin, () => {
-      updateOptions();
-    });
-    watch(() => props2.scaleMax, () => {
-      updateOptions();
     });
     watch(() => [props2.x, props2.y, props2.scaleValue], (values, previous) => {
-      if (!initialised)
+      if (!controller.ready)
         return;
       controller.options = getOptions();
-      const ratio = uni.rpx2px(100) / 100;
+      const ratio = getRpxRatio();
       const x = controller.canX() && values[0] != previous[0] ? toPixels(props2.x, ratio) : controller.targetX;
       const y = controller.canY() && values[1] != previous[1] ? toPixels(props2.y, ratio) : controller.targetY;
-      const scale = props2.scale && values[2] != previous[2] ? props2.scaleValue : controller.targetScale;
+      const scale = props2.scale && values[2] != previous[2] ? Number(props2.scaleValue) : controller.targetScale;
       controller.moveTo(x, y, scale);
     });
     onMounted(() => {
@@ -17248,14 +17257,17 @@ const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
         console.warn("movable-view 必须在 movable-area 中使用");
         return;
       }
-      nextTick(() => {
-        if (!controller.destroyed)
-          area.register(child2);
-      });
       observer = new ResizeObserver(() => {
         resize();
       });
-      observer.observe(rootRef.value);
+      nextTick(() => {
+        const element = rootRef.value;
+        if (controller.destroyed || element == null)
+          return;
+        child2.element = element;
+        area.register(child2);
+        observer == null ? void 0 : observer.observe(element);
+      });
     });
     onBeforeUnmount(() => {
       releasePointer();
@@ -17263,6 +17275,7 @@ const _sfc_main$o = /* @__PURE__ */ defineVaporComponent({
       observer = null;
       controller.destroy();
       area == null ? void 0 : area.unregister(child2);
+      child2.element = null;
     });
     const n0 = t0$o();
     initUniElement(n0, _uniMovableViewElement);
@@ -20799,6 +20812,10 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
     const animating = ref(false);
     const autoPlayTimer = ref(0);
     let resizeObserver = null;
+    let observedContent = null;
+    let intersectionObserver = null;
+    let swiperVisible = true;
+    const swiperInstance = getCurrentInstance();
     let translate_value = 0;
     let touchStartX = 0, touchStartY = 0, touchStartTime = 0, dragging = false, touchMoving = false, activeTouchId = -1, touchStartTranslate = 0, gestureStartTranslate = 0, prevMargin = parsePxRpx(props2.previousMargin), nextMargin = parsePxRpx(props2.nextMargin), sliderItemSize = 0, firstSliderPosition = "start", lastSliderPosition = "end", maxTranslate = 0, minTranslate = 0, initHasFixedHeight = false, initd = false, animationFrameId = 0, animationStartTranslate = 0, animationTargetTranslate = 0, lastAnimationTranslate = 0, animationStartTime = 0, animationSource = "", sequenceStartTranslate = 0, touchDirectionLocked = false, touchDirection = "", needInitAfterAnimate = false, touchInterruptedAnimation = false, lastSliderCount = 0, lastSliderItemSize = 0, destroyFlag = false;
     const slots = useSlots();
@@ -21246,6 +21263,9 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
     function startAutoPlay() {
       if (!props2.autoplay || sliderCount.value <= 1)
         return;
+      if (!swiperVisible)
+        return;
+      stopAutoPlay();
       autoPlayTimer.value = setInterval(() => {
         if (destroyFlag) {
           stopAutoPlay();
@@ -21261,20 +21281,60 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
         autoPlayTimer.value = 0;
       }
     }
+    function setupIntersectionObserver() {
+      if (intersectionObserver != null)
+        return;
+      if (swiperInstance == null || swiperInstance.proxy == null)
+        return;
+      intersectionObserver = uni.createIntersectionObserver(swiperInstance.proxy, { thresholds: [0] });
+      intersectionObserver.relativeToViewport().observe(".uni-swiper-wrapper", (res) => {
+        const visible = res.intersectionRatio > 0;
+        if (visible == swiperVisible)
+          return;
+        swiperVisible = visible;
+        if (visible) {
+          startAutoPlay();
+        } else {
+          stopAutoPlay();
+        }
+      });
+    }
+    function destroyIntersectionObserver() {
+      if (intersectionObserver != null) {
+        intersectionObserver.disconnect();
+        intersectionObserver = null;
+      }
+    }
     const handleIndicatorClick = (index2) => {
       const direction2 = getSlideDirection(index2);
       slideTo(index2, "click", direction2);
     };
-    function updateWrapperHeight(index2) {
-      if (sliders == null)
+    function observeContent(content) {
+      if (content == observedContent)
         return;
-      const currentSlider = sliders[index2];
-      if (currentSlider == null)
+      if (observedContent != null)
+        resizeObserver == null ? void 0 : resizeObserver.unobserve(observedContent);
+      observedContent = content;
+      if (content != null)
+        resizeObserver == null ? void 0 : resizeObserver.observe(content);
+    }
+    function syncContentHeight(content) {
+      const el = wrapper.value;
+      if (el == null)
         return;
-      const sliderContent = currentSlider.querySelector(".uni-swiper-item-content");
-      if (sliderContent) {
-        wrapper.value.style.setProperty("height", `${sliderContent.offsetHeight}px`);
+      const height = `${content.offsetHeight}px`;
+      if (el.style.getPropertyValue("height") != height) {
+        el.style.setProperty("height", height);
       }
+    }
+    function updateWrapperHeight(index2) {
+      var _a;
+      if (destroyFlag || !props2.autoHeight)
+        return;
+      const content = ((_a = sliders == null ? void 0 : sliders[index2]) == null ? void 0 : _a.querySelector(".uni-swiper-item-content")) ?? null;
+      observeContent(content);
+      if (content != null)
+        syncContentHeight(content);
     }
     function initSliders() {
       sliders = getSliders();
@@ -21460,8 +21520,10 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
       }
       initHasFixedHeight = containerHeight > 0;
       initSliders();
-      if (sliders == null)
+      if (sliders == null) {
+        observeContent(null);
         return;
+      }
       calculateSliderItemSize(initHasFixedHeight, containerWidth, containerHeight);
       updateContainerSize(containerWidth, containerHeight, initHasFixedHeight);
       updateSlidersSize(containerWidth, sliderItemSize, initHasFixedHeight);
@@ -21810,21 +21872,30 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
       watch(() => props2.vertical, (newVal) => {
         init2();
       });
+      resizeObserver = new UniResizeObserver((entries2) => {
+        if (destroyFlag)
+          return;
+        for (const entry of entries2) {
+          if (entry.target == wrapper.value) {
+            init2();
+            return;
+          }
+          if (entry.target == observedContent)
+            syncContentHeight(entry.target);
+        }
+      });
+      resizeObserver.observe(wrapper.value);
       init2();
-      if (resizeObserver == null) {
-        resizeObserver = new UniResizeObserver((entries2) => {
-          init2();
-        });
-        resizeObserver.observe(wrapper.value);
-      }
+      setupIntersectionObserver();
     });
     onBeforeUnmount(() => {
       destroyFlag = true;
       stopAutoPlay();
       stopAnimationFrame();
-      if (resizeObserver != null) {
-        resizeObserver.disconnect(wrapper);
-      }
+      destroyIntersectionObserver();
+      resizeObserver == null ? void 0 : resizeObserver.disconnect();
+      resizeObserver = null;
+      observedContent = null;
     });
     const n0 = t1$8();
     const n2 = child(n0);

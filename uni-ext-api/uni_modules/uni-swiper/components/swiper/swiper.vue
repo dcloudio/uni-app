@@ -386,6 +386,11 @@ const animating = ref(false)
 const autoPlayTimer = ref(0)
 
 let resizeObserver: UniResizeObserver | null = null
+let observedContent: UniElement | null = null
+let intersectionObserver: IntersectionObserver | null = null
+let swiperVisible = true
+// 在 setup 顶层捕获组件实例，供 createIntersectionObserver 限定查询范围
+const swiperInstance = getCurrentInstance()
 
 // 滑动方向判断的常量配置
 const TOUCH_MOVE_THRESHOLD = 5  // 最小移动距离阈值（px）
@@ -986,7 +991,10 @@ function slideTo(targetIndex : number, source : string, direction? : number | nu
 
 function startAutoPlay() {
 	if (!props.autoplay || sliderCount.value <= 1) return
+	// 组件不在可视区域（如已滚出滚动容器）时，不启动自动轮播
+	if (!swiperVisible) return
 
+	stopAutoPlay()
 	autoPlayTimer.value = setInterval(() => {
 		if (destroyFlag) {
 			stopAutoPlay()
@@ -1004,21 +1012,59 @@ function stopAutoPlay() {
 	}
 }
 
+// 监听 swiper 在滚动容器中的可见性：不可见时停止自动轮播，可见时恢复
+function setupIntersectionObserver() {
+	if (intersectionObserver != null) return
+	if (swiperInstance == null || swiperInstance.proxy == null) return
+
+	// 第一个参数传入组件实例，将查询范围限定在当前组件内
+	intersectionObserver = uni.createIntersectionObserver(swiperInstance.proxy!, { thresholds: [0] } as CreateIntersectionObserverOptions)
+	intersectionObserver!.relativeToViewport().observe('.uni-swiper-wrapper', (res : ObserveResult) => {
+		const visible = res.intersectionRatio > 0
+		if (visible == swiperVisible) return
+		swiperVisible = visible
+		if (visible) {
+			startAutoPlay()
+		} else {
+			stopAutoPlay()
+		}
+	})
+}
+
+function destroyIntersectionObserver() {
+	if (intersectionObserver != null) {
+		intersectionObserver!.disconnect()
+		intersectionObserver = null
+	}
+}
+
 const handleIndicatorClick = (index : number) => {
 	const direction = getSlideDirection(index)
 	slideTo(index, 'click', direction)
 }
 
-function updateWrapperHeight(index : number) {
-	if (sliders == null) return
+// swiper-item 绝对定位，插槽内容变高或变矮时不会自动改变外层尺寸。
+function observeContent(content : UniElement | null) {
+	if (content == observedContent) return
+	if (observedContent != null) resizeObserver?.unobserve(observedContent)
+	observedContent = content
+	if (content != null) resizeObserver?.observe(content)
+}
 
-	const currentSlider : UniElement | null = sliders[index]
-	if (currentSlider == null) return
-
-	const sliderContent = currentSlider.querySelector('.uni-swiper-item-content')
-	if(sliderContent){
-		wrapper.value!.style.setProperty('height', `${sliderContent.offsetHeight}px`)
+function syncContentHeight(content : UniElement) {
+	const el = wrapper.value
+	if (el == null) return
+	const height = `${content.offsetHeight}px`
+	if (el.style.getPropertyValue('height') != height) {
+		el.style.setProperty('height', height)
 	}
+}
+
+function updateWrapperHeight(index : number) {
+	if (destroyFlag || !props.autoHeight) return
+	const content = sliders?.[index]?.querySelector('.uni-swiper-item-content') ?? null
+	observeContent(content)
+	if (content != null) syncContentHeight(content)
 }
 
 function initSliders(){
@@ -1243,7 +1289,10 @@ function init(){
 	// #endif
 
 	initSliders()
-	if (sliders == null) return
+	if (sliders == null) {
+		observeContent(null)
+		return
+	}
 
 	calculateSliderItemSize(initHasFixedHeight, containerWidth, containerHeight)
 
@@ -1685,23 +1734,31 @@ onMounted(() => {
 		init()
 	})
 
+	resizeObserver = new UniResizeObserver((entries : Array<UniResizeObserverEntry>) => {
+		if (destroyFlag) return
+		for (const entry of entries) {
+			if (entry.target == wrapper.value) {
+				init()
+				return
+			}
+			// 翻页后忽略上一页已排队的尺寸通知。
+			if (entry.target == observedContent) syncContentHeight(entry.target)
+		}
+	})
+	resizeObserver.observe(wrapper.value!)
 	init()
 
-	if (resizeObserver == null) {
-		resizeObserver = new UniResizeObserver((entries : Array<UniResizeObserverEntry>) => {
-			init()
-		})
-		resizeObserver!.observe(wrapper!.value)
-	}
+	setupIntersectionObserver()
 })
 
 onBeforeUnmount(() => {
 	destroyFlag = true
 	stopAutoPlay()
 	stopAnimationFrame()
-	if (resizeObserver != null) {
-		resizeObserver!.disconnect(wrapper!)
-	}
+	destroyIntersectionObserver()
+	resizeObserver?.disconnect()
+	resizeObserver = null
+	observedContent = null
 })
 </script>
 

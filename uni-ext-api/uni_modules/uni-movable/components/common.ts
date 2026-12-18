@@ -1,11 +1,9 @@
-import { MovableElement } from './movable-area/global.ts'
-
 export const MOVABLE_AREA_KEY = 'UNI_MOVABLE_AREA'
 
 export type MovableSize = { width: number, height: number }
 
 export type MovableChild = {
-  element: () => MovableElement | null,
+  element: MovableElement | null,
   resize: () => void,
   beginScale: () => boolean,
   setScale: (ratio: number) => void,

@@ -30,13 +30,13 @@
     outOfBounds ?: boolean,
     x ?: number | string,
     y ?: number | string,
-    damping ?: number,
-    friction ?: number,
+    damping ?: number | string,
+    friction ?: number | string,
     disabled ?: boolean,
     scale ?: boolean,
-    scaleMin ?: number,
-    scaleMax ?: number,
-    scaleValue ?: number,
+    scaleMin ?: number | string,
+    scaleMax ?: number | string,
+    scaleValue ?: number | string,
     animation ?: boolean
   }>(), {
     direction: 'none', inertia: false, outOfBounds: false, x: 0, y: 0,
@@ -50,7 +50,6 @@
   const rootRef = ref<MovableElement | null>(null)
   const area = inject<MovableAreaContext | null>(MOVABLE_AREA_KEY, null)
   let touchId = -1
-  let initialised = false
   // #ifdef WEB
   let observer : ResizeObserver | null = null
   let pointerId = -1
@@ -69,8 +68,8 @@
   function getOptions() : MovableOptions {
     return {
       direction: props.direction, inertia: props.inertia, outOfBounds: props.outOfBounds,
-      damping: props.damping, friction: props.friction, disabled: props.disabled,
-      scale: props.scale, scaleMin: props.scaleMin, scaleMax: props.scaleMax, animation: props.animation
+      damping: Number(props.damping), friction: Number(props.friction), disabled: props.disabled,
+      scale: props.scale, scaleMin: Number(props.scaleMin), scaleMax: Number(props.scaleMax), animation: props.animation
     } as MovableOptions
   }
 
@@ -87,17 +86,24 @@
 
   const controller = new MovableController(getOptions(), render)
 
+  function getRpxRatio() : number {
+    return typeof props.x == 'number' && typeof props.y == 'number' ? 1 : uni.rpx2px(100) / 100
+  }
+
   function resize() {
     const element = rootRef.value
     if (element == null || area == null || controller.destroyed) return
     const size = area.size()
-    if (size.width <= 0 || size.height <= 0 || element.offsetWidth <= 0 || element.offsetHeight <= 0) return
-    controller.resize(size.width, size.height, element.offsetWidth, element.offsetHeight)
-    if (!initialised) {
-      initialised = true
-      const ratio = uni.rpx2px(100) / 100
+    if (size.width <= 0 || size.height <= 0) return
+    const width = element.offsetWidth
+    const height = element.offsetHeight
+    if (width <= 0 || height <= 0) return
+    const initial = !controller.ready
+    controller.resize(size.width, size.height, width, height)
+    if (initial) {
+      const ratio = getRpxRatio()
       // 首次布局仅渲染，不派发用户交互事件。
-      const scale = controller.adjustScale(props.scaleValue)
+      const scale = controller.adjustScale(Number(props.scaleValue))
       controller.apply(controller.limitX(toPixels(props.x, ratio), scale), controller.limitY(toPixels(props.y, ratio), scale), scale, '', false)
     }
   }
@@ -108,7 +114,7 @@
   }
 
   const child : MovableChild = {
-    element: () : MovableElement | null => rootRef.value,
+    element: null,
     resize,
     beginScale,
     setScale: (ratio : number) => { controller.setScale(ratio) },
@@ -214,6 +220,7 @@
 
         function updateOptions() {
           controller.options = getOptions()
+          if (!controller.ready) return
           onTouchCancel()
           // #ifdef WEB
           onPointerCancel()
@@ -222,24 +229,20 @@
           controller.moveTo(controller.targetX, controller.targetY, controller.adjustScale(controller.targetScale), '', false)
         }
 
-        watch(() : string => props.direction, () => { updateOptions() })
-        watch(() : boolean => props.disabled, () => { updateOptions() })
-        watch(() : boolean => props.inertia, () => { controller.options = getOptions() })
-        watch(() : boolean => props.outOfBounds, () => { updateOptions() })
-        watch(() : boolean => props.animation, () => { updateOptions() })
-        watch(() : number => props.damping, () => { controller.options = getOptions() })
-        watch(() : number => props.friction, () => { controller.options = getOptions() })
-        watch(() : boolean => props.scale, () => { updateOptions() })
-        watch(() : number => props.scaleMin, () => { updateOptions() })
-        watch(() : number => props.scaleMax, () => { updateOptions() })
+        watch(() : (boolean | number | string)[] => [
+          props.direction, props.disabled, props.outOfBounds, props.animation, props.scale, props.scaleMin, props.scaleMax
+        ], () => { updateOptions() })
+        watch(() : (boolean | number | string)[] => [props.inertia, props.damping, props.friction], () => {
+          controller.options = getOptions()
+        })
         watch(() : (number | string)[] => [props.x, props.y, props.scaleValue], (values : (number | string)[], previous : (number | string)[]) => {
-          if (!initialised) return
+          if (!controller.ready) return
           // 同一轮可能同时改变 animation、缩放范围与坐标，不能依赖各 watcher 的执行顺序。
           controller.options = getOptions()
-          const ratio = uni.rpx2px(100) / 100
+          const ratio = getRpxRatio()
           const x = controller.canX() && values[0] != previous[0] ? toPixels(props.x, ratio) : controller.targetX
           const y = controller.canY() && values[1] != previous[1] ? toPixels(props.y, ratio) : controller.targetY
-          const scale = props.scale && values[2] != previous[2] ? props.scaleValue : controller.targetScale
+          const scale = props.scale && values[2] != previous[2] ? Number(props.scaleValue) : controller.targetScale
           controller.moveTo(x, y, scale)
         })
 
@@ -248,15 +251,19 @@
             console.warn('movable-view 必须在 movable-area 中使用')
             return
           }
-          // 子组件 mounted 早于父组件，等待父区域完成第一次尺寸读取。
-          nextTick(() => { if (!controller.destroyed) area.register(child) })
           // #ifdef WEB
           observer = new ResizeObserver(() => { resize() })
           // #endif
           // #ifndef WEB
           observer = new UniResizeObserver((_entries : UniResizeObserverEntry[]) => { resize() })
           // #endif
-          observer!.observe(rootRef.value!)
+          nextTick(() => {
+            const element = rootRef.value
+            if (controller.destroyed || element == null) return
+            child.element = element
+            area.register(child)
+            observer?.observe(element)
+          })
         })
 
         onBeforeUnmount(() => {
@@ -267,6 +274,7 @@
           observer = null
           controller.destroy()
           area?.unregister(child)
+          child.element = null
         })
 </script>
 
