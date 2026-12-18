@@ -746,15 +746,16 @@ Web平台配置
 | --- | --- | --- | --- | --- |
 | 4.0 | x | x | x | x |
 
-| 属性 | 类型 | 描述 |
-| :- | :- | :- |
-| title | string | 默认为应用名称 |
-| router | [router 配置项列表](#web-router) |   |
-| devServer | [devServer 配置项列表](#web-devserver) |   |
-| optimization | [optimization 配置项列表](#web-optimization) |   |
-| unipush | [unipush 配置项列表](#web-unipush) |   |
-| sdkConfigs | [sdkConfigs 配置项列表](#web-sdkconfigs) |   |
-| darkmode | boolean | 是否开启暗黑模式 |
+| 属性 | 类型 | 默认值 | 兼容性 | 描述 |
+| :- | :- | :- | :- | :- |
+| title | string |  |   | 默认为应用名称 |
+| router | [router 配置项列表](#web-router) |  |   |   |
+| devServer | [devServer 配置项列表](#web-devserver) |  |   |   |
+| optimization | [optimization 配置项列表](#web-optimization) |  |   |   |
+| unipush | [unipush 配置项列表](#web-unipush) |  |   |   |
+| sdkConfigs | [sdkConfigs 配置项列表](#web-sdkconfigs) |  |   |   |
+| darkmode | boolean |  |   | 是否开启暗黑模式 |
+| mouseToTouch | boolean | false | Web: 5.41; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: x; iOS: x; HarmonyOS: x | 是否启用鼠标模拟触摸事件，开启后可使用鼠标触发触摸事件，默认关闭。 |
 
 **注：** 可通过修改项目根目录 `index.html` 文件来自定义模板
 

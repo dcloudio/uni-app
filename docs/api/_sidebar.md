@@ -126,7 +126,7 @@
   * [金融级实人认证](facial-recognition-meta-info.md)
   * [生物认证](authentication.md)
 * 广告
-  * [开屏广告manifest配置](https://doc.dcloud.net.cn/uni-app-x/collocation/manifest-modules.html#uni-ad)
+  * [开屏广告](splash-ad.md)
   * [激励视频广告](create-rewarded-video-ad.md)
   * [插屏广告](create-interstitial-ad.md)
   * [短剧](create-drama-ad.md)
