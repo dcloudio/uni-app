@@ -7,7 +7,6 @@
       [buttonType == 'default', 'uni-button-type-default_view'],
       [buttonType == 'primary', 'uni-button-type-primary_view'],
       [buttonType == 'warn', 'uni-button-type-warn_view'],
-      [type != null, 'uni-button-has-type', 'uni-button-no-type'],
       [disabled, 'uni-button-disabled'],
       [size == 'mini', 'uni-button-size-mini'],
       [enableTransition, 'transition-enabled'],
@@ -64,7 +63,6 @@
       [buttonType == 'default', 'uni-button-type-default_view'],
       [buttonType == 'primary', 'uni-button-type-primary_view'],
       [buttonType == 'warn', 'uni-button-type-warn_view'],
-      [type != null, 'uni-button-has-type', 'uni-button-no-type'],
       [disabled, 'uni-button-disabled'],
       [size == 'mini', 'uni-button-size-mini'],
       [enableTransition, 'transition-enabled'],
@@ -811,32 +809,32 @@
     background-color: transparent;
   }
 
-  .uni-button.uni-button-view-plain.uni-button-has-type {
+  .uni-button.uni-button-view-plain {
     background-color: transparent;
   }
 
-  .uni-button.uni-button-view-plain.uni-button-has-type.uni-button-type-default_view {
+  .uni-button.uni-button-view-plain.uni-button-type-default_view {
     border-color: #353535;
     /* #ifdef WEB */
     border-color: var(--uni-button-plain-hover-color, #353535);
     /* #endif */
   }
 
-  .uni-button.uni-button-view-plain.uni-button-has-type.uni-button-type-default_text {
+  .uni-button.uni-button-view-plain.uni-button-type-default_text {
     color: #353535;
     /* #ifdef WEB */
     color: var(--uni-button-plain-hover-color, #353535);
     /* #endif */
   }
 
-  .uni-button.uni-button-view-plain.uni-button-has-type.uni-button-type-primary_view {
+  .uni-button.uni-button-view-plain.uni-button-type-primary_view {
     border-color: var(--uni-primary-color);
     /* #ifdef WEB */
     border-color: var(--uni-button-plain-hover-color, var(--uni-primary-color));
     /* #endif */
   }
 
-  .uni-button.uni-button-view-plain.uni-button-has-type.uni-button-type-primary_text {
+  .uni-button.uni-button-view-plain.uni-button-type-primary_text {
     color: var(--uni-primary-color);
     /* #ifdef WEB */
     color: var(--uni-button-plain-hover-color, var(--uni-primary-color));
@@ -850,14 +848,14 @@
     /* #endif */
   }
 
-  .uni-button.uni-button-view-plain.uni-button-has-type.uni-button-type-warn_view {
+  .uni-button.uni-button-view-plain.uni-button-type-warn_view {
     border-color: #e64340;
     /* #ifdef WEB */
     border-color: var(--uni-button-plain-hover-color, #e64340);
     /* #endif */
   }
 
-  .uni-button.uni-button-view-plain.uni-button-has-type.uni-button-type-warn_text {
+  .uni-button.uni-button-view-plain.uni-button-type-warn_text {
     color: #e64340;
     /* #ifdef WEB */
     color: var(--uni-button-plain-hover-color, #e64340);
@@ -869,16 +867,6 @@
     /* #ifdef WEB */
     color: var(--uni-button-plain-hover-color, #e64340);
     /* #endif */
-  }
-
-  .uni-button.uni-button-disabled.uni-button-view-plain {
-    background-color: transparent;
-    color: rgba(0, 0, 0, .2);
-    border-color: rgba(0, 0, 0, .2);
-  }
-
-  .uni-button.uni-button-disabled.uni-button-view-plain.uni-button-no-type {
-    background-color: #f7f7f7;
   }
 
   .button-hover {
@@ -932,9 +920,9 @@
   }
 
   .uni-button-view_plain_default_hover {
-    color: rgba(53, 53, 53, 0.6);
-    border-color: rgba(53, 53, 53, 0.6);
-    background-color: transparent;
+    color: var(--uni-button-plain-pressed-color, rgba(53, 53, 53, 0.6));
+    border-color: var(--uni-button-plain-pressed-color, rgba(53, 53, 53, 0.6));
+    background-color: var(--uni-button-plain-pressed-bg, transparent);
   }
   .transition-enabled.uni-button-view_plain_default_hover {
     transition: background-color 0.1s, color 0.1s, border-color 0.1s;
@@ -971,7 +959,7 @@
 
   /* #endif */
 
-  .uni-button.uni-button-disabled.uni-button-view-plain.uni-button-has-type {
+  .uni-button.uni-button-disabled.uni-button-view-plain {
     background-color: transparent;
     color: rgba(0, 0, 0, .2);
     border-color: rgba(0, 0, 0, .2);
@@ -998,7 +986,19 @@
       --uni-button-mouse-plain-color: #eb6966;
     }
 
-    /* plain 只调整默认文字和边框，不使用会影响背景及子内容的 filter。 */
+    /* 镂空按钮悬停只调整文字和边框，保留行内配色。 */
+    .uni-button-view-plain.uni-button-type-default_view {
+      --uni-button-mouse-plain-color: #000000;
+    }
+
+    .uni-button-view-plain.uni-button-type-primary_view:where(:not([style*="color:"], [style*="background:"])) {
+      --uni-button-mouse-plain-color: #0028f5;
+    }
+
+    .uni-button-view-plain.uni-button-type-warn_view:where(:not([style*="color:"], [style*="background:"])) {
+      --uni-button-mouse-plain-color: #b00042;
+    }
+
     .uni-button-view-plain {
       --uni-button-mouse-shadow: none;
     }
@@ -1025,8 +1025,16 @@
   }
 
   @media (hover: hover) and (prefers-color-scheme: dark) {
-    .uni-button-type-default_view.uni-button-has-type {
-      --uni-button-mouse-plain-color: #dedede;
+    .uni-button-view-plain.uni-button-type-default_view {
+      --uni-button-mouse-plain-color: #ffffff;
+    }
+
+    .uni-button-view-plain.uni-button-type-primary_view:where(:not([style*="color:"], [style*="background:"])) {
+      --uni-button-mouse-plain-color: #86c3ff;
+    }
+
+    .uni-button-view-plain.uni-button-type-warn_view {
+      --uni-button-mouse-plain-color: #eb6966;
     }
 
     .uni-button-type-default_view:not(.uni-button-view-plain) {
@@ -1039,6 +1047,12 @@
     .uni-button-type-default_text {
       color: #d6d6d6;
     }
+
+    /* #ifdef APP */
+    .uni-loading-default {
+      border-color: #d6d6d6;
+    }
+    /* #endif */
 
     .button-hover,
     .uni-button-view_default_hover {
@@ -1054,16 +1068,7 @@
       color: rgba(255, 255, 255, 0.2);
     }
 
-    /* 保持普通 plain 的优先级，使外部自定义颜色和背景仍可覆盖。 */
-    .uni-button-view-plain {
-      color: #353535;
-      /* #ifdef WEB */
-      color: var(--uni-button-plain-hover-color, #353535);
-      /* #endif */
-      background-color: transparent;
-    }
-
-    .uni-button.uni-button-view-plain.uni-button-has-type.uni-button-type-default_view {
+    .uni-button.uni-button-view-plain.uni-button-type-default_view {
       border-color: #d6d6d6;
       /* #ifdef WEB */
       border-color: var(--uni-button-plain-hover-color, #d6d6d6);
@@ -1071,39 +1076,33 @@
       background-color: transparent;
     }
 
-    .uni-button.uni-button-view-plain.uni-button-has-type.uni-button-type-default_text {
+    .uni-button.uni-button-view-plain.uni-button-type-default_text {
       color: #d6d6d6;
       /* #ifdef WEB */
       color: var(--uni-button-plain-hover-color, #d6d6d6);
       /* #endif */
     }
 
-    .uni-button-view-plain.uni-button-has-type.uni-button-view_plain_default_hover {
-      color: rgba(150, 150, 150, 0.6);
-      border-color: rgba(150, 150, 150, 0.6);
-      background-color: rgba(50, 50, 50, 0.2);
+    /* #ifdef APP */
+    /* 按下态从按钮本身读取当前主题，避免切换主题后沿用旧的 hover-class 配色。 */
+    .uni-button-view-plain {
+      --uni-button-plain-pressed-color: rgba(150, 150, 150, 0.6);
+      --uni-button-plain-pressed-bg: rgba(50, 50, 50, 0.2);
     }
+    /* #endif */
 
     /* #ifdef WEB */
-    /* 仅显式 type="default" 的 plain 按钮使用暗色按下态。 */
-    .uni-button.uni-button-view-plain.uni-button-has-type.uni-button-type-default_view.uni-button-view_plain_default_hover {
+    .uni-button.uni-button-view-plain.uni-button-type-default_view.uni-button-view_plain_default_hover {
       color: rgba(150, 150, 150, 0.6);
       border-color: rgba(150, 150, 150, 0.6);
       background-color: rgba(50, 50, 50, 0.2);
     }
     /* #endif */
 
-    .uni-button.uni-button-disabled.uni-button-view-plain.uni-button-has-type.uni-button-type-warn_view,
-    .uni-button.uni-button-disabled.uni-button-view-plain.uni-button-has-type.uni-button-type-default_view,
-    .uni-button.uni-button-disabled.uni-button-view-plain.uni-button-has-type.uni-button-type-primary_view {
+    .uni-button.uni-button-disabled.uni-button-view-plain {
       color: rgba(255, 255, 255, 0.2);
       border-color: rgba(255, 255, 255, 0.2);
       background-color: transparent;
-    }
-
-    .uni-button.uni-button-disabled.uni-button-view-plain.uni-button-no-type {
-      color: rgba(255, 255, 255, .2);
-      background-color: rgba(255, 255, 255, .08);
     }
   }
 </style>

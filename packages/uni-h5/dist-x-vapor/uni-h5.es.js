@@ -14750,7 +14750,6 @@ const _sfc_main$z = /* @__PURE__ */ defineVaporComponent({
             [_buttonType == "default", "uni-button-type-default_view"],
             [_buttonType == "primary", "uni-button-type-primary_view"],
             [_buttonType == "warn", "uni-button-type-warn_view"],
-            [__props.type != null, "uni-button-has-type", "uni-button-no-type"],
             [_disabled, "uni-button-disabled"],
             [_size == "mini", "uni-button-size-mini"],
             [unref(enableTransition), "transition-enabled"],
@@ -14768,7 +14767,7 @@ const _sfc_main$z = /* @__PURE__ */ defineVaporComponent({
           setAttr(n2, "data-mouse-hover", unref(mouseHoverEnabled));
         });
         setInsertionState(n2, n6);
-        withComponentId("0ed9fd0d", () => createComponentWithFallback(_component_loading, { class: () => ["uni-button-loading-icon", unref(classes)(
+        withComponentId("0ed9fc4c", () => createComponentWithFallback(_component_loading, { class: () => ["uni-button-loading-icon", unref(classes)(
           [unref(buttonType) == "default", "uni-loading-default"],
           [__props.plain && unref(buttonType) == "primary", "uni-loading-plain-primary"],
           [__props.plain && unref(buttonType) == "warn", "uni-loading-plain-warn"],
@@ -14807,7 +14806,6 @@ const _sfc_main$z = /* @__PURE__ */ defineVaporComponent({
             [_buttonType == "default", "uni-button-type-default_view"],
             [_buttonType == "primary", "uni-button-type-primary_view"],
             [_buttonType == "warn", "uni-button-type-warn_view"],
-            [__props.type != null, "uni-button-has-type", "uni-button-no-type"],
             [_disabled, "uni-button-disabled"],
             [_size == "mini", "uni-button-size-mini"],
             [unref(enableTransition), "transition-enabled"],

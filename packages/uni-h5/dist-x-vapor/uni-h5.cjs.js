@@ -6404,7 +6404,6 @@ const _sfc_main$r = /* @__PURE__ */ Vue.defineVaporComponent({
             [_buttonType == "default", "uni-button-type-default_view"],
             [_buttonType == "primary", "uni-button-type-primary_view"],
             [_buttonType == "warn", "uni-button-type-warn_view"],
-            [__props.type != null, "uni-button-has-type", "uni-button-no-type"],
             [_disabled, "uni-button-disabled"],
             [_size == "mini", "uni-button-size-mini"],
             [Vue.unref(enableTransition), "transition-enabled"],
@@ -6422,7 +6421,7 @@ const _sfc_main$r = /* @__PURE__ */ Vue.defineVaporComponent({
           Vue.setAttr(n2, "data-mouse-hover", Vue.unref(mouseHoverEnabled));
         });
         Vue.setInsertionState(n2, n6);
-        Vue.withComponentId("0ed9fd0d", () => Vue.createComponentWithFallback(_component_loading, { class: () => ["uni-button-loading-icon", Vue.unref(classes)(
+        Vue.withComponentId("0ed9fc4c", () => Vue.createComponentWithFallback(_component_loading, { class: () => ["uni-button-loading-icon", Vue.unref(classes)(
           [Vue.unref(buttonType) == "default", "uni-loading-default"],
           [__props.plain && Vue.unref(buttonType) == "primary", "uni-loading-plain-primary"],
           [__props.plain && Vue.unref(buttonType) == "warn", "uni-loading-plain-warn"],
@@ -6461,7 +6460,6 @@ const _sfc_main$r = /* @__PURE__ */ Vue.defineVaporComponent({
             [_buttonType == "default", "uni-button-type-default_view"],
             [_buttonType == "primary", "uni-button-type-primary_view"],
             [_buttonType == "warn", "uni-button-type-warn_view"],
-            [__props.type != null, "uni-button-has-type", "uni-button-no-type"],
             [_disabled, "uni-button-disabled"],
             [_size == "mini", "uni-button-size-mini"],
             [Vue.unref(enableTransition), "transition-enabled"],
