@@ -27439,7 +27439,20 @@ type RootMeta = {
 declare function template(html: string, flags?: number, ns?: Namespace): () => Node & {
   $root?: () => RootMeta;
 };
-type TargetElement = Element & {
+type ClassSource = "own" | "attrs" | "hover";
+type ClassBinding = {
+  raw: string;
+  value: string;
+  owner: unknown;
+  level: number;
+  scopes: string[];
+};
+type ClassBindings = Partial<Record<ClassSource, ClassBinding>>;
+type ExternalClassElement = Element & {
+  $externalClass?: ClassBindings;
+};
+declare function resolveExternalClass(el: ExternalClassElement, value: string, source?: ClassSource): string;
+type TargetElement = ExternalClassElement & {
   $root?: () => RootMeta;
   $html?: string;
   $cls?: string | null;
@@ -27973,14 +27986,6 @@ declare const VaporTransitionGroup: DefineVaporComponent<{}, string, TransitionG
 type ApplyTransitionHooksFn = (block: Block$1, hooks: VaporTransitionHooks, owner?: VaporFragment) => VaporTransitionHooks;
 declare let applyTransitionHooks: ApplyTransitionHooksFn;
 declare let isTransitionEnabled: boolean;
-type ExternalClassElement = Element & {
-  $externalClass?: {
-    raw: string;
-    value: string;
-    owner: unknown;
-  };
-};
-declare function resolveExternalClass(el: ExternalClassElement, value: string): string;
 declare namespace index_d_exports {
   export { Block$1 as Block, CommentAnchor, DefineVaporComponent, DefineVaporSetupFnComponent, DynamicFragment, ForBlock, ForFragment, FragmentClaim, FunctionalVaporComponent, HydrationCursor, VaporComponent, VaporComponentInstance, VaporComponentOptions, VaporDirective, VaporElement, VaporElementConstructor, VaporFragment, VaporKeepAlive, VaporKeepAliveCache, VaporKeepAliveContext, VaporPublicProps, VaporRenderResult, VaporSlot, VaporTeleport, VaporTransition, VaporTransitionGroup, VaporTransitionHooks, advanceHydrationNode, applyCheckboxModel, applyDynamicModel, applyRadioModel, applySelectModel, applyTextModel, applyTransitionHooks, applyVShow, child, claimAnchor, claimFragmentStart, createAssetComponent, createComment, createComponent, createComponentWithFallback, createDynamicComponent, createFor, createForSlots, createFragmentClaim, createIf, createIfChain, createInvoker, createItemRef, createKeyedFragment, createPlainElement, createSelector, createSlot, createTemplateRefSetter, createTextNode, createVaporApp, createVaporSSRApp, currentHydrationNode, currentRenderContext, defineVaporAsyncComponent, defineVaporComponent, defineVaporCustomElement, defineVaporSSRCustomElement, delegate, delegateEvents, enterHydrationCursor, extend, findBlockBoundary, finishBlockCreation, getBlockFirstNode, getDefaultValue, getRestElement, hydrateBlock, insert, insertFragment, insertMissingRange, insertNode, insertionAnchor, insertionIndex, insertionParent, installVaporComponentTransform, isComment, isFragment, isTransitionEnabled, isValidSlot, isVaporComponent, isHydrating as isVaporHydrating, locateClaimedEnd, move, nestedContentContext, next, nextLogicalSibling, nthChild, on, onBinding, patchDynamicProps, remove, removeNode, renderEffect, resetInsertionState, resolveExternalClass, resolveFragmentAnchor, resolveOwnerComponent, setAttr, setBlockKey, setClass, setClassName, setCurrentHydrationNode, setDOMProp, setDynamicEvents, setDynamicProps, setElementText, setFallthroughResolver, setHtml, setInsertionState, setLastLocatedLogicalChild, setListener, setNativeEventNormalizer, setProp, setSlotText, setStaticTemplateRef, setStyle, setTagNs, setTemplateRefBinding, setText, setTextMaxLines, setValue, shouldSkipFallthroughKey, slotTextTemplate, syncSelectValue, template, trimHydrationBoundary, txt, useVaporCssVars, vaporInteropPlugin, withOnce, withRenderContext, withVaporDirectives, withVaporKeys, withVaporModifiers };
 }
