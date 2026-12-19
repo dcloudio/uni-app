@@ -663,9 +663,10 @@ HarmonyOS分发配置
 | --- |
 | 4.61 |
 
-| 属性 | 类型 | 描述 |
-| :- | :- | :- |
-| modules | [modules 配置项列表](#distribute-modules) | HarmonyOS分发模块配置 |
+| 属性 | 类型 | 默认值 | 描述 |
+| :- | :- | :- | :- |
+| runtime | 'arkts' \| 'jsvm' | "arkts" | 页面脚本运行环境，可选值：arkts（默认）、jsvm（鸿蒙自带的 JS 引擎，支持热更新，但原生能力需要通过 UTS 插件调用） |
+| modules | [modules 配置项列表](#distribute-modules) |  | HarmonyOS分发模块配置 |
 
 
 ##### distribute modules 配置项列表 @distribute-modules
