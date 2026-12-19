@@ -327,7 +327,23 @@ uni-app div:where(.uni-button) {
     --uni-button-mouse-plain-color: #eb6966;
   }
 
-  /* plain 只调整默认文字和边框，不使用会影响背景及子内容的 filter。 */
+  /* 镂空按钮悬停只调整文字和边框，保留行内配色及未指定 type 的原有表现。 */
+  .uni-button-view-plain.uni-button-type-default_view.uni-button-has-type {
+    --uni-button-mouse-plain-color: #000000;
+  }
+
+  .uni-button-view-plain.uni-button-type-primary_view:where(
+      :not([style*='color:'], [style*='background:'])
+    ) {
+    --uni-button-mouse-plain-color: #0028f5;
+  }
+
+  .uni-button-view-plain.uni-button-type-warn_view:where(
+      :not([style*='color:'], [style*='background:'])
+    ) {
+    --uni-button-mouse-plain-color: #b00042;
+  }
+
   .uni-button-view-plain {
     --uni-button-mouse-shadow: none;
   }
@@ -356,8 +372,18 @@ uni-app div:where(.uni-button) {
 }
 
 @media (hover: hover) and (prefers-color-scheme: dark) {
-  .uni-button-type-default_view.uni-button-has-type {
-    --uni-button-mouse-plain-color: #dedede;
+  .uni-button-view-plain.uni-button-type-default_view.uni-button-has-type {
+    --uni-button-mouse-plain-color: #ffffff;
+  }
+
+  .uni-button-view-plain.uni-button-type-primary_view:where(
+      :not([style*='color:'], [style*='background:'])
+    ) {
+    --uni-button-mouse-plain-color: #86c3ff;
+  }
+
+  .uni-button-view-plain.uni-button-type-warn_view {
+    --uni-button-mouse-plain-color: #eb6966;
   }
 
   .uni-button-type-default_view:not(.uni-button-view-plain) {
