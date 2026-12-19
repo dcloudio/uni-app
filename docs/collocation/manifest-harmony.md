@@ -48,6 +48,29 @@ HBuilderX 4.63之前的版本鸿蒙平台不支持根据使用情况自动添加
 - 目前此模块会默认加载
 - 使用此模块还需要配置定位权限（准确位置及大致位置），参考：[鸿蒙平台权限配置](https://uniapp.dcloud.net.cn/tutorial/harmony/runbuild.html#permission)
 
+#### 高德定位 @locationamap
+高德定位模块，启用后uni.getLocation接口内可使用[高德开放平台](https://lbs.amap.com/)提供的高德定位服务（需商业授权）。`HBuilderX 5.41` 及以上版本支持。
+
+可在 manifest 可视化界面的“鸿蒙App配置” -> “可选模块配置” -> “uni-location（定位）”中勾选“高德定位”并配置 Key；也可通过`源码视图`在 `app-harmony -> distribute -> modules -> uni-location` 下添加 `amap` 节点，如下示例：
+
+```json
+{
+  "modules": {
+    "uni-location": {
+      "amap": {
+        "key": "%从高德开放平台申请的Key%"
+      }
+    }
+    // ...
+  }
+}
+```
+
+**注意**
+
+- 使用高德定位需在[高德开放平台](https://lbs.amap.com/)申请 Key，并完成商业授权
+- 使用此模块还需要配置定位权限（准确位置及大致位置），参考：[鸿蒙平台权限配置](https://uniapp.dcloud.net.cn/tutorial/harmony/runbuild.html#permission)
+
 #### uni-map-tencent
 
 腾讯地图模块，支持map组件内加载腾讯地图。对应manifest.json内的模块配置如下：
