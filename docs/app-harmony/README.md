@@ -41,8 +41,6 @@ uni-app x编译到鸿蒙运行在ArkTS引擎上，ArkTS在老版鸿蒙的ide dev
 
 所以uts的运行，需要在本地安装鸿蒙deveco，本地直接编译出包。既然本地可以出包，那么鸿蒙就没有做云打包。这也是和Android和iOS的云打包的区别。
 
-uni-app 因使用jsvm，而鸿蒙模拟器自身在某些CPU上还未适配好jsvm，导致开发者使用模拟器受限。但uni-app x在鸿蒙模拟器运行不受限制。
-
 HBuilderX自身提供了运行、日志、debug、发行、调试证书申请等全套功能，开发者安装deveco后，可以做到不启动deveco，在HBuilderX中完成所有开发。
 
 详细的运行教程[另见](https://uniapp.dcloud.net.cn/tutorial/harmony/runbuild.html)
