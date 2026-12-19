@@ -109,9 +109,11 @@ uni-forms 是 uni-app x 的增强表单组件。相比内置的 form 组件，�
 
 `description` 显示在标签下方，是 `uni-forms-item` 的可选附加描述。
 
+左侧布局的标签和箭头按控件首行对齐，长标签自然换行。未设置 `label-width` 时各项使用自然宽度，需要固定列宽时显式设置；`content-class` 仅作用于控件区域，不包含下方错误文字。
+
 `show-arrow` 为 `true` 时，`uni-forms-item` 在单行横排布局的行尾显示向右箭头。
 
-`label-position`、`label-width`、`label-align` 和 `border` 可以写在 `uni-forms` 上；`uni-forms-item` 可以用同名属性覆盖标签相关设置。`description` 和 `show-arrow` 只属于 `uni-forms-item`。
+`label-position`、`label-width`、`label-align` 和 `border` 可以写在 `uni-forms` 上；`uni-forms-item` 可以覆盖前三项标签设置，`border` 由表单统一控制。`description` 和 `show-arrow` 只属于 `uni-forms-item`。
 
 ```vue
 <uni-forms v-model="formData" label-width="80" border>
@@ -923,9 +925,11 @@ uni-forms 是 uni-app x 的增强表单组件。相比内置的 form 组件，�
 
 `description` 显示在标签下方，是 `uni-forms-item` 的可选附加描述。
 
+左侧布局的标签和箭头按控件首行对齐，长标签自然换行。未设置 `label-width` 时各项使用自然宽度，需要固定列宽时显式设置；`content-class` 仅作用于控件区域，不包含下方错误文字。
+
 `show-arrow` 为 `true` 时，`uni-forms-item` 在单行横排布局的行尾显示向右箭头。
 
-`label-position`、`label-width`、`label-align` 和 `border` 可以写在 `uni-forms` 上；`uni-forms-item` 可以用同名属性覆盖标签相关设置。`description` 和 `show-arrow` 只属于 `uni-forms-item`。
+`label-position`、`label-width`、`label-align` 和 `border` 可以写在 `uni-forms` 上；`uni-forms-item` 可以覆盖前三项标签设置，`border` 由表单统一控制。`description` 和 `show-arrow` 只属于 `uni-forms-item`。
 
 ```vue
 <uni-forms v-model="formData" label-width="80" border>

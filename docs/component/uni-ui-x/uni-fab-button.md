@@ -75,7 +75,10 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-fab-butto
 | VDOM |  |  |  |  |  |  |
 
 
-
+### 属性 
+| 名称 | 类型 |
+| :- | :- |
+| @click | Event |
 
 
 
