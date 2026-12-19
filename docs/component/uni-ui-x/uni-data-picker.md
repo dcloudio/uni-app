@@ -247,6 +247,8 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-data-pick
 
 ### [查看文档](https://uniapp.dcloud.io/component/uniui/uni-data-picker)
 
+默认触发区可通过 `field-class`、`value-class`、`placeholder-class` 分别定制容器、已选文字和占位文字，`input-class` 保留原有作用。`ellipsis=false` 时已选路径与候选文字完整换行；顶部层级路径可横向滚动。
+
 
 
 ### 兼容性 <Help />
@@ -262,14 +264,19 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-data-pick
 | placeholder | string | "" | 未选择时的占位文字 |
 | disabled | boolean | false | 是否禁用，禁用时点击输入框不打开弹层 |
 | split | string | "/" | 多级已选值之间的分隔符 |
-| ellipsis | boolean | true | 已选文字是否省略 |
-| input-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | value值的 external class |
+| ellipsis | boolean | true | 已选路径和弹层候选文字是否单行省略；false 时完整换行，不改变选中值 |
+| field-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 触发区容器的 external class |
+| value-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 已选路径文字的 external class，不包含层级分隔符 |
+| placeholder-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 占位文字的 external class |
+| input-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 触发区容器的兼容 external class，与 fieldClass 绑定同一节点，推荐使用 fieldClass |
 | arrow-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 右侧向下箭头的 external class |
 | error-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 错误提示文字的 external class |
 | popup-title | string | "" | 弹出窗口标题 |
 | title-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 弹出窗口标题的 external class |
 | close-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 关闭按钮的 external class |
-| popup-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 弹出窗口的 external class |
+| dropdown-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 下拉浮层的 external class，仅在 Web 宽度大于 700px 时生效，与 popupClass 同时应用 |
+| bottom-sheet-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 底部弹层的 external class，仅在 bottom sheet 模式生效，与 popupClass 同时应用 |
+| popup-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 弹出窗口的兼容 external class，两种模式都生效 |
 | mask-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 遮罩层的 external class |
 | cover-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 遮罩层的 external class（已废弃，请使用 maskClass） |
 | @popupopened | Event |   | 弹出选择窗口打开时触发 |
@@ -586,7 +593,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-data-pick
 | 名称 | 类型 | 默认值 | 描述 |
 | :- | :- | :- | :- |
 | in-data-picker | boolean | false | 是否内嵌在 uni-data-picker 中，内嵌时不自动加载数据 |
-| ellipsis | boolean | true | 列表文字是否省略 |
+| ellipsis | boolean | true | 候选文字是否单行省略；false 时完整换行，不改变候选值 |
 | tab-item-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 顶部层级 tab 的 external class |
 | list-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 列表容器的 external class |
 | list-item-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | 列表项的 external class |
