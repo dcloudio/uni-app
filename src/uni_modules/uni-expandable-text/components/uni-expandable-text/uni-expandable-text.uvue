@@ -494,12 +494,12 @@
 <style>
 	@media (prefers-color-scheme: dark) {
 		.uni-expandable-text-default-trigger-class {
-			color: #a2b2e2;
+			color: #7d90aa;
 		}
 	}
 	@media (prefers-color-scheme: light) {
 		.uni-expandable-text-default-trigger-class {
-			color: #586b95; 		/* 取自微信朋友圈全文颜色*/
+			color: #556699;
 		}
 	}
 	.uni-expandable-text-default-trigger-class {
@@ -521,5 +521,9 @@
 		-webkit-line-clamp: inherit;
 		overflow: inherit;
 	}
+	/* #endif */
+	/* #ifdef WEB */
+	.uni-expandable-text-default-trigger-class { cursor: pointer; }
+	.uni-expandable-text-default-trigger-class:hover { text-decoration: underline; }
 	/* #endif */
 </style>

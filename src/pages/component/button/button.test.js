@@ -120,6 +120,33 @@ describe('Button.uvue', () => {
     expect(await el.attribute('hover-start-time')).toBe('100')
   })
 
+  it.each([
+    ['default', 0],
+    ['warn', 2]
+  ])('button-screenshot-%s-plain-disabled', async (type, typeIndex) => {
+    const { type_enum_current, size_enum_current, plain_boolean, disabled_boolean, default_style, text } =
+      await page.data('data')
+    try {
+      await setPageData({
+        text: `${type} plain`,
+        type_enum_current: typeIndex,
+        size_enum_current: 1,
+        plain_boolean: true,
+        disabled_boolean: true,
+        default_style: false
+      })
+      await page.waitFor(200)
+      const image = await program.screenshot(screenShotOptions)
+      expect(image).toSaveImageSnapshot({
+        customSnapshotIdentifier() {
+          return `button-screenshot-${type}-plain-disabled`
+        }
+      })
+    } finally {
+      await setPageData({ type_enum_current, size_enum_current, plain_boolean, disabled_boolean, default_style, text })
+    }
+  })
+
   // 自定义button和默认button来回切换截图对比
   it("button-screenshot-plain+primary+default", async () => {
     if (isWeb || isMP) {

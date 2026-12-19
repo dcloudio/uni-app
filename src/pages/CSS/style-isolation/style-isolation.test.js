@@ -4,7 +4,7 @@ const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase()
 const isAndroid = platformInfo.startsWith('android')
 const isIos = platformInfo.startsWith('ios')
 const isHarmony = platformInfo.startsWith('harmony')
-const isMpWeixin = platformInfo.startsWith('mp-weixin')
+const isMp = platformInfo.startsWith('mp-')
 const isApp = isAndroid || isIos || isHarmony
 const isVapor = process.env.UNI_APP_X_DOM2 === "true"
 const PAGE_PATH = '/pages/CSS/style-isolation/style-isolation'
@@ -23,8 +23,7 @@ describe('style-isolation', () => {
 
 
   it('externalClasses 与内部类名字符串拼接后可更新样式', async () => {
-    const container = await page.$('#external-class-concat-case')
-    const scope = isMpWeixin ? await page.$('.external-class-concat-component') : container
+    const scope = await page.$(isMp ? '.external-class-concat-component' : '#external-class-concat-case')
     expect(scope).not.toBeNull()
     const box = await scope.$('.box')
     expect(box).not.toBeNull()
@@ -37,17 +36,24 @@ describe('style-isolation', () => {
       ['concat-opacity', 0.5, 0],
       ['concat-opacity concat-radius', 0.5, 12],
       ['concat-radius', 1, 12],
-      ['', 1, 0],
     ]
+    // Web VDOM 不清理外部类作用域，仅保留原有的拼接和清空测试。
+    if (!platformInfo.startsWith('web') || isVapor) {
+      cases.push(['', 1, 0, 'concat-radius'], ['concat-radius', 1, 12])
+    }
+    cases.push(['', 1, 0])
     try {
-      for (const [externalBoxClass, opacity, radius] of cases) {
-        await page.setData({ data: { externalBoxClass } })
+      for (const [externalBoxClass, opacity, radius, fallbackClass = ''] of cases) {
+        await page.setData({ data: { externalBoxClass, fallbackClass } })
         await page.waitFor(100)
+        if (fallbackClass) {
+          expect(await scope.$('.' + fallbackClass)).not.toBeNull()
+        }
         expect(await styleNumber('opacity', 1)).toBe(opacity)
         expect(await styleNumber('border-top-left-radius', 0)).toBe(radius)
       }
     } finally {
-      await page.setData({ data: { externalBoxClass: 'external-custom-box' } })
+      await page.setData({ data: { externalBoxClass: 'external-custom-box', fallbackClass: '' } })
     }
   })
 

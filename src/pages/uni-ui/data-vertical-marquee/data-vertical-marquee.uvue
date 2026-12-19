@@ -209,6 +209,7 @@ defineExpose({
 </script>
 
 <style>
+  @import '../../../common/uni-ui-common.css';
 .intro {
 	padding: 4px;
 	margin-bottom: 12px;

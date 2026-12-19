@@ -1,6 +1,6 @@
 <template>
-  <text class="page-title">FilePicker 文件选择上传</text>
-  <text class="page-desc">根据文件类型自动匹配选择 API，App 平台默认打开系统相册，支持上传到云存储。</text>
+  <text class="uni-h4">FilePicker 文件选择上传</text>
+  <text class="uni-info">根据文件类型自动匹配选择 API，App 平台默认打开系统相册，支持上传到云存储。</text>
 
   <text class="uni-h4">基础图片（宫格，自动上传）</text>
   <uni-file-picker v-model="data.basicFiles" title="图片" :limit="9" :auto-upload="true" @select="onSelect"
@@ -131,26 +131,15 @@
 </script>
 
 <style>
-  .page-title {
-    font-size: 20px;
-    font-weight: bold;
-    padding: 10px;
-  }
-
-  .page-desc {
-    font-size: 14px;
-    color: #666666;
-    padding: 0 10px 10px;
-  }
-
-  .button-row {
+  @import '../../../common/uni-ui-common.css';
+.button-row {
     flex-direction: row;
-    padding-top: 5px;
-    padding-bottom: 5px;
+    flex-wrap: wrap;
+    margin: 8px 0;
   }
 
   .small-button {
-    margin-right: 5px;
+    margin: 0 8px 6px 0;
   }
 
   .demo-image-class {
@@ -158,15 +147,15 @@
   }
 
   .demo-title-class {
-    color: #e02020;
+    color: var(--uni-primary-color, #007aff);
   }
 
   .demo-count-class {
-    color: #20a020;
+    color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
   }
 
   .demo-placeholder-class {
-    background-color: #f5f5f5;
+    background-color: var(--uni-secondary-bg, #f2f2f7);
   }
 
   .demo-list-class {
@@ -178,16 +167,16 @@
   }
 
   @media (prefers-color-scheme: dark) {
-    .page-title {
-      color: #ffffff;
-    }
-
-    .page-desc {
-      color: #aaaaaa;
-    }
-
     .demo-placeholder-class {
-      background-color: #3b3b3b;
+      background-color: var(--uni-secondary-bg, #222222);
+    }
+
+    .demo-title-class {
+      color: var(--uni-primary-color, #409cff);
+    }
+
+    .demo-count-class {
+      color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
     }
   }
 </style>

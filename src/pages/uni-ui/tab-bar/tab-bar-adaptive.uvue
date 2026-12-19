@@ -75,6 +75,7 @@ onResize(readWindow)
 </script>
 
 <style>
+  @import '../../../common/uni-ui-common.css';
 page { height: 100%; padding: 0; }
 .adaptive-page { flex: 1; }
 .nav-action { width: 44px; height: 44px; justify-content: center; align-items: center; }

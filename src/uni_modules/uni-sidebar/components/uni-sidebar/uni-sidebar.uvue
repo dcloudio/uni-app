@@ -141,6 +141,7 @@
 	// #ifdef WEB
 	// 键盘操作：Enter/Space 触发点击，上下方向键移动高亮
 	const onItemKeydown = (event : KeyboardEvent, index : number) => {
+		if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
 		const key = event.key as string
 		if (key == 'Enter' || key == ' ') {
 			event.preventDefault()

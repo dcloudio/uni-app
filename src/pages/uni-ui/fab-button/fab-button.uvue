@@ -149,6 +149,7 @@
 </script>
 
 <style>
+  @import '../../../common/uni-ui-common.css';
 	.custom-class {
 		background-color: green;
 		width: 32px;

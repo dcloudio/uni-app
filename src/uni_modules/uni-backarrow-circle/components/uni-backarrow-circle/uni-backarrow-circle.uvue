@@ -171,6 +171,7 @@
 
   // #ifdef WEB
   function onKeydown(event: KeyboardEvent) {
+    if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
     if (event.key == 'Enter' || event.key == ' ') {
       event.preventDefault()
       handleClick()

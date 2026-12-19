@@ -232,3 +232,5 @@
 - 以下参数已预留，当前版本暂未参与内部逻辑：`page-data`、`multiple`、`manual`、`load-time`、`preload`、`step-searh`、`page-indistinct`。
 
 ### [查看文档](https://uniapp.dcloud.io/component/uniui/uni-data-picker)
+
+默认触发区可通过 `field-class`、`value-class`、`placeholder-class` 分别定制容器、已选文字和占位文字，`input-class` 保留原有作用。`ellipsis=false` 时已选路径与候选文字完整换行；顶部层级路径可横向滚动。

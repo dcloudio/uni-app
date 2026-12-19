@@ -1,11 +1,9 @@
 <template>
-  <view class="intro">
-    <text class="page-title">uni-data-picker-view 级联选择面板</text>
-    <text class="page-desc">不带弹窗的选择面板，可单独嵌入页面使用；下面示例会把 change、nodeclick 的触发结果实时显示在页面底部。</text>
-  </view>
+  <text class="uni-h4">uni-data-picker-view 级联选择面板</text>
+  <text class="uni-info">不带弹窗的选择面板，可单独嵌入页面使用；下面示例会把 change、nodeclick 的触发结果实时显示在页面底部。</text>
 
   <text class="uni-h4">单列本地数据</text>
-  <text class="section-desc">localdata 传入扁平数组时为单列模式。</text>
+  <text class="uni-info">localdata 传入扁平数组时为单列模式。</text>
   <view class="result-row">
     <text class="result-label">选择结果：</text>
     <text class="result-value" :class="cityResult == '未选择' ? 'result-value-empty' : ''">{{ cityResult }}</text>
@@ -24,7 +22,7 @@
   </uni-data-picker-view>
 
   <text class="uni-h4">default-props 与 ellipsis</text>
-  <text class="section-desc">通过 default-props 映射 name/id 字段，ellipsis 控制列表文字是否省略。</text>
+  <text class="uni-info">通过 default-props 映射 name/id 字段，ellipsis 控制列表文字是否省略。</text>
   <view class="result-row">
     <text class="result-label">选择结果：</text>
     <text class="result-value" :class="mappedResult == '未选择' ? 'result-value-empty' : ''">{{ mappedResult }}</text>
@@ -35,7 +33,7 @@
   </uni-data-picker-view>
 
   <text class="uni-h4">云端数据（树形）</text>
-  <text class="section-desc">配置 collection、field、self-field、parent-field、orderby、page-size 等参数查询云端数据。</text>
+  <text class="uni-info">配置 collection、field、self-field、parent-field、orderby、page-size 等参数查询云端数据。</text>
   <view class="result-row">
     <text class="result-label">选择结果：</text>
     <text class="result-value" :class="addressResult == '未选择' ? 'result-value-empty' : ''">{{ addressResult }}</text>
@@ -60,31 +58,20 @@
   </uni-data-picker-view>
 
   <text class="uni-h4">组件方法</text>
-  <text class="section-desc">通过 ref 调用 loadData 重新加载并可传入已选节点回显，调用 getScrollTop 读取列表滚动位置。</text>
+  <text class="uni-info">通过 ref 调用 loadData 重新加载并可传入已选节点回显，调用 getScrollTop 读取列表滚动位置。</text>
   <view class="btn-row">
-    <button class="demo-btn" size="mini" @click="loadWithSelectedPaths">loadData 回显 1.2班</button>
-    <button class="demo-btn" size="mini" @click="readScrollTop">getScrollTop</button>
+    <button class="demo-btn" size="mini" @click="loadWithSelectedPaths">回显1.2班</button>
+    <button class="demo-btn" size="mini" @click="readScrollTop">读取滚动位置</button>
   </view>
-  <text class="result-row">getScrollTop：{{ methodResult }}</text>
+  <text class="uni-log">getScrollTop：{{ methodResult }}</text>
   <uni-data-picker-view ref="methodPickerRef" class="data-picker-view" :localdata="classDataTree"
     tab-placeholder="请选择" v-model="methodValue" @change="onMethodChange">
   </uni-data-picker-view>
 
   <text class="uni-h4">事件结果</text>
-  <view class="event-panel">
-    <view class="event-row">
-      <text class="event-label">最近事件</text>
-      <text class="event-value">{{ eventState.lastEvent }}</text>
-    </view>
-    <view class="event-row">
-      <text class="event-label">change</text>
-      <text class="event-value">{{ eventState.changeValue }}</text>
-    </view>
-    <view class="event-row">
-      <text class="event-label">nodeclick</text>
-      <text class="event-value">{{ eventState.nodeClick }}</text>
-    </view>
-  </view>
+  <text class="uni-log">最近事件：{{ eventState.lastEvent }}</text>
+  <text class="uni-log">change：{{ eventState.changeValue }}</text>
+  <text class="uni-log">nodeclick：{{ eventState.nodeClick }}</text>
 </template>
 
 <script setup lang="ts">
@@ -260,81 +247,11 @@
 </script>
 
 <style>
-  page {
-    padding: 12px;
-    background-color: var(--background-color, #f5f5f5);
-  }
-
-  .intro {
-    padding: 4px;
-    margin-bottom: 12px;
-  }
-
-  .page-title {
-    font-size: 18px;
-    font-weight: bold;
-    color: var(--text-color, #333333);
-  }
-
-  .page-desc {
-    margin-top: 6px;
-    font-size: 13px;
-    line-height: 20px;
-    color: var(--secondary-text-color, #657180);
-  }
-
-  .section-desc {
-    margin-top: 4px;
-    margin-bottom: 8px;
-    font-size: 13px;
-    line-height: 20px;
-    color: var(--secondary-text-color, #657180);
-  }
-
+  @import '../../../common/uni-ui-common.css';
   .data-picker-view {
-    height: 300px;
-    margin-bottom: 4px;
-    border: 1px solid var(--divider-color, #e5e5e5);
+    height: 240px;
+    border: 1px solid var(--uni-border, #e5e5e5);
     border-radius: 5px;
-  }
-
-  .result-row {
-    flex-direction: row;
-    align-items: center;
-    padding: 8px 0;
-  }
-
-  .result-label {
-    font-size: 13px;
-    color: var(--secondary-text-color, #657180);
-  }
-
-  .result-value {
-    font-size: 13px;
-    font-weight: bold;
-    color: var(--tips-color, #0084cc);
-    background-color: var(--tips-background-color, rgba(0, 170, 255, 0.12));
-    border: 1px solid var(--tips-border-color, rgba(0, 170, 255, 0.35));
-    border-radius: 5px;
-    padding: 3px 10px;
-  }
-
-  .result-value-empty {
-    font-weight: normal;
-    color: var(--secondary-text-color, #94a3b8);
-    background-color: var(--active-background-color, rgba(148, 163, 184, 0.12));
-    border-color: var(--divider-color, rgba(148, 163, 184, 0.3));
-  }
-
-  .btn-row {
-    flex-direction: row;
-    flex-wrap: wrap;
-    margin-bottom: 8px;
-  }
-
-  .demo-btn {
-    margin-right: 8px;
-    margin-bottom: 8px;
   }
 
   .demo-tab {
@@ -342,11 +259,11 @@
   }
 
   .demo-list {
-    background-color: #f8fafc;
+    background-color: var(--uni-secondary-bg, #f2f2f7);
   }
 
   .demo-list-item {
-    background-color: #f0fdf4;
+    background-color: var(--uni-tertiary-bg, #ffffff);
   }
 
   .demo-list-item-text {
@@ -354,7 +271,8 @@
   }
 
   .demo-check {
-    border-color: #22c55e;
+    color: var(--uni-system-green, #34c759);
+    border-color: var(--uni-system-green, #34c759);
   }
 
   .demo-loading {
@@ -363,48 +281,63 @@
   }
 
   .demo-picker-view-error {
-    background-color: #fef2f2;
-    color: #dc2626;
-  }
-
-  .event-panel {
-    margin-top: 8px;
-    margin-bottom: 20px;
-    padding: 10px 12px;
-    border: 1px solid var(--border-color, #e2e8f0);
-    border-radius: 8px;
-    background-color: var(--active-background-color, #f8fafc);
-  }
-
-  .event-row {
-    flex-direction: row;
-    padding: 4px 0;
-  }
-
-  .event-label {
-    width: 76px;
-    font-size: 13px;
-    color: var(--secondary-text-color, #657180);
-  }
-
-  .event-value {
-    flex: 1;
-    font-size: 13px;
-    color: var(--text-color, #0f172a);
+    background-color: var(--uni-secondary-bg, #f2f2f7);
+    color: var(--uni-system-red, #ff3b30);
   }
 
   @media (prefers-color-scheme: dark) {
-    .demo-list {
-      background-color: #262626;
+
+    .data-picker-view {
+      border-color: var(--uni-border, #383838);
+    }
+
+    .demo-list,
+    .demo-picker-view-error {
+      background-color: var(--uni-secondary-bg, #222222);
     }
 
     .demo-list-item {
-      background-color: #16351f;
+      background-color: var(--uni-tertiary-bg, #2c2c2c);
+    }
+
+    .demo-check {
+      color: var(--uni-system-green, #40d878);
+      border-color: var(--uni-system-green, #40d878);
     }
 
     .demo-picker-view-error {
-      background-color: #3a1a1c;
-      color: #ff9c6e;
+      color: var(--uni-system-red, #ff5b5f);
     }
+  }
+
+  .result-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .result-label {
+    font-size: 12px;
+    color: var(--uni-secondary-text);
+  }
+  .result-value {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--uni-text);
+  }
+  .result-value-empty {
+    font-weight: normal;
+    color: var(--uni-secondary-text);
+  }
+  .btn-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin: 8px 0;
+  }
+  .demo-btn {
+    align-self: flex-start;
+    margin: 0 8px 6px 0;
   }
 </style>

@@ -337,7 +337,8 @@
 </script>
 
 <style>
-	.tag-slot {
+  @import '../../../common/uni-ui-common.css';
+.tag-slot {
 		padding-right: 10px;
 		padding-bottom: 10px;
 	}
@@ -345,7 +346,7 @@
 	.tag-item {
 		display: flex;
 		flex-direction: column;
-		background-color: #007aff;
+		background-color: var(--uni-primary-color, #007aff);
 		border-radius: 4px;
 		padding: 8px 16px;
 	}
@@ -381,7 +382,7 @@
 	.tag-plus-text {
 		color: #ff6b6b;
 		font-size: 16px;
-		font-weight: bold;
+		font-weight: normal;
 	}
 
 	.grid-slot {
@@ -403,7 +404,6 @@
 	.grid-text {
 		color: #ffffff;
 		font-size: 14px;
-		font-weight: bold;
 	}
 
 	.grid-slot-small {
@@ -425,7 +425,8 @@
 	}
 
 	.grid-text-small {
-		font-weight: bold;
+		color: #333333;
+		font-size: 14px;
 	}
 
 	.icon-grid-slot {
@@ -439,7 +440,7 @@
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		background-color: var(--active-background-color, #f8f9fa);
+		background-color: var(--uni-secondary-bg, #f2f2f7);
 		border-radius: 8px;
 		padding: 10px;
 	}
@@ -451,17 +452,19 @@
 		justify-content: center;
 		width: 50px;
 		height: 50px;
-		background-color: var(--list-background-color, #e9ecef);
+		background-color: var(--uni-tertiary-bg, #ffffff);
 		border-radius: 25px;
 		margin-bottom: 5px;
 	}
 
 	.icon-emoji {
+		color: var(--uni-primary-color, #007aff);
 		font-size: 24px;
 		font-weight: bold;
 	}
 
 	.icon-label {
+		color: var(--uni-text, #000000);
 		font-size: 12px;
 	}
 
@@ -477,7 +480,7 @@
 		align-items: center;
 		justify-content: center;
 		height: 104px;
-		background-color: var(--active-background-color, #f5f5f5);
+		background-color: var(--uni-secondary-bg, #f2f2f7);
 		border-radius: 12px;
 		overflow: hidden;
 	}
@@ -495,17 +498,17 @@
 		align-items: center;
 		justify-content: center;
 		height: 104px;
-		background-color: var(--active-background-color, #fafafa);
+		background-color: var(--uni-secondary-bg, #f2f2f7);
 		border-width: 1px;
 		border-style: dashed;
-		border-color: var(--border-color, #d9d9d9);
+		border-color: var(--uni-border, #e5e5e5);
 		border-radius: 12px;
 	}
 
 	.image-grid-plus-icon {
 		font-size: 36px;
-		font-weight: bold;
-		color: var(--arrow-color, #999999);
+		font-weight: normal;
+		color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
 	}
 
 	.handle-demo-slot {
@@ -517,10 +520,10 @@
 		display: flex;
 		flex-direction: row;
 		align-items: center;
-		background-color: var(--active-background-color, #f7f8fa);
+		background-color: var(--uni-secondary-bg, #f2f2f7);
 		border-width: 1px;
 		border-style: solid;
-		border-color: var(--border-color, #e5e6eb);
+		border-color: var(--uni-border, #e5e5e5);
 		border-radius: 10px;
 		padding: 16px 52px 16px 14px;
 	}
@@ -528,13 +531,14 @@
 	.handle-demo-index {
 		width: 24px;
 		margin-right: 12px;
-		color: #007aff;
+		color: var(--uni-primary-color, #007aff);
 		font-size: 15px;
 		font-weight: bold;
 		text-align: center;
 	}
 
 	.handle-demo-text {
+		color: var(--uni-text, #000000);
 		font-size: 14px;
 	}
 
@@ -548,8 +552,51 @@
 	}
 
 	.handle-demo-grip-text {
+		color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
 		font-size: 24px;
 		font-weight: bold;
+	}
+
+	@media (prefers-color-scheme: dark) {
+
+		.tag-item {
+			background-color: var(--uni-primary-color, #409cff);
+		}
+
+		.tag-item-add {
+			border-color: #ff6b6b;
+		}
+
+		.icon-emoji,
+		.handle-demo-index {
+			color: var(--uni-primary-color, #409cff);
+		}
+
+		.icon-grid-item,
+		.image-grid-item,
+		.image-grid-plus,
+		.handle-demo-item {
+			background-color: var(--uni-secondary-bg, #222222);
+		}
+
+		.icon-box {
+			background-color: var(--uni-tertiary-bg, #2c2c2c);
+		}
+
+		.icon-label,
+		.handle-demo-text {
+			color: var(--uni-text, #d1d1d1);
+		}
+
+		.image-grid-plus,
+		.handle-demo-item {
+			border-color: var(--uni-border, #383838);
+		}
+
+		.image-grid-plus-icon,
+		.handle-demo-grip-text {
+			color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
+		}
 	}
 
 	/* #ifdef WEB */

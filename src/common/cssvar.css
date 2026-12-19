@@ -14,7 +14,6 @@ page {
 	--tips-background-color: #e6f4ff;
 	--tips-border-color: #91caff;
   /* 微信小程序 backgroundColorContent 不响应 theme.json 中的 dark */
-  background-color: var(--page-background-color);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -32,5 +31,6 @@ page {
 		--tips-color: #91caff;
 		--tips-background-color: #0b1b3a;
 		--tips-border-color: #1d39c4;
+		background-color: var(--uni-page-bg);
 	}
 }

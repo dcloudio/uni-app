@@ -3493,7 +3493,8 @@
 				{
 					"path": "card-group/card-group",
 					"style": {
-						"navigationBarTitleText": "card-group"
+						"navigationBarTitleText": "card-group",
+						"navigationBarBackgroundColor": "#f2f2f7"
 					}
 				}
 				// ,{

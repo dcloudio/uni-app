@@ -1,39 +1,39 @@
 <template>
-	<text class="uni-h4">基础用法：</text>
+	<text class="uni-h4">基础用法</text>
 	<uni-number-box v-model="data.value1" @change="onChange" />
 	<text class="uni-log">当前值：{{ data.value1 }}</text>
 
-	<text class="uni-h4">设置范围 (min=5, max=20)：</text>
+	<text class="uni-h4">数值范围：5–20</text>
 	<uni-number-box v-model="data.value2" :min="5" :max="20" />
 	<text class="uni-log">当前值：{{ data.value2 }}</text>
 
-	<text class="uni-h4">步长为5 (step=5)：</text>
+	<text class="uni-h4">整数步长：5</text>
 	<uni-number-box v-model="data.value3" :step="5" />
 	<text class="uni-log">当前值：{{ data.value3 }}</text>
 
-	<text class="uni-h4">小数步长 (step=0.1)：</text>
+	<text class="uni-h4">小数步长：0.1</text>
 	<uni-number-box v-model="data.value4" :step="0.1" :min="0" :max="10" />
 	<text class="uni-log">当前值：{{ data.value4 }}</text>
 
-	<text class="uni-h4">禁用状态 (disabled)：</text>
+	<text class="uni-h4">禁用状态</text>
 	<uni-number-box :value="5" :disabled="true" />
 
-	<text class="uni-h4">大号样式（高度32px）：</text>
+	<text class="uni-h4">样式定制：32px 高度</text>
 	<uni-number-box :value="5" btn-class="uni-number-box-big-btn" input-class="uni-number-box-big-input"/>
 
-	<text class="uni-h4">plain样式（有边框、按钮背景透明、输入框用弱背景区隔，不做两侧分割线）：</text>
+	<text class="uni-h4">样式定制：边框与透明按钮</text>
 	<uni-number-box :value="5" class="uni-number-box-plain" btn-class="uni-number-box-plain-btn"/>
 
-	<text class="uni-h4">自定义按钮样式 (btn-class)：</text>
+	<text class="uni-h4">样式定制：按钮背景</text>
 	<uni-number-box v-model="data.value5" btn-class="custom-btn" />
 
-	<text class="uni-h4">自定义输入框样式 (input-class)：</text>
+	<text class="uni-h4">样式定制：输入区宽度</text>
 	<uni-number-box v-model="data.value6" input-class="custom-input" />
 
-	<text class="uni-h4">自定义样式组合 (蓝色主题)：</text>
+	<text class="uni-h4">样式定制：主色数值与图标</text>
 	<uni-number-box v-model="data.value7" btn-class="blue-btn" input-class="blue-input" icon-class="blue-icon" />
 
-	<text class="uni-h4">聚焦 / 失焦事件 (focus / blur)：</text>
+	<text class="uni-h4">事件：focus / blur</text>
 	<uni-number-box v-model="data.value8" @focus="onFocus" @blur="onBlur" />
 	<text class="uni-log">最近一次事件：{{ data.eventLog }}</text>
 </template>
@@ -81,41 +81,104 @@ defineExpose({
 </script>
 
 <style>
-.uni-number-box-big-btn{
+  @import '../../../common/uni-ui-common.css';
+.uni-number-box-big-btn {
 	height: 32px;
 	width: 32px;
 }
-.uni-number-box-big-input{
+
+.uni-number-box-big-input {
 	height: 32px;
 }
+
 .uni-number-box-plain{
 	border: 1px solid var(--uni-border);
 	border-radius: 5px;
 }
-.uni-number-box-plain-btn{
+
+.uni-number-box-plain-btn {
 	background-color: transparent;
 }
 
-.custom-btn {
-	background-color: #28a745;
+.custom-btn,
+.blue-btn,
+.custom-input,
+.blue-input {
+	/* #ifdef uniVersion <5.41 */
+	background-color: #f2f2f7;
+	/* #endif */
+	/* #ifdef uniVersion >=5.41 */
+	background-color: var(--uni-secondary-bg, #f2f2f7);
+	/* #endif */
 }
 
 .custom-input {
-	background-color: #fff3cd;
-	color: #856404;
+	/* #ifdef uniVersion <5.41 */
+	color: #000000;
+	/* #endif */
+	/* #ifdef uniVersion >=5.41 */
+	color: var(--uni-text, #000000);
+	/* #endif */
 	width: 80px;
 }
 
-.blue-btn {
-	background-color: #007aff;
-}
-
 .blue-input {
-	background-color: #e8f4ff;
+	/* #ifdef uniVersion <5.41 */
 	color: #007aff;
+	/* #endif */
+	/* #ifdef uniVersion >=5.41 */
+	color: var(--uni-primary-color, #007aff);
+	/* #endif */
 }
 
 .blue-icon {
-	background-color: #fff;
+	/* #ifdef uniVersion <5.41 */
+	background-color: #007aff;
+	/* #endif */
+	/* #ifdef uniVersion >=5.41 */
+	background-color: var(--uni-primary-color, #007aff);
+	/* #endif */
+}
+
+@media (prefers-color-scheme: dark) {
+
+	.custom-btn,
+	.blue-btn,
+	.custom-input,
+	.blue-input {
+		/* #ifdef uniVersion <5.41 */
+		background-color: #222222;
+		/* #endif */
+		/* #ifdef uniVersion >=5.41 */
+		background-color: var(--uni-secondary-bg, #222222);
+		/* #endif */
+	}
+
+	.custom-input {
+		/* #ifdef uniVersion <5.41 */
+		color: #d1d1d1;
+		/* #endif */
+		/* #ifdef uniVersion >=5.41 */
+		color: var(--uni-text, #d1d1d1);
+		/* #endif */
+	}
+
+	.blue-input {
+		/* #ifdef uniVersion <5.41 */
+		color: #409cff;
+		/* #endif */
+		/* #ifdef uniVersion >=5.41 */
+		color: var(--uni-primary-color, #409cff);
+		/* #endif */
+	}
+
+	.blue-icon {
+		/* #ifdef uniVersion <5.41 */
+		background-color: #409cff;
+		/* #endif */
+		/* #ifdef uniVersion >=5.41 */
+		background-color: var(--uni-primary-color, #409cff);
+		/* #endif */
+	}
 }
 </style>

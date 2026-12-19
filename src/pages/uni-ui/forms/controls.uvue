@@ -1,9 +1,9 @@
 <template>
-	<view class="demo-section intro-section">
-		<text class="uni-info">uni-forms 不要求控件继承特定基类。只要控件通过 v-model 更新表单对象，就能参与提交校验；需要失焦即时校验时，再按需接入表单项上下文。</text>
-	</view>
 
-	<view class="demo-section">
+		<text class="uni-info">将原生控件、Uni UI 控件和三方组件接入同一表单，统一收集字段值并校验。</text>
+
+
+
 		<text class="uni-h4">多控件表单</text>
 		<uni-forms
 			ref="formRef"
@@ -50,15 +50,15 @@
 			<button class="action-button secondary-button" size="mini" @click="resetForm">重置</button>
 		</view>
 		<text class="uni-log status-log">{{ statusText }}</text>
-	</view>
 
-	<view class="demo-section">
+
+
 		<text class="uni-h4">接入要点</text>
 		<text class="uni-info">1. 输入类控件：实现 modelValue 属性和 update:modelValue 事件。</text>
 		<text class="uni-info">2. 原生 picker/switch：用 change 事件把 detail.value 写回表单模型。</text>
 		<text class="uni-info">3. 只使用 v-model 的三方组件可以参与 submit 校验；失焦校验属于可选增强。</text>
 		<text class="uni-log">{{ dataText }}</text>
-	</view>
+
 </template>
 
 <script setup lang="ts">
@@ -132,43 +132,19 @@ function resetForm() {
 </script>
 
 <style>
-page {
-	padding: 12px 16px 24px;
-	box-sizing: border-box;
-}
-
-.intro-section {
-	margin-bottom: 12px;
-}
-
-.demo-section {
-	width: 100%;
-	margin-bottom: 20px;
-	box-sizing: border-box;
-}
-
-.uni-info {
-	line-height: 20px;
-}
-
-.uni-log {
-	width: 100%;
-	line-height: 18px;
-	box-sizing: border-box;
-}
-
+  @import '../../../common/uni-ui-common.css';
 .native-input,
 .native-textarea,
 .picker-control {
 	width: 100%;
 	font-size: 14px;
-	color: var(--uni-text);
+	color: var(--uni-text, #000000);
 	box-sizing: border-box;
 }
 
 .native-input,
 .native-textarea {
-	background-color: var(--uni-field-fill);
+	background-color: var(--uni-field-fill, #ffffff);
 }
 
 .picker-control {
@@ -176,68 +152,82 @@ page {
 }
 
 .native-input {
-	height: 38px;
-	min-height: 38px;
-	padding: 0 10px;
+	height: var(--uni-field-min-height, 32px);
+	min-height: var(--uni-field-min-height, 32px);
+	padding: 0 var(--uni-field-padding-left, 8px);
 	border-width: 1px;
 	border-style: solid;
-	border-color: var(--uni-border);
-	border-radius: 4px;
+	border-color: var(--uni-border, #e5e5e5);
+	border-radius: var(--uni-field-border-radius, 5px);
 }
 
 .native-textarea {
 	height: 76px;
 	min-height: 76px;
-	padding: 8px 10px;
+	padding: 8px var(--uni-field-padding-left, 8px);
 	border-width: 1px;
 	border-style: solid;
-	border-color: var(--uni-border);
-	border-radius: 4px;
+	border-color: var(--uni-border, #e5e5e5);
+	border-radius: var(--uni-field-border-radius, 5px);
 }
 
 .picker-value {
-	min-height: 38px;
-	padding: 0 10px;
+	box-sizing: border-box;
+	background-color: var(--uni-field-fill, #ffffff);
+	min-height: var(--uni-field-min-height, 32px);
+	padding: 0 var(--uni-field-padding-left, 8px);
 	border-width: 1px;
 	border-style: solid;
-	border-color: var(--uni-border);
-	border-radius: 4px;
+	border-color: var(--uni-border, #e5e5e5);
+	border-radius: var(--uni-field-border-radius, 5px);
 	justify-content: center;
 }
 
 .button-row {
 	flex-direction: row;
+	flex-wrap: wrap;
 	margin-top: 10px;
 }
 
 .action-button {
+	max-width: 100%;
+	white-space: normal;
+	margin-bottom: 8px;
 	margin-right: 10px;
 	color: #ffffff;
-	background-color: var(--uni-primary-color);
+	background-color: var(--uni-primary-color, #007aff);
 }
 
 .secondary-button {
-	color: var(--uni-text);
-	background-color: var(--uni-button-fill);
+	color: var(--uni-text, #000000);
+	background-color: var(--uni-button-fill, #f8f8f8);
 }
 
 .status-log {
-	color: var(--uni-primary-color);
-	background-color: var(--uni-secondary-bg);
+	color: var(--uni-primary-color, #007aff);
+	background-color: var(--uni-secondary-bg, #f2f2f7);
 }
 
-/* #ifdef WEB */
-.uni-log {
-	word-break: break-all;
-}
+@media (prefers-color-scheme: dark) {
 
-@media (min-width: 768px) {
-	page {
-		max-width: 760px;
-		margin-left: auto;
-		margin-right: auto;
+	.native-input,
+	.native-textarea,
+	.picker-control {
+		color: var(--uni-text, #d1d1d1);
 	}
+
+	.native-input,
+	.native-textarea,
+	.picker-value {
+		background-color: var(--uni-field-fill, #232323);
+		border-color: var(--uni-border, #383838);
+	}
+
+	.action-button { background-color: var(--uni-primary-color, #409cff); }
+	.action-button.secondary-button { color: var(--uni-text, #d1d1d1); }
+	.action-button.secondary-button { background-color: var(--uni-button-fill, #343434); }
+	.status-log { color: var(--uni-primary-color, #409cff); }
+	.status-log { background-color: var(--uni-secondary-bg, #222222); }
 }
-/* #endif */
 
 </style>

@@ -4,16 +4,21 @@
 		class="uni-field-default"
 		style="position: relative;"
 		:class="[
+			$attrs.class,
 			fieldClass,
+			inputMode ? 'uni-combobox__field--input' : '',
 			disabled ? 'uni-field-disabled' : '',
 			bare ? 'uni-combobox__field--bare' : ''
 		]"
 		@click.stop="onFieldClick"
 		<!-- #ifdef WEB -->
-		:style="webAnchorStyle"
+		:style="[$attrs.style, webAnchorStyle]"
 		:tabindex="disabled ? '-1' : '0'"
 		:aria-disabled="disabled"
 		@keydown="onInputKeydown"
+		<!-- #endif -->
+		<!-- #ifndef WEB -->
+		:style="$attrs.style"
 		<!-- #endif -->
 		<!-- #ifdef MP-ALIPAY -->
 		:id="anchorId"
@@ -40,52 +45,80 @@
 			flatten
 		>{{ displayText }}</text>
 		<view class="uni-downarrow-wrap" @click.stop="toggleOptions">
-			<view class="uni-down-arrow" :class="[arrowClass,disabled ? 'uni-field-arrow-disabled' : '',]"></view>
+			<!-- #ifdef uniVersion >=5.36 -->
+			<text class="uni-down-arrow" :class="[arrowClass, disabled ? 'uni-field-arrow-disabled' : '']" flatten>{{ '\uE601' }}</text>
+			<!-- #endif -->
+			<!-- #ifdef uniVersion <5.36 -->
+			<view class="uni-down-arrow" :class="[arrowClass, disabled ? 'uni-field-arrow-disabled' : '']" flatten></view>
+			<!-- #endif -->
 		</view>
 		<!-- <view v-if="disabled" class="uni-combobox__disabled-mask"></view> -->
 	</view>
-	<teleport v-if="opened && popupReady" to="page">
+	<teleport v-if="popupReady" to="page">
 	<!-- #ifdef MP -->
-	<view class="uni-combobox__mask" @click="closeOptions"></view>
+	<view v-if="opened" class="uni-combobox__mask" @click="closeOptions"></view>
 	<!-- #endif -->
+		<!-- Web直接承载外部类与滚动，避免reserved scroll-view根丢失页面作用域；不增加层级。 -->
+		<!-- #ifdef WEB -->
+		<view
+		<!-- #endif -->
+		<!-- #ifndef WEB -->
 		<scroll-view
+		<!-- #endif -->
 			<!-- #ifdef APP || WEB -->
 			ref="popupRef"
 			<!-- #endif -->
 			class="uni-dropdown"
-			:class="dropdownClass"
+			:class="[dropdownClass, opened ? 'uni-dropdown--visible' : '']"
 			:style="optionsStyle"
+			<!-- #ifndef WEB -->
 			:scroll-into-view="scrollIntoViewId"
+			<!-- #endif -->
 			@click.stop
+			<!-- #ifdef WEB -->
+			style="overflow-y: auto;"
+			:aria-hidden="!opened"
+			<!-- #endif -->
 		>
-			<text
-				v-if="visibleOptions.length == 0"
-				class="uni-combobox-pop__empty"
-				:class="optionTextClass"
-				flatten
-			>{{ emptyText }}</text>
-			<view
-				v-for="(item, index) in visibleOptions"
-				:id="getOptionId(index)"
-				:key="item + '_' + index.toString()"
-				class="uni-combobox-pop__item"
-				:class="[
-					item == currentValue && currentValue != '' ? 'uni-combobox-pop__item--selected' : '',
-					index == highlightedIndex ? 'uni-combobox-pop__item--highlight' : '',
-					index == highlightedIndex ? optionTextHighlightClass : ''
-				]"
-				@click.stop="selectOption(index)"
-			>
-				<text class="uni-combobox-pop__item-text" :class="[optionTextClass, index == highlightedIndex ? optionTextHighlightClass : '']" style="background-color: transparent;" flatten>{{ item }}</text>
-				<text v-if="item == currentValue && currentValue != ''" class="uni-combobox-pop__check" :class="index == highlightedIndex ? 'uni-combobox-pop__check--highlight' : ''" flatten>{{'\uEA08'}}</text>
+			<view class="uni-combobox-pop__content">
+				<text
+					v-if="visibleOptions.length == 0"
+					class="uni-combobox-pop__empty"
+					:class="optionTextClass"
+					flatten
+				>{{ emptyText }}</text>
+				<view
+					v-for="(item, index) in visibleOptions"
+					:id="getOptionId(index)"
+					:key="item + '_' + index.toString()"
+					class="uni-combobox-pop__item"
+					:class="[
+						item == currentValue && currentValue != '' ? 'uni-combobox-pop__item--selected' : '',
+						index == highlightedIndex ? 'uni-combobox-pop__item--highlight' : '',
+						index == highlightedIndex ? optionTextHighlightClass : ''
+					]"
+					@click.stop="selectOption(index)"
+				>
+					<text class="uni-combobox-pop__item-text" :class="[optionTextClass, index == highlightedIndex ? optionTextHighlightClass : '']" style="background-color: transparent;" flatten>{{ item }}</text>
+					<text class="uni-combobox-pop__check" :class="[
+						item != currentValue || currentValue == '' ? 'uni-combobox-pop__check--hidden' : '',
+						index == highlightedIndex ? 'uni-combobox-pop__check--highlight' : ''
+					]" flatten>{{ item == currentValue && currentValue != '' ? '\uEA08' : '' }}</text>
+				</view>
 			</view>
+		<!-- #ifdef WEB -->
+		</view>
+		<!-- #endif -->
+		<!-- #ifndef WEB -->
 		</scroll-view>
+		<!-- #endif -->
 	</teleport>
 </template>
 
 <script setup lang="ts">
 import { activatePopup, deactivatePopup } from './active-popup'
 import type { ComboboxPopup } from './active-popup'
+import { getComboboxPopupHeight, getComboboxPopupPlacement } from './uni-combobox-layout'
 // #ifdef APP
 import { listenToPopupPage } from './active-popup'
 // #endif
@@ -108,6 +141,7 @@ import { listenToPopupPage } from './active-popup'
  */
 
 defineOptions({
+	inheritAttrs: false,
 	externalClasses: [
 		'arrow-class',
 		'field-class',
@@ -453,23 +487,8 @@ const anchorRef = ref<UniElement | null>(null)
 const popupRef = ref<UniElement | null>(null)
 // #endif
 const optionIdPrefix = `uni_combobox_option_${Math.ceil(Math.random() * 10e8).toString(36)}_`
-const defaultOptionHeight = 36
-// #ifdef WEB
-const compactOptionHeight = 32
-// #endif
-const defaultMaxOptionsHeight = 200
 const popupBorderHeight = 2
-const viewportGap = 8
 const popupGap = 4
-
-function getOptionHeight() : number {
-	// #ifdef WEB
-	if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-		return compactOptionHeight
-	}
-	// #endif
-	return defaultOptionHeight
-}
 
 function getOptionId(index : number) : string {
 	return optionIdPrefix + index.toString()
@@ -483,7 +502,7 @@ const highlightedIndex = ref<number>(-1)
 const popupLeft = ref<number>(0)
 const popupTop = ref<number>(0)
 const popupWidth = ref<number>(0)
-const popupHeight = ref<number>(getOptionHeight() + popupBorderHeight)
+const popupHeight = ref<number>(getComboboxPopupHeight(1, popupBorderHeight))
 const keyboardHeight = ref<number>(0)
 let positionRequestId = 0
 // #ifdef APP
@@ -546,11 +565,18 @@ function refreshScrollTarget() {
 	const targetId = highlightedIndex.value >= 0 ? getOptionId(highlightedIndex.value) : ''
 	scrollIntoViewId.value = ''
 	if (targetId == '') {
+		// #ifdef APP-ANDROID
+		// 筛选后没有高亮项时，清除原生列表保留的滚动偏移。
+		if (filterEnabled.value) popupRef.value?.scrollTo(0, 0)
+		// #endif
 		return
 	}
 	nextTick(() => {
 		if (opened.value) {
 			scrollIntoViewId.value = targetId
+			// #ifdef WEB
+			scrollWebOptionIntoView(targetId)
+			// #endif
 		}
 	})
 }
@@ -561,6 +587,15 @@ function emitValue(value : string) {
 }
 
 function applyPopupRect(rect : DOMRect) {
+	let borderHeight = popupBorderHeight
+	// #ifdef WEB
+	const panel = popupRef.value as HTMLElement | null
+	if (panel != null) {
+		const style = window.getComputedStyle(panel)
+		const measured = parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth)
+		if (Number.isFinite(measured)) borderHeight = measured
+	}
+	// #endif
 	const rectTop = rect.top != null ? rect.top : 0
 	const rectLeft = rect.left != null ? rect.left : 0
 	let rectWidth = rect.width != null ? rect.width : 0
@@ -582,44 +617,21 @@ function applyPopupRect(rect : DOMRect) {
 	const windowHeight = window.innerHeight
 	webAnchorTop.value = rectTop
 	// #endif
-	const optionHeight = getOptionHeight()
-	const optionCount = Math.max(1, visibleOptions.value.length)
-	const expectedHeight = Math.min(defaultMaxOptionsHeight, optionCount * optionHeight) + popupBorderHeight
-	// #ifdef APP
-	// 上推尚未结束时，锚点可能仍在键盘后方。上下展开都限制在可见区域内。
-	const viewportTop = Math.min(viewportGap, windowHeight)
-	const viewportBottom = Math.max(viewportTop, windowHeight - viewportGap)
-	const belowTop = Math.max(viewportTop, Math.min(rectBottom + popupGap, viewportBottom))
-	const aboveBottom = Math.max(viewportTop, Math.min(rectTop - popupGap, viewportBottom))
-	const belowSpace = viewportBottom - belowTop
-	const aboveSpace = aboveBottom - viewportTop
-
-	let height = Math.min(expectedHeight, belowSpace)
-	let top = belowTop
-	if (belowSpace < expectedHeight && aboveSpace > belowSpace) {
-		height = Math.min(expectedHeight, aboveSpace)
-		top = aboveBottom - height
+	const expectedHeight = getComboboxPopupHeight(visibleOptions.value.length, borderHeight)
+	let viewportTop = 0
+	// #ifdef APP-ANDROID
+	// 键盘上推窗口时，输入框和 fixed 浮层仍共用上推前的坐标系。
+	// 按输入框底部超出可视区的距离平移视口，避免再次扣除上推量。
+	if (inputMode.value && keyboardHeight.value > 0) {
+		viewportTop = Math.max(0, rectBottom - windowHeight)
 	}
 	// #endif
-	// #ifndef APP
-	const minOptionsHeight = optionHeight + popupBorderHeight
-	const belowSpace = windowHeight - rectBottom - viewportGap
-	const aboveSpace = rectTop - viewportGap
-
-	let height = expectedHeight
-	let top = rectBottom + popupGap
-	if (belowSpace < expectedHeight && aboveSpace > belowSpace) {
-		height = Math.max(minOptionsHeight, Math.min(expectedHeight, aboveSpace - popupGap))
-		top = rectTop - popupGap - height
-	} else {
-		height = Math.max(minOptionsHeight, Math.min(expectedHeight, belowSpace - popupGap))
-	}
-	// #endif
+	const placement = getComboboxPopupPlacement(rectTop - viewportTop, rectBottom - viewportTop, windowHeight, expectedHeight)
 
 	popupLeft.value = rectLeft
-	popupTop.value = top
+	popupTop.value = placement.top + viewportTop
 	popupWidth.value = rectWidth
-	popupHeight.value = height
+	popupHeight.value = placement.height
 }
 
 // #ifdef APP
@@ -826,6 +838,7 @@ let appPageRoot : UniElement | null = null
 
 let appAnchorRect : DOMRect | null = null
 let appOpeningClickTime = -1
+let appOpeningClickTimer = 0
 let appScrollCheckRequest = -1
 let appScrollCheckAgain = false
 
@@ -926,7 +939,7 @@ function onAppPageInteraction(event : UniEvent) {
 	}
 	// 保留非触摸点击的支持，并忽略触发本次展开的点击。
 	const click = event as UniPointerEvent
-	if (click.timeStamp != appOpeningClickTime) {
+	if (appOpeningClickTimer == 0 && click.timeStamp != appOpeningClickTime) {
 		closeOnAppOutsidePress(event, click.clientX, click.clientY)
 	}
 }
@@ -955,6 +968,10 @@ function startPageInteractionListeners(page : UniPage) {
 			const callback = parent.addEventListener('scroll', onAppAncestorScroll)
 			appScrollListeners.push({ element: parent, callback })
 			root = parent
+			// #ifdef APP-ANDROID
+			// 软键盘收起后，页面触摸事件可能不再冒泡到 BODY。
+			if (root.nodeName == 'PAGE') break
+			// #endif
 			parent = parent.parentElement
 		}
 		appPageRoot = root
@@ -977,6 +994,10 @@ function stopPageInteractionListeners() {
 	}
 	// #endif
 	// #ifdef APP
+	if (appOpeningClickTimer != 0) {
+		clearTimeout(appOpeningClickTimer)
+		appOpeningClickTimer = 0
+	}
 	appScrollCheckRequest = -1
 	appScrollCheckAgain = false
 	// #endif
@@ -990,8 +1011,14 @@ function openOptionsWithMode(filter : boolean) {
 	const page = instance.proxy!.$page
 	popupPage = page
 	activatePopup(page, popup)
-	// 从 focus 开始跟踪，覆盖先发生自动上推、后收到键盘通知的情况。
 	// #ifdef APP
+	// 外部按钮通过 ref 展开时拿不到触发事件，等本次 click 冒泡结束后再处理页面点击。
+	if (!opened.value && appOpeningClickTimer == 0) {
+		appOpeningClickTimer = setTimeout(() => {
+			appOpeningClickTimer = 0
+		}, 0)
+	}
+	// 从 focus 开始跟踪，覆盖先发生自动上推、后收到键盘通知的情况。
 	if (!opened.value && inputMode.value) {
 		startKeyboardPositionTracking()
 	}
@@ -1127,7 +1154,19 @@ onUnmounted(() => {
 // #endif
 
 // #ifdef WEB
+function scrollWebOptionIntoView(targetId : string) {
+	const element = popupRef.value as HTMLElement | null
+	const target = document.getElementById(targetId)
+	if (element == null || target == null || !element.contains(target)) return
+	const popupRect = element.getBoundingClientRect()
+	const targetRect = target.getBoundingClientRect()
+	const visibleTop = popupRect.top + element.clientTop
+	const visibleBottom = visibleTop + element.clientHeight
+	if (targetRect.top < visibleTop) element.scrollTop += targetRect.top - visibleTop
+	else if (targetRect.bottom > visibleBottom) element.scrollTop += targetRect.bottom - visibleBottom
+}
 function onInputKeydown(event : KeyboardEvent) {
+	if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
 	if (props.disabled) {
 		return
 	}
@@ -1278,28 +1317,39 @@ onBackPress(() : boolean => {
 	}
 	return false
 })
+
+// Web同位滚动宿主挂载后，按external class实际边框重算可见高度。
+// #ifdef WEB
+watch(() => popupRef.value, () => { if (opened.value) updatePosition() }, { flush: 'post' })
+// #endif
 </script>
 
 <style>
 .uni-field-default {
+	box-sizing: border-box;
 	position: relative;
+	min-width: 0;
+	flex-shrink: 1;
 	flex-direction: row;
 	align-items: center;
-	min-height: 32px;
+	min-height: var(--uni-field-min-height, 32px);
 	padding-left: var(--uni-field-padding-left, 8px);
+	padding-right: 0;
 	border-radius: var(--uni-field-border-radius, 5px);
 	border: 1px solid var(--uni-border,#e5e5e5);
-	background-color: var(--uni-field-fill);
+	background-color: var(--uni-field-fill, #ffffff);
 }
 
 .uni-combobox__input-slot {
 	flex: 1;
+	min-width: 0;
 	flex-direction: row;
 	align-items: center;
 }
 
 .uni-value-default {
 	flex: 1;
+	min-width: 0;
 	font-size: 14px;
 	text-overflow: ellipsis;
 	white-space: nowrap;
@@ -1308,31 +1358,50 @@ onBackPress(() : boolean => {
 .uni-value-disabled {
 	color: var(--uni-disabled-text,rgba(60, 60, 67, 0.3));
 }
-/* 还是用字体图标更干净 */
-.uni-field-arrow-disabled {
-	border-bottom-color: var(--uni-disabled-text,rgba(60, 60, 67, 0.3)) !important;
-	border-right-color: var(--uni-disabled-text,rgba(60, 60, 67, 0.3)) !important;
-}
-
 .uni-placeholder {
 	color: var(--uni-placeholder-text, rgba(60, 60, 67, 0.30));
 }
 .uni-downarrow-wrap {
-	width: 30px;
-	height: 30px;
-	align-items: center;
+	width: var(--uni-field-icon-size, 30px);
+	height: var(--uni-field-icon-size, 30px);
+	flex-shrink: 0;
+	margin-left: 2px;
+	/* 保留30px独立操作区，字形右沿与Picker共用8px留白。 */
+	box-sizing: border-box;
+	padding-right: var(--uni-field-padding-left, 8px);
+	align-items: flex-end;
 	justify-content: center;
 }
 
 .uni-down-arrow {
+	color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
+	/* #ifdef uniVersion >=5.36 */
+	font-family: uni-icon;
+	font-size: 16px;
+	font-weight: normal;
+	transform: rotate(-90deg);
+	/* #endif */
+	/* #ifdef uniVersion <5.36 */
 	width: 8px;
 	height: 8px;
-	border-right: 2px solid var(--uni-text);
-	border-bottom: 2px solid var(--uni-text);
+	border-right: 2px solid var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
+	border-bottom: 2px solid var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
 	transform: rotate(45deg);
+	/* #endif */
 	transition-property: transform;
 	transition-duration: 150ms;
 }
+
+.uni-field-arrow-disabled {
+	color: var(--uni-disabled-text, rgba(60, 60, 67, 0.3));
+}
+
+/* #ifdef uniVersion <5.36 */
+.uni-down-arrow.uni-field-arrow-disabled {
+	border-right-color: var(--uni-disabled-text, rgba(60, 60, 67, 0.3));
+	border-bottom-color: var(--uni-disabled-text, rgba(60, 60, 67, 0.3));
+}
+/* #endif */
 
 /* #ifdef MP */
 /* 触发器在遮罩上方，点击另一个组合框时直接切换。 */
@@ -1355,19 +1424,33 @@ onBackPress(() : boolean => {
 .uni-dropdown {
 	position: fixed;
 	box-sizing: border-box;
-	background-color: var(--uni-dropdown-bg);
+	background-color: var(--uni-dropdown-bg, #ffffff);
 	border: 1px solid var(--uni-border,#e5e5e5);
 	border-radius: var(--uni-dropdown-border-radius,6px);
-	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+	box-shadow: 0 4px 12px var(--uni-popover-shadow, rgba(0, 0, 0, 0.12));
 	z-index: 150;
 	overflow: hidden;
+	opacity: 0;
+	transition-property: opacity;
+	transition-duration: 120ms;
+	transition-timing-function: ease-out;
+}
+
+.uni-dropdown--visible {
+	opacity: 1;
+}
+
+.uni-combobox-pop__content {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 4px 0;
 }
 
 .uni-combobox-pop__item {
 	display: flex;
 	width: 100%;
-	height: 36px;
-	padding: 0px 12px;
+	height: 32px;
+	padding: 0 12px;
 	flex-direction: row;
 	align-items: center;
 	box-sizing: border-box;
@@ -1376,7 +1459,7 @@ onBackPress(() : boolean => {
 .uni-combobox-pop__item-text {
 	flex: 1;
 	min-width: 0;
-	line-height: 36px;
+	line-height: 20px;
 	font-size: 14px;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -1385,10 +1468,17 @@ onBackPress(() : boolean => {
 
 .uni-combobox-pop__check {
 	flex-shrink: 0;
+	width: 16px;
+	text-align: center;
 	color: var(--uni-primary-color,#007AFF);
 	margin-left: 8px;
 	font-family: uni-icon;
 	font-size: 16px;
+	line-height: 20px;
+}
+
+.uni-combobox-pop__check--hidden {
+	opacity: 0;
 }
 
 .uni-combobox-pop__check--highlight {
@@ -1398,49 +1488,55 @@ onBackPress(() : boolean => {
 /* #ifdef WEB */
 .uni-combobox-pop__item:hover,
 /* #endif */
-.uni-combobox-pop__item--selected,
 .uni-combobox-pop__item--highlight {
-	background-color: var(--uni-hover-bg);
+	background-color: var(--uni-hover-bg, rgba(0, 0, 0, 0.04));
 }
 
 .uni-combobox-pop__empty {
 	width: 100%;
 	box-sizing: border-box;
-	height: 36px;
-	line-height: 36px;
+	min-height: 32px;
+	padding: 6px 12px;
+	line-height: 20px;
 	font-size: 14px;
-	/* color: #71717a; */
+	color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
 	text-align: center;
 }
 
 /* #ifdef WEB */
-@media (hover: hover) and (pointer: fine) {
-	.uni-combobox-pop__item {
-		height: 32px;
-	}
-	.uni-combobox-pop__item-text {
-		line-height: 32px;
-	}
-}
-
+.uni-field-default.uni-combobox__field--input [uni-input]:has(:focus-visible) { box-shadow: none; }
 .uni-field-default {
 	outline: none;
-	cursor: pointer;
 	transition-property: border-color;
 	transition-duration: 200ms;
 }
 
+.uni-field-default:not(.uni-field-disabled) {
+	cursor: pointer;
+}
+
 .uni-field-disabled {
+	cursor: default;
 	pointer-events: none;
 }
 
-.uni-field-default:not(:where(.uni-combobox__field--bare)):focus,
-.uni-field-default:not(:where(.uni-combobox__field--bare)):focus-within {
-	border-color: var(--uni-primary-color,#496bec);
+.uni-field-default:not(.uni-field-disabled):not(.uni-bare):not(.uni-combobox__field--bare):focus-visible,
+.uni-field-default:not(.uni-field-disabled):not(.uni-bare):not(.uni-combobox__field--bare).uni-combobox__field--input:has(:focus-visible) {
+	box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
 }
 
-.uni-downarrow-wrap {
-	cursor: pointer;
+.uni-field-default:not(.uni-field-disabled):not(.uni-bare):not(.uni-combobox__field--bare):not(.uni-combobox__field--input):focus-visible {
+	box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+}
+
+.uni-dropdown:not(.uni-dropdown--visible) {
+	pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.uni-dropdown {
+		transition-duration: 0ms;
+	}
 }
 
 .uni-combobox-pop__item {
@@ -1448,51 +1544,80 @@ onBackPress(() : boolean => {
 }
 /* #endif */
 
-/* #ifdef uniVersion <5.41 */
 @media (prefers-color-scheme: dark) {
 	.uni-field-default {
-		background-color: #2C2C2C;
-		border-color: #373737;
+		background-color: var(--uni-field-fill, #232323);
+		border-color: var(--uni-border, #383838);
 	}
 
-	.uni-field-disabled {
-		background-color: rgba(255, 255, 255, 0.04);
-	}
-
+	/* #ifdef uniVersion <5.41 */
 	.uni-value-default {
-		color: #ffffff;
+		color: var(--uni-text, #d1d1d1);
 	}
+	/* #endif */
 
 	.uni-value-disabled {
-		color: rgba(255, 255, 255, 0.40);
+		color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4));
 	}
 
 	.uni-placeholder {
-		color: rgba(255, 255, 255, 0.35);
+		color: var(--uni-placeholder-text, rgba(255, 255, 255, 0.35));
 	}
 
-	.uni-combobox-pop__item-text {
-		color: #fafafa;
+	.uni-down-arrow {
+		color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
+		/* #ifdef uniVersion <5.36 */
+		border-right-color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
+		border-bottom-color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
+		/* #endif */
+	}
+
+	.uni-field-arrow-disabled {
+		color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4));
+	}
+
+	/* #ifdef uniVersion <5.36 */
+	.uni-down-arrow.uni-field-arrow-disabled {
+		border-right-color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4));
+		border-bottom-color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4));
+	}
+	/* #endif */
+
+	.uni-dropdown {
+		background-color: var(--uni-dropdown-bg, #252525);
+		border-color: var(--uni-border, #383838);
+		box-shadow: 0 4px 12px var(--uni-popover-shadow, rgba(0, 0, 0, 0.28));
+	}
+
+	.uni-combobox-pop__empty {
+		color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
 	}
 
 	.uni-combobox-pop__check,
 	.uni-combobox-pop__check--highlight {
-		color: #fafafa;
+		color: var(--uni-primary-color, #409cff);
+	}
+}
+
+/* #ifdef uniVersion <5.41 */
+@media (prefers-color-scheme: dark) {
+	.uni-combobox-pop__item-text {
+		color: var(--uni-text, #d1d1d1);
+	}
+
+	.uni-combobox-pop__check,
+	.uni-combobox-pop__check--highlight {
+		color: var(--uni-primary-color, #409cff);
 	}
 
 	.uni-combobox-pop__empty {
-		color: #a1a1aa;
-	}
-
-	.uni-down-arrow {
-		border-right-color: rgba(255, 255, 255, 0.80);
-		border-bottom-color: rgba(255, 255, 255, 0.80);
+		color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
 	}
 
 	.uni-dropdown {
-		background-color: #3b3b3b;
-		border-color: #373737;
-		box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+		background-color: var(--uni-dropdown-bg, #252525);
+		border-color: var(--uni-border, #383838);
+		box-shadow: 0 4px 12px var(--uni-popover-shadow, rgba(0, 0, 0, 0.28));
 	}
 }
 /* #endif */
@@ -1501,26 +1626,23 @@ onBackPress(() : boolean => {
 	/* #ifdef WEB */
 	.uni-combobox-pop__item:hover,
 	/* #endif */
-	.uni-combobox-pop__item--selected,
 	.uni-combobox-pop__item--highlight {
-		background-color: rgba(255, 255, 255, 0.06);
+		background-color: var(--uni-hover-bg, rgba(255, 255, 255, 0.06));
 	}
 }
 
 /* #ifdef WEB */
 @media (prefers-color-scheme: dark) {
-	.uni-field-default:not(:where(.uni-combobox__field--bare)):focus,
-	.uni-field-default:not(:where(.uni-combobox__field--bare)):focus-within {
-		border-color: var(--uni-primary-color,#496bec);
+	.uni-field-default:not(.uni-field-disabled):not(.uni-bare):not(.uni-combobox__field--bare):focus-visible,
+	.uni-field-default:not(.uni-field-disabled):not(.uni-bare):not(.uni-combobox__field--bare).uni-combobox__field--input:has(:focus-visible) {
+		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
 	}
-
-	/* .uni-field-disabled:not(:where(.uni-combobox__field--bare)):focus,
-	.uni-field-disabled:not(:where(.uni-combobox__field--bare)):focus-within {
-		border-color: #373737;
-		box-shadow: none;
-	} */
+	.uni-field-default:not(.uni-field-disabled):not(.uni-bare):not(.uni-combobox__field--bare):not(.uni-combobox__field--input):focus-visible {
+		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+	}
 }
 /* #endif */
+.uni-field-default.uni-bare,
 .uni-combobox__field--bare {
 	border-width: 0;
 	background-color: transparent;

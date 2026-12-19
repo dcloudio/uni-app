@@ -81,7 +81,7 @@
 	<text class="uni-log">当前选择：{{ largeValue }}</text>
 
 	<text class="uni-h4">update:modelValue：值更新时触发</text>
-	<uni-combobox :options="cityOptions" v-model="updateEventValue" placeholder="请选择城市"
+	<uni-combobox :options="cityOptions" :model-value="updateEventValue" placeholder="请选择城市"
 		@update:modelValue="onUpdateModelValue" />
 	<text class="uni-log">事件值：{{ updateEventText }}</text>
 
@@ -93,9 +93,9 @@
 	<text class="uni-h4">组件方法：setInputValue / openOptions / closeOptions</text>
 	<text class="uni-info">通过 ref 调用 openOptions 打开候选、closeOptions 关闭候选、setInputValue 设置值并以过滤模式打开。</text>
 	<view class="button-row">
-		<button class="demo-btn" size="mini" @click="callOpenOptions">openOptions()</button>
-		<button class="demo-btn" size="mini" @click="callCloseOptions">closeOptions()</button>
-		<button class="demo-btn" size="mini" @click="callSetInputValue">setInputValue('杭州')</button>
+		<button class="demo-btn" size="mini" @click="callOpenOptions">打开候选</button>
+		<button class="demo-btn" size="mini" @click="callCloseOptions">关闭候选</button>
+		<button class="demo-btn" size="mini" @click="callSetInputValue">设为杭州</button>
 	</view>
 	<uni-combobox ref="comboboxRef" :options="cityOptions" v-model="methodValue" placeholder="通过方法控制" />
 	<text class="uni-log">当前值：{{ methodValue }}</text>
@@ -169,6 +169,7 @@
 	})
 
 	function onUpdateModelValue(value : string) {
+		updateEventValue.value = value
 		updateEventText.value = value == '' ? '空字符串' : value
 		console.log('combobox update:modelValue:', value)
 	}
@@ -196,19 +197,20 @@
 </script>
 
 <style>
+  @import '../../../common/uni-ui-common.css';
 	.custom-input {
 		flex: 1;
 		width: 100%;
 		font-size: 14px;
 		/* #ifdef uniVersion <5.41 */
 		/* 新版本组件默认会适配暗黑，无需手动控制 */
-		color: var(--text-color, #1f2937);
+		color: var(--uni-text, #000000);
 		/* #endif */
 		background-color: transparent;
 	}
 
 	.custom-placeholder {
-		color: #808080;
+		color: var(--uni-placeholder-text, rgba(60, 60, 67, 0.3));
 	}
 
 	.bare-form-item {
@@ -225,31 +227,32 @@
 	}
 
 	.demo-arrow {
-		border-right-color: var(--tips-color, #16a34a);
-		border-bottom-color: var(--tips-color, #16a34a);
-		border-right-width: 2px;
-		border-bottom-width: 2px;
+		color: var(--uni-primary-color, #007aff);
+		/* #ifdef uniVersion <5.36 */
+		border-right-color: var(--uni-primary-color, #007aff);
+		border-bottom-color: var(--uni-primary-color, #007aff);
+		/* #endif */
 	}
 
 	.demo-dropdown {
-		border-color: var(--tips-border-color, #2563eb);
+		border-color: var(--uni-primary-color, #007aff);
 		border-width: 2px;
-		background-color: var(--tips-background-color, #eff6ff);
+		background-color: var(--uni-dropdown-bg, #ffffff);
 	}
 
 	.demo-option-text {
-		color: var(--tips-color, #7c3aed);
+		color: var(--uni-primary-color, #007aff);
 		font-weight: bold;
 	}
 
 	.demo-option-highlight {
-		color: var(--tips-color, #dc2626);
+		color: var(--uni-primary-color, #007aff);
 		font-weight: bold;
-		background-color: #dbeafe;
+		background-color: var(--uni-hover-bg, rgba(0, 0, 0, 0.04));
 	}
 
 	.demo-result-text {
-		color: var(--tips-color, #2563eb);
+		color: var(--uni-primary-color, #007aff);
 		font-weight: bold;
 	}
 
@@ -264,17 +267,45 @@
 		margin-bottom: 8px;
 	}
 
+	/* #ifdef WEB */
+
+	.demo-btn {
+		cursor: pointer;
+	}
+
+	.demo-btn:focus-visible {
+		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+	}
+
+	/* #endif */
+
 	@media (prefers-color-scheme: dark) {
-		.bare-form-item {
-			background-color: #3b3b3b;
-		}
-
 		.custom-placeholder {
-			color: #5f5f5f;
+			color: var(--uni-placeholder-text, rgba(255, 255, 255, 0.35));
 		}
-
 		.demo-option-highlight {
-			background-color: #3b3b3b;
+			background-color: var(--uni-hover-bg, rgba(255, 255, 255, 0.06));
 		}
+		.demo-arrow,
+		.demo-option-text,
+		.demo-option-highlight,
+		.demo-result-text {
+			color: var(--uni-primary-color, #409cff);
+		}
+		.demo-arrow {
+			/* #ifdef uniVersion <5.36 */
+			border-right-color: var(--uni-primary-color, #409cff);
+			border-bottom-color: var(--uni-primary-color, #409cff);
+			/* #endif */
+		}
+		.demo-dropdown {
+			border-color: var(--uni-primary-color, #409cff);
+			background-color: var(--uni-dropdown-bg, #252525);
+		}
+		/* #ifdef WEB */
+		.demo-btn:focus-visible {
+			box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+		}
+		/* #endif */
 	}
 </style>

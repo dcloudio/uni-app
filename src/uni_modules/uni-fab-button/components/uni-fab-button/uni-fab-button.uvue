@@ -84,6 +84,7 @@
 
 	// #ifdef WEB
 	const onKeydown = (event : KeyboardEvent) : void => {
+	if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
 		const key = event.key as string
 		if (key == 'Enter' || key == ' ') {
 			event.preventDefault()
@@ -129,9 +130,12 @@
 	}
 
 	.fab:focus-visible {
-		outline: 2px solid #2979ff;
-		outline-offset: 2px;
+		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff), 0 1px 5px 2px rgba(0, 0, 0, .3);
 	}
+	@media (prefers-color-scheme: dark) {
+		.fab:focus-visible { box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff), 0 1px 5px 2px rgba(0, 0, 0, .3); }
+	}
+
 	/* #endif */
 
 	/* #ifdef uniVersion<5.36 */

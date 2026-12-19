@@ -1,10 +1,9 @@
 <template>
-	<text class="uni-h4">单选与事件</text>
+	<text class="uni-h4">基础用法：单选与事件</text>
 	<text class="uni-info">数字 0 作为有效默认值，同时监听 modelValue 和 change。</text>
 	<uni-data-checkbox
 		v-model="sexValue"
 		:localdata="sex"
-		label-class="demo-inline-label"
 		label-selected-class="test-zero-selected"
 		@update:modelValue="onUpdate"
 		@change="onChange"
@@ -12,13 +11,12 @@
 		<text class="uni-log">当前值：{{ sexValue }} \n
 		最近事件：{{ latestEvent }}</text>
 
-	<text class="uni-h4">多选与事件</text>
+	<text class="uni-h4">基础用法：多选与事件</text>
 	<text class="uni-info">支持数组模型和默认选中项。</text>
 	<uni-data-checkbox
 		v-model="sexMultiValue"
 		:localdata="hobby"
 		multiple
-		label-class="demo-inline-label"
 		text-class="test-dynamic-text"
 		@update:modelValue="onMultiUpdate"
 		@change="onMultiChange"
@@ -33,16 +31,15 @@
 		:localdata="hobbyMore"
 		:max="3"
 		multiple
-		label-class="demo-inline-label"
 	/>
 	<text class="uni-log">当前值：{{ JSON.stringify(sexMultiMaxValue) }}</text>
 
-	<text class="uni-h4">Button 模式</text>
+	<text class="uni-h4">展示模式：Button</text>
 	<text class="uni-info">mode 为 button 时以分段按钮展示选项。</text>
 	<uni-data-checkbox v-model="buttonValue" mode="button" :localdata="buttonOptions" />
 	<text class="uni-log">当前值：{{ buttonValue }}</text>
 
-	<text class="uni-h4">Tag 模式与字段映射</text>
+	<text class="uni-h4">展示模式：Tag 与字段映射</text>
 	<text class="uni-info">使用 map 映射 name/code 字段，并限制选择 1 至 3 项。超限选项禁用</text>
 	<uni-data-checkbox
 		v-model="tagValue"
@@ -57,7 +54,7 @@
 	/>
 	<text class="uni-log">当前值：{{ JSON.stringify(tagValue) }}</text>
 
-	<text class="uni-h4">List 模式默认图标 自定义样式</text>
+	<text class="uni-h4">样式定制：List 标题容器</text>
 	<view class="list-frame">
 		<uni-data-checkbox
 			v-model="listValue"
@@ -68,7 +65,7 @@
 		/>
 	</view>
 
-	<text class="uni-h4">List 模式右侧对勾</text>
+	<text class="uni-h4">展示模式：List 右侧对勾</text>
 	<view class="list-frame">
 		<uni-data-checkbox
 			v-model="listRightValue"
@@ -78,7 +75,7 @@
 		/>
 	</view>
 
-	<text class="uni-h4">List 模式右侧对勾 自定义样式</text>
+	<text class="uni-h4">样式定制：List 文字与对勾</text>
 	<view class="list-frame">
 		<uni-data-checkbox
 			v-model="listRightValue"
@@ -92,7 +89,7 @@
 		/>
 	</view>
 
-	<text class="uni-h4">List 模式左右对齐</text>
+	<text class="uni-h4">样式定制：List 左右对齐</text>
 	<view class="list-frame">
 		<uni-data-checkbox
 			v-model="listAlignValue"
@@ -110,7 +107,7 @@
 	<uni-data-checkbox :value="compatValue" :localdata="sex" @update:modelValue="onCompatUpdate" />
 	<text class="uni-log">当前值：{{ compatValue }}</text>
 
-	<text class="uni-h4">checkbox-class 与 checkbox-selected-class</text>
+	<text class="uni-h4">样式定制：选择控件</text>
 	<text class="uni-info">external class 可分别定制原生选择控件与选中态控件。</text>
 	<uni-data-checkbox
 		v-model="controlClassValue"
@@ -121,7 +118,7 @@
 	/>
 	<text class="uni-log">当前值：{{ JSON.stringify(controlClassValue) }}</text>
 
-	<text class="uni-h4">禁用状态与外部样式</text>
+	<text class="uni-h4">状态：禁用与选中</text>
 	<text class="uni-info">组合全局 disabled、数据项 disabled、min/max 与 external class。</text>
 	<uni-data-checkbox
 		v-model="disabledValues"
@@ -132,12 +129,11 @@
 		disabled
 		empty-text="暂无可选数据"
 		empty-text-class="demo-empty-text"
-		label-class="demo-inline-label"
 		label-selected-class="test-default-selected"
 	/>
 	<text class="uni-log">当前值：{{ JSON.stringify(disabledValues) }}</text>
 
-	<text class="uni-h4">云端数据与 datacom 参数</text>
+	<text class="uni-h4">云端数据与方法</text>
 	<text class="uni-info">不传 localdata 并设置 collection 后使用 uniCloud 数据，可通过 field、where、orderby、分页、树形等参数查询。需关联服务空间。</text>
 	<uni-data-checkbox
 		ref="cloudCheckbox"
@@ -290,24 +286,20 @@ defineExpose({
 </script>
 
 <style>
+  @import '../../../common/uni-ui-common.css';
 .list-frame {
 	margin-bottom: 12px;
 	border-width: 1px;
 	border-style: solid;
-	border-color: var(--divider-color, #e2e5e9);
-	border-radius: 6px;
+	border-color: var(--uni-border, #e5e5e5);
+	border-radius: var(--uni-field-border-radius, 5px);
 	overflow: hidden;
-}
-
-.demo-inline-label {
-	margin-right: 20px;
-	margin-bottom: 8px;
 }
 
 .demo-tag-label {
 	margin-right: 8px;
 	margin-bottom: 8px;
-	border-radius: 6px;
+	border-radius: var(--uni-field-border-radius, 5px);
 }
 
 .demo-tag-text {
@@ -320,7 +312,7 @@ defineExpose({
 }
 
 .demo-list-text {
-	font-size: 20px;
+	font-size: 15px;
 }
 
 .demo-list-align {
@@ -333,62 +325,59 @@ defineExpose({
 }
 
 .demo-list-selected {
-	background-color: var(--active-background-color, #f2f7ff);
+	background-color: var(--uni-secondary-bg, #f2f2f7);
 }
 
 .demo-list-text-selected {
-	color: #007aff;
+	color: var(--uni-primary-color, #007aff);
 }
 
 .demo-right-icon {
 	font-weight: bold;
-	color : green;
+	color: var(--uni-primary-color, #007aff);
 }
 
 .demo-empty-text {
-	color: var(--uni-system-red);
+	color: var(--uni-system-red, #ff3b30);
 }
 
 .demo-checkbox {
-	background-color: green;
+	background-color: var(--uni-primary-color, #007aff);
 	border-width: 0px;
 }
 
 .demo-checkbox-selected {
-	color: white;
+	color: #ffffff;
 }
 
 .btn-row {
 	flex-direction: row;
 	flex-wrap: wrap;
-	margin-top: 12px;
+	margin: 8px 0;
 }
 
-/* #ifdef WEB */
-/* .uni-log {
-	word-break: break-all;
+
+@media (prefers-color-scheme: dark) {
+
+	.demo-empty-text {
+		color: var(--uni-system-red, #ff5b5f);
+	}
+
+	.demo-checkbox {
+		background-color: var(--uni-primary-color, #409cff);
+	}
+
+	.list-frame {
+		border-color: var(--uni-border, #383838);
+	}
+
+	.demo-list-selected {
+		background-color: var(--uni-secondary-bg, #222222);
+	}
+
+	.demo-list-text-selected,
+	.demo-right-icon {
+		color: var(--uni-primary-color, #409cff);
+	}
 }
-
-@media (min-width: 768px) {
-	page {
-		max-width: 760px;
-		margin-left: auto;
-		margin-right: auto;
-	}
-} */
-/* #endif */
-
-/* @media (prefers-color-scheme: dark) {
-	page {
-		--active-background-color: #3b3b3b;
-		--text-color: #ffffff;
-		--tips-color: #91caff;
-		--tips-background-color: #0b1b3a;
-		--content-background-color: #2d2d2d;
-		--secondary-text-color: rgba(255, 255, 255, 0.65);
-		--input-border-color: rgba(255, 255, 255, 0.18);
-		--divider-color: rgba(255, 255, 255, 0.12);
-		--data-checkbox-demo-error-color: #ff7875;
-	}
-} */
 </style>

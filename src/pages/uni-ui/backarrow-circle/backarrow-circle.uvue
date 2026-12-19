@@ -12,12 +12,12 @@
 		</view>
 
 		<!-- 沉浸式顶部：背景延伸到状态栏下方，内容可滚动并从顶部穿过。 -->
-		<view class="hero uni-container uni-bg-blue" :style="duoNavigation?.heroStyle">
+		<view class="hero" :style="duoNavigation?.heroStyle">
 			<text class="hero-title">uni-backarrow-circle</text>
 			<text class="uni-info hero-subtitle">顶部沉浸式圆形返回按钮</text>
 		</view>
 
-		<view class="uni-container" :style="duoNavigation?.contentStyle">
+		<view class="demo-content" :style="duoNavigation?.contentStyle">
 			<text class="uni-info">iPhone Duo 默认显示液态玻璃返回按钮，按钮位置随系统状态栏切换。滚动页面可查看悬浮效果。</text>
 			<text class="uni-h4">自定义样式</text>
 			<view class="examples">
@@ -27,11 +27,11 @@
 			</view>
 			<text class="uni-h4">事件</text>
 			<button id="event-button" type="primary" @click="onCustomClick">点击返回箭头或按钮</button>
-			<text class="uni-log event-result uni-common-mt">{{ eventMessage }}</text>
+			<text class="uni-log event-result">{{ eventMessage }}</text>
 		</view>
 
 		<!-- 用于演示长页面滚动：内容延伸后返回按钮与标题保持悬浮。 -->
-		<view class="scene uni-container" :style="duoNavigation?.contentStyle">
+		<view class="scene" :style="duoNavigation?.contentStyle">
 			<text class="uni-h4">沉浸式顶部</text>
 			<text class="uni-info">常用于详情页、图片页等需要内容延伸到状态栏的场景，滚动后返回按钮与标题保持悬浮。</text>
 		</view>
@@ -109,10 +109,15 @@
 </script>
 
 <style>
-	page{
+page {
 		padding: 0px;
+		background-color: var(--uni-page-bg, #ffffff);
 	}
+
 	.hero {
+		background-color: #005fcc;
+		padding-left: 16px;
+		padding-right: 16px;
 		height: calc(var(--status-bar-height, 0px) + 160px);
 		justify-content: flex-end;
 	}
@@ -136,24 +141,28 @@
 	.examples {
 		flex-direction: row;
 		align-items: center;
-		height: 100px;
-		padding-left: 30px;
+		min-height: 100px;
+		flex-wrap: wrap;
 	}
 
-	/* 内容区展示按钮无需再次避让屏幕安全区。 */
+	/* 内容区展示按钮移除左侧安全区；Web 保留组件默认的顶部 12px 留白。 */
+
 	.blue-arrow,
 	.large-arrow,
 	.dark-arrow {
-		margin: 0;
+		margin-left: 0;
+		/* #ifndef WEB */
+		margin-top: 0;
+		/* #endif */
 	}
 
 	.blue-arrow {
-		background-color: #c1d9f4;
+		background-color: #005fcc;
 	}
 
 	.large-arrow,
 	.dark-arrow {
-		margin-left: 40px;
+		margin-left: 16px;
 	}
 
 	.large-arrow {
@@ -165,6 +174,7 @@
 	}
 
 	/* 悬浮导航：固定在页面顶部，覆盖在内容之上，安全区由自身内边距处理。 */
+
 	.navigation-bar {
 		position: fixed;
 		top: 0;
@@ -183,14 +193,17 @@
 		/* #endif */
 	}
 
-	/* 返回按钮在悬浮行内垂直居中，安全区已由导航行内边距处理。 */
+	/* 非 Web 由导航行处理顶部安全区；Web 保留组件默认的顶部留白。 */
+
 	.navigation-back {
+		/* #ifndef WEB */
 		margin-top: 0;
+		/* #endif */
 		flex-shrink: 0;
 	}
 
 	.navigation-arrow-scrolled {
-		color: #000000;
+		color: var(--uni-text, #000000);
 	}
 
 	.navigation-title {
@@ -200,7 +213,7 @@
 		text-align: center;
 		font-size: 17px;
 		font-weight: bold;
-		color: #1a1a1a;
+		color: var(--uni-text, #000000);
 		opacity: 0;
 	}
 
@@ -209,18 +222,40 @@
 	}
 
 	/* 滚动后悬浮导航显示背景与分割线。 */
+
 	.navigation-bar--scrolled {
-		background-color: #ffffff;
-		border-bottom: 1px solid #ececec;
+		background-color: var(--uni-page-bg, #ffffff);
+		border-bottom: 1px solid var(--uni-separator, #e7e7e8);
 	}
+
+	.demo-content {
+		padding: 12px 16px 24px;
+	}
+
+	.scene {
+		padding-left: 16px;
+		padding-right: 16px;
+	}
+
+	/* #ifdef WEB */
+	#event-button {
+		cursor: pointer;
+	}
+	/* #endif */
+
 	@media (prefers-color-scheme: dark) {
 		.navigation-arrow-scrolled,
 		.navigation-title {
-			color: #ffffff;
+			color: var(--uni-text, #d1d1d1);
 		}
+
 		.navigation-bar--scrolled {
-			background-color: #1a1a1a;
-			border-bottom-color: #373737;
+			background-color: var(--uni-page-bg, #191919);
+			border-bottom-color: var(--uni-separator, #38383b);
+		}
+
+		page {
+			background-color: var(--uni-page-bg, #191919);
 		}
 	}
 </style>

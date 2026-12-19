@@ -1,9 +1,16 @@
 <template>
-	<view class="demo-section intro-section">
-		<text class="uni-info">从 uni-forms 进入。看左侧标签的字号、宽度、垂直位置，以及说明和行尾箭头。</text>
-	</view>
 
-	<view class="card-block demo-section">
+		<text class="uni-info">查看表单项的标签字号、宽度、对齐、说明和行尾箭头。</text>
+
+		<text class="uni-h4">自然标签</text>
+		<text class="uni-info">不指定标签宽度时按内容布局，长标签自然换行；需要整组固定对齐时显式设置 label-width。</text>
+		<uni-forms>
+			<uni-forms-item label="姓名" required><input class="field" placeholder="请输入姓名" /></uni-forms-item>
+			<uni-forms-item label="公司名称" description="用于填写工作信息"><input class="field" placeholder="请输入公司名称" /></uni-forms-item>
+			<uni-forms-item><input class="field" placeholder="没有标签的控件" /></uni-forms-item>
+		</uni-forms>
+
+	<view class="card-block">
 		<text class="uni-h4 card-heading">卡片</text>
 		<text class="uni-info card-heading">圆角卡片和分组。同一组用 label-width 把右侧输入左边缘对齐。</text>
 		<uni-forms label-width="80">
@@ -29,7 +36,6 @@
 		</uni-forms>
 	</view>
 
-	<view class="demo-section">
 		<text class="uni-h4">下拉选择</text>
 		<uni-forms v-model="comboboxForm" label-width="80" border>
 			<uni-forms-item name="city" label="城市">
@@ -44,11 +50,9 @@
 			</uni-forms-item>
 		</uni-forms>
 		<text class="uni-log">表单中的城市：{{ comboboxForm.city || '未选择' }}</text>
-	</view>
 
-	<view class="demo-section">
 		<text class="uni-h4">字号</text>
-		<text class="uni-info">左侧标签不写字号，应和「默认字号」一样大。标签在上方时固定 14px。</text>
+		<text class="uni-info">左侧和顶部标签默认均为 14px，也可通过 label-class 单独定制。</text>
 		<view class="sample-row">
 			<text class="sample-name">默认字号</text>
 			<text class="sample-default">标签</text>
@@ -67,9 +71,7 @@
 				</view>
 			</uni-forms-item>
 		</uni-forms>
-	</view>
 
-	<view class="demo-section">
 		<text class="uni-h4">宽度</text>
 		<text class="uni-info">没写宽度时，标签按文字排开。写了相同的 label-width，输入框左边缘才对齐。</text>
 		<uni-forms border>
@@ -100,11 +102,9 @@
 				</view>
 			</uni-forms-item>
 		</uni-forms>
-	</view>
 
-	<view class="demo-section">
 		<text class="uni-h4">垂直对齐</text>
-		<text class="uni-info">标签和右侧控件在同一行里垂直居中。有说明时，说明在标签下方，这一列仍和控件居中。</text>
+		<text class="uni-info">标签和箭头对齐控件首行。说明留在标签下方，多行控件自然展开，错误显示在控件下方。</text>
 		<uni-forms border>
 			<uni-forms-item label="用户名">
 				<view class="trail">
@@ -122,9 +122,7 @@
 				</view>
 			</uni-forms-item>
 		</uni-forms>
-	</view>
 
-	<view class="demo-section">
 		<text class="uni-h4">向右箭头</text>
 		<text class="uni-info">箭头在行尾，留在这一行里面。开关控制「个人资料」那一行，「语言」通过 arrow-class 自定义箭头颜色。</text>
 		<uni-forms border>
@@ -149,9 +147,7 @@
 				</view>
 			</uni-forms-item>
 		</uni-forms>
-	</view>
 
-	<view class="demo-section">
 		<text class="uni-h4">说明</text>
 		<text class="uni-info">说明在标签下方，字更小、颜色更浅，本身不设宽度。邮箱那一行用 description-class 改成蓝色。</text>
 		<uni-forms border>
@@ -171,9 +167,7 @@
 				</view>
 			</uni-forms-item>
 		</uni-forms>
-	</view>
 
-	<view class="demo-section">
 		<text class="uni-h4">错误提示</text>
 		<text class="uni-info">点校验。失败时 toast 只提示第一条，控件下面不写文案。没通过的表单项会套上红框。邮箱这一行用 error-class 改了边框颜色。</text>
 		<uni-forms ref="errorFormRef" v-model="errorForm" :rules="errorRules" err-show-type="toast" label-width="80">
@@ -192,7 +186,7 @@
 			<button class="action-button" size="mini" @click="submitErrorForm">校验</button>
 			<button class="action-button secondary-button" size="mini" @click="clearErrorForm">清除</button>
 		</view>
-	</view>
+
 </template>
 
 <script setup lang="ts">
@@ -239,35 +233,7 @@
 </script>
 
 <style>
-	page {
-		padding: 12px 16px 24px;
-		box-sizing: border-box;
-		--card-label-color: #878787;
-		--desc-custom-color: #576b95;
-		--email-error-bg: #fff7e8;
-		--email-error-border: #fa8c16;
-	}
-
-	.intro-section {
-		margin-bottom: 12px;
-	}
-
-	.demo-section {
-		width: 100%;
-		margin-bottom: 20px;
-		box-sizing: border-box;
-	}
-
-	.uni-info {
-		line-height: 20px;
-	}
-
-	.uni-log {
-		width: 100%;
-		line-height: 18px;
-		box-sizing: border-box;
-	}
-
+  @import '../../../common/uni-ui-common.css';
 	.sample-row {
 		flex-direction: row;
 		align-items: center;
@@ -277,17 +243,17 @@
 	.sample-name {
 		margin-right: 8px;
 		font-size: 12px;
-		color: var(--uni-secondary-text);
+		color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
 	}
 
 	.sample-default {
 		margin-right: 20px;
-		color: var(--uni-text);
+		color: var(--uni-text, #000000);
 	}
 
 	.sample-14 {
 		font-size: 14px;
-		color: var(--uni-text);
+		color: var(--uni-text, #000000);
 	}
 
 	.top-field,
@@ -319,7 +285,7 @@
 		min-width: 0;
 		height: 36px;
 		text-align: right;
-		color: var(--uni-text);
+		color: var(--uni-text, #000000);
 		background-color: transparent;
 	}
 
@@ -342,37 +308,44 @@
 
 	.value-text {
 		font-size: 16px;
-		color: var(--uni-secondary-text);
+		color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
 	}
 
 	.desc-custom {
-		color: var(--desc-custom-color, #576b95);
+		color: #576b95;
 	}
 
 	.arrow-custom {
-		border-top-color: var(--uni-primary-color);
-		border-right-color: var(--uni-primary-color);
+		border-top-color: var(--uni-primary-color, #007aff);
+		border-right-color: var(--uni-primary-color, #007aff);
 	}
 
 	.button-row {
 		flex-direction: row;
+		flex-wrap: wrap;
 		margin-top: 12px;
 	}
 
 	.action-button {
+		max-width: 100%;
+		white-space: normal;
+		margin-bottom: 8px;
 		margin-right: 10px;
 		color: #ffffff;
-		background-color: var(--uni-primary-color);
+		background-color: var(--uni-primary-color, #007aff);
 	}
 
 	.secondary-button {
-		color: var(--uni-text);
-		background-color: var(--uni-button-fill);
+		color: var(--uni-text, #000000);
+		background-color: var(--uni-button-fill, #f8f8f8);
 	}
 
 	.card-block {
 		padding-top: 16px;
+		padding-left: 12px;
+		padding-right: 12px;
 		padding-bottom: 8px;
+		background-color: var(--uni-page-include-card-group-bg, #f2f2f7);
 	}
 
 	.card-heading {
@@ -383,7 +356,7 @@
 	.card-group {
 		margin: 12px 16px 0;
 		font-size: 14px;
-		color: var(--uni-secondary-text);
+		color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
 	}
 
 	.demo-card {
@@ -402,54 +375,61 @@
 	}
 
 	.demo-card-color {
-		background-color: var(--uni-card-group-bg);
+		background-color: var(--uni-card-group-bg, #ffffff);
 	}
 
 	.card-label {
 		margin-left: 8px;
 		font-weight: bold;
-		color: var(--card-label-color, #878787);
+		color: #878787;
 	}
 
 	.card-input {
-		color: var(--uni-text);
+		color: var(--uni-text, #000000);
 		background-color: transparent;
 	}
 
 	.card-line {
 		border-bottom-width: 0.5px;
 		border-bottom-style: solid;
-		border-bottom-color: var(--uni-separator);
+		border-bottom-color: var(--uni-separator, #e7e7e8);
 	}
 
 	.email-error {
-		background-color: var(--email-error-bg, #fff7e8);
-		border-top-color: var(--email-error-border, #fa8c16);
-		border-right-color: var(--email-error-border, #fa8c16);
-		border-bottom-color: var(--email-error-border, #fa8c16);
-		border-left-color: var(--email-error-border, #fa8c16);
+		background-color: #fff7e8;
+		border-top-color: #fa8c16;
+		border-right-color: #fa8c16;
+		border-bottom-color: #fa8c16;
+		border-left-color: #fa8c16;
 	}
 
 	/* #ifdef WEB */
-	.uni-log {
-		word-break: break-all;
-	}
 
-	@media (min-width: 768px) {
-		page {
-			max-width: 760px;
-			margin-left: auto;
-			margin-right: auto;
-		}
-	}
 	/* #endif */
 
 	@media (prefers-color-scheme: dark) {
-		page {
-			--card-label-color: rgba(255, 255, 255, 0.65);
-			--desc-custom-color: #9db7e8;
-			--email-error-bg: #3a2a12;
-			--email-error-border: #fa8c16;
+
+		.desc-custom {
+				color: #9db7e8;
 		}
-	}
+
+		.card-label {
+				color: rgba(255, 255, 255, 0.65);
+		}
+
+		.email-error {
+				background-color: #3a2a12;
+		}
+
+	.sample-name, .value-text, .card-group { color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6)); }
+	.sample-default, .sample-14, .field, .action-button.secondary-button, .card-input { color: var(--uni-text, #d1d1d1); }
+	.arrow-custom { border-top-color: var(--uni-primary-color, #409cff); }
+	.arrow-custom { border-right-color: var(--uni-primary-color, #409cff); }
+	.action-button { background-color: var(--uni-primary-color, #409cff); }
+	.action-button.secondary-button { background-color: var(--uni-button-fill, #343434); }
+	.card-block { background-color: var(--uni-page-include-card-group-bg, #191919); }
+	.demo-card-color { background-color: var(--uni-card-group-bg, #222222); }
+	.card-line { border-bottom-color: var(--uni-separator, #38383b); }
+}
+
 </style>

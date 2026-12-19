@@ -14,11 +14,11 @@
 	<uni-expandable-text />
 	<text class="uni-h4">默认模式</text>
 	<uni-expandable-text ref="expandabeltext1" :text="data.articleText" :style="data.dynamicStyle" text-class="test-default-text" trigger-class="test-default-trigger" />
-	<text class="uni-h4">lines=1模式。监听change事件</text>
-		<uni-expandable-text :text="data.articleText" :lines="1" @change="triggerEvent" trigger-class="test-single-line-trigger" style="wrefth:100px;" />
-	<text class="uni-h4">lines=2模式。展开后不显示trigger</text>
+	<text class="uni-h4">单行折叠与 change 事件</text>
+		<uni-expandable-text :text="data.articleText" :lines="1" @change="triggerEvent" trigger-class="test-single-line-trigger" style="width:100px;" />
+	<text class="uni-h4">两行折叠：展开后隐藏动作</text>
 		<uni-expandable-text :text="data.articleText" :lines="2" :show-collapse="false" trigger-class="test-no-collapse-trigger" style="width:100px;" />
-	<text class="uni-h4">lines=2，自定义正文和trigger文字和样式</text>
+	<text class="uni-h4">样式定制：正文与动作</text>
 	<uni-expandable-text
 		ref="expandabeltext4"
 		:text="data.articleText"
@@ -29,18 +29,22 @@
 		trigger-class="custom-trigger-bold"
 		:style="'width:'+ data.dynamicWidth2 +'px'"
 	/>
-	<text class="uni-h4">测试动态调整文字内容、组件宽度，trigger是否正常的出现和消失</text>
-	<button @click="changeArticleText" style="margin-top: 10px;">缩短显示文字内容，line行可以显示完整时不再出现trigger</button>
-	<button @click="changeDynamicStyle" style="margin-top: 4px;">缩短默认模式的正文width，1行显示不全时自动出现trigger</button>
-	<button @click="changeDynamicWidth" style="margin-top: 4px;">加宽最后一个组件的正文width，2行可以显示完整时不再出现trigger</button>
-	<button @click="resetChange" style="margin-top: 4px;">reset上述3个修改</button>
-	<text class="uni-h4">测试组件方法</text>
-	<button @click="toggle" style="margin-top: 10px;">最后一个组件的toggle()</button>
-	<button @click="expand" style="margin-top: 4px;">最后一个组件的expand()</button>
-	<button @click="collapse" style="margin-top: 4px;">最后一个组件的collapse()</button>
-	<!-- #ifdef MP -->
-	<button @click="checkOverflow()" style="margin-top: 4px;">小程序无resize监听，手动检查是否溢出checkOverflow</button>
-	<!-- #endif -->
+	<text class="uni-h4">动态内容与宽度</text>
+	<view class="button-row test-dynamic-actions">
+		<button class="demo-button" @click="changeArticleText">缩短文字</button>
+		<button class="demo-button" @click="changeDynamicStyle">缩小默认宽度</button>
+		<button class="demo-button" @click="changeDynamicWidth">加宽定制宽度</button>
+		<button class="demo-button" @click="resetChange">重置</button>
+	</view>
+	<text class="uni-h4">组件方法</text>
+	<view class="button-row">
+		<button class="demo-button" @click="toggle">toggle()</button>
+		<button class="demo-button" @click="expand">expand()</button>
+		<button class="demo-button" @click="collapse">collapse()</button>
+		<!-- #ifdef MP -->
+		<button class="demo-button" @click="checkOverflow()">checkOverflow()</button>
+		<!-- #endif -->
+	</view>
 
 </template>
 
@@ -99,10 +103,21 @@ defineExpose({
 </script>
 
 <style>
+  @import '../../../common/uni-ui-common.css';
+.button-row {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.demo-button {
+  margin: 0px 8px 8px 0px;
+  font-size: 14px;
+}
+
 /* 外部控制正文样式 */
 .custom-text {
   font-size: 15px;
-  color: #00aa00;
+  color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
   line-height: 2em;
 }
 
@@ -113,7 +128,17 @@ defineExpose({
 }
 
 .custom-trigger-bold {
-  color: #007aff;
+  color: var(--uni-primary-color, #007aff);
   font-weight: bold;
+}
+
+@media (prefers-color-scheme: dark) {
+  .custom-text {
+    color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
+  }
+
+  .custom-trigger-bold {
+    color: var(--uni-primary-color, #409cff);
+  }
 }
 </style>

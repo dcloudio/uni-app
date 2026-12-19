@@ -279,6 +279,7 @@ function onTextTap(index: number) : void {
 
 // #ifdef WEB
 function onTextKeydown(event : KeyboardEvent, index : number) : void {
+  if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
   const key = event.key as string
   if (key == 'Enter' || key == ' ') {
     event.preventDefault()
@@ -487,7 +488,7 @@ defineExpose({
   opacity: 0.82;
 }
 
-.uni-data-vertical-marquee__text:focus {
+.uni-data-vertical-marquee__text:focus-visible {
   text-decoration: underline;
 }
 /* #endif */

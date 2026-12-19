@@ -129,6 +129,7 @@ function handleClick() : void {
 // #ifdef WEB
 // 键盘操作：Enter/Space 等价于点击
 function onKeydown(event : KeyboardEvent) : void {
+	if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
 	const key = event.key as string
 	if (key == 'Enter' || key == ' ') {
 		event.preventDefault()
@@ -197,7 +198,7 @@ function onKeydown(event : KeyboardEvent) : void {
 }
 
 .uni-tab-list-item-badge-text {
-	background-color: var(--uni-system-red-light, rgb(225, 80, 80));
+	background-color: var(--uni-system-red-light, #fa5151);
 	min-width: 14px;
 	height: 14px;
 	line-height: 14px;
@@ -209,7 +210,7 @@ function onKeydown(event : KeyboardEvent) : void {
 }
 
 .uni-tab-list-item-badge-dot {
-	background-color: var(--uni-system-red-light, rgb(225, 80, 80));
+	background-color: var(--uni-system-red-light, #fa5151);
 	width: 8px;
 	height: 8px;
 	border-radius: 4px;

@@ -95,6 +95,7 @@
 </script>
 
 	<style>
+	  @import '../../../common/uni-ui-common.css';
 		page {
 			background-color: #dff3e8;
 			padding: 0px;

@@ -1,152 +1,153 @@
 <template>
-	<view class="state-bar">
-		<text class="state-title">演示状态</text>
-		<radio-group class="state-group" @change="onStateChange">
-			<view class="state-item">
+	<text class="uni-info intro">集中查看原生表单控件与 Uni UI 组件，切换状态，对比亮色和暗色主题下的默认外观。</text>
+
+		<text class="uni-h4">演示状态</text>
+		<radio-group class="option-row" @change="onStateChange">
+			<label class="option-item">
 				<radio value="value" :checked="stateMode == 'value'" />
-				<text class="state-text">有值</text>
-			</view>
-			<view class="state-item">
+				<text class="option-text">有值</text>
+			</label>
+			<label class="option-item">
 				<radio value="placeholder" :checked="stateMode == 'placeholder'" />
-				<text class="state-text">无值（Placeholder）</text>
-			</view>
-			<view class="state-item">
+				<text class="option-text">无值（Placeholder）</text>
+			</label>
+			<label class="option-item">
 				<radio value="disabled" :checked="stateMode == 'disabled'" />
-				<text class="state-text">禁用（Disabled）</text>
-			</view>
+				<text class="option-text">禁用（Disabled）</text>
+			</label>
 		</radio-group>
-		<text class="state-desc uni-info">{{ stateDescription }}</text>
-	</view>
+		<text class="uni-info">{{ stateDescription }}</text>
 
 	<form @submit="onFormSubmit" @reset="onFormReset">
-		<view class="flex-row">
-			<button class="btn btn-submit" form-type="submit" type="primary" size="mini">Submit</button>
-			<button class="btn btn-reset" type="default" form-type="reset" size="mini">Reset</button>
-			<button class="btn btn-reset" type="default" size="mini" plain>plain</button>
-		</view>
-		<view class="uni-form-item">
-			<text class="title">姓名</text>
-			<input class="form-input" name="nickname" v-model="data.nickname" placeholder="请输入姓名" :maxlength="-1"
+		<text class="uni-h4">原生表单控件</text>
+		<text class="uni-info">使用统一的顶部标签布局，保留原生控件的默认外观。</text>
+		<view class="native-form-item">
+			<text class="native-label">姓名（input）</text>
+			<input class="native-input" name="nickname" v-model="data.nickname" placeholder="请输入姓名" :maxlength="-1"
 				:disabled="isDisabled" />
 		</view>
-		<view class="choice-fields">
-			<view class="choice-field">
-				<text class="title">性别</text>
-				<radio-group name="gender" class="choice-group">
-					<view class="group-item">
-						<radio value="0" :checked="data.gender == '0'" :disabled="isDisabled" /><text class="form-text">男</text>
-					</view>
-					<view class="group-item">
-						<radio value="1" :checked="data.gender == '1'" :disabled="isDisabled" /><text class="form-text">女</text>
-					</view>
-				</radio-group>
-			</view>
-			<view class="choice-field">
-				<text class="title">爱好</text>
-				<checkbox-group name="loves" class="choice-group">
-					<view class="group-item">
-						<checkbox value="0" :checked="data.loves.indexOf('0') > -1" :disabled="isDisabled" /><text
-							class="form-text">读书</text>
-					</view>
-					<view class="group-item">
-						<checkbox value="1" :checked="data.loves.indexOf('1') > -1" :disabled="isDisabled" /><text
-							class="form-text">写字</text>
-					</view>
-				</checkbox-group>
-			</view>
+		<view class="native-form-item">
+			<text class="native-label">性别（radio）</text>
+			<radio-group name="gender" class="option-row">
+				<label class="option-item">
+					<radio value="0" :checked="data.gender == '0'" :disabled="isDisabled" /><text class="option-text">男</text>
+				</label>
+				<label class="option-item">
+					<radio value="1" :checked="data.gender == '1'" :disabled="isDisabled" /><text class="option-text">女</text>
+				</label>
+			</radio-group>
 		</view>
-		<view class="uni-form-item">
-			<text class="title">年龄</text>
+		<view class="native-form-item">
+			<text class="native-label">爱好（checkbox）</text>
+			<checkbox-group name="loves" class="option-row">
+				<label class="option-item">
+					<checkbox value="0" :checked="data.loves.indexOf('0') > -1" :disabled="isDisabled" /><text class="option-text">读书</text>
+				</label>
+				<label class="option-item">
+					<checkbox value="1" :checked="data.loves.indexOf('1') > -1" :disabled="isDisabled" /><text class="option-text">写字</text>
+				</label>
+			</checkbox-group>
+		</view>
+		<view class="native-form-item">
+			<text class="native-label">年龄（slider）</text>
 			<slider name="age" :value="data.age" :show-value="true" :disabled="isDisabled"></slider>
 		</view>
-		<view class="uni-form-item">
-			<text class="title">保留选项</text>
-			<view class="flex-row">
-				<switch name="remember" :checked="data.remember" :disabled="isDisabled" />
-			</view>
+		<view class="native-form-item">
+			<text class="native-label">保留选项（switch）</text>
+			<switch name="remember" :checked="data.remember" :disabled="isDisabled" />
 		</view>
-		<view class="uni-form-item">
-			<text class="title">备注</text>
-			<textarea class="form-textarea" name="comment" v-model="data.comment" placeholder="请输入备注"
+		<view class="native-form-item">
+			<text class="native-label">备注（textarea）</text>
+			<textarea class="native-textarea" name="comment" v-model="data.comment" placeholder="请输入备注"
 				:disabled="isDisabled" />
 		</view>
-		<!-- picker -->
-		<view class="uni-form-item flex-row">
-			<text class="picker-title">时区</text>
-			<picker class="picker" name="timeZone" :value="data.timeZoneIndex" :range="data.timeZoneList"
+		<view class="native-form-item">
+			<text class="native-label">时区（picker）</text>
+			<picker class="native-picker" name="timeZone" :value="data.timeZoneIndex" :range="data.timeZoneList"
 				:disabled="isDisabled" @change="onTimeZoneChange">
-				<text class="picker-value">{{ data.timeZoneList[data.timeZoneIndex] }}</text>
+				<text>{{ data.timeZoneList[data.timeZoneIndex] }}</text>
 			</picker>
 		</view>
 		<!-- #ifndef MP-ALIPAY -->
-		<view class="uni-form-item flex-row">
-			<text class="picker-title">多列选择器</text>
-			<picker class="picker picker-multi" name="picker-mode-multiSelector" mode="multiSelector"
+		<view class="native-form-item">
+			<text class="native-label">多列选择器（picker）</text>
+			<picker class="native-picker" name="picker-mode-multiSelector" mode="multiSelector"
 				:value="data.multiIndex" :range="data.multiArray" :disabled="isDisabled"
 				@columnchange="onMultiPickerColumnChange">
-				<text class="picker-value">{{ data.multiArray[0][data.multiIndex[0]] }}，{{ data.multiArray[1][data.multiIndex[1]] }}，{{ data.multiArray[2][data.multiIndex[2]] }}</text>
+				<text>{{ data.multiArray[0][data.multiIndex[0]] }}，{{ data.multiArray[1][data.multiIndex[1]] }}，{{ data.multiArray[2][data.multiIndex[2]] }}</text>
 			</picker>
 		</view>
 		<!-- #endif -->
-		<view class="uni-form-item flex-row">
-			<text class="picker-title">时间选择器</text>
-			<picker class="picker picker-time" name="picker-mode-time" mode="time" :value="data.timePickerValue"
+		<view class="native-form-item">
+			<text class="native-label">时间选择器（picker）</text>
+			<picker class="native-picker" name="picker-mode-time" mode="time" :value="data.timePickerValue"
 				start="09:01" end="21:01" :disabled="isDisabled" @change="onTimeChange">
-				<text class="picker-value">{{ data.timePickerValue }}</text>
+				<text>{{ data.timePickerValue }}</text>
 			</picker>
 		</view>
-		<view class="uni-form-item flex-row">
-			<text class="picker-title">日期选择器</text>
-			<picker class="picker picker-date" name="picker-mode-date" mode="date" :value="data.datePickerValue"
+		<view class="native-form-item">
+			<text class="native-label">日期选择器（picker）</text>
+			<picker class="native-picker" name="picker-mode-date" mode="date" :value="data.datePickerValue"
 				:start="data.startDate" :end="data.endDate" :disabled="isDisabled" @change="onDateChange">
-				<text class="picker-value">{{ data.datePickerValue }}</text>
+				<text>{{ data.datePickerValue }}</text>
 			</picker>
 		</view>
-		<view class="uni-form-item">
-			<text class="title">时间</text>
-			<view class="picker-view-wrap">
-				<picker-view class="picker-view" name="time" :value="data.pickerViewTime" indicator-style="height:50px">
-					<picker-view-column>
-						<view class="picker-view-item" v-for="(item, index) in data.hours" :key="index">
-							<text>{{ item }}时</text>
-						</view>
-					</picker-view-column>
-					<picker-view-column>
-						<view class="picker-view-item" v-for="(item, index) in data.minutes" :key="index">
-							<text>{{ item }}分</text>
-						</view>
-					</picker-view-column>
-				</picker-view>
-			</view>
+		<view class="native-form-item">
+			<text class="native-label">时间（picker-view）</text>
+			<picker-view class="native-picker-view" name="time" :value="data.pickerViewTime" indicator-style="height:50px">
+				<picker-view-column>
+					<view class="picker-view-item" v-for="(item, index) in data.hours" :key="index">
+						<text>{{ item }}时</text>
+					</view>
+				</picker-view-column>
+				<picker-view-column>
+					<view class="picker-view-item" v-for="(item, index) in data.minutes" :key="index">
+						<text>{{ item }}分</text>
+					</view>
+				</picker-view-column>
+			</picker-view>
 		</view>
-
+		<view class="button-row">
+			<button class="demo-button" form-type="submit" type="primary" size="mini" :disabled="isDisabled">Submit</button>
+			<button class="demo-button" type="default" form-type="reset" size="mini" :disabled="isDisabled">Reset</button>
+			<button class="demo-button" type="warn" size="mini" :disabled="isDisabled">warn</button>
+			<button class="demo-button" type="primary" size="mini" :disabled="isDisabled" plain>primary plain</button>
+			<button class="demo-button" type="default" size="mini" :disabled="isDisabled" plain>plain</button>
+			<button class="demo-button" type="warn" size="mini" :disabled="isDisabled" plain>warn plain</button>
+		</view>
 	</form>
 
-	<uni-forms-item label="number-box" label-position="top">
-		<uni-number-box v-model="data.numberBox" :disabled="isDisabled" />
-	</uni-forms-item>
-	<uni-forms-item label="combobox" label-position="top">
-		<uni-combobox v-model="data.combobox" :options="comboboxOptions" placeholder="请选择选项"
-			:disabled="isDisabled" />
-	</uni-forms-item>
-	<uni-forms-item label="easyinput" label-position="top">
-		<uni-easyinput v-model="data.easyInput" placeholder="请输入内容" :disabled="isDisabled" />
-	</uni-forms-item>
-	<uni-forms-item label="data-checkbox" label-position="top">
-		<uni-data-checkbox v-model="data.dataCheckbox" :localdata="dataCheckboxOptions" :disabled="isDisabled" />
-	</uni-forms-item>
-	<uni-forms-item label="data-picker" label-position="top">
-		<uni-data-picker v-model="data.dataPicker" :localdata="dataPickerOptions" placeholder="请选择班级" tab-placeholder="请选择"
-			:readonly="isDisabled" />
-	</uni-forms-item>
-	<uni-forms-item label="calendar-picker" label-position="top">
-		<uni-calendar-picker v-model="data.calendarPicker" placeholder="请选择日期" :disabled="isDisabled" />
-	</uni-forms-item>
+		<text class="uni-h4">Uni UI 表单组件</text>
+		<text class="uni-info">与原生控件使用相同的标签布局，各组件保持默认样式。</text>
+		<uni-forms-item label="number-box" label-position="top">
+			<uni-number-box v-model="data.numberBox" :disabled="isDisabled" />
+		</uni-forms-item>
+		<uni-forms-item label="combobox" label-position="top">
+			<uni-combobox v-model="data.combobox" :options="comboboxOptions" placeholder="请选择选项" :disabled="isDisabled" />
+		</uni-forms-item>
+		<uni-forms-item label="easyinput" label-position="top">
+			<uni-easyinput v-model="data.easyInput" placeholder="请输入内容" :disabled="isDisabled" />
+		</uni-forms-item>
+		<uni-forms-item label="data-checkbox单选" label-position="top">
+			<uni-data-checkbox v-model="data.dataCheckbox" :localdata="dataCheckboxOptions" :disabled="isDisabled" />
+		</uni-forms-item>
+		<uni-forms-item label="data-checkbox复选" label-position="top">
+			<uni-data-checkbox v-model="data.dataCheckboxMultiple" :localdata="dataCheckboxOptions" :disabled="isDisabled" multiple/>
+		</uni-forms-item>
+		<uni-forms-item label="data-picker" label-position="top">
+			<uni-data-picker v-model="data.dataPicker" :localdata="dataPickerOptions" placeholder="请选择班级" tab-placeholder="请选择" :disabled="isDisabled" />
+		</uni-forms-item>
+		<uni-forms-item label="calendar-picker" label-position="top">
+			<uni-calendar-picker v-model="data.calendarPicker" placeholder="请选择日期" :disabled="isDisabled" />
+		</uni-forms-item>
 
-	<text class="result uni-h4">当前表单数据</text>
-	<textarea class="result-textarea" :value="formDataText" :maxlength="-1" :auto-height="true" :disabled="true"></textarea>
-	<text class="result uni-h4">最近一次提交的数据</text>
-	<textarea class="result-textarea" :value="submittedText" :maxlength="-1" :auto-height="true" :disabled="true"></textarea>
+		<text class="uni-h4">当前表单数据</text>
+		<text class="uni-log">{{ formDataText }}</text>
+
+		<text class="uni-h4">最近一次提交的数据</text>
+		<text class="uni-info">Submit 输出原生 form 收集的数据；上方「当前表单数据」同时展示 Uni UI 组件的绑定值。</text>
+		<text class="uni-log">{{ submittedText.length > 0 ? submittedText : '尚未提交' }}</text>
+
 </template>
 
 <script setup lang="ts">
@@ -191,6 +192,7 @@
 		combobox: string;
 		easyInput: string;
 		dataCheckbox: number;
+		dataCheckboxMultiple: number;
 		dataPicker: string;
 		calendarPicker: string;
 		// 仅测试
@@ -214,6 +216,7 @@
 		combobox: string;
 		easyInput: string;
 		dataCheckbox: number;
+		dataCheckboxMultiple: number;
 		dataPicker: string;
 		calendarPicker: string;
 	}
@@ -306,6 +309,7 @@
 		combobox: filled.combobox,
 		easyInput: filled.easyInput,
 		dataCheckbox: filled.dataCheckbox,
+		dataCheckboxMultiple: filled.dataCheckboxMultiple,
 		dataPicker: filled.dataPicker,
 		calendarPicker: filled.calendarPicker,
 		// 仅测试
@@ -344,6 +348,7 @@
 			combobox: data.combobox,
 			easyInput: data.easyInput,
 			dataCheckbox: data.dataCheckbox,
+			dataCheckboxMultiple: data.dataCheckboxMultiple,
 			dataPicker: data.dataPicker,
 			calendarPicker: data.calendarPicker
 		}
@@ -376,6 +381,7 @@
 		data.combobox = filled.combobox
 		data.easyInput = filled.easyInput
 		data.dataCheckbox = filled.dataCheckbox
+		data.dataCheckboxMultiple = filled.dataCheckboxMultiple
 		data.dataPicker = filled.dataPicker
 		data.calendarPicker = filled.calendarPicker
 	}
@@ -479,28 +485,37 @@
 </script>
 
 <style>
-	.state-bar {
-		width: 100%;
-		padding: 12px;
-		margin-bottom: 16px;
-		background-color: #f8f8f8;
-		border-radius: 8px;
-		box-sizing: border-box;
+  @import '../../../common/uni-ui-common.css';
+	/* #ifdef WEB */
+	.native-form-item:has(:focus-visible),
+	.option-row:has(:focus-visible),
+	.uni-form:has(:focus-visible) { overflow: visible; }
+	/* #endif */
+	.intro {
+		margin-bottom: 12px;
 	}
 
-	.state-title {
+	/* 对齐 uni-forms-item 顶部标签的默认排版，原生控件仍直接位于 form 内。 */
+	.native-form-item {
+		min-width: 0;
+	}
+
+	.native-label {
+		margin-top: 8px;
+		margin-bottom: 6px;
 		font-size: 14px;
-		font-weight: bold;
-		margin-bottom: 8px;
+		line-height: 20px;
 	}
 
-	.state-group {
+	.option-row,
+	.button-row {
 		display: flex;
 		flex-direction: row;
 		flex-wrap: wrap;
+		align-items: center;
 	}
 
-	.state-item {
+	.option-item {
 		display: flex;
 		flex-direction: row;
 		align-items: center;
@@ -508,157 +523,39 @@
 		margin-bottom: 4px;
 	}
 
-	.state-text {
+	.option-text {
 		margin-left: 4px;
-		font-size: 14px;
 	}
 
-	.state-desc {
-		margin-top: 8px;
-	}
-
-	.uni-form-item {
+	.native-input,
+	.native-textarea,
+	.native-picker,
+	.native-picker-view {
 		width: 100%;
-	}
-
-	.uni-form-item,
-	.choice-field {
-		padding-top: 8px;
-		padding-bottom: 8px;
+		min-width: 0;
 		box-sizing: border-box;
 	}
 
-	.flex-row {
-		display: flex;
-		flex-direction: row;
-		align-items: center;
-		flex-wrap: wrap;
-	}
-
-	.choice-fields {
-		display: grid;
-		grid-template-columns: minmax(0px, max-content);
-		justify-content: flex-start;
-	}
-
-	.choice-group {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		column-gap: 16px;
-	}
-
-	.group-item {
-		display: flex;
-		flex-direction: row;
-		align-items: center;
-	}
-
-	.title {
-		width: 100%;
-		margin-bottom: 6px;
-		font-size: 14px;
-	}
-
-	.picker-title {
-		width: 100px;
-		font-size: 14px;
-		flex-shrink: 0;
-	}
-
-	.form-text {
-		margin-left: 4px;
-		font-size: 14px;
-	}
-
-	.form-input {
-		width: 100%;
-		/* height: 36px; */
-		padding-left: 8px;
-		padding-right: 8px;
-		font-size: 14px;
-	}
-
-	.form-textarea {
-		width: 100%;
+	.native-textarea {
 		height: 80px;
-		padding: 8px;
-		font-size: 14px;
 	}
 
-	.picker {
-		flex: 1;
-		min-width: 0;
-		padding: 8px;
-	}
-
-	.picker-value {
-		width: 100%;
-		font-size: 14px;
-	}
-
-	.picker-view {
-		width: 100%;
+	.native-picker-view {
 		height: 250px;
 	}
 
 	.picker-view-item {
-		display: flex;
-		flex-direction: column;
 		height: 50px;
-		line-height: 50px;
 		align-items: center;
 		justify-content: center;
 	}
 
-
-	.btn {
-		margin-right: 8px;
+	.button-row {
+		margin-top: 12px;
 	}
 
-	.result {
-		width: 100%;
-		margin-top: 16px;
-		margin-bottom: 6px;
-	}
-
-	.result-textarea {
-		width: 100%;
-		height: 60px;
-		font-size: 12px;
-	}
-
-	/* #ifdef WEB */
-	.state-item {
-		/* cursor: pointer; */
-	}
-
-	.picker {
-		/* cursor: pointer; */
-	}
-
-	.picker-view-wrap--disabled {
-		pointer-events: none;
-	}
-	/* #endif */
-
-	@media (prefers-color-scheme: dark) {
-		.state-bar {
-			background-color: #2c2c2c;
-		}
-
-		/* .form-input,
-		.form-textarea,
-		.picker,
-		.picker-view-wrap {
-			color: #ffffff;
-			background-color: #3b3b3b;
-			border-color: #373737;
-		}
-
-		.picker-value,
-		.picker-view-text {
-			color: #ffffff;
-		} */
+	.demo-button {
+		margin: 0 8px 8px 0;
 	}
 </style>
 
@@ -674,7 +571,6 @@ value颜色暗黑下不对
 	calendar-picker
 
 触发器背景色不对
-
 
 disable
 	color颜色不对

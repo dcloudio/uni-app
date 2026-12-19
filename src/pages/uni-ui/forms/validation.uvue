@@ -1,17 +1,17 @@
 <template>
-	<view class="demo-section intro-section">
-		<text class="uni-info">覆盖常用 DB Schema 规则、字段级方法、异步校验和回调式 API。提交时会校验整张表，失焦时只校验配置了 blur 的字段。</text>
-	</view>
 
-	<view class="demo-section">
+		<text class="uni-info">通过字段规则、整表校验和异步校验检查表单，并查看错误反馈。</text>
+
+
+
 		<text class="uni-h4">本页规则</text>
 		<text class="uni-info">required：必填　format：类型/邮箱　pattern：正则</text>
 		<text class="uni-info">minLength / maxLength：长度　minimum / maximum：数值范围</text>
 		<text class="uni-info">range / arrayType：枚举和数组元素类型</text>
 		<text class="uni-info">validateExpr / validateFunction：自定义同步和异步校验</text>
-	</view>
 
-	<view class="demo-section">
+
+
 		<text class="uni-h4">规则校验</text>
 		<uni-forms
 			ref="formRef"
@@ -83,13 +83,13 @@
 			<button class="action-button secondary-button" size="mini" @click="clearValidate">清除错误</button>
 		</view>
 		<text class="uni-log status-log">{{ statusText }}</text>
-	</view>
 
-	<view class="demo-section">
+
+
 		<text class="uni-h4">当前值</text>
 		<text class="uni-log data-log">{{ dataText }}</text>
 		<text class="uni-info">异步邀请码示例值：UNI-FORM；年龄必须是 18 到 120 的整数。</text>
-	</view>
+
 </template>
 
 <script setup lang="ts">
@@ -273,55 +273,30 @@ function onValidate(result : any) {
 </script>
 
 <style>
-page {
-	padding: 12px 16px 24px;
-	box-sizing: border-box;
-	--tips-background-color: #e6f4ff;
-}
-
-.intro-section {
-	margin-bottom: 12px;
-}
-
-.demo-section {
-	width: 100%;
-	margin-bottom: 20px;
-	box-sizing: border-box;
-}
-
-.uni-info {
-	line-height: 20px;
-}
-
-.uni-log {
-	width: 100%;
-	line-height: 18px;
-	box-sizing: border-box;
-}
-
+  @import '../../../common/uni-ui-common.css';
 .native-input-shell {
 	width: 100%;
-	height: 36px;
-	min-height: 36px;
+	height: var(--uni-field-min-height, 32px);
+	min-height: var(--uni-field-min-height, 32px);
 	flex-direction: row;
 	align-items: center;
 	border-width: 1px;
 	border-style: solid;
-	border-color: var(--uni-border);
-	border-radius: 4px;
+	border-color: var(--uni-border, #e5e5e5);
+	border-radius: var(--uni-field-border-radius, 5px);
 	box-sizing: border-box;
-	background-color: var(--uni-field-fill);
+	background-color: var(--uni-field-fill, #ffffff);
 }
 
 .native-input {
 	flex: 1;
 	width: 100%;
-	height: 34px;
+	height: 30px;
 	min-height: 0;
-	padding: 0 10px;
+	padding: 0 var(--uni-field-padding-left, 8px);
 	font-size: 14px;
-	line-height: 34px;
-	color: var(--uni-text);
+	line-height: 30px;
+	color: var(--uni-text, #000000);
 	box-sizing: border-box;
 	background-color: transparent;
 }
@@ -332,14 +307,18 @@ page {
 }
 
 .tag-item {
-	padding: 6px 12px;
+	padding: 5px 11px;
+	border-width: 1px;
+	border-style: solid;
+	border-color: transparent;
+	box-sizing: border-box;
 	margin: 0 8px 8px 0;
 	border-radius: 14px;
-	background-color: var(--uni-button-fill);
+	background-color: var(--uni-button-fill, #f8f8f8);
 }
 
 .tag-item-active {
-	background-color: var(--tips-background-color, #d9edff);
+	border-color: var(--uni-primary-color, #007aff);
 }
 
 /* #ifdef WEB */
@@ -350,7 +329,7 @@ page {
 
 .tag-text {
 	font-size: 13px;
-	color: var(--uni-text);
+	color: var(--uni-text, #000000);
 }
 
 .button-grid {
@@ -361,43 +340,48 @@ page {
 }
 
 .action-button {
+	max-width: 100%;
+	white-space: normal;
 	width: 49%;
 	margin: 0 0 8px;
 	color: #ffffff;
-	background-color: var(--uni-primary-color);
+	background-color: var(--uni-primary-color, #007aff);
 }
 
 .secondary-button {
-	color: var(--uni-text);
-	background-color: var(--uni-button-fill);
+	color: var(--uni-text, #000000);
+	background-color: var(--uni-button-fill, #f8f8f8);
 }
 
 .status-log {
-	color: var(--uni-primary-color);
-	background-color: var(--uni-secondary-bg);
+	color: var(--uni-primary-color, #007aff);
+	background-color: var(--uni-secondary-bg, #f2f2f7);
 }
 
 .data-log {
 	min-height: 36px;
 }
 
-/* #ifdef WEB */
-.uni-log {
-	word-break: break-all;
-}
-
-@media (min-width: 768px) {
-	page {
-		max-width: 760px;
-		margin-left: auto;
-		margin-right: auto;
-	}
-}
-/* #endif */
-
 @media (prefers-color-scheme: dark) {
-	page {
-		--tips-background-color: #0b1b3a;
+
+	.native-input-shell {
+		background-color: var(--uni-field-fill, #232323);
+		border-color: var(--uni-border, #383838);
 	}
+
+	.native-input {
+		color: var(--uni-text, #d1d1d1);
+	}
+
+	.tag-item-active {
+		border-color: var(--uni-primary-color, #409cff);
+	}
+
+	.tag-item, .action-button.secondary-button { background-color: var(--uni-button-fill, #343434); }
+	.tag-text, .action-button.secondary-button { color: var(--uni-text, #d1d1d1); }
+	.action-button { background-color: var(--uni-primary-color, #409cff); }
+	.status-log { color: var(--uni-primary-color, #409cff); }
+	.status-log { background-color: var(--uni-secondary-bg, #222222); }
 }
+
 </style>

@@ -257,7 +257,7 @@ export type UniEasyinputProps = {
 	fieldClass? : string.ClassString,
 
 	/**
-	 * @description input / textarea 的自定义样式类
+	 * @description 值区的自定义样式类；Web作用于外观区域，其余平台作用于 input / textarea
 	 * @default ""
 	 * @uniPlatform {
 	 *   "app": {
@@ -275,7 +275,7 @@ export type UniEasyinputProps = {
 	valueClass? : string.ClassString,
 
 	/**
-	 * @description valueClass 的兼容样式类，推荐使用 valueClass
+	 * @description valueClass 的兼容样式类，作用区域相同，推荐使用 valueClass
 	 * @default ""
 	 * @uniPlatform {
 	 *   "app": {

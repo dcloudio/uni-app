@@ -61,4 +61,5 @@
 - 输入框失焦时会自动把数值裁剪到 `[min, max]` 范围内，并触发 `change`。
 - 加减按钮在数值到达 `min`/`max` 时会自动置为不可用。
 - 组件样式仅通过 `btn-class`、`input-class`、`icon-class` 外部样式类自定义，不通过属性直接控制 css。
+- Web 的 `input-class` 定制输入区域的外观，其余平台仍定制输入框。请使用类选择器设置文字、尺寸、边框和留白，避免限定 `input` 标签或依赖输入宿主专有伪类。
 - 示例页面路径：`/pages/uni-ui/number-box/number-box.uvue`。

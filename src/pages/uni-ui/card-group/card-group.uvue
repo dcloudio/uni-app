@@ -30,7 +30,7 @@
 
 	<view class="uni-card">
 		<uni-forms-item label="easyinput" label-class="label-class" class="forms-item forms-item-split" >
-			<uni-easyinput placeholder="带清楚按钮" class="uni-bare" input-class="text-right" placeholder-class="text-right" clearable></uni-easyinput>
+			<uni-easyinput placeholder="带清除按钮" class="uni-bare" input-class="text-right" placeholder-class="text-right" clearable></uni-easyinput>
 		</uni-forms-item>
 		<uni-forms-item label="combobox" label-class="label-class" class="forms-item forms-item-split" >
 			<uni-combobox placeholder="仅选择，不可输入" 	field-class="uni-bare" placeholder-class="text-right" value-class="text-right" :options="refOptions"></uni-combobox>
@@ -81,9 +81,9 @@
 </script>
 
 <style>
+  @import '../../../common/uni-ui-common.css';
 	page{
 		background-color: var(--uni-page-include-card-group-bg);
-		padding: 8px 16px;
 	}
 	.uni-card-title {
 		margin: 4px 4px 0px 16px;

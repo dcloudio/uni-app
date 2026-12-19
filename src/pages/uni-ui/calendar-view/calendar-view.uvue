@@ -689,6 +689,7 @@
 </script>
 
 <style>
+  @import '../../../common/uni-ui-common.css';
 	.option-row {
 		flex-direction: row;
 		flex-wrap: wrap;
@@ -696,11 +697,11 @@
 	}
 
 	.option-item {
-		margin-right: 8px;
-		margin-bottom: 8px;
-		padding: 6px 14px;
-		border-radius: 14px;
-		font-size: 12px;
+		margin: 0 8px 8px 0;
+		padding: 6px 12px;
+		border-radius: var(--uni-field-border-radius, 5px);
+		font-size: 14px;
+		color: var(--uni-text);
 		background-color: var(--uni-button-fill);
 	}
 
@@ -716,11 +717,11 @@
 	}
 
 	.locale-item {
-		margin-right: 8px;
-		margin-bottom: 8px;
-		padding: 6px 10px;
-		border-radius: 14px;
-		font-size: 12px;
+		margin: 0 8px 8px 0;
+		padding: 6px 12px;
+		border-radius: var(--uni-field-border-radius, 5px);
+		font-size: 14px;
+		color: var(--uni-text);
 		background-color: var(--uni-button-fill);
 	}
 
@@ -732,45 +733,43 @@
 	.button-row {
 		flex-direction: row;
 		flex-wrap: wrap;
-		margin-bottom: 8px;
+		margin: 8px 0;
 	}
 
 	.demo-btn {
-		margin-right: 8px;
-		margin-bottom: 8px;
-		font-size: 12px;
+		align-self: flex-start;
+		margin: 0 8px 6px 0;
 	}
 
 	/* externalClass 自定义样式 */
 	.custom-year-month {
-		font-size: 19px;
+		font-size: 14px;
 		font-weight: bold;
-		color: #7c3aed;
+		color: var(--uni-primary-color);
 	}
 
 	.custom-arrow {
-		font-size: 24px;
-		color: #7c3aed;
+		font-size: 18px;
+		color: var(--uni-primary-color);
 	}
 
 	.custom-week {
-		border-radius: 6px;
-		background-color: #f3e8ff;
+		border-radius: var(--uni-field-border-radius, 5px);
+		background-color: var(--uni-secondary-bg);
 	}
 
 	.custom-week-item {
 		font-weight: bold;
-		color: #7c3aed;
-		opacity: 1;
+		color: var(--uni-primary-color);
 	}
 
 	.custom-day {
-		font-size: 15px;
+		font-size: 14px;
 	}
 
 	.custom-day-selected {
-		border-radius: 8px;
-		background-color: #7c3aed;
+		border-radius: var(--uni-field-border-radius, 5px);
+		background-color: var(--uni-primary-color);
 		color: #ffffff;
 	}
 
@@ -780,27 +779,31 @@
 	}
 
 	.custom-day-wrap {
-		height: 72px;
+		height: 56px;
 	}
 
 	.custom-day-top {
 		font-size: 10px;
-		color: #ff5500;
+		color: var(--uni-system-orange);
 	}
 
 	.custom-day-bottom {
 		font-size: 10px;
 		color: var(--uni-secondary-text, #999999);
-		opacity: 1;
 	}
 
 	/* 范围选择 externalClass */
 	.custom-range {
-		background-color: rgba(124, 58, 237, 0.16);
+		background-color: rgba(0, 122, 255, 0.16);
+	}
+	@media (prefers-color-scheme: dark) {
+		.custom-range {
+			background-color: rgba(64, 156, 255, 0.36);
+		}
 	}
 
 	.custom-range-label {
-		color: #7c3aed;
+		color: var(--uni-primary-color);
 		font-weight: bold;
 	}
 
@@ -821,13 +824,15 @@
 		color: #ffffff;
 	}
 
-	@media (prefers-color-scheme: dark) {
-		.custom-range {
-			background-color: rgba(167, 139, 250, 0.28);
-		}
-
-		.custom-range-label {
-			color: #a78bfa;
-		}
+	/* #ifdef WEB */
+	.option-item,
+	.locale-item {
+		cursor: pointer;
 	}
+
+	.option-item:not(.option-item--active):hover,
+	.locale-item:not(.locale-item--active):hover {
+		background-color: var(--uni-hover-bg);
+	}
+	/* #endif */
 </style>

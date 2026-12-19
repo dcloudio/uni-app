@@ -1,9 +1,9 @@
 <template>
-	<view class="demo-section intro-section">
-		<text class="uni-info">通过 v-model 统一收集字段值，并支持字段校验、错误展示和表单重置。</text>
-	</view>
 
-	<view class="demo-section">
+		<text class="uni-info">通过 v-model 统一收集字段值，并支持字段校验、错误展示和表单重置。</text>
+
+
+
 		<text class="uni-h4">多功能演示</text>
 		<text class="uni-info">uni-forms 的所有表单用法从这里进入，按场景查看基础接入、校验方案、控件接入和样式配置。</text>
 		<view class="demo-links">
@@ -28,9 +28,9 @@
 				<text class="demo-link-desc">左标签字号、宽度、对齐、箭头和说明</text>
 			</navigator>
 		</view>
-	</view>
 
-	<view class="demo-section">
+
+
 		<text class="uni-h4">基础用法</text>
 		<uni-forms
 			ref="formRef"
@@ -79,9 +79,9 @@
 			<button class="action-button secondary-button" size="mini" @click="resetForm">重置字段</button>
 		</view>
 		<text class="uni-log status-log">{{ statusText }}</text>
-	</view>
 
-	<view class="demo-section">
+
+
 		<text class="uni-h4">当前数据</text>
 		<text class="uni-log">{{ dataText }}</text>
 		<view class="property-list">
@@ -90,7 +90,7 @@
 			<text class="uni-info">validate-trigger：blur</text>
 			<text class="uni-info">label-position：top</text>
 		</view>
-	</view>
+
 </template>
 
 <script setup lang="ts">
@@ -196,31 +196,7 @@ defineExpose({
 </script>
 
 <style>
-page {
-	padding: 12px 16px 24px;
-	box-sizing: border-box;
-}
-
-.intro-section {
-	margin-bottom: 12px;
-}
-
-.demo-section {
-	width: 100%;
-	margin-bottom: 20px;
-	box-sizing: border-box;
-}
-
-.uni-info {
-	line-height: 20px;
-}
-
-.uni-log {
-	width: 100%;
-	line-height: 18px;
-	box-sizing: border-box;
-}
-
+  @import '../../../common/uni-ui-common.css';
 .demo-links {
 	flex-direction: row;
 	flex-wrap: wrap;
@@ -233,7 +209,7 @@ page {
 	margin-bottom: 4px;
 	border-bottom-width: 1px;
 	border-bottom-style: solid;
-	border-bottom-color: var(--uni-separator);
+	border-bottom-color: var(--uni-separator, #e7e7e8);
 	box-sizing: border-box;
 	min-width: 0;
 }
@@ -241,7 +217,7 @@ page {
 .demo-link-title {
 	font-size: 15px;
 	font-weight: bold;
-	color: var(--uni-primary-color);
+	color: var(--uni-primary-color, #007aff);
 }
 
 .demo-link-desc {
@@ -249,7 +225,7 @@ page {
 	margin-top: 5px;
 	font-size: 12px;
 	line-height: 18px;
-	color: var(--uni-secondary-text);
+	color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
 }
 
 /* #ifdef WEB */
@@ -264,50 +240,52 @@ page {
 
 .button-row {
 	flex-direction: row;
+	flex-wrap: wrap;
 	margin-top: 8px;
 }
 
 .action-button {
+	max-width: 100%;
+	white-space: normal;
+	margin-bottom: 8px;
 	margin-right: 10px;
 	color: #ffffff;
-	background-color: var(--uni-primary-color);
+	background-color: var(--uni-primary-color, #007aff);
 }
 
 .secondary-button {
-	color: var(--uni-text);
-	background-color: var(--uni-button-fill);
+	color: var(--uni-text, #000000);
+	background-color: var(--uni-button-fill, #f8f8f8);
 }
 
 .status-log {
-	color: var(--uni-primary-color);
-	background-color: var(--uni-secondary-bg);
+	color: var(--uni-primary-color, #007aff);
+	background-color: var(--uni-secondary-bg, #f2f2f7);
 }
 
 .property-list {
 	padding-top: 16px;
 	margin-top: 16px;
-	border-top: 1px solid var(--uni-separator);
+	border-top: 1px solid var(--uni-separator, #e7e7e8);
 }
 
 .property-title {
 	margin-bottom: 6px;
 	font-size: 14px;
 	font-weight: bold;
-	color: var(--uni-text);
+	color: var(--uni-text, #000000);
 }
 
 /* #ifdef WEB */
-.uni-log {
-	word-break: break-all;
-}
-
-@media (min-width: 768px) {
-	page {
-		max-width: 760px;
-		margin-left: auto;
-		margin-right: auto;
-	}
-}
 /* #endif */
-
+@media (prefers-color-scheme: dark) {
+	.demo-link { border-bottom-color: var(--uni-separator, #38383b); }
+	.demo-link-title, .status-log { color: var(--uni-primary-color, #409cff); }
+	.demo-link-desc { color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6)); }
+	.action-button { background-color: var(--uni-primary-color, #409cff); }
+	.action-button.secondary-button, .property-title { color: var(--uni-text, #d1d1d1); }
+	.action-button.secondary-button { background-color: var(--uni-button-fill, #343434); }
+	.status-log { background-color: var(--uni-secondary-bg, #222222); }
+	.property-list { border-top: 1px solid var(--uni-separator, #38383b); }
+}
 </style>

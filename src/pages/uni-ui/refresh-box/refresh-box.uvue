@@ -24,9 +24,10 @@
         :refreshing="data.refreshing1"
       ></uni-refresh-box> <!-- TODO web只认在组件外层使用slot="refresher"，不支持组件内根元素使用-->
     </scroll-view>
-		<text class="uni-h4">竖排暗黑自定义文字的下拉设置</text>
+		<text class="uni-h4">样式定制：竖排提示与加载图形</text>
 		<scroll-view
-		  style="flex: 1;background-color: black;"
+		  style="flex: 1;"
+		  class="refresh-surface"
 		  :refresher-enabled="true"
 		  :refresher-triggered="data.refreshing2"
 		  refresher-default-style="none"
@@ -251,6 +252,11 @@ defineExpose({
 </script>
 
 <style>
+  @import '../../../common/uni-ui-common.css';
+.refresh-surface {
+  background-color: var(--uni-secondary-bg, #f2f2f7);
+}
+
 .content-item {
   margin: 5px 10px;
 }
@@ -259,17 +265,31 @@ defineExpose({
 }
 
 .loading-dark{
-	border-color:white;
+	border-color: var(--uni-primary-color, #007aff);
 	width: 20px;
 	height: 20px;
 }
 .text-dark{
-	color: white;
+	color: var(--uni-primary-color, #007aff);
 	margin-top: 5px;
 }
 
 .loading-big-font{
 	width: 24px;
 	height: 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .refresh-surface {
+    background-color: var(--uni-secondary-bg, #222222);
+  }
+
+  .loading-dark {
+    border-color: var(--uni-primary-color, #409cff);
+  }
+
+  .text-dark {
+    color: var(--uni-primary-color, #409cff);
+  }
 }
 </style>

@@ -369,6 +369,12 @@ onUnmounted(() => reserveSide('right', 0))
 		background-color: var(--uni-tabbar-bg, #ffffff);
 	}
 
+	@media (prefers-color-scheme: dark) {
+		.uni-tab-list-root-normal, .uni-tab-list-root-full {
+			background-color: var(--uni-tabbar-bg, #222222);
+		}
+	}
+
 	/* #ifdef APP-IOS */
 	.uni-tab-list-root-side {
 		position: absolute;

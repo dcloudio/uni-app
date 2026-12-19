@@ -1,30 +1,35 @@
 .uni-data-tree {
   position: relative;
+  width: 100%;
+  min-width: 0;
+  flex-shrink: 0;
 }
 
 .uni-data-tree-input {
   position: relative;
-  min-width: 60px;
+  min-width: 0;
 }
 
 .uni-down-arrow-iconfont{
 	font-family: uni-icon;
 	transform: rotate(-90deg);
-	font-weight: bold;
-	font-size: 18px;
-	color: var(--uni-text);
-	margin-left: auto;
+	font-weight: normal;
+	font-size: 16px;
+	flex-shrink: 0;
+	margin-left: 8px;
+	color: var(--uni-secondary-text, rgba(60, 60, 67, 0.6));
 }
 
 .uni-field-default {
+	box-sizing: border-box;
 	position: relative;
 	flex-direction: row;
 	align-items: center;
-	min-height: 32px;
+	min-height: var(--uni-field-min-height, 32px);
 	padding: 0px var(--uni-field-padding-left, 8px);
 	border-radius: var(--uni-field-border-radius, 5px);
 	border: 1px solid var(--uni-border,#e5e5e5);
-	background-color: var(--uni-field-fill);
+	background-color: var(--uni-field-fill, #ffffff);
 	/* #ifdef WEB */
 	transition-property: border-color;
 	transition-duration: 0.2s;
@@ -32,11 +37,9 @@
 }
 .uni-value-default {
 	font-size: 14px;
-	text-overflow: ellipsis;
-	white-space: nowrap;
 }
 .uni-palceholder {
-	color:var(--uni-placeholder-text);
+	color: var(--uni-placeholder-text, rgba(60, 60, 67, 0.3));
 	font-size: 14px;
 	flex: 1;
 }
@@ -52,29 +55,43 @@
   top: 0;
   right: 0;
   bottom: 0;
-  padding-left: 4px;
+  align-items: center;
+  padding-right: 24px;
 }
+
+.field-loading-size { width: 16px; height: 16px; }
 
 .error-text {
   flex: 1;
-  font-size: 12px;
+  font-size: 14px;
+  line-height: 20px;
   color: var(--uni-system-red, rgb(255, 59, 48));
 }
 
 .selected-path {
   flex: 1;
-  flex-direction: row;
+  min-width: 0;
+  font-size: 14px;
   overflow: hidden;
+}
+
+.selected-path--ellipsis,
+.uni-value-default.selected-path--ellipsis,
+.input-split-line.selected-path--ellipsis {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.selected-path--wrap,
+.uni-value-default.selected-path--wrap,
+.input-split-line.selected-path--wrap {
+  white-space: normal;
+  word-break: break-all;
+  text-overflow: clip;
 }
 
 .load-more {
   width: 40px;
-}
-
-.selected-list {
-  flex-direction: row;
-  flex-wrap: nowrap;
-	flex: 1;
 }
 
 .selected-item {
@@ -83,20 +100,22 @@
 }
 
 .input-split-line {
-  margin-left: 4px;
-  margin-right: 4px;
   color: var(--uni-secondary-text);
 	font-size: 14px;
 }
 
 .arrow-area {
   margin-left: auto;
+  flex-shrink: 0;
 }
 
 /* #ifdef uniVersion<5.36 */
 .arrow-area {
   position: relative;
-  padding: 0 12px;
+  width: 16px;
+  height: 16px;
+  margin-left: 8px;
+  align-items: center;
   justify-content: center;
   transform: rotate(-45deg);
   transform-origin: center;
@@ -106,10 +125,14 @@
   height: 8px;
   border-left-width: 2px;
   border-left-style: solid;
-  border-left-color: #999999;
+  border-left-color: var(--uni-secondary-text, rgba(60, 60, 67, 0.6));
   border-bottom-width: 2px;
   border-bottom-style: solid;
-  border-bottom-color: #999999;
+  border-bottom-color: var(--uni-secondary-text, rgba(60, 60, 67, 0.6));
+}
+.input-arrow.uni-value-disabled {
+  border-left-color: var(--uni-disabled-text, rgba(60, 60, 67, 0.3));
+  border-bottom-color: var(--uni-disabled-text, rgba(60, 60, 67, 0.3));
 }
 /* #endif */
 
@@ -133,10 +156,12 @@
 
 .uni-data-tree-dialog {
   position: fixed;
+  box-sizing: border-box;
   left: 0;
   right: 0;
   bottom: 0;
   height: 85%;
+  border-width: 0;
   background-color: var(--uni-sheet-bg, #ffffff);
   border-top-left-radius: var(--uni-sheet-border-radius, 16px);
   border-top-right-radius: var(--uni-sheet-border-radius, 16px);
@@ -161,6 +186,7 @@
   flex: 1;
   flex-direction: column;
   overflow: hidden;
+  min-height: 0;
 }
 
 .dialog-caption {
@@ -168,9 +194,10 @@
   flex-direction: row;
   align-items: center;
   height: 44px;
+  flex-shrink: 0;
   border-bottom-width: 1px;
   border-bottom-style: solid;
-  border-bottom-color: var(--uni-border, #e5e5e5);
+  border-bottom-color: var(--uni-separator, #e7e7e8);
 }
 
 .dialog-title {
@@ -198,6 +225,7 @@
 }
 
 .uni-close {
+  color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
   font-family: uni-icon;
   font-size: 20px;
 }
@@ -206,7 +234,7 @@
 .dialog-close-plus {
   width: 16px;
   height: 2px;
-  background-color: #999999;
+  background-color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
   border-radius: 2px;
   transform: rotate(45deg);
 }
@@ -219,17 +247,20 @@
 
 /* #ifdef WEB */
 .uni-data-tree-input {
-  cursor: pointer;
   outline: none;
 }
 
+.uni-data-tree-input:not(.uni-field-disabled) {
+  cursor: pointer;
+}
+
 .uni-field-disabled {
+  cursor: default;
   pointer-events: none;
 }
 
-.uni-data-tree-input:not(.uni-field-disabled):focus .uni-field-default {
-  border-color: var(--uni-primary-color);
-  /* box-shadow: 0 0 0 3px rgba(41, 121, 255, 0.24); */
+.uni-data-tree:not(.uni-bare) .uni-data-tree-input:not(.uni-field-disabled):focus-visible .uni-field-default:not(.uni-bare) {
+  box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
 }
 
 .dialog-close {
@@ -237,112 +268,135 @@
   outline: none;
 }
 
-.dialog-close:focus .dialog-close-plus {
-  background-color: var(--uni-primary-color);
+/* 触发区承载层允许field外框溢出，内容省略仍由内部文字负责。 */
+.uni-data-tree,
+.uni-data-tree-input { overflow: visible; }
+
+.dialog-close:focus-visible::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 6px;
+  bottom: 6px;
+  border-radius: 4px;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+}
+
+/* 真实键盘焦点独立于轻背景/已选，bare继续不绘制field轮廓。 */
+.uni-data-tree:not(.uni-bare) .uni-data-tree-input:not(.uni-field-disabled):focus-visible .uni-field-default:not(.uni-bare) {
+  box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+}
+
+.dialog-close:focus-visible .dialog-close-plus {
+  background-color: var(--uni-primary-focus, #007aff);
+}
+
+.dialog-close:focus-visible .uni-close {
+  color: var(--uni-primary-focus, #007aff);
 }
 /* #endif */
 
+/* 模式只由组件 isWide 决定，不再用另一套媒体断点覆盖外壳。 */
 /* #ifdef WEB */
-/* Web 宽屏：picker 按下拉浮层展示，位置与宽度由组件内联样式锚定触发区 */
-@media all and (min-width: 768px) {
-  .uni-data-tree-dialog {
-    position: fixed;
-    left: 0;
-    top: 0;
-    right: auto;
-    bottom: auto;
-    width: 100%;
-    height: auto;
-    min-height: 150px;
-    max-height: 50vh;
-    border-width: 1px;
-    border-style: solid;
-    border-color: var(--uni-border);
-    border-radius: var(--uni-dropdown-border-radius,6px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-    box-sizing: border-box;
-    /* 宽屏下不使用滑入/滑出动画，直接显示 */
-    transform: none;
-    transition-duration: 0ms;
-  }
+.uni-data-tree-dialog--dropdown {
+  right: auto;
+  bottom: auto;
+  height: auto;
+  background-color: var(--uni-dropdown-bg, #ffffff);
+  border: 1px solid var(--uni-border, #e5e5e5);
+  border-radius: var(--uni-dropdown-border-radius, 6px);
+  box-shadow: 0 4px 12px var(--uni-popover-shadow, rgba(0, 0, 0, 0.12));
+  z-index: 150;
+  transform: none;
+  opacity: 0;
+  transition-property: opacity;
+  transition-duration: 120ms;
+}
 
-  .uni-data-tree-dialog-active {
-    transform: none;
-  }
+.uni-data-tree-dialog--dropdown.uni-data-tree-dialog-active { opacity: 1; }
 
-  .uni-data-tree-mask {
-    opacity: 0;
-    transition-duration: 0ms;
-  }
-
-  .dialog-caption {
-    display: none;
-  }
+.uni-data-tree-dialog--dropdown .dialog-body {
+  flex: 0 1 auto;
+  min-height: 0;
 }
 /* #endif */
 
-/* #ifdef uniVersion <5.41 */
+/* #ifdef WEB || MP */
+.uni-data-tree.uni-bare .uni-field-default,
+/* #endif */
+.uni-field-default.uni-bare {
+  background-color: transparent;
+  border-width: 0;
+}
+
 @media (prefers-color-scheme: dark) {
-  .input-value {
-    background-color: #2c2c2c;
-    border-color: rgba(255, 255, 255, 0.18);
+  .uni-field-default {
+    background-color: var(--uni-field-fill, #232323);
+    border-color: var(--uni-border, #383838);
   }
 
-  .value-class-default {
-    color: #ffffff;
+  .uni-down-arrow-iconfont {
+    color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
   }
 
-  .placeholder {
-    color: rgba(255, 255, 255, 0.35);
+  .uni-palceholder {
+    color: var(--uni-placeholder-text, rgba(255, 255, 255, 0.35));
   }
 
+  .uni-value-disabled {
+    color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4));
+  }
+
+  /* #ifdef uniVersion <5.36 */
   .input-arrow {
-    border-left-color: #ffffff;
-    border-bottom-color: #ffffff;
+    border-left-color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
+    border-bottom-color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
   }
 
-  .error-text {
-    color: rgb(255, 91, 95);;
+  .input-arrow.uni-value-disabled {
+    border-left-color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4));
+    border-bottom-color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4));
   }
+  /* #endif */
 
-  .uni-data-tree-dialog {
-    background-color: #2c2c2c;
+  /* #ifdef WEB */
+  .uni-data-tree:not(.uni-bare) .uni-data-tree-input:not(.uni-field-disabled):focus-visible .uni-field-default:not(.uni-bare) {
+    box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
   }
+  /* #endif */
+}
 
-  .dialog-caption {
-    background-color: #2d2d2d;
-    border-bottom-color: rgba(255, 255, 255, 0.12);
+@media (prefers-color-scheme: dark) {
+  .error-text { color: var(--uni-system-red, #ff5b5f); }
+  .uni-data-tree-mask { background-color: var(--uni-sheet-overlay, rgba(0, 0, 0, 0.55)); }
+  .uni-data-tree-dialog { background-color: var(--uni-sheet-bg, #2c2c2c); }
+  .dialog-caption { border-bottom-color: var(--uni-separator, #38383b); }
+  .uni-close { color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6)); }
+  /* #ifdef uniVersion <5.36 */
+  .dialog-close-plus { background-color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6)); }
+  /* #endif */
+  /* #ifdef WEB */
+  .uni-data-tree-dialog--dropdown {
+    background-color: var(--uni-dropdown-bg, #252525);
+    border-color: var(--uni-border, #383838);
+    box-shadow: 0 4px 12px var(--uni-popover-shadow, rgba(0, 0, 0, 0.28));
   }
+  .dialog-close:focus-visible .dialog-close-plus { background-color: var(--uni-primary-focus, #007aff); }
+  /* #endif */
+}
 
-  .dialog-title {
-    color: #ffffff;
-  }
-
-  .dialog-close-plus {
-    background-color: #cccccc;
-  }
+/* #ifdef WEB */
+@media (prefers-reduced-motion: reduce) {
+  .uni-data-tree-dialog, .uni-data-tree-mask { transition-duration: 0ms; }
 }
 /* #endif */
 
 /* #ifdef WEB */
 @media (prefers-color-scheme: dark) {
-  .uni-data-tree-input:focus .input-value {
-    border-color: #91caff;
-  }
-
-  .dialog-close:focus .dialog-close-plus {
-    background-color: #91caff;
-  }
-}
-/* #endif */
-
-/* #ifdef WEB */
-/* Web 宽屏下拉浮层的暗黑配色 */
-@media all and (min-width: 700px) and (prefers-color-scheme: dark) {
-  .uni-data-tree-dialog {
-    background-color: var(--uni-dropdown-bg);
-    border: 1px solid var(--uni-border,#e5e5e5);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  .uni-data-tree:not(.uni-bare) .uni-data-tree-input:not(.uni-field-disabled):focus-visible .uni-field-default:not(.uni-bare) {
+    box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
   }
 }
 /* #endif */

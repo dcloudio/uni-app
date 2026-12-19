@@ -1,7 +1,7 @@
 <template>
   <view class="single-root-box" :class="props.childClass">
     <text class="single-root-text">{{ props.text }}</text>
-    <view :class="'box ' + props.boxClass"></view>
+    <view :class="'box ' + (props.boxClass || props.fallbackClass)"></view>
   </view>
 </template>
 
@@ -24,6 +24,7 @@
   type Props = {
     text ?: string,
     childClass ?: string.ClassString,
+    fallbackClass ?: string.ClassString,
     boxClass ?: string.ClassString
   }
 
@@ -31,6 +32,7 @@
   const props = withDefaults(defineProps<Props>(), {
     text: '单根节点组件:绿色背景红色描边',
     childClass: '',
+    fallbackClass: '',
     boxClass: ''
   })
 </script>

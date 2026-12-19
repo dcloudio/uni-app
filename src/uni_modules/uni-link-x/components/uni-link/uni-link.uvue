@@ -1,5 +1,5 @@
 <template>
-  <text class="uni-link__anchor" style="text-decoration-line: underline" @click="openURL"
+  <text class="uni-link__anchor" @click="openURL"
     <!-- #ifdef WEB -->
     :tabindex="'0'"
     @keydown="onKeydown"
@@ -279,6 +279,7 @@
 
   // #ifdef WEB
   function onKeydown(event : KeyboardEvent) {
+	if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
     const key = event.key as string
     if (key == 'Enter' || key == ' ') {
       event.preventDefault()
@@ -290,6 +291,7 @@
 
 <style>
 	.uni-link__anchor {
+		text-decoration-line: underline;
 	  align-self: flex-start;
 		padding: 1px;
 	}
@@ -299,11 +301,16 @@
     outline: none;
   }
 
-  .uni-link__anchor:focus {
-    /* 使用负 outline-offset 将焦点环画在盒子内部：
-       外层 view 默认 overflow: hidden，盒外描边会被整圈裁剪导致看不到焦点框 */
-    outline: 1px solid var(--uni-primary-color, #496bec);
-    outline-offset: -1px;
+  .uni-link__anchor:focus-visible {
+    box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+  }
+  /* #endif */
+
+  /* #ifdef WEB */
+  @media (prefers-color-scheme: dark) {
+    .uni-link__anchor:focus-visible {
+      box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+    }
   }
   /* #endif */
 </style>

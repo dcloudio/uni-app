@@ -1,5 +1,5 @@
 <template>
-	<text class="desc">
+	<text class="uni-info">
 	评分组件用于商品评价打分、服务态度评价、用户满意度等场景。\n
 	高性能模式仅有一个text组件，不可修改评分，适合长列表中显示的场景。\n
 	普通模式可以通过点击星星进行评分，且专门调大字号、调宽间距以适合点击。
@@ -21,12 +21,12 @@
 		<uni-rate full :letter-spacing="10" star-class="big-font" star-active-class="big-font" @change="onRateChange" />
 	<text class="uni-h4">响应点击并双向绑定响应式变量</text>
 		<uni-rate full :letter-spacing="10" v-model="data.vModelRateValue" star-class="big-font" star-active-class="big-font" />
-		<text>{{data.vModelRateValue}}</text>
+		<text class="uni-log">{{data.vModelRateValue}}</text>
 	<text class="uni-h4">向右偏移 100px，点击评分</text>
 		<view id="rate-offset-test" class="offset-rate">
 			<uni-rate full v-model="data.offsetRateValue" :letter-spacing="10" star-class="big-font" star-active-class="big-font" />
 		</view>
-		<text class="desc">当前评分：{{ data.offsetRateValue }}</text>
+		<text class="uni-log">当前评分：{{ data.offsetRateValue }}</text>
 	<text class="uni-h4">只读，不触发change</text>
 		<uni-rate readonly :value="5" @change="onRateChange" />
 	<text class="uni-h4">高性能只读，自定义大小和颜色（class方式），此时小数不生效</text>
@@ -92,35 +92,34 @@
 	})
 </script>
 <style>
-page{
-	padding: 10px;
-}
+  @import '../../../common/uni-ui-common.css';
 .offset-rate {
-	margin-left: 100px;
-	align-self: flex-start;
+  margin-left: 100px;
+  align-self: flex-start;
 }
-.desc {
-	color: var(--text-color, #333333);
+.custom-default {
+  color: var(--uni-system-gray-2, #aeaeb2);
 }
-.custom-default{
-	color:black
+.custom-selected {
+  color: var(--uni-primary-color, #007aff);
 }
-.custom-selected{
-	color:red
+.high-perf-custom {
+  font-size: 32px;
+  color: var(--uni-primary-color, #007aff);
 }
-.high-perf-custom{
-	font-size: 32px;
-	color: red;
+.big-letter-spacing {
+  letter-spacing: 10px;
 }
-.big-letter-spacing{
-	letter-spacing: 10px;
-}
-.big-font{
-	font-size: 24px;
+.big-font {
+  font-size: 24px;
 }
 @media (prefers-color-scheme: dark) {
-	.custom-default {
-		color: #cccccc;
-	}
+  .custom-default {
+    color: var(--uni-system-gray-2, #777777);
+  }
+  .custom-selected,
+  .high-perf-custom {
+    color: var(--uni-primary-color, #409cff);
+  }
 }
 </style>

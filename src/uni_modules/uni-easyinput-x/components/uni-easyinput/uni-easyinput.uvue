@@ -5,11 +5,57 @@
 			fieldClass ?? '',
 			showEyeIcon || showClearIcon ? 'uni-easyinput--with-actions' : '',
 			disabled ? 'uni-easyinput--disabled' : '',
-			type == 'textarea' ? 'uni-easyinput--textarea' : ''
+			type == 'textarea' ? 'uni-easyinput--textarea' : 'uni-easyinput--input'
 		]"
 	>
 		<slot name="left"></slot>
 
+		<!-- #ifdef WEB -->
+		<view class="uni-easyinput__field" :class="[inputClass ?? '', valueClass ?? '', disabled ? 'uni-value-disabled' : '', type == 'textarea' ? 'uni-easyinput__textarea' : 'uni-easyinput__input', type == 'textarea' && autoHeight ? 'uni-easyinput__value-auto' : '']">
+			<textarea
+				v-if="type == 'textarea'"
+				class="uni-easyinput__editor uni-easyinput__editor--textarea"
+				:name="nameValue"
+				:value="currentValue"
+				:placeholder="placeholderValue"
+				:placeholder-class="placeholderClassValue"
+				:disabled="disabled == true"
+				:maxlength="maxlengthValue"
+				:focus="inputFocus"
+				:auto-height="autoHeight == true"
+				:cursor-spacing="cursorSpacingValue"
+				:adjust-position="adjustPosition == true"
+				:confirm-type="textareaConfirmType"
+				@input="onInput"
+				@focus="onFocus"
+				@blur="onBlur"
+				@confirm="onConfirm"
+				@keyboardheightchange="onKeyboardHeightChange"
+			></textarea>
+			<input
+				v-else
+				class="uni-easyinput__editor uni-easyinput__editor--input"
+				:name="nameValue"
+				:value="currentValue"
+				:type="inputType"
+				:password="type == 'password' && !passwordVisible"
+				:placeholder="placeholderValue"
+				:placeholder-class="placeholderClassValue"
+				:disabled="disabled == true"
+				:maxlength="maxlengthValue"
+				:focus="inputFocus"
+				:confirm-type="inputConfirmType"
+				:cursor-spacing="cursorSpacingValue"
+				:adjust-position="adjustPosition == true"
+				@input="onInput"
+				@focus="onFocus"
+				@blur="onBlur"
+				@confirm="onConfirm"
+				@keyboardheightchange="onKeyboardHeightChange"
+			/>
+		</view>
+		<!-- #endif -->
+		<!-- #ifndef WEB -->
 		<textarea
 			v-if="type == 'textarea'"
 			class="uni-easyinput__field uni-easyinput__textarea"
@@ -57,10 +103,12 @@
 			@keyboardheightchange="onKeyboardHeightChange"
 		/>
 
+		<!-- #endif -->
+
 		<!-- #ifndef MP-WEIXIN -->
 		<uni-icons
 			v-if="showEyeIcon"
-			class="uni-easyinput__icon"
+			class="uni-easyinput__icon uni-easyinput__eye"
 			:class="iconClass"
 			:type="passwordVisible ? 'eye-slash-filled' : 'eye-filled'"
 			@click="onEyes"
@@ -91,7 +139,7 @@
 		<!-- #ifdef MP-WEIXIN -->
 		<view
 			v-if="showEyeIcon"
-			class="uni-easyinput__icon uni-easyinput__icon-action"
+			class="uni-easyinput__icon uni-easyinput__icon-action uni-easyinput__eye"
 			:class="iconClass"
 			@click="onEyes"
 		>
@@ -489,6 +537,7 @@
 
 	// #ifdef WEB
 	function onEyeKeydown(event : KeyboardEvent) {
+		if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
 		const key = event.key as string
 		if (key == 'Enter' || key == ' ') {
 			event.preventDefault()
@@ -497,6 +546,7 @@
 	}
 
 	function onClearKeydown(event : KeyboardEvent) {
+		if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
 		const key = event.key as string
 		if (key == 'Enter' || key == ' ') {
 			event.preventDefault()
@@ -610,6 +660,7 @@
 
 <style>
 	.uni-field-default {
+		box-sizing: border-box;
 		flex-direction: row;
 		align-items: center;
 		min-height: var(--uni-field-min-height, 32px);
@@ -622,6 +673,11 @@
 		transition-property: border-color;
 		transition-duration: 0.2s;
 		/* #endif */
+	}
+
+	/* 单行外框包含边框共32px；内层保留原有32px输入高度，避免改变Android输入文字度量。 */
+	.uni-easyinput--input {
+		height: var(--uni-field-min-height, 32px);
 	}
 
 	.uni-easyinput--textarea {
@@ -647,10 +703,6 @@
 		color: var(--uni-disabled-text, rgba(60, 60, 67, 0.3));
 	}
 
-	.uni-easyinput--disabled {
-		background-color: var(--uni-disabled-bg, rgba(0, 0, 0, 0.04));
-	}
-
 	.uni-easyinput__placeholder {
 		color: var(--uni-placeholder-text, rgba(60, 60, 67, 0.3));
 	}
@@ -671,6 +723,10 @@
 		font-size: 20px;
 	}
 
+	.uni-easyinput__eye {
+		font-size: 24px;
+	}
+
 	/* #ifdef MP-WEIXIN */
 	.uni-easyinput__icon-action {
 		flex-direction: row;
@@ -681,19 +737,41 @@
 	/* #endif */
 
 	/* #ifdef WEB */
-	.uni-field-default:not(.uni-bare):focus-within {
-		border-color: var(--uni-primary-focus, rgba(0, 122, 255, 0.35));
+	.uni-field-default:not(.uni-bare):not(.uni-easyinput--disabled):has(.uni-easyinput__editor :focus-visible) {
+		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
 	}
-	.uni-field-default:not(.uni-bare):focus-within .uni-easyinput__icon {
-		color: var(--uni-primary-color, #007aff);
+	.uni-field-default .uni-easyinput__editor:has(:focus-visible) { box-shadow: none; }
+	.uni-field-default:has(.uni-easyinput__icon:focus-visible) { overflow: visible; }
+	.uni-easyinput__icon:focus-visible { z-index: 1; }
+	.uni-easyinput__field { box-sizing: border-box; }
+	.uni-easyinput__editor {
+	    width: 100%;
+	    height: 100%;
+	    min-width: 0;
+	    min-height: 0;
+	    padding: 0;
+	    border-width: 0;
+	    background-color: transparent;
+	    font-size: inherit;
+	    color: inherit;
+	    line-height: inherit;
+	    text-align: inherit;
 	}
+	.uni-easyinput__textarea { line-height: 20px; }
+	.uni-easyinput__field.uni-easyinput__value-auto { height: auto; }
+	.uni-easyinput__value-auto .uni-easyinput__editor--textarea { height: auto; min-height: 80px; }
+	.uni-easyinput__field.uni-value-disabled { color: var(--uni-disabled-text, rgba(60, 60, 67, 0.3)); }
 	.uni-easyinput__icon {
 		cursor: pointer;
 		outline: none;
 	}
+	.uni-easyinput--disabled .uni-easyinput__field,
+	.uni-easyinput--disabled .uni-easyinput__icon {
+		cursor: default;
+	}
+	.uni-easyinput__icon { border-radius: 4px; }
 	.uni-easyinput__icon:focus-visible {
-		outline: 2px solid var(--uni-primary-focus, rgba(0, 122, 255, 0.35));
-		outline-offset: 1px;
+		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
 	}
 	/* #endif */
 	.uni-field-default.uni-bare {
@@ -705,9 +783,6 @@
 		.uni-field-default {
 			background-color: var(--uni-field-fill, #232323);
 			border-color: var(--uni-border, #383838);
-		}
-		.uni-easyinput--disabled {
-			background-color: var(--uni-disabled-bg, rgba(255, 255, 255, 0.04));
 		}
 		.uni-easyinput__field {
 			color: var(--uni-text, rgba(255, 255, 255, 0.8));
@@ -721,15 +796,10 @@
 		.uni-easyinput__icon {
 			color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
 		}
-		/* #ifdef WEB */
-		.uni-field-default:not(.uni-bare):focus-within {
-			border-color: var(--uni-primary-focus, rgba(64, 156, 255, 0.45));
-		}
-		.uni-field-default:not(.uni-bare):focus-within .uni-easyinput__icon {
-			color: var(--uni-primary-color, #409cff);
-		}
+	    /* #ifdef WEB */
+	    .uni-easyinput__field.uni-value-disabled { color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4)); }
 		.uni-easyinput__icon:focus-visible {
-			outline-color: var(--uni-primary-focus, rgba(64, 156, 255, 0.45));
+			box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
 		}
 		/* #endif */
 	}

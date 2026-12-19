@@ -15,15 +15,29 @@
 		<!-- Chrome 133版本上有点击响应慢的bug，为规避bug在条件编译中使用 @pointerdown-->
 			<view flatten class="uni-numbox__icon-line" :class="[iconClass, minusDisabled ? 'uni-numbox__icon-line--disabled' : '']"></view>
 		</view>
+		<!-- #ifdef WEB -->
+		<view class="uni-numbox__input" :class="[inputClass, disabled ? 'uni-numbox__input--disabled' : '']">
 		<input
-			class="uni-numbox__input"
-			:class="inputClass"
+			class="uni-numbox__native-input"
 			:disabled="disabled"
 			:type="step < 1 ? 'digit' : 'number'"
 			v-model="inputValue"
 			@focus="onFocus"
 			@blur="onBlur"
 		/>
+		</view>
+		<!-- #endif -->
+		<!-- #ifndef WEB -->
+		<input
+			class="uni-numbox__input"
+			:class="[inputClass, disabled ? 'uni-numbox__input--disabled' : '']"
+			:disabled="disabled"
+			:type="step < 1 ? 'digit' : 'number'"
+			v-model="inputValue"
+			@focus="onFocus"
+			@blur="onBlur"
+		/>
+		<!-- #endif -->
 		<view
 			class="uni-numbox__btn uni-numbox__plus"
 			:class="[btnClass, plusDisabled ? 'uni-numbox__btn--disabled' : '']"
@@ -65,7 +79,7 @@
  * @property {Number} step 步长，每次点击改变的间隔大小，默认值 1，支持小数
  * @property {Boolean} disabled 是否禁用，默认值 false
  * @property {String} btnClass 按钮自定义样式类
- * @property {String} inputClass 输入框自定义样式类
+ * @property {String} inputClass 输入区域自定义样式类，Web定制外观区域，其余平台定制输入框
  * @property {String} iconClass 图标自定义样式类
  * @event {Function} change 值改变时触发，参数为当前值
  * @event {Function} focus 输入框聚焦时触发
@@ -197,7 +211,7 @@ type Props = {
 	 */
 	btnClass?: string.ClassString,
 	/**
-	 * @description 输入框的自定义样式类
+	 * @description 输入区域的自定义样式类；Web作用于外观区域，其余平台作用于输入框
 	 * @default ""
 	 * @uniPlatform {
 	 *   "app": {
@@ -423,6 +437,7 @@ const onPlus = () : void => {
 // #ifdef WEB
 // 减号按钮键盘操作，支持 Enter / Space 触发
 const onMinusKeydown = (event : KeyboardEvent) : void => {
+	if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
 	const key = event.key as string
 	if (key == 'Enter' || key == ' ') {
 		event.preventDefault()
@@ -432,6 +447,7 @@ const onMinusKeydown = (event : KeyboardEvent) : void => {
 
 // 加号按钮键盘操作，支持 Enter / Space 触发
 const onPlusKeydown = (event : KeyboardEvent) : void => {
+	if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
 	const key = event.key as string
 	if (key == 'Enter' || key == ' ') {
 		event.preventDefault()
@@ -491,10 +507,10 @@ initValue()
 	width: 26px;
 	height: 26px;
 	/* #ifdef uniVersion <5.41 */
-	background-color: #f5f5f5;
+	background-color: #e9e9e9;
 	/* #endif */
 	/* #ifdef uniVersion >=5.41 */
-	background-color: var(--uni-noborder-click-fill);
+	background-color: var(--uni-noborder-click-fill, #e9e9e9);
 	/* #endif */
 	align-items: center;
 	justify-content: center;
@@ -502,34 +518,38 @@ initValue()
 	cursor: pointer;
 	/* #endif */
 }
-/* #ifdef WEB */
-.uni-numbox__btn--disabled {
-	cursor: not-allowed;
-}
 
-.uni-numbox__btn:not(.uni-numbox__btn--disabled):hover {
-	box-shadow: inset 0 0 0 100vmax rgba(0, 0, 0, 0.04);
-}
-/* #endif */
 .uni-numbox__minus {
+	/* #ifdef uniVersion <5.41 */
 	border-top-left-radius: 5px;
 	border-bottom-left-radius: 5px;
+	/* #endif */
+	/* #ifdef uniVersion >=5.41 */
+	border-top-left-radius: var(--uni-field-border-radius, 5px);
+	border-bottom-left-radius: var(--uni-field-border-radius, 5px);
+	/* #endif */
 }
 
 .uni-numbox__plus {
+	/* #ifdef uniVersion <5.41 */
 	border-top-right-radius: 5px;
 	border-bottom-right-radius: 5px;
+	/* #endif */
+	/* #ifdef uniVersion >=5.41 */
+	border-top-right-radius: var(--uni-field-border-radius, 5px);
+	border-bottom-right-radius: var(--uni-field-border-radius, 5px);
+	/* #endif */
 }
 
 .uni-numbox__icon-line {
 	position: absolute;
 	width: 10px;
 	height: 1px;
-	/* #ifdef uniVersion < 5.41 */
-	background-color: #333;
+	/* #ifdef uniVersion <5.41 */
+	background-color: #000000;
 	/* #endif */
 	/* #ifdef uniVersion >=5.41 */
-	background-color: var(--uni-text);
+	background-color: var(--uni-text, #000000);
 	/* #endif */
 }
 
@@ -538,48 +558,162 @@ initValue()
 }
 
 .uni-numbox__icon-line--disabled {
-	/* #ifdef uniVersion < 5.41 */
-	background-color: #c0c0c0;
+	/* #ifdef uniVersion <5.41 */
+	background-color: rgba(60, 60, 67, 0.3);
 	/* #endif */
 	/* #ifdef uniVersion >=5.41 */
-	background-color: var(--uni-disabled-text)
+	background-color: var(--uni-disabled-text, rgba(60, 60, 67, 0.3));
 	/* #endif */
 }
 
 .uni-numbox__input {
 	margin: 0 2px;
-	/* #ifdef uniVersion < 5.41 */
-	background-color: #f5f5f5;
-	color: #333;
+	/* #ifdef uniVersion <5.41 */
+	background-color: #e9e9e9;
+	color: #000000;
 	/* #endif */
 	/* #ifdef uniVersion >=5.41 */
-	background-color: var(--uni-noborder-click-fill);
+	background-color: var(--uni-noborder-click-fill, #e9e9e9);
+	color: var(--uni-text, #000000);
 	/* #endif */
-
 	width: 40px;
 	height: 26px;
 	text-align: center;
 	font-size: 14px;
 	border-width: 0;
 }
-/* #ifdef uniVersion < 5.41 */
+
+.uni-numbox__input--disabled {
+	/* #ifdef uniVersion <5.41 */
+	color: rgba(60, 60, 67, 0.3);
+	/* #endif */
+	/* #ifdef uniVersion >=5.41 */
+	color: var(--uni-disabled-text, rgba(60, 60, 67, 0.3));
+	/* #endif */
+}
+
+/* #ifdef WEB */
+.uni-numbox__input { box-sizing: border-box; }
+/* 允许子控件的1px外框越过组合控件边界。 */
+.uni-numbox { overflow: visible; }
+.uni-numbox__btn:focus-visible,
+.uni-numbox__input:has(:focus-visible) { z-index: 1; }
+.uni-numbox__input:has(:focus-visible) {
+	box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+}
+.uni-numbox .uni-numbox__native-input:has(:focus-visible) { box-shadow: none; }
+.uni-numbox__btn { outline: none; }
+.uni-numbox__native-input {
+	width: 100%;
+	height: 100%;
+	min-width: 0;
+	min-height: 0;
+	padding: 0;
+	border-width: 0;
+	background-color: transparent;
+	font-size: inherit;
+	color: inherit;
+	text-align: inherit;
+}
+.uni-numbox__btn--disabled,
+.uni-numbox__input--disabled {
+	cursor: default;
+}
+
+.uni-numbox__btn:not(.uni-numbox__btn--disabled):hover {
+	/* #ifdef uniVersion <5.41 */
+	box-shadow: inset 0 0 0 100vmax rgba(0, 0, 0, 0.04);
+	/* #endif */
+	/* #ifdef uniVersion >=5.41 */
+	box-shadow: inset 0 0 0 100vmax var(--uni-hover-bg, rgba(0, 0, 0, 0.04));
+	/* #endif */
+}
+
+/* Web承载层保留禁用前景优先级，避免调用页文字色覆盖禁用语义。 */
+.uni-numbox__input.uni-numbox__input--disabled {
+	color: var(--uni-disabled-text, rgba(60, 60, 67, 0.3));
+}
+
+.uni-numbox__btn:not(.uni-numbox__btn--disabled):focus-visible {
+	/* #ifdef uniVersion <5.41 */
+	box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+	/* #endif */
+	/* #ifdef uniVersion >=5.41 */
+	box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+	/* #endif */
+	outline: none;
+}
+/* #endif */
+
 @media (prefers-color-scheme: dark) {
-	.uni-numbox__btn {
-		background-color: #3b3b3b;
+	.uni-numbox__btn,
+	.uni-numbox__input {
+		/* #ifdef uniVersion <5.41 */
+		background-color: #343434;
+		/* #endif */
+		/* #ifdef uniVersion >=5.41 */
+		background-color: var(--uni-noborder-click-fill, #343434);
+		/* #endif */
 	}
 
 	.uni-numbox__icon-line {
-		background-color: #e5e5e5;
-	}
-
-	.uni-numbox__icon-line--disabled {
-		background-color: #6b6b6b;
+		/* #ifdef uniVersion <5.41 */
+		background-color: #d1d1d1;
+		/* #endif */
+		/* #ifdef uniVersion >=5.41 */
+		background-color: var(--uni-text, #d1d1d1);
+		/* #endif */
 	}
 
 	.uni-numbox__input {
-		background-color: #3b3b3b;
-		color: #ffffff;
+		/* #ifdef uniVersion <5.41 */
+		color: #d1d1d1;
+		/* #endif */
+		/* #ifdef uniVersion >=5.41 */
+		color: var(--uni-text, #d1d1d1);
+		/* #endif */
 	}
+
+	.uni-numbox__icon-line--disabled {
+		/* #ifdef uniVersion <5.41 */
+		background-color: rgba(255, 255, 255, 0.4);
+		/* #endif */
+		/* #ifdef uniVersion >=5.41 */
+		background-color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4));
+		/* #endif */
+	}
+
+	.uni-numbox__input--disabled {
+		/* #ifdef uniVersion <5.41 */
+		color: rgba(255, 255, 255, 0.4);
+		/* #endif */
+		/* #ifdef uniVersion >=5.41 */
+		color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4));
+		/* #endif */
+	}
+
+	/* #ifdef WEB */
+	.uni-numbox__btn:not(.uni-numbox__btn--disabled):hover {
+		/* #ifdef uniVersion <5.41 */
+		box-shadow: inset 0 0 0 100vmax rgba(255, 255, 255, 0.06);
+		/* #endif */
+		/* #ifdef uniVersion >=5.41 */
+		box-shadow: inset 0 0 0 100vmax var(--uni-hover-bg, rgba(255, 255, 255, 0.06));
+		/* #endif */
+	}
+
+	.uni-numbox__input.uni-numbox__input--disabled {
+	    color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4));
+	}
+
+	.uni-numbox__btn:not(.uni-numbox__btn--disabled):focus-visible {
+		/* #ifdef uniVersion <5.41 */
+		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+		/* #endif */
+		/* #ifdef uniVersion >=5.41 */
+		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+		/* #endif */
+	}
+	/* #endif */
 }
-/* #endif */
 </style>

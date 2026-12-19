@@ -467,6 +467,7 @@
 </script>
 
 <style>
+  @import '../../../common/uni-ui-common.css';
 	page{
 		padding: 0px 0px var(--uni-safe-area-inset-bottom) 0px;
 	}

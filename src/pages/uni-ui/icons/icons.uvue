@@ -1,11 +1,11 @@
 <template>
-	<text class="intro-text">图标名称保持不变，组件会根据当前平台自动选择内置字体或扩展字体，并复用可旋转的基础字形。</text>
+	<text class="uni-info">图标名称保持不变，组件会根据当前平台自动选择内置字体或扩展字体，并复用可旋转的基础字形。</text>
 
 	<view class="display-toolbar">
 		<text class="display-toolbar-title">查看图标实现</text>
 		<view class="display-mode">
 			<text class="display-mode-text">{{ checked ? '实现' : '名称' }}</text>
-			<switch class="display-mode-switch" :checked="checked" @change="change" />
+			<switch :checked="checked" @change="change" />
 		</view>
 	</view>
 
@@ -114,13 +114,9 @@
 </script>
 
 <style>
-
-	.intro-text {
-		font-size: 14px;
-		line-height: 22px;
-	}
-
-	.display-toolbar {
+  @import '../../../common/uni-ui-common.css';
+.display-toolbar {
+		flex-wrap: wrap;
 		margin-top: 10px;
 		flex-direction: row;
 		align-items: center;
@@ -129,7 +125,7 @@
 
 	.display-toolbar-title {
 		font-size: 14px;
-		color: var(--uni-secondary-text, #333333);
+		color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
 	}
 
 	.display-mode {
@@ -140,18 +136,16 @@
 	.display-mode-text {
 		margin-right: 8px;
 		font-size: 13px;
-		color: var(--uni-secondary-text, #333333);
-	}
-
-	.display-mode-switch {
-		transform: scale(0.7);
+		color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
 	}
 
 	.icon-section {
-		margin-top: 24px;
+		margin-top: 20px;
 	}
 
 	.icon-content {
+		width: 100%;
+		min-width: 0;
 		margin-top: 8px;
 		flex-direction: row;
 		flex-wrap: wrap;
@@ -159,7 +153,9 @@
 	}
 
 	.icon-item {
-		width: 100px;
+		width: 25%;
+		min-width: 0;
+		flex-shrink: 0;
 		padding: 12px 4px 10px;
 		box-sizing: border-box;
 		flex-direction: column;
@@ -172,19 +168,19 @@
 	}
 
 	/* #ifdef WEB */
+
 	.icon-item:focus-visible {
-		outline: 2px solid var(--uni-primary-focus);
-		outline-offset: -2px;
+		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
 	}
 
-	.icon-label {
-		word-break: break-all;
-	}
 
 	/* #endif */
 
 	.icon-label {
 		width: 100%;
+		min-width: 0;
+		white-space: normal;
+		word-break: break-all;
 		margin-top: 8px;
 		font-size: 12px;
 		line-height: 16px;
@@ -211,4 +207,10 @@
 		color: var(--uni-primary-color);
 	}
 
+	@media (prefers-color-scheme: dark) {
+
+		.display-toolbar-title, .display-mode-text {
+			color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
+		}
+	}
 </style>

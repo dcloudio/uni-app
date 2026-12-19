@@ -36,9 +36,9 @@
 		placeholder="点击下方按钮控制焦点"
 	/>
 	<view class="button-row">
-		<button class="small-button" size="mini" @click="toggleFocus">切换 focus 属性（当前：{{ data.focusEnabled ? 'true' : 'false' }}）</button>
-		<button class="small-button" size="mini" @click="callFocusInput">focusInput() 方法</button>
-		<button class="small-button" size="mini" @click="callBlurInput">blurInput() 方法</button>
+		<button class="small-button" size="mini" @click="toggleFocus">focus：{{ data.focusEnabled ? 'true' : 'false' }}</button>
+		<button class="small-button" size="mini" @click="callFocusInput">focusInput()</button>
+		<button class="small-button" size="mini" @click="callBlurInput">blurInput()</button>
 	</view>
 
 	<text class="uni-h4">confirm-type / cursor-spacing / adjust-position</text>
@@ -130,7 +130,7 @@
 		</template>
 	</uni-easyinput>
 
-	<text class="uni-h4">自定义样式与窄布局</text>
+	<text class="uni-h4">样式定制：260px 窄布局与方角</text>
 	<uni-easyinput
 		class="custom-root"
 		v-model="data.customValue"
@@ -141,7 +141,7 @@
 		icon-class="custom-icon"
 	/>
 
-	<text class="uni-h4">自定义图标颜色（自定义样式）</text>
+	<text class="uni-h4">样式定制：紫色清空图标</text>
 	<uni-easyinput
 		v-model="data.iconColorValue"
 		clearable
@@ -294,85 +294,104 @@ defineExpose({
 </script>
 
 <style>
-
+  @import '../../../common/uni-ui-common.css';
 .button-row {
-	margin-top: 10px;
-	margin-bottom: 10px;
-	flex-direction: row;
-	flex-wrap: wrap;
-}
+		margin-top: 10px;
+		margin-bottom: 10px;
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
 
-.small-button {
-	margin: 0 8px 6px 0;
-}
+	.small-button {
+		font-size: 14px;
+		max-width: 100%;
+		white-space: normal;
+		margin: 0 8px 6px 0;
+	}
 
-.state-input {
-	margin-bottom: 10px;
-}
+	.state-input {
+		margin-bottom: 10px;
+	}
 
-.slot-prefix,
-.slot-suffix {
-	padding: 0 8px;
-	font-size: 13px;
-	color: var(--uni-secondary-text);
-}
+	.slot-prefix,
+	.slot-suffix {
+		font-size: 13px;
+		color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
+	}
 
-.slot-prefix {
-	border-right-width: 1px;
-	border-right-style: solid;
-	border-right-color: var(--uni-border);
-}
+	.slot-prefix {
+		padding: 0 8px 0 0;
+		border-right-width: 1px;
+		border-right-style: solid;
+		border-right-color: var(--uni-border, #e5e5e5);
+	}
 
-.slot-suffix {
-	border-left-width: 1px;
-	border-left-style: solid;
-	border-left-color: var(--uni-border);
-}
-
-.custom-root {
-	width: 260px;
-	border-color: #0f766e;
-	border-radius: 0;
-	background-color: #f0fdfa;
-}
-
-.custom-field {
-	color: #115e59;
-	font-size: 15px;
-}
-
-.custom-placeholder {
-	color: #5f8f89;
-}
-
-.custom-icon {
-	color: #0f766e;
-}
-
-.custom-icon-purple {
-	color: #7c3aed;
-}
-
-@media (prefers-color-scheme: dark) {
+	.slot-suffix {
+		padding: 0 0 0 8px;
+		border-left-width: 1px;
+		border-left-style: solid;
+		border-left-color: var(--uni-border, #e5e5e5);
+	}
 
 	.custom-root {
-		background-color: #12312d;
+		width: 260px;
+		border-color: var(--uni-primary-color, #007aff);
+		border-radius: 0;
+		background-color: var(--uni-secondary-bg, #f2f2f7);
 	}
 
 	.custom-field {
-		color: #99f6e4;
+		color: var(--uni-text, #000000);
+		font-size: 15px;
 	}
 
 	.custom-placeholder {
-		color: #5f8f89;
+		color: var(--uni-placeholder-text, rgba(60, 60, 67, 0.3));
 	}
 
 	.custom-icon {
-		color: #5eead4;
+		color: var(--uni-primary-color, #007aff);
 	}
 
 	.custom-icon-purple {
-		color: #a78bfa;
+		color: #7c3aed;
 	}
-}
+
+	/* #ifdef WEB */
+
+	.small-button {
+		cursor: pointer;
+	}
+
+	/* #endif */
+
+	@media (prefers-color-scheme: dark) {
+		.custom-root {
+			background-color: var(--uni-secondary-bg, #222222);
+			border-color: var(--uni-primary-color, #409cff);
+		}
+		.custom-field {
+			color: var(--uni-text, #d1d1d1);
+		}
+		.custom-placeholder {
+			color: var(--uni-placeholder-text, rgba(255, 255, 255, 0.35));
+		}
+		.custom-icon {
+			color: var(--uni-primary-color, #409cff);
+		}
+		.custom-icon-purple {
+			color: #a78bfa;
+		}
+		.slot-prefix,
+	.slot-suffix {
+			color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
+		}
+		.slot-prefix {
+			border-right-color: var(--uni-border, #383838);
+		}
+		.slot-suffix {
+			border-left-color: var(--uni-border, #383838);
+		}
+
+	}
 </style>

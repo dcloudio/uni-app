@@ -111,6 +111,7 @@
 </script>
 
 <style>
+  @import '../../../common/uni-ui-common.css';
   page { height: 100%; padding: 0; }
   .opaque-navbar { background-color: var(--uni-page-bg); }
   .adaptive-actions { width: auto; }
@@ -120,6 +121,6 @@
   .scroll-row { min-height: 160px; justify-content: center; padding-bottom: 16px; }
   /* #ifdef WEB */
   .action { cursor: pointer; }
-  .action:focus-visible { outline: 2px solid #007aff; outline-offset: 2px; }
+  .action:focus-visible { box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff); }
   /* #endif */
 </style>

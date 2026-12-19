@@ -83,15 +83,13 @@
 	<!-- TODO: 安卓不渲染。 -->
 
 	<text class="uni-h4">模拟按钮中badge文字：</text>
-	<view
-		style="width: 150px; height: 30px; background-color: lightgray; border-radius: 4px; align-items: center; justify-content: center;flex-direction: row;">
+	<view class="demo-button">
 		<text>模拟按钮&nbsp;</text>
 		<uni-badge-view text="9" />
 	</view>
 
 	<text class="uni-h4">模拟按钮中badge红点：</text>
-	<view
-		style="width: 150px; height: 30px; background-color: lightgray; border-radius: 4px; align-items: center; justify-content: center;flex-direction: row;">
+	<view class="demo-button">
 		<text>模拟按钮&nbsp;</text>
 		<uni-badge-view />
 	</view>
@@ -113,41 +111,64 @@
 </script>
 
 <style>
-	.demo-input {
-		border: 1px solid #7F7F7F;
-		border-radius: 5px;
-		width: 200px;
-		height: 24px;
-		padding-left: 2px;
+  @import '../../../common/uni-ui-common.css';
+.demo-input {
+		width: 100%;
+		height: var(--uni-field-min-height, 32px);
+		box-sizing: border-box;
+		border: 1px solid var(--uni-border, #e5e5e5);
+		border-radius: var(--uni-field-border-radius, 5px);
+		background-color: var(--uni-field-fill, #ffffff);
+		padding: 0px var(--uni-field-padding-left, 8px);
+		font-size: 14px;
 		/* #ifdef uniVersion <5.36 */
-		color: var(--text-color, #333333); /* 高版本已经自动适配暗黑,无需额外写代码*/
+		color: var(--uni-text, #000000);
 		/* #endif */
 	}
-
-	.align-self-start {
-		align-self: flex-start;
-	}
+	.align-self-start { align-self: flex-start; }
 
 	/* #ifdef WEB */
-	.button-badge {
-		display: inline-block;
-	}
+	.button-badge { display: inline-block; }
 	/* #endif */
 
 	.custom-badge-purple {
-		background-color: #6f42c1;
-		color: yellow;
+		background-color: var(--uni-system-indigo, #5856d6);
+		color: #ffffff;
 	}
 
 	.custom-badge-text {
-		background-color: #28a745;
+		background-color: var(--uni-system-green, #34c759);
 		color: black;
 	}
 
 	.custom-badge-dot {
-		background-color: #28a745;
+		background-color: var(--uni-system-green, #34c759);
 		width: 16px;
 		height: 16px;
 		border-radius: 16px;
+	}
+
+	.demo-button {
+		width: 150px;
+		height: 30px;
+		background-color: var(--uni-button-fill, #f8f8f8);
+		border-radius: var(--uni-field-border-radius, 5px);
+		align-items: center;
+		justify-content: center;
+		flex-direction: row;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		.demo-input {
+			background-color: var(--uni-field-fill, #232323);
+			border-color: var(--uni-border, #383838);
+			/* #ifdef uniVersion <5.36 */
+			color: var(--uni-text, #d1d1d1);
+			/* #endif */
+		}
+		.custom-badge-purple { background-color: var(--uni-system-indigo, #818cff); }
+		.custom-badge-text,
+		.custom-badge-dot { background-color: var(--uni-system-green, #40d878); }
+		.demo-button { background-color: var(--uni-button-fill, #343434); }
 	}
 </style>

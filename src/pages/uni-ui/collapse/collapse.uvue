@@ -240,6 +240,7 @@
 </script>
 
 <style>
+  @import '../../../common/uni-ui-common.css';
   .content-box {
     padding: 12px 18px;
   }

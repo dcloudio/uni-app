@@ -308,6 +308,7 @@ async function onTap(event: UniPointerEvent): Promise<void> {
 
 // #ifdef WEB
 function onKeydown(event : KeyboardEvent) : void {
+	if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
   if (props.readonly == true) return
 
   const key = event.key as string
@@ -338,19 +339,35 @@ function onKeydown(event : KeyboardEvent) : void {
   overflow: hidden; /* 关键：裁剪点亮层 */
 }
 .gray-stars {
-  color: #ccc; /* 未点亮颜色 */
+  color: var(--uni-system-gray-3, #c7c7cc); /* 未点亮的占位星形 */
   position: relative; /* 确保底层可见 */
 }
 .active-init-width {
   width: 0px; /* full时高亮星的初始宽度 */
 }
 .active-color {
-  color: var(--uni-system-yellow,#ffca3e); /* 点亮颜色 */
+  color: var(--uni-system-yellow, #ffcc00); /* 点亮颜色 */
 }
 /* #ifdef WEB */
 .rate-interactive {
   cursor: pointer;
   outline: none;
 }
+.rate-interactive:focus-visible {
+  box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+}
 /* #endif */
+@media (prefers-color-scheme: dark) {
+  .gray-stars {
+    color: var(--uni-system-gray-3, #606060);
+  }
+  .active-color {
+    color: var(--uni-system-yellow, #ffd65a);
+  }
+  /* #ifdef WEB */
+  .rate-interactive:focus-visible {
+    box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+  }
+  /* #endif */
+}
 </style>

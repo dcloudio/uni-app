@@ -59,13 +59,12 @@
 
 	const activeIndex = ref<number>(0)
 	const midButtonClickCount = ref<number>(0)
-	let tabBarStyle = 'border-top: 0px;background-color: rgba(0, 0, 0, 0);'
+	const tabBarStyle = 'border-top: 0px;background-color: rgba(0, 0, 0, 0);'
 	let tabContentHeightFull = true
 	let tabContentStyle = ''
 	// #ifdef MP-ALIPAY
 	tabContentHeightFull = false
 	tabContentStyle = 'flex: 1; min-height: 0px;'
-    tabBarStyle = 'border-top: 0px;background-color: #f5f5f5;'
 	// #endif
 
 	function handleChange(index : number) : void {
@@ -106,6 +105,7 @@
 </script>
 
 <style>
+  @import '../../../common/uni-ui-common.css';
 	page{
 		padding: 0px;
 	}
@@ -154,7 +154,7 @@
 		left: 0;
 		right: 0;
 		bottom: 0;
-		z-index: 9;
+		z-index: 11;
 	}
 	/* #endif */
 

@@ -1,18 +1,18 @@
 <template>
-	<view class="demo-section intro-section">
-		<text class="uni-info">示例按移动端排列：标签在左，输入在右。label-width、label-align 和 border 调整这一行；标签、星号、错误文字用样式类覆盖。</text>
-	</view>
 
-	<view class="demo-section">
+		<text class="uni-info">通过布局属性和样式类定制表单标签、必填标记及错误提示。</text>
+
+
+
 		<text class="uni-h4">属性对照</text>
 		<view class="property-row"><text class="property-name">label-position</text><text class="property-value">left，移动端默认</text></view>
 		<view class="property-row"><text class="property-name">label-width</text><text class="property-value">数字或 CSS 宽度</text></view>
 		<view class="property-row"><text class="property-name">label-align</text><text class="property-value">left / center / right</text></view>
 		<view class="property-row"><text class="property-name">border</text><text class="property-value">控制字段分隔线</text></view>
 		<view class="property-row"><text class="property-name">class / style</text><text class="property-value">直接作用于 uni-forms 外层</text></view>
-	</view>
 
-	<view class="demo-section">
+
+
 		<text class="uni-h4">左侧标签</text>
 		<uni-forms
 			class="left-form-surface"
@@ -30,9 +30,9 @@
 				<uni-easyinput v-model="leftForm.description" placeholder="border 会显示字段分隔线" />
 			</uni-forms-item>
 		</uni-forms>
-	</view>
 
-	<view class="demo-section">
+
+
 		<text class="uni-h4">左侧标签样式</text>
 		<uni-forms
 			ref="topFormRef"
@@ -71,7 +71,7 @@
 		</view>
 		<text class="uni-log status-log">{{ statusText }}</text>
 		<text class="uni-info">本例使用 label-class、required-class、error-message-class。上一例另外使用 content-class。</text>
-	</view>
+
 </template>
 
 <script setup lang="ts">
@@ -110,44 +110,7 @@ function clearTopForm() {
 </script>
 
 <style>
-page {
-	padding: 12px 16px 24px;
-	box-sizing: border-box;
-	--left-surface-background: #f8fbff;
-	--left-label-color: #44546a;
-	--theme-surface-background: #fffaf2;
-	--theme-label-color: #8b5e34;
-}
-
-.intro-section {
-	margin-bottom: 12px;
-}
-
-.demo-section {
-	width: 100%;
-	margin-bottom: 20px;
-	box-sizing: border-box;
-}
-
-.uni-info {
-	line-height: 20px;
-}
-
-.uni-log {
-	width: 100%;
-	line-height: 18px;
-	box-sizing: border-box;
-}
-
-@media (prefers-color-scheme: dark) {
-	page {
-		--left-surface-background: #1c2838;
-		--left-label-color: #d3e0f0;
-		--theme-surface-background: #32281e;
-		--theme-label-color: #f0d0a6;
-	}
-}
-
+  @import '../../../common/uni-ui-common.css';
 .property-row {
 	min-height: 30px;
 	padding: 5px 0;
@@ -155,7 +118,7 @@ page {
 	justify-content: space-between;
 	border-bottom-width: 1px;
 	border-bottom-style: solid;
-	border-bottom-color: var(--uni-separator);
+	border-bottom-color: var(--uni-separator, #e7e7e8);
 }
 
 .property-name {
@@ -163,7 +126,7 @@ page {
 	margin-right: 12px;
 	font-size: 13px;
 	font-weight: bold;
-	color: var(--uni-primary-color);
+	color: var(--uni-primary-color, #007aff);
 }
 
 .property-value {
@@ -171,18 +134,18 @@ page {
 	min-width: 0;
 	font-size: 13px;
 	text-align: right;
-	color: var(--uni-secondary-text);
+	color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
 }
 
 .left-form-surface {
 	padding: 6px 12px;
-	background-color: var(--left-surface-background, #f8fbff);
+	background-color: #f8fbff;
 }
 
 .left-label {
 	font-size: 14px;
 	font-weight: bold;
-	color: var(--left-label-color, #44546a);
+	color: #44546a;
 }
 
 .left-content {
@@ -190,13 +153,13 @@ page {
 }
 
 .theme-form-surface {
-	background-color: var(--theme-surface-background, #fffaf2);
+	background-color: #fffaf2;
 }
 
 .theme-label {
 	font-size: 15px;
 	font-weight: bold;
-	color: var(--theme-label-color, #8b5e34);
+	color: #8b5e34;
 }
 
 .theme-required {
@@ -212,39 +175,59 @@ page {
 
 .button-row {
 	flex-direction: row;
+	flex-wrap: wrap;
 	margin-top: 12px;
 }
 
 .action-button {
+	max-width: 100%;
+	white-space: normal;
+	margin-bottom: 8px;
 	margin-right: 10px;
 	color: #ffffff;
-	background-color: var(--uni-primary-color);
+	background-color: var(--uni-primary-color, #007aff);
 }
 
 .secondary-button {
-	color: var(--uni-text);
-	background-color: var(--uni-button-fill);
+	color: var(--uni-text, #000000);
+	background-color: var(--uni-button-fill, #f8f8f8);
 }
 
 .status-log {
-	color: var(--uni-primary-color);
-	background-color: var(--uni-secondary-bg);
+	color: var(--uni-primary-color, #007aff);
+	background-color: var(--uni-secondary-bg, #f2f2f7);
 }
 
 /* #ifdef WEB */
-.uni-info,
-.uni-log,
 .property-value {
 	word-break: break-all;
 }
-
-@media (min-width: 768px) {
-	page {
-		max-width: 760px;
-		margin-left: auto;
-		margin-right: auto;
-	}
-}
 /* #endif */
+@media (prefers-color-scheme: dark) {
+
+	.left-form-surface {
+		background-color: #1c2838;
+	}
+
+	.left-label {
+		color: #d3e0f0;
+	}
+
+	.theme-form-surface {
+		background-color: #32281e;
+	}
+
+	.theme-label {
+		color: #f0d0a6;
+	}
+
+	.property-row { border-bottom-color: var(--uni-separator, #38383b); }
+	.property-name, .status-log { color: var(--uni-primary-color, #409cff); }
+	.property-value { color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6)); }
+	.action-button { background-color: var(--uni-primary-color, #409cff); }
+	.action-button.secondary-button { color: var(--uni-text, #d1d1d1); }
+	.action-button.secondary-button { background-color: var(--uni-button-fill, #343434); }
+	.status-log { background-color: var(--uni-secondary-bg, #222222); }
+}
 
 </style>

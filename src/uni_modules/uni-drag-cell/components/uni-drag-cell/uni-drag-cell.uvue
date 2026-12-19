@@ -1091,7 +1091,7 @@
 		bottom: 0;
 		height: 56px;
 		border-radius: 0px;
-		background-color: rgba(255, 59, 48, 0.92);
+		background-color: var(--uni-red-del, #cf5148);
 		display: flex;
 		flex-direction: row;
 		align-items: center;
@@ -1101,7 +1101,6 @@
 	}
 
 	.drag-cell-delete-bar-active {
-		background-color: rgba(209, 33, 23, 0.96);
 		transform: scale(1.02);
 	}
 

@@ -1,5 +1,5 @@
 <template>
-	<text class="uni-info">本页默认引用页面同级的本地 Valibot 1.5.0 运行时创建 schema，再通过 uni-forms 的 schema 属性接入；业务项目可以改用 npm 安装。legacy validate.js 示例仍在“完整校验”页面。</text>
+	<text class="uni-info">使用 Valibot schema 校验表单，查看同步、异步与嵌套字段的错误反馈。</text>
 
 	<text class="uni-h4">1. 引入与 schema 组成</text>
 	<text class="code-text">import * as v from './valibot-local.mjs'</text>
@@ -353,38 +353,22 @@ defineExpose({ formData, validateForm, validateAsyncForm, runSafeParse })
 </script>
 
 <style>
-page {
-	padding: 12px 16px 24px;
-	box-sizing: border-box;
-	--tips-background-color: #e6f4ff;
-}
-
-.uni-h4 {
-	margin-top: 24px;
-}
-
-.uni-info {
-	line-height: 20px;
-}
-
-.uni-log,
+  @import '../../../common/uni-ui-common.css';
 .code-text {
 	width: 100%;
 	box-sizing: border-box;
 }
 
-.uni-log {
-	line-height: 18px;
-}
-
 .code-text {
+	white-space: pre-wrap;
+	word-break: break-all;
 	margin: 5px 0;
 	padding: 8px;
 	font-family: monospace;
 	font-size: 12px;
 	line-height: 18px;
-	color: var(--uni-primary-color);
-	background-color: var(--uni-secondary-bg);
+	color: var(--uni-primary-color, #007aff);
+	background-color: var(--uni-secondary-bg, #f2f2f7);
 	border-radius: 4px;
 }
 
@@ -393,27 +377,28 @@ page {
 	flex: 1;
 	width: 100%;
 	font-size: 14px;
-	color: var(--uni-text);
+	color: var(--uni-text, #000000);
 	box-sizing: border-box;
-	background-color: var(--uni-field-fill);
+	background-color: var(--uni-field-fill, #ffffff);
 }
 
 .native-input {
-	min-height: 38px;
-	padding: 0 10px;
+	height: var(--uni-field-min-height, 32px);
+	min-height: var(--uni-field-min-height, 32px);
+	padding: 0 var(--uni-field-padding-left, 8px);
 	border-width: 1px;
 	border-style: solid;
-	border-color: var(--uni-border);
-	border-radius: 4px;
+	border-color: var(--uni-border, #e5e5e5);
+	border-radius: var(--uni-field-border-radius, 5px);
 }
 
 .native-textarea {
 	min-height: 76px;
-	padding: 8px 10px;
+	padding: 8px var(--uni-field-padding-left, 8px);
 	border-width: 1px;
 	border-style: solid;
-	border-color: var(--uni-border);
-	border-radius: 4px;
+	border-color: var(--uni-border, #e5e5e5);
+	border-radius: var(--uni-field-border-radius, 5px);
 }
 
 .choice-list {
@@ -422,14 +407,18 @@ page {
 }
 
 .choice-item {
-	padding: 7px 12px;
+	padding: 6px 11px;
+	border-width: 1px;
+	border-style: solid;
+	border-color: transparent;
+	box-sizing: border-box;
 	margin: 0 8px 8px 0;
 	border-radius: 14px;
-	background-color: var(--uni-button-fill);
+	background-color: var(--uni-button-fill, #f8f8f8);
 }
 
 .choice-active {
-	background-color: var(--tips-background-color, #d9edff);
+	border-color: var(--uni-primary-color, #007aff);
 }
 
 /* #ifdef WEB */
@@ -440,7 +429,7 @@ page {
 
 .choice-text {
 	font-size: 13px;
-	color: var(--uni-text);
+	color: var(--uni-text, #000000);
 }
 
 .button-grid {
@@ -451,35 +440,37 @@ page {
 }
 
 .action-button {
+	max-width: 100%;
+	white-space: normal;
 	width: 49%;
 	margin: 0 0 8px;
 	color: #ffffff;
-	background-color: var(--uni-primary-color);
+	background-color: var(--uni-primary-color, #007aff);
 }
 
 .secondary-button {
-	color: var(--uni-text);
-	background-color: var(--uni-button-fill);
+	color: var(--uni-text, #000000);
+	background-color: var(--uni-button-fill, #f8f8f8);
 }
-
-/* #ifdef WEB */
-.uni-log,
-.code-text {
-	word-break: break-all;
-}
-
-@media (min-width: 768px) {
-	page {
-		max-width: 760px;
-		margin-left: auto;
-		margin-right: auto;
-	}
-}
-/* #endif */
 
 @media (prefers-color-scheme: dark) {
-	page {
-		--tips-background-color: #0b1b3a;
+
+	.native-input,
+	.native-textarea {
+		background-color: var(--uni-field-fill, #232323);
+		border-color: var(--uni-border, #383838);
+		color: var(--uni-text, #d1d1d1);
 	}
+
+	.choice-active {
+		border-color: var(--uni-primary-color, #409cff);
+	}
+
+	.code-text { color: var(--uni-primary-color, #409cff); }
+	.code-text { background-color: var(--uni-secondary-bg, #222222); }
+	.choice-item, .action-button.secondary-button { background-color: var(--uni-button-fill, #343434); }
+	.choice-text, .action-button.secondary-button { color: var(--uni-text, #d1d1d1); }
+	.action-button { background-color: var(--uni-primary-color, #409cff); }
 }
+
 </style>

@@ -2,15 +2,15 @@
 	<text class="uni-h4">当前时间不同格式</text>
 	<view class="row">
 		<text class="row-label">date</text>
-		<uni-time-format :timestamp="data.currentTimestamp" format="date"></uni-time-format>
+		<uni-time-format class="time-value" :timestamp="data.currentTimestamp" format="date"></uni-time-format>
 	</view>
 	<view class="row">
 		<text class="row-label">time</text>
-		<uni-time-format :timestamp="data.currentTimestamp" format="time"></uni-time-format>
+		<uni-time-format class="time-value" :timestamp="data.currentTimestamp" format="time"></uni-time-format>
 	</view>
 	<view class="row">
 		<text class="row-label">datetime</text>
-		<uni-time-format :timestamp="data.currentTimestamp" format="datetime"></uni-time-format>
+		<uni-time-format class="time-value" :timestamp="data.currentTimestamp" format="datetime"></uni-time-format>
 	</view>
 
 	<text class="uni-h4">输入时间动态计算相对时间</text>
@@ -25,41 +25,41 @@
 	</view>
 	<view class="row">
 		<text class="row-label">输出相对时间</text>
-		<uni-time-format :timestamp="inputRelativeTimestamp" format="relative"></uni-time-format>
+		<uni-time-format class="time-value" :timestamp="inputRelativeTimestamp" format="relative"></uni-time-format>
 	</view>
 
 	<text class="uni-h4">固定 5 分支示例（不随输入变化）</text>
 	<view class="row">
 		<text class="row-label">刚刚</text>
-		<uni-time-format :timestamp="fixedJustNowTimestamp" format="relative"></uni-time-format>
+		<uni-time-format class="time-value" :timestamp="fixedJustNowTimestamp" format="relative"></uni-time-format>
 	</view>
 	<view class="row">
 		<text class="row-label">分钟前</text>
-		<uni-time-format :timestamp="fixedFiveMinutesAgoTimestamp" format="relative"></uni-time-format>
+		<uni-time-format class="time-value" :timestamp="fixedFiveMinutesAgoTimestamp" format="relative"></uni-time-format>
 	</view>
 	<view class="row">
 		<text class="row-label">小时前</text>
-		<uni-time-format :timestamp="fixedHourBranchTimestamp" format="relative"></uni-time-format>
+		<uni-time-format class="time-value" :timestamp="fixedHourBranchTimestamp" format="relative"></uni-time-format>
 	</view>
 	<view class="row">
 		<text class="row-label">昨天 HH:mm</text>
-		<uni-time-format :timestamp="fixedYesterdayTimestamp" format="relative"></uni-time-format>
+		<uni-time-format class="time-value" :timestamp="fixedYesterdayTimestamp" format="relative"></uni-time-format>
 	</view>
 	<view class="row">
 		<text class="row-label">超过昨天</text>
-		<uni-time-format :timestamp="fixedOlderThanYesterdayTimestamp" format="relative"></uni-time-format>
+		<uni-time-format class="time-value" :timestamp="fixedOlderThanYesterdayTimestamp" format="relative"></uni-time-format>
 	</view>
 	<text class="uni-info">固定示例基于页面打开时刻计算，不随输入变化。</text>
 
 	<text class="uni-h4">秒级时间戳自动换算</text>
 	<view class="row">
 		<text class="row-label">timestamp(s)</text>
-		<uni-time-format :timestamp="secondTimestamp" format="datetime"></uni-time-format>
+		<uni-time-format class="time-value" :timestamp="secondTimestamp" format="datetime"></uni-time-format>
 	</view>
 
 	<text class="uni-h4">非法时间戳</text>
 	<view class="row">
-		<uni-time-format :timestamp="data.invalidTimestamp" format="datetime"></uni-time-format>
+		<uni-time-format class="time-value" :timestamp="data.invalidTimestamp" format="datetime"></uni-time-format>
 	</view>
 	<text class="uni-info">非法时间会显示为空字符串。</text>
 </template>
@@ -183,33 +183,71 @@
 </script>
 
 <style>
-  .input-block {
+  @import '../../../common/uni-ui-common.css';
+.input-block {
     margin-top: 8px;
     margin-bottom: 8px;
   }
 
   .datetime-input {
+    width: 100%;
+    box-sizing: border-box;
     margin-top: 8px;
     margin-bottom: 6px;
     border-width: 1px;
     border-style: solid;
-    border-color: var(--uni-border);
-		background-color: var(--uni-field-fill);
-    height: 38px;
-    padding-left: 10px;
-    padding-right: 10px;
+    border-color: var(--uni-border, #e5e5e5);
+    border-radius: var(--uni-field-border-radius, 5px);
+    background-color: var(--uni-field-fill, #ffffff);
+    height: var(--uni-field-min-height, 32px);
+    min-height: var(--uni-field-min-height, 32px);
+    padding-left: var(--uni-field-padding-left, 8px);
+    padding-right: var(--uni-field-padding-left, 8px);
+    font-size: 14px;
   }
 
   .row {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     margin-top: 8px;
   }
 
   .row-label {
+    margin-right: 12px;
     font-size: 14px;
-		color: var(--uni-secondary-text);
+    color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
   }
 
+  .time-value {
+    max-width: 100%;
+    line-height: 18px;
+    white-space: normal;
+    word-break: break-all;
+  }
+
+  /* #ifdef WEB */
+  .datetime-input:has(:focus-visible) {
+    box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+  }
+  /* #endif */
+
+  @media (prefers-color-scheme: dark) {
+
+    .row-label {
+      color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
+    }
+
+    .datetime-input {
+      border-color: var(--uni-border, #383838);
+      background-color: var(--uni-field-fill, #232323);
+    }
+
+    /* #ifdef WEB */
+    .datetime-input:has(:focus-visible) {
+      box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+    }
+    /* #endif */
+  }
 </style>
