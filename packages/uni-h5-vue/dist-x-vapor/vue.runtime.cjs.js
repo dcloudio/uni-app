@@ -12221,11 +12221,35 @@ function normalizeExternalClasses(value) {
 	const normalized = (0, _vue_shared.normalizeClass)(value);
 	return normalized ? "^" + normalized.replace(/\s+/g, " ^") : "";
 }
-function resolveExternalClass(el, value) {
-	if (!value || value.indexOf("^") === -1) return value;
+function usesScope(bindings, id) {
+	return !!(bindings.own && bindings.own.scopes.includes(id) || bindings.attrs && bindings.attrs.scopes.includes(id) || bindings.hover && bindings.hover.scopes.includes(id));
+}
+function retainRootScopeIds(el, ids) {
+	const bindings = el.$externalClass;
+	if (!bindings) return;
+	for (const key in bindings) {
+		const binding = bindings[key];
+		if (!binding) continue;
+		const scopes = binding.scopes;
+		for (let i = scopes.length - 1; i >= 0; i--) if (ids.includes(scopes[i])) scopes.splice(i, 1);
+	}
+}
+function releaseScopes(el, bindings, scopes) {
+	for (const id of scopes) if (!usesScope(bindings, id)) el.removeAttribute(id);
+}
+function resolveExternalClass(el, value, source = "own") {
+	const bindings = el.$externalClass;
+	const cached = bindings && bindings[source];
+	if (!value || value.indexOf("^") === -1) {
+		if (bindings && cached) {
+			bindings[source] = void 0;
+			releaseScopes(el, bindings, cached.scopes);
+			if (!bindings.own && !bindings.attrs && !bindings.hover) el.$externalClass = void 0;
+		}
+		return value;
+	}
 	const effect = activeSub;
 	const owner = effect && effect.ctx && effect.ctx.slotOwner || getScopeOwner();
-	const cached = el.$externalClass;
 	if (cached && cached.raw === value && cached.owner === owner) return cached.value;
 	let maxLevel = 0;
 	const classes = value.split(/\s+/);
@@ -12241,21 +12265,35 @@ function resolveExternalClass(el, value) {
 	}
 	classes.length = length;
 	const result = classes.join(" ");
+	if (cached && cached.owner === owner && cached.level === maxLevel) {
+		cached.raw = value;
+		cached.value = result;
+		return result;
+	}
+	const active = bindings || (el.$externalClass = Object.create(null));
+	const scopes = classes;
+	scopes.length = 0;
 	let current = owner && owner.uniScopeOwner;
 	let count = 0;
 	while (current && count < maxLevel) {
-		const type = current.type;
-		if (type.__scopeId) {
-			if (!el.hasAttribute(type.__scopeId)) el.setAttribute(type.__scopeId, "");
+		const id = current.type.__scopeId;
+		if (id) {
+			if (!el.hasAttribute(id)) {
+				el.setAttribute(id, "");
+				scopes.push(id);
+			} else if (usesScope(active, id)) scopes.push(id);
 			count++;
 		}
 		current = current.uniScopeOwner;
 	}
-	el.$externalClass = {
+	active[source] = {
 		raw: value,
 		value: result,
-		owner
+		owner,
+		level: maxLevel,
+		scopes
 	};
+	if (cached) releaseScopes(el, active, cached.scopes);
 	return result;
 }
 function resolveExternalClassProp(propsValues, key, value) {
@@ -13195,7 +13233,8 @@ function setDOMProp(el, key, value, forceHydrate = true, attrName) {
 function setClass(el, value, isSVG = false, isNormalized = false) {
 	if (!isNormalized) value = (0, _vue_shared.normalizeClass)(value);
 	const cacheKey = el.$root ? isApplyingFallthroughProps ? "$clsi$" : "$clsi" : "$cls";
-	if (value !== el[cacheKey]) value = resolveExternalClass(el, value);
+	const source = cacheKey === "$clsi$" ? "attrs" : "own";
+	if (value !== el[cacheKey] || el.$externalClass && el.$externalClass[source]) value = resolveExternalClass(el, value, source);
 	const isRoot = !!el.$root;
 	let isInitial = false;
 	if (isRoot) {
@@ -13237,7 +13276,7 @@ function setClassName(el, flags, cls, prefix = "", suffix = "") {
 	} else for (let i = 0, bit = 1; i < cls.length; i++, bit <<= 1) if (flags & bit) value += cls[i];
 	if (!prefix && value.charCodeAt(0) === 32) value = value.slice(1);
 	if (suffix) value = value ? `${value} ${suffix}` : suffix;
-	if (el.$root || isHydrating || value.indexOf("^") !== -1) setClass(el, value, false, true);
+	if (el.$root || isHydrating || el.$externalClass && el.$externalClass.own || value.indexOf("^") !== -1) setClass(el, value, false, true);
 	else if (el.$hoverUpdateClass) {
 		el.$cls = value;
 		el.$hoverUpdateClass();
@@ -14504,6 +14543,7 @@ function applyRootScopeIds(block, ids) {
 	rootIds = ids;
 	const root = getRootElement(block, rootIdsVisitor);
 	rootIds = null;
+	if (root) retainRootScopeIds(root, ids);
 	if (root && (!isHydrating || isRecreatedNode(root))) {
 		if (ids.includes(_vue_shared.UNI_APP_SCOPE_ID)) {
 			for (let i = 0; i < ids.length; i++) if (!root.hasAttribute(ids[i])) root.setAttribute(ids[i], "");
@@ -22857,9 +22897,11 @@ function applyHover(el, hoverClass, stopPropagation, startTime, stayTime, baseCl
 	if (startTime === void 0) startTime = 50;
 	if (stayTime === void 0) stayTime = 400;
 	let state = states.get(el);
-	if (state && state.cls === hoverClass && hoverClass !== "none" && state.stop === stopPropagation && state.start === startTime && state.stay === stayTime) return;
+	const externalHover = el.$externalClass && el.$externalClass.hover;
+	if (state && state.cls === hoverClass && !externalHover && hoverClass !== "none" && state.stop === stopPropagation && state.start === startTime && state.stay === stayTime) return;
 	if ((0, _vue_shared.isArray)(hoverClass)) hoverClass = (0, _vue_shared.normalizeClass)(hoverClass);
-	const cls = typeof hoverClass === "string" && hoverClass !== "none" ? resolveExternalClass(el, hoverClass.trim()) : "";
+	const raw = typeof hoverClass === "string" && hoverClass !== "none" ? hoverClass.trim() : "";
+	const cls = raw || externalHover ? resolveExternalClass(el, raw, "hover") : "";
 	if (!state && !cls) return;
 	const start = duration(startTime, 50);
 	const stay = duration(stayTime, 400);

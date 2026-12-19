@@ -420,7 +420,20 @@ type RootMeta = {
 export declare function template(html: string, flags?: number, ns?: Namespace): () => Node & {
   $root?: () => RootMeta;
 };
-type TargetElement = Element & {
+type ClassSource = "own" | "attrs" | "hover";
+type ClassBinding = {
+  raw: string;
+  value: string;
+  owner: unknown;
+  level: number;
+  scopes: string[];
+};
+type ClassBindings = Partial<Record<ClassSource, ClassBinding>>;
+type ExternalClassElement = Element & {
+  $externalClass?: ClassBindings;
+};
+export declare function resolveExternalClass(el: ExternalClassElement, value: string, source?: ClassSource): string;
+type TargetElement = ExternalClassElement & {
   $root?: () => RootMeta;
   $html?: string;
   $cls?: string | null;
@@ -882,14 +895,6 @@ export declare const VaporTransitionGroup: DefineVaporComponent<{}, string, Tran
 type ApplyTransitionHooksFn = (block: Block, hooks: VaporTransitionHooks, owner?: VaporFragment) => VaporTransitionHooks;
 export declare let applyTransitionHooks: ApplyTransitionHooksFn;
 export declare let isTransitionEnabled: boolean;
-type ExternalClassElement = Element & {
-  $externalClass?: {
-    raw: string;
-    value: string;
-    owner: unknown;
-  };
-};
-export declare function resolveExternalClass(el: ExternalClassElement, value: string): string;
 export { extend, isHydrating as isVaporHydrating };
 // fixed by uts：模块内兼容 UTS TypeScript 5.2，不污染全局 NoInfer。
 type NoInfer<T> = [T][T extends any ? 0 : never]

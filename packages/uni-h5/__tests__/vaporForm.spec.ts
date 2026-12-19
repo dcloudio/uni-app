@@ -709,6 +709,12 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
         expect(root.matches('.new-input[data-v-page]')).toBe(true)
         expect(root.classList.contains('custom-input')).toBe(false)
       }
+      inputClass.value = ''
+      await vue.nextTick()
+      for (const root of roots) {
+        expect(root.hasAttribute('data-v-page')).toBe(false)
+        expect(root.hasAttribute('data-v-field')).toBe(true)
+      }
     }
   )
 
