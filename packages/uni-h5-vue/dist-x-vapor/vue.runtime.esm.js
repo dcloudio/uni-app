@@ -12446,7 +12446,7 @@ function resolveExternalClass(el, value) {
 	let count = 0;
 	while (current && count < maxLevel) {
 		const type = current.type;
-		if (!type.__reserved && type.__scopeId) {
+		if (type.__scopeId) {
 			if (!el.hasAttribute(type.__scopeId)) el.setAttribute(type.__scopeId, "");
 			count++;
 		}
@@ -12643,7 +12643,7 @@ function getPropsProxyHandlers(comp) {
 		if (isAttr(key)) {
 			const instance = target.i;
 			trackPropsValue(instance, key);
-			if (hasOwn(instance.propsValues, key)) return instance.propsValues[key];
+			if (hasOwn(instance.propsValues, key)) return readAttrValue(instance, key);
 		}
 		return Object.prototype[key];
 	};
@@ -12675,14 +12675,26 @@ function getPropsProxyHandlers(comp) {
 	});
 	return comp.__propsHandlers = [propsHandlers, attrsHandlers];
 }
-function readFallthroughAttrs(instance) {
+const MARKED_CLASS = Symbol();
+function readAttrValue(instance, key, toElement = false) {
+	const values = instance.propsValues;
+	const value = values[key];
+	if (key === "class" && instance.scopeId && isString(value) && (!toElement || value.indexOf("^") !== -1)) {
+		const cached = values[MARKED_CLASS];
+		if (cached !== void 0) return cached;
+		const externalClasses = instance.type.__externalClasses;
+		if (!externalClasses || !externalClasses.has(key)) return values[MARKED_CLASS] = normalizeExternalClasses(value);
+	}
+	return value;
+}
+function readFallthroughAttrs(instance, toElement) {
 	trackPropsValue(instance, ATTRS);
 	const propsOptions = normalizePropsOptions(instance.type)[0];
 	const values = instance.propsValues;
 	let attrs;
 	for (const key in values) if (!propsOptions || !hasOwn(propsOptions, key)) {
 		if (!attrs) attrs = Object.create(null);
-		if (!propsOptions || !isModelListener(key) || !(key.slice(9) in propsOptions)) attrs[key] = values[key];
+		if (!propsOptions || !isModelListener(key) || !(key.slice(9) in propsOptions)) attrs[key] = readAttrValue(instance, key, toElement);
 	}
 	return attrs || EMPTY_OBJ;
 }
@@ -12843,6 +12855,10 @@ function trackPropsValue(instance, key) {
 	trackDep(dep, instance.propsValues, key);
 }
 function triggerPropsValue(instance, key, newValue, oldValue) {
+	if (key === "class") {
+		const values = instance.propsValues;
+		if (values[MARKED_CLASS] !== void 0) values[MARKED_CLASS] = void 0;
+	}
 	const deps = instance.propsDeps;
 	if (deps) {
 		const dep = deps.get(key);
@@ -13031,7 +13047,7 @@ function updateProps(instance, rawValues, propsToUpdate) {
 			if (isOn(key) && !(isAsyncComponentEnabled && isAsyncWrapper(instance))) instance.hasVNodeHooks = true;
 			continue;
 		}
-		let value = rawValues[key];
+		const value = rawValues[key];
 		const camelKey = camelize$1(key);
 		const isAttr = !options || !hasOwn(options, camelKey);
 		if (!isAttr) {
@@ -13042,7 +13058,6 @@ function updateProps(instance, rawValues, propsToUpdate) {
 				continue;
 			}
 		} else if (isEmitListener(emitsOptions, key)) continue;
-		else if (key === "class" && isString(value) && (instance.scopeId || value.indexOf("^") !== -1) && !instance.type.__reserved && !(instance.type.__externalClasses && instance.type.__externalClasses.has(key))) value = normalizeExternalClasses(value);
 		if (present) present[key] = true;
 		setPropValue(instance, key, value, isInitial, isAttr);
 	}
@@ -15830,8 +15845,8 @@ function shouldUseFunctionalFallthrough(component) {
 * VDOM decides whether to merge props before filtering model listeners.
 * EMPTY_OBJ skips merging; an empty filtered object still requires it.
 */
-function resolveFallthroughAttrs(owner) {
-	const attrs = isVaporComponent(owner) ? readFallthroughAttrs(owner) : owner.attrs;
+function resolveFallthroughAttrs(owner, toElement = false) {
+	const attrs = isVaporComponent(owner) ? readFallthroughAttrs(owner, toElement) : owner.attrs;
 	return shouldUseFunctionalFallthrough(owner.type) ? getFunctionalFallthrough(attrs) || EMPTY_OBJ : attrs;
 }
 let resolveFallthroughPatch;
@@ -16407,7 +16422,7 @@ function applyFallthroughAttrs(block, owner, scope) {
 		else if (isTransitionEnabled && isVaporTransition(owner.type)) adoptRoot(root);
 		const isSVG = root.namespaceURI === svgNS;
 		const patch = resolveFallthroughPatch && !isSVG && isVaporComponent(owner) && resolveFallthroughPatch(root, owner.rawProps.$ || owner.inputScope ? void 0 : owner.rawProps) || patchDynamicProps;
-		const apply = () => applyFallthroughProps(root, resolveFallthroughAttrs(owner), isSVG, patch);
+		const apply = () => applyFallthroughProps(root, resolveFallthroughAttrs(owner, true), isSVG, patch);
 		const run = owner.hasFallthrough === 1 ? apply : () => renderEffect(apply);
 		scope ? scope.run(run) : run();
 	} else if (!!(process.env.NODE_ENV !== "production")) {
