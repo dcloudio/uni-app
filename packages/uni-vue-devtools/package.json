@@ -1,6 +1,6 @@
 {
   "name": "@dcloudio/uni-vue-devtools",
-  "version": "3.0.0-alpha-5040120261218001",
+  "version": "3.0.0-alpha-5040120261219001",
   "description": "uni-vue-devtools",
   "module": "dist/runtime.es.js",
   "files": [
