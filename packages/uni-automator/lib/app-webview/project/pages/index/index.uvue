@@ -61,6 +61,102 @@
 	  webviewContext.value!.evalJS(`onPostMessageFromUniXWebView(${id},${JSON.stringify(res)},${JSON.stringify(error)})`)
 	}
 
+  let activeScreenshotId : number = 0
+
+  const finishScreenshot = (id : number, res : any | null, error : string) => {
+    if (activeScreenshotId != id) return
+    // 读取图片文件也属于本次截图操作，只有真正结束后才释放外层截图状态。
+    activeScreenshotId = 0
+    callback(id, res, error)
+  }
+
+  const captureScreenshot = (id : number) => {
+    if (activeScreenshotId != id) return
+    try {
+      (instance as Page).$viewToTempFilePath({
+        id: 'webview',
+        offsetY: `${safeAreaTop.value + 44}`,
+        overwrite: true,
+        wholeContent: true,
+        success: (res) => {
+          try {
+            const fileManager = uni.getFileSystemManager()
+            fileManager.readFile({
+              encoding: 'base64',
+              filePath: res.tempFilePath,
+              success: (readFileRes) => {
+                finishScreenshot(id, { data: readFileRes.data }, '')
+              },
+              fail: (error) => {
+                finishScreenshot(id, '', error.errMsg)
+              },
+            } as ReadFileOptions)
+          } catch (e) {
+            console.log('read screenshot failed', e)
+            finishScreenshot(id, '', 'read screenshot failed')
+          }
+        },
+        fail: (res) => {
+          finishScreenshot(id, '', res.errMsg)
+        }
+      })
+    } catch (e) {
+      console.log('captureScreenshot failed', e)
+      finishScreenshot(id, '', 'captureScreenshot failed')
+    }
+  }
+
+  // #ifdef APP
+  function waitForWebviewContentHeight(
+    id : number,
+    minHeight : number,
+    maxHeight : number,
+    previousHeight : number,
+    deadline : number,
+    readySince : number,
+    captureWhenReady : boolean
+  ) : void {
+    if (captureWhenReady && activeScreenshotId != id) return
+    if (!captureWhenReady && activeScreenshotId != 0) {
+      callback(id, '', 'WebView screenshot is still running')
+      return
+    }
+    let contentHeight : number = 0
+    try {
+      // 三端统一使用 WebViewContext 的公共 API，单位为 H5 CSS 像素。
+      contentHeight = webviewContext.value?.getContentHeight() ?? 0
+    } catch (e) {
+      // WebViewContext 可能尚未就绪，继续等待直到超时。
+    }
+    const now = Date.now()
+    // 不接受超过目标范围的旧缓存，也不能把展开前的基线高度当作本次更新。
+    const ready = contentHeight > 0 &&
+      contentHeight >= minHeight - 1 &&
+      (maxHeight <= 0 || contentHeight <= maxHeight + 1) &&
+      (previousHeight <= 0 || contentHeight > previousHeight)
+    const stableSince = ready ? (readySince < 0 ? now : readySince) : -1
+    // 在真正截图前再次检查高度，确保整个绘制等待期间都满足条件。
+    if (ready && now - stableSince >= 100) {
+      if (captureWhenReady) {
+        captureScreenshot(id)
+      } else {
+        callback(id, { contentHeight: contentHeight }, '')
+      }
+    } else if (now >= deadline) {
+      const error = `WebView contentHeight timeout: ${contentHeight}, expected ${minHeight}-${maxHeight}, previous ${previousHeight}`
+      if (captureWhenReady) {
+        finishScreenshot(id, '', error)
+      } else {
+        callback(id, '', error)
+      }
+    } else {
+      setTimeout(() => {
+        waitForWebviewContentHeight(id, minHeight, maxHeight, previousHeight, deadline, stableSince, captureWhenReady)
+      }, 50)
+    }
+  }
+  // #endif
+
   const message = (msg: UniWebViewMessageEvent) => {
     // #ifdef APP
     const data = msg.detail.data[0];
@@ -85,31 +181,32 @@
       initAutomator()
     } else {
       console.log(id, action, args)
-      if (action == 'captureScreenshot') {
-        // 调用截图
-        (instance as Page).$viewToTempFilePath({
-          id: 'webview',
-          offsetY: `${safeAreaTop.value + 44}`,
-          overwrite: true,
-          wholeContent: true,
-          success: (res) => {
-            const fileManager = uni.getFileSystemManager()
-            fileManager.readFile({
-              encoding: 'base64',
-              filePath: res.tempFilePath,
-              success: (readFileRes) => {
-                callback(id, { data: readFileRes.data }, '')
-              },
-              fail: (error) => {
-                callback(id, '', error.errMsg)
-              },
-            } as ReadFileOptions)
-
-          },
-          fail: (res) => {
-            callback(id, '', res.errMsg)
+      if (action == 'prepareCaptureScreenshot' || action == 'captureScreenshot') {
+        if (activeScreenshotId != 0) {
+          if (activeScreenshotId != id) {
+            callback(id, '', 'WebView screenshot is still running')
           }
-        })
+          return
+        }
+        const shouldCapture = action == 'captureScreenshot'
+        if (shouldCapture) {
+          activeScreenshotId = id
+        }
+        // #ifdef APP
+        const screenshotArgs = args as UTSJSONObject | null
+        const minHeight = (screenshotArgs?.['webviewContentHeight'] as number | null) ?? 0
+        const maxHeight = (screenshotArgs?.['webviewContentHeightMax'] as number | null) ?? 0
+        const previousHeight = (screenshotArgs?.['webviewContentHeightBefore'] as number | null) ?? 0
+        if (minHeight > 0) {
+          waitForWebviewContentHeight(id, minHeight, maxHeight, previousHeight, Date.now() + 2000, -1, shouldCapture)
+          return
+        }
+        // #endif
+        if (shouldCapture) {
+          captureScreenshot(id)
+        } else {
+          callback(id, '', 'WebView content height unavailable')
+        }
       }
     }
   }
