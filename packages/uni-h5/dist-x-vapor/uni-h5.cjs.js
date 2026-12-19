@@ -1761,7 +1761,7 @@ const vaporProps$1 = /* @__PURE__ */ shared.extend({}, props$8, {
 const Input = /* @__PURE__ */ defineBuiltInComponent({
   name: "Input",
   props: vaporProps$1,
-  externalClasses: ["class", "placeholder-class"],
+  externalClasses: ["placeholder-class"],
   inheritAttrs: false,
   // 原生 change 由 useField 拦截，避免在原生根节点上额外调用组件监听器。
   emits: ["change", ...emits$2],
@@ -2119,7 +2119,7 @@ const indexVapor$7 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Textarea",
   props: vaporProps,
   emits: emits$1,
-  externalClasses: ["class", "placeholder-class"],
+  externalClasses: ["placeholder-class"],
   inheritAttrs: false,
   rootElement: {
     name: "uni-textarea",
@@ -5512,8 +5512,6 @@ const indexVapor$5 = /* @__PURE__ */ defineBuiltInComponent({
     return root;
   }
 });
-Vue.template("<div><!> ", 1);
-Vue.template("<div uni-movable-view uni-view><!> ", 1);
 function removeDOCTYPE(html) {
   return html.replace(/<\?xml.*\?>\n/, "").replace(/<!doctype.*>\n/, "").replace(/<!DOCTYPE.*>\n/, "");
 }
