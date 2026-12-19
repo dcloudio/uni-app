@@ -6,7 +6,7 @@
 
 html,
 body {
-  font-family: -apple-system, HelveticaNeue;
+  font-family: Arial, sans-serif;
   overscroll-behavior: none;
   overflow: hidden;
 }
