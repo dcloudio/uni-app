@@ -55,6 +55,8 @@ uni-app div:where(.uni-button) {
 }
 
 .uni-button-loading-icon.uni-button-loading-color-inherit {
+  /* loading 内层 view 默认使用 --uni-text，让 currentColor 跟随按钮文字。 */
+  --uni-text: currentColor;
   color: inherit;
   border-color: currentColor;
 }
@@ -139,6 +141,7 @@ uni-app div:where(.uni-button) {
   color: #ffffff;
 }
 
+/* 默认镂空配色使用单类选择器，允许页面 class 和自定义 hover-class 覆盖。 */
 .uni-button-view-plain {
   color: #353535;
 
@@ -150,22 +153,6 @@ uni-app div:where(.uni-button) {
   border-color: var(--uni-button-plain-hover-color, #353535);
 
   background-color: transparent;
-}
-
-.uni-button.uni-button-view-plain {
-  background-color: transparent;
-}
-
-.uni-button.uni-button-view-plain.uni-button-type-default_view {
-  border-color: #353535;
-
-  border-color: var(--uni-button-plain-hover-color, #353535);
-}
-
-.uni-button.uni-button-view-plain.uni-button-type-default_text {
-  color: #353535;
-
-  color: var(--uni-button-plain-hover-color, #353535);
 }
 
 .uni-button.uni-button-view-plain.uni-button-type-primary_view {
@@ -400,18 +387,12 @@ uni-app div:where(.uni-button) {
     color: rgba(255, 255, 255, 0.2);
   }
 
-  .uni-button.uni-button-view-plain.uni-button-type-default_view {
+  .uni-button-view-plain {
+    color: #d6d6d6;
     border-color: #d6d6d6;
 
-    border-color: var(--uni-button-plain-hover-color, #d6d6d6);
-
-    background-color: transparent;
-  }
-
-  .uni-button.uni-button-view-plain.uni-button-type-default_text {
-    color: #d6d6d6;
-
     color: var(--uni-button-plain-hover-color, #d6d6d6);
+    border-color: var(--uni-button-plain-hover-color, #d6d6d6);
   }
 
   .uni-button.uni-button-view-plain.uni-button-type-default_view.uni-button-view_plain_default_hover {

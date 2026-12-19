@@ -711,6 +711,8 @@
 
   /* #ifdef WEB */
   .uni-button-loading-icon.uni-button-loading-color-inherit {
+    /* loading 内层 view 默认使用 --uni-text，让 currentColor 跟随按钮文字。 */
+    --uni-text: currentColor;
     color: inherit;
     border-color: currentColor;
   }
@@ -796,6 +798,7 @@
     color: #ffffff;
   }
 
+  /* 默认镂空配色使用单类选择器，允许页面 class 和自定义 hover-class 覆盖。 */
   .uni-button-view-plain {
     color: #353535;
     /* #ifdef WEB */
@@ -807,24 +810,6 @@
     border-color: var(--uni-button-plain-hover-color, #353535);
     /* #endif */
     background-color: transparent;
-  }
-
-  .uni-button.uni-button-view-plain {
-    background-color: transparent;
-  }
-
-  .uni-button.uni-button-view-plain.uni-button-type-default_view {
-    border-color: #353535;
-    /* #ifdef WEB */
-    border-color: var(--uni-button-plain-hover-color, #353535);
-    /* #endif */
-  }
-
-  .uni-button.uni-button-view-plain.uni-button-type-default_text {
-    color: #353535;
-    /* #ifdef WEB */
-    color: var(--uni-button-plain-hover-color, #353535);
-    /* #endif */
   }
 
   .uni-button.uni-button-view-plain.uni-button-type-primary_view {
@@ -1068,28 +1053,19 @@
       color: rgba(255, 255, 255, 0.2);
     }
 
-    .uni-button.uni-button-view-plain.uni-button-type-default_view {
+    .uni-button-view-plain {
+      color: #d6d6d6;
       border-color: #d6d6d6;
       /* #ifdef WEB */
+      color: var(--uni-button-plain-hover-color, #d6d6d6);
       border-color: var(--uni-button-plain-hover-color, #d6d6d6);
       /* #endif */
-      background-color: transparent;
-    }
-
-    .uni-button.uni-button-view-plain.uni-button-type-default_text {
-      color: #d6d6d6;
-      /* #ifdef WEB */
-      color: var(--uni-button-plain-hover-color, #d6d6d6);
-      /* #endif */
-    }
-
-    /* #ifdef APP */
-    /* 按下态从按钮本身读取当前主题，避免切换主题后沿用旧的 hover-class 配色。 */
-    .uni-button-view-plain {
+      /* #ifdef APP */
+      /* 按下态从按钮本身读取当前主题，避免切换主题后沿用旧的 hover-class 配色。 */
       --uni-button-plain-pressed-color: rgba(150, 150, 150, 0.6);
       --uni-button-plain-pressed-bg: rgba(50, 50, 50, 0.2);
+      /* #endif */
     }
-    /* #endif */
 
     /* #ifdef WEB */
     .uni-button.uni-button-view-plain.uni-button-type-default_view.uni-button-view_plain_default_hover {
