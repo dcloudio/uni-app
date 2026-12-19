@@ -2,8 +2,29 @@
 
 uni-app x 从4.61+起支持纯血鸿蒙，即Harmony next。
 
-将uni-app x代码编译为运行在ArkTS引擎上代码，生成鸿蒙原生应用。
+## 不同版本运行时说明
 
+**VDOM版**
+
+- 页面脚本运行在ArkTS引擎内。
+- uni-app运行时真实包名为`@dcloudio/uni-app-x-runtime`。仅在UTS插件混编的ETS代码内会用到此包名，uts文件内请使用`@dcloudio/uni-runtime`，编译器会自动替换。
+
+**蒸汽模式ArkTS运行时版**
+
+- 页面脚本运行在ArkTS引擎内。
+- uni-app运行时真实包名为`@dcloudio/uni-app-x-vapor-runtime`。仅在UTS插件混编的ETS代码内会用到此包名，uts文件内请使用`@dcloudio/uni-runtime`，编译器会自动替换。
+
+**蒸汽模式JSVM运行时版**
+
+> 新增于 HBuilderX 5.41
+
+- 页面脚本运行在JSVM内，和UTS插件在不同环境，页面调用UTS插件时需要经过通道转化。
+- uni-app运行时真实包名为`@dcloudio/uni-app-x-vapor-runtime-jsvm`。仅在UTS插件混编的ETS代码内会用到此包名，uts文件内请使用`@dcloudio/uni-runtime`，编译器会自动替换。
+
+## 蒸汽模式JSVM运行时版注意事项
+
+- 页面、组件内不可引用鸿蒙的包名，也不可使用UTSHarmony这种只提供给ArkTS环境的能力。
+- UTS插件内不可使用vue相关能力
 
 ## 开发环境要求
 
