@@ -315,7 +315,7 @@ function onChange(value : any) {
 | range-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 范围内中间日期的样式类，透传给日历视图 |
 | range-label-class | string([string.ClassString](/uts/data-type.md#ide-string)) | "" | Web: 5.35; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=uni-calendar-picker&sector=miniprogram>): 5.35; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=uni-calendar-picker&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.35<br/>Vapor: Android: 5.35; iOS: 5.35; HarmonyOS: 5.35<br/>VDOM: Android: ; iOS: ; HarmonyOS:  | 范围首尾标签容器的样式类，透传给日历视图 |
 | @update:modelValue | Event |   |   | 单选值变化时触发，用于 v-model 双向绑定 |
-| @update:rangeStart | Event |   |   | 范围开始日期变���时触发，用于 v-model:range-start 双向绑定 |
+| @update:rangeStart | Event |   |   | 范围开始日��变化时触发，用于 v-model:range-start 双向绑定 |
 | @update:rangeEnd | Event |   |   | 范围结束日期变化时触发，用于 v-model:range-end 双向绑定 |
 | @change | Event |   |   | 选择完成时触发；单选模式参数为日期值，范围模式参数为包含 start、end 的对象 |
 | @popupopened | Event |   |   | 弹层打开时触发 |
