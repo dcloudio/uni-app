@@ -11,6 +11,5 @@
 * [AndroidManifest.xml](app-nativeresource-android.md)
 * [Info.plist](app-nativeresource-ios.md)
 * [uni.css](uni-css.md)
-* [uni.scss](uni-scss.md)
 * [package.json](package.md)
 * [vite.config.js](vite-config.md)
