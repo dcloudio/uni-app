@@ -656,6 +656,10 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
     '%s 根节点支持父组件转发页面外部类，模式=%s',
     async (name, mode, attrs) => {
       const inputClass = vue.ref('custom-input')
+      const Wrapper = vue.defineVaporComponent({
+        __reserved: true,
+        setup: () => vue.createComponent(inputs[name], attrs, null, true),
+      })
       const Field = vue.defineVaporComponent({
         __scopeId: 'data-v-field',
         props: { inputClass: String },
@@ -667,6 +671,7 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
               class: getClass,
             })
           return [
+            vue.createComponent(Wrapper, { class: () => 'local' }),
             field(() => ['uni-my-input', props.inputClass]),
             field(() => props.inputClass),
           ]
@@ -686,7 +691,11 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
         },
       })
       const { host } = mount(() => vue.createComponent(Page))
-      const roots = Array.from(host.querySelectorAll(`[uni-${name}]`))
+      const [local, ...roots] = Array.from(
+        host.querySelectorAll(`[uni-${name}]`)
+      )
+      expect(local.matches('.local[data-v-field]')).toBe(true)
+      expect(local.hasAttribute('data-v-page')).toBe(false)
       expect(roots).toHaveLength(2)
       for (const root of roots) {
         expect(root.localName).toBe(mode === '单节点' ? name : 'div')
