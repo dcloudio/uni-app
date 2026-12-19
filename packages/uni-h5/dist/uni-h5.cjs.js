@@ -14434,7 +14434,7 @@ const _sfc_main = /* @__PURE__ */ vue.defineComponent({
 const PageBody = /* @__PURE__ */ defineSystemComponent({
   name: "PageBody",
   setup(props2, ctx) {
-    const pageMeta = __UNI_FEATURE_PULL_DOWN_REFRESH__ && usePageMeta();
+    const pageMeta = usePageMeta();
     const refreshRef = __UNI_FEATURE_PULL_DOWN_REFRESH__ && vue.ref(null);
     const wrapperRef = vue.ref(null);
     const _pageRefresh = null;
@@ -14451,7 +14451,9 @@ const PageBody = /* @__PURE__ */ defineSystemComponent({
       const pageResizeSensor = null;
       return vue.createVNode(vue.Fragment, null, [pageRefreshTsx, vue.createVNode("uni-page-wrapper", vue.mergeProps({
         "ref": wrapperRef
-      }, pageRefresh.value), [vue.createVNode("uni-page-body", null, [vue.renderSlot(ctx.slots, "default")]), pageResizeSensor], 16)]);
+      }, pageRefresh.value), [vue.createVNode("uni-page-body", {
+        "data-disable-scroll": pageMeta.disableScroll ? "" : void 0
+      }, [vue.renderSlot(ctx.slots, "default")], 8, ["data-disable-scroll"]), pageResizeSensor], 16)]);
     };
   }
 });
