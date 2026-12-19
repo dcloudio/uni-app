@@ -36,13 +36,16 @@ export class FileWatcher {
         pathToGlob(path.resolve(watchOptions.cwd), src)
       )
       let closeTimer: any
+      // 首次复制期间，文件事件和 chokidar 的 ready 都会重置定时器。
+      // 若扫描中途超过 readyTimeout 没有新事件，onReady 可能先于 ready 触发，
+      // 此时发行进程退出会漏掉尚未扫描到的文件。
       const checkReady = () => {
         if (closeTimer) {
           clearTimeout(closeTimer)
         }
         closeTimer = setTimeout(() => {
           onReady && onReady(this.watcher)
-          // 等首次change完，触发完ready，在切换到真实的onChange
+          // 首次通知后切换到增量更新回调。
           this.onChange = onChange
         }, watchOptions.readyTimeout || 1000) // 300ms 在部分机器上仍有问题，调整成1000ms
       }
@@ -81,6 +84,7 @@ export class FileWatcher {
       const filename = this.from(from)
       content = this.transform(fs.readFileSync(filename), filename)
     }
+    // 两个分支都会忽略写入异常并继续通知 onChange，发行时可能缺少文件却没有报错。
     if (content) {
       try {
         fs.outputFileSync(to, content)
