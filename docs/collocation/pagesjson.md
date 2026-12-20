@@ -15,7 +15,9 @@ uni-app x的app平台，页面不再由webview渲染，其实不需要原生提�
 - 自定义导航栏：  [uni-nav-bar](https://doc.dcloud.net.cn/uni-app-x/component/uni-ui-x/uni-nav-bar.html)
 - 自定义tabbar：[uni-tab-bar](https://doc.dcloud.net.cn/uni-app-x/component/uni-ui-x/uni-tab.html)
 
-导航栏高度为 44px (不含状态栏)，tabBar 高度为 50px (不含安全区)。
+普通设备的导航栏高度为 44px (不含状态栏)，但 iPhone Duo 特殊，导航栏高度合并状态栏为82px。可以通过 [uni.getWindowInfo](../api/get-window-info.md) 中的 navigationBarHeight 来获取。
+
+tabBar 居底时高度为 50px (不含安全区)，在设置glass属性后会悬浮，高度由iOS和鸿蒙系统决定。
 
 ## 配置项列表
 
