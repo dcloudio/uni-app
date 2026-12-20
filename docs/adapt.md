@@ -1,6 +1,14 @@
 # 宽屏适配
 
-uni-app-x 提供了两种宽屏适配方案，用于在不同屏幕尺寸下提供最佳的用户体验。本文档将详细介绍这两种方案的使用方法和实现思路。
+宽屏适配，不等于分栏。
+
+有些界面在宽屏下，仍是单页全屏，只是某个项目的宽度变长，填充了多出来的宽度。
+
+也有些界面，需要分栏，即左边导航，右边内容。
+
+本文重点介绍分栏的做法。
+
+uni-app x 目前提供了两种宽屏分栏方案。
 
 ## 一、web页面窗体级适配
 
@@ -69,14 +77,19 @@ uni.$on('updateData', (data) => {
 
 
 #### 完整示例
-hello uni-app x 使用了topWindow和leftWindow，分为上左右3栏，[详见](https://hellouniappx.dcloud.net.cn/web#/)
+
+hello uni-app x 使用了topWindow和leftWindow，分为上左右3栏，在 pc 浏览器访问时可见。[详见](https://hellouniappx.dcloud.net.cn/web#/)
 
 
 ## 二、跨端组件级适配 @component-adapt
 
 > HBuilderX 4.71+ 全平台支持
 
-组件级适配方案通过将页面作为组件使用[详见](https://doc.dcloud.net.cn/uni-app-x/page.html#page-as-component)，结合响应式布局实现宽屏适配。该方案更灵活，适合大多数应用场景。
+leftWindow 方案仅 web 平台可用。另一种思路是把页面当做组件，分栏时左边一个组件，右边一个组件。这种方案可以在web、小程序、app全端适配。
+
+这里的关键是 uni-app x 支持将页面作为组件使用，[详见](https://doc.dcloud.net.cn/uni-app-x/page.html#page-as-component)，结合响应式布局实现宽屏适配。
+
+这样在窄屏时，仍然是列表、详情2个页面，但宽屏时列表页可以把右边让出来，把详情页当做组件放在右边。
 
 ### 实现思路
 
@@ -116,7 +129,7 @@ const deviceType = uni.getDeviceInfo().deviceType
 isWideScreen.value = deviceType === 'pad' || deviceType === 'pc'
 ```
 
-也可以使用 [match-media组件](./component/match-media.md)。组件使用更简单，灵活性不如脚本编程。
+也可以使用 [match-media组件](./component/match-media.md)，或者 @media 屏幕尺寸媒体查询（HBuilder 5.41+）。组件和css使用更简单，但灵活性不如脚本编程。
 
 #### 布局实现
 宽屏窄屏模式，通过 CSS 类名动态控制布局，响应式设计适配不同屏幕尺寸
@@ -165,8 +178,12 @@ isWideScreen.value = deviceType === 'pad' || deviceType === 'pc'
 
 ```
 
+注意在页面当做组件时，页面的生命周期不会触发，需要按组件生命周期适配。
 
 #### 完整示例
 
 完整的示例代码请参考插件：[宽屏适配示例](https://ext.dcloud.net.cn/plugin?name=uni-wide-screen)
 
+插件市场也有整体组件路由方案，可以参考。
+
+后续 DCloud 也计划推出页面级路由的子路由方式，进一步简化宽屏适配。

@@ -4,10 +4,10 @@ iPhone Duo，和普通的宽屏手机、pad不同。
 
 适配好iPhone Duo，首先要适配好宽屏，做好这2件事。
 
-1. 放弃rpx，这种单位无法适配宽屏。另见 [不推荐使用rpx](../css/common/length.md#rpx)
-2. 宽屏下按需使用组件级左右分栏。另见 [宽屏适配指南](../adapt.md)
+1. 修正rpx用法，这种单位无法适配宽屏。另见 [不推荐使用rpx](../css/common/length.md#rpx)
+2. 宽屏下按需使用组件级左右分栏。另见 [宽屏适配指南](../adapt.md#component-adapt)。当然并不是必须设计成分栏才能上架，不分栏、一个页面全屏能铺满也可以上架。
 
-在适配宽屏的基础之上，进一步了解 iPhone Duo的差异。
+在适配宽屏的基础之上，进一步了解 iPhone Duo 的差异。
 
 1. 普通手机的状态栏是一个高度较小的横条。但 iPhone Duo 的状态栏占用的区域更大，显示时间、网络等系统信息。
 
@@ -17,13 +17,13 @@ iPhone Duo，和普通的宽屏手机、pad不同。
 
 当状态栏横排时，导航栏和状态栏可以融合。页面整体变化不大。
 
-当状态栏竖排时，可以用 `uni-ui-x` 的自适应组件将导航按钮和 TabBar 放在同一侧。框架内置导航栏和 TabBar 的布局见下方「默认适配」。[Apple 的 Duo 系统栏说明](https://developer.apple.com/videos/play/tech-talks/111462/)
+当状态栏竖排时，可以用 `uni-ui x` 的自适应组件将导航按钮和 TabBar 放在同一侧。框架内置导航栏和 TabBar 的布局见下方「默认适配」。[Apple 的 Duo 系统栏说明](https://developer.apple.com/videos/play/tech-talks/111462/)
 
 但标题文字内容不合适竖排显示，此时标题可以留在顶部。使用 `uni-nav-bar` 时，标题由组件显示。
 
 以右侧竖排为例，可以在上半区域放置液态玻璃的导航按钮，在下半区域放置 TabBar。
 
-`uni-ui-x` 的 TabBar 在侧边默认显示图标，按下即可滑动切换，持续按住会展开文字。
+`uni-ui x` 的 TabBar 在侧边默认显示图标，按下即可滑动切换，持续按住会展开文字。
 
 实际开发中，状态栏竖排时，开发者可以在避开系统保留区域的前提下，自行安排顶部和侧边控件。
 
@@ -51,7 +51,7 @@ uni-app x 中，提供了默认适配，也提供了自由定制。
 
 通过 `glass-effect-view` 组件，可以在侧边显示液态玻璃按钮。
 
-在 `uni-ui-x` 中，`uni-nav-bar` 和 `uni-tab-bar` 均从 **1.1.0** 版起支持 iPhone Duo 自动适配。导航按钮和 TabBar 会随系统栏的位置自动调整。
+在 `uni-ui x` 中，`uni-nav-bar` 和 `uni-tab-bar` 均从 **1.1.0** 版起支持 iPhone Duo 自动适配。导航按钮和 TabBar 会随系统栏的位置自动调整。
 
 为了实现自由定制的功能，uni-app x 提供了以下设置和 API。
 
@@ -63,26 +63,26 @@ uni-app x 中，提供了默认适配，也提供了自由定制。
 使用框架内置导航栏和 TabBar 的页面，可以直接沿用现有的 `pages.json` 配置。
 
 - **内置导航栏**默认显示在顶部，并自动避开系统区域。使用默认的 `iosVerticalBarBehavior: "disabled"` 时，时间、Wi-Fi 等系统图标横排在顶部。符合顶部共用行条件时，导航栏与系统图标共用一行。
-- **内置 TabBar** 在折叠、展开横屏和展开竖屏时都横排在页面底部。想用悬浮的液态玻璃样式，可以设置 `tabBar.glassEffect: true`。需要 Duo 风格的侧边竖排时，可使用 `uni-ui-x` 的 `uni-tab-bar` 组件。[内置 TabBar 配置](https://doc.dcloud.net.cn/uni-app-x/collocation/pagesjson.html#tabbar)
+- **内置 TabBar** 在折叠、展开横屏和展开竖屏时都横排在页面底部。想用悬浮的液态玻璃样式，可以设置 `tabBar.glassEffect: true`。需要 Duo 风格的侧边竖排时，可使用 `uni-ui x` 的 `uni-tab-bar` 组件。[内置 TabBar 配置](https://doc.dcloud.net.cn/uni-app-x/collocation/pagesjson.html#tabbar)
 
-下图是 `hello-uni-app-x` 首页在三种形态下的显示效果。[示例源码](https://gitcode.com/dcloud/hello-uni-app-x)
+下图是 `hello uni-app x` 首页在三种形态下的显示效果。[示例源码](https://gitcode.com/dcloud/hello-uni-app-x)
 
 | 折叠状态（外屏） | 展开横屏 | 展开竖屏 |
 | --- | --- | --- |
-| ![hello-uni-app-x 折叠外屏的内置导航栏和底部 TabBar](https://web-ext-storage.dcloud.net.cn/native/doc/iOS/default-navigation-folded.png) | ![hello-uni-app-x 展开横屏的内置导航栏和底部 TabBar](https://web-ext-storage.dcloud.net.cn/native/doc/iOS/default-navigation-landscape.png) | ![hello-uni-app-x 展开竖屏的内置导航栏和底部 TabBar](https://web-ext-storage.dcloud.net.cn/native/doc/iOS/default-navigation.png) |
+| ![hello uni-app x 折叠外屏的内置导航栏和底部 TabBar](https://web-ext-storage.dcloud.net.cn/native/doc/iOS/default-navigation-folded.png) | ![hello uni-app x 展开横屏的内置导航栏和底部 TabBar](https://web-ext-storage.dcloud.net.cn/native/doc/iOS/default-navigation-landscape.png) | ![hello uni-app x 展开竖屏的内置导航栏和底部 TabBar](https://web-ext-storage.dcloud.net.cn/native/doc/iOS/default-navigation.png) |
 
 ### 注意事项
 
 **使用内置导航栏或内置 TabBar 时，建议省略 `iosVerticalBarBehavior`，沿用默认值 `"disabled"`。** 设为 `"automatic"` 后，iOS 可能将 Duo 的系统栏移到侧边竖排。此时，内置导航栏依旧显示在顶部，内置 TabBar 依旧在底部横排。
 
-**希望导航按钮和 TabBar 跟随 Duo 的系统栏移到侧边时，** 可以将目标页面设为 `"automatic"`，并使用 `uni-ui-x` 的自适应组件替换对应的内置控件。需要完全自定义时，可自行绘制导航栏和 TabBar，根据 `uni.getWindowInfo()` 返回的系统保留区域摆放控件。[自适应导航栏](#自适应导航栏) · [自适应 TabBar](#自适应-tabbar) · [自行实现布局](#自行实现布局)
+**希望导航按钮和 TabBar 跟随 Duo 的系统栏移到侧边时，** 可以将目标页面设为 `"automatic"`，并使用 `uni-ui x` 的自适应组件替换对应的内置控件。需要完全自定义时，可自行绘制导航栏和 TabBar，根据 `uni.getWindowInfo()` 返回的系统保留区域摆放控件。[自适应导航栏](#自适应导航栏) · [自适应 TabBar](#自适应-tabbar) · [自行实现布局](#自行实现布局)
 
 
-## 实现 Duo 风格
+## 实现 Duo 风格垂直状态栏@verticalbar
 
 使用自适应导航栏时，请将 `uni-nav-bar`（插件 `uni-nav-bar-x`）升级到 **1.1.0** 或更高版本。使用自适应 TabBar 时，请将 `uni-tab-bar` 升级到 **1.1.0** 或更高版本。两项功能均要求 HBuilderX 5.41 及以上版本、uni-app x App iOS 蒸汽模式和 iOS 27.1 及以上版本。
 
-`uni-ui-x` 的 `uni-nav-bar` 和 `uni-tab-bar` 默认使用 `placement="auto"`，会根据系统保留区域和窗口尺寸调整控件位置。同一套组件、插槽和交互代码可用于普通 iPhone、Android、HarmonyOS 和 Web，这些平台沿用常规布局。
+`uni-ui x` 的 `uni-nav-bar` 和 `uni-tab-bar` 默认使用 `placement="auto"`，会根据系统保留区域和窗口尺寸调整控件位置。同一套组件、插槽和交互代码可用于普通 iPhone、Android、HarmonyOS 和 Web，这些平台沿用常规布局。
 
 ### 设置系统栏的布局方式
 
@@ -194,7 +194,7 @@ const activeIndex = ref(0)
 
 - 系统栏在顶部、侧边空间不足、页面使用 `uni-tab-midbutton` 或指定 `placement="bottom"` 时，组件使用常规底栏。
 - 组件默认给侧栏留出正文空间。需要让滚动视图铺满窗口时，启用 `inset-scroll-content`，从 `uni-tab` 的默认插槽接收 `sideInsetLeft` 和 `sideInsetRight`，作为滚动视图内正文容器的左右内边距。
-- 这里的侧栏行为属于 `uni-ui-x` 的页面内 TabBar 组件。应用继续使用 `pages.json` 的内置 TabBar 时，沿用内置底栏的布局。
+- 这里的侧栏行为属于 `uni-ui x` 的页面内 TabBar 组件。应用继续使用 `pages.json` 的内置 TabBar 时，沿用内置底栏的布局。
 
 [窗口自适应 TabBar 示例](https://gitcode.com/dcloud/uni-ui-x/blob/dev/pages/uni-ui/tab-bar/tab-bar-adaptive.uvue)
 
