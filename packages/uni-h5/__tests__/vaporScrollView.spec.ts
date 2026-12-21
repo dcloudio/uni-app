@@ -527,7 +527,7 @@ describe('Web Vapor ScrollView 原生宿主', () => {
     const inner = vue.shallowRef()
     const onEnd = jest.fn()
     const { root } = mount(
-      { onScrollend: () => onEnd },
+      { onScrollend: onEnd },
       {
         default: () => {
           const instance = vue.createComponent(ScrollView)
@@ -577,7 +577,7 @@ describe('Web Vapor ScrollView 原生宿主', () => {
   test('原生滚动条拖动保留实际位置，正常派发结束且不建立分页意图', async () => {
     jest.useFakeTimers()
     const onEnd = jest.fn()
-    const { root } = mount({ onScrollend: () => onEnd })
+    const { root } = mount({ onScrollend: onEnd })
     await vue.nextTick()
     scrollContexts.getScrollViewContext(root).pagingEnabled = true
     nativeScrollTo.mockClear()
@@ -734,7 +734,7 @@ describe('Web Vapor ScrollView 原生宿主', () => {
     ) => {
       jest.useFakeTimers()
       const onEnd = jest.fn()
-      const { root } = mount({ direction, onScrollend: () => onEnd })
+      const { root } = mount({ direction, onScrollend: onEnd })
       await vue.nextTick()
       Object.assign(root.style, {
         display,
@@ -891,10 +891,10 @@ describe('Web Vapor ScrollView 原生宿主', () => {
       onEnd = jest.fn()
     const { root, app } = mount({
       direction: () => 'all',
-      onScroll: () => onScroll,
-      onScrolltoupper: () => onUpper,
-      onScrolltolower: () => onLower,
-      onScrollend: () => onEnd,
+      onScroll,
+      onScrolltoupper: onUpper,
+      onScrolltolower: onLower,
+      onScrollend: onEnd,
     })
     await vue.nextTick()
     scroll(root, 530, 330, 300)
@@ -942,8 +942,8 @@ describe('Web Vapor ScrollView 原生宿主', () => {
     const { root } = mount({
       upperThreshold: () => '0',
       lowerThreshold: () => '0',
-      onScrolltoupper: () => onUpper,
-      onScrolltolower: () => onLower,
+      onScrolltoupper: onUpper,
+      onScrolltolower: onLower,
     })
     await vue.nextTick()
     scroll(root, 580, 0, 300)

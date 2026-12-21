@@ -1,4 +1,5 @@
 import fs from 'fs'
+import { transformWebVaporJsx } from '../../../scripts/webVaporJsx'
 import path from 'path'
 import { createRequire } from 'module'
 import { execFileSync } from 'child_process'
@@ -105,7 +106,7 @@ describe('Vapor Icon 颜色渲染', () => {
         encoding: 'utf8',
       }
     )
-    Icon = evaluate(compiled, {
+    Icon = evaluate(transformWebVaporJsx(compiled), {
       vue: { ...vue, initUniElement() {} },
       '/vue-jsx/vapor': jsx,
       '@dcloudio/uni-core': core,

@@ -89,6 +89,7 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
     vue = jest.requireActual(
       path.join(root, 'packages/uni-h5-vue/dist-x-vapor/vue.runtime.cjs.js')
     )
+    vue.enableScopeId()
     helpers = evaluate(await preprocess('helpers/form-vapor.ts', true), { vue })
     const nodeRequire = createRequire(
       path.join(root, 'packages/uni-h5/package.json')
@@ -434,7 +435,7 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
             modelValue: () => props.value,
             disabled: () => props.disabled,
             focus: () => props.focus,
-            'onUpdate:modelValue': () => update,
+            'onUpdate:modelValue': update,
           }),
         form
       )
@@ -480,9 +481,9 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
         vue.createComponent(inputs[name], {
           modelValue: () => value.value,
           modelModifiers: { lazy: true },
-          'onUpdate:modelValue': () => updateModel,
-          'onUpdate:value': () => updateValue,
-          onInput: () => input,
+          'onUpdate:modelValue': updateModel,
+          'onUpdate:value': updateValue,
+          onInput: input,
         })
       )
       const field = host.querySelector(name) as HTMLInputElement
@@ -518,10 +519,10 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
         vue.createComponent(inputs.textarea, {
           modelValue: () => value.value,
           modelModifiers: { lazy: true },
-          'onUpdate:modelValue': () => (next: string) => {
+          'onUpdate:modelValue': (next: string) => {
             value.value = next
           },
-          onChange: () => change,
+          onChange: change,
         })
       )
       const field = host.querySelector('textarea')!
@@ -651,7 +652,7 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
     ['textarea', '单节点', {}],
     ['textarea', '自定义占位', { 'placeholder-style': () => 'color: red' }],
     ['textarea', 'auto-height', { 'auto-height': () => true }],
-    ['textarea', 'linechange', { onLinechange: () => jest.fn() }],
+    ['textarea', 'linechange', { onLinechange: jest.fn() }],
   ] as const)(
     '%s 根节点支持父组件转发页面外部类，模式=%s',
     async (name, mode, attrs) => {
@@ -774,7 +775,7 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
     const { host } = mount(() => [
       vue.createComponent(inputs.input, {
         $: [() => (enabled.value ? { 'data-payload': data.value } : {})],
-        onClick: () => click,
+        onClick: click,
       }),
       vue.createComponent(inputs.input),
     ])
@@ -881,11 +882,11 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
           ...(placeholderClass === undefined
             ? {}
             : { placeholderClass: () => placeholderClass }),
-          onConfirm: () => () => calls.push('confirm'),
-          onKeydown: () => () => calls.push('keydown'),
-          onKeyupCapture: () => () => calls.push('keyup-capture'),
-          onKeyup: () => () => calls.push('keyup'),
-          onKeyupOnce: () => () => calls.push('keyup-once'),
+          onConfirm: () => calls.push('confirm'),
+          onKeydown: () => calls.push('keydown'),
+          onKeyupCapture: () => calls.push('keyup-capture'),
+          onKeyup: () => calls.push('keyup'),
+          onKeyupOnce: () => calls.push('keyup-once'),
         })
       )
       const field = host.querySelector('input')!
@@ -931,8 +932,8 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
           ...(placeholderClass === undefined
             ? {}
             : { placeholderClass: () => placeholderClass }),
-          onConfirm: () => confirm,
-          'onUpdate:modelValue': () => update,
+          onConfirm: confirm,
+          'onUpdate:modelValue': update,
         })
         vue.setStaticTemplateRef(component, node)
         return component
@@ -1063,7 +1064,7 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
           value: () => value.value,
           placeholderClass: () => hint,
           'data-payload': () => payload,
-          'onUpdate:value': () => update,
+          'onUpdate:value': update,
         })
         vue.setStaticTemplateRef(component, node)
         vue.onMounted(() => {
@@ -1140,9 +1141,9 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
           confirmType: () => props.confirmType,
           disabled: () => props.disabled,
           modelValue: () => props.value,
-          'onUpdate:modelValue': () => update,
-          onConfirm: () => confirm,
-          onChange: () => change,
+          'onUpdate:modelValue': update,
+          onConfirm: confirm,
+          onChange: change,
         })
       )
       const field = host.querySelector(
@@ -1285,6 +1286,7 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
     const { host } = mount(() =>
       vue.createComponent(inputs.textarea, {
         autoHeight: () => autoHeight.value,
+        [vue.listenerGetters]: true,
         onLinechange: () => listener.value,
         value: () => 'first\nlast',
       })
@@ -1344,7 +1346,7 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
     const compute = host.querySelector('.uni-textarea-compute')
     const app = vue.createVaporSSRApp(inputs.textarea, {
       autoHeight,
-      ...(linechange ? { onLinechange: () => jest.fn() } : {}),
+      ...(linechange ? { onLinechange: jest.fn() } : {}),
       placeholderClass: customPlaceholder ? 'custom-hint' : '',
       value,
       placeholder: '请输入',
@@ -1370,7 +1372,7 @@ describe('旧表单组件的 Vapor 过渡适配', () => {
       vue.createComponent(inputs.textarea, {
         autoHeight: () => props.autoHeight,
         value: () => props.value,
-        onLinechange: () => linechange,
+        onLinechange: linechange,
       })
     )
     const root = host.querySelector('div[uni-textarea]') as HTMLElement

@@ -401,6 +401,7 @@ describe('Web Vapor 真实运行时节点', () => {
     vue = jest.requireActual(
       path.join(root, 'packages/uni-h5-vue/dist-x-vapor/vue.runtime.cjs.js')
     )
+    vue.enableScopeId()
     const imports = {
       vue,
       '@vue/shared': jest.requireActual(
@@ -726,7 +727,7 @@ describe('Web Vapor 真实运行时节点', () => {
     const outerClick = jest.fn()
     const { host, element } = mountRichText({
       nodes: () => '<a href="/detail">链接</a><img src="/image.png">',
-      onItemclick: () => itemclick,
+      onItemclick: itemclick,
     })
     host.addEventListener('click', outerClick)
     for (const [selector, detail] of [

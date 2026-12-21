@@ -1340,7 +1340,7 @@ type ComponentPublicInstance<P = {}, B = {}, D = {}, C extends ComputedOptions =
   $forceUpdate: () => void;
   $nextTick: typeof nextTick;
   $watch<T extends string | ((...args: any) => any)>(source: T, cb: T extends ((...args: any) => infer R) ? (...args: [R, R, OnCleanup]) => any : (...args: [any, any, OnCleanup]) => any, options?: WatchOptions): WatchStopHandle;
-} & ExposedKeys<IfAny<P, P, Readonly<Defaults> & Omit<P, keyof ShallowUnwrapRef<B> | keyof Defaults>> & ShallowUnwrapRef<B> & UnwrapNestedRefs<D> & ExtractComputedReturns<C> & M & ComponentCustomProperties & InjectToObject<I>, Exposed>;
+} & ExposedKeys<IfAny<P, P, Readonly<Defaults> & Omit<P, IfAny<B, never, keyof ShallowUnwrapRef<B>> | keyof Defaults>> & IfAny<B, Record<PropertyKey, any>, ShallowUnwrapRef<B>> & UnwrapNestedRefs<D> & ExtractComputedReturns<C> & M & ComponentCustomProperties & InjectToObject<I>, Exposed>;
 type PublicPropertiesMap = Record<string, (i: ComponentInternalInstance) => any>;
 declare const getPublicPropertiesMap: (vapor?: boolean) => PublicPropertiesMap;
 interface ComponentRenderContext {
@@ -1383,6 +1383,7 @@ interface SuspenseProps {
   suspensible?: boolean;
 }
 declare let isSuspenseEnabled: boolean;
+declare let queuePostRenderEffect: (fn: SchedulerJobs, id: number | undefined, suspense: SuspenseBoundary | null | undefined) => void;
 declare function withSuspenseEnabled<T>(value: T): T;
 declare const SuspenseImpl: {
   name: string;
@@ -1615,7 +1616,6 @@ declare enum MoveType {
   LEAVE = 1,
   REORDER = 2
 }
-declare const queuePostRenderEffect: (fn: SchedulerJobs, id: number | undefined, suspense: SuspenseBoundary | null | undefined) => void;
 /**
  * The createRenderer function accepts two generic arguments:
  * HostNode and HostElement, corresponding to Node and Element types in the
@@ -2123,10 +2123,10 @@ interface VaporInVdomInterface {
    */
   enterDeferred(suspense: SuspenseBoundary, enters: Function[]): void;
   /**
-   * Re-resolves the hooks of the rows a mounted vapor slot renders under a
-   * TransitionGroup (`vnode.vs.group`) and hands over their elements.
+   * Hands a TransitionGroup the element of a Vapor component row or the rows
+   * of a mounted Vapor slot. The slot refreshes its own rows' hooks.
    */
-  forEachGroupChild(vnode: VNode, cb: (el: RendererElement) => void): void;
+  forEachGroupChild(vnode: VNode, cb: (el: RendererElement, child?: VNode) => void): void;
   applyCssVars(vnode: VNode, vars: Record<string, unknown>): void;
   /**
    * Hands the fallback of a vdom outlet over to the vapor slot its content
@@ -3276,6 +3276,10 @@ interface ComponentInstanceInfo {
    */
   readonly rawPropKeys: string[];
 }
+/**
+ * @internal
+ */
+declare let hasInstanceInfo: boolean;
 /**
  * Read-only data about the current component, vdom or vapor. Returns `null`
  * when there is no current instance.
@@ -26803,6 +26807,10 @@ declare function defineCustomElement<T extends {
 declare const defineSSRCustomElement: typeof defineCustomElement;
 declare const BaseClass: typeof HTMLElement;
 type InnerComponentDef = ConcreteComponent & CustomElementOptions;
+/**
+ * @internal
+ */
+declare let isCustomElementDefined: boolean;
 declare abstract class VueElementBase<E = Element, C = Component, Def extends CustomElementOptions & {
   props?: any;
 } = InnerComponentDef> extends BaseClass implements ComponentCustomElementInterface {
@@ -26948,8 +26956,9 @@ type Style = string | null | undefined | Record<string, unknown>;
 declare function patchStyle(el: Element, prev: Style, next: Style): void;
 declare function parseEventName(name: string): [string, EventListenerOptions | undefined];
 declare const xlinkNS = "http://www.w3.org/1999/xlink";
+declare function patchAttr(el: Element, key: string, value: any, isSVG: boolean, isBoolean?: boolean): void;
 declare namespace index_d_exports$1 {
-  export { AllowedAttrs, AllowedComponentProps, AnchorHTMLAttributes, App, AppConfig, AppContext, AppMountFn, AppUnmountFn, AreaHTMLAttributes, AriaAttributes, AsyncComponentInternalOptions, AsyncComponentLoader, AsyncComponentOptions, Attrs, AudioHTMLAttributes, BaseHTMLAttributes, BaseTransition, BaseTransitionProps, BaseTransitionPropsValidators, BlockquoteHTMLAttributes, ButtonHTMLAttributes, CSSProperties, CSS_VAR_TEXT, CanvasHTMLAttributes, ClassValue, ColHTMLAttributes, ColgroupHTMLAttributes, Comment$2 as Comment, CompatVue, Component, ComponentCustomElementInterface, ComponentCustomOptions, ComponentCustomProperties, ComponentCustomProps, ComponentInjectOptions, ComponentInstance, ComponentInstanceInfo, ComponentInternalInstance, ComponentInternalOptions, ComponentObjectPropsOptions, ComponentOptions, ComponentOptionsBase, ComponentOptionsMixin, ComponentOptionsWithArrayProps, ComponentOptionsWithObjectProps, ComponentOptionsWithoutProps, ComponentPropsOptions, ComponentProvideOptions, ComponentPublicInstance, ComponentTypeEmits, ComputedGetter, ComputedOptions, ComputedRef, ComputedSetter, ConcreteComponent, CreateAppFunction, CreateComponentPublicInstance, CreateComponentPublicInstanceWithMixins, CustomElementOptions, CustomRefFactory, DataHTMLAttributes, DebuggerEvent, DebuggerEventExtraInfo, DebuggerOptions, DeepReadonly, DefineComponent, DefineProps, DefineSetupFnComponent, DelHTMLAttributes, DeprecationTypes, DetailsHTMLAttributes, DialogHTMLAttributes, Directive$1 as Directive, DirectiveArguments$1 as DirectiveArguments, DirectiveBinding, DirectiveHook, DirectiveModifiers, EffectScheduler, EffectScope, ElementNamespace, ElementWithTransition, EmbedHTMLAttributes, EmitFn, EmitsOptions, EmitsToProps, ErrorCodes, ErrorTypeStrings, Events, ExtractDefaultPropTypes, ExtractPropTypes, ExtractPublicPropTypes, FieldsetHTMLAttributes, FormHTMLAttributes, Fragment, FunctionDirective, FunctionPlugin, FunctionalComponent, GenericAppContext, GenericComponent, GenericComponentInstance, GlobalComponents, GlobalDirectives, HMRRuntime, HTMLAttributes, HtmlHTMLAttributes, HydrationRenderer, HydrationStrategy, HydrationStrategyFactory, IframeHTMLAttributes, ImgHTMLAttributes, InjectionKey, InputAutoCompleteAttribute, InputHTMLAttributes, InputTypeHTMLAttribute, InsHTMLAttributes, IntrinsicElementAttributes, KeepAlive, KeepAliveContext, KeepAliveProps, KeygenHTMLAttributes, LabelHTMLAttributes, LegacyConfig, LiHTMLAttributes, LifecycleHook, LinkHTMLAttributes, MapHTMLAttributes, MaybeRef, MaybeRefOrGetter, MediaHTMLAttributes, MenuHTMLAttributes, MetaHTMLAttributes, MeterHTMLAttributes, MethodOptions, MismatchTypes, ModelRef, MoveType, MultiWatchSources, NULL_DYNAMIC_COMPONENT, NativeElements, NormalizedPropsOptions, ObjectDirective, ObjectEmitsOptions, ObjectHTMLAttributes, ObjectPlugin, OlHTMLAttributes, OnCleanup, OptgroupHTMLAttributes, OptionHTMLAttributes, OptionMergeFunction, OutputHTMLAttributes, ParamHTMLAttributes, Plugin, ProgressHTMLAttributes, Prop, PropType, PublicInstanceProxyHandlers, PublicProps, QuoteHTMLAttributes, Raw, Reactive, ReactiveEffect, ReactiveEffectOptions, ReactiveEffectRunner, ReactiveFlags$1 as ReactiveFlags, Ref, RenderFunction, RenderResultExtensions, Renderer, RendererElement, RendererInternals, RendererNode, RendererOptions, ReservedProps, RootHydrateFunction, RootRenderFunction, RuntimeCompilerOptions, SVGAttributes, SchedulerJob, SchedulerJobFlags, ScriptHTMLAttributes, SelectHTMLAttributes, SetupContext, ShallowReactive, ShallowRef, ShallowUnwrapRef, ShortEmitsToObject, Slot, Slots, SlotsType, SourceHTMLAttributes, Static, StyleHTMLAttributes, StyleValue, Suspense, SuspenseBoundary, SuspenseProps, TableHTMLAttributes, TdHTMLAttributes, Teleport, TeleportProps, TeleportTargetElement, TemplateRef, Text$1 as Text, TextareaHTMLAttributes, ThHTMLAttributes, TimeHTMLAttributes, ToRef, ToRefs, TrackHTMLAttributes, TrackOpTypes, Transition$1 as Transition, TransitionElement, TransitionGroup, TransitionGroupProps, TransitionHooks, TransitionHooksContext, TransitionProps, TransitionPropsValidators, TransitionState, TriggerOpTypes, TypeEmitsToOptions, UnwrapNestedRefs, UnwrapRef, VNode, VNodeArrayChildren, VNodeChild, VNodeHook, VNodeNormalizedChildren, VNodeNormalizedRef, VNodeProps, VNodeRef, VNodeTypes, VShowElement, VaporInVdomInterface, VaporSlot$1 as VaporSlot, VdomInVaporInterface, VdomSlotOptions, VdomSlotOutlet, VideoHTMLAttributes, VueElement, VueElementBase, VueElementConstructor, WatchCallback, WatchEffect, WatchHandle, WatchOptions, WatchEffectOptions as WatchOptionsBase, WatchSource, WatchStopHandle, WebViewHTMLAttributes, WritableComputedOptions, WritableComputedRef, activate, assertNumber, baseApplyTranslation, baseEmit, baseNormalizePropsOptions, baseResolveTransitionHooks, callPendingCbs, callWithAsyncErrorHandling, callWithErrorHandling, callWithErrorHandlingOnce, camelize, capitalize, checkTransitionMode, cloneVNode, collectDeferredEnters, collectHydrationElements, compatUtils, computed, createApp, createAppAPI, createAsyncComponentContext, createBlock, createCanSetSetupRefChecker, createCommentVNode, createElementBlock, createBaseVNode as createElementVNode, createHydrationRenderer, createInternalObject, createPropsRestProxy, createRenderer, createSSRApp, createSlots, createStaticVNode, createTextVNode, createVNode, currentInstance, customRef, deactivate, defaultPropGetter, defineAsyncComponent, defineComponent, defineCustomElement, defineEmits, defineExpose, defineModel, defineOptions, defineProps, defineSSRCustomElement, defineSlots, devtools, devtoolsComponentAdded, devtoolsComponentRemoved, effect, effectScope, endMeasure, ensureHydrationRenderer, ensureRenderer, ensureValidVNode, enterCbKey, expose, filterSingleRoot, flushOnAppMount, forceReflow, getAttributeMismatch, getComponentName, getComponentPublicInstance, getContainerType, getCurrentApp, getCurrentInstance, getCurrentScope, getCurrentWatcher, getFunctionalFallthrough, getInheritedScopeIds, getNextUid, getPublicPropertiesMap, getOrigins as getTransitionGroupOrigins, getPosition as getTransitionGroupPosition, getOriginShift as getTransitionGroupShift, getTransitionRawChildren, guardReactiveProps, h, handleError, handleMovedChildren, hasCSSTransform, hasInjectionContext, hasServerPrefetch, hydrate, hydrateOnIdle, hydrateOnInteraction, hydrateOnMediaQuery, hydrateOnVisible, initCustomFormatter, initDirectivesForSSR, initFeatureFlags, inject, injectHook, invalidateMount, invokeDirectiveHook, invokeKeepAliveHooks, invokeSlotFallback, invokeVNodeHook, isAsyncWrapper, isEmitListener, isFunctionalFallthroughKey, isHydratingEnabled, isInSSRComponentSetup, isKeepAlive, isKeepAliveEnabled, isMapEqual, isMemoSame, isMismatchAllowed, isProxy, isReactive, isReadonly, isRef, isRuntimeOnly, isSetEqual, isShallow, isSuspenseEnabled, isTeleportDeferred, isTeleportDisabled, isTemplateNode, isTemplateRefKey, isTransitionEnabled$1 as isTransitionEnabled, isUnchangedResourceProp, isVNode, isValidHtmlOrSvgAttribute, isVaporInteropEnabled, knownTemplateRefs, leaveCbKey, logError, logMismatchError, markAsyncBoundary, markRaw, matches, mergeDefaults, mergeModels, mergeProps, nextTick, nextUid, nodeOps, normalizeClass, normalizeContainer, normalizeProps, normalizeRef, normalizeStyle, normalizeVNode, onActivated, onBeforeActivate, onBeforeDeactivate, onBeforeMount, onBeforeUnmount, onBeforeUpdate, onDeactivated, onErrorCaptured, onMounted, onRenderTracked, onRenderTriggered, onScopeDispose, onServerPrefetch, onUnmounted, onUpdated, onWatcherCleanup, openBlock, parseEventName, patchClass, patchProp, patchStyle, pendingGroups as pendingTransitionGroups, performAsyncHydrate, performTransitionEnter, performTransitionLeave, popScopeId, popWarningContext, prepareTransitionLeave, prepareTransitionSwitch, provide, proxyRefs, pushScopeId, pushWarningContext, queueJob, queuePostFlushCb, queuePostRenderEffect, rawVaporSlotKey, reactive, readonly, ref, registerHMR, registerRuntimeCompiler, render, renderList, renderSlot, resetKeepAliveHookState, resetShapeFlag, resolveComponent, resolveCssVars, resolveDirective, resolveDynamicComponent, resolveFilter, resolveOriginalDisplay, resolvePropValue, resolveTarget as resolveTeleportTarget, resolveTransitionChild, resolveTransitionHooks, resolveTransitionProps, restoreCurrentInstance, setBlockTracking, setCurrentInstance, setCurrentRenderingInstance, setDevtoolsHook, setIsHydratingEnabled, setRef, setTransitionHooks, setVaporInteropEnabled, setVarsOnNode, shallowReactive, shallowReadonly, shallowRef, shouldSetAsProp, shouldSetAsPropForVueCE, shouldUpdateComponent, simpleSetCurrentInstance, ssrContextKey, ssrUtils, startMeasure, stop, svgNS, toClassSet, toDisplayString, toHandlerKey, toHandlers, toRaw, toRef, toRefs, toStyleMap, toValue, transformVNodeArgs, triggerRef, unref, unregisterHMR, unsafeToTrustedHTML, updateHOCHostEl, useAsyncComponentState, useAttrs, useCssModule, useCssVars, useHost, useId, useInstanceInfo, useModel, useSSRContext, useShadowRoot, useSlots, useTemplateRef, useTransitionState, vModelCheckbox, vModelCheckboxInit, vModelCheckboxUpdate, vModelDynamic, getValue as vModelGetValue, vModelRadio, vModelSelect, vModelSelectInit, vModelSetSelected, vModelText, vModelTextInit, vModelTextUpdate, vShow, vShowHidden, vShowOriginalDisplay, validateComponentName, validateProps, version, vtcKey, warn, warnExtraneousAttributes, warnPropMismatch, watch, watchEffect, watchPostEffect, watchSyncEffect, withAsyncContext, withCtx, withDefaults, withDirectives, withKeepAliveEnabled, withKeys, withMemo, withModifiers, withScopeId, withSuspenseEnabled, withTransitionEnabled, xlinkNS };
+  export { AllowedAttrs, AllowedComponentProps, AnchorHTMLAttributes, App, AppConfig, AppContext, AppMountFn, AppUnmountFn, AreaHTMLAttributes, AriaAttributes, AsyncComponentInternalOptions, AsyncComponentLoader, AsyncComponentOptions, Attrs, AudioHTMLAttributes, BaseHTMLAttributes, BaseTransition, BaseTransitionProps, BaseTransitionPropsValidators, BlockquoteHTMLAttributes, ButtonHTMLAttributes, CSSProperties, CSS_VAR_TEXT, CanvasHTMLAttributes, ClassValue, ColHTMLAttributes, ColgroupHTMLAttributes, Comment$2 as Comment, CompatVue, Component, ComponentCustomElementInterface, ComponentCustomOptions, ComponentCustomProperties, ComponentCustomProps, ComponentInjectOptions, ComponentInstance, ComponentInstanceInfo, ComponentInternalInstance, ComponentInternalOptions, ComponentObjectPropsOptions, ComponentOptions, ComponentOptionsBase, ComponentOptionsMixin, ComponentOptionsWithArrayProps, ComponentOptionsWithObjectProps, ComponentOptionsWithoutProps, ComponentPropsOptions, ComponentProvideOptions, ComponentPublicInstance, ComponentTypeEmits, ComputedGetter, ComputedOptions, ComputedRef, ComputedSetter, ConcreteComponent, CreateAppFunction, CreateComponentPublicInstance, CreateComponentPublicInstanceWithMixins, CustomElementOptions, CustomRefFactory, DataHTMLAttributes, DebuggerEvent, DebuggerEventExtraInfo, DebuggerOptions, DeepReadonly, DefineComponent, DefineProps, DefineSetupFnComponent, DelHTMLAttributes, DeprecationTypes, DetailsHTMLAttributes, DialogHTMLAttributes, Directive$1 as Directive, DirectiveArguments$1 as DirectiveArguments, DirectiveBinding, DirectiveHook, DirectiveModifiers, EffectScheduler, EffectScope, ElementNamespace, ElementWithTransition, EmbedHTMLAttributes, EmitFn, EmitsOptions, EmitsToProps, ErrorCodes, ErrorTypeStrings, Events, ExtractDefaultPropTypes, ExtractPropTypes, ExtractPublicPropTypes, FieldsetHTMLAttributes, FormHTMLAttributes, Fragment, FunctionDirective, FunctionPlugin, FunctionalComponent, GenericAppContext, GenericComponent, GenericComponentInstance, GlobalComponents, GlobalDirectives, HMRRuntime, HTMLAttributes, HtmlHTMLAttributes, HydrationRenderer, HydrationStrategy, HydrationStrategyFactory, IframeHTMLAttributes, ImgHTMLAttributes, InjectionKey, InputAutoCompleteAttribute, InputHTMLAttributes, InputTypeHTMLAttribute, InsHTMLAttributes, IntrinsicElementAttributes, KeepAlive, KeepAliveContext, KeepAliveProps, KeygenHTMLAttributes, LabelHTMLAttributes, LegacyConfig, LiHTMLAttributes, LifecycleHook, LinkHTMLAttributes, MapHTMLAttributes, MaybeRef, MaybeRefOrGetter, MediaHTMLAttributes, MenuHTMLAttributes, MetaHTMLAttributes, MeterHTMLAttributes, MethodOptions, MismatchTypes, ModelRef, MoveType, MultiWatchSources, NULL_DYNAMIC_COMPONENT, NativeElements, NormalizedPropsOptions, ObjectDirective, ObjectEmitsOptions, ObjectHTMLAttributes, ObjectPlugin, OlHTMLAttributes, OnCleanup, OptgroupHTMLAttributes, OptionHTMLAttributes, OptionMergeFunction, OutputHTMLAttributes, ParamHTMLAttributes, Plugin, ProgressHTMLAttributes, Prop, PropType, PublicInstanceProxyHandlers, PublicProps, QuoteHTMLAttributes, Raw, Reactive, ReactiveEffect, ReactiveEffectOptions, ReactiveEffectRunner, ReactiveFlags$1 as ReactiveFlags, Ref, RenderFunction, RenderResultExtensions, Renderer, RendererElement, RendererInternals, RendererNode, RendererOptions, ReservedProps, RootHydrateFunction, RootRenderFunction, RuntimeCompilerOptions, SVGAttributes, SchedulerJob, SchedulerJobFlags, ScriptHTMLAttributes, SelectHTMLAttributes, SetupContext, ShallowReactive, ShallowRef, ShallowUnwrapRef, ShortEmitsToObject, Slot, Slots, SlotsType, SourceHTMLAttributes, Static, StyleHTMLAttributes, StyleValue, Suspense, SuspenseBoundary, SuspenseProps, TableHTMLAttributes, TdHTMLAttributes, Teleport, TeleportProps, TeleportTargetElement, TemplateRef, Text$1 as Text, TextareaHTMLAttributes, ThHTMLAttributes, TimeHTMLAttributes, ToRef, ToRefs, TrackHTMLAttributes, TrackOpTypes, Transition$1 as Transition, TransitionElement, TransitionGroup, TransitionGroupProps, TransitionHooks, TransitionHooksContext, TransitionProps, TransitionPropsValidators, TransitionState, TriggerOpTypes, TypeEmitsToOptions, UnwrapNestedRefs, UnwrapRef, VNode, VNodeArrayChildren, VNodeChild, VNodeHook, VNodeNormalizedChildren, VNodeNormalizedRef, VNodeProps, VNodeRef, VNodeTypes, VShowElement, VaporInVdomInterface, VaporSlot$1 as VaporSlot, VdomInVaporInterface, VdomSlotOptions, VdomSlotOutlet, VideoHTMLAttributes, VueElement, VueElementBase, VueElementConstructor, WatchCallback, WatchEffect, WatchHandle, WatchOptions, WatchEffectOptions as WatchOptionsBase, WatchSource, WatchStopHandle, WebViewHTMLAttributes, WritableComputedOptions, WritableComputedRef, activate, assertNumber, baseApplyTranslation, baseEmit, baseNormalizePropsOptions, baseResolveTransitionHooks, callPendingCbs, callWithAsyncErrorHandling, callWithErrorHandling, callWithErrorHandlingOnce, camelize, capitalize, checkTransitionMode, cloneVNode, collectDeferredEnters, collectHydrationElements, compatUtils, computed, createApp, createAppAPI, createAsyncComponentContext, createBlock, createCanSetSetupRefChecker, createCommentVNode, createElementBlock, createBaseVNode as createElementVNode, createHydrationRenderer, createInternalObject, createPropsRestProxy, createRenderer, createSSRApp, createSlots, createStaticVNode, createTextVNode, createVNode, currentInstance, customRef, deactivate, defaultPropGetter, defineAsyncComponent, defineComponent, defineCustomElement, defineEmits, defineExpose, defineModel, defineOptions, defineProps, defineSSRCustomElement, defineSlots, devtools, devtoolsComponentAdded, devtoolsComponentRemoved, effect, effectScope, endMeasure, ensureHydrationRenderer, ensureRenderer, ensureValidVNode, enterCbKey, expose, filterSingleRoot, flushOnAppMount, forceReflow, getAttributeMismatch, getComponentName, getComponentPublicInstance, getContainerType, getCurrentApp, getCurrentInstance, getCurrentScope, getCurrentWatcher, getFunctionalFallthrough, getInheritedScopeIds, getNextUid, getPublicPropertiesMap, getOrigins as getTransitionGroupOrigins, getPosition as getTransitionGroupPosition, getOriginShift as getTransitionGroupShift, getTransitionRawChildren, guardReactiveProps, h, handleError, handleMovedChildren, hasCSSTransform, hasInjectionContext, hasInstanceInfo, hasServerPrefetch, hydrate, hydrateOnIdle, hydrateOnInteraction, hydrateOnMediaQuery, hydrateOnVisible, initCustomFormatter, initDirectivesForSSR, initFeatureFlags, inject, injectHook, invalidateMount, invokeDirectiveHook, invokeKeepAliveHooks, invokeSlotFallback, invokeVNodeHook, isAsyncWrapper, isCustomElementDefined, isEmitListener, isFunctionalFallthroughKey, isHydratingEnabled, isInSSRComponentSetup, isKeepAlive, isKeepAliveEnabled, isMapEqual, isMemoSame, isMismatchAllowed, isProxy, isReactive, isReadonly, isRef, isRuntimeOnly, isSetEqual, isShallow, isSuspenseEnabled, isTeleportDeferred, isTeleportDisabled, isTemplateNode, isTemplateRefKey, isTransitionEnabled$1 as isTransitionEnabled, isUnchangedResourceProp, isVNode, isValidHtmlOrSvgAttribute, isVaporInteropEnabled, knownTemplateRefs, leaveCbKey, logError, logMismatchError, markAsyncBoundary, markRaw, matches, mergeDefaults, mergeModels, mergeProps, nextTick, nextUid, nodeOps, normalizeClass, normalizeContainer, normalizeProps, normalizeRef, normalizeStyle, normalizeVNode, onActivated, onBeforeActivate, onBeforeDeactivate, onBeforeMount, onBeforeUnmount, onBeforeUpdate, onDeactivated, onErrorCaptured, onMounted, onRenderTracked, onRenderTriggered, onScopeDispose, onServerPrefetch, onUnmounted, onUpdated, onWatcherCleanup, openBlock, parseEventName, patchAttr, patchClass, patchProp, patchStyle, pendingGroups as pendingTransitionGroups, performAsyncHydrate, performTransitionEnter, performTransitionLeave, popScopeId, popWarningContext, prepareTransitionLeave, prepareTransitionSwitch, provide, proxyRefs, pushScopeId, pushWarningContext, queueJob, queuePostFlushCb, queuePostRenderEffect, rawVaporSlotKey, reactive, readonly, ref, registerHMR, registerRuntimeCompiler, render, renderList, renderSlot, resetKeepAliveHookState, resetShapeFlag, resolveComponent, resolveCssVars, resolveDirective, resolveDynamicComponent, resolveFilter, resolveOriginalDisplay, resolvePropValue, resolveTarget as resolveTeleportTarget, resolveTransitionChild, resolveTransitionHooks, resolveTransitionProps, restoreCurrentInstance, setBlockTracking, setCurrentInstance, setCurrentRenderingInstance, setDevtoolsHook, setIsHydratingEnabled, setRef, setTransitionHooks, setVaporInteropEnabled, setVarsOnNode, shallowReactive, shallowReadonly, shallowRef, shouldSetAsProp, shouldSetAsPropForVueCE, shouldUpdateComponent, simpleSetCurrentInstance, ssrContextKey, ssrUtils, startMeasure, stop, svgNS, toClassSet, toDisplayString, toHandlerKey, toHandlers, toRaw, toRef, toRefs, toStyleMap, toValue, transformVNodeArgs, triggerRef, unref, unregisterHMR, unsafeToTrustedHTML, updateHOCHostEl, useAsyncComponentState, useAttrs, useCssModule, useCssVars, useHost, useId, useInstanceInfo, useModel, useSSRContext, useShadowRoot, useSlots, useTemplateRef, useTransitionState, vModelCheckbox, vModelCheckboxInit, vModelCheckboxUpdate, vModelDynamic, getValue as vModelGetValue, vModelRadio, vModelSelect, vModelSelectInit, vModelSetSelected, vModelText, vModelTextInit, vModelTextUpdate, vShow, vShowHidden, vShowOriginalDisplay, validateComponentName, validateProps, version, vtcKey, warn, warnExtraneousAttributes, warnPropMismatch, watch, watchEffect, watchPostEffect, watchSyncEffect, withAsyncContext, withCtx, withDefaults, withDirectives, withKeepAliveEnabled, withKeys, withMemo, withModifiers, withScopeId, withSuspenseEnabled, withTransitionEnabled, xlinkNS };
 }
 /**
  * This is a stub implementation to prevent the need to use dom types.
@@ -27001,117 +27010,75 @@ type RefEl = Element | VaporComponentInstance | DynamicFragment | VaporFragment;
 type setRefFn = (el: RefEl, ref: NodeRef, refFor?: boolean, refKey?: string) => void;
 declare function createTemplateRefSetter(): setRefFn;
 /**
- * Static refs never change value, so they need no old-ref tracking and no
- * per-element state - only the fragment re-apply hook shared with the
- * stateful path.
+ * Lightweight path for static `ref="foo"` bindings (outside `v-for`, not a
+ * function ref). Supports plain elements, components, teleports, dynamic/async
+ * components, and VDOM interop while keeping dynamic/function/`ref_for` ref
+ * machinery tree-shakable when unused.
  */
-declare function setStaticTemplateRef(el: RefEl, ref: NodeRef, refFor?: boolean, refKey?: string): void;
+declare function setStaticTemplateRef(el: RefEl, ref: string | Ref, refKey?: string): void;
 declare function setTemplateRefBinding(el: RefEl, getter: () => any, refFor?: boolean, refKey?: string): void;
+declare const VaporDefaultTransition: FunctionalVaporComponent<TransitionProps>;
 declare const VaporTransition: FunctionalVaporComponent<TransitionProps>;
 interface KeyContext {
   key: any;
   type?: any;
   slot?: boolean;
-  siblings?: boolean;
   index?: number;
 }
-declare let isHydrating: boolean;
-declare let currentHydrationNode: Node | null;
-type Anchor = Node & {
-  $vha?: number;
-  $fe?: Anchor;
-  $cc?: 1;
-};
-type CommentAnchor = Comment & Anchor;
-declare const isComment: (node: Node, data: string) => node is CommentAnchor;
-/** A block's claim on the `<!--[-->` opening its SSR range. */
-interface FragmentClaim {
-  start: CommentAnchor | null;
-}
-declare function createFragmentClaim(): FragmentClaim;
-/**
- * Consume the fragment start under the cursor for `claim`. A v-if chain claims
- * the range of its branch (`<!--[1-->`) itself: an owner the server gave no
- * range of its own would take the range of the chain it renders.
- */
-declare function claimFragmentStart(claim: FragmentClaim): void;
-declare function setCurrentHydrationNode(node: Node | null): void;
-declare function advanceHydrationNode(node: Node): void;
-/**
- * ## Cursor protocol
- *
- * Hydration walks the server DOM once through a single module-level cursor
- * (`currentHydrationNode`). Every block-creating API borrows it and must hand
- * it back, which is what these three helpers express:
- *
- * - `enterHydrationCursor(claim)` — locate this block's own start node *and*
- *   remember where the enclosing scope should resume. Pass a `FragmentClaim`
- *   when the block's server output is wrapped in `<!--[-->…<!--]-->` and the
- *   body should start after the opening marker (multi-root branches, `v-for`
- *   lists); the claim records whether the block owns the marker.
- * - `captureHydrationCursor()` — remember the resume point *without* locating
- *   a start node, for wrappers whose inner owner locates its own start later
- *   (dynamic components, keyed fragments, slot outlets). Locating early would
- *   consume the insertion state before the inner path is known.
- * - `exitHydrationCursor(cursor)` — restore the enclosing scope's resume
- *   point. Every cursor from either constructor must reach this exactly once;
- *   `finishBlockCreation` in `fragment.ts` is the shared tail for the
- *   block-creating APIs.
- *
- * `resume` distinguishes two states that look alike and are not:
- * `undefined` means "this scope had no insertion parent, so let whatever the
- * body advanced to stand", while `null` is a real resume point meaning "the
- * enclosing scope has no next node". Collapsing them strands the cursor.
- */
-type HydrationCursor = {
-  start: Node | null;
-  resume: Node | null | undefined;
-  /** dev-only: set once handed back, so a second exit can be caught */
-  exited?: boolean;
-};
-declare function enterHydrationCursor(claim?: FragmentClaim, isBlankText?: boolean): HydrationCursor;
-declare function nextLogicalSibling(node: Node): Node | null;
-/**
- * The close marker of a claimed range once its content hydrated. The cursor
- * normally rests on it, so only a mismatch pays for the walk from `start`.
- */
-declare function locateClaimedEnd(start: CommentAnchor): Node | null;
-/**
- * A block that renders a range of its own finds none under the cursor: the
- * server rendered other content there. Put the empty range `open`…`close` in
- * place of that server unit, or in front of a structural close, and move the
- * cursor onto it. The block's content then goes in front of the close, as
- * where the server rendered less content in the range.
- */
-declare function insertMissingRange(open: string, close: string, expected: string): void;
-/**
- * Claim a node as some fragment's insertion anchor standing AT an SSR
- * logical position. Claiming a previously untracked anchor promotes it into
- * the position stream — a revived deferred branch does this when its runtime
- * anchor takes over the logical unit the branch occupies. Use
- * `claimUntrackedAnchor` for an anchor that must stay invisible to traversal.
- */
-declare function claimAnchor<T extends Node>(node: T): T;
-/**
- * Runs a block fn as the owner of any mismatch its roots report. Owners trim
- * the server nodes the block no longer adopts when they leave their range.
- * One whose range also holds roots that other owners adopt (an adopted slot
- * fallback) may only trim after a mismatch, which only this helper knows: it
- * passes the range's `close` to have it done here.
- */
-declare function hydrateBlock<T extends Block$1>(fn: () => T, close?: Node): T;
-/** Trim the unclaimed SSR nodes left between the cursor and `close`. */
-declare function trimHydrationBoundary(close: Node | null): void;
 interface SlotBoundaryContext {
-  getParent: () => SlotBoundaryContext | null;
-  getFallback: () => BlockFn | undefined;
-  adoptFallback?: (render: BlockFn) => Block$1;
   run<R>(fn: () => R, scope?: EffectScope): R;
   markDirty: () => void;
   isHolding: () => boolean;
   isHeld: () => boolean;
   fallthroughOwner?: FallthroughOwner;
 }
+declare let isHydrating: boolean;
+declare let currentHydrationNode: Node | null;
+declare function runWithoutHydration<T>(fn: () => T): T;
+type Anchor = Node & {
+  $vha?: number;
+  $fe?: Anchor;
+};
+type CommentAnchor = Comment & Anchor;
+declare const isRangeEnd: (node: Node) => node is CommentAnchor;
+declare const isComment: (node: Node, data: string) => node is CommentAnchor;
+/**
+ * Consume a `<!--[-->` or `<!--[!-->` range start under the cursor and return
+ * it, or null when the cursor is not on one.
+ */
+declare function claimFragmentStart(allowFallback?: boolean): CommentAnchor | null;
+declare function setCurrentHydrationNode(node: Node | null, parent?: ParentNode | null): void;
+declare function advanceHydrationNode(node: Node): void;
+/**
+ * Hydration cursor token: `true` when the enclosing scope's `(node, parent)`
+ * was pushed onto `cursorStack` and must be popped on exit; `false` when the
+ * scope shares the ambient cursor directly.
+ */
+type HydrationCursor = boolean;
+declare function enterHydrationCursor(isBlankText?: boolean): HydrationCursor;
+declare function nextLogicalSibling(node: Node): Node | null;
+declare function locateEndAnchor(node: CommentAnchor, open?: string, close?: string): Node | null;
+/**
+ * The close marker of a claimed range once its content hydrated. The cursor
+ * normally rests on it, so only a mismatch pays for the walk from `start`.
+ */
+declare function locateClaimedEnd(start: CommentAnchor): Node | null;
+/**
+ * Warn on a hydration mismatch at `node`, remove the stale server unit (unless
+ * `node` is a preserved boundary), run `mount` outside hydration to insert the
+ * replacement, update logical-child bookkeeping, and advance the cursor.
+ *
+ * When `mount` returns a trailing anchor node (e.g. a `v-for` or `Teleport`
+ * end anchor), that node stands in for the replaced logical slot while nodes
+ * inserted before it are marked untracked.
+ */
+declare function replaceHydrationUnit(node: Node | null, expected: string, mount: (container: ParentNode, next: Node | null) => Node): void;
+declare function warnHydrationNodeMismatch(node: Node | null, expected: unknown, parent?: Element | null): void;
+declare function claimAnchor<T extends Node>(node: T): T;
+declare function hydrateBlock<T extends Block$1>(fn: () => T, close?: Node): T;
+declare function isRecreatedNode(node: Node | null | undefined): boolean;
+/** Trim the unclaimed SSR nodes left between the cursor and `close`. */
+declare function trimHydrationBoundary(close: Node | null): void;
 interface RenderContext {
   readonly slotOwner: GenericComponentInstance | null;
   readonly slotBoundary: SlotBoundaryContext | null;
@@ -27131,17 +27098,15 @@ interface InteropDirsOwner {
   patching: InteropDirsOwner | null;
   pending: VNode | null;
 }
-interface RenderedSlotFallback {
-  block: Block$1;
-  boundary: SlotBoundaryContext;
-  adopted: boolean;
-}
 interface SlotResolutionState {
   boundary: SlotBoundaryContext;
+  ownerScope?: EffectScope;
+  fallback?: BlockFn;
   activeFallback?: Block$1 | null;
-  renderedFallbacks?: RenderedSlotFallback[];
   fallbackScope?: EffectScope;
-  fallbackChainStale?: boolean;
+  fallbackDirty?: boolean;
+  getFallback?: (depth: number) => BlockFn | undefined;
+  skippedFallbacks?: Block$1[];
   held?: "leaving" | "placing" | "entering";
   lastNodesValid?: boolean;
   pendingRecheck?: boolean;
@@ -27150,11 +27115,11 @@ interface SlotResolutionState {
   getContent(): Block$1;
   getParentNode(): ParentNode | null;
   getAnchor(): Node | null;
-  isBusy(): boolean;
-  isDisposed(): boolean;
+  isUpdating?: boolean;
+  disposed?: boolean;
   isContentValid(): boolean;
   syncNodes(): void;
-  notifyExposedValidityChange(): void;
+  notifyParent?: (() => void) | null;
   bm?: ((nodes: Block$1) => void)[];
   fallthrough?: FallthroughOwner;
   awaitLeavingRoot?(cb: () => void): boolean;
@@ -27173,7 +27138,7 @@ declare class VaporFragment<T extends Block$1 = Block$1> implements TransitionOp
    * @internal fragment protocol flags. Role checks use a shared field instead
    * of class references so unused fragment implementations remain tree-shakable.
    */
-  readonly __vf: number;
+  __vf: number;
   $key?: any;
   $transition?: VaporTransitionHooks | undefined;
   $tkey?: any;
@@ -27220,10 +27185,8 @@ declare class VaporFragment<T extends Block$1 = Block$1> implements TransitionOp
 declare class RenderContextFragment<T extends Block$1 = Block$1> extends VaporFragment<T> {
   readonly renderInstance: GenericComponentInstance | null;
   readonly keepAliveCtx?: VaporKeepAliveContext | null;
-  uncached?: boolean;
   ctx: RenderContext;
   constructor(nodes: T, flags: number, nested?: ParentNode | true);
-  get slotBoundary(): SlotBoundaryContext | null;
 }
 declare function nestedContentContext(): RenderContext;
 declare class ForFragment extends VaporFragment<Block$1[]> {
@@ -27231,13 +27194,15 @@ declare class ForFragment extends VaporFragment<Block$1[]> {
   constructor(nodes: Block$1[]);
   onReset(fn: () => void): void;
 }
-declare class ForBlock extends VaporFragment {
-  scope: EffectScope | undefined;
+declare class ForBlock extends EffectScope {
+  readonly __vf: number;
+  nodes: Block$1;
   key: any;
   itemRef: ShallowRef<any>;
   keyRef: ShallowRef<any> | undefined;
   indexRef: ShallowRef<number | undefined> | undefined;
-  constructor(nodes: Block$1, scope: EffectScope | undefined, item: ShallowRef<any>, key: ShallowRef<any> | undefined, index: ShallowRef<number | undefined> | undefined, renderKey: any);
+  constructor(nodes: Block$1, item: ShallowRef<any>, key: ShallowRef<any> | undefined, index: ShallowRef<number | undefined> | undefined, renderKey: any);
+  get scope(): EffectScope;
 }
 declare class DynamicFragment extends RenderContextFragment {
   anchor: Node;
@@ -27248,21 +27213,17 @@ declare class DynamicFragment extends RenderContextFragment {
     key: any;
     noScope: boolean;
     branchKey?: any;
+    renderArg?: any;
     prevKey?: any;
   };
-  leaving?: boolean;
   anchorLabel?: string;
-  keyed?: boolean;
   branchKey?: any;
-  /** hydration: this `v-if` branch's claim on its SSR range */
-  hydrationClaim?: FragmentClaim;
+  /** hydration: this `v-if` branch's SSR range start marker */
+  hydrationStart?: CommentAnchor | null;
   fallthrough?: FallthroughOwner;
-  wasValid?: boolean;
-  everUpdated?: boolean;
-  constructor(flags?: number, anchorLabel?: string, keyed?: boolean, slotRoot?: boolean, adoptAnchor?: Node, insertionParent?: ParentNode);
-  update(render?: BlockFn, key?: any, noScope?: boolean, branchKey?: any): void;
-  renderBranch(render: BlockFn | undefined, transition: VaporTransitionHooks | undefined, parent: ParentNode | null, key: any, noScope: boolean, notifyUpdated: boolean, removePrevious?: () => void, branchKey?: any): void;
-  private renderNodes;
+  constructor(flags?: number, anchorLabel?: string, keyed?: boolean, slotRoot?: boolean, adoptAnchor?: Node | null, insertionParent?: ParentNode);
+  update(render?: BlockFn, key?: any, noScope?: boolean, branchKey?: any, renderArg?: any): void;
+  renderBranch(render: BlockFn | undefined, transition: VaporTransitionHooks | undefined, parent: ParentNode | null, key: any, noScope: boolean, notifyUpdated: boolean, removePrevious?: () => void, branchKey?: any, renderArg?: any): void;
 }
 /**
  * Adopt the template `<!>` placeholder passed through the insertion state as
@@ -27271,7 +27232,7 @@ declare class DynamicFragment extends RenderContextFragment {
  * DOM on removeFragment. Callers detect adoption by identity: the returned
  * node is the adopted anchor iff it equals the passed one.
  */
-declare function resolveFragmentAnchor(adopt: Node | undefined, anchorLabel: string | undefined): Node;
+declare function resolveFragmentAnchor(adopt?: Node | null, anchorLabel?: string): Node;
 /**
  * Shared tail for every block-creating API (`createIf`, `createFor`,
  * `createKeyedFragment`, `createDynamicComponent`, slot outlets): the block is
@@ -27287,30 +27248,30 @@ declare function resolveFragmentAnchor(adopt: Node | undefined, anchorLabel: str
  * call, guarded by `isHydrating`; keeping it out of here avoids allocating a
  * callback on the client-render path, which never needs one.
  */
-declare function finishBlockCreation(block: Block$1, anchor: Node | undefined, cursor: HydrationCursor | null, insertionParent: ParentNode | undefined, insertionAnchor: Node | undefined, force?: boolean): void;
+declare function finishBlockCreation(block: Block$1, anchor: Node | undefined, cursor: HydrationCursor, insertionParent: ParentNode | undefined, insertionAnchor: Node | null | undefined, force?: boolean): void;
 declare function isFragment(val: unknown): val is VaporFragment;
 interface VaporTransitionState extends TransitionState {
+  props?: BaseTransitionProps<Element>;
   root?: Block$1;
-  persisted?: boolean;
   refresh?: (hooks: VaporTransitionHooks) => void;
   pendingLeave?: () => void;
-  siblingLeave?: DynamicFragment;
-  siblingEnter?: DynamicFragment[];
-  siblingDirty?: SlotBoundaryContext[];
-  siblingJob?: SchedulerJob;
+  awaitLeave?: (cb: () => void) => boolean;
+  leavingFrag?: DynamicFragment;
 }
 interface VaporTransitionHooks extends TransitionHooks {
   __vapor: true;
   state: VaporTransitionState;
   props: TransitionProps;
   instance: VaporComponentInstance;
-  applyGroup?: (block: Block$1, props: TransitionProps, state: TransitionState, instance: VaporComponentInstance) => void;
+  $tkey?: any;
+  $ttype?: any;
+  g?: (block: Block$1) => void;
 }
 declare const enum VShowFlags {
   APPLIED = 1,
-  TARGET = 2,
-  MOUNT_SHOWN = 4,
-  LEAVING = 8
+  MOUNT_SHOWN = 2,
+  LEAVING = 4,
+  MOUNT_HIDDEN = 8
 }
 interface TransitionOptions {
   $key?: any;
@@ -27353,12 +27314,14 @@ type StaticSlots = Record<string, VaporSlot>;
 type VaporSlot = BlockFn & {
   _?: VaporSlotStability.NON_STABLE;
 };
-type DynamicSlot = {
-  name: string;
+type SlotRecord = {
   fn: VaporSlot;
-  key?: unknown;
 };
-type DynamicSlotFn = () => DynamicSlot | DynamicSlot[];
+type DynamicSlot = SlotRecord & {
+  name: string;
+};
+type DynamicSlotMap = Map<string, SlotRecord>;
+type DynamicSlotFn = () => DynamicSlot | DynamicSlotMap;
 type DynamicSlotSource = StaticSlots | DynamicSlotFn;
 declare class SlotSourceCell extends Dep {
   source: DynamicSlotFn;
@@ -27367,11 +27330,19 @@ declare class SlotSourceCell extends Dep {
   constructor(source: DynamicSlotFn);
   get value(): ReturnType<DynamicSlotFn> | undefined;
 }
+declare function createDynamicSlots(slots: DynamicSlotSource[]): DynamicSlotSource[];
+declare function markNonStableSlot<T extends VaporSlot>(fn: T): T;
+declare function createDynamicSlot(name: string | (() => string), rawProps?: RawProps | null, fallback?: VaporSlot, flags?: number): Block$1;
+declare function createSlotProps(rawProps: RawProps): RawProps;
+declare function createDynamicSlotProps(source: () => Record<string, unknown>): RawProps;
+declare const createRefSlot: typeof createSlot;
 declare function createSlot(name?: string | (() => string), rawProps?: RawProps | null, fallback?: VaporSlot, flags?: number): Block$1;
 declare const interopKey: unique symbol;
 declare const fallthroughOnlyKey: unique symbol;
+declare const listenerGetters: unique symbol;
 type RawProps = Record<string, unknown> & {
   $?: DynamicPropsSource[];
+  [listenerGetters]?: boolean;
   [interopKey]?: boolean;
   [fallthroughOnlyKey]?: boolean;
 };
@@ -27398,11 +27369,15 @@ declare class RenderEffect extends ReactiveEffect {
   render: () => void;
   order: number;
   constructor(render: () => void, noLifecycle?: boolean);
-  createJob(): SchedulerJob;
   fn(): void;
   notify(): void;
 }
 declare function renderEffect(fn: () => void, noLifecycle?: boolean): void;
+type SelectElement = Element & {
+  $selectUpdate?: (SchedulerJob & (() => void)) | undefined;
+  $selectSync?: (() => void) | undefined;
+};
+declare function queueSelectUpdate(el: SelectElement): void;
 type EventHandler = ((...args: any[]) => any) & {
   __wwe?: boolean;
 };
@@ -27412,11 +27387,11 @@ declare function setNativeEventNormalizer(normalize?: (event: Event) => Event): 
 declare function on(el: Element, event: string, handler: EventHandlerValue, options?: AddEventListenerOptions): void;
 declare function onBinding(el: Element, event: string, handler: EventHandlerValue, options?: AddEventListenerOptions): void;
 interface Invoker {
-  own: MaybeEventHandlerValue;
-  attrs: MaybeEventHandlerValue;
+  own?: MaybeEventHandlerValue;
+  attrs?: MaybeEventHandlerValue;
   handlers: EventHandler[];
-  remove: (() => void) | undefined;
-  fired: boolean;
+  listener?: (e: Event) => void;
+  fired?: boolean;
 }
 /**
  * A dynamic listener keeps one native listener per key across effect re-runs,
@@ -27429,6 +27404,7 @@ declare function setListener(el: Element & {
 }, key: string, value: MaybeEventHandlerValue): void;
 declare function delegate(el: any, event: string, handler: EventHandler): void;
 declare const delegateEvents: (...names: string[]) => void;
+declare function getEventOwner(): GenericComponentInstance | null;
 declare function withVaporModifiers<T extends (event: Event, ...args: unknown[]) => any>(fn: T | null | undefined, modifiers: string[], native?: boolean): T;
 declare function withVaporKeys<T extends (event: KeyboardEvent) => any>(fn: T | null | undefined, modifiers: string[], native?: boolean): T;
 declare function createInvoker(handler: MaybeEventHandlerValue, native?: boolean): EventHandler;
@@ -27454,6 +27430,7 @@ type ExternalClassElement = Element & {
 declare function resolveExternalClass(el: ExternalClassElement, value: string, source?: ClassSource): string;
 type TargetElement = ExternalClassElement & {
   $root?: () => RootMeta;
+  $tpl?: () => RootMeta;
   $html?: string;
   $cls?: string | null;
   $textMaxLines?: number;
@@ -27467,6 +27444,7 @@ type TargetElement = ExternalClassElement & {
   value?: string;
   _value?: any;
   $valueBound?: boolean;
+  $syncSelect?: (el: TargetElement, key?: string, props?: Record<string, any>) => void;
   $dprops?: Record<string, any>;
   /**
    * @internal
@@ -27481,6 +27459,7 @@ declare function setClass(el: TargetElement, value: any, isSVG?: boolean, isNorm
 declare function setClassName(el: TargetElement, flags: number, cls: string | string[], prefix?: string, suffix?: string): void;
 declare function setTextMaxLines(el: HTMLElement & TargetElement, value: unknown): void;
 declare function setStyle(el: TargetElement, value: any): void;
+declare function setSelectValue(el: TargetElement, value: any, local?: boolean): void;
 declare function setValue(el: TargetElement, value: any, forceHydrate?: boolean): void;
 /**
  * Only called on text nodes!
@@ -27490,6 +27469,12 @@ declare function setValue(el: TargetElement, value: any, forceHydrate?: boolean)
 declare function setText(el: Text & {
   $txt?: string;
 }, value: string): void;
+/**
+ * One-time text initialization for text nodes that never update reactively
+ * (e.g. v-for key-only bindings). Skips the `$txt` expando cache while keeping
+ * SSR hydration mismatch handling.
+ */
+declare function setTextOnce(el: Text, value: string): void;
 /**
  * Used by setDynamicProps and `textContent` bindings. Like vdom, the value is
  * assigned as it is: the dom property turns it into a string.
@@ -27554,9 +27539,9 @@ declare const enum TeleportMountLocation {
 declare class TeleportFragment extends RenderContextFragment {
   anchor?: Node;
   resolvedProps?: TeleportProps;
-  private rawSlots?;
+  rawSlots?: RawSlots | null;
   isDisabled?: boolean;
-  private readonly childrenScope;
+  readonly childrenScope: EffectScope | undefined;
   scope?: EffectScope;
   target?: ParentNode | null;
   targetAnchor?: Node | null;
@@ -27564,40 +27549,15 @@ declare class TeleportFragment extends RenderContextFragment {
   placeholder?: Node;
   location: TeleportMountLocation;
   container?: ParentNode;
-  private mountToTargetJob?;
+  mountToTargetJob?: SchedulerJob;
   connectHost?: TeleportHost;
-  private parentSuspense?;
-  constructor(props: RawProps, slots?: RawSlots | null, adoptAnchor?: Node);
-  /**
-   * vdom mounts a teleport into its target when the teleport is created, or
-   * queues that mount then (`defer`, a pending suspense), so teleports to the
-   * same target follow creation order. Here the mount comes later: on block
-   * insertion for a teleport at a template root, after render for one inside
-   * an element. Claim the place in creation order now: the queued mount, or
-   * the target anchors the content is later mounted before.
-   */
-  private claimTargetOrder;
-  private findTarget;
-  get parent(): ParentNode | null;
-  initChildren(): void;
-  private mount;
-  private prepareTargetAnchors;
-  private prepareTarget;
-  private queueTargetUpdate;
-  private mountQueued;
-  private mountToTarget;
-  handlePropsUpdate(): void;
-  private isDetached;
-  private waitForSource;
-  connect(): void;
+  parentSuspense?: SuspenseBoundary | null;
+  constructor(props: RawProps, slots?: RawSlots | null, adoptAnchor?: Node, full?: boolean);
   insert(container: ParentNode, anchor: Node | null, parentSuspense?: SuspenseBoundary | null): void;
   move(container: ParentNode, anchor: Node | null, _moveType: MoveType, _parentComponent?: VaporComponentInstance, parentSuspense?: SuspenseBoundary | null): void;
-  private cancelMountToTarget;
-  disposeTarget(): void;
-  scheduleTargetDispose(): void;
   remove(): void;
-  hydrate(): void;
 }
+declare const VaporStaticTeleport: DefineVaporSetupFnComponent<TeleportProps>;
 declare const VaporTeleport: DefineVaporSetupFnComponent<TeleportProps>;
 type VaporComponent = FunctionalVaporComponent<any> | VaporComponentOptions | DefineVaporComponent;
 type FunctionalVaporComponent<Props = {}, Emits extends EmitsOptions = {}, Slots extends StaticSlots = StaticSlots, Exposed extends Record<string, any> = Record<string, any>> = ((props: Props & EmitsToProps<Emits>, ctx: {
@@ -27669,7 +27629,7 @@ declare class VaporComponentInstance<Props extends Record<string, any> = {}, Emi
    * @internal
    */
   slotSources?: SlotSourceCell[];
-  hasDynamicProps: boolean;
+  vf: number;
   uid: number;
   type: VaporComponent;
   root: GenericComponentInstance | null;
@@ -27688,18 +27648,18 @@ declare class VaporComponentInstance<Props extends Record<string, any> = {}, Emi
   rawProps: RawProps;
   rawSlots: RawSlots;
   props: Readonly<Props>;
-  attrs: Record<string, any>;
+  private _attrs?;
+  get attrs(): Record<string, any>;
   propsDefaults: Record<string, any> | null;
-  slots: Slots;
+  private _slots?;
+  get slots(): Slots;
   scopeId?: string | null;
   uniScopeOwner: GenericComponentInstance | null;
   $pageInstance?: GenericComponentInstance;
   page?: unknown;
   rootScopeIds: string[] | null;
-  applyCssVars?: (nodes: Block$1) => void;
+  applyCssVars?: (nodes: Block$1, outlet?: VaporFragment) => void;
   cssVarOutlets?: VaporFragment[];
-  selectUpdates?: Set<() => void>;
-  selectUpdateJob?: SchedulerJob;
   interopVNode?: VNode;
   rawSlotsRef?: ShallowRef<any>;
   emit: EmitFn<Emits>;
@@ -27710,15 +27670,12 @@ declare class VaporComponentInstance<Props extends Record<string, any> = {}, Emi
   refs: TypeRefs;
   provides: Record<string, any>;
   ids: [string, number, number];
-  setupBoundaryMarked?: boolean;
   slotOwner?: GenericComponentInstance | null;
   suspense: SuspenseBoundary | null;
   suspenseId: number;
   asyncDep: Promise<any> | null;
   asyncResolved: boolean;
-  asyncDepRegistered?: boolean;
   hasFallthrough: FallthroughKind;
-  hasVNodeHooks: boolean;
   shapeFlag?: number;
   inputScope?: EffectScope;
   unmountScope?: EffectScope;
@@ -27728,7 +27685,6 @@ declare class VaporComponentInstance<Props extends Record<string, any> = {}, Emi
   isMounted: boolean;
   isUnmounted: boolean;
   isDeactivated: boolean;
-  isUpdating: boolean;
   bc?: LifecycleHook;
   c?: LifecycleHook;
   bm?: LifecycleHook;
@@ -27746,6 +27702,7 @@ declare class VaporComponentInstance<Props extends Record<string, any> = {}, Emi
   ec?: LifecycleHook;
   sp?: LifecycleHook<() => Promise<unknown>>;
   effectCount: number;
+  hydrationStart?: Node | null;
   setupState?: Exposed extends VaporRenderResult ? Record<string, any> : ShallowUnwrapRef<Exposed>;
   devtoolsRawSetupState?: any;
   hmrRerender?: () => void;
@@ -27783,6 +27740,7 @@ declare function createAssetComponent(name: string, rawProps?: RawProps | null, 
  * element if the resolution fails.
  */
 declare function createComponentWithFallback(comp: VaporComponent | typeof NULL_DYNAMIC_COMPONENT | string, rawProps?: RawProps | null, rawSlots?: LooseRawSlots | null, isSingleRoot?: boolean | VaporSingleRoot, once?: boolean, ns?: Namespace, appContext?: GenericAppContext): Node | VaporComponentInstance | VaporFragment;
+declare function createCustomElement(comp: string, rawProps?: RawProps | null, rawSlots?: LooseRawSlots | null, isSingleRoot?: boolean | VaporSingleRoot, once?: boolean, ns?: Namespace): Element;
 declare function createPlainElement(comp: string, rawProps?: RawProps | null, rawSlots?: LooseRawSlots | null, isSingleRoot?: boolean | VaporSingleRoot, once?: boolean, ns?: Namespace): Element;
 interface DeferredRootUpdates {
   effects: SchedulerJob[];
@@ -27816,6 +27774,7 @@ interface VaporKeepAliveProps extends KeepAliveProps {
   matchBy?: string;
   cache?: VaporKeepAliveCache;
 }
+declare const VaporSimpleKeepAlive: DefineVaporComponent<{}, string, KeepAliveProps>;
 declare const VaporKeepAlive: DefineVaporComponent<{}, string, VaporKeepAliveProps>;
 type VaporElementConstructor<P = {}> = {
   new (initialProps?: Record<string, any>): VaporElement & P;
@@ -27870,22 +27829,23 @@ type InsertionParent = ParentNode & {
   $lli?: number;
 };
 declare let insertionParent: InsertionParent | undefined;
-declare let insertionAnchor: Node | undefined;
+declare let insertionAnchor: Node | null | undefined;
 declare let insertionIndex: number | undefined;
 /**
  * This function is called before a block type that requires insertion
  * (component, slot outlet, if, for) is created.
  *
- * - `anchor` is a Node: insert before this template `<!>` placeholder during
- *   client render; during hydration the located placeholder unit is the
- *   block's hydration target.
+ * - `anchor` is a Node (or null for a missing located placeholder): insert
+ *   before this template `<!>` placeholder during client render; during
+ *   hydration the located placeholder unit is the block's hydration target.
  * - `anchor` is a number: append; the value is the hydration start unit index
  *   (the count of preceding logical units), omitted by codegen when 0.
  * - `anchor` absent: append with no preceding units.
  */
-declare function setInsertionState(parent: ParentNode, anchor?: Node | number): void;
+declare function setInsertionState(parent: ParentNode, anchor?: Node | null | number): void;
 declare function resetInsertionState(): void;
 declare function withOnce<T>(fn: () => T, value?: boolean): T;
+declare function enableScopeId(): void;
 type SlotText = Text & {
   $uniText?: boolean;
   $txt?: string;
@@ -27898,19 +27858,8 @@ declare function txt(node: ParentNode): Node;
 declare function child(node: InsertionParent, isText?: boolean): Node;
 declare function nthChild(node: InsertionParent, i: number, isText?: boolean): Node;
 declare function next(node: Node, isText?: boolean): Node;
-declare function setLastLocatedLogicalChild(parent: InsertionParent, child: Node, logicalIndex: number): void;
-declare function createIf(condition: () => any, b1: BlockFn, b2?: BlockFn, flags?: number): Block$1;
-/**
- * A long `v-if` / `v-else-if` chain as one fragment: `select` returns the
- * index of the branch to render, `blocks.length` when none matches. Nested
- * `createIf` calls would recurse once per branch at creation.
- *
- * `branchFlags[i]` carries branch i's shape in the low two bits and
- * `TRUE_NO_SCOPE`; its last entry describes the `v-else` branch or, without
- * one, the empty state. `null` means every branch is a scoped single root
- * and the empty state is empty.
- */
-declare function createIfChain(select: () => number, blocks: BlockFn[], branchFlags: number[] | null, flags: number): Block$1;
+type IfBranchMask = number | number[];
+declare function createIf(select: () => any, render: BlockFn, flags?: number, noScopeMask?: IfBranchMask, multiRootMask?: IfBranchMask): Block$1;
 /**
  * Create a dynamic fragment keyed by a reactive value for Vapor transitions.
  * The fragment is re-rendered when the key changes to trigger enter/leave
@@ -27946,8 +27895,7 @@ interface ForSelector {
  * the v-for via `frag.onReset(selector.reset)` to skip the per-item Map ops.
  */
 declare function createSelector(source: () => any): ForSelector;
-declare function createForSlots(rawSource: () => Source, renderSlot: (item: ShallowRef, key?: ShallowRef, index?: ShallowRef) => VaporSlot, getName: (item: any, key: any, index?: number) => unknown, getKey?: (item: any, key: any, index?: number) => unknown): () => DynamicSlot[];
-declare function createItemRef(item: any): ShallowRef;
+declare function createForSlots(rawSource: () => Source, renderSlot: (item: ShallowRef, key?: ShallowRef, index?: ShallowRef) => VaporSlot, getName: (item: any, key: any, index?: number) => unknown, getKey?: (item: any, key: any, index?: number) => unknown): () => DynamicSlotMap;
 declare function getRestElement(val: any, keys: string[]): any;
 declare function getDefaultValue(val: any, getDefaultVal: () => any): any;
 /**
@@ -27979,15 +27927,18 @@ type VaporModelDirective<T extends HTMLElement = HTMLInputElement | HTMLTextArea
 declare const applyTextModel: VaporModelDirective<HTMLInputElement | HTMLTextAreaElement, "trim" | "number" | "lazy">;
 declare const applyCheckboxModel: VaporModelDirective<HTMLInputElement>;
 declare const applyRadioModel: VaporModelDirective<HTMLInputElement>;
-declare const applySelectModel: VaporModelDirective<HTMLSelectElement, "number">;
+declare function applySelectModel(el: HTMLSelectElement, get: () => any, set: (v: any) => void, modifiers?: {
+  number?: true;
+}, local?: boolean): void;
 declare const applyDynamicModel: VaporModelDirective;
 declare function setTagNs(rawProps: RawProps, ns: Namespace, tag?: string): RawProps;
+declare const VaporStaticTransitionGroup: DefineVaporComponent<{}, string, TransitionGroupProps>;
 declare const VaporTransitionGroup: DefineVaporComponent<{}, string, TransitionGroupProps>;
 type ApplyTransitionHooksFn = (block: Block$1, hooks: VaporTransitionHooks, owner?: VaporFragment) => VaporTransitionHooks;
 declare let applyTransitionHooks: ApplyTransitionHooksFn;
 declare let isTransitionEnabled: boolean;
 declare namespace index_d_exports {
-  export { Block$1 as Block, CommentAnchor, DefineVaporComponent, DefineVaporSetupFnComponent, DynamicFragment, ForBlock, ForFragment, FragmentClaim, FunctionalVaporComponent, HydrationCursor, VaporComponent, VaporComponentInstance, VaporComponentOptions, VaporDirective, VaporElement, VaporElementConstructor, VaporFragment, VaporKeepAlive, VaporKeepAliveCache, VaporKeepAliveContext, VaporPublicProps, VaporRenderResult, VaporSlot, VaporTeleport, VaporTransition, VaporTransitionGroup, VaporTransitionHooks, advanceHydrationNode, applyCheckboxModel, applyDynamicModel, applyRadioModel, applySelectModel, applyTextModel, applyTransitionHooks, applyVShow, child, claimAnchor, claimFragmentStart, createAssetComponent, createComment, createComponent, createComponentWithFallback, createDynamicComponent, createFor, createForSlots, createFragmentClaim, createIf, createIfChain, createInvoker, createItemRef, createKeyedFragment, createPlainElement, createSelector, createSlot, createTemplateRefSetter, createTextNode, createVaporApp, createVaporSSRApp, currentHydrationNode, currentRenderContext, defineVaporAsyncComponent, defineVaporComponent, defineVaporCustomElement, defineVaporSSRCustomElement, delegate, delegateEvents, enterHydrationCursor, extend, findBlockBoundary, finishBlockCreation, getBlockFirstNode, getDefaultValue, getRestElement, hydrateBlock, insert, insertFragment, insertMissingRange, insertNode, insertionAnchor, insertionIndex, insertionParent, installVaporComponentTransform, isComment, isFragment, isTransitionEnabled, isValidSlot, isVaporComponent, isHydrating as isVaporHydrating, locateClaimedEnd, move, nestedContentContext, next, nextLogicalSibling, nthChild, on, onBinding, patchDynamicProps, remove, removeNode, renderEffect, resetInsertionState, resolveExternalClass, resolveFragmentAnchor, resolveOwnerComponent, setAttr, setBlockKey, setClass, setClassName, setCurrentHydrationNode, setDOMProp, setDynamicEvents, setDynamicProps, setElementText, setFallthroughResolver, setHtml, setInsertionState, setLastLocatedLogicalChild, setListener, setNativeEventNormalizer, setProp, setSlotText, setStaticTemplateRef, setStyle, setTagNs, setTemplateRefBinding, setText, setTextMaxLines, setValue, shouldSkipFallthroughKey, slotTextTemplate, syncSelectValue, template, trimHydrationBoundary, txt, useVaporCssVars, vaporInteropPlugin, withOnce, withRenderContext, withVaporDirectives, withVaporKeys, withVaporModifiers };
+  export { Block$1 as Block, CommentAnchor, DefineVaporComponent, DefineVaporSetupFnComponent, DynamicFragment, ForBlock, ForFragment, FunctionalVaporComponent, HydrationCursor, VaporComponent, VaporComponentInstance, VaporComponentOptions, VaporDefaultTransition, VaporDirective, VaporElement, VaporElementConstructor, VaporFragment, VaporKeepAlive, VaporKeepAliveCache, VaporKeepAliveContext, VaporPublicProps, VaporRenderResult, VaporSimpleKeepAlive, VaporSlot, VaporStaticTeleport, VaporStaticTransitionGroup, VaporTeleport, VaporTransition, VaporTransitionGroup, VaporTransitionHooks, advanceHydrationNode, applyCheckboxModel, applyDynamicModel, applyRadioModel, applySelectModel, applyTextModel, applyTransitionHooks, applyVShow, child, claimAnchor, claimFragmentStart, createAssetComponent, createComment, createComponent, createComponentWithFallback, createCustomElement, createDynamicComponent, createDynamicSlot, createDynamicSlotProps, createDynamicSlots, createFor, createForSlots, createIf, createInvoker, createKeyedFragment, createPlainElement, createRefSlot, createSelector, createSlot, createSlotProps, createTemplateRefSetter, createTextNode, createVaporApp, createVaporSSRApp, currentHydrationNode, currentRenderContext, defineVaporAsyncComponent, defineVaporComponent, defineVaporCustomElement, defineVaporSSRCustomElement, delegate, delegateEvents, enableScopeId, enterHydrationCursor, extend, findBlockBoundary, finishBlockCreation, getBlockFirstNode, getDefaultValue, getEventOwner, getRestElement, hydrateBlock, insert, insertFragment, insertNode, insertionAnchor, insertionIndex, insertionParent, installVaporComponentTransform, isComment, isFragment, isRangeEnd, isRecreatedNode, isTransitionEnabled, isValidSlot, isVaporComponent, isHydrating as isVaporHydrating, listenerGetters, locateClaimedEnd, locateEndAnchor, markNonStableSlot, move, nestedContentContext, next, nextLogicalSibling, nthChild, on, onBinding, patchDynamicProps, queueSelectUpdate, remove, removeNode, renderEffect, replaceHydrationUnit, resetInsertionState, resolveExternalClass, resolveFragmentAnchor, resolveOwnerComponent, runWithoutHydration, setAttr, setBlockKey, setClass, setClassName, setCurrentHydrationNode, setDOMProp, setDynamicEvents, setDynamicProps, setElementText, setFallthroughResolver, setHtml, setInsertionState, setListener, setNativeEventNormalizer, setProp, setSelectValue, setSlotText, setStaticTemplateRef, setStyle, setTagNs, setTemplateRefBinding, setText, setTextMaxLines, setTextOnce, setValue, shouldSkipFallthroughKey, slotTextTemplate, syncSelectValue, template, trimHydrationBoundary, txt, useVaporCssVars, vaporInteropPlugin, warnHydrationNodeMismatch, withOnce, withRenderContext, withVaporDirectives, withVaporKeys, withVaporModifiers };
 }
 export interface IRProp extends Omit<DirectiveTransformResult$1, "value"> {
   values: SimpleExpressionNode$1[];
@@ -28090,6 +28041,7 @@ export interface BlockIRNode extends BaseIRNode {
   node: RootNode | TemplateChildNode$1;
   dynamic: IRDynamicInfo;
   tempId: number;
+  select?: number;
   effect: IREffect[];
   operation: OperationNode[];
   returns: number[];
@@ -28127,11 +28079,14 @@ export declare class TemplateRegistry {
 export interface IfIRNode extends BaseIRNode, EffectBoundary, InsertionState {
   type: IRNodeTypes.IF;
   id: number;
-  blockShape: number;
   condition: SimpleExpressionNode$1;
   elseIfLoc?: SourceLocation$2;
   positive: BlockIRNode;
   negative?: BlockIRNode | IfIRNode;
+  positiveMultiRoot?: boolean;
+  positiveNoScope?: boolean;
+  negativeMultiRoot?: boolean;
+  negativeNoScope?: boolean;
   once?: boolean;
   slotRoot?: boolean;
   index?: number;
@@ -28171,9 +28126,10 @@ export interface SetPropIRNode extends BaseIRNode {
   prop: IRProp;
   tag: string;
   isSVG: boolean;
+  classToggle?: boolean;
   /** Whether it's in effect; only a listener key (`onXxx`) needs to know */
   effect?: boolean;
-  once?: boolean;
+  selectSync?: "owner" | "local";
 }
 export interface SetDynamicPropsIRNode extends BaseIRNode {
   type: IRNodeTypes.SET_DYNAMIC_PROPS;
@@ -28240,6 +28196,7 @@ export interface DirectiveIRNode extends BaseIRNode {
   name: string;
   builtin?: boolean;
   asset?: boolean;
+  localSelect?: boolean;
   modelType?: "text" | "dynamic" | "radio" | "checkbox" | "select";
   once?: boolean;
   display?: string;
@@ -28256,6 +28213,7 @@ export interface CreateComponentIRNode extends BaseIRNode, EffectBoundary, Inser
   slotRoot?: boolean;
   dynamic?: SimpleExpressionNode$1;
   useCreateElement: boolean;
+  customElement?: boolean;
   ns?: Namespace;
   wrapperNs?: [ns: Namespace, tag?: string];
   key?: SimpleExpressionNode$1;
@@ -28264,6 +28222,7 @@ export interface SlotOutletIRNode extends BaseIRNode, EffectBoundary, InsertionS
   type: IRNodeTypes.SLOT_OUTLET_NODE;
   id: number;
   name: SimpleExpressionNode$1;
+  hasRef?: boolean;
   props: IRProps[];
   fallback?: BlockIRNode;
   flags: number;
@@ -28328,6 +28287,7 @@ export interface IRDynamicInfo {
   loc?: SourceLocation$2;
 }
 export interface IREffect {
+  noLift?: boolean;
   expressions: SimpleExpressionNode$1[];
   operations: OperationNode[];
   once?: boolean;
@@ -30332,6 +30292,7 @@ export declare function genDeclaration(id: number, loc: SourceLocation$2 | undef
 export declare function genCall(name: string | [name: string, placeholder?: CodeFragments], ...frags: CodeFragments[]): CodeFragment[];
 export declare function codeFragmentToString(code: CodeFragment[], context: CodegenContext): [code: string, map: CodegenSourceMapGenerator | undefined];
 export type CodegenOptions = Omit<CodegenOptions$1, "optimizeImports"> & {
+  extraScopeId?: string;
   templateFlags?: number;
   uniTextSlots?: boolean;
   genEventHandler?: (operation: SetEventIRNode, context: CodegenContext, handler: CodeFragment[]) => CodeFragment[] | undefined;
@@ -30345,14 +30306,18 @@ export declare class CodegenContext {
   helperAliases: Set<string>;
   hoistedHandlers: Map<IRProp | SetEventIRNode, string>;
   needsTemplateRefSetter: boolean;
+  eventOwnerIdent?: string;
   inSlotBlock: boolean;
   uniTextScope?: {
     mode?: string;
   };
   getUniTextMode(id: number): string | undefined;
+  getEventOwnerIdent(): string;
   helper: (name: CoreHelper | VaporHelper) => string;
   delegates: Set<string>;
   dynamicPropNames: Map<string, string>;
+  hoistedDecls: Map<string, string>;
+  hoistDecl(prefix: string, expr: string): string;
   hoists: string[];
   singleUseAssetComponentNames?: Set<string>;
   identifiers: Record<string, (string | SimpleExpressionNode$1)[]>;
@@ -30516,6 +30481,7 @@ interface BlockIRNode$1 extends BaseIRNode$1 {
   node: RootNode | TemplateChildNode$1;
   dynamic: IRDynamicInfo$1;
   tempId: number;
+  select?: number;
   effect: IREffect$1[];
   operation: OperationNode$1[];
   returns: number[];
@@ -30553,11 +30519,14 @@ declare class TemplateRegistry$1 {
 interface IfIRNode$1 extends BaseIRNode$1, EffectBoundary$1, InsertionState$1 {
   type: IRNodeTypes$1.IF;
   id: number;
-  blockShape: number;
   condition: SimpleExpressionNode$1;
   elseIfLoc?: SourceLocation$2;
   positive: BlockIRNode$1;
   negative?: BlockIRNode$1 | IfIRNode$1;
+  positiveMultiRoot?: boolean;
+  positiveNoScope?: boolean;
+  negativeMultiRoot?: boolean;
+  negativeNoScope?: boolean;
   once?: boolean;
   slotRoot?: boolean;
   index?: number;
@@ -30597,9 +30566,10 @@ interface SetPropIRNode$1 extends BaseIRNode$1 {
   prop: IRProp$1;
   tag: string;
   isSVG: boolean;
+  classToggle?: boolean;
   /** Whether it's in effect; only a listener key (`onXxx`) needs to know */
   effect?: boolean;
-  once?: boolean;
+  selectSync?: "owner" | "local";
 }
 interface SetDynamicPropsIRNode$1 extends BaseIRNode$1 {
   type: IRNodeTypes$1.SET_DYNAMIC_PROPS;
@@ -30666,6 +30636,7 @@ interface DirectiveIRNode$1 extends BaseIRNode$1 {
   name: string;
   builtin?: boolean;
   asset?: boolean;
+  localSelect?: boolean;
   modelType?: "text" | "dynamic" | "radio" | "checkbox" | "select";
   once?: boolean;
   display?: string;
@@ -30682,6 +30653,7 @@ interface CreateComponentIRNode$1 extends BaseIRNode$1, EffectBoundary$1, Insert
   slotRoot?: boolean;
   dynamic?: SimpleExpressionNode$1;
   useCreateElement: boolean;
+  customElement?: boolean;
   ns?: Namespace;
   wrapperNs?: [ns: Namespace, tag?: string];
   key?: SimpleExpressionNode$1;
@@ -30690,6 +30662,7 @@ interface SlotOutletIRNode$1 extends BaseIRNode$1, EffectBoundary$1, InsertionSt
   type: IRNodeTypes$1.SLOT_OUTLET_NODE;
   id: number;
   name: SimpleExpressionNode$1;
+  hasRef?: boolean;
   props: IRProps$1[];
   fallback?: BlockIRNode$1;
   flags: number;
@@ -30753,6 +30726,7 @@ interface IRDynamicInfo$1 {
   loc?: SourceLocation$2;
 }
 interface IREffect$1 {
+  noLift?: boolean;
   expressions: SimpleExpressionNode$1[];
   operations: OperationNode$1[];
   once?: boolean;
@@ -30856,7 +30830,7 @@ declare class TransformContext$1<T extends AllNode = AllNode> {
 }
 export declare const transformTransition: NodeTransform$1;
 export declare function genExpression(node: SimpleExpressionNode$1, context: CodegenContext, assignment?: string, asParams?: boolean): CodeFragment[];
-export declare function genBlock(oper: BlockIRNode, context: CodegenContext, args?: CodeFragment[], root?: boolean): CodeFragment[];
+export declare function genBlock(oper: BlockIRNode, context: CodegenContext, args?: CodeFragment[], root?: boolean, usedSlotTemplates?: Set<number> | false): CodeFragment[];
 export declare function genCreateComponent(operation: CreateComponentIRNode, context: CodegenContext, loc?: SourceLocation$2): CodeFragment[];
 export declare function genFor(oper: ForIRNode, context: CodegenContext, loc?: SourceLocation$2): CodeFragment[];
 type DestructureStep = string | {

@@ -4,6 +4,7 @@ import path from 'path'
 import { execFileSync } from 'child_process'
 import { check, resolveConfig } from 'prettier'
 import { createFrameworkTemplateCompiler } from '../frameworkBuild'
+import { transformWebVaporJsx } from '../webVaporJsx'
 import { syncExtApiDir, syncExtComponentFile } from '../syncExtComponentFile'
 
 describe('框架构建可复现性', () => {
@@ -263,4 +264,59 @@ describe('框架构建可复现性', () => {
       fs.removeSync(temp)
     }
   })
+})
+
+test('Web Vapor JSX 的条件分支和展开前后的组件监听使用 rc.20 协议', () => {
+  const source =
+    '<Child onClick={click} {...attrs} onInput={input}>{ok ? <i/> : <b/>}</Child>'
+  const code = execFileSync(
+    process.execPath,
+    [
+      '-e',
+      `
+      const dir = require('path').dirname(require.resolve('vue-jsx'))
+      const compiler = require(require.resolve('@vue-jsx/compiler', { paths: [dir] }))
+      process.stdout.write(compiler.transform(process.argv[1], { filename: 'case.tsx', vapor: true }).code)
+      `,
+      'const node = ' + source,
+    ],
+    { cwd: path.resolve(__dirname, '../../packages/uni-h5'), encoding: 'utf8' }
+  )
+  const output = transformWebVaporJsx(code)
+  expect(output.match(/\[_listenerGetters\]: true/g)).toHaveLength(2)
+  expect(output).toContain('ok ? 0 : 1')
+  expect({ source, output }).toMatchInlineSnapshot(`
+    {
+      "output": "import { listenerGetters as _listenerGetters } from "vue";
+    import { createComponent as _createComponent } from "/vue-jsx/vapor";
+    import { createIf as _createIf, extend as _extend, template as _template } from "vue";
+    const _t0 = _template("<i>", 2);
+    const _t1 = _template("<b>", 2);
+    const node = (() => {
+      const _n5 = _createComponent(Child, {
+        [_listenerGetters]: true,
+        onClick: () => click,
+        $: [() => attrs, {
+          [_listenerGetters]: true,
+          onInput: () => input
+        }]
+      }, _extend(() => {
+        const _n0 = _createIf(() => ok ? 0 : 1, _branch => {
+          if (_branch) {
+            const _n4 = _t1();
+            return _n4;
+          } else {
+            const _n2 = _t0();
+            return _n2;
+          }
+        }, 14);
+        return _n0;
+      }, {
+        _: 1
+      }), true);
+      return _n5;
+    })();",
+      "source": "<Child onClick={click} {...attrs} onInput={input}>{ok ? <i/> : <b/>}</Child>",
+    }
+  `)
 })

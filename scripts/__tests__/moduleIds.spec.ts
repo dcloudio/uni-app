@@ -84,6 +84,19 @@ describe.each(['posix', 'win32'] as const)('%s 模块 ID', (platform) => {
     }
   )
 
+  test('Web Vapor 路由和组件入口使用同一套产物', () => {
+    const {
+      uniResolveIdPlugin,
+    } = require('../../packages/vite-plugin-uni/src/configResolved/plugins/resolveId')
+    const plugin = uniResolveIdPlugin({})
+    expect(plugin.resolveId('vue-router')).toBe(
+      '/web-vapor/vue-router/dist/vue-router.js'
+    )
+    expect(plugin.resolveId('vue-router/experimental/vapor')).toBe(
+      '/web-vapor/vue-router/dist/experimental/vapor.js'
+    )
+  })
+
   test.each(modes)('$name H5 框架及运行时请求', ({ isX, vapor, dist }) => {
     process.env.UNI_APP_X = isX ? 'true' : 'false'
     process.env.UNI_APP_X_VAPOR = vapor ? 'true' : 'false'

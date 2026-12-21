@@ -1,5 +1,5 @@
 /**
-  * @vue/compiler-core v3.6.0-rc.19
+  * @vue/compiler-core v3.6.0-rc.20
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -2533,22 +2533,15 @@ const tokenizer = new Tokenizer(stack, {
 		}
 	},
 	ondirarg(start, end) {
-		if (start === end) return;
+		if (start === end || inVPre && !isVPre(currentProp)) return;
 		const arg = getSlice(start, end);
-		if (inVPre && !isVPre(currentProp)) {
-			currentProp.name += arg;
-			setLocEnd(currentProp.nameLoc, end);
-		} else {
-			const isStatic = arg[0] !== `[`;
-			currentProp.arg = createExp(isStatic ? arg : arg.slice(1, -1), isStatic, getLoc(start, end), isStatic ? 3 : 0);
-		}
+		const isStatic = arg[0] !== `[`;
+		currentProp.arg = createExp(isStatic ? arg : arg.slice(1, -1), isStatic, getLoc(start, end), isStatic ? 3 : 0);
 	},
 	ondirmodifier(start, end) {
+		if (inVPre && !isVPre(currentProp)) return;
 		const mod = getSlice(start, end);
-		if (inVPre && !isVPre(currentProp)) {
-			currentProp.name += "." + mod;
-			setLocEnd(currentProp.nameLoc, end);
-		} else if (currentProp.name === "slot") {
+		if (currentProp.name === "slot") {
 			const arg = currentProp.arg;
 			if (arg) {
 				arg.content += "." + mod;
@@ -2573,6 +2566,10 @@ const tokenizer = new Tokenizer(stack, {
 		const start = currentProp.loc.start.offset;
 		const name = getSlice(start, end);
 		if (currentProp.type === 7) currentProp.rawName = name;
+		else if (inVPre) {
+			currentProp.name = name;
+			setLocEnd(currentProp.nameLoc, end);
+		}
 		if (currentOpenTag.props.some((p) => (p.type === 7 ? p.rawName : p.name) === name)) emitError(2, start);
 	},
 	onattribend(quote, end) {
@@ -2980,7 +2977,10 @@ function walk(node, parent, context, doNotHoistNode = false, inFor = false) {
 			}
 		} else if (child.type === 12) {
 			if ((doNotHoistNode ? 0 : getConstantType(child, context)) >= 2) {
-				if (child.codegenNode.type === 14 && child.codegenNode.arguments.length > 0) child.codegenNode.arguments.push("-1");
+				if (child.codegenNode.type === 14) {
+					if (child.codegenNode.arguments.length === 0) child.codegenNode.arguments.push(child.content);
+					child.codegenNode.arguments.push("-1");
+				}
 				toCache.push(child);
 				continue;
 			}

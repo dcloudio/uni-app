@@ -287,7 +287,7 @@ describe('Web Vapor Editor 原生宿主', () => {
     const ready = jest.fn()
     const payload = vue.ref({ count: 1 })
     const { element, ref, quill } = mount({
-      onReady: () => ready,
+      onReady: ready,
       'data-payload': () => payload.value,
     })
     expect(element.tagName).toBe('DIV')
@@ -365,9 +365,9 @@ describe('Web Vapor Editor 原生宿主', () => {
       focus = jest.fn(),
       blur = jest.fn()
     const { element, quill } = mount({
-      onInput: () => input,
-      onFocus: () => focus,
-      onBlur: () => blur,
+      onInput: input,
+      onFocus: focus,
+      onBlur: blur,
     })
     callEditor('setContents', { html: '<p>正文</p>' })
     expect(callEditor('getContents')).toMatchObject({ text: '正文\n' })

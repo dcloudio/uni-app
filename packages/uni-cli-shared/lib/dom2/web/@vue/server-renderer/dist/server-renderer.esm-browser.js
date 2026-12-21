@@ -1,5 +1,5 @@
 /**
-  * @vue/server-renderer v3.6.0-rc.19
+  * @vue/server-renderer v3.6.0-rc.20
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -373,14 +373,14 @@ const isRef$1 = (val) => {
 * @private
 */
 const toDisplayString = (val) => {
-	switch (typeof val) {
-		case "string": return val;
-		case "object": if (val) {
-			if (isRef$1(val)) return toDisplayString(val.value);
-			else if (isArray(val) || val.toString === objectToString || !isFunction(val.toString)) return JSON.stringify(val, replacer, 2);
-		}
-		default: return val == null ? "" : String(val);
+	if (typeof val === "string") return val;
+	if (typeof val === "number") return "" + val;
+	if (val == null) return "";
+	if (typeof val === "object") {
+		if (isRef$1(val)) return toDisplayString(val.value);
+		else if (isArray(val) || val.toString === objectToString || !isFunction(val.toString)) return JSON.stringify(val, replacer, 2);
 	}
+	return String(val);
 };
 const replacer = (_key, val) => {
 	if (isRef$1(val)) return replacer(_key, val.value);
@@ -499,11 +499,9 @@ let globalVersion = 0;
 let notifyIndex = 0;
 let notifyBufferLength = 0;
 function setActiveSub(sub) {
-	try {
-		return activeSub;
-	} finally {
-		activeSub = sub;
-	}
+	const prev = activeSub;
+	activeSub = sub;
+	return prev;
 }
 function startBatch() {
 	++batchDepth;
@@ -1726,8 +1724,8 @@ var ReactiveEffect = class {
 		if (!(this.flags & 256) && this.dirty) this.run();
 	}
 	run() {
-		if (!this.active) return this.fn();
-		cleanup(this);
+		if (this.flags & 1024) return this.fn();
+		if (this.cleanupsLength) cleanup(this);
 		const prevSub = startTracking(this);
 		try {
 			return this.fn();
@@ -1741,13 +1739,13 @@ var ReactiveEffect = class {
 		}
 	}
 	stop() {
-		if (!this.active) return;
+		if (this.flags & 1024) return;
 		this.flags = 1024;
 		let dep = this.deps;
 		while (dep !== void 0) dep = unlink(dep, this);
 		const sub = this.subs;
 		if (sub !== void 0) unlink(sub);
-		cleanup(this);
+		if (this.cleanupsLength) cleanup(this);
 	}
 	get dirty() {
 		const flags = this.flags;
@@ -1799,7 +1797,7 @@ var EffectScope = class {
 			this.flags |= 256;
 			for (let link = this.deps; link !== void 0; link = link.nextDep) {
 				const dep = link.dep;
-				if ("pause" in dep) dep.pause();
+				if (!(dep.flags & 2048)) dep.pause();
 			}
 		}
 	}
@@ -1811,11 +1809,11 @@ var EffectScope = class {
 		if (flags & 256) {
 			this.flags = flags & -257;
 			const deps = [];
-			for (let link = this.deps; link !== void 0; link = link.nextDep) deps.push(link.dep);
-			for (let i = 0; i < deps.length; i++) {
-				const dep = deps[i];
-				if ("resume" in dep) dep.resume();
+			for (let link = this.deps; link !== void 0; link = link.nextDep) {
+				const dep = link.dep;
+				if (!(dep.flags & 2048)) deps.push(dep);
 			}
+			for (let i = 0; i < deps.length; i++) deps[i].resume();
 		}
 	}
 	run(fn) {
@@ -1828,16 +1826,18 @@ var EffectScope = class {
 		}
 	}
 	stop() {
-		if (!this.active) return;
+		if (this.flags & 1024) return;
 		this.flags = 1024;
-		const prevScope = activeEffectScope;
-		activeEffectScope = this;
-		try {
-			this.reset();
-		} finally {
-			activeEffectScope = prevScope;
+		if (this.deps !== void 0 || this.cleanupsLength) {
+			const prevScope = activeEffectScope;
+			activeEffectScope = this;
+			try {
+				this.reset();
+			} finally {
+				activeEffectScope = prevScope;
+			}
+			this.cleanups = void 0;
 		}
-		this.cleanups = void 0;
 		const sub = this.subs;
 		if (sub !== void 0) unlink(sub);
 	}
@@ -1848,7 +1848,7 @@ var EffectScope = class {
 		let dep = this.deps;
 		while (dep !== void 0) {
 			const node = dep.dep;
-			if ("stop" in node) {
+			if (!(node.flags & 2048)) {
 				const prev = dep.prevDep;
 				node.stop();
 				const next = prev !== void 0 ? prev.nextDep : this.deps;
@@ -1858,7 +1858,7 @@ var EffectScope = class {
 				dep = unlink(dep, this);
 			}
 		}
-		cleanup(this);
+		if (this.cleanupsLength) cleanup(this);
 	}
 };
 /**
@@ -1870,11 +1870,9 @@ function getCurrentScope() {
 	return activeEffectScope;
 }
 function setCurrentScope(scope) {
-	try {
-		return activeEffectScope;
-	} finally {
-		activeEffectScope = scope;
-	}
+	const prev = activeEffectScope;
+	activeEffectScope = scope;
+	return prev;
 }
 /**
 * Registers a dispose callback on the current active effect scope. The
@@ -4468,7 +4466,7 @@ function updateProps(instance, rawProps, rawPrevProps, optimized) {
 	const rawCurrentProps = /* @__PURE__ */ toRaw(props);
 	const [options] = instance.propsOptions;
 	let hasAttrsChanged = false;
-	if (!isInHmrContext(instance) && (optimized || patchFlag > 0) && !(patchFlag & 16)) {
+	if (!isInHmrContext(instance) && (optimized || patchFlag > 0) && !(patchFlag & 16) && true) {
 		if (patchFlag & 8) {
 			const propsToUpdate = instance.vnode.dynamicProps;
 			for (let i = 0; i < propsToUpdate.length; i++) {
@@ -4852,7 +4850,6 @@ function isSupported() {
 	return supported;
 }
 // packages/runtime-core/src/renderer.ts
-const queuePostRenderEffect = queueEffectWithSuspense;
 /**
 * The createRenderer function accepts two generic arguments:
 * HostNode and HostElement, corresponding to Node and Element types in the
@@ -5702,6 +5699,11 @@ function traverseStaticChildren(n1, n2, shallow = false) {
 			if (c2.patchFlag === -1) c2 = ch2[i] = cloneIfMounted(c2);
 			c2.el = c1.el;
 		}
+		if (c2.type === Static) {
+			c2 = ch2[i] = cloneIfMounted(c2);
+			c2.el = c1.el;
+			c2.anchor = c1.anchor;
+		}
 		if (c2.type === Comment && !c2.el) c2.el = c1.el;
 		c2.el && (c2.el.__vnode = c2);
 	}
@@ -5787,13 +5789,8 @@ function resolveAsyncComponentPlaceholder(anchorVnode) {
 }
 // packages/runtime-core/src/components/Suspense.ts
 const isSuspense = (type) => type.__isSuspense;
+let queuePostRenderEffect = queuePostFlushCb;
 const deferredEnterKey = Symbol("_deferredEnter");
-function queueEffectWithSuspense(fn, id, suspense) {
-	if (suspense && suspense.pendingBranch) {
-		if (isArray(fn)) suspense.effects.push(...fn);
-		else suspense.effects.push(fn);
-	} else queuePostFlushCb(fn, id);
-}
 // packages/runtime-core/src/vnode.ts
 const Fragment = Symbol.for("v-fgt");
 const Text = Symbol.for("v-txt");
@@ -5957,7 +5954,8 @@ function _createVNode(type, props = null, children = null, patchFlag = 0, dynami
 		const cloned = cloneVNode(type, props, true);
 		if (children) normalizeChildren(cloned, children);
 		if (isBlockTreeEnabled > 0 && !isBlockNode && currentBlock) {
-			if (cloned.shapeFlag & 6) currentBlock[currentBlock.indexOf(type)] = cloned;
+			const index = cloned.shapeFlag & 6 ? currentBlock.indexOf(type) : -1;
+			if (index > -1) currentBlock[index] = cloned;
 			else currentBlock.push(cloned);
 		}
 		cloned.patchFlag = -2;
@@ -6501,7 +6499,7 @@ const computed = (getterOrOptions, debugOptions) => {
 	return /* @__PURE__ */ computed$1(getterOrOptions, debugOptions, isInSSRComponentSetup);
 };
 // packages/runtime-core/src/index.ts
-const version = "3.6.0-rc.19";
+const version = "3.6.0-rc.20";
 const warn = warn$1;
 /**
 * SSR utils for \@vue/server-renderer. Only exposed in ssr-possible builds.
@@ -6730,9 +6728,9 @@ function shouldPreserveTextareaResizeStyle(el, key, prev, next) {
 }
 // packages/runtime-dom/src/modules/attrs.ts
 const xlinkNS = "http://www.w3.org/1999/xlink";
-function patchAttr(el, key, value, isSVG, instance, isBoolean = isSpecialBooleanAttr(key)) {
+function patchAttr(el, key, value, isSVG, isBoolean = isSpecialBooleanAttr(key)) {
 	if (isSVG && key.startsWith("xlink:")) {
-		if (value == null) el.removeAttributeNS(xlinkNS, key.slice(6, key.length));
+		if (value == null) el.removeAttributeNS(xlinkNS, key.slice(6));
 		else el.setAttributeNS(xlinkNS, key, value);
 	} else if (value == null || isBoolean && !includeBooleanAttr(value)) el.removeAttribute(key);
 	else el.setAttribute(key, isBoolean ? "" : isSymbol(value) ? String(value) : value);
@@ -6845,12 +6843,12 @@ const patchProp = (el, key, prevValue, nextValue, namespace, parentComponent) =>
 		if (!isModelListener(key)) patchEvent(el, key, prevValue, nextValue, parentComponent);
 	} else if (key[0] === "." ? (key = key.slice(1), true) : key[0] === "^" ? (key = key.slice(1), false) : shouldSetAsProp(el, key, nextValue, isSVG)) {
 		patchDOMProp(el, key, nextValue, parentComponent);
-		if (!el.tagName.includes("-") && (key === "value" || key === "checked" || key === "selected")) patchAttr(el, key, nextValue, isSVG, parentComponent, key !== "value");
+		if (!el.tagName.includes("-") && (key === "value" || key === "checked" || key === "selected")) patchAttr(el, key, nextValue, isSVG, key !== "value");
 	} else if (el._isVueCE && (shouldSetAsPropForVueCE(el, key) || el._def.__asyncLoader && (/[A-Z]/.test(key) || !isString(nextValue)))) patchDOMProp(el, camelize(key), nextValue, parentComponent, key);
 	else {
 		if (key === "true-value") el._trueValue = nextValue;
 		else if (key === "false-value") el._falseValue = nextValue;
-		patchAttr(el, key, nextValue, isSVG, parentComponent);
+		patchAttr(el, key, nextValue, isSVG);
 	}
 };
 function shouldSetAsProp(el, key, value, isSVG) {

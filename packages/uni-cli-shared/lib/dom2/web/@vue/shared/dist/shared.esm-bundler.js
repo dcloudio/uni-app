@@ -1,5 +1,5 @@
 /**
-  * @vue/shared v3.6.0-rc.19
+  * @vue/shared v3.6.0-rc.20
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -592,14 +592,14 @@ const isRef = (val) => {
 * @private
 */
 const toDisplayString = (val) => {
-	switch (typeof val) {
-		case "string": return val;
-		case "object": if (val) {
-			if (isRef(val)) return toDisplayString(val.value);
-			else if (isArray(val) || val.toString === objectToString || !isFunction(val.toString)) return JSON.stringify(val, replacer, 2);
-		}
-		default: return val == null ? "" : String(val);
+	if (typeof val === "string") return val;
+	if (typeof val === "number") return "" + val;
+	if (val == null) return "";
+	if (typeof val === "object") {
+		if (isRef(val)) return toDisplayString(val.value);
+		else if (isArray(val) || val.toString === objectToString || !isFunction(val.toString)) return JSON.stringify(val, replacer, 2);
 	}
+	return String(val);
 };
 const replacer = (_key, val) => {
 	if (isRef(val)) return replacer(_key, val.value);
@@ -698,44 +698,24 @@ const VaporVForFlags = {
 	"WRAPPED_ROWS": 64,
 	"64": "WRAPPED_ROWS"
 };
-const VaporBlockShape = {
-	"EMPTY": 0,
-	"0": "EMPTY",
-	"SINGLE_ROOT": 1,
-	"1": "SINGLE_ROOT",
-	"MULTI_ROOT": 2,
-	"2": "MULTI_ROOT",
-	"ELSE_IF": 3,
-	"3": "ELSE_IF"
-};
 /**
 * Bit layout for vapor `createIf` flags.
 *
-* - bits 0-1: true branch VaporBlockShape
-* - bits 2-3: false branch VaporBlockShape
-* - bit 4: v-once
-* - bit 5: true branch is static and can skip branch-owned EffectScope
-* - bit 6: false branch is static and can skip branch-owned EffectScope
-* - bit 7: v-if sits on a slot content/fallback root chain
-* - bits 8+: branch index + 1 for keyed dynamic fragments
-*
-* Examples:
-* - v-once, true single-root, no false branch: 1 | ONCE = 17
-* - keyed index 0, true/false single-root: 1 | (1 << 2) | (1 << 8) = 261
+* - bit 0: v-once (or all conditions static)
+* - bit 1: multi-branch chain (`select()` returns branch index `0..N-1` or
+*          `~N` for empty; SSR uses `<!--[i-->...<!--]-->` markers)
+* - bit 2: v-if sits on a slot content/fallback root chain
+* - bits 3+: keyed branch base index + 1 (0 = unkeyed)
 */
 const VaporIfFlags = {
-	"BLOCK_SHAPE": 15,
-	"15": "BLOCK_SHAPE",
-	"ONCE": 16,
-	"16": "ONCE",
-	"TRUE_NO_SCOPE": 32,
-	"32": "TRUE_NO_SCOPE",
-	"FALSE_NO_SCOPE": 64,
-	"64": "FALSE_NO_SCOPE",
-	"SLOT_ROOT": 128,
-	"128": "SLOT_ROOT",
-	"INDEX_SHIFT": 8,
-	"8": "INDEX_SHIFT"
+	"ONCE": 1,
+	"1": "ONCE",
+	"CHAIN": 2,
+	"2": "CHAIN",
+	"SLOT_ROOT": 4,
+	"4": "SLOT_ROOT",
+	"INDEX_SHIFT": 3,
+	"3": "INDEX_SHIFT"
 };
 /**
 * Flags used by vapor template factories, shared between the compiler and the
@@ -833,4 +813,4 @@ const VaporSingleRoot = {
 	"WITH_COMMENTS": 3,
 	"3": "WITH_COMMENTS"
 };
-export { EMPTY_ARR, EMPTY_OBJ, NO, NOOP, Namespaces, PatchFlagNames, PatchFlags, ShapeFlags, SlotFlags, TemplateFlags, UNI_APP_SCOPE_ID, VaporBlockShape, VaporDynamicComponentFlags, VaporIfFlags, VaporSingleRoot, VaporSlotFlags, VaporSlotStability, VaporVForFlags, YES, camelize, canSetValueDirectly, capitalize, cssVarNameEscapeSymbolsRE, def, escapeHtml, escapeHtmlComment, extend, genCacheKey, genPropsAccessExp, generateCodeFrame, getEscapedCssVarName, getGlobalThis, getModifierPropName, getSequence, hasChanged, hasOwn, hyphenate, includeBooleanAttr, invokeArrayFns, isAlwaysCloseTag, isArray, isBooleanAttr, isBuiltInDirective, isBuiltInTag, isDate, isFormattingTag, isForwardedSlot, isFunction, isGloballyAllowed, isGloballyWhitelisted, isHTMLTag, isHydrationRangeStart, isIntegerKey, isKnownHtmlAttr, isKnownMathMLAttr, isKnownSvgAttr, isMap, isMathMLTag, isModelListener, isNativeOn, isObject, isOn, isPlainObject, isPromise, isRegExp, isRenderableAttrValue, isReservedProp, isSSRSafeAttrName, isSVGTag, isSet, isSpecialBooleanAttr, isString, isSymbol, isVaporBranchStart, isVaporRangeStart, isVoidTag, looseEqual, looseIndexOf, looseToNumber, makeMap, normalizeClass, normalizeCssVarValue, normalizeProps, normalizeStyle, normalizeUniText, objectToString, parseStringStyle, propsToAttrMap, remove, shouldSetAsAttr, slotFlagsText, slotNotifiesBoundary, stringifyStyle, toDisplayString, toHandlerKey, toNumber, toRawType, toTypeString };
+export { EMPTY_ARR, EMPTY_OBJ, NO, NOOP, Namespaces, PatchFlagNames, PatchFlags, ShapeFlags, SlotFlags, TemplateFlags, UNI_APP_SCOPE_ID, VaporDynamicComponentFlags, VaporIfFlags, VaporSingleRoot, VaporSlotFlags, VaporSlotStability, VaporVForFlags, YES, camelize, canSetValueDirectly, capitalize, cssVarNameEscapeSymbolsRE, def, escapeHtml, escapeHtmlComment, extend, genCacheKey, genPropsAccessExp, generateCodeFrame, getEscapedCssVarName, getGlobalThis, getModifierPropName, getSequence, hasChanged, hasOwn, hyphenate, includeBooleanAttr, invokeArrayFns, isAlwaysCloseTag, isArray, isBooleanAttr, isBuiltInDirective, isBuiltInTag, isDate, isFormattingTag, isForwardedSlot, isFunction, isGloballyAllowed, isGloballyWhitelisted, isHTMLTag, isHydrationRangeStart, isIntegerKey, isKnownHtmlAttr, isKnownMathMLAttr, isKnownSvgAttr, isMap, isMathMLTag, isModelListener, isNativeOn, isObject, isOn, isPlainObject, isPromise, isRegExp, isRenderableAttrValue, isReservedProp, isSSRSafeAttrName, isSVGTag, isSet, isSpecialBooleanAttr, isString, isSymbol, isVaporBranchStart, isVaporRangeStart, isVoidTag, looseEqual, looseIndexOf, looseToNumber, makeMap, normalizeClass, normalizeCssVarValue, normalizeProps, normalizeStyle, normalizeUniText, objectToString, parseStringStyle, propsToAttrMap, remove, shouldSetAsAttr, slotFlagsText, slotNotifiesBoundary, stringifyStyle, toDisplayString, toHandlerKey, toNumber, toRawType, toTypeString };

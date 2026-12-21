@@ -53,7 +53,7 @@ describe('框架 TSX 发行功能裁剪', () => {
         const enabled = bundle(code, true, vapor)
         const dependencies =
           file === 'layout/index-vapor'
-            ? ['./tabBar-vapor', 'VaporRouterView', 'KeepAlive']
+            ? ['./tabBar-vapor', 'vue-router/experimental/vapor', 'KeepAlive']
             : file === 'page/index-vapor'
             ? ['./pageHead-vapor']
             : file === 'page/pageHead'

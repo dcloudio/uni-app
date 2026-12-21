@@ -3,6 +3,7 @@ import path from 'path'
 import { createRequire } from 'module'
 import { execFileSync } from 'child_process'
 import ts from 'typescript'
+import { transformWebVaporJsx } from '../../../../scripts/webVaporJsx'
 
 export const frameworkRoot = path.resolve(
   __dirname,
@@ -17,13 +18,17 @@ export const jsxRuntime = path.join(
   'vapor.js'
 )
 
-export function compileFrameworkTsx(file: string, vapor: boolean) {
+export function compileFrameworkTsx(
+  file: string,
+  vapor: boolean,
+  source?: string
+) {
   if (
     vapor &&
     ['page/pageHead', 'page/pageBody', 'layout/tabBar'].includes(file)
   )
     file += '-vapor'
-  return execFileSync(
+  const code = execFileSync(
     process.execPath,
     [
       '-e',
@@ -47,10 +52,13 @@ export function compileFrameworkTsx(file: string, vapor: boolean) {
   `,
     ],
     {
-      input: fs.readFileSync(path.join(frameworkRoot, file + '.tsx'), 'utf8'),
+      input:
+        source ??
+        fs.readFileSync(path.join(frameworkRoot, file + '.tsx'), 'utf8'),
       encoding: 'utf8',
     }
   )
+  return vapor ? transformWebVaporJsx(code) : code
 }
 
 export function evaluateFramework(code: string, imports: Record<string, any>) {

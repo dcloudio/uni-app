@@ -1,4 +1,5 @@
 import fs from 'fs'
+import { transformWebVaporJsx } from '../../../scripts/webVaporJsx'
 import path from 'path'
 import { createRequire } from 'module'
 import { execFileSync } from 'child_process'
@@ -170,8 +171,9 @@ describe('Web Vapor Ad 原生宿主', () => {
         ),
         encoding: 'utf8',
       })
+      const code = vapor ? transformWebVaporJsx(compiled) : compiled
       factories[String(vapor)] = () =>
-        evaluate(compiled, {
+        evaluate(code, {
           vue,
           '@dcloudio/uni-components': helper,
           '/vue-jsx/vapor': evaluate(fs.readFileSync(runtime, 'utf8'), { vue }),
@@ -231,9 +233,9 @@ describe('Web Vapor Ad 原生宿主', () => {
                   adpid: () => state.adpid,
                   class: () => state.class,
                   style: () => state.style,
-                  onLoad: () => loaded,
-                  onError: () => error,
-                  onClick: () => click,
+                  onLoad: loaded,
+                  onError: error,
+                  onClick: click,
                 },
                 slots
               ),
@@ -356,7 +358,9 @@ describe('Web Vapor Ad 原生宿主', () => {
     const visible = vue.ref(true)
     const slot = jest.fn(() => document.createElement('span'))
     const { element, loaded, error, state } = mount(true, {
-      $: [() => (visible.value ? { name: 'default', fn: slot } : undefined)],
+      $: vue.createDynamicSlots([
+        () => (visible.value ? { name: 'default', fn: slot } : undefined),
+      ]),
     })
     finishScript()
     visible.value = false

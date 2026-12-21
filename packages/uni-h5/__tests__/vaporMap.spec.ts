@@ -469,10 +469,10 @@ describe('Web Vapor Map 原生宿主', () => {
       payload = vue.ref({ value: 1 })
     const { element, app } = mount(
       {
-        onTap: () => tap,
-        onUpdated: () => updated,
-        onRegionchange: () => region,
-        'onUpdate:scale': () => scale,
+        onTap: tap,
+        onUpdated: updated,
+        onRegionchange: region,
+        'onUpdate:scale': scale,
         'data-payload': () => payload.value,
       },
       {
@@ -552,7 +552,7 @@ describe('Web Vapor Map 原生宿主', () => {
     const { element } = mount({
       circles: () => circleList.value,
       controls: () => controls.value,
-      onControltap: () => tap,
+      onControltap: tap,
     })
     ready(sdk)
     expect(circles[0].options.map).toBe(instances[0])

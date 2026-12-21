@@ -1,8 +1,8 @@
 import { getGlobal, UTS as UTS$1, UTSJSONObject, UTSValueIterable, UniError as UniError$1, getUniElementPage, once, getEnvLocale, I18N_JSON_DELIMITERS, Emitter, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, normalizeTarget, passive, LINEFEED, parseQuery, NAVBAR_HEIGHT, ON_THEME_CHANGE, removeLeadingSlash, ON_REACH_BOTTOM_DISTANCE, normalizeTitleColor, SCHEME_RE, DATA_RE, addFont, ON_NAVIGATION_BAR_CHANGE, createUniAppMethodWarningProxy, decodedQuery, UNI_SSR_TITLE, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, PRIMARY_COLOR, debounce, ON_LOAD, ON_READY, ON_UNLOAD, ON_RESIZE, ON_WEB_INVOKE_APP_SERVICE, callOptions, ON_ERROR, UniLifecycleHooks, invokeCreateErrorHandler, invokeCreateVueAppHook } from "@dcloudio/uni-shared";
 import { UTS as UTS2, UTSJSONObject as UTSJSONObject2, UTSValueIterable as UTSValueIterable2, UniError as UniError2 } from "@dcloudio/uni-shared";
-import { defineVaporComponent, createPlainElement, openBlock, createBlock, setAttr, template, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, isVNode, createElementBlock, Fragment, createElementVNode, Comment, Text, cloneVNode, renderList, createVNode, defineComponent as defineComponent$2, withModifiers, mergeProps, onActivated, h, shallowRef, watchEffect, provide, isReactive, onBeforeDeactivate, createFor, createCommentVNode, withDirectives, vShow, unref, VaporKeepAlive, createDynamicComponent, useSSRContext, ssrContextKey, initUniElement, toRaw, createKeyedFragment, createTextNode, renderEffect, setText, remove, setDynamicProps, effectScope, insert, syncSelectValue, onDeactivated, useAttrs as useAttrs$1, useSlots, onUnmounted, withCtx, renderSlot, isInSSRComponentSetup, injectHook, toDisplayString, queuePostFlushCb, logError } from "vue";
+import { defineVaporComponent, createPlainElement, openBlock, createBlock, setAttr, template, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, isVNode, createElementBlock, Fragment, createElementVNode, Comment, Text, cloneVNode, renderList, createVNode, defineComponent as defineComponent$2, withModifiers, mergeProps, onActivated, h, shallowRef, watchEffect, provide, isReactive, onBeforeDeactivate, createFor, createCommentVNode, withDirectives, vShow, unref, useSSRContext, ssrContextKey, initUniElement, toRaw, createKeyedFragment, createTextNode, renderEffect, setText, remove, setDynamicProps, effectScope, insert, syncSelectValue, onDeactivated, useAttrs as useAttrs$1, useSlots, onUnmounted, withCtx, renderSlot, isInSSRComponentSetup, injectHook, toDisplayString, queuePostFlushCb, logError } from "vue";
 import { capitalize, camelize, isArray, isString, extend, isFunction, hyphenate, hasOwn, normalizeStyle, isPlainObject, isObject, toRawType, makeMap as makeMap$1, isPromise, EMPTY_OBJ, Namespaces } from "@vue/shared";
-import { useRoute, VaporRouterView, useRouter, createRouter, createMemoryHistory } from "vue-router";
+import { useRoute, RouterView, useRouter, createRouter, createMemoryHistory } from "vue-router";
 import { ssrRenderAttrs, ssrInterpolate, ssrRenderComponent, ssrRenderStyle, ssrRenderAttr, ssrRenderClass, ssrRenderSlot, ssrRenderList } from "vue/server-renderer";
 import safeAreaInsets from "safe-area-insets";
 import { initVueI18n, isI18nStr, LOCALE_EN, LOCALE_ES, LOCALE_FR, LOCALE_ZH_HANS, LOCALE_ZH_HANT } from "@dcloudio/uni-i18n";
@@ -2052,7 +2052,9 @@ const useAttrs = (params = {}) => {
   const listeners = shallowRef({});
   const excludeAttrs = shallowRef({});
   const allExcludeKeys = excludeKeys.concat(DEFAULT_EXCLUDE_KEYS);
-  instance.attrs = reactive(instance.attrs);
+  if (!instance.vapor) {
+    instance.attrs = reactive(instance.attrs);
+  }
   watchEffect(() => {
     const res = entries(instance.attrs).reduce(
       (acc, [key, val]) => {
@@ -3656,16 +3658,16 @@ function getIconClass(item) {
 }
 const _hoisted_1$4 = { class: "uni-left-window" };
 const _hoisted_2$2 = { class: "uni-right-window" };
-const _hoisted_3$2 = { key: 6 };
+const _hoisted_3$2 = { key: 5 };
 const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
   name: "Layout",
   setup() {
     const rootRef = ref(null);
     const FirstPageComponent = !__UNI_FEATURE_PAGES__ && __uniRoutes[0].component;
     const keepAliveRoute = __UNI_FEATURE_PAGES__ ? useKeepAliveRoute() : void 0;
-    const routeKey = keepAliveRoute == null ? void 0 : keepAliveRoute.routeKey;
+    keepAliveRoute == null ? void 0 : keepAliveRoute.routeKey;
     const isTabBar = keepAliveRoute == null ? void 0 : keepAliveRoute.isTabBar;
-    const routeCache2 = keepAliveRoute == null ? void 0 : keepAliveRoute.routeCache;
+    keepAliveRoute == null ? void 0 : keepAliveRoute.routeCache;
     const route = __UNI_FEATURE_PAGES__ ? useRoute() : void 0;
     const { layoutState, windowState } = useState();
     useMaxWidth(layoutState, rootRef);
@@ -3682,27 +3684,20 @@ const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
     const clazz = useAppClass(showTabBar);
     function renderPage() {
       if (__UNI_FEATURE_PAGES__) {
-        return (route == null ? void 0 : route.meta.route) ? (openBlock(), createBlock(VaporRouterView, {
-          key: 1,
-          type: unref(isTabBar) ? "tabBar" : ""
-        }, { default: (slotProps) => (openBlock(), createBlock(VaporKeepAlive, {
-          "match-by": "key",
-          cache: unref(routeCache2)
-        }, {
-          // 在 KeepAlive 内读取 RouterView 的惰性 Block，直接保留动态组件的缓存边界。
-          default: () => createDynamicComponent(() => slotProps.Component, null, null, 5, () => unref(routeKey))
-        }, 1024)) }, 1024)) : createCommentVNode("", true);
+        {
+          return (route == null ? void 0 : route.meta.route) ? h(RouterView, { type: unref(isTabBar) ? "tabBar" : "" }, { default: ({ Component }) => h(Fragment, [Component]) }) : null;
+        }
       }
       return openBlock(), createBlock(FirstPageComponent);
     }
     function renderTabBar() {
       if (__UNI_FEATURE_TABBAR__) {
-        return withDirectives((openBlock(), createBlock(TabBar, { key: 2 })), [[vShow, unref(showTabBar)]]);
+        return withDirectives((openBlock(), createBlock(TabBar, { key: 1 })), [[vShow, unref(showTabBar)]]);
       }
     }
     function renderLayout() {
       if (__UNI_FEATURE_RESPONSIVE__) {
-        return openBlock(), createBlock(Fragment, { key: 3 }, [normalizeVNode(() => __UNI_FEATURE_TOPWINDOW__ && TopWindow && withDirectives((openBlock(), createBlock("uni-top-window", _hoisted_3$2, [createVNode("div", {
+        return openBlock(), createBlock(Fragment, { key: 2 }, [normalizeVNode(() => __UNI_FEATURE_TOPWINDOW__ && TopWindow && withDirectives((openBlock(), createBlock("uni-top-window", _hoisted_3$2, [createVNode("div", {
           class: "uni-top-window",
           style: layoutState.topWindowStyle
         }, [createVNode(TopWindow, mergeProps({
@@ -3714,7 +3709,7 @@ const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
         })])), [[vShow, layoutState.showTopWindow || layoutState.apiShowTopWindow]])), createVNode("uni-content", null, [
           createVNode("uni-main", null, [normalizeVNode(() => renderPage()), normalizeVNode(() => renderTabBar())]),
           normalizeVNode(() => __UNI_FEATURE_LEFTWINDOW__ && LeftWindow && withDirectives((openBlock(), createBlock("uni-left-window", {
-            key: 4,
+            key: 3,
             "data-show": layoutState.apiShowLeftWindow || void 0,
             style: layoutState.leftWindowStyle
           }, [layoutState.apiShowLeftWindow ? (openBlock(), createBlock("div", {
@@ -3722,7 +3717,7 @@ const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
             class: "uni-mask"
           })) : normalizeVNode(() => null), createVNode("div", _hoisted_1$4, [createVNode(LeftWindow, mergeProps({ ref: leftWindowRef }, windowState.value), null, 16)])])), [[vShow, layoutState.showLeftWindow || layoutState.apiShowLeftWindow]])),
           normalizeVNode(() => __UNI_FEATURE_RIGHTWINDOW__ && RightWindow && withDirectives((openBlock(), createBlock("uni-right-window", {
-            key: 5,
+            key: 4,
             "data-show": layoutState.apiShowRightWindow || void 0,
             style: layoutState.rightWindowStyle
           }, [layoutState.apiShowRightWindow ? (openBlock(), createBlock("div", {

@@ -1,4 +1,5 @@
 import fs from 'fs'
+import { transformWebVaporJsx } from '../../../scripts/webVaporJsx'
 import path from 'path'
 import { createRequire } from 'module'
 import { execFileSync } from 'child_process'
@@ -148,8 +149,8 @@ describe('Web Vapor Video 原生宿主', () => {
       'vapor.js'
     )
     const jsx = evaluate(fs.readFileSync(runtime, 'utf8'), { vue })
-    const compile = async (file: string, ssr = false) =>
-      execFileSync(
+    const compile = async (file: string, ssr = false) => {
+      const code = execFileSync(
         process.execPath,
         [
           '-e',
@@ -165,6 +166,8 @@ describe('Web Vapor Video 原生宿主', () => {
           encoding: 'utf8',
         }
       )
+      return ssr ? code : transformWebVaporJsx(code)
+    }
     compileVideoEntry = (ssr) => compile('index-vapor.tsx', ssr)
     const business = evaluate(await compile('useVideo.tsx'), {
       vue,
@@ -1059,9 +1062,9 @@ describe('Web Vapor Video 原生宿主', () => {
     const { element, video } = mount({
       ...props,
       initialTime: () => 5,
-      onPlay: () => onPlay,
-      onTimeupdate: () => onTimeupdate,
-      onLoadedmetadata: () => onLoadedmetadata,
+      onPlay,
+      onTimeupdate,
+      onLoadedmetadata,
     })
     Object.defineProperties(video, {
       duration: { configurable: true, value: 120 },
@@ -1131,7 +1134,7 @@ describe('Web Vapor Video 原生宿主', () => {
   test('模拟全屏移动固定容器，退出恢复根节点，插槽和事件保持正常', async () => {
     const fullscreen = jest.fn()
     const { element, container, video } = mount(
-      { onFullscreenchange: () => fullscreen },
+      { onFullscreenchange: fullscreen },
       {
         default: () => {
           const el = document.createElement('span')
@@ -1160,7 +1163,7 @@ describe('Web Vapor Video 原生宿主', () => {
   test('原生全屏继续使用内部容器，浏览器事件更新状态', async () => {
     const fullscreen = jest.fn()
     const { element, container } = mount({
-      onFullscreenchange: () => fullscreen,
+      onFullscreenchange: fullscreen,
     })
     const request = jest.fn(),
       exit = jest.fn()

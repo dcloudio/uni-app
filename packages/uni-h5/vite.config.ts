@@ -40,6 +40,7 @@ import {
 import { webVaporComponentStylesPlugin } from '../../scripts/webVaporComponents'
 import { resolveWebVaporComponents } from '../../scripts/webVaporComponentConfig'
 import { checkWebVaporVNodes } from '../../scripts/checkWebVaporVNodes'
+import { transformWebVaporJsx } from '../../scripts/webVaporJsx'
 import { createFrameworkTemplateCompiler } from '../../scripts/frameworkBuild'
 
 function resolve(file: string) {
@@ -304,6 +305,14 @@ export default defineConfig(async () => {
         },
       }),
       jsxPlugin,
+      isX_VAPOR &&
+        !isX_VAPOR_SSR_BUILD && {
+          name: 'uni:web-vapor-jsx',
+          enforce: 'pre',
+          transform(code, id) {
+            if (/\.[jt]sx(?:[?#]|$)/.test(id)) return transformWebVaporJsx(code)
+          },
+        },
       // 需要支持uni-chooseLocation等内置页面编译
       ...(isX
         ? [
@@ -366,6 +375,7 @@ export default defineConfig(async () => {
             [
               'vue',
               'vue-router',
+              'vue-router/experimental/vapor',
               '@vue/shared',
               '@dcloudio/uni-i18n',
               '@dcloudio/uni-shared',

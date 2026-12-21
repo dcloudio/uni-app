@@ -1,4 +1,5 @@
 import fs from 'fs'
+import { transformWebVaporJsx } from '../../../scripts/webVaporJsx'
 import path from 'path'
 import { createRequire } from 'module'
 import { execFileSync } from 'child_process'
@@ -172,8 +173,8 @@ describe('Web Vapor MovableArea', () => {
       },
     })
     // 编译器为 ESM，使用 Node 执行，避免改变仓库现有 Jest 的 CommonJS 配置。
-    const compile = async (source: string) =>
-      execFileSync(
+    const compile = async (source: string) => {
+      const code = execFileSync(
         process.execPath,
         [
           '-e',
@@ -185,6 +186,8 @@ describe('Web Vapor MovableArea', () => {
         ],
         { input: await preprocess(true, source), encoding: 'utf8' }
       )
+      return transformWebVaporJsx(code)
+    }
     const imports = {
       vue,
       '/vue-jsx/vapor': jsxRuntime,
@@ -369,8 +372,7 @@ describe('Web Vapor MovableArea', () => {
               animation: () => false,
               direction: () => 'all',
               'data-id': () => String(id.value),
-              onScale: () => (event: any) =>
-                scale(id.value, event.detail.scale),
+              onScale: (event: any) => scale(id.value, event.detail.scale),
             }),
           (id: number) => id
         ),

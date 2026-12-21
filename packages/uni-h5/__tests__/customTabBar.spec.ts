@@ -164,7 +164,7 @@ describe('Web Vapor CustomTabBar', () => {
 
   test('真实 Vapor 挂载、点击事件及路由同步保持原行为', async () => {
     const tap = jest.fn()
-    app = vue.createVaporApp(Component, { onOnTabItemTap: () => tap })
+    app = vue.createVaporApp(Component, { onOnTabItemTap: tap })
     const vm = app.mount(host)
     expect(vm.selected).toBe(0)
     expect(vm.showIcon).toBe(true)

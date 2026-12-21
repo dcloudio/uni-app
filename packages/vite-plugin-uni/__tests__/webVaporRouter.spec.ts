@@ -39,6 +39,9 @@ describe('Web Vapor vue-router', () => {
     expect(resolveId('vue-router')).toBe(
       resolveWebVaporPackage('vue-router/dist/vue-router.js')
     )
+    expect(resolveId('vue-router/experimental/vapor')).toBe(
+      resolveWebVaporPackage('vue-router/dist/experimental/vapor.js')
+    )
   })
 
   test('非 Vapor 继续使用原有 vue-router 产物', () => {
