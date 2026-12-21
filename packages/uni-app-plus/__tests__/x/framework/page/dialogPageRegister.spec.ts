@@ -446,6 +446,10 @@ describe('dialogPage DevTools 打开通知', () => {
       openType: 'launch',
     })
 
+    const pageStyle = (createPage.mock.calls as any)[0][2]
+    expect(pageStyle.get('backgroundColor')).toBe('#ff0000')
+    expect(pageStyle.has('backgroundColorContent')).toBe(false)
+
     expect(attributes.size).toBe(0)
     const readyListener = addPageEventListener.mock.calls.find(
       ([event]) => event === ON_READY
