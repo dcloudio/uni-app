@@ -1,11 +1,12 @@
-# 选择器 @selector
+## 选择器 @selector
 
-App平台，支持的选择器比web少。这源于开发进度、性能、运行时体积、AI友好度等多方面考虑。
+App 平台支持的 CSS 选择器比 Web 少。编写跨平台样式时，建议优先使用类选择器（如 `.title`）。
 
-支持过多的选择器，会引入复杂的css优先级问题，这会导致性能下降，AI也容易搞错css优先级。\
-简单的class，可能多写几行代码，但对AI来说这不算什么，反而复杂的css权重让AI难以排查问题。
+uni-app x 还引入了小程序规范中的 `page` 选择器，用于选中页面根节点。**所有平台均支持 `page`**。
 
-uni-app x 额外引入了 `page` 选择器，该选择器是小程序规范，uni-app x 中全平台均支持。
+::: details 为什么 App 平台支持的选择器比 Web 少？
+选择器的支持范围取决于开发进度、渲染性能、运行时体积以及 AI 辅助开发的便利性。支持过多的选择器会增加 CSS 优先级计算的复杂度，影响性能，也容易让 AI 误判样式的优先级。使用简单的类选择器可能需要多写几行代码，但更便于 AI 生成代码和排查样式问题。
+:::
 
 | 名称 | 示例 | 运行环境 | Web | Android | iOS | HarmonyOS | 描述 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -23,20 +24,50 @@ uni-app x 额外引入了 `page` 选择器，该选择器是小程序规范，un
 |  |  | VDOM |  | 3.9 | 4.11 | 4.61 |  |
 | 紧邻兄弟选择器 | .a + .b {} | Vapor | 4.0 | x | x | x |  |
 |  |  | VDOM |  | 3.9 | 4.11 | 4.61 |  |
-| 伪类选择器 | :active {} | uni-app x | 4.0 | x | x | x |  |
-| 伪元素选择器 | ::before {} | uni-app x | 4.0 | x | x | x |  |
 
-## :root @root
+## 伪元素选择器 @pseudo-element
 
-`:root` 用于在全局样式中声明应用级 CSS 默认变量。Web 支持该用法；HBuilder 5.41+，App 蒸汽模式和小程序也支持。
+自 HBuilderX 5.41 起，App 蒸汽模式下的 `input`、`textarea`、`rich-text` 和 `editor` 组件支持 `::selection`。App VDOM 模式不支持 `::selection`。
 
-在 HBuilder 5.41 之前，App 蒸汽模式和小程序可以使用 `page` 选择器在页面根节点上定义 CSS 变量。
+| 名称 | 示例 | 运行环境 | Web | Android | iOS | HarmonyOS | 描述 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ::before |  | uni-app x | 4.0 | x | x | x | CSS 中，::before 创建一个伪元素，其将成为匹配选中的元素的第一个子元素。常通过 content 属性来为一个元素添加修饰性的内容。此元素默认为行内元素。 |
+| ::after |  | uni-app x | 4.0 | x | x | x | CSS伪元素::after用来创建一个伪元素，作为已选中元素的最后一个子元素。通常会配合content属性来为该元素添加装饰内容。这个虚拟元素默认是行内元素。 |
+| ::selection | ::selection {} | Vapor | 4.0 | 5.41 | 5.41 | 5.41 | ::selection CSS 伪元素应用于文档中被用户高亮的部分（比如使用鼠标或其他选择设备选中的部分）。 |
+|  |  | VDOM |  | x | x | x |  |
 
-可以通过 `:root` 定制预置的 CSS 变量，也可以声明自己的 CSS 变量。推荐在 [uni.css](../../collocation/uni-css.md) 中集中管理全局 CSS 变量。
+### 伪元素的替代方案 @pseudo-element-unsupported
 
-### 使用位置
+当目标平台或运行模式不支持所需的伪元素时，可根据使用场景选择替代方案。
 
-仅允许在 `App.uvue` 的全局样式及其导入的 CSS 中使用，不允许在页面、组件样式及它们导入的 CSS 中使用。位置不合法时，编译器告警并忽略对应的 `:root` 选择器分支。
+| 使用场景 | 替代方案 |
+| --- | --- |
+| 用 `::before`、`::after` 显示字体图标 | 在 App 平台直接使用 Unicode 字符显示[字体图标](./at-rules.md#iconfont)。 |
+| 用 `::placeholder` 设置占位文本样式 | 在 `input` 和 `textarea` 中使用 [placeholder-class](../../component/input.md)。 |
+| 用 `::selection` 设置输入框的选区颜色 | 在小程序和 App 平台，`input` 和 `textarea` 的 `cursor-color` 属性可以影响选区颜色。 |
+| 用 `::selection` 设置富文本的选区样式 | 在 App 平台，使用 `rich-text` 的 `selection-handle-color` 和 `selection-background-color` 属性。 |
+| 用 `::part` 设置组件内部的样式 | 小程序和 App 平台不支持 Web Components。对于 Vue 组件，可通过 [externalClass](./style-isolation.md#external-class) 设置内部子组件的样式。 |
+
+::: tip 边框与元素宽度
+不推荐用伪元素模拟不额外占用宽度的边框。建议按 W3C 标准使用 `box-sizing` 控制边框是否计入元素的宽度。
+:::
+
+## 伪类选择器 @pseudo-class
+
+| 名称 | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS | 描述 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| :root | Vapor | 4.0 | 5.41 | 5.41 | 5.41 | 5.41 | 5.41 | :root 这个 CSS 伪类匹配文档树的根元素。对于 HTML 来说，:root 表示 &lt;html&gt; 元素，除了优先级更高之外，与 html 选择器相同。 |
+|  | VDOM |  |  |  | x | x | x |  |
+
+### :root @root
+
+使用 `:root` 可以为整个应用声明 CSS 变量的默认值。Web 支持这一用法。自 HBuilderX 5.41 起，App 蒸汽模式和小程序也支持。在此之前，App 蒸汽模式和小程序可使用 `page` 在页面根节点上定义 CSS 变量。
+
+可以用 `:root` [定制预置变量](./function.md#customize-preset-var)，也可以声明自己的 CSS 变量。推荐在 [uni.css](../../collocation/uni-css.md) 中集中管理全局 CSS 变量。可定制的颜色和长度变量见[预置的 CSS 变量](./function.md#preset-var)。
+
+#### 使用位置
+
+在支持 `:root` 的平台和运行模式下，**只能在 `App.uvue` 的全局样式及其导入的 CSS 中使用 `:root`**。例如：
 
 ```vue
 <!-- App.uvue -->
@@ -47,11 +78,17 @@ uni-app x 额外引入了 `page` 选择器，该选择器是小程序规范，un
 </style>
 ```
 
-### App 蒸汽模式限制
+如果在页面、组件的样式或它们导入的 CSS 中使用 `:root`，编译器会告警并忽略对应的 `:root` 选择器分支。
 
-- 仅允许声明 CSS 变量，不支持 `color`、`background-color` 等普通样式属性。
-- `:root` 必须作为独立选择器分支，可以出现在选择器列表中，例如 `:root, page`；不支持 `:root.active`、`:root .title` 等复合或关系写法。
-- 支持无条件声明，以及只包含 `prefers-color-scheme` 的媒体条件。不支持尺寸、方向等其他媒体条件，也不支持与主题条件混合或嵌套使用。相关非法用法会告警并忽略，不影响其余合法样式。
+#### App 蒸汽模式限制
+
+| 限制项 | 支持 | 不支持 |
+| --- | --- | --- |
+| 样式声明 | CSS 变量，如 `--uni-primary-color` | `color`、`background-color` 等普通样式属性 |
+| 选择器写法 | `:root` 单独使用，或作为选择器列表中的独立分支，如 `:root, page` | `:root.active`、`:root .title` 等复合或关系写法 |
+| 媒体条件 | 无条件声明，或只使用 `prefers-color-scheme` | 尺寸、方向等其他媒体条件，以及将这些条件与主题条件混合或嵌套使用 |
+
+对于不支持的写法，编译器会告警并忽略相应内容，不影响其余合法样式。以下示例为应用设置默认主色，并在深色主题下覆盖它：
 
 ```css
 /* 全局默认值 */
@@ -67,11 +104,18 @@ uni-app x 额外引入了 `page` 选择器，该选择器是小程序规范，un
 }
 ```
 
-Web、小程序同样受上述使用位置限制，支持的样式和媒体查询以对应平台为准。跨平台代码建议遵守上述 App 蒸汽模式限制。
+::: warning 跨平台使用 :root
+Web 和小程序同样受上述使用位置限制。支持的样式和媒体查询以各平台为准。编写跨平台样式时，建议遵守 App 蒸汽模式的限制。
+:::
 
-### 与 page 的区别
+#### 与 page 的区别
 
-App 蒸汽模式中的 `:root` 默认变量由应用共享，随应用主题更新，不随页面切换或页面尺寸变化。`page` 定义的是页面根节点上的变量，可覆盖同名全局默认值；页面相关媒体条件应使用 `page`：
+在 App 蒸汽模式下，按变量的作用范围选择 `:root` 或 `page`：
+
+- **应用级默认值**：使用 `:root`。所有页面共享这些默认值。默认值可随应用主题更新，不随页面切换或页面尺寸变化。
+- **页面级覆盖值**：使用 `page`。页面根节点上的变量可覆盖同名的全局默认值。根据页面尺寸等媒体条件设置变量时，应使用 `page`。
+
+例如，在页面宽度达到 `600px` 时，将当前页面的主色改为橙色：
 
 ```css
 /* 页面样式 */
@@ -86,23 +130,19 @@ App 蒸汽模式中的 `:root` 默认变量由应用共享，随应用主题更�
 }
 ```
 
-内置变量列表及定制示例见 [CSS 变量](./function.md#customize-preset-var)。
+### 伪类的替代方案 @pseudo-class-unsupported
 
-## App平台不支持情况的替代方案
-### 伪类
-- 通过`:active`伪类来实现点击态，很容易触发，并且滚动或滑动时点击态不会消失。小程序平台均给view组件引入了`hover-class`，考虑到跨端兼容和体验，需使用 `hover-class` 属性来实现点击态效果。[详见](../../component/view.md#hover-class)
-- :first-child / :last-child / :nth-child()，需改用动态class方式，示例代码[详见](https://gitcode.com/dcloud/hello-uni-app-x/blob/alpha/pages/CSS/border/dynamic-border.uvue)
+- **点击态（`:active`）**：使用 `:active` 容易误触发点击态，且滚动或滑动时点击态不会消失。小程序平台的 `view` 组件提供了 [hover-class](../../component/view.md#hover-class) 属性。为兼顾跨平台兼容性和交互体验，应使用该属性实现 `view` 的点击态。
+- **按子元素的位置设置样式（`:first-child`、`:last-child`、`:nth-child()`）**：App 平台需根据子元素的位置动态绑定 class。详见[动态边框示例](https://gitcode.com/dcloud/hello-uni-app-x/blob/alpha/pages/CSS/border/dynamic-border.uvue)。
 
+## 关系选择器
 
-### 伪元素
-- 字体图标，无法使用`::before`、`::after`等伪元素，而需使用unicode直显方案。[详见](./at-rules.md#iconfont)
-- 不推荐使用伪元素来创建不占宽度的边框，W3C标准推荐使用 box-sizing 来控制边框是否占宽度。
-- `::placeholder`：在input和textarea组件中，替代方案是[placeholder-class](../../component/input.md)。
-- `::selection`：在input和textarea组件中，小程序和App平台可通过cursor-color影响选区颜色；在rich-text组件中，App平台支持selection-handle-color、selection-background-color属性来设置选区样式。
-- `::part`：小程序和App平台不支持web component。仅支持vue组件，可使用[externalClass](./style-isolation.md#external-class)来设置组件中子组件的样式。
+App 蒸汽模式和 VDOM 模式均支持分组选择器（`.a, .b`）。以下四种关系选择器在 App VDOM 模式下支持，App 蒸汽模式暂不支持：
 
-### 关系选择器
-关系类选择器（分组选择器、直接子代选择器、后代选择器、一般兄弟选择器、紧邻兄弟选择），在App平台VDOM模式曾被支持，蒸汽模式暂不支持（分组选择器除外）。
+- 直接子代选择器：`.a > .b`
+- 后代选择器：`.a .b`
+- 一般兄弟选择器：`.a ~ .b`
+- 紧邻兄弟选择器：`.a + .b`
 
 ## App平台是后设生效
 选择器声明的变化可能会导致元素重新绘制。为了减少选择器变化引起的 DOM 更新数量，**当前只支持：CSS 声明的多个选择器中最后一个规则的变更对 DOM 的更新**。
@@ -134,10 +174,16 @@ App 蒸汽模式中的 `:root` 默认变量由应用共享，随应用主题更�
 </script>
 ```
 
-以上代码示例，当我们把 `rowDesc` 变量从 `row-desc1` 变为 `row-desc2` 时，会更新 `text` 节点样式，但是如果把 `docBody` 变量从 `doc-body1` 变为 `doc-body2`，是不会更新 `text` 节点样式的。\
-因为 `doc-body` 不是最后一个选择器，非末尾的选择器变更有可能影响很多 DOM 元素，从而影响到渲染性能。
+初始状态下，`text` 的文字为红色。以下两种操作**分别从初始状态开始**：
 
-### 示例 
+| 操作 | `text` 的文字颜色 | 原因 |
+| --- | --- | --- |
+| 只将 `rowDesc` 从 `row-desc1` 改为 `row-desc2` | 变为蓝色 | `text` 自身的类名变化，触发样式更新。 |
+| 只将 `docBody` 从 `doc-body1` 改为 `doc-body2` | 仍为红色 | 只有父节点的类名变化，不会触发 `text` 的样式更新。 |
+
+这是为了减少 DOM 更新和重绘。非末尾选择器的匹配状态发生变化时，可能同时影响大量节点。
+
+## 示例 
  示例为[hello uni-app x alpha分支](https://gitcode.com/dcloud/hello-uni-app-x/blob/prod_alpha/pages/CSS/selector/selector.uvue)，与最新HBuilderX Alpha版同步。与最新正式版同步的master分支示例[另见](https://gitcode.com/dcloud/hello-uni-app-x/blob/master//pages/CSS/selector/selector.uvue) 
 ::: preview https://hellouniappx.dcloud.net.cn/web/#/pages/CSS/selector/selector
 
@@ -252,6 +298,7 @@ const setPagePadding = () => {
 
 :::
 
-## tips
-- web端可以使用`html`、`body`、`:root`等选择器。由于页面的css样式隔离，且html节点并未添加data-xxx属性，`html`、`:root`写在页面style内无效，只能写在App.uvue内。
-- 深度选择器 `:deep()/::v-deep` 用法参考 [单文件 style - 深度选择器](../../vue/README.md#scoped) 文档。
+## Tips @tips
+
+- **Web 页面样式隔离**：Web 支持 `html`、`body`、`:root` 等选择器。由于页面样式隔离，且 `html` 节点没有页面对应的 `data-xxx` 属性，`html` 和 `:root` 写在页面的 `<style>` 中不会生效。请在 `App.uvue` 的全局样式中使用。
+- **深度选择器**：`:deep()` 和 `::v-deep` 的用法见[单文件 style - 深度选择器](../../vue/README.md#scoped)。
