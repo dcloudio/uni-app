@@ -28,7 +28,8 @@ export { setupDevtoolsPlugin } from './devtools'
 
 export { findComponentPropsData, pruneComponentPropsCache } from './renderProps'
 
-export const o: typeof vOn = (value, key, flags) => vOn(value, key, flags)
+export const o: typeof vOn = (value, key, flags, isAlipayPicker) =>
+  vOn(value, key, flags, isAlipayPicker)
 export const f: typeof vFor = (
   source: any,
   renderItem: (...args: any[]) => VForItem

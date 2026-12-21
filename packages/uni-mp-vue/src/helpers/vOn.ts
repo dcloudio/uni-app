@@ -20,6 +20,7 @@ type EventValue = Function | Function[]
 interface Invoker {
   (evt: MPEvent): unknown
   value: EventValue
+  isAlipayPicker?: boolean
   once: boolean
   called: boolean
 }
@@ -27,7 +28,8 @@ interface Invoker {
 export function vOn(
   value: EventValue | undefined,
   key?: number | string,
-  flags: number = 0
+  flags: number = 0,
+  isAlipayPicker?: boolean
 ) {
   const instance = getCurrentInstance()! as unknown as {
     $ei: number
@@ -63,6 +65,9 @@ export function vOn(
       instance as unknown as ComponentInternalInstance,
       (flags & RuntimeEventFlags.Once) !== 0
     )
+  }
+  if (__X__ && ctx.$mpPlatform === 'mp-alipay') {
+    mpInstance[name].isAlipayPicker = isAlipayPicker
   }
   return name
 }
@@ -110,6 +115,13 @@ function createInvoker(
       return
     }
     invoker.called = true
+    if (__X__ && invoker.isAlipayPicker && e.type === 'change') {
+      // 支付宝日期选择器返回的年月、年月日以斜杠分隔
+      const value = e.detail.value
+      if (value && isString(value) && value.includes('/')) {
+        e.detail.value = value.replace(/\//g, '-')
+      }
+    }
     patchMPEvent(e, instance)
     let args: unknown[] = [e]
     if (instance && (instance as any).ctx.$getTriggerEventDetail) {
