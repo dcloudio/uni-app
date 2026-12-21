@@ -10,8 +10,8 @@
         :enable-back-to-top="props.enableBackToTop" :refresher-default-style="_refresherDefaultStyle"
         :android-scrollbar-draggable="props.androidScrollbarDraggable" :android-refresher-color="_androidRefresherColor"
         :waterflow-id="waterflowId satisfies number"
-        change:waterflow-id="recycleWaterflowCpp.setWaterflowId" :list="keyList satisfies string[]"
-        change:list="recycleWaterflowCpp.updateList" :cross-axis-count="realCrossAxisCount satisfies number"
+        change:waterflow-id="recycleWaterflowCpp.setWaterflowId"
+        :cross-axis-count="realCrossAxisCount satisfies number"
         :main-axis-gap="realMainAxisGap satisfies number" :cross-axis-gap="realCrossAxisGap satisfies number"
         :max-cross-axis-extent="realMaxCrossAxisExtent satisfies number" change:cross-axis-count="recycleWaterflowCpp.setCrossAxisCount"
         change:main-axis-gap="recycleWaterflowCpp.setMainAxisGap"
@@ -195,6 +195,12 @@ function updateIdKeyMap(ids: string[], keys: string[]) {
 
 let listIds: string[] = []
 const keyList = shallowRef<string[]>([])
+watch(keyList, (newList) => {
+    ensureNativeChannelFn((nativeChannelFn: Function) => {
+        nativeChannelFn(NATIVE_CHANNEL_ACTIONS.UPDATE_LIST, waterflowId, newList);
+    })
+}, { flush: 'pre' })
+
 function updateList(newList: string[]) {
     keyList.value = newList
     updateIdKeyMap(listIds, newList)
