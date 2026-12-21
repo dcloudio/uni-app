@@ -433,6 +433,7 @@ export declare enum VaporIfFlags {
    * Marks a branch that is created once and never updated.
    */
   ONCE = 16,
+  CHAIN = 2,
   /**
    * The compiler proved that the true branch only returns static template nodes,
    * so runtime can skip creating a branch-owned EffectScope.

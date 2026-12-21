@@ -779,6 +779,7 @@ export type BindingMetadata = {
 } & {
   __isScriptSetup?: boolean;
   __propsAliases?: Record<string, string>;
+  __literalArrays?: Set<string>;
 };
 interface SharedTransformCodegenOptions {
   /**
@@ -936,6 +937,11 @@ export interface CodegenOptions extends SharedTransformCodegenOptions {
    */
   sourceMap?: boolean;
   /**
+   * Whether compiling for production.
+   * @default false
+   */
+  isProd?: boolean;
+  /**
    * SFC scoped styles ID
    */
   scopeId?: string | null;
@@ -1021,7 +1027,7 @@ export declare enum NewlineType {
   /** Don't know, calc it */
   Unknown = -3
 }
-export interface CodegenContext extends Omit<Required<CodegenOptions>, "bindingMetadata" | "inline" | "vaporRuntimeModuleName" | "expressionPlugins"> {
+export interface CodegenContext extends Omit<Required<CodegenOptions>, "bindingMetadata" | "inline" | "isProd" | "vaporRuntimeModuleName" | "expressionPlugins"> {
   source: string;
   code: string;
   line: number;

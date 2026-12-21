@@ -350,6 +350,7 @@ type BindingMetadata$1 = {
 } & {
   __isScriptSetup?: boolean;
   __propsAliases?: Record<string, string>;
+  __literalArrays?: Set<string>;
 };
 export declare class ScriptCompileContext {
   descriptor: SFCDescriptor;

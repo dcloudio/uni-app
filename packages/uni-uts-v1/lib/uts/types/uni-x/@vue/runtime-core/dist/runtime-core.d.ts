@@ -474,7 +474,7 @@ export type ComponentPublicInstance<P = {}, B = {}, D = {}, C extends ComputedOp
   $forceUpdate: () => void;
   $nextTick: typeof nextTick;
   $watch<T extends string | ((...args: any) => any)>(source: T, cb: T extends ((...args: any) => infer R) ? (...args: [R, R, OnCleanup]) => any : (...args: [any, any, OnCleanup]) => any, options?: WatchOptions): WatchStopHandle;
-} & ExposedKeys<IfAny<P, P, Readonly<Defaults> & Omit<P, keyof ShallowUnwrapRef$1<B> | keyof Defaults>> & ShallowUnwrapRef$1<B> & UnwrapNestedRefs$1<D> & ExtractComputedReturns<C> & M & ComponentCustomProperties & InjectToObject<I>, Exposed>;
+} & ExposedKeys<IfAny<P, P, Readonly<Defaults> & Omit<P, IfAny<B, never, keyof ShallowUnwrapRef$1<B>> | keyof Defaults>> & IfAny<B, Record<PropertyKey, any>, ShallowUnwrapRef$1<B>> & UnwrapNestedRefs$1<D> & ExtractComputedReturns<C> & M & ComponentCustomProperties & InjectToObject<I>, Exposed>;
 type PublicPropertiesMap = Record<string, (i: ComponentInternalInstance) => any>;
 export declare const getPublicPropertiesMap: () => PublicPropertiesMap;
 interface ComponentRenderContext {
