@@ -8,6 +8,7 @@ import * as uniModules from '../src/uni_modules'
 import { resolveUTSCompiler } from '../src/uts'
 import {
   buildNonTreeShakingUniModules,
+  getCurrentCompiledUTSPlugins,
   hasUTSPluginCompileErrors,
   resetUTSPluginCompileErrors,
   uniUTSAppUniModulesPlugin,
@@ -16,6 +17,7 @@ import {
 jest.mock('../src/uts', () => ({
   ...jest.requireActual('../src/uts'),
   resolveUTSCompiler: jest.fn(),
+  genUniExtApiDeclarationFileOnce: jest.fn(),
 }))
 
 function hook<T>(value: T | { handler: T }): T {
@@ -58,8 +60,32 @@ describe.each(['app-android', 'app-ios', 'app-harmony'] as const)(
       fs.outputFileSync(path.join(dir, 'utssdk', 'index.uts'), '')
     }
 
+    function enableTsc() {
+      process.env.UNI_APP_X_TSC = 'true'
+      process.env.UNI_APP_X_TSC_DIR = path.join(inputDir, '.tsc')
+      process.env.UNI_APP_X_UVUE_DIR = path.join(inputDir, '.uvue')
+      const tsc = {
+        addRootFile: jest.fn(),
+        invalidate: jest.fn(),
+        close: jest.fn(),
+      }
+      const sync = jest.fn()
+      Object.assign(resolveUTSCompiler(), {
+        createUniXKotlinCompilerOnce: () => tsc,
+        createUniXSwiftCompilerOnce: () => tsc,
+        createUniXArkTSCompilerOnce: () => tsc,
+        syncUniModuleFilesByCompiler: sync,
+        resolveTscUniModuleUTSSDKVueFileNames: () => [],
+        resolveTscUniModuleIndexFileName: (_platform: string, dir: string) =>
+          path.join(dir, 'utssdk', 'index.uts.ts'),
+      })
+      plugin = uniUTSAppUniModulesPlugin()
+      return { tsc, sync }
+    }
+
     beforeEach(() => {
       resetUTSPluginCompileErrors()
+      getCurrentCompiledUTSPlugins().clear()
       inputDir = fs.mkdtempSync(path.join(os.tmpdir(), 'uts-queue [插件]-'))
       process.env = {
         ...originalEnv,
@@ -111,6 +137,91 @@ describe.each(['app-android', 'app-ios', 'app-harmony'] as const)(
       expect(await first).toMatchObject({ code: 'first' })
       expect(await second).toMatchObject({ code: 'second' })
       expect(compile).toHaveBeenCalledTimes(2)
+    })
+
+    test.each(['production', 'development'] as const)(
+      '%s 原生编译期间允许同步文件，但必须等待编译完成才能更新 TSC',
+      async (mode) => {
+        process.env.NODE_ENV = mode
+        const { tsc, sync } = enableTsc()
+        const dir = path.join(inputDir, 'uni_modules', 'second')
+        const source = path.join(dir, 'utssdk', 'index.uts')
+        if (mode === 'development') {
+          await transform('second')
+          await hook(plugin.buildEnd!).call(context)
+          await hook(plugin.closeBundle!).call(context)
+          await hook(plugin.watchChange!).call(context, source, {
+            event: 'update',
+          })
+        }
+
+        const started = deferred()
+        const release = deferred()
+        compile.mockImplementationOnce(async () => {
+          started.resolve()
+          await release.promise
+          return { code: 'first', deps: [] }
+        })
+        const first = transform('first')
+        await started.promise
+        sync.mockClear()
+        tsc.addRootFile.mockClear()
+        const second = transform('second')
+        try {
+          await new Promise((resolve) => setImmediate(resolve))
+          expect(sync).toHaveBeenCalledTimes(1)
+          expect(getCurrentCompiledUTSPlugins().has('second')).toBe(true)
+          expect(tsc.addRootFile).not.toHaveBeenCalled()
+          expect(tsc.invalidate).not.toHaveBeenCalled()
+        } finally {
+          release.resolve()
+        }
+        await Promise.all([first, second])
+        if (mode === 'production') {
+          expect(tsc.addRootFile).toHaveBeenCalledWith(source + '.ts')
+        } else {
+          expect(tsc.invalidate).toHaveBeenCalledWith([
+            { fileName: normalizePath(source), event: 'update' },
+          ])
+        }
+      }
+    )
+
+    test('同批入口可合并更新，原生编译等待全部更新结束，单个失败不阻塞其他插件', async () => {
+      const { tsc } = enableTsc()
+      const release = deferred()
+      tsc.addRootFile.mockImplementationOnce(async () => {
+        await release.promise
+        throw new Error('入口更新失败')
+      })
+      const results = Promise.allSettled([
+        transform('first'),
+        transform('second'),
+      ])
+      try {
+        await new Promise((resolve) => setImmediate(resolve))
+        expect(tsc.addRootFile).toHaveBeenCalledTimes(2)
+        expect(compile).not.toHaveBeenCalled()
+      } finally {
+        release.resolve()
+      }
+      expect(await results).toMatchObject([
+        { status: 'rejected', reason: new Error('入口更新失败') },
+        { status: 'fulfilled', value: { code: 'second' } },
+      ])
+    })
+
+    test('开启 TSC 时递归依赖在队列外等待，共享入口只更新一次', async () => {
+      const { tsc } = enableTsc()
+      createPlugin('parent', ['second', 'first'])
+      createPlugin('second', ['first'])
+      await Promise.all([transform('parent'), transform('second')])
+      expect(compile.mock.calls.map(([dir]) => path.basename(dir))).toEqual([
+        'first',
+        'second',
+        'parent',
+      ])
+      expect(tsc.addRootFile).toHaveBeenCalledTimes(3)
     })
 
     test('共享依赖先完成且只编译一次，不阻塞依赖它的插件', async () => {

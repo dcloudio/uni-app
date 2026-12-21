@@ -7,6 +7,7 @@ import type { ChangeEvent, PluginContext } from 'rollup'
 import type {
   CompileResult,
   SyncUniModulesFilePreprocessor,
+  UniXCompiler,
 } from '@dcloudio/uni-uts-v1'
 import {
   genUniExtApiDeclarationFileOnce,
@@ -291,13 +292,27 @@ let utsPluginsCompiler = async (
   pluginContext?: PluginContext
 ) => {}
 
-// 多个 Vite 插件实例共享队列；依赖插件必须在入队前完成，避免互相等待。
+// 多个 Vite 插件实例共享队列，递归编译依赖必须在队列外执行，避免互相等待。
 let utsCompileQueue = Promise.resolve()
+let pendingRootUpdates: Promise<void> | undefined
+
+// TSC 会合并连续的入口更新。允许同批更新并发，但不能与 Rust 读取中间产物或 invalidate 重叠。
+function enqueueUTSRootFile(compiler: UniXCompiler, file: string) {
+  const result = utsCompileQueue.then(() => compiler.addRootFile(file))
+  pendingRootUpdates = Promise.allSettled([pendingRootUpdates, result]).then(
+    () => {}
+  )
+  return result
+}
+
 function enqueueUTSCompile<T extends unknown[], R>(
   compile: (...args: T) => Promise<R>,
   ...args: T
 ): Promise<R> {
-  const result = utsCompileQueue.then(() => compile(...args))
+  const result = (pendingRootUpdates ?? utsCompileQueue).then(() =>
+    compile(...args)
+  )
+  pendingRootUpdates = undefined
   // 保留当前任务的错误，同时允许后续插件及热更新继续编译。
   utsCompileQueue = result.then(
     () => {},
@@ -464,7 +479,7 @@ export function uniUTSAppUniModulesPlugin(
   const compilerId = Symbol()
 
   const compilePlugin = (pluginDir: string, pluginContext?: PluginContext) => {
-    // 跟踪完整任务，包含入队前的文件同步和依赖编译。
+    // 跟踪完整任务，包含队列外的文件同步和依赖编译。
     const task = doCompilePlugin(pluginDir, pluginContext).then((result) => {
       if (
         result?.errMsg &&
@@ -547,14 +562,14 @@ export function uniUTSAppUniModulesPlugin(
           pluginDir
         )
         for (const vueFile of vueFiles) {
-          await uniXKotlinCompiler.addRootFile(vueFile)
+          await enqueueUTSRootFile(uniXKotlinCompiler, vueFile)
         }
         const indexFileName = resolveTscUniModuleIndexFileName(
           platform,
           pluginDir
         )
         if (indexFileName) {
-          await uniXKotlinCompiler.addRootFile(indexFileName)
+          await enqueueUTSRootFile(uniXKotlinCompiler, indexFileName)
         }
       }
       if (uniXSwiftCompiler) {
@@ -564,14 +579,14 @@ export function uniUTSAppUniModulesPlugin(
           pluginDir
         )
         for (const vueFile of vueFiles) {
-          await uniXSwiftCompiler.addRootFile(vueFile)
+          await enqueueUTSRootFile(uniXSwiftCompiler, vueFile)
         }
         const indexFileName = resolveTscUniModuleIndexFileName(
           platform,
           pluginDir
         )
         if (indexFileName) {
-          await uniXSwiftCompiler.addRootFile(indexFileName)
+          await enqueueUTSRootFile(uniXSwiftCompiler, indexFileName)
         }
       }
       if (uniXArkTSCompiler) {
@@ -581,7 +596,7 @@ export function uniUTSAppUniModulesPlugin(
           pluginDir
         )
         if (indexFileName) {
-          await uniXArkTSCompiler.addRootFile(indexFileName)
+          await enqueueUTSRootFile(uniXArkTSCompiler, indexFileName)
         }
       }
     }
@@ -592,13 +607,13 @@ export function uniUTSAppUniModulesPlugin(
       // 仅限watch模式是会生效
       changedFiles.delete(pluginId)
       if (uniXKotlinCompiler) {
-        await uniXKotlinCompiler.invalidate(files)
+        await enqueueUTSCompile(() => uniXKotlinCompiler.invalidate(files))
       }
       if (uniXSwiftCompiler) {
-        await uniXSwiftCompiler.invalidate(files)
+        await enqueueUTSCompile(() => uniXSwiftCompiler.invalidate(files))
       }
       if (uniXArkTSCompiler) {
-        await uniXArkTSCompiler.invalidate(files)
+        await enqueueUTSCompile(() => uniXArkTSCompiler.invalidate(files))
       }
     }
 
