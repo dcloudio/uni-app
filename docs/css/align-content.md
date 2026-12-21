@@ -59,7 +59,7 @@ align-content: normal | <baseline-position> | <content-distribution> | <overflow
  | 名称 | 兼容性 |
 | :- |  :-: |
 | [view](/component/view.md) | √ |
-| [text](/component/text.md) | √ |
+| [text](/component/text.md) | Web: 4.0<br/>Vapor: Android: 5.41; iOS: 5.41; HarmonyOS: 5.41<br/>VDOM: Android: x; iOS: x; HarmonyOS: x |
 | [scroll-view](/component/scroll-view.md) | √ |
 | [list-view](/component/list-view.md) | √ |
 | [list-item](/component/list-item.md) | √ |
