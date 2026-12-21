@@ -1301,9 +1301,10 @@ export default {
 
 - 期望的绑定值类型：根据表单输入元素或组件输出的值而变化
 
-- 仅限：
-  - `<input>`
-  - `<textarea>`
+- 内置组件支持情况
+  - `<input>`、`<textarea>` 支持 `v-model`。
+  - `<switch>`、`<slider>`、`<picker-view>` 从 HBuilderX 5.41 起全平台支持 `v-model`。
+  - `<radio-group>`、`<checkbox-group>` 从 HBuilderX 5.41 起支持 `v-model`，小程序平台不支持。
 
 - 修饰符
   - `.lazy` - 监听 `change` 事件而不是 `input` 事件
