@@ -16901,7 +16901,9 @@
     var listeners2 = shallowRef({});
     var excludeAttrs = shallowRef({});
     var allExcludeKeys = excludeKeys.concat(DEFAULT_EXCLUDE_KEYS);
-    instance.attrs = reactive(instance.attrs);
+    if (!instance.vapor) {
+      instance.attrs = reactive(instance.attrs);
+    }
     watchEffect(() => {
       var res = entries(instance.attrs).reduce((acc, _ref) => {
         var [key2, val] = _ref;
