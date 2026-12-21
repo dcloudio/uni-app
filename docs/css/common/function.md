@@ -41,6 +41,8 @@
 
 #### 颜色值 @var-color
 
+> **注意：** 自 HBuilderX 5.41 起，Web 蒸汽模式已移除旧版主题 CSS 变量，统一使用内置主题变量。
+
 | 名称 | 类型 | 浅色默认值 | 深色默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- | :- |
 | --uni-primary-color | color | #007aff | #409cff | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.41<br/>Vapor: Web: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41<br/>VDOM: Web: x; Android: x; iOS: x; HarmonyOS: x | 主色，用于主要按钮、高亮和选中态 |
