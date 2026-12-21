@@ -7,8 +7,8 @@
 ### atob 兼容性 <Help /> 
 | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=atob&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=atob&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- | --- |
-| Vapor | √ | x | 5.31 | 4.25 | 5.36 | x |
-| VDOM |  |  |  |  | 4.61 |  |
+| Vapor | √ | x | 5.31 | 4.25 | 5.36 | 5.41 |
+| VDOM |  |  |  |  | 4.61 | x |
 | VDOM UTS 插件 |  |  |  |  |  |  |
 
 
@@ -16,7 +16,7 @@
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| encodedData | string | 是 | uni-app x: [微信小程序](<https://developers.weixin.qq.com/doc/search?q=atob&sector=miniprogram>): x; HarmonyOS: x<br/>VDOM UTS 插件: [微信小程序](<https://developers.weixin.qq.com/doc/search?q=atob&sector=miniprogram>): ; HarmonyOS: x | 包含 base64 编码数据的二进制字符串。 | 
+| encodedData | string | 是 | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=atob&sector=miniprogram>): x | 包含 base64 编码数据的二进制字符串。 | 
 
 
 
@@ -38,8 +38,8 @@
 ### btoa 兼容性 <Help /> 
 | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=btoa&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=btoa&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- | --- |
-| Vapor | √ | x | 5.31 | 4.25 | 5.36 | x |
-| VDOM |  |  |  |  | 4.61 |  |
+| Vapor | √ | x | 5.31 | 4.25 | 5.36 | 5.41 |
+| VDOM |  |  |  |  | 4.61 | x |
 | VDOM UTS 插件 |  |  |  |  |  |  |
 
 
@@ -47,7 +47,7 @@
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| stringToEncode | string | 是 | uni-app x: [微信小程序](<https://developers.weixin.qq.com/doc/search?q=btoa&sector=miniprogram>): x; HarmonyOS: x<br/>VDOM UTS 插件: [微信小程序](<https://developers.weixin.qq.com/doc/search?q=btoa&sector=miniprogram>): ; HarmonyOS: x | 需要编码的二进制字符串。 | 
+| stringToEncode | string | 是 | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=btoa&sector=miniprogram>): x | 需要编码的二进制字符串。 | 
 
 
 
