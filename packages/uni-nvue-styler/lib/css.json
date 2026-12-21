@@ -3349,7 +3349,17 @@
       },
       "unixTags": [
         "view",
-        "text",
+        {
+          "name": "text",
+          "uniPlatform": {
+            "app": {
+              "android": {"unixVer":"x","unixVaporVer":"5.41"},
+              "ios": {"unixVer":"x","unixVaporVer":"5.41"},
+              "harmony": {"unixVer":"x","unixVaporVer":"5.41"}
+            },
+            "web": {"unixVer": "4.0"}
+          }
+        },
         "scroll-view",
         "list-view",
         "list-item",
