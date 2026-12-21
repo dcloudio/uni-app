@@ -1,4 +1,5 @@
 import fs from 'fs'
+import { transformWebVaporJsx } from '../../../scripts/webVaporJsx'
 import path from 'path'
 import { createRequire } from 'module'
 import { execFileSync } from 'child_process'
@@ -150,7 +151,7 @@ describe('Web Vapor Icon 原生宿主', () => {
         encoding: 'utf8',
       }
     )
-    const module = evaluate(compiled, {
+    const module = evaluate(transformWebVaporJsx(compiled), {
       vue,
       '/vue-jsx/vapor': evaluate(fs.readFileSync(runtime, 'utf8'), { vue }),
       '@dcloudio/uni-core': core,
@@ -264,7 +265,7 @@ describe('Web Vapor Icon 原生宿主', () => {
     const payload = { count: 1 }
     const attrs = vue.ref({ 'data-payload': payload })
     const click = jest.fn()
-    const { root, node } = mount({ onClick: () => click })
+    const { root, node } = mount({ onClick: click })
     expect(root.tagName).toBe('DIV')
     expect(root).toBeInstanceOf(dom.window.HTMLDivElement)
     expect(root).toBeInstanceOf(UniElement)

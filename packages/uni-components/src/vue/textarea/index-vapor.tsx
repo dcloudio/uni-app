@@ -234,7 +234,7 @@ export default /*#__PURE__*/ defineBuiltInComponent({
         (item: Ref<string>) => <div>{measureLine(item.value)}</div>
       )
       setInsertionState(compute, 1)
-      createComponent(ResizeSensor, { initial: true, onResize: () => onResize })
+      createComponent(ResizeSensor, { initial: true, onResize })
       //#endif
       return compute
     }

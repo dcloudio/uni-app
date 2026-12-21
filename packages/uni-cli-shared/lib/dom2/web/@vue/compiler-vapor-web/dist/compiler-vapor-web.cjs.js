@@ -1,5 +1,5 @@
 /**
-  * @dcloudio/compiler-vapor-web v3.6.0-rc.19
+  * @dcloudio/compiler-vapor-web v3.6.0-rc.20
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -928,7 +928,7 @@ function compile(source, options = {}) {
 		nodeTransforms: [
 			web.transform,
 			...nodeTransforms,
-			...[_vue_compiler_vapor.transformTransition],
+			_vue_compiler_vapor.transformTransition,
 			...options.nodeTransforms || []
 		],
 		directiveTransforms: {

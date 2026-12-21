@@ -264,7 +264,7 @@ describe('Web Vapor Canvas 原生宿主', () => {
     const click = jest.fn()
     const { element, canvas, node } = mount({
       'data-payload': () => payload.value,
-      onClick: () => click,
+      onClick: click,
     })
     expect(element.tagName).toBe('CANVAS')
     expect(element).toBe(canvas)

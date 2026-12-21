@@ -1,3 +1,4 @@
+import { execFileSync } from 'child_process'
 import fs from 'fs'
 import path from 'path'
 import {
@@ -24,6 +25,7 @@ describe('框架 TSX 动态行为', () => {
     })
     for (const name of [
       'window',
+      'history',
       'document',
       'Node',
       'Element',
@@ -1053,6 +1055,67 @@ describe('框架 TSX 动态行为', () => {
     }
   )
 
+  // 两个入口一起打包以共享路由注入键，Vue 复用框架测试的实际运行时。
+  function loadRouter() {
+    const code = execFileSync(
+      process.execPath,
+      [
+        '-e',
+        `
+        const { text } = require('esbuild').buildSync({
+          stdin: {
+            contents: "export * from './vue-router.js'; export * as vapor from './experimental/vapor.js'",
+            resolveDir: require('path').resolve('lib/dom2/web/vue-router/dist'),
+          },
+          bundle: true, format: 'cjs', write: false,
+          external: ['vue', '@vue/devtools-api'],
+        }).outputFiles[0]
+        process.stdout.write(text)
+        `,
+      ],
+      { cwd: path.join(root, 'packages/uni-cli-shared'), encoding: 'utf8' }
+    )
+    return evaluateFramework(code, {
+      vue,
+      '@vue/devtools-api': { setupDevtoolsPlugin() {} },
+    })
+  }
+
+  test.each([false, true])(
+    'Vapor RouterLink 接管普通点击（用户监听=%s）',
+    async (listen) => {
+      const { createRouter, createMemoryHistory, vapor } = loadRouter()
+      const router = createRouter({
+        history: createMemoryHistory(),
+        routes: ['/', '/next'].map((path) => ({
+          path,
+          component: stub(true, 'article'),
+        })),
+      })
+      await router.push('/')
+      const onClick = jest.fn()
+      const app = vue.createVaporApp(vapor.RouterLink, {
+        to: '/next',
+        ...(listen ? { onClick } : {}),
+      })
+      apps.push(app)
+      const host = document.createElement('main')
+      app.use(router).mount(host)
+      const event = new window.MouseEvent('click', {
+        bubbles: true,
+        cancelable: true,
+      })
+      const navigated = new Promise<void>((resolve) =>
+        router.afterEach(() => resolve())
+      )
+      host.querySelector('a')!.dispatchEvent(event)
+      expect(event.defaultPrevented).toBe(true)
+      expect(onClick).toHaveBeenCalledTimes(listen ? 1 : 0)
+      await navigated
+      expect(router.currentRoute.value.path).toBe('/next')
+    }
+  )
+
   test.each([false, true])(
     'Vapor Layout 路由往返复用页面，窗口 ref 与属性正常（响应式=%s）',
     async (responsive) => {
@@ -1073,22 +1136,19 @@ describe('框架 TSX 动态行为', () => {
         matches: true,
         addEventListener: jest.fn(),
       })) as any
-      const route = vue.reactive({
-        path: '/a',
-        meta: { route: 'a', isTabBar: true },
-      })
+      const api = loadRouter()
+      const routeCache = new Map()
       const tabBar = vue.reactive({
         shown: true,
         height: '50px',
         position: 'bottom',
       })
-      const routeKey = vue.computed(() => route.path)
       let mounts = 0
       const Page = vue.defineVaporComponent({
         setup() {
           mounts++
           const el = document.createElement('article')
-          el.textContent = route.path
+          el.textContent = api.useRoute().path
           return el
         },
       })
@@ -1103,19 +1163,22 @@ describe('框架 TSX 动态行为', () => {
         },
       })
       ;(global.__uniConfig.topWindow as any).component = Window
-      // 模拟 RouterView 的惰性 Block 协议，页面必须在 KeepAlive 内创建。
-      const RouterView = vue.defineVaporComponent({
-        inheritAttrs: false,
-        setup(_: any, { slots }: any) {
-          return slots.default({
-            get Component() {
-              return vue.createComponent(Page)
-            },
-          })
-        },
+      const router = api.createRouter({
+        history: api.createMemoryHistory(),
+        routes: ['a', 'b'].map((name) => ({
+          path: '/' + name,
+          component: Page,
+          meta: {
+            route: name,
+            isTabBar: name === 'a',
+            topWindow: name === 'a',
+          },
+        })),
       })
+      await router.push('/a')
       const Component = load('layout/index-vapor', true, {
-        'vue-router': { VaporRouterView: RouterView, useRoute: () => route },
+        'vue-router': api,
+        'vue-router/experimental/vapor': api.vapor,
         '@dcloudio/uni-core': {
           updateCssVar: jest.fn(),
           getRouteOptions: () => ({ meta: {} }),
@@ -1124,14 +1187,24 @@ describe('框架 TSX 动态行为', () => {
         '../../setup/state': { useTabBar: () => tabBar },
         '../../setup/page': {
           getCurrentBasePages: () => [],
-          useKeepAliveRoute: () => ({ routeKey, isTabBar: vue.ref(false) }),
+          useKeepAliveRoute: () => ({
+            routeKey: vue.computed(() => router.currentRoute.value.path),
+            isTabBar: vue.computed(
+              () => router.currentRoute.value.meta.isTabBar
+            ),
+            routeCache,
+          }),
         },
-        '../../setup/provide': { usePageRoute: () => route },
+        '../../setup/provide': { usePageRoute: api.useRoute },
         '../../../helpers/dom': { checkMinWidth: () => true },
         './state': { setLayoutState: () => {} },
         './tabBar-vapor': { default: stub(true, 'uni-tabbar') },
       })
-      const host = mount(Component, true)
+      const host = document.createElement('div')
+      document.body.appendChild(host)
+      const app = vue.createVaporApp(Component)
+      apps.push(app)
+      app.use(router).mount(host)
       await vue.nextTick()
       const tab = host.querySelector('uni-tabbar') as HTMLElement
       expect(tab.parentElement!.tagName).toBe(
@@ -1157,21 +1230,21 @@ describe('框架 TSX 动态行为', () => {
       expect(root.classList.contains('uni-app--tabbar-top')).toBe(false)
       const first = host.querySelector('article')
       expect(first!.textContent).toBe('/a')
-      route.path = '/b'
-      route.meta.route = 'b'
+      await router.push('/b')
       await vue.nextTick()
       expect(host.querySelector('article')!.textContent).toBe('/b')
-      route.path = '/a'
-      route.meta.route = 'a'
+      await router.push('/a')
       await vue.nextTick()
       expect(host.querySelector('article')).toBe(first)
       expect(mounts).toBe(2)
+      expect(routeCache.get('/a').attrs.type).toBe('tabBar')
+      expect(routeCache.get('/b').attrs.type).toBe('')
       if (responsive) {
         expect(host.querySelector('header')!.textContent).toBe('true')
         expect(
           host.querySelector('.uni-top-window')!.getAttribute('style')
         ).toContain('height: 30px')
-        route.meta.topWindow = false
+        await router.push('/b')
         await vue.nextTick()
         expect(
           (host.querySelector('uni-top-window') as HTMLElement).style.display
@@ -1195,6 +1268,7 @@ describe('框架 TSX 动态行为', () => {
     })
     const Component = load('layout/index-vapor', true, {
       'vue-router': { useRoute },
+      'vue-router/experimental/vapor': {},
       '@dcloudio/uni-core': {
         updateCssVar: jest.fn(),
         getRouteOptions: () => ({ meta: {} }),
@@ -1214,5 +1288,24 @@ describe('框架 TSX 动态行为', () => {
     await vue.nextTick()
     expect(host.querySelector('first-page')).not.toBeNull()
     expect(useRoute).not.toHaveBeenCalled()
+  })
+
+  test('Vapor JSX 无 else 的 v-if 保留 v-once，普通分支仍可切换', async () => {
+    const source = `export const render = ok =>
+      <div><i v-if={ok.value} v-once/><b v-if={ok.value}/></div>`
+    const code = compileFrameworkTsx('case', true, source)
+    const { render } = evaluateFramework(code, { vue })
+    const ok = vue.ref(true)
+    const host = mount(
+      vue.defineVaporComponent({ setup: () => render(ok) }),
+      true
+    )
+    const first = host.querySelector('i')
+    expect(first).not.toBeNull()
+    expect(host.querySelector('b')).not.toBeNull()
+    ok.value = false
+    await vue.nextTick()
+    expect(host.querySelector('i') === first).toBe(true)
+    expect(host.querySelector('b')).toBeNull()
   })
 })

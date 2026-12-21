@@ -290,7 +290,7 @@ describe('Web Vapor WebView 原生宿主', () => {
       class: () => state.class,
       style: () => ({ width: state.width }),
       allowFullscreen: () => state.allowFullscreen,
-      onClick: () => click,
+      onClick: click,
     })
     expect(iframe.id).toBe('webview')
     expect(iframe.title).toBe('初始标题')
@@ -334,7 +334,7 @@ describe('Web Vapor WebView 原生宿主', () => {
     const load = jest.fn()
     const { element, iframe, node } = mount({
       src: () => src.value,
-      onLoad: () => load,
+      onLoad: load,
     })
     expect(iframe.getAttribute('src')).toBe('/first')
     iframe.dispatchEvent(new dom.window.Event('load'))

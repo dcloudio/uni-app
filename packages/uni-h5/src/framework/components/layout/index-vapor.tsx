@@ -4,9 +4,12 @@ import { defineSystemComponent } from '@dcloudio/uni-components'
 import {
   type ComponentPublicInstance,
   type ComputedRef,
+  Fragment,
   type Ref,
+  type VNode,
   computed,
   type defineComponent,
+  h,
   nextTick,
   onMounted,
   reactive,
@@ -14,9 +17,11 @@ import {
   unref,
   watch,
 } from 'vue'
-// TODO Web Vapor SSR 支持后，为 VaporRouterView 补充服务端渲染实现。
-// @ts-expect-error 当前 vue-router 类型不包含定制运行时导出的 VaporRouterView
-import { VaporRouterView as RouterView, useRoute } from 'vue-router'
+import { RouterView as ServerRouterView, useRoute } from 'vue-router'
+//#if !_X_VAPOR_SSR_
+// @ts-expect-error 工作区保留 Vue Router 4，Web Vapor 构建解析到配套的 5.x 入口
+import { RouterView } from 'vue-router/experimental/vapor'
+//#endif
 import { getRouteOptions, updateCssVar } from '@dcloudio/uni-core'
 import { useTabBar } from '../../setup/state'
 import {
@@ -82,6 +87,21 @@ export default /*#__PURE__*/ defineSystemComponent({
     // 功能开关用 JS if 静态裁剪；运行时条件用 v-if，避免路由变化重建 KeepAlive。
     function renderPage() {
       if (__UNI_FEATURE_PAGES__) {
+        //#if _X_VAPOR_SSR_
+        // 服务端由普通 RouterView 渲染，Fragment 保留客户端路由插槽的水合边界。
+        if (__NODE_JS__) {
+          return route?.meta.route
+            ? h(
+                ServerRouterView,
+                { type: unref(isTabBar) ? 'tabBar' : '' },
+                {
+                  default: ({ Component }: { Component: VNode }) =>
+                    h(Fragment, [Component]),
+                }
+              )
+            : null
+        }
+        //#else
         return (
           <RouterView
             v-if={route?.meta.route}
@@ -107,6 +127,7 @@ export default /*#__PURE__*/ defineSystemComponent({
             }}
           />
         )
+        //#endif
       }
       return <FirstPageComponent />
     }

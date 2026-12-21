@@ -164,8 +164,8 @@ describe('Slider 原生根节点的专有 Element API', () => {
             max: () => 95,
             step: () => 10,
             showValue: () => true,
-            onChange: () => change,
-            onChanging: () => change,
+            onChange: change,
+            onChanging: change,
           })
           vue.setStaticTemplateRef(block, rootRef)
           // 父组件 mounted 取得的 ref 已具备 value；更早的内部 ref 时机由编译器运行时测试覆盖。

@@ -24,8 +24,10 @@ export const useAttrs = (params: Params = {}) => {
   const excludeAttrs = shallowRef({})
   const allExcludeKeys = excludeKeys.concat(DEFAULT_EXCLUDE_KEYS)
 
-  // Since attrs are not reactive, make it reactive instead of doing in `onUpdated` hook for better performance
-  instance!.attrs = reactive(instance!.attrs)
+  // Vapor 的 attrs 已按键追踪且只读，仅 VDOM 需要补充响应式。
+  if (!(instance as any).vapor) {
+    instance!.attrs = reactive(instance!.attrs)
+  }
 
   watchEffect(() => {
     const res = entries(instance!.attrs).reduce(

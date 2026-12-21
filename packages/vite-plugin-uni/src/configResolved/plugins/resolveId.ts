@@ -56,6 +56,9 @@ export function uniResolveIdPlugin(
     builtInAliases['vue-router'] = resolveWebVaporPackage(
       'vue-router/dist/vue-router.js'
     )
+    builtInAliases['vue-router/experimental/vapor'] = resolveWebVaporPackage(
+      'vue-router/dist/experimental/vapor.js'
+    )
   }
   if (isX) {
     BUILT_IN_MODULES['@dcloudio/uni-app'] = 'dist-x/uni-app.es.js'

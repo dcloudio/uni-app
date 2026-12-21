@@ -121,11 +121,15 @@ describe('h5 Web Vapor SSR', () => {
     process.env.UNI_APP_X_VAPOR = 'true'
   })
 
-  test('服务端框架产物不包含构建机绝对模块路径', () => {
+  test('服务端框架产物使用普通路由出口且不包含构建机绝对路径', () => {
     const code = fs.readFileSync(
       path.resolve(__dirname, '../../uni-h5/dist-x-vapor-ssr/uni-h5.es.js'),
       'utf8'
     )
     expect(code).not.toMatch(/const __moduleId = "(?:[A-Za-z]:\/|\/)/)
+    expect(code).toMatch(
+      /import \{[^}]*\bRouterView\b[^}]*\} from "vue-router"/
+    )
+    expect(code).not.toContain('vue-router/experimental/vapor')
   })
 })
