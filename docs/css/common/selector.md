@@ -28,7 +28,9 @@ uni-app x 额外引入了 `page` 选择器，该选择器是小程序规范，un
 
 ## :root @root
 
-`:root` 用于在全局样式中声明应用级 CSS 默认变量。Web 支持该用法；HBuilderX 5.41+，App 蒸汽模式和小程序也支持。
+`:root` 用于在全局样式中声明应用级 CSS 默认变量。Web 支持该用法；HBuilder 5.41+，App 蒸汽模式和小程序也支持。
+
+在 HBuilder 5.41 之前，App 蒸汽模式和小程序可以使用 `page` 选择器在页面根节点上定义 CSS 变量。
 
 可以通过 `:root` 定制预置的 CSS 变量，也可以声明自己的 CSS 变量。推荐在 [uni.css](../../collocation/uni-css.md) 中集中管理全局 CSS 变量。
 
