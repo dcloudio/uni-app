@@ -12,7 +12,6 @@
         :initial-scroll-bottom="_initialScrollBottom satisfies boolean" change:initial-scroll-bottom="recycleListCpp.setInitialScrollBottom" 
         :scroll-anchoring="_scrollAnchoring satisfies boolean" change:scroll-anchoring="recycleListCpp.setScrollAnchoring" 
         :list-view-id="listViewId satisfies number" change:list-view-id="recycleListCpp.setListViewId" 
-        :list="keyList satisfies string[]" change:list="recycleListCpp.updateList" 
         :scroll-into-view-key="scrollIntoViewKey satisfies string" change:scroll-into-view-key="recycleListCpp.setScrollIntoViewKey" 
         :scroll-into-view-id="scrollIntoViewId satisfies string" change:scroll-into-view-id="recycleListCpp.setScrollIntoViewId">
         <view :ref="recycleListCpp.setListHeaderElement">
@@ -158,6 +157,12 @@ function updateIdKeyMap(ids: string[], keys: string[]) {
     }
 }
 const keyList = shallowRef<string[]>([])
+watch(keyList, (newList) => {
+    ensureNativeChannelFn((nativeChannelFn: Function) => {
+        nativeChannelFn(NATIVE_CHANNEL_ACTIONS.LIST_UPDATE_LIST, listViewId, newList);
+    })
+}, { flush: 'pre' })
+
 function updateList(newList: string[]) {
     keyList.value = newList
     updateIdKeyMap(listIds, newList)
