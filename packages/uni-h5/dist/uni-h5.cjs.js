@@ -4287,7 +4287,9 @@ const useAttrs = (params = {}) => {
   const listeners = vue.shallowRef({});
   const excludeAttrs = vue.shallowRef({});
   const allExcludeKeys = excludeKeys.concat(DEFAULT_EXCLUDE_KEYS);
-  instance.attrs = vue.reactive(instance.attrs);
+  if (!instance.vapor) {
+    instance.attrs = vue.reactive(instance.attrs);
+  }
   vue.watchEffect(() => {
     const res = entries(instance.attrs).reduce(
       (acc, [key, val]) => {
