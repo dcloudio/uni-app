@@ -30,6 +30,8 @@ uni-app x 额外引入了 `page` 选择器，该选择器是小程序规范，un
 
 `:root` 用于在全局样式中声明应用级 CSS 默认变量。Web 支持该用法；HBuilderX 5.41+，App 蒸汽模式和小程序也支持。
 
+可以通过 `:root` 定制预置的 CSS 变量，也可以声明自己的 CSS 变量。推荐在 [uni.css](../../collocation/uni-css.md) 中集中管理全局 CSS 变量。
+
 ### 使用位置
 
 仅允许在 `App.uvue` 的全局样式及其导入的 CSS 中使用，不允许在页面、组件样式及它们导入的 CSS 中使用。位置不合法时，编译器告警并忽略对应的 `:root` 选择器分支。
@@ -38,7 +40,7 @@ uni-app x 额外引入了 `page` 选择器，该选择器是小程序规范，un
 <!-- App.uvue -->
 <style>
 :root {
-  --app-color: #007aff;
+  --uni-primary-color: #6750a4;
 }
 </style>
 ```
@@ -52,13 +54,13 @@ uni-app x 额外引入了 `page` 选择器，该选择器是小程序规范，un
 ```css
 /* 全局默认值 */
 :root {
-  --app-color: #007aff;
+  --uni-primary-color: #6750a4;
 }
 
 /* 随应用主题变化 */
 @media (prefers-color-scheme: dark) {
   :root {
-    --app-color: #409cff;
+    --uni-primary-color: #d0bcff;
   }
 }
 ```
@@ -73,12 +75,12 @@ App 蒸汽模式中的 `:root` 默认变量由应用共享，随应用主题更�
 /* 页面样式 */
 @media (min-width: 600px) {
   page {
-    --app-color: #0055cc;
+    --uni-primary-color: #c2410c;
   }
 }
 
 .title {
-  color: var(--app-color);
+  color: var(--uni-primary-color);
 }
 ```
 
