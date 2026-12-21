@@ -11182,8 +11182,8 @@ class UniSliderElement extends UniViewElement {
     return { vm: true };
   }
 }
-const t0$6 = Vue.template('<span uni-text class=slider-value style="width: 35px;font-size: 14px;align-self: center;margin-left: 5px;white-space: nowrap;"> ');
-const t1$3 = Vue.template("<div uni-slider uni-view class=container><div uni-view><div uni-view><div uni-view></div></div><div uni-view class=slider-handle-wrapper><div uni-view role=slider aria-orientation=horizontal></div></div></div>", 1);
+const t0$6 = Vue.template('<span uni-text class=uni-slider-value style="width: 35px;font-size: 14px;align-self: center;margin-left: 5px;white-space: nowrap;"> ');
+const t1$3 = Vue.template("<div uni-slider uni-view class=uni-slider><div uni-view><div uni-view><div uni-view></div></div><div uni-view class=uni-slider-handle-wrapper><div uni-view role=slider aria-orientation=horizontal></div></div></div>", 1);
 const _uniSliderElement = { value: "SLIDER" };
 const TOUCH_THRESHOLD = 4;
 const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
@@ -11654,9 +11654,9 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
       const _props = props2;
       const _thumbTranslateX = Vue.unref(thumbTranslateX);
       const _props_disabled = _props.disabled;
-      Vue.setClass(n5, _props_disabled ? "slider-track slider-track-disabled" : "slider-track", false, true);
-      Vue.setClass(n2, ["slider-track-bg", _props.trackClass]);
-      Vue.setClass(n1, ["slider-track-fill", [_props_disabled ? "slider-track-fill-disabled" : "", _props.trackActiveClass]]);
+      Vue.setClass(n5, _props_disabled ? "uni-slider-track uni-slider-track-disabled" : "uni-slider-track", false, true);
+      Vue.setClass(n2, ["uni-slider-track-bg", _props.trackClass]);
+      Vue.setClass(n1, ["uni-slider-track-fill", [_props_disabled ? "uni-slider-track-fill-disabled" : "", _props.trackActiveClass]]);
       Vue.setStyle(n1, { transform: `scaleX(${Vue.unref(trackActiveScaleX)})` });
       Vue.setStyle(n4, ["overflow: visible; align-self: flex-start;z-index: 2;", { width: "100%", transform: `translateX(${_thumbTranslateX}%)` }]);
       Vue.setProp(n3, "tabindex", _props_disabled ? -1 : 0);
@@ -11664,7 +11664,7 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
       Vue.setAttr(n3, "aria-valuenow", Vue.unref(currentValue));
       Vue.setAttr(n3, "aria-valuemin", Number.isFinite(_props.min) ? _props.min : 0);
       Vue.setAttr(n3, "aria-valuemax", Vue.unref(effectiveMax));
-      Vue.setClass(n3, ["slider-handle", _props.thumbClass]);
+      Vue.setClass(n3, ["uni-slider-handle", _props.thumbClass]);
       Vue.setStyle(n3, { transform: `translateX(-${_thumbTranslateX}%)` });
     });
     Vue.setInsertionState(n0, 1);
