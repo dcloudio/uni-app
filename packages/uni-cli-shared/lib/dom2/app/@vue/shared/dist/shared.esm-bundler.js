@@ -1,5 +1,5 @@
 /**
-  * @vue/shared v3.6.0-rc.19
+  * @vue/shared v3.6.0-rc.20
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -630,14 +630,14 @@ const isRef = (val) => {
 * @private
 */
 const toDisplayString = (val) => {
-	switch (typeof val) {
-		case "string": return val;
-		case "object": if (val) {
-			if (isRef(val)) return toDisplayString(val.value);
-			else if (isArray(val) || val.toString === objectToString || !isFunction(val.toString)) return JSON.stringify(val, replacer, 2);
-		}
-		default: return val == null ? "" : String(val);
+	if (typeof val === "string") return val;
+	if (typeof val === "number") return "" + val;
+	if (val == null) return "";
+	if (typeof val === "object") {
+		if (isRef(val)) return toDisplayString(val.value);
+		else if (isArray(val) || val.toString === objectToString || !isFunction(val.toString)) return JSON.stringify(val, replacer, 2);
 	}
+	return String(val);
 };
 const replacer = (_key, val) => {
 	if (isRef(val)) return replacer(_key, val.value);
@@ -754,6 +754,8 @@ const VaporIfFlags = {
 	"15": "BLOCK_SHAPE",
 	"ONCE": 16,
 	"16": "ONCE",
+	"CHAIN": 2,
+	"2": "CHAIN",
 	"TRUE_NO_SCOPE": 32,
 	"32": "TRUE_NO_SCOPE",
 	"FALSE_NO_SCOPE": 64,
