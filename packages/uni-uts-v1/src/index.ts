@@ -16,6 +16,7 @@ import {
 } from './code'
 import {
   ERR_MSG_PLACEHOLDER,
+  copyUTSPluginPackageJson,
   genConfigJson,
   hasUTSBridgeCode,
   needsUTSPluginSourceMapForPackaging,
@@ -28,7 +29,7 @@ import {
 } from './utils'
 import { parseUTSSwiftPluginStacktrace } from './stacktrace'
 import { resolveUTSPluginSourceMapFile } from './sourceMap'
-import { isWindows, logUTSPluginCompile, normalizePath } from './shared'
+import { isWindows, logUTSPluginCompile, normalizePath, once } from './shared'
 import {
   generateCodeFrameWithKotlinStacktrace,
   generateCodeFrameWithSwiftStacktrace,
@@ -380,6 +381,8 @@ export async function compile(
       }
       return result
     }
+    // 同一插件的双端编译共用一次复制，每次重新编译都读取最新的 package.json。
+    const copyPackageJson = once(copyUTSPluginPackageJson)
     // 同时编译 Android 和 iOS 时，每个插件只输出一次进度。
     const { id: pluginId } = pkg
     let started = false
@@ -430,6 +433,7 @@ export async function compile(
                 )
               : '',
           noEmit: isWgtProxyCode,
+          copyPackageJson,
           onCompileStart: logCompileStart,
         })
         if (result) {
@@ -514,6 +518,7 @@ export async function compile(
           sourceMap: emitPluginSourceMap,
           hookClass: proxyCodeOptions.iOSHookClass || '',
           uniModules: uni_modules || [],
+          copyPackageJson,
           onCompileStart: logCompileStart,
         })
         if (result) {

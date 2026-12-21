@@ -82,6 +82,7 @@ export interface RunProdOptions extends RunOptions {
   uniModuleId: string
   outFilename?: string
   noEmit?: boolean
+  copyPackageJson?: typeof copyUTSPluginPackageJson
 }
 
 export interface RunDevOptions extends RunOptions {
@@ -231,7 +232,28 @@ export interface UTSPlatformResourceOptions {
   result: UTSResult
   provider?: { name: string; service: string; class: string }
   uniModules: string[]
+  copyPackageJson?: typeof copyUTSPluginPackageJson
   utsBridge?: boolean
+}
+
+export function copyUTSPluginPackageJson(
+  filename: string,
+  {
+    inputDir,
+    outputDir,
+    pluginId,
+  }: Pick<UTSPlatformResourceOptions, 'inputDir' | 'outputDir' | 'pluginId'>
+) {
+  // 只检查项目内的路径，避免旧版 utssdk 插件误用同名 uni_modules 插件的配置。
+  if (resolveUniModulesPluginId(relative(filename, inputDir)) !== pluginId) {
+    return
+  }
+  const pkgPath = path.join('uni_modules', pluginId, 'package.json')
+  const src = path.resolve(inputDir, pkgPath)
+  const dest = path.resolve(outputDir, pkgPath)
+  if (src !== dest && fs.existsSync(src)) {
+    fs.copyFileSync(src, dest)
+  }
 }
 
 export function genUTSPlatformResource(
@@ -239,7 +261,7 @@ export function genUTSPlatformResource(
   options: UTSPlatformResourceOptions
 ) {
   const platformFile = resolveUTSPlatformFile(filename, options)
-  const { platform } = options
+  const { platform, copyPackageJson = copyUTSPluginPackageJson } = options
   const utsInputDir = resolveUTSPlatformDir(filename, platform)
   const utsOutputDir = resolveUTSPlatformDir(platformFile, platform)
 
@@ -262,26 +284,6 @@ export function genUTSPlatformResource(
     })
   }
 
-  if (options.uniModules && options.uniModules.length) {
-    const pkgJsonFile = path.resolve(
-      options.inputDir,
-      'uni_modules',
-      options.pluginId,
-      'package.json'
-    )
-    if (fs.existsSync(pkgJsonFile)) {
-      fs.copyFileSync(
-        pkgJsonFile,
-        path.resolve(
-          options.outputDir,
-          'uni_modules',
-          options.pluginId,
-          'package.json'
-        )
-      )
-    }
-  }
-
   copyConfigJson(
     platform,
     options.isX,
@@ -300,6 +302,9 @@ export function genUTSPlatformResource(
   if (!fs.existsSync(srcDir)) {
     fs.mkdirSync(srcDir, { recursive: true })
   }
+
+  copyPackageJson(filename, options)
+
   if (fs.existsSync(platformFile)) {
     fs.moveSync(
       platformFile,

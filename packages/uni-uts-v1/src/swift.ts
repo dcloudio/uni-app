@@ -67,6 +67,7 @@ export async function runSwiftProd(
     sourceMap,
     hookClass,
     uniModules,
+    copyPackageJson,
     onCompileStart,
   }: RunProdOptions
 ) {
@@ -137,6 +138,7 @@ export async function runSwiftProd(
     result,
     provider: resolveConfigProvider('app-ios', uniModuleId, transform),
     uniModules,
+    copyPackageJson,
     utsBridge: hasUTSBridgeCode(result.uts_bridge),
   })
 }
