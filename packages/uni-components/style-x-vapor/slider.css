@@ -1,11 +1,11 @@
-slider {
+.uni-slider {
   width: 100%;
   flex-direction: row;
   padding: 4px;
   overflow: visible;
 }
 
-.slider-track {
+.uni-slider-track {
   position: relative;
   flex: 1;
   align-items: center;
@@ -17,7 +17,7 @@ slider {
   user-select: none;
 }
 
-.slider-track-bg {
+.uni-slider-track-bg {
   width: 100%;
   border-radius: 2px;
   height: 2px;
@@ -26,7 +26,7 @@ slider {
   background-color: var(--uni-noborder-click-fill);
 }
 
-.slider-track-fill {
+.uni-slider-track-fill {
   width: 100%;
   height: 2px;
   background-color: var(--uni-primary-color);
@@ -38,7 +38,7 @@ slider {
   will-change: transform;
 }
 
-.slider-handle {
+.uni-slider-handle {
   width: 28px;
   height: 28px;
   border-radius: 14px;
@@ -50,24 +50,24 @@ slider {
   pointer-events: auto;
 }
 
-.slider-track-fill-disabled {
+.uni-slider-track-fill-disabled {
   background-color: #ccc;
 }
 
-.slider-value {
+.uni-slider-value {
   color: var(--uni-secondary-text);
 }
 
-.slider-track-disabled,
-.slider-track-disabled .slider-handle {
+.uni-slider-track-disabled,
+.uni-slider-track-disabled .uni-slider-handle {
   cursor: not-allowed;
 }
 
-.slider-handle-wrapper {
+.uni-slider-handle-wrapper {
   pointer-events: none;
 }
 
-.slider-handle:focus-visible {
+.uni-slider-handle:focus-visible {
   outline: 1px solid var(--uni-primary-focus);
   outline-offset: 1px;
 }
