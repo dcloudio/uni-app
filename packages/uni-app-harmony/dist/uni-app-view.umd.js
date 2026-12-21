@@ -7163,6 +7163,19 @@
       }
       ticking = true;
     }
+    if (scrollElement) {
+      onScroll.updateHooks = (opts) => {
+        if (onReachBottom && !opts.onReachBottom) {
+          clearTimeout(elementTestReachBottomTimer);
+          clearTimeout(unlockTimer);
+          reachBottomLocking = true;
+        }
+        onPageScroll = opts.onPageScroll;
+        onReachBottom = opts.onReachBottom;
+        if (opts.reachBottomState)
+          reachBottomState = opts.reachBottomState;
+      };
+    }
     onScroll.dispose = () => {
       disposed = true;
       if (frame !== void 0) {
