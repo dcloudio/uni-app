@@ -135,6 +135,8 @@ Web 和小程序同样受上述使用位置限制。支持的样式和媒体查�
 - **点击态（`:active`）**：使用 `:active` 容易误触发点击态，且滚动或滑动时点击态不会消失。小程序平台的 `view` 组件提供了 [hover-class](../../component/view.md#hover-class) 属性。为兼顾跨平台兼容性和交互体验，应使用该属性实现 `view` 的点击态。
 - **按子元素的位置设置样式（`:first-child`、`:last-child`、`:nth-child()`）**：App 平台需根据子元素的位置动态绑定 class。详见[动态边框示例](https://gitcode.com/dcloud/hello-uni-app-x/blob/alpha/pages/CSS/border/dynamic-border.uvue)。
 
+<!-- EXAMPLEJSON.css.selection: 读取文件失败 /Users/uni/project/hello-uni-app-x/prod_alpha/pages/CSS/selector/selection.uvue -->
+
 ## 关系选择器
 
 App 蒸汽模式和 VDOM 模式均支持分组选择器（`.a, .b`）。以下四种关系选择器在 App VDOM 模式下支持，App 蒸汽模式暂不支持：
