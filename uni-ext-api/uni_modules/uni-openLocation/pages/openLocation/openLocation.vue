@@ -369,15 +369,15 @@
 <style>
   @font-face {
     font-family: UniOpenLocationFontFamily;
-
+    
     /* #ifdef WEB */
     src: url('../../static/iconfont.woff2') format('woff2');
     /* #endif */
-
+    
     /* #ifndef WEB */
     src: url('../../static/iconfont.ttf') format('truetype');
     /* #endif */
-
+    
   }
 
   .uni-open-location-icons {
@@ -426,9 +426,6 @@
   }
 
   .uni-open-location-map-reset-icon {
-    /* #ifdef VUE3-VAPOR */
-    color: var(--uni-text);
-    /* #endif */
     font-size: 26px;
     text-align: center;
     line-height: 40px;
@@ -458,7 +455,7 @@
   .uni-open-location-back-circle {
     --back-arrow-color: #cacbc6;
     --back-arrow-width: 2px;
-    background-color: #ffffff !important;
+    background-color: #ffffff;
   }
 
   .uni-open-location-footer {
@@ -520,12 +517,7 @@
   }
 
   .uni-open-location-navigation.uni-open-location-icons {
-    /* #ifdef VUE3-VAPOR */
-    color: var(--uni-primary-color);
-    /* #endif */
-    /* #ifndef VUE3-VAPOR */
     color: #007aff;
-    /* #endif */
     font-size: 24px;
   }
 
@@ -533,7 +525,7 @@
     font-size: 12px;
     text-align: center;
   }
-
+  
   /* #ifndef VUE3-VAPOR */
   .uni-open-location-footer-icon-btns-item:active {
     opacity: 0.6;
@@ -549,12 +541,7 @@
   }
 
   .uni-open-location-dark.uni-open-location-map-reset-icon {
-    /* #ifdef VUE3-VAPOR */
-    color: var(--uni-text);
-    /* #endif */
-    /* #ifndef VUE3-VAPOR */
     color: #d1d1d1;
-    /* #endif */
   }
 
   .uni-open-location-dark.uni-open-location-footer {
