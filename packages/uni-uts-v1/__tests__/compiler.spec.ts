@@ -63,7 +63,7 @@ describe('compiler', () => {
   })
 })
 
-describe('云打包 UTS 插件 sourcemap', () => {
+describe('云打包 UTS 插件发行产物', () => {
   test.each([
     [
       'uni-app',
@@ -71,6 +71,7 @@ describe('云打包 UTS 插件 sourcemap', () => {
       'kotlin',
       'kt',
       undefined,
+      false,
       createUniXKotlinCompiler,
     ],
     [
@@ -79,6 +80,7 @@ describe('云打包 UTS 插件 sourcemap', () => {
       'kotlin',
       'kt',
       'release',
+      true,
       createUniXKotlinCompiler,
     ],
     [
@@ -87,11 +89,20 @@ describe('云打包 UTS 插件 sourcemap', () => {
       'swift',
       'swift',
       'debug',
+      undefined,
       createUniXSwiftCompiler,
     ],
   ] as const)(
-    '%s %s 关闭发行映射时仍能还原源码',
-    async (projectType, platform, target, ext, packType, createCompiler) => {
+    '%s %s 无依赖插件保留 package.json，关闭发行映射时仍能还原源码',
+    async (
+      projectType,
+      platform,
+      target,
+      ext,
+      packType,
+      supportsAndroidR8,
+      createCompiler
+    ) => {
       const isX = projectType === 'uni-app x'
       const originalEnv = process.env
       const root = fs.mkdtempSync(resolve(tmpdir(), 'uts [云打包]-'))
@@ -132,9 +143,11 @@ describe('云打包 UTS 插件 sourcemap', () => {
       delete process.env.HX_DEPENDENCIES_DIR
 
       try {
-        fs.outputJsonSync(resolve(pluginDir, 'package.json'), {
+        const pkg = JSON.stringify({
           id: 'test-plugin',
+          uni_modules: { supportsAndroidR8 },
         })
+        fs.outputFileSync(resolve(pluginDir, 'package.json'), pkg)
         fs.outputFileSync(sourceFile, source)
 
         await compileUniModuleWithTsc(platform, pluginDir, createCompiler({}), {
@@ -147,6 +160,8 @@ describe('云打包 UTS 插件 sourcemap', () => {
           sourceMap: false,
         })
         expect(result).toMatchObject({ errMsg: '' })
+        const outputPkg = resolve(outputDir, pluginPath, 'package.json')
+        expect(fs.readFileSync(outputPkg, 'utf8')).toBe(pkg)
 
         const sourceMapFile = resolveUTSPluginSourceMapFile(
           target,

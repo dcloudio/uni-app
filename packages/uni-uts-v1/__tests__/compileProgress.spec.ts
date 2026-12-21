@@ -103,9 +103,10 @@ describe('UTS 插件编译提示', () => {
     jest.restoreAllMocks()
   })
 
-  test('生产模式双端只输出一组提示', async () => {
+  test('生产模式双端只输出一组提示且只复制一次 package.json', async () => {
     process.env.NODE_ENV = 'production'
     process.env.UNI_UTS_PLATFORM = 'app'
+    const copy = jest.spyOn(fs, 'copyFileSync')
     bundle.mockImplementation(async () => {
       expect(log.mock.calls).toEqual([[start]])
       return {}
@@ -118,6 +119,8 @@ describe('UTS 插件编译提示', () => {
       'swift',
     ])
     expect(log.mock.calls).toEqual([[start], [complete]])
+    const pkg = resolve(pluginDir, 'package.json')
+    expect(copy.mock.calls.filter(([src]) => src === pkg)).toHaveLength(1)
   })
 
   test('生产模式缺少入口时跳过进度提示', async () => {
@@ -130,6 +133,21 @@ describe('UTS 插件编译提示', () => {
     expect(bundle).not.toHaveBeenCalled()
     expect(log).not.toHaveBeenCalled()
   })
+
+  test.each(['uni_modules', 'ext-api'] as const)(
+    '%s 编译无依赖的原生插件时保留 package.json',
+    async (target) => {
+      process.env.NODE_ENV = 'production'
+      process.env.UNI_UTS_PLATFORM = 'app-android'
+      process.env.UNI_COMPILE_TARGET = target
+      await compile(pluginDir)
+
+      const pkg = resolve(outputDir, 'uni_modules/test-uts/package.json')
+      expect(fs.readFileSync(pkg, 'utf8')).toBe(
+        fs.readFileSync(resolve(pluginDir, 'package.json'), 'utf8')
+      )
+    }
+  )
 
   test('生产编译抛错时只输出开始提示', async () => {
     process.env.NODE_ENV = 'production'

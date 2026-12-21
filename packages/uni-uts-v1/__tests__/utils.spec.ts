@@ -1,7 +1,7 @@
 import fs from 'fs-extra'
 import { tmpdir } from 'os'
 import { join, resolve } from 'path'
-import { genConfigJson } from '../src/utils'
+import { copyUTSPluginPackageJson, genConfigJson } from '../src/utils'
 
 describe('utils', () => {
   const originalUniAppX = process.env.UNI_APP_X
@@ -70,6 +70,22 @@ describe('utils', () => {
     fs.removeSync(tempDir)
     process.env.UNI_APP_X = originalUniAppX
     process.env.UNI_APP_X_DOM2 = originalUniAppXDom2
+  })
+
+  test('项目上层的 uni_modules 不影响旧版 utssdk 插件识别', () => {
+    const pluginId = 'test-uts'
+    const inputDir = join(tempDir, 'uni_modules', pluginId, '示例 [项目]')
+    const outputDir = join(tempDir, 'output')
+    const pkg = join('uni_modules', pluginId, 'package.json')
+    fs.outputJsonSync(join(inputDir, pkg), { id: pluginId })
+    fs.ensureDirSync(join(outputDir, 'uni_modules', pluginId))
+
+    copyUTSPluginPackageJson(join(inputDir, 'utssdk', pluginId, 'index.uts'), {
+      inputDir,
+      outputDir,
+      pluginId,
+    })
+    expect(fs.existsSync(join(outputDir, pkg))).toBe(false)
   })
 
   test('genConfigJson 在插件 id 和 Element 接口名不一致时复用接口名', () => {

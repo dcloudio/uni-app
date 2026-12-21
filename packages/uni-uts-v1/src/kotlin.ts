@@ -138,6 +138,7 @@ export async function runKotlinProd(
     sourceMap,
     uniModules,
     noEmit,
+    copyPackageJson,
     onCompileStart,
   }: RunProdOptions
 ) {
@@ -217,6 +218,7 @@ export async function runKotlinProd(
       result,
       provider: resolveConfigProvider('app-android', uniModuleId, transform),
       uniModules,
+      copyPackageJson,
       utsBridge: hasUTSBridgeCode(result.uts_bridge),
     })
   }
