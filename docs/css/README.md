@@ -19,6 +19,7 @@ App端与web常见的区别是：
 1. 仅支持**flex 布局**和绝对定位：这是全平台均支持的布局方式
 2. 选择器**只能用 class 选择器**，不能用tag、#id、[attr]等选择器，目前class选择器不支持除A-Z、a-z、0-9、_、- 之外的字符
 3. **样式不继承**，即父元素样式不影响子元素
+4. HBuilderX 5.41起App蒸汽模式支持**grid布局** [见下](#css-grid)
 
 > 但以上仅是常见的区别，并非所有，需开发者继续阅读全文。
 
@@ -99,6 +100,25 @@ web和小程序平台虽然默认是flex布局，但通过高权重的样式写`
 1. 页面根节点是一个纵向的（class="uni-column"）、全屏的（style="flex:1"）scroll-view，那么它的子view们就是纵向。
 2. 二级view里的第一个view，设为横向，里面又放了2个三级组件text，那么这2个三级组件text是横向，即左右2个字。
 :::
+
+### grid @css-grid
+
+HBuilderX 5.41起App蒸汽模式支持grid布局
+如果不了解grid可以参考：[MDN的flex教程](https://developer.mozilla.org/zh-CN/docs/Web/CSS/Guides/Grid_layout/Basic_concepts)
+
+app平台相比web有以下差异:
+
+- 不支持 `grid-template-areas`
+- 不支持模板 `grid-template` 简写，需分别设置 `grid-template-rows` 和 `grid-template-columns`。
+- 不支持这个 `grid` 简写属性。`display: grid` 可以正常启用 Grid 布局。
+- 不支持 `grid-area`。可用 `grid-row` 和 `grid-column` 分别定位。
+- **`grid-template-columns`、`grid-template-rows`、`grid-auto-columns`、`grid-auto-rows`**  
+  不支持 `none`、`min-content`、`subgrid`、命名网格线、`em`、`rem`、`vw`、`vh`、负数长度或负数 `fr`。`minmax()` 的最小值不能用 `fr`。`repeat()` 不支持 `auto-fit`、`auto-fill`、嵌套或非正整数次数。展开后超过 **10000 项**的轨道列表无效。
+- **`grid-row-start`、`grid-row-end`、`grid-column-start`、`grid-column-end`、`grid-row`、`grid-column`**  
+  不支持命名网格线、`span 2 main`、网格线编号 `0`、小数编号或绝对值超过 **10000** 的编号。`span` 不接受 `0`、负数、小数或超过 **10000** 的值。`grid-row` 和 `grid-column` 不接受三个及以上的定位值。
+- **`grid-row-gap`、`grid-column-gap`**  
+  不支持 `normal`、负数间距，或在同一属性中写两个及以上的值。
+
 
 ### 页面级滚动@pagescroll
 
