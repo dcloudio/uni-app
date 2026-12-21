@@ -139,6 +139,25 @@ describe('compiler: transform v-model', () => {
       })
     )
   })
+  test('Alipay picker updates v-model before @change', () => {
+    const env = jest.replaceProperty(process, 'env', {
+      ...process.env,
+      UNI_PLATFORM: 'mp-alipay',
+    })
+    try {
+      assert(
+        `<view><picker v-model="selected" @change="onChange" /></view>`,
+        `<view style="{{'--status-bar-height:' + c + ';' + ('--uni-safe-area-inset-bottom:' + d)}}"><picker bindchange="{{a}}" value="{{b}}"/></view>`,
+        `(_ctx, _cache) => { "raw js"
+  const __returned__ = { a: _o([$event => _ctx.selected = $event.detail.value, _ctx.onChange], "c7", false, true), b: _ctx.selected, c: \`\${_ctx.u_s_b_h}px\`, d: \`\${_ctx.u_s_a_i_b}px\` }
+  return __returned__
+}`,
+        { isX: true }
+      )
+    } finally {
+      env.restore()
+    }
+  })
   test('picker-view v-model updates before @change', () => {
     assert(
       `<view><picker-view v-model="selected" @change="onChange"><picker-view-column /></picker-view></view>`,
