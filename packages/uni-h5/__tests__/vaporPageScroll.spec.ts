@@ -1,5 +1,6 @@
 import fs from 'fs'
 import path from 'path'
+import jscc from 'rollup-plugin-jscc'
 import ts from 'typescript'
 import type { EffectScope } from 'vue'
 import {
@@ -30,9 +31,19 @@ describe('Web 页面滚动', () => {
   }
   let vue: typeof import('vue')
   const publishHandler = jest.fn()
+  const emit = jest.fn()
   const pageScopes: EffectScope[] = []
 
-  beforeAll(() => {
+  let setupCode: string
+  beforeAll(async () => {
+    const plugin = jscc({ values: { _X_: 1, _X_VAPOR_: 1, _NODE_JS_: 0 } })
+    const source = await (plugin.load as Function).call(
+      {},
+      path.resolve(__dirname, '../src/framework/setup/index.ts')
+    )
+    setupCode = ts.transpileModule(source.code, {
+      compilerOptions: { module: ts.ModuleKind.CommonJS },
+    }).outputText
     const { JSDOM } = jest.requireActual('jsdom')
     dom = new JSDOM('<!doctype html><body></body>')
     for (const name of [
@@ -113,7 +124,10 @@ describe('Web 页面滚动', () => {
         '__X__',
         'UniViewJSBridge',
         pageCode
-      )((id: string) => imports[id], exports, vapor, x, { publishHandler })
+      )((id: string) => imports[id], exports, vapor, x, {
+        publishHandler,
+        emit,
+      })
       return exports
     }
     const pageSetup = loadPageScrollSetup(true, true)
@@ -628,10 +642,19 @@ describe('Web 页面滚动', () => {
     ])
   })
 
-  test('弹页子组件后续注册的滚动与触底 hook 持续更新本页监听', async () => {
+  function setupDialogPage() {
     const body = createBody()
     const scope = vue.effectScope()
-    const meta = vue.reactive({ navigationBar: {} })
+    const meta = vue.reactive({
+      navigationBar: { type: '' },
+      disableScroll: false,
+    })
+    const runtime = jest.requireActual(
+      path.resolve(
+        __dirname,
+        '../../uni-h5-vue/dist-x-vapor/vue.runtime.cjs.js'
+      )
+    )
     const instance = {
       body,
       scope,
@@ -640,8 +663,11 @@ describe('Web 页面滚动', () => {
       attrs: {},
     } as any
     let beforeDeactivate: (() => void) | undefined
+    let beforeMount: () => void
     const lifecycle = {
-      onBeforeMount: () => {},
+      onBeforeMount: (hook: () => void) => {
+        beforeMount = hook
+      },
       onMounted: () => {},
       onBeforeActivate: () => {},
       onBeforeDeactivate: (hook: () => void) => {
@@ -670,8 +696,8 @@ describe('Web 页面滚动', () => {
       './app': {},
       './page': {
         initPage: () => {},
+        onPageShow: initPageScrollListener,
         getPage$BasePage: () => instance.proxy.$basePage,
-        initPageScrollListener,
         disposeVaporPageScrollListener,
       },
       './provide': {
@@ -685,13 +711,6 @@ describe('Web 页面滚动', () => {
       '../../service/api/route/appRoute': {},
       '../../x/framework/setup/page': {},
     }
-    const output = ts.transpileModule(
-      fs.readFileSync(
-        path.resolve(__dirname, '../src/framework/setup/index.ts'),
-        'utf8'
-      ),
-      { compilerOptions: { module: ts.ModuleKind.CommonJS } }
-    ).outputText
     const exports = {} as any
     new Function(
       'require',
@@ -702,14 +721,34 @@ describe('Web 页面滚动', () => {
       '__NODE_JS__',
       '__UNI_FEATURE_PAGES__',
       '__uniConfig',
-      output
+      setupCode
     )((id: string) => imports[id], exports, true, true, false, false, false, {})
     scope.run(() => {
       exports.setupPage({ setup: () => {} }, 'pages/dialog').setup()
+      beforeMount!()
     })
-    instance.onPageScroll.push(() => {})
+    pageScopes.push(scope)
+    return { body, instance, runtime, beforeDeactivate, meta }
+  }
+
+  test('弹页子组件后续注册的滚动与触底 hook 持续更新本页监听', async () => {
+    const { body, instance, runtime, beforeDeactivate } = setupDialogPage()
+    const listen = jest.spyOn(body, 'addEventListener')
+    const child = { $pageInstance: instance, scope: runtime.effectScope() }
+    const first = runtime.injectHook('onPageScroll', () => {}, child)
+    expect(instance.onPageScroll.push).toBe(Array.prototype.push)
     await vue.nextTick()
+    expect(vue.isReactive(instance.onPageScroll)).toBe(false)
+    expect(listen).toHaveBeenCalledTimes(1)
+    const sibling = { $pageInstance: instance, scope: runtime.effectScope() }
+    const second = runtime.injectHook('onPageScroll', () => {}, sibling, true)
+    expect(instance.onPageScroll).toEqual([second, first])
     await vue.nextTick()
+    expect(listen).toHaveBeenCalledTimes(1)
+    sibling.scope.stop()
+    await vue.nextTick()
+    expect(instance.onPageScroll).toEqual([first])
+    expect(listen).toHaveBeenCalledTimes(1)
     body.scrollTop = 120
     body.dispatchEvent(new dom.window.Event('scroll'))
     frame()
@@ -719,19 +758,114 @@ describe('Web 页面滚动', () => {
       -2
     )
     publishHandler.mockClear()
-    instance.onReachBottom.push(() => {})
+    runtime.injectHook('onReachBottom', () => {}, child)
     await vue.nextTick()
-    await vue.nextTick()
+    expect(listen).toHaveBeenCalledTimes(1)
     body.scrollTop = 760
     body.dispatchEvent(new dom.window.Event('scroll'))
     frame()
     expect(publishHandler).toHaveBeenCalledWith('onReachBottom', {}, -2)
     publishHandler.mockClear()
-    beforeDeactivate!()
+    child.scope.stop()
+    await vue.nextTick()
+    body.scrollTop = 200
     body.dispatchEvent(new dom.window.Event('scroll'))
     frame()
     expect(publishHandler).not.toHaveBeenCalled()
-    scope.stop()
+    runtime.injectHook('onPageScroll', () => {}, instance)
+    await vue.nextTick()
+    body.scrollTop = 320
+    body.dispatchEvent(new dom.window.Event('scroll'))
+    frame()
+    expect(publishHandler).toHaveBeenCalledWith(
+      'onPageScroll',
+      { scrollTop: 320 },
+      -2
+    )
+    publishHandler.mockClear()
+    beforeDeactivate!()
+    expect(instance.pageHookChangeHandler).toBeUndefined()
+    body.dispatchEvent(new dom.window.Event('scroll'))
+    frame()
+    expect(publishHandler).not.toHaveBeenCalled()
+  })
+
+  test.each([
+    ['onPageScroll', 'onReachBottom', {}],
+    ['onReachBottom', 'onPageScroll', { scrollTop: 760 }],
+  ] as const)(
+    '子组件移除最后一个 %s 时保留页面待派发的 %s',
+    async (removed, retained, payload) => {
+      const { body, instance, runtime } = setupDialogPage()
+      const child = {
+        type: {},
+        $pageInstance: instance,
+        scope: runtime.effectScope(),
+      }
+      runtime.injectHook(retained, () => {}, instance)
+      runtime.injectHook(removed, () => {}, child)
+      await vue.nextTick()
+      body.scrollTop = 760
+      body.dispatchEvent(new dom.window.Event('scroll'))
+      child.scope.stop()
+      await vue.nextTick()
+      frame()
+      expect(publishHandler.mock.calls).toEqual([[retained, payload, -2]])
+    }
+  )
+
+  test('切换滚动钩子保留延迟触底检查，移除触底钩子后重置触底状态', async () => {
+    const { body, instance, runtime } = setupDialogPage()
+    const child = { $pageInstance: instance, scope: runtime.effectScope() }
+    runtime.injectHook('onReachBottom', () => {}, child)
+    await vue.nextTick()
+    body.scrollTop = 700
+    body.dispatchEvent(new dom.window.Event('scroll'))
+    frame()
+    runtime.injectHook('onPageScroll', () => {}, instance)
+    await vue.nextTick()
+    body.scrollTop = 760
+    jest.advanceTimersByTime(300)
+    expect(publishHandler.mock.calls).toEqual([['onReachBottom', {}, -2]])
+
+    child.scope.stop()
+    await vue.nextTick()
+    runtime.injectHook('onReachBottom', () => {}, instance)
+    await vue.nextTick()
+    publishHandler.mockClear()
+    body.dispatchEvent(new dom.window.Event('scroll'))
+    frame()
+    expect(publishHandler.mock.calls).toEqual([
+      ['onPageScroll', { scrollTop: 760 }, -2],
+      ['onReachBottom', {}, -2],
+    ])
+  })
+
+  test('透明导航栏保留待派发的滚动，解除禁滚后按当前钩子恢复', async () => {
+    const { body, instance, runtime, meta } = setupDialogPage()
+    meta.navigationBar.type = 'transparent'
+    const child = { $pageInstance: instance, scope: runtime.effectScope() }
+    runtime.injectHook('onPageScroll', () => {}, child)
+    await vue.nextTick()
+    body.scrollTop = 120
+    body.dispatchEvent(new dom.window.Event('scroll'))
+    child.scope.stop()
+    frame()
+    expect(emit.mock.calls).toEqual([['-2.onPageScroll', { scrollTop: 120 }]])
+    expect(publishHandler).not.toHaveBeenCalled()
+
+    meta.disableScroll = true
+    runtime.injectHook('onReachBottom', () => {}, instance)
+    body.scrollTop = 760
+    body.dispatchEvent(new dom.window.Event('scroll'))
+    frame()
+    expect(emit).toHaveBeenCalledTimes(1)
+    expect(publishHandler).not.toHaveBeenCalled()
+    meta.disableScroll = false
+    body.dispatchEvent(new dom.window.Event('scroll'))
+    frame()
+    expect(emit).toHaveBeenCalledTimes(2)
+    expect(publishHandler.mock.calls).toEqual([['onReachBottom', {}, -2]])
   })
 
   test.each([false, true])(

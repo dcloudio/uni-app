@@ -386,7 +386,9 @@ export function disposeVaporPageScrollListener(
 }
 
 function initVaporPageScrollListener(
-  instance: ComponentInternalInstance,
+  instance: ComponentInternalInstance & {
+    pageHookChangeHandler?: (name: string) => void
+  },
   pageMeta: UniApp.PageRouteMeta
 ) {
   const previousCleanup = pageScrollCleanups.get(instance)
@@ -419,57 +421,64 @@ function initVaporPageScrollListener(
     if (!pageBody?.isConnected) {
       return
     }
-    const { onPageScroll, onReachBottom } = instance
     const navigationBarTransparent =
       pageMeta.navigationBar.type === 'transparent'
-    const opts: CreateScrollListenerOptions = { scrollElement: pageBody }
     const pageId = getPage$BasePage(instance.proxy!).id
-    if (onPageScroll?.length || navigationBarTransparent) {
-      opts.onPageScroll = createOnPageScroll(
-        pageId,
-        onPageScroll,
-        navigationBarTransparent
-      )
-    }
-    if (onReachBottom?.length) {
-      // 缓存页恢复滚动位置会派发 scroll，重绑监听时沿用同一正文的触底状态。
-      let reachBottomState = pageReachBottomStates.get(pageBody)
-      if (!reachBottomState) {
-        reachBottomState = { hasReachBottom: false, lastScrollHeight: 0 }
-        pageReachBottomStates.set(pageBody, reachBottomState)
-      }
-      opts.reachBottomState = reachBottomState
-      opts.onReachBottom = () =>
-        UniViewJSBridge.publishHandler(ON_REACH_BOTTOM, {}, pageId)
-    } else {
-      pageReachBottomStates.delete(pageBody)
-    }
+    const opts: CreateScrollListenerOptions = { scrollElement: pageBody }
     let listener: ReturnType<typeof createScrollListener> | undefined
-    // 同步重绑以使用修改阈值时的滚动位置校正触底状态。
-    const stopWatch = watch(
-      [() => pageMeta.disableScroll, () => pageMeta.onReachBottomDistance],
-      ([disableScroll, onReachBottomDistance]) => {
-        if (listener) {
-          pageBody.removeEventListener('scroll', listener)
-          listener.dispose()
-          listener = undefined
-        }
-        if (!disableScroll && (opts.onPageScroll || opts.onReachBottom)) {
-          opts.onReachBottomDistance =
-            onReachBottomDistance || ON_REACH_BOTTOM_DISTANCE
-          listener = createScrollListener(opts)
-          pageBody.addEventListener('scroll', listener)
-        }
-      },
-      { immediate: true, flush: 'sync' }
-    )
-    removeListeners = () => {
-      stopWatch()
+    const stop = () => {
       if (listener) {
         pageBody.removeEventListener('scroll', listener)
         listener.dispose()
+        listener = undefined
       }
     }
+    const update = (name?: string) => {
+      if (name && name !== ON_PAGE_SCROLL && name !== ON_REACH_BOTTOM) return
+      const hasScroll = !!instance.onPageScroll?.length
+      opts.onPageScroll =
+        hasScroll || navigationBarTransparent
+          ? createOnPageScroll(pageId, hasScroll, navigationBarTransparent)
+          : undefined
+      if (instance.onReachBottom?.length) {
+        // 缓存页恢复滚动位置时，沿用同一正文的触底状态。
+        let state = pageReachBottomStates.get(pageBody)
+        if (!state) {
+          state = { hasReachBottom: false, lastScrollHeight: 0 }
+          pageReachBottomStates.set(pageBody, state)
+        }
+        opts.reachBottomState = state
+        opts.onReachBottom = () =>
+          UniViewJSBridge.publishHandler(ON_REACH_BOTTOM, {}, pageId)
+      } else {
+        pageReachBottomStates.delete(pageBody)
+        opts.reachBottomState = undefined
+        opts.onReachBottom = undefined
+      }
+      if (!opts.onPageScroll && !opts.onReachBottom) {
+        stop()
+      } else if (listener) {
+        listener.updateHooks!(opts)
+      } else {
+        listener = createScrollListener(opts)
+        pageBody.addEventListener('scroll', listener)
+      }
+    }
+    // 禁滚和阈值变化仍同步重建监听，按当前位置校正触底状态。
+    removeListeners = watch(
+      [() => pageMeta.disableScroll, () => pageMeta.onReachBottomDistance],
+      ([disableScroll, distance], _, onCleanup) => {
+        if (disableScroll) return
+        opts.onReachBottomDistance = distance || ON_REACH_BOTTOM_DISTANCE
+        instance.pageHookChangeHandler = update
+        update()
+        onCleanup(() => {
+          instance.pageHookChangeHandler = undefined
+          stop()
+        })
+      },
+      { immediate: true, flush: 'sync' }
+    )
   })
 }
 //#endif

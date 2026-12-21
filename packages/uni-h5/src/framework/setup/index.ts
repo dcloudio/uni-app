@@ -34,9 +34,9 @@ import {
   onMounted,
   //#if !_X_VAPOR_
   openBlock,
-  //#endif
   reactive,
   watch,
+  //#endif
 } from 'vue'
 //#if _X_VAPOR_SSR_
 import { ssrRenderComponent } from 'vue/server-renderer'
@@ -60,7 +60,9 @@ import {
   //#if _X_
   dialogPageTriggerParentHide,
   //#endif
+  //#if !_X_VAPOR_
   getCurrentPage,
+  //#endif
   invokeHook,
   invokeLastDialogPageHookByUniPage,
   subscribeViewMethod,
@@ -78,7 +80,9 @@ import {
   //#endif
   getPage$BasePage,
   initPage,
+  //#if !_X_VAPOR_
   initPageScrollListener,
+  //#endif
   onPageReady,
   onPageShow,
 } from './page'
@@ -240,22 +244,12 @@ export function setupPage(comp: any, path: string) {
       if (!__X__ || !isDialogPageInstance(getPageInstanceByChild(instance))) {
         updateCurPageCssVar(pageMeta)
       }
-      // 动态监听子组件 onReachBottom, onPageScroll的hook，从而初始化pageScroll逻辑
+      //#if !_X_VAPOR_
       instance.onReachBottom = reactive([])
       instance.onPageScroll = reactive([])
-      const scrollWatchOptions = { once: true }
-      //#if _X_VAPOR_
-      scrollWatchOptions.once = false
-      //#endif
       watch(
         [instance.onReachBottom, instance.onPageScroll],
         () => {
-          //#if _X_VAPOR_
-          if (__VAPOR__) {
-            initPageScrollListener(instance, pageMeta)
-            return
-          }
-          //#endif
           const currentPage = __X__
             ? (getCurrentPage() as unknown as UniPage).vm
             : getCurrentPage()
@@ -263,8 +257,9 @@ export function setupPage(comp: any, path: string) {
             initPageScrollListener(instance, pageMeta)
           }
         },
-        scrollWatchOptions
+        { once: true }
       )
+      //#endif
       onBeforeMount(() => {
         onPageShow(instance, pageMeta)
         if (__X__) {
