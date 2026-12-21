@@ -1401,6 +1401,19 @@ function createScrollListener({
     }
     ticking = true;
   }
+  if (scrollElement) {
+    onScroll.updateHooks = (opts) => {
+      if (onReachBottom && !opts.onReachBottom) {
+        clearTimeout(elementTestReachBottomTimer);
+        clearTimeout(unlockTimer);
+        reachBottomLocking = true;
+      }
+      onPageScroll = opts.onPageScroll;
+      onReachBottom = opts.onReachBottom;
+      if (opts.reachBottomState)
+        reachBottomState = opts.reachBottomState;
+    };
+  }
   onScroll.dispose = () => {
     disposed = true;
     if (frame !== void 0) {
@@ -9751,52 +9764,60 @@ function initVaporPageScrollListener(instance, pageMeta) {
     if (!(pageBody == null ? void 0 : pageBody.isConnected)) {
       return;
     }
-    const { onPageScroll, onReachBottom } = instance;
     const navigationBarTransparent = pageMeta.navigationBar.type === "transparent";
-    const opts = { scrollElement: pageBody };
     const pageId = getPage$BasePage(instance.proxy).id;
-    if ((onPageScroll == null ? void 0 : onPageScroll.length) || navigationBarTransparent) {
-      opts.onPageScroll = createOnPageScroll(
-        pageId,
-        onPageScroll,
-        navigationBarTransparent
-      );
-    }
-    if (onReachBottom == null ? void 0 : onReachBottom.length) {
-      let reachBottomState = pageReachBottomStates.get(pageBody);
-      if (!reachBottomState) {
-        reachBottomState = { hasReachBottom: false, lastScrollHeight: 0 };
-        pageReachBottomStates.set(pageBody, reachBottomState);
-      }
-      opts.reachBottomState = reachBottomState;
-      opts.onReachBottom = () => UniViewJSBridge.publishHandler(ON_REACH_BOTTOM, {}, pageId);
-    } else {
-      pageReachBottomStates.delete(pageBody);
-    }
+    const opts = { scrollElement: pageBody };
     let listener2;
-    const stopWatch = watch(
-      [() => pageMeta.disableScroll, () => pageMeta.onReachBottomDistance],
-      ([disableScroll, onReachBottomDistance]) => {
-        if (listener2) {
-          pageBody.removeEventListener("scroll", listener2);
-          listener2.dispose();
-          listener2 = void 0;
-        }
-        if (!disableScroll && (opts.onPageScroll || opts.onReachBottom)) {
-          opts.onReachBottomDistance = onReachBottomDistance || ON_REACH_BOTTOM_DISTANCE;
-          listener2 = createScrollListener(opts);
-          pageBody.addEventListener("scroll", listener2);
-        }
-      },
-      { immediate: true, flush: "sync" }
-    );
-    removeListeners = () => {
-      stopWatch();
+    const stop = () => {
       if (listener2) {
         pageBody.removeEventListener("scroll", listener2);
         listener2.dispose();
+        listener2 = void 0;
       }
     };
+    const update = (name) => {
+      var _a, _b;
+      if (name && name !== ON_PAGE_SCROLL && name !== ON_REACH_BOTTOM)
+        return;
+      const hasScroll = !!((_a = instance.onPageScroll) == null ? void 0 : _a.length);
+      opts.onPageScroll = hasScroll || navigationBarTransparent ? createOnPageScroll(pageId, hasScroll, navigationBarTransparent) : void 0;
+      if ((_b = instance.onReachBottom) == null ? void 0 : _b.length) {
+        let state = pageReachBottomStates.get(pageBody);
+        if (!state) {
+          state = { hasReachBottom: false, lastScrollHeight: 0 };
+          pageReachBottomStates.set(pageBody, state);
+        }
+        opts.reachBottomState = state;
+        opts.onReachBottom = () => UniViewJSBridge.publishHandler(ON_REACH_BOTTOM, {}, pageId);
+      } else {
+        pageReachBottomStates.delete(pageBody);
+        opts.reachBottomState = void 0;
+        opts.onReachBottom = void 0;
+      }
+      if (!opts.onPageScroll && !opts.onReachBottom) {
+        stop();
+      } else if (listener2) {
+        listener2.updateHooks(opts);
+      } else {
+        listener2 = createScrollListener(opts);
+        pageBody.addEventListener("scroll", listener2);
+      }
+    };
+    removeListeners = watch(
+      [() => pageMeta.disableScroll, () => pageMeta.onReachBottomDistance],
+      ([disableScroll, distance], _, onCleanup) => {
+        if (disableScroll)
+          return;
+        opts.onReachBottomDistance = distance || ON_REACH_BOTTOM_DISTANCE;
+        instance.pageHookChangeHandler = update;
+        update();
+        onCleanup(() => {
+          instance.pageHookChangeHandler = void 0;
+          stop();
+        });
+      },
+      { immediate: true, flush: "sync" }
+    );
   });
 }
 function initPageScrollListener(instance, pageMeta) {
@@ -11114,20 +11135,6 @@ function setupPage(comp, path) {
       if (!isDialogPageInstance(getPageInstanceByChild(instance))) {
         updateCurPageCssVar(pageMeta);
       }
-      instance.onReachBottom = reactive([]);
-      instance.onPageScroll = reactive([]);
-      const scrollWatchOptions = { once: true };
-      scrollWatchOptions.once = false;
-      watch(
-        [instance.onReachBottom, instance.onPageScroll],
-        () => {
-          {
-            initPageScrollListener(instance, pageMeta);
-            return;
-          }
-        },
-        scrollWatchOptions
-      );
       onBeforeMount(() => {
         onPageShow(instance, pageMeta);
         {

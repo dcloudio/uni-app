@@ -125,6 +125,19 @@ export function createScrollListener({
     }
     ticking = true
   }
+  // 正文滚动与触底共用一帧，切换钩子时只清理已停用的触底任务。
+  if (scrollElement) {
+    onScroll.updateHooks = (opts: CreateScrollListenerOptions) => {
+      if (onReachBottom && !opts.onReachBottom) {
+        clearTimeout(elementTestReachBottomTimer)
+        clearTimeout(unlockTimer)
+        reachBottomLocking = true
+      }
+      onPageScroll = opts.onPageScroll
+      onReachBottom = opts.onReachBottom
+      if (opts.reachBottomState) reachBottomState = opts.reachBottomState
+    }
+  }
   onScroll.dispose = () => {
     disposed = true
     if (frame !== undefined) {

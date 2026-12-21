@@ -4902,29 +4902,41 @@ function deactivate(vnode, container, { m: move }, parentComponent, parentSuspen
 function injectHook(type, hook, target = currentInstance, prepend = false) {
 	if (target) {
 		const pageInstance = target.$pageInstance;
-		if (pageInstance && (0, _dcloudio_uni_shared.isRootHook)(type)) {
-			if (target.type.__reserved) return;
-			if (target !== pageInstance) {
-				target = pageInstance;
-				if ((0, _dcloudio_uni_shared.isRootImmediateHook)(type)) {
-					const proxy = target.proxy;
-					callWithAsyncErrorHandling(hook.bind(proxy), target, type, type === _dcloudio_uni_shared.ON_LOAD ? [proxy.$page.options] : []);
-				}
+		let ownerScope;
+		const isPageHook = pageInstance && (0, _dcloudio_uni_shared.isRootHook)(type);
+		if (isPageHook && target !== pageInstance) {
+			ownerScope = target.scope;
+			if (!ownerScope.active) return;
+			target = pageInstance;
+			if ((0, _dcloudio_uni_shared.isRootImmediateHook)(type)) {
+				const proxy = target.proxy;
+				callWithAsyncErrorHandling(hook.bind(proxy), target, type, type === _dcloudio_uni_shared.ON_LOAD ? [proxy.$page.options] : []);
 			}
 		}
 		const hooks = target[type] || (target[type] = []);
-		const wrappedHook = hook.__weh || (hook.__weh = (...args) => {
-			const prevSub = setActiveSub();
-			const prev = setCurrentInstance(target);
-			try {
-				return callWithAsyncErrorHandling(hook, target, type, args);
-			} finally {
-				restoreCurrentInstance(prev);
-				setActiveSub(prevSub);
-			}
-		});
+		let wrappedHook = ownerScope ? void 0 : hook.__weh;
+		if (!wrappedHook) {
+			wrappedHook = (...args) => {
+				const prevSub = setActiveSub();
+				const prev = setCurrentInstance(target);
+				try {
+					return callWithAsyncErrorHandling(hook, target, type, args);
+				} finally {
+					restoreCurrentInstance(prev);
+					setActiveSub(prevSub);
+				}
+			};
+			if (!ownerScope) hook.__weh = wrappedHook;
+		}
 		if (prepend) hooks.unshift(wrappedHook);
 		else hooks.push(wrappedHook);
+		if (isPageHook) {
+			if (hooks.length === 1 && pageInstance.pageHookChangeHandler) pageInstance.pageHookChangeHandler(type);
+			if (ownerScope) ownerScope.run(() => onScopeDispose(() => {
+				(0, _vue_shared.remove)(hooks, wrappedHook);
+				if (!hooks.length && pageInstance.pageHookChangeHandler) pageInstance.pageHookChangeHandler(type);
+			}));
+		}
 		return wrappedHook;
 	} else warn$1(`${(0, _vue_shared.toHandlerKey)((ErrorTypeStrings$1[type] || type.replace(/^on/, "")).replace(/ hook$/, ""))} is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.`);
 }
