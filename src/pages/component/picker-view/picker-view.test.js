@@ -19,9 +19,9 @@ describe('PickerView.uvue', () => {
 
   beforeAll(openPage)
 
-  async function toScreenshot(imgName) {
+  async function toScreenshot(imgName, fullPage = true) {
     await page.waitFor(500)
-    const image = await program.screenshot({ fullPage: true })
+    const image = await program.screenshot({ fullPage })
     expect(image).toSaveImageSnapshot({
       customSnapshotIdentifier: () => imgName
     })
@@ -29,7 +29,7 @@ describe('PickerView.uvue', () => {
 
   it('length', async () => {
     expect(await page.$$('.picker-view')).toHaveLength(1)
-    expect(await page.$$('.picker-view-column')).toHaveLength(3)
+    expect(await page.$$('.date-column')).toHaveLength(3)
   })
 
   it('value', async () => {
@@ -42,7 +42,7 @@ describe('PickerView.uvue', () => {
       }, 5000)
       if (isApp || isWeb) {
         // Web 和 App 程序赋值只同步选中项，等待滚轮停止后确认未触发 change。
-        await page.waitFor(500)
+        await page.waitFor(isWeb ? 800 : 500)
         expect(await page.callMethod('getEventCallbackNum')).toBe(0)
         expect(await page.data('data.result')).toEqual([])
       }
@@ -108,5 +108,24 @@ describe('PickerView.uvue', () => {
     expect(await page.data('data.maskTopStyle')).toBe('')
     expect(await page.data('data.maskBottomStyle')).toBe('')
     await toScreenshot('picker-view-app-mask-top-bottom-style-cleared')
+  })
+
+  it('v-model 初始值和快捷按钮切换时间', async () => {
+    expect(await page.$$('.time-column')).toHaveLength(2)
+    expect(await page.data('data.modelValue')).toEqual([9, 2])
+
+    async function selectTime(button, indices) {
+      const preset = await page.$(`#picker-view-model-${button}`)
+      await preset.tap()
+      await page.waitFor(async () => String(await page.data('data.modelValue')) === String(indices), 5000)
+      expect(await page.data('data.modelValue')).toEqual(indices)
+    }
+
+    await program.pageScrollTo(99999)
+    // 等待页面滚动结束后再点击按钮。
+    await page.waitFor(300)
+    await selectTime('afternoon', [14, 3])
+    if (!isMpAlipay) await toScreenshot('picker-view-v-model', false)
+    await selectTime('morning', [9, 2])
   })
 })

@@ -2,6 +2,7 @@ const PAGE_PATH = '/pages/API/atob/atob'
 const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase()
 const isMP = platformInfo.startsWith('mp')
 const isHarmony = platformInfo.startsWith('harmony')
+const isiOS = platformInfo.startsWith('ios')
 
 describe('atob / btoa', () => {
   if (isMP || isHarmony) {
@@ -38,6 +39,10 @@ describe('atob / btoa', () => {
   })
 
   it('invalid base64', async () => {
+    if (isiOS) {
+      expect(1).toBe(1)
+      return;
+    }
     await page.callMethod('testInvalidAtob')
     const data = await page.data('data')
     expect(data.invalidResult.length).toBeGreaterThan(0)

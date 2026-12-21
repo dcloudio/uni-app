@@ -1,11 +1,11 @@
 <template>
-  <view class="container">
-    <view ref="containerRef" class="slider-track"
+  <view class="uni-slider">
+    <view ref="containerRef" class="uni-slider-track"
       <!-- #ifndef WEB -->
       @touchstart="handleTouchStart" @touchmove="handleTouchMove" @touchend="handleTouchEnd" @touchcancel="handleTouchCancel"
       <!-- #endif -->
       <!-- #ifdef WEB -->
-      :class="{ 'slider-track-disabled': props.disabled }"
+      :class="{ 'uni-slider-track-disabled': props.disabled }"
       @pointerdown="handlePointerDown" @pointermove="handlePointerMove" @pointerup="handlePointerUp"
       @pointercancel="handlePointerCancel" @lostpointercapture="handleLostPointerCapture"
       @touchstart="handleWebTouchStart" @touchmove="handleWebTouchMove" @touchend="handleWebTouchEnd"
@@ -13,15 +13,15 @@
       <!-- #endif -->
     >
       <!-- 背景轨道 -->
-      <view flatten ref="backgroundRef" class="slider-track-bg" :class="props.trackClass">
+      <view flatten ref="backgroundRef" class="uni-slider-track-bg" :class="props.trackClass">
         <!-- 禁用色作为默认样式，外部 class 后置以保证自定义样式可覆盖 -->
-        <view flatten ref="fillRef" class="slider-track-fill"
-          :class="[props.disabled ? 'slider-track-fill-disabled' : '', props.trackActiveClass]" :style="{ transform: `scaleX(${trackActiveScaleX})` }">
+        <view flatten ref="fillRef" class="uni-slider-track-fill"
+          :class="[props.disabled ? 'uni-slider-track-fill-disabled' : '', props.trackActiveClass]" :style="{ transform: `scaleX(${trackActiveScaleX})` }">
         </view>
       </view>
 
       <!-- 滑块 -->
-      <view flatten ref="handleRef" class="slider-handle-wrapper" style="overflow: visible; align-self: flex-start;z-index: 2;"
+      <view flatten ref="handleRef" class="uni-slider-handle-wrapper" style="overflow: visible; align-self: flex-start;z-index: 2;"
         :style="{ width: '100%', transform: `translateX(${thumbTranslateX}%)` }">
         <view flatten
           <!-- #ifdef WEB -->
@@ -29,7 +29,7 @@
           :aria-valuenow="currentValue" :aria-valuemin="Number.isFinite(props.min) ? props.min : 0" :aria-valuemax="effectiveMax"
           @keydown="handleKeyDown" @keyup="handleKeyUp" @blur="handleThumbBlur" @click="handleThumbClick"
           <!-- #endif -->
-          ref="thumbRef" class="slider-handle"
+          ref="thumbRef" class="uni-slider-handle"
           :class="props.thumbClass"
           :style="{ transform: `translateX(-${thumbTranslateX}%)` }">
         </view>
@@ -37,7 +37,7 @@
     </view>
 
     <!-- 显示当前值 -->
-    <text flatten v-if="props.showValue" class="slider-value" style="width: 35px;font-size: 14px;align-self: center;margin-left: 5px;white-space: nowrap;">
+    <text flatten v-if="props.showValue" class="uni-slider-value" style="width: 35px;font-size: 14px;align-self: center;margin-left: 5px;white-space: nowrap;">
       {{ currentValue }}
     </text>
   </view>
@@ -1103,20 +1103,14 @@
 </script>
 
 <style>
-  /* #ifdef WEB */
-  slider
-  /* #endif */
-  /* #ifndef WEB */
-  .container
-  /* #endif */
-  {
+  .uni-slider {
     width: 100%;
     flex-direction: row;
     padding: 4px;
     overflow: visible;
   }
 
-  .slider-track {
+  .uni-slider-track {
     position: relative;
     flex: 1;
     align-items: center;
@@ -1129,7 +1123,7 @@
     /* #endif */
   }
 
-  .slider-track-bg {
+  .uni-slider-track-bg {
     width: 100%;
     border-radius: 2px;
     height: 2px;
@@ -1138,7 +1132,7 @@
     background-color: var(--uni-noborder-click-fill);
   }
 
-  .slider-track-fill {
+  .uni-slider-track-fill {
     width: 100%;
     height: 2px;
     background-color: var(--uni-primary-color);
@@ -1151,7 +1145,7 @@
     /* #endif */
   }
 
-  .slider-handle {
+  .uni-slider-handle {
     width: 28px;
     height: 28px;
     border-radius: 14px;
@@ -1164,27 +1158,27 @@
     /* #endif */
   }
 
-  .slider-track-fill-disabled {
+  .uni-slider-track-fill-disabled {
     background-color: #ccc;;
   }
 
-  .slider-value {
+  .uni-slider-value {
     color: var(--uni-secondary-text);
   }
 
   /* #ifdef WEB */
-  .slider-track-disabled,
-  .slider-track-disabled .slider-handle {
+  .uni-slider-track-disabled,
+  .uni-slider-track-disabled .uni-slider-handle {
     cursor: not-allowed;
   }
 
-  .slider-handle-wrapper {
+  .uni-slider-handle-wrapper {
     pointer-events: none;
   }
   /* #endif */
 
   /* #ifdef WEB */
-  .slider-handle:focus-visible {
+  .uni-slider-handle:focus-visible {
     outline: 1px solid var(--uni-primary-focus);
     outline-offset: 1px;
   }

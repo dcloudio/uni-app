@@ -26,7 +26,12 @@
       url: '/pages/API/exit/exit'
     })
   }
-  defineExpose({ exitAppClick, exitCallback })
+
+  const getExitCallback = () : string => {
+    return exitCallback.value
+  }
+
+  defineExpose({ exitAppClick, getExitCallback })
 </script>
 
 <style>

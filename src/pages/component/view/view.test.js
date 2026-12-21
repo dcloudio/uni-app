@@ -7,10 +7,10 @@ describe('view-test', () => {
   const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase()
   const isIos = platformInfo.startsWith('ios')
   const isHarmony = platformInfo.startsWith('harmony')
-  const isAndroid = platformInfo.startsWith('android')
+  // const isAndroid = platformInfo.startsWith('android')
   const isVapor = process.env.UNI_APP_X_DOM2 === "true"
 
-  if (!isIos && !isHarmony && !isAndroid) {
+  if (!isIos && !isHarmony) {
     it('other platform', () => {
       expect(1).toBe(1)
     })

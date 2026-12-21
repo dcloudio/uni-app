@@ -154,11 +154,12 @@ class VideoImpl @JvmOverloads constructor(
 
     private fun setupPlayer() {
         if (player != null) return
-        val builder = ExoPlayer.Builder(context)
+        val appContext = context.applicationContext
+        val builder = ExoPlayer.Builder(appContext)
 
         // 配置软解码
         if (codec == "software" && isSoftDecoderAvailable()) {
-            val renderersFactory = DefaultRenderersFactory(context)
+            val renderersFactory = DefaultRenderersFactory(appContext)
                 .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER)
             builder.setRenderersFactory(renderersFactory)
         }

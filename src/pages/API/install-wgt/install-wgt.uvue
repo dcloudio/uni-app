@@ -2,7 +2,7 @@
   <view style="margin:12px">
     <page-head title="安装应用资源"></page-head>
     <page-intro content="本页演示 uni.installWgt 安装应用资源的错误示例：点击更新资源按钮后因为传递资源路径不存在而报错。仅蒸汽模式支持"></page-intro>
-    <!-- #ifdef VUE3-VAPOR && (APP-ANDROID || APP-IOS) -->
+    <!-- #ifdef VUE3-VAPOR && APP -->
     <button class="button" type="primary" @click="update">升级wgt</button>
     <!-- #endif -->
   </view>
@@ -10,7 +10,7 @@
 
 <script setup lang="ts">
 
-  // #ifdef VUE3-VAPOR && (APP-ANDROID || APP-IOS)
+  // #ifdef VUE3-VAPOR && APP
   function update() {
     uni.installWgt({
       filePath: "/static/__UNI__HelloUniAppX.wgt",

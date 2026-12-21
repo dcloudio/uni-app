@@ -48,7 +48,9 @@ describe('API-intersection-observer-multi-root', () => {
 			}
 			await page.waitFor(100)
 		}
-		return await textOf(selector)
+		const finalText = await textOf(selector)
+		console.log('[debug] waitStatusText timeout, selector=' + selector + ' expected=' + expected + ' actual=' + finalText)
+		return finalText
 	}
 
 	it('初始状态：头部元素显示', async () => {
@@ -70,18 +72,19 @@ describe('API-intersection-observer-multi-root', () => {
 		await scrollInner(700)
 		expect(await waitStatusText('#mr-status-inner', '相对内层滚动区：显示')).toContain('相对内层滚动区：显示')
 
-		await scrollInner(1600)
+		await scrollInner(1000)
 		expect(await waitStatusText('#mr-status-inner', '相对内层滚动区：隐藏')).toContain('相对内层滚动区：隐藏')
 	})
 
-	it('嵌套滚动后：页面视口观察同步正确', async () => {
-		await outerScroll.scrollTo(0, 500)
-		await page.waitFor(300)
-
-		await scrollInner(700)
+	it('外层滚动后：页面视口观察同步正确', async () => {
+		await outerScroll.scrollTo(0, 0)
+		await page.waitFor(500)
+		console.log('[debug] after outer 0: viewport=' + (await textOf('#mr-status-viewport')) + ' | info=' + (await textOf('#mr-scroll-info')))
 		expect(await waitStatusText('#mr-status-viewport', '显示')).toContain('显示')
 
-		await scrollInner(1600)
+		await outerScroll.scrollTo(0, 500)
+		await page.waitFor(500)
+		console.log('[debug] after outer 500: viewport=' + (await textOf('#mr-status-viewport')) + ' | info=' + (await textOf('#mr-scroll-info')))
 		expect(await waitStatusText('#mr-status-viewport', '隐藏')).toContain('隐藏')
 	})
 })

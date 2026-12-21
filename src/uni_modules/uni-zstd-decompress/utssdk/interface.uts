@@ -17,12 +17,12 @@ export type DecompressFile = (
   maximumOutputSize ?: number
 ) => DecompressFileResult
 
-export type ZstdDecompressFile = (fromPath: string, toPath: string, maximumOutputSize?: number) => DecompressFileResult
+export type ZstdDecompressFile = (fromPath: string, toPath: string, maximumOutputSize?: number | null) => DecompressFileResult
 
 export interface Uni {
   __zstdDecompressFile: (
     fromPath: string,
     toPath: string,
-    maximumOutputSize?: number
+    maximumOutputSize?: number | null
   ) => DecompressFileResult
 }

@@ -23,11 +23,18 @@ export function createDecompressFileSuccess(outputPath : string) : DecompressFil
   }
 }
 
-export function createDecompressFileFailure(errCode : DecompressFileErrorCode, outputPath : string) : DecompressFileResult {
+function resolveDecompressFileErrorMsg(errCode : DecompressFileErrorCode, customErrMsg : string | null = null) : string {
+  if (customErrMsg != null && customErrMsg != "") {
+    return customErrMsg
+  }
+  return DecompressFileUniErrors.get(errCode) ?? ""
+}
+
+export function createDecompressFileFailure(errCode : DecompressFileErrorCode, outputPath : string, customErrMsg : string | null = null) : DecompressFileResult {
   return {
     success: false,
     errCode: errCode,
-    errMsg: DecompressFileUniErrors.get(errCode) ?? "",
+    errMsg: resolveDecompressFileErrorMsg(errCode, customErrMsg),
     outputPath: outputPath
   }
 }
@@ -35,10 +42,10 @@ export function createDecompressFileFailure(errCode : DecompressFileErrorCode, o
 export class DecompressFileFailImpl extends UniError implements DecompressFileFail {
   override errCode : DecompressFileErrorCode
 
-  constructor(errCode : DecompressFileErrorCode) {
+  constructor(errCode : DecompressFileErrorCode, customErrMsg ?: string | null) {
     super()
     this.errSubject = UniErrorSubject
     this.errCode = errCode
-    this.errMsg = DecompressFileUniErrors.get(errCode) ?? ""
+    this.errMsg = resolveDecompressFileErrorMsg(errCode, customErrMsg)
   }
 }

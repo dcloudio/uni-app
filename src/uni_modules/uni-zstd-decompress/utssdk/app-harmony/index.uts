@@ -10,7 +10,7 @@ export { UniZstdDecompress } from './UniZstdDecompress.ets'
 
 const DEFAULT_MAX_DECOMPRESSED_SIZE = 1 * 1024 * 1024 * 1024 * 1024
 
-export function __zstdDecompressFile(fromPath : string, toPath : string, maximumOutputSize ?: number) : DecompressFileResult {
+export function __zstdDecompressFile(fromPath : string, toPath : string, maximumOutputSize ?: number | null) : DecompressFileResult {
   if (maximumOutputSize != null && maximumOutputSize <= 0) {
     return createDecompressFileFailure(DECOMPRESS_FILE_INVALID_MAXIMUM_OUTPUT_SIZE, toPath)
   }
@@ -23,7 +23,7 @@ export function __zstdDecompressFile(fromPath : string, toPath : string, maximum
     }
     return createDecompressFileSuccess(toPath)
   } catch (e) {
-    return createDecompressFileFailure(DECOMPRESS_FILE_FAILED, toPath)
+    return createDecompressFileFailure(DECOMPRESS_FILE_FAILED, toPath, (e as Error).message)
   }
 }
 

@@ -31,7 +31,7 @@ describe('TextEncoder/TextDecoder', () => {
   it('gbk decode', async () => {
     await page.callMethod('testGbkDecode')
     const data = await page.data('data')
-    if (isWeb) {
+    if (isWeb || isIos) {
       expect(data.gbkResult).toContain('U+20BB7')
       expect(data.gbkResult).toContain('gbk: U+')
     } else {

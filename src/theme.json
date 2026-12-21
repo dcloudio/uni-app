@@ -2,7 +2,6 @@
   "light": {
     "navigationBarTextStyle": "white",
     "navigationBarBackgroundColor": "#007AFF",
-    "backgroundColor": "#efeff4",
     "backgroundTextStyle": "dark",
 
     "tabBarColor": "#7A7E83",
@@ -24,7 +23,6 @@
   "dark": {
     "navigationBarTextStyle": "white",
     "navigationBarBackgroundColor": "#1F1F1F",
-    "backgroundColor": "#1F1F1F",
     "backgroundTextStyle": "light",
 
     "tabBarColor": "#cacaca",

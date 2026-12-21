@@ -28,6 +28,7 @@ describe('pull-zoom-profile-page', () => {
   }
 
   let page
+  let safeAreaOffset = 0
 
   async function scrollTo(scrollTop) {
     const scrollView = await page.$('scroll-view')
@@ -45,6 +46,8 @@ describe('pull-zoom-profile-page', () => {
     page = await program.reLaunch(PAGE_PATH)
     await page.waitFor('view')
     await page.waitFor(1000)
+    const info = await program.callUniMethod('getWindowInfo')
+    safeAreaOffset = Math.max(0, info.safeAreaInsets.top - 21.25)
   })
 
   beforeEach(async () => {
@@ -77,7 +80,7 @@ describe('pull-zoom-profile-page', () => {
     expect(parseScale(await userInfo.style('transform'))).toBeCloseTo(1, 2)
 
     await scrollTo(80)
-    expect(parseTranslateY(await headerWrapper.style('transform'))).toBe(0)
+    expect(parseTranslateY(await headerWrapper.style('transform'))).toBeCloseTo(Math.max(0, 80 - 110 + safeAreaOffset), 2)
     expect(parseScale(await userInfo.style('transform'))).toBeCloseTo(0.7333, 2)
 
     await scrollTo(120)
@@ -90,7 +93,7 @@ describe('pull-zoom-profile-page', () => {
     const userInfo = await page.$('.user-info')
 
     await scrollTo(300)
-    expect(parseTranslateY(await headerWrapper.style('transform'))).toBeCloseTo(190, 0)
+    expect(parseTranslateY(await headerWrapper.style('transform'))).toBeCloseTo(190 + safeAreaOffset, 0)
     expect(parseScale(await userInfo.style('transform'))).toBeCloseTo(0.7, 2)
 
     await scrollTo(0)

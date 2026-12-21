@@ -8,14 +8,14 @@
     <picker-view class="picker-view" :value="data.value" @change="bindChange" :indicator-style="data.indicatorStyle"
       :indicator-class="data.indicatorClass" :mask-style="data.maskStyle" :mask-class="data.maskClass" :mask-top-style="data.maskTopStyle"
       :mask-bottom-style="data.maskBottomStyle">
-      <picker-view-column class="picker-view-column">
+      <picker-view-column class="date-column">
         <view class="item" v-for="(item,index) in data.years" :key="index"><text class="text">{{item}}年</text></view>
       </picker-view-column>
-      <picker-view-column class="picker-view-column">
+      <picker-view-column class="date-column">
         <view class="item" v-for="(item,index) in data.months" :key="index"><text class="text">{{item}}月</text>
         </view>
       </picker-view-column>
-      <picker-view-column class="picker-view-column">
+      <picker-view-column class="date-column">
         <view class="item" v-for="(item,index) in data.days" :key="index"><text class="text">{{item}}日</text></view>
       </picker-view-column>
     </picker-view>
@@ -29,6 +29,26 @@
     <boolean-data :value="data.maskTopStyle != ''" title="设置蒙层上半部分的样式" @change="setMaskTopStyle"></boolean-data>
     <boolean-data :value="data.maskBottomStyle != ''" title="设置蒙层下半部分的样式" @change="setMaskBottomStyle"></boolean-data>
     <!-- #endif -->
+
+    <view class="uni-padding-wrap">
+      <view class="uni-title uni-common-mt">v-model 双向绑定</view>
+      <picker-view id="picker-view-model" class="picker-view-model" v-model="data.modelValue" indicator-style="height: 50px;">
+        <picker-view-column class="time-column">
+          <view class="item" v-for="hour in data.hours" :key="hour">
+            <text class="text">{{ hour }}时</text>
+          </view>
+        </picker-view-column>
+        <picker-view-column class="time-column">
+          <view class="item" v-for="minute in data.minutes" :key="minute">
+            <text class="text">{{ minute }}分</text>
+          </view>
+        </picker-view-column>
+      </picker-view>
+      <view class="uni-row uni-common-mt uni-common-mb">
+        <button id="picker-view-model-morning" size="mini" style="margin-right: 10px;" @click="data.modelValue = [9, 2]">设为 09:30</button>
+        <button id="picker-view-model-afternoon" size="mini" @click="data.modelValue = [14, 3]">设为 14:45</button>
+      </view>
+    </view>
 </template>
 
 <script setup lang="ts">
@@ -44,6 +64,9 @@
     day: number;
     value: number[];
     result: number[];
+    hours: string[];
+    minutes: string[];
+    modelValue: number[];
     indicatorStyle: string;
     indicatorClass: string;
     maskStyle: string;
@@ -70,6 +93,11 @@
     _days.push(i)
   }
 
+  const _hours : string[] = []
+  for (let i = 0; i < 24; i++) {
+    _hours.push(i.toString().padStart(2, '0'))
+  }
+
   // 使用reactive避免ref数据在自动化测试中无法访问
   const data = reactive({
     title: 'picker-view',
@@ -81,6 +109,9 @@
     day: _day,
     value: [_year - 2000, _month - 1, _day - 1],
     result: [],
+    hours: _hours,
+    minutes: ['00', '15', '30', '45'],
+    modelValue: [9, 2],
     indicatorStyle: 'height: 50px;',
     indicatorClass: '',
     maskStyle: '',
@@ -172,6 +203,11 @@
     height: 320px;
     margin-top: 10px;
     margin-bottom: 20px;
+  }
+
+  .picker-view-model {
+    width: 100%;
+    height: 150px;
   }
 
   .item {

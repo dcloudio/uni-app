@@ -42,6 +42,13 @@ describe('component-native-input', () => {
     return await page.setData({ data: newData });
   }
 
+  async function expectLazyModel(value) {
+    const label = await page.$('#input-lazy-model-value')
+    await page.waitFor(async () => await label.text() === '当前绑定值：' + value, 5000)
+    expect(await page.data('data.lazyModelValue')).toBe(value)
+    expect(await label.text()).toBe('当前绑定值：' + value)
+  }
+
   it('default focus', async () => {
     // 等待input获取焦点 & 键盘上推
     await page.waitFor(1000);
@@ -611,4 +618,30 @@ describe('component-native-input', () => {
       expect(image).toSaveImageSnapshot()
     })
   }
+
+  it('v-model.lazy 输入时保留旧值，失焦后同步绑定值', async () => {
+    try {
+      await setPageData({ focus: false, typeNoneFocus: false, lazyModelFocus: true })
+      await page.waitFor(500)
+      if (isWeb) {
+        await program.keyboardInput({ text: '123' })
+      } else {
+        const options = {}
+        if (isHarmony) {
+          const rect = await page.callMethod('getLazyInputRectForTest')
+          const { safeArea } = await program.callUniMethod('getWindowInfo')
+          // 鸿蒙的键盘输入需要屏幕坐标，补上状态栏和导航栏高度。
+          options.x = rect.left + rect.width / 2
+          options.y = safeArea.top + 44 + rect.top + rect.height / 2
+        }
+        await program.device.keyboard.input('123', options)
+      }
+      await page.waitFor(async () => await page.data('data.lazyInputValue') === '123', 5000)
+      await expectLazyModel('')
+      await setPageData({ lazyModelFocus: false })
+      await expectLazyModel('123')
+    } finally {
+      await setPageData({ lazyModelFocus: false, lazyModelValue: '', lazyInputValue: '' })
+    }
+  })
 });

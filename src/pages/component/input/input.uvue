@@ -327,9 +327,18 @@
           <input class="uni-input" v-model="data.demoValue2" value="123" @change="onChange" />
         </view>
       </view>
-      <!-- #endif -->
 
-      <!-- #ifndef MP-ALIPAY -->
+      <view>
+        <view class="uni-title">
+          <text class="uni-title-text">v-model.lazy（触发 change 时更新）</text>
+        </view>
+        <view class="input-wrapper">
+          <input id="input-v-model-lazy" class="uni-input" v-model.lazy="data.lazyModelValue" :focus="data.lazyModelFocus"
+            @input="data.lazyInputValue = $event.detail.value" placeholder="输入后点击其他输入框" />
+        </view>
+        <text id="input-lazy-model-value">当前绑定值：{{ data.lazyModelValue }}</text>
+      </view>
+
       <view>
         <boolean-data :value="data.adjustPosition" title="设置adjust-position"
           @change="changeAdjustPosition"></boolean-data>
@@ -543,6 +552,9 @@
     showKeyboardAdjustTargetInput: boolean;
     demoValue: string;
     demoValue2: string;
+    lazyModelValue: string;
+    lazyInputValue: string;
+    lazyModelFocus: boolean;
     adjustPosition: boolean;
     syncDisplayValue: string;
     triggerFocus: boolean;
@@ -594,6 +606,9 @@
     showKeyboardAdjustTargetInput: false,
     demoValue: '123',
     demoValue2: '123',
+    lazyModelValue: '',
+    lazyInputValue: '',
+    lazyModelFocus: false,
     adjustPosition: false,
     syncDisplayValue: '',
     triggerFocus: false,
@@ -745,6 +760,10 @@
     }
   }
 
+  const getLazyInputRectForTest = () : DOMRect | null => {
+    return uni.getElementById('input-v-model-lazy')?.getBoundingClientRect() ?? null
+  }
+
   const getKeyboardAdjustInputRect = () : DOMRect | null => {
     return uni.getElementById('keyboard-adjust-default-input')?.getBoundingClientRect() ?? null
   }
@@ -778,6 +797,7 @@
   defineExpose({
     data,
     triggerFocusOrBlur,
+    getLazyInputRectForTest,
     getKeyboardAdjustInputRect,
     getKeyboardAdjustTargetInputRect,
     blurKeyboardAdjustInputsForTest,

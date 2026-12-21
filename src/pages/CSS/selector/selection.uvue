@@ -1,0 +1,152 @@
+<template>
+  <view class="uni-padding-wrap uni-common-mt uni-common-mb">
+    <text class="uni-title-text">::selection 选区样式</text>
+    <text class="uni-comment uni-theme-text">通过 color 和 background-color 设置选中文字的前景色和背景色。切换样式后，长按或拖动选择文字，也可以点击 input、textarea 的标题全选内容，观察选区颜色。</text>
+    <enum-data-checkbox :items="selectionStyleItems" :model-value="selectionStyleIndex" :show-toast="false"
+      title="选区样式" :compact="true" @change="onSelectionStyleChange"></enum-data-checkbox>
+
+    <view class="uni-common-mt">
+      <text id="selection-input-title" class="uni-title-text" @click="selectContent(inputData)">input（点击选中内容）</text>
+      <input id="selection-input" class="selection-content selection-input" :class="selectionClass"
+        v-model="inputData.text" :focus="inputData.focus" :selection-start="inputData.selectionStart"
+        :selection-end="inputData.selectionEnd" @focus="inputData.focus = true" @blur="onContentBlur(inputData)" />
+    </view>
+
+    <view class="uni-common-mt">
+      <text id="selection-textarea-title" class="uni-title-text" @click="selectContent(textareaData)">textarea（点击选中内容）</text>
+      <textarea id="selection-textarea" class="selection-content selection-textarea" :class="selectionClass"
+        v-model="textareaData.text" :focus="textareaData.focus" :selection-start="textareaData.selectionStart"
+        :selection-end="textareaData.selectionEnd" @focus="textareaData.focus = true" @blur="onContentBlur(textareaData)" />
+    </view>
+
+    <view class="uni-common-mt">
+      <text class="uni-title-text">rich-text</text>
+      <rich-text id="selection-rich-text" class="selection-content selection-rich-text" :class="selectionClass"
+        :user-select="true" :nodes="richText"></rich-text>
+    </view>
+
+    <view class="uni-common-mt">
+      <text class="uni-title-text">editor</text>
+      <editor id="selection-editor" class="selection-content selection-editor" :class="selectionClass"
+        @ready="onEditorReady"></editor>
+    </view>
+  </view>
+</template>
+
+<script setup lang="ts">
+  import { ItemType } from '@/components/enum-data-checkbox/enum-data-checkbox-types'
+
+  const selectionStyleItems: ItemType[] = [
+    { value: 0, text: '系统默认' },
+    { value: 1, text: '红字黄底' },
+    { value: 2, text: 'CSS 变量：黄字绿底' }
+  ]
+  const selectionStyleIndex = ref(1)
+  const selectionClass = computed((): string => {
+    return selectionStyleIndex.value == 1 ? 'selection-static' : (selectionStyleIndex.value == 2 ? 'selection-variable' : '')
+  })
+
+  type SelectableTextData = {
+    text: string
+    focus: boolean
+    selectionStart: number
+    selectionEnd: number
+  }
+
+  const inputData = reactive<SelectableTextData>({
+    text: '长按选中 input 中的文字',
+    focus: false,
+    selectionStart: -1,
+    selectionEnd: -1
+  })
+  const textareaData = reactive<SelectableTextData>({
+    text: '长按选中 textarea 中的文字。\n试试跨行选择多段文字。',
+    focus: false,
+    selectionStart: -1,
+    selectionEnd: -1
+  })
+  const richText = '<p>长按选中 rich-text 中的文字，<strong>加粗文字</strong>和普通文字均可选择。</p>'
+
+  async function selectContent(data: SelectableTextData) {
+    // 已经聚焦时重新聚焦，使重复点击也能选中内容。
+    if (data.focus) {
+      data.focus = false
+      await nextTick()
+    }
+    data.selectionStart = 0
+    data.selectionEnd = data.text.length
+    data.focus = true
+  }
+
+  function onContentBlur(data: SelectableTextData) {
+    data.focus = false
+    data.selectionStart = -1
+    data.selectionEnd = -1
+  }
+
+  function onSelectionStyleChange(value: number) {
+    selectionStyleIndex.value = value
+  }
+
+  function onEditorReady() {
+    const options: CreateEditorContextAsyncOptions = {
+      id: 'selection-editor',
+      success: (context: EditorContext) => {
+        context.setContents({
+          html: '<p>长按选中 editor 中的文字，<strong>加粗文字</strong>和普通文字均可选择。</p>'
+        })
+      },
+      fail: (error: UniError) => {
+        console.log('createEditorContextAsync fail', error)
+      }
+    }
+    uni.createEditorContextAsync(options)
+  }
+</script>
+
+<style>
+  .selection-content {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--list-background-color);
+    color: var(--text-color);
+    font-size: 16px;
+  }
+
+  .selection-input {
+    height: 44px;
+  }
+
+  .selection-textarea {
+    height: 88px;
+  }
+
+  .selection-rich-text {
+    height: 88px;
+  }
+
+  .selection-editor {
+    height: 108px;
+    min-height: 0px;
+  }
+
+  /* 直接设置选区的文字颜色和背景颜色 */
+  .selection-static::selection {
+    color: #ff0000;
+    background-color: #ffff00;
+  }
+
+  /* 通过 CSS 变量设置选区样式 */
+  .selection-variable {
+    --selection-color: #ffff00;
+    --selection-background: #008000;
+  }
+
+  .selection-variable::selection {
+    color: var(--selection-color);
+    background-color: var(--selection-background);
+  }
+</style>
