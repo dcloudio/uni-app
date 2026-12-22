@@ -287,8 +287,9 @@ ${root ? '__uniCreatePage' : `${global}.createPage`}(MiniProgramPage)`,
             camelize(path.posix.basename(componentPath))
           )
           emitEncryptedComponent(this, pluginId, componentPath, root)
+          // 复用业务入口解析，避免带查询参数的别名被当作另一个模块。
           return {
-            code: `import { defineComponent${componentName} } from '@/uni_modules/${pluginId}?uni_helpers'
+            code: `import { defineComponent${componentName} } from '@/uni_modules/${pluginId}'
   defineComponent${componentName}()`,
           }
         }
