@@ -1,6 +1,14 @@
 uni-rich-text {
+  color: #000000;
+  background-color: transparent;
   overflow-wrap: break-word;
   word-wrap: break-word;
+}
+
+@media (prefers-color-scheme: dark) {
+  uni-rich-text {
+    color: #ffffff;
+  }
 }
 
 uni-rich-text[selectable='true'] {

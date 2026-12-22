@@ -64,6 +64,21 @@ describe('Web Vapor 独立组件样式', () => {
     expect(rule?.toString()).toContain('word-wrap: break-word')
   })
 
+  test.each([
+    ['framework/uvue-vapor.css', ':where(div[uni-rich-text])'],
+    ['../../uni-components/style/rich-text.css', 'uni-rich-text'],
+  ])('%s 中 RichText 使用黑白文字和透明背景', (file, selector) => {
+    const code = read(file)
+    expect(getThemeColors(code, selector)).toEqual({
+      light: '#000000',
+      dark: '#ffffff',
+    })
+    const rule = postcss
+      .parse(code)
+      .nodes.find((node) => node.type === 'rule' && node.selector === selector)
+    expect(rule?.toString()).toContain('background-color: transparent')
+  })
+
   test('框架入口不再全量加载组件内部样式', () => {
     const code = read('framework/uvue-vapor.css')
     expect(code).not.toMatch(/^\s*@import\b/m)

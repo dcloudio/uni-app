@@ -388,6 +388,17 @@ img:where([uni-image]) {
   color: var(--uni-text);
 }
 
+:where(div[uni-rich-text]) {
+  color: #000000;
+  background-color: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(div[uni-rich-text]) {
+    color: #ffffff;
+  }
+}
+
 div:where([uni-view]) {
   display: flex;
   flex-direction: column;
