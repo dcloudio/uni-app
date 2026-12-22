@@ -12,9 +12,11 @@ import {
   addMiniProgramComponentJson,
   addMiniProgramComponentPackageRoot,
   addMiniProgramPageJson,
+  normalizePath,
   parseManifestJsonOnce,
   resetMiniProgramJsonFiles,
 } from '@dcloudio/uni-cli-shared'
+import { findCloudEncryptUniModules } from '../../uni-cli-shared/src/uni_modules.cloud'
 import { createBuildOptions } from '../src/plugin/build'
 import { resolveSubpackageRoots } from '../src/plugins/subpackageChunks'
 import {
@@ -86,6 +88,7 @@ describe('ordinary subpackage dependency chunks', () => {
     resetMiniProgramJsonFiles()
     process.env = env
     fs.rmSync(inputDir, { recursive: true, force: true })
+    findCloudEncryptUniModules('mp-weixin', inputDir)
   })
 
   async function build(options = createBuildOptions(inputDir, 'mp-weixin')) {
@@ -246,6 +249,41 @@ describe('ordinary subpackage dependency chunks', () => {
     const { names } = await build()
     expect(names).toContain('pkgA/utils/value.js')
     expect(names).toContain('pkgA/uni_modules/ui/components/foo/foo.js')
+  })
+
+  test.each([
+    { enabled: false, shared: true },
+    { enabled: true, shared: true },
+    { enabled: true, shared: false },
+    { enabled: false, shared: true, suffix: '工程 [1] (my_node_modules)' },
+  ])('加密组件入口按引用归属分包 %j', async ({ enabled, shared, suffix }) => {
+    if (suffix) {
+      fs.renameSync(inputDir, inputDir + suffix)
+      inputDir += suffix
+      process.env.UNI_INPUT_DIR = inputDir
+    }
+    initialize(enabled)
+    const dir = path.join(inputDir, 'uni_modules/ui')
+    fs.mkdirSync(path.join(dir, 'components'), { recursive: true })
+    fs.writeFileSync(path.join(dir, 'encrypt'), '')
+    fs.writeFileSync(path.join(dir, 'package.json'), '{"version":"1.0.0"}')
+    findCloudEncryptUniModules('mp-weixin', inputDir)
+    modules['uni_modules/ui?uni_helpers'] = 'export const ui = {}'
+    modules[pageA] = "export { api } from './pkgA/api.ts'"
+    modules['pkgA/api.ts'] =
+      "import { ui } from '../uni_modules/ui?uni_helpers'; export const api = () => ui"
+    if (shared) {
+      modules[component] = "export { ui } from './uni_modules/ui?uni_helpers'"
+      modules['main.ts'] += `${modules[component]}; import('${component}')`
+    }
+    const { chunks } = await build()
+    const helper = normalizePath(dir) + '?uni_helpers'
+    const files = chunks.filter((chunk) =>
+      chunk.moduleIds.some((id) => normalizePath(id) === helper)
+    )
+    expect(files.map((chunk) => chunk.fileName)).toEqual([
+      (shared ? '' : 'pkgA/') + 'uni_modules/ui/index.js',
+    ])
   })
 
   test('keeps dependencies of a shared component in main', async () => {

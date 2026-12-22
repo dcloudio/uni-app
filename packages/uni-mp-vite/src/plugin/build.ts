@@ -16,6 +16,7 @@ import {
   isEnableConsole,
   isMiniProgramAssetFile,
   isUniAppX,
+  isUniHelpers,
   normalizeMiniProgramFilename,
   normalizePath,
   parseIndependentSubPackages,
@@ -29,6 +30,7 @@ import {
 } from '@dcloudio/uni-cli-shared'
 import type { GetManualChunk, GetModuleInfo, PreRenderedChunk } from 'rollup'
 import {
+  getEncryptedEasycomPluginId,
   getSubPackageRootByFilename,
   getSubPackages,
   isUniComponentUrl,
@@ -371,12 +373,17 @@ function createMoveToVendorChunkFn(): GetManualChunk | undefined {
       const name = (root ? root + '/' : '') + 'common/' + dataChunk
       return { name, group: optimizeSubpackages ? `data:${name}` : undefined }
     }
-    // 处理项目内的js,ts文件
-    if (EXTNAME_JS_RE.test(filename)) {
-      if (filename.startsWith(inputDir) && !filename.includes('node_modules')) {
-        const chunkFileName = removeExt(
-          normalizePath(path.relative(inputDir, filename))
-        )
+    // 加密组件与业务代码共享插件入口，按项目 JS 的规则确定分包归属。
+    const pluginId =
+      isUniHelpers(idWithoutIndependentRoot) &&
+      getEncryptedEasycomPluginId(path.relative(inputDir, filename))
+    if (pluginId || EXTNAME_JS_RE.test(filename)) {
+      const chunkFileName = pluginId
+        ? `uni_modules/${pluginId}/index`
+        : filename.startsWith(inputDir) && !filename.includes('node_modules')
+        ? removeExt(normalizePath(path.relative(inputDir, filename)))
+        : undefined
+      if (chunkFileName) {
         // uni_modules中的workers需要合并到根目录workers目录
         const workerChunkName = resolveWorkerChunkName(chunkFileName)
         if (workerChunkName) {

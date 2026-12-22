@@ -198,7 +198,7 @@ test('本地只引用加密父组件时，补齐同插件内的嵌套组件，�
   fs.outputFileSync(main, `import('${virtualComponentPath(panel)}')`)
   const build = await rollup({
     input: main,
-    external: ['@/uni_modules/ui?uni_helpers'],
+    external: ['@/uni_modules/ui'],
     plugins: [entry()],
   })
   try {
