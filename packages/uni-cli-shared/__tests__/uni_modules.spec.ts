@@ -861,7 +861,11 @@ describe('uni_modules:cloud cache init', () => {
   const inputDir = path.resolve(__dirname, '../../playground/uni_modules/src')
   const compilerVersion = '4.17-test'
 
-  function writeCachePackage(cacheDir: string, pluginId: string) {
+  function writeCachePackage(
+    cacheDir: string,
+    pluginId: string,
+    env: Record<string, unknown> = { compilerVersion }
+  ) {
     const sourcePkg = fs.readJsonSync(
       path.resolve(inputDir, 'uni_modules', pluginId, 'package.json')
     )
@@ -873,9 +877,7 @@ describe('uni_modules:cloud cache init', () => {
         uni_modules: {
           dependencies: [],
           artifacts: {
-            env: {
-              compilerVersion,
-            },
+            env,
             apis: [],
             components: [],
             scopedSlots: [],
@@ -886,6 +888,32 @@ describe('uni_modules:cloud cache init', () => {
       }
     )
   }
+
+  test('仅小程序 easycom 淘汰旧格式，同一进程能读取重新下载的缓存', () => {
+    const cache = fs.mkdtempSync(path.join(os.tmpdir(), 'uni-cache [mp]-'))
+    const originalEnv = process.env
+    const env = { compilerVersion: '5.41', vapor: false }
+    process.env = {
+      ...originalEnv,
+      UNI_COMPILER_VERSION: env.compilerVersion,
+      UNI_APP_X_DOM2: undefined,
+    }
+    try {
+      writeCachePackage(cache, 'test-com1', env)
+      writeCachePackage(cache, 'test-uts1', env)
+      const read = (platform: 'web' | 'mp-weixin') =>
+        findCloudEncryptUniModules(platform, inputDir, cache)
+      expect(read('web')['test-com1']).toBeDefined()
+      const old = read('mp-weixin')
+      expect(old['test-uts1']).toBeDefined()
+      expect(old['test-com1']).toBeUndefined()
+      writeCachePackage(cache, 'test-com1', { ...env, mpEasycom: 1 })
+      expect(read('mp-weixin')['test-com1']).toBeDefined()
+    } finally {
+      process.env = originalEnv
+      fs.removeSync(cache)
+    }
+  })
 
   async function runCheck(
     platform: 'app-android' | 'app-ios',

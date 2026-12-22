@@ -2,13 +2,15 @@ import path from 'path'
 import type { Plugin } from 'vite'
 import type { SFCScriptCompileOptions } from '@vue/compiler-sfc'
 import {
-  EXTNAME_VUE,
+  EXTNAME_VUE_RE,
   addMiniProgramComponentPackageRoot,
   enableSourceMap,
   findMiniProgramComponentPackageRoot,
   isAppVue,
   isMiniProgramPageFile,
   isUniAppX,
+  isUniModulesCloudCompile,
+  normalizeMiniProgramFilename,
   normalizePath,
   parseMainDescriptor,
   parseProgram,
@@ -22,6 +24,7 @@ import {
   updateMiniProgramComponentsByTemplateFilename,
 } from '@dcloudio/uni-cli-shared'
 import {
+  getEasycomPluginId,
   getSubPackageRootByFilename,
   virtualComponentPath,
   virtualPagePath,
@@ -47,13 +50,17 @@ export function uniUsingComponentsPlugin(
     })
   }
   const inputDir = process.env.UNI_INPUT_DIR
+  const isCloudCompile = isUniModulesCloudCompile()
   return {
     name: 'uni:mp-using-component',
     enforce: 'post',
     async transform(source, id) {
       const { filename, query } = parseVueRequest(id)
       const independentRoot = parseIndependentRoot(id)
-      if (isAppVue(filename)) {
+      if (
+        isAppVue(filename) ||
+        (!query.vue && !EXTNAME_VUE_RE.test(filename))
+      ) {
         return null
       }
       const sourceMap = enableSourceMap()
@@ -62,11 +69,15 @@ export function uniUsingComponentsPlugin(
           ? getSubPackageRootByFilename(filename, inputDir) ||
             findMiniProgramComponentPackageRoot(filename)
           : undefined
+      const cloudPluginId = isCloudCompile
+        ? getEasycomPluginId(normalizeMiniProgramFilename(filename, inputDir))
+        : undefined
       const dynamicImportOptions = {
         id,
         sourceMap,
         dynamicImport: (name: string, value: string) =>
           dynamicImport(name, value, {
+            cloudPluginId,
             root: independentRoot,
             packageRoot,
             checkIndependentRoot: true,
@@ -85,6 +96,14 @@ export function uniUsingComponentsPlugin(
         const cleanImporter = importer
           ? withoutIndependentRoot(importer)
           : undefined
+        // 云编译默认将 @/uni_modules/ 外部化，同插件组件需要先解析成真实文件。
+        if (cloudPluginId && source.startsWith('@/uni_modules/')) {
+          const file = path.resolve(inputDir, source.slice(2))
+          const relative = normalizeMiniProgramFilename(file, inputDir)
+          if (getEasycomPluginId(relative) === cloudPluginId) {
+            source = normalizePath(file)
+          }
+        }
         const id = resolveUTSModule(
           source,
           cleanImporter || process.env.UNI_INPUT_DIR
@@ -146,9 +165,6 @@ export function uniUsingComponentsPlugin(
         }
         return null
       }
-      if (!EXTNAME_VUE.includes(path.extname(filename))) {
-        return null
-      }
 
       const ast = parseAst(source, id)
 
@@ -177,6 +193,7 @@ export function uniUsingComponentsPlugin(
 }
 
 interface DynamicImportOptions {
+  cloudPluginId?: string
   root?: string
   packageRoot?: string
   inferRoot?: boolean
@@ -221,6 +238,15 @@ export function dynamicImport(
   // scope is deliberately not encoded in the ID because later consumers may
   // cause the component to become shared by multiple packages.
   registerComponentPackageRoot(value, options)
+  if (options.cloudPluginId) {
+    const component = normalizeMiniProgramFilename(value, inputDir)
+    if (getEasycomPluginId(component) === options.cloudPluginId) {
+      // 复用云编译入口的静态依赖，延迟取值，避免组件拆包和循环注册时提前读取。
+      return `import { getComponent as ${name} } from '${virtualComponentPath(
+        component
+      )}'`
+    }
+  }
   return `const ${name} = ()=>import('${virtualComponentPath(
     value,
     independentRoot

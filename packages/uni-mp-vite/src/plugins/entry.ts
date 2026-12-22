@@ -13,13 +13,16 @@ import {
   getUniModulesEncryptType,
   isAlipayXStyleIsolation,
   isUniAppX,
+  isUniModulesCloudCompile,
   normalizeMiniProgramFilename,
   normalizePath,
   parseManifestJsonOnce,
   parseMiniProgramPagesJson,
+  parseUniModuleId,
   removeExt,
   resolveMiniProgramComponentPackageRoot,
 } from '@dcloudio/uni-cli-shared'
+import type { PluginContext } from 'rollup'
 import type { Plugin } from 'vite'
 
 import type { UniMiniProgramPluginOptions } from '../plugin'
@@ -156,6 +159,21 @@ export function normalizeMiniProgramComponentFilename(
   return miniProgramFilename
 }
 
+// 云端只为 components/组件名/组件名 生成注册函数，usingComponents 中省略扩展名。
+const easycomComponentRE =
+  /^uni_modules\/([^/]+)\/components\/([^/\\]+)\/\2(?:\.u?vue)?$/
+
+export function getEasycomPluginId(relativePath: string) {
+  return easycomComponentRE.exec(relativePath)?.[1]
+}
+
+export function getEncryptedEasycomPluginId(relativePath: string) {
+  const pluginId = parseUniModuleId(relativePath)
+  if (pluginId && getUniModulesEncryptType(pluginId) === 'easycom') {
+    return pluginId
+  }
+}
+
 export function uniEntryPlugin({
   global,
   template,
@@ -164,7 +182,58 @@ export function uniEntryPlugin({
   const inputDir = process.env.UNI_INPUT_DIR
   const manifestJson = parseManifestJsonOnce(inputDir)
   const platformOptions = manifestJson[process.env.UNI_PLATFORM] || {}
+  const isCloudCompile = isUniModulesCloudCompile()
   const easycomEncryptComponentPaths = new Set<string>()
+
+  function emitEncryptedComponent(
+    context: PluginContext,
+    pluginId: string,
+    componentPath: string,
+    root?: string
+  ) {
+    const cacheDir = process.env.UNI_MODULES_ENCRYPT_CACHE_DIR
+    if (!cacheDir) return
+
+    // 缓存里的模板、样式和组件相对引用均以主包的 uni_modules 为根。
+    if (!root) {
+      addMiniProgramComponentPackageRoot(componentPath, undefined, false)
+    }
+    easycomEncryptComponentPaths.add(componentPath)
+    const cachePath = path.join(cacheDir, componentPath)
+    let json: ComponentJson | undefined
+    for (const ext of ['.json', template.extname, style.extname]) {
+      const file = cachePath + ext
+      if (!fs.existsSync(file)) continue
+      context.addWatchFile(file)
+      const source = fs.readFileSync(file, 'utf8')
+      context.emitFile({ type: 'asset', fileName: componentPath + ext, source })
+      if (ext === '.json') json = JSON.parse(source)
+    }
+
+    // 加密入口没有子组件的动态导入，按小程序 JSON 补齐同插件内的 easycom 入口。
+    const dir = path.posix.dirname(componentPath)
+    for (const ref of Object.values(json?.usingComponents || {})) {
+      const child = path.posix.resolve('/', dir, ref).slice(1)
+      if (
+        easycomEncryptComponentPaths.has(child) ||
+        getEasycomPluginId(child) !== pluginId
+      ) {
+        continue
+      }
+      const filename = path.resolve(inputDir, child)
+      const ext = ['.vue', '.uvue'].find((ext) => fs.existsSync(filename + ext))
+      if (!ext) continue
+      // 先去重再加载，避免共享或循环引用重复生成入口。
+      easycomEncryptComponentPaths.add(child)
+      context.emitFile({
+        type: 'chunk',
+        id: virtualComponentPath(normalizePath(filename + ext), root),
+        fileName: child + '.js',
+        preserveSignature: 'strict',
+      })
+    }
+  }
+
   return {
     name: 'uni:virtual',
     enforce: 'pre',
@@ -211,19 +280,16 @@ ${root ? '__uniCreatePage' : `${global}.createPage`}(MiniProgramPage)`,
         }
         this.addWatchFile(filepath)
 
-        // 判断当前插件是否是easycom加密插件
-        if (relativePath.startsWith('uni_modules')) {
-          const pluginId = relativePath.split('/')[1]
-          const encryptType = getUniModulesEncryptType(pluginId)
-          if (encryptType === 'easycom') {
-            const componentName = capitalize(
-              camelize(removeExt(path.basename(relativePath)))
-            )
-            easycomEncryptComponentPaths.add(removeExt(relativePath))
-            return {
-              code: `import { defineComponent${componentName} } from '@/uni_modules/${pluginId}?uni_helpers'
+        const pluginId = getEncryptedEasycomPluginId(relativePath)
+        if (pluginId) {
+          const componentPath = removeExt(relativePath)
+          const componentName = capitalize(
+            camelize(path.posix.basename(componentPath))
+          )
+          emitEncryptedComponent(this, pluginId, componentPath, root)
+          return {
+            code: `import { defineComponent${componentName} } from '@/uni_modules/${pluginId}?uni_helpers'
   defineComponent${componentName}()`,
-            }
           }
         }
 
@@ -266,11 +332,14 @@ ${root ? '__uniCreatePage' : `${global}.createPage`}(MiniProgramPage)`,
           ),
           json
         )
-        if (process.env.UNI_COMPILE_TARGET === 'uni_modules') {
-          // 云编译时，组件的代码会直接内联到入口文件中，以方法对外导出，不能立刻执行createComponent
+        if (isCloudCompile) {
+          // 只有云端注册入口需要延迟读取组件，其他动态入口保留默认导出。
+          const componentExports = getEasycomPluginId(relativePath)
+            ? `export { Component as default }
+export function getComponent() { return Component }`
+            : 'export default Component'
           return {
-            code: `import Component from '${filepath}'
-export default Component`,
+            code: `import Component from '${filepath}'\n${componentExports}`,
           }
         }
         return {
@@ -282,24 +351,6 @@ export default Component`,
             root ? withIndependentRoot(filepath, root) : filepath
           }'
 ${root ? '__uniCreateComponent' : `${global}.createComponent`}(Component)`,
-        }
-      }
-    },
-    generateBundle() {
-      const cacheDir = process.env.UNI_MODULES_ENCRYPT_CACHE_DIR
-      if (cacheDir) {
-        for (const componentPath of easycomEncryptComponentPaths) {
-          const componentCachePath = path.resolve(cacheDir, componentPath)
-          ;['.json', template.extname, style.extname].forEach((extname) => {
-            const filename = componentCachePath + extname
-            if (fs.existsSync(filename)) {
-              this.emitFile({
-                fileName: componentPath + extname,
-                type: 'asset',
-                source: fs.readFileSync(filename, 'utf-8'),
-              })
-            }
-          })
         }
       }
     },

@@ -314,10 +314,12 @@ export function cssPlugin(
   }
 }
 
+type IncludeComponentCss = boolean | ((id: string) => boolean)
+
 function findCssModuleIds(
   this: PluginContext,
   moduleId: string,
-  includeComponentCss: boolean = true,
+  includeComponentCss: IncludeComponentCss = true,
   cssModuleIds?: Set<string>,
   seen?: Set<string>
 ) {
@@ -341,6 +343,9 @@ function findCssModuleIds(
       if (cssLangRE.test(id) && !commonjsProxyRE.test(id)) {
         cssModuleIds!.add(id)
       } else {
+        if (isFunction(includeComponentCss) && !includeComponentCss(id)) {
+          return
+        }
         if (
           !includeComponentCss &&
           (id.includes('.vue') || id.includes('.uvue') || id.includes('.nvue'))
@@ -379,7 +384,7 @@ export function cssPostPlugin(
       cssCode: string
     ) => Promise<string | Uint8Array> | string
     onCssChunkCacheHit?: (filename: string) => void
-    includeComponentCss?: boolean
+    includeComponentCss?: IncludeComponentCss
     emitFile?: (filename: string, cssCode: string | Uint8Array) => void
   }
 ): Plugin {

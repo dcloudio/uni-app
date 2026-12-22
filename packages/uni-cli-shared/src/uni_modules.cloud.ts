@@ -285,7 +285,7 @@ export function findCloudEncryptUniModules(
       const pkg = require(path.resolve(uniModuleRootDir, 'package.json'))
       uniModules[pluginId] = findEncryptUniModuleCache(pluginId, cacheDir, {
         version: pkg.version,
-        env: initCheckEnv(),
+        env: initCheckEnv(type === 'easycom' && platform.startsWith('mp-')),
       })
       uniModulesEncryptTypes.set(pluginId, type)
     })
@@ -388,10 +388,10 @@ function findEncryptUniModuleCache(
   }
   const uniModuleCacheDir = path.resolve(cacheDir, 'uni_modules', uniModuleId)
   if (fs.existsSync(uniModuleCacheDir)) {
-    const pkg = require(path.resolve(
-      uniModuleCacheDir,
-      'package.json'
-    )) as EncryptPackageJson
+    // 云编译会在同一进程内替换缓存，重新校验时必须读取最新的清单。
+    const pkg: EncryptPackageJson = fs.readJsonSync(
+      path.resolve(uniModuleCacheDir, 'package.json')
+    )
     // 插件版本以及各种环境一致
     if (
       pkg.version === options.version &&
@@ -461,11 +461,13 @@ function findUniModuleFiles(
   })
 }
 
-export function initCheckEnv(): Record<string, unknown> {
+export function initCheckEnv(isMpEasycom = false): Record<string, unknown> {
   return {
     // 云端编译的版本号不带日期及小版本
     vapor: process.env.UNI_APP_X_DOM2 === 'true',
     compilerVersion: process.env.UNI_COMPILER_VERSION,
+    // 同一编译器版本下，旧的小程序组件缓存可能仍引用插件外的共享分块。
+    ...(isMpEasycom ? { mpEasycom: 1 } : {}),
   }
 }
 
