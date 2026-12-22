@@ -4,7 +4,7 @@ import jscc from 'rollup-plugin-jscc'
 import ts from 'typescript'
 import { hasOwn } from '@vue/shared'
 
-test('text 的 selectable=false 不启用文本选择样式', () => {
+test.each(['selectable', 'user-select'])('text %s 控制选区', (attr) => {
   const { JSDOM } = jest.requireActual('jsdom')
   const dom = new JSDOM('<!DOCTYPE html><body><span uni-text></span></body>')
   try {
@@ -17,9 +17,9 @@ test('text 的 selectable=false 不启用文本选择样式', () => {
     const el = dom.window.document.querySelector('span')!
     const initial = dom.window.getComputedStyle(el).userSelect
     for (const value of ['', 'true']) {
-      el.setAttribute('selectable', value)
+      el.setAttribute(attr, value)
       expect(dom.window.getComputedStyle(el).userSelect).toBe('text')
-      el.setAttribute('selectable', 'false')
+      el.setAttribute(attr, 'false')
       expect(dom.window.getComputedStyle(el).userSelect).toBe(initial)
     }
   } finally {
