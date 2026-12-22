@@ -7764,7 +7764,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent$2({
       _push(`<div${ssrRenderAttrs(mergeProps({
         "uni-view": "",
         tabindex: __props.disabled ? -1 : 0,
-        class: ["uni-label", unref(showPointer) ? "uni-label-pointer" : ""],
+        class: unref(classes)([unref(showPointer), "uni-label-pointer"]),
         "aria-disabled": __props.disabled
       }, _attrs))}>`);
       ssrRenderSlot(_ctx.$slots, "default", {}, null, _push, _parent);
