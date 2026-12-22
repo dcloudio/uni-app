@@ -60,7 +60,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-collapse-
 - `title-open-class`：展开态叠加到标题文字的样式。组件默认用透明度区分状态，便于外部继续覆盖颜色。
 - `title-disabled-class`：禁用态叠加到标题文字的样式。展开态与禁用态同时存在时，以禁用态为准。
 - `content-wrap-class`：内容外层容器，可覆盖背景等容器样式。
-- `arrow-class`：右侧箭头样式。箭头由一个 view 的两条直角边框旋转而成，可覆盖尺寸、边框粗细与颜色。
+- `arrow-class`：右侧箭头样式。箭头使用内置字体图标，可通过字号、颜色等属性定制。
 - `arrow-open-class`、`arrow-disabled-class`：箭头展开态、禁用态样式。
 
 ```html
@@ -115,8 +115,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-collapse-
 ## 注意事项
 
 - 默认标题、内容区背景为白色、文字为深色，组件已做暗黑适配：暗黑下背景改为深灰、文字与箭头改为浅色。若通过外部样式类接管颜色，请注意在暗黑下同样可读。
-- 内容区使用 `max-height` 过渡，内容高度超过 2000px 时会被截断，超长内容建议放入固定高度滚动容器。
-- 本组件在 Android 上需 HBuilderX 5.09+。低版本上箭头在“变颜色 + 旋转”同时发生时，Android 端会消失。
+- HBuilderX 5.36 及以上箭头使用内置字体图标，`arrow-class` 按字号、颜色等文字样式覆盖；低于 5.36 时箭头仍由边框绘制，`arrow-class` 需按尺寸、边框样式覆盖。
 
 
 
