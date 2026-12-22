@@ -8055,5 +8055,9 @@ if (shouldInstall) {
     if (vapor)
         vaporStat.install();
 }
+else if (typeof uni === 'object' && uni) {
+    // Vue2 等手动引入运行时的编译链也保留空操作接口，关闭采集不影响业务调用。
+    uni.report = () => { };
+}
 
 export { __resetInstall, __resetStatApp, __resetVaporStat, getStatApp, installPublicStat, vaporStat };

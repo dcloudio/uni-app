@@ -113,6 +113,7 @@ export default () => [
     let statType: StatType = 'public'
     let isEnable = false
     let shouldImportRuntime = false
+    let shouldStubReport = false
     let vaporLifecycleEnabled = false
     let pushClientIdApi = 'undefined'
     let currentPlatform = process.env.UNI_PLATFORM || ''
@@ -156,6 +157,8 @@ export default () => [
         // ssr 时不开启
         if (!ssr) {
           const statConfig = getUniStatistics(inputDir, platform)
+          // 缺省关闭调试，只有 manifest 显式配置 true 才开启开发采集和日志。
+          statConfig.debug = statConfig.debug === true
           // 始终注入完整 manifest.uniStatistics（与 enable 无关）。
           // enable 仅控制是否注入完整统计入口或 Vapor 桥接；业务手动 import 或
           // enable:false 调试时，运行时仍须能读到 backgroundTimeout / reportInterval 等字段。
@@ -175,15 +178,15 @@ export default () => [
             platform
           )
           isEnable = shouldImportRuntime || vaporLifecycleEnabled
+          shouldStubReport = false
 
           // 本地运行默认不采集，避免开发数据污染；发行构建仍只受 enable 控制。
           if (isEnable && !shouldRunStatRuntime(statConfig.debug)) {
+            logStatEnabledTip(platform, statType)
+            shouldStubReport = shouldImportRuntime
             shouldImportRuntime = false
             vaporLifecycleEnabled = false
             isEnable = false
-            uniStatLog(
-              '本地运行未开启 manifest.json 的 uniStatistics.debug，uni统计不采集、不上报；发行模式不受影响'
-            )
           }
 
           if (isEnable) {
@@ -265,6 +268,13 @@ export default () => [
         if (code.includes(PUSH_CLIENT_ID_API)) {
           return {
             code: code.replaceAll(PUSH_CLIENT_ID_API, pushClientIdApi),
+            map: null,
+          }
+        }
+        if (shouldStubReport && opts.filter(id)) {
+          // 开发关闭采集时保留空操作接口，避免业务直接调用 uni.report 抛错。
+          return {
+            code: 'uni.report = function () {};\n' + code,
             map: null,
           }
         }
