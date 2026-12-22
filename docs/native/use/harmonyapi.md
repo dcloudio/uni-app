@@ -3,7 +3,35 @@
 打开鸿蒙项目文件 entry/src/main/ets/entryability/EntryAbility.ets，增加 uni-app sdk 初始化逻辑。
 
 ::: preview
-> 蒸汽模式
+> 蒸汽模式-JSVM
+```typescript
+import { window } from "@kit.ArkUI";
+import { UniEntryAbility } from "@dcloudio/uni-app-x-vapor-runtime-jsvm";
+import BuildProfile from "BuildProfile";
+
+export default class EntryAbility extends UniEntryAbility {
+  onImport(path: string): Promise<void | Object> {
+    return import(path);
+  }
+
+  constructor() {
+    super("你的APPID", {
+      debug: BuildProfile.DEBUG,
+    });
+  }
+
+  onWindowStageCreate(windowStage: window.WindowStage): void {
+    super.onWindowStageCreate(windowStage, false);
+
+    windowStage.loadContent("pages/Index", (err) => {
+      if (err.code) {
+        return;
+      }
+    });
+  }
+}
+```
+> 蒸汽模式-ArkTS
 ```typescript
 import { window } from "@kit.ArkUI";
 import { UniEntryAbility } from "@dcloudio/uni-app-x-vapor-runtime";
@@ -135,7 +163,28 @@ export declare function openUniApp(
 ### 示例代码
 
 ::: preview
-> 蒸汽模式
+> 蒸汽模式-JSVM
+```ts
+import { openUniApp } from '@dcloudio/uni-app-x-vapor-runtime-jsvm'
+
+@Entry
+@Component
+struct Index {
+  build() {
+    RelativeContainer() {
+      Button('Open')
+        .onClick(() => {
+          const app = openUniApp('你的APPID', {
+            animationType: 'fade-in',
+          })
+        })
+    }
+    .height('100%')
+    .width('100%')
+  }
+}
+```
+> 蒸汽模式-ArkTS
 ```ts
 import { openUniApp } from '@dcloudio/uni-app-x-vapor-runtime'
 
@@ -233,7 +282,7 @@ app.off('show', onShow)
 
 ## 通信
 
-可以使用 [Emitter 模块](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-emitter?ha_source=Dcloud&ha_sourceId=89000448)进行消息通信。
+非 蒸汽模式-JSVM 可以使用 [Emitter 模块](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-emitter?ha_source=Dcloud&ha_sourceId=89000448)进行消息通信。
 
 ### 原生 APP 监听消息以及向 uni-app x 发送消息
 

@@ -2,7 +2,7 @@
 
 ## 准备
 
-- HBuilderX （VDOM模式 4.71 版本及以上、蒸汽模式 5.25 版本及以上）
+- HBuilderX （VDOM模式 4.71 版本及以上、蒸汽模式-ArkTS 5.25 版本及以上、蒸汽模式-JSVM 5.41 版本及以上）
 - DevEco Studio（VDOM模式 5.0.2 版本及以上、蒸汽模式 6.0 版本及以上）
 - 鸿蒙原生项目
 
@@ -19,10 +19,22 @@
 ### 注意
 
 * 请使用与导出资源所使用的 HBuilderX 版本对应的 SDK 版本，VDOM模式最低版本为 4.71。
-* 蒸汽模式请改用 `@dcloudio/uni-app-x-vapor-runtime` 模块，最低版本为 5.25。
+* 蒸汽模式-ArkTS 请改用 `@dcloudio/uni-app-x-vapor-runtime` 模块，最低版本为 5.25。
+* 蒸汽模式-JSVM 请改用 `@dcloudio/uni-app-x-vapor-runtime-jsvm` 模块，最低版本为 5.41。
 
 ::: preview
-> 蒸汽模式
+> 蒸汽模式-JSVM
+```json
+{
+  "modelVersion": "6.1.1",
+  "description": "Please describe the basic information.",
+  "dependencies": {
+    // 指定 5.41 版本
+    "@dcloudio/uni-app-x-vapor-runtime-jsvm": "5.41.*"
+  }
+}
+```
+> 蒸汽模式-ArkTS
 ```json
 {
   "modelVersion": "6.1.1",
@@ -54,10 +66,10 @@
 
 将 uni-app x 生成的资源拷贝到 `entry/src/main/resources/resfile/uni-app-x/apps/你的APPID/www` 目录，如果没有此目录需手动创建。
 
-编辑 entry/build-profile.json5 文件，在 buildOption 增加 arkOptions -> runtimeOnly -> sources 配置
+非 蒸汽模式-JSVM 还需要编辑 entry/build-profile.json5 文件，在 buildOption 增加 arkOptions -> runtimeOnly -> sources 配置
 
 ::: preview
-> 蒸汽模式
+> 蒸汽模式-ArkTS
 ```json
 {
   "apiType": "stageMode",
