@@ -18,13 +18,14 @@ const indexOfRecord = (matched, record) => matched.findIndex((r) => orig(r) === 
 * @internal Exposed for integrations (e.g. Nuxt). Not covered by semver.
 */
 const getLinkActiveState = (target, current) => {
+	var _orig;
 	const { matched } = target;
 	const currentMatched = current.matched;
 	const record = matched[matched.length - 1];
 	if (!record) return 0;
 	let i = indexOfRecord(currentMatched, record);
 	const parent = matched[matched.length - 2];
-	if (i < 0 && parent && orig(record).path === orig(parent).path && orig(currentMatched[currentMatched.length - 1])?.path !== orig(parent).path) i = indexOfRecord(currentMatched, parent);
+	if (i < 0 && parent && orig(record).path === orig(parent).path && ((_orig = orig(currentMatched[currentMatched.length - 1])) === null || _orig === void 0 ? void 0 : _orig.path) !== orig(parent).path) i = indexOfRecord(currentMatched, parent);
 	return i < 0 || !includesParams(current.params, target.params) ? 0 : i === currentMatched.length - 1 && isSameRouteLocationParams(current.params, target.params) ? 2 : 1;
 };
 /**
@@ -54,7 +55,8 @@ function useLink(options) {
 	const isExactActive = computed(() => state.value > 1);
 	function navigate(e = {}) {
 		if (shouldHandleLinkClick(e)) {
-			e.preventDefault?.();
+			var _e$preventDefault;
+			(_e$preventDefault = e.preventDefault) === null || _e$preventDefault === void 0 || _e$preventDefault.call(e);
 			const p = router[toValue(options.replace) ? "replace" : "push"](toValue(options.to)).catch(noop);
 			if (toValue(options.viewTransition) && typeof document !== "undefined" && "startViewTransition" in document) document.startViewTransition(() => p);
 			return p;
@@ -65,7 +67,7 @@ function useLink(options) {
 		const instance = getCurrentInstance();
 		if (instance) {
 			const ctx = {};
-			(instance.__vrl_devtools ||= []).push(ctx);
+			(instance.__vrl_devtools || (instance.__vrl_devtools = [])).push(ctx);
 			watchEffect(() => {
 				ctx.route = route.value;
 				ctx.isActive = isActive.value;

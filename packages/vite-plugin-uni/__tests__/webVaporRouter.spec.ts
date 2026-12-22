@@ -1,3 +1,4 @@
+import { readFileSync } from 'fs'
 import {
   resolveBuiltIn,
   resolveWebVaporPackage,
@@ -43,6 +44,17 @@ describe('Web Vapor vue-router', () => {
       resolveWebVaporPackage('vue-router/dist/experimental/vapor.js')
     )
   })
+
+  test.each(['vue-router.js', 'experimental/vapor.js', 'shared.js'])(
+    '开发服务器直接提供的 %s 不含 Firefox 78 无法解析的逻辑赋值',
+    (file) => {
+      const source = readFileSync(
+        resolveWebVaporPackage('vue-router/dist/' + file),
+        'utf8'
+      )
+      expect(source.match(/\|\|=|&&=|\?\?=/)).toBeNull()
+    }
+  )
 
   test('非 Vapor 继续使用原有 vue-router 产物', () => {
     process.env.UNI_APP_X = 'true'
