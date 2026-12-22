@@ -16,7 +16,7 @@ ucss这个子集，是抽取了web和app的共同能力，并通过web的css写�
 原生App的组件样式都是通过组件的属性设置的。父子组件的属性隔离，样式不会继承。
 
 App端与web常见的区别是：
-1. 仅支持**flex 布局**、**grid 布局**和绝对定位：这是全平台均支持的布局方式
+1. 仅支持**flex 布局**、**grid 布局**，不支持block布局
 2. 选择器**只能用 class 选择器**，不能用tag、#id、[attr]等选择器，目前class选择器不支持除A-Z、a-z、0-9、_、- 之外的字符
 3. **样式不继承**，即父元素样式不影响子元素
 
@@ -28,7 +28,7 @@ web中过于灵活的css，一方面影响运行时性能，另一方面影响AI
 
 ## 页面布局
 
-uni-app x 使用flex布局，即弹性盒布局。
+uni-app x 支持 flex 布局和 grid 布局，默认使用flex布局，即弹性盒布局。
 
 flex是一种清晰易用、高性能、全平台支持的布局。不管web、Android、iOS、微信skyline、快应用，均支持flex布局。
 
@@ -39,8 +39,7 @@ web浏览器默认排版是block。block更适合布局文档，比如论文、�
 如果不了解flex可以参考：[MDN的flex教程](https://developer.mozilla.org/zh-CN/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox)
 
 虽然uni-app x的页面布局默认为Flex，但一些组件的内部也有其他布局。
-- text组件内部为inline
-- rich-text组件内部为block，适于文档、图文显示
+- text组件和rich-text组件内部为block，适于文档、图文显示
 - waterflow组件内部为grid
 
 web和小程序平台虽然默认是flex布局，但通过高权重的样式写`display:block`也可以生效。
@@ -99,31 +98,6 @@ web和小程序平台虽然默认是flex布局，但通过高权重的样式写`
 1. 页面根节点是一个纵向的（class="uni-column"）、全屏的（style="flex:1"）scroll-view，那么它的子view们就是纵向。
 2. 二级view里的第一个view，设为横向，里面又放了2个三级组件text，那么这2个三级组件text是横向，即左右2个字。
 :::
-
-### grid布局 @css-grid
-
-HBuilderX 5.41起App蒸汽模式支持grid布局
-如果不了解grid可以参考：[MDN的grid教程](https://developer.mozilla.org/zh-CN/docs/Web/CSS/Guides/Grid_layout/Basic_concepts)
-
-app平台相比web有以下差异:
-
-- 不支持 `grid-template-areas`
-- 不支持模板 `grid-template` 简写，需分别设置 `grid-template-rows` 和 `grid-template-columns`。
-- 不支持这个 `grid` 简写属性。`display: grid` 可以正常启用 Grid 布局。
-- 不支持 `grid-area`。可用 `grid-row` 和 `grid-column` 分别定位。
-- **`grid-template-columns`、`grid-template-rows`、`grid-auto-columns`、`grid-auto-rows`**  
-  不支持 `none`、`min-content`、`subgrid`、命名网格线、`em`、`rem`、`vw`、`vh`、负数长度或负数 `fr`。`minmax()` 的最小值不能用 `fr`。`repeat()` 不支持 `auto-fit`、`auto-fill`、嵌套或非正整数次数。展开后超过 **10000 项**的轨道列表无效。
-- **`grid-row-start`、`grid-row-end`、`grid-column-start`、`grid-column-end`、`grid-row`、`grid-column`**  
-  不支持命名网格线、`span 2 main`、网格线编号 `0`、小数编号或绝对值超过 **10000** 的编号。`span` 不接受 `0`、负数、小数或超过 **10000** 的值。`grid-row` 和 `grid-column` 不接受三个及以上的定位值。
-- **`grid-row-gap`、`grid-column-gap`**  
-  不支持 `normal`、负数间距，或在同一属性中写两个及以上的值。
-
-
-### 页面级滚动@pagescroll
-
-uni-app x 的Web、小程序及App蒸汽模式（HBuilder 5.12+）页面默认可滚动，App VDOM模式页面默认不可滚动。[详见](../page.md#disablescroll)
-
-在支持的平台和版本中，可在pages.json的页面style中配置`disableScroll: true`禁用页面滚动，具体支持范围见[配置项兼容性](../collocation/pagesjson.md#pagesoptionspage-style)。
 
 ## 样式不继承@stylenoextends
 
@@ -202,7 +176,6 @@ app-uvue的css的“样式不继承”规则，虽然与web有差异，其实只
 
 app中，设置样式只有内联样式即style属性和class属性这两种方式。它们遵循以下规则：
 
-
 - 内联样式(即style属性)优先级高于class选择器
 
 - 单 class 选择器的覆盖顺序在 App 与 Web、小程序之间存在差异。[详见单 class 的书写顺序与定义顺序](#single-class-order)。
@@ -266,7 +239,7 @@ app平台目前支持url()、rgb()、rgba()、var()、env()、calc()。[详见](
 
 ## 字体图标注意
 
-app平台由于暂不支持伪元素，字体图标需使用unicode直显方式。[详见](./common/at-rules.md)
+app平台由于暂不支持::before、::after伪元素，字体图标需使用unicode直显方式。[详见](./common/at-rules.md)
 
 ## css样式重置 @css-reset
 

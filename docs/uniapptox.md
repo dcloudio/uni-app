@@ -8,13 +8,13 @@ uni-app迁移到uni-app x，是一个大型工程。
 
 ### 1. 改造flex布局
 
-通过[uni-agent](https://doc.dcloud.net.cn/uni-app-x/ai/)，把`uni-app`项目全部改造成`flex`布局，不使用`block`布局和`grid`布局。并且显式设置flex-direct，不依赖默认方向。如果你的页面已经全都是`nvue`，那么可以跳过这个步骤。
+通过[uni-agent](https://doc.dcloud.net.cn/uni-app-x/ai/)，把`uni-app`项目全部改造成`flex`布局，不使用`block`布局。从HBuilder 5.41起也可以使用`grid`布局。使用flex注意显式设置flex-direct，不依赖默认方向。如果你的页面已经全都是`nvue`，那么可以跳过这个步骤。
 
 做完后先在`uni-app`项目下检查是否正常。
 
 ### 2. 检查文字层级及样式
 
-虽然`uni-app`也要求文字写在`text`组件中，但很多代码实际没做到，它利用了`web`的文字样式继承特性。这在`uni-app x`下会失效。需要严格把文字包裹在`text`组件中，并且样式不从父继承。
+虽然`uni-app`也要求文字写在`text`组件中，但很多代码实际没做到，并且把文字样式设在了view上利用了`web`的文字样式继承特性。这在`uni-app x`下会失效。需要严格把文字包裹在`text`组件中，并且样式不从父继承。
 
 做完后先在`uni-app`下检查是否正常。
 
@@ -132,7 +132,7 @@ uni-app x多了一批内置组件。loading、list-view、waterflow、sticky-hea
 - uni-app的video组件可以播放flv视频、支持 rtmp/rtsp 协议。但在uni-app x中，这些功能被转移到了live-player组件中。
 - canvas组件：uni-app 的 canvas 使用了微信小程序的旧版规范，和 W3C 规范有差异。微信小程序新版的 canvas 规范已经与 W3C 规范拉齐。uni-app x 中仅支持微信小程序的新版规范。
 - map组件：uni-app 内置支持高德地图、腾讯地图、百度地图。uni-app x 只内置了腾讯地图，高德地图需使用官方插件[uni-amap](https://ext.dcloud.net.cn/plugin?id=25947)，百度地图需在插件市场搜索。
-- uni-app x不再支持movable-view的组件，可以在touchmove中使用UniElement.style?.setProperty('transform', 'translate(' + x + 'px,' + y + 'px)')来高性能拖动组件。该写法兼容小程序。参考[示例](https://gitcode.com/dcloud/hello-uni-app-x/blob/alpha/pages/component/global-events/touch-events.uvue)
+- uni-app x的movable-view组件需要HBuilder 5.41+。之前的版本可以在touchmove中使用UniElement.style?.setProperty('transform', 'translate(' + x + 'px,' + y + 'px)')来高性能拖动组件。该写法兼容小程序。参考[示例](https://gitcode.com/dcloud/hello-uni-app-x/blob/alpha/pages/component/global-events/touch-events.uvue)
 
 ### 10. 升级或改造前端库
 
