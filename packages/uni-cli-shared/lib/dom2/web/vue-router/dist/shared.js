@@ -56,10 +56,11 @@ function mergeOptions(defaults, partialOptions) {
 * details (`fix`, `sources`, `docs`) follow with `├▶`/`╰▶` connectors.
 */
 function formatDiagnostic(diagnostic) {
+	var _diagnostic$sources;
 	const header = `[${diagnostic.name}] ${diagnostic.message}`;
 	const details = [];
 	if (diagnostic.fix) details.push(`fix: ${diagnostic.fix}`);
-	if (diagnostic.sources?.length) details.push(`sources: ${diagnostic.sources.join(", ")}`);
+	if ((_diagnostic$sources = diagnostic.sources) === null || _diagnostic$sources === void 0 ? void 0 : _diagnostic$sources.length) details.push(`sources: ${diagnostic.sources.join(", ")}`);
 	if (diagnostic.docs) details.push(`see: ${diagnostic.docs}`);
 	if (details.length === 0) return header;
 	return [header, ...details.map((detail, i) => {
@@ -114,7 +115,7 @@ var Diagnostic = class Diagnostic extends Error {
 		this.fix = init.fix;
 		this.sources = init.sources;
 		this.data = init.data;
-		captureStackTrace?.(this, captureFrom);
+		captureStackTrace === null || captureStackTrace === void 0 || captureStackTrace(this, captureFrom);
 	}
 	/**
 	* Converts the diagnostic into a serializable structured object.
@@ -141,7 +142,7 @@ var Diagnostic = class Diagnostic extends Error {
 * @internal
 */
 function deriveDocs(docsBase, code) {
-	return typeof docsBase === "string" ? `${docsBase}/${code.toLowerCase()}` : docsBase?.(code);
+	return typeof docsBase === "string" ? `${docsBase}/${code.toLowerCase()}` : docsBase === null || docsBase === void 0 ? void 0 : docsBase(code);
 }
 /**
 * Runtime of {@link Diagnostics.is}: matches diagnostics tagged with `id`.
@@ -156,7 +157,8 @@ const createRegistryIs = (id) => (error) => error instanceof Diagnostic && id in
 */
 /* @__NO_SIDE_EFFECTS__ */
 function defineDiagnostics(options) {
-	const reporters = options.reporters ?? [];
+	var _options$reporters;
+	const reporters = (_options$reporters = options.reporters) !== null && _options$reporters !== void 0 ? _options$reporters : [];
 	const id = Symbol();
 	const result = Object.defineProperty({}, "is", { value: createRegistryIs(id) });
 	const { docsBase } = options;
@@ -460,7 +462,7 @@ const diagnostics = /*#__PURE__*/ defineDiagnostics({
 				let to;
 				try {
 					to = p.to === void 0 ? "undefined" : JSON.stringify(p.to);
-				} catch {
+				} catch (_unused) {
 					to = String(p.to);
 				}
 				return `Invalid value for prop "to" in useLink()\n- to: ${to}`;
@@ -723,7 +725,7 @@ function decode(text) {
 	if (text == null) return null;
 	try {
 		return decodeURIComponent("" + text);
-	} catch {
+	} catch (_unused) {
 		process.env.NODE_ENV !== "production" && diagnostics.VUE_ROUTER_R0080({ text: "" + text });
 	}
 	return "" + text;
@@ -991,7 +993,8 @@ function useLink(props) {
 	const isExactActive = computed(() => activeRecordIndex.value > -1 && activeRecordIndex.value === currentRoute.matched.length - 1 && isSameRouteLocationParams(currentRoute.params, route.value.params));
 	function navigate(e = {}) {
 		if (shouldHandleLinkClick(e)) {
-			e.preventDefault?.();
+			var _e$preventDefault;
+			(_e$preventDefault = e.preventDefault) === null || _e$preventDefault === void 0 || _e$preventDefault.call(e);
 			const p = router[unref(props.replace) ? "replace" : "push"](unref(props.to)).catch(noop);
 			if (props.viewTransition && typeof document !== "undefined" && "startViewTransition" in document) document.startViewTransition(() => p);
 			return p;
@@ -1081,7 +1084,8 @@ const BLANK_TARGET_RE = /\b_blank\b/i;
 * @internal no semver guarantee, can change in any release
 */
 function shouldHandleLinkClick(e, el = e.currentTarget) {
-	return !(e.metaKey || e.altKey || e.ctrlKey || e.shiftKey || e.defaultPrevented || e.button || BLANK_TARGET_RE.test(el?.getAttribute?.("target") || ""));
+	var _getAttribute;
+	return !(e.metaKey || e.altKey || e.ctrlKey || e.shiftKey || e.defaultPrevented || e.button || BLANK_TARGET_RE.test((el === null || el === void 0 || (_getAttribute = el.getAttribute) === null || _getAttribute === void 0 ? void 0 : _getAttribute.call(el, "target")) || ""));
 }
 /** @internal */
 function includesParams(outer, inner) {
@@ -1213,8 +1217,9 @@ const RouterViewImpl = /*#__PURE__*/ defineComponent({
 			const onVnodeSettled = (vnode) => {
 				if (__VUE_OPTIONS_API__ && matchedRoute.instances) matchedRoute.instances[currentName] = viewRef.value;
 				nextTick(() => {
+					var _vnode$el;
 					while (!vnode.el && vnode.component) vnode = vnode.component.subTree;
-					if (vnode.el?.getRootNode() === app._container.getRootNode()) settle(route);
+					if (((_vnode$el = vnode.el) === null || _vnode$el === void 0 ? void 0 : _vnode$el.getRootNode()) === app._container.getRootNode()) settle(route);
 				});
 			};
 			const routePropsOption = matchedRoute.props[currentName];

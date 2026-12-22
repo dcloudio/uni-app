@@ -71,7 +71,7 @@ function scrollToPosition(position) {
 					diagnostics.VUE_ROUTER_R0040({ el: position.el });
 					return;
 				}
-			} catch {
+			} catch (_unused) {
 				diagnostics.VUE_ROUTER_R0041({ el: position.el });
 				return;
 			}
@@ -94,7 +94,7 @@ const SCROLL_KEY = "vue-router:scroll";
 function readScrollPositions() {
 	try {
 		return assign({}, JSON.parse(sessionStorage[SCROLL_KEY]));
-	} catch {
+	} catch (_unused2) {
 		return {};
 	}
 }
@@ -102,10 +102,11 @@ const scrollPositions = /*#__PURE__*/ readScrollPositions();
 function persistScrollPositions() {
 	try {
 		sessionStorage[SCROLL_KEY] = JSON.stringify(scrollPositions);
-	} catch {}
+	} catch (_unused3) {}
 }
 function getScrollKey(path, delta) {
-	const position = history.state?.position ?? window.navigation?.currentEntry?.index;
+	var _history$state$positi, _history$state, _window$navigation;
+	const position = (_history$state$positi = (_history$state = history.state) === null || _history$state === void 0 ? void 0 : _history$state.position) !== null && _history$state$positi !== void 0 ? _history$state$positi : (_window$navigation = window.navigation) === null || _window$navigation === void 0 || (_window$navigation = _window$navigation.currentEntry) === null || _window$navigation === void 0 ? void 0 : _window$navigation.index;
 	return (position == null ? -1 : position - delta) + path;
 }
 /**
@@ -451,7 +452,7 @@ function tokenizePath(path) {
 	function consumeBuffer() {
 		if (!buffer) return;
 		const lastToken = segment[segment.length - 1];
-		if (lastToken?.type === 1 && lastToken.repeatable) throw process.env.NODE_ENV !== "production" ? diagnostics.VUE_ROUTER_R0131({
+		if ((lastToken === null || lastToken === void 0 ? void 0 : lastToken.type) === 1 && lastToken.repeatable) throw process.env.NODE_ENV !== "production" ? diagnostics.VUE_ROUTER_R0131({
 			param: lastToken.value,
 			path
 		}) : /* @__PURE__ */ new SyntaxError(`Invalid path "${path}"`);
@@ -1016,7 +1017,7 @@ function applyNullishParams(matcher, params, inheritedParams) {
 				});
 			} else {
 				delete params[name];
-				if (process.env.NODE_ENV !== "production" && value === void 0 && key?.optional) diagnostics.VUE_ROUTER_R0122({
+				if (process.env.NODE_ENV !== "production" && value === void 0 && (key === null || key === void 0 ? void 0 : key.optional)) diagnostics.VUE_ROUTER_R0122({
 					param: name,
 					value: "undefined"
 				});
