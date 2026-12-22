@@ -194,7 +194,7 @@ describe('Slider 原生根节点的专有 Element API', () => {
       el.querySelector('[role=slider]').getAttribute('aria-valuenow')
     ).toBe('50')
     expect(el.querySelector('span[uni-text]').textContent).toBe('50')
-    expect(el.querySelector('.slider-track-fill').style.transform).toBe(
+    expect(el.querySelector('.uni-slider-track-fill').style.transform).toBe(
       `scaleX(${(50 - 10) / (95 - 10)})`
     )
     expect(change).not.toHaveBeenCalled()
