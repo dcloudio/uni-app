@@ -572,9 +572,10 @@ if (
     platformStat || {}
   )
 
-  // 始终注入完整 manifest.uniStatistics；enable 仅控制是否自动 import
+  // 缺省关闭调试，仅接受 manifest 中显式配置的 true。
+  uniStatistics.debug = uniStatistics.debug === true
   process.env.UNI_STATISTICS_CONFIG = JSON.stringify(uniStatistics)
-  process.env.UNI_STAT_DEBUG = uniStatistics.debug === true ? 'true' : 'false'
+  process.env.UNI_STAT_DEBUG = String(uniStatistics.debug)
 
   if (shouldAutoImportStatRuntime(rootStat, platformStat)) {
     const statType = resolveUniStatType(uniStatistics)
@@ -593,7 +594,7 @@ if (
       }
     } else {
       logStatEnabledTip(platform, statType)
-      if (statType === 'private') {
+      if (statType === 'private' && (process.env.NODE_ENV !== 'development' || uniStatistics.debug)) {
         uniStatLog(STAT_PRIVATE_ANDROID_WARN)
       }
     }

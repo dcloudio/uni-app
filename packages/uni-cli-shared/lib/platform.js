@@ -213,6 +213,10 @@ module.exports = {
     if (!process.env.UNI_USING_STAT) {
       return ''
     }
+    if (process.env.NODE_ENV === 'development' && process.env.UNI_STAT_DEBUG !== 'true') {
+      // 开发关闭采集时仍允许业务调用 uni.report。
+      return 'if (typeof uni.report !== "function") { uni.report = function () {}; }\n'
+    }
     return process.env.UNI_USING_STAT === 'private'
       ? 'import \'@dcloudio/uni-stat/dist/uni-cloud-stat.es.js\';'
       : 'import \'@dcloudio/uni-stat/dist/uni-stat-public.es.js\';'
