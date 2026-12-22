@@ -48,6 +48,7 @@ uni-app x 的组件和API，大多是uvue、uts开发的。和开发者做的uts
 - 安医达：[Android](https://appgallery.huawei.com/app/C114809501)、[iOS](https://apps.apple.com/cn/app/%E5%AE%89%E5%8C%BB%E8%BE%BE/id6749573798)、[鸿蒙](https://appgallery.huawei.com/app/detail?id=com.anyidahm.app)、微信小程序搜索"安医达"
 - 豆豆饭：[Android](https://appgallery.huawei.com/app/C105052523)、[iOS](https://apps.apple.com/cn/app/%E8%B1%86%E8%B1%86%E9%A5%AD/id1597389584?uo=4)
 - U易：[Android](https://sj.qq.com/appdetail/com.zdtc.ue.school)、[iOS](https://apps.apple.com/cn/app/u%E6%98%93-%E7%94%A8%E7%A7%91%E6%8A%80%E5%88%9B%E9%80%A0%E6%99%BA%E6%85%A7%E6%A0%A1%E5%9B%AD%E6%9C%8D%E5%8A%A1%E5%B9%B3%E5%8F%B0/id1267759713)
+- 心智青：[Android](https://appgallery.huawei.com/app/C117360381)、[iOS](https://apps.apple.com/cn/app/%E5%BF%83%E6%99%BA%E9%9D%92/id6761822496?uo=4)
 - 万象八字：[Android](https://appgallery.huawei.com/app/C115905187)、[iOS](https://apps.apple.com/cn/app/%E4%B8%87%E8%B1%A1%E5%85%AB%E5%AD%97/id6746738853)
 - 四大认证备考神器：[Andoird](https://sj.qq.com/appdetail/uni.UNIB5F0C16)、[iOS](https://apps.apple.com/cn/app/%E5%9B%9B%E5%A4%A7%E8%AE%A4%E8%AF%81%E5%A4%87%E8%80%83%E7%A5%9E%E5%99%A8/id6455939352)、[鸿蒙](https://appgallery.huawei.com/app/detail?id=uni.beikaoshenqi.huawei)、微信小程序搜索"四大认证备考神器"
 - HOBBY STOCKS：[Android](https://appgallery.huawei.com/app/C104833681)、[iOS](https://apps.apple.com/cn/app/hobby-stocks/id1590112419?uo=4)
@@ -56,6 +57,8 @@ uni-app x 的组件和API，大多是uvue、uts开发的。和开发者做的uts
 - 原木计算器：[Android](https://appgallery.huawei.com/app/C103823161)、[iOS](https://apps.apple.com/cn/app/%E5%8E%9F%E6%9C%A8%E8%AE%A1%E7%AE%97%E5%99%A8/id1552185367?uo=4)
 - 赢商网：[Android](https://appgallery.huawei.com/app/C104250739)、[iOS](https://apps.apple.com/cn/app/%E8%B5%A2%E5%95%86%E7%BD%91-%E9%9B%B6%E5%94%AE%E5%95%86%E4%B8%9A%E4%B8%80%E7%AB%99%E5%BC%8F%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0/id1562611835?uo=4)
 - 终吉律师工作台：[Andoird](https://appgallery.huawei.com/app/C108211623)、[iOS](https://apps.apple.com/cn/app/%E7%BB%88%E5%90%89%E5%BE%8B%E5%B8%88%E5%B7%A5%E4%BD%9C%E5%8F%B0/id6449351200?uo=4)
+- 轻知识：[Android](https://sj.qq.com/appdetail/com.xiya.duibai)
+- 南乔木：[Android](https://appgallery.huawei.com/app/C107570431)
 ### 其他
 - 黔警通：[Android](https://sj.qq.com/appdetail/com.qxnga.qjt)、[鸿蒙](https://appgallery.huawei.com/app/detail?id=hmos.com.qxnga.qjt)
 - 发票匣：[Android](https://sj.qq.com/appdetail/com.juxiang.fapiaoxia)、[iOS](https://apps.apple.com/cn/app/%E5%8F%91%E7%A5%A8%E5%8C%A3/id6593679748)、[鸿蒙](https://appgallery.huawei.com/app/detail?id=com.juxiang.hfapiaoxia&amp;channelId=SHARE&amp;source=appshare)
@@ -277,7 +280,21 @@ uni-app x 的组件和API，大多是uvue、uts开发的。和开发者做的uts
 - 车熊熊：[iOS](https://apps.apple.com/cn/app/%E8%BD%A6%E7%86%8A%E7%86%8A/id6824820880?uo=4)
 - 数字恒坤：[Android](https://app.mi.com/details?id=digital.hk.oa.system)、[iOS](https://apps.apple.com/cn/app/%E6%95%B0%E5%AD%97%E6%81%92%E5%9D%A4/id6839932299?uo=4)
 - 腾云商旅AI：[iOS](https://apps.apple.com/cn/app/%E8%85%BE%E4%BA%91%E5%95%86%E6%97%85ai/id6759696594?uo=4)
-
+- 牛劲小英：[Android](https://app.so.com/detail/index?pname=com.qianfeng.qianfengapp&id=4591679)、[iOS](https://apps.apple.com/cn/app/%E7%89%9B%E5%8A%B2%E5%B0%8F%E8%8B%B1/id1509670731?uo=4)
+- 职教掌上校园：[Android](https://appgallery.huawei.com/app/C109514517)、[iOS](https://apps.apple.com/cn/app/%E8%81%8C%E6%95%99%E6%8E%8C%E4%B8%8A%E6%A0%A1%E5%9B%AD/id6473465648?uo=4)
+- 智消云管家：[Android](https://appgallery.huawei.com/app/C111525635)、[iOS](https://apps.apple.com/cn/app/%E6%99%BA%E6%B6%88%E4%BA%91%E7%AE%A1%E5%AE%B6/id6499505198?uo=4)、[鸿蒙](https://appgallery.huawei.com/app/detail?id=com.jbufa.iot3.hmos)
+- 英语刷题宝：[Android](https://appgallery.huawei.com/app/C115765481)、[iOS](https://apps.apple.com/cn/app/%E8%8B%B1%E8%AF%AD%E5%88%B7%E9%A2%98%E5%AE%9D/id6755047915?uo=4)、[鸿蒙](https://appgallery.huawei.com/app/detail?id=com.xuezhuosoft.shuatibao.ho)
+- 极分台球计分器：[Android](https://appgallery.huawei.com/app/C118501353)、[iOS](https://apps.apple.com/cn/app/%E6%9E%81%E5%88%86%E5%8F%B0%E7%90%83%E8%AE%A1%E5%88%86%E5%99%A8/id6810722183?uo=4)
+- 推巴克：[Android](https://sj.qq.com/appdetail/com.tuibake.www)
+- 怡宁网院平台医生：[Android](https://appgallery.huawei.com/app/C114827875)、[iOS](https://apps.apple.com/cn/app/%E6%80%A1%E5%AE%81%E7%BD%91%E9%99%A2%E5%B9%B3%E5%8F%B0%E5%8C%BB%E7%94%9F/id1625260624?uo=4)、[鸿蒙](https://appgallery.huawei.com/app/detail?id=com.hlwxm.hlwxmMedicalCare.construction)
+- 智量万象宝：[Android](https://appgallery.huawei.com/app/C120057773)
+- 雷鸟跑腿：[Android](https://appgallery.huawei.com/app/C118161785)
+- 腾云商旅AI：[Android](https://appgallery.huawei.com/app/C117372645)、[iOS](https://apps.apple.com/cn/app/%E8%85%BE%E4%BA%91%E5%95%86%E6%97%85ai/id6759696594?uo=4)
+- 全景内蒙古：[Android](https://sj.qq.com/appdetail/com.app.qjnmg)
+- 声仪智信：[iOS](https://apps.apple.com/cn/app/%E5%A3%B0%E4%BB%AA%E6%99%BA%E4%BF%A1/id1609035641?uo=4)
+- 信丰寄递企业版：[iOS](https://apps.apple.com/cn/app/%E4%BF%A1%E4%B8%B0%E5%AF%84%E9%80%92%E4%BC%81%E4%B8%9A%E7%89%88/id6817223098?uo=4)
+- 利民巧匠工程师版：[Android](https://appgallery.huawei.com/app/C119081357)、[iOS](https://apps.apple.com/cn/app/%E5%88%A9%E6%B0%91%E5%B7%A7%E5%8C%A0%E5%B7%A5%E7%A8%8B%E5%B8%88%E7%89%88/id6828302462?uo=4)
+- 智消云管家：[iOS](https://apps.apple.com/cn/app/%E6%99%BA%E6%B6%88%E4%BA%91%E7%AE%A1%E5%AE%B6/id6499505198?uo=4)
 
 由于 uni-app x 没有运行时数据采集，所以DCloud并不知道哪些开发者在真实使用uni-app x。\
 希望大型开发者，能主动给本文档提交pr，贡献案例，帮助uni-app x生态发展。
