@@ -181,6 +181,7 @@ describe('test: createThemeSnapshots', () => {
 
   beforeEach(() => {
     mockInitRouteOptions.mockReset()
+    delete (global.__uniConfig as any).pageSelectorBackgroundColor
   })
 
   it('only registers page and tabBar styles that differ between themes', () => {
@@ -413,6 +414,170 @@ describe('test: createThemeSnapshots', () => {
           dark: { backgroundColorContent: '#000000' },
         },
       },
+    })
+  })
+
+  const route = 'pages/index/index'
+  const colors = { light: '#f2f2f7', dark: '#191919' }
+  const theme = { light: { bg: '#fff' }, dark: { bg: '#222' } }
+
+  function backgroundSnapshots(
+    selectors: object,
+    backgroundColorContent?: string,
+    themeConfig?: UniApp.ThemeJson
+  ) {
+    ;(global.__uniConfig as any).pageSelectorBackgroundColor = selectors
+    const meta = { route, backgroundColorContent } as UniApp.PageRouteMeta
+    mockInitRouteOptions.mockReturnValue({ meta: { ...meta } })
+    return createThemeSnapshots([{ path: '/' + route, meta }], themeConfig)
+      ?.pages[route]
+  }
+
+  it('没有 theme.json 时全局 page 只注册一份，路由不重复保存背景', () => {
+    ;(global.__uniConfig as any).pageSelectorBackgroundColor = {
+      global: colors,
+    }
+    const routes = Array.from({ length: 100 }, (_, i) => ({
+      path: '/pages/' + i,
+      meta: { route: 'pages/' + i } as UniApp.PageRouteMeta,
+    }))
+    expect(createThemeSnapshots(routes)).toEqual({
+      globalBackgroundColorContent: colors,
+      pages: {},
+    })
+    expect(mockInitRouteOptions).not.toHaveBeenCalled()
+  })
+
+  it('固定页面背景阻止全局动态背景覆盖', () => {
+    expect(
+      backgroundSnapshots({
+        global: colors,
+        pages: { [route]: { light: '#abc', dark: '#abc' } },
+      })
+    ).toEqual({ light: {}, dark: {}, ignoreGlobalBackgroundColorContent: true })
+  })
+
+  it('覆盖变量产生的全局背景变化只属于普通页', () => {
+    expect(
+      backgroundSnapshots({
+        global: colors,
+        pages: { [route]: { inherited: { dark: '#555' } } },
+      })
+    ).toEqual({
+      light: { backgroundColorContent: colors.light },
+      dark: { backgroundColorContent: '#555' },
+      preserveDialogBackgroundColorContent: true,
+    })
+  })
+
+  it('页面 page 同时覆盖普通页和弹窗的主题配置', () => {
+    expect(
+      backgroundSnapshots(
+        { global: colors, pages: { [route]: { light: '#abc', dark: '#123' } } },
+        '@bg',
+        theme
+      )
+    ).toEqual({
+      light: { backgroundColorContent: '#abc' },
+      dark: { backgroundColorContent: '#123' },
+    })
+  })
+
+  it('全局 page 优先于页面 @变量，弹窗仍使用页面 @变量', () => {
+    expect(backgroundSnapshots({ global: colors }, '@bg', theme)).toEqual({
+      light: {
+        dialogBackgroundColorContent: '#fff',
+      },
+      dark: {
+        dialogBackgroundColorContent: '#222',
+      },
+    })
+  })
+
+  it('普通页固定背景时只更新有主题差异的弹窗', () => {
+    const fixed = { light: '#abc', dark: '#abc' }
+    expect(backgroundSnapshots({ global: fixed }, '@bg', theme)).toEqual({
+      light: { dialogBackgroundColorContent: '#fff' },
+      dark: { dialogBackgroundColorContent: '#222' },
+    })
+    expect(
+      backgroundSnapshots({ pages: { [route]: fixed } }, '@bg', theme)
+    ).toBeUndefined()
+  })
+
+  it('页面仅声明暗色背景时，浅色分别恢复全局 page 和弹窗透明底色', () => {
+    expect(
+      backgroundSnapshots({
+        global: colors,
+        pages: { [route]: { dark: '#123' } },
+      })
+    ).toEqual({
+      light: {
+        backgroundColorContent: colors.light,
+        dialogBackgroundColorContent: 'transparent',
+      },
+      dark: {
+        backgroundColorContent: '#123',
+        dialogBackgroundColorContent: '#123',
+      },
+    })
+  })
+
+  it('单侧主题选择器切回时恢复页面静态配置', () => {
+    expect(backgroundSnapshots({ global: { dark: '#123' } }, '#abc')).toEqual({
+      light: { backgroundColorContent: '#abc' },
+      dark: { backgroundColorContent: '#123' },
+      preserveDialogBackgroundColorContent: true,
+    })
+  })
+
+  it('仅浅色声明全局 page 背景时，暗色恢复默认底色', () => {
+    ;(global.__uniConfig as any).pageSelectorBackgroundColor = {
+      global: { light: '#abc' },
+    }
+    expect(
+      createThemeSnapshots([
+        { path: '/' + route, meta: { route } as UniApp.PageRouteMeta },
+      ])
+    ).toEqual({
+      globalBackgroundColorContent: { light: '#abc', dark: null },
+      pages: {},
+    })
+  })
+
+  it('页面仅声明暗色背景时，浅色恢复原生默认底色和弹窗透明底色', () => {
+    expect(
+      backgroundSnapshots({ pages: { [route]: { dark: '#123' } } })
+    ).toEqual({
+      light: {
+        backgroundColorContent: null,
+        dialogBackgroundColorContent: 'transparent',
+      },
+      dark: {
+        backgroundColorContent: '#123',
+        dialogBackgroundColorContent: '#123',
+      },
+    })
+  })
+
+  it('页面 page 固定背景屏蔽全局 @变量，仍保留导航栏主题更新', () => {
+    ;(global.__uniConfig as any).pageSelectorBackgroundColor = {
+      pages: { [route]: { light: '#abc', dark: '#abc' } },
+    }
+    mockInitRouteOptions.mockReturnValue({
+      meta: {
+        backgroundColorContent: '@bg',
+        navigationBarBackgroundColor: '@bg',
+      },
+    })
+    expect(
+      createThemeSnapshots(
+        [{ path: '/' + route, meta: { route } as UniApp.PageRouteMeta }],
+        theme
+      )?.pages[route]
+    ).toEqual({
+      light: { navigationBarBackgroundColor: '#fff' },
+      dark: { navigationBarBackgroundColor: '#222' },
     })
   })
 

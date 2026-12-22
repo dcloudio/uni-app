@@ -4,7 +4,10 @@ import {
   getPage$BasePage,
 } from '../../service/framework/page/getCurrentPages'
 import { getTabBar } from './app/tabBar'
-import { parsePageStyle } from './page/register'
+import {
+  parsePageStyle,
+  resolvePageSelectorBackgroundColor,
+} from './page/register'
 import { initRouteOptions } from '../../service/framework/page/routeOptions'
 import { fixBorderStyle } from './app/utils'
 import type { UTSJSONObject } from '@dcloudio/uni-shared'
@@ -23,9 +26,13 @@ interface ThemeVariants {
   light: ThemeStyleSnapshot
   dark: ThemeStyleSnapshot
   preserveDialogBackgroundColorContent?: true
+  ignoreGlobalBackgroundColorContent?: true
 }
 
+type BackgroundColors = Record<IThemeMode, string | null>
+
 interface AppThemeConfig {
+  globalBackgroundColorContent?: BackgroundColors
   pages: Record<string, ThemeVariants>
   tabBar?: ThemeVariants
 }
@@ -244,8 +251,9 @@ function createThemeVariants(
     return null
   }
 
-  const light = JSON.parse(JSON.stringify(snapshot)) as ThemeStyleSnapshot
-  const dark = JSON.parse(JSON.stringify(snapshot)) as ThemeStyleSnapshot
+  const json = JSON.stringify(snapshot)
+  const light = JSON.parse(json) as ThemeStyleSnapshot
+  const dark = JSON.parse(json) as ThemeStyleSnapshot
   normalizeStyles(light, themeConfig.light || {})
   normalizeStyles(dark, themeConfig.dark || {})
   // 页面创建时已确定 default/custom；动态主题暂不切换导航栏类型。
@@ -257,6 +265,64 @@ function createThemeVariants(
   return { light, dark }
 }
 
+function resolveBackground(
+  value: string | undefined,
+  theme: UniApp.ThemeJson | undefined
+): BackgroundColors {
+  if (value?.startsWith(THEME_KEY_PREFIX)) {
+    const key = value.slice(1)
+    return {
+      light: theme?.light?.[key] ?? value,
+      dark: theme?.dark?.[key] ?? value,
+    }
+  }
+  return { light: value ?? null, dark: value ?? null }
+}
+
+function applyPageBackground(
+  variants: ThemeVariants | null,
+  route: string,
+  configured: BackgroundColors,
+  hasPageBackground: boolean,
+  global?: BackgroundColors
+): ThemeVariants | null {
+  // 与创建页面一致：page 选择器优先于 pages.json（包括 @变量），弹窗排除两类全局背景。
+  const light =
+    resolvePageSelectorBackgroundColor(route, 'light') ?? configured.light
+  const dark =
+    resolvePageSelectorBackgroundColor(route, 'dark') ?? configured.dark
+  const dialogLight =
+    resolvePageSelectorBackgroundColor(route, 'light', false) ??
+    (hasPageBackground ? configured.light : 'transparent')
+  const dialogDark =
+    resolvePageSelectorBackgroundColor(route, 'dark', false) ??
+    (hasPageBackground ? configured.dark : 'transparent')
+
+  // 全局动态背景只注册一次。页面固定色已在创建时生效，切换时须阻止全局覆盖。
+  const hasOwnChange =
+    light !== dark && (light !== global?.light || dark !== global?.dark)
+  if (hasOwnChange) {
+    variants ??= { light: {}, dark: {} }
+    variants.light.backgroundColorContent = light
+    variants.dark.backgroundColorContent = dark
+    if (dialogLight === dialogDark) {
+      variants.preserveDialogBackgroundColorContent = true
+    }
+  } else if (global && light === dark) {
+    variants ??= { light: {}, dark: {} }
+    variants.ignoreGlobalBackgroundColorContent = true
+  }
+  if (
+    dialogLight !== dialogDark &&
+    (!hasOwnChange || dialogLight !== light || dialogDark !== dark)
+  ) {
+    variants ??= { light: {}, dark: {} }
+    variants.light.dialogBackgroundColorContent = dialogLight
+    variants.dark.dialogBackgroundColorContent = dialogDark
+  }
+  return variants
+}
+
 export function createThemeSnapshots(
   routes: ReadonlyArray<Pick<UniApp.UniRoute, 'path' | 'meta'>> = __uniRoutes,
   themeConfig: UniApp.ThemeJson | undefined = __uniConfig.themeConfig,
@@ -264,44 +330,80 @@ export function createThemeSnapshots(
     | Record<string, unknown>
     | undefined = __uniConfig.getTabBarConfig()
 ): AppThemeConfig | undefined {
-  if (themeConfig == null) {
+  const colors = (__uniConfig as any).pageSelectorBackgroundColor
+  if (themeConfig == null && !colors) {
     return
   }
   const pages: Record<string, ThemeVariants> = {}
+  const result: AppThemeConfig = { pages }
+  // 单侧主题没有配置时用 null 恢复原生默认底色，省略字段会保留上一个主题的颜色。
+  const fallback = resolveBackground(
+    __uniConfig.globalStyle?.backgroundColorContent,
+    themeConfig
+  )
+  if (colors?.global) {
+    const light = colors.global.light ?? fallback.light
+    const dark = colors.global.dark ?? fallback.dark
+    if (light !== dark) result.globalBackgroundColorContent = { light, dark }
+  }
   routes.forEach((route) => {
     const routePath = route.meta.route || route.path.replace(/^\/+/, '')
-    const style = initRouteOptions(route.path, '').meta as unknown as Record<
-      string,
-      unknown
-    >
-    delete style.navigationBar
-    if (
-      Object.keys(style).some((key) => key.startsWith('navigation')) &&
-      style.navigationBarTextStyle !== 'custom' &&
-      !style.isQuit &&
-      routePath !== __uniConfig.realEntryPagePath
-    ) {
-      style.navigationBarAutoBackButton = true
-    }
-    const variants = createThemeVariants(style, themeConfig)
-    if (variants != null) {
+    const pageBackground = route.meta.backgroundColorContent
+    const pageSelector = colors?.pages?.[routePath]
+    const hasSelector = colors?.global || pageSelector
+    const needsBackground = pageSelector || (colors?.global && pageBackground)
+    if (!themeConfig && !needsBackground) return
+    let variants: ThemeVariants | null = null
+    if (themeConfig) {
+      const style = initRouteOptions(route.path, '').meta as unknown as Record<
+        string,
+        unknown
+      >
+      delete style.navigationBar
+      if (hasSelector) delete style.backgroundColorContent
       if (
-        !route.meta.backgroundColorContent &&
+        Object.keys(style).some((key) => key.startsWith('navigation')) &&
+        style.navigationBarTextStyle !== 'custom' &&
+        !style.isQuit &&
+        routePath !== __uniConfig.realEntryPagePath
+      ) {
+        style.navigationBarAutoBackButton = true
+      }
+      variants = createThemeVariants(style, themeConfig)
+      if (
+        !hasSelector &&
+        !pageBackground &&
+        variants &&
         'backgroundColorContent' in variants.light
       ) {
         variants.preserveDialogBackgroundColorContent = true
       }
-      pages[routePath] = variants
     }
+    if (needsBackground) {
+      variants = applyPageBackground(
+        variants,
+        routePath,
+        pageBackground
+          ? resolveBackground(pageBackground, themeConfig)
+          : fallback,
+        !!pageBackground,
+        result.globalBackgroundColorContent
+      )
+    }
+    if (variants) pages[routePath] = variants
   })
 
-  const tabBar = tabBarConfig
-    ? createThemeVariants(tabBarConfig, themeConfig) || undefined
-    : undefined
-  if (Object.keys(pages).length === 0 && tabBar == null) {
+  const tabBar =
+    themeConfig && tabBarConfig
+      ? createThemeVariants(tabBarConfig, themeConfig) || undefined
+      : undefined
+  if (
+    !result.globalBackgroundColorContent &&
+    Object.keys(pages).length === 0 &&
+    tabBar == null
+  ) {
     return
   }
-  const result: AppThemeConfig = { pages }
   if (tabBar != null) {
     result.tabBar = tabBar
   }
