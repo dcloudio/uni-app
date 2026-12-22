@@ -52,6 +52,18 @@ function getThemeColors(code: string, selector: string) {
 }
 
 describe('Web Vapor 独立组件样式', () => {
+  test.each([
+    ['framework/uvue-vapor.css', 'uni-app div:where([uni-rich-text])'],
+    ['../../uni-components/style/rich-text.css', 'uni-rich-text'],
+  ])('%s 中 RichText 默认允许长单词换行', (file, selector) => {
+    const css = postcss.parse(read(file))
+    const rule = css.nodes.find(
+      (node) => node.type === 'rule' && node.selector === selector
+    )
+    expect(rule?.toString()).toContain('overflow-wrap: break-word')
+    expect(rule?.toString()).toContain('word-wrap: break-word')
+  })
+
   test('框架入口不再全量加载组件内部样式', () => {
     const code = read('framework/uvue-vapor.css')
     expect(code).not.toMatch(/^\s*@import\b/m)

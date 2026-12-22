@@ -1,4 +1,9 @@
-uni-rich-text[selectable="true"] {
+uni-rich-text {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+uni-rich-text[selectable='true'] {
   user-select: text;
   -webkit-user-select: text;
 }
