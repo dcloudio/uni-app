@@ -2456,7 +2456,7 @@ function parsePageStyle(route) {
       style.set(key, routeMeta[key]);
     }
   });
-  var pageSelectorBackgroundColor = resolvePageSelectorBackgroundColor(routeMeta, theme, includeGlobalPageSelector);
+  var pageSelectorBackgroundColor = resolvePageSelectorBackgroundColor(routeMeta.route, theme, includeGlobalPageSelector);
   if (pageSelectorBackgroundColor !== void 0) {
     style.set("backgroundColorContent", pageSelectorBackgroundColor);
   }
@@ -2476,18 +2476,12 @@ function parsePageStyle(route) {
   }
   return style;
 }
-function resolvePageSelectorBackgroundColor(routeMeta, theme) {
-  var _resolvePageSelectorB;
+function resolvePageSelectorBackgroundColor(route, theme) {
+  var _colors$pages, _page$theme, _page$inherited$theme, _page$inherited, _colors$global;
   var includeGlobal = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : true;
-  var pageSelectorBackgroundColor = __uniConfig.pageSelectorBackgroundColor;
-  var pageColor = pageSelectorBackgroundColor && pageSelectorBackgroundColor.pages && pageSelectorBackgroundColor.pages[routeMeta.route];
-  var globalColor = pageSelectorBackgroundColor && pageSelectorBackgroundColor.global;
-  return (_resolvePageSelectorB = resolvePageSelectorBackgroundColorVariant(pageColor, theme)) !== null && _resolvePageSelectorB !== void 0 ? _resolvePageSelectorB : includeGlobal ? resolvePageSelectorBackgroundColorVariant(globalColor, theme) : void 0;
-}
-function resolvePageSelectorBackgroundColorVariant(value, theme) {
-  if (!value)
-    return void 0;
-  return value[theme];
+  var colors = __uniConfig.pageSelectorBackgroundColor;
+  var page = colors === null || colors === void 0 || (_colors$pages = colors.pages) === null || _colors$pages === void 0 ? void 0 : _colors$pages[route];
+  return (_page$theme = page === null || page === void 0 ? void 0 : page[theme]) !== null && _page$theme !== void 0 ? _page$theme : includeGlobal ? (_page$inherited$theme = page === null || page === void 0 || (_page$inherited = page.inherited) === null || _page$inherited === void 0 ? void 0 : _page$inherited[theme]) !== null && _page$inherited$theme !== void 0 ? _page$inherited$theme : colors === null || colors === void 0 || (_colors$global = colors.global) === null || _colors$global === void 0 ? void 0 : _colors$global[theme] : void 0;
 }
 function invokePageOnReady(pageComponentPublicInstance) {
   {
@@ -2618,7 +2612,7 @@ function registerDialogPage(_ref2, dialogPage, onCreated) {
   var id2 = genWebviewId();
   var routeOptions = initRouteOptions(path, openType);
   var pageStyle = parsePageStyle(routeOptions, false);
-  var pageSelectorBackgroundColor = resolvePageSelectorBackgroundColor(routeOptions.meta, getAppThemeFallbackOS(), false);
+  var pageSelectorBackgroundColor = resolvePageSelectorBackgroundColor(routeOptions.meta.route, getAppThemeFallbackOS(), false);
   var routePageMeta = (_uniRoutes$find = __uniRoutes.find((route2) => route2.path === path)) === null || _uniRoutes$find === void 0 ? void 0 : _uniRoutes$find.meta;
   if (!(routePageMeta !== null && routePageMeta !== void 0 && routePageMeta.navigationStyle)) {
     pageStyle.set("navigationStyle", "custom");
