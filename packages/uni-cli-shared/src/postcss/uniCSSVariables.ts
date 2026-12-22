@@ -1,14 +1,17 @@
 import type { Root } from 'postcss'
 
+export function getBuiltinCSSVariables(): {
+  default: Record<string, string>
+  dark: Record<string, string>
+} {
+  return require('../../lib/uni-spec.json')
+}
+
 export function createUniCSSVariables(
   selector: ':root' | 'page',
   source?: Root
 ): Root {
-  // 后续由统一数据源生成此 JSON；仅在需要输出默认变量时加载。
-  const variables: {
-    default: Record<string, string>
-    dark: Record<string, string>
-  } = require('../../lib/uni-spec.json')
+  const variables = getBuiltinCSSVariables()
   const defaults = { ...variables.default }
   const dark =
     process.env.VUE_APP_DARK_MODE === 'true' ? { ...variables.dark } : {}

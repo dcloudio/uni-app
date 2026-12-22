@@ -88,6 +88,7 @@ export function uniAppCssPrePlugin(): Plugin {
             bytes,
             messages,
             fontFaces,
+            appCSSVariables,
             pageSelectorBackgroundDeclarations,
           } = await parseCss(cssCode, {
             componentType: filename === 'App.uvue' ? 'app' : undefined,
@@ -97,7 +98,8 @@ export function uniAppCssPrePlugin(): Plugin {
           })
           collectPageSelectorBackgroundDeclarations(
             filename,
-            pageSelectorBackgroundDeclarations
+            pageSelectorBackgroundDeclarations,
+            appCSSVariables
           )
           if (isDom2 && fontFaces?.length) {
             const id = CSS_FILE_ID_MAP.get(filename)
