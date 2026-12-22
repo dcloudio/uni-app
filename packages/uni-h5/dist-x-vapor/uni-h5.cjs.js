@@ -7286,7 +7286,7 @@ const _sfc_main$m = /* @__PURE__ */ Vue.defineVaporComponent({
     Vue.renderEffect(() => {
       const _disabled = __props.disabled;
       Vue.setProp(n0, "tabindex", _disabled ? -1 : 0);
-      Vue.setClass(n0, Vue.unref(showPointer) ? "uni-label uni-label-pointer" : "uni-label", false, true);
+      Vue.setClass(n0, Vue.unref(classes)([Vue.unref(showPointer), "uni-label-pointer"]));
       Vue.setAttr(n0, "aria-disabled", _disabled);
     });
     Vue.setInsertionState(n0);

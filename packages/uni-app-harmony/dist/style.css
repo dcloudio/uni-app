@@ -534,7 +534,20 @@ uni-navigator[hidden] {
   color: inherit;
   cursor: pointer;
 }
-uni-rich-text[selectable="true"] {
+uni-rich-text {
+  color: #000000;
+  background-color: transparent;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+@media (prefers-color-scheme: dark) {
+  uni-rich-text {
+    color: #ffffff;
+  }
+}
+
+uni-rich-text[selectable='true'] {
   user-select: text;
   -webkit-user-select: text;
 }

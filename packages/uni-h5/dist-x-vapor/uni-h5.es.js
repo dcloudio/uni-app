@@ -15723,7 +15723,7 @@ const _sfc_main$u = /* @__PURE__ */ defineVaporComponent({
     renderEffect(() => {
       const _disabled = __props.disabled;
       setProp(n0, "tabindex", _disabled ? -1 : 0);
-      setClass(n0, unref(showPointer) ? "uni-label uni-label-pointer" : "uni-label", false, true);
+      setClass(n0, unref(classes)([unref(showPointer), "uni-label-pointer"]));
       setAttr(n0, "aria-disabled", _disabled);
     });
     setInsertionState(n0);
