@@ -21,11 +21,13 @@ describe('public runtime entry gate', () => {
   const originalNodeEnv = process.env.NODE_ENV
   const originalDebug = process.env.UNI_STAT_DEBUG
   const originalVapor = process.env.UNI_STAT_VAPOR
+  const originalUni = (globalThis as Record<string, unknown>).uni
 
   beforeEach(() => {
     jest.resetModules()
     jest.clearAllMocks()
     process.env.UNI_STAT_VAPOR = 'true'
+    ;(globalThis as Record<string, unknown>).uni = {}
   })
 
   afterAll(() => {
@@ -36,21 +38,34 @@ describe('public runtime entry gate', () => {
     restore('NODE_ENV', originalNodeEnv)
     restore('UNI_STAT_DEBUG', originalDebug)
     restore('UNI_STAT_VAPOR', originalVapor)
+    ;(globalThis as Record<string, unknown>).uni = originalUni
   })
 
   test.each([
+    ['development', undefined, false],
     ['development', 'false', false],
     ['development', 'true', true],
+    ['production', undefined, true],
     ['production', 'false', true],
-  ])('NODE_ENV=%s debug=%s 自动安装=%s', (nodeEnv, debug, expected) => {
-    env.NODE_ENV = nodeEnv
-    env.UNI_STAT_DEBUG = debug
+    ['production', 'true', true],
+  ] as const)(
+    'NODE_ENV=%s debug=%s 自动安装=%s',
+    (nodeEnv, debug, expected) => {
+      env.NODE_ENV = nodeEnv
+      if (debug === undefined) delete env.UNI_STAT_DEBUG
+      else env.UNI_STAT_DEBUG = debug
 
-    jest.isolateModules(() => {
-      require('../../../src/public/index')
-    })
+      jest.isolateModules(() => {
+        require('../../../src/public/index')
+      })
 
-    expect(mockInstallPublicStat).toHaveBeenCalledTimes(expected ? 1 : 0)
-    expect(mockVaporInstall).toHaveBeenCalledTimes(expected ? 1 : 0)
-  })
+      expect(mockInstallPublicStat).toHaveBeenCalledTimes(expected ? 1 : 0)
+      expect(mockVaporInstall).toHaveBeenCalledTimes(expected ? 1 : 0)
+      if (!expected) {
+        const report = (globalThis as Record<string, any>).uni.report
+        expect(typeof report).toBe('function')
+        expect(() => report('debug_probe', {})).not.toThrow()
+      }
+    }
+  )
 })
