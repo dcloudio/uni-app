@@ -15,7 +15,21 @@
 在uni_modules入口文件`index.generated.ets`内注册实人认证api。
 
 ::: preview
-> 蒸汽模式
+> 蒸汽模式JSVM运行时
+```typescript
+import { registerUniProvider, uni } from "@dcloudio/uni-app-x-vapor-runtime-jsvm";
+import { startFacialRecognitionVerify, getFacialRecognitionMetaInfo } from '@uni_modules/uni-facialverify'
+
+export function initUniModules() {
+  initUniExtApi();
+}
+
+function initUniExtApi() {
+  uni.startFacialRecognitionVerify = startFacialRecognitionVerify
+  uni.getFacialRecognitionMetaInfo = getFacialRecognitionMetaInfo
+}
+```
+> 蒸汽模式ArkTS运行时
 ```typescript
 import { registerUniProvider, uni } from "@dcloudio/uni-app-x-vapor-runtime";
 import { startFacialRecognitionVerify, getFacialRecognitionMetaInfo } from '@uni_modules/uni-facialverify'
