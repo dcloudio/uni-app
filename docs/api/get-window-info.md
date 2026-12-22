@@ -41,7 +41,7 @@
 | division | Array&lt;**UniRect**&gt; | 是 | Android: x; HarmonyOS: x<br/>Vapor: iOS: 5.41<br/>VDOM: iOS: x<br/>系统版本: Android: ; iOS: 27.1; HarmonyOS:  | 当前窗口内生效的分隔区域，例如折痕或铰链。坐标相对窗口左上角，单位为逻辑 px，范围包含系统要求的交互避让边距。没有有效分隔区域或平台不支持时返回空数组。<br/> |
 | screenCornerMetrics | [UTSJSONObject](/uts/buildin-object-api/utsjsonobject.md) | 否 | Android: x; HarmonyOS: x<br/>Vapor: iOS: 5.41<br/>VDOM: iOS: x | 当前屏幕四个圆角的几何信息，系统无法提供时为 null。<br/> |
 | foldState | string | 是 | Android: x; HarmonyOS: x<br/>Vapor: iOS: 5.41<br/>VDOM: iOS: x | 当前设备的折叠状态。folded 为折叠，unfolded 为展开，partiallyFolded 为半折叠。<br/>在 iOS 上，仅运行 iOS 27.1 及以上版本的折叠设备可提供实际折叠状态。<br/>普通 iPhone、较低版本的 iOS 或其他无法获取状态的情况均返回 unknown。<br/> |
-| navigationBarHeight | number | 是 | Android: x; HarmonyOS: x<br/>Vapor: iOS: 5.41<br/>VDOM: iOS: x | 默认导航栏在顶部安全区之外增加的高度，单位为逻辑 px。<br/>默认导航栏总高度为 safeAreaInsets.top + navigationBarHeight。<br/>iPhone Duo 的系统栏移到侧边时，按 Duo 自适应顶部占位计算。<br/> | 
+| navigationBarHeight | number | 是 | Android: 5.41; HarmonyOS: 5.41<br/>Vapor: iOS: 5.41<br/>VDOM: iOS: x | 默认导航栏在顶部安全区之外增加的高度，单位为逻辑 px。<br/>默认导航栏总高度为 safeAreaInsets.top + navigationBarHeight。<br/>iPhone Duo 的系统栏移到侧边时，按 Duo 自适应顶部占位计算。<br/> | 
 
 ##### safeArea 的属性描述
 

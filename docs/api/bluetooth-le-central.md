@@ -79,71 +79,71 @@ GATT 还区分 **客户端（Client）** 和 **服务端（Server）**：客户�
 [issues](<https://issues.dcloud.net.cn/?mid=api.device.bluetooth.bluetooth-ble.createBLEConnection>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-bluetooth>)
 
 
-创建 BLE 连接。
+创建 BLE 连接。HarmonyOS 要求在当前蓝牙适配器生命周期内已发现该设备，且 deviceId 仍然有效。对已连接的设备重复调用时，HarmonyOS 返回成功，Android 返回 1509007。
 
 ### createBLEConnection 兼容性 <Help /> 
 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.createBLEConnection.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=createBLEConnection&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | 5.41 |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **CreateBLEConnectionOptions** | 是 | Web: x; HarmonyOS: x | * |
+| options | **CreateBLEConnectionOptions** | 是 | Web: x | * |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙设备 ID。 |
-| timeout | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 连接超时时间，单位 ms；不传表示不会超时。 |
-| success | (result: [BLEOperationSuccess](#bleoperationsuccess-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用成功的回调函数。App 端的 success 回调结果不返回 errCode，该字段仅由微信小程序返回。 |
-| fail | (result: [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用失败的回调函数。 |
-| complete | (result: [BLEOperationSuccess](#bleoperationsuccess-values) \| [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用结束的回调函数，调用成功、失败都会执行。 | 
+| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙设备 ID。 |
+| timeout | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 连接超时时间，单位 ms；不传表示不会超时。 |
+| success | (result: [BLEOperationSuccess](#bleoperationsuccess-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用成功的回调函数。App 端的 success 回调结果不返回 errCode，该字段仅由微信小程序返回。 |
+| fail | (result: [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用失败的回调函数。 |
+| complete | (result: [BLEOperationSuccess](#bleoperationsuccess-values) \| [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用结束的回调函数，调用成功、失败都会执行。 | 
 
 #### BLEOperationSuccess 的属性值 @bleoperationsuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 调用结果信息。 |
-| errCode | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; HarmonyOS: x | 错误码<br/><br/>\| 错误码 \| 错误信息 \| 说明 \|<br/>\| - \| - \| - \|<br/>\| 0 \| ok \| 正常 \|<br/>\| -1 \| already connect \| 已连接 \|<br/>\| 10000 \| not init \| 未初始化蓝牙适配器 \|<br/>\| 10001 \| not available \| 当前蓝牙适配器不可用 \|<br/>\| 10002 \| no device \| 没有找到指定设备 \|<br/>\| 10003 \| connection fail \| 连接失败 \|<br/>\| 10004 \| no service \| 没有找到指定服务 \|<br/>\| 10005 \| no characteristic \| 没有找到指定特征 \|<br/>\| 10006 \| no connection \| 当前连接已断开 \|<br/>\| 10007 \| property not support \| 当前特征不支持此操作 \|<br/>\| 10008 \| system error \| 其余所有系统上报的异常 \|<br/>\| 10009 \| system not support \| Android 系统特有，系统版本低于 4.3 不支持 BLE \|<br/>\| 10012 \| operate time out \| 连接超时 \|<br/>\| 10013 \| invalid_data \| 连接 deviceId 为空或者是格式不正确 \|<br/> |
+| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 调用结果信息。 |
+| errCode | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 错误码<br/><br/>\| 错误码 \| 错误信息 \| 说明 \|<br/>\| - \| - \| - \|<br/>\| 0 \| ok \| 正常 \|<br/>\| -1 \| already connect \| 已连接 \|<br/>\| 10000 \| not init \| 未初始化蓝牙适配器 \|<br/>\| 10001 \| not available \| 当前蓝牙适配器不可用 \|<br/>\| 10002 \| no device \| 没有找到指定设备 \|<br/>\| 10003 \| connection fail \| 连接失败 \|<br/>\| 10004 \| no service \| 没有找到指定服务 \|<br/>\| 10005 \| no characteristic \| 没有找到指定特征 \|<br/>\| 10006 \| no connection \| 当前连接已断开 \|<br/>\| 10007 \| property not support \| 当前特征不支持此操作 \|<br/>\| 10008 \| system error \| 其余所有系统上报的异常 \|<br/>\| 10009 \| system not support \| Android 系统特有，系统版本低于 4.3 不支持 BLE \|<br/>\| 10012 \| operate time out \| 连接超时 \|<br/>\| 10013 \| invalid_data \| 连接 deviceId 为空或者是格式不正确 \|<br/> |
 
 #### BluetoothFail 的属性值 @bluetoothfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | uni 蓝牙适配器和 BLE 中心设备 API 可能返回的统一错误码。 |
-| mtu | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; HarmonyOS: x | 最终协商的 MTU 值。如果协商失败则无此参数。安卓客户端 8.0.9 开始支持。<br/> |
-| errSubject | string | 是 | Web: x; HarmonyOS: x | 统一错误主题（模块）名称 |
-| data | any | 否 | Web: x; HarmonyOS: x | 错误信息中包含的数据 |
+| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | uni 蓝牙适配器和 BLE 中心设备 API 可能返回的统一错误码。 |
+| mtu | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 最终协商的 MTU 值。如果协商失败则无此参数。安卓客户端 8.0.9 开始支持。<br/> |
+| errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
+| data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 | Web: x; HarmonyOS: x |  |
+| errMsg | string | 是 | Web: x |  |
 
 #### errCode 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1500101 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙适配器尚未初始化或运行时未就绪。  |
-| 1500102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前蓝牙适配器不可用（如重置中/状态未知）。  |
-| 1500103 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到对应的 Service。 |
-| 1500104 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 调用系统蓝牙能力失败，具体原因见 cause。 |
-| 1500105 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前平台或系统不支持该 BLE 能力或操作。 |
-| 1509000 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未知或无法归类的 BLE 错误，具体原因见 cause。 |
-| 1509001 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 连接 BLE 设备失败。 |
-| 1509002 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到对应的 Characteristic。 |
-| 1509003 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未连接上该 BLE 设备。 |
-| 1509004 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前特征不支持此操作（属性不匹配）。  |
-| 1509005 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | BLE 操作超时。 |
-| 1509006 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到该设备，可能尚未扫描到或已移除。  |
-| 1509007 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前 BLE 设备已经连接。 |
+| 1500101 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙适配器尚未初始化或运行时未就绪。  |
+| 1500102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前蓝牙适配器不可用（如重置中/状态未知）。  |
+| 1500103 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到对应的 Service。 |
+| 1500104 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 调用系统蓝牙能力失败，具体原因见 cause。 |
+| 1500105 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前平台或系统不支持该 BLE 能力或操作。 |
+| 1509000 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未知或无法归类的 BLE 错误，具体原因见 cause。 |
+| 1509001 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 连接 BLE 设备失败。 |
+| 1509002 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到对应的 Characteristic。 |
+| 1509003 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未连接上该 BLE 设备。 |
+| 1509004 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前特征不支持此操作（属性不匹配）。  |
+| 1509005 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | BLE 操作超时。 |
+| 1509006 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到该设备，可能尚未扫描到或已移除。  |
+| 1509007 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前 BLE 设备已经连接。 |
 | 1509008 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | Android 扫描需位置权限（未授予）。 |
 | 1509010 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 5.36; HarmonyOS: x | iOS 等待蓝牙状态更新超时。 |
-| 1509601 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | BLE API 参数无效。 |
-| 1509602 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未获得系统蓝牙权限。  |
-| 1509603 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 系统蓝牙已关闭。  |
-| 1509604 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前 BLE 设备仅可被扫描，不接受中心设备连接。 |
+| 1509601 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | BLE API 参数无效。 |
+| 1509602 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未获得系统蓝牙权限。  |
+| 1509603 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 系统蓝牙已关闭。  |
+| 1509604 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前 BLE 设备仅可被扫描，不接受中心设备连接。 |
 | 1510102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 5.36; HarmonyOS: x | 连接/设备数已达上限。  |
 
 
@@ -193,65 +193,65 @@ GATT 还区分 **客户端（Client）** 和 **服务端（Server）**：客户�
 ### closeBLEConnection 兼容性 <Help /> 
 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.closeBLEConnection.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=closeBLEConnection&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | 5.41 |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **CloseBLEConnectionOptions** | 是 | Web: x; HarmonyOS: x | * |
+| options | **CloseBLEConnectionOptions** | 是 | Web: x | * |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙设备 ID，需要已经通过 createBLEConnection 建立连接。 |
-| success | (result: [BLEOperationSuccess](#bleoperationsuccess-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用成功的回调函数。App 端的 success 回调结果不返回 errCode，该字段仅由微信小程序返回。 |
-| fail | (result: [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用失败的回调函数。 |
-| complete | (result: [BLEOperationSuccess](#bleoperationsuccess-values) \| [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用结束的回调函数，调用成功、失败都会执行。 | 
+| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙设备 ID，需要已经通过 createBLEConnection 建立连接。 |
+| success | (result: [BLEOperationSuccess](#bleoperationsuccess-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用成功的回调函数。App 端的 success 回调结果不返回 errCode，该字段仅由微信小程序返回。 |
+| fail | (result: [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用失败的回调函数。 |
+| complete | (result: [BLEOperationSuccess](#bleoperationsuccess-values) \| [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用结束的回调函数，调用成功、失败都会执行。 | 
 
 #### BLEOperationSuccess 的属性值 @bleoperationsuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 调用结果信息。 |
-| errCode | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; HarmonyOS: x | 错误码<br/><br/>\| 错误码 \| 错误信息 \| 说明 \|<br/>\| - \| - \| - \|<br/>\| 0 \| ok \| 正常 \|<br/>\| -1 \| already connect \| 已连接 \|<br/>\| 10000 \| not init \| 未初始化蓝牙适配器 \|<br/>\| 10001 \| not available \| 当前蓝牙适配器不可用 \|<br/>\| 10002 \| no device \| 没有找到指定设备 \|<br/>\| 10003 \| connection fail \| 连接失败 \|<br/>\| 10004 \| no service \| 没有找到指定服务 \|<br/>\| 10005 \| no characteristic \| 没有找到指定特征 \|<br/>\| 10006 \| no connection \| 当前连接已断开 \|<br/>\| 10007 \| property not support \| 当前特征不支持此操作 \|<br/>\| 10008 \| system error \| 其余所有系统上报的异常 \|<br/>\| 10009 \| system not support \| Android 系统特有，系统版本低于 4.3 不支持 BLE \|<br/>\| 10012 \| operate time out \| 连接超时 \|<br/>\| 10013 \| invalid_data \| 连接 deviceId 为空或者是格式不正确 \|<br/> |
+| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 调用结果信息。 |
+| errCode | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 错误码<br/><br/>\| 错误码 \| 错误信息 \| 说明 \|<br/>\| - \| - \| - \|<br/>\| 0 \| ok \| 正常 \|<br/>\| -1 \| already connect \| 已连接 \|<br/>\| 10000 \| not init \| 未初始化蓝牙适配器 \|<br/>\| 10001 \| not available \| 当前蓝牙适配器不可用 \|<br/>\| 10002 \| no device \| 没有找到指定设备 \|<br/>\| 10003 \| connection fail \| 连接失败 \|<br/>\| 10004 \| no service \| 没有找到指定服务 \|<br/>\| 10005 \| no characteristic \| 没有找到指定特征 \|<br/>\| 10006 \| no connection \| 当前连接已断开 \|<br/>\| 10007 \| property not support \| 当前特征不支持此操作 \|<br/>\| 10008 \| system error \| 其余所有系统上报的异常 \|<br/>\| 10009 \| system not support \| Android 系统特有，系统版本低于 4.3 不支持 BLE \|<br/>\| 10012 \| operate time out \| 连接超时 \|<br/>\| 10013 \| invalid_data \| 连接 deviceId 为空或者是格式不正确 \|<br/> |
 
 #### BluetoothFail 的属性值 @bluetoothfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | uni 蓝牙适配器和 BLE 中心设备 API 可能返回的统一错误码。 |
-| mtu | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; HarmonyOS: x | 最终协商的 MTU 值。如果协商失败则无此参数。安卓客户端 8.0.9 开始支持。<br/> |
-| errSubject | string | 是 | Web: x; HarmonyOS: x | 统一错误主题（模块）名称 |
-| data | any | 否 | Web: x; HarmonyOS: x | 错误信息中包含的数据 |
+| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | uni 蓝牙适配器和 BLE 中心设备 API 可能返回的统一错误码。 |
+| mtu | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 最终协商的 MTU 值。如果协商失败则无此参数。安卓客户端 8.0.9 开始支持。<br/> |
+| errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
+| data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 | Web: x; HarmonyOS: x |  |
+| errMsg | string | 是 | Web: x |  |
 
 #### errCode 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1500101 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙适配器尚未初始化或运行时未就绪。  |
-| 1500102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前蓝牙适配器不可用（如重置中/状态未知）。  |
-| 1500103 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到对应的 Service。 |
-| 1500104 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 调用系统蓝牙能力失败，具体原因见 cause。 |
-| 1500105 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前平台或系统不支持该 BLE 能力或操作。 |
-| 1509000 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未知或无法归类的 BLE 错误，具体原因见 cause。 |
-| 1509001 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 连接 BLE 设备失败。 |
-| 1509002 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到对应的 Characteristic。 |
-| 1509003 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未连接上该 BLE 设备。 |
-| 1509004 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前特征不支持此操作（属性不匹配）。  |
-| 1509005 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | BLE 操作超时。 |
-| 1509006 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到该设备，可能尚未扫描到或已移除。  |
-| 1509007 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前 BLE 设备已经连接。 |
+| 1500101 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙适配器尚未初始化或运行时未就绪。  |
+| 1500102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前蓝牙适配器不可用（如重置中/状态未知）。  |
+| 1500103 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到对应的 Service。 |
+| 1500104 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 调用系统蓝牙能力失败，具体原因见 cause。 |
+| 1500105 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前平台或系统不支持该 BLE 能力或操作。 |
+| 1509000 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未知或无法归类的 BLE 错误，具体原因见 cause。 |
+| 1509001 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 连接 BLE 设备失败。 |
+| 1509002 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到对应的 Characteristic。 |
+| 1509003 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未连接上该 BLE 设备。 |
+| 1509004 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前特征不支持此操作（属性不匹配）。  |
+| 1509005 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | BLE 操作超时。 |
+| 1509006 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到该设备，可能尚未扫描到或已移除。  |
+| 1509007 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前 BLE 设备已经连接。 |
 | 1509008 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | Android 扫描需位置权限（未授予）。 |
 | 1509010 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 5.36; HarmonyOS: x | iOS 等待蓝牙状态更新超时。 |
-| 1509601 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | BLE API 参数无效。 |
-| 1509602 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未获得系统蓝牙权限。  |
-| 1509603 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 系统蓝牙已关闭。  |
-| 1509604 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前 BLE 设备仅可被扫描，不接受中心设备连接。 |
+| 1509601 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | BLE API 参数无效。 |
+| 1509602 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未获得系统蓝牙权限。  |
+| 1509603 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 系统蓝牙已关闭。  |
+| 1509604 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前 BLE 设备仅可被扫描，不接受中心设备连接。 |
 | 1510102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 5.36; HarmonyOS: x | 连接/设备数已达上限。  |
 
 
@@ -274,21 +274,21 @@ GATT 还区分 **客户端（Client）** 和 **服务端（Server）**：客户�
 ### onBLEConnectionStateChange 兼容性 <Help /> 
 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.onBLEConnectionStateChange.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onBLEConnectionStateChange&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | 5.41 |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| listener | (result: [BLEConnectionStateChangeResult](#bleconnectionstatechangeresult-values)) => void | 是 | Web: x; HarmonyOS: x | * | 
+| listener | (result: [BLEConnectionStateChangeResult](#bleconnectionstatechangeresult-values)) => void | 是 | Web: x | * | 
 
 ### BLEConnectionStateChangeResult 的属性值 @bleconnectionstatechangeresult-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙设备 ID。 |
-| connected | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 是否处于已连接状态。 |
+| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙设备 ID。 |
+| connected | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 是否处于已连接状态。 |
 
 
 
@@ -316,21 +316,21 @@ GATT 还区分 **客户端（Client）** 和 **服务端（Server）**：客户�
 ### offBLEConnectionStateChange 兼容性 <Help /> 
 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.offBLEConnectionStateChange.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offBLEConnectionStateChange&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | 5.41 |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| listener | number \| (result: **BLEConnectionStateChangeResult**) => void | 否 | Web: x; HarmonyOS: x | * |
+| listener | number \| (result: **BLEConnectionStateChangeResult**) => void | 否 | Web: x | * |
 
 #### listener 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙设备 ID。 |
-| connected | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 是否处于已连接状态。 | 
+| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙设备 ID。 |
+| connected | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 是否处于已连接状态。 | 
 
 
 
@@ -352,65 +352,65 @@ GATT 还区分 **客户端（Client）** 和 **服务端（Server）**：客户�
 ### getBLEDeviceRSSI 兼容性 <Help /> 
 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.getBLEDeviceRSSI.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getBLEDeviceRSSI&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | 5.41 |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **GetBLEDeviceRSSIOptions** | 是 | Web: x; HarmonyOS: x | * |
+| options | **GetBLEDeviceRSSIOptions** | 是 | Web: x | * |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙设备 ID，需要已经通过 createBLEConnection 建立连接。 |
-| success | (result: [GetBLEDeviceRSSISuccess](#getbledevicerssisuccess-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用成功的回调函数。 |
-| fail | (result: [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用失败的回调函数。 |
-| complete | (result: [GetBLEDeviceRSSISuccess](#getbledevicerssisuccess-values) \| [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用结束的回调函数，调用成功、失败都会执行。 | 
+| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙设备 ID，需要已经通过 createBLEConnection 建立连接。 |
+| success | (result: [GetBLEDeviceRSSISuccess](#getbledevicerssisuccess-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用成功的回调函数。 |
+| fail | (result: [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用失败的回调函数。 |
+| complete | (result: [GetBLEDeviceRSSISuccess](#getbledevicerssisuccess-values) \| [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用结束的回调函数，调用成功、失败都会执行。 | 
 
 #### GetBLEDeviceRSSISuccess 的属性值 @getbledevicerssisuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 调用结果信息。 |
-| RSSI | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 信号强度，单位 dBm。 |
+| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 调用结果信息。 |
+| RSSI | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 信号强度，单位 dBm。 |
 
 #### BluetoothFail 的属性值 @bluetoothfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | uni 蓝牙适配器和 BLE 中心设备 API 可能返回的统一错误码。 |
-| mtu | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; HarmonyOS: x | 最终协商的 MTU 值。如果协商失败则无此参数。安卓客户端 8.0.9 开始支持。<br/> |
-| errSubject | string | 是 | Web: x; HarmonyOS: x | 统一错误主题（模块）名称 |
-| data | any | 否 | Web: x; HarmonyOS: x | 错误信息中包含的数据 |
+| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | uni 蓝牙适配器和 BLE 中心设备 API 可能返回的统一错误码。 |
+| mtu | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 最终协商的 MTU 值。如果协商失败则无此参数。安卓客户端 8.0.9 开始支持。<br/> |
+| errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
+| data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 | Web: x; HarmonyOS: x |  |
+| errMsg | string | 是 | Web: x |  |
 
 #### errCode 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1500101 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙适配器尚未初始化或运行时未就绪。  |
-| 1500102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前蓝牙适配器不可用（如重置中/状态未知）。  |
-| 1500103 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到对应的 Service。 |
-| 1500104 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 调用系统蓝牙能力失败，具体原因见 cause。 |
-| 1500105 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前平台或系统不支持该 BLE 能力或操作。 |
-| 1509000 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未知或无法归类的 BLE 错误，具体原因见 cause。 |
-| 1509001 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 连接 BLE 设备失败。 |
-| 1509002 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到对应的 Characteristic。 |
-| 1509003 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未连接上该 BLE 设备。 |
-| 1509004 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前特征不支持此操作（属性不匹配）。  |
-| 1509005 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | BLE 操作超时。 |
-| 1509006 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到该设备，可能尚未扫描到或已移除。  |
-| 1509007 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前 BLE 设备已经连接。 |
+| 1500101 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙适配器尚未初始化或运行时未就绪。  |
+| 1500102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前蓝牙适配器不可用（如重置中/状态未知）。  |
+| 1500103 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到对应的 Service。 |
+| 1500104 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 调用系统蓝牙能力失败，具体原因见 cause。 |
+| 1500105 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前平台或系统不支持该 BLE 能力或操作。 |
+| 1509000 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未知或无法归类的 BLE 错误，具体原因见 cause。 |
+| 1509001 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 连接 BLE 设备失败。 |
+| 1509002 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到对应的 Characteristic。 |
+| 1509003 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未连接上该 BLE 设备。 |
+| 1509004 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前特征不支持此操作（属性不匹配）。  |
+| 1509005 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | BLE 操作超时。 |
+| 1509006 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到该设备，可能尚未扫描到或已移除。  |
+| 1509007 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前 BLE 设备已经连接。 |
 | 1509008 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | Android 扫描需位置权限（未授予）。 |
 | 1509010 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 5.36; HarmonyOS: x | iOS 等待蓝牙状态更新超时。 |
-| 1509601 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | BLE API 参数无效。 |
-| 1509602 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未获得系统蓝牙权限。  |
-| 1509603 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 系统蓝牙已关闭。  |
-| 1509604 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前 BLE 设备仅可被扫描，不接受中心设备连接。 |
+| 1509601 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | BLE API 参数无效。 |
+| 1509602 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未获得系统蓝牙权限。  |
+| 1509603 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 系统蓝牙已关闭。  |
+| 1509604 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前 BLE 设备仅可被扫描，不接受中心设备连接。 |
 | 1510102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 5.36; HarmonyOS: x | 连接/设备数已达上限。  |
 
 
@@ -433,73 +433,73 @@ GATT 还区分 **客户端（Client）** 和 **服务端（Server）**：客户�
 ### getBLEMTU 兼容性 <Help /> 
 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.getBLEMTU.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getBLEMTU&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | 5.41 |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **GetBLEMTUOptions** | 是 | Web: x; HarmonyOS: x | * |
+| options | **GetBLEMTUOptions** | 是 | Web: x | * |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙设备 ID，需要已经通过 createBLEConnection 建立连接。 |
+| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙设备 ID，需要已经通过 createBLEConnection 建立连接。 |
 | writeType | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 5.36; HarmonyOS: x | 写模式，仅 iOS 使用。可选值为 write、writeNoResponse，默认值为 write。 |
-| success | (result: [GetBLEMTUSuccess](#getblemtusuccess-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用成功的回调函数。 |
-| fail | (result: [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用失败的回调函数。 |
-| complete | (result: [GetBLEMTUSuccess](#getblemtusuccess-values) \| [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用结束的回调函数，调用成功、失败都会执行。 | 
+| success | (result: [GetBLEMTUSuccess](#getblemtusuccess-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用成功的回调函数。 |
+| fail | (result: [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用失败的回调函数。 |
+| complete | (result: [GetBLEMTUSuccess](#getblemtusuccess-values) \| [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用结束的回调函数，调用成功、失败都会执行。 | 
 
 ##### writeType 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| "write" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 强制回复写，不支持时报错 |
-| "writeNoResponse" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 强制无回复写，不支持时报错 |
+| "write" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 强制回复写，不支持时报错 |
+| "writeNoResponse" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 强制无回复写，不支持时报错 |
 
 #### GetBLEMTUSuccess 的属性值 @getblemtusuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 调用结果信息。 |
-| mtu | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 最大传输单元，单位 bytes。 |
+| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 调用结果信息。 |
+| mtu | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 最大传输单元，单位 bytes。 |
 
 #### BluetoothFail 的属性值 @bluetoothfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | uni 蓝牙适配器和 BLE 中心设备 API 可能返回的统一错误码。 |
-| mtu | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; HarmonyOS: x | 最终协商的 MTU 值。如果协商失败则无此参数。安卓客户端 8.0.9 开始支持。<br/> |
-| errSubject | string | 是 | Web: x; HarmonyOS: x | 统一错误主题（模块）名称 |
-| data | any | 否 | Web: x; HarmonyOS: x | 错误信息中包含的数据 |
+| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | uni 蓝牙适配器和 BLE 中心设备 API 可能返回的统一错误码。 |
+| mtu | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 最终协商的 MTU 值。如果协商失败则无此参数。安卓客户端 8.0.9 开始支持。<br/> |
+| errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
+| data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 | Web: x; HarmonyOS: x |  |
+| errMsg | string | 是 | Web: x |  |
 
 #### errCode 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1500101 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙适配器尚未初始化或运行时未就绪。  |
-| 1500102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前蓝牙适配器不可用（如重置中/状态未知）。  |
-| 1500103 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到对应的 Service。 |
-| 1500104 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 调用系统蓝牙能力失败，具体原因见 cause。 |
-| 1500105 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前平台或系统不支持该 BLE 能力或操作。 |
-| 1509000 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未知或无法归类的 BLE 错误，具体原因见 cause。 |
-| 1509001 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 连接 BLE 设备失败。 |
-| 1509002 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到对应的 Characteristic。 |
-| 1509003 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未连接上该 BLE 设备。 |
-| 1509004 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前特征不支持此操作（属性不匹配）。  |
-| 1509005 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | BLE 操作超时。 |
-| 1509006 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到该设备，可能尚未扫描到或已移除。  |
-| 1509007 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前 BLE 设备已经连接。 |
+| 1500101 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙适配器尚未初始化或运行时未就绪。  |
+| 1500102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前蓝牙适配器不可用（如重置中/状态未知）。  |
+| 1500103 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到对应的 Service。 |
+| 1500104 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 调用系统蓝牙能力失败，具体原因见 cause。 |
+| 1500105 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前平台或系统不支持该 BLE 能力或操作。 |
+| 1509000 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未知或无法归类的 BLE 错误，具体原因见 cause。 |
+| 1509001 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 连接 BLE 设备失败。 |
+| 1509002 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到对应的 Characteristic。 |
+| 1509003 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未连接上该 BLE 设备。 |
+| 1509004 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前特征不支持此操作（属性不匹配）。  |
+| 1509005 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | BLE 操作超时。 |
+| 1509006 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到该设备，可能尚未扫描到或已移除。  |
+| 1509007 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前 BLE 设备已经连接。 |
 | 1509008 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | Android 扫描需位置权限（未授予）。 |
 | 1509010 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 5.36; HarmonyOS: x | iOS 等待蓝牙状态更新超时。 |
-| 1509601 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | BLE API 参数无效。 |
-| 1509602 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未获得系统蓝牙权限。  |
-| 1509603 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 系统蓝牙已关闭。  |
-| 1509604 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前 BLE 设备仅可被扫描，不接受中心设备连接。 |
+| 1509601 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | BLE API 参数无效。 |
+| 1509602 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未获得系统蓝牙权限。  |
+| 1509603 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 系统蓝牙已关闭。  |
+| 1509604 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前 BLE 设备仅可被扫描，不接受中心设备连接。 |
 | 1510102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 5.36; HarmonyOS: x | 连接/设备数已达上限。  |
 
 
@@ -523,71 +523,71 @@ GATT 还区分 **客户端（Client）** 和 **服务端（Server）**：客户�
 [issues](<https://issues.dcloud.net.cn/?mid=api.device.bluetooth.bluetooth-ble.setBLEMTU>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-bluetooth>)
 
 
-设置最大传输单元，仅 Android 支持。
+设置最大传输单元，Android、HarmonyOS 支持。
 
 ### setBLEMTU 兼容性 <Help /> 
 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.setBLEMTU.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=setBLEMTU&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 5.41 |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **SetBLEMTUOptions** | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.setBLEMTU.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=setBLEMTU&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | Android、HarmonyOS 支持；iOS 不支持设置 MTU。 |
+| options | **SetBLEMTUOptions** | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.setBLEMTU.html>): 4.41; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=setBLEMTU&pageIndex=1&pageSize=10&source=doc_top&type=all>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | Android、HarmonyOS 支持；iOS 不支持设置 MTU。 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 蓝牙设备 ID。 |
-| mtu | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 最大传输单元，单位 bytes。Android、HarmonyOS 的取值范围为 \[23, 517]；iOS 不支持设置；微信小程序的取值范围为 (22, 512)，即整数 23 至 511。 |
-| success | (result: [SetBLEMTUSuccess](#setblemtusuccess-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 接口调用成功的回调函数。 |
-| fail | (result: [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 接口调用失败的回调函数。 |
-| complete | (result: [SetBLEMTUSuccess](#setblemtusuccess-values) \| [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 接口调用结束的回调函数，调用成功、失败都会执行。 | 
+| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 蓝牙设备 ID。 |
+| mtu | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 最大传输单元，单位 bytes。Android、HarmonyOS 的取值范围为 \[23, 517]；iOS 不支持设置；微信小程序的取值范围为 (22, 512)，即整数 23 至 511。 |
+| success | (result: [SetBLEMTUSuccess](#setblemtusuccess-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 接口调用成功的回调函数。 |
+| fail | (result: [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 接口调用失败的回调函数。 |
+| complete | (result: [SetBLEMTUSuccess](#setblemtusuccess-values) \| [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 接口调用结束的回调函数，调用成功、失败都会执行。 | 
 
 #### SetBLEMTUSuccess 的属性值 @setblemtusuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 调用结果信息。 |
-| mtu | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 实际生效的 MTU 值，单位 bytes；HarmonyOS 以 MTU 事件值为准，可能与请求值不同。 |
+| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 调用结果信息。 |
+| mtu | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 实际生效的 MTU 值，单位 bytes；HarmonyOS 以 MTU 事件值为准，可能与请求值不同。 |
 
 #### BluetoothFail 的属性值 @bluetoothfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | uni 蓝牙适配器和 BLE 中心设备 API 可能返回的统一错误码。 |
-| mtu | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; iOS: x; HarmonyOS: x | 最终协商的 MTU 值。如果协商失败则无此参数。安卓客户端 8.0.9 开始支持。<br/> |
-| errSubject | string | 是 | Web: x; iOS: x; HarmonyOS: x | 统一错误主题（模块）名称 |
-| data | any | 否 | Web: x; iOS: x; HarmonyOS: x | 错误信息中包含的数据 |
+| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | uni 蓝牙适配器和 BLE 中心设备 API 可能返回的统一错误码。 |
+| mtu | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; iOS: x | 最终协商的 MTU 值。如果协商失败则无此参数。安卓客户端 8.0.9 开始支持。<br/> |
+| errSubject | string | 是 | Web: x; iOS: x | 统一错误主题（模块）名称 |
+| data | any | 否 | Web: x; iOS: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 | Web: x; iOS: x; HarmonyOS: x |  |
+| errMsg | string | 是 | Web: x; iOS: x |  |
 
 #### errCode 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1500101 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 蓝牙适配器尚未初始化或运行时未就绪。  |
-| 1500102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 当前蓝牙适配器不可用（如重置中/状态未知）。  |
-| 1500103 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 未找到对应的 Service。 |
-| 1500104 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 调用系统蓝牙能力失败，具体原因见 cause。 |
-| 1500105 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 当前平台或系统不支持该 BLE 能力或操作。 |
-| 1509000 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 未知或无法归类的 BLE 错误，具体原因见 cause。 |
-| 1509001 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 连接 BLE 设备失败。 |
-| 1509002 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 未找到对应的 Characteristic。 |
-| 1509003 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 未连接上该 BLE 设备。 |
-| 1509004 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 当前特征不支持此操作（属性不匹配）。  |
-| 1509005 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | BLE 操作超时。 |
-| 1509006 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 未找到该设备，可能尚未扫描到或已移除。  |
-| 1509007 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 当前 BLE 设备已经连接。 |
+| 1500101 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 蓝牙适配器尚未初始化或运行时未就绪。  |
+| 1500102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 当前蓝牙适配器不可用（如重置中/状态未知）。  |
+| 1500103 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 未找到对应的 Service。 |
+| 1500104 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 调用系统蓝牙能力失败，具体原因见 cause。 |
+| 1500105 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 当前平台或系统不支持该 BLE 能力或操作。 |
+| 1509000 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 未知或无法归类的 BLE 错误，具体原因见 cause。 |
+| 1509001 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 连接 BLE 设备失败。 |
+| 1509002 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 未找到对应的 Characteristic。 |
+| 1509003 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 未连接上该 BLE 设备。 |
+| 1509004 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 当前特征不支持此操作（属性不匹配）。  |
+| 1509005 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | BLE 操作超时。 |
+| 1509006 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 未找到该设备，可能尚未扫描到或已移除。  |
+| 1509007 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 当前 BLE 设备已经连接。 |
 | 1509008 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | Android 扫描需位置权限（未授予）。 |
 | 1509010 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: x; HarmonyOS: x | iOS 等待蓝牙状态更新超时。 |
-| 1509601 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | BLE API 参数无效。 |
-| 1509602 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 未获得系统蓝牙权限。  |
-| 1509603 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 系统蓝牙已关闭。  |
-| 1509604 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 当前 BLE 设备仅可被扫描，不接受中心设备连接。 |
+| 1509601 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | BLE API 参数无效。 |
+| 1509602 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 未获得系统蓝牙权限。  |
+| 1509603 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 系统蓝牙已关闭。  |
+| 1509604 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 当前 BLE 设备仅可被扫描，不接受中心设备连接。 |
 | 1510102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: x; HarmonyOS: x | 连接/设备数已达上限。  |
 
 
@@ -614,21 +614,21 @@ iOS 不支持主动设置 MTU，当前插件调用此接口会执行 `fail` 和 
 ### onBLEMTUChange 兼容性 <Help /> 
 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.onBLEMTUChange.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onBLEMTUChange&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 5.41 |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| listener | (result: [BLEMTUChangeResult](#blemtuchangeresult-values)) => void | 是 | Web: x; iOS: x; HarmonyOS: x | * | 
+| listener | (result: [BLEMTUChangeResult](#blemtuchangeresult-values)) => void | 是 | Web: x; iOS: x | * | 
 
 ### BLEMTUChangeResult 的属性值 @blemtuchangeresult-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 蓝牙设备 ID。 |
-| mtu | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 最大传输单元，单位 bytes。 |
+| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 蓝牙设备 ID。 |
+| mtu | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 最大传输单元，单位 bytes。 |
 
 
 
@@ -656,21 +656,21 @@ iOS 不支持主动设置 MTU，当前插件调用此接口会执行 `fail` 和 
 ### offBLEMTUChange 兼容性 <Help /> 
 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.offBLEMTUChange.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offBLEMTUChange&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 5.41 |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| listener | number \| (result: **BLEMTUChangeResult**) => void | 否 | Web: x; iOS: x; HarmonyOS: x | * |
+| listener | number \| (result: **BLEMTUChangeResult**) => void | 否 | Web: x; iOS: x | * |
 
 #### listener 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 蓝牙设备 ID。 |
-| mtu | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | 最大传输单元，单位 bytes。 | 
+| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 蓝牙设备 ID。 |
+| mtu | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: 5.41 | 最大传输单元，单位 bytes。 | 
 
 
 
@@ -692,72 +692,72 @@ iOS 不支持主动设置 MTU，当前插件调用此接口会执行 `fail` 和 
 ### getBLEDeviceServices 兼容性 <Help /> 
 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.getBLEDeviceServices.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getBLEDeviceServices&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | 5.41 |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **GetBLEDeviceServicesOptions** | 是 | Web: x; HarmonyOS: x | * |
+| options | **GetBLEDeviceServicesOptions** | 是 | Web: x | * |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.createBLEConnection.html>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙设备 ID，需要已经通过 createBLEConnection 建立连接。 |
-| success | (result: [GetBLEDeviceServicesSuccess](#getbledeviceservicessuccess-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用成功的回调函数。 |
-| fail | (result: [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用失败的回调函数。 |
-| complete | (result: [GetBLEDeviceServicesSuccess](#getbledeviceservicessuccess-values) \| [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用结束的回调函数，调用成功、失败都会执行。 | 
+| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.createBLEConnection.html>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙设备 ID，需要已经通过 createBLEConnection 建立连接。 |
+| success | (result: [GetBLEDeviceServicesSuccess](#getbledeviceservicessuccess-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用成功的回调函数。 |
+| fail | (result: [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用失败的回调函数。 |
+| complete | (result: [GetBLEDeviceServicesSuccess](#getbledeviceservicessuccess-values) \| [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用结束的回调函数，调用成功、失败都会执行。 | 
 
 #### GetBLEDeviceServicesSuccess 的属性值 @getbledeviceservicessuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 调用结果信息。 |
-| services | Array&lt;**BLEService**&gt; | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 设备服务列表。 |
+| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 调用结果信息。 |
+| services | Array&lt;**BLEService**&gt; | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 设备服务列表。 |
 
 #### services 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| uuid | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙设备服务的 UUID。 |
-| isPrimary | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 该服务是否为主服务。 |
+| uuid | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙设备服务的 UUID。 |
+| isPrimary | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 该服务是否为主服务。 |
 
 #### BluetoothFail 的属性值 @bluetoothfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | uni 蓝牙适配器和 BLE 中心设备 API 可能返回的统一错误码。 |
-| mtu | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; HarmonyOS: x | 最终协商的 MTU 值。如果协商失败则无此参数。安卓客户端 8.0.9 开始支持。<br/> |
-| errSubject | string | 是 | Web: x; HarmonyOS: x | 统一错误主题（模块）名称 |
-| data | any | 否 | Web: x; HarmonyOS: x | 错误信息中包含的数据 |
+| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | uni 蓝牙适配器和 BLE 中心设备 API 可能返回的统一错误码。 |
+| mtu | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 最终协商的 MTU 值。如果协商失败则无此参数。安卓客户端 8.0.9 开始支持。<br/> |
+| errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
+| data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 | Web: x; HarmonyOS: x |  |
+| errMsg | string | 是 | Web: x |  |
 
 #### errCode 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1500101 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙适配器尚未初始化或运行时未就绪。  |
-| 1500102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前蓝牙适配器不可用（如重置中/状态未知）。  |
-| 1500103 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到对应的 Service。 |
-| 1500104 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 调用系统蓝牙能力失败，具体原因见 cause。 |
-| 1500105 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前平台或系统不支持该 BLE 能力或操作。 |
-| 1509000 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未知或无法归类的 BLE 错误，具体原因见 cause。 |
-| 1509001 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 连接 BLE 设备失败。 |
-| 1509002 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到对应的 Characteristic。 |
-| 1509003 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未连接上该 BLE 设备。 |
-| 1509004 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前特征不支持此操作（属性不匹配）。  |
-| 1509005 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | BLE 操作超时。 |
-| 1509006 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到该设备，可能尚未扫描到或已移除。  |
-| 1509007 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前 BLE 设备已经连接。 |
+| 1500101 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙适配器尚未初始化或运行时未就绪。  |
+| 1500102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前蓝牙适配器不可用（如重置中/状态未知）。  |
+| 1500103 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到对应的 Service。 |
+| 1500104 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 调用系统蓝牙能力失败，具体原因见 cause。 |
+| 1500105 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前平台或系统不支持该 BLE 能力或操作。 |
+| 1509000 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未知或无法归类的 BLE 错误，具体原因见 cause。 |
+| 1509001 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 连接 BLE 设备失败。 |
+| 1509002 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到对应的 Characteristic。 |
+| 1509003 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未连接上该 BLE 设备。 |
+| 1509004 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前特征不支持此操作（属性不匹配）。  |
+| 1509005 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | BLE 操作超时。 |
+| 1509006 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到该设备，可能尚未扫描到或已移除。  |
+| 1509007 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前 BLE 设备已经连接。 |
 | 1509008 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | Android 扫描需位置权限（未授予）。 |
 | 1509010 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 5.36; HarmonyOS: x | iOS 等待蓝牙状态更新超时。 |
-| 1509601 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | BLE API 参数无效。 |
-| 1509602 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未获得系统蓝牙权限。  |
-| 1509603 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 系统蓝牙已关闭。  |
-| 1509604 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前 BLE 设备仅可被扫描，不接受中心设备连接。 |
+| 1509601 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | BLE API 参数无效。 |
+| 1509602 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未获得系统蓝牙权限。  |
+| 1509603 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 系统蓝牙已关闭。  |
+| 1509604 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前 BLE 设备仅可被扫描，不接受中心设备连接。 |
 | 1510102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 5.36; HarmonyOS: x | 连接/设备数已达上限。  |
 
 
@@ -780,84 +780,84 @@ iOS 不支持主动设置 MTU，当前插件调用此接口会执行 `fail` 和 
 ### getBLEDeviceCharacteristics 兼容性 <Help /> 
 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.getBLEDeviceCharacteristics.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getBLEDeviceCharacteristics&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | 5.41 |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **GetBLEDeviceCharacteristicsOptions** | 是 | Web: x; HarmonyOS: x | * |
+| options | **GetBLEDeviceCharacteristicsOptions** | 是 | Web: x | * |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.createBLEConnection.html>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙设备 ID，需要已经通过 createBLEConnection 建立连接。 |
-| serviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.getBLEDeviceServices.html>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙服务 UUID，需要先调用 getBLEDeviceServices 获取。 |
-| success | (result: [GetBLEDeviceCharacteristicsSuccess](#getbledevicecharacteristicssuccess-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用成功的回调函数。 |
-| fail | (result: [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用失败的回调函数。 |
-| complete | (result: [GetBLEDeviceCharacteristicsSuccess](#getbledevicecharacteristicssuccess-values) \| [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用结束的回调函数，调用成功、失败都会执行。 | 
+| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.createBLEConnection.html>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙设备 ID，需要已经通过 createBLEConnection 建立连接。 |
+| serviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.getBLEDeviceServices.html>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙服务 UUID，需要先调用 getBLEDeviceServices 获取。 |
+| success | (result: [GetBLEDeviceCharacteristicsSuccess](#getbledevicecharacteristicssuccess-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用成功的回调函数。 |
+| fail | (result: [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用失败的回调函数。 |
+| complete | (result: [GetBLEDeviceCharacteristicsSuccess](#getbledevicecharacteristicssuccess-values) \| [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用结束的回调函数，调用成功、失败都会执行。 | 
 
 #### GetBLEDeviceCharacteristicsSuccess 的属性值 @getbledevicecharacteristicssuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 调用结果信息。 |
-| characteristics | Array&lt;**BLECharacteristic**&gt; | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 设备特征列表。 |
+| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 调用结果信息。 |
+| characteristics | Array&lt;**BLECharacteristic**&gt; | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 设备特征列表。 |
 
 #### characteristics 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| uuid | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙设备特征的 UUID。 |
-| properties | **BLECharacteristicProperties** | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 该特征支持的操作类型。 |
+| uuid | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙设备特征的 UUID。 |
+| properties | **BLECharacteristicProperties** | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 该特征支持的操作类型。 |
 
 ##### properties 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| read | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 该特征是否支持 read 操作。 |
-| write | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 该特征是否支持 write 操作。 |
-| notify | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 该特征是否支持 notify 操作。 |
-| indicate | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 该特征是否支持 indicate 操作。 |
-| writeNoResponse | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 该特征是否支持无回复写操作。 |
-| writeDefault | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 该特征是否支持有回复写操作。 |
+| read | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 该特征是否支持 read 操作。 |
+| write | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 该特征是否支持 write 操作。 |
+| notify | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 该特征是否支持 notify 操作。 |
+| indicate | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 该特征是否支持 indicate 操作。 |
+| writeNoResponse | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 该特征是否支持无回复写操作。 |
+| writeDefault | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 该特征是否支持有回复写操作。 |
 
 #### BluetoothFail 的属性值 @bluetoothfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | uni 蓝牙适配器和 BLE 中心设备 API 可能返回的统一错误码。 |
-| mtu | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; HarmonyOS: x | 最终协商的 MTU 值。如果协商失败则无此参数。安卓客户端 8.0.9 开始支持。<br/> |
-| errSubject | string | 是 | Web: x; HarmonyOS: x | 统一错误主题（模块）名称 |
-| data | any | 否 | Web: x; HarmonyOS: x | 错误信息中包含的数据 |
+| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | uni 蓝牙适配器和 BLE 中心设备 API 可能返回的统一错误码。 |
+| mtu | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 最终协商的 MTU 值。如果协商失败则无此参数。安卓客户端 8.0.9 开始支持。<br/> |
+| errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
+| data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 | Web: x; HarmonyOS: x |  |
+| errMsg | string | 是 | Web: x |  |
 
 #### errCode 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1500101 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙适配器尚未初始化或运行时未就绪。  |
-| 1500102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前蓝牙适配器不可用（如重置中/状态未知）。  |
-| 1500103 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到对应的 Service。 |
-| 1500104 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 调用系统蓝牙能力失败，具体原因见 cause。 |
-| 1500105 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前平台或系统不支持该 BLE 能力或操作。 |
-| 1509000 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未知或无法归类的 BLE 错误，具体原因见 cause。 |
-| 1509001 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 连接 BLE 设备失败。 |
-| 1509002 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到对应的 Characteristic。 |
-| 1509003 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未连接上该 BLE 设备。 |
-| 1509004 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前特征不支持此操作（属性不匹配）。  |
-| 1509005 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | BLE 操作超时。 |
-| 1509006 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到该设备，可能尚未扫描到或已移除。  |
-| 1509007 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前 BLE 设备已经连接。 |
+| 1500101 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙适配器尚未初始化或运行时未就绪。  |
+| 1500102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前蓝牙适配器不可用（如重置中/状态未知）。  |
+| 1500103 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到对应的 Service。 |
+| 1500104 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 调用系统蓝牙能力失败，具体原因见 cause。 |
+| 1500105 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前平台或系统不支持该 BLE 能力或操作。 |
+| 1509000 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未知或无法归类的 BLE 错误，具体原因见 cause。 |
+| 1509001 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 连接 BLE 设备失败。 |
+| 1509002 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到对应的 Characteristic。 |
+| 1509003 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未连接上该 BLE 设备。 |
+| 1509004 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前特征不支持此操作（属性不匹配）。  |
+| 1509005 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | BLE 操作超时。 |
+| 1509006 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到该设备，可能尚未扫描到或已移除。  |
+| 1509007 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前 BLE 设备已经连接。 |
 | 1509008 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | Android 扫描需位置权限（未授予）。 |
 | 1509010 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 5.36; HarmonyOS: x | iOS 等待蓝牙状态更新超时。 |
-| 1509601 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | BLE API 参数无效。 |
-| 1509602 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未获得系统蓝牙权限。  |
-| 1509603 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 系统蓝牙已关闭。  |
-| 1509604 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前 BLE 设备仅可被扫描，不接受中心设备连接。 |
+| 1509601 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | BLE API 参数无效。 |
+| 1509602 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未获得系统蓝牙权限。  |
+| 1509603 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 系统蓝牙已关闭。  |
+| 1509604 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前 BLE 设备仅可被扫描，不接受中心设备连接。 |
 | 1510102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 5.36; HarmonyOS: x | 连接/设备数已达上限。  |
 
 
@@ -880,67 +880,67 @@ iOS 不支持主动设置 MTU，当前插件调用此接口会执行 `fail` 和 
 ### readBLECharacteristicValue 兼容性 <Help /> 
 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.readBLECharacteristicValue.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=readBLECharacteristicValue&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | 5.41 |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **ReadBLECharacteristicValueOptions** | 是 | Web: x; HarmonyOS: x | * |
+| options | **ReadBLECharacteristicValueOptions** | 是 | Web: x | * |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙设备 ID，需要已经通过 createBLEConnection 建立连接。 |
-| serviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙特征对应服务的 UUID，需要先调用 getBLEDeviceServices 获取。 |
-| characteristicId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙特征的 UUID，需要先调用 getBLEDeviceCharacteristics 获取。 |
-| success | (result: [BLEOperationSuccess](#bleoperationsuccess-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用成功的回调函数。App 端的 success 回调结果不返回 errCode，该字段仅由微信小程序返回。特征值通过 onBLECharacteristicValueChange 返回。 |
-| fail | (result: [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用失败的回调函数。 |
-| complete | (result: [BLEOperationSuccess](#bleoperationsuccess-values) \| [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用结束的回调函数，调用成功、失败都会执行。 | 
+| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙设备 ID，需要已经通过 createBLEConnection 建立连接。 |
+| serviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙特征对应服务的 UUID，需要先调用 getBLEDeviceServices 获取。 |
+| characteristicId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙特征的 UUID，需要先调用 getBLEDeviceCharacteristics 获取。 |
+| success | (result: [BLEOperationSuccess](#bleoperationsuccess-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用成功的回调函数。App 端的 success 回调结果不返回 errCode，该字段仅由微信小程序返回。特征值通过 onBLECharacteristicValueChange 返回。 |
+| fail | (result: [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用失败的回调函数。 |
+| complete | (result: [BLEOperationSuccess](#bleoperationsuccess-values) \| [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用结束的回调函数，调用成功、失败都会执行。 | 
 
 #### BLEOperationSuccess 的属性值 @bleoperationsuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 调用结果信息。 |
-| errCode | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; HarmonyOS: x | 错误码<br/><br/>\| 错误码 \| 错误信息 \| 说明 \|<br/>\| - \| - \| - \|<br/>\| 0 \| ok \| 正常 \|<br/>\| -1 \| already connect \| 已连接 \|<br/>\| 10000 \| not init \| 未初始化蓝牙适配器 \|<br/>\| 10001 \| not available \| 当前蓝牙适配器不可用 \|<br/>\| 10002 \| no device \| 没有找到指定设备 \|<br/>\| 10003 \| connection fail \| 连接失败 \|<br/>\| 10004 \| no service \| 没有找到指定服务 \|<br/>\| 10005 \| no characteristic \| 没有找到指定特征 \|<br/>\| 10006 \| no connection \| 当前连接已断开 \|<br/>\| 10007 \| property not support \| 当前特征不支持此操作 \|<br/>\| 10008 \| system error \| 其余所有系统上报的异常 \|<br/>\| 10009 \| system not support \| Android 系统特有，系统版本低于 4.3 不支持 BLE \|<br/>\| 10012 \| operate time out \| 连接超时 \|<br/>\| 10013 \| invalid_data \| 连接 deviceId 为空或者是格式不正确 \|<br/> |
+| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 调用结果信息。 |
+| errCode | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 错误码<br/><br/>\| 错误码 \| 错误信息 \| 说明 \|<br/>\| - \| - \| - \|<br/>\| 0 \| ok \| 正常 \|<br/>\| -1 \| already connect \| 已连接 \|<br/>\| 10000 \| not init \| 未初始化蓝牙适配器 \|<br/>\| 10001 \| not available \| 当前蓝牙适配器不可用 \|<br/>\| 10002 \| no device \| 没有找到指定设备 \|<br/>\| 10003 \| connection fail \| 连接失败 \|<br/>\| 10004 \| no service \| 没有找到指定服务 \|<br/>\| 10005 \| no characteristic \| 没有找到指定特征 \|<br/>\| 10006 \| no connection \| 当前连接已断开 \|<br/>\| 10007 \| property not support \| 当前特征不支持此操作 \|<br/>\| 10008 \| system error \| 其余所有系统上报的异常 \|<br/>\| 10009 \| system not support \| Android 系统特有，系统版本低于 4.3 不支持 BLE \|<br/>\| 10012 \| operate time out \| 连接超时 \|<br/>\| 10013 \| invalid_data \| 连接 deviceId 为空或者是格式不正确 \|<br/> |
 
 #### BluetoothFail 的属性值 @bluetoothfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | uni 蓝牙适配器和 BLE 中心设备 API 可能返回的统一错误码。 |
-| mtu | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; HarmonyOS: x | 最终协商的 MTU 值。如果协商失败则无此参数。安卓客户端 8.0.9 开始支持。<br/> |
-| errSubject | string | 是 | Web: x; HarmonyOS: x | 统一错误主题（模块）名称 |
-| data | any | 否 | Web: x; HarmonyOS: x | 错误信息中包含的数据 |
+| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | uni 蓝牙适配器和 BLE 中心设备 API 可能返回的统一错误码。 |
+| mtu | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 最终协商的 MTU 值。如果协商失败则无此参数。安卓客户端 8.0.9 开始支持。<br/> |
+| errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
+| data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 | Web: x; HarmonyOS: x |  |
+| errMsg | string | 是 | Web: x |  |
 
 #### errCode 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1500101 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙适配器尚未初始化或运行时未就绪。  |
-| 1500102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前蓝牙适配器不可用（如重置中/状态未知）。  |
-| 1500103 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到对应的 Service。 |
-| 1500104 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 调用系统蓝牙能力失败，具体原因见 cause。 |
-| 1500105 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前平台或系统不支持该 BLE 能力或操作。 |
-| 1509000 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未知或无法归类的 BLE 错误，具体原因见 cause。 |
-| 1509001 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 连接 BLE 设备失败。 |
-| 1509002 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到对应的 Characteristic。 |
-| 1509003 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未连接上该 BLE 设备。 |
-| 1509004 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前特征不支持此操作（属性不匹配）。  |
-| 1509005 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | BLE 操作超时。 |
-| 1509006 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到该设备，可能尚未扫描到或已移除。  |
-| 1509007 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前 BLE 设备已经连接。 |
+| 1500101 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙适配器尚未初始化或运行时未就绪。  |
+| 1500102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前蓝牙适配器不可用（如重置中/状态未知）。  |
+| 1500103 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到对应的 Service。 |
+| 1500104 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 调用系统蓝牙能力失败，具体原因见 cause。 |
+| 1500105 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前平台或系统不支持该 BLE 能力或操作。 |
+| 1509000 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未知或无法归类的 BLE 错误，具体原因见 cause。 |
+| 1509001 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 连接 BLE 设备失败。 |
+| 1509002 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到对应的 Characteristic。 |
+| 1509003 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未连接上该 BLE 设备。 |
+| 1509004 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前特征不支持此操作（属性不匹配）。  |
+| 1509005 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | BLE 操作超时。 |
+| 1509006 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到该设备，可能尚未扫描到或已移除。  |
+| 1509007 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前 BLE 设备已经连接。 |
 | 1509008 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | Android 扫描需位置权限（未授予）。 |
 | 1509010 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 5.36; HarmonyOS: x | iOS 等待蓝牙状态更新超时。 |
-| 1509601 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | BLE API 参数无效。 |
-| 1509602 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未获得系统蓝牙权限。  |
-| 1509603 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 系统蓝牙已关闭。  |
-| 1509604 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前 BLE 设备仅可被扫描，不接受中心设备连接。 |
+| 1509601 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | BLE API 参数无效。 |
+| 1509602 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未获得系统蓝牙权限。  |
+| 1509603 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 系统蓝牙已关闭。  |
+| 1509604 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前 BLE 设备仅可被扫描，不接受中心设备连接。 |
 | 1510102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 5.36; HarmonyOS: x | 连接/设备数已达上限。  |
 
 
@@ -964,81 +964,81 @@ iOS 不支持主动设置 MTU，当前插件调用此接口会执行 `fail` 和 
 [issues](<https://issues.dcloud.net.cn/?mid=api.device.bluetooth.bluetooth-ble.writeBLECharacteristicValue>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-bluetooth>)
 
 
-向蓝牙低功耗设备特征值中写入二进制数据。注意：必须设备的特征支持 write 才可以成功调用。
+向蓝牙低功耗设备特征值中写入二进制数据。特征需支持所选的写入模式（write 或 writeNoResponse）。
 
 ### writeBLECharacteristicValue 兼容性 <Help /> 
 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.writeBLECharacteristicValue.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=writeBLECharacteristicValue&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | 5.41 |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **WriteBLECharacteristicValueOptions** | 是 | Web: x; HarmonyOS: x | * |
+| options | **WriteBLECharacteristicValueOptions** | 是 | Web: x | * |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙设备 ID。 |
-| serviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙特征对应服务的 UUID，需要先调用 getBLEDeviceServices 获取。 |
-| characteristicId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙特征的 UUID，需要先调用 getBLEDeviceCharacteristics 获取。 |
-| value | [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙设备特征对应的二进制值。 |
-| writeType | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙特征值写模式。可选值为 write、writeNoResponse；不传时 iOS 优先 write，Android 优先 writeNoResponse。 |
-| success | (result: [BLEOperationSuccess](#bleoperationsuccess-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用成功的回调函数。App 端的 success 回调结果不返回 errCode，该字段仅由微信小程序返回。 |
-| fail | (result: [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用失败的回调函数。 |
-| complete | (result: [BLEOperationSuccess](#bleoperationsuccess-values) \| [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用结束的回调函数，调用成功、失败都会执行。 | 
+| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙设备 ID。 |
+| serviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙特征对应服务的 UUID，需要先调用 getBLEDeviceServices 获取。 |
+| characteristicId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙特征的 UUID，需要先调用 getBLEDeviceCharacteristics 获取。 |
+| value | [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙设备特征对应的二进制值。 |
+| writeType | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙特征值写模式。可选值为 write、writeNoResponse；不传时 iOS 和 HarmonyOS 优先使用 write，Android 优先使用 writeNoResponse。 |
+| success | (result: [BLEOperationSuccess](#bleoperationsuccess-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用成功的回调函数。App 端的 success 回调结果不返回 errCode，该字段仅由微信小程序返回。 |
+| fail | (result: [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用失败的回调函数。 |
+| complete | (result: [BLEOperationSuccess](#bleoperationsuccess-values) \| [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用结束的回调函数，调用成功、失败都会执行。 | 
 
 ##### writeType 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| "write" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 强制回复写，不支持时报错 |
-| "writeNoResponse" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 强制无回复写，不支持时报错 |
+| "write" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 强制回复写，不支持时报错 |
+| "writeNoResponse" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 强制无回复写，不支持时报错 |
 
 #### BLEOperationSuccess 的属性值 @bleoperationsuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 调用结果信息。 |
-| errCode | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; HarmonyOS: x | 错误码<br/><br/>\| 错误码 \| 错误信息 \| 说明 \|<br/>\| - \| - \| - \|<br/>\| 0 \| ok \| 正常 \|<br/>\| -1 \| already connect \| 已连接 \|<br/>\| 10000 \| not init \| 未初始化蓝牙适配器 \|<br/>\| 10001 \| not available \| 当前蓝牙适配器不可用 \|<br/>\| 10002 \| no device \| 没有找到指定设备 \|<br/>\| 10003 \| connection fail \| 连接失败 \|<br/>\| 10004 \| no service \| 没有找到指定服务 \|<br/>\| 10005 \| no characteristic \| 没有找到指定特征 \|<br/>\| 10006 \| no connection \| 当前连接已断开 \|<br/>\| 10007 \| property not support \| 当前特征不支持此操作 \|<br/>\| 10008 \| system error \| 其余所有系统上报的异常 \|<br/>\| 10009 \| system not support \| Android 系统特有，系统版本低于 4.3 不支持 BLE \|<br/>\| 10012 \| operate time out \| 连接超时 \|<br/>\| 10013 \| invalid_data \| 连接 deviceId 为空或者是格式不正确 \|<br/> |
+| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 调用结果信息。 |
+| errCode | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 错误码<br/><br/>\| 错误码 \| 错误信息 \| 说明 \|<br/>\| - \| - \| - \|<br/>\| 0 \| ok \| 正常 \|<br/>\| -1 \| already connect \| 已连接 \|<br/>\| 10000 \| not init \| 未初始化蓝牙适配器 \|<br/>\| 10001 \| not available \| 当前蓝牙适配器不可用 \|<br/>\| 10002 \| no device \| 没有找到指定设备 \|<br/>\| 10003 \| connection fail \| 连接失败 \|<br/>\| 10004 \| no service \| 没有找到指定服务 \|<br/>\| 10005 \| no characteristic \| 没有找到指定特征 \|<br/>\| 10006 \| no connection \| 当前连接已断开 \|<br/>\| 10007 \| property not support \| 当前特征不支持此操作 \|<br/>\| 10008 \| system error \| 其余所有系统上报的异常 \|<br/>\| 10009 \| system not support \| Android 系统特有，系统版本低于 4.3 不支持 BLE \|<br/>\| 10012 \| operate time out \| 连接超时 \|<br/>\| 10013 \| invalid_data \| 连接 deviceId 为空或者是格式不正确 \|<br/> |
 
 #### BluetoothFail 的属性值 @bluetoothfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | uni 蓝牙适配器和 BLE 中心设备 API 可能返回的统一错误码。 |
-| mtu | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; HarmonyOS: x | 最终协商的 MTU 值。如果协商失败则无此参数。安卓客户端 8.0.9 开始支持。<br/> |
-| errSubject | string | 是 | Web: x; HarmonyOS: x | 统一错误主题（模块）名称 |
-| data | any | 否 | Web: x; HarmonyOS: x | 错误信息中包含的数据 |
+| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | uni 蓝牙适配器和 BLE 中心设备 API 可能返回的统一错误码。 |
+| mtu | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 最终协商的 MTU 值。如果协商失败则无此参数。安卓客户端 8.0.9 开始支持。<br/> |
+| errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
+| data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 | Web: x; HarmonyOS: x |  |
+| errMsg | string | 是 | Web: x |  |
 
 #### errCode 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1500101 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙适配器尚未初始化或运行时未就绪。  |
-| 1500102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前蓝牙适配器不可用（如重置中/状态未知）。  |
-| 1500103 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到对应的 Service。 |
-| 1500104 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 调用系统蓝牙能力失败，具体原因见 cause。 |
-| 1500105 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前平台或系统不支持该 BLE 能力或操作。 |
-| 1509000 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未知或无法归类的 BLE 错误，具体原因见 cause。 |
-| 1509001 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 连接 BLE 设备失败。 |
-| 1509002 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到对应的 Characteristic。 |
-| 1509003 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未连接上该 BLE 设备。 |
-| 1509004 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前特征不支持此操作（属性不匹配）。  |
-| 1509005 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | BLE 操作超时。 |
-| 1509006 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到该设备，可能尚未扫描到或已移除。  |
-| 1509007 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前 BLE 设备已经连接。 |
+| 1500101 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙适配器尚未初始化或运行时未就绪。  |
+| 1500102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前蓝牙适配器不可用（如重置中/状态未知）。  |
+| 1500103 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到对应的 Service。 |
+| 1500104 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 调用系统蓝牙能力失败，具体原因见 cause。 |
+| 1500105 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前平台或系统不支持该 BLE 能力或操作。 |
+| 1509000 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未知或无法归类的 BLE 错误，具体原因见 cause。 |
+| 1509001 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 连接 BLE 设备失败。 |
+| 1509002 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到对应的 Characteristic。 |
+| 1509003 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未连接上该 BLE 设备。 |
+| 1509004 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前特征不支持此操作（属性不匹配）。  |
+| 1509005 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | BLE 操作超时。 |
+| 1509006 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到该设备，可能尚未扫描到或已移除。  |
+| 1509007 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前 BLE 设备已经连接。 |
 | 1509008 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | Android 扫描需位置权限（未授予）。 |
 | 1509010 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 5.36; HarmonyOS: x | iOS 等待蓝牙状态更新超时。 |
-| 1509601 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | BLE API 参数无效。 |
-| 1509602 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未获得系统蓝牙权限。  |
-| 1509603 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 系统蓝牙已关闭。  |
-| 1509604 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前 BLE 设备仅可被扫描，不接受中心设备连接。 |
+| 1509601 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | BLE API 参数无效。 |
+| 1509602 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未获得系统蓝牙权限。  |
+| 1509603 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 系统蓝牙已关闭。  |
+| 1509604 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前 BLE 设备仅可被扫描，不接受中心设备连接。 |
 | 1510102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 5.36; HarmonyOS: x | 连接/设备数已达上限。  |
 
 
@@ -1067,76 +1067,76 @@ iOS 不支持主动设置 MTU，当前插件调用此接口会执行 `fail` 和 
 ### notifyBLECharacteristicValueChange 兼容性 <Help /> 
 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.notifyBLECharacteristicValueChange.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=notifyBLECharacteristicValueChange&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | 5.41 |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **NotifyBLECharacteristicValueChangeOptions** | 是 | Web: x; HarmonyOS: x | * |
+| options | **NotifyBLECharacteristicValueChangeOptions** | 是 | Web: x | * |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙设备 ID，需要已经通过 createBLEConnection 建立连接。 |
-| serviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙特征对应服务的 UUID，需要先调用 getBLEDeviceServices 获取。 |
-| characteristicId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙特征的 UUID，需要先调用 getBLEDeviceCharacteristics 获取。 |
-| state | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 是否启用特征值变化通知。 |
-| type | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 特征订阅类型，可选值为 notification、indication，默认值为 indication。 |
-| success | (result: [BLEOperationSuccess](#bleoperationsuccess-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用成功的回调函数。App 端的 success 回调结果不返回 errCode，该字段仅由微信小程序返回。 |
-| fail | (result: [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用失败的回调函数。 |
-| complete | (result: [BLEOperationSuccess](#bleoperationsuccess-values) \| [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 接口调用结束的回调函数，调用成功、失败都会执行。 | 
+| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙设备 ID，需要已经通过 createBLEConnection 建立连接。 |
+| serviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙特征对应服务的 UUID，需要先调用 getBLEDeviceServices 获取。 |
+| characteristicId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙特征的 UUID，需要先调用 getBLEDeviceCharacteristics 获取。 |
+| state | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 是否启用特征值变化通知。 |
+| type | string | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 特征订阅类型，可选值为 notification、indication，默认值为 indication。 |
+| success | (result: [BLEOperationSuccess](#bleoperationsuccess-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用成功的回调函数。App 端的 success 回调结果不返回 errCode，该字段仅由微信小程序返回。 |
+| fail | (result: [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用失败的回调函数。 |
+| complete | (result: [BLEOperationSuccess](#bleoperationsuccess-values) \| [BluetoothFail](#bluetoothfail-values)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 接口调用结束的回调函数，调用成功、失败都会执行。 | 
 
 ##### type 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| "notification" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 订阅类型 notification |
-| "indication" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 订阅类型 indication |
+| "notification" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 订阅类型 notification |
+| "indication" | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 订阅类型 indication |
 
 #### BLEOperationSuccess 的属性值 @bleoperationsuccess-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 调用结果信息。 |
-| errCode | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; HarmonyOS: x | 错误码<br/><br/>\| 错误码 \| 错误信息 \| 说明 \|<br/>\| - \| - \| - \|<br/>\| 0 \| ok \| 正常 \|<br/>\| -1 \| already connect \| 已连接 \|<br/>\| 10000 \| not init \| 未初始化蓝牙适配器 \|<br/>\| 10001 \| not available \| 当前蓝牙适配器不可用 \|<br/>\| 10002 \| no device \| 没有找到指定设备 \|<br/>\| 10003 \| connection fail \| 连接失败 \|<br/>\| 10004 \| no service \| 没有找到指定服务 \|<br/>\| 10005 \| no characteristic \| 没有找到指定特征 \|<br/>\| 10006 \| no connection \| 当前连接已断开 \|<br/>\| 10007 \| property not support \| 当前特征不支持此操作 \|<br/>\| 10008 \| system error \| 其余所有系统上报的异常 \|<br/>\| 10009 \| system not support \| Android 系统特有，系统版本低于 4.3 不支持 BLE \|<br/>\| 10012 \| operate time out \| 连接超时 \|<br/>\| 10013 \| invalid_data \| 连接 deviceId 为空或者是格式不正确 \|<br/> |
+| errMsg | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 调用结果信息。 |
+| errCode | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 错误码<br/><br/>\| 错误码 \| 错误信息 \| 说明 \|<br/>\| - \| - \| - \|<br/>\| 0 \| ok \| 正常 \|<br/>\| -1 \| already connect \| 已连接 \|<br/>\| 10000 \| not init \| 未初始化蓝牙适配器 \|<br/>\| 10001 \| not available \| 当前蓝牙适配器不可用 \|<br/>\| 10002 \| no device \| 没有找到指定设备 \|<br/>\| 10003 \| connection fail \| 连接失败 \|<br/>\| 10004 \| no service \| 没有找到指定服务 \|<br/>\| 10005 \| no characteristic \| 没有找到指定特征 \|<br/>\| 10006 \| no connection \| 当前连接已断开 \|<br/>\| 10007 \| property not support \| 当前特征不支持此操作 \|<br/>\| 10008 \| system error \| 其余所有系统上报的异常 \|<br/>\| 10009 \| system not support \| Android 系统特有，系统版本低于 4.3 不支持 BLE \|<br/>\| 10012 \| operate time out \| 连接超时 \|<br/>\| 10013 \| invalid_data \| 连接 deviceId 为空或者是格式不正确 \|<br/> |
 
 #### BluetoothFail 的属性值 @bluetoothfail-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | uni 蓝牙适配器和 BLE 中心设备 API 可能返回的统一错误码。 |
-| mtu | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; HarmonyOS: x | 最终协商的 MTU 值。如果协商失败则无此参数。安卓客户端 8.0.9 开始支持。<br/> |
-| errSubject | string | 是 | Web: x; HarmonyOS: x | 统一错误主题（模块）名称 |
-| data | any | 否 | Web: x; HarmonyOS: x | 错误信息中包含的数据 |
+| errCode | number | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | uni 蓝牙适配器和 BLE 中心设备 API 可能返回的统一错误码。 |
+| mtu | number | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41 | 最终协商的 MTU 值。如果协商失败则无此参数。安卓客户端 8.0.9 开始支持。<br/> |
+| errSubject | string | 是 | Web: x | 统一错误主题（模块）名称 |
+| data | any | 否 | Web: x | 错误信息中包含的数据 |
 | cause | [Error](/err-spec.md#unierror) | 否 |   | 源错误信息，可以包含多个错误，详见SourceError |
-| errMsg | string | 是 | Web: x; HarmonyOS: x |  |
+| errMsg | string | 是 | Web: x |  |
 
 #### errCode 的属性描述
 
 | 合法值 | 兼容性 | 描述 |
 | :- |  :-: | :- |
-| 1500101 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙适配器尚未初始化或运行时未就绪。  |
-| 1500102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前蓝牙适配器不可用（如重置中/状态未知）。  |
-| 1500103 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到对应的 Service。 |
-| 1500104 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 调用系统蓝牙能力失败，具体原因见 cause。 |
-| 1500105 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前平台或系统不支持该 BLE 能力或操作。 |
-| 1509000 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未知或无法归类的 BLE 错误，具体原因见 cause。 |
-| 1509001 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 连接 BLE 设备失败。 |
-| 1509002 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到对应的 Characteristic。 |
-| 1509003 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未连接上该 BLE 设备。 |
-| 1509004 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前特征不支持此操作（属性不匹配）。  |
-| 1509005 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | BLE 操作超时。 |
-| 1509006 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未找到该设备，可能尚未扫描到或已移除。  |
-| 1509007 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前 BLE 设备已经连接。 |
+| 1500101 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙适配器尚未初始化或运行时未就绪。  |
+| 1500102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前蓝牙适配器不可用（如重置中/状态未知）。  |
+| 1500103 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到对应的 Service。 |
+| 1500104 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 调用系统蓝牙能力失败，具体原因见 cause。 |
+| 1500105 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前平台或系统不支持该 BLE 能力或操作。 |
+| 1509000 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未知或无法归类的 BLE 错误，具体原因见 cause。 |
+| 1509001 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 连接 BLE 设备失败。 |
+| 1509002 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到对应的 Characteristic。 |
+| 1509003 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未连接上该 BLE 设备。 |
+| 1509004 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前特征不支持此操作（属性不匹配）。  |
+| 1509005 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | BLE 操作超时。 |
+| 1509006 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未找到该设备，可能尚未扫描到或已移除。  |
+| 1509007 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前 BLE 设备已经连接。 |
 | 1509008 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: x; HarmonyOS: x | Android 扫描需位置权限（未授予）。 |
 | 1509010 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 5.36; HarmonyOS: x | iOS 等待蓝牙状态更新超时。 |
-| 1509601 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | BLE API 参数无效。 |
-| 1509602 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 未获得系统蓝牙权限。  |
-| 1509603 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 系统蓝牙已关闭。  |
-| 1509604 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 当前 BLE 设备仅可被扫描，不接受中心设备连接。 |
+| 1509601 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | BLE API 参数无效。 |
+| 1509602 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 未获得系统蓝牙权限。  |
+| 1509603 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 系统蓝牙已关闭。  |
+| 1509604 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 当前 BLE 设备仅可被扫描，不接受中心设备连接。 |
 | 1510102 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: x; iOS: 5.36; HarmonyOS: x | 连接/设备数已达上限。  |
 
 
@@ -1165,23 +1165,23 @@ iOS 不支持主动设置 MTU，当前插件调用此接口会执行 `fail` 和 
 ### onBLECharacteristicValueChange 兼容性 <Help /> 
 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.onBLECharacteristicValueChange.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=onBLECharacteristicValueChange&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | 5.41 |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| listener | (result: [BLECharacteristicValueChangeResult](#blecharacteristicvaluechangeresult-values)) => void | 是 | Web: x; HarmonyOS: x | * | 
+| listener | (result: [BLECharacteristicValueChangeResult](#blecharacteristicvaluechangeresult-values)) => void | 是 | Web: x | * | 
 
 ### BLECharacteristicValueChangeResult 的属性值 @blecharacteristicvaluechangeresult-values 
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙设备 ID。 |
-| serviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙特征对应服务的 UUID。 |
-| characteristicId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙特征的 UUID。 |
-| value | [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 特征最新的二进制值。 |
+| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙设备 ID。 |
+| serviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙特征对应服务的 UUID。 |
+| characteristicId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙特征的 UUID。 |
+| value | [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 特征最新的二进制值。 |
 
 
 
@@ -1209,23 +1209,23 @@ iOS 不支持主动设置 MTU，当前插件调用此接口会执行 `fail` 和 
 ### offBLECharacteristicValueChange 兼容性 <Help /> 
 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.offBLECharacteristicValueChange.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=offBLECharacteristicValueChange&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 4.41 | 5.31 | 5.36 | 5.36 | 5.41 |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| listener | number \| (result: **BLECharacteristicValueChangeResult**) => void | 否 | Web: x; HarmonyOS: x | * |
+| listener | number \| (result: **BLECharacteristicValueChangeResult**) => void | 否 | Web: x | * |
 
 #### listener 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙设备 ID。 |
-| serviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙特征对应服务的 UUID。 |
-| characteristicId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 蓝牙特征的 UUID。 |
-| value | [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: x | 特征最新的二进制值。 | 
+| deviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙设备 ID。 |
+| serviceId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙特征对应服务的 UUID。 |
+| characteristicId | string | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 蓝牙特征的 UUID。 |
+| value | [ArrayBuffer](/uts/buildin-object-api/arraybuffer.md) | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.31; Android: 5.36; iOS: 5.36; HarmonyOS: 5.41 | 特征最新的二进制值。 | 
 
 
 

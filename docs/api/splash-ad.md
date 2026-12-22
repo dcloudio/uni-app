@@ -16,9 +16,9 @@
 同步返回开屏广告禁用状态，未设置时默认为 false。
 
 ### getSplashAd 兼容性 <Help /> 
-| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getSplashAd&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getSplashAd&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS |
-| --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 5.41 | 5.41 |
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=getSplashAd&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=getSplashAd&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 5.41 | 5.41 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
 
 
 
@@ -27,13 +27,13 @@
 
 | 类型 | 描述 |
 | :- | :- |
-| **GetSplashAdResult** | disable 为 true 表示开关已禁用，false 表示开关已开启。 |
+| **GetSplashAdResult** | 开屏广告开关状态。 |
 
 #### GetSplashAdResult 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| disable | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 开屏广告禁用状态，默认 false。 | 
+| disable | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.41; iOS: 5.41; HarmonyOS: x | 开屏广告禁用状态，默认 false。 | 
 
 
 
@@ -46,25 +46,25 @@
 设置开屏广告开关，用于控制下次冷启动是否允许展示开屏广告。
 
 ### setSplashAd 兼容性 <Help /> 
-| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=setSplashAd&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=setSplashAd&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS |
-| --- | --- | --- | --- | --- |
-| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 5.41 | 5.41 |
+| Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=setSplashAd&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=setSplashAd&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
+| --- | --- | --- | --- | --- | --- |
+| <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 5.41 | 5.41 | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
 
 
 ### 参数 
 
 | 名称 | 类型 | 必填 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| options | **SetSplashAdOptions** | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=setSplashAd&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=setSplashAd&pageIndex=1&pageSize=10&source=doc_top&type=all>): x | 开屏广告开关及成功、失败、完成回调。 |
+| options | **SetSplashAdOptions** | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/doc/search?q=setSplashAd&sector=miniprogram>): x; [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=setSplashAd&pageIndex=1&pageSize=10&source=doc_top&type=all>): x; HarmonyOS: x | 开屏广告开关及成功、失败、完成回调。 |
 
 #### options 的属性描述
 
 | 名称 | 类型 | 必备 | 兼容性 | 描述 |
 | :- | :- | :- |  :-: | :- |
-| disable | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | true 禁用下次冷启动的开屏广告，false 开启。 |
-| success | (result: SetSplashAdSuccess) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 设置已生效时调用。 |
-| fail | (result: [UniError](/err-spec.md#unierror)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 设置失败时调用。 |
-| complete | (result: any) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x | 调用结束时执行，传入成功结果或失败信息。 | 
+| disable | boolean | 是 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.41; iOS: 5.41; HarmonyOS: x | true 禁用下次冷启动的开屏广告，false 开启。 |
+| success | (result: SetSplashAdSuccess) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.41; iOS: 5.41; HarmonyOS: x | 设置已生效时调用。 |
+| fail | (result: [UniError](/err-spec.md#unierror)) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.41; iOS: 5.41; HarmonyOS: x | 设置失败时调用。 |
+| complete | (result: any) => void | 否 | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.41; iOS: 5.41; HarmonyOS: x | 调用结束时执行，传入成功结果或失败信息。 | 
 
 
 
