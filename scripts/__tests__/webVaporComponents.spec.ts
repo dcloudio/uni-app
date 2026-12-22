@@ -696,6 +696,11 @@ test('真实 Button 接入使用 uni-form 的组件、Element 和样式，保留
     })
   ).toBe(format(css, { parser: 'css' }))
   expect(css).toContain('uni-app div:where(.uni-button)')
+  // Firefox 78 不支持 :not() 的选择器列表，整条悬停规则会失效。
+  expect(css.match(/:not\([^()]*,/)).toBeNull()
+  expect(css).toContain(
+    ':not(:where([style*="color:"], [style*="background:"]))'
+  )
   // Web Vapor 的 loading 根节点适配不进入旧 Web 和 App 的组件样式。
   for (const overrides of [
     { WEB: true, VUE3_VAPOR: false },
