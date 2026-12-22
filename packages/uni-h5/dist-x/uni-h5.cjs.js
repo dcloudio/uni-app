@@ -8955,7 +8955,12 @@ function parseTextIgnoreLinefeed(text, options) {
 const index$i = /* @__PURE__ */ defineBuiltInComponent({
   name: "Text",
   props: {
+    /** @deprecated 请使用 user-select */
     selectable: {
+      type: [Boolean, String],
+      default: false
+    },
+    userSelect: {
       type: [Boolean, String],
       default: false
     },
@@ -9001,9 +9006,10 @@ const index$i = /* @__PURE__ */ defineBuiltInComponent({
           }
         });
       }
+      const selectable = props2.selectable || props2.userSelect && props2.userSelect !== "false";
       return vue.createVNode("uni-text", {
         "ref": rootRef,
-        "selectable": props2.selectable ? true : null
+        "selectable": selectable ? true : null
       }, [vue.createVNode("span", null, children)], 8, ["selectable"]);
     };
   }
