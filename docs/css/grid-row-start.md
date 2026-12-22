@@ -43,6 +43,10 @@ grid-row-start: <grid-line>;
 
 
 
+#### App平台差异
+
+`grid-row-start`app平台相比web差异请参考[dislay差异部分](./display.md)
+
 
 ### 参见
 - [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/grid-row-start)
