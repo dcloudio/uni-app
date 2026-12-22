@@ -108,7 +108,7 @@ export function parsePageStyle(
   })
 
   const pageSelectorBackgroundColor = resolvePageSelectorBackgroundColor(
-    routeMeta,
+    routeMeta.route,
     theme,
     includeGlobalPageSelector
   )
@@ -141,33 +141,19 @@ export function parsePageStyle(
   return style
 }
 
-function resolvePageSelectorBackgroundColor(
-  routeMeta: UniApp.PageRouteMeta,
+export function resolvePageSelectorBackgroundColor(
+  route: string,
   theme: 'light' | 'dark',
   includeGlobal = true
-) {
-  const pageSelectorBackgroundColor = (__uniConfig as any)
-    .pageSelectorBackgroundColor
-  const pageColor =
-    pageSelectorBackgroundColor &&
-    pageSelectorBackgroundColor.pages &&
-    pageSelectorBackgroundColor.pages[routeMeta.route]
-  const globalColor =
-    pageSelectorBackgroundColor && pageSelectorBackgroundColor.global
+): string | undefined {
+  const colors = (__uniConfig as any).pageSelectorBackgroundColor
+  const page = colors?.pages?.[route]
   return (
-    resolvePageSelectorBackgroundColorVariant(pageColor, theme) ??
+    page?.[theme] ??
     (includeGlobal
-      ? resolvePageSelectorBackgroundColorVariant(globalColor, theme)
+      ? page?.inherited?.[theme] ?? colors?.global?.[theme]
       : undefined)
   )
-}
-
-function resolvePageSelectorBackgroundColorVariant(
-  value: { light?: string; dark?: string } | undefined,
-  theme: 'light' | 'dark'
-) {
-  if (!value) return undefined
-  return value[theme]
 }
 
 /**
@@ -438,7 +424,7 @@ export function registerDialogPage(
   const routeOptions = initRouteOptions(path, openType)
   const pageStyle = parsePageStyle(routeOptions, false)
   const pageSelectorBackgroundColor = resolvePageSelectorBackgroundColor(
-    routeOptions.meta,
+    routeOptions.meta.route,
     getAppThemeFallbackOS(),
     false
   )

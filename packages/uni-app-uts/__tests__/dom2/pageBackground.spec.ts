@@ -263,7 +263,7 @@ describe('dom2 page selector background colors', () => {
     applyPageSelectorBackgroundColors(pagesJson)
     expect((pagesJson as any).pageSelectorBackgroundColor).toEqual({
       global: { light: '#fafafa', dark: '#eeeeee' },
-      pages: { [page]: { dark: '#222222' } },
+      pages: { [page]: { inherited: { dark: '#222222' } } },
     })
   })
 
@@ -318,7 +318,9 @@ describe('dom2 page selector background colors', () => {
     expect((pagesJson as any).pageSelectorBackgroundColor).toEqual({
       global: { light: '#ff0000', dark: '#ff0000' },
       pages: {
-        'pages/index/index': { light: '#0000ff', dark: '#0000ff' },
+        'pages/index/index': {
+          inherited: { light: '#0000ff', dark: '#0000ff' },
+        },
       },
     })
   })
@@ -348,7 +350,7 @@ describe('dom2 page selector background colors', () => {
     expect((pagesJson as any).pageSelectorBackgroundColor).toEqual({
       global: { light: '#ff0000', dark: '#000000' },
       pages: {
-        'pages/index/index': { light: '#00ff00' },
+        'pages/index/index': { inherited: { light: '#00ff00' } },
       },
     })
   })

@@ -310,10 +310,12 @@ describe('dialogPage DevTools 打开通知', () => {
     testGlobal.__uniRoutes = []
   })
 
-  test('dialogPage 不使用全局 page 选择器背景', () => {
+  const overrides = [undefined, { inherited: { light: '#123456' } }]
+  test.each(overrides)('dialogPage 忽略全局 page 背景 %j', (page) => {
     const { dialogPage } = createDialogPages()
     ;(testGlobal.__uniConfig as any).pageSelectorBackgroundColor = {
       global: { light: '#000000' },
+      pages: { 'pages/dialog/dialog': page },
     }
     mockInitRouteOptions.mockReturnValueOnce({
       meta: {

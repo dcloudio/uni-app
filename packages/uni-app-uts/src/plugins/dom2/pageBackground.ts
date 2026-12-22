@@ -9,6 +9,8 @@ import {
 export interface PageSelectorBackgroundColor {
   light?: string
   dark?: string
+  // 页面只覆盖变量时，背景声明仍属于全局 page，不能应用到弹窗。
+  inherited?: Partial<Record<Theme, string>>
 }
 
 export interface PageSelectorBackgroundDeclaration {
@@ -174,18 +176,20 @@ function resolvePageBackgroundColor(
   if (!page) return
   const color: PageSelectorBackgroundColor = {}
   const pageDeclarations = resolveThemeDeclarations(page)
-  const light = resolvePageThemeBackgroundColor(
-    global.light,
-    pageDeclarations.light,
-    globalColor?.light
-  )
-  const dark = resolvePageThemeBackgroundColor(
-    global.dark,
-    pageDeclarations.dark,
-    globalColor?.dark
-  )
-  if (light !== undefined) color.light = light
-  if (dark !== undefined) color.dark = dark
+  for (const theme of ['light', 'dark'] as const) {
+    const declaration = pageDeclarations[theme]
+    const value = resolvePageThemeBackgroundColor(
+      global[theme],
+      declaration,
+      globalColor?.[theme]
+    )
+    if (value === undefined) continue
+    if (declaration.backgroundValue !== undefined) {
+      color[theme] = value
+    } else {
+      ;(color.inherited ||= {})[theme] = value
+    }
+  }
   return Object.keys(color).length ? color : undefined
 }
 
