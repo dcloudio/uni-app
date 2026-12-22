@@ -22,6 +22,16 @@
         return array[index];
     }
     function arrayFindLast(array, predicate) {
+        // Vue 在缺少 findLastIndex 时也会提供代理方法，因此要检查 Array.prototype。
+        // 框架没有高频调用，按需检测可识别后加载的 polyfill，并沿用 Vue 代理避免逐项追踪。
+        if (typeof Array.prototype.findLastIndex !== 'function') {
+            for (let i = array.length - 1; i >= 0; i--) {
+                if (predicate(array[i], i, array)) {
+                    return array[i];
+                }
+            }
+            return null;
+        }
         const index = array.findLastIndex(predicate);
         if (index < 0) {
             return null;
@@ -29,10 +39,13 @@
         return array[index];
     }
     function arrayAt(array, index) {
-        if (index < -array.length || index >= array.length) {
+        const length = array.length;
+        if (index < -length || index >= length) {
             return null;
         }
-        return array.at(index);
+        // 兼容没有 Array.prototype.at 的浏览器，先向零取整，再从末尾换算负索引。
+        index = Math.trunc(index) || 0;
+        return array[index < 0 ? length + index : index];
     }
 
     /**
@@ -594,7 +607,9 @@
         if (pos < -str.length || pos >= str.length) {
             return null;
         }
-        return str.at(pos);
+        // 沿用 String.prototype.at 的 UTF-16 码元索引，兼容不支持 at 的浏览器。
+        pos = Math.trunc(pos) || 0;
+        return str[pos < 0 ? str.length + pos : pos];
     }
 
     function weakMapGet(map, key) {

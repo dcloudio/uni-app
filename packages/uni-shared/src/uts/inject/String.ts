@@ -9,5 +9,7 @@ export function stringAt(str: string, pos: number): string | null {
   if (pos < -str.length || pos >= str.length) {
     return null
   }
-  return str.at(pos) as string
+  // 沿用 String.prototype.at 的 UTF-16 码元索引，兼容不支持 at 的浏览器。
+  pos = Math.trunc(pos) || 0
+  return str[pos < 0 ? str.length + pos : pos] as string
 }
