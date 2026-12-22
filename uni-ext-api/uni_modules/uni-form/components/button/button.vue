@@ -654,7 +654,11 @@
     box-sizing: border-box;
     border-radius: 5px;
     border-style: solid;
-    border-width: 0.5px;
+    /* #ifdef APP */
+    /* 非镂空按钮用外阴影描边，避免上下边框增加内容高度。 */
+    border-width: 0;
+    box-shadow: 0 0 0.5px rgba(0, 0, 0, 0.5);
+    /* #endif */
     border-color: rgba(0, 0, 0, 0.2);
     padding: 0 14px;
     overflow: hidden;
@@ -803,6 +807,9 @@
     color: #353535;
     /* #ifdef WEB */
     color: var(--uni-button-plain-hover-color, #353535);
+    /* #endif */
+    /* #ifdef APP */
+    box-shadow: none;
     /* #endif */
     border-width: 1px;
     border-color: #353535;
