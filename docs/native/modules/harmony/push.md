@@ -38,7 +38,24 @@
 在uni_modules入口文件`index.generated.ets`内注册uni-push api。
 
 ::: preview
-> 蒸汽模式
+> 蒸汽模式JSVM运行时
+```typescript
+import { uni } from "@dcloudio/uni-app-x-vapor-runtime-jsvm";
+import { getPushClientId,onPushMessage,offPushMessage,createPushMessage,setAppBadgeNumber } from '@uni_modules/uni-push'
+
+export function initUniModules() {
+  initUniExtApi();
+}
+
+function initUniExtApi() {
+  uni.getPushClientId = getPushClientId
+  uni.onPushMessage = onPushMessage
+  uni.offPushMessage = offPushMessage
+  uni.createPushMessage = createPushMessage
+  uni.setAppBadgeNumber = setAppBadgeNumber
+}
+```
+> 蒸汽模式ArkTS运行时
 ```typescript
 import { uni } from "@dcloudio/uni-app-x-vapor-runtime";
 import { getPushClientId,onPushMessage,offPushMessage,createPushMessage,setAppBadgeNumber } from '@uni_modules/uni-push'

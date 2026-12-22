@@ -17,7 +17,20 @@
 在uni_modules入口文件`index.generated.ets`内注册支付宝支付provider。
 
 ::: preview
-> 蒸汽模式
+> 蒸汽模式JSVM运行时
+```typescript
+import { registerUniProvider, uni } from "@dcloudio/uni-app-x-vapor-runtime-jsvm";
+import { UniPaymentAlipayProviderImpl } from '@uni_modules/uni-payment-alipay'
+
+export function initUniModules() {
+  initUniExtApi();
+}
+
+function initUniExtApi() {
+  registerUniProvider('payment', 'alipay', new UniPaymentAlipayProviderImpl())
+}
+```
+> 蒸汽模式ArkTS运行时
 ```typescript
 import { registerUniProvider, uni } from "@dcloudio/uni-app-x-vapor-runtime";
 import { UniPaymentAlipayProviderImpl } from '@uni_modules/uni-payment-alipay'
@@ -62,7 +75,18 @@ function initUniExtApi() {
 在uni_modules入口文件`index.generated.ets`内注册微信支付provider。
 
 ::: preview
-> 蒸汽模式
+> 蒸汽模式JSVM运行时
+```typescript
+import { registerUniProvider, uni } from "@dcloudio/uni-app-x-vapor-runtime-jsvm";
+import { UniPaymentWxpayProviderImpl } from '@uni_modules/uni-payment-wxpay'
+export function initUniModules() {
+  initUniExtApi();
+}
+function initUniExtApi() {
+  registerUniProvider('payment', 'wxpay', new UniPaymentWxpayProviderImpl())
+}
+```
+> 蒸汽模式ArkTS运行时
 ```typescript
 import { registerUniProvider, uni } from "@dcloudio/uni-app-x-vapor-runtime";
 import { UniPaymentWxpayProviderImpl } from '@uni_modules/uni-payment-wxpay'
