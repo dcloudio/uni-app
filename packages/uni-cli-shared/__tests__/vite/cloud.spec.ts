@@ -66,7 +66,11 @@ test('小程序加密插件保留普通的 .module.js 分块和入口引用', as
       )
       expect(
         manifest?.type === 'asset' && JSON.parse(String(manifest.source))
-      ).toMatchObject({ id: 'test-components', version: '1.0.0' })
+      ).toMatchObject({
+        id: 'test-components',
+        version: '1.0.0',
+        uni_modules: { artifacts: { env: { mpEasycom: 1 } } },
+      })
     } finally {
       await build.close()
     }

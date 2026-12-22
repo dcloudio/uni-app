@@ -77,11 +77,16 @@ export function uniEncryptUniModulesAssetsPlugin(): Plugin {
   }
 }
 
+interface MpModuleEntry {
+  id: string
+  easycom: boolean
+}
+
 export function uniEncryptUniModulesPlugin(): Plugin {
   let resolvedConfig: ResolvedConfig
   const isMp = process.env.UNI_UTS_PLATFORM.startsWith('mp-')
   const useUniAppXAndroidNative = isUniAppXAndroidNative()
-  const mpModuleIdsByEntryName = isMp ? new Map<string, string>() : undefined
+  const mpEntries = isMp ? new Map<string, MpModuleEntry>() : undefined
   const virtualEntries = new Map<string, string>()
   return {
     name: 'uni:encrypt-uni-modules',
@@ -91,7 +96,7 @@ export function uniEncryptUniModulesPlugin(): Plugin {
         process.env.UNI_UTS_PLATFORM,
         process.env.UNI_INPUT_DIR,
         virtualEntries,
-        mpModuleIdsByEntryName
+        mpEntries
       )
       return {
         resolve: {
@@ -144,10 +149,12 @@ export function uniEncryptUniModulesPlugin(): Plugin {
     generateBundle(_, bundle) {
       Object.keys(bundle).forEach((fileName) => {
         let uniModuleId: string | undefined
-        if (mpModuleIdsByEntryName) {
+        let mpEntry: MpModuleEntry | undefined
+        if (mpEntries) {
           const chunk = bundle[fileName]
           if (chunk.type === 'chunk' && chunk.isEntry) {
-            uniModuleId = mpModuleIdsByEntryName.get(chunk.name)
+            mpEntry = mpEntries.get(chunk.name)
+            uniModuleId = mpEntry?.id
           }
         } else if (fileName.endsWith('.module.js')) {
           uniModuleId = path.basename(fileName).replace('.module.js', '')
@@ -177,7 +184,7 @@ export function uniEncryptUniModulesPlugin(): Plugin {
               uniModuleId,
               process.env.UNI_INPUT_DIR,
               {
-                env: initCheckEnv(),
+                env: initCheckEnv(mpEntry?.easycom),
                 ...(compiledModule
                   ? {
                       apis: compiledModule.inject_apis,
@@ -398,7 +405,7 @@ function initEncryptUniModulesBuildOptions(
   platform: typeof process.env.UNI_UTS_PLATFORM,
   inputDir: string,
   virtualEntries: Map<string, string>,
-  mpModuleIdsByEntryName?: Map<string, string>
+  mpEntries?: Map<string, MpModuleEntry>
 ): BuildOptions {
   const modules = parseUniModules(inputDir, platform)
   const moduleNames = Object.keys(modules)
@@ -407,14 +414,17 @@ function initEncryptUniModulesBuildOptions(
   }
   // 生成入口文件
   const input: { [entryAlias: string]: string } = {}
-  mpModuleIdsByEntryName?.clear()
+  mpEntries?.clear()
   moduleNames.forEach((module) => {
     const moduleDir = path.resolve(inputDir, 'uni_modules', module)
     const indexEncryptFile = path.resolve(moduleDir, 'index.module.uts')
     const entry = modules[module]
     if (entry.jsEntry) {
       const entryName = module + '.module'
-      mpModuleIdsByEntryName?.set(entryName, module)
+      mpEntries?.set(entryName, {
+        id: module,
+        easycom: entry.kind === 'easycom',
+      })
       if (
         entry.kind === 'utssdk' &&
         (platform === 'app-android' || platform === 'app-ios') &&
@@ -442,9 +452,9 @@ function initEncryptUniModulesBuildOptions(
         format: 'es',
         banner: ``,
         // 小程序入口直接写入插件目录，由 Rollup 生成分块的相对引用。
-        entryFileNames: mpModuleIdsByEntryName
+        entryFileNames: mpEntries
           ? ({ name }) => {
-              const uniModuleId = mpModuleIdsByEntryName.get(name)
+              const uniModuleId = mpEntries.get(name)?.id
               return uniModuleId
                 ? `uni_modules/${uniModuleId}/index.module.js`
                 : '[name].js'
@@ -489,7 +499,11 @@ function genUniModulesPackageJson(
   )
 }
 
-function parseUniModuleId(relativeFilename: string) {
+export function isUniModulesCloudCompile() {
+  return process.env.UNI_COMPILE_TARGET === 'uni_modules'
+}
+
+export function parseUniModuleId(relativeFilename: string) {
   const parts = normalizePath(relativeFilename).split('/', 2)
   if (parts[0] === 'uni_modules') {
     return parts[1]

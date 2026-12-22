@@ -7,12 +7,12 @@ import {
   createEncryptCssUrlReplacer,
   createShadowImageUrl,
   cssPostPlugin,
-  getUniModulesEncryptType,
   injectAssetPlugin,
   injectCssPlugin,
   injectCssPostPlugin,
   isMiniProgramPageFile,
   isUniAppX,
+  isUniModulesCloudCompile,
   normalizeMiniProgramFilename,
   normalizePath,
   parseManifestJsonOnce,
@@ -28,6 +28,7 @@ import {
 import type { UniMiniProgramPluginOptions } from '.'
 import { getNVueCssPaths } from '../plugins/pagesJson'
 import {
+  getEncryptedEasycomPluginId,
   isUniComponentUrl,
   isUniPageUrl,
   normalizeMiniProgramComponentFilename,
@@ -77,9 +78,10 @@ export function createConfigResolved({
   return (config) => {
     const mainPath = resolveMainPathOnce(process.env.UNI_INPUT_DIR)
     fixUnocss(config)
+    const isCloudCompile = isUniModulesCloudCompile()
     injectCssPlugin(
       config,
-      process.env.UNI_COMPILE_TARGET === 'uni_modules'
+      isCloudCompile
         ? {
             createUrlReplacer: createEncryptCssUrlReplacer,
           }
@@ -103,6 +105,10 @@ export function createConfigResolved({
       config,
       cssPostPlugin(config, {
         platform: process.env.UNI_PLATFORM,
+        // 仅在子组件入口停止查找，保留当前组件脚本导入的样式。
+        includeComponentCss: isCloudCompile
+          ? (id) => !isUniComponentUrl(id) && !/\.(vue|uvue|nvue)$/.test(id)
+          : true,
         chunkCssFilename(id: string) {
           if (id === mainPath) {
             return 'app' + cssExtname
@@ -131,13 +137,9 @@ export function createConfigResolved({
           }
         },
         chunkCssCode(filename, cssCode) {
-          // 如果是加密组件，不生成css
-          if (filename.startsWith('uni_modules')) {
-            const pluginId = filename.split('/')[1]
-            const encryptType = getUniModulesEncryptType(pluginId)
-            if (encryptType === 'easycom') {
-              return ''
-            }
+          // 本地加密组件直接使用云编译缓存的样式。
+          if (getEncryptedEasycomPluginId(filename)) {
+            return ''
           }
 
           const isX = process.env.UNI_APP_X === 'true'
