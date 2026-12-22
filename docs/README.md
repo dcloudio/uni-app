@@ -419,13 +419,15 @@ uni-app x 的第一代是VDOM模式，该模式的编程语言是uts，一种可
 
 	另外，由于AI对开发成本的降低，大多数业务希望获取更多流量入口、给用户开放更多使用其业务的载体，多端需求其实会越来越强烈。
 
-- uni-app x 支持最低的Android版本多少？浏览器版本多少？\
+- <span id="minimum-version">uni-app x 支持的最低操作系统和浏览器版本是多少？</span>
   * Android VDOM最低支持`Android 5`，蒸汽模式最低支持`Android 6`；
   * iOS版 VDOM模式最低支持`iOS12`，蒸汽模式最低支持`iOS15`
   * harmonyOS版 VDOM模式最低支持`API14`；蒸汽模式最低支持`API20`
-  * Web VDOM `发行模式`最低支持`chrome 64`、`safari 11.1`、`firefox 62`、`edge 79`、`safari on iOS 12`；
-  * Web VDOM `运行模式`最低支持`chrome 66`、`safari 11.1`、`firefox 62`、`edge 79`、`safari on iOS 12`；另外由于运行时不会对语法进行转化来兼容低版本浏览器，如果使用了一些比较新的语法可能会无法在低版本浏览器上运行。
-  * Web 蒸汽模式的基础布局样式要求浏览器原生支持 CSS `:where()`，最低版本为 `Chrome 88`、`Safari 14`、`Firefox 78`、`Edge 88`、`Safari on iOS 14`。部分组件和 API 可能需要更高版本。
+  * Web VDOM 模式运行时最低支持 `Chrome 66`、`Safari 11.1`、`Firefox 62`、`Edge 79`、`iOS Safari 12`。
+  * Web VDOM 模式发行时最低支持 `Chrome 64`、`Safari 11.1`、`Firefox 62`、`Edge 79`、`iOS Safari 12`。
+  * Web 蒸汽模式（运行和发行）最低支持 `Chrome 88`、`Safari 14`、`Firefox 78`、`Edge 88`、`iOS Safari 14`。基础布局样式要求浏览器原生支持 CSS `:where()`。部分功能需要更高版本的浏览器，详见[组件和 API 的兼容性说明](./web/README.md#vapor-compatibility)。
+
+  **运行到 Web** 时，VDOM 模式和蒸汽模式都不会为旧版浏览器降级 JavaScript 语法。如果项目或第三方依赖使用了浏览器不支持的新语法，即使浏览器达到上述最低版本，页面也可能无法运行。**发行到 Web** 时，编译器会按目标浏览器转译 JavaScript 语法。
 
 - 除了性能，uni-app x 比 uni-app 还有哪些优势？
 

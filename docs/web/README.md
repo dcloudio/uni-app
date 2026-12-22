@@ -249,13 +249,49 @@ uni相关的异步api在web端不传回调时会返回promise（详情参考：[
 
 ## 运行与发行@dev-and-build
 
-运行到 Web 端时，uni-app x 编译器不会为低版本浏览器降级 JavaScript 语法。发行时，编译器会按目标浏览器转译 JavaScript 语法。
+VDOM 模式和蒸汽模式在运行与发行时的最低浏览器版本，见首页 FAQ 中的[最低版本要求](../readme.md#minimum-version)。
 
-Web VDOM 模式发行时支持的最低浏览器版本为 `Chrome 64`、`Safari 11.1`、`Firefox 62`、`Edge 79`、`Safari on iOS 12`。
+Web 蒸汽模式的基础布局样式使用 CSS [`:where()`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Selectors/:where) 选择器，运行和发行时均需浏览器原生支持。
 
-启用 Web 蒸汽模式后，运行和发行的基础布局样式均要求浏览器原生支持 CSS `:where()`。最低版本为 `Chrome 88`、`Safari 14`、`Firefox 78`、`Edge 88`、`Safari on iOS 14`。部分组件和 API 可能需要更高版本。
+### 运行与发行的区别
 
-为优化开发体验减少运行时页面跳转等待时间，HBuilderX 4.28起，运行到web端浏览器打开后会自动触发剩余页面编译。
+- **运行到 Web** 时，编译器不会为低版本浏览器降级项目中的 JavaScript 语法。建议使用最新版浏览器调试。自 HBuilderX 4.28 起，浏览器打开后会自动触发其余页面的编译，减少首次跳转的等待时间。
+- **发行到 Web** 时，编译器会按目标浏览器转译 JavaScript 语法。建议在项目需要支持的最低版本浏览器上测试发行产物。
+
+语法转译不会自动补齐浏览器缺少的原生 API。如果业务代码或第三方依赖使用了较新的 JavaScript API，请确认目标浏览器是否支持，必要时引入相应的 polyfill。
+
+### Web 蒸汽模式下的组件和 API 兼容性@vapor-compatibility
+
+以下版本要求仅针对对应功能。未列出额外版本要求的浏览器，仍需满足蒸汽模式的最低版本要求。
+
+#### 需要更高浏览器版本的功能
+
+| 功能 | 额外要求 |
+| --- | --- |
+| [uni.createWorker](../api/create-worker.md#createworker) | 运行和发行时均使用[模块化 Worker](https://developer.mozilla.org/zh-CN/docs/Web/API/Worker/Worker)（`type: 'module'`），需 Safari 15、iOS Safari 15 或 Firefox 114 及以上版本。仅支持传统 Worker 的浏览器可能无法加载脚本。 |
+| [uni.setKeepScreenOn](../api/screen-brightness.md#setkeepscreenon) | 开启屏幕常亮依赖 [`navigator.wakeLock`](https://developer.mozilla.org/zh-CN/docs/Web/API/Navigator/wakeLock)，需 Safari 16.4、iOS Safari 16.4 或 Firefox 126 及以上版本。页面需可见且处于 HTTPS 等安全上下文。添加到 iOS 主屏幕的独立 Web 应用需 iOS 18.4 及以上版本。 |
+| [uni.getClipboardData](../api/clipboard.md#getclipboarddata) | 读取系统剪贴板依赖 [`navigator.clipboard.readText()`](https://developer.mozilla.org/zh-CN/docs/Web/API/Clipboard/readText)，需要 HTTPS 等安全上下文。Firefox 从 125 起支持，需在点击等用户操作的事件处理函数中调用。读取失败时可允许用户手动粘贴。 |
+| [Canvas 2D](../api/canvasrenderingcontext2d.md) | [`roundRect()`](https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D/roundRect) 从 Chrome 99、Safari 16、Firefox 112、Edge 99、iOS Safari 16 起支持。[`isContextLost()`](https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D/isContextLost) 从 Chrome 99、Firefox 125、Edge 99 起支持，Safari 和 iOS Safari 暂不支持。调用前可先检查方法是否存在。 |
+
+#### 组件表现差异
+
+| 组件或 API | 可能出现的差异 |
+| --- | --- |
+| [scroll-view](../component/scroll-view.md)、[list-view](../component/list-view.md)、[waterflow](../component/waterflow.md) | Safari 和 iOS Safari 从 15.4 起支持 CSS [`scroll-behavior: smooth`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/scroll-behavior)。更早版本即使设置了 `scroll-with-animation`，也可能直接滚动到目标位置。 |
+| [picker-view](../component/picker-view.md)、[picker-view-column](../component/picker-view-column.md)、[picker](../component/picker.md) | 在 Safari 和 iOS Safari 中，15.4 之前的版本对齐选中项时可能没有滚动动画。16 之前的版本不支持 [`overscroll-behavior`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/overscroll-behavior)，`picker` 的选项列表滚动到边界后，背景页面可能跟随滚动。 |
+| [input](../component/input.md)、[textarea](../component/textarea.md)、[editor](../component/editor.md) | Firefox 桌面版从 95 起、Android 版从 79 起支持 [`inputmode`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Global_attributes/inputmode)。更早版本可能忽略键盘类型提示，`editor` 设置 `type="none"` 后仍可能弹出软键盘。Firefox 94 之前，`input` 和 `textarea` 的 `confirm-type` 可能无法通过 [`enterkeyhint`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Global_attributes/enterkeyhint) 改变确认键文字。 |
+| [slider](../component/slider.md) | Firefox 85、Safari 15.4、iOS Safari 15.4 之前不支持 [`:focus-visible`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Selectors/:focus-visible)，键盘操作时可能看不到组件自定义的焦点轮廓。Safari 15、iOS Safari 15.5 之前，浏览器可能忽略 [`preventScroll`](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLElement/focus)，滑块获得焦点时页面可能随之滚动。 |
+| [scroll-view](../component/scroll-view.md)、[uni.showActionSheet](../api/action-sheet.md) | Chrome 和 Edge 从 121 起、Safari 和 iOS Safari 从 18.2 起支持 [`scrollbar-width`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/scrollbar-width)。更早版本的 `scroll-view` 可能显示默认宽度的滚动条，较长的操作菜单可能无法隐藏滚动条。 |
+| [image](../component/image.md) | 图片加载失败时，旧版 Firefox（如 Firefox 78）可能显示默认的破图图标。可通过 `@error` 事件切换到自定义占位图。 |
+
+#### 设备、权限和安全策略限制
+
+- [video](../component/video.md) 的有声自动播放和全屏播放受浏览器策略限制，建议提供手动播放和全屏按钮。
+- [web-view](../component/web-view.md) 使用 iframe 嵌入网页。目标网站通过 `X-Frame-Options` 或 CSP 的 `frame-ancestors` 禁止嵌入时，页面无法显示。
+- 主线程与 Worker 通过 [`SharedArrayBuffer`](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer) 共享内存时，需要安全上下文和跨源隔离。Safari 和 iOS Safari 从 15.2 起支持共享内存。通过 `postMessage()` 传递普通消息无需配置跨源隔离。
+- [uni.getNetworkType](../api/get-network-type.md) 和 [uni.onNetworkStatusChange](../api/network-status-change.md) 在浏览器不支持 [`navigator.connection`](https://developer.mozilla.org/zh-CN/docs/Web/API/Navigator/connection) 时只能区分在线和离线，在线时网络类型为 `unknown`，离线时为 `none`。
+- [uni.startAccelerometer](../api/accelerometer.md) 和 [uni.startCompass](../api/compass.md) 依赖设备传感器和浏览器授权。建议在用户点击时启动，以便浏览器弹出授权提示。
+- [uni.getLocation](../api/get-location.md) 和 [uni.startLocationUpdate](../api/location-change.md) 使用浏览器定位时，需要 HTTPS 等安全上下文和用户授权。
 
 ## 配置devServer允许跨域请求服务器@dev-server
 
