@@ -69,13 +69,13 @@
 
 .list-item {
   width: 100%;
-  min-height: 44px;
+  min-height: 32px;
   max-width: 100%;
   box-sizing: border-box;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  padding: 12px;
+  padding: 0 12px;
   border-radius: 4px;
 }
 
@@ -241,7 +241,6 @@
 /* #ifdef WEB */
 @media (hover: hover) and (pointer: fine) {
   .selected-node-item { min-height: 36px; line-height: 34px; }
-  .list-item { min-height: 40px; padding-top: 10px; padding-bottom: 10px; }
 }
 @media (max-width: 700px) {
   .uni-data-picker-view--popup .selected-node-item { min-height: 44px; line-height: 42px; }

@@ -22,10 +22,12 @@
       </view>
 
       <text class="uni-title-text">嵌套的text样式合集</text>
-      <text class="uni-common-mt uni-common-mb">
-        <text class="styled-text">text嵌套text的内容：</text>
-        <text class="styled-text">{{multiLineText}}</text>
-      </text>
+      <view class="text-box" flatten>
+        <text class="styled-text" flatten>
+          <text class="inner-text">text嵌套text的内容：</text>
+          <text class="inner-text">{{multiLineText}}</text>
+        </text>
+      </view>
 
       <!-- 自定义组件拍平 -->
       <text class="uni-title-text">自定义组件：右边拍平</text>
@@ -178,6 +180,23 @@
     border: 1px solid var(--border-color, #e0e0e0);
     border-radius: 4px;
     background-color: var(--active-background-color, #f9f9f9);
+  }
+
+  .inner-text {
+    /* 字体相关 */
+    font-size: 16px;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--text-color, #1a1a1a);
+    /* 行高与字间距 */
+    line-height: 1.8;
+    letter-spacing: 1px;
+    /* 对齐 */
+    text-align: left;
+    /* 文字装饰 */
+    text-decoration-line: underline;
+    /* 文本阴影 */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
   }
 
   /* 单行文本特定样式 */

@@ -152,7 +152,7 @@ describe('text-props', () => {
       const windowInfo = await program.callUniMethod('getWindowInfo');
       await program.tap({
         x: Math.ceil(rect.left + rect.width / 2),
-        y: Math.ceil(windowInfo.statusBarHeight + 44 + rect.top + rect.height / 2)
+        y: Math.ceil(windowInfo.statusBarHeight + (windowInfo.navigationBarHeight ?? 44) + rect.top + rect.height / 2)
       })
 
       await page.waitFor(300)

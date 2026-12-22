@@ -57,7 +57,7 @@ describe('component-native-input', () => {
       deviceShot: true,
       area: {
         x: 0,
-        y: windowInfo.safeAreaInsets.top + 44,
+        y: windowInfo.safeAreaInsets.top + (windowInfo.navigationBarHeight ?? 44),
       },
     }
     const image = await program.screenshot(screenShotOptions)
@@ -576,7 +576,7 @@ describe('component-native-input', () => {
         deviceShot: true,
         area: {
           x: 0,
-          y: windowInfo.safeAreaInsets.top + 44,
+          y: windowInfo.safeAreaInsets.top + (windowInfo.navigationBarHeight ?? 44),
         }
       })
       expect(image).toSaveImageSnapshot()
@@ -612,7 +612,7 @@ describe('component-native-input', () => {
         deviceShot: true,
         area: {
           x: 0,
-          y: windowInfo.safeAreaInsets.top + 44,
+          y: windowInfo.safeAreaInsets.top + (windowInfo.navigationBarHeight ?? 44),
         }
       })
       expect(image).toSaveImageSnapshot()
@@ -629,10 +629,10 @@ describe('component-native-input', () => {
         const options = {}
         if (isHarmony) {
           const rect = await page.callMethod('getLazyInputRectForTest')
-          const { safeArea } = await program.callUniMethod('getWindowInfo')
+          const { safeArea, navigationBarHeight } = await program.callUniMethod('getWindowInfo')
           // 鸿蒙的键盘输入需要屏幕坐标，补上状态栏和导航栏高度。
           options.x = rect.left + rect.width / 2
-          options.y = safeArea.top + 44 + rect.top + rect.height / 2
+          options.y = safeArea.top + (navigationBarHeight ?? 44) + rect.top + rect.height / 2
         }
         await program.device.keyboard.input('123', options)
       }

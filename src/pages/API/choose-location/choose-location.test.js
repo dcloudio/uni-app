@@ -54,7 +54,7 @@ describe('dialog page', () => {
       deviceShot: true,
       area: {
         x: 0,
-        y: topSafeArea + 44,
+        y: topSafeArea + (windowInfo.navigationBarHeight ?? 44),
       },
     };
     const image = await program.screenshot(deviceShotOptions);

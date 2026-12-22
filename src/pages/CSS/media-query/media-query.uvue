@@ -189,18 +189,18 @@
 <style>
   .page { flex: 1; background-color: #f5f6f8; }
   .content { padding: 16px; }
-  .title { font-size: 22px; font-weight: bold; color: #111827; margin-bottom: 12px; }
+  .title { font-size: 22px; line-height: 28px; font-weight: bold; color: #111827; margin-bottom: 12px; }
   .summary { padding: 12px; border-radius: 8px; background-color: #eff6ff; }
-  .viewport { font-size: 18px; font-weight: bold; color: #1e40af; margin-bottom: 8px; }
-  .description { font-size: 14px; color: #475569; margin-bottom: 8px; }
-  .section-title { font-size: 18px; font-weight: bold; color: #111827; margin-top: 20px; margin-bottom: 8px; }
+  .viewport { font-size: 18px; line-height: 24px; font-weight: bold; color: #1e40af; margin-bottom: 8px; }
+  .description { font-size: 14px; line-height: 20px; color: #475569; margin-bottom: 8px; }
+  .section-title { font-size: 18px; line-height: 24px; font-weight: bold; color: #111827; margin-top: 20px; margin-bottom: 8px; }
   .columns { flex-direction: column; }
   .card { padding: 16px; margin: 4px; border-radius: 8px; background-color: #dbeafe; }
-  .card-title { font-size: 16px; color: #1e40af; }
+  .card-title { font-size: 16px; line-height: 22px; color: #1e40af; }
   .condition { padding: 12px; margin-bottom: 8px; border-radius: 8px; background-color: #ffffff; }
-  .condition-title { font-size: 15px; color: #1f2937; margin-bottom: 4px; }
-  .syntax { font-size: 12px; color: #64748b; margin-bottom: 8px; }
-  .status { align-self: flex-start; padding: 4px 8px; border-radius: 4px; font-size: 13px; }
+  .condition-title { font-size: 15px; line-height: 21px; color: #1f2937; margin-bottom: 4px; }
+  .syntax { font-size: 12px; line-height: 18px; color: #64748b; margin-bottom: 8px; }
+  .status { align-self: flex-start; padding: 4px 8px; border-radius: 4px; font-size: 13px; line-height: 19px; }
   .matched { display: none; background-color: #dcfce7; color: #166534; }
   .unmatched { display: flex; background-color: #f1f5f9; color: #475569; }
 

@@ -34,9 +34,9 @@
         :maxlength="-1" placeholder="请输入分享摘要" />
       <!-- #ifdef APP-HARMONY -->
       <view v-if="type == 1" class="share-actions">
-        <button size="mini" @click="setTextLength(2048)">2 KB 正文</button>
-        <button size="mini" @click="setTextLength(10241)">10 KB + 1 字节</button>
-        <button size="mini" @click="setTextLength(0)">重置内容</button>
+        <button class="share-action-button" size="mini" @click="setTextLength(2048)">2 KB 正文</button>
+        <button class="share-action-button" size="mini" @click="setTextLength(10241)">10 KB + 1 字节</button>
+        <button class="share-action-button" size="mini" @click="setTextLength(0)">重置内容</button>
       </view>
       <!-- #endif -->
     </view>
@@ -52,10 +52,10 @@
       <image v-if="imageURL.length > 0" class="share-image" :src="imageURL" mode="aspectFit" />
       <input class="share-field" v-model="imageURL" :maxlength="-1" placeholder="本地图片路径或网络 URL" />
       <view class="share-actions">
-        <button size="mini" :disabled="sharePending" @click="chooseImage">选择图片</button>
-        <button size="mini" @click="imageURL = defaultImageURL">示例图片</button>
+        <button class="share-action-button" size="mini" :disabled="sharePending" @click="chooseImage">选择图片</button>
+        <button class="share-action-button" size="mini" @click="imageURL = defaultImageURL">示例图片</button>
         <!-- #ifdef APP-HARMONY -->
-        <button size="mini" @click="imageURL = largeImageURL">超 64 KB 图片</button>
+        <button class="share-action-button" size="mini" @click="imageURL = largeImageURL">超 64 KB 图片</button>
         <!-- #endif -->
       </view>
     </view>
@@ -222,7 +222,7 @@
     flex-wrap: wrap;
   }
 
-  .share-actions button {
+  .share-action-button {
     margin: 8px 8px 0 0;
   }
 

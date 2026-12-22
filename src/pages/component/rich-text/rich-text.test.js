@@ -7,7 +7,7 @@ const isAndroid = platformInfo.startsWith('android')
 const isAppWebView = process.env.UNI_AUTOMATOR_APP_WEBVIEW == 'true'
 
 const PAGE_PATH = '/pages/component/rich-text/rich-text'
-const DEFAULT_RICH_TEXT_STYLE = 'border: 1px; border-style: solid; border-color: red; font-size: 16px; color: var(--text-color, #333333); line-height: 1.5; font-family: -apple-system, HelveticaNeue;'
+const DEFAULT_RICH_TEXT_STYLE = 'font-size: 16px; line-height: 1.5; font-family: -apple-system, HelveticaNeue;'
 
 describe('rich-text-test', () => {
   if (isMP) {
@@ -31,6 +31,9 @@ describe('rich-text-test', () => {
           topSafeArea = 59
           if (platformInfo.includes('26')) {
             topSafeArea = 62
+          } else if (platformInfo.includes('27.2')) {
+            // iphone duo
+            topSafeArea = 82
           }
         } else if (isAndroid) {
           topSafeArea = 24
@@ -46,7 +49,10 @@ describe('rich-text-test', () => {
           } else if (platformInfo.startsWith('android 12')) {
             topSafeArea = 24
             windowInfo.safeArea.bottom = 716
-          } else if (platformInfo.startsWith('android 13') || platformInfo.startsWith('android 14') || platformInfo.startsWith('android 15')) {
+          } else if (platformInfo.startsWith('android 13')) {
+            topSafeArea = 50
+            windowInfo.safeArea.bottom = 824
+          } else if (platformInfo.startsWith('android 14') || platformInfo.startsWith('android 15')) {
             topSafeArea = 49
             windowInfo.safeArea.bottom = 891
           }
@@ -57,7 +63,7 @@ describe('rich-text-test', () => {
           }
         }
       }
-      const top = topSafeArea + 44
+      const top = topSafeArea + (windowInfo.navigationBarHeight ?? 44)
       const bottom = Math.min(top + windowInfo.windowHeight, windowInfo.safeArea.bottom)
       const left = windowInfo.safeArea.left
       const right = windowInfo.safeArea.right - 10
@@ -80,7 +86,7 @@ describe('rich-text-test', () => {
   async function resetRichTextStyle() {
     await setPageData({
       currentFontSize: '16px',
-      currentColor: 'var(--text-color, #333333)',
+      currentColor: '默认',
       currentLineHeight: '1.5',
       currentFontFamily: '-apple-system, HelveticaNeue',
       fontSizeIndex: 0,
@@ -124,6 +130,14 @@ describe('rich-text-test', () => {
       }
     })
   }
+
+  it('test dialogPage', async () => {
+    await page.callMethod('testOpenDialogPage');
+    await page.waitFor(1000);
+    const image = await program.screenshot(deviceShotOptions);
+    expect(image).toSaveImageSnapshot();
+    await page.callMethod('testCloseDialogPage');
+  })
 
   itIf(!isAppWebView)('rich-text ::selection 样式切换和恢复默认', async () => {
     const cases = [
@@ -292,13 +306,5 @@ describe('rich-text-test', () => {
     expect(image).toSaveImageSnapshot()
     // 重置为默认
     await resetRichTextStyle()
-  })
-
-  it('test dialogPage', async () => {
-    await page.callMethod('testOpenDialogPage');
-    await page.waitFor(1000);
-    const image = await program.screenshot(deviceShotOptions);
-    expect(image).toSaveImageSnapshot();
-    await page.callMethod('testCloseDialogPage');
   })
 })

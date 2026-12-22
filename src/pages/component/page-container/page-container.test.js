@@ -1,6 +1,8 @@
 const BUTTON_PAGE_PATH = '/pages/component/button/button';
 const PAGE_CONTAINER_PAGE_PATH = '/pages/component/page-container/page-container';
 const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase();
+const isApp = platformInfo.startsWith('android') || platformInfo.startsWith('ios') || platformInfo.startsWith('harmony');
+const isAppWebView = process.env.UNI_AUTOMATOR_APP_WEBVIEW === 'true';
 const isMP = platformInfo.startsWith('mp');
 const isMpAlipay = platformInfo === 'mp-alipay';
 
@@ -86,7 +88,13 @@ describe('page-container.uvue', () => {
         await page.waitFor(async () => (await page.data('exampleData.zIndexBReady')) === true);
         await page.waitFor(200);
         try {
-          const image = await program.screenshot({ fullPage: false });
+          const screenshotParams = { fullPage: false };
+          // App 当前屏截图包含顶部安全区和默认导航栏，WebView 已自动裁掉。
+          if (isApp && !isAppWebView) {
+            const { safeAreaInsets, navigationBarHeight } = await program.callUniMethod('getWindowInfo');
+            screenshotParams.offsetY = String(safeAreaInsets.top + (navigationBarHeight ?? 44));
+          }
+          const image = await program.screenshot(screenshotParams);
           expect(image).toSaveImageSnapshot();
         } finally {
           await page.callMethod('closeZIndexExample');

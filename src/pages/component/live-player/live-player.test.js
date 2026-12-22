@@ -3,7 +3,6 @@ const isWeb = platformInfo.startsWith('web')
 const isMP = platformInfo.startsWith('mp')
 const isHarmony = platformInfo.startsWith('harmony')
 const PAGE_PATH = '/pages/component/live-player/live-player'
-const NAV_BAR_HEIGHT = 44
 
 describe('component-live-player', () => {
   if (isWeb || isMP || isHarmony) {
@@ -35,7 +34,7 @@ describe('component-live-player', () => {
     const rect = await page.callMethod('getScrollViewRectForTest')
     expect(rect).not.toBeNull()
 
-    const y = Math.round(rect.y + windowInfo.safeAreaInsets.top + NAV_BAR_HEIGHT + 50)
+    const y = Math.round(rect.y + windowInfo.safeAreaInsets.top + (windowInfo.navigationBarHeight ?? 44) + 50)
 
     await program.swipe({
       startPoint: {

@@ -317,6 +317,10 @@
 
 .uni-data-tree-dialog--dropdown.uni-data-tree-dialog-active { opacity: 1; }
 
+.uni-data-tree-dialog--dropdown .dialog-caption {
+  display: none;
+}
+
 .uni-data-tree-dialog--dropdown .dialog-body {
   flex: 0 1 auto;
   min-height: 0;

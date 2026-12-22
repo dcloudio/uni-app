@@ -21,7 +21,7 @@
 			@touchcancel="onItemTouchEnd($event, index)"
 			<!-- #endif -->
 			>
-			<view class="drag-cell-item-inner">
+			<view class="drag-cell-item-inner" :style="getInnerStyle(index)">
 				<view class="drag-cell-slot-content">
 					<slot :item="item" :index="index"></slot>
 				</view>
@@ -270,6 +270,7 @@
 	const gridRowCenters = ref<number[]>([])
 	const previewItemIds = ref<number[]>([])
 	const dragging = ref(false)
+	const releasing = ref(false)
 	// TODO XXXIndex存的太多了，后续优化
 	const activeIndex = ref(-1)
 	const hoverIndex = ref(-1)
@@ -286,9 +287,11 @@
 	const dragCoordOffsetY = ref(0)
 	let nextItemId = 0
 	let longPressTimer = 0
-	const longPressDuration = 350
+	let releaseTimer = 0
+	const longPressDuration = 200
 	const pressCancelDistance = 10
 	const dragActiveScale = 1.12
+	const releaseAnimationDuration = 100
 	const deleteBarHeight = 56
 
 	let touchVersion = 0
@@ -340,7 +343,7 @@
 		return `position: fixed; left: ${activeViewLeft.value}px; top: ${activeViewTop.value}px; width: ${sourceLayout.width}px; height: ${sourceLayout.height}px; z-index: 30; transform: translateX(${dragOffsetX.value}px) translateY(${dragOffsetY.value}px) scale(${activeDragScale.value});`
 	}
 	const getFixedActiveItemStyle = (sourceLayout : ItemLayout) : string => {
-		return `position: fixed; left: ${activeViewLeft.value}px; top: ${activeViewTop.value}px; width: ${sourceLayout.width}px; height: ${sourceLayout.height}px; z-index: 30; transition-duration: 0ms; transform: translateX(${dragOffsetX.value}px) translateY(${dragOffsetY.value}px) scale(${activeDragScale.value});`
+		return `position: fixed; left: ${activeViewLeft.value}px; top: ${activeViewTop.value}px; width: ${sourceLayout.width}px; height: ${sourceLayout.height}px; z-index: 30; transition-duration: 0ms; transform: translateX(${dragOffsetX.value}px) translateY(${dragOffsetY.value}px);`
 	}
 	const getDeletePlaceholderStyle = (baseLeft : number, baseTop : number, sourceLayout : ItemLayout) : string => {
 		return `position: absolute; left: ${baseLeft}px; top: ${baseTop}px; width: ${sourceLayout.width}px; height: ${sourceLayout.height}px; z-index: 0; transition-duration: 0ms; opacity: 0; transform: translateX(0px) translateY(0px);`
@@ -435,6 +438,11 @@
 
 	const resetDragState = () => {
 		clearLongPressTimer()
+		if (releaseTimer != 0) {
+			clearTimeout(releaseTimer)
+			releaseTimer = 0
+		}
+		releasing.value = false
 		dragging.value = false
 		activeIndex.value = -1
 		hoverIndex.value = -1
@@ -744,6 +752,16 @@
 		}
 	}
 
+	const startDrag = (context : TouchContext, clientX : number, clientY : number) => {
+		measureLayouts().then(() => {
+			if (touchVersion !== context.version) {
+				return
+			}
+			setDragContext(context.index, clientX, clientY)
+			beginDrag(context.index, clientX, clientY)
+		})
+	}
+
 	const scheduleLongPress = (context : TouchContext, clientX : number, clientY : number) => {
 		const currentTouchVersion = touchVersion
 		clearLongPressTimer()
@@ -752,13 +770,7 @@
 		startTouchY.value = clientY
 		longPressTimer = setTimeout(() => {
 			longPressTimer = 0
-			measureLayouts().then(() => {
-				if (touchVersion !== context.version) {
-					return
-				}
-				setDragContext(context.index, clientX, clientY)
-				beginDrag(context.index, clientX, clientY)
-			})
+			startDrag(context, clientX, clientY)
 		}, longPressDuration)
 	}
 
@@ -782,11 +794,7 @@
 		}
 	}
 
-	const finishDrag = () => {
-		if (pendingIndex.value >= 0) {
-			cancelPendingPress()
-			return
-		}
+	const completeDrag = () => {
 		if (dragging.value != true || activeIndex.value < 0) {
 			return
 		}
@@ -816,6 +824,28 @@
 		resetDragState()
 		innerList.value = nextList
 		emitChange()
+	}
+
+	const finishDrag = () => {
+		if (pendingIndex.value >= 0) {
+			cancelPendingPress()
+			return
+		}
+		if (dragging.value != true || activeIndex.value < 0 || releasing.value == true) {
+			return
+		}
+		if (activeDragScale.value == 1 || showDeleteProxy.value == true) {
+			completeDrag()
+			return
+		}
+		releasing.value = true
+		if (releaseTimer != 0) {
+			clearTimeout(releaseTimer)
+		}
+		releaseTimer = setTimeout(() => {
+			releaseTimer = 0
+			completeDrag()
+		}, releaseAnimationDuration)
 	}
 
 	const getDragPoint = (event : DragInputEvent) => {
@@ -858,12 +888,26 @@
 		}
 		currentTouchContext = new TouchContext(index)
 		const touch = getDragPoint(event)
-		scheduleLongPress(currentTouchContext!, touch.clientX, touch.clientY)
+		let isMouse = false
+		// #ifdef WEB
+		// 笔也和touch走一样的等待长按逻辑
+		if (event.pointerType === 'mouse') {
+			isMouse = true
+		}
+		// #endif
+		if (isMouse) {
+			startDrag(currentTouchContext!, touch.clientX, touch.clientY)
+		} else {
+			scheduleLongPress(currentTouchContext!, touch.clientX, touch.clientY)
+		}
 	}
 
 	const onItemTouchMove = (event : DragInputEvent, index : number) => {
 		const touch = getDragPoint(event)
 		if (dragging.value == true) {
+			if (releasing.value == true) {
+				return
+			}
 			// #ifdef WEB
 			if (!pointerCaptured && capturePointer(event) != true) {
 				pointerCaptured = true
@@ -964,7 +1008,7 @@
 					return `${widthStyle}${getFixedActiveItemStyle(sourceLayout)}`
 				}
 				zIndexStyle = 'z-index: 30;'
-				transformStyle = `translateX(${dragOffsetX.value}px) translateY(${dragOffsetY.value}px) scale(${activeDragScale.value})`
+				transformStyle = `translateX(${dragOffsetX.value}px) translateY(${dragOffsetY.value}px)`
 			} else {
 				positionStyle = `position: absolute; left: ${baseLeft}px; top: ${baseTop}px; width: ${sourceLayout.width}px; height: ${sourceLayout.height}px;`
 				if (index < itemIds.value.length) {
@@ -984,6 +1028,15 @@
 
 		return `${widthStyle}${positionStyle}${zIndexStyle}${transitionStyle}transform: ${transformStyle};`
 	}
+	const getInnerStyle = (index : number) : string => {
+		if (dragging.value == true && activeIndex.value == index) {
+			if (releasing.value == true) {
+				return `transition-duration: ${releaseAnimationDuration}ms; transform: scale(1);`
+			}
+			return `transform: scale(${activeDragScale.value});`
+		}
+		return 'transform: scale(1);'
+	}
 	const getAppendStyle = () : string => {
 		if (columnCount.value > 0) {
 			return `width: ${100 / columnCount.value}%;`
@@ -995,6 +1048,14 @@
 	onMounted(() => {
 		itemIds.value = buildIdList(innerList.value.length)
 		applyPreviewOrder(createIdentityOrder(innerList.value.length))
+	})
+
+	onUnmounted(() => {
+		clearLongPressTimer()
+		if (releaseTimer != 0) {
+			clearTimeout(releaseTimer)
+			releaseTimer = 0
+		}
 	})
 </script>
 
@@ -1050,6 +1111,7 @@
 		width: 100%;
 		height: 100%;
 		transition-property: transform;
+		transition-duration: 100ms;
 		transition-timing-function: ease;
 		transform-origin: center center;
 	}

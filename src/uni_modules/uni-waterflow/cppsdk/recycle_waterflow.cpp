@@ -216,6 +216,12 @@ namespace recycle_waterflow {
         this->updateRenderList();
     }
     
+    // 跳转到渲染区外的 item 时，先用预估位置滚动，测量后再校正。
+    float RecycleWaterflow::getScrollToOffset(const std::string &key) const {
+        auto it = this->keyItemMap.find(key);
+        return it == this->keyItemMap.end() ? -1.0f : it->second->offsetY + this->fastScrollOffset;
+    }
+
     /**
      * 无动画时必然存在跳转不准的情况，不同于list-view，waterflow在跳转到index为200的item时，是可能渲染出来199项的
      * 199项的尺寸发生变化时可能会影响200所属的列，从而导致200的offsetY发生变化。
@@ -225,7 +231,7 @@ namespace recycle_waterflow {
         if (key.empty() || !element) {
             return;
         }
-        auto [_,offset] = this->getItemOffset(key);
+        const auto offset = this->getScrollToOffset(key);
         if (offset < 0.0f) {
             return;
         }
@@ -249,7 +255,7 @@ namespace recycle_waterflow {
         if (!this->scrollingToItem || !element) {
             return;
         }
-        auto [_,offset] = this->getItemOffset(this->scrollingToItemKey);
+        const auto offset = this->getScrollToOffset(this->scrollingToItemKey);
         if (offset < 0) {
             return;
         }
@@ -511,6 +517,10 @@ namespace recycle_waterflow {
         this->updateRenderList();
     }
 
+    bool RecycleWaterflow::shouldWaitForItemSizes() const {
+        return !this->scrolling && !this->scrollingToItem;
+    }
+
     bool RecycleWaterflow::isAllRenderItemSettled() {
         for (int i = this->renderRangeStart;
              i < this->renderRangeStart + this->renderRangeLength; ++i) {
@@ -608,17 +618,15 @@ namespace recycle_waterflow {
             renderInfoChanged = true;
         }
 
-        // flow-item在更新key之后主动获取offset进行更新，此时机用于更新已经显示的item的offset
-        // 遍历this->itemInstanceMap，更新所有已渲染item的offset
-        for (const auto &pair: this->itemInstanceMap) {
-            const auto &key = pair.first;
-            auto itemInstance = pair.second.lock();
-            auto it = this->keyItemMap.find(key);
-            if (itemInstance && it != this->keyItemMap.end()) {
-                ItemInfo *itemPtr = it->second;
-                itemInstance->updateItemOffset(itemPtr->offsetX,
-                                               itemPtr->offsetY +
-                                               this->fastScrollOffset);
+        // 静止时等待渲染区行高确定后统一更新列和位置，滚动时允许使用预估高度。
+        if (!this->shouldWaitForItemSizes() || this->isAllRenderItemSettled()) {
+            for (const auto &pair: this->itemInstanceMap) {
+                auto itemInstance = pair.second.lock();
+                auto it = this->keyItemMap.find(pair.first);
+                if (itemInstance && it != this->keyItemMap.end()) {
+                    const auto *item = it->second;
+                    itemInstance->updateItemOffset(item->offsetX, item->offsetY + this->fastScrollOffset);
+                }
             }
         }
 
@@ -716,13 +724,13 @@ namespace recycle_waterflow {
         this->updateRenderList();
     }
 
-    std::tuple<float, float>
-    RecycleWaterflow::getItemOffset(const std::string key) {
+    std::optional<std::tuple<float, float>> RecycleWaterflow::getItemOffset(const std::string &key) {
         auto it = this->keyItemMap.find(key);
         if (it == this->keyItemMap.end())
-            return std::make_tuple(-1.0f, -1.0f);
+            return std::nullopt;
 
         ItemInfo *itemPtr = it->second;
+        if (itemPtr->size < 0 && this->shouldWaitForItemSizes()) return std::nullopt;
         return std::make_tuple(itemPtr->offsetX, itemPtr->offsetY + this->fastScrollOffset);
     }
 
@@ -1065,13 +1073,9 @@ namespace recycle_waterflow {
         }
         auto recycleWaterflow = this->getRecycleWaterflow();
         if (recycleWaterflow) {
-            auto [offsetX, offsetY] = recycleWaterflow->getItemOffset(
-                    this->key);
-            if (offsetX >= 0 && offsetY >= 0 &&
-                (this->offsetX != offsetX || this->offsetY != offsetY)) {
-                this->translate(offsetX, offsetY);
-                this->offsetX = offsetX;
-                this->offsetY = offsetY;
+            if (auto offset = recycleWaterflow->getItemOffset(this->key)) {
+                const auto &[offsetX, offsetY] = *offset;
+                this->updateItemOffset(offsetX, offsetY);
             }
         }
     }

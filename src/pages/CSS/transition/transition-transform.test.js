@@ -25,7 +25,7 @@ describe('/pages/CSS/transition/transition-transform.uvue', () => {
     const windowInfo = await program.callUniMethod('getWindowInfo');
     let area = {
       x: 0,
-      y: windowInfo.safeAreaInsets.top + 44
+      y: windowInfo.safeAreaInsets.top + (windowInfo.navigationBarHeight ?? 44)
     }
     if (isAppWebView) {
       // 与 action-sheet.test.js 使用相同的 app-webview 设备安全区修正。
@@ -34,6 +34,9 @@ describe('/pages/CSS/transition/transition-transform.uvue', () => {
         topSafeArea = 59
         if (platformInfo.includes('26')) {
           topSafeArea = 62
+        } else if (platformInfo.includes('27.2')) {
+          // iphone duo
+          topSafeArea = 82
         }
       } else if (isHarmony) {
         topSafeArea = 39
@@ -41,7 +44,7 @@ describe('/pages/CSS/transition/transition-transform.uvue', () => {
           topSafeArea = 35
         }
       }
-      const top = topSafeArea + 44
+      const top = topSafeArea + (windowInfo.navigationBarHeight ?? 44)
       const bottom = windowInfo.safeArea.bottom
       const left = windowInfo.safeArea.left
       const right = windowInfo.safeArea.right

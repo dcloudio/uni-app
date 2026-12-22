@@ -124,13 +124,8 @@ function _change(event : any) {
 </script>
 
 <template>
-  <uni-forms-item
-    v-bind="$attrs"
-    :label="title"
-    label-position="top"
-    label-class="enum-data-title"
-    class="enum-data-item p-0-10"
-  >
+  <view class="enum-data-item" v-bind="$attrs">
+    <text v-if="title != ''" class="enum-data-title" flatten>{{ title }}</text>
     <uni-data-checkbox
       :key="displayMode + (multiple ? '-multiple' : '-single')"
       class="uni-data-checkbox_frame"
@@ -143,23 +138,27 @@ function _change(event : any) {
       :disabled="disabled"
       @change="_change"
     />
-  </uni-forms-item>
+  </view>
 </template>
 
 <style>
-.p-0-10 {
-  padding: 0 10px;
-}
-
-
 .enum-data-item {
-  margin-top: 15px;
-  margin-bottom: 8px;
+  flex-direction: column;
+  box-sizing: border-box;
+  /* 合并原表单项的 2px 上下外边距、5px 上下内边距和 1px 透明边框占位。 */
+  margin-top: 17px;
+  margin-bottom: 10px;
+  padding: 6px 11px;
 }
 
 .enum-data-title {
+  width: 100%;
+  margin-bottom: 4px;
   font-size: 15px;
   font-weight: bold;
+  line-height: 20px;
+  text-align: left;
+  word-break: break-all;
   color: var(--text-color, #333333);
 }
 

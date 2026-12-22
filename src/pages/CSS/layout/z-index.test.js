@@ -25,7 +25,7 @@ describe('css-z-index', () => {
           }
         : {
             x: 0,
-            y: windowInfo.safeAreaInsets.top + 44
+            y: windowInfo.safeAreaInsets.top + (windowInfo.navigationBarHeight ?? 44)
           }
       const image = await program.screenshot({
         deviceShot: true,

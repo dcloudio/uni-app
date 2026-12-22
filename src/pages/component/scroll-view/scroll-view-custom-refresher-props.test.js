@@ -84,20 +84,21 @@ describe('scroll-view-custom-refresher-props-test', () => {
    * 执行下拉刷新操作
    * @param {string} elementId - scroll-view 的id
    * @param {number} pullDistance - 下拉距离
-   * @param {number} offsetY - 在scroll-view内部的Y偏移量（默认10，从顶部稍微往下一点开始滑动）
    */
-  async function performPullRefresh(elementId, pullDistance = 150, offsetY = 10) {
-    const rect = await page.callMethod('getBoundingClientRectForRefreshing', elementId);
-    console.log(`Refresher [${elementId}] rect:`, JSON.stringify(rect));
-
+  async function performPullRefresh(elementId, pullDistance) {
+    const rect = await page.callMethod('getBoundingClientRectForRefreshing', elementId)
     const windowInfo = await program.callUniMethod('getWindowInfo')
 
-    // 确保坐标为整数（IDB 要求整数坐标）
-    const startX = Math.round(rect.left + rect.width / 2);
-    const startY = Math.round(rect.top + offsetY + windowInfo.safeAreaInsets.top + 44);
-    const endY = Math.round(startY + pullDistance);
+    // DOMRect 相对页面，swipe 使用屏幕坐标。此页没有底部 TabBar。
+    const pageTop = isIos
+      ? windowInfo.screenHeight - windowInfo.windowHeight
+      : windowInfo.safeAreaInsets.top + (windowInfo.navigationBarHeight ?? 44)
+    const startX = Math.round(rect.left + rect.width / 2)
+    // iOS 回弹会缩短实际下拉距离，从控件顶部内侧第一个整数点起拖，终点保持在屏幕内。
+    const startY = isIos ? Math.floor(pageTop + rect.top) + 1 : Math.round(pageTop + rect.top + 10)
+    const endY = isIos ? Math.min(startY + pullDistance, windowInfo.screenHeight - 1) : startY + pullDistance
 
-    console.log(`Refresher [${elementId}] swipe from (${startX}, ${startY}) to (${startX}, ${endY})`);
+    console.log(`Refresher [${elementId}] swipe from (${startX}, ${startY}) to (${startX}, ${endY})`)
 
     await program.swipe({
       startPoint: {
@@ -122,6 +123,9 @@ describe('scroll-view-custom-refresher-props-test', () => {
         topSafeArea = 59
         if (platformInfo.includes('26')) {
           topSafeArea = 62
+        } else if (platformInfo.includes('27.2')) {
+          // iphone duo
+          topSafeArea = 82
         }
       } else if (isAndroid) {
         topSafeArea = 24
@@ -137,7 +141,10 @@ describe('scroll-view-custom-refresher-props-test', () => {
         } else if (platformInfo.startsWith('android 12')) {
           topSafeArea = 24
           windowInfo.safeArea.bottom = 716
-        } else if (platformInfo.startsWith('android 13') || platformInfo.startsWith('android 14') || platformInfo.startsWith('android 15')) {
+        } else if (platformInfo.startsWith('android 13')) {
+          topSafeArea = 50
+          windowInfo.safeArea.bottom = 824
+        } else if (platformInfo.startsWith('android 14') || platformInfo.startsWith('android 15')) {
           topSafeArea = 49
           windowInfo.safeArea.bottom = 891
         }
@@ -148,7 +155,7 @@ describe('scroll-view-custom-refresher-props-test', () => {
         }
       }
     }
-    const top = topSafeArea + 44
+    const top = topSafeArea + (windowInfo.navigationBarHeight ?? 44)
     const bottom = Math.min(top + windowInfo.windowHeight, windowInfo.safeArea.bottom)
     const left = windowInfo.safeArea.left
     const right = windowInfo.safeArea.right

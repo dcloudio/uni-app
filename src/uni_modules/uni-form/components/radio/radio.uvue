@@ -412,7 +412,7 @@
   .uni-radio-view {
     width: 24px;
     height: 24px;
-    border: 1px solid var(--uni-border);
+    border: 1px solid var(--uni-border-obvious);
     background-color: var(--uni-field-fill);
     border-radius: 50%;
     /* #ifdef WEB */

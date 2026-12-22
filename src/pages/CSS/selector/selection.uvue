@@ -20,15 +20,39 @@
     </view>
 
     <view class="uni-common-mt">
-      <text class="uni-title-text">rich-text</text>
+      <text class="uni-title-text">rich-text（web 渲染）</text>
       <rich-text id="selection-rich-text" class="selection-content selection-rich-text" :class="selectionClass"
+        <!-- #ifdef APP -->
+        mode="web"
+        <!-- #endif -->
         :user-select="true" :nodes="richText"></rich-text>
+    </view>
+
+    <view class="uni-common-mt">
+      <text class="uni-title-text">rich-text（native 渲染）</text>
+      <!-- #ifdef APP -->
+      <rich-text id="selection-rich-text-native" class="selection-content selection-rich-text" :class="selectionClass"
+        mode="native" :user-select="true" :nodes="richText"></rich-text>
+      <!-- #endif -->
+      <!-- #ifdef WEB -->
+      <text id="selection-rich-text-native" class="selection-content selection-rich-text">Web 不支持 rich-text 的 native 模式。</text>
+      <!-- #endif -->
     </view>
 
     <view class="uni-common-mt">
       <text class="uni-title-text">editor</text>
       <editor id="selection-editor" class="selection-content selection-editor" :class="selectionClass"
         @ready="onEditorReady"></editor>
+    </view>
+
+    <view class="uni-common-mt">
+      <text class="uni-title-text">text</text>
+      <!-- #ifdef WEB -->
+      <text id="selection-text" class="selection-content selection-text" :class="selectionClass" user-select>拖动选择 text 中的文字，观察选区颜色。</text>
+      <!-- #endif -->
+      <!-- #ifdef APP -->
+      <text id="selection-text" class="selection-content selection-text">App 的 text 不支持通过 ::selection 设置选区颜色。</text>
+      <!-- #endif -->
     </view>
   </view>
 </template>
@@ -124,7 +148,8 @@
     height: 88px;
   }
 
-  .selection-rich-text {
+  .selection-rich-text,
+  .selection-text {
     height: 88px;
   }
 

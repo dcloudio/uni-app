@@ -183,9 +183,31 @@
   // #endif
   const webviewStyles = { progress: false } as WebViewStyles
 
+  const effectiveTheme = ref('light')
+  let appThemeChangeId : number | null = null
+
+  function resolveTheme(theme : string) : string {
+    return theme == 'auto' ? (uni.getDeviceInfo().osTheme ?? 'light') : theme
+  }
+
+  function startThemeListener() {
+    if (appThemeChangeId != null) return
+    effectiveTheme.value = resolveTheme(uni.getAppBaseInfo().appTheme ?? 'auto')
+    appThemeChangeId = uni.onAppThemeChange((result : AppThemeChangeResult) => {
+      effectiveTheme.value = resolveTheme(result.appTheme)
+    })
+  }
+
+  function stopThemeListener() {
+    const id = appThemeChangeId
+    if (id == null) return
+    uni.offAppThemeChange(id)
+    appThemeChangeId = null
+  }
+
   // html内容
   const htmlContent = ref<string>('')
-  
+
   // 是否开启分屏渲染
   const recycleStateMap = inject('__uni_recycle_state_map', null) as Map<string, any> | null
   const isInRecycleContainer = recycleStateMap != null
@@ -195,7 +217,7 @@
     properties: ['font-family', 'line-height', 'font-size', 'color'],
     filterProperties: false
   } as UseComputedStyleOptions)
-  // #ifndef APP-ANDROID && !VUE3-VAPOR
+  // #ifdef VUE3-VAPOR
   const selectionStyle = useComputedStyle({
     pseudoElement: '::selection',
     properties: ['color', 'background-color', 'caret-color'],
@@ -223,8 +245,9 @@
   const fontSize = computed<string>(() => {
     return style.get('font-size')?.toString() ?? '16px'
   })
-  const color = computed<string | null>(() => {
-    return style.get('color')?.toString() ?? null
+  const color = computed<string>(() => {
+    const value = style.get('color')?.toString() ?? ''
+    return value.length == 0 || value == 'auto' ? (effectiveTheme.value == 'dark' ? '#FFFFFF' : '#000000') : value
   })
 
   const isSelectable = computed<boolean>(() => {
@@ -307,18 +330,17 @@
    * 获取 web-view 组件使用的 HTML 内容
    */
   function createHTMLString() : string {
-    const bodyColorStyle = color.value != null ? `\n\t\tcolor: ${color.value};` : ''
     return `<!DOCTYPE html>
 <html>
 <head>
 	<meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-	<style>
+	<style id="uni-rich-text-default-style">
 	body {
 		background-color: transparent;
 		font-family: ${fontFamily.value};
 		line-height: ${lineHeight.value};
 		font-size: ${fontSize.value};
-		${bodyColorStyle}
+		color: ${color.value};
 		overflow-x: hidden;
 		overflow-wrap: break-word;
 		word-wrap: break-word;
@@ -332,7 +354,7 @@
 		margin: 0;
 	}
 	</style>
-	<!-- #ifndef APP-ANDROID && !VUE3-VAPOR -->
+	<!-- #ifdef VUE3-VAPOR -->
 	<style id="rich-text-selection-style">::selection {}</style>
 	<!-- #endif -->
 	<script>
@@ -354,7 +376,7 @@
 				document.documentElement.style.webkitTouchCallout = 'none';
 			}
 		}
-		// #ifndef APP-ANDROID && !VUE3-VAPOR
+		// #ifdef VUE3-VAPOR
 		function updateSelectionStyle(color, backgroundColor) {
 			var rule = document.getElementById('rich-text-selection-style').sheet.cssRules[0].style;
 			if (color) {
@@ -404,14 +426,11 @@
   function loadHtmlContent(asyncLoad: boolean) {
     if(isNative||!isWebviewLoaded) return
 
-    // 确保获取webviewRef.value后再执行
-    if(null == webviewRef.value){
-      if(null == webviewRef.value){
-        if (asyncLoad) {
-          nextTick(() => {loadHtmlContent(false)})
-        }
-        return
+    if (webviewRef.value == null) {
+      if (asyncLoad) {
+        nextTick(() => {loadHtmlContent(false)})
       }
+      return
     }
 
     const fullHtml = createHTMLString()
@@ -422,6 +441,7 @@
    * 重置web-view渲染状态
    */
   function resetWebview() {
+      stopThemeListener()
       webviewHeight = 0
       isWebviewLoaded = false
       webviewRef.value = null
@@ -436,7 +456,14 @@
     }
   }
 
-  // #ifndef APP-ANDROID && !VUE3-VAPOR
+  function updateTextColor() {
+    if (!isNative && isWebviewLoaded) {
+      // 初始空白页没有默认样式；只修改组件自己的 CSS 规则，保留内容的颜色优先级。
+      webviewRef.value?.evalJS(`var style = document.getElementById('uni-rich-text-default-style'); if (style && style.sheet) { style.sheet.cssRules[0].style.setProperty('color', ${JSON.stringify(color.value)}) }`)
+    }
+  }
+
+  // #ifdef VUE3-VAPOR
   function updateSelectionStyle() {
     if (!isNative && isWebviewLoaded) {
       // 初始空白页尚无此方法；内容加载完成后会再次同步最新的计算样式。
@@ -540,13 +567,14 @@
   // ================ 监听器 ================
 
   /**
-   * 监听 font-family, line-height, font-size, color 样式变化
+   * 监听 font-family, line-height, font-size 样式变化
    */
-  watch([fontFamily,lineHeight,fontSize,color], () => {
+  watch([fontFamily,lineHeight,fontSize], () => {
     loadHtmlContent(true)
   })
+  watch(color, updateTextColor)
 
-  // #ifndef APP-ANDROID && !VUE3-VAPOR
+  // #ifdef VUE3-VAPOR
   // 选区样式单独更新，不重载 HTML，以保留内容及当前选区。
   watch([selectionColor, selectionBackgroundColor], updateSelectionStyle)
   // #endif
@@ -610,13 +638,17 @@
    * web-view 组件 load 事件
    */
   const onWebViewLoad = (event : UniWebViewLoadEvent) => {
+    if (isNative) return
     //仅在首次获取到webviewRef.value时加载内容
     if(null == webviewRef.value || !isWebviewLoaded){
+      startThemeListener()
       webviewRef.value = event.target as UniWebViewElement | null
       isWebviewLoaded = true
       loadHtmlContent(false)
+      return
     }
-    // #ifndef APP-ANDROID && !VUE3-VAPOR
+    updateTextColor()
+    // #ifdef VUE3-VAPOR
     updateSelectionStyle()
     // #endif
   }
@@ -698,11 +730,11 @@
   // ================ 生命周期 ================
 
   onBeforeUnmount(() => {
+    resetWebview()
     // #ifdef APP && VUE3-VAPOR
     removePageTouchListeners()
     richTextNativeRef.value = null
     // #endif
-    webviewRef.value = null
   })
 </script>
 

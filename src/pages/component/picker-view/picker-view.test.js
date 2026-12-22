@@ -5,6 +5,7 @@ const isAndroid = platform.startsWith('android')
 const isIos = platform.startsWith('ios')
 const isHarmony = platform.startsWith('harmony')
 const isApp = isAndroid || isIos || isHarmony
+const isAppWebView = process.env.UNI_AUTOMATOR_APP_WEBVIEW === 'true'
 const isMpAlipay = platform === 'mp-alipay'
 const PAGE_PATH = '/pages/component/picker-view/picker-view'
 
@@ -21,7 +22,13 @@ describe('PickerView.uvue', () => {
 
   async function toScreenshot(imgName, fullPage = true) {
     await page.waitFor(500)
-    const image = await program.screenshot({ fullPage })
+    const screenshotParams = { fullPage }
+    // App 当前屏截图包含顶部安全区和默认导航栏，WebView 已自动裁掉。
+    if (!fullPage && isApp && !isAppWebView) {
+      const { safeAreaInsets, navigationBarHeight } = await program.callUniMethod('getWindowInfo')
+      screenshotParams.offsetY = String(safeAreaInsets.top + (navigationBarHeight ?? 44))
+    }
+    const image = await program.screenshot(screenshotParams)
     expect(image).toSaveImageSnapshot({
       customSnapshotIdentifier: () => imgName
     })

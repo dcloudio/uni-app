@@ -19,18 +19,23 @@
         <child flatten></child>
       </view>
 
-      <text class="uni-title-text uni-common-mt">Hover 点击态效果</text>
-      <view id="view" class="main" :hover-class="data.hover_class ? 'is-parent-hover' : 'none'">
-        <view id="view-child1" class="test-view" :hover-class="data.hover_class ? 'is-hover' : 'none'" :hover-stop-propagation="data.stop_propagation"
-          :hover-start-time="data.start_time" :hover-stay-time="data.stay_time">
+      <view class="uni-row uni-common-mt">
+        <view class="uni-flex-item">
+          <text class="uni-title-text">Hover 点击态效果</text>
+          <view id="view" class="main" :hover-class="data.hover_class ? 'is-parent-hover' : 'none'">
+            <view id="view-child1" class="test-view" :hover-class="data.hover_class ? 'is-hover' : 'none'" :hover-stop-propagation="data.stop_propagation"
+              :hover-start-time="data.start_time" :hover-stay-time="data.stay_time">
+            </view>
+          </view>
         </view>
-      </view>
-
-      <text class="uni-title-text uni-common-mt">自定义组件 Hover 属性透传</text>
-      <view class="main">
-        <child id="hover-child" :hover-class="data.hover_class ? 'is-hover' : 'none'" :hover-stop-propagation="data.stop_propagation"
-          :hover-start-time="data.start_time" :hover-stay-time="data.stay_time">
-        </child>
+        <view class="uni-flex-item">
+          <text class="uni-title-text">自定义组件 Hover 属性透传</text>
+          <view class="main">
+            <child id="hover-child" :hover-class="data.hover_class ? 'is-hover' : 'none'" :hover-stop-propagation="data.stop_propagation"
+              :hover-start-time="data.start_time" :hover-stay-time="data.stay_time">
+            </child>
+          </view>
+        </view>
       </view>
 
       <view class="content">
@@ -143,14 +148,14 @@
   }
 
   .main {
-    padding: 5px 0;
+    padding: 15px 0;
     flex-direction: row;
     justify-content: center;
   }
 
   .test-view {
-    height: 200px;
-    width: 200px;
+    height: 80px;
+    width: 80px;
     background-color: var(--list-background-color,#ffffff);
   }
 

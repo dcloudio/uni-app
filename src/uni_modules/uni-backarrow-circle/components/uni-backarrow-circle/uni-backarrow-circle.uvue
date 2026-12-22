@@ -185,7 +185,7 @@
     width: 28px;
     height: 28px;
     border-radius: 14px;
-    background-color: rgba(206, 206, 206, 0.6);
+    background-color: #b3b3b3;
     justify-content: center;
     align-items: center;
     margin-left: calc(var(--uni-safe-area-inset-left, 0px) + 12px);
@@ -253,7 +253,7 @@
 
   @media (prefers-color-scheme: dark) {
     .back-circle {
-      background-color: rgba(80, 80, 80, 0.45);
+      background-color: rgba(80, 80, 80, 0.8);
     }
 
     /* #ifdef WEB */

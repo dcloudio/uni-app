@@ -60,7 +60,7 @@ describe('component-native-web-view', () => {
     const windowInfo = await program.callUniMethod('getWindowInfo');
     await program.tap({
       x: 10,
-      y: windowInfo.safeAreaInsets.top + 44 + 10
+      y: windowInfo.safeAreaInsets.top + (windowInfo.navigationBarHeight ?? 44) + 10
     });
     await page.waitFor(500);
     if (!isIOS && !isAndroid) {
@@ -74,7 +74,7 @@ describe('component-native-web-view', () => {
     await page.waitFor(100);
     await program.tap({
       x: 10,
-      y: windowInfo.safeAreaInsets.top + 44 + 10
+      y: windowInfo.safeAreaInsets.top + (windowInfo.navigationBarHeight ?? 44) + 10
     });
     await page.waitFor(500);
     if (!isIOS && !isHarmony && !isAndroid) {

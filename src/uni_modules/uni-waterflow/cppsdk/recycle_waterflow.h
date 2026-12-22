@@ -5,6 +5,7 @@
 #include <functional>
 #include <tuple>
 #include <memory>
+#include <optional>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -47,9 +48,7 @@ namespace recycle_waterflow {
 
         virtual void updateItemSize(const std::string key, float size) {};
 
-        virtual std::tuple<float, float> getItemOffset(const std::string key) {
-            return std::make_tuple(0.0, 0.0);
-        };
+        virtual std::optional<std::tuple<float, float>> getItemOffset(const std::string &key) = 0;
 
         virtual float getItemSize(const std::string key) { return -1.0; };
 
@@ -257,7 +256,7 @@ namespace recycle_waterflow {
 
         void updateItemSize(const std::string key, float size);
 
-        std::tuple<float, float> getItemOffset(const std::string key);
+        std::optional<std::tuple<float, float>> getItemOffset(const std::string &key) override;
 
         float getItemSize(const std::string key);
 
@@ -323,7 +322,11 @@ namespace recycle_waterflow {
 
         void updateRenderListOnScroll();
 
+        bool shouldWaitForItemSizes() const;
+
         bool isAllRenderItemSettled();
+
+        float getScrollToOffset(const std::string &key) const;
 
         ItemInfo *getRenderStartItem() {
             if (this->renderRangeStart >= 0 &&

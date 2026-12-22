@@ -497,6 +497,22 @@ export function useDataPicker(props : DataPickerPropsType) : DataPickerInstance 
     }
   }
 
+  // 字符串值仅决定叶子节点，显示完整路径时需要在本地树中查找祖先节点
+  function findLocalPath(nodes : Array<Record<string, any>>, value : any) : Array<Record<string, any>> {
+    for (let i = 0; i < nodes.length; i++) {
+      const node = nodes[i]
+      if (node[mappingValueName.value] == value) {
+        return [node]
+      }
+      const children = (node['children'] as Array<Record<string, any>>) || []
+      const path = findLocalPath(children, value)
+      if (path.length > 0) {
+        return [node].concat(path)
+      }
+    }
+    return []
+  }
+
   // 加载本地数据
   function loadLocalData() {
     treeData.value = props.localdata
@@ -504,11 +520,17 @@ export function useDataPicker(props : DataPickerPropsType) : DataPickerInstance 
     if (selectedPaths.value.length > 0) {
       pushSelectedTreeNodes(selectedPaths.value, treeData.value)
     } else {
-      // 回显 props 的 value 属性
+      // 回显 props 的 value / v-model 属性
+      let paths : Array<Record<string, any>> = []
       if (Array.isArray(dataValue.value)) {
-        const value = dataValue.value as Array<Record<string, any>> || []
-        selectedPaths.value = value.slice(0)
-        pushSelectedTreeNodes(value, props.localdata)
+        paths = (dataValue.value as Array<Record<string, any>>) || []
+        selectedPaths.value = paths.slice(0)
+      } else if (checkIsNotNull(dataValue.value)) {
+        paths = findLocalPath(treeData.value, dataValue.value)
+        selectedPaths.value = paths
+      }
+      if (paths.length > 0) {
+        pushSelectedTreeNodes(paths, treeData.value)
       } else {
         pushSelectedNodes(props.localdata)
       }
@@ -922,6 +944,7 @@ export function useDataPicker(props : DataPickerPropsType) : DataPickerInstance 
       props.pageSize,
       props.localdata,
       props.value,
+      props.modelValue,
       props.collection,
       props.field,
       props.getcount,

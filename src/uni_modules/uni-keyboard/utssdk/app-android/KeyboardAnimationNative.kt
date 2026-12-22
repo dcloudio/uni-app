@@ -3,6 +3,7 @@ package uts.sdk.modules.uniKeyboard
 
 import android.app.Activity
 import android.view.View
+import android.view.ViewTreeObserver
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsAnimationCompat
 import androidx.core.view.WindowInsetsCompat
@@ -28,6 +29,9 @@ object KeyboardAnimationNative {
     // 当前持有的 WindowInsetsAnimationCompat.Callback
     private var animationCallback: WindowInsetsAnimationCompat.Callback? = null
 
+    // 独立的全局布局监听，用于捕获 API>=30 动画结束后的最终 IME 高度
+    private var globalLayoutListener: ViewTreeObserver.OnGlobalLayoutListener? = null
+
     // 当前注册的业务回调（单回调，多回调与 id 映射由 UTS 胶水层维护）
     private var keyboardCallback: ((Number, Number, String) -> Unit)? = null
 
@@ -42,6 +46,9 @@ object KeyboardAnimationNative {
 
     // 上一次动画结束后的稳定 ime 高度，作为下一次动画 start 的起始高度
     private var settledIme: Int = 0
+
+    // 从 IME onPrepare 到最后一个 IME onEnd 期间抑制布局纠正，支持重叠动画
+    private var imeAnimationDepth: Int = 0
 
     /**
      * 注册键盘动画进度回调
@@ -97,6 +104,13 @@ object KeyboardAnimationNative {
                 return insets
             }
 
+            override fun onPrepare(animation: WindowInsetsAnimationCompat) {
+                if (android.os.Build.VERSION.SDK_INT >= 30 && isImeTypeMask(animation.typeMask)) {
+                    imeAnimationDepth++
+                }
+                super.onPrepare(animation)
+            }
+
             override fun onEnd(animation: WindowInsetsAnimationCompat) {
                 if (isImeTypeMask(animation.typeMask)) {
                     // API>=30 能读到可用的根 WindowInsets 时以实际值为准；
@@ -112,8 +126,10 @@ object KeyboardAnimationNative {
                         ime = if (imeVisibleAtStart) 0 else lastRunningIme
                         tappable = lastRunningTappable
                     }
-                    settledIme = ime
-                    keyboardCallback?.invoke(ime, tappable, "end")
+                    if (android.os.Build.VERSION.SDK_INT >= 30) {
+                        imeAnimationDepth = maxOf(0, imeAnimationDepth - 1)
+                    }
+                    dispatchEnd(ime, tappable)
                 }
                 super.onEnd(animation)
             }
@@ -121,6 +137,19 @@ object KeyboardAnimationNative {
 
         animationCallback = cb
         ViewCompat.setWindowInsetsAnimationCallback(view, cb)
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            val layoutListener = ViewTreeObserver.OnGlobalLayoutListener {
+                // 仅在所有重叠的 IME 动画结束后，且键盘仍可见时纠正最终高度。
+                if (imeAnimationDepth != 0 || settledIme <= 0) return@OnGlobalLayoutListener
+                val rootInsets = reliableRootInsets() ?: return@OnGlobalLayoutListener
+                val ime = rootInsets.getInsets(WindowInsetsCompat.Type.ime()).bottom
+                if (ime <= 0 || ime == settledIme) return@OnGlobalLayoutListener
+                val tappable = rootInsets.getInsets(WindowInsetsCompat.Type.tappableElement()).bottom
+                dispatchEnd(ime, tappable)
+            }
+            globalLayoutListener = layoutListener
+            view.viewTreeObserver.addOnGlobalLayoutListener(layoutListener)
+        }
         return true
     }
 
@@ -131,14 +160,20 @@ object KeyboardAnimationNative {
         val view = decorView
         if (view != null) {
             ViewCompat.setWindowInsetsAnimationCallback(view, null)
+            val layoutListener = globalLayoutListener
+            if (layoutListener != null && view.viewTreeObserver.isAlive) {
+                view.viewTreeObserver.removeOnGlobalLayoutListener(layoutListener)
+            }
         }
         decorView = null
         animationCallback = null
+        globalLayoutListener = null
         keyboardCallback = null
         lastRunningIme = 0
         lastRunningTappable = 0
         imeVisibleAtStart = false
         settledIme = 0
+        imeAnimationDepth = 0
     }
 
     /**
@@ -161,20 +196,19 @@ object KeyboardAnimationNative {
     }
 
     /**
-     * 读取当前 decorView 根 WindowInsets 上的原始 ime.bottom（物理像素）
-     * 读不到时返回最后一次 running 记录的值
-     */
-    private fun currentIme(): Int {
-        val rootInsets = reliableRootInsets() ?: return lastRunningIme
-        return rootInsets.getInsets(WindowInsetsCompat.Type.ime()).bottom
-    }
-
-    /**
      * 读取当前 decorView 根 WindowInsets 上的原始 tappableElement.bottom（物理像素）
      * 读不到时返回最后一次 running 记录的值
      */
     private fun currentTappable(): Int {
         val rootInsets = reliableRootInsets() ?: return lastRunningTappable
         return rootInsets.getInsets(WindowInsetsCompat.Type.tappableElement()).bottom
+    }
+
+    /**
+     * 统一更新稳定 IME 高度并发送结束事件。
+     */
+    private fun dispatchEnd(ime: Int, tappable: Int) {
+        settledIme = ime
+        keyboardCallback?.invoke(ime, tappable, "end")
     }
 }

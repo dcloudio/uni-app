@@ -54,7 +54,7 @@
   import { state, setLifeCycleNum as setLifeCycleNumStore } from '@/store/index.ts'
 
   const title = ref('输入框上推示例')
-  const navigationBarTextColor = ref('#000')
+  const navigationBarTextColor = ref('black')
   const data = reactive({
     indexView: 0,
     scrollViewInputFocus: false,

@@ -1,10 +1,11 @@
 const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase()
 const isMP = platformInfo.startsWith('mp')
 const isAndroid = platformInfo.startsWith('android');
+const isAppWebView = process.env.UNI_AUTOMATOR_APP_WEBVIEW == 'true'
 
-async function screenshot(name) {
+async function screenshot(name, fullpage = true) {
   const image = await program.screenshot({
-    fullPage: true
+    fullPage: fullpage
   })
   expect(image).toSaveImageSnapshot({
     customSnapshotIdentifier() {
@@ -25,11 +26,11 @@ describe("rich-text-tags", () => {
   it("screenshot", async () => {
     page = await program.reLaunch('/pages/component/rich-text/rich-text-tags');
     await page.waitFor('view');
-    await page.waitFor(4000)
+    await page.waitFor(10000)
     await screenshot('rich-text-tags-web')
-  })
+  }, 30000)
 
-  if (isAndroid) {
+  if (!isAppWebView) {
     it("test attr mode", async () => {
       await page.setData({
         modeData: {
@@ -37,7 +38,7 @@ describe("rich-text-tags", () => {
         }
       });
       await page.waitFor(1000);
-    await screenshot('rich-text-tags-native')
+      await screenshot('rich-text-tags-native', false)
     });
   }
 });

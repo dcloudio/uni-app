@@ -28,7 +28,7 @@ defineExpose({
 
 .page-title {
   margin-bottom: 20px;
-  color: #17202a;
+  color: var(--uni-text);
   font-size: 24px;
   font-weight: 600;
 }
@@ -49,7 +49,7 @@ defineExpose({
 
 .scope-test-hint {
   margin-top: 8px;
-  color: var(--page-body-scope-test-color, #dc2626);
+  color: var(--uni-secondary-text);
   font-size: 14px;
 }
 

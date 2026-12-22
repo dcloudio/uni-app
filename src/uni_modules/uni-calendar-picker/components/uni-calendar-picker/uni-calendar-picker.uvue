@@ -1750,7 +1750,7 @@ function buildPopupStyle() {
 		let sheetHeight = ''
 		// #ifdef APP-ANDROID
 		// Android 范围模式包含两个日历，先预留较高空间，避免测量完成后反复调整弹层高度。
-		if (props.range) sheetHeight = 'height: 95%;'
+		if (props.range) sheetHeight = 'height: 85%;'
 		// #endif
 		style = 'position: fixed; left: 0; right: 0; top: auto; bottom: 0; ' + sheetHeight + 'z-index: 200; border-width: 0;'
 	}
@@ -2563,7 +2563,7 @@ watch(() => [contentRef.value, headerRef.value, footerRef.value], () => {
 		left: 0;
 		right: 0;
 		bottom: 0;
-		max-height: 95%;
+		max-height: 85%;
 		box-sizing: border-box;
 		padding-bottom: env(safe-area-inset-bottom);
 		background-color: var(--uni-sheet-bg, #ffffff);

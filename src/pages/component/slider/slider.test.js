@@ -163,11 +163,12 @@ describe('slider', () => {
           await program.tap(point)
         } else {
           await page.callMethod('scrollToSliderModelForTest', id)
-          const { screenTop, windowHeight, statusBarHeight, safeAreaInsets } = await program.callUniMethod('getWindowInfo')
+          const { screenTop, windowHeight, statusBarHeight, safeAreaInsets, navigationBarHeight } =
+            await program.callUniMethod('getWindowInfo')
           let pageTop = screenTop
           // screenTop 为 0 时，手势坐标仍需计入页面上方的系统区域和默认导航栏。
           if (screenTop === 0 && (isIOS || isAndroid)) {
-            pageTop = (isIOS ? safeAreaInsets.top : statusBarHeight) + 44
+            pageTop = (isIOS ? safeAreaInsets.top : statusBarHeight) + (navigationBarHeight ?? 44)
           }
           let rect
           await page.waitFor(

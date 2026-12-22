@@ -34,10 +34,8 @@ describe("onLoad", () => {
 
   const OVERLAY_SHOW_SETTLE_TIME = 1000
   const OVERLAY_HIDE_SETTLE_TIME = 1000
-  let deviceShotOptions = {}
-  beforeAll(async () => {
-    page = await program.reLaunch(INTERMEDIATE_PAGE_PATH);
-    await page.waitFor('view');
+
+  async function saveScreenshot() {
     const windowInfo = await program.callUniMethod('getWindowInfo');
     let topSafeArea = windowInfo.safeAreaInsets.top;
     if (isAppWebView) {
@@ -45,6 +43,9 @@ describe("onLoad", () => {
         topSafeArea = 59
         if (platformInfo.includes('26')) {
           topSafeArea = 62
+        } else if (platformInfo.includes('27.2')) {
+          // iphone duo
+          topSafeArea = 82
         }
       } else if (isAndroid) {
         topSafeArea = 24
@@ -60,7 +61,10 @@ describe("onLoad", () => {
         } else if (platformInfo.startsWith('android 12')) {
           topSafeArea = 24
           windowInfo.safeArea.bottom = 716
-        } else if (platformInfo.startsWith('android 13') || platformInfo.startsWith('android 14') || platformInfo.startsWith('android 15')) {
+        } else if (platformInfo.startsWith('android 13')) {
+          topSafeArea = 50
+          windowInfo.safeArea.bottom = 824
+        } else if (platformInfo.startsWith('android 14') || platformInfo.startsWith('android 15')) {
           topSafeArea = 49
           windowInfo.safeArea.bottom = 891
         }
@@ -71,11 +75,11 @@ describe("onLoad", () => {
         }
       }
     }
-    const top = topSafeArea + 44
+    const top = topSafeArea + (windowInfo.navigationBarHeight ?? 44)
     const bottom = Math.min(top + windowInfo.windowHeight, windowInfo.safeArea.bottom)
     const left = windowInfo.safeArea.left
     const right = windowInfo.safeArea.right
-    deviceShotOptions = {
+    const deviceShotOptions = {
       deviceShot: true,
       area: {
         x: left,
@@ -84,27 +88,23 @@ describe("onLoad", () => {
         height: bottom - top
       },
     }
-  })
-
-  async function navigateToOnLoadScreenshotCase(type) {
-    page = await program.reLaunch(INTERMEDIATE_PAGE_PATH)
-    await page.waitFor('view')
-    await page.callMethod('navigateToOnLoadWithType', type, true)
-    await page.waitFor(OVERLAY_SHOW_SETTLE_TIME)
-    page = await program.currentPage()
-    expect(page.path).toBe(PAGE_PATH.substring(1))
-  }
-
-  async function saveScreenshot() {
     const image = await program.screenshot(deviceShotOptions)
     expect(image).toSaveImageSnapshot()
   }
 
+  async function navigateToOnLoadScreenshotCase(type, autoTest = true) {
+    page = await program.reLaunch(INTERMEDIATE_PAGE_PATH)
+    await page.waitFor('view')
+    await page.callMethod('navigateToOnLoadWithType', type, autoTest)
+    await page.waitFor(OVERLAY_SHOW_SETTLE_TIME)
+    page = await program.currentPage()
+    expect(page.path).toBe(PAGE_PATH.substring(1))
+    await page.waitFor('text')
+  }
+
   it("adjustData", async () => {
-    await page.callMethod("navigateToOnLoadWithType", "adjustData", false);
-    await page.waitFor(1000);
-    const image = await program.screenshot(deviceShotOptions);
-    expect(image).toSaveImageSnapshot();
+    await navigateToOnLoadScreenshotCase('adjustData', false)
+    await saveScreenshot()
   });
   it("navigateTo", async () => {
     page = await program.reLaunch(INTERMEDIATE_PAGE_PATH);

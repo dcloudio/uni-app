@@ -441,6 +441,7 @@
 		align-items: center;
 		justify-content: center;
 		background-color: var(--uni-secondary-bg, #f2f2f7);
+		border: 1px solid var(--uni-border);
 		border-radius: 8px;
 		padding: 10px;
 	}

@@ -50,7 +50,7 @@ describe('rich-text-complex', () => {
     const windowInfo = await program.callUniMethod('getWindowInfo');
     const tapOption = {
       x: Math.ceil(rect.left + 30),
-      y: Math.ceil(windowInfo.statusBarHeight + 44 + rect.top + 60),
+      y: Math.ceil(windowInfo.statusBarHeight + (windowInfo.navigationBarHeight ?? 44) + rect.top + 60),
       duration: 100
     }
     await program.tap(tapOption)
@@ -145,7 +145,7 @@ describe('rich-text-complex', () => {
     const windowInfo = await program.callUniMethod('getWindowInfo');
     await program.tap({
       x: Math.ceil(rect.left + rect.width * 0.7),
-      y: Math.ceil(windowInfo.statusBarHeight + 44 + rect.top + 100),
+      y: Math.ceil(windowInfo.statusBarHeight + (windowInfo.navigationBarHeight ?? 44) + rect.top + 100),
       duration: 100
     })
 

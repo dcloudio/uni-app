@@ -120,7 +120,7 @@
 
   /* #ifdef WEB */
   @media (prefers-color-scheme: light) {
-    .tab-bar-flex .uni-tabbar {
+    .tab-bar-flex :deep(.uni-tabbar) {
       background-color: #fff !important;
     }
   }

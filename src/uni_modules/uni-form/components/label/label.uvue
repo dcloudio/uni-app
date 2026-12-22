@@ -7,8 +7,7 @@
     @blur="handleBlur"
     @mouseenter="handleMouseenter"
     @mouseleave="handleMouseleave"
-    class="uni-label"
-    :class="showPointer ? 'uni-label-pointer' : ''"
+    :class="classes([showPointer, 'uni-label-pointer'])"
     :aria-disabled="disabled"
     <!-- #endif -->
     @click="handleTap"
@@ -19,7 +18,7 @@
 
 <script lang="ts" setup>
   // #ifdef WEB
-  import { createSpaceKeyHandlers, subscribeLabelTargets } from '../common.ts'
+  import { classes, createSpaceKeyHandlers, subscribeLabelTargets } from '../common.ts'
   // #endif
   // Label that supports internal form controls (checkbox/radio/switch)
   // via provide/inject registration. Clicking the label will activate

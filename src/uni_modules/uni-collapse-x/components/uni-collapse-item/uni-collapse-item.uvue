@@ -500,7 +500,7 @@
     flex-direction: row;
     align-items: center;
     padding: 12px 18px;
-    background-color: transparent;
+    background-color: var(--uni-card-group-bg);
     /* #ifdef WEB */
     cursor: pointer;
     outline: none;
@@ -580,7 +580,7 @@
     overflow: hidden;
     width: 100%;
     max-height: 0px;
-    background-color: transparent;
+    background-color: var(--uni-card-group-bg);
   }
 
   .uni-collapse-item__content-box {

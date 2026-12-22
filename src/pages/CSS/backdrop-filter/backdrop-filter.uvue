@@ -73,7 +73,11 @@
               <text class="demo-label-text">{{ colorLabel }} / {{ borderWidthValue }}px</text>
             </view>
           </view>
-          <view class="demo-slot"></view>
+          <view class="demo-slot">
+            <!-- #36310 未设置背景色时，深色模式下模糊区域不应出现额外灰底。 -->
+            <view class="blur-only-box" style="backdrop-filter: blur(4px);"></view>
+            <text class="demo-label">无底色 4px</text>
+          </view>
         </view>
       </view>
 
@@ -235,14 +239,18 @@
   color: #1a1a1a;
 }
 
-.glass-box {
+.glass-box,
+.blur-only-box {
   width: 100px;
   height: 100px;
-  background-color: rgba(255, 255, 255, 0.3);
   border-width: 1px;
   border-style: solid;
   border-color: rgba(255, 255, 255, 0.4);
   border-radius: 16px;
+}
+
+.glass-box {
+  background-color: rgba(255, 255, 255, 0.3);
 }
 
 .demo-label-stack {

@@ -58,9 +58,10 @@ describe('keyboard', () => {
     const { left, top } = await element.offset()
     const { width, height } = await element.size()
     expect(height).toBeGreaterThan(0)
-    const { safeAreaInsets } = await program.callUniMethod('getWindowInfo')
+    const { safeAreaInsets, navigationBarHeight } = await program.callUniMethod('getWindowInfo')
     // offset 相对页面内容，设备点击坐标还需计入状态栏和原生导航栏。
-    await program.device.tap(Math.round(left + width / 2), Math.round(safeAreaInsets.top + 44 + top + height / 2))
+    const pageTop = safeAreaInsets.top + (navigationBarHeight ?? 44)
+    await program.device.tap(Math.round(left + width / 2), Math.round(pageTop + top + height / 2))
   }
 
   async function checkKeyboardAnimation(open, focusKey, rounds = 1) {

@@ -12,7 +12,7 @@
  *     },
  *     "harmony": {
  *       "uniVer": "x",
- *       "unixVer": "x"
+ *       "unixVer": "5.41"
  *     }
  *   },
  *   "mp": {
@@ -78,7 +78,7 @@ export type UniBluetoothErrorCode =
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -144,7 +144,7 @@ export type UniBluetoothErrorCode =
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -210,7 +210,7 @@ export type UniBluetoothErrorCode =
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -276,7 +276,7 @@ export type UniBluetoothErrorCode =
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -342,7 +342,7 @@ export type UniBluetoothErrorCode =
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -408,7 +408,7 @@ export type UniBluetoothErrorCode =
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -474,7 +474,7 @@ export type UniBluetoothErrorCode =
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -540,7 +540,7 @@ export type UniBluetoothErrorCode =
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -606,7 +606,7 @@ export type UniBluetoothErrorCode =
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -672,7 +672,7 @@ export type UniBluetoothErrorCode =
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -738,7 +738,7 @@ export type UniBluetoothErrorCode =
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -804,7 +804,7 @@ export type UniBluetoothErrorCode =
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -870,7 +870,7 @@ export type UniBluetoothErrorCode =
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -936,7 +936,7 @@ export type UniBluetoothErrorCode =
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -1002,7 +1002,7 @@ export type UniBluetoothErrorCode =
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -1068,7 +1068,7 @@ export type UniBluetoothErrorCode =
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -1134,7 +1134,7 @@ export type UniBluetoothErrorCode =
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -1400,7 +1400,7 @@ export interface BluetoothFail extends IUniError {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -1469,7 +1469,7 @@ export type OpenBluetoothAdapterSuccess = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -1541,7 +1541,7 @@ export type OpenBluetoothAdapterOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -1607,7 +1607,7 @@ export type OpenBluetoothAdapterOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -1673,7 +1673,7 @@ export type OpenBluetoothAdapterOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -1742,7 +1742,7 @@ export type CloseBluetoothAdapterSuccess = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -1814,7 +1814,7 @@ export type CloseBluetoothAdapterOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -1880,7 +1880,7 @@ export type CloseBluetoothAdapterOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -1946,7 +1946,7 @@ export type CloseBluetoothAdapterOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -2015,7 +2015,7 @@ export type BluetoothAdapterStateChangeResult = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -2081,7 +2081,7 @@ export type BluetoothAdapterStateChangeResult = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -2152,7 +2152,7 @@ export type BluetoothDiscoveryPowerLevel =
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -2218,7 +2218,7 @@ export type BluetoothDiscoveryPowerLevel =
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -2284,7 +2284,7 @@ export type BluetoothDiscoveryPowerLevel =
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -2352,7 +2352,7 @@ export type StartBluetoothDevicesDiscoverySuccess = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -2424,7 +2424,7 @@ export type StartBluetoothDevicesDiscoveryOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -2490,7 +2490,7 @@ export type StartBluetoothDevicesDiscoveryOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -2543,7 +2543,7 @@ export type StartBluetoothDevicesDiscoveryOptions = {
 	 */
 	allowDuplicatesKey ?: boolean | null
 	/**
-	 * @description 上报设备的间隔，单位 ms，默认值为 0。0 表示发现新设备后立即上报。
+	 * @description 上报设备的间隔，单位 ms，默认值为 0，表示立即上报。大于 0 时，Android 按设备限制上报频率，HarmonyOS 按间隔批量上报，批次满时提前上报。
 	 * @uniPlatform {
 	 *   "app": {
 	 *     "android": {
@@ -2556,7 +2556,7 @@ export type StartBluetoothDevicesDiscoveryOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -2622,7 +2622,7 @@ export type StartBluetoothDevicesDiscoveryOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -2688,7 +2688,7 @@ export type StartBluetoothDevicesDiscoveryOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -2754,7 +2754,7 @@ export type StartBluetoothDevicesDiscoveryOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -2820,7 +2820,7 @@ export type StartBluetoothDevicesDiscoveryOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -2889,7 +2889,7 @@ export type StopBluetoothDevicesDiscoverySuccess = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -2961,7 +2961,7 @@ export type StopBluetoothDevicesDiscoveryOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -3027,7 +3027,7 @@ export type StopBluetoothDevicesDiscoveryOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -3093,7 +3093,7 @@ export type StopBluetoothDevicesDiscoveryOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -3162,7 +3162,7 @@ export type BluetoothDevice = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -3228,7 +3228,7 @@ export type BluetoothDevice = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -3294,7 +3294,7 @@ export type BluetoothDevice = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -3360,7 +3360,7 @@ export type BluetoothDevice = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -3426,7 +3426,7 @@ export type BluetoothDevice = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -3492,7 +3492,7 @@ export type BluetoothDevice = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -3558,7 +3558,7 @@ export type BluetoothDevice = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -3624,7 +3624,7 @@ export type BluetoothDevice = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -3693,7 +3693,7 @@ export type BluetoothDeviceFoundResult = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -3763,7 +3763,7 @@ export type GetBluetoothDevicesSuccess = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -3829,7 +3829,7 @@ export type GetBluetoothDevicesSuccess = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -3901,7 +3901,7 @@ export type GetBluetoothDevicesOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -3967,7 +3967,7 @@ export type GetBluetoothDevicesOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -4033,7 +4033,7 @@ export type GetBluetoothDevicesOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -4102,7 +4102,7 @@ export type GetBluetoothAdapterStateSuccess = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -4168,7 +4168,7 @@ export type GetBluetoothAdapterStateSuccess = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -4234,7 +4234,7 @@ export type GetBluetoothAdapterStateSuccess = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -4306,7 +4306,7 @@ export type GetBluetoothAdapterStateOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -4372,7 +4372,7 @@ export type GetBluetoothAdapterStateOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -4438,7 +4438,7 @@ export type GetBluetoothAdapterStateOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -4507,7 +4507,7 @@ export type ConnectedBluetoothDevice = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -4573,7 +4573,7 @@ export type ConnectedBluetoothDevice = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -4642,7 +4642,7 @@ export type GetConnectedBluetoothDevicesSuccess = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -4708,7 +4708,7 @@ export type GetConnectedBluetoothDevicesSuccess = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -4767,7 +4767,7 @@ export type GetConnectedBluetoothDevicesCompleteCallback = (result : GetConnecte
 
 export type GetConnectedBluetoothDevicesOptions = {
 	/**
-	 * @description 蓝牙设备主服务 UUID 列表，支持 16、32、128 位 UUID。
+	 * @description 蓝牙设备主服务 UUID 列表，支持 16、32、128 位 UUID。Android 和 HarmonyOS 要求列表非空。
 	 * @uniPlatform {
 	 *   "app": {
 	 *     "android": {
@@ -4780,7 +4780,7 @@ export type GetConnectedBluetoothDevicesOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -4846,7 +4846,7 @@ export type GetConnectedBluetoothDevicesOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -4912,7 +4912,7 @@ export type GetConnectedBluetoothDevicesOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -4978,7 +4978,7 @@ export type GetConnectedBluetoothDevicesOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -5046,7 +5046,7 @@ export type GetConnectedBluetoothDevicesOptions = {
  *     },
  *     "harmony": {
  *       "uniVer": "x",
- *       "unixVer": "x"
+ *       "unixVer": "5.41"
  *     }
  *   },
  *   "mp": {
@@ -5112,7 +5112,7 @@ export type BLEOperationSuccess = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -5181,7 +5181,7 @@ export type BLEWriteType =
 	*     },
 	*     "harmony": {
 	*       "uniVer": "x",
-	*       "unixVer": "x"
+	*       "unixVer": "5.41"
 	*     }
 	*   },
 	*   "mp": {
@@ -5247,7 +5247,7 @@ export type BLEWriteType =
 	*     },
 	*     "harmony": {
 	*       "uniVer": "x",
-	*       "unixVer": "x"
+	*       "unixVer": "5.41"
 	*     }
 	*   },
 	*   "mp": {
@@ -5315,7 +5315,7 @@ export type BLENotifyType =
 	*     },
 	*     "harmony": {
 	*       "uniVer": "x",
-	*       "unixVer": "x"
+	*       "unixVer": "5.41"
 	*     }
 	*   },
 	*   "mp": {
@@ -5381,7 +5381,7 @@ export type BLENotifyType =
 	*     },
 	*     "harmony": {
 	*       "uniVer": "x",
-	*       "unixVer": "x"
+	*       "unixVer": "5.41"
 	*     }
 	*   },
 	*   "mp": {
@@ -5453,7 +5453,7 @@ export type WriteBLECharacteristicValueOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -5519,7 +5519,7 @@ export type WriteBLECharacteristicValueOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -5585,7 +5585,7 @@ export type WriteBLECharacteristicValueOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -5651,7 +5651,7 @@ export type WriteBLECharacteristicValueOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -5704,7 +5704,7 @@ export type WriteBLECharacteristicValueOptions = {
 	 */
 	value : ArrayBuffer
 	/**
-	 * @description 蓝牙特征值写模式。可选值为 write、writeNoResponse；不传时 iOS 优先 write，Android 优先 writeNoResponse。
+	 * @description 蓝牙特征值写模式。可选值为 write、writeNoResponse；不传时 iOS 和 HarmonyOS 优先使用 write，Android 优先使用 writeNoResponse。
 	 * @uniPlatform {
 	 *   "app": {
 	 *     "android": {
@@ -5717,7 +5717,7 @@ export type WriteBLECharacteristicValueOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -5783,7 +5783,7 @@ export type WriteBLECharacteristicValueOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -5849,7 +5849,7 @@ export type WriteBLECharacteristicValueOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -5915,7 +5915,7 @@ export type WriteBLECharacteristicValueOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -5984,7 +5984,7 @@ export type SetBLEMTUSuccess = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -6050,7 +6050,7 @@ export type SetBLEMTUSuccess = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -6121,7 +6121,7 @@ export type SetBLEMTUCompleteCallback = (result : SetBLEMTUSuccess | BluetoothFa
  *     },
  *     "harmony": {
  *       "uniVer": "x",
- *       "unixVer": "x"
+ *       "unixVer": "5.41"
  *     }
  *   },
  *   "mp": {
@@ -6187,7 +6187,7 @@ export type SetBLEMTUOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -6253,7 +6253,7 @@ export type SetBLEMTUOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -6319,7 +6319,7 @@ export type SetBLEMTUOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -6385,7 +6385,7 @@ export type SetBLEMTUOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -6451,7 +6451,7 @@ export type SetBLEMTUOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -6524,7 +6524,7 @@ export type ReadBLECharacteristicValueOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -6590,7 +6590,7 @@ export type ReadBLECharacteristicValueOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -6656,7 +6656,7 @@ export type ReadBLECharacteristicValueOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -6722,7 +6722,7 @@ export type ReadBLECharacteristicValueOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -6788,7 +6788,7 @@ export type ReadBLECharacteristicValueOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -6854,7 +6854,7 @@ export type ReadBLECharacteristicValueOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -6923,7 +6923,7 @@ export type BLEMTUChangeResult = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -6989,7 +6989,7 @@ export type BLEMTUChangeResult = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -7059,7 +7059,7 @@ export type BLEConnectionStateChangeResult = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -7125,7 +7125,7 @@ export type BLEConnectionStateChangeResult = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -7195,7 +7195,7 @@ export type BLECharacteristicValueChangeResult = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -7261,7 +7261,7 @@ export type BLECharacteristicValueChangeResult = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -7327,7 +7327,7 @@ export type BLECharacteristicValueChangeResult = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -7393,7 +7393,7 @@ export type BLECharacteristicValueChangeResult = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -7467,7 +7467,7 @@ export type NotifyBLECharacteristicValueChangeOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -7533,7 +7533,7 @@ export type NotifyBLECharacteristicValueChangeOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -7599,7 +7599,7 @@ export type NotifyBLECharacteristicValueChangeOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -7665,7 +7665,7 @@ export type NotifyBLECharacteristicValueChangeOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -7731,7 +7731,7 @@ export type NotifyBLECharacteristicValueChangeOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -7797,7 +7797,7 @@ export type NotifyBLECharacteristicValueChangeOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -7863,7 +7863,7 @@ export type NotifyBLECharacteristicValueChangeOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -7929,7 +7929,7 @@ export type NotifyBLECharacteristicValueChangeOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -7998,7 +7998,7 @@ export type GetBLEMTUSuccess = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -8064,7 +8064,7 @@ export type GetBLEMTUSuccess = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -8136,7 +8136,7 @@ export type GetBLEMTUOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -8268,7 +8268,7 @@ export type GetBLEMTUOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -8334,7 +8334,7 @@ export type GetBLEMTUOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -8400,7 +8400,7 @@ export type GetBLEMTUOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -8469,7 +8469,7 @@ export type BLEService = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -8535,7 +8535,7 @@ export type BLEService = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -8604,7 +8604,7 @@ export type GetBLEDeviceServicesSuccess = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -8670,7 +8670,7 @@ export type GetBLEDeviceServicesSuccess = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -8742,7 +8742,7 @@ export type GetBLEDeviceServicesOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -8808,7 +8808,7 @@ export type GetBLEDeviceServicesOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -8874,7 +8874,7 @@ export type GetBLEDeviceServicesOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -8940,7 +8940,7 @@ export type GetBLEDeviceServicesOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -9009,7 +9009,7 @@ export type GetBLEDeviceRSSISuccess = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -9075,7 +9075,7 @@ export type GetBLEDeviceRSSISuccess = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -9147,7 +9147,7 @@ export type GetBLEDeviceRSSIOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -9213,7 +9213,7 @@ export type GetBLEDeviceRSSIOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -9279,7 +9279,7 @@ export type GetBLEDeviceRSSIOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -9345,7 +9345,7 @@ export type GetBLEDeviceRSSIOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -9414,7 +9414,7 @@ export type BLECharacteristicProperties = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -9480,7 +9480,7 @@ export type BLECharacteristicProperties = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -9546,7 +9546,7 @@ export type BLECharacteristicProperties = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -9612,7 +9612,7 @@ export type BLECharacteristicProperties = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -9678,7 +9678,7 @@ export type BLECharacteristicProperties = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -9744,7 +9744,7 @@ export type BLECharacteristicProperties = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -9813,7 +9813,7 @@ export type BLECharacteristic = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -9879,7 +9879,7 @@ export type BLECharacteristic = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -9948,7 +9948,7 @@ export type GetBLEDeviceCharacteristicsSuccess = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -10014,7 +10014,7 @@ export type GetBLEDeviceCharacteristicsSuccess = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -10086,7 +10086,7 @@ export type GetBLEDeviceCharacteristicsOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -10152,7 +10152,7 @@ export type GetBLEDeviceCharacteristicsOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -10218,7 +10218,7 @@ export type GetBLEDeviceCharacteristicsOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -10284,7 +10284,7 @@ export type GetBLEDeviceCharacteristicsOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -10350,7 +10350,7 @@ export type GetBLEDeviceCharacteristicsOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -10423,7 +10423,7 @@ export type CreateBLEConnectionOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -10489,7 +10489,7 @@ export type CreateBLEConnectionOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -10555,7 +10555,7 @@ export type CreateBLEConnectionOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -10621,7 +10621,7 @@ export type CreateBLEConnectionOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -10687,7 +10687,7 @@ export type CreateBLEConnectionOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -10760,7 +10760,7 @@ export type CloseBLEConnectionOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -10826,7 +10826,7 @@ export type CloseBLEConnectionOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -10892,7 +10892,7 @@ export type CloseBLEConnectionOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -10958,7 +10958,7 @@ export type CloseBLEConnectionOptions = {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -11056,7 +11056,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -11124,7 +11124,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -11192,7 +11192,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -11260,7 +11260,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -11328,7 +11328,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -11396,7 +11396,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -11464,7 +11464,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -11532,7 +11532,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -11586,7 +11586,7 @@ export interface Uni {
 	offBluetoothDeviceFound : OffBluetoothDeviceFound
 
 	/**
-	 * @description 获取蓝牙模块生效期间所有搜索到的蓝牙设备，包括已经和本机处于连接状态的设备。
+	 * @description 获取蓝牙模块生效期间搜索到的蓝牙设备，包括已连接的设备。HarmonyOS 仅返回当前扫描缓存中的设备，记录可能过期或因容量限制被移除。
 	 * @param {GetBluetoothDevicesOptions} options
 	 * @uniPlatform {
 	 *   "app": {
@@ -11600,7 +11600,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -11668,7 +11668,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -11722,7 +11722,7 @@ export interface Uni {
 	getBluetoothAdapterState : GetBluetoothAdapterState
 
 	/**
-	 * @description 根据主服务 UUID 获取已连接的蓝牙设备。
+	 * @description 根据主服务 UUID 获取已连接的蓝牙设备。HarmonyOS 需要 API 21 及以上版本。系统版本过低或存在当前插件未管理的 GATT 客户端连接时，查询失败并返回 1500105。
 	 * @param {GetConnectedBluetoothDevicesOptions} options
 	 * @uniPlatform {
 	 *   "app": {
@@ -11736,7 +11736,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -11790,7 +11790,7 @@ export interface Uni {
 	getConnectedBluetoothDevices : GetConnectedBluetoothDevices
 
 	/**
-	 * @description 向蓝牙低功耗设备特征值中写入二进制数据。注意：必须设备的特征支持 write 才可以成功调用。
+	 * @description 向蓝牙低功耗设备特征值中写入二进制数据。特征需支持所选的写入模式（write 或 writeNoResponse）。
 	 * @param {WriteBLECharacteristicValueOptions} options
 	 * @uniPlatform {
 	 *   "app": {
@@ -11804,7 +11804,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -11857,7 +11857,7 @@ export interface Uni {
 	 */
 	writeBLECharacteristicValue : WriteBLECharacteristicValue
 	/**
-	 * @description 设置最大传输单元，仅 Android 支持。
+	 * @description 设置最大传输单元，Android、HarmonyOS 支持。
 	 * @param {SetBLEMTUOptions} options
 	 * @uniPlatform {
 	 *   "app": {
@@ -11871,7 +11871,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -11938,7 +11938,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -12005,7 +12005,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -12072,7 +12072,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -12139,7 +12139,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -12206,7 +12206,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -12273,7 +12273,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -12340,7 +12340,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -12407,7 +12407,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -12474,7 +12474,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -12541,7 +12541,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -12608,7 +12608,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -12675,7 +12675,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -12728,7 +12728,7 @@ export interface Uni {
 	 */
 	getBLEDeviceCharacteristics : GetBLEDeviceCharacteristics
 	/**
-	 * @description 创建 BLE 连接。
+	 * @description 创建 BLE 连接。HarmonyOS 要求在当前蓝牙适配器生命周期内已发现该设备，且 deviceId 仍然有效。对已连接的设备重复调用时，HarmonyOS 返回成功，Android 返回 1509007。
 	 * @param {CreateBLEConnectionOptions} options
 	 * @uniPlatform {
 	 *   "app": {
@@ -12742,7 +12742,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {
@@ -12809,7 +12809,7 @@ export interface Uni {
 	 *     },
 	 *     "harmony": {
 	 *       "uniVer": "x",
-	 *       "unixVer": "x"
+	 *       "unixVer": "5.41"
 	 *     }
 	 *   },
 	 *   "mp": {

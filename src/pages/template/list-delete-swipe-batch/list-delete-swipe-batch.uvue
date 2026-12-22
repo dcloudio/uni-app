@@ -217,23 +217,21 @@
     deleteAnimationInitialScrollTop = 0
     currentListItemElement = null
 
+    // #ifdef VUE3-VAPOR && APP-ANDROID
+    const stopWatch = watch(() => items.value.length, () => {
+      const listItemElements = listRef.value!.querySelectorAll('.item-wrapper')
+      for (let i = 0; i < listItemElements.length; i++) {
+        const element = listItemElements[i]
+        element.style.setProperty('transition', 'none')
+        element.style.setProperty('transform', `translateY(0px)`)
+      }
+      stopWatch()
+    })
+    // #endif
+
     items.value.splice(indexToDelete, 1)
     itemMetas.value.splice(indexToDelete, 1)
     resetAllItemMetas()
-
-    // #ifdef VUE3-VAPOR && APP-ANDROID
-    // hack写法，临时方案避免闪烁
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        const listItemElements = listRef.value!.querySelectorAll('.item-wrapper')
-        for (let i = 0; i < listItemElements.length; i++) {
-          const element = listItemElements[i]
-          element.style.setProperty('transition', 'none')
-          element.style.setProperty('transform', `translateY(0px)`)
-        }
-      })
-    })
-    // #endif
   }
 
   const applyDeleteAnimationMetas = () => {

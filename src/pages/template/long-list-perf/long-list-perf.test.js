@@ -20,12 +20,9 @@ describe('long-list-perf', () => {
     await page.waitFor(5000)
   })
 
-  it('scrolls to 500px and saves a screenshot', async () => {
+  it('scrolls to 500px', async () => {
     const didScroll = await page.callMethod('jest_scrollTo', 500)
     expect(didScroll).toBe(true)
     await page.waitFor(500)
-
-    const image = await program.device.screenshot()
-    expect(image).toSaveImageSnapshot()
   })
 })

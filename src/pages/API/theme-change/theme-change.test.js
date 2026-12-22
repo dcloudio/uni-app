@@ -24,14 +24,16 @@ describe('API-theme-change', () => {
     originalTheme = await page.data('data.originalTheme')
 
     const windowInfo = await program.callUniMethod('getWindowInfo');
+    const top = windowInfo.safeAreaInsets.top + (windowInfo.navigationBarHeight ?? 44)
+    const bottom = windowInfo.safeArea.bottom
     deviceShotOptions = {
       deviceShot: true,
       area: {
         x: 0,
-        y: windowInfo.safeAreaInsets.top + 44,
+        y: top,
         width: windowInfo.safeArea.width - 8,
         // 规避底部手势导航栏的影响
-        height: windowInfo.safeArea.height - 40
+        height: bottom - top
       },
     };
   });
@@ -89,13 +91,14 @@ describe('API-theme-change', () => {
 
     // 截取 light 主题下的 tabbar 页面内容（仅截取上半部分，规避底部原生 tabBar 的影响）
     const windowInfo = await program.callUniMethod('getWindowInfo')
+    const navigationBarHeight = windowInfo.navigationBarHeight ?? 44
     const tabBarShotOptions = {
       deviceShot: true,
       area: {
         x: 0,
-        y: windowInfo.safeAreaInsets.top + 44,
+        y: windowInfo.safeAreaInsets.top + navigationBarHeight,
         width: windowInfo.safeArea.width,
-        height: Math.floor((windowInfo.safeArea.height - 44) / 2)
+        height: Math.floor((windowInfo.safeArea.height - navigationBarHeight) / 2)
       },
     };
     const lightImage = await program.screenshot(tabBarShotOptions)

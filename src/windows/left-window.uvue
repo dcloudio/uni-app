@@ -117,11 +117,11 @@
 
   .left-window-style {
     min-height: calc(100vh - var(--top-window-height));
-    background-color: var(--page-background-color, #ffffff);
+    background-color: var(--background-color, #efeff4);
   }
 
   .second-menu {
     width: 350px;
-    background-color: var(--background-color, #1a1a1a);
+    background-color: var(--background-color, #efeff4);
   }
 </style>

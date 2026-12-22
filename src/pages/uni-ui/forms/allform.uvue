@@ -1,100 +1,125 @@
 <template>
-	<text class="uni-info intro">集中查看原生表单控件与 Uni UI 组件，切换状态，对比亮色和暗色主题下的默认外观。</text>
+	<text class="uni-info margin-top-bottom-4">集中查看原生表单控件与 Uni UI 组件，切换状态，对比亮色和暗色主题下的默认外观。</text>
 
-		<text class="uni-h4">演示状态</text>
-		<radio-group class="option-row" @change="onStateChange">
-			<label class="option-item">
-				<radio value="value" :checked="stateMode == 'value'" />
-				<text class="option-text">有值</text>
-			</label>
-			<label class="option-item">
-				<radio value="placeholder" :checked="stateMode == 'placeholder'" />
-				<text class="option-text">无值（Placeholder）</text>
-			</label>
-			<label class="option-item">
-				<radio value="disabled" :checked="stateMode == 'disabled'" />
-				<text class="option-text">禁用（Disabled）</text>
-			</label>
-		</radio-group>
-		<text class="uni-info">{{ stateDescription }}</text>
+	<text class="uni-h4">全局禁用</text>
+	<!-- <radio-group class="option-row" @change="onStateChange">
+		<label class="option-item">
+			<radio value="value" :checked="stateMode == 'value'" />
+			<text class="option-text">有值</text>
+		</label>
+		<label class="option-item">
+			<radio value="placeholder" :checked="stateMode == 'placeholder'" />
+			<text class="option-text">无值（Placeholder）</text>
+		</label>
+		<label class="option-item">
+			<radio value="disabled" :checked="stateMode == 'disabled'" />
+			<text class="option-text">禁用（Disabled）</text>
+		</label>
+	</radio-group> -->
+	<checkbox-group @change="onDisabledChange">
+		<label class="option-item">
+			<checkbox value="disabled" :checked="stateMode == 'disabled'" ></checkbox>
+			<text>禁用（Disabled）</text>
+		</label>
+	</checkbox-group>
 
+<!-- 内置表单组件 -->
 	<form @submit="onFormSubmit" @reset="onFormReset">
-		<text class="uni-h4">原生表单控件</text>
-		<text class="uni-info">使用统一的顶部标签布局，保留原生控件的默认外观。</text>
-		<view class="native-form-item">
-			<text class="native-label">姓名（input）</text>
-			<input class="native-input" name="nickname" v-model="data.nickname" placeholder="请输入姓名" :maxlength="-1"
-				:disabled="isDisabled" />
-		</view>
-		<view class="native-form-item">
-			<text class="native-label">性别（radio）</text>
-			<radio-group name="gender" class="option-row">
-				<label class="option-item">
-					<radio value="0" :checked="data.gender == '0'" :disabled="isDisabled" /><text class="option-text">男</text>
+		<text class="uni-h4">内置表单控件</text>
+		<uni-forms-item label="input" label-position="top">
+			<input name="nickname" v-model="data.nickname" :disabled="isDisabled" />
+		</uni-forms-item>
+		<uni-forms-item label="input place-holder" label-position="top">
+			<input name="nicknamePlaceholder" placeholder="这里是place-holder" :disabled="isDisabled" />
+		</uni-forms-item>
+		<uni-forms-item label="radio" label-position="top">
+			<!-- #ifndef MP -->
+			<radio-group name="gender" v-model="data.gender" class="flex-row gap-4">
+				<label class="flex-row gap-1">
+					<radio value="0" :disabled="isDisabled" /><text>男</text>
 				</label>
-				<label class="option-item">
-					<radio value="1" :checked="data.gender == '1'" :disabled="isDisabled" /><text class="option-text">女</text>
+				<label class="flex-row gap-1">
+					<radio value="1" :disabled="isDisabled" /><text>女</text>
 				</label>
 			</radio-group>
-		</view>
-		<view class="native-form-item">
-			<text class="native-label">爱好（checkbox）</text>
-			<checkbox-group name="loves" class="option-row">
-				<label class="option-item">
-					<checkbox value="0" :checked="data.loves.indexOf('0') > -1" :disabled="isDisabled" /><text class="option-text">读书</text>
+			<!-- #endif -->
+			<!-- #ifdef MP -->
+			<radio-group name="gender" class="flex-row gap-4" @change="onGenderChange">
+				<label class="flex-row gap-1">
+					<radio value="0" :checked="data.gender == '0'" :disabled="isDisabled" /><text>男</text>
 				</label>
-				<label class="option-item">
-					<checkbox value="1" :checked="data.loves.indexOf('1') > -1" :disabled="isDisabled" /><text class="option-text">写字</text>
+				<label class="flex-row gap-1">
+					<radio value="1" :checked="data.gender == '1'" :disabled="isDisabled" /><text>女</text>
+				</label>
+			</radio-group>
+			<!-- #endif -->
+		</uni-forms-item>
+		<uni-forms-item label="checkbox" label-position="top">
+			<!-- #ifndef MP -->
+			<checkbox-group name="loves" v-model="data.loves" class="flex-row gap-4">
+				<label class="flex-row gap-1">
+					<checkbox value="0" :disabled="isDisabled" /><text>读书</text>
+				</label>
+				<label class="flex-row gap-1">
+					<checkbox value="1" :disabled="isDisabled" /><text>写字</text>
 				</label>
 			</checkbox-group>
-		</view>
-		<view class="native-form-item">
-			<text class="native-label">年龄（slider）</text>
-			<slider name="age" :value="data.age" :show-value="true" :disabled="isDisabled"></slider>
-		</view>
-		<view class="native-form-item">
-			<text class="native-label">保留选项（switch）</text>
-			<switch name="remember" :checked="data.remember" :disabled="isDisabled" />
-		</view>
-		<view class="native-form-item">
-			<text class="native-label">备注（textarea）</text>
-			<textarea class="native-textarea" name="comment" v-model="data.comment" placeholder="请输入备注"
-				:disabled="isDisabled" />
-		</view>
-		<view class="native-form-item">
-			<text class="native-label">时区（picker）</text>
+			<!-- #endif -->
+			<!-- #ifdef MP -->
+			<checkbox-group name="loves" class="flex-row gap-4" @change="onLovesChange">
+				<label class="flex-row gap-1">
+					<checkbox value="0" :checked="data.loves.indexOf('0') > -1" :disabled="isDisabled" /><text>读书</text>
+				</label>
+				<label class="flex-row gap-1">
+					<checkbox value="1" :checked="data.loves.indexOf('1') > -1" :disabled="isDisabled" /><text>写字</text>
+				</label>
+			</checkbox-group>
+			<!-- #endif -->
+		</uni-forms-item>
+		<uni-forms-item label="slider" label-position="top">
+			<slider name="age" v-model="data.age" :show-value="true" :disabled="isDisabled"></slider>
+		</uni-forms-item>
+		<uni-forms-item label="switch" label-position="top">
+			<switch name="remember" v-model="data.remember" :disabled="isDisabled" />
+		</uni-forms-item>
+		<uni-forms-item label="switch未选中" label-position="top">
+			<switch name="switchUnchecked" v-model="data.switchUnchecked" :disabled="isDisabled" />
+		</uni-forms-item>
+		<uni-forms-item label="textarea" label-position="top">
+			<textarea class="native-textarea" name="comment" v-model="data.comment" :disabled="isDisabled" />
+		</uni-forms-item>
+		<uni-forms-item label="textarea place-holder" label-position="top">
+			<textarea class="native-textarea" name="commentPlaceholder" placeholder="这里是place-holder" :disabled="isDisabled" />
+		</uni-forms-item>
+		<uni-forms-item label="picker" label-position="top">
 			<picker class="native-picker" name="timeZone" :value="data.timeZoneIndex" :range="data.timeZoneList"
 				:disabled="isDisabled" @change="onTimeZoneChange">
 				<text>{{ data.timeZoneList[data.timeZoneIndex] }}</text>
 			</picker>
-		</view>
+		</uni-forms-item>
 		<!-- #ifndef MP-ALIPAY -->
-		<view class="native-form-item">
-			<text class="native-label">多列选择器（picker）</text>
+		<uni-forms-item label="picker多列" label-position="top">
 			<picker class="native-picker" name="picker-mode-multiSelector" mode="multiSelector"
 				:value="data.multiIndex" :range="data.multiArray" :disabled="isDisabled"
 				@columnchange="onMultiPickerColumnChange">
 				<text>{{ data.multiArray[0][data.multiIndex[0]] }}，{{ data.multiArray[1][data.multiIndex[1]] }}，{{ data.multiArray[2][data.multiIndex[2]] }}</text>
 			</picker>
-		</view>
+		</uni-forms-item>
 		<!-- #endif -->
-		<view class="native-form-item">
-			<text class="native-label">时间选择器（picker）</text>
+		<uni-forms-item label="时间选择器（picker）" label-position="top">
 			<picker class="native-picker" name="picker-mode-time" mode="time" :value="data.timePickerValue"
 				start="09:01" end="21:01" :disabled="isDisabled" @change="onTimeChange">
 				<text>{{ data.timePickerValue }}</text>
 			</picker>
-		</view>
-		<view class="native-form-item">
-			<text class="native-label">日期选择器（picker）</text>
+		</uni-forms-item>
+		<uni-forms-item label="日期选择器（picker）" label-position="top">
 			<picker class="native-picker" name="picker-mode-date" mode="date" :value="data.datePickerValue"
 				:start="data.startDate" :end="data.endDate" :disabled="isDisabled" @change="onDateChange">
 				<text>{{ data.datePickerValue }}</text>
 			</picker>
-		</view>
-		<view class="native-form-item">
-			<text class="native-label">时间（picker-view）</text>
-			<picker-view class="native-picker-view" name="time" :value="data.pickerViewTime" indicator-style="height:50px">
+		</uni-forms-item>
+		<uni-forms-item label="时间（picker-view）" label-position="top">
+			<picker-view class="native-picker-view" name="time" v-model="data.pickerViewTime" indicator-style="height:50px">
 				<picker-view-column>
 					<view class="picker-view-item" v-for="(item, index) in data.hours" :key="index">
 						<text>{{ item }}时</text>
@@ -106,14 +131,22 @@
 					</view>
 				</picker-view-column>
 			</picker-view>
+		</uni-forms-item>
+		<view class="flex-row mt-2 gap-4">
+			<button form-type="submit" type="primary" size="mini" :disabled="isDisabled">Submit</button>
+			<button type="default" form-type="reset" size="mini" :disabled="isDisabled">Reset</button>
+			<button type="warn" size="mini" :disabled="isDisabled">warn</button>
+			<button type="primary" size="mini" :disabled="isDisabled" plain>primary plain</button>
+			<button type="default" size="mini" :disabled="isDisabled" plain>plain</button>
+			<button type="warn" size="mini" :disabled="isDisabled" plain>warn plain</button>
 		</view>
-		<view class="button-row">
-			<button class="demo-button" form-type="submit" type="primary" size="mini" :disabled="isDisabled">Submit</button>
-			<button class="demo-button" type="default" form-type="reset" size="mini" :disabled="isDisabled">Reset</button>
-			<button class="demo-button" type="warn" size="mini" :disabled="isDisabled">warn</button>
-			<button class="demo-button" type="primary" size="mini" :disabled="isDisabled" plain>primary plain</button>
-			<button class="demo-button" type="default" size="mini" :disabled="isDisabled" plain>plain</button>
-			<button class="demo-button" type="warn" size="mini" :disabled="isDisabled" plain>warn plain</button>
+		<view class="flex-row mt-2 gap-4">
+			<button form-type="submit" type="primary" :disabled="isDisabled">Submit</button>
+			<button type="default" form-type="reset" :disabled="isDisabled">Reset</button>
+			<button type="warn" :disabled="isDisabled">warn</button>
+			<button type="primary" :disabled="isDisabled" plain>primary plain</button>
+			<button type="default" :disabled="isDisabled" plain>plain</button>
+			<button type="warn" :disabled="isDisabled" plain>warn plain</button>
 		</view>
 	</form>
 
@@ -123,10 +156,16 @@
 			<uni-number-box v-model="data.numberBox" :disabled="isDisabled" />
 		</uni-forms-item>
 		<uni-forms-item label="combobox" label-position="top">
-			<uni-combobox v-model="data.combobox" :options="comboboxOptions" placeholder="请选择选项" :disabled="isDisabled" />
+			<uni-combobox v-model="data.combobox" :options="comboboxOptions" :disabled="isDisabled" />
+		</uni-forms-item>
+		<uni-forms-item label="combobox placeholder" label-position="top">
+			<uni-combobox :options="comboboxOptions" placeholder="这里是place-holder" :disabled="isDisabled" />
 		</uni-forms-item>
 		<uni-forms-item label="easyinput" label-position="top">
-			<uni-easyinput v-model="data.easyInput" placeholder="请输入内容" :disabled="isDisabled" />
+			<uni-easyinput v-model="data.easyInput" :disabled="isDisabled" />
+		</uni-forms-item>
+		<uni-forms-item label="easyinput placeholder" label-position="top">
+			<uni-easyinput placeholder="这里是place-holder" :disabled="isDisabled" />
 		</uni-forms-item>
 		<uni-forms-item label="data-checkbox单选" label-position="top">
 			<uni-data-checkbox v-model="data.dataCheckbox" :localdata="dataCheckboxOptions" :disabled="isDisabled" />
@@ -135,18 +174,25 @@
 			<uni-data-checkbox v-model="data.dataCheckboxMultiple" :localdata="dataCheckboxOptions" :disabled="isDisabled" multiple/>
 		</uni-forms-item>
 		<uni-forms-item label="data-picker" label-position="top">
-			<uni-data-picker v-model="data.dataPicker" :localdata="dataPickerOptions" placeholder="请选择班级" tab-placeholder="请选择" :disabled="isDisabled" />
+			<uni-data-picker v-model="data.dataPicker" :localdata="dataPickerOptions" tab-placeholder="请选择" :disabled="isDisabled" />
+		</uni-forms-item>
+		<uni-forms-item label="data-picker placeholder" label-position="top">
+			<uni-data-picker :localdata="dataPickerOptions" placeholder="这里是placeholder" tab-placeholder="请选择" :disabled="isDisabled" />
 		</uni-forms-item>
 		<uni-forms-item label="calendar-picker" label-position="top">
 			<uni-calendar-picker v-model="data.calendarPicker" placeholder="请选择日期" :disabled="isDisabled" />
 		</uni-forms-item>
+		<uni-forms-item label="calendar-picker placeholder" label-position="top">
+			<uni-calendar-picker placeholder="这里是placeholder" :disabled="isDisabled" />
+		</uni-forms-item>
 
-		<text class="uni-h4">当前表单数据</text>
-		<text class="uni-log">{{ formDataText }}</text>
-
-		<text class="uni-h4">最近一次提交的数据</text>
-		<text class="uni-info">Submit 输出原生 form 收集的数据；上方「当前表单数据」同时展示 Uni UI 组件的绑定值。</text>
+		<text class="uni-h4">Form 提交数据</text>
+		<text class="uni-info">点击 Submit 后，展示原生 form 收集的数据。</text>
 		<text class="uni-log">{{ submittedText.length > 0 ? submittedText : '尚未提交' }}</text>
+
+		<text class="uni-h4">ViewModel 数据</text>
+		<text class="uni-info">展示各表单项通过 v-model 绑定的数据。</text>
+		<text class="uni-log">{{ viewModelText }}</text>
 
 </template>
 
@@ -176,6 +222,7 @@
 		loves: string[];
 		age: number;
 		remember: boolean;
+		switchUnchecked: boolean;
 		timeZoneIndex: number;
 		timeZoneList: string[];
 		multiArray: string[][];
@@ -192,7 +239,7 @@
 		combobox: string;
 		easyInput: string;
 		dataCheckbox: number;
-		dataCheckboxMultiple: number;
+		dataCheckboxMultiple: number[];
 		dataPicker: string;
 		calendarPicker: string;
 		// 仅测试
@@ -206,6 +253,7 @@
 		loves: string[];
 		age: number;
 		remember: boolean;
+		switchUnchecked: boolean;
 		timeZoneIndex: number;
 		multiIndex: number[];
 		datePickerValue: string;
@@ -216,7 +264,7 @@
 		combobox: string;
 		easyInput: string;
 		dataCheckbox: number;
-		dataCheckboxMultiple: number;
+		dataCheckboxMultiple: number[];
 		dataPicker: string;
 		calendarPicker: string;
 	}
@@ -235,7 +283,7 @@
 	const dataCheckboxOptions = [
 		{ text: '选项 A', value: 0 },
 		{ text: '选项 B', value: 1 },
-		{ text: '选项 C', value: 2 }
+		{ text: '选项 C', value: 2, selected: true}
 	]
 
 	function buildDataPickerOptions(): UTSJSONObject[] {
@@ -263,9 +311,10 @@
 	const filled: FilledType = {
 		nickname: '张三',
 		gender: '0',
-		loves: ['0', '1'],
+		loves: ['0', '0'],
 		age: 30,
 		remember: true,
+		switchUnchecked: false,
 		timeZoneIndex: 1,
 		multiIndex: [0, 0, 0],
 		datePickerValue: getDate(),
@@ -276,6 +325,7 @@
 		combobox: '选项2',
 		easyInput: '示例输入内容',
 		dataCheckbox: 1,
+		dataCheckboxMultiple: [0, 1],
 		dataPicker: '1-2',
 		calendarPicker: getDate()
 	}
@@ -289,6 +339,7 @@
 		loves: filled.loves.slice(),
 		age: filled.age,
 		remember: filled.remember,
+		switchUnchecked: filled.switchUnchecked,
 		timeZoneIndex: filled.timeZoneIndex,
 		timeZoneList: ['中国', '美国', '巴西', '日本'],
 		multiArray: [
@@ -309,7 +360,7 @@
 		combobox: filled.combobox,
 		easyInput: filled.easyInput,
 		dataCheckbox: filled.dataCheckbox,
-		dataCheckboxMultiple: filled.dataCheckboxMultiple,
+		dataCheckboxMultiple: filled.dataCheckboxMultiple.slice(),
 		dataPicker: filled.dataPicker,
 		calendarPicker: filled.calendarPicker,
 		// 仅测试
@@ -331,13 +382,14 @@
 
 	const submittedText = ref('')
 
-	const formDataText = computed((): string => {
+	const viewModelText = computed((): string => {
 		const snapshot: UTSJSONObject = {
 			nickname: data.nickname,
 			gender: data.gender,
 			loves: data.loves,
 			age: data.age,
 			remember: data.remember,
+			switchUnchecked: data.switchUnchecked,
 			timeZone: data.timeZoneList[data.timeZoneIndex],
 			multiValue: `${data.multiArray[0][data.multiIndex[0]]}/${data.multiArray[1][data.multiIndex[1]]}/${data.multiArray[2][data.multiIndex[2]]}`,
 			timePickerValue: data.timePickerValue,
@@ -367,6 +419,7 @@
 		data.loves = filled.loves.slice()
 		data.age = filled.age
 		data.remember = filled.remember
+		data.switchUnchecked = filled.switchUnchecked
 		data.timeZoneIndex = filled.timeZoneIndex
 		resetMultiArray()
 		data.multiIndex[0] = filled.multiIndex[0]
@@ -381,32 +434,29 @@
 		data.combobox = filled.combobox
 		data.easyInput = filled.easyInput
 		data.dataCheckbox = filled.dataCheckbox
-		data.dataCheckboxMultiple = filled.dataCheckboxMultiple
+		data.dataCheckboxMultiple = filled.dataCheckboxMultiple.slice()
 		data.dataPicker = filled.dataPicker
 		data.calendarPicker = filled.calendarPicker
 	}
 
-	// 只清空支持 placeholder 的表单项，其余表单项保持原值
-	function clearPlaceholderValues(): void {
-		data.nickname = ''
-		data.comment = ''
-		data.combobox = ''
-		data.easyInput = ''
-		data.dataPicker = ''
-		data.calendarPicker = ''
-	}
-
 	function applyState(mode: string): void {
 		stateMode.value = mode
-		if (mode == 'placeholder') {
-			clearPlaceholderValues()
-		} else {
-			restoreFilled()
-		}
 	}
 
 	const onStateChange = (e: UniRadioGroupChangeEvent) => {
 		applyState(e.detail.value)
+	}
+
+	const onDisabledChange = (e: UniCheckboxGroupChangeEvent) => {
+		applyState(e.detail.value.indexOf('disabled') > -1 ? 'disabled' : 'value')
+	}
+
+	const onGenderChange = (e: UniRadioGroupChangeEvent) => {
+		data.gender = e.detail.value
+	}
+
+	const onLovesChange = (e: UniCheckboxGroupChangeEvent) => {
+		data.loves = e.detail.value
 	}
 
 	const onTimeZoneChange = (e: UniPickerChangeEvent) => {
@@ -491,49 +541,15 @@
 	.option-row:has(:focus-visible),
 	.uni-form:has(:focus-visible) { overflow: visible; }
 	/* #endif */
-	.intro {
-		margin-bottom: 12px;
+	.r10{
+		border-radius: 10px;
 	}
-
-	/* 对齐 uni-forms-item 顶部标签的默认排版，原生控件仍直接位于 form 内。 */
-	.native-form-item {
-		min-width: 0;
-	}
-
-	.native-label {
-		margin-top: 8px;
-		margin-bottom: 6px;
-		font-size: 14px;
-		line-height: 20px;
-	}
-
-	.option-row,
-	.button-row {
-		display: flex;
-		flex-direction: row;
-		flex-wrap: wrap;
-		align-items: center;
-	}
-
 	.option-item {
 		display: flex;
 		flex-direction: row;
 		align-items: center;
 		margin-right: 16px;
 		margin-bottom: 4px;
-	}
-
-	.option-text {
-		margin-left: 4px;
-	}
-
-	.native-input,
-	.native-textarea,
-	.native-picker,
-	.native-picker-view {
-		width: 100%;
-		min-width: 0;
-		box-sizing: border-box;
 	}
 
 	.native-textarea {
@@ -550,28 +566,9 @@
 		justify-content: center;
 	}
 
-	.button-row {
-		margin-top: 12px;
-	}
-
-	.demo-button {
-		margin: 0 8px 8px 0;
-	}
 </style>
 
 <!--
-示例页面，diasable未包含button
-
-value颜色暗黑下不对
-	easyinput
-	number-box
-	combobox
-	data-checkbox
-	data-picker
-	calendar-picker
-
-触发器背景色不对
-
 disable
 	color颜色不对
 		input

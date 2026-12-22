@@ -16,7 +16,7 @@ describe('ExtApi-GetWindowInfo', () => {
   const numberProperties = [
     'pixelRatio', 'screenWidth', 'screenHeight', 'statusBarHeight',
     'windowWidth',
-    'windowHeight', 'windowTop', 'windowBottom', 'screenTop'
+    'windowHeight', 'windowTop', 'windowBottom', 'screenTop', 'navigationBarHeight'
   ]
 
   beforeAll(async () => {
@@ -28,17 +28,17 @@ describe('ExtApi-GetWindowInfo', () => {
   it('Check GetWindowInfo', async () => {
     for (const key in res) {
       const value = res[key];
+      if (key === 'navigationBarHeight' && value == null) continue;
       expect(value).not.toBeNull();
       if (numberProperties.indexOf(key) != -1) {
         expect(value).toBeGreaterThanOrEqual(0);
       }
     }
     if (isAndroid) {
-      if (res.safeAreaInsets.bottom > 0) {
-        expect(res.safeAreaInsets.top + 44 + res.windowHeight).toBe(res.screenHeight);
-      } else {
-        expect(res.safeAreaInsets.top + 44 + res.windowHeight).toBe(res.safeArea.bottom);
-      }
+      const navigationBarHeight = res.navigationBarHeight ?? 44;
+      const contentBottom = res.safeAreaInsets.top + navigationBarHeight + res.windowHeight;
+      const expectedBottom = res.safeAreaInsets.bottom > 0 ? res.screenHeight : res.safeArea.bottom;
+      expect(contentBottom).toBe(expectedBottom);
     }
   });
 });

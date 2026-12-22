@@ -7,13 +7,11 @@
       <view class="uni-common-mt" v-for="(item,index) in data" :key="index">
         <text class="uni-subtitle-text rich-text-label">{{item.name}}</text>
         <view class="rich-text-demo">
-          <rich-text class="rich-text-content" :nodes="item.html" @itemclick="itemClick" :mode="modeData.mode"></rich-text>
+          <rich-text :nodes="item.html" @itemclick="itemClick" :mode="modeData.mode"></rich-text>
         </view>
       </view>
     </view>
-    <!-- #ifdef APP-ANDROID || (APP-HARMONY && VUE3-VAPOR) || (APP-IOS && VUE3-VAPOR)-->
-    <enum-data-checkbox title="设置mode（app平台 蒸汽模式支持）" :items="modeItemTypes" @change="onModeChange"></enum-data-checkbox>
-    <!-- #endif -->
+    <enum-data-checkbox title="设置mode（app平台 蒸汽模式支持）" :disabled="modeData.disabledEnum" :items="modeItemTypes" @change="onModeChange"></enum-data-checkbox>
 </template>
 
 <script setup lang="ts">
@@ -314,7 +312,7 @@
         },
         {
           type: 'text',
-          text: 'a标签示例：<a href="https://doc.dcloud.net.cn/uni-app-x/">uni-app x</a>'
+          text: 'a标签示例：<a href="https://x/">x</a>'
         }
       ] as Array<UTSJSONObject>
     },
@@ -337,7 +335,7 @@
         {
         	name: "p",
         	attrs: {
-        		style: "font-family: PingFang-SC, PingFang-SC; font-weight: 500; font-size: 28rpx; color: #333333; line-height: 40rpx; letter-spacing: 1px; margin-bottom: 16rpx;"
+        		style: "font-family: PingFang-SC, PingFang-SC; font-weight: 500; font-size: 28rpx; line-height: 40rpx; letter-spacing: 1px; margin-bottom: 16rpx;"
         	},
         	children: [
         		{
@@ -360,12 +358,17 @@
   ] as Array<TagInfo>)
 
   type ModeDataType = {
-    mode: string
+    mode: string,
+    disabledEnum: boolean
   }
 
   const modeData = reactive({
-    mode: 'web'
+    mode: 'web',
+    disabledEnum: false
   } as ModeDataType)
+  // #ifdef WEB
+  modeData.disabledEnum = true
+  // #endif
 
   const modeItems = ref(['web', 'native'])
   const modeItemTypes = ref<ItemType[]>([{ 'value': 0, 'name': 'web', 'checked': true }, { 'value': 1, 'name': 'native' }] as ItemType[])
@@ -395,11 +398,6 @@
 
 <style>
   .rich-text-demo {
-    background-color: #ffffff;
-    color: #1a1a1a;
-  }
-
-  .rich-text-content {
     color: #1a1a1a;
   }
 

@@ -216,14 +216,6 @@
     /* #endif */
   }
 
-  /* web端适配暗黑主题 */
-  /* #ifdef WEB */
-  .uni-container {
-    min-height: calc(100vh - var(--uni-safe-area-inset-top));
-  }
-
-  /* #endif */
-
   .right_arrow {
     width: 8px;
     height: 8px;

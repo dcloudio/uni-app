@@ -44,7 +44,10 @@
 		"dependencies": [
 			"uni-arrayBufferToBase64",
 			"uni-web-view",
-			"uni-framework"
+			"uni-framework",
+			"uni-getDeviceInfo",
+			"uni-getAppBaseInfo",
+			"uni-theme"
 		],
 		"uni-ext-api": {
 			"uni": {

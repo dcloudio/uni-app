@@ -22,7 +22,7 @@ describe('scroll-view-refresher-props', () => {
     const rect = await page.callMethod('getBoundingClientRectForTest')
     const windowInfo = await program.callUniMethod('getWindowInfo')
     const startX = Math.round(rect.left + rect.width / 2)
-    const startY = Math.round(rect.top + offsetY + windowInfo.safeAreaInsets.top + 44)
+    const startY = Math.round(rect.top + offsetY + windowInfo.safeAreaInsets.top + (windowInfo.navigationBarHeight ?? 44))
     const endY = Math.round(startY + pullDistance)
 
     await program.swipe({

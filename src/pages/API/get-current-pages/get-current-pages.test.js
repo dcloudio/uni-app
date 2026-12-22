@@ -64,7 +64,7 @@ describe('getCurrentPages', () => {
   }
   it('page-style', async () => {
     const windowInfo = await program.callUniMethod('getWindowInfo');
-    deviceScreenshotParams.area.y = windowInfo.safeAreaInsets.top + 44;
+    deviceScreenshotParams.area.y = windowInfo.safeAreaInsets.top + (windowInfo.navigationBarHeight ?? 44);
 
     await page.callMethod('getPageStyle')
     await page.waitFor(200)

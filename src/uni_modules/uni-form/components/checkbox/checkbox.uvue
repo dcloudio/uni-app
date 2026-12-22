@@ -393,7 +393,7 @@
   .uni-checkbox-view {
     width: 22px;
     height: 22px;
-    border: 1px solid var(--uni-border);
+    border: 1px solid var(--uni-border-obvious);
     background-color: var(--uni-field-fill);
     border-radius: 3px;
     /* #ifdef WEB */

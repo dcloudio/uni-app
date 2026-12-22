@@ -4845,7 +4845,8 @@ export type GetWindowInfoResult = {
    *   "app": {
    *     "android": {
    *       "uniVer": "x",
-   *       "unixVer": "x"
+   *       "unixVer": "5.41",
+   *       "unixVaporVer": "5.41"
    *     },
    *     "ios": {
    *       "uniVer": "x",
@@ -4854,8 +4855,8 @@ export type GetWindowInfoResult = {
    *     },
    *     "harmony": {
    *       "uniVer": "x",
-   *       "unixVer": "x",
-   *       "unixVaporVer": "x"
+   *       "unixVer": "5.41",
+   *       "unixVaporVer": "5.41"
    *     }
    *   }
    * }

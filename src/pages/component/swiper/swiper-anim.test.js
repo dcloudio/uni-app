@@ -22,9 +22,9 @@ describe('swiper-touch-test', () => {
   it('swiper-anim-test', async () => {
 
     await page.waitFor(1500);
-    const res = await page.callMethod('jest_getWindowInfo')
-    const windowHeight = res.windowHeight * res.pixelRatio;
-    const windowWidth = res.windowWidth * res.pixelRatio;
+    const windowInfo = await page.callMethod('jest_getWindowInfo')
+    const windowHeight = windowInfo.windowHeight * windowInfo.pixelRatio;
+    const windowWidth = windowInfo.windowWidth * windowInfo.pixelRatio;
 
     let area = {
       x: 0,
@@ -35,28 +35,31 @@ describe('swiper-touch-test', () => {
     if (isAppWebView) {
       // 与 action-sheet.test.js 使用相同的 app-webview 设备安全区修正。
       let topSafeArea = 24
-      res.safeArea.bottom = 867
+      windowInfo.safeArea.bottom = 867
       if (platformInfo.startsWith('android 5')) {
         topSafeArea = 25
       }
       if (platformInfo.startsWith('android 6')) {
-        res.safeArea.bottom = 592
+        windowInfo.safeArea.bottom = 592
       }
       if (platformInfo.startsWith('android 8')) {
-        res.safeArea.bottom = 534
+        windowInfo.safeArea.bottom = 534
       } else if (platformInfo.startsWith('android 11')) {
         topSafeArea = 52
       } else if (platformInfo.startsWith('android 12')) {
         topSafeArea = 24
-        res.safeArea.bottom = 716
-      } else if (platformInfo.startsWith('android 13') || platformInfo.startsWith('android 14') || platformInfo.startsWith('android 15')) {
+        windowInfo.safeArea.bottom = 716
+      } else if (platformInfo.startsWith('android 13')) {
+        topSafeArea = 50
+        windowInfo.safeArea.bottom = 824
+      } else if (platformInfo.startsWith('android 14') || platformInfo.startsWith('android 15')) {
         topSafeArea = 49
-        res.safeArea.bottom = 891
+        windowInfo.safeArea.bottom = 891
       }
-      const top = topSafeArea + 44
-      const bottom = res.safeArea.bottom
-      const left = res.safeArea.left
-      const right = res.safeArea.right
+      const top = topSafeArea + (windowInfo.navigationBarHeight ?? 44)
+      const bottom = windowInfo.safeArea.bottom
+      const left = windowInfo.safeArea.left
+      const right = windowInfo.safeArea.right
       area = {
         x: left,
         y: top,

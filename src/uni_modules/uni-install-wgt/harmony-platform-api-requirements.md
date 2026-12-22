@@ -107,10 +107,28 @@ Harmony 当前始终使用版本化目录并调用 `setAppPath`，不因 `isSync
 - 使用包含上述 Runtime 接口的 JSVM SDK，并启用 Vapor + Harmony JSVM 编译目标。
 - 插件 `arkts` 元数据为 `dom2`。插件与 Worker 按 ArkTS 编译，不使用 `APP-HARMONY-JSVM` 或 Runtime `isJsvm` 判断调用方页面的执行环境。
 - `uni-fileSystemManager` 与 `uni-zstd-decompress` 保持现有依赖；Zstandard 直接按三端一致 API 使用。
-- 插件 Worker 必须进入 Harmony 生成产物，并由宿主的 `sourceOption.workers` 参与构建。手动同步 `entryJsvm` 时，应同步 Worker 文件和该构建配置，保留宿主 native 入口。
 - 测试 WGT 必须由 Harmony Vapor + JSVM 目标生成；仓库已有 iOS、Android WGT 不能用于 Harmony 验收。
 - `build-wgt-chain.sh`、`build-wgt-diff.sh` 无需参数，统一使用 HBuilderX Dev 的 `publish --type wgt` 生成三端完整包及差量基准/目标。最终测试包按平台放在 `static/ios`、`static/android`、`static/harmony`，各目录使用相同文件名，首页按当前平台选择路径。
 - 升级中心的 `!APP-HARMONY` 排除条件属于上层产品接入，本次安装插件实现不修改该流程。
+
+### 同步 Harmony JSVM SDK 内置 Worker
+
+Harmony Runtime 的 `uni-createWorker` 在 `createModuleWorker` 中将 `uni_modules/uni-install-wgt/workers/install-wgt-worker.ets` 路由到 `sdkJsvm` 内置的 Worker。HBuilderX 重新编译插件时会生成宿主 `entry` 下的 `install-wgt-worker.ets`，宿主的 `sourceOption.workers` 也会将它编入 HAP，但这个固定路由仍加载 SDK HAR 中的版本。修改 `workers/install-wgt-worker.uts` 后，需要同步 SDK 内置 Worker，再用更新后的 SDK 构建基座。iOS 和 Android 继续使用各自编译的插件 Worker，直接重新编译运行即可。
+
+1. 用 HBuilderX 编译 Harmony Vapor + JSVM 测试工程，生成 `unpackage/dist/dev/app-harmony/entry/src/main/ets/uni_modules/uni-install-wgt/workers/install-wgt-worker.ets`。
+2. 在本仓库根目录运行同步脚本。默认写入 `/Volumes/extstore/newCode/dom2-playground/harmony` 下的 `sdkJsvm/src/main/ets/modules/uni_modules/uni-install-wgt/utssdk/app-harmony/workers/install-wgt-worker.ets`。
+
+   ```sh
+   node scripts/sync-harmony-install-wgt-worker.cjs
+   ```
+
+   脚本沿用 SDK 同步规则，把生成文件中的 JSVM Runtime 包导入改为 SDK 内部的 `framework/index` 相对路径，并补齐 `import 'libsdkjsvm_napi.so'`，让 Worker 注册 Zstd 所需的 `__uniLoadUASM`。可以用 `HARMONY_RUNTIME_DIR` 指定其他 Harmony Runtime 源码目录，用 `HARMONY_WORKER_FILE` 指定其他生成产物路径。给命令加 `--check` 可检查 SDK 中的文件是否与转换后的产物一致，有差异时退出码为 `1`。
+
+3. 在 Harmony Runtime 工程根目录执行 `bash scripts/build-sdk-har.sh --mode jsvm`，将生成的 `build/sdk-har/jsvm/sdkJsvm.har` 用作测试宿主的 SDK 依赖。对于已由 HBuilderX 生成的工程，更新其 `libs/sdkJsvm.har`，刷新 ohpm 依赖，再用 hvigor 重新构建并安装 HAP。由 HBuilderX 重新生成工程时，需确认其使用的是含本次改动的 SDK HAR。
+
+Harmony Runtime 的 `scripts/sync-modules.mjs` 会重新生成 SDK 模块目录。若执行过该同步，先确认内置 Worker 已包含本次改动和原生初始化导入，再打包 HAR。
+
+### 回归验证
 
 Node.js 23.6 或更高版本运行回归：
 

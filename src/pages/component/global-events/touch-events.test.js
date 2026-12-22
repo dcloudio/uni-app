@@ -117,7 +117,7 @@ describe('touchend coordinates #34632', () => {
     expect(rect.width).toBeGreaterThan(0)
     expect(rect.height).toBeGreaterThan(0)
     const info = await program.callUniMethod('getWindowInfo')
-    const navigationOffset = info.safeAreaInsets.top + 44
+    const navigationOffset = info.safeAreaInsets.top + (info.navigationBarHeight ?? 44)
     return {
       x: Math.round(rect.left + rect.width / 2),
       y: Math.round(rect.top + navigationOffset + rect.height / 2),

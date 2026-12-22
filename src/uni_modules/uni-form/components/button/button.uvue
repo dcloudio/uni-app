@@ -654,7 +654,11 @@
     box-sizing: border-box;
     border-radius: 5px;
     border-style: solid;
-    border-width: 0.5px;
+    /* #ifdef APP */
+    /* 非镂空按钮用外阴影描边，避免上下边框增加内容高度。 */
+    border-width: 0;
+    box-shadow: 0 0 0.5px rgba(0, 0, 0, 0.5);
+    /* #endif */
     border-color: rgba(0, 0, 0, 0.2);
     padding: 0 14px;
     overflow: hidden;
@@ -803,6 +807,9 @@
     color: #353535;
     /* #ifdef WEB */
     color: var(--uni-button-plain-hover-color, #353535);
+    /* #endif */
+    /* #ifdef APP */
+    box-shadow: none;
     /* #endif */
     border-width: 1px;
     border-color: #353535;
@@ -976,11 +983,12 @@
       --uni-button-mouse-plain-color: #000000;
     }
 
-    .uni-button-view-plain.uni-button-type-primary_view:where(:not([style*="color:"], [style*="background:"])) {
+    /* Firefox 78 的 :not() 只接受单个选择器，用 :where() 包裹排除列表并保持零权重。 */
+    .uni-button-view-plain.uni-button-type-primary_view:not(:where([style*="color:"], [style*="background:"])) {
       --uni-button-mouse-plain-color: #0028f5;
     }
 
-    .uni-button-view-plain.uni-button-type-warn_view:where(:not([style*="color:"], [style*="background:"])) {
+    .uni-button-view-plain.uni-button-type-warn_view:not(:where([style*="color:"], [style*="background:"])) {
       --uni-button-mouse-plain-color: #b00042;
     }
 
@@ -995,7 +1003,8 @@
     }
 
     /* 松开后的 hover-stay-time 和键盘按下态期间，也必须让 hover-class 优先。 */
-    :where(.uni-button[data-mouse-hover="true"]:hover:not(:active):not(
+    :where(.uni-button[data-mouse-hover="true"]:hover):not(:where(
+      :active,
       .button-hover,
       .uni-button-view_default_hover,
       .uni-button-view_primary_hover,
@@ -1014,7 +1023,7 @@
       --uni-button-mouse-plain-color: #ffffff;
     }
 
-    .uni-button-view-plain.uni-button-type-primary_view:where(:not([style*="color:"], [style*="background:"])) {
+    .uni-button-view-plain.uni-button-type-primary_view:not(:where([style*="color:"], [style*="background:"])) {
       --uni-button-mouse-plain-color: #86c3ff;
     }
 

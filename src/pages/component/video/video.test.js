@@ -43,14 +43,16 @@ describe('component-native-video', () => {
       });
     } else {
       const windowInfo = await program.callUniMethod('getWindowInfo');
+      const top = windowInfo.safeAreaInsets.top + (windowInfo.navigationBarHeight ?? 44)
+      const bottom = windowInfo.safeArea.bottom
       deviceShotOptions = {
         deviceShot: true,
         area: {
           x: 0,
-          y: windowInfo.safeAreaInsets.top + 44,
+          y: top,
           width: windowInfo.safeArea.width - 8,
           // 规避底部手势导航栏的影响
-          height: windowInfo.safeArea.height - 40
+          height: bottom - top
         },
       };
     }
@@ -200,7 +202,7 @@ describe('component-native-video', () => {
     let y = Math.ceil(videoRect.y + videoRect.height / 2);
     if (isIOS || isHarmony) {
       const windowInfo = await page.callMethod('getWindowInfo');
-      y += windowInfo.safeArea.top + 44;
+      y += windowInfo.safeArea.top + (windowInfo.navigationBarHeight ?? 44);
     }
     await program.swipe({
       startPoint: { x, y },
@@ -409,7 +411,7 @@ describe('component-native-video', () => {
         deviceShot: true,
         area: {
           x: 0,
-          y: windowInfo.statusBarHeight + 44
+          y: windowInfo.statusBarHeight + (windowInfo.navigationBarHeight ?? 44)
         }
       });
       expect(image).toSaveImageSnapshot();
@@ -428,7 +430,7 @@ describe('component-native-video', () => {
         deviceShot: true,
         area: {
           x: 0,
-          y: windowInfo.statusBarHeight + 44
+          y: windowInfo.statusBarHeight + (windowInfo.navigationBarHeight ?? 44)
         }
       });
       expect(image).toSaveImageSnapshot();

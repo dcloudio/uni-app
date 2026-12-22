@@ -1,7 +1,7 @@
 /* 公共主题变量 */
 .left-window-style,
 page {
-  background-color: #f2f2f7;
+  background-color: var(--uni-page-include-card-group-bg);
   --page-background-color: #efeff4;
   --tabbar-background-color: #F8F8F8;
   --list-background-color: #ffffff;
@@ -33,6 +33,5 @@ page {
     --tips-color: #91caff;
     --tips-background-color: #0b1b3a;
     --tips-border-color: #1d39c4;
-    background-color: var(--uni-page-bg);
   }
 }

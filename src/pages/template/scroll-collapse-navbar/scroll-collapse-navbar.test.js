@@ -21,6 +21,9 @@ describe('scroll-collapse-navbar', () => {
         topSafeArea = 59
         if (platformInfo.includes('26')) {
           topSafeArea = 62
+        } else if (platformInfo.includes('27.2')) {
+          // iphone duo
+          topSafeArea = 82
         }
       } else if (isAndroid) {
         topSafeArea = 24
@@ -36,7 +39,10 @@ describe('scroll-collapse-navbar', () => {
         } else if (platformInfo.startsWith('android 12')) {
           topSafeArea = 24
           windowInfo.safeArea.bottom = 716
-        } else if (platformInfo.startsWith('android 13') || platformInfo.startsWith('android 14') || platformInfo.startsWith('android 15')) {
+        } else if (platformInfo.startsWith('android 13')) {
+          topSafeArea = 50
+          windowInfo.safeArea.bottom = 824
+        } else if (platformInfo.startsWith('android 14') || platformInfo.startsWith('android 15')) {
           topSafeArea = 49
           windowInfo.safeArea.bottom = 891
         }

@@ -67,7 +67,7 @@ describe('dialog page', () => {
 
     const windowInfo = await program.callUniMethod('getWindowInfo');
     let topSafeArea = windowInfo.safeAreaInsets.top;
-    const top = topSafeArea + 44
+    const top = topSafeArea + (windowInfo.navigationBarHeight ?? 44)
     const bottom = windowInfo.safeArea.bottom
     const left = windowInfo.safeArea.left
     const right = windowInfo.safeArea.right

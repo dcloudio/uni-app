@@ -1,7 +1,6 @@
 jest.setTimeout(30000)
 
 const PAGE_PATH = '/pages/component/glass-effect-view/glass-effect-view'
-const NAV_BAR_HEIGHT = 44
 
 describe('glass-effect-view.uvue', () => {
   const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase()
@@ -27,7 +26,7 @@ describe('glass-effect-view.uvue', () => {
     expect(rect).not.toBeNull()
     const windowInfo = await program.callUniMethod('getWindowInfo')
     const x = Math.round(rect.x + rect.width / 2)
-    const y = Math.round(rect.y + rect.height / 2 + windowInfo.safeAreaInsets.top + NAV_BAR_HEIGHT)
+    const y = Math.round(rect.y + rect.height / 2 + windowInfo.safeAreaInsets.top + (windowInfo.navigationBarHeight ?? 44))
 
     await program.tap({ x, y, duration: 100 })
     await page.waitFor(300)

@@ -123,7 +123,7 @@ describe('web-view ios-hide-input-accessory-view', () => {
     const webViewOffset = await webView.offset()
     const webViewSize = await webView.size()
     const inputX = webViewOffset.left + webViewSize.width / 2
-    const inputY = windowInfo.safeAreaInsets.top + 44 + webViewOffset.top + INPUT_Y_IN_WEB_VIEW
+    const inputY = windowInfo.safeAreaInsets.top + (windowInfo.navigationBarHeight ?? 44) + webViewOffset.top + INPUT_Y_IN_WEB_VIEW
 
     await program.device.tap(inputX, inputY)
     await page.waitFor(2000)

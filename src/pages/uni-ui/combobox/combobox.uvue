@@ -1,7 +1,7 @@
 <template>
 	<text class="uni-h4">仅选择 options：候选字符串数组</text>
-	<uni-combobox :options="gradeOptions" placeholder="请选择年级" v-model="optionsValue" />
-	<text class="uni-log">当前选择：{{ optionsValue }}</text>
+	<uni-combobox class="test-grade" :options="gradeOptions" placeholder="请选择年级" v-model="optionsValue" />
+	<text class="uni-log test-grade-result">当前选择：{{ optionsValue }}</text>
 
 	<text class="uni-h4">仅选择 placeholder演示</text>
 	<text class="uni-info">未选择时展示占位文字</text>
@@ -12,18 +12,18 @@
 	<text class="uni-log">当前选择：{{ modelValue }}</text>
 
 	<text class="uni-h4">disabled：禁用状态</text>
-	<uni-combobox :options="gradeOptions" v-model="disabledValue" disabled />
-	<text class="uni-log">禁用时不可展开或修改：{{ disabledValue }}</text>
+	<uni-combobox class="test-disabled" :options="gradeOptions" v-model="disabledValue" disabled />
+	<text class="uni-log test-disabled-result">禁用时不可展开或修改：{{ disabledValue }}</text>
 
 	<text class="uni-h4">input 插槽：可输入可选择</text>
 	<text class="uni-info">插槽提供 value、input、focus、disabled 四个参数，输入时按包含关系过滤候选。</text>
-	<uni-combobox :options="cityOptions" v-model="city" @selectChange="onCityChange">
+	<uni-combobox class="test-city" ref="cityComboboxRef" :options="cityOptions" v-model="city" @selectChange="onCityChange">
 		<template #input="{ value, input, focus, disabled }">
-			<input class="custom-input" placeholder-class="custom-placeholder" :value="value" :disabled="disabled"
+			<input class="custom-input test-city-input" placeholder-class="custom-placeholder" :value="value" :disabled="disabled"
 				:confirm-hold="true" placeholder="选择或输入城市" @focus="focus" @input="input" />
 		</template>
 	</uni-combobox>
-	<text class="uni-log">当前输入：{{ city }}</text>
+	<text class="uni-log test-city-result">当前输入：{{ city }}</text>
 
 	<text class="uni-h4">bare：透明无边框</text>
 	<uni-forms v-model="bareForm">
@@ -81,14 +81,14 @@
 	<text class="uni-log">当前选择：{{ largeValue }}</text>
 
 	<text class="uni-h4">update:modelValue：值更新时触发</text>
-	<uni-combobox :options="cityOptions" :model-value="updateEventValue" placeholder="请选择城市"
+	<uni-combobox class="test-update" :options="cityOptions" :model-value="updateEventValue" placeholder="请选择城市"
 		@update:modelValue="onUpdateModelValue" />
-	<text class="uni-log">事件值：{{ updateEventText }}</text>
+	<text class="uni-log test-update-result">事件值：{{ updateEventText }}</text>
 
 	<text class="uni-h4">selectChange：从候选项选中时触发</text>
-	<uni-combobox :options="statusOptions" v-model="selectEventValue" placeholder="请选择状态"
+	<uni-combobox class="test-select" :options="statusOptions" v-model="selectEventValue" placeholder="请选择状态"
 		@selectChange="onSelectChange" />
-	<text class="uni-log">事件值：{{ selectEventText }}</text>
+	<text class="uni-log test-select-result">事件值：{{ selectEventText }}</text>
 
 	<text class="uni-h4">组件方法：setInputValue / openOptions / closeOptions</text>
 	<text class="uni-info">通过 ref 调用 openOptions 打开候选、closeOptions 关闭候选、setInputValue 设置值并以过滤模式打开。</text>
@@ -97,8 +97,8 @@
 		<button class="demo-btn" size="mini" @click="callCloseOptions">关闭候选</button>
 		<button class="demo-btn" size="mini" @click="callSetInputValue">设为杭州</button>
 	</view>
-	<uni-combobox ref="comboboxRef" :options="cityOptions" v-model="methodValue" placeholder="通过方法控制" />
-	<text class="uni-log">当前值：{{ methodValue }}</text>
+	<uni-combobox class="test-method" ref="comboboxRef" :options="cityOptions" v-model="methodValue" placeholder="通过方法控制" />
+	<text class="uni-log test-method-result">当前值：{{ methodValue }}</text>
 </template>
 
 <script setup lang="ts">
@@ -122,6 +122,7 @@
 	const largeValue = ref<string>('')
 	const methodValue = ref<string>('')
 
+	const cityComboboxRef = ref<CallEasyMethodComponentPublicInstance | null>(null)
 	const comboboxRef = ref<CallEasyMethodComponentPublicInstance | null>(null)
 
 	const gradeOptions : string[] = [
@@ -194,6 +195,12 @@
 	function callSetInputValue() {
 		comboboxRef.value?.setInputValue('杭州')
 	}
+
+	function setCityInputForTest(value : string) {
+		cityComboboxRef.value?.setInputValue(value)
+	}
+
+	defineExpose({ setCityInputForTest, callCloseOptions })
 </script>
 
 <style>

@@ -3261,6 +3261,7 @@
 					"style": {
 						"navigationBarTitleText": "窗口自适应导航栏",
 						"navigationStyle": "custom",
+						"navigationBarTextStyle": "@customNavigationBarTextStyle",
 						"pageOrientation": "auto",
 						"iosVerticalBarBehavior": "automatic",
 						"disableScroll": true
@@ -3271,6 +3272,7 @@
 					"style": {
 						"navigationBarTitleText": "二级自适应导航栏",
 						"navigationStyle": "custom",
+						"navigationBarTextStyle": "@customNavigationBarTextStyle",
 						"pageOrientation": "auto",
 						"iosVerticalBarBehavior": "automatic",
 						"disableScroll": true
@@ -3280,7 +3282,8 @@
 					"path": "nav-bar/nav-bar",
 					"style": {
 						"navigationBarTitleText": "uni-nav-bar",
-						"navigationStyle": "custom"
+						"navigationStyle": "custom",
+						"navigationBarTextStyle": "@customNavigationBarTextStyle"
 					}
 				},
 				{
@@ -3298,6 +3301,7 @@
 					"style": {
 						"navigationBarTitleText": "TabBar 窗口自适应",
 						"navigationStyle": "custom",
+						"navigationBarTextStyle": "@customNavigationBarTextStyle",
 						"pageOrientation": "auto",
 						"iosVerticalBarBehavior": "automatic",
 						"disableScroll": true
@@ -4297,7 +4301,6 @@
 				// #ifdef WEB
 				,{
 					"path": "page-body-scope/page-body-scope",
-					"group": "2,25",
 					"style": {
 						"navigationBarTitleText": "page-body-scope | 页面 body scopeId"
 					}

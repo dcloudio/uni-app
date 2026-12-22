@@ -1,23 +1,19 @@
 <template>
-    <!-- #ifdef APP -->
     <view class="uni-common-mt item-box">
       <text>osTheme:</text>
-      <text id="theme">{{ data.osTheme }}</text>
+      <text id="theme">{{ supportsAppTheme ? data.osTheme : '—' }}</text>
     </view>
-    <!-- #endif -->
     <view class="uni-common-mt item-box">
       <text>应用当前主题:</text>
       <text id="theme">{{ data.appTheme }}</text>
     </view>
 
-    <!-- #ifdef APP -->
     <view>
       <view class="uni-title uni-common-mt">
-        <text class="uni-title-text"> 修改appTheme主题（此处仅为演示API，本应用并未完整适配暗黑模式） </text>
+        <text class="uni-title-text">修改 appTheme 主题（仅 App 支持，Web 和小程序不支持）</text>
       </view>
     </view>
-    <enum-data-checkbox :items="data.items" title="appTheme" @change="radioChange"></enum-data-checkbox>
-    <!-- #endif -->
+    <enum-data-checkbox :items="data.items" title="appTheme" :disabled="!supportsAppTheme" @change="radioChange"></enum-data-checkbox>
 
     <!-- #ifdef APP-HARMONY || WEB || MP -->
     <view class="theme-section">
@@ -202,6 +198,11 @@
 <script setup lang="ts">
   import { ItemType } from '@/components/enum-data-checkbox/enum-data-checkbox-types'
 
+  let supportsAppTheme = false
+  // #ifdef APP
+  supportsAppTheme = true
+  // #endif
+
   type Data = {
     osThemeChangeId: number;
     appThemeChangeId: number;
@@ -350,6 +351,7 @@
   // #endif
 
   function setAppTheme(value : string) {
+    // #ifdef APP
     uni.setAppTheme({
       theme: value as 'light' | 'dark' | 'auto',
       success: function () {
@@ -359,6 +361,7 @@
         console.log('设置appTheme为', value, '失败,原因:', e.errMsg)
       }
     })
+    // #endif
   }
 
   function radioChange(value : number) {

@@ -46,7 +46,7 @@ describe('API-saveVideoToPhotosAlbum', () => {
       deviceShot: true,
       area: {
         x: 0,
-        y: windowInfo.safeAreaInsets.top + 44
+        y: windowInfo.safeAreaInsets.top + (windowInfo.navigationBarHeight ?? 44)
       }
     });
     expect(image).toSaveImageSnapshot();

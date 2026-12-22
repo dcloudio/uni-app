@@ -112,7 +112,7 @@ describe('component-native-scroll-view-refresher', () => {
       await page.waitFor('scroll-view')
       await page.waitFor(500)
       const windowInfo = await program.callUniMethod('getWindowInfo')
-      const navigationOffset = windowInfo.safeAreaInsets.top + 44
+      const navigationOffset = windowInfo.safeAreaInsets.top + (windowInfo.navigationBarHeight ?? 44)
       const maxDistance = 100
       const tolerance = 2
 

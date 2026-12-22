@@ -4,7 +4,6 @@ const isWeb = platformInfo.startsWith('web')
 const isAppWebView = process.env.UNI_AUTOMATOR_APP_WEBVIEW == 'true'
 const isIOS = platformInfo.startsWith('ios')
 const isHarmony = platformInfo.startsWith('harmony')
-const NAV_BAR_HEIGHT = 44
 
 describe('native-view.uvue', () => {
   if (isMP || isWeb || isAppWebView) {
@@ -52,7 +51,7 @@ describe('native-view.uvue', () => {
     expect(rect).not.toBeNull()
     const windowInfo = await program.callUniMethod('getWindowInfo')
     const x = Math.round(rect.left + rect.width / 2)
-    const y = Math.round(rect.top + rect.height / 2 + windowInfo.safeAreaInsets.top + NAV_BAR_HEIGHT)
+    const y = Math.round(rect.top + rect.height / 2 + windowInfo.safeAreaInsets.top + (windowInfo.navigationBarHeight ?? 44))
     await program.device.tap(x, y + 30)
     await page.waitFor(100)
 
@@ -77,7 +76,7 @@ describe('native-view.uvue', () => {
       expect(rect).not.toBeNull()
       const windowInfo = await program.callUniMethod('getWindowInfo')
       const x = Math.round(rect.left + rect.width / 2)
-      const y = Math.round(rect.top + rect.height / 2 + windowInfo.safeAreaInsets.top + NAV_BAR_HEIGHT)
+      const y = Math.round(rect.top + rect.height / 2 + windowInfo.safeAreaInsets.top + (windowInfo.navigationBarHeight ?? 44))
       await program.device.tap(x, y + 30)
       await page.waitFor(100)
 

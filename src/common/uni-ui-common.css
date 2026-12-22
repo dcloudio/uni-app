@@ -1,3 +1,51 @@
+/*
+ * 临时过渡方案：仅补齐 uni-ui x 与 hello uni-app x 未同步的示例样式。
+ * 保留原有样式文件和全局引用；各示例在自己的 style 中引入本文件，
+ * 同步示例时同时同步本文件，不在 hello 的 App.uvue 中全局引入。
+ * 仅补页面边距/背景、说明、日志及 label 宽度差异；其余样式沿用原定义。
+ * 后续公共样式统一后移除临时覆盖，保留原有页面边距。
+ */
+
+/* 页面定制背景、全屏布局等规则仍在各页 import 之后覆盖。 */
 page {
   padding: 8px;
+  /* background-color: var(--uni-page-include-card-group-bg); */
 }
+
+.uni-info {
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--uni-secondary-text, #000000);
+  margin-bottom: 8px;
+}
+
+.uni-log {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--uni-text, #000000);
+  border-radius: 5px;
+  background-color: #f2f2f7;
+  padding: 8px;
+  margin: 8px 0;
+}
+
+.uni-h4 {
+  font-weight: bold;
+  margin: 28px 0 4px 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .uni-log {
+    color: var(--uni-text, rgba(255, 255, 255, 0.8));
+    border-color: var(--uni-border, rgba(255, 255, 255, 0.8));
+    border-width: 1px;
+    border-style: dashed;
+    background-color: transparent;
+  }
+}
+
+/* #ifdef WEB */
+.uni-log {
+  word-break: normal;
+}
+/* #endif */

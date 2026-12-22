@@ -109,6 +109,7 @@
 </script>
 
 <style>
+  @import '../../../common/uni-ui-common.css';
 page {
 		padding: 0px;
 		background-color: var(--uni-page-bg, #ffffff);
@@ -204,6 +205,7 @@ page {
 
 	.navigation-arrow-scrolled {
 		color: var(--uni-text, #000000);
+		background-color: #ffffff!important;
 	}
 
 	.navigation-title {
@@ -247,6 +249,9 @@ page {
 		.navigation-arrow-scrolled,
 		.navigation-title {
 			color: var(--uni-text, #d1d1d1);
+		}
+		.navigation-arrow-scrolled {
+			background-color: #191919!important;
 		}
 
 		.navigation-bar--scrolled {

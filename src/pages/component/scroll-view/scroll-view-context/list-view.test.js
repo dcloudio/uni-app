@@ -77,7 +77,7 @@ describe(`ScrollViewContext/list-view`, () => {
     const { png, offset, size, window } = await captureContainer('refresh-scroll')
     const ratio = window.pixelRatio
     const center = offset.left + size.width / 2
-    const top = window.safeAreaInsets.top + 44 + offset.top
+    const top = window.safeAreaInsets.top + (window.navigationBarHeight ?? 44) + offset.top
     const reference =
       (Math.round((top + 4) * ratio) * png.width + Math.round((center - 30) * ratio)) * 4
     let pixels = 0

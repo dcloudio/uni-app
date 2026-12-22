@@ -66,11 +66,12 @@ describe('ExtApi-GetSystemInfo', () => {
       }
     }
     if (isAndroid) {
-      if (res.safeAreaInsets.bottom > 0) {
-        expect(res.safeAreaInsets.top + 44 + res.windowHeight).toBe(res.screenHeight);
-      } else {
-        expect(res.safeAreaInsets.top + 44 + res.windowHeight).toBe(res.safeArea.bottom);
-      }
+      const navigationBarHeight = res.navigationBarHeight
+        ?? (await program.callUniMethod('getWindowInfo')).navigationBarHeight
+        ?? 44;
+      const contentBottom = res.safeAreaInsets.top + navigationBarHeight + res.windowHeight;
+      const expectedBottom = res.safeAreaInsets.bottom > 0 ? res.screenHeight : res.safeArea.bottom;
+      expect(contentBottom).toBe(expectedBottom);
     }
   });
   it('Check GetSystemInfoSync required properties', async () => {

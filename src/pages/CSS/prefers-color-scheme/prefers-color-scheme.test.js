@@ -42,13 +42,15 @@ describe('css-prefers-color-scheme', () => {
     originalTheme = systemInfo.appTheme ?? 'light'
 
     const windowInfo = await program.callUniMethod('getWindowInfo')
+    const top = windowInfo.safeAreaInsets.top + (windowInfo.navigationBarHeight ?? 44)
+    const bottom = windowInfo.safeArea.bottom
     deviceShotOptions = {
       deviceShot: true,
       area: {
         x: 0,
-        y: windowInfo.safeAreaInsets.top + 44,
+        y: top,
         width: windowInfo.safeArea.width - 8,
-        height: windowInfo.safeArea.height - 40,
+        height: bottom - top,
       },
     }
   })

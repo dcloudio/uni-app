@@ -13,6 +13,12 @@
         <text class="common" style="text-decoration-line: line-through;color: blue;" flatten>text-decoration-line: line-through 自适应宽高且拍平</text>
       </view>
 
+      <text class="uni-title-text">CSS 变量设置删除线（var(--line)）</text>
+      <view class="common-box" :style="lineStyle">
+        <text class="variable-line">普通文本</text>
+        <text class="variable-line" flatten>拍平文本</text>
+      </view>
+
       <view class="uni-common-mt">
         <text class="uni-title-text">setProperty 设置与 getPropertyValue 获取</text>
       </view>
@@ -58,6 +64,8 @@
 
 <script setup lang="ts">
 	import { ItemType } from '@/components/enum-data-checkbox/enum-data-checkbox-types'
+
+	const lineStyle = '--line: line-through;'
 
 	const textDecorationLineEnum: ItemType[] = [
 		{ value: 0, name: '' },
@@ -127,6 +135,15 @@
   .common-box{
     flex-direction: row;
     justify-content: space-around;
+  }
+
+  .variable-line {
+    padding: 0 20px;
+    font-size: 18px;
+    font-weight: bold;
+    font-style: italic;
+    text-decoration-line: var(--line);
+    color: var(--text-color, #333333);
   }
 
   .test-box {
