@@ -47,10 +47,16 @@ grid-auto-columns: <track-size>+;
 
 
 
+#### App平台差异
+
+`grid-auto-rows`app平台相比web差异参考[grid](./display.md)
+
 
 
 
 ### 参见
 - [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/grid-auto-columns)
 - [相关 Bug](https://issues.dcloud.net.cn/?mid=css.properties.grid-auto-columns)
+
+
 
