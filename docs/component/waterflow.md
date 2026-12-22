@@ -736,3 +736,7 @@ waterflow 与 list-view 实现机制几乎一致，所以 flow-item 与 list-ite
 
 
 
+
+### 注意事项
+
+- web平台flow-item使用[translate样式](https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/translate)调整位置，在不支持的浏览器上会回退为transform。flow-item内部设置的translate样式可以和外部设置的transform一同生效。但是如果是低版本浏览器回退为transform的情况下，外部的transform将不会生效。
