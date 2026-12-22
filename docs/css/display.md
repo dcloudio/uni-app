@@ -56,13 +56,10 @@ display: [ <display-outside> || <display-inside> ] | <display-listitem> | <displ
 
 
 
-
-### 参见
-- [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/display)
-- [相关 Bug](https://issues.dcloud.net.cn/?mid=css.properties.display)
-
-
 #### App平台差异
+
+HBuilderX 5.41起App蒸汽模式支持grid布局
+如果不了解grid可以参考：[MDN的grid教程](https://developer.mozilla.org/zh-CN/docs/Web/CSS/Guides/Grid_layout/Basic_concepts)
 
 grid布局app平台相比web有以下差异:
 
@@ -76,3 +73,8 @@ grid布局app平台相比web有以下差异:
   不支持命名网格线、`span 2 main`、网格线编号 `0`、小数编号或绝对值超过 **10000** 的编号。`span` 不接受 `0`、负数、小数或超过 **10000** 的值。`grid-row` 和 `grid-column` 不接受三个及以上的定位值。
 - **`grid-row-gap`、`grid-column-gap`**  
   不支持 `normal`、负数间距，或在同一属性中写两个及以上的值。
+
+
+### 参见
+- [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/display)
+- [相关 Bug](https://issues.dcloud.net.cn/?mid=css.properties.display)
