@@ -805,3 +805,4 @@ VDOM模式的长列表性能要弱于蒸汽模式很多。推荐升级蒸汽模�
 - list-view组件的overflow属性不支持配置visible
 - list-view组件不适合做瀑布流，多列瀑布流另见 [waterflow组件](./waterflow.md)
 - 受限于list-item回收复用的特性，scroll-into-view可能无法准确滚动到指定位置。尤其HBuilderX 5.25之前的蒸汽模式下非渲染区域list-item对应的element都不存在，scroll-into-view更难以准确跳转。
+- web平台list-item使用[translate样式](https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/translate)调整位置，在不支持的浏览器上会回退为transform。list-item内部设置的translate样式可以和外部设置的transform一同生效。但是如果是低版本浏览器回退为transform的情况下，外部的transform将不会生效。
