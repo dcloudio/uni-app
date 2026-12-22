@@ -25,7 +25,12 @@ export default /*#__PURE__*/ defineBuiltInComponent({
   },
   //#endif
   props: {
+    /** @deprecated 请使用 user-select */
     selectable: {
+      type: [Boolean, String],
+      default: false,
+    },
+    userSelect: {
       type: [Boolean, String],
       default: false,
     },
@@ -94,8 +99,10 @@ export default /*#__PURE__*/ defineBuiltInComponent({
           }
         })
       }
+      const selectable =
+        props.selectable || (props.userSelect && props.userSelect !== 'false')
       return (
-        <uni-text ref={rootRef} selectable={props.selectable ? true : null}>
+        <uni-text ref={rootRef} selectable={selectable ? true : null}>
           {createVNode('span', null, children)}
         </uni-text>
       )

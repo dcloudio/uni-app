@@ -421,7 +421,8 @@ span:where([uni-text][max-lines]:not([max-lines='1'])) {
   text-overflow: clip !important;
 }
 
-span:where([uni-text][selectable]:not([selectable='false'])) {
+span:where([uni-text][selectable]:not([selectable='false'])),
+span:where([uni-text][user-select]:not([user-select='false'])) {
   cursor: auto;
   user-select: text;
 }
