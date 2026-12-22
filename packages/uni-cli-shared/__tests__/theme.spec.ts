@@ -38,16 +38,20 @@ describe('默认主题', () => {
     const theme = normalizeThemeConfigOnce()
     expect(theme).toEqual({
       light: {
-        navigationBarBackgroundColor: '#FFFFFF',
+        navigationBarBackgroundColor: '#f2f2f7',
         navigationBarTextStyle: 'black',
-        tabBarBackgroundColor: '#FFFFFF',
-        tabBarBorderColor: 'rgba(0, 0, 0, 0.33)',
+        tabBarBackgroundColor: '#f8f8f8',
+        tabBarColor: '#000000',
+        tabBarSelectedColor: '#007aff',
+        tabBarBorderColor: 'rgba(0, 0, 0, 0.4)',
       },
       dark: {
-        navigationBarBackgroundColor: '#1C1C1E',
+        navigationBarBackgroundColor: '#191919',
         navigationBarTextStyle: 'white',
-        tabBarBackgroundColor: '#1C1C1E',
-        tabBarBorderColor: 'rgba(255, 255, 255, 0.33)',
+        tabBarBackgroundColor: '#1f1f1f',
+        tabBarColor: '#d1d1d1',
+        tabBarSelectedColor: '#0A84FF',
+        tabBarBorderColor: 'rgba(255, 255, 255, 0.4)',
       },
     })
   })
@@ -57,7 +61,7 @@ describe('默认主题', () => {
       dark: { navigationBarBackgroundColor: '#123456', customColor: '#654321' },
     }
     const theme = normalizeThemeConfig(userTheme)
-    expect(theme.light?.navigationBarBackgroundColor).toBe('#FFFFFF')
+    expect(theme.light?.navigationBarBackgroundColor).toBe('#f2f2f7')
     expect(theme.dark).toMatchObject({
       navigationBarBackgroundColor: '#123456',
       navigationBarTextStyle: 'white',
@@ -137,25 +141,37 @@ describe('默认主题', () => {
   )
 
   test.each(['h5', 'app', 'app-harmony'] as const)(
-    '%s 编译后默认颜色可按主题解析，选中颜色保持原值',
+    '%s 编译后导航栏和 TabBar 默认颜色可按主题解析',
     (platform) => {
       process.env.UNI_PLATFORM = platform
       const pages = normalizePagesJson(JSON.stringify(createPages()), platform)
       const theme = normalizeThemeConfig({})
-      for (const [mode, backgroundColor, titleColor, borderColor] of [
-        ['light', '#FFFFFF', '#000000', 'rgba(0, 0, 0, 0.33)'],
-        ['dark', '#1C1C1E', '#ffffff', 'rgba(255, 255, 255, 0.33)'],
-      ] as const) {
+      const expected = {
+        light: {
+          navigationBar: { backgroundColor: '#f2f2f7', titleColor: '#000000' },
+          tabBar: {
+            backgroundColor: '#f8f8f8',
+            color: '#000000',
+            selectedColor: '#007aff',
+            borderStyle: 'rgba(0, 0, 0, 0.4)',
+          },
+        },
+        dark: {
+          navigationBar: { backgroundColor: '#191919', titleColor: '#ffffff' },
+          tabBar: {
+            backgroundColor: '#1f1f1f',
+            color: '#d1d1d1',
+            selectedColor: '#0A84FF',
+            borderStyle: 'rgba(255, 255, 255, 0.4)',
+          },
+        },
+      }
+      for (const mode of ['light', 'dark'] as const) {
         const style = normalizeStyles(pages, theme, mode)
-        expect(style.globalStyle.navigationBar).toMatchObject({
-          backgroundColor,
-          titleColor,
-        })
-        expect(style.tabBar).toMatchObject({
-          backgroundColor,
-          selectedColor: '#007aff',
-          borderStyle: borderColor,
-        })
+        expect(style.globalStyle.navigationBar).toMatchObject(
+          expected[mode].navigationBar
+        )
+        expect(style.tabBar).toMatchObject(expected[mode].tabBar)
         expect(style.globalStyle.backgroundColor).toBeUndefined()
       }
     }
@@ -179,13 +195,18 @@ describe('默认主题', () => {
         tabBar: {
           backgroundColor: '#234567',
           borderStyle: 'white',
+          color: '@myTabText',
           selectedColor: '#456789',
           list: [{ pagePath: 'pages/index/index', text: '首页' }],
         },
       }),
       'h5'
     )
-    const dark = normalizeStyles(pages, normalizeThemeConfig({}), 'dark')
+    const dark = normalizeStyles(
+      pages,
+      normalizeThemeConfig({ dark: { myTabText: '#567890' } }),
+      'dark'
+    )
     expect(dark.globalStyle.navigationBar).toMatchObject({
       backgroundColor: '#123456',
       titleColor: '#000000',
@@ -196,6 +217,7 @@ describe('默认主题', () => {
     expect(dark.tabBar).toMatchObject({
       backgroundColor: '#234567',
       borderStyle: 'white',
+      color: '#567890',
       selectedColor: '#456789',
     })
     expect(dark.tabBar?.borderColor).toBeUndefined()
@@ -314,14 +336,15 @@ describe('默认主题', () => {
       const pages = normalizeUniAppXAppPagesJson(JSON.stringify(createPages()))
       const dark = normalizeStyles(pages, normalizeThemeConfig({}), 'dark')
       expect(dark.globalStyle).toMatchObject({
-        navigationBarBackgroundColor: '#1C1C1E',
+        navigationBarBackgroundColor: '#191919',
         navigationBarTextStyle: 'white',
       })
       expect(dark.tabBar).toMatchObject({
-        backgroundColor: '#1C1C1E',
-        borderColor: 'rgba(255, 255, 255, 0.33)',
+        backgroundColor: '#1f1f1f',
+        color: '#d1d1d1',
+        selectedColor: '#0A84FF',
+        borderColor: 'rgba(255, 255, 255, 0.4)',
       })
-      expect(dark.tabBar?.selectedColor).toBeUndefined()
     }
   )
 })
