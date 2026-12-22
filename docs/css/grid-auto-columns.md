@@ -49,7 +49,7 @@ grid-auto-columns: <track-size>+;
 
 #### App平台差异
 
-`grid-auto-rows`app平台相比web差异参考[grid](./display.md)
+`grid-auto-columns`app平台相比web差异请参考[dislay差异部分](./display.md)
 
 
 

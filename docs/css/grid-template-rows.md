@@ -58,6 +58,11 @@ grid-template-rows: none | <track-list> | <auto-track-list> | subgrid <line-name
 
 
 
+#### App平台差异
+
+`grid-template-rows`app平台相比web差异请参考[dislay差异部分](./display.md)
+
+
 ### 参见
 - [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/grid-template-rows)
 - [相关 Bug](https://issues.dcloud.net.cn/?mid=css.properties.grid-template-rows)

@@ -44,6 +44,12 @@ grid-row-end: <grid-line>;
 
 
 
+#### App平台差异
+
+`grid-row-end`app平台相比web差异请参考[dislay差异部分](./display.md)
+
+
+
 ### 参见
 - [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/grid-row-end)
 - [相关 Bug](https://issues.dcloud.net.cn/?mid=css.properties.grid-row-end)
