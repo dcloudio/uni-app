@@ -14,6 +14,8 @@
 
 ### 预置的 CSS 变量 @preset-var
 
+uni-app x 预置了一批CSS变量，包括安全区、主题色和长度。
+
 #### 安全区 @safe-area
 
 | 名称 | 兼容性 | 描述 |
@@ -41,7 +43,9 @@
 
 #### 颜色值 @var-color
 
-> **注意：** 自 HBuilderX 5.41 起，Web 蒸汽模式已移除旧版主题 CSS 变量，统一使用内置主题变量。
+> **注意：** 自 HBuilder 5.41 起，Web 蒸汽模式已移除旧版主题 CSS 变量，统一使用内置主题变量。
+
+uni-app x 的内置组件和 uni-ui 组件使用了这些 css 变量。修改这些变量后会引发组件变化。修改方式另见 [uni.css](../../collocation/uni-css.md)
 
 | 名称 | 类型 | 浅色默认值 | 深色默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- | :- |
@@ -97,6 +101,8 @@
 
 #### 长度值 @var-length
 
+uni-app x 的内置组件和 uni-ui 组件使用了这些 css 变量。修改这些变量后会引发组件变化。修改方式另见 [uni.css](../../collocation/uni-css.md)
+
 | 名称 | 类型 | 默认值 | 兼容性 | 描述 |
 | :- | :- | :- | :- | :- |
 | --uni-field-min-height | length | 32px | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 5.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): 5.41<br/>Vapor: Web: 5.41; Android: 5.41; iOS: 5.41; HarmonyOS: 5.41<br/>VDOM: Web: x; Android: x; iOS: x; HarmonyOS: x | 表单输入区域最小高度 |
@@ -109,7 +115,7 @@
 
 ### 定制预置变量 @customize-preset-var
 
-HBuilderX 5.41+，App 蒸汽模式、Web 蒸汽模式和小程序可以直接通过 `var()` 引用上述预置的颜色和长度变量。全局定制方法及平台差异见 [uni.css](../../collocation/uni-css.md#scope)。
+HBuilder 5.41+，App 蒸汽模式、Web 蒸汽模式和小程序可以直接通过 `var()` 引用上述预置的颜色和长度变量。全局定制方法及平台差异见 [uni.css](../../collocation/uni-css.md#scope)。
 
 要局部修改主色，可以在页面样式中用 `page` 覆盖当前页面的主色，再用 class 为特定区域设置不同的主色。
 
@@ -132,7 +138,7 @@ page {
 上例中，`.special-area` 内的标题为绿色，页面中其他使用 `.title` 的标题为橙色。
 
 ### 自定义 CSS 变量 @customvar
-> HBuilderX4.71起 App平台支持自定义变量
+> HBuilder 4.71起 App平台支持自定义变量
 
 CSS自定义变量规范参考[MDN Reference](https://developer.mozilla.org/zh-CN/docs/Web/CSS/--*)
 
@@ -140,8 +146,8 @@ CSS自定义变量规范参考[MDN Reference](https://developer.mozilla.org/zh-C
 App平台相比web平台，有以下差异：
 - 定义变量时不支持值为var(--*) ex: --color: var(--color)
 - 回退值不支持var(--*) ex: --height: var(--height1 , var(--height2))
-- App平台蒸汽模式的部分组件使用了useComputedStyle，这类组件的样式支持CSS变量需HBuilderX 5.25+，包括input、textarea、loading组件的class。
-- HBuilderX 5.41+，App 蒸汽模式支持在 `App.uvue` 全局样式及其导入的 CSS 中使用 [`:root`](./selector.md#root) 定义全局默认变量。
+- App平台蒸汽模式的部分组件使用了useComputedStyle，这类组件的样式支持CSS变量需HBuilder 5.25+，包括input、textarea、loading组件的class。
+- HBuilder 5.41+，App 蒸汽模式支持在 `App.uvue` 全局样式及其导入的 CSS 中使用 [`:root`](./selector.md#root) 定义全局默认变量。
 
 App平台 VDOM模式注意事项：
 - App平台 VDOM模式简写属性(如padding、margin等)不支持使用var，比如：--padding: 10px 20px; padding: var(--padding);。需展开后使用，比如展开成padding-left。
