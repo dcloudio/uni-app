@@ -1,5 +1,6 @@
 import path from 'node:path'
 import {
+  getBuiltinCSSVariables,
   isUniPageFile,
   normalizePath,
   removeExt,
@@ -27,6 +28,12 @@ interface PageSelectorBackgroundConfig {
 }
 
 type Theme = 'light' | 'dark'
+
+interface BackgroundChunk {
+  declarations?: PageSelectorBackgroundDeclarations
+  appCSSVariables?: Record<Theme, Record<string, string>>
+}
+
 type ThemeBackgroundDeclarations = Record<
   Theme,
   PageSelectorBackgroundDeclaration
@@ -38,7 +45,7 @@ export type PageSelectorBackgroundValueResolver = (
 
 export const PAGE_SELECTOR_BACKGROUND_COLOR = 'pageSelectorBackgroundColor'
 
-let globalBackgroundDeclarations: PageSelectorBackgroundDeclarations | undefined
+let globalBackground: BackgroundChunk | undefined
 let pageSelectorBackgroundValueResolver:
   | PageSelectorBackgroundValueResolver
   | undefined
@@ -46,13 +53,10 @@ const pageBackgroundDeclarations = new Map<
   string,
   PageSelectorBackgroundDeclarations
 >()
-const pageBackgroundDeclarationCache = new Map<
-  string,
-  PageSelectorBackgroundDeclarations | undefined
->()
+const pageBackgroundDeclarationCache = new Map<string, BackgroundChunk>()
 
 export function resetPageSelectorBackgroundColors() {
-  globalBackgroundDeclarations = undefined
+  globalBackground = undefined
   pageBackgroundDeclarations.clear()
 }
 
@@ -65,17 +69,23 @@ export function setPageSelectorBackgroundValueResolver(
 
 export function collectPageSelectorBackgroundDeclarations(
   filename: string,
-  declarations: PageSelectorBackgroundDeclarations | undefined
+  declarations: PageSelectorBackgroundDeclarations | undefined,
+  appCSSVariables?: BackgroundChunk['appCSSVariables']
 ) {
   const target = getTarget(filename)
   if (!target) return
-  pageBackgroundDeclarationCache.set(filename, declarations)
-  clearTarget(target)
-  if (!declarations) return
+  const chunk = { declarations, appCSSVariables }
+  pageBackgroundDeclarationCache.set(filename, chunk)
+  applyBackgroundChunk(target, chunk)
+}
+
+function applyBackgroundChunk(target: string, chunk: BackgroundChunk) {
   if (target === 'global') {
-    globalBackgroundDeclarations = declarations
+    globalBackground = chunk
+  } else if (chunk.declarations) {
+    pageBackgroundDeclarations.set(target, chunk.declarations)
   } else {
-    pageBackgroundDeclarations.set(target, declarations)
+    pageBackgroundDeclarations.delete(target)
   }
 }
 
@@ -91,27 +101,27 @@ export function collectPageSelectorBackgroundColor(
 }
 
 export function restoreCachedPageSelectorBackgroundColor(filename: string) {
-  if (pageBackgroundDeclarationCache.has(filename)) {
-    collectPageSelectorBackgroundDeclarations(
-      filename,
-      pageBackgroundDeclarationCache.get(filename)
-    )
-  }
-}
-
-function clearTarget(target: 'global' | string) {
-  if (target === 'global') {
-    globalBackgroundDeclarations = undefined
-  } else {
-    pageBackgroundDeclarations.delete(target)
-  }
+  const chunk = pageBackgroundDeclarationCache.get(filename)
+  if (!chunk) return
+  const target = getTarget(filename)
+  if (target) applyBackgroundChunk(target, chunk)
 }
 
 export function applyPageSelectorBackgroundColors(pagesJson: UniApp.PagesJson) {
   const config: PageSelectorBackgroundConfig = {}
   const globalDeclarations = resolveThemeDeclarations(
-    globalBackgroundDeclarations
+    globalBackground?.declarations
   )
+  const builtin = getBuiltinCSSVariables()
+  // 变量优先级从高到低为页面 page、全局 page、App :root、内置变量。
+  for (const theme of ['light', 'dark'] as const) {
+    globalDeclarations[theme].vars = {
+      ...builtin.default,
+      ...(theme === 'dark' && builtin.dark),
+      ...globalBackground?.appCSSVariables?.[theme],
+      ...globalDeclarations[theme].vars,
+    }
+  }
   const globalColor = resolveBackgroundColor(globalDeclarations)
   if (globalColor) {
     config.global = globalColor
@@ -188,13 +198,15 @@ function resolvePageThemeBackgroundColor(
     pageDeclaration.backgroundValue ?? globalDeclaration.backgroundValue
   if (!backgroundValue) return undefined
 
-  const vars = { ...globalDeclaration.vars, ...pageDeclaration.vars }
-  const color = resolveCssValue(backgroundValue, vars)
-  if (color === undefined) return undefined
-
   const hasPageBackground = pageDeclaration.backgroundValue !== undefined
   const hasPageVariableOverride = Object.keys(pageDeclaration.vars).length > 0
   if (!hasPageBackground && !hasPageVariableOverride) return undefined
+  // 按需查找全局变量，避免每个页面复制两份完整的主题变量表。
+  const vars = hasPageVariableOverride
+    ? Object.assign(Object.create(globalDeclaration.vars), pageDeclaration.vars)
+    : globalDeclaration.vars
+  const color = resolveCssValue(backgroundValue, vars)
+  if (color === undefined) return undefined
   if (!hasPageBackground && color === globalColor) return undefined
   return color
 }
@@ -222,6 +234,7 @@ function resolveThemeDeclarations(
 
 function resolveCssValue(value: string, vars: Record<string, string>) {
   if (!/\bvar\s*\(/i.test(value)) return value.trim()
+  // 沿用编译器的 var() 回退规则，保留原始色值，避免过滤原生端支持的颜色格式。
   return pageSelectorBackgroundValueResolver?.(value, vars)
 }
 

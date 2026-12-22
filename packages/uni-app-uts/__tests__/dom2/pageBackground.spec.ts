@@ -181,6 +181,92 @@ describe('dom2 page selector background colors', () => {
     })
   })
 
+  test('resolves built-in variables for global and page backgrounds by theme', () => {
+    collectPageSelectorBackgroundDeclarations('App.uvue', {
+      base: { vars: {}, backgroundValue: '#f2f2f7' },
+      light: { vars: {} },
+      dark: { vars: {}, backgroundValue: 'var(--uni-page-bg)' },
+    })
+    const page = 'pages/index/index'
+    collectPageSelectorBackgroundDeclarations(
+      path.join(inputDir, page + '.uvue'),
+      {
+        base: { vars: {}, backgroundValue: 'var(--uni-page-bg)' },
+        light: { vars: {} },
+        dark: { vars: {}, backgroundValue: 'var(--uni-system-red-light)' },
+      }
+    )
+    const pagesJson = { pages: [{ path: page }] } as UniApp.PagesJson
+    applyPageSelectorBackgroundColors(pagesJson)
+
+    expect((pagesJson as any).pageSelectorBackgroundColor).toEqual({
+      global: { light: '#f2f2f7', dark: '#191919' },
+      pages: { [page]: { light: '#ffffff', dark: '#fa5151' } },
+    })
+  })
+
+  test('restores root variables without an App page rule and clears removed overrides', () => {
+    const page = 'pages/index/index'
+    const filename = path.join(inputDir, page + '.uvue')
+    const pagesJson = { pages: [{ path: page }] } as UniApp.PagesJson
+    collectPageSelectorBackgroundDeclarations(filename, {
+      base: { vars: {}, backgroundValue: 'var(--uni-page-bg)' },
+      light: { vars: {} },
+      dark: { vars: {} },
+    })
+    collectPageSelectorBackgroundDeclarations('App.uvue', undefined, {
+      light: { '--uni-page-bg': '#eeeeee' },
+      dark: { '--uni-page-bg': '#111111' },
+    })
+
+    resetPageSelectorBackgroundColors()
+    restoreCachedPageSelectorBackgroundColor(filename)
+    restoreCachedPageSelectorBackgroundColor('App.uvue')
+    applyPageSelectorBackgroundColors(pagesJson)
+    expect((pagesJson as any).pageSelectorBackgroundColor).toEqual({
+      pages: { [page]: { light: '#eeeeee', dark: '#111111' } },
+    })
+
+    collectPageSelectorBackgroundDeclarations('App.uvue', undefined)
+    applyPageSelectorBackgroundColors(pagesJson)
+    expect((pagesJson as any).pageSelectorBackgroundColor).toEqual({
+      pages: { [page]: { light: '#ffffff', dark: '#191919' } },
+    })
+  })
+
+  test('prioritizes page variables over global page and themed root variables', () => {
+    const page = 'pages/index/index'
+    collectPageSelectorBackgroundDeclarations(
+      'App.uvue',
+      {
+        base: {
+          vars: { '--uni-page-bg': '#eeeeee' },
+          backgroundValue: 'var(--uni-page-bg)',
+        },
+        light: { vars: {}, backgroundValue: 'var(--root-bg)' },
+        dark: { vars: {} },
+      },
+      {
+        light: { '--root-bg': '#fafafa' },
+        dark: { '--uni-page-bg': '#111111' },
+      }
+    )
+    collectPageSelectorBackgroundDeclarations(
+      path.join(inputDir, page + '.uvue'),
+      {
+        base: { vars: {} },
+        light: { vars: {} },
+        dark: { vars: { '--uni-page-bg': '#222222' } },
+      }
+    )
+    const pagesJson = { pages: [{ path: page }] } as UniApp.PagesJson
+    applyPageSelectorBackgroundColors(pagesJson)
+    expect((pagesJson as any).pageSelectorBackgroundColor).toEqual({
+      global: { light: '#fafafa', dark: '#eeeeee' },
+      pages: { [page]: { dark: '#222222' } },
+    })
+  })
+
   test('recognizes whitespace and case variations of var()', () => {
     const pageFilename = path.join(inputDir, 'pages/index/index.vue')
 
