@@ -29,12 +29,12 @@ uni-app x 还引入了小程序规范中的 `page` 选择器，用于选中页�
 
 自 HBuilderX 5.41 起，App 蒸汽模式下的 `input`、`textarea`、`rich-text` 和 `editor` 组件支持 `::selection`。App VDOM 模式不支持 `::selection`。
 
-| 名称 | 示例 | 运行环境 | Web | Android | iOS | HarmonyOS | 描述 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| ::before |  | uni-app x | 4.0 | x | x | x | CSS 中，::before 创建一个伪元素，其将成为匹配选中的元素的第一个子元素。常通过 content 属性来为一个元素添加修饰性的内容。此元素默认为行内元素。 |
-| ::after |  | uni-app x | 4.0 | x | x | x | CSS伪元素::after用来创建一个伪元素，作为已选中元素的最后一个子元素。通常会配合content属性来为该元素添加装饰内容。这个虚拟元素默认是行内元素。 |
-| ::selection | ::selection {} | Vapor | 4.0 | 5.41 | 5.41 | 5.41 | ::selection CSS 伪元素应用于文档中被用户高亮的部分（比如使用鼠标或其他选择设备选中的部分）。 |
-|  |  | VDOM |  | x | x | x |  |
+| 名称 | 示例 | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>) | [支付宝小程序](<https://opendocs.alipay.com/mini/framework>) | Android | iOS | HarmonyOS | 描述 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ::before |  | uni-app x | 4.0 |  |  | x | x | x | CSS 中，::before 创建一个伪元素，其将成为匹配选中的元素的第一个子元素。常通过 content 属性来为一个元素添加修饰性的内容。此元素默认为行内元素。 |
+| ::after |  | uni-app x | 4.0 |  |  | x | x | x | CSS伪元素::after用来创建一个伪元素，作为已选中元素的最后一个子元素。通常会配合content属性来为该元素添加装饰内容。这个虚拟元素默认是行内元素。 |
+| ::selection | ::selection {} | Vapor | 4.0 | x | x | 5.41 | 5.41 | 5.41 | ::selection CSS 伪元素应用于文档中被用户高亮的部分（比如使用鼠标或其他选择设备选中的部分）。 |
+|  |  | VDOM |  |  |  | x | x | x |  |
 
 ### 伪元素的替代方案 @pseudo-element-unsupported
 
