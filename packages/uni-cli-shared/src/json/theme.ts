@@ -28,11 +28,14 @@ function isDefaultThemeEnabled(
   platform: UniApp.PLATFORM,
   manifestJsonPlatform?: Record<string, any>
 ) {
+  const isApp = ['app', 'app-android', 'app-ios', 'app-harmony'].includes(
+    platform
+  )
+  // App X 支持运行时切换主题，始终补齐明暗两套默认值。
   return (
-    ['h5', 'web', 'app', 'app-android', 'app-ios', 'app-harmony'].includes(
-      platform
-    ) &&
-    (manifestJsonPlatform || getPlatformManifestJsonOnce()).darkmode === true
+    (isApp || platform === 'h5' || platform === 'web') &&
+    ((isApp && process.env.UNI_APP_X === 'true') ||
+      (manifestJsonPlatform || getPlatformManifestJsonOnce()).darkmode === true)
   )
 }
 

@@ -54,7 +54,10 @@ describe('App X 默认主题产物', () => {
       fs.writeFileSync(
         path.join(inputDir, 'manifest.json'),
         JSON.stringify({
-          [platform === 'app-harmony' ? platform : 'app']: { darkmode: true },
+          // 未声明或关闭旧 darkmode，仍应生成完整默认主题。
+          [platform === 'app-harmony' ? platform : 'app']: {
+            darkmode: hasTheme ? false : undefined,
+          },
         })
       )
       if (hasTheme) {

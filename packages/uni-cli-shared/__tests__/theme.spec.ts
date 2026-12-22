@@ -83,24 +83,56 @@ describe('默认主题', () => {
     ).toBe(expected)
   })
 
-  test.each([undefined, false])('darkmode 为 %s 时不注入默认值', (darkmode) => {
-    mockManifest = { darkmode }
-    const pages = createPages() as UniApp.PagesJson
-    const originalPages = JSON.parse(JSON.stringify(pages))
-    initDefaultTheme(pages)
-    expect(pages).toEqual(originalPages)
-    expect(normalizeThemeConfig({})).toEqual({})
-  })
+  test.each([
+    ['h5', false, false],
+    ['app', false, false],
+    ['app-harmony', false, false],
+    ['h5', true, false],
+    ['web', true, false],
+    ['app', true, true],
+    ['app-android', true, true],
+    ['app-ios', true, true],
+    ['app-harmony', true, true],
+  ] as const)(
+    '%s（X=%s）不配置 darkmode 时是否注入默认主题：%s',
+    (platform, isX, alwaysEnabled) => {
+      process.env.UNI_APP_X = isX ? 'true' : 'false'
+      for (const darkmode of [undefined, false, true]) {
+        mockManifest = { darkmode }
+        const pages = createPages()
+        initDefaultTheme(pages, platform)
+        const theme = normalizeThemeConfig({}, mockManifest, platform)
+        if (alwaysEnabled || darkmode) {
+          expect(pages.globalStyle).toMatchObject({
+            navigationBarBackgroundColor: '@navigationBarBackgroundColor',
+            navigationBarTextStyle: '@navigationBarTextStyle',
+          })
+          expect(pages.tabBar).toMatchObject({
+            backgroundColor: '@tabBarBackgroundColor',
+            [alwaysEnabled ? 'borderColor' : 'borderStyle']:
+              '@tabBarBorderColor',
+          })
+          expect(theme.light?.navigationBarTextStyle).toBe('black')
+          expect(theme.dark?.navigationBarTextStyle).toBe('white')
+        } else {
+          expect(pages).toEqual(createPages())
+          expect(theme).toEqual({})
+        }
+      }
+    }
+  )
 
   test.each(['mp-weixin', 'mp-alipay', 'mp-harmony'] as const)(
     '%s 不受默认主题影响',
     (platform) => {
       process.env.UNI_PLATFORM = platform
-      const pages = createPages() as UniApp.PagesJson
-      const originalPages = JSON.parse(JSON.stringify(pages))
-      initDefaultTheme(pages)
-      expect(pages).toEqual(originalPages)
-      expect(normalizeThemeConfig({})).toEqual({})
+      for (const isX of [false, true]) {
+        process.env.UNI_APP_X = isX ? 'true' : 'false'
+        const pages = createPages()
+        initDefaultTheme(pages)
+        expect(pages).toEqual(createPages())
+        expect(normalizeThemeConfig({})).toEqual({})
+      }
     }
   )
 
