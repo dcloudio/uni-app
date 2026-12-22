@@ -19237,7 +19237,12 @@ const __syscom_2$1 = /* @__PURE__ */ defineBuiltInComponent({
     class: UniTextElement
   },
   props: {
+    /** @deprecated 请使用 user-select */
     selectable: {
+      type: [Boolean, String],
+      default: false
+    },
+    userSelect: {
       type: [Boolean, String],
       default: false
     },
@@ -19287,9 +19292,10 @@ const __syscom_2$1 = /* @__PURE__ */ defineBuiltInComponent({
           }
         });
       }
+      const selectable = props2.selectable || props2.userSelect && props2.userSelect !== "false";
       return createVNode("uni-text", {
         "ref": rootRef,
-        "selectable": props2.selectable ? true : null
+        "selectable": selectable ? true : null
       }, [createVNode("span", null, children)], 8, ["selectable"]);
     };
   }
