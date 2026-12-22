@@ -7,20 +7,26 @@ import { getPlatformManifestJsonOnce } from './manifest'
 const NAVIGATION_BAR_BACKGROUND_COLOR_KEY = 'navigationBarBackgroundColor'
 const NAVIGATION_BAR_TEXT_STYLE_KEY = 'navigationBarTextStyle'
 const TAB_BAR_BACKGROUND_COLOR_KEY = 'tabBarBackgroundColor'
+const TAB_BAR_COLOR_KEY = 'tabBarColor'
+const TAB_BAR_SELECTED_COLOR_KEY = 'tabBarSelectedColor'
 const TAB_BAR_BORDER_COLOR_KEY = 'tabBarBorderColor'
 
 const DEFAULT_THEME: UniApp.ThemeJson = {
   light: {
-    [NAVIGATION_BAR_BACKGROUND_COLOR_KEY]: '#FFFFFF',
+    [NAVIGATION_BAR_BACKGROUND_COLOR_KEY]: '#f2f2f7',
     [NAVIGATION_BAR_TEXT_STYLE_KEY]: 'black',
-    [TAB_BAR_BACKGROUND_COLOR_KEY]: '#FFFFFF',
-    [TAB_BAR_BORDER_COLOR_KEY]: 'rgba(0, 0, 0, 0.33)',
+    [TAB_BAR_BACKGROUND_COLOR_KEY]: '#f8f8f8',
+    [TAB_BAR_COLOR_KEY]: '#000000',
+    [TAB_BAR_SELECTED_COLOR_KEY]: '#007aff',
+    [TAB_BAR_BORDER_COLOR_KEY]: 'rgba(0, 0, 0, 0.4)',
   },
   dark: {
-    [NAVIGATION_BAR_BACKGROUND_COLOR_KEY]: '#1C1C1E',
+    [NAVIGATION_BAR_BACKGROUND_COLOR_KEY]: '#191919',
     [NAVIGATION_BAR_TEXT_STYLE_KEY]: 'white',
-    [TAB_BAR_BACKGROUND_COLOR_KEY]: '#1C1C1E',
-    [TAB_BAR_BORDER_COLOR_KEY]: 'rgba(255, 255, 255, 0.33)',
+    [TAB_BAR_BACKGROUND_COLOR_KEY]: '#1f1f1f',
+    [TAB_BAR_COLOR_KEY]: '#d1d1d1',
+    [TAB_BAR_SELECTED_COLOR_KEY]: '#0A84FF',
+    [TAB_BAR_BORDER_COLOR_KEY]: 'rgba(255, 255, 255, 0.4)',
   },
 }
 
@@ -68,6 +74,8 @@ export function initDefaultTheme(
   globalStyle.navigationBarTextStyle ??= `@${NAVIGATION_BAR_TEXT_STYLE_KEY}`
   const tabBar = pagesJson.tabBar
   if (tabBar) {
+    tabBar.color ??= `@${TAB_BAR_COLOR_KEY}`
+    tabBar.selectedColor ??= `@${TAB_BAR_SELECTED_COLOR_KEY}`
     // 显式毛玻璃效果沿用原有的半透明背景计算。
     if (!tabBar.blurEffect || tabBar.blurEffect === 'none') {
       tabBar.backgroundColor ??= `@${TAB_BAR_BACKGROUND_COLOR_KEY}`

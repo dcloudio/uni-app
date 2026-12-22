@@ -96,14 +96,24 @@ describe('App X 默认主题产物', () => {
           navigationBarBackgroundColor: '@navigationBarBackgroundColor',
           navigationBarTextStyle: '@navigationBarTextStyle',
         })
-        expect(config.tabBar.borderColor).toBe('@tabBarBorderColor')
+        expect(config.tabBar).toMatchObject({
+          color: '@tabBarColor',
+          selectedColor: '@tabBarSelectedColor',
+          borderColor: '@tabBarBorderColor',
+        })
         expect(config.themeConfig.light.navigationBarBackgroundColor).toBe(
-          '#FFFFFF'
+          '#f2f2f7'
         )
         expect(config.themeConfig.dark.navigationBarBackgroundColor).toBe(
-          hasTheme ? '#123456' : '#1C1C1E'
+          hasTheme ? '#123456' : '#191919'
         )
-        expect(config.themeConfig.dark.navigationBarTextStyle).toBe('white')
+        expect(config.themeConfig.dark).toMatchObject({
+          navigationBarTextStyle: 'white',
+          tabBarBackgroundColor: '#1f1f1f',
+          tabBarColor: '#d1d1d1',
+          tabBarSelectedColor: '#0A84FF',
+          tabBarBorderColor: 'rgba(255, 255, 255, 0.4)',
+        })
       } else {
         const { ENTRY_FILENAME } = require('../src/plugins/android/utils')
         const bundle = { [ENTRY_FILENAME()]: { source: '' } }
@@ -113,6 +123,8 @@ describe('App X 默认主题产物', () => {
           '["navigationBarTextStyle","@navigationBarTextStyle"]'
         )
         expect(source).toContain('["borderColor","@tabBarBorderColor"]')
+        expect(source).toContain('["color","@tabBarColor"]')
+        expect(source).toContain('["selectedColor","@tabBarSelectedColor"]')
         const themeExpression = source.match(
           /__uniConfig.themeConfig = (.+)/
         )![1]
@@ -120,14 +132,17 @@ describe('App X 默认主题产物', () => {
           (entries: [string, unknown][]) => new Map(entries)
         )
         expect(theme.get('light').get('navigationBarBackgroundColor')).toBe(
-          '#FFFFFF'
+          '#f2f2f7'
         )
         expect(theme.get('dark').get('navigationBarBackgroundColor')).toBe(
-          hasTheme ? '#123456' : '#1C1C1E'
+          hasTheme ? '#123456' : '#191919'
         )
         expect(theme.get('dark').get('navigationBarTextStyle')).toBe('white')
+        expect(theme.get('dark').get('tabBarBackgroundColor')).toBe('#1f1f1f')
+        expect(theme.get('dark').get('tabBarColor')).toBe('#d1d1d1')
+        expect(theme.get('dark').get('tabBarSelectedColor')).toBe('#0A84FF')
         expect(theme.get('dark').get('tabBarBorderColor')).toBe(
-          'rgba(255, 255, 255, 0.33)'
+          'rgba(255, 255, 255, 0.4)'
         )
       }
     }
