@@ -48,6 +48,7 @@
     "--uni-system-gray-4": "#d1d1d6",
     "--uni-system-gray-5": "#e5e5ea",
     "--uni-system-gray-6": "#f2f2f7",
+    "--uni-border-obvious": "#d1d1d1",
     "--uni-field-min-height": "32px",
     "--uni-field-padding-left": "8px",
     "--uni-field-border-radius": "5px",
@@ -57,10 +58,10 @@
     "--uni-tabbar-height": "50px"
   },
   "dark": {
-    "--uni-primary-color": "#409cff",
+    "--uni-primary-color": "#0A84FF",
     "--uni-primary-pressed": "#3188e8",
     "--uni-primary-focus": "rgba(64, 156, 255, 0.45)",
-    "--uni-system-blue": "#409cff",
+    "--uni-system-blue": "#0A84FF",
     "--uni-system-green": "#40d878",
     "--uni-system-indigo": "#818cff",
     "--uni-system-orange": "#ff9f45",
@@ -99,6 +100,7 @@
     "--uni-system-gray-3": "#606060",
     "--uni-system-gray-4": "#484848",
     "--uni-system-gray-5": "#353535",
-    "--uni-system-gray-6": "#252525"
+    "--uni-system-gray-6": "#252525",
+    "--uni-border-obvious": "#656565"
   }
 }
