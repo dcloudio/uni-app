@@ -600,6 +600,8 @@ const theme = {
 }
 ```
 
+**微信小程序和支付宝小程序**不支持在 `page` 或 `:root` 中使用 `v-bind()` 为 CSS 变量赋值。如需动态修改文字颜色，可以直接使用上例中的 `color: v-bind(color)`。
+
 ## 利用AI将选项式转换为组合式@ai
 
 推荐使用[uni-agent](https://doc.dcloud.net.cn/uni-app-x/ai/)，可以直接转换选项式代码为组合式代码，并自动监控控制台报错然后自动修复。\
