@@ -286,7 +286,7 @@ defineExpose({
 </script>
 
 <style>
-  @import '../../../common/uni-ui-common.css';
+	@import '../../../common/uni-ui-common.css';
 .list-frame {
 	margin-bottom: 12px;
 	border-width: 1px;

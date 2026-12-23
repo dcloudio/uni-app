@@ -21,8 +21,8 @@
 		<uni-forms-item label="籍贯" label-class="label-class" class="forms-item">
 			<view style="flex: 1;flex-direction: row;justify-content: flex-end;">
 				<uni-data-picker input-class="uni-bare" placeholder="选择城市" popup-title="请选择城市" tab-placeholder="请选择" :preload="true"
-    :step-searh="true" self-field="code" parent-field="parent_code" collection="opendb-city-china" orderby="value asc"
-    :page-size="50" field="code as value, name as text, eq(type, 2) as isleaf" :limitlevel="10" v-model="address">
+		:step-searh="true" self-field="code" parent-field="parent_code" collection="opendb-city-china" orderby="value asc"
+		:page-size="50" field="code as value, name as text, eq(type, 2) as isleaf" :limitlevel="10" v-model="address">
 				</uni-data-picker>
 			</view>
 		</uni-forms-item>
@@ -81,7 +81,7 @@
 </script>
 
 <style>
-  @import '../../../common/uni-ui-common.css';
+	@import '../../../common/uni-ui-common.css';
 	page{
 		background-color: var(--uni-page-include-card-group-bg);
 	}
@@ -92,9 +92,9 @@
 	}
 	.uni-card {
 		margin: 8px 0px;
-	  padding: 4px 16px;
-	  border-radius: 12px;
-	  background-color: var(--uni-card-group-bg, #ffffff);
+		padding: 4px 16px;
+		border-radius: 12px;
+		background-color: var(--uni-card-group-bg, #ffffff);
 	}
 	.label-class{
 		font-size: 14px;

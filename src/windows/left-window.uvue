@@ -1,127 +1,127 @@
 <template>
-  <view class="left-window-style">
-    <view class="second-menu">
-      <keep-alive>
-        <component :is="active" :hasLeftWin="hasLeftWin" :leftWinActive="leftWinActive"></component>
-      </keep-alive>
-    </view>
-  </view>
+	<view class="left-window-style">
+		<view class="second-menu">
+			<keep-alive>
+				<component :is="active" :hasLeftWin="hasLeftWin" :leftWinActive="leftWinActive"></component>
+			</keep-alive>
+		</view>
+	</view>
 </template>
 
 <script setup lang="ts">
-  import { useRouter } from 'vue-router'
-  import componentPage from '@/pages/tabBar/component.uvue'
-  import API from '@/pages/tabBar/API.uvue'
-  import CSS from '@/pages/tabBar/CSS.uvue'
-  import templatePage from '@/pages/tabBar/template.uvue'
-  import uniUiPage from '@/pages/tabBar/uni-ui.uvue'
-  import { state, setMatchLeftWindow, setActive, setLeftWinActive } from '@/store/index.ts'
+	import { useRouter } from 'vue-router'
+	import componentPage from '@/pages/tabBar/component.uvue'
+	import API from '@/pages/tabBar/API.uvue'
+	import CSS from '@/pages/tabBar/CSS.uvue'
+	import templatePage from '@/pages/tabBar/template.uvue'
+	import uniUiPage from '@/pages/tabBar/uni-ui.uvue'
+	import { state, setMatchLeftWindow, setActive, setLeftWinActive } from '@/store/index.ts'
 
-  const instance = getCurrentInstance()!.proxy!
-  // Vapor 不支持实例 $route，VDOM/Vapor 统一通过 Router 获取路由。
-  // 直接监听 currentRoute ref，保留路由对象切换时的触发语义，无需深度监听。
-  const { currentRoute } = useRouter()
-  const nav = [
-    'component',
-    'API',
-    'CSS',
-    'uni-ui',
-    'template'
-  ]
-  const isPC = ref(false)
+	const instance = getCurrentInstance()!.proxy!
+	// Vapor 不支持实例 $route，VDOM/Vapor 统一通过 Router 获取路由。
+	// 直接监听 currentRoute ref，保留路由对象切换时的触发语义，无需深度监听。
+	const { currentRoute } = useRouter()
+	const nav = [
+		'component',
+		'API',
+		'CSS',
+		'uni-ui',
+		'template'
+	]
+	const isPC = ref(false)
 
-  const componentMap : Record<string, any> = {
-    componentPage,
-    API,
-    CSS,
-    templatePage,
-    uniUiPage
-  }
-  const active = computed(() => componentMap[state.active] || componentPage)
+	const componentMap : Record<string, any> = {
+		componentPage,
+		API,
+		CSS,
+		templatePage,
+		uniUiPage
+	}
+	const active = computed(() => componentMap[state.active] || componentPage)
 
-  const hasLeftWin = computed(() : boolean => {
-    return !state.noMatchLeftWindow
-  })
-  const leftWinActive = computed(() : string => {
-    return state.leftWinActive.split('/')[3]
-  })
+	const hasLeftWin = computed(() : boolean => {
+		return !state.noMatchLeftWindow
+	})
+	const leftWinActive = computed(() : string => {
+		return state.leftWinActive.split('/')[3]
+	})
 
-  let isPcObserver
+	let isPcObserver
 
-  function handlerRoute(newRoute) {
-    if (isPC.value) {
-      if (!newRoute.matched.length) {
-        uni.redirectTo({
-          url: '/pages/error/404'
-        })
-      } else {
-        // 检查是否为首页
-        let isHome = newRoute.path === '/' && newRoute.meta?.route === 'pages/tabBar/component'
-        if (isHome) {
-          // 自动跳转到第一个子页面
-          const defaultPage = '/pages/component/view/view'
-          setLeftWinActive(defaultPage)
-          setActive('componentPage')
-          uni.redirectTo({ url: defaultPage })
-          return
-        }
+	function handlerRoute(newRoute) {
+		if (isPC.value) {
+			if (!newRoute.matched.length) {
+				uni.redirectTo({
+					url: '/pages/error/404'
+				})
+			} else {
+				// 检查是否为首页
+				let isHome = newRoute.path === '/' && newRoute.meta?.route === 'pages/tabBar/component'
+				if (isHome) {
+					// 自动跳转到第一个子页面
+					const defaultPage = '/pages/component/view/view'
+					setLeftWinActive(defaultPage)
+					setActive('componentPage')
+					uni.redirectTo({ url: defaultPage })
+					return
+				}
 
-        setLeftWinActive(newRoute.path)
-        let active = newRoute.path.split('/')[2]
-        if (!active && newRoute.meta?.route) {
-          active = newRoute.meta.route.split('/')[2]
-        }
-        if (nav.includes(active)) {
-          if (active === 'component') {
-            active = 'componentPage'
-          }
-          if (active === 'template') {
-            active = 'templatePage'
-          }
-          if (active === 'uni-ui') {
-            active = 'uniUiPage'
-          }
-          setActive(active)
-        }
-      }
-    }
-  }
+				setLeftWinActive(newRoute.path)
+				let active = newRoute.path.split('/')[2]
+				if (!active && newRoute.meta?.route) {
+					active = newRoute.meta.route.split('/')[2]
+				}
+				if (nav.includes(active)) {
+					if (active === 'component') {
+						active = 'componentPage'
+					}
+					if (active === 'template') {
+						active = 'templatePage'
+					}
+					if (active === 'uni-ui') {
+						active = 'uniUiPage'
+					}
+					setActive(active)
+				}
+			}
+		}
+	}
 
-  onMounted(() => {
-    isPcObserver = uni.createMediaQueryObserver(instance)
-    isPcObserver.observe({
-      minWidth: 768
-    }, matched => {
-      isPC.value = matched
-    })
-    handlerRoute(currentRoute.value)
-  })
+	onMounted(() => {
+		isPcObserver = uni.createMediaQueryObserver(instance)
+		isPcObserver.observe({
+			minWidth: 768
+		}, matched => {
+			isPC.value = matched
+		})
+		handlerRoute(currentRoute.value)
+	})
 
-  onUnmounted(() => {
-    isPcObserver.disconnect()
-  })
+	onUnmounted(() => {
+		isPcObserver.disconnect()
+	})
 
-  watch(isPC, newMatches => {
-    setMatchLeftWindow(newMatches)
-  }, {
-    immediate: true
-  })
+	watch(isPC, newMatches => {
+		setMatchLeftWindow(newMatches)
+	}, {
+		immediate: true
+	})
 
-  watch(currentRoute, newRoute => {
-    handlerRoute(newRoute)
-  })
+	watch(currentRoute, newRoute => {
+		handlerRoute(newRoute)
+	})
 </script>
 
 <style>
-  @import "../common/cssvar.css";
+	@import "../common/cssvar.css";
 
-  .left-window-style {
-    min-height: calc(100vh - var(--top-window-height));
-    background-color: var(--background-color, #efeff4);
-  }
+	.left-window-style {
+		min-height: calc(100vh - var(--top-window-height));
+		background-color: var(--background-color, #efeff4);
+	}
 
-  .second-menu {
-    width: 350px;
-    background-color: var(--background-color, #efeff4);
-  }
+	.second-menu {
+		width: 350px;
+		background-color: var(--background-color, #efeff4);
+	}
 </style>

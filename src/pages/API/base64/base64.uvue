@@ -59,7 +59,7 @@
 		text-align: center;
 	}
 
-  .btnstyle {
-  	margin: 4px;
-  }
+	.btnstyle {
+		margin: 4px;
+	}
 </style>

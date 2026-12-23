@@ -360,7 +360,7 @@
 </script>
 
 <style>
-  @import '../../../common/uni-ui-common.css';
+	@import '../../../common/uni-ui-common.css';
 	.button-row {
 		flex-direction: row;
 		flex-wrap: wrap;

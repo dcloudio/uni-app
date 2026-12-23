@@ -285,17 +285,17 @@
 					@confirm="inputChangeTransform"></input-data>
 			</view>
 
-      <!-- #ifndef MP-ALIPAY -->
-      <text class="uni-title-text uni-common-mt uni-common-mb">native-view 组件</text>
-      <view class="demo-box">
-      	<view class="scroll-view-item">
-      		<test-native-view class="native-view-base transform-native" style="transform: scale(1.2);"></test-native-view>
-      	</view>
-      	<view class="scroll-view-item">
-      		<test-native-view class="native-view-base transform-native" style="transform: scaleX(0.8);"></test-native-view>
-      	</view>
-      </view>
-      <!-- #endif -->
+			<!-- #ifndef MP-ALIPAY -->
+			<text class="uni-title-text uni-common-mt uni-common-mb">native-view 组件</text>
+			<view class="demo-box">
+				<view class="scroll-view-item">
+					<test-native-view class="native-view-base transform-native" style="transform: scale(1.2);"></test-native-view>
+				</view>
+				<view class="scroll-view-item">
+					<test-native-view class="native-view-base transform-native" style="transform: scaleX(0.8);"></test-native-view>
+				</view>
+			</view>
+			<!-- #endif -->
 
 		</view>
 </template>
@@ -496,6 +496,8 @@
 		width: 180px;
 		height: 180px;
 		margin: 10px;
+		flex-shrink: 1;
+		min-width: 0;
 		border:#ddd solid 1px;
 		overflow: visible;
 	}
@@ -522,8 +524,8 @@
 		margin-left: -60px;
 	}
 
-  .transform-native {
-    background-color: #00FFFF80;
-  }
+	.transform-native {
+		background-color: #00FFFF80;
+	}
 
 </style>

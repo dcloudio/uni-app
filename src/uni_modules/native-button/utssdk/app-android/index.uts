@@ -20,8 +20,8 @@ export class NativeButton {
 		//监听原生Button点击事件
 		this.button?.setOnClickListener(_ => {
 			const detail = {
-        value: "CustomValue"
-      }
+				value: "CustomValue"
+			}
 			//构建自定义UniNativeViewEvent返回对象
 			const event = new UniNativeViewEvent("customClick", detail)
 			//触发原生Button的点击事件
@@ -39,22 +39,22 @@ export class NativeButton {
 
 	destroy() {
 		//数据回收
-    UTSAndroid.destroyInstance(this)
+		UTSAndroid.destroyInstance(this)
 	}
 }
 
 
 class NativeButtonContext implements INativeButtonContext {
-  private elementRef : WeakReference<UniElement> | null = null
+	private elementRef : WeakReference<UniElement> | null = null
 
 	constructor(element : UniElement) {
 		this.elementRef = new WeakReference(element)
 	}
 	updateText(text : string) {
-    let button = this.elementRef?.get()?.getAndroidView()
-    if(null != button){
-      (button as Button).setText(text)
-    }
+		let button = this.elementRef?.get()?.getAndroidView()
+		if(null != button){
+			(button as Button).setText(text)
+		}
 	}
 }
 /**

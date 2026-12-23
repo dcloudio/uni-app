@@ -16,11 +16,11 @@
 	const scan = () => {
 		uni.scanCode({
 			success: (res: ScanCodeSuccess) => {
-        console.log('res: ',res);
+				console.log('res: ',res);
 				result.value = res.result
 			},
 			fail: (err: ScanCodeFail) => {
-        console.log('err: ',err);
+				console.log('err: ',err);
 				// 需要注意的是小程序扫码不需要申请相机权限
 			}
 		});

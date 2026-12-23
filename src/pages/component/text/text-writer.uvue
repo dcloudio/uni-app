@@ -13,12 +13,12 @@
 					:class="segment.className">{{ segment.text }}</text>
 				<text :class="showCursor ? 'typewriter-cursor' : 'typewriter-cursor-hidden'">|</text>
 			</view>
-      <text class="uni-title">【拍平测试】</text>
-      <view class="typewriter-box">
-      	<text flatten v-for="(segment, index) in displayedSegments" :key="index"
-      		:class="segment.className">{{ segment.text }}</text>
-      	<text flatten :class="showCursor ? 'typewriter-cursor' : 'typewriter-cursor-hidden'">|</text>
-      </view>
+			<text class="uni-title">【拍平测试】</text>
+			<view class="typewriter-box">
+				<text flatten v-for="(segment, index) in displayedSegments" :key="index"
+					:class="segment.className">{{ segment.text }}</text>
+				<text flatten :class="showCursor ? 'typewriter-cursor' : 'typewriter-cursor-hidden'">|</text>
+			</view>
 		</view>
 	</view>
 </template>
@@ -218,7 +218,7 @@
 		font-style: italic;
 		/* #ifdef WEB */
 		text-decoration: underline;
-    /* #endif */
+		/* #endif */
 	}
 
 	.text-orange-italic {
@@ -253,7 +253,7 @@
 		font-weight: bold;
 		/* #ifdef WEB */
 		text-decoration: underline;
-    /* #endif */
+		/* #endif */
 	}
 
 	.text-orange-bold-wide {
@@ -287,7 +287,7 @@
 		font-weight: bold;
 		/* #ifdef WEB */
 		text-decoration: underline;
-    /* #endif */
+		/* #endif */
 		letter-spacing: 0.8px;
 	}
 
@@ -325,7 +325,7 @@
 		font-style: italic;
 		/* #ifdef WEB */
 		text-decoration: underline;
-    /* #endif */
+		/* #endif */
 	}
 
 	.text-small-gray-15 {

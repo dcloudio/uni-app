@@ -14,23 +14,23 @@
 import { resolveTabSide, tabItemHeight, tabSideVerticalPadding } from './tab-layout'
 import type { TabWindow, TabSide, TabRect } from './tab-layout'
 
-  /**
-   * 底部选项卡栏
-   * @description 底部选项卡栏组件
-   * @property {String} placement auto 根据窗口自动布局，bottom 固定底部
-   * @uniPlatform {
-   *   "app": {
-   *     "android": {"unixVaporVer": "5.21"},
-   *     "ios": {"unixVaporVer": "5.11"},
-   *     "harmony": {"unixVaporVer": "5.07"}
-   *   },
-   *   "mp": {
-   *     "weixin": {"unixVer": "5.07"},
-   *     "alipay": {"unixVer": "5.31"}
-   *   },
-   *   "web": {"unixVer": "5.07"}
-   * }
-   */
+	/**
+	 * 底部选项卡栏
+	 * @description 底部选项卡栏组件
+	 * @property {String} placement auto 根据窗口自动布局，bottom 固定底部
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": {"unixVaporVer": "5.21"},
+	 *     "ios": {"unixVaporVer": "5.11"},
+	 *     "harmony": {"unixVaporVer": "5.07"}
+	 *   },
+	 *   "mp": {
+	 *     "weixin": {"unixVer": "5.07"},
+	 *     "alipay": {"unixVer": "5.31"}
+	 *   },
+	 *   "web": {"unixVer": "5.07"}
+	 * }
+	 */
 const props = defineProps({
 	placement: { type: String as PropType<'auto' | 'bottom'>, default: 'auto' }
 })

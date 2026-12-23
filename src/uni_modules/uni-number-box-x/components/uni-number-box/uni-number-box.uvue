@@ -16,7 +16,13 @@
 			<view flatten class="uni-numbox__icon-line" :class="[iconClass, minusDisabled ? 'uni-numbox__icon-line--disabled' : '']"></view>
 		</view>
 		<!-- #ifdef WEB -->
-		<view class="uni-numbox__input" :class="[inputClass, disabled ? 'uni-numbox__input--disabled' : '']">
+		<view
+			class="uni-numbox__input"
+			:class="[inputClass, disabled ? 'uni-numbox__input--disabled' : '', pointerFocus ? 'uni-numbox__input--pointer-focus' : '']"
+			@pointerdown="pointerFocus = !disabled"
+			@pointercancel="pointerFocus = false"
+			@focusout="pointerFocus = false"
+		>
 		<input
 			class="uni-numbox__native-input"
 			:disabled="disabled"
@@ -331,6 +337,10 @@ const emit = defineEmits<{
 
 // 内部输入值
 const inputValue = ref<string>('')
+// #ifdef WEB
+// 原生数字输入在鼠标点击后也会匹配 :focus-visible。
+const pointerFocus = ref(false)
+// #endif
 
 // 获取小数精度
 const getDecimalScale = () : number => {
@@ -598,7 +608,7 @@ initValue()
 .uni-numbox { overflow: visible; }
 .uni-numbox__btn:focus-visible,
 .uni-numbox__input:has(:focus-visible) { z-index: 1; }
-.uni-numbox__input:has(:focus-visible) {
+.uni-numbox__input:not(.uni-numbox__input--pointer-focus):has(:focus-visible) {
 	box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
 }
 .uni-numbox .uni-numbox__native-input:has(:focus-visible) { box-shadow: none; }

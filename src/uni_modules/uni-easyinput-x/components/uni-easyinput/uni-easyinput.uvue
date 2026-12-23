@@ -11,7 +11,20 @@
 		<slot name="left"></slot>
 
 		<!-- #ifdef WEB -->
-		<view class="uni-easyinput__field" :class="[inputClass ?? '', valueClass ?? '', disabled ? 'uni-value-disabled' : '', type == 'textarea' ? 'uni-easyinput__textarea' : 'uni-easyinput__input', type == 'textarea' && autoHeight ? 'uni-easyinput__value-auto' : '']">
+		<view
+			class="uni-easyinput__field"
+			:class="[
+				inputClass ?? '',
+				valueClass ?? '',
+				disabled ? 'uni-value-disabled' : '',
+				type == 'textarea' ? 'uni-easyinput__textarea' : 'uni-easyinput__input',
+				type == 'textarea' && autoHeight ? 'uni-easyinput__value-auto' : '',
+				pointerFocus ? 'uni-easyinput__field--pointer-focus' : ''
+			]"
+			@pointerdown="pointerFocus = !disabled"
+			@pointercancel="pointerFocus = false"
+			@focusout="pointerFocus = false"
+		>
 			<textarea
 				v-if="type == 'textarea'"
 				class="uni-easyinput__editor uni-easyinput__editor--textarea"
@@ -130,6 +143,8 @@
 			@click="onClear"
 			<!-- #ifdef WEB -->
 			:tabindex="disabled ? '-1' : '0'"
+			@pointerdown="pointerFocus = true"
+			@pointercancel="pointerFocus = false"
 			@mousedown.prevent
 			@keydown="onClearKeydown"
 			<!-- #endif -->
@@ -415,6 +430,10 @@
 	const isFocused = ref<boolean>(false)
 	const passwordVisible = ref<boolean>(false)
 	const lastChangeValue = ref<string | null>(null)
+	// #ifdef WEB
+	// 文本输入在鼠标点击后也会匹配 :focus-visible，外框只用于键盘置焦。
+	const pointerFocus = ref(false)
+	// #endif
 	// 清空可能先于原生 blur 到达，不能让随后携带旧值的 blur 撤销清空。
 	let clearPendingBlur = false
 	// #ifdef APP
@@ -737,7 +756,7 @@
 	/* #endif */
 
 	/* #ifdef WEB */
-	.uni-field-default:not(.uni-bare):not(.uni-easyinput--disabled):has(.uni-easyinput__editor :focus-visible) {
+	.uni-field-default:not(.uni-bare):not(.uni-easyinput--disabled):has(.uni-easyinput__field:not(.uni-easyinput__field--pointer-focus) .uni-easyinput__editor :focus-visible) {
 		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
 	}
 	.uni-field-default .uni-easyinput__editor:has(:focus-visible) { box-shadow: none; }

@@ -34,7 +34,7 @@
 		<text class="uni-h4">基础用法</text>
 		<uni-forms
 			ref="formRef"
-			v-model="formData"
+			v-model="data.formData"
 			:rules="rules"
 			validate-trigger="blur"
 			err-show-type="undertext"
@@ -44,7 +44,7 @@
 		>
 			<uni-forms-item name="name" label="姓名" required>
 				<uni-easyinput
-					v-model="formData.name"
+					v-model="data.formData.name"
 					placeholder="请输入姓名"
 					clearable
 				/>
@@ -52,7 +52,7 @@
 
 			<uni-forms-item name="city" label="城市">
 				<uni-combobox
-					v-model="formData.city"
+					v-model="data.formData.city"
 					:options="cityOptions"
 					placeholder="请选择城市"
 				/>
@@ -60,7 +60,7 @@
 
 			<uni-forms-item name="email" label="邮箱">
 				<uni-easyinput
-					v-model="formData.email"
+					v-model="data.formData.email"
 					type="text"
 					placeholder="请输入邮箱"
 				/>
@@ -68,7 +68,7 @@
 
 			<uni-forms-item name="profile.nickname" label="嵌套字段">
 				<uni-easyinput
-					v-model="formData.profile.nickname"
+					v-model="data.formData.profile.nickname"
 					placeholder="请输入昵称"
 				/>
 			</uni-forms-item>
@@ -78,7 +78,7 @@
 			<button class="action-button" size="mini" @click="validateForm">校验表单</button>
 			<button class="action-button secondary-button" size="mini" @click="resetForm">重置字段</button>
 		</view>
-		<text class="uni-log status-log">{{ statusText }}</text>
+		<text class="uni-log status-log">{{ data.statusText }}</text>
 
 
 
@@ -115,13 +115,16 @@ type FormRule = {
 }
 
 const formRef = ref<any>(null)
-const formData = ref<FormData>({
-	name: '',
-	city: '',
-	email: '',
-	profile: {
-		nickname: ''
-	}
+const data = reactive<{ formData : FormData, statusText : string }>({
+	formData: {
+		name: '',
+		city: '',
+		email: '',
+		profile: {
+			nickname: ''
+		}
+	},
+	statusText: '等待校验'
 })
 
 const cityOptions : string[] = ['北京', '上海', '广州', '深圳', '杭州', '成都']
@@ -148,32 +151,31 @@ const rules = {
 	}
 }
 
-const statusText = ref<string>('等待校验')
-const dataText = computed<string>(() : string => JSON.stringify(formData.value))
+const dataText = computed<string>(() : string => JSON.stringify(data.formData))
 
 async function validateForm() {
 	try {
 		await formRef.value.validate()
-		statusText.value = '校验通过'
+		data.statusText = '校验通过'
 	} catch (errors) {
 		const list = errors as any[]
-		statusText.value = list != null && list.length > 0 ? list[0].errorMessage : '校验未通过'
+		data.statusText = list != null && list.length > 0 ? list[0].errorMessage : '校验未通过'
 	}
 }
 
 function resetForm() {
 	formRef.value.resetFields()
-	statusText.value = '已重置为初始值'
+	data.statusText = '已重置为初始值'
 }
 
 /**
  * 填入一组可以通过当前示例规则的值，供 HBuilderX 自动化测试调用。
  */
 function setDemoValues(): void {
-	formData.value.name = '张三'
-	formData.value.city = '北京'
-	formData.value.email = 'name@example.com'
-	formData.value.profile.nickname = '小张'
+	data.formData.name = '张三'
+	data.formData.city = '北京'
+	data.formData.email = 'name@example.com'
+	data.formData.profile.nickname = '小张'
 }
 
 function onValidate(result : any) {
@@ -182,13 +184,12 @@ function onValidate(result : any) {
 	}
 	const list = Array.isArray(result) ? result : [result]
 	if (list.length > 0 && list[0].errorMessage != null) {
-		statusText.value = list[0].errorMessage
+		data.statusText = list[0].errorMessage
 	}
 }
 
 defineExpose({
-	formData,
-	statusText,
+	data,
 	validateForm,
 	resetForm,
 	setDemoValues
@@ -196,7 +197,7 @@ defineExpose({
 </script>
 
 <style>
-  @import '../../../common/uni-ui-common.css';
+	@import '../../../common/uni-ui-common.css';
 .demo-links {
 	flex-direction: row;
 	flex-wrap: wrap;

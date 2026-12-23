@@ -1,47 +1,47 @@
 <template>
-  <view style="position: fixed;right: 10px;top: var(--uni-safe-area-inset-top, 10);z-index: 999;flex-direction: column;align-items: flex-end;pointer-events: none;">
-    <text style="font-size: 24px;color: green;">FPS: {{ fps }}</text>
-  </view>
+	<view style="position: fixed;right: 10px;top: var(--uni-safe-area-inset-top, 10);z-index: 999;flex-direction: column;align-items: flex-end;pointer-events: none;">
+		<text style="font-size: 24px;color: green;">FPS: {{ fps }}</text>
+	</view>
 </template>
 
 <script setup lang="ts">
-  const props = defineProps({
-    interval: {
-      type: Number,
-      default: 1000
-    }
-  })
+	const props = defineProps({
+		interval: {
+			type: Number,
+			default: 1000
+		}
+	})
 
-  let animationId : number = -1
-  const fps = ref<number>(0)
-  let frameCount: number = 0
-  let fpsUpdateTime: number = 0
+	let animationId : number = -1
+	const fps = ref<number>(0)
+	let frameCount: number = 0
+	let fpsUpdateTime: number = 0
 
-  let calculateFPS = (currentTime : number) => { }
-  calculateFPS = (currentTime : number) => {
-    if (fpsUpdateTime == (0 as number)) {
-      fpsUpdateTime = currentTime
-      animationId = requestAnimationFrame(calculateFPS)
-      return
-    }
-    frameCount++
-    const delta = currentTime - fpsUpdateTime
-    if (delta >= props.interval) {
-      const value = Math.floor(frameCount * 1000 / delta)
-      fps.value = value
-      frameCount = 0
-      fpsUpdateTime = currentTime
-    }
-    animationId = requestAnimationFrame(calculateFPS)
-  }
+	let calculateFPS = (currentTime : number) => { }
+	calculateFPS = (currentTime : number) => {
+		if (fpsUpdateTime == (0 as number)) {
+			fpsUpdateTime = currentTime
+			animationId = requestAnimationFrame(calculateFPS)
+			return
+		}
+		frameCount++
+		const delta = currentTime - fpsUpdateTime
+		if (delta >= props.interval) {
+			const value = Math.floor(frameCount * 1000 / delta)
+			fps.value = value
+			frameCount = 0
+			fpsUpdateTime = currentTime
+		}
+		animationId = requestAnimationFrame(calculateFPS)
+	}
 
-  onMounted(() => {
-    animationId = requestAnimationFrame(calculateFPS)
-  })
+	onMounted(() => {
+		animationId = requestAnimationFrame(calculateFPS)
+	})
 
-  onBeforeUnmount(() => {
-    cancelAnimationFrame(animationId)
-  })
+	onBeforeUnmount(() => {
+		cancelAnimationFrame(animationId)
+	})
 </script>
 
 <style>

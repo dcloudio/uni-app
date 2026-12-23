@@ -1,18 +1,18 @@
 <template>
-    <!-- #ifdef WEB -->
-    <!-- TODO 后续支持配置时在移除 -->
-    <canvas class="drawing" id="tablet" @pointerdown="pointerDown" @pointermove="pointerMove" @pointerup="pointerUp" @pointercancel="pointerUp" @pointerleave="pointerUp" @ready="onCanvasReady"></canvas>
-    <!-- #endif -->
-    <!-- #ifndef WEB -->
-    <canvas class="drawing" id="tablet" @touchstart="touchStart" @touchmove="touchMove" @touchend="touchEnd" @ready="onCanvasReady"></canvas>
-    <!-- #endif -->
-    <button style="margin-bottom: 20px" @click="doClear()">清空</button>
+		<!-- #ifdef WEB -->
+		<!-- TODO 后续支持配置时在移除 -->
+		<canvas class="drawing" id="tablet" @pointerdown="pointerDown" @pointermove="pointerMove" @pointerup="pointerUp" @pointercancel="pointerUp" @pointerleave="pointerUp" @ready="onCanvasReady"></canvas>
+		<!-- #endif -->
+		<!-- #ifndef WEB -->
+		<canvas class="drawing" id="tablet" @touchstart="touchStart" @touchmove="touchMove" @touchend="touchEnd" @ready="onCanvasReady"></canvas>
+		<!-- #endif -->
+		<button style="margin-bottom: 20px" @click="doClear()">清空</button>
 </template>
 
 <script setup lang="ts">
 type Point = {
-  x : number
-  y : number
+	x : number
+	y : number
 }
 
 // Data
@@ -25,49 +25,49 @@ let renderingContext: CanvasRenderingContext2D | null = null
 
 // Methods
 function startDraw(x : number, y : number) {
-  lastPointX = x
-  lastPointY = y
+	lastPointX = x
+	lastPointY = y
 }
 
 function drawLine(x : number, y : number) {
-  const ctx = renderingContext!
-  ctx.lineWidth = 5
-  ctx.lineCap = "round"
-  ctx.lineJoin = "round"
-  ctx.beginPath()
-  ctx.moveTo(lastPointX, lastPointY)
-  ctx.lineTo(x, y)
-  ctx.stroke()
+	const ctx = renderingContext!
+	ctx.lineWidth = 5
+	ctx.lineCap = "round"
+	ctx.lineJoin = "round"
+	ctx.beginPath()
+	ctx.moveTo(lastPointX, lastPointY)
+	ctx.lineTo(x, y)
+	ctx.stroke()
 
-  lastPointX = x
-  lastPointY = y
+	lastPointX = x
+	lastPointY = y
 }
 
 function getPosition(event : TouchEvent) : Point {
-  const touch = event.touches[0]
-  // #ifndef MP
-  return {
-    x: touch.clientX - offsetX,
-    y: touch.clientY - offsetY
-  } as Point
-  // #endif
+	const touch = event.touches[0]
+	// #ifndef MP
+	return {
+		x: touch.clientX - offsetX,
+		y: touch.clientY - offsetY
+	} as Point
+	// #endif
 
-  // #ifdef MP
-  return {
-    x: touch.x,
-    y: touch.y
-  } as Point
-  // #endif
+	// #ifdef MP
+	return {
+		x: touch.x,
+		y: touch.y
+	} as Point
+	// #endif
 }
 
 function touchStart(event : TouchEvent) {
-  const position = getPosition(event)
-  startDraw(position.x, position.y)
+	const position = getPosition(event)
+	startDraw(position.x, position.y)
 }
 
 function touchMove(event : TouchEvent) {
-  const position = getPosition(event)
-  drawLine(position.x, position.y)
+	const position = getPosition(event)
+	drawLine(position.x, position.y)
 }
 
 function touchEnd(event : TouchEvent) {
@@ -75,83 +75,83 @@ function touchEnd(event : TouchEvent) {
 
 // #ifdef WEB
 function pointerDown(event : PointerEvent) {
-  isDrawing = true
-  startDraw(event.clientX - offsetX, event.clientY - offsetY)
+	isDrawing = true
+	startDraw(event.clientX - offsetX, event.clientY - offsetY)
 }
 
 function pointerMove(event : PointerEvent) {
-  if (!isDrawing) {
-    return
-  }
-  drawLine(event.clientX - offsetX, event.clientY - offsetY)
+	if (!isDrawing) {
+		return
+	}
+	drawLine(event.clientX - offsetX, event.clientY - offsetY)
 }
 
 function pointerUp(event : PointerEvent) {
-  isDrawing = false
+	isDrawing = false
 }
 // #endif
 
 function doClear() {
-  if (renderingContext != null) {
-    renderingContext!.clearRect(0, 0, renderingContext!.canvas.width, renderingContext!.canvas.height)
-  }
+	if (renderingContext != null) {
+		renderingContext!.clearRect(0, 0, renderingContext!.canvas.width, renderingContext!.canvas.height)
+	}
 }
 
 function onCanvasReady() {
-  // #ifdef MP-ALIPAY
-  uni.createCanvasContextAsync({
-    id: 'tablet',
-    success: (context : CanvasContext) => {
-      renderingContext = context.getContext('2d')!
-      const canvas = renderingContext!.canvas
+	// #ifdef MP-ALIPAY
+	uni.createCanvasContextAsync({
+		id: 'tablet',
+		success: (context : CanvasContext) => {
+			renderingContext = context.getContext('2d')!
+			const canvas = renderingContext!.canvas
 
-      uni.createSelectorQuery().select('#tablet').boundingClientRect().exec((ret) => {
-        const rect = ret.length > 0 ? ret[0] as NodeInfo : null
-        const canvasWidth = rect != null ? rect.width : 0
-        const canvasHeight = rect != null ? rect.height : 0
-        const dpr = uni.getWindowInfo().pixelRatio
-        canvas.width = canvasWidth * dpr
-        canvas.height = canvasHeight * dpr
-        renderingContext!.scale(dpr, dpr)
-      })
-    }
-  })
-  // #endif
+			uni.createSelectorQuery().select('#tablet').boundingClientRect().exec((ret) => {
+				const rect = ret.length > 0 ? ret[0] as NodeInfo : null
+				const canvasWidth = rect != null ? rect.width : 0
+				const canvasHeight = rect != null ? rect.height : 0
+				const dpr = uni.getWindowInfo().pixelRatio
+				canvas.width = canvasWidth * dpr
+				canvas.height = canvasHeight * dpr
+				renderingContext!.scale(dpr, dpr)
+			})
+		}
+	})
+	// #endif
 }
 
 // Lifecycle
 onReady(() => {
-  // #ifndef MP-ALIPAY
-  uni.createCanvasContextAsync({
-    id: 'tablet',
-    success: (context : CanvasContext) => {
-      renderingContext = context.getContext('2d')!
-      const canvas = renderingContext!.canvas
+	// #ifndef MP-ALIPAY
+	uni.createCanvasContextAsync({
+		id: 'tablet',
+		success: (context : CanvasContext) => {
+			renderingContext = context.getContext('2d')!
+			const canvas = renderingContext!.canvas
 
-      const dpr = uni.getWindowInfo().pixelRatio
-      canvas.width = canvas.offsetWidth * dpr
-      canvas.height = canvas.offsetHeight * dpr
-      renderingContext!.scale(dpr, dpr)
+			const dpr = uni.getWindowInfo().pixelRatio
+			canvas.width = canvas.offsetWidth * dpr
+			canvas.height = canvas.offsetHeight * dpr
+			renderingContext!.scale(dpr, dpr)
 
-      // #ifndef MP
-      const elRect = canvas.getBoundingClientRect()
-      offsetX = elRect.left
-      offsetY = elRect.top
-      // #endif
-      canvas.addEventListener('contextrestored', (event : Event)=>{
-        renderingContext!.scale(dpr, dpr)
-      })
-    }
-  })
-  // #endif
+			// #ifndef MP
+			const elRect = canvas.getBoundingClientRect()
+			offsetX = elRect.left
+			offsetY = elRect.top
+			// #endif
+			canvas.addEventListener('contextrestored', (event : Event)=>{
+				renderingContext!.scale(dpr, dpr)
+			})
+		}
+	})
+	// #endif
 })
 </script>
 
 <style>
-  .drawing {
-    width: 100%;
-    flex-grow: 1;
-    background-color: lightgray;
-    margin-bottom: 10px;
-  }
+	.drawing {
+		width: 100%;
+		flex-grow: 1;
+		background-color: lightgray;
+		margin-bottom: 10px;
+	}
 </style>

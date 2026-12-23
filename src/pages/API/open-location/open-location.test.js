@@ -7,11 +7,11 @@ const isIos = platformInfo.startsWith('ios')
 const isHarmony = platformInfo.startsWith('harmony');
 
 describe('dialog page', () => {
-  if (isAppWebView || isMP) {
-  	it('skip', () => {
-  		expect(1).toBe(1)
-  	})
-  	return
+	if (isAppWebView || isMP) {
+		it('skip', () => {
+			expect(1).toBe(1)
+		})
+		return
 	}
 
 	if (
@@ -23,15 +23,15 @@ describe('dialog page', () => {
 		)
 	) {
 		it('ios 14.5 及以下, xcode 版本太低, uts plugin compile fail', () => {
-  		expect(1).toBe(1)
+			expect(1).toBe(1)
 		})
 		return
 	}
 
 	let page;
 	let originLifeCycleNum;
-  beforeAll(async () => {
-    page = await program.reLaunch('/pages/API/open-location/open-location')
+	beforeAll(async () => {
+		page = await program.reLaunch('/pages/API/open-location/open-location')
 		await page.waitFor('view');
 
 		originLifeCycleNum = await page.callMethod('getLifeCycleNum')
@@ -42,9 +42,9 @@ describe('dialog page', () => {
 			await program.tap({ x: 100, y: 545 })
 			await page.waitFor(1000)
 		}
-  });
+	});
 
-  it('dialogPage should be opened', async () => {
+	it('dialogPage should be opened', async () => {
 		const dialogPagesNum = await page.data('data.dialogPagesNum')
 		expect(dialogPagesNum).toBe(0)
 	})
@@ -58,5 +58,5 @@ describe('dialog page', () => {
 
 	afterAll(async () => {
 		await page.callMethod('pageSetLifeCycleNum', originLifeCycleNum)
-  });
+	});
 })

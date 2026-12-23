@@ -1,6 +1,11 @@
 <template>
 	<view class="drag-cell-host">
-	<view class="drag-cell" :style="containerStyle">
+	<view
+		class="drag-cell"
+		<!-- #ifdef WEB -->
+		ref="dragCellRef"
+		<!-- #endif -->
+		:style="containerStyle">
 		<view
 			v-for="(item, index) in innerList"
 			:key="itemIds.length > index ? itemIds[index] : index"
@@ -66,22 +71,22 @@
 </template>
 
 <script setup lang="ts">
-  /**
-   * 可拖拽单元格组件
-   * @description 可拖拽单元格组件
-   * @uniPlatform {
-   *   "app": {
-   *     "android": {"unixVaporVer": "5.21"},
-   *     "ios": {"unixVaporVer": "5.11"},
-   *     "harmony": {"unixVaporVer": "5.07"}
-   *   },
-   *   "mp": {
-   *     "weixin": {"unixVer": "5.07"},
-   *     "alipay": {"unixVer": "5.31"}
-   *   },
-   *   "web": {"unixVer": "5.07"}
-   * }
-   */
+	/**
+	 * 可拖拽单元格组件
+	 * @description 可拖拽单元格组件
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": {"unixVaporVer": "5.21"},
+	 *     "ios": {"unixVaporVer": "5.11"},
+	 *     "harmony": {"unixVaporVer": "5.07"}
+	 *   },
+	 *   "mp": {
+	 *     "weixin": {"unixVer": "5.07"},
+	 *     "alipay": {"unixVer": "5.31"}
+	 *   },
+	 *   "web": {"unixVer": "5.07"}
+	 * }
+	 */
 	// #ifdef WEB
 	type DragInputEvent = PointerEvent
 	// #endif
@@ -260,7 +265,12 @@
 		 */
 		change: [value: any[]]
 	}>()
+	// #ifndef WEB
 	const instance = getCurrentInstance()
+	// #endif
+	// #ifdef WEB
+	const dragCellRef = ref<UniElement | null>(null)
+	// #endif
 	const slots = useSlots()
 
 	const innerList = ref(props.modelValue != null ? props.modelValue.slice() : [])
@@ -499,6 +509,49 @@
 
 
 	function measureLayouts() : Promise<void> {
+		// #ifdef WEB
+		const dragCellElement = dragCellRef.value
+		if (dragCellElement == null) {
+			return Promise.resolve()
+		}
+		const containerRect = dragCellElement.getBoundingClientRect()
+		const height = containerRect.height
+		let top = containerRect.top
+		if (top == 0 && containerRect.bottom != null) {
+			top = containerRect.bottom - height
+		}
+		containerLayout.value = {
+			left: containerRect.left,
+			pageTop: top,
+			width: containerRect.width,
+			height
+		}
+		const nextLayouts : ItemLayout[] = []
+		const itemElements = dragCellElement.querySelectorAll('.drag-cell-item')
+		if (itemElements != null) {
+			for (let i = 0; i < itemElements.length; i++) {
+				const rect = itemElements[i].getBoundingClientRect()
+				const left = rect.left
+				const itemHeight = rect.height
+				let itemTop = rect.top
+				if (itemTop == 0 && rect.bottom != null) {
+					itemTop = rect.bottom - itemHeight
+				}
+				nextLayouts.push({
+					left,
+					pageTop: itemTop,
+					width: rect.width,
+					height: itemHeight,
+					centerX: left + rect.width / 2,
+					centerY: itemTop + itemHeight / 2
+				})
+			}
+		}
+		layouts.value = nextLayouts
+		rebuildGridAxisCache(nextLayouts)
+		return Promise.resolve()
+		// #endif
+		// #ifndef WEB
 		if (instance == null || instance.proxy == null) {
 			return Promise.resolve()
 		}
@@ -550,6 +603,7 @@
 				resolve()
 			})
 		})
+		// #endif
 	}
 
 	const syncFromModel = () => {
@@ -572,15 +626,6 @@
 	}, (_newLength : number) => {
 		syncFromModel()
 	})
-
-	const getWebWindowTopOffset = () : number => {
-		// #ifdef WEB
-		return uni.getWindowInfo().windowTop
-		// #endif
-		// #ifndef WEB
-		return 0
-		// #endif
-	}
 
 	const buildPreviewOrder = (length : number, from : number, to : number) : number[] => {
 		const order = createIdentityOrder(length)
@@ -671,7 +716,7 @@
 		startTouchY.value = clientY
 		const rect = getCurrentTargetRect(index)
 		activeViewLeft.value = rect != null ? rect.left : 0
-		activeViewTop.value = rect != null ? (rect.top + getWebWindowTopOffset()) : 0
+		activeViewTop.value = rect != null ? rect.top : 0
 	}
 
 	const getScaledDragRect = (baseLeft : number, baseTop : number, width : number, height : number, scale : number) : QueryRect => {
@@ -739,10 +784,9 @@
 		const contentLeft = dragRect.left
 		const contentRight = dragRect.right != null ? dragRect.right : (dragRect.left + dragRect.width)
 		const contentBottom = dragRect.bottom != null ? dragRect.bottom : (dragRect.top + dragRect.height)
-		const normalizedContentBottom = contentBottom - getWebWindowTopOffset()
 		const windowInfo = uni.getWindowInfo()
 		const barTop = windowInfo.windowHeight - deleteBarHeight
-		const isInside = normalizedContentBottom >= barTop
+		const isInside = contentBottom >= barTop
 		if (isInside != overDeleteBar.value) {
 			overDeleteBar.value = isInside
 			if (isInside) {

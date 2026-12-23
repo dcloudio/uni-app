@@ -1,7 +1,7 @@
 {
-  "name": "encryption",
-  "dependencies": {},
-  "extensions": {
-    "uni-cloud-jql": {}
-  }
+	"name": "encryption",
+	"dependencies": {},
+	"extensions": {
+		"uni-cloud-jql": {}
+	}
 }

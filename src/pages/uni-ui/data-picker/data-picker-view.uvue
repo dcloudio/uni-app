@@ -1,343 +1,343 @@
 <template>
-  <text class="uni-h4">uni-data-picker-view 级联选择面板</text>
-  <text class="uni-info">不带弹窗的选择面板，可单独嵌入页面使用；下面示例会把 change、nodeclick 的触发结果实时显示在页面底部。</text>
+	<text class="uni-h4">uni-data-picker-view 级联选择面板</text>
+	<text class="uni-info">不带弹窗的选择面板，可单独嵌入页面使用；下面示例会把 change、nodeclick 的触发结果实时显示在页面底部。</text>
 
-  <text class="uni-h4">单列本地数据</text>
-  <text class="uni-info">localdata 传入扁平数组时为单列模式。</text>
-  <view class="result-row">
-    <text class="result-label">选择结果：</text>
-    <text class="result-value" :class="cityResult == '未选择' ? 'result-value-empty' : ''">{{ cityResult }}</text>
-  </view>
-  <uni-data-picker-view class="data-picker-view" :localdata="cityList" tab-placeholder="请选择" v-model="cityValue"
-    @nodeclick="onnodeclick" @change="onCityChange">
-  </uni-data-picker-view>
+	<text class="uni-h4">单列本地数据</text>
+	<text class="uni-info">localdata 传入扁平数组时为单列模式。</text>
+	<view class="result-row">
+		<text class="result-label">选择结果：</text>
+		<text class="result-value" :class="cityResult == '未选择' ? 'result-value-empty' : ''">{{ cityResult }}</text>
+	</view>
+	<uni-data-picker-view class="data-picker-view" :localdata="cityList" tab-placeholder="请选择" v-model="cityValue"
+		@nodeclick="onnodeclick" @change="onCityChange">
+	</uni-data-picker-view>
 
-  <text class="uni-h4">多列本地数据（树形）</text>
-  <view class="result-row">
-    <text class="result-label">选择结果：</text>
-    <text class="result-value" :class="classResult == '未选择' ? 'result-value-empty' : ''">{{ classResult }}</text>
-  </view>
-  <uni-data-picker-view class="data-picker-view" :localdata="classDataTree" tab-placeholder="请选择"
-    v-model="classValue" @nodeclick="onnodeclick" @change="onClassChange">
-  </uni-data-picker-view>
+	<text class="uni-h4">多列本地数据（树形）</text>
+	<view class="result-row">
+		<text class="result-label">选择结果：</text>
+		<text class="result-value" :class="classResult == '未选择' ? 'result-value-empty' : ''">{{ classResult }}</text>
+	</view>
+	<uni-data-picker-view class="data-picker-view" :localdata="classDataTree" tab-placeholder="请选择"
+		v-model="classValue" @nodeclick="onnodeclick" @change="onClassChange">
+	</uni-data-picker-view>
 
-  <text class="uni-h4">default-props 与 ellipsis</text>
-  <text class="uni-info">通过 default-props 映射 name/id 字段，ellipsis 控制列表文字是否省略。</text>
-  <view class="result-row">
-    <text class="result-label">选择结果：</text>
-    <text class="result-value" :class="mappedResult == '未选择' ? 'result-value-empty' : ''">{{ mappedResult }}</text>
-  </view>
-  <uni-data-picker-view class="data-picker-view" :localdata="mappedTree" :default-props="mappedFields"
-    :ellipsis="false" tab-placeholder="请选择" v-model="mappedValue" @nodeclick="onnodeclick"
-    @change="onMappedChange">
-  </uni-data-picker-view>
+	<text class="uni-h4">default-props 与 ellipsis</text>
+	<text class="uni-info">通过 default-props 映射 name/id 字段，ellipsis 控制列表文字是否省略。</text>
+	<view class="result-row">
+		<text class="result-label">选择结果：</text>
+		<text class="result-value" :class="mappedResult == '未选择' ? 'result-value-empty' : ''">{{ mappedResult }}</text>
+	</view>
+	<uni-data-picker-view class="data-picker-view" :localdata="mappedTree" :default-props="mappedFields"
+		:ellipsis="false" tab-placeholder="请选择" v-model="mappedValue" @nodeclick="onnodeclick"
+		@change="onMappedChange">
+	</uni-data-picker-view>
 
-  <text class="uni-h4">云端数据（树形）</text>
-  <text class="uni-info">配置 collection、field、self-field、parent-field、orderby、page-size 等参数查询云端数据。</text>
-  <view class="result-row">
-    <text class="result-label">选择结果：</text>
-    <text class="result-value" :class="addressResult == '未选择' ? 'result-value-empty' : ''">{{ addressResult }}</text>
-  </view>
-  <uni-data-picker-view class="data-picker-view" :preload="true" :step-searh="true" self-field="code"
-    parent-field="parent_code" collection="opendb-city-china" orderby="value asc" field="code as value, name as text"
-    tab-placeholder="请选择" :page-size="50" :page-current="1" v-model="address" @nodeclick="onnodeclick"
-    @change="onAddressChange">
-  </uni-data-picker-view>
+	<text class="uni-h4">云端数据（树形）</text>
+	<text class="uni-info">配置 collection、field、self-field、parent-field、orderby、page-size 等参数查询云端数据。</text>
+	<view class="result-row">
+		<text class="result-label">选择结果：</text>
+		<text class="result-value" :class="addressResult == '未选择' ? 'result-value-empty' : ''">{{ addressResult }}</text>
+	</view>
+	<uni-data-picker-view class="data-picker-view" :preload="true" :step-searh="true" self-field="code"
+		parent-field="parent_code" collection="opendb-city-china" orderby="value asc" field="code as value, name as text"
+		tab-placeholder="请选择" :page-size="50" :page-current="1" v-model="address" @nodeclick="onnodeclick"
+		@change="onAddressChange">
+	</uni-data-picker-view>
 
-  <text class="uni-h4">externalClass 自定义面板样式</text>
-  <view class="result-row">
-    <text class="result-label">选择结果：</text>
-    <text class="result-value" :class="externalResult == '未选择' ? 'result-value-empty' : ''">{{ externalResult }}</text>
-  </view>
-  <uni-data-picker-view class="data-picker-view" :preload="true" :step-searh="true" self-field="code"
-    parent-field="parent_code" collection="opendb-city-china" orderby="value asc" field="code as value, name as text"
-    tab-placeholder="请选择" :page-size="50" v-model="externalAddress" tab-item-class="demo-tab"
-    list-class="demo-list" list-item-class="demo-list-item" list-item-text-class="demo-list-item-text"
-    list-item-check-class="demo-check" loading-class="demo-loading" error-class="demo-picker-view-error"
-    @nodeclick="onnodeclick" @change="onExternalChange">
-  </uni-data-picker-view>
+	<text class="uni-h4">externalClass 自定义面板样式</text>
+	<view class="result-row">
+		<text class="result-label">选择结果：</text>
+		<text class="result-value" :class="externalResult == '未选择' ? 'result-value-empty' : ''">{{ externalResult }}</text>
+	</view>
+	<uni-data-picker-view class="data-picker-view" :preload="true" :step-searh="true" self-field="code"
+		parent-field="parent_code" collection="opendb-city-china" orderby="value asc" field="code as value, name as text"
+		tab-placeholder="请选择" :page-size="50" v-model="externalAddress" tab-item-class="demo-tab"
+		list-class="demo-list" list-item-class="demo-list-item" list-item-text-class="demo-list-item-text"
+		list-item-check-class="demo-check" loading-class="demo-loading" error-class="demo-picker-view-error"
+		@nodeclick="onnodeclick" @change="onExternalChange">
+	</uni-data-picker-view>
 
-  <text class="uni-h4">组件方法</text>
-  <text class="uni-info">通过 ref 调用 loadData 重新加载并可传入已选节点回显，调用 getScrollTop 读取列表滚动位置。</text>
-  <view class="btn-row">
-    <button class="demo-btn" size="mini" @click="loadWithSelectedPaths">回显1.2班</button>
-    <button class="demo-btn" size="mini" @click="readScrollTop">读取滚动位置</button>
-  </view>
-  <text class="uni-log">getScrollTop：{{ methodResult }}</text>
-  <uni-data-picker-view ref="methodPickerRef" class="data-picker-view" :localdata="classDataTree"
-    tab-placeholder="请选择" v-model="methodValue" @change="onMethodChange">
-  </uni-data-picker-view>
+	<text class="uni-h4">组件方法</text>
+	<text class="uni-info">通过 ref 调用 loadData 重新加载并可传入已选节点回显，调用 getScrollTop 读取列表滚动位置。</text>
+	<view class="btn-row">
+		<button class="demo-btn" size="mini" @click="loadWithSelectedPaths">回显1.2班</button>
+		<button class="demo-btn" size="mini" @click="readScrollTop">读取滚动位置</button>
+	</view>
+	<text class="uni-log">getScrollTop：{{ methodResult }}</text>
+	<uni-data-picker-view ref="methodPickerRef" class="data-picker-view" :localdata="classDataTree"
+		tab-placeholder="请选择" v-model="methodValue" @change="onMethodChange">
+	</uni-data-picker-view>
 
-  <text class="uni-h4">事件结果</text>
-  <text class="uni-log">最近事件：{{ eventState.lastEvent }}</text>
-  <text class="uni-log">change：{{ eventState.changeValue }}</text>
-  <text class="uni-log">nodeclick：{{ eventState.nodeClick }}</text>
+	<text class="uni-h4">事件结果</text>
+	<text class="uni-log">最近事件：{{ eventState.lastEvent }}</text>
+	<text class="uni-log">change：{{ eventState.changeValue }}</text>
+	<text class="uni-log">nodeclick：{{ eventState.nodeClick }}</text>
 </template>
 
 <script setup lang="ts">
-  type EventState = {
-    lastEvent : string,
-    changeValue : string,
-    nodeClick : string
-  }
+	type EventState = {
+		lastEvent : string,
+		changeValue : string,
+		nodeClick : string
+	}
 
-  const address = ref('110101')
-  const cityValue = ref('')
-  const classValue = ref('1-2')
-  const externalAddress = ref('110101')
-  const mappedValue = ref('1-2')
-  const methodValue = ref('1-2')
-  const cityResult = ref('未选择')
-  const classResult = ref('未选择')
-  const addressResult = ref('未选择')
-  const externalResult = ref('未选择')
-  const mappedResult = ref('未选择')
-  const methodResult = ref('-')
-  const cityList = ref(buildCityList())
-  const classDataTree = ref(buildClassDataTree())
-  const mappedTree = ref(buildMappedTree())
-  const mappedFields = { text: 'name', value: 'id' }
-  const methodPickerRef = ref<any>(null)
+	const address = ref('110101')
+	const cityValue = ref('')
+	const classValue = ref('1-2')
+	const externalAddress = ref('110101')
+	const mappedValue = ref('1-2')
+	const methodValue = ref('1-2')
+	const cityResult = ref('未选择')
+	const classResult = ref('未选择')
+	const addressResult = ref('未选择')
+	const externalResult = ref('未选择')
+	const mappedResult = ref('未选择')
+	const methodResult = ref('-')
+	const cityList = ref(buildCityList())
+	const classDataTree = ref(buildClassDataTree())
+	const mappedTree = ref(buildMappedTree())
+	const mappedFields = { text: 'name', value: 'id' }
+	const methodPickerRef = ref<any>(null)
 
-  function buildCityList() : Array<Record<string, any>> {
-    const cityNames : Array<string> = ['北京市', '上海市', '广州市', '深圳市', '杭州市', '成都市', '武汉市', '西安市', '南京市', '重庆市']
-    const list : Array<Record<string, any>> = []
-    cityNames.forEach((name : string, index : number) => {
-      const item : Record<string, any> = {
-        text: name,
-        value: `${index + 1}`
-      }
-      list.push(item)
-    })
-    return list
-  }
+	function buildCityList() : Array<Record<string, any>> {
+		const cityNames : Array<string> = ['北京市', '上海市', '广州市', '深圳市', '杭州市', '成都市', '武汉市', '西安市', '南京市', '重庆市']
+		const list : Array<Record<string, any>> = []
+		cityNames.forEach((name : string, index : number) => {
+			const item : Record<string, any> = {
+				text: name,
+				value: `${index + 1}`
+			}
+			list.push(item)
+		})
+		return list
+	}
 
-  function buildClassDataTree() : Array<Record<string, any>> {
-    const tree : Array<Record<string, any>> = []
-    for (let i = 1; i <= 10; i++) {
-      const children : Array<Record<string, any>> = []
-      for (let j = 1; j <= 50; j++) {
-        const child : Record<string, any> = {
-          text: `${i}.${j}班`,
-          value: `${i}-${j}`
-        }
-        children.push(child)
-      }
-      const node : Record<string, any> = {
-        text: `${i}年级`,
-        value: `${i}-0`,
-        children: children
-      }
-      tree.push(node)
-    }
-    return tree
-  }
+	function buildClassDataTree() : Array<Record<string, any>> {
+		const tree : Array<Record<string, any>> = []
+		for (let i = 1; i <= 10; i++) {
+			const children : Array<Record<string, any>> = []
+			for (let j = 1; j <= 50; j++) {
+				const child : Record<string, any> = {
+					text: `${i}.${j}班`,
+					value: `${i}-${j}`
+				}
+				children.push(child)
+			}
+			const node : Record<string, any> = {
+				text: `${i}年级`,
+				value: `${i}-0`,
+				children: children
+			}
+			tree.push(node)
+		}
+		return tree
+	}
 
-  function buildMappedTree() : Array<Record<string, any>> {
-    const tree : Array<Record<string, any>> = []
-    for (let i = 1; i <= 3; i++) {
-      const children : Array<Record<string, any>> = []
-      for (let j = 1; j <= 5; j++) {
-        const child : Record<string, any> = {
-          name: `${i}.${j}班`,
-          id: `${i}-${j}`
-        }
-        children.push(child)
-      }
-      const node : Record<string, any> = {
-        name: `${i}年级`,
-        id: `${i}-0`,
-        children: children
-      }
-      tree.push(node)
-    }
-    return tree
-  }
+	function buildMappedTree() : Array<Record<string, any>> {
+		const tree : Array<Record<string, any>> = []
+		for (let i = 1; i <= 3; i++) {
+			const children : Array<Record<string, any>> = []
+			for (let j = 1; j <= 5; j++) {
+				const child : Record<string, any> = {
+					name: `${i}.${j}班`,
+					id: `${i}-${j}`
+				}
+				children.push(child)
+			}
+			const node : Record<string, any> = {
+				name: `${i}年级`,
+				id: `${i}-0`,
+				children: children
+			}
+			tree.push(node)
+		}
+		return tree
+	}
 
-  const eventState = reactive<EventState>({
-    lastEvent: '暂无',
-    changeValue: '暂无',
-    nodeClick: '暂无'
-  })
+	const eventState = reactive<EventState>({
+		lastEvent: '暂无',
+		changeValue: '暂无',
+		nodeClick: '暂无'
+	})
 
-  function nodeText(node : Record<string, any>) : string {
-    const text = node['text']
-    if (text != null) {
-      return text as string
-    }
-    const name = node['name']
-    return name != null ? name as string : ''
-  }
+	function nodeText(node : Record<string, any>) : string {
+		const text = node['text']
+		if (text != null) {
+			return text as string
+		}
+		const name = node['name']
+		return name != null ? name as string : ''
+	}
 
-  function nodeValue(node : Record<string, any>) : string {
-    const value = node['value']
-    if (value != null) {
-      return value as string
-    }
-    const id = node['id']
-    return id != null ? id as string : ''
-  }
+	function nodeValue(node : Record<string, any>) : string {
+		const value = node['value']
+		if (value != null) {
+			return value as string
+		}
+		const id = node['id']
+		return id != null ? id as string : ''
+	}
 
-  function formatNodes(nodes : Array<Record<string, any>>) : string {
-    if (nodes.length == 0) {
-      return '空'
-    }
-    const parts : Array<string> = []
-    nodes.forEach((node : Record<string, any>) => {
-      parts.push(`${nodeText(node)}(${nodeValue(node)})`)
-    })
-    return parts.join(' / ')
-  }
+	function formatNodes(nodes : Array<Record<string, any>>) : string {
+		if (nodes.length == 0) {
+			return '空'
+		}
+		const parts : Array<string> = []
+		nodes.forEach((node : Record<string, any>) => {
+			parts.push(`${nodeText(node)}(${nodeValue(node)})`)
+		})
+		return parts.join(' / ')
+	}
 
-  function onnodeclick(e : any) {
-    const node = e as Record<string, any>
-    eventState.lastEvent = 'nodeclick'
-    eventState.nodeClick = `${nodeText(node)}(${nodeValue(node)})`
-    console.log('nodeclick', node)
-  }
+	function onnodeclick(e : any) {
+		const node = e as Record<string, any>
+		eventState.lastEvent = 'nodeclick'
+		eventState.nodeClick = `${nodeText(node)}(${nodeValue(node)})`
+		console.log('nodeclick', node)
+	}
 
-  function onchange(e : any) {
-    const nodes = e.detail.value as Array<Record<string, any>>
-    eventState.lastEvent = 'change'
-    eventState.changeValue = formatNodes(nodes)
-    console.log('onchange', nodes)
-  }
+	function onchange(e : any) {
+		const nodes = e.detail.value as Array<Record<string, any>>
+		eventState.lastEvent = 'change'
+		eventState.changeValue = formatNodes(nodes)
+		console.log('onchange', nodes)
+	}
 
-  function onCityChange(e : any) {
-    cityResult.value = formatNodes(e.detail.value as Array<Record<string, any>>)
-    onchange(e)
-  }
+	function onCityChange(e : any) {
+		cityResult.value = formatNodes(e.detail.value as Array<Record<string, any>>)
+		onchange(e)
+	}
 
-  function onClassChange(e : any) {
-    classResult.value = formatNodes(e.detail.value as Array<Record<string, any>>)
-    onchange(e)
-  }
+	function onClassChange(e : any) {
+		classResult.value = formatNodes(e.detail.value as Array<Record<string, any>>)
+		onchange(e)
+	}
 
-  function onAddressChange(e : any) {
-    addressResult.value = formatNodes(e.detail.value as Array<Record<string, any>>)
-    onchange(e)
-  }
+	function onAddressChange(e : any) {
+		addressResult.value = formatNodes(e.detail.value as Array<Record<string, any>>)
+		onchange(e)
+	}
 
-  function onExternalChange(e : any) {
-    externalResult.value = formatNodes(e.detail.value as Array<Record<string, any>>)
-    onchange(e)
-  }
+	function onExternalChange(e : any) {
+		externalResult.value = formatNodes(e.detail.value as Array<Record<string, any>>)
+		onchange(e)
+	}
 
-  function onMappedChange(e : any) {
-    mappedResult.value = formatNodes(e.detail.value as Array<Record<string, any>>)
-    onchange(e)
-  }
+	function onMappedChange(e : any) {
+		mappedResult.value = formatNodes(e.detail.value as Array<Record<string, any>>)
+		onchange(e)
+	}
 
-  function onMethodChange(e : any) {
-    onchange(e)
-  }
+	function onMethodChange(e : any) {
+		onchange(e)
+	}
 
-  function loadWithSelectedPaths() : void {
-    const paths : Array<Record<string, any>> = [
-      { text: '1年级', value: '1-0' },
-      { text: '1.2班', value: '1-2' }
-    ]
-    methodPickerRef.value?.loadData(paths)
-  }
+	function loadWithSelectedPaths() : void {
+		const paths : Array<Record<string, any>> = [
+			{ text: '1年级', value: '1-0' },
+			{ text: '1.2班', value: '1-2' }
+		]
+		methodPickerRef.value?.loadData(paths)
+	}
 
-  function readScrollTop() : void {
-    const top = methodPickerRef.value?.getScrollTop()
-    methodResult.value = top != null ? String(top) : '-'
-  }
+	function readScrollTop() : void {
+		const top = methodPickerRef.value?.getScrollTop()
+		methodResult.value = top != null ? String(top) : '-'
+	}
 </script>
 
 <style>
-  @import '../../../common/uni-ui-common.css';
-  .data-picker-view {
-    height: 240px;
-    border: 1px solid var(--uni-border, #e5e5e5);
-    border-radius: 5px;
-  }
+	@import '../../../common/uni-ui-common.css';
+	.data-picker-view {
+		height: 240px;
+		border: 1px solid var(--uni-border, #e5e5e5);
+		border-radius: 5px;
+	}
 
-  .demo-tab {
-    font-weight: bold;
-  }
+	.demo-tab {
+		font-weight: bold;
+	}
 
-  .demo-list {
-    background-color: var(--uni-secondary-bg, #f2f2f7);
-  }
+	.demo-list {
+		background-color: var(--uni-secondary-bg, #f2f2f7);
+	}
 
-  .demo-list-item {
-    background-color: var(--uni-tertiary-bg, #ffffff);
-  }
+	.demo-list-item {
+		background-color: var(--uni-tertiary-bg, #ffffff);
+	}
 
-  .demo-list-item-text {
-    font-size: 15px;
-  }
+	.demo-list-item-text {
+		font-size: 15px;
+	}
 
-  .demo-check {
-    color: var(--uni-system-green, #34c759);
-    border-color: var(--uni-system-green, #34c759);
-  }
+	.demo-check {
+		color: var(--uni-system-green, #34c759);
+		border-color: var(--uni-system-green, #34c759);
+	}
 
-  .demo-loading {
-    width: 36px;
-    height: 36px;
-  }
+	.demo-loading {
+		width: 36px;
+		height: 36px;
+	}
 
-  .demo-picker-view-error {
-    background-color: var(--uni-secondary-bg, #f2f2f7);
-    color: var(--uni-system-red, #ff3b30);
-  }
+	.demo-picker-view-error {
+		background-color: var(--uni-secondary-bg, #f2f2f7);
+		color: var(--uni-system-red, #ff3b30);
+	}
 
-  @media (prefers-color-scheme: dark) {
+	@media (prefers-color-scheme: dark) {
 
-    .data-picker-view {
-      border-color: var(--uni-border, #383838);
-    }
+		.data-picker-view {
+			border-color: var(--uni-border, #383838);
+		}
 
-    .demo-list,
-    .demo-picker-view-error {
-      background-color: var(--uni-secondary-bg, #222222);
-    }
+		.demo-list,
+		.demo-picker-view-error {
+			background-color: var(--uni-secondary-bg, #222222);
+		}
 
-    .demo-list-item {
-      background-color: var(--uni-tertiary-bg, #2c2c2c);
-    }
+		.demo-list-item {
+			background-color: var(--uni-tertiary-bg, #2c2c2c);
+		}
 
-    .demo-check {
-      color: var(--uni-system-green, #40d878);
-      border-color: var(--uni-system-green, #40d878);
-    }
+		.demo-check {
+			color: var(--uni-system-green, #40d878);
+			border-color: var(--uni-system-green, #40d878);
+		}
 
-    .demo-picker-view-error {
-      color: var(--uni-system-red, #ff5b5f);
-    }
-  }
+		.demo-picker-view-error {
+			color: var(--uni-system-red, #ff5b5f);
+		}
+	}
 
-  .result-row {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    margin-bottom: 8px;
-  }
-  .result-label {
-    font-size: 12px;
-    color: var(--uni-secondary-text);
-  }
-  .result-value {
-    flex: 1;
-    min-width: 0;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--uni-text);
-  }
-  .result-value-empty {
-    font-weight: normal;
-    color: var(--uni-secondary-text);
-  }
-  .btn-row {
-    flex-direction: row;
-    flex-wrap: wrap;
-    margin: 8px 0;
-  }
-  .demo-btn {
-    align-self: flex-start;
-    margin: 0 8px 6px 0;
-  }
+	.result-row {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		margin-bottom: 8px;
+	}
+	.result-label {
+		font-size: 12px;
+		color: var(--uni-secondary-text);
+	}
+	.result-value {
+		flex: 1;
+		min-width: 0;
+		font-size: 14px;
+		font-weight: 600;
+		color: var(--uni-text);
+	}
+	.result-value-empty {
+		font-weight: normal;
+		color: var(--uni-secondary-text);
+	}
+	.btn-row {
+		flex-direction: row;
+		flex-wrap: wrap;
+		margin: 8px 0;
+	}
+	.demo-btn {
+		align-self: flex-start;
+		margin: 0 8px 6px 0;
+	}
 </style>

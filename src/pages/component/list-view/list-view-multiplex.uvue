@@ -1,148 +1,148 @@
 <template>
-    <scroll-view direction="horizontal" style="flex-direction: row;">
-      <button class="button_item" @click="delayShow">测试延时显示</button>
-      <button class="button_item" @click="switchItemContent">修改item子元素</button>
-    </scroll-view>
-    <list-view v-show="data.list_show" id="listview" :scroll-top="data.scrollTop" style="flex: 1;" show-scrollbar=false @scrolltolower="onScrollTolower">
-      <list-item v-for="(item,index) in list" :key="item.id" :id="'item_'+item.id" @click="itemClick(item.id)">
-        <view class="item">
-          <view style="flex-direction: row;">
-            <text class="text">item-------{{item.id}}</text>
-            <scroll-view direction="horizontal" show-scrollbar="false" class="scroll_item">
-              <text class="text">scroll-view{{item.id}}：</text>
-              <text class="text tip_text" v-for="tab in 5">元素{{tab}}</text>
-            </scroll-view>
-          </view>
-          <text v-show="data.displayArrow">item-------<text>{{item.id}}</text></text>
-          <checkbox-group @change="checkedChange(index)">
-              <checkbox :checked="item.checked" />
-          </checkbox-group>
-        </view>
-      </list-item>
-    </list-view>
+		<scroll-view direction="horizontal" style="flex-direction: row;">
+			<button class="button_item" @click="delayShow">测试延时显示</button>
+			<button class="button_item" @click="switchItemContent">修改item子元素</button>
+		</scroll-view>
+		<list-view v-show="data.list_show" id="listview" :scroll-top="data.scrollTop" style="flex: 1;" show-scrollbar=false @scrolltolower="onScrollTolower">
+			<list-item v-for="(item,index) in list" :key="item.id" :id="'item_'+item.id" @click="itemClick(item.id)">
+				<view class="item">
+					<view style="flex-direction: row;">
+						<text class="text">item-------{{item.id}}</text>
+						<scroll-view direction="horizontal" show-scrollbar="false" class="scroll_item">
+							<text class="text">scroll-view{{item.id}}：</text>
+							<text class="text tip_text" v-for="tab in 5">元素{{tab}}</text>
+						</scroll-view>
+					</view>
+					<text v-show="data.displayArrow">item-------<text>{{item.id}}</text></text>
+					<checkbox-group @change="checkedChange(index)">
+							<checkbox :checked="item.checked" />
+					</checkbox-group>
+				</view>
+			</list-item>
+		</list-view>
 </template>
 
 <script setup lang="ts">
 
 type Item = {
-  id: number
-  checked: boolean
+	id: number
+	checked: boolean
 }
 const list = ref<Item[]>([])
 const listViewElement = ref(null as UniListViewElement | null)
 
 type DataType = {
-  list_show: boolean,
-  displayArrow: boolean,
-  scrollTop: number
+	list_show: boolean,
+	displayArrow: boolean,
+	scrollTop: number
 }
 
 const data = reactive({
-  list_show: true,
-  displayArrow: false,
-  scrollTop: 0
+	list_show: true,
+	displayArrow: false,
+	scrollTop: 0
 } as DataType)
 
 function generateItems(count: number) {
-  const startIndex = list.value.length
-  for (let i = 0; i < count; i++) {
-    list.value.push({
-      id: startIndex + i + 1,
-      checked: false,
-    } as Item)
-  }
+	const startIndex = list.value.length
+	for (let i = 0; i < count; i++) {
+		list.value.push({
+			id: startIndex + i + 1,
+			checked: false,
+		} as Item)
+	}
 }
 
 function onScrollTolower(event : ScrollToLowerEvent) {
-  setTimeout(() => {
-    generateItems(20)
-  }, 300)
+	setTimeout(() => {
+		generateItems(20)
+	}, 300)
 }
 
 onMounted(() => {
-  generateItems(20)
+	generateItems(20)
 })
 
 //用于自动化测试
 function listViewScrollByY(y : number) {
-  listViewElement.value?.scrollBy(0, y)
+	listViewElement.value?.scrollBy(0, y)
 }
 
 function itemClick(index : number) {
-  console.log("itemTextClick---" + index)
+	console.log("itemTextClick---" + index)
 }
 
 function checkedChange(index : number) {
-  list.value[index].checked = !list.value[index].checked
+	list.value[index].checked = !list.value[index].checked
 }
 
 function delayShow() {
-  data.list_show = !data.list_show
-  //延时显示list-view 测试list-item延时显示bug
-  setTimeout(() => {
-    data.list_show = !data.list_show
-  }, 400)
+	data.list_show = !data.list_show
+	//延时显示list-view 测试list-item延时显示bug
+	setTimeout(() => {
+		data.list_show = !data.list_show
+	}, 400)
 }
 
 function modifyItemPadding(index: number) {
-  var element = uni.getElementById("item_"+index)
-  element?.style.setProperty("padding", "0px")
+	var element = uni.getElementById("item_"+index)
+	element?.style.setProperty("padding", "0px")
 }
 
 function switchItemContent() {
-  data.displayArrow = !data.displayArrow
-  modifyItemPadding(1)
+	data.displayArrow = !data.displayArrow
+	modifyItemPadding(1)
 }
 
 onReady(() => {
-  listViewElement.value = uni.getElementById<UniListViewElement>('listview')
+	listViewElement.value = uni.getElementById<UniListViewElement>('listview')
 })
 
 function jest_testReusedItemSize() {
-  generateItems(100)
-  nextTick(() => {
-    data.scrollTop = 10000
-  })
+	generateItems(100)
+	nextTick(() => {
+		data.scrollTop = 10000
+	})
 }
 
 defineExpose({
-  data,
-  listViewScrollByY,
-  delayShow,
-  switchItemContent,
-  jest_testReusedItemSize
+	data,
+	listViewScrollByY,
+	delayShow,
+	switchItemContent,
+	jest_testReusedItemSize
 })
 </script>
 
 <style>
-  .item {
-    padding: 15px;
-    margin: 0 0 5px 0;
-    border: 1px solid var(--border-color, #000000);
-    background-color: var(--list-background-color, #fdfdfd);
-    border-radius: 5px;
-  }
+	.item {
+		padding: 15px;
+		margin: 0 0 5px 0;
+		border: 1px solid var(--border-color, #000000);
+		background-color: var(--list-background-color, #fdfdfd);
+		border-radius: 5px;
+	}
 
-  .button_item {
-    width: 200px;
-  }
+	.button_item {
+		width: 200px;
+	}
 
-  .scroll_item {
-    flex: 1;
-    flex-direction: row;
-    overflow: hidden;
-    margin-left: 10px;
-  }
+	.scroll_item {
+		flex: 1;
+		flex-direction: row;
+		overflow: hidden;
+		margin-left: 10px;
+	}
 
-  .tip_text {
-    border-style: solid;
-    border-color: var(--border-color, #000000);
-    border-radius: 3px;
-    border-width: 1px;
-    margin: 0px 10px;
-  }
+	.tip_text {
+		border-style: solid;
+		border-color: var(--border-color, #000000);
+		border-radius: 3px;
+		border-width: 1px;
+		margin: 0px 10px;
+	}
 
-  .text {
-    color: var(--text-color, #000000);
-  }
+	.text {
+		color: var(--text-color, #000000);
+	}
 </style>

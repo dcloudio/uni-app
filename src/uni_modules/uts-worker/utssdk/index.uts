@@ -27,7 +27,7 @@ export function onWorkerError (options: UTSWorkerErrorOptions) : void {
 }
 
 export class UTSWorkerImpl{
-  static shared : UTSWorkerImpl = new UTSWorkerImpl()
+	static shared : UTSWorkerImpl = new UTSWorkerImpl()
 	private workerImp : Worker | null = null;
 	private options : UTSWorkerAddListenerOptions | null = null;
 	private errorOptions : UTSWorkerErrorOptions | null = null;
@@ -99,9 +99,9 @@ export class UTSWorkerImpl{
 				// const errorInfo: UTSWorkerErrorCallbackSuccess = {
 				// 	message: error.message
 				// };
-        const errorInfo: UTSWorkerErrorCallbackSuccess = {
-        	message: "worker error"
-        };
+				const errorInfo: UTSWorkerErrorCallbackSuccess = {
+					message: "worker error"
+				};
 				this.errorOptions.success(errorInfo);
 			}
 		})

@@ -1,26 +1,26 @@
 <template>
-  <button @click="goOnLoad('adjustData')">onLoad adjust data</button>
-  <button @click="goOnLoad('navigateTo')">onLoad navigateTo</button>
-  <button @click="goOnLoad('navigateBack')">onLoad navigateBack</button>
-  <button @click="goOnLoad('redirectTo')">onLoad redirectTo</button>
-  <button @click="goOnLoad('reLaunch')">onLoad reLaunch</button>
-  <button @click="goOnLoad('switchTab')">onLoad switchTab</button>
-  <button @click="goOnLoad('showToast')">onLoad showToast</button>
-  <button @click="goOnLoad('showLoading')">onLoad showLoading</button>
-  <button @click="goOnLoad('showModal')">onLoad showModal</button>
-  <button @click="goOnLoad('showActionSheet')">onLoad showActionSheet</button>
+	<button @click="goOnLoad('adjustData')">onLoad adjust data</button>
+	<button @click="goOnLoad('navigateTo')">onLoad navigateTo</button>
+	<button @click="goOnLoad('navigateBack')">onLoad navigateBack</button>
+	<button @click="goOnLoad('redirectTo')">onLoad redirectTo</button>
+	<button @click="goOnLoad('reLaunch')">onLoad reLaunch</button>
+	<button @click="goOnLoad('switchTab')">onLoad switchTab</button>
+	<button @click="goOnLoad('showToast')">onLoad showToast</button>
+	<button @click="goOnLoad('showLoading')">onLoad showLoading</button>
+	<button @click="goOnLoad('showModal')">onLoad showModal</button>
+	<button @click="goOnLoad('showActionSheet')">onLoad showActionSheet</button>
 </template>
 
 <script setup lang="ts">
 function goOnLoad(type: string){
-  uni.navigateTo({
-    url: `/pages/API/navigator/new-page/onLoad?type=${type}`
-  })
+	uni.navigateTo({
+		url: `/pages/API/navigator/new-page/onLoad?type=${type}`
+	})
 }
 </script>
 
 <style>
 page {
-  padding: 0px 15px;
+	padding: 0px 15px;
 }
 </style>

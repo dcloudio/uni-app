@@ -193,7 +193,7 @@
 </script>
 
 <style>
-  @import '../../../common/uni-ui-common.css';
+	@import '../../../common/uni-ui-common.css';
 	page {
 		background-color: #f4f8ff;
 		padding: 0px;

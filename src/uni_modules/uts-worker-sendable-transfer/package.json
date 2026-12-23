@@ -4,8 +4,8 @@
 	"version": "1.0.0",
 	"description": "uts-worker-sendable-transfer",
 	"keywords": [
-        "uts-worker-sendable-transfer"
-    ],
+				"uts-worker-sendable-transfer"
+		],
 	"repository": "",
 	"engines": {
 		"HBuilderX": "^3.6.8",

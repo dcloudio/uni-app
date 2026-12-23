@@ -435,6 +435,11 @@
   }
 
   /* #ifdef WEB */
+  :is(.uni-radio, .uni-radio-view):focus-visible {
+    outline: 1px solid var(--uni-primary-focus);
+    outline-offset: 1px;
+  }
+
   :is(.uni-radio, .uni-radio-view)[aria-disabled="false"][aria-checked="false"] {
     cursor: pointer;
   }

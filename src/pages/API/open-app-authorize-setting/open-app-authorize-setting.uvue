@@ -1,25 +1,25 @@
 <template>
-    <button type="primary" style="margin: 20px;" @tap="go">跳转系统授权管理页</button>
+		<button type="primary" style="margin: 20px;" @tap="go">跳转系统授权管理页</button>
 </template>
 
 <script setup lang="ts">
-  const go = () => {
-    uni.openAppAuthorizeSetting({
-      success (res) {
-        console.log('openAppAuthorizeSetting success', res)
-      },
-      fail: (res) => {
-        console.log('openAppAuthorizeSetting fail', res)
-      },
-      complete: (res) => {
-        console.log('openAppAuthorizeSetting complete', res)
-      }
-    })
-  }
+	const go = () => {
+		uni.openAppAuthorizeSetting({
+			success (res) {
+				console.log('openAppAuthorizeSetting success', res)
+			},
+			fail: (res) => {
+				console.log('openAppAuthorizeSetting fail', res)
+			},
+			complete: (res) => {
+				console.log('openAppAuthorizeSetting complete', res)
+			}
+		})
+	}
 
-  defineExpose({
-    go
-  })
+	defineExpose({
+		go
+	})
 </script>
 
 <style>

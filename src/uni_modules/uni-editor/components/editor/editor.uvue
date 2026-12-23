@@ -287,7 +287,7 @@
     properties: ['caret-color', 'color'],
     filterProperties: true
   } as UseComputedStyleOptions)
-  // #ifndef APP-ANDROID && !VUE3-VAPOR
+  // #ifdef VUE3-VAPOR
   const selectionStyle = useComputedStyle({
     pseudoElement: '::selection',
     properties: ['color', 'background-color'],
@@ -340,7 +340,7 @@
     evalJS(`document.documentElement.setAttribute('data-theme', ${JSON.stringify(effectiveTheme.value)})`)
   }
 
-  // #ifndef APP-ANDROID && !VUE3-VAPOR
+  // #ifdef VUE3-VAPOR
   function updateSelectionStyle() {
     if (isReady) {
       evalJS(`editorSetSelectionStyle(${JSON.stringify(selectionColor.value)}, ${JSON.stringify(selectionBackgroundColor.value)})`)
@@ -429,7 +429,7 @@
         isReady = true
         updateEditorTheme()
         updateEditorStyle()
-        // #ifndef APP-ANDROID && !VUE3-VAPOR
+        // #ifdef VUE3-VAPOR
         updateSelectionStyle()
         // #endif
         emit('ready')
@@ -571,7 +571,7 @@
       type: props.type,
       caretColor: caretColor.value,
       textColor: textColor.value,
-      // #ifndef APP-ANDROID && !VUE3-VAPOR
+      // #ifdef VUE3-VAPOR
       selectionColor: selectionColor.value,
       selectionBackgroundColor: selectionBackgroundColor.value
       // #endif
@@ -892,7 +892,7 @@
       updateEditorTheme()
     }
   })
-  // #ifndef APP-ANDROID && !VUE3-VAPOR
+  // #ifdef VUE3-VAPOR
   watch([selectionColor, selectionBackgroundColor], updateSelectionStyle)
   // #endif
 

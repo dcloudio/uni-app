@@ -1,18 +1,18 @@
 <template>
-    <page-head title="getApp restart"></page-head>
-    <view class="uni-padding-wrap">
-      <text>restart from: {{ restartFrom }}</text>
-    </view>
+		<page-head title="getApp restart"></page-head>
+		<view class="uni-padding-wrap">
+			<text>restart from: {{ restartFrom }}</text>
+		</view>
 </template>
 
 <script setup lang="ts">
-  const restartFrom = ref('')
+	const restartFrom = ref('')
 
-  onLoad((options : OnLoadOptions) => {
-    restartFrom.value = options['from'] ?? ''
-  })
+	onLoad((options : OnLoadOptions) => {
+		restartFrom.value = options['from'] ?? ''
+	})
 
-  defineExpose({
-    restartFrom
-  })
+	defineExpose({
+		restartFrom
+	})
 </script>

@@ -1,10 +1,10 @@
 <template>
-  <!-- #ifdef APP-ANDROID || (APP-HARMONY && VUE3-VAPOR) || (APP-IOS && VUE3-VAPOR) -->
-  <!-- <enum-data-checkbox title="设置mode（仅Android和harmony平台支持，默认值为web）" :items="modeItemTypes" @change="onModeChange"></enum-data-checkbox> -->
-  <!-- #endif -->
-  <!-- #ifndef MP -->
-  <fps v-if="autoData.showFps" />
-  <!-- #endif -->
+	<!-- #ifdef APP-ANDROID || (APP-HARMONY && VUE3-VAPOR) || (APP-IOS && VUE3-VAPOR) -->
+	<!-- <enum-data-checkbox title="设置mode（仅Android和harmony平台支持，默认值为web）" :items="modeItemTypes" @change="onModeChange"></enum-data-checkbox> -->
+	<!-- #endif -->
+	<!-- #ifndef MP -->
+	<fps v-if="autoData.showFps" />
+	<!-- #endif -->
 	<scroll-view style="flex: 1;padding: 4px;" :enable-back-to-top="true">
 		<!-- <view style=""> -->
 			<!-- <rich-text :nodes="htmlContent" :mode="modeData.mode" @itemclick="onItemClick"></rich-text> -->
@@ -14,91 +14,91 @@
 </template>
 
 <script setup lang="ts">
-  const autoData = reactive({ showFps: true })
+	const autoData = reactive({ showFps: true })
 
-  /* import { ItemType } from '@/components/enum-data-checkbox/enum-data-checkbox-types';
-  type ModeDataType = {
-    mode: string
-  }
-  const modeData = reactive({
-    mode: 'web'
-  } as ModeDataType)
-  const modeItems = ref(['web', 'native'])
-  const modeItemTypes = ref<ItemType[]>([{ 'value': 0, 'name': 'web' }, { 'value': 1, 'name': 'native' }] as ItemType[])
-  function onModeChange(value : number) {
-    modeData.mode = modeItems.value[value];
-  } */
+	/* import { ItemType } from '@/components/enum-data-checkbox/enum-data-checkbox-types';
+	type ModeDataType = {
+		mode: string
+	}
+	const modeData = reactive({
+		mode: 'web'
+	} as ModeDataType)
+	const modeItems = ref(['web', 'native'])
+	const modeItemTypes = ref<ItemType[]>([{ 'value': 0, 'name': 'web' }, { 'value': 1, 'name': 'native' }] as ItemType[])
+	function onModeChange(value : number) {
+		modeData.mode = modeItems.value[value];
+	} */
 
 	let imageURLs = [
-    "https://img.36krcdn.com/20200410/v2_ba15ed047ceb4ef396ae98f1b87fbb6c_img_000",
-    "https://img.36krcdn.com/20200410/v2_bdc7a68d143a4ab089d02747e005e49f_img_000",
-    "https://img.36krcdn.com/20200410/v2_d42b04c7c7ab4a0e9ceb96abb42617fb_img_000",
-    "https://img.36krcdn.com/20200410/v2_921661f31f0f467fae90e634c93e042c_img_000",
-    "https://img.36krcdn.com/20200410/v2_4c90c3120f5e4b6a8576e5ed1d57290f_img_gif",
-    "https://img.36krcdn.com/20200411/v2_b76cec37c1d04965859ca23c52384cba_img_png",
-    "https://img.36krcdn.com/20200411/v2_ee486d23d9df41329c69ee8a169ed670_img_png",
-    "https://img.36krcdn.com/20200410/v2_cc370813b05a4e5286ae578e1df4632b_img_000",
-    "https://img.36krcdn.com/20200410/v2_0575c4ed5e5249078095d5db742a479b_img_000",
-    "https://img.36krcdn.com/20200410/v2_4494b0ad1e0b4f4d999c9a903ba90c8b_img_gif",
-    "https://img.36krcdn.com/20200410/v2_1aef34ab257243f8a8bbe37a7a7f90a3_img_000",
-    "https://img.36krcdn.com/20200410/v2_75b7c9b7c8a64f4cba2afd2718672637_img_000",
-    "https://img.36krcdn.com/20200410/v2_3dc317dfd37d4afeb56a77b181086057_img_000",
-    "https://img.36krcdn.com/20200410/v2_535ab55f32504bf0928c3e053ee70f05_img_000",
-    "https://img.36krcdn.com/20200410/v2_900645da50e543e7b7094cdae37e5e32_img_000",
-    "https://img.36krcdn.com/20200410/v2_5224d49f03b2451697950dfbea15b2e5_img_000",
-    "https://img.36krcdn.com/20200410/v2_f8e501c6b9f6488da13e5cfcd532924e_img_000",
-    "https://img.36krcdn.com/20200410/v2_0413e60ba58243cc81aed52170ee042b_img_000",
-    "https://img.36krcdn.com/20200410/v2_7325577b741f4831ab18405537ae6c3b_img_000",
-    "https://img.36krcdn.com/20200410/v2_5fb5add3878e4462a85e9c998117ae93_img_000",
-    "https://img.36krcdn.com/20200410/v2_f643bd69e673416785e416b270ef4e63_img_000",
-    "https://img.36krcdn.com/20200410/v2_73fff018718b4746b76dfcda8120af7c_img_000",
-    "https://img.36krcdn.com/20200410/v2_b0c466a62ad4431b9e4182d9b968bd61_img_000",
-    "https://img.36krcdn.com/20200410/v2_5b79de18ab2f437dbcae81970a6cf61c_img_000",
-    "https://img.36krcdn.com/20200410/v2_094133bfc5fc488188d78fe048ac8d9f_img_000",
-    "https://img.36krcdn.com/20200410/v2_062eaa0be0be4a138a4acab6bea2dd6e_img_000",
-    "https://img.36krcdn.com/20200410/v2_f643bd69e673416785e416b270ef4e63_img_000",
-    "https://img.36krcdn.com/20200410/v2_6791d375c3cb4fffaf9c70a4cc2cf6e2_img_000",
-    "https://img.36krcdn.com/20200410/v2_16828db2670048b7874ce512c2978190_img_000",
-    "https://img.36krcdn.com/20200410/v2_1baecc22d1304eb9bf69adc12cfefb5a_img_000",
-    "https://img.36krcdn.com/20200408/v2_5f4a6e36b1b842b2993bed993a7f5c45_img_png",
-    "https://img.36krcdn.com/20200408/v2_325b956711bd468ba87530d6d8be51e7_img_png",
-    "https://img.36krcdn.com/20200408/v2_3f0fae37bec043879b61acf55d4f6f17_img_png",
-    "https://img.36krcdn.com/20200408/v2_7f40a93e6c6140c69cb6b5b225171c31_img_png",
-    "https://img.36krcdn.com/20200411/v2_864435ad63e44b778853e3e5be7fcbbe_img_000",
-    "https://img.36krcdn.com/20200411/v2_1f19ba9b2d2b4025aa8909375859a8f4_img_000",
-    "https://img.36krcdn.com/20200411/v2_ddabdb23c6534886870712c14e88eb88_img_000",
-    "https://img.36krcdn.com/20200411/v2_b018eed4e7f947219ddba13b29d3864c_img_000",
-    "https://img.36krcdn.com/20200406/v2_5c1831ebcaa048b8a3b572ed603c572e_img_png",
-    "https://img.36krcdn.com/20200411/v2_fc279db70700428980fcb3252a051958_img_000",
-    "https://img.36krcdn.com/20200411/v2_3b60820d52944e93ac95c134deeae138_img_000",
-    "https://img.36krcdn.com/20200411/v2_4842957ffc414a0c84f9b047554c1456_img_000",
-    "https://img.36krcdn.com/20200411/v2_8d9a273bb3db440b892fa06c790761b6_img_000",
-    "https://img.36krcdn.com/20200411/v2_26aa0832629e4b978892b103814a9392_img_000",
-    "https://img.36krcdn.com/20200411/v2_6a01a66c9b5b4ac19a220c7041825c65_img_000",
-    "https://img.36krcdn.com/20200411/v2_f13059221ee64dc380a0692b5ea18be5_img_000",
-    "https://img.36krcdn.com/20200411/v2_b71386e764904ad299b39fde52e9071a_img_jpg",
-    "https://img.36krcdn.com/20200411/v2_51f7cc1200fa460f876d9fb692f8de22_img_png",
-    "https://img.36krcdn.com/20200411/v2_769feba95e9f4f05bceb9b5f21b59f2e_img_png",
-    "https://img.36krcdn.com/20200411/v2_86f7bf29e7064bf88b18c49e020ce7b0_img_jpg",
-    "https://img.36krcdn.com/20200411/v2_74511e12c15e408f9962b0c1b6379f26_img_png",
-    "https://img.36krcdn.com/20200411/v2_6851a80868b84e598a112e97528460a9_img_000",
-    "https://img.36krcdn.com/20200411/v2_9d8482f3d6f7418bb15c1d6db7df7905_img_000",
-    "https://img.36krcdn.com/20200411/v2_be443d79b02b4d98b375922b2817ebcf_img_000",
-    "https://img.36krcdn.com/20200411/v2_af50e450f4584b8fba2847719232e861_img_000",
-    "https://img.36krcdn.com/20200411/v2_04b189c1ad13405886308d50d57670ac_img_000",
-    "https://img.36krcdn.com/20200411/v2_27ffa00fee2f484992e4924d2f58ad67_img_000",
-    "https://img.36krcdn.com/20200411/v2_e018529fbae84f50bd4095839958cee4_img_000",
-    "https://img.36krcdn.com/20200406/v2_0747bbbd919149a5b04ba446a708ce2f_img_jpeg"
-  ]
+		"https://img.36krcdn.com/20200410/v2_ba15ed047ceb4ef396ae98f1b87fbb6c_img_000",
+		"https://img.36krcdn.com/20200410/v2_bdc7a68d143a4ab089d02747e005e49f_img_000",
+		"https://img.36krcdn.com/20200410/v2_d42b04c7c7ab4a0e9ceb96abb42617fb_img_000",
+		"https://img.36krcdn.com/20200410/v2_921661f31f0f467fae90e634c93e042c_img_000",
+		"https://img.36krcdn.com/20200410/v2_4c90c3120f5e4b6a8576e5ed1d57290f_img_gif",
+		"https://img.36krcdn.com/20200411/v2_b76cec37c1d04965859ca23c52384cba_img_png",
+		"https://img.36krcdn.com/20200411/v2_ee486d23d9df41329c69ee8a169ed670_img_png",
+		"https://img.36krcdn.com/20200410/v2_cc370813b05a4e5286ae578e1df4632b_img_000",
+		"https://img.36krcdn.com/20200410/v2_0575c4ed5e5249078095d5db742a479b_img_000",
+		"https://img.36krcdn.com/20200410/v2_4494b0ad1e0b4f4d999c9a903ba90c8b_img_gif",
+		"https://img.36krcdn.com/20200410/v2_1aef34ab257243f8a8bbe37a7a7f90a3_img_000",
+		"https://img.36krcdn.com/20200410/v2_75b7c9b7c8a64f4cba2afd2718672637_img_000",
+		"https://img.36krcdn.com/20200410/v2_3dc317dfd37d4afeb56a77b181086057_img_000",
+		"https://img.36krcdn.com/20200410/v2_535ab55f32504bf0928c3e053ee70f05_img_000",
+		"https://img.36krcdn.com/20200410/v2_900645da50e543e7b7094cdae37e5e32_img_000",
+		"https://img.36krcdn.com/20200410/v2_5224d49f03b2451697950dfbea15b2e5_img_000",
+		"https://img.36krcdn.com/20200410/v2_f8e501c6b9f6488da13e5cfcd532924e_img_000",
+		"https://img.36krcdn.com/20200410/v2_0413e60ba58243cc81aed52170ee042b_img_000",
+		"https://img.36krcdn.com/20200410/v2_7325577b741f4831ab18405537ae6c3b_img_000",
+		"https://img.36krcdn.com/20200410/v2_5fb5add3878e4462a85e9c998117ae93_img_000",
+		"https://img.36krcdn.com/20200410/v2_f643bd69e673416785e416b270ef4e63_img_000",
+		"https://img.36krcdn.com/20200410/v2_73fff018718b4746b76dfcda8120af7c_img_000",
+		"https://img.36krcdn.com/20200410/v2_b0c466a62ad4431b9e4182d9b968bd61_img_000",
+		"https://img.36krcdn.com/20200410/v2_5b79de18ab2f437dbcae81970a6cf61c_img_000",
+		"https://img.36krcdn.com/20200410/v2_094133bfc5fc488188d78fe048ac8d9f_img_000",
+		"https://img.36krcdn.com/20200410/v2_062eaa0be0be4a138a4acab6bea2dd6e_img_000",
+		"https://img.36krcdn.com/20200410/v2_f643bd69e673416785e416b270ef4e63_img_000",
+		"https://img.36krcdn.com/20200410/v2_6791d375c3cb4fffaf9c70a4cc2cf6e2_img_000",
+		"https://img.36krcdn.com/20200410/v2_16828db2670048b7874ce512c2978190_img_000",
+		"https://img.36krcdn.com/20200410/v2_1baecc22d1304eb9bf69adc12cfefb5a_img_000",
+		"https://img.36krcdn.com/20200408/v2_5f4a6e36b1b842b2993bed993a7f5c45_img_png",
+		"https://img.36krcdn.com/20200408/v2_325b956711bd468ba87530d6d8be51e7_img_png",
+		"https://img.36krcdn.com/20200408/v2_3f0fae37bec043879b61acf55d4f6f17_img_png",
+		"https://img.36krcdn.com/20200408/v2_7f40a93e6c6140c69cb6b5b225171c31_img_png",
+		"https://img.36krcdn.com/20200411/v2_864435ad63e44b778853e3e5be7fcbbe_img_000",
+		"https://img.36krcdn.com/20200411/v2_1f19ba9b2d2b4025aa8909375859a8f4_img_000",
+		"https://img.36krcdn.com/20200411/v2_ddabdb23c6534886870712c14e88eb88_img_000",
+		"https://img.36krcdn.com/20200411/v2_b018eed4e7f947219ddba13b29d3864c_img_000",
+		"https://img.36krcdn.com/20200406/v2_5c1831ebcaa048b8a3b572ed603c572e_img_png",
+		"https://img.36krcdn.com/20200411/v2_fc279db70700428980fcb3252a051958_img_000",
+		"https://img.36krcdn.com/20200411/v2_3b60820d52944e93ac95c134deeae138_img_000",
+		"https://img.36krcdn.com/20200411/v2_4842957ffc414a0c84f9b047554c1456_img_000",
+		"https://img.36krcdn.com/20200411/v2_8d9a273bb3db440b892fa06c790761b6_img_000",
+		"https://img.36krcdn.com/20200411/v2_26aa0832629e4b978892b103814a9392_img_000",
+		"https://img.36krcdn.com/20200411/v2_6a01a66c9b5b4ac19a220c7041825c65_img_000",
+		"https://img.36krcdn.com/20200411/v2_f13059221ee64dc380a0692b5ea18be5_img_000",
+		"https://img.36krcdn.com/20200411/v2_b71386e764904ad299b39fde52e9071a_img_jpg",
+		"https://img.36krcdn.com/20200411/v2_51f7cc1200fa460f876d9fb692f8de22_img_png",
+		"https://img.36krcdn.com/20200411/v2_769feba95e9f4f05bceb9b5f21b59f2e_img_png",
+		"https://img.36krcdn.com/20200411/v2_86f7bf29e7064bf88b18c49e020ce7b0_img_jpg",
+		"https://img.36krcdn.com/20200411/v2_74511e12c15e408f9962b0c1b6379f26_img_png",
+		"https://img.36krcdn.com/20200411/v2_6851a80868b84e598a112e97528460a9_img_000",
+		"https://img.36krcdn.com/20200411/v2_9d8482f3d6f7418bb15c1d6db7df7905_img_000",
+		"https://img.36krcdn.com/20200411/v2_be443d79b02b4d98b375922b2817ebcf_img_000",
+		"https://img.36krcdn.com/20200411/v2_af50e450f4584b8fba2847719232e861_img_000",
+		"https://img.36krcdn.com/20200411/v2_04b189c1ad13405886308d50d57670ac_img_000",
+		"https://img.36krcdn.com/20200411/v2_27ffa00fee2f484992e4924d2f58ad67_img_000",
+		"https://img.36krcdn.com/20200411/v2_e018529fbae84f50bd4095839958cee4_img_000",
+		"https://img.36krcdn.com/20200406/v2_0747bbbd919149a5b04ba446a708ce2f_img_jpeg"
+	]
 
-  function onItemClick(event: UniRichTextItemClickEvent) {
+	function onItemClick(event: UniRichTextItemClickEvent) {
 		console.log("onclick", event.detail.src, event.detail.href);
-    if(event.detail.src!=null){
-      uni.previewImage({
-        urls: imageURLs,
-        current: imageURLs.indexOf(event.detail.src)
-      })
-    }
+		if(event.detail.src!=null){
+			uni.previewImage({
+				urls: imageURLs,
+				current: imageURLs.indexOf(event.detail.src)
+			})
+		}
 	}
 
 	const htmlContent =  `
@@ -116,9 +116,9 @@
 
 
 
-  /* defineExpose({
-    modeData
-  }) */
-  defineExpose({ autoData })
+	/* defineExpose({
+		modeData
+	}) */
+	defineExpose({ autoData })
 
 </script>

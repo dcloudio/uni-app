@@ -4,8 +4,8 @@
 	"version": "1.0.6",
 	"description": "用户主动截屏事件监听",
 	"keywords": [
-        "截屏"
-    ],
+				"截屏"
+		],
 	"repository": "",
 	"engines": {
 		"HBuilderX": "^3.7.7"
@@ -34,15 +34,15 @@
 		"uni-ext-api":{
 			"uni": {
 				"onUserCaptureScreen": {
-          "web": false
-        },
+					"web": false
+				},
 				"offUserCaptureScreen": {
-          "web": false
-        },
+					"web": false
+				},
 				"setUserCaptureScreen": {
-          "web": false,
-          "mp-weixin": false
-        }
+					"web": false,
+					"mp-weixin": false
+				}
 			}
 		},
 		"dependencies": [],
@@ -50,8 +50,8 @@
 		"platforms": {
 			"cloud": {
 				"tcb": "y",
-                "aliyun": "y",
-                "alipay": "n"
+								"aliyun": "y",
+								"alipay": "n"
 			},
 			"client": {
 				"Vue": {
@@ -59,10 +59,10 @@
 					"vue3": "y"
 				},
 				"App": {
-                    "app-android": "y",
-                    "app-ios": "y",
-                    "app-harmony": "y"
-                },
+										"app-android": "y",
+										"app-ios": "y",
+										"app-harmony": "y"
+								},
 				"H5-mobile": {
 					"Safari": "n",
 					"Android Browser": "n",

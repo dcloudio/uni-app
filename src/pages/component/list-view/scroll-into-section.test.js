@@ -7,52 +7,52 @@ const isAppWebView = process.env.UNI_AUTOMATOR_APP_WEBVIEW === 'true'
 const isVapor = process.env.UNI_APP_X_DOM2 === 'true'
 
 describe(PAGE_PATH, () => {
-  if ((!isAndroid && !isIOS && !isHarmony) || isAppWebView || !isVapor) {
-    it('app vapor only', () => {
-      expect(1).toBe(1)
-    })
-    return
-  }
+	if ((!isAndroid && !isIOS && !isHarmony) || isAppWebView || !isVapor) {
+		it('app vapor only', () => {
+			expect(1).toBe(1)
+		})
+		return
+	}
 
-  let page
+	let page
 
-  beforeAll(async () => {
-    page = await program.reLaunch(PAGE_PATH)
-    await page.waitFor('view')
-    await page.waitFor(500)
-  })
+	beforeAll(async () => {
+		page = await program.reLaunch(PAGE_PATH)
+		await page.waitFor('view')
+		await page.waitFor(500)
+	})
 
-  async function expectTargetVisible(targetId, nearTop = true, requireFullVisible = true) {
-    await page.callMethod('jest_reset')
-    await page.waitFor(300)
+	async function expectTargetVisible(targetId, nearTop = true, requireFullVisible = true) {
+		await page.callMethod('jest_reset')
+		await page.waitFor(300)
 
-    await page.callMethod('jest_scrollToTarget', targetId)
-    await page.waitFor(700)
+		await page.callMethod('jest_scrollToTarget', targetId)
+		await page.waitFor(700)
 
-    const metrics = await page.callMethod('jest_getScrollMetrics', targetId)
+		const metrics = await page.callMethod('jest_getScrollMetrics', targetId)
 
-    expect(metrics.currentTarget).toBe(targetId)
-    expect(metrics.scrollTop).toBeGreaterThan(0)
-    expect(metrics.targetTop).toBeGreaterThanOrEqual(metrics.viewportTop - 1)
-    if (requireFullVisible) {
-      expect(metrics.targetBottom).toBeLessThanOrEqual(metrics.viewportBottom + 1)
-    } else {
-      expect(metrics.targetBottom).toBeGreaterThan(metrics.viewportTop - 1)
-    }
-    if (nearTop) {
-      expect(metrics.targetTop - metrics.viewportTop).toBeLessThanOrEqual(16)
-    }
-  }
+		expect(metrics.currentTarget).toBe(targetId)
+		expect(metrics.scrollTop).toBeGreaterThan(0)
+		expect(metrics.targetTop).toBeGreaterThanOrEqual(metrics.viewportTop - 1)
+		if (requireFullVisible) {
+			expect(metrics.targetBottom).toBeLessThanOrEqual(metrics.viewportBottom + 1)
+		} else {
+			expect(metrics.targetBottom).toBeGreaterThan(metrics.viewportTop - 1)
+		}
+		if (nearTop) {
+			expect(metrics.targetTop - metrics.viewportTop).toBeLessThanOrEqual(16)
+		}
+	}
 
-  it('scrolls to item inside sticky-section', async () => {
-    await expectTargetVisible('item-4-8', false)
-  })
+	it('scrolls to item inside sticky-section', async () => {
+		await expectTargetVisible('item-4-8', false)
+	})
 
-  it('scrolls to sticky-header', async () => {
-    await expectTargetVisible('header-4')
-  })
+	it('scrolls to sticky-header', async () => {
+		await expectTargetVisible('header-4')
+	})
 
-  it('scrolls to sticky-section root', async () => {
-    await expectTargetVisible('section-4', true, false)
-  })
+	it('scrolls to sticky-section root', async () => {
+		await expectTargetVisible('section-4', true, false)
+	})
 })

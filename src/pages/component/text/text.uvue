@@ -1,227 +1,302 @@
 <template>
-    <page-head :title="title"></page-head>
-    <view class="text-page uni-padding-wrap uni-common-mt">
-      <!-- 单行文本测试 -->
-      <text class="uni-title-text">单行文本</text>
-      <view class="text-box">
-        <text class="styled-text single-line">{{ singleLineText }}</text>
-      </view>
-      <text class="uni-subtitle-text">单行文本 - 拍平</text>
-      <view class="text-box" flatten>
-        <text class="styled-text single-line" flatten>{{ singleLineText }}</text>
-      </view>
+		<page-head :title="title"></page-head>
+		<view class="text-page uni-padding-wrap uni-common-mt">
+			<!-- #ifdef APP-IOS && VUE3-VAPOR -->
+			<view v-if="showCenterTest">
+				<text class="uni-title-text">图标居中 · 普通 / 拍平（各 49px、normal）</text>
+				<view id="text-center-icons" class="center-test-row">
+					<text class="center-test-icon">{{ circle }}</text>
+					<text class="center-test-icon" style="line-height: normal">{{ circle }}</text>
+					<text class="center-test-icon" flatten>{{ circle }}</text>
+					<text class="center-test-icon" style="line-height: normal" flatten>{{ circle }}</text>
+					<view class="center-test-guide"></view>
+				</view>
+				<text class="uni-title-text">首行对齐 · 单字 / 双字 / 换行 / 拍平</text>
+				<view id="text-center-words" class="center-test-row">
+					<text class="center-test-word">字</text>
+					<text class="center-test-word">字字</text>
+					<text class="center-test-word" style="white-space: pre">{{ '字\n字' }}</text>
+					<text class="center-test-word" flatten>字字</text>
+				</view>
+			</view>
+			<!-- #endif -->
+			<!-- 单行文本测试 -->
+			<text class="uni-title-text">单行文本</text>
+			<view class="text-box">
+				<text class="styled-text single-line">{{ singleLineText }}</text>
+			</view>
+			<text class="uni-subtitle-text">单行文本 - 拍平</text>
+			<view class="text-box" flatten>
+				<text class="styled-text single-line" flatten>{{ singleLineText }}</text>
+			</view>
 
-      <!-- 多行文本测试 -->
-      <text class="uni-title-text">多行文本</text>
-      <view class="text-box">
-        <text class="styled-text">{{ multiLineText }}</text>
-      </view>
-      <text class="uni-subtitle-text">多行文本 - 拍平</text>
-      <view class="text-box" flatten>
-        <text class="styled-text" flatten>{{ multiLineText }}</text>
-      </view>
+			<!-- 多行文本测试 -->
+			<text class="uni-title-text">多行文本</text>
+			<view class="text-box">
+				<text class="styled-text">{{ multiLineText }}</text>
+			</view>
+			<text class="uni-subtitle-text">多行文本 - 拍平</text>
+			<view class="text-box" flatten>
+				<text class="styled-text" flatten>{{ multiLineText }}</text>
+			</view>
 
-      <text class="uni-title-text">嵌套的text样式合集</text>
-      <view class="text-box" flatten>
-        <text class="styled-text" flatten>
-          <text class="inner-text">text嵌套text的内容：</text>
-          <text class="inner-text">{{multiLineText}}</text>
-        </text>
-      </view>
+			<text class="uni-title-text">嵌套的text样式合集</text>
+			<view class="text-box" flatten>
+				<text class="styled-text" flatten>
+					<text class="inner-text">text嵌套text的内容：</text>
+					<text class="inner-text">{{multiLineText}}</text>
+				</text>
+			</view>
 
-      <!-- 自定义组件拍平 -->
-      <text class="uni-title-text">自定义组件：右边拍平</text>
-      <view class="view-row">
-        <child></child>
-        <child flatten></child>
-      </view>
+			<!-- 自定义组件拍平 -->
+			<text class="uni-title-text">自定义组件：右边拍平</text>
+			<view class="view-row">
+				<child></child>
+				<child flatten></child>
+			</view>
 
-      <!-- 动态文本测试 -->
-      <text class="uni-title-text">动态文本</text>
-      <view class="dynamic-text-box">
-        <text class="text">{{ text }}</text>
-      </view>
-      <text class="uni-subtitle-text">动态文本 - 拍平</text>
-      <view class="dynamic-text-box" flatten>
-        <text class="text" flatten>{{ text }}</text>
-      </view>
-      <view class="uni-btn-v">
-        <button class="uni-btn" type="primary" :disabled="!canAdd" @click="add">
+			<!-- 动态文本测试 -->
+			<text class="uni-title-text">动态文本</text>
+			<view class="dynamic-text-box">
+				<text class="text">{{ text }}</text>
+			</view>
+			<text class="uni-subtitle-text">动态文本 - 拍平</text>
+			<view class="dynamic-text-box" flatten>
+				<text class="text" flatten>{{ text }}</text>
+			</view>
+			<view class="uni-btn-v">
+				<button class="uni-btn" type="primary" :disabled="!canAdd" @click="add">
           add line
         </button>
-        <button class="uni-btn" type="warn" :disabled="!canRemove" @click="remove">
+				<button class="uni-btn" type="warn" :disabled="!canRemove" @click="remove">
           remove line
         </button>
-        <button class="uni-btn" type="primary" @click="textProps">
+				<button class="uni-btn" type="primary" @click="textProps">
           更多属性示例
         </button>
-        <!-- #ifdef WEB || VUE3-VAPOR -->
-        <button class="uni-btn" type="primary" @click="textWriter">
+				<!-- #ifdef WEB || VUE3-VAPOR -->
+				<button class="uni-btn" type="primary" @click="textWriter">
           打字机效果示例
         </button>
-        <!-- #endif -->
-        <!-- #ifdef APP-ANDROID && !VUE3-VAPOR -->
-        <button class="uni-btn" type="primary" @click="textLayout">
+				<!-- #endif -->
+				<!-- #ifdef APP-ANDROID && !VUE3-VAPOR -->
+				<button class="uni-btn" type="primary" @click="textLayout">
           文本测量
         </button>
-        <!-- #endif -->
-      </view>
-      <!-- #ifdef VUE3-VAPOR && APP -->
-      <navigator url="/pages/template/4050/4050">
-        <button class="uni-btn uni-common-mb">组件性能测试</button>
-      </navigator>
-      <!-- #endif -->
-    </view>
+				<!-- #endif -->
+			</view>
+			<!-- #ifdef VUE3-VAPOR && APP -->
+			<navigator url="/pages/template/4050/4050">
+				<button class="uni-btn uni-common-mb">组件性能测试</button>
+			</navigator>
+			<!-- #endif -->
+		</view>
 </template>
 
 <script setup lang="ts">
-  import Child from './child.uvue'
-  const title = ref('text')
+	import Child from './child.uvue'
+	const title = ref('text')
 
-  // 单行文本
-  const singleLineText = ref('单行文本：16px字体、500粗细、斜体、下划线、1px字间距、1.8行高、文本阴影、居中对齐、不换行溢出省略、带边框圆角、内外边距、背景色')
+	// #ifdef APP-IOS && VUE3-VAPOR
+	// 仅自动化用例加载字体和插入对照组，不改变默认页面截图。
+	const showCenterTest = ref(false)
+	const circle = '\ue65b'
+	onLoad((options: OnLoadOptions) => {
+		if (options['testTextCenter'] != '1') return
+		uni.loadFontFace({
+			family: 'TextCenterIcons',
+			source: "url('/uni_modules/uni-icons-x/static/uniicons.ttf')",
+			success() {
+				showCenterTest.value = true
+			},
+			fail(error) {
+				console.error('加载居中测试字体失败', error.errMsg)
+			}
+		})
+	})
+	// #endif
 
-  // 多行文本
-  const multiLineText = ref('多行文本：字体(16px/500粗细/斜体)、装饰(下划线/阴影)、间距(1px字间距/1.8行高)、对齐(左对齐)、盒模型(边框/圆角/内外边距/背景色)。\n 第二行：展示自动换行效果及所有CSS样式的渲染表现。')
+	// 单行文本
+	const singleLineText = ref('单行文本：16px字体、500粗细、斜体、下划线、1px字间距、1.8行高、文本阴影、居中对齐、不换行溢出省略、带边框圆角、内外边距、背景色')
 
-  // 动态文本测试数据
-  const texts: string[] = [
-    'HBuilderX，轻巧、极速，极客编辑器',
-    'uni-app x，终极跨平台方案',
-    'uniCloud，js serverless云服务',
-    'uts，大一统语言',
-    'uniMPSdk，让你的App具备小程序能力',
-    'uni-admin，开源、现成的全端管理后台',
-    'uni-id，开源、全端的账户中心',
-    'uni-pay，开源、云端一体、全平台的支付',
-    'uni-ai，聚合ai能力',
-    'uni-cms，开源、云端一体、全平台的内容管理平台',
-    'uni-im，开源、云端一体、全平台的im即时消息',
-    'uni统计，开源、完善、全平台的统计报表',
-    '......'
-  ]
-  const text = ref('')
-  const canAdd = ref(true)
-  const canRemove = ref(false)
-  let extraLine: string[] = []
+	// 多行文本
+	const multiLineText = ref('多行文本：字体(16px/500粗细/斜体)、装饰(下划线/阴影)、间距(1px字间距/1.8行高)、对齐(左对齐)、盒模型(边框/圆角/内外边距/背景色)。\n 第二行：展示自动换行效果及所有CSS样式的渲染表现。')
 
-  const add = () => {
-    extraLine.push(texts[extraLine.length % 12])
-    text.value = extraLine.join('\n')
-    canAdd.value = extraLine.length < 12
-    canRemove.value = extraLine.length > 0
-  }
+	// 动态文本测试数据
+	const texts: string[] = [
+		'HBuilderX，轻巧、极速，极客编辑器',
+		'uni-app x，终极跨平台方案',
+		'uniCloud，js serverless云服务',
+		'uts，大一统语言',
+		'uniMPSdk，让你的App具备小程序能力',
+		'uni-admin，开源、现成的全端管理后台',
+		'uni-id，开源、全端的账户中心',
+		'uni-pay，开源、云端一体、全平台的支付',
+		'uni-ai，聚合ai能力',
+		'uni-cms，开源、云端一体、全平台的内容管理平台',
+		'uni-im，开源、云端一体、全平台的im即时消息',
+		'uni统计，开源、完善、全平台的统计报表',
+		'......'
+	]
+	const text = ref('')
+	const canAdd = ref(true)
+	const canRemove = ref(false)
+	let extraLine: string[] = []
 
-  const remove = () => {
-    if (extraLine.length > 0) {
-      extraLine.pop()
-      text.value = extraLine.join('\n')
-      canAdd.value = extraLine.length < 12
-      canRemove.value = extraLine.length > 0
-    }
-  }
+	const add = () => {
+		extraLine.push(texts[extraLine.length % 12])
+		text.value = extraLine.join('\n')
+		canAdd.value = extraLine.length < 12
+		canRemove.value = extraLine.length > 0
+	}
 
-  const textProps = () => {
-    uni.navigateTo({
-      url: '/pages/component/text/text-props'
-    })
-  }
+	const remove = () => {
+		if (extraLine.length > 0) {
+			extraLine.pop()
+			text.value = extraLine.join('\n')
+			canAdd.value = extraLine.length < 12
+			canRemove.value = extraLine.length > 0
+		}
+	}
 
-  const textWriter = () => {
-    uni.navigateTo({
-      url: '/pages/component/text/text-writer'
-    })
-  }
+	const textProps = () => {
+		uni.navigateTo({
+			url: '/pages/component/text/text-props'
+		})
+	}
 
-  const textLayout = () => {
-    uni.navigateTo({
-      url: '/pages/component/text/text-layout'
-    })
-  }
+	const textWriter = () => {
+		uni.navigateTo({
+			url: '/pages/component/text/text-writer'
+		})
+	}
+
+	const textLayout = () => {
+		uni.navigateTo({
+			url: '/pages/component/text/text-layout'
+		})
+	}
 </script>
 
 <style>
-  .view-row {
-    flex-direction: row;
-    background-color: var(--list-background-color, #ffffff);
-    justify-content: space-around;
-  }
-  .text-box {
-    margin-bottom: 15px;
-    padding: 10px;
-    display: flex;
-    min-height: 60px;
-    background-color: var(--list-background-color, #ffffff);
-    justify-content: center;
-    align-items: center;
-  }
+	/* #ifdef APP-IOS && VUE3-VAPOR */
+	.center-test-row {
+		flex-direction: row;
+		align-items: flex-start;
+		width: 256px;
+		background-color: #ffffff;
+	}
 
-  /* 包含所有文字和排版CSS的综合样式 */
-  .styled-text {
-    /* 文字专用CSS */
-    /* 字体相关 */
-    font-size: 16px;
-    font-weight: 500;
-    font-style: italic;
-    color: var(--text-color, #1a1a1a);
-    /* 行高与字间距 */
-    line-height: 1.8;
-    letter-spacing: 1px;
-    /* 对齐 */
-    text-align: left;
-    /* 文字装饰 */
-    text-decoration-line: underline;
-    /* 文本阴影 */
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-    /* 排版CSS */
-    width: 100%;
-    margin: 5px 0;
-    padding: 8px 12px;
-    border: 1px solid var(--border-color, #e0e0e0);
-    border-radius: 4px;
-    background-color: var(--active-background-color, #f9f9f9);
-  }
+	.center-test-icon {
+		width: 64px;
+		height: 49px;
+		font-family: TextCenterIcons;
+		font-size: 49px;
+		line-height: 49px;
+		text-align: center;
+		color: #000000;
+	}
 
-  .inner-text {
-    /* 字体相关 */
-    font-size: 16px;
-    font-weight: 500;
-    font-style: italic;
-    color: var(--text-color, #1a1a1a);
-    /* 行高与字间距 */
-    line-height: 1.8;
-    letter-spacing: 1px;
-    /* 对齐 */
-    text-align: left;
-    /* 文字装饰 */
-    text-decoration-line: underline;
-    /* 文本阴影 */
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-  }
+	.center-test-guide {
+		position: absolute;
+		top: 24.25px;
+		left: 0;
+		width: 100%;
+		height: 0.5px;
+		background-color: #ff0000;
+	}
 
-  /* 单行文本特定样式 */
-  .single-line {
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    text-align: center;
-  }
+	.center-test-word {
+		width: 64px;
+		font-family: PingFangSC-Regular;
+		font-size: 15px;
+		line-height: 21px;
+		text-align: center;
+		color: #000000;
+	}
+	/* #endif */
 
-  .dynamic-text-box {
-    margin-bottom: 15px;
-    padding: 10px;
-    display: flex;
-    min-height: 50px;
-    background-color: var(--list-background-color, #ffffff);
-    border: 1px solid var(--border-color, #dddddd);
-    border-radius: 5px;
-    justify-content: center;
-    align-items: center;
-  }
+	.view-row {
+		flex-direction: row;
+		background-color: var(--list-background-color, #ffffff);
+		justify-content: space-around;
+	}
+	.text-box {
+		margin-bottom: 15px;
+		padding: 10px;
+		display: flex;
+		min-height: 60px;
+		background-color: var(--list-background-color, #ffffff);
+		justify-content: center;
+		align-items: center;
+	}
 
-  .text {
-    font-size: 14px;
-    color: var(--text-color, #353535);
-    line-height: 22px;
-    text-align: center;
-  }
+	/* 包含所有文字和排版CSS的综合样式 */
+	.styled-text {
+		/* 文字专用CSS */
+		/* 字体相关 */
+		font-size: 16px;
+		font-weight: 500;
+		font-style: italic;
+		color: var(--text-color, #1a1a1a);
+		/* 行高与字间距 */
+		line-height: 1.8;
+		letter-spacing: 1px;
+		/* 对齐 */
+		text-align: left;
+		/* 文字装饰 */
+		text-decoration-line: underline;
+		/* 文本阴影 */
+		text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+		/* 排版CSS */
+		width: 100%;
+		margin: 5px 0;
+		padding: 8px 12px;
+		border: 1px solid var(--border-color, #e0e0e0);
+		border-radius: 4px;
+		background-color: var(--active-background-color, #f9f9f9);
+	}
+
+	.inner-text {
+		/* 字体相关 */
+		font-size: 16px;
+		font-weight: 500;
+		font-style: italic;
+		color: var(--text-color, #1a1a1a);
+		/* 行高与字间距 */
+		line-height: 1.8;
+		letter-spacing: 1px;
+		/* 对齐 */
+		text-align: left;
+		/* 文字装饰 */
+		text-decoration-line: underline;
+		/* 文本阴影 */
+		text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+	}
+
+	/* 单行文本特定样式 */
+	.single-line {
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		text-align: center;
+	}
+
+	.dynamic-text-box {
+		margin-bottom: 15px;
+		padding: 10px;
+		display: flex;
+		min-height: 50px;
+		background-color: var(--list-background-color, #ffffff);
+		border: 1px solid var(--border-color, #dddddd);
+		border-radius: 5px;
+		justify-content: center;
+		align-items: center;
+	}
+
+	.text {
+		font-size: 14px;
+		color: var(--text-color, #353535);
+		line-height: 22px;
+		text-align: center;
+	}
 </style>

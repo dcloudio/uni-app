@@ -4,8 +4,8 @@
 	"version": "1.0.0",
 	"description": "uts-worker",
 	"keywords": [
-        "uts-worker"
-    ],
+				"uts-worker"
+		],
 	"repository": "",
 	"engines": {
 		"HBuilderX": "^3.6.8",

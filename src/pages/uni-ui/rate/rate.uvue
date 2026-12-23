@@ -92,34 +92,34 @@
 	})
 </script>
 <style>
-  @import '../../../common/uni-ui-common.css';
+	@import '../../../common/uni-ui-common.css';
 .offset-rate {
-  margin-left: 100px;
-  align-self: flex-start;
+	margin-left: 100px;
+	align-self: flex-start;
 }
 .custom-default {
-  color: var(--uni-system-gray-2, #aeaeb2);
+	color: var(--uni-system-gray-2, #aeaeb2);
 }
 .custom-selected {
-  color: var(--uni-primary-color, #007aff);
+	color: var(--uni-primary-color, #007aff);
 }
 .high-perf-custom {
-  font-size: 32px;
-  color: var(--uni-primary-color, #007aff);
+	font-size: 32px;
+	color: var(--uni-primary-color, #007aff);
 }
 .big-letter-spacing {
-  letter-spacing: 10px;
+	letter-spacing: 10px;
 }
 .big-font {
-  font-size: 24px;
+	font-size: 24px;
 }
 @media (prefers-color-scheme: dark) {
-  .custom-default {
-    color: var(--uni-system-gray-2, #777777);
-  }
-  .custom-selected,
-  .high-perf-custom {
-    color: var(--uni-primary-color, #409cff);
-  }
+	.custom-default {
+		color: var(--uni-system-gray-2, #777777);
+	}
+	.custom-selected,
+	.high-perf-custom {
+		color: var(--uni-primary-color, #409cff);
+	}
 }
 </style>

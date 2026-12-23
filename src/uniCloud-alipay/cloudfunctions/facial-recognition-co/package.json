@@ -1,7 +1,7 @@
 {
-  "name": "facial-recognition-co",
-  "dependencies": {},
-  "extensions": {
-    "uni-cloud-verify": {}
-  }
+	"name": "facial-recognition-co",
+	"dependencies": {},
+	"extensions": {
+		"uni-cloud-verify": {}
+	}
 }

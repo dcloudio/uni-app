@@ -1,7 +1,7 @@
 {
-  "name": "verify-client",
-  "dependencies": {},
-  "extensions": {
-    "uni-cloud-jql": {}
-  }
+	"name": "verify-client",
+	"dependencies": {},
+	"extensions": {
+		"uni-cloud-jql": {}
+	}
 }

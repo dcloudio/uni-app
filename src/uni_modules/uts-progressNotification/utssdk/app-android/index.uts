@@ -67,7 +67,7 @@ export function cancelNotificationProgress() : void {
 
 
 function realCreateNotificationProgress(title : string, content : string, progress : number, cb : (() => void) | null) : void {
-  setGlobalNotificationProgressCallBack(cb)
+	setGlobalNotificationProgressCallBack(cb)
 	const context = UTSAndroid.getAppContext() as Context
 	const notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 	createDownloadChannel(notificationManager)
@@ -81,7 +81,7 @@ function realCreateNotificationProgress(title : string, content : string, progre
 
 
 export function finishNotificationProgress(options : FinishNotificationProgressOptions) {
-  setGlobalNotificationProgressFinishCallBack(options.onClick)
+	setGlobalNotificationProgressFinishCallBack(options.onClick)
 	const context = UTSAndroid.getAppContext() as Context
 	const notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 	createDownloadChannel(notificationManager)

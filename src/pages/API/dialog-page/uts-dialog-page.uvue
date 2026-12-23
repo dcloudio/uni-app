@@ -1,5 +1,5 @@
 <template>
-    <button @tap="doOpendDialogpage()">open dialogpage</button>
+		<button @tap="doOpendDialogpage()">open dialogpage</button>
 
 </template>
 
@@ -7,12 +7,12 @@
 import { testOpenDialogPage, testCloseDialogPage } from '@/uni_modules/uts-dialogpage'
 
 function doOpendDialogpage() {
-  testOpenDialogPage("/pages/API/dialog-page/dialog-page")
+	testOpenDialogPage("/pages/API/dialog-page/dialog-page")
 }
 </script>
 
 <style>
-  .content {
-    flex: 1;
-  }
+	.content {
+		flex: 1;
+	}
 </style>

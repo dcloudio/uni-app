@@ -1,17 +1,17 @@
 <template>
-  <!-- 圆形背景承载点击区域，箭头使用内置字体图标。 -->
-  <!-- #ifdef APP-IOS -->
-  <glass-effect-view v-if="usesDuoStyle" class="back-circle back-circle-duo" :style="duoPositionStyle" glass-style="regular"
-    :interactive="true" @click="handleClick">
-    <text class="back-arrow back-arrow-duo" :class="props.arrowClass" flatten>{{ '\uE601' }}</text>
-  </glass-effect-view>
-  <glass-effect-view v-else-if="props.iosGlass" class="back-circle back-circle-glass" glass-style="clear"
-    tint-color="transparent" :interactive="true" @click="handleClick">
-    <text class="back-arrow" :class="props.arrowClass" flatten>{{ '\uE601' }}</text>
-  </glass-effect-view>
-  <!-- #endif -->
-  <view
-    <!-- #ifdef APP-IOS -->
+	<!-- 圆形背景承载点击区域，箭头使用内置字体图标。 -->
+	<!-- #ifdef APP-IOS -->
+	<glass-effect-view v-if="usesDuoStyle" class="back-circle back-circle-duo" :style="duoPositionStyle" glass-style="regular"
+		:interactive="true" @click="handleClick">
+		<text class="back-arrow back-arrow-duo" :class="props.arrowClass" flatten>{{ '\uE601' }}</text>
+	</glass-effect-view>
+	<glass-effect-view v-else-if="props.iosGlass" class="back-circle back-circle-glass" glass-style="clear"
+		tint-color="transparent" :interactive="true" @click="handleClick">
+		<text class="back-arrow" :class="props.arrowClass" flatten>{{ '\uE601' }}</text>
+	</glass-effect-view>
+	<!-- #endif -->
+	<view
+		<!-- #ifdef APP-IOS -->
     v-else
     :style="duoPositionStyle"
     <!-- #endif -->
@@ -19,269 +19,269 @@
     <!-- #ifdef WEB || MP -->
     :class="props.arrowClass"
     <!-- #endif -->
-    <!-- #ifdef WEB -->
+		<!-- #ifdef WEB -->
     tabindex="0" @keydown="onKeydown"
     <!-- #endif -->
     hover-class="back-circle-hover" @click="handleClick">
     <!-- #ifdef APP -->
-    <text class="back-arrow" :class="props.arrowClass" flatten>{{ '\uE601' }}</text>
-    <!-- #endif -->
-  </view>
+		<text class="back-arrow" :class="props.arrowClass" flatten>{{ '\uE601' }}</text>
+		<!-- #endif -->
+	</view>
 </template>
 
 <script lang="ts" setup>
-  // #ifdef APP-IOS
-  import { resolveDuoBackPosition } from './duo-layout'
-  import type { DuoBackWindow } from './duo-layout'
-  // #endif
+	// #ifdef APP-IOS
+	import { resolveDuoBackPosition } from './duo-layout'
+	import type { DuoBackWindow } from './duo-layout'
+	// #endif
 
-  /**
-   * uni-backarrow-circle 圆形返回按钮
-   * @description 带圆形背景的返回箭头组件，使用内置字体图标；默认只触发 click，开启 autoBack 后自动返回上一页。
-   * @uniPlatform {
-   *   "app": {
-   *     "android": {"unixVaporVer": "5.33"},
-   *     "ios": {"unixVaporVer": "5.33"},
-   *     "harmony": {"unixVaporVer": "5.33"}
-   *   },
-   *   "mp": {
-   *     "weixin": {"unixVer": "5.33"},
-   *     "alipay": {"unixVer": "5.33"}
-   *   },
-   *   "web": {"unixVer": "5.33"}
-   * }
-   * @property {Boolean} autoBack 点击后是否自动调用 uni.navigateBack({}) 返回上一页，默认值 false
-   * @property {Boolean} iosGlass 仅 iOS 使用液态玻璃背景。省略时，iPhone Duo 默认启用
-   * @property {String} placement iPhone Duo 上 auto 跟随系统栏定位，inline 由父容器布局
-   * @event {Function} click 点击时触发，无参数；当 autoBack 为 true 时随后返回上一页
-   */
+	/**
+	 * uni-backarrow-circle 圆形返回按钮
+	 * @description 带圆形背景的返回箭头组件，使用内置字体图标；默认只触发 click，开启 autoBack 后自动返回上一页。
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": {"unixVaporVer": "5.33"},
+	 *     "ios": {"unixVaporVer": "5.33"},
+	 *     "harmony": {"unixVaporVer": "5.33"}
+	 *   },
+	 *   "mp": {
+	 *     "weixin": {"unixVer": "5.33"},
+	 *     "alipay": {"unixVer": "5.33"}
+	 *   },
+	 *   "web": {"unixVer": "5.33"}
+	 * }
+	 * @property {Boolean} autoBack 点击后是否自动调用 uni.navigateBack({}) 返回上一页，默认值 false
+	 * @property {Boolean} iosGlass 仅 iOS 使用液态玻璃背景。省略时，iPhone Duo 默认启用
+	 * @property {String} placement iPhone Duo 上 auto 跟随系统栏定位，inline 由父容器布局
+	 * @event {Function} click 点击时触发，无参数；当 autoBack 为 true 时随后返回上一页
+	 */
 
-  defineOptions({ externalClasses: ['arrow-class'] })
+	defineOptions({ externalClasses: ['arrow-class'] })
 
-  const props = withDefaults(defineProps<{
-    /**
-     * @description 箭头颜色的外部样式类，通过 color 自定义。Duo 玻璃样式的箭头随系统外观切换颜色，其余样式使用白色
-     * @default ""
-     * @uniPlatform {
-     *   "app": {
-     *     "android": {"unixVaporVer": "5.33"},
-     *     "ios": {"unixVaporVer": "5.33"},
-     *     "harmony": {"unixVaporVer": "5.33"}
-     *   },
-     *   "mp": {
-     *     "weixin": {"unixVer": "5.33"},
-     *     "alipay": {"unixVer": "5.33"}
-     *   },
-     *   "web": {"unixVer": "5.33"}
-     * }
-     */
-    arrowClass?: string.ClassString
-    /**
-     * @description 点击后是否自动调用 uni.navigateBack({}) 返回上一页
-     * @default false
-     * @uniPlatform {
-     *   "app": {
-     *     "android": {"unixVaporVer": "5.33"},
-     *     "ios": {"unixVaporVer": "5.33"},
-     *     "harmony": {"unixVaporVer": "5.33"}
-     *   },
-     *   "mp": {
-     *     "weixin": {"unixVer": "5.33"},
-     *     "alipay": {"unixVer": "5.33"}
-     *   },
-     *   "web": {"unixVer": "5.33"}
-     * }
-     */
-    autoBack?: boolean
-    /**
-     * @description 仅 iOS 使用 glass-effect-view 液态玻璃背景和按下反馈。省略时，iPhone Duo 默认启用
-     * @uniPlatform {
-     *   "app": {
-     *     "android": {"unixVaporVer": "x"},
-     *     "ios": {"unixVaporVer": "5.33"},
-     *     "harmony": {"unixVaporVer": "x"}
-     *   },
-     *   "mp": {
-     *     "weixin": {"unixVer": "x"},
-     *     "alipay": {"unixVer": "x"}
-     *   },
-     *   "web": {"unixVer": "x"}
-     * }
-     */
-    iosGlass?: boolean
-    /** @description iPhone Duo 上 auto 跟随系统栏定位，inline 由父容器布局 */
-    placement?: 'auto' | 'inline'
-  }>(), {
-    arrowClass: '',
-    autoBack: false,
-    iosGlass: undefined,
-    placement: 'auto'
-  })
+	const props = withDefaults(defineProps<{
+		/**
+		 * @description 箭头颜色的外部样式类，通过 color 自定义。Duo 玻璃样式的箭头随系统外观切换颜色，其余样式使用白色
+		 * @default ""
+		 * @uniPlatform {
+		 *   "app": {
+		 *     "android": {"unixVaporVer": "5.33"},
+		 *     "ios": {"unixVaporVer": "5.33"},
+		 *     "harmony": {"unixVaporVer": "5.33"}
+		 *   },
+		 *   "mp": {
+		 *     "weixin": {"unixVer": "5.33"},
+		 *     "alipay": {"unixVer": "5.33"}
+		 *   },
+		 *   "web": {"unixVer": "5.33"}
+		 * }
+		 */
+		arrowClass?: string.ClassString
+		/**
+		 * @description 点击后是否自动调用 uni.navigateBack({}) 返回上一页
+		 * @default false
+		 * @uniPlatform {
+		 *   "app": {
+		 *     "android": {"unixVaporVer": "5.33"},
+		 *     "ios": {"unixVaporVer": "5.33"},
+		 *     "harmony": {"unixVaporVer": "5.33"}
+		 *   },
+		 *   "mp": {
+		 *     "weixin": {"unixVer": "5.33"},
+		 *     "alipay": {"unixVer": "5.33"}
+		 *   },
+		 *   "web": {"unixVer": "5.33"}
+		 * }
+		 */
+		autoBack?: boolean
+		/**
+		 * @description 仅 iOS 使用 glass-effect-view 液态玻璃背景和按下反馈。省略时，iPhone Duo 默认启用
+		 * @uniPlatform {
+		 *   "app": {
+		 *     "android": {"unixVaporVer": "x"},
+		 *     "ios": {"unixVaporVer": "5.33"},
+		 *     "harmony": {"unixVaporVer": "x"}
+		 *   },
+		 *   "mp": {
+		 *     "weixin": {"unixVer": "x"},
+		 *     "alipay": {"unixVer": "x"}
+		 *   },
+		 *   "web": {"unixVer": "x"}
+		 * }
+		 */
+		iosGlass?: boolean
+		/** @description iPhone Duo 上 auto 跟随系统栏定位，inline 由父容器布局 */
+		placement?: 'auto' | 'inline'
+	}>(), {
+		arrowClass: '',
+		autoBack: false,
+		iosGlass: undefined,
+		placement: 'auto'
+	})
 
-  // #ifdef APP-IOS
-  const isDuo = uni.getDeviceInfo({ filter: ['model'] }).model == 'iPhone Duo'
-  const usesDuoStyle = computed(() => isDuo && props.iosGlass !== false)
-  const autoPosition = computed(() => isDuo && props.placement == 'auto')
-  const windowInfo = shallowRef<DuoBackWindow | null>(null)
-  const duoPositionStyle = computed(() => {
-    const info = windowInfo.value
-    if (!autoPosition.value || info == null) return ''
-    const position = resolveDuoBackPosition(info, usesDuoStyle.value ? 48 : 28)
-    return `position:fixed;z-index:10;left:${position.left}px;top:${position.top}px;margin:0;`
-  })
+	// #ifdef APP-IOS
+	const isDuo = uni.getDeviceInfo({ filter: ['model'] }).model == 'iPhone Duo'
+	const usesDuoStyle = computed(() => isDuo && props.iosGlass !== false)
+	const autoPosition = computed(() => isDuo && props.placement == 'auto')
+	const windowInfo = shallowRef<DuoBackWindow | null>(null)
+	const duoPositionStyle = computed(() => {
+		const info = windowInfo.value
+		if (!autoPosition.value || info == null) return ''
+		const position = resolveDuoBackPosition(info, usesDuoStyle.value ? 48 : 28)
+		return `position:fixed;z-index:10;left:${position.left}px;top:${position.top}px;margin:0;`
+	})
 
-  function updateDuoPosition() {
-    if (!autoPosition.value) return
-    const info = uni.getWindowInfo() as unknown as DuoBackWindow
-    if (info.windowWidth > 0 && info.windowHeight > 0) windowInfo.value = info
-  }
+	function updateDuoPosition() {
+		if (!autoPosition.value) return
+		const info = uni.getWindowInfo() as unknown as DuoBackWindow
+		if (info.windowWidth > 0 && info.windowHeight > 0) windowInfo.value = info
+	}
 
-  if (isDuo) {
-    onMounted(updateDuoPosition)
-    onShow(updateDuoPosition)
-    onResize(updateDuoPosition)
-    watch(autoPosition, updateDuoPosition)
-  }
-  // #endif
+	if (isDuo) {
+		onMounted(updateDuoPosition)
+		onShow(updateDuoPosition)
+		onResize(updateDuoPosition)
+		watch(autoPosition, updateDuoPosition)
+	}
+	// #endif
 
-  const emit = defineEmits<{
-    /**
-     * @description 点击时触发，无参数；当 autoBack 为 true 时随后返回上一页
-     * @uniPlatform {
-     *   "app": {
-     *     "android": {"unixVaporVer": "5.33"},
-     *     "ios": {"unixVaporVer": "5.33"},
-     *     "harmony": {"unixVaporVer": "5.33"}
-     *   },
-     *   "mp": {
-     *     "weixin": {"unixVer": "5.33"},
-     *     "alipay": {"unixVer": "5.33"}
-     *   },
-     *   "web": {"unixVer": "5.33"}
-     * }
-     */
-    click: []
-  }>()
-  const handleClick = () => {
-    emit('click')
-    if (props.autoBack) {
-      uni.navigateBack({})
-    }
-  }
+	const emit = defineEmits<{
+		/**
+		 * @description 点击时触发，无参数；当 autoBack 为 true 时随后返回上一页
+		 * @uniPlatform {
+		 *   "app": {
+		 *     "android": {"unixVaporVer": "5.33"},
+		 *     "ios": {"unixVaporVer": "5.33"},
+		 *     "harmony": {"unixVaporVer": "5.33"}
+		 *   },
+		 *   "mp": {
+		 *     "weixin": {"unixVer": "5.33"},
+		 *     "alipay": {"unixVer": "5.33"}
+		 *   },
+		 *   "web": {"unixVer": "5.33"}
+		 * }
+		 */
+		click: []
+	}>()
+	const handleClick = () => {
+		emit('click')
+		if (props.autoBack) {
+			uni.navigateBack({})
+		}
+	}
 
-  // #ifdef WEB
-  function onKeydown(event: KeyboardEvent) {
-    if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
-    if (event.key == 'Enter' || event.key == ' ') {
-      event.preventDefault()
-      handleClick()
-    }
-  }
-  // #endif
+	// #ifdef WEB
+	function onKeydown(event: KeyboardEvent) {
+		if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
+		if (event.key == 'Enter' || event.key == ' ') {
+			event.preventDefault()
+			handleClick()
+		}
+	}
+	// #endif
 </script>
 
 <style>
-  .back-circle {
-    width: 28px;
-    height: 28px;
-    border-radius: 14px;
-    background-color: #b3b3b3;
-    justify-content: center;
-    align-items: center;
-    margin-left: calc(var(--uni-safe-area-inset-left, 0px) + 12px);
-    /* #ifdef MP */
-    margin-top: var(--status-bar-height);
-    /* #endif */
-    /* #ifdef APP */
-    margin-top: var(--uni-safe-area-inset-top);
-    /* #endif */
-    /* #ifdef WEB */
-    /* Web 顶部安全区通常为 0，额外留白 12px 避免按钮贴顶 */
-    margin-top: calc(var(--uni-safe-area-inset-top, 0px) + 12px);
-    /* #endif */
-  }
+	.back-circle {
+		width: 28px;
+		height: 28px;
+		border-radius: 14px;
+		background-color: #b3b3b3;
+		justify-content: center;
+		align-items: center;
+		margin-left: calc(var(--uni-safe-area-inset-left, 0px) + 12px);
+		/* #ifdef MP */
+		margin-top: var(--status-bar-height);
+		/* #endif */
+		/* #ifdef APP */
+		margin-top: var(--uni-safe-area-inset-top);
+		/* #endif */
+		/* #ifdef WEB */
+		/* Web 顶部安全区通常为 0，额外留白 12px 避免按钮贴顶 */
+		margin-top: calc(var(--uni-safe-area-inset-top, 0px) + 12px);
+		/* #endif */
+	}
 
-  /* 按下时的点击态：整体降低不透明度，兼容自定义背景色，不覆盖外部样式。 */
-  .back-circle-hover {
-    opacity: 0.8;
-  }
+	/* 按下时的点击态：整体降低不透明度，兼容自定义背景色，不覆盖外部样式。 */
+	.back-circle-hover {
+		opacity: 0.8;
+	}
 
-  /* #ifdef APP-IOS */
-  .back-circle-glass {
-    background-color: transparent;
-  }
-  /* #endif */
+	/* #ifdef APP-IOS */
+	.back-circle-glass {
+		background-color: transparent;
+	}
+	/* #endif */
 
-  /* Web 端鼠标悬浮态：轻微阴影 */
-  /* #ifdef WEB */
-  .back-circle {
-    cursor: pointer;
-    transition: box-shadow 0.15s ease;
-  }
+	/* Web 端鼠标悬浮态：轻微阴影 */
+	/* #ifdef WEB */
+	.back-circle {
+		cursor: pointer;
+		transition: box-shadow 0.15s ease;
+	}
 
-  .back-circle:hover {
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  }
-  /* #endif */
+	.back-circle:hover {
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+	}
+	/* #endif */
 
-  /* #ifdef WEB || MP */
-  .back-circle::after,
-  /* #endif */
-  .back-arrow {
-    font-family: uni-icon;
-    font-size: 18px;
-    line-height: 18px;
-    text-align: center;
-    /* back 字形右侧笔画较重，向左微调以实现视觉居中。 */
-    transform: translateX(-1px);
-    /* #ifdef APP */
-    color: #ffffff;
-    /* #endif */
-  }
+	/* #ifdef WEB || MP */
+	.back-circle::after,
+	/* #endif */
+	.back-arrow {
+		font-family: uni-icon;
+		font-size: 18px;
+		line-height: 18px;
+		text-align: center;
+		/* back 字形右侧笔画较重，向左微调以实现视觉居中。 */
+		transform: translateX(-1px);
+		/* #ifdef APP */
+		color: #ffffff;
+		/* #endif */
+	}
 
-  /* #ifdef WEB || MP */
-  /* 外部样式类的颜色由伪元素继承，不增加子节点。 */
-  .back-circle {
-    color: #ffffff;
-  }
+	/* #ifdef WEB || MP */
+	/* 外部样式类的颜色由伪元素继承，不增加子节点。 */
+	.back-circle {
+		color: #ffffff;
+	}
 
-  .back-circle::after {
-    content: '\e601';
-    color: inherit;
-  }
-  /* #endif */
+	.back-circle::after {
+		content: '\e601';
+		color: inherit;
+	}
+	/* #endif */
 
-  @media (prefers-color-scheme: dark) {
-    .back-circle {
-      background-color: rgba(80, 80, 80, 0.8);
-    }
+	@media (prefers-color-scheme: dark) {
+		.back-circle {
+			background-color: rgba(80, 80, 80, 0.8);
+		}
 
-    /* #ifdef WEB */
-    .back-circle:hover {
-      box-shadow: 0 1px 3px rgba(255, 255, 255, 0.1);
-    }
-    /* #endif */
+		/* #ifdef WEB */
+		.back-circle:hover {
+			box-shadow: 0 1px 3px rgba(255, 255, 255, 0.1);
+		}
+		/* #endif */
 
-  }
+	}
 
-  /* #ifdef APP-IOS */
-  .back-circle-duo {
-    width: 48px;
-    height: 48px;
-    border-radius: 24px;
-    background-color: transparent;
-  }
+	/* #ifdef APP-IOS */
+	.back-circle-duo {
+		width: 48px;
+		height: 48px;
+		border-radius: 24px;
+		background-color: transparent;
+	}
 
-  .back-arrow-duo {
-    font-size: 29px;
-    line-height: 29px;
-    color: #000000;
-  }
+	.back-arrow-duo {
+		font-size: 29px;
+		line-height: 29px;
+		color: #000000;
+	}
 
-  @media (prefers-color-scheme: dark) {
-    .back-arrow-duo {
-      color: #ffffff;
-    }
-  }
-  /* #endif */
+	@media (prefers-color-scheme: dark) {
+		.back-arrow-duo {
+			color: #ffffff;
+		}
+	}
+	/* #endif */
 </style>

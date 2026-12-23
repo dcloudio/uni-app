@@ -1,0 +1,9 @@
+.page { flex: 1; background-color: #f5f6f8; }
+.content {
+	padding: 16px;
+	/* 末组滚到底部后仍须完整显示在系统手势区上方。 */
+	padding-bottom: calc(var(--uni-safe-area-inset-bottom, 0px) + 16px);
+}
+.summary { padding: 12px; border-radius: 8px; background-color: #eff6ff; }
+.summary-title { font-size: 18px; line-height: 24px; font-weight: bold; color: #1e40af; }
+.description { font-size: 14px; line-height: 20px; color: #475569; margin-top: 8px; }

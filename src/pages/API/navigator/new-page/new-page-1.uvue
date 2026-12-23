@@ -1,79 +1,79 @@
 <template>
-  <page-head title="new-page-1" />
-  <!-- #ifndef (APP-ANDROID || APP-IOS) && !VUE3-VAPOR -->
-  <image style="width: 250px; height: 176px;" src="/static/shuijiao.jpg" mode="scaleToFill"></image>
-  <!-- #endif -->
-  <!-- #ifdef (APP-ANDROID || APP-IOS) && !VUE3-VAPOR -->
-  <share-element share-key="test-share-element-key">
-    <image style="width: 250px; height: 176px;" src="/static/shuijiao.jpg" mode="scaleToFill"></image>
-  </share-element>
-  <!-- #endif -->
-  <view class="uni-padding-wrap">
-    <text>onLoad 接收到参数</text>
-    <text>data: {{ data.data }}</text>
-    <!-- #ifdef APP-HARMONY || WEB || MP-WEIXIN || MP-ALIPAY -->
-    <button @tap="replyToOpener" class="uni-btn">通过 EventChannel 向上一页发送数据</button>
-    <!-- #endif -->
-    <button @tap="navigateBackWithDelta2" class="uni-btn">
+	<page-head title="new-page-1" />
+	<!-- #ifndef (APP-ANDROID || APP-IOS) && !VUE3-VAPOR -->
+	<image style="width: 250px; height: 176px;" src="/static/shuijiao.jpg" mode="scaleToFill"></image>
+	<!-- #endif -->
+	<!-- #ifdef (APP-ANDROID || APP-IOS) && !VUE3-VAPOR -->
+	<share-element share-key="test-share-element-key">
+		<image style="width: 250px; height: 176px;" src="/static/shuijiao.jpg" mode="scaleToFill"></image>
+	</share-element>
+	<!-- #endif -->
+	<view class="uni-padding-wrap">
+		<text>onLoad 接收到参数</text>
+		<text>data: {{ data.data }}</text>
+		<!-- #ifdef APP-HARMONY || WEB || MP-WEIXIN || MP-ALIPAY -->
+		<button @tap="replyToOpener" class="uni-btn">通过 EventChannel 向上一页发送数据</button>
+		<!-- #endif -->
+		<button @tap="navigateBackWithDelta2" class="uni-btn">
       回退到上上层页面
     </button>
-  </view>
+	</view>
 </template>
 
 <script setup lang="ts">
   
-  import { state } from '@/store/index.ts'
+	import { state } from '@/store/index.ts'
 
-  type DataType = {
-    data: string,
-  }
+	type DataType = {
+		data: string,
+	}
 
-  // #ifdef APP-HARMONY || WEB || MP-WEIXIN || MP-ALIPAY
-  const instance = getCurrentInstance()
-  const replyToOpener = () => {
-    instance?.proxy?.getOpenerEventChannel().emit('reply', 'Hello from new-page-1')
-  }
-  // #endif
+	// #ifdef APP-HARMONY || WEB || MP-WEIXIN || MP-ALIPAY
+	const instance = getCurrentInstance()
+	const replyToOpener = () => {
+		instance?.proxy?.getOpenerEventChannel().emit('reply', 'Hello from new-page-1')
+	}
+	// #endif
 
-  const checked = ref(false)
-  const data = reactive({
-    data: '',
-  } as DataType)
+	const checked = ref(false)
+	const data = reactive({
+		data: '',
+	} as DataType)
 
-  function getLifeCycleNum() : number {
-    return state.lifeCycleNum
-  }
+	function getLifeCycleNum() : number {
+		return state.lifeCycleNum
+	}
 
-  function navigateBackWithDelta2() {
-    uni.navigateBack({
-      delta: 2,
-      success() {
-        console.log('回退上上层页面成功')
-      },
-      fail(error) {
-        console.warn(`回退上上层页面失败: ${error.errMsg}`)
-      },
-    })
-  }
+	function navigateBackWithDelta2() {
+		uni.navigateBack({
+			delta: 2,
+			success() {
+				console.log('回退上上层页面成功')
+			},
+			fail(error) {
+				console.warn(`回退上上层页面失败: ${error.errMsg}`)
+			},
+		})
+	}
 
-  function navigateToOnLoadWithType(type : string, autoTest : boolean) {
-    const autoTestParam = autoTest ? '&autoTest=true' : ''
-    uni.navigateTo({
-      url: `/pages/API/navigator/new-page/onLoad?type=${type}${autoTestParam}`,
-    })
-  }
+	function navigateToOnLoadWithType(type : string, autoTest : boolean) {
+		const autoTestParam = autoTest ? '&autoTest=true' : ''
+		uni.navigateTo({
+			url: `/pages/API/navigator/new-page/onLoad?type=${type}${autoTestParam}`,
+		})
+	}
 
-  onLoad((options : OnLoadOptions) => {
-    if (options['data'] != null) {
-      data.data = options['data']!
-    }
-  })
+	onLoad((options : OnLoadOptions) => {
+		if (options['data'] != null) {
+			data.data = options['data']!
+		}
+	})
 
-  defineExpose({
-    // #ifdef APP-HARMONY || WEB || MP-WEIXIN || MP-ALIPAY
-    replyToOpener,
-    // #endif
-    data,
-    navigateToOnLoadWithType
-  })
+	defineExpose({
+		// #ifdef APP-HARMONY || WEB || MP-WEIXIN || MP-ALIPAY
+		replyToOpener,
+		// #endif
+		data,
+		navigateToOnLoadWithType
+	})
 </script>

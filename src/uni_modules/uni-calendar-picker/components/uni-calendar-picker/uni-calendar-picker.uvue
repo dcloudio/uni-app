@@ -41,7 +41,7 @@
 			tabindex="-1"
 			<!-- #endif -->
 		>
-			<view v-if="!anchoredMode || props.confirm" class="cp-header" ref="headerRef" @touchstart="onHeaderTouchStart" @touchmove="onHeaderTouchMove"
+			<view v-if="hasHeader()" class="cp-header" ref="headerRef" @touchstart="onHeaderTouchStart" @touchmove="onHeaderTouchMove"
 				@touchend="onTouchEnd" @touchcancel="onTouchEnd">
 				<view class="cp-close" style="position: absolute; left: 0; top: 0; bottom: 0; z-index: 2;" :class="[props.cancelClass, props.confirm ? 'cp-close-cancel' : '']" @click="close"
 					<!-- #ifdef WEB -->
@@ -1157,6 +1157,10 @@ const hasRangeSlots = computed<boolean>(() : boolean => {
 	return hasStartSlot.value || hasEndSlot.value
 })
 
+const hasTitleSlot = computed<boolean>(() : boolean => {
+	return slots['title'] != null
+})
+
 // 日历是否需要三段式单元格布局（日期附加文字或范围首尾标签），与日历视图内部的判断保持一致
 const hasCellLayout = computed<boolean>(() : boolean => {
 	if (props.dayExtras.length > 0) {
@@ -1569,7 +1573,7 @@ function fallbackContentHeight() : number {
 }
 
 function hasHeader() : boolean {
-	return !anchoredMode.value || props.confirm
+	return !anchoredMode.value || props.confirm || hasTitleSlot.value
 }
 
 function fallbackChromeHeight() : number {

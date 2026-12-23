@@ -109,7 +109,7 @@
 </script>
 
 <style>
-  @import '../../../common/uni-ui-common.css';
+	@import '../../../common/uni-ui-common.css';
 page {
 		padding: 0px;
 		background-color: var(--uni-page-bg, #ffffff);

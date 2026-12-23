@@ -30,22 +30,22 @@
 </template>
 
 <script setup lang="ts">
-  /**
-   * Badge 数字角标
-   * @description 数字角标（徽章）组件
-   * @uniPlatform {
-   *   "app": {
-   *     "android": {"unixVaporVer": "5.21"},
-   *     "ios": {"unixVaporVer": "5.11"},
-   *     "harmony": {"unixVaporVer": "5.07"}
-   *   },
-   *   "mp": {
-   *     "weixin": {"unixVer": "5.08"},
-   *     "alipay": {"unixVer": "5.31"}
-   *   },
-   *   "web": {"unixVer": "5.07"}
-   * }
-   */
+	/**
+	 * Badge 数字角标
+	 * @description 数字角标（徽章）组件
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": {"unixVaporVer": "5.21"},
+	 *     "ios": {"unixVaporVer": "5.11"},
+	 *     "harmony": {"unixVaporVer": "5.07"}
+	 *   },
+	 *   "mp": {
+	 *     "weixin": {"unixVer": "5.08"},
+	 *     "alipay": {"unixVer": "5.31"}
+	 *   },
+	 *   "web": {"unixVer": "5.07"}
+	 * }
+	 */
 	// 禁用自动属性继承，手动控制属性绑定位置
 	defineOptions({
 		inheritAttrs: false,
@@ -120,7 +120,7 @@
 	// TODO 这种判断方式的性能有待商榷，这利用了模板的隐式转换
 	const hasDefaultSlot = computed(() => {
 		// console.log('slot: ',slots['default']);
-	  return slots['default'] != null;
+		return slots['default'] != null;
 	});
 </script>
 

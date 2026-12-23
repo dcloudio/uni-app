@@ -157,7 +157,7 @@
 <style>
 	page {
 		padding: 6px;
-  }
+	}
 
 	.margin-v {
 		margin: 5px 0;
@@ -227,21 +227,21 @@
 
 	/* 右侧提示文字容器 */
 	.end-tip {
-	    position: absolute;
-	    right: 40px;      /* 距离最右侧留点边距 */
-	    bottom: 20px;
-	    display: flex;
-	    flex-direction: column;
-	    align-items: flex-end;
+			position: absolute;
+			right: 40px;      /* 距离最右侧留点边距 */
+			bottom: 20px;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-end;
 	}
 	.end-tip-text {
-	    font-size: 24px;
-	    font-weight: bold;
-	    color: #333;      /* 尾部通常是黄色区域，用深色字更清晰 */
+			font-size: 24px;
+			font-weight: bold;
+			color: #333;      /* 尾部通常是黄色区域，用深色字更清晰 */
 	}
 	.end-tip-sub {
-	    font-size: 12px;
-	    color: #666;
-	    margin-top: 4px;
+			font-size: 12px;
+			color: #666;
+			margin-top: 4px;
 	}
 </style>

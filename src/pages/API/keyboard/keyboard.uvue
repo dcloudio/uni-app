@@ -1,61 +1,61 @@
 <template>
-  <view class="container">
-    <view class="input-section">
-      <input id="uni-input-box" class="input-box" type="text" v-model="data.inputValue"
-        placeholder="点击输入框显示键盘" :focus="data.isFocus" :hold-keyboard="true"
-        @focus="data.isFocus = true" @blur="data.isFocus = false" />
-      <textarea id="uni-textarea-box" class="input-box textarea-box" placeholder="Textarea 多行输入"
-        :focus="data.textareaFocus" :adjust-position="false" :hold-keyboard="true"
-        @focus="data.textareaFocus = true" @blur="data.textareaFocus = false" />
-      <!-- #ifdef APP -->
-      <web-view id="keyboard-webview" class="keyboard-webview" src="/hybrid/html/keyboard-input.html"
-        @load="data.webViewReady = true" />
-      <!-- #endif -->
-      <button class="hide-button" @click="hideKeyboard">隐藏键盘</button>
-    </view>
-    <!-- #ifdef APP -->
-    <text class="test-description">分别点击下方三个输入框，键盘应弹出，底部按钮随键盘上移。点击“隐藏键盘”后，按钮应回到原位，键盘高度归零。</text>
-    <!-- #endif -->
-    <!-- #ifndef APP -->
-    <text class="test-description">分别点击下方两个输入框，应能正常输入。点击“隐藏键盘”后，输入框应失去焦点。</text>
-    <!-- #endif -->
-    <view class="status-section">
-      <!-- #ifdef WEB -->
-      <text class="info-text">Web 端不支持监听键盘高度和动画</text>
-      <!-- #endif -->
-      <!-- #ifndef WEB -->
-      <text class="info-text">键盘高度: {{data.keyboardHeight}}px</text>
-      <text class="info-text">键盘状态: {{data.keyboardStatus}}</text>
-      <!-- #endif -->
-      <!-- #ifdef APP -->
-      <button id="toggle-keyboard-details" class="details-toggle" size="mini" @click="showDetails = !showDetails">{{ showDetails ? '隐藏动画状态' : '查看动画状态' }}</button>
-      <view v-if="showDetails" id="keyboard-details" class="animation-details">
-        <text class="info-text">动画：{{keyboardAnimationData.keyboardAnimationState}}</text>
-        <text class="info-text">动画高度：{{keyboardAnimationData.keyboardAnimationHeight}}px</text>
-        <text class="info-text">事件数：{{keyboardAnimationData.keyboardAnimationEventCount}}</text>
-        <text class="info-text">最近事件：{{keyboardAnimationData.keyboardAnimationLog}}</text>
-      </view>
-      <!-- #endif -->
-    </view>
-  </view>
-  <!-- #ifdef APP -->
-  <view id="keyboard-animation-panel" class="keyboard-panel" :style="keyboardPanelStyle">
-    <button id="keyboard-composer-hint" size="mini" @click="data.isFocus = true">键盘跟随动画</button>
-    <button id="keyboard-dismiss" size="mini" @click="hideKeyboard">收起键盘</button>
-  </view>
-  <!-- #endif -->
+	<view class="container">
+		<view class="input-section">
+			<input id="uni-input-box" class="input-box" type="text" v-model="data.inputValue"
+				placeholder="点击输入框显示键盘" :focus="data.isFocus" :hold-keyboard="true"
+				@focus="data.isFocus = true" @blur="data.isFocus = false" />
+			<textarea id="uni-textarea-box" class="input-box textarea-box" placeholder="Textarea 多行输入"
+				:focus="data.textareaFocus" :adjust-position="false" :hold-keyboard="true"
+				@focus="data.textareaFocus = true" @blur="data.textareaFocus = false" />
+			<!-- #ifdef APP -->
+			<web-view id="keyboard-webview" class="keyboard-webview" src="/hybrid/html/keyboard-input.html"
+				@load="data.webViewReady = true" />
+			<!-- #endif -->
+			<button class="hide-button" @click="hideKeyboard">隐藏键盘</button>
+		</view>
+		<!-- #ifdef APP -->
+		<text class="test-description">分别点击下方三个输入框，键盘应弹出，底部按钮随键盘上移。点击“隐藏键盘”后，按钮应回到原位，键盘高度归零。</text>
+		<!-- #endif -->
+		<!-- #ifndef APP -->
+		<text class="test-description">分别点击下方两个输入框，应能正常输入。点击“隐藏键盘”后，输入框应失去焦点。</text>
+		<!-- #endif -->
+		<view class="status-section">
+			<!-- #ifdef WEB -->
+			<text class="info-text">Web 端不支持监听键盘高度和动画</text>
+			<!-- #endif -->
+			<!-- #ifndef WEB -->
+			<text class="info-text">键盘高度: {{data.keyboardHeight}}px</text>
+			<text class="info-text">键盘状态: {{data.keyboardStatus}}</text>
+			<!-- #endif -->
+			<!-- #ifdef APP -->
+			<button id="toggle-keyboard-details" class="details-toggle" size="mini" @click="showDetails = !showDetails">{{ showDetails ? '隐藏动画状态' : '查看动画状态' }}</button>
+			<view v-if="showDetails" id="keyboard-details" class="animation-details">
+				<text class="info-text">动画：{{keyboardAnimationData.keyboardAnimationState}}</text>
+				<text class="info-text">动画高度：{{keyboardAnimationData.keyboardAnimationHeight}}px</text>
+				<text class="info-text">事件数：{{keyboardAnimationData.keyboardAnimationEventCount}}</text>
+				<text class="info-text">最近事件：{{keyboardAnimationData.keyboardAnimationLog}}</text>
+			</view>
+			<!-- #endif -->
+		</view>
+	</view>
+	<!-- #ifdef APP -->
+	<view id="keyboard-animation-panel" class="keyboard-panel" :style="keyboardPanelStyle">
+		<button id="keyboard-composer-hint" size="mini" @click="data.isFocus = true">键盘跟随动画</button>
+		<button id="keyboard-dismiss" size="mini" @click="hideKeyboard">收起键盘</button>
+	</view>
+	<!-- #endif -->
 </template>
 
 <script setup lang="ts">
 
 // 使用reactive包装数据，便于自动化测试获取
 const data = reactive({
-  inputValue: '',
-  isFocus: false,
-  textareaFocus: false,
-  webViewReady: false,
-  keyboardHeight: 0,
-  keyboardStatus: '未显示',
+	inputValue: '',
+	isFocus: false,
+	textareaFocus: false,
+	webViewReady: false,
+	keyboardHeight: 0,
+	keyboardStatus: '未显示',
 })
 
 // #ifdef APP
@@ -63,132 +63,132 @@ const showDetails = ref(true)
 let keyboardHeightChangeId : number | null = null
 const keyboardBottomSafeArea = uni.getWindowInfo().safeAreaInsets.bottom
 const keyboardAnimationData = reactive({
-  keyboardAnimationHeight: 0,
-  keyboardAnimationState: '未开始',
-  keyboardAnimationEventCount: 0,
-  keyboardAnimationLog: '无'
+	keyboardAnimationHeight: 0,
+	keyboardAnimationState: '未开始',
+	keyboardAnimationEventCount: 0,
+	keyboardAnimationLog: '无'
 })
 const keyboardPanelStyle = computed(() => ({
-  bottom: `${keyboardBottomSafeArea}px`,
-  // 面板原本已位于安全区上方，不重复计算安全区；回调已平滑，无需再加 transition。
-  transform: `translateY(-${Math.max(0, keyboardAnimationData.keyboardAnimationHeight - keyboardBottomSafeArea)}px)`
+	bottom: `${keyboardBottomSafeArea}px`,
+	// 面板原本已位于安全区上方，不重复计算安全区；回调已平滑，无需再加 transition。
+	transform: `translateY(-${Math.max(0, keyboardAnimationData.keyboardAnimationHeight - keyboardBottomSafeArea)}px)`
 }))
 
 function getKeyboardPanelBottom() : number {
-  return uni.getElementById('keyboard-animation-panel')?.getBoundingClientRect()?.bottom ?? -1
+	return uni.getElementById('keyboard-animation-panel')?.getBoundingClientRect()?.bottom ?? -1
 }
 
 const keyboardAnimationChangeCallback = (res : OnKeyboardAnimationChangeCallbackResult) => {
-  keyboardAnimationData.keyboardAnimationHeight = res.height;
-  keyboardAnimationData.keyboardAnimationState = res.state;
-  keyboardAnimationData.keyboardAnimationEventCount += 1;
-  keyboardAnimationData.keyboardAnimationLog = `${res.state}:${res.height.toFixed(1)}`;
+	keyboardAnimationData.keyboardAnimationHeight = res.height;
+	keyboardAnimationData.keyboardAnimationState = res.state;
+	keyboardAnimationData.keyboardAnimationEventCount += 1;
+	keyboardAnimationData.keyboardAnimationLog = `${res.state}:${res.height.toFixed(1)}`;
 };
 // #endif
 
 function hideKeyboard() {
-  data.isFocus = false;
-  data.textareaFocus = false;
-  // #ifndef WEB
-  uni.hideKeyboard();
-  // #endif
+	data.isFocus = false;
+	data.textareaFocus = false;
+	// #ifndef WEB
+	uni.hideKeyboard();
+	// #endif
 }
 
 // #ifndef WEB
 onReady(() => {
-  // 监听键盘高度变化
-  const keyboardHeightChangeCallback = (res : OnKeyboardHeightChangeCallbackResult) => {
-    data.keyboardHeight = res.height;
-    data.keyboardStatus = res.height > 0 ? '显示中' : '已隐藏';
-  };
-  // #ifdef APP
-  keyboardHeightChangeId = uni.onKeyboardHeightChange(keyboardHeightChangeCallback);
-  uni.onKeyboardAnimationChange(keyboardAnimationChangeCallback);
-  // #endif
-  // #ifndef APP
-  uni.onKeyboardHeightChange(keyboardHeightChangeCallback);
-  // #endif
+	// 监听键盘高度变化
+	const keyboardHeightChangeCallback = (res : OnKeyboardHeightChangeCallbackResult) => {
+		data.keyboardHeight = res.height;
+		data.keyboardStatus = res.height > 0 ? '显示中' : '已隐藏';
+	};
+	// #ifdef APP
+	keyboardHeightChangeId = uni.onKeyboardHeightChange(keyboardHeightChangeCallback);
+	uni.onKeyboardAnimationChange(keyboardAnimationChangeCallback);
+	// #endif
+	// #ifndef APP
+	uni.onKeyboardHeightChange(keyboardHeightChangeCallback);
+	// #endif
 })
 
 onUnload(() => {
-  // 页面卸载时移除监听
-  // #ifdef APP
-  if (keyboardHeightChangeId != null) {
-    uni.offKeyboardHeightChange(keyboardHeightChangeId);
-    keyboardHeightChangeId = null;
-  }
-  uni.offKeyboardAnimationChange(keyboardAnimationChangeCallback);
-  // #endif
-  // #ifndef APP
-  uni.offKeyboardHeightChange();
-  // #endif
+	// 页面卸载时移除监听
+	// #ifdef APP
+	if (keyboardHeightChangeId != null) {
+		uni.offKeyboardHeightChange(keyboardHeightChangeId);
+		keyboardHeightChangeId = null;
+	}
+	uni.offKeyboardAnimationChange(keyboardAnimationChangeCallback);
+	// #endif
+	// #ifndef APP
+	uni.offKeyboardHeightChange();
+	// #endif
 })
 // #endif
 
 defineExpose({
-  data,
-  // #ifdef APP
-  keyboardAnimationData,
-  keyboardBottomSafeArea,
-  getKeyboardPanelBottom,
-  // #endif
-  hideKeyboard
+	data,
+	// #ifdef APP
+	keyboardAnimationData,
+	keyboardBottomSafeArea,
+	getKeyboardPanelBottom,
+	// #endif
+	hideKeyboard
 })
 </script>
 
 <style>
 .container {
-  padding: 20px;
+	padding: 20px;
 }
 .input-section {
-  margin-bottom: 20px;
+	margin-bottom: 20px;
 }
 .test-description {
-  margin-bottom: 20px;
-  font-size: 13px;
-  line-height: 20px;
-  color: #8a8f98;
+	margin-bottom: 20px;
+	font-size: 13px;
+	line-height: 20px;
+	color: #8a8f98;
 }
 .input-box {
-  width: 100%;
-  height: 40px;
-  padding: 0 10px;
-  margin-bottom: 10px;
-  box-sizing: border-box;
-  border: 1px solid var(--border-color, #ccc);
-  border-radius: 4px;
-  color: var(--text-color, #333);
+	width: 100%;
+	height: 40px;
+	padding: 0 10px;
+	margin-bottom: 10px;
+	box-sizing: border-box;
+	border: 1px solid var(--border-color, #ccc);
+	border-radius: 4px;
+	color: var(--text-color, #333);
 }
 .textarea-box {
-  height: 64px;
-  padding: 8px 10px;
+	height: 64px;
+	padding: 8px 10px;
 }
 .keyboard-webview {
-  flex: none;
-  height: 48px;
-  margin-bottom: 10px;
+	flex: none;
+	height: 48px;
+	margin-bottom: 10px;
 }
 .hide-button {
-  background-color: #007aff;
-  color: #fff;
+	background-color: #007aff;
+	color: #fff;
 }
 .status-section {
-  margin-top: 20px;
+	margin-top: 20px;
 }
 .info-text {
-  margin-bottom: 10px;
-  font-size: 16px;
-  color: var(--text-color, #333);
+	margin-bottom: 10px;
+	font-size: 16px;
+	color: var(--text-color, #333);
 }
 .details-toggle {
-  margin: 4px 0 10px;
+	margin: 4px 0 10px;
 }
 .keyboard-panel {
-  position: absolute;
-  left: 0;
-  right: 0;
-  flex-direction: row;
-  padding: 10px 16px;
-  background-color: var(--page-background-color, #efeff4);
+	position: absolute;
+	left: 0;
+	right: 0;
+	flex-direction: row;
+	padding: 10px 16px;
+	background-color: var(--page-background-color, #efeff4);
 }
 </style>

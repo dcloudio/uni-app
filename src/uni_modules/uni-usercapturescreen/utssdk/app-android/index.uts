@@ -63,12 +63,12 @@ class ScreenFileObserver extends FileObserver {
 	* 开启截图监听
 	*/
 export const onUserCaptureScreen : OnUserCaptureScreen = function (callback : UserCaptureScreenCallback | null) {
-  	let permissions = new Array<string>()
+		let permissions = new Array<string>()
 	if (UTSAndroid.getAppContext()!.getApplicationInfo().targetSdkVersion >= 33) {
 		permissions.push("android.permission.READ_MEDIA_IMAGES")
 	} else {
-    	permissions.push("android.permission.READ_EXTERNAL_STORAGE")
-  	}
+			permissions.push("android.permission.READ_EXTERNAL_STORAGE")
+		}
 	// 检查相关权限是否已授予
 	if (!UTSAndroid.checkSystemPermissionGranted(UTSAndroid.getUniActivity()!, permissions)) {
 		// 无权限，申请权限，授权成功后自动开启监听

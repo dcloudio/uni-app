@@ -1,123 +1,123 @@
 <template>
-  <!--
-    alpha-5.08 起（release-5.14 及之后）iOS web-view 的
-    ios-allows-inline-media-playback 默认值为 false，且不再自动向网页 video 注入 playsinline。
-    该属性只在 web-view 创建时读取，需要在首次渲染前根据平台完成设置；需要稳定内联显示摄像头预览时应显式设置为 true。
-  -->
-  <web-view id="web-view" ref="web-view" class="web-view" src="/hybrid/html/local.html"
-    :ios-allows-inline-media-playback="isInline" @message="message" @error="error" @loading="loading" @load="load"
-    @download="download">
-  </web-view>
-  <button @click="evalJS">evalJS</button>
-  <!-- #ifdef APP-ANDROID || APP-IOS -->
-  <view class="safe-area-inset-bottom"></view>
-  <!-- #endif -->
+	<!--
+		alpha-5.08 起（release-5.14 及之后）iOS web-view 的
+		ios-allows-inline-media-playback 默认值为 false，且不再自动向网页 video 注入 playsinline。
+		该属性只在 web-view 创建时读取，需要在首次渲染前根据平台完成设置；需要稳定内联显示摄像头预览时应显式设置为 true。
+	-->
+	<web-view id="web-view" ref="web-view" class="web-view" src="/hybrid/html/local.html"
+		:ios-allows-inline-media-playback="isInline" @message="message" @error="error" @loading="loading" @load="load"
+		@download="download">
+	</web-view>
+	<button @click="evalJS">evalJS</button>
+	<!-- #ifdef APP-ANDROID || APP-IOS -->
+	<view class="safe-area-inset-bottom"></view>
+	<!-- #endif -->
 </template>
 
 <script setup lang="ts">
-  type DataType = {
-    loadError: boolean,
-    loadFinish: boolean,
-    // 自动化测试
-    autoTest: boolean,
-    eventMessage: UTSJSONObject | null,
-    eventDownload: UTSJSONObject | null,
-  }
+	type DataType = {
+		loadError: boolean,
+		loadFinish: boolean,
+		// 自动化测试
+		autoTest: boolean,
+		eventMessage: UTSJSONObject | null,
+		eventDownload: UTSJSONObject | null,
+	}
 
-  // ios-allows-inline-media-playback 仅在 iOS 生效，且只在组件创建时读取一次
-  const isInline = ref(true)
-  // #ifdef APP-IOS
-  isInline.value = uni.getDeviceInfo().deviceType != 'pad'
-  // #endif
+	// ios-allows-inline-media-playback 仅在 iOS 生效，且只在组件创建时读取一次
+	const isInline = ref(true)
+	// #ifdef APP-IOS
+	isInline.value = uni.getDeviceInfo().deviceType != 'pad'
+	// #endif
 
-  // 使用reactive避免ref数据在自动化测试中无法访问
-  const data = reactive({
-    loadError: false,
-    loadFinish: false,
-    // 自动化测试
-    autoTest: false,
-    eventMessage: null as UTSJSONObject | null,
-    eventDownload: null as UTSJSONObject | null,
-  } as DataType)
+	// 使用reactive避免ref数据在自动化测试中无法访问
+	const data = reactive({
+		loadError: false,
+		loadFinish: false,
+		// 自动化测试
+		autoTest: false,
+		eventMessage: null as UTSJSONObject | null,
+		eventDownload: null as UTSJSONObject | null,
+	} as DataType)
 
-  function evalJS() {
-    const webview = uni.getElementById('web-view') as UniWebViewElement
-    webview.evalJS('postMessage("evalJS")')
-  }
+	function evalJS() {
+		const webview = uni.getElementById('web-view') as UniWebViewElement
+		webview.evalJS('postMessage("evalJS")')
+	}
 
-  function message(event : UniWebViewMessageEvent) {
-    console.log(JSON.stringify(event.detail));
-    let contentStr = JSON.stringify(event.detail);
-    // #ifdef APP-IOS
-    contentStr = JSON.stringify(event.detail.data[0]);
-    // #endif
-    uni.showModal({
-      content: contentStr,
-      showCancel: false
-    });
-    if (data.autoTest) {
-      data.eventMessage = {
-        "tagName": event.target?.tagName,
-        "uniTagName": event.target?.uniTagName,
-        "type": event.type,
-        "data": event.detail.data
-      };
-    }
-  }
+	function message(event : UniWebViewMessageEvent) {
+		console.log(JSON.stringify(event.detail));
+		let contentStr = JSON.stringify(event.detail);
+		// #ifdef APP-IOS
+		contentStr = JSON.stringify(event.detail.data[0]);
+		// #endif
+		uni.showModal({
+			content: contentStr,
+			showCancel: false
+		});
+		if (data.autoTest) {
+			data.eventMessage = {
+				"tagName": event.target?.tagName,
+				"uniTagName": event.target?.uniTagName,
+				"type": event.type,
+				"data": event.detail.data
+			};
+		}
+	}
 
-  function error(event : UniWebViewErrorEvent) {
-    // loadError.value = true
-    console.log(JSON.stringify(event.detail));
-  }
+	function error(event : UniWebViewErrorEvent) {
+		// loadError.value = true
+		console.log(JSON.stringify(event.detail));
+	}
 
-  function loading(event : UniWebViewLoadingEvent) {
-    console.log(JSON.stringify(event.detail));
-  }
+	function loading(event : UniWebViewLoadingEvent) {
+		console.log(JSON.stringify(event.detail));
+	}
 
-  function load(event : UniWebViewLoadEvent) {
-    data.loadFinish = true;
-    console.log(JSON.stringify(event.detail));
-  }
+	function load(event : UniWebViewLoadEvent) {
+		data.loadFinish = true;
+		console.log(JSON.stringify(event.detail));
+	}
 
-  function download(event : UniWebViewDownloadEvent) {
-    console.log(JSON.stringify(event.detail));
-    if (data.autoTest) {
-      const arr = event.detail.userAgent.split(' ');
-      data.eventDownload = {
-        "tagName": event.target?.tagName,
-        "uniTagName": event.target?.uniTagName,
-        "type": event.type,
-        "url": event.detail.url,
-        "userAgent": arr[arr.length - 1],
-        "contentDisposition": event.detail.contentDisposition,
-        "mimetype": event.detail.mimetype,
-        "isContentLengthValid": Math.trunc(event.detail.contentLength / 1024 / 1024) > 1
-      };
-    }
-  }
+	function download(event : UniWebViewDownloadEvent) {
+		console.log(JSON.stringify(event.detail));
+		if (data.autoTest) {
+			const arr = event.detail.userAgent.split(' ');
+			data.eventDownload = {
+				"tagName": event.target?.tagName,
+				"uniTagName": event.target?.uniTagName,
+				"type": event.type,
+				"url": event.detail.url,
+				"userAgent": arr[arr.length - 1],
+				"contentDisposition": event.detail.contentDisposition,
+				"mimetype": event.detail.mimetype,
+				"isContentLengthValid": Math.trunc(event.detail.contentLength / 1024 / 1024) > 1
+			};
+		}
+	}
 
-  // 自动化测试
-  function testEventDownload() {
-    uni.createWebViewContext('web-view')?.evalJS("document.getElementsByTagName('a')[0].click()");
-  }
+	// 自动化测试
+	function testEventDownload() {
+		uni.createWebViewContext('web-view')?.evalJS("document.getElementsByTagName('a')[0].click()");
+	}
 
-  function testEventMessage() {
-    uni.createWebViewContext('web-view')?.evalJS("document.getElementById('postMessage').click()");
-  }
+	function testEventMessage() {
+		uni.createWebViewContext('web-view')?.evalJS("document.getElementById('postMessage').click()");
+	}
 
-  defineExpose({
-    data,
-    testEventDownload,
-    testEventMessage
-  })
+	defineExpose({
+		data,
+		testEventDownload,
+		testEventMessage
+	})
 </script>
 
 <style>
-  .web-view {
-    flex: 1;
-  }
+	.web-view {
+		flex: 1;
+	}
 
-  .safe-area-inset-bottom {
-    height: var(--uni-safe-area-inset-bottom);
-  }
+	.safe-area-inset-bottom {
+		height: var(--uni-safe-area-inset-bottom);
+	}
 </style>

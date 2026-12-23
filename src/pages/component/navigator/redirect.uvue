@@ -1,5 +1,5 @@
 <template>
-  <page-head :title="title"></page-head>
+	<page-head :title="title"></page-head>
 </template>
 
 <script setup lang="ts">

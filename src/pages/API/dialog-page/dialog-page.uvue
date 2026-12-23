@@ -1,554 +1,554 @@
 <template>
-  <page-intro content="本页演示 dialog 弹窗与页面信息：展示 pageBody、safeAreaInsets、窗口尺寸等；通过按钮跳转下一页、打开各 dialog 示例（含错误路径、triggerParentHide、页面样式等）。"></page-intro>
-  <view class="uni-padding-wrap">
-    <view class="uni-common-mt flex-row" v-if="data.pageBody != null"><text class="dialog-page-text">pageBody: {</text>
-      <text class="dialog-page-text">top: </text><text id="page-body-top" class="dialog-page-text">{{data.pageBody!.top}}</text><text class="dialog-page-text">,</text>
-      <text class="dialog-page-text">right: </text><text id="page-body-right" class="dialog-page-text">{{data.pageBody!.right}}</text><text class="dialog-page-text">,</text>
-      <text class="dialog-page-text">bottom: </text><text id="page-body-bottom" class="dialog-page-text">{{data.pageBody!.bottom}}</text><text class="dialog-page-text">,</text>
-      <text class="dialog-page-text">left: </text><text id="page-body-left" class="dialog-page-text">{{data.pageBody!.left}}</text><text class="dialog-page-text">,</text>
-      <text class="dialog-page-text">width: </text><text id="page-body-width" class="dialog-page-text">{{data.pageBody!.width}}</text><text class="dialog-page-text">,</text>
-      <text class="dialog-page-text">height: </text><text id="page-body-height" class="dialog-page-text">{{data.pageBody!.height}}</text>
-      <text class="dialog-page-text">}</text>
-    </view>
-    <view class="uni-common-mt flex-row" v-if="data.safeAreaInsets != null"><text class="dialog-page-text">safeAreaInsets: {</text>
-      <text class="dialog-page-text">top: </text><text id="page-safe-area-insets-top" class="dialog-page-text">{{data.safeAreaInsets!.top}}</text><text class="dialog-page-text">,</text>
-      <text class="dialog-page-text">right: </text><text id="page-safe-area-insets-right" class="dialog-page-text">{{data.safeAreaInsets!.right}}</text><text class="dialog-page-text">,</text>
-      <text class="dialog-page-text">bottom: </text><text id="page-safe-area-insets-bottom" class="dialog-page-text">{{data.safeAreaInsets!.bottom}}</text><text class="dialog-page-text">,</text>
-      <text class="dialog-page-text">left: </text><text id="page-safe-area-insets-left" class="dialog-page-text">{{data.safeAreaInsets!.left}}</text><text class="dialog-page-text">}</text>
-    </view>
-    <view class="uni-common-mt flex-row" v-if="data.width != null"><text class="dialog-page-text">width: </text><text id="page-width" class="dialog-page-text">{{data.width!}}</text>
-    </view>
-    <view class="uni-common-mt flex-row" v-if="data.height != null"><text class="dialog-page-text">height: </text><text id="page-height" class="dialog-page-text">{{data.height!}}</text>
-    </view>
-    <view class="uni-common-mt flex-row" v-if="data.statusBarHeight != null"><text class="dialog-page-text">statusBarHeight: </text><text id="page-statusBarHeight" class="dialog-page-text">{{data.statusBarHeight!}}</text>
-    </view>
-    <button class="uni-common-mt" id="go-next-page" @click="goNextPage">
+	<page-intro content="本页演示 dialog 弹窗与页面信息：展示 pageBody、safeAreaInsets、窗口尺寸等；通过按钮跳转下一页、打开各 dialog 示例（含错误路径、triggerParentHide、页面样式等）。"></page-intro>
+	<view class="uni-padding-wrap">
+		<view class="uni-common-mt flex-row" v-if="data.pageBody != null"><text class="dialog-page-text">pageBody: {</text>
+			<text class="dialog-page-text">top: </text><text id="page-body-top" class="dialog-page-text">{{data.pageBody!.top}}</text><text class="dialog-page-text">,</text>
+			<text class="dialog-page-text">right: </text><text id="page-body-right" class="dialog-page-text">{{data.pageBody!.right}}</text><text class="dialog-page-text">,</text>
+			<text class="dialog-page-text">bottom: </text><text id="page-body-bottom" class="dialog-page-text">{{data.pageBody!.bottom}}</text><text class="dialog-page-text">,</text>
+			<text class="dialog-page-text">left: </text><text id="page-body-left" class="dialog-page-text">{{data.pageBody!.left}}</text><text class="dialog-page-text">,</text>
+			<text class="dialog-page-text">width: </text><text id="page-body-width" class="dialog-page-text">{{data.pageBody!.width}}</text><text class="dialog-page-text">,</text>
+			<text class="dialog-page-text">height: </text><text id="page-body-height" class="dialog-page-text">{{data.pageBody!.height}}</text>
+			<text class="dialog-page-text">}</text>
+		</view>
+		<view class="uni-common-mt flex-row" v-if="data.safeAreaInsets != null"><text class="dialog-page-text">safeAreaInsets: {</text>
+			<text class="dialog-page-text">top: </text><text id="page-safe-area-insets-top" class="dialog-page-text">{{data.safeAreaInsets!.top}}</text><text class="dialog-page-text">,</text>
+			<text class="dialog-page-text">right: </text><text id="page-safe-area-insets-right" class="dialog-page-text">{{data.safeAreaInsets!.right}}</text><text class="dialog-page-text">,</text>
+			<text class="dialog-page-text">bottom: </text><text id="page-safe-area-insets-bottom" class="dialog-page-text">{{data.safeAreaInsets!.bottom}}</text><text class="dialog-page-text">,</text>
+			<text class="dialog-page-text">left: </text><text id="page-safe-area-insets-left" class="dialog-page-text">{{data.safeAreaInsets!.left}}</text><text class="dialog-page-text">}</text>
+		</view>
+		<view class="uni-common-mt flex-row" v-if="data.width != null"><text class="dialog-page-text">width: </text><text id="page-width" class="dialog-page-text">{{data.width!}}</text>
+		</view>
+		<view class="uni-common-mt flex-row" v-if="data.height != null"><text class="dialog-page-text">height: </text><text id="page-height" class="dialog-page-text">{{data.height!}}</text>
+		</view>
+		<view class="uni-common-mt flex-row" v-if="data.statusBarHeight != null"><text class="dialog-page-text">statusBarHeight: </text><text id="page-statusBarHeight" class="dialog-page-text">{{data.statusBarHeight!}}</text>
+		</view>
+		<button class="uni-common-mt" id="go-next-page" @click="goNextPage">
       go next page
     </button>
-    <!-- #ifdef WEB -->
-    <button class="uni-common-mt" id="go-window-offset-page" @click="goWindowOffsetPage">
+		<!-- #ifdef WEB -->
+		<button class="uni-common-mt" id="go-window-offset-page" @click="goWindowOffsetPage">
       弹窗窗口变量与页面滚动测试
     </button>
-    <!-- #endif -->
-    <button class="uni-common-mt" id="open-dialog1" @click="openDialog1">
+		<!-- #endif -->
+		<button class="uni-common-mt" id="open-dialog1" @click="openDialog1">
       open dialog 1
     </button>
-    <button class="uni-common-mt" id="open-dialog-navigation-bar-text-style" @click="openDialogNavigationBarTextStyle">
+		<button class="uni-common-mt" id="open-dialog-navigation-bar-text-style" @click="openDialogNavigationBarTextStyle">
       open dialog test navigationBarTextStyle restore
     </button>
-    <button class="uni-common-mt" id="open-dialog11" @click="openDialog11">
+		<button class="uni-common-mt" id="open-dialog11" @click="openDialog11">
       open dialog 1-1
     </button>
-    <button class="uni-common-mt" id="open-dialog1-wrong-path" @click="openDialog1WrongPath">
+		<button class="uni-common-mt" id="open-dialog1-wrong-path" @click="openDialog1WrongPath">
       open dialog page 1 with wrong path
     </button>
-    <button class="uni-common-mt" id="go-next-page-open-dialog1" @click="goNextPageOpenDialog1">
+		<button class="uni-common-mt" id="go-next-page-open-dialog1" @click="goNextPageOpenDialog1">
       go next page & open dialog1
     </button>
-    <button class="uni-common-mt" id="open-dialog3" @click="openDialog3">
+		<button class="uni-common-mt" id="open-dialog3" @click="openDialog3">
       open dialog 3 test page style
     </button>
-    <button class="uni-common-mt" id="open-dialog4" @click="openDialogWithTriggerParentHide">
+		<button class="uni-common-mt" id="open-dialog4" @click="openDialogWithTriggerParentHide">
       openDialog with triggerParentHide
     </button>
-    <button class="uni-common-mt" id="open-dialog5" @click="openDialogCheckMoreAttribute">
+		<button class="uni-common-mt" id="open-dialog5" @click="openDialogCheckMoreAttribute">
       openDialog check more attribute
     </button>
-    <button class="uni-common-mt" id="open-dialog1-with-relative-path" @click="openDialogWithRelativePath">
+		<button class="uni-common-mt" id="open-dialog1-with-relative-path" @click="openDialogWithRelativePath">
       openDialog with relative path
     </button>
-    <button class="uni-common-mt" id="open-dialog6" @click="openDialogCheckSetNavigationBarColor">
+		<button class="uni-common-mt" id="open-dialog6" @click="openDialogCheckSetNavigationBarColor">
       openDialog check setNavigationBarColor
     </button>
-    <button class="uni-common-mt" @click="openDialogWithTextarea">
+		<button class="uni-common-mt" @click="openDialogWithTextarea">
       openDialog with textarea
     </button>
-    <button class="uni-common-mt" @click="openDialogWithInput">
+		<button class="uni-common-mt" @click="openDialogWithInput">
       openDialog with input
     </button>
-    <text class="uni-common-mt choose-open-animation-type-title dialog-page-text">choose open dialogPage animationType</text>
-    <enum-data-checkbox
-      :model-value="data.openAnimationType"
-      :items="openAnimationOptions"
-      mode="default"
-      :show-toast="false"
-      @change="handleOpenAnimationType"
-    />
-  </view>
+		<text class="uni-common-mt choose-open-animation-type-title dialog-page-text">choose open dialogPage animationType</text>
+		<enum-data-checkbox
+			:model-value="data.openAnimationType"
+			:items="openAnimationOptions"
+			mode="default"
+			:show-toast="false"
+			@change="handleOpenAnimationType"
+		/>
+	</view>
 </template>
 
 <script setup lang="ts">
-  import { createEnumItems } from '@/components/enum-data-checkbox/enum-data-checkbox-types'
-  const openAnimationOptions = computed(() => createEnumItems(data.openAnimationTypeList))
+	import { createEnumItems } from '@/components/enum-data-checkbox/enum-data-checkbox-types'
+	const openAnimationOptions = computed(() => createEnumItems(data.openAnimationTypeList))
 
-  import {
-    state,
-    setLifeCycleNum
-  } from '@/store/index.ts'
+	import {
+		state,
+		setLifeCycleNum
+	} from '@/store/index.ts'
 
-  type OpenAnimationType =
-    'auto' |
-    'none' |
-    'slide-in-right' |
-    'slide-in-left' |
-    'slide-in-top' |
-    'slide-in-bottom' |
-    'fade-in' |
-    'zoom-out' |
-    'zoom-fade-out'
+	type OpenAnimationType =
+		'auto' |
+		'none' |
+		'slide-in-right' |
+		'slide-in-left' |
+		'slide-in-top' |
+		'slide-in-bottom' |
+		'fade-in' |
+		'zoom-out' |
+		'zoom-fade-out'
 
-  type DataType = {
-    pageBody: UniPageBody | null;
-    safeAreaInsets: UniSafeAreaInsets | null;
-    width: number | null;
-    height: number | null;
-    statusBarHeight: number | null;
-    jest_click_x: number;
-    jest_click_y: number;
-    openAnimationType: OpenAnimationType;
-    openAnimationTypeList: string[];
-  }
+	type DataType = {
+		pageBody: UniPageBody | null;
+		safeAreaInsets: UniSafeAreaInsets | null;
+		width: number | null;
+		height: number | null;
+		statusBarHeight: number | null;
+		jest_click_x: number;
+		jest_click_y: number;
+		openAnimationType: OpenAnimationType;
+		openAnimationTypeList: string[];
+	}
 
-  const data = reactive({
-    pageBody: null,
-    safeAreaInsets: null,
-    width: null,
-    height: null,
-    statusBarHeight: null,
-    jest_click_x: -1,
-    jest_click_y: -1,
-    openAnimationType: 'none',
-    openAnimationTypeList: [
-      'auto',
-      'none',
-      'slide-in-right',
-      'slide-in-left',
-      'slide-in-top',
-      'slide-in-bottom',
-      'fade-in',
-      'zoom-out',
-      'zoom-fade-out'
-    ]
-  } as DataType)
-  onLoad(() => {
-    console.log('dialogPage parent onLoad')
-  })
+	const data = reactive({
+		pageBody: null,
+		safeAreaInsets: null,
+		width: null,
+		height: null,
+		statusBarHeight: null,
+		jest_click_x: -1,
+		jest_click_y: -1,
+		openAnimationType: 'none',
+		openAnimationTypeList: [
+			'auto',
+			'none',
+			'slide-in-right',
+			'slide-in-left',
+			'slide-in-top',
+			'slide-in-bottom',
+			'fade-in',
+			'zoom-out',
+			'zoom-fade-out'
+		]
+	} as DataType)
+	onLoad(() => {
+		console.log('dialogPage parent onLoad')
+	})
 
-  onPageShow(() => {
-    console.log('dialogPage parent onShow')
-    setLifeCycleNum(state.lifeCycleNum + 10)
-  })
+	onPageShow(() => {
+		console.log('dialogPage parent onShow')
+		setLifeCycleNum(state.lifeCycleNum + 10)
+	})
 
-  onReady(() => {
-    console.log('dialogPage parent onReady')
-    const currentPage = getCurrentPages()[getCurrentPages().length - 1]
-    data.pageBody = currentPage.pageBody;
-    data.safeAreaInsets = currentPage.safeAreaInsets
-    data.width = currentPage.width
-    data.height = currentPage.height
-    data.statusBarHeight = currentPage.statusBarHeight
-  })
+	onReady(() => {
+		console.log('dialogPage parent onReady')
+		const currentPage = getCurrentPages()[getCurrentPages().length - 1]
+		data.pageBody = currentPage.pageBody;
+		data.safeAreaInsets = currentPage.safeAreaInsets
+		data.width = currentPage.width
+		data.height = currentPage.height
+		data.statusBarHeight = currentPage.statusBarHeight
+	})
 
-  onPageHide(() => {
-    console.log('dialogPage parent onHide')
-    setLifeCycleNum(state.lifeCycleNum - 10)
-  })
+	onPageHide(() => {
+		console.log('dialogPage parent onHide')
+		setLifeCycleNum(state.lifeCycleNum - 10)
+	})
 
-  onUnload(() => {
-    console.log('dialogPage parent onUnload')
-  })
-  const goNextPage = () => {
-    uni.navigateTo({
-      url: '/pages/API/dialog-page/next-page'
-    })
-  }
-  // #ifdef WEB
-  const goWindowOffsetPage = () => {
-    uni.navigateTo({
-      url: '/pages/API/dialog-page/dialog-window-offset'
-    })
-  }
-  // #endif
-  const openDialog1 = () => {
-    uni.openDialogPage({
-      url: '/pages/API/dialog-page/dialog-1?name=dialog1',
-      animationType: data.openAnimationType,
-      success(res) {
-        console.log('openDialogPage1 success', res)
-        // 自动化测试
-        setLifeCycleNum(state.lifeCycleNum + 1)
-      },
-      fail(err) {
-        console.log('openDialogPage1 fail', err)
-        setLifeCycleNum(state.lifeCycleNum - 4)
-      },
-      complete(res) {
-        console.log('openDialogPage1 complete', res)
-        // 自动化测试
-        setLifeCycleNum(state.lifeCycleNum + 1)
-      }
-    })
-  }
-  const openDialogNavigationBarTextStyle = () => {
-    uni.openDialogPage({
-      url: '/pages/API/dialog-page/dialog-navigation-bar-text-style',
-      animationType: 'fade-in',
-      animationDuration: 200
-    })
-  }
-  const openDialog11 = () => {
-    uni.openDialogPage({
-      url: '/pages/API/dialog-page/dialog-1-1',
-      animationType: data.openAnimationType
-    })
-  }
-  const openDialog2 = () => {
-    uni.openDialogPage({
-      url: '/pages/API/dialog-page/dialog-2',
-      animationType: data.openAnimationType,
-      disableEscBack: true,
-      success(res) {
-        console.log('openDialog2 success', res)
-        // 自动化测试
-        setLifeCycleNum(state.lifeCycleNum + 1)
-      },
-      fail(err) {
-        console.log('openDialog2 fail', err)
-        // 自动化测试
-        setLifeCycleNum(state.lifeCycleNum - 4)
-      },
-      complete(res) {
-        console.log('openDialog2 complete', res)
-        // 自动化测试
-        setLifeCycleNum(state.lifeCycleNum + 1)
-      }
-    })
-  }
-  const openDialog1WrongPath = () => {
-    uni.openDialogPage({
-      url: '/pages/API/dialog-page/dialog-11?name=dialog1',
-      success(res) {
-        console.log('openDialogPage1 success', res)
-        // 自动化测试
-        setLifeCycleNum(state.lifeCycleNum + 1)
-      },
-      fail(err) {
-        console.log('openDialogPage1 fail', err)
-        setLifeCycleNum(state.lifeCycleNum - 4)
-      },
-      complete(res) {
-        console.log('openDialogPage1 complete', res)
-        // 自动化测试
-        setLifeCycleNum(state.lifeCycleNum + 1)
-      }
-    })
-  }
-  const goNextPageOpenDialog1 = () => {
-    uni.navigateTo({
-      url: '/pages/API/dialog-page/next-page',
-      success() {
-        setTimeout(() => {
-          uni.openDialogPage({
-            url: '/pages/API/dialog-page/dialog-1?name=dialog1',
-            animationType: data.openAnimationType,
-            success(res) {
-              console.log('openDialogPage1 success', res)
-              // 自动化测试
-              setLifeCycleNum(state.lifeCycleNum + 1)
-            },
-            fail(err) {
-              console.log('openDialogPage1 fail', err)
-              // 自动化测试
-              setLifeCycleNum(state.lifeCycleNum - 4)
-            },
-            complete(res) {
-              console.log('openDialogPage1 complete', res)
-              // 自动化测试
-              setLifeCycleNum(state.lifeCycleNum + 1)
-            }
-          })
-        }, 2000)
-      }
-    })
-  }
-  const closeDialog = () => {
-    uni.closeDialogPage({
-      success(res) {
-        console.log('closeDialog success', res)
-        // 自动化测试
-        setLifeCycleNum(state.lifeCycleNum + 1)
-      },
-      fail(err) {
-        console.log('closeDialog fail', err)
-        // 自动化测试
-        setLifeCycleNum(state.lifeCycleNum - 4)
-      },
-      complete(res) {
-        console.log('closeDialog complete', res)
-        // 自动化测试
-        setLifeCycleNum(state.lifeCycleNum + 1)
-      }
-    })
-  }
-  const closeSpecifiedDialog = (index : number) => {
-    const dialogPages = getCurrentPages()[getCurrentPages().length - 1].getDialogPages()
-    uni.closeDialogPage({
-      dialogPage: dialogPages[index],
-      success(res) {
-        console.log('closeSomeOneDialog success', res)
-        // 自动化测试
-        setLifeCycleNum(state.lifeCycleNum + 1)
-      },
-      fail(err) {
-        console.log('closeSomeOneDialog fail', err)
-        // 自动化测试
-        setLifeCycleNum(state.lifeCycleNum - 4)
-      },
-      complete(res) {
-        console.log('closeSomeOneDialog complete', res)
-        // 自动化测试
-        setLifeCycleNum(state.lifeCycleNum + 1)
-      }
-    })
-  }
-  // 自动化测试
-  const openDialog4 = () => {
-    uni.openDialogPage({
-      url: '/pages/API/dialog-page/dialog-4',
-    })
-  }
-  const openDialogWithTriggerParentHide = () => {
-    uni.openDialogPage({
-      url: `/pages/API/dialog-page/dialog-4?tag=${Date.now()}`,
-      triggerParentHide: true,
-      success(res) {
-        console.log('openDialogWithTriggerParentHide success', res)
-        // 自动化测试
-        setLifeCycleNum(state.lifeCycleNum + 1)
-      },
-      fail(err) {
-        console.log('openDialogWithTriggerParentHide fail', err)
-        // 自动化测试
-        setLifeCycleNum(state.lifeCycleNum - 4)
-      },
-      complete(res) {
-        console.log('openDialogWithTriggerParentHide complete', res)
-        // 自动化测试
-        setLifeCycleNum(state.lifeCycleNum + 1)
-      }
-    })
-  }
-  const openDialogCheckMoreAttribute = () => {
-    uni.openDialogPage({
-      url: '/pages/API/dialog-page/dialog-5',
-    })
-  }
-  const openDialogCheckSetNavigationBarColor = () => {
-    uni.openDialogPage({
-      url: '/pages/API/dialog-page/dialog-6',
-    })
-  }
-  const openDialogWithTextarea = () => {
-    uni.openDialogPage({
-      url: '/pages/API/dialog-page/dialog-textarea'
-    })
-  }
-  const openDialogWithInput = () => {
-    uni.openDialogPage({
-      url: '/pages/API/dialog-page/dialog-input'
-    })
-  }
-  const setLifeCycleNumFunc = (value : number) => {
-    setLifeCycleNum(value)
-  }
-  const getLifeCycleNum = () : number => {
-    return state.lifeCycleNum
-  }
-  const closeDialogSimple = () => {
-    uni.closeDialogPage()
-  }
-  const jest_getTapPoint = () => {
-    const systemInfo = uni.getSystemInfoSync()
-    let ratio = 1
-    if (systemInfo.platform == 'android') {
-      ratio = systemInfo.devicePixelRatio
-    }
-    data.jest_click_x = systemInfo.screenWidth / 2 * ratio
-    data.jest_click_y = systemInfo.statusBarHeight * ratio + 10
-  }
-  const openDialog2Simple = () => {
-    uni.openDialogPage({
-      url: '/pages/API/dialog-page/dialog-2'
-    });
-  }
-  const setPageStyleForTest = (style : UTSJSONObject) => {
-    const pages = getCurrentPages()[getCurrentPages().length - 1].getDialogPages();
-    if (pages.length > 0) pages[pages.length - 1].setPageStyle(style);
-  }
-  const setPageStyleForTest2 = (style : UTSJSONObject) => {
-    getCurrentPages()[getCurrentPages().length - 1].setPageStyle(style);
-  }
-  const openDialog3 = () => {
-    uni.openDialogPage({ url: '/pages/API/dialog-page/dialog-3', animationType: data.openAnimationType })
-  }
-  const handleOpenAnimationType = (value : OpenAnimationType) => {
-    data.openAnimationType = value as OpenAnimationType
-  }
-  const openDialogWithRelativePath = () => {
-    uni.openDialogPage({
-      url: './dialog-1?name=dialog1',
-      animationType: data.openAnimationType,
-      success(res) {
-        console.log('openDialogPage1 success', res)
-        // 自动化测试
-        setLifeCycleNum(state.lifeCycleNum + 1)
-      },
-      fail(err) {
-        console.log('openDialogPage1 fail', err)
-        setLifeCycleNum(state.lifeCycleNum - 4)
-      },
-      complete(res) {
-        console.log('openDialogPage1 complete', res)
-        // 自动化测试
-        setLifeCycleNum(state.lifeCycleNum + 1)
-      }
-    })
-  }
-  // 自动化测试
-  const getDialogPage = () : UniPage | null => {
-    const dialogPages = getCurrentPages()[getCurrentPages().length - 1].getDialogPages()
-    return dialogPages.length > 0 ? dialogPages[0] : null
-  }
-  // 自动化测试
-  const getDialogPageRoute = () : string => {
-    const dialogPage = getDialogPage()
-    if(dialogPage != null){
-      return dialogPage.route
-    }
-    return ''
-  }
-  // 自动化测试
-  const dialogPageCheckGetDialogPages = () : boolean => {
-    const dialogPage = getDialogPage()!
-    const dialogPages = dialogPage.getDialogPages()
-    const res = dialogPages.length == 0
-    return res
-  }
-  // 自动化测试
-  const dialogPageGetPageStyle = () : UTSJSONObject => {
-    const dialogPage = getDialogPage()!
-    return dialogPage.getPageStyle()
-  }
-  // 自动化测试
-  const dialogPageSetPageStyle = () => {
-    const dialogPage = getDialogPage()!
-    dialogPage.setPageStyle({
-      backgroundColorContent: 'red'
-    })
-  }
-  // 自动化测试
-  const dialogPageCheckGetElementById = () : boolean => {
-    const dialogPage = getDialogPage()!
-    const element = dialogPage.getElementById('dialog1-go-next-page')
-    let res = element != null
-    // #ifndef APP-ANDROID
-    if (res) {
-      const elPage = element!.getPage()
-      console.log('elPage', elPage)
-      res = elPage === dialogPage
-    }
-    // #endif
-    return res
-  }
-  // 自动化测试
-  const dialogCheckGetAndroidView = () : boolean => {
-    const dialogPage = getDialogPage()!
-    const androidView = dialogPage.getAndroidView()
-    const res = androidView != null
-    return res
-  }
-  // 自动化测试
-  const dialogCheckGetIOSView = () : boolean => {
-    const dialogPage = getDialogPage()!
-    const IOSView = dialogPage.getIOSView()
-    const res = IOSView != null
-    return res
-  }
-  // 自动化测试
-  const dialogCheckGetHTMLElement = () : boolean => {
-    const dialogPage = getDialogPage()!
-    const HTMLView = dialogPage.getHTMLElement()
-    const res = HTMLView != null
-    return res
-  }
+	onUnload(() => {
+		console.log('dialogPage parent onUnload')
+	})
+	const goNextPage = () => {
+		uni.navigateTo({
+			url: '/pages/API/dialog-page/next-page'
+		})
+	}
+	// #ifdef WEB
+	const goWindowOffsetPage = () => {
+		uni.navigateTo({
+			url: '/pages/API/dialog-page/dialog-window-offset'
+		})
+	}
+	// #endif
+	const openDialog1 = () => {
+		uni.openDialogPage({
+			url: '/pages/API/dialog-page/dialog-1?name=dialog1',
+			animationType: data.openAnimationType,
+			success(res) {
+				console.log('openDialogPage1 success', res)
+				// 自动化测试
+				setLifeCycleNum(state.lifeCycleNum + 1)
+			},
+			fail(err) {
+				console.log('openDialogPage1 fail', err)
+				setLifeCycleNum(state.lifeCycleNum - 4)
+			},
+			complete(res) {
+				console.log('openDialogPage1 complete', res)
+				// 自动化测试
+				setLifeCycleNum(state.lifeCycleNum + 1)
+			}
+		})
+	}
+	const openDialogNavigationBarTextStyle = () => {
+		uni.openDialogPage({
+			url: '/pages/API/dialog-page/dialog-navigation-bar-text-style',
+			animationType: 'fade-in',
+			animationDuration: 200
+		})
+	}
+	const openDialog11 = () => {
+		uni.openDialogPage({
+			url: '/pages/API/dialog-page/dialog-1-1',
+			animationType: data.openAnimationType
+		})
+	}
+	const openDialog2 = () => {
+		uni.openDialogPage({
+			url: '/pages/API/dialog-page/dialog-2',
+			animationType: data.openAnimationType,
+			disableEscBack: true,
+			success(res) {
+				console.log('openDialog2 success', res)
+				// 自动化测试
+				setLifeCycleNum(state.lifeCycleNum + 1)
+			},
+			fail(err) {
+				console.log('openDialog2 fail', err)
+				// 自动化测试
+				setLifeCycleNum(state.lifeCycleNum - 4)
+			},
+			complete(res) {
+				console.log('openDialog2 complete', res)
+				// 自动化测试
+				setLifeCycleNum(state.lifeCycleNum + 1)
+			}
+		})
+	}
+	const openDialog1WrongPath = () => {
+		uni.openDialogPage({
+			url: '/pages/API/dialog-page/dialog-11?name=dialog1',
+			success(res) {
+				console.log('openDialogPage1 success', res)
+				// 自动化测试
+				setLifeCycleNum(state.lifeCycleNum + 1)
+			},
+			fail(err) {
+				console.log('openDialogPage1 fail', err)
+				setLifeCycleNum(state.lifeCycleNum - 4)
+			},
+			complete(res) {
+				console.log('openDialogPage1 complete', res)
+				// 自动化测试
+				setLifeCycleNum(state.lifeCycleNum + 1)
+			}
+		})
+	}
+	const goNextPageOpenDialog1 = () => {
+		uni.navigateTo({
+			url: '/pages/API/dialog-page/next-page',
+			success() {
+				setTimeout(() => {
+					uni.openDialogPage({
+						url: '/pages/API/dialog-page/dialog-1?name=dialog1',
+						animationType: data.openAnimationType,
+						success(res) {
+							console.log('openDialogPage1 success', res)
+							// 自动化测试
+							setLifeCycleNum(state.lifeCycleNum + 1)
+						},
+						fail(err) {
+							console.log('openDialogPage1 fail', err)
+							// 自动化测试
+							setLifeCycleNum(state.lifeCycleNum - 4)
+						},
+						complete(res) {
+							console.log('openDialogPage1 complete', res)
+							// 自动化测试
+							setLifeCycleNum(state.lifeCycleNum + 1)
+						}
+					})
+				}, 2000)
+			}
+		})
+	}
+	const closeDialog = () => {
+		uni.closeDialogPage({
+			success(res) {
+				console.log('closeDialog success', res)
+				// 自动化测试
+				setLifeCycleNum(state.lifeCycleNum + 1)
+			},
+			fail(err) {
+				console.log('closeDialog fail', err)
+				// 自动化测试
+				setLifeCycleNum(state.lifeCycleNum - 4)
+			},
+			complete(res) {
+				console.log('closeDialog complete', res)
+				// 自动化测试
+				setLifeCycleNum(state.lifeCycleNum + 1)
+			}
+		})
+	}
+	const closeSpecifiedDialog = (index : number) => {
+		const dialogPages = getCurrentPages()[getCurrentPages().length - 1].getDialogPages()
+		uni.closeDialogPage({
+			dialogPage: dialogPages[index],
+			success(res) {
+				console.log('closeSomeOneDialog success', res)
+				// 自动化测试
+				setLifeCycleNum(state.lifeCycleNum + 1)
+			},
+			fail(err) {
+				console.log('closeSomeOneDialog fail', err)
+				// 自动化测试
+				setLifeCycleNum(state.lifeCycleNum - 4)
+			},
+			complete(res) {
+				console.log('closeSomeOneDialog complete', res)
+				// 自动化测试
+				setLifeCycleNum(state.lifeCycleNum + 1)
+			}
+		})
+	}
+	// 自动化测试
+	const openDialog4 = () => {
+		uni.openDialogPage({
+			url: '/pages/API/dialog-page/dialog-4',
+		})
+	}
+	const openDialogWithTriggerParentHide = () => {
+		uni.openDialogPage({
+			url: `/pages/API/dialog-page/dialog-4?tag=${Date.now()}`,
+			triggerParentHide: true,
+			success(res) {
+				console.log('openDialogWithTriggerParentHide success', res)
+				// 自动化测试
+				setLifeCycleNum(state.lifeCycleNum + 1)
+			},
+			fail(err) {
+				console.log('openDialogWithTriggerParentHide fail', err)
+				// 自动化测试
+				setLifeCycleNum(state.lifeCycleNum - 4)
+			},
+			complete(res) {
+				console.log('openDialogWithTriggerParentHide complete', res)
+				// 自动化测试
+				setLifeCycleNum(state.lifeCycleNum + 1)
+			}
+		})
+	}
+	const openDialogCheckMoreAttribute = () => {
+		uni.openDialogPage({
+			url: '/pages/API/dialog-page/dialog-5',
+		})
+	}
+	const openDialogCheckSetNavigationBarColor = () => {
+		uni.openDialogPage({
+			url: '/pages/API/dialog-page/dialog-6',
+		})
+	}
+	const openDialogWithTextarea = () => {
+		uni.openDialogPage({
+			url: '/pages/API/dialog-page/dialog-textarea'
+		})
+	}
+	const openDialogWithInput = () => {
+		uni.openDialogPage({
+			url: '/pages/API/dialog-page/dialog-input'
+		})
+	}
+	const setLifeCycleNumFunc = (value : number) => {
+		setLifeCycleNum(value)
+	}
+	const getLifeCycleNum = () : number => {
+		return state.lifeCycleNum
+	}
+	const closeDialogSimple = () => {
+		uni.closeDialogPage()
+	}
+	const jest_getTapPoint = () => {
+		const systemInfo = uni.getSystemInfoSync()
+		let ratio = 1
+		if (systemInfo.platform == 'android') {
+			ratio = systemInfo.devicePixelRatio
+		}
+		data.jest_click_x = systemInfo.screenWidth / 2 * ratio
+		data.jest_click_y = systemInfo.statusBarHeight * ratio + 10
+	}
+	const openDialog2Simple = () => {
+		uni.openDialogPage({
+			url: '/pages/API/dialog-page/dialog-2'
+		});
+	}
+	const setPageStyleForTest = (style : UTSJSONObject) => {
+		const pages = getCurrentPages()[getCurrentPages().length - 1].getDialogPages();
+		if (pages.length > 0) pages[pages.length - 1].setPageStyle(style);
+	}
+	const setPageStyleForTest2 = (style : UTSJSONObject) => {
+		getCurrentPages()[getCurrentPages().length - 1].setPageStyle(style);
+	}
+	const openDialog3 = () => {
+		uni.openDialogPage({ url: '/pages/API/dialog-page/dialog-3', animationType: data.openAnimationType })
+	}
+	const handleOpenAnimationType = (value : OpenAnimationType) => {
+		data.openAnimationType = value as OpenAnimationType
+	}
+	const openDialogWithRelativePath = () => {
+		uni.openDialogPage({
+			url: './dialog-1?name=dialog1',
+			animationType: data.openAnimationType,
+			success(res) {
+				console.log('openDialogPage1 success', res)
+				// 自动化测试
+				setLifeCycleNum(state.lifeCycleNum + 1)
+			},
+			fail(err) {
+				console.log('openDialogPage1 fail', err)
+				setLifeCycleNum(state.lifeCycleNum - 4)
+			},
+			complete(res) {
+				console.log('openDialogPage1 complete', res)
+				// 自动化测试
+				setLifeCycleNum(state.lifeCycleNum + 1)
+			}
+		})
+	}
+	// 自动化测试
+	const getDialogPage = () : UniPage | null => {
+		const dialogPages = getCurrentPages()[getCurrentPages().length - 1].getDialogPages()
+		return dialogPages.length > 0 ? dialogPages[0] : null
+	}
+	// 自动化测试
+	const getDialogPageRoute = () : string => {
+		const dialogPage = getDialogPage()
+		if(dialogPage != null){
+			return dialogPage.route
+		}
+		return ''
+	}
+	// 自动化测试
+	const dialogPageCheckGetDialogPages = () : boolean => {
+		const dialogPage = getDialogPage()!
+		const dialogPages = dialogPage.getDialogPages()
+		const res = dialogPages.length == 0
+		return res
+	}
+	// 自动化测试
+	const dialogPageGetPageStyle = () : UTSJSONObject => {
+		const dialogPage = getDialogPage()!
+		return dialogPage.getPageStyle()
+	}
+	// 自动化测试
+	const dialogPageSetPageStyle = () => {
+		const dialogPage = getDialogPage()!
+		dialogPage.setPageStyle({
+			backgroundColorContent: 'red'
+		})
+	}
+	// 自动化测试
+	const dialogPageCheckGetElementById = () : boolean => {
+		const dialogPage = getDialogPage()!
+		const element = dialogPage.getElementById('dialog1-go-next-page')
+		let res = element != null
+		// #ifndef APP-ANDROID
+		if (res) {
+			const elPage = element!.getPage()
+			console.log('elPage', elPage)
+			res = elPage === dialogPage
+		}
+		// #endif
+		return res
+	}
+	// 自动化测试
+	const dialogCheckGetAndroidView = () : boolean => {
+		const dialogPage = getDialogPage()!
+		const androidView = dialogPage.getAndroidView()
+		const res = androidView != null
+		return res
+	}
+	// 自动化测试
+	const dialogCheckGetIOSView = () : boolean => {
+		const dialogPage = getDialogPage()!
+		const IOSView = dialogPage.getIOSView()
+		const res = IOSView != null
+		return res
+	}
+	// 自动化测试
+	const dialogCheckGetHTMLElement = () : boolean => {
+		const dialogPage = getDialogPage()!
+		const HTMLView = dialogPage.getHTMLElement()
+		const res = HTMLView != null
+		return res
+	}
 
-  defineExpose({
-    data,
-    getLifeCycleNum,
-    setLifeCycleNum: setLifeCycleNumFunc,
-    goNextPage,
-    openDialog1,
-    openDialogNavigationBarTextStyle,
-    openDialog11,
-    openDialog2,
-    openDialog1WrongPath,
-    goNextPageOpenDialog1,
-    closeDialog,
-    closeSpecifiedDialog,
-    openDialog4,
-    openDialogWithTriggerParentHide,
-    openDialogCheckMoreAttribute,
-    openDialogWithInput,
-    closeDialogSimple,
-    jest_getTapPoint,
-    openDialog2Simple,
-    setPageStyleForTest,
-    setPageStyleForTest2,
-    openDialog3,
-    openDialogWithRelativePath,
-    getDialogPageRoute,
-    dialogPageCheckGetDialogPages,
-    dialogPageGetPageStyle,
-    dialogPageSetPageStyle,
-    dialogPageCheckGetElementById,
-    dialogCheckGetAndroidView,
-    dialogCheckGetIOSView,
-    dialogCheckGetHTMLElement,
-    openDialogCheckSetNavigationBarColor
-  })
+	defineExpose({
+		data,
+		getLifeCycleNum,
+		setLifeCycleNum: setLifeCycleNumFunc,
+		goNextPage,
+		openDialog1,
+		openDialogNavigationBarTextStyle,
+		openDialog11,
+		openDialog2,
+		openDialog1WrongPath,
+		goNextPageOpenDialog1,
+		closeDialog,
+		closeSpecifiedDialog,
+		openDialog4,
+		openDialogWithTriggerParentHide,
+		openDialogCheckMoreAttribute,
+		openDialogWithInput,
+		closeDialogSimple,
+		jest_getTapPoint,
+		openDialog2Simple,
+		setPageStyleForTest,
+		setPageStyleForTest2,
+		openDialog3,
+		openDialogWithRelativePath,
+		getDialogPageRoute,
+		dialogPageCheckGetDialogPages,
+		dialogPageGetPageStyle,
+		dialogPageSetPageStyle,
+		dialogPageCheckGetElementById,
+		dialogCheckGetAndroidView,
+		dialogCheckGetIOSView,
+		dialogCheckGetHTMLElement,
+		openDialogCheckSetNavigationBarColor
+	})
 </script>
 
 <style>
-  .uni-padding-wrap{
-    padding-bottom: var(--uni-safe-area-inset-bottom);
-  }
+	.uni-padding-wrap{
+		padding-bottom: var(--uni-safe-area-inset-bottom);
+	}
 
-  .ml-10 {
-    margin-left: 10px;
-  }
+	.ml-10 {
+		margin-left: 10px;
+	}
 
-  .choose-open-animation-type-title {
-    font-weight: bold;
-  }
+	.choose-open-animation-type-title {
+		font-weight: bold;
+	}
 
-  .choose-open-animation-type-radio-group {
-    flex-direction: row;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
-  }
-  .flex-row{
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
+	.choose-open-animation-type-radio-group {
+		flex-direction: row;
+		flex-wrap: wrap;
+		margin-bottom: 20px;
+	}
+	.flex-row{
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
 
-  .dialog-page-text,
-  .dialog-page-radio {
-    color: var(--text-color, #333333);
-  }
+	.dialog-page-text,
+	.dialog-page-radio {
+		color: var(--text-color, #333333);
+	}
 
-  .dialog-page-radio {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-  }
+	.dialog-page-radio {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
 </style>

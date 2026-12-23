@@ -22,7 +22,7 @@ export const testOpenDialogPage : TestOpenDialogPage = function (url:string) {
 	// })
 	let option = new OpenDialogPageOptions()
 	option.url = url
-  console.log(url)
+	console.log(url)
 
 	option.animationType ="slide-in-left"
 	// option.parentPage = getCurrentPages()[0]
@@ -42,7 +42,7 @@ export const testOpenDialogPage : TestOpenDialogPage = function (url:string) {
 
 export const testCloseDialogPage : TestCloseDialogPage = function () {
 	console.log("testCloseDialogPage")
-  if ( curDialogPage != null ){
+	if ( curDialogPage != null ){
 	let option = new CloseDialogPageOptions()
 	option.dialogPage = curDialogPage
 
@@ -56,8 +56,8 @@ export const testCloseDialogPage : TestCloseDialogPage = function () {
 	option.fail = (arg : CloseDialogPageFail )=>{
 		console.log("fail")
 	}
-  	uni.closeDialogPage(option)
-  }
+		uni.closeDialogPage(option)
+	}
 }
 
 /**

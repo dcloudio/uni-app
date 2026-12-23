@@ -1,67 +1,67 @@
 <template>
-    <view style="flex-grow: 1;">
-      <text class="uni-tips">说明：左边是正常版本，右边是拍平版本</text>
-      <view class="demo-box">
-        <view class="common">
-          <text class="common-size" style="font-weight: normal;">font-weight: normal</text>
-          <text class="common-size" style="font-weight: bold;">font-weight: bold</text>
-          <text class="common-size" style="font-weight: 100;">font-weight: 100</text>
-          <text class="common-size" style="font-weight: 200;">font-weight: 200</text>
-          <text class="common-size" style="font-weight: 300;">font-weight: 300</text>
-          <text class="common-size" style="font-weight: 400;">font-weight: 400</text>
-          <text class="common-size" style="font-weight: 500;">font-weight: 500</text>
-          <text class="common-size" style="font-weight: 600;">font-weight: 600</text>
-          <text class="common-size" style="font-weight: 700;">font-weight: 700</text>
-          <text class="common-size" style="font-weight: 800;">font-weight: 800</text>
-          <text class="common-size" style="font-weight: 900;">font-weight: 900</text>
-        </view>
-        <view class="common">
-          <text class="common-size" style="font-weight: normal;" flatten>font-weight: normal</text>
-          <text class="common-size" style="font-weight: bold;" flatten>font-weight: bold</text>
-          <text class="common-size" style="font-weight: 100;" flatten>font-weight: 100</text>
-          <text class="common-size" style="font-weight: 200;" flatten>font-weight: 200</text>
-          <text class="common-size" style="font-weight: 300;" flatten>font-weight: 300</text>
-          <text class="common-size" style="font-weight: 400;" flatten>font-weight: 400</text>
-          <text class="common-size" style="font-weight: 500;" flatten>font-weight: 500</text>
-          <text class="common-size" style="font-weight: 600;" flatten>font-weight: 600</text>
-          <text class="common-size" style="font-weight: 700;" flatten>font-weight: 700</text>
-          <text class="common-size" style="font-weight: 800;" flatten>font-weight: 800</text>
-          <text class="common-size" style="font-weight: 900;" flatten>font-weight: 900</text>
-        </view>
-      </view>
+		<view style="flex-grow: 1;">
+			<text class="uni-tips">说明：左边是正常版本，右边是拍平版本</text>
+			<view class="demo-box">
+				<view class="common">
+					<text class="common-size" style="font-weight: normal;">font-weight: normal</text>
+					<text class="common-size" style="font-weight: bold;">font-weight: bold</text>
+					<text class="common-size" style="font-weight: 100;">font-weight: 100</text>
+					<text class="common-size" style="font-weight: 200;">font-weight: 200</text>
+					<text class="common-size" style="font-weight: 300;">font-weight: 300</text>
+					<text class="common-size" style="font-weight: 400;">font-weight: 400</text>
+					<text class="common-size" style="font-weight: 500;">font-weight: 500</text>
+					<text class="common-size" style="font-weight: 600;">font-weight: 600</text>
+					<text class="common-size" style="font-weight: 700;">font-weight: 700</text>
+					<text class="common-size" style="font-weight: 800;">font-weight: 800</text>
+					<text class="common-size" style="font-weight: 900;">font-weight: 900</text>
+				</view>
+				<view class="common">
+					<text class="common-size" style="font-weight: normal;" flatten>font-weight: normal</text>
+					<text class="common-size" style="font-weight: bold;" flatten>font-weight: bold</text>
+					<text class="common-size" style="font-weight: 100;" flatten>font-weight: 100</text>
+					<text class="common-size" style="font-weight: 200;" flatten>font-weight: 200</text>
+					<text class="common-size" style="font-weight: 300;" flatten>font-weight: 300</text>
+					<text class="common-size" style="font-weight: 400;" flatten>font-weight: 400</text>
+					<text class="common-size" style="font-weight: 500;" flatten>font-weight: 500</text>
+					<text class="common-size" style="font-weight: 600;" flatten>font-weight: 600</text>
+					<text class="common-size" style="font-weight: 700;" flatten>font-weight: 700</text>
+					<text class="common-size" style="font-weight: 800;" flatten>font-weight: 800</text>
+					<text class="common-size" style="font-weight: 900;" flatten>font-weight: 900</text>
+				</view>
+			</view>
 
-      <view class="uni-common-mt">
-        <text class="uni-title-text">setProperty 设置与 getPropertyValue 获取</text>
-      </view>
+			<view class="uni-common-mt">
+				<text class="uni-title-text">setProperty 设置与 getPropertyValue 获取</text>
+			</view>
 
-      <view class="common-box">
-        <!-- 普通版本 -->
-        <view class="uni-common-mt">
-          <text class="uni-title-text">font-weight</text>
-          <text class="uni-info">设置值: {{data.fontWeight}}</text>
-          <text class="uni-info">获取值: {{data.fontWeightActual}}</text>
-          <view class="test-box">
-            <text ref="textRef" class="common-size test-text" :style="{ fontWeight: data.fontWeight }">当前 font-weight: {{data.fontWeight}}</text>
-          </view>
-        </view>
+			<view class="common-box">
+				<!-- 普通版本 -->
+				<view class="uni-common-mt">
+					<text class="uni-title-text">font-weight</text>
+					<text class="uni-info">设置值: {{data.fontWeight}}</text>
+					<text class="uni-info">获取值: {{data.fontWeightActual}}</text>
+					<view class="test-box">
+						<text ref="textRef" class="common-size test-text" :style="{ fontWeight: data.fontWeight }">当前 font-weight: {{data.fontWeight}}</text>
+					</view>
+				</view>
 
-        <!-- 拍平版本 -->
-        <view class="uni-common-mt">
-          <text class="uni-title-text">测试拍平</text>
-          <text class="uni-info">设置值: {{data.fontWeight}}</text>
-          <text class="uni-info">获取值: {{data.fontWeightActualFlat}}</text>
-          <view class="test-box">
-            <text ref="textRefFlat" class="common-size test-text-flatten" :style="{ fontWeight: data.fontWeight }" flatten>当前 font-weight: {{data.fontWeight}}</text>
-          </view>
-        </view>
-      </view>
+				<!-- 拍平版本 -->
+				<view class="uni-common-mt">
+					<text class="uni-title-text">测试拍平</text>
+					<text class="uni-info">设置值: {{data.fontWeight}}</text>
+					<text class="uni-info">获取值: {{data.fontWeightActualFlat}}</text>
+					<view class="test-box">
+						<text ref="textRefFlat" class="common-size test-text-flatten" :style="{ fontWeight: data.fontWeight }" flatten>当前 font-weight: {{data.fontWeight}}</text>
+					</view>
+				</view>
+			</view>
 
-      <view class="uni-common-mt uni-common-mb">
-          <text class="uni-tips">第一个枚举值，'' (空字符串) - 空值情况</text>
-          <enum-data-checkbox :items="fontWeightEnum" title="font-weight 枚举值" @change="radioChangeFontWeight" :compact="true"></enum-data-checkbox>
-          <input-data :defaultValue="data.fontWeight" title="font-weight 自定义值" type="text" @confirm="inputChangeFontWeight"></input-data>
-      </view>
-    </view>
+			<view class="uni-common-mt uni-common-mb">
+					<text class="uni-tips">第一个枚举值，'' (空字符串) - 空值情况</text>
+					<enum-data-checkbox :items="fontWeightEnum" title="font-weight 枚举值" @change="radioChangeFontWeight" :compact="true"></enum-data-checkbox>
+					<input-data :defaultValue="data.fontWeight" title="font-weight 自定义值" type="text" @confirm="inputChangeFontWeight"></input-data>
+			</view>
+		</view>
 </template>
 
 <script setup lang="ts">
@@ -129,19 +129,19 @@
 
 <style>
 	.common-size {
-	  font-size: 20px;
+		font-size: 20px;
 	}
 	.common{
-	  background-color: gray;
-	  justify-content: center;
-	  align-items: center;
-    flex:1;
+		background-color: gray;
+		justify-content: center;
+		align-items: center;
+		flex:1;
 	}
-  .demo-box {
-    flex-direction: row;
-    margin-top: 10px;
-    justify-content: space-around;
-  }
+	.demo-box {
+		flex-direction: row;
+		margin-top: 10px;
+		justify-content: space-around;
+	}
 	.common-box{
 		flex-direction: row;
 		justify-content: space-around;

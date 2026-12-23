@@ -1,170 +1,170 @@
 <template>
-  <page-head title="view"></page-head>
-  <scroll-view style="flex: 1" :scroll-top="data.scroll_top">
-    <view class="uni-padding-wrap uni-common-mt">
-      <!-- view样式大合集 -->
-      <text class="uni-title-text">view样式大合集</text>
-      <view class="styled-view-row">
-        <view class="styled-view">
-          <text class="demo-text">普通view</text>
-        </view>
-        <view class="styled-view" flatten>
-          <text class="demo-text" flatten>拍平view</text>
-        </view>
-      </view>
+	<page-head title="view"></page-head>
+	<scroll-view style="flex: 1" :scroll-top="data.scroll_top">
+		<view class="uni-padding-wrap uni-common-mt">
+			<!-- view样式大合集 -->
+			<text class="uni-title-text">view样式大合集</text>
+			<view class="styled-view-row">
+				<view class="styled-view">
+					<text class="demo-text">普通view</text>
+				</view>
+				<view class="styled-view" flatten>
+					<text class="demo-text" flatten>拍平view</text>
+				</view>
+			</view>
 
-      <text class="uni-title-text">自定义组件：右边拍平</text>
-      <view class="styled-view-row">
-        <child></child>
-        <child flatten></child>
-      </view>
+			<text class="uni-title-text">自定义组件：右边拍平</text>
+			<view class="styled-view-row">
+				<child></child>
+				<child flatten></child>
+			</view>
 
-      <view class="uni-row uni-common-mt">
-        <view class="uni-flex-item">
-          <text class="uni-title-text">Hover 点击态效果</text>
-          <view id="view" class="main" :hover-class="data.hover_class ? 'is-parent-hover' : 'none'">
-            <view id="view-child1" class="test-view" :hover-class="data.hover_class ? 'is-hover' : 'none'" :hover-stop-propagation="data.stop_propagation"
-              :hover-start-time="data.start_time" :hover-stay-time="data.stay_time">
-            </view>
-          </view>
-        </view>
-        <view class="uni-flex-item">
-          <text class="uni-title-text">自定义组件 Hover 属性透传</text>
-          <view class="main">
-            <child id="hover-child" :hover-class="data.hover_class ? 'is-hover' : 'none'" :hover-stop-propagation="data.stop_propagation"
-              :hover-start-time="data.start_time" :hover-stay-time="data.stay_time">
-            </child>
-          </view>
-        </view>
-      </view>
+			<view class="uni-row uni-common-mt">
+				<view class="uni-flex-item">
+					<text class="uni-title-text">Hover 点击态效果</text>
+					<view id="view" class="main" :hover-class="data.hover_class ? 'is-parent-hover' : 'none'">
+						<view id="view-child1" class="test-view" :hover-class="data.hover_class ? 'is-hover' : 'none'" :hover-stop-propagation="data.stop_propagation"
+							:hover-start-time="data.start_time" :hover-stay-time="data.stay_time">
+						</view>
+					</view>
+				</view>
+				<view class="uni-flex-item">
+					<text class="uni-title-text">自定义组件 Hover 属性透传</text>
+					<view class="main">
+						<child id="hover-child" :hover-class="data.hover_class ? 'is-hover' : 'none'" :hover-stop-propagation="data.stop_propagation"
+							:hover-start-time="data.start_time" :hover-stay-time="data.stay_time">
+						</child>
+					</view>
+				</view>
+			</view>
 
-      <view class="content">
-        <boolean-data :value="false" title="是否指定按下去的样式类" @change="change_hover_class_boolean"></boolean-data>
-        <boolean-data :value="false" title="是否阻止本节点的祖先节点出现点击态"
-          @change="change_stop_propagation_boolean"></boolean-data>
-        <enum-data-checkbox
-          v-model="data.start_time"
-          :items="data.start_time_enum"
-          title="按住后多久出现点击态"
-        />
-        <enum-data-checkbox
-          v-model="data.stay_time"
-          :items="data.stay_time_enum"
-          title="手指松开后点击态保留时间"
-        />
-      </view>
+			<view class="content">
+				<boolean-data :value="false" title="是否指定按下去的样式类" @change="change_hover_class_boolean"></boolean-data>
+				<boolean-data :value="false" title="是否阻止本节点的祖先节点出现点击态"
+					@change="change_stop_propagation_boolean"></boolean-data>
+				<enum-data-checkbox
+					v-model="data.start_time"
+					:items="data.start_time_enum"
+					title="按住后多久出现点击态"
+				/>
+				<enum-data-checkbox
+					v-model="data.stay_time"
+					:items="data.stay_time_enum"
+					title="手指松开后点击态保留时间"
+				/>
+			</view>
 
-      <!-- #ifdef VUE3-VAPOR && !MP-ALIPAY -->
-      <navigator url="/pages/template/4050/4050">
-        <button style="margin:20px;">组件性能测试</button>
-      </navigator>
-      <!-- #endif -->
-    </view>
-  </scroll-view>
+			<!-- #ifdef VUE3-VAPOR && !MP-ALIPAY -->
+			<navigator url="/pages/template/4050/4050">
+				<button style="margin:20px;">组件性能测试</button>
+			</navigator>
+			<!-- #endif -->
+		</view>
+	</scroll-view>
 
 </template>
 <script setup lang="ts">
-  import Child from './child.uvue'
+	import Child from './child.uvue'
 
-  // 使用reactive解决ref数据在自动化测试中无法访问
-  const data = reactive({
-    hover_class: false,
-    stop_propagation: false,
-    start_time: 50,
-    stay_time: 400,
-    start_time_enum: [{ "value": 50, "name": "50毫秒" }, { "value": 200, "name": "200毫秒" }],
-    stay_time_enum: [{ "value": 400, "name": "400毫秒" }, { "value": 200, "name": "200毫秒" }],
-    scroll_top: 0
-  })
+	// 使用reactive解决ref数据在自动化测试中无法访问
+	const data = reactive({
+		hover_class: false,
+		stop_propagation: false,
+		start_time: 50,
+		stay_time: 400,
+		start_time_enum: [{ "value": 50, "name": "50毫秒" }, { "value": 200, "name": "200毫秒" }],
+		stay_time_enum: [{ "value": 400, "name": "400毫秒" }, { "value": 200, "name": "200毫秒" }],
+		scroll_top: 0
+	})
 
-  const change_hover_class_boolean = (checked: boolean) => {
-    data.hover_class = checked
-  }
+	const change_hover_class_boolean = (checked: boolean) => {
+		data.hover_class = checked
+	}
 
-  const change_stop_propagation_boolean = (checked: boolean) => {
-    data.stop_propagation = checked
-  }
+	const change_stop_propagation_boolean = (checked: boolean) => {
+		data.stop_propagation = checked
+	}
 
-  type HoverChildRectType = {
-    left : number,
-    top : number,
-    width : number,
-    height : number,
-  }
+	type HoverChildRectType = {
+		left : number,
+		top : number,
+		width : number,
+		height : number,
+	}
 
-  // 计算自定义组件根节点在屏幕中的位置（用于自动化测试点击）
-  const get_hover_child_rect = () : HoverChildRectType | null => {
-    const el = uni.getElementById("hover-child")
-    const rect = el?.getBoundingClientRect() ?? null
-    if (rect == null) {
-      return null
-    }
-    return {
-      left: rect.left,
-      top: rect.top,
-      width: rect.width,
-      height: rect.height,
-    }
-  }
+	// 计算自定义组件根节点在屏幕中的位置（用于自动化测试点击）
+	const get_hover_child_rect = () : HoverChildRectType | null => {
+		const el = uni.getElementById("hover-child")
+		const rect = el?.getBoundingClientRect() ?? null
+		if (rect == null) {
+			return null
+		}
+		return {
+			left: rect.left,
+			top: rect.top,
+			width: rect.width,
+			height: rect.height,
+		}
+	}
 
-  defineExpose({
-    data,
-    get_hover_child_rect
-  })
+	defineExpose({
+		data,
+		get_hover_child_rect
+	})
 </script>
 
 <style>
-  .styled-view-row {
-    flex-direction: row;
-    background-color: var(--list-background-color, #ffffff);
-    justify-content: space-around;
-    height: 120px;
-    align-items: center;
-  }
+	.styled-view-row {
+		flex-direction: row;
+		background-color: var(--list-background-color, #ffffff);
+		justify-content: space-around;
+		height: 120px;
+		align-items: center;
+	}
 
-  /* view样式大合集 */
-  .styled-view {
-    width: 80px;
-    height: 80px;
-    margin: 5px;
-    padding: 5px;
-    border: 2px solid #007aff;
-    border-radius: 8px;
-    background-color: #f0f8ff;
-    box-shadow: 0 2px 4px rgba(0, 122, 255, 0.2);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    opacity: 0.95;
-    position: relative;
-    transform: rotate(45deg);
-  }
+	/* view样式大合集 */
+	.styled-view {
+		width: 80px;
+		height: 80px;
+		margin: 5px;
+		padding: 5px;
+		border: 2px solid #007aff;
+		border-radius: 8px;
+		background-color: #f0f8ff;
+		box-shadow: 0 2px 4px rgba(0, 122, 255, 0.2);
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		opacity: 0.95;
+		position: relative;
+		transform: rotate(45deg);
+	}
 
-  .demo-text {
-    font-size: 12px;
-    color: #007aff;
-    font-weight: 500;
-  }
+	.demo-text {
+		font-size: 12px;
+		color: #007aff;
+		font-weight: 500;
+	}
 
-  .main {
-    padding: 15px 0;
-    flex-direction: row;
-    justify-content: center;
-  }
+	.main {
+		padding: 15px 0;
+		flex-direction: row;
+		justify-content: center;
+	}
 
-  .test-view {
-    height: 80px;
-    width: 80px;
-    background-color: var(--list-background-color,#ffffff);
-  }
+	.test-view {
+		height: 80px;
+		width: 80px;
+		background-color: var(--list-background-color,#ffffff);
+	}
 
-  .is-hover {
-    background-color: #179b16;
-  }
+	.is-hover {
+		background-color: #179b16;
+	}
 
-  .is-parent-hover {
-    background-color: #aa0000;
-  }
+	.is-parent-hover {
+		background-color: #aa0000;
+	}
 
 </style>

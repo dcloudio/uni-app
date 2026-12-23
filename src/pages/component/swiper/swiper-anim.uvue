@@ -21,34 +21,34 @@
 <script setup lang="ts">
 
 export type ListType={
-  id:number,
-  content:string
+	id:number,
+	content:string
 }
 
 type DataType = {
-  list: ListType[],
+	list: ListType[],
 }
 
 // 使用reactive包装数据，便于自动化测试获取
 const data = reactive({
-  list: [
-    {id:1,content:"第一个"},
-    {id:2,content:"第二个"},
-  ] as ListType[],
+	list: [
+		{id:1,content:"第一个"},
+		{id:2,content:"第二个"},
+	] as ListType[],
 } as DataType)
 
 const current = computed(():number => {
-  return 1
+	return 1
 })
 
 //自动化测试例专用
 function jest_getWindowInfo() : GetWindowInfoResult {
-  return uni.getWindowInfo();
+	return uni.getWindowInfo();
 }
 
 defineExpose({
-  data,
-  jest_getWindowInfo
+	data,
+	jest_getWindowInfo
 })
 </script>
 

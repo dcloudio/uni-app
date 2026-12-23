@@ -169,7 +169,7 @@ var alipay = {
 			if (urlArgs.indexOf(key) > -1) {
 				const val = encodeURIComponent(params[key])
 				requestUrl = `${requestUrl}${requestUrl.includes('?') ? '&' : '?'
-		      }${key}=${val}`
+					}${key}=${val}`
 				// 删除 postData 中对应的数据
 				delete params[key]
 			}

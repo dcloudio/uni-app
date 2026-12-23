@@ -10,301 +10,282 @@ const PAGE_PATH = '/pages/component/rich-text/rich-text'
 const DEFAULT_RICH_TEXT_STYLE = 'font-size: 16px; line-height: 1.5; font-family: -apple-system, HelveticaNeue;'
 
 describe('rich-text-test', () => {
-  if (isMP) {
-    it('skip', () => {
-      expect(1).toBe(1)
-    })
-    return
-  }
+	if (isMP) {
+		it('skip', () => {
+			expect(1).toBe(1)
+		})
+		return
+	}
 
-  let page
-  let deviceShotOptions = { fullPage: true }
-  beforeAll(async () => {
-    page = await program.reLaunch(PAGE_PATH)
-    await page.waitFor(1500);
+	let page
+	let deviceShotOptions = { fullPage: true }
+	beforeAll(async () => {
+		page = await program.reLaunch(PAGE_PATH)
+		await page.waitFor(1500);
 
-    if (!isWeb) {
-      const windowInfo = await program.callUniMethod('getWindowInfo');
-      let topSafeArea = windowInfo.safeAreaInsets.top;
-      if (isAppWebView) {
-        if (isIos) {
-          topSafeArea = 59
-          if (platformInfo.includes('26')) {
-            topSafeArea = 62
-          } else if (platformInfo.includes('27.2')) {
-            // iphone duo
-            topSafeArea = 82
-          }
-        } else if (isAndroid) {
-          topSafeArea = 24
-          windowInfo.safeArea.bottom = 867
-          if (platformInfo.startsWith('android 5')) {
-            topSafeArea = 25
-          }if (platformInfo.startsWith('android 6')) {
-            windowInfo.safeArea.bottom = 592
-          }if (platformInfo.startsWith('android 8')) {
-            windowInfo.safeArea.bottom = 534
-          } else if (platformInfo.startsWith('android 11')) {
-            topSafeArea = 52
-          } else if (platformInfo.startsWith('android 12')) {
-            topSafeArea = 24
-            windowInfo.safeArea.bottom = 716
-          } else if (platformInfo.startsWith('android 13')) {
-            topSafeArea = 50
-            windowInfo.safeArea.bottom = 824
-          } else if (platformInfo.startsWith('android 14') || platformInfo.startsWith('android 15')) {
-            topSafeArea = 49
-            windowInfo.safeArea.bottom = 891
-          }
-        } else if (isHarmony) {
-          topSafeArea = 39
-          if (platformInfo.includes('nova_12')) {
-            topSafeArea = 35
-          }
-        }
-      }
-      const top = topSafeArea + (windowInfo.navigationBarHeight ?? 44)
-      const bottom = Math.min(top + windowInfo.windowHeight, windowInfo.safeArea.bottom)
-      const left = windowInfo.safeArea.left
-      const right = windowInfo.safeArea.right - 10
-      deviceShotOptions = {
-        deviceShot: true,
-        area: {
-          x: left,
-          y: top,
-          width: right - left,
-          height: bottom - top
-        },
-      }
-    }
-  })
+		if (!isWeb) {
+			const windowInfo = await program.callUniMethod('getWindowInfo');
+			let topSafeArea = windowInfo.safeAreaInsets.top;
+			if (isAppWebView) {
+				if (isIos) {
+					topSafeArea = 59
+					if (platformInfo.includes('26')) {
+						topSafeArea = 62
+					} else if (platformInfo.includes('27.2')) {
+						// iphone duo
+						topSafeArea = 82
+					}
+				} else if (isAndroid) {
+					topSafeArea = 24
+					windowInfo.safeArea.bottom = 867
+					if (platformInfo.startsWith('android 5')) {
+						topSafeArea = 25
+					}if (platformInfo.startsWith('android 6')) {
+						windowInfo.safeArea.bottom = 592
+					}if (platformInfo.startsWith('android 8')) {
+						windowInfo.safeArea.bottom = 534
+					} else if (platformInfo.startsWith('android 11')) {
+						topSafeArea = 52
+					} else if (platformInfo.startsWith('android 12')) {
+						topSafeArea = 24
+						windowInfo.safeArea.bottom = 716
+					} else if (platformInfo.startsWith('android 13')) {
+						topSafeArea = 50
+						windowInfo.safeArea.bottom = 824
+					} else if (platformInfo.startsWith('android 14') || platformInfo.startsWith('android 15')) {
+						topSafeArea = 49
+						windowInfo.safeArea.bottom = 891
+					}
+				} else if (isHarmony) {
+					topSafeArea = 39
+					if (platformInfo.includes('nova_12')) {
+						topSafeArea = 35
+					}
+				}
+			}
+			const top = topSafeArea + (windowInfo.navigationBarHeight ?? 44)
+			const bottom = Math.min(top + windowInfo.windowHeight, windowInfo.safeArea.bottom)
+			const left = windowInfo.safeArea.left
+			const right = windowInfo.safeArea.right - 10
+			deviceShotOptions = {
+				deviceShot: true,
+				area: {
+					x: left,
+					y: top,
+					width: right - left,
+					height: bottom - top
+				},
+			}
+		}
+	})
 
-  async function setPageData(newData) {
-    return await page.setData({ data: newData });
-  }
+	async function setPageData(newData) {
+		return await page.setData({ data: newData });
+	}
 
-  async function resetRichTextStyle() {
-    await setPageData({
-      currentFontSize: '16px',
-      currentColor: '默认',
-      currentLineHeight: '1.5',
-      currentFontFamily: '-apple-system, HelveticaNeue',
-      fontSizeIndex: 0,
-      colorIndex: 0,
-      lineHeightIndex: 0,
-      fontFamilyIndex: 0,
-      richTextStyle: DEFAULT_RICH_TEXT_STYLE
-    })
-    await page.waitFor(300)
-  }
+	async function resetRichTextStyle() {
+		await setPageData({
+			currentFontSize: '16px',
+			currentColor: '默认',
+			currentLineHeight: '1.5',
+			currentFontFamily: '-apple-system, HelveticaNeue',
+			fontSizeIndex: 0,
+			colorIndex: 0,
+			lineHeightIndex: 0,
+			fontFamilyIndex: 0,
+			richTextStyle: DEFAULT_RICH_TEXT_STYLE
+		})
+		await page.waitFor(300)
+	}
 
-  async function longPressSelectionStyleRichText() {
-    await program.pageScrollTo(99999)
-    await page.waitFor(500)
-    await page.callMethod('querySelectionStyleRect')
-    await page.waitFor(300)
-    const rectX = await page.data('data.selectionStyleRectX')
-    const rectY = await page.data('data.selectionStyleRectY')
-    const rectWidth = await page.data('data.selectionStyleRectWidth')
-    const rectHeight = await page.data('data.selectionStyleRectHeight')
-    expect(rectWidth).toBeGreaterThan(0)
-    expect(rectHeight).toBeGreaterThan(0)
-    await program.tap({
-      x: Math.round(rectX + rectWidth / 2),
-      y: Math.round(rectY + Math.min(rectHeight / 2, 20)),
-      duration: 3000
-    })
-    await page.waitFor(500)
-  }
+	async function queryRichTextRect(target) {
+		await page.callMethod(target === 'userSelect' ? 'queryUserSelectRect' : 'querySelectionStyleRect')
+		const prefix = `data.${target}Rect`
+		const rect = {
+			x: await page.data(`${prefix}X`),
+			y: await page.data(`${prefix}Y`),
+			width: await page.data(`${prefix}Width`),
+			height: await page.data(`${prefix}Height`)
+		}
+		expect(rect.width).toBeGreaterThan(0)
+		expect(rect.height).toBeGreaterThan(0)
+		return rect
+	}
 
-  async function screenshotSelection(name) {
-    if (isWeb) {
-      expect(await page.callMethod('selectRichTextForTest')).toMatch(/\S/)
-    } else {
-      await longPressSelectionStyleRichText()
-    }
-    const image = await program.screenshot(deviceShotOptions)
-    expect(image).toSaveImageSnapshot({
-      customSnapshotIdentifier() {
-        return name
-      }
-    })
-  }
+	async function longPressRichText(target) {
+		const info = await program.callUniMethod('getWindowInfo')
+		const top = info.safeAreaInsets.top + (info.navigationBarHeight ?? 44)
+		// 页面返回屏幕坐标。先回到页首计算目标滚动量，滚动后再取实际位置，避免小屏上目标滚出视口。
+		await program.pageScrollTo(0)
+		await page.waitFor(500)
+		const initial = await queryRichTextRect(target)
+		const scrollTop = initial.y - top - (info.windowHeight - initial.height) / 2
+		await program.pageScrollTo(Math.max(0, Math.round(scrollTop)))
+		await page.waitFor(500)
 
-  it('test dialogPage', async () => {
-    await page.callMethod('testOpenDialogPage');
-    await page.waitFor(1000);
-    const image = await program.screenshot(deviceShotOptions);
-    expect(image).toSaveImageSnapshot();
-    await page.callMethod('testCloseDialogPage');
-  })
+		const rect = await queryRichTextRect(target)
+		const isUserSelect = target === 'userSelect'
+		const x = Math.round(rect.x + (isUserSelect ? Math.min(rect.width / 2, 20) : rect.width / 2))
+		const y = Math.round(rect.y + Math.min(rect.height / 2, isUserSelect ? 10 : 20))
+		console.log(target, 'rect:', rect, 'tap point:', { x, y })
+		expect(x).toBeGreaterThanOrEqual(Math.max(rect.x, 0))
+		expect(x).toBeLessThan(Math.min(rect.x + rect.width, info.windowWidth))
+		expect(y).toBeGreaterThanOrEqual(Math.max(rect.y, top))
+		expect(y).toBeLessThan(Math.min(rect.y + rect.height, top + info.windowHeight))
+		await program.tap({ x, y, duration: 3000 })
+		await page.waitFor(500)
+	}
 
-  itIf(!isAppWebView)('rich-text ::selection 样式切换和恢复默认', async () => {
-    const cases = [
-      { index: 0, name: 'rich-text-selection-default' },
-      { index: 1, name: 'rich-text-selection-static' },
-      { index: 2, name: 'rich-text-selection-variable' }
-    ]
-    for (const item of cases) {
-      await page.callMethod('onSelectionStyleChange', item.index)
-      await page.waitFor(300)
-      expect(await page.data('data.selectionStyleIndex')).toBe(item.index)
-      await screenshotSelection(item.name)
-    }
-    await page.callMethod('onSelectionStyleChange', 0)
-    await page.waitFor(300)
-    expect(await page.data('data.selectionStyleIndex')).toBe(0)
-    if (isWeb) {
-      await screenshotSelection('rich-text-selection-restored')
-      await page.callMethod('selectRichTextForTest', false)
-    }
-  }, 50000)
+	async function screenshotSelection(name) {
+		if (isWeb) {
+			expect(await page.callMethod('selectRichTextForTest')).toMatch(/\S/)
+		} else {
+			await longPressRichText('selectionStyle')
+		}
+		const image = await program.screenshot(deviceShotOptions)
+		expect(image).toSaveImageSnapshot({
+			customSnapshotIdentifier() {
+				return name
+			}
+		})
+	}
 
-  itIf(!isAppWebView)('rich-text user-select true', async () => {
-    await setPageData({ userSelect: true })
-    await page.waitFor(300)
-    await program.pageScrollTo(99999)
-    await page.waitFor(500)
-    await page.callMethod('queryUserSelectRect')
-    await page.waitFor(500)
-    const rectX = await page.data('data.userSelectRectX')
-    const rectY = await page.data('data.userSelectRectY')
-    const rectWidth = await page.data('data.userSelectRectWidth')
-    const rectHeight = await page.data('data.userSelectRectHeight')
-    console.log('user-select true rect:', { rectX, rectY, rectWidth, rectHeight })
-    const tapPoint = {
-      x: Math.round(rectX + 20),
-      y: Math.round(rectY + 10)
-    }
-    console.log('user-select true tap point:', tapPoint)
-    await program.tap({
-      x: tapPoint.x,
-      y: tapPoint.y,
-      duration: 3000,
-    })
-    await page.waitFor(500)
-    const image = await program.screenshot({ fullPage: true })
-    expect(image).toSaveImageSnapshot()
-  })
+	it('test dialogPage', async () => {
+		await page.callMethod('testOpenDialogPage');
+		await page.waitFor(1000);
+		const image = await program.screenshot(deviceShotOptions);
+		expect(image).toSaveImageSnapshot();
+		await page.callMethod('testCloseDialogPage');
+	})
 
-  itIf(!isAppWebView)('rich-text user-select false', async () => {
-    await setPageData({ userSelect: false })
-    await page.waitFor(300)
-    await program.pageScrollTo(99999)
-    await page.waitFor(500)
-    await page.callMethod('queryUserSelectRect')
-    await page.waitFor(500)
-    const rectX = await page.data('data.userSelectRectX')
-    const rectY = await page.data('data.userSelectRectY')
-    const rectWidth = await page.data('data.userSelectRectWidth')
-    const rectHeight = await page.data('data.userSelectRectHeight')
-    console.log('user-select false rect:', { rectX, rectY, rectWidth, rectHeight })
-    const tapPoint = {
-      x: Math.round(rectX + 20),
-      y: Math.round(rectY + 10)
-    }
-    console.log('user-select false tap point:', tapPoint)
-    await program.tap({
-      x: tapPoint.x,
-      y: tapPoint.y,
-      duration: 3000,
-    })
-    await page.waitFor(500)
-    const image = await program.screenshot({ fullPage: true })
-    expect(image).toSaveImageSnapshot()
-  })
+	itIf(!isAppWebView)('rich-text ::selection 样式切换和恢复默认', async () => {
+		const cases = [
+			{ index: 0, name: 'rich-text-selection-default' },
+			{ index: 1, name: 'rich-text-selection-static' },
+			{ index: 2, name: 'rich-text-selection-variable' }
+		]
+		for (const item of cases) {
+			await page.callMethod('onSelectionStyleChange', item.index)
+			await page.waitFor(300)
+			expect(await page.data('data.selectionStyleIndex')).toBe(item.index)
+			await screenshotSelection(item.name)
+		}
+		await page.callMethod('onSelectionStyleChange', 0)
+		await page.waitFor(300)
+		expect(await page.data('data.selectionStyleIndex')).toBe(0)
+		if (isWeb) {
+			await screenshotSelection('rich-text-selection-restored')
+			await page.callMethod('selectRichTextForTest', false)
+		}
+	}, 50000)
 
+	async function screenshotUserSelect(userSelect) {
+		await setPageData({ userSelect })
+		await page.waitFor(300)
+		expect(await page.data('data.userSelect')).toBe(userSelect)
+		await longPressRichText('userSelect')
+		const image = await program.screenshot({ fullPage: true })
+		expect(image).toSaveImageSnapshot()
+	}
 
-  it('richt-text-height', async () => {
-    let beforeValue = await page.data('data.richTextHeight')
-    if (beforeValue < 10) {
-      await page.waitFor(2000)
-      beforeValue = await page.data('data.richTextHeight')
+	itIf(!isAppWebView)('rich-text user-select true', async () => {
+		await screenshotUserSelect(true)
+	})
 
-      if (beforeValue < 10) {
-        await page.waitFor(2000)
-        beforeValue = await page.data('data.richTextHeight')
-      }
-    }
-    await page.callMethod('changeText')
-    await page.waitFor(2000)
-    await page.callMethod('changeText')
-    await page.waitFor(2000)
-    let afterValue = await page.data('data.richTextHeight')
-    console.log('beforeValue:', beforeValue)
-    console.log('afterValue:', afterValue)
-    expect(Math.abs(beforeValue - afterValue) < 0.1).toBe(true)
-  })
+	itIf(!isAppWebView)('rich-text user-select false', async () => {
+		await screenshotUserSelect(false)
+	})
 
-  it('rich-text parent click', async () => {
-    const element = await page.$('#rich-text-parent')
-    await element.tap()
-    await page.waitFor(500)
-    const element2 = await page.$('#rich-text-str')
-    expect(await element2.text()).toBe("true")
-  })
+	it('richt-text-height', async () => {
+		let beforeValue = await page.data('data.richTextHeight')
+		if (beforeValue < 10) {
+			await page.waitFor(2000)
+			beforeValue = await page.data('data.richTextHeight')
 
-  it('test style font-size-12px', async () => {
-    await page.callMethod('changeFontSize')
-    await page.waitFor(500)
-    const image = await program.screenshot({ fullPage: true })
-    expect(image).toSaveImageSnapshot()
-  })
+			if (beforeValue < 10) {
+				await page.waitFor(2000)
+				beforeValue = await page.data('data.richTextHeight')
+			}
+		}
+		await page.callMethod('changeText')
+		await page.waitFor(2000)
+		await page.callMethod('changeText')
+		await page.waitFor(2000)
+		let afterValue = await page.data('data.richTextHeight')
+		console.log('beforeValue:', beforeValue)
+		console.log('afterValue:', afterValue)
+		expect(Math.abs(beforeValue - afterValue) < 0.1).toBe(true)
+	})
 
-  it('test style font-size-16px', async () => {
-    await page.callMethod('changeFontSize')
-    await page.waitFor(500)
-    const image = await program.screenshot({ fullPage: true })
-    expect(image).toSaveImageSnapshot()
-    // 重置为默认
-    await resetRichTextStyle()
-  })
+	it('rich-text parent click', async () => {
+		const element = await page.$('#rich-text-parent')
+		await element.tap()
+		await page.waitFor(500)
+		const element2 = await page.$('#rich-text-str')
+		expect(await element2.text()).toBe("true")
+	})
 
-  it('test style color-red', async () => {
-    await page.callMethod('changeColor')
-    await page.waitFor(500)
-    const image = await program.screenshot({ fullPage: true })
-    expect(image).toSaveImageSnapshot()
-  })
+	it('test style font-size-12px', async () => {
+		await page.callMethod('changeFontSize')
+		await page.waitFor(500)
+		const image = await program.screenshot({ fullPage: true })
+		expect(image).toSaveImageSnapshot()
+	})
 
-  it('test style color-blue', async () => {
-    await page.callMethod('changeColor')
-    await page.waitFor(500)
-    const image = await program.screenshot({ fullPage: true })
-    expect(image).toSaveImageSnapshot()
-    // 重置为默认
-    await resetRichTextStyle()
-  })
+	it('test style font-size-16px', async () => {
+		await page.callMethod('changeFontSize')
+		await page.waitFor(500)
+		const image = await program.screenshot({ fullPage: true })
+		expect(image).toSaveImageSnapshot()
+		// 重置为默认
+		await resetRichTextStyle()
+	})
 
-  it('test style line-height-1', async () => {
-    await page.callMethod('changeLineHeight')
-    await page.waitFor(500)
-    const image = await program.screenshot({ fullPage: true })
-    expect(image).toSaveImageSnapshot()
-  })
+	it('test style color-red', async () => {
+		await page.callMethod('changeColor')
+		await page.waitFor(500)
+		const image = await program.screenshot({ fullPage: true })
+		expect(image).toSaveImageSnapshot()
+	})
 
-  it('test style line-height-1.5', async () => {
-    await page.callMethod('changeLineHeight')
-    await page.waitFor(500)
-    const image = await program.screenshot({ fullPage: true })
-    expect(image).toSaveImageSnapshot()
-    // 重置为默认
-    await resetRichTextStyle()
-  })
+	it('test style color-blue', async () => {
+		await page.callMethod('changeColor')
+		await page.waitFor(500)
+		const image = await program.screenshot({ fullPage: true })
+		expect(image).toSaveImageSnapshot()
+		// 重置为默认
+		await resetRichTextStyle()
+	})
 
-  it('test style font-family-serif', async () => {
-    await page.callMethod('changeFontFamily')
-    await page.waitFor(500)
-    const image = await program.screenshot({ fullPage: true })
-    expect(image).toSaveImageSnapshot()
-  })
+	it('test style line-height-1', async () => {
+		await page.callMethod('changeLineHeight')
+		await page.waitFor(500)
+		const image = await program.screenshot({ fullPage: true })
+		expect(image).toSaveImageSnapshot()
+	})
 
-  it('test style font-family-sans-serif', async () => {
-    await page.callMethod('changeFontFamily')
-    await page.waitFor(500)
-    const image = await program.screenshot({ fullPage: true })
-    expect(image).toSaveImageSnapshot()
-    // 重置为默认
-    await resetRichTextStyle()
-  })
+	it('test style line-height-1.5', async () => {
+		await page.callMethod('changeLineHeight')
+		await page.waitFor(500)
+		const image = await program.screenshot({ fullPage: true })
+		expect(image).toSaveImageSnapshot()
+		// 重置为默认
+		await resetRichTextStyle()
+	})
+
+	it('test style font-family-serif', async () => {
+		await page.callMethod('changeFontFamily')
+		await page.waitFor(500)
+		const image = await program.screenshot({ fullPage: true })
+		expect(image).toSaveImageSnapshot()
+	})
+
+	it('test style font-family-sans-serif', async () => {
+		await page.callMethod('changeFontFamily')
+		await page.waitFor(500)
+		const image = await program.screenshot({ fullPage: true })
+		expect(image).toSaveImageSnapshot()
+		// 重置为默认
+		await resetRichTextStyle()
+	})
 })

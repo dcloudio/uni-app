@@ -114,7 +114,7 @@
 </script>
 
 <style>
-  @import '../../../common/uni-ui-common.css';
+	@import '../../../common/uni-ui-common.css';
 .display-toolbar {
 		flex-wrap: wrap;
 		margin-top: 10px;

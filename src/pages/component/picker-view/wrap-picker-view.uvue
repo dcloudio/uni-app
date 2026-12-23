@@ -1,28 +1,28 @@
 <template>
-    <MyPickerView ref='pickerViewRef' v-if='visible'></MyPickerView>
-    <button class="btn_toggle" @click="toggle">btn</button>
+		<MyPickerView ref='pickerViewRef' v-if='visible'></MyPickerView>
+		<button class="btn_toggle" @click="toggle">btn</button>
 </template>
 
 <script setup lang="ts">
-  import MyPickerView from './picker-view.uvue'
+	import MyPickerView from './picker-view.uvue'
 
-  const visible = ref(false)
-  const pickerViewRef = ref<ComponentPublicInstance | null>(null)
+	const visible = ref(false)
+	const pickerViewRef = ref<ComponentPublicInstance | null>(null)
 
-  function setValue() {
-    if (pickerViewRef.value != null) {
-      pickerViewRef.value!.$callMethod('setValue')
-    }
-  }
+	function setValue() {
+		if (pickerViewRef.value != null) {
+			pickerViewRef.value!.$callMethod('setValue')
+		}
+	}
 
-  function toggle() {
-    visible.value = !visible.value
-    if (visible.value) {
-      nextTick(() => {
-        setValue()
-      })
-    }
-  }
+	function toggle() {
+		visible.value = !visible.value
+		if (visible.value) {
+			nextTick(() => {
+				setValue()
+			})
+		}
+	}
 </script>
 
 <style>

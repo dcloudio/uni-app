@@ -32,7 +32,7 @@
 
 	.com-text {
 		color: #9e4ef7;
-        font-size: 16px;
+				font-size: 16px;
 	}
 
 	.component-container {

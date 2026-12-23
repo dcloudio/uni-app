@@ -158,12 +158,12 @@
 	}
 
 	.margin-v {
-	  margin: 5px 0;
+		margin: 5px 0;
 	}
 	.log-text {
-	  padding: 10px;
+		padding: 10px;
 		font-size: 14px;
-	  border: 1px solid #ccc;
+		border: 1px solid #ccc;
 	}
 
 	.metric-box {

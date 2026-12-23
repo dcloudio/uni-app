@@ -28,9 +28,9 @@
 			showAd = true;
 			const direction : RequestFullScreenOptions = {direction:90} as RequestFullScreenOptions;
 			videoContext!.requestFullScreen(direction);
-      setTimeout(() => {
-        adVisible.value = true;
-      }, 100)
+			setTimeout(() => {
+				adVisible.value = true;
+			}, 100)
 
 		}
 	}

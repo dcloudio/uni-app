@@ -467,7 +467,7 @@
 </script>
 
 <style>
-  @import '../../../common/uni-ui-common.css';
+	@import '../../../common/uni-ui-common.css';
 	page{
 		padding: 0px 0px var(--uni-safe-area-inset-bottom) 0px;
 	}
@@ -503,9 +503,9 @@
 
 	/* #ifdef MP */
 	/* 小程序（默认 WebView）没有原生分段吸顶能力，右侧列表为独立滚动容器（list-view），
-	   吸顶改用 CSS position: sticky 实现推出式吸顶。
-	   uni-app x 给所有 view 默认加了 overflow: hidden，会破坏 position: sticky，
-	   因此把吸顶标题的所有祖先容器改为 overflow: visible */
+		 吸顶改用 CSS position: sticky 实现推出式吸顶。
+		 uni-app x 给所有 view 默认加了 overflow: hidden，会破坏 position: sticky，
+		 因此把吸顶标题的所有祖先容器改为 overflow: visible */
 	.page {
 		overflow: visible;
 	}

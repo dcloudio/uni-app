@@ -1,7 +1,7 @@
 <template>
-    <!-- #ifndef MP -->
+		<!-- #ifndef MP -->
 		<fps />
-    <!-- #endif -->
+		<!-- #endif -->
 		<view class="header">
 			<text class="header-info">{{ listData.length }}项 | 瀑布流动态列数 | 圆角边框阴影</text>
 		</view>
@@ -70,9 +70,9 @@
 				</view>
 
 			</flow-item>
-      <flow-item slot="load-more">
+			<flow-item slot="load-more">
 		<text class="load-more-text">{{ hasMore ? '加载中...' : '没有更多' }}</text>
-      </flow-item>
+			</flow-item>
 		</waterflow>
 </template>
 
@@ -82,8 +82,8 @@ import { generateMockList, type ListItemData } from './mock-data.ts'
 const fullData = generateMockList()
 const pageSize = 20
 function getPageData(pageIndex: number): ListItemData[] {
-  const start = pageIndex * pageSize
-  return fullData.slice(start, start + pageSize)
+	const start = pageIndex * pageSize
+	return fullData.slice(start, start + pageSize)
 }
 // 使用预生成的数据
 const listData = ref<ListItemData[]>([])
@@ -94,16 +94,16 @@ onMounted(() => {
 })
 
 function onScrollToLower() {
-  // 模拟加载更多数据
-  setTimeout(() => {
-    cucurrentPage++
-    const newData = getPageData(cucurrentPage)
-    if (newData.length > 0) {
-      listData.value = listData.value.concat(newData)
-    } else {
-      hasMore.value = false
-    }
-  }, 200)
+	// 模拟加载更多数据
+	setTimeout(() => {
+		cucurrentPage++
+		const newData = getPageData(cucurrentPage)
+		if (newData.length > 0) {
+			listData.value = listData.value.concat(newData)
+		} else {
+			hasMore.value = false
+		}
+	}, 200)
 }
 
 function onTitleClick(index: number) {

@@ -1,241 +1,241 @@
 <template>
-    <page-head title="getApp"></page-head>
-    <view class="uni-padding-wrap">
-      <button @click="getGlobalData">get globalData</button>
-      <template v-if="data.originGlobalData.str.length">
-        <text class="uni-common-mt bold">初始的 globalData:</text>
-        <text class="uni-common-mt">globalData string: {{ data.originGlobalData.str }}</text>
-        <text class="uni-common-mt">globalData number: {{ data.originGlobalData.num }}</text>
-        <text class="uni-common-mt">globalData boolean: {{ data.originGlobalData.bool }}</text>
-        <text class="uni-common-mt">globalData object: {{ data.originGlobalData.obj }}</text>
-        <text class="uni-common-mt">globalData null: {{ data.originGlobalData.null }}</text>
-        <text class="uni-common-mt">globalData array: {{ data.originGlobalData.arr }}</text>
-        <text class="uni-common-mt">globalData Set: {{ data.originGlobalData.set }}</text>
-        <text class="uni-common-mt">globalData Map: {{ data.originGlobalData.map }}</text>
-        <text class="uni-common-mt">globalData fun 返回值: {{ data.originGlobalDataFuncRes }}</text>
-      </template>
-      <button @click="setGlobalData" class="uni-common-mt">
+		<page-head title="getApp"></page-head>
+		<view class="uni-padding-wrap">
+			<button @click="getGlobalData">get globalData</button>
+			<template v-if="data.originGlobalData.str.length">
+				<text class="uni-common-mt bold">初始的 globalData:</text>
+				<text class="uni-common-mt">globalData string: {{ data.originGlobalData.str }}</text>
+				<text class="uni-common-mt">globalData number: {{ data.originGlobalData.num }}</text>
+				<text class="uni-common-mt">globalData boolean: {{ data.originGlobalData.bool }}</text>
+				<text class="uni-common-mt">globalData object: {{ data.originGlobalData.obj }}</text>
+				<text class="uni-common-mt">globalData null: {{ data.originGlobalData.null }}</text>
+				<text class="uni-common-mt">globalData array: {{ data.originGlobalData.arr }}</text>
+				<text class="uni-common-mt">globalData Set: {{ data.originGlobalData.set }}</text>
+				<text class="uni-common-mt">globalData Map: {{ data.originGlobalData.map }}</text>
+				<text class="uni-common-mt">globalData fun 返回值: {{ data.originGlobalDataFuncRes }}</text>
+			</template>
+			<button @click="setGlobalData" class="uni-common-mt">
         set globalData
       </button>
-      <template v-if="data.newGlobalData.bool">
-        <text class="uni-common-mt bold">更新后的 globalData:</text>
-        <text class="uni-common-mt">globalData string: {{ data.newGlobalData.str }}</text>
-        <text class="uni-common-mt">globalData number: {{ data.newGlobalData.num }}</text>
-        <text class="uni-common-mt">globalData boolean: {{ data.newGlobalData.bool }}</text>
-        <text class="uni-common-mt">globalData object: {{ data.newGlobalData.obj }}</text>
-        <text class="uni-common-mt">globalData null: {{ data.newGlobalData.null }}</text>
-        <text class="uni-common-mt">globalData array: {{ data.newGlobalData.arr }}</text>
-        <text class="uni-common-mt">globalData Set: {{ data.newGlobalData.set }}</text>
-        <text class="uni-common-mt">globalData Map: {{ data.newGlobalData.map }}</text>
-        <text class="uni-common-mt">globalData fun 返回值: {{ data.newGlobalDataFuncRes }}</text>
-      </template>
-      <text class="uni-common-mt">点击按钮调用 App.uvue methods</text>
-      <text class="uni-common-mt">increaseLifeCycleNum 方法</text>
-      <button class="uni-common-mt" @click="_increaseLifeCycleNum">
+			<template v-if="data.newGlobalData.bool">
+				<text class="uni-common-mt bold">更新后的 globalData:</text>
+				<text class="uni-common-mt">globalData string: {{ data.newGlobalData.str }}</text>
+				<text class="uni-common-mt">globalData number: {{ data.newGlobalData.num }}</text>
+				<text class="uni-common-mt">globalData boolean: {{ data.newGlobalData.bool }}</text>
+				<text class="uni-common-mt">globalData object: {{ data.newGlobalData.obj }}</text>
+				<text class="uni-common-mt">globalData null: {{ data.newGlobalData.null }}</text>
+				<text class="uni-common-mt">globalData array: {{ data.newGlobalData.arr }}</text>
+				<text class="uni-common-mt">globalData Set: {{ data.newGlobalData.set }}</text>
+				<text class="uni-common-mt">globalData Map: {{ data.newGlobalData.map }}</text>
+				<text class="uni-common-mt">globalData fun 返回值: {{ data.newGlobalDataFuncRes }}</text>
+			</template>
+			<text class="uni-common-mt">点击按钮调用 App.uvue methods</text>
+			<text class="uni-common-mt">increaseLifeCycleNum 方法</text>
+			<button class="uni-common-mt" @click="_increaseLifeCycleNum">
         increase lifeCycleNum
       </button>
-      <text class="uni-common-mt">lifeCycleNum: {{ data.lifeCycleNum }}</text>
-      <!-- #ifdef APP-ANDROID && !VUE3-VAPOR -->
-      <button class="uni-common-mt" @click="getAndroidApplication">
+			<text class="uni-common-mt">lifeCycleNum: {{ data.lifeCycleNum }}</text>
+			<!-- #ifdef APP-ANDROID && !VUE3-VAPOR -->
+			<button class="uni-common-mt" @click="getAndroidApplication">
         getAndroidApplication
       </button>
-      <text class="uni-common-mt">androidApplication is null: {{ data.androidApplication == null }}</text>
-      <!-- #endif -->
-      <!-- #ifdef (APP-ANDROID || APP-IOS) && VUE3-VAPOR -->
-      <button class="uni-common-mt" @click="_restart">
+			<text class="uni-common-mt">androidApplication is null: {{ data.androidApplication == null }}</text>
+			<!-- #endif -->
+			<!-- #ifdef (APP-ANDROID || APP-IOS) && VUE3-VAPOR -->
+			<button class="uni-common-mt" @click="_restart">
         restart
       </button>
-      <button class="uni-common-mt" @click="_restartToUrl">
+			<button class="uni-common-mt" @click="_restartToUrl">
         restart to url
       </button>
-      <!-- #endif -->
-    </view>
+			<!-- #endif -->
+		</view>
 </template>
 
 <script setup lang="ts">
-  import { state, setLifeCycleNum, updateGlobalData } from '@/store/index.ts'
+	import { state, setLifeCycleNum, updateGlobalData } from '@/store/index.ts'
 
-  type MyGlobalData = {
-    str : string,
-    num : number,
-    bool : boolean,
-    obj : UTSJSONObject,
-    null : string | null,
-    arr : number[],
-    set : string[],
-    map : UTSJSONObject,
-    fun : () => string
-  }
+	type MyGlobalData = {
+		str : string,
+		num : number,
+		bool : boolean,
+		obj : UTSJSONObject,
+		null : string | null,
+		arr : number[],
+		set : string[],
+		map : UTSJSONObject,
+		fun : () => string
+	}
 
-  type DataType = {
-    originGlobalData: MyGlobalData;
-    originGlobalDataFuncRes: string;
-    newGlobalData: MyGlobalData;
-    newGlobalDataFuncRes: string;
-    lifeCycleNum: number;
-    androidApplication: any | null;
-  }
+	type DataType = {
+		originGlobalData: MyGlobalData;
+		originGlobalDataFuncRes: string;
+		newGlobalData: MyGlobalData;
+		newGlobalDataFuncRes: string;
+		lifeCycleNum: number;
+		androidApplication: any | null;
+	}
 
-  const data = reactive<DataType>({
-    originGlobalData: {
-      str: '',
-      num: 0,
-      bool: false,
-      obj: {
-        str: '',
-        num: 0,
-        bool: false
-      },
-      null: null,
-      arr: [] as number[],
-      set: [] as string[],
-      map: {},
-      fun: () : string => ''
-    },
-    originGlobalDataFuncRes: '',
-    newGlobalData: {
-      str: '',
-      num: 0,
-      bool: false,
-      obj: {
-        str: '',
-        num: 0,
-        bool: false
-      },
-      null: null,
-      arr: [] as number[],
-      set: [] as string[],
-      map: {},
-      fun: () : string => ''
-    },
-    newGlobalDataFuncRes: '',
-    lifeCycleNum: 0,
-    androidApplication: null
-  })
+	const data = reactive<DataType>({
+		originGlobalData: {
+			str: '',
+			num: 0,
+			bool: false,
+			obj: {
+				str: '',
+				num: 0,
+				bool: false
+			},
+			null: null,
+			arr: [] as number[],
+			set: [] as string[],
+			map: {},
+			fun: () : string => ''
+		},
+		originGlobalDataFuncRes: '',
+		newGlobalData: {
+			str: '',
+			num: 0,
+			bool: false,
+			obj: {
+				str: '',
+				num: 0,
+				bool: false
+			},
+			null: null,
+			arr: [] as number[],
+			set: [] as string[],
+			map: {},
+			fun: () : string => ''
+		},
+		newGlobalDataFuncRes: '',
+		lifeCycleNum: 0,
+		androidApplication: null
+	})
 
-  const getGlobalData = () => {
-    data.originGlobalData.str = state.globalData.str
-    data.originGlobalData.num = state.globalData.num
-    data.originGlobalData.bool = state.globalData.bool
-    data.originGlobalData.obj = state.globalData.obj
-    data.originGlobalData.null = state.globalData.null
-    data.originGlobalData.arr = state.globalData.arr
-    state.globalData.set.forEach((value : string) => {
-      data.originGlobalData.set.push(value)
-    })
-    state.globalData.map.forEach((value : any, key : string) => {
-      data.originGlobalData.map[key] = value
-    })
-    data.originGlobalData.fun = state.globalData.fun
-    data.originGlobalDataFuncRes = data.originGlobalData.fun()
-  }
+	const getGlobalData = () => {
+		data.originGlobalData.str = state.globalData.str
+		data.originGlobalData.num = state.globalData.num
+		data.originGlobalData.bool = state.globalData.bool
+		data.originGlobalData.obj = state.globalData.obj
+		data.originGlobalData.null = state.globalData.null
+		data.originGlobalData.arr = state.globalData.arr
+		state.globalData.set.forEach((value : string) => {
+			data.originGlobalData.set.push(value)
+		})
+		state.globalData.map.forEach((value : any, key : string) => {
+			data.originGlobalData.map[key] = value
+		})
+		data.originGlobalData.fun = state.globalData.fun
+		data.originGlobalDataFuncRes = data.originGlobalData.fun()
+	}
 
-  const setGlobalData = () => {
-    updateGlobalData('str', 'new globalData str')
-    updateGlobalData('num', 100)
-    updateGlobalData('bool', true)
-    updateGlobalData('obj',{
-      str: 'new globalData obj str',
-      num: 200,
-      bool: true
-    })
-    updateGlobalData('null', 'not null')
-    updateGlobalData('arr', [1, 2, 3])
-    updateGlobalData('set', new Set(['a', 'b', 'c']))
-    updateGlobalData('map', new Map<string, any>([
-      ['a', 1],
-      ['b', 2],
-      ['c', 3]
-    ]))
-    updateGlobalData('fun', () : string => {
-      return 'new globalData fun'
-    })
+	const setGlobalData = () => {
+		updateGlobalData('str', 'new globalData str')
+		updateGlobalData('num', 100)
+		updateGlobalData('bool', true)
+		updateGlobalData('obj',{
+			str: 'new globalData obj str',
+			num: 200,
+			bool: true
+		})
+		updateGlobalData('null', 'not null')
+		updateGlobalData('arr', [1, 2, 3])
+		updateGlobalData('set', new Set(['a', 'b', 'c']))
+		updateGlobalData('map', new Map<string, any>([
+			['a', 1],
+			['b', 2],
+			['c', 3]
+		]))
+		updateGlobalData('fun', () : string => {
+			return 'new globalData fun'
+		})
 
-    data.newGlobalData.str = state.globalData.str
-    data.newGlobalData.num = state.globalData.num
-    data.newGlobalData.bool = state.globalData.bool
-    data.newGlobalData.obj = state.globalData.obj
-    data.newGlobalData.null = state.globalData.null
-    data.newGlobalData.arr = state.globalData.arr
-    console.log('state.globalData.arr',state.globalData.arr)
-    console.log('state.globalData.set',state.globalData.set)
-    state.globalData.set.forEach((value : string) => {
-      data.newGlobalData.set.push(value)
-    })
-    state.globalData.map.forEach((value : any, key : string) => {
-      data.newGlobalData.map[key] = value
-    })
-    data.newGlobalData.fun = state.globalData.fun
-    data.newGlobalDataFuncRes = data.newGlobalData.fun()
-  }
+		data.newGlobalData.str = state.globalData.str
+		data.newGlobalData.num = state.globalData.num
+		data.newGlobalData.bool = state.globalData.bool
+		data.newGlobalData.obj = state.globalData.obj
+		data.newGlobalData.null = state.globalData.null
+		data.newGlobalData.arr = state.globalData.arr
+		console.log('state.globalData.arr',state.globalData.arr)
+		console.log('state.globalData.set',state.globalData.set)
+		state.globalData.set.forEach((value : string) => {
+			data.newGlobalData.set.push(value)
+		})
+		state.globalData.map.forEach((value : any, key : string) => {
+			data.newGlobalData.map[key] = value
+		})
+		data.newGlobalData.fun = state.globalData.fun
+		data.newGlobalDataFuncRes = data.newGlobalData.fun()
+	}
 
-  const _increaseLifeCycleNum = () => {
-    const app = getApp()
-    app.vm!.increaseLifeCycleNum()
-    data.lifeCycleNum = state.lifeCycleNum
-  }
+	const _increaseLifeCycleNum = () => {
+		const app = getApp()
+		app.vm!.increaseLifeCycleNum()
+		data.lifeCycleNum = state.lifeCycleNum
+	}
 
-  // 自动化测试
-  const setLifeCycleNumFunc = (num : number) => {
-    setLifeCycleNum(num)
-  }
+	// 自动化测试
+	const setLifeCycleNumFunc = (num : number) => {
+		setLifeCycleNum(num)
+	}
 
-  // #ifdef (APP-ANDROID || APP-IOS) && VUE3-VAPOR
-  const _restart = () => {
-    setTimeout(() => {
-      const app = getApp()
-      app.restart()
-    }, 100)
-  }
+	// #ifdef (APP-ANDROID || APP-IOS) && VUE3-VAPOR
+	const _restart = () => {
+		setTimeout(() => {
+			const app = getApp()
+			app.restart()
+		}, 100)
+	}
 
-  const _restartToUrl = () => {
-    setTimeout(() => {
-      const app = getApp()
-      app.restart({
-        url: '/pages/API/get-app/get-app-restart?from=restart'
-      })
-    }, 100)
-  }
-  // #endif
+	const _restartToUrl = () => {
+		setTimeout(() => {
+			const app = getApp()
+			app.restart({
+				url: '/pages/API/get-app/get-app-restart?from=restart'
+			})
+		}, 100)
+	}
+	// #endif
 
-  // #ifdef APP-ANDROID && !VUE3-VAPOR
-  const getAndroidApplication = () : boolean => {
-    const app = getApp()
-    data.androidApplication = app.getAndroidApplication()
-    return data.androidApplication !== null
-  }
-  // #endif
+	// #ifdef APP-ANDROID && !VUE3-VAPOR
+	const getAndroidApplication = () : boolean => {
+		const app = getApp()
+		data.androidApplication = app.getAndroidApplication()
+		return data.androidApplication !== null
+	}
+	// #endif
 
-  onReady(() => {
-    data.lifeCycleNum = state.lifeCycleNum
-  })
+	onReady(() => {
+		data.lifeCycleNum = state.lifeCycleNum
+	})
 
-  defineExpose({
-    data,
-    getGlobalData,
-    setGlobalData,
-    _increaseLifeCycleNum,
-    setLifeCycleNumFunc,
-    // #ifdef APP-ANDROID && !VUE3-VAPOR
-    getAndroidApplication,
-    // #endif
-    // #ifdef (APP-ANDROID || APP-IOS) && VUE3-VAPOR
-    _restart,
-    _restartToUrl
-    // #endif
-  })
+	defineExpose({
+		data,
+		getGlobalData,
+		setGlobalData,
+		_increaseLifeCycleNum,
+		setLifeCycleNumFunc,
+		// #ifdef APP-ANDROID && !VUE3-VAPOR
+		getAndroidApplication,
+		// #endif
+		// #ifdef (APP-ANDROID || APP-IOS) && VUE3-VAPOR
+		_restart,
+		_restartToUrl
+		// #endif
+	})
 </script>
 
 <style>
 page {
-  padding-bottom: 20px;
+	padding-bottom: 20px;
 }
 
 .bold {
-  font-weight: bold;
+	font-weight: bold;
 }
 
 .hr {
-  border-bottom: 1px solid #ccc;
+	border-bottom: 1px solid #ccc;
 }
 </style>

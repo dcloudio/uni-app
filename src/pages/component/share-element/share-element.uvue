@@ -1,215 +1,215 @@
 <template>
-  <page-head title="share-element"></page-head>
-  <page-intro content="本页演示 share-element 共享元素组件：点击图片打开详情页时的转场共享效果；下方可配置过渡手势、easing、shuttle-on-push/pop 等。"></page-intro>
-  <view class="main">
-    <share-element class="share-element" share-key="left" :shuttle-on-pop="shuttleOnPopType"
-      :transition-on-gesture="transitionOnGesture" :shuttle-on-push="shuttleOnPushType"  :easing-function="easingFunctionType" @tap="openPage()">
-      <image style="width: 100px;height: 150px;"
-        src="https://web-ext-storage.dcloud.net.cn/hello-uni-app-x/drop-card-1.jpg">
-      </image>
-    </share-element>
-  </view>
-  <button type="primary" @click="openPage" class="button">
+	<page-head title="share-element"></page-head>
+	<page-intro content="本页演示 share-element 共享元素组件：点击图片打开详情页时的转场共享效果；下方可配置过渡手势、easing、shuttle-on-push/pop 等。"></page-intro>
+	<view class="main">
+		<share-element class="share-element" share-key="left" :shuttle-on-pop="shuttleOnPopType"
+			:transition-on-gesture="transitionOnGesture" :shuttle-on-push="shuttleOnPushType"  :easing-function="easingFunctionType" @tap="openPage()">
+			<image style="width: 100px;height: 150px;"
+				src="https://web-ext-storage.dcloud.net.cn/hello-uni-app-x/drop-card-1.jpg">
+			</image>
+		</share-element>
+	</view>
+	<button type="primary" @click="openPage" class="button">
     打开share-element页面
   </button>
 
-  <scroll-view style="flex: 1">
-    <view class="content">
-      <boolean-data :value="transitionOnGesture" title="transition-on-gesture= true(仅iOS生效)"
-        @change="changeTransitionOnGesture"></boolean-data>
+	<scroll-view style="flex: 1">
+		<view class="content">
+			<boolean-data :value="transitionOnGesture" title="transition-on-gesture= true(仅iOS生效)"
+				@change="changeTransitionOnGesture"></boolean-data>
 
-      <text class="uni-common-mt choose-property-title">easing-function:</text>
-      <enum-data-checkbox
-        :model-value="easingFunctionType"
-        :items="easingOptions"
-        mode="default"
-        :show-toast="false"
-        @change="handleEasingFunction"
-      />
+			<text class="uni-common-mt choose-property-title">easing-function:</text>
+			<enum-data-checkbox
+				:model-value="easingFunctionType"
+				:items="easingOptions"
+				mode="default"
+				:show-toast="false"
+				@change="handleEasingFunction"
+			/>
 
-      <text class="uni-common-mt choose-property-title">shuttle-on-push(仅iOS生效):</text>
-      <enum-data-checkbox
-        :model-value="shuttleOnPushType"
-        :items="shuttleOptions"
-        mode="default"
-        :show-toast="false"
-        @change="handleShuttleOnPushType"
-      />
+			<text class="uni-common-mt choose-property-title">shuttle-on-push(仅iOS生效):</text>
+			<enum-data-checkbox
+				:model-value="shuttleOnPushType"
+				:items="shuttleOptions"
+				mode="default"
+				:show-toast="false"
+				@change="handleShuttleOnPushType"
+			/>
 
-      <text class="uni-common-mt choose-property-title">shuttle-on-pop(仅iOS生效):</text>
-      <enum-data-checkbox
-        :model-value="shuttleOnPopType"
-        :items="shuttleOptions"
-        mode="default"
-        :show-toast="false"
-        @change="handleShuttleOnPopType"
-      />
+			<text class="uni-common-mt choose-property-title">shuttle-on-pop(仅iOS生效):</text>
+			<enum-data-checkbox
+				:model-value="shuttleOnPopType"
+				:items="shuttleOptions"
+				mode="default"
+				:show-toast="false"
+				@change="handleShuttleOnPopType"
+			/>
 
-      <text class="uni-common-mt choose-property-title">animationType(页面动画降级):</text>
-      <enum-data-checkbox
-        :model-value="openAnimationType"
-        :items="animationOptions"
-        mode="default"
-        :show-toast="false"
-        @change="handleOpenAnimationType"
-      />
-    </view>
-  </scroll-view>
-  <button  @click="gotoShareElementWithSwiper" class="button">
+			<text class="uni-common-mt choose-property-title">animationType(页面动画降级):</text>
+			<enum-data-checkbox
+				:model-value="openAnimationType"
+				:items="animationOptions"
+				mode="default"
+				:show-toast="false"
+				@change="handleOpenAnimationType"
+			/>
+		</view>
+	</scroll-view>
+	<button  @click="gotoShareElementWithSwiper" class="button">
     打开share-element-with-swiper页面
   </button>
-  <view style="height: 80px;"></view>
-  <share-element class="bottomWrap" share-key="bottom" @tap="openPage()" transitionOnGesture=true>
-    <view class="bottom">
-      <text style="color: white;">share-element(底部固定)</text>
-    </view>
-  </share-element>
+	<view style="height: 80px;"></view>
+	<share-element class="bottomWrap" share-key="bottom" @tap="openPage()" transitionOnGesture=true>
+		<view class="bottom">
+			<text style="color: white;">share-element(底部固定)</text>
+		</view>
+	</share-element>
 </template>
 <script setup lang="ts">
-  import { createEnumItems } from '@/components/enum-data-checkbox/enum-data-checkbox-types'
-  const easingOptions = computed(() => createEnumItems(easingFunctionTypeList))
-  const shuttleOptions = computed(() => createEnumItems(shuttleOnTypeList))
-  const animationOptions = computed(() => createEnumItems(openAnimationTypeList))
+	import { createEnumItems } from '@/components/enum-data-checkbox/enum-data-checkbox-types'
+	const easingOptions = computed(() => createEnumItems(easingFunctionTypeList))
+	const shuttleOptions = computed(() => createEnumItems(shuttleOnTypeList))
+	const animationOptions = computed(() => createEnumItems(openAnimationTypeList))
 
-  type ShareElementOpenAnimationType =
-    'auto' |
-    'none' |
-    'slide-in-right' |
-    'slide-in-left' |
-    'slide-in-top' |
-    'slide-in-bottom' |
-    'fade-in' |
-    'pop-in' |
-    'zoom-out' |
-    'zoom-fade-out'
+	type ShareElementOpenAnimationType =
+		'auto' |
+		'none' |
+		'slide-in-right' |
+		'slide-in-left' |
+		'slide-in-top' |
+		'slide-in-bottom' |
+		'fade-in' |
+		'pop-in' |
+		'zoom-out' |
+		'zoom-fade-out'
 
-  type ShareElementEasingFunctionType =
-    'ease' |
-    'ease-in' |
-    'ease-out' |
-    'ease-in-out' |
-    'linear'
+	type ShareElementEasingFunctionType =
+		'ease' |
+		'ease-in' |
+		'ease-out' |
+		'ease-in-out' |
+		'linear'
 
-  type ShuttleOnType =
-    'from' |
-    'to'
+	type ShuttleOnType =
+		'from' |
+		'to'
 
-  import { ItemType } from '@/components/enum-data-checkbox/enum-data-checkbox-types'
+	import { ItemType } from '@/components/enum-data-checkbox/enum-data-checkbox-types'
 
-  const transitionOnGesture = ref(true)
-  const shuttleOnPopType = ref('to' as ShuttleOnType)
-  const shuttleOnPushType = ref('to' as ShuttleOnType)
-  const shuttleOnTypeList = [
-    'from',
-    'to'
-  ]
-  const openAnimationType = ref('slide-in-right' as ShareElementOpenAnimationType)
-  const openAnimationTypeList = [
-    'auto',
-    'none',
-    'slide-in-right',
-    'slide-in-left',
-    'slide-in-top',
-    'slide-in-bottom',
-    'fade-in',
-    'pop-in',
-    'zoom-out',
-    'zoom-fade-out'
-  ]
-  const easingFunctionType = ref('ease' as ShareElementEasingFunctionType)
-  const easingFunctionTypeList = [
-    'ease',
-    'ease-in',
-    'ease-out',
-    'ease-in-out',
-    'linear'
-  ]
+	const transitionOnGesture = ref(true)
+	const shuttleOnPopType = ref('to' as ShuttleOnType)
+	const shuttleOnPushType = ref('to' as ShuttleOnType)
+	const shuttleOnTypeList = [
+		'from',
+		'to'
+	]
+	const openAnimationType = ref('slide-in-right' as ShareElementOpenAnimationType)
+	const openAnimationTypeList = [
+		'auto',
+		'none',
+		'slide-in-right',
+		'slide-in-left',
+		'slide-in-top',
+		'slide-in-bottom',
+		'fade-in',
+		'pop-in',
+		'zoom-out',
+		'zoom-fade-out'
+	]
+	const easingFunctionType = ref('ease' as ShareElementEasingFunctionType)
+	const easingFunctionTypeList = [
+		'ease',
+		'ease-in',
+		'ease-out',
+		'ease-in-out',
+		'linear'
+	]
 
-  const openPage = () => {
-    uni.navigateTo({
-      animationType: openAnimationType.value,
-      url: "/pages/component/share-element/share-element-to?shuttleOnPush=" + shuttleOnPushType.value + "&transitionOnGesture=" + transitionOnGesture.value
-    })
-  }
+	const openPage = () => {
+		uni.navigateTo({
+			animationType: openAnimationType.value,
+			url: "/pages/component/share-element/share-element-to?shuttleOnPush=" + shuttleOnPushType.value + "&transitionOnGesture=" + transitionOnGesture.value
+		})
+	}
 
-  const gotoShareElementWithSwiper = () => {
-    uni.navigateTo({
-      url:'/pages/component/share-element/share-element-with-swiper'
-    })
-  }
+	const gotoShareElementWithSwiper = () => {
+		uni.navigateTo({
+			url:'/pages/component/share-element/share-element-with-swiper'
+		})
+	}
 
-  const changeTransitionOnGesture = (checked : boolean) => {
-    console.log(`changeTransitionOnGesture:${checked}`)
-    transitionOnGesture.value = checked
-  }
+	const changeTransitionOnGesture = (checked : boolean) => {
+		console.log(`changeTransitionOnGesture:${checked}`)
+		transitionOnGesture.value = checked
+	}
 
-  const handleOpenAnimationType = (value : ShareElementOpenAnimationType) => {
-    openAnimationType.value = value as ShareElementOpenAnimationType
-  }
+	const handleOpenAnimationType = (value : ShareElementOpenAnimationType) => {
+		openAnimationType.value = value as ShareElementOpenAnimationType
+	}
 
-  const handleEasingFunction = (value : ShareElementEasingFunctionType) => {
-    easingFunctionType.value = value as ShareElementEasingFunctionType
-  }
+	const handleEasingFunction = (value : ShareElementEasingFunctionType) => {
+		easingFunctionType.value = value as ShareElementEasingFunctionType
+	}
 
-  const handleShuttleOnPopType = (value : ShuttleOnType) => {
-    shuttleOnPopType.value = value as ShuttleOnType
-  }
+	const handleShuttleOnPopType = (value : ShuttleOnType) => {
+		shuttleOnPopType.value = value as ShuttleOnType
+	}
 
-  const handleShuttleOnPushType = (value : ShuttleOnType) => {
-    shuttleOnPushType.value = value as ShuttleOnType
-  }
+	const handleShuttleOnPushType = (value : ShuttleOnType) => {
+		shuttleOnPushType.value = value as ShuttleOnType
+	}
 
-  defineExpose({
-    transitionOnGesture,
-    shuttleOnPopType,
-    shuttleOnPushType,
-    shuttleOnTypeList,
-    openAnimationType,
-    openAnimationTypeList,
-    easingFunctionType,
-    easingFunctionTypeList,
-    openPage,
-    gotoShareElementWithSwiper,
-    changeTransitionOnGesture,
-    handleOpenAnimationType,
-    handleEasingFunction,
-    handleShuttleOnPopType,
-    handleShuttleOnPushType
-  })
+	defineExpose({
+		transitionOnGesture,
+		shuttleOnPopType,
+		shuttleOnPushType,
+		shuttleOnTypeList,
+		openAnimationType,
+		openAnimationTypeList,
+		easingFunctionType,
+		easingFunctionTypeList,
+		openPage,
+		gotoShareElementWithSwiper,
+		changeTransitionOnGesture,
+		handleOpenAnimationType,
+		handleEasingFunction,
+		handleShuttleOnPopType,
+		handleShuttleOnPushType
+	})
 </script>
 
 <style>
-  .ml-10 {
-    margin-left: 10px;
-  }
+	.ml-10 {
+		margin-left: 10px;
+	}
 
-  .choose-property-title {
-    font-weight: bold;
-  }
+	.choose-property-title {
+		font-weight: bold;
+	}
 
-  .choose-property-type-radio-group {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
+	.choose-property-type-radio-group {
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
 
-  .bottomWrap {
-    width: 100%;
-    bottom: 0px;
-    height: 80px;
-    position: fixed;
-  }
+	.bottomWrap {
+		width: 100%;
+		bottom: 0px;
+		height: 80px;
+		position: fixed;
+	}
 
-  .bottom {
-    width: 100%;
-    height: 100%;
-    align-items: center;
-    justify-content: center;
-    background-color: #007aff;
-  }
+	.bottom {
+		width: 100%;
+		height: 100%;
+		align-items: center;
+		justify-content: center;
+		background-color: #007aff;
+	}
 
-  .main {
-    padding: 5px 0;
-    align-items: center;
-    justify-content: center;
-  }
+	.main {
+		padding: 5px 0;
+		align-items: center;
+		justify-content: center;
+	}
 </style>

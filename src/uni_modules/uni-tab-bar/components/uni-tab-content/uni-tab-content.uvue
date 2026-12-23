@@ -6,22 +6,22 @@
 </template>
 
 <script setup lang="ts">
-  /**
-   * 选项卡内容
-   * @description 选项卡内容组件
-   * @uniPlatform {
-   *   "app": {
-   *     "android": {"unixVaporVer": "5.21"},
-   *     "ios": {"unixVaporVer": "5.11"},
-   *     "harmony": {"unixVaporVer": "5.07"}
-   *   },
-   *   "mp": {
-   *     "weixin": {"unixVer": "5.07"},
-   *     "alipay": {"unixVer": "5.31"}
-   *   },
-   *   "web": {"unixVer": "5.07"}
-   * }
-   */
+	/**
+	 * 选项卡内容
+	 * @description 选项卡内容组件
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": {"unixVaporVer": "5.21"},
+	 *     "ios": {"unixVaporVer": "5.11"},
+	 *     "harmony": {"unixVaporVer": "5.07"}
+	 *   },
+	 *   "mp": {
+	 *     "weixin": {"unixVer": "5.07"},
+	 *     "alipay": {"unixVer": "5.31"}
+	 *   },
+	 *   "web": {"unixVer": "5.07"}
+	 * }
+	 */
 // 从父组件注入数据和方法
 const currentIndex = inject<Ref<number>>('uniTabBarCurrentIndex', ref(0))
 const registerContent = inject<() => number>('uniTabBarRegisterContent', () => 0)

@@ -1,7 +1,7 @@
 {
-  "name": "univerify",
-  "dependencies": {},
-  "extensions": {
-    "uni-cloud-verify": {}
-  }
+	"name": "univerify",
+	"dependencies": {},
+	"extensions": {
+		"uni-cloud-verify": {}
+	}
 }

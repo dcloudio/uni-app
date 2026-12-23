@@ -1,305 +1,305 @@
 <template>
-    <view class="uni-container">
-      <view v-if="!hasLeftWin" class="uni-header-logo">
-        <image class="uni-header-image" src="/static/apiIndex.png"></image>
-      </view>
-      <view v-if="!hasLeftWin" class="uni-text-box">
-        <text class="hello-text">uni-app x API接口能力，文档详见：</text>
-        <uni-link class="hello-text" href="https://doc.dcloud.net.cn/uni-app-x/api/"
-        <!-- #ifndef MP -->
+		<view class="uni-container">
+			<view v-if="!hasLeftWin" class="uni-header-logo">
+				<image class="uni-header-image" src="/static/apiIndex.png"></image>
+			</view>
+			<view v-if="!hasLeftWin" class="uni-text-box">
+				<text class="hello-text">uni-app x API接口能力，文档详见：</text>
+				<uni-link class="hello-text" href="https://doc.dcloud.net.cn/uni-app-x/api/"
+				<!-- #ifndef MP -->
         target="_blank"
         <!-- #endif -->
         >
           https://doc.dcloud.net.cn/uni-app-x/api/
         </uni-link>
-      </view>
-      <uni-collapse>
-        <uni-collapse-item ref="categoryRef" v-for="menuItem in menu" :key="menuItem.id" :title="menuItem.name"
-          class="uni-panel" title-wrap-class="component-collapse-title-wrap"
-          title-class="component-collapse-title" content-wrap-class="component-collapse-content-wrap"
-          arrow-class="component-collapse-arrow">
-          <template v-for="childMenuItem in menuItem.items" :key="childMenuItem.id">
-            <view v-if="childMenuItem.items.length==0" hover-class="is--active"
-              :class="{'uni-navigate-item':childMenuItem.path !== 'set-tab-bar' || windowWidth <= 768}"
-               @click="goPage(`/${childMenuItem.path}`)">
-              <template v-if="childMenuItem.path !== 'set-tab-bar' || windowWidth <= 768">
-                <text class="uni-navigate-text"
-                  :class="{'left-win-active': leftWinActive === childMenuItem.path && hasLeftWin}">{{ childMenuItem.style["navigationBarTitleText"] }}</text>
-                <view class="right_arrow"></view>
-              </template>
-            </view>
-            <uni-collapse v-else style="width: 100%;border-top: 1px solid var(--border-color);">
-              <uni-collapse-item :title="childMenuItem.name" class="uni-panel"
-                style="margin-bottom: 0;" title-wrap-class="component-collapse-title-wrap component-collapse-sub-title-wrap"
-                title-class="component-collapse-title" content-wrap-class="component-collapse-content-wrap"
-                arrow-class="component-collapse-arrow">
-                <view class="uni-navigate-item component-collapse-sub-navigate-item" hover-class="is--active"
-                  v-for="grandChildMenuItem in childMenuItem.items" :key="grandChildMenuItem.path"
-                  @click="goPage(`/${grandChildMenuItem.path}`)">
-                  <text class="uni-navigate-text" :class="{
+			</view>
+			<uni-collapse>
+				<uni-collapse-item ref="categoryRef" v-for="menuItem in menu" :key="menuItem.id" :title="menuItem.name"
+					class="uni-panel" title-wrap-class="component-collapse-title-wrap"
+					title-class="component-collapse-title" content-wrap-class="component-collapse-content-wrap"
+					arrow-class="component-collapse-arrow">
+					<template v-for="childMenuItem in menuItem.items" :key="childMenuItem.id">
+						<view v-if="childMenuItem.items.length==0" hover-class="is--active"
+							:class="{'uni-navigate-item':childMenuItem.path !== 'set-tab-bar' || windowWidth <= 768}"
+							 @click="goPage(`/${childMenuItem.path}`)">
+							<template v-if="childMenuItem.path !== 'set-tab-bar' || windowWidth <= 768">
+								<text class="uni-navigate-text"
+									:class="{'left-win-active': leftWinActive === childMenuItem.path && hasLeftWin}">{{ childMenuItem.style["navigationBarTitleText"] }}</text>
+								<view class="right_arrow"></view>
+							</template>
+						</view>
+						<uni-collapse v-else style="width: 100%;border-top: 1px solid var(--border-color);">
+							<uni-collapse-item :title="childMenuItem.name" class="uni-panel"
+								style="margin-bottom: 0;" title-wrap-class="component-collapse-title-wrap component-collapse-sub-title-wrap"
+								title-class="component-collapse-title" content-wrap-class="component-collapse-content-wrap"
+								arrow-class="component-collapse-arrow">
+								<view class="uni-navigate-item component-collapse-sub-navigate-item" hover-class="is--active"
+									v-for="grandChildMenuItem in childMenuItem.items" :key="grandChildMenuItem.path"
+									@click="goPage(`/${grandChildMenuItem.path}`)">
+									<text class="uni-navigate-text" :class="{
                       'left-win-active':
                         leftWinActive === grandChildMenuItem.path && hasLeftWin,
                     }">{{ grandChildMenuItem.style["navigationBarTitleText"] }}</text>
-                  <view class="right_arrow"></view>
-                </view>
-              </uni-collapse-item>
-            </uni-collapse>
-          </template>
-        </uni-collapse-item>
-      </uni-collapse>
-      <!-- #ifdef MP || WEB -->
-      <view v-if="!hasLeftWin" ref="popRef" @click="hidePop()" class="popup" @touchmove.prevent="stopPropagation">
-      <!-- #endif -->
-      <!-- #ifndef MP || WEB -->
-      <view v-if="!hasLeftWin" ref="popRef" @click="hidePop()" class="popup">
-      <!-- #endif -->
-        <view style="width: 90%; background-color: white" @click.stop="stopClickPop">
-          <api-set-tabbar></api-set-tabbar>
-        </view>
-      </view>
-    </view>
+									<view class="right_arrow"></view>
+								</view>
+							</uni-collapse-item>
+						</uni-collapse>
+					</template>
+				</uni-collapse-item>
+			</uni-collapse>
+			<!-- #ifdef MP || WEB -->
+			<view v-if="!hasLeftWin" ref="popRef" @click="hidePop()" class="popup" @touchmove.prevent="stopPropagation">
+			<!-- #endif -->
+			<!-- #ifndef MP || WEB -->
+			<view v-if="!hasLeftWin" ref="popRef" @click="hidePop()" class="popup">
+			<!-- #endif -->
+				<view style="width: 90%; background-color: white" @click.stop="stopClickPop">
+					<api-set-tabbar></api-set-tabbar>
+				</view>
+			</view>
+		</view>
 </template>
 
 <script setup lang="ts">
-  defineOptions({
-    styleIsolation: 'app'
-  })
+	defineOptions({
+		styleIsolation: 'app'
+	})
 
-  const activeIndex = inject<Ref<number>>('tabBarCurrentIndex', ref(0))
+	const activeIndex = inject<Ref<number>>('tabBarCurrentIndex', ref(0))
 
-  import { generateMenu, MenuItem } from './generateMenu.ts'
-  const menuData = generateMenu('pages/API')
-  import { state } from '@/store/index.ts'
+	import { generateMenu, MenuItem } from './generateMenu.ts'
+	const menuData = generateMenu('pages/API')
+	import { state } from '@/store/index.ts'
 
-  // Template refs
-  const popRef = ref<UniElement | null>(null)
-  const categoryRef = ref<ComponentPublicInstance[] | null>(null)
+	// Template refs
+	const popRef = ref<UniElement | null>(null)
+	const categoryRef = ref<ComponentPublicInstance[] | null>(null)
 
-  const menu = ref(menuData as MenuItem[])
+	const menu = ref(menuData as MenuItem[])
 
-  // #ifdef APP && VUE3-VAPOR
-  type OnTabItemTapTestResult = {
-    count: number
-    index: number
-    text: string
-    pagePath: string
-  }
+	// #ifdef APP && VUE3-VAPOR
+	type OnTabItemTapTestResult = {
+		count: number
+		index: number
+		text: string
+		pagePath: string
+	}
 
-  const onTabItemTapTestResult = reactive<OnTabItemTapTestResult>({
-    count: 0,
-    index: -1,
-    text: '',
-    pagePath: ''
-  })
+	const onTabItemTapTestResult = reactive<OnTabItemTapTestResult>({
+		count: 0,
+		index: -1,
+		text: '',
+		pagePath: ''
+	})
 
-  onTabItemTap((options) => {
-    console.log(`API onTabItemTap: index=${options.index}, text=${options.text}, pagePath=${options.pagePath}`)
-    onTabItemTapTestResult.count++
-    onTabItemTapTestResult.index = options.index
-    onTabItemTapTestResult.text = options.text
-    onTabItemTapTestResult.pagePath = options.pagePath
-  })
+	onTabItemTap((options) => {
+		console.log(`API onTabItemTap: index=${options.index}, text=${options.text}, pagePath=${options.pagePath}`)
+		onTabItemTapTestResult.count++
+		onTabItemTapTestResult.index = options.index
+		onTabItemTapTestResult.text = options.text
+		onTabItemTapTestResult.pagePath = options.pagePath
+	})
 
-  function getOnTabItemTapTestResult() : OnTabItemTapTestResult {
-    return {
-      count: onTabItemTapTestResult.count,
-      index: onTabItemTapTestResult.index,
-      text: onTabItemTapTestResult.text,
-      pagePath: onTabItemTapTestResult.pagePath
-    }
-  }
-  // #endif
+	function getOnTabItemTapTestResult() : OnTabItemTapTestResult {
+		return {
+			count: onTabItemTapTestResult.count,
+			index: onTabItemTapTestResult.index,
+			text: onTabItemTapTestResult.text,
+			pagePath: onTabItemTapTestResult.pagePath
+		}
+	}
+	// #endif
 
-  const hasLeftWin = computed((): boolean => {
-    return !state.noMatchLeftWindow
-  })
+	const hasLeftWin = computed((): boolean => {
+		return !state.noMatchLeftWindow
+	})
 
-  const leftWinActive = computed((): string => {
-    return state.leftWinActive.slice(1)
-  })
+	const leftWinActive = computed((): string => {
+		return state.leftWinActive.slice(1)
+	})
 
-  const windowWidth = computed((): number => {
-    return uni.getWindowInfo().windowWidth
-  })
+	const windowWidth = computed((): number => {
+		return uni.getWindowInfo().windowWidth
+	})
 
-  const netless = computed((): boolean => {
-    return state.netless
-  })
+	const netless = computed((): boolean => {
+		return state.netless
+	})
 
-  function showPop() {
-    const popElement = popRef.value
-    if (popElement != null) {
-      popElement.style.setProperty("display", "flex")
-    }
-  }
+	function showPop() {
+		const popElement = popRef.value
+		if (popElement != null) {
+			popElement.style.setProperty("display", "flex")
+		}
+	}
 
-  function goPage(url : string) {
-    if (url == '/set-tab-bar') {
-      showPop()
-    }else {
-      if (hasLeftWin.value) {
-        uni.reLaunch({ url })
-      } else {
-        uni.navigateTo({ url })
-      }
-    }
-  }
+	function goPage(url : string) {
+		if (url == '/set-tab-bar') {
+			showPop()
+		}else {
+			if (hasLeftWin.value) {
+				uni.reLaunch({ url })
+			} else {
+				uni.navigateTo({ url })
+			}
+		}
+	}
 
-  function hidePop() {
-    const popElement = popRef.value
-    if (popElement != null) {
-      popElement.style.setProperty("display", "none")
-    }
-  }
+	function hidePop() {
+		const popElement = popRef.value
+		if (popElement != null) {
+			popElement.style.setProperty("display", "none")
+		}
+	}
 
-  function stopClickPop(e : PointerEvent) {
-    e.stopPropagation() //点击到pop的非灰色区域，拦截点击事件
-  }
+	function stopClickPop(e : PointerEvent) {
+		e.stopPropagation() //点击到pop的非灰色区域，拦截点击事件
+	}
 
-  function stopPropagation() {
+	function stopPropagation() {
 
-  }
+	}
 
-  // #ifdef APP-HARMONY
-  watch(netless, (netlessValue) => {
-    if (netlessValue) {
-      menu.value = menu.value.filter(item => {
-        return !['unicloud'].includes(item.id)
-      })
-    }
-  }, { immediate: true })
-  // #endif
+	// #ifdef APP-HARMONY
+	watch(netless, (netlessValue) => {
+		if (netlessValue) {
+			menu.value = menu.value.filter(item => {
+				return !['unicloud'].includes(item.id)
+			})
+		}
+	}, { immediate: true })
+	// #endif
 
-  // #ifdef WEB
-  import { useRouter } from 'vue-router'
-  // Vapor 不支持实例 $route，VDOM/Vapor 统一通过 Router 获取路由。
-  // 直接监听 currentRoute ref，保留路由对象切换时的触发语义，无需深度监听。
-  const { currentRoute } = useRouter()
-  watch(currentRoute, (newRoute) => {
-    if (newRoute.matched.length) {
-      const activeCategoryIndex = menu.value.findIndex(menuItem => menuItem?.items.some(item => leftWinActive.value !== "" && leftWinActive.value === item?.path))
-      if (activeCategoryIndex > -1) {
-        nextTick(() => {
-          const categoryRefs = categoryRef.value
-          if (categoryRefs != null && categoryRefs[activeCategoryIndex] != null) {
-            categoryRefs[activeCategoryIndex].$callMethod('openCollapse', true)
-          }
-        })
-      }
-    }
-  }, { immediate: true })
-  // #endif
+	// #ifdef WEB
+	import { useRouter } from 'vue-router'
+	// Vapor 不支持实例 $route，VDOM/Vapor 统一通过 Router 获取路由。
+	// 直接监听 currentRoute ref，保留路由对象切换时的触发语义，无需深度监听。
+	const { currentRoute } = useRouter()
+	watch(currentRoute, (newRoute) => {
+		if (newRoute.matched.length) {
+			const activeCategoryIndex = menu.value.findIndex(menuItem => menuItem?.items.some(item => leftWinActive.value !== "" && leftWinActive.value === item?.path))
+			if (activeCategoryIndex > -1) {
+				nextTick(() => {
+					const categoryRefs = categoryRef.value
+					if (categoryRefs != null && categoryRefs[activeCategoryIndex] != null) {
+						categoryRefs[activeCategoryIndex].$callMethod('openCollapse', true)
+					}
+				})
+			}
+		}
+	}, { immediate: true })
+	// #endif
 
-  // #ifdef WEB
-  function getTabBarElement() : Element | null {
-    return document.querySelector('.uni-tabbar-bottom .uni-tabbar')
-  }
+	// #ifdef WEB
+	function getTabBarElement() : Element | null {
+		return document.querySelector('.uni-tabbar-bottom .uni-tabbar')
+	}
 
-  function getTabBarLabels() : NodeListOf<Element> {
-    return document.querySelectorAll('.uni-tabbar-bottom .uni-tabbar__label')
-  }
+	function getTabBarLabels() : NodeListOf<Element> {
+		return document.querySelectorAll('.uni-tabbar-bottom .uni-tabbar__label')
+	}
 
-  function getTabBarItemText(index: number) : string {
-    const label = getTabBarLabels()[index] as HTMLElement | undefined
-    return label != null ? (label.textContent || '').trim() : ''
-  }
+	function getTabBarItemText(index: number) : string {
+		const label = getTabBarLabels()[index] as HTMLElement | undefined
+		return label != null ? (label.textContent || '').trim() : ''
+	}
 
-  function getTabBarStyle(name: string) : string {
-    const tabBar = getTabBarElement()
-    return tabBar != null ? getComputedStyle(tabBar).getPropertyValue(name) : ''
-  }
+	function getTabBarStyle(name: string) : string {
+		const tabBar = getTabBarElement()
+		return tabBar != null ? getComputedStyle(tabBar).getPropertyValue(name) : ''
+	}
 
-  function getTabBarItemStyle(index: number, name: string) : string {
-    const label = getTabBarLabels()[index] as HTMLElement | undefined
-    return label != null ? getComputedStyle(label).getPropertyValue(name) : ''
-  }
-  // #endif
+	function getTabBarItemStyle(index: number, name: string) : string {
+		const label = getTabBarLabels()[index] as HTMLElement | undefined
+		return label != null ? getComputedStyle(label).getPropertyValue(name) : ''
+	}
+	// #endif
 
-  // #ifdef APP-ANDROID
-  const testOpenDialogPage = () => {
-    uni.openDialogPage({
-      url: '/pages/API/dialog-page/dialog-5'
-    });
-  }
+	// #ifdef APP-ANDROID
+	const testOpenDialogPage = () => {
+		uni.openDialogPage({
+			url: '/pages/API/dialog-page/dialog-5'
+		});
+	}
 
-  const testCloseDialogPage = () => {
-    uni.closeDialogPage();
-  }
+	const testCloseDialogPage = () => {
+		uni.closeDialogPage();
+	}
 
-  // #endif
+	// #endif
 
-  defineExpose({
-    // #ifdef APP && VUE3-VAPOR
-    getOnTabItemTapTestResult,
-    // #endif
-    // #ifdef WEB
-    getTabBarItemText,
-    getTabBarStyle,
-    getTabBarItemStyle,
-    // #endif
-    // #ifdef APP-ANDROID
-    testOpenDialogPage,
-    testCloseDialogPage
-    // #endif
-  })
+	defineExpose({
+		// #ifdef APP && VUE3-VAPOR
+		getOnTabItemTapTestResult,
+		// #endif
+		// #ifdef WEB
+		getTabBarItemText,
+		getTabBarStyle,
+		getTabBarItemStyle,
+		// #endif
+		// #ifdef APP-ANDROID
+		testOpenDialogPage,
+		testCloseDialogPage
+		// #endif
+	})
 </script>
 
 <style>
-  page {
-    background-color: var(--tabbar-background-color) !important;
-    /* #ifdef APP && VUE3-VAPOR */
-    padding-bottom: var(--uni-safe-area-inset-bottom);
-    /* #endif */
-  }
+	page {
+		background-color: var(--tabbar-background-color) !important;
+		/* #ifdef APP && VUE3-VAPOR */
+		padding-bottom: var(--uni-safe-area-inset-bottom);
+		/* #endif */
+	}
 
-  .popup {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    align-items: center;
-    justify-content: center;
-    display: none;
-    background-color: rgba(16, 16, 16, 0.5);
-  }
+	.popup {
+		position: fixed;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		align-items: center;
+		justify-content: center;
+		display: none;
+		background-color: rgba(16, 16, 16, 0.5);
+	}
 
-  .right_arrow {
-    width: 8px;
-    height: 8px;
-    margin-left: 12px;
-    transform: rotate(-45deg);
-    border-right-width: 1px;
-    border-right-style: solid;
-    border-right-color: var(--arrow-color, #999999);
-    border-bottom-width: 1px;
-    border-bottom-style: solid;
-    border-bottom-color: var(--arrow-color, #999999);
-  }
+	.right_arrow {
+		width: 8px;
+		height: 8px;
+		margin-left: 12px;
+		transform: rotate(-45deg);
+		border-right-width: 1px;
+		border-right-style: solid;
+		border-right-color: var(--arrow-color, #999999);
+		border-bottom-width: 1px;
+		border-bottom-style: solid;
+		border-bottom-color: var(--arrow-color, #999999);
+	}
 
-  .component-collapse-title-wrap {
-    background-color: var(--list-background-color, #ffffff);
-  }
+	.component-collapse-title-wrap {
+		background-color: var(--list-background-color, #ffffff);
+	}
 
-  .component-collapse-sub-title-wrap {
-    padding-left: 16px;
-    padding-right: 20px;
-  }
+	.component-collapse-sub-title-wrap {
+		padding-left: 16px;
+		padding-right: 20px;
+	}
 
-  .component-collapse-title {
-    color: var(--text-color, #333333);
-  }
+	.component-collapse-title {
+		color: var(--text-color, #333333);
+	}
 
-  .component-collapse-content-wrap {
-    background-color: var(--list-background-color, #ffffff);
-  }
+	.component-collapse-content-wrap {
+		background-color: var(--list-background-color, #ffffff);
+	}
 
-  .component-collapse-arrow {
-    border-right-color: var(--arrow-color, #999999);
-    border-bottom-color: var(--arrow-color, #999999);
-  }
+	.component-collapse-arrow {
+		border-right-color: var(--arrow-color, #999999);
+		border-bottom-color: var(--arrow-color, #999999);
+	}
 
-  .component-collapse-sub-navigate-item {
-    padding-right: 20px;
-  }
+	.component-collapse-sub-navigate-item {
+		padding-right: 20px;
+	}
 </style>

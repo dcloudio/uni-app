@@ -71,13 +71,13 @@
 				<view class="edit-row" v-if="!isEditing">
 					<text class="edit-label">类型</text>
 					<enum-data-checkbox
-					  class="flex-1"
-					  :model-value="editValueType"
-					  :items="valueTypeItems"
-					  mode="default"
-					  item-class="edit-type-radio"
-					  :show-toast="false"
-					  @change="onValueTypeChange"
+						class="flex-1"
+						:model-value="editValueType"
+						:items="valueTypeItems"
+						mode="default"
+						item-class="edit-type-radio"
+						:show-toast="false"
+						@change="onValueTypeChange"
 					/>
 				</view>
 				<view class="popup-actions">
@@ -91,8 +91,8 @@
 </template>
 
 <script setup lang="ts">
-  import { createEnumItems } from '@/components/enum-data-checkbox/enum-data-checkbox-types'
-  const valueTypeItems = computed(() => createEnumItems(valueTypeOptions))
+	import { createEnumItems } from '@/components/enum-data-checkbox/enum-data-checkbox-types'
+	const valueTypeItems = computed(() => createEnumItems(valueTypeOptions))
 
 	type StorageItem = {
 		key : string
@@ -118,7 +118,7 @@
 	valueTypeDefaultMap.set('Boolean', 'true')
 	valueTypeDefaultMap.set('Object', `{"name": "张三","age": 12}`)
 	valueTypeDefaultMap.set('Array', `[1, "hello", true, { "key": "value" }]`)
-  // 自动化测试使用
+	// 自动化测试使用
 	const isTestMode = ref(false)
 
 	function getStorageList() : StorageList {
@@ -306,7 +306,7 @@
 		}
 	}
 	function confirmDelete(index : number) {
-    // 自动化测试时不显示模态弹窗
+		// 自动化测试时不显示模态弹窗
 		if (!isTestMode.value) {
 			uni.showModal({
 				title: '确认操作',

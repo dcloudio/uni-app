@@ -7,18 +7,18 @@
 				</view>
 			</swiper-item>
 		</swiper>
-    <view class="content">
-      <boolean-data :value="false" title="stopPropagation" @change="changeStopPropagation"></boolean-data>
-      <boolean-data :value="false" title="preventDefault" @change="changePreventDefault"></boolean-data>
-      <text style="padding: 10px;">{{ touchResult }}</text>
-      <view class="uni-padding-wrap uni-common-mt" style="bottom: 20px;">
-        <navigator url="/pages/component/global-events/touch-events-preventDefault" hover-class="none">
-          <button type="default" class="button">
+		<view class="content">
+			<boolean-data :value="false" title="stopPropagation" @change="changeStopPropagation"></boolean-data>
+			<boolean-data :value="false" title="preventDefault" @change="changePreventDefault"></boolean-data>
+			<text style="padding: 10px;">{{ touchResult }}</text>
+			<view class="uni-padding-wrap uni-common-mt" style="bottom: 20px;">
+				<navigator url="/pages/component/global-events/touch-events-preventDefault" hover-class="none">
+					<button type="default" class="button">
             测试 preventDefault
           </button>
-        </navigator>
-      </view>
-    </view>
+				</navigator>
+			</view>
+		</view>
 	</view>
 </template>
 
@@ -26,120 +26,120 @@
 
 
 type DataType = {
-  swiperChangeEvent: boolean,
-  viewTouchEvent: boolean,
-  swiperItemTouchEvent: boolean,
-  swiperTouchEvent: boolean,
+	swiperChangeEvent: boolean,
+	viewTouchEvent: boolean,
+	swiperItemTouchEvent: boolean,
+	swiperTouchEvent: boolean,
 }
 
 const stopPropagation = ref(false)
 const preventDefault = ref(false)
 const touchResult = ref("")
 const data = reactive({
-  swiperChangeEvent: false,
-  viewTouchEvent: false,
-  swiperItemTouchEvent: false,
-  swiperTouchEvent: false,
+	swiperChangeEvent: false,
+	viewTouchEvent: false,
+	swiperItemTouchEvent: false,
+	swiperTouchEvent: false,
 } as DataType)
 
 function changeStopPropagation(value: boolean) {
-  stopPropagation.value = value
+	stopPropagation.value = value
 }
 
 function changePreventDefault(value: boolean) {
-  preventDefault.value = value
+	preventDefault.value = value
 }
 
 function swiperChange(e: UniSwiperChangeEvent) {
-  console.log("swiperChange", e.detail.current)
-  data.swiperChangeEvent = true
+	console.log("swiperChange", e.detail.current)
+	data.swiperChangeEvent = true
 }
 
 function viewTouchStart(e: UniTouchEvent) {
-  console.log("viewTouchStart")
-  touchResult.value = "viewTouchStart"
-  data.viewTouchEvent = true
-  if (stopPropagation.value) e.stopPropagation()
-  if (preventDefault.value) e.preventDefault()
+	console.log("viewTouchStart")
+	touchResult.value = "viewTouchStart"
+	data.viewTouchEvent = true
+	if (stopPropagation.value) e.stopPropagation()
+	if (preventDefault.value) e.preventDefault()
 }
 
 function viewTouchMove(e: UniTouchEvent) {
-  console.log("viewTouchMove")
-  touchResult.value = "viewTouchMove"
-  data.viewTouchEvent = true
-  if (stopPropagation.value) e.stopPropagation()
-  if (preventDefault.value) e.preventDefault()
+	console.log("viewTouchMove")
+	touchResult.value = "viewTouchMove"
+	data.viewTouchEvent = true
+	if (stopPropagation.value) e.stopPropagation()
+	if (preventDefault.value) e.preventDefault()
 }
 
 function viewTouchEnd(e: UniTouchEvent) {
-  console.log("viewTouchEnd")
-  touchResult.value = "viewTouchEnd"
-  if (stopPropagation.value) e.stopPropagation()
+	console.log("viewTouchEnd")
+	touchResult.value = "viewTouchEnd"
+	if (stopPropagation.value) e.stopPropagation()
 }
 
 function swiperItemTouchStart(e: UniTouchEvent) {
-  console.log("swiperItemTouchStart")
-  touchResult.value += " -> swiperItemTouchStart"
-  data.swiperItemTouchEvent = true
+	console.log("swiperItemTouchStart")
+	touchResult.value += " -> swiperItemTouchStart"
+	data.swiperItemTouchEvent = true
 }
 
 function swiperItemTouchMove(e: UniTouchEvent) {
-  console.log("swiperItemTouchMove")
-  touchResult.value += " -> swiperItemTouchMove"
+	console.log("swiperItemTouchMove")
+	touchResult.value += " -> swiperItemTouchMove"
 }
 
 function swiperItemTouchEnd(e: UniTouchEvent) {
-  console.log("swiperItemTouchEnd")
-  touchResult.value += " -> swiperItemTouchEnd"
+	console.log("swiperItemTouchEnd")
+	touchResult.value += " -> swiperItemTouchEnd"
 }
 
 function swiperTouchStart(e: UniTouchEvent) {
-  console.log("swiperTouchStart")
-  touchResult.value += " -> swiperTouchStart"
-  data.swiperTouchEvent = true
+	console.log("swiperTouchStart")
+	touchResult.value += " -> swiperTouchStart"
+	data.swiperTouchEvent = true
 }
 
 function swiperTouchMove(e: UniTouchEvent) {
-  console.log("swiperTouchMove")
-  touchResult.value += " -> swiperTouchMove"
+	console.log("swiperTouchMove")
+	touchResult.value += " -> swiperTouchMove"
 }
 
 function swiperTouchEnd(e: UniTouchEvent) {
-  console.log("swiperTouchEnd")
-  touchResult.value += " -> swiperTouchEnd"
+	console.log("swiperTouchEnd")
+	touchResult.value += " -> swiperTouchEnd"
 }
 
 function resetEvent() {
-  data.swiperChangeEvent = false
-  data.viewTouchEvent = false
-  data.swiperItemTouchEvent = false
-  data.swiperTouchEvent = false
-  stopPropagation.value = true
-  preventDefault.value = true
+	data.swiperChangeEvent = false
+	data.viewTouchEvent = false
+	data.swiperItemTouchEvent = false
+	data.swiperTouchEvent = false
+	stopPropagation.value = true
+	preventDefault.value = true
 }
 
 function isPassTest1() {
-  console.log("swiperChangeEvent:", data.swiperChangeEvent)
-  return data.swiperChangeEvent == false
+	console.log("swiperChangeEvent:", data.swiperChangeEvent)
+	return data.swiperChangeEvent == false
 }
 
 function isPassTest2() {
-  console.log("viewTouchEvent:", data.viewTouchEvent)
-  console.log("swiperItemTouchEvent:", data.swiperItemTouchEvent)
-  console.log("swiperTouchEvent:", data.swiperTouchEvent)
-  return data.viewTouchEvent == true && data.swiperItemTouchEvent == true  && data.swiperTouchEvent == true
+	console.log("viewTouchEvent:", data.viewTouchEvent)
+	console.log("swiperItemTouchEvent:", data.swiperItemTouchEvent)
+	console.log("swiperTouchEvent:", data.swiperTouchEvent)
+	return data.viewTouchEvent == true && data.swiperItemTouchEvent == true  && data.swiperTouchEvent == true
 }
 
 defineExpose({
-  data,
-  resetEvent
+	data,
+	resetEvent
 })
 </script>
 
 <style>
-  .h-300{
-    height: 300px;
-  }
+	.h-300{
+		height: 300px;
+	}
 
 	.header-tiem {
 		background-color: #89ff8d;

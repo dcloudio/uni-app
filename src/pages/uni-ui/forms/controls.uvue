@@ -132,7 +132,7 @@ function resetForm() {
 </script>
 
 <style>
-  @import '../../../common/uni-ui-common.css';
+	@import '../../../common/uni-ui-common.css';
 .native-input,
 .native-textarea,
 .picker-control {

@@ -1,207 +1,207 @@
 <template>
-  <scroll-view class="scroll-view">
-    <unicloud-db ref="udbRef" v-slot:default="{data, loading, error}" :collection="collection" :where="where"
-      page-data="replace" @load="onFormDataLoad">
-      <view v-if="error!=null" class="error">{{error.errMsg}}</view>
-      <view v-if="loading" class="loading">正在加载...</view>
-      <form v-if="data.length>0" @submit="onFormSubmit($event, data[0].gender as number)">
-        <view class="form-item">
-          <text class="form-item-label">姓名</text>
-          <input class="form-item-input" placeholder="姓名" name="username" v-model="formData.username" />
-        </view>
-        <view class="form-item">
-          <text class="form-item-label">电话</text>
-          <input class="form-item-input" placeholder="电话" name="mobile" v-model="formData.mobile" />
-        </view>
-        <view class="form-item">
-          <text class="form-item-label">邮箱</text>
-          <input class="form-item-input" placeholder="邮箱地址" name="email" v-model="formData.email" />
-        </view>
-        <view class="form-item">
-          <text class="form-item-label">备注</text>
-          <textarea class="form-item-input-comment" placeholder="备注" name="comment" :maxlength="-1"
-            v-model="formData.comment" />
-        </view>
-        <view class="form-item">
-          <text class="form-item-label">性别</text>
-          <enum-data-checkbox
-            class="flex-1"
-            :model-value="formData.gender ?? (data[0].gender as number)"
-            :items="genderList"
-            mode="default"
-            :show-toast="false"
-            @change="formData.gender = $event as number"
-          />
-        </view>
-        <view class="btn-group">
-          <button class="btn-submit" type="primary" form-type="submit">保存</button>
-          <button class="btn-delete" type="warn"
-            @click="remove((data[0]._id as string), (data[0].username as string))">删除联系人</button>
-        </view>
-      </form>
-    </unicloud-db>
-  </scroll-view>
+	<scroll-view class="scroll-view">
+		<unicloud-db ref="udbRef" v-slot:default="{data, loading, error}" :collection="collection" :where="where"
+			page-data="replace" @load="onFormDataLoad">
+			<view v-if="error!=null" class="error">{{error.errMsg}}</view>
+			<view v-if="loading" class="loading">正在加载...</view>
+			<form v-if="data.length>0" @submit="onFormSubmit($event, data[0].gender as number)">
+				<view class="form-item">
+					<text class="form-item-label">姓名</text>
+					<input class="form-item-input" placeholder="姓名" name="username" v-model="formData.username" />
+				</view>
+				<view class="form-item">
+					<text class="form-item-label">电话</text>
+					<input class="form-item-input" placeholder="电话" name="mobile" v-model="formData.mobile" />
+				</view>
+				<view class="form-item">
+					<text class="form-item-label">邮箱</text>
+					<input class="form-item-input" placeholder="邮箱地址" name="email" v-model="formData.email" />
+				</view>
+				<view class="form-item">
+					<text class="form-item-label">备注</text>
+					<textarea class="form-item-input-comment" placeholder="备注" name="comment" :maxlength="-1"
+						v-model="formData.comment" />
+				</view>
+				<view class="form-item">
+					<text class="form-item-label">性别</text>
+					<enum-data-checkbox
+						class="flex-1"
+						:model-value="formData.gender ?? (data[0].gender as number)"
+						:items="genderList"
+						mode="default"
+						:show-toast="false"
+						@change="formData.gender = $event as number"
+					/>
+				</view>
+				<view class="btn-group">
+					<button class="btn-submit" type="primary" form-type="submit">保存</button>
+					<button class="btn-delete" type="warn"
+						@click="remove((data[0]._id as string), (data[0].username as string))">删除联系人</button>
+				</view>
+			</form>
+		</unicloud-db>
+	</scroll-view>
 </template>
 
 <script setup lang="ts">
-  const formData = reactive({ username: '', mobile: '', email: '', comment: '', gender: null as number | null })
+	const formData = reactive({ username: '', mobile: '', email: '', comment: '', gender: null as number | null })
 
 
-  import { COLLECTION_NAME, GenderType, GenderList, UNICLOUD_DB_CONTACTS_UPDATE, UNICLOUD_DB_CONTACTS_DELETE } from './types.ts'
+	import { COLLECTION_NAME, GenderType, GenderList, UNICLOUD_DB_CONTACTS_UPDATE, UNICLOUD_DB_CONTACTS_DELETE } from './types.ts'
 
-  const collection = ref('')
-  const where = ref('')
-  const genderList = ref(GenderList as GenderType[])
-  const whereID = ref('')
-  const udbRef = ref<UniCloudDBElement | null>(null)
+	const collection = ref('')
+	const where = ref('')
+	const genderList = ref(GenderList as GenderType[])
+	const whereID = ref('')
+	const udbRef = ref<UniCloudDBElement | null>(null)
 
-  function onFormSubmit(e : UniFormSubmitEvent, originalGender : number | null = null) {
-    const values = e.detail.value
-    values['gender'] = formData.gender ?? originalGender ?? -1
-    if (udbRef.value != null) {
-      udbRef.value!.update(whereID.value, values, {
-      showToast: false,
-      needLoading: true,
-      needConfirm: false,
-      loadingTitle: "正在保存...",
-      success: (_ : UniCloudDBUpdateResult) => {
-        // TODO 后续通过 EventChannel 实现
-        uni.$emit(UNICLOUD_DB_CONTACTS_UPDATE, whereID.value)
-        setTimeout(() => {
-          uni.navigateBack()
-        }, 500)
-      },
-        fail: (err : any | null) => {
-          const error = err as UniCloudError
-          uni.showModal({
-            content: error.errMsg,
-            showCancel: false
-          })
-        }
-      })
-    }
-  }
-  function remove(id : string | null, name : string | null) {
-    if (udbRef.value != null) {
-      udbRef.value!.remove(id!, {
-      needConfirm: true,
-      needLoading: true,
-      loadingTitle: "正在删除...",
-      confirmTitle: "确定删除?",
-      confirmContent: name,
-      success: (_ : UniCloudDBRemoveResult) => {
-        // TODO 后续通过 EventChannel 实现
-        uni.$emit(UNICLOUD_DB_CONTACTS_DELETE, whereID.value)
-        setTimeout(() => {
-          uni.navigateBack({
-            delta: 2
-          })
-        }, 500)
-      },
-        fail: (err : any | null) => {
-          const error = err as UniCloudError
-          uni.showModal({
-            content: error.errMsg,
-            showCancel: false
-          })
-        }
-      })
-    }
-  }
+	function onFormSubmit(e : UniFormSubmitEvent, originalGender : number | null = null) {
+		const values = e.detail.value
+		values['gender'] = formData.gender ?? originalGender ?? -1
+		if (udbRef.value != null) {
+			udbRef.value!.update(whereID.value, values, {
+			showToast: false,
+			needLoading: true,
+			needConfirm: false,
+			loadingTitle: "正在保存...",
+			success: (_ : UniCloudDBUpdateResult) => {
+				// TODO 后续通过 EventChannel 实现
+				uni.$emit(UNICLOUD_DB_CONTACTS_UPDATE, whereID.value)
+				setTimeout(() => {
+					uni.navigateBack()
+				}, 500)
+			},
+				fail: (err : any | null) => {
+					const error = err as UniCloudError
+					uni.showModal({
+						content: error.errMsg,
+						showCancel: false
+					})
+				}
+			})
+		}
+	}
+	function remove(id : string | null, name : string | null) {
+		if (udbRef.value != null) {
+			udbRef.value!.remove(id!, {
+			needConfirm: true,
+			needLoading: true,
+			loadingTitle: "正在删除...",
+			confirmTitle: "确定删除?",
+			confirmContent: name,
+			success: (_ : UniCloudDBRemoveResult) => {
+				// TODO 后续通过 EventChannel 实现
+				uni.$emit(UNICLOUD_DB_CONTACTS_DELETE, whereID.value)
+				setTimeout(() => {
+					uni.navigateBack({
+						delta: 2
+					})
+				}, 500)
+			},
+				fail: (err : any | null) => {
+					const error = err as UniCloudError
+					uni.showModal({
+						content: error.errMsg,
+						showCancel: false
+					})
+				}
+			})
+		}
+	}
 
-  onLoad((options) => {
-    collection.value = COLLECTION_NAME;
-    whereID.value = options['id'] as string;
-    where.value = `_id=='${whereID.value}'`;
-  })
-  function onFormDataLoad(records : UTSJSONObject[]) {
-    if (records.length == 0) return
-    const record = records[0]
-    formData.username = record['username'] as string
-    formData.mobile = record['mobile'] as string
-    formData.email = record['email'] as string
-    formData.comment = record['comment'] as string
-  }
+	onLoad((options) => {
+		collection.value = COLLECTION_NAME;
+		whereID.value = options['id'] as string;
+		where.value = `_id=='${whereID.value}'`;
+	})
+	function onFormDataLoad(records : UTSJSONObject[]) {
+		if (records.length == 0) return
+		const record = records[0]
+		formData.username = record['username'] as string
+		formData.mobile = record['mobile'] as string
+		formData.email = record['email'] as string
+		formData.comment = record['comment'] as string
+	}
 
-  defineExpose({ formData })
+	defineExpose({ formData })
 </script>
 
 <style>
-  .flex-1 {
-    flex: 1;
-  }
+	.flex-1 {
+		flex: 1;
+	}
 
-  .scroll-view {
-    --contact-text-color: #333333;
-    --contact-secondary-color: #666;
-    --contact-border-color: #e5e5e5;
-    padding: 15px;
-    flex: 1;
-  }
+	.scroll-view {
+		--contact-text-color: #333333;
+		--contact-secondary-color: #666;
+		--contact-border-color: #e5e5e5;
+		padding: 15px;
+		flex: 1;
+	}
 
-  .loading {
-    align-items: center;
-  }
+	.loading {
+		align-items: center;
+	}
 
-  .form-item {
-    flex-direction: row;
-    margin-bottom: 15px;
-    align-items: center;
-  }
+	.form-item {
+		flex-direction: row;
+		margin-bottom: 15px;
+		align-items: center;
+	}
 
-  .form-item-label {
-    width: 45px;
-    margin-right: 10px;
-    color: var(--contact-text-color, #333333);
-  }
+	.form-item-label {
+		width: 45px;
+		margin-right: 10px;
+		color: var(--contact-text-color, #333333);
+	}
 
-  .form-item-input {
-    flex: 1;
-    font-size: 14px;
-    color: var(--contact-secondary-color, #666);
-    border: 1px solid var(--contact-border-color, #e5e5e5);
-    border-radius: 5px;
-    height: 34px;
-    padding-left: 8px;
-    padding-right: 8px;
-  }
+	.form-item-input {
+		flex: 1;
+		font-size: 14px;
+		color: var(--contact-secondary-color, #666);
+		border: 1px solid var(--contact-border-color, #e5e5e5);
+		border-radius: 5px;
+		height: 34px;
+		padding-left: 8px;
+		padding-right: 8px;
+	}
 
-  .form-item-input-comment {
-    flex: 1;
-    font-size: 14px;
-    color: var(--contact-secondary-color, #666);
-    border: 1px solid var(--contact-border-color, #e5e5e5);
-    border-radius: 5px;
-    padding: 8px;
-  }
+	.form-item-input-comment {
+		flex: 1;
+		font-size: 14px;
+		color: var(--contact-secondary-color, #666);
+		border: 1px solid var(--contact-border-color, #e5e5e5);
+		border-radius: 5px;
+		padding: 8px;
+	}
 
-  .radio-list {
-    flex-direction: row;
-  }
+	.radio-list {
+		flex-direction: row;
+	}
 
-  .radio-item {
-    flex-direction: row;
-    margin-right: 30px;
-    align-items: center;
-  }
+	.radio-item {
+		flex-direction: row;
+		margin-right: 30px;
+		align-items: center;
+	}
 
-  .radio-item-text {
-    color: var(--contact-text-color, #333333);
-  }
+	.radio-item-text {
+		color: var(--contact-text-color, #333333);
+	}
 
-  .btn-group {
-    margin-top: 30px;
-  }
+	.btn-group {
+		margin-top: 30px;
+	}
 
-  .btn-delete {
-    margin-top: 15px;
-  }
+	.btn-delete {
+		margin-top: 15px;
+	}
 
-  @media (prefers-color-scheme: dark) {
-    .scroll-view {
-      --contact-text-color: #ffffff;
-      --contact-secondary-color: #a0a0a0;
-      --contact-border-color: rgba(255, 255, 255, 0.1);
-    }
-  }
+	@media (prefers-color-scheme: dark) {
+		.scroll-view {
+			--contact-text-color: #ffffff;
+			--contact-secondary-color: #a0a0a0;
+			--contact-border-color: rgba(255, 255, 255, 0.1);
+		}
+	}
 </style>

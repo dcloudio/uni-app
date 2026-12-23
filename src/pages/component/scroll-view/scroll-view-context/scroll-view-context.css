@@ -1,57 +1,57 @@
 .fw-bold {
-  font-weight: bold;
+	font-weight: bold;
 }
 
 .fs-15 {
-  font-size: 15px;
+	font-size: 15px;
 }
 
 .mt-15 {
-  margin-top: 15px;
+	margin-top: 15px;
 }
 
 .items-center {
-  align-items: center;
+	align-items: center;
 }
 
 .mt-10 {
-  margin-top: 10px;
+	margin-top: 10px;
 }
 
 .justify-center {
-  justify-content: center;
+	justify-content: center;
 }
 
 .h-80 {
-  height: 80px;
+	height: 80px;
 }
 
 .fs-18 {
-  font-size: 18px;
+	font-size: 18px;
 }
 
 .color-text-333 {
-  color: var(--text-color, #333333);
+	color: var(--text-color, #333333);
 }
 
 page {
-  padding: 15px;
-  padding-bottom: env(safe-area-inset-bottom);
+	padding: 15px;
+	padding-bottom: env(safe-area-inset-bottom);
 }
 .context-scroll {
-  height: 160px;
-  margin-top: 10px;
-  border: 1px solid var(--border-color, #cccccc);
-  background-color: var(--tips-background-color, #e6f4ff);
+	height: 160px;
+	margin-top: 10px;
+	border: 1px solid var(--border-color, #cccccc);
+	background-color: var(--tips-background-color, #e6f4ff);
 }
 .context-item {
-  height: 80px;
-  flex-shrink: 0;
-  padding: 10px;
-  border-bottom: 1px solid var(--border-color, #cccccc);
+	height: 80px;
+	flex-shrink: 0;
+	padding: 10px;
+	border-bottom: 1px solid var(--border-color, #cccccc);
 }
 .context-refresher {
-  height: 160px;
-  width: 100%;
-  background-color: #b7eed6;
+	height: 160px;
+	width: 100%;
+	background-color: #b7eed6;
 }

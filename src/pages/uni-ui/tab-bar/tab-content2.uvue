@@ -15,7 +15,7 @@ const activeIndex = inject<Ref<number>>('uniTabBarCurrentIndex', ref(0))
 </script>
 
 <style>
-  @import '../../../common/uni-ui-common.css';
+	@import '../../../common/uni-ui-common.css';
 .content-page {
 	flex-direction: column;
 	align-items: stretch;

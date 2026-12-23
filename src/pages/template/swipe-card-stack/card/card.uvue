@@ -1,15 +1,15 @@
 <template>
-  <view class="card" ref="card" @touchstart="touchstart($event as TouchEvent)"
-    @touchmove="touchmove($event as TouchEvent)" @touchend="touchend" @touchcancel="touchend">
-    <view class="card-content" ref="cardContent" :style="{ backgroundColor: color }"></view>
-    <view class="state">
-      <view class="state-icon like" ref="stateIconLike">
-        <uni-icons type="heart-filled" class="like-icon"></uni-icons>
-      </view>
-      <text class="state-icon dislike" ref="stateIconDislike">{{ "\uE650" }}</text>
-      <!-- cardIndex:{{cardIndex}} -->
-    </view>
-  </view>
+	<view class="card" ref="card" @touchstart="touchstart($event as TouchEvent)"
+		@touchmove="touchmove($event as TouchEvent)" @touchend="touchend" @touchcancel="touchend">
+		<view class="card-content" ref="cardContent" :style="{ backgroundColor: color }"></view>
+		<view class="state">
+			<view class="state-icon like" ref="stateIconLike">
+				<uni-icons type="heart-filled" class="like-icon"></uni-icons>
+			</view>
+			<text class="state-icon dislike" ref="stateIconDislike">{{ "\uE650" }}</text>
+			<!-- cardIndex:{{cardIndex}} -->
+		</view>
+	</view>
 </template>
 <script setup lang="ts">
 /**
@@ -25,26 +25,26 @@ const stateIconDislike = ref<UniElement | null>(null)
 
 // Props
 const props = defineProps({
-  color: {
-    type: String,
-    default: '#4F6D9B'
-  },
-  cardIndex: {
-    type: Number,
-    default: 0
-  },
-  stackIndex: {
-    type: Number,
-    default: 0
-  },
-  windowWidth: {
-    type: Number,
-    default: 0
-  },
-  windowHeight: {
-    type: Number,
-    default: 0
-  }
+	color: {
+		type: String,
+		default: '#4F6D9B'
+	},
+	cardIndex: {
+		type: Number,
+		default: 0
+	},
+	stackIndex: {
+		type: Number,
+		default: 0
+	},
+	windowWidth: {
+		type: Number,
+		default: 0
+	},
+	windowHeight: {
+		type: Number,
+		default: 0
+	}
 })
 // Module-level variables
 let sX : number = 0
@@ -59,71 +59,71 @@ const y = ref(0 as number)
 
 // Computed
 const movePercent = computed(() : number => {
-  return Math.abs(x.value) / (Math.max(1, props.windowWidth) / 2 * 3)
+	return Math.abs(x.value) / (Math.max(1, props.windowWidth) / 2 * 3)
 })
 
 const likeOpacity = computed(() : number => {
-  return x.value < 0 ? 0 : movePercent.value * 100
+	return x.value < 0 ? 0 : movePercent.value * 100
 })
 
 const dislikeOpacity = computed(() : number => {
-  return x.value > 0 ? 0 : movePercent.value * 100
+	return x.value > 0 ? 0 : movePercent.value * 100
 })
 
 // Methods
 function getTouchX(touch : Touch) : number {
-  if (touch.pageX >= 0) {
-    return touch.pageX
-  }
-  if (touch.clientX >= 0) {
-    return touch.clientX
-  }
-  return touch.screenX >= 0 ? touch.screenX : 0
+	if (touch.pageX >= 0) {
+		return touch.pageX
+	}
+	if (touch.clientX >= 0) {
+		return touch.clientX
+	}
+	return touch.screenX >= 0 ? touch.screenX : 0
 }
 
 function getTouchY(touch : Touch) : number {
-  if (touch.pageY >= 0) {
-    return touch.pageY
-  }
-  if (touch.clientY >= 0) {
-    return touch.clientY
-  }
-  return touch.screenY >= 0 ? touch.screenY : 0
+	if (touch.pageY >= 0) {
+		return touch.pageY
+	}
+	if (touch.clientY >= 0) {
+		return touch.clientY
+	}
+	return touch.screenY >= 0 ? touch.screenY : 0
 }
 
 function setElementStyle(refName : string, propertyName : string, propertyStyle : any) : void {
-  let element : UniElement | null = $elementMap.get(refName)
-  if (element == null) {
-    // Map ref name to corresponding ref variable
-    if (refName == 'card') {
-      element = card.value
-    } else if (refName == 'card-content') {
-      element = cardContent.value
-    } else if (refName == 'state-icon-like') {
-      element = stateIconLike.value
-    } else if (refName == 'state-icon-dislike') {
-      element = stateIconDislike.value
-    }
+	let element : UniElement | null = $elementMap.get(refName)
+	if (element == null) {
+		// Map ref name to corresponding ref variable
+		if (refName == 'card') {
+			element = card.value
+		} else if (refName == 'card-content') {
+			element = cardContent.value
+		} else if (refName == 'state-icon-like') {
+			element = stateIconLike.value
+		} else if (refName == 'state-icon-dislike') {
+			element = stateIconDislike.value
+		}
 
-    if (element != null) {
-      $elementMap.set(refName, element)
-    }
-  }
+		if (element != null) {
+			$elementMap.set(refName, element)
+		}
+	}
 
-  if (element != null) {
-    element.style.setProperty(propertyName, propertyStyle.toString())
-  }
+	if (element != null) {
+		element.style.setProperty(propertyName, propertyStyle.toString())
+	}
 }
 
 let _index = 0
 function initCardStyle() {
-  _index = props.stackIndex
-  const stackOffset = Math.max(30, props.windowHeight * 0.03)
-  // TODO 临时处理 setProperty设置z-index无效的问题
-  setElementStyle('card', 'z-index', _index.toString())
-  // 将整个卡片堆按层间距补偿回可视区域中心。
-  setElementStyle('card', 'margin-top', props.windowHeight * 0.15 + stackOffset - stackOffset * _index + 'px')
-  setElementStyle('card', 'transform', 'scale(' + (0.9 + 0.05 * _index) + ')')
+	_index = props.stackIndex
+	const stackOffset = Math.max(30, props.windowHeight * 0.03)
+	// TODO 临时处理 setProperty设置z-index无效的问题
+	setElementStyle('card', 'z-index', _index.toString())
+	// 将整个卡片堆按层间距补偿回可视区域中心。
+	setElementStyle('card', 'margin-top', props.windowHeight * 0.15 + stackOffset - stackOffset * _index + 'px')
+	setElementStyle('card', 'transform', 'scale(' + (0.9 + 0.05 * _index) + ')')
 }
 
 function moveCard() {
@@ -131,231 +131,231 @@ function moveCard() {
 		// console.log('不是顶层卡片不允许移动')
 		return
 	}
-  setElementStyle("card",
-    'transform',
-    `translate(${x.value}px,${y.value}px) rotate(${x.value / -30}deg) scale(1)`
-  )
-  setElementStyle("state-icon-like", 'opacity', x.value < 0 ? 0 : movePercent.value * 10)
-  setElementStyle("state-icon-dislike", 'opacity', x.value > 0 ? 0 : movePercent.value * 10)
+	setElementStyle("card",
+		'transform',
+		`translate(${x.value}px,${y.value}px) rotate(${x.value / -30}deg) scale(1)`
+	)
+	setElementStyle("state-icon-like", 'opacity', x.value < 0 ? 0 : movePercent.value * 10)
+	setElementStyle("state-icon-dislike", 'opacity', x.value > 0 ? 0 : movePercent.value * 10)
 }
 
 function touchstart(e : TouchEvent) {
-  e.preventDefault()
-  if (props.stackIndex != 2 || floating) {
-    return
-  }
-  const touch = e.touches[0]
-  if (touch == null) {
-    return
-  }
-  sX = getTouchX(touch)
-  sY = getTouchY(touch)
-  x.value = 0
-  y.value = 0
-  touchstartAfter = true
+	e.preventDefault()
+	if (props.stackIndex != 2 || floating) {
+		return
+	}
+	const touch = e.touches[0]
+	if (touch == null) {
+		return
+	}
+	sX = getTouchX(touch)
+	sY = getTouchY(touch)
+	x.value = 0
+	y.value = 0
+	touchstartAfter = true
 }
 
 function touchmove(e : TouchEvent) {
-  e.preventDefault()
-  if (!touchstartAfter || floating) {
-    return
-  }
-  const touch = e.touches[0]
-  if (touch == null) {
-    return
-  }
-  const touchX = getTouchX(touch)
-  const touchY = getTouchY(touch)
-  x.value += touchX - sX
-  y.value += touchY - sY
-  sX = touchX
-  sY = touchY
-  moveCard()
+	e.preventDefault()
+	if (!touchstartAfter || floating) {
+		return
+	}
+	const touch = e.touches[0]
+	if (touch == null) {
+		return
+	}
+	const touchX = getTouchX(touch)
+	const touchY = getTouchY(touch)
+	x.value += touchX - sX
+	y.value += touchY - sY
+	sX = touchX
+	sY = touchY
+	moveCard()
 }
 
 function touchend() {
-  if (!touchstartAfter || floating) {
-    return
-  }
-  touchstartAfter = false
-  floating = true
+	if (!touchstartAfter || floating) {
+		return
+	}
+	touchstartAfter = false
+	floating = true
 
-  let k : number = 0
-  if (x.value > props.windowWidth / 10) {
-    k = 1
-  } else if (x.value < props.windowWidth * -1 / 10) {
-    k = -1
-  }
+	let k : number = 0
+	if (x.value > props.windowWidth / 10) {
+		k = 1
+	} else if (x.value < props.windowWidth * -1 / 10) {
+		k = -1
+	}
 
-  function cardTo(targetX : number, targetY : number, callback : () => void, speed : number = 10) {
-    let interval : number = 0
-    let acceleration : number = 1
-    let frameCount : number = 0
-    let completed : boolean = false
-    interval = setInterval(() => {
-      frameCount++
-      acceleration += 0.2
+	function cardTo(targetX : number, targetY : number, callback : () => void, speed : number = 10) {
+		let interval : number = 0
+		let acceleration : number = 1
+		let frameCount : number = 0
+		let completed : boolean = false
+		interval = setInterval(() => {
+			frameCount++
+			acceleration += 0.2
 
-      const dx = targetX - x.value
-      if (Math.abs(dx) < 1) {
-        x.value = targetX
-      } else {
-        x.value += dx / speed * acceleration
-      }
+			const dx = targetX - x.value
+			if (Math.abs(dx) < 1) {
+				x.value = targetX
+			} else {
+				x.value += dx / speed * acceleration
+			}
 
-      const dy = targetY - y.value
-      if (Math.abs(dy) < 1) {
-        y.value = targetY
-      } else {
-        y.value += dy / speed * acceleration
-      }
+			const dy = targetY - y.value
+			if (Math.abs(dy) < 1) {
+				y.value = targetY
+			} else {
+				y.value += dy / speed * acceleration
+			}
 
-      moveCard()
-      if ((Math.abs(targetX - x.value) < 1 && Math.abs(targetY - y.value) < 1) || frameCount >= 120) {
-        x.value = targetX
-        y.value = targetY
-        if (completed) {
-          return
-        }
-        completed = true
-        clearInterval(interval)
-        callback()
-      }
-    }, 16)
-  }
+			moveCard()
+			if ((Math.abs(targetX - x.value) < 1 && Math.abs(targetY - y.value) < 1) || frameCount >= 120) {
+				x.value = targetX
+				y.value = targetY
+				if (completed) {
+					return
+				}
+				completed = true
+				clearInterval(interval)
+				callback()
+			}
+		}, 16)
+	}
 
-  if (Math.floor(k) != 0) {
-    cardTo(k * props.windowWidth * 1.3, y.value * 3, () => {
-      setElementStyle("state-icon-like", 'opacity', 0)
-      setElementStyle("state-icon-dislike", 'opacity', 0)
-      setElementStyle("card", 'opacity', 0)
-      setTimeout(() => {
-        setElementStyle("card", 'opacity', 1)
-      }, 300)
-      x.value = 0
-      y.value = 0
-      uni.$emit('swipe-card-stack-swiped', props.cardIndex)
-      floating = false
-    }, 8)
-  } else {
-    const _x : number = x.value
-    const _y : number = y.value
-    cardTo(Math.floor(_x * -0.05), Math.floor(_y * -0.05), () => {
-      cardTo(0, 0, () => {
-        console.log('bounce')
-        floating = false
-      }, 30)
-    })
-  }
+	if (Math.floor(k) != 0) {
+		cardTo(k * props.windowWidth * 1.3, y.value * 3, () => {
+			setElementStyle("state-icon-like", 'opacity', 0)
+			setElementStyle("state-icon-dislike", 'opacity', 0)
+			setElementStyle("card", 'opacity', 0)
+			setTimeout(() => {
+				setElementStyle("card", 'opacity', 1)
+			}, 300)
+			x.value = 0
+			y.value = 0
+			uni.$emit('swipe-card-stack-swiped', props.cardIndex)
+			floating = false
+		}, 8)
+	} else {
+		const _x : number = x.value
+		const _y : number = y.value
+		cardTo(Math.floor(_x * -0.05), Math.floor(_y * -0.05), () => {
+			cardTo(0, 0, () => {
+				console.log('bounce')
+				floating = false
+			}, 30)
+		})
+	}
 }
 
 // Lifecycle
 function applyCardLayout() : void {
-  if (props.windowWidth <= 0 || props.windowHeight <= 0) {
-    return
-  }
+	if (props.windowWidth <= 0 || props.windowHeight <= 0) {
+		return
+	}
 
-  const cardHeight = props.windowHeight * 0.7
-  const horizontalPadding = 24
-  const availableWidth = Math.max(0, props.windowWidth - horizontalPadding)
-  // 窄屏尽量利用可用宽度，宽屏收窄卡片，避免卡片过度横向拉伸。
-  const cardWidth = props.windowWidth < 700
-    ? availableWidth
-    : Math.min(availableWidth, props.windowWidth * 0.6)
-  const sideMargin = Math.max(12, (props.windowWidth - cardWidth) / 2)
-  setElementStyle('card', 'height', cardHeight + 'px')
-  setElementStyle('card-content', 'height', cardHeight + 'px')
-  setElementStyle('card', 'width', cardWidth + 'px')
-  setElementStyle('card', 'margin-left', sideMargin + 'px')
-  setElementStyle('card', 'margin-right', sideMargin + 'px')
-  initCardStyle()
+	const cardHeight = props.windowHeight * 0.7
+	const horizontalPadding = 24
+	const availableWidth = Math.max(0, props.windowWidth - horizontalPadding)
+	// 窄屏尽量利用可用宽度，宽屏收窄卡片，避免卡片过度横向拉伸。
+	const cardWidth = props.windowWidth < 700
+		? availableWidth
+		: Math.min(availableWidth, props.windowWidth * 0.6)
+	const sideMargin = Math.max(12, (props.windowWidth - cardWidth) / 2)
+	setElementStyle('card', 'height', cardHeight + 'px')
+	setElementStyle('card-content', 'height', cardHeight + 'px')
+	setElementStyle('card', 'width', cardWidth + 'px')
+	setElementStyle('card', 'margin-left', sideMargin + 'px')
+	setElementStyle('card', 'margin-right', sideMargin + 'px')
+	initCardStyle()
 }
 
 onMounted(() => {
-  setTimeout(() => {
-    applyCardLayout()
-  }, 200)
+	setTimeout(() => {
+		applyCardLayout()
+	}, 200)
 })
 
 watch(() => props.stackIndex, () => {
-  applyCardLayout()
+	applyCardLayout()
 })
 
 watch(() => props.windowWidth, () => {
-  applyCardLayout()
+	applyCardLayout()
 })
 
 watch(() => props.windowHeight, () => {
-  applyCardLayout()
+	applyCardLayout()
 })
 
 defineOptions({
-  options: {
-    virtualHost: true
-  }
+	options: {
+		virtualHost: true
+	}
 })
 </script>
 
 <style>
-  .card {
-    width: calc(100% - 24px);
-    height: 70%;
-    box-sizing: border-box;
-    position: absolute;
-    top: 0px;
-    /* left: 0px; */
-    margin: 0 12px;
-    margin-top: 50px;
-    border-radius: 10px;
-    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
-    background-color: #FFF;
-    transition: margin-top 300ms;
-    transition-timing-function: ease-in;
-  }
+	.card {
+		width: calc(100% - 24px);
+		height: 70%;
+		box-sizing: border-box;
+		position: absolute;
+		top: 0px;
+		/* left: 0px; */
+		margin: 0 12px;
+		margin-top: 50px;
+		border-radius: 10px;
+		box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+		background-color: #FFF;
+		transition: margin-top 300ms;
+		transition-timing-function: ease-in;
+	}
 
-  .card-content {
-    width: 100%;
-    height: 100%;
-    border-radius: 10px;
-  }
+	.card-content {
+		width: 100%;
+		height: 100%;
+		border-radius: 10px;
+	}
 
-  .state {
-    top: 10px;
-    left: 10px;
-    width: 86%;
-    padding: 4px;
-    position: absolute;
-    flex-direction: row;
-    justify-content: space-between;
-  }
+	.state {
+		top: 10px;
+		left: 10px;
+		width: 86%;
+		padding: 4px;
+		position: absolute;
+		flex-direction: row;
+		justify-content: space-between;
+	}
 
-  .like {
-    align-items: center;
-    justify-content: center;
-  }
+	.like {
+		align-items: center;
+		justify-content: center;
+	}
 
-  .like-icon {
-    font-size: 22px;
-    line-height: 22px;
-    color: #ff0040;
-  }
+	.like-icon {
+		font-size: 22px;
+		line-height: 22px;
+		color: #ff0040;
+	}
 
-  .dislike {
-    font-family: uni-icon;
-    font-size: 22px;
-    line-height: 22px;
-    text-align: center;
-    color: #ffcc00;
-  }
+	.dislike {
+		font-family: uni-icon;
+		font-size: 22px;
+		line-height: 22px;
+		text-align: center;
+		color: #ffcc00;
+	}
 
-  .state-icon {
-    width: 30px;
-    height: 30px;
-    border: 1px solid #FFF;
-    background-color: #FFF;
-    padding: 3px;
-    border-radius: 100px;
-    box-shadow: 0 0 1px #EBEBEB;
-    opacity: 0;
-  }
+	.state-icon {
+		width: 30px;
+		height: 30px;
+		border: 1px solid #FFF;
+		background-color: #FFF;
+		padding: 3px;
+		border-radius: 100px;
+		box-shadow: 0 0 1px #EBEBEB;
+		opacity: 0;
+	}
 </style>

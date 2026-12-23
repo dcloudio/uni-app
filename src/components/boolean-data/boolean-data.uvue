@@ -1,52 +1,52 @@
 <script setup lang="ts">
 // 样式隔离配置: 受全局样式影响
 defineOptions({
-  styleIsolation: 'app'
+	styleIsolation: 'app'
 })
 const emit = defineEmits(['change'])
 const props = defineProps({
-  title: {
-    type: String,
-    default: ''
-  },
-  disabled: {
-    type: Boolean,
-    default: false
-  },
-  value: {
-    type: Boolean,
-    default: false
-  }
+	title: {
+		type: String,
+		default: ''
+	},
+	disabled: {
+		type: Boolean,
+		default: false
+	},
+	value: {
+		type: Boolean,
+		default: false
+	}
 })
 
 const _checked = ref(props.value)
 
 watch((): boolean => props.value, (value : boolean) => {
-  _checked.value = value
+	_checked.value = value
 })
 
 // @ts-ignore
 function _change(e : UniSwitchChangeEvent) {
-  _checked.value = e.detail.value;
-  emit('change', _checked.value)
+	_checked.value = e.detail.value;
+	emit('change', _checked.value)
 }
 </script>
 
 <template>
-  <view class="button-data-main uni-row">
-    <text class="uni-title" style="width:80%">{{ title }}</text>
-    <switch :checked="_checked" :disabled="disabled" @change="_change" />
-  </view>
+	<view class="button-data-main uni-row">
+		<text class="uni-title" style="width:80%">{{ title }}</text>
+		<switch :checked="_checked" :disabled="disabled" @change="_change" />
+	</view>
 </template>
 
 <style>
 .button-data-main {
-  justify-content: space-between;
-  padding: 10px;
-  border-bottom: 1px solid var(--border-color, rgba(0, 0, 0, .06));
-  align-items: center;
+	justify-content: space-between;
+	padding: 10px;
+	border-bottom: 1px solid var(--border-color, rgba(0, 0, 0, .06));
+	align-items: center;
 }
 .uni-title {
-  color: var(--text-color, #333333);
+	color: var(--text-color, #333333);
 }
 </style>

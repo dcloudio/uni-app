@@ -44,7 +44,7 @@ function setBadgeClass() : void {
 </script>
 
 <style>
-  @import '../../../common/uni-ui-common.css';
+	@import '../../../common/uni-ui-common.css';
 .content-page {
 	display: flex;
 	flex-direction: column;

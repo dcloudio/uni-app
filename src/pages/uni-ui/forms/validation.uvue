@@ -273,7 +273,7 @@ function onValidate(result : any) {
 </script>
 
 <style>
-  @import '../../../common/uni-ui-common.css';
+	@import '../../../common/uni-ui-common.css';
 .native-input-shell {
 	width: 100%;
 	height: var(--uni-field-min-height, 32px);

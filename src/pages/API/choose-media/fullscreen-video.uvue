@@ -1,7 +1,7 @@
 <template>
-    <uni-backarrow-circle auto-back class="back"></uni-backarrow-circle>
-    <video ref="video" class="video-box" :src="url" controls="false" autoplay="true" show-progress="false"
-      show-fullscreen-btn="false" show-play-btn="false" show-center-play-btn="false"></video>
+		<uni-backarrow-circle auto-back class="back"></uni-backarrow-circle>
+		<video ref="video" class="video-box" :src="url" controls="false" autoplay="true" show-progress="false"
+			show-fullscreen-btn="false" show-play-btn="false" show-center-play-btn="false"></video>
 </template>
 
 <script setup lang="ts">
@@ -9,27 +9,27 @@ const url = ref("")
 const coverPath = ref("")
 
 onLoad((options : OnLoadOptions) => {
-  uni.$once("__ONRECEIVEURL",(value:UTSJSONObject)=>{
-    url.value = value["url"] as string;
-    coverPath.value = value["cover"] as string;
-  })
-  uni.$emit("__ONFULLVIDEOLOAD",null)
+	uni.$once("__ONRECEIVEURL",(value:UTSJSONObject)=>{
+		url.value = value["url"] as string;
+		coverPath.value = value["cover"] as string;
+	})
+	uni.$emit("__ONFULLVIDEOLOAD",null)
 })
 </script>
 
 <style>
-  .video-box {
-    width: 100%;
-    flex: 1;
-    height: 100%;
-  }
-  .back{
-    position: absolute;
-    /* 由uni-backarrow-circle组件适配安全区 */
-    top: 0;
-    /* #ifdef WEB */
-    top: 10px;
-    /* #endif */
-    z-index: 10;
-  }
+	.video-box {
+		width: 100%;
+		flex: 1;
+		height: 100%;
+	}
+	.back{
+		position: absolute;
+		/* 由uni-backarrow-circle组件适配安全区 */
+		top: 0;
+		/* #ifdef WEB */
+		top: 10px;
+		/* #endif */
+		z-index: 10;
+	}
 </style>

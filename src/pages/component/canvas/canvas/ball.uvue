@@ -1,338 +1,338 @@
 <template>
-  <view class="page-body">
-    <canvas id="canvas" class="canvas" @ready="onCanvasReady"></canvas>
-    <text class="fps">FPS: {{fpsString}}</text>
-    <text class="ball-count">总球数: {{ballCount}}</text>
-    <view class="item">
-      <text class="item-label">速度</text>
-      <button size="mini" @click="lessClick('speed')">-</button>
-      <text class="item-value">{{ballSpeed}}</text>
-      <button size="mini" @click="plusClick('speed')">+</button>
-    </view>
-    <view class="item">
-      <text class="item-label">圈数</text>
-      <button size="mini" @click="lessClick('layer')">-</button>
-      <text class="item-value">{{ballLayer}}</text>
-      <button size="mini" @click="plusClick('layer')">+</button>
-    </view>
-    <view class="item">
-      <text class="item-label">每圈球数</text>
-      <button size="mini" @click="lessClick('inLayer')">-</button>
-      <text class="item-value">{{ballInlayer}}</text>
-      <button size="mini" @click="plusClick('inLayer')">+</button>
-    </view>
-  </view>
+	<view class="page-body">
+		<canvas id="canvas" class="canvas" @ready="onCanvasReady"></canvas>
+		<text class="fps">FPS: {{fpsString}}</text>
+		<text class="ball-count">总球数: {{ballCount}}</text>
+		<view class="item">
+			<text class="item-label">速度</text>
+			<button size="mini" @click="lessClick('speed')">-</button>
+			<text class="item-value">{{ballSpeed}}</text>
+			<button size="mini" @click="plusClick('speed')">+</button>
+		</view>
+		<view class="item">
+			<text class="item-label">圈数</text>
+			<button size="mini" @click="lessClick('layer')">-</button>
+			<text class="item-value">{{ballLayer}}</text>
+			<button size="mini" @click="plusClick('layer')">+</button>
+		</view>
+		<view class="item">
+			<text class="item-label">每圈球数</text>
+			<button size="mini" @click="lessClick('inLayer')">-</button>
+			<text class="item-value">{{ballInlayer}}</text>
+			<button size="mini" @click="plusClick('inLayer')">+</button>
+		</view>
+	</view>
 </template>
 
 <script setup lang="ts">
-  let fpsString = ref("-/-ms")
-  let ballSpeed = ref(3)
-  let ballLayer = ref(3)
-  let ballInlayer = ref(20)
-  let ballCount = ref(60)
+	let fpsString = ref("-/-ms")
+	let ballSpeed = ref(3)
+	let ballLayer = ref(3)
+	let ballInlayer = ref(20)
+	let ballCount = ref(60)
 
-  class Ball {
-    private width : number
-    private height : number
-    public x : number
-    public y : number
-    public vx : number
-    public vy : number
-    public radius : number = 5
+	class Ball {
+		private width : number
+		private height : number
+		public x : number
+		public y : number
+		public vx : number
+		public vy : number
+		public radius : number = 5
 
-    constructor(w : number, h : number, x : number, y : number, vx : number, vy : number) {
-      this.width = w
-      this.height = h
-      this.x = x
-      this.y = y
-      this.vx = vx
-      this.vy = vy
-    }
+		constructor(w : number, h : number, x : number, y : number, vx : number, vy : number) {
+			this.width = w
+			this.height = h
+			this.x = x
+			this.y = y
+			this.vx = vx
+			this.vy = vy
+		}
 
-    move() {
-      this.x += this.vx
-      this.y += this.vy
+		move() {
+			this.x += this.vx
+			this.y += this.vy
 
-      // 边框反弹
-      if (this.x < this.radius) {
-        this.vx = Math.abs(this.vx)
-        return
-      }
-      if (this.x > this.width - this.radius) {
-        this.vx = -Math.abs(this.vx)
-      }
-      if (this.y < this.radius) {
-        this.vy = Math.abs(this.vy)
-        return
-      }
-      if (this.y > this.height - this.radius) {
-        this.vy = -Math.abs(this.vy)
-      }
-    }
-  }
+			// 边框反弹
+			if (this.x < this.radius) {
+				this.vx = Math.abs(this.vx)
+				return
+			}
+			if (this.x > this.width - this.radius) {
+				this.vx = -Math.abs(this.vx)
+			}
+			if (this.y < this.radius) {
+				this.vy = Math.abs(this.vy)
+				return
+			}
+			if (this.y > this.height - this.radius) {
+				this.vy = -Math.abs(this.vy)
+			}
+		}
+	}
 
-  // #ifdef MP-ALIPAY
-  let canvasLayoutWidth = 0
-  let canvasLayoutHeight = 0
-  // #endif
+	// #ifdef MP-ALIPAY
+	let canvasLayoutWidth = 0
+	let canvasLayoutHeight = 0
+	// #endif
 
-  class BallAnimation {
-    private ctx : CanvasRenderingContext2D
-    private canvasContext : CanvasContext
-    private ballList : Array<Ball> = []
-    private _speed = 3
-    private _layer = 3
-    private _ballInlayer = 20
-    private runningFlag : boolean = false
+	class BallAnimation {
+		private ctx : CanvasRenderingContext2D
+		private canvasContext : CanvasContext
+		private ballList : Array<Ball> = []
+		private _speed = 3
+		private _layer = 3
+		private _ballInlayer = 20
+		private runningFlag : boolean = false
 
-    private _animateTaskId : number = 0
-    private frameCount = 0
-    private lastTime = 0
+		private _animateTaskId : number = 0
+		private frameCount = 0
+		private lastTime = 0
 
-    private normalizePositiveCount(value : number) : number {
-      return Math.max(1, value)
-    }
+		private normalizePositiveCount(value : number) : number {
+			return Math.max(1, value)
+		}
 
-    constructor(canvasContext : CanvasContext) {
-      this.canvasContext = canvasContext
-      this.ctx = canvasContext.getContext('2d') as CanvasRenderingContext2D
-      this.initBall()
-      this.ctx.fillStyle = '#007AFF'
-    }
+		constructor(canvasContext : CanvasContext) {
+			this.canvasContext = canvasContext
+			this.ctx = canvasContext.getContext('2d') as CanvasRenderingContext2D
+			this.initBall()
+			this.ctx.fillStyle = '#007AFF'
+		}
 
-    private getDistance(x : number, y : number) : number {
-      return Math.pow((Math.pow(x, 2) + Math.pow(y, 2)), 0.5)
-    }
+		private getDistance(x : number, y : number) : number {
+			return Math.pow((Math.pow(x, 2) + Math.pow(y, 2)), 0.5)
+		}
 
-    private initBall() {
-      let canvasWidth = this.ctx.canvas.offsetWidth;
-      let canvasHeight = this.ctx.canvas.offsetHeight;
-      // #ifdef MP-ALIPAY
-      canvasWidth = canvasLayoutWidth
-      canvasHeight = canvasLayoutHeight
-      // #endif
-      const twoPI = 2 * Math.PI;
-      for (let i = 0; i < this._layer; i++) {
-        let radius = this.getDistance(canvasWidth / 2, canvasHeight / 2) / this._layer * i
-        for (let j = 0; j < this._ballInlayer; j++) {
-          let deg = j * twoPI / this._ballInlayer,
-            sin = Math.sin(deg),
-            cos = Math.cos(deg),
-            x = radius * cos + canvasWidth / 2,
-            y = radius * sin + canvasHeight / 2,
-            vx = this.speed * cos,
-            vy = this.speed * sin
-          this.ballList.push(new Ball(canvasWidth, canvasHeight, x, y, vx, vy))
-        }
-      }
-    }
+		private initBall() {
+			let canvasWidth = this.ctx.canvas.offsetWidth;
+			let canvasHeight = this.ctx.canvas.offsetHeight;
+			// #ifdef MP-ALIPAY
+			canvasWidth = canvasLayoutWidth
+			canvasHeight = canvasLayoutHeight
+			// #endif
+			const twoPI = 2 * Math.PI;
+			for (let i = 0; i < this._layer; i++) {
+				let radius = this.getDistance(canvasWidth / 2, canvasHeight / 2) / this._layer * i
+				for (let j = 0; j < this._ballInlayer; j++) {
+					let deg = j * twoPI / this._ballInlayer,
+						sin = Math.sin(deg),
+						cos = Math.cos(deg),
+						x = radius * cos + canvasWidth / 2,
+						y = radius * sin + canvasHeight / 2,
+						vx = this.speed * cos,
+						vy = this.speed * sin
+					this.ballList.push(new Ball(canvasWidth, canvasHeight, x, y, vx, vy))
+				}
+			}
+		}
 
-    private reset() {
-      this.ballList.length = 0
-      this.initBall()
-    }
+		private reset() {
+			this.ballList.length = 0
+			this.initBall()
+		}
 
-    public get speed() : number {
-      return this._speed
-    }
-    public set speed(value : number) {
-      this._speed = this.normalizePositiveCount(value)
-      this.reset()
-    }
+		public get speed() : number {
+			return this._speed
+		}
+		public set speed(value : number) {
+			this._speed = this.normalizePositiveCount(value)
+			this.reset()
+		}
 
-    public get layer() : number {
-      return this._layer
-    }
-    public set layer(value : number) {
-      this._layer = this.normalizePositiveCount(value)
-      this.reset()
-    }
+		public get layer() : number {
+			return this._layer
+		}
+		public set layer(value : number) {
+			this._layer = this.normalizePositiveCount(value)
+			this.reset()
+		}
 
-    public get inLayer() : number {
-      return this._ballInlayer
-    }
-    public set inLayer(value : number) {
-      this._ballInlayer = this.normalizePositiveCount(value)
-      this.reset()
-    }
+		public get inLayer() : number {
+			return this._ballInlayer
+		}
+		public set inLayer(value : number) {
+			this._ballInlayer = this.normalizePositiveCount(value)
+			this.reset()
+		}
 
-    public animate() {
-      let canvasWidth = this.ctx.canvas.offsetWidth
-      let canvasHeight = this.ctx.canvas.offsetHeight
-      // #ifdef MP-ALIPAY
-      canvasWidth = canvasLayoutWidth
-      canvasHeight = canvasLayoutHeight
-      // #endif
-      this.ctx.clearRect(0, 0, canvasWidth, canvasHeight)
-      this.ballList.forEach((item) => {
-        item.move()
-        this.ctx.beginPath()
-        this.ctx.arc(item.x, item.y, item.radius, 0, 2 * Math.PI)
-        // this.ctx.ellipse(item.x, item.y, item.radius, item.radius, 0, 0, Math.PI * 2)
-        this.ctx.fill()
-      })
+		public animate() {
+			let canvasWidth = this.ctx.canvas.offsetWidth
+			let canvasHeight = this.ctx.canvas.offsetHeight
+			// #ifdef MP-ALIPAY
+			canvasWidth = canvasLayoutWidth
+			canvasHeight = canvasLayoutHeight
+			// #endif
+			this.ctx.clearRect(0, 0, canvasWidth, canvasHeight)
+			this.ballList.forEach((item) => {
+				item.move()
+				this.ctx.beginPath()
+				this.ctx.arc(item.x, item.y, item.radius, 0, 2 * Math.PI)
+				// this.ctx.ellipse(item.x, item.y, item.radius, item.radius, 0, 0, Math.PI * 2)
+				this.ctx.fill()
+			})
 
-      if (!this.runningFlag) {
-        return
-      }
-      this._animateTaskId = this.canvasContext.requestAnimationFrame((timestamp : number) => {
-        this.animate()
-        this.updateFPS(timestamp)
-      })
-    }
+			if (!this.runningFlag) {
+				return
+			}
+			this._animateTaskId = this.canvasContext.requestAnimationFrame((timestamp : number) => {
+				this.animate()
+				this.updateFPS(timestamp)
+			})
+		}
 
-    updateFPS(timestamp : number) {
-      this.frameCount++
-      if (timestamp - this.lastTime >= 1000) {
-        const timeOfFrame = (1000 / this.frameCount)
-        fpsString.value = `${this.frameCount} / ${timeOfFrame.toFixed(3)}ms`
-        this.frameCount = 0
-        this.lastTime = timestamp
-      }
-    }
+		updateFPS(timestamp : number) {
+			this.frameCount++
+			if (timestamp - this.lastTime >= 1000) {
+				const timeOfFrame = (1000 / this.frameCount)
+				fpsString.value = `${this.frameCount} / ${timeOfFrame.toFixed(3)}ms`
+				this.frameCount = 0
+				this.lastTime = timestamp
+			}
+		}
 
-    start() {
-      this.canvasContext.cancelAnimationFrame(this._animateTaskId)
-      this.runningFlag = true
-      this.animate()
-    }
+		start() {
+			this.canvasContext.cancelAnimationFrame(this._animateTaskId)
+			this.runningFlag = true
+			this.animate()
+		}
 
-    stop() {
-      this.runningFlag = false
-      this.canvasContext.cancelAnimationFrame(this._animateTaskId)
-    }
-  }
+		stop() {
+			this.runningFlag = false
+			this.canvasContext.cancelAnimationFrame(this._animateTaskId)
+		}
+	}
 
-  let animation : BallAnimation | null = null
+	let animation : BallAnimation | null = null
 
-  function onCanvasReady() {
-    // #ifdef MP-ALIPAY
-    uni.createCanvasContextAsync({
-      id: 'canvas',
-      // component: this,
-      success: (context : CanvasContext) => {
-        const renderingContext = context.getContext('2d')!;
-        const canvas = renderingContext.canvas;
+	function onCanvasReady() {
+		// #ifdef MP-ALIPAY
+		uni.createCanvasContextAsync({
+			id: 'canvas',
+			// component: this,
+			success: (context : CanvasContext) => {
+				const renderingContext = context.getContext('2d')!;
+				const canvas = renderingContext.canvas;
 
-        uni.createSelectorQuery().select('#canvas').boundingClientRect().exec((ret) => {
-          const rect = ret.length > 0 ? ret[0] as NodeInfo : null
-          canvasLayoutWidth = rect != null ? rect.width : 0
-          canvasLayoutHeight = rect != null ? rect.height : 0
-          const dpr = uni.getWindowInfo().pixelRatio;
-          canvas.width = canvasLayoutWidth * dpr
-          canvas.height = canvasLayoutHeight * dpr
-          renderingContext.scale(dpr, dpr)
+				uni.createSelectorQuery().select('#canvas').boundingClientRect().exec((ret) => {
+					const rect = ret.length > 0 ? ret[0] as NodeInfo : null
+					canvasLayoutWidth = rect != null ? rect.width : 0
+					canvasLayoutHeight = rect != null ? rect.height : 0
+					const dpr = uni.getWindowInfo().pixelRatio;
+					canvas.width = canvasLayoutWidth * dpr
+					canvas.height = canvasLayoutHeight * dpr
+					renderingContext.scale(dpr, dpr)
 
-          animation = new BallAnimation(context)
-          animation?.start()
-        })
-      }
-    })
-    // #endif
-  }
-  onReady(() => {
-    // #ifndef MP-ALIPAY
-    uni.createCanvasContextAsync({
-      id: 'canvas',
-      // component: this,
-      success: (context : CanvasContext) => {
-        const renderingContext = context.getContext('2d')!;
-        const canvas = renderingContext.canvas;
+					animation = new BallAnimation(context)
+					animation?.start()
+				})
+			}
+		})
+		// #endif
+	}
+	onReady(() => {
+		// #ifndef MP-ALIPAY
+		uni.createCanvasContextAsync({
+			id: 'canvas',
+			// component: this,
+			success: (context : CanvasContext) => {
+				const renderingContext = context.getContext('2d')!;
+				const canvas = renderingContext.canvas;
 
-        const dpr = uni.getWindowInfo().pixelRatio;
-        canvas.width = canvas.offsetWidth * dpr
-        canvas.height = canvas.offsetHeight * dpr
-        renderingContext.scale(dpr, dpr)
+				const dpr = uni.getWindowInfo().pixelRatio;
+				canvas.width = canvas.offsetWidth * dpr
+				canvas.height = canvas.offsetHeight * dpr
+				renderingContext.scale(dpr, dpr)
 
-        animation = new BallAnimation(context)
-        animation?.start()
-      }
-    })
-    // #endif
-  })
+				animation = new BallAnimation(context)
+				animation?.start()
+			}
+		})
+		// #endif
+	})
 
-  let lessClick = (type : string) => {
-    if (type == 'speed') {
-      animation!.speed--;
-      ballSpeed.value = animation!.speed
-    } else if (type == 'layer') {
-      animation!.layer -= 5;
-      ballLayer.value = animation!.layer
-    } else if (type == 'inLayer') {
-      animation!.inLayer -= 5;
-      ballInlayer.value = animation!.inLayer
-    }
+	let lessClick = (type : string) => {
+		if (type == 'speed') {
+			animation!.speed--;
+			ballSpeed.value = animation!.speed
+		} else if (type == 'layer') {
+			animation!.layer -= 5;
+			ballLayer.value = animation!.layer
+		} else if (type == 'inLayer') {
+			animation!.inLayer -= 5;
+			ballInlayer.value = animation!.inLayer
+		}
 
-    ballCount.value = ballLayer.value * ballInlayer.value
-  }
+		ballCount.value = ballLayer.value * ballInlayer.value
+	}
 
-  let plusClick = (type : string) => {
-    if (type == 'speed') {
-      animation!.speed++;
-      ballSpeed.value = animation!.speed
-    } else if (type == 'layer') {
-      animation!.layer += 5;
-      ballLayer.value = animation!.layer
-    } else if (type == 'inLayer') {
-      animation!.inLayer += 5;
-      ballInlayer.value = animation!.inLayer
-    }
+	let plusClick = (type : string) => {
+		if (type == 'speed') {
+			animation!.speed++;
+			ballSpeed.value = animation!.speed
+		} else if (type == 'layer') {
+			animation!.layer += 5;
+			ballLayer.value = animation!.layer
+		} else if (type == 'inLayer') {
+			animation!.inLayer += 5;
+			ballInlayer.value = animation!.inLayer
+		}
 
-    ballCount.value = ballLayer.value * ballInlayer.value
-  }
+		ballCount.value = ballLayer.value * ballInlayer.value
+	}
 
-  onUnload(() => {
-    animation?.stop()
-    animation = null
-  })
+	onUnload(() => {
+		animation?.stop()
+		animation = null
+	})
 
-  onPageShow(() => {
-    animation?.start()
-  })
+	onPageShow(() => {
+		animation?.start()
+	})
 
-  onPageHide(() => {
-    animation?.stop()
-  })
+	onPageHide(() => {
+		animation?.stop()
+	})
 </script>
 
 <style>
-  .page-body-wrapper {
-    text-align: center;
-  }
+	.page-body-wrapper {
+		text-align: center;
+	}
 
-  .page-body {
-    padding: 15px;
-  }
+	.page-body {
+		padding: 15px;
+	}
 
-  .canvas {
-    width: 300px;
-    height: 300px;
-    margin: auto;
-    background-color: #fff;
-  }
+	.canvas {
+		width: 300px;
+		height: 300px;
+		margin: auto;
+		background-color: #fff;
+	}
 
-  .fps {
-    margin-top: 30px;
-  }
+	.fps {
+		margin-top: 30px;
+	}
 
-  .ball-count {
-    margin-top: 10px;
-    margin-bottom: 20px;
-  }
+	.ball-count {
+		margin-top: 10px;
+		margin-bottom: 20px;
+	}
 
-  .item {
-    flex-direction: row;
-    align-items: center;
-    margin-top: 10px;
-  }
+	.item {
+		flex-direction: row;
+		align-items: center;
+		margin-top: 10px;
+	}
 
-  .item-label {
-    margin-right: auto;
-  }
+	.item-label {
+		margin-right: auto;
+	}
 
-  .item-value {
-    color: cornflowerblue;
-    width: 50px;
-    text-align: center;
-  }
+	.item-value {
+		color: cornflowerblue;
+		width: 50px;
+		text-align: center;
+	}
 </style>

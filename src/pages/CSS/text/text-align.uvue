@@ -7,7 +7,7 @@
 			<text class="common" style="text-align: right;">text-align: right</text>
 			<text class="common" style="text-align: justify;">text-align: justify hello uni-app x</text>
 		</view>
-    <text class="uni-title-text">拍平版本</text>
+		<text class="uni-title-text">拍平版本</text>
 		<view class="box">
 			<text class="common" style="text-align: left;" flatten>text-align: left</text>
 			<text class="common" style="text-align: center;" flatten>text-align: center</text>
@@ -110,39 +110,39 @@
 	.common {
 		width: 250px;
 		font-size: 20px;
-    background-color: lightgray;
+		background-color: lightgray;
 	}
 
-  .common2 {
-    min-width: 250px;
-    font-size: 20px;
-    background-color: lightgray;
-  }
+	.common2 {
+		min-width: 250px;
+		font-size: 20px;
+		background-color: lightgray;
+	}
 
-  .common-text{
-    width: 110px;
-    font-size: 14px;
-    background-color: lightgray;
-  }
+	.common-text{
+		width: 110px;
+		font-size: 14px;
+		background-color: lightgray;
+	}
 
-  .box{
-    height: 200px;
-    background-color: gray;
-    justify-content: center;
-    align-items: center;
-  }
+	.box{
+		height: 200px;
+		background-color: gray;
+		justify-content: center;
+		align-items: center;
+	}
 
-  .common-box{
-    flex-direction: row;
-    justify-content: space-around;
-  }
+	.common-box{
+		flex-direction: row;
+		justify-content: space-around;
+	}
 
-  .test-box {
-    width: 180px;
-    height: 80px;
-    background-color: gray;
-    justify-content: center;
-    align-items: center;
-  }
+	.test-box {
+		width: 180px;
+		height: 80px;
+		background-color: gray;
+		justify-content: center;
+		align-items: center;
+	}
 
 </style>

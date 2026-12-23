@@ -1,62 +1,62 @@
 <template>
-    <view style="flex-grow: 1;">
-      <view class="content">
-        <text style="text-decoration-line: underline;">text-decoration-line: underline 下划线 底部易重叠字符：,.9pQqyzgj;\{}[]</text>
-        <text style="text-decoration-line: line-through;">text-decoration-line: line-through 删除线 较多文字测试换行和裁剪效果</text>
-      </view>
-      <view class="content">
-        <text style="text-decoration-line: underline;" flatten>text-decoration-line: underline flatten</text>
-        <text style="text-decoration-line: line-through;" flatten>text-decoration-line: line-through flatten</text>
-      </view>
-      <view style="background-color: gray;justify-content: center;align-items: center;margin-bottom: 16px;">
-        <text class="common" style="text-decoration-line: underline;color: blue;" flatten>text-decoration-line: underline 自适应宽高且拍平</text>
-        <text class="common" style="text-decoration-line: line-through;color: blue;" flatten>text-decoration-line: line-through 自适应宽高且拍平</text>
-      </view>
+		<view style="flex-grow: 1;">
+			<view class="content">
+				<text style="text-decoration-line: underline;">text-decoration-line: underline 下划线 底部易重叠字符：,.9pQqyzgj;\{}[]</text>
+				<text style="text-decoration-line: line-through;">text-decoration-line: line-through 删除线 较多文字测试换行和裁剪效果</text>
+			</view>
+			<view class="content">
+				<text style="text-decoration-line: underline;" flatten>text-decoration-line: underline flatten</text>
+				<text style="text-decoration-line: line-through;" flatten>text-decoration-line: line-through flatten</text>
+			</view>
+			<view style="background-color: gray;justify-content: center;align-items: center;margin-bottom: 16px;">
+				<text class="common" style="text-decoration-line: underline;color: blue;" flatten>text-decoration-line: underline 自适应宽高且拍平</text>
+				<text class="common" style="text-decoration-line: line-through;color: blue;" flatten>text-decoration-line: line-through 自适应宽高且拍平</text>
+			</view>
 
-      <text class="uni-title-text">CSS 变量设置删除线（var(--line)）</text>
-      <view class="common-box" :style="lineStyle">
-        <text class="variable-line">普通文本</text>
-        <text class="variable-line" flatten>拍平文本</text>
-      </view>
+			<text class="uni-title-text">CSS 变量设置删除线（var(--line)）</text>
+			<view class="common-box" :style="lineStyle">
+				<text class="variable-line">普通文本</text>
+				<text class="variable-line" flatten>拍平文本</text>
+			</view>
 
-      <view class="uni-common-mt">
-        <text class="uni-title-text">setProperty 设置与 getPropertyValue 获取</text>
-      </view>
+			<view class="uni-common-mt">
+				<text class="uni-title-text">setProperty 设置与 getPropertyValue 获取</text>
+			</view>
 
-      <view class="common-box">
-        <!-- 普通版本 -->
-        <view class="uni-common-mt">
-          <text class="uni-title-text">text-decoration-line</text>
-          <text class="uni-info">设置值: {{data.textDecorationLine}}</text>
-          <text class="uni-info">获取值: {{data.textDecorationLineActual}}</text>
-          <view class="test-box">
-            <text ref="textRef" class="common test-text" :style="{ textDecorationLine: data.textDecorationLine }">当前 text-decoration-line: {{data.textDecorationLine}}</text>
-          </view>
-        </view>
+			<view class="common-box">
+				<!-- 普通版本 -->
+				<view class="uni-common-mt">
+					<text class="uni-title-text">text-decoration-line</text>
+					<text class="uni-info">设置值: {{data.textDecorationLine}}</text>
+					<text class="uni-info">获取值: {{data.textDecorationLineActual}}</text>
+					<view class="test-box">
+						<text ref="textRef" class="common test-text" :style="{ textDecorationLine: data.textDecorationLine }">当前 text-decoration-line: {{data.textDecorationLine}}</text>
+					</view>
+				</view>
 
-        <!-- 拍平版本 -->
-        <view class="uni-common-mt">
-          <text class="uni-title-text">拍平</text>
-          <text class="uni-info">设置值: {{data.textDecorationLine}}</text>
-          <text class="uni-info">获取值: {{data.textDecorationLineActualFlat}}</text>
-          <view class="test-box">
-            <text ref="textRefFlat" class="common test-text-flatten" :style="{ textDecorationLine: data.textDecorationLine }" flatten>当前 text-decoration-line: {{data.textDecorationLine}}</text>
-          </view>
-        </view>
-      </view>
+				<!-- 拍平版本 -->
+				<view class="uni-common-mt">
+					<text class="uni-title-text">拍平</text>
+					<text class="uni-info">设置值: {{data.textDecorationLine}}</text>
+					<text class="uni-info">获取值: {{data.textDecorationLineActualFlat}}</text>
+					<view class="test-box">
+						<text ref="textRefFlat" class="common test-text-flatten" :style="{ textDecorationLine: data.textDecorationLine }" flatten>当前 text-decoration-line: {{data.textDecorationLine}}</text>
+					</view>
+				</view>
+			</view>
 
-      <view class="uni-common-mt uni-common-mb">
-          <text class="uni-tips">第一个枚举值，'' (空字符串) - 空值情况</text>
-          <enum-data-checkbox :items="textDecorationLineEnum" title="text-decoration-line 枚举值" @change="radioChangeTextDecorationLine" :compact="true"></enum-data-checkbox>
-          <input-data :defaultValue="data.textDecorationLine" title="text-decoration-line 自定义值" type="text" @confirm="inputChangeTextDecorationLine"></input-data>
-      </view>
-    </view>
+			<view class="uni-common-mt uni-common-mb">
+					<text class="uni-tips">第一个枚举值，'' (空字符串) - 空值情况</text>
+					<enum-data-checkbox :items="textDecorationLineEnum" title="text-decoration-line 枚举值" @change="radioChangeTextDecorationLine" :compact="true"></enum-data-checkbox>
+					<input-data :defaultValue="data.textDecorationLine" title="text-decoration-line 自定义值" type="text" @confirm="inputChangeTextDecorationLine"></input-data>
+			</view>
+		</view>
 
 		<!-- #ifndef APP-ANDROID || (APP-HARMONY && !VUE3-VAPOR) || (APP-IOS && !VUE3-VAPOR) -->
-    <!-- 临时注释，后续App支持再放开 -->
+		<!-- 临时注释，后续App支持再放开 -->
 		<!-- <view class="content">
-		  <text class="common" style="text-decoration-line: underline;color: blue; text-decoration-color: red; text-overflow: ellipsis;width: 200px;white-space: nowrap;">下划线颜色和ellipsis组合</text>
-		  <text class="common" style="text-decoration-line: line-through;color: blue; text-decoration-color: blue; text-overflow: ellipsis;width: 200px;white-space: nowrap;">删除线颜色和ellipsis组合</text>
+			<text class="common" style="text-decoration-line: underline;color: blue; text-decoration-color: red; text-overflow: ellipsis;width: 200px;white-space: nowrap;">下划线颜色和ellipsis组合</text>
+			<text class="common" style="text-decoration-line: line-through;color: blue; text-decoration-color: blue; text-overflow: ellipsis;width: 200px;white-space: nowrap;">删除线颜色和ellipsis组合</text>
 		</view> -->
 		<!-- #endif -->
 
@@ -123,35 +123,35 @@
 	.common {
 		font-size: 20px;
 	}
-  .content {
-    width: 200px;
-    height: 100px;
-    background-color: gray;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 16px;
-  }
+	.content {
+		width: 200px;
+		height: 100px;
+		background-color: gray;
+		justify-content: center;
+		align-items: center;
+		margin-bottom: 16px;
+	}
 
-  .common-box{
-    flex-direction: row;
-    justify-content: space-around;
-  }
+	.common-box{
+		flex-direction: row;
+		justify-content: space-around;
+	}
 
-  .variable-line {
-    padding: 0 20px;
-    font-size: 18px;
-    font-weight: bold;
-    font-style: italic;
-    text-decoration-line: var(--line);
-    color: var(--text-color, #333333);
-  }
+	.variable-line {
+		padding: 0 20px;
+		font-size: 18px;
+		font-weight: bold;
+		font-style: italic;
+		text-decoration-line: var(--line);
+		color: var(--text-color, #333333);
+	}
 
-  .test-box {
-    width: 180px;
-    height: 80px;
-    background-color: gray;
-    justify-content: center;
-    align-items: center;
-  }
+	.test-box {
+		width: 180px;
+		height: 80px;
+		background-color: gray;
+		justify-content: center;
+		align-items: center;
+	}
 
 </style>

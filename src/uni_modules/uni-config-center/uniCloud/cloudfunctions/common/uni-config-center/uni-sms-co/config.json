@@ -1,4 +1,4 @@
 {
-  "smsKey": "your smsKey",
-  "smsSecret": "your smsSecret"
+	"smsKey": "your smsKey",
+	"smsSecret": "your smsSecret"
 }

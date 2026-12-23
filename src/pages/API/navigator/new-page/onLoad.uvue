@@ -1,158 +1,158 @@
 <template>
-  <page-head title="onLoad 生命周期调用 uni api 测试" />
-  <text v-if="isTrueValue">v-if with true</text>
-  <text v-if="isFalseValue">v-if with false</text>
-  <text v-show="isTrueValue">v-show with true</text>
-  <text v-show="isFalseValue">v-show with false</text>
-  <text>msg: {{ msg }}</text>
+	<page-head title="onLoad 生命周期调用 uni api 测试" />
+	<text v-if="isTrueValue">v-if with true</text>
+	<text v-if="isFalseValue">v-if with false</text>
+	<text v-show="isTrueValue">v-show with true</text>
+	<text v-show="isFalseValue">v-show with false</text>
+	<text>msg: {{ msg }}</text>
 </template>
 
 <script setup lang="ts">
 
-  const isTrueValue = ref(false)
-  const isFalseValue = ref(true)
-  const msg = ref('default msg')
-  const AUTO_TEST_TOAST_DURATION = 20000
+	const isTrueValue = ref(false)
+	const isFalseValue = ref(true)
+	const msg = ref('default msg')
+	const AUTO_TEST_TOAST_DURATION = 20000
 
-  function adjustData() {
-    isTrueValue.value = true
-    isFalseValue.value = false
-    msg.value = 'new msg'
-  }
+	function adjustData() {
+		isTrueValue.value = true
+		isFalseValue.value = false
+		msg.value = 'new msg'
+	}
 
-  function navigateTo() {
-    uni.navigateTo({
-      url: '/pages/API/navigator/new-page/new-page-3'
-    })
-  }
+	function navigateTo() {
+		uni.navigateTo({
+			url: '/pages/API/navigator/new-page/new-page-3'
+		})
+	}
 
-  function navigateBack() {
-    uni.navigateBack()
-  }
+	function navigateBack() {
+		uni.navigateBack()
+	}
 
-  function redirectTo() {
-    uni.redirectTo({
-      url: '/pages/API/navigator/new-page/new-page-3'
-    })
-  }
+	function redirectTo() {
+		uni.redirectTo({
+			url: '/pages/API/navigator/new-page/new-page-3'
+		})
+	}
 
-  function reLaunch() {
-    uni.reLaunch({
-      url: '/pages/API/navigator/new-page/new-page-3'
-    })
-  }
+	function reLaunch() {
+		uni.reLaunch({
+			url: '/pages/API/navigator/new-page/new-page-3'
+		})
+	}
 
-  function switchTab() {
-    uni.switchTab({
-      url: '/pages/tabBar/component'
-    })
-  }
+	function switchTab() {
+		uni.switchTab({
+			url: '/pages/tabBar/component'
+		})
+	}
 
-  function showToast(autoTest : boolean = false) {
-    uni.showToast({
-      title: 'test title',
-      icon: 'success',
-      duration: autoTest ? AUTO_TEST_TOAST_DURATION : 2000
-    })
-  }
+	function showToast(autoTest : boolean = false) {
+		uni.showToast({
+			title: 'test title',
+			icon: 'success',
+			duration: autoTest ? AUTO_TEST_TOAST_DURATION : 2000
+		})
+	}
 
-  function showLoading(autoTest : boolean = false) {
-    uni.showLoading({
-      title: 'test title',
-    })
-    if (!autoTest) {
-      setTimeout(() => {
-        uni.hideLoading()
-      }, 2000)
-    }
-  }
+	function showLoading(autoTest : boolean = false) {
+		uni.showLoading({
+			title: 'test title',
+		})
+		if (!autoTest) {
+			setTimeout(() => {
+				uni.hideLoading()
+			}, 2000)
+		}
+	}
 
-  function showModal() {
-    uni.showModal({
-      title: 'test title',
-      content: 'test content'
-    })
-  }
+	function showModal() {
+		uni.showModal({
+			title: 'test title',
+			content: 'test content'
+		})
+	}
 
-  function showActionSheet() {
-    uni.showActionSheet({
-      title: 'test title',
-      itemList: ['1', '2', '3']
-    })
-  }
+	function showActionSheet() {
+		uni.showActionSheet({
+			title: 'test title',
+			itemList: ['1', '2', '3']
+		})
+	}
 
-  function hideActionSheet() {
-    uni.hideActionSheet()
-  }
+	function hideActionSheet() {
+		uni.hideActionSheet()
+	}
 
-  function hideToast() {
-    uni.hideToast()
-  }
+	function hideToast() {
+		uni.hideToast()
+	}
 
-  function hideLoading() {
-    uni.hideLoading()
-  }
+	function hideLoading() {
+		uni.hideLoading()
+	}
 
-  onLoad((options : OnLoadOptions) => {
-    const type = options['type']
-    const autoTest = options['autoTest'] == 'true'
-    switch (type) {
-      case 'adjustData':
-        adjustData()
-        break;
-      case 'navigateTo':
-        navigateTo()
-        break;
-      case 'navigateBack':
-        navigateBack()
-        break;
-      case 'redirectTo':
-        redirectTo()
-        break;
-      case 'reLaunch':
-        reLaunch()
-        break;
-      case 'switchTab':
-        switchTab()
-        break;
-      case 'showToast':
-        showToast(autoTest)
-        break;
-      case 'showLoading':
-        showLoading(autoTest)
-        break;
-      case 'showModal':
-        showModal()
-        break;
-      case 'showActionSheet':
-        showActionSheet()
-        break;
-    }
-  })
+	onLoad((options : OnLoadOptions) => {
+		const type = options['type']
+		const autoTest = options['autoTest'] == 'true'
+		switch (type) {
+			case 'adjustData':
+				adjustData()
+				break;
+			case 'navigateTo':
+				navigateTo()
+				break;
+			case 'navigateBack':
+				navigateBack()
+				break;
+			case 'redirectTo':
+				redirectTo()
+				break;
+			case 'reLaunch':
+				reLaunch()
+				break;
+			case 'switchTab':
+				switchTab()
+				break;
+			case 'showToast':
+				showToast(autoTest)
+				break;
+			case 'showLoading':
+				showLoading(autoTest)
+				break;
+			case 'showModal':
+				showModal()
+				break;
+			case 'showActionSheet':
+				showActionSheet()
+				break;
+		}
+	})
 
-  onUnload(() => {
-    hideToast()
-    hideLoading()
-    // #ifdef WEB
-    // web 端页面销毁前,关闭 modal 和 actionsheet
-    // @ts-ignore
-    const modalBtn = document.querySelector('.uni-modal__btn')
-    if (modalBtn) {
-      modalBtn.click()
-    }
-    // @ts-ignore
-    const actionSheetBtn = document.querySelector('.uni-actionsheet__action .uni-actionsheet__cell')
-    if (actionSheetBtn) {
-      actionSheetBtn.click()
-    }
-    // #endif
-  })
+	onUnload(() => {
+		hideToast()
+		hideLoading()
+		// #ifdef WEB
+		// web 端页面销毁前,关闭 modal 和 actionsheet
+		// @ts-ignore
+		const modalBtn = document.querySelector('.uni-modal__btn')
+		if (modalBtn) {
+			modalBtn.click()
+		}
+		// @ts-ignore
+		const actionSheetBtn = document.querySelector('.uni-actionsheet__action .uni-actionsheet__cell')
+		if (actionSheetBtn) {
+			actionSheetBtn.click()
+		}
+		// #endif
+	})
 
-  defineExpose({hideActionSheet, hideToast, hideLoading})
+	defineExpose({hideActionSheet, hideToast, hideLoading})
 </script>
 
 <style>
 page {
-  padding: 0px 15px;
+	padding: 0px 15px;
 }
 </style>

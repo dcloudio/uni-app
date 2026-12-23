@@ -149,7 +149,7 @@
 </script>
 
 <style>
-  @import '../../../common/uni-ui-common.css';
+	@import '../../../common/uni-ui-common.css';
 	.custom-class {
 		background-color: green;
 		width: 32px;
@@ -166,6 +166,7 @@
 	/* 可拖动按钮：始终悬浮，不占文档流；拖动只在此基础上叠加 transform 位移 */
 	.move-fab {
 		position: fixed;
+		overflow: visible;
 		right: 32px;
 		bottom: 48px;
 		align-items: center;

@@ -132,7 +132,7 @@
 				</picker-view-column>
 			</picker-view>
 		</uni-forms-item>
-		<view class="flex-row mt-2 gap-4">
+		<view class="flex-row mt-2 gap-4 button-row">
 			<button form-type="submit" type="primary" size="mini" :disabled="isDisabled">Submit</button>
 			<button type="default" form-type="reset" size="mini" :disabled="isDisabled">Reset</button>
 			<button type="warn" size="mini" :disabled="isDisabled">warn</button>
@@ -140,7 +140,7 @@
 			<button type="default" size="mini" :disabled="isDisabled" plain>plain</button>
 			<button type="warn" size="mini" :disabled="isDisabled" plain>warn plain</button>
 		</view>
-		<view class="flex-row mt-2 gap-4">
+		<view class="flex-row mt-2 gap-4 button-row">
 			<button form-type="submit" type="primary" :disabled="isDisabled">Submit</button>
 			<button type="default" form-type="reset" :disabled="isDisabled">Reset</button>
 			<button type="warn" :disabled="isDisabled">warn</button>
@@ -550,6 +550,11 @@
 		align-items: center;
 		margin-right: 16px;
 		margin-bottom: 4px;
+	}
+
+	.button-row {
+		flex-wrap: wrap;
+		overflow: visible;
 	}
 
 	.native-textarea {

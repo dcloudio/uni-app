@@ -1,10 +1,10 @@
 <template>
-  <image style="width: 100%;" src="/static/test-image/longPath.jpg" mode="widthFix" @load="load"></image>
+	<image style="width: 100%;" src="/static/test-image/longPath.jpg" mode="widthFix" @load="load"></image>
 </template>
 
 <script setup lang="ts">
 function load(event : ImageLoadEvent) {
-  console.log("load event:", event)
+	console.log("load event:", event)
 }
 </script>
 

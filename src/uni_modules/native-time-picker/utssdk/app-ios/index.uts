@@ -27,9 +27,9 @@ export class NativeTimePicker {
 		if (UTSiOS.available("iOS 13.4, *")) {
 			this.timePicker.preferredDatePickerStyle = UIDatePickerStyle.wheels
 		}
-    if (UTSiOS.available("iOS 13.0, *")) {
-    	this.timePicker.overrideUserInterfaceStyle = UIUserInterfaceStyle.light
-    }
+		if (UTSiOS.available("iOS 13.0, *")) {
+			this.timePicker.overrideUserInterfaceStyle = UIUserInterfaceStyle.light
+		}
 
 
 		this.updateTime()
@@ -53,7 +53,7 @@ export class NativeTimePicker {
 		this.updateTime()
 	}
 
-  // 更新显示
+	// 更新显示
 	updateTime() {
 		let formatter = DateFormatter()
 		formatter.dateFormat = "HH:mm"

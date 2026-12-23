@@ -1,58 +1,58 @@
 <template>
-  <view>
-    <page-head title="开屏广告"></page-head>
-    <view class="uni-padding-wrap">
-      <text class="uni-title">调用前需联系商务申请权限。开关控制下次冷启动时是否允许展示开屏广告。</text>
-      <text selectable>SDK 读取值：{{ status }}</text>
-      <!-- #ifdef APP-ANDROID -->
-      <text class="uni-title">Android 读取本地缓存，未获取到缓存时默认返回 disable=false。</text>
-      <!-- #endif -->
-      <view class="uni-btn-v">
-        <button type="primary" :disabled="pending" @click="getSplashAd">获取开屏广告状态</button>
-        <button :disabled="pending" @click="setSplashAd(true)">禁用开屏广告</button>
-        <button :disabled="pending" @click="setSplashAd(false)">启用开屏广告</button>
-      </view>
-      <text selectable>设置结果：{{ message }}</text>
-    </view>
-  </view>
+	<view>
+		<page-head title="开屏广告"></page-head>
+		<view class="uni-padding-wrap">
+			<text class="uni-title">调用前需联系商务申请权限。开关控制下次冷启动时是否允许展示开屏广告。</text>
+			<text selectable>SDK 读取值：{{ status }}</text>
+			<!-- #ifdef APP-ANDROID -->
+			<text class="uni-title">Android 读取本地缓存，未获取到缓存时默认返回 disable=false。</text>
+			<!-- #endif -->
+			<view class="uni-btn-v">
+				<button type="primary" :disabled="pending" @click="getSplashAd">获取开屏广告状态</button>
+				<button :disabled="pending" @click="setSplashAd(true)">禁用开屏广告</button>
+				<button :disabled="pending" @click="setSplashAd(false)">启用开屏广告</button>
+			</view>
+			<text selectable>设置结果：{{ message }}</text>
+		</view>
+	</view>
 </template>
 
 <script setup lang="ts">
-  const pending = ref(false)
-  const status = ref('尚未读取')
-  const message = ref('尚未设置')
+	const pending = ref(false)
+	const status = ref('尚未读取')
+	const message = ref('尚未设置')
 
-  const getSplashAd = () => {
-    const result = uni.getSplashAd()
-    status.value = result.disable ? '已禁用（disable=true）' : '允许展示（disable=false）'
-    console.log('[开屏广告] uni.getSplashAd 返回', result, status.value)
-  }
+	const getSplashAd = () => {
+		const result = uni.getSplashAd()
+		status.value = result.disable ? '已禁用（disable=true）' : '允许展示（disable=false）'
+		console.log('[开屏广告] uni.getSplashAd 返回', result, status.value)
+	}
 
-  const setSplashAd = (disable: boolean) => {
-    const action = disable ? '禁用' : '启用'
-    pending.value = true
-    message.value = `正在${action}开屏广告…`
-    console.log('[开屏广告] uni.setSplashAd 请求', action, 'disable=', disable)
-    uni.setSplashAd({
-      disable: disable,
-      success: (res) => {
-        // 成功回调返回空对象，开关状态由 getSplashAd 单独读取。
-        message.value = `${action}成功（disable=${disable}）`
-        console.log('[开屏广告] uni.setSplashAd success', res, message.value)
-        getSplashAd()
-      },
-      fail: (err) => {
-        message.value = `${action}失败（${err.errCode}）：${err.errMsg}`
-        console.error('[开屏广告] uni.setSplashAd fail', err.errSubject, err.errCode, err.errMsg)
-      },
-      complete: (res) => {
-        pending.value = false
-        console.log('[开屏广告] uni.setSplashAd complete', res)
-      }
-    })
-  }
+	const setSplashAd = (disable: boolean) => {
+		const action = disable ? '禁用' : '启用'
+		pending.value = true
+		message.value = `正在${action}开屏广告…`
+		console.log('[开屏广告] uni.setSplashAd 请求', action, 'disable=', disable)
+		uni.setSplashAd({
+			disable: disable,
+			success: (res) => {
+				// 成功回调返回空对象，开关状态由 getSplashAd 单独读取。
+				message.value = `${action}成功（disable=${disable}）`
+				console.log('[开屏广告] uni.setSplashAd success', res, message.value)
+				getSplashAd()
+			},
+			fail: (err) => {
+				message.value = `${action}失败（${err.errCode}）：${err.errMsg}`
+				console.error('[开屏广告] uni.setSplashAd fail', err.errSubject, err.errCode, err.errMsg)
+			},
+			complete: (res) => {
+				pending.value = false
+				console.log('[开屏广告] uni.setSplashAd complete', res)
+			}
+		})
+	}
 
-  onShow(() => {
-    getSplashAd()
-  })
+	onShow(() => {
+		getSplashAd()
+	})
 </script>

@@ -1,117 +1,117 @@
 <template>
-  <page-head title="setNavigationBarTitle"></page-head>
-  <view class="uni-padding-wrap uni-common-mt">
-    <button @tap="setNavigationBarNewTitle" class="uni-btn">
+	<page-head title="setNavigationBarTitle"></page-head>
+	<view class="uni-padding-wrap uni-common-mt">
+		<button @tap="setNavigationBarNewTitle" class="uni-btn">
       设置当前页面标题为: {{ newTitle }}
-    </button>
-    <button @tap="setNavigationBarLongTitle" class="uni-btn">
+		</button>
+		<button @tap="setNavigationBarLongTitle" class="uni-btn">
       设置超长标题
     </button>
-    <!-- #ifdef (APP-HARMONY && !VUE3-VAPOR) || WEB || MP -->
-    <button @tap="showNavigationBarLoading" class="uni-btn">
+		<!-- #ifdef (APP-HARMONY && !VUE3-VAPOR) || WEB || MP -->
+		<button @tap="showNavigationBarLoading" class="uni-btn">
       设置标题 loading
     </button>
-    <button @tap="hideNavigationBarLoading" class="uni-btn">
+		<button @tap="hideNavigationBarLoading" class="uni-btn">
       隐藏标题 loading
     </button>
-    <!-- #endif -->
-  </view>
+		<!-- #endif -->
+	</view>
 </template>
 
 <script setup lang="ts">
-  import { state, setLifeCycleNum } from '@/store/index.ts'
+	import { state, setLifeCycleNum } from '@/store/index.ts'
 
-  const newTitle = ref('new title')
-  const longTitle = ref('long title long title long title long title long title long title long title long title long title long title')
-  const navigationBarLoadingCallback = reactive({
-    showSuccess: false,
-    showComplete: false,
-    hideSuccess: false,
-    hideComplete: false
-  })
+	const newTitle = ref('new title')
+	const longTitle = ref('long title long title long title long title long title long title long title long title long title long title')
+	const navigationBarLoadingCallback = reactive({
+		showSuccess: false,
+		showComplete: false,
+		hideSuccess: false,
+		hideComplete: false
+	})
 
-  // 自动化测试
-  const getLifeCycleNum = () : number => {
-    return state.lifeCycleNum
-  }
+	// 自动化测试
+	const getLifeCycleNum = () : number => {
+		return state.lifeCycleNum
+	}
 
-  // 自动化测试
-  const setLifeCycleNumFunc = (num : number) => {
-    setLifeCycleNum(num)
-  }
+	// 自动化测试
+	const setLifeCycleNumFunc = (num : number) => {
+		setLifeCycleNum(num)
+	}
 
-  // #ifdef (APP-HARMONY && !VUE3-VAPOR) || WEB || MP
-  const showNavigationBarLoading = () => {
-    uni.showNavigationBarLoading({
-      success: () => {
-        navigationBarLoadingCallback.showSuccess = true
-      },
-      fail: () => {
-        navigationBarLoadingCallback.showSuccess = false
-      },
-      complete: () => {
-        navigationBarLoadingCallback.showComplete = true
-      }
-    })
-  }
+	// #ifdef (APP-HARMONY && !VUE3-VAPOR) || WEB || MP
+	const showNavigationBarLoading = () => {
+		uni.showNavigationBarLoading({
+			success: () => {
+				navigationBarLoadingCallback.showSuccess = true
+			},
+			fail: () => {
+				navigationBarLoadingCallback.showSuccess = false
+			},
+			complete: () => {
+				navigationBarLoadingCallback.showComplete = true
+			}
+		})
+	}
 
-  const hideNavigationBarLoading = () => {
-    uni.hideNavigationBarLoading({
-      success: () => {
-        navigationBarLoadingCallback.hideSuccess = true
-      },
-      fail: () => {
-        navigationBarLoadingCallback.hideSuccess = false
-      },
-      complete: () => {
-        navigationBarLoadingCallback.hideComplete = true
-      }
-    })
-  }
-  // #endif
+	const hideNavigationBarLoading = () => {
+		uni.hideNavigationBarLoading({
+			success: () => {
+				navigationBarLoadingCallback.hideSuccess = true
+			},
+			fail: () => {
+				navigationBarLoadingCallback.hideSuccess = false
+			},
+			complete: () => {
+				navigationBarLoadingCallback.hideComplete = true
+			}
+		})
+	}
+	// #endif
 
-  const setNavigationBarNewTitle = () => {
-    uni.setNavigationBarTitle({
-      title: newTitle.value,
-      success: () => {
-        console.log('setNavigationBarTitle success')
-        setLifeCycleNumFunc(state.lifeCycleNum + 1)
-      },
-      fail: () => {
-        console.log('setNavigationBarTitle fail')
-        setLifeCycleNumFunc(state.lifeCycleNum - 1)
-      },
-      complete: () => {
-        console.log('setNavigationBarTitle complete')
-        setLifeCycleNumFunc(state.lifeCycleNum + 1)
-      }
-    })
-  }
+	const setNavigationBarNewTitle = () => {
+		uni.setNavigationBarTitle({
+			title: newTitle.value,
+			success: () => {
+				console.log('setNavigationBarTitle success')
+				setLifeCycleNumFunc(state.lifeCycleNum + 1)
+			},
+			fail: () => {
+				console.log('setNavigationBarTitle fail')
+				setLifeCycleNumFunc(state.lifeCycleNum - 1)
+			},
+			complete: () => {
+				console.log('setNavigationBarTitle complete')
+				setLifeCycleNumFunc(state.lifeCycleNum + 1)
+			}
+		})
+	}
 
-  const setNavigationBarLongTitle = () => {
-    uni.setNavigationBarTitle({
-      title: longTitle.value,
-      success() {
-        console.log('setNavigationBarTitle success')
-      },
-      fail() {
-        console.log('setNavigationBarTitle fail')
-      },
-      complete() {
-        console.log('setNavigationBarTitle complete')
-      }
-    })
-  }
+	const setNavigationBarLongTitle = () => {
+		uni.setNavigationBarTitle({
+			title: longTitle.value,
+			success() {
+				console.log('setNavigationBarTitle success')
+			},
+			fail() {
+				console.log('setNavigationBarTitle fail')
+			},
+			complete() {
+				console.log('setNavigationBarTitle complete')
+			}
+		})
+	}
 
-  defineExpose({
-    getLifeCycleNum,
-    setLifeCycleNum: setLifeCycleNumFunc,
-    setNavigationBarNewTitle,
-    setNavigationBarLongTitle,
-    navigationBarLoadingCallback,
-    // #ifdef (APP-HARMONY && !VUE3-VAPOR) || WEB || MP
-    showNavigationBarLoading,
-    hideNavigationBarLoading
-    // #endif
-  })
+	defineExpose({
+		getLifeCycleNum,
+		setLifeCycleNum: setLifeCycleNumFunc,
+		setNavigationBarNewTitle,
+		setNavigationBarLongTitle,
+		navigationBarLoadingCallback,
+		// #ifdef (APP-HARMONY && !VUE3-VAPOR) || WEB || MP
+		showNavigationBarLoading,
+		hideNavigationBarLoading
+		// #endif
+	})
 </script>

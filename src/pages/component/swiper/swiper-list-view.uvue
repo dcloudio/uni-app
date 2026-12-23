@@ -1,92 +1,92 @@
 <template>
-    <view class="content-item">
-      <text class="text">左右滑动页面，体验swiper嵌套list-view效果。</text>
-    </view>
-    <swiper style="flex: 1;" :current="data.currentVal" @change="swiperChange">
-      <swiper-item v-for="index in 3">
-        <list-view :id="'list'+index" style="flex: 1;  border: 3px solid lime;" refresher-enabled="true" @refresherrefresh="onRefresherrefresh"
-          :refresher-triggered="data.refresherTriggeredArray[index-1]" :scroll-top="data.scrollTop">
-          <sticky-section>
-            <sticky-header>
-              <text class="header">上下滑动体验吸顶效果 swiper-item{{index}}</text>
-            </sticky-header>
-            <list-item v-for="itemIndex in 40" :key="itemIndex" >
-              <view class="item">
-                <text class="item-text">item----------{{itemIndex}}</text>
-              </view>
-            </list-item>
-          </sticky-section>
-        </list-view>
-      </swiper-item>
-    </swiper>
+		<view class="content-item">
+			<text class="text">左右滑动页面，体验swiper嵌套list-view效果。</text>
+		</view>
+		<swiper style="flex: 1;" :current="data.currentVal" @change="swiperChange">
+			<swiper-item v-for="index in 3">
+				<list-view :id="'list'+index" style="flex: 1;  border: 3px solid lime;" refresher-enabled="true" @refresherrefresh="onRefresherrefresh"
+					:refresher-triggered="data.refresherTriggeredArray[index-1]" :scroll-top="data.scrollTop">
+					<sticky-section>
+						<sticky-header>
+							<text class="header">上下滑动体验吸顶效果 swiper-item{{index}}</text>
+						</sticky-header>
+						<list-item v-for="itemIndex in 40" :key="itemIndex" >
+							<view class="item">
+								<text class="item-text">item----------{{itemIndex}}</text>
+							</view>
+						</list-item>
+					</sticky-section>
+				</list-view>
+			</swiper-item>
+		</swiper>
 </template>
 
 <script setup lang="ts">
 
 type DataType = {
-  swiperCurrentIndex: number,
-  currentVal: number,
-  scrollTop: number,
-  refresherTriggeredArray: boolean[],
+	swiperCurrentIndex: number,
+	currentVal: number,
+	scrollTop: number,
+	refresherTriggeredArray: boolean[],
 }
 
 // 使用reactive包装数据，便于自动化测试获取
 const data = reactive({
-  swiperCurrentIndex: 0,
-  currentVal: 0,
-  scrollTop: 0,
-  refresherTriggeredArray: [false, false, false] as boolean[],
+	swiperCurrentIndex: 0,
+	currentVal: 0,
+	scrollTop: 0,
+	refresherTriggeredArray: [false, false, false] as boolean[],
 } as DataType)
 
 // Methods
 function swiperChange(e : SwiperChangeEvent) {
-  data.swiperCurrentIndex = e.detail.current
+	data.swiperCurrentIndex = e.detail.current
 }
 
 function onRefresherrefresh() {
-  data.refresherTriggeredArray[data.swiperCurrentIndex] = true
-  setTimeout(() => {
-    data.refresherTriggeredArray[data.swiperCurrentIndex] = false
-  }, 100)
+	data.refresherTriggeredArray[data.swiperCurrentIndex] = true
+	setTimeout(() => {
+		data.refresherTriggeredArray[data.swiperCurrentIndex] = false
+	}, 100)
 }
 
 defineExpose({
-  data
+	data
 })
 </script>
 
 <style>
-  .item {
-    padding: 15px;
-    margin: 0 0 5px 0;
-    background-color: var(--list-background-color, #fff);
-    border-radius: 5px;
-  }
+	.item {
+		padding: 15px;
+		margin: 0 0 5px 0;
+		background-color: var(--list-background-color, #fff);
+		border-radius: 5px;
+	}
 
-  .text {
-    font-size: 14px;
-    color: var(--active-color, #666);
-    line-height: 20px;
-  }
+	.text {
+		font-size: 14px;
+		color: var(--active-color, #666);
+		line-height: 20px;
+	}
 
-  .content-item {
-    padding: 15px;
-    margin-bottom: 10px;
-    background-color: var(--list-background-color, #fff);
-  }
+	.content-item {
+		padding: 15px;
+		margin-bottom: 10px;
+		background-color: var(--list-background-color, #fff);
+	}
 
-  .header {
-    background-color: #ffaa00;
-    padding: 15px;
-    text-align: center;
-    color: #fff;
-  }
+	.header {
+		background-color: #ffaa00;
+		padding: 15px;
+		text-align: center;
+		color: #fff;
+	}
 
-  .swiper-list-page {
-    flex: 1;
-  }
+	.swiper-list-page {
+		flex: 1;
+	}
 
-  .item-text {
-    color: var(--text-color, #333333);
-  }
+	.item-text {
+		color: var(--text-color, #333333);
+	}
 </style>

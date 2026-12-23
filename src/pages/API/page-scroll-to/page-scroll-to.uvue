@@ -1,91 +1,91 @@
 <template>
-  <page-head :title="title"></page-head>
-  <button type="default" class="btn-scrollTo" @click="scrollTo">
+	<page-head :title="title"></page-head>
+	<button type="default" class="btn-scrollTo" @click="scrollTo">
     scrollTo
   </button>
-  <button type="default" class="btn-scrollToElement" @click="scrollToElement">
+	<button type="default" class="btn-scrollToElement" @click="scrollToElement">
     scrollToElement
   </button>
-  <button type="default" @click="scrollToElementWithOffset">scrollToElement（offsetTop: -50）</button>
-  <view class="uni-list" v-for="(_, index) in 10" :key="index">
-    <view class="uni-list-cell list-item">{{ index }}</view>
-  </view>
-  <view class="custom-element">scrollTo-custom-element</view>
-  <view class="uni-list" v-for="(_, index2) in 10" :key="index2">
-    <view class="uni-list-cell list-item">{{ index2 }}</view>
-  </view>
+	<button type="default" @click="scrollToElementWithOffset">scrollToElement（offsetTop: -50）</button>
+	<view class="uni-list" v-for="(_, index) in 10" :key="index">
+		<view class="uni-list-cell list-item">{{ index }}</view>
+	</view>
+	<view class="custom-element">scrollTo-custom-element</view>
+	<view class="uni-list" v-for="(_, index2) in 10" :key="index2">
+		<view class="uni-list-cell list-item">{{ index2 }}</view>
+	</view>
 </template>
 
 <script setup lang="ts">
-  const title = ref('pageScrollTo')
+	const title = ref('pageScrollTo')
 
-  const callbackEvents = ref<string[]>([])
-  const getCallbackEvents = (): string[] => callbackEvents.value
+	const callbackEvents = ref<string[]>([])
+	const getCallbackEvents = (): string[] => callbackEvents.value
 
-  const scrollTo = () => {
-    callbackEvents.value = []
-    uni.pageScrollTo({
-      scrollTop: 100,
-      duration: 300,
-      success: () => {
-        callbackEvents.value.push('success')
-        console.log('success')
-      },
-      fail: (res) => {
-        callbackEvents.value.push('fail')
-        console.log('pageScrollTo fail', res)
-      },
-      complete: (res) => {
-        callbackEvents.value.push('complete')
-        console.log('pageScrollTo complete', res)
-      }
-    })
-  }
+	const scrollTo = () => {
+		callbackEvents.value = []
+		uni.pageScrollTo({
+			scrollTop: 100,
+			duration: 300,
+			success: () => {
+				callbackEvents.value.push('success')
+				console.log('success')
+			},
+			fail: (res) => {
+				callbackEvents.value.push('fail')
+				console.log('pageScrollTo fail', res)
+			},
+			complete: (res) => {
+				callbackEvents.value.push('complete')
+				console.log('pageScrollTo complete', res)
+			}
+		})
+	}
 
-  const scrollToElement = () => {
-    uni.pageScrollTo({
-      selector: '.custom-element',
-      duration: 300,
-      success: () => {
-        console.log('success')
-      },
-    })
-  }
+	const scrollToElement = () => {
+		uni.pageScrollTo({
+			selector: '.custom-element',
+			duration: 300,
+			success: () => {
+				console.log('success')
+			},
+		})
+	}
 
-  const scrollToElementWithOffset = () => {
-    uni.pageScrollTo({
-      selector: '.custom-element',
-      offsetTop: -50,
-      duration: 300,
-      fail: (res) => {
-        console.log('pageScrollTo fail', res)
-      },
-      complete: (res) => {
-        console.log('pageScrollTo complete', res)
-      }
-    })
-  }
+	const scrollToElementWithOffset = () => {
+		uni.pageScrollTo({
+			selector: '.custom-element',
+			offsetTop: -50,
+			duration: 300,
+			fail: (res) => {
+				console.log('pageScrollTo fail', res)
+			},
+			complete: (res) => {
+				console.log('pageScrollTo complete', res)
+			}
+		})
+	}
 
-  defineExpose({
-    scrollToElementWithOffset,
-    getCallbackEvents,
-    scrollTo
-  })
+	defineExpose({
+		scrollToElementWithOffset,
+		getCallbackEvents,
+		scrollTo
+	})
 
 </script>
 
 <style>
-  page {
-    padding: 0px 15px;
-  }
+	page {
+		padding: 0px 15px;
+	}
 
-  .list-item {
-    height: 100px;
-    padding-left: 30px;
-  }
+	.list-item {
+		height: 100px;
+		padding-left: 30px;
+	}
 
-  .list-item,
-  .custom-element {
-    color: var(--text-color, #333333);
-  }
+	.list-item,
+	.custom-element {
+		color: var(--text-color, #333333);
+	}
 </style>

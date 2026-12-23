@@ -1,15 +1,15 @@
 <template>
-    <page-head :title="title"></page-head>
-    <view class="uni-common-mt">
-      <text class="uni-title">截屏状态：{{ captureStatus }}</text>
-      <boolean-data :value="allowCapture" title="是否允许截屏"
-        @change="toggleCaptureScreen"></boolean-data>
+		<page-head :title="title"></page-head>
+		<view class="uni-common-mt">
+			<text class="uni-title">截屏状态：{{ captureStatus }}</text>
+			<boolean-data :value="allowCapture" title="是否允许截屏"
+				@change="toggleCaptureScreen"></boolean-data>
 
-      <view class="uni-btn">
-        <button @click="startCaptureListener" type="primary" class="uni-common-mt">开启截屏监听</button>
-        <button @click="stopCaptureListener" class="uni-common-mt">关闭截屏监听</button>
-      </view>
-    </view>
+			<view class="uni-btn">
+				<button @click="startCaptureListener" type="primary" class="uni-common-mt">开启截屏监听</button>
+				<button @click="stopCaptureListener" class="uni-common-mt">关闭截屏监听</button>
+			</view>
+		</view>
 </template>
 
 <script setup lang="ts">
@@ -21,45 +21,45 @@ let captureCallback: ((res: OnUserCaptureScreenCallbackResult) => void) | null =
 
 
 const toggleCaptureScreen = (checked: boolean) => {
-  uni.setUserCaptureScreen({
-    enable: checked,
-    success: (res: SetUserCaptureScreenSuccess) => {
-      allowCapture.value = checked
-      setAllowCapture(checked)
-      console.log('设置截屏状态成功：', res)
-    },
-    fail: (err:IUniError) => {
-      console.log('设置截屏状态失败：', err)
-    }
-  })
+	uni.setUserCaptureScreen({
+		enable: checked,
+		success: (res: SetUserCaptureScreenSuccess) => {
+			allowCapture.value = checked
+			setAllowCapture(checked)
+			console.log('设置截屏状态成功：', res)
+		},
+		fail: (err:IUniError) => {
+			console.log('设置截屏状态失败：', err)
+		}
+	})
 }
 
 const startCaptureListener = () => {
-  captureCallback = (res: OnUserCaptureScreenCallbackResult) => {
-    captureStatus.value = '检测到截屏'
-    console.log('检测到用户截屏',res)
-  }
-  uni.onUserCaptureScreen(captureCallback)
-  captureStatus.value = '正在监听'
-  console.log('开始监听截屏')
+	captureCallback = (res: OnUserCaptureScreenCallbackResult) => {
+		captureStatus.value = '检测到截屏'
+		console.log('检测到用户截屏',res)
+	}
+	uni.onUserCaptureScreen(captureCallback)
+	captureStatus.value = '正在监听'
+	console.log('开始监听截屏')
 }
 
 const stopCaptureListener = () => {
-  if (captureCallback != null) {
-    uni.offUserCaptureScreen(captureCallback)
-    captureStatus.value = '未监听'
-    console.log('停止监听截屏')
-  }
+	if (captureCallback != null) {
+		uni.offUserCaptureScreen(captureCallback)
+		captureStatus.value = '未监听'
+		console.log('停止监听截屏')
+	}
 }
 
 // 页面卸载时清理监听
 onUnmounted(() => {
-  stopCaptureListener()
+	stopCaptureListener()
 })
 </script>
 
 <style>
 page {
-  padding: 15px;
+	padding: 15px;
 }
 </style>

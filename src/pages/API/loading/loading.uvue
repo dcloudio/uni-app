@@ -218,11 +218,11 @@
 	})
 
 	defineExpose({
-    data,
+		data,
 		showLoading,
 		hideLoading,
-    closeSomeLoading,
-    noParamLoading,
-    selectTitle,
+		closeSomeLoading,
+		noParamLoading,
+		selectTitle,
 	})
 </script>

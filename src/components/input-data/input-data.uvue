@@ -3,26 +3,26 @@ type InputValue = string | number
 const emit = defineEmits(['confirm'])
 // 样式隔离配置，app: 受全局样式影响
 defineOptions({
-  styleIsolation: 'app'
+	styleIsolation: 'app'
 })
 const props = defineProps({
-  title: {
-    type: String,
-    required: true
-  },
-  type: {
-    type: String,
-    required: true
-  },
-  defaultValue: {
-    type: String,
-    required: true,
-    default: ''
-  },
-  disabled: {
-    type: Boolean,
-    default: false
-  }
+	title: {
+		type: String,
+		required: true
+	},
+	type: {
+		type: String,
+		required: true
+	},
+	defaultValue: {
+		type: String,
+		required: true,
+		default: ''
+	},
+	disabled: {
+		type: Boolean,
+		default: false
+	}
 })
 
 const inputClearValue = ref<InputValue>('')
@@ -30,112 +30,112 @@ const showClearIcon = ref(false)
 const inputType = ref('text')
 
 function _getValue(value : InputValue) : InputValue {
-  switch (props.type) {
-    case 'number':
-      return parseFloat(value as string)
-  }
-  return value
+	switch (props.type) {
+		case 'number':
+			return parseFloat(value as string)
+	}
+	return value
 }
 
 onMounted(() => {
-  switch (props.type) {
-    case 'number':
-      inputType.value = 'number'
-      break;
-  }
-  inputClearValue.value = _getValue(props.defaultValue)
+	switch (props.type) {
+		case 'number':
+			inputType.value = 'number'
+			break;
+	}
+	inputClearValue.value = _getValue(props.defaultValue)
 })
 
 function input(event : InputEvent) {
-  // @ts-ignore
-  inputClearValue.value = event.detail.value
-  if ((inputClearValue.value as string).length > 0) {
-    showClearIcon.value = true
-  } else {
-    showClearIcon.value = false
-  }
-  emit('confirm', _getValue(inputClearValue.value))
+	// @ts-ignore
+	inputClearValue.value = event.detail.value
+	if ((inputClearValue.value as string).length > 0) {
+		showClearIcon.value = true
+	} else {
+		showClearIcon.value = false
+	}
+	emit('confirm', _getValue(inputClearValue.value))
 }
 
 function clearIcon() {
-  inputClearValue.value = ''
-  showClearIcon.value = false
-  emit('confirm', _getValue(inputClearValue.value))
+	inputClearValue.value = ''
+	showClearIcon.value = false
+	emit('confirm', _getValue(inputClearValue.value))
 }
 
 function blur() {
-  showClearIcon.value = false
+	showClearIcon.value = false
 }
 
 function focus() {
-  let inputValue = inputClearValue.value
-  if (typeof inputValue !== 'string') {
-    inputValue = inputValue.toString()
-  }
-  if (inputValue.length > 0) {
-    showClearIcon.value = true
-  } else {
-    showClearIcon.value = false
-  }
+	let inputValue = inputClearValue.value
+	if (typeof inputValue !== 'string') {
+		inputValue = inputValue.toString()
+	}
+	if (inputValue.length > 0) {
+		showClearIcon.value = true
+	} else {
+		showClearIcon.value = false
+	}
 }
 </script>
 
 <template>
-  <view class="uni-padding-wrap">
-    <view class="uni-title uni-common-mt">
-      <text class="uni-title-text"> {{title}} </text>
-    </view>
-  </view>
-  <view class="input-wrapper">
-    <input class="uni-input _input" :type="inputType" :value="inputClearValue" :placeholder="title" :disabled="disabled"
-      <!-- #ifndef MP-ALIPAY -->
+	<view class="uni-padding-wrap">
+		<view class="uni-title uni-common-mt">
+			<text class="uni-title-text"> {{title}} </text>
+		</view>
+	</view>
+	<view class="input-wrapper">
+		<input class="uni-input _input" :type="inputType" :value="inputClearValue" :placeholder="title" :disabled="disabled"
+			<!-- #ifndef MP-ALIPAY -->
       :maxlength="-1"
       <!-- #endif -->
       @input="input" @blur="blur"
       @focus="focus" />
     <!-- #ifdef WEB || MP -->
-    <icon class="input-wrapper_icon" type="clear" :size="22" color="#999999" v-if="showClearIcon && !disabled" @touchstart="clearIcon" @mousedown="clearIcon" />
-    <!-- #endif -->
-    <!-- #ifndef WEB || MP -->
-    <text class="input-wrapper_icon" v-if="showClearIcon && !disabled" @touchstart="clearIcon">{{ "\uEA0B" }}</text>
-    <!-- #endif -->
-  </view>
+		<icon class="input-wrapper_icon" type="clear" :size="22" color="#999999" v-if="showClearIcon && !disabled" @touchstart="clearIcon" @mousedown="clearIcon" />
+		<!-- #endif -->
+		<!-- #ifndef WEB || MP -->
+		<text class="input-wrapper_icon" v-if="showClearIcon && !disabled" @touchstart="clearIcon">{{ "\uEA0B" }}</text>
+		<!-- #endif -->
+	</view>
 </template>
 
 
 <style>
-  .input-wrapper {
-    border: 1px solid var(--input-data-border-color, rgba(0, 0, 0, .08));
-    flex-direction: row;
-    justify-content: center;
-    padding: 0;
-    margin: 0 10px;
-    flex-wrap: nowrap;
-    background-color: var(--input-data-background-color, #ffffff);
-  }
+	.input-wrapper {
+		border: 1px solid var(--input-data-border-color, rgba(0, 0, 0, .08));
+		flex-direction: row;
+		justify-content: center;
+		padding: 0;
+		margin: 0 10px;
+		flex-wrap: nowrap;
+		background-color: var(--input-data-background-color, #ffffff);
+	}
 
-  .input-wrapper_icon {
-    font-family: uni-icon;
-    font-size: 22px;
-    line-height: 22px;
-    color: #999999;
-    width: 22px;
-    height: 22px;
-    align-self: center;
-    margin-right: 5px;
-  }
+	.input-wrapper_icon {
+		font-family: uni-icon;
+		font-size: 22px;
+		line-height: 22px;
+		color: #999999;
+		width: 22px;
+		height: 22px;
+		align-self: center;
+		margin-right: 5px;
+	}
 
-  ._input {
-    color: #000;
-  }
+	._input {
+		color: #000;
+	}
 
-  @media (prefers-color-scheme: dark) {
-    .input-wrapper {
-      --input-data-border-color: rgba(255, 255, 255, 0.1);
-      --input-data-background-color: #2d2d2d;
-    }
-    ._input {
-      color: #fff;
-    }
-  }
+	@media (prefers-color-scheme: dark) {
+		.input-wrapper {
+			--input-data-border-color: rgba(255, 255, 255, 0.1);
+			--input-data-background-color: #2d2d2d;
+		}
+		._input {
+			color: #fff;
+		}
+	}
 </style>

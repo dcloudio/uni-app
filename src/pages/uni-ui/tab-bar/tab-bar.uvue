@@ -68,7 +68,7 @@
 	tabContentStyle = 'flex: 1; min-height: 0px;'
 	// #endif
 
-	  // 当前激活的索引
+		// 当前激活的索引
 	const activeIndex = ref<number>(0)
 	const showBackToTop = ref<boolean>(false)
 	const apiTabBadgeText = ref<string>('99+')
@@ -144,7 +144,7 @@
 </script>
 
 <style>
-  @import '../../../common/uni-ui-common.css';
+	@import '../../../common/uni-ui-common.css';
 	page{
 		padding: 0px;
 	}

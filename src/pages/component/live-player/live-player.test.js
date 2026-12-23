@@ -5,52 +5,52 @@ const isHarmony = platformInfo.startsWith('harmony')
 const PAGE_PATH = '/pages/component/live-player/live-player'
 
 describe('component-live-player', () => {
-  if (isWeb || isMP || isHarmony) {
-    // 不支持program.swipe
-    it('skip', () => {
-      expect(1).toBe(1)
-    })
-    return
-  }
+	if (isWeb || isMP || isHarmony) {
+		// 不支持program.swipe
+		it('skip', () => {
+			expect(1).toBe(1)
+		})
+		return
+	}
 
-  if (process.env.UNI_TEST_DEVICES_DIRECTION == 'landscape') {
-    it('跳过横屏模式', () => {
-      expect(1).toBe(1)
-    })
-    return
-  }
+	if (process.env.UNI_TEST_DEVICES_DIRECTION == 'landscape') {
+		it('跳过横屏模式', () => {
+			expect(1).toBe(1)
+		})
+		return
+	}
 
-  let page
+	let page
 
-  beforeAll(async () => {
-    page = await program.reLaunch(PAGE_PATH)
-    await page.waitFor(800)
-  })
+	beforeAll(async () => {
+		page = await program.reLaunch(PAGE_PATH)
+		await page.waitFor(800)
+	})
 
-  it('keeps vertical scroll-view from horizontal scrolling', async () => {
-    const windowInfo = await program.callUniMethod('getWindowInfo')
-    const scrollView = await page.$('#live-player-scroll-view')
-    const initialScrollLeft = await scrollView.property('scrollLeft')
-    const rect = await page.callMethod('getScrollViewRectForTest')
-    expect(rect).not.toBeNull()
+	it('keeps vertical scroll-view from horizontal scrolling', async () => {
+		const windowInfo = await program.callUniMethod('getWindowInfo')
+		const scrollView = await page.$('#live-player-scroll-view')
+		const initialScrollLeft = await scrollView.property('scrollLeft')
+		const rect = await page.callMethod('getScrollViewRectForTest')
+		expect(rect).not.toBeNull()
 
-    const y = Math.round(rect.y + windowInfo.safeAreaInsets.top + (windowInfo.navigationBarHeight ?? 44) + 50)
+		const y = Math.round(rect.y + windowInfo.safeAreaInsets.top + (windowInfo.navigationBarHeight ?? 44) + 50)
 
-    await program.swipe({
-      startPoint: {
-        x: 200,
-        y
-      },
-      endPoint: {
-        x: 100,
-        y
-      },
-      duration: 300,
-    })
-    await page.waitFor(500)
+		await program.swipe({
+			startPoint: {
+				x: 200,
+				y
+			},
+			endPoint: {
+				x: 100,
+				y
+			},
+			duration: 300,
+		})
+		await page.waitFor(500)
 
-    const scrollLeft = await scrollView.property('scrollLeft')
-    expect(initialScrollLeft).toBe(0)
-    expect(scrollLeft).toBe(0)
-  })
+		const scrollLeft = await scrollView.property('scrollLeft')
+		expect(initialScrollLeft).toBe(0)
+		expect(scrollLeft).toBe(0)
+	})
 })

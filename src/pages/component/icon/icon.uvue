@@ -182,7 +182,7 @@
 		flex-direction: row;
 		align-items: center;
 		justify-content: center;
-    overflow: visible;
+		overflow: visible;
 	}
 
 	.icon-name {

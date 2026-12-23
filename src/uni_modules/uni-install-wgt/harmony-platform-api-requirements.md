@@ -109,7 +109,7 @@ Harmony 当前始终使用版本化目录并调用 `setAppPath`，不因 `isSync
 - `uni-fileSystemManager` 与 `uni-zstd-decompress` 保持现有依赖；Zstandard 直接按三端一致 API 使用。
 - 测试 WGT 必须由 Harmony Vapor + JSVM 目标生成；仓库已有 iOS、Android WGT 不能用于 Harmony 验收。
 - `build-wgt-chain.sh`、`build-wgt-diff.sh` 无需参数，统一使用 HBuilderX Dev 的 `publish --type wgt` 生成三端完整包及差量基准/目标。最终测试包按平台放在 `static/ios`、`static/android`、`static/harmony`，各目录使用相同文件名，首页按当前平台选择路径。
-- 升级中心的 `!APP-HARMONY` 排除条件属于上层产品接入，本次安装插件实现不修改该流程。
+- 升级中心的 Vapor WGT 接入已将 Harmony JSVM 纳入支持条件：使用 `VUE3-VAPOR && APP && (!APP-HARMONY || APP-HARMONY-JSVM)`；普通 Harmony 仍走原有平台组件或应用商店分支。
 
 ### 同步 Harmony JSVM SDK 内置 Worker
 

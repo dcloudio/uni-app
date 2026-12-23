@@ -7,55 +7,55 @@ const isAppWebView = process.env.UNI_AUTOMATOR_APP_WEBVIEW === 'true'
 const isVapor = process.env.UNI_APP_X_DOM2 === 'true'
 
 describe('template-sticky-section-reverse', () => {
-  if ((!isAndroid && !isIOS && !isHarmony) || isAppWebView || !isVapor) {
-    it('app vapor only', () => {
-      expect(1).toBe(1)
-    })
-    return
-  }
+	if ((!isAndroid && !isIOS && !isHarmony) || isAppWebView || !isVapor) {
+		it('app vapor only', () => {
+			expect(1).toBe(1)
+		})
+		return
+	}
 
-  let page
+	let page
 
-  beforeAll(async () => {
-    page = await program.reLaunch(PAGE_PATH)
-    await page.waitFor('sticky-section')
-    await page.waitFor(800)
-  })
+	beforeAll(async () => {
+		page = await program.reLaunch(PAGE_PATH)
+		await page.waitFor('sticky-section')
+		await page.waitFor(800)
+	})
 
-  it('keeps sticky sections correct after reversing and scrolling', async () => {
-    await page.callMethod('applyOrder', true)
-    await page.waitFor(500)
+	it('keeps sticky sections correct after reversing and scrolling', async () => {
+		await page.callMethod('applyOrder', true)
+		await page.waitFor(500)
 
-    const state = await page.callMethod('jest_getState')
-    expect(state.reversed).toBe(true)
-    expect(state.firstSectionKey).toBe('2026-07')
-    expect(state.lastSectionKey).toBe('2024-09')
+		const state = await page.callMethod('jest_getState')
+		expect(state.reversed).toBe(true)
+		expect(state.firstSectionKey).toBe('2026-07')
+		expect(state.lastSectionKey).toBe('2024-09')
 
-    const topImage = await program.screenshot()
-    expect(topImage).toSaveImageSnapshot({
-      customSnapshotIdentifier() {
-        return 'sticky-section-reverse-top'
-      }
-    })
+		const topImage = await program.screenshot()
+		expect(topImage).toSaveImageSnapshot({
+			customSnapshotIdentifier() {
+				return 'sticky-section-reverse-top'
+			}
+		})
 
-    const firstScrollSucceeded = await page.callMethod('jest_scrollTo', 500)
-    expect(firstScrollSucceeded).toBe(true)
-    await page.waitFor(500)
-    const firstScrollImage = await program.screenshot()
-    expect(firstScrollImage).toSaveImageSnapshot({
-      customSnapshotIdentifier() {
-        return 'sticky-section-reverse-scroll-1'
-      }
-    })
+		const firstScrollSucceeded = await page.callMethod('jest_scrollTo', 500)
+		expect(firstScrollSucceeded).toBe(true)
+		await page.waitFor(500)
+		const firstScrollImage = await program.screenshot()
+		expect(firstScrollImage).toSaveImageSnapshot({
+			customSnapshotIdentifier() {
+				return 'sticky-section-reverse-scroll-1'
+			}
+		})
 
-    const secondScrollSucceeded = await page.callMethod('jest_scrollTo', 1000)
-    expect(secondScrollSucceeded).toBe(true)
-    await page.waitFor(500)
-    const secondScrollImage = await program.screenshot()
-    expect(secondScrollImage).toSaveImageSnapshot({
-      customSnapshotIdentifier() {
-        return 'sticky-section-reverse-scroll-2'
-      }
-    })
-  })
+		const secondScrollSucceeded = await page.callMethod('jest_scrollTo', 1000)
+		expect(secondScrollSucceeded).toBe(true)
+		await page.waitFor(500)
+		const secondScrollImage = await program.screenshot()
+		expect(secondScrollImage).toSaveImageSnapshot({
+			customSnapshotIdentifier() {
+				return 'sticky-section-reverse-scroll-2'
+			}
+		})
+	})
 })

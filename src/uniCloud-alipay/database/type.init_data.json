@@ -1,7 +1,7 @@
 [{
-  "num": 1,
-  "tag": "default-tag",
-  "date": {
-    "$date": "2026-12-17T10:52:15.264Z"
-  }
+	"num": 1,
+	"tag": "default-tag",
+	"date": {
+		"$date": "2026-12-17T10:52:15.264Z"
+	}
 }]

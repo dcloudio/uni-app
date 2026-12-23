@@ -364,8 +364,8 @@
 				if (errCode == 700601 || errMsg.indexOf("fail cancel") > -1) {
 					// 用户取消支付
 					emit("cancel", {
-					  errCode: errCode,
-					  errMsg: errMsg
+						errCode: errCode,
+						errMsg: errMsg
 					})
 				} else {
 					// 发起支付失败

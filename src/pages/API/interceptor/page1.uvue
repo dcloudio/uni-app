@@ -1,17 +1,17 @@
 <template>
-  <text style="text-align: center;" >测试页面 1</text>
+	<text style="text-align: center;" >测试页面 1</text>
 </template>
 
 <script setup lang="ts">
 
-  type DataType = {
-    page : number;
-  }
+	type DataType = {
+		page : number;
+	}
 
-  const data = reactive({
-    page: 1
-  } as DataType)
+	const data = reactive({
+		page: 1
+	} as DataType)
 
-  defineExpose({data})
+	defineExpose({data})
 
 </script>

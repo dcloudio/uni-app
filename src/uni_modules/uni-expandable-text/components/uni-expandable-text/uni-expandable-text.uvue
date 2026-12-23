@@ -419,7 +419,7 @@
 	// #endif
 	// 监听 props.text 和 line 的变化，重新检查是否需要显示展开/收起按钮。当设置max-line时，文字变短但可视行数不变时不会触发resize，必须同时监听文字内容变化
 	watch([() => props.text, () => props.lines], () => {
-	  checkOverflow('text')
+		checkOverflow('text')
 	})
 
 	defineExpose({

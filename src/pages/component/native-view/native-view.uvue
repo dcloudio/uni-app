@@ -1,37 +1,37 @@
 <template>
-    <page-intro content="本页演示 native-view 原生视图与 UTS 插件组件：调用组件方法、native-button 与容器、native-view 样式；可跳转 native-time-picker 等原生能力。"></page-intro>
-    <view style="padding-bottom: 50px;">
-      <!-- #ifndef APP-HARMONY -->
-      <text class="tips">说明：如果本地无 uts 插件编译环境请提交打包自定义基座查看效果</text>
-      <!-- #endif -->
-      <text>在 uvue 页面中使用 native-button</text>
-      <button type="primary" @tap="testCallMethod">调用组件方法</button>
-      <!-- native-button 通过 native-view 绑定原生button 实现的UTS插件-标准模式组件 -->
-      <native-button id="helloView" class="native-button" style="width: 200px; height: 100px;" :text="buttonText" @buttonTap="ontap"
-        @load="onload"></native-button>
-      <!-- #ifdef APP-HARMONY -->
-      <native-button-framenode id="helloFrameNodeView" class="native-button" style="width: 200px; height: 100px;"
-        :text="frameNodeButtonText" @buttonTap="onFrameNodeTap" @load="onFrameNodeLoad"></native-button-framenode>
-      <button type="primary" @tap="testCallFrameNodeMethod">调用 FrameNode 组件方法</button>
-      <!-- #endif -->
-      <native-button-container></native-button-container>
-      <!-- #ifndef APP-HARMONY -->
-      <button type="primary" @click="gotoTimePicker">调用native-time-picker</button>
-      <!-- #endif -->
+		<page-intro content="本页演示 native-view 原生视图与 UTS 插件组件：调用组件方法、native-button 与容器、native-view 样式；可跳转 native-time-picker 等原生能力。"></page-intro>
+		<view style="padding-bottom: 50px;">
+			<!-- #ifndef APP-HARMONY -->
+			<text class="tips">说明：如果本地无 uts 插件编译环境请提交打包自定义基座查看效果</text>
+			<!-- #endif -->
+			<text>在 uvue 页面中使用 native-button</text>
+			<button type="primary" @tap="testCallMethod">调用组件方法</button>
+			<!-- native-button 通过 native-view 绑定原生button 实现的UTS插件-标准模式组件 -->
+			<native-button id="helloView" class="native-button" style="width: 200px; height: 100px;" :text="buttonText" @buttonTap="ontap"
+				@load="onload"></native-button>
+			<!-- #ifdef APP-HARMONY -->
+			<native-button-framenode id="helloFrameNodeView" class="native-button" style="width: 200px; height: 100px;"
+				:text="frameNodeButtonText" @buttonTap="onFrameNodeTap" @load="onFrameNodeLoad"></native-button-framenode>
+			<button type="primary" @tap="testCallFrameNodeMethod">调用 FrameNode 组件方法</button>
+			<!-- #endif -->
+			<native-button-container></native-button-container>
+			<!-- #ifndef APP-HARMONY -->
+			<button type="primary" @click="gotoTimePicker">调用native-time-picker</button>
+			<!-- #endif -->
 
-      <text class="uni-title-text">native-view样式（仅支持排版相关样式）</text>
-      <view class="styled-native-container">
-        <native-view class="styled-native-view"></native-view>
-      </view>
+			<text class="uni-title-text">native-view样式（仅支持排版相关样式）</text>
+			<view class="styled-native-container">
+				<native-view class="styled-native-view"></native-view>
+			</view>
 
-      <text class="uni-title-text">test-native-view fixed + v-if 复现</text>
-      <view class="fixed-case-panel">
-        <button id="toggle-fixed-test-native-view" type="primary" @click="toggleFixedTestNativeView">切换 fixed test-native-view</button>
-      </view>
+			<text class="uni-title-text">test-native-view fixed + v-if 复现</text>
+			<view class="fixed-case-panel">
+				<button id="toggle-fixed-test-native-view" type="primary" @click="toggleFixedTestNativeView">切换 fixed test-native-view</button>
+			</view>
 
-      <test-native-view v-if="showFixedTestNativeView" id="fixed-test-native-view" class="fixed-test-native-view"></test-native-view>
-      <native-view @init="onNativeViewInit"></native-view>
-    </view>
+			<test-native-view v-if="showFixedTestNativeView" id="fixed-test-native-view" class="fixed-test-native-view"></test-native-view>
+			<native-view @init="onNativeViewInit"></native-view>
+		</view>
 </template>
 
 <script setup lang="ts">
@@ -57,143 +57,143 @@ let frameNodeButtonTapValue = ""
 // #endif
 
 function ontap(e : UniNativeViewEvent) {
-  uni.showToast({
-    title: "按钮被点击了"
-  })
-  clickCount ++
-  buttonText.value = "native-button"+clickCount
-  buttonTapValue = e.detail["value"] as string
+	uni.showToast({
+		title: "按钮被点击了"
+	})
+	clickCount ++
+	buttonText.value = "native-button"+clickCount
+	buttonTapValue = e.detail["value"] as string
 }
 
 function onload() {
-  //标记已初始化 用于自动化测试
-  isLoad = true
+	//标记已初始化 用于自动化测试
+	isLoad = true
 }
 
 function onNativeViewInit(e : UniNativeViewInitEvent) {
-  nativeViewInitTriggered = true
-  nativeViewInitHasElement = e.detail.element instanceof UniNativeViewElement
+	nativeViewInitTriggered = true
+	nativeViewInitHasElement = e.detail.element instanceof UniNativeViewElement
 }
 
 //用于自动化测试
 function getNativeViewInitTriggeredTest():boolean {
-  return nativeViewInitTriggered
+	return nativeViewInitTriggered
 }
 
 //用于自动化测试
 function getNativeViewInitHasElementTest():boolean {
-  return nativeViewInitHasElement
+	return nativeViewInitHasElement
 }
 
 //用于自动化测试
 function getIsLoadTest():boolean {
-  return isLoad
+	return isLoad
 }
 
 //用于自动化测试
 function getButtonTapValueTest():string {
-  return buttonTapValue
+	return buttonTapValue
 }
 
 function getNativeButtonRectTest(id: string) {
-  const rect = uni.getElementById(id)?.getBoundingClientRect()
-  if (rect == null) return null
-  return { left: rect.left, top: rect.top, width: rect.width, height: rect.height }
+	const rect = uni.getElementById(id)?.getBoundingClientRect()
+	if (rect == null) return null
+	return { left: rect.left, top: rect.top, width: rect.width, height: rect.height }
 }
 
 function testCallMethod() {
-  let context = createNativeButtonContext("helloView")
-  context?.updateText("test code")
+	let context = createNativeButtonContext("helloView")
+	context?.updateText("test code")
 }
 
 // #ifdef APP-HARMONY
 function onFrameNodeTap(e : UniNativeViewEvent) {
-  frameNodeClickCount++
-  frameNodeButtonText.value = "native-button" + frameNodeClickCount
-  frameNodeButtonTapValue = e.detail["value"] as string
+	frameNodeClickCount++
+	frameNodeButtonText.value = "native-button" + frameNodeClickCount
+	frameNodeButtonTapValue = e.detail["value"] as string
 }
 
 function onFrameNodeLoad() {
-  frameNodeIsLoad = true
+	frameNodeIsLoad = true
 }
 
 function getFrameNodeIsLoadTest() : boolean {
-  return frameNodeIsLoad
+	return frameNodeIsLoad
 }
 
 function getFrameNodeButtonTapValueTest() : string {
-  return frameNodeButtonTapValue
+	return frameNodeButtonTapValue
 }
 
 function testCallFrameNodeMethod() {
-  const context = createNativeButtonFrameNodeContext("helloFrameNodeView")
-  context?.updateText("test FrameNode code")
+	const context = createNativeButtonFrameNodeContext("helloFrameNodeView")
+	context?.updateText("test FrameNode code")
 }
 // #endif
 
 function gotoTimePicker() {
-  uni.openDialogPage({
-    url: "/pages/component/native-view/native-view-time-picker-dialog",
-    animationType: "fade-in"
-  })
+	uni.openDialogPage({
+		url: "/pages/component/native-view/native-view-time-picker-dialog",
+		animationType: "fade-in"
+	})
 }
 
 function toggleFixedTestNativeView() {
-  showFixedTestNativeView.value = !showFixedTestNativeView.value
+	showFixedTestNativeView.value = !showFixedTestNativeView.value
 }
 
 defineExpose({
-  getNativeViewInitTriggeredTest,
-  getNativeViewInitHasElementTest,
-  getIsLoadTest,
-  getButtonTapValueTest,
-  getNativeButtonRectTest,
-  showFixedTestNativeView,
-  toggleFixedTestNativeView,
-  // #ifdef APP-HARMONY
-  getFrameNodeIsLoadTest,
-  getFrameNodeButtonTapValueTest,
-  // #endif
+	getNativeViewInitTriggeredTest,
+	getNativeViewInitHasElementTest,
+	getIsLoadTest,
+	getButtonTapValueTest,
+	getNativeButtonRectTest,
+	showFixedTestNativeView,
+	toggleFixedTestNativeView,
+	// #ifdef APP-HARMONY
+	getFrameNodeIsLoadTest,
+	getFrameNodeButtonTapValueTest,
+	// #endif
 })
 
 </script>
 
 <style>
-  .tips {
-    font-size: 14px;
-    color: #BEBEBE;
-    margin: 25px auto 25px auto;
-    text-align: center;
-  }
+	.tips {
+		font-size: 14px;
+		color: #BEBEBE;
+		margin: 25px auto 25px auto;
+		text-align: center;
+	}
 
-  .native-button {
-    height: 100px;
-    width: 100px;
-    margin: 25px auto 25px auto;
-  }
+	.native-button {
+		height: 100px;
+		width: 100px;
+		margin: 25px auto 25px auto;
+	}
 
-  .styled-native-container {
-    background-color: cyan;
-    align-self: center;
-  }
+	.styled-native-container {
+		background-color: cyan;
+		align-self: center;
+	}
 
-  .styled-native-view {
-    width: 80px;
-    height: 80px;
-    margin: 20px 30px;
-  }
+	.styled-native-view {
+		width: 80px;
+		height: 80px;
+		margin: 20px 30px;
+	}
 
-  .fixed-case-panel {
-    margin-top: 20px;
-    flex-direction: column;
-  }
+	.fixed-case-panel {
+		margin-top: 20px;
+		flex-direction: column;
+	}
 
-  .fixed-test-native-view {
-    position: fixed;
-    right: 10px;
-    bottom: 20px;
-    width: 40px;
-    height: 40px;
-    background-color: #ff0000;
-  }
+	.fixed-test-native-view {
+		position: fixed;
+		right: 10px;
+		bottom: 20px;
+		width: 40px;
+		height: 40px;
+		background-color: #ff0000;
+	}
 </style>

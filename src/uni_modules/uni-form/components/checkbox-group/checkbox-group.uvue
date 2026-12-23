@@ -1,5 +1,9 @@
 <template>
-  <view>
+  <view
+    <!-- #ifdef WEB -->
+    class="uni-form-checkbox-group"
+    <!-- #endif -->
+  >
     <slot></slot>
   </view>
 </template>
@@ -183,3 +187,12 @@
     elementOrderCounter = 0
   })
 </script>
+
+<style>
+  /* #ifdef WEB */
+  /* Label 会忽略类名以 uni-checkbox 开头的点击目标，组容器需避开此前缀，保证点击留白时仍能联动。 */
+  :where(.uni-form-checkbox-group):focus-within {
+    overflow: visible;
+  }
+  /* #endif */
+</style>

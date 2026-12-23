@@ -1,37 +1,37 @@
 <template>
-  <view>
-  </view>
+	<view>
+	</view>
 </template>
 
 <script setup lang="ts">
-  type Data = {
-    urls : Array<string>
-    indicatorType : string
-  }
-  const data = {
-    urls: [],
-    indicatorType: "number"
-  } as Data
+	type Data = {
+		urls : Array<string>
+		indicatorType : string
+	}
+	const data = {
+		urls: [],
+		indicatorType: "number"
+	} as Data
 
-  function testPreviewImage() {
-    uni.previewImage({
-      urls: data.urls,
-      // #ifdef APP
-      indicator: data.indicatorType,
-      // #endif
-      complete() {
-      }
-    })
-  }
-  const testClosePreviewImage = () => {
-    uni.closePreviewImage({})
-  }
+	function testPreviewImage() {
+		uni.previewImage({
+			urls: data.urls,
+			// #ifdef APP
+			indicator: data.indicatorType,
+			// #endif
+			complete() {
+			}
+		})
+	}
+	const testClosePreviewImage = () => {
+		uni.closePreviewImage({})
+	}
 
-  defineExpose({
-    data,
-    testPreviewImage,
-    testClosePreviewImage
-  })
+	defineExpose({
+		data,
+		testPreviewImage,
+		testClosePreviewImage
+	})
 </script>
 
 <style>

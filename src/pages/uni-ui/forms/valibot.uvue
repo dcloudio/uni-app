@@ -353,7 +353,7 @@ defineExpose({ formData, validateForm, validateAsyncForm, runSafeParse })
 </script>
 
 <style>
-  @import '../../../common/uni-ui-common.css';
+	@import '../../../common/uni-ui-common.css';
 .code-text {
 	width: 100%;
 	box-sizing: border-box;

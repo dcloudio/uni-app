@@ -1,9 +1,9 @@
 <template>
-  <page-head title="new-page-3" />
+	<page-head title="new-page-3" />
 </template>
 
 <style>
 page {
-  padding: 0px 15px;
+	padding: 0px 15px;
 }
 </style>

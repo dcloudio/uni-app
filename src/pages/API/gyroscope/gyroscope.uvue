@@ -17,11 +17,11 @@
 		<text class="uni-h3">开始 / 停止</text>
 		<text class="margin-v">先注册监听函数，再按不同 interval 启动；停止后会继续保留已绑定监听，直到显式 off。</text>
 		<enum-data-checkbox
-		  :model-value="activeInterval"
-		  :items="intervalOptions"
-		  mode="default"
-		  :show-toast="false"
-		  @change="handleIntervalChange"
+			:model-value="activeInterval"
+			:items="intervalOptions"
+			mode="default"
+			:show-toast="false"
+			@change="handleIntervalChange"
 		/>
 		<button id="btn-start-gyroscope" class="margin-v" type="primary" @tap="startListening">开始监听</button>
 		<button id="btn-stop-gyroscope" class="margin-v" @tap="stopListening">停止监听</button>
@@ -116,7 +116,7 @@
 		if (logItems.value.length > 10) {
 			logItems.value.splice(10)
 		}
-    console.log('logItems.value.length', logItems.value.length)
+		console.log('logItems.value.length', logItems.value.length)
 	}
 
 	function updateResult(action : string, status : string, payload : string) : void {
@@ -224,7 +224,7 @@
 
 <style>
 page {
-  padding: 6px;
+	padding: 6px;
 }
 
 	.margin-v {

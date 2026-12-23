@@ -1,51 +1,51 @@
 <template>
-  <scroll-view style="flex: 1">
-    <page-head title="拖拽图标测试相关事件"></page-head>
-    <!-- #ifndef MP-ALIPAY -->
-    <view class="uni-padding-wrap uni-common-mt" style="bottom: 20px;">
-      <navigator url="/pages/component/global-events/touch-events-case" hover-class="none">
-        <button type="default">
+	<scroll-view style="flex: 1">
+		<page-head title="拖拽图标测试相关事件"></page-head>
+		<!-- #ifndef MP-ALIPAY -->
+		<view class="uni-padding-wrap uni-common-mt" style="bottom: 20px;">
+			<navigator url="/pages/component/global-events/touch-events-case" hover-class="none">
+				<button type="default">
           stopPropagation / preventDefault
         </button>
-      </navigator>
-    </view>
-    <!-- #endif -->
-    <view class="container">
-      <view class="view-box" @touchstart="onViewTouchStart">
-        <image class="icon" id="icon" src="../image/logo.png" @touchstart="onTouchStart" @touchcancel="onTouchCancel"
-          @touchmove="onTouchMove" @touchend="onTouchEnd"></image>
-      </view>
+			</navigator>
+		</view>
+		<!-- #endif -->
+		<view class="container">
+			<view class="view-box" @touchstart="onViewTouchStart">
+				<image class="icon" id="icon" src="../image/logo.png" @touchstart="onTouchStart" @touchcancel="onTouchCancel"
+					@touchmove="onTouchMove" @touchend="onTouchEnd"></image>
+			</view>
 
-    </view>
-    <view v-if="touchEvent !== null">
-      <text class="title1">touches: </text>
-      <template v-for="(touch, index) in touchEvent!.touches" :key="index">
-        <text class="title2">touch[{{ index }}]:</text>
-        <text>identifier: {{touch.identifier}}</text>
-        <text>pageX: {{ touch.pageX }}, pageY: {{ touch.pageY }}</text>
-        <text>clientX: {{ touch.clientX }}, clientY: {{ touch.clientY }}</text>
-        <text>screenX: {{ touch.screenX }}, screenY: {{ touch.screenY }}</text>
-      </template>
-    </view>
-    <view v-if="showBottomTouchTest" id="bottom-touch-test"
-      style="position: fixed; left: 0; right: 0; bottom: 0; height: var(--uni-safe-area-inset-bottom);"
-      @touchstart="recordBottomTouch('touchstart')" @touchend="recordBottomTouch('touchend')"
-      @touchcancel="recordBottomTouch('touchcancel')" @tap="recordBottomTouch('tap')" />
-    <view v-if="showTouchEndTest" id="touch-end-coordinate-test"
-      style="position: fixed; left: 20px; right: 20px; top: 100px; height: 180px; background-color: #cfe4ff;"
-      @touchstart="recordTouchEndCoordinates($event, 'start')"
-      @touchmove="recordTouchEndCoordinates($event, 'move')"
-      @touchend="recordTouchEndCoordinates($event, 'end')"
-      @touchcancel="recordTouchEndCoordinates($event, 'cancel')" />
-  </scroll-view>
+		</view>
+		<view v-if="touchEvent !== null">
+			<text class="title1">touches: </text>
+			<template v-for="(touch, index) in touchEvent!.touches" :key="index">
+				<text class="title2">touch[{{ index }}]:</text>
+				<text>identifier: {{touch.identifier}}</text>
+				<text>pageX: {{ touch.pageX }}, pageY: {{ touch.pageY }}</text>
+				<text>clientX: {{ touch.clientX }}, clientY: {{ touch.clientY }}</text>
+				<text>screenX: {{ touch.screenX }}, screenY: {{ touch.screenY }}</text>
+			</template>
+		</view>
+		<view v-if="showBottomTouchTest" id="bottom-touch-test"
+			style="position: fixed; left: 0; right: 0; bottom: 0; height: var(--uni-safe-area-inset-bottom);"
+			@touchstart="recordBottomTouch('touchstart')" @touchend="recordBottomTouch('touchend')"
+			@touchcancel="recordBottomTouch('touchcancel')" @tap="recordBottomTouch('tap')" />
+		<view v-if="showTouchEndTest" id="touch-end-coordinate-test"
+			style="position: fixed; left: 20px; right: 20px; top: 100px; height: 180px; background-color: #cfe4ff;"
+			@touchstart="recordTouchEndCoordinates($event, 'start')"
+			@touchmove="recordTouchEndCoordinates($event, 'move')"
+			@touchend="recordTouchEndCoordinates($event, 'end')"
+			@touchcancel="recordTouchEndCoordinates($event, 'cancel')" />
+	</scroll-view>
 </template>
 
 <script setup lang="ts">
 type DataType = {
-  touchTargets: string,
-  touchUniTargets: string,
-  touchTargetsCount: number,
-  iconRect: DOMRect | null,
+	touchTargets: string,
+	touchUniTargets: string,
+	touchTargetsCount: number,
+	iconRect: DOMRect | null,
 }
 
 const move = ref(false)
@@ -59,13 +59,13 @@ const icon = ref(null as UniElement | null)
 const showBottomTouchTest = ref(false)
 const showTouchEndTest = ref(false)
 type TouchCoordinateSample = {
-  identifier: number,
-  screenX: number,
-  screenY: number,
-  clientX: number,
-  clientY: number,
-  pageX: number,
-  pageY: number
+	identifier: number,
+	screenX: number,
+	screenY: number,
+	clientX: number,
+	clientY: number,
+	pageX: number,
+	pageY: number
 }
 let coordinateStart : TouchCoordinateSample | null = null
 let coordinateMove : TouchCoordinateSample | null = null
@@ -76,220 +76,220 @@ let coordinateCancelled = false
 let coordinateActiveAtEnd = -1
 
 function setTouchEndTest(enabled : boolean) {
-  coordinateStart = null
-  coordinateMove = null
-  coordinateEnd = null
-  coordinateMoveCount = 0
-  coordinateEndCount = 0
-  coordinateCancelled = false
-  coordinateActiveAtEnd = -1
-  showTouchEndTest.value = enabled
+	coordinateStart = null
+	coordinateMove = null
+	coordinateEnd = null
+	coordinateMoveCount = 0
+	coordinateEndCount = 0
+	coordinateCancelled = false
+	coordinateActiveAtEnd = -1
+	showTouchEndTest.value = enabled
 }
 
 function recordTouchEndCoordinates(event : TouchEvent, phase : string) {
-  if (phase == 'move') {
-    event.preventDefault()
-  }
-  if (phase == 'cancel') {
-    coordinateCancelled = true
-    return
-  }
-  if (event.changedTouches.length != 1 ||
-      (phase == 'start' && event.touches.length != 1)) {
-    coordinateCancelled = true
-    return
-  }
-  const touch = event.changedTouches[0]
-  const start = coordinateStart
-  if (phase != 'start' && (start == null || touch.identifier != start.identifier)) {
-    coordinateCancelled = true
-    return
-  }
-  // 保存数值快照，避免原生触点对象在后续事件中更新。
-  const sample : TouchCoordinateSample = {
-    identifier: touch.identifier,
-    screenX: touch.screenX,
-    screenY: touch.screenY,
-    clientX: touch.clientX,
-    clientY: touch.clientY,
-    pageX: touch.pageX,
-    pageY: touch.pageY
-  }
-  if (phase == 'start') {
-    coordinateStart = sample
-  } else if (phase == 'move') {
-    coordinateMove = sample
-    coordinateMoveCount++
-  } else if (phase == 'end') {
-    coordinateEnd = sample
-    coordinateEndCount++
-    coordinateActiveAtEnd = event.touches.length
-  }
+	if (phase == 'move') {
+		event.preventDefault()
+	}
+	if (phase == 'cancel') {
+		coordinateCancelled = true
+		return
+	}
+	if (event.changedTouches.length != 1 ||
+			(phase == 'start' && event.touches.length != 1)) {
+		coordinateCancelled = true
+		return
+	}
+	const touch = event.changedTouches[0]
+	const start = coordinateStart
+	if (phase != 'start' && (start == null || touch.identifier != start.identifier)) {
+		coordinateCancelled = true
+		return
+	}
+	// 保存数值快照，避免原生触点对象在后续事件中更新。
+	const sample : TouchCoordinateSample = {
+		identifier: touch.identifier,
+		screenX: touch.screenX,
+		screenY: touch.screenY,
+		clientX: touch.clientX,
+		clientY: touch.clientY,
+		pageX: touch.pageX,
+		pageY: touch.pageY
+	}
+	if (phase == 'start') {
+		coordinateStart = sample
+	} else if (phase == 'move') {
+		coordinateMove = sample
+		coordinateMoveCount++
+	} else if (phase == 'end') {
+		coordinateEnd = sample
+		coordinateEndCount++
+		coordinateActiveAtEnd = event.touches.length
+	}
 }
 
 function getTouchEndTestResult() {
-  return {
-    start: coordinateStart,
-    lastMove: coordinateMove,
-    end: coordinateEnd,
-    moveCount: coordinateMoveCount,
-    endCount: coordinateEndCount,
-    cancelled: coordinateCancelled,
-    activeAtEnd: coordinateActiveAtEnd
-  }
+	return {
+		start: coordinateStart,
+		lastMove: coordinateMove,
+		end: coordinateEnd,
+		moveCount: coordinateMoveCount,
+		endCount: coordinateEndCount,
+		cancelled: coordinateCancelled,
+		activeAtEnd: coordinateActiveAtEnd
+	}
 }
 
 function getTouchEndTestRect() : DOMRect | null {
-  return uni.getElementById('touch-end-coordinate-test')?.getBoundingClientRect()
+	return uni.getElementById('touch-end-coordinate-test')?.getBoundingClientRect()
 }
 let bottomTouchEvents : string[] = []
 
 function setBottomTouchTest(enabled : boolean) {
-  bottomTouchEvents = []
-  showBottomTouchTest.value = enabled
+	bottomTouchEvents = []
+	showBottomTouchTest.value = enabled
 }
 
 function recordBottomTouch(type : string) {
-  bottomTouchEvents.push(type)
+	bottomTouchEvents.push(type)
 }
 
 function getBottomTouchEvents() : string[] {
-  return bottomTouchEvents.slice()
+	return bottomTouchEvents.slice()
 }
 
 const data = reactive({
-  touchTargets: "",
-  touchUniTargets: "",
-  touchTargetsCount: 0,
-  iconRect: null as DOMRect | null,
+	touchTargets: "",
+	touchUniTargets: "",
+	touchTargetsCount: 0,
+	iconRect: null as DOMRect | null,
 } as DataType)
 
 function onViewTouchStart(e : TouchEvent) {
-  data.touchTargets += e.target!.tagName + e.currentTarget!.tagName
-  data.touchUniTargets += e.target!.uniTagName + e.currentTarget!.uniTagName
-  data.touchTargetsCount++
+	data.touchTargets += e.target!.tagName + e.currentTarget!.tagName
+	data.touchUniTargets += e.target!.uniTagName + e.currentTarget!.uniTagName
+	data.touchTargetsCount++
 }
 
 function findTouchByIdentifier(touches : Touch[], identifier : number) : Touch | null {
-  for (let i = 0; i < touches.length; i++) {
-    const touch = touches[i]
-    if (touch.identifier == identifier) {
-      return touch
-    }
-  }
-  return null
+	for (let i = 0; i < touches.length; i++) {
+		const touch = touches[i]
+		if (touch.identifier == identifier) {
+			return touch
+		}
+	}
+	return null
 }
 
 function onTouchStart(e : TouchEvent) {
-  data.touchTargetsCount++
-  data.touchTargets += e.target!.tagName + e.currentTarget!.tagName
-  data.touchUniTargets += e.target!.uniTagName + e.currentTarget!.uniTagName
+	data.touchTargetsCount++
+	data.touchTargets += e.target!.tagName + e.currentTarget!.tagName
+	data.touchUniTargets += e.target!.uniTagName + e.currentTarget!.uniTagName
 
-  touchEvent.value = e
-  if (!move.value) {
-    const startTouch = e.changedTouches.length > 0 ? e.changedTouches[0] : e.touches[0]
-    if (startTouch == null) {
-      return
-    }
-    move.value = true
-    dragTouchId.value = startTouch.identifier
-    posX.value = startTouch.screenX
-    posY.value = startTouch.screenY
-    lastX.value = startTouch.screenX
-    lastY.value = startTouch.screenY
-  }
+	touchEvent.value = e
+	if (!move.value) {
+		const startTouch = e.changedTouches.length > 0 ? e.changedTouches[0] : e.touches[0]
+		if (startTouch == null) {
+			return
+		}
+		move.value = true
+		dragTouchId.value = startTouch.identifier
+		posX.value = startTouch.screenX
+		posY.value = startTouch.screenY
+		lastX.value = startTouch.screenX
+		lastY.value = startTouch.screenY
+	}
 }
 
 function onTouchMove(e : TouchEvent) {
-  e.preventDefault()
-  touchEvent.value = e
-  let p = findTouchByIdentifier(e.changedTouches, dragTouchId.value)
-  if (p == null) {
-    p = findTouchByIdentifier(e.touches, dragTouchId.value)
-  }
-  if (p == null) {
-    return
-  }
-  if (p.screenX == lastX.value && p.screenY == lastY.value) {
-    return
-  }
-  let x = p.screenX - posX.value
-  let y = p.screenY - posY.value
-  lastX.value = p.screenX
-  lastY.value = p.screenY
-  icon.value?.style?.setProperty('transform', 'translate(' + x + 'px,' + y + 'px)')
+	e.preventDefault()
+	touchEvent.value = e
+	let p = findTouchByIdentifier(e.changedTouches, dragTouchId.value)
+	if (p == null) {
+		p = findTouchByIdentifier(e.touches, dragTouchId.value)
+	}
+	if (p == null) {
+		return
+	}
+	if (p.screenX == lastX.value && p.screenY == lastY.value) {
+		return
+	}
+	let x = p.screenX - posX.value
+	let y = p.screenY - posY.value
+	lastX.value = p.screenX
+	lastY.value = p.screenY
+	icon.value?.style?.setProperty('transform', 'translate(' + x + 'px,' + y + 'px)')
 }
 
 function resetIcon() {
-  move.value = false;
-  posX.value = 0;
-  posY.value = 0;
-  lastX.value = 0;
-  lastY.value = 0;
-  dragTouchId.value = -1;
-  icon.value?.style?.setProperty('transform', 'translate(0px,0px)')
+	move.value = false;
+	posX.value = 0;
+	posY.value = 0;
+	lastX.value = 0;
+	lastY.value = 0;
+	dragTouchId.value = -1;
+	icon.value?.style?.setProperty('transform', 'translate(0px,0px)')
 }
 
 function onTouchEnd(e : TouchEvent) {
-  if (findTouchByIdentifier(e.changedTouches, dragTouchId.value) != null) {
-    resetIcon()
-    touchEvent.value = null
-  }
+	if (findTouchByIdentifier(e.changedTouches, dragTouchId.value) != null) {
+		resetIcon()
+		touchEvent.value = null
+	}
 }
 
 function onTouchCancel(event : TouchEvent) {
-  resetIcon()
-  touchEvent.value = null
+	resetIcon()
+	touchEvent.value = null
 }
 
 onReady(() => {
-  icon.value = uni.getElementById("icon")
-  // #ifdef APP-IOS || APP-HARMONY
-  data.iconRect = icon.value?.getBoundingClientRect() ?? null
-  // 加上导航栏及状态栏高度
-  if (data.iconRect != null) {
-    data.iconRect.y += uni.getSystemInfoSync().safeArea.top + 44
-  }
-  // #endif
+	icon.value = uni.getElementById("icon")
+	// #ifdef APP-IOS || APP-HARMONY
+	data.iconRect = icon.value?.getBoundingClientRect() ?? null
+	// 加上导航栏及状态栏高度
+	if (data.iconRect != null) {
+		data.iconRect.y += uni.getSystemInfoSync().safeArea.top + 44
+	}
+	// #endif
 })
 
 defineExpose({
-  data,
-  setBottomTouchTest,
-  getBottomTouchEvents,
-  setTouchEndTest,
-  getTouchEndTestResult,
-  getTouchEndTestRect
+	data,
+	setBottomTouchTest,
+	getBottomTouchEvents,
+	setTouchEndTest,
+	getTouchEndTestResult,
+	getTouchEndTestRect
 })
 </script>
 
 <style>
-  .container {
-    width: 100%;
-    flex-direction: column;
-    align-items: center;
-  }
+	.container {
+		width: 100%;
+		flex-direction: column;
+		align-items: center;
+	}
 
-  .view-box {
-    width: 300px;
-    height: 300px;
-    align-items: center;
-    justify-content: center;
-    border-style: solid;
-  }
+	.view-box {
+		width: 300px;
+		height: 300px;
+		align-items: center;
+		justify-content: center;
+		border-style: solid;
+	}
 
-  .icon {
-    width: 100px;
-    height: 100px;
-  }
+	.icon {
+		width: 100px;
+		height: 100px;
+	}
 
-  .title1 {
-    margin-top: 10px;
-    font-size: 18px;
-  }
+	.title1 {
+		margin-top: 10px;
+		font-size: 18px;
+	}
 
-  .title2 {
-    margin-top: 5px;
-    font-size: 16px;
-  }
+	.title2 {
+		margin-top: 5px;
+		font-size: 16px;
+	}
 </style>

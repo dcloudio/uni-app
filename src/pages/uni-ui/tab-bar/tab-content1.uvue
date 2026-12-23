@@ -42,7 +42,7 @@
 </script>
 
 <style>
-  @import '../../../common/uni-ui-common.css';
+	@import '../../../common/uni-ui-common.css';
 .content-page {
 	width: 100%;
 	height: 100%;

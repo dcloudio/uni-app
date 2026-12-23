@@ -110,7 +110,7 @@ function clearTopForm() {
 </script>
 
 <style>
-  @import '../../../common/uni-ui-common.css';
+	@import '../../../common/uni-ui-common.css';
 .property-row {
 	min-height: 30px;
 	padding: 5px 0;

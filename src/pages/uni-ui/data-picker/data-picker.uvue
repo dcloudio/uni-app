@@ -1,306 +1,306 @@
 <template>
-  <text class="uni-h4">uni-data-picker 级联选择</text>
-  <text class="uni-info">支持本地数据、云端数据和自定义插槽；下面示例会把 change、nodeclick、popupopened、popupclosed 的触发结果实时显示在页面底部。</text>
+	<text class="uni-h4">uni-data-picker 级联选择</text>
+	<text class="uni-info">支持本地数据、云端数据和自定义插槽；下面示例会把 change、nodeclick、popupopened、popupclosed 的触发结果实时显示在页面底部。</text>
 
-  <text class="uni-h4">单列本地数据</text>
-  <text class="uni-info">localdata 传入不含 children 的扁平数组时为单列模式。</text>
-  <uni-data-picker placeholder="请选择城市" popup-title="请选择" tab-placeholder="请选择" :localdata="cityList"
-    v-model="cityValue" @change="onchange" @nodeclick="onnodeclick" @popupopened="onpopupopened"
-    @popupclosed="onpopupclosed"></uni-data-picker>
+	<text class="uni-h4">单列本地数据</text>
+	<text class="uni-info">localdata 传入不含 children 的扁平数组时为单列模式。</text>
+	<uni-data-picker placeholder="请选择城市" popup-title="请选择" tab-placeholder="请选择" :localdata="cityList"
+		v-model="cityValue" @change="onchange" @nodeclick="onnodeclick" @popupopened="onpopupopened"
+		@popupclosed="onpopupclosed"></uni-data-picker>
 
-  <text class="uni-h4">多列本地数据</text>
-  <text class="uni-info">树形数组通过 children 逐级展开，选中叶子节点后完成选择。</text>
-  <uni-data-picker placeholder="请选择班级" popup-title="请选择" tab-placeholder="请选择" :localdata="classDataTree"
-    v-model="classValue" @change="onchange" @nodeclick="onnodeclick" @popupopened="onpopupopened"
-    @popupclosed="onpopupclosed"></uni-data-picker>
+	<text class="uni-h4">多列本地数据</text>
+	<text class="uni-info">树形数组通过 children 逐级展开，选中叶子节点后完成选择。</text>
+	<uni-data-picker placeholder="请选择班级" popup-title="请选择" tab-placeholder="请选择" :localdata="classDataTree"
+		v-model="classValue" @change="onchange" @nodeclick="onnodeclick" @popupopened="onpopupopened"
+		@popupclosed="onpopupclosed"></uni-data-picker>
 
-  <text class="uni-h4">禁用（点击不打开弹层）</text>
-  <uni-data-picker placeholder="禁用状态，不可选择" popup-title="请选择" tab-placeholder="请选择" :localdata="classDataTree"
-    disabled v-model="classValue"></uni-data-picker>
+	<text class="uni-h4">禁用（点击不打开弹层）</text>
+	<uni-data-picker placeholder="禁用状态，不可选择" popup-title="请选择" tab-placeholder="请选择" :localdata="classDataTree"
+		disabled v-model="classValue"></uni-data-picker>
 
-  <text class="uni-h4">default-props、split 与 ellipsis</text>
-  <text class="uni-info">通过 default-props 映射 name/id 字段，split 自定义层级分隔符，ellipsis 控制已选文字是否省略。</text>
-  <uni-data-picker placeholder="请选择班级" popup-title="请选择" tab-placeholder="请选择" :localdata="mappedTree"
-    :default-props="mappedFields" split=" > " :ellipsis="false" v-model="mappedValue"
-    @change="onchange" @nodeclick="onnodeclick"></uni-data-picker>
+	<text class="uni-h4">default-props、split 与 ellipsis</text>
+	<text class="uni-info">通过 default-props 映射 name/id 字段，split 自定义层级分隔符，ellipsis 控制已选文字是否省略。</text>
+	<uni-data-picker placeholder="请选择班级" popup-title="请选择" tab-placeholder="请选择" :localdata="mappedTree"
+		:default-props="mappedFields" split=" > " :ellipsis="false" v-model="mappedValue"
+		@change="onchange" @nodeclick="onnodeclick"></uni-data-picker>
 
-  <text class="uni-h4">自定义插槽</text>
-  <text class="uni-info">默认插槽参数为 data（已选节点数组）和 error（云端查询错误）。</text>
-  <uni-data-picker v-slot:default="{ data, error }" title="请选择" :localdata="classDataTree" tab-placeholder="请选择"
-    v-model="classValue">
-    <view class="input-border">
-      <view v-if="error" class="error">
-        <text flatten>{{ error.errMsg }}</text>
-      </view>
-      <view v-else-if="data.length" class="input-selected">
-        <view v-for="(item, index) in data" :key="index" class="selected-item">
-          <text flatten>{{ item.text }}</text>
-        </view>
-      </view>
-      <view v-else><text flatten>请选择</text></view>
-    </view>
-  </uni-data-picker>
+	<text class="uni-h4">自定义插槽</text>
+	<text class="uni-info">默认插槽参数为 data（已选节点数组）和 error（云端查询错误）。</text>
+	<uni-data-picker v-slot:default="{ data, error }" title="请选择" :localdata="classDataTree" tab-placeholder="请选择"
+		v-model="classValue">
+		<view class="input-border">
+			<view v-if="error" class="error">
+				<text flatten>{{ error.errMsg }}</text>
+			</view>
+			<view v-else-if="data.length" class="input-selected">
+				<view v-for="(item, index) in data" :key="index" class="selected-item">
+					<text flatten>{{ item.text }}</text>
+				</view>
+			</view>
+			<view v-else><text flatten>请选择</text></view>
+		</view>
+	</uni-data-picker>
 
-  <text class="uni-h4">Cloud 数据（单列）</text>
-  <text class="uni-info">同时不传 self-field 和 parent-field 时为单列模式，可配合 where、orderby、分页与总数查询。</text>
-  <uni-data-picker placeholder="请选择城市" popup-title="请选择城市" tab-placeholder="请选择" collection="opendb-city-china"
-    field="code as value, name as text" where="eq(type, 2)" orderby="value asc" :page-size="50" :page-current="1"
-    :getcount="true" v-model="singleAddress" @change="onchange" @nodeclick="onnodeclick">
-  </uni-data-picker>
+	<text class="uni-h4">Cloud 数据（单列）</text>
+	<text class="uni-info">同时不传 self-field 和 parent-field 时为单列模式，可配合 where、orderby、分页与总数查询。</text>
+	<uni-data-picker placeholder="请选择城市" popup-title="请选择城市" tab-placeholder="请选择" collection="opendb-city-china"
+		field="code as value, name as text" where="eq(type, 2)" orderby="value asc" :page-size="50" :page-current="1"
+		:getcount="true" v-model="singleAddress" @change="onchange" @nodeclick="onnodeclick">
+	</uni-data-picker>
 
-  <text class="uni-h4">Cloud 数据（树形）</text>
-  <text class="uni-info">传入 self-field 与 parent-field 开启树形模式，可配置 gettree、gettreepath、startwith、limitlevel。</text>
-  <uni-data-picker placeholder="请选择地址" popup-title="请选择所在地区" tab-placeholder="请选择" :preload="true"
-    :step-searh="true" self-field="code" parent-field="parent_code" collection="opendb-city-china" orderby="value asc"
-    :page-size="50" field="code as value, name as text, eq(type, 2) as isleaf" :limitlevel="10" v-model="address" @nodeclick="onnodeclick" @change="onchange"
-    @popupopened="onpopupopened" @popupclosed="onpopupclosed">
-  </uni-data-picker>
+	<text class="uni-h4">Cloud 数据（树形）</text>
+	<text class="uni-info">传入 self-field 与 parent-field 开启树形模式，可配置 gettree、gettreepath、startwith、limitlevel。</text>
+	<uni-data-picker placeholder="请选择地址" popup-title="请选择所在地区" tab-placeholder="请选择" :preload="true"
+		:step-searh="true" self-field="code" parent-field="parent_code" collection="opendb-city-china" orderby="value asc"
+		:page-size="50" field="code as value, name as text, eq(type, 2) as isleaf" :limitlevel="10" v-model="address" @nodeclick="onnodeclick" @change="onchange"
+		@popupopened="onpopupopened" @popupclosed="onpopupclosed">
+	</uni-data-picker>
 
-  <text class="uni-h4">其他 datacom 参数</text>
-  <text class="uni-info">groupby、group-field、distinct、foreign-key、page-data、multiple、manual、load-time、page-indistinct 等参数按需传入；未使用的参数不会影响本地数据。</text>
-  <uni-data-picker placeholder="请选择班级" popup-title="请选择" tab-placeholder="请选择" :localdata="classDataTree"
-    groupby="" group-field="" :distinct="false" foreign-key="" page-data="add" :multiple="false" :manual="false"
-    load-time="auto" :page-indistinct="false" :gettreepath="''" v-model="extraValue" @change="onchange"></uni-data-picker>
+	<text class="uni-h4">其他 datacom 参数</text>
+	<text class="uni-info">groupby、group-field、distinct、foreign-key、page-data、multiple、manual、load-time、page-indistinct 等参数按需传入；未使用的参数不会影响本地数据。</text>
+	<uni-data-picker placeholder="请选择班级" popup-title="请选择" tab-placeholder="请选择" :localdata="classDataTree"
+		groupby="" group-field="" :distinct="false" foreign-key="" page-data="add" :multiple="false" :manual="false"
+		load-time="auto" :page-indistinct="false" :gettreepath="''" v-model="extraValue" @change="onchange"></uni-data-picker>
 
-  <text class="uni-h4">externalClass 自定义输入框、弹出框样式</text>
-  <uni-data-picker placeholder="请选择班级" popup-title="请选择" tab-placeholder="请选择" :localdata="classDataTree"
-    v-model="externalClassValue" input-class="demo-picker-input" value-class="demo-picker-value"
-    placeholder-class="demo-picker-placeholder" error-class="demo-picker-error"
-    title-class="demo-picker-title" close-class="demo-picker-close"
-    popup-class="demo-picker-popup" mask-class="demo-picker-mask" @change="onchange"
-    @nodeclick="onnodeclick" @popupopened="onpopupopened" @popupclosed="onpopupclosed"></uni-data-picker>
+	<text class="uni-h4">externalClass 自定义输入框、弹出框样式</text>
+	<uni-data-picker placeholder="请选择班级" popup-title="请选择" tab-placeholder="请选择" :localdata="classDataTree"
+		v-model="externalClassValue" input-class="demo-picker-input" value-class="demo-picker-value"
+		placeholder-class="demo-picker-placeholder" error-class="demo-picker-error"
+		title-class="demo-picker-title" close-class="demo-picker-close"
+		popup-class="demo-picker-popup" mask-class="demo-picker-mask" @change="onchange"
+		@nodeclick="onnodeclick" @popupopened="onpopupopened" @popupclosed="onpopupclosed"></uni-data-picker>
 
-  <text class="uni-h4">事件结果</text>
-  <text class="uni-log">最近事件：{{ eventState.lastEvent }}</text>
-  <text class="uni-log">弹窗状态：{{ eventState.popupState }}</text>
-  <text class="uni-log">change：{{ eventState.changeValue }}</text>
-  <text class="uni-log">nodeclick：{{ eventState.nodeClick }}</text>
+	<text class="uni-h4">事件结果</text>
+	<text class="uni-log">最近事件：{{ eventState.lastEvent }}</text>
+	<text class="uni-log">弹窗状态：{{ eventState.popupState }}</text>
+	<text class="uni-log">change：{{ eventState.changeValue }}</text>
+	<text class="uni-log">nodeclick：{{ eventState.nodeClick }}</text>
 </template>
 
 <script setup lang="ts">
-  type EventState = {
-    lastEvent : string,
-    popupState : string,
-    changeValue : string,
-    nodeClick : string
-  }
+	type EventState = {
+		lastEvent : string,
+		popupState : string,
+		changeValue : string,
+		nodeClick : string
+	}
 
-  const address = ref('110101')
-  const singleAddress = ref('110101')
-  const classValue = ref('1-2')
-  const externalClassValue = ref('')
-  const mappedValue = ref('1-2')
-  const extraValue = ref('1-2')
-  const classDataTree = ref(buildClassDataTree())
-  const mappedTree = ref(buildMappedTree())
-  const cityValue = ref('')
-  const cityList = ref(buildCityList())
-  const mappedFields = { text: 'name', value: 'id' }
+	const address = ref('110101')
+	const singleAddress = ref('110101')
+	const classValue = ref('1-2')
+	const externalClassValue = ref('')
+	const mappedValue = ref('1-2')
+	const extraValue = ref('1-2')
+	const classDataTree = ref(buildClassDataTree())
+	const mappedTree = ref(buildMappedTree())
+	const cityValue = ref('')
+	const cityList = ref(buildCityList())
+	const mappedFields = { text: 'name', value: 'id' }
 
-  const eventState = reactive<EventState>({
-    lastEvent: '暂无',
-    popupState: '未打开',
-    changeValue: '暂无',
-    nodeClick: '暂无'
-  })
+	const eventState = reactive<EventState>({
+		lastEvent: '暂无',
+		popupState: '未打开',
+		changeValue: '暂无',
+		nodeClick: '暂无'
+	})
 
-  function buildCityList() : Array<Record<string, any>> {
-    const cityNames : Array<string> = ['北京市', '上海市', '广州市', '深圳市', '杭州市', '成都市', '武汉市', '西安市', '南京市', '重庆市']
-    const list : Array<Record<string, any>> = []
-    cityNames.forEach((name : string, index : number) => {
-      const item : Record<string, any> = {
-        text: name,
-        value: `${index + 1}`
-      }
-      list.push(item)
-    })
-    return list
-  }
+	function buildCityList() : Array<Record<string, any>> {
+		const cityNames : Array<string> = ['北京市', '上海市', '广州市', '深圳市', '杭州市', '成都市', '武汉市', '西安市', '南京市', '重庆市']
+		const list : Array<Record<string, any>> = []
+		cityNames.forEach((name : string, index : number) => {
+			const item : Record<string, any> = {
+				text: name,
+				value: `${index + 1}`
+			}
+			list.push(item)
+		})
+		return list
+	}
 
-  function buildClassDataTree() : Array<Record<string, any>> {
-    const tree : Array<Record<string, any>> = []
-    for (let i = 1; i <= 10; i++) {
-      const children : Array<Record<string, any>> = []
-      for (let j = 1; j <= 50; j++) {
-        const child : Record<string, any> = {
-          text: `${i}.${j}班`,
-          value: `${i}-${j}`
-        }
-        children.push(child)
-      }
-      const node : Record<string, any> = {
-        text: `${i}年级`,
-        value: `${i}-0`,
-        children: children
-      }
-      tree.push(node)
-    }
-    return tree
-  }
+	function buildClassDataTree() : Array<Record<string, any>> {
+		const tree : Array<Record<string, any>> = []
+		for (let i = 1; i <= 10; i++) {
+			const children : Array<Record<string, any>> = []
+			for (let j = 1; j <= 50; j++) {
+				const child : Record<string, any> = {
+					text: `${i}.${j}班`,
+					value: `${i}-${j}`
+				}
+				children.push(child)
+			}
+			const node : Record<string, any> = {
+				text: `${i}年级`,
+				value: `${i}-0`,
+				children: children
+			}
+			tree.push(node)
+		}
+		return tree
+	}
 
-  function buildMappedTree() : Array<Record<string, any>> {
-    const tree : Array<Record<string, any>> = []
-    for (let i = 1; i <= 3; i++) {
-      const children : Array<Record<string, any>> = []
-      for (let j = 1; j <= 5; j++) {
-        const child : Record<string, any> = {
-          name: `${i}.${j}班`,
-          id: `${i}-${j}`
-        }
-        children.push(child)
-      }
-      const node : Record<string, any> = {
-        name: `${i}年级`,
-        id: `${i}-0`,
-        children: children
-      }
-      tree.push(node)
-    }
-    return tree
-  }
+	function buildMappedTree() : Array<Record<string, any>> {
+		const tree : Array<Record<string, any>> = []
+		for (let i = 1; i <= 3; i++) {
+			const children : Array<Record<string, any>> = []
+			for (let j = 1; j <= 5; j++) {
+				const child : Record<string, any> = {
+					name: `${i}.${j}班`,
+					id: `${i}-${j}`
+				}
+				children.push(child)
+			}
+			const node : Record<string, any> = {
+				name: `${i}年级`,
+				id: `${i}-0`,
+				children: children
+			}
+			tree.push(node)
+		}
+		return tree
+	}
 
-  function nodeText(node : Record<string, any>) : string {
-    const text = node['text']
-    if (text != null) {
-      return text as string
-    }
-    const name = node['name']
-    return name != null ? name as string : ''
-  }
+	function nodeText(node : Record<string, any>) : string {
+		const text = node['text']
+		if (text != null) {
+			return text as string
+		}
+		const name = node['name']
+		return name != null ? name as string : ''
+	}
 
-  function nodeValue(node : Record<string, any>) : string {
-    const value = node['value']
-    if (value != null) {
-      return value as string
-    }
-    const id = node['id']
-    return id != null ? id as string : ''
-  }
+	function nodeValue(node : Record<string, any>) : string {
+		const value = node['value']
+		if (value != null) {
+			return value as string
+		}
+		const id = node['id']
+		return id != null ? id as string : ''
+	}
 
-  function formatNodes(nodes : Array<Record<string, any>>) : string {
-    if (nodes.length == 0) {
-      return '空'
-    }
-    const parts : Array<string> = []
-    nodes.forEach((node : Record<string, any>) => {
-      parts.push(`${nodeText(node)}(${nodeValue(node)})`)
-    })
-    return parts.join(' / ')
-  }
+	function formatNodes(nodes : Array<Record<string, any>>) : string {
+		if (nodes.length == 0) {
+			return '空'
+		}
+		const parts : Array<string> = []
+		nodes.forEach((node : Record<string, any>) => {
+			parts.push(`${nodeText(node)}(${nodeValue(node)})`)
+		})
+		return parts.join(' / ')
+	}
 
-  function onnodeclick(e : any) {
-    const node = e as Record<string, any>
-    eventState.lastEvent = 'nodeclick'
-    eventState.nodeClick = `${nodeText(node)}(${nodeValue(node)})`
-    console.log('nodeclick', node)
-  }
+	function onnodeclick(e : any) {
+		const node = e as Record<string, any>
+		eventState.lastEvent = 'nodeclick'
+		eventState.nodeClick = `${nodeText(node)}(${nodeValue(node)})`
+		console.log('nodeclick', node)
+	}
 
-  function onpopupopened(e : any) {
-    eventState.lastEvent = 'popupopened'
-    eventState.popupState = '已打开'
-    console.log('onpopupopened')
-  }
+	function onpopupopened(e : any) {
+		eventState.lastEvent = 'popupopened'
+		eventState.popupState = '已打开'
+		console.log('onpopupopened')
+	}
 
-  function onpopupclosed(e : any) {
-    eventState.lastEvent = 'popupclosed'
-    eventState.popupState = '已关闭'
-    console.log('onpopupclosed')
-  }
+	function onpopupclosed(e : any) {
+		eventState.lastEvent = 'popupclosed'
+		eventState.popupState = '已关闭'
+		console.log('onpopupclosed')
+	}
 
-  function onchange(e : any) {
-    const nodes = e.detail.value as Array<Record<string, any>>
-    eventState.lastEvent = 'change'
-    eventState.changeValue = formatNodes(nodes)
-    console.log('onchange', nodes)
-  }
+	function onchange(e : any) {
+		const nodes = e.detail.value as Array<Record<string, any>>
+		eventState.lastEvent = 'change'
+		eventState.changeValue = formatNodes(nodes)
+		console.log('onchange', nodes)
+	}
 </script>
 
 <style>
-  @import '../../../common/uni-ui-common.css';
+	@import '../../../common/uni-ui-common.css';
 
-  .input-border {
-    border: 1px solid var(--uni-border, #e5e5e5);
-    min-height: var(--uni-field-min-height, 32px);
-    justify-content: center;
-    border-radius: var(--uni-field-border-radius, 5px);
-    padding: 0 var(--uni-field-padding-left, 8px);
-  }
+	.input-border {
+		border: 1px solid var(--uni-border, #e5e5e5);
+		min-height: var(--uni-field-min-height, 32px);
+		justify-content: center;
+		border-radius: var(--uni-field-border-radius, 5px);
+		padding: 0 var(--uni-field-padding-left, 8px);
+	}
 
-  .input-selected {
-    flex-direction: row;
-    flex-wrap: wrap;
-    line-height: 2;
-  }
+	.input-selected {
+		flex-direction: row;
+		flex-wrap: wrap;
+		line-height: 2;
+	}
 
-  .selected-item {
-    margin-right: 4px;
-  }
+	.selected-item {
+		margin-right: 4px;
+	}
 
-  .demo-picker-input {
-    background-color: var(--uni-field-fill, #ffffff);
-    border-color: var(--uni-system-green, #34c759);
-    border-radius: 10px;
-    padding: 8px 10px;
-  }
+	.demo-picker-input {
+		background-color: var(--uni-field-fill, #ffffff);
+		border-color: var(--uni-system-green, #34c759);
+		border-radius: 10px;
+		padding: 8px 10px;
+	}
 
-  .demo-picker-value {
-    font-weight: 600;
-  }
+	.demo-picker-value {
+		font-weight: 600;
+	}
 
-  .demo-picker-placeholder {
-    text-align: right;
-  }
+	.demo-picker-placeholder {
+		text-align: right;
+	}
 
-  .demo-picker-error {
-    color: var(--uni-system-red, #ff3b30);
-  }
+	.demo-picker-error {
+		color: var(--uni-system-red, #ff3b30);
+	}
 
-  .demo-picker-title {
-    color: var(--uni-system-green, #34c759);
-    font-weight: 700;
-  }
+	.demo-picker-title {
+		color: var(--uni-system-green, #34c759);
+		font-weight: 700;
+	}
 
-  .demo-picker-close {
-    width: 60px;
-  }
+	.demo-picker-close {
+		width: 60px;
+	}
 
-  .demo-picker-popup {
-    height: 300px;
-    background-color: var(--uni-sheet-bg, #ffffff);
-    border-top-left-radius: 16px;
-    border-top-right-radius: 16px;
-  }
+	.demo-picker-popup {
+		height: 300px;
+		background-color: var(--uni-sheet-bg, #ffffff);
+		border-top-left-radius: 16px;
+		border-top-right-radius: 16px;
+	}
 
-  .demo-picker-mask {
-    background-color: var(--uni-sheet-overlay, rgba(0, 0, 0, 0.3));
-  }
+	.demo-picker-mask {
+		background-color: var(--uni-sheet-overlay, rgba(0, 0, 0, 0.3));
+	}
 
-  @media (prefers-color-scheme: dark) {
+	@media (prefers-color-scheme: dark) {
 
-    .input-border {
-      border-color: var(--uni-border, #383838);
-    }
+		.input-border {
+			border-color: var(--uni-border, #383838);
+		}
 
-    .demo-picker-input {
-      background-color: var(--uni-field-fill, #232323);
-      border-color: var(--uni-system-green, #40d878);
-    }
+		.demo-picker-input {
+			background-color: var(--uni-field-fill, #232323);
+			border-color: var(--uni-system-green, #40d878);
+		}
 
-    .demo-picker-error {
-      color: var(--uni-system-red, #ff5b5f);
-    }
+		.demo-picker-error {
+			color: var(--uni-system-red, #ff5b5f);
+		}
 
-    .demo-picker-title {
-      color: var(--uni-system-green, #40d878);
-    }
+		.demo-picker-title {
+			color: var(--uni-system-green, #40d878);
+		}
 
-    .demo-picker-popup {
-      background-color: var(--uni-sheet-bg, #2c2c2c);
-    }
+		.demo-picker-popup {
+			background-color: var(--uni-sheet-bg, #2c2c2c);
+		}
 
-    .demo-picker-mask {
-      background-color: var(--uni-sheet-overlay, rgba(0, 0, 0, 0.55));
-    }
-  }
+		.demo-picker-mask {
+			background-color: var(--uni-sheet-overlay, rgba(0, 0, 0, 0.55));
+		}
+	}
 
 </style>

@@ -84,7 +84,7 @@ let openSchemePromise;
 const updateManager = createUpdateManager();
 
 export default {
-    emits: ['close', 'show'],
+		emits: ['close', 'show'],
 	data() {
 		return {
 			// 从之前下载安装
@@ -249,9 +249,9 @@ export default {
 				success: (res) => {
 					if (res.confirm) {
 						downloadTask && downloadTask.abort();
-            if (this.needNotificationProgress) {
-              cancelNotificationProgress();
-            }
+						if (this.needNotificationProgress) {
+							cancelNotificationProgress();
+						}
 						uni.navigateBack();
 					}
 				}
@@ -367,13 +367,13 @@ export default {
 						}
 					} else {
 						console.log('下载错误：' + JSON.stringify(res))
-            this.downloadFail(`下载失败（HTTP ${res.statusCode}）`, packageInfo, taskContext)
+						this.downloadFail(`下载失败（HTTP ${res.statusCode}）`, packageInfo, taskContext)
 					}
 				},
-        fail: (err) => {
-          console.log('下载错误：' + JSON.stringify(err))
-          this.downloadFail(err.errMsg, packageInfo, taskContext)
-        }
+				fail: (err) => {
+					console.log('下载错误：' + JSON.stringify(err))
+					this.downloadFail(err.errMsg, packageInfo, taskContext)
+				}
 			});
 
 			downloadTask.onProgressUpdate((res) => {
@@ -396,32 +396,32 @@ export default {
 				uni.navigateBack();
 			}
 		},
-    downloadFail(message = '下载失败，请点击重试', packageInfo = this.packageInfo, taskContext = this.taskContext) {
-      if (taskContext != null) {
-        updateManager.notifyUpdateFailed({ taskId: taskContext.taskId, checkId: taskContext.checkId,
-          packageInfo, stage: 'download', code: null, message, retryable: true });
-      }
-      const errMsg = '下载失败，请点击重试'
+		downloadFail(message = '下载失败，请点击重试', packageInfo = this.packageInfo, taskContext = this.taskContext) {
+			if (taskContext != null) {
+				updateManager.notifyUpdateFailed({ taskId: taskContext.taskId, checkId: taskContext.checkId,
+					packageInfo, stage: 'download', code: null, message, retryable: true });
+			}
+			const errMsg = '下载失败，请点击重试'
 
-      this.downloadSuccess = false;
-      this.downloading = false;
+			this.downloadSuccess = false;
+			this.downloading = false;
 
-      this.downLoadPercent = 0;
-      this.downloadedSize = 0;
-      this.packageFileSize = 0;
+			this.downLoadPercent = 0;
+			this.downloadedSize = 0;
+			this.packageFileSize = 0;
 
-      this.downLoadBtnText = errMsg
+			this.downLoadBtnText = errMsg
 
-      downloadTask = null;
+			downloadTask = null;
 
-      if (this.needNotificationProgress) {
-        finishNotificationProgress({
-          title: '升级包下载失败',
-          content: '请重新检查更新',
+			if (this.needNotificationProgress) {
+				finishNotificationProgress({
+					title: '升级包下载失败',
+					content: '请重新检查更新',
 					onClick: () => {}
-        });
-      }
-    },
+				});
+			}
+		},
 		downLoadComplete() {
 			this.downloadSuccess = true;
 			this.downloading = false;
@@ -614,7 +614,7 @@ page {
 }
 
 .content-body {
-  width: 100%;
+	width: 100%;
 }
 
 .content-body-version {

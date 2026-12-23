@@ -7,34 +7,34 @@ import { createUpdateManager, UpdateCheckEvent } from './update-manager'
  */
 // #ifdef APP-HARMONY
 export function performCheckUpdate(component ?: any, checkUpdateOptions ?: CheckUpdateOptions) : Promise<UniUpgradeCenterResult> {
-  return runCheckUpdate(component, checkUpdateOptions)
+	return runCheckUpdate(component, checkUpdateOptions)
 }
 // #endif
 // #ifndef APP-HARMONY
 export function performCheckUpdate(checkUpdateOptions ?: CheckUpdateOptions) : Promise<UniUpgradeCenterResult> {
-  return runCheckUpdate(null, checkUpdateOptions)
+	return runCheckUpdate(null, checkUpdateOptions)
 }
 // #endif
 
 function runCheckUpdate(component : any | null, checkUpdateOptions ?: CheckUpdateOptions) : Promise<UniUpgradeCenterResult> {
-  const manager = createUpdateManager()
-  return new Promise<UniUpgradeCenterResult>((resolve, reject) => {
-    manager.checkUpdate(checkUpdateOptions).then((event : UpdateCheckEvent) => {
-      if (event.hasUpdate && event.packageInfo !== null) {
-        manager.showUpdate(event.packageInfo, component, event.taskContext).then(resolve).catch(reject)
-        return
-      }
-      if (event.result !== null && event.result.code <= 0) {
-        if (event.result.code < 0) {
-          reject(event.result)
-        } else {
-          resolve(event.result)
-        }
-        return
-      }
-      reject(event.error == null ? '检查更新失败' : event.error)
-    }).catch(reject)
-  })
+	const manager = createUpdateManager()
+	return new Promise<UniUpgradeCenterResult>((resolve, reject) => {
+		manager.checkUpdate(checkUpdateOptions).then((event : UpdateCheckEvent) => {
+			if (event.hasUpdate && event.packageInfo !== null) {
+				manager.showUpdate(event.packageInfo, component, event.taskContext).then(resolve).catch(reject)
+				return
+			}
+			if (event.result !== null && event.result.code <= 0) {
+				if (event.result.code < 0) {
+					reject(event.result)
+				} else {
+					resolve(event.result)
+				}
+				return
+			}
+			reject(event.error == null ? '检查更新失败' : event.error)
+		}).catch(reject)
+	})
 }
 
 export default performCheckUpdate

@@ -125,7 +125,7 @@
 		color: #007aff;
 	}
 
-  @media (prefers-color-scheme: dark) {
+	@media (prefers-color-scheme: dark) {
 		.tab-bar {
 			background-color: #1F1F1F;
 		}

@@ -8,44 +8,44 @@
 
 /* 页面定制背景、全屏布局等规则仍在各页 import 之后覆盖。 */
 page {
-  padding: 8px;
-  /* background-color: var(--uni-page-include-card-group-bg); */
+	padding: 8px;
+	/* background-color: var(--uni-page-include-card-group-bg); */
 }
 
 .uni-info {
-  font-size: 12px;
-  line-height: 20px;
-  color: var(--uni-secondary-text, #000000);
-  margin-bottom: 8px;
+	font-size: 12px;
+	line-height: 20px;
+	color: var(--uni-secondary-text, #000000);
+	margin-bottom: 8px;
 }
 
 .uni-log {
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--uni-text, #000000);
-  border-radius: 5px;
-  background-color: #f2f2f7;
-  padding: 8px;
-  margin: 8px 0;
+	font-size: 12px;
+	line-height: 18px;
+	color: var(--uni-text, #000000);
+	border-radius: 5px;
+	background-color: #f2f2f7;
+	padding: 8px;
+	margin: 8px 0;
 }
 
 .uni-h4 {
-  font-weight: bold;
-  margin: 28px 0 4px 0;
+	font-weight: bold;
+	margin: 28px 0 4px 0;
 }
 
 @media (prefers-color-scheme: dark) {
-  .uni-log {
-    color: var(--uni-text, rgba(255, 255, 255, 0.8));
-    border-color: var(--uni-border, rgba(255, 255, 255, 0.8));
-    border-width: 1px;
-    border-style: dashed;
-    background-color: transparent;
-  }
+	.uni-log {
+		color: var(--uni-text, rgba(255, 255, 255, 0.8));
+		border-color: var(--uni-border, rgba(255, 255, 255, 0.8));
+		border-width: 1px;
+		border-style: dashed;
+		background-color: transparent;
+	}
 }
 
 /* #ifdef WEB */
 .uni-log {
-  word-break: normal;
+	word-break: normal;
 }
 /* #endif */

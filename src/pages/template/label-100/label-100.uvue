@@ -1,33 +1,33 @@
 <template>
-    <!-- #ifndef MP -->
-    <fps />
-    <!-- #endif -->
+		<!-- #ifndef MP -->
+		<fps />
+		<!-- #endif -->
 
-    <!-- 控制按钮区域 -->
-    <view style="padding: 2px;flex-direction: row;flex-wrap: wrap;align-items: center;">
-      <button @click="toggleAll" size="mini" style="margin: 2px;">{{ sharedChecked ? '取消' : '全选' }}</button>
-    </view>
+		<!-- 控制按钮区域 -->
+		<view style="padding: 2px;flex-direction: row;flex-wrap: wrap;align-items: center;">
+			<button @click="toggleAll" size="mini" style="margin: 2px;">{{ sharedChecked ? '取消' : '全选' }}</button>
+		</view>
 
-    <!-- 100个label+checkbox组合 -->
-    <checkbox-group style="flex-direction: row;flex-wrap: wrap;padding: 2px;" @change="onGroupChange">
-      <label v-for="index in 100" :key="index" style="width: 12%;margin: 4rpx;padding: 1px;align-items: center;flex-direction: column;">
-        <text style="font-size: 9px;color: #666;margin-bottom: 2px;">{{ index }}</text>
-        <checkbox :value="index.toString()" :checked="sharedChecked" />
-      </label>
-    </checkbox-group>
+		<!-- 100个label+checkbox组合 -->
+		<checkbox-group style="flex-direction: row;flex-wrap: wrap;padding: 2px;" @change="onGroupChange">
+			<label v-for="index in 100" :key="index" style="width: 12%;margin: 4rpx;padding: 1px;align-items: center;flex-direction: column;">
+				<text style="font-size: 9px;color: #666;margin-bottom: 2px;">{{ index }}</text>
+				<checkbox :value="index.toString()" :checked="sharedChecked" />
+			</label>
+		</checkbox-group>
 </template>
 
 <script setup lang="ts">
-  const sharedChecked = ref(false)
+	const sharedChecked = ref(false)
 
-  function toggleAll() {
-    sharedChecked.value = !sharedChecked.value
-    console.log('切换全选状态:', sharedChecked.value)
-  }
+	function toggleAll() {
+		sharedChecked.value = !sharedChecked.value
+		console.log('切换全选状态:', sharedChecked.value)
+	}
 
-  function onGroupChange(e : UniCheckboxGroupChangeEvent) {
-    console.log('checkbox-group change:', e.detail.value)
-  }
+	function onGroupChange(e : UniCheckboxGroupChangeEvent) {
+		console.log('checkbox-group change:', e.detail.value)
+	}
 </script>
 
 <style>

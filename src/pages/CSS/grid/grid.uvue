@@ -1,48 +1,48 @@
 <template>
-  <scroll-view class="page" direction="vertical">
-    <GridTest :cases="cases" :reset-styles="resetStyles">
-      <view class="overview">
-        <text class="title">CSS Grid</text>
-        <text class="intro">查看样式读回与网格预览，验证 Grid 布局。</text>
-      </view>
-    </GridTest>
-  </scroll-view>
+	<scroll-view class="page" direction="vertical">
+		<GridTest :cases="cases" :reset-styles="resetStyles">
+			<view class="overview">
+				<text class="title">CSS Grid</text>
+				<text class="intro">查看样式读回与网格预览，验证 Grid 布局。</text>
+			</view>
+		</GridTest>
+	</scroll-view>
 </template>
 
 <script setup lang="ts">
-  import GridTest from './grid-test.uvue'
-  import { GridCase, GridWrite } from './grid-cases'
+	import GridTest from './grid-test.uvue'
+	import { GridCase, GridWrite } from './grid-cases'
 
-  const resetStyles: GridWrite[] = [{ property: 'display', value: 'grid' }]
+	const resetStyles: GridWrite[] = [{ property: 'display', value: 'grid' }]
 
-  const cases: GridCase[] = [
-    {
-      property: 'display',
-      note: '按 grid → flex → grid 切换。比较 A、B 的宽度和 D 的纵向位置，检查轨道是否恢复。',
-      values: ['grid', 'flex', 'none'],
-      read: ['display', 'grid-template-columns', 'grid-template-rows']
-    }
-  ]
+	const cases: GridCase[] = [
+		{
+			property: 'display',
+			note: '按 grid → flex → grid 切换。比较 A、B 的宽度和 D 的纵向位置，检查轨道是否恢复。',
+			values: ['grid', 'flex', 'none'],
+			read: ['display', 'grid-template-columns', 'grid-template-rows']
+		}
+	]
 </script>
 
 <style>
-  .page {
-    flex: 1;
-  }
+	.page {
+		flex: 1;
+	}
 
-  .overview {
-    padding: 12px 12px 0;
-  }
+	.overview {
+		padding: 12px 12px 0;
+	}
 
-  .title {
-    color: #193756;
-    font-size: 19px;
-    font-weight: bold;
-  }
+	.title {
+		color: #193756;
+		font-size: 19px;
+		font-weight: bold;
+	}
 
-  .intro {
-    color: #43566d;
-    font-size: 13px;
-    margin-top: 4px;
-  }
+	.intro {
+		color: #43566d;
+		font-size: 13px;
+		margin-top: 4px;
+	}
 </style>

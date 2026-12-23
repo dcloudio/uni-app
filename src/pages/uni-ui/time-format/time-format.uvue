@@ -65,189 +65,189 @@
 </template>
 
 <script setup lang="ts">
-  type Data = {
-    currentTimestamp: number
-    invalidTimestamp: number
-    relativeDateTimeText: string
-  }
+	type Data = {
+		currentTimestamp: number
+		invalidTimestamp: number
+		relativeDateTimeText: string
+	}
 
-  const data = reactive<Data>({
-    currentTimestamp: Date.now(),
-    invalidTimestamp: NaN,
-    relativeDateTimeText: ''
-  })
-  let timer : number | null = null
+	const data = reactive<Data>({
+		currentTimestamp: Date.now(),
+		invalidTimestamp: NaN,
+		relativeDateTimeText: ''
+	})
+	let timer : number | null = null
 
-  const DAY_MS = 24 * 60 * 60 * 1000
-  const pageOpenTimestamp = Date.now()
-  const pageOpenDate = new Date(pageOpenTimestamp)
+	const DAY_MS = 24 * 60 * 60 * 1000
+	const pageOpenTimestamp = Date.now()
+	const pageOpenDate = new Date(pageOpenTimestamp)
 
-  function padZero(value : number) : string {
-    return value < 10 ? `0${value}` : `${value}`
-  }
+	function padZero(value : number) : string {
+		return value < 10 ? `0${value}` : `${value}`
+	}
 
-  function formatDateTimeText(date : Date) : string {
-    return `${date.getFullYear()}-${padZero(date.getMonth() + 1)}-${padZero(date.getDate())} ${padZero(date.getHours())}:${padZero(date.getMinutes())}:${padZero(date.getSeconds())}`
-  }
+	function formatDateTimeText(date : Date) : string {
+		return `${date.getFullYear()}-${padZero(date.getMonth() + 1)}-${padZero(date.getDate())} ${padZero(date.getHours())}:${padZero(date.getMinutes())}:${padZero(date.getSeconds())}`
+	}
 
-  function toSafeInt(text : string) : number | null {
-    const value = parseInt(text)
-    if (isNaN(value)) {
-      return null
-    }
-    return value
-  }
+	function toSafeInt(text : string) : number | null {
+		const value = parseInt(text)
+		if (isNaN(value)) {
+			return null
+		}
+		return value
+	}
 
-  function parseDateTimeText(text : string) : number | null {
-    if (text.length != 19) {
-      return null
-    }
-    if (text.substring(4, 5) != '-' || text.substring(7, 8) != '-' || text.substring(10, 11) != ' ' || text.substring(13, 14) != ':' || text.substring(16, 17) != ':') {
-      return null
-    }
+	function parseDateTimeText(text : string) : number | null {
+		if (text.length != 19) {
+			return null
+		}
+		if (text.substring(4, 5) != '-' || text.substring(7, 8) != '-' || text.substring(10, 11) != ' ' || text.substring(13, 14) != ':' || text.substring(16, 17) != ':') {
+			return null
+		}
 
-    const year = toSafeInt(text.substring(0, 4))
-    const month = toSafeInt(text.substring(5, 7))
-    const day = toSafeInt(text.substring(8, 10))
-    const hours = toSafeInt(text.substring(11, 13))
-    const minutes = toSafeInt(text.substring(14, 16))
-    const seconds = toSafeInt(text.substring(17, 19))
+		const year = toSafeInt(text.substring(0, 4))
+		const month = toSafeInt(text.substring(5, 7))
+		const day = toSafeInt(text.substring(8, 10))
+		const hours = toSafeInt(text.substring(11, 13))
+		const minutes = toSafeInt(text.substring(14, 16))
+		const seconds = toSafeInt(text.substring(17, 19))
 
-    if (year == null || month == null || day == null || hours == null || minutes == null || seconds == null) {
-      return null
-    }
+		if (year == null || month == null || day == null || hours == null || minutes == null || seconds == null) {
+			return null
+		}
 
-    const date = new Date(year, month - 1, day, hours, minutes, seconds)
-    if (date.getFullYear() != year || date.getMonth() != month - 1 || date.getDate() != day || date.getHours() != hours || date.getMinutes() != minutes || date.getSeconds() != seconds) {
-      return null
-    }
-    return date.getTime()
-  }
+		const date = new Date(year, month - 1, day, hours, minutes, seconds)
+		if (date.getFullYear() != year || date.getMonth() != month - 1 || date.getDate() != day || date.getHours() != hours || date.getMinutes() != minutes || date.getSeconds() != seconds) {
+			return null
+		}
+		return date.getTime()
+	}
 
-  const pageOpenDateText = formatDateTimeText(pageOpenDate)
-  data.relativeDateTimeText = pageOpenDateText
+	const pageOpenDateText = formatDateTimeText(pageOpenDate)
+	data.relativeDateTimeText = pageOpenDateText
 
-  const inputRelativeTimestamp = computed(() : number => {
-    const parsed = parseDateTimeText(data.relativeDateTimeText)
-    if (parsed != null) {
-      return parsed
-    }
-    return NaN
-  })
+	const inputRelativeTimestamp = computed(() : number => {
+		const parsed = parseDateTimeText(data.relativeDateTimeText)
+		if (parsed != null) {
+			return parsed
+		}
+		return NaN
+	})
 
-  const fixedDayStartTimestamp = new Date(
-    pageOpenDate.getFullYear(),
-    pageOpenDate.getMonth(),
-    pageOpenDate.getDate()
-  ).getTime()
+	const fixedDayStartTimestamp = new Date(
+		pageOpenDate.getFullYear(),
+		pageOpenDate.getMonth(),
+		pageOpenDate.getDate()
+	).getTime()
 
-  const fixedJustNowTimestamp = pageOpenTimestamp - 20 * 1000
-  const fixedFiveMinutesAgoTimestamp = pageOpenTimestamp - 5 * 60 * 1000
-  const fixedHourBranchTimestamp = (() : number => {
-    const fiveHoursAgo = pageOpenTimestamp - 5 * 60 * 60 * 1000
-    if (fiveHoursAgo >= fixedDayStartTimestamp) {
-      return fiveHoursAgo
-    }
-    const oneHourAgo = pageOpenTimestamp - 60 * 60 * 1000
-    if (oneHourAgo >= fixedDayStartTimestamp) {
-      return oneHourAgo
-    }
-    return pageOpenTimestamp - 60 * 1000
-  })()
-  const fixedYesterdayTimestamp = fixedDayStartTimestamp - 50 * 60 * 1000
-  const fixedOlderThanYesterdayTimestamp = fixedDayStartTimestamp - 2 * DAY_MS - 30 * 60 * 1000
+	const fixedJustNowTimestamp = pageOpenTimestamp - 20 * 1000
+	const fixedFiveMinutesAgoTimestamp = pageOpenTimestamp - 5 * 60 * 1000
+	const fixedHourBranchTimestamp = (() : number => {
+		const fiveHoursAgo = pageOpenTimestamp - 5 * 60 * 60 * 1000
+		if (fiveHoursAgo >= fixedDayStartTimestamp) {
+			return fiveHoursAgo
+		}
+		const oneHourAgo = pageOpenTimestamp - 60 * 60 * 1000
+		if (oneHourAgo >= fixedDayStartTimestamp) {
+			return oneHourAgo
+		}
+		return pageOpenTimestamp - 60 * 1000
+	})()
+	const fixedYesterdayTimestamp = fixedDayStartTimestamp - 50 * 60 * 1000
+	const fixedOlderThanYesterdayTimestamp = fixedDayStartTimestamp - 2 * DAY_MS - 30 * 60 * 1000
 
-  const secondTimestamp = computed(() : number => {
-    return Math.floor(data.currentTimestamp / 1000)
-  })
+	const secondTimestamp = computed(() : number => {
+		return Math.floor(data.currentTimestamp / 1000)
+	})
 
-  onMounted(() => {
-    timer = setInterval(() => {
-      data.currentTimestamp = Date.now()
-    }, 1000)
-  })
+	onMounted(() => {
+		timer = setInterval(() => {
+			data.currentTimestamp = Date.now()
+		}, 1000)
+	})
 
-  onUnmounted(() => {
-    const currentTimer = timer
-    if (currentTimer != null) {
-      clearInterval(currentTimer)
-      timer = null
-    }
-  })
+	onUnmounted(() => {
+		const currentTimer = timer
+		if (currentTimer != null) {
+			clearInterval(currentTimer)
+			timer = null
+		}
+	})
 
-  defineExpose({
-    data,
-    inputRelativeTimestamp,
-    secondTimestamp
-  })
+	defineExpose({
+		data,
+		inputRelativeTimestamp,
+		secondTimestamp
+	})
 </script>
 
 <style>
-  @import '../../../common/uni-ui-common.css';
+	@import '../../../common/uni-ui-common.css';
 .input-block {
-    margin-top: 8px;
-    margin-bottom: 8px;
-  }
+		margin-top: 8px;
+		margin-bottom: 8px;
+	}
 
-  .datetime-input {
-    width: 100%;
-    box-sizing: border-box;
-    margin-top: 8px;
-    margin-bottom: 6px;
-    border-width: 1px;
-    border-style: solid;
-    border-color: var(--uni-border, #e5e5e5);
-    border-radius: var(--uni-field-border-radius, 5px);
-    background-color: var(--uni-field-fill, #ffffff);
-    height: var(--uni-field-min-height, 32px);
-    min-height: var(--uni-field-min-height, 32px);
-    padding-left: var(--uni-field-padding-left, 8px);
-    padding-right: var(--uni-field-padding-left, 8px);
-    font-size: 14px;
-  }
+	.datetime-input {
+		width: 100%;
+		box-sizing: border-box;
+		margin-top: 8px;
+		margin-bottom: 6px;
+		border-width: 1px;
+		border-style: solid;
+		border-color: var(--uni-border, #e5e5e5);
+		border-radius: var(--uni-field-border-radius, 5px);
+		background-color: var(--uni-field-fill, #ffffff);
+		height: var(--uni-field-min-height, 32px);
+		min-height: var(--uni-field-min-height, 32px);
+		padding-left: var(--uni-field-padding-left, 8px);
+		padding-right: var(--uni-field-padding-left, 8px);
+		font-size: 14px;
+	}
 
-  .row {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 8px;
-  }
+	.row {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 8px;
+	}
 
-  .row-label {
-    margin-right: 12px;
-    font-size: 14px;
-    color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
-  }
+	.row-label {
+		margin-right: 12px;
+		font-size: 14px;
+		color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
+	}
 
-  .time-value {
-    max-width: 100%;
-    line-height: 18px;
-    white-space: normal;
-    word-break: break-all;
-  }
+	.time-value {
+		max-width: 100%;
+		line-height: 18px;
+		white-space: normal;
+		word-break: break-all;
+	}
 
-  /* #ifdef WEB */
-  .datetime-input:has(:focus-visible) {
-    box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
-  }
-  /* #endif */
+	/* #ifdef WEB */
+	.datetime-input:has(:focus-visible) {
+		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+	}
+	/* #endif */
 
-  @media (prefers-color-scheme: dark) {
+	@media (prefers-color-scheme: dark) {
 
-    .row-label {
-      color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
-    }
+		.row-label {
+			color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
+		}
 
-    .datetime-input {
-      border-color: var(--uni-border, #383838);
-      background-color: var(--uni-field-fill, #232323);
-    }
+		.datetime-input {
+			border-color: var(--uni-border, #383838);
+			background-color: var(--uni-field-fill, #232323);
+		}
 
-    /* #ifdef WEB */
-    .datetime-input:has(:focus-visible) {
-      box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
-    }
-    /* #endif */
-  }
+		/* #ifdef WEB */
+		.datetime-input:has(:focus-visible) {
+			box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+		}
+		/* #endif */
+	}
 </style>

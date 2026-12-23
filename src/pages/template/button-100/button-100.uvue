@@ -1,69 +1,69 @@
 <template>
-    <!-- #ifndef MP -->
-    <fps />
-    <!-- #endif -->
+		<!-- #ifndef MP -->
+		<fps />
+		<!-- #endif -->
 
-    <!-- 控制按钮 -->
-    <view style="padding: 2px;flex-direction: row;flex-wrap: wrap;align-items: center;">
-      <button @click="toggleDisabled" :type="sharedDisabled ? 'primary' : 'default'" size="mini" style="margin: 2px;">{{ sharedDisabled ? '启用' : '禁用' }}</button>
-      <button @click="togglePlain" :type="sharedPlain ? 'primary' : 'default'" size="mini" style="margin: 2px;">{{ sharedPlain ? '实心' : '镂空' }}</button>
-      <button @click="cycleType" size="mini" style="margin: 2px;">type: {{ sharedType }}</button>
-      <button @click="cycleSize" size="mini" style="margin: 2px;">size: {{ sharedSize }}</button>
-    </view>
+		<!-- 控制按钮 -->
+		<view style="padding: 2px;flex-direction: row;flex-wrap: wrap;align-items: center;">
+			<button @click="toggleDisabled" :type="sharedDisabled ? 'primary' : 'default'" size="mini" style="margin: 2px;">{{ sharedDisabled ? '启用' : '禁用' }}</button>
+			<button @click="togglePlain" :type="sharedPlain ? 'primary' : 'default'" size="mini" style="margin: 2px;">{{ sharedPlain ? '实心' : '镂空' }}</button>
+			<button @click="cycleType" size="mini" style="margin: 2px;">type: {{ sharedType }}</button>
+			<button @click="cycleSize" size="mini" style="margin: 2px;">size: {{ sharedSize }}</button>
+		</view>
 
-    <!-- 100个button组件 -->
-    <view style="flex-direction: row;flex-wrap: wrap;padding: 5px;">
-      <view v-for="index in 100" :key="index" style="width: 15%;margin: 4rpx;align-items: center;">
-        <button
-          :disabled="sharedDisabled"
-          :plain="sharedPlain"
-          :type="sharedType"
-          :size="sharedSize"
-          @click="onButtonClick(index)"
-          style="width: 100%;"
-        >
-          {{ index }}
-        </button>
-      </view>
-    </view>
+		<!-- 100个button组件 -->
+		<view style="flex-direction: row;flex-wrap: wrap;padding: 5px;">
+			<view v-for="index in 100" :key="index" style="width: 15%;margin: 4rpx;align-items: center;">
+				<button
+					:disabled="sharedDisabled"
+					:plain="sharedPlain"
+					:type="sharedType"
+					:size="sharedSize"
+					@click="onButtonClick(index)"
+					style="width: 100%;"
+				>
+					{{ index }}
+				</button>
+			</view>
+		</view>
 </template>
 
 <script setup lang="ts">
-  const sharedDisabled = ref(false)
-  const sharedPlain = ref(false)
-  const sharedType = ref('default')
-  const sharedSize = ref('mini')
+	const sharedDisabled = ref(false)
+	const sharedPlain = ref(false)
+	const sharedType = ref('default')
+	const sharedSize = ref('mini')
 
-  function toggleDisabled() {
-    sharedDisabled.value = !sharedDisabled.value
-    console.log('disabled:', sharedDisabled.value)
-  }
+	function toggleDisabled() {
+		sharedDisabled.value = !sharedDisabled.value
+		console.log('disabled:', sharedDisabled.value)
+	}
 
-  function togglePlain() {
-    sharedPlain.value = !sharedPlain.value
-    console.log('plain:', sharedPlain.value)
-  }
+	function togglePlain() {
+		sharedPlain.value = !sharedPlain.value
+		console.log('plain:', sharedPlain.value)
+	}
 
-  const types = ['default', 'primary', 'warn']
-  let typeIndex = 0
-  const sizes = ['mini', 'default']
-  let sizeIndex = 0
+	const types = ['default', 'primary', 'warn']
+	let typeIndex = 0
+	const sizes = ['mini', 'default']
+	let sizeIndex = 0
 
-  function cycleType() {
-    typeIndex = (typeIndex + 1) % types.length
-    sharedType.value = types[typeIndex]
-    console.log('type:', sharedType.value)
-  }
+	function cycleType() {
+		typeIndex = (typeIndex + 1) % types.length
+		sharedType.value = types[typeIndex]
+		console.log('type:', sharedType.value)
+	}
 
-  function cycleSize() {
-    sizeIndex = (sizeIndex + 1) % sizes.length
-    sharedSize.value = sizes[sizeIndex]
-    console.log('size:', sharedSize.value)
-  }
+	function cycleSize() {
+		sizeIndex = (sizeIndex + 1) % sizes.length
+		sharedSize.value = sizes[sizeIndex]
+		console.log('size:', sharedSize.value)
+	}
 
-  function onButtonClick(index : number) {
-    console.log('button clicked:', index - 1)
-  }
+	function onButtonClick(index : number) {
+		console.log('button clicked:', index - 1)
+	}
 </script>
 
 <style>

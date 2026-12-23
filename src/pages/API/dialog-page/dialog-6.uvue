@@ -1,85 +1,85 @@
 <template>
-  <view class="dialog-container">
-    <view class="dialog-content">
-      <text class="dialog-text">title: {{ title }}</text>
-      <button class="mt-10" @click="closeThisDialog">
+	<view class="dialog-container">
+		<view class="dialog-content">
+			<text class="dialog-text">title: {{ title }}</text>
+			<button class="mt-10" @click="closeThisDialog">
         closeThisDialog
       </button>
-    </view>
-  </view>
+		</view>
+	</view>
 </template>
 
 <script setup lang="ts">
-  const currentPage = getCurrentInstance()?.proxy?.$page
+	const currentPage = getCurrentInstance()?.proxy?.$page
 
-  import { state, setLifeCycleNum } from '@/store/index.ts'
+	import { state, setLifeCycleNum } from '@/store/index.ts'
 
-  const title = ref('dialog 6')
+	const title = ref('dialog 6')
 
-  onPageShow(() => {
-    console.log('dialog 6 onShow')
-    uni.setNavigationBarColor({
-      frontColor: '#000000',
-      backgroundColor: '#ff0000',
-      success(res) {
-        console.log('setNavigationBarColor success', res)
-        setLifeCycleNum(state.lifeCycleNum + 1)
-      },
-      fail(err) {
-        console.log('setNavigationBarColor fail', err)
-        setLifeCycleNum(state.lifeCycleNum - 1)
-      },
-      complete(res) {
-        console.log('setNavigationBarColor complete', res)
-        setLifeCycleNum(state.lifeCycleNum + 1)
-      }
-    })
-  })
+	onPageShow(() => {
+		console.log('dialog 6 onShow')
+		uni.setNavigationBarColor({
+			frontColor: '#000000',
+			backgroundColor: '#ff0000',
+			success(res) {
+				console.log('setNavigationBarColor success', res)
+				setLifeCycleNum(state.lifeCycleNum + 1)
+			},
+			fail(err) {
+				console.log('setNavigationBarColor fail', err)
+				setLifeCycleNum(state.lifeCycleNum - 1)
+			},
+			complete(res) {
+				console.log('setNavigationBarColor complete', res)
+				setLifeCycleNum(state.lifeCycleNum + 1)
+			}
+		})
+	})
 
-  function closeThisDialog() {
-    if (currentPage != null) {
-      uni.closeDialogPage({
-        dialogPage: currentPage,
-        success(res) {
-          console.log('closeThisDialog success', res)
-        },
-        fail(err) {
-          console.log('closeThisDialog fail', err)
-        },
-        complete(res) {
-          console.log('closeThisDialog complete', res)
-        }
-      })
-    }
-  }
+	function closeThisDialog() {
+		if (currentPage != null) {
+			uni.closeDialogPage({
+				dialogPage: currentPage,
+				success(res) {
+					console.log('closeThisDialog success', res)
+				},
+				fail(err) {
+					console.log('closeThisDialog fail', err)
+				},
+				complete(res) {
+					console.log('closeThisDialog complete', res)
+				}
+			})
+		}
+	}
 </script>
 
 <style>
-  page {
-    background-color: transparent;
-  }
+	page {
+		background-color: transparent;
+	}
 
-  .dialog-container {
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.3);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
+	.dialog-container {
+		width: 100%;
+		height: 100%;
+		background-color: rgba(0, 0, 0, 0.3);
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
 
-  .dialog-content {
-    width: 80%;
-    padding: 10px;
-    background-color: var(--list-background-color, #fff);
-    border-radius: 6px;
-  }
+	.dialog-content {
+		width: 80%;
+		padding: 10px;
+		background-color: var(--list-background-color, #fff);
+		border-radius: 6px;
+	}
 
-  .mt-10 {
-    margin-top: 10px;
-  }
+	.mt-10 {
+		margin-top: 10px;
+	}
 
-  .dialog-text {
-    color: var(--text-color, #333333);
-  }
+	.dialog-text {
+		color: var(--text-color, #333333);
+	}
 </style>

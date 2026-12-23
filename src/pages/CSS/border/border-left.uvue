@@ -1,223 +1,235 @@
 <template>
-    <view style="flex-grow: 1;">
-      <view>
-        <text>border-left: 5px solid blue</text>
-        <view class="demo-box">
-          <view class="common" style="border-left: 5px solid blue;"></view>
-          <view class="common" style="border-left: 5px solid blue;" flatten></view>
-        </view>
-      </view>
+		<view style="flex-grow: 1;">
+			<view>
+				<text>border-left: 5px solid blue</text>
+				<view class="demo-box">
+					<view class="common" style="border-left: 5px solid blue;"></view>
+					<view class="common" style="border-left: 5px solid blue;" flatten></view>
+				</view>
+			</view>
 
-      <view>
-        <text>border-left: 6rpx dashed #00f8</text>
-        <view class="demo-box">
-          <view class="common" style="border-left: 6rpx dashed #00f8;"></view>
-          <view class="common" style="border-left: 6rpx dashed #00f8;" flatten></view>
-        </view>
-      </view>
+			<view>
+				<text>border-left: 6rpx dashed #00f8</text>
+				<view class="demo-box">
+					<view class="common" style="border-left: 6rpx dashed #00f8;"></view>
+					<view class="common" style="border-left: 6rpx dashed #00f8;" flatten></view>
+				</view>
+			</view>
 
-      <text class="uni-title-text uni-common-mt">scroll-view 组件</text>
+			<text class="uni-title-text uni-common-mt">scroll-view 组件</text>
 
-      <view class="demo-box">
-        <scroll-view class="common" style="border-left: 5px solid blue;">
-          <text class="common-text">border-left: 5px solid blue</text>
-        </scroll-view>
-        <scroll-view class="common" style="border-left: 10px dotted cyan;">
-          <text class="common-text">border-left: 10px dotted cyan</text>
-        </scroll-view>
-      </view>
+			<view class="demo-box">
+				<scroll-view class="common" style="border-left: 5px solid blue;">
+					<text class="common-text">border-left: 5px solid blue</text>
+				</scroll-view>
+				<scroll-view class="common" style="border-left: 10px dotted cyan;">
+					<text class="common-text">border-left: 10px dotted cyan</text>
+				</scroll-view>
+			</view>
 
-      <view class="uni-common-mt">
-        <text class="uni-title-text">setProperty 设置与 getPropertyValue 获取</text>
-      </view>
+			<view class="uni-common-mt">
+				<text class="uni-title-text">setProperty 设置与 getPropertyValue 获取</text>
+			</view>
 
-      <!-- 普通版本 -->
-      <view class="test-container">
-        <view class="test-item">
-          <text class="uni-subtitle-text">view 组件</text>
-          <text class="uni-info">设置值: {{data.borderLeft}}</text>
-          <text class="uni-info">获取值: {{data.borderLeftActual}}</text>
-          <view class="test-box">
-            <view ref="viewRef" class="common-dynamic test-view" :style="{ borderLeft: data.borderLeft }">
-              <text>view</text>
-            </view>
-          </view>
-        </view>
+			<!-- 普通版本 -->
+			<view class="test-container">
+				<view class="test-item">
+					<text class="uni-subtitle-text">view 组件</text>
+					<text class="uni-info">设置值:</text>
+					<text class="uni-info">{{data.borderLeft}}</text>
+					<text class="uni-info">获取值:</text>
+					<text class="uni-info">{{data.borderLeftActual}}</text>
+					<view class="test-box">
+						<view ref="viewRef" class="common-dynamic test-view" :style="{ borderLeft: data.borderLeft }">
+							<text>view</text>
+						</view>
+					</view>
+				</view>
 
-        <view class="test-item">
-          <text class="uni-subtitle-text">text 组件</text>
-          <text class="uni-info">设置值: {{data.borderLeft}}</text>
-          <text class="uni-info">获取值: {{data.borderLeftActualText}}</text>
-          <view class="test-box">
-            <text ref="textRef" class="common-dynamic test-text" :style="{ borderLeft: data.borderLeft }">text</text>
-          </view>
-        </view>
+				<view class="test-item">
+					<text class="uni-subtitle-text">text 组件</text>
+					<text class="uni-info">设置值:</text>
+					<text class="uni-info">{{data.borderLeft}}</text>
+					<text class="uni-info">获取值:</text>
+					<text class="uni-info">{{data.borderLeftActualText}}</text>
+					<view class="test-box">
+						<text ref="textRef" class="common-dynamic test-text" :style="{ borderLeft: data.borderLeft }">text</text>
+					</view>
+				</view>
 
-        <view class="test-item">
-          <text class="uni-subtitle-text">image 组件</text>
-          <text class="uni-info">设置值: {{data.borderLeft}}</text>
-          <text class="uni-info">获取值: {{data.borderLeftActualImage}}</text>
-          <view class="test-box">
-            <image ref="imageRef" class="common-image test-image" :style="{ borderLeft: data.borderLeft }" src="/static/test-image/logo.png"></image>
-          </view>
-        </view>
-      </view>
+				<view class="test-item">
+					<text class="uni-subtitle-text">image 组件</text>
+					<text class="uni-info">设置值:</text>
+					<text class="uni-info">{{data.borderLeft}}</text>
+					<text class="uni-info">获取值:</text>
+					<text class="uni-info">{{data.borderLeftActualImage}}</text>
+					<view class="test-box">
+						<image ref="imageRef" class="common-image test-image" :style="{ borderLeft: data.borderLeft }" src="/static/test-image/logo.png"></image>
+					</view>
+				</view>
+			</view>
 
-      <!-- 拍平版本 -->
-      <view class="test-container">
-        <view class="test-item">
-          <text class="uni-subtitle-text">view 组件拍平</text>
-          <text class="uni-info">设置值: {{data.borderLeft}}</text>
-          <text class="uni-info">获取值: {{data.borderLeftActualFlat}}</text>
-          <view class="test-box">
-            <view ref="viewRefFlat" class="common-dynamic test-view-flatten" :style="{ borderLeft: data.borderLeft }" flatten>
-              <text>view</text>
-            </view>
-          </view>
-        </view>
+			<!-- 拍平版本 -->
+			<view class="test-container">
+				<view class="test-item">
+					<text class="uni-subtitle-text">view 组件拍平</text>
+					<text class="uni-info">设置值:</text>
+					<text class="uni-info">{{data.borderLeft}}</text>
+					<text class="uni-info">获取值:</text>
+					<text class="uni-info">{{data.borderLeftActualFlat}}</text>
+					<view class="test-box">
+						<view ref="viewRefFlat" class="common-dynamic test-view-flatten" :style="{ borderLeft: data.borderLeft }" flatten>
+							<text>view</text>
+						</view>
+					</view>
+				</view>
 
-        <view class="test-item">
-          <text class="uni-subtitle-text">text 组件拍平</text>
-          <text class="uni-info">设置值: {{data.borderLeft}}</text>
-          <text class="uni-info">获取值: {{data.borderLeftActualTextFlat}}</text>
-          <view class="test-box">
-            <text ref="textRefFlat" class="common-dynamic test-text-flatten" :style="{ borderLeft: data.borderLeft }" flatten>text</text>
-          </view>
-        </view>
+				<view class="test-item">
+					<text class="uni-subtitle-text">text 组件拍平</text>
+					<text class="uni-info">设置值:</text>
+					<text class="uni-info">{{data.borderLeft}}</text>
+					<text class="uni-info">获取值:</text>
+					<text class="uni-info">{{data.borderLeftActualTextFlat}}</text>
+					<view class="test-box">
+						<text ref="textRefFlat" class="common-dynamic test-text-flatten" :style="{ borderLeft: data.borderLeft }" flatten>text</text>
+					</view>
+				</view>
 
-        <view class="test-item">
-          <text class="uni-subtitle-text">image 组件拍平</text>
-          <text class="uni-info">设置值: {{data.borderLeft}}</text>
-          <text class="uni-info">获取值: {{data.borderLeftActualImageFlat}}</text>
-          <view class="test-box">
-            <image ref="imageRefFlat" class="common-image test-image-flatten" :style="{ borderLeft: data.borderLeft }" flatten src="/static/test-image/logo.png"></image>
-          </view>
-        </view>
-      </view>
+				<view class="test-item">
+					<text class="uni-subtitle-text">image 组件拍平</text>
+					<text class="uni-info">设置值:</text>
+					<text class="uni-info">{{data.borderLeft}}</text>
+					<text class="uni-info">获取值:</text>
+					<text class="uni-info">{{data.borderLeftActualImageFlat}}</text>
+					<view class="test-box">
+						<image ref="imageRefFlat" class="common-image test-image-flatten" :style="{ borderLeft: data.borderLeft }" flatten src="/static/test-image/logo.png"></image>
+					</view>
+				</view>
+			</view>
 
-      <view class="uni-common-mt uni-common-mb">
-        <text class="uni-tips">第一个枚举值，'' (空字符串) - 空值情况</text>
-        <enum-data-checkbox :items="borderLeftEnum" title="border-left 枚举值" @change="radioChangeBorderLeft" :compact="true"></enum-data-checkbox>
-        <input-data :defaultValue="data.borderLeft" title="border-left 自定义值" type="text" @confirm="inputChangeBorderLeft"></input-data>
-      </view>
+			<view class="uni-common-mt uni-common-mb">
+				<text class="uni-tips">第一个枚举值，'' (空字符串) - 空值情况</text>
+				<enum-data-checkbox :items="borderLeftEnum" title="border-left 枚举值" @change="radioChangeBorderLeft" :compact="true"></enum-data-checkbox>
+				<input-data :defaultValue="data.borderLeft" title="border-left 自定义值" type="text" @confirm="inputChangeBorderLeft"></input-data>
+			</view>
 
-    </view>
+		</view>
 </template>
 
 <script setup lang="ts">
-  import { ItemType } from '@/components/enum-data-checkbox/enum-data-checkbox-types'
+	import { ItemType } from '@/components/enum-data-checkbox/enum-data-checkbox-types'
 
-  const borderLeftEnum: ItemType[] = [
-    { value: 0, name: '' },
-    { value: 1, name: 'none' },
-    { value: 2, name: '1px solid cyan' },
-    { value: 3, name: '2px dashed blue' },
-    { value: 4, name: '3px dotted green' },
-    { value: 5, name: '8rpx dashed #00f8' }
-  ]
+	const borderLeftEnum: ItemType[] = [
+		{ value: 0, name: '' },
+		{ value: 1, name: 'none' },
+		{ value: 2, name: '1px solid cyan' },
+		{ value: 3, name: '2px dashed blue' },
+		{ value: 4, name: '3px dotted green' },
+		{ value: 5, name: '8rpx dashed #00f8' }
+	]
 
-  const data = reactive({
-    borderLeft: '5px solid pink',
-    borderLeftActual: '',
-    borderLeftActualText: '',
-    borderLeftActualImage: '',
-    borderLeftActualFlat: '',
-    borderLeftActualTextFlat: '',
-    borderLeftActualImageFlat: ''
-  })
-  const viewRef = ref(null as UniElement | null)
-  const textRef = ref(null as UniTextElement | null)
-  const imageRef = ref(null as UniImageElement | null)
-  const viewRefFlat = ref(null as UniElement | null)
-  const textRefFlat = ref(null as UniTextElement | null)
-  const imageRefFlat = ref(null as UniImageElement | null)
+	const data = reactive({
+		borderLeft: '5px solid rgb(255, 192, 203)',
+		borderLeftActual: '',
+		borderLeftActualText: '',
+		borderLeftActualImage: '',
+		borderLeftActualFlat: '',
+		borderLeftActualTextFlat: '',
+		borderLeftActualImageFlat: ''
+	})
+	const viewRef = ref(null as UniElement | null)
+	const textRef = ref(null as UniTextElement | null)
+	const imageRef = ref(null as UniImageElement | null)
+	const viewRefFlat = ref(null as UniElement | null)
+	const textRefFlat = ref(null as UniTextElement | null)
+	const imageRefFlat = ref(null as UniImageElement | null)
 
-  const getPropertyValues = () => {
-    data.borderLeftActual = viewRef.value?.style.getPropertyValue('border-left') ?? ''
-    data.borderLeftActualFlat = viewRefFlat.value?.style.getPropertyValue('border-left') ?? ''
-    data.borderLeftActualText = textRef.value?.style.getPropertyValue('border-left') ?? ''
-    data.borderLeftActualTextFlat = textRefFlat.value?.style.getPropertyValue('border-left') ?? ''
-    data.borderLeftActualImage = imageRef.value?.style.getPropertyValue('border-left') ?? ''
-    data.borderLeftActualImageFlat = imageRefFlat.value?.style.getPropertyValue('border-left') ?? ''
-  }
+	const getPropertyValues = () => {
+		data.borderLeftActual = viewRef.value?.style.getPropertyValue('border-left') ?? ''
+		data.borderLeftActualFlat = viewRefFlat.value?.style.getPropertyValue('border-left') ?? ''
+		data.borderLeftActualText = textRef.value?.style.getPropertyValue('border-left') ?? ''
+		data.borderLeftActualTextFlat = textRefFlat.value?.style.getPropertyValue('border-left') ?? ''
+		data.borderLeftActualImage = imageRef.value?.style.getPropertyValue('border-left') ?? ''
+		data.borderLeftActualImageFlat = imageRefFlat.value?.style.getPropertyValue('border-left') ?? ''
+	}
 
-  const changeBorderLeft = (value: string) => {
-    data.borderLeft = value
-    viewRef.value?.style.setProperty('border-left', value)
-    viewRefFlat.value?.style.setProperty('border-left', value)
-    textRef.value?.style.setProperty('border-left', value)
-    textRefFlat.value?.style.setProperty('border-left', value)
-    imageRef.value?.style.setProperty('border-left', value)
-    imageRefFlat.value?.style.setProperty('border-left', value)
-    // 使用 nextTick 确保样式已应用后再获取值
-    nextTick(() => {
-      getPropertyValues()
-    })
-  }
+	const changeBorderLeft = (value: string) => {
+		data.borderLeft = value
+		viewRef.value?.style.setProperty('border-left', value)
+		viewRefFlat.value?.style.setProperty('border-left', value)
+		textRef.value?.style.setProperty('border-left', value)
+		textRefFlat.value?.style.setProperty('border-left', value)
+		imageRef.value?.style.setProperty('border-left', value)
+		imageRefFlat.value?.style.setProperty('border-left', value)
+		// 使用 nextTick 确保样式已应用后再获取值
+		nextTick(() => {
+			getPropertyValues()
+		})
+	}
 
-  const radioChangeBorderLeft = (index: number) => {
-    const selectedItem = borderLeftEnum.find((item): boolean => item.value === index)
-    if (selectedItem != null) {
-      changeBorderLeft(selectedItem.name)
-    }
-  }
+	const radioChangeBorderLeft = (index: number) => {
+		const selectedItem = borderLeftEnum.find((item): boolean => item.value === index)
+		if (selectedItem != null) {
+			changeBorderLeft(selectedItem.name)
+		}
+	}
 
-  const inputChangeBorderLeft = (value: string) => {
-    changeBorderLeft(value)
-  }
+	const inputChangeBorderLeft = (value: string) => {
+		changeBorderLeft(value)
+	}
 
-  onReady(() => {
-    getPropertyValues()
-  })
+	onReady(() => {
+		getPropertyValues()
+	})
 
-  defineExpose({
-    radioChangeBorderLeft,
-    data
-  })
+	defineExpose({
+		radioChangeBorderLeft,
+		data
+	})
 </script>
 
 <style>
-  .common {
-    width: 150px;
-    height: 50px;
-    background-color: gray;
-  }
+	.common {
+		width: 150px;
+		height: 50px;
+		background-color: gray;
+	}
 
-  .demo-box {
-    flex-direction: row;
-    margin-top: 10px;
-    justify-content: space-between;
-  }
-  .common-dynamic {
-    height: 50px;
-    background-color: gray;
-  }
+	.demo-box {
+		flex-direction: row;
+		margin-top: 10px;
+		justify-content: space-between;
+	}
+	.common-dynamic {
+		height: 50px;
+		background-color: gray;
+	}
 
-  .common-image {
-    width: 50px;
-    height: 50px;
-    background-color: gray;
-  }
+	.common-image {
+		width: 50px;
+		height: 50px;
+		background-color: gray;
+	}
 
-  .test-container {
-    flex-direction: row;
-    justify-content: space-between;
-    margin-top: 10px;
-  }
+	.test-container {
+		flex-direction: row;
+		justify-content: space-between;
+		margin-top: 10px;
+	}
 
-  .test-item {
-    flex: 1;
-    margin: 0 5px;
-  }
+	.test-item {
+		flex: 1;
+		margin: 0 5px;
+	}
 
-  .test-box {
-    width: 100%;
-    height: 60px;
-    background-color: lightgray;
-  }
+	.test-box {
+		width: 100%;
+		height: 60px;
+		background-color: lightgray;
+	}
 
-  .common-text {
-    font-size: 12px;
-  }
+	.common-text {
+		font-size: 12px;
+	}
 
 </style>

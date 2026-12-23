@@ -1,8 +1,8 @@
 {
-  "name": "sse",
-  "dependencies": {},
-  "extensions": {
-    "uni-cloud-jql": {},
-    "uni-cloud-push": {}
-  }
+	"name": "sse",
+	"dependencies": {},
+	"extensions": {
+		"uni-cloud-jql": {},
+		"uni-cloud-push": {}
+	}
 }

@@ -17,44 +17,44 @@
 	</view>
 </template>
 <script setup lang="ts">
-  let observer: IntersectionObserver | null = null;
+	let observer: IntersectionObserver | null = null;
 
-  type DataType = {
-    appear: boolean;
-    title: string;
-    testRes: ObserveResult | null;
-    scrollTop: number;
-  }
+	type DataType = {
+		appear: boolean;
+		title: string;
+		testRes: ObserveResult | null;
+		scrollTop: number;
+	}
 
-  const initData: DataType = {
-    appear: false,
-    title: 'intersectionObserver',
-    testRes: null,
-    scrollTop: 0
-  }
-  const data = reactive(initData)
+	const initData: DataType = {
+		appear: false,
+		title: 'intersectionObserver',
+		testRes: null,
+		scrollTop: 0
+	}
+	const data = reactive(initData)
 
-  onReady(() => {
-    observer = uni.createIntersectionObserver(getCurrentInstance()!.proxy!, {});
-    observer.relativeTo('.scroll-view').observe('.ball', (res: ObserveResult) => {
-      data.testRes = res;
-      if (res.intersectionRatio > 0 && !data.appear) {
-        data.appear = true;
-      } else if (res.intersectionRatio <= 0 && data.appear) {
-        data.appear = false;
-      }
-    })
-  })
+	onReady(() => {
+		observer = uni.createIntersectionObserver(getCurrentInstance()!.proxy!, {});
+		observer.relativeTo('.scroll-view').observe('.ball', (res: ObserveResult) => {
+			data.testRes = res;
+			if (res.intersectionRatio > 0 && !data.appear) {
+				data.appear = true;
+			} else if (res.intersectionRatio <= 0 && data.appear) {
+				data.appear = false;
+			}
+		})
+	})
 
-  onUnload(() => {
-    if (observer) {
-      observer.disconnect()
-    }
-  })
+	onUnload(() => {
+		if (observer) {
+			observer.disconnect()
+		}
+	})
 
-  defineExpose({
-    data
-  })
+	defineExpose({
+		data
+	})
 </script>
 <style>
 	.scroll-view {

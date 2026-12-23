@@ -81,7 +81,7 @@ defineExpose({
 </script>
 
 <style>
-  @import '../../../common/uni-ui-common.css';
+	@import '../../../common/uni-ui-common.css';
 .uni-number-box-big-btn {
 	height: 32px;
 	width: 32px;

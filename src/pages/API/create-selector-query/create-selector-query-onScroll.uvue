@@ -1,51 +1,51 @@
 <template>
-  <scroll-view @scroll="onScroll" style="flex: 1;">
-    <view v-for="i in 60" class="content-item">
-      <text class="text">item-{{i}}</text>
-    </view>
-  </scroll-view>
+	<scroll-view @scroll="onScroll" style="flex: 1;">
+		<view v-for="i in 60" class="content-item">
+			<text class="text">item-{{i}}</text>
+		</view>
+	</scroll-view>
 </template>
 
 <script setup lang="ts">
 
-  const instance = getCurrentInstance()!.proxy!
+	const instance = getCurrentInstance()!.proxy!
 
-  type DataType = {
-    ret: boolean,
-  }
+	type DataType = {
+		ret: boolean,
+	}
 
-  const count = ref(0)
-  const data = reactive({
-    ret: true,
-  } as DataType)
+	const count = ref(0)
+	const data = reactive({
+		ret: true,
+	} as DataType)
 
-  function onScroll() {
-    count.value++
-    console.log("scroll: ", count.value)
-    // #ifdef MP-ALIPAY
-    uni.createSelectorQuery().selectAll('.content-item')
-    // #endif
-    // #ifndef MP-ALIPAY
-    uni.createSelectorQuery().in(instance).selectAll('content-item')
-    // #endif
-      .boundingClientRect()
-      .exec((result) => {
-        count.value--
-      })
-    console.log("scroll: ", count.value)
+	function onScroll() {
+		count.value++
+		console.log("scroll: ", count.value)
+		// #ifdef MP-ALIPAY
+		uni.createSelectorQuery().selectAll('.content-item')
+		// #endif
+		// #ifndef MP-ALIPAY
+		uni.createSelectorQuery().in(instance).selectAll('content-item')
+		// #endif
+			.boundingClientRect()
+			.exec((result) => {
+				count.value--
+			})
+		console.log("scroll: ", count.value)
 
-    if (count.value > 0) {
-      data.ret = false
-    }
-  }
+		if (count.value > 0) {
+			data.ret = false
+		}
+	}
 
-  onLoad(() => {
+	onLoad(() => {
    
-  })
+	})
 
-  defineExpose({
-    data
-  })
+	defineExpose({
+		data
+	})
 </script>
 
 <style>

@@ -1,114 +1,114 @@
 <template>
-  <scroll-view class="page">
-    <unicloud-db ref="udbRef" v-slot:default="{data, loading, error}" :collection="collection" :where="where"
-      page-data="replace">
-      <view v-if="error!=null" class="error">{{error.errMsg}}</view>
-      <view v-if="loading" class="loading">正在加载...</view>
-      <view v-if="data.length>0">
-        <view class="form-item">
-          <text class="form-item-label">姓名</text>
-          <text class="form-item-input">{{data[0]['username']}}</text>
-        </view>
-        <view class="form-item">
-          <text class="form-item-label">电话</text>
-          <text class="form-item-input">{{data[0]['mobile']}}</text>
-        </view>
-        <view class="form-item">
-          <text class="form-item-label">邮箱</text>
-          <text class="form-item-input">{{data[0]['email']}}</text>
-        </view>
-        <view class="form-item">
-          <text class="form-item-label">备注</text>
-          <text class="form-item-input">{{data[0]['comment']}}</text>
-        </view>
-        <view class="form-item">
-          <text class="form-item-label">性别</text>
-          <text class="form-item-input">{{displayGender((data[0].gender as number))}}</text>
-        </view>
-        <button type="default" @click="gotoUpdatePage((data[0]._id as string))">编辑</button>
-      </view>
-    </unicloud-db>
-  </scroll-view>
+	<scroll-view class="page">
+		<unicloud-db ref="udbRef" v-slot:default="{data, loading, error}" :collection="collection" :where="where"
+			page-data="replace">
+			<view v-if="error!=null" class="error">{{error.errMsg}}</view>
+			<view v-if="loading" class="loading">正在加载...</view>
+			<view v-if="data.length>0">
+				<view class="form-item">
+					<text class="form-item-label">姓名</text>
+					<text class="form-item-input">{{data[0]['username']}}</text>
+				</view>
+				<view class="form-item">
+					<text class="form-item-label">电话</text>
+					<text class="form-item-input">{{data[0]['mobile']}}</text>
+				</view>
+				<view class="form-item">
+					<text class="form-item-label">邮箱</text>
+					<text class="form-item-input">{{data[0]['email']}}</text>
+				</view>
+				<view class="form-item">
+					<text class="form-item-label">备注</text>
+					<text class="form-item-input">{{data[0]['comment']}}</text>
+				</view>
+				<view class="form-item">
+					<text class="form-item-label">性别</text>
+					<text class="form-item-input">{{displayGender((data[0].gender as number))}}</text>
+				</view>
+				<button type="default" @click="gotoUpdatePage((data[0]._id as string))">编辑</button>
+			</view>
+		</unicloud-db>
+	</scroll-view>
 </template>
 
 <script setup lang="ts">
 
-  import { COLLECTION_NAME, GenderType, GenderList, UNICLOUD_DB_CONTACTS_UPDATE } from './types.ts'
+	import { COLLECTION_NAME, GenderType, GenderList, UNICLOUD_DB_CONTACTS_UPDATE } from './types.ts'
 
-  const collection = ref('')
-  const where = ref('')
-  const whereID = ref('')
-  const udbRef = ref<UniCloudDBElement | null>(null)
+	const collection = ref('')
+	const where = ref('')
+	const whereID = ref('')
+	const udbRef = ref<UniCloudDBElement | null>(null)
 
-  function displayGender(value : number | null) : string {
-    const str = value ?? -1
-    return (GenderList as GenderType[]).find((item : GenderType) : boolean => {
-      return item.value == str
-    })!.text;
-  }
-  function onDataChange(event : string) {
-    if (udbRef.value != null) {
-      udbRef.value!.loadData()
-    }
-  }
-  function gotoUpdatePage(id : string | null) {
-    // TODO 后续通过 EventChannel 实现
-    uni.$on(UNICLOUD_DB_CONTACTS_UPDATE, onDataChange);
-    uni.navigateTo({
-      url: './edit?id=' + id
-    })
-  }
+	function displayGender(value : number | null) : string {
+		const str = value ?? -1
+		return (GenderList as GenderType[]).find((item : GenderType) : boolean => {
+			return item.value == str
+		})!.text;
+	}
+	function onDataChange(event : string) {
+		if (udbRef.value != null) {
+			udbRef.value!.loadData()
+		}
+	}
+	function gotoUpdatePage(id : string | null) {
+		// TODO 后续通过 EventChannel 实现
+		uni.$on(UNICLOUD_DB_CONTACTS_UPDATE, onDataChange);
+		uni.navigateTo({
+			url: './edit?id=' + id
+		})
+	}
 
-  onLoad((options) => {
-    collection.value = COLLECTION_NAME;
-    whereID.value = options['id'] as string;
-    where.value = `_id=='${whereID.value}'`;
-  })
-  onPageShow(() => {
-    // TODO 后续通过 EventChannel 实现
-    uni.$off(UNICLOUD_DB_CONTACTS_UPDATE, onDataChange);
-  })
-  onUnload(() => {
-    // TODO 后续通过 EventChannel 实现
-    uni.$off(UNICLOUD_DB_CONTACTS_UPDATE, onDataChange);
-  })
+	onLoad((options) => {
+		collection.value = COLLECTION_NAME;
+		whereID.value = options['id'] as string;
+		where.value = `_id=='${whereID.value}'`;
+	})
+	onPageShow(() => {
+		// TODO 后续通过 EventChannel 实现
+		uni.$off(UNICLOUD_DB_CONTACTS_UPDATE, onDataChange);
+	})
+	onUnload(() => {
+		// TODO 后续通过 EventChannel 实现
+		uni.$off(UNICLOUD_DB_CONTACTS_UPDATE, onDataChange);
+	})
 </script>
 
 <style>
-  .page {
-    --contact-text-color: #333333;
-    --contact-secondary-color: #666;
-    flex: 1;
-    padding: 15px;
-  }
+	.page {
+		--contact-text-color: #333333;
+		--contact-secondary-color: #666;
+		flex: 1;
+		padding: 15px;
+	}
 
-  .loading {
-    align-items: center;
-  }
+	.loading {
+		align-items: center;
+	}
 
-  .form-item {
-    flex-direction: row;
-    margin-bottom: 15px;
-    align-items: center;
-    padding: 8px 0;
-  }
+	.form-item {
+		flex-direction: row;
+		margin-bottom: 15px;
+		align-items: center;
+		padding: 8px 0;
+	}
 
-  .form-item-label {
-    width: 45px;
-    margin-right: 10px;
-    color: var(--contact-text-color, #333333);
-  }
+	.form-item-label {
+		width: 45px;
+		margin-right: 10px;
+		color: var(--contact-text-color, #333333);
+	}
 
-  .form-item-input {
-    flex: 1;
-    font-size: 14px;
-    color: var(--contact-secondary-color, #666);
-  }
+	.form-item-input {
+		flex: 1;
+		font-size: 14px;
+		color: var(--contact-secondary-color, #666);
+	}
 
-  @media (prefers-color-scheme: dark) {
-    .page {
-      --contact-text-color: #ffffff;
-      --contact-secondary-color: #a0a0a0;
-    }
-  }
+	@media (prefers-color-scheme: dark) {
+		.page {
+			--contact-text-color: #ffffff;
+			--contact-secondary-color: #a0a0a0;
+		}
+	}
 </style>

@@ -111,7 +111,7 @@
 </script>
 
 <style>
-  @import '../../../common/uni-ui-common.css';
+	@import '../../../common/uni-ui-common.css';
 .demo-input {
 		width: 100%;
 		height: var(--uni-field-min-height, 32px);
