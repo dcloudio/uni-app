@@ -67,7 +67,7 @@
     "--uni-system-orange": "#ff9f45",
     "--uni-system-red": "#ff5b5f",
     "--uni-system-yellow": "#ffd65a",
-    "--uni-text": "#d1d1d1",
+    "--uni-text": "#e5e5e5",
     "--uni-secondary-text": "rgba(255, 255, 255, 0.6)",
     "--uni-tertiary-text": "rgba(255, 255, 255, 0.4)",
     "--uni-quaternary-text": "rgba(255, 255, 255, 0.24)",
