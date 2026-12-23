@@ -44,8 +44,8 @@ uni-app x 还引入了小程序规范中的 `page` 选择器，用于选中页�
 | --- | --- |
 | 用 `::before`、`::after` 显示字体图标 | 在 App 平台直接使用 Unicode 字符显示[字体图标](./at-rules.md#iconfont)。 |
 | 用 `::placeholder` 设置占位文本样式 | 在 `input` 和 `textarea` 中使用 [placeholder-class](../../component/input.md)。 |
-| 用 `::selection` 设置输入框的选区颜色 | 在小程序和 App 平台，`input` 和 `textarea` 的 `cursor-color` 属性可以影响选区颜色。 |
-| 用 `::selection` 设置富文本的选区样式 | 在 App 平台，使用 `rich-text` 的 `selection-handle-color` 和 `selection-background-color` 属性。 |
+| 用 `::selection` 设置输入框的选区颜色 | 在小程序平台，`input` 和 `textarea` 的 `cursor-color` 属性可以影响选区颜色。 |
+| 用 `::selection` 设置富文本的选区样式 | 小程序不支持 |
 | 用 `::part` 设置组件内部的样式 | 小程序和 App 平台不支持 Web Components。对于 Vue 组件，可通过 [externalClass](./style-isolation.md#external-class) 设置内部子组件的样式。 |
 
 ::: tip 边框与元素宽度
