@@ -94,7 +94,25 @@ describe('plugin/index', () => {
     )
   })
 
-  test.each(['mp-alipay', 'mp-baidu', 'mp-toutiao', 'mp-qq'])(
+  test('uni-app x 支付宝小程序支持桥接和分平台关闭', () => {
+    process.env.UNI_APP_X = 'true'
+    Reflect.deleteProperty(process.env, 'UNI_APP_X_DOM2')
+    mockedParseManifestJsonOnce.mockReturnValue({
+      uniStatistics: { enable: false },
+      'mp-alipay': { uniStatistics: { enable: true } },
+    })
+    expect(isUniAppXVaporCompile('mp-alipay')).toBe(true)
+    expect(shouldBootstrapVaporRuntime('/project', 'mp-alipay')).toBe(true)
+    expect(shouldAutoImportStatRuntime('/project', 'mp-alipay')).toBe(false)
+
+    mockedParseManifestJsonOnce.mockReturnValue({
+      uniStatistics: { enable: true },
+      'mp-alipay': { uniStatistics: { enable: false } },
+    })
+    expect(shouldBootstrapVaporRuntime('/project', 'mp-alipay')).toBe(false)
+  })
+
+  test.each(['mp-baidu', 'mp-toutiao', 'mp-qq'])(
     'uni-app x 暂不为 %s 注入 Vapor bridge',
     (platform) => {
       process.env.UNI_APP_X = 'true'

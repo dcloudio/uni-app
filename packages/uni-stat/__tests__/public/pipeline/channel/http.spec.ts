@@ -82,6 +82,20 @@ describe('pipeline/channel/http', () => {
   })
 
   describe('send 失败 + 重试（修复缺陷 #1）', () => {
+    test('callback 和返回 Promise 同时失败时只处理一次，不泄漏拒绝', async () => {
+      const error = new Error('request:fail domain')
+      handle.uni.request = jest.fn(
+        ({ fail }: { fail: (e: unknown) => void }) => {
+          fail(error)
+          return Promise.reject(error)
+        }
+      )
+      const ch = createHttpChannel({ maxRetries: 1 })
+      await expect(ch.send(PAYLOAD)).rejects.toBe(error)
+      await new Promise((resolve) => setTimeout(resolve, 0))
+      expect(handle.uni.request).toHaveBeenCalledTimes(1)
+    })
+
     test('前 2 次 fail，第 3 次成功 → resolve，调用 3 次', async () => {
       let n = 0
       jest

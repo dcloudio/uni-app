@@ -11,8 +11,14 @@
 import { type NetResult, getNet, isApp, onNetChange } from '../adapter'
 
 let observedNetwork: NetResult | undefined
+let lastNetwork: NetResult | undefined
 let probingNetwork: Promise<NetResult> | undefined
 let appForeground = true
+
+/** 复用门闸已取得的网络结果，供采集和发送补齐 net，不额外调用宿主 API。 */
+export function getNetworkSnapshot(): NetResult | undefined {
+  return observedNetwork ?? lastNetwork
+}
 
 /**
  * 根据 NetResult 判断是否无网。
@@ -38,6 +44,7 @@ export async function isNetworkOffline(): Promise<boolean> {
     void current.then(clear, clear)
   }
   const r = await probingNetwork
+  lastNetwork = r
   // App 端原生 getNetworkType 在后台频繁调用可能不稳定。首次主动探测后复用快照，
   // 后续网络切换由 onNetworkStatusChange 覆盖；非 App 端保持按需探测的旧语义。
   if (isApp() && !observedNetwork) observedNetwork = r
@@ -59,6 +66,8 @@ export function setNetworkForeground(foreground: boolean): boolean {
   let clearedOffline = false
   if (foreground && observedNetwork && isOfflineNetResult(observedNetwork)) {
     observedNetwork = undefined
+    // 网络恢复但宿主没有发送状态变化回调时，不能让新事件继承后台的 none 快照。
+    lastNetwork = undefined
     clearedOffline = true
   }
   return foreground && (!wasForeground || clearedOffline)
@@ -72,23 +81,27 @@ export function setNetworkForeground(foreground: boolean): boolean {
 export function onNetworkOnline(cb: () => void): () => void {
   // 新一轮订阅不能沿用上次 install 遗留的状态；首次 flush 会主动探测一次。
   observedNetwork = undefined
+  lastNetwork = undefined
   appForeground = true
   const off = onNetChange((r) => {
     // 变化事件已经携带完整网络状态，后续 flush 直接复用，避免回调内再次
     // getNetworkType，尤其避免 App 进入后台后的原生网络查询风暴。
     observedNetwork = r
+    lastNetwork = r
     if (isOfflineNetResult(r)) return
     cb()
   })
   return () => {
     off()
     observedNetwork = undefined
+    lastNetwork = undefined
   }
 }
 
 /** 仅供单测：清理模块内的网络快照与并发探测。 */
 export function __resetNetworkGate(): void {
   observedNetwork = undefined
+  lastNetwork = undefined
   probingNetwork = undefined
   appForeground = true
 }

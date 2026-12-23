@@ -14,6 +14,7 @@
  */
 
 import {
+  getAlipayHost,
   getGlobalObject,
   isVaporStatRuntime,
   resolveUniRuntime,
@@ -123,15 +124,17 @@ function getMpTdaid(platform: string): string {
     }
     case 'ali':
     case 'dt': {
-      const my = getGlobalObject().my as
+      const my = getAlipayHost() as
         | {
-            getAppIdSync?: () => string
+            getAppIdSync?: () => string | { appId?: string }
             getAccountInfoSync?: () => { miniProgram?: { appId?: string } }
           }
         | undefined
       if (!my) return ''
       const v1 = tryRun(() => my.getAppIdSync?.() ?? '', '')
-      if (v1) return v1
+      // 支付宝真机返回 { appId }，同时兼容既有宿主直接返回字符串。
+      const appId = typeof v1 === 'string' ? v1 : v1?.appId
+      if (typeof appId === 'string' && appId) return appId
       return tryRun(
         () => my.getAccountInfoSync?.().miniProgram?.appId ?? '',
         ''

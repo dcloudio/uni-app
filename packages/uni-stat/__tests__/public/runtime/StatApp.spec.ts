@@ -169,6 +169,38 @@ describe('runtime/StatApp', () => {
     expect(app.getConfig()?.ch).toBe('campaign-a')
   })
 
+  test('支付宝首包发送前补齐网络类型，后续事件复用探测结果', async () => {
+    installMockUni({
+      platform: 'mp-alipay',
+      patch: {
+        getNetworkType: ({ success }: { success: (res: unknown) => void }) => {
+          success({ networkType: '5G' })
+        },
+      },
+    })
+    const app = getStatApp()
+    const http = fakeChannel('1.0')
+    app.install(
+      { version: '1' },
+      {
+        channels: { http, cloud: null },
+        skipInterceptors: true,
+        skipMigration: true,
+        skipRecoverRetry: true,
+      }
+    )
+    app.report('network_probe', 'first')
+    await app.getCollector()!.flush(true)
+    app.report('network_probe', 'second')
+    await app.getCollector()!.flush(true)
+
+    const events = http.send.mock.calls.flatMap(([payload]) =>
+      JSON.parse(payload.requests)
+    )
+    expect(events).toHaveLength(2)
+    expect(events.map((event) => event.net)).toEqual(['5g', '5g'])
+  })
+
   test('Vapor：windowWidth 缺失时 ww 回退 screenWidth，wh 保留有效窗口高度', async () => {
     ;(process.env as Record<string, string | undefined>).UNI_STAT_VAPOR = 'true'
     try {

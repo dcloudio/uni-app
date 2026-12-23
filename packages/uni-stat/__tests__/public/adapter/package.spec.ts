@@ -117,6 +117,24 @@ describe('adapter/package', () => {
       expect(getPackageInfo().tdaid).toBe('ali-2')
     })
 
+    test('支付宝真机：提取 getAppIdSync 返回对象中的 appId', () => {
+      installMockUni({ platform: uniPlatformMpAliRaw() })
+      setGlobal('my', { getAppIdSync: () => ({ appId: 'ali-device-app' }) })
+      expect(getPackageInfo()).toMatchObject({
+        tdaid: 'ali-device-app',
+        mpn: 'ali-device-app',
+      })
+    })
+
+    test('支付宝 getAppIdSync 返回对象缺少 appId 时继续兜底', () => {
+      installMockUni({ platform: uniPlatformMpAliRaw() })
+      setGlobal('my', {
+        getAppIdSync: () => ({}),
+        getAccountInfoSync: () => ({ miniProgram: { appId: 'ali-fallback' } }),
+      })
+      expect(getPackageInfo().tdaid).toBe('ali-fallback')
+    })
+
     test('mp-toutiao：tt.getEnvInfoSync().microapp.appId', () => {
       installMockUni({ platform: 'mp-toutiao' })
       setGlobal('tt', {

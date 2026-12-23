@@ -1,4 +1,5 @@
 import { createPrivateVaporSink } from '../../src/private/vapor.js'
+import { get_platform_name } from '../../src/utils/pageInfo.js'
 
 jest.mock('@dcloudio/uni-app', () => ({
   onAppHide: jest.fn(),
@@ -39,6 +40,20 @@ function route(id, path = 'pages/index/index', query = {}) {
 }
 
 describe('private vapor sink', () => {
+  test('支付宝页面路径包含前导斜杠并保留复杂参数编码', () => {
+    get_platform_name.mockReturnValueOnce('ali')
+    const stat = createStat()
+    const sink = createPrivateVaporSink(stat)
+    sink.launch({})
+    sink.show({})
+    sink.route(
+      route('launch', 'pages/order/order', { space: 'a b', symbol: '&=' })
+    )
+    expect(stat.show.mock.calls[0][0].$page.fullPath).toBe(
+      '/pages/order/order?space=a%20b&symbol=%26%3D'
+    )
+  })
+
   test('冷启动、首路由和手动事件复用私有版核心且只执行一次', () => {
     const stat = createStat()
     const sink = createPrivateVaporSink(stat)

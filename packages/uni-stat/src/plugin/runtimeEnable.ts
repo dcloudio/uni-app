@@ -116,12 +116,13 @@ function isAppPlatform(platform?: string): boolean {
   )
 }
 
-function isWebOrWeixinPlatform(platform?: string): boolean {
+function isRouteBridgeMpOrWebPlatform(platform?: string): boolean {
   const currentPlatform = getCurrentPlatform(platform)
   return (
     currentPlatform === 'h5' ||
     currentPlatform === 'web' ||
-    currentPlatform === 'mp-weixin'
+    currentPlatform === 'mp-weixin' ||
+    currentPlatform === 'mp-alipay'
   )
 }
 
@@ -131,7 +132,7 @@ export function isUniAppXVaporCompile(platform?: string): boolean {
   if (isAppPlatform(platform)) {
     return process.env.UNI_APP_X_DOM2 === 'true'
   }
-  return isWebOrWeixinPlatform(platform)
+  return isRouteBridgeMpOrWebPlatform(platform)
 }
 
 /**
@@ -149,8 +150,8 @@ export function shouldBootstrapVaporRuntime(
 
 /**
  * 是否应向 main 入口自动 import 统计运行时。
- * uni-app x 不走普通 Vue mixin 运行时：Web / 微信小程序和 Vapor App 使用 route
- * bridge，VDOM App 与其他小程序保持关闭。define 配置注入始终保留。
+ * uni-app x 不走普通 Vue mixin 运行时：Web / 微信 / 支付宝小程序和 Vapor App
+ * 使用 route bridge，VDOM App 与其他小程序保持关闭。define 配置注入始终保留。
  *
  * @param inputDir 工程输入目录
  * @param platform 目标平台；缺省读 `process.env.UNI_PLATFORM`。传入以支持分平台 enable 覆盖。

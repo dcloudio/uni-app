@@ -1,4 +1,9 @@
-import { onAppHide, onAppShow, onError } from '@dcloudio/uni-app'
+import {
+  onAppHide,
+  onAppShow,
+  onError,
+  onUnhandledRejection,
+} from '@dcloudio/uni-app'
 
 import {
   handleAppHide,
@@ -31,6 +36,7 @@ jest.mock('@dcloudio/uni-app', () => ({
   onAppHide: jest.fn(),
   onAppShow: jest.fn(),
   onError: jest.fn(),
+  onUnhandledRejection: jest.fn(),
 }))
 
 const mockedLaunch = handleLaunch as jest.MockedFunction<typeof handleLaunch>
@@ -157,6 +163,40 @@ describe('runtime/vapor', () => {
       __resetVaporStat()
       restoreMockUni()
       warn.mockRestore()
+    }
+  })
+
+  test('支付宝未处理的 Promise 拒绝提取 reason，且只绑定并采集一次', () => {
+    let beforeRoute: ((event: ReturnType<typeof route>) => void) | undefined
+    installMockUni({
+      platform: 'mp-alipay',
+      patch: {
+        onBeforeAppRoute: (callback: typeof beforeRoute) => {
+          beforeRoute = callback
+        },
+        onAppRoute: jest.fn(),
+        getLaunchOptionsSync: () => ({ path: 'pages/index/index' }),
+      },
+    })
+    try {
+      vaporStat.install()
+      vaporStat.install()
+      beforeRoute!(route('launch', 1_000))
+      beforeRoute!(route('next', 2_000))
+      const register = onUnhandledRejection as jest.Mock
+      expect(register).toHaveBeenCalledTimes(1)
+      const reason = new Error('stat-promise-error')
+      register.mock.calls[0][0]({ reason, promise: Promise.resolve() })
+      expect(mockedError).toHaveBeenCalledTimes(1)
+      expect(mockedError).toHaveBeenCalledWith(
+        expect.anything(),
+        reason,
+        expect.any(Number),
+        false
+      )
+    } finally {
+      __resetVaporStat()
+      restoreMockUni()
     }
   })
 
@@ -321,30 +361,33 @@ describe('runtime/vapor', () => {
     }
   })
 
-  test('微信小程序 fullPath 对齐公有版的前导斜杠', () => {
-    installMockUni({ platform: 'mp-weixin' })
-    const sink = createVaporSink(createApp())
+  test.each(['mp-weixin', 'mp-alipay'])(
+    '%s fullPath 对齐公有版的前导斜杠',
+    (platform) => {
+      installMockUni({ platform })
+      const sink = createVaporSink(createApp())
 
-    try {
-      sink.launch({}, 1_000)
-      sink.show({}, 1_100)
-      sink.route(route('r1', 1_200, { space: 'a b' }, 'pages/detail/detail'))
+      try {
+        sink.launch({}, 1_000)
+        sink.show({}, 1_100)
+        sink.route(route('r1', 1_200, { space: 'a b' }, 'pages/detail/detail'))
 
-      expect(mockedPageShow).toHaveBeenCalledWith(
-        expect.anything(),
-        expect.objectContaining({
-          route: 'pages/detail/detail',
-          $page: expect.objectContaining({
-            fullPath: '/pages/detail/detail?space=a%20b',
+        expect(mockedPageShow).toHaveBeenCalledWith(
+          expect.anything(),
+          expect.objectContaining({
+            route: 'pages/detail/detail',
+            $page: expect.objectContaining({
+              fullPath: '/pages/detail/detail?space=a%20b',
+            }),
           }),
-        }),
-        expect.any(Object),
-        1
-      )
-    } finally {
-      restoreMockUni()
+          expect.any(Object),
+          1
+        )
+      } finally {
+        restoreMockUni()
+      }
     }
-  })
+  )
 
   test('App fullPath 保持无前导斜杠', () => {
     installMockUni({ platform: 'app' })

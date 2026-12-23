@@ -18,7 +18,7 @@
  * 单测中可能被运行时切换；缓存会让多端测试串味。
  */
 
-import { getGlobalObject } from '../infra/uniRuntime'
+import { getAlipayHost, getGlobalObject } from '../infra/uniRuntime'
 
 /**
  * 公有版收敛后的平台 ID。新增平台需同步更新 `04-字段字典与平台获取矩阵.md`。
@@ -154,7 +154,7 @@ export function getRawPlatform(): string {
  * 取标准化后的平台短码。
  *
  * 阿里系细分逻辑：
- *   - 命中 `uniPlatformMpAliRaw()` 对应宿主时，若 `globalThis.my.env.clientName === 'dingtalk'` → `dt`。
+ *   - 命中 `uniPlatformMpAliRaw()` 对应宿主时，若 `my.env.clientName === 'dingtalk'` → `dt`。
  *   - 其他阿里系（小程序、H5 中嵌入支付宝端等）继续返回 `'ali'`。
  *
  * 未识别平台返回 `'unknown'`，禁止把陌生 raw 值直接当作 Platform 透传，
@@ -165,9 +165,7 @@ export function getPlatform(): Platform {
   const mapped = PLATFORM_MAP[raw]
   if (!mapped) return 'unknown'
   if (mapped === 'ali') {
-    const my = getGlobalObject().my as
-      | { env?: { clientName?: string } }
-      | undefined
+    const my = getAlipayHost() as { env?: { clientName?: string } } | undefined
     if (my?.env?.clientName === 'dingtalk') return 'dt'
     return 'ali'
   }

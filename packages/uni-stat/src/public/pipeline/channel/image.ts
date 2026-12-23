@@ -46,7 +46,7 @@ interface UniRequestApi {
     timeout?: number
     success?: (res: { statusCode?: number; data?: unknown }) => void
     fail?: (e: unknown) => void
-  }) => void
+  }) => unknown
 }
 
 /**
@@ -466,7 +466,17 @@ export function createImageChannel(opts: ImageChannelOptions = {}): Channel {
         settled = true
         reject(new Error('统计上报超时'))
       }, timeoutMs)
-      u.request!({
+      const fail = (e: unknown): void => {
+        if (settled) return
+        settled = true
+        clearTimeout(timer)
+        reject(
+          e instanceof Error
+            ? e
+            : new Error(summarizeHttpErrorBody(e) || String(e))
+        )
+      }
+      const task = u.request!({
         url,
         method: 'GET',
         dataType: 'text',
@@ -487,17 +497,10 @@ export function createImageChannel(opts: ImageChannelOptions = {}): Channel {
             )
           )
         },
-        fail: (e) => {
-          if (settled) return
-          settled = true
-          clearTimeout(timer)
-          reject(
-            e instanceof Error
-              ? e
-              : new Error(summarizeHttpErrorBody(e) || String(e))
-          )
-        },
+        fail,
       })
+      // 支付宝 callback 模式也可能返回 Promise；拒绝需与 fail 合并，避免进入应用错误采集。
+      void Promise.resolve(task).catch(fail)
     })
   }
 

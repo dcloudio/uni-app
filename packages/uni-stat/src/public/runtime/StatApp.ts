@@ -49,7 +49,11 @@ import { selectChannel } from '../pipeline/channel/selector'
 import { setReportTitle } from '../domain/title'
 import { tryRun } from '../infra/safe'
 import { isVaporStatRuntime } from '../infra/uniRuntime'
-import { isNetworkOffline, onNetworkOnline } from './networkGate'
+import {
+  getNetworkSnapshot,
+  isNetworkOffline,
+  onNetworkOnline,
+} from './networkGate'
 import { isReportEnabled } from './reportGate'
 import { getCurrentStatPageContext } from './lifecycleHooks'
 
@@ -517,7 +521,14 @@ export class StatApp {
           return tryRun(() => getUuid(), '')
         },
       },
-      net: { net: 'unknown', raw: '' },
+      net: {
+        get net() {
+          return getNetworkSnapshot()?.net ?? 'unknown'
+        },
+        get raw() {
+          return getNetworkSnapshot()?.raw ?? ''
+        },
+      },
       pkg: tryRun(() => getPackageInfo(), {
         mpn: '',
         tdaid: '',
@@ -564,7 +575,9 @@ export class StatApp {
       config: { usv: STAT_VERSION_PUBLIC },
       resolveUploadFields: () => {
         const ch = getAppChannel()
-        return ch ? { ch } : {}
+        // 首包入队时网络探测尚未完成；flush 门闸取得结果后随实际请求补齐。
+        const net = getNetworkSnapshot()?.net
+        return ch ? { ch, net } : { net }
       },
       nowMs,
       nowSec,

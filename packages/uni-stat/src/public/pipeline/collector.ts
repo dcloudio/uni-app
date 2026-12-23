@@ -329,6 +329,15 @@ export function createCollector(deps: CollectorDeps): CollectorAPI {
         const item = list[i]
         for (let j = 0; j < keys.length; j++) {
           const key = keys[j]
+          // 网络是事件发生时的快照，只允许补齐首轮探测前尚未取得的值。
+          if (
+            key === 'net' &&
+            typeof item.net === 'string' &&
+            item.net !== '' &&
+            item.net !== 'unknown'
+          ) {
+            continue
+          }
           item[key] = fields[key]
         }
       }
@@ -338,6 +347,8 @@ export function createCollector(deps: CollectorDeps): CollectorAPI {
   function applyUploadFieldsToRequests(requests: string): string {
     const fields = deps.resolveUploadFields ? deps.resolveUploadFields() : {}
     const keys = Object.keys(fields).filter((key) => {
+      // 历史事件连未知网络也保留原值，不能用重试时的连接推断当时的网络。
+      if (key === 'net') return false
       const v = fields[key]
       return v !== '' && v !== undefined && v !== null
     })

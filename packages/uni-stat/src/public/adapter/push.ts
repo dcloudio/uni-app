@@ -31,7 +31,7 @@ interface UniPushApi {
     success?: (res: { cid?: string }) => void
     fail?: (e: unknown) => void
     complete?: () => void
-  }) => void
+  }) => unknown
 }
 
 function getUni(): UniPushApi | undefined {
@@ -83,7 +83,11 @@ export function getPushClientId(
       () => finish({ ok: false, cid: '', reason: 'timeout' }),
       timeoutMs
     )
-    tryRun(
+    const fail = (): void => {
+      clearTimeout(timer)
+      finish({ ok: false, cid: '', reason: 'fail' })
+    }
+    const task = tryRun(
       () =>
         request.call(u, {
           success: (res) => {
@@ -95,12 +99,11 @@ export function getPushClientId(
             }
             finish({ ok: true, cid })
           },
-          fail: () => {
-            clearTimeout(timer)
-            finish({ ok: false, cid: '', reason: 'fail' })
-          },
+          fail,
         }),
       undefined
     )
+    // 与网络查询一致，接住返回 Promise 的拒绝，避免误触发应用错误采集。
+    void Promise.resolve(task).catch(fail)
   })
 }
