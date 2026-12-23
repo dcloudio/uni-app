@@ -415,7 +415,11 @@ rich-text组件的style或class中，支持如下几个css属性，用于设置�
 
 App平台从蒸汽模式开始，新增了c语言实现的 rich-text。3个App平台均支持 mode 属性配置，默认是 `web-view` 实现，可以通过设置 `mode=native` 使用原生方式。Android蒸汽模式的rich-text mode native，也从kotlin实现统一改为更快的c语言实现。
 
+**HBuilder 5.41+**:  app 平台 ntaive mode `移除`属性 `selection-handle-color` 和 `selection-background-color` ，并在 web 和 native mode下新增了 `::selection` 伪类支持，可以使用的属性有： `color`, `background-color`, `caret-color (设置手柄颜色，仅native mode支持)`。如果需要设置选区 `color`、`background-color`，手柄色等请使用 `::selection` 伪类进行相关颜色配置。
+
 ## Bug & Tips@tips
 - rich-text不支持video组件，如果涉及video，需拆分文本内容，在video前后各放置一个rich-text组件
 - 小程序的rich-text功能要弱一些，不支持rich-text中子内容的点击事件，如有这类需求，在小程序平台需要条件编译使用[mp-html](https://ext.dcloud.net.cn/search?q=mp-html)
 - App-Android 平台 vdom模式 且 mode=native 时，HTML String 类型的`<img/>`不支持自定义宽高，默认以 rich-text 组件宽度为基准等比缩放；节点列表类型的`<img />`支持自定义宽高。
+- **HBuilder 5.41+**:  native mode 设置选区手柄颜色，请使用 `::selection 伪类的 caret-color 属性`。
+- **HBuilder 5.41+**:  web mode 下通过 `::selection` 设置高亮选区的相关颜色，在 `iOS 平台不生效`，因为iOS端的webview内核不支持 ::selection伪类。
