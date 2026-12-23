@@ -505,6 +505,38 @@ onReady触发时机要比onShow晚一些。
   ```
 
 
+#### 高德定位 @locationamap
+
+使用[高德开放平台](https://lbs.amap.com/)的 Android 定位 SDK 实现，使用前需申请 Key 并完成商业授权。
+
+HBuilderX 5.41 及以上版本内置高德定位。低于 5.41 的版本需下载 [uni-location-amap 插件](https://ext.dcloud.net.cn/plugin?name=uni-location-amap)。
+
+使用内置高德定位时，在 `manifest.json` 可视化界面的 “安卓App配置” -> “可选模块配置” -> “uni-location（定位）” 中勾选 “高德定位” 并配置 Key：
+
+![](https://web-ext-storage.dcloud.net.cn/uni-app-x/collocation/android_location_amap.png)
+
+**配置参数**
+
+- Key：在[高德开放平台](https://lbs.amap.com/)使用当前应用的包名和签名证书的 SHA-1 指纹申请的 Android Key。
+
+也可通过`源码视图`在 "app-android" -> "distribute" -> "modules" -> "uni-location" 下添加 "amap" 节点，如下示例：
+
+```json
+{
+  "app-android": {
+    "distribute": {
+      "modules": {
+        "uni-location": {
+          "amap": {
+            "key": "%从高德开放平台申请的Key%"
+          }
+        }
+      }
+    }
+  }
+}
+```
+
 ### uni-map（地图） @modulesmap  
 
 uni-app x 项目中使用 [map](../component/map.md) 组件，[uni.chooseLocation](../api/choose-location.md) API时依赖此模块。  
