@@ -386,3 +386,4 @@ svg 是矢量图片，可以无极缩放而不失真。但鸿蒙平台以下情�
 - app-android平台不支持CMYK色彩的图片，[详见](https://github.com/facebook/fresco/issues/1404)
 - app-ios平台 VDOM模式的image组件不支持padding style（padding-top、padding-left、padding-right、padding-bottom）
 - 支付宝小程序中，给 `image` 设置 `padding` 时图片仍可能占满组件区域，不能依赖 `padding` 改变图片的实际显示区域。
+- app-android平台 部分版本（android12、13）的系统解码器不支持YUV4:4:4编码的AVIF格式图片，需要将图片重新编码为YUV4:2:0格式。
