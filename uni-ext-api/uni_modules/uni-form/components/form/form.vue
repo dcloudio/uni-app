@@ -121,7 +121,7 @@
   }
 
   /* #ifdef WEB */
-  .uni-form:has(:focus-visible) {
+  :where(.uni-form):focus-within {
     overflow: visible;
   }
   /* #endif */

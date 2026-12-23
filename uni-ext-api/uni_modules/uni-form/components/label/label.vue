@@ -197,7 +197,7 @@
 <style>
   /* #ifdef WEB */
   /* 避免默认 overflow: hidden 裁剪子控件的焦点框。 */
-  .uni-label-root:has(:focus-visible) {
+  :where(.uni-label-root):focus-within {
     overflow: visible;
   }
 
