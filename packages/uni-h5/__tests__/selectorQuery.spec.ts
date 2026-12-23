@@ -2,6 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import ts from 'typescript'
 import jscc from 'rollup-plugin-jscc'
+import { getWindowOffset, getWindowTop } from '../../uni-core/src/helpers/dom'
 import { getPageByComponent } from '../../uni-core/src/helpers/page'
 
 // Vapor runtime 与测试模块必须使用同版本 shared，避免解析到工作区的 VDOM 版本。
@@ -10,6 +11,7 @@ jest.mock('@vue/shared', () =>
     '../../uni-cli-shared/lib/dom2/web/@vue/shared/dist/shared.cjs.js'
   )
 )
+jest.mock('safe-area-insets', () => ({ top: 0, bottom: 0, left: 0, right: 0 }))
 
 const root = path.resolve(__dirname, '../../..')
 const file = path.join(
@@ -17,7 +19,11 @@ const file = path.join(
   'packages/uni-h5/src/service/api/ui/requestComponentInfo.ts'
 )
 
-function evaluate(source: string, imports: Record<string, any>) {
+function evaluate(
+  source: string,
+  imports: Record<string, any>,
+  defines: Record<string, any> = {}
+) {
   const output = ts.transpileModule(source, {
     compilerOptions: {
       module: ts.ModuleKind.CommonJS,
@@ -25,13 +31,14 @@ function evaluate(source: string, imports: Record<string, any>) {
     },
   }).outputText
   const module = { exports: {} as any }
-  new Function('require', 'module', 'exports', output)(
+  new Function('require', 'module', 'exports', ...Object.keys(defines), output)(
     (id: string) => {
       if (!(id in imports)) throw new Error('缺少测试依赖：' + id)
       return imports[id]
     },
     module,
-    module.exports
+    module.exports,
+    ...Object.values(defines)
   )
   return module.exports
 }
@@ -41,6 +48,7 @@ describe('SelectorQuery 模式兼容', () => {
   let vue: any
   let query: Function
   let legacyQuery: Function
+  let h5Query: Function
   let scrollContexts: any
   let currentPage: any
   let createSelectorQuery: Function
@@ -86,18 +94,11 @@ describe('SelectorQuery 模式兼容', () => {
       ),
       {}
     )
-    async function load(vapor: boolean) {
+    async function load(vapor: boolean, isX = true) {
       const plugin = jscc({
-        values: { _X_: 1, _X_VAPOR_: +vapor, _NODE_JS_: 0 },
+        values: { _X_: +isX, _X_VAPOR_: +vapor, _NODE_JS_: 0 },
       })
       const { code } = await (plugin.load as any).call({}, file)
-      const output = ts.transpileModule(code, {
-        compilerOptions: {
-          module: ts.ModuleKind.CommonJS,
-          target: ts.ScriptTarget.ES2020,
-        },
-      }).outputText
-      const module = { exports: {} as any }
       const imports: Record<string, any> = {
         vue,
         '@vue/shared': {
@@ -107,9 +108,7 @@ describe('SelectorQuery 模式兼容', () => {
           isArray: Array.isArray,
         },
         '@dcloudio/uni-shared': jest.requireActual('@dcloudio/uni-shared'),
-        '@dcloudio/uni-core': {
-          getWindowOffset: () => ({ top: 5, topWindowHeight: 10 }),
-        },
+        '@dcloudio/uni-core': { getWindowOffset },
         '@dcloudio/uni-components': {
           getContextInfo: () => undefined,
           getScrollViewContext: scrollContexts.getScrollViewContext,
@@ -121,15 +120,11 @@ describe('SelectorQuery 模式兼容', () => {
           '../src/helpers/pageSelector'
         ),
       }
-      new Function('require', 'module', 'exports', output)(
-        (id: string) => imports[id],
-        module,
-        module.exports
-      )
-      return module.exports.requestComponentInfo
+      return evaluate(code, imports, { __X__: isX }).requestComponentInfo
     }
     query = await load(true)
     legacyQuery = await load(false)
+    h5Query = await load(false, false)
     const Context = class {}
 
     // 连通公共 API 与 H5 查询实现，覆盖 in() 在请求发出前改变页面归属的行为。
@@ -178,6 +173,7 @@ describe('SelectorQuery 模式兼容', () => {
     apps.length = 0
     currentPage = undefined
     document.body.innerHTML = ''
+    document.documentElement.removeAttribute('style')
   })
   afterAll(() => {
     dom.window.close()
@@ -438,6 +434,8 @@ describe('SelectorQuery 模式兼容', () => {
   })
 
   test('原生节点返回自身，字段、窗口偏移和滚动属性正确', () => {
+    document.documentElement.style.setProperty('--window-top', '5px')
+    document.documentElement.style.setProperty('--top-window-height', '10px')
     const { vm, nodes } = mount(
       '<div id="box" data-value="v" style="color: red"></div><img id="image">'
     )
@@ -487,8 +485,8 @@ describe('SelectorQuery 模式兼容', () => {
         node: el,
         left: 1,
         right: 21,
-        top: 25,
-        bottom: 55,
+        top: 35,
+        bottom: 65,
         width: 20,
         height: 30,
         scrollLeft: 2,
@@ -500,6 +498,75 @@ describe('SelectorQuery 模式兼容', () => {
       { node: nodes[1] },
     ])
     expect(callback.mock.calls[0][0][0].dataset.get('value')).toBe('v')
+  })
+
+  test('宽屏 H5 的节点矩形与触摸事件使用相同的坐标原点', async () => {
+    const style = document.documentElement.style
+    style.setProperty('--window-top', '44px')
+    style.setProperty('--top-window-height', '64px')
+    style.setProperty('--window-left', '200px')
+    style.setProperty('--window-right', '120px')
+    const el = document.createElement('uni-view')
+    el.id = 'box'
+    el.getBoundingClientRect = () =>
+      ({
+        left: 200,
+        right: 220,
+        top: 108,
+        bottom: 128,
+        width: 20,
+        height: 20,
+      } as DOMRect)
+    document.body.appendChild(el)
+    currentPage = { $el: el }
+    const callback = jest.fn()
+    loadSelectorQuery(h5Query)()
+      .select('#box')
+      .boundingClientRect(callback)
+      .exec()
+
+    const plugin = jscc({ values: { _X_: 0, _X_VAPOR_: 0, _NODE_JS_: 0 } })
+    const { code } = await (plugin.load as any).call(
+      {},
+      path.join(root, 'packages/uni-core/src/view/plugin/componentInstance.ts')
+    )
+    const { $nne } = evaluate(
+      code,
+      {
+        '@vue/shared': jest.requireMock('@vue/shared'),
+        '@dcloudio/uni-shared': jest.requireActual('@dcloudio/uni-shared'),
+        '../../helpers': {
+          getWindowTop,
+          isBuiltInElement: (el: HTMLElement) => el.tagName === 'UNI-VIEW',
+        },
+        './componentWxs': { wrapperH5WxsEvent: () => undefined },
+      },
+      {
+        __X__: false,
+        __PLATFORM__: 'h5',
+        Event: dom.window.Event,
+        TouchEvent: dom.window.TouchEvent,
+      }
+    )
+    const onTouch = jest.fn((event: Event) => $nne(event)[0].touches[0])
+    el.addEventListener('touchstart', onTouch)
+    const point = {
+      identifier: 0,
+      clientX: 205,
+      clientY: 113,
+      pageX: 205,
+      pageY: 113,
+    }
+    el.dispatchEvent(
+      new dom.window.TouchEvent('touchstart', {
+        touches: [point],
+        changedTouches: [point],
+      })
+    )
+
+    const { left, top } = callback.mock.calls[0][0]
+    const { clientX, clientY } = onTouch.mock.results[0].value
+    expect([clientX - left, clientY - top]).toEqual([5, 5])
   })
 
   test('dataset 快照保留 Map 保留键、原始值和 undefined 条目', () => {
