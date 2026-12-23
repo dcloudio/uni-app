@@ -70,6 +70,7 @@ import {
 import { readCachedUtssdkJs, saveCachedUtssdkJs } from './manifest/utssdkJs'
 
 export { syncUTSFiles } from './uni_modules'
+export { resetMissingCompilerPluginTips } from './shared'
 export * from './tsc'
 
 export {

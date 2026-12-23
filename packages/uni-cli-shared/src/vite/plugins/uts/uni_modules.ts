@@ -253,10 +253,12 @@ const createUniXAppHarmonyUniModulesSyncFilePreprocessorOnce = once(() => {
 const utsModuleCaches = new Map<string, () => Promise<void | CompileResult>>()
 const compiledUniModules = new Map<string, CompileResult>()
 const pendingUTSCompiles = new Set<Promise<void | CompileResult>>()
+const activeUTSBuilds = new Set<symbol>()
 const failedUTSPluginCompilers = new Set<symbol>()
 const failedFallbackUTSPlugins = new Set<string>()
 
 export function resetUTSPluginCompileErrors() {
+  activeUTSBuilds.clear()
   failedUTSPluginCompilers.clear()
   failedFallbackUTSPlugins.clear()
 }
@@ -415,6 +417,7 @@ export function uniUTSAppUniModulesPlugin(
     createUniXKotlinCompilerOnce,
     createUniXSwiftCompilerOnce,
     createUniXArkTSCompilerOnce,
+    resetMissingCompilerPluginTips,
     syncUniModuleFilesByCompiler,
     resolveTscUniModuleIndexFileName,
     resolveTscUniModuleUTSSDKVueFileNames,
@@ -844,6 +847,9 @@ export function uniUTSAppUniModulesPlugin(
     apply: 'build',
     enforce: 'pre',
     buildStart() {
+      // Vue 和 nvue 共享队列，另一个实例仍在构建时保留已输出的提示。
+      activeUTSBuilds.add(compilerId)
+      if (activeUTSBuilds.size === 1) resetMissingCompilerPluginTips()
       failedUTSPluginCompilers.delete(compilerId)
       compiledUniModules.clear()
     },
@@ -905,6 +911,7 @@ export function uniUTSAppUniModulesPlugin(
         // 收尾时清理 writeBundle 中新增的兜底编译任务。
         await clearCompileTasks()
       }
+      activeUTSBuilds.delete(compilerId)
     },
     watchChange(fileName, change) {
       if (uniXKotlinCompiler || uniXSwiftCompiler || uniXArkTSCompiler) {

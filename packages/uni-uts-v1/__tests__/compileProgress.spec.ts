@@ -8,7 +8,10 @@ import {
   initCheckOptionsEnv,
   restoreDex,
 } from '../src/manifest'
-import { reportMissingCompilerPlugin } from '../src/shared'
+import {
+  reportMissingCompilerPlugin,
+  resetMissingCompilerPluginTips,
+} from '../src/shared'
 import {
   copyPlatformNativeLanguageFiles,
   getKotlinCompilerServer,
@@ -87,14 +90,25 @@ describe('UTS 插件编译提示', () => {
     error = jest.spyOn(console, 'error').mockImplementation(() => {})
   })
 
-  test('普通编译将缺失提示和安装标记写入同一条日志', () => {
+  test('每轮构建按扩展提示一次，保留安装标记和退出回调', () => {
     process.env.HX_Version = '5.0.0'
-    reportMissingCompilerPlugin('uts-development-ios')
-    expect(error).toHaveBeenCalledTimes(1)
-    expect(error).toHaveBeenCalledWith(
+    const android = 'uts-development-android'
+    const ios = 'uts-development-ios'
+    const message = (plugin: string) =>
       '项目使用了uts插件，但未安装相应的编译器插件。\n' +
-        '%HXRunUniAPPPluginName%uts-development-ios%HXRunUniAPPPluginName%'
-    )
+      `%HXRunUniAPPPluginName%${plugin}%HXRunUniAPPPluginName%`
+    reportMissingCompilerPlugin(android)
+    reportMissingCompilerPlugin(ios)
+    reportMissingCompilerPlugin(android)
+    expect(error.mock.calls).toEqual([[message(android)], [message(ios)]])
+
+    const exit = jest.fn()
+    reportMissingCompilerPlugin(android, exit)
+    expect(exit).toHaveBeenCalledWith(message(android))
+
+    resetMissingCompilerPluginTips()
+    reportMissingCompilerPlugin(android)
+    expect(error).toHaveBeenCalledTimes(3)
   })
 
   afterEach(() => {

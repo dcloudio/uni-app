@@ -40,6 +40,7 @@ describe.each(['app-android', 'app-ios', 'app-harmony'] as const)(
       addWatchFile: jest.fn(),
     } as unknown as TransformPluginContext
     const compile = jest.fn()
+    const resetMissingCompilerPluginTips = jest.fn()
     let inputDir: string
     let plugin: Plugin
 
@@ -104,6 +105,7 @@ describe.each(['app-android', 'app-ios', 'app-harmony'] as const)(
       jest.mocked(resolveUTSCompiler).mockReturnValue({
         compile,
         compileArkTS: compile,
+        resetMissingCompilerPluginTips,
       } as unknown as ReturnType<typeof resolveUTSCompiler>)
       createPlugin('first')
       createPlugin('second')
@@ -359,6 +361,18 @@ describe.each(['app-android', 'app-ios', 'app-harmony'] as const)(
       }
     })
 
+    test('交错构建共享缺失提示，输出失败未关闭时重试仍可提示', async () => {
+      const second = uniUTSAppUniModulesPlugin()
+      Reflect.apply(hook(plugin.buildStart!), context, [])
+      Reflect.apply(hook(second.buildStart!), context, [])
+      await hook(second.buildEnd!).call(context)
+      await hook(second.closeBundle!).call(context)
+      await hook(plugin.buildEnd!).call(context)
+      expect(resetMissingCompilerPluginTips).toHaveBeenCalledTimes(1)
+      Reflect.apply(hook(plugin.buildStart!), context, [])
+      expect(resetMissingCompilerPluginTips).toHaveBeenCalledTimes(2)
+    })
+
     test('真实 watcher 失败后先等完依赖和排队任务，再清理并立即重试', async () => {
       createPlugin('parent', ['second'])
       createPlugin('third')
@@ -480,6 +494,7 @@ describe.each(['app-android', 'app-ios', 'app-harmony'] as const)(
         ])
         expect(errors).toEqual(['first failed'])
         expect(rounds).toBe(2)
+        expect(resetMissingCompilerPluginTips).toHaveBeenCalledTimes(rounds)
         for (const id of ['first', 'second', 'parent', 'third']) {
           expect(starts.filter(([pluginId]) => pluginId === id)).toEqual([
             [id, 'true'],
