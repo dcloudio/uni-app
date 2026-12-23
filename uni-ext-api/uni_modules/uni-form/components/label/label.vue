@@ -1,12 +1,9 @@
 <template>
   <view
     <!-- #ifdef WEB -->
-    :tabindex="disabled ? -1 : 0"
-    @keydown="handleKeydown"
-    @keyup="handleKeyup"
-    @blur="handleBlur"
     @mouseenter="handleMouseenter"
     @mouseleave="handleMouseleave"
+    class="uni-label-root"
     :class="classes([showPointer, 'uni-label-pointer'])"
     :aria-disabled="disabled"
     <!-- #endif -->
@@ -18,7 +15,7 @@
 
 <script lang="ts" setup>
   // #ifdef WEB
-  import { classes, createSpaceKeyHandlers, subscribeLabelTargets } from '../common.ts'
+  import { classes, subscribeLabelTargets } from '../common.ts'
   // #endif
   // Label that supports internal form controls (checkbox/radio/switch)
   // via provide/inject registration. Clicking the label will activate
@@ -68,10 +65,6 @@
     disabled: false,
     for: ''
   })
-
-  // #ifdef WEB
-  const { handleKeydown, handleKeyup, handleBlur } = createSpaceKeyHandlers(() => props.disabled)
-  // #endif
 
   defineOptions({
     name: 'label',
@@ -203,6 +196,11 @@
 
 <style>
   /* #ifdef WEB */
+  /* 避免默认 overflow: hidden 裁剪子控件的焦点框。 */
+  .uni-label-root:has(:focus-visible) {
+    overflow: visible;
+  }
+
   .uni-label-pointer {
     cursor: pointer;
   }

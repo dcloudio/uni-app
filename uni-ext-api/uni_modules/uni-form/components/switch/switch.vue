@@ -385,6 +385,11 @@
   }
 
   /* #ifdef WEB */
+  .uni-switch:focus-visible {
+    outline: 1px solid var(--uni-primary-focus);
+    outline-offset: 1px;
+  }
+
   .uni-switch:not(.uni-switch-disabled) {
     cursor: pointer;
   }

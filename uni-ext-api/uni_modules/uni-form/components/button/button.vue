@@ -665,6 +665,12 @@
   }
 
   /* #ifdef WEB */
+  /* primary 的蓝色与主题焦点色接近，保留浏览器原生焦点框。 */
+  .uni-button:not(:where(.uni-button-type-primary_view)):focus-visible {
+    outline: 1px solid var(--uni-primary-focus);
+    outline-offset: 1px;
+  }
+
   .uni-button:not(:where(.uni-button-view-plain)) {
     border-style: none;
     border-width: 0;

@@ -7460,7 +7460,10 @@ const _sfc_main$p = /* @__PURE__ */ defineComponent$2({
       elementOrderCounter = 0;
     });
     return (_ctx, _push, _parent, _attrs) => {
-      _push(`<div${ssrRenderAttrs(mergeProps({ "uni-view": "" }, _attrs))}>`);
+      _push(`<div${ssrRenderAttrs(mergeProps({
+        "uni-view": "",
+        class: "uni-checkbox-group"
+      }, _attrs))}>`);
       ssrRenderSlot(_ctx.$slots, "default", {}, null, _push, _parent);
       _push(`</div>`);
     };
@@ -7763,8 +7766,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent$2({
     return (_ctx, _push, _parent, _attrs) => {
       _push(`<div${ssrRenderAttrs(mergeProps({
         "uni-view": "",
-        tabindex: __props.disabled ? -1 : 0,
-        class: unref(classes)([unref(showPointer), "uni-label-pointer"]),
+        class: ["uni-label-root", unref(classes)([unref(showPointer), "uni-label-pointer"])],
         "aria-disabled": __props.disabled
       }, _attrs))}>`);
       ssrRenderSlot(_ctx.$slots, "default", {}, null, _push, _parent);
@@ -11773,6 +11775,7 @@ const _sfc_main$7 = /* @__PURE__ */ defineComponent$2({
     return (_ctx, _push, _parent, _attrs) => {
       _push(`<div${ssrRenderAttrs(mergeProps({
         "uni-view": "",
+        class: "uni-radio-group",
         role: "radiogroup"
       }, _attrs))}>`);
       ssrRenderSlot(_ctx.$slots, "default", {}, null, _push, _parent);

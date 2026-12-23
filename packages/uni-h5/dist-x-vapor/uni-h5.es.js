@@ -15260,7 +15260,7 @@ class UniCheckboxGroupElement extends UniViewElement {
     return {};
   }
 }
-const t0$x = template("<div uni-checkbox-group uni-view>", 1);
+const t0$x = template("<div uni-checkbox-group uni-view class=uni-checkbox-group>", 1);
 const _uniCheckboxGroupElement = { value: "CHECKBOX-GROUP" };
 const _sfc_main$x = /* @__PURE__ */ defineVaporComponent({
   ...{
@@ -15625,7 +15625,6 @@ const _sfc_main$u = /* @__PURE__ */ defineVaporComponent({
   },
   setup(__props) {
     const props2 = __props;
-    const { handleKeydown, handleKeyup, handleBlur } = createSpaceKeyHandlers(() => props2.disabled);
     const children = [];
     function register2(child2) {
       const index2 = child2.id ? children.findIndex((c) => c.id === child2.id) : -1;
@@ -15721,16 +15720,11 @@ const _sfc_main$u = /* @__PURE__ */ defineVaporComponent({
     const n0 = t0$u();
     initUniElement(n0, _uniLabelElement);
     renderEffect(() => {
-      const _disabled = __props.disabled;
-      setProp(n0, "tabindex", _disabled ? -1 : 0);
-      setClass(n0, unref(classes)([unref(showPointer), "uni-label-pointer"]));
-      setAttr(n0, "aria-disabled", _disabled);
+      setClass(n0, ["uni-label-root", unref(classes)([unref(showPointer), "uni-label-pointer"])]);
+      setAttr(n0, "aria-disabled", __props.disabled);
     });
     setInsertionState(n0);
     createSlot();
-    on$1(n0, "keydown", (e) => unref(handleKeydown)(e));
-    on$1(n0, "keyup", (e) => unref(handleKeyup)(e));
-    on$1(n0, "blur", (e) => unref(handleBlur)(e));
     on$1(n0, "mouseenter", handleMouseenter);
     on$1(n0, "mouseleave", handleMouseleave);
     on$1(n0, "click", handleTap);
@@ -19936,7 +19930,7 @@ class UniRadioGroupElement extends UniViewElement {
     return {};
   }
 }
-const t0$f = template("<div uni-radio-group uni-view role=radiogroup>", 1);
+const t0$f = template("<div uni-radio-group uni-view class=uni-radio-group role=radiogroup>", 1);
 const _uniRadioGroupElement = { value: "RADIO-GROUP" };
 const _sfc_main$f = /* @__PURE__ */ defineVaporComponent({
   ...{

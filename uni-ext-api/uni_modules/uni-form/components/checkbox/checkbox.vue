@@ -417,6 +417,11 @@
   }
 
   /* #ifdef WEB */
+  :is(.uni-checkbox, .uni-checkbox-view):focus-visible {
+    outline: 1px solid var(--uni-primary-focus);
+    outline-offset: 1px;
+  }
+
   :is(.uni-checkbox, .uni-checkbox-view)[aria-disabled="false"] {
     cursor: pointer;
   }

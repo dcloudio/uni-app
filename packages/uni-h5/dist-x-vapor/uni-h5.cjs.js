@@ -6861,7 +6861,7 @@ class UniCheckboxGroupElement extends UniViewElement {
     return {};
   }
 }
-const t0$p = Vue.template("<div uni-checkbox-group uni-view>", 1);
+const t0$p = Vue.template("<div uni-checkbox-group uni-view class=uni-checkbox-group>", 1);
 const _uniCheckboxGroupElement = { value: "CHECKBOX-GROUP" };
 const _sfc_main$p = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
@@ -7192,7 +7192,6 @@ const _sfc_main$m = /* @__PURE__ */ Vue.defineVaporComponent({
   },
   setup(__props) {
     const props2 = __props;
-    const { handleKeydown, handleKeyup, handleBlur } = createSpaceKeyHandlers(() => props2.disabled);
     const children = [];
     function register(child) {
       const index2 = child.id ? children.findIndex((c) => c.id === child.id) : -1;
@@ -7284,16 +7283,11 @@ const _sfc_main$m = /* @__PURE__ */ Vue.defineVaporComponent({
     const n0 = t0$m();
     Vue.initUniElement(n0, _uniLabelElement);
     Vue.renderEffect(() => {
-      const _disabled = __props.disabled;
-      Vue.setProp(n0, "tabindex", _disabled ? -1 : 0);
-      Vue.setClass(n0, Vue.unref(classes)([Vue.unref(showPointer), "uni-label-pointer"]));
-      Vue.setAttr(n0, "aria-disabled", _disabled);
+      Vue.setClass(n0, ["uni-label-root", Vue.unref(classes)([Vue.unref(showPointer), "uni-label-pointer"])]);
+      Vue.setAttr(n0, "aria-disabled", __props.disabled);
     });
     Vue.setInsertionState(n0);
     Vue.createSlot();
-    Vue.on(n0, "keydown", (e) => Vue.unref(handleKeydown)(e));
-    Vue.on(n0, "keyup", (e) => Vue.unref(handleKeyup)(e));
-    Vue.on(n0, "blur", (e) => Vue.unref(handleBlur)(e));
     Vue.on(n0, "mouseenter", handleMouseenter);
     Vue.on(n0, "mouseleave", handleMouseleave);
     Vue.on(n0, "click", handleTap);
@@ -11037,7 +11031,7 @@ class UniRadioGroupElement extends UniViewElement {
     return {};
   }
 }
-const t0$7 = Vue.template("<div uni-radio-group uni-view role=radiogroup>", 1);
+const t0$7 = Vue.template("<div uni-radio-group uni-view class=uni-radio-group role=radiogroup>", 1);
 const _uniRadioGroupElement = { value: "RADIO-GROUP" };
 const _sfc_main$7 = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{

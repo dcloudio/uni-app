@@ -1,0 +1,3 @@
+.uni-checkbox-group:has(:focus-visible) {
+  overflow: visible;
+}

@@ -119,4 +119,10 @@
   .uni-form {
     flex-direction: column;
   }
+
+  /* #ifdef WEB */
+  .uni-form:has(:focus-visible) {
+    overflow: visible;
+  }
+  /* #endif */
 </style>

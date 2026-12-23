@@ -231,6 +231,23 @@
     overflow: hidden;
   }
 
+  /* #ifdef WEB */
+  .picker-view-column:focus-visible,
+  .picker-view-scroll:focus-visible {
+    outline: none;
+  }
+
+  /* 列和浏览器可置焦的滚动层共用一个焦点框，绘制在渐变遮罩上方。 */
+  .picker-view-column:is(:focus-visible, :has(> .picker-view-scroll:focus-visible))::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    border: 1px solid var(--uni-primary-focus);
+  }
+  /* #endif */
+
   .picker-view-scroll {
     position: absolute;
     left: 0;

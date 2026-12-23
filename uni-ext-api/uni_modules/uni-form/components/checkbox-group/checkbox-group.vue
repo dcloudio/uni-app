@@ -1,5 +1,9 @@
 <template>
-  <view>
+  <view
+    <!-- #ifdef WEB -->
+    class="uni-checkbox-group"
+    <!-- #endif -->
+  >
     <slot></slot>
   </view>
 </template>
@@ -183,3 +187,11 @@
     elementOrderCounter = 0
   })
 </script>
+
+<style>
+  /* #ifdef WEB */
+  .uni-checkbox-group:has(:focus-visible) {
+    overflow: visible;
+  }
+  /* #endif */
+</style>

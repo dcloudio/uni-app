@@ -1,6 +1,7 @@
 <template>
   <view
     <!-- #ifdef WEB -->
+    class="uni-radio-group"
     role="radiogroup"
     @keydown="handleKeydown"
     <!-- #endif -->
@@ -177,3 +178,11 @@
     }
   })
 </script>
+
+<style>
+  /* #ifdef WEB */
+  .uni-radio-group:has(:focus-visible) {
+    overflow: visible;
+  }
+  /* #endif */
+</style>

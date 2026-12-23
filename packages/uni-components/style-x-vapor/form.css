@@ -1,3 +1,7 @@
 .uni-form {
   flex-direction: column;
 }
+
+.uni-form:has(:focus-visible) {
+  overflow: visible;
+}
