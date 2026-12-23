@@ -7462,7 +7462,7 @@ const _sfc_main$p = /* @__PURE__ */ defineComponent$2({
     return (_ctx, _push, _parent, _attrs) => {
       _push(`<div${ssrRenderAttrs(mergeProps({
         "uni-view": "",
-        class: "uni-checkbox-group"
+        class: "uni-form-checkbox-group"
       }, _attrs))}>`);
       ssrRenderSlot(_ctx.$slots, "default", {}, null, _push, _parent);
       _push(`</div>`);
@@ -11775,7 +11775,7 @@ const _sfc_main$7 = /* @__PURE__ */ defineComponent$2({
     return (_ctx, _push, _parent, _attrs) => {
       _push(`<div${ssrRenderAttrs(mergeProps({
         "uni-view": "",
-        class: "uni-radio-group",
+        class: "uni-form-radio-group",
         role: "radiogroup"
       }, _attrs))}>`);
       ssrRenderSlot(_ctx.$slots, "default", {}, null, _push, _parent);

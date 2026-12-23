@@ -15260,7 +15260,7 @@ class UniCheckboxGroupElement extends UniViewElement {
     return {};
   }
 }
-const t0$x = template("<div uni-checkbox-group uni-view class=uni-checkbox-group>", 1);
+const t0$x = template("<div uni-checkbox-group uni-view class=uni-form-checkbox-group>", 1);
 const _uniCheckboxGroupElement = { value: "CHECKBOX-GROUP" };
 const _sfc_main$x = /* @__PURE__ */ defineVaporComponent({
   ...{
@@ -19930,7 +19930,7 @@ class UniRadioGroupElement extends UniViewElement {
     return {};
   }
 }
-const t0$f = template("<div uni-radio-group uni-view class=uni-radio-group role=radiogroup>", 1);
+const t0$f = template("<div uni-radio-group uni-view class=uni-form-radio-group role=radiogroup>", 1);
 const _uniRadioGroupElement = { value: "RADIO-GROUP" };
 const _sfc_main$f = /* @__PURE__ */ defineVaporComponent({
   ...{

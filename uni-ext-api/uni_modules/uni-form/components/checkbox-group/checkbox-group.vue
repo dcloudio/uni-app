@@ -1,7 +1,7 @@
 <template>
   <view
     <!-- #ifdef WEB -->
-    class="uni-checkbox-group"
+    class="uni-form-checkbox-group"
     <!-- #endif -->
   >
     <slot></slot>
@@ -190,7 +190,7 @@
 
 <style>
   /* #ifdef WEB */
-  .uni-checkbox-group:has(:focus-visible) {
+  .uni-form-checkbox-group:has(:focus-visible) {
     overflow: visible;
   }
   /* #endif */

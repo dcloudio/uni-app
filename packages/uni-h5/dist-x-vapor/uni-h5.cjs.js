@@ -6861,7 +6861,7 @@ class UniCheckboxGroupElement extends UniViewElement {
     return {};
   }
 }
-const t0$p = Vue.template("<div uni-checkbox-group uni-view class=uni-checkbox-group>", 1);
+const t0$p = Vue.template("<div uni-checkbox-group uni-view class=uni-form-checkbox-group>", 1);
 const _uniCheckboxGroupElement = { value: "CHECKBOX-GROUP" };
 const _sfc_main$p = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
@@ -11031,7 +11031,7 @@ class UniRadioGroupElement extends UniViewElement {
     return {};
   }
 }
-const t0$7 = Vue.template("<div uni-radio-group uni-view class=uni-radio-group role=radiogroup>", 1);
+const t0$7 = Vue.template("<div uni-radio-group uni-view class=uni-form-radio-group role=radiogroup>", 1);
 const _uniRadioGroupElement = { value: "RADIO-GROUP" };
 const _sfc_main$7 = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
