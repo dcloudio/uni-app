@@ -70,12 +70,12 @@
     callback(id, res, error)
   }
 
-  const captureScreenshot = (id : number) => {
+  const captureScreenshot = (id : number, offsetY : number) => {
     if (activeScreenshotId != id) return
     try {
       (instance as Page).$viewToTempFilePath({
         id: 'webview',
-        offsetY: `${safeAreaTop.value + 44}`,
+        offsetY: `${offsetY}`,
         overwrite: true,
         wholeContent: true,
         success: (res) => {
@@ -114,7 +114,8 @@
     previousHeight : number,
     deadline : number,
     readySince : number,
-    captureWhenReady : boolean
+    captureWhenReady : boolean,
+    offsetY : number
   ) : void {
     if (captureWhenReady && activeScreenshotId != id) return
     if (!captureWhenReady && activeScreenshotId != 0) {
@@ -138,7 +139,7 @@
     // 在真正截图前再次检查高度，确保整个绘制等待期间都满足条件。
     if (ready && now - stableSince >= 100) {
       if (captureWhenReady) {
-        captureScreenshot(id)
+        captureScreenshot(id, offsetY)
       } else {
         callback(id, { contentHeight: contentHeight }, '')
       }
@@ -151,7 +152,7 @@
       }
     } else {
       setTimeout(() => {
-        waitForWebviewContentHeight(id, minHeight, maxHeight, previousHeight, deadline, stableSince, captureWhenReady)
+        waitForWebviewContentHeight(id, minHeight, maxHeight, previousHeight, deadline, stableSince, captureWhenReady, offsetY)
       }, 50)
     }
   }
@@ -192,18 +193,29 @@
         if (shouldCapture) {
           activeScreenshotId = id
         }
+        let offsetY : number = safeAreaTop.value + 44
         // #ifdef APP
         const screenshotArgs = args as UTSJSONObject | null
+        // #ifdef APP-ANDROID
+        // Android 使用内层页面的实际正文起点，保留小数精度，兼容未传递该位置的旧运行时。
+        const contentTop = screenshotArgs?.['webviewContentTop']
+        if (typeof contentTop == 'number') {
+          const top = contentTop as number
+          if (Number.isFinite(top) && top >= 0) {
+            offsetY = top
+          }
+        }
+        // #endif
         const minHeight = (screenshotArgs?.['webviewContentHeight'] as number | null) ?? 0
         const maxHeight = (screenshotArgs?.['webviewContentHeightMax'] as number | null) ?? 0
         const previousHeight = (screenshotArgs?.['webviewContentHeightBefore'] as number | null) ?? 0
         if (minHeight > 0) {
-          waitForWebviewContentHeight(id, minHeight, maxHeight, previousHeight, Date.now() + 2000, -1, shouldCapture)
+          waitForWebviewContentHeight(id, minHeight, maxHeight, previousHeight, Date.now() + 2000, -1, shouldCapture, offsetY)
           return
         }
         // #endif
         if (shouldCapture) {
-          captureScreenshot(id)
+          captureScreenshot(id, offsetY)
         } else {
           callback(id, '', 'WebView content height unavailable')
         }
