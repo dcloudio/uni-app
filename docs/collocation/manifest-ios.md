@@ -316,6 +316,38 @@ iOS平台在iPad设备默认是支持`多任务处理`的，即支持悬浮窗�
   ```
 
 
+#### 高德定位 @locationamap
+
+使用[高德开放平台](https://lbs.amap.com/)的 iOS 定位 SDK 实现，使用前需申请 Key 并完成商业授权。
+
+HBuilderX 5.41 及以上版本内置高德定位。低于 5.41 的版本需下载 [uni-location-amap 插件](https://ext.dcloud.net.cn/plugin?name=uni-location-amap)。
+
+使用内置高德定位时，在 `manifest.json` 可视化界面的 “iOS App配置” -> “可选模块配置” -> “uni-location（定位）” 中勾选 “高德定位” 并配置 Key：
+
+![](https://web-ext-storage.dcloud.net.cn/uni-app-x/collocation/ios_location_amap.png)
+
+**配置参数**
+
+- Key：在[高德开放平台](https://lbs.amap.com/)为当前应用的 Bundle ID 申请的 iOS Key。
+
+也可通过`源码视图`在 "app-ios" -> "distribute" -> "modules" -> "uni-location" 下添加 "amap" 节点，如下示例：
+
+```json
+{
+  "app-ios": {
+    "distribute": {
+      "modules": {
+        "uni-location": {
+          "amap": {
+            "key": "%从高德开放平台申请的iOS Key%"
+          }
+        }
+      }
+    }
+  }
+}
+```
+
 #### 高精度定位 @hightprecision  
 应用需要使用高精度定位时还需配置 `NSLocationTemporaryUsageDescriptionDictionary` 的 `PurposeKey`，并说明高精度定位的原因。  
 
@@ -729,4 +761,3 @@ Minimum Deployment（DeploymentTarget）设置应用能安装的最低 iOS 系�
 
 **注意**  
 - 配置 deploymentTarget 需提交云端打包才能生效
-
