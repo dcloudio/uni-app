@@ -1,3 +1,7 @@
 .uni-form {
   flex-direction: column;
 }
+
+:where(.uni-form):focus-within {
+  overflow: visible;
+}

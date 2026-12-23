@@ -1,3 +1,8 @@
+/* 避免默认 overflow: hidden 裁剪子控件的焦点框。 */
+:where(.uni-label-root):focus-within {
+  overflow: visible;
+}
+
 .uni-label-pointer {
   cursor: pointer;
 }

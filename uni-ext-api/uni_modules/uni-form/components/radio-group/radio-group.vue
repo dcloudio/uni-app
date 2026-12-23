@@ -1,6 +1,7 @@
 <template>
   <view
     <!-- #ifdef WEB -->
+    class="uni-form-radio-group"
     role="radiogroup"
     @keydown="handleKeydown"
     <!-- #endif -->
@@ -177,3 +178,12 @@
     }
   })
 </script>
+
+<style>
+  /* #ifdef WEB */
+  /* Label 会忽略类名以 uni-radio 开头的点击目标，组容器需避开此前缀，保证点击留白时仍能联动。 */
+  :where(.uni-form-radio-group):focus-within {
+    overflow: visible;
+  }
+  /* #endif */
+</style>

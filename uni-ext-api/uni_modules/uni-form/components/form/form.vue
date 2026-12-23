@@ -119,4 +119,10 @@
   .uni-form {
     flex-direction: column;
   }
+
+  /* #ifdef WEB */
+  :where(.uni-form):focus-within {
+    overflow: visible;
+  }
+  /* #endif */
 </style>
