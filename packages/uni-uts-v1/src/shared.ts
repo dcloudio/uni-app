@@ -124,11 +124,22 @@ export function normalizePath(id: string): string {
 }
 
 const missingCompilerPluginTip = '项目使用了uts插件，但未安装相应的编译器插件。'
+const reportedMissingPlugins = new Set<string>()
+
+export function resetMissingCompilerPluginTips() {
+  reportedMissingPlugins.clear()
+}
 
 export function reportMissingCompilerPlugin(
   plugin?: string,
-  report = console.error
+  report?: (message: string) => void
 ) {
+  // 按待安装的扩展去重，显式传入的退出回调仍需执行。
+  if (plugin && !report) {
+    if (reportedMissingPlugins.has(plugin)) return
+    reportedMissingPlugins.add(plugin)
+  }
+  report ??= console.error
   report(
     plugin && process.env.HX_Version
       ? `${missingCompilerPluginTip}\n%HXRunUniAPPPluginName%${plugin}%HXRunUniAPPPluginName%`
