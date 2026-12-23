@@ -99,7 +99,7 @@ type DynamicPropsSource = (() => Record<string, unknown> | null | undefined) | R
 interface PropsProxyTarget {
   i: VaporSharedDataComponentInstance;
 }
-type PropsProxyHandlers = [props: ProxyHandler<PropsProxyTarget> | null, attrs: ProxyHandler<PropsProxyTarget>, readAttrs: (instance: VaporSharedDataComponentInstance) => Record<string, any>];
+type PropsProxyHandlers = [props: ProxyHandler<PropsProxyTarget> | null, attrs: ProxyHandler<PropsProxyTarget>, readAttrs: (instance: VaporSharedDataComponentInstance, markAsAttrs?: boolean) => Record<string, any>];
 export type VaporSharedDataComponent = ObjectVaporSharedDataComponent & {
   __className?: string;
   /** 编译器生成的页面或组件最终生效的 script lang。 */
