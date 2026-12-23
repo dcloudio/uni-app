@@ -127,12 +127,22 @@ var CLASS_MASK_COMPONENT = 1 << 2
 function pushClass (result, seen, token, mask, keepRaw) {
   if (!token) return
   var type = token.charCodeAt(1)
-  // 已带内部前缀的 class 来自上一次展开，直接保留以保证组件转发时幂等。
+  // 已带内部前缀的 class 不再按 mask 展开。
   if (
     token.charCodeAt(0) === 45 &&
     token.charCodeAt(2) === 45 &&
     (type === 97 || type === 112 || type === 99)
   ) {
+    if (type === 99) {
+      var marker = token.charCodeAt(3)
+      // -c-: 后是支付宝查找外部样式所需的声明名。
+      if (marker === 58) {
+        pushUniqueClass(result, seen, token.slice(4))
+        return
+      }
+      // 真实类名只向下级组件传递，不能命中当前组件的同名样式。
+      if (keepRaw && marker === 45 && token.slice(3, 6) === '-c-') return
+    }
     pushUniqueClass(result, seen, token)
     return
   }
