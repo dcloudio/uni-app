@@ -25,6 +25,7 @@ uni-app x 中不再支持plus和weex的API。
 - plus.runtime.launcher、plus.runtime.arguments 改用[app.uvue](../collocation/app.md)中onLaunch、onShow生命周期中的options参数
 - plus.io、plus.zip 改用 [uni.getFileSystemManager](./get-file-system-manager.md) 中有一批文件和压缩相关的api。
 - plus.navigator 中控制顶部状态栏和底部导航栏的方法，改在 pages.json 的 [pageStyle](../collocation/pagesjson.md#pagesoptionspage-style) 中控制，也可以在 UniPage 的 [setStyle](./unipage.md#unipage-methods) 方法中控制。
+- plus.navigator.setCookie：目前 [uni.request](./request.md) 的 `header` 参数支持设置 Cookie。`web-view` 组件没有提供操作 Cookie 的能力，建议先通过 `uni.request` 访问服务器，由服务器设置 Cookie 后，再使用 `web-view` 访问。若确实需要在本地操作 Cookie，可以自行封装 UTS 插件调用系统 `web-view` 的 Cookie 接口来实现，Android 平台对应 `android.webkit.CookieManager`。
 - plus.sqlite 改用 [uasm的sqlite标准插件](https://ext.dcloud.net.cn/plugin?id=29856) 或 [插件市场的其他sqlite插件](https://ext.dcloud.net.cn/search?q=sqlite&uni-appx=1)
 - plus.speech [插件市场](https://ext.dcloud.net.cn/search?q=%E6%96%87%E5%AD%97%E8%BD%AC%E8%AF%AD%E9%9F%B3&orderBy=Relevance&uni-appx=1)
 
