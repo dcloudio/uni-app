@@ -591,6 +591,14 @@ const theme = {
 </style>
 ```
 
+**注意：** App 蒸汽模式目前不支持使用 `v-bind()` 为 CSS 变量赋值。
+
+```css
+.text {
+  color: v-bind(color);       /* 支持 */
+  --my-color: v-bind(color);  /* 不支持 */
+}
+```
 
 ## 利用AI将选项式转换为组合式@ai
 
