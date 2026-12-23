@@ -112,7 +112,7 @@ export default /*#__PURE__*/ defineSystemComponent({
       return {
         color: getTextColor(index),
         fontSize: tabBar.fontSize,
-        lineHeight: !item.iconPath ? 1.8 : 'normal',
+        lineHeight: 'normal',
         marginTop: !item.iconPath ? 'inherit' : tabBar.spacing,
       }
     }
