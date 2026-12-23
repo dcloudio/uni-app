@@ -49,7 +49,7 @@ interface UniNetworkApi {
     success?: (res: { networkType: string }) => void
     fail?: (e: unknown) => void
     complete?: () => void
-  }) => void
+  }) => unknown
   onNetworkStatusChange?: (
     cb: (res: { networkType: string; isConnected?: boolean }) => void
   ) => void
@@ -96,8 +96,12 @@ export function getNet(timeoutMs = 1500): Promise<NetResult> {
     }
 
     const timer = setTimeout(() => finish(DEFAULT_RESULT), timeoutMs)
+    const fail = (): void => {
+      clearTimeout(timer)
+      finish(DEFAULT_RESULT)
+    }
 
-    tryRun(
+    const task = tryRun(
       () =>
         u.getNetworkType!({
           success: (res) => {
@@ -105,13 +109,12 @@ export function getNet(timeoutMs = 1500): Promise<NetResult> {
             const raw = res?.networkType ?? ''
             finish({ net: normalizeNet(raw), raw })
           },
-          fail: () => {
-            clearTimeout(timer)
-            finish(DEFAULT_RESULT)
-          },
+          fail,
         }),
       undefined
     )
+    // 部分宿主在 callback 模式下也返回 Promise，失败必须归入同一降级通路。
+    void Promise.resolve(task).catch(fail)
   })
 }
 

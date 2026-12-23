@@ -268,6 +268,16 @@ function getGlobalObject() {
         return win;
     return {};
 }
+/** 支付宝 worker 可能只提供模块级 `my`，未挂载到全局对象。 */
+function getAlipayHost() {
+    if (typeof my !== 'undefined' && my != null && typeof my === 'object') {
+        return my;
+    }
+    const host = getGlobalObject().my;
+    return host != null && typeof host === 'object'
+        ? host
+        : undefined;
+}
 /**
  * 用字面量 `uni.方法` 引用拼出一个可用的 `uni` facade。
  *
@@ -1541,7 +1551,7 @@ function getRawPlatform() {
  * 取标准化后的平台短码。
  *
  * 阿里系细分逻辑：
- *   - 命中 `uniPlatformMpAliRaw()` 对应宿主时，若 `globalThis.my.env.clientName === 'dingtalk'` → `dt`。
+ *   - 命中 `uniPlatformMpAliRaw()` 对应宿主时，若 `my.env.clientName === 'dingtalk'` → `dt`。
  *   - 其他阿里系（小程序、H5 中嵌入支付宝端等）继续返回 `'ali'`。
  *
  * 未识别平台返回 `'unknown'`，禁止把陌生 raw 值直接当作 Platform 透传，
@@ -1554,7 +1564,7 @@ function getPlatform() {
     if (!mapped)
         return 'unknown';
     if (mapped === 'ali') {
-        const my = getGlobalObject().my;
+        const my = getAlipayHost();
         if (((_a = my === null || my === void 0 ? void 0 : my.env) === null || _a === void 0 ? void 0 : _a.clientName) === 'dingtalk')
             return 'dt';
         return 'ali';
@@ -2295,7 +2305,11 @@ function getPushClientId(opts = {}) {
             resolve(r);
         };
         const timer = setTimeout(() => finish({ ok: false, cid: '', reason: 'timeout' }), timeoutMs);
-        tryRun(() => request.call(u, {
+        const fail = () => {
+            clearTimeout(timer);
+            finish({ ok: false, cid: '', reason: 'fail' });
+        };
+        const task = tryRun(() => request.call(u, {
             success: (res) => {
                 clearTimeout(timer);
                 const cid = typeof (res === null || res === void 0 ? void 0 : res.cid) === 'string' ? res.cid : '';
@@ -2305,11 +2319,10 @@ function getPushClientId(opts = {}) {
                 }
                 finish({ ok: true, cid });
             },
-            fail: () => {
-                clearTimeout(timer);
-                finish({ ok: false, cid: '', reason: 'fail' });
-            },
+            fail,
         }), undefined);
+        // 与网络查询一致，接住返回 Promise 的拒绝，避免误触发应用错误采集。
+        void Promise.resolve(task).catch(fail);
     });
 }
 
@@ -2584,18 +2597,21 @@ function getNet(timeoutMs = 1500) {
             resolve(r);
         };
         const timer = setTimeout(() => finish(DEFAULT_RESULT), timeoutMs);
-        tryRun(() => u.getNetworkType({
+        const fail = () => {
+            clearTimeout(timer);
+            finish(DEFAULT_RESULT);
+        };
+        const task = tryRun(() => u.getNetworkType({
             success: (res) => {
                 var _a;
                 clearTimeout(timer);
                 const raw = (_a = res === null || res === void 0 ? void 0 : res.networkType) !== null && _a !== void 0 ? _a : '';
                 finish({ net: normalizeNet(raw), raw });
             },
-            fail: () => {
-                clearTimeout(timer);
-                finish(DEFAULT_RESULT);
-            },
+            fail,
         }), undefined);
+        // 部分宿主在 callback 模式下也返回 Promise，失败必须归入同一降级通路。
+        void Promise.resolve(task).catch(fail);
     });
 }
 /**
@@ -2683,12 +2699,14 @@ function getMpTdaid(platform) {
         }
         case 'ali':
         case 'dt': {
-            const my = getGlobalObject().my;
+            const my = getAlipayHost();
             if (!my)
                 return '';
             const v1 = tryRun(() => { var _a, _b; return (_b = (_a = my.getAppIdSync) === null || _a === void 0 ? void 0 : _a.call(my)) !== null && _b !== void 0 ? _b : ''; }, '');
-            if (v1)
-                return v1;
+            // 支付宝真机返回 { appId }，同时兼容既有宿主直接返回字符串。
+            const appId = typeof v1 === 'string' ? v1 : v1 === null || v1 === void 0 ? void 0 : v1.appId;
+            if (typeof appId === 'string' && appId)
+                return appId;
             return tryRun(() => { var _a, _b, _c; return (_c = (_b = (_a = my.getAccountInfoSync) === null || _a === void 0 ? void 0 : _a.call(my).miniProgram) === null || _b === void 0 ? void 0 : _b.appId) !== null && _c !== void 0 ? _c : ''; }, '');
         }
         case 'tt':
@@ -2924,8 +2942,13 @@ function getWebInfo() {
  * 判定：`net === 'none'` 为无网；`unknown` **不**当无网（避免误挂起）。
  */
 let observedNetwork;
+let lastNetwork;
 let probingNetwork;
 let appForeground = true;
+/** 复用门闸已取得的网络结果，供采集和发送补齐 net，不额外调用宿主 API。 */
+function getNetworkSnapshot() {
+    return observedNetwork !== null && observedNetwork !== void 0 ? observedNetwork : lastNetwork;
+}
 /**
  * 根据 NetResult 判断是否无网。
  */
@@ -2953,6 +2976,7 @@ function isNetworkOffline() {
             void current.then(clear, clear);
         }
         const r = yield probingNetwork;
+        lastNetwork = r;
         // App 端原生 getNetworkType 在后台频繁调用可能不稳定。首次主动探测后复用快照，
         // 后续网络切换由 onNetworkStatusChange 覆盖；非 App 端保持按需探测的旧语义。
         if (isApp() && !observedNetwork)
@@ -2976,6 +3000,8 @@ function setNetworkForeground(foreground) {
     let clearedOffline = false;
     if (foreground && observedNetwork && isOfflineNetResult(observedNetwork)) {
         observedNetwork = undefined;
+        // 网络恢复但宿主没有发送状态变化回调时，不能让新事件继承后台的 none 快照。
+        lastNetwork = undefined;
         clearedOffline = true;
     }
     return foreground && (!wasForeground || clearedOffline);
@@ -2988,11 +3014,13 @@ function setNetworkForeground(foreground) {
 function onNetworkOnline(cb) {
     // 新一轮订阅不能沿用上次 install 遗留的状态；首次 flush 会主动探测一次。
     observedNetwork = undefined;
+    lastNetwork = undefined;
     appForeground = true;
     const off = onChange((r) => {
         // 变化事件已经携带完整网络状态，后续 flush 直接复用，避免回调内再次
         // getNetworkType，尤其避免 App 进入后台后的原生网络查询风暴。
         observedNetwork = r;
+        lastNetwork = r;
         if (isOfflineNetResult(r))
             return;
         cb();
@@ -3000,6 +3028,7 @@ function onNetworkOnline(cb) {
     return () => {
         off();
         observedNetwork = undefined;
+        lastNetwork = undefined;
     };
 }
 
@@ -4697,6 +4726,13 @@ function createCollector(deps) {
                 const item = list[i];
                 for (let j = 0; j < keys.length; j++) {
                     const key = keys[j];
+                    // 网络是事件发生时的快照，只允许补齐首轮探测前尚未取得的值。
+                    if (key === 'net' &&
+                        typeof item.net === 'string' &&
+                        item.net !== '' &&
+                        item.net !== 'unknown') {
+                        continue;
+                    }
                     item[key] = fields[key];
                 }
             }
@@ -4705,6 +4741,9 @@ function createCollector(deps) {
     function applyUploadFieldsToRequests(requests) {
         const fields = deps.resolveUploadFields ? deps.resolveUploadFields() : {};
         const keys = Object.keys(fields).filter((key) => {
+            // 历史事件连未知网络也保留原值，不能用重试时的连接推断当时的网络。
+            if (key === 'net')
+                return false;
             const v = fields[key];
             return v !== '' && v !== undefined && v !== null;
         });
@@ -5105,7 +5144,14 @@ function createHttpChannel(opts = {}) {
                 settled = true;
                 reject(new Error('http timeout'));
             }, timeoutMs);
-            u.request({
+            const fail = (e) => {
+                if (settled)
+                    return;
+                settled = true;
+                clearTimeout(timer);
+                reject(e instanceof Error ? e : new Error(String(e)));
+            };
+            const task = u.request({
                 url,
                 method: 'POST',
                 data: payload,
@@ -5122,14 +5168,9 @@ function createHttpChannel(opts = {}) {
                     else
                         reject(new Error('http status ' + code));
                 },
-                fail: (e) => {
-                    if (settled)
-                        return;
-                    settled = true;
-                    clearTimeout(timer);
-                    reject(e instanceof Error ? e : new Error(String(e)));
-                },
+                fail,
             });
+            void Promise.resolve(task).catch(fail);
         });
     }
     return {
@@ -5470,7 +5511,16 @@ function createImageChannel(opts = {}) {
                 settled = true;
                 reject(new Error('统计上报超时'));
             }, timeoutMs);
-            u.request({
+            const fail = (e) => {
+                if (settled)
+                    return;
+                settled = true;
+                clearTimeout(timer);
+                reject(e instanceof Error
+                    ? e
+                    : new Error(summarizeHttpErrorBody(e) || String(e)));
+            };
+            const task = u.request({
                 url,
                 method: 'GET',
                 dataType: 'text',
@@ -5489,16 +5539,10 @@ function createImageChannel(opts = {}) {
                     const hint = summarizeHttpErrorBody(res === null || res === void 0 ? void 0 : res.data);
                     reject(new Error(hint ? `统计上报 HTTP ${code}: ${hint}` : `统计上报 HTTP ${code}`));
                 },
-                fail: (e) => {
-                    if (settled)
-                        return;
-                    settled = true;
-                    clearTimeout(timer);
-                    reject(e instanceof Error
-                        ? e
-                        : new Error(summarizeHttpErrorBody(e) || String(e)));
-                },
+                fail,
             });
+            // 支付宝 callback 模式也可能返回 Promise；拒绝需与 fail 合并，避免进入应用错误采集。
+            void Promise.resolve(task).catch(fail);
         });
     }
     /**
@@ -6297,7 +6341,7 @@ function requestStatus(opts, requestedAt) {
         };
         const timer = setTimeout(() => finish(undefined), timeoutMs);
         try {
-            request({
+            const task = request({
                 url: (_a = opts.url) !== null && _a !== void 0 ? _a : REPORT_CONTROL_URL,
                 method: 'GET',
                 data: {
@@ -6319,6 +6363,7 @@ function requestStatus(opts, requestedAt) {
                 },
                 fail: () => finish(undefined),
             });
+            void Promise.resolve(task).catch(() => finish(undefined));
         }
         catch (_b) {
             finish(undefined);
@@ -7132,7 +7177,16 @@ class StatApp {
                     return tryRun(() => getUuid(), '');
                 },
             },
-            net: { net: 'unknown', raw: '' },
+            net: {
+                get net() {
+                    var _a, _b;
+                    return (_b = (_a = getNetworkSnapshot()) === null || _a === void 0 ? void 0 : _a.net) !== null && _b !== void 0 ? _b : 'unknown';
+                },
+                get raw() {
+                    var _a, _b;
+                    return (_b = (_a = getNetworkSnapshot()) === null || _a === void 0 ? void 0 : _a.raw) !== null && _b !== void 0 ? _b : '';
+                },
+            },
             pkg: tryRun(() => getPackageInfo(), {
                 mpn: '',
                 tdaid: '',
@@ -7175,8 +7229,11 @@ class StatApp {
             },
             config: { usv: STAT_VERSION_PUBLIC },
             resolveUploadFields: () => {
+                var _a;
                 const ch = getAppChannel();
-                return ch ? { ch } : {};
+                // 首包入队时网络探测尚未完成；flush 门闸取得结果后随实际请求补齐。
+                const net = (_a = getNetworkSnapshot()) === null || _a === void 0 ? void 0 : _a.net;
+                return ch ? { ch, net } : { net };
             },
             nowMs,
             nowSec,
@@ -7771,8 +7828,10 @@ function toRouteSnapshot(event) {
     const path = normalizePath(event.path);
     const platform = getPlatform();
     const isH5 = platform === 'h5';
-    // 公有版 Web / 微信小程序的页面路径均以 `/` 开头；App 保持无前导斜杠。
-    const pathPrefix = isH5 || platform === 'wx' ? '/' : '';
+    // Web、微信和支付宝小程序的页面路径以 `/` 开头；App 保持无前导斜杠。
+    const pathPrefix = isH5 || platform === 'wx' || platform === 'ali' || platform === 'dt'
+        ? '/'
+        : '';
     const entries = queryEntries((_a = event.query) !== null && _a !== void 0 ? _a : {});
     const query = entries
         .map(([key, value]) => `${encodeRouteQuery(key, isH5)}=${encodeRouteQuery(value, isH5)}`)
@@ -7972,6 +8031,8 @@ function bindRoute(shared) {
                     uniApp.onAppShow((value) => { var _a; return (_a = getSharedState().sink) === null || _a === void 0 ? void 0 : _a.show(value !== null && value !== void 0 ? value : {}, Date.now()); });
                     uniApp.onAppHide(() => { var _a; return (_a = getSharedState().sink) === null || _a === void 0 ? void 0 : _a.hide(Date.now()); });
                     uniApp.onError((value) => { var _a; return (_a = getSharedState().sink) === null || _a === void 0 ? void 0 : _a.error(value, Date.now()); });
+                    // Promise 拒绝走独立生命周期，不会进入 onError；提取原始原因并沿用不重抛的错误通路。
+                    uniApp.onUnhandledRejection((event) => { var _a; return (_a = getSharedState().sink) === null || _a === void 0 ? void 0 : _a.error(event.reason, Date.now()); });
                 }
                 catch (error) {
                     if (!current.lifecycleWarningShown) {

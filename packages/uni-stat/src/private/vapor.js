@@ -37,7 +37,13 @@ function normalizeRoute(event) {
   const path = event.path.charAt(0) === '/' ? event.path.slice(1) : event.path
   const query = event.query && typeof event.query === 'object' ? event.query : {}
   const platform = get_platform_name()
-  const prefix = platform === 'h5' || platform === 'wx' ? '/' : ''
+  const prefix =
+    platform === 'h5' ||
+    platform === 'wx' ||
+    platform === 'ali' ||
+    platform === 'dt'
+      ? '/'
+      : ''
   const queryString = Object.keys(query)
     .map(
       (key) =>

@@ -115,6 +115,19 @@ describe('public/runtime/reportGate', () => {
     expect(storage.get('report:control-status')).toBeUndefined()
   })
 
+  test('callback 查询返回拒绝 Promise 时仍 fail-open 且不泄漏拒绝', async () => {
+    const error = new Error('request:fail domain')
+    const request = jest.fn(({ fail }) => {
+      fail(error)
+      return Promise.reject(error)
+    })
+    await expect(
+      isReportEnabled({ appId: APP_ID, usv: '5.42', nowMs: () => NOW, request })
+    ).resolves.toBe(true)
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    expect(storage.get('report:control-status')).toBeUndefined()
+  })
+
   test('请求超时且无缓存 → fail-open 允许上报', async () => {
     const request = jest.fn()
     await expect(

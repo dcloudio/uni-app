@@ -106,6 +106,19 @@ export function getGlobalObject(): Record<string, unknown> {
   return {}
 }
 
+declare const my: Record<string, unknown> | undefined
+
+/** 支付宝 worker 可能只提供模块级 `my`，未挂载到全局对象。 */
+export function getAlipayHost(): Record<string, unknown> | undefined {
+  if (typeof my !== 'undefined' && my != null && typeof my === 'object') {
+    return my
+  }
+  const host = getGlobalObject().my
+  return host != null && typeof host === 'object'
+    ? (host as Record<string, unknown>)
+    : undefined
+}
+
 type UniApiFn = (...args: unknown[]) => unknown
 
 /**

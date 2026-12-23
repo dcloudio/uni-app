@@ -65,6 +65,43 @@ describe('adapter/network', () => {
       await expect(getNet()).resolves.toEqual({ net: 'unknown', raw: '' })
     })
 
+    test.each([false, true])(
+      '请求返回拒绝 Promise 时安全降级，是否同时触发 fail：%s',
+      async (withCallback) => {
+        const error = new Error('network-query-failed')
+        installMockUni({
+          platform: 'mp-alipay',
+          patch: {
+            getNetworkType: ({ fail }: { fail?: (e: unknown) => void }) => {
+              if (withCallback) fail?.(error)
+              return Promise.reject(error)
+            },
+          },
+        })
+        await expect(getNet()).resolves.toEqual({ net: 'unknown', raw: '' })
+        // 等待宿主检查未处理拒绝，不能只检查外层 Promise 已 resolve。
+        await new Promise((resolve) => setTimeout(resolve, 0))
+      }
+    )
+
+    test('成功回调后返回 Promise 拒绝，不覆盖成功结果或泄漏拒绝', async () => {
+      installMockUni({
+        platform: 'mp-alipay',
+        patch: {
+          getNetworkType: ({
+            success,
+          }: {
+            success: (value: { networkType: string }) => void
+          }) => {
+            success({ networkType: 'wifi' })
+            return Promise.reject(new Error('late-network-rejection'))
+          },
+        },
+      })
+      await expect(getNet()).resolves.toEqual({ net: 'wifi', raw: 'wifi' })
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+
     test('超时也 resolve unknown', async () => {
       jest.useFakeTimers()
       installMockUni({

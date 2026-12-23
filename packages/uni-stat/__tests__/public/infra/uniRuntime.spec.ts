@@ -96,6 +96,32 @@ function runInjectedRuntime(
 }
 
 describe('infra/uniRuntime', () => {
+  test('支付宝 worker 无全局对象时仍可解析模块级 my', () => {
+    const filename = resolve(
+      __dirname,
+      '../../../src/public/infra/uniRuntime.ts'
+    )
+    const source = transpileModule(readFileSync(filename, 'utf8'), {
+      compilerOptions: { module: ModuleKind.CommonJS },
+    }).outputText
+    const host = {
+      env: { clientName: 'alipay' },
+      getAppIdSync: () => 'ali-app',
+    }
+    const sandbox = {
+      globalThis: undefined,
+      global: undefined,
+      self: undefined,
+      window: undefined,
+      my: host,
+      exports: {},
+    }
+    vm.runInNewContext(source, sandbox, { filename })
+    const runtime =
+      sandbox.exports as typeof import('../../../src/public/infra/uniRuntime')
+    expect(runtime.getAlipayHost()).toBe(host)
+  })
+
   test('getGlobalObject 在无 globalThis 标识符时不抛错', () => {
     const result = runWithoutGlobalThis<Record<string, unknown>>(`
       (function () {

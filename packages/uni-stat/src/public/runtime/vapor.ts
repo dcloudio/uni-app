@@ -1,4 +1,9 @@
-import { onAppHide, onAppShow, onError } from '@dcloudio/uni-app'
+import {
+  onAppHide,
+  onAppShow,
+  onError,
+  onUnhandledRejection,
+} from '@dcloudio/uni-app'
 
 import { getPlatform } from '../adapter/platform'
 import { logger } from '../infra/logger'
@@ -146,8 +151,11 @@ function toRouteSnapshot(event: AppRouteEvent): RouteSnapshot | undefined {
   const path = normalizePath(event.path)
   const platform = getPlatform()
   const isH5 = platform === 'h5'
-  // 公有版 Web / 微信小程序的页面路径均以 `/` 开头；App 保持无前导斜杠。
-  const pathPrefix = isH5 || platform === 'wx' ? '/' : ''
+  // Web、微信和支付宝小程序的页面路径以 `/` 开头；App 保持无前导斜杠。
+  const pathPrefix =
+    isH5 || platform === 'wx' || platform === 'ali' || platform === 'dt'
+      ? '/'
+      : ''
   const entries = queryEntries(event.query ?? {})
   const query = entries
     .map(
@@ -355,6 +363,10 @@ function bindRoute(shared: SharedVaporState): void {
           )
           onAppHide(() => getSharedState().sink?.hide(Date.now()))
           onError((value) => getSharedState().sink?.error(value, Date.now()))
+          // Promise 拒绝走独立生命周期，不会进入 onError；提取原始原因并沿用不重抛的错误通路。
+          onUnhandledRejection((event) =>
+            getSharedState().sink?.error(event.reason, Date.now())
+          )
         } catch (error) {
           if (!current.lifecycleWarningShown) {
             current.lifecycleWarningShown = true

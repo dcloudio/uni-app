@@ -32,7 +32,7 @@ interface UniRequestApi {
     timeout?: number
     success?: (res: { statusCode?: number; data?: unknown }) => void
     fail?: (e: unknown) => void
-  }) => void
+  }) => unknown
 }
 
 function getUni(): UniRequestApi | undefined {
@@ -112,7 +112,13 @@ export function createHttpChannel(opts: HttpChannelOptions = {}): Channel {
         settled = true
         reject(new Error('http timeout'))
       }, timeoutMs)
-      u.request!({
+      const fail = (e: unknown): void => {
+        if (settled) return
+        settled = true
+        clearTimeout(timer)
+        reject(e instanceof Error ? e : new Error(String(e)))
+      }
+      const task = u.request!({
         url,
         method: 'POST',
         data: payload,
@@ -125,13 +131,9 @@ export function createHttpChannel(opts: HttpChannelOptions = {}): Channel {
           if (code >= 200 && code < 300) resolve()
           else reject(new Error('http status ' + code))
         },
-        fail: (e) => {
-          if (settled) return
-          settled = true
-          clearTimeout(timer)
-          reject(e instanceof Error ? e : new Error(String(e)))
-        },
+        fail,
       })
+      void Promise.resolve(task).catch(fail)
     })
   }
 

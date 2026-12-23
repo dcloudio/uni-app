@@ -37,7 +37,7 @@ interface UniRequestApi {
     timeout?: number
     success?: (res: { statusCode?: number; data?: unknown }) => void
     fail?: (error: unknown) => void
-  }) => void
+  }) => unknown
 }
 
 export interface ReportGateOptions {
@@ -120,7 +120,7 @@ function requestStatus(
     const timer = setTimeout(() => finish(undefined), timeoutMs)
 
     try {
-      request({
+      const task = request({
         url: opts.url ?? REPORT_CONTROL_URL,
         method: 'GET',
         data: {
@@ -144,6 +144,7 @@ function requestStatus(
         },
         fail: () => finish(undefined),
       })
+      void Promise.resolve(task).catch(() => finish(undefined))
     } catch {
       finish(undefined)
     }

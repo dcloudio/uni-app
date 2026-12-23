@@ -3,6 +3,7 @@
  */
 import {
   __resetNetworkGate,
+  getNetworkSnapshot,
   isNetworkOffline,
   isOfflineNetResult,
   onNetworkOnline,
@@ -36,6 +37,7 @@ describe('public/runtime/networkGate', () => {
       },
     })
     await expect(isNetworkOffline()).resolves.toBe(true)
+    expect(getNetworkSnapshot()).toEqual({ net: 'none', raw: 'none' })
   })
 
   test('并发网络探测合并为一次 getNetworkType', async () => {
@@ -129,7 +131,9 @@ describe('public/runtime/networkGate', () => {
     expect(spy).not.toHaveBeenCalled()
     changeCb!({ networkType: 'wifi', isConnected: true })
     expect(spy).toHaveBeenCalledTimes(1)
+    expect(getNetworkSnapshot()).toEqual({ net: 'wifi', raw: 'wifi' })
     off()
+    expect(getNetworkSnapshot()).toBeUndefined()
   })
 
   test('网络变化结果直接供门闸复用，不再次 getNetworkType', async () => {

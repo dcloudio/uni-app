@@ -94,6 +94,49 @@ describe('adapter/push', () => {
     })
   })
 
+  test.each([false, true])(
+    '请求返回拒绝 Promise 时安全降级，是否同时触发 fail：%s',
+    async (withCallback) => {
+      const error = new Error('push-query-failed')
+      installMockUni({
+        platform: 'app-plus',
+        patch: {
+          getPushClientId: ({ fail }: { fail?: (e: unknown) => void }) => {
+            if (withCallback) fail?.(error)
+            return Promise.reject(error)
+          },
+        },
+      })
+      await expect(getPushClientId({ enabled: true })).resolves.toEqual({
+        ok: false,
+        cid: '',
+        reason: 'fail',
+      })
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    }
+  )
+
+  test('成功回调后返回 Promise 拒绝，不覆盖 CID 或泄漏拒绝', async () => {
+    installMockUni({
+      platform: 'app-plus',
+      patch: {
+        getPushClientId: ({
+          success,
+        }: {
+          success: (value: { cid: string }) => void
+        }) => {
+          success({ cid: 'CID_VALID' })
+          return Promise.reject(new Error('late-push-rejection'))
+        },
+      },
+    })
+    await expect(getPushClientId({ enabled: true })).resolves.toEqual({
+      ok: true,
+      cid: 'CID_VALID',
+    })
+    await new Promise((resolve) => setTimeout(resolve, 0))
+  })
+
   test('超时 → timeout', async () => {
     jest.useFakeTimers()
     installMockUni({

@@ -323,6 +323,24 @@ describe('pipeline/channel/image', () => {
     expect(requestSpy).toHaveBeenCalledTimes(3)
   })
 
+  test('支付宝 callback 请求同时返回拒绝 Promise 时不产生未处理拒绝', async () => {
+    const error = new Error('request:fail domain')
+    handle.uni.request = jest.fn(({ fail }: { fail: (e: unknown) => void }) => {
+      fail(error)
+      return Promise.reject(error)
+    })
+    const ch = createImageChannel({
+      host: HOST,
+      projectId: PID,
+      topicId: TID,
+      ut: 'ali',
+      maxRetries: 1,
+    })
+    await expect(ch.send(PAYLOAD)).rejects.toThrow('request:fail domain')
+    // 让宿主检查这一轮未处理拒绝；callback 和返回 Promise 的失败必须合并处理。
+    await new Promise((resolve) => setTimeout(resolve, 0))
+  })
+
   test('IM5.b App X request fail 普通对象保留 errMsg', async () => {
     handle.uni.request = jest.fn(({ fail }: { fail: (e: unknown) => void }) => {
       fail({ errMsg: 'request:fail dns', errCode: 600003 })

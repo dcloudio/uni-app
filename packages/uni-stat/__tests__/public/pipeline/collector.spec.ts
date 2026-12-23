@@ -337,6 +337,26 @@ describe('pipeline/collector', () => {
       ])
     })
 
+    test('发送只补齐未知网络，保留已采集的网络及离线状态', async () => {
+      const deps = makeDeps({ resolveUploadFields: () => ({ net: '5g' }) })
+      deps.queue.shouldFlush.mockReturnValue(true)
+      deps.queue.flush.mockReturnValue({
+        '21': [
+          { lt: '21', net: 'wifi' },
+          { lt: '21', net: 'none' },
+          { lt: '21', net: 'unknown' },
+          { lt: '21', net: '' },
+          { lt: '21' },
+        ],
+      })
+      const channel = deps.selectChannel()!
+      await createCollector(deps).flush(true)
+      const sent = (channel.send as jest.Mock).mock.calls[0][0] as ReportPayload
+      expect(
+        JSON.parse(sent.requests).map((event: StatData) => event.net)
+      ).toEqual(['wifi', 'none', '5g', '5g', '5g'])
+    })
+
     test('channel 缺失 → rollback 快照', async () => {
       const deps = makeDeps()
       deps.queue.shouldFlush.mockReturnValue(true)
@@ -802,6 +822,26 @@ describe('pipeline/collector', () => {
         { lt: '21', ch: 'dlmm-Android-oppo' },
       ])
       expect(deps.retry.ack).toHaveBeenCalledWith('a')
+    })
+
+    test('重试保留原始未知网络，同时仍可补齐渠道', async () => {
+      const deps = makeDeps({
+        resolveUploadFields: () => ({ ch: 'oppo', net: '5g' }),
+      })
+      deps.retry.loadAll.mockReturnValue([
+        {
+          usv: '3',
+          t: 1,
+          requests: '[{"lt":"21","net":"unknown"}]',
+          _id: 'history',
+        },
+      ])
+      const channel = deps.selectChannel()!
+      await createCollector(deps).recoverRetry()
+      const sent = (channel.send as jest.Mock).mock.calls[0][0] as ReportPayload
+      expect(JSON.parse(sent.requests)).toEqual([
+        { lt: '21', net: 'unknown', ch: 'oppo' },
+      ])
     })
 
     test('部分失败（非永久错）→ 失败项 markAttempt，成功项 ack', async () => {
