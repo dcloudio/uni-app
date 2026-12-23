@@ -167,7 +167,9 @@ web平台也分系统定位的SDK定位。系统定位只有wgs84坐标。三方
 #### 鸿蒙平台
 参考 [鸿蒙平台配置“uni-location（定位）”](../collocation/manifest-harmony#moduleslocation)。
 
-鸿蒙平台暂时仅支持系统定位，参考 [鸿蒙平台配置“系统定位”](../collocation/manifest-harmony.md#locationsystem)。
+鸿蒙平台仅支持系统定位、高德定位 <Badge text="HBuilderX 5.41+" />，参考 [鸿蒙平台配置“系统定位”](../collocation/manifest-harmony.md#locationsystem)。
+
+使用高德定位时，需配置对应的Key，参考[Harmony平台配置高德定位](../collocation/manifest-harmony.md#locationamap)。
 
 
 ### 权限@permission
