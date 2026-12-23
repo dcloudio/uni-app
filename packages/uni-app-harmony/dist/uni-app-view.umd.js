@@ -6984,13 +6984,11 @@
     var bottom = getWindowOffsetCssVar(style, "--window-bottom");
     var left = getWindowOffsetCssVar(style, "--window-left");
     var right = getWindowOffsetCssVar(style, "--window-right");
-    var topWindowHeight = getWindowOffsetCssVar(style, "--top-window-height");
     return {
       top,
       bottom: bottom ? bottom + safeAreaInsets$1.bottom : 0,
       left: left ? left + safeAreaInsets$1.left : 0,
-      right: right ? right + safeAreaInsets$1.right : 0,
-      topWindowHeight: topWindowHeight || 0
+      right: right ? right + safeAreaInsets$1.right : 0
     };
   }
   function updateCssVar(cssVars) {
@@ -27567,8 +27565,7 @@
   function getNodeInfo(el, fields2) {
     var info = {};
     var {
-      top,
-      topWindowHeight
+      top
     } = getWindowOffset();
     if (fields2.node) {
       var tagName = el.tagName.split("-")[1] || el.tagName;
@@ -27587,8 +27584,8 @@
       if (fields2.rect) {
         info.left = rect.left;
         info.right = rect.right;
-        info.top = rect.top - top - topWindowHeight;
-        info.bottom = rect.bottom - top - topWindowHeight;
+        info.top = rect.top - top;
+        info.bottom = rect.bottom - top;
       }
       if (fields2.size) {
         info.width = rect.width;

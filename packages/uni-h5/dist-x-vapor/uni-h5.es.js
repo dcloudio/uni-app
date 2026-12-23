@@ -1044,13 +1044,11 @@ function getWindowOffset() {
   const bottom = getWindowOffsetCssVar(style, "--window-bottom");
   const left = getWindowOffsetCssVar(style, "--window-left");
   const right = getWindowOffsetCssVar(style, "--window-right");
-  const topWindowHeight = getWindowOffsetCssVar(style, "--top-window-height");
   return {
     top,
     bottom: bottom ? bottom + safeAreaInsets$1.bottom : 0,
     left: left ? left + safeAreaInsets$1.left : 0,
-    right: right ? right + safeAreaInsets$1.right : 0,
-    topWindowHeight: topWindowHeight || 0
+    right: right ? right + safeAreaInsets$1.right : 0
   };
 }
 function updateCssVar(cssVars) {
@@ -9936,7 +9934,7 @@ function getRootInfo(fields, page) {
 }
 function getNodeInfo(el, fields) {
   const info = {};
-  const { top, topWindowHeight } = getWindowOffset();
+  const { top } = getWindowOffset();
   if (fields.node) {
     info.node = getScrollViewContext(el) || el;
   }
@@ -9951,8 +9949,8 @@ function getNodeInfo(el, fields) {
     if (fields.rect) {
       info.left = rect.left;
       info.right = rect.right;
-      info.top = rect.top - top - topWindowHeight;
-      info.bottom = rect.bottom - top - topWindowHeight;
+      info.top = rect.top - top;
+      info.bottom = rect.bottom - top;
     }
     if (fields.size) {
       info.width = rect.width;
