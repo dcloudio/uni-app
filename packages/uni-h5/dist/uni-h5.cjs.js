@@ -10604,17 +10604,16 @@ const MapLocation = /* @__PURE__ */ defineSystemComponent({
       longitude: 0,
       rotate: 0
     });
-    return () => {
-      return state.latitude ? vue.createVNode(MapMarker, vue.mergeProps({
-        "anchor": {
-          x: 0.5,
-          y: 0.5
-        },
-        "width": "44",
-        "height": "44",
-        "iconPath": ICON_PATH_ORIGIN
-      }, state), null, 16, ["iconPath"]) : null;
-    };
+    const renderMarker = () => vue.createVNode(MapMarker, vue.mergeProps({
+      "anchor": {
+        x: 0.5,
+        y: 0.5
+      },
+      "width": "44",
+      "height": "44",
+      "iconPath": ICON_PATH_ORIGIN
+    }, state), null, 16, ["iconPath"]);
+    return () => state.latitude ? renderMarker() : null;
   }
 });
 const props$2 = {

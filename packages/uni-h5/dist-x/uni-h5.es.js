@@ -27057,17 +27057,16 @@ const MapLocation = /* @__PURE__ */ defineSystemComponent({
       addMapChidlContext(context);
       onUnmounted(() => removeMapChidlContext(context));
     }
-    return () => {
-      return state2.latitude ? createVNode(MapMarker, mergeProps({
-        "anchor": {
-          x: 0.5,
-          y: 0.5
-        },
-        "width": "44",
-        "height": "44",
-        "iconPath": ICON_PATH_ORIGIN
-      }, state2), null, 16, ["iconPath"]) : null;
-    };
+    const renderMarker = () => createVNode(MapMarker, mergeProps({
+      "anchor": {
+        x: 0.5,
+        y: 0.5
+      },
+      "width": "44",
+      "height": "44",
+      "iconPath": ICON_PATH_ORIGIN
+    }, state2), null, 16, ["iconPath"]);
+    return () => state2.latitude ? renderMarker() : null;
   }
 });
 const props$2 = {

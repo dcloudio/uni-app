@@ -5061,18 +5061,6 @@ const getFunctionalFallthrough = (attrs) => {
   }
   return res;
 };
-function clearTemplateRefs(templateRefs) {
-  if (!templateRefs) {
-    return [];
-  }
-  return templateRefs.filter((templateRef) => {
-    const v = templateRef.v;
-    if (v && typeof v === "object" && ["UNI-LOADING-ELEMENT", "UNI-CLOUD-DB-ELEMENT"].includes(v.nodeName)) {
-      return true;
-    }
-    return false;
-  });
-}
 function renderComponentRoot(instance) {
   const {
     type: Component,
@@ -5100,12 +5088,8 @@ function renderComponentRoot(instance) {
     inheritAttrs
   } = instance;
   instance.$uniElementIds = /* @__PURE__ */ new Map();
-  instance.$templateRefs = clearTemplateRefs(
-    instance.$templateRefs || []
-  );
-  instance.$templateUniElementRefs = clearTemplateRefs(
-    instance.$templateUniElementRefs || []
-  );
+  instance.$templateRefs = [];
+  instance.$templateUniElementRefs = [];
   instance.$templateUniElementStyles = {};
   instance.$ei = 0;
   pruneComponentPropsCache(uid);
@@ -6792,19 +6776,21 @@ function setUniElementStyle(id, style = '') {
     return '';
 }
 function setUniElementRef(ins, ref, id, opts, tagType) {
+    var _a;
     const { $templateUniElementRefs } = ins;
     if (tagType === 1 /* SetUniElementIdTagType.BuiltInComponent */) {
         const existTemplateRef = $templateUniElementRefs.find((t) => t.r === ref);
         if (!existTemplateRef) {
+            // 仅父组件重渲染时，子组件不会再次回填根元素。排除父组件自行查询创建的元素。
+            const cached = (_a = ins.$uniElements.get(id)) === null || _a === void 0 ? void 0 : _a.element;
             $templateUniElementRefs.push({
                 i: id,
                 r: ref,
                 k: opts.k,
                 f: opts.f,
-                v: null,
+                v: cached && cached.$vm !== ins.proxy ? cached : null,
             });
         }
-        // 不需要处理后续逻辑，交给BuiltInRootElement处理
         return;
     }
     const uniElement = findUniElement(id, ins);
