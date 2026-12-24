@@ -25460,6 +25460,7 @@ const MapLocation = /* @__PURE__ */ defineSystemComponent({
       longitude: 0,
       rotate: 0
     });
+    const hasLocation = ref(false);
     {
       let compassChangeHandler = function(res) {
         state.rotate = res.direction;
@@ -25469,6 +25470,7 @@ const MapLocation = /* @__PURE__ */ defineSystemComponent({
           success: (res) => {
             state.latitude = res.latitude;
             state.longitude = res.longitude;
+            hasLocation.value = true;
           },
           complete: () => {
             timer = setTimeout(updateLocation, 3e4);
@@ -25494,21 +25496,20 @@ const MapLocation = /* @__PURE__ */ defineSystemComponent({
       addMapChidlContext(context);
       onUnmounted(() => removeMapChidlContext(context));
     }
-    return () => {
-      return state.latitude ? (() => {
-        const _n0 = createComponent(MapMarker, {
-          anchor: {
-            x: 0.5,
-            y: 0.5
-          },
-          width: "44",
-          height: "44",
-          iconPath: () => ICON_PATH_ORIGIN,
-          $: [() => state]
-        }, null, true);
-        return _n0;
-      })() : null;
-    };
+    const renderMarker = () => (() => {
+      const _n0 = createComponent(MapMarker, {
+        anchor: {
+          x: 0.5,
+          y: 0.5
+        },
+        width: "44",
+        height: "44",
+        iconPath: () => ICON_PATH_ORIGIN,
+        $: [() => state]
+      }, null, true);
+      return _n0;
+    })();
+    return createIf(() => hasLocation.value, renderMarker);
   }
 });
 const props$1 = {

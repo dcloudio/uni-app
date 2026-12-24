@@ -71,7 +71,11 @@ describe('Web Vapor Map 原生宿主', () => {
     ready = callback
   })
   const directory = 'packages/uni-h5/src/view/components/map/'
+  const getLocation = jest.fn()
+  const onCompassChange = jest.fn()
+  const offCompassChange = jest.fn()
   const location = {
+    ICON_PATH_ORIGIN: '/location.png',
     getIsAMap: () => provider === 'amap',
     getIsBMap: () => provider === 'bmap',
   }
@@ -308,14 +312,18 @@ describe('Web Vapor Map 原生宿主', () => {
         },
       })
     }
-    // 定位服务未改动，本次不触发外部位置与指南针 API。
-    const empty = {
-      default: vue.defineVaporComponent({
-        setup: () => document.createComment(''),
-      }),
-    }
     Object.assign(children, {
-      './MapLocation': empty,
+      './MapLocation': evaluate(await compile('MapLocation.tsx'), {
+        ...dependencies,
+        ...children,
+        '/vue-jsx/vapor': jsx,
+        '@dcloudio/uni-components': helpers,
+        '../../../service/api/location/getLocation': { getLocation },
+        '../../../service/api/device/compass': {
+          onCompassChange,
+          offCompassChange,
+        },
+      }),
     })
     const module = evaluate(await compile('index-vapor.tsx'), {
       vue,
@@ -379,6 +387,9 @@ describe('Web Vapor Map 原生宿主', () => {
     markers.length = 0
     subscriptions.clear()
     loadMaps.mockClear()
+    getLocation.mockClear()
+    onCompassChange.mockClear()
+    offCompassChange.mockClear()
     provider = 'qq'
   })
   afterAll(() => {
@@ -693,6 +704,41 @@ describe('Web Vapor Map 原生宿主', () => {
     )
     expect(source).not.toContain('createFor')
     expect(source.match(/props\.\w+\.map\(/g)).toHaveLength(5)
+  })
+
+  test('开启定位后等待异步坐标，更新时复用标记，关闭时移除', async () => {
+    const show = vue.ref(true)
+    mount({ showLocation: () => show.value })
+    ready({ ...sdk, Size: Point })
+    expect(markers).toHaveLength(0)
+    expect(getLocation).toHaveBeenCalledTimes(1)
+    const { success } = getLocation.mock.calls[0][0]
+    // 首次定位在赤道上，纬度为 0 也应创建标记。
+    success({ latitude: 0, longitude: 120 })
+    await vue.nextTick()
+    expect(markers).toHaveLength(1)
+
+    const compass = onCompassChange.mock.calls[0][0]
+    // MapMarker 在图标加载完成后才向 SDK 提交位置和方向。
+    const icon = new Image()
+    const image = jest.spyOn(global, 'Image').mockImplementation(() => icon)
+    try {
+      compass({ direction: 90 })
+      success({ latitude: 31, longitude: 121 })
+      await vue.nextTick()
+      icon.dispatchEvent(new dom.window.Event('load'))
+    } finally {
+      image.mockRestore()
+    }
+    expect(markers).toHaveLength(1)
+    expect(markers[0].setPosition).toHaveBeenCalledWith(new LatLng(31, 121))
+    expect(markers[0].setRotation).toHaveBeenCalledWith(90)
+    expect(markers[0].setMap).not.toHaveBeenCalled()
+
+    show.value = false
+    await vue.nextTick()
+    expect(markers[0].setMap.mock.calls).toEqual([[null]])
+    expect(offCompassChange).toHaveBeenCalledWith(compass)
   })
 
   test('markers 按 id 复用 MapMarker，只卸载被移除的项', async () => {
