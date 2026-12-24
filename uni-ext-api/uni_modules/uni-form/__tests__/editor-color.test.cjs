@@ -10,6 +10,7 @@ const ts = require(require.resolve('typescript', {
 const components = path.join(__dirname, '../components')
 const platforms = ['APP-ANDROID', 'APP-IOS', 'APP-HARMONY']
 const compiled = new Map()
+const DARK_TEXT_COLOR = '#e5e5e5'
 
 function transpile(source) {
   return ts.transpileModule(source, {
@@ -115,11 +116,11 @@ function createEditorModule(info, platform = platforms[0]) {
 for (const platform of platforms) {
   test(`${platform}: native default follows app theme without an external class or style`, () => {
     for (const [appTheme, osTheme, expected] of [
-      ['dark', 'light', '#d1d1d1'],
+      ['dark', 'light', DARK_TEXT_COLOR],
       ['light', 'dark', ''],
-      ['auto', 'dark', '#d1d1d1'],
+      ['auto', 'dark', DARK_TEXT_COLOR],
       ['auto', 'light', ''],
-      [null, 'dark', '#d1d1d1'],
+      [null, 'dark', DARK_TEXT_COLOR],
       [undefined, 'light', ''],
     ]) {
       const editor = createEditorModule({ appTheme, osTheme }, platform)
@@ -142,11 +143,11 @@ for (const platform of platforms) {
     style.set('color', null)
     assert.equal(color.value, '')
     editor.setOsTheme('dark')
-    assert.equal(color.value, '#d1d1d1')
+    assert.equal(color.value, DARK_TEXT_COLOR)
     style.set('color', '#007aff')
     assert.equal(color.value, '#007aff')
     style.set('color', '')
-    assert.equal(color.value, '#d1d1d1')
+    assert.equal(color.value, DARK_TEXT_COLOR)
     style.delete('color')
     editor.setAppTheme('light')
     assert.equal(color.value, '')
@@ -158,18 +159,18 @@ for (const platform of platforms) {
       const editor = createEditorModule({ appTheme, osTheme: 'light' }, platform)
       const color = editor.useEditorColor(new Map())
       editor.setOsTheme('dark')
-      assert.equal(color.value, '#d1d1d1')
+      assert.equal(color.value, DARK_TEXT_COLOR)
       editor.setOsTheme('light')
       assert.equal(color.value, '')
       editor.setAppTheme('dark')
       editor.setOsTheme('light')
-      assert.equal(color.value, '#d1d1d1')
+      assert.equal(color.value, DARK_TEXT_COLOR)
       editor.setAppTheme('light')
       editor.setOsTheme('dark')
       assert.equal(color.value, '')
       // Native App events normally contain light/dark; auto also resolves via the OS.
       editor.setAppTheme('auto')
-      assert.equal(color.value, '#d1d1d1')
+      assert.equal(color.value, DARK_TEXT_COLOR)
       editor.setOsTheme('light')
       assert.equal(color.value, '')
       editor.unmount[0]()
@@ -184,8 +185,8 @@ for (const platform of platforms) {
     assert.equal(editor.listeners.app.size, 1)
     assert.equal(editor.listeners.os.size, 1)
     editor.setOsTheme('dark')
-    assert.equal(first.value, '#d1d1d1')
-    assert.equal(second.value, '#d1d1d1')
+    assert.equal(first.value, DARK_TEXT_COLOR)
+    assert.equal(second.value, DARK_TEXT_COLOR)
     assert.equal(dark.value, true)
     editor.unmount[0]()
     editor.unmount[1]()
@@ -199,7 +200,7 @@ for (const platform of platforms) {
     assert.equal(editor.listeners.os.size, 0)
     editor.setOsTheme('dark')
     const remounted = editor.useEditorColor(new Map())
-    assert.equal(remounted.value, '#d1d1d1')
+    assert.equal(remounted.value, DARK_TEXT_COLOR)
     assert.equal(editor.listeners.app.size, 1)
     assert.equal(editor.listeners.os.size, 1)
     editor.unmount[3]()
@@ -244,7 +245,7 @@ for (const [component, platform] of [
     style.delete('color')
     assert.equal(color.value, 'rgba(255, 255, 255, 0.40)')
     props.disabled = 'false'
-    assert.equal(color.value, '#d1d1d1')
+    assert.equal(color.value, DARK_TEXT_COLOR)
     editor.setAppTheme('light')
     assert.equal(color.value, '')
     props.disabled = true
@@ -376,6 +377,7 @@ function createNativeEditor(platform, viewName) {
 for (const platform of ['app-android', 'app-ios']) {
   for (const viewName of ['NativeInputView', 'NativeTextareaView']) {
     test(`${platform}/${viewName}: clearing the native color restores the light default`, () => {
+      // Explicit colors, including the former default, must not be rewritten.
       for (const color of ['#d1d1d1', '#e91e63']) {
         for (const cleared of ['', null]) {
           const editor = createNativeEditor(platform, viewName)
@@ -608,7 +610,7 @@ for (const appTheme of ['dark', 'light']) {
       const editor = createEditorModule({ appTheme, osTheme: appTheme })
       const native = createNativeEditor('app-android', 'NativeTextareaView')
       initializeAndroidTextarea(editor, native, new Map([['color', color]]))
-      const expected = color ? `native:${color}` : appTheme === 'dark' ? 'native:#d1d1d1' : native.defaultColor
+      const expected = color ? `native:${color}` : appTheme === 'dark' ? `native:${DARK_TEXT_COLOR}` : native.defaultColor
       assert.equal(native.color(), expected)
       editor.unmount[0]()
     })

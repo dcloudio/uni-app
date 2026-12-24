@@ -26108,7 +26108,9 @@ class UniMapElement extends UniViewElement {
     return this === UniMapElement && value instanceof UniViewElement && value.hasAttribute("uni-map") || Function.prototype[Symbol.hasInstance].call(this, value);
   }
 }
-const uniTagName$1 = { value: "MAP" };
+const uniTagName$1 = {
+  value: "MAP"
+};
 const __syscom_0 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Map",
   props: mapProps,
@@ -26117,9 +26119,15 @@ const __syscom_0 = /* @__PURE__ */ defineBuiltInComponent({
     name: "uni-map",
     class: UniMapElement
   },
-  setup(props2, { emit: emit2, slots }) {
+  setup(props2, {
+    emit: emit2,
+    slots
+  }) {
     const rootRef = ref(null);
-    const { mapRef, trigger } = useMap(props2, rootRef, emit2);
+    const {
+      mapRef,
+      trigger
+    } = useMap(props2, rootRef, emit2);
     const root = (() => {
       const _setTemplateRef = createTemplateRefSetter();
       const _n3 = _t0$3();
@@ -26128,24 +26136,36 @@ const __syscom_0 = /* @__PURE__ */ defineBuiltInComponent({
       const _n2 = next(_n1);
       setNodes(_n1, () => props2.markers.map((item) => (() => {
         const _n02 = createKeyedFragment(() => item.id, () => {
-          const _n22 = createComponent(MapMarker, { $: [() => item] }, null, true);
+          const _n22 = createComponent(MapMarker, {
+            $: [() => item]
+          }, null, false);
           return _n22;
         });
         return _n02;
       })()), () => props2.polyline.map((item) => (() => {
-        const _n02 = createComponent(MapPolyline, { $: [() => item] }, null, true);
+        const _n02 = createComponent(MapPolyline, {
+          $: [() => item]
+        }, null, false);
         return _n02;
       })()), () => props2.circles.map((item) => (() => {
-        const _n02 = createComponent(MapCircle, { $: [() => item] }, null, true);
+        const _n02 = createComponent(MapCircle, {
+          $: [() => item]
+        }, null, false);
         return _n02;
       })()), () => props2.controls.map((item) => (() => {
-        const _n02 = createComponent(MapControl, { $: [() => item, { trigger: () => trigger }] }, null, true);
+        const _n02 = createComponent(MapControl, {
+          $: [() => item, {
+            trigger: () => trigger
+          }]
+        }, null, false);
         return _n02;
       })()), () => props2.showLocation && (() => {
-        const _n02 = createComponent(MapLocation, null, null, true);
+        const _n02 = createComponent(MapLocation, null, null, false);
         return _n02;
       })(), () => props2.polygons.map((item) => (() => {
-        const _n02 = createComponent(MapPolygon, { $: [() => item] }, null, true);
+        const _n02 = createComponent(MapPolygon, {
+          $: [() => item]
+        }, null, false);
         return _n02;
       })()));
       const _x2 = txt(_n2);
@@ -31753,20 +31773,36 @@ const _style_0$6 = `
     background-color: #111111;
 }
 .uni-choose-location-dark.uni-choose-location-search-icon {
-    color: #d1d1d1;
+
+
+
+
+    color: var(--uni-text);
 }
 .uni-choose-location-dark.uni-choose-location-poi-search-loading-text {
-    color: #d1d1d1;
+
+
+
+
+    color: var(--uni-text);
 }
 .uni-choose-location-dark.uni-choose-location-poi-search {
     background-color: #181818
 }
 .uni-choose-location-dark.uni-choose-location-poi-search-input {
     background: #111111;
-    color: #d1d1d1;
+
+
+
+
+    color: var(--uni-text);
 }
 .uni-choose-location-dark.uni-choose-location-poi-item-title-text {
-    color: #d1d1d1;
+
+
+
+
+    color: var(--uni-text);
 }
 .uni-choose-location-dark.uni-choose-location-poi-item-detail-text {
     color: #595959;
@@ -31785,10 +31821,18 @@ const _style_0$6 = `
     color: var(--uni-text);
 }
 .uni-choose-location-dark.uni-choose-location-poi-search-error-text {
-    color: #d1d1d1;
+
+
+
+
+    color: var(--uni-text);
 }
 .uni-choose-location-dark.uni-choose-location-poi-search-loading-item {
-    border-color: #d1d1d1;
+
+
+
+
+    border-color: var(--uni-text);
 }
   /* 暗黑模式样式结束 */
 
