@@ -290,6 +290,10 @@ test('Web Vapor JSX 只取消 DOM 动态子节点的单根标记，保留 v-once
     {ok && <Container render={() => <RenderRoot />}>{ok && <SlotRoot />}</Container>}
   </div>`)
   expect(output).toContain('_createComponent(Child, null, null, false)')
+  expect(output).toContain('_createFor(() => items')
+  expect(output).toContain('_itemRef =>')
+  expect(output).toContain('item => item.id')
+  expect(output).not.toContain('_createKeyedFragment(')
   expect(output).toContain('_createComponent(Once, null, null, false, true)')
   expect(output).toContain('_createComponent(RenderRoot, null, null, true)')
   expect(output).toContain('_createComponent(SlotRoot, null, null, true)')

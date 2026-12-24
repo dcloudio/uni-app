@@ -53,6 +53,7 @@ describe('Web Vapor Map 原生宿主', () => {
   let ready: (sdk: any) => void
   const instances: any[] = [],
     circles: any[] = [],
+    markers: any[] = [],
     apps: any[] = []
   const globals = new Map<string, any>(),
     subscriptions = new Map<string, Function>()
@@ -142,6 +143,18 @@ describe('Web Vapor Map 原生宿主', () => {
       circles.push(this)
     }
   }
+  class Marker {
+    events: Record<string, Function> = {}
+    setMap = jest.fn()
+    setPosition = jest.fn()
+    setIcon = jest.fn()
+    setRotation = jest.fn()
+    setLabel = jest.fn()
+    getPosition = jest.fn()
+    constructor(public options: any) {
+      markers.push(this)
+    }
+  }
   const events = {
     addListener: (map: SDKMap, name: string, callback: Function) => {
       map.events[name] = callback
@@ -156,6 +169,7 @@ describe('Web Vapor Map 原生宿主', () => {
     LatLngBounds: Bounds,
     Bounds,
     Circle,
+    Marker,
     event: events,
     Event: events,
   }
@@ -175,6 +189,7 @@ describe('Web Vapor Map 原生宿主', () => {
       'Text',
       'Comment',
       'ShadowRoot',
+      'Image',
       'customElements',
       '__X__',
       '__NODE_JS__',
@@ -351,6 +366,7 @@ describe('Web Vapor Map 原生宿主', () => {
     document.body.innerHTML = ''
     instances.length = 0
     circles.length = 0
+    markers.length = 0
     subscriptions.clear()
     loadMaps.mockClear()
     provider = 'qq'
@@ -580,6 +596,31 @@ describe('Web Vapor Map 原生宿主', () => {
     circleList.value = []
     await vue.nextTick()
     expect(circles[circles.length - 1].setMap).toHaveBeenCalledWith(null)
+  })
+
+  test('markers 按 id 复用 MapMarker，只卸载被移除的项', async () => {
+    const markerList = vue.ref(
+      [1, 2, 3, 4, 5].map((id) => ({
+        id,
+        latitude: 30,
+        longitude: 120,
+        iconPath: `/marker-${id}.png`,
+      }))
+    )
+    mount({ markers: () => markerList.value })
+    ready(sdk)
+    expect(markers).toHaveLength(5)
+
+    markerList.value = markerList.value.filter((item) => item.id !== 4)
+    await vue.nextTick()
+
+    expect(markers).toHaveLength(5)
+    expect(
+      markers.filter((marker) => marker.setMap.mock.calls.length)
+    ).toHaveLength(1)
+    expect(
+      markers.filter((marker) => marker.setMap.mock.calls.length)[0].setMap
+    ).toHaveBeenCalledWith(null)
   })
 
   test('非 Vapor 保留旧 Custom Element、属性读取与 SDK 初始化路径', async () => {
