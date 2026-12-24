@@ -838,10 +838,6 @@
     .uni-action-sheet_dialog__title__text {
       color: var(--uni-system-gray);
     }
-    .uni-action-sheet_dialog__cell__text,
-    .uni-action-sheet_dialog__action__text {
-      color: #ffffff;
-    }
     .uni-action-sheet_dialog__hover {
       background-color: #414141;
     }
