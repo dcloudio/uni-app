@@ -14661,21 +14661,21 @@ const MapLocation = /* @__PURE__ */ defineSystemComponent({
       longitude: 0,
       rotate: 0
     });
-    return () => {
-      return state.latitude ? (() => {
-        const _n0 = createComponent(MapMarker, {
-          anchor: {
-            x: 0.5,
-            y: 0.5
-          },
-          width: "44",
-          height: "44",
-          iconPath: () => ICON_PATH_ORIGIN,
-          $: [() => state]
-        }, null, true);
-        return _n0;
-      })() : null;
-    };
+    const hasLocation = Vue.ref(false);
+    const renderMarker = () => (() => {
+      const _n0 = createComponent(MapMarker, {
+        anchor: {
+          x: 0.5,
+          y: 0.5
+        },
+        width: "44",
+        height: "44",
+        iconPath: () => ICON_PATH_ORIGIN,
+        $: [() => state]
+      }, null, true);
+      return _n0;
+    })();
+    return Vue.createIf(() => hasLocation.value, renderMarker);
   }
 });
 const props = {

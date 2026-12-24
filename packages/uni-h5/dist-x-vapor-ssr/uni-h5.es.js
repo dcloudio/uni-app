@@ -15998,18 +15998,16 @@ const MapLocation = /* @__PURE__ */ defineSystemComponent({
       longitude: 0,
       rotate: 0
     });
-    return () => {
-      return state.latitude ? (openBlock(), createBlock(MapMarker, mergeProps({
-        key: 1,
-        anchor: {
-          x: 0.5,
-          y: 0.5
-        },
-        width: "44",
-        height: "44",
-        iconPath: ICON_PATH_ORIGIN
-      }, state), null, 16)) : null;
-    };
+    const renderMarker = () => (openBlock(), createBlock(MapMarker, mergeProps({
+      anchor: {
+        x: 0.5,
+        y: 0.5
+      },
+      width: "44",
+      height: "44",
+      iconPath: ICON_PATH_ORIGIN
+    }, state), null, 16));
+    return () => state.latitude ? renderMarker() : null;
   }
 });
 const props = {

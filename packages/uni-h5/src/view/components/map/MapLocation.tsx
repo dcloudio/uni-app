@@ -1,4 +1,8 @@
 import { inject, onUnmounted, reactive } from 'vue'
+//#if _X_VAPOR_ && !_X_VAPOR_SSR_
+// @ts-expect-error 当前 Vue 类型尚未升级到 3.6，Vapor runtime 已导出该方法
+import { createIf, ref } from 'vue'
+//#endif
 import {
   defineSystemComponent,
   type useCustomEvent,
@@ -53,6 +57,10 @@ export default /*#__PURE__*/ defineSystemComponent({
       longitude: 0,
       rotate: 0,
     })
+    //#if _X_VAPOR_ && !_X_VAPOR_SSR_
+    // 纬度 0 是有效坐标，不能用它判断定位是否成功。
+    const hasLocation = ref(false)
+    //#endif
     if (!__NODE_JS__) {
       const onMapReady: OnMapReady = inject('onMapReady') as OnMapReady
       let timer: ReturnType<typeof setTimeout>
@@ -65,6 +73,9 @@ export default /*#__PURE__*/ defineSystemComponent({
           success: (res) => {
             state.latitude = res.latitude
             state.longitude = res.longitude
+            //#if _X_VAPOR_ && !_X_VAPOR_SSR_
+            hasLocation.value = true
+            //#endif
           },
           complete: () => {
             timer = setTimeout(updateLocation, 30000)
@@ -93,16 +104,20 @@ export default /*#__PURE__*/ defineSystemComponent({
       addMapChidlContext(context)
       onUnmounted(() => removeMapChidlContext(context))
     }
-    return () => {
-      return state.latitude ? (
-        <MapMarker
-          anchor={{ x: 0.5, y: 0.5 }}
-          width="44"
-          height="44"
-          iconPath={ICON_PATH_ORIGIN}
-          {...state}
-        />
-      ) : null
-    }
+    const renderMarker = () => (
+      <MapMarker
+        anchor={{ x: 0.5, y: 0.5 }}
+        width="44"
+        height="44"
+        iconPath={ICON_PATH_ORIGIN}
+        {...state}
+      />
+    )
+    //#if _X_VAPOR_ && !_X_VAPOR_SSR_
+    // Vapor 只在 setup 时展开一次渲染函数，需用响应式分支等待异步定位结果。
+    return createIf(() => hasLocation.value, renderMarker)
+    //#else
+    return () => (state.latitude ? renderMarker() : null)
+    //#endif
   },
 })

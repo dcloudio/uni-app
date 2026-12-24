@@ -283,6 +283,75 @@ function compileWebVaporJsx(source: string, imports = '') {
   return transformWebVaporJsx(code)
 }
 
+const componentImport =
+  "import { defineSystemComponent as define } from '@dcloudio/uni-components';"
+
+test.each([
+  'setup() { return () => { return state.latitude ? <MapMarker /> : null } }',
+  'setup: () => () => visible && <div />',
+  'setup() { const root = ok ? <div /> : undefined; return root }',
+  'setup() { const render = () => ok && <Child />; return render }',
+  'setup() { return function render() { if (!ok) return false; return <Child /> } }',
+  'setup() { return () => ok ? <div /> : pending ? <Loading /> : void 0 }',
+])('Web Vapor JSX 拦截根节点返回非 Block：%s', (setup) => {
+  expect(() =>
+    compileWebVaporJsx(`define({ name: 'Example', ${setup} })`, componentImport)
+  ).toThrow(/Example.*Block.*createIf.*\[\]/)
+})
+
+test.each([
+  `import { defineBuiltInComponent as define } from '../../helpers/component'
+   const options = { setup() { return () => (ok ? root : null) as any } }
+   define(options)`,
+  `import * as vapor from './toast-vapor'
+   const define = vapor.defineToast
+   define({ setup() { return () => ok && render() } })`,
+  `import { defineVaporComponent } from 'vue'
+   defineVaporComponent(() => ok ? root : null)`,
+])('Web Vapor JSX 识别组件入口和别名：%s', (code) => {
+  expect(() => transformWebVaporJsx(code)).toThrow(/Block.*createIf/)
+})
+
+test('Web Vapor JSX 只校验组件根节点，允许空 Block、条件子节点和普通回调', () => {
+  const output = compileWebVaporJsx(
+    `define({
+      setup() {
+        const click = () => ok && save()
+        function icon() { return ok ? <Icon /> : null }
+        return () => <div onClick={click}>{icon()}{ok && <Child />}</div>
+      }
+    })`,
+    componentImport
+  )
+  expect(output).toContain('_setNodes(')
+  const code = `
+    import { defineBuiltInComponent as define } from '../../helpers/component'
+    import { createIf } from 'vue'
+    define({ setup() { return createIf(() => ok, renderMarker) } })
+    define({ setup() { return wrapped ? renderWrapper() : renderField() } })
+    define({ setup() { return () => ok ? renderMarker() : [] } })
+    define({ setup() { return [] } })
+    define({ setup() { return undefined }, render() { return [] } })
+    function other(define) { define({ setup() { return () => ok && render() } }) }
+  `
+  expect(transformWebVaporJsx(code)).toBe(code)
+})
+
+test('Web Vapor JSX 放行根节点的 v-if，继续校验渲染函数中的子列表', () => {
+  expect(
+    compileWebVaporJsx(
+      'define({ setup: () => () => <Child v-if={visible} /> })',
+      componentImport
+    )
+  ).toContain('_createIf(')
+  expect(() =>
+    compileWebVaporJsx(
+      'define({ setup: () => () => <div>{items.map(renderItem)}</div> })',
+      componentImport
+    )
+  ).toThrow(/setNodes.*createFor/)
+})
+
 test.each([
   '<div>{items.map(item => <Child key={item.id} />)}</div>',
   '<div>{title}{items.map(item => <Child {...item} />)}</div>',
