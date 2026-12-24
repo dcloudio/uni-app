@@ -395,7 +395,7 @@ img:where([uni-image]) {
 
 @media (prefers-color-scheme: dark) {
   :where(div[uni-rich-text]) {
-    color: #ffffff;
+    color: #e5e5e5;
   }
 }
 

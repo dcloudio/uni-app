@@ -7,7 +7,7 @@ uni-rich-text {
 
 @media (prefers-color-scheme: dark) {
   uni-rich-text {
-    color: #ffffff;
+    color: #e5e5e5;
   }
 }
 
