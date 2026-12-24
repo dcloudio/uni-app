@@ -1164,11 +1164,21 @@
   }
 
   .uni-choose-location-dark.uni-choose-location-search-icon {
-    color: #d1d1d1;
+    /* #ifndef VUE3-VAPOR */
+    color: #e5e5e5;
+    /* #endif */
+    /* #ifdef VUE3-VAPOR */
+    color: var(--uni-text);
+    /* #endif */
   }
 
   .uni-choose-location-dark.uni-choose-location-poi-search-loading-text {
-    color: #d1d1d1;
+    /* #ifndef VUE3-VAPOR */
+    color: #e5e5e5;
+    /* #endif */
+    /* #ifdef VUE3-VAPOR */
+    color: var(--uni-text);
+    /* #endif */
   }
 
   .uni-choose-location-dark.uni-choose-location-poi-search {
@@ -1177,11 +1187,21 @@
 
   .uni-choose-location-dark.uni-choose-location-poi-search-input {
     background: #111111;
-    color: #d1d1d1;
+    /* #ifndef VUE3-VAPOR */
+    color: #e5e5e5;
+    /* #endif */
+    /* #ifdef VUE3-VAPOR */
+    color: var(--uni-text);
+    /* #endif */
   }
 
   .uni-choose-location-dark.uni-choose-location-poi-item-title-text {
-    color: #d1d1d1;
+    /* #ifndef VUE3-VAPOR */
+    color: #e5e5e5;
+    /* #endif */
+    /* #ifdef VUE3-VAPOR */
+    color: var(--uni-text);
+    /* #endif */
   }
 
   .uni-choose-location-dark.uni-choose-location-poi-item-detail-text {
@@ -1198,7 +1218,7 @@
 
   .uni-choose-location-dark.uni-choose-location-map-reset-icon {
     /* #ifndef VUE3-VAPOR */
-    color: #d1d1d1;
+    color: #e5e5e5;
     /* #endif */
     /* #ifdef VUE3-VAPOR */
     color: var(--uni-text);
@@ -1206,11 +1226,21 @@
   }
 
   .uni-choose-location-dark.uni-choose-location-poi-search-error-text {
-    color: #d1d1d1;
+    /* #ifndef VUE3-VAPOR */
+    color: #e5e5e5;
+    /* #endif */
+    /* #ifdef VUE3-VAPOR */
+    color: var(--uni-text);
+    /* #endif */
   }
 
   .uni-choose-location-dark.uni-choose-location-poi-search-loading-item {
-    border-color: #d1d1d1;
+    /* #ifndef VUE3-VAPOR */
+    border-color: #e5e5e5;
+    /* #endif */
+    /* #ifdef VUE3-VAPOR */
+    border-color: var(--uni-text);
+    /* #endif */
   }
   /* 暗黑模式样式结束 */
 

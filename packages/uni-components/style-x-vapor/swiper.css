@@ -54,6 +54,8 @@
   background-color: rgba(0, 0, 0, 0.3);
   border: 0.1px solid rgba(230, 230, 230, 0.3);
   margin: 2px 4px;
+
+  cursor: pointer;
 }
 
 .uni-swiper-indicator-item.active {

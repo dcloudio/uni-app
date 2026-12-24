@@ -31129,20 +31129,24 @@ const _style_0$4 = `
     background-color: #111111;
 }
 .uni-choose-location-dark.uni-choose-location-search-icon {
-    color: #d1d1d1;
+
+    color: #e5e5e5;
 }
 .uni-choose-location-dark.uni-choose-location-poi-search-loading-text {
-    color: #d1d1d1;
+
+    color: #e5e5e5;
 }
 .uni-choose-location-dark.uni-choose-location-poi-search {
     background-color: #181818
 }
 .uni-choose-location-dark.uni-choose-location-poi-search-input {
     background: #111111;
-    color: #d1d1d1;
+
+    color: #e5e5e5;
 }
 .uni-choose-location-dark.uni-choose-location-poi-item-title-text {
-    color: #d1d1d1;
+
+    color: #e5e5e5;
 }
 .uni-choose-location-dark.uni-choose-location-poi-item-detail-text {
     color: #595959;
@@ -31155,13 +31159,15 @@ const _style_0$4 = `
 }
 .uni-choose-location-dark.uni-choose-location-map-reset-icon {
 
-    color: #d1d1d1;
+    color: #e5e5e5;
 }
 .uni-choose-location-dark.uni-choose-location-poi-search-error-text {
-    color: #d1d1d1;
+
+    color: #e5e5e5;
 }
 .uni-choose-location-dark.uni-choose-location-poi-search-loading-item {
-    border-color: #d1d1d1;
+
+    border-color: #e5e5e5;
 }
   /* 暗黑模式样式结束 */
 

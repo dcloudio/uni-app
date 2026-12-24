@@ -15088,7 +15088,9 @@ class UniMapElement extends UniViewElement {
     return this === UniMapElement && value instanceof UniViewElement && value.hasAttribute("uni-map") || Function.prototype[Symbol.hasInstance].call(this, value);
   }
 }
-const uniTagName$1 = { value: "MAP" };
+const uniTagName$1 = {
+  value: "MAP"
+};
 const indexVapor$1 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Map",
   props: mapProps,
@@ -15097,9 +15099,15 @@ const indexVapor$1 = /* @__PURE__ */ defineBuiltInComponent({
     name: "uni-map",
     class: UniMapElement
   },
-  setup(props2, { emit: emit2, slots }) {
+  setup(props2, {
+    emit: emit2,
+    slots
+  }) {
     const rootRef = Vue.ref(null);
-    const { mapRef, trigger } = useMap(props2, rootRef, emit2);
+    const {
+      mapRef,
+      trigger
+    } = useMap(props2, rootRef, emit2);
     const root = (() => {
       const _setTemplateRef = Vue.createTemplateRefSetter();
       const _n3 = _t0$1();
@@ -15108,24 +15116,36 @@ const indexVapor$1 = /* @__PURE__ */ defineBuiltInComponent({
       const _n2 = Vue.next(_n1);
       setNodes(_n1, () => props2.markers.map((item) => (() => {
         const _n02 = Vue.createKeyedFragment(() => item.id, () => {
-          const _n22 = createComponent(MapMarker, { $: [() => item] }, null, true);
+          const _n22 = createComponent(MapMarker, {
+            $: [() => item]
+          }, null, false);
           return _n22;
         });
         return _n02;
       })()), () => props2.polyline.map((item) => (() => {
-        const _n02 = createComponent(MapPolyline, { $: [() => item] }, null, true);
+        const _n02 = createComponent(MapPolyline, {
+          $: [() => item]
+        }, null, false);
         return _n02;
       })()), () => props2.circles.map((item) => (() => {
-        const _n02 = createComponent(MapCircle, { $: [() => item] }, null, true);
+        const _n02 = createComponent(MapCircle, {
+          $: [() => item]
+        }, null, false);
         return _n02;
       })()), () => props2.controls.map((item) => (() => {
-        const _n02 = createComponent(MapControl, { $: [() => item, { trigger: () => trigger }] }, null, true);
+        const _n02 = createComponent(MapControl, {
+          $: [() => item, {
+            trigger: () => trigger
+          }]
+        }, null, false);
         return _n02;
       })()), () => props2.showLocation && (() => {
-        const _n02 = createComponent(MapLocation, null, null, true);
+        const _n02 = createComponent(MapLocation, null, null, false);
         return _n02;
       })(), () => props2.polygons.map((item) => (() => {
-        const _n02 = createComponent(MapPolygon, { $: [() => item] }, null, true);
+        const _n02 = createComponent(MapPolygon, {
+          $: [() => item]
+        }, null, false);
         return _n02;
       })()));
       const _x2 = Vue.txt(_n2);
