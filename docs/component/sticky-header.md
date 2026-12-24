@@ -50,12 +50,16 @@
 #### 蒸汽模式注意事项
 
 + 不支持padding属性，可以使用样式设置padding
-+ sticky-header必须是sticky-section内首个元素
++ sticky-header必须是sticky-section内首个元素，不支持直接在list-view内使用
 + 每个sticky-section下仅支持一个sticky-header
++ sticky-header不支持设置margin样式
 
 #### VDOM模式注意事项
 
 + 同一元素下不能存在多 `sticky-header` 组件，使用多个 `sticky-header` 组件需分别放到 `sticky-section` 中
++ 仅支持作为list-view、sticky-section的子节点
++ sticky-header不支持css样式
++ 当一个容器视图设置多个sticky-header时，后一个sticky-header会停靠在前一个sticky-header的末尾处。
 + `sticky-header` 组件，不支持设置css样式，不要通过 class 和 style 设置样式
 + 鸿蒙平台暂不支持 `padding` 属性，可通过设置子元素样式来实现类似效果
 + 鸿蒙平台 `sticky-header` 组件只能作为 `sticky-section` 的子元素使用
