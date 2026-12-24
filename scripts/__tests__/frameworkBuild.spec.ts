@@ -266,9 +266,7 @@ describe('框架构建可复现性', () => {
   })
 })
 
-test('Web Vapor JSX 的条件分支和展开前后的组件监听使用 rc.20 协议', () => {
-  const source =
-    '<Child onClick={click} {...attrs} onInput={input}>{ok ? <i/> : <b/>}</Child>'
+function compileWebVaporJsx(source: string) {
   const code = execFileSync(
     process.execPath,
     [
@@ -282,7 +280,28 @@ test('Web Vapor JSX 的条件分支和展开前后的组件监听使用 rc.20 �
     ],
     { cwd: path.resolve(__dirname, '../../packages/uni-h5'), encoding: 'utf8' }
   )
-  const output = transformWebVaporJsx(code)
+  return transformWebVaporJsx(code)
+}
+
+test('Web Vapor JSX 只取消 DOM 动态子节点的单根标记，保留 v-once 和独立渲染函数的根', () => {
+  const output = compileWebVaporJsx(`<div>
+    {items.map(item => <Child v-if={item.visible} key={item.id} />)}
+    {ok && <Once v-once />}
+    {ok && <Container render={() => <RenderRoot />}>{ok && <SlotRoot />}</Container>}
+  </div>`)
+  expect(output).toContain('_createComponent(Child, null, null, false)')
+  expect(output).toContain('_createComponent(Once, null, null, false, true)')
+  expect(output).toContain('_createComponent(RenderRoot, null, null, true)')
+  expect(output).toContain('_createComponent(SlotRoot, null, null, true)')
+  expect(compileWebVaporJsx('<Root />')).toContain(
+    '_createComponent(Root, null, null, true)'
+  )
+})
+
+test('Web Vapor JSX 的条件分支和展开前后的组件监听使用 rc.20 协议', () => {
+  const source =
+    '<Child onClick={click} {...attrs} onInput={input}>{ok ? <i/> : <b/>}</Child>'
+  const output = compileWebVaporJsx(source)
   expect(output.match(/\[_listenerGetters\]: true/g)).toHaveLength(2)
   expect(output).toContain('ok ? 0 : 1')
   expect({ source, output }).toMatchInlineSnapshot(`
