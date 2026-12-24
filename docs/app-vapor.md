@@ -587,5 +587,6 @@ uni-app x 是逻辑层和视图层分离，逻辑层即script内，是uts/js。�
 | :- | :- |
 | 5.32+ | 1 |
 | 5.36+ | 2 |
+| 5.41+ | 3 |
 
 HBuilderX 5.31及以前尚未引入 `compilerRuleVersion` 机制。
