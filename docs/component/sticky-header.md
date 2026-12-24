@@ -50,8 +50,8 @@
 #### 蒸汽模式注意事项
 
 + 不支持padding属性，可以使用样式设置padding
-+ sticky-header必须是sticky-section内首个元素，不支持直接在list-view内使用
-+ 每个sticky-section下仅支持一个sticky-header
++ app平台、web平台sticky-header必须是sticky-section内首个元素，不支持直接在list-view内使用，每个sticky-section下仅支持一个sticky-header
++ 小程序平台sticky-header编译为一个使用了position: sticky的view，未对使用场景进行限制
 + sticky-header不支持设置margin样式
 
 #### VDOM模式注意事项
