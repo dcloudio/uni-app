@@ -131,6 +131,51 @@ describe('uni-mp-vue: UniElement', () => {
     expect(render(list).uniTagName).toBe('LIST-VIEW')
   })
 
+  it('仅父组件重渲染时按 id 恢复子组件回填的根元素', () => {
+    const parent = {
+      proxy: {},
+      $uniElementIds: new Map(),
+      $uniElements: new Map(),
+      $templateUniElementRefs: [],
+    } as any
+    const child = {
+      parent,
+      props: { id: 'db' },
+      proxy: {},
+      $uniElementIds: new Map(),
+      $uniElements: new Map(),
+    } as any
+    function renderParent(id = 'db', name = 'unicloud-db') {
+      jest.mocked(getCurrentInstance).mockReturnValue(parent)
+      parent.$uniElementIds = new Map()
+      parent.$templateUniElementRefs = []
+      setUniElementId(
+        id,
+        { name, type: SetUniElementIdTagType.BuiltInComponent },
+        'ref'
+      )
+      return parent.$templateUniElementRefs[0].v
+    }
+
+    expect(renderParent()).toBeNull()
+    // 父组件提前查询创建的元素不能充当子组件的根元素。
+    findUniElement('db', parent)
+    expect(renderParent()).toBeNull()
+
+    jest.mocked(getCurrentInstance).mockReturnValue(child)
+    setUniElementId('root', {
+      name: 'uni-cloud-db-element',
+      type: SetUniElementIdTagType.BuiltInRootElement,
+    })
+    const root = findUniElement('root', child)!
+    root.nodeName = 'CUSTOM-NAME'
+    expect(parent.$templateUniElementRefs[0].v).toBe(root)
+    expect(renderParent()).toBe(root)
+    expect(renderParent('other')).toBeNull()
+    expect(renderParent('db', 'other')).toBeNull()
+    expect(parent.$uniElements.has('db')).toBe(false)
+  })
+
   it('自定义根元素的标签名可用于重建事件目标', () => {
     class LoadingElement extends UniElement {
       static $vm: UniElement['$vm']
@@ -170,7 +215,9 @@ describe('uni-mp-vue: UniElement', () => {
 
     jest.mocked(getCurrentInstance).mockReturnValue(parent)
     parent.$uniElementIds.clear()
-    setUniElementId('loading', options)
+    parent.$templateUniElementRefs = []
+    setUniElementId('loading', options, 'ref')
+    expect(parent.$templateUniElementRefs[0].v).toBe(root)
     expect(findUniElement('loading', parent)).toBe(root)
     const target = createEventTarget({ id: 'loading' }, parent)
     expect(target.tagName).toBe('UNI-LOADING-ELEMENT')
