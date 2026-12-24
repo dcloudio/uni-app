@@ -67,11 +67,11 @@ describe('Web Vapor 独立组件样式', () => {
   test.each([
     ['framework/uvue-vapor.css', ':where(div[uni-rich-text])'],
     ['../../uni-components/style/rich-text.css', 'uni-rich-text'],
-  ])('%s 中 RichText 使用黑白文字和透明背景', (file, selector) => {
+  ])('%s 中 RichText 适配明暗文字颜色并保持背景透明', (file, selector) => {
     const code = read(file)
     expect(getThemeColors(code, selector)).toEqual({
       light: '#000000',
-      dark: '#ffffff',
+      dark: '#e5e5e5',
     })
     const rule = postcss
       .parse(code)
