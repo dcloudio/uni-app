@@ -15114,15 +15114,12 @@ const indexVapor$1 = /* @__PURE__ */ defineBuiltInComponent({
       const _n0 = Vue.child(_n3);
       const _n1 = Vue.next(_n0, true);
       const _n2 = Vue.next(_n1);
-      setNodes(_n1, () => props2.markers.map((item) => (() => {
-        const _n02 = Vue.createKeyedFragment(() => item.id, () => {
-          const _n22 = createComponent(MapMarker, {
-            $: [() => item]
-          }, null, false);
-          return _n22;
-        });
-        return _n02;
-      })()), () => props2.polyline.map((item) => (() => {
+      setNodes(_n1, () => Vue.createFor(() => props2.markers, (_itemRef) => {
+        const _n22 = createComponent(MapMarker, {
+          $: [() => _itemRef.value]
+        }, null, false);
+        return _n22;
+      }, (item) => item.id, 2), () => props2.polyline.map((item) => (() => {
         const _n02 = createComponent(MapPolyline, {
           $: [() => item]
         }, null, false);
