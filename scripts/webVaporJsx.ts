@@ -175,7 +175,8 @@ export function transformWebVaporJsx(code: string) {
       t.arrowFunctionExpression([], t.cloneNode(source.node, true)),
       renderItem,
       keyGetter,
-      t.numericLiteral(2),
+      // 与 Vapor 模板编译器的组件 v-for 保持一致：IS_COMPONENT | FAST_REMOVE。
+      t.numericLiteral(3),
     ])
     path.replaceWith(createForCall)
     changed = true
