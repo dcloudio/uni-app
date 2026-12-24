@@ -103,9 +103,8 @@
 			'caret-color',
 			'line-height', 'letter-spacing', 'font-weight', 'font-style', 'font-family', 'text-align',
 			'direction',
-			'min-height', 'max-height',
 			// #ifndef APP-ANDROID
-			'height',
+			'height', 'min-height', 'max-height',
 			// #endif
 			// #ifdef APP-HARMONY || APP-IOS
 			'padding-top', 'padding-right', 'padding-bottom', 'padding-left'
@@ -123,7 +122,7 @@
 
 	// #ifdef APP-ANDROID
 	const androidTextareaHeightStyle = useComputedStyle({
-		properties: ['height'],
+		properties: ['height', 'min-height', 'max-height'],
 		filterProperties: false
 	})
 	// #endif
@@ -706,11 +705,11 @@
 		rememberAndroidTextareaHeightIfNeeded()
 	})
 
-	watch(() => style.get('min-height'), (value : string) => {
+	watch(() => androidTextareaHeightStyle.get('min-height'), (value : string) => {
 		textareaView?.updateMinHeight(rpx2px(value))
 	})
 
-	watch(() => style.get('max-height'), (value : string) => {
+	watch(() => androidTextareaHeightStyle.get('max-height'), (value : string) => {
 		textareaView?.updateMaxHeight(rpx2px(value))
 	})
 
@@ -743,6 +742,8 @@
 		// #endif
 		// #ifdef APP-ANDROID
 		textareaView.beginUpdateBatch()
+		textareaView.updateMinHeight(rpx2px(androidTextareaHeightStyle.get('min-height') as string))
+		textareaView.updateMaxHeight(rpx2px(androidTextareaHeightStyle.get('max-height') as string))
 		textareaView.updateAutoHeight(props.autoHeight)
 		syncAndroidTextareaStyleProps()
 		// #endif
