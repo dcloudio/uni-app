@@ -208,6 +208,8 @@ export function useMap(
     if (isMapReady) {
       callback(map, maps, trigger)
     } else {
+      // TODO 覆盖物组件若在 SDK 加载完成前卸载，排队的回调仍会执行，
+      // 可能在地图上创建已删除的覆盖物。应在组件卸载时取消其待执行的回调。
       onMapReadyCallbacks.push(callback)
     }
   }
