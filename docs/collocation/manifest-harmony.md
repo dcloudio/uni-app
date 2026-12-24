@@ -1,5 +1,11 @@
 ## 鸿蒙平台配置
 
+### runtime@runtime
+
+> 仅蒸汽模式支持，新增于 HBuilderX 5.41
+
+页面脚本运行环境，可选值：arkts（默认）、jsvm（鸿蒙自带的 js 引擎，支持热更新，但原生能力需要通过uts插件调用）。
+
 ### modules@modules
 
 HBuilderX 4.63之前的版本鸿蒙平台不支持根据使用情况自动添加模块，HBuilderX 4.63及之后的版本鸿蒙平台支持根据使用情况自动添加模块。注意provider机制的模块，如支付、定位仍需自行添加使用到的provider对应的模块。
