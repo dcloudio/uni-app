@@ -26139,7 +26139,7 @@ const __syscom_0 = /* @__PURE__ */ defineBuiltInComponent({
           $: [() => _itemRef.value]
         }, null, false);
         return _n22;
-      }, (item) => item.id, 2), () => props2.polyline.map((item) => (() => {
+      }, (item) => item.id, 3), () => props2.polyline.map((item) => (() => {
         const _n02 = createComponent(MapPolyline, {
           $: [() => item]
         }, null, false);
